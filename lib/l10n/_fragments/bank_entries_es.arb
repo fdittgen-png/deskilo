@@ -8,5 +8,11 @@
   "bankEndsBook": "Contabilizar {amount} como {what}",
   "bankEndsIncomeVat": "Un ingreso con IVA necesita una factura.",
   "bankEndsOther": "O es otra cosa",
-  "bankEndsSecondPerson": "Un gasto de este importe debe aprobarlo una segunda persona. No se ha contabilizado nada. Regístrelo como factura: una factura puede esperar su aprobación."
+  "bankEndsSecondPerson": "Un gasto de este importe debe aprobarlo una segunda persona. No se ha contabilizado nada. Regístrelo como factura: una factura puede esperar su aprobación.",
+  "bankEntryUndoTooltip": "Deshacer {what}",
+  "bankEntryUndoTitle": "¿Deshacer {amount} como {what}?",
+  "bankEntryUndoBody": "Un asiento contrario del mismo día lo retira de la contabilidad, y el movimiento vuelve a estar pendiente. Ambos asientos y el motivo quedan registrados.",
+  "bankEntryUndoReasonRequired": "Indique por qué se deshace.",
+  "bankEntryUndone": "Deshecho. El movimiento vuelve a estar pendiente.",
+  "refusalBankFeeNeeded": "Los pagos o el ingreso de este movimiento necesitan esta comisión: deshaga primero uno de ellos. No se cambió nada."
 }

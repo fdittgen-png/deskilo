@@ -48,6 +48,9 @@ bool bankDueChanged(Object error) => serverErrorCode(error) == DkCode.dk409;
 /// Whether [error] says that a second person must approve what was to be booked.
 bool bankNeedsSecondPerson(Object error) => serverErrorCode(error) == DkCode.dkx11;
 
+/// Whether [error], met while an entry is undone, says that something of the movement still needs it.
+bool bankEntryIsNeeded(Object error) => serverErrorCode(error) == DkCode.dkb04;
+
 class BankImportCommands {
   BankImportCommands(this._repository, {BankRequestIds? requests, this._shownRefusal = _asAnswered})
     : _requests = requests ?? BankRequestIds();
@@ -344,6 +347,10 @@ class BankImportCommands {
   /// income. The server refuses what may not be booked.
   Future<BankLineStatus?> book(StoredBankLine line, {required String note, required String requestId, String? categoryId, String? vatRateId}) =>
       _repository.bookLine(line.id, note: _cut(note.trim(), bankSetAsideNoteWidth), requestId: requestId, categoryId: categoryId, vatRateId: vatRateId);
+
+  /// Undoes [entry] of [line] for [reason]: the movement is to do again for its amount.
+  Future<BankLineStatus?> unbook(StoredBankLine line, BankLineEntry entry, {required String reason, required String requestId}) =>
+      _repository.unbookLine(line.id, reason: reason.trim(), requestId: requestId, entryId: entry.id);
 
   /// #5136 L9 -- [line], set aside or a payout's arrival, is opened again for
   /// [reason]; null when nothing was sent: it is neither, or no reason is

@@ -3807,6 +3807,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankEntryIncome => 'Intereses u otro ingreso';
 
   @override
+  String get bankEntryUndoBody =>
+      'Un asiento contrario del mismo día lo retira de la contabilidad, y el movimiento vuelve a estar pendiente. Ambos asientos y el motivo quedan registrados.';
+
+  @override
+  String get bankEntryUndoReasonRequired => 'Indique por qué se deshace.';
+
+  @override
+  String bankEntryUndoTitle(String amount, String what) {
+    return '¿Deshacer $amount como $what?';
+  }
+
+  @override
+  String bankEntryUndoTooltip(String what) {
+    return 'Deshacer $what';
+  }
+
+  @override
+  String get bankEntryUndone =>
+      'Deshecho. El movimiento vuelve a estar pendiente.';
+
+  @override
   String bankFileSaid(String file, String message) {
     return '$file: $message';
   }
@@ -44398,6 +44419,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalAppReceiptKept =>
       'Un justificante nunca se modifica ni se elimina: registre una corrección en su lugar.';
+
+  @override
+  String get refusalBankFeeNeeded =>
+      'Los pagos o el ingreso de este movimiento necesitan esta comisión: deshaga primero uno de ellos. No se cambió nada.';
 
   @override
   String get refusalBankFileRefused =>

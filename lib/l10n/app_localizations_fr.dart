@@ -3822,6 +3822,27 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankEntryIncome => 'Intérêts ou autre produit';
 
   @override
+  String get bankEntryUndoBody =>
+      'Une écriture inverse du même jour le retire de la comptabilité, et le mouvement est de nouveau à traiter. Les deux écritures et la raison restent conservées.';
+
+  @override
+  String get bankEntryUndoReasonRequired => 'Indiquez pourquoi vous l’annulez.';
+
+  @override
+  String bankEntryUndoTitle(String amount, String what) {
+    return 'Annuler $amount en $what ?';
+  }
+
+  @override
+  String bankEntryUndoTooltip(String what) {
+    return 'Annuler $what';
+  }
+
+  @override
+  String get bankEntryUndone =>
+      'Annulé. Le mouvement est de nouveau à traiter.';
+
+  @override
   String bankFileSaid(String file, String message) {
     return '$file : $message';
   }
@@ -44592,6 +44613,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalAppReceiptKept =>
       'Un justificatif n\'est jamais modifié ni supprimé : enregistrez plutôt une correction.';
+
+  @override
+  String get refusalBankFeeNeeded =>
+      'Les paiements ou le produit de ce mouvement ont besoin de ces frais : annulez d’abord l’un d’eux. Rien n’a été modifié.';
 
   @override
   String get refusalBankFileRefused =>

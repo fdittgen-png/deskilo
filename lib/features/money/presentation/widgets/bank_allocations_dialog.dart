@@ -3,7 +3,8 @@
 // Where the money of a movement in went, shown before anything is undone:
 // each invoice it paid, as a link, and what is still credit. A movement that
 // paid one invoice whole is undone by a button of its own; one that paid
-// several is undone invoice by invoice. Either asks its reason next.
+// several is undone invoice by invoice. Either asks its reason next. Beside
+// them stands what was booked from the movement, each entry with its own undo.
 import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/app_format.dart';
@@ -12,6 +13,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/bank/bank_records.dart';
+import 'bank_line_entries.dart';
 import 'bank_spread_parts.dart' show bankPartName;
 
 /// What the person does next: opens an invoice, undoes the match of the whole
@@ -21,24 +23,29 @@ enum BankAllocationsStep { openInvoice, undoLine, undoPart, matchRest }
 /// The [step] chosen, and the [invoiceId] it is about (null for the movement).
 typedef BankAllocationsNext = ({BankAllocationsStep step, String? invoiceId});
 
-/// Shows where the money of [line] went; [canUndo] offers the undo. Null when
-/// the person only looked.
+/// Shows where the money of [line] went; [canUndo] offers the undo, and [undoing] is what an entry booked from the
+/// movement is undone with. Null when the person only looked, or undid an entry.
 Future<BankAllocationsNext?> showBankAllocationsDialog(
   BuildContext context,
   StoredBankLine line, {
   required bool canUndo,
+  BankEntryUndoing? undoing,
 }) => showAppDialog<BankAllocationsNext>(
   context: context,
-  builder: (_) => _BankAllocationsDialog(line: line, canUndo: canUndo),
+  builder: (_) => _BankAllocationsDialog(line: line, canUndo: canUndo, undoing: undoing),
 );
 
+/// The dialog of [showBankAllocationsDialog].
 class _BankAllocationsDialog extends StatelessWidget {
-  const _BankAllocationsDialog({required this.line, required this.canUndo});
+  const _BankAllocationsDialog({required this.line, required this.canUndo, this.undoing});
 
   final StoredBankLine line;
 
   /// A match that awaits its approval is rejected there, not undone here.
   final bool canUndo;
+
+  /// What an entry is undone with; null leaves the entries to read.
+  final BankEntryUndoing? undoing;
 
   /// Part of the money is free, so the movement may still pay another invoice.
   bool get _hasRest => line.status == BankLineStatus.recorded && line.declaredPayment == null;
@@ -102,6 +109,7 @@ class _BankAllocationsDialog extends StatelessWidget {
                 ),
                 onTap: () => next(BankAllocationsStep.openInvoice, a.invoiceId),
               ),
+            if (line.booked.entries.isNotEmpty) BankEntryRows(line: line, undoing: canUndo ? undoing : null),
             const FormGap.small(),
             Text(
               line.leftOnLineCents > 0

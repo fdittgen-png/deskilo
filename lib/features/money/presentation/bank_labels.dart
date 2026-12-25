@@ -69,7 +69,7 @@ String bankLineStatusLabel(
       BankLineStatus.recorded => l10n.bankLineRecorded,
       BankLineStatus.pending => l10n.bankLinePending(_oneInvoice(line)),
       BankLineStatus.matched || BankLineStatus.reconciled when _isBookedAlone(line) =>
-        l10n.bankLineBookedAs(_entryName(l10n, line.booked.entries.first)),
+        l10n.bankLineBookedAs(bankEntryName(l10n, line.booked.entries.first)),
       BankLineStatus.matched => l10n.bankLineMatched(_oneInvoice(line)),
       // BK1 (#5204) -- the refund paid on a credit note.
       BankLineStatus.reconciled when line.isRefund => _refundLabel(l10n, line, money: money, date: date),
@@ -92,7 +92,7 @@ bool _isBookedAlone(StoredBankLine line) =>
     line.booked.entries.isNotEmpty && line.payments.isEmpty && line.allocations.isEmpty && line.invoiceId == null;
 
 /// What [entry] was booked as: the name of its category in the reader's language, or interest and other income.
-String _entryName(AppLocalizations l10n, BankLineEntry entry) => entry.kind == BankEntryKind.income
+String bankEntryName(AppLocalizations l10n, BankLineEntry entry) => entry.kind == BankEntryKind.income
     ? l10n.bankEntryIncome
     : expenseCategoryName(
         l10n,

@@ -3820,6 +3820,28 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankEntryIncome => 'Zinsen oder anderer Ertrag';
 
   @override
+  String get bankEntryUndoBody =>
+      'Eine Gegenbuchung vom selben Tag nimmt den Betrag aus den Büchern, und die Bewegung ist wieder zu erledigen. Beide Buchungen und der Grund bleiben festgehalten.';
+
+  @override
+  String get bankEntryUndoReasonRequired =>
+      'Geben Sie an, warum die Buchung rückgängig gemacht wird.';
+
+  @override
+  String bankEntryUndoTitle(String amount, String what) {
+    return '$amount als $what rückgängig machen?';
+  }
+
+  @override
+  String bankEntryUndoTooltip(String what) {
+    return '$what rückgängig machen';
+  }
+
+  @override
+  String get bankEntryUndone =>
+      'Rückgängig gemacht. Die Bewegung ist wieder zu erledigen.';
+
+  @override
   String bankFileSaid(String file, String message) {
     return '$file: $message';
   }
@@ -44541,6 +44563,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalAppReceiptKept =>
       'Ein Nachweis wird nie geändert oder gelöscht: Erfassen Sie stattdessen eine Berichtigung.';
+
+  @override
+  String get refusalBankFeeNeeded =>
+      'Die Zahlungen oder der Ertrag dieser Bewegung brauchen diese Gebühr: Machen Sie zuerst eine davon rückgängig. Nichts wurde geändert.';
 
   @override
   String get refusalBankFileRefused =>

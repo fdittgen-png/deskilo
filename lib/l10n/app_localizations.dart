@@ -5652,6 +5652,36 @@ abstract class AppLocalizations {
   /// **'Interest or other income'**
   String get bankEntryIncome;
 
+  /// What undoing a cost or an income booked from a bank movement does.
+  ///
+  /// In en, this message translates to:
+  /// **'A counter-entry of the same day takes it out of the books, and the movement is to do again. Both entries and the reason stay on record.'**
+  String get bankEntryUndoBody;
+
+  /// Under the reason when none was given for undoing what was booked from a bank movement.
+  ///
+  /// In en, this message translates to:
+  /// **'Say why it is undone.'**
+  String get bankEntryUndoReasonRequired;
+
+  /// Title of the page that asks why a cost or an income booked from a bank movement is undone; {amount} arrives formatted, {what} is the name of its category, or that it is an income.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo {amount} as {what}?'**
+  String bankEntryUndoTitle(String amount, String what);
+
+  /// Tooltip of the undo button beside what was booked from a bank movement; {what} is the name of its category, or that it is an income.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo {what}'**
+  String bankEntryUndoTooltip(String what);
+
+  /// Said after what was booked from a bank movement was undone.
+  ///
+  /// In en, this message translates to:
+  /// **'Undone. The movement is to do again.'**
+  String get bankEntryUndone;
+
   /// #5136 A result of a bank file import, said with the name of the file it is about. The placeholder message is a whole sentence with its full stop.
   ///
   /// In en, this message translates to:
@@ -68290,6 +68320,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A receipt is never changed or deleted: record a correction instead.'**
   String get refusalAppReceiptKept;
+
+  /// Refusal DKB04 when the fee the bank kept of money in is undone while payments or an income of the same movement use its amount.
+  ///
+  /// In en, this message translates to:
+  /// **'The payments or the income of this movement need this fee: undo one of them first. Nothing was changed.'**
+  String get refusalBankFeeNeeded;
 
   /// #2380 Refusal DKB03: the server refused the statement whole.
   ///

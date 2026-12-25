@@ -3811,6 +3811,27 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankEntryIncome => 'Interessi o altro ricavo';
 
   @override
+  String get bankEntryUndoBody =>
+      'Una registrazione contraria dello stesso giorno lo toglie dalla contabilità e il movimento è di nuovo da trattare. Entrambe le registrazioni e il motivo restano conservati.';
+
+  @override
+  String get bankEntryUndoReasonRequired => 'Indichi perché viene annullato.';
+
+  @override
+  String bankEntryUndoTitle(String amount, String what) {
+    return 'Annullare $amount come $what?';
+  }
+
+  @override
+  String bankEntryUndoTooltip(String what) {
+    return 'Annulla $what';
+  }
+
+  @override
+  String get bankEntryUndone =>
+      'Annullato. Il movimento è di nuovo da trattare.';
+
+  @override
   String bankFileSaid(String file, String message) {
     return '$file: $message';
   }
@@ -44474,6 +44495,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalAppReceiptKept =>
       'Un\'attestazione non viene mai modificata né eliminata: registri invece una correzione.';
+
+  @override
+  String get refusalBankFeeNeeded =>
+      'I pagamenti o il ricavo di questo movimento richiedono questa commissione: ne annulli prima uno. Nulla è stato modificato.';
 
   @override
   String get refusalBankFileRefused =>

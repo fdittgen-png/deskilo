@@ -53,5 +53,42 @@
   "bankEndsSecondPerson": "A second person must approve a cost of this amount. Nothing was booked. Record it as a bill: a bill can wait for its approval.",
   "@bankEndsSecondPerson": {
     "description": "Why a cost was not booked from the bank movement, and what to do instead."
+  },
+  "bankEntryUndoTooltip": "Undo {what}",
+  "@bankEntryUndoTooltip": {
+    "description": "Tooltip of the undo button beside what was booked from a bank movement; {what} is the name of its category, or that it is an income.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "bankEntryUndoTitle": "Undo {amount} as {what}?",
+  "@bankEntryUndoTitle": {
+    "description": "Title of the page that asks why a cost or an income booked from a bank movement is undone; {amount} arrives formatted, {what} is the name of its category, or that it is an income.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "bankEntryUndoBody": "A counter-entry of the same day takes it out of the books, and the movement is to do again. Both entries and the reason stay on record.",
+  "@bankEntryUndoBody": {
+    "description": "What undoing a cost or an income booked from a bank movement does."
+  },
+  "bankEntryUndoReasonRequired": "Say why it is undone.",
+  "@bankEntryUndoReasonRequired": {
+    "description": "Under the reason when none was given for undoing what was booked from a bank movement."
+  },
+  "bankEntryUndone": "Undone. The movement is to do again.",
+  "@bankEntryUndone": {
+    "description": "Said after what was booked from a bank movement was undone."
+  },
+  "refusalBankFeeNeeded": "The payments or the income of this movement need this fee: undo one of them first. Nothing was changed.",
+  "@refusalBankFeeNeeded": {
+    "description": "Refusal DKB04 when the fee the bank kept of money in is undone while payments or an income of the same movement use its amount."
   }
 }

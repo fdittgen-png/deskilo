@@ -3769,6 +3769,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankEntryIncome => 'Interest or other income';
 
   @override
+  String get bankEntryUndoBody =>
+      'A counter-entry of the same day takes it out of the books, and the movement is to do again. Both entries and the reason stay on record.';
+
+  @override
+  String get bankEntryUndoReasonRequired => 'Say why it is undone.';
+
+  @override
+  String bankEntryUndoTitle(String amount, String what) {
+    return 'Undo $amount as $what?';
+  }
+
+  @override
+  String bankEntryUndoTooltip(String what) {
+    return 'Undo $what';
+  }
+
+  @override
+  String get bankEntryUndone => 'Undone. The movement is to do again.';
+
+  @override
   String bankFileSaid(String file, String message) {
     return '$file: $message';
   }
@@ -44094,6 +44114,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalAppReceiptKept =>
       'A receipt is never changed or deleted: record a correction instead.';
+
+  @override
+  String get refusalBankFeeNeeded =>
+      'The payments or the income of this movement need this fee: undo one of them first. Nothing was changed.';
 
   @override
   String get refusalBankFileRefused =>

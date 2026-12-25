@@ -4816,6 +4816,39 @@
   "@bankEntryIncome": {
     "description": "What money received on the bank account is that no customer owed: interest, for example."
   },
+  "bankEntryUndoBody": "A counter-entry of the same day takes it out of the books, and the movement is to do again. Both entries and the reason stay on record.",
+  "@bankEntryUndoBody": {
+    "description": "What undoing a cost or an income booked from a bank movement does."
+  },
+  "bankEntryUndoReasonRequired": "Say why it is undone.",
+  "@bankEntryUndoReasonRequired": {
+    "description": "Under the reason when none was given for undoing what was booked from a bank movement."
+  },
+  "bankEntryUndoTitle": "Undo {amount} as {what}?",
+  "@bankEntryUndoTitle": {
+    "description": "Title of the page that asks why a cost or an income booked from a bank movement is undone; {amount} arrives formatted, {what} is the name of its category, or that it is an income.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "bankEntryUndoTooltip": "Undo {what}",
+  "@bankEntryUndoTooltip": {
+    "description": "Tooltip of the undo button beside what was booked from a bank movement; {what} is the name of its category, or that it is an income.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "bankEntryUndone": "Undone. The movement is to do again.",
+  "@bankEntryUndone": {
+    "description": "Said after what was booked from a bank movement was undone."
+  },
   "bankFileSaid": "{file}: {message}",
   "@bankFileSaid": {
     "description": "#5136 A result of a bank file import, said with the name of the file it is about. The placeholder message is a whole sentence with its full stop.",
@@ -58544,6 +58577,10 @@
   "refusalAppReceiptKept": "A receipt is never changed or deleted: record a correction instead.",
   "@refusalAppReceiptKept": {
     "description": "#3732 Refusal DKY02: an availability receipt is append-only"
+  },
+  "refusalBankFeeNeeded": "The payments or the income of this movement need this fee: undo one of them first. Nothing was changed.",
+  "@refusalBankFeeNeeded": {
+    "description": "Refusal DKB04 when the fee the bank kept of money in is undone while payments or an income of the same movement use its amount."
   },
   "refusalBankFileRefused": "The server refused the statement whole (too large, too many movements, or several currencies). Nothing was imported.",
   "@refusalBankFileRefused": {
