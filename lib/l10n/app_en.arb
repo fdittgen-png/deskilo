@@ -4849,6 +4849,60 @@
   "@bankEntryUndone": {
     "description": "Said after what was booked from a bank movement was undone."
   },
+  "bankFeeBookedNotPaid": "The fee is booked. The invoices are not paid yet. {why}",
+  "@bankFeeBookedNotPaid": {
+    "description": "Only the first of two steps went through; why says what went wrong with the second.",
+    "placeholders": {
+      "why": {
+        "type": "String",
+        "example": "Not saved: no connection"
+      }
+    }
+  },
+  "bankFeeKept": "The bank kept a fee of {amount}",
+  "@bankFeeKept": {
+    "description": "Tick in the review of a card payout: the difference between the invoices and the money that arrived is the fee of the bank. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€5.00"
+      }
+    }
+  },
+  "bankFeeLineChanged": "The movement has changed meanwhile. Review it again as it is now.",
+  "@bankFeeLineChanged": {
+    "description": "Somebody changed the bank movement after the person opened its review."
+  },
+  "bankFeeNotPaidReason": "The invoices were not paid",
+  "@bankFeeNotPaidReason": {
+    "description": "Reason kept on record when the fee is taken back in the review."
+  },
+  "bankFeePay": "{count, plural, one{Pay {count} invoice · book {fee} as {what}} other{Pay {count} invoices · book {fee} as {what}}}",
+  "@bankFeePay": {
+    "description": "Button of the review with the fee ticked: pays the invoices and books the fee under its category.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      },
+      "fee": {
+        "type": "String",
+        "example": "€5.00"
+      },
+      "what": {
+        "type": "String",
+        "example": "Bank charges"
+      }
+    }
+  },
+  "bankFeeSecondPerson": "A second person must approve a fee of this amount. Nothing was booked or paid. Without the fee the invoices can be paid in part.",
+  "@bankFeeSecondPerson": {
+    "description": "The fee is above what one person may approve alone."
+  },
+  "bankFeeTakeBack": "Take the fee back",
+  "@bankFeeTakeBack": {
+    "description": "Button: undoes the booked fee while no invoice needs it."
+  },
   "bankFileSaid": "{file}: {message}",
   "@bankFileSaid": {
     "description": "#5136 A result of a bank file import, said with the name of the file it is about. The placeholder message is a whole sentence with its full stop.",

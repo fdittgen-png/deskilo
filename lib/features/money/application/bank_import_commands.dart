@@ -348,9 +348,13 @@ class BankImportCommands {
   Future<BankLineStatus?> book(StoredBankLine line, {required String note, required String requestId, String? categoryId, String? vatRateId}) =>
       _repository.bookLine(line.id, note: _cut(note.trim(), bankSetAsideNoteWidth), requestId: requestId, categoryId: categoryId, vatRateId: vatRateId);
 
-  /// Undoes [entry] of [line] for [reason]: the movement is to do again for its amount.
+  /// Books [feeCents] the bank kept of [line], money in, under [categoryId]: the invoices may take that much more.
+  Future<BankLineStatus?> bookFee(StoredBankLine line, {required int feeCents, required String categoryId, required String requestId}) =>
+      _repository.bookLine(line.id, note: '', requestId: requestId, categoryId: categoryId, feeCents: feeCents);
+
+  /// Takes [entry] of [line] back for [reason]. The server refuses while a payment needs it.
   Future<BankLineStatus?> unbook(StoredBankLine line, BankLineEntry entry, {required String reason, required String requestId}) =>
-      _repository.unbookLine(line.id, reason: reason.trim(), requestId: requestId, entryId: entry.id);
+      _repository.unbookLine(line.id, reason: _cut(reason.trim(), bankSetAsideNoteWidth), requestId: requestId, entryId: entry.id);
 
   /// #5136 L9 -- [line], set aside or a payout's arrival, is opened again for
   /// [reason]; null when nothing was sent: it is neither, or no reason is

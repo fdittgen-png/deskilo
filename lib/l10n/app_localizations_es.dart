@@ -3828,6 +3828,41 @@ class AppLocalizationsEs extends AppLocalizations {
       'Deshecho. El movimiento vuelve a estar pendiente.';
 
   @override
+  String bankFeeBookedNotPaid(String why) {
+    return 'La comisión está contabilizada. Las facturas aún no están pagadas. $why';
+  }
+
+  @override
+  String bankFeeKept(String amount) {
+    return 'El banco retuvo una comisión de $amount';
+  }
+
+  @override
+  String get bankFeeLineChanged =>
+      'El movimiento ha cambiado entretanto. Revíselo de nuevo tal como está ahora.';
+
+  @override
+  String get bankFeeNotPaidReason => 'Las facturas no se pagaron';
+
+  @override
+  String bankFeePay(int count, String fee, String what) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pagar $count facturas · contabilizar $fee como $what',
+      one: 'Pagar $count factura · contabilizar $fee como $what',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankFeeSecondPerson =>
+      'Una comisión de este importe debe aprobarla una segunda persona. No se ha contabilizado ni pagado nada. Sin la comisión, las facturas pueden pagarse en parte.';
+
+  @override
+  String get bankFeeTakeBack => 'Anular la comisión';
+
+  @override
   String bankFileSaid(String file, String message) {
     return '$file: $message';
   }

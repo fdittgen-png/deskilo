@@ -3789,6 +3789,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankEntryUndone => 'Undone. The movement is to do again.';
 
   @override
+  String bankFeeBookedNotPaid(String why) {
+    return 'The fee is booked. The invoices are not paid yet. $why';
+  }
+
+  @override
+  String bankFeeKept(String amount) {
+    return 'The bank kept a fee of $amount';
+  }
+
+  @override
+  String get bankFeeLineChanged =>
+      'The movement has changed meanwhile. Review it again as it is now.';
+
+  @override
+  String get bankFeeNotPaidReason => 'The invoices were not paid';
+
+  @override
+  String bankFeePay(int count, String fee, String what) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pay $count invoices · book $fee as $what',
+      one: 'Pay $count invoice · book $fee as $what',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankFeeSecondPerson =>
+      'A second person must approve a fee of this amount. Nothing was booked or paid. Without the fee the invoices can be paid in part.';
+
+  @override
+  String get bankFeeTakeBack => 'Take the fee back';
+
+  @override
   String bankFileSaid(String file, String message) {
     return '$file: $message';
   }

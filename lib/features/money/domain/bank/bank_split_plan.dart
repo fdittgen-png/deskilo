@@ -88,6 +88,7 @@ class BankSplitPlan {
     this.parts = const [],
     this.isSpread = false,
     this.ownerId,
+    this.takesFee = false,
   });
 
   /// The empty plan of [line]: all of an open movement is free, what several
@@ -98,13 +99,23 @@ class BankSplitPlan {
     if (line.status == BankLineStatus.open) {
       return BankSplitPlan(currency: line.currency, freeCents: line.amountCents - line.booked.takenCents);
     }
+    // A fee booked beside the payment of one customer: that customer's credit pays together with what the fee gave.
+    final owner = line.paymentMemberId ?? line.allocations.firstOrNull?.memberId;
+    if (line.leftOnLineCents > 0 && line.booked.feeCents > 0 && (line.creditLeftCents ?? 0) > 0 && owner != null) {
+      return BankSplitPlan(
+        currency: line.currency,
+        freeCents: line.leftOnLineCents + line.creditLeftCents!,
+        isSpread: true,
+        ownerId: owner,
+      );
+    }
     if (line.leftOnLineCents > 0) {
       return BankSplitPlan(currency: line.currency, freeCents: line.leftOnLineCents, isSpread: true);
     }
     return BankSplitPlan(
       currency: line.currency,
       freeCents: line.creditLeftCents ?? line.amountCents - line.allocatedCents,
-      ownerId: line.paymentMemberId ?? line.allocations.firstOrNull?.memberId,
+      ownerId: owner,
     );
   }
 
@@ -123,10 +134,32 @@ class BankSplitPlan {
   /// not say.
   final String? ownerId;
 
+  /// The person said that the bank kept the difference as a fee: the invoices may take that much more.
+  final bool takesFee;
+
   int get appliedCents => parts.fold(0, (sum, p) => sum + p.appliedCents);
 
   /// What stays as credit of the customer, or free on the movement ([restStaysFree]); below zero when the parts take more than is free.
-  int get unallocatedCents => freeCents - appliedCents;
+  int get unallocatedCents => freeCents + feeCents - appliedCents;
+
+  /// The fee the plan books: exactly what its parts take more than is free, and nothing while [takesFee] is off.
+  int get feeCents => takesFee ? math.max(0, appliedCents - freeCents) : 0;
+
+  /// The fee that can be offered: what the chosen invoices owe together more than is free.
+  int get offeredFeeCents => math.max(0, parts.fold(0, (sum, p) => sum + p.openCents) - freeCents);
+
+  /// This plan with the fee, which pays every invoice whole, or without it: the invoices share what is free, in the
+  /// order in which they were chosen.
+  BankSplitPlan withFee({required bool taken}) {
+    var left = freeCents;
+    int share(BankPlanPart p) {
+      final cents = math.max(0, math.min(p.openCents, left));
+      left -= cents;
+      return cents;
+    }
+
+    return _with([for (final p in parts) p.withAmount(taken ? p.openCents : share(p))], takesFee: taken);
+  }
 
   bool get exceedsFree => unallocatedCents < 0;
 
@@ -167,7 +200,7 @@ class BankSplitPlan {
   /// [refusalOf] names a reason.
   BankSplitPlan add(OpenInvoice invoice, {int? amountCents}) {
     if (refusalOf(invoice) != null) return this;
-    final amount = amountCents ?? math.max(0, math.min(invoice.dueCents, unallocatedCents));
+    final amount = amountCents ?? (takesFee ? invoice.dueCents : math.max(0, math.min(invoice.dueCents, unallocatedCents)));
     return _with([...parts, BankPlanPart.of(invoice, amount)]);
   }
 
@@ -183,15 +216,19 @@ class BankSplitPlan {
       if (p.invoiceId == invoiceId) p.withAmount(cents) else p,
   ]);
 
+  /// This plan on [line], the movement read again: the same invoices with the same amounts over what is free now.
+  BankSplitPlan on(StoredBankLine line) => BankSplitPlan.of(line)._with(parts);
+
   /// This plan without its parts: another customer starts from nothing.
   BankSplitPlan cleared() => _with(const []);
 
-  /// This plan with [next] as its parts.
-  BankSplitPlan _with(List<BankPlanPart> next) => BankSplitPlan(
+  /// This plan with [next] as its parts; the fee goes with the difference it explains.
+  BankSplitPlan _with(List<BankPlanPart> next, {bool? takesFee}) => BankSplitPlan(
     currency: currency,
     freeCents: freeCents,
     parts: List.unmodifiable(next),
     isSpread: isSpread,
     ownerId: ownerId,
+    takesFee: (takesFee ?? this.takesFee) && next.fold(0, (sum, p) => sum + p.appliedCents) > freeCents,
   );
 }
