@@ -19344,6 +19344,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get exportSheetNameInvoiceLines => 'Rechnungszeilen';
 
   @override
+  String get exportSheetNameInvoiceLinkDeliveries =>
+      'An verknüpfte Kunden zugestellt';
+
+  @override
   String get exportSheetNameInvoiceMatches => 'Rechnungsausgleich';
 
   @override

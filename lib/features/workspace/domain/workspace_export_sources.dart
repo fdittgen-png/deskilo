@@ -490,7 +490,7 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('book_mappings'),
   ExportSource.everyColumn('book_periods'),
   ExportSource.everyColumn('vat_declarations'),
-  ExportSource.everyColumn('einvoice_inbox'), ExportSource.everyColumn('einvoice_deliveries'),
+  ExportSource.everyColumn('einvoice_inbox'), ExportSource.everyColumn('einvoice_deliveries'), ExportSource.everyColumn('invoice_link_deliveries'),
   ExportSource.everyColumn('guest_participations'),
   ExportSource.everyColumn('rights_requests'),
   // #4674 — the requests the money commands answered once, to whoever holds workspaceSettings.

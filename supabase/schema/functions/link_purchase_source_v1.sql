@@ -66,7 +66,7 @@ begin
   insert into public.purchase_sources
     (workspace_id, purchase_id, source_kind, source_id, role, original_hash,
      original_reference, linked_by)
-  values (p_workspace_id, v_doc.id, 'inbox', v_inbox.id, 'evidence', v_inbox.document_hash,
+  values (p_workspace_id, v_doc.id, 'inbox', v_inbox.id, 'evidence', coalesce(v_inbox.document_hash, ''),
           left(v_inbox.invoice_number, 200), v_me)
   on conflict (workspace_id, source_kind, source_id) do nothing;
   v_result := jsonb_build_object('purchase_id', v_doc.id, 'source_kind', 'inbox',

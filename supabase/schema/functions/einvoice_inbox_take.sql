@@ -8,6 +8,7 @@ CREATE OR REPLACE FUNCTION public.einvoice_inbox_take(p_workspace_id uuid, p_syn
 AS $function$
 declare
   v_hash text := encode(sha256(convert_to(p_xml, 'UTF8')), 'hex');
+  v_linked uuid;
 begin
   if not public.feature_effective(p_workspace_id, 'einvoiceCustomerDelivery') then
     raise exception 'e-invoicing is switched off in this space' using errcode = 'DKI14', detail = 'feature_off';
@@ -26,21 +27,30 @@ begin
     outcome := 'totals_differ';
     return;
   end if;
+  select e.id into v_linked from public.einvoice_inbox_same_number(p_workspace_id, p_parsed, null) e
+   where e.source_xml is null and public.einvoice_inbox_same_content(e, p_parsed) order by e.id limit 1;
   if p_compare then
     outcome := public.einvoice_aside_reason(p_workspace_id, p_parsed);
-    if outcome is not null then return; end if;
+    -- here already as the linked business's own delivery: this file is its original
+    if outcome is not null and not (outcome = 'already_here' and v_linked is not null) then return; end if;
+  end if;
+  outcome := 'stored';
+  if v_linked is not null then
+    update public.einvoice_inbox set syntax = p_syntax, source_xml = p_xml, document_hash = v_hash where id = v_linked;
+    inbox_id := v_linked;
+    return;
   end if;
   insert into public.einvoice_inbox
     (workspace_id, syntax, document_hash, source_xml, document_type, invoice_number, issue_date, due_date, currency,
-     supplier_name, supplier_vat_id, supplier_endpoint, net_cents, tax_cents, gross_cents)
+     supplier_name, supplier_vat_id, supplier_endpoint, net_cents, tax_cents, gross_cents, check_reason)
   values
     (p_workspace_id, p_syntax, v_hash, p_xml, coalesce(nullif(p_parsed ->> 'document_type', ''), '380'),
      p_parsed ->> 'number', (p_parsed ->> 'issue_date')::date, nullif(p_parsed ->> 'due_date', '')::date,
      p_parsed ->> 'currency', p_parsed ->> 'supplier_name', coalesce(p_parsed ->> 'supplier_vat_id', ''),
      coalesce(p_parsed ->> 'supplier_endpoint', ''), (p_parsed ->> 'net_cents')::bigint,
-     (p_parsed ->> 'tax_cents')::bigint, (p_parsed ->> 'gross_cents')::bigint)
+     (p_parsed ->> 'tax_cents')::bigint, (p_parsed ->> 'gross_cents')::bigint,
+     case when exists (select 1 from public.einvoice_inbox_same_number(p_workspace_id, p_parsed, null)) then 'same_number' end)
   returning id into inbox_id;
   perform public.supplier_link_source('einvoice_inbox', inbox_id);
-  outcome := 'stored';
 end;
 $function$

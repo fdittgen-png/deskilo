@@ -19269,6 +19269,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get exportSheetNameInvoiceLines => 'Líneas de factura';
 
   @override
+  String get exportSheetNameInvoiceLinkDeliveries =>
+      'Entregas a clientes vinculados';
+
+  @override
   String get exportSheetNameInvoiceMatches => 'Liquidación de facturas';
 
   @override

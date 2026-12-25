@@ -10439,6 +10439,7 @@
   "exportSheetNameGuestParticipations": "Visite di ospiti",
   "exportSheetNameInvoiceDunningHolds": "Solleciti sospesi",
   "exportSheetNameInvoiceLines": "Righe di fattura",
+  "exportSheetNameInvoiceLinkDeliveries": "Consegne ai clienti collegati",
   "exportSheetNameInvoiceMatches": "Saldo delle fatture",
   "exportSheetNameInvoiceReminders": "Solleciti",
   "exportSheetNameLeaseSettlements": "Conguagli di locazione",

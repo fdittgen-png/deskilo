@@ -259,6 +259,10 @@
   "@exportSheetNameEinvoiceDeliveries": {
     "description": "exportSheetName: the label for case 'einvoice_deliveries', the documents the e-invoicing platform handed over."
   },
+  "exportSheetNameInvoiceLinkDeliveries": "Delivered to linked customers",
+  "@exportSheetNameInvoiceLinkDeliveries": {
+    "description": "exportSheetName: the label for case 'invoice_link_deliveries', which invoices reached a linked customer."
+  },
   "exportSheetNameGuestParticipations": "Guest visits",
   "@exportSheetNameGuestParticipations": {
     "description": "#3485 exportSheetName: the label for case 'guest_participations'."

@@ -10439,6 +10439,7 @@
   "exportSheetNameGuestParticipations": "Gästebesuche",
   "exportSheetNameInvoiceDunningHolds": "Mahnsperren",
   "exportSheetNameInvoiceLines": "Rechnungszeilen",
+  "exportSheetNameInvoiceLinkDeliveries": "An verknüpfte Kunden zugestellt",
   "exportSheetNameInvoiceMatches": "Rechnungsausgleich",
   "exportSheetNameInvoiceReminders": "Mahnungen",
   "exportSheetNameLeaseSettlements": "Mietabrechnungen",
