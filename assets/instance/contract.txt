@@ -5672,7 +5672,7 @@ routine public.einvoice_delivery_xml(p_delivery einvoice_deliveries) -> text | f
 routine public.einvoice_document_accepted(p_phase text, p_verdict jsonb) -> boolean | function | invoker | immutable | exec:service_role | body:eafb190010a5
 routine public.einvoice_entry_accounts(p_entry einvoice_inbox) -> text[] | function | invoker | stable | exec:service_role | body:d9d16a06a10c
 routine public.einvoice_entry_credited_bill(p_entry einvoice_inbox) -> uuid | function | definer | stable | exec:service_role | body:7472c4ed9ff5
-routine public.einvoice_entry_follow_approval() -> trigger | function | definer | volatile | exec:service_role | body:8ff2229d2b86
+routine public.einvoice_entry_follow_approval() -> trigger | function | definer | volatile | exec:service_role | body:b9a7bc154dec
 routine public.einvoice_entry_follow_link() -> trigger | function | definer | volatile | exec:service_role | body:7d298ebf7285
 routine public.einvoice_entry_held(p_entry einvoice_inbox, p_event_id uuid) -> boolean | function | definer | stable | exec:service_role | body:772effa265d1
 routine public.einvoice_entry_order(p_entry einvoice_inbox) -> jsonb | function | definer | stable | exec:service_role | body:048061d7c3ce

@@ -13,8 +13,9 @@
 --   * One invoice that comes from the seller and as a file is one entry, whichever is first.
 --   * einvoice_inbox_entry_v1 reads one entry with what a purchase of it needs: the supplier, the order it names, the bill a
 --     credit note lowers, and whether the account to pay to is the one of this supplier's last bill.
---   * take_over_einvoice_v1 makes one draft of an entry and links it, however many ask. A delivered entry in a purchase is
---     decided with it: matched with its approval, and not rejected or matched otherwise meanwhile. my_waiting_v1 counts the delivered entries for whoever may see and decide them.
+--   * take_over_einvoice_v1 makes one draft of an entry and links it, however many ask. A delivered entry in a
+--     draft or waiting purchase is not rejected or matched otherwise; the approval matches those that were in it when it was
+--     handed in. my_waiting_v1 counts the delivered entries for whoever may see and decide them.
 --
 -- Nothing is posted, approved or paid here: a person of the buyer decides.
 
@@ -648,8 +649,9 @@ returns boolean language sql stable security definer set search_path = '' as $fn
 $fn$;
 revoke execute on function public.einvoice_entry_held(public.einvoice_inbox, uuid) from public, anon, authenticated;
 
--- With the approval of a purchase its delivered entries are matched, by whoever approved it. An entry that was rejected, or
--- matched with an expense that is not this purchase's, refuses the approval. A file alone stays as it is.
+-- With the approval of a purchase the delivered entries that were in it when it was handed in are matched, by whoever approved
+-- it. One linked later stays received and is decided on its own. An entry that was rejected, or matched with an expense that is
+-- not this purchase's, refuses the approval. A file alone stays as it is.
 create or replace function public.einvoice_entry_follow_approval()
 returns trigger language plpgsql security definer set search_path = '' as $fn$
 declare
@@ -669,7 +671,9 @@ begin
                             'the invoice of this purchase was already decided');
     end if;
     update public.einvoice_inbox set status = 'matched', decided_by = new.decided_by_member_id, decided_at = now()
-     where id = v_entry.id and status = 'received';
+     where id = v_entry.id and status = 'received'
+       and not exists (select 1 from public.purchase_sources s
+                        where s.purchase_id = new.id and s.source_kind = 'inbox' and s.source_id = v_entry.id and s.linked_after_draft);
   end loop;
   return null;
 end;

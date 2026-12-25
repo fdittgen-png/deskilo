@@ -23,7 +23,9 @@ begin
                             'the invoice of this purchase was already decided');
     end if;
     update public.einvoice_inbox set status = 'matched', decided_by = new.decided_by_member_id, decided_at = now()
-     where id = v_entry.id and status = 'received';
+     where id = v_entry.id and status = 'received'
+       and not exists (select 1 from public.purchase_sources s
+                        where s.purchase_id = new.id and s.source_kind = 'inbox' and s.source_id = v_entry.id and s.linked_after_draft);
   end loop;
   return null;
 end;
