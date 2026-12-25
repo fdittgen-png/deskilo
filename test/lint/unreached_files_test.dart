@@ -15,6 +15,15 @@ import '../../tool/dead_code/scan.dart';
 
 /// Path → who reads it, or the issue that wires it in or removes it.
 const Map<String, String> _reviewed = {
+  // What each switch does when it is off: the lint feature_when_off_test.dart reads it until the Features page prints it.
+  'lib/features/workspace/domain/feature_when_off.dart': 'test/lint/feature_when_off_test.dart',
+  'lib/features/workspace/domain/feature_when_off_billing.dart': 'test/lint/feature_when_off_test.dart',
+  'lib/features/workspace/domain/feature_when_off_buying.dart': 'test/lint/feature_when_off_test.dart',
+  'lib/features/workspace/domain/feature_when_off_kind.dart': 'test/lint/feature_when_off_test.dart',
+  'lib/features/workspace/domain/feature_when_off_people.dart': 'test/lint/feature_when_off_test.dart',
+  'lib/features/workspace/domain/feature_when_off_places.dart': 'test/lint/feature_when_off_test.dart',
+  'lib/features/workspace/domain/feature_when_off_space.dart': 'test/lint/feature_when_off_test.dart',
+  'lib/features/workspace/domain/feature_when_off_trade.dart': 'test/lint/feature_when_off_test.dart',
   'lib/core/diagnostics/doctor_support.dart':
       'tool/instance/support_doctor.dart',
   'lib/core/instance/mcp_auth_checks.dart':
