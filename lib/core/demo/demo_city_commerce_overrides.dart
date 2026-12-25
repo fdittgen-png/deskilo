@@ -27,9 +27,11 @@ import '../../features/workspace/providers/sales_kpi_providers.dart';
 import '../../features/workspace/providers/vendor_kpi_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../settings/active_settings.dart';
+import '../time/clock.dart';
 import 'data/customer_kpi_repository.dart';
 import 'data/demo_orders_domain.dart' show defaultDeliveryModeOf, orderDiscountMost, partialDeliveryOfBusiness;
 import 'data/fake_billing_customers.dart' show FakeBillingCustomerRepository;
+import 'data/fake_billing_party_links.dart' show FakeLinkedInvoices;
 import 'data/fake_business_payables.dart';
 import 'data/fake_business_receivables.dart';
 import 'data/fake_customer_quotes.dart';
@@ -125,6 +127,15 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
       demoBusinessLinks(fixture); // its decisions make the opposite link too
       return demoBillingPartyLinks(fixture);
     }),
+    // an issued invoice of a linked customer goes straight to that business
+    linkedInvoiceRepositoryProvider.overrideWith(
+      (ref) => FakeLinkedInvoices(
+        workspaceId: () => ref.read(currentWorkspaceProvider).value?.id,
+        invoicesOf: (id) => fixture.space(DemoSpaceKey.of(id)).money.invoiceQueries.fetchInvoices(id),
+        linksOf: (id) => ref.read(billingPartyLinkRepositoryProvider).linksOf(id),
+        now: () => ref.read(clockProvider).now(),
+      ),
+    ),
     businessLinkRepositoryProvider.overrideWith((ref) => demoBusinessLinks(fixture)),
     // #4690 -- the teachers' and suppliers' links, the same way: one set.
     partyLinkRepositoryProvider.overrideWith((ref) {

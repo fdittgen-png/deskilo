@@ -2,6 +2,8 @@
 //
 // The sheet of the one press: it says which documents will be made and makes them. When a step does not go through, it says
 // what stands, what is missing and why, and its button makes the rest.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -26,6 +28,7 @@ import '../../providers/payment_term_profile_providers.dart';
 import '../../providers/standalone_invoice_providers.dart';
 import '../quotes/quote_text.dart' show quoteAmount;
 import '../standalone/standalone_missing_text.dart';
+import '../widgets/linked_delivery.dart';
 import 'order_invoice_sheet.dart';
 import 'order_text.dart';
 
@@ -126,6 +129,9 @@ class _AllAtOnceSheetState extends ConsumerState<_AllAtOnceSheet> {
   /// Whether a press was answered: what stands by then is no longer done differently from here.
   bool _pressed = false;
 
+  /// Whether the invoice goes straight to a linked customer.
+  final _straight = LinkedDeliveryChoice();
+
   late final _run = DeliverAndInvoice(
     workspaceId: widget.terms.workspaceId,
     orders: ref.read(customerOrderCommandProvider),
@@ -140,7 +146,11 @@ class _AllAtOnceSheetState extends ConsumerState<_AllAtOnceSheet> {
   /// Makes what is missing and reads everything it touched again; the sentence to show when something still is.
   Future<String?> _press() async {
     final saves = SavedTables(ref, const ['customer_quotes', 'customer_orders', 'goods_deliveries', 'invoices']);
+    final delivery = LinkedDeliveryRun(ref, context, _straight);
     final answer = await _run.go();
+    if ((answer, widget.terms.memberId) case (AtOnceDone(invoice: QuoteConverted(:final invoiceId)), final memberId?)) {
+      unawaited(delivery.deliver({memberId: invoiceId}));
+    }
     widget.onAnswer(answer);
     await saves.readAgain();
     if (!mounted) return null;
@@ -175,6 +185,11 @@ class _AllAtOnceSheetState extends ConsumerState<_AllAtOnceSheet> {
       onSubmit: _press,
       builder: (context, _) => [
         Text(_said(context), key: const ValueKey('at-once-said')),
+        LinkedDeliveryLine(
+          workspaceId: widget.terms.workspaceId,
+          memberId: widget.terms.memberId,
+          choice: _straight,
+        ),
         const FormGap(),
         if (!_pressed)
           TextButton(

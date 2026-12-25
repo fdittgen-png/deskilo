@@ -1,0 +1,10 @@
+{
+  "linkedDeliveryTo": "Va direttamente a {business}",
+  "linkedDelivered": "Consegnata a {business}",
+  "linkedDeliveryNoPurchases": "{business} non riceve fatture qui",
+  "linkedDeliveryNoLink": "Non consegnata: le due aziende non sono collegate in entrambe le direzioni",
+  "linkedDeliveryCopy": "Non consegnata: la copia di un’azienda non consegna nulla",
+  "linkedDeliveryNotDelivered": "Non consegnata",
+  "linkedDeliverySendAgain": "Invia di nuovo",
+  "linkedDeliveryCount": "{done, plural, =0{Nessuna fattura consegnata} one{{done} fattura consegnata} other{{done} fatture consegnate}}"
+}

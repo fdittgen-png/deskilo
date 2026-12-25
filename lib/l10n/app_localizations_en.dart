@@ -30844,6 +30844,47 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String linkedDelivered(String business) {
+    return 'Delivered to $business';
+  }
+
+  @override
+  String get linkedDeliveryCopy =>
+      'Not delivered: a copy of a business delivers nothing';
+
+  @override
+  String linkedDeliveryCount(int done) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done invoices delivered',
+      one: '$done invoice delivered',
+      zero: 'No invoice delivered',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get linkedDeliveryNoLink =>
+      'Not delivered: the two businesses are not linked both ways';
+
+  @override
+  String linkedDeliveryNoPurchases(String business) {
+    return '$business does not take invoices here';
+  }
+
+  @override
+  String get linkedDeliveryNotDelivered => 'Not delivered';
+
+  @override
+  String get linkedDeliverySendAgain => 'Send again';
+
+  @override
+  String linkedDeliveryTo(String business) {
+    return 'Goes straight to $business';
+  }
+
+  @override
   String get linkedDetailsChanged =>
       'This supplier was changed in the meantime. Compare the details again.';
 

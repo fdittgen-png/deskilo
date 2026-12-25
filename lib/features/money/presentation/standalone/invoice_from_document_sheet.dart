@@ -9,6 +9,8 @@
 // invoice whatever the request, a second tap is the same attempt, and a lost
 // answer is looked up in the document before anything is offered. The document
 // gives the sheet its commands, its words and the keys of its controls.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -30,6 +32,7 @@ import '../../providers/business_day_provider.dart';
 import '../../providers/money_providers.dart' show invoicesProvider;
 import '../../providers/payment_term_profile_providers.dart';
 import '../../providers/standalone_invoice_providers.dart';
+import '../widgets/linked_delivery.dart';
 import 'previewed_document_card.dart';
 import 'standalone_missing_text.dart';
 
@@ -255,12 +258,17 @@ class _InvoiceFromDocumentState
   Future<void> _issue() async {
     final prep = _attempt.basis;
     if (prep == null || !_canIssue(_state.value)) return;
+    _delivery = LinkedDeliveryRun(ref, context, _straight);
     final outcome = await _attempt.issue(
       send: (requestId) => _source.issue(ref, prep, requestId),
       look: (requestId, unknown) => _source.look(ref, unknown),
     );
     _arrive(outcome);
   }
+
+  /// Whether the invoice goes straight to a linked customer, and the delivery of the last press of Issue.
+  final _straight = LinkedDeliveryChoice();
+  LinkedDeliveryRun? _delivery;
 
   Future<void> _look() async => _arrive(await _attempt.lookAgain());
 
@@ -270,6 +278,7 @@ class _InvoiceFromDocumentState
     _source.settled(ref);
     switch (outcome) {
       case CommandDone(:final value):
+        if (_source.terms.memberId case final memberId?) unawaited(_delivery?.deliver({memberId: value.invoiceId}));
         // The page that opens next looks the invoice up in this list, which the menu's count keeps from before.
         ref.invalidate(invoicesProvider);
         // the invoice exists: nothing entered here is lost any more
@@ -395,6 +404,12 @@ class _InvoiceFromDocumentState
               : (v) => _set(s.copy(reviewed: v)),
         ),
       ],
+      LinkedDeliveryLine(
+        workspaceId: _source.terms.workspaceId,
+        memberId: _source.terms.memberId,
+        choice: _straight,
+        enabled: !_attempt.busy && !_attempt.isUnknown,
+      ),
       const FormGap(),
       FilledButton(
         key: _key('issue'),

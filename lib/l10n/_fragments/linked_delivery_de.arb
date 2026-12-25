@@ -1,0 +1,10 @@
+{
+  "linkedDeliveryTo": "Geht direkt an {business}",
+  "linkedDelivered": "Zugestellt an {business}",
+  "linkedDeliveryNoPurchases": "{business} nimmt hier keine Rechnungen an",
+  "linkedDeliveryNoLink": "Nicht zugestellt: Die beiden Betriebe sind nicht in beide Richtungen verknüpft",
+  "linkedDeliveryCopy": "Nicht zugestellt: Die Kopie eines Betriebs stellt nichts zu",
+  "linkedDeliveryNotDelivered": "Nicht zugestellt",
+  "linkedDeliverySendAgain": "Erneut senden",
+  "linkedDeliveryCount": "{done, plural, =0{Keine Rechnung zugestellt} one{{done} Rechnung zugestellt} other{{done} Rechnungen zugestellt}}"
+}

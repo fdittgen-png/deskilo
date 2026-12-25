@@ -7,6 +7,8 @@
 // request id; until it is known a new send is the same attempt, which the server
 // answers with the credit note already made: it never credits twice. Every bound
 // checked here is checked again by the server.
+import 'dart:async';
+
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -31,6 +33,7 @@ import '../../providers/standalone_invoice_providers.dart';
 import '../report_strings_l10n.dart';
 import '../standalone/line_unit_text.dart';
 import '../widgets/command_unknown_dialog.dart';
+import '../widgets/linked_delivery.dart';
 import 'credit_note_check_view.dart';
 import 'credit_note_choice_fields.dart';
 import 'credit_note_held.dart';
@@ -288,6 +291,7 @@ class InvoiceCreditNoteSheet {
       if (!_step.context.mounted) return null;
       if (!_outstanding.isSignedIn(_step)) return l10n.payBackAccountUnconfirmed;
     }
+    _delivery = LinkedDeliveryRun(_step, _step.context, _straight);
     _outstanding[invoice.id] = (attempt: attempt, figures: _figures, choices: choices);
     final outcome = await _settle(attempt, await _issuance.issue(attempt));
     if (outcome == null) {
@@ -329,6 +333,7 @@ class InvoiceCreditNoteSheet {
     switch (outcome) {
       case CommandDone(:final value):
         _outstanding.remove(invoice.id);
+        unawaited(_delivery?.deliver({invoice.memberId: value.invoiceId}));
         final context = _step.context;
         if (context.mounted) {
           _step.invalidate(invoicesProvider);
@@ -359,6 +364,10 @@ class InvoiceCreditNoteSheet {
         return l10n.invoiceCreditNoteUnknown;
     }
   }
+
+  /// Whether the credit note goes straight to a linked customer, and the delivery of the last press of Issue.
+  final _straight = LinkedDeliveryChoice();
+  LinkedDeliveryRun? _delivery;
 
   /// Fills every line with what is left of it.
   void _creditAll(VoidCallback refresh) {
@@ -437,6 +446,8 @@ class InvoiceCreditNoteSheet {
         figures: _figures,
       ),
     ),
+    LinkedDeliveryLine(
+      workspaceId: invoice.workspaceId, memberId: invoice.memberId, choice: _straight, enabled: !_asking && !_unknown),
     if (!_unknown) ...[
       const FormGap(),
       Align(

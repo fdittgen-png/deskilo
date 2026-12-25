@@ -47557,6 +47557,54 @@ abstract class AppLocalizations {
   /// **'Linked with {business}'**
   String linkedBusinessWith(String business);
 
+  /// The other business has the invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered to {business}'**
+  String linkedDelivered(String business);
+
+  /// Why an invoice was not delivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Not delivered: a copy of a business delivers nothing'**
+  String get linkedDeliveryCopy;
+
+  /// The result of several invoices issued in one go; those not delivered are named below it.
+  ///
+  /// In en, this message translates to:
+  /// **'{done, plural, =0{No invoice delivered} one{{done} invoice delivered} other{{done} invoices delivered}}'**
+  String linkedDeliveryCount(int done);
+
+  /// Why an invoice was not delivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Not delivered: the two businesses are not linked both ways'**
+  String get linkedDeliveryNoLink;
+
+  /// The invoice was not delivered; it is sent as a PDF as ever.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} does not take invoices here'**
+  String linkedDeliveryNoPurchases(String business);
+
+  /// No answer, or an error; Send again stands beside it.
+  ///
+  /// In en, this message translates to:
+  /// **'Not delivered'**
+  String get linkedDeliveryNotDelivered;
+
+  /// Sends the invoice to the linked business once more.
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get linkedDeliverySendAgain;
+
+  /// The ticked line of the check step of an invoice: once issued it goes to the linked business.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes straight to {business}'**
+  String linkedDeliveryTo(String business);
+
   /// Use theirs was refused: somebody changed the supplier since it was read.
   ///
   /// In en, this message translates to:

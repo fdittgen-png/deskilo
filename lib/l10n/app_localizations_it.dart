@@ -31104,6 +31104,47 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String linkedDelivered(String business) {
+    return 'Consegnata a $business';
+  }
+
+  @override
+  String get linkedDeliveryCopy =>
+      'Non consegnata: la copia di un’azienda non consegna nulla';
+
+  @override
+  String linkedDeliveryCount(int done) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done fatture consegnate',
+      one: '$done fattura consegnata',
+      zero: 'Nessuna fattura consegnata',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get linkedDeliveryNoLink =>
+      'Non consegnata: le due aziende non sono collegate in entrambe le direzioni';
+
+  @override
+  String linkedDeliveryNoPurchases(String business) {
+    return '$business non riceve fatture qui';
+  }
+
+  @override
+  String get linkedDeliveryNotDelivered => 'Non consegnata';
+
+  @override
+  String get linkedDeliverySendAgain => 'Invia di nuovo';
+
+  @override
+  String linkedDeliveryTo(String business) {
+    return 'Va direttamente a $business';
+  }
+
+  @override
   String get linkedDetailsChanged =>
       'Questo fornitore è stato modificato nel frattempo. Confronti di nuovo i dati.';
 

@@ -9,6 +9,8 @@
 import 'dart:async';
 
 
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+
 import '../demo_table.dart';
 import 'fake_business_links.dart';
 
@@ -459,4 +461,30 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository, Fake
     if (i < 0) _refuse(BillingPartyLinkRefusalKind.unknown);
     return i;
   }
+}
+
+/// The Demo's deliveries to linked businesses: the server's rules over the visitor's own invoices and links.
+class FakeLinkedInvoices implements LinkedInvoiceRepository {
+  /// Reads the open business with [workspaceId], its invoices with [invoicesOf] and its customers' links with [linksOf].
+  FakeLinkedInvoices({required this.workspaceId, required this.invoicesOf, required this.linksOf, required this.now});
+
+  final String? Function() workspaceId;
+  final Future<List<Invoice>> Function(String workspaceId) invoicesOf;
+  final Future<List<BillingPartyLink>> Function(String workspaceId) linksOf;
+  final DateTime Function() now;
+
+  final Map<String, Map<String, DateTime>> _delivered = {};
+
+  @override
+  Future<LinkedDeliveryState> deliver(String invoiceId, String requestId) async {
+    final space = workspaceId();
+    final invoice = space == null ? null : (await invoicesOf(space)).where((i) => i.id == invoiceId).firstOrNull;
+    if (space == null || invoice == null || invoice.isVoided) throw StateError('unknown invoice');
+    if (!confirmedLinks(await linksOf(space)).containsKey(invoice.memberId)) return LinkedDeliveryState.noLink;
+    (_delivered[space] ??= {}).putIfAbsent(invoiceId, now);
+    return LinkedDeliveryState.delivered;
+  }
+
+  @override
+  Future<Map<String, DateTime>?> deliveriesOf(String workspaceId) async => {...?_delivered[workspaceId]};
 }
