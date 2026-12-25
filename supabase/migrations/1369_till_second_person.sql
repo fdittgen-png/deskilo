@@ -7,13 +7,15 @@
 -- A second person at the till. A business may ask for one before money is given back, or before a till is closed with a
 -- cash difference: never (as delivered), always, or above a limit of its own. The second person enters their PIN at the
 -- till of the one who asks. Where only one person holds the right, that person decides alone and the log says so.
---   settings                              counter.refund_second_person and counter.difference_second_person, each with its limit.
+--   settings                              counter.refund_second_person and counter.difference_second_person, each with its limit;
+--                                         security.till_approval_minutes, how long an approval may be used.
 --   counter_second_person_approvals       each approval asked for at the till, and each wrong PIN.
 --   counter_approver_answer               the one check of an approver and their PIN, for discounts, refunds and closes.
 --   counter_second_person                 whether the action may go through; the approval is used up in the same transaction.
 --   counter_second_person_approvers_v1    whom the till may ask.
 --   counter_second_person_approve_v1      the PIN of the second person, for one request and one amount.
---   counter_refund_v1, counter_session_close_v1   take the approval as an optional last parameter.
+--   counter_refund_v1, counter_invoice_payment_reverse_v1, counter_session_close_v1   take the approval as an optional
+--                                         last parameter. A payment of an invoice taken back counts as a refund does.
 
 -- ── settings ─────────────────────────────────────────────────────────────────
 -- BEGIN GENERATED SEED (dart run tool/build_settings_seed.dart)
@@ -21,10 +23,11 @@ insert into public.setting_definitions
   (key, type, default_value, min_value, max_value, unit, group_key, scopes,
    edit_permission, floor_value, editable, choices, source, note)
 values
-('counter.refund_second_person', 'enum', '"off"'::jsonb, null, null, '', 'business', array['workspace'], 'workspaceSettings', null, true, '["off","always","above"]'::jsonb, 'second person at the till', 'Whether a refund at the till needs a second person who enters their PIN: off = never, always = each refund, above = once more than the limit is given back for one sale, over all its corrections.'),
+('counter.refund_second_person', 'enum', '"off"'::jsonb, null, null, '', 'business', array['workspace'], 'workspaceSettings', null, true, '["off","always","above"]'::jsonb, 'second person at the till', 'Whether a refund at the till needs a second person who enters their PIN: off = never, always = each refund, above = once more than the limit is given back for one sale, over all its corrections. A payment of an invoice taken back at the till counts as a refund.'),
 ('counter.refund_second_person_limit_minor', 'int', '0'::jsonb, 0, 100000000, 'currency units', 'business', array['workspace'], 'workspaceSettings', null, true, null, 'second person at the till', 'With "above": the amount, in minor units of the business currency (cents), up to which money is given back for one sale without a second person. A refund of exactly this amount needs none.'),
 ('counter.difference_second_person', 'enum', '"off"'::jsonb, null, null, '', 'business', array['workspace'], 'workspaceSettings', null, true, '["off","always","above"]'::jsonb, 'second person at the till', 'Whether a till closed with a cash difference needs a second person who enters their PIN: off = never, always = each difference, above = a difference larger than the limit, too much or too little.'),
-('counter.difference_second_person_limit_minor', 'int', '0'::jsonb, 0, 100000000, 'currency units', 'business', array['workspace'], 'workspaceSettings', null, true, null, 'second person at the till', 'With "above": the cash difference, in minor units of the business currency (cents), up to which a till is closed without a second person. A difference of exactly this amount needs none.')
+('counter.difference_second_person_limit_minor', 'int', '0'::jsonb, 0, 100000000, 'currency units', 'business', array['workspace'], 'workspaceSettings', null, true, null, 'second person at the till', 'With "above": the cash difference, in minor units of the business currency (cents), up to which a till is closed without a second person. A difference of exactly this amount needs none.'),
+('security.till_approval_minutes', 'duration', '10'::jsonb, 1, 60, 'minutes', 'security', array['platform'], 'workspaceSettings', null, true, null, 'second person at the till', 'Minutes the approval of a second person for a refund or a cash difference at the till may be used.')
 on conflict (key) do nothing;
 -- END GENERATED SEED
 
@@ -65,6 +68,9 @@ insert into public.export_tables (table_name, required_permission) values
 
 -- who agreed stays with the refund and with the closed till
 alter table public.counter_refunds
+  add column approved_by_member_id uuid references public.members(id) on delete set null,
+  add column decided_alone boolean not null default false;
+alter table public.counter_payment_reversals
   add column approved_by_member_id uuid references public.members(id) on delete set null,
   add column decided_alone boolean not null default false;
 alter table public.counter_till_sessions
@@ -156,7 +162,7 @@ begin
   -- the update holds the row: a second request with the same approval waits here and then finds it used
   update public.counter_second_person_approvals a set used_at = now()
    where a.id = p_approval_id and a.workspace_id = p_workspace_id and a.outcome = 'approved' and a.used_at is null
-     and a.decided_at > now() - interval '10 minutes'
+     and a.decided_at > now() - make_interval(mins => (public.setting_value(null, 'security.till_approval_minutes') #>> '{}')::int)
      and a.action = p_action and coalesce(a.receipt_id, a.session_id) = p_subject_id and a.request_id = p_request_id
      and a.amount_minor = p_amount_minor and a.measured_minor = p_measured_minor and a.asked_by_member_id = p_member_id
   returning a.approver_member_id into v_approver;
@@ -223,7 +229,7 @@ revoke execute on function public.counter_second_person_approvers_v1(uuid, text)
 grant execute on function public.counter_second_person_approvers_v1(uuid, text) to authenticated;
 
 -- The PIN of the second person p_approver_member_id for the request p_request_id: the refund of p_amount_minor on the
--- correction p_subject_id, or the close of the session p_subject_id counted at p_amount_minor. Answers the approval's id,
+-- correction p_subject_id, the payment of an invoice p_subject_id taken back, or the close of the session p_subject_id counted at p_amount_minor. Answers the approval's id,
 -- or not_allowed, wrong_pin or locked; never the difference, nor whether one was needed.
 create function public.counter_second_person_approve_v1(p_workspace_id uuid, p_request_id uuid, p_action text, p_subject_id uuid,
   p_amount_minor bigint, p_approver_member_id uuid, p_pin text)
@@ -231,7 +237,7 @@ returns jsonb language plpgsql security definer set search_path to 'public' as $
 declare
   v_right text := public.counter_second_person_right(p_action);
   v_me uuid;
-  v_correction public.counter_receipts;
+  v_receipt public.counter_receipts;
   v_session public.counter_till_sessions;
   v_measured bigint;
   v_answer text;
@@ -250,11 +256,13 @@ begin
     perform public.refuse('DKL02', '{"reason": "second_person_shape"}'::jsonb, 'an approval names its request, what it is for, the amount and the second person');
   end if;
   if p_action = 'refund' then
-    select * into v_correction from public.counter_receipts x where x.id = p_subject_id and x.workspace_id = p_workspace_id;
-    if v_correction.id is null or v_correction.kind <> 'correction' or v_correction.state <> 'finalized' then
-      raise exception 'a refund follows a finalized correction' using errcode = 'DKL04';
+    -- the receipt says what is given back: a correction pays back a sale, a payment of an invoice goes back whole
+    select * into v_receipt from public.counter_receipts x where x.id = p_subject_id and x.workspace_id = p_workspace_id;
+    if v_receipt.id is null or v_receipt.kind not in ('correction', 'payment') or v_receipt.state <> 'finalized' then
+      raise exception 'a refund follows a finalized correction or a payment of an invoice' using errcode = 'DKL04';
     end if;
-    v_measured := public.counter_sale_given_back(v_correction) + p_amount_minor;
+    v_measured := case v_receipt.kind when 'payment' then v_receipt.total_minor
+                    else public.counter_sale_given_back(v_receipt) + p_amount_minor end;
   else
     select * into v_session from public.counter_till_sessions s where s.id = p_subject_id and s.workspace_id = p_workspace_id;
     if v_session.id is null or v_session.state <> 'open' then
@@ -275,7 +283,7 @@ begin
   end if;
   insert into public.counter_second_person_approvals (workspace_id, action, receipt_id, session_id, request_id, amount_minor,
                                                       measured_minor, approver_member_id, asked_by_member_id, outcome)
-  values (p_workspace_id, p_action, v_correction.id, v_session.id, p_request_id, p_amount_minor, v_measured,
+  values (p_workspace_id, p_action, v_receipt.id, v_session.id, p_request_id, p_amount_minor, v_measured,
           p_approver_member_id, v_me, v_answer)
   returning id into v_id;
   if v_answer <> 'approved' then
@@ -338,6 +346,9 @@ begin
   return jsonb_build_object('ok', true, 'approval_id', v_id);
 end;
 $function$;
+
+revoke execute on function public.counter_discount_approve_v1(uuid, uuid, int, uuid, text, uuid, text) from public, anon;
+grant execute on function public.counter_discount_approve_v1(uuid, uuid, int, uuid, text, uuid, text) to authenticated;
 
 -- ── the refund ───────────────────────────────────────────────────────────────
 -- one function of this name, so that an app of the last release, which sends four names, still finds it
@@ -427,6 +438,41 @@ $function$;
 revoke execute on function public.counter_refund_v1(uuid, uuid, uuid, jsonb, uuid) from public, anon;
 grant execute on function public.counter_refund_v1(uuid, uuid, uuid, jsonb, uuid) to authenticated;
 
+-- ── a payment of an invoice taken back at the till ───────────────────────────
+create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text) returns text language sql immutable as $f$
+  select case when (length(p_def) - length(replace(p_def, p_old, ''))) = length(p_old) then replace(p_def, p_old, p_new) end
+$f$;
+do $do$
+declare
+  v_def text := pg_get_functiondef('public.counter_invoice_payment_reverse_v1(uuid, uuid, uuid, uuid)'::regprocedure);
+  p record;
+begin
+  for p in select * from (values
+    (1, 'p_receipt_id uuid)', 'p_receipt_id uuid, p_approval_id uuid DEFAULT NULL::uuid)'),
+    (2, E'  v_left bigint;\n', E'  v_left bigint;\n  v_second jsonb;\n'),
+    (3, $o$  v_amount := v_pay_rcpt.total_minor;
+$o$, $n$  v_amount := v_pay_rcpt.total_minor;
+  -- a second person where the business asks for one: asked before the number is taken, and refused without a figure
+  v_second := public.counter_second_person(p_workspace_id, v_me, 'refund', v_pay_rcpt.id, p_request_id, v_amount, v_amount, p_approval_id);
+$n$),
+    (4, $o$                                                request_id, actor_member_id)$o$,
+        $n$                                                request_id, actor_member_id, approved_by_member_id, decided_alone)$n$),
+    (5, $o$          p_request_id, v_me);$o$, $n$          p_request_id, v_me, (v_second ->> 'approved_by')::uuid, v_second ? 'decided_alone');$n$),
+    (6, $o$'due_after_minor', v_left::text, 'replayed', false));$o$,
+        $n$'due_after_minor', v_left::text, 'replayed', false)
+    || public.counter_second_person_told(v_second));$n$)
+    ) x(step, old, new) order by x.step
+  loop
+    v_def := pg_temp.anchor_replace(v_def, p.old, p.new);
+    if v_def is null then raise exception 'counter_invoice_payment_reverse_v1: the text of step % is not where it was', p.step using errcode = 'DKG07'; end if;
+  end loop;
+  drop function public.counter_invoice_payment_reverse_v1(uuid, uuid, uuid, uuid);
+  execute v_def;
+end;
+$do$;
+revoke execute on function public.counter_invoice_payment_reverse_v1(uuid, uuid, uuid, uuid, uuid) from public, anon;
+grant execute on function public.counter_invoice_payment_reverse_v1(uuid, uuid, uuid, uuid, uuid) to authenticated;
+
 -- ── the close ────────────────────────────────────────────────────────────────
 drop function public.counter_session_close_v1(uuid, uuid, uuid, bigint, jsonb, text, bigint, boolean, integer, bigint);
 -- restates 1071: 8 of 81 lines change
@@ -507,9 +553,6 @@ revoke execute on function public.counter_session_close_v1(uuid, uuid, uuid, big
 grant execute on function public.counter_session_close_v1(uuid, uuid, uuid, bigint, jsonb, text, bigint, boolean, integer, bigint, uuid) to authenticated;
 
 -- ── the day's report names who agreed to a difference ────────────────────────
-create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text) returns text language sql immutable as $f$
-  select case when (length(p_def) - length(replace(p_def, p_old, ''))) = length(p_old) then replace(p_def, p_old, p_new) end
-$f$;
 do $do$
 declare
   v_def text;

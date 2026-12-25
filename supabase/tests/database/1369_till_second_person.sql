@@ -3,7 +3,7 @@
 -- what and how long; two corrections of one sale count together; the only holder of the right decides alone and the log
 -- says so; wrong PINs of every kind of approval lock together; the refusal of a close names no figure; off changes nothing.
 begin;
-select plan(50);
+select plan(58);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -68,6 +68,15 @@ $f$;
 create or replace function pg_temp.ask(p_user int, p_req int, p_action text, p_subject uuid, p_amount bigint, p_approver int, p_pin text default '482615') returns text language sql as $f$
   select pg_temp.run_as(pg_temp.u(p_user), format('select public.counter_second_person_approve_v1(%L, %L, %L, %L, %s, %L, %L)::text', pg_temp.u(101), pg_temp.u(p_req), p_action, p_subject, p_amount, pg_temp.u(p_approver), p_pin))
 $f$;
+-- a payment of the invoice p_invoice in cash, and that payment taken back
+create or replace function pg_temp.pay(p_req int, p_invoice int, p_amount bigint) returns uuid language sql as $f$
+  select pg_temp.f(pg_temp.run_as(pg_temp.u(1), format('select public.counter_invoice_payment_v1(%L, %L, %L, %L, %s, %L::jsonb)::text',
+    pg_temp.u(101), pg_temp.u(p_req), current_setting('t.s0'), pg_temp.u(p_invoice), p_amount, format('[{"kind": "cash", "amount_minor": %s}]', p_amount))), 'receipt_id')::uuid
+$f$;
+create or replace function pg_temp.unpay(p_req int, p_receipt uuid, p_approval text default null) returns text language sql as $f$
+  select pg_temp.run_as(pg_temp.u(1), format('select public.counter_invoice_payment_reverse_v1(p_workspace_id => %L, p_request_id => %L, p_till_session_id => %L, p_receipt_id => %L%s)::text',
+    pg_temp.u(101), pg_temp.u(p_req), current_setting('t.s0'), p_receipt, case when p_approval is null then '' else format(', p_approval_id => %L', p_approval) end))
+$f$;
 create or replace function pg_temp.setting(p_key text, p_value jsonb) returns void language sql as $f$
   insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', pg_temp.u(101), p_key, p_value)
   on conflict do nothing;
@@ -80,7 +89,7 @@ grant execute on all functions in schema pg_temp to authenticated, anon;
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'second-' || n || '@deskilo.test', '', now(), now(), now() from generate_series(1, 5) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, live_since, vat_regime, feature_flags, role_permissions) values
-  (pg_temp.u(101), 'Second FR', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'prod', now(), 'vat_registered',
+  (pg_temp.u(101), 'Second ES', 'ES', 'EUR', 'Europe/Madrid', pg_temp.u(1), 'prod', now(), 'vat_registered',
    '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true, "counterTillSessions": true}',
    '{"member": ["issueInvoices"], "admin": ["issueInvoices", "viewFinances", "recordOutgoingPayments", "approveCounterDiscounts"]}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
@@ -137,6 +146,21 @@ select is(pg_temp.back(1, 7112, pg_temp.v('c2'), 200, current_setting('t.a2')), 
 update public.counter_second_person_approvals set used_at = null where id = pg_temp.v('a2');
 select is(pg_temp.f(pg_temp.back(1, 7112, pg_temp.v('c2'), 200, current_setting('t.a2')), 'refunded_minor'), '800', 'and unused it would have');
 
+-- ── a payment of an invoice taken back ───────────────────────────────────────
+insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name, workspace_name, issuer_name, signature)
+select pg_temp.u(400 + n), pg_temp.u(101), pg_temp.u(202), pg_temp.u(201), 'F-' || n, 'Course', '[]', 1999 + n, 'EUR', 'C', 'Second ES', 'O', 'sig' from generate_series(1, 3) n;
+insert into public.validation_policies (workspace_id, event_type, required_count) values (pg_temp.u(101), 'invoice_payment', 1) on conflict do nothing;
+select set_config('t.p' || n, pg_temp.pay(7500 + n, 400 + n, 1999 + n)::text, false) from generate_series(1, 3) n;
+select is(pg_temp.f(pg_temp.unpay(7510, pg_temp.v('p1')), 'reversed_minor'), '2000', 'a payment of exactly the limit is taken back without a second person');
+select set_config('t.receipts', (select count(*) from public.counter_receipts where workspace_id = pg_temp.u(101))::text, false);
+select is(pg_temp.unpay(7511, pg_temp.v('p2')), 'ERR DKL24 {"action": "refund", "reason": "second_person"}', 'one cent more asks for a second person');
+select is((select count(*) from public.counter_payment_reversals where payment_receipt_id = pg_temp.v('p2'))::text || ' ' || (select count(*) from public.counter_receipts where workspace_id = pg_temp.u(101)), '0 ' || current_setting('t.receipts'), 'and nothing was written');
+select set_config('t.k1', pg_temp.f(pg_temp.ask(1, 7511, 'refund', pg_temp.v('c2'), 2001, 203), 'approval_id'), false), set_config('t.k2', pg_temp.f(pg_temp.ask(1, 7512, 'refund', pg_temp.v('p2'), 2001, 203), 'approval_id'), false);
+select is(pg_temp.unpay(7511, pg_temp.v('p2'), current_setting('t.k1')), 'ERR DKL24 {"action": "refund", "reason": "second_person"}', 'an approval for a correction does not fit a payment');
+select is(pg_temp.back(1, 7512, pg_temp.v('c2'), 10, current_setting('t.k2')), 'ERR DKL24 {"action": "refund", "reason": "second_person"}', 'nor one for a payment a correction');
+select is((select pg_temp.f(x, 'reversed_minor') || ' ' || pg_temp.f(x, 'approved_by') from pg_temp.unpay(7511, pg_temp.v('p2'), pg_temp.f(pg_temp.ask(1, 7511, 'refund', pg_temp.v('p2'), 2001, 203), 'approval_id')) x), '2001 ' || public.account_display_name(pg_temp.u(3)), 'its own approval lets the same request through');
+select is((select approved_by_member_id::text || ' ' || decided_alone from public.counter_payment_reversals where payment_receipt_id = pg_temp.v('p2')), pg_temp.u(203) || ' false', 'the reversal keeps who approved it');
+
 -- ── the close ────────────────────────────────────────────────────────────────
 create or replace function pg_temp.fresh(p_req int, p_name text) returns uuid language sql as $f$
   select pg_temp.f(pg_temp.sopen(2, p_req + 1, pg_temp.f(pg_temp.till(1, p_req, null, p_name), 'till_id')::uuid, 1000), 'session_id')::uuid
@@ -166,9 +190,11 @@ update public.members set status = 'paused' where id = pg_temp.u(203);
 select is(pg_temp.shut(2, 7306, pg_temp.v('d5'), 990, 'other'), 'ERR DKL24 {"action": "cash_difference", "reason": "second_person"}', 'who may not see the finances never decides alone');
 select is(pg_temp.f(pg_temp.shut(1, 7307, pg_temp.v('d6'), 990, 'other'), 'decided_alone'), 'true', 'the only one who may does');
 select is(pg_temp.f(pg_temp.back(1, 7308, pg_temp.v('c2'), 50), 'decided_alone'), 'true', 'and gives money back alone');
-select is((select jsonb_agg(payload - array['session_id', 'receipt_id'] order by payload ->> 'what') from public.events where workspace_id = pg_temp.u(101) and type = 'sole_decision' and actor_member_id = pg_temp.u(201) and status = 'applied'),
+select is(pg_temp.f(pg_temp.unpay(7513, pg_temp.v('p3')), 'decided_alone'), 'true', 'and takes a payment back alone');
+select is((select jsonb_agg(payload - array['session_id', 'receipt_id'] order by payload ->> 'what', (payload ->> 'amount_cents')::int) from public.events where workspace_id = pg_temp.u(101) and type = 'sole_decision' and actor_member_id = pg_temp.u(201) and status = 'applied'),
   jsonb_build_array('{"what": "cash_difference", "currency": "EUR", "reference": "Till d6", "amount_cents": -10, "measured_cents": 10}'::jsonb,
-    jsonb_build_object('what', 'till_refund', 'currency', 'EUR', 'reference', (select number from public.counter_receipts where id = pg_temp.v('c2')), 'amount_cents', 50, 'measured_cents', 2850, 'limit_cents', 2000)),
+    jsonb_build_object('what', 'till_refund', 'currency', 'EUR', 'reference', (select number from public.counter_receipts where id = pg_temp.v('c2')), 'amount_cents', 50, 'measured_cents', 2850, 'limit_cents', 2000),
+    jsonb_build_object('what', 'till_refund', 'currency', 'EUR', 'reference', (select number from public.counter_receipts where id = pg_temp.v('p3')), 'amount_cents', 2002, 'measured_cents', 2002, 'limit_cents', 2000)),
   'each once in the log, with who, what, how much and the limit');
 update public.members set status = 'active' where id = pg_temp.u(203);
 -- a business goes live once; the fixture steps back without the guard of that
@@ -190,9 +216,9 @@ select is(public.counter_approver_answer(pg_temp.u(101), pg_temp.u(201), 'approv
 
 -- ── who may call what ────────────────────────────────────────────────────────
 select is((select string_agg(p.proname, ' ' order by p.proname) from pg_proc p where p.pronamespace = 'public'::regnamespace
-            and p.proname in ('counter_refund_v1', 'counter_session_close_v1', 'counter_second_person', 'counter_second_person_told', 'counter_refund_second_person', 'counter_approver_answer', 'counter_sale_given_back', 'counter_second_person_right', 'counter_second_person_approve_v1', 'counter_second_person_approvers_v1')
+            and p.proname in ('counter_refund_v1', 'counter_invoice_payment_reverse_v1', 'counter_session_close_v1', 'counter_second_person', 'counter_second_person_told', 'counter_refund_second_person', 'counter_approver_answer', 'counter_sale_given_back', 'counter_second_person_right', 'counter_second_person_approve_v1', 'counter_second_person_approvers_v1')
             and has_function_privilege('authenticated', p.oid, 'execute') and not has_function_privilege('anon', p.oid, 'execute')),
-  'counter_refund_v1 counter_second_person_approve_v1 counter_second_person_approvers_v1 counter_session_close_v1', 'one function of each name is open to the signed-in till; the helpers to nobody');
+  'counter_invoice_payment_reverse_v1 counter_refund_v1 counter_second_person_approve_v1 counter_second_person_approvers_v1 counter_session_close_v1', 'one function of each name is open to the signed-in till; the helpers to nobody');
 
 select * from finish();
 rollback;

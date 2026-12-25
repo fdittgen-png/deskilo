@@ -52161,12 +52161,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingChoiceCounterSecondPersonAbove => 'Por encima del límite';
 
   @override
-  String get settingChoiceCounterSecondPersonAlways => 'Siempre';
-
-  @override
-  String get settingChoiceCounterSecondPersonOff => 'Nunca';
-
-  @override
   String get settingChoicePurchaseItemCostMethodAverage =>
       'La media de sus compras';
 
@@ -52546,7 +52540,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingHintCounterRefundSecondPerson =>
-      'Si un reembolso en la caja necesita una segunda persona que introduce su PIN: nunca, siempre, o cuando se devuelve más que el límite por una venta, contando todas sus correcciones. La segunda persona puede registrar pagos salientes.';
+      'Si un reembolso en la caja necesita una segunda persona que introduce su PIN: nunca, siempre, o cuando se devuelve más que el límite por una venta, contando todas sus correcciones. También cuenta el pago de una factura devuelto en la caja. La segunda persona puede registrar pagos salientes.';
 
   @override
   String get settingHintCounterRefundSecondPersonLimit =>
@@ -52855,6 +52849,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingHintSecurityInvitationExpiryDays =>
       'Días en que una invitación personal puede canjearse tras crearse. Las invitaciones ya enviadas conservan su fecha. Solo se puede acortar.';
+
+  @override
+  String get settingHintSecurityTillApprovalMinutes =>
+      'Durante cuántos minutos puede usarse la aprobación de una segunda persona para un reembolso o una diferencia de caja.';
 
   @override
   String get settingHintSessionsAppointmentBufferAfterMinutes =>
@@ -53654,6 +53652,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelSecurityInvitationExpiryDays =>
       'Una invitación es válida durante';
+
+  @override
+  String get settingLabelSecurityTillApprovalMinutes =>
+      'Minutos que dura una aprobación en la caja';
 
   @override
   String get settingLabelSessionsAppointmentBufferAfterMinutes =>

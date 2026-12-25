@@ -280,6 +280,8 @@ abstract final class SettingDefaults {
   static const int securityBadgeWorkspaceFailureLimit = 50;
   /// `security.invitation_expiry_days`
   static const int securityInvitationExpiryDays = 14;
+  /// `security.till_approval_minutes`
+  static const int securityTillApprovalMinutes = 10;
   /// `sessions.appointment_buffer_after_minutes`
   static const int sessionsAppointmentBufferAfterMinutes = 0;
   /// `sessions.appointment_buffer_before_minutes`

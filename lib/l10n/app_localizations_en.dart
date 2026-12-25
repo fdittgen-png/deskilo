@@ -51789,12 +51789,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingChoiceCounterSecondPersonAbove => 'Above the limit';
 
   @override
-  String get settingChoiceCounterSecondPersonAlways => 'Always';
-
-  @override
-  String get settingChoiceCounterSecondPersonOff => 'Never';
-
-  @override
   String get settingChoicePurchaseItemCostMethodAverage =>
       'The average of its purchases';
 
@@ -52173,7 +52167,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingHintCounterRefundSecondPerson =>
-      'Whether a refund at the till needs a second person who enters their PIN: never, always, or once more than the limit is given back for one sale, over all its corrections. The second person may record outgoing payments.';
+      'Whether a refund at the till needs a second person who enters their PIN: never, always, or once more than the limit is given back for one sale, over all its corrections. A payment of an invoice taken back at the till counts too. The second person may record outgoing payments.';
 
   @override
   String get settingHintCounterRefundSecondPersonLimit =>
@@ -52481,6 +52475,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingHintSecurityInvitationExpiryDays =>
       'Days a personal invitation can be redeemed after it is created. Invitations already sent keep their date. Can only be shortened.';
+
+  @override
+  String get settingHintSecurityTillApprovalMinutes =>
+      'How many minutes the approval of a second person for a refund or a cash difference at the till may be used.';
 
   @override
   String get settingHintSessionsAppointmentBufferAfterMinutes =>
@@ -53250,6 +53248,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelSecurityInvitationExpiryDays =>
       'An invitation is valid for';
+
+  @override
+  String get settingLabelSecurityTillApprovalMinutes =>
+      'Minutes an approval at the till lasts';
 
   @override
   String get settingLabelSessionsAppointmentBufferAfterMinutes =>

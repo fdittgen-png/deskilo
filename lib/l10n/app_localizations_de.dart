@@ -52344,12 +52344,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingChoiceCounterSecondPersonAbove => 'Über der Grenze';
 
   @override
-  String get settingChoiceCounterSecondPersonAlways => 'Immer';
-
-  @override
-  String get settingChoiceCounterSecondPersonOff => 'Nie';
-
-  @override
   String get settingChoicePurchaseItemCostMethodAverage =>
       'Der Durchschnitt seiner Einkäufe';
 
@@ -52727,7 +52721,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingHintCounterRefundSecondPerson =>
-      'Ob eine Rückzahlung an der Kasse eine zweite Person braucht, die ihre PIN eingibt: nie, immer oder sobald für einen Verkauf über alle Korrekturen mehr als die Grenze zurückgezahlt wird. Die zweite Person darf ausgehende Zahlungen erfassen.';
+      'Ob eine Rückzahlung an der Kasse eine zweite Person braucht, die ihre PIN eingibt: nie, immer oder sobald für einen Verkauf über alle Korrekturen mehr als die Grenze zurückgezahlt wird. Auch eine an der Kasse zurückgenommene Rechnungszahlung zählt. Die zweite Person darf ausgehende Zahlungen erfassen.';
 
   @override
   String get settingHintCounterRefundSecondPersonLimit =>
@@ -53036,6 +53030,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingHintSecurityInvitationExpiryDays =>
       'Tage, die eine persönliche Einladung nach dem Erstellen eingelöst werden kann. Bereits versendete Einladungen behalten ihr Datum. Kann nur verkürzt werden.';
+
+  @override
+  String get settingHintSecurityTillApprovalMinutes =>
+      'Wie viele Minuten die Freigabe einer zweiten Person für eine Rückzahlung oder eine Kassendifferenz verwendet werden kann.';
 
   @override
   String get settingHintSessionsAppointmentBufferAfterMinutes =>
@@ -53817,6 +53815,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelSecurityInvitationExpiryDays =>
       'Eine Einladung gilt für';
+
+  @override
+  String get settingLabelSecurityTillApprovalMinutes =>
+      'Gültigkeit einer Freigabe an der Kasse in Minuten';
 
   @override
   String get settingLabelSessionsAppointmentBufferAfterMinutes =>

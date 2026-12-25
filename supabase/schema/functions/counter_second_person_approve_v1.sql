@@ -9,7 +9,7 @@ AS $function$
 declare
   v_right text := public.counter_second_person_right(p_action);
   v_me uuid;
-  v_correction public.counter_receipts;
+  v_receipt public.counter_receipts;
   v_session public.counter_till_sessions;
   v_measured bigint;
   v_answer text;
@@ -28,11 +28,13 @@ begin
     perform public.refuse('DKL02', '{"reason": "second_person_shape"}'::jsonb, 'an approval names its request, what it is for, the amount and the second person');
   end if;
   if p_action = 'refund' then
-    select * into v_correction from public.counter_receipts x where x.id = p_subject_id and x.workspace_id = p_workspace_id;
-    if v_correction.id is null or v_correction.kind <> 'correction' or v_correction.state <> 'finalized' then
-      raise exception 'a refund follows a finalized correction' using errcode = 'DKL04';
+    -- the receipt says what is given back: a correction pays back a sale, a payment of an invoice goes back whole
+    select * into v_receipt from public.counter_receipts x where x.id = p_subject_id and x.workspace_id = p_workspace_id;
+    if v_receipt.id is null or v_receipt.kind not in ('correction', 'payment') or v_receipt.state <> 'finalized' then
+      raise exception 'a refund follows a finalized correction or a payment of an invoice' using errcode = 'DKL04';
     end if;
-    v_measured := public.counter_sale_given_back(v_correction) + p_amount_minor;
+    v_measured := case v_receipt.kind when 'payment' then v_receipt.total_minor
+                    else public.counter_sale_given_back(v_receipt) + p_amount_minor end;
   else
     select * into v_session from public.counter_till_sessions s where s.id = p_subject_id and s.workspace_id = p_workspace_id;
     if v_session.id is null or v_session.state <> 'open' then
@@ -53,7 +55,7 @@ begin
   end if;
   insert into public.counter_second_person_approvals (workspace_id, action, receipt_id, session_id, request_id, amount_minor,
                                                       measured_minor, approver_member_id, asked_by_member_id, outcome)
-  values (p_workspace_id, p_action, v_correction.id, v_session.id, p_request_id, p_amount_minor, v_measured,
+  values (p_workspace_id, p_action, v_receipt.id, v_session.id, p_request_id, p_amount_minor, v_measured,
           p_approver_member_id, v_me, v_answer)
   returning id into v_id;
   if v_answer <> 'approved' then

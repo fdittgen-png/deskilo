@@ -113,6 +113,9 @@ enum KnownRefusal {
   /// reversed, awaiting its validation, later payments first, or inside a closed period of the books).
   counterPaymentNotReversible,
 
+  /// a refund, a payment taken back or a cash difference at the till waits for a second person and their PIN
+  counterSecondPerson,
+
   /// #4008 (0782) — DKM01: a member who left comes back as a new member,
   /// never by changing their old row (for instance to paused).
   memberReturnsAsNew,
@@ -196,6 +199,7 @@ const Map<String, KnownRefusal> _codedRefusals = {
   DkCode.dkl21: KnownRefusal.counterInvoiceClosed,
   DkCode.dkl22: KnownRefusal.counterInvoiceCurrency,
   DkCode.dkl23: KnownRefusal.counterPaymentNotReversible,
+  DkCode.dkl24: KnownRefusal.counterSecondPerson,
   // #4008 — a member who left (0782).
   DkCode.dkm01: KnownRefusal.memberReturnsAsNew,
   // #4498 — a choice that has been made (0986).
@@ -341,6 +345,7 @@ String? _tillInvoiceRefusalText(AppLocalizations l10n, KnownRefusal refusal) => 
       KnownRefusal.counterInvoiceClosed => l10n.refusalCounterInvoiceClosed,
       KnownRefusal.counterInvoiceCurrency => l10n.refusalCounterInvoiceCurrency,
       KnownRefusal.counterPaymentNotReversible => l10n.refusalCounterPaymentNotReversible,
+      KnownRefusal.counterSecondPerson => l10n.refusalCounterSecondPerson,
       _ => null,
     };
 

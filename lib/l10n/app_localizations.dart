@@ -79827,18 +79827,6 @@ abstract class AppLocalizations {
   /// **'Above the limit'**
   String get settingChoiceCounterSecondPersonAbove;
 
-  /// a choice of the settings of the second person at the till
-  ///
-  /// In en, this message translates to:
-  /// **'Always'**
-  String get settingChoiceCounterSecondPersonAlways;
-
-  /// a choice of the settings of the second person at the till
-  ///
-  /// In en, this message translates to:
-  /// **'Never'**
-  String get settingChoiceCounterSecondPersonOff;
-
   /// a choice of the setting "The cost of an item in the margins is", in a list of settings and in its form; it goes on from the name of the setting
   ///
   /// In en, this message translates to:
@@ -80448,7 +80436,7 @@ abstract class AppLocalizations {
   /// what a setting of the second person at the till does
   ///
   /// In en, this message translates to:
-  /// **'Whether a refund at the till needs a second person who enters their PIN: never, always, or once more than the limit is given back for one sale, over all its corrections. The second person may record outgoing payments.'**
+  /// **'Whether a refund at the till needs a second person who enters their PIN: never, always, or once more than the limit is given back for one sale, over all its corrections. A payment of an invoice taken back at the till counts too. The second person may record outgoing payments.'**
   String get settingHintCounterRefundSecondPerson;
 
   /// what a setting of the second person at the till does
@@ -80912,6 +80900,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Days a personal invitation can be redeemed after it is created. Invitations already sent keep their date. Can only be shortened.'**
   String get settingHintSecurityInvitationExpiryDays;
+
+  /// what the setting for how long an approval at the till lasts does
+  ///
+  /// In en, this message translates to:
+  /// **'How many minutes the approval of a second person for a refund or a cash difference at the till may be used.'**
+  String get settingHintSecurityTillApprovalMinutes;
 
   /// #3637 the setting's hint
   ///
@@ -82160,6 +82154,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'An invitation is valid for'**
   String get settingLabelSecurityInvitationExpiryDays;
+
+  /// the name of the setting for how long an approval at the till lasts
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes an approval at the till lasts'**
+  String get settingLabelSecurityTillApprovalMinutes;
 
   /// #3637 the setting: the buffer after an appointment
   ///

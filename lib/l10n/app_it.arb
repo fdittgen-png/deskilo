@@ -28107,8 +28107,6 @@
   "settingChoiceCounterFiscalObligationNone": "Nessun obbligo di registratore fiscale",
   "settingChoiceCounterFiscalObligationRegister": "Registratore fiscale obbligatorio",
   "settingChoiceCounterSecondPersonAbove": "Oltre il limite",
-  "settingChoiceCounterSecondPersonAlways": "Sempre",
-  "settingChoiceCounterSecondPersonOff": "Mai",
   "settingChoicePurchaseItemCostMethodAverage": "La media dei suoi acquisti",
   "settingChoicePurchaseItemCostMethodLast": "Quello del suo ultimo acquisto",
   "settingChoiceSessionsCostCredit": "La sessione usata",
@@ -28325,7 +28323,7 @@
     "description": "#4373 setting hint"
   },
   "settingHintCounterPaidOutLimit": "L'importo massimo, in unità minori della valuta dell'attività (centesimi), di un prelievo dal cassetto senza qualcuno che possa registrare pagamenti in uscita. 0 significa nessun limite.",
-  "settingHintCounterRefundSecondPerson": "Se un rimborso alla cassa richiede una seconda persona che inserisce il proprio PIN: mai, sempre, o quando si restituisce più del limite per una vendita, contando tutte le correzioni. La seconda persona può registrare pagamenti in uscita.",
+  "settingHintCounterRefundSecondPerson": "Se un rimborso alla cassa richiede una seconda persona che inserisce il proprio PIN: mai, sempre, o quando si restituisce più del limite per una vendita, contando tutte le correzioni. Vale anche per il pagamento di una fattura restituito alla cassa. La seconda persona può registrare pagamenti in uscita.",
   "settingHintCounterRefundSecondPersonLimit": "In unità minori della valuta dell’azienda (centesimi). Vale quando si richiede una seconda persona oltre il limite: un rimborso di esattamente questo importo non la richiede.",
   "settingHintCounterSellingPlace": "Il codice di un luogo dell’attività che detiene scorte, per esempio MAIN. Una vendita in cassa prende la merce da questo luogo e da tutti i luoghi sottostanti; una cassa può indicare un luogo proprio.",
   "settingHintCounterTerminalOperatorMinutes": "Per quanto tempo un cassiere che ha autorizzato un terminale di cassa vi vende prima di autorizzarlo di nuovo; mai più a lungo del proprio accesso.",
@@ -28490,6 +28488,7 @@
   "@settingHintSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting hint."
   },
+  "settingHintSecurityTillApprovalMinutes": "Per quanti minuti si può usare l’approvazione di una seconda persona per un rimborso o una differenza di cassa.",
   "settingHintSessionsAppointmentBufferAfterMinutes": "Quanti minuti un appuntamento tiene liberi il professionista e la sala dopo la fine, per riordinare. Un servizio può fissare i propri.",
   "settingHintSessionsAppointmentBufferBeforeMinutes": "Quanti minuti un appuntamento tiene liberi il professionista e la sala prima di iniziare, per preparare. Un servizio può fissare i propri.",
   "settingHintSessionsAppointmentDepositPercent": "La parte del prezzo di un appuntamento pagata come acconto alla prenotazione; 0 non ne chiede. Un acconto è chiesto solo dove il paese dell’azienda lo fattura (oggi Francia e Regno Unito); altrove un servizio che lo chiede non si può prenotare. Un servizio può fissare il proprio.",
@@ -28884,6 +28883,7 @@
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
   },
+  "settingLabelSecurityTillApprovalMinutes": "Minuti di validità di un’approvazione alla cassa",
   "settingLabelSessionsAppointmentBufferAfterMinutes": "Appuntamenti: tempo tenuto libero dopo",
   "settingLabelSessionsAppointmentBufferBeforeMinutes": "Appuntamenti: tempo tenuto libero prima",
   "settingLabelSessionsAppointmentDepositPercent": "Appuntamenti: acconto, come parte del prezzo",

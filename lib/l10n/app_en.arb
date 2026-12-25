@@ -68385,14 +68385,6 @@
   "@settingChoiceCounterSecondPersonAbove": {
     "description": "a choice of the settings of the second person at the till"
   },
-  "settingChoiceCounterSecondPersonAlways": "Always",
-  "@settingChoiceCounterSecondPersonAlways": {
-    "description": "a choice of the settings of the second person at the till"
-  },
-  "settingChoiceCounterSecondPersonOff": "Never",
-  "@settingChoiceCounterSecondPersonOff": {
-    "description": "a choice of the settings of the second person at the till"
-  },
   "settingChoicePurchaseItemCostMethodAverage": "The average of its purchases",
   "@settingChoicePurchaseItemCostMethodAverage": {
     "description": "a choice of the setting \"The cost of an item in the margins is\", in a list of settings and in its form; it goes on from the name of the setting"
@@ -68810,7 +68802,7 @@
   "@settingHintCounterPaidOutLimit": {
     "description": "#4367 setting label/hint or refusal"
   },
-  "settingHintCounterRefundSecondPerson": "Whether a refund at the till needs a second person who enters their PIN: never, always, or once more than the limit is given back for one sale, over all its corrections. The second person may record outgoing payments.",
+  "settingHintCounterRefundSecondPerson": "Whether a refund at the till needs a second person who enters their PIN: never, always, or once more than the limit is given back for one sale, over all its corrections. A payment of an invoice taken back at the till counts too. The second person may record outgoing payments.",
   "@settingHintCounterRefundSecondPerson": {
     "description": "what a setting of the second person at the till does"
   },
@@ -69121,6 +69113,10 @@
   "settingHintSecurityInvitationExpiryDays": "Days a personal invitation can be redeemed after it is created. Invitations already sent keep their date. Can only be shortened.",
   "@settingHintSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting hint."
+  },
+  "settingHintSecurityTillApprovalMinutes": "How many minutes the approval of a second person for a refund or a cash difference at the till may be used.",
+  "@settingHintSecurityTillApprovalMinutes": {
+    "description": "what the setting for how long an approval at the till lasts does"
   },
   "settingHintSessionsAppointmentBufferAfterMinutes": "How many minutes an appointment keeps its practitioner and its room free after it ends, to tidy up. A service may set its own.",
   "@settingHintSessionsAppointmentBufferAfterMinutes": {
@@ -69953,6 +69949,10 @@
   "settingLabelSecurityInvitationExpiryDays": "An invitation is valid for",
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
+  },
+  "settingLabelSecurityTillApprovalMinutes": "Minutes an approval at the till lasts",
+  "@settingLabelSecurityTillApprovalMinutes": {
+    "description": "the name of the setting for how long an approval at the till lasts"
   },
   "settingLabelSessionsAppointmentBufferAfterMinutes": "Appointments: time kept free after",
   "@settingLabelSessionsAppointmentBufferAfterMinutes": {

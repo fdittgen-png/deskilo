@@ -52254,12 +52254,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingChoiceCounterSecondPersonAbove => 'Oltre il limite';
 
   @override
-  String get settingChoiceCounterSecondPersonAlways => 'Sempre';
-
-  @override
-  String get settingChoiceCounterSecondPersonOff => 'Mai';
-
-  @override
   String get settingChoicePurchaseItemCostMethodAverage =>
       'La media dei suoi acquisti';
 
@@ -52639,7 +52633,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingHintCounterRefundSecondPerson =>
-      'Se un rimborso alla cassa richiede una seconda persona che inserisce il proprio PIN: mai, sempre, o quando si restituisce più del limite per una vendita, contando tutte le correzioni. La seconda persona può registrare pagamenti in uscita.';
+      'Se un rimborso alla cassa richiede una seconda persona che inserisce il proprio PIN: mai, sempre, o quando si restituisce più del limite per una vendita, contando tutte le correzioni. Vale anche per il pagamento di una fattura restituito alla cassa. La seconda persona può registrare pagamenti in uscita.';
 
   @override
   String get settingHintCounterRefundSecondPersonLimit =>
@@ -52948,6 +52942,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingHintSecurityInvitationExpiryDays =>
       'Giorni in cui un invito personale può essere utilizzato dopo la creazione. Gli inviti già inviati mantengono la loro data. Può solo essere accorciata.';
+
+  @override
+  String get settingHintSecurityTillApprovalMinutes =>
+      'Per quanti minuti si può usare l’approvazione di una seconda persona per un rimborso o una differenza di cassa.';
 
   @override
   String get settingHintSessionsAppointmentBufferAfterMinutes =>
@@ -53743,6 +53741,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelSecurityInvitationExpiryDays =>
       'Un invito è valido per';
+
+  @override
+  String get settingLabelSecurityTillApprovalMinutes =>
+      'Minuti di validità di un’approvazione alla cassa';
 
   @override
   String get settingLabelSessionsAppointmentBufferAfterMinutes =>

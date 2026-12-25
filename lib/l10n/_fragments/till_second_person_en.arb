@@ -1,4 +1,12 @@
 {
+  "settingLabelSecurityTillApprovalMinutes": "Minutes an approval at the till lasts",
+  "@settingLabelSecurityTillApprovalMinutes": {
+    "description": "the name of the setting for how long an approval at the till lasts"
+  },
+  "settingHintSecurityTillApprovalMinutes": "How many minutes the approval of a second person for a refund or a cash difference at the till may be used.",
+  "@settingHintSecurityTillApprovalMinutes": {
+    "description": "what the setting for how long an approval at the till lasts does"
+  },
   "settingLabelCounterRefundSecondPerson": "Second person for a refund",
   "@settingLabelCounterRefundSecondPerson": {
     "description": "the name of a setting of the second person at the till"
@@ -15,7 +23,7 @@
   "@settingLabelCounterDifferenceSecondPersonLimit": {
     "description": "the name of a setting of the second person at the till"
   },
-  "settingHintCounterRefundSecondPerson": "Whether a refund at the till needs a second person who enters their PIN: never, always, or once more than the limit is given back for one sale, over all its corrections. The second person may record outgoing payments.",
+  "settingHintCounterRefundSecondPerson": "Whether a refund at the till needs a second person who enters their PIN: never, always, or once more than the limit is given back for one sale, over all its corrections. A payment of an invoice taken back at the till counts too. The second person may record outgoing payments.",
   "@settingHintCounterRefundSecondPerson": {
     "description": "what a setting of the second person at the till does"
   },
@@ -30,14 +38,6 @@
   "settingHintCounterDifferenceSecondPersonLimit": "In minor units of the business currency (cents). Applies when a second person is asked for above the limit: a difference of exactly this amount needs none.",
   "@settingHintCounterDifferenceSecondPersonLimit": {
     "description": "what a setting of the second person at the till does"
-  },
-  "settingChoiceCounterSecondPersonOff": "Never",
-  "@settingChoiceCounterSecondPersonOff": {
-    "description": "a choice of the settings of the second person at the till"
-  },
-  "settingChoiceCounterSecondPersonAlways": "Always",
-  "@settingChoiceCounterSecondPersonAlways": {
-    "description": "a choice of the settings of the second person at the till"
   },
   "settingChoiceCounterSecondPersonAbove": "Above the limit",
   "@settingChoiceCounterSecondPersonAbove": {

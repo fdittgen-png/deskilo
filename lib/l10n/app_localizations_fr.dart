@@ -52404,12 +52404,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingChoiceCounterSecondPersonAbove => 'Au-dessus de la limite';
 
   @override
-  String get settingChoiceCounterSecondPersonAlways => 'Toujours';
-
-  @override
-  String get settingChoiceCounterSecondPersonOff => 'Jamais';
-
-  @override
   String get settingChoicePurchaseItemCostMethodAverage =>
       'La moyenne de ses achats';
 
@@ -52789,7 +52783,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingHintCounterRefundSecondPerson =>
-      'Indique si un remboursement à la caisse demande une deuxième personne qui saisit son code PIN : jamais, toujours, ou dès que plus que la limite est rendu pour une vente, toutes corrections comprises. La deuxième personne peut enregistrer des paiements sortants.';
+      'Indique si un remboursement à la caisse demande une deuxième personne qui saisit son code PIN : jamais, toujours, ou dès que plus que la limite est rendu pour une vente, toutes corrections comprises. Le paiement d’une facture repris à la caisse compte aussi. La deuxième personne peut enregistrer des paiements sortants.';
 
   @override
   String get settingHintCounterRefundSecondPersonLimit =>
@@ -53098,6 +53092,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingHintSecurityInvitationExpiryDays =>
       'Jours pendant lesquels une invitation personnelle peut être utilisée après sa création. Les invitations déjà envoyées gardent leur date. Peut seulement être raccourcie.';
+
+  @override
+  String get settingHintSecurityTillApprovalMinutes =>
+      'Pendant combien de minutes l’approbation d’une deuxième personne pour un remboursement ou un écart de caisse peut servir.';
 
   @override
   String get settingHintSessionsAppointmentBufferAfterMinutes =>
@@ -53894,6 +53892,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelSecurityInvitationExpiryDays =>
       'Une invitation est valable pendant';
+
+  @override
+  String get settingLabelSecurityTillApprovalMinutes =>
+      'Durée d’une approbation à la caisse, en minutes';
 
   @override
   String get settingLabelSessionsAppointmentBufferAfterMinutes =>

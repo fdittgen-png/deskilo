@@ -28107,8 +28107,6 @@
   "settingChoiceCounterFiscalObligationNone": "Aucune obligation de caisse fiscale",
   "settingChoiceCounterFiscalObligationRegister": "Caisse fiscale obligatoire",
   "settingChoiceCounterSecondPersonAbove": "Au-dessus de la limite",
-  "settingChoiceCounterSecondPersonAlways": "Toujours",
-  "settingChoiceCounterSecondPersonOff": "Jamais",
   "settingChoicePurchaseItemCostMethodAverage": "La moyenne de ses achats",
   "settingChoicePurchaseItemCostMethodLast": "Celui de son dernier achat",
   "settingChoiceSessionsCostCredit": "La séance utilisée",
@@ -28325,7 +28323,7 @@
     "description": "#4373 setting hint"
   },
   "settingHintCounterPaidOutLimit": "Le plus grand montant, en unités mineures de la devise de l'entreprise (centimes), d'un retrait du tiroir sans une personne pouvant enregistrer des paiements sortants. 0 signifie aucune limite.",
-  "settingHintCounterRefundSecondPerson": "Indique si un remboursement à la caisse demande une deuxième personne qui saisit son code PIN : jamais, toujours, ou dès que plus que la limite est rendu pour une vente, toutes corrections comprises. La deuxième personne peut enregistrer des paiements sortants.",
+  "settingHintCounterRefundSecondPerson": "Indique si un remboursement à la caisse demande une deuxième personne qui saisit son code PIN : jamais, toujours, ou dès que plus que la limite est rendu pour une vente, toutes corrections comprises. Le paiement d’une facture repris à la caisse compte aussi. La deuxième personne peut enregistrer des paiements sortants.",
   "settingHintCounterRefundSecondPersonLimit": "En sous-unités de la devise de l’entreprise (centimes). S’applique quand une deuxième personne est demandée au-dessus de la limite : un remboursement de ce montant exact n’en demande pas.",
   "settingHintCounterSellingPlace": "Le code d’un lieu de l’entreprise qui détient du stock, par exemple MAIN. Une vente en caisse prend les marchandises dans ce lieu et dans tous les lieux qui en dépendent ; une caisse peut nommer son propre lieu.",
   "settingHintCounterTerminalOperatorMinutes": "Combien de temps un caissier qui a autorisé un terminal de caisse y vend avant de l'autoriser à nouveau ; jamais plus longtemps que sa propre connexion.",
@@ -28490,6 +28488,7 @@
   "@settingHintSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting hint."
   },
+  "settingHintSecurityTillApprovalMinutes": "Pendant combien de minutes l’approbation d’une deuxième personne pour un remboursement ou un écart de caisse peut servir.",
   "settingHintSessionsAppointmentBufferAfterMinutes": "Combien de minutes un rendez-vous garde son praticien et sa salle libres après sa fin, pour ranger. Une prestation peut fixer les siennes.",
   "settingHintSessionsAppointmentBufferBeforeMinutes": "Combien de minutes un rendez-vous garde son praticien et sa salle libres avant de commencer, pour préparer. Une prestation peut fixer les siennes.",
   "settingHintSessionsAppointmentDepositPercent": "La part du prix d’un rendez-vous payée en acompte à la réservation ; 0 n’en demande aucun. Un acompte n’est demandé que là où le pays de l’entreprise le facture (aujourd’hui la France et le Royaume-Uni) ; ailleurs, une prestation qui en demande un ne peut pas être réservée. Une prestation peut fixer la sienne.",
@@ -28884,6 +28883,7 @@
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
   },
+  "settingLabelSecurityTillApprovalMinutes": "Durée d’une approbation à la caisse, en minutes",
   "settingLabelSessionsAppointmentBufferAfterMinutes": "Rendez-vous : temps gardé libre après",
   "settingLabelSessionsAppointmentBufferBeforeMinutes": "Rendez-vous : temps gardé libre avant",
   "settingLabelSessionsAppointmentDepositPercent": "Rendez-vous : acompte, en part du prix",

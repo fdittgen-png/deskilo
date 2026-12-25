@@ -18,7 +18,7 @@ begin
   -- the update holds the row: a second request with the same approval waits here and then finds it used
   update public.counter_second_person_approvals a set used_at = now()
    where a.id = p_approval_id and a.workspace_id = p_workspace_id and a.outcome = 'approved' and a.used_at is null
-     and a.decided_at > now() - interval '10 minutes'
+     and a.decided_at > now() - make_interval(mins => (public.setting_value(null, 'security.till_approval_minutes') #>> '{}')::int)
      and a.action = p_action and coalesce(a.receipt_id, a.session_id) = p_subject_id and a.request_id = p_request_id
      and a.amount_minor = p_amount_minor and a.measured_minor = p_measured_minor and a.asked_by_member_id = p_member_id
   returning a.approver_member_id into v_approver;
