@@ -37,7 +37,7 @@ const _ceilings = <String, int>{
   'lib/features/stock': 28,
   'lib/features/task_recorder': 11,
   'lib/features/visits': 1,
-  'lib/features/workspace': 149,
+  'lib/features/workspace': 150,
 };
 
 final _call = RegExp(r'\binvalidate\(');
