@@ -174,7 +174,7 @@ class _PersonalDirectorySections extends ConsumerWidget {
             children: [
               for (final person in people)
                 _Person(
-                  key: ValueKey('reachable-person-p-${workspace.networkId}-${person.id}'),
+                  entryKey: ValueKey('reachable-person-p-${workspace.networkId}-${person.id}'),
                   name: person.name ?? l.portalPersonHidden,
                   hue: hue,
                   onOpen: (name) => onOpen(person.id, name),
@@ -202,15 +202,17 @@ class _PersonalDirectorySections extends ConsumerWidget {
 
 /// One person the reader can write to, in the colour of the business they share.
 class _Person extends StatelessWidget {
-  const _Person({super.key, required this.name, required this.hue, required this.onOpen});
+  const _Person({required this.entryKey, required this.name, required this.hue, required this.onOpen});
 
+  /// Names the entry a tap falls on, by where the person is known from and who they are.
+  final Key entryKey;
   final String name;
   final Color hue;
   final ValueChanged<String> onOpen;
 
   @override
   Widget build(BuildContext context) =>
-      MeEntry(title: name, hue: hue, face: MeFace.person(name), onTap: () => onOpen(name));
+      MeEntry(key: entryKey, title: name, hue: hue, face: MeFace.person(name), onTap: () => onOpen(name));
 }
 
 /// The groups the reader is in; a tap opens the group's thread. A [note] says who may write there.
@@ -312,7 +314,7 @@ class _ReachableDirectory extends ConsumerWidget {
         children: [
           for (final person in people)
             _Person(
-              key: ValueKey('reachable-person-$source-$workspaceId-${person.id}'),
+              entryKey: ValueKey('reachable-person-$source-$workspaceId-${person.id}'),
               name: person.name,
               hue: hue,
               onOpen: (name) => onOpen(person.id, name),

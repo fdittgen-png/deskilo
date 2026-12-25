@@ -69,7 +69,7 @@ class LinkedSpacesSection extends ConsumerWidget {
           onPressed: () => Navigator.of(sheetContext).pop(true),
         ),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(MeSpace.s4, 0, MeSpace.s4, MeSpace.s2),
+          padding: const EdgeInsets.only(left: MeSpace.s4, right: MeSpace.s4, bottom: MeSpace.s2),
           child: Text(l10n.meLinkedOpenBody(label)),
         ),
       ),
@@ -189,6 +189,7 @@ class _LinkedPlace extends StatelessWidget {
     final l10n = context.l10n, main = sides.first, hue = MeTokens.of(context).sourceHueOf('$host:${main.id}');
     Key keyOf(LinkedSpace side) => ValueKey('linked-space-$host-${side.id}');
     return MeEntry(
+      key: ValueKey('linked-place-$host-${main.id}'),
       title: main.name,
       hue: hue,
       face: MeFace.business(main.name, hue: hue),

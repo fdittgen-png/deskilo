@@ -191,6 +191,7 @@ class _MeCalendarFeedSheetState extends ConsumerState<MeCalendarFeedSheet> {
             ],
             selected: shown,
             enabled: !_busy,
+            // recorder-key-exempt: the dial keys each choice <id>-<value>
             onSelected: (detail) {
               if (detail != shown) unawaited(_detail(feed, detail, busyWord));
             },

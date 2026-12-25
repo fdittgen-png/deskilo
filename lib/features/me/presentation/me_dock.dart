@@ -469,6 +469,7 @@ class MeAvatarMenu extends StatelessWidget {
       entries: [
         for (final e in entries) MeMenuEntry(key: ValueKey(e.key), value: e, icon: e.icon, child: Text(e.label)),
       ],
+      // recorder-key-exempt: each entry of the menu carries the key it was handed
       onSelected: (entry) => entry.onSelected(),
       button: (context, act) => Semantics(
         button: true,

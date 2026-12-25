@@ -119,24 +119,29 @@ class _MeAccountPageState extends ConsumerState<MeAccountPage> {
         const KnownBusinessesList(),
         const SizedBox(height: MeSpace.s2),
         const BlockedPeopleCard(),
-        _Door('me-privacy', Icons.shield_outlined, l10n.privacyTitle, onTap: () => context.push(Routes.mePrivacy)),
+        _Door(
+          entryKey: 'me-privacy',
+          sign: Icons.shield_outlined,
+          title: l10n.privacyTitle,
+          onTap: () => context.push(Routes.mePrivacy),
+        ),
       ],
       // #4758 -- what the person's own Me shows is one of their preferences
       _Part.preferences => [...rows(AccountTileGroup.account), const MeFunctionsCard()],
       _Part.installations => [
         _Door(
-          'me-servers',
-          Icons.dns_outlined,
-          l10n.portalConnections,
+          entryKey: 'me-servers',
+          sign: Icons.dns_outlined,
+          title: l10n.portalConnections,
           onTap: () => context.push(Routes.connections),
         ),
         ...rows(AccountTileGroup.installations),
       ],
       _Part.help => [
         _Door(
-          'me-help',
-          Icons.menu_book_outlined,
-          l10n.searchKindGuide,
+          entryKey: 'me-help',
+          sign: Icons.menu_book_outlined,
+          title: l10n.searchKindGuide,
           end: Icons.open_in_new,
           onTap: () => openGuide(ref, context),
         ),
@@ -216,9 +221,16 @@ class _MeAccountPageState extends ConsumerState<MeAccountPage> {
 
 /// A row that leads out of the page.
 class _Door extends StatelessWidget {
-  const _Door(this.id, this.sign, this.title, {this.end = Icons.chevron_right, required this.onTap});
+  const _Door({
+    required this.entryKey,
+    required this.sign,
+    required this.title,
+    this.end = Icons.chevron_right,
+    required this.onTap,
+  });
 
-  final String id;
+  /// The key of its line.
+  final String entryKey;
   final IconData sign;
   final String title;
   final IconData end;
@@ -226,7 +238,7 @@ class _Door extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListTile(
-    key: ValueKey(id),
+    key: ValueKey(entryKey),
     leading: RowSign(sign),
     title: Text(title),
     trailing: Icon(end),

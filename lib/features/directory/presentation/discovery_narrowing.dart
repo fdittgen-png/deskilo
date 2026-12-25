@@ -71,12 +71,14 @@ class DiscoveryNarrowing extends ConsumerWidget {
                 _Saved(
                   named: named,
                   only: saved.only,
+                  // recorder-key-exempt: the chip and the sign carry the key of the saved filter
                   onPressed: () => ref.read(discoverSavedOnlyProvider.notifier).toggle(),
                 ),
               DiscoveryFacetFilters(
                 named: named,
                 amenities: amenities,
                 accessibility: accessibility,
+                // recorder-key-exempt: a data callback; the button that opens the filters carries its key
                 onChanged: onFacts,
               ),
             ],
@@ -84,6 +86,7 @@ class DiscoveryNarrowing extends ConsumerWidget {
       ],
       line: DiscoveryKindChips(
         selected: filter.kind,
+        // recorder-key-exempt: a data callback; each chip carries the key of its kind
         onChanged: onKind,
         facts: [...amenities, ...accessibility],
         onDropped: (id) => onFacts(

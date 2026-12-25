@@ -42,46 +42,44 @@ class DirectoryRow extends StatelessWidget {
     // #3554 -- up to three published services, each in its own currency, named, with its tax word: never a "from" price
     // across them
     final format = personalFormatOf(context);
-    return KeyedSubtree(
+    return MeEntry(
       key: ValueKey('directory-row-$id'),
-      child: MeEntry(
-        title: place.name,
-        hue: placeHueOf(context, place),
-        open: selected,
-        face: PlaceFace(
-          place,
-          keys: 'directory-picture-$id',
-          // a phone keeps the room for the words
-          size: WindowClass.of(context).atLeast(WindowClass.medium) ? MeSpace.s14 : MeLayout.faceSize,
-        ),
-        lines: [
-          if (where.isNotEmpty) Text(where),
-          if (description.isNotEmpty) Text(description, maxLines: 2, overflow: TextOverflow.ellipsis),
-          for (final service in place.services.take(_servicesShown))
-            Text(
-              publicServiceLine(l10n, service, format.moneyNamed(service.currency).formatMinor(service.priceMinor)),
-            ),
-          PublicProfileSigns(workspace: place),
+      title: place.name,
+      hue: placeHueOf(context, place),
+      open: selected,
+      face: PlaceFace(
+        place,
+        keys: 'directory-picture-$id',
+        // a phone keeps the room for the words
+        size: WindowClass.of(context).atLeast(WindowClass.medium) ? MeSpace.s14 : MeLayout.faceSize,
+      ),
+      lines: [
+        if (where.isNotEmpty) Text(where),
+        if (description.isNotEmpty) Text(description, maxLines: 2, overflow: TextOverflow.ellipsis),
+        for (final service in place.services.take(_servicesShown))
+          Text(
+            publicServiceLine(l10n, service, format.moneyNamed(service.currency).formatMinor(service.priceMinor)),
+          ),
+        PublicProfileSigns(workspace: place),
+      ],
+      buttonOpens: true,
+      onTap: onView,
+      button: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SavedPlaceButton(workspace: place, iconOnly: true),
+          IconButton(
+            key: ValueKey('directory-locate-$id'),
+            tooltip: l10n.directoryLocate,
+            icon: const Icon(Icons.location_on_outlined),
+            onPressed: onLocate,
+          ),
+          FilledButton.tonal(
+            key: ValueKey('directory-view-$id'),
+            onPressed: onView,
+            child: Text(l10n.discoveryView),
+          ),
         ],
-        buttonOpens: true,
-        onTap: onView,
-        button: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SavedPlaceButton(workspace: place, iconOnly: true),
-            IconButton(
-              key: ValueKey('directory-locate-$id'),
-              tooltip: l10n.directoryLocate,
-              icon: const Icon(Icons.location_on_outlined),
-              onPressed: onLocate,
-            ),
-            FilledButton.tonal(
-              key: ValueKey('directory-view-$id'),
-              onPressed: onView,
-              child: Text(l10n.discoveryView),
-            ),
-          ],
-        ),
       ),
     );
   }
