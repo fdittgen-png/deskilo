@@ -5304,6 +5304,12 @@ abstract class AppLocalizations {
   /// **'suggested: the supplier\'s name'**
   String get bankBillBasisName;
 
+  /// On a bank movement: somebody changed the bill between the reader's look and the press, so nothing was approved. The bill as it is now stands below.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill was changed meanwhile. Look at it again.'**
+  String get bankBillChanged;
+
   /// On a bank movement: the bill is over more than is left of the movement. The amount arrives formatted.
   ///
   /// In en, this message translates to:
@@ -5321,6 +5327,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Match the movement · {amount}'**
   String bankBillMatchNow(String amount);
+
+  /// On a bank movement: the bill cannot be paid by it, because the two are in different currencies.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is in another currency than the movement.'**
+  String get bankBillOtherCurrency;
 
   /// Button on a bank movement out, and in the form of a bill recorded from it: approves the bill and matches the movement to it. The amount arrives formatted.
   ///

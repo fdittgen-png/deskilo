@@ -3529,6 +3529,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankBillBasisName => 'suggested: the supplier\'s name';
 
   @override
+  String get bankBillChanged =>
+      'The bill was changed meanwhile. Look at it again.';
+
+  @override
   String bankBillHigher(String amount) {
     return 'The bill is $amount higher.';
   }
@@ -3542,6 +3546,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String bankBillMatchNow(String amount) {
     return 'Match the movement · $amount';
   }
+
+  @override
+  String get bankBillOtherCurrency =>
+      'The bill is in another currency than the movement.';
 
   @override
   String bankBillRightAndPaid(String amount) {

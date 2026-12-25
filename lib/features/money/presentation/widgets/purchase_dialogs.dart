@@ -22,6 +22,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/progress_mark.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../application/bank_bill_paid.dart';
 import '../../application/purchase_order_commands.dart';
 import '../../application/saved_bill.dart';
 import '../../domain/bank/bank_records.dart' show BankBillProposal;
@@ -62,7 +63,7 @@ Future<bool?> showPurchaseBillDialog(
   BankBillProposal? proposal,
   PurchaseOrder? order,
   SavedBill? saved,
-  ValueChanged<String>? onRightAndPaid,
+  ValueChanged<BillAsSeen>? onRightAndPaid,
 }) =>
     showTask<bool>(
       context,
@@ -81,7 +82,7 @@ class _BillDialog extends ConsumerStatefulWidget {
   final SavedBill? saved;
 
   /// Told the bill that was saved as right and paid; null where the form does not offer it.
-  final ValueChanged<String>? onRightAndPaid;
+  final ValueChanged<BillAsSeen>? onRightAndPaid;
 
   @override
   ConsumerState<_BillDialog> createState() => _BillDialogState();
@@ -194,7 +195,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
           );
         }
         if (id != null) matched = await _entry.matchSaved(id);
-        if (id != null && paid) widget.onRightAndPaid?.call(id);
+        if (id != null && paid) widget.onRightAndPaid?.call(BillAsSeen.entered(id, draft));
       },
     );
     if (sent && mounted) return _closeSent();

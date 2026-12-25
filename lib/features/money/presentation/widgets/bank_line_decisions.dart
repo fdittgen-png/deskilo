@@ -23,6 +23,7 @@ import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/open_modal.dart';
+import '../../application/bank_bill_paid.dart' show BillAsSeen;
 import '../../application/bank_import_commands.dart';
 import '../../domain/bank/bank_match.dart';
 import '../../domain/bank/bank_records.dart';
@@ -306,8 +307,8 @@ Future<void> Function()? _goToInvoices(BuildContext context) {
 
 /// Money out reviewed: the review books what pays a bill, a refund or a recorded payment itself. The page asks for the
 /// rest: the supplier's bill recorded or opened, one payment undone, set aside, or the bill of what a contract expects.
-/// [paid]: the bill just recorded from the movement as right and paid.
-Future<Future<void> Function()?> _askOut(BuildContext context, BankLineAsk ask, {String? paid}) async {
+/// [paid]: the bill just recorded from the movement as right and paid, as the person typed it.
+Future<Future<void> Function()?> _askOut(BuildContext context, BankLineAsk ask, {BillAsSeen? paid}) async {
   final line = ask.line;
   final workspaceId = ask.bills?.workspaceId ?? '';
   final answer = await showBankOutReview(
@@ -329,12 +330,12 @@ Future<Future<void> Function()?> _askOut(BuildContext context, BankLineAsk ask, 
   }
   switch (answer.next) {
     case BankOutNext.recordBill:
-      String? rightAndPaid;
+      BillAsSeen? rightAndPaid;
       final saved = await showPurchaseBillDialog(
         context,
         workspaceId,
         proposal: ask.item.billProposal,
-        onRightAndPaid: (purchaseId) => rightAndPaid = purchaseId,
+        onRightAndPaid: (bill) => rightAndPaid = bill,
       );
       // approved and matched in the review, which says where the bill stands when a step does not go through
       if (rightAndPaid != null && context.mounted) return _askAgain(context, ask, paid: rightAndPaid);
@@ -368,7 +369,7 @@ Future<Future<void> Function()?> _openBill(BuildContext context, BankLineAsk ask
 }
 
 /// Opens the review of the movement of [ask] on what it reads now, for as long as it is open; [paid] as in [_askOut].
-Future<Future<void> Function()?> _askAgain(BuildContext context, BankLineAsk ask, {String? paid}) async {
+Future<Future<void> Function()?> _askAgain(BuildContext context, BankLineAsk ask, {BillAsSeen? paid}) async {
   final BankWorkItem? now;
   try {
     final work = await ask.page.readAgain();

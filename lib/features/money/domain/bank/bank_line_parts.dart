@@ -107,6 +107,7 @@ class BankBillProposal {
     this.supplierId,
     this.expected = const [],
     this.text = '',
+    this.currency = '',
   });
 
   /// The debit as the bill of [period]'s supplier, titled [title]: once saved it is matched to [period] and its partner.
@@ -119,6 +120,7 @@ class BankBillProposal {
     supplierId: period.supplierId,
     expected: period.together,
     text: text,
+    currency: currency,
   );
 
   /// What [line], money out, proposes: what is left of it, its booking day,
@@ -130,6 +132,7 @@ class BankBillProposal {
     description: line.remittance.isNotEmpty ? line.remittance : line.reference,
     counterpartyName: line.counterpartyName,
     text: '${line.remittance} ${line.reference} ${line.endToEndId}',
+    currency: line.currency,
   );
 
   final String lineId;
@@ -146,6 +149,9 @@ class BankBillProposal {
 
   /// Everything the bank wrote on the debit, as the number of an order is looked for in it; empty while the app is filmed.
   final String text;
+
+  /// The currency of the debit; empty for the business's own.
+  final String currency;
 
   /// Whether the bank's words name the document [number].
   bool names(String number) => bankWordsName(text, number);
@@ -165,6 +171,7 @@ class BankBillProposal {
 abstract interface class StoredBankLineFacts {
   String get id;
   int get leftCents;
+  String get currency;
   DateTime get bookingDate;
   String get remittance;
   String get reference;

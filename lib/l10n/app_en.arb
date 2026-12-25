@@ -4491,6 +4491,10 @@
   "@bankBillBasisName": {
     "description": "#5136 4a Why a bill is suggested: the line names the supplier."
   },
+  "bankBillChanged": "The bill was changed meanwhile. Look at it again.",
+  "@bankBillChanged": {
+    "description": "On a bank movement: somebody changed the bill between the reader's look and the press, so nothing was approved. The bill as it is now stands below."
+  },
   "bankBillHigher": "The bill is {amount} higher.",
   "@bankBillHigher": {
     "description": "On a bank movement: the bill is over more than is left of the movement. The amount arrives formatted.",
@@ -4517,6 +4521,10 @@
         "type": "String"
       }
     }
+  },
+  "bankBillOtherCurrency": "The bill is in another currency than the movement.",
+  "@bankBillOtherCurrency": {
+    "description": "On a bank movement: the bill cannot be paid by it, because the two are in different currencies."
   },
   "bankBillRightAndPaid": "The bill is right and paid · {amount}",
   "@bankBillRightAndPaid": {

@@ -4,5 +4,7 @@
   "bankBillApprovedNotMatched": "La facture est approuvée. Le mouvement n’y est pas encore rapproché. {why}",
   "bankBillWaitsFor": "En attente de : {who}, pour approuver la facture",
   "bankBillHigher": "La facture est plus élevée de {amount}.",
-  "bankBillLower": "La facture est moins élevée de {amount}."
+  "bankBillLower": "La facture est moins élevée de {amount}.",
+  "bankBillChanged": "La facture a été modifiée entre-temps. Vérifiez-la de nouveau.",
+  "bankBillOtherCurrency": "La facture est dans une autre devise que le mouvement."
 }

@@ -52,5 +52,13 @@
         "type": "String"
       }
     }
+  },
+  "bankBillChanged": "The bill was changed meanwhile. Look at it again.",
+  "@bankBillChanged": {
+    "description": "On a bank movement: somebody changed the bill between the reader's look and the press, so nothing was approved. The bill as it is now stands below."
+  },
+  "bankBillOtherCurrency": "The bill is in another currency than the movement.",
+  "@bankBillOtherCurrency": {
+    "description": "On a bank movement: the bill cannot be paid by it, because the two are in different currencies."
   }
 }

@@ -100,6 +100,43 @@ void main() {
     expect(find.byKey(const ValueKey('bank-bill-paid')), findsNothing);
   });
 
+  testWidgets('a bill somebody changed before the press is not sent; the page shows it as it is now and asks again', (tester) async {
+    final business = PaidBillBusiness();
+    await business.open(tester);
+    await _fill(tester, business);
+    await tapBill(tester, 'purchase-save');
+    await business.openLine(tester);
+    business.purchases.changeSupplier();
+    await tapBill(tester, 'bank-bill-paid');
+    expect(business.purchases.documents.single.summary.state, PurchaseState.draft);
+    expect(find.text('The bill was changed meanwhile. Look at it again.'), findsOneWidget);
+    expect(find.textContaining('Studio Nord'), findsOneWidget);
+    expect((await business.line()).status, BankLineStatus.open);
+    // the second press is a decision about the bill as it is now
+    await tapBill(tester, 'bank-bill-paid');
+    expect((await business.line()).status, BankLineStatus.reconciled);
+    expect(business.purchases.approvals, 1);
+  });
+
+  testWidgets('a bill changed between its sending and its approval is not approved', (tester) async {
+    final business = PaidBillBusiness()..purchases.changeOnceSent = true;
+    await business.open(tester);
+    await _fill(tester, business);
+    await tapBill(tester, 'purchase-right-and-paid');
+    expect(business.purchases.approvals, 0);
+    expect(business.purchases.documents.single.summary.state, PurchaseState.pending);
+    expect(find.text('The bill was changed meanwhile. Look at it again.'), findsOneWidget);
+    expect((await business.line()).status, BankLineStatus.open);
+  });
+
+  testWidgets('a bill in the currency of the business does not offer the press for a movement in francs', (tester) async {
+    final business = PaidBillBusiness(currency: 'CHF');
+    await business.open(tester);
+    await _fill(tester, business);
+    expect(billField('purchase-save'), findsOneWidget);
+    expect(billField('purchase-right-and-paid'), findsNothing);
+  });
+
   for (final (width, scale) in const [(390.0, 1.0), (390.0, 2.0), (768.0, 1.0), (768.0, 2.0), (1440.0, 1.0), (1440.0, 2.0)]) {
     testWidgets('the press fits $width px with text scale $scale, in the form and on the movement', (tester) async {
       final business = PaidBillBusiness()..bank.refuseMatch = true;

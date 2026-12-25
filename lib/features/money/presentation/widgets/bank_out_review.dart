@@ -18,6 +18,7 @@ import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/radio_row.dart';
+import '../../application/bank_bill_paid.dart' show BillAsSeen;
 import '../../application/bank_import_commands.dart';
 import '../../domain/bank/bank_match.dart';
 import '../../domain/bank/bank_records.dart';
@@ -45,7 +46,7 @@ Future<BankOutAnswer?> showBankOutReview(
   required BankWorkItem item,
   required BankImportCommands commands,
   required BankReviewPage page,
-  ({String workspaceId, bool canStartRecurring, String? paid}) business = (workspaceId: '', canStartRecurring: false, paid: null),
+  ({String workspaceId, bool canStartRecurring, BillAsSeen? paid}) business = (workspaceId: '', canStartRecurring: false, paid: null),
   bool canRecordBill = false,
 }) => showTask<BankOutAnswer>(
   context,
@@ -81,7 +82,7 @@ class _BankOutReview extends StatefulWidget {
   final String workspaceId;
 
   /// The bill whose steps start by themselves.
-  final String? paid;
+  final BillAsSeen? paid;
   final bool canRecordBill;
 
   /// The person may enter a cost the business pays regularly.
@@ -214,7 +215,7 @@ class _BankOutReviewState extends State<_BankOutReview> with BankReviewSending<_
         line: _line,
         commands: widget.commands,
         page: widget.page,
-        starts: widget.paid == purchaseId,
+        entered: widget.paid?.purchaseId == purchaseId ? widget.paid : null,
       ),
   ];
 
@@ -223,7 +224,7 @@ class _BankOutReviewState extends State<_BankOutReview> with BankReviewSending<_
   List<Widget> _waiting({required bool enabled}) {
     final l10n = context.l10n;
     final waiting = _line.supplierMoney.waitingBills;
-    final own = _line.lineBill?.purchaseId ?? widget.paid;
+    final own = _line.lineBill?.purchaseId ?? widget.paid?.purchaseId;
     return [
       if (own != null && !waiting.any((b) => b.purchaseId == own)) ..._paidPress(own),
       for (final b in waiting) ...[

@@ -3569,6 +3569,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankBillBasisName => 'suggerita: nome del fornitore';
 
   @override
+  String get bankBillChanged =>
+      'La fattura è stata modificata nel frattempo. La ricontrolli.';
+
+  @override
   String bankBillHigher(String amount) {
     return 'La fattura è più alta di $amount.';
   }
@@ -3582,6 +3586,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String bankBillMatchNow(String amount) {
     return 'Abbinare il movimento · $amount';
   }
+
+  @override
+  String get bankBillOtherCurrency =>
+      'La fattura è in una valuta diversa da quella del movimento.';
 
   @override
   String bankBillRightAndPaid(String amount) {

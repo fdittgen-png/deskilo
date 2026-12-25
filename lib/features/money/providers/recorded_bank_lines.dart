@@ -280,7 +280,7 @@ BankWorkList recordingBankWork(
       suggestedBill: bill == null ? null : (bill: _recordedBill(bill.bill, people), basis: bill.basis),
       billProposal: proposal == null
           ? null
-          : BankBillProposal(lineId: proposal.lineId, grossCents: proposal.grossCents, day: proposal.day),
+          : BankBillProposal(lineId: proposal.lineId, grossCents: proposal.grossCents, day: proposal.day, currency: proposal.currency),
     );
   }
 

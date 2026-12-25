@@ -6,6 +6,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/privacy/recording_providers.dart';
@@ -31,7 +32,7 @@ class BankBillPaidPress extends ConsumerStatefulWidget {
     required this.line,
     required this.commands,
     required this.page,
-    this.starts = false,
+    this.entered,
     super.key,
   });
 
@@ -41,8 +42,8 @@ class BankBillPaidPress extends ConsumerStatefulWidget {
   final BankImportCommands commands;
   final BankReviewPage page;
 
-  /// The person pressed the button in the form of the bill: the steps start by themselves here, once.
-  final bool starts;
+  /// The bill as the person typed it, when they pressed the button in its form: the steps start by themselves here, once.
+  final BillAsSeen? entered;
 
   @override
   ConsumerState<BankBillPaidPress> createState() => _BankBillPaidPressState();
@@ -62,20 +63,34 @@ class _BankBillPaidPressState extends ConsumerState<BankBillPaidPress> with Bank
     readLine: () async => (await page.readAgain()).items.where((i) => i.line.id == widget.line.id).firstOrNull?.line,
   );
 
+  /// The bill the person said is right; kept over a retry, and null until they press or once it was changed meanwhile.
+  late BillAsSeen? _seen = widget.entered;
+
   @override
   BankReviewPage get page => widget.page;
 
   @override
   void initState() {
     super.initState();
-    if (widget.starts) WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? unawaited(send()) : null);
+    if (widget.entered != null) WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? unawaited(send()) : null);
+  }
+
+  /// Sends the steps for [shown], the bill beside the button. A retry stays with the bill of the first press.
+  Future<void> _press(PurchaseDetail? shown) async {
+    if (shown != null) _seen ??= BillAsSeen.read(shown);
+    await send();
   }
 
   @override
   Future<BankLineStatus?> book() async {
+    final seen = _seen;
+    if (seen == null) return null;
     final saves = SavedTables(ref, const ['purchase_documents']);
     try {
-      return await _steps.run(leftCents: widget.line.leftCents);
+      final status = await _steps.run(seen, line: widget.line, ownCurrency: appFormatOf(context).currencyCode);
+      // the next press is about the bill as the page shows it then
+      if (_steps.stop == BillPaidStop.changed) _seen = null;
+      return status;
     } finally {
       // the pages of the bill show what was done, also when the match is still missing
       unawaited(saves.readAgain());
@@ -94,6 +109,8 @@ class _BankBillPaidPressState extends ConsumerState<BankBillPaidPress> with Bank
     BillPaidStop.waits => _waitsFor(_steps.waits),
     BillPaidStop.held => context.l10n.purchasesApprovedHeld,
     BillPaidStop.otherAmount => _difference(_bill) ?? words,
+    BillPaidStop.otherCurrency => context.l10n.bankBillOtherCurrency,
+    BillPaidStop.changed => context.l10n.bankBillChanged,
     null => _steps.approved ? context.l10n.bankBillApprovedNotMatched(words) : words,
   });
 
@@ -105,6 +122,18 @@ class _BankBillPaidPressState extends ConsumerState<BankBillPaidPress> with Bank
   String get _name {
     final number = _bill?.summary.reference ?? '';
     return number.isEmpty ? _bill?.supplierName ?? '' : number;
+  }
+
+  /// What the person says is right: the supplier, the number, the date and the total of [bill].
+  String _facts(PurchaseDetail bill) {
+    final format = appFormatOf(context);
+    final (currency, date) = (bill.summary.currency, bill.summary.originalDate);
+    return [
+      ?bill.supplierName,
+      if (bill.summary.reference.isNotEmpty) bill.summary.reference,
+      if (date != null) format.dates(DateShape.date).format(date),
+      format.moneyIn(currency.isEmpty ? format.currencyCode : currency).formatMinor(bill.summary.grossCents),
+    ].join(' · ');
   }
 
   String _amount(int cents) => appFormatOf(context).moneyIn(widget.line.currency).formatMinor(cents);
@@ -125,8 +154,11 @@ class _BankBillPaidPressState extends ConsumerState<BankBillPaidPress> with Bank
   @override
   Widget build(BuildContext context) {
     final bill = ref.watch(purchaseDetailProvider(_key)).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value;
-    final started = sending != BankSending.no || problem != null;
-    final (:says, :may) = started ? (says: null, may: _steps.stop == null) : _before(bill);
+    final sends = sending != BankSending.no;
+    final started = sends || problem != null;
+    // a bill that was changed is judged anew, as before the first press
+    final changed = _steps.stop == BillPaidStop.changed;
+    final (:says, :may) = started && (sends || !changed) ? (says: null, may: sends || _steps.stop == null) : _before(bill);
     if (says == null && !may && !started) return const SizedBox.shrink();
     final amount = _amount(widget.line.leftCents);
     return Column(
@@ -134,12 +166,15 @@ class _BankBillPaidPressState extends ConsumerState<BankBillPaidPress> with Bank
       children: [
         if (says != null) Text(says, key: const ValueKey('bank-bill-paid-why')),
         ...sendingNotes(),
+        if (bill != null && (may || changed)) Text(_facts(bill), key: const ValueKey('bank-bill-paid-facts')),
         if (may)
           sendingButton(
             key: 'bank-bill-paid',
             label: _steps.approved ? context.l10n.bankBillMatchNow(amount) : context.l10n.bankBillRightAndPaid(amount),
-            retry: _steps.approved ? context.l10n.bankBillMatchNow(amount) : null,
-            act: send,
+            retry: _steps.approved
+                ? context.l10n.bankBillMatchNow(amount)
+                : (changed ? context.l10n.bankBillRightAndPaid(amount) : null),
+            act: () => _press(bill),
           ),
         const FormGap.small(),
       ],

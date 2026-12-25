@@ -29,6 +29,42 @@ class PaidBillPurchases extends FakePurchaseRepository {
   int approvals = 0;
   bool loseApproval = false;
 
+  /// Somebody else changes the bill right after it was sent for approval.
+  bool changeOnceSent = false;
+
+  @override
+  Future<PurchaseState> submitBill(String workspaceId, String purchaseId, int revision, String requestId) async {
+    final state = await super.submitBill(workspaceId, purchaseId, revision, requestId);
+    if (changeOnceSent) {
+      changeOnceSent = false;
+      changeSupplier();
+    }
+    return state;
+  }
+
+  /// Somebody else puts another supplier on the only bill; its total, its number and its date stay.
+  void changeSupplier() {
+    final d = held.single;
+    held[0] = PurchaseDetail(
+      summary: PurchaseSummary(
+        id: d.summary.id,
+        kind: d.summary.kind,
+        state: d.summary.state,
+        category: d.summary.category,
+        reference: d.summary.reference,
+        currency: d.summary.currency,
+        grossCents: d.summary.grossCents,
+        originalDate: d.summary.originalDate,
+        supplierId: 's-2',
+      ),
+      revision: d.revision + 1,
+      lines: d.lines,
+      sources: d.sources,
+      supplierName: 'Studio Nord',
+      dueOn: d.dueOn,
+    );
+  }
+
   @override
   Future<PurchaseState> decideBill(
     String workspaceId,
@@ -66,7 +102,7 @@ class PaidBillBank extends FakeBankStatementRepository {
 
 /// Olga's business with its one movement.
 class PaidBillBusiness {
-  PaidBillBusiness({List<String> others = const []}) {
+  PaidBillBusiness({List<String> others = const [], this.currency = 'EUR'}) {
     purchases.decisionFacts = (_) async => (
       people: [
         (id: 'member-1', name: 'Olga', rights: _rights),
@@ -85,30 +121,35 @@ class PaidBillBusiness {
       ..billOfLine = bills.billOfLine;
   }
 
+  /// The currency of the account; the business's own is the euro.
+  final String currency;
   final purchases = PaidBillPurchases();
   final bank = PaidBillBank();
 
   /// The movement as the bank has it now.
   Future<StoredBankLine> line() async => (await bank.fetchLines((await bank.fetchStatements('ws')).single.id)).single;
 
+  /// The bank's file with the one movement comes in.
+  Future<void> importMovement() => bank.importStatement(
+    'ws',
+    statement: BankStatement(
+      format: BankFileFormat.camt054,
+      account: 'FR7630006000011234567890189',
+      currency: currency,
+      lines: [
+        BankLine(
+          position: 1, bookingDate: DateTime.utc(2026, 11, 3), valueDate: DateTime.utc(2026, 11, 3), amountCents: -79343,
+          currency: currency, transactionId: 'T1', counterpartyName: 'AGENCE NUMA', remittance: 'Website',
+        ),
+      ],
+    ),
+    sourceSha256: 'f' * 64,
+    fileName: 'paid.xml',
+  );
+
   /// Opens the statement in a window of [size] with text at [scale]. [approves]: Olga may approve bills.
   Future<void> open(WidgetTester tester, {Size size = const Size(1440, 1200), double scale = 1, bool approves = true}) async {
-    await bank.importStatement(
-      'ws',
-      statement: BankStatement(
-        format: BankFileFormat.camt054,
-        account: 'FR7630006000011234567890189',
-        currency: 'EUR',
-        lines: [
-          BankLine(
-            position: 1, bookingDate: DateTime.utc(2026, 11, 3), valueDate: DateTime.utc(2026, 11, 3), amountCents: -79343,
-            currency: 'EUR', transactionId: 'T1', counterpartyName: 'AGENCE NUMA', remittance: 'Website',
-          ),
-        ],
-      ),
-      sourceSha256: 'f' * 64,
-      fileName: 'paid.xml',
-    );
+    await importMovement();
     final statement = (await bank.fetchStatements('ws')).single;
     await pumpBill(
       tester,
