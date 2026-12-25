@@ -39,6 +39,8 @@ void main() {
     expect(knownRefusalOf(_refused(DkCode.dkr04)), KnownRefusal.currencyWithdrawn);
     // A payout of a credit note on which nothing is to be paid back.
     expect(knownRefusalOf(_refused(DkCode.dki11)), KnownRefusal.creditNoteNothingToRefund);
+    // An e-invoicing account another business is connected with.
+    expect(knownRefusalOf(_refused(DkCode.dki15)), KnownRefusal.einvoiceAccountTaken);
   });
 
   test('they say what they mean in the five languages', () {
@@ -63,6 +65,9 @@ void main() {
       final nothing = knownRefusalText(l10n, _refused(DkCode.dki11));
       expect(nothing, l10n.refusalNothingToRefund, reason: language);
       expect(nothing, isNotEmpty, reason: language);
+      final taken = knownRefusalText(l10n, _refused(DkCode.dki15, details: 'account_taken'));
+      expect(taken, l10n.refusalEinvoiceAccountTaken, reason: language);
+      expect(taken, isNotEmpty, reason: language);
       final waits = knownRefusalText(l10n, _refused(DkCode.dki12));
       expect(waits, l10n.refusalCreditAwaitsApproval, reason: language);
       final used = knownRefusalText(l10n, _refused(DkCode.dki13, details: '{"number": "INV-7"}'));

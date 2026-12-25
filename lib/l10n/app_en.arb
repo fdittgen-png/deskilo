@@ -25156,6 +25156,10 @@
   "@exportSheetNameDesks": {
     "description": "#3485 exportSheetName: the label for case 'desks'."
   },
+  "exportSheetNameEinvoiceDeliveries": "Platform deliveries",
+  "@exportSheetNameEinvoiceDeliveries": {
+    "description": "exportSheetName: the label for case 'einvoice_deliveries', the documents the e-invoicing platform handed over."
+  },
   "exportSheetNameEinvoiceInbox": "Received e-invoices",
   "@exportSheetNameEinvoiceInbox": {
     "description": "#3485 exportSheetName: the label for case 'einvoice_inbox'."
@@ -58038,6 +58042,10 @@
         "type": "String"
       }
     }
+  },
+  "refusalEinvoiceAccountTaken": "Another business on this installation is already connected with this account. An account serves one business: disconnect it there first, or enter this business's own account.",
+  "@refusalEinvoiceAccountTaken": {
+    "description": "Refusal DKI15: the address and keys entered for the e-invoicing platform are those another business on this installation is connected with; it is not said which one"
   },
   "refusalExpenseCategory": "This expense category cannot be used: pick one the business has on offer, or ask the owner to bring it back.",
   "@refusalExpenseCategory": {

@@ -299,6 +299,9 @@ const Map<String, String> _notExported = {
   'payment_reconciliation_state':
       '#4126 -- the reconciliation schedule\'s lease per business: operating state of a job, '
           'nothing a business owns or exports',
+  'einvoice_receive_states':
+      'how receiving suppliers\' invoices stands (the switch, how far the platform was read, the lease, the '
+          'failures and the next attempt): operating state of a job; the documents it received are exported',
   'provider_settlement_polls':
       '#3510 -- the settlement schedule\'s own state (where a read continues, its lease, '
           'failures and next attempt): operating state of a job, nothing a business owns or exports',
@@ -857,6 +860,10 @@ const Map<String, Set<String>> _notExportedColumns = {
     // The received document itself: it travels as a file of its own, not
     // as one cell of a sheet (0540).
     'source_xml',
+  },
+  'einvoice_deliveries': {
+    // The original as received: a file, not one cell of a sheet, as above.
+    'source_bytes',
   },
   'ledger_entries': {
     // A description as frozen facts (#3809): what a document prints in its

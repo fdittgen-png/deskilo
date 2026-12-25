@@ -62,6 +62,10 @@ enum KnownRefusal {
   /// DKI13: a payment is not rejected while the credit it left already pays an invoice; the details name that invoice.
   creditAlreadyUsed,
 
+  /// DKI15: another business on this installation is connected with the same e-invoicing account; the server does not say
+  /// which one.
+  einvoiceAccountTaken,
+
   /// #5287 (1218) -- DKR04: a new workspace in a currency already withdrawn on its own day; nothing was created.
   currencyWithdrawn,
 
@@ -161,6 +165,7 @@ const Map<String, KnownRefusal> _codedRefusals = {
   DkCode.dki11: KnownRefusal.creditNoteNothingToRefund,
   DkCode.dki12: KnownRefusal.creditAwaitsApproval,
   DkCode.dki13: KnownRefusal.creditAlreadyUsed,
+  DkCode.dki15: KnownRefusal.einvoiceAccountTaken,
   // #4674 (1087) — a request id that holds another request: the action changed since it was first sent.
   DkCode.dkg30: KnownRefusal.changedMeanwhile,
   // #4674 (1087) — what was read changed since (0241's conflict, raised now by the billing rules too).
@@ -282,6 +287,7 @@ String? knownRefusalText(AppLocalizations l10n, Object error) =>
       KnownRefusal.currencyWithdrawn => l10n.refusalCurrencyWithdrawn,
       KnownRefusal.creditNoteNothingToRefund => l10n.refusalNothingToRefund,
       KnownRefusal.creditAwaitsApproval => l10n.refusalCreditAwaitsApproval,
+      KnownRefusal.einvoiceAccountTaken => l10n.refusalEinvoiceAccountTaken,
       // Without the number there is nothing to undo by name: the caller keeps its own words.
       KnownRefusal.creditAlreadyUsed => switch (_invoiceNumberIn(error)) {
         final number? => l10n.refusalCreditAlreadyUsed(number),

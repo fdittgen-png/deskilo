@@ -18681,6 +18681,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportSheetNameDesks => 'Desks';
 
   @override
+  String get exportSheetNameEinvoiceDeliveries => 'Platform deliveries';
+
+  @override
   String get exportSheetNameEinvoiceInbox => 'Received e-invoices';
 
   @override
@@ -43777,6 +43780,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String refusalDecideOwnWho(String who) {
     return 'Another person has to do this: the document or the reimbursement is your own, or you approved it yourself. Who can: $who.';
   }
+
+  @override
+  String get refusalEinvoiceAccountTaken =>
+      'Another business on this installation is already connected with this account. An account serves one business: disconnect it there first, or enter this business\'s own account.';
 
   @override
   String get refusalExpenseCategory =>

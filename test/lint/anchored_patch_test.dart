@@ -575,7 +575,6 @@ const _reviewed = {
 /// patch, not yet argued against the live body. Recorded so that no NEW pair can join: the set may shrink (argue a pair
 /// against `pg_get_functiondef` on the live project, move it to `_reviewed` with what you checked), never grow.
 const _foundWhenWidened = {
-  'clear_einvoice_credentials@0796',
   'mcp_execute_v1@0411',
   'mcp_execute_v1@0412',
   'mcp_target@0759',
