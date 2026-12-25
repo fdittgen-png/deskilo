@@ -67,13 +67,26 @@ final businessShapeProvider = Provider<BusinessShape>((ref) {
 
 /// #4223, #4232 — the setup status a business is shown: a business whose kind
 /// keeps places off has no place step in it, so no list, "Next" or resume line
-/// can name one. Every reader of the guide's status reads this one.
+/// can name one; an association keeps the step for its fee. Every reader of the
+/// guide's status reads this one. A server
+/// that names no first goal leaves it to the app's own table, once the
+/// settings say what kind of business it is.
 @riverpod
 AsyncValue<SetupStatus> visibleSetupStatus(Ref ref, String workspaceId) {
   final noPlaces = ref.watch(businessShapeProvider).kindKeepsPlacesOff;
-  return ref
-      .watch(workspaceSetupStatusProvider(workspaceId))
-      .whenData((s) => noPlaces ? s.withoutSteps(setupStepsNeedingPlaces) : s);
+  final settings = ref.watch(currentSettingsProvider);
+  final features = ref.watch(enabledFeaturesSyncProvider);
+  return ref.watch(workspaceSetupStatusProvider(workspaceId)).whenData((s) {
+    final kind = KnownBusinessKind.fromCode(saidMainKind(settings.value));
+    final shown = noPlaces
+        ? s.withoutSteps(setupStepsHiddenWithoutPlaces(kind))
+        : s;
+    return switch (settings) {
+      AsyncData() when shown.firstGoal == null =>
+        shown.withGoalOfKind(kind?.code, features: features),
+      _ => shown,
+    };
+  });
 }
 
 /// #4619 — the business's floors, the places in use a kind sheet keeps by default. Wired by the app from the plan

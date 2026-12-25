@@ -35,7 +35,7 @@ Only **Open** is required to start. Stop after any level: nothing forces you on.
 
 *Two companions*
 
-- **The in-app setup guide** lets you configure your business directly in DesKilo. Follow the recommended tasks and verify readiness from saved settings. See [Configure a business with the in-app setup guide](User-Guide#configure-a-business-with-the-in-app-setup-guide).
+- **The in-app setup guide** leads your business to its first goal in at most two steps and keeps the rest for later. See [Configure a business with the in-app setup guide](User-Guide#configure-a-business-with-the-in-app-setup-guide).
 
 - **The demo workspace** lets you practise first, with nothing real at stake. See [The demo workspace](User-Guide#the-demo-workspace).
 
@@ -60,7 +60,7 @@ In this chapter:
 
 **Audience:** Owner · Co-owner
 
-You want the app to match your business before you set anything up. The first step of the in-app guide, **Name, country and time zone**, opens with this question.
+You want the app to match your business before you set anything up. The app asks this question when you create the business. Later it stands in the step **Name, country and time zone** of the setup guide. The answer also decides your [first goal](User-Guide#configure-a-business-with-the-in-app-setup-guide).
 
 <!-- image: setup-kind-choose -->
 
@@ -79,7 +79,7 @@ You want the app to match your business before you set anything up. The first st
 
 **Steps**
 
-1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), or take the first step of the setup guide.
+1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), or the step **Name, country and time zone** of the setup guide.
 2. Tap **What kind of business is it?** and choose a kind. If the business is several things, tick further kinds under **It is also… (optional)**.
 3. Read the two lists, **Comes on** and **Goes off**. Every line is ticked: untick what you do not want. What a line needs, or what falls with it, is named under it. A **Shop** also chooses its type here. Then tap **Use this**.
 
@@ -109,7 +109,7 @@ You run a practice, a studio, a salon, a freelancer's business or another servic
 | Step | Why it is not there |
 |---|---|
 | **Places on the plan** | There are no rooms, desks or seats to draw. |
-| **Prices and plans** | They price presence in a place, so they need the places as well as billing. |
+| **Prices and plans** | A kind without places has no presence to price. Only where members pay a fee, as in an **Association**, does the step stay: it asks for that one amount. |
 | **Booking limits** | They bound how far ahead, how long and how many places at once members book. |
 | **Kiosk and badges** | A tablet at the door and member badges belong to a place. |
 | **A first booking** | There is no place to book. |
@@ -119,7 +119,7 @@ You run a practice, a studio, a salon, a freelancer's business or another servic
 *Steps that are not about places stay, for instance*
 
 - **Name, country and time zone**, **Opening hours** and **What members may do**.
-- **Invite members**, **Services**, **How members pay** and **Online payments**.
+- **Invite members**, **Services**, **How you get paid** and **Online payments**.
 - The invoicing steps: **Legal identity**, **VAT**, **Invoice numbering**, **Invoice look**, **E-invoicing**, **Accounting** and **Payment reminders**.
 
 **Good to know**
@@ -204,7 +204,7 @@ You want a picture of the whole before you choose anything. DesKilo groups its f
 
 **Audience:** Owner · Co-owner · Administrator
 
-The setup guide stays available in the workspace menu after setup. Its overview names the workspace, the chosen goal and the number of required tasks still to complete. Open the outcome details to see each milestone. The recommended action leads to a task you can do now; tasks waiting for another step or the operator say so. An unavailable check is not completion. Progress comes from saved settings: visiting a task does not complete it. Each task keeps the workspace, goal and task status visible, and names the next destination.
+The setup guide stays in the menu under **Workspace setup** > **Configure workspace**. It names the first goal of your business and the steps before it, at most two, with a line such as "1 of 2 done". Only these are needed to begin. What can wait stands under **Later**, what is finished under **Done**. Once the goal is reached, its heading goes. **Check and go live** shows what is ready and what is still open. See [the first goal of each kind of business](User-Guide#configure-a-business-with-the-in-app-setup-guide).
 
 You want to know the shortest road to a space people can book. The app keeps a readiness list called **Setting up this space** and, on the Reserve screen, tells owners **Before anyone can book here** what is missing.
 

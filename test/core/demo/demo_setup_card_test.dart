@@ -57,18 +57,15 @@ void main() {
     demo.read(routerProvider).go('/setup');
     await tester.pumpAndSettle();
 
-    // #4074 — the explanation is collapsed below the steps; the first view
-    // is the setup's own two named counts.
+    // The explanation is collapsed below the steps.
     expect(find.byKey(const ValueKey('demo-house-ws-2')), findsNothing);
-    expect(find.textContaining('All steps: '), findsOneWidget);
-    expect(find.textContaining('This goal: '), findsOneWidget);
     await _expand(tester);
     expect(_cardText(tester), contains('leaves this device'));
     expect(_cardText(tester), contains('reset the demo'));
     expect(_cardText(tester), contains(demoSpaceName));
     expect(_cardText(tester), contains('The owner'));
     expect(_cardText(tester), isNot(contains('every step')));
-    expect(find.byKey(const ValueKey('setup-guide-all-done')), findsOneWidget);
+    expect(find.byKey(const ValueKey('setup-guide-list')), findsOneWidget);
 
     await _expand(tester);
     await tester.tap(find.byKey(const ValueKey('demo-house-ws-2')));
@@ -81,7 +78,7 @@ void main() {
     expect(_cardText(tester), contains(demoSecondSpaceName));
     expect(_cardText(tester), isNot(contains('half way')));
     expect(
-      find.byKey(const ValueKey('setup-guide-next-pricing')),
+      find.byKey(const ValueKey('setup-step-pricing')),
       findsOneWidget,
       reason: "the guide now reads Leipzig's own status",
     );
@@ -92,7 +89,7 @@ void main() {
     expect(demo.read(currentWorkspaceProvider).value?.id, 'ws-1');
     demo.read(routerProvider).go('/setup');
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('setup-guide-all-done')), findsOneWidget);
+    expect(find.byKey(const ValueKey('setup-guide-list')), findsOneWidget);
 
     for (final (id, name) in [
       ('ws-3', 'Camden Yard Cowork'),
@@ -108,6 +105,8 @@ void main() {
 
     final before = outer.read(demoSessionControllerProvider).scopeKey;
     await _expand(tester);
+    await tester.ensureVisible(find.byKey(const ValueKey('demo-setup-reset')));
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('demo-setup-reset')));
     await tester.pumpAndSettle();
     expect(

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/time/work_hours.dart';
@@ -62,7 +63,7 @@ class AvailabilityActions {
       _showGenericError(l10n);
       return;
     }
-    ref.invalidate(workspaceContextProvider); // #2561 L4: the calendar is the context's
+    unawaited(savedTo(ref, const ['workspaces']));
   }
 
   Future<void> setGranularity(BookingGranularity? granularity) async {
@@ -86,7 +87,7 @@ class AvailabilityActions {
       _showGenericError(l10n);
       return;
     }
-    ref.invalidate(bookingGranularityProvider);
+    unawaited(savedTo(ref, const ['workspaces']));
   }
 
   Future<void> setWorkHours(WorkHours hours) async {
@@ -113,7 +114,7 @@ class AvailabilityActions {
       _showGenericError(l10n);
       return;
     }
-    ref.invalidate(workspaceContextProvider); // #2561 L4: the calendar is the context's
+    unawaited(savedTo(ref, const ['workspaces']));
   }
 
   Future<void> setPolicy(String key, {required bool enabled}) async {

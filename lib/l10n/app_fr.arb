@@ -6076,7 +6076,7 @@
   "configurationRefusedTaxFile": "Les taux de TVA n'ont pas été appliqués : pays de ce fichier : {source} ; pays de cette entreprise : {target}.",
   "configurationRefusedTaxTemplate": "Les taux de TVA n'ont pas été appliqués : pays de ce modèle : {source} ; pays de cette entreprise : {target}.",
   "configurationRefusedTitle": "Non appliqué",
-  "configureWorkspaceTitle": "Configurer l'espace",
+  "configureWorkspaceTitle": "Configurer l’espace",
   "connectionCancelled": "Le compte a changé entre-temps ; cette réponse a été ignorée.",
   "connectionChangedIdentity": "Ce serveur n’est plus celui que vous avez connecté. Ses actions sont suspendues jusqu’à une nouvelle vérification.",
   "connectionChecking": "Vérification…",
@@ -29876,8 +29876,6 @@
   "setupAdditionUnsupported": "Inconnu de cette version de l'application : conservé tel quel.",
   "setupAdditionsTitle": "Ajouts",
   "setupAdvancedSettings": "Réglages avancés",
-  "setupAllSteps": "Toutes les étapes : {done} sur {total}",
-  "setupAllStepsNote": "Avec les étapes pour plus tard",
   "setupAnswerSourceEarlier": "Répondu avant que les réponses disent leur origine : confirmez ou modifiez.",
   "setupAnswerSourceInferred": "Supposé d'après ce que fait déjà votre entreprise : confirmez ou modifiez.",
   "setupAnswerSourceKind": "Proposé par votre type d'entreprise : confirmez ou modifiez.",
@@ -29909,6 +29907,7 @@
   "setupBasicsPreviewTime": "L’heure actuelle",
   "setupBasicsPreviewTimeIn": "{time} ({offset})",
   "setupBasicsSaveFailed": "Les informations de base n’ont pas pu être enregistrées. Réessayez.",
+  "setupCheckAndGoLive": "Vérifier et ouvrir",
   "setupChoicesAdvanced": "Ajuster chaque domaine",
   "setupChoicesBookings": "Personnes et réservations",
   "setupChoicesDetails": "Voir tous les changements",
@@ -29921,7 +29920,6 @@
   "setupChoicesSaving": "Enregistrement…",
   "setupChoicesSummary": "Réglages qui changeront : {count}",
   "setupChoicesUnsaved": "Aperçu uniquement : rien n’a été appliqué.",
-  "setupDeskProgress": "{total, plural, one{{total} étape} other{{total} étapes}}, {done, plural, =0{aucune faite} one{{done} faite} other{{done} faites}}",
   "setupDraftChanged": "Modifié par quelqu’un d’autre pendant votre saisie.",
   "setupDraftDiscard": "Abandonner",
   "setupDraftKeepMine": "Garder les miennes",
@@ -29933,6 +29931,12 @@
   "setupEmployeesNoRight": "Vous n’avez encore aucun des deux droits. La page des salariés s’ouvre dès que votre rôle a l’un d’eux.",
   "setupEmployeesOpen": "Ouvrir les salariés",
   "setupEmployeesRoles": "Ouvrir les rôles",
+  "setupFirstGoalBooking": "Prenez la première réservation",
+  "setupFirstGoalCount": "{done} sur {total} fait",
+  "setupFirstGoalFee": "Facturez la première cotisation",
+  "setupFirstGoalInvoice": "Envoyez votre première facture",
+  "setupGoalBannerLine": "{goal} : {progress}",
+  "setupGoalBannerNext": "{done} sur {total} fait · Ensuite : {step}",
   "setupGoalBecause": "Parce que votre objectif est : {milestone}.",
   "@setupGoalBecause": {
     "description": "#3076 — the check page says which goal decides what stops opening.",
@@ -29946,16 +29950,10 @@
   "@setupGoalChange": {
     "description": "#3076 — opens the screen where the space's levels, and so its goal, are chosen."
   },
-  "setupGoalChecks": "{required, plural, one{Cet objectif : {ready} contrôle sur {required} terminé} other{Cet objectif : {ready} contrôles sur {required} terminés}}",
-  "setupGoalLine": "Votre objectif : {milestone}",
-  "@setupGoalLine": {
-    "description": "#3076 — the hub states the goal the space chose, derived from the last milestone that applies.",
-    "placeholders": {
-      "milestone": {
-        "type": "String"
-      }
-    }
-  },
+  "setupGoalChargeFees": "Facturer les cotisations",
+  "setupGoalOpenCalendar": "Ouvrir le calendrier",
+  "setupGoalOpenPlan": "Ouvrir le plan",
+  "setupGoalReady": "Tout est prêt",
   "setupGrowBooksAccrual": "Les produits comptent à la facturation.",
   "setupGrowBooksCash": "Les produits comptent à l'encaissement.",
   "setupGrowBooksCurrency": "Les montants sont tenus en {currency}.",
@@ -29987,7 +29985,7 @@
   "setupGrowLegalAskForm": "La forme juridique et le capital social, tels qu'ils doivent être imprimés.",
   "setupGrowLegalAskIntro": "Votre expert-comptable connaît ces réponses. Demandez-les avant de remplir :",
   "setupGrowLegalAskNumber": "Quel numéro vos factures doivent porter : le numéro de TVA ou le numéro d'immatriculation de l'entreprise.",
-  "setupGrowLegalAskRegime": "Quel régime de TVA s'applique à l'espace.",
+  "setupGrowLegalAskRegime": "Quel régime de TVA s'applique à l'entreprise.",
   "setupGrowLegalAskRegister": "Le registre où l'entreprise est immatriculée, avec son numéro.",
   "setupGrowLegalAskTitle": "Demandez à votre expert-comptable",
   "setupGrowLegalLock": "Dès la première facture émise, le pays et la devise ne peuvent plus changer, et chaque facture émise garde l'identité sous laquelle elle a été émise.",
@@ -30005,6 +30003,8 @@
   "setupGrowRemindersTerms": "Conditions de paiement et clauses de retard",
   "setupGrowRemindersTermsPrinted": "La lettre rappelle vos conditions de paiement : {terms}",
   "setupGrowSampleBadge": "EXEMPLE : ce n'est pas une vraie facture, et aucun numéro n'est pris",
+  "setupGrowSampleCustomer": "Un client",
+  "setupGrowSampleItem": "Ligne d'exemple",
   "setupGrowSampleLine": "Abonnement",
   "setupGrowSampleMember": "Un membre",
   "setupGrowSampleNumber": "EXEMPLE",
@@ -30018,29 +30018,17 @@
   "setupGrowVatUsualNote": "Un point de départ, pas un conseil fiscal : votre expert-comptable confirme quel taux s'applique à ce que vous vendez.",
   "setupGrowVatUsualTitle": "Les taux habituels de votre pays",
   "setupGuidanceTitle": "Conseils et vérifications",
-  "setupGuideAddIt": "L'ajouter",
-  "setupGuideAddMore": "Ajouter à votre espace",
-  "setupGuideAllDone": "Votre espace a tout ce que vous avez choisi.",
-  "setupGuideBanner": "{milestone} : {ready} sur {required} faits · Ensuite : {step}",
-  "setupGuideDeferred": "Mis de côté",
+  "setupGuideAfterGoal": "Plus tard",
   "setupGuideDone": "Fait",
-  "setupGuideEstimate": "environ {low} à {high} min",
-  "setupGuideLater": "Pour une étape suivante",
   "setupGuideLevelsLink": "Choisir ce que fait votre entreprise",
   "setupGuideMarkDone": "Marquer comme fait",
-  "setupGuideNext": "Ensuite",
   "setupGuideNoInvoicing": "{money, select, statements{La facturation n'est pas choisie : les membres reçoivent des relevés de ce qu'ils doivent et paient sur cette base. Ni TVA, ni numérotation, ni facturation électronique ne sont nécessaires, le guide ne les demande donc pas.} other{La facturation n'est pas choisie : ni TVA, ni numérotation, ni facturation électronique ne sont nécessaires, le guide ne les demande donc pas.}}",
-  "setupGuideNotInSetup": "Pas dans votre configuration",
-  "setupGuideOptional": "Plus pour votre espace",
   "setupGuideProgress": "{ready} sur {required} faits",
   "setupGuideResume": "Reprendre",
   "setupGuideReturn": "Retour au guide de mise en place",
   "setupGuideTitle": "Guide de mise en place",
-  "setupGuideToDo": "Ce qu'il reste à faire",
   "setupGuideTryDemo": "L’essayer dans la démo",
   "setupGuideUnavailable": "L'état de la mise en place n'a pas pu être lu. Réessayez dans un instant.",
-  "setupGuideUntil": "Environ {low} à {high} min avant : {milestone}",
-  "setupGuideWaiting": "En attente",
   "setupGuideWaitsFor": "Attend : {steps}",
   "setupHoursClosed": "Fermé",
   "setupHoursNextClosures": "Prochaines fermetures et jours fériés",
@@ -30067,7 +30055,7 @@
   "@setupLaunchBlockers": {
     "description": "#2876 setup launch: setupLaunchBlockers"
   },
-  "setupLaunchCannot": "L’ouverture devient possible quand toutes les étapes clés sont atteintes.",
+  "setupLaunchCannot": "Vous pourrez ouvrir dès que tout ce qui figure sous « Ce qui est prêt » sera fait.",
   "@setupLaunchCannot": {
     "description": "#2876 setup launch: setupLaunchCannot"
   },
@@ -30091,7 +30079,7 @@
   "@setupLaunchGoLive": {
     "description": "#2876 setup launch: setupLaunchGoLive"
   },
-  "setupLaunchGoLiveBody": "Votre configuration est copiée dans l’espace réel de cette paire, où les membres la voient aussitôt. Les réservations, factures et paiements qui y sont faits sont réels et ne peuvent pas être annulés. À l’écran suivant, vous choisissez ce qui est copié.",
+  "setupLaunchGoLiveBody": "Votre configuration est copiée dans votre entreprise réelle, où les membres la voient aussitôt. Les réservations, factures et paiements qui y sont faits sont réels et ne peuvent pas être annulés. À l’écran suivant, vous choisissez ce qui est copié.",
   "@setupLaunchGoLiveBody": {
     "description": "#2876 setup launch: setupLaunchGoLiveBody"
   },
@@ -30107,15 +30095,15 @@
   "setupLaunchGroupLaunch": "Lancer",
   "setupLaunchGroupOpen": "Ouvrir",
   "setupLaunchGroupRun": "Faire tourner",
-  "setupLaunchIsLive": "C’est l’espace réel : il est ouvert.",
+  "setupLaunchIsLive": "Cette entreprise est ouverte.",
   "@setupLaunchIsLive": {
     "description": "#2876 setup launch: setupLaunchIsLive"
   },
-  "setupLaunchLink": "Vérifier vos réponses et ouvrir",
-  "@setupLaunchLink": {
-    "description": "#2876 setup launch: setupLaunchLink"
+  "setupLaunchLiveOpen": "Cette entreprise est ouverte. Reste à faire :",
+  "@setupLaunchLiveOpen": {
+    "description": "The check page of a real business that has steps left; the steps follow below, each with its way to fix it"
   },
-  "setupLaunchMilestones": "Étapes clés",
+  "setupLaunchMilestones": "Ce qui est prêt",
   "@setupLaunchMilestones": {
     "description": "#2876 setup launch: setupLaunchMilestones"
   },
@@ -30124,17 +30112,13 @@
   "@setupLaunchOperator": {
     "description": "#2876 setup launch: setupLaunchOperator"
   },
-  "setupLaunchPublicOff": "Rien de votre espace n’est encore public.",
+  "setupLaunchPublicOff": "Rien de votre entreprise n’est encore public.",
   "@setupLaunchPublicOff": {
     "description": "#2876 setup launch: setupLaunchPublicOff"
   },
   "setupLaunchPublicOn": "Votre page publique est visible par tous.",
   "@setupLaunchPublicOn": {
     "description": "#2876 setup launch: setupLaunchPublicOn"
-  },
-  "setupLaunchReached": "Atteint",
-  "@setupLaunchReached": {
-    "description": "#2876 setup launch: setupLaunchReached"
   },
   "setupLaunchReport": "Copier le rapport de préparation",
   "@setupLaunchReport": {
@@ -30238,7 +30222,6 @@
   "setupNewMembersPreviewStart": "Un nouveau membre commence avec un abonnement à {pct} ({policy}).",
   "setupNewMembersQuestions": "Questions posées à l’adhésion",
   "setupNewMembersSaveFailed": "Les réglages des nouveaux membres n’ont pas pu être enregistrés. Réessayez.",
-  "setupNextIndependent": "Vous pouvez avancer sur cette tâche pendant que l’étape précédente est en attente.",
   "setupNextNamed": "Ensuite : {step}",
   "setupNotificationsAudienceDeciders": "Celui qui décide",
   "setupNotificationsAudienceMembers": "Les membres",
@@ -30283,13 +30266,8 @@
   "setupOnlineTestTestKeys": "Clés de test : le paiement d’un membre ne prélève pas d’argent réel.",
   "setupOnlineTestTitle": "Paiement de test",
   "setupOnlineTestUnverified": "Ces clés n’indiquent pas si ce sont des clés de test ou de production. Vérifiez-les dans le tableau de bord du prestataire.",
-  "setupOutcomeProgress": "Avancement par objectif",
-  "setupOverviewChoose": "Choisissez ce dont votre espace a besoin pour voir son parcours de mise en place.",
-  "setupOverviewReady": "Votre objectif est configuré. Vous pouvez le vérifier ou le modifier ici à tout moment.",
   "setupOverviewRemaining": "Tâches indispensables restantes : {count}",
-  "setupOverviewTitle": "État de l’espace",
   "setupOverviewUnchecked": "Certaines vérifications sont indisponibles. Actualisez l’état avant de considérer la mise en place terminée.",
-  "setupOverviewWaiting": "Cette étape est en attente. Les tâches ci-dessous indiquent qui peut la débloquer.",
   "setupPaymentsPreviewEmpty": "Les membres ne voient aucune instruction de paiement tant que vous n'en renseignez pas.",
   "setupPaymentsPreviewNote": "Sur un relevé impayé, sous ce que le membre doit :",
   "setupPaymentsSaveFailed": "Les instructions de paiement n'ont pas pu être enregistrées. Réessayez.",
@@ -30389,16 +30367,13 @@
   "setupServicesPreviewEmpty": "Aucun service pour l’instant : les membres n’ont rien à ajouter à leur facture.",
   "setupServicesPreviewNote": "Les membres choisissent dans cette liste quand ils ajoutent une consommation à leur facture.",
   "setupServicesSaveFailed": "Le service n’a pas pu être ajouté. Réessayez.",
-  "setupStateEnabled": "Activé, encore à configurer",
-  "setupStateMarkedDone": "Configuré, marqué fait par vous",
   "setupStateNameBlocked": "Attend une autre étape",
   "setupStateNameDeferred": "Mis de côté",
   "setupStateNameNeedsConfiguration": "À faire",
   "setupStateNameNeedsOperator": "Votre opérateur intervient",
   "setupStateNameNotApplicable": "Non utilisé",
   "setupStateNameReady": "Fait",
-  "setupStateNeedsDecision": "Attend votre décision",
-  "setupStateVerified": "Configuré et vérifié",
+  "setupStepContinue": "Continuer",
   "setupStepDone": "Terminé",
   "@setupStepDone": {
     "description": "#3076 — on the last step page of the guide: goes back to the guide, nothing is left."
@@ -30447,12 +30422,12 @@
   "setupStepLeave": "Quitter",
   "setupStepLeaveMessage": "Vos réponses ne sont pas encore appliquées. Elles restent enregistrées comme brouillon, et vous les retrouvez ici à votre retour.",
   "setupStepLeaveTitle": "Quitter cette étape ?",
+  "setupStepNeededFor": "Nécessaire pour : {step}",
   "setupStepNext": "Étape suivante",
   "@setupStepNext": {
     "description": "#3076 — on a step page of the guide: goes on to the next step still to do."
   },
   "setupStepOpenScreen": "L’ouvrir",
-  "setupStepPosition": "Étape {number} sur {total} · {name}",
   "setupStepPreviewTitle": "Ce que verront vos membres",
   "setupStepTitleAccounting": "Comptabilité",
   "setupStepTitleApprovals": "Validations",
@@ -30475,7 +30450,7 @@
   "setupStepTitleNotifications": "Notifications",
   "setupStepTitleNumbering": "Numérotation des factures",
   "setupStepTitleOnlinePayments": "Paiement en ligne",
-  "setupStepTitlePaymentMethods": "Comment les membres paient",
+  "setupStepTitlePaymentMethods": "Comment recevoir vos paiements",
   "setupStepTitlePlaces": "Places sur le plan",
   "setupStepTitlePricing": "Tarifs et formules",
   "setupStepTitlePublicPage": "Page publique",
@@ -30493,8 +30468,36 @@
   "setupStepTitleSharedRoom": "Une salle de cours partagée avec le coworking",
   "setupStepTitleSpaceRental": "Espaces loués",
   "setupStepTitleVat": "TVA",
-  "setupTaskBreadcrumb": "{workspace} › Configurer l'espace › {task}",
-  "setupTaskSaved": "L’état repose sur les réglages enregistrés. Ouvrir une tâche ne la termine pas.",
+  "setupValueApprovals": "{count, plural, one{{count} type de demande nécessite une validation} other{{count} types de demandes nécessitent une validation}}",
+  "setupValueBasics": "{country}, {currency}, fuseau horaire {city}",
+  "setupValueChange": "Modifier",
+  "setupValueDays": "{from} à {to}",
+  "setupValueEveryDay": "tous les jours",
+  "setupValueFees": "{count, plural, one{{count} tarif} other{{count} tarifs}}, de {low} à {high} par mois",
+  "setupValueHours": "{days}, {from}–{to}",
+  "setupValueKeep": "Garder",
+  "setupValueNoApprovals": "aucune validation",
+  "setupValueNoVat": "vous ne facturez pas de TVA",
+  "setupValueUsual": "Valeurs habituelles",
+  "setupValueUsualWith": "Valeurs habituelles : {value}",
+  "setupZoneCityAmsterdam": "Amsterdam",
+  "setupZoneCityAthens": "Athènes",
+  "setupZoneCityBerlin": "Berlin",
+  "setupZoneCityBrussels": "Bruxelles",
+  "setupZoneCityBucharest": "Bucarest",
+  "setupZoneCityCopenhagen": "Copenhague",
+  "setupZoneCityDublin": "Dublin",
+  "setupZoneCityLisbon": "Lisbonne",
+  "setupZoneCityLondon": "Londres",
+  "setupZoneCityLuxembourg": "Luxembourg",
+  "setupZoneCityParis": "Paris",
+  "setupZoneCityPrague": "Prague",
+  "setupZoneCityRome": "Rome",
+  "setupZoneCityStockholm": "Stockholm",
+  "setupZoneCityTokyo": "Tokyo",
+  "setupZoneCityVienna": "Vienne",
+  "setupZoneCityWarsaw": "Varsovie",
+  "setupZoneCityZurich": "Zurich",
   "shellBarHiddenAnnounce": "Barre de navigation masquée",
   "shellBarHideAction": "Masquer la barre de navigation",
   "shellBarHideHint": "Appui long pour l’affichage plein écran",
