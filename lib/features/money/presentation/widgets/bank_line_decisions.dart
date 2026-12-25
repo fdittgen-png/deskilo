@@ -62,6 +62,7 @@ class BankLineAsk {
     this.bills,
     this.canMatch = true,
     this.credit,
+    this.ends = false,
     this.recurring,
     this.before,
   });
@@ -78,6 +79,9 @@ class BankLineAsk {
 
   /// The supplier's credit chosen beside the movement at the desk: matched at once.
   final SupplierRefund? credit;
+
+  /// Beside the movement at the desk the person said that it is no invoice: the review is left out.
+  final bool ends;
 
   /// The way to a new recurring cost; null when the person may not enter one.
   final RecurringCostFlow? recurring;
@@ -113,6 +117,7 @@ Future<Future<void> Function()?> askBankLineDecision(BuildContext context, BankL
   if (refund.decided || !context.mounted) return refund.write;
   final proposed = await _askProposals(context, ask);
   if (proposed.decided || !context.mounted) return proposed.write;
+  if (ask.ends) return _askEnds(context, ask);
   // An invoice chosen beside the movement at the desk is matched at once.
   if (_showsAllocations(line) && ask.proposed == null) return _askAllocated(context, ask);
   return _askByStatus(context, ask);

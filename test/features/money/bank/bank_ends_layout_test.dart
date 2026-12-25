@@ -24,8 +24,7 @@ typedef _Case = ({String name, _Way way, List<String> shows, bool opens});
 /// Opens the ends of the movement [position] of money in.
 Future<void> _endsOfMoneyIn(WidgetTester tester, BankEntriesPage page, int position, {required bool panes}) async {
   await page.open(tester, position);
-  if (panes) await page.press(tester, 'bank-other-end');
-  await page.press(tester, 'bank-not-invoice');
+  await page.press(tester, panes ? 'bank-other-end' : 'bank-not-invoice');
 }
 
 /// Opens the ends of the charge.
@@ -161,6 +160,19 @@ void _expectReadable(WidgetTester tester) {
 void main() {
   // What is cut off is measured in the app's font.
   setUpAll(loadRealFonts);
+
+  for (final size in const [Size(768, 1024), Size(1440, 900)]) {
+    testWidgets('beside the movement one press opens the ends, and the next books it, at ${size.width.toInt()} px', (tester) async {
+      final page = await _statement();
+      await page.pump(tester, size: size, panes: true);
+      await page.open(tester, _income);
+      await page.press(tester, 'bank-other-end');
+      expect(find.byKey(const ValueKey('bank-ends')), findsOneWidget);
+      await page.press(tester, 'bank-ends-book');
+      expect((await page.line(_income)).booked.entries.single.kind, BankEntryKind.income);
+      expect(find.byKey(const ValueKey('bank-ends')), findsNothing);
+    });
+  }
 
   for (final size in const [Size(390, 844), Size(768, 1024), Size(1440, 900)]) {
     final panes = size.width >= 600;

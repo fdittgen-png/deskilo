@@ -160,12 +160,15 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
     if (again != null) await _decide(fresh, again);
   }
 
+  /// Asks what becomes of [item] and writes it. Beside the movement at the desk the person chose an invoice ([proposed]),
+  /// a supplier's [credit] or the [ends] that are no invoice; [repeats]: the end of an equal movement last time.
   Future<void> _decide(
     BankWorkList list,
     BankWorkItem item, {
     String? proposed,
     SupplierRefund? credit,
     bool repeats = false,
+    bool ends = false,
   }) async {
     final last = ref.read(bankLastTimeProvider(_statementId)).value?[item.line.id];
     final action = await askBankLineDecision(
@@ -182,6 +185,7 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
         ),
         proposed: proposed,
         credit: credit,
+        ends: ends,
         canMatch: widget.canMatch,
         names: ref.read(memberNamesProvider).value ?? const {}, // empty-ok: names are labels, never a figure
         bills: (workspaceId: widget.workspaceId, canRecordBill: widget.canRecordBill),
@@ -378,7 +382,7 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
               : BankCandidatesPane(
                   item: item,
                   open: list.open,
-                  onDecide: _busy ? null : ({proposed, credit}) => _decide(list, item, proposed: proposed, credit: credit),
+                  onDecide: _busy ? null : ({proposed, credit, ends = false}) => _decide(list, item, proposed: proposed, credit: credit, ends: ends),
                 ),
         ),
       ],
