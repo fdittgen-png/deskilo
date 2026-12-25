@@ -73,6 +73,7 @@ abstract final class Routes {
   static const library = '/library';
   static const linkedAccounts = '/linked-accounts';
   static const mePersonalInfo = '/me/account/personal';
+  static const mePrivacy = '/me/account/privacy';
   static const meFormats = '/me/formats';
   static const me = '/me';
   static const meTabMe = '/me?tab=me';

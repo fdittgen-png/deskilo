@@ -72,8 +72,8 @@ En este capítulo:
 - [Unirse a un espacio](#unirse-a-un-espacio)
 - [Crear un espacio](#crear-un-espacio)
 - [Buscar un espacio](#buscar-un-espacio)
-- [Yo: su inicio y sus espacios](#yo-su-inicio-y-sus-espacios)
-- [Mantener sus espacios en orden](#mantener-sus-espacios-en-orden)
+- [Yo: su día y sus lugares](#yo-su-día-y-sus-lugares)
+- [Mantener sus lugares en orden](#mantener-sus-lugares-en-orden)
 - [Perfiles: una cuenta, varios espacios](#perfiles-una-cuenta-varios-espacios)
 - [Orientarse en la app](#orientarse-en-la-app)
 - [La tarjeta Primeros pasos y los consejos](#la-tarjeta-primeros-pasos-y-los-consejos)
@@ -182,7 +182,7 @@ Quiere saber qué le acompaña de un espacio a otro y por qué la aplicación a 
 - Un espacio guardado en otro servidor necesita una cuenta en ese servidor. Abrirlo cambia de servidor y le pide que inicie sesión allí; su cuenta en el primer servidor queda como está.
 - Cambiar de servidor cierra su sesión, porque su cuenta reside en el servidor que deja.
 
-**Véase también:** [Crear una cuenta o iniciar sesión](#crear-una-cuenta-o-iniciar-sesión) · [Yo: su inicio y sus espacios](#yo-su-inicio-y-sus-espacios) · [Su propio servidor](#su-propio-servidor)
+**Véase también:** [Crear una cuenta o iniciar sesión](#crear-una-cuenta-o-iniciar-sesión) · [Yo: su día y sus lugares](#yo-su-día-y-sus-lugares) · [Su propio servidor](#su-propio-servidor)
 
 <!-- anchor: user.start.forgot-password -->
 ### Restablecer una contraseña olvidada
@@ -247,7 +247,7 @@ Le han dado un identificador de espacio, un código QR o un mensaje de invitaci�
 
 **Pasos**
 
-1. Inicie sesión y toque **Unirse con un código** en [Yo](https://fdittgen-png.github.io/deskilo/#/me). Desde la pantalla de inicio de sesión, **Unirse con invitación** le lleva allí en cuanto tenga una cuenta.
+1. Inicie sesión, abra [Mis lugares](https://fdittgen-png.github.io/deskilo/#/me/spaces) y elija **Unirse con un código**. Con una cuenta nueva, encontrará **Tengo un código de invitación** en la primera página. Desde la pantalla de inicio de sesión, **Unirse con invitación** le lleva allí en cuanto tenga una cuenta.
 2. En **Bienvenido a DesKilo**, deje seleccionado **Unirse a un espacio**.
 3. Escriba el identificador del espacio en **Código de invitación**, o pegue el mensaje de invitación completo: el identificador se encuentra solo. **Pegar** lo lee del portapapeles y **Escanear código QR** abre la cámara ante un código impreso.
 4. Toque **Revisar invitación**. La tarjeta **Revise antes de unirse** indica el espacio, su servidor, el rol que se ofrece y si un administrador debe aprobar.
@@ -261,7 +261,7 @@ Le han dado un identificador de espacio, un código QR o un mensaje de invitaci�
 - En un navegador la cámara no puede escanear: escriba el identificador o pegue el mensaje.
 - Si la tarjeta indica otro servidor, **Usar este servidor** cambia este dispositivo a ese servidor.
 
-**Véase también:** [El ID del espacio](#el-id-del-espacio) · [Yo: su inicio y sus espacios](#yo-su-inicio-y-sus-espacios)
+**Véase también:** [El ID del espacio](#el-id-del-espacio) · [Yo: su día y sus lugares](#yo-su-día-y-sus-lugares)
 
 <!-- anchor: user.start.create -->
 ### Crear un espacio
@@ -274,7 +274,7 @@ Usted lleva un pequeño negocio o dirige una comunidad y quiere un espacio propi
 
 **Pasos**
 
-1. Abra [Crear un espacio](https://fdittgen-png.github.io/deskilo/#/onboarding) desde **Crear un negocio** en [Yo](https://fdittgen-png.github.io/deskilo/#/me).
+1. Abra [Crear un espacio](https://fdittgen-png.github.io/deskilo/#/onboarding), o elija **Crear un negocio** en el menú de los tres puntos de [Mis lugares](https://fdittgen-png.github.io/deskilo/#/me/spaces).
 2. Responda a cada pantalla y toque **Siguiente**. Las partes de abajo dicen qué pregunta cada una; **Atrás** conserva lo que ha introducido.
 3. En la última pantalla, lea lo que se va a crear y toque **Crear espacio**.
 
@@ -347,84 +347,83 @@ Lea el nombre, el lugar, la actividad, su respuesta sobre el IVA, el plano y las
 
 **Público:** Todos
 
-Usted no tiene ningún código pero quisiera encontrar un espacio cercano. Los espacios que publican una página aparecen en un directorio público.
+Usted no tiene ningún código pero quisiera encontrar un lugar cercano. Los negocios que publican una página aparecen en un directorio público.
 
 <p><img src="images/user-start-find.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
-1. Toque **Buscar un espacio de trabajo** en la pantalla de inicio de sesión, o abra **Descubrir** en [Yo](https://fdittgen-png.github.io/deskilo/#/me).
-2. Escriba un nombre o un lugar en **Buscar espacios**.
-3. Alterne entre el **Mapa** y la **Lista** con el botón de la parte superior.
-4. Seleccione **Ver** en una tarjeta para leer su página pública. Las acciones disponibles dependen de lo que admita el negocio; **Pedir unirme** solicita la adhesión y **Entrar** abre un negocio al que ya pertenece.
+1. Toque **Buscar un lugar** en la pantalla de inicio de sesión, o abra [Descubrir](https://fdittgen-png.github.io/deskilo/#/me/discover) en Yo.
+2. Escriba una ciudad, un servicio o un nombre en el campo de búsqueda de arriba.
+3. Elija un tipo de negocio en la línea de debajo, o deje **Todos los tipos**. Al final de la línea de encima, **Guardados** muestra solo los lugares que ha guardado, y **Filtros** acota por instalaciones y accesibilidad.
+4. Alterne entre **Lista** y **Mapa**.
+5. Toque un lugar para leer su página pública. En una pantalla ancha se abre junto a la lista. Las acciones disponibles dependen de lo que admita el negocio; **Pedir unirme** solicita la adhesión y **Entrar** abre un negocio al que ya pertenece.
 
-Las tarjetas muestran equipamientos, accesibilidad y horarios habituales publicados, junto a la imagen, el lugar y el tipo de negocio. La página agrupa esos mismos datos, el resumen, la información adicional y las opciones de contacto. **No publicado** significa desconocido: no indica que falte un equipamiento ni que el lugar sea inaccesible. Los horarios usan la zona horaria del negocio y no garantizan disponibilidad actual. Si falla la actualización, un aviso identifica los datos conservados y **Reintentar** consulta de nuevo la misma fuente.
+Un lugar muestra su imagen, su ubicación y su tipo de negocio. Su página agrupa los datos publicados: el resumen, los equipamientos, la accesibilidad, los horarios habituales, la información adicional y las opciones de contacto. **No publicado** significa desconocido: no indica que falte un equipamiento ni que el lugar sea inaccesible. Los horarios usan la zona horaria del negocio y no garantizan disponibilidad actual. Si falla la actualización, un aviso identifica los datos conservados y **Reintentar** consulta de nuevo la misma fuente.
 
-**Filtros** acota Discover según lo que publican las empresas: instalaciones y accesibilidad, junto con el tipo de empresa y las palabras escritas. Elija los datos que necesita; una empresa solo aparece si los publica todos. Una empresa que no publica nada sobre un dato no aparece para él, porque lo no publicado es desconocido. Si un directorio no puede filtrar por estos datos, un aviso dice que no se le ha preguntado: sus empresas faltan en el resultado, no están ausentes de él. Su búsqueda, sus filtros y su selección se conservan al abrir una página y volver, o al cambiar de pestaña y regresar.
+**Filtros** acota Descubrir según lo que publican los negocios: instalaciones y accesibilidad, junto con el tipo de negocio y las palabras escritas. Elija los datos que necesita; un negocio solo aparece si los publica todos. Un negocio que no publica nada sobre un dato no aparece para él, porque lo no publicado es desconocido. Si un directorio no puede filtrar por estos datos, un aviso dice que no se le ha preguntado: sus negocios faltan en el resultado, no están ausentes de él. Su búsqueda, sus filtros y su selección se conservan al abrir una página y volver, o al pasar a otra página de Yo y regresar.
 
 **Conviene saber**
 
-- Solo se muestran los espacios que han decidido ser visibles. En la demo, el mapa muestra el espacio de demostración y dos vecinos inventados; sus páginas, una solicitud para unirse y un mensaje a sus anfitriones se quedan dentro de la demo.
+- Solo se muestran los negocios que han decidido ser visibles. En la demo, el mapa muestra el espacio de demostración y dos vecinos inventados; sus páginas, una solicitud para unirse y un mensaje a sus anfitriones se quedan dentro de la demo.
 - Puede mirar sin una cuenta; para unirse hace falta una.
 
 **Véase también:** [Unirse a un espacio](#unirse-a-un-espacio)
 
 <!-- anchor: user.me.home -->
-### Yo: su inicio y sus espacios
+### Yo: su día y sus lugares
 
 **Público:** Todos
 
-Usted quiere un único lugar que muestre quién es y todos los espacios a los que pertenece. **Yo** es solo suyo y nunca adopta los colores de un espacio. Bajo su nombre, **Mis espacios** muestra cada espacio como una tarjeta.
+Usted quiere ver en un solo sitio qué viene después, qué le espera y qué debe, en todos los negocios a los que pertenece. **Yo** es solo suyo. Nunca adopta el aspecto de un negocio; cada negocio conserva el mismo color en todas las páginas de Yo.
 
 <p><img src="images/user-me-home.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
-1. Abra [Yo](https://fdittgen-png.github.io/deskilo/#/me). Si debe dinero en algún sitio, una tarjeta en la parte superior dice **Por pagar** y abre sus finanzas.
-2. Busque su espacio en **Mis espacios**. Un espacio real tiene un botón **Abrir espacio**; un espacio con gemelo de prueba tiene además **Espacio de prueba**.
-3. Toque el botón para entrar. La pantalla se llena con el color, el motivo y el logotipo del espacio, y después el espacio se abre.
-4. Toque **Unirse con un código** o **Crear un negocio**, debajo de la lista, para añadir otro.
+1. Abra [Yo](https://fdittgen-png.github.io/deskilo/#/me). Empieza en **Hoy**. **A continuación** muestra la reserva o la clase que viene primero, con el color del negocio, y debajo las clases en las que está en lista de espera.
+2. Lea **Le espera**: las facturas por pagar, las solicitudes pendientes y los mensajes sin leer, cada uno con el botón que lo resuelve. **Dinero** suma lo que tiene que pagar, con un total por moneda; **Mis finanzas** lo detalla.
+3. Abra [Mis lugares](https://fdittgen-png.github.io/deskilo/#/me/spaces) para entrar en un negocio. Toque **Abrir**, o **Abrir el negocio de prueba** para practicar en su lado de prueba. La pantalla se llena con el color, el motivo y el logotipo del negocio, y después el negocio se abre.
+4. Para añadir un lugar, elija **Unirse con un código** arriba, o **Crear un negocio** en el menú de los tres puntos.
 
 <p><img src="images/user-me-home--card.es.b8fa17aa9.jpg" width="280"></p>
 
+**Yo** tiene cinco páginas: **Hoy**, **Calendario**, **Mis lugares**, **Mensajes** y **Descubrir**. Lo que le concierne como persona está detrás de su foto, en **Su cuenta**: **Mis datos**, **Privacidad y cuenta**, y **Ayuda y asistente**. Todas las páginas están hechas igual: arriba, el nombre de la página y sus botones; debajo, una o dos líneas que acotan lo que ve; y después, las entradas. Toque una entrada para leerla. En una pantalla ancha se abre junto a la página; en un teléfono, encima de ella.
+
 **Conviene saber**
 
-- El pequeño reloj de un botón marca el lado que usó por última vez.
-- El pequeño número de un botón cuenta lo que le espera allí, sumando el espacio real y su gemelo de prueba. Mantenga pulsado el botón para leer la frase completa.
-- El motivo del borde izquierdo de la tarjeta es la identidad propia del espacio. Si las animaciones están desactivadas, el espacio simplemente se abre.
-- Un espacio que sigue **Pendiente de aprobación** muestra eso en lugar de su rol.
-- Un espacio que vive en otro servidor muestra **Abrir en** ese servidor; al abrirlo se cambia de servidor y se le pide iniciar sesión allí.
-- **A continuación** muestra también una clase reservada, no solo una plaza. Mientras el negocio abre el registro, **Registrarse** registra su llegada a la clase; si lo rechaza (demasiado pronto, o el equipo le marcó como no presentado), el mensaje dice por qué.
+- Mientras un negocio tiene abierto el registro, **Registrarse** aparece junto a la reserva o la clase en **A continuación**. Si el negocio lo rechaza (demasiado pronto, o el equipo le marcó como no presentado), el mensaje dice por qué.
 - Si pertenece a varios negocios, **Le espera** nombra también cada uno en el que algo le espera: cuántas cosas hay por decidir y desde cuándo. **Abrir** lleva a la lista de ese negocio. Un negocio de prueba lo indica y va al final.
+- El número junto a un lugar cuenta lo que le espera allí. Un lugar donde su solicitud sigue abierta muestra **Solicitud enviada · esperando respuesta** en vez de su rol.
+- Un lugar que está en otro servidor aparece bajo el nombre de ese servidor y se abre allí, con la cuenta que usted tiene en él.
 
-**Véase también:** [Mantener sus espacios en orden](#mantener-sus-espacios-en-orden) · [Perfiles: una cuenta, varios espacios](#perfiles-una-cuenta-varios-espacios)
+**Véase también:** [Mantener sus lugares en orden](#mantener-sus-lugares-en-orden) · [Perfiles: una cuenta, varios espacios](#perfiles-una-cuenta-varios-espacios)
 
 <!-- anchor: user.me.organise -->
-### Mantener sus espacios en orden
+### Mantener sus lugares en orden
 
 **Público:** Todos
 
-Usted pertenece a varios espacios y quiere su propio orden. Los corazones, los grupos, las estrellas y el orden son suyos y se quedan en este dispositivo.
+Usted pertenece a varios negocios y quiere su propio orden. Los corazones, los grupos, las estrellas y el orden son solo suyos: ningún negocio los ve.
 
 <p><img src="images/user-me-organise.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
-1. En [Yo](https://fdittgen-png.github.io/deskilo/#/me), toque los tres puntos de la tarjeta de un espacio.
-2. Elija **Añadir a favoritos**: el espacio pasa a **Favoritos** y muestra un corazón.
-3. Elija **Mover a un grupo…** para archivarlo en otro grupo, o toque el botón de la carpeta sobre la lista para **Nuevo grupo**.
-4. Toque una de las cinco estrellas para valorar el espacio, o **Sin valoración** para borrarla.
-5. Escriba en **Buscar mis espacios** para filtrar y use el botón de orden para elegir **Mi orden**, **Usados recientemente**, **Mejor valorados** o **A–Z**.
+1. Abra [Mis lugares](https://fdittgen-png.github.io/deskilo/#/me/spaces) y toque los tres puntos de un lugar.
+2. Elija **Añadir a favoritos**: el lugar pasa a **Favoritos**, al principio de la lista.
+3. Elija **Mover a un grupo…** para archivarlo en otro grupo. **Nuevo grupo** también está ahí, y en el menú de los tres puntos de la parte superior de la página.
+4. Elija **Mi valoración** y dé de una a cinco estrellas, o **Sin valoración** para borrarlas.
+5. Escriba en **Buscar mis lugares** para encontrar uno. El botón de orden ofrece **Mi orden**, **Usados recientemente**, **Mejor valorados** y **A–Z**; con **Todos**, **Activos**, **Solicitudes y visitas** y **Pasados** elige cuáles ve.
 
 <p><img src="images/user-me-organise--favourite.es.b8fa17aa9.jpg" width="280"></p>
 
 **Conviene saber**
 
-- Mientras no haya movido ninguna tarjeta, los espacios usados en último lugar van primero. Su primer movimiento conserva el orden que ve y lo convierte en **Mi orden**.
-- En **Mi orden**, mantenga pulsada una tarjeta durante un segundo para arrastrarla, o use **Subir** y **Bajar**.
+- Mientras no mueva usted ningún lugar, la lista muestra primero los que usó más recientemente. Su primer movimiento conserva el orden que ve y lo convierte en **Mi orden**.
+- En **Mi orden**, mantenga pulsado un lugar durante un segundo para arrastrarlo, o use **Subir** y **Bajar** en su menú.
 - Toque el nombre de un grupo para plegarlo. Los grupos que haya creado pueden renombrarse o eliminarse desde su menú; **Favoritos** y **Otros** siempre están ahí.
-- **Salir de este espacio** está en el mismo menú. Usted deja de ser miembro; las reservas, las facturas y los mensajes se quedan en el espacio. Los propietarios transmiten antes el espacio.
-- **Gestionar mis espacios**, al final, abre la lista de perfiles.
+- **Salir de este lugar** está al final del menú de cada lugar. Usted deja de ser miembro; las reservas, las facturas y los mensajes se quedan en el negocio. Los propietarios transmiten antes el negocio.
 
 **Véase también:** [Perfiles: una cuenta, varios espacios](#perfiles-una-cuenta-varios-espacios) · [Borrar mis datos](#borrar-mis-datos)
 
@@ -433,29 +432,29 @@ Usted pertenece a varios espacios y quiere su propio orden. Los corazones, los g
 
 **Público:** Todos
 
-Un solo calendario reúne las fechas de todas las empresas con las que está vinculado: sus reservas y las clases a las que asiste o que imparte, las solicitudes pendientes y las decisiones tomadas, y las facturas y recordatorios que una empresa le ha enviado, aunque no sea miembro. Siempre está ahí. Si no lo usa, ocúltelo para usted en **Yo** → **Preferencias**: en el mismo lugar se ocultan **Reuniones compartidas**, **Exportación y suscripción del calendario**, **Descubrir** y **Mensajes**. Una función oculta desaparece de su menú y sus páginas en todos sus dispositivos y vuelve tal como estaba cuando la muestra de nuevo. **Inicio**, sus espacios y **Mis datos**, donde están las facturas recibidas, siempre permanecen.
+Un solo calendario reúne las fechas de todas las empresas con las que está vinculado: sus reservas y las clases a las que asiste o que imparte, las solicitudes pendientes y las decisiones tomadas, y las facturas y recordatorios que una empresa le ha enviado, aunque no sea miembro. Siempre está ahí. Si no lo usa, ocúltelo para usted en [Privacidad y cuenta](https://fdittgen-png.github.io/deskilo/#/me/account), en **Lo que muestra Yo**: en el mismo lugar se ocultan **Reuniones compartidas**, **Exportación y suscripción del calendario**, **Descubrir** y **Mensajes**. Una función oculta desaparece de su menú y sus páginas en todos sus dispositivos y vuelve tal como estaba cuando la muestra de nuevo. **Hoy**, **Mis lugares** y **Mis datos**, donde están las facturas recibidas, siempre permanecen.
 
 [Simulación en inglés](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=es-calendar) · Sam reserva un escritorio a las 9:00 e imparte yoga a las 18:00. Compara su calendario con la reserva que ve North Desk.
 
 **Pasos**
 
-1. En Yo, abra el menú y elija **Calendario** (también en **Avanzado** en Yo › Yo).
+1. En Yo, abra el [Calendario](https://fdittgen-png.github.io/deskilo/#/me/calendar).
 2. Elija **Día**, **3 días**, **Semana** o **Mes**, como **Calendario** o como **Lista**, y avance con las flechas o **Hoy**.
 3. Cada fecha nombra su empresa, con el color de esta. Una reunión que usted aún no ha respondido lleva **Aún sin confirmar**, una anulada **Cancelado**.
-4. Afine con **Empresa** (o **Todas las empresas**) y con **Reservas y presencia**, **Avisos y mensajes** o **Finanzas**.
+4. Acote las fechas a un negocio (o **Todos los negocios**) y con **Reservas y presencia**, **Avisos y mensajes** o **Finanzas**.
 5. Toque una fecha para leer su empresa, su hora y, para un documento recibido, su número y su importe, y ábrala desde allí: en su empresa, o en **Mis finanzas** cuando se la envió otra empresa.
 
 Una clase que usted dirige aparece una vez, como **Clase que imparte** o **Clase que organiza**. En una empresa cuyos proyectos puede leer, aparecen también sus fechas: el trabajo con hora, a esa hora; el demás trabajo y el primer y el último día de un proyecto, al principio del día, como **Todo el día**, **Primer día** o **Último día**. Cada una indica el título y la empresa, nunca un importe ni un cliente. **Proyectos** limita el calendario a ellas, y al abrir una se llega al proyecto en su empresa. La dirección de su calendario transmite esos días como fechas sin hora, y los omite mientras solo muestra cuándo está ocupado.
 
 **Mover una reunión.** Arrastre una reunión que usted organiza a su nueva hora, o tire de su final; se pregunta de nuevo a cada invitado. En el teléfono, manténgala pulsada hasta que se levante y muévala después. Cualquier otra fecha se mueve en su empresa. Con el teclado, T va a hoy, D, W y M eligen el día, la semana y el mes, y A la lista; las flechas van de fecha en fecha e Intro abre una.
 
-**Su calendario en otro lugar.** El botón de descarga de arriba guarda las fechas en pantalla como un archivo de calendario (.ics) que Outlook, Calendario de Apple o Google Calendar importan, cada fecha completa. Para mantener otro calendario al día, toque **Suscribirse desde otro calendario** y **Crear mi dirección**: muestra **Solo horas ocupadas** (cuándo está ocupado, con la palabra «Ocupado», y nada más), salvo que elija **Cada fecha completa**. La dirección se muestra una sola vez: **Copiar la dirección** y añádala como suscripción en su otro calendario. Sigue lo que cambia aquí. **Nueva dirección** la sustituye (la actual deja de funcionar) y **Eliminar la dirección** la termina. Pasar una dirección en uso a todos los detalles, crear una dirección nueva o eliminarla pide confirmación antes, diciendo qué cambia.
+**Su calendario en otro lugar.** **Guardar como archivo de calendario**, en el menú de los tres puntos de arriba, guarda las fechas en pantalla como un archivo de calendario (.ics) que Outlook, Calendario de Apple o Google Calendar importan, cada fecha completa. Para mantener otro calendario al día, elija allí **Suscribirse desde otro calendario** y toque **Crear mi dirección**: muestra **Solo horas ocupadas** (cuándo está ocupado, con la palabra «Ocupado», y nada más), salvo que elija **Cada fecha completa**. La dirección se muestra una sola vez: **Copiar la dirección** y añádala como suscripción en su otro calendario. Sigue lo que cambia aquí. **Nueva dirección** la sustituye (la actual deja de funcionar) y **Eliminar la dirección** la termina. Pasar una dirección en uso a todos los detalles, crear una dirección nueva o eliminarla pide confirmación antes, diciendo qué cambia.
 
-**Reuniones.** Para reunirse con personas fuera de cualquier negocio, toque **Nueva reunión** (el icono de personas arriba): indique **Qué**, el **Día**, cuándo **Empieza** y **Termina**, **Dónde** o un **Enlace para unirse** (una dirección que empieza por https://), una **Nota**, e **Invitar a personas**. Puede invitar a las personas con quienes comparte un negocio y que lo permiten. La reunión entra en el calendario de cada invitado, que la abre para **Aceptar** o **Rechazar**; una reunión rechazada sale de su calendario. Abra una reunión que organiza para ver la respuesta de cada invitado, para **Cambiar la reunión** (una nueva hora pregunta de nuevo a cada invitado) o para **Cancelarla**: sigue en el calendario de cada invitado, marcada **Cancelada**, hasta que el invitado la rechace. Un invitado ve a los demás invitados cuyo nombre puede ver, y solo el número de los demás. Su dirección de suscripción lleva las reuniones que organiza o ha aceptado. Una reunión que pasa de medianoche o dura varios días termina el día elegido en **Termina el**, una semana como máximo.
+**Reuniones.** Para reunirse con personas fuera de cualquier negocio, toque **Nueva reunión** arriba: indique **Qué**, el **Día**, cuándo **Empieza** y **Termina**, **Dónde** o un **Enlace para unirse** (una dirección que empieza por https://), una **Nota**, e **Invitar a personas**. Puede invitar a las personas con quienes comparte un negocio y que lo permiten. La reunión entra en el calendario de cada invitado, que la abre para **Aceptar** o **Rechazar**; una reunión rechazada sale de su calendario. Abra una reunión que organiza para ver la respuesta de cada invitado, para **Cambiar la reunión** (una nueva hora pregunta de nuevo a cada invitado) o para **Cancelarla**: sigue en el calendario de cada invitado, marcada **Cancelada**, hasta que el invitado la rechace. Un invitado ve a los demás invitados cuyo nombre puede ver, y solo el número de los demás. Su dirección de suscripción lleva las reuniones que organiza o ha aceptado. Una reunión que pasa de medianoche o dura varios días termina el día elegido en **Termina el**, una semana como máximo.
 
 **Clases.** En Yo › **Descubrir**, **Clases** muestra las clases que puede reservar, una semana cada vez, como **Lista** o como **Calendario**. **Filtros** las reduce a una clase, un profesional o un nivel, cuando hay donde elegir. **Reservar** reserva su plaza al instante; la confirmación nombra el negocio, la hora en la zona horaria de ese negocio y hasta cuándo la cancelación es gratuita, y **Añadir a mi calendario** guarda la clase como archivo de calendario. Toque una clase para leerlo todo sobre ella y para guardarla de nuevo. **Cancelar la reserva** dice primero qué clase, en qué negocio y cuándo.
 
-**Sus clases en su lista.** En **Mis datos** › **Reservas**, sus clases aparecen bajo sus reservas de plazas, en **Clases**, con las mismas pestañas **Próximas**, **Pasadas** y **Canceladas**, el mismo periodo y el mismo filtro por negocio. Cada clase muestra su día y sus horas en la zona horaria de su negocio, quién la imparte, dónde, y en qué punto está usted: reservada (con hasta cuándo la cancelación es gratuita), su número en la lista de espera, una plaza guardada para usted hasta una hora, **Asistida** o **Perdida**. **Cancelar la reserva**, **Renunciar** y **Aceptar la plaza** actúan en el negocio del que se leyó la clase, tras decir qué clase, en qué negocio y cuándo; **Mantener mi plaza** no cambia nada. Si el negocio lo rechaza, la clase dice por qué con **Reintentar**; si la respuesta no llegó, **Enviar de nuevo** envía la misma solicitud, nunca una segunda reserva. Un negocio cuyas clases no se han podido leer lo dice con **Reintentar**. Con un lector de pantalla, cada botón nombra su clase, su día, su hora y su negocio.
+**Sus clases en su lista.** En [Mis datos](https://fdittgen-png.github.io/deskilo/#/me/data?view=reservations) › **Reservas**, sus clases aparecen bajo sus reservas de plazas, en **Clases**. **Próximas**, **Pasadas** y **Canceladas**, el periodo y el negocio acotan unas y otras. Cada clase muestra su día y sus horas en la zona horaria de su negocio, quién la imparte, dónde, y en qué punto está usted: reservada (con hasta cuándo la cancelación es gratuita), su número en la lista de espera, una plaza guardada para usted hasta una hora, **Asistida** o **Perdida**. Toque una clase para leerla y para usar **Cancelar la reserva** o **Renunciar**; **Aceptar la plaza** está en la propia clase. Cada uno de estos botones actúa en el negocio del que se leyó la clase, tras decir qué clase, en qué negocio y cuándo; **Mantener mi plaza** no cambia nada. Si el negocio lo rechaza, la clase dice por qué con **Reintentar**; si la respuesta no llegó, **Enviar de nuevo** envía la misma solicitud, nunca una segunda reserva. Un negocio cuyas clases no se han podido leer lo dice con **Reintentar**. Con un lector de pantalla, cada botón nombra su clase, su día, su hora y su negocio.
 
 **Conviene saber**
 
@@ -464,7 +463,7 @@ Una clase que usted dirige aparece una vez, como **Clase que imparte** o **Clase
 - Un asistente que actúa por usted no puede crear, cambiar ni responder a una reunión.
 - Si las fechas no pueden leerse, el calendario lo dice y ofrece **Reintentar**.
 
-**Véase también:** [Mantener sus espacios en orden](#mantener-sus-espacios-en-orden)
+**Véase también:** [Mantener sus lugares en orden](#mantener-sus-lugares-en-orden)
 
 <!-- anchor: user.sessions.absences -->
 ### Ausencias
@@ -473,7 +472,7 @@ Una clase que usted dirige aparece una vez, como **Clase que imparte** o **Clase
 
 **Pasos**
 
-1. En **Yo**, abra el **Calendario** y toque **Ausencias** arriba. Quien da clases encuentra lo mismo en la semana de la página de asistencia.
+1. En **Yo**, abra el [Calendario](https://fdittgen-png.github.io/deskilo/#/me/calendar), toque los tres puntos de arriba y elija **Ausencias**. Quien da clases encuentra lo mismo en la semana de la página de asistencia.
 2. Toque **Pedir una ausencia**, elija los días, o la mañana o la tarde de un día, y un motivo. Envíe la petición.
 3. Si no puede venir ahora, toque **Avisar de que falto desde ahora**. Vale enseguida y no tiene final hasta que toque **He vuelto**.
 4. Lea cómo está cada petición. **Prolongar la ausencia** pide más días, **Retirar** anula lo que no ha empezado.
@@ -494,7 +493,7 @@ Un profesional independiente lee aquí lo que le han reportado sus sesiones de u
 
 **Pasos**
 
-1. En **Yo**, abra el **Calendario** y toque **Mis honorarios** arriba. El botón aparece cuando se confirma una liquidación con sus sesiones.
+1. En **Yo**, abra el [Calendario](https://fdittgen-png.github.io/deskilo/#/me/calendar), toque los tres puntos de arriba y elija **Mis honorarios**. La opción aparece cuando se confirma una liquidación con sus sesiones.
 2. Lea cada mes, el más reciente primero: cada sesión con su día, servicio, minutos, asistencia, tarifa y honorarios, y el total. Una sesión anulada figura a 0. Los ajustes y las correcciones indican a qué se deben.
 
 **Conviene saber**
@@ -513,11 +512,11 @@ Una cuenta puede pertenecer a muchos espacios. Cada espacio le da allí un perfi
 
 **Pasos**
 
-1. Abra [Perfiles](https://fdittgen-png.github.io/deskilo/#/profiles), o toque **Gestionar mis espacios** en [Yo](https://fdittgen-png.github.io/deskilo/#/me).
+1. Abra [Perfiles](https://fdittgen-png.github.io/deskilo/#/profiles), o elija **Gestionar los negocios de este servidor** en el menú de los tres puntos de [Mis lugares](https://fdittgen-png.github.io/deskilo/#/me/spaces).
 2. Lea cada fila: el nombre del espacio, su rol allí y el entorno en el que está.
 3. Toque una fila para cambiar a ese perfil. La marca de verificación indica el **Perfil activo**. La próxima vez la app se abrirá con él, en todos sus dispositivos.
 4. Para fijar un perfil como predeterminado sin cambiar a él, toque la estrella (**Usar como predeterminado al iniciar**); un segundo toque lo quita.
-5. Toque **Añadir un perfil** para unirse a un espacio más o crear uno.
+5. Para añadir otro, únase a un negocio o cree uno desde [Mis lugares](https://fdittgen-png.github.io/deskilo/#/me/spaces).
 
 **Conviene saber**
 
@@ -525,7 +524,7 @@ Una cuenta puede pertenecer a muchos espacios. Cada espacio le da allí un perfi
 - Todo lo que ve en la app pertenece al espacio activo.
 - Su cuenta, su foto y su idioma no forman parte de un perfil: están en Yo y son los mismos en todas partes.
 
-**Véase también:** [Yo: su inicio y sus espacios](#yo-su-inicio-y-sus-espacios) · [Unirse a un espacio](#unirse-a-un-espacio)
+**Véase también:** [Yo: su día y sus lugares](#yo-su-día-y-sus-lugares) · [Unirse a un espacio](#unirse-a-un-espacio)
 
 <!-- anchor: user.start.navigation -->
 ### Orientarse en la app
@@ -550,7 +549,7 @@ Usted está en un espacio y quiere llegar a una pantalla. Todo está en un únic
 
 - Los destinos aparecen y desaparecen según las funciones que el propietario haya activado y según su rol. Un miembro sin más no ve ninguno de los grupos de administración.
 - El menú y la barra empiezan por sus actividades principales, en el orden en que trabaja su rol: un miembro empieza por **Reservar**, luego el **Calendario** y las clases; el equipo empieza por el **Calendario**, luego **Reservar**, las clases y la caja; los propietarios empiezan por el resumen. Donde el menú muestra también **Clases y citas**, las clases que se reservan se llaman **Reservar una clase**: la página lleva ese nombre y es la primera página del grupo, así que su ruta se lee **Clases y citas › Reservar una clase**. Con **Actividad principal primero** activada, la empresa elige en la configuración cuál va primero para su equipo y para sus miembros.
-- Un negocio se abre en la primera de estas actividades, entre por donde entre: desde **Me**, desde **Mis negocios**, después de crearlo o de unirse a él, o al iniciar la aplicación. Quien dirige un negocio con el resumen activado empieza por el resumen; sin él, por la siguiente actividad que tenga el negocio. Un enlace que usted abre va primero, igual que la última página que dejó en este dispositivo.
+- Un negocio se abre en la primera de estas actividades, entre por donde entre: desde **Yo**, desde **Mis negocios**, después de crearlo o de unirse a él, o al iniciar la aplicación. Quien dirige un negocio con el resumen activado empieza por el resumen; sin él, por la siguiente actividad que tenga el negocio. Un enlace que usted abre va primero, igual que la última página que dejó en este dispositivo.
 - Si su espacio tiene activados los Eventos, **Eventos**, arriba a la derecha (el icono de bandeja con un contador), reúne lo ocurrido y lo que espera su decisión; cuando el Calendario contiene las alertas, use su vista **Alertas**. **Escanear un código de espacio** y **Editar espacio** aparecen en la pantalla Reservar cuando puede usarlos.
 - En una ventana ancha, el menú permanece abierto como barra lateral. Una ventana estrecha o un texto ampliado usan el menú ☰.
 - En las apps para teléfonos y ordenadores, [Estilo de navegación](#estilo-de-navegación) en Ajustes le permite elegir la barra inferior clásica con el botón redondo **Reservar**. Deslice esa barra hacia abajo para una vista de pantalla completa; deslice hacia arriba, o mantenga pulsado el botón **Reservar**, para recuperarla. Un navegador usa siempre el menú.
@@ -559,7 +558,7 @@ Usted está en un espacio y quiere llegar a una pantalla. Todo está en un únic
 
 <p><img src="images/user-start-navigation--sidebar.es.b5d6c3db6.jpg" width="560"></p>
 
-**Véase también:** [Estilo de navegación](#estilo-de-navegación) · [Yo: su inicio y sus espacios](#yo-su-inicio-y-sus-espacios)
+**Véase también:** [Estilo de navegación](#estilo-de-navegación) · [Yo: su día y sus lugares](#yo-su-día-y-sus-lugares)
 
 <!-- anchor: user.start.workspace-overview -->
 ### El resumen del espacio
@@ -581,7 +580,7 @@ Abre el espacio y quiere ver primero lo que le espera, y después las cifras que
 
 **Conviene saber**
 
-- En un negocio sin lugares, la página empieza por **Su negocio**: **Facturar a un cliente**, **Presupuestos**, **Clientes**, **Facturas** y **Me**, cada uno solo cuando su función está activada y su rol puede usarla.
+- En un negocio sin lugares, la página empieza por **Su negocio**: **Facturar a un cliente**, **Presupuestos**, **Clientes**, **Facturas** y **Yo**, cada uno solo cuando su función está activada y su rol puede usarla.
 - Solo ve las cifras que su rol puede leer. Una cifra que no se pudo leer lo dice y ofrece **Reintentar**; una que el espacio no puede conocer muestra **No disponible**. Ninguna de las dos es nunca cero.
 - Las cuatro primeras dependen del tipo de negocio elegido:
   - Estudio: **Plazas reservadas en los próximos días**, **Bonos que terminan pronto**, **Facturado**, **Pendiente de cobro**.
@@ -1659,24 +1658,24 @@ Usted quiere que los administradores eliminen sus propias reservas sin esperar.
 
 **Público:** Todos
 
-Usted quiere todas sus conversaciones en una sola lista, sea cual sea el espacio o el servidor al que pertenezcan.
+Usted quiere todas sus conversaciones en una sola lista, sea cual sea el negocio o el servidor al que pertenezcan.
 
 <p><img src="images/user-collaborate-messages.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
-1. Abra [Mensajes](https://fdittgen-png.github.io/deskilo/#/me?tab=messages) en Yo.
-2. Lea cada fila: el título, el contexto (por ejemplo «En» un espacio, «De persona a persona», «Grupo»), el último mensaje y el contador de no leídos.
-3. Filtre con **Todos**, **No leídos** o **Archivados**, abra **Destacados** para los mensajes que ha destacado, o toque la lupa para buscar.
-4. Mantenga pulsada una fila para **Fijar arriba**, **Silenciar notificaciones**, **Marcar como no leído** o **Archivar**.
-5. Toque una fila para abrir la conversación.
+1. Abra [Mensajes](https://fdittgen-png.github.io/deskilo/#/me/messages) en Yo.
+2. Lea cada línea: con quién habla, a qué pertenece la conversación (un negocio con su color, «De persona a persona» o «Grupo»), el último mensaje y el contador de no leídos. Primero va lo que ha fijado; después, **Hoy**, **Ayer** y **Antes**.
+3. Acote la lista con **Todos**, **No leídos** o **Archivados**, a un solo negocio o a **De persona a persona**. Escriba en **Buscar** para encontrar una conversación o palabras de un mensaje.
+4. Mantenga pulsada una línea, o haga clic en ella con el botón derecho del ratón, para **Fijar arriba**, **Silenciar notificaciones**, **Marcar como no leído** o **Archivar**.
+5. Toque una línea para abrir la conversación. En una pantalla ancha se abre junto a la lista. Mantenga pulsado un mensaje para **Destacar**, **Reenviar** o copiarlo, y para **Editar** o eliminar los suyos.
 
 **Conviene saber**
 
+- **Destacados**, en el menú de los tres puntos de arriba, enumera los mensajes que ha destacado.
 - Las conversaciones de sus otros servidores conectados aparecen en la misma lista, con el servidor indicado.
-- Solo las personas de una conversación pueden abrirla; los propietarios y administradores de un espacio no pueden leerla. Los mensajes no están cifrados de extremo a extremo: quien gestiona el servidor donde vive una conversación puede acceder a ella técnicamente. Vea [Sus datos, sus derechos](#tus-datos-tus-derechos).
-- Un mensaje que ha escrito muestra una marca cuando se entrega y una doble marca azul cuando se lee.
-- Una conversación archivada conserva su historial. Una silenciada permanece callada, pero se sigue contando.
+- Solo las personas de una conversación pueden abrirla; los propietarios y administradores de un negocio no pueden leerla. Los mensajes no están cifrados de extremo a extremo: quien gestiona el servidor donde vive una conversación puede acceder a ella técnicamente. Vea [Sus datos, sus derechos](#tus-datos-tus-derechos).
+- Un mensaje que ha escrito muestra una marca cuando se entrega y una doble marca de color cuando se lee. Una conversación archivada conserva su historial. Una silenciada permanece callada, pero se sigue contando.
 - Desde el espacio, **Abrir mi mensajería** (en Avisos) conduce hasta aquí.
 
 **Véase también:** [Escribir a un miembro](#escribir-a-un-miembro) · [Iniciar una conversación o un grupo](#iniciar-una-conversación-o-un-grupo)
@@ -1692,10 +1691,10 @@ Usted quiere escribir a alguien nuevo, o a varias personas a la vez.
 
 **Pasos**
 
-1. En [Mensajes](https://fdittgen-png.github.io/deskilo/#/me?tab=messages), toque **Nueva conversación**.
-2. Escriba un nombre bajo **Buscar personas disponibles** y toque la lupa.
-3. Toque a la persona; se abre el chat.
-4. Para un grupo, toque en su lugar **Nuevo grupo**, póngale un **Nombre del grupo**, **Añadir personas** y toque **Crear grupo**.
+1. En [Mensajes](https://fdittgen-png.github.io/deskilo/#/me/messages), toque **Nueva conversación**.
+2. Escriba un nombre: las personas aparecen desde la primera letra.
+3. Toque a la persona; se abre la conversación.
+4. Para un grupo, elija **Nuevo grupo** en el menú de los tres puntos de arriba, póngale un **Nombre del grupo**, **Añadir personas** y toque **Crear grupo**.
 
 <p><img src="images/user-collaborate-messages-group.es.b8fa17aa9.jpg" width="280"></p>
 
@@ -1718,14 +1717,14 @@ Alguien de quien usted no eligió recibir noticias le ha escrito, y usted decide
 
 **Pasos**
 
-1. Abra [Mensajes](https://fdittgen-png.github.io/deskilo/#/me?tab=messages). Una tarjeta **Solicitudes de mensaje** aparece sobre sus conversaciones cuando hay alguna.
+1. Abra [Mensajes](https://fdittgen-png.github.io/deskilo/#/me/messages). **Solicitudes de mensaje** aparece sobre sus conversaciones cuando hay alguna.
 2. Lea el primer mensaje.
 3. Toque **Aceptar** para convertirlo en una conversación, **Ignorar** para ocultarlo o **Bloquear** para cortar todo contacto.
 
 **Conviene saber**
 
-- La tarjeta lo dice claramente: estas personas están fuera de aquellas por las que usted eligió ser localizable, y no se les informa de lo que usted decida.
-- Quién puede escribirle primero se fija en Yo, en **Quién puede iniciar una conversación conmigo**.
+- La página lo dice claramente: estas personas están fuera de aquellas por las que usted eligió ser localizable, y no se les informa de lo que usted decida.
+- Quién puede escribirle primero se fija en [Privacidad y cuenta](https://fdittgen-png.github.io/deskilo/#/me/account), en **Quién puede iniciar una conversación conmigo**.
 
 **Véase también:** [Bloquear a alguien](#bloquear-a-alguien) · [Quién puede ver mis datos](#privacidad-quién-puede-ver-mis-datos)
 
@@ -1742,7 +1741,7 @@ Usted quiere que una persona deje de verle y de escribirle.
 
 1. Toque **Bloquear** en una solicitud de mensaje, o **Bloquear a esta persona** en una conversación.
 2. Confirme.
-3. Para deshacerlo, abra Yo, después **Personas bloqueadas**, y toque **Desbloquear** junto al nombre.
+3. Para deshacerlo, abra [Privacidad y cuenta](https://fdittgen-png.github.io/deskilo/#/me/account), vaya a **Personas bloqueadas** y toque **Desbloquear** junto al nombre.
 
 **Conviene saber**
 
@@ -1764,13 +1763,13 @@ Usted quiere saber qué le avisa y, si lo prefiere, desactivar los avisos en est
 
 1. Abra [Privacidad y datos](https://fdittgen-png.github.io/deskilo/#/privacy).
 2. Use el interruptor **Notificaciones push en este dispositivo** para activar o desactivar las notificaciones push.
-3. Para silenciar una conversación, manténgala pulsada en [Mensajes](https://fdittgen-png.github.io/deskilo/#/me?tab=messages) y elija **Silenciar notificaciones**.
+3. Para silenciar una conversación, manténgala pulsada en [Mensajes](https://fdittgen-png.github.io/deskilo/#/me/messages) y elija **Silenciar notificaciones**.
 
 **Conviene saber**
 
 - Se le avisa de las solicitudes que esperan su confirmación y de los mensajes: en el feed y en la campana, por push cuando su instalación tiene el push configurado y, en la app instalada (no en el navegador), con un recordatorio en su dispositivo 15 minutos antes de una reserva en la que aún no ha registrado su entrada.
 - DesKilo no envía correos electrónicos propios: los únicos son los de su cuenta (confirmación de alta, restablecimiento de contraseña).
-- La campana y el icono de la app muestran el mismo número: sus confirmaciones pendientes, las novedades que aún no ha abierto y los mensajes sin leer dirigidos a todo el espacio. Los mensajes directos se cuentan en [Mensajes](https://fdittgen-png.github.io/deskilo/#/me?tab=messages).
+- La campana y el icono de la app muestran el mismo número: sus confirmaciones pendientes, las novedades que aún no ha abierto y los mensajes sin leer dirigidos a todo el espacio. Los mensajes directos se cuentan en [Mensajes](https://fdittgen-png.github.io/deskilo/#/me/messages).
 - Desactivado, la app sigue funcionando; no se envía nada a este dispositivo. No hay interruptores distintos por categoría. Si su sistema bloquea las notificaciones de la app, permítalas en los ajustes del sistema. Un navegador que recibió un no ya no vuelve a preguntar: permítalas en los ajustes de la página, junto a su dirección.
 
 **Véase también:** [Eventos y confirmaciones](#eventos-y-confirmaciones) · [Tus datos, tus derechos](#tus-datos-tus-derechos)
@@ -1780,27 +1779,26 @@ Usted quiere saber qué le avisa y, si lo prefiere, desactivar los avisos en est
 
 **Público:** Todos
 
-Usted quiere encontrar espacios que se publican a sí mismos y escribir a sus anfitriones.
+Usted quiere encontrar negocios que se publican a sí mismos y escribir a sus anfitriones.
 
 <p><img src="images/user-collaborate-discover.es.b8fa17aa9.jpg" width="280"></p>
 
 **Pasos**
 
-1. Abra [Descubrir](https://fdittgen-png.github.io/deskilo/#/me?tab=discover) en Yo. Se abre en el mapa.
-2. Escriba en **Buscar espacios** y toque la lupa.
-3. Deslice las tarjetas bajo el mapa, o toque el símbolo de la chincheta de una tarjeta para **Localizar en el mapa**.
-4. Toque el botón de lista para pasar a **Lista**, y el botón de mapa para volver a **Mapa**.
-5. Toque un espacio para leer su página pública: descripción, dirección, contactos, sitio web, plano público.
-6. Use **Escribir a los anfitriones**, el botón de chat junto a un anfitrión, **Entrar** o **Solicitar un perfil en este espacio**, según lo que ofrezca el espacio.
+1. Abra [Descubrir](https://fdittgen-png.github.io/deskilo/#/me/discover) en Yo.
+2. Escriba una ciudad, un servicio o un nombre en el campo de búsqueda de arriba, o elija un tipo de negocio en la línea de debajo.
+3. Alterne entre **Lista** y **Mapa**. En el mapa, toque una chincheta o deslice las tarjetas para ir de un lugar a otro.
+4. Toque un lugar para leer su página pública: descripción, dirección, contactos, sitio web, plano público. En una pantalla ancha se abre junto a la lista.
+5. Use **Enviar un mensaje**, el botón de chat junto a un anfitrión, **Pedir unirme** o **Entrar**, según lo que ofrezca el negocio. El marcador guarda un lugar para más tarde: **Guardados** muestra solo esos.
 
 **Conviene saber**
 
-- Solo aparecen los espacios cuyo propietario eligió **Visible en el directorio público**. Si ninguno coincide, la pantalla dice **No se encontraron espacios publicados.**
-- Escribir a alguien o pedir unirse le conecta primero con el servidor de ese espacio, y se lo consulta antes de enviar nada.
-- Sus mensajes con personas de otros servidores aparecen en [Mensajes](#mensajes); gestione esos servidores en **Servidores conectados**.
+- Solo aparecen los negocios cuyo propietario eligió **Visible en el directorio público**. Si ninguno coincide, la página lo dice y ofrece el camino de vuelta.
+- Escribir a alguien o pedir unirse le conecta primero con el servidor de ese negocio, y se lo consulta antes de enviar nada.
+- Sus mensajes con personas de otros servidores aparecen en [Mensajes](#mensajes); gestione esos servidores en **Servidores conectados**, dentro de [Privacidad y cuenta](https://fdittgen-png.github.io/deskilo/#/me/account).
 - Los propietarios publican su página desde sus ajustes.
 
-**Véase también:** [Iniciar una conversación o un grupo](#iniciar-una-conversación-o-un-grupo)
+**Véase también:** [Buscar un espacio](#buscar-un-espacio) · [Iniciar una conversación o un grupo](#iniciar-una-conversación-o-un-grupo)
 
 <!-- anchor: user.collaborate.availability-search -->
 ### Buscar disponibilidad
@@ -1811,11 +1809,11 @@ Quiere saber cuáles de los negocios que lista Descubrir tienen un puesto, una s
 
 **Pasos**
 
-1. Busque en [Descubrir](https://fdittgen-png.github.io/deskilo/#/discover) los negocios a los que quiere preguntar.
-2. Toque **Buscar disponibilidad en estos negocios** arriba.
+1. Busque en [Descubrir](https://fdittgen-png.github.io/deskilo/#/me/discover) los negocios a los que quiere preguntar.
+2. Toque los tres puntos de arriba y elija **Buscar disponibilidad en estos negocios**.
 3. Elija **Qué**, **Para cuántas personas** y las fechas (mañana si no las cambia), y toque **Buscar**. Toque **Detener** para quedarse solo con lo que ya ha llegado.
 4. Lea la respuesta de cada negocio bajo su nombre: **Disponible**, **Disponible, precio de lista**, **Sin sitio en esas fechas**, **No responde a esta búsqueda**, **No respondió** o **Respuesta caducada: busque de nuevo**.
-5. Toque **Abrir** junto a una oferta para leer la página del negocio y reservar allí.
+5. Toque **Abrir** junto a una oferta para leer la página del negocio y reservar allí. Las respuestas siguen abiertas detrás.
 
 **Conviene saber**
 
@@ -1835,7 +1833,7 @@ Usted quiere que las personas ajenas a sus espacios puedan leer unas palabras so
 
 **Pasos**
 
-1. Abra Yo y después la sección **Privacidad**.
+1. Abra [Privacidad y cuenta](https://fdittgen-png.github.io/deskilo/#/me/account) y vaya a **Quién me ve**.
 2. Active **Perfil público** y confirme **Publicar**.
 3. Toque **Copiar el enlace** y compártalo.
 4. Desactívelo en cualquier momento para retirarlo.
@@ -1857,9 +1855,9 @@ Usted pidió visitar un espacio sin hacerse miembro y quiere seguir esa visita.
 
 **Pasos**
 
-1. Abra Yo y después Inicio.
-2. Busque **Mis visitas**: cada visita muestra el espacio, la hora y un estado (**Solicitada**, **Confirmada**, **Rechazada**, **Cancelada** o **Caducada**).
-3. Para retirar una que todavía está por llegar, toque **Cancelar esta visita**.
+1. Abra [Mis lugares](https://fdittgen-png.github.io/deskilo/#/me/spaces) y vaya a **Mis visitas**. **Solicitudes y visitas** las muestra sin los lugares.
+2. Lea cada visita: el negocio, el día, las horas y su estado (**Solicitada**, **Confirmada**, **Rechazada**, **Cancelada** o **Caducada**).
+3. Para retirar una que todavía está por llegar, tóquela, elija **Cancelar esta visita** y confirme.
 
 **Conviene saber**
 
@@ -1871,7 +1869,7 @@ Usted pidió visitar un espacio sin hacerse miembro y quiere seguir esa visita.
 <!-- anchor: user.settings.overview -->
 ## Ajustes y perfil, y sus datos
 
-Todo lo personal de DesKilo vive en dos lugares: **Yo**, que es suyo en todos los espacios, y **Ajustes**, donde cada espacio guarda lo que es específico de su membresía en él. Este capítulo recorre ambos y después explica sus derechos de privacidad y la opción de usar su propio servidor.
+Todo lo personal de DesKilo vive en dos lugares: **Yo**, que es suyo en todos los espacios, y **Ajustes**, donde cada espacio guarda lo que es específico de su membresía en él. Lo que es suyo está en una sola página de Yo, [Privacidad y cuenta](https://fdittgen-png.github.io/deskilo/#/me/account), detrás de su foto. Este capítulo recorre ambos y después explica sus derechos de privacidad y la opción de usar su propio servidor.
 
 En este capítulo:
 - [Cómo se organizan los Ajustes](#cómo-se-organizan-los-ajustes) y [el interruptor solo para este espacio](#elegir-un-ajuste-solo-para-este-espacio)
@@ -1942,7 +1940,7 @@ Usted quiere que le reconozcan en el directorio, en el plano y en los mensajes.
 
 **Pasos**
 
-1. Abra [Yo](https://fdittgen-png.github.io/deskilo/#/me?tab=me). Su cuenta son los bloques **Perfil**, **Preferencias**, **Avanzado** y **Privacidad** de esa página.
+1. Abra [Privacidad y cuenta](https://fdittgen-png.github.io/deskilo/#/me/account) en Yo. Tiene cinco partes: **Perfil**, **Quién me ve**, **Preferencias**, **Conexiones** y **Ayuda**. La línea de arriba lleva a cada una.
 2. Toque **Foto**.
 3. Elija **Elegir una foto** y seleccione una imagen, o elija **Quitar foto**.
 
@@ -1965,7 +1963,7 @@ Usted quiere que sus facturas y cartas lleven correctamente su nombre y sus dato
 
 **Pasos**
 
-1. Abra [Yo](https://fdittgen-png.github.io/deskilo/#/me?tab=me) y toque **Datos personales**.
+1. Abra [Privacidad y cuenta](https://fdittgen-png.github.io/deskilo/#/me/account) y toque **Datos personales**.
 2. Elija un **Tratamiento** si quiere que se imprima uno antes de su nombre y después rellene **Nombre**, **Apellidos**, **Empresa (opcional)**, la dirección, **Teléfono** y **E-mail para documentos**.
 3. Compruebe **En sus documentos**, que muestra cómo se imprimirá.
 4. Responda a las preguntas que su espacio añada bajo su propio título y después toque **Guardar**.
@@ -1989,13 +1987,13 @@ Usted quiere que las facturas se envíen al lugar correcto.
 
 **Pasos**
 
-1. Abra [Yo](https://fdittgen-png.github.io/deskilo/#/me?tab=me) y toque **Datos personales**.
+1. Abra [Privacidad y cuenta](https://fdittgen-png.github.io/deskilo/#/me/account) y toque **Datos personales**.
 2. Rellene **Calle y número**, **Código postal** y **Ciudad**.
 3. Elija su **País** y después toque **Guardar**.
 
 **Conviene saber**
 
-- Donde su espacio no usa el formulario de datos personales, Yo muestra en su lugar una fila **Dirección** más sencilla con una opción de **País**.
+- Donde su espacio no usa el formulario de datos personales, la página muestra en su lugar una fila **Dirección** más sencilla con una opción de **País**.
 - La dirección se imprime en sus facturas.
 
 **Véase también:** [Datos personales](#datos-personales)
@@ -2011,7 +2009,7 @@ Usted recibe facturas como empresa y quiere que la factura muestre su número de
 
 **Pasos**
 
-1. Abra [Yo](https://fdittgen-png.github.io/deskilo/#/me?tab=me) y toque **Datos personales**.
+1. Abra [Privacidad y cuenta](https://fdittgen-png.github.io/deskilo/#/me/account) y toque **Datos personales**.
 2. Escriba su número en **NIF-IVA (opcional)**.
 3. Añada su **Identificador de empresa (opcional)** si tiene uno y después toque **Guardar**.
 
@@ -2055,7 +2053,7 @@ Usted quiere que sus compañeros puedan localizarle por WhatsApp, o dejar de com
 
 **Pasos**
 
-1. Abra [Yo](https://fdittgen-png.github.io/deskilo/#/me?tab=me) y toque **WhatsApp**.
+1. Abra [Privacidad y cuenta](https://fdittgen-png.github.io/deskilo/#/me/account) y toque **WhatsApp**.
 2. Escriba su número en **Número de WhatsApp**, con el prefijo del país.
 3. Toque **Guardar**. Para dejar de compartirlo, vacíe el campo y guarde.
 
@@ -2168,7 +2166,7 @@ Usted quiere la app en su propio idioma.
 
 **Pasos**
 
-1. Abra [Yo](https://fdittgen-png.github.io/deskilo/#/me?tab=me) y toque **Idioma**.
+1. Abra [Privacidad y cuenta](https://fdittgen-png.github.io/deskilo/#/me/account) y toque **Idioma**.
 2. Elija un idioma, o **Predeterminado del sistema** para seguir el de su teléfono.
 
 **Conviene saber**
@@ -2189,7 +2187,7 @@ Usted quiere la app más clara o más oscura.
 
 **Pasos**
 
-1. Abra [Yo](https://fdittgen-png.github.io/deskilo/#/me?tab=me) y toque **Tema**.
+1. Abra [Privacidad y cuenta](https://fdittgen-png.github.io/deskilo/#/me/account) y toque **Tema**.
 2. Elija **Predeterminado del sistema**, **Claro** u **Oscuro**.
 
 **Conviene saber**
@@ -2208,7 +2206,7 @@ Usted prefiere la barra inferior, o el menú que conoce de la web.
 
 **Pasos**
 
-1. Abra [Yo](https://fdittgen-png.github.io/deskilo/#/me?tab=me) y toque **Navegación**.
+1. Abra [Privacidad y cuenta](https://fdittgen-png.github.io/deskilo/#/me/account) y toque **Navegación**.
 2. Elija **Por defecto para este dispositivo**, **Clásica: la barra inferior y el botón redondo** o **Menú: la hamburguesa, como en la web**.
 
 **Conviene saber**
@@ -2296,7 +2294,7 @@ Usted ocultó los consejos de ayuda y ahora quiere recuperarlos.
 
 **Pasos**
 
-1. Abra [Yo](https://fdittgen-png.github.io/deskilo/#/me?tab=me).
+1. Abra [Privacidad y cuenta](https://fdittgen-png.github.io/deskilo/#/me/account) y vaya a **Preferencias**.
 2. Toque **Volver a mostrar los consejos de ayuda**.
 
 **Conviene saber**
@@ -2338,7 +2336,7 @@ Usted quiere iniciar sesión con otra identidad, como una cuenta de Google, adem
 
 **Pasos**
 
-1. Abra [Yo](https://fdittgen-png.github.io/deskilo/#/me?tab=me) y toque **Cuentas vinculadas**.
+1. Abra [Privacidad y cuenta](https://fdittgen-png.github.io/deskilo/#/me/account) y toque **Cuentas vinculadas**.
 2. Toque **Vincular** junto a un proveedor y termine en el navegador.
 3. Para quitar una, toque **Desvincular**.
 
@@ -2382,17 +2380,17 @@ Usted quiere decidir, elemento por elemento, quién ve su nombre, su biografía,
 
 **Pasos**
 
-1. Abra [Yo](https://fdittgen-png.github.io/deskilo/#/me?tab=me) y baje hasta **Privacidad**, a la tarjeta **Quién me ve**.
-2. Toque un elemento: **Sobre mí**, **Nombre y foto**, **Profesión y biografía**, **WhatsApp y correo**, **Hoy en el espacio** o **Quién puede iniciar una conversación conmigo**.
-3. Elija un público, por ejemplo **Nadie**, **Miembros de mis espacios** o **Miembros de espacios elegidos**, marque los espacios si eligió algunos y toque **Guardar**.
-4. Compruebe **Cómo me ven los demás** al pie de la tarjeta.
+1. Abra [Privacidad y cuenta](https://fdittgen-png.github.io/deskilo/#/me/account) y vaya a **Quién me ve**.
+2. Toque un elemento: **Sobre mí**, **Nombre y foto**, **Profesión y biografía**, **WhatsApp y correo**, **Hoy en el lugar** o **Quién puede iniciar una conversación conmigo**.
+3. Elija un público, por ejemplo **Nadie**, **Miembros de mis lugares** o **Miembros de lugares elegidos**, marque los lugares si eligió algunos y toque **Guardar**.
+4. Compruebe **Cómo me ven los demás**: muestra su perfil tal como lo lee cada uno de ellos.
 
 **Conviene saber**
 
 - Nada es público a menos que usted lo elija.
 - Ampliar un público le pide confirmar antes.
-- **Personas bloqueadas**, bajo la tarjeta, enumera a quienes ha bloqueado; no pueden verle ni localizarle y usted no puede localizarlos a ellos. Toque **Desbloquear** para deshacerlo.
-- **Cualquiera con sesión iniciada** solo se ofrece para algunos elementos, como **Nombre y foto** y **Profesión y biografía**. **WhatsApp y correo** y **Hoy en el espacio** nunca van más allá de sus propios espacios.
+- **Personas bloqueadas**, debajo de estos elementos, enumera a quienes ha bloqueado; no pueden verle ni localizarle y usted no puede localizarlos a ellos. Toque **Desbloquear** para deshacerlo.
+- **Cualquiera con sesión iniciada** solo se ofrece para algunos elementos, como **Nombre y foto** y **Profesión y biografía**. **WhatsApp y correo** y **Hoy en el lugar** nunca van más allá de sus propios lugares.
 
 **Véase también:** [Perfil público](#publicar-un-perfil-público) · [Quién puede ver mis datos](#privacidad-quién-puede-ver-mis-datos)
 
@@ -2405,7 +2403,7 @@ Quiere saber qué negocios le conocen, en qué calidad y desde cuándo, y qué p
 
 **Pasos**
 
-1. Abra [Yo](https://fdittgen-png.github.io/deskilo/#/me?tab=me) y baje hasta **Privacidad**.
+1. Abra [Privacidad y cuenta](https://fdittgen-png.github.io/deskilo/#/me/account) y vaya a **Quién me ve**.
 2. Vaya a **Negocios que me conocen**. Cada negocio aparece una vez, con lo que usted es para él: **Miembro**, **Solicitud para unirse**, **Profesional**, **Acceso a facturas** o **Invitado en una clase**.
 3. Toque un negocio. **Cómo le conoce** da los días de cada calidad; **Lo que le llega de su perfil**, las partes que puede leer.
 4. Termine lo que le corresponde: **Salir de este lugar** en una membresía, **Terminar este acceso** en un acceso a facturas, **Quitar** en una parte para la que eligió el negocio. La pregunta indica los lugares que reservó allí y las facturas pendientes, o dice que no se conocen. Si da clases allí, al dejar el lugar también termina el vínculo con su ficha de docente, que se queda en el negocio. Confirme.
@@ -2437,7 +2435,7 @@ Usted quiere una página con su nombre y unas pocas palabras que la gente pueda 
 
 **Pasos**
 
-1. Abra [Yo](https://fdittgen-png.github.io/deskilo/#/me?tab=me) y busque **Perfil público** en la tarjeta **Quién me ve**.
+1. Abra [Privacidad y cuenta](https://fdittgen-png.github.io/deskilo/#/me/account), vaya a **Quién me ve** y busque **Perfil público**.
 2. Actívelo y confirme con **Publicar**.
 3. Toque **Copiar el enlace** para compartirlo.
 
@@ -4626,13 +4624,14 @@ Pertenece a varios espacios y quiere ver todas sus facturas, pagos y recordatori
 
 **Pasos**
 
-1. Abra [Mis finanzas](https://fdittgen-png.github.io/deskilo/#/money), elija **Pagos** o **Facturas**, y pulse **Abrir para** su espacio en la tarjeta **Sus finanzas en todos sus espacios**.
-2. Elija una pestaña: **Pendiente**, **Pagadas**, **Pagos** o **Recordatorios**.
-3. Si pertenece a varios espacios, filtre por espacio en la parte superior.
+1. Abra [Mis finanzas](https://fdittgen-png.github.io/deskilo/#/me/data?view=finances) en Yo: están en **Mis datos**, detrás de su foto. Desde las finanzas de un espacio, la tarjeta **Sus finanzas en todos sus espacios** también lleva allí.
+2. Elija **Pendiente**, **Pagadas**, **Pagos** o **Recordatorios**.
+3. Si pertenece a varios negocios, pulse uno en la misma línea para ver solo sus documentos. El periodo y el tipo de documento están encima, al final de la línea.
+4. Pulse una factura para abrirla en el negocio que la emitió. **Pagar** la paga en línea; **He pagado**, en su menú de los tres puntos, indica que la pagó de otra manera.
 
 **Conviene saber**
 
-- **Pendiente** muestra «Nada que pagar — está al día» cuando no debe nada.
+- **Pendiente** pone primero lo vencido y después lo que está por pagar. Dice «Nada que pagar — está al día» cuando no debe nada.
 - **Recordatorios** enumera los recordatorios que ha recibido, con su nivel.
 - Desde la misma pantalla se accede al historial completo, al uso y a otros servidores.
 - Una factura aún por pagar muestra **Referencia que indicar**: la referencia impresa en la factura, fijada al emitirla. Cópiela con el botón de copiar e indíquela en su transferencia, para que la empresa encuentre su pago en su extracto. Una factura más antigua, o de un servidor que no la indica, no muestra ninguna.
@@ -4649,18 +4648,18 @@ Una empresa que le factura puede darle un código para que lea lo que le factura
 
 **Pasos**
 
-1. Abra [Mis finanzas](https://fdittgen-png.github.io/deskilo/#/money) y, en **Pendiente**, elija **Usar un código de facturación**.
+1. Abra [Mis finanzas](https://fdittgen-png.github.io/deskilo/#/me/data?view=finances), toque los tres puntos de arriba y elija **Usar un código de facturación**.
 2. Introduzca el código y elija **Comprobar el código**. Verá qué empresa le invita y a nombre de quién emite sus facturas.
 3. Elija **Aceptar**. Las facturas aparecen en **Facturado como cliente**.
 
 **Conviene saber**
 
-- Una tarjeta por empresa y por deudor: quien compra a título personal y para una empresa tiene dos tarjetas, y dos deudores de una misma empresa nunca se suman. Los importes de monedas distintas tampoco se suman.
+- Las facturas se enumeran por empresa y por deudor: quien compra a título personal y para una empresa tiene dos listas, y dos deudores de una misma empresa nunca se suman. Los importes de monedas distintas tampoco se suman.
 - Estas facturas no se cuentan con lo que debe como miembro y no figuran en sus listas de miembro ni en sus exportaciones.
 - Un código que no puede usarse (erróneo, caducado, retirado o ya tomado por otra cuenta) recibe siempre la misma respuesta: pida uno nuevo a la empresa.
 - Aceptar no le hace miembro de la empresa. La empresa puede terminar el acceso, y usted también; al terminar no se borra nada.
-- Si ya pagó, elija **Declarar como pagado** en la tarjeta y confirme: sus facturas abiertas se declaran pagadas para ese deudor, y la empresa confirma el pago. Si la empresa lo rechaza, se muestra el motivo y no se registra nada; si la respuesta se pierde, declare de nuevo.
-- Para pagar en línea, elija **Pagar** en la tarjeta y confirme: el pago se abre para ese deudor por lo que aún deben sus facturas abiertas, con el proveedor de pagos de la empresa. Si la empresa no acepta pagos en línea, se le indica; un pago interrumpido puede continuarse desde las mismas facturas.
+- Si ya pagó, elija **Declarar como pagado** junto al deudor y confirme: las facturas abiertas se declaran pagadas para ese deudor, y la empresa confirma el pago. Si la empresa lo rechaza, se muestra el motivo y no se registra nada; si la respuesta se pierde, declare de nuevo.
+- Para pagar en línea, elija **Pagar** junto al deudor y confirme: el pago se abre para ese deudor por lo que aún deben sus facturas abiertas, con el proveedor de pagos de la empresa. Si la empresa no acepta pagos en línea, se le indica; un pago interrumpido puede continuarse desde las mismas facturas.
 
 **Véase también:** [Sus finanzas en todos sus espacios](#sus-finanzas-en-todos-sus-espacios)
 
@@ -4669,12 +4668,12 @@ Una empresa que le factura puede darle un código para que lea lo que le factura
 
 **Público:** Miembro
 
-Una empresa le ha emitido facturas que no pertenecen a ningún mes. Se pagan juntas, aparte.
+Una empresa le ha emitido facturas que no pertenecen a ningún mes. Cada una se paga con su propio **Pagar**, o varias juntas.
 
 **Pasos**
 
-1. Abra [Mis finanzas](https://fdittgen-png.github.io/deskilo/#/money) y marque las facturas sin mes que quiere pagar. Son de una empresa y una moneda.
-2. Una barra indica cuántas ha marcado y su total. Elija **Pagar** para pagar en línea, o **He pagado** si ya pagó de otra manera.
+1. Abra [Mis finanzas](https://fdittgen-png.github.io/deskilo/#/me/data?view=finances) y marque las facturas sin mes que quiere pagar juntas. Son de una empresa y una moneda.
+2. La página indica cuántas ha marcado y su total: junto a la lista en una pantalla ancha, debajo de ella en un teléfono. Elija **Pagar** para pagar en línea, o **He pagado** si ya pagó de otra manera.
 3. La confirmación enumera las facturas y un único total. Confirme: se abre un pago o se envía una sola declaración.
 
 **Conviene saber**
@@ -4696,8 +4695,8 @@ Usted dirige o gestiona uno o varios negocios y quiere ver, desde Yo, lo que cad
 
 **Pasos**
 
-1. Abra [Mis finanzas](https://fdittgen-png.github.io/deskilo/#/money). Si puede leer las finanzas de un negocio, un selector arriba ofrece **Personal** y **Mis negocios**.
-2. Elija **Mis negocios**. Cada negocio tiene una tarjeta con un bloque por moneda: **Por cobrar**, **Declarado, pendiente de confirmación**, **Recibido, aún sin conciliar** y **Pendiente de aprobación**.
+1. Abra [Mis finanzas](https://fdittgen-png.github.io/deskilo/#/me/data?view=finances) en Yo.
+2. Elija **Mis negocios**, junto a **Recordatorios**. Esta opción aparece si puede leer las finanzas de un negocio. Cada negocio tiene una tarjeta con un bloque por moneda: **Por cobrar**, **Declarado, pendiente de confirmación**, **Recibido, aún sin conciliar** y **Pendiente de aprobación**.
 3. Toque una cifra para ver las facturas que la forman, **Mostrar más** si hay más, y toque una factura para abrirla en su negocio.
 4. Bajo **Por pagar**, **Proveedores** y **Gastos debidos a miembros** se listan por separado; toque cualquiera para ver las obligaciones que lo forman.
 
@@ -5698,7 +5697,7 @@ Sus bonos, clases de prueba, sesiones sueltas y abonos en el negocio en el que e
 
 **Pasos**
 
-1. Abra **Clases** y toque **Mis bonos y abonos**, o tóquelo en **Mis finanzas**.
+1. Abra **Clases** y toque **Mis bonos y abonos**, o elíjalo en el menú de los tres puntos de [Mis finanzas](https://fdittgen-png.github.io/deskilo/#/me/data?view=finances).
 2. Cada bono muestra las sesiones que quedan de las vendidas y el día hasta el que es válido; un abono con cupo muestra las sesiones usadas esta semana o este mes.
 3. En **Abonos mensuales**, cada uno muestra su precio al mes, el próximo mes facturado y el día en que una pausa, una cancelación o un fin tiene efecto.
 
@@ -6233,8 +6232,8 @@ Su negocio tiene sedes en el extranjero, en otro país o en otra moneda. Cada un
 **Conviene saber**
 
 - Cada casa muestra su país, su moneda y su propio rol en ella. Quién más es propietario de una casa se ve dentro de esa casa.
-- Un miembro de una casa ve las otras casas de la organización en Yo, bajo **Otras casas de** la organización, y toca **Pedir unirse**. Una pregunta dice antes lo que significa: su perfil se vuelve visible para esa casa, que es un negocio propio con sus propias condiciones, precios y moneda.
-- En Yo, las casas aparecen juntas bajo el nombre de la organización: primero la sede y después por país.
+- Un miembro de una casa ve las otras casas de la organización en [Mis lugares](https://fdittgen-png.github.io/deskilo/#/me/spaces), bajo **Otras casas de** la organización, y toca **Pedir unirse**. Una pregunta dice antes lo que significa: su perfil se vuelve visible para esa casa, que es un negocio propio con sus propias condiciones, precios y moneda.
+- En Mis lugares, las casas aparecen juntas bajo el nombre de la organización: primero la sede y después por país.
 - Dentro de una casa, toque el nombre del negocio arriba para pasar a otra casa de la organización.
 - Los importes en monedas distintas se muestran uno al lado del otro y nunca se suman.
 - La sede sale la última: saque primero las demás casas.
@@ -6443,7 +6442,7 @@ Usted quiere que su espacio se distinga fácilmente de los demás a los que pert
 
 **Conviene saber**
 
-- El motivo dibuja su color en la tarjeta de este espacio en Yo, en su etiqueta y mientras el espacio se abre.
+- El motivo dibuja su color en la etiqueta de este espacio y mientras el espacio se abre. En Yo, en cambio, cada negocio aparece con uno de unos pocos colores fijos, para que una persona distinga sus fechas.
 - Se guarda en cuanto lo toca.
 
 **Véase también:** [Colores](#colores)
@@ -8285,7 +8284,7 @@ Indica a DesKilo dónde enviar sus facturas como archivos legibles por máquina.
 - El token se guarda en el servidor y no vuelve a mostrarse.
 - El archivo válido es una factura EN 16931. Si su país exige una plataforma, y cuál, es algo que debe confirmar con su gestor.
 - Enviar el archivo es el segundo de tres pasos: véase [Lo que emite la aplicación y lo que queda en manos de su gestor](#lo-que-emite-la-aplicación-y-lo-que-queda-en-manos-de-su-gestor).
-- En Italia, España, Polonia y Rumanía no se emite ninguna factura real antes de que el operador de la instalación haya registrado la autorización de producción de la plataforma nacional (en Italia el SdI): su referencia y su día, en **Canales nacionales de factura electrónica** de su página **Mis espacios**. Compruebe antes la conexión: **Enviar un documento de prueba** en el paso de facturación electrónica de la guía de configuración: la proforma del mes en curso de un miembro, con un número de prueba, va al entorno de pruebas de la plataforma con sus credenciales de prueba. Nada se emite, numera ni contabiliza. Cuando la plataforma lo acepta, el paso dice que la prueba está aceptada; no abre la emisión real. Unas credenciales nuevas u otra identidad del vendedor piden una nueva prueba y un nuevo registro. Un espacio que ya emitía con una prueba sigue emitiendo hasta que el operador registre su autorización.
+- En Italia, España, Polonia y Rumanía no se emite ninguna factura real antes de que el operador de la instalación haya registrado la autorización de producción de la plataforma nacional (en Italia el SdI): su referencia y su día, en **Canales nacionales de factura electrónica**, que el operador encuentra en los tres puntos de [Mis lugares](https://fdittgen-png.github.io/deskilo/#/me/spaces). Compruebe antes la conexión: **Enviar un documento de prueba** en el paso de facturación electrónica de la guía de configuración: la proforma del mes en curso de un miembro, con un número de prueba, va al entorno de pruebas de la plataforma con sus credenciales de prueba. Nada se emite, numera ni contabiliza. Cuando la plataforma lo acepta, el paso dice que la prueba está aceptada; no abre la emisión real. Unas credenciales nuevas u otra identidad del vendedor piden una nueva prueba y un nuevo registro. Un espacio que ya emitía con una prueba sigue emitiendo hasta que el operador registre su autorización.
 
 **Véase también:** [Enviar una factura electrónica](#enviar-una-factura-electrónica) · [Identidad legal](#su-identidad-legal)
 
@@ -9318,15 +9317,15 @@ Quiere abrir un espacio por la cara que necesita. Su cuenta ve las dos caras de 
 
 **Pasos**
 
-1. Abra [Yo](https://fdittgen-png.github.io/deskilo/#/me) y busque el espacio en **Mis espacios**.
-2. Pulse **Abrir espacio** para la cara real, o **Espacio de prueba** para la cara donde practicar.
+1. Abra [Mis lugares](https://fdittgen-png.github.io/deskilo/#/me/spaces) y busque el negocio.
+2. Pulse **Abrir** para la cara real, o **Abrir el negocio de prueba** para la cara donde practicar.
 3. O abra [Perfiles](https://fdittgen-png.github.io/deskilo/#/profiles): la pareja es una sola tarjeta. Púlsela y después **Elegir un entorno** entre **DEV** y **PROD**.
 
 **Conviene saber**
 
 - Una cara a la que no puede entrar aparece atenuada y no hace nada.
 - Quien es miembro de la cara real lo es siempre también de la cara de pruebas.
-- El botón de pruebas lleva la indicación «Espacio de prueba: reservas y facturas de ensayo»; el real, «Reservas y facturas reales».
+- Las reservas y las facturas de la cara de pruebas son para practicar. **Yo** señala cada negocio con datos de prueba y nunca suma sus facturas a lo que usted debe.
 
 **Véase también:** [Quién puede desplegar](#quién-puede-desplegar-y-entrar-en-producción)
 
@@ -9339,7 +9338,7 @@ Está a punto de cambiar precios, reglas o el plano y quiere ver antes el efecto
 
 **Pasos**
 
-1. Entre en la cara de pruebas con **Espacio de prueba**.
+1. Entre en la cara de pruebas con **Abrir el negocio de prueba**, en [Mis lugares](https://fdittgen-png.github.io/deskilo/#/me/spaces).
 2. Configure, importe un archivo de espacio, invite a un colega, emita una factura de ensayo, mueva puestos, imprima.
 3. Cuando esté bien, [despliéguelo en la cara real](#despliegue-entre-las-dos-caras).
 
@@ -9433,11 +9432,11 @@ Quiere los datos de su comunidad en un servidor que usted controle, o pertenece 
 
 1. Lea cómo se configura un servidor en [Cómo gestionar el suyo](#cómo-usar-el-suyo-propio).
 2. En cada dispositivo, apunte la aplicación hacia él: [Su propio servidor](#su-propio-servidor).
-3. Compruebe en [Yo](https://fdittgen-png.github.io/deskilo/#/me) → **Dónde están mis espacios**: enumera los servidores que usa esta cuenta.
+3. Compruebe en [Privacidad y cuenta](https://fdittgen-png.github.io/deskilo/#/me/account) → **Servidores conectados**: enumera los servidores que usa esta cuenta.
 
 **Conviene saber**
 
-- La aplicación apunta a un solo servidor para iniciar sesión; **Este dispositivo usa** indica cuál. Los demás servidores a los que pertenece aparecen en **Dónde están mis espacios**.
+- La aplicación apunta a un solo servidor para iniciar sesión; **Este dispositivo usa** indica cuál. Los demás servidores a los que pertenece aparecen en **Servidores conectados**.
 - Una invitación solo se comprueba en su propio servidor, así que únase a un espacio mientras la aplicación apunte al servidor que la emitió.
 - Un operador puede activar los asistentes para toda la instalación; véase [Aprobaciones](#aprobaciones-y-confirmaciones-de-los-asistentes).
 
@@ -9667,7 +9666,7 @@ Quiere mostrar a alguien cómo se hace una tarea, o que se lo muestren. Grabe la
 
 **Pasos**
 
-1. Abra el [Asistente de tareas](https://fdittgen-png.github.io/deskilo/#/task-wizard): en el menú en una pantalla ancha, o bajo **Avanzado** en [Yo](https://fdittgen-png.github.io/deskilo/#/me).
+1. Abra el [Asistente de tareas](https://fdittgen-png.github.io/deskilo/#/task-wizard): en el menú en una pantalla ancha, o bajo **Ayuda** en [Privacidad y cuenta](https://fdittgen-png.github.io/deskilo/#/me/account).
 2. **Guías** contiene sus propias guías y las que vienen con la aplicación, como **Reservar un puesto**.
 3. **Grabaciones** enumera las tareas que ha grabado, y **Grabar una tarea** inicia una nueva.
 4. **Herramientas** abre un archivo de tarea sin necesidad de cuenta.
@@ -9953,7 +9952,7 @@ Algo parece ir mal. Pruebe esto, por orden.
 **Pasos**
 
 1. Busque un mensaje en la pantalla; la mayoría dice qué hacer. «Algo salió mal. Inténtalo de nuevo.» merece un reintento.
-2. Compruebe que está en la cara que cree: **Espacio de prueba** o **Abrir espacio** en [Yo](https://fdittgen-png.github.io/deskilo/#/me).
+2. Compruebe que está en la cara que cree: **Abrir** o **Abrir el negocio de prueba** en [Mis lugares](https://fdittgen-png.github.io/deskilo/#/me/spaces).
 3. Compruebe [Funciones](https://fdittgen-png.github.io/deskilo/#/features): una función que falta en el menú suele ser una función desactivada. Solo un propietario puede cambiarla.
 4. Compruebe el servidor en [Su propio servidor](#su-propio-servidor): **Este dispositivo usa** lo nombra.
 5. Prepare los [Detalles de soporte](#detalles-de-soporte) y envíelos.

@@ -80,6 +80,15 @@
 # review {"path":"test/features/money/supply_expense_test.dart","before":0,"after":11,"invariant":"the service of the sheet is chosen from a menu, which opens and closes before the amount is read","cost":"two settles of a menu animation"}
 # review {"path":"test/features/reservations/booking_review_test.dart","before":0,"after":14,"invariant":"what a booking uses is read under the choice, for oneself and for a member, after a moved start and at three widths; each opening and each choice settles once","cost":"part of 43 booking tests in under a minute locally"}
 # review {"path":"test/features/money/recorded_order_contact_test.dart","before":0,"after":15,"invariant":"the contact and the delivery addresses of an order are read before and after the filming is switched, on each page that shows them, and after a person was typed in the contact field; each opening, switch and typing settles once before the words are read","cost":"9 tests, about 5 s locally"}
+# review {"path":"test/core/ui/me_kit/me_menu_test.dart","before":0,"after":12,"invariant":"#5540 the one menu of Me: it opens where it was asked for, by a tap and by the keyboard, is walked, chooses, closes by Escape and by its button, at three widths; each step is a person's and settles once before the choice, the focus and the place are read","cost":"6 test cases, about 2 s locally; every settle waits for the menu's opening or closing"}
+# review {"path":"test/features/directory/account_groups_test.dart","before":18,"after":19,"invariant":"#5540 a group's page is reached from the menu of its conversation: the menu settles open before its entry is chosen","cost":"one settle, under 0.2 s"}
+# review {"path":"test/features/directory/public_accounts_test.dart","before":23,"after":25,"invariant":"#5540 linking a server stands in the menu of Discover: the menu settles open before its entry is looked for, signed in and signed out","cost":"two settles, under 0.5 s"}
+# review {"path":"test/features/me/me_meeting_two_devices_test.dart","before":0,"after":14,"invariant":"#5545 a meeting changed on two devices: the panel and its form open, the change is saved, refused, read again and left without saving; each settles once before the words of the form and of the panel under it are read","cost":"11 test cases, about 6 s locally"}
+# review {"path":"test/features/me/my_places_houses_test.dart","before":0,"after":12,"invariant":"#5540 a place is asked for, left and put in order from its menu: menu, question and answer each settle once before the list is read","cost":"11 test cases, about 6 s locally"}
+# review {"path":"test/features/me/visibility_card_test.dart","before":11,"after":12,"invariant":"#5540 who may write is reached from the menu of the messenger: the menu settles open before its entry is chosen","cost":"one settle, under 0.2 s"}
+# review {"path":"test/features/money/invoicing_navigation_ux_test.dart","before":13,"after":14,"invariant":"#5540 what a person's finances offer beside their list stands behind its three dots: the menu settles open before its entries are read","cost":"one settle, under 0.2 s"}
+# review {"path":"test/features/money/my_finances_selection_test.dart","before":44,"after":46,"invariant":"#5540 on a phone the sum of the chosen invoices waits until it is asked for, and an invoice billed to a customer cannot be chosen with the others: the reveal and the choice settle before the bar is read","cost":"two settles, under 1 s"}
+# review {"path":"test/ux/demo_me_studio_journey_test.dart","before":0,"after":11,"invariant":"#5540 the acts of a class stand in its details: the panel settles open before the act, its question and the list under it are read, at a phone's and at a desk's width","cost":"6 test cases, about 9 s locally"}
 19 test/app/desk_members/members_desk_test.dart
 11 test/app/entry_intents_flow_test.dart
 27 test/app/shell/desk_routes_test.dart
@@ -95,6 +104,7 @@
 19 test/core/ui/adaptive/task_surface_test.dart
 10 test/core/ui/canvas_controls_test.dart
 27 test/core/ui/kit/records_table_test.dart
+12 test/core/ui/me_kit/me_menu_test.dart
 11 test/core/ui/open_modal_test.dart
 11 test/features/auth/auth_flow_test.dart
 10 test/features/auth/badge_sign_in_test.dart
@@ -103,12 +113,12 @@
 21 test/features/auth/password_reset_test.dart
 15 test/features/auth/social_sign_in_test.dart
 14 test/features/auth/verification_pending_test.dart
-18 test/features/directory/account_groups_test.dart
+19 test/features/directory/account_groups_test.dart
 19 test/features/directory/connect_with_identity_sheet_test.dart
 10 test/features/directory/discovery_facets_test.dart
 12 test/features/directory/message_forwarding_test.dart
-23 test/features/directory/public_accounts_test.dart
-42 test/features/directory/unified_inbox_test.dart
+25 test/features/directory/public_accounts_test.dart
+38 test/features/directory/unified_inbox_test.dart
 13 test/features/editor/editor_levels_test.dart
 22 test/features/editor/editor_ux_test.dart
 21 test/features/editor/level_canvas_test.dart
@@ -121,9 +131,11 @@
 10 test/features/mcp/instance_console_onboarding_test.dart
 16 test/features/mcp/mcp_consent_test.dart
 17 test/features/mcp/mcp_settings_test.dart
+14 test/features/me/me_meeting_two_devices_test.dart
 30 test/features/me/me_shell_test.dart
+12 test/features/me/my_places_houses_test.dart
 18 test/features/me/space_groups_test.dart
-11 test/features/me/visibility_card_test.dart
+12 test/features/me/visibility_card_test.dart
 12 test/features/members/directory_screen_test.dart
 24 test/features/members/managed_profile_test.dart
 22 test/features/members/member_page_test.dart
@@ -149,19 +161,19 @@
 12 test/features/money/goods_delivery_section_test.dart
 10 test/features/money/guest_pass_invoice_screen_test.dart
 12 test/features/money/guest_passes_screen_test.dart
-16 test/features/money/invoice_groups_screen_test.dart
+15 test/features/money/invoice_groups_screen_test.dart
 11 test/features/money/invoice_journey_test.dart
 11 test/features/money/invoice_register_table_test.dart
 21 test/features/money/invoice_register_test.dart
 11 test/features/money/invoice_template_test.dart
 80 test/features/money/invoices_test.dart
 22 test/features/money/invoicing_list_detail_test.dart
-13 test/features/money/invoicing_navigation_ux_test.dart
+14 test/features/money/invoicing_navigation_ux_test.dart
 17 test/features/money/invoicing_wizard_test.dart
 31 test/features/money/legal_identity_test.dart
 13 test/features/money/member_tax_certificates_test.dart
 38 test/features/money/money_screen_test.dart
-44 test/features/money/my_finances_selection_test.dart
+46 test/features/money/my_finances_selection_test.dart
 16 test/features/money/number_sequences_screen_test.dart
 12 test/features/money/payment_terms_test.dart
 34 test/features/money/price_negotiations_test.dart
@@ -242,5 +254,6 @@
 49 test/features/workspace/workspace_settings_screen_test.dart
 10 test/features/workspace/workspace_xml_export_test.dart
 15 test/features/workspace/workspace_xml_import_screen_test.dart
+11 test/ux/demo_me_studio_journey_test.dart
 14 test/ux/first_booking_journey_test.dart
 11 test/ux/journey_contracts_test.dart

@@ -134,30 +134,8 @@ class RegionalFormatsScreen extends ConsumerWidget {
  anchor: HelpAnchor.profileClock,
           ),
           Padding(
-            padding: EdgeInsetsDirectional.only(
-              start: asked,
-              end: AppSpacing.lg,
-              bottom: AppSpacing.sm,
-            ),
-            child: SegmentedButton<ClockPref>(
-              showSelectedIcon: false,
-              segments: [
-                ButtonSegment(
-                  value: ClockPref.auto,
-                  label: Text(l10n.regionalClockAuto),
-                ),
-                ButtonSegment(
-                  value: ClockPref.h24,
-                  label: Text(l10n.regionalClock24h),
-                ),
-                ButtonSegment(
-                  value: ClockPref.h12,
-                  label: Text(l10n.regionalClock12h),
-                ),
-              ],
-              selected: {prefs.clock},
-              onSelectionChanged: (s) => save(prefs.copyWith(clock: s.first)),
-            ),
+            padding: EdgeInsetsDirectional.only(start: asked, end: AppSpacing.lg, bottom: AppSpacing.sm),
+            child: _clocks(l10n, prefs, save),
           ),
           HelpRow.toggle(
             key: const ValueKey('regional-device-zone'),
@@ -221,6 +199,18 @@ class RegionalFormatsScreen extends ConsumerWidget {
       ),
     );
   }
+
+  static Widget _clocks(AppLocalizations l10n, FormatPrefs prefs, Future<void> Function(FormatPrefs) save) =>
+      SegmentedButton<ClockPref>(
+        showSelectedIcon: false,
+        segments: [
+          ButtonSegment(value: ClockPref.auto, label: Text(l10n.regionalClockAuto)),
+          ButtonSegment(value: ClockPref.h24, label: Text(l10n.regionalClock24h)),
+          ButtonSegment(value: ClockPref.h12, label: Text(l10n.regionalClock12h)),
+        ],
+        selected: {prefs.clock},
+        onSelectionChanged: (s) => save(prefs.copyWith(clock: s.first)),
+      );
 
   /// "Monday" in the format locale, or the region-follows label.
   String _weekStartLabel(

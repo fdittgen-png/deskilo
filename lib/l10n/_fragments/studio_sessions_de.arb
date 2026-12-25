@@ -328,7 +328,7 @@
   "@sessionBookingLateTitle": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingLateBody": "Die Frist für eine rechtzeitige Stornierung ist vorbei. Nach der Regel des Unternehmens kann die von dieser Buchung genutzte Sitzung verbraucht bleiben.",
+  "sessionBookingLateBody": "Die Frist für eine rechtzeitige Stornierung ist vorbei. Nach der Regel des Betriebs kann die von dieser Buchung genutzte Sitzung verbraucht bleiben.",
   "@sessionBookingLateBody": {
     "description": "#3632 the booking page"
   },

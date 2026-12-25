@@ -2,6 +2,7 @@
 
 **DesKilo — il tuo spazio, insieme.**
 
+
 ## Imprese indipendenti, persone connesse
 
 DesKilo è un ERP configurabile per freelance, negozi alimentari, attività commerciali, studi di yoga e fitness, scuole di lingue, coworking, noleggi, parcheggi e piccole organizzazioni con sedi in diversi Paesi. Uno spazio di lavoro rappresenta un'impresa, con sedi e risorse facoltative. Lo spazio personale Me collega le attività tra imprese senza unificarne dati o autorizzazioni. Secondo la configurazione, le imprese gestiscono corsi, prenotazioni, acquisti, scorte, vendite alla cassa e finanze.
@@ -13,6 +14,7 @@ DesKilo è un ERP configurabile per freelance, negozi alimentari, attività comm
 
 DesKilo è software libero (AGPL-3.0). Funziona su telefono, tablet, computer e nel browser, parla italiano, inglese, francese, tedesco e spagnolo e mantiene portabili i dati della vostra comunità: usate il servizio ospitato oppure fate girare voi il backend.
 
+
 ## Create il vostro spazio
 
 Per cominciare non servono un edificio, un business plan o un team informatico. Qualche scrivania in un retrobottega, la sala riunioni di un’associazione, due piani sopra un caffè: dove le persone si ritrovano per lavorare, DesKilo offre una pianta da prenotare, regole scelte insieme e un conto che nessuno deve più tenere in un foglio di calcolo.
@@ -20,6 +22,7 @@ Per cominciare non servono un edificio, un business plan o un team informatico. 
 In una ventina di minuti potete avere uno spazio a cui ci si può unire: un nome, una pianta, gli orari e qualcuno che dica di sì. Il denaro, le fatture, un chiosco all’ingresso e un aspetto tutto vostro verranno dopo — quando vorrete, nell’ordine che preferite. Provate prima tutto nello spazio dimostrativo, che non appartiene a nessuno e non costa nulla, poi seguite la [Guida di avvio](help:setup.guide.how-to-read) dal primo passo alla prima prenotazione.
 
 > **Consiglio** Aprite la demo, passate dalla proprietaria a un amministratore e a un membro, e prenotate una scrivania. Dieci minuti lì vi diranno più di qualsiasi descrizione.
+
 
 ## Unitevi al progetto
 
@@ -32,6 +35,7 @@ DesKilo nasce in modo aperto, da una piccola comunità, e c’è posto anche per
 - **Ospitate.** Fate girare il vostro backend per la vostra comunità, oppure chiedete di usare il deployment di riferimento.
 
 [Il progetto su GitHub](https://github.com/fdittgen-png/deskilo) · [Aprire l’app web](https://fdittgen-png.github.io/deskilo/) · [Test chiuso Android](https://play.google.com/apps/testing/de.deskilo.app) · [Beta iPhone](https://testflight.apple.com/join/RgFX9zBe)
+
 
 ## Come usare questa guida
 
@@ -55,6 +59,7 @@ Ogni sezione risponde a una domanda — *«come faccio a…?»* — e comincia d
 - La riga «Destinatari» indica il gruppo più ristretto interessato: *Membro*, *Amministratore*, *Proprietario*, *Comproprietario*, *Amministratore fatturazione* oppure *Operatore*. Ciò che vedi nell’app dipende dal tuo ruolo e dalle funzioni attivate dal proprietario.
 - Il testo blu è un link: a un’altra sezione o alla schermata stessa.
 
+
 ## Primi passi
 
 DesKilo è il luogo in cui una comunità che condivide uno spazio di lavoro prenota i propri posti, gestisce le adesioni e salda ciò che deve. Questo capitolo la accompagna dal primo avvio fino a uno spazio in cui può lavorare.
@@ -67,12 +72,13 @@ In questo capitolo:
 - [Aderire a uno spazio](help:user.start.join)
 - [Creare uno spazio](help:user.start.create)
 - [Trovare uno spazio](help:user.start.find)
-- [Io: la sua casa e i suoi spazi](help:user.me.home)
-- [Tenere in ordine i propri spazi](help:user.me.organise)
+- [Io: la sua giornata e i suoi posti](help:user.me.home)
+- [Tenere in ordine i propri posti](help:user.me.organise)
 - [Profili: un account, più spazi](help:user.profile.profiles)
 - [Orientarsi nell'app](help:user.start.navigation)
 - [La scheda Primi passi e i suggerimenti](help:user.start.get-started)
 - [Configurare un'attività con la configurazione guidata dell'app](help:user.start.questionnaire)
+
 
 ### Che cos'è DesKilo e chi fa cosa
 
@@ -82,7 +88,10 @@ Vuole sapere a cosa serve l'app e che cosa può farci. DesKilo risponde a tre do
 
 [Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-overview) · Esplora Willow Yoga. Seleziona Sam per vedere il calendario personale e poi Willow Yoga per scoprire cosa gestisce il centro.
 
+
 ![](assets/help/images/user-roles-matrix.it.b8fa17aa9.jpg)
+
+
 
 All'interno di uno spazio, ciò che può fare dipende dal suo ruolo. I ruoli si sommano: tutti sono membri, gli altri ruoli si aggiungono a questo.
 
@@ -108,6 +117,7 @@ All'interno di uno spazio, ciò che può fare dipende dal suo ruolo. I ruoli si 
 
 **Vedi anche:** [La matrice dei ruoli](help:user.roles.matrix) · [Aderire a uno spazio](help:user.start.join)
 
+
 ### Tre percorsi in questa guida
 
 **Destinatari:** Tutti
@@ -127,13 +137,17 @@ Non deve leggere tutto prima. Scelga il percorso che corrisponde a ciò che vuol
 
 **Vedi anche:** [Che cos'è DesKilo e chi fa cosa](help:user.start.what-is) · [L’ordine in cui attivare le cose](help:setup.features.order)
 
+
 ### Creare un account o accedere
 
 **Destinatari:** Tutti
 
 Vuole entrare, che sia la prima volta o la centesima. Un solo account vale in tutti gli spazi a cui aderisce sullo stesso server.
 
+
 ![](assets/help/images/user-start-account.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -143,7 +157,10 @@ Vuole entrare, che sia la prima volta o la centesima. Un solo account vale in tu
 4. Se il server la offre, tocchi **Google** sotto **oppure continua con**.
 5. Alcuni server chiedono prima di confermare il suo indirizzo. La schermata **Controlli la sua e-mail** indica che è stato inviato un link: lo apra su questo dispositivo. Se non arriva nulla, controlli la cartella dello spam o tocchi **Invia di nuovo l'e-mail**.
 
+
 ![](assets/help/images/user-start-account--create.it.b8fa17aa9.jpg)
+
+
 
 **Da sapere**
 
@@ -153,6 +170,7 @@ Vuole entrare, che sia la prima volta o la centesima. Un solo account vale in tu
 - **Entra con un invito** nella schermata di accesso tiene a mente lo scopo: crea il suo account, poi incolla il suo invito.
 
 **Vedi anche:** [Reimpostare una password dimenticata](help:user.start.forgot-password) · [Aderire a uno spazio](help:user.start.join) · [I suoi dati, i suoi diritti](help:user.privacy.consent)
+
 
 ### Il Suo account, i Suoi spazi e il Suo server
 
@@ -173,7 +191,8 @@ Vuole sapere che cosa La segue da uno spazio all'altro e perché l'app a volte L
 - Uno spazio conservato su un altro server richiede un account su quel server. Aprirlo cambia server e Le chiede di accedere lì; il Suo account sul primo server resta com'è.
 - Cambiare server La disconnette, perché il Suo account risiede sul server che lascia.
 
-**Vedi anche:** [Creare un account o accedere](help:user.start.account) · [Io: la sua casa e i suoi spazi](help:user.me.home) · [Il suo server](help:user.backend.server)
+**Vedi anche:** [Creare un account o accedere](help:user.start.account) · [Io: la sua giornata e i suoi posti](help:user.me.home) · [Il suo server](help:user.backend.server)
+
 
 ### Reimpostare una password dimenticata
 
@@ -181,7 +200,10 @@ Vuole sapere che cosa La segue da uno spazio all'altro e perché l'app a volte L
 
 Non ricorda più la password. Riceve un codice monouso per e-mail e lo usa per impostarne una nuova. Non c'è alcun link da aprire, quindi funziona anche dove i link non aprono l'app.
 
+
 ![](assets/help/images/user-start-forgot-password.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -198,13 +220,17 @@ Non ricorda più la password. Riceve un codice monouso per e-mail e lo usa per i
 
 **Vedi anche:** [Creare un account o accedere](help:user.start.account)
 
+
 ### Esplorare lo spazio dimostrativo
 
 **Destinatari:** Tutti
 
 Vuole dare un'occhiata prima di impegnarsi. La demo è uno spazio inventato, Atelier du Marché: persone, prenotazioni e fatture sono fittizie, nulla di ciò che fa raggiunge uno spazio reale e non serve alcun account.
 
+
 ![](assets/help/images/user-start-demo.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -214,7 +240,10 @@ Vuole dare un'occhiata prima di impegnarsi. La demo è uno spazio inventato, Ate
 4. Tocchi **Reimposta la demo** e confermi per rimettere tutto come all'inizio: quello che ha fatto lì va perso.
 5. Tocchi **Esci dalla demo** quando ha finito.
 
+
 ![](assets/help/images/user-start-demo--bar.it.b8fa17aa9.jpg)
+
+
 
 **Da sapere**
 
@@ -225,17 +254,21 @@ Vuole dare un'occhiata prima di impegnarsi. La demo è uno spazio inventato, Ate
 
 **Vedi anche:** [Che cos'è DesKilo e chi fa cosa](help:user.start.what-is) · [Creare un account o accedere](help:user.start.account)
 
+
 ### Aderire a uno spazio
 
 **Destinatari:** Tutti
 
 Ha ricevuto un ID dello spazio, un codice QR o un messaggio di invito e vuole entrare. Chiede di aderire come membro e un amministratore la accoglie.
 
+
 ![](assets/help/images/user-start-join.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
-1. Acceda, poi tocchi **Entra con un codice** su [Io](app:/me). Dalla schermata di accesso, **Entra con un invito** la porta lì non appena ha un account.
+1. Acceda e apra [I miei posti](app:/me/spaces), poi scelga **Entra con un codice**. Un nuovo account trova **Ho un codice d'invito** nella sua prima pagina. Dalla schermata di accesso, **Entra con un invito** la porta lì non appena ha un account.
 2. Su **Benvenuto su DesKilo**, lasci selezionato **Unirsi a uno spazio**.
 3. Digiti l'ID dello spazio in **Codice di invito**, oppure incolli l'intero messaggio di invito: l'ID viene trovato automaticamente. **Incolla** lo legge dagli appunti e **Scansiona codice QR** apre la fotocamera su un codice stampato.
 4. Tocchi **Controlla l’invito**. La scheda **Controlli prima di aderire** indica lo spazio, il suo server, il ruolo offerto e se un amministratore deve approvare.
@@ -249,7 +282,8 @@ Ha ricevuto un ID dello spazio, un codice QR o un messaggio di invito e vuole en
 - In un browser la fotocamera non può scansionare: digiti l'ID o incolli il messaggio.
 - Se la scheda indica un altro server, **Usa questo server** fa passare questo dispositivo a quel server.
 
-**Vedi anche:** [L'ID dello spazio](help:user.workspace.code) · [Io: la sua casa e i suoi spazi](help:user.me.home)
+**Vedi anche:** [L'ID dello spazio](help:user.workspace.code) · [Io: la sua giornata e i suoi posti](help:user.me.home)
+
 
 ### Creare uno spazio
 
@@ -257,11 +291,14 @@ Ha ricevuto un ID dello spazio, un codice QR o un messaggio di invito e vuole en
 
 Gestisce una piccola attività o dirige una comunità e vuole uno spazio tutto Suo. Ne diventa subito il proprietario. L'app chiede una cosa per schermata: il nome, il luogo, di cosa si occupa, come lavora, la Sua planimetria se da Lei si prenotano posti, e mostra tutto un'ultima volta prima di creare qualcosa.
 
+
 ![](assets/help/images/user-start-create.it.b03cfc0ae.jpg)
+
+
 
 **Passaggi**
 
-1. Apra [Crea uno spazio](app:/onboarding) da **Crea un'attività** su [Io](app:/me).
+1. Apra [Crea uno spazio](app:/onboarding), oppure scelga **Crea un'attività** nel menu a tre puntini di [I miei posti](app:/me/spaces).
 2. Risponda a ogni schermata e tocchi **Avanti**. Le parti qui sotto dicono che cosa chiede ciascuna; **Indietro** conserva ciò che ha inserito.
 3. Nell'ultima schermata, legga ciò che verrà creato e tocchi **Crea spazio**.
 
@@ -274,27 +311,40 @@ Gestisce una piccola attività o dirige una comunità e vuole uno spazio tutto S
 
 **Vedi anche:** [Configurare un'attività con la configurazione guidata dell'app](help:user.start.questionnaire) · [L'ID dello spazio](help:user.workspace.code)
 
+
 #### Nome
 
 Digiti il **Nome dello spazio**. **Usa le impostazioni proposte** mantiene il paese, la valuta e il fuso orario proposti dall'app e porta direttamente a **Di cosa si occupa?**: a questo può rispondere solo Lei.
+
 
 #### Dove
 
 Scelga il **Paese**; la **Valuta** e il **Fuso orario** ne conseguono e può modificarli. Sotto **Cosa creare**, scelga **Uno spazio di prova**, **Uno spazio reale** o **Una coppia collegata di prova e reale**.
 
+
 ![](assets/help/images/user-start-create--where.it.b03cfc0ae.jpg)
+
+
+
 
 #### Di cosa si occupa?
 
 Scelga l'attività che La descrive meglio. Un negozio indica anche di che tipo è. Se fa più di una cosa, apra **Facciamo anche …** e spunti le altre: ognuna porta le proprie domande.
 
+
 ![](assets/help/images/user-start-kind.it.b03cfc0ae.jpg)
+
+
+
 
 #### Come lavora?
 
 Le domande sono compilate con ciò che è consueto per la Sua attività. Modifichi ciò che per Lei è diverso. La tabella dice che cosa si chiede a ogni attività; **Addebita l’IVA** si chiede a tutte, in un paese che ha l'IVA.
 
+
 ![](assets/help/images/user-start-work.it.b03cfc0ae.jpg)
+
+
 
 | Attività | Che cosa le si chiede, oltre all'IVA |
 |---|---|
@@ -311,128 +361,154 @@ Le domande sono compilate con ciò che è consueto per la Sua attività. Modific
 
 Se risponde sì a **Addebita l’IVA**, l'aliquota abituale del Suo paese diventa la Sua. Se risponde no, inizia come piccola impresa sotto il limite del Suo paese, un'associazione come fuori campo IVA, e le Sue fatture stampano la frase di quel motivo. Il passaggio **Identità legale** della [configurazione guidata](help:user.start.questionnaire) Le mostra la frase prima della prima fattura e Le permette di indicare un altro motivo.
 
+
 #### La Sua planimetria
 
 Vede questa schermata solo dove si prenotano posti: in uno spazio di coworking e in un'attività che risponde sì a **Da Lei si prenotano posti**. Ogni pianta è un'immagine. **Pianta vuota** viene per prima ed è quella scelta; tocchi un'altra pianta per partire da quella. **Vedere il contenuto** mostra che cosa porta una pianta.
 
+
 ![](assets/help/images/user-start-plan.it.b03cfc0ae.jpg)
+
+
+
 
 #### Conferma
 
 Legga il nome, il luogo, l'attività, la Sua risposta sull'IVA, la pianta e gli elenchi **Si attiva** e **Resta disattivato**. **Modifica**, accanto al nome, al luogo o all'attività, La riporta a quella schermata, e **Avanti** La fa tornare qui. Non si crea nulla finché non tocca **Crea spazio**.
 
+
 ![](assets/help/images/user-start-confirm.it.b03cfc0ae.jpg)
+
+
+
 
 ### Trovare uno spazio
 
 **Destinatari:** Tutti
 
-Non ha un codice ma vorrebbe trovare uno spazio vicino a Lei. Gli spazi che pubblicano una pagina compaiono in un elenco pubblico.
+Non ha un codice ma vorrebbe trovare un posto vicino a Lei. Le attività che pubblicano una pagina compaiono in un elenco pubblico.
+
 
 ![](assets/help/images/user-start-find.it.b8fa17aa9.jpg)
 
+
+
 **Passaggi**
 
-1. Tocchi **Trova uno spazio di lavoro** nella schermata di accesso, oppure apra **Scopri** su [Io](app:/me).
-2. Digiti un nome o un luogo in **Cerca spazi**.
-3. Passi dalla **Mappa** all'**Elenco** con il pulsante in alto.
-4. Selezioni **Vedi** su una scheda per leggere la pagina pubblica. Le azioni disponibili dipendono da ciò che l’attività supporta; **Chiedi di unirti** richiede l’adesione ed **Entra** apre un’attività di cui fa già parte.
+1. Tocchi **Trova un posto** nella schermata di accesso, oppure apra [Scopri](app:/me/discover) in Io.
+2. Digiti una città, un servizio o un nome nel campo di ricerca in alto.
+3. Scelga un tipo di attività sulla riga sottostante, oppure lasci **Tutti i tipi**. In fondo alla riga superiore, **Salvati** mostra solo i posti che ha salvato e **Filtri** serve a scegliere servizi e accessibilità.
+4. Passi dall'**Elenco** alla **Mappa** e viceversa.
+5. Tocchi un posto per leggerne la pagina pubblica. Su uno schermo largo si apre accanto all’elenco. Le azioni disponibili dipendono da ciò che l’attività supporta; **Chiedi di entrare** richiede l’adesione ed **Entra** apre un’attività di cui fa già parte.
 
-Le schede mostrano dotazioni, accessibilità e orari abituali pubblicati, accanto all’immagine, al luogo e al tipo di attività. La pagina raggruppa gli stessi dati, la panoramica, le informazioni aggiuntive e le opzioni di contatto. **Non pubblicato** significa sconosciuto: non indica che manchi una dotazione o che il luogo sia inaccessibile. Gli orari usano il fuso dell’attività e non garantiscono la disponibilità effettiva. Se l’aggiornamento non riesce, un avviso identifica i dati conservati e **Riprova** interroga di nuovo la stessa fonte.
+Di ogni posto vede l’immagine, la posizione e il tipo di attività. La sua pagina raggruppa i dati pubblicati: la panoramica, le dotazioni, l’accessibilità, gli orari abituali, le informazioni aggiuntive e le opzioni di contatto. **Non pubblicato** significa sconosciuto: non indica che manchi una dotazione o che il luogo sia inaccessibile. Gli orari usano il fuso dell’attività e non garantiscono la disponibilità effettiva. Se l’aggiornamento non riesce, un avviso identifica i dati conservati e **Riprova** interroga di nuovo la stessa fonte.
 
-**Filtri** restringe Discover in base a ciò che le aziende pubblicano: servizi e accessibilità, insieme al tipo di azienda e alle parole digitate. Scelga i dati che le servono; un’azienda compare solo se li pubblica tutti. Un’azienda che non pubblica nulla su un dato non compare per quel criterio, perché ciò che non è pubblicato è sconosciuto. Se un elenco non sa filtrare per questi dati, un avviso dice che non è stato interpellato: le sue aziende mancano dal risultato, non ne sono assenti. La ricerca, i filtri e la selezione restano quando apre una pagina e torna indietro, o cambia scheda e ritorna.
+**Filtri** restringe Scopri in base a ciò che le attività pubblicano: servizi e accessibilità, insieme al tipo di attività e alle parole digitate. Scelga i dati che Le servono; un’attività compare solo se li pubblica tutti. Un’attività che non pubblica nulla su un dato non compare per quel criterio, perché ciò che non è pubblicato è sconosciuto. Se un elenco non sa filtrare per questi dati, un avviso dice che non è stato interpellato: le sue attività mancano dal risultato, non ne sono assenti. La ricerca, i filtri e la selezione restano quando apre una pagina e torna indietro, o passa a un’altra pagina di Io e ritorna.
 
 **Da sapere**
 
-- Sono elencati solo gli spazi che hanno scelto di essere visibili. Nella demo la mappa mostra lo spazio dimostrativo e due vicini inventati; le loro pagine, una richiesta di adesione e un messaggio ai loro gestori restano nella demo.
+- Sono elencate solo le attività che hanno scelto di essere visibili. Nella demo la mappa mostra lo spazio dimostrativo e due vicini inventati; le loro pagine, una richiesta di adesione e un messaggio ai loro gestori restano nella demo.
 - Può guardare senza un account; per aderire ne serve uno.
 
 **Vedi anche:** [Aderire a uno spazio](help:user.start.join)
 
-### Io: la sua casa e i suoi spazi
+
+### Io: la sua giornata e i suoi posti
 
 **Destinatari:** Tutti
 
-Vuole un solo posto che mostri chi è e tutti gli spazi a cui appartiene. **Io** è solo suo e non prende mai i colori di uno spazio. Sotto il suo nome, **I miei spazi** elenca ogni spazio in una scheda.
+Vuole vedere in un solo punto ciò che viene dopo, ciò che La aspetta e quanto deve, in tutte le attività a cui appartiene. **Io** è solo suo. Non prende mai l'aspetto di un'attività; ogni attività mantiene un solo colore in tutte le pagine di Io.
+
 
 ![](assets/help/images/user-me-home.it.b8fa17aa9.jpg)
 
+
+
 **Passaggi**
 
-1. Apra [Io](app:/me). Se deve del denaro da qualche parte, una scheda in alto indica **Da pagare** e apre le sue finanze.
-2. Trovi il suo spazio sotto **I miei spazi**. Uno spazio reale ha un pulsante **Apri spazio**; uno spazio con un gemello di prova ha anche **Spazio di prova**.
-3. Tocchi il pulsante per entrare. Lo schermo si riempie del colore, del motivo e del logo dello spazio, poi lo spazio si apre.
-4. Tocchi **Entra con un codice** o **Crea un'attività** sotto l'elenco per aggiungerne un altro.
+1. Apra [Io](app:/me). Si apre su **Oggi**. **In arrivo** mostra la prenotazione o la lezione che viene per prima, con il colore dell'attività, e sotto le lezioni per cui è in lista d'attesa.
+2. Legga **La aspetta**: le fatture da pagare, le richieste in attesa e i messaggi non letti, ciascuno con il pulsante per occuparsene. **Denaro** somma ciò che ha da pagare, un importo per valuta; l'elenco si trova in **Le mie finanze**.
+3. Apra [I miei posti](app:/me/spaces) per entrare in un'attività. Tocchi **Apri**, oppure **Apri l'attività di prova** per il lato su cui esercitarsi. Lo schermo si riempie del colore, del motivo e del logo dell'attività, poi l'attività si apre.
+4. Per aggiungere un posto, scelga **Entra con un codice** in alto, oppure **Crea un'attività** nel menu a tre puntini.
+
 
 ![](assets/help/images/user-me-home--card.it.b8fa17aa9.jpg)
 
+
+
+In Io trova cinque pagine: **Oggi**, **Calendario**, **I miei posti**, **Messaggi** e **Scopri**. Ciò che La riguarda come persona si apre dalla sua foto, sotto **Il Suo account**: **I miei dati**, **Privacy e account** e **Aiuto e assistente**. Ogni pagina è fatta allo stesso modo: in alto il nome e i pulsanti, più sotto una o due righe che restringono ciò che vede, poi le voci. Tocchi una voce per leggerla. Su uno schermo largo si apre accanto alla pagina, su un telefono sopra di essa.
+
 **Da sapere**
 
-- Il piccolo orologio su un pulsante indica il lato che ha usato per ultimo.
-- Il piccolo numero su un pulsante conta ciò che l'aspetta lì, affiancando lo spazio reale e il suo gemello di prova. Tenga premuto il pulsante per leggere la frase completa.
-- Il motivo sul bordo sinistro della scheda è l'identità propria dello spazio. Se le animazioni sono disattivate, lo spazio si apre semplicemente.
-- Uno spazio ancora **In attesa di approvazione** mostra questa indicazione al posto del suo ruolo.
-- Uno spazio che si trova su un altro server mostra **Apri su** e il nome di quel server; aprirlo cambia server e Le chiede di accedere lì.
-- **In arrivo** mostra anche una lezione prenotata, non solo un posto. Finché l'attività apre le presenze, **Check-in** La registra alla lezione; se rifiuta (troppo presto, o il personale L'ha segnata come assente), il messaggio dice perché.
+- Finché un'attività apre le presenze, **Check-in** compare accanto alla prenotazione o alla lezione in **In arrivo**. Se l'attività rifiuta (troppo presto, o il personale L'ha segnata come assente), il messaggio dice perché.
 - Se fa parte di più attività, **La aspetta** nomina anche ciascuna di quelle in cui qualcosa La aspetta: quante cose ci sono da decidere e da quando. **Apri** porta all'elenco di quell'attività. Un'attività di prova è indicata come tale e viene per ultima.
+- Il numero accanto a un posto conta ciò che La aspetta lì. Un posto in cui la sua richiesta è ancora aperta mostra **Richiesta inviata · in attesa di risposta** invece del suo ruolo.
+- Un posto che si trova su un altro server sta sotto il nome di quel server e si apre lì, con l'account che ha su quel server.
 
-**Vedi anche:** [Tenere in ordine i propri spazi](help:user.me.organise) · [Profili: un account, più spazi](help:user.profile.profiles)
+**Vedi anche:** [Tenere in ordine i propri posti](help:user.me.organise) · [Profili: un account, più spazi](help:user.profile.profiles)
 
-### Tenere in ordine i propri spazi
+
+### Tenere in ordine i propri posti
 
 **Destinatari:** Tutti
 
-Appartiene a più spazi e vuole un ordine tutto suo. Cuori, gruppi, stelle e ordine sono suoi e restano su questo dispositivo.
+Appartiene a più attività e vuole un ordine tutto suo. Cuori, gruppi, stelle e ordine sono solo suoi: nessuna attività li vede.
+
 
 ![](assets/help/images/user-me-organise.it.b8fa17aa9.jpg)
 
+
+
 **Passaggi**
 
-1. Su [Io](app:/me), tocchi i tre puntini sulla scheda di uno spazio.
-2. Scelga **Aggiungi ai preferiti**: lo spazio passa in **Preferiti** e mostra un cuore.
-3. Scelga **Sposta in un gruppo…** per inserirlo in un altro gruppo, oppure tocchi il pulsante a forma di cartella sopra l'elenco per **Nuovo gruppo**.
-4. Tocchi una delle cinque stelle per valutare lo spazio, oppure **Nessuna valutazione** per cancellarla.
-5. Digiti in **Cerca nei miei spazi** per filtrare e usi il pulsante di ordinamento per scegliere **Il mio ordine**, **Usati di recente**, **Meglio valutati** o **A–Z**.
+1. Apra [I miei posti](app:/me/spaces) e tocchi i tre puntini accanto a un posto.
+2. Scelga **Aggiungi ai preferiti**: il posto passa in **Preferiti**, in cima all'elenco.
+3. Scelga **Sposta in un gruppo…** per inserirlo in un altro gruppo. **Nuovo gruppo** si trova lì e anche nel menu a tre puntini in alto nella pagina.
+4. Scelga **La mia valutazione** e dia da una a cinque stelle, oppure **Nessuna valutazione** per cancellarle.
+5. Digiti qualche lettera in **Cerca nei miei posti** per trovarne uno. Il pulsante di ordinamento offre **Il mio ordine**, **Usati di recente**, **Meglio valutati** e **A–Z**; **Tutti**, **Attivi**, **Richieste e visite** e **Passati** scelgono quali posti vedere.
+
 
 ![](assets/help/images/user-me-organise--favourite.it.b8fa17aa9.jpg)
 
+
+
 **Da sapere**
 
-- Finché non ha spostato alcuna scheda, gli spazi usati per ultimi sono in cima. Il Suo primo spostamento mantiene l'ordine che vede e lo trasforma in **Il mio ordine**.
-- In **Il mio ordine**, tenga premuta una scheda per un secondo per trascinarla, oppure usi **Sposta su** e **Sposta giù**.
+- Finché non ha spostato alcun posto, i posti usati per ultimi sono in cima. Il Suo primo spostamento mantiene l'ordine che vede e lo trasforma in **Il mio ordine**.
+- In **Il mio ordine**, tenga premuto un posto per un secondo per trascinarlo, oppure usi **Sposta su** e **Sposta giù** nel suo menu.
 - Tocchi il nome di un gruppo per comprimerlo. I gruppi che ha creato possono essere rinominati o eliminati dal loro menu; **Preferiti** e **Altri** ci sono sempre.
-- **Lascia questo spazio** si trova nello stesso menu. Smette di essere membro; prenotazioni, fatture e messaggi restano allo spazio. I proprietari cedono prima lo spazio.
-- **Gestisci i miei spazi** in fondo apre l'elenco dei profili.
+- **Lascia questo posto** si trova alla fine del menu di un posto. Smette di essere membro; prenotazioni, fatture e messaggi restano all'attività. I proprietari cedono prima l'attività.
 
 **Vedi anche:** [Profili: un account, più spazi](help:user.profile.profiles) · [Cancellare i miei dati](help:user.privacy.erase)
+
 
 ### Il suo calendario
 
 **Destinatari:** Tutti
 
-Un solo calendario riunisce le date di tutte le attività a cui è collegato: le sue prenotazioni e le lezioni che segue o tiene, le richieste in attesa e le decisioni prese, e le fatture e i solleciti che un'attività le ha inviato, anche se non ne è membro. È sempre presente. Se non lo usa, lo nasconda per sé in **Io** → **Preferenze**: nello stesso punto si nascondono **Riunioni condivise**, **Esportazione e abbonamento del calendario**, **Scopri** e **Messaggi**. Una funzione nascosta scompare dal menu e dalle pagine su tutti i Suoi dispositivi e torna com'era quando la mostra di nuovo. La **Home**, i Suoi spazi e **I miei dati**, dove sono le fatture ricevute, restano sempre.
+Un solo calendario riunisce le date di tutte le attività a cui è collegato: le sue prenotazioni e le lezioni che segue o tiene, le richieste in attesa e le decisioni prese, e le fatture e i solleciti che un'attività le ha inviato, anche se non ne è membro. È sempre presente. Se non lo usa, lo nasconda per sé in [Privacy e account](app:/me/account), sotto **Ciò che mostra Io**: nello stesso punto si nascondono **Riunioni condivise**, **Esportazione e abbonamento del calendario**, **Scopri** e **Messaggi**. Una funzione nascosta scompare dal menu e dalle pagine su tutti i Suoi dispositivi e torna com'era quando la mostra di nuovo. **Oggi**, **I miei posti** e **I miei dati**, dove sono le fatture ricevute, restano sempre.
 
 [Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-calendar) · Sam prenota una scrivania alle 9 e tiene una lezione di yoga alle 18. Confronta il calendario di Sam con la prenotazione visibile a North Desk.
 
 **Passi**
 
-1. In Io, apra il menu e scelga **Calendario** (anche in **Avanzate** in Io › Io).
+1. In Io, apra il [Calendario](app:/me/calendar).
 2. Scelga **Giorno**, **3 giorni**, **Settimana** o **Mese**, come **Calendario** o come **Elenco**, e si sposti con le frecce o **Oggi**.
 3. Ogni data nomina la sua attività, nel colore di questa. Una riunione a cui non ha ancora risposto porta **Non ancora confermato**, una annullata **Annullato**.
-4. Restringa con **Attività** (o **Tutte le attività**) e con **Prenotazioni e presenza**, **Avvisi e messaggi** o **Finanze**.
+4. Restringa le date a una sola attività (o **Tutte le attività**) e con **Prenotazioni e presenza**, **Avvisi e messaggi** o **Finanze**.
 5. Tocchi una data per leggerne l'attività, l'ora e, per un documento ricevuto, il numero e l'importo, e la apra da lì: nella sua attività, oppure in **Le mie finanze** quando gliel'ha inviata un'altra attività.
 
 Una lezione che lei conduce compare una volta, come **Lezione che tiene** o **Lezione che organizza**. In un'attività di cui può leggere i progetti compaiono anche le loro date: il lavoro con un orario a quell'ora, l'altro lavoro e il primo e l'ultimo giorno di un progetto in cima alla giornata, come **Tutto il giorno**, **Primo giorno** o **Ultimo giorno**. Ognuna indica il titolo e l'attività, mai un importo o un cliente. **Progetti** restringe il calendario a queste date, e aprirne una porta al progetto nella sua attività. L'indirizzo del suo calendario trasmette questi giorni come date senza orario, e li omette finché mostra solo quando è occupato.
 
 **Spostare una riunione.** Trascini una riunione che organizza sulla sua nuova ora, oppure ne tiri la fine; a ogni invitato viene chiesto di nuovo. Sul telefono la tenga premuta finché si solleva, poi la sposti. Ogni altra data si sposta nella sua attività. Con la tastiera, T va a oggi, D, W e M scelgono giorno, settimana e mese, A l'elenco; le frecce vanno da una data all'altra e Invio ne apre una.
 
-**Il Suo calendario altrove.** Il pulsante di download in alto salva le date sullo schermo come file di calendario (.ics) che Outlook, Calendario Apple o Google Calendar importano, ogni data per intero. Per tenere aggiornato un altro calendario, tocchi **Si abboni da un altro calendario** e **Crea il mio indirizzo**: mostra **Solo orari occupati** (quando è impegnato, con la parola «Occupato», e nient'altro), a meno che non scelga **Ogni data per intero**. L'indirizzo viene mostrato una sola volta: **Copia l'indirizzo** e lo aggiunga come abbonamento nell'altro calendario. Segue ciò che cambia qui. **Nuovo indirizzo** lo sostituisce (quello attuale smette di funzionare) e **Rimuovi l'indirizzo** lo chiude. Passare un indirizzo in uso a tutti i dettagli, crearne uno nuovo o rimuoverlo chiede prima conferma, dicendo cosa cambia.
+**Il Suo calendario altrove.** **Salva come file di calendario**, nel menu a tre puntini in alto, salva le date sullo schermo come file di calendario (.ics) che Outlook, Calendario Apple o Google Calendar importano, ogni data per intero. Per tenere aggiornato un altro calendario, scelga nello stesso menu **Si abboni da un altro calendario** e tocchi **Crea il mio indirizzo**: mostra **Solo orari occupati** (quando è impegnato, con la parola «Occupato», e nient'altro), a meno che non scelga **Ogni data per intero**. L'indirizzo viene mostrato una sola volta: **Copia l'indirizzo** e lo aggiunga come abbonamento nell'altro calendario. Segue ciò che cambia qui. **Nuovo indirizzo** lo sostituisce (quello attuale smette di funzionare) e **Rimuovi l'indirizzo** lo chiude. Passare un indirizzo in uso a tutti i dettagli, crearne uno nuovo o rimuoverlo chiede prima conferma, dicendo cosa cambia.
 
-**Riunioni.** Per incontrare persone al di fuori di qualsiasi attività, tocchi **Nuova riunione** (l'icona delle persone in alto): indichi **Che cosa**, il **Giorno**, l'**Inizio** e la **Fine**, **Dove** o un **Link per partecipare** (un indirizzo che inizia con https://), una **Nota**, e **Inviti persone**. Può invitare le persone con cui condivide un'attività e che lo consentono. La riunione entra nel calendario di ogni ospite, che la apre e sceglie **Accetti** o **Rifiuti**; una riunione rifiutata lascia il suo calendario. Apra una riunione che organizza per vedere la risposta di ogni ospite, poi **Modifichi la riunione** (un nuovo orario chiede di nuovo a ogni ospite) o **La annulli**: resta nel calendario di ogni ospite, segnata **Annullata**, finché l'ospite non la rifiuta. Un ospite vede gli altri ospiti di cui può vedere il nome, e solo il numero degli altri. Il Suo indirizzo di abbonamento porta le riunioni che organizza o che ha accettato. Una riunione oltre la mezzanotte o di più giorni termina il giorno scelto in **Termina il**, al massimo una settimana dopo.
+**Riunioni.** Per incontrare persone al di fuori di qualsiasi attività, tocchi **Nuova riunione** in alto: indichi **Che cosa**, il **Giorno**, l'**Inizio** e la **Fine**, **Dove** o un **Link per partecipare** (un indirizzo che inizia con https://), una **Nota**, e **Inviti persone**. Può invitare le persone con cui condivide un'attività e che lo consentono. La riunione entra nel calendario di ogni ospite, che la apre e sceglie **Accetti** o **Rifiuti**; una riunione rifiutata lascia il suo calendario. Apra una riunione che organizza per vedere la risposta di ogni ospite, poi **Modifichi la riunione** (un nuovo orario chiede di nuovo a ogni ospite) o **La annulli**: resta nel calendario di ogni ospite, segnata **Annullata**, finché l'ospite non la rifiuta. Un ospite vede gli altri ospiti di cui può vedere il nome, e solo il numero degli altri. Il Suo indirizzo di abbonamento porta le riunioni che organizza o che ha accettato. Una riunione oltre la mezzanotte o di più giorni termina il giorno scelto in **Termina il**, al massimo una settimana dopo.
 
 **Lezioni.** In Io › **Scopri**, **Lezioni** mostra i corsi che può prenotare, una settimana alla volta, come **Elenco** o come **Calendario**. **Filtri** li restringe a un corso, un professionista o un livello, quando c’è una scelta. **Prenotare** prenota subito il Suo posto; la conferma nomina l’attività, l’orario nel fuso orario di quell’attività e fino a quando la cancellazione è gratuita, e **Aggiungi al mio calendario** salva il corso come file di calendario. Tocchi un corso per leggerne tutto e per salvarlo di nuovo. **Annullare la prenotazione** dice prima quale corso, in quale attività e quando.
 
-**Le sue lezioni nel suo elenco.** In **I miei dati** › **Prenotazioni**, le sue lezioni stanno sotto le prenotazioni dei posti, in **Lezioni**, con le stesse schede **In arrivo**, **Passate** e **Annullate**, lo stesso periodo e lo stesso filtro per attività. Ogni lezione mostra giorno e orario nel fuso orario della sua attività, chi la tiene, dove, e a che punto è lei: prenotata (con fino a quando la cancellazione è gratuita), il suo numero in lista d’attesa, un posto tenuto per lei fino a un’ora, **Frequentata** o **Persa**. **Annullare la prenotazione**, **Rinuncia** e **Prendi il posto** agiscono nell’attività da cui la lezione è stata letta, dopo aver detto quale corso, in quale attività e quando; **Tenere il posto** non cambia nulla. Se l’attività rifiuta, la lezione dice perché con **Riprova**; se la risposta non è arrivata, **Invia di nuovo** invia la stessa richiesta, mai una seconda prenotazione. Un’attività le cui lezioni non sono state lette lo dice con **Riprova**. Con un lettore di schermo, ogni pulsante nomina la sua lezione, il giorno, l’orario e l’attività.
+**Le sue lezioni nel suo elenco.** In [I miei dati](app:/me/data?view=reservations) › **Prenotazioni**, le sue lezioni stanno sotto le prenotazioni dei posti, in **Lezioni**. **In arrivo**, **Passate** e **Annullate**, il periodo e l’attività restringono entrambi gli elenchi. Ogni lezione mostra giorno e orario nel fuso orario della sua attività, chi la tiene, dove, e a che punto è lei: prenotata (con fino a quando la cancellazione è gratuita), il suo numero in lista d’attesa, un posto tenuto per lei fino a un’ora, **Frequentata** o **Persa**. Tocchi una lezione per leggerla e per usare **Annullare la prenotazione** o **Rinuncia**; **Prendi il posto** sta sulla lezione stessa. Tutti e tre agiscono nell’attività da cui la lezione è stata letta, dopo aver detto quale corso, in quale attività e quando; **Tenere il posto** non cambia nulla. Se l’attività rifiuta, la lezione dice perché con **Riprova**; se la risposta non è arrivata, **Invia di nuovo** invia la stessa richiesta, mai una seconda prenotazione. Un’attività le cui lezioni non sono state lette lo dice con **Riprova**. Con un lettore di schermo, ogni pulsante nomina la sua lezione, il giorno, l’orario e l’attività.
 
 **Buono a sapersi**
 
@@ -441,7 +517,8 @@ Una lezione che lei conduce compare una volta, come **Lezione che tiene** o **Le
 - Un assistente che agisce per Lei non può creare, modificare né rispondere a una riunione.
 - Se le date non possono essere lette, il calendario lo dice e propone **Riprova**.
 
-**Vedi anche:** [Tenere in ordine i propri spazi](help:user.me.organise)
+**Vedi anche:** [Tenere in ordine i propri posti](help:user.me.organise)
+
 
 ### Assenze
 
@@ -449,7 +526,7 @@ Una lezione che lei conduce compare una volta, come **Lezione che tiene** o **Le
 
 **Passaggi**
 
-1. In **Io**, apra il **Calendario** e tocchi **Assenze** in alto. Chi tiene lezioni trova lo stesso nella settimana della pagina delle presenze.
+1. In **Io**, apra il [Calendario](app:/me/calendar), tocchi i tre puntini in alto e scelga **Assenze**. Chi tiene lezioni trova lo stesso nella settimana della pagina delle presenze.
 2. Tocchi **Chiedere un’assenza**, scelga i giorni, o la mattina o il pomeriggio di un giorno, e un motivo. Invii la richiesta.
 3. Se ora non può venire, tocchi **Segnalare che sono assente da ora**. Vale subito e non ha fine finché non tocca **Sono tornato**.
 4. Legga a che punto è ogni richiesta. **Prolungare l’assenza** chiede altri giorni, **Ritirare** annulla ciò che non è iniziato.
@@ -461,6 +538,7 @@ Una lezione che lei conduce compare una volta, come **Lezione che tiene** o **Le
 - Un’assenza non cambia nessuna lezione da sola. Chi pianifica trova le sessioni senza insegnante tra ciò che lo attende e apre l’elenco da lì.
 - Chi decide si imposta nelle approvazioni, alla voce **Assenza di un membro**.
 
+
 ### I miei compensi
 
 **Destinatari:** Membro
@@ -469,7 +547,7 @@ Un professionista esterno legge qui quanto gli hanno reso le sessioni di un mese
 
 **Passaggi**
 
-1. In **Io**, apra il **Calendario** e tocchi **I miei compensi** in alto. Il pulsante compare quando viene confermato un rendiconto con le Sue sessioni.
+1. In **Io**, apra il [Calendario](app:/me/calendar), tocchi i tre puntini in alto e scelga **I miei compensi**. La voce compare quando viene confermato un rendiconto con le Sue sessioni.
 2. Legga ogni mese, a partire dal più recente: ogni sessione con giorno, servizio, minuti, presenze, tariffa e compenso, e il totale. Una sessione annullata compare a 0. Le rettifiche e le correzioni indicano a che cosa si riferiscono.
 
 **Da sapere**
@@ -477,21 +555,25 @@ Un professionista esterno legge qui quanto gli hanno reso le sessioni di un mese
 - Lei legge solo le proprie righe: nulla di un altro professionista, né alcuna cifra dell'azienda.
 - Se qualcosa non è corretto, lo dica all'azienda. Un mese confermato non cambia: la correzione compare sul rendiconto successivo.
 
+
 ### Profili: un account, più spazi
 
 **Destinatari:** Tutti
 
 Un account può appartenere a molti spazi. Ogni spazio le dà un profilo: il suo ruolo e i suoi dati. L'elenco dei profili li mostra tutti e decide con quale si apre l'app.
 
+
 ![](assets/help/images/user-profile-profiles--row.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
-1. Apra [Profili](app:/profiles), oppure tocchi **Gestisci i miei spazi** su [Io](app:/me).
+1. Apra [Profili](app:/profiles), oppure scelga **Gestisci le attività di questo server** nel menu a tre puntini di [I miei posti](app:/me/spaces).
 2. Legga ogni riga: il nome dello spazio, il suo ruolo e l'ambiente in cui si trova.
 3. Tocchi una riga per passare a quel profilo. Il segno di spunta indica il **Profilo attivo**. La prossima volta l'app si apre con esso, su ogni dispositivo.
 4. Per rendere predefinito un profilo senza passare ad esso, tocchi la stella (**Usa come predefinito all'avvio**); un secondo tocco lo toglie.
-5. Tocchi **Aggiungi un profilo** per aderire a o creare un altro spazio.
+5. Per aderire a un altro spazio o crearne uno, passi da [I miei posti](app:/me/spaces).
 
 **Da sapere**
 
@@ -499,7 +581,8 @@ Un account può appartenere a molti spazi. Ogni spazio le dà un profilo: il suo
 - Tutto ciò che vede nell'app appartiene allo spazio attivo.
 - Il suo account, la sua foto e la sua lingua non fanno parte di un profilo: sono in Io e sono uguali ovunque.
 
-**Vedi anche:** [Io: la sua casa e i suoi spazi](help:user.me.home) · [Aderire a uno spazio](help:user.start.join)
+**Vedi anche:** [Io: la sua giornata e i suoi posti](help:user.me.home) · [Aderire a uno spazio](help:user.start.join)
+
 
 ### Orientarsi nell'app
 
@@ -507,7 +590,10 @@ Un account può appartenere a molti spazi. Ogni spazio le dà un profilo: il suo
 
 È in uno spazio e vuole raggiungere una schermata. Tutto si trova in un unico menu e pochi pulsanti stanno in alto.
 
+
 ![](assets/help/images/user-start-navigation--menu.it.bb6f8a2ed.jpg)
+
+
 
 **Passaggi**
 
@@ -517,22 +603,32 @@ Un account può appartenere a molti spazi. Ogni spazio le dà un profilo: il suo
 4. In fondo, sotto **Questo spazio**, **Assistente attività**, **Biblioteca documenti**, **Privacy e dati** e **Impostazioni** sono sempre a portata di mano.
 5. Tocchi l'avatar in alto a destra, oppure **Torna a Io**, per lasciare lo spazio e tornare a [Io](app:/me).
 
+
 ![](assets/help/images/user-start-navigation--groups.it.bb6f8a2ed.jpg)
+
+
 
 **Da sapere**
 
 - Le destinazioni vanno e vengono con le funzioni attivate dal proprietario e con il suo ruolo. Un semplice membro non vede nessuno dei gruppi di amministrazione.
 - Il menu e la barra iniziano con le vostre attività principali, nell'ordine in cui lavora il vostro ruolo: un membro inizia con **Prenota**, poi il **Calendario** e i corsi; lo staff inizia con il **Calendario**, poi **Prenota**, i corsi e la cassa; i titolari iniziano con la panoramica. Dove il menu mostra anche **Lezioni e appuntamenti**, i corsi da prenotare si chiamano **Prenota una lezione**: la pagina porta questo nome ed è la prima pagina del gruppo, quindi il suo percorso si legge **Lezioni e appuntamenti › Prenota una lezione**. Con **Attività principale per prima** attivata, l'azienda sceglie nelle impostazioni quale viene per prima per il suo staff e per i suoi membri.
-- Un'attività si apre sulla prima di queste attività principali, da qualunque parte Lei entri: da **Me**, da **Le mie attività**, dopo averla creata o avervi aderito, o all'avvio dell'app. Chi gestisce un'attività con la panoramica attivata inizia dalla panoramica; senza, dalla successiva attività principale disponibile. Un link che Lei apre ha la precedenza, e così l'ultima pagina lasciata su questo dispositivo.
+- Un'attività si apre sulla prima di queste attività principali, da qualunque parte Lei entri: da **Io**, da **Le mie attività**, dopo averla creata o avervi aderito, o all'avvio dell'app. Chi gestisce un'attività con la panoramica attivata inizia dalla panoramica; senza, dalla successiva attività principale disponibile. Un link che Lei apre ha la precedenza, e così l'ultima pagina lasciata su questo dispositivo.
 - Se il suo spazio ha attivato gli Eventi, **Eventi** in alto a destra (l'icona del vassoio con un conteggio) raccoglie ciò che è successo e ciò che attende la sua decisione; quando il Calendario contiene gli avvisi, usi la sua vista **Avvisi**. **Scansiona un codice spazio** e **Modifica spazio** compaiono nella schermata Prenota quando può usarli.
 - In una finestra larga, il menu resta aperto come barra laterale. Una finestra stretta o un testo ingrandito usano il menu ☰.
 - Nelle app per telefoni e computer, lo [Stile di navigazione](help:user.profile.settings.navigation) nelle Impostazioni le permette di scegliere la classica barra in basso con il pulsante rotondo **Prenota**. Faccia scorrere quella barra verso il basso per una vista a schermo intero; verso l'alto, o con una pressione lunga sul pulsante **Prenota**, per riportarla. Un browser usa sempre il menu.
 
+
 ![](assets/help/images/user-start-navigation--header.it.bb6f8a2ed.jpg)
+
+
+
 
 ![](assets/help/images/user-start-navigation--sidebar.it.b5d6c3db6.jpg)
 
-**Vedi anche:** [Stile di navigazione](help:user.profile.settings.navigation) · [Io: la sua casa e i suoi spazi](help:user.me.home)
+
+
+**Vedi anche:** [Stile di navigazione](help:user.profile.settings.navigation) · [Io: la sua giornata e i suoi posti](help:user.me.home)
+
 
 ### La panoramica dello spazio
 
@@ -553,7 +649,7 @@ Apre lo spazio e vuole vedere prima ciò che La aspetta, poi le cifre che può l
 
 **Da sapere**
 
-- In un’attività senza luoghi la pagina inizia con **La sua attività**: **Fatturare a un cliente**, **Preventivi**, **Clienti**, **Fatture** e **Me**, ciascuno solo quando la sua funzione è attiva e il suo ruolo può usarla.
+- In un’attività senza luoghi la pagina inizia con **La sua attività**: **Fatturare a un cliente**, **Preventivi**, **Clienti**, **Fatture** e **Io**, ciascuno solo quando la sua funzione è attiva e il suo ruolo può usarla.
 - Vede solo le cifre che il Suo ruolo può leggere. Una cifra che non è stato possibile leggere lo dice e offre **Riprova**; una che lo spazio non può conoscere mostra **Non disponibile**. Nessuna delle due è mai zero.
 - Le prime quattro dipendono dal tipo di attività scelto:
   - Studio: **Posti prenotati nei prossimi giorni**, **Carnet in scadenza**, **Fatturato**, **Ancora da incassare**.
@@ -573,13 +669,17 @@ Apre lo spazio e vuole vedere prima ciò che La aspetta, poi le cifre che può l
 
 **Vedi anche:** [Orientarsi nell'app](help:user.start.navigation)
 
+
 ### La scheda Primi passi e i suggerimenti
 
 **Destinatari:** Tutti
 
 Apre uno spazio e non sa da dove cominciare. La scheda **Primi passi** le indica un passo successivo e brevi suggerimenti spiegano ogni schermata.
 
+
 ![](assets/help/images/user-start-get-started--card.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -595,6 +695,7 @@ Apre uno spazio e non sa da dove cominciare. La scheda **Primi passi** le indica
 - Può mostrare di nuovo tutti i suggerimenti nascosti con [Ripristinare i suggerimenti](help:user.profile.settings.restore-hints).
 
 **Vedi anche:** [Ripristinare i suggerimenti](help:user.profile.settings.restore-hints) · [Orientarsi nell'app](help:user.start.navigation)
+
 
 ### Configurare un'attività con la configurazione guidata dell'app
 
@@ -617,6 +718,7 @@ Configuri la Sua attività direttamente in DesKilo. La configurazione guidata si
 - La guida di avvio online è documentazione, non un modulo di configurazione separato.
 
 **Vedi anche:** [Creare uno spazio](help:user.start.create) · [Importare lo spazio (XML)](help:user.workspace.export.space-import)
+
 
 ## Prenota
 
@@ -649,13 +751,17 @@ In questo capitolo:
 - [Filtrare il Calendario](help:user.reserve.calendar-filters)
 - [Salvare una prenotazione nel proprio calendario](help:user.reserve.calendar-file)
 
+
 ### L'hub Prenota e la piantina
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
 Vuole vedere quali posti sono liberi. L'hub Prenota si apre sulla piantina di un piano del suo spazio, disegnata per il giorno e l'orario che sta guardando.
 
+
 ![](assets/help/images/user-reserve-hub.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -682,13 +788,17 @@ Vuole vedere quali posti sono liberi. L'hub Prenota si apre sulla piantina di un
 
 **Vedi anche:** [Scegliere il giorno e l'orario](help:user.reserve.when) · [La scheda di prenotazione](help:user.reservations.booking-sheet)
 
+
 ### Orientarsi nella piantina
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
 Vuole raggiungere il piano, la sala o la scrivania che ha in mente. La piantina può essere spostata, ingrandita e passata da un piano all'altro.
 
+
 ![](assets/help/images/user-reserve-plan-levels.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -704,13 +814,17 @@ Vuole raggiungere il piano, la sala o la scrivania che ha in mente. La piantina 
 
 **Vedi anche:** [Vedere i posti come elenco](help:user.reserve.list) · [Vista giornaliera](help:user.reserve.day-view)
 
+
 ### Vedere i posti come elenco
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
 Preferisce le righe a un disegno, oppure la piantina è difficile da leggere su uno schermo piccolo. L'elenco mostra gli stessi posti, piano per piano e scrivania per scrivania.
 
+
 ![](assets/help/images/user-reserve-list.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -726,13 +840,17 @@ Preferisce le righe a un disegno, oppure la piantina è difficile da leggere su 
 
 **Vedi anche:** [Scegliere il giorno e l'orario](help:user.reserve.when) · [La scheda di prenotazione](help:user.reservations.booking-sheet)
 
+
 ### Scegliere il giorno e l'orario
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
 Vuole prenotare per un altro giorno, o per un orario che non è adesso. Le due righe di comandi in alto nell'hub indicano che cosa guarda e quando.
 
+
 ![](assets/help/images/user-reserve-when.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -750,13 +868,17 @@ Vuole prenotare per un altro giorno, o per un orario che non è adesso. Le due r
 
 **Vedi anche:** [L'hub Prenota e la piantina](help:user.reserve.hub) · [Prenotare un posto](help:user.reserve.book)
 
+
 ### Vista giornaliera
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
 Vuole vedere chi è dove durante la giornata, non solo in un istante. La vista **Giorno** dispone ogni posto come una riga lungo le ore.
 
+
 ![](assets/help/images/user-reserve-day-view.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -772,13 +894,17 @@ Vuole vedere chi è dove durante la giornata, non solo in un istante. La vista *
 
 **Vedi anche:** [Vista settimanale](help:user.reserve.week-view) · [Modificare o annullare una prenotazione](help:user.reserve.change)
 
+
 ### Vista settimanale
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
 Vuole trovare una mattina o un pomeriggio libero nei prossimi giorni. La vista **Settimana** mostra i posti sul lato e i giorni della settimana in orizzontale.
 
+
 ![](assets/help/images/user-reserve-week-view.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -794,13 +920,17 @@ Vuole trovare una mattina o un pomeriggio libero nei prossimi giorni. La vista *
 
 **Vedi anche:** [Vista giornaliera](help:user.reserve.day-view) · [Vista mensile](help:user.reserve.month-view)
 
+
 ### Vista mensile
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
 Vuole sapere quali giorni hanno ancora posto. La vista **Mese** conta i posti liberi per ogni giorno.
 
+
 ![](assets/help/images/user-reserve-month-view.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -814,6 +944,7 @@ Vuole sapere quali giorni hanno ancora posto. La vista **Mese** conta i posti li
 - Oggi è cerchiato.
 
 **Vedi anche:** [Giorni di chiusura e festivi](help:user.reserve.closed-days) · [Vista giornaliera](help:user.reserve.day-view)
+
 
 ### Prenotare un posto
 
@@ -840,13 +971,17 @@ Vuole un posto per un certo giorno e un certo orario. Dalla piantina bastano poc
 
 **Vedi anche:** [La scheda di prenotazione](help:user.reservations.booking-sheet) · [Le regole che incontra quando prenota](help:user.reserve.policies)
 
+
 ### La scheda di prenotazione
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
 Ha toccato un posto libero e la scheda si apre. Mostra ciò che sta per prenotare e le permette di regolarlo prima di confermare. La scheda si limita a proporre: le regole dello spazio vengono verificate quando conferma.
 
+
 ![](assets/help/images/user-reservations-booking-sheet.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -867,13 +1002,17 @@ Ha toccato un posto libero e la scheda si apre. Mostra ciò che sta per prenotar
 
 **Vedi anche:** [Fare il check-in subito quando è già sul posto](help:user.reserve.walk-up) · [Ripetere una prenotazione](help:user.reserve.series) · [Prenotare per un'altra persona](help:user.reserve.for-someone)
 
+
 ### Fare il check-in subito quando è già sul posto
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
 È in piedi davanti a un posto libero e vuole occuparlo subito. Nella piantina di oggi la scheda di prenotazione offre due azioni affiancate.
 
+
 ![](assets/help/images/user-reserve-walk-up.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -890,13 +1029,17 @@ Ha toccato un posto libero e la scheda si apre. Mostra ciò che sta per prenotar
 
 **Vedi anche:** [Check-in e check-out](help:user.reserve.check-in) · [Le regole che incontra quando prenota](help:user.reserve.policies)
 
+
 ### Prenotare un'intera scrivania, una sala o un piano
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
 Ha bisogno dell'intero tavolo, dell'intera sala o dell'intero piano, per una riunione o per una giornata. Gli spazi predisposti a questo scopo possono essere prenotati per intero.
 
+
 ![](assets/help/images/user-reserve-whole-space.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -913,13 +1056,17 @@ Ha bisogno dell'intero tavolo, dell'intera sala o dell'intero piano, per una riu
 
 **Vedi anche:** [Quando una prenotazione è in attesa di conferma](help:user.reserve.awaiting) · [Scansionare un codice spazio](help:user.reserve.scan)
 
+
 ### Prenotare per un'altra persona
 
 **Destinatari:** Amministratore · Proprietario
 
 Vuole prenotare un posto a nome di un membro. Gli amministratori possono scegliere il membro nella scheda di prenotazione.
 
+
 ![](assets/help/images/user-reserve-for-someone.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -937,13 +1084,17 @@ Vuole prenotare un posto a nome di un membro. Gli amministratori possono sceglie
 
 **Vedi anche:** [Quando una prenotazione è in attesa di conferma](help:user.reserve.awaiting) · [Le decisioni che la aspettano nel Calendario](help:user.reserve.calendar-decisions)
 
+
 ### Ripetere una prenotazione
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
 Si siede nello stesso posto ogni martedì, oppure ogni giorno feriale per un mese. Una prenotazione ripetuta crea tutte le date in una volta.
 
+
 ![](assets/help/images/user-reserve-series.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -961,6 +1112,7 @@ Si siede nello stesso posto ogni martedì, oppure ogni giorno feriale per un mes
 - La ripetizione non è offerta quando prenota per un'altra persona.
 
 **Vedi anche:** [Modificare o annullare una prenotazione](help:user.reserve.change) · [La scheda di prenotazione](help:user.reservations.booking-sheet)
+
 
 ### Le regole che incontra quando prenota
 
@@ -991,13 +1143,17 @@ Ha provato a prenotare e l'app ha detto di no, oppure si chiede che cosa sia con
 
 **Vedi anche:** [Regole di prenotazione](help:user.workspace.availability.policies) · [Prenotazioni simultanee](help:user.members.simultaneous) · [Limite di prenotazioni](help:user.members.reservation-limit)
 
+
 ### Giorni di chiusura e festivi
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
 Vuole sapere perché un giorno non può essere prenotato. Il suo spazio è chiuso in alcuni giorni della settimana e nei giorni di chiusura aggiunti dal proprietario, come i festivi.
 
+
 ![](assets/help/images/user-reserve-closed-days.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -1013,13 +1169,17 @@ Vuole sapere perché un giorno non può essere prenotato. Il suo spazio è chius
 
 **Vedi anche:** [Vista mensile](help:user.reserve.month-view) · [Giorni di chiusura](help:user.workspace.availability.closure-days) · [Giorni di apertura](help:user.workspace.availability.open-weekdays)
 
+
 ### Check-in e check-out
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
 Arriva al suo posto e più tardi se ne va. Il check-in dice che è presente; il check-out libera ciò che non Le serve più.
 
+
 ![](assets/help/images/user-reserve-check-in.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -1038,13 +1198,17 @@ Arriva al suo posto e più tardi se ne va. Il check-in dice che è presente; il 
 
 **Vedi anche:** [Scansionare un codice spazio](help:user.reserve.scan) · [Modificare o annullare una prenotazione](help:user.reserve.change)
 
+
 ### Scansionare un codice spazio
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
 È davanti a una scrivania, a una sala o a un posto che porta una scheda QR, oppure a una sedia con un tag NFC. La scansione mostra che cosa può fare lì, senza cercare nella piantina.
 
+
 ![](assets/help/images/user-reserve-scan.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -1062,13 +1226,17 @@ Arriva al suo posto e più tardi se ne va. Il check-in dice che è presente; il 
 
 **Vedi anche:** [Prenotare un'intera scrivania, una sala o un piano](help:user.reserve.whole-space) · [Check-in e check-out](help:user.reserve.check-in)
 
+
 ### Modificare o annullare una prenotazione
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
 I suoi piani sono cambiati. Può spostare una prenotazione, accorciarla, prolungarla o annullarla, finché non è stata usata.
 
+
 ![](assets/help/images/user-reserve-change.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -1089,6 +1257,7 @@ I suoi piani sono cambiati. Può spostare una prenotazione, accorciarla, prolung
 - **Mostra sulla pianta** porta al posto sulla piantina.
 
 **Vedi anche:** [Check-in e check-out](help:user.reserve.check-in) · [Salvare una prenotazione nel proprio calendario](help:user.reserve.calendar-file) · [Ripetere una prenotazione](help:user.reserve.series)
+
 
 ### Quando una prenotazione è in attesa di conferma
 
@@ -1115,13 +1284,17 @@ Che cosa attende una conferma:
 
 **Vedi anche:** [Prenotare per un'altra persona](help:user.reserve.for-someone) · [Le decisioni che la aspettano nel Calendario](help:user.reserve.calendar-decisions)
 
+
 ### La scheda Calendario
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
 Vuole tutto ciò che ha una data in un unico posto: le Sue prenotazioni, le lezioni, gli avvisi, i messaggi, i pagamenti in scadenza. Il Calendario mostra ogni cosa nel suo giorno e alla sua ora, e ogni voce apre la propria origine.
 
+
 ![](assets/help/images/user-reserve-calendar.it.b800f8256.jpg)
+
+
 
 **Passaggi**
 
@@ -1139,13 +1312,17 @@ Vuole tutto ciò che ha una data in un unico posto: le Sue prenotazioni, le lezi
 
 **Vedi anche:** [Giorno, settimana, mese ed elenco nel Calendario](help:user.reserve.calendar-views) · [Spostare o prolungare una prenotazione nel Calendario](help:user.reserve.calendar-move) · [Salvare una prenotazione nel proprio calendario](help:user.reserve.calendar-file)
 
+
 ### Giorno, settimana, mese ed elenco nel Calendario
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
 Vuole vedere un giorno, una settimana o un mese a colpo d'occhio, oppure leggerli come elenco.
 
+
 ![](assets/help/images/user-reserve-calendar-views.it.b800f8256.jpg)
+
+
 
 **Passaggi**
 
@@ -1162,6 +1339,7 @@ Vuole vedere un giorno, una settimana o un mese a colpo d'occhio, oppure leggerl
 - Tenga premuto Ctrl e giri la rotellina del mouse per ingrandire o ridurre le ore.
 
 **Vedi anche:** [La scheda Calendario](help:user.reserve.calendar) · [Giorni di chiusura e festivi](help:user.reserve.closed-days)
+
 
 ### Spostare o prolungare una prenotazione nel Calendario
 
@@ -1186,13 +1364,17 @@ I Suoi piani sono cambiati. Prenda la prenotazione nel Calendario e la metta dov
 
 **Vedi anche:** [Modificare o annullare una prenotazione](help:user.reserve.change) · [Giorno, settimana, mese ed elenco nel Calendario](help:user.reserve.calendar-views)
 
+
 ### Le decisioni che la aspettano nel Calendario
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
 Le è stato chiesto di confermare qualcosa. Il numero su **Avvisi** nel Calendario dice quante decisioni La aspettano.
 
+
 ![](assets/help/images/user-reserve-calendar-decisions.it.b800f8256.jpg)
+
+
 
 **Passaggi**
 
@@ -1207,13 +1389,17 @@ Le è stato chiesto di confermare qualcosa. Il numero su **Avvisi** nel Calendar
 
 **Vedi anche:** [Quando una prenotazione è in attesa di conferma](help:user.reserve.awaiting) · [Regole di convalida](help:user.validation.overview)
 
+
 ### Filtrare il Calendario
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
 Cerca solo prenotazioni, oppure una sola sala. **Filtri** mostra ciò che Le serve e lascia fuori il resto.
 
+
 ![](assets/help/images/user-reserve-calendar-filters.it.b800f8256.jpg)
+
+
 
 **Passaggi**
 
@@ -1229,13 +1415,17 @@ Cerca solo prenotazioni, oppure una sola sala. **Filtri** mostra ciò che Le ser
 
 **Vedi anche:** [La scheda Calendario](help:user.reserve.calendar) · [Giorno, settimana, mese ed elenco nel Calendario](help:user.reserve.calendar-views)
 
+
 ### Salvare una prenotazione nel proprio calendario
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
 Vuole una prenotazione, o tutto ciò che è sullo schermo, nel calendario del Suo telefono o del Suo computer. L'app scrive un file di calendario standard che Google, Outlook, Apple e altri importano.
 
+
 ![](assets/help/images/user-reserve-calendar-file.it.b800f8256.jpg)
+
+
 
 **Passaggi**
 
@@ -1252,6 +1442,7 @@ Vuole una prenotazione, o tutto ciò che è sullo schermo, nel calendario del Su
 
 **Vedi anche:** [Modificare o annullare una prenotazione](help:user.reserve.change) · [La scheda Calendario](help:user.reserve.calendar)
 
+
 ## Collaborare: membri, richieste, messaggi e la rete più ampia
 
 In questo capitolo:
@@ -1263,13 +1454,17 @@ In questo capitolo:
 - [Notifiche](help:user.collaborate.notifications)
 - [Scopri](help:user.collaborate.discover), [il suo profilo pubblico](help:user.collaborate.public-profile) e [le sue visite come ospite](help:user.collaborate.guest-visits)
 
+
 ### L'elenco dei membri
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
 Vuole vedere chi c'è nel suo spazio di lavoro, chi è presente oggi e chi sta per arrivare.
 
+
 ![](assets/help/images/user-collaborate-directory.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -1287,13 +1482,17 @@ Vuole vedere chi c'è nel suo spazio di lavoro, chi è presente oggi e chi sta p
 
 **Vedi anche:** [La pagina di un membro](help:user.collaborate.member-page) · [Scrivere a un membro](help:user.collaborate.contact)
 
+
 ### La pagina di un membro
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
 Vuole sapere se un collega c'è, quando verrà la prossima volta e come raggiungerlo.
 
+
 ![](assets/help/images/user-collaborate-member-page.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -1310,13 +1509,17 @@ Vuole sapere se un collega c'è, quando verrà la prossima volta e come raggiung
 
 **Vedi anche:** [Scrivere a un membro](help:user.collaborate.contact) · [Le azioni sul membro](help:user.members.actions)
 
+
 ### Scrivere a un membro
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
 Vuole chiedere qualcosa a un collega senza lasciare lo spazio di lavoro.
 
+
 ![](assets/help/images/user-collaborate-contact.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -1332,13 +1535,17 @@ Vuole chiedere qualcosa a un collega senza lasciare lo spazio di lavoro.
 
 **Vedi anche:** [Messaggi](help:user.collaborate.messages)
 
+
 ### Eventi e conferme
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
 Vuole vedere che cosa è successo nello spazio di lavoro e che cosa attende una risposta.
 
+
 ![](assets/help/images/user-collaborate-events.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -1357,13 +1564,17 @@ Vuole vedere che cosa è successo nello spazio di lavoro e che cosa attende una 
 
 **Vedi anche:** [Accettare o rifiutare una richiesta](help:user.collaborate.accept) · [Regole di convalida](help:user.validation.overview)
 
+
 ### Accettare o rifiutare una richiesta
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
 Qualcuno Le ha chiesto di confermare qualcosa e Lei vuole rispondere.
 
+
 ![](assets/help/images/user-collaborate-accept.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -1383,6 +1594,7 @@ Qualcuno Le ha chiesto di confermare qualcosa e Lei vuole rispondere.
 - Una riga può mostrare un avanzamento come « 1/2 convalide » quando la regola ne richiede diverse.
 
 **Vedi anche:** [Eventi e conferme](help:user.collaborate.events) · [Validazioni richieste](help:user.validation.required-count)
+
 
 ### Cosa ti aspetta
 
@@ -1407,13 +1619,17 @@ Vuole un unico posto che risponda: oggi c'è qualcosa che ha bisogno di me?
 
 **Vedi anche:** [Eventi e conferme](help:user.collaborate.events)
 
+
 ### Regole di convalida, ambito per ambito
 
 **Destinatari:** Proprietario
 
 Decide, per ogni tipo di atto, se una persona deve prima confermarlo e chi.
 
+
 ![](assets/help/images/user-validation-overview.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -1432,13 +1648,17 @@ Decide, per ogni tipo di atto, se una persona deve prima confermarlo e chi.
 
 **Vedi anche:** [Validazioni richieste](help:user.validation.required-count) · [La matrice dei ruoli](help:user.roles.matrix)
 
+
 ### Validazioni richieste
 
 **Destinatari:** Proprietario
 
 Sceglie quante persone devono confermare prima che l'atto vada a buon fine.
 
+
 ![](assets/help/images/user-validation-required-count.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -1453,13 +1673,17 @@ Sceglie quante persone devono confermare prima che l'atto vada a buon fine.
 
 **Vedi anche:** [Chi può convalidare](help:user.validation.who-may)
 
+
 ### Chi può convalidare
 
 **Destinatari:** Proprietario
 
 Sceglie quali persone sono autorizzate a dare la conferma.
 
+
 ![](assets/help/images/user-validation-who-may.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -1477,13 +1701,17 @@ Sceglie quali persone sono autorizzate a dare la conferma.
 
 **Vedi anche:** [È richiesto un proprietario](help:user.validation.owner-required)
 
+
 ### È richiesto un proprietario
 
 **Destinatari:** Proprietario
 
 Per alcuni atti l'approvazione di un amministratore da sola non basta.
 
+
 ![](assets/help/images/user-validation-owner-required.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -1497,13 +1725,17 @@ Per alcuni atti l'approvazione di un amministratore da sola non basta.
 
 **Vedi anche:** [Validazioni richieste](help:user.validation.required-count) · [Un proprietario può confermare la propria richiesta](help:user.validation.owner-self)
 
+
 ### Un proprietario può confermare la propria richiesta
 
 **Destinatari:** Proprietario
 
 Altri potrebbero decidere e Lei, come proprietario, vuole comunque risolvere le proprie richieste. Se è solo nel Suo spazio non serve alcun interruttore: la richiesta offre **Decidere da sé**.
 
+
 ![](assets/help/images/user-validation-owner-self.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -1519,13 +1751,17 @@ Altri potrebbero decidere e Lei, come proprietario, vuole comunque risolvere le 
 
 **Vedi anche:** [Convalida automatica della richiesta di un proprietario](help:user.validation.auto-validate-owner)
 
+
 ### Una dopo l'altra
 
 **Destinatari:** Proprietario
 
 Vuole che le conferme vengano raccolte in ordine, così che la seconda persona veda la decisione della prima.
 
+
 ![](assets/help/images/user-validation-sequential.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -1541,13 +1777,17 @@ Vuole che le conferme vengano raccolte in ordine, così che la seconda persona v
 
 **Vedi anche:** [Validazioni richieste](help:user.validation.required-count)
 
+
 ### Convalida automatica della richiesta di un proprietario
 
 **Destinatari:** Proprietario
 
 Non vuole una notifica per una questione già chiusa.
 
+
 ![](assets/help/images/user-validation-auto-validate-owner.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -1562,13 +1802,17 @@ Non vuole una notifica per una questione già chiusa.
 
 **Vedi anche:** [Convalida automatica della richiesta di un amministratore](help:user.validation.auto-validate-admin)
 
+
 ### Convalida automatica della richiesta di un amministratore
 
 **Destinatari:** Proprietario
 
 Vuole che gli amministratori eliminino le proprie prenotazioni senza attendere.
 
+
 ![](assets/help/images/user-validation-auto-validate-admin.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -1583,31 +1827,36 @@ Vuole che gli amministratori eliminino le proprie prenotazioni senza attendere.
 
 **Vedi anche:** [Convalida automatica della richiesta di un proprietario](help:user.validation.auto-validate-owner)
 
+
 ### Messaggi
 
 **Destinatari:** Tutti
 
-Vuole tutte le sue conversazioni in un unico elenco, a qualunque spazio o server appartengano.
+Vuole tutte le sue conversazioni in un unico elenco, a qualunque attività o server appartengano.
+
 
 ![](assets/help/images/user-collaborate-messages.it.b8fa17aa9.jpg)
 
+
+
 **Passaggi**
 
-1. Apra [Messaggi](app:/me?tab=messages) in Io.
-2. Legga ogni riga: il titolo, il contesto (per esempio « In » uno spazio, « Da persona a persona », « Gruppo »), l'ultimo messaggio e il conteggio dei non letti.
-3. Filtri con **Tutti**, **Non letti** o **Archiviati**, apra **Contrassegnati** per i messaggi che ha contrassegnato con una stella, oppure tocchi la lente per cercare.
-4. Tenga premuta una riga per **Fissa in alto**, **Silenzia le notifiche**, **Segna come non letto** o **Archivia**.
-5. Tocchi una riga per aprire la conversazione.
+1. Apra [Messaggi](app:/me/messages) in Io.
+2. Legga ogni riga: con chi è la conversazione, a che cosa appartiene (un'attività nel suo colore, « Da persona a persona » o « Gruppo »), l'ultimo messaggio e il conteggio dei non letti. In cima sta ciò che ha fissato, poi vengono **Oggi**, **Ieri** e **Prima**.
+3. Restringa l'elenco con **Tutti**, **Non letti** o **Archiviati**, con una sola attività, oppure con **Da persona a persona**. Digiti qualche lettera in **Cerca** per trovare una conversazione o le parole di un messaggio.
+4. Tenga premuta una riga, oppure ci faccia clic con il tasto destro del mouse, per **Fissa in alto**, **Silenzia le notifiche**, **Segna come non letto** o **Archivia**.
+5. Tocchi una riga per aprire la conversazione. Su uno schermo largo si apre accanto all'elenco. Tenga premuto un messaggio per usare **Contrassegna** o **Inoltra** o per copiarlo; i suoi può anche cambiarli con **Modifica** o eliminarli.
 
 **Da sapere**
 
+- **Contrassegnati**, nel menu a tre puntini in alto, elenca i messaggi che ha contrassegnato con una stella.
 - Le conversazioni dei suoi altri server collegati compaiono nello stesso elenco, con il nome del server.
-- Solo le persone di una conversazione possono aprirla; i proprietari e gli amministratori di uno spazio non possono leggerla. I messaggi non sono cifrati end-to-end: chi gestisce il server su cui vive una conversazione può tecnicamente accedervi. Veda [I suoi dati, i suoi diritti](help:user.privacy.consent).
-- Un messaggio che ha scritto mostra una spunta quando è consegnato e una doppia spunta blu una volta letto.
-- Una conversazione archiviata conserva la sua cronologia. Una silenziata resta muta ma viene comunque conteggiata.
+- Solo le persone di una conversazione possono aprirla; i proprietari e gli amministratori di un'attività non possono leggerla. I messaggi non sono cifrati end-to-end: chi gestisce il server su cui vive una conversazione può tecnicamente accedervi. Veda [I suoi dati, i suoi diritti](help:user.privacy.consent).
+- Un messaggio che ha scritto mostra una spunta quando è consegnato e una doppia spunta colorata una volta letto. Una conversazione archiviata conserva la sua cronologia. Una silenziata resta muta ma viene comunque conteggiata.
 - Dallo spazio di lavoro, **Apri i miei messaggi** (in Avvisi) porta qui.
 
 **Vedi anche:** [Scrivere a un membro](help:user.collaborate.contact) · [Avviare una conversazione o un gruppo](help:user.collaborate.messages-new)
+
 
 ### Avviare una conversazione o un gruppo
 
@@ -1615,16 +1864,22 @@ Vuole tutte le sue conversazioni in un unico elenco, a qualunque spazio o server
 
 Vuole scrivere a qualcuno di nuovo, o a più persone insieme.
 
+
 ![](assets/help/images/user-collaborate-messages-new.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
-1. In [Messaggi](app:/me?tab=messages), tocchi **Nuova conversazione**.
-2. Digiti un nome sotto **Trova persone disponibili** e tocchi la lente.
-3. Tocchi la persona; la chat si apre.
-4. Per un gruppo, tocchi invece **Nuovo gruppo**, gli dia un **Nome del gruppo**, **Aggiungi persone** e tocchi **Crea gruppo**.
+1. In [Messaggi](app:/me/messages), tocchi **Nuova conversazione**.
+2. Digiti un nome: le persone compaiono fin dalla prima lettera.
+3. Tocchi la persona; la conversazione si apre.
+4. Per un gruppo, scelga **Nuovo gruppo** nel menu a tre puntini in alto, gli dia un **Nome del gruppo**, **Aggiungi persone** e tocchi **Crea gruppo**.
+
 
 ![](assets/help/images/user-collaborate-messages-group.it.b8fa17aa9.jpg)
+
+
 
 **Da sapere**
 
@@ -1636,6 +1891,7 @@ Vuole scrivere a qualcuno di nuovo, o a più persone insieme.
 
 **Vedi anche:** [Richieste di messaggio](help:user.collaborate.message-requests)
 
+
 ### Richieste di messaggio
 
 **Destinatari:** Tutti
@@ -1644,16 +1900,17 @@ Qualcuno da cui non aveva scelto di ricevere messaggi Le ha scritto, e Lei decid
 
 **Passaggi**
 
-1. Apra [Messaggi](app:/me?tab=messages). Una scheda **Richieste di messaggio** compare sopra le sue conversazioni quando ce n'è una.
+1. Apra [Messaggi](app:/me/messages). **Richieste di messaggio** compare sopra le sue conversazioni quando ce n'è una.
 2. Legga il primo messaggio.
 3. Tocchi **Accetta** per trasformarlo in una conversazione, **Ignora** per nasconderlo, oppure **Blocca** per interrompere ogni contatto.
 
 **Da sapere**
 
-- La scheda lo dice chiaramente: queste persone sono al di fuori di quelle da cui ha scelto di essere raggiungibile e non vengono informate di ciò che decide.
-- Chi può scriverle per primo si imposta in Io, sotto **Chi può iniziare una conversazione con me**.
+- La pagina lo dice chiaramente: queste persone sono al di fuori di quelle da cui ha scelto di essere raggiungibile e non vengono informate di ciò che decide.
+- Chi può scriverle per primo si imposta in [Privacy e account](app:/me/account), sotto **Chi può iniziare una conversazione con me**.
 
 **Vedi anche:** [Bloccare qualcuno](help:user.collaborate.block) · [Chi può vedere i miei dati](help:user.privacy.visibility)
+
 
 ### Bloccare qualcuno
 
@@ -1661,13 +1918,16 @@ Qualcuno da cui non aveva scelto di ricevere messaggi Le ha scritto, e Lei decid
 
 Vuole che una persona smetta di vederla e di scriverle.
 
+
 ![](assets/help/images/user-collaborate-me-privacy--blocked.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
 1. Tocchi **Blocca** su una richiesta di messaggio, oppure **Blocca questa persona** in una conversazione.
 2. Confermi.
-3. Per annullare, apra Io, poi **Persone bloccate**, e tocchi **Sblocca** accanto al nome.
+3. Per annullare, apra [Privacy e account](app:/me/account), vada a **Persone bloccate** e tocchi **Sblocca** accanto al nome.
 
 **Da sapere**
 
@@ -1676,54 +1936,62 @@ Vuole che una persona smetta di vederla e di scriverle.
 
 **Vedi anche:** [Richieste di messaggio](help:user.collaborate.message-requests)
 
+
 ### Notifiche
 
 **Destinatari:** Tutti
 
 Vuole sapere che cosa la avvisa e, se preferisce, disattivare gli avvisi su questo dispositivo.
 
+
 ![](assets/help/images/user-collaborate-notifications.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
 1. Apra [Privacy e dati](app:/privacy).
 2. Usi l'interruttore **Notifiche push su questo dispositivo** per attivare o disattivare le notifiche push.
-3. Per silenziare una conversazione, la tenga premuta in [Messaggi](app:/me?tab=messages) e scelga **Silenzia le notifiche**.
+3. Per silenziare una conversazione, la tenga premuta in [Messaggi](app:/me/messages) e scelga **Silenzia le notifiche**.
 
 **Da sapere**
 
 - Viene avvisato delle richieste in attesa della sua conferma e dei messaggi: nel feed e sulla campanella, con una push quando la sua installazione ha configurato le push e, nell'app installata (non nel browser), con un promemoria sul suo dispositivo 15 minuti prima di una prenotazione per la quale non ha ancora fatto il check-in.
 - DesKilo non invia e-mail proprie: le sole e-mail sono quelle del suo account (conferma di iscrizione, reimpostazione della password).
-- La campanella e l'icona dell'app mostrano lo stesso numero: le sue conferme in sospeso, le novità che non ha ancora aperto e i messaggi non letti rivolti a tutto lo spazio. I messaggi diretti sono contati in [Messaggi](app:/me?tab=messages).
+- La campanella e l'icona dell'app mostrano lo stesso numero: le sue conferme in sospeso, le novità che non ha ancora aperto e i messaggi non letti rivolti a tutto lo spazio. I messaggi diretti sono contati in [Messaggi](app:/me/messages).
 - Disattivate, l'app continua a funzionare; nulla viene inviato a questo dispositivo. Non ci sono interruttori separati per categoria. Se il suo sistema blocca le notifiche dell'app, le consenta nelle impostazioni di sistema. Un browser che ha ricevuto un no non lo chiede più: le consenta nelle impostazioni della pagina, accanto al suo indirizzo.
 
 **Vedi anche:** [Eventi e conferme](help:user.collaborate.events) · [I suoi dati, i suoi diritti](help:user.privacy.consent)
+
 
 ### Scopri
 
 **Destinatari:** Tutti
 
-Vuole trovare gli spazi di lavoro che si pubblicano e scrivere ai loro gestori.
+Vuole trovare le attività che si pubblicano e scrivere ai loro gestori.
+
 
 ![](assets/help/images/user-collaborate-discover.it.b8fa17aa9.jpg)
 
+
+
 **Passaggi**
 
-1. Apra [Scopri](app:/me?tab=discover) in Io. Si apre sulla mappa.
-2. Digiti in **Cerca spazi** e tocchi la lente.
-3. Faccia scorrere le schede sotto la mappa, oppure tocchi il simbolo del segnaposto su una scheda per **Localizza sulla mappa**.
-4. Tocchi il pulsante dell'elenco per passare a **Elenco**, e il pulsante della mappa per tornare a **Mappa**.
-5. Tocchi uno spazio di lavoro per leggerne la pagina pubblica: descrizione, indirizzo, contatti, sito web, piantina pubblica.
-6. Usi **Scrivi agli host**, il pulsante della chat accanto a un gestore, **Entra** o **Richiedi un profilo nello spazio**, secondo ciò che lo spazio offre.
+1. Apra [Scopri](app:/me/discover) in Io.
+2. Digiti una città, un servizio o un nome nel campo di ricerca in alto, oppure scelga un tipo di attività sulla riga sottostante.
+3. Passi dall'**Elenco** alla **Mappa** e viceversa. Sulla mappa, tocchi un segnaposto o faccia scorrere le schede per andare da un posto all'altro.
+4. Tocchi un posto per leggerne la pagina pubblica: descrizione, indirizzo, contatti, sito web, piantina pubblica. Su uno schermo largo si apre accanto all'elenco.
+5. Usi **Invia un messaggio**, il pulsante della chat accanto a un gestore, **Chiedi di entrare** o **Entra**, secondo ciò che l'attività offre. Il segnalibro conserva un posto per dopo: **Salvati** mostra solo quei posti.
 
 **Da sapere**
 
-- Compaiono solo gli spazi di lavoro il cui proprietario ha scelto **Visibile nella directory pubblica**. Se nessuno corrisponde, la schermata indica **Nessuno spazio pubblicato trovato.**
-- Scrivere a qualcuno o chiedere di aderire la collega prima al server di quello spazio e le chiede conferma prima di inviare qualsiasi cosa.
-- I suoi messaggi con persone su altri server compaiono in [Messaggi](help:user.collaborate.messages); gestisca quei server sotto **Server collegati**.
+- Compaiono solo le attività il cui proprietario ha scelto **Visibile nella directory pubblica**. Se nessuna corrisponde, la pagina lo dice e propone di tornare indietro.
+- Scrivere a qualcuno o chiedere di aderire la collega prima al server di quell'attività e le chiede conferma prima di inviare qualsiasi cosa.
+- I suoi messaggi con persone su altri server compaiono in [Messaggi](help:user.collaborate.messages); gestisca quei server sotto **Server collegati** in [Privacy e account](app:/me/account).
 - I proprietari pubblicano la propria pagina dalle proprie impostazioni.
 
-**Vedi anche:** [Avviare una conversazione o un gruppo](help:user.collaborate.messages-new)
+**Vedi anche:** [Trovare uno spazio](help:user.start.find) · [Avviare una conversazione o un gruppo](help:user.collaborate.messages-new)
+
 
 ### Cerca disponibilità
 
@@ -1733,11 +2001,11 @@ Vuole sapere quali delle attività elencate in Scopri hanno una postazione, una 
 
 **Passaggi**
 
-1. Cerchi in [Scopri](app:/discover) le attività da interpellare.
-2. Tocchi **Cerca disponibilità presso queste attività** in alto.
+1. Cerchi in [Scopri](app:/me/discover) le attività da interpellare.
+2. Tocchi i tre puntini in alto e scelga **Cerca disponibilità presso queste attività**.
 3. Scelga **Cosa**, **Per quante persone** e le date (domani, se non le cambia), poi tocchi **Cerca**. Tocchi **Interrompi** per tenere solo ciò che è già arrivato.
 4. Legga la risposta di ogni attività sotto il suo nome: **Disponibile**, **Disponibile, prezzo di listino**, **Nessun posto in queste date**, **Non risponde a questa ricerca**, **Non ha risposto** o **Risposta scaduta: cerchi di nuovo**.
-5. Tocchi **Apri** accanto a un'offerta per leggere la pagina dell'attività e prenotare lì.
+5. Tocchi **Apri** accanto a un'offerta per leggere la pagina dell'attività e prenotare lì. Le risposte restano aperte dietro quella pagina.
 
 **Da sapere**
 
@@ -1746,17 +2014,21 @@ Vuole sapere quali delle attività elencate in Scopri hanno una postazione, una 
 - Quando un'attività non risponde, la pagina dice che la ricerca è incompleta. Non è mai la stessa cosa di nessun posto.
 - L'installazione decide se questa ricerca è offerta.
 
+
 ### Il suo profilo pubblico
 
 **Destinatari:** Tutti
 
 Vuole che le persone esterne ai suoi spazi possano leggere qualche parola su di Lei.
 
+
 ![](assets/help/images/user-collaborate-me-privacy--public-profile.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
-1. Apra Io, poi la sezione **Privacy**.
+1. Apra [Privacy e account](app:/me/account) e vada a **Chi mi vede**.
 2. Attivi **Profilo pubblico** e confermi **Pubblica**.
 3. Tocchi **Copia il link** e lo condivida.
 4. Lo disattivi in qualsiasi momento per ritirarlo.
@@ -1769,6 +2041,7 @@ Vuole che le persone esterne ai suoi spazi possano leggere qualche parola su di 
 
 **Vedi anche:** [Chi può vedere i miei dati](help:user.privacy.visibility)
 
+
 ### Le sue visite come ospite
 
 **Destinatari:** Tutti
@@ -1777,9 +2050,9 @@ Ha chiesto di visitare uno spazio senza diventarne membro e vuole seguirne l'and
 
 **Passaggi**
 
-1. Apra Io, poi **Home**.
-2. Trovi **Le mie visite**: ogni visita mostra lo spazio, l'ora e uno stato (**Richiesta**, **Confermata**, **Rifiutata**, **Annullata** o **Scaduta**).
-3. Per ritirarne una ancora futura, tocchi **Annulla questa visita**.
+1. Apra [I miei posti](app:/me/spaces) e vada a **Le mie visite**. Con **Richieste e visite** compaiono senza i posti.
+2. Legga ogni visita: l'attività, il giorno e gli orari, e a che punto è (**Richiesta**, **Confermata**, **Rifiutata**, **Annullata** o **Scaduta**).
+3. Per ritirarne una ancora futura, la tocchi, scelga **Annulla questa visita** e confermi.
 
 **Da sapere**
 
@@ -1788,9 +2061,10 @@ Ha chiesto di visitare uno spazio senza diventarne membro e vuole seguirne l'and
 
 **Vedi anche:** [Scopri](help:user.collaborate.discover)
 
+
 ## Impostazioni e profilo, e i suoi dati
 
-Tutto ciò che è personale in DesKilo si trova in due posti: **Io**, che è suo in ogni spazio di lavoro, e **Impostazioni**, dove un singolo spazio di lavoro conserva ciò che riguarda la sua iscrizione lì. Questo capitolo percorre entrambi, poi i suoi diritti sulla privacy e la possibilità di gestire un proprio server.
+Tutto ciò che è personale in DesKilo si trova in due posti: **Io**, che è suo in ogni spazio di lavoro, e **Impostazioni**, dove un singolo spazio di lavoro conserva ciò che riguarda la sua iscrizione lì. Ciò che è suo sta in una sola pagina di Io, [Privacy e account](app:/me/account), che si apre dalla sua foto. Questo capitolo percorre entrambi, poi i suoi diritti sulla privacy e la possibilità di gestire un proprio server.
 
 In questo capitolo:
 - [Come sono organizzate le Impostazioni](help:user.settings.organisation) e [l'interruttore solo per lo spazio](help:user.settings.scope)
@@ -1800,13 +2074,17 @@ In questo capitolo:
 - Privacy e dati personali: [chi può vedere i miei dati](help:user.privacy.visibility), [chi mi vede](help:user.privacy.audiences), [profilo pubblico](help:user.privacy.public-profile), [esportazione](help:user.privacy.export), [cancellazione](help:user.privacy.erase), [richieste sui diritti](help:user.privacy.requests), [notifiche push](help:user.privacy.push), [segnalazioni di errore](help:user.privacy.error-reports), [i suoi diritti](help:user.privacy.consent)
 - [Il suo server](help:user.backend.server)
 
+
 ### Come sono organizzate le Impostazioni
 
 **Destinatari:** Tutti
 
 Vuole sapere dove si trova un'impostazione prima di mettersi a cercarla.
 
+
 ![](assets/help/images/user-settings-overview.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -1824,13 +2102,17 @@ Vuole sapere dove si trova un'impostazione prima di mettersi a cercarla.
 
 **Vedi anche:** [L'interruttore solo per lo spazio](help:user.settings.scope) · [Il suo server](help:user.backend.server)
 
+
 ### Scegliere un'impostazione solo per questo spazio
 
 **Destinatari:** Tutti
 
 Vuole l'italiano in uno spazio di lavoro e il francese negli altri, oppure un tema scuro in uno solo.
 
+
 ![](assets/help/images/user-settings-scope.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -1847,19 +2129,25 @@ Vuole l'italiano in uno spazio di lavoro e il francese negli altri, oppure un te
 
 **Vedi anche:** [Lingua dell'app](help:user.profile.settings.language) · [Tema](help:user.profile.settings.theme) · [Numeri e date](help:user.profile.settings.regional-formats)
 
+
 ### Il suo account e la sua foto
 
 **Destinatari:** Tutti
 
 Vuole che le persone la riconoscano nell'elenco dei membri, sulla piantina e nei messaggi.
 
+
 ![](assets/help/images/user-profile-settings-photo.it.b8fa17aa9.jpg)
+
+
 
 ![](assets/help/images/user-profile-settings-photo-sheet.it.b8fa17aa9.jpg)
 
+
+
 **Passaggi**
 
-1. Apra [Io](app:/me?tab=me). Il suo account è formato dai blocchi **Profilo**, **Preferenze**, **Avanzate** e **Privacy** di quella pagina.
+1. Apra [Privacy e account](app:/me/account) in Io. La pagina ha cinque parti: **Profilo**, **Chi mi vede**, **Preferenze**, **Collegamenti** e **Aiuto**. La riga in alto porta a ciascuna.
 2. Tocchi **Foto**.
 3. Scelga **Scegli una foto** e selezioni un'immagine, oppure scelga **Rimuovi foto**.
 
@@ -1871,17 +2159,21 @@ Vuole che le persone la riconoscano nell'elenco dei membri, sulla piantina e nei
 
 **Vedi anche:** [Profili](help:user.profile.profiles) · [Chi mi vede](help:user.privacy.audiences)
 
+
 ### Dati personali
 
 **Destinatari:** Tutti
 
 Vuole che le sue fatture e le sue lettere riportino correttamente il suo nome e i suoi dati.
 
+
 ![](assets/help/images/user-profile-settings-personal-info.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
-1. Apra [Io](app:/me?tab=me) e tocchi **Dati personali**.
+1. Apra [Privacy e account](app:/me/account) e tocchi **Dati personali**.
 2. Scelga una **Formula di cortesia** se desidera che venga stampata prima del suo nome, poi compili **Nome**, **Cognome**, **Società (facoltativo)**, l'indirizzo, **Telefono** ed **E-mail per i documenti**.
 3. Controlli **Sui suoi documenti**, che mostra come verrà stampato.
 4. Risponda alle eventuali domande che il suo spazio di lavoro aggiunge sotto il proprio titolo, poi tocchi **Salva**.
@@ -1894,26 +2186,31 @@ Vuole che le sue fatture e le sue lettere riportino correttamente il suo nome e 
 
 **Vedi anche:** [Il suo indirizzo](help:user.profile.settings.address) · [La sua partita IVA](help:user.profile.settings.vat-id)
 
+
 ### Il suo indirizzo
 
 **Destinatari:** Tutti
 
 Vuole che le fatture siano inviate nel posto giusto.
 
+
 ![](assets/help/images/user-profile-settings-address.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
-1. Apra [Io](app:/me?tab=me) e tocchi **Dati personali**.
+1. Apra [Privacy e account](app:/me/account) e tocchi **Dati personali**.
 2. Compili **Via e numero**, **CAP** e **Città**.
 3. Scelga il suo **Paese**, poi tocchi **Salva**.
 
 **Da sapere**
 
-- Dove il suo spazio di lavoro non usa il modulo dei dati personali, Io mostra una riga **Indirizzo** più semplice con una scelta del **Paese**.
+- Dove il suo spazio di lavoro non usa il modulo dei dati personali, la pagina mostra una riga **Indirizzo** più semplice con una scelta del **Paese**.
 - L'indirizzo viene stampato sulle sue fatture.
 
 **Vedi anche:** [Dati personali](help:user.profile.settings.personal-info)
+
 
 ### La sua partita IVA
 
@@ -1921,11 +2218,14 @@ Vuole che le fatture siano inviate nel posto giusto.
 
 Le viene fatturato come impresa e vuole che la fattura riporti la sua partita IVA.
 
+
 ![](assets/help/images/user-profile-settings-vat-id.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
-1. Apra [Io](app:/me?tab=me) e tocchi **Dati personali**.
+1. Apra [Privacy e account](app:/me/account) e tocchi **Dati personali**.
 2. Digiti il suo numero in **Partita IVA (facoltativo)**.
 3. Aggiunga il suo **Identificativo società (facoltativo)** se ne ha uno, poi tocchi **Salva**.
 
@@ -1936,13 +2236,17 @@ Le viene fatturato come impresa e vuole che la fattura riporti la sua partita IV
 
 **Vedi anche:** [Dati personali](help:user.profile.settings.personal-info)
 
+
 ### Le sue condizioni di pagamento
 
 **Destinatari:** Membro
 
 Vuole sapere a quali condizioni le viene fatturato.
 
+
 ![](assets/help/images/user-profile-settings-payment-terms.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -1957,17 +2261,21 @@ Vuole sapere a quali condizioni le viene fatturato.
 
 **Vedi anche:** [La sua partita IVA](help:user.profile.settings.vat-id)
 
+
 ### Il suo numero WhatsApp
 
 **Destinatari:** Tutti
 
 Vuole che i colleghi possano raggiungerla su WhatsApp, oppure smettere di condividere il numero.
 
+
 ![](assets/help/images/user-profile-settings-whatsapp.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
-1. Apra [Io](app:/me?tab=me) e tocchi **WhatsApp**.
+1. Apra [Privacy e account](app:/me/account) e tocchi **WhatsApp**.
 2. Digiti il suo numero in **Numero WhatsApp**, con il prefisso internazionale.
 3. Tocchi **Salva**. Per smettere di condividerlo, svuoti il campo e salvi.
 
@@ -1979,13 +2287,17 @@ Vuole che i colleghi possano raggiungerla su WhatsApp, oppure smettere di condiv
 
 **Vedi anche:** [Chi mi vede](help:user.privacy.audiences)
 
+
 ### La sua riga di stato
 
 **Destinatari:** Membro
 
 Vuole una breve riga accanto al suo nome, come « In videochiamata · torno alle 14:00 ».
 
+
 ![](assets/help/images/user-profile-settings-status.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -2000,6 +2312,7 @@ Vuole una breve riga accanto al suo nome, come « In videochiamata · torno alle
 - Indica **Nessuno stato** finché non ne scrive uno.
 
 **Vedi anche:** [Chi mi vede](help:user.privacy.audiences)
+
 
 ### Periodo di prenotazione predefinito
 
@@ -2019,13 +2332,17 @@ Di solito prenota la stessa mezza giornata e vuole averla già scelta.
 
 **Vedi anche:** [La scheda di prenotazione](help:user.reservations.booking-sheet)
 
+
 ### Il suo badge
 
 **Destinatari:** Membro
 
 Vuole un badge o una tessera che la identifichi alla porta o al chiosco.
 
+
 ![](assets/help/images/user-profile-settings-badge.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -2042,13 +2359,17 @@ Vuole un badge o una tessera che la identifichi alla porta o al chiosco.
 
 **Vedi anche:** [Il PIN del suo badge](help:user.profile.settings.badge-pin)
 
+
 ### Il PIN del suo badge
 
 **Destinatari:** Membro
 
 Vuole accedere scansionando il suo badge invece di digitare la sua e-mail.
 
+
 ![](assets/help/images/user-profile-settings-badge-pin.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -2065,17 +2386,21 @@ Vuole accedere scansionando il suo badge invece di digitare la sua e-mail.
 
 **Vedi anche:** [Il suo badge](help:user.profile.settings.badge)
 
+
 ### Lingua dell'app
 
 **Destinatari:** Tutti
 
 Vuole l'app nella sua lingua.
 
+
 ![](assets/help/images/user-profile-settings-language.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
-1. Apra [Io](app:/me?tab=me) e tocchi **Lingua**.
+1. Apra [Privacy e account](app:/me/account) e tocchi **Lingua**.
 2. Scelga una lingua, oppure **Predefinita di sistema** per seguire il suo telefono.
 
 **Da sapere**
@@ -2085,17 +2410,21 @@ Vuole l'app nella sua lingua.
 
 **Vedi anche:** [Numeri e date](help:user.profile.settings.regional-formats)
 
+
 ### Tema
 
 **Destinatari:** Tutti
 
 Vuole l'app più chiara o più scura.
 
+
 ![](assets/help/images/user-profile-settings-theme.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
-1. Apra [Io](app:/me?tab=me) e tocchi **Tema**.
+1. Apra [Privacy e account](app:/me/account) e tocchi **Tema**.
 2. Scelga **Predefinito di sistema**, **Chiaro** o **Scuro**.
 
 **Da sapere**
@@ -2105,6 +2434,7 @@ Vuole l'app più chiara o più scura.
 
 **Vedi anche:** [Lingua dell'app](help:user.profile.settings.language)
 
+
 ### Stile di navigazione
 
 **Destinatari:** Tutti
@@ -2113,7 +2443,7 @@ Preferisce la barra in basso, oppure il menu che conosce dal web.
 
 **Passaggi**
 
-1. Apra [Io](app:/me?tab=me) e tocchi **Navigazione**.
+1. Apra [Privacy e account](app:/me/account) e tocchi **Navigazione**.
 2. Scelga **Predefinito per questo dispositivo**, **Classica: la barra inferiore e il pulsante rotondo** o **Menu: l'hamburger, come sul web**.
 
 **Da sapere**
@@ -2123,13 +2453,17 @@ Preferisce la barra in basso, oppure il menu che conosce dal web.
 
 **Vedi anche:** [Come sono organizzate le Impostazioni](help:user.settings.organisation)
 
+
 ### Numeri e date
 
 **Destinatari:** Tutti
 
 Vuole importi e date scritti come li legge Lei, qualunque sia la lingua dell'app.
 
+
 ![](assets/help/images/user-profile-settings-regional-formats.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -2145,13 +2479,17 @@ Vuole importi e date scritti come li legge Lei, qualunque sia la lingua dell'app
 
 **Vedi anche:** [Orologio](help:user.profile.settings.clock)
 
+
 ### Orologio
 
 **Destinatari:** Tutti
 
 Preferisce gli orari su 24 ore o su 12 ore.
 
+
 ![](assets/help/images/user-profile-settings-clock.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -2166,13 +2504,17 @@ Preferisce gli orari su 24 ore o su 12 ore.
 
 **Vedi anche:** [Mostra gli orari nel mio fuso](help:user.profile.settings.device-zone)
 
+
 ### Mostra gli orari nel mio fuso
 
 **Destinatari:** Tutti
 
 È in viaggio e vuole gli orari come li mostra il suo orologio.
 
+
 ![](assets/help/images/user-profile-settings-device-zone.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -2187,17 +2529,21 @@ Preferisce gli orari su 24 ore o su 12 ore.
 
 **Vedi anche:** [Orologio](help:user.profile.settings.clock)
 
+
 ### Ripristinare i suggerimenti
 
 **Destinatari:** Tutti
 
 Ha nascosto i suggerimenti di aiuto e ora li vuole di nuovo.
 
+
 ![](assets/help/images/user-profile-settings-restore-hints.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
-1. Apra [Io](app:/me?tab=me).
+1. Apra [Privacy e account](app:/me/account) e vada a **Preferenze**.
 2. Tocchi **Mostra di nuovo i suggerimenti di aiuto**.
 
 **Da sapere**
@@ -2208,13 +2554,17 @@ Ha nascosto i suggerimenti di aiuto e ora li vuole di nuovo.
 
 **Vedi anche:** [Come sono organizzate le Impostazioni](help:user.settings.organisation)
 
+
 ### Fotocamera frontale per la scansione
 
 **Destinatari:** Tutti
 
 Scansiona i badge con un tablet a muro la cui fotocamera posteriore guarda la parete.
 
+
 ![](assets/help/images/user-profile-settings-front-camera.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -2227,17 +2577,21 @@ Scansiona i badge con un tablet a muro la cui fotocamera posteriore guarda la pa
 
 **Vedi anche:** [Il suo badge](help:user.profile.settings.badge)
 
+
 ### Account collegati
 
 **Destinatari:** Tutti
 
 Vuole accedere anche con un'altra identità, come un account Google, oltre che con la sua e-mail.
 
+
 ![](assets/help/images/user-profile-settings-linked-accounts.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
-1. Apra [Io](app:/me?tab=me) e tocchi **Account collegati**.
+1. Apra [Privacy e account](app:/me/account) e tocchi **Account collegati**.
 2. Tocchi **Collega** accanto a un provider e termini nel browser.
 3. Per rimuoverne uno, tocchi **Scollega**.
 
@@ -2247,15 +2601,21 @@ Vuole accedere anche con un'altra identità, come un account Google, oltre che c
 
 **Vedi anche:** [Profili](help:user.profile.profiles)
 
+
 ### Privacy: chi può vedere i miei dati
 
 **Destinatari:** Tutti
 
 Vuole sapere chi può leggere che cosa su di Lei, e chi ha effettivamente guardato.
 
+
 ![](assets/help/images/user-privacy-overview.it.b8fa17aa9.jpg)
 
+
+
 ![](assets/help/images/user-privacy-visibility.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -2270,29 +2630,34 @@ Vuole sapere chi può leggere che cosa su di Lei, e chi ha effettivamente guarda
 
 **Vedi anche:** [Chi mi vede](help:user.privacy.audiences) · [I suoi dati, i suoi diritti](help:user.privacy.consent)
 
+
 ### Scegliere chi mi vede
 
 **Destinatari:** Tutti
 
 Vuole decidere, voce per voce, chi vede il suo nome, la sua biografia, i suoi recapiti e la sua presenza.
 
+
 ![](assets/help/images/user-privacy-audiences--card.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
-1. Apra [Io](app:/me?tab=me) e scorra fino a **Privacy**, alla scheda **Chi mi vede**.
-2. Tocchi una voce: **Su di me**, **Nome e foto**, **Professione e biografia**, **WhatsApp ed e-mail**, **Oggi nello spazio** o **Chi può iniziare una conversazione con me**.
-3. Scelga un pubblico, per esempio **Nessuno**, **Membri dei miei spazi** o **Membri di spazi scelti**, selezioni gli spazi se ne ha scelti alcuni, e tocchi **Salva**.
-4. Controlli **Come mi vedono gli altri** in fondo alla scheda.
+1. Apra [Privacy e account](app:/me/account) e vada a **Chi mi vede**.
+2. Tocchi una voce: **Su di me**, **Nome e foto**, **Professione e biografia**, **WhatsApp ed e-mail**, **Oggi sul posto** o **Chi può iniziare una conversazione con me**.
+3. Scelga un pubblico, per esempio **Nessuno**, **Membri dei miei posti** o **Membri di posti scelti**, selezioni i posti se ne ha scelti alcuni, e tocchi **Salva**.
+4. Controlli **Come mi vedono gli altri**: mostra il suo profilo come lo legge ciascuno di loro.
 
 **Da sapere**
 
 - Nulla è pubblico se non lo sceglie Lei.
 - Allargare un pubblico Le chiede prima una conferma.
-- **Persone bloccate** sotto la scheda elenca chi ha bloccato; queste persone non possono vederla né raggiungerla e Lei non può raggiungerle. Tocchi **Sblocca** per annullare.
-- **Chiunque abbia effettuato l'accesso** è offerto solo per alcune voci, come **Nome e foto** e **Professione e biografia**. **WhatsApp ed e-mail** e **Oggi nello spazio** non vanno mai oltre i suoi spazi.
+- **Persone bloccate**, più in basso, elenca chi ha bloccato; queste persone non possono vederla né raggiungerla e Lei non può raggiungerle. Tocchi **Sblocca** per annullare.
+- **Chiunque abbia effettuato l'accesso** è offerto solo per alcune voci, come **Nome e foto** e **Professione e biografia**. **WhatsApp ed e-mail** e **Oggi sul posto** non vanno mai oltre i suoi posti.
 
 **Vedi anche:** [Profilo pubblico](help:user.privacy.public-profile) · [Chi può vedere i miei dati](help:user.privacy.visibility)
+
 
 ### Vedere quali attività mi conoscono
 
@@ -2302,7 +2667,7 @@ Vuole sapere quali attività la conoscono, a quale titolo e da quando, e quali p
 
 **Passaggi**
 
-1. Apra [Io](app:/me?tab=me) e scorra fino a **Privacy**.
+1. Apra [Privacy e account](app:/me/account) e vada a **Chi mi vede**.
 2. Vada a **Attività che mi conoscono**. Ogni attività vi compare una volta, con ciò che lei è per essa: **Membro**, **Richiesta di adesione**, **Professionista**, **Accesso alle fatture** o **Ospite di un corso**.
 3. Tocchi un'attività. **Come la conosce** indica i giorni di ogni titolo, **Che cosa le arriva dal suo profilo** le parti che può leggere.
 4. Termini ciò che dipende da lei: **Lascia questo posto** per un'adesione, **Termina questo accesso** per un accesso alle fatture, **Togli** per una parte per cui ha scelto l'attività. La domanda indica i posti che ha prenotato lì e le fatture aperte, o dice che non si conoscono. Se insegna lì, lasciando il posto termina anche il collegamento con la sua scheda di insegnante, che resta presso l'attività. Confermi.
@@ -2323,17 +2688,21 @@ Vuole sapere quali attività la conoscono, a quale titolo e da quando, e quali p
 
 **Vedi anche:** [Scegliere chi mi vede](help:user.privacy.audiences)
 
+
 ### Pubblicare un profilo pubblico
 
 **Destinatari:** Tutti
 
 Vuole una pagina con il suo nome e qualche parola che le persone possano leggere senza un account.
 
+
 ![](assets/help/images/user-privacy-public-profile.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
-1. Apra [Io](app:/me?tab=me) e trovi **Profilo pubblico** nella scheda **Chi mi vede**.
+1. Apra [Privacy e account](app:/me/account), vada a **Chi mi vede** e trovi **Profilo pubblico**.
 2. Lo attivi e confermi con **Pubblica**.
 3. Tocchi **Copia il link** per condividerlo.
 
@@ -2344,13 +2713,17 @@ Vuole una pagina con il suo nome e qualche parola che le persone possano leggere
 
 **Vedi anche:** [Scegliere chi mi vede](help:user.privacy.audiences)
 
+
 ### Esportare i miei dati
 
 **Destinatari:** Tutti
 
 Vuole una copia di tutto ciò che DesKilo conserva su di Lei.
 
+
 ![](assets/help/images/user-privacy-export.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -2365,13 +2738,17 @@ Vuole una copia di tutto ciò che DesKilo conserva su di Lei.
 
 **Vedi anche:** [Richieste sui diritti](help:user.privacy.requests)
 
+
 ### Cancellare i miei dati
 
 **Destinatari:** Tutti
 
 Vuole lasciare uno spazio di lavoro e far cancellare i suoi dati.
 
+
 ![](assets/help/images/user-privacy-erase.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -2387,13 +2764,17 @@ Vuole lasciare uno spazio di lavoro e far cancellare i suoi dati.
 
 **Vedi anche:** [Esportare i miei dati](help:user.privacy.export)
 
+
 ### Richieste sui diritti
 
 **Destinatari:** Tutti
 
 Vuole chiedere allo spazio di lavoro una copia, una correzione, una limitazione o la cancellazione, e conservarne una traccia.
 
+
 ![](assets/help/images/user-privacy-requests.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -2408,13 +2789,17 @@ Vuole chiedere allo spazio di lavoro una copia, una correzione, una limitazione 
 
 **Vedi anche:** [Esportare i miei dati](help:user.privacy.export) · [Cancellare i miei dati](help:user.privacy.erase)
 
+
 ### Notifiche push su questo dispositivo
 
 **Destinatari:** Tutti
 
 Vuole che non vengano più inviate notifiche a questo dispositivo, oppure riattivarle.
 
+
 ![](assets/help/images/user-privacy-push.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -2427,6 +2812,7 @@ Vuole che non vengano più inviate notifiche a questo dispositivo, oppure riatti
 - Attivate, l'indirizzo di questo dispositivo e ogni notifica vanno al servizio push.
 
 **Vedi anche:** [I suoi dati, i suoi diritti](help:user.privacy.consent)
+
 
 ### Inviare le segnalazioni di errore
 
@@ -2451,13 +2837,17 @@ Vuole sapere che cosa invia l'app quando qualcosa va storto, oppure impedirlo.
 
 **Vedi anche:** [I suoi dati, i suoi diritti](help:user.privacy.consent)
 
+
 ### I suoi dati, i suoi diritti
 
 **Destinatari:** Tutti
 
 Vuole rileggere ciò che ha accettato riguardo ai suoi dati.
 
+
 ![](assets/help/images/user-privacy-consent.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -2472,13 +2862,17 @@ Vuole rileggere ciò che ha accettato riguardo ai suoi dati.
 
 **Vedi anche:** [Chi può vedere i miei dati](help:user.privacy.visibility)
 
+
 ### Il suo server
 
 **Destinatari:** Tutti
 
 Per impostazione predefinita l'app usa il servizio di DesKilo. La sua comunità può gestire un proprio server e Lei vuole collegarsi.
 
+
 ![](assets/help/images/user-backend-server.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -2495,13 +2889,17 @@ Per impostazione predefinita l'app usa il servizio di DesKilo. La sua comunità 
 
 **Vedi anche:** [Come gestire il proprio](help:user.backend.how)
 
+
 ### Come gestire il proprio
 
 **Destinatari:** Tutti
 
 Dirige una comunità e vuole ospitare DesKilo da sé.
 
+
 ![](assets/help/images/user-backend-how.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -2516,6 +2914,7 @@ Dirige una comunità e vuole ospitare DesKilo da sé.
 - Il lato operatore, gli ambienti e la distribuzione, si trova nel capitolo avanzato.
 
 **Vedi anche:** [Il suo server](help:user.backend.server)
+
 
 ## Finanze
 
@@ -2532,13 +2931,17 @@ In questo capitolo:
 - [Come sono mostrati gli importi](help:user.money.amounts) e [le Sue finanze in tutti gli spazi](help:user.money.finances)
 - Per gli amministratori di fatturazione: [La fatturazione in sintesi](help:user.money.invoicing)
 
+
 ### Leggere il proprio estratto
 
 **Destinatari:** Membro
 
 Vuole sapere a che punto è il mese: che cosa ha utilizzato, quanto costa e che cosa resta da saldare.
 
+
 ![](assets/help/images/user-money-statement--top.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -2558,13 +2961,17 @@ Vuole sapere a che punto è il mese: che cosa ha utilizzato, quanto costa e che 
 
 **Vedi anche:** [Pagare quanto dovuto](help:user.money.payments) · [Quanto è costata ogni prenotazione](help:user.money.usage)
 
+
 ### Quando un mese è stato fatturato
 
 **Destinatari:** Membro
 
 Vuole sapere di quale cifra fidarsi quando lo spazio Le ha inviato la fattura di un mese.
 
+
 ![](assets/help/images/user-money-statement-invoiced--card.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -2579,13 +2986,17 @@ Vuole sapere di quale cifra fidarsi quando lo spazio Le ha inviato la fattura di
 
 **Vedi anche:** [Le Sue fatture](help:user.money.invoices)
 
+
 ### Pagare quanto dovuto
 
 **Destinatari:** Membro
 
 Vuole saldare il Suo saldo e sapere come lo spazio si aspetta di ricevere il denaro.
 
+
 ![](assets/help/images/user-money-payments.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -2603,13 +3014,17 @@ Vuole saldare il Suo saldo e sapere come lo spazio si aspetta di ricevere il den
 
 **Vedi anche:** [Registrare un pagamento](help:user.money.payments.record) · [Inviare una spesa](help:user.money.expense)
 
+
 ### Registrare un pagamento
 
 **Destinatari:** Membro
 
 Ha pagato con bonifico, in contanti o in un altro modo e vuole che lo spazio lo sappia.
 
+
 ![](assets/help/images/user-money-payments-record.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -2628,13 +3043,17 @@ Ha pagato con bonifico, in contanti o in un altro modo e vuole che lo spazio lo 
 
 **Vedi anche:** [Pagare quanto dovuto](help:user.money.payments) · [Avvisi finanziari](help:user.money.alerts)
 
+
 ### Le Sue fatture
 
 **Destinatari:** Membro
 
 Vuole trovare una fattura, vedere se è pagata e ottenerne il PDF.
 
+
 ![](assets/help/images/user-money-invoices.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -2643,7 +3062,10 @@ Vuole trovare una fattura, vedere se è pagata e ottenerne il PDF.
 3. Tocchi una fattura per aprirla.
 4. Tocchi **Anteprima rapida** per leggerla sullo schermo, **Scarica PDF** per salvarla o **Condividi PDF** per inviarla.
 
+
 ![](assets/help/images/user-money-invoices-detail.it.b8fa17aa9.jpg)
+
+
 
 **Da sapere**
 
@@ -2656,13 +3078,17 @@ Vuole trovare una fattura, vedere se è pagata e ottenerne il PDF.
 
 **Vedi anche:** [Pagare quanto dovuto](help:user.money.payments) · [Le Sue finanze in tutti gli spazi](help:user.money.finances)
 
+
 ### Quanto è costata ogni prenotazione
 
 **Destinatari:** Membro · Amministratore
 
 Vuole vedere, prenotazione per prenotazione, che cosa è stato fatturato questo mese.
 
+
 ![](assets/help/images/user-money-usage.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -2680,13 +3106,17 @@ Vuole vedere, prenotazione per prenotazione, che cosa è stato fatturato questo 
 
 **Vedi anche:** [Report](help:user.money.reports) · [La scheda di prenotazione](help:user.reservations.booking-sheet)
 
+
 ### Avvisi finanziari
 
 **Destinatari:** Membro · Amministratore
 
 Vuole vedere che cosa La attende in materia di denaro, senza leggere tutto il flusso.
 
+
 ![](assets/help/images/user-money-alerts.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -2702,13 +3132,17 @@ Vuole vedere che cosa La attende in materia di denaro, senza leggere tutto il fl
 
 **Vedi anche:** [Approvare o rifiutare una spesa](help:user.money.expense.approve)
 
+
 ### Report: anteprima, download, condivisione
 
 **Destinatari:** Membro
 
 Vuole un documento sul Suo denaro, da leggere, conservare o inviare al Suo commercialista.
 
+
 ![](assets/help/images/user-money-reports.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -2717,7 +3151,10 @@ Vuole un documento sul Suo denaro, da leggere, conservare o inviare al Suo comme
 3. Tocchi un report: **Le mie condizioni**, **Report dei pagamenti**, **Report dei consumi** o **Estratto del mese (PDF)**.
 4. Scelga **Anteprima rapida**, **Scarica PDF** o **Condividi PDF**.
 
+
 ![](assets/help/images/user-money-reports-actions.it.b8fa17aa9.jpg)
+
+
 
 **Da sapere**
 
@@ -2727,13 +3164,17 @@ Vuole un documento sul Suo denaro, da leggere, conservare o inviare al Suo comme
 
 **Vedi anche:** [Le Sue fatture](help:user.money.invoices) · [I Suoi prezzi negoziati](help:user.money.negotiation)
 
+
 ### I Suoi prezzi negoziati
 
 **Destinatari:** Membro
 
 Vuole sapere se paga la tariffa dello spazio o un prezzo concordato solo per Lei.
 
+
 ![](assets/help/images/user-money-negotiation--card.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -2749,6 +3190,7 @@ Vuole sapere se paga la tariffa dello spazio o un prezzo concordato solo per Lei
 - Qui non può modificare un accordo; lo propone un amministratore. Veda [Negoziazione dei prezzi](help:user.members.negotiation).
 
 **Vedi anche:** [Leggere il proprio estratto](help:user.money.statement)
+
 
 ### Aprire un documento della biblioteca
 
@@ -2770,13 +3212,17 @@ Vuole lo statuto, una guida o i bilanci che il Suo spazio ha condiviso.
 
 **Vedi anche:** [Report](help:user.money.reports)
 
+
 ### Inviare una spesa
 
 **Destinatari:** Membro
 
 Ha pagato qualcosa per lo spazio e vuole che lo spazio Le rimborsi la somma.
 
+
 ![](assets/help/images/user-money-expense.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -2795,6 +3241,7 @@ Ha pagato qualcosa per lo spazio e vuole che lo spazio Le rimborsi la somma.
 - Ciò che Lei anticipa regolarmente ha una porta a parte, **Spese programmate**, accanto a questo pulsante. Ciò che l'azienda paga regolarmente a un fornitore si inserisce in [Costi ricorrenti](help:user.money.purchases.recurring).
 
 **Vedi anche:** [Approvare o rifiutare una spesa](help:user.money.expense.approve)
+
 
 ### L'IVA di una spesa
 
@@ -2818,13 +3265,17 @@ Una spesa contiene IVA, e vuole che lo spazio ne detragga la parte giusta.
 
 **Vedi anche:** [Inviare una spesa](help:user.money.expense) · [Il rendiconto svizzero: cifre 205 e 383](help:user.money.vat.ch-return)
 
+
 ### Approvare o rifiutare una spesa
 
 **Destinatari:** Amministratore · Proprietario
 
 Una spesa è in attesa e Lei decide se lo spazio la paga.
 
+
 ![](assets/help/images/user-money-expense-approve.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -2840,6 +3291,7 @@ Una spesa è in attesa e Lei decide se lo spazio la paga.
 - **Avvisi finanziari** in Finanze compare solo quando la funzione **Scheda Eventi** è attiva.
 
 **Vedi anche:** [Avvisi finanziari](help:user.money.alerts)
+
 
 ### La pagina Vendite
 
@@ -2864,15 +3316,21 @@ Vuole trovare in un solo posto tutto ciò che lo spazio vende e fattura.
 
 **Vedi anche:** [La fatturazione in sintesi](help:user.money.invoicing) · [La pagina Acquisti e Aggiungi acquisto / spesa](help:user.money.purchases)
 
+
 ### Vendere e revocare un pass ospite
 
 **Destinatari:** Amministratore · Proprietario
 
 Un ospite che non è membro occupa un posto per un giorno o qualche ora, paga all'accoglienza e riceve una fattura.
 
+
 ![](assets/help/images/user-money-guest-passes--sale.en.b37e2c0fb.jpg)
 
+
+
 *Pass venduti*
+
+
 
 **Passaggi**
 
@@ -2889,6 +3347,7 @@ Un ospite che non è membro occupa un posto per un giorno o qualche ora, paga al
 - Un pass orario vale per un giorno; un pass giornaliero dura da 1 a 31 giorni.
 
 **Vedi anche:** [La pagina Vendite](help:user.money.sales) · [Seguire una fattura](help:user.invoicing.open)
+
 
 ### La pagina Acquisti e Aggiungi acquisto / spesa
 
@@ -2916,6 +3375,7 @@ Ha comprato qualcosa per lo spazio, o un fornitore ha mandato una fattura, e vuo
 - **Acquisti** elenca le fatture dei fornitori e le ricevute che i soci hanno pagato per lo spazio, un documento ciascuna. Le schede sono **Documenti** e **Da pagare**.
 
 **Vedi anche:** [Inviare una spesa](help:user.money.expense) · [Una fattura fornitore, dalla registrazione all'approvazione](help:user.money.purchases.bills)
+
 
 ### Una fattura fornitore, dalla registrazione all'approvazione
 
@@ -2945,6 +3405,7 @@ Un fornitore ha mandato una fattura e vuole che lo spazio la debba, con l'approv
 - Registrare una fattura richiede **Registrare le fatture dei fornitori**. Deciderla richiede **Approvare le spese**.
 
 **Vedi anche:** [Ciò che lo spazio deve: Da pagare](help:user.money.purchases.to-pay) · [Saldi dei fornitori](help:user.money.suppliers.balance)
+
 
 ### A che punto è una fattura fornitore
 
@@ -2978,6 +3439,7 @@ Vuole vedere a colpo d'occhio che cosa attende una fattura fornitore e fare il p
 
 **Vedi anche:** [Una fattura fornitore, dalla registrazione all'approvazione](help:user.money.purchases.bills) · [Ciò che lo spazio deve: Da pagare](help:user.money.purchases.to-pay)
 
+
 ### Compilare una fattura fornitore
 
 **Destinatari:** Amministratore · Proprietario
@@ -3010,6 +3472,7 @@ Ha davanti il documento del fornitore e vuole registrare ciò che addebita e l'I
 
 **Vedi anche:** [La categoria di una fattura fornitore](help:user.money.purchases.category) · [Categorie di spesa](help:user.money.expense.categories) · [Registrare una consegna](help:user.money.purchases.delivery)
 
+
 ### Modificare una fattura in bozza
 
 **Destinatari:** Amministratore · Proprietario
@@ -3030,6 +3493,7 @@ Ha salvato una fattura fornitore e vuole correggerla prima di inviarla all'appro
 - Si può modificare solo una bozza, e richiede **Registrare le fatture dei fornitori**.
 
 **Vedi anche:** [Una fattura fornitore, dalla registrazione all'approvazione](help:user.money.purchases.bills) · [Compilare una fattura fornitore](help:user.money.purchases.bill-form)
+
 
 ### Registrare una consegna
 
@@ -3062,6 +3526,7 @@ La merce di un ordine è arrivata e vuoi annotare ciò che è arrivato e averlo 
 
 **Vedi anche:** [Una fattura fornitore, dalla registrazione all'approvazione](help:user.money.purchases.bills)
 
+
 ### Registrare la nota di credito di un fornitore
 
 **Destinatari:** Amministratore · Proprietario
@@ -3085,6 +3550,7 @@ Un fornitore storna una parte di una fattura, per esempio per merce che Lei ha r
 
 **Vedi anche:** [Una fattura fornitore, dalla registrazione all'approvazione](help:user.money.purchases.bills) · [Registrare una consegna](help:user.money.purchases.delivery)
 
+
 ### La categoria di una fattura fornitore
 
 **Destinatari:** Amministratore · Proprietario
@@ -3105,6 +3571,7 @@ Vuole classificare ogni fattura fornitore secondo ciò per cui si è speso, cos�
 - Una bozza conserva una categoria ritirata dopo che è stata scelta; una categoria ritirata non è offerta per nessun'altra fattura. Il filtro offre anche le categorie ritirate, così le fatture più vecchie restano reperibili sotto di esse.
 
 **Vedi anche:** [Categorie di spesa](help:user.money.expense.categories) · [Una fattura fornitore, dalla registrazione all'approvazione](help:user.money.purchases.bills)
+
 
 ### Ciò che lo spazio deve: Da pagare
 
@@ -3131,6 +3598,7 @@ Vuole vedere ciò che lo spazio deve ancora e registrare ciò che è stato pagat
 
 **Vedi anche:** [La pagina Cassa](help:user.money.cash)
 
+
 ### Costi ricorrenti
 
 **Destinatari:** Proprietario · Amministratore con il permesso
@@ -3155,6 +3623,7 @@ L'azienda paga regolarmente un fornitore, per internet o un'assicurazione, e Lei
 
 **Vedi anche:** [Abbinare le fatture di un costo ricorrente](help:user.money.purchases.recurring-bills) · [Cambiare il prezzo di un costo ricorrente o terminarlo](help:user.money.purchases.recurring-change)
 
+
 ### Abbinare le fatture di un costo ricorrente
 
 **Destinatari:** Proprietario · Amministratore con il permesso
@@ -3177,6 +3646,7 @@ L'azienda paga regolarmente un fornitore, per internet o un'assicurazione, e Lei
 
 **Vedi anche:** [Compilare una fattura fornitore](help:user.money.purchases.bill-form) · [Assegnare i movimenti bancari](help:user.money.bank.lines)
 
+
 ### Cambiare il prezzo di un costo ricorrente o terminarlo
 
 **Destinatari:** Proprietario · Amministratore con il permesso
@@ -3196,6 +3666,7 @@ Il fornitore applica un nuovo prezzo, oppure il contratto è finito.
 - Ciò che è atteso dopo l'ultimo giorno scompare. Le scadenze abbinate a una fattura restano.
 
 **Vedi anche:** [Costi ricorrenti](help:user.money.purchases.recurring)
+
 
 ### Il contratto di locazione dei locali
 
@@ -3223,6 +3694,7 @@ Lo spazio prende in affitto i suoi locali, e vuole registrare una sola volta il 
 
 **Vedi anche:** [Le scadenze del canone e le fatture che le coprono](help:user.money.purchases.commitments) · [Saldi dei fornitori](help:user.money.suppliers.balance)
 
+
 ### Le scadenze del canone e le fatture che le coprono
 
 **Destinatari:** Proprietario · Amministratore con il permesso
@@ -3244,6 +3716,7 @@ Il contratto o una sala in affitto attende un canone ogni mese, e vuole abbinare
 - Una differenza accettata va ai validatori: nulla cambia finché non decidono.
 
 **Vedi anche:** [Il contratto di locazione dei locali](help:user.money.purchases.lease) · [Sale in affitto](help:user.money.purchases.rented-rooms)
+
 
 ### Sale in affitto
 
@@ -3272,6 +3745,7 @@ Lo spazio prende in affitto sale da un locatore, e vuole che i membri le prenoti
 
 **Vedi anche:** [Le scadenze del canone e le fatture che le coprono](help:user.money.purchases.commitments)
 
+
 ### Il registro delle attrezzature
 
 **Destinatari:** Proprietario · Amministratore con il permesso
@@ -3296,6 +3770,7 @@ Lo spazio ha acquistato un'attrezzatura durevole, e vuole registrarla e trattarl
 
 **Vedi anche:** [Una fattura fornitore, dalla registrazione all'approvazione](help:user.money.purchases.bills)
 
+
 ### La pagina Cassa
 
 **Destinatari:** Amministratore · Proprietario
@@ -3318,6 +3793,7 @@ Vuole vedere il denaro registrato in entrata e in uscita, e ciò che resta da pa
 
 **Vedi anche:** [Ciò che lo spazio deve: Da pagare](help:user.money.purchases.to-pay)
 
+
 ### Conti bancari
 
 **Destinatari:** Amministratore · Proprietario
@@ -3335,6 +3811,7 @@ Un conto bancario è un unico record dell'attività: il conto in cui si importan
 - **Estratti senza conto** elenca i nomi con cui sono stati importati estratti e che nessun conto porta ancora. Tocchi **Aggiungere a un conto** per aggiungere un nome al suo conto: i suoi estratti sono allora di quel conto.
 - Un nome, un IBAN o un identificativo appartiene a un solo conto.
 - Un conto non più usato si archivia: i suoi estratti lo conservano.
+
 
 ### Assegnare i movimenti bancari
 
@@ -3385,6 +3862,7 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 - Pagare una fattura o annullare quel pagamento richiede **Registrare i pagamenti ai soci**; abbinare denaro in entrata o registrare il pagamento di un cliente richiede **Emettere fatture e riconciliare pagamenti**.
 - Il rimborso di un fornitore prende il minore dei due importi: quanto resta del movimento o quanto resta della nota di credito. Un movimento più grande resta aperto con il resto, per un'altra nota di credito dello stesso fornitore. Non viene registrato alcun costo né IVA: lo ha già fatto la nota di credito. Per tornare indietro, tocchi il movimento, poi **Annulla il rimborso** se una parte è ancora aperta, e dica perché: il fornitore deve di nuovo l'importo. In un periodo contabile chiuso non è possibile né l'una né l'altra cosa. Entrambe richiedono **Registrare i pagamenti ai soci**.
 
+
 ### Catalogo di abbonamenti e carnet
 
 **Destinatari:** Amministratore · Proprietario
@@ -3406,6 +3884,7 @@ Tutto ciò che un cliente acquista per usare l'azienda è su una sola pagina: gl
 - Un pacchetto di giorni è valido fino alla fine del mese in cui è stato acquistato; un carnet per i suoi mesi, o senza scadenza.
 - Con il catalogo attivo, una prenotazione di posto oltre la quota del mese usa i carnet del membro contati in mezze giornate, prima quelli che scadono prima; annullare o spostare la prenotazione restituisce le mezze giornate.
 - La pagina serve a leggere e a trovare: una voce si modifica sempre nella pagina che la gestisce.
+
 
 ### Categorie di spesa
 
@@ -3431,6 +3910,7 @@ Le categorie sotto cui si registra una spesa, un giustificativo o una fattura fo
 - Sulla fattura può scegliere diversamente, e la Sua scelta resta. Una nuova aliquota o una nuova quota abituale non cambia alcuna fattura già salvata.
 
 **Vedi anche:** [Compilare una fattura fornitore](help:user.money.purchases.bill-form)
+
 
 ### Categorie di servizi
 
@@ -3471,6 +3951,7 @@ I numeri che servono al file di un commercialista sono conservati una volta per 
 - Un’esportazione partita da un profilo lo mostra nel registro delle esportazioni, qualunque cosa accada poi al profilo.
 - Il numero di consulente ha da 1 a 7 cifre e quello di cliente da 1 a 5; la lunghezza dei conti va da 4 a 8.
 
+
 ### Profili di dichiarazione IVA
 
 **Destinatari:** Amministratore · Proprietario
@@ -3489,6 +3970,7 @@ Chi presenta le dichiarazioni IVA viene conservato per Paese, con il giorno da c
 - Una dichiarazione registra, quando viene preparata, l’impresa così com’è e la riga in vigore l’ultimo giorno del periodo. Preparata di nuovo, li riprende; presentata, li conserva.
 - La prima volta che un file IVA chiede i dati del Paese (il dichiarante italiano, gli indicatori spagnoli, la Steuernummer), le risposte vengono conservate qui dal primo giorno del periodo: il file successivo non chiede più nulla.
 - Una dichiarazione presentata prima di questa funzione non ha dati registrati: il suo file li chiede di nuovo e lo indica.
+
 
 ### Profili di pagamento
 
@@ -3514,6 +3996,7 @@ Un profilo di pagamento dice quando scade una fattura o una fattura del fornitor
 - I testi che l’azienda stampava già come condizioni di pagamento restano in un profilo integrato, **Le condizioni dell'azienda**, che è il predefinito dove le impostazioni dei solleciti indicano i loro giorni.
 - Un preventivo conserva il profilo con cui è stato inviato; una modifica parte da esso, e la fattura del preventivo accettato è emessa con esso. La fattura emessa stampa le condizioni di quel profilo, non quelle del cliente, e così il preventivo stesso.
 
+
 ### Contatti e condizioni dei fornitori
 
 **Destinatari:** Amministratore · Proprietario
@@ -3538,6 +4021,7 @@ Un fornitore ha contatti, ciascuno con un ruolo, e uno di essi è il suo contatt
 - Una nuova fattura del fornitore propone la sua scadenza: la data della fattura (o oggi) più i giorni di scadenza. L’ordine e la sua e-mail nominano il contatto di acquisto preferito.
 - L'associazione di un articolo del fornitore a un articolo (**Magazzino → Articoli → Modifica gli articoli del fornitore**) porta anche ciò che serve a un acquisto, tutto facoltativo: una **Descrizione di acquisto**, il **Prezzo senza IVA** di un'unità di acquisto, la **Quantità minima d'ordine** (un multiplo del **Multiplo d'ordine**) e i **Tempi di consegna in giorni**. Quando sceglie quell'articolo in un ordine al fornitore, una riga vuota parte da questi valori: la descrizione, l'unità, la quantità portata al minimo e al multiplo, il prezzo e, dai tempi di consegna, il giorno atteso (il più lungo delle righe, altrimenti quello del fornitore). Ciò che ha digitato resta, e l'ordine conserva ciò con cui è partito: una modifica successiva dell'articolo non lo riscrive mai. Un prezzo in una valuta diversa da quella dell'ordine è mostrato sotto il campo e non viene applicato.
 
+
 ### Saldi dei fornitori
 
 **Destinatari:** Amministratore · Proprietario
@@ -3551,6 +4035,7 @@ Un fornitore che è anche uno dei suoi membri o clienti fatturati (un insegnante
 Un fornitore o un insegnante con una propria azienda su DesKilo può essere collegato anche a quell’azienda, con il suo consenso. La scheda la mostra allora in **Azienda collegata**: veda [Lavorare con un’azienda collegata](help:user.money.customers.link).
 
 Una volta confermato il collegamento di un insegnante con la sua attività, può anche permettere a quell'attività di leggere le lezioni che l'insegnante ha tenuto da Lei, per fatturarLe: sul collegamento dell'insegnante, attivi **Condividere le lezioni tenute e le loro ore con …**. Legge, mese per mese, ogni lezione tenuta (terminata e non annullata) con giorno, orari e servizio, e le ore in tutto; nient'altro della Sua attività: né sala, né partecipanti, né prezzo. Lo disattivi per ritirare la condivisione. Nell'attività dell'insegnante, le lezioni compaiono nella Sua scheda di cliente fatturato, sotto **Lezioni tenute per questo cliente**, non appena quel cliente è collegato alla Sua attività.
+
 
 ### Clienti fatturati
 
@@ -3570,6 +4055,7 @@ Un cliente può essere anche uno dei suoi fornitori. Se lei può gestire acquist
 
 Un cliente che usa anch’esso DesKilo può essere collegato alla sua azienda: veda [Lavorare con un’azienda collegata](help:user.money.customers.link).
 
+
 ### Accesso con account per un cliente fatturato
 
 **Destinatari:** Amministratore · Proprietario
@@ -3581,6 +4067,7 @@ Scelga **Creare un codice d'invito**. Il codice viene mostrato una sola volta, c
 L'elenco mostra ogni invito come invitato, in lettura, scaduto o terminato. **Terminare l'accesso** ferma la lettura da quel momento; non viene cancellato nulla, le fatture e la loro cronologia restano come sono. Il cliente non è mai un membro: dall'accesso non derivano prenotazioni, elenco, community, ruolo né piano. Se l'elenco non può essere letto, riprovi invece di crederlo vuoto; se una risposta non arriva, scelga di nuovo **Creare un codice d'invito**: la stessa richiesta dà lo stesso invito, mai un secondo.
 
 **Vedere anche:** [Clienti fatturati](help:user.money.customers.billing)
+
 
 ### Lavorare con un’azienda collegata
 
@@ -3607,6 +4094,7 @@ Quando un Suo cliente, fornitore o insegnante è un’azienda che usa anch’ess
 - Ciascuna parte termina il collegamento con **Termina il collegamento**. Cessano allora i suoi dati, i messaggi dalla scheda e l’elenco di ciò che si noleggia. Le Sue schede e i Suoi documenti restano.
 
 **Vedere anche:** [Clienti fatturati](help:user.money.customers.billing) · [Accesso con account per un cliente fatturato](help:user.money.customers.access)
+
 
 ### Una fattura cliente senza mese
 
@@ -3641,6 +4129,7 @@ Oggi ha reso un servizio a un cliente indicato (una consulenza, una lezione, un 
 
 **Vedere anche:** [Clienti fatturati](help:user.money.customers.billing) · [Pagare fatture senza mese](help:user.money.finances.standalone)
 
+
 ### Beni su una fattura
 
 **Destinatari:** Amministratore · Proprietario
@@ -3655,6 +4144,7 @@ Una riga segnata **Venduto dalle scorte** su una fattura senza mese (o su un pre
 - Una fattura mensile non porta articoli a scorta, e le sue scorte non sono toccate.
 
 **Vedere anche:** [Una fattura cliente senza mese](help:user.money.invoices.standalone) · [Scegliere una riga tra i propri servizi](help:user.money.lines.service)
+
 
 ### Note di credito
 
@@ -3687,6 +4177,7 @@ Una nota di credito corregge una fattura senza mese emessa a ragione: il cliente
 
 **Vedi anche:** [Rimborsare una nota di credito](help:user.money.invoices.pay-back) · [Una fattura cliente senza mese](help:user.money.invoices.standalone) · [Beni su una fattura](help:user.money.invoices.goods)
 
+
 ### Rimborsare una nota di credito
 
 **Destinatari:** Amministratore · Proprietario
@@ -3710,6 +4201,7 @@ L'azienda deve del denaro a un cliente per una nota di credito. Lei registra qua
 
 **Vedi anche:** [Note di credito](help:user.money.invoices.credit-note) · [Tenere l'importo come credito](help:user.money.invoices.keep-credit)
 
+
 ### Tenere l'importo come credito
 
 **Destinatari:** Amministratore · Proprietario
@@ -3730,6 +4222,7 @@ Il cliente comprerà di nuovo e accetta di usare l'importo di una nota di credit
 - Per la seconda persona valgono le stesse regole di un rimborso.
 
 **Vedi anche:** [Rimborsare una nota di credito](help:user.money.invoices.pay-back) · [Abbinare un pagamento ricevuto](help:user.invoicing.payments)
+
 
 ### Preventivi
 
@@ -3754,6 +4247,7 @@ Per quanto tempo un nuovo preventivo resta valido quando non indica una data di 
 **Numeri di riga.** Ogni riga di un preventivo o di un ordine cliente ha un numero di al massimo quattro cifre, e le righe seguono l'ordine dei loro numeri. Un nuovo documento numera le righe 0010, 0020, 0030; una riga aggiunta in fondo prende l'ultimo numero più 10. Le frecce accanto al numero di una riga la spostano su o giù: prende un numero tra le sue nuove vicine (la metà del primo in cima) e le altre righe tengono il loro. Solo quando lì non resta alcun numero libero, le righe seguenti avanzano di uno, fino al prossimo spazio, e una nota indica le righe cambiate. Può scrivere un numero da sé, come lo vuole (007 resta 007): solo cifre, da 1 a 9999, e nessuno che un'altra riga abbia già (007 e 0007 sono lo stesso numero). **Rinumera le righe** riporta ogni riga a 0010, 0020, …. Un ordine fatto da un preventivo tiene i numeri del preventivo, e il preventivo e la conferma d'ordine stampati li mostrano. Lo scarto di 10 è la sua impostazione **Le righe di preventivi e ordini sono numerate a passi di**, nelle impostazioni dello spazio.
 
 Su un preventivo inviato, **Condividi il PDF** apre l’offerta come documento: un preventivo, con un riferimento proprio e la durata di validità, il cliente, le righe e quanto risultano, così come sono state fissate all’invio (il netto, l’IVA per aliquota e il totale). Non è mai una fattura e non reca alcun numero di fattura. Può visualizzarlo, salvarlo o condividerlo.
+
 
 ### Ordini clienti
 
@@ -3817,6 +4311,7 @@ Un ordine non è una fattura: nulla è dovuto, registrato o pagato per esso, e n
 
 **La conferma d'ordine.** Un ordine confermato ha il suo documento: sotto **Conferma d'ordine** scelga **Vedi** per mostrarlo, salvarlo o condividerlo, come per un preventivo. Riporta il numero dell'ordine, il giorno in cui è stato preso e il giorno desiderato, il riferimento del Suo cliente, il preventivo da cui proviene, le righe con il loro importo come sono state confermate, l'IVA per aliquota e le condizioni di pagamento che l'ordine indica. Non è una fattura e non riporta alcun numero di fattura. Quando lo standard di lettera è attivo, l'indirizzo del Suo cliente si trova nella finestra della busta. Quando un prezzo è inferiore a quello di listino, il prezzo di listino sta accanto, con la percentuale tolta se c'è. Se c'è uno sconto sull'ordine, è stampato sotto le date dell'ordine.
 
+
 ### Scegliere una riga tra i propri servizi
 
 **Destinatari:** Amministratore · Proprietario
@@ -3832,6 +4327,7 @@ In un preventivo e in una fattura senza mese, ogni riga può essere scelta dal c
 - Gli articoli tenuti in magazzino non sono servizi: si scelgono con **Venduto dalle scorte** nella riga.
 - Un servizio che non è tra i servizi attivi viene rifiutato al salvataggio del preventivo o della bozza, e la riga viene indicata.
 
+
 ### Consegnare le merci a parte dalla fattura
 
 **Destinatari:** Amministratore · Proprietario
@@ -3841,6 +4337,7 @@ Fatturate le merci ora e le consegnate più tardi, in una volta o in parti, oppu
 Con **Consegne di merci** attive (sotto il magazzino), emettere una fattura non scarica nulla dal magazzino: ogni riga di merce mantiene la sua quantità **Da consegnare**. La fattura emessa e il preventivo accettato elencano le loro righe di merce con ciò che resta di ciascuna, e chi emette fatture preme **Consegnare**, inserisce ciò che parte ora su ogni riga e conferma. Una riga non prende più di quanto resta; una quantità zero semplicemente non viene consegnata. Le merci escono dal magazzino con la consegna, come prima le scaricava la fattura, e le consegne sono elencate sotto le righe. Le merci consegnate su un preventivo contano quando il preventivo diventa la sua fattura, che allora non scarica più nulla. Annullare la fattura o stornare una riga riporta solo ciò che è stato consegnato.
 
 Ogni consegna stampa il suo **Documento di trasporto**: il cliente nella finestra, il giorno in cui le merci sono partite, la fattura o il preventivo su cui sono state vendute, ogni riga con ciò che questa consegna ha preso e ciò che ne resta, e nessun prezzo. Nella demo, l'attività di riferimento ha fatturato venti tazze e ne ha consegnate dodici: otto restano da consegnare.
+
 
 ### Servizi in corso
 
@@ -3878,6 +4375,7 @@ Una vendita che non si può confermare perché il magazzino principale contiene 
 
 Una voce compare solo quando la sua funzione è attiva e il vostro ruolo consente la sua pagina: chi può solo guardare vede le pagine, non le impostazioni. Gli acquisti tengono ciò che si compra; le vendite, ciò che si vende.
 
+
 ### Ubicazioni e indirizzi
 
 **Destinatari:** Amministratore · Proprietario
@@ -3892,6 +4390,7 @@ Ogni ubicazione ha un **indirizzo**, scritto con i codici dei suoi livelli super
 - Una sede indica se **riceve dai fornitori**; disattivato, la merce vi arriva solo per trasferimento da un’altra sede.
 - Un’ubicazione sotto una sede è **prelievo** (area di vendita) o **riserva** (scorta); è un’indicazione, mai una quantità.
 - Il carattere tra i livelli è l’impostazione dell’azienda **Separatore nell’indirizzo di un’ubicazione** (trattino, punto, barra o due punti); cambia solo come si scrive l’indirizzo. Si imposta in **Impostazioni del magazzino**.
+
 
 ### Riordino: cosa è basso e cosa ordinare
 
@@ -3926,6 +4425,7 @@ Apra **Magazzino → Articoli**. Ogni articolo mostra il suo nome, il suo prezzo
 - Finché non c’è alcun articolo, la pagina dice *Nessun articolo per ora. Aggiunga ciò che vende o tiene in magazzino.* e offre **Aggiungi un articolo**.
 - L’ultimo costo noto compare sulla pagina dell’articolo solo se il suo ruolo può vedere le finanze o gestire gli acquisti; altrimenti dice *costo non mostrato*. Un costo che nessuna consegna ha ancora dato resta *costo sconosciuto*, mai zero.
 
+
 ### Agire su un articolo dalla lista
 
 **Destinatari:** Amministratore · Proprietario
@@ -3943,6 +4443,7 @@ Lei vuole cambiare una cosa di un articolo — il prezzo, l’ubicazione, il gru
 - **Gruppo** e **Tag** compaiono dove l’attività usa i gruppi di articoli e i tag.
 
 **Vedi anche:** [Il registro degli articoli](help:user.money.stock.registry) · [La pagina di un articolo](help:user.money.stock.item)
+
 
 ### La pagina di un articolo
 
@@ -3974,6 +4475,7 @@ Su un telefono, tocchi la scheda di un articolo in **Magazzino → Articoli**: s
 - Dopo un salvataggio la pagina mostra subito il nuovo valore, e così la lista.
 
 **Vedi anche:** [Il registro degli articoli](help:user.money.stock.registry) · [Gruppi di articoli](help:user.money.stock.groups)
+
 
 ### Gruppi di articoli
 
@@ -4012,6 +4514,7 @@ Per stampare, apra **Magazzino → Articoli** e scelga **Stampare etichette**. S
 - **Formato da scegliere di nuovo.** Un formato di etichetta inserito come testo libero prima che i formati fossero un elenco mantiene il suo formato quando il testo ne indica uno; qualsiasi altro viene cancellato, e il gruppo o l'articolo mostra *Formato da scegliere di nuovo* con il testo che conteneva, finché non si sceglie un formato.
 - Stampare etichette richiede il diritto di vedere il magazzino. Con la funzione disattivata non si propone alcun formato e non si stampa nulla; un formato già impostato viene conservato.
 
+
 ### Lavorare con uno scanner
 
 **Destinatari:** Amministratore · Proprietario
@@ -4027,6 +4530,7 @@ Uno scanner di codici a barre in modalità tastiera (digita il codice e preme In
 - **La fotocamera.** Su un telefono o un tablet, **Scansiona con la fotocamera** (nella barra di scansione di un foglio di merce) apre la fotocamera come scanner: codici a barre dei prodotti (EAN-13, EAN-8, UPC-A/E, Code 128) ed etichette 2D di posizioni e prodotti GS1 (DataMatrix, QR). Ogni codice segue lo stesso percorso di uno scanner che digita, e la fotocamera resta aperta per scansioni ripetute, dicendo quanti codici ha letto e l’ultima riga. Un codice a barre con la cifra di controllo errata *non è stato letto bene*: scansioni di nuovo, non viene inviato nulla. Un’etichetta GS1 imposta l’articolo e, dove l’articolo traccia lotti o scadenza, il lotto e la data di scadenza. Come si conferma una lettura (nulla, una vibrazione, un clic) è un’impostazione del dispositivo in **Magazzino → Configurazione → Impostazioni del magazzino → Scanner**. Se la fotocamera non si avvia, consenta l’accesso alla fotocamera per DesKilo nelle impostazioni del dispositivo; in un browser o su un computer, digiti il codice o usi uno scanner hardware.
 - **Impostazioni.** L’uso dello scanner dipende dalla funzione *Scanner* dell’attività, sotto la gestione del magazzino. L’intervallo massimo tra due tasti di una scansione (una persona scrive più lentamente di uno scanner) e ciò che termina un codice (Invio, Tab o entrambi) sono del dispositivo, in **Magazzino → Configurazione → Impostazioni del magazzino → Scanner**.
 
+
 ### Tag con l’NFC del telefono
 
 **Destinatari:** Amministratore · Proprietario
@@ -4040,6 +4544,7 @@ Con la funzione *Tag* attiva e un telefono che legge l’NFC, **Modifica i tag**
 - **Leggere in un foglio di merce.** Un chip si legge come un codice scansionato: un tag di posizione imposta la posizione corrente, uno di articolo conta l’articolo. Un chip letto due volte in un foglio viene ignorato (*già letto*); un chip che non indica nulla dice *Tag sconosciuto*.
 - **Le etichette UHF** non sono leggibili da un telefono. Un articolo che ha solo quelle dice *usi il lettore RFID*.
 - Associare richiede il diritto di gestire il magazzino; leggere, quello di vederlo.
+
 
 ### Cassa
 
@@ -4059,6 +4564,7 @@ Per scegliere il lotto da sé, prema **Scegliere il lotto** sulla riga: i lotti 
 
 **Giacenza sui tasti.** Un articolo con l'impostazione di cassa **Mostrare la giacenza alla cassa** attiva, sul suo gruppo di articoli o sull'articolo stesso, mostra sul tasto quanti ce ne sono in giacenza, nella sua unità di magazzino (**12 in giacenza**). Il numero conta i luoghi dell'attività che tengono giacenza, né le perdite né la merce in viaggio, e viene riletto dopo ogni vendita. È solo un'informazione: la cassa vende comunque un articolo a 0. È una funzione da richiedere: attivare prima **Giacenza sui tasti di cassa** nella schermata **Funzionalità**.
 
+
 #### Carrello
 
 Il **Carrello** elenca ciò che il cliente compra, nell'ordine di battuta; vuoto, dice *Tocchi un articolo per iniziare una vendita.* Tocchi una riga per cambiare la sua **Quantità venduta**, o la tolga con *Togliere … dal carrello*, finché non è pagata. Il server riprezza ogni riga dopo una modifica, e la cassa mostra il **Totale da pagare** con le imposte incluse.
@@ -4067,9 +4573,11 @@ Il **Carrello** elenca ciò che il cliente compra, nell'ordine di battuta; vuoto
 
 **Aggiungi una nota** sotto le righe scrive la nota del cliente della vendita: fino a 500 caratteri, stampata sullo scontrino sotto il pagamento. La cambi con **Nota sullo scontrino** finché la vendita non è pagata; salvata vuota, sparisce. Il cliente successivo comincia senza nota. Mentre la cassa vende offline, una vendita non tiene alcuna nota.
 
+
 #### Tasti rapidi
 
 Ogni articolo venduto al banco è un tasto, nel colore che gli dà il suo gruppo di articoli. Quando gli articoli hanno una categoria di cassa, delle etichette sopra i tasti mostrano una categoria alla volta; **Tutti** mostra tutti i tasti. Un lettore scrive in **Scansiona un codice**: un codice scansionato batte il suo articolo come un tocco, e scansionarlo di nuovo ne aggiunge uno. Un codice che non indica nulla, o un articolo che non è un tasto, è rifiutato a parole. Su un telefono o un tablet, il pulsante della fotocamera accanto al campo (**Scansiona con la fotocamera**) legge i codici allo stesso modo e resta aperto per il successivo; ciò che la cassa fa di ogni codice è detto sotto la fotocamera. Se la fotocamera non si avvia, consenti l'accesso alla fotocamera per DesKilo nelle impostazioni del dispositivo. Una cassa con i tasti disposti mostra i tasti che la sua disposizione colloca; i chip compaiono su una cassa senza disposizione.
+
 
 #### Articoli pesati
 
@@ -4077,9 +4585,11 @@ Un articolo venduto a peso chiede il suo **Peso in** kg (nell'unità dell'artico
 
 Per venderlo **A prezzo**, tocchi questa scelta e digiti l'**Importo richiesto**, per esempio 5,00 di formaggio: la cassa mostra il peso esatto che dà al prezzo dell'articolo e registra quel peso, e la riga conserva *5,00 richiesto*. Quando nessun peso fa esattamente l'importo, la cassa indica l'importo che fa il peso. Un importo di 0 è rifiutato sotto il suo campo.
 
+
 #### Incassare in contanti
 
 **Incassare in contanti** chiede i **Contanti dati**; le banconote proposte sono calcolate dalla valuta, e **Importo esatto** prende il totale. Un importo inferiore al totale è rifiutato prima di inviare qualsiasi cosa. La cassa indica poi il resto da dare, e **Cliente successivo** apre un carrello vuoto. Quando il pagamento con carta è configurato, **Incassare con carta** paga lo stesso carrello con carta.
+
 
 ### Pagare una fattura
 
@@ -4102,6 +4612,7 @@ Un cliente paga alla cassa una fattura già emessa. Non è una nuova vendita: la
 - In Francia il pagamento è registrato nel giornale come pagamento, fuori dai totali delle vendite. In Germania, con l'obbligo di registratore di cassa, la TSE lo firma prima come incasso di un credito, con l'importo per tipo di pagamento e senza ripartizione IVA (l'IVA era sulla fattura); il suo scontrino riporta i valori della TSE e il codice QR, o il guasto. Una cassa tedesca non annulla ancora un tale pagamento.
 - Per annullare un pagamento, apra il suo scontrino in **Scontrini di cassa** e tocchi **Storna questo pagamento**: i suoi mezzi di pagamento vengono restituiti dal cassetto della cassa aperta e l'importo torna dovuto sulla fattura. Il pagamento più recente di una fattura si storna per primo; nulla viene cancellato dalla contabilità.
 
+
 ### Stampare lo scontrino e aprire il cassetto
 
 **Destinatari:** Amministratore · Proprietario
@@ -4115,6 +4626,7 @@ Dopo una vendita in contanti il cassetto si apre. **Stampa lo scontrino** stampa
 In un browser la cassa non ha una stampante propria: **Stampa lo scontrino** apre la finestra di stampa del browser con lo scontrino su una pagina larga quanto il rotolo della cassa (80 o 58 mm, da **Stampante di scontrini**), e **Stampa una copia** lo stampa di nuovo segnato come copia, contata allo stesso modo. Uno scontrino aperto in seguito, e il rapporto giornaliero, offrono lo stesso. Il cassetto non si apre da un browser.
 
 Provato finora: i byte rispetto ai file di riferimento e un ricevitore locale. Nessun modello di stampante è stato ancora provato.
+
 
 ### Aprire la cassa, contare e chiudere
 
@@ -4132,15 +4644,18 @@ Una nuova cassa si imposta nella stessa scheda di una esistente: la sua **Sede**
 
 **Console del terminale**, nella stessa pagina, mostra ciò che un terminale di cassa sta registrando ora: la vendita aperta più recente dell'attività, riga per riga, con il prezzo, l'imposta e il totale che Deskilo le dà. Mostra soltanto la vendita; lì non si vende né si paga nulla. Se nessuna vendita è aperta su un terminale, lo dice.
 
+
 #### Aprire la cassa
 
 Premere **Aprire la cassa**, digitare il **Fondo cassa nel cassetto** (o, se l'attività conta per taglio, quanti pezzi di ogni banconota e moneta elencata dalla cassa; una valuta di cui l'app non conosce le banconote si conta digitando il valore di ciascun pezzo) e confermare. Una cassa ha una sola sessione aperta alla volta e, con le sessioni di cassa, la cassa vende solo su una sessione aperta: senza sessione aperta propone **Aprire la cassa** invece di vendere.
 
 **Versamento o prelievo** registra il denaro messo nel cassetto o prelevato, con un **Motivo** scelto dall'elenco dell'attività: sono proposti, per nome, solo i motivi di quel verso. Un prelievo oltre il limite dell'attività viene registrato da chi può registrare i pagamenti in uscita.
 
+
 #### Contare e chiudere
 
 **Contare e chiudere** chiede i **Contanti contati nel cassetto** e quanto viene **Portato in banca**. Quando l'attività conta alla cieca, i contanti attesi non vengono mostrati prima del conteggio; chi può vedere le finanze li vede, insieme alla differenza mentre digita.
+
 
 #### Differenza di conteggio
 
@@ -4152,11 +4667,13 @@ Un conteggio che differisce dai contanti attesi si chiude solo con il suo motivo
 
 **Motivi di contante**. I motivi si gestiscono in **Dati anagrafici** › **Motivi di contante**, dove li modifica chi può configurare le casse. Ogni attività ha **Resto**, **Spesa**, **Errore di conteggio** e **Altro**, indicati dall'app in ogni lingua. **Aggiungere un motivo** ne crea uno proprio con il suo **Nome** (così come viene digitato) e ciò per cui è **Usato per**: **Versamento**, **Prelievo** o una **Differenza di conteggio**. Un motivo **Archiviato** non è più proposto; i movimenti registrati con esso lo conservano. I motivi che un'attività digitava come un elenco sono diventati i suoi motivi una volta, le sue parole così come erano state digitate. Con la funzione **Motivi di contante** disattivata, la cassa propone i motivi così come sono, e nessuno viene modificato. Un motivo può servire anche per un **Prezzo modificato** o una **Differenza del conteggio di magazzino**: **Gesto commerciale** e **Danneggiato** vengono per un prezzo modificato, e **Errore di conteggio** e **Altro** servono anche al conteggio di magazzino. Con **Motivi dei conteggi di magazzino** attivato, un conteggio che differisce ne indica uno in **Motivo** accanto alle sue parole.
 
+
 #### Chiusura della giornata
 
 **Chiusura della giornata.** Chi può vedere le finanze apre **Chiusura della giornata** dal cassetto di cassa e preme **Chiudere la giornata** quando ogni cassa è chiusa (una cassa ancora aperta viene indicata e rifiuta la chiusura). Le sessioni chiuse della giornata diventano un rapporto numerato: ogni sessione con atteso, contato, differenza e motivo, gli incassi per mezzo di pagamento e per aliquota, i contanti versati e prelevati, i rimborsi e l'intervallo dei numeri degli scontrini. **Giornate chiuse** elenca i rapporti già fatti; una giornata chiusa non cambia mai. È la registrazione propria dell'attività; il contenuto legale che un paese richiede alla chiusura della giornata arriva con un proprio modulo.
 
 **Salvare in A4 per la contabilità** salva il rapporto in PDF su un foglio A4, su ogni dispositivo e qualunque sia la carta della cassa. Nella Demo, il sabato del bancone è già chiuso: aperto con 150,00, venti vendite (diciannove in contanti, una con carta la cui risposta era andata persa ed è stata riletta dal giornale del terminale; due con caffè pesato sulla bilancia, una con uno sconto approvato da un responsabile), 12,40 di latte d'avena pagati dal cassetto per la sua fattura, e 952,14 contati contro 952,64 attesi; gli 0,50 mancanti sono stati chiusi con **Coin dropped**.
+
 
 #### TSE (Germania)
 
@@ -4166,11 +4683,13 @@ Ogni vendita di una cassa tedesca ha allora una transazione TSE dalla sua prima 
 
 **Messa in servizio.** Una cassa vende solo una volta messa in servizio dove si trova. La disponibilità della cassa (il pulsante lista di controllo della cassa) indica, sotto **Messa in servizio**, ciò che chiede il paese: in Francia con l'obbligo di cassa il **Certificato o attestazione della versione dell'app** e l'**Identificativo di installazione della cassa**; in Germania la **Certificazione della TSE** della TSS collegata, la **Registrazione della cassa come client presso il fornitore TSE** per ogni cassa e una TSE collegata in produzione (una TSS di prova non mette in servizio nulla). Il titolare registra ciascuna con **Registra una prova**: il suo riferimento, la versione dell'app che copre quando ne copre una, e facoltativamente fino a quando vale. Una prova registrata per un'altra versione, un'altra sede o un'altra TSS, o scaduta, non conta più. Senza, il titolare può **Concedi un'esenzione** con la sua **Motivazione** e il giorno in cui **Scade il**, entrambi obbligatori; la disponibilità dice allora **Esentata fino al** quel giorno, e dopo la cassa non è più messa in servizio. La messa in servizio è verificata di nuovo all'apertura di una cassa e prima che ogni vendita sia numerata. Un cassiere vede lo stato e le sue date; le prove, la motivazione dell'esenzione e il motivo di un guasto sono mostrati al titolare e a chi gestisce le sedi. In Germania una cassa la cui TSE non risponde continua a vendere, e ogni scontrino stampa il guasto della TSE e quando è iniziato; quando il guasto supera quanto consente **La cassa continua senza la sua TSE per** (un'impostazione del banco, 48 ore per impostazione predefinita: un valore del prodotto, non una soglia di legge, da far confermare da un consulente fiscale), le nuove vendite sono rifiutate finché la TSE non risponde o il titolare sceglie **Riapri le vendite** con un **Motivo**, che riapre le vendite per un periodo in più. Per impostazione predefinita la messa in servizio si limita ad avvisare: una cassa non messa in servizio continua ad aprire e vendere sotto un avviso di ciò che manca, ogni sessione e scontrino lo registra, e anche il termine per guasto si limita ad avvisare. Il titolare porta **Messa in servizio delle casse** a **Imporre** con **Cambia la modalità di messa in servizio**, accettato solo quando sono registrate le prove o un'esenzione; allora valgono i rifiuti sopra.
 
+
 #### Esportazione fiscale e scheda di comunicazione (Germania)
 
 Con **TSE alla cassa (Germania)** attivo, chi può esportare i dati (il titolare e la contabilità) trova **Esportazione fiscale** nella pagina delle casse. Scegliere il periodo **Dal** e **Al**, allegare l'esportazione del fornitore della TSE con **Allegare l'esportazione del fornitore della TSE** se la si è scaricata, e premere **Esporta**: l'app scrive i dati di cassa nel formato dell'amministrazione fiscale (DSFinV-K) in un file da salvare, con i dati anagrafici, ogni scontrino con le sue righe, i pagamenti e i valori della TSE, le entrate e uscite di contanti, i rimborsi e le chiusure giornaliere. Ogni registrazione è scritta nella versione DSFinV-K del giorno in cui è stata registrata: 2.4 fino al 31 dicembre 2028, 3.0 dopo; un periodo che attraversa quel giorno dà una cartella per versione. L'esportazione del fornitore è allegata senza modifiche. Ogni esportazione è registrata con chi l'ha fatta, il periodo e la sua impronta; lo stesso periodo esportato di nuovo dà gli stessi byte, e l'app lo dice. Un periodo con una sessione di cassa ancora aperta è rifiutato: **Chiudere prima ogni cassa**.
 
 **Scheda di comunicazione** mostra ciò che l'impresa comunica al fisco per ogni cassa e ogni TSE (§ 146a(4) AO): la cassa, il numero di serie e il tipo della TSE, e quando sono entrati e usciti dall'uso, da ciò che l'app ha conservato. La comunicazione la fa lei tramite ELSTER; l'app non invia nulla, copi il riepilogo con **Copia**. La documentazione della procedura della cassa, in tedesco, è nei documenti del repository (docs/domain/de-verfahrensdokumentation-kasse.md).
+
 
 ### Tenere il giornale di cassa (Francia)
 
@@ -4186,6 +4705,7 @@ Un mese si chiude quando ciascuna delle sue sessioni di cassa è chiusa e in una
 
 Ecco cosa copre il giornale: le condizioni tecniche di una cassa inalterabile. Non è una certificazione: per questo software non esiste alcun certificato (NF 525 o equivalente), e la prontezza della cassa lo dice. Nella demo, l'attività di riferimento chiude il mese scorso del suo banco e verifica l'archivio.
 
+
 ### Raggruppare i tasti della cassa in categorie
 
 **Destinatari:** Amministratore · Proprietario
@@ -4195,6 +4715,7 @@ Si vendono molti articoli al banco e si vuole che la cassa li mostri sotto pochi
 La cassa raggruppa i tasti sotto chip, uno per categoria di cassa, nell'ordine dell'elenco dell'attività; **Tutti** mostra ogni tasto. Un gruppo sceglie la sua categoria nella sua scheda (**Categoria in cassa**), e un articolo senza una propria mostra quella del gruppo. Si può scegliere solo una categoria dell'elenco, mai una parola digitata: due grafie della stessa parola sono sempre un solo chip.
 
 Attivare **Categorie di cassa** (richiede le sessioni di cassa) e aprire **Dati anagrafici** › **Categorie di cassa**, dove le modifica chi può configurare le casse. **Aggiungi una categoria** ne crea una con il suo **Nome**; un'altra categoria attiva con lo stesso nome viene rifiutata. Le frecce spostano una categoria in alto o in basso: è l'ordine dei chip in cassa. Una categoria **Archiviata** non viene più proposta; i gruppi e gli articoli che la portano la conservano, e il suo chip resta finché un tasto la porta. Le categorie che un'attività digitava su gruppi e articoli sono diventate una volta il suo elenco: le grafie diverse solo per maiuscole o spazi sono diventate una categoria, chiamata come era scritta più spesso. Con la funzione disattivata, la cassa e la scheda del gruppo usano l'elenco così com'è, e nessuna viene modificata.
+
 
 ### Organizzare la Sua cassa
 
@@ -4224,9 +4745,11 @@ Uno sconto oltre **Sconto massimo alla cassa** richiede qualcuno con il diritto 
 
 **Reso cauzione** riprende il vuoto dell'ultimo articolo registrato (le bottiglie di una cassa d'acqua, ad esempio): digiti prima il numero sul tastierino, altrimenti se ne riprende uno. Il vuoto è tolto dalla vendita e compare come **Vuoto reso** sullo scontrino; torna in magazzino quando la vendita è fatta. Serve il diritto **Modificare un prezzo alla cassa**, non si fa offline, un vuoto tracciato per lotto o etichetta non viene ripreso alla cassa, e una vendita il cui totale non sarebbe sopra lo zero non viene fatta (paghi allora i vuoti dal cassetto).
 
+
 #### La griglia
 
 Ogni elemento si trova sulla griglia della larghezza scelta sopra. Tenga premuto un elemento e lo trascini in un altro punto (con un mouse, prema e trascini): un contorno mostra dove arriva, in rosso dove non può andare, e torna al suo posto se lo rilascia lì. La maniglia nell'angolo dell'elemento selezionato lo ingrandisce o lo rimpicciolisce. I pulsanti sotto la griglia fanno lo stesso un passo alla volta, e con una tastiera le frecce spostano l'elemento selezionato e Maiusc con una freccia lo ridimensiona. Un elemento non esce mai dalla griglia, non si sovrappone mai a un altro e non diventa mai più piccolo di quanto il suo strumento richiede.
+
 
 #### Gli elementi che può aggiungere
 
@@ -4236,9 +4759,11 @@ Alla cassa questi elementi seguono la vendita. **Totale e resto** mostra il tota
 
 **Abbonamenti dello studio** mostra un tasto per ogni carnet, lezione di prova o lezione singola che l'attività vende in cassa, quando la funzione **Carnet di sessioni** è attiva. Un prodotto compare solo quando indica l'articolo con cui è **Venduto in cassa come** (Dati anagrafici › Carnet e abbonamenti). Un tocco lo aggiunge come un articolo; scelga prima il cliente, perché il carnet diventa suo quando la vendita è pagata.
 
+
 #### Anteprima
 
 L'anteprima mostra la pagina alla larghezza scelta come la cassa la dispone, con le proporzioni della cassa, e non reagisce a nessun tocco. Su uno schermo largo sta accanto alla griglia; su un telefono, **Mostra l'anteprima** la apre sotto la griglia.
+
 
 ### Quando la cassa è offline
 
@@ -4252,6 +4777,7 @@ La cassa cerca da sola la connessione, e **Cerca subito la connessione** lo fa s
 
 Tre impostazioni dell'attività limitano ciò che viene accettato: **La cassa può vendere senza connessione per**, **Vendite senza connessione per sessione di cassa, al massimo** e **Il prezzo di una vendita senza connessione può variare di**. Se i dati offline del dispositivo non sono leggibili, non si vende nulla offline e la cassa dice perché. I dati scritti da una versione più recente dell'app attendono il suo aggiornamento: non si elimina nulla. Se la memoria del dispositivo non ha risposto, **Rileggi** riprova. I dati leggibili ma non coerenti li ripara un responsabile con **Ripara i dati offline**: ogni vendita distinguibile viene conservata una volta e inviata, e due vendite diverse con lo stesso numero vengono trattenute. I dati del tutto illeggibili li elimina un responsabile con **Elimina i dati offline**, dopo un avviso: le loro vendite non vengono inviate. Prima di una riparazione o di un'eliminazione, i dati vengono messi da parte sul dispositivo così com'erano, con chi ha deciso; se non c'è spazio per questa copia, non si elimina nulla. Solo chi può configurare le casse ripara o elimina; a un cassiere viene detto che decide un responsabile.
 
+
 ### Scontrini e risposte della carta alla cassa
 
 **Destinatari:** Amministratore · Proprietario
@@ -4264,6 +4790,7 @@ Gli **Scontrini di cassa** elencano ciò che la cassa ha fatto. **Rettificare qu
 
 **Una seconda persona per un rimborso.** La Sua attività può chiedere che un'altra persona approvi il denaro restituito: in **Seconda persona per un rimborso**, nelle impostazioni, c'è **Mai** (finché nessuno sceglie altro), **Sempre** oppure **Oltre il limite**, con l'importo in **Limite di rimborso senza seconda persona**. Conta tutto ciò che è stato restituito per la stessa vendita, con tutte le correzioni, e per il pagamento di una fattura restituito, tutto ciò che è stato restituito alla cassa per quella fattura. La cassa apre allora l'approvazione: scelga chi approva, e quella persona inserisce il proprio PIN su questo dispositivo. Il rimborso prosegue subito. **Annulla** lascia il rimborso aperto con tutto ciò che ha inserito. Sono proposte solo le persone che possono registrare pagamenti in uscita, e mai Lei; dopo più PIN errati le loro approvazioni restano bloccate per un po'. Se nessun altro può approvare, Lei prosegue da solo, e il registro delle attività e la traccia di controllo lo indicano. Una cassa senza connessione non restituisce denaro: il rimborso attende che torni in linea.
 
+
 ### Pezzi etichettati alla cassa
 
 **Destinatari:** Amministratore · Proprietario
@@ -4275,6 +4802,7 @@ Vendete merci che portano un'etichetta, una per pezzo o una per lotto, e volete 
 - **L'NFC del telefono.** Con *Etichette alla cassa* attivo, e dove l'azienda usa le etichette, il lettore NFC del telefono è accanto al campo di scansione. Un'etichetta letta va dove va un codice scansionato.
 - **Riprendere un pezzo.** Dopo una rettifica, **Riprendere** elenca le etichette dei pezzi venduti dalla riga. Spuntate i pezzi tornati: ne tornano tanti quanti ne spuntate, e ogni pezzo torna una volta. Un pezzo mai venduto, o già tornato, è rifiutato con la sua etichetta. Un pezzo tornato e venduto di nuovo appartiene alla nuova vendita.
 - Vendere e riprendere un pezzo dalla sua etichetta funziona con *Etichette alla cassa* attivo o no: un articolo seguito pezzo per pezzo non si vende in altro modo.
+
 
 ### Tag RFID: uno per lotto o uno per pezzo
 
@@ -4292,6 +4820,7 @@ Con la funzione *Tag* attiva, un articolo ha una **modalità del tag**, impostat
 - La modalità di un articolo che ha già dei tag non cambia finché i tag non sono ritirati o la giacenza non è zero; la modifica di un gruppo salta allora l'articolo e lo elenca come mantenuto. Un tag su un luogo indica sempre un solo luogo.
 - Un codice tag è un'etichetta UHF (EPC; il server legge un SGTIN-96 come GTIN e numero di serie) o un chip NFC, salvato in esadecimale maiuscolo e unico nell'azienda tra articoli, pezzi e luoghi. Collegare e ritirare richiedono il diritto di gestire il magazzino; leggere, quello di vederlo.
 
+
 ### Unità di movimentazione
 
 **Destinatari:** Amministratore · Proprietario
@@ -4308,6 +4837,7 @@ Con la funzione *Unità di movimentazione* attiva, apra **Magazzino → Configur
 - La giacenza imballata in un'unità non si può prelevare sfusa: il server rifiuta e nomina l'unità. Sposti o disfi prima l'unità.
 - Come si traccia un articolo si sceglie per articolo (o si eredita dal gruppo): non tracciato, per lotto (con data di scadenza dove impostata) o per pezzo (un tag per pezzo).
 
+
 ### Il rapporto di scadenza
 
 **Destinatari:** Amministratore · Proprietario
@@ -4323,6 +4853,7 @@ Con la funzione *Rapporto di scadenza* attiva, apra **Magazzino → Report → R
 
 - **Stampa il rapporto** apre il motore dei rapporti: anteprima rapida, salva o condividi. Il rapporto è il documento `stock_expiry`: il suo layout si modifica come quello di ogni rapporto nel designer dei rapporti, che ne elenca anche le parole e i campi dati.
 - Un elenco di più di 2000 righe viene tagliato e lo dice: restringa la data, il luogo o il gruppo. Basta poter vedere la giacenza per consultarlo e stamparlo.
+
 
 ### Lettura di molte etichette
 
@@ -4347,6 +4878,7 @@ Apra una riga di **Magazzino** per vedere **Dov'è** quell'articolo (o quel lott
 - Tocchi un luogo che tiene un lotto per vedere **Tutti i movimenti** di quel lotto, dalla consegna con cui è arrivato fino alla sua uscita; il pulsante cronologia di un pezzo mostra **Tutti i movimenti di questo pezzo**. Un documento che non può vedere è indicato con il suo tipo, mai omesso.
 - **Cercare un codice di tracciabilità** (il pulsante codice in alto in **Magazzino**) accetta un codice di lotto come ricevuto, il codice sull'etichetta di un lotto o l'etichetta di un pezzo, digitato o scansionato. Elenca i lotti e i pezzi che lo portano e le vendite che li hanno presi. Un tocco su un lotto o un pezzo mostra tutti i suoi movimenti; un tocco su una vendita mostra ciò che quella riga dello scontrino ha preso: ogni lotto con la sua quantità, ogni pezzo con la sua etichetta. Uno scontrino non visibile è indicato dal suo tipo e non si apre. Se non si trova nulla, viene detto; una ricerca rifiutata o non riuscita lo dice e si può ripetere.
 
+
 ### Valore del magazzino e origine della merce
 
 **Destinatari:** Amministratore · Proprietario
@@ -4358,6 +4890,7 @@ Apra **Magazzino → Report → Valore del magazzino** (serve il diritto di gest
 La merce dal costo **ignoto** (un lotto ricevuto senza costo, o senza lotto) è elencata per quantità e **non** è nel totale; la pagina dice *Non completo* finché ne esiste, e un costo noto di zero è una riga valorizzata, non ignota. Un movimento registrato dopo con data anteriore cambia un calcolo successivo, mai i fatti registrati prima.
 
 Apra un movimento (**Magazzino → Movimenti**) e legga **Da dove viene**: la ricezione, l’ordine, le fatture fornitore collegate a quell’ordine, quanto deve ciascuna e i pagamenti e gli storni che la regolano. Si mostra solo ciò che è registrato; nulla viene abbinato per nome, data o importo. Una parte che non può vedere dice *non le viene mostrato* (non equivale a non pagato); una parte senza nulla di registrato dice *non collegato*; un elenco troncato lo dice. Collegare una fattura non cambia mai quanto costa la merce. Aprirla non cambia nulla.
+
 
 ### Resi, correzioni e conteggi
 
@@ -4375,6 +4908,7 @@ Apra un movimento in **Magazzino → Movimenti**. Dove la funzione *Resi e corre
 - Non fa alcun pagamento, rimborso o nota di credito: se c’è di mezzo del denaro, lo corregga nella fattura o nel pagamento al fornitore.
 - Inviare di nuovo lo stesso modulo dopo una risposta persa lo registra una sola volta.
 
+
 ### Conteggi ciclici
 
 **Destinatari:** Amministratore · Proprietario
@@ -4388,6 +4922,7 @@ Apra **Magazzino → Conteggi ciclici** (le funzioni *Conteggi di magazzino* e *
 - **Storico** dice, per ogni articolo in ogni posizione, quando è stato contato l’ultima volta e quanti conteggi erano esatti.
 
 Una riga contata è un conteggio dei *Conteggi di magazzino*: attende chi può approvare le rettifiche, e solo un conteggio approvato cambia un saldo, applicando esattamente la sua differenza e solo se il magazzino non si è mosso da allora. Un compito ancora aperto oltre i giorni di ritardo dell’azienda genera un avviso nella posta in arrivo, che apre questa pagina; termina quando il compito è completato.
+
 
 ### Come sono mostrati gli importi
 
@@ -4405,6 +4940,7 @@ Vuole leggere una cifra senza dubitare di che cosa comprenda.
 
 **Vedi anche:** [Leggere il proprio estratto](help:user.money.statement) · [Le Sue fatture](help:user.money.invoices)
 
+
 ### Le Sue finanze in tutti gli spazi
 
 **Destinatari:** Membro
@@ -4413,19 +4949,21 @@ Appartiene a più spazi e vuole tutte le Sue fatture, i Suoi pagamenti e i Suoi 
 
 **Passaggi**
 
-1. Apra [Le mie finanze](app:/money), scelga **Pagamenti** o **Fatture** e tocchi **Apri per** il Suo spazio sulla scheda **Le sue finanze in tutti gli spazi**.
-2. Scelga una scheda: **Da pagare**, **Pagate**, **Pagamenti** o **Solleciti**.
-3. Se appartiene a più spazi, filtri per spazio in alto.
+1. Apra [Le mie finanze](app:/me/data?view=finances) in Io: si trovano nella pagina **I miei dati**, che si apre dalla Sua foto. Dalle finanze di uno spazio vi porta anche la scheda **Le sue finanze in tutti gli spazi**.
+2. Scelga **Da pagare**, **Pagate**, **Pagamenti** o **Solleciti**.
+3. Se appartiene a più attività, ne tocchi una sulla stessa riga per vedere solo i suoi documenti. Il periodo e il tipo di documento stanno sopra, in fondo alla riga.
+4. Tocchi una fattura per aprirla nella sua attività. **Paga** serve a pagarla online; nel suo menu a tre puntini, **Ho pagato** segnala che l'ha pagata in altro modo.
 
 **Da sapere**
 
-- **Da pagare** mostra «Niente da pagare — sei in regola» quando non deve nulla.
+- **Da pagare** mette per primo ciò che è scaduto, poi ciò che resta da pagare. Mostra «Niente da pagare — è in regola» quando non deve nulla.
 - **Solleciti** elenca i solleciti ricevuti, con il loro livello.
 - Cronologia completa, utilizzo e altri server sono raggiungibili dalla stessa schermata.
 - Una fattura ancora da pagare mostra **Riferimento da indicare**: il riferimento stampato sulla fattura, fissato alla sua emissione. Lo copi con il pulsante di copia e lo indichi nel bonifico, perché l'azienda trovi il Suo pagamento sul proprio estratto conto. Una fattura più vecchia, o di un server che non lo indica, non ne mostra nessuno.
 - Quando sceglie **Ho pagato**, la conferma chiede il **Giorno del bonifico**: oggi, nel fuso orario dell'azienda, salvo che Lei lo cambi. Un giorno ancora a venire viene rifiutato.
 
 **Vedi anche:** [Le Sue fatture](help:user.money.invoices)
+
 
 ### Fatture che un'azienda ha emesso a Suo nome come cliente
 
@@ -4435,31 +4973,32 @@ Un'azienda che Le fattura può darLe un codice, così che legga ciò che Le fatt
 
 **Passaggi**
 
-1. Apra [Le mie finanze](app:/money) e, sotto **Da pagare**, scelga **Usare un codice di fatturazione**.
+1. Apra [Le mie finanze](app:/me/data?view=finances), tocchi i tre puntini in alto e scelga **Usare un codice di fatturazione**.
 2. Inserisca il codice e scelga **Verificare il codice**. Vede quale azienda La invita e a nome di chi emette le fatture.
 3. Scelga **Accettare**. Le fatture compaiono sotto **Fatturato come cliente**.
 
 **Da sapere**
 
-- Una scheda per azienda e per debitore: chi acquista a titolo personale e per un'azienda ha due schede, e due debitori di una stessa azienda non vengono mai sommati. Gli importi di valute diverse non vengono sommati nemmeno.
+- Le fatture sono elencate per azienda e per debitore: chi acquista a titolo personale e per un'azienda ha due elenchi, e due debitori di una stessa azienda non vengono mai sommati. Gli importi di valute diverse non vengono sommati nemmeno.
 - Queste fatture non sono conteggiate con ciò che deve come membro e non compaiono nei Suoi elenchi di membro né nelle esportazioni.
 - Un codice che non può essere usato (errato, scaduto, ritirato o già preso da un altro account) riceve sempre la stessa risposta: ne chieda uno nuovo all'azienda.
 - Accettare non La rende membro dell'azienda. L'azienda può terminare l'accesso, e anche Lei; alla fine non viene cancellato nulla.
-- Se ha pagato, scelga **Dichiari come pagato** sulla scheda e confermi: le fatture aperte vengono dichiarate pagate per quel debitore, e l'azienda conferma il pagamento. Se l'azienda rifiuta, viene mostrato il motivo e non viene registrato nulla; se la risposta va persa, dichiari di nuovo.
-- Per pagare online, scelga **Pagare** sulla scheda e confermi: il pagamento si apre per quel debitore per quanto le sue fatture aperte devono ancora, presso il fornitore di pagamenti dell'azienda. Se l'azienda non accetta pagamenti online, Le viene detto; un pagamento interrotto può essere ripreso dalle stesse fatture.
+- Se ha pagato, scelga **Dichiari come pagato** accanto al debitore e confermi: le fatture aperte vengono dichiarate pagate per quel debitore, e l'azienda conferma il pagamento. Se l'azienda rifiuta, viene mostrato il motivo e non viene registrato nulla; se la risposta va persa, dichiari di nuovo.
+- Per pagare online, scelga **Paga** accanto al debitore e confermi: il pagamento si apre per quel debitore per quanto le sue fatture aperte devono ancora, presso il fornitore di pagamenti dell'azienda. Se l'azienda non accetta pagamenti online, Le viene detto; un pagamento interrotto può essere ripreso dalle stesse fatture.
 
 **Vedere anche:** [Le Sue finanze in tutti gli spazi](help:user.money.finances)
+
 
 ### Pagare fatture senza mese
 
 **Destinatari:** Membro
 
-Un'azienda Le ha emesso fatture che non appartengono ad alcun mese. Si pagano insieme, a parte.
+Un'azienda Le ha emesso fatture che non appartengono ad alcun mese. Paghi ciascuna con il proprio pulsante **Paga**, oppure più d'una insieme.
 
 **Passaggi**
 
-1. Apra [Le mie finanze](app:/money) e spunti le fatture senza mese da pagare. Appartengono a un'azienda e a una valuta.
-2. Una barra indica quante ne ha spuntate e il loro totale. Scelga **Paga** per pagare online, oppure **Ho pagato** se ha già pagato in altro modo.
+1. Apra [Le mie finanze](app:/me/data?view=finances) e spunti le fatture senza mese che vuole pagare insieme. Appartengono a un'azienda e a una valuta.
+2. La pagina indica quante ne ha spuntate e il loro totale: accanto all'elenco su uno schermo largo, sotto su un telefono. Scelga **Paga** per pagare online, oppure **Ho pagato** se ha già pagato in altro modo.
 3. La conferma elenca le fatture e un solo totale. Confermi: si apre un pagamento oppure viene inviata una sola dichiarazione.
 
 **Da sapere**
@@ -4472,6 +5011,7 @@ Un'azienda Le ha emesso fatture che non appartengono ad alcun mese. Si pagano in
 
 **Vedere anche:** [Le Sue finanze tra spazi](help:user.money.finances)
 
+
 ### Le attività a colpo d'occhio
 
 **Destinatari:** Amministratore · Proprietario
@@ -4480,8 +5020,8 @@ Si dirigono o si gestiscono una o più attività e si vuole vedere, da Io, ciò 
 
 **Passaggi**
 
-1. Aprire [Le mie finanze](app:/money). Se è consentito leggere le finanze di un'attività, un selettore in alto offre **Personale** e **Le mie attività**.
-2. Scegliere **Le mie attività**. Ogni attività ha una scheda con un blocco per valuta: **Da incassare**, **Dichiarato, in attesa di conferma**, **Ricevuto, non ancora abbinato** e **In attesa di approvazione**.
+1. Aprire [Le mie finanze](app:/me/data?view=finances) in Io.
+2. Scegliere **Le mie attività**, accanto a **Solleciti**. La scelta compare se è consentito leggere le finanze di un'attività. Ogni attività ha una scheda con un blocco per valuta: **Da incassare**, **Dichiarato, in attesa di conferma**, **Ricevuto, non ancora abbinato** e **In attesa di approvazione**.
 3. Toccare un importo per vedere le fatture che lo compongono, **Mostra altro** se ce ne sono altre, e toccare una fattura per aprirla nella sua attività.
 4. Sotto **Da pagare**, **Fornitori** e **Spese dovute ai membri** sono elencati a parte; toccarne uno per vedere gli obblighi che lo compongono.
 
@@ -4494,15 +5034,21 @@ Si dirigono o si gestiscono una o più attività e si vuole vedere, da Io, ciò 
 
 **Vedi anche:** [Le finanze in tutti gli spazi](help:user.money.finances)
 
+
 ### La fatturazione in sintesi
 
 **Destinatari:** Amministratore fatturazione · Proprietario
 
 Emette e sollecita le fatture di tutto lo spazio e vuole sapere da dove cominciare.
 
+
 ![](assets/help/images/user-money-invoicing--summary.en.b37e2c0fb.jpg)
 
+
+
 *Da incassare*
+
+
 
 **Passaggi**
 
@@ -4517,6 +5063,7 @@ Emette e sollecita le fatture di tutto lo spazio e vuole sapere da dove comincia
 - Tutta la routine, dalla fatturazione del mese all'abbinamento dei pagamenti e al pagamento delle note di credito, è nel capitolo 08: cominci da [La schermata Fatturazione](help:user.invoicing.hub).
 
 **Vedi anche:** [Fatturare il mese](help:user.invoicing.month) · [Regole di sollecito](help:user.money.reminders.rules)
+
 
 ## Il suo spazio, configurato da Lei (Impostazioni dello spazio)
 
@@ -4536,13 +5083,17 @@ In questo capitolo:
 
 > **Consiglio** La maggior parte delle schermate di questo capitolo si trova nel menu sotto **Spazio di lavoro**, **Disponibilità**, **Funzionalità** e **Ruoli**. Ogni voce compare solo a chi ha il permesso necessario, e alcune solo finché la loro funzionalità è attiva. Un amministratore vede queste schermate solo se il proprietario gli ha dato il permesso nella matrice dei ruoli.
 
+
 ### Editor dello spazio: aggiungere, rinominare ed eliminare piani
 
 **Destinatari:** Proprietario · Amministratore
 
 Vuole dare all'edificio i suoi piani, nell'ordine che le persone si aspettano. L'**Editor dello spazio** elenca tutti i piani dello spazio.
 
+
 ![](assets/help/images/user-space-editor-levels.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -4560,13 +5111,17 @@ Vuole dare all'edificio i suoi piani, nell'ordine che le persone si aspettano. L
 
 **Vedi anche:** [Prenotare un intero piano](help:user.space.editor.level-booking) · [Disegnare stanze, scrivanie e posti](help:user.space.editor.rooms)
 
+
 ### Permettere ai membri di prenotare un intero piano
 
 **Destinatari:** Proprietario · Amministratore
 
 Vuole che una squadra possa prendere un piano completo per un giorno.
 
+
 ![](assets/help/images/user-space-editor-level-booking.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -4582,13 +5137,17 @@ Vuole che una squadra possa prendere un piano completo per un giorno.
 
 **Vedi anche:** [Proprietà di uffici e scrivanie](help:user.space.editor.office)
 
+
 ### Disegnare stanze, scrivanie e posti
 
 **Destinatari:** Proprietario · Amministratore
 
 Vuole che la piantina sullo schermo assomigli al piano reale. Tutto sta dentro una stanza: disegna una stanza, ci mette le scrivanie, poi mette i posti sulle scrivanie.
 
+
 ![](assets/help/images/user-space-editor-rooms.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -4608,13 +5167,17 @@ Vuole che la piantina sullo schermo assomigli al piano reale. Tutto sta dentro u
 
 **Vedi anche:** [Proprietà del posto](help:user.space.editor.seat) · [Trasparenza dei tavoli](help:user.workspace.settings.desk-transparency)
 
+
 ### Dare un nome a un ufficio o a una scrivania e fissarne il prezzo
 
 **Destinatari:** Proprietario · Amministratore
 
 Vuole che una stanza o una scrivania abbia un nome proprio e si possa prenotare in blocco.
 
+
 ![](assets/help/images/user-space-editor-office.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -4630,6 +5193,7 @@ Vuole che una stanza o una scrivania abbia un nome proprio e si possa prenotare 
 - Una stanza prenotabile per intero si può riservare solo finché nulla al suo interno è prenotato.
 
 **Vedi anche:** [Prenotare un intero piano](help:user.space.editor.level-booking) · [Proprietà del posto](help:user.space.editor.seat)
+
 
 ### Affittare uno spazio
 
@@ -4660,13 +5224,17 @@ Affitta un piano, un ufficio, un tavolo o un posto della sua attività a una soc
 - Con **Affitta e fattura**, la fattura di un affitto ripetuto prende le date del mese della prima. Le date successive aspettano: quando arriva il loro giorno, il cliente è sotto **Da fare** in [Fatturazione](app:/invoices).
 - **Affitti in arrivo** mostra gli spazi affittati da ora in poi; ne tocchi uno per annullarlo. Per un altro orario o un altro spazio, lo annulli e affitti di nuovo lo spazio. **Prendiamo in affitto**, nella stessa pagina, riunisce ciò che Lei affitta da altri: il contratto dei locali e i piani in affitto.
 
+
 ### Configurare un posto
 
 **Destinatari:** Proprietario · Amministratore
 
 Vuole che un posto indichi in che direzione guarda la sedia, che cosa lo accompagna e quando è fuori servizio.
 
+
 ![](assets/help/images/user-space-editor-seat.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -4685,13 +5253,17 @@ Vuole che un posto indichi in che direzione guarda la sedia, che cosa lo accompa
 
 **Vedi anche:** [Check-in con badge NFC](help:user.badges.nfc)
 
+
 ### L'ID dello spazio di lavoro
 
 **Destinatari:** Proprietario · Amministratore
 
 Vuole che le persone trovino il suo spazio e chiedano di unirsi. La schermata **ID dello spazio e QR** mostra l'invito per i membri: un codice QR e l'ID che contiene.
 
+
 ![](assets/help/images/user-workspace-code.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -4708,13 +5280,17 @@ Vuole che le persone trovino il suo spazio e chiedano di unirsi. La schermata **
 
 **Vedi anche:** [Invito amministratore](help:user.workspace.code.admin) · [Invitare qualcuno](help:user.workspace.code.invite)
 
+
 ### Invitare un amministratore
 
 **Destinatari:** Proprietario
 
 Vuole coinvolgere una persona che l'aiuterà a gestire lo spazio. La scheda **Invito amministratore** le dà un codice per una sola persona.
 
+
 ![](assets/help/images/user-workspace-code-admin.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -4729,13 +5305,17 @@ Vuole coinvolgere una persona che l'aiuterà a gestire lo spazio. La scheda **In
 
 **Vedi anche:** [L'ID dello spazio di lavoro](help:user.workspace.code) · [La matrice dei ruoli](help:user.roles.matrix)
 
+
 ### Invitare qualcuno con un messaggio
 
 **Destinatari:** Proprietario · Amministratore
 
 Vuole inviare un invito cordiale e già pronto invece di un semplice codice.
 
+
 ![](assets/help/images/user-workspace-code-invite.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -4752,13 +5332,17 @@ Vuole inviare un invito cordiale e già pronto invece di un semplice codice.
 
 **Vedi anche:** [L'ID dello spazio di lavoro](help:user.workspace.code)
 
+
 ### Giorni di apertura
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
 Vuole che lo spazio sia aperto solo nei giorni in cui lavorate. La schermata **Disponibilità** inizia con i giorni della settimana.
 
+
 ![](assets/help/images/user-workspace-availability--open-weekdays.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -4772,13 +5356,17 @@ Vuole che lo spazio sia aperto solo nei giorni in cui lavorate. La schermata **D
 
 **Vedi anche:** [Giorni di chiusura](help:user.workspace.availability.closure-days) · [Granularità](help:user.workspace.availability.granularity)
 
+
 ### Granularità
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
 Vuole che le prenotazioni seguano un ritmo adatto al suo spazio: mezze giornate, giornate intere o l'orario che preferisce.
 
+
 ![](assets/help/images/user-workspace-availability--granularity.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -4792,13 +5380,17 @@ Vuole che le prenotazioni seguano un ritmo adatto al suo spazio: mezze giornate,
 
 **Vedi anche:** [Orari di lavoro](help:user.workspace.availability.working-hours)
 
+
 ### Orari di lavoro
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
 Vuole che una mattina, un pomeriggio e una giornata significhino la stessa cosa ovunque.
 
+
 ![](assets/help/images/user-workspace-availability--working-hours.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -4815,13 +5407,17 @@ Vuole che una mattina, un pomeriggio e una giornata significhino la stessa cosa 
 
 **Vedi anche:** [Fuori dagli orari di apertura](help:user.workspace.availability.outside-hours)
 
+
 ### Giorni di chiusura
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
 Vuole chiudere lo spazio per una festa, una settimana d'agosto o il giorno in cui viene l'idraulico, senza che nessuno prenoti.
 
+
 ![](assets/help/images/user-workspace-availability--closure-days.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -4835,6 +5431,7 @@ Vuole chiudere lo spazio per una festa, una settimana d'agosto o il giorno in cu
 - I giorni già fatturati non possono essere trasformati in giorni di chiusura dal generatore dei giorni festivi.
 
 **Vedi anche:** [Giorni festivi](help:user.workspace.availability.public-holidays)
+
 
 ### Giorni festivi
 
@@ -4858,13 +5455,17 @@ Vuole inserire in un colpo solo i giorni festivi di un intero anno come giorni d
 
 **Vedi anche:** [Giorni di chiusura](help:user.workspace.availability.closure-days)
 
+
 ### Regole di prenotazione
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
 Vuole allentare o rendere più severe le regole di prenotazione. Ciò che imposta qui vale per ogni modo di prenotare: l'app, un codice scansionato e il chiosco.
 
+
 ![](assets/help/images/user-workspace-availability--policies.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -4879,6 +5480,7 @@ Vuole allentare o rendere più severe le regole di prenotazione. Ciò che impost
 - La riga **Cosa distingue la pianta** sotto spiega gli stati che i membri vedono sulla piantina.
 
 **Vedi anche:** [Consentire prenotazioni passate](help:user.workspace.availability.allow-past) · [Gli amministratori possono fare il check-out dei membri](help:user.workspace.availability.admin-checkout) · [Limiti di prenotazione](help:user.workspace.availability.limits)
+
 
 ### Consentire prenotazioni passate
 
@@ -4897,6 +5499,7 @@ Vuole che i membri possano registrare una prenotazione a posteriori, per uno spa
 
 **Vedi anche:** [Regole di prenotazione](help:user.workspace.availability.policies)
 
+
 ### Gli amministratori possono fare il check-out
 
 **Destinatari:** Proprietario · Amministratore con il permesso
@@ -4914,13 +5517,17 @@ Vuole che il personale chiuda la sala la sera e termini i check-in dimenticati.
 
 **Vedi anche:** [Regole di prenotazione](help:user.workspace.availability.policies)
 
+
 ### Fuori dagli orari di apertura
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
 Vuole stabilire che cosa succede quando qualcuno arriva presto o si ferma fino a tardi. Una sola risposta vale per ogni granularità.
 
+
 ![](assets/help/images/user-workspace-availability--outside-hours.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -4937,13 +5544,17 @@ Vuole stabilire che cosa succede quando qualcuno arriva presto o si ferma fino a
 
 **Vedi anche:** [Orari di lavoro](help:user.workspace.availability.working-hours)
 
+
 ### Limiti di prenotazione
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
 Vuole stabilire con quanto anticipo si può prenotare, quanto può essere breve o lunga una prenotazione e quante se ne possono avere contemporaneamente.
 
+
 ![](assets/help/images/user-workspace-availability--limits.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -4960,13 +5571,17 @@ Vuole stabilire con quanto anticipo si può prenotare, quanto può essere breve 
 
 **Vedi anche:** [Regole di prenotazione](help:user.workspace.availability.policies)
 
+
 ### Attivare o disattivare interi processi
 
 **Destinatari:** Proprietario · Comproprietario
 
 Vuole una visione d'insieme di ciò che lo spazio sa fare e attivare un'intera area in un colpo solo. La schermata **Funzionalità** si apre con una scheda per ogni processo aziendale.
 
+
 ![](assets/help/images/user-features-processes.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -4983,13 +5598,17 @@ Vuole una visione d'insieme di ciò che lo spazio sa fare e attivare un'intera a
 
 **Vedi anche:** [Un interruttore di funzionalità](help:user.features.switch)
 
+
 ### Un interruttore di funzionalità
 
 **Destinatari:** Proprietario · Comproprietario
 
 Vuole attivare o disattivare una singola funzionalità.
 
+
 ![](assets/help/images/user-features-switches.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -5008,13 +5627,17 @@ Vuole attivare o disattivare una singola funzionalità.
 
 **Vedi anche:** [Attivare o disattivare interi processi](help:user.features.processes)
 
+
 ### Che tipo di attività è?
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
 Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworking e vuole che l’app si adatti. La guida di configurazione lo chiede al primo passo; qui può cambiarlo più tardi.
 
+
 ![](assets/help/images/user-workspace-settings--business-kind.it.b800f8256.jpg)
+
+
 
 **Passaggi**
 
@@ -5038,13 +5661,17 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 
 **Vedi anche:** [Funzioni](help:user.features.processes)
 
+
 ### Paese
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
 Vuole che lo spazio sappia dove ha sede. **Spazio di lavoro** mostra l'elenco delle sue sezioni: su un computer l'elenco resta accanto alla sezione che sta leggendo; su un telefono viene prima l'elenco e una sezione si apre al suo posto.
 
+
 ![](assets/help/images/user-workspace-settings--country.it.b800f8256.jpg)
+
+
 
 **Passaggi**
 
@@ -5060,13 +5687,17 @@ Vuole che lo spazio sappia dove ha sede. **Spazio di lavoro** mostra l'elenco de
 
 **Vedi anche:** [Valuta e fuso orario](help:user.workspace.settings.currency-timezone)
 
+
 ### Valuta e fuso orario
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
 Vuole che i prezzi e i giorni siano contati come li conta il suo spazio.
 
+
 ![](assets/help/images/user-workspace-settings--currency-timezone.it.b800f8256.jpg)
+
+
 
 **Passaggi**
 
@@ -5081,13 +5712,17 @@ Vuole che i prezzi e i giorni siano contati come li conta il suo spazio.
 
 **Vedi anche:** [Paese](help:user.workspace.settings.country)
 
+
 ### Lingua dello spazio
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
 Vuole che gli inviti e i documenti parlino la lingua della sua comunità.
 
+
 ![](assets/help/images/user-workspace-settings--language.it.b800f8256.jpg)
+
+
 
 **Passaggi**
 
@@ -5102,13 +5737,17 @@ Vuole che gli inviti e i documenti parlino la lingua della sua comunità.
 
 **Vedi anche:** [Messaggio d'invito](help:user.workspace.settings.invitation-message)
 
+
 ### Carta dei documenti
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
 Vuole che le sue fatture e lettere siano stampate sulla carta che usa il suo paese.
 
+
 ![](assets/help/images/user-workspace-settings--paper.it.b800f8256.jpg)
+
+
 
 **Passaggi**
 
@@ -5127,6 +5766,7 @@ Vuole che le sue fatture e lettere siano stampate sulla carta che usa il suo pae
 
 **Vedi anche:** [Paese](help:user.workspace.settings.country)
 
+
 ### Dati anagrafici
 
 **Destinatari:** Proprietario · Amministratore con il permesso
@@ -5144,13 +5784,16 @@ I dati anagrafici sono gli elenchi con cui è configurata l’attività e che i 
 - Vede una scheda solo se può aprirne la schermata: la sua funzionalità è attiva e Lei ne ha il permesso.
 - Un numero che non si può leggere lo dice, con **Riprova**; non è mai mostrato come 0.
 
+
 #### Misure e imposte
 
 **Unità di misura** con le loro conversioni, e **Aliquote IVA**. Le unità sono sempre qui, che la funzionalità **Unità di misura** sia attiva o no.
 
+
 #### Catalogo
 
 **Articoli**, **Gruppi di articoli** e **Servizi**: ciò che l’attività tiene a magazzino e vende.
+
 
 #### Ubicazioni e magazzino
 
@@ -5158,9 +5801,11 @@ I dati anagrafici sono gli elenchi con cui è configurata l’attività e che i 
 
 **Sale delle sessioni**: vedi [Sale delle sessioni](help:user.sessions.rooms).
 
+
 #### Partner commerciali
 
 **Fornitori**, **Clienti fatturati** e **Gruppi di clienti**.
+
 
 #### Organizzazione
 
@@ -5171,6 +5816,7 @@ I dati anagrafici sono gli elenchi con cui è configurata l’attività e che i 
 **Serie di numerazione**: come ogni registro numera i suoi documenti (prefisso, data, cifre, azzeramento del contatore), quando la funzione **Serie di numerazione** è attiva e ha **Gestire tariffe e regole di fatturazione**. La scheda apre [Serie di numerazione](app:/settings/number-sequences).
 
 **Politiche di conservazione** e **Archivi di dati**, quando l’attività tiene i propri registri della privacy (vedi [Registri della privacy](help:user.workspace.settings.privacy-records)).
+
 
 ### Sale delle sessioni
 
@@ -5190,6 +5836,7 @@ Tiene le sale in cui si svolgono le sessioni: il loro tipo e quante persone acco
 - Il **Tipo di sala** si confronta con il tipo di sala che un servizio richiede; lo lasci vuoto per qualsiasi tipo. Ne scelga uno dall’elenco o ne crei un altro con **Nuovo tipo**; due grafie della stessa parola sono un solo tipo.
 
 **Vedi anche:** [Professionisti](help:user.sessions.practitioners)
+
 
 ### Professionisti
 
@@ -5211,11 +5858,13 @@ Tiene chi svolge le sessioni, i servizi di ciascuno e quando lavora.
 - **Account del membro** collega la persona alla sua iscrizione: la apra, tocchi **Cambia** e scelga un membro attivo che non sia ancora un professionista. La persona trova allora le lezioni che tiene tra le proprie e viene avvisata; **Togli il collegamento** lo termina, e i rendiconti confermati per lei restano suoi. È scritto subito, non con **Salva**, e richiede il diritto di gestire i servizi e il diritto di gestire i membri.
 - Un insegnante con una propria attività nell'app può esservi collegato, con il suo consenso: apra l'insegnante e usi **Azienda collegata** (per il codice, veda [Lavorare con un’azienda collegata](help:user.money.customers.link)).
 
+
 #### Orari ed eccezioni
 
 **Orari settimanali**: ogni riga è un giorno con un inizio e una fine; **Aggiungi orari** aggiunge il giorno seguente con la giornata lavorativa dell'attività. **Eccezioni**: una data con un inizio e una fine, e **Lavora in questi orari** attivo per ore in più o spento per ore non lavorate. Due righe dello stesso giorno possono toccarsi (9:00–12:00 e 12:00–14:00) ma mai sovrapporsi; un'eccezione ha bisogno della sua data. Una riga che viola una regola lo dice sotto di sé, e nulla si salva prima della correzione.
 
 **Occupato altrove**: chi insegna da lei può far sapere alla sua attività quando è occupato in un’altra attività dello stesso server. Lei conosce solo l’inizio e la fine, come tempo di assenza: allora non si propone alcun appuntamento e nessuna lezione viene spostata in quegli orari. Di un’attività di un altro server non si sa nulla, e questo non significa mai che la persona sia libera. **Minuti necessari tra due luoghi** (da 0 a 240): quando una lezione spostata lascia meno tempo, la pianificazione dice che il tempo per arrivare è poco. Continui con un motivo, conservato con la modifica, oppure torni alla bozza. I clienti non ne sono toccati.
+
 
 #### Rapporti di lavoro
 
@@ -5223,9 +5872,11 @@ Come la persona lavora per l'attività, ciascun rapporto con le sue date; posson
 
 **Vedi anche:** [Sale delle sessioni](help:user.sessions.rooms) · [Offerto come sessione](help:user.money.services.session)
 
+
 #### Sessioni in attesa di un rapporto
 
 Sotto i professionisti, le sessioni in arrivo il cui rapporto è da scegliere. Una sessione è tenuta nel rapporto del suo professionista in vigore quel giorno che copre il suo servizio, e lo prende da sé quando ce n'è esattamente uno; **Non indicato** conta solo se nessun rapporto indicato la copre. Una sessione attende quando **Più rapporti vanno bene** — scegline uno in **Tenuta come** —, quando il suo rapporto sarà terminato per allora (terminare un rapporto elenca le sue sessioni in arrivo), o quando **Nessun rapporto copre questo servizio quel giorno**: allora modifica i rapporti del professionista. Una scelta fatta sopra quella di un altro è rifiutata e l'elenco viene riletto. Una sessione completata mantiene il rapporto in cui è stata tenuta, anche se termina più tardi. Il venditore di una sessione è sempre l'attività; nulla qui fattura o paga qualcuno.
+
 
 ### Orario
 
@@ -5252,6 +5903,7 @@ Metti le lezioni una volta nella settimana; le loro sessioni si creano per le pr
 
 **Vedi anche:** [Pianificare le lezioni nel Calendario](help:user.sessions.planner) · [Professionisti](help:user.sessions.practitioners) · [Sale delle sessioni](help:user.sessions.rooms)
 
+
 #### La prima lezione
 
 Uno studio che non ha ancora lezioni, insegnanti o sale mette la sua prima lezione nell'orario con un solo modulo.
@@ -5267,6 +5919,7 @@ Uno studio che non ha ancora lezioni, insegnanti o sale mette la sua prima lezio
 - Se un giorno non si può salvare, perché l'insegnante o la sala è già occupata, non si salva nulla e il modulo conserva ciò che ha scritto.
 
 **Vedi anche:** [Offerto come sessione](help:user.money.services.session) · [Professionisti](help:user.sessions.practitioners) · [Sale delle sessioni](help:user.sessions.rooms)
+
 
 #### Un corso nell'orario
 
@@ -5284,6 +5937,7 @@ Un corso è una serie di sessioni che si prenotano e si pagano come una cosa sol
 
 **Vedi anche:** [Prenotare un corso](help:user.sessions.course) · [Elenco presenze](help:user.sessions.roster)
 
+
 #### Insegnanti e organizzatori
 
 Più persone possono guidare insieme una lezione: insegnanti, che la danno, e organizzatori, che accolgono le persone e ne registrano l'arrivo.
@@ -5300,6 +5954,7 @@ Più persone possono guidare insieme una lezione: insegnanti, che la danno, e or
 - Per chiudere una data alle prenotazioni, metta in **Posti** il numero di quelli già prenotati. Nessun altro può prenotare, e chi lo chiede attende un posto.
 
 **Vedi anche:** [Professionisti](help:user.sessions.practitioners) · [Elenco presenze](help:user.sessions.roster)
+
 
 ### Pianificare le lezioni nel Calendario
 
@@ -5322,6 +5977,7 @@ Una settimana non è come le altre: manca un insegnante, una sala è occupata, s
 - **Per progetto** dà a ogni progetto una riga con il suo lavoro datato; un tocco apre il progetto. È offerto a chi emette fatture dalle Vendite.
 
 **Vedi anche:** [Orario](help:user.sessions.timetable) · [Prenotare una sala](help:user.sessions.reserve-room) · [Giorno, settimana, mese ed elenco nel Calendario](help:user.reserve.calendar-views)
+
 
 ### Carnet e abbonamenti
 
@@ -5346,6 +6002,7 @@ Tiene ciò che l'attività vende per pagare le sue sessioni: un carnet di più s
 - Un prodotto non si elimina mai: tocchi **Ritira** per non venderlo più, e **Ripristina** dall'elenco **Ritirati**.
 
 **Vedi anche:** [Sale delle sessioni](help:user.sessions.rooms)
+
 
 ### Lezioni
 
@@ -5373,6 +6030,7 @@ Prenota un posto nelle lezioni delle prossime settimane (8, se l'attività non i
 - Con un lettore di schermo, ogni pulsante indica la sua lezione: giorno, ora, sala e professionista.
 - Un corso si prenota intero: tutte le sue sessioni, o nessuna ([Prenotare un corso](help:user.sessions.course)).
 
+
 ### Prenotare un corso
 
 **Destinatari:** Membro · Amministratore · Proprietario
@@ -5394,6 +6052,7 @@ Prenota un corso come una cosa sola: un pulsante le dà un posto in ogni data fu
 - Rinunciare a una sola sera libera il suo posto quella sera e non cambia alcun importo. Se l'attività annulla una sera su più sere, lo regola con lei.
 
 **Vedi anche:** [Lezioni](help:user.sessions.booking) · [Chiedere di partecipare a una lezione](help:user.sessions.requests)
+
 
 ### Chiedere di partecipare a una lezione
 
@@ -5418,6 +6077,7 @@ Ad alcune lezioni si partecipa su richiesta: lei chiede, e lo studio accetta o r
 
 **Vedi anche:** [Lezioni](help:user.sessions.booking)
 
+
 ### I miei carnet e abbonamenti
 
 **Destinatari:** Membro · Amministratore · Proprietario
@@ -5426,7 +6086,7 @@ I suoi carnet, lezioni di prova, lezioni singole e abbonamenti nell'attività in
 
 **Passaggi**
 
-1. Apra **Lezioni** e tocchi **I miei carnet e abbonamenti**, oppure lo tocchi in **Le mie finanze**.
+1. Apra **Lezioni** e tocchi **I miei carnet e abbonamenti**, oppure lo scelga nel menu a tre puntini di [Le mie finanze](app:/me/data?view=finances).
 2. Ogni carnet mostra le lezioni rimaste su quelle vendute e il giorno fino al quale è valido; un abbonamento con una quota mostra le lezioni usate questa settimana o questo mese.
 3. In **Abbonamenti mensili**, ciascuno mostra il prezzo al mese, il prossimo mese fatturato e il giorno in cui una sospensione, una disdetta o una fine ha effetto.
 
@@ -5436,6 +6096,7 @@ I suoi carnet, lezioni di prova, lezioni singole e abbonamenti nell'attività in
 - Un carnet venduto e non ancora pagato mostra **In attesa del pagamento**; paga una lezione una volta saldato il suo pagamento.
 - Le date sospese spostano la fine di un carnet di altrettanti giorni; una lezione in quelle date non è pagata con esso.
 - Per sospendere o disdire un abbonamento, si rivolga all'attività: fa la modifica, e la fatturazione la segue.
+
 
 ### Recedere da un abbonamento acquistato online
 
@@ -5456,6 +6117,7 @@ Invii un avviso di recesso per un abbonamento acquistato online e legga com’è
 - Ciò che non è stato usato viene accreditato con una nota di credito. L’app non sposta denaro: l’azienda indica se la somma è stata rimborsata o tenuta come credito.
 - Se nessun periodo è registrato, il suo avviso viene conservato e l’abbonamento resta com’è finché l’azienda decide.
 - Per l’azienda: gli avvisi aperti si trovano nella schermata dei pagamenti da abbinare, e ciascuno sulla sua fattura. Li definisce chi gestisce la fatturazione; accettare un avviso o riprovare l’accredito richiede anche il diritto di emettere fatture.
+
 
 ### Avvisi che ricevo
 
@@ -5478,6 +6140,7 @@ Quando l’attività invia gli avvisi di sessione, viene avvisato nel suo accoun
 - Se una notifica non raggiunge il suo telefono, la voce del suo account resta e la sua prenotazione non viene toccata.
 - Se tiene dei corsi, compaiono altri tre interruttori: qualcuno prenota una delle sue lezioni dopo il termine di annullamento, qualcuno annulla il suo posto dopo di esso, e una sua lezione viene annullata per poche prenotazioni. Ogni voce apre i partecipanti della lezione. Non viene avvisato di ciò che ha fatto lei stesso, e quando un altro insegnante prende una lezione, i suoi avvisi non sono più per lei.
 - Se l'attività vende carnet, compare un altro interruttore: **Il mio carnet sta per scadere**. Un carnet, una prova o un abbonamento venduto per un periodo viene segnalato una volta nel suo account e con una notifica quando si avvicina l'ultimo giorno, con il suo nome e quel giorno; la voce apre i suoi carnet e abbonamenti, dove lo rinnova. Non viene segnalato nulla se lo ha rinnovato, se è stato prolungato o esaurito, o se un abbonamento in corso lo rinnova. L'attività stabilisce quanti giorni prima nelle sue impostazioni (Corsi: avvisare che un carnet sta per scadere); 0 non avvisa nessuno.
+
 
 ### Prenota un appuntamento
 
@@ -5508,6 +6171,7 @@ Quando l’attività offre appuntamenti (un massaggio, una lezione privata), ne 
 - Per l’attività: in **Valori delle impostazioni**, sotto le impostazioni degli appuntamenti e finché è chiesto un acconto (dall’attività o da uno dei suoi servizi), **Acconti trattenuti su una cancellazione tardiva** stabilisce come viene trattato un acconto trattenuto: trattenuto come fatturato, stornato con una nota di credito e un indennizzo di cancellazione fuori campo IVA, oppure restituito con una nota di credito. Il trattamento suggerito per il suo paese è preselezionato; lo confermi con il suo commercialista, poi tocchi **Confermare questa scelta**. Finché non lo fa, ogni acconto viene restituito. La cronologia delle impostazioni conserva chi ha scelto e quando. Una nota di credito si regola con la persona come ogni nota di credito (rimborsata o compensata con una fattura); nulla è rimborsato automaticamente.
 - In **Io**, un appuntamento compare come tale, accanto alle Sue lezioni e ai Suoi posti. Un assistente che ha collegato può prenotare un appuntamento per Lei, con le stesse regole.
 
+
 ### Tenere la scheda di un cliente
 
 **Destinatari:** Membro · Amministratore · Proprietario
@@ -5531,6 +6195,7 @@ La scheda di un cliente conserva note su di lui per una finalità, e i consensi 
 - **Chi ha letto la scheda di questo cliente** apre un elenco: chi ha aperto qualcosa, quando, per quale motivo, che cosa è stato aperto e quante versioni di note, il più recente per primo; tocchi una riga per vedere che cosa ha letto quella persona. Lo vedono solo le persone con il diritto **Vedere chi ha letto le schede clienti**: il proprietario e chi lo riceve da lui nella pagina dei ruoli. L’elenco non dice mai che cosa contiene una scheda e non ne apre nessuna.
 - L’amministratore delle schede può toccare **Esporta la scheda per il cliente**, per esempio quando il cliente la chiede. Indichi il motivo: è conservato, e il cliente può leggerlo nell’esportazione dei propri dati. Il file (JSON) contiene le schede, ogni versione delle note, i consensi e le assegnazioni. Lascia fuori, e lo dice, se l’azienda deve conservare una scheda più a lungo e chi l’ha letta. Ogni esportazione sta nell’elenco di chi ha letto.
 - Un file esportato, stampato o consegnato si trova fuori da DesKilo: ciò che qui viene poi cambiato o rimosso non cambia quelle copie.
+
 
 ### Eliminare schede clienti
 
@@ -5582,6 +6247,7 @@ Se qualcuno ha modificato la scheda nel frattempo, la pagina lo dice e la mostra
 - Che cosa non è compreso: le copie fuori da DesKilo, come i file esportati e le stampe, e i backup finché non scadono.
 - L’attività fissa i suoi termini e ne risponde. DesKilo non ne propone.
 
+
 ### Impiego e dipendenti
 
 **Destinatari:** Proprietario · Amministratore
@@ -5607,6 +6273,7 @@ La cronologia conserva ogni versione. Un importo che nessuno ha indicato si legg
 **La pagina Dipendenti** è nel menu per chi ha uno dei due diritti. Elenca per ogni persona da quando, l’importo, la base, la scadenza, il conto e la prossima modifica, con un totale per valuta. Chi non ha un importo è nominato accanto al totale.
 
 **Le assenze** stanno sulla stessa scheda per chi può gestire i membri, con le assenze attive: chiedere un’assenza per questa persona, segnalarla assente ora e terminarla al ritorno. La persona lo vede in Io. Il motivo non è mostrato sulla scheda.
+
 
 ### Elenco presenze
 
@@ -5638,6 +6305,7 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 - Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione. Due clienti con lo stesso nome restano due persone: scelga quello trovato prima di aggiungerne uno nuovo.
 - Se la connessione cade, tocchi di nuovo **Aggiungere e registrare la presenza**: la persona non viene mai aggiunta due volte.
 
+
 ### Prenotare una sala
 
 **Destinatari:** Amministratore · Proprietario
@@ -5665,6 +6333,7 @@ Un professionista tiene una sala per un certo tempo, e nessun altro vi riceve un
 
 **Vedi anche:** [Elenco presenze](help:user.sessions.roster) · [Orario](help:user.sessions.timetable)
 
+
 ### Noleggiare una sala per i propri clienti
 
 **Destinatari:** Amministratore · Proprietario
@@ -5691,6 +6360,7 @@ Un professionista che prenota una sala per i propri clienti ne paga il prezzo. L
 
 **Vedi anche:** [Prenotare una sala](help:user.sessions.reserve-room)
 
+
 ### Richieste di partecipazione
 
 **Destinatari:** Amministratore · Proprietario
@@ -5714,6 +6384,7 @@ Accetti o rifiuti le richieste di partecipare a una lezione che attendono una de
 - Il modo di partecipare di un servizio si imposta sul servizio (**Modo di partecipare**), quello dell’attività in **Corsi: modo di partecipare**. Solo chi gestisce i servizi imposta quello di una sessione.
 
 **Vedi anche:** [Elenco presenze](help:user.sessions.roster)
+
 
 ### Prenotare per un cliente
 
@@ -5742,6 +6413,7 @@ Il personale prenota per qualsiasi cliente una lezione in arrivo, o un appuntame
 - Al banco, su una finestra grande, tocchi un appuntamento futuro e poi **Riassegna** per affidarlo a un altro professionista alla stessa ora: scelga il **Professionista** tra quelli che offrono il servizio, mantenga la sala o ne scelga un'altra libera dello stesso tipo in **Sala**, e tocchi **Riassegna**. Il cliente mantiene la stessa prenotazione. Può anche trascinare l'appuntamento sulla riga dell'altro professionista.
 - Riassegnare richiede **Gestire le prenotazioni degli altri** o **Gestire servizi e pacchetti**. Il server rifiuta un professionista che non offre il servizio, che non lavora o non è libero a quell'ora (indica il suo prossimo orario libero), e una sala che non è libera; quando rifiuta, non cambia nulla.
 
+
 ### Clienti
 
 **Destinatari:** Membro · Amministratore · Proprietario
@@ -5762,6 +6434,7 @@ Le persone che vengono alle Sue sessioni, in una tabella: ciò che ciascuna poss
 - Un professionista con **Vedere gli elenchi dei partecipanti delle lezioni**, **Registrare le presenze alle lezioni** o **Prenotare appuntamenti per i miei clienti** vede solo i propri clienti, con la loro ultima visita con lui. Non vede nulla di ciò che un cliente possiede, né cancellazioni tardive né assenze.
 - La colonna **Da pagare** e il filtro **Con importo aperto** compaiono solo per chi ha **Consultare le finanze dello spazio** o **Emettere fatture e riconciliare pagamenti**. Ogni valuta ha la sua riga; importi in due valute non vengono mai sommati.
 - Un prodotto che manca si crea dalla vendita con **Nuovo carnet o abbonamento**, se può gestire i servizi. Una vendita emette una fattura: finché le fatture ai clienti sono disattivate, viene rifiutata e lo dice. Se cade la connessione, tocchi di nuovo **Vendere una tessera**: si vende una volta sola.
+
 
 ### Rendiconti dei compensi
 
@@ -5789,6 +6462,7 @@ Un compenso è ciò che un professionista esterno guadagna per una sessione o pe
 - Un dipendente non ha né compenso né rendiconto. Un compenso con cui è stata pagata una sessione confermata può terminare, ma non cambiare.
 - DesKilo non paga il professionista, non emette la sua fattura e non trattiene imposte.
 
+
 ### Registri della privacy
 
 **Destinatari:** Proprietario · Amministratore con il permesso
@@ -5808,13 +6482,17 @@ Un’attività può tenere i propri registri della privacy: le sue **Politiche d
 - Due registri attivi dello stesso tipo non possono condividere un nome. Un registro non viene mai eliminato, solo ritirato.
 - Un periodo è un numero intero di mesi da 1 a 1200.
 
+
 ### Unità di misura
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
 I suoi articoli, preventivi e fatture sono misurati in unità, e alcune unità si convertono in altre: 1 km sono 1000 m. Ogni attività parte con quelle usuali (pezzo, g, kg, ml, cl, l, mm, cm, m, km, m², min, h); lei aggiunge le sue, per esempio una matassa di cavo da 50 m.
 
+
 ![](assets/help/images/user-workspace-settings--units.it.b800f8256.jpg)
+
+
 
 **Passaggi**
 
@@ -5832,6 +6510,7 @@ I suoi articoli, preventivi e fatture sono misurati in unità, e alcune unità s
 - Le unità sono sempre qui. La funzionalità **Unità di misura** in **Funzionalità** decide se i preventivi e le fatture offrono le unità proprie dell’attività e se i selettori di un articolo offrono ogni unità; finché è disattivata, offrono solo le unità consuete.
 
 **Vedi anche:** [Carta dei documenti](help:user.workspace.settings.paper)
+
 
 ### Dispositivi
 
@@ -5870,6 +6549,7 @@ Un terminale di cassa è il piccolo schermo al banco che incassa. Lo si collega 
 - La scheda di ogni terminale indica il suo firmware e **Ultimo contatto** con la data e l'ora in cui il server lo ha sentito l'ultima volta, oppure **Nessun contatto finora**. È un'ora, non un segno che il terminale sia acceso: la legga guardando l'orologio.
 - Un codice non contiene mai 0, O, 1, I o L. Un carattere sbagliato, o due invertiti, viene rifiutato subito, a parole sotto il campo; maiuscole, spazi e trattini non contano.
 
+
 ### Installa su un terminale
 
 **Destinatari:** Proprietario · Amministratore con il permesso
@@ -5899,6 +6579,7 @@ Un terminale nuovo, o uno da far ripartire da zero, si installa dal computer a c
 - **Aggiorna** scrive un pacchetto più recente dello stesso terminale e mantiene le sue impostazioni, la sua identità e le sue vendite non chiuse. **Ripara** riscrive la stessa versione e li mantiene anch'esso. Nessuno dei due chiede le reti.
 - **Configura**, accanto a un terminale che si è presentato, sceglie il suo uso, il suo posto o ciò che mostra, come sulla sua scheda, senza scriverlo; poi l'app attende che il terminale mostri il suo nuovo uso.
 
+
 ### Aggiorna un terminale
 
 **Destinatari:** Proprietario · Amministratore con il permesso
@@ -5922,6 +6603,7 @@ Il firmware di un terminale si aggiorna tramite il collegamento che usa. Un term
 - **Ripara** riscrive, tramite il suo cavo, la versione che il terminale esegue, dopo che non è riuscito ad avviarsi o a superare le sue verifiche: la via del ritorno per un terminale che non si avvia più. Anche un terminale la cui versione non è nota si può riparare. Un pacchetto di un'altra versione viene rifiutato.
 - **Aggiorna** e **Ripara** conservano le impostazioni, l'identità e le vendite non saldate del terminale, e non chiedono le reti Wi-Fi. Un pacchetto che le sovrascriverebbe viene rifiutato prima di scrivere qualsiasi cosa. Prima di scrivere, l'app conserva un backup della memoria del terminale su questo dispositivo, come per un'installazione, e un aggiornamento interrotto offre **Riprendi** o **Ricomincia** sulla stessa porta.
 
+
 ### Organizzazione
 
 **Destinatari:** Proprietario
@@ -5942,14 +6624,15 @@ La Sua attività ha sedi all'estero, in un altro paese o in un'altra valuta. Ogn
 **Da sapere**
 
 - Ogni casa mostra il suo paese, la sua valuta e il Suo ruolo. Chi altro ne è titolare si legge dentro la casa stessa.
-- Un membro di una casa vede le altre case dell'organizzazione su Io, sotto **Altre case di** l'organizzazione, e tocca **Chiedi di entrare**. Una domanda dice prima cosa significa: il suo profilo diventa visibile a quella casa, che è un'attività a sé con condizioni, prezzi e valuta propri.
-- In Io, le case sono raggruppate sotto il nome dell'organizzazione: prima la sede, poi per paese.
+- Un membro di una casa vede le altre case dell'organizzazione in [I miei posti](app:/me/spaces), sotto **Altre case di** l'organizzazione, e tocca **Chiedi di entrare**. Una domanda dice prima cosa significa: il suo profilo diventa visibile a quella casa, che è un'attività a sé con condizioni, prezzi e valuta propri.
+- Nella pagina I miei posti, le case sono raggruppate sotto il nome dell'organizzazione: prima la sede, poi per paese.
 - Dentro una casa, tocchi il nome dell'attività in alto per passare a un'altra casa dell'organizzazione.
 - Gli importi in valute diverse sono mostrati uno accanto all'altro e mai sommati.
 - La sede esce per ultima: tolga prima le altre case.
 - Solo un titolare dell'attività e della sede può modificare l'organizzazione.
 
 **Vedi anche:** [Paese](help:user.workspace.settings.country)
+
 
 ### Le mie attività
 
@@ -5973,13 +6656,17 @@ Gestisce due o più attività e vuole vedere a colpo d'occhio a che punto è cia
 
 **Vedi anche:** [Organizzazione](help:user.workspace.settings.organisation)
 
+
 ### Indirizzo dell'intestazione
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
 Vuole il suo indirizzo postale sulla carta che lo spazio invia.
 
+
 ![](assets/help/images/user-workspace-settings--address.it.b800f8256.jpg)
+
+
 
 **Passaggi**
 
@@ -5993,13 +6680,17 @@ Vuole il suo indirizzo postale sulla carta che lo spazio invia.
 
 **Vedi anche:** [Paese](help:user.workspace.settings.country)
 
+
 ### Gruppo WhatsApp
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
 Vuole che i membri trovino il gruppo WhatsApp della sua comunità.
 
+
 ![](assets/help/images/user-workspace-settings-community--whatsapp-group.it.b254ff59b.jpg)
+
+
 
 **Passaggi**
 
@@ -6014,13 +6705,17 @@ Vuole che i membri trovino il gruppo WhatsApp della sua comunità.
 
 **Vedi anche:** [Messaggio d'invito](help:user.workspace.settings.invitation-message)
 
+
 ### Messaggio d'invito
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
 Vuole che gli inviti suonino come Lei, in ogni lingua che usa.
 
+
 ![](assets/help/images/user-workspace-settings-community--invitation-message.it.b254ff59b.jpg)
+
+
 
 **Passaggi**
 
@@ -6037,13 +6732,17 @@ Vuole che gli inviti suonino come Lei, in ogni lingua che usa.
 
 **Vedi anche:** [Invitare qualcuno con un messaggio](help:user.workspace.code.invite)
 
+
 ### Far partire i nuovi membri allo stesso modo
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
 Vuole che chiunque si unisca inizi con lo stesso abbonamento e con la stessa regola per quando i suoi giorni finiscono.
 
+
 ![](assets/help/images/user-workspace-settings-members--defaults.it.b800f8256.jpg)
+
+
 
 **Passaggi**
 
@@ -6060,6 +6759,7 @@ Vuole che chiunque si unisca inizi con lo stesso abbonamento e con la stessa reg
 - L'abbonamento di un singolo membro si imposta in seguito, nella pagina del membro.
 
 **Vedi anche:** [L'abbonamento di un membro](help:user.members.subscription)
+
 
 ### Impostare i calendari
 
@@ -6082,13 +6782,17 @@ Uno studio pianifica a passi di cinque minuti, un ufficio prenota mezze giornate
 
 **Vedi anche:** [Giorno, settimana, mese ed elenco nel Calendario](help:user.reserve.calendar-views) · [Orario](help:user.sessions.timetable)
 
+
 ### Terminologia
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
 Vuole che l'app usi le sue parole: un altro nome per un posto, per uno stato sulla piantina, per una scheda.
 
+
 ![](assets/help/images/user-workspace-settings-wording.it.b800f8256.jpg)
+
+
 
 **Passaggi**
 
@@ -6105,13 +6809,17 @@ Vuole che l'app usi le sue parole: un altro nome per un posto, per uno stato sul
 
 **Vedi anche:** [Colori](help:user.workspace.settings.colours)
 
+
 ### Colori
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
 Vuole che l'app porti il suo colore. Ne scelga uno e l'app ne ricava i temi chiaro e scuro.
 
+
 ![](assets/help/images/user-workspace-settings-colours--colours.it.b254ff59b.jpg)
+
+
 
 **Passaggi**
 
@@ -6128,13 +6836,17 @@ Vuole che l'app porti il suo colore. Ne scelga uno e l'app ne ricava i temi chia
 
 **Vedi anche:** [Motivo](help:user.workspace.settings.pattern) · [Simbolo ed emblema](help:user.workspace.settings.branding)
 
+
 ### Motivo
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
 Vuole che il suo spazio si distingua facilmente dagli altri a cui una persona appartiene.
 
+
 ![](assets/help/images/user-workspace-settings-colours--pattern.it.b254ff59b.jpg)
+
+
 
 **Passaggi**
 
@@ -6143,10 +6855,11 @@ Vuole che il suo spazio si distingua facilmente dagli altri a cui una persona ap
 
 **Da sapere**
 
-- Il motivo disegna il suo colore sulla scheda di questo spazio in Io, sul suo chip e mentre lo spazio si apre.
+- Il motivo disegna il suo colore sul chip di questo spazio e mentre lo spazio si apre. In Io, invece, ogni attività ha uno tra pochi colori fissi, così una persona distingue le date dell'una da quelle dell'altra.
 - Si salva non appena lo tocca.
 
 **Vedi anche:** [Colori](help:user.workspace.settings.colours)
+
 
 ### Simbolo ed emblema
 
@@ -6154,7 +6867,10 @@ Vuole che il suo spazio si distingua facilmente dagli altri a cui una persona ap
 
 Vuole un piccolo segno che rappresenti lo spazio: lettere su un colore, oppure il suo logo.
 
+
 ![](assets/help/images/user-workspace-settings-colours--branding.it.b254ff59b.jpg)
+
+
 
 **Passaggi**
 
@@ -6170,13 +6886,17 @@ Vuole un piccolo segno che rappresenti lo spazio: lettere su un colore, oppure i
 
 **Vedi anche:** [Colori](help:user.workspace.settings.colours)
 
+
 ### Trasparenza dei tavoli
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
 Ha disegnato la piantina sopra una fotografia e vuole che la stanza si veda attraverso i mobili.
 
+
 ![](assets/help/images/user-workspace-settings-appearance--desk-transparency.it.b800f8256.jpg)
+
+
 
 **Passaggi**
 
@@ -6191,6 +6911,7 @@ Ha disegnato la piantina sopra una fotografia e vuole che la stanza si veda attr
 
 **Vedi anche:** [Disegnare stanze, scrivanie e posti](help:user.space.editor.rooms)
 
+
 ### Pagina pubblica dello spazio
 
 **Destinatari:** Proprietario
@@ -6199,7 +6920,10 @@ Vuole che chi è fuori dal suo spazio lo trovi e veda che cosa offre.
 
 Seleziona **Dotazioni** e **Accessibilità** solo per informazioni che puoi confermare. Una casella non selezionata non pubblica informazioni su quel punto; non significa che l’attività sia inaccessibile. Gli **Orari di apertura** seguono giorni, orari di lavoro e fuso configurati per un’attività con posti prenotabili. Usa **Modifica disponibilità** per cambiarli. Finché non sono configurati, la pagina indica **Non pubblicato**. Un’attività senza posti prenotabili può scrivere una nota sugli orari abituali nel proprio fuso. Sono orari regolari, non una promessa di disponibilità in tempo reale né un elenco di chiusure. Salvare un altro campo conserva queste informazioni; deselezionare una voce la rimuove dall’elenco pubblicato.
 
+
 ![](assets/help/images/user-workspace-settings-public-page.it.b800f8256.jpg)
+
+
 
 **Passaggi**
 
@@ -6216,6 +6940,7 @@ Seleziona **Dotazioni** e **Accessibilità** solo per informazioni che puoi conf
 
 **Vedi anche:** [Scoprire e la rete pubblica](help:user.collaborate.discover)
 
+
 ### La matrice dei ruoli
 
 **Destinatari:** Proprietario · Comproprietario
@@ -6224,7 +6949,10 @@ Vuole decidere quali permessi ha ciascun ruolo. **Ruoli** mostra una scheda per 
 
 [Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-access) · Sam può insegnare senza accedere ai conti del centro. Confronta questo ruolo con lo spazio di lavoro della sua attività autonoma.
 
+
 ![](assets/help/images/user-roles-matrix.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -6241,13 +6969,17 @@ Vuole decidere quali permessi ha ciascun ruolo. **Ruoli** mostra una scheda per 
 
 **Vedi anche:** [I ruoli definiti da questo spazio](help:user.roles.space) · [Comproprietari](help:user.roles.co-owners)
 
+
 ### I ruoli definiti da questo spazio
 
 **Destinatari:** Proprietario · Comproprietario
 
 Vuole ruoli adatti al suo spazio, come un ospite o un contabile, oltre a quelli di base.
 
+
 ![](assets/help/images/user-roles-space.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -6265,6 +6997,7 @@ Vuole ruoli adatti al suo spazio, come un ospite o un contabile, oltre a quelli 
 - Nessuno può assegnare un ruolo a se stesso. Un ruolo che gestisce i ruoli può essere assegnato solo dal proprietario.
 
 **Vedi anche:** [La matrice dei ruoli](help:user.roles.matrix)
+
 
 ### Comproprietari
 
@@ -6285,6 +7018,7 @@ Vuole che lo spazio sopravviva se un giorno Lei si facesse da parte.
 - I comproprietari fanno parte della funzionalità **Comproprietari**.
 
 **Vedi anche:** [Comproprietà](help:user.members.co-ownership) · [La matrice dei ruoli](help:user.roles.matrix)
+
 
 ### Modalità chiosco: un tablet a muro per il check-in
 
@@ -6312,13 +7046,17 @@ Vuole un tablet vicino alla porta dove le persone fanno il check-in con un badge
 
 **Vedi anche:** [Check-in con badge NFC](help:user.badges.nfc) · [Codici QR degli spazi (PDF)](help:user.workspace.export.space-qr)
 
+
 ### Check-in con badge NFC
 
 **Destinatari:** Proprietario · Amministratore
 
 Vuole che i membri facciano il check-in avvicinando una tessera, senza telefono.
 
+
 ![](assets/help/images/user-badges-nfc.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -6338,13 +7076,18 @@ Vuole che i membri facciano il check-in avvicinando una tessera, senza telefono.
 
 **Vedi anche:** [Un tablet a muro per il check-in](help:user.kiosk.mode)
 
+
+
 ### Aggiungere un documento alla biblioteca
 
 **Destinatari:** Proprietario · Amministratore
 
 Vuole riunire in un solo posto statuti, guide, bilanci e verbali per i membri che ne hanno bisogno. La biblioteca contiene link, non file.
 
+
 ![](assets/help/images/user-documents-add.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -6360,6 +7103,7 @@ Vuole riunire in un solo posto statuti, guide, bilanci e verbali per i membri ch
 - I membri che possono aprire la biblioteca vedono i documenti consentiti, raggruppati per categoria.
 
 **Vedi anche:** [Titolo del documento](help:user.documents.title) · [Link](help:user.documents.url) · [Visibile a](help:user.documents.role)
+
 
 ### Titolo del documento
 
@@ -6378,6 +7122,7 @@ Vuole che i membri riconoscano un documento a colpo d'occhio.
 
 **Vedi anche:** [Aggiungere un documento alla biblioteca](help:user.documents.add)
 
+
 ### Link
 
 **Destinatari:** Proprietario · Amministratore
@@ -6395,6 +7140,7 @@ Vuole che il documento si apra dove già si trova.
 
 **Vedi anche:** [Archiviato su](help:user.documents.provider)
 
+
 ### Archiviato su
 
 **Destinatari:** Proprietario · Amministratore
@@ -6410,6 +7156,7 @@ Vuole che i membri vedano dove è conservato il documento.
 - È un'etichetta con un'icona. Nulla viene recuperato per Lei.
 
 **Vedi anche:** [Link](help:user.documents.url)
+
 
 ### Categoria
 
@@ -6427,6 +7174,7 @@ Vuole che la biblioteca si legga come uno scaffale ordinato.
 
 **Vedi anche:** [Visibile a](help:user.documents.role)
 
+
 ### Visibile a
 
 **Destinatari:** Proprietario · Amministratore
@@ -6443,13 +7191,17 @@ Vuole alcuni documenti per tutti e alcuni solo per il consiglio.
 
 **Vedi anche:** [Aggiungere un documento alla biblioteca](help:user.documents.add)
 
+
 ### Esportare lo spazio (XML)
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
 Vuole un file con la piantina e le impostazioni, da conservare come copia di sicurezza, da riutilizzare o da trasferire in un altro spazio.
 
+
 ![](assets/help/images/user-workspace-settings-tools--tools.it.b800f8256.jpg)
+
+
 
 **Passaggi**
 
@@ -6463,6 +7215,7 @@ Vuole un file con la piantina e le impostazioni, da conservare come copia di sic
 - Il file viene salvato sul suo dispositivo.
 
 **Vedi anche:** [Importare lo spazio (XML)](help:user.workspace.export.space-import)
+
 
 ### Importare lo spazio (XML)
 
@@ -6485,13 +7238,17 @@ Vuole applicare a uno spazio un file esportato.
 
 **Vedi anche:** [Esportare lo spazio (XML)](help:user.workspace.export.space-xml)
 
+
 ### Esportare la configurazione (PDF)
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
 Vuole un documento con ogni parametro, da leggere, firmare o consegnare a un commercialista.
 
+
 ![](assets/help/images/user-workspace-export-reports.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -6503,6 +7260,7 @@ Vuole un documento con ogni parametro, da leggere, firmare o consegnare a un com
 - È un'istantanea completa di impostazioni, membri e piantina. È una documentazione, non una copia di sicurezza: solo l'XML si può reimportare.
 
 **Vedi anche:** [Esportare lo spazio (XML)](help:user.workspace.export.space-xml)
+
 
 ### Report dello spazio
 
@@ -6520,6 +7278,7 @@ Vuole lo spazio sotto forma di documento: i suoi posti, i prezzi e le regole.
 - Viene prodotto dal modello dello spazio dell'editor dei report, quindi il suo aspetto segue il disegno che ha scelto.
 
 **Vedi anche:** [Esportare la configurazione (PDF)](help:user.workspace.export.config-pdf)
+
 
 ### Codici QR degli spazi (PDF)
 
@@ -6541,6 +7300,7 @@ Vuole una scheda QR su ogni posto, scrivania, ufficio e piano, in modo che le pe
 
 **Vedi anche:** [Un tablet a muro per il check-in](help:user.kiosk.mode)
 
+
 ### Esportare i dati (Excel)
 
 **Destinatari:** Proprietario · Amministratore con il permesso
@@ -6558,6 +7318,7 @@ Vuole i suoi numeri in un foglio di calcolo per le sue analisi.
 - Richiede la funzionalità **Esportazione dati (Excel)** e il permesso di esportare i dati. È solo un'esportazione: nulla la rilegge.
 
 **Vedi anche:** [Esportare lo spazio (XML)](help:user.workspace.export.space-xml)
+
 
 ### Sedi
 
@@ -6579,6 +7340,7 @@ Gestisce più di un indirizzo e vuole che ogni piano e ogni membro appartengano 
 - **Elimina questa sede** riporta i suoi piani e i suoi membri alla sede predefinita.
 - Una sede che è una persona giuridica a sé può avere la propria registrazione e la propria partita IVA.
 
+
 ## Membri, piani e fatturazione
 
 Questo capitolo è destinato ai proprietari e agli amministratori di fatturazione. Segue il denaro dalla persona al listino: chi fa parte del Suo spazio e con quale piano, come è tariffato ogni piano, che cos'altro vende, come i membri La pagano e i costi che sostiene Lei stesso.
@@ -6590,13 +7352,17 @@ In questo capitolo:
 - [Istruzioni di pagamento e pagamenti online](help:user.money.payments.methods): come i membri La pagano
 - [Spese programmate](help:user.money.expenses.schedule): costi che si ripresentano da soli
 
+
 ### Membri e piani
 
 **Destinatari:** Amministratore · Proprietario
 
 Vuole vedere chi fa parte del Suo spazio, con quale piano, e aprire chiunque per modificarne le impostazioni.
 
+
 ![](assets/help/images/user-members-list.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -6615,6 +7381,7 @@ Vuole vedere chi fa parte del Suo spazio, con quale piano, e aprire chiunque per
 - Anche gli amministratori accedono a questa schermata; i comandi che cambiano il denaro o i ruoli restano al proprietario.
 
 **Vedi anche:** [Invitare un membro](help:user.members.invite) · [Fatturazione](help:user.money.billing.fee-bands)
+
 
 ### Invitare un membro
 
@@ -6635,13 +7402,17 @@ Vuole che qualcuno si unisca al Suo spazio.
 
 **Vedi anche:** [Membri in attesa e in pausa](help:user.members.pending) · [Aggiungere un profilo gestito](help:user.members.managed)
 
+
 ### Aggiungere un profilo gestito
 
 **Destinatari:** Amministratore · Proprietario
 
 Qualcuno non ha ancora un account, ma Lei vuole prenotare, fatturare e gestire per suo conto. Crea un profilo, lo gestisce Lei e lo consegna quando la persona si unisce.
 
+
 ![](assets/help/images/user-members-managed.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -6660,13 +7431,17 @@ Qualcuno non ha ancora un account, ma Lei vuole prenotare, fatturare e gestire p
 
 **Vedi anche:** [La pagina del membro](help:user.members.page)
 
+
 ### La pagina del membro
 
 **Destinatari:** Amministratore · Proprietario
 
 Vuole tutto su una persona in un'unica pagina: chi è, che cosa ha prenotato, come contattarla, che cosa deve e ogni impostazione che può modificare.
 
+
 ![](assets/help/images/user-members-page--top.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -6684,13 +7459,17 @@ Vuole tutto su una persona in un'unica pagina: chi è, che cosa ha prenotato, co
 
 **Vedi anche:** [Le azioni sul membro](help:user.members.actions) · [Ruoli e comproprietari](help:user.roles.matrix)
 
+
 ### Le azioni sul membro
 
 **Destinatari:** Amministratore · Proprietario
 
 Vuole sapere dove si trova ogni impostazione e chi può modificarla.
 
+
 ![](assets/help/images/user-members-actions--membership.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -6708,13 +7487,17 @@ Vuole sapere dove si trova ogni impostazione e chi può modificarla.
 
 **Vedi anche:** [Regole di prenotazione](help:user.members.reservation-limit) · [Gruppo fatturazione](help:user.members.subscription)
 
+
 ### Membri in attesa e in pausa
 
 **Destinatari:** Amministratore · Proprietario
 
 Un nuovo arrivato attende la Sua decisione, oppure un membro si prende una pausa, e Lei vuole che lo spazio lo tratti di conseguenza.
 
+
 ![](assets/help/images/user-members-pending--membership.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -6732,13 +7515,17 @@ Un nuovo arrivato attende la Sua decisione, oppure un membro si prende una pausa
 
 **Vedi anche:** [Invitare un membro](help:user.members.invite)
 
+
 ### L'abbonamento di un membro
 
 **Destinatari:** Proprietario
 
 Vuole stabilire a quale quota dei giorni del mese ha diritto un membro. La quota determina la fascia tariffaria, e la fascia stabilisce il prezzo mensile.
 
+
 ![](assets/help/images/user-members-subscription.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -6754,13 +7541,17 @@ Vuole stabilire a quale quota dei giorni del mese ha diritto un membro. La quota
 
 **Vedi anche:** [Fasce tariffarie](help:user.money.billing.fee-bands) · [Quando i giorni finiscono](help:user.members.overage-policy)
 
+
 ### Quando i giorni finiscono
 
 **Destinatari:** Proprietario
 
 Vuole decidere che cosa succede quando un membro ha esaurito l'intera disponibilità mensile.
 
+
 ![](assets/help/images/user-members-overage-policy.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -6774,13 +7565,17 @@ Vuole decidere che cosa succede quando un membro ha esaurito l'intera disponibil
 
 **Vedi anche:** [L'abbonamento di un membro](help:user.members.subscription)
 
+
 ### Limite di prenotazioni
 
 **Destinatari:** Amministratore · Proprietario
 
 Vuole limitare quante prenotazioni aperte un membro può avere in totale.
 
+
 ![](assets/help/images/user-members-reservation-limit.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -6796,13 +7591,17 @@ Vuole limitare quante prenotazioni aperte un membro può avere in totale.
 
 **Vedi anche:** [Limiti di prenotazione](help:user.workspace.availability.limits)
 
+
 ### Prenotazioni simultanee
 
 **Destinatari:** Amministratore · Proprietario
 
 Vuole consentire a un membro di avere prenotazioni sovrapposte nel tempo, ad esempio due posti contemporaneamente.
 
+
 ![](assets/help/images/user-members-simultaneous.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -6817,13 +7616,17 @@ Vuole consentire a un membro di avere prenotazioni sovrapposte nel tempo, ad ese
 
 **Vedi anche:** [Regole di prenotazione](help:user.workspace.availability.policies)
 
+
 ### Trattamento IVA
 
 **Destinatari:** Amministratore · Proprietario
 
 Vuole indicare all'app che cos'è questo membro ai fini dell'IVA, così le sue fatture riportano l'imposta corretta.
 
+
 ![](assets/help/images/user-members-vat-treatment.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -6842,13 +7645,17 @@ Vuole indicare all'app che cos'è questo membro ai fini dell'IVA, così le sue f
 
 **Vedi anche:** [Regime IVA](help:user.money.vat.regime)
 
+
 ### Negoziazione di prezzo
 
 **Destinatari:** Amministratore fatturazione · Proprietario
 
 Ha concordato con un membro un prezzo diverso dalla Sua tariffa e vuole registrarlo come accordo, senza sovrascrivere la tariffa.
 
+
 ![](assets/help/images/user-members-negotiation.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -6866,13 +7673,17 @@ Ha concordato con un membro un prezzo diverso dalla Sua tariffa e vuole registra
 
 **Vedi anche:** [Fasce tariffarie](help:user.money.billing.fee-bands)
 
+
 ### Comproprietà
 
 **Destinatari:** Proprietario
 
 Vuole che qualcuno condivida la proprietà con Lei, oppure subentri se Lei se ne va.
 
+
 ![](assets/help/images/user-members-co-ownership.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -6889,6 +7700,7 @@ Vuole che qualcuno condivida la proprietà con Lei, oppure subentri se Lei se ne
 
 **Vedi anche:** [La matrice dei ruoli](help:user.roles.matrix)
 
+
 ### Fasce tariffarie
 
 **Destinatari:** Proprietario · Amministratore fatturazione
@@ -6897,7 +7709,10 @@ Vuole fissare il prezzo dei Suoi piani: quanto costa un mese per ogni quota di g
 
 **Senza posti**, la pagina chiede un solo importo: **Canone mensile**, quanto paga un membro ogni mese. In tal caso non ci sono quote né livelli di abbonamento. **Pacchetti di giorni** e il prezzo di una mezza giornata extra compaiono solo dove si prenotano posti. Un'attività che ha già più fasce mantiene la sua tabella.
 
+
 ![](assets/help/images/user-money-billing-fee-bands--bands.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -6915,17 +7730,21 @@ Vuole fissare il prezzo dei Suoi piani: quanto costa un mese per ogni quota di g
 
 **Vedi anche:** [L'abbonamento di un membro](help:user.members.subscription) · [Livelli di abbonamento](help:user.money.billing.levels)
 
+
 #### Fino a %
 
 Il limite superiore della fascia, da 1 a 100. La fascia successiva inizia dove termina questa, quindi una percentuale rientra sempre in una sola fascia. L'ultima fascia è fissa a 100.
+
 
 #### Canone mensile
 
 Quanto costa un mese in questa fascia. Quando applica l'IVA, la riga mostra la quota di IVA inclusa.
 
+
 #### Eccedenza
 
 Il prezzo di una mezza giornata oltre la disponibilità, per i membri la cui regola è il pagamento a consumo.
+
 
 ### Livelli di abbonamento
 
@@ -6933,7 +7752,10 @@ Il prezzo di una mezza giornata oltre la disponibilità, per i membri la cui reg
 
 Vuole scegliere quali percentuali offrire quando assegna un piano a qualcuno.
 
+
 ![](assets/help/images/user-money-billing-fee-bands--levels.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -6950,13 +7772,16 @@ Vuole scegliere quali percentuali offrire quando assegna un piano a qualcuno.
 
 **Vedi anche:** [Fasce tariffarie](help:user.money.billing.fee-bands)
 
+
 #### Valore del livello
 
 Una percentuale da 1 a 100: la quota dei giorni del mese inclusa nel piano.
 
+
 #### Consenti un valore concordato
 
 L'interruttore **Consenti un valore personalizzato concordato** viene salvato insieme ai livelli. Come proprietario può sempre digitare una percentuale personalizzata nell'**Abbonamento** di un membro, qualunque sia lo stato di questo interruttore.
+
 
 ### Pacchetti di giorni
 
@@ -6964,7 +7789,10 @@ L'interruttore **Consenti un valore personalizzato concordato** viene salvato in
 
 Vuole vendere blocchi di giorni ai membri che hanno esaurito la loro disponibilità.
 
+
 ![](assets/help/images/user-money-billing-fee-bands--packages.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -6980,13 +7808,17 @@ Vuole vendere blocchi di giorni ai membri che hanno esaurito la loro disponibili
 
 **Vedi anche:** [Quando i giorni finiscono](help:user.members.overage-policy)
 
+
 ### Nuovo pacchetto
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Vuole aggiungere un blocco di giorni al Suo listino.
 
+
 ![](assets/help/images/user-money-billing-fee-bands--new.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7002,23 +7834,28 @@ Vuole aggiungere un blocco di giorni al Suo listino.
 
 **Vedi anche:** [Pacchetti di giorni](help:user.money.billing.packages)
 
+
 #### Nome del pacchetto
 
 Ciò che i membri vedono quando acquistano e ciò che dice la riga della fattura.
+
 
 #### Giorni del pacchetto
 
 Quanti giorni concede il pacchetto, uno o più.
 
+
 #### Prezzo del pacchetto
 
 Il prezzo dell'intero pacchetto, lordo. La riga mostra i giorni, il prezzo e, quando si applica l'IVA, l'IVA inclusa.
+
 
 ### Calendario di fatturazione
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Vuole scegliere quando partono le due fatture automatiche: l'abbonamento prima del mese e il consumo del mese dopo la sua fine.
+
 
 **Passaggi**
 
@@ -7035,13 +7872,17 @@ Vuole scegliere quando partono le due fatture automatiche: l'abbonamento prima d
 
 **Vedi anche:** [Regole di sollecito](help:user.money.reminders.rules) · [Fasce tariffarie](help:user.money.billing.fee-bands)
 
+
 ### Un servizio
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Vende qualcosa che non è un posto: un armadietto, la stampa, il caffè. Lo elenca una volta e lo aggiunge al mese di un membro con un tocco.
 
+
 ![](assets/help/images/user-money-services-overview.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7060,21 +7901,26 @@ Vende qualcosa che non è un posto: un armadietto, la stampa, il caffè. Lo elen
 
 **Vedi anche:** [Accessori](help:user.money.accessories) · [La pagina del membro](help:user.members.page)
 
+
 #### Nome del servizio
 
 Ciò che dice la riga della fattura. Se lo rinomina, cambiano solo i nuovi documenti.
+
 
 #### Prezzo del servizio
 
 Il prezzo di un'unità, lordo: il membro paga esattamente questo importo e l'IVA ne fa parte. L'**Aliquota IVA** decide soltanto quanta parte è imposta.
 
+
 #### Luogo della prestazione di un servizio
 
 Dove è dovuta l'IVA su questo servizio. **Connesso ai locali**, il valore predefinito di un'attività che prenota spazi, mantiene la Sua IVA per qualsiasi cliente: una postazione, un ufficio, una sala e ciò che si usa sul posto sono tassati dove si trova l'immobile. Scelga **Servizio generico (non connesso ai locali)** solo per ciò che non è legato all'edificio, come la gestione della posta o un ufficio virtuale: per un'impresa di un altro Paese UE quella riga va allora in inversione contabile, e per un'impresa fuori dall'UE è fuori campo; un consumatore paga sempre la Sua IVA. Ogni addebito registrato conserva la scelta valida in quel momento. Un'attività che non prenota spazi inizia invece un nuovo servizio come servizio generico, un valore predefinito che Lei conferma: ogni scelta dell'elenco dice come è tassata. Un servizio esistente conserva la sua classe quando Lei attiva o disattiva la prenotazione degli spazi. Il campo compare quando Lei applica l'IVA e la funzione **Luogo della prestazione per servizio** è attiva, oppure quando la Sua attività non prenota spazi. Si trova dietro **Altro**, la cui riga dice la scelta attuale.
 
+
 #### Attivo
 
 Quando modifica un servizio, l'interruttore **Attivo** decide se può ancora essere venduto. Lo disattivi per qualcosa di dismesso; l'elenco lo mostra in grigio e scrive **Inattivo**.
+
 
 #### Offerto come sessione
 
@@ -7084,9 +7930,11 @@ Una lezione dell'orario costa quanto costa il suo servizio, IVA inclusa: un carn
 
 Con la funzione **Corsi su richiesta** attiva, una lezione o un corso ha anche un **Modo di partecipare**: **Come lo fissa l’attività** (l’impostazione Corsi: modo di partecipare, **Prenotare un posto** se non la cambia), **Prenotare un posto** o **Su richiesta**. Su richiesta, una persona invia una richiesta e chi prenota per chiunque la accetta o la rifiuta; una richiesta accettata prenota il posto verificando di nuovo le regole del corso, e una richiesta in attesa non trattiene alcun posto. Un appuntamento si prenota sempre. Le impostazioni dicono quando le richieste si chiudono prima dell’inizio (24 ore se non le cambia), quanto può essere lungo il messaggio di una richiesta, chi decide (anche il professionista, per le proprie sessioni, se lo desidera) e cosa fa l’accettazione quando il corso è pieno.
 
+
 #### Promozione
 
 Con la funzione **Prezzi promozionali** attiva, un servizio o un articolo può avere un **Prezzo promozionale**, con un **Primo giorno** e un **Ultimo giorno**, entrambi facoltativi: vuoto, nessun limite da quel lato. Finché la data della sua attività è compresa tra i due, la cassa addebita il prezzo promozionale, una riga di preventivo o di fattura scelta dal catalogo lo prende, e un’etichetta del prezzo lo mostra con il prezzo normale sopra, barrato. Uno sconto alla cassa si calcola sul prezzo promozionale. Il prezzo promozionale è superiore a zero e inferiore al prezzo normale, e l’ultimo giorno è lo stesso del primo o successivo; un prezzo normale abbassato al di sotto viene rifiutato. Uno scontrino o una fattura mantiene il prezzo addebitato: una correzione rimborsa quel prezzo, finita o no la promozione. Svuoti il prezzo promozionale per terminare una promozione.
+
 
 ### Accessori
 
@@ -7094,7 +7942,10 @@ Con la funzione **Prezzi promozionali** attiva, un servizio o un articolo può a
 
 Noleggia attrezzatura insieme a un posto, come un monitor o una sedia, e applica un supplemento per ogni mezza giornata.
 
+
 ![](assets/help/images/user-money-accessories-edit.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7111,13 +7962,17 @@ Noleggia attrezzatura insieme a un posto, come un monitor o una sedia, e applica
 
 **Vedi anche:** [Un servizio](help:user.money.services.overview)
 
+
 ### Metodi e istruzioni di pagamento
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Vuole che i membri sappiano come pagarLa con bonifico o portafoglio elettronico, senza che Lei invii ogni volta i dati.
 
+
 ![](assets/help/images/user-money-payments-methods.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7135,13 +7990,17 @@ Vuole che i membri sappiano come pagarLa con bonifico o portafoglio elettronico,
 
 **Vedi anche:** [Credenziali del fornitore](help:user.money.payments.credentials)
 
+
 ### Il fornitore di pagamento
 
 **Destinatari:** Proprietario
 
 Vuole che i membri paghino online un conto aperto, sul Suo account presso il fornitore.
 
+
 ![](assets/help/images/user-money-payments-provider.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7160,6 +8019,7 @@ Vuole che i membri paghino online un conto aperto, sul Suo account presso il for
 
 **Vedi anche:** [Metodi di pagamento](help:user.money.payments.methods)
 
+
 #### Credenziali del fornitore
 
 Le chiavi provengono dalla dashboard del fornitore: **Client ID**, **Secret**, **Ambiente**, **ID webhook** e **URL di ritorno** per PayPal; **Chiave segreta**, **Segreto di firma webhook** e **URL di ritorno** per Stripe; **Chiave API** e **URL di ritorno** per Mollie e Wero. Tenga separate le chiavi di prova e quelle reali: tutte le chiavi che inserisce devono appartenere alla stessa modalità.
@@ -7170,13 +8030,17 @@ Un'installazione che si limita a provare i pagamenti può impostare `DESKILO_ALL
 
 I segreti sono conservati sul server e non vengono mai più mostrati. Un segreto salvato riporta **Impostato — lasci vuoto per mantenere**; digiti un nuovo valore per sostituirlo.
 
+
 ### Spese programmate
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
 Paga qualcosa che si ripresenta, come internet o l'elettricità. La descrive una volta e l'app Le presenta ogni scadenza.
 
+
 ![](assets/help/images/user-money-expenses-schedule.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7195,35 +8059,46 @@ Paga qualcosa che si ripresenta, come internet o l'elettricità. La descrive una
 
 **Vedi anche:** [Regole di convalida](help:user.validation.overview)
 
+
 #### Che cosa
+
 
 ![](assets/help/images/user-money-expenses-what.it.b8fa17aa9.jpg)
 
+
+
 Il nome che ogni occorrenza porta, ad esempio Internet. Lo scriva come vorrà rileggerlo in seguito. L'**Importo** è quanto costa una occorrenza, e la **Descrizione** è un testo facoltativo per chi convalida.
+
 
 #### Importo
 
 Quanto costa una occorrenza, nella valuta del Suo spazio. Un importo diverso alla conferma richiede una spiegazione e viene convalidato di nuovo.
 
+
 #### Descrizione
 
 Testo facoltativo per i validatori, ad esempio un numero di contratto o un riferimento del fornitore.
+
 
 #### Prima occorrenza
 
 La data della prima scadenza. Ogni data successiva si calcola da qui.
 
+
 #### Ogni
 
 L'intervallo, un numero e un'unità: giorni, settimane, mesi o anni. Ogni 1 mese si legge «mensile».
+
 
 #### Numero di volte
 
 Il campo **Ripetizioni (vuoto = fino alla data di fine)**: quante occorrenze generare.
 
+
 #### Fino al
 
 **Fino al (facoltativo)** è la data dopo la quale non viene più generato nulla. Con un numero e una data insieme, la serie si ferma al primo dei due limiti raggiunto. Senza nessuno dei due, prosegue finché non la termina.
+
 
 ## Imposte, fatturazione e contabilità
 
@@ -7240,6 +8115,7 @@ In questo capitolo:
 - Emettere e chiudere un mese: la schermata Fatturazione, la fatturazione del mese, una fattura e un cliente, i pagamenti e le note di credito, l'assistente di chiusura mensile, il raggruppamento, le spese condivise
 - I solleciti di pagamento
 - Il registro fatture, le esportazioni contabili e l'analisi aziendale
+
 
 ### Che cosa emette l'app e che cosa resta al Suo commercialista
 
@@ -7266,6 +8142,7 @@ Vuole sapere, prima di affidarsi, quali fatture DesKilo emette da sé e quali co
 
 **Vedi anche:** [Emettere una fattura](help:user.invoicing.new-invoice) · [La piattaforma di fatturazione elettronica](help:user.money.einvoice.overview) · [Esportazioni contabili](help:user.invoicing.accounting-export) · [Regime IVA](help:user.money.vat.regime)
 
+
 ### La Sua identità legale
 
 **Destinatari:** Proprietario
@@ -7288,13 +8165,17 @@ Vuole che le Sue fatture La indichino correttamente: chi è, come è registrato 
 
 **Vedi anche:** [Regime IVA](help:user.money.vat.regime) · [Tipo di organizzazione](help:user.money.legal.seller-kind) · [Fatturazione elettronica](help:user.money.einvoice.overview)
 
+
 ### Tipo di organizzazione
 
 **Destinatari:** Proprietario
 
 Gestisce un'impresa oppure un'associazione senza scopo di lucro, e le Sue fatture devono rispecchiarlo.
 
+
 ![](assets/help/images/user-money-legal-seller-kind--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7309,13 +8190,17 @@ Gestisce un'impresa oppure un'associazione senza scopo di lucro, e le Sue fattur
 
 **Vedi anche:** [Qualità del cliente](help:user.money.legal.customer-capacity) · [Regime IVA](help:user.money.vat.regime)
 
+
 ### Qualità del cliente predefinita
 
 **Destinatari:** Proprietario
 
 Ai clienti professionisti e ai privati non spettano le stesse clausole di pagamento. Lei imposta il valore predefinito per lo spazio.
 
+
 ![](assets/help/images/user-money-legal-customer-capacity--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7331,13 +8216,17 @@ Ai clienti professionisti e ai privati non spettano le stesse clausole di pagame
 
 **Vedi anche:** [Penale di mora](help:user.money.legal.late-penalty) · [Indennità di recupero](help:user.money.legal.recovery)
 
+
 ### Forma giuridica e capitale
 
 **Destinatari:** Proprietario
 
 Le Sue fatture indicano la forma giuridica della Sua impresa e, se previsto, il suo capitale sociale.
 
+
 ![](assets/help/images/user-money-legal-legal-form--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7355,13 +8244,17 @@ Le Sue fatture indicano la forma giuridica della Sua impresa e, se previsto, il 
 
 **Vedi anche:** [Registro delle imprese](help:user.money.legal.registration)
 
+
 ### Registro delle imprese
 
 **Destinatari:** Proprietario
 
 Indica dove è registrata la Sua organizzazione.
 
+
 ![](assets/help/images/user-money-legal-registration--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7375,13 +8268,17 @@ Indica dove è registrata la Sua organizzazione.
 
 **Vedi anche:** [Forma giuridica e capitale](help:user.money.legal.legal-form)
 
+
 ### Condizioni di pagamento
 
 **Destinatari:** Proprietario
 
 Indica entro quando le fatture sono da pagare.
 
+
 ![](assets/help/images/user-money-legal-payment-terms--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7397,13 +8294,17 @@ Indica entro quando le fatture sono da pagare.
 
 **Vedi anche:** [Regole di sollecito](help:user.money.reminders.rules)
 
+
 ### Penale di mora
 
 **Destinatari:** Proprietario
 
 Indica la penale per il pagamento in ritardo.
 
+
 ![](assets/help/images/user-money-legal-late-penalty--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7418,13 +8319,17 @@ Indica la penale per il pagamento in ritardo.
 
 **Vedi anche:** [Qualità del cliente predefinita](help:user.money.legal.customer-capacity)
 
+
 ### Indennità di recupero
 
 **Destinatari:** Proprietario
 
 Indica l'indennità forfettaria per i costi di recupero crediti.
 
+
 ![](assets/help/images/user-money-legal-recovery--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7439,13 +8344,17 @@ Indica l'indennità forfettaria per i costi di recupero crediti.
 
 **Vedi anche:** [Qualità del cliente predefinita](help:user.money.legal.customer-capacity)
 
+
 ### Sconto per pagamento anticipato
 
 **Destinatari:** Proprietario
 
 Indica se pagare in anticipo dà diritto a uno sconto.
 
+
 ![](assets/help/images/user-money-legal-escompte--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7459,13 +8368,17 @@ Indica se pagare in anticipo dà diritto a uno sconto.
 
 **Vedi anche:** [Condizioni di pagamento](help:user.money.legal.payment-terms)
 
+
 ### Assicurazione professionale
 
 **Destinatari:** Proprietario
 
 Se la Sua attività richiede di indicare l'assicurazione professionale, viene stampata sulle Sue fatture.
 
+
 ![](assets/help/images/user-money-legal-insurance--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7480,13 +8393,17 @@ Se la Sua attività richiede di indicare l'assicurazione professionale, viene st
 
 **Vedi anche:** [Menzioni particolari](help:user.money.legal.special-mentions)
 
+
 ### Menzioni particolari
 
 **Destinatari:** Proprietario
 
 Una Sua riga che deve comparire su ogni fattura.
 
+
 ![](assets/help/images/user-money-legal-special-mentions--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7501,13 +8418,17 @@ Una Sua riga che deve comparire su ogni fattura.
 
 **Vedi anche:** [Il modello PDF della fattura](help:user.money.reports.invoice-template)
 
+
 ### Regime IVA
 
 **Destinatari:** Proprietario
 
 Dichiara la posizione della Sua organizzazione ai fini dell'IVA. La scelta stabilisce quale numero richiedono i Suoi documenti.
 
+
 ![](assets/help/images/user-money-vat-regime--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7524,13 +8445,17 @@ Dichiara la posizione della Sua organizzazione ai fini dell'IVA. La scelta stabi
 
 **Vedi anche:** [Partita IVA](help:user.money.vat.number) · [Numero di registrazione](help:user.money.legal.legal-id)
 
+
 ### Inversione contabile per imprese UE
 
 **Destinatari:** Proprietario
 
 Quando applica l'IVA e fattura a un'impresa di un altro Paese dell'UE, l'imposta può essere dovuta dal cliente.
 
+
 ![](assets/help/images/user-money-vat-reverse-charge--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7545,6 +8470,7 @@ Quando applica l'IVA e fattura a un'impresa di un altro Paese dell'UE, l'imposta
 - L'opzione compare solo per il regime di soggetto IVA.
 
 **Vedi anche:** [Trattamento IVA di un membro](help:user.members.vat-treatment)
+
 
 ### Verifica della partita IVA (VIES)
 
@@ -7567,6 +8493,7 @@ Prima di applicare l'inversione contabile a un servizio generico per un'impresa 
 
 **Vedi anche:** [Inversione contabile per imprese UE](help:user.money.vat.reverse-charge) · [Luogo della prestazione di un servizio](help:user.money.services.supply)
 
+
 ### Elenchi riepilogativi (Intrastat servizi)
 
 **Destinatari:** Proprietario
@@ -7588,13 +8515,17 @@ Ogni mese in cui applica l'inversione contabile a servizi per imprese di altri P
 
 **Vedi anche:** [Verifica della partita IVA (VIES)](help:user.money.vat.vies) · [Inversione contabile per imprese UE](help:user.money.vat.reverse-charge)
 
+
 ### Quando l'IVA diventa esigibile
 
 **Destinatari:** Proprietario
 
 L'IVA di ogni fattura diventa esigibile il giorno che fissa la legge del suo Paese: all'incasso, all'esecuzione della prestazione o alla fattura. Lei mantiene questa regola o sceglie l'opzione che il suo Paese consente.
 
+
 ![](assets/help/images/user-money-vat-due--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7612,13 +8543,17 @@ L'IVA di ogni fattura diventa esigibile il giorno che fissa la legge del suo Pae
 
 **Vedi anche:** [Preparare la dichiarazione IVA](help:user.money.vat.declaration)
 
+
 ### Conto IVA
 
 **Destinatari:** Proprietario
 
 Il Suo commercialista vuole che l'IVA incassata sia registrata su un conto preciso.
 
+
 ![](assets/help/images/user-money-vat-account--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7632,13 +8567,17 @@ Il Suo commercialista vuole che l'IVA incassata sia registrata su un conto preci
 
 **Vedi anche:** [Esportazioni contabili](help:user.invoicing.accounting-export)
 
+
 ### Partita IVA
 
 **Destinatari:** Proprietario
 
 Il Suo numero di identificazione IVA compare sulle Sue fatture e fatture elettroniche.
 
+
 ![](assets/help/images/user-money-vat-number--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7653,13 +8592,17 @@ Il Suo numero di identificazione IVA compare sulle Sue fatture e fatture elettro
 
 **Vedi anche:** [Numero di registrazione](help:user.money.legal.legal-id)
 
+
 ### Motivo del mancato addebito dell'IVA
 
 **Destinatari:** Proprietario
 
 Quando non si applica l'IVA, la legge di solito vuole che il motivo sia stampato sulla fattura.
 
+
 ![](assets/help/images/user-money-vat-exemption-reason--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7675,13 +8618,17 @@ Quando non si applica l'IVA, la legge di solito vuole che il motivo sia stampato
 
 **Vedi anche:** [Regime IVA](help:user.money.vat.regime)
 
+
 ### Numero di registrazione
 
 **Destinatari:** Proprietario
 
 Se è fuori dal campo di applicazione dell'IVA, il Suo numero di registrazione La identifica sulle fatture elettroniche.
 
+
 ![](assets/help/images/user-money-legal-legal-id--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7696,13 +8643,17 @@ Se è fuori dal campo di applicazione dell'IVA, il Suo numero di registrazione L
 
 **Vedi anche:** [Registro delle imprese](help:user.money.legal.registration)
 
+
 ### Indirizzo strutturato
 
 **Destinatari:** Proprietario
 
 Una fattura elettronica richiede il Suo indirizzo in parti separate, non come un unico blocco di testo.
 
+
 ![](assets/help/images/user-money-legal-address--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7717,13 +8668,17 @@ Una fattura elettronica richiede il Suo indirizzo in parti separate, non come un
 
 **Vedi anche:** [Indirizzo dell'intestazione](help:user.workspace.settings.address)
 
+
 ### Impostare le aliquote
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Elenca le aliquote IVA che le Sue fatture possono usare. Ciò che pagano i membri non cambia: i prezzi comprendono l'IVA e l'imposta ne viene estratta.
 
+
 ![](assets/help/images/user-money-vat-rates--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7742,13 +8697,17 @@ Elenca le aliquote IVA che le Sue fatture possono usare. Ciò che pagano i membr
 
 **Vedi anche:** [Gruppi IVA](help:user.money.vat.groups) · [Modifica per legge](help:user.money.vat.change-by-law)
 
+
 ### Gruppi IVA
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Un gruppo dice di che tipo di aliquota si tratta, così la fattura la colloca nella categoria giusta.
 
+
 ![](assets/help/images/user-money-vat-groups.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7763,6 +8722,7 @@ Un gruppo dice di che tipo di aliquota si tratta, così la fattura la colloca ne
 - Una riga fuori dall'IVA, come una cauzione rimborsabile, non può condividere un documento con righe tassate; la emetta a parte.
 
 **Vedi anche:** [Impostare le aliquote](help:user.money.vat.rates)
+
 
 ### Il rendiconto svizzero: cifre 205 e 383
 
@@ -7786,13 +8746,17 @@ Il Suo spazio è in Svizzera, e vuole le prestazioni per cui ha optato e l'impos
 
 **Vedi anche:** [Preparare la dichiarazione IVA](help:user.money.vat.declaration) · [L'IVA di una spesa](help:user.money.expenses.vat)
 
+
 ### Modificare un'aliquota per legge
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Un'aliquota cambia a partire da una data. Le operazioni passate conservano il vecchio valore; quello nuovo si applica da quel giorno.
 
+
 ![](assets/help/images/user-money-vat-change-by-law.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7808,13 +8772,17 @@ Un'aliquota cambia a partire da una data. Le operazioni passate conservano il ve
 
 **Vedi anche:** [Impostare le aliquote](help:user.money.vat.rates)
 
+
 ### Preparare la dichiarazione IVA
 
 **Destinatari:** Proprietario
 
 Vuole l'IVA di un periodo calcolata dalle Sue fatture e dagli incassi, pronta da presentare all'amministrazione finanziaria o da consegnare al Suo commercialista. Chi legge le finanze apre la pagina, legge le dichiarazioni ed esporta i loro file; solo il proprietario prepara e presenta una dichiarazione.
 
+
 ![](assets/help/images/user-money-vat-declaration.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7838,6 +8806,7 @@ Vuole l'IVA di un periodo calcolata dalle Sue fatture e dagli incassi, pronta da
 - È un ausilio alla presentazione, non una consulenza fiscale. La verifichi sulla Sua contabilità prima di presentarla.
 
 **Vedi anche:** [Quando l'IVA diventa esigibile](help:user.money.vat.due) · [Esportazioni contabili](help:user.invoicing.accounting-export)
+
 
 ### Fatture che mancano nella dichiarazione IVA
 
@@ -7866,13 +8835,17 @@ Vuole che ogni fattura fornitore approvata conti nella dichiarazione IVA. DesKil
 
 **Vedi anche:** [Preparare la dichiarazione IVA](help:user.money.vat.declaration) · [Compilare una fattura fornitore](help:user.money.purchases.bill-form)
 
+
 ### La piattaforma di fatturazione elettronica
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Indica a DesKilo dove inviare le Sue fatture come file leggibili dalle macchine.
 
+
 ![](assets/help/images/user-money-einvoice-overview--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7886,9 +8859,10 @@ Indica a DesKilo dove inviare le Sue fatture come file leggibili dalle macchine.
 - Il token è conservato sul server e non viene mai più mostrato.
 - Il file valido è una fattura EN 16931. Se il Suo Paese richieda una piattaforma, e quale, lo confermi con il Suo commercialista.
 - Inviare il file è il secondo di tre passi: veda [Che cosa emette l'app e che cosa resta al Suo commercialista](help:user.invoicing.scope).
-- In Italia, Spagna, Polonia e Romania nessuna fattura reale viene emessa prima che l'operatore dell'installazione abbia registrato l'autorizzazione di produzione della piattaforma nazionale (in Italia lo SdI): il suo riferimento e il suo giorno, in **Canali nazionali di fatturazione elettronica** nella sua pagina **I miei spazi**. Verifichi prima la connessione: **Inviare un documento di prova** nel passo fatturazione elettronica della guida di configurazione: la proforma del mese in corso di un membro, con un numero di prova, va all'ambiente di prova della piattaforma con le sue credenziali di prova. Nulla viene emesso, numerato o registrato. Quando la piattaforma lo accetta, il passo dice che la prova è accettata; non apre l'emissione reale. Nuove credenziali o un'altra identità del venditore richiedono una nuova prova e una nuova registrazione. Uno spazio che già emetteva su una prova continua a emettere finché l'operatore non registra la sua autorizzazione.
+- In Italia, Spagna, Polonia e Romania nessuna fattura reale viene emessa prima che l'operatore dell'installazione abbia registrato l'autorizzazione di produzione della piattaforma nazionale (in Italia lo SdI): il suo riferimento e il suo giorno, in **Canali nazionali di fatturazione elettronica**, che l'operatore trova nei tre puntini di [I miei posti](app:/me/spaces). Verifichi prima la connessione: **Inviare un documento di prova** nel passo fatturazione elettronica della guida di configurazione: la proforma del mese in corso di un membro, con un numero di prova, va all'ambiente di prova della piattaforma con le sue credenziali di prova. Nulla viene emesso, numerato o registrato. Quando la piattaforma lo accetta, il passo dice che la prova è accettata; non apre l'emissione reale. Nuove credenziali o un'altra identità del venditore richiedono una nuova prova e una nuova registrazione. Uno spazio che già emetteva su una prova continua a emettere finché l'operatore non registra la sua autorizzazione.
 
 **Vedi anche:** [Inviare una fattura elettronica](help:user.money.einvoice.send) · [Identità legale](help:user.money.legal.identity)
+
 
 ### URL di caricamento
 
@@ -7896,7 +8870,10 @@ Indica a DesKilo dove inviare le Sue fatture come file leggibili dalle macchine.
 
 L'indirizzo al quale la Sua piattaforma riceve le fatture.
 
+
 ![](assets/help/images/user-money-einvoice-endpoint--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7910,13 +8887,17 @@ L'indirizzo al quale la Sua piattaforma riceve le fatture.
 
 **Vedi anche:** [Token o credenziale](help:user.money.einvoice.token)
 
+
 ### Token o credenziale
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Il segreto che dimostra alla piattaforma che il caricamento è Suo.
 
+
 ![](assets/help/images/user-money-einvoice-token--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7931,13 +8912,17 @@ Il segreto che dimostra alla piattaforma che il caricamento è Suo.
 
 **Vedi anche:** [Header di autenticazione](help:user.money.einvoice.auth-header)
 
+
 ### Header di autenticazione
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Il nome dell'header che trasporta il token.
 
+
 ![](assets/help/images/user-money-einvoice-auth-header--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7951,13 +8936,17 @@ Il nome dell'header che trasporta il token.
 
 **Vedi anche:** [Nome del campo file](help:user.money.einvoice.file-field)
 
+
 ### Nome del campo file
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Il nome del campo del modulo che trasporta il file della fattura.
 
+
 ![](assets/help/images/user-money-einvoice-file-field--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7971,13 +8960,17 @@ Il nome del campo del modulo che trasporta il file della fattura.
 
 **Vedi anche:** [URL di caricamento](help:user.money.einvoice.endpoint)
 
+
 ### Servizio di recapito al cliente
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Il Suo cliente può ricevere le fatture altrove che su una piattaforma governativa: il proprio punto di accesso Peppol, un portale o un servizio di caricamento concordato.
 
+
 ![](assets/help/images/user-money-einvoice-customer-delivery--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -7991,13 +8984,17 @@ Il Suo cliente può ricevere le fatture altrove che su una piattaforma governati
 
 **Vedi anche:** [Inviare una fattura elettronica](help:user.money.einvoice.send)
 
+
 ### Endpoint e token UAT
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Vuole fare una prova prima di inviare fatture reali.
 
+
 ![](assets/help/images/user-money-einvoice-uat--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -8012,13 +9009,17 @@ Vuole fare una prova prima di inviare fatture reali.
 
 **Vedi anche:** [Endpoint e token Dev](help:user.money.einvoice.dev)
 
+
 ### Endpoint e token Dev
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Un secondo endpoint di prova, per lo sviluppo.
 
+
 ![](assets/help/images/user-money-einvoice-dev--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -8031,6 +9032,7 @@ Un secondo endpoint di prova, per lo sviluppo.
 - Stesse regole dell'UAT. L'invio reale va sempre all'endpoint di produzione.
 
 **Vedi anche:** [Endpoint e token UAT](help:user.money.einvoice.uat)
+
 
 ### Inviare una fattura elettronica
 
@@ -8053,13 +9055,17 @@ Vuole consegnare una fattura emessa nella sua forma leggibile dalle macchine.
 
 **Vedi anche:** [La piattaforma di fatturazione elettronica](help:user.money.einvoice.overview) · [La schermata Fatturazione](help:user.invoicing.hub)
 
+
 ### Il modello PDF della fattura
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Vuole che le Sue fatture Le somiglino: logo, impaginazione, testi.
 
+
 ![](assets/help/images/user-money-reports-invoice-template.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -8075,13 +9081,17 @@ Vuole che le Sue fatture Le somiglino: logo, impaginazione, testi.
 
 **Vedi anche:** [L'editor dei report](help:user.money.reports.editor)
 
+
 ### L'editor dei report
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Progetta un documento su una pagina, invece di scrivere codice.
 
+
 ![](assets/help/images/user-money-reports-editor.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -8100,13 +9110,17 @@ Progetta un documento su una pagina, invece di scrivere codice.
 
 **Vedi anche:** [Modelli e preimpostazioni](help:user.money.reports.presets) · [Lingue](help:user.money.reports.languages)
 
+
 ### Modelli già pronti
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Parte da un modello finito e cambia ciò che desidera.
 
+
 ![](assets/help/images/user-money-reports-presets.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -8122,13 +9136,17 @@ Parte da un modello finito e cambia ciò che desidera.
 
 **Vedi anche:** [L'editor dei report](help:user.money.reports.editor)
 
+
 ### Un modello per lingua
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 I Suoi membri leggono i loro documenti nella propria lingua.
 
+
 ![](assets/help/images/user-money-reports-languages--f.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -8143,15 +9161,21 @@ I Suoi membri leggono i loro documenti nella propria lingua.
 
 **Vedi anche:** [Lingua dello spazio](help:user.workspace.settings.language)
 
+
 ### La schermata Fatturazione
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Apre la fatturazione e vede cosa le è dovuto, cosa resta da fare e le fatture di ogni cliente.
 
+
 ![](assets/help/images/user-invoicing-hub--tasks.en.b37e2c0fb.jpg)
 
+
+
 *Da fare*
+
+
 
 **Passaggi**
 
@@ -8173,15 +9197,21 @@ Apre la fatturazione e vede cosa le è dovuto, cosa resta da fare e le fatture d
 
 **Vedi anche:** [Fatturare il mese](help:user.invoicing.month) · [Seguire una fattura](help:user.invoicing.open)
 
+
 ### Fatturare il mese
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Il mese appena concluso ha clienti ancora da fatturare, e lei li fattura in una volta.
 
+
 ![](assets/help/images/user-invoicing-month--review.en.b37e2c0fb.jpg)
 
+
+
 *Da completare*
+
+
 
 **Passaggi**
 
@@ -8200,13 +9230,17 @@ Il mese appena concluso ha clienti ancora da fatturare, e lei li fattura in una 
 
 **Vedi anche:** [La schermata Fatturazione](help:user.invoicing.hub) · [Pagare una nota di credito](help:user.invoicing.refunds)
 
+
 ### Emettere una fattura
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Fattura un mese a un membro.
 
+
 ![](assets/help/images/user-invoicing-new-invoice.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -8224,6 +9258,7 @@ Fattura un mese a un membro.
 - Una fattura emessa è firmata e immutabile.
 
 **Vedi anche:** [L'assistente di chiusura mensile](help:user.invoicing.wizard)
+
 
 ### Seguire un progetto cliente
 
@@ -8257,6 +9292,7 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 
 **Vedi anche:** [Emettere una fattura](help:user.invoicing.new-invoice)
 
+
 ### Pianificare un progetto
 
 **Destinatari:** Proprietario · Amministratore fatturazione
@@ -8279,15 +9315,21 @@ Vuole sapere quando un progetto può finire e quale attività lo decide. La pian
 
 **Vedi anche:** [Seguire un progetto cliente](help:user.invoicing.projects) · [Giorno, settimana, mese ed elenco nel Calendario](help:user.reserve.calendar-views)
 
+
 ### Seguire una fattura
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Apre una fattura e vede a che punto è, cosa è successo e l'unica cosa da fare ora.
 
+
 ![](assets/help/images/user-invoicing-open--history.en.b37e2c0fb.jpg)
 
+
+
 *Cosa è successo*
+
+
 
 **Passaggi**
 
@@ -8314,15 +9356,21 @@ Apre una fattura e vede a che punto è, cosa è successo e l'unica cosa da fare 
 
 **Vedi anche:** [Condividere i solleciti](help:user.invoicing.reminders) · [Abbinare un pagamento ricevuto](help:user.invoicing.payments)
 
+
 ### Condividere i solleciti
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Nel suo spazio i solleciti si condividono a mano, e alcuni sono dovuti.
 
+
 ![](assets/help/images/user-invoicing-reminders--queue.en.b37e2c0fb.jpg)
 
+
+
 *Solleciti da condividere*
+
+
 
 **Passaggi**
 
@@ -8341,19 +9389,28 @@ Nel suo spazio i solleciti si condividono a mano, e alcuni sono dovuti.
 
 **Vedi anche:** [Regole di sollecito](help:user.money.reminders.rules) · [Solleciti automatici](help:user.money.reminders.automatic)
 
+
 ### Abbinare un pagamento ricevuto
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Un pagamento è già sul conto del cliente, per esempio dall'estratto conto, e lei indica quali fatture paga. Per registrare il denaro che arriva per una fattura, usi **Pagamento ricevuto** sulla fattura: vedere [Seguire una fattura](help:user.invoicing.open).
 
+
 ![](assets/help/images/user-invoicing-payments--payment.en.b37e2c0fb.jpg)
+
+
 
 *Pagamenti da abbinare*
 
+
 ![](assets/help/images/user-invoicing-payments--assignment.en.b37e2c0fb.jpg)
 
+
+
 *Assegna alle fatture*
+
+
 
 **Passaggi**
 
@@ -8373,15 +9430,21 @@ Un pagamento è già sul conto del cliente, per esempio dall'estratto conto, e l
 
 **Vedi anche:** [Seguire una fattura](help:user.invoicing.open) · [La pagina di un cliente e il suo estratto conto](help:user.invoicing.customer)
 
+
 ### Pagare una nota di credito
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 L'attività deve del denaro a un cliente per una nota di credito, e lei registra che gli è stato rimborsato.
 
+
 ![](assets/help/images/user-invoicing-refunds--refund.en.b254ff59b.jpg)
 
+
+
 *L’attività deve questo rimborso*
+
+
 
 **Passaggi**
 
@@ -8396,19 +9459,28 @@ L'attività deve del denaro a un cliente per una nota di credito, e lei registra
 
 **Vedi anche:** [Fatturare il mese](help:user.invoicing.month)
 
+
 ### La pagina di un cliente e il suo estratto conto
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Vuole tutto su un cliente: cosa deve, le sue fatture e un estratto conto da inviargli.
 
+
 ![](assets/help/images/user-invoicing-customer--balance.en.b37e2c0fb.jpg)
+
+
 
 *Deve*
 
+
 ![](assets/help/images/user-invoicing-customer--story.en.b37e2c0fb.jpg)
 
+
+
 *Storia*
+
+
 
 **Passaggi**
 
@@ -8425,13 +9497,17 @@ Vuole tutto su un cliente: cosa deve, le sue fatture e un estratto conto da invi
 
 **Vedi anche:** [Abbinare un pagamento ricevuto](help:user.invoicing.payments)
 
+
 ### L'assistente di chiusura mensile
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Un unico percorso guidato per la routine del denaro: emettere, inviare, sollecitare, registrare i pagamenti, abbinare e chiudere.
 
+
 ![](assets/help/images/user-invoicing-wizard.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -8448,13 +9524,17 @@ Un unico percorso guidato per la routine del denaro: emettere, inviare, sollecit
 
 **Vedi anche:** [La schermata Fatturazione](help:user.invoicing.hub) · [Raggruppare le fatture](help:user.invoicing.settlement)
 
+
 ### Raggruppare le fatture in una sola
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Un membro ha più fatture aperte e dovrebbe pagarne una sola.
 
+
 ![](assets/help/images/user-invoicing-settlement.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -8469,13 +9549,17 @@ Un membro ha più fatture aperte e dovrebbe pagarne una sola.
 
 **Vedi anche:** [Fatture aperte](help:user.invoicing.open)
 
+
 ### Ripartire una spesa condivisa
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Un costo condiviso dalla comunità viene diviso tra i membri.
 
+
 ![](assets/help/images/user-invoicing-shared-expense.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -8491,13 +9575,17 @@ Un costo condiviso dalla comunità viene diviso tra i membri.
 
 **Vedi anche:** [L'assistente di chiusura mensile](help:user.invoicing.wizard)
 
+
 ### Regole di sollecito
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Decide quando e con quale frequenza si sollecita una fattura scaduta.
 
+
 ![](assets/help/images/user-money-reminders-rules.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -8512,13 +9600,17 @@ Decide quando e con quale frequenza si sollecita una fattura scaduta.
 
 **Vedi anche:** [Solleciti automatici](help:user.money.reminders.automatic) · [Condizioni di pagamento](help:user.money.legal.payment-terms)
 
+
 ### Solleciti automatici
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Vuole che i solleciti partano da soli.
 
+
 ![](assets/help/images/user-money-reminders-automatic.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -8536,13 +9628,17 @@ Vuole che i solleciti partano da soli.
 
 **Vedi anche:** [Regole di sollecito](help:user.money.reminders.rules)
 
+
 ### Il registro fatture
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Tutte le fatture in un unico elenco ordinabile.
 
+
 ![](assets/help/images/user-invoicing-register.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -8556,6 +9652,7 @@ Tutte le fatture in un unico elenco ordinabile.
 - L'esportazione contabile parte da qui.
 
 **Vedi anche:** [Esportazioni contabili](help:user.invoicing.accounting-export)
+
 
 ### I suoi registri contabili
 
@@ -8580,13 +9677,17 @@ Il software del suo commercialista conosce i suoi registri con codici propri, e 
 
 **Vedi anche:** [Esportazioni contabili](help:user.invoicing.accounting-export)
 
+
 ### Esportazioni contabili
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Consegna al Suo commercialista le fatture e i pagamenti dell'anno.
 
+
 ![](assets/help/images/user-invoicing-accounting-export.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -8604,6 +9705,7 @@ Consegna al Suo commercialista le fatture e i pagamenti dell'anno.
 - I documenti dell'archivio dell'esercizio sono stampati con il suo modello di fattura. Se il modello non si può leggere, nessun archivio viene salvato, e **Riprova** ricomincia.
 
 **Vedi anche:** [Conto IVA](help:user.money.vat.account) · [Il registro fatture](help:user.invoicing.register)
+
 
 ### Il periodo quadra?
 
@@ -8630,6 +9732,7 @@ Prima che le cifre arrivino al Suo commercialista, vede se un periodo quadra: qu
 
 **Vedi anche:** [Esportazioni contabili](help:user.invoicing.accounting-export) · [Trasferimenti](help:user.invoicing.transfers)
 
+
 ### Trasferimenti: il collegamento digitale con il Suo sistema contabile
 
 **Destinatari:** Proprietario · Amministratore fatturazione
@@ -8649,6 +9752,7 @@ Tiene i Suoi registri IVA in un altro sistema contabile e deve mostrare come vi 
 - Un elenco vuoto dice «In questo periodo non è stato consegnato né inviato nulla.»
 
 **Vedi anche:** [Esportazioni contabili](help:user.invoicing.accounting-export) · [Dove sono conservate le scritture](help:user.invoicing.records-location)
+
 
 ### Collegare i vostri record al sistema contabile
 
@@ -8672,6 +9776,7 @@ Consegna documenti a Pennylane o a Business Central, e l'altro sistema deve sape
 
 **Vedi anche:** [Trasferimenti: il collegamento digitale con il Suo sistema contabile](help:user.invoicing.transfers)
 
+
 ### La contabilità
 
 **Destinatari:** Proprietario · Amministratore fatturazione
@@ -8693,6 +9798,7 @@ Tiene i conti in DesKilo, o li tiene il suo commercialista, e vuole i file dell�
 - Quando un tipo di scrittura usa un conto, codice, tipo e registrazioni non cambiano. Un conto senza tipo di scrittura si può eliminare.
 - Una modifica vale dal suo giorno e non riscrive nulla di precedente.
 
+
 ### Dove sono conservate le scritture
 
 **Destinatari:** Proprietario · Amministratore fatturazione · Operatore
@@ -8712,6 +9818,7 @@ Alcuni paesi stabiliscono dove un'impresa conserva i suoi libri, e vuole sapere 
 - Un archivio britannico, irlandese, canadese o statunitense contiene le sue tabelle con un `tables/README.txt` che descrive in inglese ogni tabella e colonna, e dice dove sono conservate le scritture.
 
 **Vedi anche:** [Trasferimenti: il collegamento digitale con il Suo sistema contabile](help:user.invoicing.transfers)
+
 
 ### Fermare il nuovo lavoro contabile
 
@@ -8733,6 +9840,7 @@ Vuole che i connettori contabili non accettino più nuovo lavoro, per esempio qu
 - Senza una decisione propria, la scheda segue l'impostazione dei connettori contabili.
 
 **Vedi anche:** [Esportazioni contabili](help:user.invoicing.accounting-export)
+
 
 ### Analisi aziendale
 
@@ -8759,6 +9867,7 @@ Guarda come funziona lo spazio.
 
 **Vedi anche:** [La schermata Fatturazione](help:user.invoicing.hub)
 
+
 ### Costi, scadenze e costi condivisi nell'analisi
 
 **Destinatari:** Proprietario · Amministratore fatturazione
@@ -8783,6 +9892,7 @@ Vuole il lato acquisti dell'analisi: ciò che lo spazio ha speso, deve ancora e 
 
 **Vedi anche:** [Analisi aziendale](help:user.invoicing.bi) · [Il registro delle attrezzature](help:user.money.purchases.equipment)
 
+
 ## Avanzate
 
 **Destinatari:** Proprietario · Operatore
@@ -8798,13 +9908,17 @@ In questo capitolo:
 - [Piattaforme](help:user.advanced.platforms) · [Dettagli per l'assistenza](help:user.advanced.support) · [Quando qualcosa non funziona](help:user.advanced.troubleshooting)
 - [Le parole dell'app](help:user.advanced.glossary) · [Accessibilità e tastiera](help:user.advanced.accessibility) · [Altro aiuto](help:user.advanced.help)
 
+
 ### Uno spazio ha due lati
 
 **Destinatari:** Proprietario
 
 Vuole un posto dove provare senza toccare le prenotazioni e le fatture reali. Uno spazio può essere una coppia: un lato di prova e un lato reale, con lo stesso nome.
 
+
 ![](assets/help/images/user-advanced-environments.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -8821,6 +9935,7 @@ Vuole un posto dove provare senza toccare le prenotazioni e le fatture reali. Un
 
 **Vedi anche:** [Entrare in un lato](help:user.advanced.enter-environment) · [Uno spazio di prova](help:user.advanced.test-space)
 
+
 ### Entrare nel lato reale o in quello di prova
 
 **Destinatari:** Tutti
@@ -8829,17 +9944,18 @@ Vuole aprire uno spazio dal lato che Le serve. Il Suo account vede entrambi i la
 
 **Passaggi**
 
-1. Apra [Io](app:/me) e trovi lo spazio sotto **I miei spazi**.
-2. Tocchi **Apri spazio** per il lato reale, oppure **Spazio di prova** per il lato su cui esercitarsi.
+1. Apra [I miei posti](app:/me/spaces) e trovi l'attività.
+2. Tocchi **Apri** per il lato reale, oppure **Apri l'attività di prova** per il lato su cui esercitarsi.
 3. Oppure apra [Profili](app:/profiles): la coppia è una sola scheda. La tocchi, poi **Scegli un ambiente** tra **DEV** e **PROD**.
 
 **Da sapere**
 
 - Un lato in cui non può entrare è in grigio e non fa nulla.
 - Chi è membro del lato reale è sempre membro anche del lato di prova.
-- Il pulsante di prova riporta il suggerimento «Spazio di prova: prenotazioni e fatture di prova»; quello reale «Prenotazioni e fatture reali».
+- Le prenotazioni e le fatture del lato di prova servono per esercitarsi. **Io** segnala ogni attività con dati di prova e non conta mai le sue fatture in ciò che Lei deve.
 
 **Vedi anche:** [Chi può distribuire](help:user.advanced.deploy-permissions)
+
 
 ### A che cosa serve uno spazio di prova
 
@@ -8849,7 +9965,7 @@ Sta per cambiare prezzi, regole o la piantina e vuole vedere prima l'effetto. Lo
 
 **Passaggi**
 
-1. Entri nel lato di prova con **Spazio di prova**.
+1. Entri nel lato di prova con **Apri l'attività di prova**, in [I miei posti](app:/me/spaces).
 2. Configuri, importi un file dello spazio, inviti un collega, emetta una fattura di prova, sposti i posti, stampi.
 3. Quando tutto è a posto, [lo distribuisca sul lato reale](help:user.advanced.deploy).
 
@@ -8864,6 +9980,7 @@ Sta per cambiare prezzi, regole o la piantina e vuole vedere prima l'effetto. Lo
 - Quando invita qualcuno, può scegliere se raggiunge anche lo spazio di produzione: **Spazio di prova** o **Spazio di produzione**. In ogni caso la persona entra nello spazio di prova.
 
 **Vedi anche:** [Uno spazio ha due lati](help:user.advanced.environments)
+
 
 ### Chi può distribuire ed entrare in produzione
 
@@ -8884,6 +10001,7 @@ Decide chi può toccare il lato reale. Lo controllano tre permessi nella matrice
 - Un ruolo entra nel lato di produzione solo finché possiede **Entrare nello spazio di produzione**: altrimenti un invito o un'adesione alla produzione viene rifiutato e l'app ne spiega il motivo.
 
 **Vedi anche:** [La matrice dei ruoli](help:user.roles.matrix) · [Distribuire tra i lati](help:user.advanced.deploy)
+
 
 ### Distribuire tra i due lati
 
@@ -8909,6 +10027,7 @@ Ha messo a punto la configurazione su un lato e vuole che l'altro la riceva.
 
 **Vedi anche:** [Chi può distribuire](help:user.advanced.deploy-permissions)
 
+
 ### Situazione dello spazio e archivio dell'esercizio
 
 **Destinatari:** Proprietario · Amministratore · Amministratore fatturazione
@@ -8929,6 +10048,7 @@ Vuole un colpo d'occhio su ciò che lo spazio ha fatturato e incassato, e un fil
 
 **Vedi anche:** [Report dello spazio](help:user.workspace.export.workspace-report)
 
+
 ### Gestire il proprio server
 
 **Destinatari:** Operatore · Proprietario
@@ -8939,15 +10059,16 @@ Vuole i dati della Sua comunità su un server che controlla, oppure appartiene a
 
 1. Legga come si configura un server in [Come gestire il proprio](help:user.backend.how).
 2. Su ogni dispositivo, indirizzi l'app verso di esso: [Il Suo server](help:user.backend.server).
-3. Controlli [Io](app:/me) → **Dove si trovano i miei spazi**: elenca i server usati da questo account.
+3. Controlli [Privacy e account](app:/me/account) → **Server collegati**: elenca i server usati da questo account.
 
 **Da sapere**
 
-- L'app punta a un solo server per l'accesso; **Questo dispositivo usa** indica quale. Gli altri server a cui appartiene compaiono sotto **Dove si trovano i miei spazi**.
+- L'app punta a un solo server per l'accesso; **Questo dispositivo usa** indica quale. Gli altri server a cui appartiene compaiono sotto **Server collegati**.
 - Un invito viene verificato solo sul proprio server, quindi si unisca a uno spazio mentre l'app punta al server che lo ha emesso.
 - Un operatore può attivare gli assistenti per l'intera installazione — veda [Approvazioni](help:user.advanced.assistants-approve).
 
 **Vedi anche:** [Il Suo server](help:user.backend.server)
+
 
 ### Quando un'installazione richiede un'app più recente
 
@@ -8971,6 +10092,7 @@ Un'installazione può stabilire che con essa si usi solo un'app più recente. Vu
 
 **Vedi anche:** [Gestire il proprio server](help:user.advanced.own-server) · [Piattaforme](help:user.advanced.platforms)
 
+
 ### Pubblicare una nuova versione: prima il server
 
 **Destinatari:** Operatore
@@ -8993,6 +10115,7 @@ Lei gestisce un'installazione e sta arrivando una nuova versione dell'app. Il se
 - Non alzi mai l'app più vecchia accettata nella migrazione che per prima richiede la nuova app: i tester di quell'installazione resterebbero bloccati appena viene applicata.
 
 **Vedi anche:** [Gestire il proprio server](help:user.advanced.own-server) · [Disponibilità delle app](help:user.advanced.app-availability)
+
 
 ### Disponibilità delle app
 
@@ -9018,13 +10141,17 @@ Lei gestisce l'installazione e registra da quando ogni app è disponibile su ogn
 
 **Vedi anche:** [Pubblicare una nuova versione: prima il server](help:user.advanced.releases)
 
+
 ### Assistenti: che cosa sono
 
 **Destinatari:** Tutti
 
 Un assistente di intelligenza artificiale come Claude o ChatGPT può controllare e prenotare per Lei in DesKilo. Agisce a Suo nome, solo negli spazi e per le azioni che approva.
 
+
 ![](assets/help/images/user-advanced-assistants-policy.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -9038,6 +10165,7 @@ Un assistente di intelligenza artificiale come Claude o ChatGPT può controllare
 - Sotto **Assistenti collegati** vede che cosa è collegato e può **Disconnetti**. **Il suo uso degli assistenti oggi** conta **Richieste**, **Rifiutate**, **Applicate** e **In attesa di convalida**.
 
 **Vedi anche:** [Collegare un assistente](help:user.advanced.assistants-connect)
+
 
 ### Collegare un assistente
 
@@ -9063,6 +10191,7 @@ Vuole che il Suo assistente lavori con le Sue prenotazioni e il Suo account.
 
 **Vedi anche:** [Approvazioni](help:user.advanced.assistants-approve)
 
+
 ### Approvazioni e conferme per gli assistenti
 
 **Destinatari:** Proprietario · Operatore
@@ -9085,6 +10214,7 @@ Gli assistenti sono approvati a livelli, così una persona non può attivarne un
 - In **Indirizzo del visitatore**, l'operatore indica quale intestazione della richiesta dà l'indirizzo di un visitatore della ricerca di disponibilità: **Dietro Cloudflare**, **Proxy proprio** o **Nessuna**. Il limite per visitatore legge solo quell'intestazione; con **Nessuna** vale solo il tetto di ogni attività.
 
 **Vedi anche:** [Che cosa possono fare gli assistenti](help:user.advanced.assistants-policy)
+
 
 ### Che cosa possono fare gli assistenti in uno spazio
 
@@ -9110,6 +10240,7 @@ Decide quali servizi uno spazio offre agli assistenti.
 
 **Vedi anche:** [Un interruttore di funzione](help:user.features.switch)
 
+
 ### Segnalazioni di errore
 
 **Destinatari:** Operatore
@@ -9132,6 +10263,7 @@ Gestisce l'installazione e vuole vedere che cosa è andato storto nelle app coll
 
 **Vedi anche:** [Inviare le segnalazioni di errore](help:user.privacy.error-reports)
 
+
 ### Diagnostica
 
 **Destinatari:** Operatore
@@ -9153,17 +10285,21 @@ Gestisce l'installazione e vuole vedere, in un solo posto, cosa è andato storto
 
 **Vedi anche:** [Segnalazioni di errore](help:user.advanced.error-reports)
 
+
 ### Il registratore di attività e le visite guidate
 
 **Destinatari:** Tutti
 
 Vuole mostrare a qualcuno come si svolge un'attività, o che La si guidi. Registri l'attività una volta, la trasformi in una guida e la segua passo dopo passo sull'app reale.
 
+
 ![](assets/help/images/user-advanced-wizard.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
-1. Apra la [Procedura guidata delle attività](app:/task-wizard): nel menu su uno schermo largo, oppure sotto **Avanzate** in [Io](app:/me).
+1. Apra l'[Assistente attività](app:/task-wizard): nel menu su uno schermo largo, oppure sotto **Aiuto** in [Privacy e account](app:/me/account).
 2. **Guide** contiene le Sue guide e quelle fornite con l'app, come **Prenota un posto**.
 3. **Registrazioni** elenca le attività che ha registrato e **Registra un'attività** ne avvia una nuova.
 4. **Strumenti** apre un file di attività senza account.
@@ -9176,13 +10312,17 @@ Vuole mostrare a qualcuno come si svolge un'attività, o che La si guidi. Regist
 
 **Vedi anche:** [Registrare un'attività](help:user.advanced.recorder-record) · [Seguire una guida](help:user.advanced.guide-play)
 
+
 ### Registrare un'attività
 
 **Destinatari:** Tutti
 
 Vuole catturare ciò che fa, perché diventi un documento o una guida.
 
+
 ![](assets/help/images/user-advanced-record.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -9201,6 +10341,7 @@ Vuole catturare ciò che fa, perché diventi un documento o una guida.
 
 **Vedi anche:** [Riservatezza delle registrazioni](help:user.advanced.recorder-privacy)
 
+
 ### Rivedere, modificare ed esportare una registrazione
 
 **Destinatari:** Tutti
@@ -9209,7 +10350,7 @@ Vuole controllare ciò che è stato catturato prima di condividerlo.
 
 **Passaggi**
 
-1. Nella [Procedura guidata delle attività](app:/task-wizard), tocchi una registrazione sotto **Registrazioni**.
+1. Nell'[Assistente attività](app:/task-wizard), tocchi una registrazione sotto **Registrazioni**.
 2. Legga i passaggi. Tocchi **Escludi dall'esportazione** su ogni passaggio che non vuole; **Reinserisci** lo riporta.
 3. Guardi **Cosa conterrà il file**.
 4. Scelga **Esporta un file**, **Esporta un pacchetto dell'attività** o **Esporta come documento Word**.
@@ -9223,6 +10364,7 @@ Vuole controllare ciò che è stato catturato prima di condividerlo.
 
 **Vedi anche:** [Creare una guida](help:user.advanced.guide-make)
 
+
 ### Creare una guida da una registrazione
 
 **Destinatari:** Tutti
@@ -9231,7 +10373,7 @@ Vuole che altri seguano un'attività che ha registrato.
 
 **Passaggi**
 
-1. Nella [Procedura guidata delle attività](app:/task-wizard), tocchi **Crea una guida** accanto a una registrazione. Oppure scelga **Aggiungi una guida** → **Da una delle mie registrazioni** o **Da un file o pacchetto di attività**.
+1. Nell'[Assistente attività](app:/task-wizard), tocchi **Crea una guida** accanto a una registrazione. Oppure scelga **Aggiungi una guida** → **Da una delle mie registrazioni** o **Da un file o pacchetto di attività**.
 2. Controlli la bozza. Ogni passaggio è scritto come lo vedrà il lettore.
 3. Le dia un nome sotto **Nome della guida**.
 4. Tocchi **Aggiungi alle mie guide**.
@@ -9246,6 +10388,7 @@ Vuole che altri seguano un'attività che ha registrato.
 
 **Vedi anche:** [Modificare una guida](help:user.advanced.guide-edit)
 
+
 ### Seguire una guida
 
 **Destinatari:** Tutti
@@ -9254,7 +10397,7 @@ Vuole essere accompagnato in un'attività sulle schermate reali.
 
 **Passaggi**
 
-1. Nella [Procedura guidata delle attività](app:/task-wizard), tocchi **Avvia la guida** accanto a una delle guide.
+1. Nell'[Assistente attività](app:/task-wizard), tocchi **Avvia la guida** accanto a una delle guide.
 2. Un pannello mostra Passo 1 di … e che cosa fare, ad esempio «Tocca “Prenota”.» oppure «Compila “…”, poi esci dal campo.»
 3. Tocchi **Apri ed evidenzia** per andare alla schermata giusta e vedere il comando segnalato.
 4. Esegua il passaggio da sé. La guida se ne accorge e va avanti. Per un passaggio di sola lettura, tocchi **Fatto**.
@@ -9270,6 +10413,7 @@ Vuole essere accompagnato in un'attività sulle schermate reali.
 - La guida appartiene allo spazio in cui ha fatto il suo primo passaggio. In un altro si mette in pausa e li nomina entrambi; torni indietro e tocchi **Riprendi**. Si mette in pausa anche quando cambia l'account o quando il registratore di attività viene disattivato.
 
 **Vedi anche:** [Il menu circolare](help:user.advanced.guide-circle)
+
 
 ### Il menu circolare
 
@@ -9291,6 +10435,7 @@ Le serve tutto lo schermo per lavorare, ma vuole la guida a portata di mano. La 
 
 **Vedi anche:** [Seguire una guida](help:user.advanced.guide-play)
 
+
 ### Modificare o riparare una guida
 
 **Destinatari:** Tutti
@@ -9299,7 +10444,7 @@ Una guida si legge male, oppure un passaggio rimanda alla pagina sbagliata. La c
 
 **Passaggi**
 
-1. Nella [Procedura guidata delle attività](app:/task-wizard), tocchi **Modifica** accanto alla Sua guida.
+1. Nell'[Assistente attività](app:/task-wizard), tocchi **Modifica** accanto alla Sua guida.
 2. Su un passaggio, tocchi **Scrivi il testo** e digiti il Suo testo.
 3. Sotto **Destinazione del passaggio**, scelga la pagina a cui il passaggio si riferisce. Tocchi **Apri ed evidenzia** per verificare.
 4. Con i pulsanti di un passaggio può spostarlo su o giù, aggiungere una nota sotto, unirlo al passaggio successivo o eliminarlo. In **Se viene rifiutato** scriva che cosa fare in quel caso. **Annulla** ripristina l’ultima modifica.
@@ -9315,6 +10460,7 @@ Una guida si legge male, oppure un passaggio rimanda alla pagina sbagliata. La c
 - Una guida che nomina passaggi sconosciuti a questa versione si può leggere, non seguire.
 
 **Vedi anche:** [Creare una guida](help:user.advanced.guide-make)
+
 
 ### Che cosa conserva una registrazione
 
@@ -9336,6 +10482,7 @@ Vuole sapere esattamente che cosa non lascia traccia.
 - Condivida un file solo con chi può vedere ciò che ha inserito.
 
 **Vedi anche:** [Registrare un'attività](help:user.advanced.recorder-record)
+
 
 ### Lo spazio dimostrativo
 
@@ -9359,6 +10506,7 @@ Vuole dare un'occhiata prima di impegnarsi. La demo è uno spazio inventato, ape
 
 **Vedi anche:** [Modalità ripresa](help:user.advanced.filming)
 
+
 ### Modalità ripresa
 
 **Destinatari:** Proprietario
@@ -9379,6 +10527,7 @@ Deve mostrare il Suo spazio reale — in un video, in un'immagine o in un interv
 - Per un'immagine che non deve riguardare questo spazio, usi [la demo](help:user.advanced.demo).
 
 **Vedi anche:** [Un interruttore di funzione](help:user.features.switch)
+
 
 ### DesKilo sui Suoi dispositivi
 
@@ -9404,13 +10553,17 @@ Vuole usare DesKilo dove lavora. Lo stesso account e gli stessi dati La seguono.
 
 **Vedi anche:** [Il Suo badge](help:user.profile.settings.badge)
 
+
 ### Dettagli per l'assistenza
 
 **Destinatari:** Tutti
 
 Contatta l'assistenza e vuole inviare ciò che li aiuta, senza esporre nulla di privato.
 
+
 ![](assets/help/images/user-advanced-support.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -9428,6 +10581,7 @@ Contatta l'assistenza e vuole inviare ciò che li aiuta, senza esporre nulla di 
 
 **Vedi anche:** [Quando qualcosa non funziona](help:user.advanced.troubleshooting)
 
+
 ### Quando qualcosa non funziona
 
 **Destinatari:** Tutti
@@ -9437,7 +10591,7 @@ Qualcosa sembra sbagliato. Provi questi passaggi, in ordine.
 **Passaggi**
 
 1. Cerchi un messaggio sulla schermata; la maggior parte dice che cosa fare. «Qualcosa è andato storto. Riprova.» merita un nuovo tentativo.
-2. Verifichi di trovarsi sul lato che crede: **Spazio di prova** o **Apri spazio** in [Io](app:/me).
+2. Verifichi di trovarsi sul lato che crede: **Apri** o **Apri l'attività di prova** in [I miei posti](app:/me/spaces).
 3. Controlli [Funzionalità](app:/features): una funzione assente dal menu è di solito una funzione disattivata. Solo un proprietario può cambiarla.
 4. Controlli il server sotto [Il Suo server](help:user.backend.server): **Questo dispositivo usa** lo indica.
 5. Prepari i [Dettagli per l'assistenza](help:user.advanced.support) e li invii.
@@ -9450,6 +10604,7 @@ Qualcosa sembra sbagliato. Provi questi passaggi, in ordine.
 - Una guida bloccata su **In attesa del risultato…** significa che non è arrivata alcuna risposta: verifichi il risultato prima di riprovare.
 
 **Vedi anche:** [Dettagli per l'assistenza](help:user.advanced.support)
+
 
 ### Le parole dell'app
 
@@ -9482,6 +10637,7 @@ Le parole che incontra più spesso e che cosa significano qui.
 
 **Vedi anche:** [Terminologia](help:user.workspace.settings.wording)
 
+
 ### Accessibilità e tastiera
 
 **Destinatari:** Tutti
@@ -9502,6 +10658,7 @@ Vuole che l'app si adatti al Suo modo di lavorare.
 - Sul web e su un computer, una finestra ampia mostra il menu accanto al contenuto.
 
 **Vedi anche:** [Tema](help:user.profile.settings.theme) · [Lingua dell'app](help:user.profile.settings.language)
+
 
 ### Dove trovare altro aiuto
 
@@ -9526,6 +10683,7 @@ Vuole che l'app si adatti al Suo modo di lavorare.
 # Guida di avvio
 
 **DesKilo — costruisca il suo spazio, passo dopo passo.** Per chi sta per avviare un’attività con posti prenotabili (uno spazio di coworking, la sala di un’associazione, un ufficio condiviso) o senza posti (un ambulatorio, uno studio, un salone, un libero professionista, un’altra impresa di servizi) e vuole sapere che cosa è possibile, che cosa è necessario e in quale ordine.
+
 
 ## Come usare questa guida
 
@@ -9569,6 +10727,7 @@ Per cominciare è richiesto solo **Aprire**. Può fermarsi dopo qualsiasi livell
 - Un blocco che comincia con **Attenzione** segnala una decisione difficile da annullare e dice quando.
 - Questa guida non certifica mai nulla sul piano legale o fiscale: dice che cosa fa l’app e che cosa confermare con un commercialista.
 
+
 ## Iniziare dal tipo di attività
 
 La prima domanda della configurazione non riguarda né i piani né le tariffe: è **Che tipo di attività è?** La risposta decide quali passi incontra. Uno spazio di coworking, la sala di un’associazione o un ufficio condiviso ha posti da prenotare e attraversa tutti i passi. Un ambulatorio, uno studio, un salone, un libero professionista o un’altra impresa di servizi non ha posti e non incontra i passi che li riguardano. Questo capitolo mostra la domanda, ciò che un’attività senza posti non riceve e un esempio dal passo del tipo fino alla prima fattura.
@@ -9577,6 +10736,7 @@ In questo capitolo:
 - [Che tipo di attività è?](help:setup.kind.choose)
 - [Ciò che un’attività senza posti non riceve](help:setup.kind.without-places)
 - [Un esempio completo: un ambulatorio senza posti](help:setup.kind.example)
+
 
 ### Che tipo di attività è?
 
@@ -9619,6 +10779,7 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 
 **Vedi anche:** [Che tipo di attività è? (Guida utente)](help:user.workspace.settings.business-kind) · [Attivare o disattivare interi processi](help:user.features.processes)
 
+
 ### Ciò che un’attività senza posti non riceve
 
 **Destinatari:** Proprietario · Comproprietario
@@ -9650,6 +10811,7 @@ Gestisce un ambulatorio, uno studio, un salone, un’attività da libero profess
 
 **Vedi anche:** [Verificare il suo spazio](help:setup.place.check) · [Attivare o disattivare interi processi](help:user.features.processes)
 
+
 ### Un esempio completo: un ambulatorio senza posti
 
 **Destinatari:** Proprietario · Comproprietario
@@ -9674,6 +10836,7 @@ Vuole vedere una configurazione intera per un’attività senza posti, dal tipo 
 
 **Vedi anche:** [Denaro e imposte](help:setup.money.overview) · [Fatturare a mano o in automatico](help:setup.money.invoicing)
 
+
 ## Prima di iniziare
 
 Un po’ di preparazione le risparmia le due cose che costano di più in seguito: riscrivere tutto e prendere decisioni che non si possono più cambiare. Questo capitolo mostra che cosa fa DesKilo, che cosa serve davvero per aprire e che cosa tenere a portata di mano.
@@ -9687,13 +10850,17 @@ In questo capitolo:
 - [Decisioni difficili da annullare](help:setup.before.permanent)
 - [Chi fa che cosa](help:setup.before.who)
 
+
 ### Che cosa può fare DesKilo
 
 **Destinatari:** Proprietario · Comproprietario
 
 Vuole avere un quadro d’insieme prima di scegliere qualsiasi cosa. DesKilo raggruppa le sue funzionalità in nove processi; la schermata **Funzionalità** mostra una scheda per ogni processo con il suo stato.
 
+
 ![](assets/help/images/setup-before-processes.it.b8fa17aa9.jpg)
+
+
 
 *I nove processi, in parole semplici*
 
@@ -9716,6 +10883,7 @@ Vuole avere un quadro d’insieme prima di scegliere qualsiasi cosa. DesKilo rag
 - Le funzionalità contrassegnate come alpha chiedono il suo consenso quando le attiva. Quelle in beta portano un piccolo segno e non chiedono nulla.
 
 **Vedi anche:** [Attivare e disattivare le funzionalità](help:user.features.processes)
+
 
 ### Che cosa è necessario e che cosa è facoltativo
 
@@ -9753,13 +10921,17 @@ Ognuno di questi passaggi può essere messo da parte con **Più tardi** e ripres
 
 **Vedi anche:** [Verificare il suo spazio](help:setup.place.check) · [La scheda Primi passi e i suggerimenti](help:user.start.get-started)
 
+
 ### Uno spazio di prova o uno reale
 
 **Destinatari:** Proprietario · Comproprietario · Operatore
 
 Vuole provare senza conseguenze e poi gestire lo spazio reale. Uno spazio può essere di prova, reale oppure una coppia collegata con lo stesso nome.
 
+
 ![](assets/help/images/setup-before-environment.it.b03cfc0ae.jpg)
+
+
 
 | Opzione | La scelga quando | Che cosa succede |
 |---|---|---|
@@ -9775,13 +10947,17 @@ Vuole provare senza conseguenze e poi gestire lo spazio reale. Uno spazio può e
 
 **Vedi anche:** [Uno spazio ha due lati](help:user.advanced.environments) · [Creare uno spazio di lavoro](help:user.start.create) · [Uno spazio di prova](help:user.advanced.test-space)
 
+
 ### Partire da un modello o da zero
 
 **Destinatari:** Proprietario
 
 Vuole un vantaggio iniziale senza essere vincolato alle scelte di altri. Dove si prenotano posti, la schermata **La Sua planimetria** mostra ogni pianta come immagine. **Pianta vuota** viene per prima ed è quella scelta: la tenga per disegnare le Sue sale, oppure tocchi una pianta pronta come *Un piccolo spazio*. A un'attività senza posti non si chiede alcuna pianta.
 
+
 ![](assets/help/images/setup-before-template.it.b03cfc0ae.jpg)
+
+
 
 *I due modelli integrati*
 
@@ -9797,6 +10973,7 @@ Vuole un vantaggio iniziale senza essere vincolato alle scelte di altri. Dove si
 - Applicare un modello a uno spazio che ha già delle tariffe sostituisce le sue fasce di tariffa: lo usi su uno spazio nuovo.
 
 **Vedi anche:** [Creare uno spazio di lavoro](help:user.start.create)
+
 
 ### Che cosa preparare
 
@@ -9820,6 +10997,7 @@ Vuole avere i dati a portata di mano, così che la configurazione richieda minut
 - Faccia prima lo schizzo su carta. L’app disegna piani, sale, scrivanie e posti; è più veloce inserire una pianta a cui ha già pensato.
 
 **Vedi anche:** [Rispondere alle domande di configurazione nell'app](help:setup.features.profiles)
+
 
 ### Decisioni difficili da annullare
 
@@ -9847,6 +11025,7 @@ Vuole sapere su quali scelte rallentare. La maggior parte delle impostazioni si 
 
 **Vedi anche:** [Denaro](help:setup.money.permanent)
 
+
 ### Chi fa che cosa
 
 **Destinatari:** Proprietario · Comproprietario · Amministratore · Operatore
@@ -9867,6 +11046,7 @@ Vuole sapere a chi rivolgersi per che cosa. Possono essere coinvolte tre persone
 
 **Vedi anche:** [Decidere chi può fare che cosa](help:user.roles.matrix) · [Permessi di rilascio](help:user.advanced.deploy-permissions)
 
+
 ## Costruire il luogo
 
 Questo capitolo costruisce il primo livello, **Aprire**: dove si trova lo spazio, che aspetto ha, quando è aperto e quali sono le regole di prenotazione. In circa venti minuti lo spazio può essere prenotato. L’esempio è *Atelier du Marché*, un’associazione a Pézenas con due piani e una sala.
@@ -9878,13 +11058,17 @@ In questo capitolo:
 - [Giorni di chiusura e giorni festivi](help:setup.place.closure)
 - [Verificare il suo spazio](help:setup.place.check)
 
+
 ### Paese, valuta, fuso orario e lingua
 
 **Destinatari:** Proprietario · Amministratore
 
 Vuole che lo spazio sappia dove si trova. Queste quattro scelte determinano più cose di quanto sembri.
 
+
 ![](assets/help/images/setup-place-country.it.b800f8256.jpg)
+
+
 
 *Che cosa determina ciascuna scelta*
 
@@ -9911,13 +11095,17 @@ Vuole che lo spazio sappia dove si trova. Queste quattro scelte determinano più
 
 **Vedi anche:** [Paese](help:user.workspace.settings.country) · [Valuta e fuso orario](help:user.workspace.settings.currency-timezone) · [Lingua dello spazio](help:user.workspace.settings.language)
 
+
 ### La planimetria
 
 **Destinatari:** Proprietario · Amministratore
 
 Vuole che la planimetria sullo schermo somigli al luogo reale. È costruita su quattro livelli: i piani, poi gli uffici (le sale), poi le scrivanie, poi i posti. Un membro prenota un posto; un posto è ciò che l’elenco di preparazione conta.
 
+
 ![](assets/help/images/setup-place-rooms.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -9935,13 +11123,17 @@ Vuole che la planimetria sullo schermo somigli al luogo reale. È costruita su q
 
 **Vedi anche:** [Aggiungere, rinominare ed eliminare piani](help:user.space.editor.levels) · [Disegnare sale, scrivanie e posti](help:user.space.editor.rooms) · [Lasciare che i membri prenotino un intero piano](help:user.space.editor.level-booking)
 
+
 ### Orari di apertura e regole di prenotazione
 
 **Destinatari:** Proprietario · Amministratore
 
 Vuole che le prenotazioni seguano il ritmo del suo luogo. Una sola schermata, **Disponibilità**, contiene i giorni, la forma di una prenotazione, gli orari di lavoro e le regole. Il server le applica ovunque: planimetria, scheda di prenotazione, codici scansionati e chiosco.
 
+
 ![](assets/help/images/setup-place-availability--times.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -9950,7 +11142,10 @@ Vuole che le prenotazioni seguano il ritmo del suo luogo. Una sola schermata, **
 3. Imposti gli **Orari di lavoro**: **Inizio giornata**, **Limite di mezza giornata**, **Fine giornata**.
 4. Sotto **Regole di prenotazione**, decida su **Consenti prenotazioni passate**, **Fuori dagli orari di apertura** e **Limiti di prenotazione**.
 
+
 ![](assets/help/images/setup-place-availability--rules.it.b8fa17aa9.jpg)
+
+
 
 *Punti di partenza consigliati (suggerimenti, non regole; il valore predefinito di **Fuori dagli orari di apertura** è **A pagamento**, e il modello per associazioni non lo modifica)*
 
@@ -9969,13 +11164,17 @@ Vuole che le prenotazioni seguano il ritmo del suo luogo. Una sola schermata, **
 
 **Vedi anche:** [Giorni di apertura](help:user.workspace.availability.open-weekdays) · [Granularità](help:user.workspace.availability.granularity) · [Orari di lavoro](help:user.workspace.availability.working-hours) · [Fuori dagli orari di apertura](help:user.workspace.availability.outside-hours) · [Limiti di prenotazione](help:user.workspace.availability.limits)
 
+
 ### Giorni di chiusura e giorni festivi
 
 **Destinatari:** Proprietario · Amministratore
 
 Vuole che lo spazio sia chiuso nei giorni festivi, senza che nessuno li prenoti per errore.
 
+
 ![](assets/help/images/setup-place-availability--closure.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -9991,13 +11190,17 @@ Vuole che lo spazio sia chiuso nei giorni festivi, senza che nessuno li prenoti 
 
 **Vedi anche:** [Giorni di chiusura](help:user.workspace.availability.closure-days) · [Giorni festivi](help:user.workspace.availability.public-holidays)
 
+
 ### Verificare il suo spazio
 
 **Destinatari:** Proprietario · Amministratore
 
 Vuole una prova che lo spazio sia pronto, prima di invitare qualcuno. Lo dicono due schede.
 
+
 ![](assets/help/images/setup-place-get-started--card.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -10016,6 +11219,7 @@ Vuole una prova che lo spazio sia pronto, prima di invitare qualcuno. Lo dicono 
 
 **Vedi anche:** [La scheda Primi passi e i suggerimenti](help:user.start.get-started) · [Invitare le persone con l’ID dello spazio](help:user.workspace.code) · [Ruoli](help:user.roles.matrix)
 
+
 ## Scegliere che cosa offre il suo spazio
 
 Uno spazio non è un unico prodotto con cento impostazioni. È un insieme ristretto di cose che decide di offrire, una alla volta. Questo capitolo spiega come DesKilo raggruppa ciò che sa fare, che cosa ha già un nuovo spazio, come i vari elementi dipendono l’uno dall’altro e in quale ordine attivarli, così da non offrire mai qualcosa che non è ancora in grado di gestire.
@@ -10033,13 +11237,17 @@ In questo capitolo:
 - [Evitare funzionalità in contraddizione tra loro](help:setup.features.consistency)
 - [La mappa delle funzionalità](help:setup.features.map)
 
+
 ### Funzionalità e processi
 
 **Destinatari:** Proprietario · Comproprietario
 
 Vuole sapere che cosa sta attivando quando apre **Funzionalità**. Tutto ciò che DesKilo sa fare oltre alle basi è una funzionalità con il suo interruttore. Per tenere leggibili cento interruttori, la schermata li raggruppa in base alla loro finalità.
 
+
 ![](assets/help/images/setup-features-what.it.b8fa17aa9.jpg)
+
+
 
 *Come è organizzato*
 
@@ -10069,13 +11277,17 @@ Vuole sapere che cosa sta attivando quando apre **Funzionalità**. Tutto ciò ch
 
 **Vedi anche:** [Che cosa può fare DesKilo](help:setup.before.what) · [Attivare o disattivare interi processi](help:user.features.processes)
 
+
 ### Essenziale e Piattaforma: che cosa ha un nuovo spazio
 
 **Destinatari:** Proprietario · Comproprietario
 
 Vuole sapere che cosa trovano i membri il primo giorno, prima che Lei abbia attivato qualsiasi cosa.
 
+
 ![](assets/help/images/setup-features-tiers.it.b8fa17aa9.jpg)
+
+
 
 Ogni funzionalità appartiene a uno di due livelli, e un nuovo spazio viene creato a partire da questi:
 
@@ -10105,6 +11317,7 @@ Tutto il resto è Piattaforma e disattivato: chiosco e badge, più sedi, supplem
 
 **Vedi anche:** [Un interruttore di funzionalità](help:user.features.switch)
 
+
 ### Funzionalità che ne richiedono altre
 
 **Destinatari:** Proprietario · Comproprietario
@@ -10129,6 +11342,7 @@ Molte funzionalità dipendono da un’altra. **Pagamenti online** richiede **Sch
 - Il controllo riguarda la funzionalità, non un permesso: un ruolo che può fare qualcosa non basta mai se la funzionalità è disattivata.
 
 **Vedi anche:** [Un interruttore di funzionalità](help:user.features.switch) · [Attivare o disattivare interi processi](help:user.features.processes)
+
 
 ### Disattivare non cancella nulla
 
@@ -10156,13 +11370,17 @@ Tre funzionalità lo dicono nella loro riga, con queste parole: «Disattivato: n
 
 **Vedi anche:** [Un interruttore di funzionalità](help:user.features.switch)
 
+
 ### Beta, Non valutata e la domanda prima di attivare
 
 **Destinatari:** Proprietario · Comproprietario
 
 Vede una piccola parola sotto il nome di una funzionalità e vuole sapere che cosa farne.
 
+
 ![](assets/help/images/setup-features-maturity.it.b8fa17aa9.jpg)
+
+
 
 Ogni riga di **Interruttori** porta un badge di maturità, che indica fino a che punto la funzionalità è stata verificata con prove concrete:
 
@@ -10192,6 +11410,7 @@ Al momento in cui scriviamo, la maggior parte delle funzionalità risulta **Non 
 
 **Vedi anche:** [Un interruttore di funzionalità](help:user.features.switch)
 
+
 ### Tre punti di partenza
 
 **Destinatari:** Proprietario · Comproprietario
@@ -10201,6 +11420,7 @@ Scelga che cosa fa la Sua attività rispondendo alle domande raggruppate su pren
 Non vuole decidere cento cose. Ecco tre punti di partenza realistici; ciascuno elenca esattamente che cosa è attivo. Scelga il più vicino, poi adatti.
 
 Il primo non richiede alcun modello. Il secondo è il modello già pronto dell’app. Il terzo è costruito a partire dalle funzionalità stesse. Prendono il nome da ciò che offrono, non da una dimensione.
+
 
 ### Aggiunte accanto ai livelli
 
@@ -10251,6 +11471,7 @@ Un livello è un passo dentro un processo; un'aggiunta è una capacità che si a
 - **L'assistente.** Un assistente collegato può anch'esso attivare o disattivare un'aggiunta, con il suo nome; come per i livelli, Lei conferma prima la modifica nell'app.
 - **File.** Un file di spazio importato indica lo stato di ogni aggiunta; un'aggiunta sconosciuta a quest'app è conservata così com'è.
 
+
 ### Pochi posti condivisi
 
 **Destinatari:** Proprietario
@@ -10264,6 +11485,7 @@ Il modello non imposta alcuna funzionalità, quindi lo spazio ha esattamente le 
 - Non c’è nulla da configurare al di fuori della planimetria e degli orari di apertura. Veda [Il suo luogo](help:setup.place.overview).
 
 > **Consiglio** Se non fa mai pagare nulla, può lasciare attive le funzionalità del denaro senza alcun danno: i membri semplicemente non vedono nulla da pagare.
+
 
 ### Un’associazione con una sala
 
@@ -10280,6 +11502,7 @@ Fa 45 − 4 + 4 = 45 funzionalità attive. Il modello non porta alcuna identità
 
 - Carnet è Beta ed è attivato dal modello senza la domanda; è una scelta del modello e può disattivarlo.
 - Il modello lascia attive le **Fatture** dall’insieme Essenziale. Un’associazione che non fattura può lasciarle così.
+
 
 ### Un coworking che fattura
 
@@ -10316,6 +11539,7 @@ Poi aggiunga solo ciò che la riguarda:
 
 **Vedi anche:** [Denaro e fatturazione](help:setup.money.overview) · [Partire da un modello o da zero](help:setup.before.template)
 
+
 ### Vendere o immagazzinare merce
 
 **Destinatari:** Proprietario
@@ -10340,13 +11564,17 @@ Poi riceva una consegna, sposti merce su uno scaffale e ne faccia uscire una: la
 
 **Vedi anche:** [L’ordine in cui attivare le funzioni](help:setup.features.order) · [Funzioni che ne richiedono altre](help:setup.features.dependencies)
 
+
 ### L’ordine in cui attivare le cose
 
 **Destinatari:** Proprietario · Comproprietario
 
 Vuole evitare il giorno in cui tutto è attivo e nulla funziona. Proceda un processo alla volta e guardi ciascuno dal punto di vista di un membro prima di passare oltre.
 
+
 ![](assets/help/images/setup-features-order.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -10377,13 +11605,17 @@ Vuole evitare il giorno in cui tutto è attivo e nulla funziona. Proceda un proc
 
 **Vedi anche:** [Attivare o disattivare interi processi](help:user.features.processes)
 
+
 ### Attivare una funzionalità in sicurezza
 
 **Destinatari:** Proprietario · Comproprietario
 
 Sta per cambiare una funzionalità e vuole vedere l’effetto prima che esista.
 
+
 ![](assets/help/images/setup-features-safely.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -10407,6 +11639,7 @@ Altre cose che una funzionalità può attendere non si trovano in questa scherma
 - Solo un proprietario o un comproprietario può scrivere le funzionalità. Il server ricontrolla nel momento della scrittura.
 
 **Vedi anche:** [Attivare o disattivare interi processi](help:user.features.processes) · [Un interruttore di funzionalità](help:user.features.switch)
+
 
 ### Evitare funzionalità in contraddizione tra loro
 
@@ -10439,6 +11672,7 @@ L’app ha dei controlli per alcune contraddizioni e nessuno per altre. Nella ta
 - Il controllo «Prima che qualcuno possa prenotare qui» parla solo delle aree obbligatorie: il fuso orario, la valuta, un giorno della settimana aperto, almeno un posto, membri che possiedono **Prenotare e usare le prenotazioni** e abbastanza validatori. Con **Fatture** attiva anche l’identità legale è obbligatoria, ma prima di fatturare: la scheda dello spazio dice «Prima di fatturare» e quella di Prenota non la nomina mai.
 
 **Vedi anche:** [Identità legale e fatturazione](help:setup.money.identity) · [Prova a vuoto](help:setup.money.dry-run)
+
 
 ### La mappa delle funzionalità
 
@@ -10580,6 +11814,7 @@ Vuole un unico punto che dica, per le funzionalità principali, che cosa ricevon
 
 **Vedi anche:** [Chi fa che cosa](help:setup.before.who) · [Attivare o disattivare le funzionalità](help:user.features.processes)
 
+
 ## Persone, ruoli e decisioni
 
 Uno spazio è le sue persone. Prima di invitare la prima, decida tre cose: chi può fare che cosa, come si entra e quali atti richiedono il sì di una seconda persona. Sono rapide da impostare e scomode da riparare quando quaranta persone ci fanno affidamento.
@@ -10598,13 +11833,17 @@ In questo capitolo:
 
 L’esempio di riferimento è *Atelier du Marché*. Immagini che sia gestito da un’associazione: Ada è la presidente, Chiara la segretaria, Bruno il tesoriere. Ogni passaggio qui sotto è mostrato su quello spazio.
 
+
 ### Chi fa che cosa in un’organizzazione reale
 
 **Destinatari:** Proprietario · Comproprietario
 
 Vuole far corrispondere le persone della sua organizzazione ai ruoli di DesKilo, in modo che nessuno abbia più di quanto richieda il suo compito.
 
+
 ![](assets/help/images/setup-people-members.it.b8fa17aa9.jpg)
+
+
 
 *I quattro ruoli di base*
 
@@ -10621,7 +11860,10 @@ Ognuno ha esattamente un ruolo di base. Un ruolo definito dallo spazio, come *Os
 
 Bruno tiene i conti, ma non deve modificare la planimetria né approvare nuovi membri. Gli dia il ruolo di base **Utente** e aggiunga un ruolo proprio, per esempio *Contabile*, con quattro permessi: **Consultare le finanze dello spazio**, **Emettere fatture e riconciliare pagamenti**, **Esportare contabilità e dati** e **Consultare i dati dello spazio**. Nient’altro. Un ruolo simile non è predefinito: lo crea con i passaggi seguenti.
 
+
 ![](assets/help/images/setup-people-roles-space.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -10639,13 +11881,17 @@ Bruno tiene i conti, ma non deve modificare la planimetria né approvare nuovi m
 
 **Vedi anche:** [La matrice dei ruoli](help:user.roles.matrix)
 
+
 ### La matrice dei ruoli: il privilegio minimo
 
 **Destinatari:** Proprietario · Comproprietario
 
 Vuole che ogni ruolo detenga ciò che gli serve e nient’altro. È il principio del privilegio minimo: si parte da poco e si aggiunge quando qualcuno lo chiede, perché un permesso concesso raramente si toglie con garbo.
 
+
 ![](assets/help/images/setup-people-roles-matrix.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -10680,13 +11926,17 @@ Un amministratore non detiene **Gestire ruoli e permessi**, **Configurare le reg
 
 **Vedi anche:** [La matrice dei ruoli](help:user.roles.matrix) · [Chi fa che cosa](help:setup.before.who)
 
+
 ### Comproprietari: più di una persona che può agire
 
 **Destinatari:** Proprietario · Comproprietario
 
 Vuole che lo spazio continui a funzionare quando Lei è malato, assente o non c’è più. Ogni spazio ha bisogno di più di una persona che possa agire. Per impostazione predefinita solo proprietari e comproprietari detengono i permessi che modificano funzionalità, ruoli, regole di convalida e ID dello spazio, e solo un proprietario può nominare un altro proprietario.
 
+
 ![](assets/help/images/setup-people-coowner.it.b8fa17aa9.jpg)
+
+
 
 *I due tipi*
 
@@ -10711,13 +11961,17 @@ Vuole che lo spazio continui a funzionare quando Lei è malato, assente o non c�
 
 **Vedi anche:** [Comproprietari](help:user.roles.co-owners) · [Comproprietà](help:user.members.co-ownership)
 
+
 ### Come entrano le persone
 
 **Destinatari:** Proprietario · Amministratore
 
 Vuole scegliere come le persone raggiungono il suo spazio e chi le fa entrare. Esistono quattro modi, e tutti finiscono nello stesso punto: una persona che chiede di partecipare e qualcuno che decide.
 
+
 ![](assets/help/images/setup-people-workspace-code.it.b8fa17aa9.jpg)
+
+
 
 | Modo | Che cosa riceve la persona | Che cosa diventa |
 |---|---|---|
@@ -10743,15 +11997,22 @@ Vuole scegliere come le persone raggiungono il suo spazio e chi le fa entrare. E
 
 **Vedi anche:** [L’ID dello spazio](help:user.workspace.code) · [Entrare in uno spazio di lavoro](help:user.start.join) · [Membri in attesa e in pausa](help:user.members.pending)
 
+
 ### Il messaggio d’invito, lingua per lingua
 
 **Destinatari:** Proprietario · Amministratore
 
 Vuole un invito che suoni come il suo spazio, nella lingua di chi lo riceve. Ogni lingua ha il suo testo; quello che non scrive ricade sul messaggio predefinito.
 
+
 ![](assets/help/images/setup-people-invite.it.b8fa17aa9.jpg)
 
+
+
+
 ![](assets/help/images/setup-people-invitation-message--message.it.b254ff59b.jpg)
+
+
 
 **Passaggi**
 
@@ -10782,6 +12043,7 @@ Vuole un invito che suoni come il suo spazio, nella lingua di chi lo riceve. Ogn
 
 **Vedi anche:** [Messaggio d’invito](help:user.workspace.settings.invitation-message) · [Invitare qualcuno con un messaggio](help:user.workspace.code.invite)
 
+
 ### Profili gestiti
 
 **Destinatari:** Proprietario · Amministratore
@@ -10801,13 +12063,17 @@ Vuole prenotare, fatturare e gestire per conto di qualcuno che non ha ancora un 
 
 **Vedi anche:** [Aggiungere un profilo gestito](help:user.members.managed)
 
+
 ### Convalida: di che cosa è fatta una regola
 
 **Destinatari:** Proprietario
 
 Vuole scegliere, atto per atto, se una seconda persona debba essere d’accordo. Un ambito di convalida è un tipo di atto con la sua regola: *un pagamento*, *una spesa*, *un nuovo membro*, *l’eliminazione di una prenotazione*. In **Regole di convalida** gli ambiti sono in tre gruppi.
 
+
 ![](assets/help/images/setup-people-validation-overview.it.b8fa17aa9.jpg)
+
+
 
 | Gruppo | Ambiti, in parole semplici | Durante l’attesa |
 |---|---|---|
@@ -10830,7 +12096,10 @@ Ogni ambito parte con **Eredita la predefinita**: una convalida da parte di un q
 | **Solo oltre questo importo** | Al di sotto, l’atto si applica subito. L’importo è nella valuta dello spazio. Solo per gli ambiti di denaro. | **Convalide concatenate** |
 | **Gli admin eliminano senza validazione** / **I proprietari eliminano senza validazione** | La loro **Eliminazione prenotazione** si regola da sola e resta contrassegnata come convalidata automaticamente. Disattivata per impostazione predefinita. | |
 
+
 ![](assets/help/images/setup-people-validation-sheet.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -10845,6 +12114,7 @@ Ogni ambito parte con **Eredita la predefinita**: una convalida da parte di un q
 - Una richiesta a cui nessuno risponde scade dopo sette giorni, con una verifica alla prossima apertura di Eventi da parte di chiunque. Un atto che un amministratore ha compiuto per un membro viene invece confermato automaticamente.
 
 **Vedi anche:** [Regole di convalida, ambito per ambito](help:user.validation.overview) · [Chi può convalidare](help:user.validation.who-may) · [Convalida automatica](help:user.validation.auto-validate-admin)
+
 
 ### Tre modelli da copiare
 
@@ -10873,6 +12143,7 @@ Nell’associazione: Ada è la proprietaria, Chiara un’amministratrice. Con *A
 - Un modello è un punto di partenza. Aumenti un numero solo quando ha abbastanza persone per rispondere.
 
 **Vedi anche:** [Validazioni richieste](help:user.validation.required-count) · [Serve un proprietario](help:user.validation.owner-required)
+
 
 ### Evitare richieste che attendono per sempre
 
@@ -10908,6 +12179,7 @@ Vuole essere certo che ogni richiesta per cui crea una regola possa ricevere una
 
 **Vedi anche:** [Validazioni richieste](help:user.validation.required-count) · [Mantenere la coerenza](help:setup.consistent.overview)
 
+
 ### La prima settimana dei suoi membri
 
 **Destinatari:** Proprietario · Amministratore
@@ -10937,6 +12209,7 @@ Vuole che i suoi primi membri riescano senza doverle chiedere nulla. Ciò che di
 
 **Vedi anche:** [Dalla settimana 0 alla settimana 4](help:setup.training.overview) · [Come vengono informati i membri](help:setup.notify.members)
 
+
 ## Denaro e imposte
 
 Per i proprietari e gli amministratori di fatturazione che stanno per decidere come si paga uno spazio. Questo capitolo parla delle decisioni e del loro ordine; i clic sono nella guida utente, e ogni sezione rimanda ad essa.
@@ -10951,13 +12224,17 @@ In questo capitolo:
 - Fatturazione manuale o automatica, solleciti e IVA in breve
 - Le decisioni economiche che non si possono annullare e come provarle senza rischi
 
+
 ### Decida prima: i membri pagano e chi emette le fatture
 
 **Destinatari:** Proprietario
 
 Sceglie fin dove DesKilo arriva nella Sua gestione del denaro. Tutto il resto di questo capitolo discende da questa scelta, che è facile ampliare in seguito e difficile ridurre una volta emesse le fatture.
 
+
 ![](assets/help/images/setup-money-paths.it.b8fa17aa9.jpg)
+
+
 
 **Prima di iniziare**
 
@@ -10989,13 +12266,17 @@ Sa quale dei tre percorsi è il Suo e di quali funzioni ha bisogno.
 
 **Vedi anche:** [La fatturazione in sintesi](help:user.money.invoicing) · [Attivare o disattivare interi processi](help:user.features.processes)
 
+
 ### Progettare una tariffa
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Trasforma la domanda «quanto vale un posto?» in numeri che DesKilo può applicare ogni mese senza di Lei.
 
+
 ![](assets/help/images/setup-money-bands--bands.it.b8fa17aa9.jpg)
+
+
 
 **Prima di iniziare**
 
@@ -11023,13 +12304,17 @@ Tenga a mente il modello. Si legge da sinistra a destra e ogni passo alimenta il
 
 **Vedi anche:** [Fatturazione](help:user.money.billing.fee-bands) · [L'abbonamento di un membro](help:user.members.subscription)
 
+
 ### Un esempio svolto
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Segue un membro lungo un mese con le cifre di *Atelier du Marché*, così può controllare i Suoi numeri allo stesso modo.
 
+
 ![](assets/help/images/setup-money-packages--packages.it.b8fa17aa9.jpg)
+
+
 
 **Prima di iniziare**
 
@@ -11062,6 +12347,7 @@ Può prevedere il conto di un membro con tre numeri: la sua percentuale, i giorn
 
 **Vedi anche:** [Leggere il proprio estratto conto](help:user.money.statement) · [Quanto è costata ogni prenotazione](help:user.money.usage)
 
+
 ### Negoziazione dei prezzi
 
 **Destinatari:** Proprietario · Amministratore fatturazione
@@ -11082,13 +12368,17 @@ Vuole che un membro paghi condizioni diverse dalla tariffa, in modo che ne resti
 
 **Vedi anche:** [I Suoi prezzi negoziati](help:user.money.negotiation)
 
+
 ### Come i membri Le pagano
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Sceglie dove va il denaro di un membro e quanto lavoro DesKilo svolge al Suo posto.
 
+
 ![](assets/help/images/setup-money-payment-instructions.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -11105,13 +12395,17 @@ Sceglie dove va il denaro di un membro e quanto lavoro DesKilo svolge al Suo pos
 
 **Vedi anche:** [Pagare ciò che si deve](help:user.money.payments) · [Credenziali del fornitore](help:user.money.payments.credentials)
 
+
 ### La Sua identità legale e che cosa chiedere al commercialista
 
 **Destinatari:** Proprietario
 
 Dice a DesKilo chi vende, così che ogni fattura La indichi correttamente. È la parte da concordare con un professionista.
 
+
 ![](assets/help/images/setup-money-legal--top.it.b8fa17aa9.jpg)
+
+
 
 **Prima di iniziare**
 
@@ -11154,11 +12448,13 @@ La schermata è [Identità legale e fatturazione elettronica](app:/legal-identit
 
 **Vedi anche:** [Regime IVA](help:user.money.vat.regime) · [La piattaforma di fatturazione elettronica](help:user.money.einvoice.overview) · [Tipo di organizzazione](help:user.money.legal.seller-kind)
 
+
 ### Fatturare a mano o in automatico
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Decide se una persona preme i pulsanti ogni mese o se ci pensa DesKilo.
+
 
 **Passaggi**
 
@@ -11175,13 +12471,17 @@ Decide se una persona preme i pulsanti ogni mese o se ci pensa DesKilo.
 
 **Vedi anche:** [La schermata Fatturazione](help:user.invoicing.hub) · [Seguire una fattura](help:user.invoicing.open)
 
+
 ### Solleciti di pagamento
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Decide quando un pagamento è in ritardo e chi si occupa di sollecitare.
 
+
 ![](assets/help/images/setup-money-reminders.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -11199,13 +12499,17 @@ Decide quando un pagamento è in ritardo e chi si occupa di sollecitare.
 
 **Vedi anche:** [Termini di pagamento](help:user.money.legal.payment-terms)
 
+
 ### L'IVA in breve
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Vuole sapere che cosa l'IVA Le chiederà prima di attivarla.
 
+
 ![](assets/help/images/setup-money-vat--rates.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -11225,6 +12529,7 @@ Vuole sapere che cosa l'IVA Le chiederà prima di attivarla.
 - Sull'aliquota IVA, un'aliquota dello 0 % dice se è **Aliquota zero**, **Esente** o **Fuori campo IVA**; un'aliquota esente o fuori campo sceglie il suo **Motivo dell'esenzione** da un elenco; ogni servizio sceglie una delle aliquote, e due aliquote non hanno mai lo stesso nome.
 
 **Vedi anche:** [Regime IVA](help:user.money.vat.regime) · [Quando l'IVA diventa esigibile](help:user.money.vat.due)
+
 
 ### Una seconda persona alla cassa
 
@@ -11248,13 +12553,17 @@ Lei decide quando il denaro esce dalla cassa, o vi manca, solo con un secondo pa
 - Se una sola persona ha il diritto, prosegue da sola, e ogni caso compare nel registro delle attività e nella traccia di controllo.
 - Alla cassa: [Differenza di conteggio](help:user.money.till-drawer.difference)
 
+
 ### Ciò che non si può annullare
 
 **Destinatari:** Proprietario
 
 Vuole sapere, prima della prima fattura, che cosa non potrà più cambiare in seguito.
 
+
 ![](assets/help/images/setup-money-numbering.it.b8fa17aa9.jpg)
+
+
 
 > **Attenzione** Dalla prima fattura emessa, le voci qui sotto sono definitive. Le decida prima con il Suo commercialista.
 
@@ -11280,6 +12589,7 @@ Vuole sapere, prima della prima fattura, che cosa non potrà più cambiare in se
 - Il riferimento di pagamento di una fattura è formato dalle lettere e cifre del suo numero, al massimo 21, ed è fissato all'emissione: è stampato sulla fattura, il membro lo vede in Le mie finanze e la riconciliazione bancaria lo legge. Quando prefisso e suffisso non gli lasciano spazio, la serie delle fatture lo dice sotto la sua anteprima.
 
 **Vedi anche:** [Il registro fatture](help:user.invoicing.register) · [Valuta e fuso orario](help:user.workspace.settings.currency-timezone)
+
 
 ### Una prova sicura in uno spazio di prova
 
@@ -11308,6 +12618,7 @@ Un primo mese già visto e un elenco di domande risolte prima che costino qualco
 
 **Vedi anche:** [I due ambienti](help:user.advanced.environments) · [Esportazioni contabili](help:user.invoicing.accounting-export)
 
+
 ## Informare le persone
 
 Per i proprietari che vogliono che membri e amministratori vengano a sapere ciò che conta, e solo quello. Questo capitolo descrive che cosa DesKilo invia davvero, chi lo riceve, che cosa configura Lei e che cosa lascia all'operatore dell'installazione.
@@ -11319,13 +12630,17 @@ In questo capitolo:
 - Un piano di prova con due account
 - Come evitare sia il sovraccarico sia il silenzio
 
+
 ### I canali, in parole semplici
 
 **Destinatari:** Proprietario · Amministratore
 
 Vuole un quadro chiaro dei modi in cui DesKilo può raggiungere una persona, prima di promettere qualcosa ai Suoi membri.
 
+
 ![](assets/help/images/setup-notify-features.it.b8fa17aa9.jpg)
+
+
 
 **Prima di iniziare**
 
@@ -11348,13 +12663,17 @@ I modi sono sei e non sono tutti uguali. Gran parte del lavoro avviene dentro l'
 
 **Vedi anche:** [Notifiche](help:user.collaborate.notifications) · [Eventi e conferme](help:user.collaborate.events)
 
+
 ### Chi viene informato di che cosa
 
 **Destinatari:** Proprietario · Amministratore
 
 Vuole sapere, evento per evento, chi lo viene a sapere e come.
 
+
 ![](assets/help/images/setup-notify-events.it.b8fa17aa9.jpg)
+
+
 
 **Prima di iniziare**
 
@@ -11379,13 +12698,17 @@ La notifica push viene inviata solo per le cinque righe contrassegnate «push» 
 
 **Vedi anche:** [Regole di convalida](help:user.validation.overview) · [Messaggi](help:user.collaborate.messages)
 
+
 ### Che cosa configura Lei
 
 **Destinatari:** Proprietario
 
 Decide quali di questi canali esistono nel Suo spazio e a chi viene chiesto di decidere che cosa.
 
+
 ![](assets/help/images/setup-notify-validation.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -11403,6 +12726,7 @@ Decide quali di questi canali esistono nel Suo spazio e a chi viene chiesto di d
 - I ruoli decidono chi può vedere e rispondere a che cosa; vedi [La matrice dei ruoli](help:user.roles.matrix).
 
 **Vedi anche:** [Chi può convalidare](help:user.validation.who-may) · [Convalide richieste](help:user.validation.required-count)
+
 
 ### La parte dell'operatore: far funzionare le notifiche push
 
@@ -11431,13 +12755,17 @@ Le notifiche push non arrivano con l'app da sole. Se gestisce il Suo spazio sull
 
 **Vedi anche:** [Notifiche push su questo dispositivo](help:user.privacy.push)
 
+
 ### Che cosa controllano i membri
 
 **Destinatari:** Proprietario · Amministratore
 
 Vuole dire ai Suoi membri, con onestà, che cosa possono spegnere.
 
+
 ![](assets/help/images/setup-notify-push.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -11453,6 +12781,7 @@ Vuole dire ai Suoi membri, con onestà, che cosa possono spegnere.
 - Non ci sono interruttori per categoria. Se un membro ha bisogno di meno rumore, silenzi le conversazioni; se non ne vuole affatto, spenga la push.
 
 **Vedi anche:** [Notifiche](help:user.collaborate.notifications) · [I Suoi dati, i Suoi diritti](help:user.privacy.consent)
+
 
 ### Un piano di prova: invii a se stesso un esempio di ogni tipo
 
@@ -11486,6 +12815,7 @@ Ha visto con i Suoi occhi ogni canale su cui un membro farà affidamento.
 
 **Vedi anche:** [I canali](help:setup.notify.channels) · [Avviare una conversazione o un gruppo](help:user.collaborate.messages-new)
 
+
 ### Evitare il sovraccarico e evitare il silenzio
 
 **Destinatari:** Proprietario · Amministratore
@@ -11508,6 +12838,7 @@ Vuole che le persone vengano informate di ciò che le riguarda, senza sommergerl
 
 **Vedi anche:** [Chi può convalidare](help:user.validation.who-may) · [Convalide richieste](help:user.validation.required-count)
 
+
 ## Documenti e report
 
 **Destinatari:** Proprietario · Comproprietario · Amministratore fatturazione
@@ -11516,13 +12847,17 @@ Tutto ciò che DesKilo stampa o esporta nasce da un unico motore e da un unico l
 
 L'esempio che seguiamo è lo spazio dimostrativo *Atelier du Marché*.
 
+
 ### I documenti prodotti dall'app
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Vuole sapere che cosa esiste prima di progettare qualcosa, e chi riceve ciascun documento.
 
+
 ![](assets/help/images/setup-reports-hub.it.b8fa17aa9.jpg)
+
+
 
 Ogni documento è un *tipo*. Ogni tipo ha il proprio progetto, perciò modificare la fattura non cambia mai l'estratto conto.
 
@@ -11546,13 +12881,17 @@ Ogni documento è un *tipo*. Ogni tipo ha il proprio progetto, perciò modificar
 
 **Vedi anche:** [Report](help:user.money.reports) · [Il modello PDF della fattura](help:user.money.reports.invoice-template)
 
+
 ### L'editor, in termini da proprietario
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Vuole una lettera che somigli alla Sua senza imparare un linguaggio di marcatura.
 
+
 ![](assets/help/images/setup-reports-professional.it.b8fa17aa9.jpg)
+
+
 
 Un documento è una pagina composta da **bande**. L'*intestazione* porta la Sua carta intestata e il destinatario. Il *corpo* porta le righe. La striscia di *continuazione* parte dalla seconda pagina, e il *piè di pagina* si ripete su ogni pagina con i Suoi termini di pagamento e le menzioni legali. Le modifica in **Progetto** e le verifica in **Anteprima**; **Markup** mostra le stesse bande come testo per il giorno in cui servirà.
 
@@ -11579,13 +12918,17 @@ Due fatti Le evitano sorprese. Lo standard della lettera stampa il destinatario 
 
 **Vedi anche:** [L'editor dei report](help:user.money.reports.editor) · [Modelli pronti](help:user.money.reports.presets) · [Un progetto per lingua](help:user.money.reports.languages)
 
+
 ### La sequenza da seguire
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Sta per progettare i documenti e vuole farlo una volta sola, nell'ordine giusto.
 
+
 ![](assets/help/images/setup-reports-presets.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -11608,13 +12951,17 @@ Sta per progettare i documenti e vuole farlo una volta sola, nell'ordine giusto.
 
 **Vedi anche:** [La Sua identità legale](help:user.money.legal.identity) · [Il modello PDF della fattura](help:user.money.reports.invoice-template)
 
+
 ### Che cosa consegna al commercialista
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Vuole che il commercialista abbia ciò che gli serve e sappia che cosa l'app non afferma.
 
+
 ![](assets/help/images/setup-reports-export.it.b8fa17aa9.jpg)
+
+
 
 Parta dal [Registro fatture](app:/invoice-register), che elenca ogni fattura con il suo stato, e tocchi **Esportazione contabile**. Ogni formato dichiara nella scheda che cosa afferma.
 
@@ -11641,13 +12988,17 @@ L'elenco dei formati dipende dal Suo paese. FEC e DATEV chiedono i Suoi numeri d
 
 **Vedi anche:** [Esportazioni contabili](help:user.invoicing.accounting-export) · [Il registro fatture](help:user.invoicing.register) · [Conto IVA](help:user.money.vat.account)
 
+
 ### L'analisi aziendale in breve
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Vuole vedere come va lo spazio una volta avviato, senza un foglio di calcolo.
 
+
 ![](assets/help/images/setup-reports-documents.it.b8fa17aa9.jpg)
+
+
 
 **Analisi aziendale** mostra le cifre per area: fatturato e incassato, occupazione e capacità. Sceglie un periodo (mese, trimestre o anno), lo confronta con un altro, salva una vista e la esporta in PDF. Vede solo le analisi che il Suo ruolo può leggere.
 
@@ -11656,6 +13007,7 @@ L'incassato è l'insieme dei pagamenti abbinati alle fatture. Non è un utile, p
 Per un documento sull'intero spazio, la scheda **Documenti dello spazio** contiene il **Report dello spazio**, i **Codici QR degli spazi (PDF)**, **Esporta i dati (Excel)** ed **Esporta configurazione (PDF)**. Usi gli ultimi due come copia di ripristino prima di un cambiamento importante.
 
 **Vedi anche:** [Analisi aziendale](help:user.invoicing.bi) · [Esportazioni](help:user.workspace.export.workspace-report)
+
 
 ### Aiuto da un assistente IA
 
@@ -11692,7 +13044,10 @@ Uno strumento di chat con IA può farLe risparmiare ore sulle parole che circond
 
 L'app consente a un assistente come Claude o ChatGPT di agire per un membro tramite un protocollo chiamato MCP. È spento per impostazione predefinita ed è una funzione che attiva Lei (**Interfaccia MCP**, vedi [Un interruttore di funzione](help:user.features.switch)). È costruito a strati, così che nessuna persona da sola possa aprire tutto.
 
+
 ![](assets/help/images/setup-reports-assistants.it.b8fa17aa9.jpg)
+
+
 
 | Livello | Chi | Che cosa fa |
 |---|---|---|
@@ -11711,6 +13066,7 @@ L'assistente di un membro lavora sui dati di quel membro: trovare e descrivere i
 - Legga i passaggi in [Approvazioni e conferme per gli assistenti](help:user.advanced.assistants-approve).
 
 **Vedi anche:** [Assistenti: che cosa sono](help:user.advanced.assistants) · [Collegare un assistente](help:user.advanced.assistants-connect)
+
 
 ### Lavorare con uno sviluppatore: il file del progetto e lo strumento dei report
 
@@ -11733,6 +13089,7 @@ Una persona tecnica La sta aiutando e un progetto va modificato o verificato fuo
 
 **Vedi anche:** [L'editor dei report](help:user.money.reports.editor) · [Il modello PDF della fattura](help:user.money.reports.invoice-template)
 
+
 ## Mantenere la coerenza
 
 Uno spazio può essere sbagliato in due modi: un'impostazione che manca e due impostazioni che si contraddicono. DesKilo ne intercetta alcune, e lo dice sullo schermo. Questo capitolo elenca che cosa intercetta e dove lo vede, dice con franchezza che cosa non intercetta e Le propone una verifica da eseguire prima di aprire le porte e una breve routine da ripetere ogni mese.
@@ -11747,13 +13104,17 @@ In questo capitolo:
 
 L'esempio che seguiamo è *Atelier du Marché*. La sua proprietaria, Ada, esegue la verifica una volta in uno spazio di prova e una seconda volta in quello reale.
 
+
 ### Le protezioni che l'app Le offre
 
 **Destinatari:** Proprietario · Comproprietario · Amministratore · Amministratore fatturazione
 
 Vuole sapere quali Suoi errori l'app Le segnalerà e dove lo farà, così da guardare nel posto giusto.
 
+
 ![](assets/help/images/setup-consistent-features-attention.it.b8fa17aa9.jpg)
+
+
 
 | Protezione | Che cosa intercetta | Dove la vede |
 |---|---|---|
@@ -11780,6 +13141,7 @@ Vuole sapere quali Suoi errori l'app Le segnalerà e dove lo farà, così da gua
 - La posta del proprietario ([Che cosa richiede la Sua attenzione](help:user.collaborate.attention)) segnala solo le aree obbligatorie e le funzioni trattenute. Le aree facoltative restano nell'elenco di prontezza: lo legga Lei stesso.
 
 **Vedi anche:** [Evitare funzioni che si contraddicono](help:setup.features.consistency) · [Controlli il Suo spazio](help:setup.place.check)
+
 
 ### Gli errori che le protezioni non intercettano
 
@@ -11808,6 +13170,7 @@ Vuole l'elenco onesto di ciò che resta a Suo carico. Sono configurazioni che l'
 - L'app è più severa di quanto sembri per le fatture e più permissiva di quanto sembri per tutto il resto. Nel dubbio, emetta una fattura di prova in uno spazio di prova.
 
 **Vedi anche:** [Una prova sicura](help:setup.money.dry-run)
+
 
 ### La verifica prima dell'apertura
 
@@ -11872,6 +13235,7 @@ Vuole una prova, non una sensazione, prima di aprire. Trentuno controlli, in tre
 
 **Vedi anche:** [Dalla settimana 0 alla settimana 4](help:setup.training.overview) · [Una prova sicura](help:setup.money.dry-run) · [La sequenza da seguire](help:setup.reports.sequence)
 
+
 ### La routine mensile
 
 **Destinatari:** Proprietario · Amministratore · Amministratore fatturazione
@@ -11895,13 +13259,17 @@ Vuole un'abitudine breve che mantenga coerente lo spazio, in dieci minuti a fine
 
 **Vedi anche:** [La verifica prima dell'apertura](help:setup.consistent.audit)
 
+
 ### Quando qualcosa non sembra giusto
 
 **Destinatari:** Proprietario · Comproprietario · Amministratore
 
 Vuole sapere che cosa provare, in quale ordine e a chi chiedere.
 
+
 ![](assets/help/images/setup-consistent-recovery-export.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -11936,6 +13304,7 @@ Vuole sapere che cosa provare, in quale ordine e a chi chiedere.
 
 **Vedi anche:** [Dettagli per l'assistenza](help:user.advanced.support) · [Quando qualcosa non funziona](help:user.advanced.troubleshooting) · [Esportare i dati (Excel)](help:user.workspace.export.excel)
 
+
 ### Ciò che non si può annullare
 
 **Destinatari:** Proprietario · Comproprietario · Amministratore fatturazione
@@ -11968,6 +13337,7 @@ Vuole una pagina sola che dica su che cosa rallentare. L'elenco completo, con ch
 
 **Vedi anche:** [Prima di iniziare](help:setup.before.overview)
 
+
 ## Impararlo in quattro settimane
 
 **Destinatari:** Proprietario · Comproprietario
@@ -11975,6 +13345,7 @@ Vuole una pagina sola che dica su che cosa rallentare. L'elenco completo, con ch
 Non deve capire DesKilo prima di cominciare. Deve capirlo nell'ordine giusto ed esercitarsi su ogni passo dove un errore non costa nulla. Questo capitolo è un percorso di quattro settimane, di circa mezz'ora al giorno, preceduto da una settimana per guardarsi intorno. Ogni settimana termina con una lista di controllo: quando ogni casella è spuntata, proceda.
 
 La regola dell'intero percorso: *si impara sulla demo, si costruisce in uno spazio di prova e solo dopo si tocca lo spazio reale.*
+
 
 ### Settimana 0: guardarsi intorno nella demo
 
@@ -12022,6 +13393,7 @@ Vuole vedere il prodotto finito prima di prendere decisioni. Lo spazio dimostrat
 
 **Vedi anche:** [Primi passi](help:user.start.get-started) · [Le parole dell'app](help:user.advanced.glossary)
 
+
 ### Settimana 1: Aprire
 
 **Destinatari:** Proprietario
@@ -12052,13 +13424,17 @@ Costruisce il luogo e i suoi orari in uno spazio di prova, così che un membro p
 
 **Vedi anche:** [Orari di lavoro](help:user.workspace.availability.working-hours) · [Regole di prenotazione](help:user.workspace.availability.policies)
 
+
 ### Settimana 2: Funzionare
 
 **Destinatari:** Proprietario · Amministratore
 
 Decide chi può fare che cosa, che cosa paga ogni membro e chi viene informato di che cosa. Lo fa con una seconda persona, perché le regole si mostrano solo quando qualcun altro le incontra.
 
+
 ![](assets/help/images/setup-training-roles.it.b8fa17aa9.jpg)
+
+
 
 **Passaggi**
 
@@ -12081,6 +13457,7 @@ Decide chi può fare che cosa, che cosa paga ogni membro e chi viene informato d
 - [ ] Sa chi viene informato di che cosa.
 
 **Vedi anche:** [Regole di convalida](help:user.validation.overview) · [Ruoli e permessi](help:user.roles.matrix)
+
 
 ### Settimana 3: Crescere
 
@@ -12112,6 +13489,7 @@ Fa la prima fattura, in due lingue, nello spazio di prova, con il commercialista
 
 **Vedi anche:** [Documenti e report](help:setup.reports.overview) · [Il registro fatture](help:user.invoicing.register)
 
+
 ### Settimana 4: andare in linea
 
 **Destinatari:** Proprietario · Comproprietario
@@ -12140,6 +13518,7 @@ Passa dalla prova allo spazio reale e non lo fa da solo: cinque persone Lei invi
 - [ ] Ha pianificato la Sua prima chiusura mensile.
 
 **Vedi anche:** [Uno spazio ha due lati](help:user.advanced.environments)
+
 
 ### Venti parole della configurazione
 
@@ -12172,6 +13551,7 @@ Le decisioni che incontrerà hanno dei nomi. Ecco che cosa significa ciascuno in
 
 **Vedi anche:** [Le parole dell'app](help:user.advanced.glossary)
 
+
 ### Dove chiedere aiuto
 
 **Destinatari:** Tutti
@@ -12191,6 +13571,7 @@ Le decisioni che incontrerà hanno dei nomi. Ecco che cosa significa ciascuno in
 - Contatti l'assistenza con il file di **Dettagli per l’assistenza**. Non contiene identità né dati aziendali.
 
 **Vedi anche:** [Dove trovare altro aiuto](help:user.advanced.help)
+
 
 ### Il promemoria
 

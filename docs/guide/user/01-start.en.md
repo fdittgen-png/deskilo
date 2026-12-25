@@ -11,8 +11,8 @@ In this chapter:
 - [Join a workspace](help:user.start.join)
 - [Create a workspace](help:user.start.create)
 - [Find a workspace](help:user.start.find)
-- [Me: your home and your spaces](help:user.me.home)
-- [Keep your spaces in order](help:user.me.organise)
+- [Me: your day and your places](help:user.me.home)
+- [Keep your places in order](help:user.me.organise)
 - [Profiles: one account, several spaces](help:user.profile.profiles)
 - [Find your way around](help:user.start.navigation)
 - [The Get started card and the tips](help:user.start.get-started)
@@ -121,7 +121,7 @@ You want to know what follows you from one space to the next, and why the app so
 - A space kept on another server needs an account on that server. Opening it switches server and asks you to sign in there; your account on the first server stays as it is.
 - Changing server signs you out, because your account lives on the server you leave.
 
-**See also:** [Create an account or sign in](help:user.start.account) · [Me: your home and your spaces](help:user.me.home) · [Your own server](help:user.backend.server)
+**See also:** [Create an account or sign in](help:user.start.account) · [Me: your day and your places](help:user.me.home) · [Your own server](help:user.backend.server)
 
 <!-- anchor: user.start.forgot-password -->
 ### Reset a forgotten password
@@ -186,7 +186,7 @@ You were given a workspace ID, a QR code or an invitation message, and you want 
 
 **Steps**
 
-1. Sign in, then tap **Join with a code** on [Me](app:/me). From the sign-in screen, **Join by invitation** takes you there once you have an account.
+1. Sign in and open [My places](app:/me/spaces), then choose **Join with a code**. A new account finds **I have an invitation code** on its first page. From the sign-in screen, **Join by invitation** takes you there once you have an account.
 2. On **Welcome to DesKilo**, keep **Join a workspace** selected.
 3. Type the workspace ID into **Invite code**, or paste the whole invitation message: the ID is found automatically. **Paste** reads it from the clipboard, and **Scan QR code** opens the camera on a printed code.
 4. Tap **Review invitation**. The card **Check before you join** names the workspace, its server, the role offered and whether an administrator must approve.
@@ -200,7 +200,7 @@ You were given a workspace ID, a QR code or an invitation message, and you want 
 - In a browser the camera cannot scan: type the ID or paste the message instead.
 - If the card names another server, **Use this server** switches this device to it.
 
-**See also:** [The workspace ID](help:user.workspace.code) · [Me: your home and your spaces](help:user.me.home)
+**See also:** [The workspace ID](help:user.workspace.code) · [Me: your day and your places](help:user.me.home)
 
 <!-- anchor: user.start.create -->
 ### Create a workspace
@@ -213,7 +213,7 @@ You run a small business or community and want a workspace of your own. You beco
 
 **Steps**
 
-1. Open [Create a workspace](app:/onboarding) from **Create a business** on [Me](app:/me).
+1. Open [Create a workspace](app:/onboarding), or choose **Create a business** behind the three dots of [My places](app:/me/spaces).
 2. Answer each screen and tap **Next**. The parts below say what each one asks; **Back** keeps what you entered.
 3. On the last screen, read what will be created and tap **Create workspace**.
 
@@ -286,84 +286,83 @@ Read the name, the place, the kind, your answer about VAT, the plan, and what **
 
 **Audience:** Everyone
 
-You do not have a code but you would like to find a space near you. Spaces that publish a page appear in a public directory.
+You do not have a code but you would like to find a place near you. Businesses that publish a page appear in a public directory.
 
 <p><img src="images/user-start-find.en.jpg" width="280"></p>
 
 **Steps**
 
-1. Tap **Find a workspace** on the sign-in screen, or open **Discover** on [Me](app:/me).
-2. Type a name or a place into **Search workspaces**.
-3. Switch between the **Map** and the **List** with the button at the top.
-4. Choose **View** on a card to read its public page. The available actions depend on what the business supports; **Ask to join** requests membership and **Enter** opens a business you already belong to.
+1. Tap **Find a place** on the sign-in screen, or open [Discover](app:/me/discover) in Me.
+2. Type a city, a service or a name into the search field at the top.
+3. Choose a kind of business on the line below it, or keep **All kinds**. At the end of the line above, **Saved** shows only the places you kept, and **Filters** asks for facilities and accessibility.
+4. Switch between **List** and **Map**.
+5. Tap a place to read its public page. On a wide screen it opens beside the list. The available actions depend on what the business supports; **Ask to join** requests membership and **Enter** opens a business you already belong to.
 
-Cards show published facilities, accessibility and regular hours alongside the picture, location and business kind. The page groups the same facts, the overview, additional information and contact options. **Not published** means unknown: it does not mean a facility is absent or the place is inaccessible. Regular hours use the business’s timezone and do not promise live availability. If refreshing fails, a notice identifies the retained information and **Try again** asks the same source again.
+A place shows its picture, its location and its kind of business. Its page groups the published facts: the overview, facilities, accessibility, regular hours, additional information and contact options. **Not published** means unknown: it does not mean a facility is absent or the place is inaccessible. Regular hours use the business’s timezone and do not promise live availability. If refreshing fails, a notice identifies the retained information and **Try again** asks the same source again.
 
-**Filters** narrows Discover by what businesses publish: facilities and accessibility, together with the kind of business and the words you typed. Choose the facts you need; a business is shown only if it publishes all of them. A business that publishes nothing about a fact is not shown for it, because what is unpublished is unknown. If a directory cannot filter by these facts, a notice says it was not asked, so its businesses are missing from the result and not absent from it. Your search, filters and selection stay when you open a page and go back, or switch to another tab and return.
+**Filters** narrows Discover by what businesses publish: facilities and accessibility, together with the kind of business and the words you typed. Choose the facts you need; a business is shown only if it publishes all of them. A business that publishes nothing about a fact is not shown for it, because what is unpublished is unknown. If a directory cannot filter by these facts, a notice says it was not asked, so its businesses are missing from the result and not absent from it. Your search, filters and selection stay when you open a page and go back, or switch to another page of Me and return.
 
 **Good to know**
 
-- Only spaces that chose to be visible are listed. In the demo, the map shows the demo space and two invented neighbours; their pages, a request to join and a message to their hosts all stay inside the demo.
+- Only businesses that chose to be visible are listed. In the demo, the map shows the demo space and two invented neighbours; their pages, a request to join and a message to their hosts all stay inside the demo.
 - You can look without an account; joining needs one.
 
 **See also:** [Join a workspace](help:user.start.join)
 
 <!-- anchor: user.me.home -->
-### Me: your home and your spaces
+### Me: your day and your places
 
 **Audience:** Everyone
 
-You want one place that shows who you are and every space you belong to. **Me** is yours alone and never takes a space's colours. Under your name, **My spaces** lists each space as one card.
+You want one place that shows what comes next, what waits for you and what you owe, across every business you belong to. **Me** is yours alone. It never takes the look of a business; each business keeps one colour on all its pages.
 
 <p><img src="images/user-me-home.en.jpg" width="280"></p>
 
 **Steps**
 
-1. Open [Me](app:/me). If you owe money somewhere, a card at the top says **To pay** and opens your finances.
-2. Find your space under **My spaces**. A real space has an **Open workspace** button; a space with a test twin also has **Test space**.
-3. Tap the button to enter. The screen fills with the space's colour, pattern and logo, then the space opens.
-4. Tap **Join with a code** or **Create a business** below the list to add another.
+1. Open [Me](app:/me). It starts on **Today**. **Next up** shows the booking or class that comes first, in the colour of its business, and below it the classes for which you are on a waiting list.
+2. Read **Needs you**: invoices to pay, requests that wait and unread messages, each with the button that settles it. **Money** adds up what you have to pay, one sum per currency; **My finances** lists it.
+3. Open [My places](app:/me/spaces) to go into a business. Tap **Open**, or **Open test business** for its practice side. The screen fills with the business's colour, pattern and logo, then the business opens.
+4. To add a place, choose **Join with a code** at the top, or **Create a business** behind the three dots.
 
 <p><img src="images/user-me-home--card.en.jpg" width="280"></p>
 
+Me has five pages: **Today**, **Calendar**, **My places**, **Messages** and **Discover**. What concerns you as a person stands behind your picture, under **Your account**: **My data**, **Privacy and account**, and **Help and assistant**. Every page is built the same way: its name and its buttons at the top, below them one or two lines that narrow what you see, then the entries. Tap an entry to read it. On a wide screen it opens beside the page, on a phone over it.
+
 **Good to know**
 
-- The small clock on a button marks the side you used last.
-- The small number on a button counts what waits for you there, side by side for the real space and its test twin. Press and hold the button to read the full sentence.
-- The pattern on the card's left edge is the space's own identity. If animations are switched off, the space simply opens.
-- A space that is still **Waiting for approval** shows that instead of your role.
-- A space that lives on another server shows **Open on** that server; opening it switches server and asks you to sign in there.
-- **Next up** shows a class you booked as well as a place. While the business opens its check-in, **Check in** checks you in to the class there; if the business refuses (too early, or staff marked you as not come), the message says why.
+- While a business opens its check-in, **Check in** stands at the booking or the class in **Next up**. If the business refuses (too early, or staff marked you as not come), the message says why.
 - If you belong to several businesses, **Needs you** also names each one in which something waits for you: how many things there are to decide and since when. **Open** takes you to that business's own list. A test business says so and comes last.
+- The number at a place counts what waits for you there. A place where your request is still open says **Request sent · waiting for an answer** instead of your role.
+- A place that lives on another server stands under the name of that server and opens there, with your account on it.
 
-**See also:** [Keep your spaces in order](help:user.me.organise) · [Profiles: one account, several spaces](help:user.profile.profiles)
+**See also:** [Keep your places in order](help:user.me.organise) · [Profiles: one account, several spaces](help:user.profile.profiles)
 
 <!-- anchor: user.me.organise -->
-### Keep your spaces in order
+### Keep your places in order
 
 **Audience:** Everyone
 
-You belong to several spaces and want your own order. Hearts, groups, stars and the order are yours and stay on this device.
+You belong to several businesses and want your own order. Hearts, groups, stars and the order are yours alone: no business sees them.
 
 <p><img src="images/user-me-organise.en.jpg" width="280"></p>
 
 **Steps**
 
-1. On [Me](app:/me), tap the three dots on a space's card.
-2. Choose **Add to favorites**: the space moves to **Favorites** and shows a heart.
-3. Choose **Move to group…** to file it in another group, or tap the folder button above the list for **New group**.
-4. Tap one of the five stars to rate the space, or **No rating** to clear it.
-5. Type in **Search my spaces** to filter, and use the sort button to choose **My order**, **Recently used**, **Best rated** or **A–Z**.
+1. Open [My places](app:/me/spaces) and tap the three dots at a place.
+2. Choose **Add to favorites**: the place moves to **Favorites**, at the top of the list.
+3. Choose **Move to group…** to file it in another group. **New group** is there too, and behind the three dots at the top of the page.
+4. Choose **My review** and give one to five stars, or **No rating** to clear them.
+5. Type in **Search my places** to find one. The sort button offers **My order**, **Recently used**, **Best rated** and **A–Z**; **All**, **Active**, **Requests and visits** and **Past** show only some of them.
 
 <p><img src="images/user-me-organise--favourite.en.jpg" width="280"></p>
 
 **Good to know**
 
-- Until you move a card yourself, the list shows the spaces you used last first. Your first move keeps the order you see and turns it into **My order**.
-- In **My order**, hold a card for a second to drag it, or use **Move up** and **Move down**.
+- Until you move a place yourself, the list shows the places you used last first. Your first move keeps the order you see and turns it into **My order**.
+- In **My order**, hold a place for a second to drag it, or use **Move up** and **Move down** in its menu.
 - Tap a group's name to fold it. Groups you made can be renamed or deleted from their menu; **Favorites** and **Other** are always there.
-- **Leave this space** is in the same menu. You stop being a member; bookings, invoices and messages stay with the space. Owners hand the space over first.
-- **Manage my spaces** at the bottom opens the profiles list.
+- **Leave this place** stands at the end of its menu. You stop being a member; bookings, invoices and messages stay with the business. Owners hand the business over first.
 
 **See also:** [Profiles: one account, several spaces](help:user.profile.profiles) · [Erase my data](help:user.privacy.erase)
 
@@ -372,29 +371,29 @@ You belong to several spaces and want your own order. Hearts, groups, stars and 
 
 **Audience:** Everyone
 
-One calendar holds the dates of every business you are connected to: your bookings and the classes you attend or teach, the requests you are waiting on and the decisions taken on them, and the invoices and reminders a business sent you even where you are not a member. It is always there. If you do not use it, hide it for yourself in **Me** → **Preferences**: the same place hides **Shared meetings**, **Calendar export and subscription**, **Discover** and **Messages**. A hidden function leaves your menu and pages on every device, and comes back as it was when you show it again. **Home**, your spaces and **My data**, where the invoices you received are, always stay.
+One calendar holds the dates of every business you are connected to: your bookings and the classes you attend or teach, the requests you are waiting on and the decisions taken on them, and the invoices and reminders a business sent you even where you are not a member. It is always there. If you do not use it, hide it for yourself in [Privacy and account](app:/me/account), under **What Me shows**: the same place hides **Shared meetings**, **Calendar export and subscription**, **Discover** and **Messages**. A hidden function leaves your menu and pages on every device, and comes back as it was when you show it again. **Today**, **My places** and **My data**, where the invoices you received are, always stay.
 
 [Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-calendar) · Sam books a desk at 09:00 and teaches yoga at 18:00. Compare Sam’s calendar with the reservation North Desk sees.
 
 **Steps**
 
-1. In Me, open the menu and choose **Calendar** (also under **Advanced** in Me › Me).
+1. In Me, open [Calendar](app:/me/calendar).
 2. Choose **Day**, **3 days**, **Week** or **Month**, as a **Calendar** or as a **List**, and move with the arrows or **Today**.
 3. Each date names its business, in that business's colour. A meeting you have not answered reads **Not confirmed yet**, one that was called off **Cancelled**.
-4. Narrow the dates with **Business** (or **All businesses**) and with **Bookings & presence**, **Alerts & messages** or **Money**.
+4. Narrow the dates to one business (or **All businesses**), and with **Bookings & presence**, **Alerts & messages** or **Money**.
 5. Tap a date to read its business, its time and, for a document received, its number and amount, and open it from there: in its business, or in **My finances** when another business sent it to you.
 
 A class you lead shows once, as **Class you teach** or **Class you organise**. In a business whose projects you may read, the dates of its projects show too: work with an hour at that hour, other work and the first and last day of a project as **All day**, **First day** or **Last day** at the head of the day. Each gives the title and the business, never an amount or a customer. **Projects** narrows the calendar to them, and opening one leads to the project in its business. Your calendar address passes on such days as dates without an hour, and leaves them out while it shows only when you are busy.
 
 **Moving a meeting.** Drag a meeting you organise to its new time, or pull its end; every guest is asked again. On a phone, hold it until it lifts, then move it. Every other date is moved in its business. With a keyboard, T goes to today, D, W and M choose the day, the week and the month, and A the list; the arrow keys go from date to date, and Enter opens one.
 
-**Your calendar elsewhere.** The download button at the top saves the dates on screen as a calendar file (.ics) that Outlook, Apple Calendar or Google Calendar imports, every date in full. To keep another calendar up to date instead, tap **Subscribe from another calendar** and **Make my address**: it shows **Busy times only** (when you are taken, called "Busy", and nothing else) unless you choose **Every date in full**. The address is shown once: **Copy the address** and add it to your other calendar as a subscription. It follows what changes here. **New address** replaces it (the current one stops working), and **Remove the address** ends it. Switching an address in use to **Every date in full**, **New address** and **Remove the address** each ask first, saying what changes.
+**Your calendar elsewhere.** **Save as calendar file**, behind the three dots at the top, saves the dates on screen as a calendar file (.ics) that Outlook, Apple Calendar or Google Calendar imports, every date in full. To keep another calendar up to date instead, choose **Subscribe from another calendar** there and tap **Make my address**: it shows **Busy times only** (when you are taken, called "Busy", and nothing else) unless you choose **Every date in full**. The address is shown once: **Copy the address** and add it to your other calendar as a subscription. It follows what changes here. **New address** replaces it (the current one stops working), and **Remove the address** ends it. Switching an address in use to **Every date in full**, **New address** and **Remove the address** each ask first, saying what changes.
 
-**Meetings.** To meet people outside any business, tap **New meeting** (the people icon at the top): say **What**, the **Day**, when it **Starts** and **Ends**, **Where** or a **Link to join** (an address starting with https://), a **Note**, and **Invite people**. You can invite the people you share a business with who allow it. The meeting enters each guest's calendar, who opens it to **Accept** or **Decline** it; a declined meeting leaves their calendar. Open a meeting you organise to see each guest's answer, to **Change the meeting** (a new time asks every guest again) or to **Call it off**: it stays in every guest's calendar, marked **Called off**, until the guest declines it. A guest sees the other guests whose name they may see, and only the number of the others. Your subscription address carries the meetings you organise or accepted. A meeting past midnight or over several days ends on the day you choose in **Ends on**, a week at most.
+**Meetings.** To meet people outside any business, tap **New meeting** at the top: say **What**, the **Day**, when it **Starts** and **Ends**, **Where** or a **Link to join** (an address starting with https://), a **Note**, and **Invite people**. You can invite the people you share a business with who allow it. The meeting enters each guest's calendar, who opens it to **Accept** or **Decline** it; a declined meeting leaves their calendar. Open a meeting you organise to see each guest's answer, to **Change the meeting** (a new time asks every guest again) or to **Call it off**: it stays in every guest's calendar, marked **Called off**, until the guest declines it. A guest sees the other guests whose name they may see, and only the number of the others. Your subscription address carries the meetings you organise or accepted. A meeting past midnight or over several days ends on the day you choose in **Ends on**, a week at most.
 
 **Classes.** In Me › **Discover**, **Classes** shows the classes you may book, one week at a time, as a **List** or as a **Calendar**. **Filters** narrows them to a class, a practitioner or a level, when there is a choice. **Book** books your place at once; the confirmation names the business, the time in that business's time zone and until when cancelling is free, and **Add to my calendar** saves the class as a calendar file. Tap a class to read everything about it and to save it again. **Cancel booking** first says which class, in which business and when.
 
-**Your classes in your list.** In **My data** › **Reservations**, your classes stand under your place bookings, in **Classes**, with the same **Upcoming**, **Past** and **Cancelled** tabs, period and business filter. Each class shows its day and hours in its business's time zone, who gives it, where, and where you stand: booked (with until when cancelling is free), your number on the waiting list, a place held for you until a time, **Attended** or **Missed**. **Cancel booking**, **Give up** and **Take the place** act in the business the class was read from, after saying which class, in which business and when; **Keep my place** changes nothing. If the business refuses, the class says why with **Try again**; if the answer did not arrive, **Send again** sends the same request, never a second booking. A business whose classes could not be read says so with **Try again**. With a screen reader, each button names its class, day, time and business.
+**Your classes in your list.** In [My data](app:/me/data?view=reservations) › **Reservations**, your classes stand under your place bookings, in **Classes**. **Upcoming**, **Past** and **Cancelled**, the period and the business narrow both. Each class shows its day and hours in its business's time zone, who gives it, where, and where you stand: booked (with until when cancelling is free), your number on the waiting list, a place held for you until a time, **Attended** or **Missed**. Tap a class to read it and to use **Cancel booking** or **Give up**; **Take the place** stands at the class itself. Each acts in the business the class was read from, after saying which class, in which business and when; **Keep my place** changes nothing. If the business refuses, the class says why with **Try again**; if the answer did not arrive, **Send again** sends the same request, never a second booking. A business whose classes could not be read says so with **Try again**. With a screen reader, each button names its class, day, time and business.
 
 **Good to know**
 
@@ -403,7 +402,7 @@ A class you lead shows once, as **Class you teach** or **Class you organise**. I
 - An assistant acting for you cannot set, change or answer a meeting.
 - If the dates cannot be read, the calendar says so and offers **Try again**.
 
-**See also:** [Keep your spaces in order](help:user.me.organise)
+**See also:** [Keep your places in order](help:user.me.organise)
 
 <!-- anchor: user.sessions.absences -->
 ### Time away
@@ -412,7 +411,7 @@ A class you lead shows once, as **Class you teach** or **Class you organise**. I
 
 **Steps**
 
-1. In **Me**, open the **Calendar** and tap **Time away** at the top. Whoever gives classes finds the same in the week of the attendance page.
+1. In **Me**, open the [Calendar](app:/me/calendar), tap the three dots at the top and choose **Time away**. Whoever gives classes finds the same in the week of the attendance page.
 2. Tap **Ask for time away**, choose the days, or the morning or afternoon of one day, and a reason. Send it.
 3. If you cannot come now, tap **Report that I am away now**. It counts at once and has no end until you tap **I am back**.
 4. Read where each request stands. **Stay away longer** asks for more days, **Withdraw** takes back what has not begun.
@@ -433,7 +432,7 @@ A freelance teacher reads here what their sessions of a month earned them, as so
 
 **Steps**
 
-1. In **Me**, open the **Calendar** and tap **My fees** at the top. The button is there once a statement with your sessions is confirmed.
+1. In **Me**, open the [Calendar](app:/me/calendar), tap the three dots at the top and choose **My fees**. It is there once a statement with your sessions is confirmed.
 2. Read each month, the latest first: every session with its day, service, minutes, attendance, rate and fee, and the total. A session called off stands at 0. Adjustments and corrections stand with what they are for.
 
 **Good to know**
@@ -452,11 +451,11 @@ One account can belong to many spaces. Each space gives you a profile there: you
 
 **Steps**
 
-1. Open [Profiles](app:/profiles), or tap **Manage my spaces** on [Me](app:/me).
+1. Open [Profiles](app:/profiles), or choose **Manage businesses on this server** behind the three dots of [My places](app:/me/spaces).
 2. Read each row: the space's name, your role there and the environment it is in.
 3. Tap a row to switch to that profile. The check mark shows the **Active profile**. The app opens with it next time, on every device.
 4. To make a profile the default without switching to it, tap the star (**Use as default at startup**); tap it again to clear it.
-5. Tap **Add a profile** to join or create one more space.
+5. To add one more, join or create it from [My places](app:/me/spaces).
 
 **Good to know**
 
@@ -464,7 +463,7 @@ One account can belong to many spaces. Each space gives you a profile there: you
 - Everything you see in the app belongs to the active space.
 - Your account, photo and language are not part of a profile: they are in Me and the same everywhere.
 
-**See also:** [Me: your home and your spaces](help:user.me.home) · [Join a workspace](help:user.start.join)
+**See also:** [Me: your day and your places](help:user.me.home) · [Join a workspace](help:user.start.join)
 
 <!-- anchor: user.start.navigation -->
 ### Find your way around
@@ -498,7 +497,7 @@ You are in a space and want to reach a screen. Everything is in one menu, and a 
 
 <p><img src="images/user-start-navigation--sidebar.en.jpg" width="560"></p>
 
-**See also:** [Navigation style](help:user.profile.settings.navigation) · [Me: your home and your spaces](help:user.me.home)
+**See also:** [Navigation style](help:user.profile.settings.navigation) · [Me: your day and your places](help:user.me.home)
 
 <!-- anchor: user.start.workspace-overview -->
 ### The workspace overview

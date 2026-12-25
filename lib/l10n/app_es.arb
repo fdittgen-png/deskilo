@@ -1229,7 +1229,7 @@
   "availabilityOutcomeUnreachable": "No respondió",
   "availabilityOutcomeUnsupported": "No responde a esta búsqueda",
   "availabilitySearchAction": "Buscar disponibilidad en estos negocios",
-  "availabilitySearchAnswers": "Lo que ha respondido cada empresa",
+  "availabilitySearchAnswers": "Lo que ha respondido cada negocio",
   "availabilitySearchCheapest": "El más barato",
   "availabilitySearchDates": "Fechas",
   "availabilitySearchIncomplete": "{count, plural, one{1 negocio no respondió: esta búsqueda está incompleta.} other{{count} negocios no respondieron: esta búsqueda está incompleta.}}",
@@ -4126,8 +4126,8 @@
   "billingAccessCodeUnusable": "Este código no se puede usar. Puede ser erróneo, haber caducado, haberse retirado o estar ya tomado por otra cuenta. Pida uno nuevo a la empresa.",
   "billingAccessDeclare": "Declarar como pagado",
   "billingAccessEnter": "Usar un código de facturación",
-  "billingAccessEnterIntro": "Una empresa que le factura puede darle un código. Con él lee, desde su cuenta, las facturas emitidas a su nombre. No se convierte en miembro.",
-  "billingAccessEnterTitle": "Leer las facturas de una empresa",
+  "billingAccessEnterIntro": "Un negocio que le factura puede darle un código. Con él lee, desde su cuenta, las facturas emitidas a su nombre. No se convierte en miembro.",
+  "billingAccessEnterTitle": "Leer las facturas de un negocio",
   "billingAccessExpired": "Invitación caducada el {date}",
   "billingAccessFailed": "La respuesta no llegó. No se sabe que algo haya cambiado; inténtelo de nuevo.",
   "billingAccessGroupNamed": "{debtor} en {business}",
@@ -4151,7 +4151,7 @@
   "billingAccessRevokeAsk": "¿Terminar este acceso a las facturas de {name}? A partir de ahora la cuenta ya no las lee. No se borra nada.",
   "billingAccessRevokeNote": "Terminar el acceso no borra nada: las facturas y su historial siguen como están.",
   "billingAccessRevoked": "Acceso terminado el {date}",
-  "billingAccessSectionNote": "Facturas que una empresa emitió a su nombre, leídas con el acceso que le dio. No se cuentan con lo que debe como miembro.",
+  "billingAccessSectionNote": "Facturas que un negocio emitió a su nombre, leídas con el acceso que le dio. No se cuentan con lo que debe como miembro.",
   "billingAccessSectionTitle": "Facturado como cliente",
   "billingAccessTitle": "Acceso por cuenta: {name}",
   "billingAccessUnknownGrant": "Este acceso ya no existe. Cierre la lista y ábrala de nuevo; no se cambió nada.",
@@ -8007,16 +8007,16 @@
   "discoveryFacetAmenityParking": "Aparcamiento de coches",
   "discoveryFacetAmenityPrinter": "Impresora",
   "discoveryFacetAmenityWifi": "Wi-Fi",
-  "discoveryFacetNoMatch": "Ninguna empresa que ha respondido publica todo esto.",
+  "discoveryFacetNoMatch": "Ningún negocio que ha respondido publica todo esto.",
   "discoveryFacetsUncovered": "{count, plural, one{Un directorio no puede filtrar por estos datos: no se le ha preguntado.} other{{count} directorios no pueden filtrar por estos datos: no se les ha preguntado.}}",
   "discoveryFieldNotPublished": "No publicado",
   "discoveryFiltersAccessibility": "Accesibilidad",
   "discoveryFiltersAmenities": "Instalaciones",
   "discoveryFiltersButtonCount": "{count, plural, one{Filtros ({count})} other{Filtros ({count})}}",
   "discoveryFiltersClear": "Quitar filtros",
-  "discoveryFiltersNote": "Una empresa que no publica nada sobre un dato no aparece para él: lo no publicado es desconocido, no rechazado.",
+  "discoveryFiltersNote": "Un negocio que no publica nada sobre un dato no aparece para él: lo no publicado es desconocido, no rechazado.",
   "discoveryFiltersShow": "Mostrar resultados",
-  "discoveryFiltersTitle": "Filtrar por lo que publican las empresas",
+  "discoveryFiltersTitle": "Filtrar por lo que publican los negocios",
   "discoveryHoursClosed": "No se publicaron días habituales de apertura",
   "discoveryKindAll": "Todos los tipos",
   "discoveryKindAssociations": "Asociaciones",
@@ -8029,7 +8029,7 @@
   "discoveryKindShops": "Tiendas",
   "discoveryKindStudios": "Estudios",
   "discoveryKindUncovered": "{count, plural, one{Un directorio no puede filtrar por tipo: no se le ha preguntado.} other{{count} directorios no pueden filtrar por tipo: no se les ha preguntado.}}",
-  "discoveryKindsLabel": "Tipo de empresa",
+  "discoveryKindsLabel": "Tipo de negocio",
   "discoveryLoadedCount": "Lugares cargados: {loaded} · mostrados: {shown} · directorios que respondieron: {answered} de {sources}",
   "discoveryMapContinue": "Continuar al mapa",
   "discoveryMapDisclosureBody": "El mapa lo dibuja {tiles} y las direcciones sin coordenadas las sitúa {geocoder}. El proveedor del mapa recibe información de conexión y del área visualizada: la dirección IP de su dispositivo y la parte del mapa que usted mira. No se le envía nada si usted no continúa.",
@@ -11884,7 +11884,7 @@
   "financesDeclaredPart": "Registrado: {recorded}. No registrado: {rest}. {reason}",
   "financesDeclaredSent": "Registrado. {business} lo aprueba.",
   "financesDevSection": "Negocios de prueba — datos de prueba, no contados arriba",
-  "financesDueCalendarUnknown": "Vence el {date} · calendario de la empresa desconocido",
+  "financesDueCalendarUnknown": "Vence el {date} · calendario del negocio desconocido",
   "@financesDueCalendarUnknown": {
     "description": "Me › Finances: the due line when the business's time zone is unknown, so lateness cannot be judged (#3659)",
     "placeholders": {
@@ -12095,7 +12095,7 @@
   },
   "financesStateUnpaid": "No pagada",
   "financesTakeBack": "Retirar",
-  "financesTakeBackBody": "Declaró haber pagado {invoices}. Una vez retirada, la empresa ya no tiene que confirmarla y estas facturas pueden pagarse de nuevo.",
+  "financesTakeBackBody": "Declaró haber pagado {invoices}. Una vez retirada la declaración, el negocio ya no tiene que confirmarla y estas facturas pueden pagarse de nuevo.",
   "financesTakeBackFailed": "No se pudo retirar la declaración. Inténtelo de nuevo.",
   "financesTakeBackTitle": "¿Retirar esta declaración?",
   "financesTakenBack": "Declaración retirada. Sus facturas pueden pagarse de nuevo.",
@@ -17767,12 +17767,12 @@
     "description": "Who sees me, at Name and photo: whom the choice does not concern"
   },
   "meAvatarMenu": "Su cuenta",
-  "meCalendarAllBusinesses": "Todas las empresas",
+  "meCalendarAllBusinesses": "Todos los negocios",
   "@meCalendarAllBusinesses": {
     "description": "#4735 the business filter, nothing chosen"
   },
   "meCalendarAllDay": "Todo el día",
-  "meCalendarBusinessFilter": "Empresa",
+  "meCalendarBusinessFilter": "Negocio",
   "@meCalendarBusinessFilter": {
     "description": "#4735 the business filter's label"
   },
@@ -17803,7 +17803,7 @@
   "meCalendarFeedShowBusy": "Solo horas ocupadas",
   "meCalendarFeedShowBusyDesc": "Su otro calendario muestra cuándo está ocupado, y nada más.",
   "meCalendarFeedShowFull": "Cada fecha completa",
-  "meCalendarFeedShowFullDesc": "Cada fecha con su título y su empresa.",
+  "meCalendarFeedShowFullDesc": "Cada fecha con su título y su negocio.",
   "meCalendarFeedTitle": "Su calendario en otro lugar",
   "meCalendarInvoiceLine": "{number} · {amount}",
   "@meCalendarInvoiceLine": {
@@ -17926,7 +17926,7 @@
   "meFinanceGlanceSemantics": "Por pagar: abrir mis finanzas",
   "meFindPlaceBrowse": "Ver lugares",
   "meFindPlaceHint": "Yoga, un puesto, un masaje…",
-  "meFindPlaceTitle": "Encuentra un lugar cerca",
+  "meFindPlaceTitle": "Encontrar un lugar cerca",
   "meFindSpace": "Buscar un espacio",
   "meFunctionCalendar": "Calendario",
   "meFunctionCalendarFeed": "Exportación y suscripción del calendario",
@@ -27253,7 +27253,7 @@
   "@sessionBookingKeep": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingLateBody": "Ha pasado el plazo para cancelar a tiempo. Según la regla de la empresa, la sesión que usó esta reserva puede quedar gastada.",
+  "sessionBookingLateBody": "Ha pasado el plazo para cancelar a tiempo. Según la regla del negocio, la sesión que usó esta reserva puede quedar gastada.",
   "@sessionBookingLateBody": {
     "description": "#3632 the booking page"
   },

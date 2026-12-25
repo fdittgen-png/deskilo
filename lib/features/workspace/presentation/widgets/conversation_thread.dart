@@ -84,25 +84,6 @@ Future<void> showConversationThread(
   );
 }
 
-/// #821 — the thread as a route: its own Scaffold, the header in the
-/// app bar, the composer pinned to the bottom above the keyboard.
-class ConversationThreadPage extends ConsumerWidget {
-  const ConversationThreadPage({super.key, required this.conversationId});
-
-  final String conversationId;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) => Scaffold(
-        key: const ValueKey('conversation-page'),
-        body: SafeArea(
-          child: ConversationThread(
-            conversationId: conversationId,
-            asPage: true,
-          ),
-        ),
-      );
-}
-
 /// The page around a thread: its [title], the conversation once it is read, and what the title opens.
 typedef ConversationFrame =
     Widget Function({

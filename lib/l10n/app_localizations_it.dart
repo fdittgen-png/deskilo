@@ -7488,10 +7488,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get billingAccessEnterIntro =>
-      'Un\'azienda che Le fattura può darLe un codice. Con esso legge, dal Suo account, le fatture emesse a Suo nome. Non diventa un membro.';
+      'Un\'attività che Le fattura può darLe un codice. Con esso legge, dal Suo account, le fatture emesse a Suo nome. Non diventa un membro.';
 
   @override
-  String get billingAccessEnterTitle => 'Leggere le fatture di un\'azienda';
+  String get billingAccessEnterTitle => 'Leggere le fatture di un\'attività';
 
   @override
   String billingAccessExpired(String date) {
@@ -7592,7 +7592,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get billingAccessSectionNote =>
-      'Fatture che un\'azienda ha emesso a Suo nome, lette con l\'accesso che Le ha dato. Non sono conteggiate con ciò che deve come membro.';
+      'Fatture che un\'attività ha emesso a Suo nome, lette con l\'accesso che Le ha dato. Non sono conteggiate con ciò che deve come membro.';
 
   @override
   String get billingAccessSectionTitle => 'Fatturato come cliente';
@@ -15369,7 +15369,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get discoveryFacetNoMatch =>
-      'Nessuna azienda che ha risposto pubblica tutto questo.';
+      'Nessuna attività che ha risposto pubblica tutto questo.';
 
   @override
   String discoveryFacetsUncovered(int count) {
@@ -15408,14 +15408,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get discoveryFiltersNote =>
-      'Un’azienda che non pubblica nulla su un dato non compare per quel criterio: ciò che non è pubblicato è sconosciuto, non rifiutato.';
+      'Un’attività che non pubblica nulla su un dato non compare per quel criterio: ciò che non è pubblicato è sconosciuto, non rifiutato.';
 
   @override
   String get discoveryFiltersShow => 'Mostra i risultati';
 
   @override
   String get discoveryFiltersTitle =>
-      'Filtra per ciò che le aziende pubblicano';
+      'Filtra per ciò che le attività pubblicano';
 
   @override
   String get discoveryHoursClosed =>
@@ -21892,7 +21892,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String financesTakeBackBody(String invoices) {
-    return 'Ha dichiarato di aver pagato $invoices. Una volta ritirata, l’azienda non deve più confermarla e queste fatture possono essere pagate di nuovo.';
+    return 'Ha dichiarato di aver pagato $invoices. Una volta ritirata la dichiarazione, l’attività non deve più confermarla e queste fatture possono essere pagate di nuovo.';
   }
 
   @override
@@ -23985,7 +23985,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get houseFree => 'Gratuito';
 
   @override
-  String get houseJoinAsk => 'Chieda di entrare';
+  String get houseJoinAsk => 'Chiedi di entrare';
 
   @override
   String houseJoinAsked(String house) {
@@ -32487,7 +32487,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get meFindPlaceHint => 'Yoga, una postazione, un massaggio…';
 
   @override
-  String get meFindPlaceTitle => 'Trovi un posto nelle vicinanze';
+  String get meFindPlaceTitle => 'Trova un posto nelle vicinanze';
 
   @override
   String get meFindSpace => 'Trova uno spazio';
@@ -39852,7 +39852,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get portalRequestPending => 'Richiesta in attesa';
 
   @override
-  String get portalRequestProfile => 'Chiedi di unirti';
+  String get portalRequestProfile => 'Chiedi di entrare';
 
   @override
   String get portalRequestSent =>

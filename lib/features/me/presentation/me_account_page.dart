@@ -12,6 +12,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/help/guide_site.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/navigation/routes.dart';
 import '../../../core/ui/adaptive/window_class.dart';
 import '../../../core/ui/me_kit/me_narrow.dart';
 import '../../../core/ui/me_kit/me_page.dart';
@@ -118,7 +119,7 @@ class _MeAccountPageState extends ConsumerState<MeAccountPage> {
         const KnownBusinessesList(),
         const SizedBox(height: MeSpace.s2),
         const BlockedPeopleCard(),
-        _Door('me-privacy', Icons.shield_outlined, l10n.privacyTitle, onTap: () => context.push('/me/account/privacy')),
+        _Door('me-privacy', Icons.shield_outlined, l10n.privacyTitle, onTap: () => context.push(Routes.mePrivacy)),
       ],
       // #4758 -- what the person's own Me shows is one of their preferences
       _Part.preferences => [...rows(AccountTileGroup.account), const MeFunctionsCard()],
@@ -127,7 +128,7 @@ class _MeAccountPageState extends ConsumerState<MeAccountPage> {
           'me-servers',
           Icons.dns_outlined,
           l10n.portalConnections,
-          onTap: () => context.push('/connections'),
+          onTap: () => context.push(Routes.connections),
         ),
         ...rows(AccountTileGroup.installations),
       ],

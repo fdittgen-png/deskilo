@@ -150,15 +150,18 @@ void main() {
     expect(tester.getRect(find.byType(MeSheet)).right, 1440 - MeLayout.dockInset);
   });
 
-  testWidgets('a choice that draws no name has one in Me, and is as it was in a business', (tester) async {
-    void show(BuildContext context) =>
-        showAppSheet<int>(context: context, title: 'Take a photo or choose one', builder: (_) => const Text('two things'));
+  testWidgets('a choice between a few things has its name in Me, and none on a page of a business', (tester) async {
+    void show(BuildContext context) => showAppSheet<int>(
+      context: context,
+      builder: (_) => const SheetChoices(title: 'Take a photo or choose one', children: [Text('two things')]),
+    );
     await pumpInMe(tester, opener('ask', show));
     await _ask(tester);
     expect(find.widgetWithText(MeSheet, 'Take a photo or choose one'), findsOneWidget);
     await pumpInMe(tester, inMe: false, opener('ask', show));
     await _ask(tester);
     expect(find.text('two things'), findsOneWidget);
+    expect(find.text('Take a photo or choose one'), findsNothing);
     expect(find.byType(MeSheet), findsNothing);
     await pumpInMe(tester, inMe: false, width: 1440, opener('ask', show));
     await _ask(tester);

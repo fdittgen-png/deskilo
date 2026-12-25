@@ -258,6 +258,7 @@ The kit lives in `core` because every feature that hands a page to Me builds it 
 | `MeStanding`, `MeStandingWords` | how it stands: settled, here, waiting, past, over; a sign and a word |
 | `MeLineAct`, `MeLineProblem` | an act inside a line; what went wrong with this entry, with *Try again* |
 | `MeHeading`, `MeFold` | the heading of a day or a kind; one that puts its list away |
+| `MeSections` | a page of settings: each part under its heading with what it is for, its rows on the page and not in a card |
 | `MeColumns`, `MeReadingColumn` | entries beside each other where they have room; text no wider than it is read |
 | `MeCard`, `MeSum`, `MeCardLabel`, `MeAllClear` | a white card; one amount in the block of its state; "all is well" |
 | `MeFace` | a person, a group, a business, a sign: always 40 round or square, always at the start |
@@ -270,7 +271,7 @@ The kit lives in `core` because every feature that hands a page to Me builds it 
 |---|---|
 | `MePeek`, `MeSheet`, `MeSidePanel` | the panel of §4 and what stands in it: whom it is about, ×, its lines, its act at the end |
 | `MeFact` | one line of a panel after its sign: when, where, who |
-| `MeMenu`, `MeMenuButton`, `MeChoiceSheet` | a menu at its button; a choice with a title in the panel |
+| `MeMenu`, `MeMenuButton`, `MeChoiceSheet`, `SheetChoices` | a menu at its button; a choice with a title in the panel; a few ways to do one thing, as rows |
 | `MeNotice` | what a person has to know before they read on, and what can be done about it |
 | `MeNothing` | nothing here: one sentence and the one thing that can be done |
 | `MeDock`, `MeDrawer`, `MeCommandBar` | the destinations, the phone's menu, ⌘K |

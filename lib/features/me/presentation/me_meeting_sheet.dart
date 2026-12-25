@@ -176,8 +176,7 @@ class _MeetingBody extends ConsumerWidget {
                   context,
                   ref.read(meMeetingCommandsProvider),
                   now: ref.read(clockProvider).now,
-                  meeting: meeting,
-                  onReadAgain: () => _refresh(ref),
+                  toChange: (meeting: meeting, readAgain: () => _refresh(ref)),
                 );
                 if (set) _refresh(ref);
               },

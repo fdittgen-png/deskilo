@@ -55,35 +55,35 @@ List<AttentionItem>? attentionItemsOf(
   WidgetRef ref,
   PersonalWorkspaceRefs? refs,
 ) {
-  // #3659 — each invoice is late on its own business's day.
-  final now = ref.watch(financeNowProvider);
-  final documents = ref.watch(financeOverviewProvider);
-  final inbox = ref.watch(messengerInboxProvider);
+  final documents = ref.watch(financeOverviewProvider).value;
+  final inbox = ref.watch(messengerInboxProvider).value;
   // #3682 — a host still reading or that did not answer leaves the
   // documents unread: nothing is decided from part of them.
-  final read = documents.value;
-  final owed = read == null || read.notAnswered.isNotEmpty
+  if (documents == null || documents.notAnswered.isNotEmpty || inbox == null || refs == null) return null;
+  return attentionItems(documents: _owedDocuments(ref), refs: refs, inbox: inbox);
+}
+
+/// What I owe, each invoice late on its own business's day (#3659); null before it is read. Me is production: the test
+/// documents of a development space never count.
+List<OwedDocument>? _owedDocuments(WidgetRef ref) {
+  final now = ref.watch(financeNowProvider);
+  final read = ref.watch(financeOverviewProvider).value;
+  return read == null
       ? null
-      : read.production(ref.watch(financeDevelopmentWorkspaceIdsProvider)).payable;
-  if (owed == null || inbox.value == null || refs == null) return null;
-  return attentionItems(
-    documents: [
-      for (final d in owed)
-        OwedDocument(
-          id: d.id,
-          workspaceId: d.networkId,
-          workspaceName: d.workspaceName,
-          number: d.number,
-          remainingCents: d.remainingCents,
-          currency: d.currency,
-          dueOn: d.dueOn,
-          overdue: d.overdueAt(now),
-          dueToday: d.dueTodayAt(now),
-        ),
-    ],
-    refs: refs,
-    inbox: inbox.value,
-  );
+      : [
+          for (final d in read.production(ref.watch(financeDevelopmentWorkspaceIdsProvider)).payable)
+            OwedDocument(
+              id: d.id,
+              workspaceId: d.networkId,
+              workspaceName: d.workspaceName,
+              number: d.number,
+              remainingCents: d.remainingCents,
+              currency: d.currency,
+              dueOn: d.dueOn,
+              overdue: d.overdueAt(now),
+              dueToday: d.dueTodayAt(now),
+            ),
+        ];
 }
 
 /// #3682 — whether a connected host is still being read, and whether, once
@@ -109,50 +109,66 @@ class _NeedsAttentionSectionState extends ConsumerState<NeedsAttentionSection> {
   /// Whether the person asked for all of them.
   bool _all = false;
 
+  // #4414 kept: each source's failure is named in _unread (SourceUnavailable)
+  static bool _failed(AsyncValue<Object?> a) => a.hasError && !a.isLoading;
+
+  /// The sources that did not answer, each with its own Try again, and those that answered in part.
+  List<Widget> _unread({required bool partialDocuments, required bool partialInbox}) {
+    final l10n = context.l10n;
+    return [
+      if (_failed(ref.watch(financeOverviewProvider)))
+        SourceUnavailable(
+          key: const ValueKey('me-overview-documents-unavailable'),
+          text: l10n.meOverviewAttentionDocumentsUnavailable,
+          onRetry: () => ref.invalidate(financeOverviewProvider),
+        )
+      else if (partialDocuments)
+        MeNotice(
+          key: const ValueKey('me-overview-documents-partial'),
+          text: l10n.meOverviewAttentionDocumentsPartial,
+        ),
+      if (_failed(ref.watch(personalWorkspaceRefsProvider)))
+        SourceUnavailable(
+          key: const ValueKey('me-overview-applications-unavailable'),
+          text: l10n.meOverviewAttentionApplicationsUnavailable,
+          onRetry: () => ref.invalidate(personalWorkspaceRefsProvider),
+        ),
+      if (_failed(ref.watch(messengerInboxProvider)))
+        SourceUnavailable(
+          key: const ValueKey('me-overview-messages-unavailable'),
+          text: l10n.meOverviewAttentionMessagesUnavailable,
+          onRetry: () => ref.invalidate(messengerInboxProvider),
+        )
+      else if (partialInbox)
+        MeNotice(
+          key: const ValueKey('me-overview-messages-partial'),
+          text: l10n.meOverviewAttentionMessagesPartial,
+        ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final documents = ref.watch(financeOverviewProvider);
     final refs = ref.watch(personalWorkspaceRefsProvider);
     final inbox = ref.watch(messengerInboxProvider);
-    final now = ref.watch(financeNowProvider);
-    // Me is production: a development space's test documents never count.
-    final owed = documents.value
-        ?.production(ref.watch(financeDevelopmentWorkspaceIdsProvider))
-        .payable;
     // A refresh keeps what was read before; a failure says so beside it.
     final all = attentionItems(
-      documents: owed == null
-          ? null
-          : [
-              for (final d in owed)
-                OwedDocument(
-                  id: d.id,
-                  workspaceId: d.networkId,
-                  workspaceName: d.workspaceName,
-                  number: d.number,
-                  remainingCents: d.remainingCents,
-                  currency: d.currency,
-                  dueOn: d.dueOn,
-                  overdue: d.overdueAt(now),
-                  dueToday: d.dueTodayAt(now),
-                ),
-            ],
+      documents: _owedDocuments(ref),
       refs: refsOfCurrentAccount(refs),
       inbox: inbox.value,
     );
     // #4921 -- what the person moved to tomorrow leaves Today until then; it still waits where it lives.
     final items = _notSnoozed(ref, all);
-    // #4414 kept: each source's failure is named below (SourceUnavailable)
-    bool failed(AsyncValue<Object?> a) => a.hasError && !a.isLoading;
     final businesses = meNeedsBusinessesOf(context, ref);
     final shown = items.take(_all ? items.length : _attentionPreview), more = items.length - shown.length;
     final businessLines = businesses.lines(shown.length);
     final sources = [documents, refs, inbox, ?businesses.read];
     final (hostsReading, partialDocuments) = _hostsCoverage(ref);
     final reading =
-        hostsReading || sources.any((a) => !a.hasValue && !failed(a));
-    final settled = sources.every((a) => a.hasValue && !failed(a));
+        hostsReading || sources.any((a) => !a.hasValue && !_failed(a));
+    final settled = sources.every((a) => a.hasValue && !_failed(a));
     final read = inbox.value;
     // #2556 — a source that failed or cannot be reached is said beside the
     // others, never counted as nothing waiting.
@@ -165,34 +181,7 @@ class _NeedsAttentionSectionState extends ConsumerState<NeedsAttentionSection> {
       sectionKey: 'me-overview-attention',
       title: l10n.meOverviewAttentionTitle,
       children: [
-        if (failed(documents))
-          SourceUnavailable(
-            key: const ValueKey('me-overview-documents-unavailable'),
-            text: l10n.meOverviewAttentionDocumentsUnavailable,
-            onRetry: () => ref.invalidate(financeOverviewProvider),
-          )
-        else if (partialDocuments)
-          MeNotice(
-            key: const ValueKey('me-overview-documents-partial'),
-            text: l10n.meOverviewAttentionDocumentsPartial,
-          ),
-        if (failed(refs))
-          SourceUnavailable(
-            key: const ValueKey('me-overview-applications-unavailable'),
-            text: l10n.meOverviewAttentionApplicationsUnavailable,
-            onRetry: () => ref.invalidate(personalWorkspaceRefsProvider),
-          ),
-        if (failed(inbox))
-          SourceUnavailable(
-            key: const ValueKey('me-overview-messages-unavailable'),
-            text: l10n.meOverviewAttentionMessagesUnavailable,
-            onRetry: () => ref.invalidate(messengerInboxProvider),
-          )
-        else if (partialInbox)
-          MeNotice(
-            key: const ValueKey('me-overview-messages-partial'),
-            text: l10n.meOverviewAttentionMessagesPartial,
-          ),
+        ..._unread(partialDocuments: partialDocuments, partialInbox: partialInbox),
         // #4921 S9 -- the rows arrive one after the other the first time
         for (final (i, item) in shown.indexed)
           MeStagger(key: ValueKey('me-stagger-${item.key}'), index: i, child: _AttentionRow(item: item)),

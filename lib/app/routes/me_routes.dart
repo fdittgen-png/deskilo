@@ -50,6 +50,7 @@ import '../../features/reservations/presentation/widgets/my_reservations_body.da
 import '../../features/sessions/domain/my_sessions_list.dart';
 import '../../features/sessions/presentation/my_sessions_list_section.dart';
 import '../../features/sessions/providers/my_sessions_providers.dart';
+import '../../features/workspace/providers/workspace_directory_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../route_env.dart';
 import '../shell/space_entry.dart';
@@ -155,15 +156,12 @@ List<RouteBase> _legacyMe() => [
         ('personal', Routes.settingsPersonalInfo),
       ])
         GoRoute(path: '${MeTab.me.path}/$page', redirect: (context, state) => before),
-      _formatsRoute(Routes.meFormats),
+      // #3697 — the person's own Region & formats: no business and no feature needed (they apply on every personal page)
+      GoRoute(
+        path: Routes.meFormats,
+        builder: (context, state) => const RegionalFormatsScreen(mine: true),
+      ),
     ];
-
-/// #3697 — the person's own Region & formats: no business and no feature needed (the formats apply on every personal
-/// surface).
-GoRoute _formatsRoute(String path) => GoRoute(
-      path: path,
-      builder: (context, state) => const RegionalFormatsScreen(mine: true),
-    );
 
 /// A destination's page, keeping its scroll offsets beyond the shell.
 PersonalBranchStorage _kept(MeTab tab, Widget page) =>
@@ -237,7 +235,10 @@ StatefulShellRoute _personalShell(RouteEnv env) =>
                     ),
                   ],
                 ),
-                _formatsRoute('formats'),
+                GoRoute(
+                  path: 'formats',
+                  builder: (context, state) => const RegionalFormatsScreen(mine: true),
+                ),
               ],
             ),
           ],
@@ -321,40 +322,44 @@ StatefulShellRoute _personalShell(RouteEnv env) =>
             ),
           ],
         ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: MeTab.data.path,
-              builder: (context, state) => _kept(
-                MeTab.data,
-                MeDataTab(
-                  view: MeDataView.fromQuery(state.uri.queryParameters['view']),
-                  workspaceId: state.uri.queryParameters['workspace'],
-                  finances: (viewOf) => MyFinancesScreen(
-                    workspaceId: state.uri.queryParameters['workspace'],
-                    viewOf: viewOf,
-                  ),
-                  // #3634 -- the person's classes under the place bookings of each tab
-                  reservations: (viewOf) => MyReservationsBody(
-                    viewOf: viewOf,
-                    beside: (
-                      businesses: (ref, query) => switch (ref.watch(shownMySessionsProvider(query))) {
-                        final read? => myReservationsBusinesses(read, nameOf: (row) => row.workspaceName),
-                        _ => const {},
-                      },
-                      list: (query, filter, orElse) => MySessionsListSection(
-                        query: query,
-                        tab: MySessionsTab.values.byName(filter.tab.name),
-                        source: filter.business?.source,
-                        workspaceId: filter.business?.id,
-                        orElse: orElse,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
+        _dataBranch(),
       ],
     );
+
+/// My data: the finances, the reservations with the classes, and what each business keeps about the person.
+StatefulShellBranch _dataBranch() => StatefulShellBranch(
+  routes: [
+    GoRoute(
+      path: MeTab.data.path,
+      builder: (context, state) => _kept(
+        MeTab.data,
+        MeDataTab(
+          view: MeDataView.fromQuery(state.uri.queryParameters['view']),
+          workspaceId: state.uri.queryParameters['workspace'],
+          finances: (viewOf) => MyFinancesScreen(
+            workspaceId: state.uri.queryParameters['workspace'],
+            viewOf: viewOf,
+          ),
+          // #3634 -- the person's classes under the place bookings of each tab
+          reservations: (viewOf) => MyReservationsBody(
+            viewOf: viewOf,
+            tests: (ref) => ref.watch(myDevelopmentWorkspaceIdsProvider),
+            beside: (
+              businesses: (ref, query) => switch (ref.watch(shownMySessionsProvider(query))) {
+                final read? => myReservationsBusinesses(read, nameOf: (row) => row.workspaceName),
+                _ => const {},
+              },
+              list: (query, filter, orElse) => MySessionsListSection(
+                query: query,
+                tab: MySessionsTab.values.byName(filter.tab.name),
+                source: filter.business?.source,
+                workspaceId: filter.business?.id,
+                orElse: orElse,
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  ],
+);

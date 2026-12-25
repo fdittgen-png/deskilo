@@ -15,7 +15,6 @@ const Map<String, int> _ceilings = {
   'filter_chips': 0,
   'list_detail_scaffold': 0,
   'master_list_page': 0,
-  'tile_row': 0,
 };
 
 /// Every written file of the app, by its path with forward slashes.

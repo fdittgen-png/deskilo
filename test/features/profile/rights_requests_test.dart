@@ -158,9 +158,9 @@ void main() {
     expect(find.textContaining('pseudonymous, not anonymous'), findsOneWidget);
     expect(find.textContaining('separate controller'), findsOneWidget);
     expect(
-      find.text('• The space keeps what it must keep by its own duty'),
+      find.text('• The business keeps what it must keep by its own duty'),
       findsOneWidget,
-      reason: 'said to everyone, without a number, whatever the space holds',
+      reason: 'said to everyone, without a number, whatever the business holds',
     );
   });
 

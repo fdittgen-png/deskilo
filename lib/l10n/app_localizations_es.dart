@@ -2880,7 +2880,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Buscar disponibilidad en estos negocios';
 
   @override
-  String get availabilitySearchAnswers => 'Lo que ha respondido cada empresa';
+  String get availabilitySearchAnswers => 'Lo que ha respondido cada negocio';
 
   @override
   String get availabilitySearchCheapest => 'El más barato';
@@ -7476,10 +7476,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get billingAccessEnterIntro =>
-      'Una empresa que le factura puede darle un código. Con él lee, desde su cuenta, las facturas emitidas a su nombre. No se convierte en miembro.';
+      'Un negocio que le factura puede darle un código. Con él lee, desde su cuenta, las facturas emitidas a su nombre. No se convierte en miembro.';
 
   @override
-  String get billingAccessEnterTitle => 'Leer las facturas de una empresa';
+  String get billingAccessEnterTitle => 'Leer las facturas de un negocio';
 
   @override
   String billingAccessExpired(String date) {
@@ -7580,7 +7580,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get billingAccessSectionNote =>
-      'Facturas que una empresa emitió a su nombre, leídas con el acceso que le dio. No se cuentan con lo que debe como miembro.';
+      'Facturas que un negocio emitió a su nombre, leídas con el acceso que le dio. No se cuentan con lo que debe como miembro.';
 
   @override
   String get billingAccessSectionTitle => 'Facturado como cliente';
@@ -15340,7 +15340,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get discoveryFacetNoMatch =>
-      'Ninguna empresa que ha respondido publica todo esto.';
+      'Ningún negocio que ha respondido publica todo esto.';
 
   @override
   String discoveryFacetsUncovered(int count) {
@@ -15379,14 +15379,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get discoveryFiltersNote =>
-      'Una empresa que no publica nada sobre un dato no aparece para él: lo no publicado es desconocido, no rechazado.';
+      'Un negocio que no publica nada sobre un dato no aparece para él: lo no publicado es desconocido, no rechazado.';
 
   @override
   String get discoveryFiltersShow => 'Mostrar resultados';
 
   @override
   String get discoveryFiltersTitle =>
-      'Filtrar por lo que publican las empresas';
+      'Filtrar por lo que publican los negocios';
 
   @override
   String get discoveryHoursClosed =>
@@ -15437,7 +15437,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get discoveryKindsLabel => 'Tipo de empresa';
+  String get discoveryKindsLabel => 'Tipo de negocio';
 
   @override
   String discoveryLoadedCount(
@@ -21569,7 +21569,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String financesDueCalendarUnknown(String date) {
-    return 'Vence el $date · calendario de la empresa desconocido';
+    return 'Vence el $date · calendario del negocio desconocido';
   }
 
   @override
@@ -21854,7 +21854,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String financesTakeBackBody(String invoices) {
-    return 'Declaró haber pagado $invoices. Una vez retirada, la empresa ya no tiene que confirmarla y estas facturas pueden pagarse de nuevo.';
+    return 'Declaró haber pagado $invoices. Una vez retirada la declaración, el negocio ya no tiene que confirmarla y estas facturas pueden pagarse de nuevo.';
   }
 
   @override
@@ -32107,13 +32107,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get meAvatarMenu => 'Su cuenta';
 
   @override
-  String get meCalendarAllBusinesses => 'Todas las empresas';
+  String get meCalendarAllBusinesses => 'Todos los negocios';
 
   @override
   String get meCalendarAllDay => 'Todo el día';
 
   @override
-  String get meCalendarBusinessFilter => 'Empresa';
+  String get meCalendarBusinessFilter => 'Negocio';
 
   @override
   String get meCalendarDownload => 'Guardar como archivo de calendario';
@@ -32198,7 +32198,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get meCalendarFeedShowFullDesc =>
-      'Cada fecha con su título y su empresa.';
+      'Cada fecha con su título y su negocio.';
 
   @override
   String get meCalendarFeedTitle => 'Su calendario en otro lugar';
@@ -32421,7 +32421,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get meFindPlaceHint => 'Yoga, un puesto, un masaje…';
 
   @override
-  String get meFindPlaceTitle => 'Encuentra un lugar cerca';
+  String get meFindPlaceTitle => 'Encontrar un lugar cerca';
 
   @override
   String get meFindSpace => 'Buscar un espacio';
@@ -50277,7 +50277,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionBookingLateBody =>
-      'Ha pasado el plazo para cancelar a tiempo. Según la regla de la empresa, la sesión que usó esta reserva puede quedar gastada.';
+      'Ha pasado el plazo para cancelar a tiempo. Según la regla del negocio, la sesión que usó esta reserva puede quedar gastada.';
 
   @override
   String get sessionBookingLateTitle => '¿Cancelar tan tarde?';

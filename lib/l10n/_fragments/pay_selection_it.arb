@@ -49,7 +49,7 @@
   "claimRefusedRequestChanged": "Questo pagamento è già stato inviato con altri dati. Controlli i pagamenti dichiarati e riprovi.",
   "financesTakeBack": "Ritira",
   "financesTakeBackTitle": "Ritirare questa dichiarazione?",
-  "financesTakeBackBody": "Ha dichiarato di aver pagato {invoices}. Una volta ritirata, l’azienda non deve più confermarla e queste fatture possono essere pagate di nuovo.",
+  "financesTakeBackBody": "Ha dichiarato di aver pagato {invoices}. Una volta ritirata la dichiarazione, l’attività non deve più confermarla e queste fatture possono essere pagate di nuovo.",
   "financesTakenBack": "Dichiarazione ritirata. Le sue fatture possono essere pagate di nuovo.",
   "financesTakeBackFailed": "Non è stato possibile ritirare la dichiarazione. Riprovi.",
   "financesSelectionOnlyStandalone": "Le fatture senza mese si pagano insieme, separatamente dalle fatture mensili.",

@@ -24097,7 +24097,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String houseJoinSheetOwn(String house, String currency) {
-    return '$house est une activité à part entière, avec ses propres conditions, prix et devise ($currency).';
+    return '$house est une entreprise à part entière, avec ses propres conditions, prix et devise ($currency).';
   }
 
   @override
@@ -33308,7 +33308,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get meRefsTitle => 'Lieux ailleurs';
 
   @override
-  String get meRunASpace => 'Vous dirigez vous-même une activité ?';
+  String get meRunASpace => 'Vous dirigez vous-même une entreprise ?';
 
   @override
   String get meRunASpaceAction => 'Configurer';
@@ -34851,18 +34851,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get myBusinessMemberExpenses => 'Notes de frais dues aux membres';
 
   @override
-  String get myBusinessNothingOwed => 'Rien n\'est dû à cette activité.';
+  String get myBusinessNothingOwed => 'Rien n\'est dû à cette entreprise.';
 
   @override
-  String get myBusinessOpen => 'Ouvrir les factures de cette activité';
+  String get myBusinessOpen => 'Ouvrir les factures de cette entreprise';
 
   @override
   String get myBusinessPayablesRefused =>
-      'Ce que cette activité doit payer ne vous est pas accessible.';
+      'Ce que cette entreprise doit payer ne vous est pas accessible.';
 
   @override
   String get myBusinessPayablesUnavailable =>
-      'Ce que cette activité doit payer n\'a pas pu être lu. Cela ne veut pas dire qu\'il n\'y a rien à payer.';
+      'Ce que cette entreprise doit payer n\'a pas pu être lu. Cela ne veut pas dire qu\'il n\'y a rien à payer.';
 
   @override
   String get myBusinessReceived => 'Reçu, pas encore rapproché';
@@ -34884,14 +34884,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get myBusinessUnavailable =>
-      'Cette activité n\'a pas pu être lue. Cela ne veut pas dire que rien n\'est dû.';
+      'Cette entreprise n\'a pas pu être lue. Cela ne veut pas dire que rien n\'est dû.';
 
   @override
-  String get myBusinessesFaceBusinesses => 'Mes activités';
+  String get myBusinessesFaceBusinesses => 'Mes entreprises';
 
   @override
   String get myBusinessesIntro =>
-      'Ce que chacune de vos activités doit encore recevoir. Les montants sont tenus par activité et par devise : ils ne sont jamais additionnés ni compensés avec ce que l\'activité doit.';
+      'Ce que chacune de vos entreprises doit encore recevoir. Les montants sont tenus par entreprise et par devise : ils ne sont jamais additionnés ni compensés avec ce que l\'entreprise doit.';
 
   @override
   String get myFinancesExport => 'Exporter mes documents';

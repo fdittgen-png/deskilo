@@ -21,19 +21,21 @@ import 'me_meeting_guests.dart';
 /// The form's fields, by the key each shows its problem under.
 const _title = 'title', _place = 'place', _link = 'link', _note = 'note', _times = 'times';
 
-/// Opens the form for a new meeting on [day] or over the [span] drawn on the calendar, or for [meeting] (which the person
-/// organises), set through [commands] at the time [now] tells; true when it was set. [onReadAgain] is told when the form
-/// read [meeting] again: what shows it under the form does so too, also when the form is left without saving.
+/// A meeting to change, which the person organises. [readAgain] is told when the form read it again: what shows the meeting
+/// under the form does so too, also when the form is left without saving.
+typedef MeMeetingToChange = ({MeMeeting meeting, VoidCallback readAgain});
+
+/// Opens the form for a new meeting on [day] or over the [span] drawn on the calendar, or for one [toChange], set through
+/// [commands] at the time [now] tells; true when it was set.
 Future<bool> showMeMeetingForm(
   BuildContext context,
   MeMeetingCommands commands, {
   required DateTime Function() now,
   DateTime? day,
   ({DateTime start, DateTime end})? span,
-  MeMeeting? meeting,
-  VoidCallback? onReadAgain,
+  MeMeetingToChange? toChange,
 }) {
-  final l10n = context.l10n;
+  final l10n = context.l10n, meeting = toChange?.meeting;
   // the times on the person's own wall clock, as their calendar shows them
   final wall = personalFormatOf(context).wall;
   final (start, end) = switch ((meeting, span)) {
@@ -41,7 +43,7 @@ Future<bool> showMeMeetingForm(
     (_, final drawn?) => (wall(drawn.start), wall(drawn.end)),
     _ => (_nextHour(wall(now()), day), _nextHour(wall(now()), day).add(meMeetingDefaultLength)),
   };
-  final open = _OpenForm(meeting, start, end, wall, onReadAgain);
+  final open = _OpenForm(meeting, start, end, wall, toChange?.readAgain);
   final fields = open.fields, when = open.when;
   // #4943 -- the sheet saves and speaks through its own scope: the page under it may be built again while it is open
   final save = MaterialLocalizations.of(context).saveButtonLabel;
@@ -144,7 +146,7 @@ Future<bool> showMeMeetingForm(
 
 /// What the open form holds: its fields, its times, its guests, and the meeting it changes as that was read last.
 class _OpenForm {
-  _OpenForm(this.current, this.start, this.end, this.wall, this.onReadAgain)
+  _OpenForm(this.current, this.start, this.end, this.wall, this.readAgain)
     : fields = FormControllers({
         _title: current?.title ?? '',
         _place: current?.place ?? '',
@@ -167,7 +169,9 @@ class _OpenForm {
 
   /// An instant on the person's own clock.
   final DateTime Function(DateTime) wall;
-  final VoidCallback? onReadAgain;
+
+  /// Told when the meeting was read again.
+  final VoidCallback? readAgain;
   final FormControllers fields;
   final _When when;
   List<MeMeetingPerson> guests;
@@ -219,7 +223,7 @@ class _OpenForm {
     }
     final (meeting: stands, :gone) = await commands.readAgain(id);
     changed = stands == null && !gone;
-    if (!changed) onReadAgain?.call();
+    if (!changed) readAgain?.call();
     if (stands != null) {
       _load(stands);
       return null;

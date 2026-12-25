@@ -15,7 +15,7 @@ import 'package:deskilo/features/directory/domain/inbox_sources.dart';
 import 'package:deskilo/features/directory/domain/message_marks.dart';
 import 'package:deskilo/features/directory/domain/messenger.dart';
 import 'package:deskilo/features/me/presentation/me_messages_tab.dart';
-import 'package:deskilo/features/workspace/presentation/widgets/conversation_thread.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/conversation_thread_page.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

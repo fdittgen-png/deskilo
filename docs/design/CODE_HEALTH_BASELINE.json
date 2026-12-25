@@ -5,7 +5,6 @@
     "fileLength": {
       "lib/features/auth/presentation/screens/auth_screen.dart": 525,
 
-
       "lib/features/kiosk/presentation/screens/kiosk_screen.dart": 586,
 
       "lib/features/stock/presentation/item_group_sheet.dart": 539,
@@ -406,8 +405,6 @@
       "lib/features/reservations/presentation/widgets/month_grid.dart": 1
     },
     "colorLiteral": {
-      "lib/core/ui/me_kit/me_tokens.dart": 28,
-
       "lib/features/money/presentation/widgets/report_page_designer.dart": 1,
 
       "lib/features/money/presentation/widgets/report_page_style.dart": 5,
@@ -420,8 +417,6 @@
     },
     "fontWeight": {
       "lib/features/calendar/presentation/widgets/day_timeline_cells.dart": 1,
-
-      "lib/core/ui/me_kit/me_tokens.dart": 3,
 
       "lib/features/members/presentation/widgets/directory_member_row.dart": 1,
 
@@ -498,11 +493,7 @@
       "lib/features/money/presentation/till_gates.dart": 1
     },
     "rawInsets": {
-      "lib/features/directory/presentation/directory_map.dart": 2,
-
       "lib/features/directory/presentation/messenger/environment_pill.dart": 1,
-
-      "lib/features/directory/presentation/messenger/message_actions_sheet.dart": 1,
 
       "lib/features/directory/presentation/messenger/reaction_strip.dart": 1,
 
@@ -512,8 +503,6 @@
       "lib/app/shell/shell_swipe_coach_mark.dart": 2,
 
       "lib/features/calendar/presentation/widgets/day_timeline_cells.dart": 1,
-
-      "lib/features/directory/presentation/directory_carousel.dart": 1,
 
       "lib/features/me/presentation/me_home_tab.dart": 1,
 
@@ -552,11 +541,7 @@
 
       "lib/features/directory/presentation/directory_map.dart": 1,
 
-      "lib/features/directory/presentation/directory_map_pins.dart": 1,
-
       "lib/features/editor/presentation/widgets/space_properties_sheet.dart": 1,
-
-      "lib/core/ui/me_kit/me_tokens.dart": 6,
 
       "lib/features/search/presentation/search_palette.dart": 1,
 
@@ -569,13 +554,9 @@
 
       "lib/features/directory/presentation/directory_map_notices.dart": 1,
 
-      "lib/features/directory/presentation/directory_screen.dart": 2,
-
       "lib/features/directory/presentation/messenger/recipient_typeahead.dart": 1,
 
       "lib/features/me/presentation/me_spaces_list.dart": 1,
-
-      "lib/features/money/presentation/widgets/finance_selection_bar.dart": 1,
 
       "lib/features/money/presentation/widgets/report_preview.dart": 1,
 
@@ -593,10 +574,6 @@
       "lib/features/calendar/presentation/widgets/day_timeline_axis.dart": 1,
 
       "lib/features/calendar/presentation/widgets/day_timeline_cells.dart": 4,
-
-      "lib/features/directory/presentation/directory_map_pins.dart": 1,
-
-      "lib/core/ui/me_kit/me_tokens.dart": 5,
 
       "lib/features/members/presentation/widgets/directory_member_row.dart": 1,
 
@@ -622,10 +599,6 @@
     },
     "rawMaxWidth": {
       "lib/features/auth/presentation/screens/auth_screen.dart": 1,
-
-      "lib/features/directory/presentation/messenger/starred_messages_screen.dart": 1,
-
-      "lib/features/directory/presentation/messenger/unified_inbox_view.dart": 1,
 
       "lib/features/kiosk/presentation/screens/kiosk_gate_screen.dart": 1,
 
@@ -715,11 +688,10 @@
     {"id":"lib/core/public_network/public_network_codec.dart#_decodeValue(String schema,String name,PublicField field,Object value)","cog":39,"cyc":45,"len":94,"params":4},
     {"id":"lib/core/storage/space_prefs_store.dart#SpacePrefs.copyWith({List<String>? order,Set<String>? favorites,Map<String, int>? ratings,List<SpaceGroup>? groups,Map<String, String>? groupOf,Set<String>? folded,Map<String, int>? lastUsed,SpaceSort? sort})","cog":0,"cyc":9,"len":19,"params":8},
     {"id":"lib/core/storage/space_prefs_store.dart#SpacePrefs.fromJson(Object? raw)","cog":32,"cyc":26,"len":48,"params":1},
-    {"id":"lib/core/ui/app_sheet.dart#showAppSheet({required BuildContext context,required WidgetBuilder builder,bool isScrollControlled,bool? showDragHandle,bool useSafeArea,BoxConstraints? constraints,AnimationStyle? sheetAnimationStyle})","cog":0,"cyc":1,"len":26,"params":7},
+    {"id":"lib/core/ui/app_sheet.dart#showAppSheet({required BuildContext context,required WidgetBuilder builder,bool isScrollControlled,bool? showDragHandle,bool useSafeArea,BoxConstraints? constraints,AnimationStyle? sheetAnimationStyle})","cog":0,"cyc":1,"len":25,"params":7},
     {"id":"lib/core/ui/wizard_scaffold.dart#WizardScaffold.build(BuildContext context)","cog":43,"cyc":21,"len":118,"params":1},
     {"id":"lib/features/auth/presentation/oauth_consent_screen.dart#_OAuthConsentScreenState.build(BuildContext context)","cog":31,"cyc":14,"len":77,"params":1},
-    {"id":"lib/features/directory/presentation/messenger/account_group_sheet.dart#_GroupSheet.build(BuildContext context,WidgetRef ref)","cog":37,"cyc":31,"len":156,"params":2},
-    {"id":"lib/features/directory/presentation/messenger/context_bubble.dart#ContextBubble.build(BuildContext context,WidgetRef ref)","cog":26,"cyc":22,"len":151,"params":2},
+    {"id":"lib/features/directory/presentation/messenger/account_group_sheet.dart#_GroupSheet.build(BuildContext context,WidgetRef ref)","cog":35,"cyc":30,"len":132,"params":2},
     {"id":"lib/features/directory/presentation/messenger/message_actions_sheet.dart#showMessageActions(BuildContext context,WidgetRef ref,MessageRef message,{bool forwarding,Future<void> Function()? onDelete,VoidCallback? onChanged,VoidCallback? onInfo})","cog":2,"cyc":3,"len":39,"params":7},
     {"id":"lib/features/editor/presentation/widgets/seat_properties_sheet.dart#showSeatPropertiesSheet(BuildContext context,WidgetRef ref,{required String levelId,required FloorPlan plan,required Seat seat})","cog":39,"cyc":20,"len":217,"params":5},
     {"id":"lib/features/editor/presentation/widgets/space_properties_sheet.dart#showSpacePropertiesSheet(BuildContext context,{required String title,required String nameLabel,required String name,required bool bookable,required int priceCents,required String keyPrefix})","cog":6,"cyc":6,"len":95,"params":7},
@@ -778,7 +750,6 @@
     {"id":"lib/features/profile/domain/personal_info.dart#PersonalInfo.copyWith({Courtesy? courtesy,String? firstName,String? lastName,String? company,String? street,String? postalCode,String? city,String? countryCode,String? phone,String? email,String? vatId,String? legalId})","cog":0,"cyc":13,"len":27,"params":12},
     {"id":"lib/features/profile/domain/profile.dart#Profile.copyWith({String? displayName,String? whatsapp,String? statusText,String? address,String? countryCode,String? vatId,DateTime? lastSeenAt,String? avatarPath,String? preferredLocale,FormatPrefs? formatPrefs,String? privacyAcceptedVersion,DateTime? privacyAcceptedAt,PersonalInfo? identity})","cog":0,"cyc":14,"len":35,"params":13},
     {"id":"lib/features/profile/presentation/screens/settings_screen.dart#_SettingsScreenState._membershipTiles(BuildContext context,WidgetRef ref,{required AppLocalizations l10n,required Profile? myProfile,required Member? myMember,required Set<WorkspaceFeature> features})","cog":18,"cyc":22,"len":163,"params":6},
-    {"id":"lib/features/profile/presentation/widgets/account_settings_tiles.dart#accountSettingsTiles(BuildContext context,WidgetRef ref,{AccountTileGroup? only})","cog":28,"cyc":28,"len":117,"params":3},
     {"id":"lib/features/profile/presentation/widgets/backend_candidate_form.dart#_BackendCandidateFormState._field({required Key key,required TextEditingController controller,required String label,required String hint,required ValueChanged<String> onChanged,TextInputType? keyboard,String? errorText})","cog":3,"cyc":3,"len":33,"params":7},
     {"id":"lib/features/profile/presentation/widgets/personal_info_form.dart#_PersonalInfoFormState._field(TextEditingController controller,String keySuffix,String label,{TextInputType? type,TextCapitalization capitalization,bool autocorrect,List<String>? autofill})","cog":0,"cyc":1,"len":21,"params":7},
     {"id":"lib/features/reservations/data/supabase_reservation_repository.dart#SupabaseReservationRepository.create({required String workspaceId,String? seatId,String? deskId,String? officeId,String? levelId,required DateTime startsAt,required DateTime endsAt,bool checkIn,String? requestId})","cog":0,"cyc":1,"len":55,"params":9},
@@ -843,7 +814,6 @@
     {"id":"lib/features/workspace/presentation/widgets/feature_switch_flow.dart#switchWorkspaceFeature(BuildContext context,WidgetRef ref,{required Workspace workspace,required Set<WorkspaceFeature> enabled,required WorkspaceFeature feature,required bool value,Map<WorkspaceFeature, FeatureAssessment> assessments})","cog":14,"cyc":12,"len":105,"params":7},
     {"id":"lib/features/workspace/presentation/widgets/group_info_sheet.dart#_GroupInfoSheet.build(BuildContext context,WidgetRef ref)","cog":34,"cyc":31,"len":173,"params":2},
     {"id":"lib/features/workspace/presentation/widgets/invite_sheet.dart#buildInvitationMessage({required Workspace workspace,required String code,required InviteRole role,required String languageCode,String firstName,String lastName,String phone,bool monospaceCode,BackendEndpoint? target})","cog":6,"cyc":7,"len":53,"params":9},
-    {"id":"lib/features/workspace/presentation/widgets/member_note_composer.dart#_MemberNoteComposerState.build(BuildContext context)","cog":22,"cyc":14,"len":157,"params":1},
     {"id":"lib/features/workspace/presentation/widgets/member_note_sheet.dart#showMemberNoteSheet(BuildContext context,WidgetRef ref,{required MemberNote note,required String title,String? replyToMemberId,String replyToName,Future<void> Function()? onDelete})","cog":7,"cyc":5,"len":81,"params":7},
     {"id":"lib/features/workspace/presentation/widgets/note_record_choices.dart#noteRecordChoices(WidgetRef ref,BuildContext context,NoteRecordKind kind)","cog":42,"cyc":31,"len":167,"params":3},
     {"id":"lib/features/workspace/presentation/widgets/process_overview.dart#_ProcessOverviewState.build(BuildContext context)","cog":34,"cyc":14,"len":107,"params":1},

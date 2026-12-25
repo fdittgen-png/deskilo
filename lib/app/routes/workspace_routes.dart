@@ -45,7 +45,7 @@ import '../../features/workspace/presentation/screens/workspace_applications_scr
 import '../../features/workspace/presentation/screens/workspace_code_screen.dart';
 import '../../features/workspace/presentation/screens/workspace_library_screen.dart';
 import '../../features/workspace/presentation/screens/workspace_settings_screen.dart';
-import '../../features/workspace/presentation/widgets/conversation_thread.dart';
+import '../../features/workspace/presentation/widgets/conversation_thread_page.dart';
 import '../../features/workspace/presentation/widgets/onboarding_host_gate.dart';
 import '../../features/workspace/presentation/widgets/setup_desk.dart';
 import '../../features/workspace/presentation/widgets/workspace_reports.dart';

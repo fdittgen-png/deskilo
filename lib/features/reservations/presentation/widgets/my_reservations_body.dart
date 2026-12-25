@@ -12,36 +12,29 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/ui/me_kit/me_narrow.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/session/session_source.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/refusal_text.dart';
-import '../../../../core/ui/app_date_picker.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/inline_banner.dart' show UnreadableRowsNotice;
 import '../../../../core/ui/loading_view.dart';
-import '../../../../core/ui/me_kit/me_menu.dart';
-import '../../../../core/ui/me_kit/me_narrow.dart';
 import '../../../../core/ui/me_kit/me_page.dart';
 import '../../../../core/ui/me_kit/me_says.dart';
-import '../../../../core/ui/me_kit/me_source_chip.dart';
 import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../visits/domain/guest_participation.dart';
 import '../../../visits/presentation/my_visits_section.dart';
 import '../../../visits/providers/visits_providers.dart';
-import '../../../workspace/providers/workspace_directory_providers.dart';
 import '../../domain/my_guest_visits.dart';
 import '../../domain/my_reservations.dart';
 import '../../domain/my_reservations_composition.dart';
 import '../../providers/reservation_providers.dart';
 import 'my_reservation_card.dart';
-
-/// How far either way the period picker lets a person browse, in years:
-/// a navigation bound of the dialog, not a limit on what the host answers.
-const int _pickerYears = 10;
+import 'my_reservations_narrowing.dart';
 
 /// #3634 -- what Me shows under a tab's place bookings: the classes.
 typedef MyReservationsBeside = ({
@@ -53,11 +46,14 @@ typedef MyReservationsBeside = ({
 });
 
 class MyReservationsBody extends ConsumerStatefulWidget {
-  const MyReservationsBody({super.key, this.viewOf, this.beside});
+  const MyReservationsBody({super.key, this.viewOf, this.beside, this.tests});
 
   /// The name and the choice of the views it is one of; it has a name of its own where it stands alone.
   final MeViewOf? viewOf;
   final MyReservationsBeside? beside;
+
+  /// The ids of the businesses of this installation that hold test data.
+  final Set<String> Function(WidgetRef ref)? tests;
 
   @override
   ConsumerState<MyReservationsBody> createState() => _MyReservationsBodyState();
@@ -99,10 +95,7 @@ class _MyReservationsBodyState extends ConsumerState<MyReservationsBody> {
     // while another account's is rebuilt, nothing of it shows.
     final principal = ref.watch(sessionStateProvider.select((s) => s.value));
     final read = composed?.value, loaded = read != null && read.principal == principal ? read : null;
-    final sources = switch (ref.watch(myReservationsSourcesProvider)) {
-      AsyncData(:final value) => value,
-      _ => const <MyReservationsSource>[],
-    };
+    final sources = _sources();
     final shown = loaded == null
         ? null
         : MyReservationsSelection(
@@ -115,31 +108,15 @@ class _MyReservationsBodyState extends ConsumerState<MyReservationsBody> {
       title: viewOf?.title ?? context.l10n.meDataViewReservations,
       reading: shown?.slots.any((s) => s.state == MyReservationsSlotState.reading) ?? false,
       narrowing: [
-        _Narrowing(
+        MyReservationsNarrowing(
           views: viewOf?.choice,
           filter: filter,
           period: period,
           businesses: _businesses(query, loaded),
-          tests: {
-            for (final source in sources)
-              if (source.hostedHere)
-                for (final id in ref.watch(myDevelopmentWorkspaceIdsProvider)) (source: source.installationId, id: id),
-          },
+          tests: _tests(sources),
         ),
       ],
-      said: [
-        if (shown != null && query != null)
-          for (final slot in shown.slots)
-            if (slot.state == MyReservationsSlotState.failed)
-              if (slot.failure case final failure?)
-                _Failed(
-                  slot: slot,
-                  business: shown.business,
-                  failure: failure,
-                  onRetry: () =>
-                      ref.read(myReservationsComposerProvider(query).notifier).retry(slot.installationId),
-                ),
-      ],
+      said: shown == null || query == null ? const [] : _failures(shown, query),
       child: switch (window) {
         // #4414 kept: _Problem is the shared read failure (ReadFailureBanner)
         AsyncError(:final error) => _Problem(
@@ -164,6 +141,31 @@ class _MyReservationsBodyState extends ConsumerState<MyReservationsBody> {
       },
     );
   }
+
+  List<MyReservationsSource> _sources() => switch (ref.watch(myReservationsSourcesProvider)) {
+    AsyncData(:final value) => value,
+    _ => const [],
+  };
+
+  /// The businesses that hold test data.
+  Set<MyReservationsBusiness> _tests(List<MyReservationsSource> sources) => {
+    for (final source in sources)
+      if (source.hostedHere)
+        for (final id in widget.tests?.call(ref) ?? const <String>{}) (source: source.installationId, id: id),
+  };
+
+  /// The hosts that did not answer, each with its own Try again.
+  List<Widget> _failures(MyReservationsSelection shown, MyReservationsQuery query) => [
+    for (final slot in shown.slots)
+      if (slot.state == MyReservationsSlotState.failed)
+        if (slot.failure case final failure?)
+          _Failed(
+            slot: slot,
+            business: shown.business,
+            failure: failure,
+            onRetry: () => ref.read(myReservationsComposerProvider(query).notifier).retry(slot.installationId),
+          ),
+  ];
 
   /// C4 -- the guest visits of the tab and the period. They are read from the personal home: under one business alone they
   /// show where that is one of the home's own.
@@ -206,119 +208,6 @@ String problemWords(AppLocalizations l10n, Object error) => switch (error) {
         },
       TimeoutException() => l10n.myReservationsTimedOut,
       _ => knownRefusalText(l10n, error) ?? l10n.myReservationsFailed,
-    };
-
-/// What the bookings are narrowed by, in the two lines every page of Me has under its name: the views they are one of, with
-/// the period at the end of the line; then the tabs and, where there are several, the businesses.
-class _Narrowing extends ConsumerWidget {
-  const _Narrowing({
-    required this.views,
-    required this.filter,
-    required this.period,
-    required this.businesses,
-    required this.tests,
-  });
-
-  /// The choice among the views they are one of; null where they stand alone.
-  final Widget? views;
-  final MyReservationsFilter filter;
-
-  /// The days shown; null until they are known.
-  final MyReservationsWindow? period;
-  final Map<MyReservationsBusiness, String> businesses;
-
-  /// Those that hold test data.
-  final Set<MyReservationsBusiness> tests;
-
-  static const _keys = 'my-reservations-business';
-
-  static String _idOf(MyReservationsBusiness business) => '${business.source}:${business.id}';
-
-  /// The Past tab has a period of its own.
-  Future<void> _pick(BuildContext context, WidgetRef ref, MyReservationsWindow period) async {
-    final picked = await showAppDateRangePicker(
-      context: context,
-      firstDate: DateTime(period.from.year - _pickerYears),
-      lastDate: DateTime(period.from.year + _pickerYears, 12, 31),
-      initialDateRange: DateTimeRange(start: period.from, end: period.lastDay),
-      helpText: context.l10n.myReservationsPeriodLimit(period.maxDays),
-    );
-    if (picked == null || !context.mounted) return;
-    if (filter.tab == MyReservationsTab.past) {
-      ref
-          .read(myPastReservationsWindowControllerProvider.notifier)
-          .cover(picked.start, picked.end);
-    } else {
-      ref
-          .read(myReservationsWindowControllerProvider.notifier)
-          .cover(picked.start, picked.end);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final views = this.views, period = this.period;
-    final when = period == null
-        ? const <Widget>[]
-        : [_period(context, ref, period, signed: true), _period(context, ref, period, signed: false)];
-    final line = _line(context, ref);
-    return views == null && when.isEmpty
-        ? line
-        : MeNarrowing(choice: views ?? when.first, end: views == null ? const [] : when, apart: true, line: line);
-  }
-
-  Widget _period(BuildContext context, WidgetRef ref, MyReservationsWindow period, {required bool signed}) {
-    final format = ref.watch(appFormatProvider), year = ref.watch(clockProvider).now().year;
-    final days = format.dates(
-      period.from.year == year && period.lastDay.year == year ? DateShape.monthDay : DateShape.date,
-    );
-    return MeHolds(
-      {days.format(period.from), days.format(period.lastDay)}.join(' – '),
-      key: const ValueKey('my-reservations-window'),
-      icon: signed ? Icons.date_range_outlined : null,
-      tooltip: context.l10n.myReservationsChangePeriod,
-      onPressed: () => unawaited(_pick(context, ref, period)),
-    );
-  }
-
-  Widget _line(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n, chosen = filter.business;
-    final controller = ref.read(myReservationsFilterControllerProvider.notifier);
-    final byId = {for (final business in businesses.keys) _idOf(business): business};
-    final chips = [
-      for (final tab in MyReservationsTab.values)
-        MeSourceChip(
-          chipKey: ValueKey('my-reservations-tab-${tab.name}'),
-          label: _tabWords(l10n, tab),
-          selected: filter.tab == tab,
-          onSelected: () => controller.showTab(tab),
-        ),
-      if (businesses.length > 1 || chosen != null) ...[
-        const MeChipDivider(),
-        ...MeBusinessLine.chipsOf(
-          context,
-          keys: _keys,
-          businesses: {for (final MapEntry(key: business, value: name) in businesses.entries) _idOf(business): name},
-          tests: {for (final business in tests) _idOf(business)},
-          chosen: chosen == null ? null : _idOf(chosen),
-          onChosen: (id) => controller.showBusiness(byId[id]),
-        ),
-      ],
-    ];
-    return MeChipLine(
-      label: l10n.recordsFilter,
-      chosen: MeBusinessLine.chosenOf(chips, keys: _keys),
-      chips: chips,
-    );
-  }
-}
-
-/// A tab's name.
-String _tabWords(AppLocalizations l10n, MyReservationsTab tab) =>
-    switch (tab) {
-      MyReservationsTab.upcoming => l10n.myReservationsTabUpcoming,
-      MyReservationsTab.past => l10n.myReservationsTabPast,
-      MyReservationsTab.cancelled => l10n.myReservationsTabCancelled,
     };
 
 /// What a host is called: by the one business of it that is shown, else by all of them.

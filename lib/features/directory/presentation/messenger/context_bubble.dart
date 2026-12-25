@@ -56,7 +56,6 @@ class ContextBubble extends ConsumerWidget {
     if (notice != null) return MessageNoticeLine(key: ValueKey('context-notice-$id'), notice: notice);
     final l10n = context.l10n, mine = message.mine, onActions = this.onActions, origin = message.forwardedFrom;
     final ink = Theme.of(context).colorScheme.onSurface, quiet = MessageTile.quietOf(context);
-    final read = message.readAt != null;
     return LayoutBuilder(
       builder: (context, room) => Align(
         alignment: mine ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
@@ -95,24 +94,42 @@ class ContextBubble extends ConsumerWidget {
             after: [
               ReactionStrip(messageId: id, reactions: marks.reactions[id] ?? const [], onReact: onReact),
             ],
-            signs: [
-              if (message.noForward) MessageSign(key: ValueKey('context-locked-$id'), Icons.lock_outline),
-              if (marks.starred.contains(id)) MessageSign(key: ValueKey('context-starred-$id'), Icons.star),
-              if (marks.edited.contains(id)) MessageEdited(key: ValueKey('context-edited-$id'), l10n.messengerEdited),
-            ],
+            signs: _signs(context),
             time: ref.watch(appFormatProvider).time(message.createdAt),
-            receipt: !mine
-                ? null
-                : Icon(
-                    read ? Icons.done_all : Icons.done,
-                    key: ValueKey(read ? 'context-read-$id' : 'context-delivered-$id'),
-                    size: 14,
-                    semanticLabel: read ? l10n.messengerRead : l10n.messengerDelivered,
-                    color: read ? noteReadBlue : quiet,
-                  ),
+            receipt: mine ? _receipt(context) : null,
           ),
         ),
       ),
     );
+  }
+
+  /// What is said of the message by a sign: it may not be forwarded, I starred it, its words were changed.
+  List<Widget> _signs(BuildContext context) {
+    final id = message.id;
+    return [
+      if (message.noForward) MessageSign(key: ValueKey('context-locked-$id'), Icons.lock_outline),
+      if (marks.starred.contains(id)) MessageSign(key: ValueKey('context-starred-$id'), Icons.star),
+      if (marks.edited.contains(id)) MessageEdited(key: ValueKey('context-edited-$id'), context.l10n.messengerEdited),
+    ];
+  }
+
+  /// Whether my message was read.
+  Widget _receipt(BuildContext context) {
+    final id = message.id, l10n = context.l10n;
+    return message.readAt == null
+        ? Icon(
+            Icons.done,
+            key: ValueKey('context-delivered-$id'),
+            size: 14,
+            semanticLabel: l10n.messengerDelivered,
+            color: MessageTile.quietOf(context),
+          )
+        : Icon(
+            Icons.done_all,
+            key: ValueKey('context-read-$id'),
+            size: 14,
+            semanticLabel: l10n.messengerRead,
+            color: noteReadBlue,
+          );
   }
 }

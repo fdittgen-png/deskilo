@@ -1,7 +1,7 @@
 <!-- anchor: user.settings.overview -->
 ## Settings & profile, and your data
 
-Everything personal about DesKilo lives in two places: **Me**, which is yours in every workspace, and **Settings**, which is where a single workspace keeps what is specific to your membership there. This chapter walks through both, then your privacy rights and the option to run your own server.
+Everything personal about DesKilo lives in two places: **Me**, which is yours in every workspace, and **Settings**, which is where a single workspace keeps what is specific to your membership there. What is yours stands on one page of Me, [Privacy and account](app:/me/account), behind your picture. This chapter walks through both, then your privacy rights and the option to run your own server.
 
 In this chapter:
 - [How Settings is organised](help:user.settings.organisation) and the [workspace-only switch](help:user.settings.scope)
@@ -72,7 +72,7 @@ You want people to recognise you in the directory, on the plan and in messages.
 
 **Steps**
 
-1. Open [Me](app:/me?tab=me). Your account is the **Profile**, **Preferences**, **Advanced** and **Privacy** blocks of that page.
+1. Open [Privacy and account](app:/me/account) in Me. It has five parts: **Profile**, **Who sees me**, **Preferences**, **Connections** and **Help**. The line at the top leads to each.
 2. Tap **Photo**.
 3. Choose **Choose a photo** and pick an image, or choose **Remove photo**.
 
@@ -95,7 +95,7 @@ You want your invoices and letters to carry your name and details correctly.
 
 **Steps**
 
-1. Open [Me](app:/me?tab=me) and tap **Personal information**.
+1. Open [Privacy and account](app:/me/account) and tap **Personal information**.
 2. Choose a **Form of address** if you want one printed before your name, then fill in **First name**, **Family name**, **Company (optional)**, the address, **Telephone** and **E-mail for documents**.
 3. Check **On your documents**, which shows how it will print.
 4. Answer any questions your workspace adds under its own heading, then tap **Save**.
@@ -119,13 +119,13 @@ You want invoices sent to the right place.
 
 **Steps**
 
-1. Open [Me](app:/me?tab=me) and tap **Personal information**.
+1. Open [Privacy and account](app:/me/account) and tap **Personal information**.
 2. Fill in **Street and number**, **Postal code** and **City**.
 3. Pick your **Country**, then tap **Save**.
 
 **Good to know**
 
-- Where your workspace does not use the personal information form, Me shows a simpler **Address** row with a **Country** choice instead.
+- Where your workspace does not use the personal information form, the page shows a simpler **Address** row with a **Country** choice instead.
 - The address is printed on your invoices.
 
 **See also:** [Personal information](help:user.profile.settings.personal-info)
@@ -141,7 +141,7 @@ You are invoiced as a business and want the invoice to show your VAT number.
 
 **Steps**
 
-1. Open [Me](app:/me?tab=me) and tap **Personal information**.
+1. Open [Privacy and account](app:/me/account) and tap **Personal information**.
 2. Type your number in **VAT number (optional)**.
 3. Add your **Company / registration id (optional)** if you have one, then tap **Save**.
 
@@ -185,7 +185,7 @@ You want colleagues to reach you on WhatsApp, or to stop sharing the number.
 
 **Steps**
 
-1. Open [Me](app:/me?tab=me) and tap **WhatsApp**.
+1. Open [Privacy and account](app:/me/account) and tap **WhatsApp**.
 2. Type your number in **WhatsApp number**, with the country code.
 3. Tap **Save**. To stop sharing, empty the field and save.
 
@@ -298,7 +298,7 @@ You want the app in your own language.
 
 **Steps**
 
-1. Open [Me](app:/me?tab=me) and tap **Language**.
+1. Open [Privacy and account](app:/me/account) and tap **Language**.
 2. Pick a language, or **System default** to follow your phone.
 
 **Good to know**
@@ -319,7 +319,7 @@ You want the app lighter or darker.
 
 **Steps**
 
-1. Open [Me](app:/me?tab=me) and tap **Theme**.
+1. Open [Privacy and account](app:/me/account) and tap **Theme**.
 2. Pick **System default**, **Light** or **Dark**.
 
 **Good to know**
@@ -338,7 +338,7 @@ You prefer the bottom bar, or the menu you know from the web.
 
 **Steps**
 
-1. Open [Me](app:/me?tab=me) and tap **Navigation**.
+1. Open [Privacy and account](app:/me/account) and tap **Navigation**.
 2. Choose **Default for this device**, **Classic: the bottom bar and the round button** or **Menu: the hamburger, like the web**.
 
 **Good to know**
@@ -426,7 +426,7 @@ You dismissed the help hints and now want them back.
 
 **Steps**
 
-1. Open [Me](app:/me?tab=me).
+1. Open [Privacy and account](app:/me/account) and go to **Preferences**.
 2. Tap **Show help hints again**.
 
 **Good to know**
@@ -468,7 +468,7 @@ You want to sign in with another identity, such as a Google account, as well as 
 
 **Steps**
 
-1. Open [Me](app:/me?tab=me) and tap **Linked accounts**.
+1. Open [Privacy and account](app:/me/account) and tap **Linked accounts**.
 2. Tap **Link** beside a provider and finish in the browser.
 3. To remove one, tap **Unlink**.
 
@@ -512,17 +512,17 @@ You want to decide, one item at a time, who sees your name, bio, contact details
 
 **Steps**
 
-1. Open [Me](app:/me?tab=me) and scroll to **Privacy**, to the **Who sees me** card.
-2. Tap an item: **About me**, **Name and photo**, **Profession and bio**, **WhatsApp and e-mail**, **In the space today** or **Who can start a conversation with me**.
-3. Choose an audience, for example **Nobody**, **Members of my spaces** or **Members of chosen spaces**, tick spaces if you chose some, and tap **Save**.
-4. Check **How others see me** at the foot of the card.
+1. Open [Privacy and account](app:/me/account) and go to **Who sees me**.
+2. Tap an item: **About me**, **Name and photo**, **Profession and bio**, **WhatsApp and e-mail**, **At the place today** or **Who can start a conversation with me**.
+3. Choose an audience, for example **Nobody**, **Members of my places** or **Members of chosen places**, tick places if you chose some, and tap **Save**.
+4. Check **How others see me**: it shows your profile as each of them reads it.
 
 **Good to know**
 
 - Nothing is public unless you choose it.
 - Widening an audience asks you to confirm first.
-- **Blocked people** below the card lists whoever you blocked; they cannot see or reach you and you cannot reach them. Tap **Unblock** to undo it.
-- **Anyone signed in** is offered only for some items, such as **Name and photo** and **Profession and bio**. **WhatsApp and e-mail** and **In the space today** never go wider than your own spaces.
+- **Blocked people** below them lists whoever you blocked; they cannot see or reach you and you cannot reach them. Tap **Unblock** to undo it.
+- **Anyone signed in** is offered only for some items, such as **Name and photo** and **Profession and bio**. **WhatsApp and e-mail** and **At the place today** never go wider than your own places.
 
 **See also:** [Public profile](help:user.privacy.public-profile) · [Who can see my data](help:user.privacy.visibility)
 
@@ -535,7 +535,7 @@ You want to know which businesses know you, in what capacity and since when, and
 
 **Steps**
 
-1. Open [Me](app:/me?tab=me) and scroll to **Privacy**.
+1. Open [Privacy and account](app:/me/account) and go to **Who sees me**.
 2. Go to **Businesses that know me**. Each business stands there once, with what you are to it: **Member**, **Asked to join**, **Practitioner**, **Invoice access** or **Class guest**.
 3. Tap a business. **How it knows you** gives the days of each capacity, **What reaches it from your profile** the parts it can read.
 4. End what is yours to end: **Leave this place** at a membership, **End this access** at an invoice access, **Take out** at a part for which you chose the business. The question names the places you booked there and the open invoices, or says that they are not known. If you teach there, leaving also ends the link to your teacher's record, which stays with the business. Confirm.
@@ -567,7 +567,7 @@ You want a page with your name and a few words that people can read without an a
 
 **Steps**
 
-1. Open [Me](app:/me?tab=me) and find **Public profile** in the **Who sees me** card.
+1. Open [Privacy and account](app:/me/account), go to **Who sees me** and find **Public profile**.
 2. Switch it on and confirm with **Publish**.
 3. Tap **Copy the link** to share it.
 

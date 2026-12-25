@@ -71,7 +71,6 @@ import '../widgets/whatsapp_dialog.dart';
 part '../widgets/account_settings_dialogs.dart';
 part '../widgets/account_settings_tiles.dart';
 
-
 /// App settings. Sign-out lives here; more sections arrive with their Epics.
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key, this.masterDataOpens, this.membersEntry, this.membershipPlan});
@@ -403,8 +402,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ]),
       ];
 }
-
-
 
 /// #4795 -- the membership card's line at the desk: the reader's role here.
 String? _roleWord(AppLocalizations l10n, Member? me) => switch (me) {

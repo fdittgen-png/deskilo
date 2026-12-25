@@ -954,7 +954,7 @@ Sus bonos, clases de prueba, sesiones sueltas y abonos en el negocio en el que e
 
 **Pasos**
 
-1. Abra **Clases** y toque **Mis bonos y abonos**, o tóquelo en **Mis finanzas**.
+1. Abra **Clases** y toque **Mis bonos y abonos**, o elíjalo en el menú de los tres puntos de [Mis finanzas](app:/me/data?view=finances).
 2. Cada bono muestra las sesiones que quedan de las vendidas y el día hasta el que es válido; un abono con cupo muestra las sesiones usadas esta semana o este mes.
 3. En **Abonos mensuales**, cada uno muestra su precio al mes, el próximo mes facturado y el día en que una pausa, una cancelación o un fin tiene efecto.
 
@@ -1489,8 +1489,8 @@ Su negocio tiene sedes en el extranjero, en otro país o en otra moneda. Cada un
 **Conviene saber**
 
 - Cada casa muestra su país, su moneda y su propio rol en ella. Quién más es propietario de una casa se ve dentro de esa casa.
-- Un miembro de una casa ve las otras casas de la organización en Yo, bajo **Otras casas de** la organización, y toca **Pedir unirse**. Una pregunta dice antes lo que significa: su perfil se vuelve visible para esa casa, que es un negocio propio con sus propias condiciones, precios y moneda.
-- En Yo, las casas aparecen juntas bajo el nombre de la organización: primero la sede y después por país.
+- Un miembro de una casa ve las otras casas de la organización en [Mis lugares](app:/me/spaces), bajo **Otras casas de** la organización, y toca **Pedir unirse**. Una pregunta dice antes lo que significa: su perfil se vuelve visible para esa casa, que es un negocio propio con sus propias condiciones, precios y moneda.
+- En Mis lugares, las casas aparecen juntas bajo el nombre de la organización: primero la sede y después por país.
 - Dentro de una casa, toque el nombre del negocio arriba para pasar a otra casa de la organización.
 - Los importes en monedas distintas se muestran uno al lado del otro y nunca se suman.
 - La sede sale la última: saque primero las demás casas.
@@ -1699,7 +1699,7 @@ Usted quiere que su espacio se distinga fácilmente de los demás a los que pert
 
 **Conviene saber**
 
-- El motivo dibuja su color en la tarjeta de este espacio en Yo, en su etiqueta y mientras el espacio se abre.
+- El motivo dibuja su color en la etiqueta de este espacio y mientras el espacio se abre. En Yo, en cambio, cada negocio aparece con uno de unos pocos colores fijos, para que una persona distinga sus fechas.
 - Se guarda en cuanto lo toca.
 
 **Véase también:** [Colores](help:user.workspace.settings.colours)

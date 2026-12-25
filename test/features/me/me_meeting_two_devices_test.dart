@@ -91,8 +91,14 @@ Future<List<bool>> _open(
     Scaffold(
       body: Builder(
         builder: (context) => TextButton(
-          onPressed: () async =>
-              closed.add(await showMeMeetingForm(context, MeMeetingCommands(meetings), now: () => demoSeedNow, meeting: meeting)),
+          onPressed: () async => closed.add(
+            await showMeMeetingForm(
+              context,
+              MeMeetingCommands(meetings),
+              now: () => demoSeedNow,
+              toChange: meeting == null ? null : (meeting: meeting, readAgain: () {}),
+            ),
+          ),
           child: const Text('open'),
         ),
       ),

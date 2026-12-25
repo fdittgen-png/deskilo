@@ -2891,8 +2891,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Betriebe nach Verfügbarkeit fragen';
 
   @override
-  String get availabilitySearchAnswers =>
-      'Was jedes Unternehmen geantwortet hat';
+  String get availabilitySearchAnswers => 'Was jeder Betrieb geantwortet hat';
 
   @override
   String get availabilitySearchCheapest => 'Am günstigsten';
@@ -15400,7 +15399,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get discoveryFacetNoMatch =>
-      'Kein Unternehmen, das geantwortet hat, veröffentlicht all dies.';
+      'Kein Betrieb, der geantwortet hat, veröffentlicht all dies.';
 
   @override
   String discoveryFacetsUncovered(int count) {
@@ -15439,7 +15438,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get discoveryFiltersNote =>
-      'Ein Unternehmen, das zu einer Angabe nichts veröffentlicht, erscheint dafür nicht: Unveröffentlichtes ist unbekannt, nicht abgelehnt.';
+      'Ein Betrieb, der zu einer Angabe nichts veröffentlicht, erscheint dafür nicht: Unveröffentlichtes ist unbekannt, nicht abgelehnt.';
 
   @override
   String get discoveryFiltersShow => 'Ergebnisse anzeigen';
@@ -15496,7 +15495,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get discoveryKindsLabel => 'Art des Unternehmens';
+  String get discoveryKindsLabel => 'Art des Betriebs';
 
   @override
   String discoveryLoadedCount(
@@ -21638,7 +21637,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String financesDueCalendarUnknown(String date) {
-    return 'Fällig am $date · Kalender des Unternehmens unbekannt';
+    return 'Fällig am $date · Kalender des Betriebs unbekannt';
   }
 
   @override
@@ -21925,7 +21924,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String financesTakeBackBody(String invoices) {
-    return 'Sie haben gemeldet, $invoices bezahlt zu haben. Zurückgenommen muss das Unternehmen sie nicht mehr bestätigen, und diese Rechnungen können wieder bezahlt werden.';
+    return 'Sie haben gemeldet, $invoices bezahlt zu haben. Nehmen Sie die Meldung zurück, muss der Betrieb sie nicht mehr bestätigen, und diese Rechnungen können wieder bezahlt werden.';
   }
 
   @override
@@ -24068,7 +24067,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String houseJoinSheetOwn(String house, String currency) {
-    return '$house ist ein eigenes Unternehmen mit eigenen Bedingungen, Preisen und eigener Währung ($currency).';
+    return '$house ist ein eigener Betrieb mit eigenen Bedingungen, Preisen und eigener Währung ($currency).';
   }
 
   @override
@@ -32217,13 +32216,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meAvatarMenu => 'Ihr Konto';
 
   @override
-  String get meCalendarAllBusinesses => 'Alle Unternehmen';
+  String get meCalendarAllBusinesses => 'Alle Betriebe';
 
   @override
   String get meCalendarAllDay => 'Ganztägig';
 
   @override
-  String get meCalendarBusinessFilter => 'Unternehmen';
+  String get meCalendarBusinessFilter => 'Betrieb';
 
   @override
   String get meCalendarDownload => 'Als Kalenderdatei speichern';
@@ -32309,7 +32308,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get meCalendarFeedShowFullDesc =>
-      'Jeder Termin mit seinem Titel und seinem Unternehmen.';
+      'Jeder Termin mit seinem Titel und seinem Betrieb.';
 
   @override
   String get meCalendarFeedTitle => 'Ihr Kalender anderswo';
@@ -32786,7 +32785,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get meLeaveOwner =>
-      'Eigentümer übergeben den Betrieb, bevor sie ihn verlassen';
+      'Inhaber übergeben den Betrieb, bevor sie ihn verlassen';
 
   @override
   String meLeaveSide(String side) {
@@ -32927,7 +32926,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get meMeetingNoOneToInvite =>
-      'Niemand einzuladen: Nur Personen, mit denen Sie ein Unternehmen teilen und die es erlauben, können eingeladen werden.';
+      'Niemand einzuladen: Nur Personen, mit denen Sie einen Betrieb teilen und die es erlauben, können eingeladen werden.';
 
   @override
   String get meMeetingNote => 'Notiz';
@@ -33029,7 +33028,7 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'In $count Ihrer Unternehmen konnte nicht alles gelesen werden, was wartet.',
+          'In $count Ihrer Betriebe konnte nicht alles gelesen werden, was wartet.',
       one: 'Nicht alles, was in $business wartet, konnte gelesen werden.',
     );
     return '$_temp0';
@@ -33045,7 +33044,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get meNeedsBusinessesUnavailable =>
-      'Was in Ihren Unternehmen wartet, konnte nicht gelesen werden.';
+      'Was in Ihren Betrieben wartet, konnte nicht gelesen werden.';
 
   @override
   String get meNeedsBusinessesYesterday => 'seit gestern';
@@ -33267,7 +33266,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meRefsTitle => 'Orte anderswo';
 
   @override
-  String get meRunASpace => 'Sie führen selbst ein Geschäft?';
+  String get meRunASpace => 'Sie führen selbst einen Betrieb?';
 
   @override
   String get meRunASpaceAction => 'Einrichten';
@@ -34806,19 +34805,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get myBusinessMemberExpenses => 'Ausgaben, die Mitgliedern zustehen';
 
   @override
-  String get myBusinessNothingOwed =>
-      'Diesem Unternehmen wird nichts geschuldet.';
+  String get myBusinessNothingOwed => 'Diesem Betrieb wird nichts geschuldet.';
 
   @override
-  String get myBusinessOpen => 'Rechnungen dieses Unternehmens öffnen';
+  String get myBusinessOpen => 'Rechnungen dieses Betriebs öffnen';
 
   @override
   String get myBusinessPayablesRefused =>
-      'Was dieses Unternehmen zu zahlen hat, ist für Sie nicht einsehbar.';
+      'Was dieser Betrieb zu zahlen hat, ist für Sie nicht einsehbar.';
 
   @override
   String get myBusinessPayablesUnavailable =>
-      'Was dieses Unternehmen zu zahlen hat, konnte nicht gelesen werden. Das heißt nicht, dass nichts zu zahlen ist.';
+      'Was dieser Betrieb zu zahlen hat, konnte nicht gelesen werden. Das heißt nicht, dass nichts zu zahlen ist.';
 
   @override
   String get myBusinessReceived => 'Eingegangen, noch nicht zugeordnet';
@@ -34840,14 +34838,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get myBusinessUnavailable =>
-      'Dieses Unternehmen konnte nicht gelesen werden. Das heißt nicht, dass nichts geschuldet wird.';
+      'Dieser Betrieb konnte nicht gelesen werden. Das heißt nicht, dass nichts geschuldet wird.';
 
   @override
-  String get myBusinessesFaceBusinesses => 'Meine Unternehmen';
+  String get myBusinessesFaceBusinesses => 'Meine Betriebe';
 
   @override
   String get myBusinessesIntro =>
-      'Was jedem Ihrer Unternehmen noch zusteht. Die Beträge werden je Unternehmen und je Währung geführt: Sie werden nie zusammengezählt und nie gegen das aufgerechnet, was das Unternehmen schuldet.';
+      'Was jedem Ihrer Betriebe noch zusteht. Die Beträge werden je Betrieb und je Währung geführt: Sie werden nie zusammengezählt und nie gegen das aufgerechnet, was der Betrieb schuldet.';
 
   @override
   String get myFinancesExport => 'Meine Belege exportieren';
@@ -39818,7 +39816,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get portalOpenMe => 'Ich: mein Konto und meine Orte';
 
   @override
-  String get portalOwner => 'Eigentümer';
+  String get portalOwner => 'Inhaber';
 
   @override
   String get portalPerson => 'Privater Anbieter';
@@ -50446,7 +50444,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionBookingLateBody =>
-      'Die Frist für eine rechtzeitige Stornierung ist vorbei. Nach der Regel des Unternehmens kann die von dieser Buchung genutzte Sitzung verbraucht bleiben.';
+      'Die Frist für eine rechtzeitige Stornierung ist vorbei. Nach der Regel des Betriebs kann die von dieser Buchung genutzte Sitzung verbraucht bleiben.';
 
   @override
   String get sessionBookingLateTitle => 'So spät stornieren?';

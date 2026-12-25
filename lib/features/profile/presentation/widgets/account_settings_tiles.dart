@@ -21,27 +21,24 @@ Future<void> _photoSheet(
   final l10n = context.l10n;
   final choice = await showAppSheet<_PhotoChoice>(
     context: context,
-    title: l10n.profilePhotoTitle,
-    builder: (sheetContext) => SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
+    builder: (sheetContext) => SheetChoices(
+      title: l10n.profilePhotoTitle,
+      children: [
+        ListTile(
+          key: const ValueKey('account-settings-tiles-profile-photo-choose'),
+          leading: const RowSign(Icons.add_a_photo_outlined),
+          title: Text(l10n.profilePhotoChoose),
+          onTap: () => Navigator.of(sheetContext).pop(_PhotoChoice.choose),
+        ),
+        if (profile.hasAvatar)
           ListTile(
-            key: const ValueKey('account-settings-tiles-profile-photo-choose'),
-            leading: const RowSign(Icons.add_a_photo_outlined),
-            title: Text(l10n.profilePhotoChoose),
-            onTap: () => Navigator.of(sheetContext).pop(_PhotoChoice.choose),
+            key: const ValueKey('account-settings-tiles-profile-photo-remove'),
+            leading: const RowSign(Icons.delete_outline),
+            title: Text(l10n.profilePhotoRemove),
+            onTap: () => Navigator.of(sheetContext).pop(_PhotoChoice.remove),
           ),
-          if (profile.hasAvatar)
-            ListTile(
-              key: const ValueKey('account-settings-tiles-profile-photo-remove'),
-              leading: const RowSign(Icons.delete_outline),
-              title: Text(l10n.profilePhotoRemove),
-              onTap: () => Navigator.of(sheetContext).pop(_PhotoChoice.remove),
-            ),
-          const SizedBox(height: AppSpacing.sm),
-        ],
-      ),
+        const SizedBox(height: AppSpacing.sm),
+      ],
     ),
   );
   if (choice == null || !context.mounted) return;
@@ -237,8 +234,6 @@ List<Widget> accountSettingsTiles(
   final installations = show(AccountTileGroup.installations);
   final myProfile = ref.watch(myProfileProvider).value;
   final features = ref.watch(enabledFeaturesSyncProvider);
-  final inSpace = ref.watch(currentWorkspaceProvider).value != null;
-  final inMe = Theme.of(context).extension<MeTokens>() != null;
   return [
     // Profile photo (0038): shown on my directory row and detail sheet.
     if (profile && myProfile != null)
@@ -253,45 +248,7 @@ List<Widget> accountSettingsTiles(
     // #3697 — the person's own Region & formats, whatever a business's
     // features say; a business's own screen stays behind its feature below.
     if (account) const RegionalFormatsSection(route: Routes.meFormats),
-    // #886 — the structured identity: name, postal block, contacts. The
-    // legacy free-text address dialog stays while the flag is off.
-    // In Me it is the account's own page, whichever business was open last.
-    if (identity && (inSpace || inMe) && features.contains(WorkspaceFeature.personalInfo))
-      HelpRow(
-        key: const ValueKey('settings-personal-info'),
-        leading: const RowSign(Icons.contact_mail_outlined),
-        title: l10n.personalInfoTitle,
- topic: l10n.helpTopicSettings,
- anchor: HelpAnchor.profilePersonalInfo,
-        subtitle: Text(
-          _identitySummary(myProfile) ??
-              (l10n.personalInfoNone),
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-        ),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: () => context.push(inMe ? Routes.mePersonalInfo : Routes.settingsPersonalInfo),
-      )
-    else if (identity)
-      // Postal address (0060): printed on the member's invoices.
-      HelpRow(
-        key: const ValueKey('settings-address'),
-        leading: const RowSign(Icons.home_outlined),
-        title: l10n.addressTitle,
- topic: l10n.helpTopicSettings,
- anchor: HelpAnchor.profileAddress,
-        subtitle: Text(
-          (myProfile?.address.isNotEmpty ?? false)
-              ? myProfile!.address
-              : (l10n.addressNone),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-        onTap: () => showSettingsDialog<void>(
-          context,
-          builder: (_) => const _AddressDialog(),
-        ),
-      ),
+    if (identity) _identityTile(context, ref, myProfile),
     // Opt-in WhatsApp number on my profile (#223), shared with members of
     // my workspaces. Rides the whatsappIntegration feature.
     if (profile && features.contains(WorkspaceFeature.whatsappIntegration))
@@ -344,6 +301,48 @@ List<Widget> accountSettingsTiles(
         },
       ),
   ];
+}
+
+/// Who the person is. #886 — the structured identity: name, postal block, contacts; the free-text address (0060), printed
+/// on the member's invoices, stays while that feature is off. In Me it is the account's own page, whichever business was
+/// open last.
+Widget _identityTile(BuildContext context, WidgetRef ref, Profile? profile) {
+  final l10n = context.l10n;
+  final inMe = Theme.of(context).extension<MeTokens>() != null;
+  final inSpace = ref.watch(currentWorkspaceProvider).value != null;
+  if ((inSpace || inMe) && ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.personalInfo)) {
+    return HelpRow(
+      key: const ValueKey('settings-personal-info'),
+      leading: const RowSign(Icons.contact_mail_outlined),
+      title: l10n.personalInfoTitle,
+      topic: l10n.helpTopicSettings,
+      anchor: HelpAnchor.profilePersonalInfo,
+      subtitle: Text(
+        _identitySummary(profile) ?? l10n.personalInfoNone,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+      ),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => context.push(inMe ? Routes.mePersonalInfo : Routes.settingsPersonalInfo),
+    );
+  }
+  final address = profile?.address ?? '';
+  return HelpRow(
+    key: const ValueKey('settings-address'),
+    leading: const RowSign(Icons.home_outlined),
+    title: l10n.addressTitle,
+    topic: l10n.helpTopicSettings,
+    anchor: HelpAnchor.profileAddress,
+    subtitle: Text(
+      address.isEmpty ? l10n.addressNone : address,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+    ),
+    onTap: () => showSettingsDialog<void>(
+      context,
+      builder: (_) => const _AddressDialog(),
+    ),
+  );
 }
 
 /// #969/#2414 — the Navigation row: the stored choice, or the default and

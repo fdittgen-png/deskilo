@@ -49,7 +49,7 @@
   "claimRefusedRequestChanged": "Diese Zahlung wurde bereits anders gemeldet. Prüfen Sie die gemeldeten Zahlungen und versuchen Sie es erneut.",
   "financesTakeBack": "Zurücknehmen",
   "financesTakeBackTitle": "Diese Meldung zurücknehmen?",
-  "financesTakeBackBody": "Sie haben gemeldet, {invoices} bezahlt zu haben. Zurückgenommen muss das Unternehmen sie nicht mehr bestätigen, und diese Rechnungen können wieder bezahlt werden.",
+  "financesTakeBackBody": "Sie haben gemeldet, {invoices} bezahlt zu haben. Nehmen Sie die Meldung zurück, muss der Betrieb sie nicht mehr bestätigen, und diese Rechnungen können wieder bezahlt werden.",
   "financesTakenBack": "Meldung zurückgenommen. Ihre Rechnungen können wieder bezahlt werden.",
   "financesTakeBackFailed": "Die Meldung konnte nicht zurückgenommen werden. Versuchen Sie es erneut.",
   "financesSelectionOnlyStandalone": "Rechnungen ohne Monat werden zusammen bezahlt, getrennt von Monatsrechnungen.",

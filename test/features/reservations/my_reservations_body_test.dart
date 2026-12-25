@@ -247,4 +247,24 @@ void main() {
         reason: 'the ceiling of 60 days, from the settings, cuts the chosen period');
     expect(repository.asked, hasLength(2), reason: 'a new window is a new read');
   });
+
+  testWidgets('a business of test data says so among the businesses, and only on the server it is a test on', (tester) async {
+    const there = MyReservationsSource(installationId: 'inst-b', workspaceIds: ['ws-Two'], hostedHere: false, labels: ['Two']);
+    final repository = _FakeRepository()
+      ..firstOf['inst-a'] = _pageOf([_item('r-1', day1), _item('r-2', day2, workspace: 'Two')])
+      ..firstOf['inst-b'] = _pageOf([_item('r-3', day2, workspace: 'Two')], source: 'inst-b');
+    await pumpApp(tester, Scaffold(body: MyReservationsBody(tests: (_) => const {'ws-Two'})),
+        overrides: _overrides(repository, sources: const [_a, there]), size: const Size(1280, 900));
+    await tester.pumpAndSettle();
+
+    Finder signOf(String business) => find.descendant(
+      of: find.byKey(ValueKey('my-reservations-business-$business')),
+      matching: find.byIcon(Icons.science_outlined),
+    );
+    expect(signOf('inst-a:ws-Two'), findsOneWidget);
+    expect(find.byKey(const ValueKey('my-reservations-business-inst-a:ws-One')), findsOneWidget);
+    expect(signOf('inst-a:ws-One'), findsNothing);
+    expect(find.byKey(const ValueKey('my-reservations-business-inst-b:ws-Two')), findsOneWidget);
+    expect(signOf('inst-b:ws-Two'), findsNothing);
+  });
 }

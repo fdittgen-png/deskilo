@@ -11,8 +11,8 @@ In questo capitolo:
 - [Aderire a uno spazio](help:user.start.join)
 - [Creare uno spazio](help:user.start.create)
 - [Trovare uno spazio](help:user.start.find)
-- [Io: la sua casa e i suoi spazi](help:user.me.home)
-- [Tenere in ordine i propri spazi](help:user.me.organise)
+- [Io: la sua giornata e i suoi posti](help:user.me.home)
+- [Tenere in ordine i propri posti](help:user.me.organise)
 - [Profili: un account, più spazi](help:user.profile.profiles)
 - [Orientarsi nell'app](help:user.start.navigation)
 - [La scheda Primi passi e i suggerimenti](help:user.start.get-started)
@@ -121,7 +121,7 @@ Vuole sapere che cosa La segue da uno spazio all'altro e perché l'app a volte L
 - Uno spazio conservato su un altro server richiede un account su quel server. Aprirlo cambia server e Le chiede di accedere lì; il Suo account sul primo server resta com'è.
 - Cambiare server La disconnette, perché il Suo account risiede sul server che lascia.
 
-**Vedi anche:** [Creare un account o accedere](help:user.start.account) · [Io: la sua casa e i suoi spazi](help:user.me.home) · [Il suo server](help:user.backend.server)
+**Vedi anche:** [Creare un account o accedere](help:user.start.account) · [Io: la sua giornata e i suoi posti](help:user.me.home) · [Il suo server](help:user.backend.server)
 
 <!-- anchor: user.start.forgot-password -->
 ### Reimpostare una password dimenticata
@@ -186,7 +186,7 @@ Ha ricevuto un ID dello spazio, un codice QR o un messaggio di invito e vuole en
 
 **Passaggi**
 
-1. Acceda, poi tocchi **Entra con un codice** su [Io](app:/me). Dalla schermata di accesso, **Entra con un invito** la porta lì non appena ha un account.
+1. Acceda e apra [I miei posti](app:/me/spaces), poi scelga **Entra con un codice**. Un nuovo account trova **Ho un codice d'invito** nella sua prima pagina. Dalla schermata di accesso, **Entra con un invito** la porta lì non appena ha un account.
 2. Su **Benvenuto su DesKilo**, lasci selezionato **Unirsi a uno spazio**.
 3. Digiti l'ID dello spazio in **Codice di invito**, oppure incolli l'intero messaggio di invito: l'ID viene trovato automaticamente. **Incolla** lo legge dagli appunti e **Scansiona codice QR** apre la fotocamera su un codice stampato.
 4. Tocchi **Controlla l’invito**. La scheda **Controlli prima di aderire** indica lo spazio, il suo server, il ruolo offerto e se un amministratore deve approvare.
@@ -200,7 +200,7 @@ Ha ricevuto un ID dello spazio, un codice QR o un messaggio di invito e vuole en
 - In un browser la fotocamera non può scansionare: digiti l'ID o incolli il messaggio.
 - Se la scheda indica un altro server, **Usa questo server** fa passare questo dispositivo a quel server.
 
-**Vedi anche:** [L'ID dello spazio](help:user.workspace.code) · [Io: la sua casa e i suoi spazi](help:user.me.home)
+**Vedi anche:** [L'ID dello spazio](help:user.workspace.code) · [Io: la sua giornata e i suoi posti](help:user.me.home)
 
 <!-- anchor: user.start.create -->
 ### Creare uno spazio
@@ -213,7 +213,7 @@ Gestisce una piccola attività o dirige una comunità e vuole uno spazio tutto S
 
 **Passaggi**
 
-1. Apra [Crea uno spazio](app:/onboarding) da **Crea un'attività** su [Io](app:/me).
+1. Apra [Crea uno spazio](app:/onboarding), oppure scelga **Crea un'attività** nel menu a tre puntini di [I miei posti](app:/me/spaces).
 2. Risponda a ogni schermata e tocchi **Avanti**. Le parti qui sotto dicono che cosa chiede ciascuna; **Indietro** conserva ciò che ha inserito.
 3. Nell'ultima schermata, legga ciò che verrà creato e tocchi **Crea spazio**.
 
@@ -286,84 +286,83 @@ Legga il nome, il luogo, l'attività, la Sua risposta sull'IVA, la pianta e gli 
 
 **Destinatari:** Tutti
 
-Non ha un codice ma vorrebbe trovare uno spazio vicino a Lei. Gli spazi che pubblicano una pagina compaiono in un elenco pubblico.
+Non ha un codice ma vorrebbe trovare un posto vicino a Lei. Le attività che pubblicano una pagina compaiono in un elenco pubblico.
 
 <p><img src="images/user-start-find.it.jpg" width="280"></p>
 
 **Passaggi**
 
-1. Tocchi **Trova uno spazio di lavoro** nella schermata di accesso, oppure apra **Scopri** su [Io](app:/me).
-2. Digiti un nome o un luogo in **Cerca spazi**.
-3. Passi dalla **Mappa** all'**Elenco** con il pulsante in alto.
-4. Selezioni **Vedi** su una scheda per leggere la pagina pubblica. Le azioni disponibili dipendono da ciò che l’attività supporta; **Chiedi di unirti** richiede l’adesione ed **Entra** apre un’attività di cui fa già parte.
+1. Tocchi **Trova un posto** nella schermata di accesso, oppure apra [Scopri](app:/me/discover) in Io.
+2. Digiti una città, un servizio o un nome nel campo di ricerca in alto.
+3. Scelga un tipo di attività sulla riga sottostante, oppure lasci **Tutti i tipi**. In fondo alla riga superiore, **Salvati** mostra solo i posti che ha salvato e **Filtri** serve a scegliere servizi e accessibilità.
+4. Passi dall'**Elenco** alla **Mappa** e viceversa.
+5. Tocchi un posto per leggerne la pagina pubblica. Su uno schermo largo si apre accanto all’elenco. Le azioni disponibili dipendono da ciò che l’attività supporta; **Chiedi di entrare** richiede l’adesione ed **Entra** apre un’attività di cui fa già parte.
 
-Le schede mostrano dotazioni, accessibilità e orari abituali pubblicati, accanto all’immagine, al luogo e al tipo di attività. La pagina raggruppa gli stessi dati, la panoramica, le informazioni aggiuntive e le opzioni di contatto. **Non pubblicato** significa sconosciuto: non indica che manchi una dotazione o che il luogo sia inaccessibile. Gli orari usano il fuso dell’attività e non garantiscono la disponibilità effettiva. Se l’aggiornamento non riesce, un avviso identifica i dati conservati e **Riprova** interroga di nuovo la stessa fonte.
+Di ogni posto vede l’immagine, la posizione e il tipo di attività. La sua pagina raggruppa i dati pubblicati: la panoramica, le dotazioni, l’accessibilità, gli orari abituali, le informazioni aggiuntive e le opzioni di contatto. **Non pubblicato** significa sconosciuto: non indica che manchi una dotazione o che il luogo sia inaccessibile. Gli orari usano il fuso dell’attività e non garantiscono la disponibilità effettiva. Se l’aggiornamento non riesce, un avviso identifica i dati conservati e **Riprova** interroga di nuovo la stessa fonte.
 
-**Filtri** restringe Discover in base a ciò che le aziende pubblicano: servizi e accessibilità, insieme al tipo di azienda e alle parole digitate. Scelga i dati che le servono; un’azienda compare solo se li pubblica tutti. Un’azienda che non pubblica nulla su un dato non compare per quel criterio, perché ciò che non è pubblicato è sconosciuto. Se un elenco non sa filtrare per questi dati, un avviso dice che non è stato interpellato: le sue aziende mancano dal risultato, non ne sono assenti. La ricerca, i filtri e la selezione restano quando apre una pagina e torna indietro, o cambia scheda e ritorna.
+**Filtri** restringe Scopri in base a ciò che le attività pubblicano: servizi e accessibilità, insieme al tipo di attività e alle parole digitate. Scelga i dati che Le servono; un’attività compare solo se li pubblica tutti. Un’attività che non pubblica nulla su un dato non compare per quel criterio, perché ciò che non è pubblicato è sconosciuto. Se un elenco non sa filtrare per questi dati, un avviso dice che non è stato interpellato: le sue attività mancano dal risultato, non ne sono assenti. La ricerca, i filtri e la selezione restano quando apre una pagina e torna indietro, o passa a un’altra pagina di Io e ritorna.
 
 **Da sapere**
 
-- Sono elencati solo gli spazi che hanno scelto di essere visibili. Nella demo la mappa mostra lo spazio dimostrativo e due vicini inventati; le loro pagine, una richiesta di adesione e un messaggio ai loro gestori restano nella demo.
+- Sono elencate solo le attività che hanno scelto di essere visibili. Nella demo la mappa mostra lo spazio dimostrativo e due vicini inventati; le loro pagine, una richiesta di adesione e un messaggio ai loro gestori restano nella demo.
 - Può guardare senza un account; per aderire ne serve uno.
 
 **Vedi anche:** [Aderire a uno spazio](help:user.start.join)
 
 <!-- anchor: user.me.home -->
-### Io: la sua casa e i suoi spazi
+### Io: la sua giornata e i suoi posti
 
 **Destinatari:** Tutti
 
-Vuole un solo posto che mostri chi è e tutti gli spazi a cui appartiene. **Io** è solo suo e non prende mai i colori di uno spazio. Sotto il suo nome, **I miei spazi** elenca ogni spazio in una scheda.
+Vuole vedere in un solo punto ciò che viene dopo, ciò che La aspetta e quanto deve, in tutte le attività a cui appartiene. **Io** è solo suo. Non prende mai l'aspetto di un'attività; ogni attività mantiene un solo colore in tutte le pagine di Io.
 
 <p><img src="images/user-me-home.it.jpg" width="280"></p>
 
 **Passaggi**
 
-1. Apra [Io](app:/me). Se deve del denaro da qualche parte, una scheda in alto indica **Da pagare** e apre le sue finanze.
-2. Trovi il suo spazio sotto **I miei spazi**. Uno spazio reale ha un pulsante **Apri spazio**; uno spazio con un gemello di prova ha anche **Spazio di prova**.
-3. Tocchi il pulsante per entrare. Lo schermo si riempie del colore, del motivo e del logo dello spazio, poi lo spazio si apre.
-4. Tocchi **Entra con un codice** o **Crea un'attività** sotto l'elenco per aggiungerne un altro.
+1. Apra [Io](app:/me). Si apre su **Oggi**. **In arrivo** mostra la prenotazione o la lezione che viene per prima, con il colore dell'attività, e sotto le lezioni per cui è in lista d'attesa.
+2. Legga **La aspetta**: le fatture da pagare, le richieste in attesa e i messaggi non letti, ciascuno con il pulsante per occuparsene. **Denaro** somma ciò che ha da pagare, un importo per valuta; l'elenco si trova in **Le mie finanze**.
+3. Apra [I miei posti](app:/me/spaces) per entrare in un'attività. Tocchi **Apri**, oppure **Apri l'attività di prova** per il lato su cui esercitarsi. Lo schermo si riempie del colore, del motivo e del logo dell'attività, poi l'attività si apre.
+4. Per aggiungere un posto, scelga **Entra con un codice** in alto, oppure **Crea un'attività** nel menu a tre puntini.
 
 <p><img src="images/user-me-home--card.it.jpg" width="280"></p>
 
+In Io trova cinque pagine: **Oggi**, **Calendario**, **I miei posti**, **Messaggi** e **Scopri**. Ciò che La riguarda come persona si apre dalla sua foto, sotto **Il Suo account**: **I miei dati**, **Privacy e account** e **Aiuto e assistente**. Ogni pagina è fatta allo stesso modo: in alto il nome e i pulsanti, più sotto una o due righe che restringono ciò che vede, poi le voci. Tocchi una voce per leggerla. Su uno schermo largo si apre accanto alla pagina, su un telefono sopra di essa.
+
 **Da sapere**
 
-- Il piccolo orologio su un pulsante indica il lato che ha usato per ultimo.
-- Il piccolo numero su un pulsante conta ciò che l'aspetta lì, affiancando lo spazio reale e il suo gemello di prova. Tenga premuto il pulsante per leggere la frase completa.
-- Il motivo sul bordo sinistro della scheda è l'identità propria dello spazio. Se le animazioni sono disattivate, lo spazio si apre semplicemente.
-- Uno spazio ancora **In attesa di approvazione** mostra questa indicazione al posto del suo ruolo.
-- Uno spazio che si trova su un altro server mostra **Apri su** e il nome di quel server; aprirlo cambia server e Le chiede di accedere lì.
-- **In arrivo** mostra anche una lezione prenotata, non solo un posto. Finché l'attività apre le presenze, **Check-in** La registra alla lezione; se rifiuta (troppo presto, o il personale L'ha segnata come assente), il messaggio dice perché.
+- Finché un'attività apre le presenze, **Check-in** compare accanto alla prenotazione o alla lezione in **In arrivo**. Se l'attività rifiuta (troppo presto, o il personale L'ha segnata come assente), il messaggio dice perché.
 - Se fa parte di più attività, **La aspetta** nomina anche ciascuna di quelle in cui qualcosa La aspetta: quante cose ci sono da decidere e da quando. **Apri** porta all'elenco di quell'attività. Un'attività di prova è indicata come tale e viene per ultima.
+- Il numero accanto a un posto conta ciò che La aspetta lì. Un posto in cui la sua richiesta è ancora aperta mostra **Richiesta inviata · in attesa di risposta** invece del suo ruolo.
+- Un posto che si trova su un altro server sta sotto il nome di quel server e si apre lì, con l'account che ha su quel server.
 
-**Vedi anche:** [Tenere in ordine i propri spazi](help:user.me.organise) · [Profili: un account, più spazi](help:user.profile.profiles)
+**Vedi anche:** [Tenere in ordine i propri posti](help:user.me.organise) · [Profili: un account, più spazi](help:user.profile.profiles)
 
 <!-- anchor: user.me.organise -->
-### Tenere in ordine i propri spazi
+### Tenere in ordine i propri posti
 
 **Destinatari:** Tutti
 
-Appartiene a più spazi e vuole un ordine tutto suo. Cuori, gruppi, stelle e ordine sono suoi e restano su questo dispositivo.
+Appartiene a più attività e vuole un ordine tutto suo. Cuori, gruppi, stelle e ordine sono solo suoi: nessuna attività li vede.
 
 <p><img src="images/user-me-organise.it.jpg" width="280"></p>
 
 **Passaggi**
 
-1. Su [Io](app:/me), tocchi i tre puntini sulla scheda di uno spazio.
-2. Scelga **Aggiungi ai preferiti**: lo spazio passa in **Preferiti** e mostra un cuore.
-3. Scelga **Sposta in un gruppo…** per inserirlo in un altro gruppo, oppure tocchi il pulsante a forma di cartella sopra l'elenco per **Nuovo gruppo**.
-4. Tocchi una delle cinque stelle per valutare lo spazio, oppure **Nessuna valutazione** per cancellarla.
-5. Digiti in **Cerca nei miei spazi** per filtrare e usi il pulsante di ordinamento per scegliere **Il mio ordine**, **Usati di recente**, **Meglio valutati** o **A–Z**.
+1. Apra [I miei posti](app:/me/spaces) e tocchi i tre puntini accanto a un posto.
+2. Scelga **Aggiungi ai preferiti**: il posto passa in **Preferiti**, in cima all'elenco.
+3. Scelga **Sposta in un gruppo…** per inserirlo in un altro gruppo. **Nuovo gruppo** si trova lì e anche nel menu a tre puntini in alto nella pagina.
+4. Scelga **La mia valutazione** e dia da una a cinque stelle, oppure **Nessuna valutazione** per cancellarle.
+5. Digiti qualche lettera in **Cerca nei miei posti** per trovarne uno. Il pulsante di ordinamento offre **Il mio ordine**, **Usati di recente**, **Meglio valutati** e **A–Z**; **Tutti**, **Attivi**, **Richieste e visite** e **Passati** scelgono quali posti vedere.
 
 <p><img src="images/user-me-organise--favourite.it.jpg" width="280"></p>
 
 **Da sapere**
 
-- Finché non ha spostato alcuna scheda, gli spazi usati per ultimi sono in cima. Il Suo primo spostamento mantiene l'ordine che vede e lo trasforma in **Il mio ordine**.
-- In **Il mio ordine**, tenga premuta una scheda per un secondo per trascinarla, oppure usi **Sposta su** e **Sposta giù**.
+- Finché non ha spostato alcun posto, i posti usati per ultimi sono in cima. Il Suo primo spostamento mantiene l'ordine che vede e lo trasforma in **Il mio ordine**.
+- In **Il mio ordine**, tenga premuto un posto per un secondo per trascinarlo, oppure usi **Sposta su** e **Sposta giù** nel suo menu.
 - Tocchi il nome di un gruppo per comprimerlo. I gruppi che ha creato possono essere rinominati o eliminati dal loro menu; **Preferiti** e **Altri** ci sono sempre.
-- **Lascia questo spazio** si trova nello stesso menu. Smette di essere membro; prenotazioni, fatture e messaggi restano allo spazio. I proprietari cedono prima lo spazio.
-- **Gestisci i miei spazi** in fondo apre l'elenco dei profili.
+- **Lascia questo posto** si trova alla fine del menu di un posto. Smette di essere membro; prenotazioni, fatture e messaggi restano all'attività. I proprietari cedono prima l'attività.
 
 **Vedi anche:** [Profili: un account, più spazi](help:user.profile.profiles) · [Cancellare i miei dati](help:user.privacy.erase)
 
@@ -372,29 +371,29 @@ Appartiene a più spazi e vuole un ordine tutto suo. Cuori, gruppi, stelle e ord
 
 **Destinatari:** Tutti
 
-Un solo calendario riunisce le date di tutte le attività a cui è collegato: le sue prenotazioni e le lezioni che segue o tiene, le richieste in attesa e le decisioni prese, e le fatture e i solleciti che un'attività le ha inviato, anche se non ne è membro. È sempre presente. Se non lo usa, lo nasconda per sé in **Io** → **Preferenze**: nello stesso punto si nascondono **Riunioni condivise**, **Esportazione e abbonamento del calendario**, **Scopri** e **Messaggi**. Una funzione nascosta scompare dal menu e dalle pagine su tutti i Suoi dispositivi e torna com'era quando la mostra di nuovo. La **Home**, i Suoi spazi e **I miei dati**, dove sono le fatture ricevute, restano sempre.
+Un solo calendario riunisce le date di tutte le attività a cui è collegato: le sue prenotazioni e le lezioni che segue o tiene, le richieste in attesa e le decisioni prese, e le fatture e i solleciti che un'attività le ha inviato, anche se non ne è membro. È sempre presente. Se non lo usa, lo nasconda per sé in [Privacy e account](app:/me/account), sotto **Ciò che mostra Io**: nello stesso punto si nascondono **Riunioni condivise**, **Esportazione e abbonamento del calendario**, **Scopri** e **Messaggi**. Una funzione nascosta scompare dal menu e dalle pagine su tutti i Suoi dispositivi e torna com'era quando la mostra di nuovo. **Oggi**, **I miei posti** e **I miei dati**, dove sono le fatture ricevute, restano sempre.
 
 [Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-calendar) · Sam prenota una scrivania alle 9 e tiene una lezione di yoga alle 18. Confronta il calendario di Sam con la prenotazione visibile a North Desk.
 
 **Passi**
 
-1. In Io, apra il menu e scelga **Calendario** (anche in **Avanzate** in Io › Io).
+1. In Io, apra il [Calendario](app:/me/calendar).
 2. Scelga **Giorno**, **3 giorni**, **Settimana** o **Mese**, come **Calendario** o come **Elenco**, e si sposti con le frecce o **Oggi**.
 3. Ogni data nomina la sua attività, nel colore di questa. Una riunione a cui non ha ancora risposto porta **Non ancora confermato**, una annullata **Annullato**.
-4. Restringa con **Attività** (o **Tutte le attività**) e con **Prenotazioni e presenza**, **Avvisi e messaggi** o **Finanze**.
+4. Restringa le date a una sola attività (o **Tutte le attività**) e con **Prenotazioni e presenza**, **Avvisi e messaggi** o **Finanze**.
 5. Tocchi una data per leggerne l'attività, l'ora e, per un documento ricevuto, il numero e l'importo, e la apra da lì: nella sua attività, oppure in **Le mie finanze** quando gliel'ha inviata un'altra attività.
 
 Una lezione che lei conduce compare una volta, come **Lezione che tiene** o **Lezione che organizza**. In un'attività di cui può leggere i progetti compaiono anche le loro date: il lavoro con un orario a quell'ora, l'altro lavoro e il primo e l'ultimo giorno di un progetto in cima alla giornata, come **Tutto il giorno**, **Primo giorno** o **Ultimo giorno**. Ognuna indica il titolo e l'attività, mai un importo o un cliente. **Progetti** restringe il calendario a queste date, e aprirne una porta al progetto nella sua attività. L'indirizzo del suo calendario trasmette questi giorni come date senza orario, e li omette finché mostra solo quando è occupato.
 
 **Spostare una riunione.** Trascini una riunione che organizza sulla sua nuova ora, oppure ne tiri la fine; a ogni invitato viene chiesto di nuovo. Sul telefono la tenga premuta finché si solleva, poi la sposti. Ogni altra data si sposta nella sua attività. Con la tastiera, T va a oggi, D, W e M scelgono giorno, settimana e mese, A l'elenco; le frecce vanno da una data all'altra e Invio ne apre una.
 
-**Il Suo calendario altrove.** Il pulsante di download in alto salva le date sullo schermo come file di calendario (.ics) che Outlook, Calendario Apple o Google Calendar importano, ogni data per intero. Per tenere aggiornato un altro calendario, tocchi **Si abboni da un altro calendario** e **Crea il mio indirizzo**: mostra **Solo orari occupati** (quando è impegnato, con la parola «Occupato», e nient'altro), a meno che non scelga **Ogni data per intero**. L'indirizzo viene mostrato una sola volta: **Copia l'indirizzo** e lo aggiunga come abbonamento nell'altro calendario. Segue ciò che cambia qui. **Nuovo indirizzo** lo sostituisce (quello attuale smette di funzionare) e **Rimuovi l'indirizzo** lo chiude. Passare un indirizzo in uso a tutti i dettagli, crearne uno nuovo o rimuoverlo chiede prima conferma, dicendo cosa cambia.
+**Il Suo calendario altrove.** **Salva come file di calendario**, nel menu a tre puntini in alto, salva le date sullo schermo come file di calendario (.ics) che Outlook, Calendario Apple o Google Calendar importano, ogni data per intero. Per tenere aggiornato un altro calendario, scelga nello stesso menu **Si abboni da un altro calendario** e tocchi **Crea il mio indirizzo**: mostra **Solo orari occupati** (quando è impegnato, con la parola «Occupato», e nient'altro), a meno che non scelga **Ogni data per intero**. L'indirizzo viene mostrato una sola volta: **Copia l'indirizzo** e lo aggiunga come abbonamento nell'altro calendario. Segue ciò che cambia qui. **Nuovo indirizzo** lo sostituisce (quello attuale smette di funzionare) e **Rimuovi l'indirizzo** lo chiude. Passare un indirizzo in uso a tutti i dettagli, crearne uno nuovo o rimuoverlo chiede prima conferma, dicendo cosa cambia.
 
-**Riunioni.** Per incontrare persone al di fuori di qualsiasi attività, tocchi **Nuova riunione** (l'icona delle persone in alto): indichi **Che cosa**, il **Giorno**, l'**Inizio** e la **Fine**, **Dove** o un **Link per partecipare** (un indirizzo che inizia con https://), una **Nota**, e **Inviti persone**. Può invitare le persone con cui condivide un'attività e che lo consentono. La riunione entra nel calendario di ogni ospite, che la apre e sceglie **Accetti** o **Rifiuti**; una riunione rifiutata lascia il suo calendario. Apra una riunione che organizza per vedere la risposta di ogni ospite, poi **Modifichi la riunione** (un nuovo orario chiede di nuovo a ogni ospite) o **La annulli**: resta nel calendario di ogni ospite, segnata **Annullata**, finché l'ospite non la rifiuta. Un ospite vede gli altri ospiti di cui può vedere il nome, e solo il numero degli altri. Il Suo indirizzo di abbonamento porta le riunioni che organizza o che ha accettato. Una riunione oltre la mezzanotte o di più giorni termina il giorno scelto in **Termina il**, al massimo una settimana dopo.
+**Riunioni.** Per incontrare persone al di fuori di qualsiasi attività, tocchi **Nuova riunione** in alto: indichi **Che cosa**, il **Giorno**, l'**Inizio** e la **Fine**, **Dove** o un **Link per partecipare** (un indirizzo che inizia con https://), una **Nota**, e **Inviti persone**. Può invitare le persone con cui condivide un'attività e che lo consentono. La riunione entra nel calendario di ogni ospite, che la apre e sceglie **Accetti** o **Rifiuti**; una riunione rifiutata lascia il suo calendario. Apra una riunione che organizza per vedere la risposta di ogni ospite, poi **Modifichi la riunione** (un nuovo orario chiede di nuovo a ogni ospite) o **La annulli**: resta nel calendario di ogni ospite, segnata **Annullata**, finché l'ospite non la rifiuta. Un ospite vede gli altri ospiti di cui può vedere il nome, e solo il numero degli altri. Il Suo indirizzo di abbonamento porta le riunioni che organizza o che ha accettato. Una riunione oltre la mezzanotte o di più giorni termina il giorno scelto in **Termina il**, al massimo una settimana dopo.
 
 **Lezioni.** In Io › **Scopri**, **Lezioni** mostra i corsi che può prenotare, una settimana alla volta, come **Elenco** o come **Calendario**. **Filtri** li restringe a un corso, un professionista o un livello, quando c’è una scelta. **Prenotare** prenota subito il Suo posto; la conferma nomina l’attività, l’orario nel fuso orario di quell’attività e fino a quando la cancellazione è gratuita, e **Aggiungi al mio calendario** salva il corso come file di calendario. Tocchi un corso per leggerne tutto e per salvarlo di nuovo. **Annullare la prenotazione** dice prima quale corso, in quale attività e quando.
 
-**Le sue lezioni nel suo elenco.** In **I miei dati** › **Prenotazioni**, le sue lezioni stanno sotto le prenotazioni dei posti, in **Lezioni**, con le stesse schede **In arrivo**, **Passate** e **Annullate**, lo stesso periodo e lo stesso filtro per attività. Ogni lezione mostra giorno e orario nel fuso orario della sua attività, chi la tiene, dove, e a che punto è lei: prenotata (con fino a quando la cancellazione è gratuita), il suo numero in lista d’attesa, un posto tenuto per lei fino a un’ora, **Frequentata** o **Persa**. **Annullare la prenotazione**, **Rinuncia** e **Prendi il posto** agiscono nell’attività da cui la lezione è stata letta, dopo aver detto quale corso, in quale attività e quando; **Tenere il posto** non cambia nulla. Se l’attività rifiuta, la lezione dice perché con **Riprova**; se la risposta non è arrivata, **Invia di nuovo** invia la stessa richiesta, mai una seconda prenotazione. Un’attività le cui lezioni non sono state lette lo dice con **Riprova**. Con un lettore di schermo, ogni pulsante nomina la sua lezione, il giorno, l’orario e l’attività.
+**Le sue lezioni nel suo elenco.** In [I miei dati](app:/me/data?view=reservations) › **Prenotazioni**, le sue lezioni stanno sotto le prenotazioni dei posti, in **Lezioni**. **In arrivo**, **Passate** e **Annullate**, il periodo e l’attività restringono entrambi gli elenchi. Ogni lezione mostra giorno e orario nel fuso orario della sua attività, chi la tiene, dove, e a che punto è lei: prenotata (con fino a quando la cancellazione è gratuita), il suo numero in lista d’attesa, un posto tenuto per lei fino a un’ora, **Frequentata** o **Persa**. Tocchi una lezione per leggerla e per usare **Annullare la prenotazione** o **Rinuncia**; **Prendi il posto** sta sulla lezione stessa. Tutti e tre agiscono nell’attività da cui la lezione è stata letta, dopo aver detto quale corso, in quale attività e quando; **Tenere il posto** non cambia nulla. Se l’attività rifiuta, la lezione dice perché con **Riprova**; se la risposta non è arrivata, **Invia di nuovo** invia la stessa richiesta, mai una seconda prenotazione. Un’attività le cui lezioni non sono state lette lo dice con **Riprova**. Con un lettore di schermo, ogni pulsante nomina la sua lezione, il giorno, l’orario e l’attività.
 
 **Buono a sapersi**
 
@@ -403,7 +402,7 @@ Una lezione che lei conduce compare una volta, come **Lezione che tiene** o **Le
 - Un assistente che agisce per Lei non può creare, modificare né rispondere a una riunione.
 - Se le date non possono essere lette, il calendario lo dice e propone **Riprova**.
 
-**Vedi anche:** [Tenere in ordine i propri spazi](help:user.me.organise)
+**Vedi anche:** [Tenere in ordine i propri posti](help:user.me.organise)
 
 <!-- anchor: user.sessions.absences -->
 ### Assenze
@@ -412,7 +411,7 @@ Una lezione che lei conduce compare una volta, come **Lezione che tiene** o **Le
 
 **Passaggi**
 
-1. In **Io**, apra il **Calendario** e tocchi **Assenze** in alto. Chi tiene lezioni trova lo stesso nella settimana della pagina delle presenze.
+1. In **Io**, apra il [Calendario](app:/me/calendar), tocchi i tre puntini in alto e scelga **Assenze**. Chi tiene lezioni trova lo stesso nella settimana della pagina delle presenze.
 2. Tocchi **Chiedere un’assenza**, scelga i giorni, o la mattina o il pomeriggio di un giorno, e un motivo. Invii la richiesta.
 3. Se ora non può venire, tocchi **Segnalare che sono assente da ora**. Vale subito e non ha fine finché non tocca **Sono tornato**.
 4. Legga a che punto è ogni richiesta. **Prolungare l’assenza** chiede altri giorni, **Ritirare** annulla ciò che non è iniziato.
@@ -433,7 +432,7 @@ Un professionista esterno legge qui quanto gli hanno reso le sessioni di un mese
 
 **Passaggi**
 
-1. In **Io**, apra il **Calendario** e tocchi **I miei compensi** in alto. Il pulsante compare quando viene confermato un rendiconto con le Sue sessioni.
+1. In **Io**, apra il [Calendario](app:/me/calendar), tocchi i tre puntini in alto e scelga **I miei compensi**. La voce compare quando viene confermato un rendiconto con le Sue sessioni.
 2. Legga ogni mese, a partire dal più recente: ogni sessione con giorno, servizio, minuti, presenze, tariffa e compenso, e il totale. Una sessione annullata compare a 0. Le rettifiche e le correzioni indicano a che cosa si riferiscono.
 
 **Da sapere**
@@ -452,11 +451,11 @@ Un account può appartenere a molti spazi. Ogni spazio le dà un profilo: il suo
 
 **Passaggi**
 
-1. Apra [Profili](app:/profiles), oppure tocchi **Gestisci i miei spazi** su [Io](app:/me).
+1. Apra [Profili](app:/profiles), oppure scelga **Gestisci le attività di questo server** nel menu a tre puntini di [I miei posti](app:/me/spaces).
 2. Legga ogni riga: il nome dello spazio, il suo ruolo e l'ambiente in cui si trova.
 3. Tocchi una riga per passare a quel profilo. Il segno di spunta indica il **Profilo attivo**. La prossima volta l'app si apre con esso, su ogni dispositivo.
 4. Per rendere predefinito un profilo senza passare ad esso, tocchi la stella (**Usa come predefinito all'avvio**); un secondo tocco lo toglie.
-5. Tocchi **Aggiungi un profilo** per aderire a o creare un altro spazio.
+5. Per aderire a un altro spazio o crearne uno, passi da [I miei posti](app:/me/spaces).
 
 **Da sapere**
 
@@ -464,7 +463,7 @@ Un account può appartenere a molti spazi. Ogni spazio le dà un profilo: il suo
 - Tutto ciò che vede nell'app appartiene allo spazio attivo.
 - Il suo account, la sua foto e la sua lingua non fanno parte di un profilo: sono in Io e sono uguali ovunque.
 
-**Vedi anche:** [Io: la sua casa e i suoi spazi](help:user.me.home) · [Aderire a uno spazio](help:user.start.join)
+**Vedi anche:** [Io: la sua giornata e i suoi posti](help:user.me.home) · [Aderire a uno spazio](help:user.start.join)
 
 <!-- anchor: user.start.navigation -->
 ### Orientarsi nell'app
@@ -489,7 +488,7 @@ Un account può appartenere a molti spazi. Ogni spazio le dà un profilo: il suo
 
 - Le destinazioni vanno e vengono con le funzioni attivate dal proprietario e con il suo ruolo. Un semplice membro non vede nessuno dei gruppi di amministrazione.
 - Il menu e la barra iniziano con le vostre attività principali, nell'ordine in cui lavora il vostro ruolo: un membro inizia con **Prenota**, poi il **Calendario** e i corsi; lo staff inizia con il **Calendario**, poi **Prenota**, i corsi e la cassa; i titolari iniziano con la panoramica. Dove il menu mostra anche **Lezioni e appuntamenti**, i corsi da prenotare si chiamano **Prenota una lezione**: la pagina porta questo nome ed è la prima pagina del gruppo, quindi il suo percorso si legge **Lezioni e appuntamenti › Prenota una lezione**. Con **Attività principale per prima** attivata, l'azienda sceglie nelle impostazioni quale viene per prima per il suo staff e per i suoi membri.
-- Un'attività si apre sulla prima di queste attività principali, da qualunque parte Lei entri: da **Me**, da **Le mie attività**, dopo averla creata o avervi aderito, o all'avvio dell'app. Chi gestisce un'attività con la panoramica attivata inizia dalla panoramica; senza, dalla successiva attività principale disponibile. Un link che Lei apre ha la precedenza, e così l'ultima pagina lasciata su questo dispositivo.
+- Un'attività si apre sulla prima di queste attività principali, da qualunque parte Lei entri: da **Io**, da **Le mie attività**, dopo averla creata o avervi aderito, o all'avvio dell'app. Chi gestisce un'attività con la panoramica attivata inizia dalla panoramica; senza, dalla successiva attività principale disponibile. Un link che Lei apre ha la precedenza, e così l'ultima pagina lasciata su questo dispositivo.
 - Se il suo spazio ha attivato gli Eventi, **Eventi** in alto a destra (l'icona del vassoio con un conteggio) raccoglie ciò che è successo e ciò che attende la sua decisione; quando il Calendario contiene gli avvisi, usi la sua vista **Avvisi**. **Scansiona un codice spazio** e **Modifica spazio** compaiono nella schermata Prenota quando può usarli.
 - In una finestra larga, il menu resta aperto come barra laterale. Una finestra stretta o un testo ingrandito usano il menu ☰.
 - Nelle app per telefoni e computer, lo [Stile di navigazione](help:user.profile.settings.navigation) nelle Impostazioni le permette di scegliere la classica barra in basso con il pulsante rotondo **Prenota**. Faccia scorrere quella barra verso il basso per una vista a schermo intero; verso l'alto, o con una pressione lunga sul pulsante **Prenota**, per riportarla. Un browser usa sempre il menu.
@@ -498,7 +497,7 @@ Un account può appartenere a molti spazi. Ogni spazio le dà un profilo: il suo
 
 <p><img src="images/user-start-navigation--sidebar.it.jpg" width="560"></p>
 
-**Vedi anche:** [Stile di navigazione](help:user.profile.settings.navigation) · [Io: la sua casa e i suoi spazi](help:user.me.home)
+**Vedi anche:** [Stile di navigazione](help:user.profile.settings.navigation) · [Io: la sua giornata e i suoi posti](help:user.me.home)
 
 <!-- anchor: user.start.workspace-overview -->
 ### La panoramica dello spazio
@@ -520,7 +519,7 @@ Apre lo spazio e vuole vedere prima ciò che La aspetta, poi le cifre che può l
 
 **Da sapere**
 
-- In un’attività senza luoghi la pagina inizia con **La sua attività**: **Fatturare a un cliente**, **Preventivi**, **Clienti**, **Fatture** e **Me**, ciascuno solo quando la sua funzione è attiva e il suo ruolo può usarla.
+- In un’attività senza luoghi la pagina inizia con **La sua attività**: **Fatturare a un cliente**, **Preventivi**, **Clienti**, **Fatture** e **Io**, ciascuno solo quando la sua funzione è attiva e il suo ruolo può usarla.
 - Vede solo le cifre che il Suo ruolo può leggere. Una cifra che non è stato possibile leggere lo dice e offre **Riprova**; una che lo spazio non può conoscere mostra **Non disponibile**. Nessuna delle due è mai zero.
 - Le prime quattro dipendono dal tipo di attività scelto:
   - Studio: **Posti prenotati nei prossimi giorni**, **Carnet in scadenza**, **Fatturato**, **Ancora da incassare**.

@@ -147,7 +147,7 @@ class _MyFinancesState extends ConsumerState<MyFinancesScreen> with FinancePayin
               AsyncValue(hasValue: true) => LayoutBuilder(
                 builder: (context, room) {
                   final roomy = WindowClass.ofWidth(room.maxWidth).atLeast(WindowClass.expanded);
-                  final list = _list(context, shown, all: all, mine: mine, tests: tests, group: group, roomy: roomy);
+                  final list = _list(context, shown, (all: all, mine: mine, tests: tests), group: group, roomy: roomy);
                   return roomy ? _beside(list, mine) : _over(list);
                 },
               ),
@@ -198,15 +198,16 @@ class _MyFinancesState extends ConsumerState<MyFinancesScreen> with FinancePayin
     if (accepted && mounted) ref.invalidate(financeOverviewProvider);
   }
 
+  /// The documents of the view that is [shown]: from what was read, those the page keeps, the test data of development spaces
+  /// apart.
   Widget _list(
     BuildContext context,
-    FinancesShown shown, {
-    required FinanceOverview all,
-    required FinanceOverview mine,
-    required FinanceOverview tests,
+    FinancesShown shown,
+    ({FinanceOverview all, FinanceOverview mine, FinanceOverview tests}) documents, {
     required InvoiceGroupView? group,
     required bool roomy,
   }) {
+    final (:all, :mine, :tests) = documents;
     final now = ref.watch(financeNowProvider), billed = mine.billedGroups;
     final entries = FinancesEntries(
       mine: mine,

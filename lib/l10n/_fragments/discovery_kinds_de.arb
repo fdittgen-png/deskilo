@@ -1,6 +1,6 @@
 {
   "discoveryKindAll": "Alle Arten",
-  "discoveryKindsLabel": "Art des Unternehmens",
+  "discoveryKindsLabel": "Art des Betriebs",
   "discoveryKindCoworking": "Coworking",
   "discoveryKindStudios": "Studios",
   "discoveryKindPractices": "Praxen",
@@ -14,7 +14,7 @@
   "discoveryFiltersAccessibility": "Barrierefreiheit",
   "discoveryFiltersShow": "Ergebnisse anzeigen",
   "discoveryFiltersClear": "Filter zurücksetzen",
-  "discoveryFiltersNote": "Ein Unternehmen, das zu einer Angabe nichts veröffentlicht, erscheint dafür nicht: Unveröffentlichtes ist unbekannt, nicht abgelehnt.",
+  "discoveryFiltersNote": "Ein Betrieb, der zu einer Angabe nichts veröffentlicht, erscheint dafür nicht: Unveröffentlichtes ist unbekannt, nicht abgelehnt.",
   "discoveryFacetsUncovered": "{count, plural, one{Ein Verzeichnis kann nicht nach diesen Angaben filtern und wurde nicht gefragt.} other{{count} Verzeichnisse können nicht nach diesen Angaben filtern und wurden nicht gefragt.}}",
-  "discoveryFacetNoMatch": "Kein Unternehmen, das geantwortet hat, veröffentlicht all dies."
+  "discoveryFacetNoMatch": "Kein Betrieb, der geantwortet hat, veröffentlicht all dies."
 }

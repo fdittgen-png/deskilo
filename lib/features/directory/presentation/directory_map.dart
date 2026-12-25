@@ -240,61 +240,9 @@ class _DirectoryMapState extends ConsumerState<DirectoryMap>
     _glide.stop();
   }
 
-  /// Back to the selection, or every loaded place fitted in view: the two
-  /// explicit ways out of a manual camera.
-  Widget _controls(List<_Point> located, PublicWorkspace? target) {
-    final l = context.l10n;
-    void follow(_Camera camera) {
-      _camera = camera;
-      _focus(located, camera == _Camera.all ? null : target);
-    }
-    final none = located.isEmpty;
-    return Positioned(top: 8, right: 8, child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        IconButton.filledTonal(
-          key: const ValueKey('directory-map-recenter'),
-          tooltip: l.directoryLocate,
-          onPressed: none ? null : () => follow(_Camera.selection),
-          icon: const Icon(Icons.center_focus_strong),
-        ),
-        const SizedBox(height: AppSpacing.xs),
-        IconButton.filledTonal(
-          key: const ValueKey('directory-map-show-all'),
-          tooltip: l.discoveryShowAllLoaded,
-          onPressed: none ? null : () => follow(_Camera.all),
-          icon: const Icon(Icons.zoom_out_map),
-        ),
-      ],
-    ));
-  }
-
-  /// Says how many cards have no pin and why: no address, or a lookup
-  /// that failed, with Try again for every failed one. A place still being
-  /// looked up is not counted yet, nor the selected place: unplaced, it
-  /// has its own status line. Nothing when all are placed.
-  Widget _pinsMissing(_Pins pins) {
-    final l = context.l10n;
-    if (pins.unplaced == 0) return const SizedBox.shrink();
-    final failed = pins.failed;
-    return DirectoryMapNotice(
-      icon: Icons.location_off_outlined,
-      lines: [
-        (const ValueKey('directory-pins-missing'), l.directoryPinsMissing(pins.unplaced)),
-        if (pins.noAddress > 0)
-          (const ValueKey('directory-pins-no-address'), l.directoryPinsNoAddress(pins.noAddress)),
-        if (failed.isNotEmpty)
-          (const ValueKey('directory-pins-failed'), l.directoryPinsLookupFailed(failed.length)),
-      ],
-      retryKey: const ValueKey('directory-pins-retry'),
-      onRetry: failed.isEmpty
-          ? null
-          : () {
-              for (final address in failed) {
-                ref.invalidate(directoryAddressLocationProvider(address));
-              }
-            },
-    );
+  void _show(_Camera camera, List<_Point> located, PublicWorkspace? target) {
+    _camera = camera;
+    _focus(located, camera == _Camera.all ? null : target);
   }
 
   /// Where each loaded place stands: placed, still being looked up, or
@@ -415,7 +363,7 @@ class _DirectoryMapState extends ConsumerState<DirectoryMap>
                 tooltip: l.commonRetry, icon: const Icon(Icons.refresh)),
           ]),
         ),
-      _pinsMissing(pins),
+      DirectoryPinsMissing(unplaced: pins.unplaced, noAddress: pins.noAddress, failed: pins.failed),
       Expanded(
         child: show
             ? _map(located, target)
@@ -483,7 +431,14 @@ class _DirectoryMapState extends ConsumerState<DirectoryMap>
         ),
       ],
     ),
-    _controls(located, target),
+    Positioned(
+      top: AppSpacing.sm,
+      right: AppSpacing.sm,
+      child: DirectoryMapControls(
+        onRecenter: located.isEmpty ? null : () => _show(_Camera.selection, located, target),
+        onShowAll: located.isEmpty ? null : () => _show(_Camera.all, located, target),
+      ),
+    ),
     if (_tilesFailed)
       Positioned(
         top: AppSpacing.sm,

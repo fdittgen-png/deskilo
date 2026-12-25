@@ -64,6 +64,7 @@ const List<String> meHanded = [
   // my reservations, classes and visits
   'lib/features/reservations/presentation/widgets/my_reservation_card.dart',
   'lib/features/reservations/presentation/widgets/my_reservations_body.dart',
+  'lib/features/reservations/presentation/widgets/my_reservations_narrowing.dart',
   'lib/features/sessions/presentation/my_session_courses.dart',
   'lib/features/sessions/presentation/my_session_list_row.dart',
   'lib/features/sessions/presentation/my_sessions_list_section.dart',
@@ -92,9 +93,11 @@ const List<String> meShared = [
   'lib/features/profile/presentation/screens/personal_info_screen.dart',
   'lib/features/profile/presentation/screens/profiles_screen.dart',
   'lib/features/profile/presentation/screens/settings_screen.dart',
+  'lib/features/profile/presentation/widgets/document_language_tile.dart',
   'lib/features/profile/presentation/widgets/pair_card.dart',
   'lib/features/profile/presentation/widgets/regional_formats_section.dart',
   'lib/features/profile/presentation/widgets/settings_section_header.dart',
+  'lib/features/workspace/presentation/widgets/instance_owner_tile.dart',
 ];
 
 /// Whether [path] is one of [entries], or lies in one of its folders.

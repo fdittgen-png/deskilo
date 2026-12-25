@@ -19,7 +19,7 @@
   "meSpaceNotifications": "{count, plural, one{1 Benachrichtigung wartet hier} other{{count} Benachrichtigungen warten hier}}",
   "meSpaceLastUsed": "Zuletzt genutzt",
   "meLeaveAction": "Diesen Ort verlassen",
-  "meLeaveOwner": "Eigentümer übergeben den Betrieb, bevor sie ihn verlassen",
+  "meLeaveOwner": "Inhaber übergeben den Betrieb, bevor sie ihn verlassen",
   "meLeaveTitle": "{name} verlassen?",
   "meLeaveBody": "Sie sind dann kein Mitglied mehr. Ihre Buchungen, Rechnungen und Nachrichten bleiben beim Betrieb. Um auch Ihre Daten zu löschen, nutzen Sie Datenschutz.",
   "meLeaveFailed": "Der Ort konnte nicht verlassen werden. Bitte versuchen Sie es erneut.",
@@ -85,6 +85,6 @@
   "meNeedsBusinessesYesterday": "seit gestern",
   "meNeedsBusinessesSince": "seit {date}",
   "meNeedsVerbOpen": "Öffnen",
-  "meNeedsBusinessesPartial": "{count, plural, one{Nicht alles, was in {business} wartet, konnte gelesen werden.} other{In {count} Ihrer Unternehmen konnte nicht alles gelesen werden, was wartet.}}",
-  "meNeedsBusinessesUnavailable": "Was in Ihren Unternehmen wartet, konnte nicht gelesen werden."
+  "meNeedsBusinessesPartial": "{count, plural, one{Nicht alles, was in {business} wartet, konnte gelesen werden.} other{In {count} Ihrer Betriebe konnte nicht alles gelesen werden, was wartet.}}",
+  "meNeedsBusinessesUnavailable": "Was in Ihren Betrieben wartet, konnte nicht gelesen werden."
 }
