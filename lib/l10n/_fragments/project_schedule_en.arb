@@ -8,6 +8,10 @@
   "@projectScheduleNone": {
     "description": "calendar: said on the page of a project schedule without a task"
   },
+  "projectScheduleLinksUnread": "Some tasks wait for each other in a way this version of the app does not know. The days below do not count that.",
+  "@projectScheduleLinksUnread": {
+    "description": "Above the schedule of a project when a newer app linked two of its tasks in a way this app does not know."
+  },
   "projectScheduleNewTask": "New task",
   "@projectScheduleNewTask": {
     "description": "calendar: button and title: adds a task to a project schedule"

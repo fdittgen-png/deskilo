@@ -2,6 +2,7 @@
   "@@locale": "de",
   "projectScheduleTitle": "Zeitplan",
   "projectScheduleNone": "Noch keine Aufgabe. Mit den ersten sehen Sie, wann das Projekt enden kann.",
+  "projectScheduleLinksUnread": "Einige Aufgaben warten auf eine Weise aufeinander, die diese Version der App nicht kennt. Die Tage unten berücksichtigen das nicht.",
   "projectScheduleNewTask": "Neue Aufgabe",
   "projectScheduleChangeTask": "Aufgabe ändern",
   "projectScheduleFieldTitle": "Was zu tun ist",
