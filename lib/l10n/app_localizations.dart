@@ -6627,19 +6627,19 @@ abstract class AppLocalizations {
   /// Heading in the report of a bank statement: the movements that are matched, with their number.
   ///
   /// In en, this message translates to:
-  /// **'Matched ({count})'**
+  /// **'Matched ({count, plural, one{{count}} other{{count}}})'**
   String bankReportMatched(int count);
 
   /// Heading in the report of a bank statement: the movements still open, with their number.
   ///
   /// In en, this message translates to:
-  /// **'Open ({count})'**
+  /// **'Open ({count, plural, one{{count}} other{{count}}})'**
   String bankReportOpen(int count);
 
   /// Heading in the report of a bank statement: the movements set aside, with their number.
   ///
   /// In en, this message translates to:
-  /// **'Set aside ({count})'**
+  /// **'Set aside ({count, plural, one{{count}} other{{count}}})'**
   String bankReportSetAside(int count);
 
   /// #5286 Dialog text: what confirming a returned payment does.

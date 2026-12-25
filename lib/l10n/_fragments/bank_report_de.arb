@@ -1,5 +1,5 @@
 {
-  "bankReportMatched": "Zugeordnet ({count})",
-  "bankReportSetAside": "Beiseitegelegt ({count})",
-  "bankReportOpen": "Offen ({count})"
+  "bankReportMatched": "Zugeordnet ({count, plural, one{{count}} other{{count}}})",
+  "bankReportSetAside": "Beiseitegelegt ({count, plural, one{{count}} other{{count}}})",
+  "bankReportOpen": "Offen ({count, plural, one{{count}} other{{count}}})"
 }

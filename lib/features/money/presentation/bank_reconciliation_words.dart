@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:meta/meta.dart';
+
 import '../../../core/i18n/app_format.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/bank/bank_records.dart';
@@ -48,6 +50,7 @@ BankReconciliationWords bankReconciliationWordsOf(AppLocalizations l10n) =>
 /// The reservations at the foot of the report, each once and only where it
 /// applies. They belong to the report, not to its editable template; [money]
 /// writes the difference found in the original file.
+@visibleForTesting
 List<String> bankReconciliationNotices(
   BankReconciliationWords words,
   BankReconciliationReport report, {

@@ -4492,17 +4492,35 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String bankReportMatched(int count) {
-    return 'Zugeordnet ($count)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count',
+      one: '$count',
+    );
+    return 'Zugeordnet ($_temp0)';
   }
 
   @override
   String bankReportOpen(int count) {
-    return 'Offen ($count)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count',
+      one: '$count',
+    );
+    return 'Offen ($_temp0)';
   }
 
   @override
   String bankReportSetAside(int count) {
-    return 'Beiseitegelegt ($count)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count',
+      one: '$count',
+    );
+    return 'Beiseitegelegt ($_temp0)';
   }
 
   @override

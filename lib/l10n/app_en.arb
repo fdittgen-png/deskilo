@@ -5778,7 +5778,7 @@
   "@bankReopenTitle": {
     "description": "#5136 4b Dialog title: undo a payout's arrival or a movement set aside."
   },
-  "bankReportMatched": "Matched ({count})",
+  "bankReportMatched": "Matched ({count, plural, one{{count}} other{{count}}})",
   "@bankReportMatched": {
     "description": "Heading in the report of a bank statement: the movements that are matched, with their number.",
     "placeholders": {
@@ -5787,7 +5787,7 @@
       }
     }
   },
-  "bankReportOpen": "Open ({count})",
+  "bankReportOpen": "Open ({count, plural, one{{count}} other{{count}}})",
   "@bankReportOpen": {
     "description": "Heading in the report of a bank statement: the movements still open, with their number.",
     "placeholders": {
@@ -5796,7 +5796,7 @@
       }
     }
   },
-  "bankReportSetAside": "Set aside ({count})",
+  "bankReportSetAside": "Set aside ({count, plural, one{{count}} other{{count}}})",
   "@bankReportSetAside": {
     "description": "Heading in the report of a bank statement: the movements set aside, with their number.",
     "placeholders": {
