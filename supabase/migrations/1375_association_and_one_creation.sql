@@ -1,5 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
+-- apps: additive
+-- (an app of the last release lists the new kind under its code and creates a business as it always did)
 -- (one new kind row and its profile, and one new function; no workspace's stored flags or settings move, and the profiles
 -- of the seven kinds before it are stated again as they are, so their versions and digests do not change; the seats of the
 -- two plans the app ships move onto their desks, no plan of a business does)
