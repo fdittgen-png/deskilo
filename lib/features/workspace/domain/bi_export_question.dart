@@ -56,6 +56,12 @@ Object biExportScopeOf(BiReportDefinition report, BiReportPage page, BiReportVis
   return (scope == null ? null : _oneFilter(metricId, scope)) ?? BiLeftOutReason.unsupportedScope;
 }
 
+/// Whether [report] narrows anything to a level, so that a copy of it has a level to name.
+bool biNamesLevel(BiReportDefinition report) => [
+  ...report.filters,
+  for (final page in report.pages) ...[...page.filters, for (final v in page.visuals) ...v.filters],
+].any((f) => f.dimension == BiDrill.levelParameter);
+
 /// Whether the card of [metricId] answers periods as long as [grain].
 bool _answers(String metricId, BiGrain grain) => biModules.any((m) => m.id == metricId && m.grains.contains(grain));
 

@@ -17,7 +17,6 @@
 // Words reach it as data ([BiPrintStrings]); pure Dart.
 library;
 
-import 'bi_export_question.dart';
 import 'bi_query.dart';
 import 'bi_report_definition.dart';
 import 'bi_report_edit.dart';
@@ -277,10 +276,10 @@ BiPrintDocument biPrintDocument(BiReportSnapshot s, BiPrintStrings w) {
   );
 }
 
-/// What the figures of the classes in [v] are narrowed to, in words; null for
-/// every other visual.
+/// What the figures of [v] are narrowed to, in words: a part of the classes, or a
+/// level of the places. Null for a figure of the whole business.
 String? biScopeInWords(BiSnapshotVisual v, BiPrintStrings w) => switch (v.item.filter) {
-  final filter? when biIsHeldFigure(v.item.visual.metricId!) => w.formats.filter(filter, name: v.scopeName),
+  final filter? => w.formats.filter(filter, name: v.scopeName),
   _ => null,
 };
 

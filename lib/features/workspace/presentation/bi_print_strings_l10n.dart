@@ -12,8 +12,10 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/text/collation.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../plan/providers/floor_plan_providers.dart';
 import '../domain/bi_query.dart';
 import '../domain/bi_report_definition.dart';
 import '../domain/bi_report_print.dart';
@@ -37,18 +39,28 @@ BiPrintStrings biPrintStringsFor(BuildContext context, WidgetRef ref) {
     Localizations.localeOf(context).toString(),
     wall: calendar?.wall ?? (at) => at.toUtc(),
     format: appFormatOf(context),
+    levels: _levelNames(ref),
   );
 }
+
+/// The levels by id, as far as the app has read them: whoever prints a report that names one watches them. Nothing is
+/// asked here.
+Map<String, String> _levelNames(WidgetRef ref) => {
+  if (ref.exists(levelsProvider))
+    for (final level in [...?ref.read(levelsProvider).settled]) level.id: level.name,
+};
 
 /// The words and formats of a printout in [locale]; [wall] gives an instant
 /// as the workspace's clock reads it, and [format] carries the reader's own
 /// clock preference (12-hour in a 24-hour locale reads 12-hour here too).
+/// [levels] names the levels a filter may stand on, by id.
 @visibleForTesting
 BiPrintStrings biPrintStringsOf(
   AppLocalizations l10n,
   String locale, {
   required DateTime Function(DateTime instant) wall,
   required AppFormat format,
+  Map<String, String> levels = const {},
 }) =>
     BiPrintStrings(
       workspace: l10n.biPrintWorkspace,
@@ -94,17 +106,16 @@ BiPrintStrings biPrintStringsOf(
         coverage: (c) => _coverage(l10n, c),
         filter: (f, {name}) =>
             '${biDimensionName(l10n, f.dimension)} '
-            '${f.positive ? '=' : '≠'} ${_filterValue(l10n, locale, f, name)}',
+            '${f.positive ? '=' : '≠'} ${_filterValue(l10n, locale, f, name, levels)}',
         none: (f) => _noneText(l10n, f),
       ),
     );
 
-/// What a filter admits, in words: [name] when the answer told it, else the app's own word for a day, an hour or a rest.
-/// An id of a service, a room or a teacher is never written.
-String _filterValue(AppLocalizations l10n, String locale, BiReportFilter f, String? name) {
+/// What a filter admits, in words: [name] when the answer told it, else the level's name in [levels] or the app's own word
+/// for a day, an hour or a rest. An id of a level, a service, a room or a teacher is never written.
+String _filterValue(AppLocalizations l10n, String locale, BiReportFilter f, String? name, Map<String, String> levels) {
   final dimension = SessionKpiDimension.values.asNameMap()[f.dimension];
-  if (dimension == null) return name ?? f.value;
-  final known = [for (final v in f.values) ?sessionPartName(dimension, v, l10n, locale)];
+  final known = [for (final v in f.values) ?(dimension == null ? levels[v] : sessionPartName(dimension, v, l10n, locale))];
   return name ?? (known.length == f.values.length ? known.join(', ') : l10n.biExportScopeUnnamed);
 }
 

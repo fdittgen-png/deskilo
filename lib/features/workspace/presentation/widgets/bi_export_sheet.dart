@@ -25,6 +25,7 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../plan/providers/floor_plan_providers.dart' show levelsProvider;
 import '../../domain/bi_class_scope.dart';
 import '../../domain/bi_export_question.dart';
 import '../../domain/bi_modules.dart';
@@ -316,6 +317,8 @@ class _BiExportSheetState extends ConsumerState<_BiExportSheet> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final snapshot = _snapshot;
+    // read while the format is chosen, so that the preview and the file name the level a figure stands on
+    if (biNamesLevel(widget.target.report)) ref.watch(levelsProvider);
     return SheetShell(
       title: l10n.biExportTitle,
       children: [
