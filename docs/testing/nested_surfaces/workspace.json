@@ -18,7 +18,6 @@
     "lib/features/workspace/presentation/screens/kiosk_devices_screen.dart::showAppDialog>inline": 1,
     "lib/features/workspace/presentation/screens/members_screen.dart::showAppSheet>inline": 1,
     "lib/features/workspace/presentation/screens/setup_launch_screen.dart::showAppDialog>inline": 1,
-    "lib/features/workspace/presentation/screens/setup_levels_screen.dart::showAppDialog>inline": 1,
     "lib/features/workspace/presentation/screens/wording_screen.dart::showAppFormSheet>inline": 1,
     "lib/features/workspace/presentation/screens/workspace_applications_screen.dart::showTask>WorkspaceApplicationThread": 1,
     "lib/features/workspace/presentation/screens/workspace_code_screen.dart::showAppDialog>inline": 1,
