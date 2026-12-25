@@ -12376,15 +12376,73 @@
   "@goodsDeliverAction": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverChange": "Tag oder Ort ändern",
+  "@goodsDeliverChange": {
+    "description": "Button in the delivery sheet that opens the day and the place of the delivery"
+  },
+  "goodsDeliverDayField": "Geliefert am",
+  "@goodsDeliverDayField": {
+    "description": "Date field of the delivery sheet: the day the goods left"
+  },
   "goodsDeliverDone": "Geliefert.",
   "@goodsDeliverDone": {
     "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverLineNamed": "Das Dokument nennt bereits, was hinausgeht.",
+  "@goodsDeliverLineNamed": {
+    "description": "Under a line whose document already names its lot or pieces"
   },
   "goodsDeliverLineNow": "Jetzt liefern: {line}",
   "@goodsDeliverLineNow": {
     "description": "the box that takes a line delivered whole into this delivery or leaves it for a later one",
     "placeholders": {
       "line": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverLot": "Charge {lot}",
+  "@goodsDeliverLot": {
+    "description": "The code of a lot",
+    "placeholders": {
+      "lot": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverLotExpiry": "{goods}, läuft ab am {day}",
+  "@goodsDeliverLotExpiry": {
+    "description": "A scanned lot or piece with the day it expires",
+    "placeholders": {
+      "goods": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverLotQuantity": "{goods} · Menge",
+  "@goodsDeliverLotQuantity": {
+    "description": "Quantity field of a scanned lot",
+    "placeholders": {
+      "goods": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverLotsByExpiry": "Ohne Scan geht die Charge hinaus, die zuerst abläuft.",
+  "@goodsDeliverLotsByExpiry": {
+    "description": "Under a line kept by lots when no lot was scanned"
+  },
+  "goodsDeliverLotsDiffer": "Die Chargen ergeben {named}, die Zeile liefert {quantity}.",
+  "@goodsDeliverLotsDiffer": {
+    "description": "Problem of a line whose scanned lots are not as much as it delivers",
+    "placeholders": {
+      "named": {
+        "type": "String"
+      },
+      "quantity": {
         "type": "String"
       }
     }
@@ -12411,17 +12469,194 @@
   "@goodsDeliverNothing": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverOnFrom": "{day} · ab {place}",
+  "@goodsDeliverOnFrom": {
+    "description": "First line of the delivery sheet once another day was chosen: the day and the place",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickAt": "{line}: {why}",
+  "@goodsDeliverPickAt": {
+    "description": "Refusal of a delivery that names the line and what is wrong with it",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickComplete": "{code} ist eines zu viel: Alle Stücke der Zeile sind gescannt.",
+  "@goodsDeliverPickComplete": {
+    "description": "Problem at the scan field: the line has all its pieces",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickElsewhere": "{code} liegt an einem anderen Ort.",
+  "@goodsDeliverPickElsewhere": {
+    "description": "Problem at the scan field: the goods lie in another place than the delivery leaves from",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickExpired": "{code} ist abgelaufen.",
+  "@goodsDeliverPickExpired": {
+    "description": "The server refused a scanned lot that has expired",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickGone": "{code} ist nicht mehr auf Lager.",
+  "@goodsDeliverPickGone": {
+    "description": "Problem at the scan field: the goods are no longer in stock",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickItemOnly": "{code} nennt den Artikel, keine Charge und kein Stück.",
+  "@goodsDeliverPickItemOnly": {
+    "description": "Problem at the scan field: the code names an item, no lot and no piece",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickNeedsPiece": "{code} ist eine Charge. Dieser Artikel geht Stück für Stück hinaus: Scannen Sie jedes Stück.",
+  "@goodsDeliverPickNeedsPiece": {
+    "description": "Problem at the scan field: a lot was scanned for an item kept piece by piece",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickOther": "{code} gehört zu einem Artikel, der hier nicht geliefert wird.",
+  "@goodsDeliverPickOther": {
+    "description": "Problem at the scan field: the code belongs to an item that is on no line",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickTwice": "{code} steht schon auf der Liste.",
+  "@goodsDeliverPickTwice": {
+    "description": "Problem at the scan field: the code was scanned before",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickUnknown": "{code} ist hier nicht bekannt.",
+  "@goodsDeliverPickUnknown": {
+    "description": "Problem at the scan field of a delivery",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPieces": "{named} von {needed} Stück gescannt",
+  "@goodsDeliverPieces": {
+    "description": "Under a line kept piece by piece: how many of its pieces were scanned",
+    "placeholders": {
+      "named": {
+        "type": "String"
+      },
+      "needed": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPiecesMissing": "Noch fehlende Stücke: {missing}. Scannen Sie jedes Stück, das hinausgeht.",
+  "@goodsDeliverPiecesMissing": {
+    "description": "Problem of a line kept piece by piece whose pieces are not all scanned",
+    "placeholders": {
+      "missing": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPiecesTooMany": "Es sind mehr Stücke gescannt, als hinausgehen. Nehmen Sie zurück: {extra}.",
+  "@goodsDeliverPiecesTooMany": {
+    "description": "Problem of a line with more scanned pieces than it delivers",
+    "placeholders": {
+      "extra": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPiecesWhole": "Diese Menge ist keine ganze Zahl von Stücken.",
+  "@goodsDeliverPiecesWhole": {
+    "description": "Problem of a quantity that is no whole number of pieces"
+  },
+  "goodsDeliverPlaceField": "Ab Lagerort",
+  "@goodsDeliverPlaceField": {
+    "description": "Choice of the delivery sheet: the stock place the goods leave from"
+  },
   "goodsDeliverQuantity": "Jetzt gelieferte Menge",
   "@goodsDeliverQuantity": {
     "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverScanField": "Charge oder Stück scannen oder eintippen",
+  "@goodsDeliverScanField": {
+    "description": "Field of the delivery sheet for the code of a lot or a piece, typed or scanned"
   },
   "goodsDeliverSeveralAddresses": "Die Zeilen gehen an verschiedene Adressen. Jede Adresse bekommt eine eigene Lieferung.",
   "goodsDeliverSheetTitle": "Waren liefern",
   "@goodsDeliverSheetTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverTakeBack": "{goods} zurücknehmen",
+  "@goodsDeliverTakeBack": {
+    "description": "Tooltip of the button that takes a scanned lot or piece off the list",
+    "placeholders": {
+      "goods": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverTakenBack": "Nicht in {place}, daher zurückgenommen: {goods}",
+  "@goodsDeliverTakenBack": {
+    "description": "Said after the place of a delivery was changed: the scanned goods that do not lie there were taken off the list",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "goods": {
+        "type": "String"
+      }
+    }
+  },
   "goodsDeliverToday": "Heute",
   "goodsDeliverTodayFrom": "Heute · ab {place}",
+  "goodsDeliverWhichLine": "{code} passt zu mehreren Zeilen. Für welche ist es?",
+  "@goodsDeliverWhichLine": {
+    "description": "Asked when a scanned code fits several lines of the delivery",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "goodsDeliveredTitle": "Geliefert",
   "goodsDeliveriesTitle": "Lieferungen",
   "@goodsDeliveriesTitle": {

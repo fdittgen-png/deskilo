@@ -140,6 +140,7 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     Map<String, ExactQuantity> lines, {
     required String requestId,
     required DateTime at,
+    DateTime? on,
   }) async {
     // a request said again delivers nothing twice: a switch of persona seeds the same business a second time
     if (_requests[requestId] case final made?) return DeliveryMade(deliveryId: made.deliveryId, replayed: true);
@@ -165,6 +166,7 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
       delivery: GoodsDelivery(
         id: id,
         deliveredAt: at,
+        deliveredOn: on,
         lines: Map.of(lines),
         handover: _went(workspaceId, orderId, lines.keys),
       ),
@@ -180,14 +182,16 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     String sourceId, {
     required Map<String, ExactQuantity> lines,
     required String requestId,
+    DeliveryExtras extras = const DeliveryExtras(),
   }) async {
     if (_requests[requestId] case final made?) {
       return DeliveryMade(deliveryId: made.deliveryId, replayed: true);
     }
+    if (extras.day?.isAfter(_now()) ?? false) throw _refused(DkCode.dkj12);
     final to = destinations(workspaceId, sourceId)?.to ?? const <String, HandoverAddress>{};
     if (source == GoodsDeliverySource.order) {
       if (demoDeliveryStopped(orderDelivery(workspaceId, sourceId), lines, to) case final code?) throw _refused(code);
-      return _deliverOrder(workspaceId, sourceId, lines, requestId: requestId, at: _now());
+      return _deliverOrder(workspaceId, sourceId, lines, requestId: requestId, at: _now(), on: extras.day);
     }
     final invoice = source == GoodsDeliverySource.invoice
         ? _money.invoices.where((i) => i.id == sourceId && !i.isVoided).firstOrNull
@@ -214,11 +218,19 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
       delivery: GoodsDelivery(
         id: id,
         deliveredAt: _now(),
+        deliveredOn: extras.day,
         lines: Map.of(lines),
         handover: _went(workspaceId, sourceId, lines.keys),
       ),
     ));
     return _requests[requestId] = DeliveryMade(deliveryId: id, replayed: false);
+  }
+
+  /// The day of the Demo's own clock; its seeds track none of the goods they sell, and they leave from its one store.
+  @override
+  Future<DeliveryFacts> facts(String workspaceId, GoodsDeliverySource source, String sourceId) async {
+    final now = _now();
+    return DeliveryFacts(today: DateTime(now.year, now.month, now.day));
   }
 
   @override

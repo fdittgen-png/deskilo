@@ -23004,11 +23004,44 @@ class AppLocalizationsFr extends AppLocalizations {
   String get goodsDeliverAction => 'Livrer';
 
   @override
+  String get goodsDeliverChange => 'Modifier le jour ou le lieu';
+
+  @override
+  String get goodsDeliverDayField => 'Livré le';
+
+  @override
   String get goodsDeliverDone => 'Livré.';
+
+  @override
+  String get goodsDeliverLineNamed => 'Le document indique déjà ce qui part.';
 
   @override
   String goodsDeliverLineNow(String line) {
     return 'Livrer maintenant : $line';
+  }
+
+  @override
+  String goodsDeliverLot(String lot) {
+    return 'Lot $lot';
+  }
+
+  @override
+  String goodsDeliverLotExpiry(String goods, String day) {
+    return '$goods, expire le $day';
+  }
+
+  @override
+  String goodsDeliverLotQuantity(String goods) {
+    return '$goods · quantité';
+  }
+
+  @override
+  String get goodsDeliverLotsByExpiry =>
+      'Sans scan, le lot qui expire en premier part.';
+
+  @override
+  String goodsDeliverLotsDiffer(String named, String quantity) {
+    return 'Les lots font $named, la ligne livre $quantity.';
   }
 
   @override
@@ -23031,7 +23064,88 @@ class AppLocalizationsFr extends AppLocalizations {
       'Saisissez une quantité sur au moins une ligne.';
 
   @override
+  String goodsDeliverOnFrom(String day, String place) {
+    return '$day · depuis $place';
+  }
+
+  @override
+  String goodsDeliverPickAt(String line, String why) {
+    return '$line : $why';
+  }
+
+  @override
+  String goodsDeliverPickComplete(String code) {
+    return '$code est en trop : toutes les pièces de la ligne sont scannées.';
+  }
+
+  @override
+  String goodsDeliverPickElsewhere(String code) {
+    return '$code se trouve dans un autre lieu.';
+  }
+
+  @override
+  String goodsDeliverPickExpired(String code) {
+    return '$code a expiré.';
+  }
+
+  @override
+  String goodsDeliverPickGone(String code) {
+    return '$code n’est plus en stock.';
+  }
+
+  @override
+  String goodsDeliverPickItemOnly(String code) {
+    return '$code désigne l’article, pas un lot ni une pièce.';
+  }
+
+  @override
+  String goodsDeliverPickNeedsPiece(String code) {
+    return '$code est un lot. Cet article part pièce par pièce : scannez chaque pièce.';
+  }
+
+  @override
+  String goodsDeliverPickOther(String code) {
+    return '$code appartient à un article qui n’est pas livré ici.';
+  }
+
+  @override
+  String goodsDeliverPickTwice(String code) {
+    return '$code est déjà dans la liste.';
+  }
+
+  @override
+  String goodsDeliverPickUnknown(String code) {
+    return '$code n’est pas connu ici.';
+  }
+
+  @override
+  String goodsDeliverPieces(String named, String needed) {
+    return '$named pièces scannées sur $needed';
+  }
+
+  @override
+  String goodsDeliverPiecesMissing(String missing) {
+    return 'Pièces manquantes : $missing. Scannez chaque pièce qui part.';
+  }
+
+  @override
+  String goodsDeliverPiecesTooMany(String extra) {
+    return 'Plus de pièces scannées que livrées. À retirer : $extra.';
+  }
+
+  @override
+  String get goodsDeliverPiecesWhole =>
+      'Cette quantité n’est pas un nombre entier de pièces.';
+
+  @override
+  String get goodsDeliverPlaceField => 'Depuis';
+
+  @override
   String get goodsDeliverQuantity => 'Quantité livrée maintenant';
+
+  @override
+  String get goodsDeliverScanField =>
+      'Scannez ou saisissez un lot ou une pièce';
 
   @override
   String get goodsDeliverSeveralAddresses =>
@@ -23041,11 +23155,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get goodsDeliverSheetTitle => 'Livrer des marchandises';
 
   @override
+  String goodsDeliverTakeBack(String goods) {
+    return 'Retirer $goods';
+  }
+
+  @override
+  String goodsDeliverTakenBack(String place, String goods) {
+    return 'Absent de $place, donc retiré : $goods';
+  }
+
+  @override
   String get goodsDeliverToday => 'Aujourd’hui';
 
   @override
   String goodsDeliverTodayFrom(String place) {
     return 'Aujourd’hui · depuis $place';
+  }
+
+  @override
+  String goodsDeliverWhichLine(String code) {
+    return '$code convient à plusieurs lignes. Pour laquelle ?';
   }
 
   @override

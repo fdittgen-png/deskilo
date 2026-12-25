@@ -48,7 +48,7 @@ Map<String, Object?> deliveryNoteReportData(
   };
   return {
     ...heading.letterhead,
-    'delivered': format.date(delivery.deliveredAt),
+    'delivered': format.date(delivery.day),
     'source': heading.source,
     'purchase_order': heading.purchaseOrder,
     'issued_by': heading.issuedBy,

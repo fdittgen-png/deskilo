@@ -22742,11 +22742,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goodsDeliverAction => 'Deliver';
 
   @override
+  String get goodsDeliverChange => 'Change day or place';
+
+  @override
+  String get goodsDeliverDayField => 'Delivered on';
+
+  @override
   String get goodsDeliverDone => 'Delivered.';
+
+  @override
+  String get goodsDeliverLineNamed => 'The document already names what leaves.';
 
   @override
   String goodsDeliverLineNow(String line) {
     return 'Deliver now: $line';
+  }
+
+  @override
+  String goodsDeliverLot(String lot) {
+    return 'Lot $lot';
+  }
+
+  @override
+  String goodsDeliverLotExpiry(String goods, String day) {
+    return '$goods, expires $day';
+  }
+
+  @override
+  String goodsDeliverLotQuantity(String goods) {
+    return '$goods · quantity';
+  }
+
+  @override
+  String get goodsDeliverLotsByExpiry =>
+      'Without a scan, the lot that expires first leaves.';
+
+  @override
+  String goodsDeliverLotsDiffer(String named, String quantity) {
+    return 'The lots come to $named, the line delivers $quantity.';
   }
 
   @override
@@ -22767,7 +22800,87 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goodsDeliverNothing => 'Type a quantity on at least one line.';
 
   @override
+  String goodsDeliverOnFrom(String day, String place) {
+    return '$day · from $place';
+  }
+
+  @override
+  String goodsDeliverPickAt(String line, String why) {
+    return '$line: $why';
+  }
+
+  @override
+  String goodsDeliverPickComplete(String code) {
+    return '$code is one too many: all pieces of the line are scanned.';
+  }
+
+  @override
+  String goodsDeliverPickElsewhere(String code) {
+    return '$code lies in another place.';
+  }
+
+  @override
+  String goodsDeliverPickExpired(String code) {
+    return '$code has expired.';
+  }
+
+  @override
+  String goodsDeliverPickGone(String code) {
+    return '$code is no longer in stock.';
+  }
+
+  @override
+  String goodsDeliverPickItemOnly(String code) {
+    return '$code names the item, not a lot or a piece.';
+  }
+
+  @override
+  String goodsDeliverPickNeedsPiece(String code) {
+    return '$code is a lot. This item leaves piece by piece: scan each piece.';
+  }
+
+  @override
+  String goodsDeliverPickOther(String code) {
+    return '$code belongs to an item that is not delivered here.';
+  }
+
+  @override
+  String goodsDeliverPickTwice(String code) {
+    return '$code is already on the list.';
+  }
+
+  @override
+  String goodsDeliverPickUnknown(String code) {
+    return '$code is not known here.';
+  }
+
+  @override
+  String goodsDeliverPieces(String named, String needed) {
+    return '$named of $needed pieces scanned';
+  }
+
+  @override
+  String goodsDeliverPiecesMissing(String missing) {
+    return 'Pieces still missing: $missing. Scan every piece that leaves.';
+  }
+
+  @override
+  String goodsDeliverPiecesTooMany(String extra) {
+    return 'More pieces are scanned than leave. Take back: $extra.';
+  }
+
+  @override
+  String get goodsDeliverPiecesWhole =>
+      'This quantity is no whole number of pieces.';
+
+  @override
+  String get goodsDeliverPlaceField => 'From';
+
+  @override
   String get goodsDeliverQuantity => 'Quantity delivered now';
+
+  @override
+  String get goodsDeliverScanField => 'Scan or type a lot or a piece';
 
   @override
   String get goodsDeliverSeveralAddresses =>
@@ -22777,11 +22890,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goodsDeliverSheetTitle => 'Deliver goods';
 
   @override
+  String goodsDeliverTakeBack(String goods) {
+    return 'Take back $goods';
+  }
+
+  @override
+  String goodsDeliverTakenBack(String place, String goods) {
+    return 'Not in $place, so taken back: $goods';
+  }
+
+  @override
   String get goodsDeliverToday => 'Today';
 
   @override
   String goodsDeliverTodayFrom(String place) {
     return 'Today · from $place';
+  }
+
+  @override
+  String goodsDeliverWhichLine(String code) {
+    return '$code fits several lines. Which one is it for?';
   }
 
   @override

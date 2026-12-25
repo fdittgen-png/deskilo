@@ -11,6 +11,8 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart'
     show ExactQuantity, JsonReader;
 
 import '../../../core/format/decimal_input.dart' show exactQuantityFromInput;
+import 'delivery_facts.dart';
+import 'delivery_picks.dart' show DeliveryExtras, DeliveryPick;
 import 'document_handover.dart' show DocumentHandover;
 import 'standalone_invoice.dart' show StandaloneLine;
 
@@ -76,12 +78,19 @@ class GoodsDelivery {
     required this.id,
     required this.deliveredAt,
     required this.lines,
+    this.deliveredOn,
     this.handover = const DocumentHandover(),
     this.carriage = const DeliveryCarriage(),
   });
 
   final String id;
   final DateTime deliveredAt;
+
+  /// The day the person said the goods left; null on a delivery that said none.
+  final DateTime? deliveredOn;
+
+  /// The day the record and the note name: the one said, else the one it was entered on.
+  DateTime get day => deliveredOn ?? deliveredAt;
 
   /// Line id -> quantity delivered.
   final Map<String, ExactQuantity> lines;
@@ -167,12 +176,17 @@ DeliveryDraftOutcome checkDelivery(
   return DeliveryDraftOutcome(lines: send, problems: problems);
 }
 
-/// The quantities of a delivery as deliver_goods_v1 reads them.
+/// The quantities of a delivery, with the lots and pieces named for each line, as deliver_goods_v1 reads them.
 List<Map<String, Object?>> deliveryLinesJson(
-  Map<String, ExactQuantity> lines,
-) => [
+  Map<String, ExactQuantity> lines, [
+  Map<String, List<DeliveryPick>> picks = const {},
+]) => [
   for (final MapEntry(:key, :value) in lines.entries)
-    {'line_id': key, 'quantity': value.text},
+    {
+      'line_id': key,
+      'quantity': value.text,
+      if (picks[key] case final named? when named.isNotEmpty) 'picks': [for (final p in named) p.toJson()],
+    },
 ];
 
 /// What deliver_goods_v1 answered.
@@ -200,13 +214,18 @@ abstract interface class GoodsDeliveryPort {
     String sourceId,
   );
 
-  /// Delivers [lines]; the same [requestId] again answers the same delivery and moves nothing.
+  /// What a delivery of [sourceId] needs to know: its days, its places, how its lines are tracked, and what left.
+  Future<DeliveryFacts> facts(String workspaceId, GoodsDeliverySource source, String sourceId);
+
+  /// Delivers [lines], with what [extras] says of the day, the place and the goods; the same [requestId] again answers the
+  /// same delivery and moves nothing.
   Future<DeliveryMade> deliver(
     String workspaceId,
     GoodsDeliverySource source,
     String sourceId, {
     required Map<String, ExactQuantity> lines,
     required String requestId,
+    DeliveryExtras extras = const DeliveryExtras(),
   });
 
   /// Says who carries the delivery [deliveryId] and its code; the same said again changes nothing.

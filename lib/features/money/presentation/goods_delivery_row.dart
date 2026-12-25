@@ -41,7 +41,7 @@ class GoodsDeliveryRow extends ConsumerWidget {
       contentPadding: EdgeInsets.zero,
       title: Text(
         l10n.goodsDeliveryRow(
-          appFormatOf(context).dates(DateShape.date).format(delivery.deliveredAt),
+          appFormatOf(context).dates(DateShape.date).format(delivery.day),
           delivery.lines.length,
         ),
       ),

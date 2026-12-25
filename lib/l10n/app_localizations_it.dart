@@ -22935,11 +22935,44 @@ class AppLocalizationsIt extends AppLocalizations {
   String get goodsDeliverAction => 'Consegnare';
 
   @override
+  String get goodsDeliverChange => 'Cambia giorno o luogo';
+
+  @override
+  String get goodsDeliverDayField => 'Consegnato il';
+
+  @override
   String get goodsDeliverDone => 'Consegnato.';
+
+  @override
+  String get goodsDeliverLineNamed => 'Il documento indica già che cosa esce.';
 
   @override
   String goodsDeliverLineNow(String line) {
     return 'Consegna ora: $line';
+  }
+
+  @override
+  String goodsDeliverLot(String lot) {
+    return 'Lotto $lot';
+  }
+
+  @override
+  String goodsDeliverLotExpiry(String goods, String day) {
+    return '$goods, scade il $day';
+  }
+
+  @override
+  String goodsDeliverLotQuantity(String goods) {
+    return '$goods · quantità';
+  }
+
+  @override
+  String get goodsDeliverLotsByExpiry =>
+      'Senza scansione esce il lotto che scade per primo.';
+
+  @override
+  String goodsDeliverLotsDiffer(String named, String quantity) {
+    return 'I lotti fanno $named, la riga consegna $quantity.';
   }
 
   @override
@@ -22961,7 +22994,87 @@ class AppLocalizationsIt extends AppLocalizations {
       'Inserisca una quantità su almeno una riga.';
 
   @override
+  String goodsDeliverOnFrom(String day, String place) {
+    return '$day · da $place';
+  }
+
+  @override
+  String goodsDeliverPickAt(String line, String why) {
+    return '$line: $why';
+  }
+
+  @override
+  String goodsDeliverPickComplete(String code) {
+    return '$code è di troppo: tutti i pezzi della riga sono scansionati.';
+  }
+
+  @override
+  String goodsDeliverPickElsewhere(String code) {
+    return '$code si trova in un altro luogo.';
+  }
+
+  @override
+  String goodsDeliverPickExpired(String code) {
+    return '$code è scaduto.';
+  }
+
+  @override
+  String goodsDeliverPickGone(String code) {
+    return '$code non è più a magazzino.';
+  }
+
+  @override
+  String goodsDeliverPickItemOnly(String code) {
+    return '$code indica l’articolo, non un lotto né un pezzo.';
+  }
+
+  @override
+  String goodsDeliverPickNeedsPiece(String code) {
+    return '$code è un lotto. Questo articolo esce pezzo per pezzo: scansioni ogni pezzo.';
+  }
+
+  @override
+  String goodsDeliverPickOther(String code) {
+    return '$code è di un articolo che qui non si consegna.';
+  }
+
+  @override
+  String goodsDeliverPickTwice(String code) {
+    return '$code è già nell’elenco.';
+  }
+
+  @override
+  String goodsDeliverPickUnknown(String code) {
+    return '$code non è conosciuto qui.';
+  }
+
+  @override
+  String goodsDeliverPieces(String named, String needed) {
+    return '$named pezzi scansionati su $needed';
+  }
+
+  @override
+  String goodsDeliverPiecesMissing(String missing) {
+    return 'Pezzi mancanti: $missing. Scansioni ogni pezzo che esce.';
+  }
+
+  @override
+  String goodsDeliverPiecesTooMany(String extra) {
+    return 'Sono scansionati più pezzi di quanti ne escono. Da togliere: $extra.';
+  }
+
+  @override
+  String get goodsDeliverPiecesWhole =>
+      'Questa quantità non è un numero intero di pezzi.';
+
+  @override
+  String get goodsDeliverPlaceField => 'Da';
+
+  @override
   String get goodsDeliverQuantity => 'Quantità consegnata ora';
+
+  @override
+  String get goodsDeliverScanField => 'Scansioni o digiti un lotto o un pezzo';
 
   @override
   String get goodsDeliverSeveralAddresses =>
@@ -22971,11 +23084,26 @@ class AppLocalizationsIt extends AppLocalizations {
   String get goodsDeliverSheetTitle => 'Consegnare merci';
 
   @override
+  String goodsDeliverTakeBack(String goods) {
+    return 'Togli $goods';
+  }
+
+  @override
+  String goodsDeliverTakenBack(String place, String goods) {
+    return 'Non si trova in $place, quindi tolto: $goods';
+  }
+
+  @override
   String get goodsDeliverToday => 'Oggi';
 
   @override
   String goodsDeliverTodayFrom(String place) {
     return 'Oggi · da $place';
+  }
+
+  @override
+  String goodsDeliverWhichLine(String code) {
+    return '$code va bene per più righe. Per quale?';
   }
 
   @override

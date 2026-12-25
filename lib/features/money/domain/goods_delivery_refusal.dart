@@ -66,3 +66,14 @@ String? pickRefusalReason(String? details) => _reason.firstMatch(details ?? '')?
 
 /// The key `reason` of a refusal's facts: one of the server's own words, never free text.
 final _reason = RegExp(r'"reason":\s*"([a-z_]+)"');
+
+/// Which line and which of its picks a refused pick ([details] of [GoodsDeliveryRefusal.pickRefused]) is, counted from one,
+/// with the server's word for the reason; null when the details name no line.
+({String lineId, int pick, String? reason})? refusedPick(String? details) {
+  final line = _line.firstMatch(details ?? '')?.group(1);
+  if (line == null) return null;
+  return (lineId: line, pick: int.parse(_pick.firstMatch(details!)?.group(1) ?? '1'), reason: pickRefusalReason(details));
+}
+
+final _line = RegExp(r'"line_id":\s*"([^"]+)"');
+final _pick = RegExp(r'"pick":\s*([0-9]+)');

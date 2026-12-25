@@ -1,0 +1,93 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The first line of the delivery sheet: the day of the delivery and the place its goods leave from. Untouched it says today
+// and the usual place, and the delivery says neither to the server.
+import 'package:flutter/material.dart';
+
+import '../../../core/i18n/app_format.dart';
+import '../../../core/i18n/format_controller.dart';
+import '../../../core/ui/date_field.dart';
+import '../../../core/ui/dropdown_field.dart';
+import '../../../core/ui/form_kit.dart';
+import '../../../l10n/app_localizations.dart';
+import '../domain/delivery_facts.dart';
+
+/// The key the problem of the day is reported under.
+const deliveryDayField = 'goods-deliver-day';
+
+/// What the person said of the day and the place; null is what the server takes without a word.
+class DeliveryWhenWhere {
+  DateTime? day;
+  DeliveryPlace? place;
+  bool _open = false;
+  DateInputProblem? _problem;
+
+  /// The words of a day that cannot be sent, null when there is none.
+  String? problem(AppLocalizations l10n) => _problem == null ? null : dateInputProblemText(l10n, _problem!);
+
+  /// The sentence, and once asked for the fields: the day from the server's first to its today, and the place among
+  /// [choices]. [usual] names the place without a choice, null while it is not known.
+  List<Widget> fields(
+    BuildContext context,
+    AppLocalizations l10n, {
+    required DeliveryFacts facts,
+    required List<DeliveryPlace> choices,
+    required String? usual,
+    required VoidCallback refresh,
+    required ValueChanged<DeliveryPlace> onPlace,
+  }) {
+    final from = place?.title ?? usual;
+    final said = day == null ? null : appFormatOf(context).dates(DateShape.date).format(day!);
+    return [
+      Text(switch ((said, from)) {
+        (null, null) => l10n.goodsDeliverToday,
+        (null, final from?) => l10n.goodsDeliverTodayFrom(from),
+        (final said?, null) => said,
+        (final said?, final from?) => l10n.goodsDeliverOnFrom(said, from),
+      }, key: const ValueKey('goods-deliver-when-where')),
+      if (facts.today case final today?)
+        if (!_open)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton(
+              key: const ValueKey('goods-deliver-change'),
+              onPressed: () {
+                _open = true;
+                refresh();
+              },
+              child: Text(l10n.goodsDeliverChange),
+            ),
+          )
+        else ...[
+          const FormGap(),
+          AppDateField(
+            key: const ValueKey('goods-deliver-day'),
+            label: l10n.goodsDeliverDayField,
+            fieldKey: deliveryDayField,
+            value: day ?? today,
+            first: facts.since,
+            last: today,
+            showProblem: true,
+            onChanged: (read) {
+              _problem = read.problem;
+              // today said is today unsaid: the call stays the one of an untouched sheet
+              if (read.date case final date?) day = date == today ? null : date;
+              refresh();
+            },
+          ),
+          if (choices.isNotEmpty) ...[
+            const FormGap(),
+            AppDropdownField<String>(
+              key: const ValueKey('goods-deliver-place'),
+              label: l10n.goodsDeliverPlaceField,
+              value: place?.id ?? choices.where((p) => p.id == facts.salePlace?.id).firstOrNull?.id,
+              items: [for (final p in choices) (p.id, p.title)],
+              onChanged: (id) {
+                if (choices.where((p) => p.id == id).firstOrNull case final chosen?) onPlace(place = chosen);
+              },
+            ),
+          ],
+        ],
+    ];
+  }
+}

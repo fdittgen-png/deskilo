@@ -130,6 +130,7 @@ class LosingDeliveries implements GoodsDeliveryPort {
     String sourceId, {
     required Map<String, ExactQuantity> lines,
     required String requestId,
+    DeliveryExtras extras = const DeliveryExtras(),
   }) async {
     if (refuse case final refusal?) throw refusal;
     final replayed = made.containsKey(requestId);
@@ -140,6 +141,9 @@ class LosingDeliveries implements GoodsDeliveryPort {
     }
     return DeliveryMade(deliveryId: delivery.id, replayed: replayed);
   }
+
+  @override
+  Future<DeliveryFacts> facts(String workspaceId, GoodsDeliverySource source, String sourceId) async => const DeliveryFacts();
 
   @override
   Future<void> track(String workspaceId, String deliveryId, DeliveryCarriage carriage) async {}

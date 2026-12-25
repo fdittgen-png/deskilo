@@ -1,14 +1,19 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4561 -- the deliveries of an invoice or a quote, and the delivery command.
+import 'package:flutter/widgets.dart' show ValueChanged, Widget;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/supabase_goods_delivery.dart';
 import '../domain/all_at_once.dart' show PlaceStock;
+import '../domain/delivery_facts.dart';
+import '../domain/delivery_picks.dart' show ScannedGoods;
 import '../domain/goods_delivery.dart';
 import 'credit_providers.dart';
 
 /// The port and its types, for a Demo or a test that answers in its place.
+export '../domain/delivery_facts.dart';
+export '../domain/delivery_picks.dart';
 export '../domain/goods_delivery.dart';
 
 final goodsDeliveryPortProvider = Provider<GoodsDeliveryPort>(
@@ -28,6 +33,20 @@ final goodsInStockProvider = FutureProvider.autoDispose.family<List<PlaceStock>?
   retry: (_, _) => null,
   name: 'goodsInStockProvider',
 );
+
+/// What a delivery of one document needs to know (the days, the places, the tracked lines, what left); read again when a
+/// delivery is made.
+final goodsDeliveryFactsProvider = FutureProvider.autoDispose
+    .family<DeliveryFacts, ({String workspaceId, GoodsDeliverySource source, String sourceId})>(
+      (ref, key) => ref.watch(goodsDeliveryPortProvider).facts(key.workspaceId, key.source, key.sourceId),
+      retry: (_, _) => null,
+      name: 'goodsDeliveryFactsProvider',
+    );
+
+/// Draws where lots and pieces are scanned for a delivery and tells [onGoods] what each code names. The composition root (lib/app) wires the stock's own scan bar, field and camera behind it; null where the
+/// business keeps no stock.
+typedef DeliveryScanner = Widget Function(ValueChanged<ScannedGoods> onGoods, {String? error});
+final deliveryScannerProvider = Provider.autoDispose<DeliveryScanner?>((ref) => null);
 
 /// The deliveries of one document, oldest first; read again when a delivery is made. A refusal stays an error the
 /// section words, never "nothing delivered".
