@@ -9,6 +9,7 @@
 // through the shared failure view, and Try again reads them again.
 import 'dart:async';
 
+import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/service_category.dart';
 import 'package:deskilo/features/money/providers/service_category_providers.dart';
@@ -269,7 +270,7 @@ void main() {
 
   testWidgets('a time is typed as people write it, shown as it was read and filed as its minutes', (tester) async {
     final door = FakeProjectDoor();
-    await pumpProjects(tester, door, at: '/money/projects/p-1', clock: _on(12));
+    await pumpProjects(tester, door, at: Routes.moneyProject('p-1', tab: ProjectTab.work), clock: _on(12));
     await _tap(tester, 'project-add-time');
     await _type(tester, 'label', 'Design');
     await _type(tester, 'sell', '80');
@@ -293,7 +294,7 @@ void main() {
   testWidgets('a freelancer\'s cost before VAT stands beside the price and is filed as one; without a freelancer it is '
       'refused', (tester) async {
     final door = FakeProjectDoor();
-    await pumpProjects(tester, door, at: '/money/projects/p-1', clock: _on(12));
+    await pumpProjects(tester, door, at: Routes.moneyProject('p-1', tab: ProjectTab.work), clock: _on(12));
     await _tap(tester, 'project-add-time');
     expect(find.text('Cost before VAT / h'), findsOneWidget);
     await _type(tester, 'label', 'Drawing');
@@ -320,7 +321,7 @@ void main() {
         {...entry('e-0', 'Time', supplier: 's-1'), 'cost': null, 'cost_net': 40, 'day': '2026-11-02'},
       ],
     );
-    await pumpProjects(tester, door, at: '/money/projects/p-1', clock: _on(12));
+    await pumpProjects(tester, door, at: Routes.moneyProject('p-1', tab: ProjectTab.work), clock: _on(12));
     await _tap(tester, 'project-add-time');
     await _pick(tester, 'supplier', 'Studio Nord');
     expect(_text(tester, 'cost'), '52.5');
@@ -342,6 +343,7 @@ void main() {
     );
     await tester.tap(find.text('Website'));
     await settle(tester);
+    await openPart(tester, en.projectsTabWork);
     await _tap(tester, 'project-add-purchase');
 
     await _type(tester, 'label', 'Fonts');
@@ -391,6 +393,7 @@ void main() {
     await pumpProjects(tester, door);
     await tester.tap(find.text('Website'));
     await settle(tester);
+    await openPart(tester, en.projectsTabWork);
     await _tap(tester, 'project-entry-log-e-1');
 
     await _type(tester, 'sell', '60');
@@ -452,7 +455,7 @@ void main() {
   testWidgets('suppliers that answer after the form is open fill its list; what was typed stays', (tester) async {
     final late = Completer<List<Supplier>>();
     final door = FakeProjectDoor();
-    await pumpProjects(tester, door, at: '/money/projects/p-1', suppliers: () => late.future);
+    await pumpProjects(tester, door, at: Routes.moneyProject('p-1', tab: ProjectTab.work), suppliers: () => late.future);
     await _tap(tester, 'project-add-purchase');
     await _type(tester, 'label', 'Timber');
     expect(find.text('Loading suppliers…'), findsOneWidget);
@@ -471,7 +474,7 @@ void main() {
     await pumpProjects(
       tester,
       FakeProjectDoor(),
-      at: '/money/projects/p-1',
+      at: Routes.moneyProject('p-1', tab: ProjectTab.work),
       suppliers: () async => fails ? throw StateError('suppliers unread') : [supplier],
     );
     await _tap(tester, 'project-add-purchase');
@@ -488,7 +491,7 @@ void main() {
     await pumpProjects(
       tester,
       FakeProjectDoor(),
-      at: '/money/projects/p-1',
+      at: Routes.moneyProject('p-1', tab: ProjectTab.work),
       permissions: const {WorkspacePermission.issueInvoices, WorkspacePermission.managePurchases},
     );
     await _tap(tester, 'project-add-purchase');
@@ -498,7 +501,7 @@ void main() {
 
   testWidgets('edit right after a save starts from the saved date', (tester) async {
     final door = _KeepingDoor();
-    await pumpProjects(tester, door, at: '/money/projects/p-1');
+    await pumpProjects(tester, door, at: Routes.moneyProject('p-1'));
     await _tap(tester, 'project-edit');
     await _type(tester, 'end', '01/30/2027');
 
@@ -525,7 +528,7 @@ void main() {
 
   testWidgets('a saved field leaves the others as they stand on the server now', (tester) async {
     final door = _KeepingDoor();
-    await pumpProjects(tester, door, at: '/money/projects/p-1');
+    await pumpProjects(tester, door, at: Routes.moneyProject('p-1'));
     await _tap(tester, 'project-edit');
     // somebody else plans more hours while the form is open
     door.projects.single['hours'] = 25;

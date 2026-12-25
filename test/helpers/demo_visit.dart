@@ -8,6 +8,7 @@ import 'package:deskilo/core/demo/demo_session.dart';
 import 'package:deskilo/features/workspace/providers/settings_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'demo_journey.dart';
@@ -27,9 +28,10 @@ class DemoVisit {
   ProviderContainer? _container;
 
   /// Looks as [persona]: the container before is gone and a new one stands over the same session, as "View as" does.
-  Future<ProviderContainer> lookAs(DemoPersona persona) {
+  /// [more] overrides what only this look needs, such as the rights of a person the Demo does not have.
+  Future<ProviderContainer> lookAs(DemoPersona persona, {List<Override> more = const []}) {
     _journey.root.read(demoSessionControllerProvider.notifier).viewAs(persona);
-    return _open();
+    return _open(more);
   }
 
   /// Starts the Demo over: a new session with data of its own.
@@ -38,10 +40,10 @@ class DemoVisit {
     return _open();
   }
 
-  /// A container over the session as it stands, with its business, its person and its settings known.
-  Future<ProviderContainer> _open() async {
+  /// A container over the session as it stands and [more], with its business, its person and its settings known.
+  Future<ProviderContainer> _open([List<Override> more = const []]) async {
     _container?.dispose();
-    final container = _container = ProviderContainer(overrides: demoOverrides(_journey.fixture))
+    final container = _container = ProviderContainer(overrides: [...demoOverrides(_journey.fixture), ...more])
       // the app's pages keep these alive; a reader without a listener would wait for a paused provider
       ..listen(currentWorkspaceProvider, (_, _) {});
     await container.read(currentWorkspaceProvider.future);

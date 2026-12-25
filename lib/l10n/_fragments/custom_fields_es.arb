@@ -62,7 +62,7 @@
       }
     }
   },
-  "attentionUnreadMoney": "{part, select, purchaseApprovals{No se han podido leer los documentos de compra por decidir} settlementReviews{No se han podido leer los informes de liquidación retenidos} eInvoiceInbox{No se han podido leer las facturas electrónicas de proveedor recibidas} bankLines{No se han podido leer los movimientos bancarios por conciliar} vatReturns{No se han podido leer las declaraciones de IVA} openClassPlaces{No se han podido leer las plazas de clase pendientes de cobro} accountingConnections{No se han podido leer las conexiones contables} other{No se ha podido leer una parte de esta lista}}",
+  "attentionUnreadMoney": "{part, select, linkedInvoices{No se han podido leer las facturas de empresas vinculadas} purchaseApprovals{No se han podido leer los documentos de compra por decidir} settlementReviews{No se han podido leer los informes de liquidación retenidos} eInvoiceInbox{No se han podido leer las facturas electrónicas de proveedor recibidas} bankLines{No se han podido leer los movimientos bancarios por conciliar} vatReturns{No se han podido leer las declaraciones de IVA} openClassPlaces{No se han podido leer las plazas de clase pendientes de cobro} accountingConnections{No se han podido leer las conexiones contables} other{No se ha podido leer una parte de esta lista}}",
   "@attentionUnreadMoney": {
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
   },

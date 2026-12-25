@@ -16,6 +16,7 @@ import '../../../core/realtime/saved_to.dart';
 import '../../../core/time/business_calendar.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/read_failure_words.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/project_refusal.dart';
@@ -47,10 +48,20 @@ Future<bool> openProjectEditor(
       onDispose: editor.fields.dispose,
       validate: () => editor.problems(
         ref.context.l10n,
-        customers: ref.read(projectCustomerNamesProvider(request.workspaceId)).value?.keys.toSet(),
+        customers: switch (ref.read(projectCustomersProvider(request.workspaceId)).value) {
+          final all? => offeredContacts(all, held: editor.held?.customer).keys.toSet(),
+          null => null,
+        },
       ),
       onSubmit: () => _file(ref, editor),
       refusedFields: () => editor.refused,
+      remedy: () => editor.alsoChanged.isEmpty
+          ? null
+          : (
+              label: ref.context.l10n.projectsLoadAgain,
+              key: const ValueKey('project-load-again'),
+              run: () => _loadAgain(ref, editor),
+            ),
       builder: (context, refresh) =>
           projectEditorFields(context, editor, refresh),
     );
@@ -66,8 +77,10 @@ Future<String?> _file(WidgetRef ref, ProjectEditorState editor) async {
   }
   final repo = ref.read(projectActionsProvider);
   final isNew = r.project == null;
-  editor.refused = const {};
-  return guardSave(
+  editor
+    ..refused = const {}
+    ..alsoChanged = const {};
+  final problem = await guardSave(
     domain: 'projects',
     // the change of a project keeps no request open: it may be sent as often as it takes
     message: 'project ${r.kind.wire} save failed',
@@ -79,13 +92,40 @@ Future<String?> _file(WidgetRef ref, ProjectEditorState editor) async {
       return _problem(l10n, e);
     },
     action: () => switch (r.kind) {
-      ProjectKind.project => switch (r.project) {
-        final opened? => repo.update(r.workspaceId, editor.projectDraft(), opened: opened),
+      ProjectKind.project => switch (editor.change) {
+        final change? => () async {
+          editor.alsoChanged = await repo.update(r.workspaceId, editor.projectDraft(), change);
+        }(),
         null => repo.create(r.workspaceId, editor.projectDraft(), editor.filing),
       },
       _ when r.event != null => repo.convert(r.workspaceId, editor.entryDraft()),
       _ => repo.add(r.workspaceId, editor.entryDraft(), editor.filing),
     },
+  );
+  if (problem != null || editor.alsoChanged.isEmpty) return problem;
+  return l10n.projectsAlsoChanged([for (final part in editor.alsoChanged) projectPartName(l10n, part)].join(', '));
+}
+
+/// Fills the form of [editor] with the project as it stands now: what was typed is gone. Null when it did, else why not.
+Future<String?> _loadAgain(WidgetRef ref, ProjectEditorState editor) {
+  final at = ref.context;
+  final l10n = at.l10n;
+  final r = editor.request;
+  return guardRead<String?>(
+    domain: 'projects',
+    message: 'the project was not loaded again',
+    read: () async {
+      final now = (await ref.refresh(projectBookProvider(r.workspaceId).future)).project(r.id);
+      // the form was left while it was read
+      if (!at.mounted) return null;
+      if (now == null) {
+        editor.alsoChanged = const {};
+        return l10n.projectsGone;
+      }
+      editor.fill(now);
+      return null;
+    },
+    fallback: (error) => readFailureWords(l10n, error).text,
   );
 }
 
@@ -94,5 +134,6 @@ String _problem(AppLocalizations l10n, Object error) => switch (entriesOutsidePr
   final n? => l10n.projectsEntriesOutside(n),
   null when entryOnDocument(error) => l10n.projectsEntryOnDocument,
   null when projectEventGone(error) => l10n.projectsEventLogged,
+  null when projectGone(error) => l10n.projectsGone,
   null => projectFailureText(l10n, error),
 };

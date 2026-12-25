@@ -7,27 +7,36 @@ import '../../money/providers/billing_customer_providers.dart';
 import '../../money/providers/supplier_providers.dart';
 import '../domain/project.dart';
 
-/// The names the projects show for the customers [all], by subject id: the active ones.
-Map<String, String> projectCustomerNames(List<BillingParty> all) => {
-  for (final c in all)
-    if (!c.archived) c.subjectId: c.displayName,
+/// A customer or a supplier as the projects know them: an [active] one is offered for new work, any other is only named
+/// where a project or an entry holds it.
+typedef ProjectContact = ({String name, bool active});
+
+/// The names the projects show for the customers [all], by subject id, the archived ones too.
+Map<String, String> projectCustomerNames(List<BillingParty> all) => {for (final c in all) c.subjectId: c.displayName};
+
+/// The billing customers of a workspace, by subject id.
+final projectCustomersProvider = Provider.autoDispose.family<AsyncValue<Map<String, ProjectContact>>, String>(
+  (ref, workspace) => ref
+      .watch(billingCustomersProvider(workspace))
+      .whenData((all) => {for (final c in all) c.subjectId: (name: c.displayName, active: !c.archived)}),
+);
+
+/// The suppliers of a workspace, by supplier id.
+final projectSuppliersProvider = Provider.autoDispose.family<AsyncValue<Map<String, ProjectContact>>, String>(
+  (ref, workspace) => ref
+      .watch(suppliersProvider(workspace))
+      .whenData((all) => {for (final s in all) s.id: (name: s.name, active: s.isActive)}),
+);
+
+/// The names a form offers of [all], by id: the active ones, and the one of [held], the id its record holds already.
+Map<String, String> offeredContacts(Map<String, ProjectContact> all, {required String? held}) => {
+  for (final MapEntry(:key, :value) in all.entries)
+    if (value.active || key == held) key: value.name,
 };
 
-/// The active billing customers of a workspace, name by subject id.
-final projectCustomerNamesProvider = Provider.autoDispose.family<AsyncValue<Map<String, String>>, String>(
-  (ref, workspace) => ref.watch(billingCustomersProvider(workspace)).whenData(projectCustomerNames),
-);
-
-/// The active suppliers of a workspace, name by supplier id.
-final projectSupplierNamesProvider = Provider.autoDispose.family<AsyncValue<Map<String, String>>, String>(
-  (ref, workspace) => ref.watch(suppliersProvider(workspace)).whenData(
-    (all) => {for (final s in all) if (s.isActive) s.id: s.name},
-  ),
-);
-
-/// The names the projects show for the ids they hold: the active billing
-/// customers and the active suppliers. [partial] when one of the two reads
-/// failed, so a missing name is not taken for a missing contact.
+/// The names the projects show for the ids they hold: every billing customer and every supplier, also one that is
+/// offered for nothing new any more. [partial] when one of the two reads failed, so a missing name is not taken for a
+/// missing contact.
 class ProjectContacts {
   const ProjectContacts({
     required this.customers,
@@ -46,11 +55,14 @@ class ProjectContacts {
 /// The names the projects of [workspaceId] show, watched by [ref]: the list
 /// and an open project read them the same way.
 ProjectContacts watchProjectContacts(WidgetRef ref, String workspaceId) {
-  final customers = ref.watch(projectCustomerNamesProvider(workspaceId));
-  final vendors = ref.watch(projectSupplierNamesProvider(workspaceId));
+  final customers = ref.watch(projectCustomersProvider(workspaceId));
+  final vendors = ref.watch(projectSuppliersProvider(workspaceId));
+  Map<String, String> names(Map<String, ProjectContact>? all) => {
+    for (final MapEntry(:key, :value) in {...?all}.entries) key: value.name,
+  };
   return ProjectContacts(
-    customers: {...?customers.value},
-    suppliers: {...?vendors.value},
+    customers: names(customers.value),
+    suppliers: names(vendors.value),
     // #4414 kept: names are optional on these pages; they say some are missing
     partial: customers.hasError || vendors.hasError,
   );

@@ -6,6 +6,7 @@
 import '../data/project_repository.dart';
 import '../domain/project.dart';
 import '../domain/project_draft.dart';
+import 'project_change.dart';
 import 'project_filing.dart';
 
 /// The projects' acts in one workspace, over [_repository].
@@ -18,13 +19,10 @@ class ProjectActions {
   Future<void> create(String workspace, ProjectDraft draft, ProjectFiling filing) =>
       filing.project(_repository, workspace, draft);
 
-  /// Files what [draft] changes of [opened], the project its form opened on. The project is read once more first, so a
-  /// field the person left alone is filed as it stands now, not as it stood when the form opened. When it cannot be
-  /// read, nothing is filed and the failure is the caller's to say.
-  Future<void> update(String workspace, ProjectDraft draft, {required Project opened}) async {
-    final now = (await _repository.book(workspace)).project(opened.id) ?? opened;
-    await _repository.update(workspace, draft.changedOn(opened: opened, now: now));
-  }
+  /// Files what [draft] changes of the project [change] is about; [change] knows what earlier presses of Save came to.
+  /// Empty once it is filed; else nothing was, and these are the parts somebody else changed too.
+  Future<Set<ProjectPart>> update(String workspace, ProjectDraft draft, ProjectChange change) =>
+      change.file(_repository, workspace, draft);
 
   /// Files [draft] as a new entry; [filing] knows what earlier presses of Save came to.
   Future<void> add(String workspace, ProjectEntryDraft draft, ProjectFiling filing) =>

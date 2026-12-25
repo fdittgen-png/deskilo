@@ -24,6 +24,7 @@ import 'purchasing/demo_purchase_bills_seed.dart';
 import 'purchasing/demo_purchase_claims_seed.dart';
 import 'purchasing/demo_purchase_inbox_seed.dart';
 import 'purchasing/demo_purchase_suppliers.dart';
+import 'purchasing/demo_purchasing_domain.dart' show LinkedRecord, PurchaseDetail, PurchaseKind, PurchaseState;
 
 /// The three in-memory repositories of the purchase side, seeded.
 class DemoPurchasing {
@@ -35,7 +36,36 @@ class DemoPurchasing {
     required this.purchases,
   }) {
     inbox.evidenceOf = (id) => purchases.inboxEvidence[id];
+    // an invoice of a linked business is saved and linked in one step, under one request
+    inbox.recordPurchase = (workspaceId, documentId, draft, requestId) async {
+      final id = await purchases.saveDraft(workspaceId, requestId, draft);
+      final revision = purchases.held[purchases.doc(id)].revision;
+      await purchases.linkInboxDocument(
+        workspaceId,
+        id,
+        revision: revision,
+        documentId: documentId,
+        requestId: '$requestId:link',
+      );
+      return id;
+    };
     Supplier? byId(String id) => suppliers.suppliers.where((s) => s.id == id).firstOrNull;
+    LinkedRecord named(PurchaseDetail d) =>
+        (id: d.summary.id, number: d.summary.reference, state: d.summary.state.name);
+    inbox.purchaseOf = (id) => purchases.held.where((d) => d.summary.id == id).map(named).firstOrNull;
+    inbox.billNumbered = (supplierId, number) {
+      String plain(String s) => s.replaceAll(RegExp(r'\s'), '').toUpperCase();
+      final bills = [
+        for (final d in purchases.held)
+          if (d.summary.kind == PurchaseKind.bill &&
+              d.summary.state != PurchaseState.rejected &&
+              d.summary.state != PurchaseState.cancelled &&
+              (d.summary.supplierId == supplierId || d.supplierName == byId(supplierId)?.name) &&
+              plain(d.summary.reference) == plain(number))
+            named(d),
+      ];
+      return bills.length == 1 ? bills.single : null;
+    };
     purchases.supplierCountry = (id) => byId(id)?.countryCode;
     purchases.supplierName = (id) => byId(id)?.name;
   }

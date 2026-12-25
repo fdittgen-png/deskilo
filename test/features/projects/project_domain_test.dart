@@ -65,14 +65,9 @@ void main() {
     );
   });
 
-  test('a project adds up its time and its net sales', () {
-    final entries = [
-      _entry(ProjectKind.time, minutes: 90, sell: 80),
-      _entry(ProjectKind.sale, sell: 50),
-      _entry(ProjectKind.event, minutes: 30),
-    ];
-    expect(projectMinutes(entries), 90);
-    expect(projectNetSales(entries, 2), projectAmount(170));
+  test('a time comes to its hours at the price of one, a sale to its price', () {
+    expect(projectEntryTotal(_entry(ProjectKind.time, minutes: 90, sell: 80), projectAmount(80), 2), projectAmount(120));
+    expect(projectEntryTotal(_entry(ProjectKind.sale, sell: 50), projectAmount(50), 2), projectAmount(50));
   });
 
   test('a period is counted in a unit only where it is a whole number of it', () {
@@ -108,8 +103,7 @@ void main() {
       expect((x.kind, x.kindName, x.label), (ProjectKind.unknown, 'Mystery', 'Design'));
       expect([x.billable, x.loggable, x.removable, x.timed], everyElement(isFalse));
       expect(projectInvoiceable(entries), [entries.first]);
-      expect(projectMinutes(entries), 90);
-      expect(projectNetSales(entries, 2), projectAmount(120));
+      expect(projectWork(entries), contains(x), reason: 'it is shown among the work');
     },
   );
 }

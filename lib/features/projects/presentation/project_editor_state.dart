@@ -2,6 +2,7 @@
 //
 // What the projects editor works on and holds while it is open: the request it was opened with, the typed fields, the
 // choices, what is wrong with them and the draft they describe. The checks are the domain's (project_rules.dart).
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactDecimal;
 import 'package:flutter/material.dart';
 
 import '../../../core/format/decimal_input.dart';
@@ -9,6 +10,7 @@ import '../../../core/ids/request_id.dart';
 import '../../../core/time/workspace_calendar.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
+import '../application/project_change.dart';
 import '../application/project_filing.dart';
 import '../application/project_refusal.dart';
 import '../domain/project.dart';
@@ -26,6 +28,7 @@ abstract final class ProjectField {
   static const budget = 'budget', duration = 'duration', hours = 'hours', project = 'project';
   static const minutes = 'minutes', at = 'at', sell = 'sell';
   static const supplier = 'supplier', cost = 'cost';
+  static const lead = 'lead', costBudget = 'cost-budget', supply = 'supply', vatRate = 'vat-rate';
 }
 
 /// What the editor works on: the book it adds to and the project open on
@@ -70,8 +73,7 @@ class ProjectEditorState {
     : filing = ProjectFiling(request.id),
       day = request.day,
       project = request.scope.active {
-    final changed = request.project;
-    if (changed != null) _fill(changed);
+    if (request.project case final changed?) fill(changed);
     final event = request.event;
     if (event == null) return;
     day = DateTime.parse(event.day);
@@ -88,6 +90,18 @@ class ProjectEditorState {
 
   /// What earlier presses of Save came to, kept while the form is open.
   final ProjectFiling filing;
+
+  /// The project changed as the form was filled with it, and what earlier presses of Save came to; null for a new record.
+  ProjectChange? change;
+
+  /// The project changed, as the form was filled with it; null for a new record.
+  Project? get held => change?.opened;
+
+  /// What somebody else changed too, found at the last press of Save: nothing was saved then.
+  Set<ProjectPart> alsoChanged = const {};
+
+  /// Counts how often the form was filled. Its fields are built anew each time, so a date that could not be read goes too.
+  int fills = 0;
 
   /// The fields the server refused at the last press of Save, by their key.
   FieldErrors refused = const {};
@@ -112,6 +126,10 @@ class ProjectEditorState {
   /// The text a changed project kept from before that names no category:
   /// shown in the field, and filed again until a category is picked.
   String? unlinked;
+
+  /// The member who leads the project, null for nobody, and the VAT rate of its drafts, null for the usual one.
+  String? lead, vatRateId;
+  ProjectSupply supply = ProjectSupply.general;
   ProjectDurationUnit unit = ProjectDurationUnit.days;
 
   /// The length was given last, not the end: a change of its unit then moves the end.
@@ -119,29 +137,50 @@ class ProjectEditorState {
 
   ProjectKind get kind => request.kind;
 
-  /// The form filled with the values of [p], the project changed.
-  void _fill(Project p) {
+  /// Fills the form with [p], the project changed, as it stands now. What was typed or chosen is gone.
+  void fill(Project p) {
+    change = ProjectChange(p);
+    fills++;
+    alsoChanged = const {};
+    refused = const {};
     fields[ProjectField.label].text = p.title;
-    final id = p.categoryId;
-    if (id != null) {
-      category = (id: id, label: p.category);
-    } else if (p.category.isNotEmpty) {
-      unlinked = p.category;
-    }
+    category = switch (p.categoryId) {
+      final id? => (id: id, label: p.category),
+      null => null,
+    };
+    unlinked = category == null && p.category.isNotEmpty ? p.category : null;
     customer = p.customer;
+    startProblem = endProblem = null;
+    startMissing = _lengthGiven = false;
     day = DateTime.parse(p.starts);
     end = switch (p.ends) {
       final e? => DateTime.parse(e),
       null => null,
     };
     _sayDuration();
-    if (p.hours case final h?) {
-      fields[ProjectField.hours].text = projectNumberInput(h);
-    }
-    if (p.budget case final b?) {
-      fields[ProjectField.budget].text = projectAmountText(b);
-    }
+    fields[ProjectField.hours].text = switch (p.hours) {
+      final h? => projectNumberInput(h),
+      null => '',
+    };
+    fields[ProjectField.budget].text = _amountInput(p.budget);
+    fields[ProjectField.costBudget].text = _amountInput(p.costBudget);
+    lead = p.lead;
+    supply = p.supply;
+    vatRateId = p.vatRateId;
   }
+
+  /// [amount] as its field holds it; empty for none.
+  static String _amountInput(ExactDecimal? amount) => amount == null ? '' : projectAmountText(amount);
+
+  /// Whether the server keeps who leads a project, its kind of service, its VAT rate and its cost budget.
+  bool get keepsFacts => request.scope.book.keepsFacts;
+
+  /// Whether the project holds another kind of service or VAT rate than the usual one.
+  bool get taxedApart => supply != ProjectSupply.general || vatRateId != null;
+
+  /// Whether one of the fields that are folded away holds something.
+  bool get holdsMore =>
+      category != null || unlinked != null || lead != null || taxedApart || fields.text(ProjectField.costBudget).isNotEmpty;
 
   /// Keeps [day] as the first day. The end stays where it is and the duration follows.
   void changeStart(DateTime day) {
@@ -231,8 +270,8 @@ class ProjectEditorState {
     return projectWall(calendar, s) == DateTime(day.year, day.month, day.day, t.hour, t.minute);
   }
 
-  /// The problem of every shown field, by its key. [customers] are the ids offered, once they were read: a project whose
-  /// customer was archived since is given another.
+  /// The problem of every shown field, by its key. [customers] are the ids offered, once they were read: a customer archived
+  /// while the form was open is chosen again.
   FieldErrors problems(AppLocalizations l10n, {Set<String>? customers}) {
     final errors = <String, String>{};
     void check(String key, {bool optional = false, bool whole = false, int? decimals}) {
@@ -256,8 +295,10 @@ class ProjectEditorState {
         errors[ProjectField.customer] = l10n.projectsChooseCustomer;
       }
       check(ProjectField.budget, optional: true, decimals: decimals);
+      check(ProjectField.costBudget, optional: true, decimals: decimals);
       check(ProjectField.duration, optional: true, whole: true);
-      check(ProjectField.hours, optional: true, decimals: _hourDecimals);
+      final hours = plannedHoursProblem(fields[ProjectField.hours].text, decimals: _hourDecimals);
+      if (hours != null) errors[ProjectField.hours] = projectProblemText(l10n, hours);
     }
     if (kind == ProjectKind.event && project == null) {
       errors[ProjectField.project] = l10n.projectsChooseProject;
@@ -299,6 +340,10 @@ class ProjectEditorState {
     RefusedField.costNet: ProjectField.cost,
     RefusedField.supplier: ProjectField.supplier,
     RefusedField.category: ProjectField.category,
+    RefusedField.lead: ProjectField.lead,
+    RefusedField.supply: ProjectField.supply,
+    RefusedField.vatRate: ProjectField.vatRate,
+    RefusedField.costBudget: ProjectField.costBudget,
   };
 
   /// What to say of [refusal] under the field [key], in the words the form's own check uses where it has one; null for
@@ -307,13 +352,16 @@ class ProjectEditorState {
     (ProjectField.minutes, _) => l10n.projectsTimeUnread,
     (ProjectField.at, _) => l10n.projectsTimeInvalid,
     (ProjectField.supplier, _) => l10n.projectsChooseSupplier,
+    (ProjectField.lead, _) => l10n.projectsLeadGone,
+    (ProjectField.supply, _) => l10n.projectsSupplyUnknown,
+    (ProjectField.vatRate, _) => l10n.projectsRateGone,
     (ProjectField.start, 'missing') => l10n.dateFieldRequired,
     (_, 'outside_project') => l10n.projectsDayOutside,
     (_, 'missing') => l10n.projectsRequired,
     (_, 'before_start') => l10n.projectsEndBeforeStart,
     (_, 'too_long') => l10n.projectsTooLong(_longest(key)),
     (_, 'too_large') => l10n.projectsTooLarge,
-    (ProjectField.hours, 'not_positive') => l10n.projectsAmount(_hourDecimals),
+    (ProjectField.hours, 'not_positive') => l10n.projectsHoursPositive,
     (_, 'not_positive' || 'precision') => l10n.projectsAmount(refusal.digits ?? decimals),
     _ => null,
   };
@@ -341,6 +389,10 @@ class ProjectEditorState {
       ends: end,
       hours: parseDecimalInput(fields.text(ProjectField.hours), grouping: false),
       budget: _amount(ProjectField.budget),
+      lead: lead,
+      supply: supply,
+      vatRateId: vatRateId,
+      costBudget: _amount(ProjectField.costBudget),
     );
   }
 

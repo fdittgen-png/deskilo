@@ -8,28 +8,22 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../../features/money/domain/einvoice_inbox.dart';
 import '../../../features/money/domain/inbound_einvoice.dart';
 import '../../codes/dk_code.dart';
+import 'demo_linked_inbox.dart';
 import 'demo_pdf_invoice.dart';
+
+export 'demo_linked_inbox.dart';
 
 /// #2358 — the supplier inbox in memory: a received document waits, a
 /// decision is remembered. Demo has no filed expenses to match, so it
 /// offers no candidate.
 class FakeEInvoiceInboxRepository
-    with DemoEInvoiceDeliveries, DemoEInvoiceOriginals
+    with DemoEInvoiceDeliveries, DemoEInvoiceOriginals, DemoLinkedInbox
     implements EInvoiceInboxRepository {
+  @override
   final List<InboxDocument> documents = [];
 
-  /// #5207 -- the purchase a document is the evidence of; the Demo's
-  /// purchases answer it (null: none is linked).
-  String? Function(String documentId) evidenceOf = (_) => null;
-
   @override
-  Future<List<InboxDocument>> fetchInbox(String workspaceId) async => [
-    for (final d in documents)
-      switch (evidenceOf(d.id)) {
-        final purchase? => d.copyWith(purchaseId: purchase),
-        null => d,
-      },
-  ];
+  Future<List<InboxDocument>> fetchInbox(String workspaceId) async => [for (final d in documents) standing(d)];
 
   @override
   String addToInbox(InboundEInvoice parsed) {

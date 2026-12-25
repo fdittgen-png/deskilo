@@ -26,7 +26,7 @@ Future<void> _type(WidgetTester tester, String field, String text) => tester.ent
 /// The page of the project over [entries], in [currency].
 Future<FakeProjectDoor> _page(WidgetTester tester, String currency, {List<Map<String, Object?>> entries = const []}) async {
   final door = FakeProjectDoor(entries: [...entries]);
-  await pumpProjects(tester, door, at: '${Routes.moneyProjects}/p-1', currency: currency);
+  await pumpProjects(tester, door, at: Routes.moneyProject('p-1', tab: ProjectTab.work), currency: currency);
   return door;
 }
 
@@ -54,21 +54,9 @@ void main() {
     });
   }
 
-  testWidgets('a dinar shows its three decimals on the entry and in the total', (tester) async {
-    await _page(tester, 'TND', entries: [entry('s-1', 'Sale', sell: 80.555), entry('s-2', 'Sale', sell: 0.005)]);
+  testWidgets('a dinar shows its three decimals on the entry', (tester) async {
+    await _page(tester, 'TND', entries: [entry('s-1', 'Sale', sell: 80.555)]);
     expect(find.textContaining('80.555'), findsOneWidget);
-    expect(find.textContaining('80.560'), findsOneWidget);
-  });
-
-  testWidgets('0.1 and 0.2 are 0.30', (tester) async {
-    await _page(tester, 'EUR', entries: [entry('s-1', 'Sale', sell: 0.1), entry('s-2', 'Sale', sell: 0.2)]);
-    expect(find.textContaining('€0.30'), findsOneWidget);
-  });
-
-  testWidgets('the sum of 200 entries is the sum of the cents they show', (tester) async {
-    // ten minutes at 80.00 are 13.33 each; unrounded, 200 of them would read 2,666.67
-    await _page(tester, 'EUR', entries: [for (var i = 0; i < 200; i++) entry('t-$i', 'Time', minutes: 10)]);
-    expect(find.textContaining('€2,666.00'), findsOneWidget);
   });
 
   test('an hour costs what its invoice says: the hours rounded to six decimals first, then the amount', () {
@@ -110,23 +98,23 @@ void main() {
     expect(preview.missing, isEmpty);
     final net = preview.vatTotals.fold<int>(0, (sum, v) => sum + v.netCents);
     expect(net, 11754);
-    expect(projectAmountUnits(projectNetSales(entries, 2), 2).toInt(), net);
+    final sales = [for (final e in entries) projectAmountUnits(projectEntryTotal(e, e.sell!, 2), 2).toInt()];
+    expect(sales.fold<int>(0, (sum, units) => sum + units), net);
   });
 
-  testWidgets('the total of three times is the sum of what they show', (tester) async {
+  testWidgets('each of three times shows its own amount, rounded for itself', (tester) async {
     await _page(tester, 'EUR', entries: [
       entry('t-1', 'Time', minutes: 50, sell: 60.03),
       entry('t-2', 'Time', minutes: 50, sell: 72.03),
       entry('t-3', 'Time', minutes: 5, sell: 90.06),
     ]);
-    for (final shown in ['€50.02', '€60.02', '€7.50', '€117.54']) {
+    for (final shown in ['€50.02', '€60.02', '€7.50']) {
       expect(find.textContaining(shown), findsOneWidget, reason: shown);
     }
   });
 
-  testWidgets('a yen amount from before with a decimal is shown whole, in the entry and in the total', (tester) async {
-    await _page(tester, 'JPY', entries: [entry('s-1', 'Sale', sell: 80.5), entry('s-2', 'Sale', sell: 20)]);
+  testWidgets('a yen amount from before with a decimal is shown whole', (tester) async {
+    await _page(tester, 'JPY', entries: [entry('s-1', 'Sale', sell: 80.5)]);
     expect(find.textContaining('80.5 JPY'), findsOneWidget);
-    expect(find.textContaining('100.5 JPY'), findsOneWidget);
   });
 }

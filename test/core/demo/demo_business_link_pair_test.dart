@@ -46,10 +46,20 @@ void main() {
       if (e.payload['answered_link'] == linkId) e,
   ];
 
+  // the practice buys from Kessler Conseil since before the visit; without that link the opposite one can be made again
+  Future<void> withoutSupplierLink() async {
+    fixture.becomePersona(DemoPersona.owner);
+    final parties = demoPartyLinks(fixture, fixture.stores.at(DemoSpaceKey.home).buying.suppliers);
+    for (final link in await parties.linksOf(demoPracticeSpaceId, PartyLinkKind.supplier)) {
+      await parties.revoke(link.id);
+    }
+  }
+
   Iterable<String> suppliers() =>
       fixture.stores.at(DemoSpaceKey.practice).buying.suppliers.suppliers.map((s) => s.name);
 
   test('one decision confirms both directions, and the same one again makes nothing more', () async {
+    await withoutSupplierLink();
     final links = demoBillingPartyLinks(fixture);
     final id = await asked();
     final before = suppliers().length;

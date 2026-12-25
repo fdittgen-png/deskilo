@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The rules of the projects editor and of a project's figures, without
-// widgets: what a typed value must be, which day an editor opens on and
-// what a project adds up to.
+// The rules of the projects editor and of a project's page, without
+// widgets: what a typed value must be, which day an editor opens on, what
+// an entry comes to and which entries a part of the page shows.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactDecimal;
 
 import '../../../core/format/decimal_input.dart';
@@ -11,7 +11,7 @@ import 'project_amount.dart';
 import 'project_dates.dart' show projectDay;
 
 /// What is wrong with one typed value.
-enum ProjectFieldProblem { required, wholeNumber, amount }
+enum ProjectFieldProblem { required, wholeNumber, amount, hours }
 
 /// The number typed in [raw] as point-decimal text (`1,5` is `1.5`), or
 /// [raw] trimmed when it is no number.
@@ -49,6 +49,14 @@ ProjectFieldProblem? projectFieldProblem(
   return null;
 }
 
+/// The problem of [raw] as a project's planned hours, which may be left empty and have at most [decimals] decimals; null
+/// when they are fine.
+ProjectFieldProblem? plannedHoursProblem(String raw, {required int decimals}) =>
+    switch (num.tryParse(projectNumberText(raw))) {
+      final hours? when hours <= 0 => ProjectFieldProblem.hours,
+      _ => projectFieldProblem(raw, optional: true, decimals: decimals),
+    };
+
 /// The day an editor of [kind] opens on: the chosen [day], or the start of
 /// the open [project] when that day lies before it — and always for a
 /// partner, who joins the whole project.
@@ -66,17 +74,28 @@ List<ProjectEntry> projectInvoiceable(List<ProjectEntry> entries) => [
     if (e.open && (e.kind == ProjectKind.time || e.kind == ProjectKind.sale)) e,
 ];
 
-/// The minutes of billable time on [entries].
-int projectMinutes(List<ProjectEntry> entries) => entries
-    .where((e) => e.kind == ProjectKind.time)
-    .fold<int>(0, (n, e) => n + e.minutes);
+/// How many entries of a project's timeline are still to come, and how many are up to today.
+const _timelineAhead = 3, _timelineBehind = 5;
 
-/// The net sales of [entries]: the sum of what each of them shows, so the total is the sum of its lines. An entry of a
-/// kind this app does not know counts for nothing.
-ExactDecimal projectNetSales(List<ProjectEntry> entries, int digits) => projectAmountSum([
-  for (final e in entries.where((e) => e.kind != ProjectKind.unknown))
-    if (e.sell case final price?) projectEntryTotal(e, price, digits),
-]);
+/// The timeline of the project with [entries] on the day [today], the newest first: the next few entries still to come,
+/// and the last few up to today. Who works on the project is no entry of it.
+({List<ProjectEntry> ahead, List<ProjectEntry> behind}) projectTimeline(List<ProjectEntry> entries, String today) {
+  int byTime(ProjectEntry a, ProjectEntry b) => switch (a.day.compareTo(b.day)) {
+    0 => (a.atTime?.millisecondsSinceEpoch ?? 0).compareTo(b.atTime?.millisecondsSinceEpoch ?? 0),
+    final days => days,
+  };
+  final work = projectWork(entries)..sort(byTime);
+  return (
+    ahead: work.where((e) => e.day.compareTo(today) > 0).take(_timelineAhead).toList().reversed.toList(),
+    behind: work.reversed.where((e) => e.day.compareTo(today) <= 0).take(_timelineBehind).toList(),
+  );
+}
+
+/// What is done on a project: its [entries] without the people who do it.
+List<ProjectEntry> projectWork(List<ProjectEntry> entries) => [
+  for (final e in entries)
+    if (e.kind != ProjectKind.partner) e,
+];
 
 /// What [entry] comes to at [price] in a currency with [digits] decimals: a time's price is for an hour, anything else's
 /// for the whole. A price from before with more decimals than the currency has keeps them.
