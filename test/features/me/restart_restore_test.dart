@@ -7,6 +7,7 @@
 // still the one entered, on the same installation, listed and with an
 // active membership; otherwise the personal destination. A record is read
 // only for the account that wrote it, and a corrupted one restores nothing.
+import 'package:deskilo/app/not_found/not_found_page.dart';
 import 'package:deskilo/app/resume_places.dart';
 import 'package:deskilo/core/storage/resume_place_store.dart';
 import 'package:deskilo/features/me/domain/resume_places.dart';
@@ -166,6 +167,45 @@ void main() {
       auth: FakeAuthRepository(userId: 'user-2'),
     );
     expect(_at(router), '/reserve');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('somebody admitted while the app was closed opens on their start '
+      'page, not on the waiting room they left', (tester) async {
+    final store = InMemoryResumePlaceStore();
+    final workspace = twoSpaces();
+    final admitted = workspace.myMember;
+    workspace.myMember = admitted.copyWith(status: MemberStatus.pending);
+    var router = await _start(tester, store: store, workspace: workspace);
+    await goTo(tester, router, '/calendar');
+    expect(_at(router), '/pending');
+
+    workspace.myMember = admitted;
+    router = await _start(tester, store: store, workspace: workspace);
+    expect(_at(router), '/reserve');
+    expect(find.byType(NotFoundPage), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a kept page the person may no longer open gives their start '
+      'page', (tester) async {
+    final store = InMemoryResumePlaceStore({
+      'user-1': _record(
+        workspace: const WorkspaceResume(
+          installation: kTestInstallationId,
+          network: _ws1,
+          location: '/till/layout/till-1',
+        ),
+      ),
+    });
+    final workspace = twoSpaces();
+    workspace.myMember = workspace.myMember.copyWith(
+      isAdmin: false,
+      isOwner: false,
+    );
+    final router = await _start(tester, store: store, workspace: workspace);
+    expect(_at(router), '/reserve');
+    expect(find.byType(NotFoundPage), findsNothing);
     expect(tester.takeException(), isNull);
   });
 

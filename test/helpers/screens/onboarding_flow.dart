@@ -14,6 +14,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../mock_providers.dart';
+import '../which_me.dart';
 
 /// The kinds of business as the server has them.
 final Override kindsOfServer = businessKindsProvider.overrideWith((ref) async => [
@@ -35,13 +36,13 @@ Future<FakeWorkspaceRepository> pumpWithoutWorkspace(
       overrides: [
         ...standardTestOverrides(workspace: repo, deviceLocale: deviceLocale, creationDraft: draft),
         kinds ?? kindsOfServer,
+        newMe(),
       ],
       child: const DeskiloApp(),
     ),
   );
   await tester.pumpAndSettle();
-  await tester.tap(find.byKey(const ValueKey('me-home-create')));
-  await tester.pumpAndSettle();
+  await tapWayToAPlace(tester, 'create');
   return repo;
 }
 

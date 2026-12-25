@@ -13,17 +13,29 @@
 // (1440×900). Where the desk lands somewhere else (it forwards `/money/cash`
 // to the first Cash door the person may open, #3926), a `@desk` line says
 // where; a route the desk answers alike adds nothing.
+//
+// The installation decides which Me it serves, and that decides the route
+// table. route_outcomes.golden is the table with the OLD Me (four tabs at
+// `/me?tab=`); route_outcomes_new_me.golden holds what the NEW Me answers
+// otherwise: a line of its own where a route lands somewhere else or is new,
+// and `(not registered)` for one that it does not have.
 import 'dart:io';
 
 import 'package:deskilo/core/demo/data/auth_repository.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/router_paths.dart';
+import '../helpers/which_me.dart';
 
+/// Every outcome with the old Me.
 const _golden = 'test/app/fixtures/route_outcomes.golden';
+
+/// What the new Me answers otherwise than [_golden].
+const _newMeGolden = 'test/app/fixtures/route_outcomes_new_me.golden';
 
 /// The desk window the router is asked at as well (#4096).
 const _desk = Size(1440, 900);
@@ -72,64 +84,79 @@ final List<_Identity> _identities = [
   ),
 ];
 
-void main() {
-  testWidgets('every route, every identity, features on and off', (
-    tester,
-  ) async {
-    final lines = <String>[];
-    for (final identity in _identities) {
-      for (final on in [true, false]) {
-        final flags = {
-          if (!on) for (final f in WorkspaceFeature.values) f.dbKey: false,
-        };
-        final app = await bootRouter(
-          tester,
-          auth: identity.auth(),
-          workspace: identity.workspace(flags),
-        );
-        final paths = registeredRoutePaths(app.router.configuration.routes)
-          ..sort();
-        final landings = <String, String>{};
-        for (final p in paths) {
-          final location = concreteRoute(p);
-          final landed = await resolveRoute(app, location);
-          landings[p] = landed;
-          lines.add(
-            '${identity.name} ${on ? 'on ' : 'off'} $p -> '
-            '${landed == location ? '(open)' : landed}',
-          );
-        }
-        // A fresh app per case: the next boot replaces this tree.
-        await tester.pumpWidget(const SizedBox());
-        // #4096 — the same identity at the desk: only where it lands
-        // somewhere else.
-        tester.view
-          ..physicalSize = _desk
-          ..devicePixelRatio = 1;
-        final desk = await bootRouter(
-          tester,
-          auth: identity.auth(),
-          workspace: identity.workspace(flags),
-        );
-        for (final p in paths) {
-          final location = concreteRoute(p);
-          final landed = await resolveRoute(desk, location);
-          if (landed == landings[p]) continue;
-          lines.add(
-            '${identity.name} ${on ? 'on ' : 'off'} $p @desk -> '
-            '${landed == location ? '(open)' : landed}',
-          );
-        }
-        await tester.pumpWidget(const SizedBox());
-        tester.view.reset();
+/// Where every route lands for every identity while the installation serves [me]: the question ("owner on  /money @desk")
+/// and its answer, in the order they are asked.
+Future<Map<String, String>> _outcomes(WidgetTester tester, Override me) async {
+  final outcomes = <String, String>{};
+  for (final identity in _identities) {
+    for (final on in [true, false]) {
+      final flags = {
+        if (!on) for (final f in WorkspaceFeature.values) f.dbKey: false,
+      };
+      final app = await bootRouter(
+        tester,
+        me: me,
+        auth: identity.auth(),
+        workspace: identity.workspace(flags),
+      );
+      final paths = registeredRoutePaths(app.router.configuration.routes)
+        ..sort();
+      final landings = <String, String>{};
+      for (final p in paths) {
+        final location = concreteRoute(p);
+        final landed = await resolveRoute(app, location);
+        landings[p] = landed;
+        outcomes['${identity.name} ${on ? 'on ' : 'off'} $p'] = landed == location ? '(open)' : landed;
       }
+      // A fresh app per case: the next boot replaces this tree.
+      await tester.pumpWidget(const SizedBox());
+      // #4096 — the same identity at the desk: only where it lands
+      // somewhere else.
+      tester.view
+        ..physicalSize = _desk
+        ..devicePixelRatio = 1;
+      final desk = await bootRouter(
+        tester,
+        me: me,
+        auth: identity.auth(),
+        workspace: identity.workspace(flags),
+      );
+      for (final p in paths) {
+        final location = concreteRoute(p);
+        final landed = await resolveRoute(desk, location);
+        if (landed == landings[p]) continue;
+        outcomes['${identity.name} ${on ? 'on ' : 'off'} $p @desk'] = landed == location ? '(open)' : landed;
+      }
+      await tester.pumpWidget(const SizedBox());
+      tester.view.reset();
     }
-    final text = '${lines.join('\n')}\n';
-    final file = File(_golden);
-    if (Platform.environment['UPDATE_ROUTE_OUTCOMES'] == '1') {
-      file.writeAsStringSync(text);
-      return;
-    }
-    expect(text, file.readAsStringSync());
+  }
+  return outcomes;
+}
+
+/// Compares [lines] with the file at [path], or writes them there when the run was asked to.
+void _expectGolden(String path, Iterable<String> lines) {
+  final text = '${lines.join('\n')}\n';
+  final file = File(path);
+  if (Platform.environment['UPDATE_ROUTE_OUTCOMES'] == '1') {
+    file.writeAsStringSync(text);
+    return;
+  }
+  expect(text, file.readAsStringSync());
+}
+
+void main() {
+  testWidgets('every route, every identity, features on and off', (tester) async {
+    final old = await _outcomes(tester, oldMe());
+    _expectGolden(_golden, [for (final MapEntry(:key, :value) in old.entries) '$key -> $value']);
+
+    final now = await _outcomes(tester, newMe());
+    _expectGolden(_newMeGolden, [
+      for (final MapEntry(:key, :value) in now.entries)
+        if (old[key] != value) '$key -> $value',
+      // a route that lands alike at the desk has no line there, in either table
+      for (final key in old.keys)
+        if (!now.containsKey(key)) '$key -> ${key.endsWith(' @desk') ? '(as elsewhere)' : '(not registered)'}',
+    ]);
   });
 }

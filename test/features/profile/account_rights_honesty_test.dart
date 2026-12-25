@@ -23,6 +23,7 @@ import '../../helpers/fake_floor_plan_repository.dart';
 import '../../helpers/fake_profile_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/open_my_account.dart';
+import '../../helpers/which_me.dart';
 
 RightsRequest _request(Map<String, dynamic> row) => RightsRequest.fromJson({
   'kind': 'erasure',
@@ -66,12 +67,12 @@ _pump(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
-      overrides: standardTestOverrides(
+      overrides: [...standardTestOverrides(
         profile: profile,
         workspace: workspace,
         calendar: calendar,
         floorPlan: FakeFloorPlanRepository()..seedSmallPlan(),
-      ),
+      ), newMe()],
       child: const DeskiloApp(),
     ),
   );

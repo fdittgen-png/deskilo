@@ -8,7 +8,7 @@
 // the navigator, by route (app/shell/layer_chrome.dart), so every page
 // pushed from here wears it too.
 //
-// This is the shell the `personalShell` flag keeps when it is OFF; on, the
+// This is the shell of an installation that switched `personalShell` off; on, as it is unless somebody chose, the
 // five-destination personal shell (me_personal_shell.dart) takes the same
 // MeTab table and the router owns the selected destination.
 import 'dart:async';

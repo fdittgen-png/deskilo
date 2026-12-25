@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/which_me.dart';
 import 'me_app.dart';
 
 Finder _key(String key) => find.byKey(ValueKey(key));
@@ -20,7 +21,7 @@ Future<void> _places(WidgetTester tester, {required bool demo}) async {
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final app = ProviderScope(
-    overrides: standardTestOverrides(workspace: twoSpaces()),
+    overrides: [...standardTestOverrides(workspace: twoSpaces()), oldMe()],
     child: const DeskiloApp(),
   );
   await tester.pumpWidget(

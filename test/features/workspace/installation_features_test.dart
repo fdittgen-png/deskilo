@@ -77,6 +77,10 @@ void main() {
     );
   });
 
+  test('an installation that never chose serves the new Me', () async {
+    expect((await _read(_Installation(const {}))).read(personalShellEnabledProvider), isTrue);
+  });
+
   test(
     'the built-in default stands while the installation has not said it',
     () async {

@@ -25,6 +25,9 @@ import 'workspace_feature.dart';
 /// The stated reasons, by feature. Only platform entries with `defaultOn:
 /// true` may appear here; the test refuses any other, and an empty text.
 const Map<WorkspaceFeature, String> platformDefaultReasons = {
+  WorkspaceFeature.personalShell:
+      'Off, Me keeps its four tabs and their addresses; on changes no stored value, and the platform owner switches it for the '
+      'whole installation (#5556).',
   WorkspaceFeature.expenseRepartition:
       'A configured space can preview a shared expense distribution; '
       'validation precedes charges or credits (#828).',

@@ -15,6 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/fake_profile_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/open_my_account.dart';
+import '../../helpers/which_me.dart';
 
 Future<void> pumpSettings(
   WidgetTester tester,
@@ -23,7 +24,7 @@ Future<void> pumpSettings(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        ...standardTestOverrides(profile: profile),
+        ...standardTestOverrides(profile: profile), newMe(),
       ],
       child: const DeskiloApp(),
     ),

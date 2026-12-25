@@ -85,7 +85,8 @@ class MemberNoteBody extends ConsumerWidget {
                   child: Icon(icon,
                       size: 15, color: theme.colorScheme.primary),
                 ),
-                Text(label, style: linkStyle),
+                // a name longer than the line goes on below, beside a narrow list too
+                Flexible(child: Text(label, style: linkStyle)),
               ],
             ),
           ),

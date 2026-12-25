@@ -29,6 +29,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/which_me.dart';
 import 'me_app.dart';
 
 const _phone = Size(390, 844);
@@ -154,7 +155,7 @@ void main() {
   testWidgets('the shell off: every personal-shell address leads to the '
       'legacy screen that holds the same thing', (tester) async {
     final router =
-        await pumpMeApp(tester, workspace: twoSpaces(), size: _phone);
+        await pumpMeApp(tester, workspace: twoSpaces(), size: _phone, extraOverrides: [oldMe()]);
     expect(await goTo(tester, router, '/me/spaces'), '/me');
     expect(find.byType(MeShell), findsOneWidget);
     expect(await goTo(tester, router, '/me/discover'), '/me?tab=discover');
