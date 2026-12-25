@@ -16,6 +16,7 @@
 
 -- ── the entry ───────────────────────────────────────────────────────────────────────────────────────────
 
+-- audience: all row readers
 alter table public.einvoice_inbox
   add column origin text not null default 'file' check (origin in ('file', 'linked')),
   add column source_invoice_id uuid,
@@ -24,7 +25,7 @@ alter table public.einvoice_inbox
   add column pay_to jsonb check (jsonb_typeof(pay_to) = 'object'),
   add column credited_number text check (char_length(credited_number) <= 200),
   add column credited_invoice_id uuid,
-  add column check_reason text check (check_reason in ('same_number'));
+  add column check_reasons text[] not null default '{}' check (check_reasons <@ array['same_number', 'tax_number', 'pay_to']);
 alter table public.einvoice_inbox alter column source_xml drop not null;
 alter table public.einvoice_inbox alter column syntax drop not null;
 alter table public.einvoice_inbox alter column document_hash drop not null;
@@ -48,7 +49,8 @@ comment on column public.einvoice_inbox.lines is
 comment on column public.einvoice_inbox.pay_to is 'The account the invoice asks to pay to, as it was issued.';
 comment on column public.einvoice_inbox.credited_number is 'Of a credit note: the number of the invoice it lowers.';
 comment on column public.einvoice_inbox.credited_invoice_id is 'Of a credit note: that invoice at the seller, the source_invoice_id of its entry here.';
-comment on column public.einvoice_inbox.check_reason is 'Why a person has to look twice: ''same_number'', an earlier entry of this supplier has the number and another content.';
+comment on column public.einvoice_inbox.check_reasons is
+  'What a person has to look at: ''same_number'' (an earlier entry has the number, and it is not known to be the same invoice), ''tax_number'' (the invoice states another tax number than the supplier''s record), ''pay_to'' (the file and the invoice of the linked business do not name the same account).';
 
 -- ── what was delivered, at the seller ───────────────────────────────────────────────────────────────────
 
@@ -89,8 +91,8 @@ grant execute on function public.invoice_link_deliveries_v1(uuid) to authenticat
 
 -- ── one invoice, one entry ──────────────────────────────────────────────────────────────────────────────
 
--- The entries of a business that have the number of this document and come from the same supplier: its record, or its
--- tax numbers by einvoice_company_keys. A name never decides.
+-- The entries of a business that have the number of this document and may be of the same supplier: by its record, or by a
+-- tax number the document, the entry or the record states. A name never counts. Whether two are one invoice is asked apart.
 create or replace function public.einvoice_inbox_same_number(p_workspace_id uuid, p_parsed jsonb, p_supplier_id uuid)
 returns setof public.einvoice_inbox language sql stable security definer set search_path = '' as $fn$
   select i.*
@@ -104,6 +106,25 @@ returns setof public.einvoice_inbox language sql stable security definer set sea
              && public.einvoice_company_keys(array[p_parsed ->> 'supplier_vat_id', own.tax_id_entered, own.tax_identifier], '{}'));
 $fn$;
 revoke execute on function public.einvoice_inbox_same_number(uuid, jsonb, uuid) from public, anon, authenticated;
+
+-- Whether this VAT number is the tax identifier on the business's own record of this supplier, and on no other of its records.
+create or replace function public.supplier_record_has_tax_number(p_workspace_id uuid, p_supplier_id uuid, p_vat_id text)
+returns boolean language sql stable security definer set search_path = '' as $fn$
+  select count(*) filter (where s.id = p_supplier_id) = 1 and count(*) = 1
+    from public.suppliers s
+   where s.workspace_id = p_workspace_id and s.tax_identifier <> ''
+     and s.tax_identifier = public.supplier_tax_identifier(p_vat_id) ->> 'value';
+$fn$;
+revoke execute on function public.supplier_record_has_tax_number(uuid, uuid, text) from public, anon, authenticated;
+
+-- Whether the text of a file names one of the accounts an invoice asks to pay to; true when the invoice names none.
+create or replace function public.einvoice_file_names_account(p_xml text, p_pay_to jsonb)
+returns boolean language sql immutable set search_path = '' as $fn$
+  select coalesce(bool_or(position(a.said in upper(regexp_replace(p_xml, '\s', '', 'g'))) > 0), true)
+    from (select upper(regexp_replace(p_pay_to ->> k, '\s', '', 'g')) as said from unnest(array['iban', 'qr_iban', 'account_number']) k) a
+   where a.said <> '';
+$fn$;
+revoke execute on function public.einvoice_file_names_account(text, jsonb) from public, anon, authenticated;
 
 -- Whether an entry says what this document says: a credit note or not, its day, currency and totals.
 create or replace function public.einvoice_inbox_same_content(p_entry public.einvoice_inbox, p_parsed jsonb)
@@ -119,14 +140,15 @@ revoke execute on function public.einvoice_inbox_same_content(public.einvoice_in
 
 -- The one way of a file into einvoice_inbox, by hand (ingest_einvoice) or from a delivery (p_compare: set aside what names
 -- another company or is here already). outcome: 'stored', 'known' (the same bytes), or why it was not stored. The file of an
--- invoice that a linked business delivered before becomes the original of that entry.
+-- invoice that a linked business delivered before becomes the original of that entry, when its VAT number is the one on the
+-- business's own record of the entry's supplier. Any other file is an entry of its own.
 -- restates 1374
 create or replace function public.einvoice_inbox_take(
   p_workspace_id uuid, p_syntax text, p_xml text, p_parsed jsonb, p_compare boolean, out inbox_id uuid, out outcome text)
 language plpgsql security definer set search_path = '' as $fn$
 declare
   v_hash text := encode(sha256(convert_to(p_xml, 'UTF8')), 'hex');
-  v_linked uuid;
+  v_linked public.einvoice_inbox;
 begin
   if not public.feature_effective(p_workspace_id, 'einvoiceCustomerDelivery') then
     raise exception 'e-invoicing is switched off in this space' using errcode = 'DKI14', detail = 'feature_off';
@@ -145,34 +167,70 @@ begin
     outcome := 'totals_differ';
     return;
   end if;
-  select e.id into v_linked from public.einvoice_inbox_same_number(p_workspace_id, p_parsed, null) e
-   where e.source_xml is null and public.einvoice_inbox_same_content(e, p_parsed) order by e.id limit 1;
+  select e.* into v_linked from public.einvoice_inbox_same_number(p_workspace_id, p_parsed, null) e
+   where e.source_xml is null and public.einvoice_inbox_same_content(e, p_parsed)
+     and public.supplier_record_has_tax_number(p_workspace_id, e.supplier_id, p_parsed ->> 'supplier_vat_id')
+   order by e.id limit 1;
   if p_compare then
     outcome := public.einvoice_aside_reason(p_workspace_id, p_parsed);
     -- here already as the linked business's own delivery: this file is its original
-    if outcome is not null and not (outcome = 'already_here' and v_linked is not null) then return; end if;
+    if outcome is not null and not (outcome = 'already_here' and v_linked.id is not null) then return; end if;
   end if;
   outcome := 'stored';
-  if v_linked is not null then
-    update public.einvoice_inbox set syntax = p_syntax, source_xml = p_xml, document_hash = v_hash where id = v_linked;
-    inbox_id := v_linked;
+  if v_linked.id is not null then
+    -- an entry that is decided gains its original and nothing else
+    update public.einvoice_inbox set syntax = p_syntax, source_xml = p_xml, document_hash = v_hash,
+           check_reasons = case when status = 'received' and not public.einvoice_file_names_account(p_xml, pay_to)
+                                then array_append(check_reasons, 'pay_to') else check_reasons end
+     where id = v_linked.id;
+    inbox_id := v_linked.id;
     return;
   end if;
   insert into public.einvoice_inbox
     (workspace_id, syntax, document_hash, source_xml, document_type, invoice_number, issue_date, due_date, currency,
-     supplier_name, supplier_vat_id, supplier_endpoint, net_cents, tax_cents, gross_cents, check_reason)
+     supplier_name, supplier_vat_id, supplier_endpoint, net_cents, tax_cents, gross_cents, check_reasons)
   values
     (p_workspace_id, p_syntax, v_hash, p_xml, coalesce(nullif(p_parsed ->> 'document_type', ''), '380'),
      p_parsed ->> 'number', (p_parsed ->> 'issue_date')::date, nullif(p_parsed ->> 'due_date', '')::date,
      p_parsed ->> 'currency', p_parsed ->> 'supplier_name', coalesce(p_parsed ->> 'supplier_vat_id', ''),
      coalesce(p_parsed ->> 'supplier_endpoint', ''), (p_parsed ->> 'net_cents')::bigint,
      (p_parsed ->> 'tax_cents')::bigint, (p_parsed ->> 'gross_cents')::bigint,
-     case when exists (select 1 from public.einvoice_inbox_same_number(p_workspace_id, p_parsed, null)) then 'same_number' end)
+     case when exists (select 1 from public.einvoice_inbox_same_number(p_workspace_id, p_parsed, null)) then '{same_number}'::text[] else '{}' end)
   returning id into inbox_id;
   perform public.supplier_link_source('einvoice_inbox', inbox_id);
 end;
 $fn$;
 revoke execute on function public.einvoice_inbox_take(uuid, text, text, jsonb, boolean) from public, anon, authenticated;
+
+-- Why a document the platform handed over is set aside: 'other_company' (it names another buyer), 'already_here' (an entry that
+-- came as a file, or a purchase, has its supplier and number), or null. An entry a linked business delivered counts by the
+-- tax number of its supplier's record, and once it has a file.
+-- restates 1374
+create or replace function public.einvoice_aside_reason(p_workspace_id uuid, p_parsed jsonb)
+returns text language plpgsql stable security definer set search_path = '' as $fn$
+declare
+  v_supplier text[] := public.einvoice_company_keys(array[p_parsed ->> 'supplier_vat_id'], '{}');
+  v_number text := upper(regexp_replace(p_parsed ->> 'number', '\s', '', 'g'));
+begin
+  if not public.einvoice_own_company_v1(p_workspace_id, p_parsed ->> 'buyer_vat_id', p_parsed ->> 'buyer_legal_id') then
+    return 'other_company';
+  end if;
+  if exists (select 1 from public.einvoice_inbox i
+              left join public.suppliers r on r.id = i.supplier_id
+              where i.workspace_id = p_workspace_id and i.source_xml is not null
+                and upper(regexp_replace(i.invoice_number, '\s', '', 'g')) = v_number
+                and public.einvoice_company_keys(case when i.origin = 'linked' then array[r.tax_id_entered, r.tax_identifier]
+                                                      else array[i.supplier_vat_id] end, '{}') && v_supplier)
+     or exists (select 1 from public.purchase_documents d
+                  join public.suppliers s on s.workspace_id = d.workspace_id and s.id = d.supplier_id
+                 where d.workspace_id = p_workspace_id and upper(regexp_replace(d.original_reference, '\s', '', 'g')) = v_number
+                   and public.einvoice_company_keys(array[s.tax_id_entered, s.tax_identifier], '{}') && v_supplier) then
+    return 'already_here';
+  end if;
+  return null;
+end;
+$fn$;
+revoke execute on function public.einvoice_aside_reason(uuid, jsonb) from public, anon, authenticated;
 
 -- ── the invoice as issued ───────────────────────────────────────────────────────────────────────────────
 
@@ -204,26 +262,34 @@ returns jsonb language sql stable security definer set search_path = '' as $fn$
 $fn$;
 revoke execute on function public.linked_invoice_lines(public.invoices) from public, anon, authenticated;
 
--- Puts an issued invoice into the inbox of the linked buyer, once. The entry a file made of the same invoice takes the
--- lines and keeps its original and its decision; another content under the same number makes a second entry, marked. The
--- caller holds the pair lock and the links; p_link_id is the link of the buyer's supplier.
+-- Puts an issued invoice into the inbox of the linked buyer, once. The supplier of a linked invoice is the one the link
+-- names; a tax number the invoice states is compared with that record and never chooses one. An entry of that supplier that
+-- a file made of the same invoice takes the lines while it is open; its file stays the evidence, and once decided it stays
+-- as it is. Anything else is an entry of its own. What does not agree is marked in check_reasons. The caller holds the pair
+-- lock and the links; p_link_id is the link of the buyer's supplier.
 create or replace function public.einvoice_inbox_put_linked(p_invoice public.invoices, p_buyer uuid, p_link_id uuid)
 returns void language plpgsql volatile security definer set search_path = '' as $fn$
 declare
   v_credited public.invoices;
-  v_supplier uuid;
-  v_id uuid;
+  v_supplier public.suppliers;
+  v_entry public.einvoice_inbox;
+  v_same_account boolean;
   v_net bigint;
   v_gross bigint;
   v_doc jsonb;
   v_lines jsonb := public.linked_invoice_lines(p_invoice);
   v_pay_to jsonb := coalesce(p_invoice.legal_snapshot -> 'payment', '{}'::jsonb);
+  v_stated text[] := public.einvoice_company_keys(array[p_invoice.parties #>> '{seller,vat_id}'], '{}');
+  v_recorded text[];
+  v_other_tax_number boolean;
 begin
   perform pg_advisory_xact_lock(hashtextextended('einvoice-inbox:' || p_buyer::text, 0));
   if exists (select 1 from public.einvoice_inbox i where i.workspace_id = p_buyer and i.source_invoice_id = p_invoice.id) then
     return;
   end if;
-  select l.supplier_id into v_supplier from public.party_links l where l.id = p_link_id;
+  select s.* into v_supplier from public.party_links l join public.suppliers s on s.id = l.supplier_id where l.id = p_link_id;
+  v_recorded := public.einvoice_company_keys(array[v_supplier.tax_id_entered, v_supplier.tax_identifier], '{}');
+  v_other_tax_number := v_stated <> '{}' and v_recorded <> '{}' and not v_stated && v_recorded;
   select o.* into v_credited from public.invoices o where o.id = p_invoice.credit_of_invoice_id;
   select sum((t ->> 'net_cents')::bigint), sum((t ->> 'gross_cents')::bigint) into v_net, v_gross
     from jsonb_array_elements(case when jsonb_typeof(p_invoice.vat_totals) = 'array' then p_invoice.vat_totals else '[]' end) t;
@@ -234,25 +300,35 @@ begin
     'issue_date', (select (p_invoice.issued_at at time zone w.timezone)::date from public.workspaces w where w.id = p_invoice.workspace_id),
     'currency', p_invoice.currency, 'net_cents', v_net, 'tax_cents', v_gross - v_net, 'gross_cents', v_gross,
     'supplier_vat_id', coalesce(p_invoice.parties #>> '{seller,vat_id}', ''));
-  select e.id into v_id from public.einvoice_inbox_same_number(p_buyer, v_doc, v_supplier) e
-   where e.source_invoice_id is null and public.einvoice_inbox_same_content(e, v_doc) order by e.id limit 1;
-  if v_id is not null then
+  select e.* into v_entry from public.einvoice_inbox_same_number(p_buyer, v_doc, v_supplier.id) e
+   where e.source_invoice_id is null and public.einvoice_inbox_same_content(e, v_doc)
+     and (e.supplier_id = v_supplier.id
+          or e.supplier_id is null and public.supplier_record_has_tax_number(p_buyer, v_supplier.id, e.supplier_vat_id))
+   order by e.id limit 1;
+  if v_entry.id is not null then
+    v_same_account := public.einvoice_file_names_account(v_entry.source_xml, v_pay_to);
+    -- the status is asked again on the row: a decision taken at this moment is waited for and stays as it is
     update public.einvoice_inbox
-       set source_invoice_id = p_invoice.id, link_id = p_link_id, lines = v_lines, pay_to = v_pay_to,
-           credited_number = v_credited.number, credited_invoice_id = v_credited.id
-     where id = v_id;
+       set source_invoice_id = p_invoice.id, link_id = p_link_id, lines = v_lines,
+           pay_to = case when v_same_account then v_pay_to end,
+           credited_number = v_credited.number, credited_invoice_id = v_credited.id,
+           check_reasons = check_reasons || array_remove(array[case when v_other_tax_number then 'tax_number' end,
+                                                               case when not v_same_account then 'pay_to' end], null)
+     where id = v_entry.id and status = 'received';
     return;
   end if;
   insert into public.einvoice_inbox
     (workspace_id, origin, source_invoice_id, link_id, lines, pay_to, credited_number, credited_invoice_id, document_type,
      invoice_number, issue_date, due_date, currency, supplier_name, supplier_vat_id, supplier_id, net_cents, tax_cents,
-     gross_cents, check_reason)
+     gross_cents, check_reasons)
   values
     (p_buyer, 'linked', p_invoice.id, p_link_id, v_lines, v_pay_to, v_credited.number, v_credited.id, v_doc ->> 'document_type',
      p_invoice.number, (v_doc ->> 'issue_date')::date, p_invoice.due_on, p_invoice.currency,
      left(coalesce(nullif(p_invoice.parties #>> '{seller,name}', ''), p_invoice.workspace_name), 300),
-     left(v_doc ->> 'supplier_vat_id', 40), v_supplier, v_net, v_gross - v_net, v_gross,
-     case when exists (select 1 from public.einvoice_inbox_same_number(p_buyer, v_doc, v_supplier)) then 'same_number' end);
+     left(v_doc ->> 'supplier_vat_id', 40), v_supplier.id, v_net, v_gross - v_net, v_gross,
+     array_remove(array[
+       case when exists (select 1 from public.einvoice_inbox_same_number(p_buyer, v_doc, v_supplier.id)) then 'same_number' end,
+       case when v_other_tax_number then 'tax_number' end], null));
 end;
 $fn$;
 revoke execute on function public.einvoice_inbox_put_linked(public.invoices, uuid, uuid) from public, anon, authenticated;
@@ -270,7 +346,7 @@ declare
 begin
   -- held to the end, so that a cancellation comes before the delivery or after it
   select i.* into v_inv from public.invoices i where i.id = p_invoice_id for share;
-  if v_inv.id is null or auth.uid() is null or public.mcp_is_delegated()
+  if v_inv.id is null or public.mcp_is_delegated()
      or not public.has_permission(v_inv.workspace_id, 'issueInvoices')
      or v_inv.voided_at is not null or v_inv.kind = 'settlement' then
     raise exception 'unknown invoice' using errcode = 'DKN01';
@@ -333,7 +409,7 @@ begin
        'where i.workspace_id = p_workspace_id and i.source_xml is not null)')) x(fn, old, new) loop
     v_def := pg_get_functiondef(p.fn::regprocedure);
     if array_length(string_to_array(v_def, p.old), 1) <> 2 then
-      raise exception 'the place to change in % is not there exactly once', p.fn;
+      raise exception 'the place to change in % is not there exactly once', p.fn using errcode = 'DKG07';
     end if;
     execute replace(v_def, p.old, p.new);
   end loop;

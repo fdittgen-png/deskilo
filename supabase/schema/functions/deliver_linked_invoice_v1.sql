@@ -14,7 +14,7 @@ declare
 begin
   -- held to the end, so that a cancellation comes before the delivery or after it
   select i.* into v_inv from public.invoices i where i.id = p_invoice_id for share;
-  if v_inv.id is null or auth.uid() is null or public.mcp_is_delegated()
+  if v_inv.id is null or public.mcp_is_delegated()
      or not public.has_permission(v_inv.workspace_id, 'issueInvoices')
      or v_inv.voided_at is not null or v_inv.kind = 'settlement' then
     raise exception 'unknown invoice' using errcode = 'DKN01';

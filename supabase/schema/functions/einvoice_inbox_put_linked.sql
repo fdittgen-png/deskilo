@@ -8,19 +8,25 @@ CREATE OR REPLACE FUNCTION public.einvoice_inbox_put_linked(p_invoice invoices, 
 AS $function$
 declare
   v_credited public.invoices;
-  v_supplier uuid;
-  v_id uuid;
+  v_supplier public.suppliers;
+  v_entry public.einvoice_inbox;
+  v_same_account boolean;
   v_net bigint;
   v_gross bigint;
   v_doc jsonb;
   v_lines jsonb := public.linked_invoice_lines(p_invoice);
   v_pay_to jsonb := coalesce(p_invoice.legal_snapshot -> 'payment', '{}'::jsonb);
+  v_stated text[] := public.einvoice_company_keys(array[p_invoice.parties #>> '{seller,vat_id}'], '{}');
+  v_recorded text[];
+  v_other_tax_number boolean;
 begin
   perform pg_advisory_xact_lock(hashtextextended('einvoice-inbox:' || p_buyer::text, 0));
   if exists (select 1 from public.einvoice_inbox i where i.workspace_id = p_buyer and i.source_invoice_id = p_invoice.id) then
     return;
   end if;
-  select l.supplier_id into v_supplier from public.party_links l where l.id = p_link_id;
+  select s.* into v_supplier from public.party_links l join public.suppliers s on s.id = l.supplier_id where l.id = p_link_id;
+  v_recorded := public.einvoice_company_keys(array[v_supplier.tax_id_entered, v_supplier.tax_identifier], '{}');
+  v_other_tax_number := v_stated <> '{}' and v_recorded <> '{}' and not v_stated && v_recorded;
   select o.* into v_credited from public.invoices o where o.id = p_invoice.credit_of_invoice_id;
   select sum((t ->> 'net_cents')::bigint), sum((t ->> 'gross_cents')::bigint) into v_net, v_gross
     from jsonb_array_elements(case when jsonb_typeof(p_invoice.vat_totals) = 'array' then p_invoice.vat_totals else '[]' end) t;
@@ -31,24 +37,34 @@ begin
     'issue_date', (select (p_invoice.issued_at at time zone w.timezone)::date from public.workspaces w where w.id = p_invoice.workspace_id),
     'currency', p_invoice.currency, 'net_cents', v_net, 'tax_cents', v_gross - v_net, 'gross_cents', v_gross,
     'supplier_vat_id', coalesce(p_invoice.parties #>> '{seller,vat_id}', ''));
-  select e.id into v_id from public.einvoice_inbox_same_number(p_buyer, v_doc, v_supplier) e
-   where e.source_invoice_id is null and public.einvoice_inbox_same_content(e, v_doc) order by e.id limit 1;
-  if v_id is not null then
+  select e.* into v_entry from public.einvoice_inbox_same_number(p_buyer, v_doc, v_supplier.id) e
+   where e.source_invoice_id is null and public.einvoice_inbox_same_content(e, v_doc)
+     and (e.supplier_id = v_supplier.id
+          or e.supplier_id is null and public.supplier_record_has_tax_number(p_buyer, v_supplier.id, e.supplier_vat_id))
+   order by e.id limit 1;
+  if v_entry.id is not null then
+    v_same_account := public.einvoice_file_names_account(v_entry.source_xml, v_pay_to);
+    -- the status is asked again on the row: a decision taken at this moment is waited for and stays as it is
     update public.einvoice_inbox
-       set source_invoice_id = p_invoice.id, link_id = p_link_id, lines = v_lines, pay_to = v_pay_to,
-           credited_number = v_credited.number, credited_invoice_id = v_credited.id
-     where id = v_id;
+       set source_invoice_id = p_invoice.id, link_id = p_link_id, lines = v_lines,
+           pay_to = case when v_same_account then v_pay_to end,
+           credited_number = v_credited.number, credited_invoice_id = v_credited.id,
+           check_reasons = check_reasons || array_remove(array[case when v_other_tax_number then 'tax_number' end,
+                                                               case when not v_same_account then 'pay_to' end], null)
+     where id = v_entry.id and status = 'received';
     return;
   end if;
   insert into public.einvoice_inbox
     (workspace_id, origin, source_invoice_id, link_id, lines, pay_to, credited_number, credited_invoice_id, document_type,
      invoice_number, issue_date, due_date, currency, supplier_name, supplier_vat_id, supplier_id, net_cents, tax_cents,
-     gross_cents, check_reason)
+     gross_cents, check_reasons)
   values
     (p_buyer, 'linked', p_invoice.id, p_link_id, v_lines, v_pay_to, v_credited.number, v_credited.id, v_doc ->> 'document_type',
      p_invoice.number, (v_doc ->> 'issue_date')::date, p_invoice.due_on, p_invoice.currency,
      left(coalesce(nullif(p_invoice.parties #>> '{seller,name}', ''), p_invoice.workspace_name), 300),
-     left(v_doc ->> 'supplier_vat_id', 40), v_supplier, v_net, v_gross - v_net, v_gross,
-     case when exists (select 1 from public.einvoice_inbox_same_number(p_buyer, v_doc, v_supplier)) then 'same_number' end);
+     left(v_doc ->> 'supplier_vat_id', 40), v_supplier.id, v_net, v_gross - v_net, v_gross,
+     array_remove(array[
+       case when exists (select 1 from public.einvoice_inbox_same_number(p_buyer, v_doc, v_supplier.id)) then 'same_number' end,
+       case when v_other_tax_number then 'tax_number' end], null));
 end;
 $function$
