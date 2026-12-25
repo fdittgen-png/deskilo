@@ -29,7 +29,8 @@ List<String> takeOnTablesOf(TakeOnKind? kind) => switch (kind) {
   // a customer's number is on its row among the members
   TakeOnKind.customers => const ['billing_customers', 'members'],
   TakeOnKind.suppliers => const ['suppliers'],
-  TakeOnKind.items => const ['services'],
+  // an item is a service, and its barcode stands in the list of items
+  TakeOnKind.items => const ['services', 'item_codes'],
   TakeOnKind.stock => const ['stock_movements'],
   null => const [],
 };

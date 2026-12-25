@@ -2,10 +2,12 @@
 //
 // What the app tells the feature take_on about the records of each kind: what they are called, their numbers for a file
 // to keep, and where they open.
+import 'package:deskilo/app/realtime_invalidations.dart';
 import 'package:deskilo/app/take_on_wiring.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/navigation/from_file_page.dart';
 import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/stock/domain/stock_page.dart';
 import 'package:deskilo/features/stock/domain/stock_registry.dart';
@@ -146,5 +148,15 @@ void main() {
     ]);
     expect(ways({WorkspacePermission.managePurchases}), [page, null, '$page?kind=suppliers', null]);
     expect(ways({}), [null, null, null, null]);
+  });
+
+  test('once a file has made its records, the lists that show them are read again', () {
+    Set<Object> readAgain(TakeOnKind kind) => {
+      for (final table in takeOnTablesOf(kind)) ...invalidationFor(table).providers,
+    };
+    expect(readAgain(TakeOnKind.customers), contains(billingCustomersProvider));
+    expect(readAgain(TakeOnKind.suppliers), contains(suppliersProvider));
+    expect(readAgain(TakeOnKind.items), containsAll([stockItemsProvider, stockRegistryWalkProvider]));
+    expect(readAgain(TakeOnKind.stock), containsAll([stockOnHandWalkProvider, stockRegistryWalkProvider]));
   });
 }
