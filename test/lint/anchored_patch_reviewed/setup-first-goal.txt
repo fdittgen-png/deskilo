@@ -1,4 +1,4 @@
 # restates workspace_setup_status (1113, patched by 1116) from its snapshot (supabase/schema/functions,
 # pg_get_functiondef of the replayed schema), which carries the patch; against it the change is the value of each step,
 # the first goal and the version of the answer. pgTAP 994, 975 and 250 run it.
-workspace_setup_status@1374
+workspace_setup_status@1378
