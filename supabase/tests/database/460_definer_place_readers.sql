@@ -164,6 +164,8 @@ insert into listed (sig, tables, reason) values
    'the caller''s own businesses that have no external level; no place'),
   ('workspace_has_external_level(uuid)', 'levels',
    'one yes or no for the business, to its members; no place'),
+  ('setup_price_stored(uuid)', 'desks,levels,offices',
+   'callable by the service role only: whether the business has stored a price anywhere, yes or no; no place is named'),
   ('workspace_readiness(uuid)', 'reservations,seats',
    'counts under the configuration right; no place'),
   ('linked_rentals_v1(uuid)', 'reservations',
