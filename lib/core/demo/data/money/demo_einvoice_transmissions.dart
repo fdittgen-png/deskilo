@@ -199,7 +199,8 @@ class DemoEInvoiceTransmissions implements EInvoiceTransmissions {
   @override
   Future<EInvoiceReceiving> fetchEInvoiceReceiving(String workspaceId) async => receiving;
 
-  /// Mirrors the RPC: turning on forgets the last problem, turning off keeps when the platform was read and that it was on.
+  /// Mirrors the RPC: turning on forgets the last problem, turning off keeps when the platform was read and that it was
+  /// on.
   @override
   Future<void> setEInvoiceReceiving(String workspaceId, {required bool on}) async {
     if (receivingRefusal case final refusal? when on) throw refusal;

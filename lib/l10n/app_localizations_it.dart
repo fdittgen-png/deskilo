@@ -15629,6 +15629,113 @@ class AppLocalizationsIt extends AppLocalizations {
       'Scegliere lo schema dell’indirizzo dall’elenco.';
 
   @override
+  String get eInvoiceArrivedAllTheSame => 'Archivia comunque';
+
+  @override
+  String get eInvoiceArrivedAllTheSameAsk =>
+      'Guardi prima il file. La fattura sarà poi nella sua casella, da abbinare o rifiutare; non viene pagato nulla.';
+
+  @override
+  String get eInvoiceArrivedAlreadyHere =>
+      'Già presente: una fattura di questo fornitore con questo numero è in DesKilo.';
+
+  @override
+  String get eInvoiceArrivedEmpty => 'Il file è vuoto.';
+
+  @override
+  String get eInvoiceArrivedEncoding =>
+      'I caratteri di questo file non sono leggibili.';
+
+  @override
+  String get eInvoiceArrivedFiled => 'La fattura è nella sua casella.';
+
+  @override
+  String get eInvoiceArrivedMissingField =>
+      'Manca un dato necessario a ogni fattura, come numero, data o totale.';
+
+  @override
+  String get eInvoiceArrivedNoData =>
+      'Questo PDF non contiene dati di fattura. Lo apra e inserisca la fattura a mano.';
+
+  @override
+  String get eInvoiceArrivedNoName => 'Documento senza nome';
+
+  @override
+  String get eInvoiceArrivedNotAvailable =>
+      'La sua piattaforma non ha questo file. Cerchi la fattura lì.';
+
+  @override
+  String get eInvoiceArrivedNotDelivered =>
+      'La sua piattaforma non ha consegnato il file. Cerchi la fattura lì.';
+
+  @override
+  String get eInvoiceArrivedNotFiled =>
+      'Impossibile archiviare la fattura. Riprovi.';
+
+  @override
+  String get eInvoiceArrivedNotProcessed =>
+      'La sua piattaforma non ha potuto leggere la fattura in questo PDF. Lo apra e inserisca la fattura a mano.';
+
+  @override
+  String get eInvoiceArrivedNotXml => 'Il file è danneggiato e non leggibile.';
+
+  @override
+  String get eInvoiceArrivedOpen => 'Salva il file';
+
+  @override
+  String get eInvoiceArrivedOpenFailed =>
+      'Impossibile recuperare il file. Riprovi.';
+
+  @override
+  String get eInvoiceArrivedOtherCompany => 'Indirizzata a un’altra azienda';
+
+  @override
+  String get eInvoiceArrivedOtherReason =>
+      'Non leggibile, per un motivo che questa versione dell’app non conosce.';
+
+  @override
+  String eInvoiceArrivedPlatformSite(String platform) {
+    return 'Vai a $platform';
+  }
+
+  @override
+  String get eInvoiceArrivedReading => 'Lettura delle fatture arrivate…';
+
+  @override
+  String get eInvoiceArrivedRejectThere =>
+      'Il suo fornitore lo viene a sapere solo sulla sua piattaforma. La rifiuti anche lì.';
+
+  @override
+  String get eInvoiceArrivedTitle => 'Arrivate dalla sua piattaforma';
+
+  @override
+  String get eInvoiceArrivedTooLarge =>
+      'Il file è troppo grande per essere letto.';
+
+  @override
+  String get eInvoiceArrivedTooManyDecimals =>
+      'Un importo ha più decimali di quelli ammessi dalla sua valuta.';
+
+  @override
+  String get eInvoiceArrivedTotalsDiffer =>
+      'I totali non tornano: netto più imposta non dà il totale.';
+
+  @override
+  String get eInvoiceArrivedUnknownType => 'Il file non è né XML né PDF.';
+
+  @override
+  String get eInvoiceArrivedUnsupportedRoot =>
+      'Il file non è una fattura elettronica.';
+
+  @override
+  String get eInvoiceArrivedWaiting =>
+      'Non ancora letta. Si riprova alla prossima apertura di questa pagina.';
+
+  @override
+  String get eInvoiceArrivedWaitingForOthers =>
+      'Non ancora letta. Chi approva le spese e vede le finanze la archivia aprendo questa pagina.';
+
+  @override
   String get eInvoiceChannelGapBuyerEndpoint =>
       'l’indirizzo elettronico del cliente (BT-49) nel suo profilo';
 
@@ -16043,6 +16150,15 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get eInvoiceSentNotIntact =>
       'La copia conservata di ciò che è stato inviato non è integra: non è stata consegnata.';
+
+  @override
+  String eInvoiceSentRefusedByPlatform(String reasons) {
+    return 'La piattaforma l’ha rifiutata: $reasons';
+  }
+
+  @override
+  String get eInvoiceSentTakenByPlatform =>
+      'Presa in carico dalla piattaforma, ancora nessuna risposta del cliente.';
 
   @override
   String get eInvoiceSubdivisionField =>
@@ -44546,6 +44662,9 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalExpenseVat =>
       'L’IVA di questa spesa non è accettata: scegliere un’aliquota IVA di questa attività e indicare l’IVA addebitata da un fornitore all’estero solo come aliquota e importo del suo documento.';
+
+  @override
+  String get refusalInboxAlreadyHere => 'Questa fattura è già nella casella.';
 
   @override
   String refusalMainStoreExpired(String held, String asked) {

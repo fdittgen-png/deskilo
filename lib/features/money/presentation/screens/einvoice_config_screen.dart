@@ -21,7 +21,7 @@ import '../../application/jurisdiction/installed_coverage.dart';
 import '../../domain/einvoice_gateway.dart';
 import '../../providers/money_providers.dart';
 import '../widgets/country_coverage_notice.dart';
-import '../widgets/einvoice_inbox_section.dart';
+import '../widgets/einvoice_inbox_part.dart';
 import '../widgets/einvoice_provider_section.dart';
 import '../widgets/einvoice_receiving_section.dart';
 import '../widgets/french_platform_fields.dart';
@@ -485,16 +485,7 @@ class _EInvoiceConfigScreenState extends ConsumerState<EInvoiceConfigScreen> {
                   ),
                 ],
                 ?_receivingPart(status),
-                // #2358 — the supplier invoices that reached the space.
-                if (ref
-                        .watch(enabledFeaturesSyncProvider)
-                        .contains(WorkspaceFeature.einvoiceCustomerDelivery) &&
-                    ref.watch(currentWorkspaceProvider).value != null) ...[
-                  const SizedBox(height: AppSpacing.xl),
-                  EInvoiceInboxSection(
-                    workspaceId: ref.watch(currentWorkspaceProvider).value!.id,
-                  ),
-                ],
+                const EInvoiceInboxPart(),
               ],
             ),
       },

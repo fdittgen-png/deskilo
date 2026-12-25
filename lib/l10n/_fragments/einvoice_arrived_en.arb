@@ -1,0 +1,141 @@
+{
+  "@@locale": "en",
+  "eInvoiceArrivedTitle": "Arrived from your platform",
+  "@eInvoiceArrivedTitle": {
+    "description": "heading above the documents the platform handed over that are not in the inbox"
+  },
+  "eInvoiceArrivedReading": "Reading what arrived…",
+  "@eInvoiceArrivedReading": {
+    "description": "shown while arrived documents are read and filed"
+  },
+  "eInvoiceArrivedWaiting": "Not read yet. It is tried again the next time this page is opened.",
+  "@eInvoiceArrivedWaiting": {
+    "description": "an arrived document that waits, for whoever may file it"
+  },
+  "eInvoiceArrivedWaitingForOthers": "Not read yet. Someone who approves expenses and sees the finances files it by opening this page.",
+  "@eInvoiceArrivedWaitingForOthers": {
+    "description": "an arrived document that waits, for whoever may not file it"
+  },
+  "eInvoiceArrivedNoName": "Document without a name",
+  "@eInvoiceArrivedNoName": {
+    "description": "an arrived document whose file has no name"
+  },
+  "eInvoiceArrivedAlreadyHere": "Already here: an invoice of this supplier with this number is in DesKilo.",
+  "@eInvoiceArrivedAlreadyHere": {
+    "description": "why a document is set aside"
+  },
+  "eInvoiceArrivedOtherCompany": "Addressed to another company",
+  "@eInvoiceArrivedOtherCompany": {
+    "description": "why a document is set aside: the buyer number in it is not the business's"
+  },
+  "eInvoiceArrivedTooLarge": "The file is too large to be read.",
+  "@eInvoiceArrivedTooLarge": {
+    "description": "why a document cannot be read"
+  },
+  "eInvoiceArrivedEmpty": "The file is empty.",
+  "@eInvoiceArrivedEmpty": {
+    "description": "why a document cannot be read"
+  },
+  "eInvoiceArrivedNotAvailable": "Your platform does not have this file. Look for the invoice there.",
+  "@eInvoiceArrivedNotAvailable": {
+    "description": "why a document cannot be read"
+  },
+  "eInvoiceArrivedNotDelivered": "Your platform did not hand over the file. Look for the invoice there.",
+  "@eInvoiceArrivedNotDelivered": {
+    "description": "why a document cannot be read"
+  },
+  "eInvoiceArrivedUnknownType": "The file is neither an XML nor a PDF.",
+  "@eInvoiceArrivedUnknownType": {
+    "description": "why a document cannot be read"
+  },
+  "eInvoiceArrivedNoData": "This PDF has no invoice data in it. Open it and enter the invoice by hand.",
+  "@eInvoiceArrivedNoData": {
+    "description": "why a document cannot be read"
+  },
+  "eInvoiceArrivedNotProcessed": "Your platform could not read the invoice in this PDF. Open it and enter the invoice by hand.",
+  "@eInvoiceArrivedNotProcessed": {
+    "description": "why a document cannot be read"
+  },
+  "eInvoiceArrivedEncoding": "The letters in this file cannot be read.",
+  "@eInvoiceArrivedEncoding": {
+    "description": "why a document cannot be read: its text encoding"
+  },
+  "eInvoiceArrivedTotalsDiffer": "The totals do not add up: net plus tax is not the total.",
+  "@eInvoiceArrivedTotalsDiffer": {
+    "description": "why an invoice is not taken, arrived or uploaded"
+  },
+  "eInvoiceArrivedNotXml": "The file is damaged and cannot be read.",
+  "@eInvoiceArrivedNotXml": {
+    "description": "why a document cannot be read"
+  },
+  "eInvoiceArrivedUnsupportedRoot": "The file is not an electronic invoice.",
+  "@eInvoiceArrivedUnsupportedRoot": {
+    "description": "why a document cannot be read"
+  },
+  "eInvoiceArrivedMissingField": "A detail every invoice needs is missing, such as its number, its date or its total.",
+  "@eInvoiceArrivedMissingField": {
+    "description": "why a document cannot be read"
+  },
+  "eInvoiceArrivedTooManyDecimals": "An amount has more decimals than its currency allows.",
+  "@eInvoiceArrivedTooManyDecimals": {
+    "description": "why a document cannot be read"
+  },
+  "eInvoiceArrivedOtherReason": "It cannot be read, for a reason this version of the app does not know.",
+  "@eInvoiceArrivedOtherReason": {
+    "description": "why a document cannot be read: a reason of a newer server"
+  },
+  "eInvoiceArrivedOpen": "Save the file",
+  "@eInvoiceArrivedOpen": {
+    "description": "button: saves the original of an arrived document on the device"
+  },
+  "eInvoiceArrivedOpenFailed": "The file could not be fetched. Try again.",
+  "@eInvoiceArrivedOpenFailed": {
+    "description": "fetching the original failed"
+  },
+  "eInvoiceArrivedAllTheSame": "File it all the same",
+  "@eInvoiceArrivedAllTheSame": {
+    "description": "button and question title: a document that was set aside goes into the inbox"
+  },
+  "eInvoiceArrivedAllTheSameAsk": "Look at the file first. The invoice then stands in your inbox, to be matched or rejected; nothing is paid.",
+  "@eInvoiceArrivedAllTheSameAsk": {
+    "description": "the question before a set-aside document is filed"
+  },
+  "eInvoiceArrivedFiled": "The invoice is in your inbox.",
+  "@eInvoiceArrivedFiled": {
+    "description": "said after a set-aside document was filed"
+  },
+  "eInvoiceArrivedNotFiled": "The invoice could not be filed. Try again.",
+  "@eInvoiceArrivedNotFiled": {
+    "description": "filing a set-aside document failed"
+  },
+  "eInvoiceArrivedRejectThere": "Your supplier learns this only on your platform. Refuse it there too.",
+  "@eInvoiceArrivedRejectThere": {
+    "description": "in the reject dialog, for an invoice that arrived through the platform"
+  },
+  "eInvoiceArrivedPlatformSite": "Go to {platform}",
+  "@eInvoiceArrivedPlatformSite": {
+    "description": "link to the platform's own site; its name",
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalInboxAlreadyHere": "This invoice is already in the inbox.",
+  "@refusalInboxAlreadyHere": {
+    "description": "an upload by hand of a document that is there"
+  },
+  "eInvoiceSentTakenByPlatform": "Taken by the platform, no answer from the customer yet.",
+  "@eInvoiceSentTakenByPlatform": {
+    "description": "a sent invoice whose platform finished its own checks"
+  },
+  "eInvoiceSentRefusedByPlatform": "The platform refused it: {reasons}",
+  "@eInvoiceSentRefusedByPlatform": {
+    "description": "a sent invoice the platform refused; its reasons in its own words",
+    "placeholders": {
+      "reasons": {
+        "type": "String"
+      }
+    }
+  }
+}

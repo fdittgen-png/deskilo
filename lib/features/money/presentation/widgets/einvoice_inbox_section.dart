@@ -21,9 +21,12 @@ import '../../application/einvoice_inbox.dart';
 import '../../domain/einvoice_inbox.dart';
 import '../../domain/einvoice_purchase_draft.dart';
 import '../../domain/inbound_einvoice.dart';
+import '../../providers/einvoice_arrival_providers.dart';
 import '../../providers/einvoice_inbox_providers.dart';
 import '../../providers/expense_schedule_providers.dart';
+import 'arrived_einvoices.dart';
 import 'einvoice_purchase_draft_dialog.dart';
+import 'reject_on_platform_note.dart';
 
 /// #2358 — the supplier invoices that reached the space: add a UBL or CII
 /// file, then match each to an expense that was filed, or reject it with a
@@ -146,9 +149,12 @@ class EInvoiceInboxSection extends ConsumerWidget {
     InboxDocument doc,
   ) async {
     final l10n = context.l10n;
+    // whether it came through the platform is read now; a read that fails must not keep anybody from rejecting
+    final arrived = await ref.read(eInvoiceArrivedByPlatformProvider)(workspaceId, doc.id);
+    if (!context.mounted) return;
     final text = await showAppDialog<String>(
       context: context,
-      builder: (_) => const _RejectDialog(),
+      builder: (_) => _RejectDialog(arrived: arrived),
     );
     if (text == null || !context.mounted) return;
     var done = false;
@@ -226,6 +232,7 @@ class EInvoiceInboxSection extends ConsumerWidget {
           label: Text(l10n.eInvoiceInboxAdd),
         ),
         const SizedBox(height: AppSpacing.sm),
+        ArrivedEInvoices(workspaceId: workspaceId),
         switch (inbox) {
           AsyncData(:final value) when value.isEmpty => Text(
             l10n.eInvoiceInboxEmpty,
@@ -234,42 +241,46 @@ class EInvoiceInboxSection extends ConsumerWidget {
           AsyncData(:final value) => Column(
             children: [
               for (final d in value)
-                ListTile(
+                Column(
                   key: ValueKey('inbox-${d.id}'),
-                  contentPadding: EdgeInsets.zero,
-                  title: Text('${d.supplierName} · ${d.number}'),
-                  subtitle: Text(
-                    factLine(l10n, [
-                      // #5002 -- the day and the amount as every money page writes them
-                      appFormatOf(context).isoDay(d.issueDate),
-                      appFormatOf(context).moneyIn(d.currency).formatMinor(d.grossCents),
-                      _status(context, d),
-                      if (d.supplierNumber.isNotEmpty)
-                        l10n.eInvoiceInboxSupplierNumber(d.supplierNumber),
-                    ]),
-                  ),
-                  trailing: d.status != InboxStatus.received
-                      ? null
-                      : Wrap(
-                          children: [
-                            if (drafts && offersPurchaseDraft(d))
-                              TextButton(
-                                key: ValueKey('inbox-draft-${d.id}'),
-                                onPressed: () => _draft(context, ref, d),
-                                child: Text(l10n.eInvoiceDraftAct),
-                              ),
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text('${d.supplierName} · ${d.number}'),
+                      subtitle: Text(
+                        factLine(l10n, [
+                          // #5002 -- the day and the amount as every money page writes them
+                          appFormatOf(context).isoDay(d.issueDate),
+                          appFormatOf(context).moneyIn(d.currency).formatMinor(d.grossCents),
+                          _status(context, d),
+                          if (d.supplierNumber.isNotEmpty) l10n.eInvoiceInboxSupplierNumber(d.supplierNumber),
+                        ]),
+                      ),
+                    ),
+                    // under the text: beside it a phone has no room for them, and the last one could not be pressed
+                    if (d.status == InboxStatus.received)
+                      Wrap(
+                        children: [
+                          if (drafts && offersPurchaseDraft(d))
                             TextButton(
-                              key: ValueKey('inbox-match-${d.id}'),
-                              onPressed: () => _match(context, ref, d),
-                              child: Text(l10n.eInvoiceInboxMatch),
+                              key: ValueKey('inbox-draft-${d.id}'),
+                              onPressed: () => _draft(context, ref, d),
+                              child: Text(l10n.eInvoiceDraftAct),
                             ),
-                            TextButton(
-                              key: ValueKey('inbox-reject-${d.id}'),
-                              onPressed: () => _reject(context, ref, d),
-                              child: Text(l10n.eInvoiceInboxReject),
-                            ),
-                          ],
-                        ),
+                          TextButton(
+                            key: ValueKey('inbox-match-${d.id}'),
+                            onPressed: () => _match(context, ref, d),
+                            child: Text(l10n.eInvoiceInboxMatch),
+                          ),
+                          TextButton(
+                            key: ValueKey('inbox-reject-${d.id}'),
+                            onPressed: () => _reject(context, ref, d),
+                            child: Text(l10n.eInvoiceInboxReject),
+                          ),
+                        ],
+                      ),
+                  ],
                 ),
             ],
           ),
@@ -295,7 +306,10 @@ class EInvoiceInboxSection extends ConsumerWidget {
 /// Owns the reason's controller, so it is disposed with the dialog and not
 /// while the dialog is still animating out.
 class _RejectDialog extends StatefulWidget {
-  const _RejectDialog();
+  const _RejectDialog({required this.arrived});
+
+  /// Whether the invoice came through the platform: its supplier hears of the rejection only there.
+  final bool arrived;
 
   @override
   State<_RejectDialog> createState() => _RejectDialogState();
@@ -314,13 +328,21 @@ class _RejectDialogState extends State<_RejectDialog> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return AlertDialog(
+      scrollable: true,
       title: Text(l10n.eInvoiceInboxReject),
-      content: AppTextField(
-        key: const ValueKey('inbox-reject-reason'),
-        controller: _reason,
-        label: l10n.eInvoiceInboxReason,
-        autofocus: true,
-        maxLength: TextLimits.einvoiceRejectReason,
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          AppTextField(
+            key: const ValueKey('inbox-reject-reason'),
+            controller: _reason,
+            label: l10n.eInvoiceInboxReason,
+            autofocus: true,
+            maxLength: TextLimits.einvoiceRejectReason,
+          ),
+          if (widget.arrived) const RejectOnPlatformNote(),
+        ],
       ),
       actions: [
         TextButton(

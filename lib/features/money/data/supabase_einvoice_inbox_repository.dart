@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:convert';
+
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../domain/einvoice_inbox.dart';
@@ -70,6 +73,72 @@ class SupabaseEInvoiceInboxRepository implements EInvoiceInboxRepository {
       'match_einvoice',
       params: {'p_inbox_id': documentId, 'p_event_id': eventId},
     );
+  }
+
+  /// Only the columns the app may read are named: the bytes come through their own function.
+  @override
+  Future<List<EInvoiceDelivery>> fetchDeliveries(String workspaceId) async {
+    final rows = await _client
+        .from('einvoice_deliveries')
+        .select('id, state, reason, file_name, arrived_at, document_hash')
+        .eq('workspace_id', workspaceId)
+        .neq('state', DeliveryState.filed.wire)
+        .order('arrived_at', ascending: false)
+        .limit(200);
+    return [for (final r in rows) EInvoiceDelivery.fromRow(r)];
+  }
+
+  @override
+  Future<bool> arrivedByPlatform(String workspaceId, String documentId) async => (await _client
+          .from('einvoice_deliveries')
+          .select('id')
+          .eq('workspace_id', workspaceId)
+          .eq('inbox_id', documentId)
+          .limit(1))
+      .isNotEmpty;
+
+  @override
+  Future<EInvoiceDeliveryFile> fetchDeliveryFile(String deliveryId) async {
+    final r = JsonReader.of(
+      await _client.rpc<Object?>('einvoice_delivery_file_v1', params: {'p_delivery_id': deliveryId}),
+      context: 'einvoice_delivery_file_v1',
+    );
+    final content = r.stringOrNull('content_base64');
+    return EInvoiceDeliveryFile(
+      fileName: r.stringOr('file_name'),
+      isPdf: r.stringOrNull('file_type') == 'pdf',
+      // the server breaks its base64 into lines
+      bytes: content == null ? null : base64.decode(content.replaceAll(RegExp(r'\s'), '')),
+      sourceXml: r.stringOrNull('source_xml'),
+    );
+  }
+
+  @override
+  Future<DeliveryOutcome> fileDelivery(String deliveryId, InboundEInvoice parsed, {bool allTheSame = false}) async =>
+      _outcome(
+        await _client.rpc<Object?>(
+          'einvoice_delivery_file_into_inbox_v1',
+          params: {
+            'p_delivery_id': deliveryId,
+            'p_syntax': parsed.syntax.name,
+            'p_parsed': parsed.toRpc(),
+            'p_all_the_same': allTheSame,
+          },
+        ),
+      );
+
+  @override
+  Future<DeliveryOutcome> markDeliveryUnreadable(String deliveryId, DeliveryReason reason) async => _outcome(
+    await _client.rpc<Object?>(
+      'einvoice_delivery_unreadable_v1',
+      params: {'p_delivery_id': deliveryId, 'p_reason': reason.wire},
+    ),
+  );
+
+  /// How a document stands, as both ways of deciding it answer.
+  static DeliveryOutcome _outcome(Object? raw) {
+    final r = JsonReader.of(raw, context: 'einvoice delivery');
+    return (state: DeliveryState.of(r.stringOrNull('state')), reason: DeliveryReason.of(r.stringOrNull('reason')));
   }
 
   @override

@@ -15660,6 +15660,116 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wählen Sie das Adressschema aus der Liste.';
 
   @override
+  String get eInvoiceArrivedAllTheSame => 'Trotzdem ablegen';
+
+  @override
+  String get eInvoiceArrivedAllTheSameAsk =>
+      'Sehen Sie sich die Datei zuerst an. Die Rechnung steht dann in Ihrem Eingang und kann zugeordnet oder abgelehnt werden; bezahlt wird nichts.';
+
+  @override
+  String get eInvoiceArrivedAlreadyHere =>
+      'Schon da: Eine Rechnung dieses Lieferanten mit dieser Nummer ist bereits in DesKilo.';
+
+  @override
+  String get eInvoiceArrivedEmpty => 'Die Datei ist leer.';
+
+  @override
+  String get eInvoiceArrivedEncoding =>
+      'Die Zeichen in dieser Datei sind nicht lesbar.';
+
+  @override
+  String get eInvoiceArrivedFiled => 'Die Rechnung ist in Ihrem Eingang.';
+
+  @override
+  String get eInvoiceArrivedMissingField =>
+      'Eine Angabe fehlt, die jede Rechnung braucht, etwa Nummer, Datum oder Gesamtbetrag.';
+
+  @override
+  String get eInvoiceArrivedNoData =>
+      'Dieses PDF enthält keine Rechnungsdaten. Öffnen Sie es und geben Sie die Rechnung von Hand ein.';
+
+  @override
+  String get eInvoiceArrivedNoName => 'Dokument ohne Namen';
+
+  @override
+  String get eInvoiceArrivedNotAvailable =>
+      'Ihre Plattform hat diese Datei nicht. Suchen Sie die Rechnung dort.';
+
+  @override
+  String get eInvoiceArrivedNotDelivered =>
+      'Ihre Plattform hat die Datei nicht übergeben. Suchen Sie die Rechnung dort.';
+
+  @override
+  String get eInvoiceArrivedNotFiled =>
+      'Die Rechnung konnte nicht abgelegt werden. Versuchen Sie es noch einmal.';
+
+  @override
+  String get eInvoiceArrivedNotProcessed =>
+      'Ihre Plattform konnte die Rechnung in diesem PDF nicht lesen. Öffnen Sie es und geben Sie die Rechnung von Hand ein.';
+
+  @override
+  String get eInvoiceArrivedNotXml =>
+      'Die Datei ist beschädigt und nicht lesbar.';
+
+  @override
+  String get eInvoiceArrivedOpen => 'Datei speichern';
+
+  @override
+  String get eInvoiceArrivedOpenFailed =>
+      'Die Datei konnte nicht geholt werden. Versuchen Sie es noch einmal.';
+
+  @override
+  String get eInvoiceArrivedOtherCompany =>
+      'An ein anderes Unternehmen gerichtet';
+
+  @override
+  String get eInvoiceArrivedOtherReason =>
+      'Nicht lesbar, aus einem Grund, den diese Version der App nicht kennt.';
+
+  @override
+  String eInvoiceArrivedPlatformSite(String platform) {
+    return 'Zu $platform';
+  }
+
+  @override
+  String get eInvoiceArrivedReading =>
+      'Die angekommenen Rechnungen werden gelesen…';
+
+  @override
+  String get eInvoiceArrivedRejectThere =>
+      'Ihr Lieferant erfährt das nur auf Ihrer Plattform. Lehnen Sie die Rechnung auch dort ab.';
+
+  @override
+  String get eInvoiceArrivedTitle => 'Von Ihrer Plattform angekommen';
+
+  @override
+  String get eInvoiceArrivedTooLarge =>
+      'Die Datei ist zu groß, um gelesen zu werden.';
+
+  @override
+  String get eInvoiceArrivedTooManyDecimals =>
+      'Ein Betrag hat mehr Nachkommastellen, als seine Währung erlaubt.';
+
+  @override
+  String get eInvoiceArrivedTotalsDiffer =>
+      'Die Summen stimmen nicht: Netto plus Steuer ergibt nicht den Gesamtbetrag.';
+
+  @override
+  String get eInvoiceArrivedUnknownType => 'Die Datei ist weder XML noch PDF.';
+
+  @override
+  String get eInvoiceArrivedUnsupportedRoot =>
+      'Die Datei ist keine elektronische Rechnung.';
+
+  @override
+  String get eInvoiceArrivedWaiting =>
+      'Noch nicht gelesen. Beim nächsten Öffnen dieser Seite wird es noch einmal versucht.';
+
+  @override
+  String get eInvoiceArrivedWaitingForOthers =>
+      'Noch nicht gelesen. Wer Ausgaben genehmigt und die Finanzen sieht, legt sie durch Öffnen dieser Seite ab.';
+
+  @override
   String get eInvoiceChannelGapBuyerEndpoint =>
       'die elektronische Adresse des Kunden (BT-49) in seinem Profil';
 
@@ -16076,6 +16186,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get eInvoiceSentNotIntact =>
       'Die gespeicherte Kopie des Versendeten ist nicht unversehrt: sie wurde nicht ausgegeben.';
+
+  @override
+  String eInvoiceSentRefusedByPlatform(String reasons) {
+    return 'Die Plattform hat sie abgelehnt: $reasons';
+  }
+
+  @override
+  String get eInvoiceSentTakenByPlatform =>
+      'Von der Plattform angenommen, noch keine Antwort des Kunden.';
 
   @override
   String get eInvoiceSubdivisionField => 'Kreis oder Provinz (z. B. RO-B, MI)';
@@ -44611,6 +44730,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalExpenseVat =>
       'Die Umsatzsteuer dieser Ausgabe wird nicht angenommen: Wählen Sie einen Steuersatz dieses Unternehmens und geben Sie von einem Lieferanten im Ausland berechnete Umsatzsteuer nur als Satz und Betrag des Belegs an.';
+
+  @override
+  String get refusalInboxAlreadyHere => 'Diese Rechnung ist schon im Eingang.';
 
   @override
   String refusalMainStoreExpired(String held, String asked) {

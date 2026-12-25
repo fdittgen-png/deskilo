@@ -8270,6 +8270,35 @@
   "dunningSettingsTitle": "Regole di sollecito",
   "eInvoiceAddressIdentifierRefused": "Questo identificativo non ha la forma dello schema {scheme}.",
   "eInvoiceAddressSchemeRefused": "Scegliere lo schema dell’indirizzo dall’elenco.",
+  "eInvoiceArrivedAllTheSame": "Archivia comunque",
+  "eInvoiceArrivedAllTheSameAsk": "Guardi prima il file. La fattura sarà poi nella sua casella, da abbinare o rifiutare; non viene pagato nulla.",
+  "eInvoiceArrivedAlreadyHere": "Già presente: una fattura di questo fornitore con questo numero è in DesKilo.",
+  "eInvoiceArrivedEmpty": "Il file è vuoto.",
+  "eInvoiceArrivedEncoding": "I caratteri di questo file non sono leggibili.",
+  "eInvoiceArrivedFiled": "La fattura è nella sua casella.",
+  "eInvoiceArrivedMissingField": "Manca un dato necessario a ogni fattura, come numero, data o totale.",
+  "eInvoiceArrivedNoData": "Questo PDF non contiene dati di fattura. Lo apra e inserisca la fattura a mano.",
+  "eInvoiceArrivedNoName": "Documento senza nome",
+  "eInvoiceArrivedNotAvailable": "La sua piattaforma non ha questo file. Cerchi la fattura lì.",
+  "eInvoiceArrivedNotDelivered": "La sua piattaforma non ha consegnato il file. Cerchi la fattura lì.",
+  "eInvoiceArrivedNotFiled": "Impossibile archiviare la fattura. Riprovi.",
+  "eInvoiceArrivedNotProcessed": "La sua piattaforma non ha potuto leggere la fattura in questo PDF. Lo apra e inserisca la fattura a mano.",
+  "eInvoiceArrivedNotXml": "Il file è danneggiato e non leggibile.",
+  "eInvoiceArrivedOpen": "Salva il file",
+  "eInvoiceArrivedOpenFailed": "Impossibile recuperare il file. Riprovi.",
+  "eInvoiceArrivedOtherCompany": "Indirizzata a un’altra azienda",
+  "eInvoiceArrivedOtherReason": "Non leggibile, per un motivo che questa versione dell’app non conosce.",
+  "eInvoiceArrivedPlatformSite": "Vai a {platform}",
+  "eInvoiceArrivedReading": "Lettura delle fatture arrivate…",
+  "eInvoiceArrivedRejectThere": "Il suo fornitore lo viene a sapere solo sulla sua piattaforma. La rifiuti anche lì.",
+  "eInvoiceArrivedTitle": "Arrivate dalla sua piattaforma",
+  "eInvoiceArrivedTooLarge": "Il file è troppo grande per essere letto.",
+  "eInvoiceArrivedTooManyDecimals": "Un importo ha più decimali di quelli ammessi dalla sua valuta.",
+  "eInvoiceArrivedTotalsDiffer": "I totali non tornano: netto più imposta non dà il totale.",
+  "eInvoiceArrivedUnknownType": "Il file non è né XML né PDF.",
+  "eInvoiceArrivedUnsupportedRoot": "Il file non è una fattura elettronica.",
+  "eInvoiceArrivedWaiting": "Non ancora letta. Si riprova alla prossima apertura di questa pagina.",
+  "eInvoiceArrivedWaitingForOthers": "Non ancora letta. Chi approva le spese e vede le finanze la archivia aprendo questa pagina.",
   "eInvoiceChannelGapBuyerEndpoint": "l’indirizzo elettronico del cliente (BT-49) nel suo profilo",
   "@eInvoiceChannelGapBuyerEndpoint": {
     "description": "#2358 channel gap"
@@ -8681,6 +8710,8 @@
   "@eInvoiceSentNotIntact": {
     "description": "#4120 refusal DKI09: the stored sent document no longer matches its hash"
   },
+  "eInvoiceSentRefusedByPlatform": "La piattaforma l’ha rifiutata: {reasons}",
+  "eInvoiceSentTakenByPlatform": "Presa in carico dalla piattaforma, ancora nessuna risposta del cliente.",
   "eInvoiceSubdivisionField": "Provincia o distretto (ad es. RO-B, MI)",
   "@eInvoiceSubdivisionField": {
     "description": "#2358 field: county or province"
@@ -23568,6 +23599,7 @@
   "@refusalExpenseVat": {
     "description": "#4479 (0994) DKV02: the VAT treatment of an expense is refused"
   },
+  "refusalInboxAlreadyHere": "Questa fattura è già nella casella.",
   "refusalMainStoreExpired": "Il magazzino principale contiene solo {held} dei {asked} richiesti da questa vendita che siano vendibili: il resto è scaduto. Nulla è stato prelevato e la vendita non è stata confermata.",
   "@refusalMainStoreExpired": {
     "description": "#4170 a sale refused for what the main store holds",

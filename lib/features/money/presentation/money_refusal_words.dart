@@ -99,12 +99,16 @@ String _receiptLineWords(AppLocalizations l10n, PurchaseRefusalDetail d) => swit
   _ => l10n.refusalReceiptQuantities(d.lineNo),
 };
 
-/// Why receiving suppliers' invoices is not turned on, by the reason the server names in [details], with what to do;
+/// Why receiving suppliers' invoices is not turned on, or one of them is not taken into the inbox, by the reason the
+/// server names in [details];
 /// null for every other code.
 String? _receivingWords(AppLocalizations l10n, String code, String? details) => switch ((code, details)) {
   (DkCode.dki14, 'feature_off') => l10n.refusalReceivingFeatureOff(l10n.featureEinvoiceCustomerDeliveryTitle),
   (DkCode.dki14, 'provider') => l10n.refusalReceivingProvider,
   (DkCode.dki14, 'incomplete') => l10n.refusalReceivingIncomplete,
   (DkCode.dki14, _) => l10n.refusalReceivingNotReady,
+  (DkCode.dki16, 'already_here') => l10n.refusalInboxAlreadyHere,
+  (DkCode.dki16, 'totals_differ') => l10n.eInvoiceArrivedTotalsDiffer,
+  (DkCode.dki16, _) => l10n.eInvoiceInboxUnreadable,
   _ => null,
 };

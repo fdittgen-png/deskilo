@@ -23592,6 +23592,180 @@ abstract class AppLocalizations {
   /// **'Pick the address scheme from the list.'**
   String get eInvoiceAddressSchemeRefused;
 
+  /// button and question title: a document that was set aside goes into the inbox
+  ///
+  /// In en, this message translates to:
+  /// **'File it all the same'**
+  String get eInvoiceArrivedAllTheSame;
+
+  /// the question before a set-aside document is filed
+  ///
+  /// In en, this message translates to:
+  /// **'Look at the file first. The invoice then stands in your inbox, to be matched or rejected; nothing is paid.'**
+  String get eInvoiceArrivedAllTheSameAsk;
+
+  /// why a document is set aside
+  ///
+  /// In en, this message translates to:
+  /// **'Already here: an invoice of this supplier with this number is in DesKilo.'**
+  String get eInvoiceArrivedAlreadyHere;
+
+  /// why a document cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'The file is empty.'**
+  String get eInvoiceArrivedEmpty;
+
+  /// why a document cannot be read: its text encoding
+  ///
+  /// In en, this message translates to:
+  /// **'The letters in this file cannot be read.'**
+  String get eInvoiceArrivedEncoding;
+
+  /// said after a set-aside document was filed
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice is in your inbox.'**
+  String get eInvoiceArrivedFiled;
+
+  /// why a document cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'A detail every invoice needs is missing, such as its number, its date or its total.'**
+  String get eInvoiceArrivedMissingField;
+
+  /// why a document cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'This PDF has no invoice data in it. Open it and enter the invoice by hand.'**
+  String get eInvoiceArrivedNoData;
+
+  /// an arrived document whose file has no name
+  ///
+  /// In en, this message translates to:
+  /// **'Document without a name'**
+  String get eInvoiceArrivedNoName;
+
+  /// why a document cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'Your platform does not have this file. Look for the invoice there.'**
+  String get eInvoiceArrivedNotAvailable;
+
+  /// why a document cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'Your platform did not hand over the file. Look for the invoice there.'**
+  String get eInvoiceArrivedNotDelivered;
+
+  /// filing a set-aside document failed
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice could not be filed. Try again.'**
+  String get eInvoiceArrivedNotFiled;
+
+  /// why a document cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'Your platform could not read the invoice in this PDF. Open it and enter the invoice by hand.'**
+  String get eInvoiceArrivedNotProcessed;
+
+  /// why a document cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'The file is damaged and cannot be read.'**
+  String get eInvoiceArrivedNotXml;
+
+  /// button: saves the original of an arrived document on the device
+  ///
+  /// In en, this message translates to:
+  /// **'Save the file'**
+  String get eInvoiceArrivedOpen;
+
+  /// fetching the original failed
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be fetched. Try again.'**
+  String get eInvoiceArrivedOpenFailed;
+
+  /// why a document is set aside: the buyer number in it is not the business's
+  ///
+  /// In en, this message translates to:
+  /// **'Addressed to another company'**
+  String get eInvoiceArrivedOtherCompany;
+
+  /// why a document cannot be read: a reason of a newer server
+  ///
+  /// In en, this message translates to:
+  /// **'It cannot be read, for a reason this version of the app does not know.'**
+  String get eInvoiceArrivedOtherReason;
+
+  /// link to the platform's own site; its name
+  ///
+  /// In en, this message translates to:
+  /// **'Go to {platform}'**
+  String eInvoiceArrivedPlatformSite(String platform);
+
+  /// shown while arrived documents are read and filed
+  ///
+  /// In en, this message translates to:
+  /// **'Reading what arrived…'**
+  String get eInvoiceArrivedReading;
+
+  /// in the reject dialog, for an invoice that arrived through the platform
+  ///
+  /// In en, this message translates to:
+  /// **'Your supplier learns this only on your platform. Refuse it there too.'**
+  String get eInvoiceArrivedRejectThere;
+
+  /// heading above the documents the platform handed over that are not in the inbox
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived from your platform'**
+  String get eInvoiceArrivedTitle;
+
+  /// why a document cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'The file is too large to be read.'**
+  String get eInvoiceArrivedTooLarge;
+
+  /// why a document cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'An amount has more decimals than its currency allows.'**
+  String get eInvoiceArrivedTooManyDecimals;
+
+  /// why an invoice is not taken, arrived or uploaded
+  ///
+  /// In en, this message translates to:
+  /// **'The totals do not add up: net plus tax is not the total.'**
+  String get eInvoiceArrivedTotalsDiffer;
+
+  /// why a document cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'The file is neither an XML nor a PDF.'**
+  String get eInvoiceArrivedUnknownType;
+
+  /// why a document cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'The file is not an electronic invoice.'**
+  String get eInvoiceArrivedUnsupportedRoot;
+
+  /// an arrived document that waits, for whoever may file it
+  ///
+  /// In en, this message translates to:
+  /// **'Not read yet. It is tried again the next time this page is opened.'**
+  String get eInvoiceArrivedWaiting;
+
+  /// an arrived document that waits, for whoever may not file it
+  ///
+  /// In en, this message translates to:
+  /// **'Not read yet. Someone who approves expenses and sees the finances files it by opening this page.'**
+  String get eInvoiceArrivedWaitingForOthers;
+
   /// #2358 channel gap
   ///
   /// In en, this message translates to:
@@ -24281,6 +24455,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The stored copy of what was sent is not intact: it was not handed out.'**
   String get eInvoiceSentNotIntact;
+
+  /// a sent invoice the platform refused; its reasons in its own words
+  ///
+  /// In en, this message translates to:
+  /// **'The platform refused it: {reasons}'**
+  String eInvoiceSentRefusedByPlatform(String reasons);
+
+  /// a sent invoice whose platform finished its own checks
+  ///
+  /// In en, this message translates to:
+  /// **'Taken by the platform, no answer from the customer yet.'**
+  String get eInvoiceSentTakenByPlatform;
 
   /// #2358 field: county or province
   ///
@@ -68451,6 +68637,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The VAT of this expense is not accepted: pick a VAT rate of this business, and enter the VAT a supplier abroad charged only as the rate and amount on its document.'**
   String get refusalExpenseVat;
+
+  /// an upload by hand of a document that is there
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice is already in the inbox.'**
+  String get refusalInboxAlreadyHere;
 
   /// #4170 a sale refused for what the main store holds
   ///

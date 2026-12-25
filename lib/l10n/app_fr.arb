@@ -8270,6 +8270,35 @@
   "dunningSettingsTitle": "Règles de relance",
   "eInvoiceAddressIdentifierRefused": "Cet identifiant n’a pas la forme du schéma {scheme}.",
   "eInvoiceAddressSchemeRefused": "Choisissez le schéma de l’adresse dans la liste.",
+  "eInvoiceArrivedAllTheSame": "Classer quand même",
+  "eInvoiceArrivedAllTheSameAsk": "Regardez d’abord le fichier. La facture sera ensuite dans votre boîte, à rattacher ou à refuser ; rien n’est payé.",
+  "eInvoiceArrivedAlreadyHere": "Déjà là : une facture de ce fournisseur avec ce numéro est dans DesKilo.",
+  "eInvoiceArrivedEmpty": "Le fichier est vide.",
+  "eInvoiceArrivedEncoding": "Les caractères de ce fichier ne sont pas lisibles.",
+  "eInvoiceArrivedFiled": "La facture est dans votre boîte.",
+  "eInvoiceArrivedMissingField": "Il manque une donnée nécessaire à toute facture, comme son numéro, sa date ou son total.",
+  "eInvoiceArrivedNoData": "Ce PDF ne contient pas de données de facture. Ouvrez-le et saisissez la facture à la main.",
+  "eInvoiceArrivedNoName": "Document sans nom",
+  "eInvoiceArrivedNotAvailable": "Votre plateforme n’a pas ce fichier. Cherchez la facture sur la plateforme.",
+  "eInvoiceArrivedNotDelivered": "Votre plateforme n’a pas transmis le fichier. Cherchez la facture sur la plateforme.",
+  "eInvoiceArrivedNotFiled": "La facture n’a pas pu être classée. Réessayez.",
+  "eInvoiceArrivedNotProcessed": "Votre plateforme n’a pas pu lire la facture de ce PDF. Ouvrez-le et saisissez la facture à la main.",
+  "eInvoiceArrivedNotXml": "Le fichier est endommagé et illisible.",
+  "eInvoiceArrivedOpen": "Enregistrer le fichier",
+  "eInvoiceArrivedOpenFailed": "Le fichier n’a pas pu être récupéré. Réessayez.",
+  "eInvoiceArrivedOtherCompany": "Adressée à une autre entreprise",
+  "eInvoiceArrivedOtherReason": "Illisible, pour une raison que cette version de l’application ne connaît pas.",
+  "eInvoiceArrivedPlatformSite": "Aller sur {platform}",
+  "eInvoiceArrivedReading": "Lecture des factures arrivées…",
+  "eInvoiceArrivedRejectThere": "Votre fournisseur ne l’apprend que sur votre plateforme. Refusez-la là-bas aussi.",
+  "eInvoiceArrivedTitle": "Arrivées de votre plateforme",
+  "eInvoiceArrivedTooLarge": "Le fichier est trop volumineux pour être lu.",
+  "eInvoiceArrivedTooManyDecimals": "Un montant a plus de décimales que sa monnaie n’en permet.",
+  "eInvoiceArrivedTotalsDiffer": "Les totaux ne concordent pas : le net plus la taxe ne donne pas le total.",
+  "eInvoiceArrivedUnknownType": "Le fichier n’est ni un XML ni un PDF.",
+  "eInvoiceArrivedUnsupportedRoot": "Le fichier n’est pas une facture électronique.",
+  "eInvoiceArrivedWaiting": "Pas encore lue. Un nouvel essai a lieu à la prochaine ouverture de cette page.",
+  "eInvoiceArrivedWaitingForOthers": "Pas encore lue. Une personne qui approuve les dépenses et voit les finances la classe en ouvrant cette page.",
   "eInvoiceChannelGapBuyerEndpoint": "l’adresse électronique du client (BT-49) sur son profil",
   "@eInvoiceChannelGapBuyerEndpoint": {
     "description": "#2358 channel gap"
@@ -8681,6 +8710,8 @@
   "@eInvoiceSentNotIntact": {
     "description": "#4120 refusal DKI09: the stored sent document no longer matches its hash"
   },
+  "eInvoiceSentRefusedByPlatform": "La plateforme l’a refusée : {reasons}",
+  "eInvoiceSentTakenByPlatform": "Prise en charge par la plateforme, pas encore de réponse du client.",
   "eInvoiceSubdivisionField": "Département, județ ou province (p. ex. RO-B, MI)",
   "@eInvoiceSubdivisionField": {
     "description": "#2358 field: county or province"
@@ -23568,6 +23599,7 @@
   "@refusalExpenseVat": {
     "description": "#4479 (0994) DKV02: the VAT treatment of an expense is refused"
   },
+  "refusalInboxAlreadyHere": "Cette facture est déjà dans la boîte.",
   "refusalMainStoreExpired": "Le magasin principal ne contient que {held} sur les {asked} que cette vente demande qui soient vendables : le reste a dépassé sa date. Rien n’a été prélevé et la vente n’a pas été confirmée.",
   "@refusalMainStoreExpired": {
     "description": "#4170 a sale refused for what the main store holds",
