@@ -20414,7 +20414,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featureDeliveryChargesDesc =>
-      'Trasporto, imballaggio e movimentazione si aggiungono a preventivi e ordini con l’IVA giusta: da soli dove lo hai impostato, oppure inseriti a mano. Una riga, un ordine, un cliente o un gruppo può esserne esente.';
+      'Trasporto, imballaggio e movimentazione si aggiungono a preventivi e ordini con l’IVA giusta: da soli dove lo ha impostato, oppure inseriti a mano. Una riga, un ordine, un cliente o un gruppo può esserne esente.';
 
   @override
   String get featureDeliveryChargesTitle => 'Spese di consegna';

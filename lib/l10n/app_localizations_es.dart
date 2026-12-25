@@ -20380,7 +20380,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get featureDeliveryChargesDesc =>
-      'El transporte, el embalaje y la manipulación se añaden a los presupuestos y pedidos con el IVA correcto: por sí solos donde lo hayas configurado, o escritos a mano. Una línea, un pedido, un cliente o un grupo puede quedar exento.';
+      'El transporte, el embalaje y la manipulación se añaden a los presupuestos y pedidos con el IVA correcto: por sí solos donde lo haya configurado, o escritos a mano. Una línea, un pedido, un cliente o un grupo puede quedar exento.';
 
   @override
   String get featureDeliveryChargesTitle => 'Gastos de entrega';

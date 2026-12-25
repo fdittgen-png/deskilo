@@ -10872,7 +10872,7 @@
   "@featureDeletionRequestsDesc": {
     "description": "Feature-registry completeness (#502)"
   },
-  "featureDeliveryChargesDesc": "El transporte, el embalaje y la manipulación se añaden a los presupuestos y pedidos con el IVA correcto: por sí solos donde lo hayas configurado, o escritos a mano. Una línea, un pedido, un cliente o un grupo puede quedar exento.",
+  "featureDeliveryChargesDesc": "El transporte, el embalaje y la manipulación se añaden a los presupuestos y pedidos con el IVA correcto: por sí solos donde lo haya configurado, o escritos a mano. Una línea, un pedido, un cliente o un grupo puede quedar exento.",
   "featureDeliveryChargesTitle": "Gastos de entrega",
   "featureDemoMode": "El espacio de demostración",
   "@featureDemoMode": {
