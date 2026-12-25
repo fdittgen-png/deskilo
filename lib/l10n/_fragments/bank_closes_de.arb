@@ -22,5 +22,6 @@
   "bankReopenTitle": "Diese Bewegung wieder öffnen?",
   "bankReopenBody": "Die Bewegung ist wieder offen und wartet auf ihre Zuordnung. Was sie war, bleibt mit Ihrem Grund festgehalten.",
   "bankReopenConfirm": "Wieder öffnen",
-  "bankChooseOtherEnd": "Keine Rechnung: andere Möglichkeiten"
+  "bankChooseOtherEnd": "Keine Rechnung: andere Möglichkeiten",
+  "bankSetAsideKindToClarify": "Zu klären"
 }

@@ -1,0 +1,25 @@
+{
+  "@@locale": "en",
+  "bankLineBookedAs": "Booked as {what}",
+  "@bankLineBookedAs": {
+    "description": "Where a bank movement stands that was booked without a bill or an invoice; {what} is the name of its category, or that it is an income.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "bankEntryIncome": "Interest or other income",
+  "@bankEntryIncome": {
+    "description": "What money received on the bank account is that no customer owed: interest, for example."
+  },
+  "bankLineToClarify": "To clarify: {note}",
+  "@bankLineToClarify": {
+    "description": "An open bank movement nobody can explain yet, in the list, with the note a person typed.",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  }
+}

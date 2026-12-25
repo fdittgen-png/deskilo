@@ -43,12 +43,13 @@ class BankLineTile extends StatelessWidget {
       ...BankMovementWords.of(line),
     ].join(' · ');
     final best = item.suggestions.firstOrNull;
-    final status = best == null || !line.status.isOpen
+    final waits = bankToClarifyLabel(l10n, line);
+    final status = waits ?? (best == null || !line.status.isOpen
         ? bankLineStatusLabel(l10n, line, names: names, money: money.formatMinor, date: day.format)
         : l10n.bankLineSuggested(
             best.invoice.number,
             bankMatchBasisLabel(l10n, best.basis),
-          );
+          ));
     return ListTile(
       key: ValueKey('bank-line-tile-${line.id}'),
       contentPadding: EdgeInsets.zero,

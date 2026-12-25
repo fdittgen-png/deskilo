@@ -4784,6 +4784,10 @@
   "@bankDetachTitle": {
     "description": "BK1 #5213 Title of the dialog that detaches a movement from the payment a customer declared."
   },
+  "bankEntryIncome": "Interest or other income",
+  "@bankEntryIncome": {
+    "description": "What money received on the bank account is that no customer owed: interest, for example."
+  },
   "bankFileSaid": "{file}: {message}",
   "@bankFileSaid": {
     "description": "#5136 A result of a bank file import, said with the name of the file it is about. The placeholder message is a whole sentence with its full stop.",
@@ -4931,6 +4935,15 @@
   "bankLineBillAwaiting": "Bill awaiting approval",
   "@bankLineBillAwaiting": {
     "description": "#5201 Movement status: a supplier's bill was recorded from this debit and waits for its approval."
+  },
+  "bankLineBookedAs": "Booked as {what}",
+  "@bankLineBookedAs": {
+    "description": "Where a bank movement stands that was booked without a bill or an invoice; {what} is the name of its category, or that it is an income.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
   },
   "bankLineCameBack": "Came back on {day}",
   "@bankLineCameBack": {
@@ -5110,6 +5123,15 @@
         "type": "String"
       },
       "why": {
+        "type": "String"
+      }
+    }
+  },
+  "bankLineToClarify": "To clarify: {note}",
+  "@bankLineToClarify": {
+    "description": "An open bank movement nobody can explain yet, in the list, with the note a person typed.",
+    "placeholders": {
+      "note": {
         "type": "String"
       }
     }
@@ -6144,6 +6166,10 @@
   "bankSetAsideKindTax": "Tax",
   "@bankSetAsideKindTax": {
     "description": "#5136 4b Kind of a movement set aside: a tax paid or refunded."
+  },
+  "bankSetAsideKindToClarify": "To clarify",
+  "@bankSetAsideKindToClarify": {
+    "description": "A choice for a bank movement nobody can explain yet: it stays in the list of what is to do, with a note. Also the name of that part of the list."
   },
   "bankSetAsideNoteLabel": "Note",
   "@bankSetAsideNoteLabel": {

@@ -5616,6 +5616,12 @@ abstract class AppLocalizations {
   /// **'Detach from the declared payment?'**
   String get bankDetachTitle;
 
+  /// What money received on the bank account is that no customer owed: interest, for example.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest or other income'**
+  String get bankEntryIncome;
+
   /// #5136 A result of a bank file import, said with the name of the file it is about. The placeholder message is a whole sentence with its full stop.
   ///
   /// In en, this message translates to:
@@ -5778,6 +5784,12 @@ abstract class AppLocalizations {
   /// **'Bill awaiting approval'**
   String get bankLineBillAwaiting;
 
+  /// Where a bank movement stands that was booked without a bill or an invoice; {what} is the name of its category, or that it is an income.
+  ///
+  /// In en, this message translates to:
+  /// **'Booked as {what}'**
+  String bankLineBookedAs(String what);
+
   /// #5286 Movement status: a payment out that came back; day arrives formatted, the value day of the money that brought it back.
   ///
   /// In en, this message translates to:
@@ -5933,6 +5945,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Suggested: {number} ({why})'**
   String bankLineSuggested(String number, String why);
+
+  /// An open bank movement nobody can explain yet, in the list, with the note a person typed.
+  ///
+  /// In en, this message translates to:
+  /// **'To clarify: {note}'**
+  String bankLineToClarify(String note);
 
   /// Why an invoice fits, inside a list of reasons.
   ///
@@ -6965,6 +6983,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tax'**
   String get bankSetAsideKindTax;
+
+  /// A choice for a bank movement nobody can explain yet: it stays in the list of what is to do, with a note. Also the name of that part of the list.
+  ///
+  /// In en, this message translates to:
+  /// **'To clarify'**
+  String get bankSetAsideKindToClarify;
 
   /// #5136 4b Dialog field label: a note on the movement set aside.
   ///

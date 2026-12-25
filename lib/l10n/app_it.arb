@@ -1562,6 +1562,7 @@
   "bankDetachBody": "Il movimento torna aperto. Il pagamento dichiarato dal cliente resta com'è e conserva le fatture che ha saldato. Il motivo resta registrato.",
   "bankDetachConfirm": "Stacca",
   "bankDetachTitle": "Staccare dal pagamento dichiarato?",
+  "bankEntryIncome": "Interessi o altro ricavo",
   "bankFileSaid": "{file}: {message}",
   "bankFileTypeLabel": "Estratto conto",
   "bankFileUnreadable": "Non è stato possibile aprire il file: questo browser o dispositivo non lo ha consegnato. Non è stato importato nulla. Scelga di nuovo il file; se succede ancora, lo salvi su questo dispositivo e lo scelga da lì.",
@@ -1589,6 +1590,7 @@
   "bankLineAllocatedPending": "{allocation}: in attesa di approvazione",
   "bankLineBillApproved": "Approvata: pagare con questo movimento",
   "bankLineBillAwaiting": "Fattura in attesa di approvazione",
+  "bankLineBookedAs": "Registrato come {what}",
   "bankLineCameBack": "Tornato il {day}",
   "bankLineCustomerPayment": "Pagamento di {name}, da assegnare in Fatture",
   "bankLineDeclared": "Pagamento dichiarato da {payer} · {count, plural, =0{nessuna fattura} one{{count} fattura} other{{count} fatture}}",
@@ -1615,6 +1617,7 @@
   "bankLineReview": "Forse già importato: da verificare",
   "bankLineSetAside": "Messo da parte: {kind}",
   "bankLineSuggested": "Proposta: {number} ({why})",
+  "bankLineToClarify": "Da chiarire: {note}",
   "bankMarkAmount": "importo uguale",
   "@bankMarkAmount": {
     "description": "Why an invoice fits, inside a list of reasons."
@@ -2106,6 +2109,7 @@
   "bankSetAsideKindPrivate": "Privato",
   "bankSetAsideKindReturned": "Pagamento tornato",
   "bankSetAsideKindTax": "Imposta",
+  "bankSetAsideKindToClarify": "Da chiarire",
   "bankSetAsideNoteLabel": "Nota",
   "bankSetAsideNoteRequired": "Dica che cos'è questo movimento.",
   "bankSetAsideTitle": "Mettere da parte questo movimento?",

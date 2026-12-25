@@ -3798,6 +3798,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankDetachTitle => 'Von der gemeldeten Zahlung lösen?';
 
   @override
+  String get bankEntryIncome => 'Zinsen oder anderer Ertrag';
+
+  @override
   String bankFileSaid(String file, String message) {
     return '$file: $message';
   }
@@ -3912,6 +3915,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankLineBillAwaiting => 'Rechnung wartet auf Freigabe';
 
   @override
+  String bankLineBookedAs(String what) {
+    return 'Gebucht als $what';
+  }
+
+  @override
   String bankLineCameBack(String day) {
     return 'Zurückgekommen am $day';
   }
@@ -4018,6 +4026,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String bankLineSuggested(String number, String why) {
     return 'Vorschlag: $number ($why)';
+  }
+
+  @override
+  String bankLineToClarify(String note) {
+    return 'Zu klären: $note';
   }
 
   @override
@@ -4748,6 +4761,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bankSetAsideKindTax => 'Steuer';
+
+  @override
+  String get bankSetAsideKindToClarify => 'Zu klären';
 
   @override
   String get bankSetAsideNoteLabel => 'Notiz';

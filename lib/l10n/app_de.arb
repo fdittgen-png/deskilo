@@ -1562,6 +1562,7 @@
   "bankDetachBody": "Die Buchung ist wieder offen. Die vom Kunden gemeldete Zahlung bleibt, wie sie ist, und behält die Rechnungen, die sie beglichen hat. Der Grund bleibt erfasst.",
   "bankDetachConfirm": "Lösen",
   "bankDetachTitle": "Von der gemeldeten Zahlung lösen?",
+  "bankEntryIncome": "Zinsen oder anderer Ertrag",
   "bankFileSaid": "{file}: {message}",
   "bankFileTypeLabel": "Kontoauszug",
   "bankFileUnreadable": "Die Datei konnte nicht geöffnet werden: Dieser Browser oder dieses Gerät hat sie nicht übergeben. Nichts wurde importiert. Wählen Sie die Datei erneut; geschieht es wieder, speichern Sie sie auf diesem Gerät und wählen Sie sie von dort.",
@@ -1589,6 +1590,7 @@
   "bankLineAllocatedPending": "{allocation}: wartet auf Freigabe",
   "bankLineBillApproved": "Freigegeben: mit dieser Buchung bezahlen",
   "bankLineBillAwaiting": "Rechnung wartet auf Freigabe",
+  "bankLineBookedAs": "Gebucht als {what}",
   "bankLineCameBack": "Zurückgekommen am {day}",
   "bankLineCustomerPayment": "Zahlung von {name}, in Rechnungen zuzuordnen",
   "bankLineDeclared": "Gemeldete Zahlung von {payer} · {count, plural, =0{keine Rechnung} one{{count} Rechnung} other{{count} Rechnungen}}",
@@ -1615,6 +1617,7 @@
   "bankLineReview": "Möglicherweise bereits importiert: prüfen",
   "bankLineSetAside": "Beiseitegelegt: {kind}",
   "bankLineSuggested": "Vorschlag: {number} ({why})",
+  "bankLineToClarify": "Zu klären: {note}",
   "bankMarkAmount": "Betrag gleich",
   "@bankMarkAmount": {
     "description": "Why an invoice fits, inside a list of reasons."
@@ -2106,6 +2109,7 @@
   "bankSetAsideKindPrivate": "Privat",
   "bankSetAsideKindReturned": "Zurückgekommene Zahlung",
   "bankSetAsideKindTax": "Steuer",
+  "bankSetAsideKindToClarify": "Zu klären",
   "bankSetAsideNoteLabel": "Notiz",
   "bankSetAsideNoteRequired": "Sagen Sie, was diese Bewegung ist.",
   "bankSetAsideTitle": "Diese Bewegung beiseitelegen?",

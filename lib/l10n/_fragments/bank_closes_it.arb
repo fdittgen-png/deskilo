@@ -22,5 +22,6 @@
   "bankReopenTitle": "Riaprire questo movimento?",
   "bankReopenBody": "Il movimento è di nuovo aperto e attende l'abbinamento. Ciò che era resta registrato con il suo motivo.",
   "bankReopenConfirm": "Riapri",
-  "bankChooseOtherEnd": "Non è una fattura: altre scelte"
+  "bankChooseOtherEnd": "Non è una fattura: altre scelte",
+  "bankSetAsideKindToClarify": "Da chiarire"
 }

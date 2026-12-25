@@ -8,7 +8,9 @@ import '../domain/bank/bank_match.dart';
 import '../domain/bank/bank_records.dart';
 import '../domain/bank/bank_statement.dart';
 import '../domain/bank/csv_statement.dart';
+import '../domain/expense_category.dart';
 import 'customer_name_text.dart';
+import 'expense_category_names.dart';
 
 /// The words of a movement's kind (#5067), in the preview and, since #5205, on the stored line.
 String bankLineKindLabel(AppLocalizations l10n, BankLineKind kind) => switch (kind) {
@@ -66,6 +68,8 @@ String bankLineStatusLabel(
         l10n.bankLineCustomerPayment(bankPayerName(l10n, line, names)),
       BankLineStatus.recorded => l10n.bankLineRecorded,
       BankLineStatus.pending => l10n.bankLinePending(_oneInvoice(line)),
+      BankLineStatus.matched || BankLineStatus.reconciled when _isBookedAlone(line) =>
+        l10n.bankLineBookedAs(_entryName(l10n, line.booked.entries.first)),
       BankLineStatus.matched => l10n.bankLineMatched(_oneInvoice(line)),
       // BK1 (#5204) -- the refund paid on a credit note.
       BankLineStatus.reconciled when line.isRefund => _refundLabel(l10n, line, money: money, date: date),
@@ -82,6 +86,32 @@ String bankLineStatusLabel(
         bankSetAsideKindLabel(l10n, line.setAside?.kind ?? BankSetAsideKind.other),
       ),
     };
+
+/// Whether [line] carries a cost or an income and nothing else.
+bool _isBookedAlone(StoredBankLine line) =>
+    line.booked.entries.isNotEmpty && line.payments.isEmpty && line.allocations.isEmpty && line.invoiceId == null;
+
+/// What [entry] was booked as: the name of its category in the reader's language, or interest and other income.
+String _entryName(AppLocalizations l10n, BankLineEntry entry) => entry.kind == BankEntryKind.income
+    ? l10n.bankEntryIncome
+    : expenseCategoryName(
+        l10n,
+        ExpenseCategory(
+          id: entry.categoryId ?? '',
+          code: entry.categoryCode,
+          label: BuiltInExpenseCategory.codes.contains(entry.category) ? '' : entry.category,
+          sortOrder: 0,
+          builtIn: false,
+          retired: false,
+        ),
+      );
+
+/// Why the open [line] waits, with the note when there is one; null when nobody put it aside to clarify.
+String? bankToClarifyLabel(AppLocalizations l10n, StoredBankLine line) {
+  final waits = line.booked.toClarify;
+  if (waits == null) return null;
+  return waits.note.isEmpty ? l10n.bankSetAsideKindToClarify : l10n.bankLineToClarify(waits.note);
+}
 
 /// Whether [line] says more than "settles this invoice": it paid several, or not all of it went to the one it names.
 bool _isSplit(StoredBankLine line) =>
@@ -147,6 +177,7 @@ String bankSetAsideKindLabel(AppLocalizations l10n, BankSetAsideKind k) => switc
   BankSetAsideKind.private => l10n.bankSetAsideKindPrivate,
   BankSetAsideKind.other => l10n.bankSetAsideKindOther,
   BankSetAsideKind.returned => l10n.bankSetAsideKindReturned,
+  BankSetAsideKind.toClarify => l10n.bankSetAsideKindToClarify,
 };
 
 /// #5136 L5 -- why a bill is suggested for a movement out.

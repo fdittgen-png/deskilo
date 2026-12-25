@@ -117,5 +117,9 @@
   "bankChooseOtherEnd": "Not an invoice: other choices",
   "@bankChooseOtherEnd": {
     "description": "#5136 4b Bank page at the desk: opens the choices for money in that pays no invoice (a customer's payment, a payout, set aside)."
+  },
+  "bankSetAsideKindToClarify": "To clarify",
+  "@bankSetAsideKindToClarify": {
+    "description": "A choice for a bank movement nobody can explain yet: it stays in the list of what is to do, with a note. Also the name of that part of the list."
   }
 }

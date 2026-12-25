@@ -1562,6 +1562,7 @@
   "bankDetachBody": "Le mouvement redevient ouvert. Le paiement déclaré par le client reste tel quel et garde les factures qu'il a réglées. La raison du détachement reste enregistrée.",
   "bankDetachConfirm": "Détacher",
   "bankDetachTitle": "Détacher du paiement déclaré ?",
+  "bankEntryIncome": "Intérêts ou autre produit",
   "bankFileSaid": "{file} : {message}",
   "bankFileTypeLabel": "Relevé bancaire",
   "bankFileUnreadable": "Le fichier n'a pas pu être ouvert : ce navigateur ou cet appareil ne l'a pas transmis. Rien n'a été importé. Choisissez à nouveau le fichier ; si cela se reproduit, enregistrez-le sur cet appareil et choisissez-le depuis là.",
@@ -1589,6 +1590,7 @@
   "bankLineAllocatedPending": "{allocation} : en attente de validation",
   "bankLineBillApproved": "Approuvée : payer avec cette ligne",
   "bankLineBillAwaiting": "Facture en attente d'approbation",
+  "bankLineBookedAs": "Comptabilisé en {what}",
   "bankLineCameBack": "Revenu le {day}",
   "bankLineCustomerPayment": "Paiement de {name}, à affecter dans Factures",
   "bankLineDeclared": "Paiement déclaré par {payer} · {count, plural, =0{aucune facture} one{{count} facture} other{{count} factures}}",
@@ -1615,6 +1617,7 @@
   "bankLineReview": "Peut-être déjà importé : à vérifier",
   "bankLineSetAside": "Mis de côté : {kind}",
   "bankLineSuggested": "Proposé : {number} ({why})",
+  "bankLineToClarify": "À éclaircir : {note}",
   "bankMarkAmount": "montant égal",
   "@bankMarkAmount": {
     "description": "Why an invoice fits, inside a list of reasons."
@@ -2106,6 +2109,7 @@
   "bankSetAsideKindPrivate": "Privé",
   "bankSetAsideKindReturned": "Paiement revenu",
   "bankSetAsideKindTax": "Impôt ou taxe",
+  "bankSetAsideKindToClarify": "À éclaircir",
   "bankSetAsideNoteLabel": "Remarque",
   "bankSetAsideNoteRequired": "Dites ce qu'est ce mouvement.",
   "bankSetAsideTitle": "Mettre ce mouvement de côté ?",

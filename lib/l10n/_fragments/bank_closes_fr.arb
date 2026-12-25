@@ -22,5 +22,6 @@
   "bankReopenTitle": "Rouvrir ce mouvement ?",
   "bankReopenBody": "Le mouvement est de nouveau ouvert et attend d'être rapproché. Ce qu'il était reste consigné avec votre raison.",
   "bankReopenConfirm": "Rouvrir",
-  "bankChooseOtherEnd": "Pas une facture : autres choix"
+  "bankChooseOtherEnd": "Pas une facture : autres choix",
+  "bankSetAsideKindToClarify": "À éclaircir"
 }

@@ -119,7 +119,8 @@ class _BankSetAsideDialog extends StatefulWidget {
 
 class _BankSetAsideDialogState extends State<_BankSetAsideDialog> {
   final _note = TextEditingController();
-  BankSetAsideKind _kind = BankSetAsideKind.bankFee;
+  // It keeps the movement in the list of what is to do: whoever confirms without a look loses nothing.
+  BankSetAsideKind _kind = BankSetAsideKind.toClarify;
   String? _error;
 
   @override

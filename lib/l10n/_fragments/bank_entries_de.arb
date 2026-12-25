@@ -1,0 +1,6 @@
+{
+  "@@locale": "de",
+  "bankLineBookedAs": "Gebucht als {what}",
+  "bankEntryIncome": "Zinsen oder anderer Ertrag",
+  "bankLineToClarify": "Zu klären: {note}"
+}

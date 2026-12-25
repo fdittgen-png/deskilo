@@ -94,7 +94,10 @@ class BankSplitPlan {
   /// customers left over of one spread between them, and what is still credit
   /// of one that is the payment of one customer.
   factory BankSplitPlan.of(StoredBankLine line) {
-    if (line.status == BankLineStatus.open) return BankSplitPlan(currency: line.currency, freeCents: line.amountCents);
+    // A fee the bank kept raises what the invoices may take.
+    if (line.status == BankLineStatus.open) {
+      return BankSplitPlan(currency: line.currency, freeCents: line.amountCents - line.booked.takenCents);
+    }
     if (line.leftOnLineCents > 0) {
       return BankSplitPlan(currency: line.currency, freeCents: line.leftOnLineCents, isSpread: true);
     }
