@@ -12,6 +12,7 @@ import '../domain/kpi_not_here.dart';
 /// [KpiNotHere]; any other failure is the server's own.
 Future<Map<String, Object?>> kpiAnswer(SupabaseClient client, String function, Map<String, Object?> params) async {
   try {
+    // consumer-contract: kpi_item_margins, kpi_session_rows_v1, kpi_session_sale_rows_v1
     final answer = await client.rpc<Object?>(function, params: params);
     return Map<String, Object?>.from(answer! as Map);
   } on PostgrestException catch (e, st) {
