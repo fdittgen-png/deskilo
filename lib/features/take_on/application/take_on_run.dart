@@ -7,7 +7,7 @@ import '../domain/take_on_batch.dart';
 import '../domain/take_on_failure.dart';
 import '../domain/take_on_file.dart';
 import '../domain/take_on_repository.dart';
-import 'take_on_request_id.dart';
+import 'take_on_hand_over.dart';
 
 /// Where a file is on its way into the business.
 enum TakeOnStep {
@@ -94,9 +94,7 @@ class TakeOnRun {
   Future<TakeOnProgress> bring(TakeOnFile file) => _alone(() async {
     _file = file;
     _tell(const TakeOnProgress(TakeOnStep.staging, working: true));
-    final standing = await _repository.stage(_workspaceId, file, requestId: takeOnRequestId(file));
-    // a stored answer only says where the file stands: one that was taken back comes again by a request of its own
-    _hear(standing.replayed && standing.state.isTakenBack ? await _stageAgain(file) : standing);
+    _hear(await handOverTakeOnFile(_repository, _workspaceId, file));
     await _checkAll();
   });
 

@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // No word of the page is cut on a phone, in any language, measured in the app's own font and look.
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:deskilo/app/theme.dart';
+import 'package:deskilo/core/files/file_picker.dart';
 import 'package:deskilo/features/take_on/data/in_memory_take_on_repository.dart';
 import 'package:deskilo/features/take_on/domain/take_on_batch.dart';
 import 'package:deskilo/features/take_on/domain/take_on_kind.dart';
@@ -11,10 +15,12 @@ import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
+import 'package:deskilo_xlsx/deskilo_xlsx.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/fake_file_drop.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../ux/experience_guards.dart' show loadRealFonts;
@@ -50,8 +56,36 @@ class _Files extends InMemoryTakeOnRepository {
   Future<List<TakeOnBatch>> batches(String workspaceId) async => files;
 }
 
-/// The page of a business with [files] for whoever may bring every kind, in the app's own look.
+/// A workbook with customers, notes and other sheets, under the machine names of the columns.
+final _read = Uint8List.fromList(
+  buildXlsx([
+    XlsxSheet(
+      name: 'A',
+      rows: [
+        const ['# 1'],
+        const ['# 2'],
+        const ['key', 'company'],
+        for (var i = 0; i < 1200; i++) ['$i', 'Company $i'],
+      ],
+    ),
+    const XlsxSheet(name: 'Ansprechpartner und Notizen', rows: [['x']]),
+    const XlsxSheet(name: 'Preise', rows: [['x']]),
+  ]),
+);
+
+/// A text whose numbers a spreadsheet has cut short.
+final _lost = utf8.encode('key;company\n${[for (var i = 0; i < 25; i++) '4.00638E+12;Company $i'].join('\n')}\n');
+
+/// Every text on the screen that is cut.
+List<String> _cut() => [
+  for (final e in find.byType(RichText).evaluate())
+    if (e.renderObject case final RenderParagraph box when box.hasSize && box.didExceedMaxLines) box.text.toPlainText(),
+];
+
+/// The page of a business with [files] for whoever may bring every kind, in the app's own look. The picker hands over
+/// a workbook that is read, then a text with lost cells.
 Future<void> _pump(WidgetTester tester, Locale locale, Size size, List<TakeOnBatch> files) async {
+  final chosen = [('Kundenstamm Export 2026-12-18 (Kopie 2).xlsx', _read), ('kunden.csv', _lost)];
   await pumpApp(
     tester,
     Theme(data: DeskiloTheme.light(), child: const TakeOnScreen()),
@@ -60,6 +94,10 @@ Future<void> _pump(WidgetTester tester, Locale locale, Size size, List<TakeOnBat
     overrides: [
       ...standardTestOverrides(),
       takeOnRepositoryProvider.overrideWithValue(_Files(files)),
+      filePickerProvider.overrideWithValue((_) async {
+        final (name, bytes) = chosen.removeAt(0);
+        return FakeDroppedFile(name, bytes: bytes);
+      }),
       enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
       myPermissionsProvider.overrideWithValue(WorkspacePermission.values.toSet()),
     ],
@@ -73,12 +111,23 @@ void main() {
   for (final locale in AppLocalizations.supportedLocales) {
     testWidgets('${locale.languageCode}: no word is cut at 390', (tester) async {
       await _pump(tester, locale, const Size(390, 2400), _files());
-      expect([
-        for (final e in find.byType(RichText).evaluate())
-          if (e.renderObject case final RenderParagraph box when box.hasSize && box.didExceedMaxLines)
-            box.text.toPlainText(),
-      ], isEmpty);
+      expect(_cut(), isEmpty);
       expect(find.textContaining('Kundenstamm'), findsOneWidget);
+    });
+
+    testWidgets('${locale.languageCode}: no word of the task about a file is cut at 390', (tester) async {
+      await _pump(tester, locale, const Size(390, 844), const []);
+      final l10n = AppLocalizations.of(tester.element(find.byType(TakeOnScreen)))!;
+      await tester.tap(find.byKey(const ValueKey('take-on-choose-customers')));
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.takeOnCheckTitle), findsOneWidget);
+      expect(find.byKey(const ValueKey('take-on-check')), findsOneWidget);
+      expect(_cut(), isEmpty);
+      await tester.tap(find.byKey(const ValueKey('take-on-choose-other')));
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.takeOnLostDigits), findsOneWidget);
+      expect(find.text(l10n.takeOnAndMore('15')), findsOneWidget);
+      expect(_cut(), isEmpty);
     });
   }
 }

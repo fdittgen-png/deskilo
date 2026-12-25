@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/files/picked_file_limits.dart';
 import '../../../core/settings/active_settings.dart';
 import '../../../core/settings/setting_defaults.g.dart';
 import '../../workspace/providers/workspace_providers.dart';
+import '../application/take_on_choice.dart';
+import '../application/take_on_hand_over.dart';
 import '../application/take_on_run.dart';
 import '../data/supabase_take_on_repository.dart';
 import '../domain/take_on_batch.dart';
@@ -15,6 +18,14 @@ import '../domain/take_on_repository.dart';
 final takeOnRepositoryProvider = Provider<TakeOnRepository>(
   (ref) => SupabaseTakeOnRepository(ref.watch(selectedWorkspaceClientProvider)),
 );
+
+/// Reads a file on the person's device.
+final takeOnChooserProvider = Provider<TakeOnChooser>(
+  (ref) => TakeOnChooser(ref.watch(pickedFileLimitProvider(PickedFileKind.takeOn))),
+);
+
+/// Hands a file over to the server.
+final takeOnHandOverProvider = Provider<TakeOnHandOver>((ref) => TakeOnHandOver(ref.watch(takeOnRepositoryProvider)));
 
 /// The files of a business by its id, the newest first.
 final takeOnBatchesProvider = FutureProvider.autoDispose.family<List<TakeOnBatch>, String>(

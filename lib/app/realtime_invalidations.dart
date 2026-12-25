@@ -24,6 +24,7 @@ import '../features/plan/providers/realtime_invalidations.dart';
 import '../features/projects/providers/realtime_invalidations.dart';
 import '../features/reservations/providers/realtime_invalidations.dart';
 import '../features/stock/providers/realtime_invalidations.dart';
+import '../features/take_on/providers/realtime_invalidations.dart';
 import '../features/workspace/providers/realtime_invalidations.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 
@@ -54,6 +55,7 @@ final InvalidationRegistry realtimeInvalidationRegistry = InvalidationRegistry([
   ...projectsInvalidations,
   ...reservationsInvalidations,
   ...stockInvalidations,
+  ...takeOnInvalidations,
   ...workspaceInvalidations,
 ]);
 

@@ -62578,6 +62578,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabPlan => 'Plan';
 
   @override
+  String takeOnAndMore(String shown) {
+    return 'and $shown more';
+  }
+
+  @override
+  String takeOnCellAt(String row, String title) {
+    return 'row $row, $title';
+  }
+
+  @override
+  String takeOnCellEmpty(String row, String title) {
+    return 'Row $row, $title';
+  }
+
+  @override
+  String takeOnCellSays(String row, String title, String text) {
+    return 'Row $row, $title: $text';
+  }
+
+  @override
+  String takeOnCheckLines(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Check $shown lines',
+      one: 'Check $shown line',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnCheckTitle => 'Check this file';
+
+  @override
+  String get takeOnChoose => 'Choose a file';
+
+  @override
+  String get takeOnChooseOther => 'Choose another file';
+
+  @override
+  String takeOnColumnAt(String letter, String title) {
+    return 'Column $letter: $title';
+  }
+
+  @override
   String get takeOnColumnKey => 'Number in the old system';
 
   @override
@@ -62597,6 +62642,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get takeOnColumnUnitCost => 'Cost per piece before VAT';
+
+  @override
+  String takeOnColumnUntitled(String letter) {
+    return 'Column $letter, without a title';
+  }
+
+  @override
+  String get takeOnDamaged =>
+      'This file is damaged or incomplete. Open it in your spreadsheet, save it under a new name and choose the new file. If it does not open there either, export it once more from the old system.';
 
   @override
   String get takeOnExampleItem => 'Chair';
@@ -62633,6 +62687,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'The file has more lines than are taken at once. Split it.';
 
   @override
+  String takeOnFileTooManyOf(String rows, String max) {
+    return 'The file has $rows lines, and at most $max are taken at once. Split it into several files.';
+  }
+
+  @override
   String get takeOnFileUnchecked =>
       'Some lines of this file are not checked yet.';
 
@@ -62656,6 +62715,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get takeOnFilesTitle => 'Files brought so far';
+
+  @override
+  String takeOnHeadings(String row) {
+    return 'Row $row was read as the titles of the columns, and they do not fit. Use the titles of the template, save the file and choose it again.';
+  }
+
+  @override
+  String get takeOnHeadingsMissing => 'This column is missing:';
+
+  @override
+  String get takeOnHeadingsRepeated =>
+      'These columns are there twice. Keep one of each:';
+
+  @override
+  String get takeOnHeadingsUnknown =>
+      'These columns are not known here. Rename or delete them:';
 
   @override
   String get takeOnHoldsCustomers =>
@@ -62696,6 +62771,143 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get takeOnKindUnknown => 'Other data';
+
+  @override
+  String takeOnListMore(String list, String shown) {
+    return '$list and $shown more';
+  }
+
+  @override
+  String get takeOnLostDigits =>
+      'Your spreadsheet has cut these long numbers short. Set the column to text, enter the numbers again, save the file and choose it again.';
+
+  @override
+  String get takeOnLostError =>
+      'The formula in these cells shows an error. Correct it or write the value there yourself, save the file and choose it again.';
+
+  @override
+  String get takeOnLostNoResult =>
+      'These cells hold a formula, and its result is not in the file. Open the file in your spreadsheet, save it there and choose it again.';
+
+  @override
+  String get takeOnMixed =>
+      'Some numbers have a decimal point, others a decimal comma, and for some it cannot be told which. Write them all the same way, save the file and choose it again.';
+
+  @override
+  String get takeOnMixedCommas => 'With a decimal comma:';
+
+  @override
+  String get takeOnMixedOpen => 'Could be read either way:';
+
+  @override
+  String get takeOnMixedPoints => 'With a decimal point:';
+
+  @override
+  String takeOnNeverDone(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The server does not get on: $shown lines are still open.',
+      one: 'The server does not get on: $shown line is still open.',
+    );
+    return '$_temp0 What is done stays. Try again later.';
+  }
+
+  @override
+  String get takeOnNoLines =>
+      'There is no line below the titles of the columns. Write one line for each entry, save the file and choose it again.';
+
+  @override
+  String get takeOnNoLinesSheets =>
+      'The first sheet has no line below the titles, and only the first one is read. Move the right sheet to the front, save the file and choose it again. These sheets hold something:';
+
+  @override
+  String get takeOnNoTable =>
+      'This file is not a table. Save your table as an Excel workbook (.xlsx) or as CSV and choose that file.';
+
+  @override
+  String get takeOnNotReached =>
+      'The connection was lost. Try again: it goes on where it stopped, and nothing is added twice.';
+
+  @override
+  String get takeOnOldOrLocked =>
+      'This file has a password, or it was made by Excel 2003 or older. Open it in your spreadsheet, remove the password, save it as an Excel workbook (.xlsx) and choose that file.';
+
+  @override
+  String takeOnOpenQuote(String row) {
+    return 'In row $row a quotation mark opens and is never closed, so what comes after it cannot be told apart. Delete it or add the missing one, save the file and choose it again.';
+  }
+
+  @override
+  String takeOnReadDecimals(
+    int count,
+    String shown,
+    String example,
+    String place,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$shown numbers are written like $example ($place). They are read as in your number format, with three decimals.',
+      one:
+          '$example ($place) is read as a number with three decimals, as in your number format.',
+    );
+    return '$_temp0 If that is wrong, save the table as an Excel workbook (.xlsx) and choose that file.';
+  }
+
+  @override
+  String takeOnReadLines(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown lines',
+      one: '$shown line',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnReadNotes(int count, String rows) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Rows $rows are notes and are not read.',
+      one: 'Row $rows is a note and is not read.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnReadSheets(int count, String sheets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Other sheets hold something and are not read: $sheets. To bring them as well, save each as a file of its own.',
+      one:
+          'Another sheet holds something and is not read: $sheets. To bring it as well, save it as a file of its own.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnReadThousands(
+    int count,
+    String shown,
+    String example,
+    String place,
+    String plain,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$shown numbers are written like $example ($place). They are read as in your number format: $example is $plain.',
+      one: '$example ($place) is read as $plain, as in your number format.',
+    );
+    return '$_temp0 If that is wrong, save the table as an Excel workbook (.xlsx) and choose that file.';
+  }
 
   @override
   String get takeOnReasonItemUnknown =>
@@ -62849,6 +63061,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get takeOnTitleShort => 'From a file';
+
+  @override
+  String get takeOnTooLarge =>
+      'This file is larger than is read at once. Split the table into several files and choose them one after the other.';
+
+  @override
+  String get takeOnUnknownLetters =>
+      'The accents and umlauts in this file cannot be told for certain, because an old program wrote it. Open it in your spreadsheet, see that the names are right, save it as an Excel workbook (.xlsx) and choose that file.';
 
   @override
   String get takeOnValuesGoneNote =>

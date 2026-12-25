@@ -96554,6 +96554,60 @@ abstract class AppLocalizations {
   /// **'Plan'**
   String get tabPlan;
 
+  /// the last entry of a list that names only the first ones
+  ///
+  /// In en, this message translates to:
+  /// **'and {shown} more'**
+  String takeOnAndMore(String shown);
+
+  /// names a cell of the person's table inside a sentence, by its row and the title of its column
+  ///
+  /// In en, this message translates to:
+  /// **'row {row}, {title}'**
+  String takeOnCellAt(String row, String title);
+
+  /// an entry of a list of cells whose content is not in the file: the row and the title of the column
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}, {title}'**
+  String takeOnCellEmpty(String row, String title);
+
+  /// an entry of a list of cells: the row, the title of the column, and what the cell says
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}, {title}: {text}'**
+  String takeOnCellSays(String row, String title, String text);
+
+  /// main button of the task about a chosen file: hands its lines over so that they are checked
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Check {shown} line} other{Check {shown} lines}}'**
+  String takeOnCheckLines(int count, String shown);
+
+  /// title of the task that says what was read from a chosen file
+  ///
+  /// In en, this message translates to:
+  /// **'Check this file'**
+  String get takeOnCheckTitle;
+
+  /// button on the card of a kind: opens the choice of a file
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file'**
+  String get takeOnChoose;
+
+  /// button of the task about a chosen file: choose another one instead
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another file'**
+  String get takeOnChooseOther;
+
+  /// an entry of a list of columns: the letter over it in the spreadsheet, and its title
+  ///
+  /// In en, this message translates to:
+  /// **'Column {letter}: {title}'**
+  String takeOnColumnAt(String letter, String title);
+
   /// title of the column with the number a record had in the software used before
   ///
   /// In en, this message translates to:
@@ -96595,6 +96649,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cost per piece before VAT'**
   String get takeOnColumnUnitCost;
+
+  /// an entry of a list of columns: one with values and without a title
+  ///
+  /// In en, this message translates to:
+  /// **'Column {letter}, without a title'**
+  String takeOnColumnUntitled(String letter);
+
+  /// a chosen file breaks off or contradicts itself
+  ///
+  /// In en, this message translates to:
+  /// **'This file is damaged or incomplete. Open it in your spreadsheet, save it under a new name and choose the new file. If it does not open there either, export it once more from the old system.'**
+  String get takeOnDamaged;
 
   /// the name of an item in the example line of a template
   ///
@@ -96650,6 +96716,12 @@ abstract class AppLocalizations {
   /// **'The file has more lines than are taken at once. Split it.'**
   String get takeOnFileTooMany;
 
+  /// the server refuses a file with too many lines and names how many it takes
+  ///
+  /// In en, this message translates to:
+  /// **'The file has {rows} lines, and at most {max} are taken at once. Split it into several files.'**
+  String takeOnFileTooManyOf(String rows, String max);
+
   /// why a call is refused: adding before every line is checked
   ///
   /// In en, this message translates to:
@@ -96691,6 +96763,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Files brought so far'**
   String get takeOnFilesTitle;
+
+  /// the titles of the columns of a chosen file do not fit; lists of the columns follow
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row} was read as the titles of the columns, and they do not fit. Use the titles of the template, save the file and choose it again.'**
+  String takeOnHeadings(String row);
+
+  /// heading over the title of the column a chosen file cannot be without
+  ///
+  /// In en, this message translates to:
+  /// **'This column is missing:'**
+  String get takeOnHeadingsMissing;
+
+  /// heading over the columns of a chosen file that name the same column a second time
+  ///
+  /// In en, this message translates to:
+  /// **'These columns are there twice. Keep one of each:'**
+  String get takeOnHeadingsRepeated;
+
+  /// heading over the columns of a chosen file that are not known
+  ///
+  /// In en, this message translates to:
+  /// **'These columns are not known here. Rename or delete them:'**
+  String get takeOnHeadingsUnknown;
 
   /// what a file of customers holds
   ///
@@ -96745,6 +96841,137 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other data'**
   String get takeOnKindUnknown;
+
+  /// a list inside a sentence that names only the first ones
+  ///
+  /// In en, this message translates to:
+  /// **'{list} and {shown} more'**
+  String takeOnListMore(String list, String shown);
+
+  /// sentence over the cells with a long number the spreadsheet has cut short
+  ///
+  /// In en, this message translates to:
+  /// **'Your spreadsheet has cut these long numbers short. Set the column to text, enter the numbers again, save the file and choose it again.'**
+  String get takeOnLostDigits;
+
+  /// sentence over the cells whose formula shows an error
+  ///
+  /// In en, this message translates to:
+  /// **'The formula in these cells shows an error. Correct it or write the value there yourself, save the file and choose it again.'**
+  String get takeOnLostError;
+
+  /// sentence over the cells with a formula whose result is not in the chosen file
+  ///
+  /// In en, this message translates to:
+  /// **'These cells hold a formula, and its result is not in the file. Open the file in your spreadsheet, save it there and choose it again.'**
+  String get takeOnLostNoResult;
+
+  /// a chosen file has numbers with both decimal signs, and some that could be read either way; lists of the cells follow
+  ///
+  /// In en, this message translates to:
+  /// **'Some numbers have a decimal point, others a decimal comma, and for some it cannot be told which. Write them all the same way, save the file and choose it again.'**
+  String get takeOnMixed;
+
+  /// heading over the numbers with a decimal comma
+  ///
+  /// In en, this message translates to:
+  /// **'With a decimal comma:'**
+  String get takeOnMixedCommas;
+
+  /// heading over the numbers that could be read either way
+  ///
+  /// In en, this message translates to:
+  /// **'Could be read either way:'**
+  String get takeOnMixedOpen;
+
+  /// heading over the numbers with a decimal point
+  ///
+  /// In en, this message translates to:
+  /// **'With a decimal point:'**
+  String get takeOnMixedPoints;
+
+  /// the server stopped making progress with the lines of a file
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{The server does not get on: {shown} line is still open.} other{The server does not get on: {shown} lines are still open.}} What is done stays. Try again later.'**
+  String takeOnNeverDone(int count, String shown);
+
+  /// a chosen file has no line below the titles
+  ///
+  /// In en, this message translates to:
+  /// **'There is no line below the titles of the columns. Write one line for each entry, save the file and choose it again.'**
+  String get takeOnNoLines;
+
+  /// the first sheet of a chosen workbook has no line, other sheets hold something: a list of their names follows
+  ///
+  /// In en, this message translates to:
+  /// **'The first sheet has no line below the titles, and only the first one is read. Move the right sheet to the front, save the file and choose it again. These sheets hold something:'**
+  String get takeOnNoLinesSheets;
+
+  /// a chosen file is a picture, a PDF, a web page or a document
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a table. Save your table as an Excel workbook (.xlsx) or as CSV and choose that file.'**
+  String get takeOnNoTable;
+
+  /// the server was not reached or its answer was lost while a file was handed over, checked or added
+  ///
+  /// In en, this message translates to:
+  /// **'The connection was lost. Try again: it goes on where it stopped, and nothing is added twice.'**
+  String get takeOnNotReached;
+
+  /// a chosen workbook is of Excel 2003 or older, or has a password
+  ///
+  /// In en, this message translates to:
+  /// **'This file has a password, or it was made by Excel 2003 or older. Open it in your spreadsheet, remove the password, save it as an Excel workbook (.xlsx) and choose that file.'**
+  String get takeOnOldOrLocked;
+
+  /// a quotation mark in a chosen text has no partner
+  ///
+  /// In en, this message translates to:
+  /// **'In row {row} a quotation mark opens and is never closed, so what comes after it cannot be told apart. Delete it or add the missing one, save the file and choose it again.'**
+  String takeOnOpenQuote(String row);
+
+  /// how numbers that could be read two ways are read: the sign in them is the decimal sign. example is such a number, place its cell
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{example} ({place}) is read as a number with three decimals, as in your number format.} other{{shown} numbers are written like {example} ({place}). They are read as in your number format, with three decimals.}} If that is wrong, save the table as an Excel workbook (.xlsx) and choose that file.'**
+  String takeOnReadDecimals(
+    int count,
+    String shown,
+    String example,
+    String place,
+  );
+
+  /// how many lines were read from a chosen file, behind the kind they are of
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{shown} line} other{{shown} lines}}'**
+  String takeOnReadLines(int count, String shown);
+
+  /// which rows of a chosen file are notes; rows is a list of row numbers
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Row {rows} is a note and is not read.} other{Rows {rows} are notes and are not read.}}'**
+  String takeOnReadNotes(int count, String rows);
+
+  /// which other sheets of a chosen workbook hold something and are not read; sheets is a list of their names
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Another sheet holds something and is not read: {sheets}. To bring it as well, save it as a file of its own.} other{Other sheets hold something and are not read: {sheets}. To bring them as well, save each as a file of its own.}}'**
+  String takeOnReadSheets(int count, String sheets);
+
+  /// how numbers that could be read two ways are read: the sign in them separates thousands. example is such a number, plain the same without the sign, place its cell
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{example} ({place}) is read as {plain}, as in your number format.} other{{shown} numbers are written like {example} ({place}). They are read as in your number format: {example} is {plain}.}} If that is wrong, save the table as an Excel workbook (.xlsx) and choose that file.'**
+  String takeOnReadThousands(
+    int count,
+    String shown,
+    String example,
+    String place,
+    String plain,
+  );
 
   /// why a line of stock is refused: its item is not known
   ///
@@ -96919,6 +97146,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From a file'**
   String get takeOnTitleShort;
+
+  /// a chosen file has more bytes, rows or columns than are read
+  ///
+  /// In en, this message translates to:
+  /// **'This file is larger than is read at once. Split the table into several files and choose them one after the other.'**
+  String get takeOnTooLarge;
+
+  /// a chosen text was written by an old program: its accents and umlauts cannot be told apart
+  ///
+  /// In en, this message translates to:
+  /// **'The accents and umlauts in this file cannot be told for certain, because an old program wrote it. Open it in your spreadsheet, see that the names are right, save it as an Excel workbook (.xlsx) and choose that file.'**
+  String get takeOnUnknownLetters;
 
   /// a note in the file of refused lines when the values were deleted after the days they are kept
   ///

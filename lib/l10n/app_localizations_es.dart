@@ -63060,6 +63060,51 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tabPlan => 'Plano';
 
   @override
+  String takeOnAndMore(String shown) {
+    return 'y $shown más';
+  }
+
+  @override
+  String takeOnCellAt(String row, String title) {
+    return 'fila $row, $title';
+  }
+
+  @override
+  String takeOnCellEmpty(String row, String title) {
+    return 'Fila $row, $title';
+  }
+
+  @override
+  String takeOnCellSays(String row, String title, String text) {
+    return 'Fila $row, $title: $text';
+  }
+
+  @override
+  String takeOnCheckLines(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Comprobar $shown líneas',
+      one: 'Comprobar $shown línea',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnCheckTitle => 'Comprobar este archivo';
+
+  @override
+  String get takeOnChoose => 'Elegir un archivo';
+
+  @override
+  String get takeOnChooseOther => 'Elegir otro archivo';
+
+  @override
+  String takeOnColumnAt(String letter, String title) {
+    return 'Columna $letter: $title';
+  }
+
+  @override
   String get takeOnColumnKey => 'Número en el sistema anterior';
 
   @override
@@ -63079,6 +63124,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get takeOnColumnUnitCost => 'Coste por unidad sin IVA';
+
+  @override
+  String takeOnColumnUntitled(String letter) {
+    return 'Columna $letter, sin título';
+  }
+
+  @override
+  String get takeOnDamaged =>
+      'Este archivo está dañado o incompleto. Ábralo en su hoja de cálculo, guárdelo con otro nombre y elija el archivo nuevo. Si tampoco se abre ahí, expórtelo otra vez del sistema anterior.';
 
   @override
   String get takeOnExampleItem => 'Silla';
@@ -63115,6 +63169,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'El archivo tiene más líneas de las que se admiten a la vez. Divídalo.';
 
   @override
+  String takeOnFileTooManyOf(String rows, String max) {
+    return 'El archivo tiene $rows líneas y se admiten $max como máximo a la vez. Divídalo en varios archivos.';
+  }
+
+  @override
   String get takeOnFileUnchecked =>
       'Algunas líneas de este archivo aún no se han comprobado.';
 
@@ -63134,10 +63193,26 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los valores de este archivo ya no se conservan. Impórtelo de nuevo.';
 
   @override
-  String get takeOnFilesNone => 'Todavía no se ha enviado ningún archivo.';
+  String get takeOnFilesNone => 'Todavía no se ha importado ningún archivo.';
 
   @override
-  String get takeOnFilesTitle => 'Archivos enviados hasta ahora';
+  String get takeOnFilesTitle => 'Archivos importados hasta ahora';
+
+  @override
+  String takeOnHeadings(String row) {
+    return 'La fila $row se leyó como los títulos de las columnas, y no coinciden. Use los títulos de la plantilla, guarde el archivo y elíjalo de nuevo.';
+  }
+
+  @override
+  String get takeOnHeadingsMissing => 'Falta esta columna:';
+
+  @override
+  String get takeOnHeadingsRepeated =>
+      'Estas columnas están repetidas. Deje solo una de cada:';
+
+  @override
+  String get takeOnHeadingsUnknown =>
+      'Estas columnas no se conocen aquí. Cámbieles el nombre o bórrelas:';
 
   @override
   String get takeOnHoldsCustomers =>
@@ -63178,6 +63253,143 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get takeOnKindUnknown => 'Otros datos';
+
+  @override
+  String takeOnListMore(String list, String shown) {
+    return '$list y $shown más';
+  }
+
+  @override
+  String get takeOnLostDigits =>
+      'Su hoja de cálculo ha acortado estos números largos. Ponga la columna como texto, escriba los números otra vez, guarde el archivo y elíjalo de nuevo.';
+
+  @override
+  String get takeOnLostError =>
+      'La fórmula de estas celdas muestra un error. Corríjala o escriba usted el valor, guarde el archivo y elíjalo de nuevo.';
+
+  @override
+  String get takeOnLostNoResult =>
+      'Estas celdas tienen una fórmula cuyo resultado no está en el archivo. Abra el archivo en su hoja de cálculo, guárdelo ahí y elíjalo de nuevo.';
+
+  @override
+  String get takeOnMixed =>
+      'Unos números llevan punto decimal, otros coma decimal, y en algunos no se puede saber. Escríbalos todos igual, guarde el archivo y elíjalo de nuevo.';
+
+  @override
+  String get takeOnMixedCommas => 'Con coma decimal:';
+
+  @override
+  String get takeOnMixedOpen => 'Se pueden leer de dos maneras:';
+
+  @override
+  String get takeOnMixedPoints => 'Con punto decimal:';
+
+  @override
+  String takeOnNeverDone(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'El servidor no avanza: quedan $shown líneas pendientes.',
+      one: 'El servidor no avanza: queda $shown línea pendiente.',
+    );
+    return '$_temp0 Lo hecho se conserva. Inténtelo más tarde.';
+  }
+
+  @override
+  String get takeOnNoLines =>
+      'No hay ninguna línea debajo de los títulos de las columnas. Escriba una línea por ficha, guarde el archivo y elíjalo de nuevo.';
+
+  @override
+  String get takeOnNoLinesSheets =>
+      'La primera hoja no tiene ninguna línea debajo de los títulos, y solo se lee la primera. Ponga la hoja correcta en primer lugar, guarde el archivo y elíjalo de nuevo. Estas hojas contienen datos:';
+
+  @override
+  String get takeOnNoTable =>
+      'Este archivo no es una tabla. Guarde su tabla como libro de Excel (.xlsx) o como CSV y elija ese archivo.';
+
+  @override
+  String get takeOnNotReached =>
+      'Se perdió la conexión. Inténtelo de nuevo: continúa donde se detuvo y nada se importa dos veces.';
+
+  @override
+  String get takeOnOldOrLocked =>
+      'Este archivo tiene contraseña o es de Excel 2003 o anterior. Ábralo en su hoja de cálculo, quite la contraseña, guárdelo como libro de Excel (.xlsx) y elija ese archivo.';
+
+  @override
+  String takeOnOpenQuote(String row) {
+    return 'En la fila $row se abren unas comillas que nunca se cierran, y lo que sigue no se puede separar. Bórrelas o añada las que faltan, guarde el archivo y elíjalo de nuevo.';
+  }
+
+  @override
+  String takeOnReadDecimals(
+    int count,
+    String shown,
+    String example,
+    String place,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$shown números están escritos como $example ($place). Se leen según su formato de números, con tres decimales.',
+      one:
+          '$example ($place) se lee como un número con tres decimales, según su formato de números.',
+    );
+    return '$_temp0 Si no es correcto, guarde la tabla como libro de Excel (.xlsx) y elija ese archivo.';
+  }
+
+  @override
+  String takeOnReadLines(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown líneas',
+      one: '$shown línea',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnReadNotes(int count, String rows) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Las filas $rows son notas y no se leen.',
+      one: 'La fila $rows es una nota y no se lee.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnReadSheets(int count, String sheets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Otras hojas contienen datos y no se leen: $sheets. Para importarlas también, guarde cada una en un archivo aparte.',
+      one:
+          'Otra hoja contiene datos y no se lee: $sheets. Para importarla también, guárdela en un archivo aparte.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnReadThousands(
+    int count,
+    String shown,
+    String example,
+    String place,
+    String plain,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$shown números están escritos como $example ($place). Se leen según su formato de números: $example es $plain.',
+      one: '$example ($place) se lee como $plain, según su formato de números.',
+    );
+    return '$_temp0 Si no es correcto, guarde la tabla como libro de Excel (.xlsx) y elija ese archivo.';
+  }
 
   @override
   String get takeOnReasonItemUnknown =>
@@ -63332,6 +63544,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get takeOnTitleShort => 'Importar';
+
+  @override
+  String get takeOnTooLarge =>
+      'Este archivo es más grande de lo que se lee de una vez. Reparta la tabla en varios archivos y elíjalos uno tras otro.';
+
+  @override
+  String get takeOnUnknownLetters =>
+      'Los acentos de este archivo no se reconocen con seguridad, porque lo escribió un programa antiguo. Ábralo en su hoja de cálculo, compruebe que los nombres son correctos, guárdelo como libro de Excel (.xlsx) y elija ese archivo.';
 
   @override
   String get takeOnValuesGoneNote =>
