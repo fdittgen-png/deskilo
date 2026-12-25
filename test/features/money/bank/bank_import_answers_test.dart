@@ -229,6 +229,12 @@ void main() {
       // The statement just imported is chosen by itself: its three movements, each with where it stands.
       expect(find.byKey(const ValueKey('bank-page-map')).hitTestable(), findsOneWidget);
       expect(find.text('2 · Map the movements').hitTestable(), findsOneWidget);
+      // What the statement says about itself stands on top, so a phone reaches the last movement by scrolling.
+      expect(find.byKey(const ValueKey('bank-check')).hitTestable(), findsOneWidget);
+      if (size != _desk) {
+        await tester.drag(find.byKey(const ValueKey('bank-check')), const Offset(0, -300));
+        await tester.pumpAndSettle();
+      }
       expect(find.textContaining('PRLV SEPA ENERGIE PLUS'), findsOneWidget);
       expect(find.textContaining('To match'), findsNWidgets(2), reason: 'the two movements of money in');
       expect(find.textContaining('Money out, to reconcile'), findsOneWidget);
