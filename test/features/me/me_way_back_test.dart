@@ -7,6 +7,7 @@ import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/which_me.dart';
 import 'me_app.dart';
 
 /// A phone and a desk.
@@ -18,7 +19,7 @@ void main() {
 
     for (final link in const ['/me/formats', '/p/user-9']) {
       testWidgets('at $width: $link opened by a link has a way back, and it leads to Me', (tester) async {
-        final router = await pumpMeApp(tester, size: size);
+        final router = await pumpMeApp(tester, size: size, extraOverrides: [oldMe()]);
         expect(await goTo(tester, router, link), link);
 
         final back = find.byType(PageBackButton);
@@ -43,7 +44,7 @@ void main() {
     });
 
     testWidgets('at $width: a page opened over another one goes back to that one', (tester) async {
-      final router = await pumpMeApp(tester, size: size);
+      final router = await pumpMeApp(tester, size: size, extraOverrides: [oldMe()]);
       await goTo(tester, router, '/me?tab=discover');
       await pushTo(tester, router, '/p/user-9');
       expect(find.byType(PageBackButton), findsNothing, reason: 'the page below is its way back');

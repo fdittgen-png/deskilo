@@ -25,6 +25,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/mouse.dart';
+import '../../helpers/which_me.dart';
 
 const other = 'https://other.example';
 
@@ -86,6 +87,7 @@ Future<void> pumpInbox(
             ),
           ],
         ),
+        newMe(),
         ...extraOverrides,
       ],
       child: MaterialApp.router(

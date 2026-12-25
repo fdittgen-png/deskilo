@@ -13,13 +13,14 @@ import 'package:go_router/go_router.dart';
 import '../../helpers/fake_pref_stores.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/open_my_account.dart';
+import '../../helpers/which_me.dart';
 
 Future<void> _pump(WidgetTester tester,
     {required bool web, required InMemoryNavigationStyleStore store}) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        ...standardTestOverrides(navigationStyle: store),
+        ...standardTestOverrides(navigationStyle: store), newMe(),
         platformIsWebProvider.overrideWithValue(web),
       ],
       child: const DeskiloApp(),

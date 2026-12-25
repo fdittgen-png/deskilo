@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/which_me.dart';
 import 'me_app.dart';
 
 void main() {
@@ -16,6 +17,7 @@ void main() {
       final router = await pumpMeApp(
         tester,
         workspace: FakeWorkspaceRepository(workspaces: []),
+        extraOverrides: [oldMe()],
       );
       for (final tab in ['discover', 'messages']) {
         await tester.tap(find.byKey(ValueKey('me-tab-$tab')));
@@ -65,6 +67,7 @@ void main() {
       final router = await pumpMeApp(
         tester,
         workspace: FakeWorkspaceRepository(workspaces: []),
+        extraOverrides: [oldMe()],
       );
       expect(router.state.uri.queryParameters['tab'], tab.wire);
       expect(
@@ -78,6 +81,7 @@ void main() {
     final router = await pumpMeApp(
       tester,
       workspace: FakeWorkspaceRepository(workspaces: []),
+      extraOverrides: [oldMe()],
     );
     await goTo(tester, router, '/me?tab=unknown');
     expect(find.byKey(const ValueKey('me-home-empty')), findsOneWidget);

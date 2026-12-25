@@ -18,6 +18,7 @@ import '../../helpers/country_lookup.dart';
 import '../../helpers/fake_profile_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/open_my_account.dart';
+import '../../helpers/which_me.dart';
 
 Future<void> pumpSettings(
   WidgetTester tester,
@@ -28,7 +29,7 @@ Future<void> pumpSettings(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
-      overrides: standardTestOverrides(profile: profile),
+      overrides: [...standardTestOverrides(profile: profile), newMe()],
       child: const DeskiloApp(),
     ),
   );
@@ -41,6 +42,7 @@ Future<void> openForm(WidgetTester tester) async {
   await tester.scrollUntilVisible(
     find.byKey(const ValueKey('settings-personal-info')),
     120,
+    scrollable: accountScrollable(),
   );
   // The tile's centre is its help dot (which opens the guide); the
   // leading icon is the tile itself — brought fully into view, since a tile
@@ -71,6 +73,7 @@ void main() {
       await tester.scrollUntilVisible(
         find.byKey(const ValueKey('settings-personal-info')),
         120,
+        scrollable: accountScrollable(),
       );
       expect(find.text('Not filled in yet'), findsOneWidget);
       await openForm(tester);
@@ -121,6 +124,7 @@ void main() {
       await tester.scrollUntilVisible(
         find.byKey(const ValueKey('settings-personal-info')),
         120,
+        scrollable: accountScrollable(),
       );
       expect(find.text('Not filled in yet'), findsNothing);
       // #912 — the company leads, the person follows it.

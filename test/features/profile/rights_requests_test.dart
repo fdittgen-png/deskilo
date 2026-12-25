@@ -19,6 +19,7 @@ import '../../helpers/fake_profile_repository.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/open_my_account.dart';
+import '../../helpers/which_me.dart';
 
 Future<FakeProfileRepository> _pump(WidgetTester tester, {Size size = const Size(800, 2400)}) async {
   final profile = FakeProfileRepository(
@@ -35,10 +36,10 @@ Future<FakeProfileRepository> _pump(WidgetTester tester, {Size size = const Size
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
-      overrides: standardTestOverrides(
+      overrides: [...standardTestOverrides(
         profile: profile,
         floorPlan: FakeFloorPlanRepository()..seedSmallPlan(),
-      ),
+      ), newMe()],
       child: const DeskiloApp(),
     ),
   );

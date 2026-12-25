@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/which_me.dart';
 import 'me_app.dart';
 
 /// Lets the first business of [repo] open on its plan: it has no calendar, which its people would start on.
@@ -52,6 +53,7 @@ void main() {
           tester,
           workspace: repo,
           extraOverrides: [
+            oldMe(),
             if (delayed)
               currentWorkspaceProvider.overrideWith((ref) async {
                 final id = await ref.watch(activeWorkspaceIdProvider.future);
@@ -102,6 +104,7 @@ void main() {
       tester,
       workspace: repo,
       extraOverrides: [
+        oldMe(),
         currentWorkspaceProvider.overrideWith((ref) async {
           final id = await ref.watch(activeWorkspaceIdProvider.future);
           if (id == 'ws-2') await targetReady.future;

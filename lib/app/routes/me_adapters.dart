@@ -53,6 +53,13 @@ String? personalShellAddressOf(Uri uri) {
   return null;
 }
 
+/// Whether a person who stands at [here] has arrived at the page [asked] names: at that path, or at the one the other Me
+/// holds the same page under. An old address leads on to its new one, and the other way round.
+bool arrivedAt(Uri here, Uri asked) {
+  String pathOf(Uri uri) => Uri.parse(personalShellAddressOf(uri) ?? uri.path).path;
+  return here.path == asked.path || pathOf(here) == pathOf(asked);
+}
+
 /// [path] with [query], or [path] alone when there is nothing to carry.
 String withQuery(String path, Map<String, String> query) =>
     Uri(path: path, queryParameters: query.isEmpty ? null : query).toString();

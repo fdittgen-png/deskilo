@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/open_my_account.dart';
+import '../../helpers/which_me.dart';
 
 /// In-memory [ThemeStore] so widget tests never touch SharedPreferences.
 class InMemoryThemeStore implements ThemeStore {
@@ -43,7 +44,7 @@ Future<void> pumpSettings(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        ...standardTestOverrides(),
+        ...standardTestOverrides(), newMe(),
         themeStoreProvider.overrideWithValue(store),
         localeStoreProvider.overrideWithValue(_InMemoryLocaleStore()),
       ],

@@ -235,12 +235,12 @@
 17 test/features/workspace/invitation_journey_test.dart
 16 test/features/workspace/invitation_test.dart
 13 test/features/workspace/kiosk_devices_screen_test.dart
-15 test/features/workspace/member_join_validation_test.dart
+14 test/features/workspace/member_join_validation_test.dart
 32 test/features/workspace/member_note_flow_test.dart
 13 test/features/workspace/member_notes_test.dart
 18 test/features/workspace/member_roles_card_test.dart
 18 test/features/workspace/my_badge_test.dart
-39 test/features/workspace/onboarding_flow_test.dart
+36 test/features/workspace/onboarding_flow_test.dart
 16 test/features/workspace/onboarding_handoff_test.dart
 19 test/features/workspace/organisation_sheet_test.dart
 25 test/features/workspace/process_overview_test.dart
@@ -250,7 +250,7 @@
 17 test/features/workspace/template_capability_search_test.dart
 11 test/features/workspace/template_discovery_journey_test.dart
 10 test/features/workspace/template_results_export_test.dart
-15 test/features/workspace/workspace_code_test.dart
+14 test/features/workspace/workspace_code_test.dart
 34 test/features/workspace/workspace_library_test.dart
 12 test/features/workspace/workspace_readiness_test.dart
 49 test/features/workspace/workspace_settings_screen_test.dart
@@ -258,4 +258,4 @@
 15 test/features/workspace/workspace_xml_import_screen_test.dart
 11 test/ux/demo_me_studio_journey_test.dart
 14 test/ux/first_booking_journey_test.dart
-11 test/ux/journey_contracts_test.dart
+10 test/ux/journey_contracts_test.dart

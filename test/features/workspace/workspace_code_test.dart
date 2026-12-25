@@ -12,12 +12,13 @@ import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/settings_sections.dart';
+import '../../helpers/which_me.dart';
 
 Future<FakeWorkspaceRepository> pumpWorkspaceCode(WidgetTester tester) async {
   final workspace = FakeWorkspaceRepository.withWorkspace();
   await tester.pumpWidget(
     ProviderScope(
-      overrides: standardTestOverrides(workspace: workspace),
+      overrides: [...standardTestOverrides(workspace: workspace), newMe()],
       child: const DeskiloApp(),
     ),
   );
@@ -149,7 +150,7 @@ void main() {
       );
     await tester.pumpWidget(
       ProviderScope(
-        overrides: standardTestOverrides(workspace: workspace),
+        overrides: [...standardTestOverrides(workspace: workspace), newMe()],
         child: const DeskiloApp(),
       ),
     );
@@ -165,15 +166,14 @@ void main() {
       (tester) async {
     await tester.pumpWidget(
       ProviderScope(
-        overrides: standardTestOverrides(
+        overrides: [...standardTestOverrides(
           workspace: FakeWorkspaceRepository(),
-        ),
+        ), newMe()],
         child: const DeskiloApp(),
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('me-home-join')));
-    await tester.pumpAndSettle();
+    await tapWayToAPlace(tester, 'join');
 
     expect(find.text('Scan QR code'), findsOneWidget);
   });

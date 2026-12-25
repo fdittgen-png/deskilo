@@ -19,6 +19,7 @@ import '../../helpers/fake_floor_plan_repository.dart';
 import '../../helpers/fake_profile_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/open_my_account.dart';
+import '../../helpers/which_me.dart';
 
 RightsRequest _seed(String id, {String status = 'received'}) => RightsRequest(
   id: id,
@@ -62,12 +63,12 @@ Future<FakeProfileRepository> _pump(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
-      overrides: standardTestOverrides(
+      overrides: [...standardTestOverrides(
         profile: profile,
         workspace: workspace,
         calendar: FakeCalendarRepository(),
         floorPlan: FakeFloorPlanRepository()..seedSmallPlan(),
-      ),
+      ), newMe()],
       child: const DeskiloApp(),
     ),
   );
