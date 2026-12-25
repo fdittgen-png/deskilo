@@ -12,6 +12,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/adaptive/task_choice.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
@@ -22,7 +24,7 @@ import '../bank_labels.dart';
 
 /// #5136 L6 -- the payout [line] is the arrival of; null when none is chosen.
 Future<PayoutCandidate?> showBankPayoutDialog(BuildContext context, StoredBankLine line) =>
-    showAppDialog<PayoutCandidate>(context: context, builder: (_) => _BankPayoutDialog(line: line));
+    showTask<PayoutCandidate>(context, size: TaskSize.beside, builder: (_) => _BankPayoutDialog(line: line));
 
 class _BankPayoutDialog extends ConsumerStatefulWidget {
   const _BankPayoutDialog({required this.line});
@@ -55,37 +57,35 @@ class _BankPayoutDialogState extends ConsumerState<_BankPayoutDialog> {
       return identical(p, _suggested) ? '$line · ${l10n.bankPayoutSuggested(_window)}' : line;
     }
 
-    return AlertDialog(
-      title: Text(l10n.bankPayoutTitle),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(l10n.bankPayoutBody),
-            const FormGap.small(),
-            RadioGroup<String>(
-              key: const ValueKey('bank-payout-group'),
-              groupValue: _id,
-              onChanged: (v) => setState(() => _id = v),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  for (final p in widget.line.payoutCandidates)
-                    RadioListTile<String>(
-                      key: ValueKey('bank-payout-${p.id}'),
-                      value: p.id,
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(
-                        '${bankPayoutProviderLabel(p.provider)} · ${money.formatMinor(p.amountCents)}',
-                      ),
-                      subtitle: Text(what(p)),
+    return TaskChoice(
+      title: l10n.bankPayoutTitle,
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l10n.bankPayoutBody),
+          const FormGap.small(),
+          RadioGroup<String>(
+            key: const ValueKey('bank-payout-group'),
+            groupValue: _id,
+            onChanged: (v) => setState(() => _id = v),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final p in widget.line.payoutCandidates)
+                  RadioListTile<String>(
+                    key: ValueKey('bank-payout-${p.id}'),
+                    value: p.id,
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(
+                      '${bankPayoutProviderLabel(p.provider)} · ${money.formatMinor(p.amountCents)}',
                     ),
-                ],
-              ),
+                    subtitle: Text(what(p)),
+                  ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
       actions: [
         TextButton(
@@ -109,7 +109,7 @@ typedef BankSetAsideChoice = ({BankSetAsideKind kind, String note});
 /// Asks what a movement set aside is; null when the person keeps it. [note]: what was typed about it so far, which the
 /// dialog goes on writing in.
 Future<BankSetAsideChoice?> showBankSetAsideDialog(BuildContext context, {TextEditingController? note}) =>
-    showAppDialog<BankSetAsideChoice>(context: context, builder: (_) => _BankSetAsideDialog(note: note));
+    showTask<BankSetAsideChoice>(context, size: TaskSize.beside, builder: (_) => _BankSetAsideDialog(note: note));
 
 class _BankSetAsideDialog extends StatefulWidget {
   const _BankSetAsideDialog({this.note});
@@ -145,36 +145,34 @@ class _BankSetAsideDialogState extends State<_BankSetAsideDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return AlertDialog(
-      title: Text(l10n.bankSetAsideTitle),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(l10n.bankSetAsideBody),
-            const FormGap.small(),
-            AppDropdownField<BankSetAsideKind>(
-              key: const ValueKey('bank-set-aside-kind'),
-              label: l10n.bankSetAsideKindLabel,
-              value: _kind,
-              items: [for (final k in BankSetAsideKind.chosen) (k, bankSetAsideKindLabel(l10n, k))],
-              onChanged: (k) => setState(() {
-                _kind = k ?? _kind;
-                _error = null;
-              }),
-            ),
-            const FormGap.small(),
-            AppTextField(
-              key: const ValueKey('bank-set-aside-note'),
-              controller: _note,
-              label: l10n.bankSetAsideNoteLabel,
-              error: _error,
-              maxLines: 2,
-              maxLength: bankSetAsideNoteWidth,
-            ),
-          ],
-        ),
+    return TaskChoice(
+      title: l10n.bankSetAsideTitle,
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l10n.bankSetAsideBody),
+          const FormGap.small(),
+          AppDropdownField<BankSetAsideKind>(
+            key: const ValueKey('bank-set-aside-kind'),
+            label: l10n.bankSetAsideKindLabel,
+            value: _kind,
+            items: [for (final k in BankSetAsideKind.chosen) (k, bankSetAsideKindLabel(l10n, k))],
+            onChanged: (k) => setState(() {
+              _kind = k ?? _kind;
+              _error = null;
+            }),
+          ),
+          const FormGap.small(),
+          AppTextField(
+            key: const ValueKey('bank-set-aside-note'),
+            controller: _note,
+            label: l10n.bankSetAsideNoteLabel,
+            error: _error,
+            maxLines: 2,
+            maxLength: bankSetAsideNoteWidth,
+          ),
+        ],
       ),
       actions: [
         TextButton(

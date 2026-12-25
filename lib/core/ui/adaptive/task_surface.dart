@@ -41,7 +41,7 @@ import 'window_class.dart';
 export 'task_session.dart';
 
 /// The container a task is shown in.
-enum _TaskContainer { sheet, page, dialog, sidePanel, widePanel }
+enum _TaskContainer { sheet, page, dialog, sidePanel, halfPanel, widePanel }
 
 /// Around the body of a task that fills its container: its actions stand at the bottom of it, however short the rest is.
 class TaskFills extends InheritedWidget {
@@ -62,6 +62,9 @@ abstract final class TaskSurfaceMetrics {
 
   /// The width of the side panel at the desk.
   static const double sidePanelWidth = KitMetrics.taskPanelWidth;
+
+  /// The narrowest half of a tablet a task beside its list takes: the width of a phone, for which each task is made.
+  static const double halfPanelMinWidth = 360;
 
   /// The widest dialog of a form with a table of lines.
   static const double wideDialogMaxWidth = 960;
@@ -91,11 +94,12 @@ _TaskContainer _containerFor(TaskSize size, WindowClass windowClass) =>
       WindowClass.compact when size == TaskSize.review || size == TaskSize.question => _TaskContainer.page,
       _ when size == TaskSize.review => _TaskContainer.widePanel,
       WindowClass.compact => _TaskContainer.sheet,
+      WindowClass.medium when size == TaskSize.beside => _TaskContainer.halfPanel,
       WindowClass.medium => _TaskContainer.dialog,
       _ => switch (size) {
         TaskSize.short || TaskSize.wide || TaskSize.question => _TaskContainer.dialog,
         // A long task is a page (long_task_page.dart), never this route.
-        TaskSize.standard || TaskSize.review || TaskSize.long => _TaskContainer.sidePanel,
+        TaskSize.standard || TaskSize.beside || TaskSize.review || TaskSize.long => _TaskContainer.sidePanel,
       },
     };
 
@@ -234,9 +238,10 @@ class _TaskRoute<T> extends PopupRoute<T> {
   bool get barrierDismissible => true;
 
   @override
-  Color get barrierColor => container == _TaskContainer.sidePanel || container == _TaskContainer.widePanel
-      ? TaskSurfaceMetrics.sidePanelScrim
-      : TaskSurfaceMetrics.modalScrim;
+  Color get barrierColor => switch (container) {
+    _TaskContainer.sidePanel || _TaskContainer.halfPanel || _TaskContainer.widePanel => TaskSurfaceMetrics.sidePanelScrim,
+    _TaskContainer.sheet || _TaskContainer.page || _TaskContainer.dialog => TaskSurfaceMetrics.modalScrim,
+  };
 
   @override
   Duration get transitionDuration => TaskSurfaceMetrics.enter;
@@ -326,6 +331,10 @@ class _TaskPresenterState extends State<_TaskPresenter> {
         _TaskContainer.sheet => _sheet(body),
         _TaskContainer.dialog => _dialog(body),
         _TaskContainer.sidePanel => _sidePanel(body, width: TaskSurfaceMetrics.sidePanelWidth),
+        _TaskContainer.halfPanel => _sidePanel(
+          body,
+          width: math.max(TaskSurfaceMetrics.halfPanelMinWidth, MediaQuery.sizeOf(context).width / 2),
+        ),
         _TaskContainer.page => _page(body),
         _TaskContainer.widePanel => _sidePanel(
           TaskFills(child: body),

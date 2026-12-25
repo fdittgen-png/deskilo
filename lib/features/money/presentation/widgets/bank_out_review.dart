@@ -50,7 +50,7 @@ Future<BankOutAnswer?> showBankOutReview(
   bool canRecordBill = false,
 }) => showTask<BankOutAnswer>(
   context,
-  size: TaskSize.standard,
+  size: TaskSize.beside,
   builder: (_) => _BankOutReview(
     item: item,
     commands: commands,

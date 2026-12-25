@@ -29,7 +29,7 @@ Future<void> showBankEntryUndo(
   required BankEntryUndoing undoing,
 }) => showTask<void>(
   context,
-  size: TaskSize.standard,
+  size: TaskSize.beside,
   builder: (_) => _BankEntryUndo(line: line, entry: entry, undoing: undoing),
 );
 

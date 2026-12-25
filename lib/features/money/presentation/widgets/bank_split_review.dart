@@ -49,7 +49,7 @@ Future<BankReviewNext?> showBankSplitReview(
   bool offerOthers = false,
 }) => showTask<BankReviewNext>(
   context,
-  size: TaskSize.standard,
+  size: TaskSize.beside,
   builder: (_) => _BankSplitReview(item: item, commands: commands, page: page, proposed: proposed, offerOthers: offerOthers),
 );
 

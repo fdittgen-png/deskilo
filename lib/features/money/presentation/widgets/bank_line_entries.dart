@@ -9,8 +9,9 @@ import 'package:flutter/material.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/adaptive/task_choice.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/open_modal.dart';
 import '../../domain/bank/bank_records.dart';
 import '../bank_labels.dart' show bankEntryName;
 import 'bank_entry_undo.dart';
@@ -19,11 +20,16 @@ import 'bank_invoice_list.dart' show BankMovementFacts;
 /// The breakdown of [line], which carries entries and no invoice. Answers whether the person goes on with the rest of
 /// the movement; not when they left, or undid an entry.
 Future<bool> showBankLineEntries(BuildContext context, {required StoredBankLine line, required BankEntryUndoing undoing}) async =>
-    await showAppDialog<bool>(context: context, builder: (_) => _BankEntriesDialog(line: line, undoing: undoing)) ?? false;
+    await showTask<bool>(
+      context,
+      size: TaskSize.beside,
+      builder: (_) => _BankEntriesStep(line: line, undoing: undoing),
+    ) ??
+    false;
 
-/// The dialog of [showBankLineEntries].
-class _BankEntriesDialog extends StatelessWidget {
-  const _BankEntriesDialog({required this.line, required this.undoing});
+/// The step of [showBankLineEntries].
+class _BankEntriesStep extends StatelessWidget {
+  const _BankEntriesStep({required this.line, required this.undoing});
 
   final StoredBankLine line;
   final BankEntryUndoing undoing;
@@ -39,26 +45,24 @@ class _BankEntriesDialog extends StatelessWidget {
         : line.payments.isNotEmpty || line.status == BankLineStatus.recorded
         ? l10n.bankOutUndoPayment
         : null;
-    return AlertDialog(
-      title: Text(l10n.bankAllocationsTitle),
-      content: SingleChildScrollView(
-        child: Column(
-          key: const ValueKey('bank-entries'),
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            BankMovementFacts(line: line),
-            const FormGap.small(),
-            for (final p in line.payments)
-              ListTile(
-                key: ValueKey('bank-entries-payment-${p.id}'),
-                contentPadding: EdgeInsets.zero,
-                title: Text('${p.payee} · ${money.formatMinor(p.amountCents)}'),
-                subtitle: p.reference.isEmpty ? null : Text(p.reference),
-              ),
-            BankEntryRows(line: line, undoing: undoing),
-          ],
-        ),
+    return TaskChoice(
+      title: l10n.bankAllocationsTitle,
+      content: Column(
+        key: const ValueKey('bank-entries'),
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          BankMovementFacts(line: line),
+          const FormGap.small(),
+          for (final p in line.payments)
+            ListTile(
+              key: ValueKey('bank-entries-payment-${p.id}'),
+              contentPadding: EdgeInsets.zero,
+              title: Text('${p.payee} · ${money.formatMinor(p.amountCents)}'),
+              subtitle: p.reference.isEmpty ? null : Text(p.reference),
+            ),
+          BankEntryRows(line: line, undoing: undoing),
+        ],
       ),
       actions: [
         if (goOn != null)

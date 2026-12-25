@@ -12,12 +12,16 @@ import 'package:deskilo/features/money/presentation/widgets/bank_lines_sheet.dar
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart';
 import 'package:deskilo/features/money/providers/expense_category_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
-import 'package:deskilo/features/money/providers/money_workspace_seam.dart' show memberNamesProvider;
+import 'package:deskilo/features/money/providers/money_workspace_seam.dart' show currentWorkspaceProvider, memberNamesProvider;
+import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+/// The business of the statement.
+const _workspace = Workspace(id: 'ws-1', name: 'Space', countryCode: 'FR', currencyCode: 'EUR', timezone: 'Europe/Paris', inviteCode: 'x');
 
 /// The category of the bank's charges.
 const bankCharges = ExpenseCategory(id: 'c1', code: 'bank_charges', label: '', sortOrder: 1, builtIn: true, retired: false);
@@ -108,7 +112,8 @@ class BankEntriesPage {
     );
   }
 
-  /// Shows the movements on a page of [size], with text [scale] times as large, to a person of these rights.
+  /// Shows the movements on a page of [size], with text [scale] times as large and in [locale], to a person of these
+  /// rights; [panes] as at the desk.
   Future<void> pump(
     WidgetTester tester, {
     Size size = const Size(1200, 1600),
@@ -117,6 +122,7 @@ class BankEntriesPage {
     bool canReconcile = true,
     bool canRecordBill = true,
     bool panes = false,
+    Locale? locale,
   }) async {
     tester.view
       ..physicalSize = size
@@ -127,6 +133,7 @@ class BankEntriesPage {
       ProviderScope(
         overrides: [
           bankStatementRepositoryProvider.overrideWithValue(bank),
+          currentWorkspaceProvider.overrideWith((ref) async => _workspace),
           invoicesProvider.overrideWith((ref) async => [...money.invoices]),
           invoiceMatchesProvider.overrideWith((ref) async => const {}),
           memberNamesProvider.overrideWith((ref) async => const {}),
@@ -134,6 +141,7 @@ class BankEntriesPage {
           vatRatesProvider.overrideWith((ref) async => const []),
         ],
         child: MaterialApp(
+          locale: locale,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           builder: (context, child) => MediaQuery(
@@ -170,7 +178,9 @@ class BankEntriesPage {
     final key = 'bank-line-tile-${(await line(position)).id}';
     // With large text a small page builds the first rows alone.
     if (find.byKey(ValueKey(key)).evaluate().isEmpty) {
-      await tester.scrollUntilVisible(find.byKey(ValueKey(key)), 60, scrollable: find.byType(Scrollable).last);
+      final lists = find.byType(Scrollable);
+      final beside = find.byKey(const ValueKey('bank-candidates')).evaluate().isNotEmpty;
+      await tester.scrollUntilVisible(find.byKey(ValueKey(key)), 60, scrollable: beside ? lists.first : lists.last);
       await tester.pumpAndSettle();
     }
     await press(tester, key);

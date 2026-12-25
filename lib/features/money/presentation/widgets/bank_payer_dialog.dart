@@ -10,10 +10,11 @@ import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/state/keeps_shown_people.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/collation.dart';
+import '../../../../core/ui/adaptive/task_choice.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/radio_row.dart';
-import '../../../../core/ui/open_modal.dart';
 import '../../domain/billing_customer.dart';
 import '../../providers/billing_customer_names.dart' show billingCustomersReadableProvider;
 import '../../providers/billing_customer_providers.dart';
@@ -22,7 +23,7 @@ import '../customer_name_text.dart';
 
 /// The customer whose payment money in is, of the workspace [workspaceId]; null when cancelled.
 Future<String?> showBankPayerDialog(BuildContext context, {String workspaceId = ''}) =>
-    showAppDialog<String>(context: context, builder: (_) => _BankPayerDialog(workspaceId: workspaceId));
+    showTask<String>(context, size: TaskSize.beside, builder: (_) => _BankPayerDialog(workspaceId: workspaceId));
 
 class _BankPayerDialog extends ConsumerStatefulWidget {
   const _BankPayerDialog({required this.workspaceId});
@@ -72,7 +73,7 @@ class _BankPayerDialogState extends ConsumerState<_BankPayerDialog> {
         ..invalidate(workspaceMembersProvider)
         ..invalidate(billingCustomersProvider(widget.workspaceId)),
     );
-    if (standIn != null) return AlertDialog(content: standIn);
+    if (standIn != null) return TaskChoice(title: l10n.bankPayerTitle, content: standIn, actions: const []);
     final wanted = foldForSearch(_query.text.trim());
     final all = {
       for (final p in partiesRead.requireValue)
@@ -86,37 +87,35 @@ class _BankPayerDialogState extends ConsumerState<_BankPayerDialog> {
       for (final MapEntry(:key, :value) in all.entries)
         if (!gone.contains(key) && foldForSearch(value).contains(wanted)) (id: key, name: value),
     ]..sort((a, b) => compareNames(a.name, b.name));
-    return AlertDialog(
-      title: Text(l10n.bankPayerTitle),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(l10n.bankPayerBody),
-            const FormGap.small(),
-            AppTextField(
-              key: const ValueKey('bank-payer-search'),
-              controller: _query,
-              label: l10n.bankPayerSearch,
-              error: _error,
-              onChanged: (_) => setState(() {}),
+    return TaskChoice(
+      title: l10n.bankPayerTitle,
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l10n.bankPayerBody),
+          const FormGap.small(),
+          AppTextField(
+            key: const ValueKey('bank-payer-search'),
+            controller: _query,
+            label: l10n.bankPayerSearch,
+            error: _error,
+            onChanged: (_) => setState(() {}),
+          ),
+          RadioGroup<String>(
+            key: const ValueKey('bank-payer-member'),
+            groupValue: _member,
+            onChanged: (id) => setState(() {
+              _member = id;
+              _error = null;
+            }),
+            child: Column(
+              children: [
+                for (final c in shown) RadioRow<String>(key: ValueKey('bank-payer-${c.id}'), value: c.id, title: Text(c.name)),
+              ],
             ),
-            RadioGroup<String>(
-              key: const ValueKey('bank-payer-member'),
-              groupValue: _member,
-              onChanged: (id) => setState(() {
-                _member = id;
-                _error = null;
-              }),
-              child: Column(
-                children: [
-                  for (final c in shown) RadioRow<String>(key: ValueKey('bank-payer-${c.id}'), value: c.id, title: Text(c.name)),
-                ],
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
       actions: [
         TextButton(

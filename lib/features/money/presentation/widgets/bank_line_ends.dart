@@ -55,7 +55,7 @@ Future<BankEndChoice?> showBankLineEnds(
   BankEndBefore? before,
 }) => showTask<BankEndChoice>(
   context,
-  size: TaskSize.standard,
+  size: TaskSize.beside,
   builder: (_) => _BankLineEnds(
     line: line,
     commands: commands,
