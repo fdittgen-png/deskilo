@@ -9635,7 +9635,7 @@ Sie führen eine Praxis, ein Studio, einen Salon, eine freiberufliche Tätigkeit
 *Schritte, die nicht um Plätze gehen, bleiben, zum Beispiel*
 
 - **Name, Land und Zeitzone**, **Öffnungszeiten** und **Was Mitglieder dürfen**.
-- **Mitglieder einladen**, **Leistungen**, **Wie Mitglieder zahlen** und **Online-Zahlung**.
+- **Mitglieder einladen**, **Leistungen**, **Wie Sie bezahlt werden** und **Online-Zahlung**.
 - Die Schritte der Rechnungsstellung: **Rechtliche Angaben**, **Umsatzsteuer**, **Rechnungsnummern**, **Rechnungsbild**, **E-Rechnung**, **Buchhaltung** und **Zahlungserinnerungen**.
 
 **Gut zu wissen**

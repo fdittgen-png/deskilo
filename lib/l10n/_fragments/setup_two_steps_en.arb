@@ -71,5 +71,101 @@
   "setupCheckAndGoLive": "Check and go live",
   "@setupCheckAndGoLive": {
     "description": "Link of the setup guide to the page that reviews the answers and opens the business."
+  },
+  "setupValueUsualWith": "Usual values: {value}",
+  "@setupValueUsualWith": {
+    "description": "A step of the setup guide that still holds what every new business starts with, and what that is, for example: Usual values: France, EUR, Paris time. The value starts with a small letter where the language allows it.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "setupValueBasics": "{country}, {currency}, {city} time",
+  "@setupValueBasics": {
+    "description": "Value of the first setup step: the country, the currency code and the city of the time zone.",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "setupValueZoneCity": "{zone, select, Rome{Rome} Vienna{Vienna} Brussels{Brussels} Paris{Paris} Berlin{Berlin} London{London} Zurich{Zurich} Lisbon{Lisbon} Athens{Athens} Copenhagen{Copenhagen} Prague{Prague} Warsaw{Warsaw} Bucharest{Bucharest} Dublin{Dublin} Luxembourg{Luxembourg} Amsterdam{Amsterdam} Stockholm{Stockholm} Tokyo{Tokyo} other{{zone}}}",
+  "@setupValueZoneCity": {
+    "description": "The city of a time zone in the language of the person; other cities stay as the zone names them.",
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "setupValueHours": "{days}, {from}–{to}",
+  "@setupValueHours": {
+    "description": "Value of the step Opening hours: the open days, then from when to when.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "setupValueDays": "{from} to {to}",
+  "@setupValueDays": {
+    "description": "Several open days in a row, by the names of the first and the last, for example: Monday to Friday.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "setupValueEveryDay": "every day",
+  "@setupValueEveryDay": {
+    "description": "Value of the step Opening hours: open on all seven days. Starts with a small letter; it can stand after a colon."
+  },
+  "setupValueFees": "{count, plural, one{{count} fee} other{{count} fees}}, from {low} to {high} a month",
+  "@setupValueFees": {
+    "description": "Value of the step Prices with several monthly fees: how many, the lowest and the highest amount.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "setupValueNoVat": "you charge no VAT",
+  "@setupValueNoVat": {
+    "description": "Value of the step VAT for a business that charges none. Starts with a small letter; it can stand after a colon."
+  },
+  "setupValueNoApprovals": "no approvals",
+  "@setupValueNoApprovals": {
+    "description": "Value of the step Approvals: no request needs one. Starts with a small letter; it can stand after a colon."
+  },
+  "setupValueApprovals": "{count, plural, one{{count} kind of request needs an approval} other{{count} kinds of request need an approval}}",
+  "@setupValueApprovals": {
+    "description": "Value of the step Approvals: for how many kinds of request a rule asks for an approval.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

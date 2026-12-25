@@ -13,5 +13,15 @@
   "setupGoalOpenCalendar": "Kalender öffnen",
   "setupGoalOpenPlan": "Plan öffnen",
   "setupGoalChargeFees": "Beiträge berechnen",
-  "setupCheckAndGoLive": "Prüfen und live gehen"
+  "setupCheckAndGoLive": "Prüfen und live gehen",
+  "setupValueUsualWith": "Übliche Werte: {value}",
+  "setupValueBasics": "{country}, {currency}, Zeitzone {city}",
+  "setupValueZoneCity": "{zone, select, Rome{Rom} Vienna{Wien} Brussels{Brüssel} Paris{Paris} Berlin{Berlin} London{London} Zurich{Zürich} Lisbon{Lissabon} Athens{Athen} Copenhagen{Kopenhagen} Prague{Prag} Warsaw{Warschau} Bucharest{Bukarest} Dublin{Dublin} Luxembourg{Luxemburg} Amsterdam{Amsterdam} Stockholm{Stockholm} Tokyo{Tokio} other{{zone}}}",
+  "setupValueHours": "{days}, {from}–{to}",
+  "setupValueDays": "{from} bis {to}",
+  "setupValueEveryDay": "jeden Tag",
+  "setupValueFees": "{count, plural, one{{count} Gebühr} other{{count} Gebühren}}, von {low} bis {high} im Monat",
+  "setupValueNoVat": "Sie berechnen keine Umsatzsteuer",
+  "setupValueNoApprovals": "keine Freigaben",
+  "setupValueApprovals": "{count, plural, one{{count} Art von Anfrage braucht eine Freigabe} other{{count} Arten von Anfragen brauchen eine Freigabe}}"
 }

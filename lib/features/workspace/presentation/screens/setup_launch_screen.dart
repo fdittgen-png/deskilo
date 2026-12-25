@@ -27,9 +27,11 @@ import '../../domain/launch_review.dart';
 import '../../domain/setup_status.dart';
 import '../../domain/setup_step_id.dart';
 import '../../domain/workspace.dart';
+import '../../providers/business_kind_providers.dart';
 import '../../providers/local_setup_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../launch_report.dart';
+import '../setup_step_values.dart';
 import '../setup_step_words.dart';
 
 class SetupLaunchScreen extends ConsumerWidget {
@@ -335,7 +337,8 @@ class _MilestoneTile extends StatelessWidget {
   }
 }
 
-class _AnswerTile extends StatelessWidget {
+/// One step the check names: where it stands in the guide's words, and the way to it.
+class _AnswerTile extends ConsumerWidget {
   const _AnswerTile({
     required this.step,
     required this.actionLabel,
@@ -349,11 +352,18 @@ class _AnswerTile extends StatelessWidget {
   final Future<void> Function(String) open;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     return ListTile(
       title: Text(l10n.setupStepTitle(step.step)),
-      subtitle: Text(setupStepWord(l10n, step)),
+      subtitle: Text(
+        setupStepWord(
+          l10n,
+          step,
+          hasPlaces: ref.watch(businessShapeProvider).places,
+          value: setupStepValueOf(context, ref, step),
+        ),
+      ),
       trailing: TextButton(
         key: ValueKey('$keyPrefix-${step.step}'),
         onPressed: () => open(step.route),

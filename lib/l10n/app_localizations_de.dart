@@ -56771,13 +56771,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Service konnte nicht hinzugefügt werden. Versuchen Sie es erneut.';
 
   @override
-  String get setupStateEnabled => 'Eingeschaltet, noch einzurichten';
-
-  @override
-  String get setupStateMarkedDone =>
-      'Eingerichtet, von Ihnen als erledigt markiert';
-
-  @override
   String get setupStateNameBlocked => 'Wartet auf einen anderen Schritt';
 
   @override
@@ -56794,12 +56787,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupStateNameReady => 'Erledigt';
-
-  @override
-  String get setupStateNeedsDecision => 'Braucht Ihre Entscheidung';
-
-  @override
-  String get setupStateVerified => 'Eingerichtet und geprüft';
 
   @override
   String get setupStepContinue => 'Weiter';
@@ -57112,13 +57099,90 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupStepTitleVat => 'Umsatzsteuer';
 
   @override
+  String setupValueApprovals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Arten von Anfragen brauchen eine Freigabe',
+      one: '$count Art von Anfrage braucht eine Freigabe',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String setupValueBasics(String country, String currency, String city) {
+    return '$country, $currency, Zeitzone $city';
+  }
+
+  @override
   String get setupValueChange => 'Ändern';
+
+  @override
+  String setupValueDays(String from, String to) {
+    return '$from bis $to';
+  }
+
+  @override
+  String get setupValueEveryDay => 'jeden Tag';
+
+  @override
+  String setupValueFees(int count, String low, String high) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Gebühren',
+      one: '$count Gebühr',
+    );
+    return '$_temp0, von $low bis $high im Monat';
+  }
+
+  @override
+  String setupValueHours(String days, String from, String to) {
+    return '$days, $from–$to';
+  }
 
   @override
   String get setupValueKeep => 'Beibehalten';
 
   @override
+  String get setupValueNoApprovals => 'keine Freigaben';
+
+  @override
+  String get setupValueNoVat => 'Sie berechnen keine Umsatzsteuer';
+
+  @override
   String get setupValueUsual => 'Übliche Werte';
+
+  @override
+  String setupValueUsualWith(String value) {
+    return 'Übliche Werte: $value';
+  }
+
+  @override
+  String setupValueZoneCity(String zone) {
+    String _temp0 = intl.Intl.selectLogic(zone, {
+      'Rome': 'Rom',
+      'Vienna': 'Wien',
+      'Brussels': 'Brüssel',
+      'Paris': 'Paris',
+      'Berlin': 'Berlin',
+      'London': 'London',
+      'Zurich': 'Zürich',
+      'Lisbon': 'Lissabon',
+      'Athens': 'Athen',
+      'Copenhagen': 'Kopenhagen',
+      'Prague': 'Prag',
+      'Warsaw': 'Warschau',
+      'Bucharest': 'Bukarest',
+      'Dublin': 'Dublin',
+      'Luxembourg': 'Luxemburg',
+      'Amsterdam': 'Amsterdam',
+      'Stockholm': 'Stockholm',
+      'Tokyo': 'Tokio',
+      'other': '$zone',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get shellBarHiddenAnnounce => 'Navigationsleiste ausgeblendet';

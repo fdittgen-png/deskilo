@@ -83,6 +83,12 @@ final workspaceInvalidations = [
     const ['workspaces', 'levels', 'services'],
     [workspaceSetupStatusProvider, workspaceReadinessProvider],
   ),
+  // What the other steps of the setup guide write: the guide shows a step's new value and that it is done as soon as it
+  // is saved, beside the list and on every other device.
+  InvalidationContribution(
+    const ['members', 'fee_bands', 'vat_rates', 'number_sequences', 'validation_policies'],
+    [workspaceSetupStatusProvider],
+  ),
   InvalidationContribution(const ['member_notes'], [myNotesProvider]),
   // #702 — a MESSAGE lands live or not at all. The family, so whichever
   // thread is open repaints too.

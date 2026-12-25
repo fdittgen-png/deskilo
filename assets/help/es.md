@@ -9635,7 +9635,7 @@ Lleva una consulta, un estudio, un salón, un negocio de profesional independien
 *Los pasos que no tratan de plazas se quedan, por ejemplo*
 
 - **Nombre, país y zona horaria**, **Horario de apertura** y **Qué pueden hacer los miembros**.
-- **Invitar a miembros**, **Servicios**, **Cómo pagan los miembros** y **Pagos en línea**.
+- **Invitar a miembros**, **Servicios**, **Cómo le pagan** y **Pagos en línea**.
 - Los pasos de facturación: **Identidad legal**, **IVA**, **Numeración de facturas**, **Aspecto de las facturas**, **Facturación electrónica**, **Contabilidad** y **Recordatorios de pago**.
 
 **Conviene saber**

@@ -9635,7 +9635,7 @@ Gestisce un ambulatorio, uno studio, un salone, un’attività da libero profess
 *I passi che non riguardano i posti restano, per esempio*
 
 - **Nome, paese e fuso orario**, **Orari di apertura** e **Cosa possono fare i membri**.
-- **Invitare membri**, **Servizi**, **Come pagano i membri** e **Pagamenti online**.
+- **Invitare membri**, **Servizi**, **Come riceve i pagamenti** e **Pagamenti online**.
 - I passi della fatturazione: **Identità legale**, **IVA**, **Numerazione delle fatture**, **Aspetto delle fatture**, **Fatturazione elettronica**, **Contabilità** e **Solleciti di pagamento**.
 
 **Da sapere**

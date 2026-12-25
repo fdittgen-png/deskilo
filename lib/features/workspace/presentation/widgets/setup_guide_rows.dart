@@ -21,6 +21,7 @@ import '../../domain/workspace_feature.dart';
 import '../../providers/business_kind_providers.dart';
 import '../../providers/overview_new_actions.dart';
 import '../../providers/workspace_providers.dart';
+import '../setup_step_values.dart';
 import '../setup_step_words.dart';
 
 /// The first goal as the heading of the list, and under it the only counter.
@@ -66,6 +67,14 @@ class SetupGoalHeading extends StatelessWidget {
     SetupGoal.membershipFee => l10n.setupFirstGoalFee,
   };
 }
+
+/// What stands behind [step] in the guide's words.
+String _line(BuildContext context, WidgetRef ref, SetupStepStatus step) => setupStepLine(
+  context.l10n,
+  step,
+  hasPlaces: ref.watch(businessShapeProvider).places,
+  value: setupStepValueOf(context, ref, step),
+);
 
 /// The step to do now: what it is about and the button that opens it, or for
 /// the usual values a yes and a way to change them. With its page open beside
@@ -143,7 +152,7 @@ class SetupNextCard extends ConsumerWidget {
           children: [
             Text(l10n.setupStepTitle(step.step), style: theme.textTheme.titleLarge),
             const SizedBox(height: AppSpacing.xs),
-            Text(setupStepLine(l10n, step, hasPlaces: ref.watch(businessShapeProvider).places)),
+            Text(_line(context, ref, step)),
             if (neededFor case final then?)
               Text(
                 l10n.setupStepNeededFor(l10n.setupStepTitle(then.step)),
@@ -292,7 +301,7 @@ class SetupStepRow extends ConsumerWidget {
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(setupStepLine(l10n, step, hasPlaces: ref.watch(businessShapeProvider).places)),
+          Text(_line(context, ref, step)),
           if (waits != null) Text(waits),
           if (below) ?button,
         ],

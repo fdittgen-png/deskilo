@@ -86648,18 +86648,6 @@ abstract class AppLocalizations {
   /// **'The service could not be added. Try again.'**
   String get setupServicesSaveFailed;
 
-  /// #3282 a setup step whose feature is on but not configured yet.
-  ///
-  /// In en, this message translates to:
-  /// **'Switched on, still to configure'**
-  String get setupStateEnabled;
-
-  /// #3282 a setup step the server cannot verify, which the owner marked done.
-  ///
-  /// In en, this message translates to:
-  /// **'Configured, marked done by you'**
-  String get setupStateMarkedDone;
-
   /// #3485 setupStateName: the label for case 'blocked'.
   ///
   /// In en, this message translates to:
@@ -86695,18 +86683,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get setupStateNameReady;
-
-  /// #3282 a setup step the server cannot verify, still open: the owner decides.
-  ///
-  /// In en, this message translates to:
-  /// **'Needs your decision'**
-  String get setupStateNeedsDecision;
-
-  /// #3282 a setup step the server checked and found configured.
-  ///
-  /// In en, this message translates to:
-  /// **'Configured and checked'**
-  String get setupStateVerified;
 
   /// The one button of the next step in the setup guide: opens it.
   ///
@@ -87242,11 +87218,47 @@ abstract class AppLocalizations {
   /// **'VAT'**
   String get setupStepTitleVat;
 
+  /// Value of the step Approvals: for how many kinds of request a rule asks for an approval.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} kind of request needs an approval} other{{count} kinds of request need an approval}}'**
+  String setupValueApprovals(int count);
+
+  /// Value of the first setup step: the country, the currency code and the city of the time zone.
+  ///
+  /// In en, this message translates to:
+  /// **'{country}, {currency}, {city} time'**
+  String setupValueBasics(String country, String currency, String city);
+
   /// Button: opens a step that holds the usual values, to change them.
   ///
   /// In en, this message translates to:
   /// **'Change'**
   String get setupValueChange;
+
+  /// Several open days in a row, by the names of the first and the last, for example: Monday to Friday.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String setupValueDays(String from, String to);
+
+  /// Value of the step Opening hours: open on all seven days. Starts with a small letter; it can stand after a colon.
+  ///
+  /// In en, this message translates to:
+  /// **'every day'**
+  String get setupValueEveryDay;
+
+  /// Value of the step Prices with several monthly fees: how many, the lowest and the highest amount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} fee} other{{count} fees}}, from {low} to {high} a month'**
+  String setupValueFees(int count, String low, String high);
+
+  /// Value of the step Opening hours: the open days, then from when to when.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}, {from}–{to}'**
+  String setupValueHours(String days, String from, String to);
 
   /// Button: the usual values of this step are right for the business; the step counts as done.
   ///
@@ -87254,11 +87266,35 @@ abstract class AppLocalizations {
   /// **'Keep'**
   String get setupValueKeep;
 
+  /// Value of the step Approvals: no request needs one. Starts with a small letter; it can stand after a colon.
+  ///
+  /// In en, this message translates to:
+  /// **'no approvals'**
+  String get setupValueNoApprovals;
+
+  /// Value of the step VAT for a business that charges none. Starts with a small letter; it can stand after a colon.
+  ///
+  /// In en, this message translates to:
+  /// **'you charge no VAT'**
+  String get setupValueNoVat;
+
   /// Under a step of the setup guide that still holds what every new business starts with.
   ///
   /// In en, this message translates to:
   /// **'Usual values'**
   String get setupValueUsual;
+
+  /// A step of the setup guide that still holds what every new business starts with, and what that is, for example: Usual values: France, EUR, Paris time. The value starts with a small letter where the language allows it.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual values: {value}'**
+  String setupValueUsualWith(String value);
+
+  /// The city of a time zone in the language of the person; other cities stay as the zone names them.
+  ///
+  /// In en, this message translates to:
+  /// **'{zone, select, Rome{Rome} Vienna{Vienna} Brussels{Brussels} Paris{Paris} Berlin{Berlin} London{London} Zurich{Zurich} Lisbon{Lisbon} Athens{Athens} Copenhagen{Copenhagen} Prague{Prague} Warsaw{Warsaw} Bucharest{Bucharest} Dublin{Dublin} Luxembourg{Luxembourg} Amsterdam{Amsterdam} Stockholm{Stockholm} Tokyo{Tokyo} other{{zone}}}'**
+  String setupValueZoneCity(String zone);
 
   /// Screen-reader announcement when the bar is swiped away (#1173)
   ///

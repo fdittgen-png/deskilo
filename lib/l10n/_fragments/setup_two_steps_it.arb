@@ -13,5 +13,15 @@
   "setupGoalOpenCalendar": "Apri il calendario",
   "setupGoalOpenPlan": "Apri la pianta",
   "setupGoalChargeFees": "Addebita le quote",
-  "setupCheckAndGoLive": "Controlla e apri"
+  "setupCheckAndGoLive": "Controlla e apri",
+  "setupValueUsualWith": "Valori abituali: {value}",
+  "setupValueBasics": "{country}, {currency}, fuso orario {city}",
+  "setupValueZoneCity": "{zone, select, Rome{Roma} Vienna{Vienna} Brussels{Bruxelles} Paris{Parigi} Berlin{Berlino} London{Londra} Zurich{Zurigo} Lisbon{Lisbona} Athens{Atene} Copenhagen{Copenaghen} Prague{Praga} Warsaw{Varsavia} Bucharest{Bucarest} Dublin{Dublino} Luxembourg{Lussemburgo} Amsterdam{Amsterdam} Stockholm{Stoccolma} Tokyo{Tokyo} other{{zone}}}",
+  "setupValueHours": "{days}, {from}–{to}",
+  "setupValueDays": "da {from} a {to}",
+  "setupValueEveryDay": "tutti i giorni",
+  "setupValueFees": "{count, plural, one{{count} canone} other{{count} canoni}}, da {low} a {high} al mese",
+  "setupValueNoVat": "Lei non addebita IVA",
+  "setupValueNoApprovals": "nessuna approvazione",
+  "setupValueApprovals": "{count, plural, one{{count} tipo di richiesta richiede un'approvazione} other{{count} tipi di richiesta richiedono un'approvazione}}"
 }

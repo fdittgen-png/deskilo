@@ -119,7 +119,7 @@ You run a practice, a studio, a salon, a freelancer's business or another servic
 *Steps that are not about places stay, for instance*
 
 - **Name, country and time zone**, **Opening hours** and **What members may do**.
-- **Invite members**, **Services**, **How members pay** and **Online payments**.
+- **Invite members**, **Services**, **How you get paid** and **Online payments**.
 - The invoicing steps: **Legal identity**, **VAT**, **Invoice numbering**, **Invoice look**, **E-invoicing**, **Accounting** and **Payment reminders**.
 
 **Good to know**

@@ -276,4 +276,34 @@ void main() {
     }
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('a step saved beside the list changes its row without a tap on it', (tester) async {
+    SetupStatus approvals(SetupStepValue value) => SetupStatus(
+      steps: [
+        SetupStepStatus(
+          step: 'approvals',
+          milestone: 'bookable',
+          required: false,
+          state: SetupStepState.ready,
+          value: value,
+          route: '/setup/step/approvals',
+        ),
+      ],
+    );
+    final server = await _pump(
+      tester,
+      size: const Size(1440, 1000),
+      at: '/setup/step/approvals',
+      status: approvals(SetupStepValue.usual),
+    );
+    final list = find.byKey(const ValueKey('setup-desk-steps'));
+    Finder line(String text) => find.descendant(of: list, matching: find.text(text));
+    expect(line('Usual values: no approvals'), findsOneWidget);
+
+    // the server calls the step settled from now on; the page's own save makes the list ask
+    server.status = approvals(SetupStepValue.set);
+    await _press(tester, find.byKey(const ValueKey('setup-approvals-apply')));
+    expect(line('Done (1)'), findsOneWidget);
+    expect(line('Usual values'), findsNothing);
+  });
 }

@@ -9635,7 +9635,7 @@ Vous tenez un cabinet, un studio, un salon, une activité d’indépendant·e ou
 *Les étapes qui ne concernent pas les places restent, par exemple*
 
 - **Nom, pays et fuseau horaire**, **Horaires d’ouverture** et **Ce que les membres peuvent faire**.
-- **Inviter des membres**, **Services**, **Comment les membres paient** et **Paiement en ligne**.
+- **Inviter des membres**, **Services**, **Comment recevoir vos paiements** et **Paiement en ligne**.
 - Les étapes de facturation : **Identité légale**, **TVA**, **Numérotation des factures**, **Présentation des factures**, **Facturation électronique**, **Comptabilité** et **Relances**.
 
 **Bon à savoir**

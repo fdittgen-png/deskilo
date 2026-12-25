@@ -13,5 +13,15 @@
   "setupGoalOpenCalendar": "Abrir el calendario",
   "setupGoalOpenPlan": "Abrir el plano",
   "setupGoalChargeFees": "Cobrar las cuotas",
-  "setupCheckAndGoLive": "Revisar y abrir"
+  "setupCheckAndGoLive": "Revisar y abrir",
+  "setupValueUsualWith": "Valores habituales: {value}",
+  "setupValueBasics": "{country}, {currency}, zona horaria {city}",
+  "setupValueZoneCity": "{zone, select, Rome{Roma} Vienna{Viena} Brussels{Bruselas} Paris{París} Berlin{Berlín} London{Londres} Zurich{Zúrich} Lisbon{Lisboa} Athens{Atenas} Copenhagen{Copenhague} Prague{Praga} Warsaw{Varsovia} Bucharest{Bucarest} Dublin{Dublín} Luxembourg{Luxemburgo} Amsterdam{Ámsterdam} Stockholm{Estocolmo} Tokyo{Tokio} other{{zone}}}",
+  "setupValueHours": "{days}, {from}–{to}",
+  "setupValueDays": "{from} a {to}",
+  "setupValueEveryDay": "todos los días",
+  "setupValueFees": "{count, plural, one{{count} cuota} other{{count} cuotas}}, de {low} a {high} al mes",
+  "setupValueNoVat": "no cobra IVA",
+  "setupValueNoApprovals": "ninguna aprobación",
+  "setupValueApprovals": "{count, plural, one{{count} tipo de solicitud necesita una aprobación} other{{count} tipos de solicitud necesitan una aprobación}}"
 }

@@ -173,7 +173,7 @@ void main() {
       ),
     );
     expect(find.text('0 of 2 done'), findsOneWidget);
-    expect(find.text('Usual values'), findsOneWidget);
+    expect(find.textContaining('Usual values: '), findsOneWidget);
     await _tap(tester, 'setup-step-keep-pricing');
     expect(find.text('1 of 2 done'), findsOneWidget);
     // the invitation waits for the rights, so the card is about the rights
