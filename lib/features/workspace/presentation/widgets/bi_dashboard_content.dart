@@ -316,14 +316,18 @@ class _DashboardBuilder {
       bars: bars(),
       compositions: compositions(),
       // paper has nothing to open: it prints both sorts of note
-      notes: {
+      notes: [
         ?_whyNone,
         // a further currency is named by its own amount, never added
         for (final other in result.further) view.value(other.total.current.value(agg), locale, other.currency),
         if (extras.missingGroups case final by?) l10n.biExportNotGrouped(biDimensionName(l10n, by)),
-        ?view.note(result.total.current, l10n, locale),
-        ...view.counted(result.total.current, l10n, locale),
-      }.toList(),
+        // why there is no number is said once; two accounts may well say the same line
+        for (final line in [
+          ?view.note(result.total.current, l10n, locale),
+          ...view.counted(result.total.current, l10n, locale),
+        ])
+          if (line != _whyNone) line,
+      ],
       narrative: narrative(),
       provisionalNote: chipList.isNotEmpty && provisional
           ? l10n.biProvisionalNote

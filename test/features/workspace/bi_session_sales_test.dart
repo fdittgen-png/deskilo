@@ -202,10 +202,21 @@ Future<void> _pump(
 
 Finder _key(String key) => find.byKey(ValueKey(key));
 
+/// Presses [target] and waits for what it opens or reads.
+Future<void> _tap(WidgetTester tester, Finder target) async {
+  await tester.tap(target);
+  await tester.pumpAndSettle();
+}
+
+/// Presses Enter on what has the focus.
+Future<void> _enter(WidgetTester tester) async {
+  await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+  await tester.pumpAndSettle();
+}
+
 /// Opens the rows of [id]'s figure.
 Future<void> _open(WidgetTester tester, String id) async {
-  await tester.tap(_key('bi-session-rows-$id'));
-  await tester.pumpAndSettle();
+  await _tap(tester, _key('bi-session-rows-$id'));
 }
 
 void main() {
@@ -242,11 +253,10 @@ void main() {
     // the first page holds nothing in pounds: the next one is asked without a press
     rows.pages.addAll([
       _page([_sale(1000, currency: 'EUR')], next: 100),
-      _page([_sale(1000), _sale(2000, currency: 'GBP')], next: 200),
+      _page([_sale(1000), _sale(2000)], next: 200),
     ]);
     final pounds = find.descendant(of: _key('bi-currency-GBP'), matching: _key('bi-session-rows-$sessionsValueKpiId'));
-    await tester.tap(pounds);
-    await tester.pumpAndSettle();
+    await _tap(tester, pounds);
     expect([for (final a in rows.asked) a.after], [null, 100]);
     expect(rows.asked.first.from, DateTime(2026, 6, 29));
     expect(rows.asked.first.to, DateTime(2026, 7, 6));
@@ -301,8 +311,7 @@ void main() {
     // from the keyboard: the row takes the focus and opens
     Focus.of(tester.element(find.text('Ana'))).requestFocus();
     await tester.pump();
-    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-    await tester.pumpAndSettle();
+    await _enter(tester);
     expect(rows.asked.single.filter, (by: 'practitioner', value: 'ana'));
     expect(_key('session-rows-withheld'), findsOneWidget);
     expect(_key('session-row-0'), findsNothing);
@@ -318,21 +327,17 @@ void main() {
     ]);
     await _open(tester, sessionsValueKpiId);
     expect(_key('session-rows-none'), findsNothing);
-    await tester.tap(_key('session-rows-retry'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _key('session-rows-retry'));
     expect(_key('session-row-1'), findsOneWidget);
-    await tester.tap(_key('session-rows-more'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _key('session-rows-more'));
     expect(_key('session-row-1'), findsOneWidget, reason: 'the rows before it stay');
-    await tester.tap(_key('session-rows-more-retry'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _key('session-rows-more-retry'));
     expect(_key('session-row-2'), findsOneWidget);
     expect([for (final a in rows.asked) a.after], [null, null, 2, 2]);
     ListTile tile(int i) =>
         tester.widget(find.descendant(of: _key('session-row-$i'), matching: find.byType(ListTile)));
     expect(tile(1).onTap, isNull, reason: 'of no single class');
-    await tester.tap(_key('session-row-0'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _key('session-row-0'));
     expect(find.text('class c1'), findsOneWidget);
   });
 
@@ -347,19 +352,26 @@ void main() {
     await _pump(tester, server, rows, ids: const [fillRateKpiId]);
     Focus.of(tester.element(_key('bi-value'))).requestFocus();
     await tester.pump();
-    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-    await tester.pumpAndSettle();
+    await _enter(tester);
     expect(find.text('9 of 12 places taken · Blue room · Ana · Others'), findsOneWidget);
-    await tester.tap(_key('session-rows-more'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _key('session-rows-more'));
     expect(find.textContaining('30 of 40 places taken'), findsOneWidget);
     expect(rows.asked.last.after, cursor);
     expect(_key('session-rows-more'), findsNothing);
     Focus.of(tester.element(find.textContaining('9 of 12'))).requestFocus();
     await tester.pump();
-    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-    await tester.pumpAndSettle();
+    await _enter(tester);
     expect(find.text('class c1'), findsOneWidget);
+  });
+
+  testWidgets('narrowed to one hour, the amounts, their evolution and their rows are asked for that hour', (tester) async {
+    await _pump(tester, server, rows, filter: (by: 'hour', value: '9'));
+    expect({for (final a in server.asked) for (final r in a) (r.sessions!.filterBy?.name, r.sessions!.filterValue)}, {
+      ('hour', '9'),
+    });
+    rows.pages.add(_page([_sale(100)]));
+    await _open(tester, salesReceivedKpiId);
+    expect(rows.asked.single.filter, (by: 'hour', value: '9'));
   });
 
   testWidgets('beside another filter a group opens nothing and says why, the figure keeps the filter', (tester) async {
@@ -391,8 +403,7 @@ void main() {
     await _pump(tester, server, rows);
     server.asked.clear();
     server.currencies = [_currency('GBP', 80000, 66000, 40000)];
-    await tester.tap(_key('bi-refresh').first);
-    await tester.pumpAndSettle();
+    await _tap(tester, _key('bi-refresh').first);
     expect([for (final a in server.asked) a.length]..sort(), [1, greaterThan(1)]);
     expect(find.text('£800.00'), findsWidgets);
   });
