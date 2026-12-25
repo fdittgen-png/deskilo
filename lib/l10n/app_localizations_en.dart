@@ -15776,6 +15776,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get documentBuyerNoAddress => 'No address yet';
 
   @override
+  String documentChargeStopped(String number, String source) {
+    return 'line $number: delivery charges are stopped ($source)';
+  }
+
+  @override
+  String documentChargesOff(String number) {
+    return 'line $number: delivery charges are switched off';
+  }
+
+  @override
   String get documentCustomerNew => 'New customer';
 
   @override
@@ -20237,6 +20247,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get featureDeletionRequestsDesc =>
       'Members may REQUEST deletion of a past or checked-in booking; an owner/admin validates. Off, such bookings cannot be deleted at all.';
+
+  @override
+  String get featureDeliveryChargesDesc =>
+      'Freight, packing and handling come onto quotes and orders with the right VAT: by themselves where you set it so, or typed by hand. A line, an order, a customer or a group can do without.';
+
+  @override
+  String get featureDeliveryChargesTitle => 'Delivery charges';
 
   @override
   String get featureDemoMode => 'The demo workspace';
@@ -50272,6 +50289,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'import, csv, excel, spreadsheet, upload, move, migration, switch software';
 
   @override
+  String get searchWordsFunctionDeliveryCharges =>
+      'shipping, postage, freight, packing, handling, surcharge';
+
+  @override
   String get searchWordsFunctionDocuments => 'files, contracts, folder';
 
   @override
@@ -54722,7 +54743,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Taken by a new quote or order that does not say it itself. A retail order is handed over at the counter.';
 
   @override
-  String get settingHintSalesDeliveryCharges => 'Nothing is charged by it yet.';
+  String get settingHintSalesDeliveryCharges =>
+      'Off: no delivery charge is added, unless the customer group, the customer or the order says otherwise.';
 
   @override
   String get settingHintSalesMaxOrderDiscount =>

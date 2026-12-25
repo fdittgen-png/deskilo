@@ -23859,6 +23859,18 @@ abstract class AppLocalizations {
   /// **'No address yet'**
   String get documentBuyerNoAddress;
 
+  /// a quote or order is not saved: a delivery charge a person typed stands where a level stops delivery charges; number is the position of the line and arrives formatted, source names the level
+  ///
+  /// In en, this message translates to:
+  /// **'line {number}: delivery charges are stopped ({source})'**
+  String documentChargeStopped(String number, String source);
+
+  /// a quote or order is not saved: it has a delivery charge a person typed and the feature is off; number is the position of the line and arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'line {number}: delivery charges are switched off'**
+  String documentChargesOff(String number);
+
   /// Last row of the list of the customer field: opens the form of a new billing customer, who is then chosen.
   ///
   /// In en, this message translates to:
@@ -31353,6 +31365,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Members may REQUEST deletion of a past or checked-in booking; an owner/admin validates. Off, such bookings cannot be deleted at all.'**
   String get featureDeletionRequestsDesc;
+
+  /// what the feature switch deliveryCharges does, on the features page
+  ///
+  /// In en, this message translates to:
+  /// **'Freight, packing and handling come onto quotes and orders with the right VAT: by themselves where you set it so, or typed by hand. A line, an order, a customer or a group can do without.'**
+  String get featureDeliveryChargesDesc;
+
+  /// the name of the feature switch deliveryCharges
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery charges'**
+  String get featureDeliveryChargesTitle;
 
   /// #1380 the demo workspace: featureDemoMode
   ///
@@ -77495,6 +77519,12 @@ abstract class AppLocalizations {
   /// **'import, csv, excel, spreadsheet, upload, move, migration, switch software'**
   String get searchWordsFunctionDataTakeOn;
 
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Delivery charges"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'shipping, postage, freight, packing, handling, surcharge'**
+  String get searchWordsFunctionDeliveryCharges;
+
   /// never shown: everyday words, separated by commas, that lead the search to the function "Document library"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -84223,7 +84253,7 @@ abstract class AppLocalizations {
   /// what the setting sales.delivery_charges does
   ///
   /// In en, this message translates to:
-  /// **'Nothing is charged by it yet.'**
+  /// **'Off: no delivery charge is added, unless the customer group, the customer or the order says otherwise.'**
   String get settingHintSalesDeliveryCharges;
 
   /// what the setting sales.max_order_discount_percent does

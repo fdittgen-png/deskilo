@@ -8132,6 +8132,8 @@
   "discoveryView": "Ansehen",
   "documentBuyerChange": "Ändern",
   "documentBuyerNoAddress": "Noch keine Adresse",
+  "documentChargeStopped": "Zeile {number}: Lieferzuschläge sind gesperrt ({source})",
+  "documentChargesOff": "Zeile {number}: Lieferzuschläge sind ausgeschaltet",
   "documentCustomerNew": "Neuer Kunde",
   "documentCustomersNoneFound": "Niemand gefunden.",
   "documentLanguageFollows": "Folgt der Sprache der App",
@@ -10872,6 +10874,8 @@
   "@featureDeletionRequestsDesc": {
     "description": "Feature-registry completeness (#502)"
   },
+  "featureDeliveryChargesDesc": "Fracht, Verpackung und Handling kommen mit der richtigen Mehrwertsteuer auf Angebote und Aufträge: von selbst, wo Sie es so einstellen, oder von Hand eingetragen. Eine Zeile, ein Auftrag, ein Kunde oder eine Gruppe kann davon ausgenommen werden.",
+  "featureDeliveryChargesTitle": "Lieferkosten",
   "featureDemoMode": "Der Demobereich",
   "@featureDemoMode": {
     "description": "#1380 the demo workspace: featureDemoMode"
@@ -27168,6 +27172,7 @@
   "@searchWordsFunctionDataTakeOn": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bring data from a file\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionDeliveryCharges": "fracht, frachtkosten, verpackung, versandkosten, porto, mindermengenzuschlag",
   "searchWordsFunctionDocuments": "dateien, verträge, ordner",
   "searchWordsFunctionDunning": "überfällig, unbezahlt, zahlungsverzug",
   "searchWordsFunctionEinvoiceCustomerDelivery": "rechnungen empfangen, lieferantenrechnung, eingangsrechnung, elektronische rechnung, plattform",
@@ -29200,7 +29205,7 @@
     "description": "#2571 retention settings"
   },
   "settingHintSalesDefaultDeliveryMode": "Gilt für ein neues Angebot oder einen neuen Auftrag ohne eigene Angabe. Die Ware eines Thekenauftrags wird an der Theke übergeben.",
-  "settingHintSalesDeliveryCharges": "Es wird dadurch noch nichts berechnet.",
+  "settingHintSalesDeliveryCharges": "Aus: Es kommt kein Lieferzuschlag hinzu, sofern Kundengruppe, Kunde oder Auftrag nichts anderes sagen.",
   "settingHintSalesMaxOrderDiscount": "Der höchste Rabatt in Prozent, der auf einen ganzen Kundenauftrag gegeben werden darf. 100 setzt keine Grenze, 0 erlaubt keinen. Ein höherer wird abgelehnt, außer dem, mit dem ein Auftrag bereits bestätigt wurde.",
   "@settingHintSalesMaxOrderDiscount": {
     "description": "what the setting sales.max_order_discount_percent does"

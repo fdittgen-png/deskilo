@@ -314,7 +314,7 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
   /// detail names the facts), DKQ10 switched off, DKN01 and DKQ07 not allowed;
   /// a return order's own: DKQ11 nothing moves on it, DKQ12 a line it may not
   /// take back; DKQ13 a configured price that moved since the save, with both prices; DKQ14 a discount above the
-  /// business's maximum; DKQ15 goods to deliver without an address; DKQ16 a rest that is not closed; DKC18 payments that would pass the order's total; DKU03 a customer met once without a name or a company, said as
+  /// business's maximum; DKQ15 goods to deliver without an address; DKQ16 a rest that is not closed; DKQ17 a delivery charge where the charges are stopped (the detail names the line and the level); DKC18 payments that would pass the order's total; DKU03 a customer met once without a name or a company, said as
   /// [oneTimePartyFact]. Anything else passes through untouched.
   Future<T> _asRefusal<T>(Future<T> Function() body) async {
     try {
@@ -327,7 +327,7 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
         DkCode.dkq02 => OrderRefusalKind.stale,
         DkCode.dkq08 => OrderRefusalKind.needsReview,
         DkCode.dkq01 || DkCode.dkq03 || DkCode.dkq05 => OrderRefusalKind.state,
-        DkCode.dkq06 || DkCode.dki01 => OrderRefusalKind.incomplete,
+        DkCode.dkq06 || DkCode.dki01 || DkCode.dkq17 => OrderRefusalKind.incomplete,
         // the customer met once that the order makes needs a name or a company, as every customer does
         DkCode.dku03 => OrderRefusalKind.incomplete,
         DkCode.dkq10 => OrderRefusalKind.featureOff,

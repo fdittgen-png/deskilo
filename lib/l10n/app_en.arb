@@ -21077,6 +21077,27 @@
   "@documentBuyerNoAddress": {
     "description": "Said under the chosen customer when its record has no address."
   },
+  "documentChargeStopped": "line {number}: delivery charges are stopped ({source})",
+  "@documentChargeStopped": {
+    "description": "a quote or order is not saved: a delivery charge a person typed stands where a level stops delivery charges; number is the position of the line and arrives formatted, source names the level",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "documentChargesOff": "line {number}: delivery charges are switched off",
+  "@documentChargesOff": {
+    "description": "a quote or order is not saved: it has a delivery charge a person typed and the feature is off; number is the position of the line and arrives formatted",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "documentCustomerNew": "New customer",
   "@documentCustomerNew": {
     "description": "Last row of the list of the customer field: opens the form of a new billing customer, who is then chosen."
@@ -27170,6 +27191,14 @@
   "featureDeletionRequestsDesc": "Members may REQUEST deletion of a past or checked-in booking; an owner/admin validates. Off, such bookings cannot be deleted at all.",
   "@featureDeletionRequestsDesc": {
     "description": "Feature-registry completeness (#502)"
+  },
+  "featureDeliveryChargesDesc": "Freight, packing and handling come onto quotes and orders with the right VAT: by themselves where you set it so, or typed by hand. A line, an order, a customer or a group can do without.",
+  "@featureDeliveryChargesDesc": {
+    "description": "what the feature switch deliveryCharges does, on the features page"
+  },
+  "featureDeliveryChargesTitle": "Delivery charges",
+  "@featureDeliveryChargesTitle": {
+    "description": "the name of the feature switch deliveryCharges"
   },
   "featureDemoMode": "The demo workspace",
   "@featureDemoMode": {
@@ -66343,6 +66372,10 @@
   "@searchWordsFunctionDataTakeOn": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bring data from a file\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionDeliveryCharges": "shipping, postage, freight, packing, handling, surcharge",
+  "@searchWordsFunctionDeliveryCharges": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Delivery charges\"; words a person would type, not a translation"
+  },
   "searchWordsFunctionDocuments": "files, contracts, folder",
   "@searchWordsFunctionDocuments": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Document library\"; words a person would type, not a translation"
@@ -72122,7 +72155,7 @@
   "@settingHintSalesDefaultDeliveryMode": {
     "description": "Hint of that setting."
   },
-  "settingHintSalesDeliveryCharges": "Nothing is charged by it yet.",
+  "settingHintSalesDeliveryCharges": "Off: no delivery charge is added, unless the customer group, the customer or the order says otherwise.",
   "@settingHintSalesDeliveryCharges": {
     "description": "what the setting sales.delivery_charges does"
   },

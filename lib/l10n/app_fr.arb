@@ -8132,6 +8132,8 @@
   "discoveryView": "Voir",
   "documentBuyerChange": "Modifier",
   "documentBuyerNoAddress": "Pas encore d’adresse",
+  "documentChargeStopped": "ligne {number} : les frais de livraison sont bloqués ({source})",
+  "documentChargesOff": "ligne {number} : les frais de livraison sont désactivés",
   "documentCustomerNew": "Nouveau client",
   "documentCustomersNoneFound": "Aucun résultat.",
   "documentLanguageFollows": "Suit la langue de l'application",
@@ -10872,6 +10874,8 @@
   "@featureDeletionRequestsDesc": {
     "description": "Feature-registry completeness (#502)"
   },
+  "featureDeliveryChargesDesc": "Le transport, l’emballage et la manutention s’ajoutent aux devis et aux commandes avec la bonne TVA : d’eux-mêmes là où vous l’avez réglé, ou saisis à la main. Une ligne, une commande, un client ou un groupe peut en être dispensé.",
+  "featureDeliveryChargesTitle": "Frais de livraison",
   "featureDemoMode": "L'espace de démonstration",
   "@featureDemoMode": {
     "description": "#1380 the demo workspace: featureDemoMode"
@@ -27168,6 +27172,7 @@
   "@searchWordsFunctionDataTakeOn": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bring data from a file\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionDeliveryCharges": "frais de port, transport, emballage, manutention, expédition",
   "searchWordsFunctionDocuments": "fichiers, contrats, dossier",
   "searchWordsFunctionDunning": "impayé, relancer",
   "searchWordsFunctionEinvoiceCustomerDelivery": "recevoir factures, facture fournisseur, facture reçue, facture électronique, plateforme agréée",
@@ -29200,7 +29205,7 @@
     "description": "#2571 retention settings"
   },
   "settingHintSalesDefaultDeliveryMode": "Repris par un nouveau devis ou une nouvelle commande qui ne le précise pas. La marchandise d’une commande comptoir est remise au comptoir.",
-  "settingHintSalesDeliveryCharges": "Rien n’est encore facturé par ce réglage.",
+  "settingHintSalesDeliveryCharges": "Désactivé : aucun frais de livraison n’est ajouté, sauf si le groupe de clients, le client ou la commande dit autre chose.",
   "settingHintSalesMaxOrderDiscount": "La remise maximale, en pourcentage, qui peut être accordée sur une commande client entière. 100 ne fixe aucune limite ; 0 n'en autorise aucune. Une remise plus élevée est refusée, sauf celle avec laquelle une commande a déjà été confirmée.",
   "@settingHintSalesMaxOrderDiscount": {
     "description": "what the setting sales.max_order_discount_percent does"

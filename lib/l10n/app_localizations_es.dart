@@ -15874,6 +15874,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get documentBuyerNoAddress => 'Aún sin dirección';
 
   @override
+  String documentChargeStopped(String number, String source) {
+    return 'línea $number: los gastos de envío están bloqueados ($source)';
+  }
+
+  @override
+  String documentChargesOff(String number) {
+    return 'línea $number: los gastos de envío están desactivados';
+  }
+
+  @override
   String get documentCustomerNew => 'Nuevo cliente';
 
   @override
@@ -20379,6 +20389,13 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get featureDeletionRequestsDesc =>
       'Los miembros pueden SOLICITAR la eliminación de una reserva pasada o registrada; un propietario/admin valida. Desactivado, esas reservas no se pueden eliminar.';
+
+  @override
+  String get featureDeliveryChargesDesc =>
+      'El transporte, el embalaje y la manipulación se añaden a los presupuestos y pedidos con el IVA correcto: por sí solos donde lo haya configurado, o escritos a mano. Una línea, un pedido, un cliente o un grupo puede quedar exento.';
+
+  @override
+  String get featureDeliveryChargesTitle => 'Gastos de entrega';
 
   @override
   String get featureDemoMode => 'El espacio de demostración';
@@ -50610,6 +50627,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'importar, importación, csv, excel, hoja de cálculo, traspaso, migración, cambiar de programa';
 
   @override
+  String get searchWordsFunctionDeliveryCharges =>
+      'gastos de envío, portes, embalaje, transporte, mensajería';
+
+  @override
   String get searchWordsFunctionDocuments => 'archivos, contratos, carpeta';
 
   @override
@@ -55100,7 +55121,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingHintSalesDeliveryCharges =>
-      'Todavía no se cobra nada con este ajuste.';
+      'Desactivado: no se añade ningún gasto de entrega, salvo que el grupo de clientes, el cliente o el pedido digan otra cosa.';
 
   @override
   String get settingHintSalesMaxOrderDiscount =>

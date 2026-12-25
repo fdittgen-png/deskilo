@@ -152,5 +152,18 @@ enum SalesDocumentFact {
   static SalesDocumentFact fromWire(String key) => values.firstWhere((f) => f.wire == key, orElse: () => unknown);
 }
 
+/// A delivery charge a person typed where none may stand: the position of its line, and the level whose word stops the
+/// charges, by the server's word for it ([stoppedChargeFeature] while the feature is off).
+typedef StoppedCharge = ({String position, String source});
+
+/// The word a refusal names in place of a level when the business has the delivery charges switched off.
+const stoppedChargeFeature = 'feature';
+
+/// [key] read as a stopped delivery charge (`line_2_charge:customer`); null for any other key.
+StoppedCharge? stoppedCharge(String key) {
+  final m = RegExp(r'^line_(\d+)_charge:(.+)$').firstMatch(key);
+  return m == null ? null : (position: m.group(1)!, source: m.group(2)!);
+}
+
 /// #5002 -- the position of a whole line a refusal names as incomplete (`line_2`); null for any other key.
 String? wholeLineMissing(String key) => RegExp(r'^line_(\d+)$').firstMatch(key)?.group(1);

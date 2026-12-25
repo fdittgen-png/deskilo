@@ -75,11 +75,13 @@ begin
   end if;
   -- how the goods change hands and where they go
   p_header := public.document_handover_clean(p_header);
+  -- the automatic charges this order does without
+  p_header := public.document_charges_declined_clean(p_header);
   -- A key sent as JSON null is let through: the save reads it as the removal of that key. The kind's keys are the
   -- order's, not the header's: checked above, then left out of what the header keeps.
   for v_key in select jsonb_object_keys(p_header - 'order_type' - 'returns_order_id' - 'project_id' - 'currency'
                                                  - 'payment_method' - 'contact' - 'discount_percent' - 'policies'
-                                                 - 'delivery_mode' - 'addresses') loop
+                                                 - 'delivery_mode' - 'addresses' - 'charges_declined') loop
     raise exception 'this order header field is unknown' using errcode = 'DKQ06', detail = 'header.' || v_key;
   end loop;
   return (p_header - 'order_type' - 'returns_order_id' - 'project_id')
