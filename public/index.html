@@ -37,8 +37,33 @@
 
   <title>DesKilo</title>
   <link rel="manifest" href="manifest.json">
+  <!-- #5218: the page's own status until Flutter's first frame (boot_status.js). -->
+  <style>
+    #boot-status { position: fixed; inset: 0; z-index: 2147483647; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 16px; padding: 16px; box-sizing: border-box;
+      background: #ffffff; color: #1f1f1f; font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      text-align: center; }
+    #boot-status-spinner { width: 32px; height: 32px; border-radius: 50%; border: 3px solid #f3d3c4;
+      border-top-color: #C2410C; animation: boot-spin 0.9s linear infinite; }
+    #boot-status[data-state="failed"] #boot-status-spinner { display: none; }
+    #boot-status-retry { font: inherit; padding: 10px 20px; min-height: 48px; border: 0; border-radius: 24px;
+      background: #C2410C; color: #ffffff; cursor: pointer; }
+    #boot-status-retry:focus-visible { outline: 3px solid #1f1f1f; outline-offset: 2px; }
+    @keyframes boot-spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { #boot-status-spinner { animation: none; border-color: #C2410C; } }
+    @media (prefers-color-scheme: dark) {
+      #boot-status { background: #121212; color: #e6e1e5; }
+      #boot-status-retry:focus-visible { outline-color: #e6e1e5; }
+    }
+  </style>
 </head>
 <body>
+  <div id="boot-status">
+    <div id="boot-status-spinner" aria-hidden="true"></div>
+    <p id="boot-status-text" role="status" aria-live="polite">Opening DesKilo…</p>
+    <button id="boot-status-retry" type="button" hidden>Try again</button>
+  </div>
+  <script src="boot_status.js?v=d6c700218f919feaeb26b8cfd0301269e041b354"></script>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
@@ -47,6 +72,6 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script src="flutter_bootstrap.js" async></script>
+  <script src="flutter_bootstrap.js?v=d6c700218f919feaeb26b8cfd0301269e041b354" async></script>
 </body>
 </html>

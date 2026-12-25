@@ -92,6 +92,17 @@ self.addEventListener('message', (event) => {
   event.waitUntil(busy);
 });
 
+// The address a request is kept under. The page names its scripts with the
+// commit of the build behind a question mark, so that no browser takes an old
+// one; the snapshot holds each file once, under its plain address.
+function keptAddress(request) {
+  if (request.mode === 'navigate') return new URL('index.html', self.registration.scope).href;
+  const url = new URL(request.url);
+  url.search = '';
+  url.hash = '';
+  return url.href;
+}
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
@@ -104,8 +115,7 @@ self.addEventListener('fetch', (event) => {
       const saved = await snapshot();
       if (!saved) throw error;
       const cache = await caches.open(PREFIX + saved.version);
-      const key = request.mode === 'navigate'
-        ? new URL('index.html', self.registration.scope).href : request.url;
+      const key = keptAddress(request);
       if (!saved.files.some((file) => file.url === key)) throw error;
       const hit = await cache.match(key);
       if (!hit) throw error;

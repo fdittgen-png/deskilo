@@ -105,7 +105,19 @@
                           "deskilo_book_session",
                           "deskilo_cancel_session_booking",
                           "deskilo_list_my_session_bookings",
-                          "deskilo_list_my_session_holdings"
+                          "deskilo_list_my_session_holdings",
+                          "deskilo_book_appointment",
+                          "deskilo_list_roster_sessions",
+                          "deskilo_get_session_roster",
+                          "deskilo_check_in_participant",
+                          "deskilo_mark_not_come",
+                          "deskilo_add_walk_in",
+                          "deskilo_find_clients",
+                          "deskilo_book_appointment_for_client",
+                          "deskilo_create_client",
+                          "deskilo_request_to_join_session",
+                          "deskilo_withdraw_join_request",
+                          "deskilo_reserve_room"
                         ]
                       },
                       "arguments": {
@@ -1249,7 +1261,19 @@
               "book_session",
               "cancel_session_booking",
               "list_my_session_bookings",
-              "list_my_session_holdings"
+              "list_my_session_holdings",
+              "book_appointment",
+              "list_roster_sessions",
+              "get_session_roster",
+              "check_in_participant",
+              "mark_not_come",
+              "add_walk_in",
+              "find_clients",
+              "book_appointment_for_client",
+              "create_client",
+              "request_to_join_session",
+              "withdraw_join_request",
+              "reserve_room"
             ]
           },
           "workspace_id": {
@@ -2718,7 +2742,7 @@
               "standard",
               "complet"
             ],
-            "description": "A quick start: essentiel (bookings and statements, no invoices or VAT), standard or complet. A process named alongside overrides its level.",
+            "description": "A quick start: essentiel (bookings and statements, no invoices or VAT), standard or complet, each with the additions that go with it. A process or an addition named alongside wins over it; a business that books no places gets none, and no addition for places.",
             "examples": [
               "essentiel"
             ]
@@ -2804,27 +2828,71 @@
           },
           "door_tablet": {
             "type": "boolean",
-            "description": "A tablet at the door (needs bookings at simple): members sign in with a badge, a QR code or their photo. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+            "description": "A tablet at the door (needs bookings at simple, or sessions on): members sign in with a badge, a QR code or their photo; true switches it on, false off, left out it stays as it is."
           },
           "payment_reminders": {
             "type": "boolean",
-            "description": "Payment reminders (needs money at invoices): reminders for unpaid invoices, on a schedule, by e-mail. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+            "description": "Payment reminders (needs money at invoices): reminders for unpaid invoices, on a schedule, by e-mail; true switches it on, false off, left out it stays as it is."
           },
           "carnets": {
             "type": "boolean",
-            "description": "Carnets (needs money at invoices): prepaid carnets of visits. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+            "description": "Carnets (needs money at invoices): prepaid carnets of visits, sold and used; true switches it on, false off, left out it stays as it is."
           },
           "guest_passes": {
             "type": "boolean",
-            "description": "Guest passes (needs money at invoices): passes for guests of members. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+            "description": "Guest passes (needs money at invoices): passes for guests of members; true switches it on, false off, left out it stays as it is."
           },
           "report_design": {
             "type": "boolean",
-            "description": "Report design (needs money at invoices): own layouts and texts for invoices and letters. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+            "description": "Report design (needs money at invoices): own layouts and texts for invoices and letters; true switches it on, false off, left out it stays as it is."
           },
           "stock": {
             "type": "boolean",
-            "description": "Stock (needs purchases at expenses): goods kept in stock, lots, counts, labels and deliveries. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+            "description": "Stock (needs purchases at expenses): goods kept in stock, with lots, counts, labels and deliveries; true switches it on, false off, left out it stays as it is."
+          },
+          "sessions": {
+            "type": "boolean",
+            "description": "Classes and appointments (needs money at statements): a timetable and free times that customers book, and the passes that pay for them; true switches it on, false off, left out it stays as it is."
+          },
+          "teachers": {
+            "type": "boolean",
+            "description": "Teachers' rooms and fees (needs money at statements, and sessions on): teachers reserve a room, and what a freelance teacher earns becomes a monthly statement; true switches it on, false off, left out it stays as it is."
+          },
+          "member_invoices": {
+            "type": "boolean",
+            "description": "Memberships on invoices (needs money at invoices): memberships invoiced ahead, use beyond them at the end of the month, and costs shared among members; true switches it on, false off, left out it stays as it is."
+          },
+          "quotes": {
+            "type": "boolean",
+            "description": "Quotes (needs money at invoices): offers for a customer that become an invoice once accepted; true switches it on, false off, left out it stays as it is."
+          },
+          "orders": {
+            "type": "boolean",
+            "description": "Orders from customers (needs money at invoices): what a customer ordered, delivered and invoiced at once or in several steps; true switches it on, false off, left out it stays as it is."
+          },
+          "projects": {
+            "type": "boolean",
+            "description": "Projects (needs money at invoices): an ordered service followed from start to end, with tasks and milestones; true switches it on, false off, left out it stays as it is."
+          },
+          "till": {
+            "type": "boolean",
+            "description": "Sales at a till (needs money at invoices): sales at the counter with receipts, cash, the closing of the day and the printer; true switches it on, false off, left out it stays as it is."
+          },
+          "premises": {
+            "type": "boolean",
+            "description": "Lease and assets (needs purchases at full): the lease of the premises with its payments, and a register of what the business owns; true switches it on, false off, left out it stays as it is."
+          },
+          "sites": {
+            "type": "boolean",
+            "description": "Several addresses: each address with its own details and registration, named on the documents that concern it; true switches it on, false off, left out it stays as it is."
+          },
+          "client_records": {
+            "type": "boolean",
+            "description": "Client records: notes on a customer with the consents they gave, read only by those with the right to; true switches it on, false off, left out it stays as it is."
+          },
+          "staff": {
+            "type": "boolean",
+            "description": "Staff: who is employed since when and on what terms, and who is away; true switches it on, false off, left out it stays as it is."
           }
         },
         "required": [
@@ -2861,7 +2929,7 @@
               "standard",
               "complet"
             ],
-            "description": "A quick start: essentiel (bookings and statements, no invoices or VAT), standard or complet. A process named alongside overrides its level.",
+            "description": "A quick start: essentiel (bookings and statements, no invoices or VAT), standard or complet, each with the additions that go with it. A process or an addition named alongside wins over it; a business that books no places gets none, and no addition for places.",
             "examples": [
               "essentiel"
             ]
@@ -2947,27 +3015,71 @@
           },
           "door_tablet": {
             "type": "boolean",
-            "description": "A tablet at the door (needs bookings at simple): members sign in with a badge, a QR code or their photo. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+            "description": "A tablet at the door (needs bookings at simple, or sessions on): members sign in with a badge, a QR code or their photo; true switches it on, false off, left out it stays as it is."
           },
           "payment_reminders": {
             "type": "boolean",
-            "description": "Payment reminders (needs money at invoices): reminders for unpaid invoices, on a schedule, by e-mail. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+            "description": "Payment reminders (needs money at invoices): reminders for unpaid invoices, on a schedule, by e-mail; true switches it on, false off, left out it stays as it is."
           },
           "carnets": {
             "type": "boolean",
-            "description": "Carnets (needs money at invoices): prepaid carnets of visits. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+            "description": "Carnets (needs money at invoices): prepaid carnets of visits, sold and used; true switches it on, false off, left out it stays as it is."
           },
           "guest_passes": {
             "type": "boolean",
-            "description": "Guest passes (needs money at invoices): passes for guests of members. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+            "description": "Guest passes (needs money at invoices): passes for guests of members; true switches it on, false off, left out it stays as it is."
           },
           "report_design": {
             "type": "boolean",
-            "description": "Report design (needs money at invoices): own layouts and texts for invoices and letters. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+            "description": "Report design (needs money at invoices): own layouts and texts for invoices and letters; true switches it on, false off, left out it stays as it is."
           },
           "stock": {
             "type": "boolean",
-            "description": "Stock (needs purchases at expenses): goods kept in stock, lots, counts, labels and deliveries. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+            "description": "Stock (needs purchases at expenses): goods kept in stock, with lots, counts, labels and deliveries; true switches it on, false off, left out it stays as it is."
+          },
+          "sessions": {
+            "type": "boolean",
+            "description": "Classes and appointments (needs money at statements): a timetable and free times that customers book, and the passes that pay for them; true switches it on, false off, left out it stays as it is."
+          },
+          "teachers": {
+            "type": "boolean",
+            "description": "Teachers' rooms and fees (needs money at statements, and sessions on): teachers reserve a room, and what a freelance teacher earns becomes a monthly statement; true switches it on, false off, left out it stays as it is."
+          },
+          "member_invoices": {
+            "type": "boolean",
+            "description": "Memberships on invoices (needs money at invoices): memberships invoiced ahead, use beyond them at the end of the month, and costs shared among members; true switches it on, false off, left out it stays as it is."
+          },
+          "quotes": {
+            "type": "boolean",
+            "description": "Quotes (needs money at invoices): offers for a customer that become an invoice once accepted; true switches it on, false off, left out it stays as it is."
+          },
+          "orders": {
+            "type": "boolean",
+            "description": "Orders from customers (needs money at invoices): what a customer ordered, delivered and invoiced at once or in several steps; true switches it on, false off, left out it stays as it is."
+          },
+          "projects": {
+            "type": "boolean",
+            "description": "Projects (needs money at invoices): an ordered service followed from start to end, with tasks and milestones; true switches it on, false off, left out it stays as it is."
+          },
+          "till": {
+            "type": "boolean",
+            "description": "Sales at a till (needs money at invoices): sales at the counter with receipts, cash, the closing of the day and the printer; true switches it on, false off, left out it stays as it is."
+          },
+          "premises": {
+            "type": "boolean",
+            "description": "Lease and assets (needs purchases at full): the lease of the premises with its payments, and a register of what the business owns; true switches it on, false off, left out it stays as it is."
+          },
+          "sites": {
+            "type": "boolean",
+            "description": "Several addresses: each address with its own details and registration, named on the documents that concern it; true switches it on, false off, left out it stays as it is."
+          },
+          "client_records": {
+            "type": "boolean",
+            "description": "Client records: notes on a customer with the consents they gave, read only by those with the right to; true switches it on, false off, left out it stays as it is."
+          },
+          "staff": {
+            "type": "boolean",
+            "description": "Staff: who is employed since when and on what terms, and who is away; true switches it on, false off, left out it stays as it is."
           }
         },
         "required": [
@@ -3018,6 +3130,8 @@
               "assets",
               "look",
               "public_page",
+              "client_records",
+              "employees",
               "documents",
               "reminders",
               "recovery",
@@ -3315,9 +3429,10 @@
               "member",
               "payment",
               "quote",
-              "order"
+              "order",
+              "purchase_order"
             ],
-            "description": "The series to change. quote (quotations) and order (sales orders) are there while the business makes those documents.",
+            "description": "The series to change. quote (quotations), order (sales orders) and purchase_order (purchase orders, numbered when sent) are there while the business makes those documents.",
             "examples": [
               "invoice"
             ]
@@ -3677,6 +3792,556 @@
           "workspace_id"
         ],
         "x-operation": "list_my_session_holdings",
+        "x-rpc": null,
+        "x-handler": true
+      },
+      "BookAppointmentInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+            "examples": [
+              "6b1d3f0e-0000-4000-8000-000000000001"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "service_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The appointment service to book. A service_id that is not one is refused with the services that are.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000d1"
+            ]
+          },
+          "practitioner_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Who gives it; leave it out for anyone.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000d2"
+            ]
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+            "description": "The free time to book, ISO 8601 with an explicit offset.",
+            "examples": [
+              "2026-10-05T10:00:00+02:00"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "workspace_id",
+          "service_id",
+          "starts_at"
+        ],
+        "x-operation": "book_appointment",
+        "x-rpc": null,
+        "x-handler": true
+      },
+      "ListRosterSessionsInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+            "description": "Span start, ISO 8601 with an explicit offset. The span is at most 14 days.",
+            "examples": [
+              "2026-10-05T00:00:00+02:00"
+            ]
+          },
+          "to": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+            "description": "Span end, ISO 8601 with an explicit offset, after from.",
+            "examples": [
+              "2026-10-06T00:00:00+02:00"
+            ]
+          },
+          "mine": {
+            "type": "boolean",
+            "description": "true (the default): only the sessions the person gives; false: every session of the business.",
+            "examples": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "workspace_id",
+          "from",
+          "to"
+        ],
+        "x-operation": "list_roster_sessions",
+        "x-rpc": null,
+        "x-handler": true
+      },
+      "GetSessionRosterInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The session: a session_id from deskilo_list_roster_sessions.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000c1"
+            ]
+          }
+        },
+        "required": [
+          "workspace_id",
+          "session_id"
+        ],
+        "x-operation": "get_session_roster",
+        "x-rpc": null,
+        "x-handler": true
+      },
+      "CheckInParticipantInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+            "examples": [
+              "6b1d3f0e-0000-4000-8000-000000000001"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "booking_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The place: a booking_id from deskilo_get_session_roster.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000d1"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "workspace_id",
+          "booking_id"
+        ],
+        "x-operation": "check_in_participant",
+        "x-rpc": null,
+        "x-handler": true
+      },
+      "MarkNotComeInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+            "examples": [
+              "6b1d3f0e-0000-4000-8000-000000000001"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "booking_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The place: a booking_id from deskilo_get_session_roster.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000d1"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "workspace_id",
+          "booking_id"
+        ],
+        "x-operation": "mark_not_come",
+        "x-rpc": null,
+        "x-handler": true
+      },
+      "AddWalkInInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+            "examples": [
+              "6b1d3f0e-0000-4000-8000-000000000001"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The session: a session_id from deskilo_list_roster_sessions.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000c1"
+            ]
+          },
+          "member_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The person: a member_id from deskilo_find_clients or deskilo_create_client.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000e1"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "workspace_id",
+          "session_id",
+          "member_id"
+        ],
+        "x-operation": "add_walk_in",
+        "x-rpc": null,
+        "x-handler": true
+      },
+      "FindClientsInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "A part of the client's name, at least 2 letters.",
+            "examples": [
+              "Clara"
+            ]
+          }
+        },
+        "required": [
+          "workspace_id",
+          "name"
+        ],
+        "x-operation": "find_clients",
+        "x-rpc": null,
+        "x-handler": true
+      },
+      "BookAppointmentForClientInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+            "examples": [
+              "6b1d3f0e-0000-4000-8000-000000000001"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "service_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The appointment service to book.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000d1"
+            ]
+          },
+          "practitioner_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Who gives it; leave it out for anyone (only whoever books for any practitioner may).",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000d2"
+            ]
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+            "description": "The free time to book, ISO 8601 with an explicit offset.",
+            "examples": [
+              "2026-10-05T10:00:00+02:00"
+            ]
+          },
+          "member_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The client: a member_id from deskilo_find_clients or deskilo_create_client.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000e1"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "workspace_id",
+          "service_id",
+          "starts_at",
+          "member_id"
+        ],
+        "x-operation": "book_appointment_for_client",
+        "x-rpc": null,
+        "x-handler": true
+      },
+      "CreateClientInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+            "examples": [
+              "6b1d3f0e-0000-4000-8000-000000000001"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "first_name": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "The client's first name. A first or a last name is needed.",
+            "examples": [
+              "Zoé"
+            ]
+          },
+          "last_name": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "The client's last name.",
+            "examples": [
+              "Neuve"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "workspace_id"
+        ],
+        "x-operation": "create_client",
+        "x-rpc": null,
+        "x-handler": true
+      },
+      "RequestToJoinSessionInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+            "examples": [
+              "6b1d3f0e-0000-4000-8000-000000000001"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The class to ask for: a session_id from deskilo_list_sessions.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000c1"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "What the person wants to tell the business, in their own words. Omit when they gave no message. The business may allow a shorter text: message_too_long is the refusal."
+          }
+        },
+        "required": [
+          "request_id",
+          "workspace_id",
+          "session_id"
+        ],
+        "x-operation": "request_to_join_session",
+        "x-rpc": null,
+        "x-handler": true
+      },
+      "WithdrawJoinRequestInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+            "examples": [
+              "6b1d3f0e-0000-4000-8000-000000000001"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The class whose request to withdraw: a session_id from deskilo_list_sessions.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000c1"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "workspace_id",
+          "session_id"
+        ],
+        "x-operation": "withdraw_join_request",
+        "x-rpc": null,
+        "x-handler": true
+      },
+      "ReserveRoomInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+            "examples": [
+              "6b1d3f0e-0000-4000-8000-000000000001"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+            "examples": [
+              "00000000-0000-4000-8000-0000000000a1"
+            ]
+          },
+          "room": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "The room's name as the business calls it, as the person said it or as deskilo_list_roster_sessions names it. A name no room carries is answered with not_found.",
+            "examples": [
+              "Studio A"
+            ]
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "business",
+              "own_work"
+            ],
+            "description": "What the person needs the room for: business (the sessions they give for the business) or own_work (work of their own). Ask when they did not say.",
+            "examples": [
+              "own_work"
+            ]
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+            "description": "When the reservation starts, ISO 8601 with an explicit offset.",
+            "examples": [
+              "2026-10-05T10:00:00+02:00"
+            ]
+          },
+          "ends_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+            "description": "When it ends, ISO 8601 with an explicit offset.",
+            "examples": [
+              "2026-10-05T10:00:00+02:00"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "A short note for whoever plans the rooms, in the person's own words. Omit when they gave none."
+          }
+        },
+        "required": [
+          "request_id",
+          "workspace_id",
+          "room",
+          "purpose",
+          "starts_at",
+          "ends_at"
+        ],
+        "x-operation": "reserve_room",
         "x-rpc": null,
         "x-handler": true
       }

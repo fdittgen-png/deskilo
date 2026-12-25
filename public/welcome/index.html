@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="stylesheet" href="welcome.css?v=ae711a2b">
-<script src="i18n.js?v=ae711a2b" defer></script>
-<script src="welcome.js?v=ae711a2b" defer></script>
-<script src="../webmcp.js?v=ae711a2b" defer></script>
-<script src="welcome_webmcp.js?v=ae711a2b" defer></script>
+<link rel="stylesheet" href="welcome.css?v=d6c70021">
+<script src="i18n.js?v=d6c70021" defer></script>
+<script src="welcome.js?v=d6c70021" defer></script>
+<script src="../webmcp.js?v=d6c70021" defer></script>
+<script src="welcome_webmcp.js?v=d6c70021" defer></script>
 </head>
 <body id="top">
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -488,7 +488,7 @@
         <li class="step" data-step="4">
           <span class="step-n">05</span>
           <h3 data-i18n="s5.t">Invoices that look right</h3>
-          <p data-i18n="s5.p">Gapless numbering, credit notes, VAT, reminders and a PDF in your own layout, for spaces in France and Germany. Payments are recorded or handed off online, and the exports go to your accountant.</p>
+          <p data-i18n="s5.p">Gapless numbering, credit notes, VAT, reminders and a PDF in your own layout, for spaces in the United Kingdom, Switzerland, Canada and most countries of the European Union. Payments are recorded or handed off online, and the exports go to your accountant.</p>
           <div class="step-shot"><div class="phone sm"><div class="screen"><img data-shot="money-invoices-detail" src="img/money-invoices-detail.en.webp" alt="An invoice with its timeline" data-i18n-alt="alt.invoice" width="468" height="922" loading="lazy"></div></div></div>
         </li>
         <li class="step" data-step="5">
@@ -573,7 +573,7 @@
       <article tabindex="0" class="tile reveal">
         <span class="vic red"><svg class="ic"><use href="#i-doc"/></svg></span>
         <h3 data-i18n="f3.t">Invoicing &amp; VAT</h3>
-        <p data-i18n="f3.p">Invoices, credit notes, reminders and VAT, issued in the app for spaces in France and Germany. Reverse charge, export and exempt cases go through your accountant.</p>
+        <p data-i18n="f3.p">Invoices, credit notes, reminders and VAT, issued in the app for spaces in the United Kingdom, Switzerland, Canada and most countries of the European Union. Reverse charge, export and exempt cases go through your accountant.</p>
         <a class="tile-link guide-link" data-anchor="user.invoicing.scope" href="https://www.deskilo.org/guide/en.html#user.invoicing.scope"><span data-i18n="f3.a">What the app issues</span><svg class="ic"><use href="#i-arrow"/></svg></a>
       </article>
       <article tabindex="0" class="tile reveal">
@@ -735,11 +735,11 @@
       <details class="reveal"><summary data-i18n="q3.q">Do members have to install anything?</summary><p data-i18n="q3.a">No. The web app works in any browser. The Android and iPhone apps add push notifications and scanning QR codes with the camera.</p></details>
       <details class="reveal"><summary data-i18n="q4.q">How do I run my own server?</summary><p data-i18n="q4.a">Open a free account at supabase.com, make a personal access token and choose “Create a new instance” on the app's server screen. The wizard creates the project, installs the schema, deploys the server functions and sets up sign-in. The technical guide covers backups and upgrades.</p></details>
       <details class="reveal"><summary data-i18n="q5.q">How do people find our space?</summary><p data-i18n="q5.a">Publish a public page in the shared directory — an explicit owner action you can withdraw. A self-hosted server can be linked to the global directory too, so its public spaces are listed beside the others.</p></details>
-      <details class="reveal" id="faq-ready"><summary data-i18n="q6.q">Is it ready for my space?</summary><p data-i18n-html="q6.a">DesKilo is in beta and used by its first community. It suits spaces willing to run a pilot, check their own workflows and tell us what got in the way. Invoicing in the app covers spaces in France and Germany — <a class="guide-link" data-anchor="user.invoicing.scope" href="https://www.deskilo.org/guide/en.html#user.invoicing.scope">see what stays with your accountant</a>. Online payments and e-invoicing should be tested with your own provider first.</p></details>
+      <details class="reveal" id="faq-ready"><summary data-i18n="q6.q">Is it ready for my space?</summary><p data-i18n-html="q6.a">DesKilo is in beta and used by its first community. It suits spaces willing to run a pilot, check their own workflows and tell us what got in the way. Invoicing in the app covers spaces in the United Kingdom, Switzerland, Canada and most countries of the European Union — <a class="guide-link" data-anchor="user.invoicing.scope" href="https://www.deskilo.org/guide/en.html#user.invoicing.scope">see what stays with your accountant</a>. Online payments and e-invoicing should be tested with your own provider first.</p></details>
       <details class="reveal"><summary data-i18n="q7.q">Can we change it or contribute?</summary><p data-i18n="q7.a">Yes. The code is AGPL-3.0: keep the author's credit and publish your changes, or ask for a commercial licence. Translations, tests, bug reports and pull requests are welcome on GitHub.</p></details>
       <details class="reveal"><summary data-i18n="q8.q">Can DesKilo be adapted to our space?</summary><p data-i18n="q8.a">Yes. Customisations can be commissioned from the author, including exclusive features built for your space only. Get in touch on GitHub.</p></details>
       <details class="reveal"><summary data-i18n="q9.q">Who can read our messages?</summary><p data-i18n="q9.a">Only the people in a conversation can open it in the app — not the space&#39;s owners or administrators. Messages are not end-to-end encrypted: whoever runs the server can technically reach its database. That is one more reason a community may prefer to run its own server.</p></details>
-      <details class="reveal"><summary data-i18n="q10.q">Does DesKilo replace our accountant?</summary><p data-i18n-html="q10.a">No. It issues invoices for spaces in France and Germany within a stated scope, and prepares exports rebuilt from invoices and payments. It keeps no double-entry ledger and files no tax return — <a class="guide-link" data-anchor="user.invoicing.scope" href="https://www.deskilo.org/guide/en.html#user.invoicing.scope">what the app issues, and what stays with your accountant</a>.</p></details>
+      <details class="reveal"><summary data-i18n="q10.q">Does DesKilo replace our accountant?</summary><p data-i18n-html="q10.a">No. It issues invoices for spaces in the United Kingdom, Switzerland, Canada and most countries of the European Union within a stated scope, and prepares exports rebuilt from invoices and payments. It keeps no double-entry ledger and files no tax return — <a class="guide-link" data-anchor="user.invoicing.scope" href="https://www.deskilo.org/guide/en.html#user.invoicing.scope">what the app issues, and what stays with your accountant</a>.</p></details>
     </div>
   </div>
 </section>

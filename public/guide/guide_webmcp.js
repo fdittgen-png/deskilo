@@ -102,6 +102,7 @@
     if (BOOKS.indexOf(book) < 0) return M.fail('validation_error', T.book, BOOKS);
     var limit = input.limit === undefined ? LIMIT_DEFAULT : Math.floor(Number(input.limit));
     if (!(limit >= 1 && limit <= LIMIT_MAX)) return M.fail('validation_error', T.limit, undefined, { min: 1, max: LIMIT_MAX });
+    var wanted = fold(input.query).trim();
     var hits = [];
     all.forEach(function (e, n) {
       if (e.family !== book || !visible(e, lv.level)) return;
@@ -110,6 +111,8 @@
         var s = count(f.t, w) * 6 + count(f.i, w) * 4 + count(f.s, w) * 3 + count(f.x, w);
         if (s) { matched++; score += s; }
       });
+      // Whoever writes a section's whole title means that section, however often others use its words.
+      if (f.t.trim() === wanted) score += 1000;
       if (matched) hits.push({ e: e, score: score + matched * 8 });
     });
     hits.sort(function (a, b) { return b.score - a.score; });
