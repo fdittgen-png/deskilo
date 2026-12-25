@@ -1274,6 +1274,7 @@ const Set<String> uiKeys = {
   'connection-dialog-portal-send-code',
   'connection-dialog-portal-use-code',
   'connection-dialog-reference',
+  'connection-dialog-refusal',
   'connection-dialog-save',
   'connection-dialog-text-button',
   'connection-dialog-url',

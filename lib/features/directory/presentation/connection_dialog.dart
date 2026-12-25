@@ -18,6 +18,7 @@ import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/inline_banner.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -49,6 +50,17 @@ class _ConnectionState extends ConsumerState<ConnectionDialog> {
   late final _key = TextEditingController(text: widget.publicKey);
   final _email = TextEditingController(), _credential = TextEditingController();
   bool _code = false, _busy = false;
+
+  /// Why the server was not connected, said in the form until it is sent again.
+  String? _refusal;
+  final _refusalSaid = GlobalKey();
+
+  /// Brings what was refused into sight: on a phone the form is longer than the window.
+  void _showRefusal() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (_refusalSaid.currentContext case final said?) {
+      unawaited(Scrollable.ensureVisible(said, alignment: 0.5, duration: Durations.short4));
+    }
+  });
   @override
   void dispose() {
     for (final c in [_url, _key, _email, _credential]) {
@@ -61,7 +73,10 @@ class _ConnectionState extends ConsumerState<ConnectionDialog> {
     if (_busy) return;
     final l10n = context.l10n;
     final endpoint = BackendEndpoint(_url.text.trim(), _key.text.trim());
-    setState(() => _busy = true);
+    setState(() {
+      _busy = true;
+      _refusal = null;
+    });
     // #1832 A — a typed outcome says what went wrong and what to do; only
     // an error without one falls back to the generic sentence.
     ConnectionFailure? failure;
@@ -80,15 +95,11 @@ class _ConnectionState extends ConsumerState<ConnectionDialog> {
       },
     );
     if (!mounted) return;
-    setState(() => _busy = false);
-    if (!ok) {
-      AppSnack.error(
-        context,
-        failure != null
-            ? connectionFailureText(l10n, failure!)
-            : (l10n.portalConnectionFailed),
-      );
-    }
+    setState(() {
+      _busy = false;
+      if (!ok) _refusal = failure != null ? connectionFailureText(l10n, failure!) : l10n.portalConnectionFailed;
+    });
+    if (!ok) _showRefusal();
     if (ok && requestCode) {
       setState(() => _code = true);
     }
@@ -271,6 +282,17 @@ class _ConnectionState extends ConsumerState<ConnectionDialog> {
               child: Text(l.portalSendCode),
             ),
             ..._otherWays(context.l10n),
+            // beside the button that was pressed: a notice of the page would stand behind this form
+            if (_refusal case final refusal?)
+              Semantics(
+                key: _refusalSaid,
+                liveRegion: true,
+                child: InlineBanner(
+                  key: const ValueKey('connection-dialog-refusal'),
+                  icon: Icons.error_outline,
+                  text: refusal,
+                ),
+              ),
           ],
         ),
       actions: [
