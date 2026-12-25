@@ -441,7 +441,7 @@ begin
     return v_step;
   end if;
   if coalesce((v_step->>'required')::boolean, false)$n$);
-  if v_def is null then raise exception '1378: setup_step_markable anchor missing' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1379: setup_step_markable anchor missing' using errcode = 'P0001'; end if;
   execute v_def;
 
   v_def := pg_temp.anchor_replace(
@@ -450,7 +450,7 @@ begin
     $n$     and section = p_step
      -- a kept value counts for everybody, so everybody who may keep it may take it back
      and (user_id = auth.uid() or material_revision = public.setup_step_kept_revision(p_step));$n$);
-  if v_def is null then raise exception '1378: clear_setup_step_acknowledgement anchor missing' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1379: clear_setup_step_acknowledgement anchor missing' using errcode = 'P0001'; end if;
   execute v_def;
 end;
 $migration$;
@@ -528,4 +528,4 @@ revoke execute on function public.mcp_operation_catalogue() from public, anon;
 grant execute on function public.mcp_operation_catalogue() to authenticated;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1378);
+select public.set_deskilo_schema_version(1379);
