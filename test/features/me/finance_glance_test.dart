@@ -15,6 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart' show kTestInstallationId;
 import '../../helpers/screens/my_finances_screen.dart' show invoice;
+import '../../helpers/which_me.dart';
 import 'me_app.dart';
 
 void main() {
@@ -30,6 +31,7 @@ void main() {
       tester,
       workspace: twoSpaces(),
       accountActivity: repo,
+      extraOverrides: [oldMe()],
     );
     await goTo(tester, router, '/me');
     expect(
@@ -61,6 +63,7 @@ void main() {
       tester,
       workspace: twoSpaces(),
       accountActivity: repo,
+      extraOverrides: [oldMe()],
     );
     await goTo(tester, router, '/me');
     final node = tester.getSemantics(
@@ -95,6 +98,7 @@ void main() {
       tester,
       workspace: twoSpaces(),
       accountActivity: repo,
+      extraOverrides: [oldMe()],
     );
     await goTo(tester, router, '/me');
     for (final c in ['EUR', 'CHF']) {
@@ -117,6 +121,7 @@ void main() {
       tester,
       workspace: twoSpaces(),
       accountActivity: repo,
+      extraOverrides: [oldMe()],
     );
     await goTo(tester, router, '/me');
     expect(find.byKey(const ValueKey('me-home-finance-glance')), findsNothing);
@@ -141,6 +146,7 @@ void main() {
       tester,
       workspace: twoSpaces(),
       accountActivity: repo,
+      extraOverrides: [oldMe()],
     );
     await goTo(tester, router, '/me');
     await tester.tap(
@@ -163,6 +169,7 @@ void main() {
       tester,
       workspace: twoSpaces(),
       accountActivity: repo,
+      extraOverrides: [oldMe()],
     );
     await goTo(tester, router, '/me');
     expect(find.byKey(const ValueKey('me-home-finance-glance')), findsNothing);
@@ -194,7 +201,7 @@ void main() {
       tester,
       workspace: spaces,
       accountActivity: repo,
-      extraOverrides: [financeWorkspaceEntryProvider.overrideWith((ref) => (target) async {
+      extraOverrides: [oldMe(), financeWorkspaceEntryProvider.overrideWith((ref) => (target) async {
         expect(target.installationId, kTestInstallationId);
         final money = DemoMoney();
         return FinanceCommandTarget(target: target, memberId: 'member-1', currency: 'EUR',

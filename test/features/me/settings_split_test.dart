@@ -8,12 +8,13 @@ import 'package:deskilo/features/profile/domain/personal_preferences.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/which_me.dart';
 import 'me_app.dart';
 
 void main() {
   testWidgets('Settings no longer holds the account rows; its row opens Me',
       (tester) async {
-    final router = await pumpMeApp(tester);
+    final router = await pumpMeApp(tester, extraOverrides: [oldMe()]);
     await pushTo(tester, router, '/settings');
     expect(find.byKey(const ValueKey('settings-photo')), findsNothing);
     expect(find.byKey(const ValueKey('settings-linked-accounts')), findsNothing);
@@ -26,7 +27,7 @@ void main() {
   testWidgets('a per-space override is shown as the exception', (tester) async {
     final preferences = FakePersonalPreferencesRepository();
     await preferences.patch({PersonalPreference.theme: 'dark'}, workspaceId: 'ws-1');
-    final router = await pumpMeApp(tester, preferences: preferences);
+    final router = await pumpMeApp(tester, preferences: preferences, extraOverrides: [oldMe()]);
     await pushTo(tester, router, '/settings');
     expect(find.byKey(const ValueKey('settings-space-exception')), findsOneWidget);
     expect(find.text('Theme: Dark'), findsOneWidget);
@@ -34,7 +35,7 @@ void main() {
 
   testWidgets('switching the scope on shows the rows that edit this space',
       (tester) async {
-    final router = await pumpMeApp(tester);
+    final router = await pumpMeApp(tester, extraOverrides: [oldMe()]);
     await pushTo(tester, router, '/settings');
     expect(find.text('Language'), findsNothing);
     await tester.tap(find.byKey(const ValueKey('preferences-workspace-only')));
@@ -45,7 +46,7 @@ void main() {
 
   // #2414 — the navigation is changed in the space too, not only in Me.
   testWidgets('the space\'s Settings carry the Navigation row', (tester) async {
-    final router = await pumpMeApp(tester);
+    final router = await pumpMeApp(tester, extraOverrides: [oldMe()]);
     await pushTo(tester, router, '/settings');
     final row = find.byKey(const ValueKey('settings-navigation'));
     await tester.scrollUntilVisible(row, 80,

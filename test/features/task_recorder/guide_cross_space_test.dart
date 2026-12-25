@@ -14,10 +14,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/which_me.dart';
 
 void main() {
   testWidgets(
-    'step links cross Me and Workspace, restore a Me tab, and highlight again',
+    'step links cross Me and Workspace, restore a page of Me, and highlight again',
     (tester) async {
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1;
@@ -25,6 +26,7 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           ...standardTestOverrides(),
+          newMe(),
           taskRecorderAvailableProvider.overrideWithValue(true),
         ],
       );
@@ -56,8 +58,8 @@ void main() {
                 id: 'g2',
                 kind: GuideStepKind.perform,
                 action: RecorderActions.uiTap,
-                target: 'me-profile-settings',
-                destination: '/me?tab=me',
+                target: 'settings-personal-info',
+                destination: '/me/account',
               ),
             ],
           ),
@@ -82,7 +84,7 @@ void main() {
       await tester.ensureVisible(second);
       await tester.tap(second);
       await tester.pumpAndSettle();
-      expect(router.state.uri.toString(), '/me?tab=me');
+      expect(router.state.uri.toString(), '/me/account');
       expect(find.byKey(const ValueKey('me-account-list')), findsOneWidget);
       expect(find.byKey(const ValueKey('guide-host-ring')), findsOneWidget);
       expect(container.read(activeWorkspaceIdProvider).value, workspace);
@@ -101,7 +103,7 @@ void main() {
       await tester.ensureVisible(show);
       await tester.tap(show);
       await tester.pumpAndSettle();
-      expect(router.state.uri.toString(), '/me?tab=me');
+      expect(router.state.uri.toString(), '/me/account');
       expect(find.byKey(const ValueKey('guide-host-ring')), findsOneWidget);
       expect(tester.takeException(), isNull);
       session.close();

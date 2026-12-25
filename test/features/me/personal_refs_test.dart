@@ -21,6 +21,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/which_me.dart';
 import 'me_app.dart';
 
 const _home = '0ea54888-a3d7-441f-a025-ee4576cf2fa9';
@@ -158,6 +159,7 @@ void main() {
         tester,
         workspace: FakeWorkspaceRepository(workspaces: []),
         me: me,
+        extraOverrides: [oldMe()],
       );
       await goTo(tester, router, '/me');
       expect(find.byKey(const ValueKey('me-home-empty')), findsNothing);
@@ -185,6 +187,7 @@ void main() {
         tester,
         workspace: FakeWorkspaceRepository(workspaces: []),
         me: me,
+        extraOverrides: [oldMe()],
       );
       await goTo(tester, router, '/me');
       expect(find.text('Active'), findsOneWidget);
@@ -198,14 +201,14 @@ void main() {
         ..workspaceRefs = _refs([
           _ref(_home, freshness: 'local', status: 'paused', label: 'Here'),
         ]);
-      final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me);
+      final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me, extraOverrides: [oldMe()]);
       await goTo(tester, router, '/me');
       expect(find.byKey(const ValueKey('me-refs')), findsNothing);
     });
 
     testWidgets('references that cannot be read say so', (tester) async {
       final me = FakeMeRepository()..refsFailure = Exception('refused');
-      final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me);
+      final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me, extraOverrides: [oldMe()]);
       await goTo(tester, router, '/me');
       await tester.scrollUntilVisible(
         find.byKey(const ValueKey('me-refs-unavailable')),

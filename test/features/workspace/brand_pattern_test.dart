@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
+import '../../helpers/which_me.dart';
 import '../me/me_app.dart';
 
 Future<FakeWorkspaceRepository> _pumpColours(
@@ -27,7 +28,7 @@ Future<FakeWorkspaceRepository> _pumpColours(
   workspace.workspaces[0] = workspace.workspaces[0].copyWith(
     branding: branding,
   );
-  await pumpApp(tester, const ColoursScreen(), overrides: standardTestOverrides(workspace: workspace));
+  await pumpApp(tester, const ColoursScreen(), overrides: [...standardTestOverrides(workspace: workspace), oldMe()]);
   await tester.pumpAndSettle();
   return workspace;
 }
@@ -91,6 +92,7 @@ void main() {
     final router = await pumpMeApp(
       tester,
       workspace: _brandedSecond(branded: true),
+      extraOverrides: [oldMe()],
     );
     await goTo(tester, router, '/me');
     expect(find.byKey(const ValueKey('me-space-brand')), findsOneWidget);
@@ -117,6 +119,7 @@ void main() {
     final router = await pumpMeApp(
       tester,
       workspace: _brandedSecond(branded: false),
+      extraOverrides: [oldMe()],
     );
     await goTo(tester, router, '/me');
     expect(find.byKey(const ValueKey('me-space-brand')), findsNothing);

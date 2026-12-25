@@ -18,11 +18,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/which_me.dart';
 import 'me_app.dart';
 
 void main() {
   testWidgets('Confidentiality is last and remains reachable by its shortcut', (tester) async {
-    final router = await pumpMeApp(tester, workspace: twoSpaces(), size: const Size(390, 844));
+    final router = await pumpMeApp(tester, workspace: twoSpaces(), size: const Size(390, 844), extraOverrides: [oldMe()]);
     await goTo(tester, router, '/me?tab=me');
     final shortcuts = tester.widgetList<TextButton>(find.byWidgetPredicate((w) =>
       w is TextButton && w.key is ValueKey<String> &&
@@ -41,7 +42,7 @@ void main() {
   });
 
   testWidgets('every section header of the Me tab is a jump target', (tester) async {
-    final router = await pumpMeApp(tester, workspace: twoSpaces(), size: const Size(390, 844));
+    final router = await pumpMeApp(tester, workspace: twoSpaces(), size: const Size(390, 844), extraOverrides: [oldMe()]);
     await goTo(tester, router, '/me?tab=me');
     final shortcuts = find.byWidgetPredicate((w) => w is TextButton &&
         w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('me-section-'));
@@ -60,7 +61,7 @@ void main() {
       {'context_kind': 'space', 'context_id': 'quiet', 'unread': 9, 'pinned': false, 'muted': true},
       {'context_kind': 'space', 'context_id': 'archived', 'unread': 9, 'pinned': false, 'archived': true},
     ]);
-    final router = await pumpMeApp(tester, messenger: messenger, size: const Size(390, 844));
+    final router = await pumpMeApp(tester, messenger: messenger, size: const Size(390, 844), extraOverrides: [oldMe()]);
     await goTo(tester, router, '/me');
     final destination = find.byKey(const ValueKey('me-tab-messages'));
     expect(find.descendant(of: destination, matching: find.text('99+')), findsOneWidget);
@@ -79,7 +80,7 @@ void main() {
 
   testWidgets('wide Me keeps destinations visible and shrinks to a drawer', (tester) async {
     final semantics = tester.ensureSemantics();
-    final router = await pumpMeApp(tester, size: const Size(1200, 900));
+    final router = await pumpMeApp(tester, size: const Size(1200, 900), extraOverrides: [oldMe()]);
     await goTo(tester, router, '/me');
     final container = ProviderScope.containerOf(tester.element(find.byType(MeShell)));
     await container.read(navigationStyleControllerProvider.notifier).set(NavigationStyle.menu);
@@ -139,7 +140,7 @@ void main() {
 
   testWidgets('preferences are reachable from the first account viewport', (tester) async {
     final router = await pumpMeApp(tester, workspace: twoSpaces(),
-        size: const Size(390, 844));
+        size: const Size(390, 844), extraOverrides: [oldMe()]);
     await goTo(tester, router, '/me?tab=me');
     final shortcut = find.byKey(const ValueKey('me-section-2'));
     expect(tester.getRect(shortcut).bottom, lessThan(300));
@@ -157,7 +158,7 @@ void main() {
   testWidgets('the global menu preference follows Me and the workspace', (
     tester,
   ) async {
-    final router = await pumpMeApp(tester, workspace: twoSpaces());
+    final router = await pumpMeApp(tester, workspace: twoSpaces(), extraOverrides: [oldMe()]);
     await goTo(tester, router, '/me');
     final container = ProviderScope.containerOf(
       tester.element(find.byType(MeShell)),
@@ -214,6 +215,7 @@ void main() {
         tester,
         workspace: repo,
         size: const Size(390, 844),
+        extraOverrides: [oldMe()],
       );
       await goTo(tester, router, '/me');
       final prod = find.byKey(const ValueKey('me-space-ws-2'));
@@ -245,6 +247,7 @@ void main() {
         tester,
         workspace: repo,
         size: const Size(390, 844),
+        extraOverrides: [oldMe()],
       );
       await goTo(tester, router, '/me');
       final group = find.byKey(const ValueKey('me-space-pair-pair-1'));
@@ -298,7 +301,7 @@ void main() {
   testWidgets(
     'personal avatar returns home and opens settings in the same position',
     (tester) async {
-      final router = await pumpMeApp(tester, workspace: twoSpaces());
+      final router = await pumpMeApp(tester, workspace: twoSpaces(), extraOverrides: [oldMe()]);
       final workspaceButton = find.byKey(const ValueKey('shell-back-to-me'));
       final position = tester.getCenter(workspaceButton);
       expect(
@@ -331,6 +334,7 @@ void main() {
     final router = await pumpMeApp(
       tester,
       workspace: FakeWorkspaceRepository(workspaces: []),
+      extraOverrides: [oldMe()],
     );
     expect(router.state.uri.path, '/me');
     expect(find.byType(MeShell), findsOneWidget);
@@ -365,6 +369,7 @@ void main() {
     final router = await pumpMeApp(
       tester,
       workspace: FakeWorkspaceRepository(workspaces: []),
+      extraOverrides: [oldMe()],
     );
     await goTo(tester, router, '/me');
     // Finding a space is the Discover entry of the Me menu, not a button here.
@@ -384,6 +389,7 @@ void main() {
     final router = await pumpMeApp(
       tester,
       workspace: twoSpaces(serverDefault: 'ws-2'),
+      extraOverrides: [oldMe()],
     );
     await goTo(tester, router, '/me');
     final first = tester.getTopLeft(
@@ -410,7 +416,7 @@ void main() {
     ('me-workspaces', '/profiles'), // #1846
   ]) {
     testWidgets('the Me tab opens $path', (tester) async {
-      final router = await pumpMeApp(tester);
+      final router = await pumpMeApp(tester, extraOverrides: [oldMe()]);
       await goTo(tester, router, '/me?tab=me');
       await tapIn(tester, 'me-account-list', find.byKey(ValueKey(key)));
       expect(router.state.uri.path, path);
@@ -420,7 +426,7 @@ void main() {
   testWidgets('the Me tab opens the guide site', (tester) async {
     final opened = <Uri>[];
     final router = await pumpMeApp(tester,
-        launcher: (uri) async { opened.add(uri); return true; });
+        launcher: (uri) async { opened.add(uri); return true; }, extraOverrides: [oldMe()]);
     await goTo(tester, router, '/me?tab=me');
     await tapIn(tester, 'me-account-list', find.byKey(const ValueKey('me-help')));
     expect(opened.single.toString(),
@@ -429,7 +435,7 @@ void main() {
 
   testWidgets('the Me tab signs out', (tester) async {
     final auth = FakeAuthRepository.signedIn();
-    final router = await pumpMeApp(tester, auth: auth);
+    final router = await pumpMeApp(tester, auth: auth, extraOverrides: [oldMe()]);
     await goTo(tester, router, '/me?tab=me');
     await tapIn(
       tester,
@@ -442,7 +448,7 @@ void main() {
 
   testWidgets('#1846 — Me groups its rows: profile, account, workspaces, '
       'connected installations, in that order', (tester) async {
-    final router = await pumpMeApp(tester);
+    final router = await pumpMeApp(tester, extraOverrides: [oldMe()]);
     await goTo(tester, router, '/me?tab=me');
     final tops = <double>[];
     for (final title in [
