@@ -13,6 +13,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/bank/bank_records.dart';
+import 'bank_entry_undo.dart' show BankEntryUndoing;
 import 'bank_line_entries.dart';
 import 'bank_spread_parts.dart' show bankPartName;
 

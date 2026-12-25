@@ -21,9 +21,9 @@ void main() {
       (cents: 24500, month: 10, iban: '', text: 'Cards'),
       (cents: 1000, month: 10, iban: '', text: 'Refund'),
     ]);
-    page
-      ..addInvoice('A1', 16000)
-      ..addInvoice('B1', 9000);
+    for (final (id, cents) in [('A1', 16000), ('B1', 9000)]) {
+      page.addInvoice(id, cents);
+    }
     await page.book(1);
     await page.book(3);
     await page.book(4, fee: 500);

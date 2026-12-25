@@ -29,6 +29,7 @@ import '../../domain/bank/bank_records.dart';
 import '../../domain/bank/bank_statement.dart' show BankLineKind;
 import '../bank_labels.dart' show bankPayerName;
 import 'bank_allocations_dialog.dart';
+import 'bank_entry_undo.dart' show BankEntryUndoing;
 import 'bank_line_close_dialogs.dart';
 import 'bank_line_dialogs.dart';
 import 'bank_line_ends.dart';

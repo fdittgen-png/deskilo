@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// What was booked from a movement without a bill, undone from the movement's breakdown: with a reason, each entry its own,
-// and with the words of what stands against it.
+// What was booked from a movement without a bill, undone from the movement's breakdown (showBankLineEntries) on a page of
+// its own (showBankEntryUndo): with a reason, each entry its own, and with the words of what stands against it.
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/presentation/money_refusal_words.dart';
 import 'package:flutter/material.dart';
@@ -52,6 +52,14 @@ void main() {
     expect(page.money.bankEntries, hasLength(2));
     expect(find.byKey(const ValueKey('bank-entries')), findsNothing);
     expect(find.textContaining('Money out, to reconcile'), findsOneWidget);
+  });
+
+  testWidgets('the breakdown says the rate a charge was booked with, and its tax', (tester) async {
+    page.bank.entryRates = () async => [(id: 'v81', percent: 8.1, deductiblePct: 100.0)];
+    await page.bank.bookLine((await page.line(1)).id, note: '', requestId: 'rate', categoryId: 'c1', vatRateId: 'v81');
+    await page.pump(tester);
+    await page.open(tester, 1);
+    expect(find.textContaining('VAT 8.1%: €1.42'), findsOneWidget);
   });
 
   testWidgets('interest is undone from its breakdown too', (tester) async {

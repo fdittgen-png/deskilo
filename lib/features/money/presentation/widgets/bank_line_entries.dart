@@ -1,28 +1,20 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// What was booked from a movement without a bill or an invoice: the rows of its breakdown, each with its undo, and the
-// page that asks why an entry is undone. That page stays open when the server refuses, with what was typed.
+// What was booked from a movement without a bill or an invoice: the rows of its breakdown, each with its undo
+// (bank_entry_undo.dart).
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
-import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/ui/adaptive/task_choice.dart';
-import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
-import '../../application/bank_import_commands.dart';
 import '../../domain/bank/bank_records.dart';
-import '../../domain/bank/bank_statement.dart' show BankColumnWidths;
 import '../bank_labels.dart' show bankEntryName;
+import 'bank_entry_undo.dart';
 import 'bank_invoice_list.dart' show BankMovementFacts;
-import 'bank_review_sending.dart';
-
-/// What the undoing of an entry is sent with, and the page it opens over.
-typedef BankEntryUndoing = ({BankImportCommands commands, BankReviewPage page});
 
 /// The breakdown of [line], which carries entries and no invoice. Answers whether the person goes on with the rest of
 /// the movement; not when they left, or undid an entry.
@@ -95,13 +87,7 @@ class BankEntryRows extends StatelessWidget {
   /// Leaves the breakdown for the undo of [entry]: what the breakdown shows is no longer true after it.
   void _undo(BuildContext context, BankLineEntry entry, BankEntryUndoing undoing) {
     final navigator = Navigator.of(context)..pop();
-    unawaited(
-      showTask<void>(
-        navigator.context,
-        size: TaskSize.standard,
-        builder: (_) => _BankEntryUndo(line: line, entry: entry, undoing: undoing),
-      ),
-    );
+    unawaited(showBankEntryUndo(navigator.context, line: line, entry: entry, undoing: undoing));
   }
 
   @override
@@ -120,7 +106,8 @@ class BankEntryRows extends StatelessWidget {
             subtitle: Text(
               [
                 format.dates(DateShape.date).format(e.day),
-                if (e.vatPercent case final percent?) '${l10n.settingGroupVat} ${format.ratePercent(percent)}',
+                if (e.vatPercent case final percent?)
+                  l10n.documentVatRateLine(format.ratePercent(percent), money.formatMinor(e.taxCents)),
                 if (e.by.isNotEmpty) e.by,
                 if (e.note.isNotEmpty) e.note,
               ].join(' · '),
@@ -134,115 +121,6 @@ class BankEntryRows extends StatelessWidget {
                     onPressed: () => _undo(context, e, undoing!),
                   ),
           ),
-      ],
-    );
-  }
-}
-
-/// Asks why [entry] is undone and undoes it.
-class _BankEntryUndo extends StatefulWidget {
-  const _BankEntryUndo({required this.line, required this.entry, required this.undoing});
-
-  final StoredBankLine line;
-  final BankLineEntry entry;
-  final BankEntryUndoing undoing;
-
-  @override
-  State<_BankEntryUndo> createState() => _BankEntryUndoState();
-}
-
-class _BankEntryUndoState extends State<_BankEntryUndo> with BankReviewSending<_BankEntryUndo> {
-  final _reason = TextEditingController();
-
-  /// One request id per reason: the same undoing sent again is done once.
-  final _requestIds = <String, String>{};
-
-  /// What is missing in the reason, in words.
-  String? _error;
-
-  /// The server said that a payment or the income of the movement needs this fee.
-  bool _isNeeded = false;
-
-  @override
-  BankReviewPage get page => widget.undoing.page;
-
-  @override
-  void dispose() {
-    _reason.dispose();
-    super.dispose();
-  }
-
-  @override
-  Future<BankLineStatus?> book() async {
-    final reason = _reason.text.trim();
-    try {
-      return await widget.undoing.commands.unbook(
-        widget.line,
-        widget.entry,
-        reason: reason,
-        requestId: _requestIds.putIfAbsent(reason, newRequestId),
-      );
-    } on Object catch (e, st) {
-      _isNeeded = bankEntryIsNeeded(e);
-      Error.throwWithStackTrace(e, st);
-    }
-  }
-
-  @override
-  Future<BankLineStatus?> bookedStatus() async {
-    final work = await page.readAgain();
-    final now = work.items.where((i) => i.line.id == widget.line.id).firstOrNull?.line;
-    return now != null && now.booked.entries.every((e) => e.id != widget.entry.id) ? now.status : null;
-  }
-
-  @override
-  String bookedText({required bool waits}) => context.l10n.bankEntryUndone;
-
-  /// Sends the undoing once a reason stands.
-  void _submit() {
-    final missing = _reason.text.trim().isEmpty;
-    setState(() => _error = missing ? context.l10n.bankEntryUndoReasonRequired : null);
-    if (!missing) unawaited(send());
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final amount = appFormatOf(context).moneyIn(widget.line.currency).formatMinor(widget.entry.amountCents);
-    return TaskChoice(
-      title: l10n.bankEntryUndoTitle(amount, bankEntryName(l10n, widget.entry)),
-      content: Column(
-        key: const ValueKey('bank-entry-undo'),
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(l10n.bankEntryUndoBody),
-          const FormGap.small(),
-          AppTextField(
-            key: const ValueKey('bank-entry-undo-reason'),
-            controller: _reason,
-            label: l10n.bankUndoReasonLabel,
-            error: _error,
-            maxLines: 2,
-            maxLength: BankColumnWidths.unreconcileReason,
-            enabled: sending == BankSending.no && !_isNeeded,
-          ),
-          if (_isNeeded)
-            Semantics(
-              liveRegion: true,
-              child: Text(l10n.refusalBankFeeNeeded, key: const ValueKey('bank-entry-undo-needed')),
-            )
-          else
-            ...sendingNotes(),
-        ],
-      ),
-      actions: [
-        TextButton(
-          key: const ValueKey('bank-entry-undo-cancel'),
-          // Once it is refused for good the reason is of no more use: nobody is asked whether to throw it away.
-          onPressed: () => _isNeeded ? Navigator.of(context).pop() : Navigator.of(context).maybePop(),
-          child: Text(_isNeeded ? l10n.commonClose : l10n.commonCancel),
-        ),
-        if (!_isNeeded) sendingButton(key: 'bank-entry-undo-confirm', label: l10n.bankUndoConfirm, act: _submit),
       ],
     );
   }

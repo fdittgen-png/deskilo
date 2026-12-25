@@ -453,6 +453,7 @@ const Set<String> uiKeys = {
   'bank-invoice-search',
   'bank-lines-close',
   'bank-lines-failed',
+  'bank-lines-to-clarify',
   'bank-match-as-payment',
   'bank-match-as-payout',
   'bank-match-cancel',
