@@ -10641,7 +10641,7 @@ Auf anderes, worauf eine Funktion warten kann, geht dieser Bildschirm nicht ein.
 **Gut zu wissen**
 
 - Hat jemand anderes die Funktionen geändert, während Sie hinsahen, schreibt die App nichts und sagt es: „Die Funktionen haben sich inzwischen geändert, daher wurde nichts gespeichert.“ Sehen Sie die Liste noch einmal an und schalten Sie erneut.
-- **Geändert** zählt die Schalter, die vom Standard der Registry abweichen. In einem neuen Space zeigt es schon eine Zahl (die Plattformfunktionen, die ausgeschaltet starten); es ist also keine Zählung Ihrer eigenen Änderungen.
+- **Geändert** zählt die Schalter, die von dem abweichen, womit ein neues Unternehmen Ihrer Art beginnt. In einem neuen Space steht dort 0.
 - Nur ein Inhaber oder Mitinhaber kann Funktionen schreiben. Der Server prüft es im Moment des Schreibens noch einmal.
 
 **Siehe auch:** [Ganze Prozesse ein- oder ausschalten](help:user.features.processes) · [Ein Funktionsschalter](help:user.features.switch)
@@ -10697,7 +10697,6 @@ Sie möchten einen Ort, der für die wichtigsten Funktionen sagt, was Mitglieder
 | **Persönliche Angaben** | Name, Adresse, Telefon und Kennungen, die Briefe drucken. | | Mitglieder |
 | **Verwaltete Profile** | Mitglieder ohne Konto, für die gebucht und abgerechnet wird. | **Mitgliederverzeichnis** | Administrator:in |
 | **Mitgliedsseite** | Eine Seite pro Mitglied. | **Mitgliederverzeichnis** | Niemand |
-| **Gastbesuche** | Eine Person, die kein Mitglied ist, kann um einen Besuch bitten. | | Wer Besuche zulässt |
 | **Kiosk-Modus** | Ein Wand-Tablet, das auf den Live-Plan festgelegt ist. | Ein Tablet und ein Kiosk-Mitglied | Inhaber |
 | **RFID-/NFC-Badges** | Einchecken durch Auflegen einer Karte. | **Kiosk-Modus**, Android mit NFC, ausgegebene Badges | Inhaber |
 | **QR-Badges** | Druckbare QR-Badge-Karten. | **Kiosk-Modus** | Inhaber |

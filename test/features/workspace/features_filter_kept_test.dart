@@ -21,11 +21,9 @@ void main() {
     await pumpFeatures(tester, size: const Size(1440, 900));
     await tester.enterText(find.byType(EditableText), 'VAT manage');
     await tester.pumpAndSettle();
-    final shown = find.byWidgetPredicate((w) => switch (w.key) {
-      ValueKey<String>(:final value) => value.startsWith('records-row-'),
-      _ => false,
-    });
+    final shown = find.byKey(const ValueKey('records-row-vatManagement'));
     expect(shown, findsOneWidget);
+    expect(find.byKey(const ValueKey('records-row-seriesBooking')), findsNothing);
 
     await resize(tester, 390, 844);
     expect(typed(tester), 'VAT manage');

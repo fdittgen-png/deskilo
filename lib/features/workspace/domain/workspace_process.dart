@@ -30,6 +30,9 @@ const internalCapabilities = <WorkspaceFeature, String>{
       'The installation decides it, never a business (#2833, ADR 0055 '
       'decision 7): the person searches the businesses other installations '
       'publish, so no process of one business owns it.',
+  WorkspaceFeature.guestParticipation:
+      'No page of the app asks for a visit or admits one yet, so the switch '
+      'would do nothing a person can see. A stored choice is kept.',
 };
 
 /// #4875 -- what a business in [country] neither counts nor switches on: the
@@ -67,10 +70,7 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.memberPage,
       WorkspaceFeature.memberOrigin,
       WorkspaceFeature.memberEnvironments,
-      // #1835 — people who take part without being members: a visit is
-      // admitted here, beside the people it is not a membership of.
-      WorkspaceFeature.guestParticipation,
-      // #3308 — a pass sold to a guest at the desk, beside the visits.
+      // #3308 — a pass sold to a guest at the desk.
       WorkspaceFeature.guestPasses,
       WorkspaceFeature.memberAbsences,
       WorkspaceFeature.employees,

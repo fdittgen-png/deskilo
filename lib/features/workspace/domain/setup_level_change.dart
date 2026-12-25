@@ -7,12 +7,16 @@
 // feature write (0245), so a concurrent change is refused, not overwritten.
 import 'setup_levels.dart';
 import 'workspace_feature.dart';
+import 'workspace_process.dart';
 
 /// #3300 — whether [country] offers [f]: a level never switches on (or
 /// off) a feature the space's country does not offer, and such a feature
 /// never holds a level back; its stored switch is kept as it is.
 bool _offered(WorkspaceFeature f, String? country) =>
     featureAvailableIn(featureManifest[f]?.availableIn, country);
+
+/// Whether [f] can hold a level back: the [country] offers it, and the owner can switch it on at all.
+bool _counts(WorkspaceFeature f, String? country) => !internalCapabilities.containsKey(f) && _offered(f, country);
 
 /// Each process's level as the stored features say: the highest level
 /// whose features and those of every level below it are all on.
@@ -25,7 +29,7 @@ SetupLevelVector currentSetupLevels(
       var reached = levels.first.id;
       for (final level in levels) {
         if (!on.containsAll(
-          level.features.where((f) => _offered(f, country)),
+          level.features.where((f) => _counts(f, country)),
         )) {
           break;
         }
@@ -162,6 +166,19 @@ class SetupLevelChange {
   /// The delta to write, keyed by `dbKey`, and the read-set it rests on.
   final Map<String, bool> flags;
   final Map<String, bool> expected;
+
+  /// The features the owner is shown as switched on and off: without those the app does not offer.
+  List<WorkspaceFeature> get shownOn => _shown(switchOn);
+  List<WorkspaceFeature> get shownOff => _shown(switchOff);
+
+  /// How many switches the owner is told of.
+  int get shownCount => shownOn.length + shownOff.length;
+
+  /// [features] without those the app does not offer.
+  static List<WorkspaceFeature> _shown(List<WorkspaceFeature> features) => [
+    for (final f in features)
+      if (!internalCapabilities.containsKey(f)) f,
+  ];
 
   bool get isEmpty => flags.isEmpty;
 }

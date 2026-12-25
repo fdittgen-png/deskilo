@@ -6827,6 +6827,7 @@ const Set<String> uiKeys = {
   'support-save',
   'support-window',
   'switch-off',
+  'switched-off-switch-on',
   'symbol-letters',
   'symbol-remove',
   'symbol-save',

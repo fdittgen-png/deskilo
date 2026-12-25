@@ -33,7 +33,11 @@ Future<DemoWorkspaceUnits> _open(
   Size size, {
   WorkspaceUnits Function(WorkspaceUnits)? wrap,
   Future<void> Function(DemoWorkspaceUnits)? seed,
+  bool on = true,
+  bool owner = true,
 }) async {
+  final workspace = FakeWorkspaceRepository.withWorkspace(featureFlags: {'unitsOfMeasure': on});
+  if (!owner) workspace.myMember = workspace.myMember.copyWith(isOwner: false, isAdmin: false);
   final conversions = DemoUnitConversions();
   final units = DemoWorkspaceUnits()..onSaved = conversions.unitSaved;
   conversions.unitsOf = units.heldBy;
@@ -43,7 +47,7 @@ Future<DemoWorkspaceUnits> _open(
     const UnitsOfMeasureScreen(),
     size: size,
     overrides: [
-      ...standardTestOverrides(),
+      ...standardTestOverrides(workspace: workspace),
       workspaceUnitsProvider.overrideWithValue(wrap == null ? units : wrap(units)),
       unitConversionsProvider.overrideWithValue(conversions),
     ],
@@ -99,9 +103,37 @@ class _Flaky implements WorkspaceUnits {
       _inner.archive(workspaceId, requestId: requestId, code: code, archived: archived);
 }
 
+/// Nothing on the page makes, changes or archives a unit or a conversion.
+void _expectOnlyRead() {
+  for (final key in ['measure-units-new', 'unit-conversion-new', 'measure-unit-archive-drum']) {
+    expect(find.byKey(ValueKey(key)), findsNothing, reason: key);
+  }
+  expect(find.byTooltip(_en.unitConversionDelete), findsNothing);
+}
+
 void main() {
   for (final (name, size) in [('a phone', const Size(390, 844)), ('a desk', const Size(1440, 900))]) {
     group('on $name', () {
+      testWidgets('while the function is off the owner reads the units and is offered the switch', (tester) async {
+        await _open(tester, size, seed: _drum, on: false);
+        expect(find.textContaining('${_en.featureUnitsOfMeasureTitle} is switched off in'), findsOneWidget);
+        expect(find.text(_en.closedPageSwitchOn), findsOneWidget);
+        _expectOnlyRead();
+        await _show(tester, 'drum');
+        expect(_unit('drum'), findsWidgets, reason: 'what the business has stays readable');
+        await tester.tap(_unit('drum').first, warnIfMissed: false);
+        await _frames(tester);
+        expect(find.byKey(const ValueKey('measure-unit-name')), findsNothing, reason: 'a row opens nothing to change');
+        expect(find.text(_en.measureUnitArchive), findsNothing);
+      });
+
+      testWidgets('while the function is off a helper is told to ask the owner', (tester) async {
+        await _open(tester, size, seed: _drum, on: false, owner: false);
+        expect(find.textContaining('Ask the owner'), findsOneWidget);
+        expect(find.text(_en.closedPageSwitchOn), findsNothing);
+        _expectOnlyRead();
+      });
+
       testWidgets('the units are listed by what they measure, each with its conversion line', (tester) async {
         await _open(tester, size);
         // #4795 -- what each unit measures, in its row (brought into the table by its code)

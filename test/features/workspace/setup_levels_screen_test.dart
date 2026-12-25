@@ -174,7 +174,7 @@ void main() {
     await _unfoldDetails(tester);
     final l10n = AppLocalizationsEn();
     // #3283 — each switch: its Features-screen title, its description below.
-    for (final f in expected.switchOn) {
+    for (final f in expected.shownOn) {
       final row = find.byKey(ValueKey('setup-levels-switch-${f.name}'));
       expect(row, findsOneWidget, reason: f.name);
       final texts = tester
@@ -189,6 +189,9 @@ void main() {
       tester.widget<Text>(find.byKey(const ValueKey('setup-levels-on'))).data,
       'Your business gets:',
     );
+    // written with its level, and not promised: the app has no page for it yet
+    expect(expected.switchOn, contains(WorkspaceFeature.guestParticipation));
+    expect(find.byKey(const ValueKey('setup-levels-switch-guestParticipation')), findsNothing);
   });
 
   testWidgets('switching off asks first, and a no writes nothing', (

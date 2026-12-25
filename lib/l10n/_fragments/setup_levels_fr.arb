@@ -96,7 +96,7 @@
   "setupLevelsStepsFollow": "À régler ensuite dans le guide : {steps}",
   "setupLevelOutcomeBookingsNone": "Vous pourrez gérer votre activité sans places à réserver.",
   "setupLevelOutcomeBookingsSimple": "Vous pourrez laisser les membres réserver bureaux et salles sur votre plan, dans vos horaires et vos règles de réservation, aussi en série ou pour quelqu'un d'autre.",
-  "setupLevelOutcomeBookingsResources": "Vous pourrez proposer salles de réunion, parkings et niveaux entiers, gérer plusieurs sites, accueillir des invités et fermer les jours fériés.",
+  "setupLevelOutcomeBookingsResources": "Vous pourrez proposer salles de réunion, parkings et niveaux entiers, gérer plusieurs sites et fermer les jours fériés.",
   "setupLevelOutcomeBookingsMeasured": "Vous pourrez enregistrer les arrivées par badge, QR code ou tablette d'accueil et voir le taux d'occupation.",
   "setupLevelOutcomeCommunityBasic": "Vous pourrez tenir un annuaire des membres avec leurs rôles, partager un calendrier et envoyer messages et notifications.",
   "setupLevelOutcomeCommunityOrganised": "Vous pourrez partager la propriété, définir vos propres rôles et champs, gérer des profils pour d'autres et faire valider les demandes par étapes.",

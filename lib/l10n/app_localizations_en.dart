@@ -56966,7 +56966,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupLevelOutcomeBookingsResources =>
-      'You will be able to offer meeting rooms, parking and whole levels, run several sites, welcome guests and close on public holidays.';
+      'You will be able to offer meeting rooms, parking and whole levels, run several sites and close on public holidays.';
 
   @override
   String get setupLevelOutcomeBookingsSimple =>

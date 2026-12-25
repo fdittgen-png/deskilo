@@ -57651,7 +57651,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get setupLevelOutcomeBookingsResources =>
-      'Vous pourrez proposer salles de réunion, parkings et niveaux entiers, gérer plusieurs sites, accueillir des invités et fermer les jours fériés.';
+      'Vous pourrez proposer salles de réunion, parkings et niveaux entiers, gérer plusieurs sites et fermer les jours fériés.';
 
   @override
   String get setupLevelOutcomeBookingsSimple =>

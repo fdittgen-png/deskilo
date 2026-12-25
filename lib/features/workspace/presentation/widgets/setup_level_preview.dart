@@ -78,15 +78,15 @@ class SetupLevelPreview extends StatelessWidget {
                 tilePadding: EdgeInsets.zero,
                 childrenPadding: const EdgeInsets.only(bottom: AppSpacing.sm),
                 expandedCrossAxisAlignment: CrossAxisAlignment.start,
-                title: Text(l10n.setupChoicesSummary(change.flags.length)),
+                title: Text(l10n.setupChoicesSummary(change.shownCount)),
                 children: [
-                  if (change.switchOn.isNotEmpty)
+                  if (change.shownOn.isNotEmpty)
                     ...outcomes(
                       l10n.setupLevelsSwitchOn,
-                      change.switchOn,
+                      change.shownOn,
                       const ValueKey('setup-levels-on'),
                     ),
-                  if (setupStepsFor(change.switchOn) case final steps
+                  if (setupStepsFor(change.shownOn) case final steps
                       when steps.isNotEmpty) ...[
                     const SizedBox(height: AppSpacing.sm),
                     Text(
@@ -96,11 +96,11 @@ class SetupLevelPreview extends StatelessWidget {
                       key: const ValueKey('setup-levels-steps'),
                     ),
                   ],
-                  if (change.switchOff.isNotEmpty) ...[
+                  if (change.shownOff.isNotEmpty) ...[
                     const SizedBox(height: AppSpacing.sm),
                     ...outcomes(
                       l10n.setupLevelsSwitchOff,
-                      change.switchOff,
+                      change.shownOff,
                       const ValueKey('setup-levels-off'),
                     ),
                   ],

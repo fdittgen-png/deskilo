@@ -57558,7 +57558,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupLevelOutcomeBookingsResources =>
-      'Sie können Besprechungsräume, Parkplätze und ganze Etagen anbieten, mehrere Standorte führen, Gäste empfangen und an Feiertagen schließen.';
+      'Sie können Besprechungsräume, Parkplätze und ganze Etagen anbieten, mehrere Standorte führen und an Feiertagen schließen.';
 
   @override
   String get setupLevelOutcomeBookingsSimple =>

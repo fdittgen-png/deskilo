@@ -87753,7 +87753,7 @@ abstract class AppLocalizations {
   /// #3283 the setup review: what the level bookings_resources lets the business do, one truthful sentence.
   ///
   /// In en, this message translates to:
-  /// **'You will be able to offer meeting rooms, parking and whole levels, run several sites, welcome guests and close on public holidays.'**
+  /// **'You will be able to offer meeting rooms, parking and whole levels, run several sites and close on public holidays.'**
   String get setupLevelOutcomeBookingsResources;
 
   /// #3283 the setup review: what the level bookings_simple lets the business do, one truthful sentence.
