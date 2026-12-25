@@ -49,12 +49,12 @@ create function pg_temp.taxed(n int) returns text language sql volatile as $f$
 $f$;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
-select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'header1386-' || n || '@example.test', '', now(), now(), now()
+select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'header1387-' || n || '@example.test', '', now(), now(), now()
   from generate_series(1, 5) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, role_permissions) values
-  (pg_temp.u(101), 'Header 1386 euro', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
+  (pg_temp.u(101), 'Header 1387 euro', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
    '{"standaloneInvoicing": true, "purchases": true, "serviceCategories": true}', '{"admin": ["issueInvoices"]}'),
-  (pg_temp.u(102), 'Header 1386 yen', 'FR', 'JPY', 'Asia/Tokyo', pg_temp.u(1), '{"standaloneInvoicing": true, "purchases": true}', '{}');
+  (pg_temp.u(102), 'Header 1387 yen', 'FR', 'JPY', 'Asia/Tokyo', pg_temp.u(1), '{"standaloneInvoicing": true, "purchases": true}', '{}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '2026-01-01'),
   (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), false, true, 'active', '2026-01-01'),

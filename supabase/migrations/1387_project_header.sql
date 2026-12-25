@@ -38,7 +38,7 @@ comment on column public.freelance_projects.revision is 'Goes up with every save
 create trigger vat_rate_in_business before insert or update of vat_rate_id, workspace_id on public.freelance_projects
   for each row execute function public.vat_rate_in_business('vat_rate_id', 'workspace_id');
 
--- restates 1385
+-- restates 1386
 CREATE OR REPLACE FUNCTION public.project_fields_check(w uuid, op text, data jsonb)
  RETURNS void
  LANGUAGE plpgsql
@@ -142,7 +142,7 @@ comment on function public.project_overview(uuid, uuid) is
  'Where a project stands: the hours up to today, sales by how far they are, what is unpaid, the next event and, only for whoever may manage purchases, cost and margin. Amounts are whole minor units before VAT; only unpaid includes it. Unpaid is what the receivables still expect on the invoices the project''s work is on: an invoice that carries lines of something else as well counts whole. Work on an invoice that was voided or credited whole is in no sum and counted apart; one credited in part stays as it is. The sales count a partner''s work too, also for somebody the list does not show it to. For project_work_v1, which checks the right to ask; it writes nothing and takes no lock.';
 revoke execute on function public.project_overview(uuid, uuid) from public, anon, authenticated;
 
--- restates 1385: 47 of 168 lines change
+-- restates 1386: 47 of 168 lines change
 CREATE OR REPLACE FUNCTION public.project_work_v1(w uuid, op text, data jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -315,4 +315,4 @@ revoke execute on function public.project_work_v1(uuid, text, jsonb) from public
 comment on function public.project_work_v1(uuid, text, jsonb) is
  'The one door of the project book: reads it, says where a project stands, and files, changes, bills and removes projects and entries. A request sent again after a lost answer is answered as replayed and changes nothing; a save on an older state of the project is refused. A draft states the project''s kind of service and rate on each line.';
 
-select public.set_deskilo_schema_version(1386);
+select public.set_deskilo_schema_version(1387);
