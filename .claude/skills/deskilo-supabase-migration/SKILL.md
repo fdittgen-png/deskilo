@@ -83,6 +83,8 @@ last release does after the change. Rules: AGENT_RULES, "Every migration ends wi
   above it; `dart run tool/migration_share.dart` prints it, counted as `migration_review_classes_test` counts it.
 - `db.py` reads a pgTAP file as `pg_prove` does: it counts the plan, and a top-level `select` that prints `ok` (a
   setup call returning text) is read as a test. Run setup calls in a `do` block.
+- A test that compares a list sorted by name says `order by name collate "C"`: `db.py` sorts by bytes (capitals first), CI
+  and the hosted server by the language, so the same list comes in another order there.
 - **Function snapshot** (#4397): `supabase/schema/functions/<name>.sql` holds `pg_get_functiondef` of each public
   function a migration creates or restates; the database job fails without it. `db.py` writes them and removes the
   file of a dropped function.
