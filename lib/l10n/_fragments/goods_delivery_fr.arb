@@ -406,5 +406,7 @@
     }
   },
   "goodsDeliverPlaceMissing": "Choisissez d’où partent les articles : le lieu habituel n’en contient aucun.",
-  "goodsDeliverPiecesNeedStock": "Certains articles sont suivis pièce par pièce. Pour nommer les pièces, il faut le droit de voir le stock : demandez à une personne qui l’a de saisir cette livraison."
+  "goodsDeliverPiecesNeedStock": "Certains articles sont suivis pièce par pièce. Pour nommer les pièces, il faut le droit de voir le stock : demandez à une personne qui l’a de saisir cette livraison.",
+  "goodsDeliveredOfLot": "{lot} : {goods}",
+  "goodsDeliveredPieces": "{count, plural, one{Pièce {codes}} other{Pièces {codes}}}"
 }

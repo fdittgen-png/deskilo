@@ -12681,6 +12681,8 @@
       }
     }
   },
+  "goodsDeliveredOfLot": "{lot}: {goods}",
+  "goodsDeliveredPieces": "{count, plural, one{Pezzo {codes}} other{Pezzi {codes}}}",
   "goodsDeliveredTitle": "Consegnato",
   "goodsDeliveriesTitle": "Consegne",
   "@goodsDeliveriesTitle": {

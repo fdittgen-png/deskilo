@@ -30698,6 +30698,30 @@
       }
     }
   },
+  "goodsDeliveredOfLot": "{lot}: {goods}",
+  "@goodsDeliveredOfLot": {
+    "description": "What left of one lot on a delivery: the lot with its day of expiry, then its quantity or its pieces",
+    "placeholders": {
+      "lot": {
+        "type": "String"
+      },
+      "goods": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliveredPieces": "{count, plural, one{Piece {codes}} other{Pieces {codes}}}",
+  "@goodsDeliveredPieces": {
+    "description": "The pieces that left on a delivery, by the code of each",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "codes": {
+        "type": "String"
+      }
+    }
+  },
   "goodsDeliveredTitle": "Delivered",
   "@goodsDeliveredTitle": {
     "description": "the title of a document's goods once nothing of them is left to deliver"

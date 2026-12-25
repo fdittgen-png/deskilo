@@ -35637,6 +35637,18 @@ abstract class AppLocalizations {
   /// **'{code} fits several lines. Which one is it for?'**
   String goodsDeliverWhichLine(String code);
 
+  /// What left of one lot on a delivery: the lot with its day of expiry, then its quantity or its pieces
+  ///
+  /// In en, this message translates to:
+  /// **'{lot}: {goods}'**
+  String goodsDeliveredOfLot(String lot, String goods);
+
+  /// The pieces that left on a delivery, by the code of each
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Piece {codes}} other{Pieces {codes}}}'**
+  String goodsDeliveredPieces(int count, String codes);
+
   /// the title of a document's goods once nothing of them is left to deliver
   ///
   /// In en, this message translates to:

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // One delivery on the page of its document: its day, how many lines it took, where it went, who carries it and its code,
-// with the note to print.
+// the lots and pieces that left, with the note to print.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -15,12 +15,15 @@ import 'widgets/document_handover_lines.dart' show handoverPrintWords, shownHand
 
 /// The row of [delivery].
 class GoodsDeliveryRow extends ConsumerWidget {
-  const GoodsDeliveryRow({super.key, required this.delivery, required this.onPrint, required this.onTrack, this.focusNode});
+  const GoodsDeliveryRow({super.key, required this.delivery, required this.onPrint, required this.onTrack, this.tracked = const [], this.focusNode});
 
   /// Takes the focus when something else on the page leads to this row, which is framed while it has it.
   final FocusNode? focusNode;
 
   final GoodsDelivery delivery;
+
+  /// The lots and pieces that left on it, a sentence per line that has any.
+  final List<String> tracked;
 
   /// Prints its note.
   final VoidCallback onPrint;
@@ -35,6 +38,7 @@ class GoodsDeliveryRow extends ConsumerWidget {
       handoverPrintWords(l10n, delivery.handover, const [], shownHandoverAddress(ref)).address,
       if (delivery.carriage.carrier.isNotEmpty) l10n.deliveryCarrierLine(delivery.carriage.carrier),
       if (delivery.carriage.trackingCode.isNotEmpty) l10n.deliveryTrackingLine(delivery.carriage.trackingCode),
+      ...tracked,
     ].where((fact) => fact.isNotEmpty);
     final row = ListTile(
       dense: true,

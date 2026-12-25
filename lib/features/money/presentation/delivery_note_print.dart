@@ -9,10 +9,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/ui/print_or_retry.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/delivery_facts.dart';
 import '../domain/delivery_note_report.dart';
 import '../domain/goods_delivery.dart';
 import '../domain/quote_report.dart' show quoteFormatsFor;
 import '../providers/money_workspace_seam.dart' show currentWorkspaceProvider;
+import 'delivered_goods_words.dart';
 import 'invoice_documents.dart';
 import 'report_actions.dart';
 import 'report_facts_of.dart';
@@ -33,18 +35,24 @@ class DeliveryNotePrint {
   final BuildContext context;
   final WidgetRef ref;
 
+  /// The answer for goods of which nothing is tracked.
+  static Future<DeliveryFacts> _noFacts() async => const DeliveryFacts();
+
   /// Opens [delivery]'s note: quick view, save or share. [source] is the document's number or reference, [customer]
-  /// whom the goods went to.
+  /// whom the goods went to, [facts] reads which lots and pieces left: a note is not printed without them when they cannot
+  /// be read.
   Future<void> show({
     required GoodsDelivery delivery,
     required List<GoodsLine> goods,
     required List<GoodsDelivery> deliveries,
     required String source,
     required ({String name, String address}) customer,
+    Future<DeliveryFacts> Function() facts = _noFacts,
   }) => printOrRetry(context, 'delivery_note', () async {
     // a delivery does not say whose it is: it was tapped on this business's page
     final business = ref.read(currentWorkspaceProvider).value?.id;
     await readDocumentPolicies(ref); // #3742 — the template and rules, read
+    final left = await facts();
     if (!context.mounted) return;
     // the note is written in the business's document language and its country's conventions
     final locale = businessDocumentLocale(ref);
@@ -57,9 +65,10 @@ class DeliveryNotePrint {
       formatLocale: locale.formatLocale,
       currency: letterhead.currency,
     );
+    final format = (date: formats.date, quantity: formats.quantity);
     final data = deliveryNoteReportData(
       delivery,
-      goods: goods,
+      goods: (lines: goods, tracked: deliveredGoodsWords(l10n, format, left, delivery.id)),
       deliveries: deliveries,
       heading: (
         source: source,
@@ -68,7 +77,7 @@ class DeliveryNotePrint {
         purchaseOrder: '',
         letterhead: letterhead.letterhead,
       ),
-      format: (date: formats.date, quantity: formats.quantity),
+      format: format,
       carriage: deliveryNoteWords(l10n, delivery),
     );
     final letter = prepareLetter(

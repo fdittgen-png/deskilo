@@ -2827,6 +2827,7 @@ const Set<String> uiKeys = {
   'goods-deliver',
   'goods-deliver-change',
   'goods-deliver-day',
+  'goods-deliver-need-stock',
   'goods-deliver-place',
   'goods-deliver-scan',
   'goods-deliver-several',

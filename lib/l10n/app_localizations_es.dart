@@ -23107,6 +23107,22 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String goodsDeliveredOfLot(String lot, String goods) {
+    return '$lot: $goods';
+  }
+
+  @override
+  String goodsDeliveredPieces(int count, String codes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Piezas $codes',
+      one: 'Pieza $codes',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get goodsDeliveredTitle => 'Entregado';
 
   @override

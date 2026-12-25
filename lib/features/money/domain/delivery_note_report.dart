@@ -31,11 +31,14 @@ typedef DeliveryNoteHeading = ({
 /// them by; each empty when it is not known.
 typedef DeliveryNoteCarriage = ({String shipTo, String carrier, String trackingCode});
 
+/// The goods lines of the document, and the lots and pieces that left on the delivery, in words by line id.
+typedef DeliveryNoteGoods = ({List<GoodsLine> lines, Map<String, String> tracked});
+
 /// The data of [delivery] for the `delivery_note` kind. [goods] are the document's goods lines, [deliveries] all its
 /// deliveries oldest first (this one among them), [carriage] the words on their way.
 Map<String, Object?> deliveryNoteReportData(
   GoodsDelivery delivery, {
-  required List<GoodsLine> goods,
+  required DeliveryNoteGoods goods,
   required List<GoodsDelivery> deliveries,
   required DeliveryNoteHeading heading,
   required DeliveryNoteFormats format,
@@ -44,7 +47,7 @@ Map<String, Object?> deliveryNoteReportData(
   // what was left of each line once this delivery and the ones before it were made
   final upTo = [...deliveries.takeWhile((d) => d.id != delivery.id), delivery];
   final left = {
-    for (final l in deliverableLines(goods, upTo)) l.lineId: l.left,
+    for (final l in deliverableLines(goods.lines, upTo)) l.lineId: l.left,
   };
   return {
     ...heading.letterhead,
@@ -58,7 +61,7 @@ Map<String, Object?> deliveryNoteReportData(
     'carrier': carriage.carrier,
     'tracking_code': carriage.trackingCode,
     'lines': [
-      for (final g in goods)
+      for (final g in goods.lines)
         if (delivery.lines[g.lineId] case final ExactQuantity qty)
           {
             'label': g.label,
@@ -66,6 +69,8 @@ Map<String, Object?> deliveryNoteReportData(
             'left': format.quantity(
               (left[g.lineId] ?? ExactQuantity.zero).text,
             ),
+            // only a line of tracked goods carries it: any other prints as it always did
+            'tracked': ?goods.tracked[g.lineId],
           },
     ],
   };

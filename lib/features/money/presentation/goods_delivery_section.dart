@@ -4,11 +4,14 @@
 // left of it, the deliveries made so far, and Deliver, which opens the sheet (goods_delivery_sheet.dart).
 // What is left is the domain's rule (goods_delivery.dart); whether a line of an order may leave in parts is the server's
 // word (order_delivery.dart).
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
+import '../../../core/i18n/app_format.dart';
+import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/trace/refusal_text.dart';
@@ -18,6 +21,7 @@ import '../../../l10n/app_localizations.dart';
 import '../domain/document_handover.dart' show HandoverAddress;
 import '../domain/order_delivery.dart';
 import '../providers/goods_delivery_providers.dart';
+import 'delivered_goods_words.dart';
 import 'delivery_note_print.dart';
 import 'delivery_tracking_sheet.dart';
 import 'goods_delivery_row.dart';
@@ -138,37 +142,68 @@ class GoodsDeliverySection extends ConsumerWidget {
                     onPressed: deliveries.isCurrent ? () => _deliver(context, rows) : null,
                   ),
                 ),
-              if (made.isNotEmpty) ...[
-                const FormGap.small(),
-                Text(
-                  l10n.goodsDeliveriesTitle,
-                  style: theme.textTheme.titleSmall,
-                ),
-                for (final d in made.reversed)
-                  GoodsDeliveryRow(
-                    key: ValueKey('goods-delivery-${d.id}'),
-                    delivery: d,
-                    focusNode: this.rows?.nodeOf(d.id),
-                    onTrack: canTrack ? () => _track(context, d) : null,
-                    // #4561 C3 — the note that goes with these goods
-                    onPrint: () async {
-                      final to = await customer();
-                      if (to == null || !context.mounted) return;
-                      await DeliveryNotePrint(context, ref).show(
-                        delivery: d,
-                        goods: lines,
-                        deliveries: made,
-                        source: sourceNumber,
-                        customer: to,
-                      );
-                    },
-                  ),
-              ],
+              if (made.isNotEmpty) ..._deliveryRows(context, ref, made),
             ];
           },
         ),
       ],
     );
+  }
+
+  /// The deliveries [made], the last one first: each with what left on it, its note and who carries it.
+  List<Widget> _deliveryRows(BuildContext context, WidgetRef ref, List<GoodsDelivery> made) {
+    final l10n = context.l10n;
+    final key = (workspaceId: workspaceId, source: source, sourceId: sourceId);
+    final facts = ref.watch(goodsDeliveryFactsProvider(key));
+    return [
+      const FormGap.small(),
+      Text(
+        l10n.goodsDeliveriesTitle,
+        style: Theme.of(context).textTheme.titleSmall,
+      ),
+      // a record that cannot say which lots left says that, not that there were none
+      if (facts case AsyncValue(hasError: true, :final error?))
+        ReadFailureBanner(
+          error: error,
+          refusal: knownRefusalText(l10n, error),
+          onRetry: () => ref.invalidate(goodsDeliveryFactsProvider(key)),
+        ),
+      for (final d in made.reversed)
+        GoodsDeliveryRow(
+          key: ValueKey('goods-delivery-${d.id}'),
+          delivery: d,
+          tracked: _trackedOf(context, l10n, facts.value, d.id),
+          focusNode: rows?.nodeOf(d.id),
+          onTrack: canTrack ? () => _track(context, d) : null,
+          // #4561 C3 — the note that goes with these goods
+          onPrint: () async {
+            final to = await customer();
+            if (to == null || !context.mounted) return;
+            await DeliveryNotePrint(context, ref).show(
+              delivery: d,
+              goods: lines,
+              deliveries: made,
+              source: sourceNumber,
+              customer: to,
+              facts: () => ref.read(goodsDeliveryPortProvider).facts(workspaceId, source, sourceId),
+            );
+          },
+        ),
+    ];
+  }
+
+  /// What [facts] say left on the delivery [deliveryId], each line by its name; nothing while they are not read.
+  List<String> _trackedOf(BuildContext context, AppLocalizations l10n, DeliveryFacts? facts, String deliveryId) {
+    if (facts == null) return const [];
+    final format = appFormatOf(context);
+    final words = deliveredGoodsWords(l10n, (
+      date: format.dates(DateShape.date).format,
+      quantity: (text) => format.quantity(ExactQuantity.parse(text)),
+    ), facts, deliveryId);
+    return [
+      for (final line in lines)
+        if (words[line.lineId] case final left?) '${line.label} · $left',
+    ];
   }
 
   /// What the section is called: "Delivered" once the deliveries [made] took everything, else "To deliver", also while they

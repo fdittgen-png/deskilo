@@ -432,5 +432,29 @@
   "goodsDeliverPiecesNeedStock": "Some goods here are kept piece by piece. To name the pieces, a person needs the right to see the stock: ask someone who has it to enter this delivery.",
   "@goodsDeliverPiecesNeedStock": {
     "description": "Sentence of the delivery sheet in place of the scan field, for a person without the right to see the stock"
+  },
+  "goodsDeliveredOfLot": "{lot}: {goods}",
+  "@goodsDeliveredOfLot": {
+    "description": "What left of one lot on a delivery: the lot with its day of expiry, then its quantity or its pieces",
+    "placeholders": {
+      "lot": {
+        "type": "String"
+      },
+      "goods": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliveredPieces": "{count, plural, one{Piece {codes}} other{Pieces {codes}}}",
+  "@goodsDeliveredPieces": {
+    "description": "The pieces that left on a delivery, by the code of each",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "codes": {
+        "type": "String"
+      }
+    }
   }
 }
