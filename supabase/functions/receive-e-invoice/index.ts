@@ -12,8 +12,8 @@
 // One run claims the businesses one at a time, each under a lease, until none is
 // due or the run's time is spent; the rest wait for the next run. What a
 // business's round does is in round.ts, what the platform is asked in
-// platform.ts, what a file is in document.ts, the data inside a PDF in
-// embedded.ts. A failing business ends its own
+// platform.ts, what a file is in _shared/received_document.ts, the data inside
+// a PDF in _shared/embedded.ts. A failing business ends its own
 // round only. The answer and the log hold counts, fixed kinds and ids of
 // businesses: nothing of the platform and nothing of a document.
 
