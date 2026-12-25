@@ -10294,6 +10294,7 @@
   "exportSheetNameCreditProducts": "Tipos de bono",
   "exportSheetNameDecisions": "Decisiones",
   "exportSheetNameDesks": "Mesas",
+  "exportSheetNameEinvoiceDeliveries": "Entregas de la plataforma",
   "exportSheetNameEinvoiceInbox": "E-facturas recibidas",
   "exportSheetNameEvents": "Solicitudes",
   "exportSheetNameExpenseOccurrences": "Vencimientos de gastos",
@@ -23462,6 +23463,10 @@
   },
   "refusalDecideOwn": "Tiene que hacerlo otra persona: el documento o el reembolso es suyo, o usted mismo lo aprobó.",
   "refusalDecideOwnWho": "Tiene que hacerlo otra persona: el documento o el reembolso es suyo, o usted mismo lo aprobó. Quién puede: {who}.",
+  "refusalEinvoiceAccountTaken": "Otra empresa de esta instalación ya está conectada con esta cuenta. Una cuenta sirve a una sola empresa: desconéctela primero allí o introduzca la cuenta propia de esta empresa.",
+  "@refusalEinvoiceAccountTaken": {
+    "description": "Refusal DKI15: the address and keys entered for the e-invoicing platform are those another business on this installation is connected with; it is not said which one"
+  },
   "refusalExpenseCategory": "Esta categoría de gastos no puede usarse: elija una que el negocio ofrezca, o pida al propietario que la recupere.",
   "@refusalExpenseCategory": {
     "description": "#4512 expense categories: refusalExpenseCategory"

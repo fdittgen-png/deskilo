@@ -28855,6 +28855,12 @@ abstract class AppLocalizations {
   /// **'Desks'**
   String get exportSheetNameDesks;
 
+  /// exportSheetName: the label for case 'einvoice_deliveries', the documents the e-invoicing platform handed over.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform deliveries'**
+  String get exportSheetNameEinvoiceDeliveries;
+
   /// #3485 exportSheetName: the label for case 'einvoice_inbox'.
   ///
   /// In en, this message translates to:
@@ -67864,6 +67870,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Another person has to do this: the document or the reimbursement is your own, or you approved it yourself. Who can: {who}.'**
   String refusalDecideOwnWho(String who);
+
+  /// Refusal DKI15: the address and keys entered for the e-invoicing platform are those another business on this installation is connected with; it is not said which one
+  ///
+  /// In en, this message translates to:
+  /// **'Another business on this installation is already connected with this account. An account serves one business: disconnect it there first, or enter this business\'s own account.'**
+  String get refusalEinvoiceAccountTaken;
 
   /// #4512 expense categories: refusalExpenseCategory
   ///

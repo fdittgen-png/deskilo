@@ -18898,6 +18898,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exportSheetNameDesks => 'Bureaux';
 
   @override
+  String get exportSheetNameEinvoiceDeliveries => 'Réceptions de la plateforme';
+
+  @override
   String get exportSheetNameEinvoiceInbox => 'Factures électroniques reçues';
 
   @override
@@ -44270,6 +44273,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String refusalDecideOwnWho(String who) {
     return 'Une autre personne doit le faire : le document ou le remboursement est à vous, ou vous l\'avez approuvé vous-même. Qui le peut : $who.';
   }
+
+  @override
+  String get refusalEinvoiceAccountTaken =>
+      'Une autre entreprise de cette installation est déjà connectée à ce compte. Un compte sert une seule entreprise : déconnectez-le d\'abord là-bas, ou saisissez le compte propre à cette entreprise.';
 
   @override
   String get refusalExpenseCategory =>

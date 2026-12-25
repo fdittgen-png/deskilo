@@ -61,6 +61,10 @@
       "class": "system",
       "authority": "the database job (counter_journal_sign_tick) with the Vault secret in x-deskilo-journal-secret, or the exact service credential; signs the French till journal's entries with the business's key from Vault"
     },
+    "receive-e-invoice": {
+      "class": "system",
+      "authority": "the hourly database job (einvoice_receive_tick) through the gateway with the anon key and the Vault secret in x-deskilo-receive-secret, or the exact service credential; reads each business's platform with its stored credentials and writes only under the business's lease"
+    },
     "settlement-poll": {
       "class": "system",
       "authority": "the hourly database job (settlement_poll_tick) with the Vault secret in x-deskilo-poll-secret, or the exact service credential"
