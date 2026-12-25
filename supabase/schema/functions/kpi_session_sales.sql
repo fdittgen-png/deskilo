@@ -37,12 +37,11 @@ begin
              when 'practitioner' then (select t.display_name from public.session_practitioners t where t.workspace_id = p_workspace_id and t.id::text = p.key)
            end as name from parts p
   ), rest as (
-    -- the sales whose own document falls into the period, each once
-    select f.currency, sum(greatest(st.left_minor, 0)) as left_minor, bool_or(st.left_minor < 0) as short
-      from (select distinct e.id, x.currency from f x join public.session_entitlements e on e.workspace_id = p_workspace_id
-               and (e.source_invoice_id = x.ref or e.source_line_id = x.ref) and e.product ->> 'sessions' is not null
-             where x.measure = 'invoiced' and x.kind = 'pass') f
-      cross join lateral public.session_sale_state(p_workspace_id, f.id, null) st group by f.currency
+    -- the sales whose own document falls into the period: less their credits in it, less what the classes over by its end took
+    select x.currency, sum(greatest(x.left_minor, 0)) as left_minor, bool_or(x.left_minor < 0) as short
+      from (select f.currency, sum(f.amount_minor) - public.session_sale_used(p_workspace_id, f.sale, p_to) as left_minor
+              from f where f.measure = 'invoiced' and f.kind <> 'membership' group by f.currency, f.sale having bool_or(f.own)) x
+     group by x.currency
   ), whole as (
     select f.currency, coalesce(sum(f.amount_minor) filter (where f.measure = 'invoiced'), 0) as invoiced,
            coalesce(sum(f.amount_minor) filter (where f.measure = 'received'), 0) as received,

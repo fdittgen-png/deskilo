@@ -3754,10 +3754,11 @@ constraint session_sale_allocations.session_sale_allocations_check2 CHECK (((sou
 constraint session_sale_allocations.session_sale_allocations_check3 CHECK (
 CASE kind
     WHEN 'use'::text THEN (amount_minor >= 0)
-    ELSE (amount_minor <= 0)
+    WHEN 'given_back'::text THEN (amount_minor <= 0)
+    ELSE true
 END)
 constraint session_sale_allocations.session_sale_allocations_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text))
-constraint session_sale_allocations.session_sale_allocations_kind_check CHECK ((kind = ANY (ARRAY['use'::text, 'given_back'::text, 'refund'::text])))
+constraint session_sale_allocations.session_sale_allocations_kind_check CHECK ((kind = ANY (ARRAY['use'::text, 'given_back'::text, 'refund'::text, 'moved'::text])))
 constraint session_sale_allocations.session_sale_allocations_pkey PRIMARY KEY (id)
 constraint session_sale_allocations.session_sale_allocations_source_check CHECK ((source = ANY (ARRAY['pass'::text, 'place'::text, 'course'::text, 'appointment'::text])))
 constraint session_sale_allocations.session_sale_allocations_workspace_id_booking_id_fkey FOREIGN KEY (workspace_id, booking_id) REFERENCES session_bookings(workspace_id, id) ON DELETE CASCADE
@@ -5877,7 +5878,7 @@ routine public.kpi_sales_quality(p_workspace_id uuid, p_from text, p_to text) ->
 routine public.kpi_seat_capacity(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_level_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6d664ea5b5e7
 routine public.kpi_session_rows_v1(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_filter_by text, p_filter_value text, p_after_starts timestamp with time zone, p_after_id uuid, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:85c09e72c360
 routine public.kpi_session_sale_rows_v1(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_measure text, p_filter_by text, p_filter_value text, p_after integer, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:46b10594c478
-routine public.kpi_session_sales(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_cut text, p_filter_by text, p_filter_value text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:bca482ca4798
+routine public.kpi_session_sales(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_cut text, p_filter_by text, p_filter_value text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:9305c2b0f4e3
 routine public.kpi_sessions(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_cut text, p_filter_by text, p_filter_value text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c2378243bed5
 routine public.kpi_stock_below_minimum(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:ac71ee8cf90e
 routine public.kpi_vendor_quality(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:4d8555a26e40
@@ -6996,7 +6997,7 @@ routine public.session_enrolment_invoice(p_workspace_id uuid, p_request_id uuid,
 routine public.session_enrolment_open_minor(p_enrolment_id uuid) -> bigint | function | definer | stable | exec:service_role | body:ec7a33a10c1a
 routine public.session_enrolment_paid_by(p_enrolment_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:a0bcfc9f1c48
 routine public.session_enrolment_payment(p_enrolment_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:8d7237b6d036
-routine public.session_enrolment_places(p_enrolment_id uuid) -> uuid[] | function | definer | stable | exec:service_role | body:a107b8b7e799
+routine public.session_enrolment_places(p_enrolment_id uuid) -> uuid[] | function | definer | stable | exec:service_role | body:2a2f1d9ca0d0
 routine public.session_enrolment_session(p_enrolment_id uuid) -> uuid | function | definer | stable | exec:service_role | body:770960ed7722
 routine public.session_entitlement_covers(p_workspace_id uuid, p_member_id uuid, p_session_id uuid) -> boolean | function | definer | stable | exec:service_role | body:ed6f00775a74
 routine public.session_entitlement_freeze_v1(p_workspace_id uuid, p_request_id uuid, p_entitlement_id uuid, p_from date, p_to date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8ba8da53381b
@@ -7211,18 +7212,25 @@ routine public.session_roster_v1(p_workspace_id uuid, p_session_id uuid) -> json
 routine public.session_rule_setting(p_workspace_id uuid, p_key text) -> jsonb | function | definer | stable | exec:service_role | body:8945e7a6a169
 routine public.session_rule_version(p_workspace_id uuid, p_service_id uuid) -> session_rule_versions | function | definer | volatile | exec:service_role | body:f97a7a75f173
 routine public.session_sale_allocations_append_only() -> trigger | function | invoker | volatile | exec:service_role | body:9f681842a16d
-routine public.session_sale_facts(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone) -> TABLE(measure text, ref uuid, at timestamp with time zone, kind text, amount_minor bigint, currency text, session_ids uuid[], number text, open boolean) | function | definer | stable | exec:service_role | body:1077e3c56d9a
+routine public.session_sale_called_off(p_session_id uuid, p_at timestamp with time zone) -> void | function | definer | volatile | exec:service_role | body:b69ee60aac39
+routine public.session_sale_credited(p_workspace_id uuid, p_invoice_id uuid, p_put_back boolean, p_until timestamp with time zone) -> void | function | definer | volatile | exec:service_role | body:c032a7ba7657
+routine public.session_sale_facts(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone) -> TABLE(measure text, ref uuid, at timestamp with time zone, kind text, amount_minor bigint, currency text, session_ids uuid[], number text, open boolean, sale uuid, own boolean) | function | definer | stable | exec:service_role | body:3d368013c242
 routine public.session_sale_minor(p_text text) -> bigint | function | invoker | immutable | exec:service_role | body:9e87fa642685
-routine public.session_sale_on_credit() -> trigger | function | definer | volatile | exec:service_role | body:6bf17eef67f5
+routine public.session_sale_on_called_off() -> trigger | function | definer | volatile | exec:service_role | body:36d187212aed
+routine public.session_sale_on_credit() -> trigger | function | definer | volatile | exec:service_role | body:598f1ee355d5
+routine public.session_sale_on_deposit_moved() -> trigger | function | definer | volatile | exec:service_role | body:20f6b768aba4
 routine public.session_sale_on_invoiced() -> trigger | function | definer | volatile | exec:service_role | body:bd4706c768b7
-routine public.session_sale_on_use() -> trigger | function | definer | volatile | exec:service_role | body:92c93b0ec9a5
-routine public.session_sale_places(p_workspace_id uuid, p_source text, p_invoice_id uuid, p_bookings uuid[], p_basis text) -> void | function | definer | volatile | exec:service_role | body:2ac0d98d8d39
-routine public.session_sale_row(p_workspace_id uuid, p_source text, p_entitlement_id uuid, p_invoice_id uuid, p_use_id uuid, p_booking_id uuid, p_kind text, p_amount bigint, p_currency text, p_basis text) -> void | function | definer | volatile | exec:service_role | body:027eb01f385f
-routine public.session_sale_scope(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_by text, p_filter_by text, p_filter_value text) -> TABLE(measure text, ref uuid, at timestamp with time zone, kind text, amount_minor bigint, currency text, session_ids uuid[], number text, open boolean, keys text[]) | function | definer | stable | exec:service_role | body:d69f65a175cd
+routine public.session_sale_on_use() -> trigger | function | definer | volatile | exec:service_role | body:dfb6d4622eb3
+routine public.session_sale_places(p_workspace_id uuid, p_source text, p_invoice_id uuid, p_bookings uuid[], p_basis text, p_until timestamp with time zone) -> void | function | definer | volatile | exec:service_role | body:999ee440b62e
+routine public.session_sale_put_back(p_workspace_id uuid, p_entitlement_id uuid, p_invoice_id uuid) -> void | function | definer | volatile | exec:service_role | body:0fd81748b81d
+routine public.session_sale_row(p_workspace_id uuid, p_source text, p_entitlement_id uuid, p_invoice_id uuid, p_use_id uuid, p_booking_id uuid, p_kind text, p_amount bigint, p_currency text, p_basis text, p_at timestamp with time zone) -> void | function | definer | volatile | exec:service_role | body:a7db8aeb5bea
+routine public.session_sale_scope(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_by text, p_filter_by text, p_filter_value text) -> TABLE(measure text, ref uuid, at timestamp with time zone, kind text, amount_minor bigint, currency text, session_ids uuid[], number text, open boolean, sale uuid, own boolean, keys text[]) | function | definer | stable | exec:service_role | body:f424702f9bd8
 routine public.session_sale_state(p_workspace_id uuid, p_entitlement_id uuid, p_invoice_id uuid, p_until timestamp with time zone) -> TABLE(line_minor bigint, credited_minor bigint, allocated_minor bigint, left_minor bigint, currency text) | function | definer | stable | exec:service_role | body:3aace9850307
-routine public.session_sale_take_back(p_workspace_id uuid, p_entitlement_id uuid, p_invoice_id uuid) -> void | function | definer | volatile | exec:service_role | body:e512d7239983
+routine public.session_sale_take_back(p_workspace_id uuid, p_entitlement_id uuid, p_invoice_id uuid, p_until timestamp with time zone) -> void | function | definer | volatile | exec:service_role | body:34cce6f8f302
 routine public.session_sale_use(p_use_id uuid, p_before integer, p_basis text, p_until timestamp with time zone) -> void | function | definer | volatile | exec:service_role | body:3e41b1246cea
+routine public.session_sale_used(p_workspace_id uuid, p_sale uuid, p_to timestamp with time zone) -> bigint | function | definer | stable | exec:service_role | body:8488f0a0de32
 routine public.session_sale_withheld(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_filter_by text, p_filter_value text) -> boolean | function | definer | stable | exec:service_role | body:ba78872a4c3b
+routine public.session_sales_earlier() -> void | function | definer | volatile | exec:service_role | body:7426cbd4510f
 routine public.session_service_invoice(p_workspace_id uuid, p_request_id uuid, p_member_id uuid, p_service_id uuid, p_label text, p_price_minor bigint, p_currency text, p_starts_at timestamp with time zone) -> uuid | function | definer | volatile | exec:service_role | body:6cb36b467738
 routine public.session_setting_minutes(p_workspace_id uuid, p_key text) -> interval | function | definer | stable | exec:service_role | body:e2f170987290
 routine public.session_shared_room_guard() -> trigger | function | definer | volatile | exec:service_role | body:3db73989c3c4
@@ -7247,6 +7255,7 @@ routine public.session_withdrawal_follow(p_notice uuid, p_by members) -> void | 
 routine public.session_withdrawal_settle_v1(p_workspace_id uuid, p_notice_id uuid, p_action text, p_note text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a60b24dcf8f0
 routine public.session_withdrawal_state(p_notice uuid) -> text | function | definer | stable | exec:service_role | body:9dbd0825675e
 routine public.session_withdrawals_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:56ae92e7e18a
+routine public.session_worth_open(p_session_id uuid) -> text[] | function | definer | stable | exec:service_role | body:578abe0e9aba
 routine public.sessions_engagement() -> trigger | function | definer | volatile | exec:service_role | body:66a2f05ae591
 routine public.sessions_follow_service_price() -> trigger | function | definer | volatile | exec:service_role | body:298b3a23c6e2
 routine public.sessions_notices() -> trigger | function | definer | volatile | exec:service_role | body:15b9dd88259b
@@ -8575,6 +8584,7 @@ trigger session_bookings.zz_system_columns_stamp CREATE TRIGGER zz_system_column
 trigger session_change_sets.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_change_sets FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_course_series.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_course_series FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_deposits.session_sale_on_deposit CREATE TRIGGER session_sale_on_deposit AFTER INSERT OR UPDATE OF remainder_invoice_id ON public.session_deposits FOR EACH ROW EXECUTE FUNCTION session_sale_on_invoiced()
+trigger session_deposits.session_sale_on_deposit_moved CREATE TRIGGER session_sale_on_deposit_moved AFTER UPDATE OF booking_id ON public.session_deposits FOR EACH ROW WHEN ((old.booking_id IS DISTINCT FROM new.booking_id)) EXECUTE FUNCTION session_sale_on_deposit_moved()
 trigger session_deposits.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_deposits FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_enrolments.session_sale_on_course_invoiced CREATE TRIGGER session_sale_on_course_invoiced AFTER INSERT OR UPDATE OF paid_ref, paid_kind ON public.session_enrolments FOR EACH ROW WHEN (((new.paid_kind = 'invoice'::text) AND (new.paid_ref IS NOT NULL))) EXECUTE FUNCTION session_sale_on_invoiced()
 trigger session_enrolments.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_enrolments FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -8670,6 +8680,7 @@ trigger sessions.appointment_session_completed CREATE TRIGGER appointment_sessio
 trigger sessions.session_lead_kept CREATE TRIGGER session_lead_kept AFTER INSERT ON public.sessions FOR EACH ROW EXECUTE FUNCTION session_lead_kept()
 trigger sessions.session_lead_kept_on_update CREATE TRIGGER session_lead_kept_on_update AFTER UPDATE ON public.sessions FOR EACH ROW WHEN ((((((old.practitioner_id IS DISTINCT FROM new.practitioner_id) OR (old.engagement_id IS DISTINCT FROM new.engagement_id)) OR (old.service_id IS DISTINCT FROM new.service_id)) OR (old.starts_at IS DISTINCT FROM new.starts_at)) OR (old.state IS DISTINCT FROM new.state))) EXECUTE FUNCTION session_lead_kept()
 trigger sessions.session_leaders_stand_on_session CREATE CONSTRAINT TRIGGER session_leaders_stand_on_session AFTER UPDATE ON public.sessions DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW WHEN ((((((old.practitioner_id IS DISTINCT FROM new.practitioner_id) OR (old.engagement_id IS DISTINCT FROM new.engagement_id)) OR (old.service_id IS DISTINCT FROM new.service_id)) OR (old.occupied IS DISTINCT FROM new.occupied)) OR (session_state_occupies(new.state) AND (NOT session_state_occupies(old.state))))) EXECUTE FUNCTION session_leaders_stand()
+trigger sessions.session_sale_on_called_off CREATE TRIGGER session_sale_on_called_off AFTER UPDATE OF state ON public.sessions FOR EACH ROW WHEN (((new.course_series_id IS NOT NULL) AND (new.state = 'cancelled'::text) AND (old.state <> 'cancelled'::text))) EXECUTE FUNCTION session_sale_on_called_off()
 trigger sessions.sessions_engagement CREATE TRIGGER sessions_engagement BEFORE INSERT OR UPDATE ON public.sessions FOR EACH ROW EXECUTE FUNCTION sessions_engagement()
 trigger sessions.sessions_notices CREATE TRIGGER sessions_notices AFTER UPDATE OF state ON public.sessions FOR EACH ROW EXECUTE FUNCTION sessions_notices()
 trigger sessions.sessions_rules CREATE TRIGGER sessions_rules BEFORE INSERT OR UPDATE OF workspace_id, service_id, practitioner_id, room_id, starts_at, ends_at, buffer_before_minutes, buffer_after_minutes, occupied, capacity, state ON public.sessions FOR EACH ROW EXECUTE FUNCTION sessions_rules()

@@ -19,9 +19,17 @@ begin
   for a in select x.entitlement_id, x.invoice_id, x.currency, max(x.basis) as basis, sum(x.amount_minor)::bigint as worth
              from public.session_sale_allocations x where x.workspace_id = new.workspace_id and x.use_id = new.id
             group by x.entitlement_id, x.invoice_id, x.currency loop
-    perform public.session_sale_row(new.workspace_id, 'pass', a.entitlement_id, a.invoice_id, new.id, new.booking_id, 'given_back',
-                                    -greatest(a.worth, 0), a.currency, a.basis);
+    begin
+      perform public.session_sale_row(new.workspace_id, 'pass', a.entitlement_id, a.invoice_id, new.id, new.booking_id, 'given_back',
+                                      -greatest(a.worth, 0), a.currency, a.basis);
+    exception when raise_exception or integrity_constraint_violation or data_exception then
+      -- the use is given back all the same; its row stands open, and the figure says so
+      perform public.session_sale_row(new.workspace_id, 'pass', a.entitlement_id, a.invoice_id, new.id, new.booking_id, 'given_back', 0, a.currency, 'open');
+    end;
   end loop;
+  return null;
+exception when raise_exception or integrity_constraint_violation or data_exception then
+  raise warning 'the share of a use was not written: %', sqlerrm;
   return null;
 end
 $function$

@@ -24,6 +24,14 @@
 -- allocated". What nobody can work out (a holding taken over from the coworking side, a document that cannot be read) is a
 -- row of 0 marked open, and the figure says it is partial.
 --
+-- The share follows the person: a use given back and taken again for another date is a counter-row and a new use, and a
+-- deposit carried to another time is two rows "moved". What was invoiced stays with the class it was sold for. An evening of
+-- a course the business calls off gives its share back to the course. A credit note voided puts back what it took.
+--
+-- No command puts two places on one invoice: each of the three that write one (session_place_settle_v1 for a place and for a
+-- course, the deposit of an appointment and its rest) writes a document of one line for one of them. Should a second place
+-- ever name an invoice already shared, it is a row of 0 marked open.
+--
 -- The writers are triggers on what the commands write, not lines inside the commands: a use is given back by three of them
 -- and an invoice credited by many, and a new one cannot forget it. Each catches its own failure, so that working out an
 -- amount never refuses a booking, a check-in or a credit note.
@@ -54,7 +62,7 @@ create table public.session_sale_allocations (
   booking_id uuid not null,
   session_id uuid not null,
   service_id uuid not null,
-  kind text not null check (kind in ('use', 'given_back', 'refund')),
+  kind text not null check (kind in ('use', 'given_back', 'refund', 'moved')),
   amount_minor bigint not null,
   currency text not null check (currency ~ '^[A-Z]{3}$'),
   -- the day of the class; a counter-row of a class that is over has the day it was written
@@ -67,7 +75,8 @@ create table public.session_sale_allocations (
   check ((source = 'pass') = (entitlement_id is not null)),
   check ((source = 'pass') = (use_id is not null)),
   check (source = 'pass' or invoice_id is not null),
-  check (case kind when 'use' then amount_minor >= 0 else amount_minor <= 0 end),
+  -- a refund is above 0 where a credit note was voided; moved is one row below 0 for the old time and one above for the new
+  check (case kind when 'use' then amount_minor >= 0 when 'given_back' then amount_minor <= 0 else true end),
   unique (workspace_id, id),
   foreign key (workspace_id, entitlement_id) references public.session_entitlements (workspace_id, id) on delete cascade,
   foreign key (workspace_id, invoice_id) references public.invoices (workspace_id, id) on delete cascade,
@@ -86,6 +95,9 @@ create index session_sale_allocations_service on public.session_sale_allocations
 create unique index session_sale_allocations_one_use on public.session_sale_allocations (workspace_id, use_id) where kind = 'use' and use_id is not null;
 create unique index session_sale_allocations_one_place on public.session_sale_allocations (workspace_id, invoice_id, booking_id)
   where kind = 'use' and use_id is null;
+create index session_sale_allocations_later on public.session_sale_allocations (workspace_id, written_at) where kind <> 'use';
+-- a credit note asks for the passes of its invoice, whatever their state
+create index session_entitlements_source_invoice on public.session_entitlements (workspace_id, source_invoice_id) where source_invoice_id is not null;
 select public.ensure_table_guards('public.session_sale_allocations', null, null);
 revoke all on table public.session_sale_allocations from public, anon, authenticated;
 
@@ -161,26 +173,28 @@ comment on function public.session_sale_state(uuid, uuid, uuid, timestamptz) is
 revoke execute on function public.session_sale_state(uuid, uuid, uuid, timestamptz) from public, anon, authenticated;
 
 -- ── the writers ─────────────────────────────────────────────────────────────────────────────────────────
--- One row, with the class, its service and its day as they stand now. A counter-row never falls into a past period.
+-- One row, with the class, its service and its day as they stand now. A counter-row never falls into a past period: it has
+-- the day it was written, p_at.
 create or replace function public.session_sale_row(p_workspace_id uuid, p_source text, p_entitlement_id uuid, p_invoice_id uuid, p_use_id uuid,
-                                                   p_booking_id uuid, p_kind text, p_amount bigint, p_currency text, p_basis text)
+                                                   p_booking_id uuid, p_kind text, p_amount bigint, p_currency text, p_basis text,
+                                                   p_at timestamptz default now())
 returns void language sql security definer set search_path = public as $$
   insert into public.session_sale_allocations (workspace_id, source, entitlement_id, invoice_id, use_id, booking_id, session_id, service_id,
-                                               kind, amount_minor, currency, day, basis)
+                                               kind, amount_minor, currency, day, basis, written_at)
   select p_workspace_id, p_source, p_entitlement_id, p_invoice_id, p_use_id, b.id, s.id, s.service_id, p_kind, p_amount,
          coalesce(p_currency, upper(w.currency_code)),
-         case when p_kind = 'use' then d.held else greatest(d.held, d.today) end, p_basis
+         case when p_kind = 'use' then d.held else greatest(d.held, d.today) end, p_basis, p_at
     from public.session_bookings b
     join public.sessions s on s.workspace_id = b.workspace_id and s.id = b.session_id
     join public.workspaces w on w.id = b.workspace_id
     cross join lateral (select (s.starts_at at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date as held,
-                               (now() at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date as today) d
+                               (p_at at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date as today) d
    where b.workspace_id = p_workspace_id and b.id = p_booking_id
   on conflict do nothing
 $$;
-comment on function public.session_sale_row(uuid, text, uuid, uuid, uuid, uuid, text, bigint, text, text) is
+comment on function public.session_sale_row(uuid, text, uuid, uuid, uuid, uuid, text, bigint, text, text, timestamptz) is
   'Writes one share of a sale for one place in a class.';
-revoke execute on function public.session_sale_row(uuid, text, uuid, uuid, uuid, uuid, text, bigint, text, text) from public, anon, authenticated;
+revoke execute on function public.session_sale_row(uuid, text, uuid, uuid, uuid, uuid, text, bigint, text, text, timestamptz) from public, anon, authenticated;
 
 -- The share of one use of a pass. p_before is the number of sessions left before it; the caller holds the pass's lock.
 create or replace function public.session_sale_use(p_use_id uuid, p_before int, p_basis text, p_until timestamptz default 'infinity')
@@ -213,13 +227,13 @@ comment on function public.session_sale_use(uuid, int, text, timestamptz) is 'Wr
 revoke execute on function public.session_sale_use(uuid, int, text, timestamptz) from public, anon, authenticated;
 
 -- What was credited beyond the unused part is taken back from the uses, the newest first.
-create or replace function public.session_sale_take_back(p_workspace_id uuid, p_entitlement_id uuid, p_invoice_id uuid)
+create or replace function public.session_sale_take_back(p_workspace_id uuid, p_entitlement_id uuid, p_invoice_id uuid, p_until timestamptz default 'infinity')
 returns void language plpgsql security definer set search_path = public as $$
 declare
   v_over bigint;
   a record;
 begin
-  select -s.left_minor into v_over from public.session_sale_state(p_workspace_id, p_entitlement_id, p_invoice_id) s;
+  select -s.left_minor into v_over from public.session_sale_state(p_workspace_id, p_entitlement_id, p_invoice_id, p_until) s;
   if coalesce(v_over, 0) <= 0 then
     return;
   end if;
@@ -230,53 +244,88 @@ begin
        and case when p_entitlement_id is not null then x.entitlement_id = p_entitlement_id
                 else x.entitlement_id is null and x.invoice_id = p_invoice_id end
      group by x.source, x.use_id, x.booking_id, x.invoice_id, x.currency having sum(x.amount_minor) > 0
-     order by max(x.ord) filter (where x.kind = 'use') desc
+     order by max(x.ord) filter (where x.kind in ('use', 'moved')) desc
   loop
     exit when v_over <= 0;
     perform public.session_sale_row(p_workspace_id, a.source, p_entitlement_id, a.invoice_id, a.use_id, a.booking_id, 'refund',
-                                    -least(a.worth, v_over), a.currency, a.basis);
+                                    -least(a.worth, v_over), a.currency, a.basis, least(p_until, now()));
     v_over := v_over - least(a.worth, v_over);
   end loop;
 end
 $$;
-comment on function public.session_sale_take_back(uuid, uuid, uuid) is 'Takes back from the newest uses what was credited beyond the unused part of a sale.';
-revoke execute on function public.session_sale_take_back(uuid, uuid, uuid) from public, anon, authenticated;
+comment on function public.session_sale_take_back(uuid, uuid, uuid, timestamptz) is 'Takes back from the newest uses what was credited beyond the unused part of a sale.';
+revoke execute on function public.session_sale_take_back(uuid, uuid, uuid, timestamptz) from public, anon, authenticated;
+
+-- A credit note that is voided puts back what credits took from the uses, the last taken first, as far as the sale has it.
+create or replace function public.session_sale_put_back(p_workspace_id uuid, p_entitlement_id uuid, p_invoice_id uuid)
+returns void language plpgsql security definer set search_path = public as $$
+declare
+  v_left bigint;
+  a record;
+begin
+  select s.left_minor into v_left from public.session_sale_state(p_workspace_id, p_entitlement_id, p_invoice_id) s;
+  for a in
+    select x.source, x.use_id, x.booking_id, x.invoice_id, x.currency, max(x.basis) as basis,
+           -sum(x.amount_minor) filter (where x.kind = 'refund')::bigint as taken
+      from public.session_sale_allocations x
+     where x.workspace_id = p_workspace_id
+       and case when p_entitlement_id is not null then x.entitlement_id = p_entitlement_id
+                else x.entitlement_id is null and x.invoice_id = p_invoice_id end
+     group by x.source, x.use_id, x.booking_id, x.invoice_id, x.currency
+    having sum(x.amount_minor) filter (where x.kind = 'refund') < 0 and not bool_or(x.kind = 'given_back')
+     order by max(x.ord) filter (where x.kind = 'refund') desc
+  loop
+    exit when coalesce(v_left, 0) <= 0;
+    perform public.session_sale_row(p_workspace_id, a.source, p_entitlement_id, a.invoice_id, a.use_id, a.booking_id, 'refund',
+                                    least(a.taken, v_left), a.currency, a.basis);
+    v_left := v_left - least(a.taken, v_left);
+  end loop;
+end
+$$;
+comment on function public.session_sale_put_back(uuid, uuid, uuid) is 'Puts back what a credit note took from the uses, once it is voided.';
+revoke execute on function public.session_sale_put_back(uuid, uuid, uuid) from public, anon, authenticated;
 
 -- An invoice for places: what is left of it over the places it is for, in the order of time. One place takes it whole.
-create or replace function public.session_sale_places(p_workspace_id uuid, p_source text, p_invoice_id uuid, p_bookings uuid[], p_basis text)
+-- A place that has its row is passed over; one that names an invoice already shared stands open.
+create or replace function public.session_sale_places(p_workspace_id uuid, p_source text, p_invoice_id uuid, p_bookings uuid[], p_basis text,
+                                                      p_until timestamptz default 'infinity')
 returns void language plpgsql security definer set search_path = public as $$
 declare
   v_before int := cardinality(p_bookings);
+  v_there uuid[];
   v_booking uuid;
   v_left bigint;
   v_currency text;
 begin
   perform pg_advisory_xact_lock(hashtextextended('session_sale:' || p_invoice_id::text, 0));
-  if exists (select 1 from public.session_sale_allocations a where a.workspace_id = p_workspace_id and a.invoice_id = p_invoice_id) then
-    return;
-  end if;
+  select array_agg(distinct a.booking_id) into v_there from public.session_sale_allocations a
+   where a.workspace_id = p_workspace_id and a.invoice_id = p_invoice_id and a.entitlement_id is null;
   foreach v_booking in array p_bookings loop
-    begin
-      select s.left_minor, s.currency into v_left, v_currency from public.session_sale_state(p_workspace_id, null, p_invoice_id) s;
-      perform public.session_sale_row(p_workspace_id, p_source, null, p_invoice_id, null, v_booking, 'use',
-                                      case when v_left is null then 0 else greatest(v_left, 0) / v_before end, v_currency,
-                                      case when v_left is null then 'open' else p_basis end);
-    exception when raise_exception or integrity_constraint_violation or data_exception then
-      perform public.session_sale_row(p_workspace_id, p_source, null, p_invoice_id, null, v_booking, 'use', 0, null, 'open');
-    end;
+    if v_there is null or v_booking <> all (v_there) then
+      begin
+        select s.left_minor, s.currency into v_left, v_currency from public.session_sale_state(p_workspace_id, null, p_invoice_id, p_until) s;
+        perform public.session_sale_row(p_workspace_id, p_source, null, p_invoice_id, null, v_booking, 'use',
+                                        case when v_left is null or v_there is not null then 0 else greatest(v_left, 0) / v_before end, v_currency,
+                                        case when v_left is null or v_there is not null then 'open' else p_basis end);
+      exception when raise_exception or integrity_constraint_violation or data_exception then
+        perform public.session_sale_row(p_workspace_id, p_source, null, p_invoice_id, null, v_booking, 'use', 0, null, 'open');
+      end;
+    end if;
     v_before := v_before - 1;
   end loop;
 end
 $$;
-comment on function public.session_sale_places(uuid, text, uuid, uuid[], text) is 'Writes what each place on an invoice takes of it.';
-revoke execute on function public.session_sale_places(uuid, text, uuid, uuid[], text) from public, anon, authenticated;
+comment on function public.session_sale_places(uuid, text, uuid, uuid[], text, timestamptz) is 'Writes what each place on an invoice takes of it.';
+revoke execute on function public.session_sale_places(uuid, text, uuid, uuid[], text, timestamptz) from public, anon, authenticated;
 
--- The places an enrolment's invoice is for, in the order of time.
+-- The places an enrolment's invoice is for, in the order of time. An enrolment that has ended and kept its price is invoiced
+-- for the places it had.
 create or replace function public.session_enrolment_places(p_enrolment_id uuid)
 returns uuid[] language sql stable security definer set search_path = public as $$
-  select coalesce(array_agg(b.id order by s.starts_at, b.id), '{}') from public.session_bookings b
+  select coalesce(array_agg(b.id order by s.starts_at, b.id), '{}') from public.session_enrolments e
+    join public.session_bookings b on b.enrolment_id = e.id and b.workspace_id = e.workspace_id
     join public.sessions s on s.workspace_id = b.workspace_id and s.id = b.session_id
-   where b.enrolment_id = p_enrolment_id and b.state <> 'cancelled' and b.paid_kind is null
+   where e.id = p_enrolment_id and (b.state <> 'cancelled' or e.state = 'cancelled') and b.paid_kind is null
 $$;
 comment on function public.session_enrolment_places(uuid) is 'The places the invoice of a course is for.';
 revoke execute on function public.session_enrolment_places(uuid) from public, anon, authenticated;
@@ -298,9 +347,17 @@ begin
   for a in select x.entitlement_id, x.invoice_id, x.currency, max(x.basis) as basis, sum(x.amount_minor)::bigint as worth
              from public.session_sale_allocations x where x.workspace_id = new.workspace_id and x.use_id = new.id
             group by x.entitlement_id, x.invoice_id, x.currency loop
-    perform public.session_sale_row(new.workspace_id, 'pass', a.entitlement_id, a.invoice_id, new.id, new.booking_id, 'given_back',
-                                    -greatest(a.worth, 0), a.currency, a.basis);
+    begin
+      perform public.session_sale_row(new.workspace_id, 'pass', a.entitlement_id, a.invoice_id, new.id, new.booking_id, 'given_back',
+                                      -greatest(a.worth, 0), a.currency, a.basis);
+    exception when raise_exception or integrity_constraint_violation or data_exception then
+      -- the use is given back all the same; its row stands open, and the figure says so
+      perform public.session_sale_row(new.workspace_id, 'pass', a.entitlement_id, a.invoice_id, new.id, new.booking_id, 'given_back', 0, a.currency, 'open');
+    end;
   end loop;
+  return null;
+exception when raise_exception or integrity_constraint_violation or data_exception then
+  raise warning 'the share of a use was not written: %', sqlerrm;
   return null;
 end
 $$;
@@ -340,26 +397,98 @@ create trigger session_sale_on_course_invoiced after insert or update of paid_re
 create trigger session_sale_on_deposit after insert or update of remainder_invoice_id on public.session_deposits
   for each row execute function public.session_sale_on_invoiced();
 
--- A credit note, an invoice voided, a pass taken back at the counter.
-create or replace function public.session_sale_on_credit()
+-- A deposit carried to another time takes its share with it: what the old time still has goes to the new one.
+create or replace function public.session_sale_on_deposit_moved()
 returns trigger language plpgsql security definer set search_path = public as $$
 declare
-  v_invoice uuid;
+  a record;
+begin
+  for a in select x.invoice_id, x.currency, max(x.basis) as basis, sum(x.amount_minor)::bigint as worth from public.session_sale_allocations x
+            where x.workspace_id = new.workspace_id and x.booking_id = old.booking_id and x.entitlement_id is null
+              and x.invoice_id in (new.invoice_id, new.remainder_invoice_id)
+            group by x.invoice_id, x.currency loop
+    perform public.session_sale_row(new.workspace_id, 'appointment', null, a.invoice_id, null, old.booking_id, 'moved', -a.worth, a.currency, a.basis);
+    perform public.session_sale_row(new.workspace_id, 'appointment', null, a.invoice_id, null, new.booking_id, 'moved', a.worth, a.currency, a.basis);
+  end loop;
+  return null;
+exception when raise_exception or integrity_constraint_violation or data_exception then
+  raise warning 'the worth of a deposit was not moved: %', sqlerrm;
+  return null;
+end
+$$;
+comment on function public.session_sale_on_deposit_moved() is 'Carries the share of a deposit to the time its appointment is moved to.';
+revoke execute on function public.session_sale_on_deposit_moved() from public, anon, authenticated;
+create trigger session_sale_on_deposit_moved after update of booking_id on public.session_deposits
+  for each row when (old.booking_id is distinct from new.booking_id) execute function public.session_sale_on_deposit_moved();
+
+-- What a called-off class of a course had goes back to the course: a credit comes out of that first.
+create or replace function public.session_sale_called_off(p_session_id uuid, p_at timestamptz default now())
+returns void language plpgsql security definer set search_path = public as $$
+declare
+  a record;
+begin
+  for a in select x.workspace_id, x.booking_id, x.invoice_id, x.currency, max(x.basis) as basis, sum(x.amount_minor)::bigint as worth
+             from public.session_sale_allocations x join public.sessions s on s.workspace_id = x.workspace_id and s.id = x.session_id
+            where s.id = p_session_id and x.source = 'course'
+            group by x.workspace_id, x.booking_id, x.invoice_id, x.currency having sum(x.amount_minor) > 0 order by x.booking_id loop
+    perform public.session_sale_row(a.workspace_id, 'course', null, a.invoice_id, null, a.booking_id, 'given_back', -a.worth, a.currency, a.basis, p_at);
+  end loop;
+end
+$$;
+comment on function public.session_sale_called_off(uuid, timestamptz) is 'Gives the share of a called-off class back to the course it is of.';
+revoke execute on function public.session_sale_called_off(uuid, timestamptz) from public, anon, authenticated;
+create or replace function public.session_sale_on_called_off()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  perform public.session_sale_called_off(new.id);
+  return null;
+exception when raise_exception or integrity_constraint_violation or data_exception then
+  raise warning 'the share of a class called off was not given back: %', sqlerrm;
+  return null;
+end
+$$;
+comment on function public.session_sale_on_called_off() is 'Gives the share of a class back to its course when the business calls it off.';
+revoke execute on function public.session_sale_on_called_off() from public, anon, authenticated;
+create trigger session_sale_on_called_off after update of state on public.sessions
+  for each row when (new.course_series_id is not null and new.state = 'cancelled' and old.state <> 'cancelled') execute function public.session_sale_on_called_off();
+
+-- What a credit of an invoice, or the end of one, changes for the classes it paid for.
+create or replace function public.session_sale_credited(p_workspace_id uuid, p_invoice_id uuid, p_put_back boolean default false, p_until timestamptz default 'infinity')
+returns void language plpgsql security definer set search_path = public as $$
+declare
   v_id uuid;
+begin
+  for v_id in select e.id from public.session_entitlements e
+               where e.workspace_id = p_workspace_id and e.source_invoice_id = p_invoice_id order by e.id for update loop
+    if p_put_back then
+      perform public.session_sale_put_back(p_workspace_id, v_id, null);
+    else
+      perform public.session_sale_take_back(p_workspace_id, v_id, null, p_until);
+    end if;
+  end loop;
+  perform pg_advisory_xact_lock(hashtextextended('session_sale:' || p_invoice_id::text, 0));
+  if exists (select 1 from public.session_sale_allocations a
+              where a.workspace_id = p_workspace_id and a.invoice_id = p_invoice_id and a.entitlement_id is null) then
+    if p_put_back then
+      perform public.session_sale_put_back(p_workspace_id, null, p_invoice_id);
+    else
+      perform public.session_sale_take_back(p_workspace_id, null, p_invoice_id, p_until);
+    end if;
+  end if;
+end
+$$;
+comment on function public.session_sale_credited(uuid, uuid, boolean, timestamptz) is 'Carries what was credited on an invoice to the classes it paid for.';
+revoke execute on function public.session_sale_credited(uuid, uuid, boolean, timestamptz) from public, anon, authenticated;
+
+-- A credit note, an invoice or a credit note voided, a pass taken back at the counter.
+create or replace function public.session_sale_on_credit()
+returns trigger language plpgsql security definer set search_path = public as $$
 begin
   if tg_table_name = 'session_entitlements' then
     perform public.session_sale_take_back(new.workspace_id, new.id, null);
-    return null;
-  end if;
-  v_invoice := coalesce(new.credit_of_invoice_id, new.id);
-  for v_id in select e.id from public.session_entitlements e
-               where e.workspace_id = new.workspace_id and e.source_invoice_id = v_invoice order by e.id for update loop
-    perform public.session_sale_take_back(new.workspace_id, v_id, null);
-  end loop;
-  perform pg_advisory_xact_lock(hashtextextended('session_sale:' || v_invoice::text, 0));
-  if exists (select 1 from public.session_sale_allocations a
-              where a.workspace_id = new.workspace_id and a.invoice_id = v_invoice and a.entitlement_id is null) then
-    perform public.session_sale_take_back(new.workspace_id, null, v_invoice);
+  else
+    perform public.session_sale_credited(new.workspace_id, coalesce(new.credit_of_invoice_id, new.id),
+                                         tg_op = 'UPDATE' and new.credit_of_invoice_id is not null);
   end if;
   return null;
 exception when raise_exception or integrity_constraint_violation or data_exception then
@@ -378,30 +507,79 @@ create trigger session_sale_on_counter_back after update of state on public.sess
   for each row when (new.source_kind = 'counter' and old.state <> 'revoked' and new.state = 'revoked') execute function public.session_sale_on_credit();
 
 -- ── the uses there were before these rows ───────────────────────────────────────────────────────────────
--- In the order of time, by the same functions, each with the credits as they stood at its moment.
-do $earlier$
+-- In the order of time, by the same functions, each use and each credit as the sale stood at its moment. What has its row
+-- already is passed over, so a second run writes nothing.
+create or replace function public.session_sales_earlier()
+returns void language plpgsql security definer set search_path = public as $$
 declare
   r record;
 begin
+  -- the invoices for places, each with the places it was written for
+  perform public.session_sale_places(p.workspace_id, p.source, i.id, p.places, 'earlier', i.issued_at)
+     from (select b.workspace_id, case when s.origin = 'appointment' then 'appointment' else 'place' end as source, b.paid_ref as invoice_id, array[b.id] as places
+             from public.session_bookings b join public.sessions s on s.id = b.session_id where b.paid_kind = 'invoice'
+           union all
+           select e.workspace_id, 'course', e.paid_ref, public.session_enrolment_places(e.id) from public.session_enrolments e where e.paid_kind = 'invoice'
+           union all
+           select d.workspace_id, 'appointment', x.id, array[d.booking_id]
+             from public.session_deposits d cross join unnest(array[d.invoice_id, d.remainder_invoice_id]) x(id)) p
+     join public.invoices i on i.workspace_id = p.workspace_id and i.id = p.invoice_id
+    where not exists (select 1 from public.session_sale_allocations a where a.workspace_id = p.workspace_id and a.invoice_id = i.id and a.entitlement_id is null);
+  perform public.session_sale_called_off(s.id, s.starts_at)
+     from public.sessions s where s.state = 'cancelled' and s.course_series_id is not null;
   for r in
-    select u.id, u.workspace_id, u.created_datetime as at,
-           e.sessions_left + sum(u.units) over (partition by u.entitlement_id order by u.created_datetime desc, u.id desc) as before
-      from public.session_entitlement_uses u join public.session_entitlements e on e.id = u.entitlement_id
-     where u.booking_id is not null and u.state = 'used'
-     order by u.created_datetime, u.id
+    select * from (
+      select u.created_datetime as at, 1 as step, u.id, u.workspace_id, null::uuid as invoice_id,
+             (e.sessions_left + sum(u.units) over (partition by u.entitlement_id order by u.created_datetime desc, u.id desc))::int as before
+        from public.session_entitlement_uses u join public.session_entitlements e on e.id = u.entitlement_id
+       where u.booking_id is not null and u.state = 'used'
+      union all
+      select case when i.credit_of_invoice_id is null then i.voided_at else i.issued_at end, 2, i.id, i.workspace_id, coalesce(i.credit_of_invoice_id, i.id), null
+        from public.invoices i
+       where case when i.credit_of_invoice_id is null then i.voided_at is not null else i.voided_at is null end
+         and (exists (select 1 from public.session_entitlements e where e.workspace_id = i.workspace_id and e.source_invoice_id = coalesce(i.credit_of_invoice_id, i.id))
+              or exists (select 1 from public.session_sale_allocations a where a.workspace_id = i.workspace_id and a.invoice_id = coalesce(i.credit_of_invoice_id, i.id)))) x
+     order by x.at, x.step, x.id
   loop
-    perform public.session_sale_use(r.id, r.before::int, 'earlier', r.at);
+    if r.step = 2 then
+      perform public.session_sale_credited(r.workspace_id, r.invoice_id, false, r.at);
+    elsif not exists (select 1 from public.session_sale_allocations a where a.workspace_id = r.workspace_id and a.use_id = r.id) then
+      perform public.session_sale_use(r.id, r.before, 'earlier', r.at);
+    end if;
   end loop;
-  perform public.session_sale_take_back(x.workspace_id, x.entitlement_id, null)
-     from (select distinct a.workspace_id, a.entitlement_id from public.session_sale_allocations a where a.entitlement_id is not null) x;
-  perform public.session_sale_places(b.workspace_id, case when s.origin = 'appointment' then 'appointment' else 'place' end, b.paid_ref, array[b.id], 'earlier')
-     from public.session_bookings b join public.sessions s on s.id = b.session_id where b.paid_kind = 'invoice';
-  perform public.session_sale_places(e.workspace_id, 'course', e.paid_ref, public.session_enrolment_places(e.id), 'earlier')
-     from public.session_enrolments e where e.paid_kind = 'invoice';
-  perform public.session_sale_places(d.workspace_id, 'appointment', i.id, array[d.booking_id], 'earlier')
-     from public.session_deposits d cross join unnest(array[d.invoice_id, d.remainder_invoice_id]) i(id) where i.id is not null;
-end;
-$earlier$;
+  -- the passes taken back at the counter: no document says when
+  perform public.session_sale_take_back(e.workspace_id, e.id, null) from public.session_entitlements e where e.source_kind = 'counter' and e.state = 'revoked';
+end
+$$;
+comment on function public.session_sales_earlier() is 'Works out the shares of the uses there were before the shares were kept.';
+revoke execute on function public.session_sales_earlier() from public, anon, authenticated;
+select public.session_sales_earlier();
+
+-- ── what is not known yet ───────────────────────────────────────────────────────────────────────────────
+-- Why what a class was worth is not complete; empty: it is, a worth of 0 included. to_pay: a place still to be paid;
+-- not_invoiced: the rest of an appointment without its invoice; membership: a visit of a membership, which has no share;
+-- unreadable: an amount nobody can say.
+create or replace function public.session_worth_open(p_session_id uuid)
+returns text[] language sql stable security definer set search_path = public as $$
+  select coalesce(array_agg(distinct r.reason order by r.reason), '{}')
+    from public.sessions s join public.session_bookings b on b.workspace_id = s.workspace_id and b.session_id = s.id
+    left join public.session_deposits d on d.booking_id = b.id
+    cross join lateral (
+      select 'to_pay' as reason
+       where b.state = 'held' or d.state = 'held' or public.session_place_open_minor(b.id) is not null
+          or (s.origin = 'appointment' and s.offered_price_minor > 0 and d.id is null and b.state in ('booked', 'attended') and b.paid_kind is null)
+          or exists (select 1 from public.session_enrolments e where e.id = b.enrolment_id and public.session_enrolment_open_minor(e.id) is not null)
+      union all
+      select 'not_invoiced' where d.state = 'paid' and d.outcome is null and s.offered_price_minor > d.amount_minor
+      union all
+      select 'membership' from public.session_entitlement_uses u join public.session_entitlements e on e.id = u.entitlement_id
+       where u.booking_id = b.id and u.state = 'used' and e.product ->> 'sessions' is null
+      union all
+      select 'unreadable' from public.session_sale_allocations a where a.workspace_id = b.workspace_id and a.booking_id = b.id and a.basis = 'open') r
+   where s.id = p_session_id
+$$;
+comment on function public.session_worth_open(uuid) is 'Why what a class was worth is not complete, or nothing when it is.';
+revoke execute on function public.session_worth_open(uuid) from public, anon, authenticated;
 
 -- ── the classes under one filter ────────────────────────────────────────────────────────────────────────
 -- A teacher is named when they have customers enough in the whole period and under the filter that is asked, a service, a
@@ -471,66 +649,107 @@ end;
 $patch$;
 
 -- ── one row per amount ──────────────────────────────────────────────────────────────────────────────────
--- Every figure and every list reads this and nothing else. session_ids are the classes the amount is for, where the sale
--- names them; a pass and a membership name none. open: the amount could not be worked out.
+-- Every figure and every list reads this and nothing else. It starts from what has its day in the period (a document, a
+-- payment, money paid back, a class) and asks each for its sale, never the other way round: the sales of the years before
+-- are not read. session_ids are the classes the sale was made for, where it names them; a pass and a membership name none.
+-- open: the amount could not be worked out. sale: the pass, the invoice for places or the line at the counter; own: the
+-- document that sold it, not one that credits it.
 create or replace function public.session_sale_facts(p_workspace_id uuid, p_from timestamptz, p_to timestamptz)
-returns table (measure text, ref uuid, at timestamptz, kind text, amount_minor bigint, currency text, session_ids uuid[], number text, open boolean)
+returns table (measure text, ref uuid, at timestamptz, kind text, amount_minor bigint, currency text, session_ids uuid[], number text, open boolean, sale uuid, own boolean)
 language sql stable security definer set search_path = public as $$
-  with sold as materialized (
-    -- the sales by invoice: a pass by its line, an invoice for places whole
-    select e.source_invoice_id as invoice_id, e.id as entitlement_id,
+  with documents as materialized (
+    -- each with the invoice of its sale and the document it is a part of; a part of a document is money
+    select 'invoiced' as measure, i.id as ref, i.id as document, coalesce(i.credit_of_invoice_id, i.id) as invoice_id, i.issued_at as at, null::numeric as part
+      from public.invoices i
+     where i.workspace_id = p_workspace_id and i.issued_at >= p_from and i.issued_at < p_to and i.voided_at is null
+    union all
+    select 'received', mp.id, mp.invoice_id, mp.invoice_id, mp.matched_at, mp.amount_cents
+      from public.invoice_match_payments mp
+      join public.invoices i on i.workspace_id = mp.workspace_id and i.id = mp.invoice_id and i.credit_of_invoice_id is null
+     where mp.workspace_id = p_workspace_id and mp.matched_at >= p_from and mp.matched_at < p_to
+    union all
+    -- money paid back on a credit note; what is kept for the next invoice was not paid back
+    select 'received', r.id, c.id, c.credit_of_invoice_id, r.paid_at, -r.amount_cents
+      from public.credit_note_refunds r
+      join public.invoices c on c.workspace_id = r.workspace_id and c.id = r.invoice_id and c.credit_of_invoice_id is not null and c.voided_at is null
+     where r.workspace_id = p_workspace_id and r.status = 'confirmed' and r.way is distinct from 'credit' and r.paid_at >= p_from and r.paid_at < p_to
+  ), sold as materialized (
+    -- the sales these are of: a pass by its line, an invoice for places whole
+    select e.source_invoice_id as invoice_id, e.id as sale, e.source_line_id::text as line_id,
            case when e.product ->> 'sessions' is null then 'membership' else 'pass' end as kind,
            -- a pass for one session, bought for one place, is a sale of that class
-           (select array[pp.session_id] from public.session_place_purchases pp
-             where pp.entitlement_id = e.id and e.product ->> 'sessions' = '1') as session_ids
+           case when pp.session_id is not null then array[pp.session_id] end as session_ids
       from public.session_entitlements e
-     where e.workspace_id = p_workspace_id and e.source_kind = 'sale'
+      left join public.session_place_purchases pp on pp.entitlement_id = e.id and e.product ->> 'sessions' = '1'
+     where e.workspace_id = p_workspace_id and e.source_kind = 'sale' and e.source_invoice_id in (select d.invoice_id from documents d)
     union all
-    select a.invoice_id, null, min(a.source), array_agg(distinct a.session_id)
-      from public.session_sale_allocations a where a.workspace_id = p_workspace_id and a.source <> 'pass' group by a.invoice_id
+    -- the class it was sold for, wherever the place was moved to afterwards
+    select a.invoice_id, a.invoice_id, null, min(a.source), array_agg(distinct a.session_id)
+      from public.session_sale_allocations a
+     where a.workspace_id = p_workspace_id and a.entitlement_id is null and a.kind = 'use' and a.invoice_id in (select d.invoice_id from documents d)
+     group by a.invoice_id
   ), lined as materialized (
-    select s.*, i.issued_at, i.number, i.total_cents::bigint as total, upper(i.currency) as currency, st.line_minor, e.source_line_id::text as line_id
+    select s.*, i.total_cents::numeric as total, upper(i.currency) as currency,
+           case when s.line_id is null then i.total_cents::bigint
+                else (select public.session_sale_minor(l #>> '{commercial,amounts,gross_minor}') from jsonb_array_elements(i.lines) l
+                       where l #>> '{commercial,line_id}' = s.line_id limit 1) end as line_minor
       from sold s join public.invoices i on i.workspace_id = p_workspace_id and i.id = s.invoice_id and i.voided_at is null
-      left join public.session_entitlements e on e.id = s.entitlement_id
-      cross join lateral public.session_sale_state(p_workspace_id, s.entitlement_id, s.invoice_id) st
-  ), counter as (
-    -- the counter's sale and its corrections, line by line; it is paid where it is sold
-    select l.id, r.finalized_at as at, r.number, upper(r.currency) as currency,
-           case when r.kind = 'correction' then -l.gross_minor else l.gross_minor end as minor, h.kind
-      from (select distinct e.source_line_id as line_id, case when e.product ->> 'sessions' is null then 'membership' else 'pass' end as kind
-              from public.session_entitlements e where e.workspace_id = p_workspace_id and e.source_kind = 'counter') h
-      join public.counter_receipt_lines l on l.workspace_id = p_workspace_id and h.line_id in (l.id, l.corrects_line_id)
-      join public.counter_receipts r on r.workspace_id = l.workspace_id and r.id = l.receipt_id and r.state = 'finalized'
+  ), written as (
+    select d.measure, d.ref, d.at, l.kind, l.currency, l.session_ids, x.number, l.sale, d.part, x.id = l.invoice_id as own, x.total_cents::numeric as total,
+           case when x.id = l.invoice_id then l.line_minor
+                when l.line_id is not null and jsonb_path_exists(x.lines, '$[*].commercial.credits_line_id')
+                  then (select coalesce(sum(public.session_sale_minor(c #>> '{commercial,amounts,gross_minor}')), 0)::bigint from jsonb_array_elements(x.lines) c
+                         where c #>> '{commercial,credits_line_id}' = l.line_id)
+                else round(x.total_cents::numeric * l.line_minor / nullif(l.total, 0))::bigint end as minor
+      from documents d join lined l on l.invoice_id = d.invoice_id join public.invoices x on x.workspace_id = p_workspace_id and x.id = d.document
   )
-  select x.measure, x.ref, x.at, x.kind, x.minor, x.currency, x.session_ids, x.number, x.open from (
-    select 'invoiced' as measure, l.invoice_id as ref, l.issued_at as at, l.kind, l.line_minor as minor, l.currency, l.session_ids, l.number, l.line_minor is null as open
-      from lined l
-    union all
-    select 'invoiced', c.id, c.issued_at, l.kind,
-           case when l.line_id is not null and jsonb_path_exists(c.lines, '$[*].commercial.credits_line_id')
-             then (select coalesce(sum(public.session_sale_minor(cl #>> '{commercial,amounts,gross_minor}')), 0) from jsonb_array_elements(c.lines) cl
-                    where cl #>> '{commercial,credits_line_id}' = l.line_id)
-             else round(c.total_cents::numeric * l.line_minor / nullif(l.total, 0)) end::bigint,
-           l.currency, l.session_ids, c.number, false
-      from lined l join public.invoices c on c.workspace_id = p_workspace_id and c.credit_of_invoice_id = l.invoice_id and c.voided_at is null
-    union all
-    select 'received', mp.id, mp.matched_at, l.kind, round(mp.amount_cents::numeric * l.line_minor / nullif(l.total, 0))::bigint,
-           l.currency, l.session_ids, l.number, false
-      from lined l join public.invoice_match_payments mp on mp.workspace_id = p_workspace_id and mp.invoice_id = l.invoice_id
-    union all
-    select m.measure, c.id, c.at, c.kind, c.minor, c.currency, null, c.number, false
-      from counter c cross join unnest(array['invoiced', 'received']) m(measure)
-    union all
-    -- the worth counts on the day of the class, a counter-row never before it was written
-    select 'value', a.id, case when a.kind = 'use' then s.starts_at else greatest(s.starts_at, a.written_at) end, a.source, a.amount_minor,
-           a.currency, array[a.session_id], null, a.basis = 'open'
-      from public.session_sale_allocations a join public.sessions s on s.workspace_id = a.workspace_id and s.id = a.session_id
-     where a.workspace_id = p_workspace_id and (s.state = 'completed' or (s.state = 'scheduled' and s.ends_at <= now()))
-  ) x where x.at >= p_from and x.at < p_to
+  select w.measure, w.ref, w.at, w.kind, case when w.part is null then w.minor else round(w.part * w.minor / nullif(w.total, 0))::bigint end,
+         w.currency, w.session_ids, w.number, w.part is null and w.own and w.minor is null, w.sale, w.own
+    from written w
+  union all
+  -- the counter's sale and its corrections, line by line; it is paid where it is sold
+  select m.measure, l.id, r.finalized_at, h.kind, case when r.kind = 'correction' then -l.gross_minor else l.gross_minor end, upper(r.currency),
+         null, r.number, false, coalesce(l.corrects_line_id, l.id), r.kind <> 'correction'
+    from public.counter_receipts r
+    join public.counter_receipt_lines l on l.workspace_id = r.workspace_id and l.receipt_id = r.id
+    join lateral (select case when e.product ->> 'sessions' is null then 'membership' else 'pass' end as kind from public.session_entitlements e
+                   where e.workspace_id = r.workspace_id and e.source_kind = 'counter' and e.source_line_id = coalesce(l.corrects_line_id, l.id) limit 1) h on true
+    cross join unnest(array['invoiced', 'received']) m(measure)
+   where r.workspace_id = p_workspace_id and r.state = 'finalized' and r.finalized_at >= p_from and r.finalized_at < p_to
+  union all
+  -- the worth counts on the day of the class, a counter-row never before it was written
+  select 'value', v.id, v.at, v.source, v.amount_minor, v.currency, array[v.session_id], null, v.basis = 'open', null, null
+    from (select a.*, s.starts_at as at, s.state, s.ends_at from public.sessions s
+            join public.session_sale_allocations a on a.workspace_id = s.workspace_id and a.session_id = s.id
+           where s.workspace_id = p_workspace_id and s.starts_at >= p_from and s.starts_at < p_to and (a.kind = 'use' or a.written_at <= s.starts_at)
+          union all
+          select a.*, a.written_at, s.state, s.ends_at from public.session_sale_allocations a
+            join public.sessions s on s.workspace_id = a.workspace_id and s.id = a.session_id
+           where a.workspace_id = p_workspace_id and a.kind <> 'use' and a.written_at >= p_from and a.written_at < p_to and s.starts_at < a.written_at) v
+   where v.state = 'completed' or (v.state = 'scheduled' and v.ends_at <= now())
 $$;
 comment on function public.session_sale_facts(uuid, timestamptz, timestamptz) is
-  'What was invoiced and received for classes and what those held were worth, one row per amount.';
+  'What was invoiced and received for classes and what those held were worth in a period, one row per document, payment and share.';
 revoke execute on function public.session_sale_facts(uuid, timestamptz, timestamptz) from public, anon, authenticated;
+
+-- What the classes over by p_to took of one sale. What is left of a past period is then the same whenever it is read.
+create or replace function public.session_sale_used(p_workspace_id uuid, p_sale uuid, p_to timestamptz)
+returns bigint language sql stable security definer set search_path = public as $$
+  select coalesce(sum(a.amount_minor), 0)::bigint
+    from (select x.session_id, x.kind, x.written_at, x.amount_minor from public.session_sale_allocations x
+           where x.workspace_id = p_workspace_id and x.entitlement_id = p_sale
+          union all
+          select x.session_id, x.kind, x.written_at, x.amount_minor from public.session_sale_allocations x
+           where x.workspace_id = p_workspace_id and x.invoice_id = p_sale and x.entitlement_id is null
+          union all
+          select x.session_id, x.kind, x.written_at, x.amount_minor from public.session_entitlements e
+            join public.session_sale_allocations x on x.workspace_id = e.workspace_id and x.entitlement_id = e.id
+           where e.workspace_id = p_workspace_id and e.source_kind = 'counter' and e.source_line_id = p_sale) a
+    join public.sessions s on s.workspace_id = p_workspace_id and s.id = a.session_id
+   where s.ends_at <= now() and case when a.kind = 'use' then s.starts_at else greatest(s.starts_at, a.written_at) end < p_to
+$$;
+comment on function public.session_sale_used(uuid, uuid, timestamptz) is 'What the classes over by a moment took of one sale.';
+revoke execute on function public.session_sale_used(uuid, uuid, timestamptz) from public, anon, authenticated;
 
 -- What a class stands under, by its service, its room, its day of the week or its hour.
 create or replace function public.session_class_key(p_by text, p_service_id uuid, p_room_id uuid, p_local_start timestamp)
@@ -548,7 +767,7 @@ revoke execute on function public.session_class_key(text, uuid, uuid, timestamp)
 -- "others". A filter by teacher is applied to these names.
 create or replace function public.session_sale_scope(p_workspace_id uuid, p_from timestamptz, p_to timestamptz, p_by text,
                                                      p_filter_by text default null, p_filter_value text default null)
-returns table (measure text, ref uuid, at timestamptz, kind text, amount_minor bigint, currency text, session_ids uuid[], number text, open boolean, keys text[])
+returns table (measure text, ref uuid, at timestamptz, kind text, amount_minor bigint, currency text, session_ids uuid[], number text, open boolean, sale uuid, own boolean, keys text[])
 language sql stable security definer set search_path = public as $$
   with named as materialized (
     select distinct k.key
@@ -576,7 +795,7 @@ language sql stable security definer set search_path = public as $$
                case when count(distinct c.filter_key) = 1 then min(c.filter_key) end as filter_key
           from classes c where c.id = any (f.session_ids)) k
   )
-  select k.measure, k.ref, k.at, k.kind, k.amount_minor, k.currency, k.session_ids, k.number, k.open,
+  select k.measure, k.ref, k.at, k.kind, k.amount_minor, k.currency, k.session_ids, k.number, k.open, k.sale, k.own,
          case when p_by = 'practitioner' then k.teachers when p_by is not null then array[k.cut_key] end
     from keyed k
    where p_filter_by is null
@@ -636,7 +855,8 @@ comment on function public.session_sale_withheld(uuid, timestamptz, timestamptz,
 revoke execute on function public.session_sale_withheld(uuid, timestamptz, timestamptz, text, text) from public, anon, authenticated;
 
 -- ── the figures ─────────────────────────────────────────────────────────────────────────────────────────
--- One answer per currency. not_used: what is left of the sales invoiced in the period; not_allocated: invoiced for
+-- One answer per currency. received: less what was paid back. not_used: what the classes over by the end of the period have
+-- left of the sales invoiced in it, a pass, a course or a place alike; not_allocated: invoiced for
 -- memberships and passes without a number of sessions, which no class can carry.
 create or replace function public.kpi_session_sales(p_workspace_id uuid, p_from timestamptz, p_to timestamptz, p_cut text default null,
                                                     p_filter_by text default null, p_filter_value text default null)
@@ -672,12 +892,11 @@ begin
              when 'practitioner' then (select t.display_name from public.session_practitioners t where t.workspace_id = p_workspace_id and t.id::text = p.key)
            end as name from parts p
   ), rest as (
-    -- the sales whose own document falls into the period, each once
-    select f.currency, sum(greatest(st.left_minor, 0)) as left_minor, bool_or(st.left_minor < 0) as short
-      from (select distinct e.id, x.currency from f x join public.session_entitlements e on e.workspace_id = p_workspace_id
-               and (e.source_invoice_id = x.ref or e.source_line_id = x.ref) and e.product ->> 'sessions' is not null
-             where x.measure = 'invoiced' and x.kind = 'pass') f
-      cross join lateral public.session_sale_state(p_workspace_id, f.id, null) st group by f.currency
+    -- the sales whose own document falls into the period: less their credits in it, less what the classes over by its end took
+    select x.currency, sum(greatest(x.left_minor, 0)) as left_minor, bool_or(x.left_minor < 0) as short
+      from (select f.currency, sum(f.amount_minor) - public.session_sale_used(p_workspace_id, f.sale, p_to) as left_minor
+              from f where f.measure = 'invoiced' and f.kind <> 'membership' group by f.currency, f.sale having bool_or(f.own)) x
+     group by x.currency
   ), whole as (
     select f.currency, coalesce(sum(f.amount_minor) filter (where f.measure = 'invoiced'), 0) as invoiced,
            coalesce(sum(f.amount_minor) filter (where f.measure = 'received'), 0) as received,

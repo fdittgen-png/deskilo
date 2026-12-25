@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.session_sale_scope(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_by text, p_filter_by text DEFAULT NULL::text, p_filter_value text DEFAULT NULL::text)
- RETURNS TABLE(measure text, ref uuid, at timestamp with time zone, kind text, amount_minor bigint, currency text, session_ids uuid[], number text, open boolean, keys text[])
+ RETURNS TABLE(measure text, ref uuid, at timestamp with time zone, kind text, amount_minor bigint, currency text, session_ids uuid[], number text, open boolean, sale uuid, own boolean, keys text[])
  LANGUAGE sql
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
@@ -32,7 +32,7 @@ AS $function$
                case when count(distinct c.filter_key) = 1 then min(c.filter_key) end as filter_key
           from classes c where c.id = any (f.session_ids)) k
   )
-  select k.measure, k.ref, k.at, k.kind, k.amount_minor, k.currency, k.session_ids, k.number, k.open,
+  select k.measure, k.ref, k.at, k.kind, k.amount_minor, k.currency, k.session_ids, k.number, k.open, k.sale, k.own,
          case when p_by = 'practitioner' then k.teachers when p_by is not null then array[k.cut_key] end
     from keyed k
    where p_filter_by is null
