@@ -68,6 +68,12 @@ ThemeData meThemeFrom(ThemeData base) {
         (states) => BorderSide(color: states.contains(WidgetState.selected) ? t.accent : t.interactiveBorder),
       ),
     ),
+    // a line of a list: rounded where it is pointed at, its second line quiet
+    listTileTheme: derived.listTileTheme.copyWith(
+      shape: const RoundedRectangleBorder(borderRadius: MeRadius.entryAll),
+      titleTextStyle: text.bodyLarge?.copyWith(color: t.text),
+      subtitleTextStyle: text.bodySmall?.copyWith(color: t.secondaryText),
+    ),
     // a field is a frame on the surface; a search, which says so itself, is a filled pill
     inputDecorationTheme: derived.inputDecorationTheme.copyWith(
       filled: true,
@@ -104,6 +110,9 @@ ThemeData meThemeFrom(ThemeData base) {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(MeRadius.panel)),
       ),
+    ),
+    snackBarTheme: derived.snackBarTheme.copyWith(
+      shape: const RoundedRectangleBorder(borderRadius: MeRadius.controlAll),
     ),
     popupMenuTheme: derived.popupMenuTheme.copyWith(color: t.surface, shape: floating.value),
     menuTheme: MenuThemeData(

@@ -32,13 +32,12 @@ class BoardTool {
 
   /// A tool known by [key], which it had before it stood among the tools.
   const BoardTool.keyed({
-    required Key key,
+    required Key this._key,
     required this.icon,
     required this.label,
     required this.onPressed,
     this.place = BoardToolPlace.menu,
-  }) : _key = key,
-       toolKey = '';
+  }) : toolKey = '';
 
   /// What it is called in the key of its control.
   final String toolKey;

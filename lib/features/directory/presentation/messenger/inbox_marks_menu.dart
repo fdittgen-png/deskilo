@@ -39,9 +39,10 @@ List<RowAction> inboxMarkActions(BuildContext context, WidgetRef ref, InboxEntry
   return [
     action(_Mark.pin, pinned ? l10n.conversationUnpin : l10n.conversationPin, Icons.push_pin_outlined),
     if (flags != null) ...[
-      flags.muted
-          ? action(_Mark.mute, l10n.conversationUnmute, Icons.notifications_active_outlined)
-          : action(_Mark.mute, l10n.conversationMute, Icons.notifications_off_outlined),
+      if (flags.muted)
+        action(_Mark.mute, l10n.conversationUnmute, Icons.notifications_active_outlined)
+      else
+        action(_Mark.mute, l10n.conversationMute, Icons.notifications_off_outlined),
       if (entry.unread == 0) action(_Mark.unread, l10n.conversationMarkUnread, Icons.mark_chat_unread_outlined),
     ],
     action(_Mark.archive, archived ? l10n.conversationUnarchive : l10n.conversationArchive, Icons.archive_outlined),

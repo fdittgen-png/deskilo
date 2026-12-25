@@ -11,7 +11,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../../core/backend/context_client_providers.dart';
 import '../../../../../core/l10n/context_l10n.dart';
-import '../../../../../core/theme/app_spacing.dart';
 import '../../../../workspace/presentation/widgets/member_note_composer.dart';
 import '../../../../workspace/providers/workspace_providers.dart';
 import '../../../domain/messenger.dart';

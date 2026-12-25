@@ -12,6 +12,7 @@ import 'adaptive/window_class.dart';
 import 'app_durations.dart';
 import 'kit/bottom_action_bar.dart' show BottomActionBarInset;
 import 'kit/kit_metrics.dart';
+import 'me_kit/me_tokens.dart';
 
 /// The colours of a notice, the mark before its message, and its width where
 /// it does not take the window's; without one, a notice has the theme's
@@ -31,6 +32,8 @@ typedef _Look = ({
 ///    [AppStatusColors.success] token (#196) with its on-color;
 ///  - [info]: neutral notices (occupied-by, closure info) — the theme's
 ///    default inverse-surface look.
+///
+/// On a wide window of Me a notice is as wide as a sentence, as everything Me says is.
 ///
 /// All variants float (Material 3 recommendation) and keep the message as
 /// a plain [Text] — tests keep asserting on the exact text. State is never
@@ -170,7 +173,7 @@ abstract final class AppSnack {
           final bar when bar > 0 => EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.md + bar),
           _ => null,
         },
-        width: look?.width,
+        width: look?.width ?? (Theme.of(context).extension<MeTokens>() == null ? null : _narrowOn(context)),
         backgroundColor: look?.background,
         action: buttons.isEmpty ? actions.firstOrNull : null,
         content: buttons.isEmpty ? said : _WithButtons(said, buttons),

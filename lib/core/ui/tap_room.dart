@@ -3,7 +3,6 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/semantics.dart';
 
 /// A small control inside a line of text. It takes no more room than its words, so the line keeps its height, and it is
 /// reached within a full target around them, by a finger and by a screen reader. What holds the line must reach as far:

@@ -96,8 +96,7 @@ class _PaneState extends ConsumerState<WorkspaceConversationPane> {
         inPane: true,
         onBack: widget.onBack,
         color: conversationHue(context, workspace),
-        frame: ({required title, required conversation, required onOpen, required child}) =>
-            _page(title: title, conversation: conversation, onOpen: onOpen, child: child),
+        frame: _page,
         // The account thread's rules: one send at a time, also across a thread opened again; no answer in time is
         // "Delivery not confirmed", never resent on its own.
         composerFrame: (attempt, build) => GuardedComposer(

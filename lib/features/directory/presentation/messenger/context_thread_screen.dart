@@ -11,7 +11,6 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/board/board_tools.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/me_kit/me_page.dart';
 import '../../../../core/ui/open_modal.dart';
@@ -29,6 +28,7 @@ import 'block_person.dart';
 import 'context_thread/context_thread_composer.dart';
 import 'context_thread/context_thread_list.dart';
 import 'context_thread/context_thread_rules.dart';
+import 'context_thread/context_thread_tools.dart';
 import 'context_thread_parts.dart';
 import 'conversation_face.dart';
 import 'environment_pill.dart';
@@ -107,7 +107,6 @@ class _ContextThreadState extends ConsumerState<ContextThreadScreen> {
   late String _seed = _draft.restored;
   int _seedGen = 0;
 
-  bool get _isInquiry => widget.kind.isInquiry;
   bool get _isGroup => widget.kind == MessageContextKind.accountGroup;
 
   late final _draft = ThreadDraft(
@@ -440,30 +439,14 @@ class _ContextThreadState extends ConsumerState<ContextThreadScreen> {
       back: onBack == null ? null : ThreadBack(onBack),
       inPanel: onBack == null && widget.onClose != null,
       moreKey: const ValueKey('context-thread-more'),
-      tools: [
-        if (_isInquiry && _contextId.isNotEmpty)
-          BoardTool.keyed(
-            key: const ValueKey('inquiry-close'),
-            icon: Icons.task_alt,
-            label: l10n.messengerInquiryClose,
-            onPressed: _close,
-            place: BoardToolPlace.beside,
-          ),
-        if (openGroup != null)
-          BoardTool.keyed(
-            key: const ValueKey('agroup-info'),
-            icon: Icons.groups_outlined,
-            label: l10n.taxRefGroup,
-            onPressed: openGroup,
-          ),
-        if (widget.kind == MessageContextKind.account && widget.peer != null)
-          BoardTool.keyed(
-            key: const ValueKey('account-block'),
-            icon: Icons.block_outlined,
-            label: l10n.blockPersonAction,
-            onPressed: _block,
-          ),
-      ],
+      tools: contextThreadTools(
+        l10n,
+        kind: widget.kind,
+        exists: _contextId.isNotEmpty,
+        close: _close,
+        openGroup: openGroup,
+        block: widget.kind == MessageContextKind.account && widget.peer != null ? _block : null,
+      ),
       said: [?widget.banner],
       child: CaptureShield(
         onScreenshot: _recordCapture,

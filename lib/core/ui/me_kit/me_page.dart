@@ -177,7 +177,7 @@ class _HeadState extends State<_Head> {
 
   @override
   Widget build(BuildContext context) {
-    final page = widget.page, back = _back(context), scope = _scope(context);
+    final back = _back(context), scope = _scope(context);
     final start = back ?? scope?.start, end = back == null ? scope?.end : null;
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: MeLayout.headHeight),

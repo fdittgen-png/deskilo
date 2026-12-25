@@ -6,10 +6,11 @@ import 'package:schedule_board_core/schedule_board_core.dart';
 
 import 'board.dart';
 import 'growing.dart';
+import 'look.dart';
 import 'words.dart';
 
-/// One line under a board: what was done, with the way back, or why something was not done, with the nearest place that
-/// would do. The first goes by itself after a while; a refusal stays until it is read.
+/// One line under a board, as wide as its words need: what was done, with the way back, or why something was not done, with
+/// the nearest place that would do. The first goes by itself after a while; a refusal stays until it is read.
 class BoardNotice<T> extends StatefulWidget {
   const BoardNotice({required this.editing, required this.tells, super.key});
 
@@ -19,6 +20,9 @@ class BoardNotice<T> extends StatefulWidget {
   final String Function(BoardChange<T> change) tells;
 
   static const _while = Duration(seconds: 8);
+
+  /// The widest the line gets: a sentence and its button read in one look.
+  static const double _widest = 560;
 
   @override
   State<BoardNotice<T>> createState() => _BoardNoticeState<T>();
@@ -105,33 +109,44 @@ class _BoardNoticeState<T> extends State<BoardNotice<T>> {
     return Semantics(
       liveRegion: true,
       container: true,
-      child: Material(
-        color: scheme.inverseSurface,
-        child: Padding(
-          padding: const EdgeInsetsDirectional.only(start: 16, end: 4),
-          child: Row(
-            children: [
-              Icon(sign, color: scheme.onInverseSurface, size: 20),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  child: Text(text, style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onInverseSurface)),
+      child: Padding(
+        padding: const EdgeInsets.all(8),
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: BoardNotice._widest),
+            child: Material(
+              color: scheme.inverseSurface,
+              borderRadius: BorderRadius.circular(BoardLook.of(context).radius),
+              child: Padding(
+                padding: const EdgeInsetsDirectional.only(start: 16, end: 4),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(sign, color: scheme.onInverseSurface, size: 20),
+                    const SizedBox(width: 12),
+                    Flexible(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        child: Text(text, style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onInverseSurface)),
+                      ),
+                    ),
+                    if (act != null)
+                      TextButton(
+                        onPressed: act.$2,
+                        style: TextButton.styleFrom(foregroundColor: scheme.inversePrimary),
+                        child: Text(act.$1),
+                      ),
+                    IconButton(
+                      tooltip: BoardScope.wordsOf(context).dates.closeButtonTooltip,
+                      onPressed: onClose,
+                      color: scheme.onInverseSurface,
+                      icon: const Icon(Icons.close_rounded),
+                    ),
+                  ],
                 ),
               ),
-              if (act != null)
-                TextButton(
-                  onPressed: act.$2,
-                  style: TextButton.styleFrom(foregroundColor: scheme.inversePrimary),
-                  child: Text(act.$1),
-                ),
-              IconButton(
-                tooltip: BoardScope.wordsOf(context).dates.closeButtonTooltip,
-                onPressed: onClose,
-                color: scheme.onInverseSurface,
-                icon: const Icon(Icons.close_rounded),
-              ),
-            ],
+            ),
           ),
         ),
       ),

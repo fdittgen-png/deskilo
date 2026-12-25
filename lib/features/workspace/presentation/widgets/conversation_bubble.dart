@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:schedule_board/schedule_board.dart' show TileShape;
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart' show clockProvider;
 import '../../../../core/ui/app_snack.dart';
@@ -282,8 +282,8 @@ class ConversationBubble extends ConsumerWidget {
   }
 }
 
-/// The quoted message above a reply — a tinted block with the accent bar
-/// every chat app uses, so a reply reads as a reply at a glance.
+/// The quoted message above a reply: a block in the block, pale and with a
+/// quiet band, so a reply reads as a reply at a glance.
 class _QuotedBlock extends ConsumerWidget {
   const _QuotedBlock({
     super.key,
@@ -298,34 +298,31 @@ class _QuotedBlock extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
     return GestureDetector(
       key: const ValueKey('conversation-bubble-gesture-detector'),
       onTap: onTap,
-      child: Container(
-      key: ValueKey('quote-${quote.id}'),
-      margin: const EdgeInsets.only(bottom: AppSpacing.xs),
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm,
-        vertical: AppSpacing.xs,
-      ),
-      decoration: BoxDecoration(
-        color: foreground.withValues(alpha: .08),
-        borderRadius: AppRadius.smAll,
-        border: Border(
-          left: BorderSide(color: foreground.withValues(alpha: .5), width: 3),
+      child: Padding(
+        key: ValueKey('quote-${quote.id}'),
+        padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+        child: TileShape(
+          color: foreground,
+          stands: false,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              AppSpacing.md,
+              AppSpacing.xs,
+              AppSpacing.sm,
+              AppSpacing.xs,
+            ),
+            child: Text(
+              (ref.watch(noteWordsShownProvider) ?? storedNoteWords)(quote),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: foreground),
+            ),
+          ),
         ),
       ),
-      child: Text(
-        (ref.watch(noteWordsShownProvider) ?? storedNoteWords)(quote),
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-        style: theme.textTheme.bodySmall?.copyWith(
-          color: foreground.withValues(alpha: .8),
-          fontStyle: FontStyle.italic,
-        ),
-      ),
-    ),
     );
   }
 }

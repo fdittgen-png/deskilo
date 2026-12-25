@@ -34,6 +34,8 @@ import 'package:flutter/material.dart';
 
 import '../app_dialog.dart';
 import '../kit/kit_metrics.dart';
+import '../me_kit/me_side_panel.dart';
+import '../me_kit/me_tokens.dart';
 import '../open_modal.dart';
 import 'task_session.dart';
 import 'window_class.dart';
@@ -396,6 +398,12 @@ class _TaskPresenterState extends State<_TaskPresenter> {
     ),
   );
 
+  Widget _atTop(Widget body) => SafeArea(
+    left: false,
+    right: false,
+    child: Align(alignment: Alignment.topCenter, child: body),
+  );
+
   Widget _sidePanel(Widget body, {required double width}) {
     final from = Directionality.of(context) == TextDirection.rtl ? -1.0 : 1.0;
     return Align(
@@ -405,21 +413,20 @@ class _TaskPresenterState extends State<_TaskPresenter> {
           begin: Offset(from, 0),
           end: Offset.zero,
         ).animate(_curve),
-        child: SizedBox(
-          width: width,
-          height: double.infinity,
-          child: _heard(
-            Material(
-              key: const ValueKey('task-side-panel'),
-              elevation: TaskSurfaceMetrics.sidePanelElevation,
-              child: SafeArea(
-                left: false,
-                right: false,
-                child: Align(alignment: Alignment.topCenter, child: body),
+        // a task of Me stands in the panel every other thing of Me opens in
+        child: Theme.of(context).extension<MeTokens>() != null
+            ? _heard(MeSidePanel(key: const ValueKey('task-side-panel'), width: width, child: _atTop(body)))
+            : SizedBox(
+                width: width,
+                height: double.infinity,
+                child: _heard(
+                  Material(
+                    key: const ValueKey('task-side-panel'),
+                    elevation: TaskSurfaceMetrics.sidePanelElevation,
+                    child: _atTop(body),
+                  ),
+                ),
               ),
-            ),
-          ),
-        ),
       ),
     );
   }
