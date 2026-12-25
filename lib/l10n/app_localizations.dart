@@ -81590,6 +81590,12 @@ abstract class AppLocalizations {
   /// **'Course'**
   String get sessionRowsCourse;
 
+  /// What the teachers of a class earn for it together, on a line beside what the class was worth
+  ///
+  /// In en, this message translates to:
+  /// **'Fee of the class'**
+  String get sessionRowsFee;
+
   /// What was sold: a membership
   ///
   /// In en, this message translates to:

@@ -23,6 +23,9 @@ sealed class SessionFigureRow {
   final String? sessionId;
 }
 
+/// What the teachers of a class earn for it together, in the currency of the fee.
+typedef SessionClassFee = ({int minor, String currency});
+
 /// One class held.
 class SessionHeldRow extends SessionFigureRow {
   const SessionHeldRow({
@@ -40,6 +43,7 @@ class SessionHeldRow extends SessionFigureRow {
     required this.teachers,
     required this.teachersWithheld,
     this.endsAt,
+    this.fee,
   });
 
   /// When it ended; null when the answer does not say.
@@ -62,6 +66,9 @@ class SessionHeldRow extends SessionFigureRow {
   /// Whether a teacher is left out because the group is too small.
   final bool teachersWithheld;
 
+  /// The fee of the class; null when the answer has none: nothing agreed, not known yet, or not for this reader.
+  final SessionClassFee? fee;
+
   /// The same class with [teachers] in the place of its own.
   SessionHeldRow withTeachers(List<({String id, String name})> teachers) => SessionHeldRow(
     at: at,
@@ -78,6 +85,7 @@ class SessionHeldRow extends SessionFigureRow {
     teachers: teachers,
     teachersWithheld: teachersWithheld,
     endsAt: endsAt,
+    fee: fee,
   );
 
   /// What the class adds to the figure [metricId]: above and below the line, 0 below for a count.
@@ -119,6 +127,17 @@ class SessionSaleRow extends SessionFigureRow {
 
   /// Whether only the day may be said: the row stands for a teacher with few customers.
   final bool dayOnly;
+}
+
+/// Where the fees of [classes] stand among [rows], by the index of the row each one follows: the last of the class's
+/// rows at its start. What was put back on a later day is a row of that day and has no fee of its own.
+Map<int, SessionClassFee> feesAfterRows(List<SessionFigureRow> rows, Iterable<SessionHeldRow> classes) {
+  final last = <String, int>{};
+  final byId = {for (final c in classes) if (c.fee != null) c.sessionId: c};
+  for (final (i, row) in rows.indexed) {
+    if (byId[row.sessionId] case final held? when held.at.isAtSameMomentAs(row.at)) last[held.sessionId!] = i;
+  }
+  return {for (final MapEntry(key: id, value: i) in last.entries) i: byId[id]!.fee!};
 }
 
 /// One page of rows. [next] is where the following page begins, in the server's own terms; null at the end.
@@ -174,7 +193,14 @@ SessionHeldRow _held(JsonReader r) => SessionHeldRow(
   ],
   teachersWithheld: r.boolOr('teachers_withheld', fallback: false),
   endsAt: r.dateTimeOrNull('ends_at'),
+  fee: switch (r.raw('fee')) {
+    null => null,
+    final Object fee => _fee(JsonReader.of(fee, context: 'session row fee')),
+  },
 );
+
+/// The fee of a class as the server writes it; an amount without a number or a currency refuses the page.
+SessionClassFee _fee(JsonReader r) => (minor: r.integer('amount_minor'), currency: r.string('currency'));
 
 SessionSaleRow _sale(JsonReader r) => SessionSaleRow(
   at: r.dateTime('at'),

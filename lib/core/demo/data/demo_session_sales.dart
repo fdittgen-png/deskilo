@@ -151,6 +151,7 @@ class DemoSalesQuestion {
     required this.query,
     required this.now,
     required this.timezone,
+    this.feeOf,
   });
 
   final List<DemoSaleFact> facts;
@@ -160,6 +161,9 @@ class DemoSalesQuestion {
   final SessionKpiQuery query;
   final DateTime now;
   final String timezone;
+
+  /// The fee of a class by its id; null for whoever may not read the fees of teachers.
+  final SessionClassFee? Function(String classId)? feeOf;
 
   static const _teacher = SessionKpiDimension.practitioner;
 
@@ -368,6 +372,7 @@ class DemoSalesQuestion {
   /// The class [c] as a row.
   SessionHeldRow _heldRow(DemoCountedClass c, {required bool people}) {
     final keys = people ? _held.teacherKeys(c) : const <String>{};
+    final paid = people && !keys.contains(SessionKpiQuery.others) && !_withheld;
     return SessionHeldRow(
       at: c.startsAt,
       service: c.service.name,
@@ -383,6 +388,7 @@ class DemoSalesQuestion {
       teachers: [for (final t in c.teachers) if (keys.contains(t.id)) t],
       teachersWithheld: keys.contains(SessionKpiQuery.others),
       endsAt: c.endsAt,
+      fee: paid ? feeOf?.call(c.id) : null,
     );
   }
 }
@@ -398,12 +404,17 @@ class DemoSessionMoney implements SessionRowsRepository {
     required this.mayPeople,
     required this.now,
     required this.timezoneOf,
+    this.fees = _none,
   });
 
   final Future<List<DemoCountedClass>> Function() classes;
   final List<DemoSaleFact> Function(Map<String, DemoCountedClass> classes) facts;
   final Future<bool> Function() mayFinances;
   final Future<bool> Function() mayPeople;
+
+  /// What answers the fee of a class for the person who looks; null when they may not read the fees now.
+  final SessionClassFee? Function(String classId)? Function() fees;
+  static SessionClassFee? Function(String classId)? _none() => null;
   final DateTime Function() now;
   final String Function(String workspaceId) timezoneOf;
 
@@ -418,8 +429,11 @@ class DemoSessionMoney implements SessionRowsRepository {
     final byTeacher = [query.cut, query.filterBy].contains(SessionKpiDimension.practitioner);
     if ((amounts && !await mayFinances()) || (byTeacher && !await mayPeople())) throw const KpiForbidden();
     final all = {for (final c in await classes()) c.id: c};
+    final feeOf = amounts ? null : fees();
     return DemoSalesQuestion(
-      facts: amounts ? facts(all) : const [],
+      // a fee is withheld where the worth of its class would be
+      facts: amounts || feeOf != null ? facts(all) : const [],
+      feeOf: feeOf,
       classes: all,
       from: from,
       to: to,

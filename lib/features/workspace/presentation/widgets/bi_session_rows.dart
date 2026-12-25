@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -58,8 +59,10 @@ class BiSessionRows extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final (i, row) in read.rows.indexed)
+        for (final (i, row) in read.rows.indexed) ...[
           _SessionRowTile(key: ValueKey('session-row-$i'), row: row, metricId: question.metricId, mayOpen: mayOpen),
+          if (read.fees[i] case final fee?) _ClassFeeLine(key: ValueKey('session-row-fee-${row.sessionId}'), row: row, fee: fee),
+        ],
         if (read.failure case final failure?)
           ReadFailureBanner(error: failure, retryKey: const ValueKey('session-rows-more-retry'), onRetry: more)
         else if (read.reading)
@@ -74,6 +77,27 @@ class BiSessionRows extends ConsumerWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// The fee of the class of [row], once behind the places that make its worth: a line of its own, taken off nothing.
+class _ClassFeeLine extends StatelessWidget {
+  const _ClassFeeLine({super.key, required this.row, required this.fee});
+
+  final SessionFigureRow row;
+  final SessionClassFee fee;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final format = appFormatOf(context);
+    return ListTile(
+      contentPadding: const EdgeInsetsDirectional.only(start: AppSpacing.md),
+      title: Text(l10n.labelWithValue(l10n.sessionRowsFee, biMoneyCell(fee.minor, format.locale, fee.currency))),
+      subtitle: Text(
+        ['${format.date(row.at)}, ${format.time(row.at)}', row.service].where((s) => s.isNotEmpty).join(' · '),
+      ),
     );
   }
 }

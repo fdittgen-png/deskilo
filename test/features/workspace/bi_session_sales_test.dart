@@ -26,6 +26,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/recording_switch.dart';
 
 const _three = [salesInvoicedKpiId, salesReceivedKpiId, sessionsValueKpiId];
 const _all = {
@@ -131,6 +132,18 @@ Map<String, Object?> _sale(int minor, {String currency = 'GBP', String? session,
   'number': null, 'open': false, 'day_only': false, 'session_id': session, 'service': 'Yoga',
 };
 
+/// The class [id] as `kpi_session_rows_v1` writes it, with the fee [fee] in pence or none.
+Map<String, Object?> _class(String id, {int? fee, String currency = 'GBP', String at = '2026-07-01T09:00:00Z'}) => {
+  'session_id': id, 'starts_at': at, 'service': 'Yoga', 'room': 'Blue room', 'offered': 12, 'taken': 10, 'came': 10, //
+  'not_come': 0, 'attendance_open': 0, 'late_cancellations': 0, 'waiting': 0,
+  if (fee != null) 'fee': {'amount_minor': fee, 'currency': currency},
+};
+
+/// The functions the figures of the classes ask for, then the rights and the functions the fees of teachers ask for.
+const _classesOn = {WorkspaceFeature.workspaceOverview, WorkspaceFeature.sessions};
+const _feeRights = {..._all, WorkspacePermission.managePurchases};
+const _feesOn = {..._classesOn, WorkspaceFeature.sessionFreelanceFees, WorkspaceFeature.purchases};
+
 /// A page of rows as the server writes it.
 Object Function(String) _page(List<Object?> rows, {Object? next, bool withheld = false}) =>
     (_) => {'rows': rows, 'next': next, 'withheld': withheld};
@@ -145,6 +158,8 @@ Future<void> _pump(
   double width = 1440,
   double text = 1,
   BiFigureFilter? filter,
+  Set<WorkspaceFeature> features = _classesOn,
+  RecordingOverride? film,
 }) async {
   tester.view
     ..physicalSize = Size(width, 6000)
@@ -182,10 +197,8 @@ Future<void> _pump(
         biBatchReaderProvider.overrideWithValue(server),
         sessionRowsRepositoryProvider.overrideWithValue(rows),
         myPermissionsProvider.overrideWithValue(rights),
-        enabledFeaturesSyncProvider.overrideWithValue(const {
-          WorkspaceFeature.workspaceOverview,
-          WorkspaceFeature.sessions,
-        }),
+        enabledFeaturesSyncProvider.overrideWithValue(features),
+        ?film?.override,
       ],
       child: MaterialApp.router(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -381,6 +394,88 @@ void main() {
     expect(tile(1).onTap, isNull, reason: 'of no single class');
     await _tap(tester, _key('session-row-0'));
     expect(find.text('class c1'), findsOneWidget);
+  });
+
+  for (final (width, filmed) in const [(390.0, false), (1440.0, false), (390.0, true), (1440.0, true)]) {
+    testWidgets('the fee of a class stands once beside its worth at ${width.toInt()} px${filmed ? ', filmed' : ''}', (tester) async {
+      server.currencies = [_currency('GBP', 8000, 8000, 14900)];
+      await _pump(tester, server, rows, ids: const [sessionsValueKpiId], width: width, rights: _feeRights, features: _feesOn,
+          film: recordingSwitch(start: filmed));
+      expect([for (final t in tester.widgetList<Text>(_key('bi-value'))) t.data], ['£149.00'], reason: 'nothing is taken off');
+      rows.pages.addAll([
+        _page([_sale(8000, session: 'c1', kind: 'place'), _sale(6900, session: 'c1'), _sale(500, session: 'c2'), _sale(300)]),
+        _page([_class('c1', fee: 8940), _class('c2')]),
+      ]);
+      await _open(tester, sessionsValueKpiId);
+      expect(find.text('Fee of the class: £89.40'), findsOneWidget);
+      expect(find.textContaining('Fee of the class'), findsOneWidget, reason: 'the other class has none');
+      double top(String key) => tester.getTopLeft(_key(key)).dy;
+      expect(top('session-row-1') < top('session-row-fee-c1') && top('session-row-fee-c1') < top('session-row-2'), isTrue);
+      expect(find.text('£80.00'), findsOneWidget);
+      expect(find.text('£69.00'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('without a right or a function the fee asks for, and for another amount, no fee is asked for', (tester) async {
+    for (final (rights, features, id) in [
+      (_all, _feesOn, sessionsValueKpiId),
+      (_feeRights, const {..._classesOn, WorkspaceFeature.purchases}, sessionsValueKpiId),
+      (_feeRights, const {..._classesOn, WorkspaceFeature.sessionFreelanceFees}, sessionsValueKpiId),
+      (_feeRights, _feesOn, salesReceivedKpiId),
+    ]) {
+      rows = _Rows()..pages.add(_page([_sale(8000, session: 'c1')]));
+      await _pump(tester, server, rows, ids: [id], rights: rights, features: features);
+      await _open(tester, id);
+      expect(_key('session-row-0'), findsOneWidget);
+      expect(find.textContaining('Fee of the class'), findsNothing);
+      expect([for (final a in rows.asked) a.metricId], [id]);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('a server that knows no fee, or withholds the classes, leaves the worth as it is', (tester) async {
+    for (final answer in <Object Function(String)>[
+      _page([_class('c1')]),
+      _page(const [], withheld: true),
+    ]) {
+      rows = _Rows()..pages.addAll([_page([_sale(8000, session: 'c1')]), answer]);
+      await _pump(tester, server, rows, ids: const [sessionsValueKpiId], rights: _feeRights, features: _feesOn);
+      await _open(tester, sessionsValueKpiId);
+      expect(_key('session-row-0'), findsOneWidget);
+      expect(find.textContaining('Fee of the class'), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('the fee follows its class over the pages, and one that could not be read is asked for again', (tester) async {
+    await _pump(tester, server, rows, ids: const [sessionsValueKpiId], rights: _feeRights, features: _feesOn,
+        filter: (by: 'service', value: 'y'));
+    const cursor = {'starts_at': '2026-07-01T09:00:00Z', 'id': 'c1'};
+    final second = _sale(6900, session: 'c1');
+    final other = {..._sale(500, session: 'c2'), 'at': '2026-07-02T09:00:00Z'};
+    rows.pages.addAll([
+      _page([_sale(8000, session: 'c1')], next: 1),
+      (_) => Exception('down'),
+      _page([_sale(8000, session: 'c1')], next: 1),
+      _page([_class('c1', fee: 8940)], next: cursor),
+      _page([_class('c2', fee: 1500, currency: 'EUR', at: '2026-07-02T09:00:00Z')]),
+      _page([second, other]),
+    ]);
+    await _open(tester, sessionsValueKpiId);
+    expect(_key('session-row-0'), findsNothing, reason: 'a fee that could not be read is said, not left out');
+    await _tap(tester, _key('session-rows-retry'));
+    expect(find.text('Fee of the class: £89.40'), findsOneWidget);
+    await _tap(tester, _key('session-rows-more'));
+    expect(find.text('Fee of the class: £89.40'), findsOneWidget);
+    expect(find.text('Fee of the class: €15.00'), findsOneWidget, reason: 'in its own currency');
+    double top(String key) => tester.getTopLeft(_key(key)).dy;
+    expect(top('session-row-1') < top('session-row-fee-c1') && top('session-row-fee-c1') < top('session-row-2'), isTrue);
+    expect([for (final a in rows.asked) (a.metricId, a.after)], [
+      (sessionsValueKpiId, null), (fillRateKpiId, null), (sessionsValueKpiId, null), (fillRateKpiId, null),
+      (fillRateKpiId, cursor), (sessionsValueKpiId, 1), //
+    ]);
+    expect({for (final a in rows.asked) a.filter}, {(by: 'service', value: 'y')});
   });
 
   testWidgets('the figure of the classes opens its classes from the keyboard, page after page', (tester) async {

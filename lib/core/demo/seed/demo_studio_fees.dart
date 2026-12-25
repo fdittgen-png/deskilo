@@ -126,23 +126,27 @@ FeeWorth demoStudioSessionWorth(DemoStudioHistory history, String sessionId) {
   return demoStudioClassWorth(history, sessionId);
 }
 
+/// The books the studio's fees are reckoned from, seen on the day of [history].
+@visibleForTesting
+FeeBooks demoStudioFeeBooks(DemoStudioHistory history) => FeeBooks(
+  currency: 'GBP',
+  today: () => history.today,
+  sessions: () => demoStudioGivenSessions(history),
+  engagements: () => demoPractitionerEngagements[demoStudioSpaceId]!,
+  suppliers: () => [
+    for (final s in [demoStudioEmilSupplier, demoStudioDaliaSupplier]) FeeSupplier(id: s.id, name: s.name),
+  ],
+  practitionerNames: {for (final p in demoSessionPractitioners[demoStudioSpaceId]!) p.id: p.displayName},
+  serviceNames: {for (final s in [...demoBrightonClasses, ...demoBrightonAppointments]) s.id: s.name},
+  bills: InMemoryFeeBills(),
+  worthOf: (id) => demoStudioSessionWorth(history, id),
+);
+
 /// The rules and the statement the studio starts with, seen on the day of [history]: Emil's fees of last month, confirmed on
 /// the first day of this one.
 SessionFeeStore demoStudioFees(DemoStudioHistory history) => SessionFeeStore(_emilsRules(history))
   ..keepConfirmed(
-    FeeBooks(
-      currency: 'GBP',
-      today: () => history.today,
-      sessions: () => demoStudioGivenSessions(history),
-      engagements: () => demoPractitionerEngagements[demoStudioSpaceId]!,
-      suppliers: () => [
-        for (final s in [demoStudioEmilSupplier, demoStudioDaliaSupplier]) FeeSupplier(id: s.id, name: s.name),
-      ],
-      practitionerNames: {for (final p in demoSessionPractitioners[demoStudioSpaceId]!) p.id: p.displayName},
-      serviceNames: {for (final s in [...demoBrightonClasses, ...demoBrightonAppointments]) s.id: s.name},
-      bills: InMemoryFeeBills(),
-      worthOf: (id) => demoStudioSessionWorth(history, id),
-    ),
+    demoStudioFeeBooks(history),
     supplierId: demoStudioEmilSupplier.id,
     month: demoStudioFeeMonth(history.today),
     confirmedAt: DateTime(history.today.year, history.today.month),

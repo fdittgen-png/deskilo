@@ -1688,6 +1688,8 @@ Vous regardez comment l'espace se porte.
 3. Lisez les analyses par domaine, comme **Finances** (**Facturé**, **Encaissé**) et **Espaces et capacité**.
 4. Enregistrez une vue sous **Vues**, ou touchez **Exporter en PDF**.
 
+<p><img src="images/user-invoicing-bi--week.fr.jpg" width="280"></p>
+
 **Analyses affichées** choisit les analyses que la page montre et leur ordre : cochez celles que vous voulez et faites glisser la poignée d’une ligne pour la déplacer (les flèches à côté font de même au clavier). Votre choix est mémorisé pour vous dans cet espace, sur tout appareil, et s’ouvre de nouveau la fois suivante ; une adresse qui nomme des analyses, ou une vue que vous ouvrez, l’emporte pour cette visite. **Retour au standard** l’efface.
 
 **Bon à savoir**
@@ -1712,9 +1714,11 @@ Vous voulez savoir si vos cours étaient remplis, ce qu'ils ont rapporté et com
 1. Ouvrez [Analyse d’activité](app:/bi) et choisissez la période. **Semaine** va du lundi au dimanche.
 2. Dans le domaine de l'espace et de la capacité, lisez **Remplissage des cours**, **Présence**, **Absents**, **Annulations tardives** et **Encore en attente au début**.
 3. Dans le domaine des finances, lisez **Facturé pour les cours**, **Encaissé pour les cours** et **Valeur des cours**.
-4. Touchez un chiffre, ou **Afficher les lignes derrière**, pour voir les cours, documents, paiements ou places qui le composent. Une ligne avec une flèche ouvre son cours.
+4. Touchez un chiffre, ou **Afficher les lignes derrière**, pour voir les cours, documents, paiements ou places qui le composent. Une ligne avec une flèche ouvre son cours. Si vous avez convenu d'honoraires avec des enseignants indépendants, **Honoraires du cours** figure à côté de la valeur d'un cours ; ils n'en sont pas déduits.
 5. Choisissez **Enseignant** sous **Regrouper par** pour comparer les enseignants.
 6. Sous **Remplissage des cours**, touchez **Heures données par enseignant** pour les heures de chaque enseignant sur la période.
+
+<p><img src="images/user-invoicing-bi-classes--rows.fr.jpg" width="280"></p>
 
 **Bon à savoir**
 

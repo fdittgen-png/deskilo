@@ -53580,6 +53580,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionRowsCourse => 'Kursreihe';
 
   @override
+  String get sessionRowsFee => 'Honorar für den Kurs';
+
+  @override
   String get sessionRowsMembership => 'Mitgliedschaft';
 
   @override
