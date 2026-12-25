@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4561 — why a delivery of goods was refused, read by the code the server raises (deliver_goods_v1, 1068).
-import 'dart:convert' show jsonDecode;
-
 import '../../../core/codes/dk_code.dart';
 
 /// The refusals of a delivery; [unknown] for a code this build does not know.
@@ -64,15 +62,7 @@ enum GoodsDeliveryRefusal {
 const pickReasonNoPieces = 'no_pieces';
 
 /// The reason the server gives with a refused pick, from the refusal's [details]; null when they say none.
-String? pickRefusalReason(String? details) {
-  if (details == null || !details.startsWith('{')) return null;
-  try {
-    return switch (jsonDecode(details)) {
-      {'reason': final String reason} => reason,
-      _ => null,
-    };
-  } on FormatException {
-    // trace-exempt: a detail that is no JSON gives no reason; the refusal itself is traced and has its common sentence
-    return null;
-  }
-}
+String? pickRefusalReason(String? details) => _reason.firstMatch(details ?? '')?.group(1);
+
+/// The key `reason` of a refusal's facts: one of the server's own words, never free text.
+final _reason = RegExp(r'"reason":\s*"([a-z_]+)"');
