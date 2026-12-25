@@ -4,10 +4,12 @@
 // (lib/core/realtime/saved_to.dart), or the tables given to `guardSave`. The
 // registry says which reads show a table; a page that lists its reads by hand
 // forgets one, and then shows what was there before. Counted per area; a
-// ceiling only falls. "Try again" and pulling to refresh repeat a read because
-// a person asked, not after a write, and are not counted. That a table named for
-// a refresh has reads in the registry is told by own_write_tables_test.dart: this
-// file only reads sources, so the rules run on plain Dart tell it before a push.
+// ceiling only falls, and it falls in a commit of its own: two branches that
+// each lower it, or use what is left below it, refuse each other once merged.
+// "Try again" and pulling to refresh repeat a read because a person asked, not
+// after a write, and are not counted. That a table named for a refresh has reads
+// in the registry is told by own_write_tables_test.dart: this file only reads
+// sources, so the rules run on plain Dart tell it before a push.
 
 import 'package:flutter_test/flutter_test.dart';
 
@@ -92,7 +94,7 @@ void main() {
         reason:
             '$area: $actual invalidate( calls in presentation/ (ceiling $ceiling). After a write name its tables: '
             'guardSave(saves: SavedTables(ref, const [...])) or savedTo(ref, const [...]). A read missing there joins '
-            "its feature's realtime_invalidations.dart. A fall lowers the ceiling in this file.",
+            "its feature's realtime_invalidations.dart. Fewer than the ceiling is fine: leave the ceiling as it is.",
       );
     });
   }
