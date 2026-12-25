@@ -39,7 +39,7 @@ begin
   v_def := pg_temp.anchor_replace(v_def,
     $o$      if p_mode not in ('generic', 'put_away') or p_reason <> 'receipt' or v_lot is not null or not v_fv$o$,
     $n$      if p_mode not in ('generic', 'put_away') or p_reason not in ('receipt', 'opening') or v_lot is not null or not v_fv$n$);
-  if v_def is null then raise exception '1379: stock_apply_lines anchors are not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1378: stock_apply_lines anchors are not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end
 $patch$;
@@ -63,4 +63,4 @@ $fn$;
 revoke execute on function public.stock_never_moved_v1(uuid) from public, anon;
 grant execute on function public.stock_never_moved_v1(uuid) to authenticated;
 
-select public.set_deskilo_schema_version(1379);
+select public.set_deskilo_schema_version(1378);

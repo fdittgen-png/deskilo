@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- The opening stock with its cost (1379): goods on the shelves on the first day are booked with what they cost, or with
+-- The opening stock with its cost (1378): goods on the shelves on the first day are booked with what they cost, or with
 -- the word that nobody knows it, and the stock value says so. A new lot with neither, "known" beside no cost, "unknown"
 -- beside a cost and the words of a put-away on any other reason are refused; the same request twice books once; whoever
 -- may not approve adjustments makes no opening; a second opening of an item is booked like the first. Rolled back.
