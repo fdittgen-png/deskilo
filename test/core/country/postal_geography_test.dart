@@ -154,6 +154,8 @@ void main() {
         regions: subdivisionsOfReference(set),
       );
       expect(PostalGeography.countries.map((c) => c.code), ['NZ']);
+      expect(PostalGeography.namesIn('de_CH'), {'NZ': 'Neuseeland'}, reason: 'the language counts, not the region');
+      expect(PostalGeography.namesIn('pl'), {'NZ': 'New Zealand'}, reason: 'a language without names reads English');
       expect(postalLayoutOf('NZ').region!.names, {'AUK': 'Auckland'});
       expect(
         PostalGeography.regionsOf('RO'),

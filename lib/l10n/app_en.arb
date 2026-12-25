@@ -19232,6 +19232,18 @@
       }
     }
   },
+  "demoTakeOnCustomers": "1001;Ashdown Joinery;;;4 Linden Way;BN7 2AA;Lewes;GB\n1002;Harbour Lane Bakery;;;18 Harbour Lane;TN34 3DW;Hastings;GB\n1003;;Marlene;Voss;7 Orchard Rise;BN1 6FA;Brighton;GB\n1004;;;;22 Mill Road;TN37 6AB;Hastings;GB\n1005;Quillfeather Books;;;3 Castle Steps;BN7 1YT;Lewes;GB\n1006;;Tobias;Renner;51 Seaview Terrace;BN25 1QB;Seaford;GB\n1007;Pebble & Pine Studio;;;9 Chapel Street;BN21 4QU;Eastbourne;GB\n1002;Harbour Lane Bakery;;;18 Harbour Lane;TN34 3DW;Hastings;GB",
+  "@demoTakeOnCustomers": {
+    "description": "a table of the example, never shown as it is: one record per line, its cells separated by semicolons. Number; company; first name; last name; street; postal code; city; country code. Invented people and firms of a place where this language is spoken. The line 1004 has no name and 1002 stands there twice, on purpose."
+  },
+  "demoTakeOnItems": "2001;Folding chair;45;CHAIR-01;MAIN\n2002;Desk lamp;39.90;LAMP-01;MAIN\n2003;Notebook A5;6.50;NOTE-01;MAIN\n2004;Water jug;18;JUG-01;MAIN\n2005;Coat stand;72;STAND-01;ATTIC",
+  "@demoTakeOnItems": {
+    "description": "a table of the example, never shown as it is: one record per line, its cells separated by semicolons. Number; name; price with a decimal point; barcode; code of the place. MAIN is a place of the Demo; the place of 2005, an attic, is not, on purpose."
+  },
+  "demoTakeOnSuppliers": "501;Willowbrook Paper;Ines Hartwell;12 Quarry Lane;BN8 5AA;Lewes;GB\n502;Fennimore Coffee Roasters;Piet Fennimore;5 Dock Road;TN34 1AB;Hastings;GB\n503;;Lena Marsh;40 Field End;BN1 9QA;Brighton;GB\n504;Oakhurst Office Furniture;Karl Oakhurst;27 Station Yard;BN21 3XE;Eastbourne;GB\n505;Brightwell Cleaning;Rosa Brightwell;8 Priory Close;BN25 4AA;Seaford;GB",
+  "@demoTakeOnSuppliers": {
+    "description": "a table of the example, never shown as it is: one record per line, its cells separated by semicolons. Number; firm; person to ask; street; postal code; city; country code. Invented firms. The line 503 has no name, on purpose."
+  },
   "deployEntityBookingRules": "Booking rules",
   "@deployEntityBookingRules": {
     "description": "#988/#990 deployments: deployEntityBookingRules"
@@ -27135,6 +27147,14 @@
   "@featureDataReportTitle": {
     "description": "#2862 data report feature name"
   },
+  "featureDataTakeOnDesc": "Customers, suppliers, items and opening stock come from files of another system. Every line is checked first, and a person sees what would be refused before anything is written.",
+  "@featureDataTakeOnDesc": {
+    "description": "what the feature switch dataTakeOn does, on the features page"
+  },
+  "featureDataTakeOnTitle": "Bring data from a file",
+  "@featureDataTakeOnTitle": {
+    "description": "the name of the feature switch dataTakeOn"
+  },
   "featureDecisionSurfaceDesc": "One place that answers \"does anything need me?\", ranked by what the delay costs — money that leaves first, then somebody waiting on an answer. A line appears only when a person must decide or act; a number nobody can act on stays on the screen that owns it.",
   "@featureDecisionSurfaceDesc": {
     "description": "#1247: featureDecisionSurfaceDesc"
@@ -31161,7 +31181,7 @@
       }
     }
   },
-  "guideHostOpenRecord": "Open the {kind, select, absence{absence} bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} recurringCost{recurring cost} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} other{one}} you mean.",
+  "guideHostOpenRecord": "Open the {kind, select, absence{absence} bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} file{file} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} recurringCost{recurring cost} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} other{one}} you mean.",
   "@guideHostOpenRecord": {
     "description": "A guide step on the page of one record, while none is open; the kind comes from the page.",
     "placeholders": {
@@ -31312,7 +31332,7 @@
   "@guidePageUnnamed": {
     "description": "Said of a page whose own title is not known to a guide, as in: Open: another page"
   },
-  "guideRecordKind": "{kind, select, absence{Absence} bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} recurringCost{Recurring cost} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}",
+  "guideRecordKind": "{kind, select, absence{Absence} bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} file{File} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} recurringCost{Recurring cost} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}",
   "@guideRecordKind": {
     "description": "The page of one record, named after the kind of record it shows.",
     "placeholders": {
@@ -66319,6 +66339,10 @@
   "@searchWordsFunctionCustomerQuotes": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Customer quotes\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionDataTakeOn": "import, csv, excel, spreadsheet, upload, move, migration, switch software",
+  "@searchWordsFunctionDataTakeOn": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bring data from a file\"; words a person would type, not a translation"
+  },
   "searchWordsFunctionDocuments": "files, contracts, folder",
   "@searchWordsFunctionDocuments": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Document library\"; words a person would type, not a translation"
@@ -66594,6 +66618,10 @@
   "searchWordsSettingTakeOnKeepDays": "import, csv, move, migration, old data, delete, privacy, retention",
   "@searchWordsSettingTakeOnKeepDays": {
     "description": "other words the setting for the days the values are kept is found by, comma separated"
+  },
+  "searchWordsSettingTakeOnMaxBytes": "import, csv, excel, spreadsheet, file size, too large, move, migration, switch software",
+  "@searchWordsSettingTakeOnMaxBytes": {
+    "description": "The words somebody may search for to find the setting of the size of a file from another system"
   },
   "searchWordsSettingTakeOnMaxRows": "import, csv, excel, spreadsheet, file size, move, migration, switch software",
   "@searchWordsSettingTakeOnMaxRows": {
@@ -72386,6 +72414,10 @@
   "@settingHintTakeOnKeepDays": {
     "description": "what the setting for the days such values are kept does"
   },
+  "settingHintTakeOnMaxBytes": "How large a file with customers, suppliers, items or opening stock from another system may be. A larger file is not opened; split it before you bring it.",
+  "@settingHintTakeOnMaxBytes": {
+    "description": "What the setting of the size of a file from another system does"
+  },
   "settingHintTakeOnMaxRows": "How many lines a file with customers, suppliers, items or opening stock from another system may have. A longer file is not taken; split it before you bring it.",
   "@settingHintTakeOnMaxRows": {
     "description": "what the setting for the lines of a file brought from another system does"
@@ -73229,6 +73261,10 @@
   "settingLabelTakeOnKeepDays": "Days the values of such a file are kept",
   "@settingLabelTakeOnKeepDays": {
     "description": "the name of the setting for how many days the values of a file brought from another system are kept"
+  },
+  "settingLabelTakeOnMaxBytes": "Size of a file from another system",
+  "@settingLabelTakeOnMaxBytes": {
+    "description": "The name of the setting that bounds the size of a file from another system"
   },
   "settingLabelTakeOnMaxRows": "Lines in a file from another system",
   "@settingLabelTakeOnMaxRows": {
@@ -74626,6 +74662,10 @@
   "setupGuideDone": "Done",
   "@setupGuideDone": {
     "description": "#2869 setup guide: setupGuideDone"
+  },
+  "setupGuideFromFile": "Lists from another program?",
+  "@setupGuideFromFile": {
+    "description": "a row at the foot of the setup guide, above \"Bring data from a file\", which it opens: whether the person has lists in another program. It names no kind: a business may keep no stock"
   },
   "setupGuideLevelsLink": "Choose what your business does",
   "@setupGuideLevelsLink": {
@@ -83636,6 +83676,1134 @@
   "tabPlan": "Plan",
   "@tabPlan": {
     "description": "Bottom-navigation label for the floor-plan tab"
+  },
+  "takeOnAdd": "{kind, select, customers{{count, plural, one{Add {shown} customer} other{Add {shown} customers}}} suppliers{{count, plural, one{Add {shown} supplier} other{Add {shown} suppliers}}} items{{count, plural, one{Add {shown} item} other{Add {shown} items}}} stock{{count, plural, one{Put {shown} item in stock} other{Put {shown} items in stock}}} other{{count, plural, one{Add {shown} line} other{Add {shown} lines}}}}",
+  "@takeOnAdd": {
+    "description": "button: adds the records of a checked file",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnAdded": "{kind, select, customers{{count, plural, one{{shown} customer was added.} other{{shown} customers were added.}}} suppliers{{count, plural, one{{shown} supplier was added.} other{{shown} suppliers were added.}}} items{{count, plural, one{{shown} item was added.} other{{shown} items were added.}}} stock{{count, plural, one{{shown} item is now in stock.} other{{shown} items are now in stock.}}} other{{count, plural, one{{shown} line was added.} other{{shown} lines were added.}}}}",
+  "@takeOnAdded": {
+    "description": "a file is added: how many records were made",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnAddingOf": "Adding {done} of {shown} {kind, select, customers{{count, plural, one{customer} other{customers}}} suppliers{{count, plural, one{supplier} other{suppliers}}} items{{count, plural, one{item} other{items}}} stock{{count, plural, one{item} other{items}}} other{{count, plural, one{line} other{lines}}}}",
+  "@takeOnAddingOf": {
+    "description": "the records of a file are being added: how many are done of how many; kind is what the file brings",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "done": {
+        "type": "String"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnAddingStopped": "Adding stopped at {done} of {shown} {kind, select, customers{{count, plural, one{customer} other{customers}}} suppliers{{count, plural, one{supplier} other{suppliers}}} items{{count, plural, one{item} other{items}}} stock{{count, plural, one{item} other{items}}} other{{count, plural, one{line} other{lines}}}}",
+  "@takeOnAddingStopped": {
+    "description": "adding the records of a file stopped: how far it came",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "done": {
+        "type": "String"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnAlike": "{alike, select, name{Same name as {who}} email{Same e-mail address as {who}} other{Similar to {who}}}",
+  "@takeOnAlike": {
+    "description": "note at a line of a file: a customer or supplier that is there already has the same name or e-mail address; who is its name",
+    "placeholders": {
+      "alike": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnAlikeUnnamed": "{alike, select, name{Same name as one that is there already} email{Same e-mail address as one that is there already} other{Similar to one that is there already}}",
+  "@takeOnAlikeUnnamed": {
+    "description": "the same note while the name of the other record is not known",
+    "placeholders": {
+      "alike": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnAlreadyThere": "{kind, select, customers{{count, plural, one{{shown} customer is there already} other{{shown} customers are there already}}} suppliers{{count, plural, one{{shown} supplier is there already} other{{shown} suppliers are there already}}} items{{count, plural, one{{shown} item is there already} other{{shown} items are there already}}} stock{{count, plural, one{{shown} item is in stock already} other{{shown} items are in stock already}}} other{{count, plural, one{{shown} line is there already} other{{shown} lines are there already}}}}",
+  "@takeOnAlreadyThere": {
+    "description": "part of a sentence about a checked file: the records that were brought before",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnAndMore": "and {shown} more",
+  "@takeOnAndMore": {
+    "description": "the last entry of a list that names only the first ones",
+    "placeholders": {
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnCanAdd": "{kind, select, customers{{count, plural, one{{shown} customer can be added} other{{shown} customers can be added}}} suppliers{{count, plural, one{{shown} supplier can be added} other{{shown} suppliers can be added}}} items{{count, plural, one{{shown} item can be added} other{{shown} items can be added}}} stock{{count, plural, one{{shown} item can be put in stock} other{{shown} items can be put in stock}}} other{{count, plural, one{{shown} line can be added} other{{shown} lines can be added}}}}",
+  "@takeOnCanAdd": {
+    "description": "a file is checked: how many records can be added; for stock, how many items get an opening stock",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnCanAddNone": "Nothing of this file can be added",
+  "@takeOnCanAddNone": {
+    "description": "a file is checked, and none of its records can be added"
+  },
+  "takeOnCellAt": "row {row}, {title}",
+  "@takeOnCellAt": {
+    "description": "names a cell of the person's table inside a sentence, by its row and the title of its column",
+    "placeholders": {
+      "row": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnCellEmpty": "Row {row}, {title}",
+  "@takeOnCellEmpty": {
+    "description": "an entry of a list of cells whose content is not in the file: the row and the title of the column",
+    "placeholders": {
+      "row": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnCellSays": "Row {row}, {title}: {text}",
+  "@takeOnCellSays": {
+    "description": "an entry of a list of cells: the row, the title of the column, and what the cell says",
+    "placeholders": {
+      "row": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnCheckLines": "{count, plural, one{Check {shown} line} other{Check {shown} lines}}",
+  "@takeOnCheckLines": {
+    "description": "main button of the task about a chosen file: hands its lines over so that they are checked",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnCheckTitle": "Check this file",
+  "@takeOnCheckTitle": {
+    "description": "title of the task that says what was read from a chosen file"
+  },
+  "takeOnCheckingLines": "{count, plural, one{Checking {done} of {shown} line} other{Checking {done} of {shown} lines}}",
+  "@takeOnCheckingLines": {
+    "description": "the lines of a file are being checked: how many are done of how many",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "done": {
+        "type": "String"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnCheckingStopped": "{count, plural, one{Checking stopped at {done} of {shown} line} other{Checking stopped at {done} of {shown} lines}}",
+  "@takeOnCheckingStopped": {
+    "description": "checking a file stopped: how far it came",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "done": {
+        "type": "String"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnChoose": "Choose a file",
+  "@takeOnChoose": {
+    "description": "button on the card of a kind: opens the choice of a file"
+  },
+  "takeOnChooseAgain": "Choose the file again",
+  "@takeOnChooseAgain": {
+    "description": "button: choose the same file once more, because its values are not kept any more or it was taken back"
+  },
+  "takeOnChooseOther": "Choose another file",
+  "@takeOnChooseOther": {
+    "description": "button of the task about a chosen file: choose another one instead"
+  },
+  "takeOnColumnAt": "Column {letter}: {title}",
+  "@takeOnColumnAt": {
+    "description": "an entry of a list of columns: the letter over it in the spreadsheet, and its title",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnColumnKey": "Number in the old system",
+  "@takeOnColumnKey": {
+    "description": "title of the column with the number a record had in the software used before"
+  },
+  "takeOnColumnNewNumber": "Number now",
+  "@takeOnColumnNewNumber": {
+    "description": "title of the column with the number the business gives the record now"
+  },
+  "takeOnColumnReason": "Why it was not added",
+  "@takeOnColumnReason": {
+    "description": "title of the column that says why a line of the file was not added"
+  },
+  "takeOnColumnRemark": "Remark",
+  "@takeOnColumnRemark": {
+    "description": "title of the column with a remark about a line"
+  },
+  "takeOnColumnRow": "Row in your file",
+  "@takeOnColumnRow": {
+    "description": "title of the column that names the row in the file the person brought"
+  },
+  "takeOnColumnSubdivision": "State or province",
+  "@takeOnColumnSubdivision": {
+    "description": "title of the column with the state or province of an address"
+  },
+  "takeOnColumnUnitCost": "Cost per piece before VAT",
+  "@takeOnColumnUnitCost": {
+    "description": "title of the column with what one piece cost, before VAT"
+  },
+  "takeOnColumnUntitled": "Column {letter}, without a title",
+  "@takeOnColumnUntitled": {
+    "description": "an entry of a list of columns: one with values and without a title",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnDamaged": "This file is damaged or incomplete. Open it in your spreadsheet, save it under a new name and choose the new file. If it does not open there either, export it once more from the old system.",
+  "@takeOnDamaged": {
+    "description": "a chosen file breaks off or contradicts itself"
+  },
+  "takeOnExampleFile": "Example {kind}",
+  "@takeOnExampleFile": {
+    "description": "the name of the example file; {kind} is Customers, Suppliers, Items or Opening stock",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnExampleItem": "Chair",
+  "@takeOnExampleItem": {
+    "description": "the name of an item in the example line of a template"
+  },
+  "takeOnExampleTake": "Take an example",
+  "@takeOnExampleTake": {
+    "description": "button in the Demo beside \"Choose a file\": opens an example file, because nobody has one at hand"
+  },
+  "takeOnFileEmpty": "The file has no lines.",
+  "@takeOnFileEmpty": {
+    "description": "why a file is refused: no line"
+  },
+  "takeOnFileFingerprint": "The file could not be identified. Choose it again.",
+  "@takeOnFileFingerprint": {
+    "description": "why a file is refused: its fingerprint is not valid"
+  },
+  "takeOnFileKindUnknown": "A file brings customers, suppliers, items or opening stock.",
+  "@takeOnFileKindUnknown": {
+    "description": "why a file is refused: it is of no known kind"
+  },
+  "takeOnFileLinesMalformed": "The lines of this file could not be taken in. Save it again and bring it once more.",
+  "@takeOnFileLinesMalformed": {
+    "description": "why a file is refused: its lines are not well formed"
+  },
+  "takeOnFileName": "The file needs a name of at most 255 characters.",
+  "@takeOnFileName": {
+    "description": "why a file is refused: no name or one too long"
+  },
+  "takeOnFileNothingWritten": "Nothing of this file was added, so there is nothing to take back.",
+  "@takeOnFileNothingWritten": {
+    "description": "why taking a file back is refused: nothing of it was added"
+  },
+  "takeOnFileOther": "This file was brought before with other lines. Save your table as a new file and bring that one.",
+  "@takeOnFileOther": {
+    "description": "why a file is refused: same fingerprint, other lines"
+  },
+  "takeOnFileTooMany": "The file has more lines than are taken at once. Split it.",
+  "@takeOnFileTooMany": {
+    "description": "why a file is refused: too many lines"
+  },
+  "takeOnFileTooManyOf": "The file has {rows} lines, and at most {max} are taken at once. Split it into several files.",
+  "@takeOnFileTooManyOf": {
+    "description": "the server refuses a file with too many lines and names how many it takes",
+    "placeholders": {
+      "rows": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnFileUnchecked": "Some lines of this file are not checked yet.",
+  "@takeOnFileUnchecked": {
+    "description": "why a call is refused: adding before every line is checked"
+  },
+  "takeOnFileUndone": "This file was taken back. Bring it again to go on.",
+  "@takeOnFileUndone": {
+    "description": "why a call is refused: the file was taken back"
+  },
+  "takeOnFileUnknown": "This file is not known here.",
+  "@takeOnFileUnknown": {
+    "description": "why a call is refused: the business has no such file"
+  },
+  "takeOnFileUnknownColumns": "The file has columns that are not known here. Use the template.",
+  "@takeOnFileUnknownColumns": {
+    "description": "why a file is refused: unknown columns"
+  },
+  "takeOnFileValuesGone": "The values of this file are not kept any more. Bring the file again.",
+  "@takeOnFileValuesGone": {
+    "description": "why a call is refused: the values were deleted after the days they are kept"
+  },
+  "takeOnFilesNone": "No file has been brought yet.",
+  "@takeOnFilesNone": {
+    "description": "said in place of the list while there is no file"
+  },
+  "takeOnFilesTitle": "Files brought so far",
+  "@takeOnFilesTitle": {
+    "description": "heading of the list of files a business brought"
+  },
+  "takeOnGoOn": "Go on",
+  "@takeOnGoOn": {
+    "description": "button: checking or adding goes on where it stopped"
+  },
+  "takeOnHeadings": "Row {row} was read as the titles of the columns, and they do not fit. Use the titles of the template, save the file and choose it again.",
+  "@takeOnHeadings": {
+    "description": "the titles of the columns of a chosen file do not fit; lists of the columns follow",
+    "placeholders": {
+      "row": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnHeadingsMissing": "This column is missing:",
+  "@takeOnHeadingsMissing": {
+    "description": "heading over the title of the column a chosen file cannot be without"
+  },
+  "takeOnHeadingsRepeated": "These columns are there twice. Keep one of each:",
+  "@takeOnHeadingsRepeated": {
+    "description": "heading over the columns of a chosen file that name the same column a second time"
+  },
+  "takeOnHeadingsUnknown": "These columns are not known here. Rename or delete them:",
+  "@takeOnHeadingsUnknown": {
+    "description": "heading over the columns of a chosen file that are not known"
+  },
+  "takeOnHoldsCustomers": "One customer per line, with address, VAT number and contact.",
+  "@takeOnHoldsCustomers": {
+    "description": "what a file of customers holds"
+  },
+  "takeOnHoldsItems": "One item per line, with unit, price, VAT rate and barcode.",
+  "@takeOnHoldsItems": {
+    "description": "what a file of items holds"
+  },
+  "takeOnHoldsStock": "Bring the items first: a line names its item by its number in the old system.",
+  "@takeOnHoldsStock": {
+    "description": "what a file of opening stock needs first"
+  },
+  "takeOnHoldsSuppliers": "One supplier per line, with address, VAT number and contact.",
+  "@takeOnHoldsSuppliers": {
+    "description": "what a file of suppliers holds"
+  },
+  "takeOnInUseAdvice": "Settle or remove what uses them and try again, or leave the file as it is.",
+  "@takeOnInUseAdvice": {
+    "description": "below the list of records in use: what to do"
+  },
+  "takeOnInUseFirst": "This list shows the first {listed} of {all}.",
+  "@takeOnInUseFirst": {
+    "description": "below the list of records in use when there are more than it names",
+    "placeholders": {
+      "listed": {
+        "type": "String"
+      },
+      "all": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnInUseNothing": "Nothing was taken back: {kind, select, customers{{count, plural, one{{shown} customer is in use.} other{{shown} customers are in use.}}} suppliers{{count, plural, one{{shown} supplier is in use.} other{{shown} suppliers are in use.}}} items{{count, plural, one{{shown} item is in use.} other{{shown} items are in use.}}} stock{{count, plural, one{{shown} quantity is in use.} other{{shown} quantities are in use.}}} other{{count, plural, one{{shown} line is in use.} other{{shown} lines are in use.}}}}",
+  "@takeOnInUseNothing": {
+    "description": "heading of the list of records in use: they kept the whole file from being taken back",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnInUseStopped": "This is in the way: {kind, select, customers{{count, plural, one{{shown} customer is in use.} other{{shown} customers are in use.}}} suppliers{{count, plural, one{{shown} supplier is in use.} other{{shown} suppliers are in use.}}} items{{count, plural, one{{shown} item is in use.} other{{shown} items are in use.}}} stock{{count, plural, one{{shown} quantity is in use.} other{{shown} quantities are in use.}}} other{{count, plural, one{{shown} line is in use.} other{{shown} lines are in use.}}}}",
+  "@takeOnInUseStopped": {
+    "description": "heading of the list of records in use: they stopped the taking back halfway",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnIntro": "Every line is checked first, and you see what would be refused before anything is written.",
+  "@takeOnIntro": {
+    "description": "first sentence of the page that brings data from a file"
+  },
+  "takeOnKeepFailed": "The file could not be made. Try again.",
+  "@takeOnKeepFailed": {
+    "description": "a table a person wanted to save could not be made"
+  },
+  "takeOnKept": "What the lines say stays on the server for {days, plural, one{{shown} day} other{{shown} days}}. After that only the number in the old system, the result and the record stay.",
+  "@takeOnKept": {
+    "description": "how long the server keeps what a file says",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnKindItems": "Items",
+  "@takeOnKindItems": {
+    "description": "name of the sheet and of the kind of file: items"
+  },
+  "takeOnKindStock": "Opening stock",
+  "@takeOnKindStock": {
+    "description": "name of the sheet and of the kind of file: what stands on the shelves on the first day"
+  },
+  "takeOnKindUnknown": "Other data",
+  "@takeOnKindUnknown": {
+    "description": "what a file holds when this version of the app does not know it"
+  },
+  "takeOnLineAddable": "Can be added",
+  "@takeOnLineAddable": {
+    "description": "what became of one line of a file: it can be added"
+  },
+  "takeOnLineAdded": "Added",
+  "@takeOnLineAdded": {
+    "description": "what became of one line of a file: its record was added"
+  },
+  "takeOnLineKnown": "Already there",
+  "@takeOnLineKnown": {
+    "description": "what became of one line of a file: its record was brought before"
+  },
+  "takeOnLineRow": "Row {row}",
+  "@takeOnLineRow": {
+    "description": "the row of a line in the person's own table",
+    "placeholders": {
+      "row": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnLineUnchecked": "Not checked yet",
+  "@takeOnLineUnchecked": {
+    "description": "one line of a file without a result: checking stopped before it"
+  },
+  "takeOnLinesAddable": "Can be added",
+  "@takeOnLinesAddable": {
+    "description": "choice above the lines of a file: the lines that can be added"
+  },
+  "takeOnLinesAdded": "Added",
+  "@takeOnLinesAdded": {
+    "description": "choice above the lines of a file: the lines that were added"
+  },
+  "takeOnLinesKnown": "Already there",
+  "@takeOnLinesKnown": {
+    "description": "choice above the lines of a file: the lines whose record was brought before"
+  },
+  "takeOnLinesRemarked": "With a note",
+  "@takeOnLinesRemarked": {
+    "description": "choice above the lines of a file: the lines that resemble a record that is there"
+  },
+  "takeOnListMore": "{list} and {shown} more",
+  "@takeOnListMore": {
+    "description": "a list inside a sentence that names only the first ones",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnLostDigits": "Your spreadsheet has cut these long numbers short. Set the column to text, enter the numbers again, save the file and choose it again.",
+  "@takeOnLostDigits": {
+    "description": "sentence over the cells with a long number the spreadsheet has cut short"
+  },
+  "takeOnLostError": "The formula in these cells shows an error. Correct it or write the value there yourself, save the file and choose it again.",
+  "@takeOnLostError": {
+    "description": "sentence over the cells whose formula shows an error"
+  },
+  "takeOnLostNoResult": "These cells hold a formula, and its result is not in the file. Open the file in your spreadsheet, save it there and choose it again.",
+  "@takeOnLostNoResult": {
+    "description": "sentence over the cells with a formula whose result is not in the chosen file"
+  },
+  "takeOnMixed": "Some numbers have a decimal point, others a decimal comma, and for some it cannot be told which. Write them all the same way, save the file and choose it again.",
+  "@takeOnMixed": {
+    "description": "a chosen file has numbers with both decimal signs, and some that could be read either way; lists of the cells follow"
+  },
+  "takeOnMixedCommas": "With a decimal comma:",
+  "@takeOnMixedCommas": {
+    "description": "heading over the numbers with a decimal comma"
+  },
+  "takeOnMixedOpen": "Could be read either way:",
+  "@takeOnMixedOpen": {
+    "description": "heading over the numbers that could be read either way"
+  },
+  "takeOnMixedPoints": "With a decimal point:",
+  "@takeOnMixedPoints": {
+    "description": "heading over the numbers with a decimal point"
+  },
+  "takeOnNeverDone": "{count, plural, one{The server is not making progress: {shown} line is still open.} other{The server is not making progress: {shown} lines are still open.}} What is done stays. Try again later.",
+  "@takeOnNeverDone": {
+    "description": "the server stopped making progress with the lines of a file",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnNoLines": "There is no line below the titles of the columns. Write one line for each entry, save the file and choose it again.",
+  "@takeOnNoLines": {
+    "description": "a chosen file has no line below the titles"
+  },
+  "takeOnNoLinesSheets": "The first sheet has no line below the titles, and only the first one is read. Move the right sheet to the front, save the file and choose it again. These sheets hold something:",
+  "@takeOnNoLinesSheets": {
+    "description": "the first sheet of a chosen workbook has no line, other sheets hold something: a list of their names follows"
+  },
+  "takeOnNoTable": "This file is not a table. Save your table as an Excel workbook (.xlsx) or as CSV and choose that file.",
+  "@takeOnNoTable": {
+    "description": "a chosen file is a picture, a PDF, a web page or a document"
+  },
+  "takeOnNotReached": "The connection was lost. Try again: it goes on where it stopped, and nothing is added twice.",
+  "@takeOnNotReached": {
+    "description": "the server was not reached or its answer was lost while a file was handed over, checked or added"
+  },
+  "takeOnNotYet": "Nothing has been written yet.",
+  "@takeOnNotYet": {
+    "description": "a file is checked and nothing is written"
+  },
+  "takeOnNotYetAfter": "{parts}. Nothing has been written yet.",
+  "@takeOnNotYetAfter": {
+    "description": "what else was found in a checked file, and that nothing is written; parts is a list like: 15 lines are refused, 5 customers are there already",
+    "placeholders": {
+      "parts": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnNothingLost": "The connection dropped, but nothing is lost. Go on: it continues where it stopped, and nothing is added twice.",
+  "@takeOnNothingLost": {
+    "description": "the connection was lost while a file was checked or added; the button Go on stands below"
+  },
+  "takeOnNumbersFileName": "Old and new numbers {file}",
+  "@takeOnNumbersFileName": {
+    "description": "name of the saved table of old and new numbers; file is the name of the person's own file",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnOldOrLocked": "This file has a password, or it was made by Excel 2003 or older. Open it in your spreadsheet, remove the password, save it as an Excel workbook (.xlsx) and choose that file.",
+  "@takeOnOldOrLocked": {
+    "description": "a chosen workbook is of Excel 2003 or older, or has a password"
+  },
+  "takeOnOpenQuote": "In row {row} a quotation mark opens and is never closed, so what comes after it cannot be told apart. Delete it or add the missing one, save the file and choose it again.",
+  "@takeOnOpenQuote": {
+    "description": "a quotation mark in a chosen text has no partner",
+    "placeholders": {
+      "row": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnReadDecimals": "{count, plural, one{{example} ({place}) is read as a number with three decimals, as in your number format.} other{{shown} numbers are written like {example} ({place}). They are read as in your number format, with three decimals.}} If that is wrong, save the table as an Excel workbook (.xlsx) and choose that file.",
+  "@takeOnReadDecimals": {
+    "description": "how numbers that could be read two ways are read: the sign in them is the decimal sign. example is such a number, place its cell",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      },
+      "example": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnReadLines": "{count, plural, one{{shown} line} other{{shown} lines}}",
+  "@takeOnReadLines": {
+    "description": "how many lines were read from a chosen file, behind the kind they are of",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnReadNotes": "{count, plural, one{Row {rows} is a note and is not read.} other{Rows {rows} are notes and are not read.}}",
+  "@takeOnReadNotes": {
+    "description": "which rows of a chosen file are notes; rows is a list of row numbers",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnReadSheets": "{count, plural, one{Another sheet holds something and is not read: {sheets}. To bring it as well, save it as a file of its own.} other{Other sheets hold something and are not read: {sheets}. To bring them as well, save each as a file of its own.}}",
+  "@takeOnReadSheets": {
+    "description": "which other sheets of a chosen workbook hold something and are not read; sheets is a list of their names",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "sheets": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnReadThousands": "{count, plural, one{{example} ({place}) is read as {plain}, as in your number format.} other{{shown} numbers are written like {example} ({place}). They are read as in your number format: {example} is {plain}.}} If that is wrong, save the table as an Excel workbook (.xlsx) and choose that file.",
+  "@takeOnReadThousands": {
+    "description": "how numbers that could be read two ways are read: the sign in them separates thousands. example is such a number, plain the same without the sign, place its cell",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      },
+      "example": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "plain": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnReasonItemUnknown": "No item has this number. Bring the items first.",
+  "@takeOnReasonItemUnknown": {
+    "description": "why a line of stock is refused: its item is not known"
+  },
+  "takeOnReasonMissing": "“{column}” is empty.",
+  "@takeOnReasonMissing": {
+    "description": "why a line is refused: the column has no value",
+    "placeholders": {
+      "column": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnReasonNotANumber": "“{column}” is not a number the app can take, or it has too many decimals.",
+  "@takeOnReasonNotANumber": {
+    "description": "why a line is refused: the value is not a number or has too many decimals",
+    "placeholders": {
+      "column": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnReasonOpeningExists": "This item already has its opening stock at this place.",
+  "@takeOnReasonOpeningExists": {
+    "description": "why a line of stock is refused: a second opening for the same item and place"
+  },
+  "takeOnReasonOtherColumn": "“{column}” was refused, and this version of the app cannot say why.",
+  "@takeOnReasonOtherColumn": {
+    "description": "why a line is refused when the reason is not known to this version; names the column",
+    "placeholders": {
+      "column": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnReasonOtherLine": "This line was refused, and this version of the app cannot say why.",
+  "@takeOnReasonOtherLine": {
+    "description": "why a line is refused when neither the reason nor the column is known"
+  },
+  "takeOnReasonPlaceAmbiguous": "“{column}”: several places have this code. Write the whole path.",
+  "@takeOnReasonPlaceAmbiguous": {
+    "description": "why a line is refused: the code names several places",
+    "placeholders": {
+      "column": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnReasonPlaceUnknown": "“{column}”: no place has this code.",
+  "@takeOnReasonPlaceUnknown": {
+    "description": "why a line is refused: the code of the place is not known",
+    "placeholders": {
+      "column": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnReasonRateAmbiguous": "The business has several active VAT rates of this percentage. Leave it empty and choose the rate on the item.",
+  "@takeOnReasonRateAmbiguous": {
+    "description": "why a line is refused: several VAT rates have this percentage"
+  },
+  "takeOnReasonRateUnknown": "The business has no active VAT rate of this percentage.",
+  "@takeOnReasonRateUnknown": {
+    "description": "why a line is refused: no VAT rate has this percentage"
+  },
+  "takeOnReasonRepeated": "“{column}” is already in row {line}.",
+  "@takeOnReasonRepeated": {
+    "description": "why a line is refused: another row of the file has the same value",
+    "placeholders": {
+      "column": {
+        "type": "String"
+      },
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnReasonTaken": "“{column}”: another record already has this one.",
+  "@takeOnReasonTaken": {
+    "description": "why a line is refused: another customer or supplier has the same VAT number or supplier number",
+    "placeholders": {
+      "column": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnReasonTooLong": "“{column}” is too long.",
+  "@takeOnReasonTooLong": {
+    "description": "why a line is refused: the value of the column is too long",
+    "placeholders": {
+      "column": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnRefusedFileName": "Refused lines {file}",
+  "@takeOnRefusedFileName": {
+    "description": "name of the saved table of refused lines; file is the name of the person's own file",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnRefusedLines": "{count, plural, one{{shown} line is refused} other{{shown} lines are refused}}",
+  "@takeOnRefusedLines": {
+    "description": "part of a sentence about a checked file: the lines that are refused",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnResultAddable": "{count, plural, one{{shown} can be added} other{{shown} can be added}}",
+  "@takeOnResultAddable": {
+    "description": "part of the result of a checked file: how many lines can be added",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnResultAdded": "{count, plural, one{{shown} added} other{{shown} added}}",
+  "@takeOnResultAdded": {
+    "description": "part of the result of a file: how many lines were added",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnResultChecked": "Checked, nothing added yet: {parts}",
+  "@takeOnResultChecked": {
+    "description": "the result of a file that is checked and of which nothing is written; {parts} are the counts",
+    "placeholders": {
+      "parts": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnResultKnown": "{count, plural, one{{shown} was there already} other{{shown} were there already}}",
+  "@takeOnResultKnown": {
+    "description": "part of the result of a file: how many lines had their record already",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnResultNothing": "Nothing was added",
+  "@takeOnResultNothing": {
+    "description": "the result of a file of which no line was added, refused or there before"
+  },
+  "takeOnResultRefused": "{count, plural, one{{shown} refused} other{{shown} refused}}",
+  "@takeOnResultRefused": {
+    "description": "part of the result of a file: how many lines were refused",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnResultUnchecked": "Not checked to the end",
+  "@takeOnResultUnchecked": {
+    "description": "the result of a file whose check stopped before its end"
+  },
+  "takeOnResultUndoing": "Taking back stopped",
+  "@takeOnResultUndoing": {
+    "description": "the result of a file that was being taken back when it stopped"
+  },
+  "takeOnResultUndone": "Taken back",
+  "@takeOnResultUndone": {
+    "description": "the result of a file whose records were taken back"
+  },
+  "takeOnResultUnknown": "This version of the app does not know how far this file is",
+  "@takeOnResultUnknown": {
+    "description": "the result of a file in a state this version of the app does not know"
+  },
+  "takeOnResultWaiting": "{count, plural, one{Adding stopped, {shown} line still waits} other{Adding stopped, {shown} lines still wait}}",
+  "@takeOnResultWaiting": {
+    "description": "the result of a file whose adding stopped, with the lines that are left",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnResultWaitingSome": "Adding stopped, some lines still wait",
+  "@takeOnResultWaitingSome": {
+    "description": "the result of a file whose adding stopped when the lines that are left could not be counted"
+  },
+  "takeOnRowNote": "Records from another system. Every line is checked first.",
+  "@takeOnRowNote": {
+    "description": "on the Master data page, under \"Bring data from a file\""
+  },
+  "takeOnSaveNumbers": "Save old and new numbers",
+  "@takeOnSaveNumbers": {
+    "description": "button: saves a table with the number in the old system beside the number here"
+  },
+  "takeOnSaveRefused": "Save the refused lines",
+  "@takeOnSaveRefused": {
+    "description": "button: saves a table with the lines that were refused and the reasons"
+  },
+  "takeOnShow": "{kind, select, customers{Show the customers} suppliers{Show the suppliers} items{Show the items} other{Show the stock}}",
+  "@takeOnShow": {
+    "description": "button under an added file: opens the list of the records; kind is what the file brings",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnTakeBack": "Take this file back",
+  "@takeOnTakeBack": {
+    "description": "menu line of the page of a file: everything the file wrote is taken back"
+  },
+  "takeOnTakeBackAsk": "Take this file back?",
+  "@takeOnTakeBackAsk": {
+    "description": "title of the question before a file is taken back"
+  },
+  "takeOnTakeBackCustomers": "{count, plural, one{The customer of this file goes to the archive. Nothing is deleted, and the same file can bring it back.} other{The {shown} customers of this file go to the archive. Nothing is deleted, and the same file can bring them back.}}",
+  "@takeOnTakeBackCustomers": {
+    "description": "what happens to the customers of a file when it is taken back",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnTakeBackDo": "Take back",
+  "@takeOnTakeBackDo": {
+    "description": "button in the question: the file is taken back"
+  },
+  "takeOnTakeBackItems": "{count, plural, one{The item of this file is switched off. Nothing is deleted, and the same file can bring it back.} other{The {shown} items of this file are switched off. Nothing is deleted, and the same file can bring them back.}}",
+  "@takeOnTakeBackItems": {
+    "description": "what happens to the items of a file when it is taken back",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnTakeBackNot": "Leave it as it is",
+  "@takeOnTakeBackNot": {
+    "description": "button in the question: nothing happens. It must not read like the button that takes the file back"
+  },
+  "takeOnTakeBackStock": "{count, plural, one{The quantity of this file leaves the shelves again by a movement of its own. Nothing is deleted, and the same file can bring it back.} other{The {shown} quantities of this file leave the shelves again, each by a movement of its own. Nothing is deleted, and the same file can bring them back.}}",
+  "@takeOnTakeBackStock": {
+    "description": "what happens to the opening quantities of a file when it is taken back",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnTakeBackSuppliers": "{count, plural, one{The supplier of this file goes to the archive. Nothing is deleted, and the same file can bring it back.} other{The {shown} suppliers of this file go to the archive. Nothing is deleted, and the same file can bring them back.}}",
+  "@takeOnTakeBackSuppliers": {
+    "description": "what happens to the suppliers of a file when it is taken back",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnTakenBackAfter": "{parts}. The same file can be brought again.",
+  "@takeOnTakenBackAfter": {
+    "description": "below a file that was just taken back: what became of its records, and that it can be brought again",
+    "placeholders": {
+      "parts": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnTakenBackAgain": "The same file can be brought again.",
+  "@takeOnTakenBackAgain": {
+    "description": "below a file that was taken back"
+  },
+  "takeOnTakenBackDone": "{kind, select, customers{{count, plural, one{{shown} customer is in the archive} other{{shown} customers are in the archive}}} suppliers{{count, plural, one{{shown} supplier is in the archive} other{{shown} suppliers are in the archive}}} items{{count, plural, one{{shown} item is switched off} other{{shown} items are switched off}}} stock{{count, plural, one{{shown} quantity has left the shelves} other{{shown} quantities have left the shelves}}} other{{count, plural, one{{shown} line was taken back} other{{shown} lines were taken back}}}}",
+  "@takeOnTakenBackDone": {
+    "description": "what became of the records of a file that was just taken back, without a full stop: the text after it follows",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnTakenBackOn": "Taken back on {date}",
+  "@takeOnTakenBackOn": {
+    "description": "a file was taken back, with the day",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnTakingBack": "Taking back: {done} of {shown} {kind, select, customers{{count, plural, one{customer} other{customers}}} suppliers{{count, plural, one{supplier} other{suppliers}}} items{{count, plural, one{item} other{items}}} stock{{count, plural, one{quantity} other{quantities}}} other{{count, plural, one{line} other{lines}}}}",
+  "@takeOnTakingBack": {
+    "description": "a file is being taken back: how far it is",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "done": {
+        "type": "String"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnTakingBackNothingLost": "The connection dropped, but nothing is lost. Go on: taking back continues where it stopped.",
+  "@takeOnTakingBackNothingLost": {
+    "description": "the connection was lost while a file was taken back; the button Go on stands below"
+  },
+  "takeOnTakingBackStopped": "Taking back stopped at {done} of {shown} {kind, select, customers{{count, plural, one{customer} other{customers}}} suppliers{{count, plural, one{supplier} other{suppliers}}} items{{count, plural, one{item} other{items}}} stock{{count, plural, one{quantity} other{quantities}}} other{{count, plural, one{line} other{lines}}}}",
+  "@takeOnTakingBackStopped": {
+    "description": "taking a file back stopped before the end: how far it came",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "done": {
+        "type": "String"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnTemplateFailed": "The template could not be made. Try again.",
+  "@takeOnTemplateFailed": {
+    "description": "said when the template could not be made"
+  },
+  "takeOnTemplateFile": "Template {kind}",
+  "@takeOnTemplateFile": {
+    "description": "name of the saved file: the template for one kind of records",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnTemplateGet": "Get the template",
+  "@takeOnTemplateGet": {
+    "description": "button that saves an empty table to fill in"
+  },
+  "takeOnTitleShort": "From a file",
+  "@takeOnTitleShort": {
+    "description": "the page title on a phone where \"Bring data from a file\" does not fit"
+  },
+  "takeOnTooLarge": "This file is larger than is read at once. Split the table into several files and choose them one after the other.",
+  "@takeOnTooLarge": {
+    "description": "a chosen file has more bytes, rows or columns than are read"
+  },
+  "takeOnUnknownLetters": "The accents and umlauts in this file cannot be told for certain, because an old program wrote it. Open it in your spreadsheet, see that the names are right, save it as an Excel workbook (.xlsx) and choose that file.",
+  "@takeOnUnknownLetters": {
+    "description": "a chosen text was written by an old program: its accents and umlauts cannot be told apart"
+  },
+  "takeOnUsedBy": "{use, select, invoice{has an invoice} quote{has a quote} order{has an order} project{has a project} stock{has a later stock movement} purchase{has a purchase document} payment{has a payment} booking{has a booking} other{is used elsewhere in the business}}",
+  "@takeOnUsedBy": {
+    "description": "what uses a record, after its name; several stand behind each other",
+    "placeholders": {
+      "use": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnValuesGoneNote": "The values of these lines are not kept any more. Take them from your own file by the row and the number.",
+  "@takeOnValuesGoneNote": {
+    "description": "a note in the file of refused lines when the values were deleted after the days they are kept"
+  },
+  "takeOnWasThere": "Was there before",
+  "@takeOnWasThere": {
+    "description": "said of a line whose record was in the app before the file was brought"
   },
   "taskExportActionBack": "Go back.",
   "@taskExportActionBack": {

@@ -652,6 +652,8 @@ Stammdaten sind die Listen, mit denen Ihr Unternehmen eingerichtet ist und die s
 - Sie sehen eine Karte nur, wenn Sie ihren Bildschirm öffnen dürfen: Ihre Funktion ist eingeschaltet und Sie haben ihre Berechtigung.
 - Eine Anzahl, die nicht gelesen werden kann, sagt es, mit **Erneut versuchen**; sie wird nie als 0 angezeigt.
 
+**Siehe auch:** [Daten aus einer Datei übernehmen](help:user.money.from-file)
+
 <!-- anchor: user.workspace.master-data.measures -->
 #### Maße und Steuern
 

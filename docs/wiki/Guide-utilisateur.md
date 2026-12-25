@@ -2661,6 +2661,7 @@ Dans ce chapitre :
 - [Ouvrir un document](#ouvrir-un-document-de-la-bibliothèque) de la bibliothèque
 - [Soumettre une dépense](#soumettre-une-dépense) et [l'approuver ou la refuser](#approuver-ou-refuser-une-dépense)
 - [Coûts récurrents](#coûts-récurrents) : ce que l'entreprise paie régulièrement à ses fournisseurs
+- [Importer des données d’un fichier](#importer-des-données-dun-fichier) : clients, fournisseurs, articles et stock initial d’un autre logiciel
 - [Comment les montants sont affichés](#comment-les-montants-sont-affichés) et [vos finances dans tous vos espaces](#vos-finances-dans-tous-vos-espaces)
 - Pour les administrateurs facturation : [La facturation en un coup d'œil](#la-facturation-en-un-coup-dœil)
 
@@ -4122,6 +4123,51 @@ Le devis, la facture et les paiements restent exactement tels quels à côté : 
 Une prestation engagée directement se facture depuis sa page. **La facturer** ouvre une nouvelle facture où le client et la ligne de la prestation sont déjà écrits : indiquez le prix, vérifiez-la et **Émettre la facture** ; la ligne émise est liée à la prestation, qui s'ouvre de nouveau avec la facture sous **Facturée sur**. Si vous l'avez facturée autrement, **Lier une facture** liste les lignes des factures émises à ce client : choisissez celle qui l'a facturée. Une ligne déjà liée à une autre prestation, ou celle d'un autre client, est refusée, et rien n'est lié.
 
 Si une étape est refusée parce que la prestation a évolué entre-temps, elle est relue et vous réessayez ; si aucune réponse n'est arrivée, la même demande est renvoyée et le serveur ne la traite qu'une fois.
+
+<!-- anchor: user.money.from-file -->
+### Importer des données d’un fichier
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Vous venez d’un autre logiciel et voulez retrouver ici vos clients, vos fournisseurs et vos marchandises sans les saisir un par un.
+
+<p><img src="images/user-money-from-file.fr.b4b5360e5.jpg" width="280"></p>
+
+**Étapes**
+
+1. Ouvrez **Données de base** et touchez [Importer des données d’un fichier](https://fdittgen-png.github.io/deskilo/#/settings/master-data/files).
+2. Sur la carte de ce que vous importez, touchez **Obtenir le modèle**.
+3. Écrivez une ligne par fiche et enregistrez le tableau en classeur Excel (.xlsx) ou en CSV.
+4. Sur la même carte, touchez **Choisir un fichier** et prenez votre tableau.
+5. Touchez le bouton qui dit combien de lignes ont été lues, par exemple **Vérifier 8 lignes**.
+6. Lisez le résultat : ce qui peut être importé, ce qui existe déjà et les lignes refusées. Rien n’est encore écrit.
+7. Touchez le bouton qui dit combien de fiches sont importées, par exemple **Importer 6 clients** ou **Mettre 5 articles en stock**.
+
+<p><img src="images/user-money-from-file-checked.fr.b4b5360e5.jpg" width="280"></p>
+
+<p><img src="images/user-money-from-file-checked--wide.fr.b4b5360e5.jpg" width="560"></p>
+
+**L’ordre.** La page montre quatre sortes de données dans l’ordre où vous les importez : **Clients**, **Fournisseurs**, **Articles**, **Stock initial**. Les articles viennent avant le stock, car une ligne de stock désigne son article par son numéro dans l’ancien système.
+
+**Le modèle.** Sa première ligne nomme les colonnes ; laissez-la telle quelle. Les deux lignes suivantes commencent par # et ne sont pas lues : les titres dans votre langue, et un exemple. Écrivez vos propres lignes en dessous.
+
+**Les lignes refusées.** Chacune dit pourquoi, par exemple parce qu’un nom manque ou qu’un numéro figure deux fois. Les autres lignes peuvent être importées sans elle. **Enregistrer les lignes refusées** vous donne un tableau de ces seules lignes, chacune avec sa ligne dans votre fichier et la raison. Corrigez-les dans ce tableau et importez-le comme tout autre.
+
+**Anciens et nouveaux numéros.** Quand des clients, des fournisseurs ou des articles sont importés, **Enregistrer les anciens et nouveaux numéros** vous donne un tableau avec le numéro dans l’ancien système à côté du numéro actuel. Pour un article, c’est le code-barres.
+
+**Annuler l’import d’un fichier.** Ouvrez le fichier sous **Fichiers déjà importés**, puis choisissez **Plus** → **Annuler l’import de ce fichier**. L’application demande **Annuler l’import de ce fichier ?** et dit ce qui se passe. Choisissez **Annuler l’import** ou **Laisser tel quel**. Les clients et les fournisseurs passent aux archives, les articles sont désactivés, et les quantités quittent de nouveau le stock par un mouvement distinct. Rien n’est supprimé, et le même fichier peut être importé de nouveau. Tant qu’une des fiches est utilisée, par exemple un client qui a une facture, l’import n’est pas annulé, et la page liste ce qui l’empêche.
+
+**Bon à savoir**
+
+- Vous voyez les cartes de ce que vous pouvez aussi créer à la main : les clients avec **Gérer les clients facturés**, les fournisseurs avec **Saisir les factures fournisseur**, les articles avec **Entrer et sortir des marchandises du stock**, le stock initial avec ce droit et **Approuver les ajustements de stock**.
+- Les membres, les réservations, les factures et les listes de prix ne s’importent pas d’un fichier, et les colonnes sont celles du modèle.
+- Un fichier a d’ordinaire 10 000 lignes au plus ; partagez un fichier plus long. Le contenu des lignes reste d’ordinaire 30 jours sur le serveur ; ensuite, il ne reste que le numéro dans l’ancien système, le résultat et la fiche. Qui détient **Modifier les réglages de l'espace** change les deux dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business) : **Lignes d’un fichier venu d’un autre système** et **Jours de conservation des valeurs d’un tel fichier**.
+- Si la connexion est coupée, rien n’est perdu : **Continuer** reprend là où cela s’est arrêté, et rien n’est importé deux fois.
+
+> **Astuce** Dans la Démo, **Prendre un exemple** sur chaque carte apporte un tableau déjà rempli.
+
+**Voir aussi:** [Données de base](#données-de-base) · [Stock](#stock)
+
 <!-- anchor: user.money.stock -->
 ### Stock
 
@@ -5495,6 +5541,8 @@ Les données de base sont les listes avec lesquelles votre entreprise est config
 
 - Vous ne voyez une carte que si vous pouvez ouvrir son écran : sa fonctionnalité est activée et vous détenez son autorisation.
 - Un nombre qui ne peut pas être lu le dit, avec **Réessayer** ; il n’est jamais affiché comme 0.
+
+**Voir aussi:** [Importer des données d’un fichier](#importer-des-données-dun-fichier)
 
 <!-- anchor: user.workspace.master-data.measures -->
 #### Mesures et taxes

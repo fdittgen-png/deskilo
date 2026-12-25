@@ -1,0 +1,188 @@
+{
+  "takeOnColumnKey": "Number in the old system",
+  "@takeOnColumnKey": {
+    "description": "title of the column with the number a record had in the software used before"
+  },
+  "takeOnColumnSubdivision": "State or province",
+  "@takeOnColumnSubdivision": {
+    "description": "title of the column with the state or province of an address"
+  },
+  "takeOnColumnUnitCost": "Cost per piece before VAT",
+  "@takeOnColumnUnitCost": {
+    "description": "title of the column with what one piece cost, before VAT"
+  },
+  "takeOnColumnRow": "Row in your file",
+  "@takeOnColumnRow": {
+    "description": "title of the column that names the row in the file the person brought"
+  },
+  "takeOnColumnReason": "Why it was not added",
+  "@takeOnColumnReason": {
+    "description": "title of the column that says why a line of the file was not added"
+  },
+  "takeOnColumnNewNumber": "Number now",
+  "@takeOnColumnNewNumber": {
+    "description": "title of the column with the number the business gives the record now"
+  },
+  "takeOnColumnRemark": "Remark",
+  "@takeOnColumnRemark": {
+    "description": "title of the column with a remark about a line"
+  },
+  "takeOnWasThere": "Was there before",
+  "@takeOnWasThere": {
+    "description": "said of a line whose record was in the app before the file was brought"
+  },
+  "takeOnKindItems": "Items",
+  "@takeOnKindItems": {
+    "description": "name of the sheet and of the kind of file: items"
+  },
+  "takeOnKindStock": "Opening stock",
+  "@takeOnKindStock": {
+    "description": "name of the sheet and of the kind of file: what stands on the shelves on the first day"
+  },
+  "takeOnExampleItem": "Chair",
+  "@takeOnExampleItem": {
+    "description": "the name of an item in the example line of a template"
+  },
+  "takeOnValuesGoneNote": "The values of these lines are not kept any more. Take them from your own file by the row and the number.",
+  "@takeOnValuesGoneNote": {
+    "description": "a note in the file of refused lines when the values were deleted after the days they are kept"
+  },
+  "takeOnReasonMissing": "“{column}” is empty.",
+  "@takeOnReasonMissing": {
+    "description": "why a line is refused: the column has no value",
+    "placeholders": {
+      "column": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnReasonTooLong": "“{column}” is too long.",
+  "@takeOnReasonTooLong": {
+    "description": "why a line is refused: the value of the column is too long",
+    "placeholders": {
+      "column": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnReasonRepeated": "“{column}” is already in row {line}.",
+  "@takeOnReasonRepeated": {
+    "description": "why a line is refused: another row of the file has the same value",
+    "placeholders": {
+      "column": {
+        "type": "String"
+      },
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnReasonNotANumber": "“{column}” is not a number the app can take, or it has too many decimals.",
+  "@takeOnReasonNotANumber": {
+    "description": "why a line is refused: the value is not a number or has too many decimals",
+    "placeholders": {
+      "column": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnReasonItemUnknown": "No item has this number. Bring the items first.",
+  "@takeOnReasonItemUnknown": {
+    "description": "why a line of stock is refused: its item is not known"
+  },
+  "takeOnReasonPlaceUnknown": "“{column}”: no place has this code.",
+  "@takeOnReasonPlaceUnknown": {
+    "description": "why a line is refused: the code of the place is not known",
+    "placeholders": {
+      "column": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnReasonPlaceAmbiguous": "“{column}”: several places have this code. Write the whole path.",
+  "@takeOnReasonPlaceAmbiguous": {
+    "description": "why a line is refused: the code names several places",
+    "placeholders": {
+      "column": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnReasonRateUnknown": "The business has no active VAT rate of this percentage.",
+  "@takeOnReasonRateUnknown": {
+    "description": "why a line is refused: no VAT rate has this percentage"
+  },
+  "takeOnReasonRateAmbiguous": "The business has several active VAT rates of this percentage. Leave it empty and choose the rate on the item.",
+  "@takeOnReasonRateAmbiguous": {
+    "description": "why a line is refused: several VAT rates have this percentage"
+  },
+  "takeOnReasonOpeningExists": "This item already has its opening stock at this place.",
+  "@takeOnReasonOpeningExists": {
+    "description": "why a line of stock is refused: a second opening for the same item and place"
+  },
+  "takeOnReasonOtherColumn": "“{column}” was refused, and this version of the app cannot say why.",
+  "@takeOnReasonOtherColumn": {
+    "description": "why a line is refused when the reason is not known to this version; names the column",
+    "placeholders": {
+      "column": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnReasonOtherLine": "This line was refused, and this version of the app cannot say why.",
+  "@takeOnReasonOtherLine": {
+    "description": "why a line is refused when neither the reason nor the column is known"
+  },
+  "takeOnFileKindUnknown": "A file brings customers, suppliers, items or opening stock.",
+  "@takeOnFileKindUnknown": {
+    "description": "why a file is refused: it is of no known kind"
+  },
+  "takeOnFileLinesMalformed": "The lines of this file could not be taken in. Save it again and bring it once more.",
+  "@takeOnFileLinesMalformed": {
+    "description": "why a file is refused: its lines are not well formed"
+  },
+  "takeOnFileEmpty": "The file has no lines.",
+  "@takeOnFileEmpty": {
+    "description": "why a file is refused: no line"
+  },
+  "takeOnFileTooMany": "The file has more lines than are taken at once. Split it.",
+  "@takeOnFileTooMany": {
+    "description": "why a file is refused: too many lines"
+  },
+  "takeOnFileUnknownColumns": "The file has columns that are not known here. Use the template.",
+  "@takeOnFileUnknownColumns": {
+    "description": "why a file is refused: unknown columns"
+  },
+  "takeOnFileOther": "This file was brought before with other lines. Save your table as a new file and bring that one.",
+  "@takeOnFileOther": {
+    "description": "why a file is refused: same fingerprint, other lines"
+  },
+  "takeOnFileFingerprint": "The file could not be identified. Choose it again.",
+  "@takeOnFileFingerprint": {
+    "description": "why a file is refused: its fingerprint is not valid"
+  },
+  "takeOnFileName": "The file needs a name of at most 255 characters.",
+  "@takeOnFileName": {
+    "description": "why a file is refused: no name or one too long"
+  },
+  "takeOnFileUnknown": "This file is not known here.",
+  "@takeOnFileUnknown": {
+    "description": "why a call is refused: the business has no such file"
+  },
+  "takeOnFileUndone": "This file was taken back. Bring it again to go on.",
+  "@takeOnFileUndone": {
+    "description": "why a call is refused: the file was taken back"
+  },
+  "takeOnFileValuesGone": "The values of this file are not kept any more. Bring the file again.",
+  "@takeOnFileValuesGone": {
+    "description": "why a call is refused: the values were deleted after the days they are kept"
+  },
+  "takeOnFileUnchecked": "Some lines of this file are not checked yet.",
+  "@takeOnFileUnchecked": {
+    "description": "why a call is refused: adding before every line is checked"
+  },
+  "takeOnFileNothingWritten": "Nothing of this file was added, so there is nothing to take back.",
+  "@takeOnFileNothingWritten": {
+    "description": "why taking a file back is refused: nothing of it was added"
+  }
+}

@@ -83,6 +83,8 @@ Vous voulez que l’application corresponde à votre activité avant de configur
 2. Touchez **Quel genre d’activité est-ce ?** et choisissez un genre. Si l’activité est plusieurs choses à la fois, cochez d’autres genres sous **C’est aussi… (facultatif)**.
 3. Lisez les deux listes, **S’active** et **Se désactive**. Chaque ligne est cochée : décochez ce que vous ne voulez pas. Ce dont une ligne a besoin, ou ce qui part avec elle, est indiqué dessous. Un **Commerce** choisit aussi son type ici. Touchez ensuite **Utiliser cela**.
 
+**Des listes d’un autre logiciel ?** Le guide de mise en place le demande à la fin, quand vous avez le droit d’importer quelque chose. De là, vous arrivez à [Importer des données d’un fichier](https://fdittgen-png.github.io/deskilo/#/settings/master-data/files) : vos clients, vos fournisseurs et vos marchandises viennent de tableaux, et chaque ligne est vérifiée avant que rien ne soit écrit ([comment faire](Guide-utilisateur#importer-des-données-dun-fichier)). Les factures que vos clients n’ont pas encore payées ne s’importent pas. Encaissez-les dans l’ancien système jusqu’à ce qu’elles soient payées ; dans DesKilo, vous commencez avec une liste de factures vide.
+
 **Bon à savoir**
 
 - Rien ne change avant **Utiliser cela** ; le genre, le type de commerce et les fonctions sont alors enregistrés ensemble. Choisir un genre plus tard propose de nouveau et ne change jamais rien en silence.

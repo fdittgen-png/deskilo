@@ -1,0 +1,18 @@
+{
+  "takeOnLinesAddable": "Kann übernommen werden",
+  "takeOnLinesAdded": "Übernommen",
+  "takeOnLinesKnown": "Schon vorhanden",
+  "takeOnLinesRemarked": "Mit Hinweis",
+  "takeOnLineRow": "Zeile {row}",
+  "takeOnLineAddable": "Kann übernommen werden",
+  "takeOnLineAdded": "Übernommen",
+  "takeOnLineKnown": "Schon vorhanden",
+  "takeOnLineUnchecked": "Noch nicht geprüft",
+  "takeOnAlike": "{alike, select, name{Gleicher Name wie {who}} email{Gleiche E-Mail-Adresse wie {who}} other{Ähnlich wie {who}}}",
+  "takeOnAlikeUnnamed": "{alike, select, name{Gleicher Name wie ein schon vorhandener Eintrag} email{Gleiche E-Mail-Adresse wie ein schon vorhandener Eintrag} other{Ähnlich wie ein schon vorhandener Eintrag}}",
+  "takeOnSaveRefused": "Abgelehnte Zeilen speichern",
+  "takeOnSaveNumbers": "Alte und neue Nummern speichern",
+  "takeOnRefusedFileName": "Abgelehnte Zeilen {file}",
+  "takeOnNumbersFileName": "Alte und neue Nummern {file}",
+  "takeOnKeepFailed": "Die Datei konnte nicht erstellt werden. Versuchen Sie es noch einmal."
+}

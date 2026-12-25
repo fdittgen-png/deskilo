@@ -1,0 +1,296 @@
+{
+  "takeOnChoose": "Choose a file",
+  "@takeOnChoose": {
+    "description": "button on the card of a kind: opens the choice of a file"
+  },
+  "takeOnChooseOther": "Choose another file",
+  "@takeOnChooseOther": {
+    "description": "button of the task about a chosen file: choose another one instead"
+  },
+  "takeOnCheckTitle": "Check this file",
+  "@takeOnCheckTitle": {
+    "description": "title of the task that says what was read from a chosen file"
+  },
+  "takeOnCheckLines": "{count, plural, one{Check {shown} line} other{Check {shown} lines}}",
+  "@takeOnCheckLines": {
+    "description": "main button of the task about a chosen file: hands its lines over so that they are checked",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnReadLines": "{count, plural, one{{shown} line} other{{shown} lines}}",
+  "@takeOnReadLines": {
+    "description": "how many lines were read from a chosen file, behind the kind they are of",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnReadNotes": "{count, plural, one{Row {rows} is a note and is not read.} other{Rows {rows} are notes and are not read.}}",
+  "@takeOnReadNotes": {
+    "description": "which rows of a chosen file are notes; rows is a list of row numbers",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnReadSheets": "{count, plural, one{Another sheet holds something and is not read: {sheets}. To bring it as well, save it as a file of its own.} other{Other sheets hold something and are not read: {sheets}. To bring them as well, save each as a file of its own.}}",
+  "@takeOnReadSheets": {
+    "description": "which other sheets of a chosen workbook hold something and are not read; sheets is a list of their names",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "sheets": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnReadThousands": "{count, plural, one{{example} ({place}) is read as {plain}, as in your number format.} other{{shown} numbers are written like {example} ({place}). They are read as in your number format: {example} is {plain}.}} If that is wrong, save the table as an Excel workbook (.xlsx) and choose that file.",
+  "@takeOnReadThousands": {
+    "description": "how numbers that could be read two ways are read: the sign in them separates thousands. example is such a number, plain the same without the sign, place its cell",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      },
+      "example": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "plain": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnReadDecimals": "{count, plural, one{{example} ({place}) is read as a number with three decimals, as in your number format.} other{{shown} numbers are written like {example} ({place}). They are read as in your number format, with three decimals.}} If that is wrong, save the table as an Excel workbook (.xlsx) and choose that file.",
+  "@takeOnReadDecimals": {
+    "description": "how numbers that could be read two ways are read: the sign in them is the decimal sign. example is such a number, place its cell",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      },
+      "example": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnCellAt": "row {row}, {title}",
+  "@takeOnCellAt": {
+    "description": "names a cell of the person's table inside a sentence, by its row and the title of its column",
+    "placeholders": {
+      "row": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnCellSays": "Row {row}, {title}: {text}",
+  "@takeOnCellSays": {
+    "description": "an entry of a list of cells: the row, the title of the column, and what the cell says",
+    "placeholders": {
+      "row": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnCellEmpty": "Row {row}, {title}",
+  "@takeOnCellEmpty": {
+    "description": "an entry of a list of cells whose content is not in the file: the row and the title of the column",
+    "placeholders": {
+      "row": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnColumnAt": "Column {letter}: {title}",
+  "@takeOnColumnAt": {
+    "description": "an entry of a list of columns: the letter over it in the spreadsheet, and its title",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnColumnUntitled": "Column {letter}, without a title",
+  "@takeOnColumnUntitled": {
+    "description": "an entry of a list of columns: one with values and without a title",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnAndMore": "and {shown} more",
+  "@takeOnAndMore": {
+    "description": "the last entry of a list that names only the first ones",
+    "placeholders": {
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnListMore": "{list} and {shown} more",
+  "@takeOnListMore": {
+    "description": "a list inside a sentence that names only the first ones",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnNoTable": "This file is not a table. Save your table as an Excel workbook (.xlsx) or as CSV and choose that file.",
+  "@takeOnNoTable": {
+    "description": "a chosen file is a picture, a PDF, a web page or a document"
+  },
+  "takeOnOldOrLocked": "This file has a password, or it was made by Excel 2003 or older. Open it in your spreadsheet, remove the password, save it as an Excel workbook (.xlsx) and choose that file.",
+  "@takeOnOldOrLocked": {
+    "description": "a chosen workbook is of Excel 2003 or older, or has a password"
+  },
+  "takeOnDamaged": "This file is damaged or incomplete. Open it in your spreadsheet, save it under a new name and choose the new file. If it does not open there either, export it once more from the old system.",
+  "@takeOnDamaged": {
+    "description": "a chosen file breaks off or contradicts itself"
+  },
+  "takeOnTooLarge": "This file is larger than is read at once. Split the table into several files and choose them one after the other.",
+  "@takeOnTooLarge": {
+    "description": "a chosen file has more bytes, rows or columns than are read"
+  },
+  "takeOnUnknownLetters": "The accents and umlauts in this file cannot be told for certain, because an old program wrote it. Open it in your spreadsheet, see that the names are right, save it as an Excel workbook (.xlsx) and choose that file.",
+  "@takeOnUnknownLetters": {
+    "description": "a chosen text was written by an old program: its accents and umlauts cannot be told apart"
+  },
+  "takeOnOpenQuote": "In row {row} a quotation mark opens and is never closed, so what comes after it cannot be told apart. Delete it or add the missing one, save the file and choose it again.",
+  "@takeOnOpenQuote": {
+    "description": "a quotation mark in a chosen text has no partner",
+    "placeholders": {
+      "row": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnHeadings": "Row {row} was read as the titles of the columns, and they do not fit. Use the titles of the template, save the file and choose it again.",
+  "@takeOnHeadings": {
+    "description": "the titles of the columns of a chosen file do not fit; lists of the columns follow",
+    "placeholders": {
+      "row": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnHeadingsMissing": "This column is missing:",
+  "@takeOnHeadingsMissing": {
+    "description": "heading over the title of the column a chosen file cannot be without"
+  },
+  "takeOnHeadingsUnknown": "These columns are not known here. Rename or delete them:",
+  "@takeOnHeadingsUnknown": {
+    "description": "heading over the columns of a chosen file that are not known"
+  },
+  "takeOnHeadingsRepeated": "These columns are there twice. Keep one of each:",
+  "@takeOnHeadingsRepeated": {
+    "description": "heading over the columns of a chosen file that name the same column a second time"
+  },
+  "takeOnMixed": "Some numbers have a decimal point, others a decimal comma, and for some it cannot be told which. Write them all the same way, save the file and choose it again.",
+  "@takeOnMixed": {
+    "description": "a chosen file has numbers with both decimal signs, and some that could be read either way; lists of the cells follow"
+  },
+  "takeOnMixedOpen": "Could be read either way:",
+  "@takeOnMixedOpen": {
+    "description": "heading over the numbers that could be read either way"
+  },
+  "takeOnMixedPoints": "With a decimal point:",
+  "@takeOnMixedPoints": {
+    "description": "heading over the numbers with a decimal point"
+  },
+  "takeOnMixedCommas": "With a decimal comma:",
+  "@takeOnMixedCommas": {
+    "description": "heading over the numbers with a decimal comma"
+  },
+  "takeOnLostNoResult": "These cells hold a formula, and its result is not in the file. Open the file in your spreadsheet, save it there and choose it again.",
+  "@takeOnLostNoResult": {
+    "description": "sentence over the cells with a formula whose result is not in the chosen file"
+  },
+  "takeOnLostError": "The formula in these cells shows an error. Correct it or write the value there yourself, save the file and choose it again.",
+  "@takeOnLostError": {
+    "description": "sentence over the cells whose formula shows an error"
+  },
+  "takeOnLostDigits": "Your spreadsheet has cut these long numbers short. Set the column to text, enter the numbers again, save the file and choose it again.",
+  "@takeOnLostDigits": {
+    "description": "sentence over the cells with a long number the spreadsheet has cut short"
+  },
+  "takeOnNoLines": "There is no line below the titles of the columns. Write one line for each entry, save the file and choose it again.",
+  "@takeOnNoLines": {
+    "description": "a chosen file has no line below the titles"
+  },
+  "takeOnNoLinesSheets": "The first sheet has no line below the titles, and only the first one is read. Move the right sheet to the front, save the file and choose it again. These sheets hold something:",
+  "@takeOnNoLinesSheets": {
+    "description": "the first sheet of a chosen workbook has no line, other sheets hold something: a list of their names follows"
+  },
+  "takeOnFileTooManyOf": "The file has {rows} lines, and at most {max} are taken at once. Split it into several files.",
+  "@takeOnFileTooManyOf": {
+    "description": "the server refuses a file with too many lines and names how many it takes",
+    "placeholders": {
+      "rows": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnNotReached": "The connection was lost. Try again: it goes on where it stopped, and nothing is added twice.",
+  "@takeOnNotReached": {
+    "description": "the server was not reached or its answer was lost while a file was handed over, checked or added"
+  },
+  "takeOnNeverDone": "{count, plural, one{The server is not making progress: {shown} line is still open.} other{The server is not making progress: {shown} lines are still open.}} What is done stays. Try again later.",
+  "@takeOnNeverDone": {
+    "description": "the server stopped making progress with the lines of a file",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  }
+}

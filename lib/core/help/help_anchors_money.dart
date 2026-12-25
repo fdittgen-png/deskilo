@@ -55,6 +55,9 @@ abstract final class MoneyHelpAnchor {
   /// #4510 — a line of a quote or an invoice picked from the service catalogue.
   static const moneyLineService = 'user.money.lines.service';
   static const moneyEngagements = 'user.money.engagements';
+
+  /// The page that brings customers, suppliers, items and opening stock from a file, and the page of one file.
+  static const moneyFromFile = 'user.money.from-file';
   static const moneyStock = 'user.money.stock';
   static const moneyStockPlaces = 'user.money.stock.places';
   static const moneyStockReorder = 'user.money.stock.reorder';

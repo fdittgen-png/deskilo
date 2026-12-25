@@ -91,6 +91,7 @@ const _ceilings = <String, int>{
   // reorder sheet's suppliers and the units of a line.
   'lib/features/sessions': 0,
   'lib/features/stock': 4,
+  'lib/features/take_on': 0,
   'lib/features/task_recorder': 0,
   'lib/features/visits': 1,
   'lib/features/workspace': 43, // #5271 the members' list in the kit's table; #5153 the search page without a caller left, with its four

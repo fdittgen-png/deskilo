@@ -1700,6 +1700,12 @@
       "capabilities": []
     },
     {
+      "key": "dataTakeOn",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "decisionSurface",
       "maturity": "beta",
       "lifecycle": "active",

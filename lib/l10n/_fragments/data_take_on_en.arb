@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "featureDataTakeOnTitle": "Bring data from a file",
+  "@featureDataTakeOnTitle": {
+    "description": "the name of the feature switch dataTakeOn"
+  },
+  "featureDataTakeOnDesc": "Customers, suppliers, items and opening stock come from files of another system. Every line is checked first, and a person sees what would be refused before anything is written.",
+  "@featureDataTakeOnDesc": {
+    "description": "what the feature switch dataTakeOn does, on the features page"
+  },
+  "searchWordsFunctionDataTakeOn": "import, csv, excel, spreadsheet, upload, move, migration, switch software",
+  "@searchWordsFunctionDataTakeOn": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bring data from a file\"; words a person would type, not a translation"
+  }
+}

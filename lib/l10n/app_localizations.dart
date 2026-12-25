@@ -21668,6 +21668,24 @@ abstract class AppLocalizations {
   /// **'You are in {space}, viewing it as: {persona}'**
   String demoSetupCardWhere(String space, String persona);
 
+  /// a table of the example, never shown as it is: one record per line, its cells separated by semicolons. Number; company; first name; last name; street; postal code; city; country code. Invented people and firms of a place where this language is spoken. The line 1004 has no name and 1002 stands there twice, on purpose.
+  ///
+  /// In en, this message translates to:
+  /// **'1001;Ashdown Joinery;;;4 Linden Way;BN7 2AA;Lewes;GB\n1002;Harbour Lane Bakery;;;18 Harbour Lane;TN34 3DW;Hastings;GB\n1003;;Marlene;Voss;7 Orchard Rise;BN1 6FA;Brighton;GB\n1004;;;;22 Mill Road;TN37 6AB;Hastings;GB\n1005;Quillfeather Books;;;3 Castle Steps;BN7 1YT;Lewes;GB\n1006;;Tobias;Renner;51 Seaview Terrace;BN25 1QB;Seaford;GB\n1007;Pebble & Pine Studio;;;9 Chapel Street;BN21 4QU;Eastbourne;GB\n1002;Harbour Lane Bakery;;;18 Harbour Lane;TN34 3DW;Hastings;GB'**
+  String get demoTakeOnCustomers;
+
+  /// a table of the example, never shown as it is: one record per line, its cells separated by semicolons. Number; name; price with a decimal point; barcode; code of the place. MAIN is a place of the Demo; the place of 2005, an attic, is not, on purpose.
+  ///
+  /// In en, this message translates to:
+  /// **'2001;Folding chair;45;CHAIR-01;MAIN\n2002;Desk lamp;39.90;LAMP-01;MAIN\n2003;Notebook A5;6.50;NOTE-01;MAIN\n2004;Water jug;18;JUG-01;MAIN\n2005;Coat stand;72;STAND-01;ATTIC'**
+  String get demoTakeOnItems;
+
+  /// a table of the example, never shown as it is: one record per line, its cells separated by semicolons. Number; firm; person to ask; street; postal code; city; country code. Invented firms. The line 503 has no name, on purpose.
+  ///
+  /// In en, this message translates to:
+  /// **'501;Willowbrook Paper;Ines Hartwell;12 Quarry Lane;BN8 5AA;Lewes;GB\n502;Fennimore Coffee Roasters;Piet Fennimore;5 Dock Road;TN34 1AB;Hastings;GB\n503;;Lena Marsh;40 Field End;BN1 9QA;Brighton;GB\n504;Oakhurst Office Furniture;Karl Oakhurst;27 Station Yard;BN21 3XE;Eastbourne;GB\n505;Brightwell Cleaning;Rosa Brightwell;8 Priory Close;BN25 4AA;Seaford;GB'**
+  String get demoTakeOnSuppliers;
+
   /// #988/#990 deployments: deployEntityBookingRules
   ///
   /// In en, this message translates to:
@@ -31300,6 +31318,18 @@ abstract class AppLocalizations {
   /// **'Data report (PDF)'**
   String get featureDataReportTitle;
 
+  /// what the feature switch dataTakeOn does, on the features page
+  ///
+  /// In en, this message translates to:
+  /// **'Customers, suppliers, items and opening stock come from files of another system. Every line is checked first, and a person sees what would be refused before anything is written.'**
+  String get featureDataTakeOnDesc;
+
+  /// the name of the feature switch dataTakeOn
+  ///
+  /// In en, this message translates to:
+  /// **'Bring data from a file'**
+  String get featureDataTakeOnTitle;
+
   /// #1247: featureDecisionSurfaceDesc
   ///
   /// In en, this message translates to:
@@ -36293,7 +36323,7 @@ abstract class AppLocalizations {
   /// A guide step on the page of one record, while none is open; the kind comes from the page.
   ///
   /// In en, this message translates to:
-  /// **'Open the {kind, select, absence{absence} bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} recurringCost{recurring cost} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} other{one}} you mean.'**
+  /// **'Open the {kind, select, absence{absence} bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} file{file} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} recurringCost{recurring cost} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} other{one}} you mean.'**
   String guideHostOpenRecord(String kind);
 
   /// #1867 live guide host
@@ -36461,7 +36491,7 @@ abstract class AppLocalizations {
   /// The page of one record, named after the kind of record it shows.
   ///
   /// In en, this message translates to:
-  /// **'{kind, select, absence{Absence} bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} recurringCost{Recurring cost} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}'**
+  /// **'{kind, select, absence{Absence} bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} file{File} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} recurringCost{Recurring cost} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}'**
   String guideRecordKind(String kind);
 
   /// The guides and their editor: guideSecondBody
@@ -77459,6 +77489,12 @@ abstract class AppLocalizations {
   /// **'estimate'**
   String get searchWordsFunctionCustomerQuotes;
 
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Bring data from a file"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'import, csv, excel, spreadsheet, upload, move, migration, switch software'**
+  String get searchWordsFunctionDataTakeOn;
+
   /// never shown: everyday words, separated by commas, that lead the search to the function "Document library"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -77872,6 +77908,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'import, csv, move, migration, old data, delete, privacy, retention'**
   String get searchWordsSettingTakeOnKeepDays;
+
+  /// The words somebody may search for to find the setting of the size of a file from another system
+  ///
+  /// In en, this message translates to:
+  /// **'import, csv, excel, spreadsheet, file size, too large, move, migration, switch software'**
+  String get searchWordsSettingTakeOnMaxBytes;
 
   /// other words the setting for the lines of a file is found by, comma separated
   ///
@@ -84616,6 +84658,12 @@ abstract class AppLocalizations {
   /// **'How many days the values of each line of a file from another system are kept. After that they are emptied; the key in the old system, the outcome and the record made of it stay.'**
   String get settingHintTakeOnKeepDays;
 
+  /// What the setting of the size of a file from another system does
+  ///
+  /// In en, this message translates to:
+  /// **'How large a file with customers, suppliers, items or opening stock from another system may be. A larger file is not opened; split it before you bring it.'**
+  String get settingHintTakeOnMaxBytes;
+
   /// what the setting for the lines of a file brought from another system does
   ///
   /// In en, this message translates to:
@@ -85881,6 +85929,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Days the values of such a file are kept'**
   String get settingLabelTakeOnKeepDays;
+
+  /// The name of the setting that bounds the size of a file from another system
+  ///
+  /// In en, this message translates to:
+  /// **'Size of a file from another system'**
+  String get settingLabelTakeOnMaxBytes;
 
   /// the name of the setting for how many lines a file brought from another system may have
   ///
@@ -87549,6 +87603,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get setupGuideDone;
+
+  /// a row at the foot of the setup guide, above "Bring data from a file", which it opens: whether the person has lists in another program. It names no kind: a business may keep no stock
+  ///
+  /// In en, this message translates to:
+  /// **'Lists from another program?'**
+  String get setupGuideFromFile;
 
   /// #2868 setup levels: setupGuideLevelsLink
   ///
@@ -98345,6 +98405,958 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Plan'**
   String get tabPlan;
+
+  /// button: adds the records of a checked file
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, customers{{count, plural, one{Add {shown} customer} other{Add {shown} customers}}} suppliers{{count, plural, one{Add {shown} supplier} other{Add {shown} suppliers}}} items{{count, plural, one{Add {shown} item} other{Add {shown} items}}} stock{{count, plural, one{Put {shown} item in stock} other{Put {shown} items in stock}}} other{{count, plural, one{Add {shown} line} other{Add {shown} lines}}}}'**
+  String takeOnAdd(String kind, int count, String shown);
+
+  /// a file is added: how many records were made
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, customers{{count, plural, one{{shown} customer was added.} other{{shown} customers were added.}}} suppliers{{count, plural, one{{shown} supplier was added.} other{{shown} suppliers were added.}}} items{{count, plural, one{{shown} item was added.} other{{shown} items were added.}}} stock{{count, plural, one{{shown} item is now in stock.} other{{shown} items are now in stock.}}} other{{count, plural, one{{shown} line was added.} other{{shown} lines were added.}}}}'**
+  String takeOnAdded(String kind, int count, String shown);
+
+  /// the records of a file are being added: how many are done of how many; kind is what the file brings
+  ///
+  /// In en, this message translates to:
+  /// **'Adding {done} of {shown} {kind, select, customers{{count, plural, one{customer} other{customers}}} suppliers{{count, plural, one{supplier} other{suppliers}}} items{{count, plural, one{item} other{items}}} stock{{count, plural, one{item} other{items}}} other{{count, plural, one{line} other{lines}}}}'**
+  String takeOnAddingOf(String kind, int count, String done, String shown);
+
+  /// adding the records of a file stopped: how far it came
+  ///
+  /// In en, this message translates to:
+  /// **'Adding stopped at {done} of {shown} {kind, select, customers{{count, plural, one{customer} other{customers}}} suppliers{{count, plural, one{supplier} other{suppliers}}} items{{count, plural, one{item} other{items}}} stock{{count, plural, one{item} other{items}}} other{{count, plural, one{line} other{lines}}}}'**
+  String takeOnAddingStopped(String kind, int count, String done, String shown);
+
+  /// note at a line of a file: a customer or supplier that is there already has the same name or e-mail address; who is its name
+  ///
+  /// In en, this message translates to:
+  /// **'{alike, select, name{Same name as {who}} email{Same e-mail address as {who}} other{Similar to {who}}}'**
+  String takeOnAlike(String alike, String who);
+
+  /// the same note while the name of the other record is not known
+  ///
+  /// In en, this message translates to:
+  /// **'{alike, select, name{Same name as one that is there already} email{Same e-mail address as one that is there already} other{Similar to one that is there already}}'**
+  String takeOnAlikeUnnamed(String alike);
+
+  /// part of a sentence about a checked file: the records that were brought before
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, customers{{count, plural, one{{shown} customer is there already} other{{shown} customers are there already}}} suppliers{{count, plural, one{{shown} supplier is there already} other{{shown} suppliers are there already}}} items{{count, plural, one{{shown} item is there already} other{{shown} items are there already}}} stock{{count, plural, one{{shown} item is in stock already} other{{shown} items are in stock already}}} other{{count, plural, one{{shown} line is there already} other{{shown} lines are there already}}}}'**
+  String takeOnAlreadyThere(String kind, int count, String shown);
+
+  /// the last entry of a list that names only the first ones
+  ///
+  /// In en, this message translates to:
+  /// **'and {shown} more'**
+  String takeOnAndMore(String shown);
+
+  /// a file is checked: how many records can be added; for stock, how many items get an opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, customers{{count, plural, one{{shown} customer can be added} other{{shown} customers can be added}}} suppliers{{count, plural, one{{shown} supplier can be added} other{{shown} suppliers can be added}}} items{{count, plural, one{{shown} item can be added} other{{shown} items can be added}}} stock{{count, plural, one{{shown} item can be put in stock} other{{shown} items can be put in stock}}} other{{count, plural, one{{shown} line can be added} other{{shown} lines can be added}}}}'**
+  String takeOnCanAdd(String kind, int count, String shown);
+
+  /// a file is checked, and none of its records can be added
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing of this file can be added'**
+  String get takeOnCanAddNone;
+
+  /// names a cell of the person's table inside a sentence, by its row and the title of its column
+  ///
+  /// In en, this message translates to:
+  /// **'row {row}, {title}'**
+  String takeOnCellAt(String row, String title);
+
+  /// an entry of a list of cells whose content is not in the file: the row and the title of the column
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}, {title}'**
+  String takeOnCellEmpty(String row, String title);
+
+  /// an entry of a list of cells: the row, the title of the column, and what the cell says
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}, {title}: {text}'**
+  String takeOnCellSays(String row, String title, String text);
+
+  /// main button of the task about a chosen file: hands its lines over so that they are checked
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Check {shown} line} other{Check {shown} lines}}'**
+  String takeOnCheckLines(int count, String shown);
+
+  /// title of the task that says what was read from a chosen file
+  ///
+  /// In en, this message translates to:
+  /// **'Check this file'**
+  String get takeOnCheckTitle;
+
+  /// the lines of a file are being checked: how many are done of how many
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Checking {done} of {shown} line} other{Checking {done} of {shown} lines}}'**
+  String takeOnCheckingLines(int count, String done, String shown);
+
+  /// checking a file stopped: how far it came
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Checking stopped at {done} of {shown} line} other{Checking stopped at {done} of {shown} lines}}'**
+  String takeOnCheckingStopped(int count, String done, String shown);
+
+  /// button on the card of a kind: opens the choice of a file
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file'**
+  String get takeOnChoose;
+
+  /// button: choose the same file once more, because its values are not kept any more or it was taken back
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the file again'**
+  String get takeOnChooseAgain;
+
+  /// button of the task about a chosen file: choose another one instead
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another file'**
+  String get takeOnChooseOther;
+
+  /// an entry of a list of columns: the letter over it in the spreadsheet, and its title
+  ///
+  /// In en, this message translates to:
+  /// **'Column {letter}: {title}'**
+  String takeOnColumnAt(String letter, String title);
+
+  /// title of the column with the number a record had in the software used before
+  ///
+  /// In en, this message translates to:
+  /// **'Number in the old system'**
+  String get takeOnColumnKey;
+
+  /// title of the column with the number the business gives the record now
+  ///
+  /// In en, this message translates to:
+  /// **'Number now'**
+  String get takeOnColumnNewNumber;
+
+  /// title of the column that says why a line of the file was not added
+  ///
+  /// In en, this message translates to:
+  /// **'Why it was not added'**
+  String get takeOnColumnReason;
+
+  /// title of the column with a remark about a line
+  ///
+  /// In en, this message translates to:
+  /// **'Remark'**
+  String get takeOnColumnRemark;
+
+  /// title of the column that names the row in the file the person brought
+  ///
+  /// In en, this message translates to:
+  /// **'Row in your file'**
+  String get takeOnColumnRow;
+
+  /// title of the column with the state or province of an address
+  ///
+  /// In en, this message translates to:
+  /// **'State or province'**
+  String get takeOnColumnSubdivision;
+
+  /// title of the column with what one piece cost, before VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Cost per piece before VAT'**
+  String get takeOnColumnUnitCost;
+
+  /// an entry of a list of columns: one with values and without a title
+  ///
+  /// In en, this message translates to:
+  /// **'Column {letter}, without a title'**
+  String takeOnColumnUntitled(String letter);
+
+  /// a chosen file breaks off or contradicts itself
+  ///
+  /// In en, this message translates to:
+  /// **'This file is damaged or incomplete. Open it in your spreadsheet, save it under a new name and choose the new file. If it does not open there either, export it once more from the old system.'**
+  String get takeOnDamaged;
+
+  /// the name of the example file; {kind} is Customers, Suppliers, Items or Opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'Example {kind}'**
+  String takeOnExampleFile(String kind);
+
+  /// the name of an item in the example line of a template
+  ///
+  /// In en, this message translates to:
+  /// **'Chair'**
+  String get takeOnExampleItem;
+
+  /// button in the Demo beside "Choose a file": opens an example file, because nobody has one at hand
+  ///
+  /// In en, this message translates to:
+  /// **'Take an example'**
+  String get takeOnExampleTake;
+
+  /// why a file is refused: no line
+  ///
+  /// In en, this message translates to:
+  /// **'The file has no lines.'**
+  String get takeOnFileEmpty;
+
+  /// why a file is refused: its fingerprint is not valid
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be identified. Choose it again.'**
+  String get takeOnFileFingerprint;
+
+  /// why a file is refused: it is of no known kind
+  ///
+  /// In en, this message translates to:
+  /// **'A file brings customers, suppliers, items or opening stock.'**
+  String get takeOnFileKindUnknown;
+
+  /// why a file is refused: its lines are not well formed
+  ///
+  /// In en, this message translates to:
+  /// **'The lines of this file could not be taken in. Save it again and bring it once more.'**
+  String get takeOnFileLinesMalformed;
+
+  /// why a file is refused: no name or one too long
+  ///
+  /// In en, this message translates to:
+  /// **'The file needs a name of at most 255 characters.'**
+  String get takeOnFileName;
+
+  /// why taking a file back is refused: nothing of it was added
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing of this file was added, so there is nothing to take back.'**
+  String get takeOnFileNothingWritten;
+
+  /// why a file is refused: same fingerprint, other lines
+  ///
+  /// In en, this message translates to:
+  /// **'This file was brought before with other lines. Save your table as a new file and bring that one.'**
+  String get takeOnFileOther;
+
+  /// why a file is refused: too many lines
+  ///
+  /// In en, this message translates to:
+  /// **'The file has more lines than are taken at once. Split it.'**
+  String get takeOnFileTooMany;
+
+  /// the server refuses a file with too many lines and names how many it takes
+  ///
+  /// In en, this message translates to:
+  /// **'The file has {rows} lines, and at most {max} are taken at once. Split it into several files.'**
+  String takeOnFileTooManyOf(String rows, String max);
+
+  /// why a call is refused: adding before every line is checked
+  ///
+  /// In en, this message translates to:
+  /// **'Some lines of this file are not checked yet.'**
+  String get takeOnFileUnchecked;
+
+  /// why a call is refused: the file was taken back
+  ///
+  /// In en, this message translates to:
+  /// **'This file was taken back. Bring it again to go on.'**
+  String get takeOnFileUndone;
+
+  /// why a call is refused: the business has no such file
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not known here.'**
+  String get takeOnFileUnknown;
+
+  /// why a file is refused: unknown columns
+  ///
+  /// In en, this message translates to:
+  /// **'The file has columns that are not known here. Use the template.'**
+  String get takeOnFileUnknownColumns;
+
+  /// why a call is refused: the values were deleted after the days they are kept
+  ///
+  /// In en, this message translates to:
+  /// **'The values of this file are not kept any more. Bring the file again.'**
+  String get takeOnFileValuesGone;
+
+  /// said in place of the list while there is no file
+  ///
+  /// In en, this message translates to:
+  /// **'No file has been brought yet.'**
+  String get takeOnFilesNone;
+
+  /// heading of the list of files a business brought
+  ///
+  /// In en, this message translates to:
+  /// **'Files brought so far'**
+  String get takeOnFilesTitle;
+
+  /// button: checking or adding goes on where it stopped
+  ///
+  /// In en, this message translates to:
+  /// **'Go on'**
+  String get takeOnGoOn;
+
+  /// the titles of the columns of a chosen file do not fit; lists of the columns follow
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row} was read as the titles of the columns, and they do not fit. Use the titles of the template, save the file and choose it again.'**
+  String takeOnHeadings(String row);
+
+  /// heading over the title of the column a chosen file cannot be without
+  ///
+  /// In en, this message translates to:
+  /// **'This column is missing:'**
+  String get takeOnHeadingsMissing;
+
+  /// heading over the columns of a chosen file that name the same column a second time
+  ///
+  /// In en, this message translates to:
+  /// **'These columns are there twice. Keep one of each:'**
+  String get takeOnHeadingsRepeated;
+
+  /// heading over the columns of a chosen file that are not known
+  ///
+  /// In en, this message translates to:
+  /// **'These columns are not known here. Rename or delete them:'**
+  String get takeOnHeadingsUnknown;
+
+  /// what a file of customers holds
+  ///
+  /// In en, this message translates to:
+  /// **'One customer per line, with address, VAT number and contact.'**
+  String get takeOnHoldsCustomers;
+
+  /// what a file of items holds
+  ///
+  /// In en, this message translates to:
+  /// **'One item per line, with unit, price, VAT rate and barcode.'**
+  String get takeOnHoldsItems;
+
+  /// what a file of opening stock needs first
+  ///
+  /// In en, this message translates to:
+  /// **'Bring the items first: a line names its item by its number in the old system.'**
+  String get takeOnHoldsStock;
+
+  /// what a file of suppliers holds
+  ///
+  /// In en, this message translates to:
+  /// **'One supplier per line, with address, VAT number and contact.'**
+  String get takeOnHoldsSuppliers;
+
+  /// below the list of records in use: what to do
+  ///
+  /// In en, this message translates to:
+  /// **'Settle or remove what uses them and try again, or leave the file as it is.'**
+  String get takeOnInUseAdvice;
+
+  /// below the list of records in use when there are more than it names
+  ///
+  /// In en, this message translates to:
+  /// **'This list shows the first {listed} of {all}.'**
+  String takeOnInUseFirst(String listed, String all);
+
+  /// heading of the list of records in use: they kept the whole file from being taken back
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was taken back: {kind, select, customers{{count, plural, one{{shown} customer is in use.} other{{shown} customers are in use.}}} suppliers{{count, plural, one{{shown} supplier is in use.} other{{shown} suppliers are in use.}}} items{{count, plural, one{{shown} item is in use.} other{{shown} items are in use.}}} stock{{count, plural, one{{shown} quantity is in use.} other{{shown} quantities are in use.}}} other{{count, plural, one{{shown} line is in use.} other{{shown} lines are in use.}}}}'**
+  String takeOnInUseNothing(String kind, int count, String shown);
+
+  /// heading of the list of records in use: they stopped the taking back halfway
+  ///
+  /// In en, this message translates to:
+  /// **'This is in the way: {kind, select, customers{{count, plural, one{{shown} customer is in use.} other{{shown} customers are in use.}}} suppliers{{count, plural, one{{shown} supplier is in use.} other{{shown} suppliers are in use.}}} items{{count, plural, one{{shown} item is in use.} other{{shown} items are in use.}}} stock{{count, plural, one{{shown} quantity is in use.} other{{shown} quantities are in use.}}} other{{count, plural, one{{shown} line is in use.} other{{shown} lines are in use.}}}}'**
+  String takeOnInUseStopped(String kind, int count, String shown);
+
+  /// first sentence of the page that brings data from a file
+  ///
+  /// In en, this message translates to:
+  /// **'Every line is checked first, and you see what would be refused before anything is written.'**
+  String get takeOnIntro;
+
+  /// a table a person wanted to save could not be made
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be made. Try again.'**
+  String get takeOnKeepFailed;
+
+  /// how long the server keeps what a file says
+  ///
+  /// In en, this message translates to:
+  /// **'What the lines say stays on the server for {days, plural, one{{shown} day} other{{shown} days}}. After that only the number in the old system, the result and the record stay.'**
+  String takeOnKept(int days, String shown);
+
+  /// name of the sheet and of the kind of file: items
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get takeOnKindItems;
+
+  /// name of the sheet and of the kind of file: what stands on the shelves on the first day
+  ///
+  /// In en, this message translates to:
+  /// **'Opening stock'**
+  String get takeOnKindStock;
+
+  /// what a file holds when this version of the app does not know it
+  ///
+  /// In en, this message translates to:
+  /// **'Other data'**
+  String get takeOnKindUnknown;
+
+  /// what became of one line of a file: it can be added
+  ///
+  /// In en, this message translates to:
+  /// **'Can be added'**
+  String get takeOnLineAddable;
+
+  /// what became of one line of a file: its record was added
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get takeOnLineAdded;
+
+  /// what became of one line of a file: its record was brought before
+  ///
+  /// In en, this message translates to:
+  /// **'Already there'**
+  String get takeOnLineKnown;
+
+  /// the row of a line in the person's own table
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}'**
+  String takeOnLineRow(String row);
+
+  /// one line of a file without a result: checking stopped before it
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked yet'**
+  String get takeOnLineUnchecked;
+
+  /// choice above the lines of a file: the lines that can be added
+  ///
+  /// In en, this message translates to:
+  /// **'Can be added'**
+  String get takeOnLinesAddable;
+
+  /// choice above the lines of a file: the lines that were added
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get takeOnLinesAdded;
+
+  /// choice above the lines of a file: the lines whose record was brought before
+  ///
+  /// In en, this message translates to:
+  /// **'Already there'**
+  String get takeOnLinesKnown;
+
+  /// choice above the lines of a file: the lines that resemble a record that is there
+  ///
+  /// In en, this message translates to:
+  /// **'With a note'**
+  String get takeOnLinesRemarked;
+
+  /// a list inside a sentence that names only the first ones
+  ///
+  /// In en, this message translates to:
+  /// **'{list} and {shown} more'**
+  String takeOnListMore(String list, String shown);
+
+  /// sentence over the cells with a long number the spreadsheet has cut short
+  ///
+  /// In en, this message translates to:
+  /// **'Your spreadsheet has cut these long numbers short. Set the column to text, enter the numbers again, save the file and choose it again.'**
+  String get takeOnLostDigits;
+
+  /// sentence over the cells whose formula shows an error
+  ///
+  /// In en, this message translates to:
+  /// **'The formula in these cells shows an error. Correct it or write the value there yourself, save the file and choose it again.'**
+  String get takeOnLostError;
+
+  /// sentence over the cells with a formula whose result is not in the chosen file
+  ///
+  /// In en, this message translates to:
+  /// **'These cells hold a formula, and its result is not in the file. Open the file in your spreadsheet, save it there and choose it again.'**
+  String get takeOnLostNoResult;
+
+  /// a chosen file has numbers with both decimal signs, and some that could be read either way; lists of the cells follow
+  ///
+  /// In en, this message translates to:
+  /// **'Some numbers have a decimal point, others a decimal comma, and for some it cannot be told which. Write them all the same way, save the file and choose it again.'**
+  String get takeOnMixed;
+
+  /// heading over the numbers with a decimal comma
+  ///
+  /// In en, this message translates to:
+  /// **'With a decimal comma:'**
+  String get takeOnMixedCommas;
+
+  /// heading over the numbers that could be read either way
+  ///
+  /// In en, this message translates to:
+  /// **'Could be read either way:'**
+  String get takeOnMixedOpen;
+
+  /// heading over the numbers with a decimal point
+  ///
+  /// In en, this message translates to:
+  /// **'With a decimal point:'**
+  String get takeOnMixedPoints;
+
+  /// the server stopped making progress with the lines of a file
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{The server is not making progress: {shown} line is still open.} other{The server is not making progress: {shown} lines are still open.}} What is done stays. Try again later.'**
+  String takeOnNeverDone(int count, String shown);
+
+  /// a chosen file has no line below the titles
+  ///
+  /// In en, this message translates to:
+  /// **'There is no line below the titles of the columns. Write one line for each entry, save the file and choose it again.'**
+  String get takeOnNoLines;
+
+  /// the first sheet of a chosen workbook has no line, other sheets hold something: a list of their names follows
+  ///
+  /// In en, this message translates to:
+  /// **'The first sheet has no line below the titles, and only the first one is read. Move the right sheet to the front, save the file and choose it again. These sheets hold something:'**
+  String get takeOnNoLinesSheets;
+
+  /// a chosen file is a picture, a PDF, a web page or a document
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a table. Save your table as an Excel workbook (.xlsx) or as CSV and choose that file.'**
+  String get takeOnNoTable;
+
+  /// the server was not reached or its answer was lost while a file was handed over, checked or added
+  ///
+  /// In en, this message translates to:
+  /// **'The connection was lost. Try again: it goes on where it stopped, and nothing is added twice.'**
+  String get takeOnNotReached;
+
+  /// a file is checked and nothing is written
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has been written yet.'**
+  String get takeOnNotYet;
+
+  /// what else was found in a checked file, and that nothing is written; parts is a list like: 15 lines are refused, 5 customers are there already
+  ///
+  /// In en, this message translates to:
+  /// **'{parts}. Nothing has been written yet.'**
+  String takeOnNotYetAfter(String parts);
+
+  /// the connection was lost while a file was checked or added; the button Go on stands below
+  ///
+  /// In en, this message translates to:
+  /// **'The connection dropped, but nothing is lost. Go on: it continues where it stopped, and nothing is added twice.'**
+  String get takeOnNothingLost;
+
+  /// name of the saved table of old and new numbers; file is the name of the person's own file
+  ///
+  /// In en, this message translates to:
+  /// **'Old and new numbers {file}'**
+  String takeOnNumbersFileName(String file);
+
+  /// a chosen workbook is of Excel 2003 or older, or has a password
+  ///
+  /// In en, this message translates to:
+  /// **'This file has a password, or it was made by Excel 2003 or older. Open it in your spreadsheet, remove the password, save it as an Excel workbook (.xlsx) and choose that file.'**
+  String get takeOnOldOrLocked;
+
+  /// a quotation mark in a chosen text has no partner
+  ///
+  /// In en, this message translates to:
+  /// **'In row {row} a quotation mark opens and is never closed, so what comes after it cannot be told apart. Delete it or add the missing one, save the file and choose it again.'**
+  String takeOnOpenQuote(String row);
+
+  /// how numbers that could be read two ways are read: the sign in them is the decimal sign. example is such a number, place its cell
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{example} ({place}) is read as a number with three decimals, as in your number format.} other{{shown} numbers are written like {example} ({place}). They are read as in your number format, with three decimals.}} If that is wrong, save the table as an Excel workbook (.xlsx) and choose that file.'**
+  String takeOnReadDecimals(
+    int count,
+    String shown,
+    String example,
+    String place,
+  );
+
+  /// how many lines were read from a chosen file, behind the kind they are of
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{shown} line} other{{shown} lines}}'**
+  String takeOnReadLines(int count, String shown);
+
+  /// which rows of a chosen file are notes; rows is a list of row numbers
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Row {rows} is a note and is not read.} other{Rows {rows} are notes and are not read.}}'**
+  String takeOnReadNotes(int count, String rows);
+
+  /// which other sheets of a chosen workbook hold something and are not read; sheets is a list of their names
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Another sheet holds something and is not read: {sheets}. To bring it as well, save it as a file of its own.} other{Other sheets hold something and are not read: {sheets}. To bring them as well, save each as a file of its own.}}'**
+  String takeOnReadSheets(int count, String sheets);
+
+  /// how numbers that could be read two ways are read: the sign in them separates thousands. example is such a number, plain the same without the sign, place its cell
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{example} ({place}) is read as {plain}, as in your number format.} other{{shown} numbers are written like {example} ({place}). They are read as in your number format: {example} is {plain}.}} If that is wrong, save the table as an Excel workbook (.xlsx) and choose that file.'**
+  String takeOnReadThousands(
+    int count,
+    String shown,
+    String example,
+    String place,
+    String plain,
+  );
+
+  /// why a line of stock is refused: its item is not known
+  ///
+  /// In en, this message translates to:
+  /// **'No item has this number. Bring the items first.'**
+  String get takeOnReasonItemUnknown;
+
+  /// why a line is refused: the column has no value
+  ///
+  /// In en, this message translates to:
+  /// **'“{column}” is empty.'**
+  String takeOnReasonMissing(String column);
+
+  /// why a line is refused: the value is not a number or has too many decimals
+  ///
+  /// In en, this message translates to:
+  /// **'“{column}” is not a number the app can take, or it has too many decimals.'**
+  String takeOnReasonNotANumber(String column);
+
+  /// why a line of stock is refused: a second opening for the same item and place
+  ///
+  /// In en, this message translates to:
+  /// **'This item already has its opening stock at this place.'**
+  String get takeOnReasonOpeningExists;
+
+  /// why a line is refused when the reason is not known to this version; names the column
+  ///
+  /// In en, this message translates to:
+  /// **'“{column}” was refused, and this version of the app cannot say why.'**
+  String takeOnReasonOtherColumn(String column);
+
+  /// why a line is refused when neither the reason nor the column is known
+  ///
+  /// In en, this message translates to:
+  /// **'This line was refused, and this version of the app cannot say why.'**
+  String get takeOnReasonOtherLine;
+
+  /// why a line is refused: the code names several places
+  ///
+  /// In en, this message translates to:
+  /// **'“{column}”: several places have this code. Write the whole path.'**
+  String takeOnReasonPlaceAmbiguous(String column);
+
+  /// why a line is refused: the code of the place is not known
+  ///
+  /// In en, this message translates to:
+  /// **'“{column}”: no place has this code.'**
+  String takeOnReasonPlaceUnknown(String column);
+
+  /// why a line is refused: several VAT rates have this percentage
+  ///
+  /// In en, this message translates to:
+  /// **'The business has several active VAT rates of this percentage. Leave it empty and choose the rate on the item.'**
+  String get takeOnReasonRateAmbiguous;
+
+  /// why a line is refused: no VAT rate has this percentage
+  ///
+  /// In en, this message translates to:
+  /// **'The business has no active VAT rate of this percentage.'**
+  String get takeOnReasonRateUnknown;
+
+  /// why a line is refused: another row of the file has the same value
+  ///
+  /// In en, this message translates to:
+  /// **'“{column}” is already in row {line}.'**
+  String takeOnReasonRepeated(String column, String line);
+
+  /// why a line is refused: another customer or supplier has the same VAT number or supplier number
+  ///
+  /// In en, this message translates to:
+  /// **'“{column}”: another record already has this one.'**
+  String takeOnReasonTaken(String column);
+
+  /// why a line is refused: the value of the column is too long
+  ///
+  /// In en, this message translates to:
+  /// **'“{column}” is too long.'**
+  String takeOnReasonTooLong(String column);
+
+  /// name of the saved table of refused lines; file is the name of the person's own file
+  ///
+  /// In en, this message translates to:
+  /// **'Refused lines {file}'**
+  String takeOnRefusedFileName(String file);
+
+  /// part of a sentence about a checked file: the lines that are refused
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{shown} line is refused} other{{shown} lines are refused}}'**
+  String takeOnRefusedLines(int count, String shown);
+
+  /// part of the result of a checked file: how many lines can be added
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{shown} can be added} other{{shown} can be added}}'**
+  String takeOnResultAddable(int count, String shown);
+
+  /// part of the result of a file: how many lines were added
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{shown} added} other{{shown} added}}'**
+  String takeOnResultAdded(int count, String shown);
+
+  /// the result of a file that is checked and of which nothing is written; {parts} are the counts
+  ///
+  /// In en, this message translates to:
+  /// **'Checked, nothing added yet: {parts}'**
+  String takeOnResultChecked(String parts);
+
+  /// part of the result of a file: how many lines had their record already
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{shown} was there already} other{{shown} were there already}}'**
+  String takeOnResultKnown(int count, String shown);
+
+  /// the result of a file of which no line was added, refused or there before
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was added'**
+  String get takeOnResultNothing;
+
+  /// part of the result of a file: how many lines were refused
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{shown} refused} other{{shown} refused}}'**
+  String takeOnResultRefused(int count, String shown);
+
+  /// the result of a file whose check stopped before its end
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked to the end'**
+  String get takeOnResultUnchecked;
+
+  /// the result of a file that was being taken back when it stopped
+  ///
+  /// In en, this message translates to:
+  /// **'Taking back stopped'**
+  String get takeOnResultUndoing;
+
+  /// the result of a file whose records were taken back
+  ///
+  /// In en, this message translates to:
+  /// **'Taken back'**
+  String get takeOnResultUndone;
+
+  /// the result of a file in a state this version of the app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'This version of the app does not know how far this file is'**
+  String get takeOnResultUnknown;
+
+  /// the result of a file whose adding stopped, with the lines that are left
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Adding stopped, {shown} line still waits} other{Adding stopped, {shown} lines still wait}}'**
+  String takeOnResultWaiting(int count, String shown);
+
+  /// the result of a file whose adding stopped when the lines that are left could not be counted
+  ///
+  /// In en, this message translates to:
+  /// **'Adding stopped, some lines still wait'**
+  String get takeOnResultWaitingSome;
+
+  /// on the Master data page, under "Bring data from a file"
+  ///
+  /// In en, this message translates to:
+  /// **'Records from another system. Every line is checked first.'**
+  String get takeOnRowNote;
+
+  /// button: saves a table with the number in the old system beside the number here
+  ///
+  /// In en, this message translates to:
+  /// **'Save old and new numbers'**
+  String get takeOnSaveNumbers;
+
+  /// button: saves a table with the lines that were refused and the reasons
+  ///
+  /// In en, this message translates to:
+  /// **'Save the refused lines'**
+  String get takeOnSaveRefused;
+
+  /// button under an added file: opens the list of the records; kind is what the file brings
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, customers{Show the customers} suppliers{Show the suppliers} items{Show the items} other{Show the stock}}'**
+  String takeOnShow(String kind);
+
+  /// menu line of the page of a file: everything the file wrote is taken back
+  ///
+  /// In en, this message translates to:
+  /// **'Take this file back'**
+  String get takeOnTakeBack;
+
+  /// title of the question before a file is taken back
+  ///
+  /// In en, this message translates to:
+  /// **'Take this file back?'**
+  String get takeOnTakeBackAsk;
+
+  /// what happens to the customers of a file when it is taken back
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{The customer of this file goes to the archive. Nothing is deleted, and the same file can bring it back.} other{The {shown} customers of this file go to the archive. Nothing is deleted, and the same file can bring them back.}}'**
+  String takeOnTakeBackCustomers(int count, String shown);
+
+  /// button in the question: the file is taken back
+  ///
+  /// In en, this message translates to:
+  /// **'Take back'**
+  String get takeOnTakeBackDo;
+
+  /// what happens to the items of a file when it is taken back
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{The item of this file is switched off. Nothing is deleted, and the same file can bring it back.} other{The {shown} items of this file are switched off. Nothing is deleted, and the same file can bring them back.}}'**
+  String takeOnTakeBackItems(int count, String shown);
+
+  /// button in the question: nothing happens. It must not read like the button that takes the file back
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it as it is'**
+  String get takeOnTakeBackNot;
+
+  /// what happens to the opening quantities of a file when it is taken back
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{The quantity of this file leaves the shelves again by a movement of its own. Nothing is deleted, and the same file can bring it back.} other{The {shown} quantities of this file leave the shelves again, each by a movement of its own. Nothing is deleted, and the same file can bring them back.}}'**
+  String takeOnTakeBackStock(int count, String shown);
+
+  /// what happens to the suppliers of a file when it is taken back
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{The supplier of this file goes to the archive. Nothing is deleted, and the same file can bring it back.} other{The {shown} suppliers of this file go to the archive. Nothing is deleted, and the same file can bring them back.}}'**
+  String takeOnTakeBackSuppliers(int count, String shown);
+
+  /// below a file that was just taken back: what became of its records, and that it can be brought again
+  ///
+  /// In en, this message translates to:
+  /// **'{parts}. The same file can be brought again.'**
+  String takeOnTakenBackAfter(String parts);
+
+  /// below a file that was taken back
+  ///
+  /// In en, this message translates to:
+  /// **'The same file can be brought again.'**
+  String get takeOnTakenBackAgain;
+
+  /// what became of the records of a file that was just taken back, without a full stop: the text after it follows
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, customers{{count, plural, one{{shown} customer is in the archive} other{{shown} customers are in the archive}}} suppliers{{count, plural, one{{shown} supplier is in the archive} other{{shown} suppliers are in the archive}}} items{{count, plural, one{{shown} item is switched off} other{{shown} items are switched off}}} stock{{count, plural, one{{shown} quantity has left the shelves} other{{shown} quantities have left the shelves}}} other{{count, plural, one{{shown} line was taken back} other{{shown} lines were taken back}}}}'**
+  String takeOnTakenBackDone(String kind, int count, String shown);
+
+  /// a file was taken back, with the day
+  ///
+  /// In en, this message translates to:
+  /// **'Taken back on {date}'**
+  String takeOnTakenBackOn(String date);
+
+  /// a file is being taken back: how far it is
+  ///
+  /// In en, this message translates to:
+  /// **'Taking back: {done} of {shown} {kind, select, customers{{count, plural, one{customer} other{customers}}} suppliers{{count, plural, one{supplier} other{suppliers}}} items{{count, plural, one{item} other{items}}} stock{{count, plural, one{quantity} other{quantities}}} other{{count, plural, one{line} other{lines}}}}'**
+  String takeOnTakingBack(String kind, int count, String done, String shown);
+
+  /// the connection was lost while a file was taken back; the button Go on stands below
+  ///
+  /// In en, this message translates to:
+  /// **'The connection dropped, but nothing is lost. Go on: taking back continues where it stopped.'**
+  String get takeOnTakingBackNothingLost;
+
+  /// taking a file back stopped before the end: how far it came
+  ///
+  /// In en, this message translates to:
+  /// **'Taking back stopped at {done} of {shown} {kind, select, customers{{count, plural, one{customer} other{customers}}} suppliers{{count, plural, one{supplier} other{suppliers}}} items{{count, plural, one{item} other{items}}} stock{{count, plural, one{quantity} other{quantities}}} other{{count, plural, one{line} other{lines}}}}'**
+  String takeOnTakingBackStopped(
+    String kind,
+    int count,
+    String done,
+    String shown,
+  );
+
+  /// said when the template could not be made
+  ///
+  /// In en, this message translates to:
+  /// **'The template could not be made. Try again.'**
+  String get takeOnTemplateFailed;
+
+  /// name of the saved file: the template for one kind of records
+  ///
+  /// In en, this message translates to:
+  /// **'Template {kind}'**
+  String takeOnTemplateFile(String kind);
+
+  /// button that saves an empty table to fill in
+  ///
+  /// In en, this message translates to:
+  /// **'Get the template'**
+  String get takeOnTemplateGet;
+
+  /// the page title on a phone where "Bring data from a file" does not fit
+  ///
+  /// In en, this message translates to:
+  /// **'From a file'**
+  String get takeOnTitleShort;
+
+  /// a chosen file has more bytes, rows or columns than are read
+  ///
+  /// In en, this message translates to:
+  /// **'This file is larger than is read at once. Split the table into several files and choose them one after the other.'**
+  String get takeOnTooLarge;
+
+  /// a chosen text was written by an old program: its accents and umlauts cannot be told apart
+  ///
+  /// In en, this message translates to:
+  /// **'The accents and umlauts in this file cannot be told for certain, because an old program wrote it. Open it in your spreadsheet, see that the names are right, save it as an Excel workbook (.xlsx) and choose that file.'**
+  String get takeOnUnknownLetters;
+
+  /// what uses a record, after its name; several stand behind each other
+  ///
+  /// In en, this message translates to:
+  /// **'{use, select, invoice{has an invoice} quote{has a quote} order{has an order} project{has a project} stock{has a later stock movement} purchase{has a purchase document} payment{has a payment} booking{has a booking} other{is used elsewhere in the business}}'**
+  String takeOnUsedBy(String use);
+
+  /// a note in the file of refused lines when the values were deleted after the days they are kept
+  ///
+  /// In en, this message translates to:
+  /// **'The values of these lines are not kept any more. Take them from your own file by the row and the number.'**
+  String get takeOnValuesGoneNote;
+
+  /// said of a line whose record was in the app before the file was brought
+  ///
+  /// In en, this message translates to:
+  /// **'Was there before'**
+  String get takeOnWasThere;
 
   /// #1866 task export (Word document): ActionBack
   ///
