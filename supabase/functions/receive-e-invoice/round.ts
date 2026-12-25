@@ -8,9 +8,9 @@
 
 import { describeError, logLine } from "../_shared/log.ts";
 import { type Config, type Fetch, toBase64 } from "../_shared/platform_client.ts";
-import { type Received, unreadable } from "./document.ts";
-import { embeddedInvoice } from "./embedded.ts";
-import { type Failure, type Flow, ORIGINAL_BYTES, type Page, Platform, ReadEnded } from "./platform.ts";
+import { embeddedInvoice } from "../_shared/embedded.ts";
+import { ORIGINAL_BYTES, type Received, unreadable } from "../_shared/received_document.ts";
+import { type Failure, type Flow, type Page, Platform, ReadEnded } from "./platform.ts";
 
 export const FN = "receive-e-invoice";
 
