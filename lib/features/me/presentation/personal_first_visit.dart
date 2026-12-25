@@ -22,6 +22,8 @@ import '../../../core/ui/me_kit/me_page.dart';
 import '../../../core/ui/me_kit/me_says.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../directory/providers/messenger_providers.dart';
+import '../../money/providers/finance_overview_provider.dart';
 import '../../profile/domain/profile.dart';
 import '../../profile/providers/profile_providers.dart';
 import '../../workspace/domain/workspace.dart';
@@ -50,10 +52,35 @@ bool noSpaceAtAll(
 /// read (or failed), so the page never claims "nothing here" it has not read;
 /// [facts] are the four getting-started facts, each null while unknown.
 class HomeState {
-  const HomeState({required this.firstVisit, required this.facts});
+  const HomeState({required this.firstVisit, required this.facts, this.loading = false});
 
   final bool? firstVisit;
+
+  /// Nobody knows yet whether this is the first visit, no place is known, and no source has failed: the page waits instead
+  /// of showing sections the welcome would take away again.
+  final bool loading;
   final Map<StartedStep, bool?> facts;
+}
+
+/// Whether a place, or a request for one, is known from what has been read so far.
+bool _placeKnown(WidgetRef ref, PersonalWorkspaceRefs? refs) =>
+    (refs != null && (refs.beyondLocalSpaces.isNotEmpty || refs.refs.any((r) => r.status == RefStatus.pending))) ||
+    (ref.watch(myWorkspacesProvider).value?.isNotEmpty ?? false) ||
+    (ref.watch(linkedServerSpacesProvider).value?.any((s) => s.spaces.isNotEmpty) ?? false);
+
+/// Whether a source of the first-visit decision gave a failure instead of an answer: its section says so and tries again.
+bool _sourceFailed(WidgetRef ref, NextCommitment? next) {
+  final answers = <AsyncValue<Object?>>[
+    ref.watch(personalWorkspaceRefsProvider),
+    ref.watch(myWorkspacesProvider),
+    ref.watch(myReservationsWindowControllerProvider),
+    ref.watch(financeOverviewProvider),
+    ref.watch(messengerInboxProvider),
+  ];
+  final documents = ref.watch(financeOverviewProvider).value;
+  return answers.any((a) => a.hasError && !a.hasValue) ||
+      (next?.failed.isNotEmpty ?? false) ||
+      (documents != null && documents.notAnswered.isNotEmpty && !documents.stillReading);
 }
 
 /// What the spaces say: the place fact (a place, or a pending request) and
@@ -114,7 +141,7 @@ HomeState homeStateOf(WidgetRef ref) {
   final items = attentionItemsOf(ref, spaces.refs);
   final next = bookings.next;
   final bool? firstVisit =
-      spaces.none == null || next == null || items == null
+      spaces.none == null || next == null || next.reading || items == null
       ? null
       : (spaces.none! &&
             !spaces.fact! &&
@@ -123,6 +150,7 @@ HomeState homeStateOf(WidgetRef ref) {
             items.isEmpty);
   return HomeState(
     firstVisit: firstVisit,
+    loading: firstVisit == null && !_placeKnown(ref, spaces.refs) && !_sourceFailed(ref, next),
     facts: {
       StartedStep.account: profile.hasValue ? profile.value != null : null,
       StartedStep.space: spaces.fact,
