@@ -712,7 +712,8 @@ revoke execute on function public.kpi_session_sales(uuid, timestamptz, timestamp
 grant execute on function public.kpi_session_sales(uuid, timestamptz, timestamptz, text, text, text) to authenticated;
 
 -- ── the rows behind an amount ───────────────────────────────────────────────────────────────────────────
--- Page by page, and no customer in them. What the classes were worth is read class by class by whoever may read the people;
+-- Page by page, and no customer in them. What the classes were worth is read class by class by whoever may read the people,
+-- and withheld where the teachers are;
 -- a class of a teacher who stands among the others has its service, its day and its amount (day_only), after the named
 -- classes of its day. Documents and payments have their number for whoever reads the finances, and the class for whoever
 -- may read the people.
@@ -734,7 +735,8 @@ begin
   if p_measure = 'value' and not v_people then
     perform public.refuse('DKN01', null, 'what each class was worth asks for the right to the people');
   end if;
-  if p_filter_by is not distinct from 'practitioner' and public.session_sale_withheld(p_workspace_id, p_from, p_to, p_filter_by, p_filter_value) then
+  if (p_measure = 'value' or p_filter_by is not distinct from 'practitioner')
+     and public.session_sale_withheld(p_workspace_id, p_from, p_to, p_filter_by, p_filter_value) then
     return '{"rows": [], "next": null, "withheld": true}'::jsonb;
   end if;
   return (

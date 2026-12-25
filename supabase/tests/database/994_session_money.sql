@@ -10,7 +10,7 @@
 --   (69.00), three places given freely (0.00): worth 149.00.
 --   The week of 9 November: 33 places at 20.00 (660.00) and a membership of 59.00: invoices 719.00.
 begin;
-select plan(48);
+select plan(49);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-0000994' || lpad(n::text, 5, '0'))::uuid $$;
@@ -228,6 +228,9 @@ select is(pg_temp.sales('2026-12-07', '2026-12-14', 'practitioner', 'hour', '11'
 select is((select count(*) from jsonb_array_elements(pg_temp.behind() -> 'rows') r
             where r ->> 'session_id' = pg_temp.u(742)::text and (r ->> 'at')::timestamptz = pg_temp.at('2026-12-08 11:00')), 1::bigint,
           'who may read the people reads the class and its time');
+
+select is(public.kpi_session_sale_rows_v1(pg_temp.u(101), pg_temp.at('2026-12-07'), pg_temp.at('2026-12-14'), 'value', 'hour', '11'),
+          '{"rows": [], "next": null, "withheld": true}'::jsonb, 'where the teachers are withheld, so is what each class was worth');
 
 -- ── two weeks: the third teacher has two customers and stands with the next smallest ──
 create function pg_temp.weeks(p_by text default null, p_value text default null) returns jsonb language sql stable as $$

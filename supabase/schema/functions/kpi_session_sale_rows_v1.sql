@@ -20,7 +20,8 @@ begin
   if p_measure = 'value' and not v_people then
     perform public.refuse('DKN01', null, 'what each class was worth asks for the right to the people');
   end if;
-  if p_filter_by is not distinct from 'practitioner' and public.session_sale_withheld(p_workspace_id, p_from, p_to, p_filter_by, p_filter_value) then
+  if (p_measure = 'value' or p_filter_by is not distinct from 'practitioner')
+     and public.session_sale_withheld(p_workspace_id, p_from, p_to, p_filter_by, p_filter_value) then
     return '{"rows": [], "next": null, "withheld": true}'::jsonb;
   end if;
   return (
