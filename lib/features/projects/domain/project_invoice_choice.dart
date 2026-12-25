@@ -139,7 +139,6 @@ class ProjectInvoiceChoice {
     ticked: ids,
   );
 
-
   /// The order the work was done in; work of the same moment in the order of its ids, as the server takes it.
   static int _byDay(ProjectEntry a, ProjectEntry b) => switch (a.day.compareTo(b.day)) {
     0 => a.id.compareTo(b.id),
