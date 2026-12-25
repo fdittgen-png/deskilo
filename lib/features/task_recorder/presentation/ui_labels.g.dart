@@ -1677,6 +1677,7 @@ Map<String, _Getter> _part2() => {
   'recordsLocationCraNotice': (l) => l.recordsLocationCraNotice,
   'recurringCostEnd': (l) => l.recurringCostEnd,
   'refusalAbsenceAsked': (l) => l.refusalAbsenceAsked,
+  'refusalBankRecordedForOther': (l) => l.refusalBankRecordedForOther,
   'refusalChoiceInUse': (l) => l.refusalChoiceInUse,
   'refusalCounterTill': (l) => l.refusalCounterTill,
   'refusalServiceCategory': (l) => l.refusalServiceCategory,

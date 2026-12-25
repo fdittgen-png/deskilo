@@ -42,26 +42,11 @@ void demoRequireIssueRight({required bool allowed}) {
   if (!allowed) throw _refusal(PgCode.insufficientPrivilege, 'issuing invoices is not allowed');
 }
 
-/// Whether this request was answered before (and so changes nothing); the
-/// refusals of a request id used for another line and of a blank reason.
-bool demoUnmatchIsReplay(
-  Map<String, DemoUnmatch> done,
-  String requestId,
-  String lineId,
-  String reason,
-) {
-  final earlier = done[requestId];
-  if (earlier != null) {
-    if (earlier.lineId != lineId) {
-      throw _refusal(
-        PgCode.invalidParameterValue,
-        'this request id was already used for a different request',
-      );
-    }
-    return true;
-  }
-  if (reason.isEmpty) throw _refusal(PgCode.invalidParameterValue, 'state why the match is undone');
-  return false;
+/// Whether a request, answered before on [answeredLine] (null: never), is sent again for [lineId] and so changes
+/// nothing; refused when its id was used for another line.
+bool demoUnmatchIsReplay(String? answeredLine, String lineId) {
+  if (answeredLine != null && answeredLine != lineId) _reused();
+  return answeredLine != null;
 }
 
 /// #2380 (0657) — after a bank line matched [invoiceId], keeps the payment's
@@ -118,6 +103,11 @@ void demoRecordMatchPayment(
   return (row: row, rest: rest);
 }
 
+/// Whether books closed [through] a day are closed on the day of [at], whatever time zone each is told in.
+bool demoBooksClosedOn(DateTime at, DateTime? through) =>
+    through != null &&
+    !DateTime.utc(at.year, at.month, at.day).isAfter(DateTime.utc(through.year, through.month, through.day));
+
 /// The match [line] holds, or the refusal the server would answer.
 DemoUnmatchTarget demoUnmatchTarget({
   required DemoMoney money,
@@ -165,9 +155,7 @@ DemoUnmatchTarget demoUnmatchPart({
     );
   }
   final (:row, :rest) = _paymentRows(money, invoiceId, match, paymentId);
-  bool closed(DateTime at) =>
-      closedThrough != null &&
-      !DateTime(at.year, at.month, at.day).isAfter(closedThrough);
+  bool closed(DateTime at) => demoBooksClosedOn(at, closedThrough);
   if (closed(row.matchedAt) ||
       closed(match.matchedAt) ||
       (rest.isNotEmpty && closed(rest.last.matchedAt))) {

@@ -103,7 +103,7 @@ final class BankImportCommandsProvider
 }
 
 String _$bankImportCommandsHash() =>
-    r'633d579836bde8b078447b530cb52ca62968e562';
+    r'2cd418878ebcc8481e25087f13027b303fd3214c';
 
 /// The bounds a file is read under and the suggestion window, from the
 /// active space's settings.

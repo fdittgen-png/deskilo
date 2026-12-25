@@ -68057,6 +68057,18 @@ abstract class AppLocalizations {
   /// **'This is the invoice\'s first payment: undo its later payments first. Nothing was changed.'**
   String get refusalBankMatchUndoLaterFirst;
 
+  /// Refusal DKB04, recorded_for: an invoice of another customer is given to a bank movement that is wholly the payment of {customer}.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment is recorded for {customer}. Take it back first.'**
+  String refusalBankRecordedFor(String customer);
+
+  /// The same refusal when the customer has no name on record.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment is recorded for another customer. Take it back first.'**
+  String get refusalBankRecordedForOther;
+
   /// #4492 Refusal DKB08: a goods movement or a payment is dated inside a closed period of the books.
   ///
   /// In en, this message translates to:

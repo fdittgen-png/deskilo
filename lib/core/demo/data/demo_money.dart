@@ -347,6 +347,10 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
   /// invoice_match_payments.credit_ledger_id keeps it.
   final creditsMade = <String, ({String paymentId, String invoiceId})>{};
 
+  /// Told of each payment whose part was not approved, with the request that decided it: the bank gives its amount back
+  /// to a movement spread over several customers.
+  void Function(String paymentId, String requestId)? onPartNotApproved;
+
   /// The credits moved to another member: credit id → the credit that member got.
   final movedCredits = <String, String>{};
 

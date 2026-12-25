@@ -44202,6 +44202,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'Es el primer pago de la factura: deshaga primero los pagos posteriores. No se cambió nada.';
 
   @override
+  String refusalBankRecordedFor(String customer) {
+    return 'Este pago está registrado para $customer. Anúlelo primero.';
+  }
+
+  @override
+  String get refusalBankRecordedForOther =>
+      'Este pago está registrado para otro cliente. Anúlelo primero.';
+
+  @override
   String get refusalBooksClosedPeriodDated =>
       'Esta fecha está dentro de un periodo contable cerrado: no se registró nada. Es posible una fecha del periodo abierto; solo el propietario puede reabrir el periodo.';
 

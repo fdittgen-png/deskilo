@@ -325,7 +325,7 @@ BankMovementsKpi bankMovementsFromJson(Map<String, Object?> json) {
 }
 
 /// One statement line as the figures read it: its booking day, its signed
-/// amount, what is left of money out once its payments are deducted, and
+/// amount, what is left of it once its payments are deducted, and
 /// its status by the server's name (`bank_line_status`).
 typedef BankLineFigure = ({
   DateTime booking,
@@ -400,8 +400,9 @@ BankAccountMovements bankAccountOf({
     final aside = l.status == 'set_aside';
     if (l.amount > 0) {
       inC += l.amount;
-      if (open) unIn += l.amount;
-      if (l.status == 'recorded') recIn += l.amount;
+      // what is free of a movement spread over several customers is recorded for nobody
+      if (open || l.status == 'recorded' || l.status == 'pending') unIn += l.left;
+      if (l.status == 'recorded') recIn += l.amount - l.left;
       if (aside) asideIn += l.amount;
     } else {
       outC -= l.amount;

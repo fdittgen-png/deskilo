@@ -23471,6 +23471,8 @@
   "@refusalBankMatchUndoLaterFirst": {
     "description": "#2380 (0660) Refusal DKB07: the first payment of an invoice is undone after its later payments."
   },
+  "refusalBankRecordedFor": "Ce paiement est enregistré pour {customer}. Annulez-le d'abord.",
+  "refusalBankRecordedForOther": "Ce paiement est enregistré pour un autre client. Annulez-le d'abord.",
   "refusalBooksClosedPeriodDated": "Cette date se situe dans une période comptable clôturée : rien n'a été enregistré. Une date de la période ouverte est possible ; seul le propriétaire peut rouvrir la période.",
   "@refusalBooksClosedPeriodDated": {
     "description": "#4492 Refusal DKB08: a goods movement or a payment is dated inside a closed period of the books."

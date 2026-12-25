@@ -17,6 +17,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import '../../../features/workspace/domain/closure_day.dart';
 import '../../time/calendar_days.dart';
 import 'bank_statement_repository.dart';
+import 'demo_bank_domain.dart' show BankLineStatus, StoredBankLine;
 import 'floor_plan_repository.dart';
 import 'purchase_repository.dart';
 import 'reservation_repository.dart';
@@ -262,6 +263,13 @@ class DemoPurchaseKpiRepository implements PurchaseKpiRepository {
   }
 }
 
+/// What of movement [l] no payment took, as `bank_line_left_cents`: a movement in still to review is free as a whole,
+/// though nobody may give it yet.
+int _leftOf(StoredBankLine l) {
+  if (!l.isMoneyIn) return l.leftCents;
+  return l.status == BankLineStatus.review ? l.amountCents : l.leftOnLineCents;
+}
+
 /// #5206 -- the bank figures over the space's own statement lines, by the
 /// server's rules (`bankAccountOf`, `kpi_bank_movements`).
 class DemoBankKpiRepository implements BankKpiRepository {
@@ -308,7 +316,7 @@ class DemoBankKpiRepository implements BankKpiRepository {
                   (
                     booking: l.bookingDate,
                     amount: l.amountCents,
-                    left: l.leftCents,
+                    left: _leftOf(l),
                     status: l.status.wire,
                     ownTransfer: l.setAside?.kind.wire == 'own_transfer',
                   ),
