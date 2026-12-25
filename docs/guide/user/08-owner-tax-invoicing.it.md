@@ -1632,7 +1632,7 @@ Guarda come funziona lo spazio.
 **Passaggi**
 
 1. Apra [Analisi aziendale](app:/bi), oppure **Reportistica** nel menu.
-2. Scelga la **Durata del periodo** (**Mese**, **Trimestre**, **Anno**), un confronto e, dove previsto, un raggruppamento.
+2. Scelga la **Durata del periodo** (**Settimana**, **Mese**, **Trimestre**, **Anno**), un confronto e, dove previsto, un raggruppamento.
 3. Legga le analisi per area, come **Finanze** (**Fatturato**, **Incassato**) e **Spazi e capacità**.
 4. Salvi una vista sotto **Viste**, oppure tocchi **Esporta in PDF**.
 
@@ -1647,6 +1647,33 @@ Guarda come funziona lo spazio.
 - **Come si conta**, in fondo alla pagina, apre tutto il resto: prima, una sola volta, ciò che le cifre hanno in comune, poi le note proprie di ogni cifra sotto il suo nome. Il PDF stampa le note con ogni cifra.
 
 **Vedi anche:** [La schermata Fatturazione](help:user.invoicing.hub)
+
+<!-- anchor: user.invoicing.bi-classes -->
+### Le lezioni nell'analisi
+
+**Destinatari:** Proprietario · Amministratore fatturazione
+
+Vuole sapere quanto erano piene le lezioni, che cosa hanno reso e per quanto tempo ha insegnato ogni insegnante.
+
+**Passaggi**
+
+1. Apra [Analisi aziendale](app:/bi) e scelga il periodo. **Settimana** va da lunedì a domenica.
+2. Nell'area dello spazio e della capacità, legga **Riempimento delle lezioni**, **Presenze**, **Non si sono presentati**, **Disdette tardive** e **Ancora in attesa all’inizio**.
+3. Nell'area delle finanze, legga **Importi in fattura per i corsi**, **Incassato per i corsi** e **Valore dei corsi**.
+4. Tocchi una cifra, o **Mostra le righe dietro**, per vedere le lezioni, i documenti, i pagamenti o i posti che la formano. Una riga con la freccia apre la sua lezione.
+5. Scelga **Insegnante** in **Raggruppa per** per confrontare gli insegnanti.
+6. Sotto **Riempimento delle lezioni**, tocchi **Ore tenute per insegnante** per le ore di ogni insegnante nel periodo.
+
+**Da sapere**
+
+- **Valore dei corsi** è quanto erano costati i posti usati. Non è un secondo incasso e nessun costo ne è tolto.
+- Un insegnante pagato a percentuale vede quanto valeva la lezione.
+- I dati di pochi clienti non sono mostrati uno per uno.
+- Le ore vanno dall'inizio alla fine di ogni lezione tenuta. Una lezione con due insegnanti conta per intero per entrambi; gli appuntamenti non sono contati. I nomi sono in ordine alfabetico.
+- Gli importi richiedono il diritto di vedere le finanze; gli insegnanti e le loro ore, quello di vedere i dati personali.
+- Un file contiene le cifre del periodo con le loro note: **Esporta in PDF** per la pagina, e un report salvato anche come **CSV (dati)** o **Cartella di lavoro (XLSX)**. Le righe dietro una cifra e le ore per insegnante si leggono sulla pagina e non sono in nessun file. Una settimana non si può esportare.
+
+**Vedi anche:** [Analisi aziendale](help:user.invoicing.bi)
 
 <!-- anchor: user.invoicing.bi-costs -->
 ### Costi, scadenze e costi condivisi nell'analisi

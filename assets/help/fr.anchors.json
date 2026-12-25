@@ -420,6 +420,7 @@
   "user.invoicing.records-location": "Où les registres sont conservés",
   "user.invoicing.accounting-state": "Arrêter le nouveau travail comptable",
   "user.invoicing.bi": "Analyse d'activité",
+  "user.invoicing.bi-classes": "Les cours dans l'analyse",
   "user.invoicing.bi-costs": "Charges, échéances et charges partagées dans l'analyse",
   "user.advanced.overview": "Avancé",
   "user.advanced.environments": "Un espace a deux côtés",
