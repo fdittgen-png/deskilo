@@ -6,9 +6,12 @@ CREATE OR REPLACE FUNCTION public.einvoice_entry_follow_link()
  SECURITY DEFINER
  SET search_path TO ''
 AS $function$
+declare
+  v_state text;
 begin
-  new.linked_after_approval := exists (select 1 from public.purchase_documents d where d.id = new.purchase_id and d.state = 'approved');
-  if new.linked_after_approval and public.has_permission(new.workspace_id, 'approveExpenses')
+  select d.state into v_state from public.purchase_documents d where d.id = new.purchase_id;
+  new.linked_after_draft := v_state <> 'draft';
+  if v_state = 'approved' and public.has_permission(new.workspace_id, 'approveExpenses')
      and not exists (select 1 from public.purchase_sources s where s.workspace_id = new.workspace_id and s.source_kind = 'inbox'
                         and s.source_id = new.source_id and s.purchase_id <> new.purchase_id) then
     update public.einvoice_inbox i set status = 'matched', decided_at = now(),

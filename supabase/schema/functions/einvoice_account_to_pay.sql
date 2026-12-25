@@ -18,8 +18,9 @@ begin
        and i.document_type not in ('381', '396', '261')
        and (i.status = 'matched' or i.status = 'received' and exists (
              select 1 from public.purchase_sources s join public.purchase_documents d on d.id = s.purchase_id
-              where s.workspace_id = i.workspace_id and s.source_kind = 'inbox' and s.source_id = i.id
-                and d.state = 'approved' and not s.linked_after_approval))
+               left join public.events e on e.id = d.approved_event_id
+              where s.workspace_id = i.workspace_id and s.source_kind = 'inbox' and s.source_id = i.id and d.state = 'approved'
+                and not coalesce(s.linked_after_draft, s.created_datetime > coalesce(d.decided_at, e.decided_at, d.legacy_decided_at), true)))
      order by i.issue_date desc, i.id
   loop
     exit when v_bill.issue_date < v_day;

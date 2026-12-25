@@ -3,7 +3,7 @@
 -- bill and whether the account to pay to is known; taking it over into one draft, matching, rejecting, what waits for whom, and the deletion of either
 -- business. Rolled back.
 begin;
-select plan(128);
+select plan(135);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8001-%s', lpad(n::text, 12, '0'))::uuid
@@ -111,10 +111,19 @@ create or replace function pg_temp.linked(p_number text, p_bill text, n int defa
     pg_temp.u(102), p_bill, (select id from pg_temp.entry(p_number))))
 $f$;
 -- member 7 sends a bill to approval and the owner decides it
-create or replace function pg_temp.decided(p_bill text, p_yes boolean) returns text language sql as $f$
+create or replace function pg_temp.decided(p_bill text, p_yes boolean, p_between text default '') returns text language sql as $f$
   select pg_temp.as_user(7, format('select public.submit_purchase_v1(%L, %L, 1, gen_random_uuid()) ->> ''state''', pg_temp.u(102), p_bill)) || ' '
+      || case when p_between = '' then '' else left(pg_temp.linked(p_between, p_bill), 0) end
       || pg_temp.as_user(2, format('select public.decide_purchase_v1(%L, %L, 1, %L, ''said'', gen_random_uuid()) ->> ''state''', pg_temp.u(102), p_bill, p_yes))
 $f$;
+-- the link of that entry as one made before links were marked, to a purchase decided at these times
+create or replace function pg_temp.unmarked(p_number text, p_decided timestamptz, p_legacy timestamptz default null) returns void language plpgsql as $f$
+declare v uuid := (pg_temp.of(p_number)).id; begin
+  update public.purchase_sources set linked_after_draft = null where purchase_id = v;
+  alter table public.purchase_documents disable trigger user;
+  update public.purchase_documents set decided_at = p_decided, legacy_decided_at = p_legacy where id = v;
+  alter table public.purchase_documents enable trigger user;
+end $f$;
 -- user n takes the entry of that number over: 'created' or 'there' and the purchase, or ERR and the code
 create or replace function pg_temp.take(n int, p_number text, p_req int, p_more jsonb default '{}', p_client boolean default false) returns text language sql as $f$
   select case when r like 'ERR%' then r else (case when (r::jsonb ->> 'created')::boolean then 'created ' else 'there ' end) || (r::jsonb ->> 'purchase_id') end
@@ -194,10 +203,7 @@ insert into public.party_links (id, workspace_id, subject_kind, supplier_id, tar
 
 
 -- ── one reader for the bill to take over ────────────────────────────────────────────────────────────────
-do $do$ begin
-  perform pg_temp.issue(601, 'F-98', '{222000}', '{20}'), pg_temp.deliver(1, 601, 1601);
-  perform pg_temp.issue(603, 'F-100', '{9250}', '{5.5}', 301, 601), pg_temp.deliver(1, 603, 1603);
-end $do$;
+do $do$ begin perform pg_temp.issue(601, 'F-98', '{222000}', '{20}'), pg_temp.deliver(1, 601, 1601); perform pg_temp.issue(603, 'F-100', '{9250}', '{5.5}', 301, 601), pg_temp.deliver(1, 603, 1603); end $do$;
 select is(pg_temp.said('F-98', 'origin') || ' ' || pg_temp.said('F-98', 'has_file') || ' ' || pg_temp.said('F-98', 'status') || ' ' || pg_temp.said('F-98', 'gross_cents'),
           'linked false received 266400', 'whoever sees the finances reads the entry: how it came, that it has no file, its state and total');
 select is(pg_temp.said('F-98', 'lines')::jsonb, (pg_temp.entry('F-98')).lines, 'with its lines as issued');
@@ -212,7 +218,6 @@ select is(pg_temp.as_user(2, format('select public.einvoice_inbox_entry_v1(%L)::
 select is(has_function_privilege('anon', 'public.einvoice_inbox_entry_v1(uuid)', 'execute'), false, 'nor does somebody who is not signed in');
 select is(pg_temp.as_user(3, format('select string_agg(origin || cardinality(check_reasons), '','' order by invoice_number collate "C") from public.einvoice_inbox where workspace_id = %L', pg_temp.u(102))),
           'linked0,linked0', 'the list itself says how an entry came and what is to be checked');
-
 -- the order the invoice names
 insert into public.purchase_orders (id, workspace_id, year, number, supplier_id, state, currency, created_by_member_id, sent_at, sent_via, document_number)
 select pg_temp.u(id), pg_temp.u(102), 2026, no, pg_temp.u(sup), st, 'EUR', pg_temp.u(202), case when st = 'draft' then null else now() end,
@@ -229,7 +234,6 @@ select is(pg_temp.said('O-4', 'order'), 'null', 'none when the order is another 
 select is(pg_temp.said('O-5', 'order'), 'null', 'none when the number is part of a longer one');
 select is(pg_temp.said('O-6', 'order'), 'null', 'none that was never sent');
 select is(pg_temp.said('F-98', 'order'), 'null', 'none without a reference');
-
 -- the bill a credit note lowers
 select is(pg_temp.said('F-100', 'credited_number') || ' ' || pg_temp.said('F-100', 'credited_purchase'), 'F-98 null', 'a credit note names its bill; as long as that is no purchase there is none');
 select is(pg_temp.bill('F-98', 403) ~ '^[0-9a-f-]{36}$', true, 'another supplier has a bill of that number');
@@ -243,7 +247,6 @@ select is(pg_temp.said('F-100', 'credited_purchase.id'), current_setting('t.twic
 select is(pg_temp.said('F-98', 'purchase.id') || ' ' || pg_temp.said('F-98', 'purchase.state'), current_setting('t.twice') || ' draft', 'an entry says which purchase it is in');
 select is(pg_temp.decided(current_setting('t.twice'), false), 'pending rejected', 'the owner rejects that bill');
 select is(pg_temp.said('F-100', 'credited_purchase.id'), current_setting('t.typed'), 'and the other one is left');
-
 -- the account to pay to
 do $do$ begin perform set_config('t.supplier', (select to_jsonb(s)::text from public.suppliers s where s.id = pg_temp.u(401)), false); end $do$;
 select is(pg_temp.said('F-98', 'account'), 'first', 'the first bill of a supplier with an account');
@@ -264,27 +267,18 @@ select is(pg_temp.said('A-2', 'account') || ' ' || pg_temp.said('A-5', 'account'
 select is(pg_temp.match('N-1', 803), '', 'a later bill without an account is matched');
 select is(pg_temp.said('A-5', 'account'), 'same', 'and is passed over');
 do $do$ begin perform pg_temp.upload('U-1', 100, 20, p_iban => 'DE02 1203 0000 0000 2020 51'), pg_temp.upload('U-2', 100, 20), pg_temp.upload('U-3', 100, 20, p_iban => ''); end $do$;
-select is(pg_temp.said('U-1', 'has_file') || ' ' || pg_temp.said('U-1', 'account') || ' ' || pg_temp.said('U-2', 'account') || ' ' || pg_temp.said('U-3', 'account'),
-          'true same changed none', 'of a file its own elements are read');
-do $do$ begin
-  perform pg_temp.account('DE89370400440532013000'), pg_temp.arrives(637, 'A-6', '2026-12-06');
-  perform pg_temp.upload('A-6', 10000, 2000, p_iban => 'DE02 1203 0000 0000 2020 51', p_day => '2026-12-06');
-end $do$;
+select is(pg_temp.said('U-1', 'has_file') || ' ' || pg_temp.said('U-1', 'account') || ' ' || pg_temp.said('U-2', 'account') || ' ' || pg_temp.said('U-3', 'account'), 'true same changed none', 'of a file its own elements are read');
+do $do$ begin perform pg_temp.account('DE89370400440532013000'), pg_temp.arrives(637, 'A-6', '2026-12-06'); perform pg_temp.upload('A-6', 10000, 2000, p_iban => 'DE02 1203 0000 0000 2020 51', p_day => '2026-12-06'); end $do$;
 select is(pg_temp.said('A-6', 'check_reasons') || ' ' || pg_temp.said('A-6', 'account'), '["pay_to"] changed', 'where the file and the invoice disagree it is never the same');
 do $do$ begin perform pg_temp.arrives(638, 'A-7', '2026-12-03'); end $do$;
 select is(pg_temp.match('A-7', 804), '', 'a second bill of the last day, with the other account, is matched');
 select is(pg_temp.said('A-5', 'account') || ' ' || pg_temp.said('A-2', 'account'), 'changed changed', 'two accounts on the last day: neither is the same');
 select is((select to_jsonb(s)::text from public.suppliers s where s.id = pg_temp.u(401)), current_setting('t.supplier'), 'the record of the supplier is as it was');
-do $do$ begin
-  perform pg_temp.upload('V-1', 10000, 2000, 'DE222222222'), pg_temp.upload('V-2', 10000, 2000, 'DE222222222');
-  perform set_config('t.v', pg_temp.bill('V-1', 403), false), pg_temp.linked('V-1', current_setting('t.v'));
-end $do$;
+do $do$ begin perform pg_temp.upload('V-1', 10000, 2000, 'DE222222222'), pg_temp.upload('V-2', 10000, 2000, 'DE222222222'); perform set_config('t.v', pg_temp.bill('V-1', 403), false), pg_temp.linked('V-1', current_setting('t.v')); end $do$;
 select is(pg_temp.said('V-2', 'account'), 'first', 'a file in a draft is not decided');
-select is(pg_temp.decided(current_setting('t.v'), true) || ' ' || pg_temp.said('V-2', 'account') || ' ' || (pg_temp.entry('V-1')).status, 'pending approved same received',
-          'once its bill is approved it is the measure, and stays received');
+select is(pg_temp.decided(current_setting('t.v'), true) || ' ' || pg_temp.said('V-2', 'account') || ' ' || (pg_temp.entry('V-1')).status, 'pending approved same received', 'once its bill is approved it is the measure, and stays received');
 select is(pg_temp.as_user(2, format('select public.reject_einvoice(%L, ''no'')::text', (select id from pg_temp.entry('V-1')))) || pg_temp.said('V-2', 'account'), 'first', 'until it is rejected itself');
 do $do$ begin update public.einvoice_inbox set status = 'received', reject_reason = '', decided_by = null, decided_at = null where id = (select id from pg_temp.entry('V-1')); end $do$;
-
 -- every account of the new entry has to be one of the last bill's, and a number that is no IBAN is one with its bank
 do $do$ begin
   perform pg_temp.upload('B-1', 10000, 2000, p_day => '2026-12-10'), pg_temp.match('B-1', 805);
@@ -310,8 +304,7 @@ select is(pg_temp.said('D-2', 'account'), 'changed', 'a file with another bank')
 select is(pg_temp.said('D-3', 'account'), 'changed', 'a file without the bank');
 select is(pg_temp.said('D-4', 'account'), 'changed', 'a file that names the bank by its BIC');
 select is(pg_temp.said('C-2', 'accounts') || pg_temp.said('D-2', 'accounts') || pg_temp.said('B-5', 'accounts'),
-          '[{"account": "0012345678", "bank_code": "202020"}][{"account": "0012345678", "bank_code": "303030"}][{"account": "DE02120300000000202051", "bank_code": null}]',
-          'the reader names each account with the code of its bank');
+          '[{"account": "0012345678", "bank_code": "202020"}][{"account": "0012345678", "bank_code": "303030"}][{"account": "DE02120300000000202051", "bank_code": null}]', 'the reader names each account with the code of its bank');
 do $do$ begin
   perform pg_temp.pay('{"account_number": "0012345678", "bank_code": "202020"}');
   perform pg_temp.arrives(648, 'E-1', '2026-12-13'), pg_temp.upload('E-1', 10000, 2000, p_iban => '0012345678', p_day => '2026-12-13');
@@ -330,12 +323,10 @@ select is(public.einvoice_pay_to_accounts('{"account_number": "12 3", "bic": "CO
 select is(array[public.einvoice_file_agrees_on_account(pg_temp.file('a', '5/COBADEFF'), '{"account_number": "5", "bic": "COBADEFF"}'),
                 public.einvoice_file_agrees_on_account(pg_temp.file('a', '5'), '{"account_number": "5"}'),
                 public.einvoice_file_agrees_on_account(pg_temp.file('a', '5'), '{"account_number": "5", "bank_code": "1"}'),
-                public.einvoice_file_agrees_on_account(pg_temp.file('a', '5/1'), '{"account_number": "5"}')],
-          array[true, true, false, false], 'a number is the same account with the same bank, or where neither side names one');
+                public.einvoice_file_agrees_on_account(pg_temp.file('a', '5/1'), '{"account_number": "5"}')], array[true, true, false, false], 'a number is the same account with the same bank, or where neither side names one');
 select is(public.einvoice_file_accounts('<I><A><PayeePartyCreditorFinancialAccount><ProprietaryID>5</ProprietaryID></PayeePartyCreditorFinancialAccount><PayeeSpecifiedCreditorFinancialInstitution><BICID>COBADEFF</BICID></PayeeSpecifiedCreditorFinancialInstitution></A>'
             || '<PayeeFinancialAccount><ID>6</ID><FinancialInstitutionBranch><FinancialInstitution><ID>BYLADEM1001</ID></FinancialInstitution></FinancialInstitutionBranch></PayeeFinancialAccount></I>'),
           array['5 COBADEFF', '6 BYLADEM1001'], 'by its BIC where a file names nothing else');
-
 -- the last bill is one that was in its purchase when that was approved, or one that is matched
 do $do$ declare v text; begin
   perform pg_temp.upload('G-1', 10000, 2000, p_day => '2026-12-20');
@@ -344,22 +335,43 @@ do $do$ declare v text; begin
   perform pg_temp.pay('{"iban": "DE89370400440532013000"}'), pg_temp.arrives(693, 'G-4', '2026-12-20');
 end $do$;
 select is((pg_temp.entry('G-1')).status || ' ' || pg_temp.said('G-2', 'account') || ' ' || pg_temp.said('G-4', 'account'), 'received changed same', 'a file in an approved bill is the measure of a delivered invoice');
-do $do$ declare v text; begin
-  perform pg_temp.upload('G-5', 10000, 2000, p_iban => 'DE02 1203 0000 0000 2020 51', p_day => '2026-12-21');
-  v := pg_temp.bill('G-5'); perform pg_temp.decided(v, true), pg_temp.linked('G-5', v);
-end $do$;
+do $do$ declare v text; begin perform pg_temp.upload('G-5', 10000, 2000, p_iban => 'DE02 1203 0000 0000 2020 51', p_day => '2026-12-21'); v := pg_temp.bill('G-5'); perform pg_temp.decided(v, true), pg_temp.linked('G-5', v); end $do$;
 select is((pg_temp.entry('G-5')).status || ' ' || pg_temp.said('G-2', 'account') || ' ' || pg_temp.said('G-4', 'account'), 'received changed same', 'a file linked after the approval is not');
 do $do$ declare v text := pg_temp.bill('G-3'); begin perform pg_temp.decided(v, true), pg_temp.linked('G-3', v); end $do$;
 select is((pg_temp.entry('G-3')).status || ' ' || pg_temp.said('G-2', 'account'), 'received changed', 'nor is a delivered invoice linked after it');
 select is(pg_temp.match('G-5', 809) || pg_temp.said('G-2', 'account') || ' ' || pg_temp.said('G-4', 'account'), 'same changed', 'until somebody who may decide it has matched it');
+do $do$ declare v text; begin perform pg_temp.upload('G-6', 10000, 2000, p_day => '2026-12-22'); v := pg_temp.bill('G-6'); perform pg_temp.decided(v, true, 'G-6'); end $do$;
+select is((pg_temp.of('G-6')).state || ' ' || pg_temp.said('G-2', 'account') || ' ' || pg_temp.match('G-6', 810) || pg_temp.said('G-2', 'account'), 'approved same changed',
+          'nor one linked while its bill waited for approval, until it is matched');
+do $do$ declare v text; begin
+  perform pg_temp.upload('G-7', 10000, 2000, p_iban => 'DE02 1203 0000 0000 2020 51', p_day => '2026-12-23');
+  v := pg_temp.bill('G-7'); perform pg_temp.linked('G-7', v), pg_temp.decided(v, true);
+  perform pg_temp.unmarked('G-7', now());
+end $do$;
+select is(pg_temp.said('G-4', 'account'), 'changed', 'of a link that is not marked the time tells: there when the bill was approved');
+do $do$ begin perform pg_temp.unmarked('G-7', now() - interval '1 hour'); end $do$;
+select is(pg_temp.said('G-4', 'account'), 'same', 'made after the approval');
+do $do$ begin perform pg_temp.unmarked('G-7', null); end $do$;
+select is(pg_temp.said('G-4', 'account'), 'same', 'and without a time of the approval it is taken for later');
+do $do$ declare d timestamptz; n int; begin
+  foreach n in array array[8, 9] loop
+    perform pg_temp.upload('G-' || n, 10000, 2000, p_iban => 'DE02 1203 0000 0000 2020 51', p_day => ('2026-12-' || 16 + n)::date);
+    insert into public.events (id, workspace_id, type, action, actor_member_id, subject_member_id, payload, status, decided_at)
+    values (pg_temp.u(822 + n), pg_temp.u(102), 'expense', 'created', pg_temp.u(202), pg_temp.u(202), '{"amount_cents": 12000, "category": "other", "note": "paid"}', 'confirmed', case n when 8 then now() end);
+    perform pg_temp.linked('G-' || n, (select s.purchase_id::text from public.purchase_sources s where s.source_kind = 'expense_event' and s.source_id = pg_temp.u(822 + n)));
+  end loop;
+  perform pg_temp.unmarked('G-9', null);
+end $do$;
+select is(pg_temp.said('G-4', 'account'), 'same', 'an expense approved at no known time');
+do $do$ begin perform pg_temp.unmarked('G-8', null); end $do$;
+select is(pg_temp.said('G-4', 'account'), 'changed', 'one approved with its expense has the time of that');
+do $do$ begin perform pg_temp.unmarked('G-8', now() - interval '1 hour'), pg_temp.unmarked('G-9', null, now()); end $do$;
+select is(pg_temp.said('G-4', 'account'), 'changed', 'an older one the time that was kept of it');
 
 
 -- ── taking over ─────────────────────────────────────────────────────────────────────────────────────────
 -- from here on the buyer has purchases and no e-invoicing
-do $do$ begin
-  perform pg_temp.flags('{"einvoiceCustomerDelivery": false}');
-  perform pg_temp.arrives(660 + n, 'T-' || n, '2026-12-07') from generate_series(1, 14) n;
-end $do$;
+do $do$ begin perform pg_temp.flags('{"einvoiceCustomerDelivery": false}'); perform pg_temp.arrives(660 + n, 'T-' || n, '2026-12-07') from generate_series(1, 14) n; end $do$;
 select is(pg_temp.said('T-1', 'origin'), 'linked', 'a delivered invoice is read without e-invoicing');
 select is(pg_temp.take(3, 'T-1', 901), 'ERR DKN01', 'the right to see the finances alone takes nothing over');
 select is(pg_temp.take(5, 'T-1', 901), 'ERR DKN01', 'nor does another business');
@@ -386,15 +398,11 @@ select is(pg_temp.match('T-1', 811), 'ERR DKD01', 'for a match too');
 select is((pg_temp.entry('V-1')).status, 'received', 'a file in an approved bill stays as it was');
 select is(pg_temp.take(7, 'F-100', 904, jsonb_build_object('kind', 'bill', 'original_document_id', current_setting('t.typed'))), 'created ' || (pg_temp.of('F-100')).id, 'a credit note is taken over');
 select is((select d.kind || ' ' || d.original_document_id from pg_temp.of('F-100') d), 'credit_note ' || current_setting('t.typed'), 'as a credit note on its bill, whatever was asked for');
-
 -- decided without a purchase, and by another way
 select is(pg_temp.match('T-2', 812) || (pg_temp.entry('T-2')).status, 'matched', 'a delivered invoice is matched with an expense, without e-invoicing');
 select is(pg_temp.as_user(2, format('select public.reject_einvoice(%L, ''no'')::text', (select id from pg_temp.entry('T-3')))) || (pg_temp.entry('T-3')).status, 'rejected', 'and rejected');
 select is(pg_temp.take(7, 'T-3', 905), 'ERR DKD01', 'a rejected one is not taken over');
-do $do$ begin
-  perform set_config('t.hand', pg_temp.bill('T-4'), false), pg_temp.decided(current_setting('t.hand'), true);
-  perform set_config('t.waits', pg_temp.waiting(2), false);
-end $do$;
+do $do$ begin perform set_config('t.hand', pg_temp.bill('T-4'), false), pg_temp.decided(current_setting('t.hand'), true); perform set_config('t.waits', pg_temp.waiting(2), false); end $do$;
 select is(pg_temp.linked('T-4', current_setting('t.hand')) || (pg_temp.entry('T-4')).status, current_setting('t.hand') || 'received', 'who records bills alone links it to a bill approved before and decides nothing');
 select is(pg_temp.waiting(2), current_setting('t.waits'), 'it waits on for whoever may decide');
 select is(pg_temp.linked('T-4', current_setting('t.hand'), 2) || (pg_temp.entry('T-4')).status, current_setting('t.hand') || 'matched', 'who may, and links it again, decides it');
@@ -406,13 +414,9 @@ do $do$ begin
 end $do$;
 select is((select row(e.status, right(e.decided_by::text, 3), right(d.decided_by_member_id::text, 3))::text from pg_temp.entry('T-10') e, pg_temp.of('T-10') d), '(matched,203,202)',
           'linked by somebody who may decide it is matched at once, in their name and not in that of who approved the bill');
-
-do $do$ begin
-  perform set_config('t.hand', pg_temp.bill('T-13'), false), pg_temp.decided(current_setting('t.hand'), true), pg_temp.linked('T-13', current_setting('t.hand'));
-end $do$;
-select is((pg_temp.entry('T-13')).status || pg_temp.as_user(2, format('select public.reject_einvoice(%L, ''no'')::text', (select id from pg_temp.entry('T-13')))) || (pg_temp.entry('T-13')).status,
-          'receivedrejected', 'linked after the approval by who records bills alone, it is rejected by who may decide');
-
+do $do$ begin perform set_config('t.hand', pg_temp.bill('T-13'), false), pg_temp.decided(current_setting('t.hand'), true), pg_temp.linked('T-13', current_setting('t.hand')); end $do$;
+select is(pg_temp.match('T-13', 825) || ' ' || (pg_temp.entry('T-13')).status || pg_temp.as_user(2, format('select public.reject_einvoice(%L, ''no'')::text', (select id from pg_temp.entry('T-13')))) || (pg_temp.entry('T-13')).status,
+          'ERR DKD01 receivedrejected', 'linked after the approval by who records bills alone, it is matched with no other expense and rejected by who may decide');
 -- while the purchase it is in is to be decided, that purchase decides
 do $do$ begin perform pg_temp.take(7, 'T-11', 910), pg_temp.take(7, 'V-2', 911, jsonb_build_object('supplier_id', pg_temp.u(403))); end $do$;
 select is(pg_temp.as_user(2, format('select public.reject_einvoice(%L, ''no'')::text', (select id from pg_temp.entry('T-11')))), 'ERR DKD01', 'an entry in a draft is not rejected');
@@ -433,8 +437,8 @@ do $do$ begin
   values (pg_temp.u(824), pg_temp.u(102), 'expense', 'created', pg_temp.u(202), pg_temp.u(202), '{"amount_cents": 12000, "category": "other", "note": "paid"}', 'confirmed');
   perform pg_temp.linked('T-14', (select s.purchase_id::text from public.purchase_sources s where s.source_kind = 'expense_event' and s.source_id = pg_temp.u(824)));
 end $do$;
-select is((pg_temp.of('T-14')).state || (pg_temp.entry('T-14')).status || pg_temp.as_user(2, format('select public.match_einvoice(%L, %L)::text', (select id from pg_temp.entry('T-14')), pg_temp.u(824))) || (pg_temp.entry('T-14')).status,
-          'approvedreceivedmatched', 'an open entry of an approved purchase is matched with the expense of it');
+select is((pg_temp.of('T-14')).state || ' ' || pg_temp.match('T-14', 826) || ' ' || (pg_temp.entry('T-14')).status || pg_temp.as_user(2, format('select public.match_einvoice(%L, %L)::text', (select id from pg_temp.entry('T-14')), pg_temp.u(824))) || (pg_temp.entry('T-14')).status,
+          'approved ERR DKD01 receivedmatched', 'an open entry of an approved purchase is matched with the expense of it and no other');
 -- an entry decided otherwise, as by a decision of the same moment
 do $do$ begin update public.einvoice_inbox set status = 'rejected', reject_reason = 'no', decided_at = now() where id = (select id from pg_temp.entry('T-11')); end $do$;
 select is(pg_temp.decided((pg_temp.of('T-11')).id::text, true) || ' ' || (pg_temp.of('T-11')).state, 'pending ERR DKD01 pending', 'a bill whose entry is rejected is not approved');
@@ -442,14 +446,10 @@ do $do$ begin update public.einvoice_inbox set status = 'matched', matched_event
 select is(right(pg_temp.decided((pg_temp.of('T-11')).id::text, true), 9) || ' ' || (pg_temp.of('T-11')).state, 'ERR DKD01 pending', 'nor one whose entry is matched with another expense');
 do $do$ begin update public.einvoice_inbox set status = 'received', matched_event_id = null, decided_at = null where id = (select id from pg_temp.entry('T-11')); end $do$;
 select is(pg_temp.decided((pg_temp.of('T-11')).id::text, true) || ' ' || (pg_temp.entry('T-11')).status, 'ERR P0001 approved matched', 'with the entry open it is');
-
 select is(pg_temp.take(7, 'T-5', 906) || pg_temp.decided((pg_temp.of('T-5')).id::text, false), 'created ' || (pg_temp.of('T-5')).id || 'pending rejected', 'a bill taken over is rejected');
 select is(pg_temp.take(7, 'T-5', 907) || (pg_temp.entry('T-5')).status, 'ERR DKD01received', 'the entry is not taken over again and still open');
-
 -- ── what waits ──────────────────────────────────────────────────────────────────────────────────────────
-do $do$ begin
-  update public.einvoice_inbox set status = 'rejected', decided_at = now() where workspace_id = pg_temp.u(102) and status = 'received' and invoice_number !~ '^(T|U|F-100)';
-end $do$;
+do $do$ begin update public.einvoice_inbox set status = 'rejected', decided_at = now() where workspace_id = pg_temp.u(102) and status = 'received' and invoice_number !~ '^(T|U|F-100)'; end $do$;
 select is(pg_temp.waiting(2), '5', 'the four nobody took over wait, and the one whose bill was rejected; the files do not count without e-invoicing');
 do $do$ begin perform pg_temp.take(7, 'T-6', 908); end $do$;
 select is(pg_temp.waiting(2), '4', 'one taken over waits no more');
@@ -466,7 +466,6 @@ select is(pg_temp.waiting(2) || ' ' || pg_temp.waiting(3), '3 absent', 'without 
 do $do$ begin perform pg_temp.flags('{"purchases": true, "einvoiceCustomerDelivery": false}'); end $do$;
 select is(pg_temp.as_user(2, format('select public.reject_einvoice(%L, ''no'')::text', (select id from pg_temp.entry('T-5')))) || (pg_temp.entry('T-5')).status || ' ' || pg_temp.waiting(2), 'rejected 3',
           'an entry whose bill was rejected is rejected as well, and waits no more');
-
 -- ── a business is deleted ───────────────────────────────────────────────────────────────────────────────
 -- no function deletes a business: the row is deleted, without the guards that keep its last owner and its issued invoices
 alter table public.members disable trigger members_protect_last_owner;
