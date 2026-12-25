@@ -1,4 +1,4 @@
 {
   "calendarFilters": "Filtros",
-  "calendarAlertsNew": "{count, plural, one{Alertas, {count} nueva} other{Alertas, {count} nuevas}}"
+  "calendarAlertsNew": "{count, plural, one{Avisos, {count} nuevo} other{Avisos, {count} nuevos}}"
 }

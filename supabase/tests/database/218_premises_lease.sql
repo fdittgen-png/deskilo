@@ -10,7 +10,7 @@
 --   D the occurrences   E termination   F history is never edited
 -- NOT RUN here: two sessions adding a term to one lease at once.
 begin;
-select plan(54);
+select plan(55);
 
 create function pg_temp.act_as(p_user uuid) returns void language plpgsql as $$
 begin
@@ -163,10 +163,10 @@ select ok((pg_temp.term(pg_temp.u(1), current_setting('t.id'), 2, 'parking', '',
 select is((select count(*)::int from public.expense_schedules where workspace_id = current_setting('t.a')::uuid), 0, 'C: readback: no refusal made a scheduled expense');
 select set_config('t.t1', pg_temp.term(pg_temp.u(1), current_setting('t.id'), 2, 'rent', '', 100000, 1, '2026-03-01', 17)::text, true);
 select is(current_setting('t.t1')::jsonb ->> 'status', 'active', 'C: the first term activates the lease');
-select is((select concat_ws('/', es.status, es.amount_cents, es.next_due, es.every, es.unit, (es.supplier_id = '00000000-0000-4000-8000-0000256900a1')::text,
+select is((select concat_ws('/', es.status, es.amount_cents, (es.next_due > public.workspace_today(es.workspace_id))::text, es.every, es.unit, (es.supplier_id = '00000000-0000-4000-8000-0000256900a1')::text,
                             (es.member_id = pg_temp.mem(1))::text)
              from public.expense_schedules es where es.workspace_id = current_setting('t.a')::uuid),
-  'active/100000/2026-03-01/1/month/true/true', 'C: it owns one active monthly schedule, with the lessor, answered by the responsible member');
+  'active/100000/true/1/month/true/true', 'C: it owns one active monthly schedule, with the lessor, answered by the responsible member, its periods up to today written');
 select is(pg_temp.term(pg_temp.u(1), current_setting('t.id'), 2, 'rent', '', 100000, 1, '2026-03-01', 17), current_setting('t.t1')::jsonb, 'C: the same request answers the original');
 select ok((pg_temp.term(pg_temp.u(1), current_setting('t.id'), 3, 'rent', '', 105000, 1, '2026-03-01', 18)::text) like '%starts after the one in force%',
   'C: a new term starts after the one in force');
@@ -179,7 +179,10 @@ select is((select string_agg(coalesce(es.ends_on::text, 'open'), ' | ' order by 
 select is(jsonb_array_length(current_setting('t.t2')::jsonb -> 'terms'), 2, 'C: the lease reads back with both terms');
 
 -- ── D: the occurrences ─────────────────────────────────────────────────
-select ok(pg_temp.sweep() >= 8, 'D: the sweep materialises the occurrences up to today');
+select is((select count(*)::int from public.expense_occurrences where workspace_id = current_setting('t.a')::uuid),
+  public.expense_schedule_index('2026-03-01', 'month', 1, public.workspace_today(current_setting('t.a')::uuid) + 1),
+  'D: every period up to today stands since the terms were added');
+select is(pg_temp.sweep(), 0, 'D: and the later sweep adds none');
 select is((select count(*)::int from public.expense_occurrences where workspace_id = current_setting('t.a')::uuid and amount_cents = 100000), 6,
   'D: golden: six occurrences at 1 000.00 (March to August)');
 select is((select count(*)::int from public.expense_occurrences where workspace_id = current_setting('t.a')::uuid and amount_cents = 105000

@@ -1076,17 +1076,17 @@
      "click": "Farid Haddad"
     },
     {
-     "click": "INV-2026-0001"
+     "click": "AV-2026-"
     }
    ],
    "parts": [
     {
      "id": "refund",
      "clip": [
-      12,
-      56,
-      366,
-      434
+      8,
+      50,
+      374,
+      488
      ]
     }
    ]

@@ -266,44 +266,60 @@
    "shows": "general details of the workspace",
    "steps": [
     {
-     "hash": "#/workspace-settings"
+     "hash": "#/workspace-settings?section=general",
+     "wait": 5000
     }
    ],
    "parts": [
     {
      "id": "country",
-     "clip": [
-      0,
-      252,
-      390,
-      82
-     ]
+     "from": "field:@workspaceCountryLabel",
+     "to": "@workspaceCurrencyLabel"
     },
     {
      "id": "currency-timezone",
-     "clip": [
-      0,
-      316,
-      390,
-      148
-     ]
+     "from": "@workspaceCurrencyLabel",
+     "to": "@workspaceLanguageLabel"
     },
     {
      "id": "language",
-     "clip": [
-      0,
-      436,
-      390,
-      125
-     ]
+     "from": "@workspaceLanguageLabel",
+     "to": "@workspacePaperLabel"
+    },
+    {
+     "id": "paper",
+     "from": "@workspacePaperLabel",
+     "to": "@workspaceAddressLabel"
     },
     {
      "id": "address",
+     "from": "@workspaceAddressLabel",
+     "below": "@workspaceAddressLabel"
+    },
+    {
+     "id": "business-kind",
+     "steps": [
+      {
+       "hash": "#/workspace-settings?section=business",
+       "wait": 3000
+      }
+     ],
+     "from": "@businessKindTitle",
+     "below": "@businessKindTitle"
+    },
+    {
+     "id": "units",
+     "steps": [
+      {
+       "hash": "#/settings/units",
+       "wait": 3500
+      }
+     ],
      "clip": [
       0,
-      548,
+      0,
       390,
-      95
+      620
      ]
     }
    ]
@@ -314,42 +330,21 @@
    "shows": "community and invitations group",
    "steps": [
     {
-     "hash": "#/workspace-settings",
+     "hash": "#/workspace-settings?section=community",
      "wait": 5000
-    },
-    {
-     "click": "@helpHintDismiss"
-    },
-    {
-     "scroll": 700,
-     "wait": 1500
-    },
-    {
-     "click": "@uxWorkspaceCommunity"
-    },
-    {
-     "wait": 1500
     }
    ],
    "clip": false,
    "parts": [
     {
      "id": "whatsapp-group",
-     "clip": [
-      0,
-      792,
-      390,
-      165
-     ]
+     "from": "@workspaceWhatsappGroupTitle",
+     "to": "@invitationTemplateTitle"
     },
     {
      "id": "invitation-message",
-     "clip": [
-      0,
-      962,
-      390,
-      440
-     ]
+     "from": "@invitationTemplateTitle",
+     "below": "field:@invitationTemplateTitle"
     }
    ]
   },
@@ -359,33 +354,17 @@
    "shows": "appearance and wording group",
    "steps": [
     {
-     "hash": "#/workspace-settings",
+     "hash": "#/workspace-settings?section=appearance",
      "wait": 5000
-    },
-    {
-     "click": "@helpHintDismiss"
-    },
-    {
-     "scroll": 700,
-     "wait": 1500
-    },
-    {
-     "click": "@uxWorkspaceAppearance"
-    },
-    {
-     "wait": 1500
     }
    ],
    "clip": false,
    "parts": [
     {
      "id": "desk-transparency",
-     "clip": [
-      0,
-      1203,
-      390,
-      160
-     ]
+     "from": "@workspaceDeskTransparencyTitle",
+     "below": "@workspaceDeskOpacityValue|percent=100",
+     "padBelow": 30
     }
    ]
   },
@@ -395,33 +374,16 @@
    "shows": "new members group",
    "steps": [
     {
-     "hash": "#/workspace-settings",
+     "hash": "#/workspace-settings?section=membership",
      "wait": 5000
-    },
-    {
-     "click": "@helpHintDismiss"
-    },
-    {
-     "scroll": 700,
-     "wait": 1500
-    },
-    {
-     "click": "@newMemberDefaultsTitle"
-    },
-    {
-     "wait": 1500
     }
    ],
    "clip": false,
    "parts": [
     {
      "id": "defaults",
-     "clip": [
-      0,
-      922,
-      390,
-      280
-     ]
+     "from": "@newMemberDefaultsUnset",
+     "below": "@newMemberOveragePackage"
     }
    ]
   },
@@ -431,33 +393,16 @@
    "shows": "templates and data group",
    "steps": [
     {
-     "hash": "#/workspace-settings",
+     "hash": "#/workspace-settings?section=tools",
      "wait": 5000
-    },
-    {
-     "click": "@helpHintDismiss"
-    },
-    {
-     "scroll": 700,
-     "wait": 1500
-    },
-    {
-     "click": "@uxWorkspaceTools"
-    },
-    {
-     "wait": 1500
     }
    ],
    "clip": false,
    "parts": [
     {
      "id": "tools",
-     "clip": [
-      0,
-      982,
-      390,
-      310
-     ]
+     "from": "@libraryTitle",
+     "below": "@workspaceXmlImportSubtitle"
     }
    ]
   },
@@ -475,30 +420,18 @@
    "parts": [
     {
      "id": "colours",
-     "clip": [
-      0,
-      50,
-      390,
-      430
-     ]
+     "from": "@coloursIntro",
+     "below": "@coloursReset"
     },
     {
      "id": "pattern",
-     "clip": [
-      0,
-      485,
-      390,
-      155
-     ]
+     "from": "@coloursPatternTitle",
+     "to": "@symbolTitle"
     },
     {
      "id": "branding",
-     "clip": [
-      0,
-      850,
-      390,
-      430
-     ]
+     "from": "@symbolTitle",
+     "below": "@coloursLogoHint"
     }
    ]
   },

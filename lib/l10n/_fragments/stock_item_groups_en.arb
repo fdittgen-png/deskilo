@@ -40,7 +40,7 @@
   "@settingHintStockGroupDefaultTagMode": {
     "description": "#4361 setting label/hint"
   },
-  "settingLabelStockGroupDefaultCountDays": "Default count cycle (days)",
+  "settingLabelStockGroupDefaultCountDays": "Goods are counted every",
   "@settingLabelStockGroupDefaultCountDays": {
     "description": "#4361 setting label/hint"
   },

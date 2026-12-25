@@ -372,7 +372,7 @@ In diesem Kapitel:
 
 Sie möchten, dass der Space weiß, wo er zu Hause ist. Diese vier Angaben bestimmen mehr, als man denkt.
 
-<p><img src="images/setup-place-country.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-place-country.de.b800f8256.jpg" width="280"></p>
 
 *Was jede Angabe bestimmt*
 
@@ -1229,7 +1229,7 @@ Sie möchten eine Einladung, die nach Ihrem Space klingt, in der Sprache der Per
 
 <p><img src="images/setup-people-invite.de.b8fa17aa9.jpg" width="280"></p>
 
-<p><img src="images/setup-people-invitation-message--message.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-people-invitation-message--message.de.b254ff59b.jpg" width="280"></p>
 
 **Schritte**
 

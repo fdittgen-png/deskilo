@@ -107,28 +107,44 @@ FakeLeaseCommitmentRepository seedDemoCommitments(DateTime now) {
       );
   }
   final studio = _studioOccurrences(now);
-  final phone = _occurrence('demo-occ-phone', DateTime(now.year, now.month), demoPhoneContractCents, null, []);
+  final phone = [
+    _occurrence('demo-occ-phone', DateTime(now.year, now.month), demoPhoneContractCents, null, []),
+    for (var k = 1; k <= demoPhoneMatchedMonths; k++)
+      _occurrence('demo-occ-phone-$k', DateTime(now.year, now.month - k), demoPhoneContractCents, null, [
+        CommitmentMatch(
+          id: 'demo-match-phone-$k',
+          purchaseId: 'demo-bill-phone-$k',
+          lineNo: 1,
+          allocatedCents: demoPhoneContractCents,
+          reference: 'TEL-${DateTime(now.year, now.month - k).month}',
+          lineGrossCents: demoPhoneContractCents,
+        ),
+      ]),
+  ];
   return FakeLeaseCommitmentRepository(
-    {'demo-lease-premises': lease, demoStudioRentalId: studio, demoPhoneContractId: [phone]},
+    {'demo-lease-premises': lease, demoStudioRentalId: studio, demoPhoneContractId: phone},
     {
       for (final o in lease) o.id: o.termId!,
       for (final o in studio) o.id: demoStudioRentalId,
-      phone.id: demoPhoneContractId,
+      for (final o in phone) o.id: demoPhoneContractId,
     },
   )..businessContracts.add((
     id: demoPhoneContractId,
     amountCents: demoPhoneContractCents,
     unit: 'month',
     every: 1,
-    first: DateTime(now.year, now.month),
+    first: DateTime(now.year, now.month - demoPhoneMatchedMonths),
     endsOn: null,
   ));
 }
 
-/// #5203 -- the telephone and internet the business pays Opale Télécom itself, 47.90 a month from this month: a
+/// #5203 -- the telephone and internet the business pays Opale Télécom itself, 47.90 a month for three months: a
 /// contract of the space, its own contract. This month's occurrence is expected; the approved bill of the same
 /// supplier (demo_purchase_bills_seed.dart) is matched to it from its commitments.
 const demoPhoneContractId = 'demo-contract-phone';
+
+/// How many months before this one the telephone contract began: each is matched to its bill.
+const demoPhoneMatchedMonths = 3;
 
 /// The telephone contract's amount, a month.
 const demoPhoneContractCents = 4790;

@@ -12,7 +12,7 @@
   "@settingUnitMonths": {
     "description": "#2487 settings: Unit."
   },
-  "settingLabelReadinessRecentExportDays": "Finestra dell’esportazione recente",
+  "settingLabelReadinessRecentExportDays": "Un’esportazione dei dati vale come recente per",
   "@settingLabelReadinessRecentExportDays": {
     "description": "#2487 settings: Setting label."
   },
@@ -60,7 +60,7 @@
   "@settingHintMcpNoticeReadRetentionDays": {
     "description": "#2487 retention settings"
   },
-  "settingLabelVatViesEvidenceDays": "Validità del controllo della partita IVA",
+  "settingLabelVatViesEvidenceDays": "Una partita IVA controllata vale per",
   "@settingLabelVatViesEvidenceDays": {
     "description": "#2487 retention settings"
   },
@@ -72,7 +72,7 @@
   "@settingGroupVat": {
     "description": "#2487 retention settings"
   },
-  "settingLabelRetentionUsYears": "Conservazione negli USA, stato (anni)",
+  "settingLabelRetentionUsYears": "Lo stato USA chiede di conservare i documenti per",
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
@@ -84,7 +84,7 @@
   "@settingUnitYears": {
     "description": "#2571 retention settings"
   },
-  "settingLabelPurchaseSingleApproval": "Importo sotto il quale una persona può decidere sulle proprie fatture e sui propri rimborsi (unità monetarie)",
+  "settingLabelPurchaseSingleApproval": "Una sola persona può approvare una fattura sotto",
   "@settingLabelPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
@@ -92,7 +92,7 @@
   "@settingHintPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
-  "settingLabelPurchasePaymentChecker": "Pagamenti registrati da una seconda persona a partire da (unità monetarie)",
+  "settingLabelPurchasePaymentChecker": "Una seconda persona registra i pagamenti a partire da",
   "@settingLabelPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
