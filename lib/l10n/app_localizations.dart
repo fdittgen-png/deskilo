@@ -36714,6 +36714,12 @@ abstract class AppLocalizations {
   /// **'{country} has no VAT: nothing to set here.'**
   String houseNoVat(String country);
 
+  /// The house's first task: instead of the line about tax rates, where somebody said that the business is not registered for VAT.
+  ///
+  /// In en, this message translates to:
+  /// **'This business is not registered for VAT: nothing to set here.'**
+  String get houseNotRegistered;
+
   /// #4005 — a house's first task, naming its prices: houseOwnFeeBands.
   ///
   /// In en, this message translates to:

@@ -23686,6 +23686,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get houseNotRegistered =>
+      'This business is not registered for VAT: nothing to set here.';
+
+  @override
   String get houseOwnFeeBands => 'The fee bands';
 
   @override

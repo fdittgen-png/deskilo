@@ -15385,6 +15385,7 @@ const Set<String> uiLabelKeys = {
   'houseKindService',
   'houseLater',
   'houseNamePricesAfterRates',
+  'houseNotRegistered',
   'houseOwnFeeBands',
   'houseOwnLayout',
   'houseOwnLinks',

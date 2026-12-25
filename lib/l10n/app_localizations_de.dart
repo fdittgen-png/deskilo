@@ -23931,6 +23931,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get houseNotRegistered =>
+      'Dieser Betrieb ist nicht umsatzsteuerpflichtig: Hier ist nichts festzulegen.';
+
+  @override
   String get houseOwnFeeBands => 'Die Beitragsstufen';
 
   @override

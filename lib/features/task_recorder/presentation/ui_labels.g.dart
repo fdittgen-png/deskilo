@@ -12571,6 +12571,7 @@ Map<String, _Getter> _part20() => {
   'helpTitle': (l) => l.helpTitle,
   'helpTopicAccounting': (l) => l.helpTopicAccounting,
   'hmrcPending': (l) => l.hmrcPending,
+  'houseNotRegistered': (l) => l.houseNotRegistered,
   'identityConnectExpired': (l) => l.identityConnectExpired,
   'instanceDelegatesTitle': (l) => l.instanceDelegatesTitle,
   'instanceDoctorPolicyDriftSkippedTitle': (l) => l.instanceDoctorPolicyDriftSkippedTitle,

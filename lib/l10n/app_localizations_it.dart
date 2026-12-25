@@ -23885,6 +23885,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get houseNotRegistered =>
+      'Questa attività non è soggetta a IVA: qui non c’è nulla da impostare.';
+
+  @override
   String get houseOwnFeeBands => 'Le fasce di quota';
 
   @override

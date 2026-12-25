@@ -23960,6 +23960,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get houseNotRegistered =>
+      'Cette entreprise n’est pas assujettie à la TVA : rien à définir ici.';
+
+  @override
   String get houseOwnFeeBands => 'Les tranches de cotisation';
 
   @override

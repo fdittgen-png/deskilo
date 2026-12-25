@@ -12930,6 +12930,7 @@
   "houseNamePrices": "{count, plural, =0{Ihre Preise festlegen (keiner übrig)} one{Ihre Preise festlegen (1 übrig)} other{Ihre Preise festlegen ({count} übrig)}}",
   "houseNamePricesAfterRates": "Legen Sie zuerst die Steuersätze fest.",
   "houseNoVat": "{country} hat keine Mehrwertsteuer: Hier ist nichts festzulegen.",
+  "houseNotRegistered": "Dieser Betrieb ist nicht umsatzsteuerpflichtig: Hier ist nichts festzulegen.",
   "houseOwnFeeBands": "Die Beitragsstufen",
   "houseOwnLayout": "Das Dokumentlayout",
   "houseOwnLinks": "Die Dokumentlinks",

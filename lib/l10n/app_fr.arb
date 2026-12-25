@@ -12930,6 +12930,7 @@
   "houseNamePrices": "{count, plural, =0{Fixer vos prix (aucun restant)} one{Fixer vos prix (1 restant)} other{Fixer vos prix ({count} restants)}}",
   "houseNamePricesAfterRates": "Définissez d’abord les taux de taxe.",
   "houseNoVat": "{country} n’a pas de TVA : rien à définir ici.",
+  "houseNotRegistered": "Cette entreprise n’est pas assujettie à la TVA : rien à définir ici.",
   "houseOwnFeeBands": "Les tranches de cotisation",
   "houseOwnLayout": "La mise en page des documents",
   "houseOwnLinks": "Les liens des documents",

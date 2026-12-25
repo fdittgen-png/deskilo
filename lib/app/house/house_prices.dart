@@ -46,6 +46,12 @@ import '../page_opening.dart';
 bool _noVat(TaxReferenceSet? reference, Workspace workspace) =>
     reference?.gateOf(workspace.countryCode)?.salesTaxMode ?? false;
 
+/// Whether somebody said that [workspace] is not registered for VAT. Every row starts as not registered: without the
+/// date of a confirmation nobody has answered yet, and the rates are still asked for.
+bool _saidNotRegistered(Workspace workspace) =>
+    workspace.vatRegimeConfirmedAt != null &&
+    vatRegimeFromWire(workspace.vatRegime) != VatRegime.vatRegistered;
+
 /// The card of a house whose prices are still to be named; nothing
 /// otherwise.
 class HousePricesCard extends ConsumerWidget {
@@ -71,8 +77,9 @@ class HousePricesCard extends ConsumerWidget {
     if (left.isEmpty) return const SizedBox.shrink();
     final country = localizedCountryName(l10n, workspace.countryCode);
     final noVat = _noVat(watchWorkspaceTaxReference(ref), workspace);
+    final notRegistered = _saidNotRegistered(workspace);
     final taxed = rates.isNotEmpty;
-    final pricesOpen = noVat || taxed;
+    final pricesOpen = noVat || notRegistered || taxed;
     return Card(
       key: const ValueKey('house-prices-card'),
       child: Padding(
@@ -87,11 +94,13 @@ class HousePricesCard extends ConsumerWidget {
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
-            if (noVat)
+            if (noVat || notRegistered)
               ListTile(
                 key: const ValueKey('house-prices-no-vat'),
                 leading: const Icon(Icons.check_circle_outline),
-                title: Text(l10n.houseNoVat(country)),
+                title: Text(
+                  noVat ? l10n.houseNoVat(country) : l10n.houseNotRegistered,
+                ),
               )
             else
               ListTile(

@@ -23851,6 +23851,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get houseNotRegistered =>
+      'Este negocio no está sujeto al IVA: no hay nada que fijar aquí.';
+
+  @override
   String get houseOwnFeeBands => 'Los tramos de cuota';
 
   @override
