@@ -121,7 +121,7 @@
   "@libraryProcessTechnical": {
     "description": "Template apply preview (#1330): the heading for reserved capabilities no process lists"
   },
-  "templateTinyName": "Ein kleiner Coworking-Raum",
+  "templateTinyName": "Ein kleiner Raum",
   "templateTinyDescription": "Genug, um ab der ersten Minute zu buchen und zu scannen.",
   "templateAssociationFrName": "Coworking-Verein (Frankreich)",
   "templateAssociationFrDescription": "Für einen Coworking-Verein in Frankreich: Halbtage von Montag bis Freitag, Feiertage, Beiträge zu 50 % und 100 %, zwei Mehrfachkarten für alle ohne Beitrag, die Rollen des Vorstands und zwei buchbare Etagen.",
