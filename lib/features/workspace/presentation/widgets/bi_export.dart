@@ -25,9 +25,10 @@ import '../../../../core/time/workspace_time.dart';
 import '../../../../core/trace/timings/timing_hooks.dart' show traceTask;
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../money/presentation/money_letters.dart'; // #4766 money's printing door
 import '../../domain/bi_class_scope.dart' show BiPageCard;
-import '../../domain/bi_modules.dart' show BiDrill;
+import '../../domain/bi_modules.dart' show BiDrill, BiModule;
 import '../../domain/bi_query.dart';
 import '../../domain/bi_report_pdf.dart';
 import '../../domain/bi_report_print.dart';
@@ -37,12 +38,90 @@ import '../../providers/bi_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../bi_print_strings_l10n.dart';
 import 'bi_dashboard_content.dart';
-import 'bi_module_section.dart' show biModuleViews;
+import 'bi_module_section.dart' show BiModuleView, biModuleViews;
 import 'bi_scope_line.dart' show biFilterInWords;
-import 'bi_toolbar.dart' show biDimensionName, biPeriodLabel;
+import 'bi_toolbar.dart' show biPeriodLabel;
+
+/// What the page's own PDF says of each card, from the reads the page makes and shares.
+class _PageSections {
+  const _PageSections(this.ref, this.workspaceId, this.query, this.l10n, this.locale, this.now);
+
+  final WidgetRef ref;
+  final String workspaceId;
+
+  /// The page's question; a card is asked for its period, without its groups.
+  final BiQueryContext query;
+  final AppLocalizations l10n;
+  final String locale;
+  final DateTime now;
+
+  /// The section of [m], shown by [view] and narrowed to [filter]. Throws what the card's own read throws.
+  Future<BiDashboardContent> section(BiModule m, BiModuleView view, BiFigureFilter? filter) async {
+    // The same reads the page makes (and shares), period by period.
+    final period = BiQueryContext(grain: query.grain, period: query.period, filter: filter);
+    final result = await ref.read(
+      biModuleResultProvider(workspaceId, m.id, period).future,
+    );
+    final grain = result.period.grain;
+    final series = await ref.read(
+      biModuleSeriesProvider(workspaceId, m.id, result.period,
+        biSeriesLength(grain, ref.read(activeSettingsProvider)), filter).future,
+    );
+    BiResult? grouped;
+    if (m.groupings.contains('level')) {
+      grouped = await ref
+          .read(
+            biModuleResultProvider(
+              workspaceId,
+              m.id,
+              BiQueryContext(
+                grain: grain,
+                period: BiPeriodRef.fixed(result.period),
+                groupBy: 'level',
+                sort: BiSort.valueDescending,
+              ),
+            ).future,
+          )
+          .then<BiResult?>((r) => r, onError: (Object _) => null);
+    }
+    BiResult? invoiced;
+    if (m.id == 'finance.collected') {
+      invoiced = await ref
+          .read(
+            biModuleResultProvider(
+              workspaceId,
+              'finance.invoiced',
+              BiQueryContext(
+                grain: grain,
+                period: BiPeriodRef.fixed(result.period),
+              ),
+            ).future,
+          )
+          .then<BiResult?>((r) => r, onError: (Object _) => null);
+    }
+    final interval = biInterval(result.period);
+    return biDashboardContent(
+      module: m,
+      view: view,
+      result: result,
+      series: series,
+      extras: BiDashboardExtras(
+        groupedByLevel: grouped,
+        invoiced: invoiced,
+        scope: filter == null ? null : biFilterInWords(ref, l10n, locale, workspaceId, filter, watched: false),
+        missingGroups: query.groupBy == BiDrill.levelParameter && grouped != null ? null : query.groupBy,
+      ),
+      l10n: l10n,
+      locale: locale,
+      from: interval.from,
+      to: interval.to,
+      now: now,
+    );
+  }
+}
 
 /// Builds and saves the report of [cards] for [query]: each figure under its own filter, which stands beside its title.
-/// The parts of a grouped page are not in it, except the levels, and it says so.
+/// The groups of a grouped page are not in it, except the levels, and each card says so.
 Future<void> exportBiPdf(
   BuildContext context,
   WidgetRef ref, {
@@ -59,7 +138,7 @@ Future<void> exportBiPdf(
     await readDocumentPolicies(ref); // #3742 — the owner's template texts
     final sections = <BiDashboardContent>[];
     var left = 0;
-    var levelsIn = false;
+    final pages = _PageSections(ref, workspaceId, query, l10n, locale, now);
     for (final (module: m, :filter, unapplied: _, :refused) in cards) {
       final view = biModuleViews[m.id];
       if (view == null || refused || m.unsupported(query).isNotEmpty) {
@@ -67,65 +146,7 @@ Future<void> exportBiPdf(
         continue;
       }
       try {
-        // The same reads the page makes (and shares), period by period.
-        final period = BiQueryContext(grain: query.grain, period: query.period, filter: filter);
-        final result = await ref.read(
-          biModuleResultProvider(workspaceId, m.id, period).future,
-        );
-        final grain = result.period.grain;
-        final series = await ref.read(
-          biModuleSeriesProvider(workspaceId, m.id, result.period,
-            biSeriesLength(grain, ref.read(activeSettingsProvider)), filter).future,
-        );
-        BiResult? grouped;
-        if (m.groupings.contains('level')) {
-          grouped = await ref
-              .read(
-                biModuleResultProvider(
-                  workspaceId,
-                  m.id,
-                  BiQueryContext(
-                    grain: grain,
-                    period: BiPeriodRef.fixed(result.period),
-                    groupBy: 'level',
-                    sort: BiSort.valueDescending,
-                  ),
-                ).future,
-              )
-              .then<BiResult?>((r) => r, onError: (Object _) => null);
-        }
-        BiResult? invoiced;
-        if (m.id == 'finance.collected') {
-          invoiced = await ref
-              .read(
-                biModuleResultProvider(
-                  workspaceId,
-                  'finance.invoiced',
-                  BiQueryContext(
-                    grain: grain,
-                    period: BiPeriodRef.fixed(result.period),
-                  ),
-                ).future,
-              )
-              .then<BiResult?>((r) => r, onError: (Object _) => null);
-        }
-        levelsIn = levelsIn || grouped != null;
-        final interval = biInterval(result.period);
-        sections.add(
-          biDashboardContent(
-            module: m,
-            view: view,
-            result: result,
-            series: series,
-            extras: BiDashboardExtras(groupedByLevel: grouped, invoiced: invoiced),
-            l10n: l10n,
-            locale: locale,
-            from: interval.from,
-            to: interval.to,
-            now: now,
-            scope: filter == null ? null : biFilterInWords(ref, l10n, locale, workspaceId, filter, watched: false),
-          ),
-        );
+        sections.add(await pages.section(m, view, filter));
       } on Object catch (e, st) {
         TraceLogger.instance.warn('bi', 'report section left out (${e.runtimeType})', stackTrace: st);
         left++;
@@ -141,11 +162,6 @@ Future<void> exportBiPdf(
     final subtitle = biPeriodLabel(period, l10n, locale);
     final producedOn = l10n.biPdfProduced(DateFormat.yMMMMd(locale).format(today));
     final estimateNote = l10n.biPdfEstimateNote;
-    final notInIt = switch (query.groupBy) {
-      null => null,
-      BiDrill.levelParameter when levelsIn => null,
-      final by => l10n.biExportNotGrouped(biDimensionName(l10n, by)),
-    };
     final data = withOwnerTexts(
       <String, Object?>{'workspace': workspaceName, 'period': subtitle,
         'issued': DateFormat.yMMMMd(locale).format(today)},
@@ -159,14 +175,14 @@ Future<void> exportBiPdf(
     if (layout != null) {
       bytes = await traceTask('bi report pdf', () => tryLayoutPdf(layoutXml: layout.xml, data: data, what: 'bi_analytics', // #4731
           print: LayoutPrint(documentTitle: title, pageLabel: pageLabel, watermark: mark,
-              additionalBody: biReportBodyWidgets(sections, estimateNote, notInIt: notInIt)),
+              additionalBody: biReportBodyWidgets(sections, estimateNote)),
           font: (asset) async => pw.Font.ttf(asset.contains('Bold') ? bold : regular),
           image: (name) => layoutImage(ref, name)));
       if (bytes == null) reportRefusedDesign(layout);
     }
     bytes ??= await traceTask<Uint8List>('bi report pdf', () => printReportBands(report, kind: 'bi_analytics', print: (report) async => buildBiReportPdf( // #4731
       title: title, workspaceName: workspaceName, subtitle: subtitle,
-      producedOn: producedOn, estimateNote: estimateNote, notInIt: notInIt, sections: sections,
+      producedOn: producedOn, estimateNote: estimateNote, sections: sections,
       report: report, images: await resolveReportImages(ref, report, strict: true),
       pageLabel: pageLabel, watermark: mark,
       baseFont: pw.Font.ttf(regular), boldFont: pw.Font.ttf(bold),

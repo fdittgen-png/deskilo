@@ -317,7 +317,8 @@ void main() {
       expect(text, contains('$title Week 27, 2026 (Jun 29 – Jul 5) $value'));
     }
     expect(text, contains('29 of 48 places taken'));
-    expect(text, contains('Not in this export: the grouping by “Service”. It holds the totals only.'));
+    const without = 'Not in this export: the grouping by “Service”. It holds the totals only.';
+    expect(without.allMatches(text), hasLength(5), reason: 'each card says it');
   });
 
   testWidgets("narrowed to a teacher, the page's own PDF names the teacher and holds only their numbers", (tester) async {

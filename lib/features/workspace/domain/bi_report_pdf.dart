@@ -23,14 +23,13 @@ import 'bi_report_content.dart';
 import 'bi_report_definition.dart';
 import 'bi_report_print.dart';
 
-/// The report: a header, what of the page is [notInIt], one section per analysis, a closing note.
+/// The report: a header, one section per analysis, a closing note.
 Future<Uint8List> buildBiReportPdf({
   required String title,
   required String workspaceName,
   required String subtitle,
   required String producedOn,
   required String estimateNote,
-  String? notInIt,
   required List<BiDashboardContent> sections,
   required pw.Font baseFont,
   required pw.Font boldFont,
@@ -56,16 +55,15 @@ Future<Uint8List> buildBiReportPdf({
     footer: (context) => reportBlockWidgets(content.footer, images: images),
     body: (context) => [
       ...reportBlockWidgets(content.body, images: images),
-      ...biReportBodyWidgets(sections, estimateNote, notInIt: notInIt),
+      ...biReportBodyWidgets(sections, estimateNote),
     ],
   ));
   return document.save();
 }
 
 /// Authoritative dashboard figures and charts remain present even when
-/// the owner personalizes the report's surrounding text and images. What of the page is [notInIt] is said before them.
-List<pw.Widget> biReportBodyWidgets(List<BiDashboardContent> sections, String estimateNote, {String? notInIt}) => [
-  if (notInIt != null) pw.Padding(padding: const pw.EdgeInsets.only(bottom: 8), child: PdfText(notInIt)),
+/// the owner personalizes the report's surrounding text and images.
+List<pw.Widget> biReportBodyWidgets(List<BiDashboardContent> sections, String estimateNote) => [
   for (final section in sections) ..._section(section),
   pw.SizedBox(height: 8),
   PdfText(estimateNote, style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey700)),
@@ -80,7 +78,10 @@ List<pw.Widget> _section(BiDashboardContent c) => [
     decoration: const pw.BoxDecoration(
       border: pw.Border(bottom: pw.BorderSide(color: PdfColors.grey400)),
     ),
-    child: PdfText([c.title, ?c.scope].join(' · '), style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold)),
+    child: PdfText(
+      [c.title, ?c.scope].join(' · '),
+      style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold),
+    ),
   ),
   pw.SizedBox(height: 6),
   PdfText(c.period, style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey700)),

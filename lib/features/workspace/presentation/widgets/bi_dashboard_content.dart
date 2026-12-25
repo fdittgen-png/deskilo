@@ -19,7 +19,7 @@ import '../../domain/kpi_contract.dart';
 import 'bi_comparison_label.dart';
 import 'bi_module_section.dart' show BiModuleView, biChangeLabel;
 import 'bi_session_views.dart' show sessionNoneText;
-import 'bi_toolbar.dart' show biPeriodLabel;
+import 'bi_toolbar.dart' show biDimensionName, biPeriodLabel;
 
 export '../../domain/bi_report_content.dart';
 
@@ -31,9 +31,16 @@ String _biShortPeriodLabel(BiPeriod p, String locale) => switch (p.grain) {
   BiGrain.year => '${p.year}',
 };
 
-/// The extra reads a composition needs, already awaited.
+/// What a dashboard says beyond its module's own answers: the extra reads a composition needs, already awaited, and what
+/// the page around the card did to it.
 class BiDashboardExtras {
-  const BiDashboardExtras({this.groupedByLevel, this.invoiced});
+  const BiDashboardExtras({this.groupedByLevel, this.invoiced, this.scope, this.missingGroups});
+
+  /// What the figures are narrowed to, in words; null for the whole business.
+  final String? scope;
+
+  /// The dimension the page is grouped by when its groups are not in this content.
+  final String? missingGroups;
 
   /// The module's result grouped by level (seat time).
   final BiResult? groupedByLevel;
@@ -42,7 +49,7 @@ class BiDashboardExtras {
   final BiResult? invoiced;
 }
 
-/// Builds the content of [module]'s dashboard; [scope] says in words what its figures are narrowed to.
+/// Builds the content of [module]'s dashboard.
 BiDashboardContent biDashboardContent({
   required BiModule module,
   required BiModuleView view,
@@ -54,7 +61,6 @@ BiDashboardContent biDashboardContent({
   required DateTime from,
   required DateTime to,
   required DateTime now,
-  String? scope,
 }) => _DashboardBuilder(
   module: module,
   view: view,
@@ -66,7 +72,6 @@ BiDashboardContent biDashboardContent({
   from: from,
   to: to,
   now: now,
-  scope: scope,
 ).build();
 
 /// One dashboard's build: the shared reads (run rate, the basis the
@@ -83,7 +88,6 @@ class _DashboardBuilder {
     required this.from,
     required this.to,
     required this.now,
-    this.scope,
   }) : agg = module.aggregation {
     // What the present is judged by (biBasis, shared with the overview's tiles).
     final judged = biBasis(series.current, from: from, to: to, now: now, aggregation: agg, dateBasis: _dateBasis);
@@ -107,9 +111,6 @@ class _DashboardBuilder {
   final DateTime from;
   final DateTime to;
   final DateTime now;
-
-  /// What the figures are narrowed to, in words.
-  final String? scope;
   final KpiAggregation agg;
   late final BiRunRate? rate;
   late final num? basis;
@@ -300,7 +301,7 @@ class _DashboardBuilder {
     final rate = this.rate;
     return BiDashboardContent(
       title: view.title(l10n),
-      scope: scope,
+      scope: extras.scope,
       period: periodLabel(result.period),
       figure: view.value(
         result.total.current.value(agg),
@@ -316,6 +317,7 @@ class _DashboardBuilder {
       // paper has nothing to open: it prints both sorts of note
       notes: {
         ?_whyNone,
+        if (extras.missingGroups case final by?) l10n.biExportNotGrouped(biDimensionName(l10n, by)),
         ?view.note(result.total.current, l10n, locale),
         ...view.counted(result.total.current, l10n, locale),
       }.toList(),

@@ -12,10 +12,8 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/state/settled_value.dart';
 import '../../../core/text/collation.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../plan/providers/floor_plan_providers.dart';
 import '../domain/bi_query.dart';
 import '../domain/bi_report_definition.dart';
 import '../domain/bi_report_print.dart';
@@ -23,6 +21,7 @@ import '../domain/bi_report_snapshot.dart';
 import '../domain/kpi_contract.dart';
 import '../domain/kpi_sessions.dart';
 import '../domain/kpi_unit.dart';
+import '../providers/bi_providers.dart' show biLevelNames;
 import '../providers/operation_context_providers.dart';
 import 'session_sales_words.dart';
 import 'widgets/bi_module_section.dart' show biModuleViews;
@@ -39,16 +38,9 @@ BiPrintStrings biPrintStringsFor(BuildContext context, WidgetRef ref) {
     Localizations.localeOf(context).toString(),
     wall: calendar?.wall ?? (at) => at.toUtc(),
     format: appFormatOf(context),
-    levels: _levelNames(ref),
+    levels: biLevelNames(ref),
   );
 }
-
-/// The levels by id, as far as the app has read them: whoever prints a report that names one watches them. Nothing is
-/// asked here.
-Map<String, String> _levelNames(WidgetRef ref) => {
-  if (ref.exists(levelsProvider))
-    for (final level in [...?ref.read(levelsProvider).settled]) level.id: level.name,
-};
 
 /// The words and formats of a printout in [locale]; [wall] gives an instant
 /// as the workspace's clock reads it, and [format] carries the reader's own

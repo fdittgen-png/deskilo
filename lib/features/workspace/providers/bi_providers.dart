@@ -13,6 +13,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../core/data/retry.dart' show retryTransient;
 import '../../../core/settings/setting_defaults.g.dart';
 import '../../../core/settings/settings.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/time/workspace_time.dart';
 import '../../plan/providers/floor_plan_providers.dart';
@@ -466,6 +467,13 @@ Future<List<BiSavedView>> biViews(Ref ref, String workspaceId) {
 
 @Riverpod(keepAlive: true)
 BiViewActions biViewActions(Ref ref) => BiViewActions(ref);
+
+/// The names of the levels by id, as far as the app has read them. A build watches them ([watched]) and so has them read;
+/// outside of one they are taken as they are, and nothing is asked.
+Map<String, String> biLevelNames(WidgetRef ref, {bool watched = false}) => {
+  if (watched || ref.exists(levelsProvider))
+    for (final level in [...?(watched ? ref.watch(levelsProvider) : ref.read(levelsProvider)).settled]) level.id: level.name,
+};
 
 /// #2582 — the levels, each followed by its offices, that a shared cost can
 /// be spread over, as (kind, id, name); what has not loaded yet is absent.
