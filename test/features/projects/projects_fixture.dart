@@ -3,6 +3,7 @@
 // The projects screens over a scripted projects door: one customer, one
 // supplier, a book the test writes, every call recorded, and the operations
 // the server refuses.
+import 'package:deskilo/core/demo/data/demo_projects.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/i18n/format_controller.dart';
 import 'package:deskilo/core/i18n/format_prefs.dart';
@@ -32,7 +33,6 @@ import 'package:go_router/go_router.dart';
 import '../../helpers/mock_providers.dart';
 
 final en = AppLocalizationsEn();
-
 /// The workspace the fake workspace repository serves.
 const ws = 'ws-1';
 
@@ -119,6 +119,33 @@ class FakeProjectDoor {
     if (failures[op] case final error?) throw error;
     if (op == 'list') return {'projects': projects, 'entries': entries};
     return answers[op] ?? {};
+  }
+}
+
+/// The Demo's book behind a connection that loses the next [lost] answers of an operation: the work is done, the app
+/// hears nothing.
+class LossyDoor extends FakeProjectDoor {
+  LossyDoor() : super(projects: [], entries: []);
+
+  /// The book itself, asked behind the connection's back.
+  final server = demoProjects(
+    () => throw StateError('no sales in this test'),
+    () => throw StateError('no purchases in this test'),
+  );
+  final lost = <String, int>{};
+
+  /// What the book holds under [list] ('projects' or 'entries').
+  Future<List<ProjectRow>> held(String list) async => (await server(ws, 'list', {}))[list]! as List<ProjectRow>;
+
+  @override
+  Future<ProjectRow> call(String w, String op, ProjectRow data) async {
+    calls.add((op, data));
+    if (failures[op] case final error?) throw error;
+    final answer = await server(w, op, data);
+    final open = lost[op] ?? 0;
+    if (open == 0) return answer;
+    lost[op] = open - 1;
+    throw Exception('SocketException: Connection reset by peer');
   }
 }
 

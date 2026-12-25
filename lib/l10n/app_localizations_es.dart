@@ -41287,6 +41287,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String projectsAlsoChanged(String fields) {
+    return 'Entretanto, otra persona ha cambiado: $fields. No se ha guardado nada; lo que usted escribió sigue aquí.';
+  }
+
+  @override
   String projectsAmount(int decimals) {
     String _temp0 = intl.Intl.pluralLogic(
       decimals,
@@ -41483,6 +41488,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get projectsLeadGone =>
       'Esta persona ya no está activa aquí. Elija a otra o «Nadie».';
+
+  @override
+  String get projectsLoadAgain => 'Volver a cargar el proyecto';
 
   @override
   String get projectsLogTime => 'Registrar como tiempo facturable';

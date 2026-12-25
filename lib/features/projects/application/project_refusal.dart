@@ -8,6 +8,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
 import '../../../core/codes/dk_code.dart';
 import '../../../core/data/server_error.dart';
+import '../../../core/failure/app_failure.dart';
 import '../../../core/trace/trace_logger.dart';
 
 /// What the server names in a refusal: a value a person typed, or what an action needed.
@@ -30,6 +31,9 @@ enum RefusedField {
   supply('supply'),
   vatRate('vat_rate_id'),
   costBudget('cost_budget'),
+
+  /// The project itself, which is no longer there.
+  project('project'),
 
   /// The invoice draft asked for.
   draft('draft'),
@@ -56,18 +60,24 @@ typedef ProjectRefusal = ({RefusedField field, String reason, int? digits, int? 
 /// The refusal [error] is, or null when it names no field.
 ProjectRefusal? projectRefusalOf(Object error) {
   if (serverErrorCode(error) != DkCode.dkg11) return null;
+  final r = _detailOf(error);
+  if (r == null) return null;
+  return (
+    field: RefusedField.of(r.stringOrNull('field')),
+    reason: r.stringOr('reason'),
+    digits: r.intOrNull('digits'),
+    entries: r.intOrNull('entries'),
+  );
+}
+
+/// The keys the server sent with the refusal [error]; null when it sent none.
+JsonReader? _detailOf(Object error) {
   final raw = serverErrorDetails(error);
   if (raw == null) return null;
   try {
-    final r = JsonReader.of(jsonDecode(raw), context: DkCode.dkg11);
-    return (
-      field: RefusedField.of(r.stringOrNull('field')),
-      reason: r.stringOr('reason'),
-      digits: r.intOrNull('digits'),
-      entries: r.intOrNull('entries'),
-    );
+    return JsonReader.of(jsonDecode(raw), context: 'project refusal');
   } on Object catch (e, st) {
-    // a detail that is not this JSON names no field: the general words stand
+    // a detail that is not this JSON names nothing: the general words stand
     TraceLogger.instance.log(
       TraceLevel.debug,
       'projects',
@@ -91,5 +101,22 @@ bool entryOnDocument(Object error) => projectRefusalOf(error)?.field == RefusedF
 /// Whether [error] says that the invoice draft asked for is no longer there.
 bool projectDraftGone(Object error) => projectRefusalOf(error)?.field == RefusedField.draft;
 
+/// Whether [error] refused a change of a project because the project is at another revision than the change was made on.
+bool projectChanged(Object error) =>
+    serverErrorCode(error) == DkCode.dk409 && _detailOf(error)?.stringOrNull('reason') == 'project_changed';
+
 /// Whether [error] says that the event to be logged as time is one no more.
-bool projectEventGone(Object error) => serverErrorCode(error) == DkCode.dk409;
+bool projectEventGone(Object error) => serverErrorCode(error) == DkCode.dk409 && !projectChanged(error);
+
+/// Whether [error] says that the project is no longer there.
+bool projectGone(Object error) => switch (projectRefusalOf(error)) {
+  (field: RefusedField.project, reason: 'unknown', digits: _, entries: _) => true,
+  _ => false,
+};
+
+/// The server's refusal of a change to a project that is no longer there, for one the app itself finds missing.
+const unknownProject = Refusal(
+  code: DkCode.dkg11,
+  message: 'unknown project',
+  details: '{"field": "project", "reason": "unknown"}',
+);

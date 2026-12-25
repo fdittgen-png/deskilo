@@ -12,6 +12,7 @@ import '../../../core/trace/guarded.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/project.dart';
 import '../domain/project_amount.dart';
+import '../domain/project_draft.dart' show ProjectPart;
 import '../domain/project_rules.dart';
 import 'project_contacts.dart';
 import 'project_time_words.dart';
@@ -35,6 +36,21 @@ String projectUnitName(AppLocalizations l10n, ProjectDurationUnit unit) =>
       ProjectDurationUnit.weeks => l10n.projectsUnitWeeks,
       ProjectDurationUnit.months => l10n.projectsUnitMonths,
     };
+
+/// The name of the field a project's [part] is changed in.
+String projectPartName(AppLocalizations l10n, ProjectPart part) => switch (part) {
+  ProjectPart.title => l10n.projectsFieldName,
+  ProjectPart.customer => l10n.invoicingColCustomer,
+  ProjectPart.starts => l10n.projectsFieldStart,
+  ProjectPart.ends => l10n.projectsFieldEnd,
+  ProjectPart.hours => l10n.projectsFieldHours,
+  ProjectPart.budget => l10n.projectsFieldBudget,
+  ProjectPart.category => l10n.servicesCategory,
+  ProjectPart.lead => l10n.projectsFieldLead,
+  ProjectPart.costBudget => l10n.projectsFieldCostBudget,
+  ProjectPart.supply => l10n.projectsFieldSupply,
+  ProjectPart.vatRate => l10n.standaloneInvoiceLineRate,
+};
 
 /// The sentence under a field with [problem]; its amount may have [decimals].
 String projectProblemText(AppLocalizations l10n, ProjectFieldProblem problem, {int decimals = 2}) =>

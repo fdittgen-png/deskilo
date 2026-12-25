@@ -63442,6 +63442,12 @@ abstract class AppLocalizations {
   /// **'+ {kind}'**
   String projectsAddKind(String kind);
 
+  /// Above the buttons of a project's form, when it was not saved: another person gave the same fields other values while the form was open. fields names them as the form does, one or several, separated by commas. Beside it stands the button "Load the project again"; pressing Save again files what was typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Meanwhile somebody else changed: {fields}. Nothing was saved; what you typed is still here.'**
+  String projectsAlsoChanged(String fields);
+
   /// Shown under a project amount field whose value is not a positive amount, or has more decimals than the currency; decimals is how many it may have.
   ///
   /// In en, this message translates to:
@@ -63759,6 +63765,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This person is no longer active here. Choose someone else, or Nobody.'**
   String get projectsLeadGone;
+
+  /// Button beside the message that somebody else changed the same fields of a project: the form then shows the project as it stands now, and what was typed is dropped.
+  ///
+  /// In en, this message translates to:
+  /// **'Load the project again'**
+  String get projectsLoadAgain;
 
   /// Button that turns a scheduled event into billable time.
   ///

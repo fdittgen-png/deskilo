@@ -94,5 +94,7 @@
   "projectsSupplyWhy": "Determina el IVA de qué país se aplica a los clientes en el extranjero.",
   "projectsLeadGone": "Esta persona ya no está activa aquí. Elija a otra o «Nadie».",
   "projectsSupplyUnknown": "Elija uno de los dos tipos de servicio.",
-  "projectsRateGone": "Este tipo ya no se usa. Elija otro o el tipo habitual."
+  "projectsRateGone": "Este tipo ya no se usa. Elija otro o el tipo habitual.",
+  "projectsAlsoChanged": "Entretanto, otra persona ha cambiado: {fields}. No se ha guardado nada; lo que usted escribió sigue aquí.",
+  "projectsLoadAgain": "Volver a cargar el proyecto"
 }

@@ -45,9 +45,13 @@ class ProjectRepository {
   Future<void> create(String workspace, ProjectDraft d) =>
       _send(workspace, 'create', _projectRow(d));
 
-  /// Files the change of the project with the draft's id.
-  Future<void> update(String workspace, ProjectDraft d) =>
-      _run(workspace, 'update', _projectRow(d));
+  /// Files the change of the project with the draft's id, made on the revision [expected]; null for a server that counts
+  /// none. The server refuses it when the project is at another one, and answers the revision it made; the very same
+  /// change sent again is answered with that revision too.
+  Future<int?> update(String workspace, ProjectDraft d, {int? expected}) async {
+    final answer = await _run(workspace, 'update', {..._projectRow(d), 'expected_revision': ?expected});
+    return JsonReader.of(answer, context: _context).intOrNull('revision');
+  }
 
   /// [d] as the server takes it: the whole project, and of its later facts only the ones the draft sends.
   static ProjectRow _projectRow(ProjectDraft d) => {

@@ -30,7 +30,7 @@ class ProjectFiling {
 
   /// Files [draft] as a new project, or as the change of the one an earlier press made.
   Future<void> project(ProjectRepository repository, String workspace, ProjectDraft draft) async {
-    _facts.addAll(draft.changedFacts(null));
+    _facts.addAll(draft.chosenFacts());
     final filed = draft.sending({..._facts});
     if (!_stands) {
       if (await _filed(() => repository.create(workspace, filed))) return;

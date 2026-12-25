@@ -94,5 +94,7 @@
   "projectsSupplyWhy": "Il détermine la TVA de quel pays s’applique aux clients à l’étranger.",
   "projectsLeadGone": "Cette personne n’est plus active ici. Choisissez quelqu’un d’autre ou « Personne ».",
   "projectsSupplyUnknown": "Choisissez l’un des deux types de prestation.",
-  "projectsRateGone": "Ce taux n’est plus utilisé. Choisissez-en un autre ou le taux habituel."
+  "projectsRateGone": "Ce taux n’est plus utilisé. Choisissez-en un autre ou le taux habituel.",
+  "projectsAlsoChanged": "Entre-temps, quelqu’un d’autre a modifié : {fields}. Rien n’a été enregistré ; votre saisie est toujours là.",
+  "projectsLoadAgain": "Recharger le projet"
 }

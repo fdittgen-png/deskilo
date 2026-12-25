@@ -116,9 +116,9 @@ class _ProjectMoreFieldsState extends ConsumerState<ProjectMoreFields> {
 
   /// Whether the project is taxed apart, as it was opened or as it is chosen now: the fields then stay while the form is open.
   bool get _heldApart {
-    final opened = widget.editor.request.project;
+    final held = widget.editor.held;
     return widget.editor.taxedApart ||
-        opened != null && (opened.supply != ProjectSupply.general || opened.vatRateId != null);
+        held != null && (held.supply != ProjectSupply.general || held.vatRateId != null);
   }
 
   /// [first] and [second] on one line where both are there, else the one there is.
@@ -135,7 +135,7 @@ class _ProjectMoreFieldsState extends ConsumerState<ProjectMoreFields> {
       fieldKey: ProjectField.category,
       workspaceId: editor.request.workspaceId,
       value: editor.category?.id,
-      held: editor.request.project?.categoryId,
+      held: editor.held?.categoryId,
       // a name from before stands in the field until a category is chosen; it is no choice of its own
       noneLabel: editor.unlinked ?? l10n.servicesCategoryNone,
       helper: editor.unlinked == null ? null : l10n.projectsChooseCategory,
@@ -201,7 +201,7 @@ class _RateField extends ConsumerWidget {
   Widget _choice(BuildContext context, List<VatRate> rates) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
-    final held = {editor.vatRateId, editor.request.project?.vatRateId};
+    final held = {editor.vatRateId, editor.held?.vatRateId};
     return AppDropdownField<String?>(
       fieldKey: ProjectField.vatRate,
       label: l10n.standaloneInvoiceLineRate,

@@ -94,5 +94,7 @@
   "projectsSupplyWhy": "Davon hängt ab, in welchem Land bei Kunden im Ausland die Mehrwertsteuer anfällt.",
   "projectsLeadGone": "Diese Person ist hier nicht mehr aktiv. Wählen Sie eine andere oder „Niemand“.",
   "projectsSupplyUnknown": "Wählen Sie eine der beiden Arten der Leistung.",
-  "projectsRateGone": "Dieser Satz wird nicht mehr verwendet. Wählen Sie einen anderen oder den üblichen Satz."
+  "projectsRateGone": "Dieser Satz wird nicht mehr verwendet. Wählen Sie einen anderen oder den üblichen Satz.",
+  "projectsAlsoChanged": "Inzwischen hat jemand anderes geändert: {fields} – es wurde nichts gespeichert; Ihre Eingaben stehen noch hier.",
+  "projectsLoadAgain": "Projekt neu laden"
 }

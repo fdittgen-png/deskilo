@@ -4,9 +4,32 @@
 // typed (point-separated); the server reads them as numbers.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactDecimal;
 
+import '../../../core/format/decimal_input.dart' show withoutEmptyDecimals;
 import 'project.dart';
 import 'project_amount.dart' show projectAmountText;
 import 'project_dates.dart' show projectDay;
+
+/// What a person can change of a project, in the order its form shows it.
+enum ProjectPart {
+  title,
+  customer,
+  starts,
+  ends,
+  hours,
+  budget,
+
+  /// The service category: its id and its label, changed together.
+  category,
+  lead(ProjectFact.lead),
+  costBudget(ProjectFact.costBudget),
+  supply(ProjectFact.supply),
+  vatRate(ProjectFact.vatRate);
+
+  const ProjectPart([this.fact]);
+
+  /// The later fact it is, sent only when it is changed; null for what every save sends.
+  final ProjectFact? fact;
+}
 
 /// A project as the form files it: a new one, or the change of one.
 class ProjectDraft {
@@ -63,15 +86,35 @@ class ProjectDraft {
     ProjectFact.costBudget => costBudget,
   };
 
-  /// The facts that differ from [opened], the project the form opened on; without one, those a person chose for a new
-  /// project.
-  Set<ProjectFact> changedFacts(Project? opened) {
-    final before = opened == null ? null : ProjectDraft.of(opened);
-    return {
-      for (final f in ProjectFact.values)
-        if (fact(f) != (before == null ? _unchosen(f) : before.fact(f))) f,
-    };
-  }
+  /// The facts a person chose for a new project.
+  Set<ProjectFact> chosenFacts() => {
+    for (final f in ProjectFact.values)
+      if (fact(f) != _unchosen(f)) f,
+  };
+
+  /// What it holds of [part], as two drafts are compared: a day without its time, an amount without empty decimals.
+  Object? _held(ProjectPart part) => switch (part) {
+    ProjectPart.title => title,
+    ProjectPart.customer => customer,
+    ProjectPart.starts => _day(starts),
+    ProjectPart.ends => _day(ends),
+    ProjectPart.hours => hours,
+    ProjectPart.budget => _plain(budget),
+    ProjectPart.category => (categoryId, category),
+    ProjectPart.lead => lead,
+    ProjectPart.costBudget => _plain(costBudget),
+    ProjectPart.supply => supply,
+    ProjectPart.vatRate => vatRateId,
+  };
+
+  /// Whether [other] holds the same of [part].
+  bool sameIn(ProjectPart part, ProjectDraft other) => _held(part) == other._held(part);
+
+  /// The parts in which it differs from [before].
+  Set<ProjectPart> changes(ProjectDraft before) => {
+    for (final part in ProjectPart.values)
+      if (!sameIn(part, before)) part,
+  };
 
   /// What a new project holds of [fact] before anybody chose it.
   static String? _unchosen(ProjectFact fact) => fact == ProjectFact.supply ? ProjectSupply.general.name : null;
@@ -117,34 +160,34 @@ class ProjectDraft {
   /// [amount] as a field holds it; null for none.
   static String? _amountText(ExactDecimal? amount) => amount == null ? null : projectAmountText(amount);
 
-  /// The project as it stands [now], with only the fields a person changed in the form that opened on [opened]. What
-  /// they left alone keeps the value it has now, whoever gave it. The server takes a project whole, so this is how one
-  /// changed field is filed as one. The category is its id and its label, changed together. Of the [ProjectFact]s only
-  /// the changed ones are sent at all.
-  ProjectDraft changedOn({required Project opened, required Project now}) {
-    final before = ProjectDraft.of(opened);
-    final kept = ProjectDraft.of(now);
-    final categoryChanged = categoryId != before.categoryId || category != before.category;
+  /// The project as [held] has it, with only the parts of [own] taken from this draft: what the person left alone keeps
+  /// the value it has there, whoever gave it. The server takes a project whole, so this is how one changed field is filed
+  /// as one. Of the [ProjectFact]s only those of [own] are sent at all.
+  ProjectDraft over(ProjectDraft held, Set<ProjectPart> own) {
+    ProjectDraft by(ProjectPart part) => own.contains(part) ? this : held;
     return ProjectDraft(
       id: id,
-      title: title != before.title ? title : kept.title,
-      category: categoryChanged ? category : kept.category,
-      categoryId: categoryChanged ? categoryId : kept.categoryId,
-      customer: customer != before.customer ? customer : kept.customer,
-      starts: _day(starts) != _day(before.starts) ? starts : kept.starts,
-      ends: _day(ends) != _day(before.ends) ? ends : kept.ends,
-      hours: hours != before.hours ? hours : kept.hours,
-      budget: budget != before.budget ? budget : kept.budget,
-      lead: lead,
-      supply: supply,
-      vatRateId: vatRateId,
-      costBudget: costBudget,
-      sent: changedFacts(opened),
+      title: by(ProjectPart.title).title,
+      category: by(ProjectPart.category).category,
+      categoryId: by(ProjectPart.category).categoryId,
+      customer: by(ProjectPart.customer).customer,
+      starts: by(ProjectPart.starts).starts,
+      ends: by(ProjectPart.ends).ends,
+      hours: by(ProjectPart.hours).hours,
+      budget: by(ProjectPart.budget).budget,
+      lead: by(ProjectPart.lead).lead,
+      supply: by(ProjectPart.supply).supply,
+      vatRateId: by(ProjectPart.vatRate).vatRateId,
+      costBudget: by(ProjectPart.costBudget).costBudget,
+      sent: {for (final part in own) ?part.fact},
     );
   }
 
   /// [day] without its time, to compare two dates by.
   static String? _day(DateTime? day) => day == null ? null : projectDay(day);
+
+  /// [amount] without decimals that say nothing, to compare two amounts by.
+  static String? _plain(String? amount) => amount == null ? null : withoutEmptyDecimals(amount);
 }
 
 /// A new entry on a project, or the time a scheduled event becomes (its

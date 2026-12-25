@@ -2,6 +2,7 @@
 //
 // What the projects editor works on and holds while it is open: the request it was opened with, the typed fields, the
 // choices, what is wrong with them and the draft they describe. The checks are the domain's (project_rules.dart).
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactDecimal;
 import 'package:flutter/material.dart';
 
 import '../../../core/format/decimal_input.dart';
@@ -9,6 +10,7 @@ import '../../../core/ids/request_id.dart';
 import '../../../core/time/workspace_calendar.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
+import '../application/project_change.dart';
 import '../application/project_filing.dart';
 import '../application/project_refusal.dart';
 import '../domain/project.dart';
@@ -71,8 +73,7 @@ class ProjectEditorState {
     : filing = ProjectFiling(request.id),
       day = request.day,
       project = request.scope.active {
-    final changed = request.project;
-    if (changed != null) _fill(changed);
+    if (request.project case final changed?) fill(changed);
     final event = request.event;
     if (event == null) return;
     day = DateTime.parse(event.day);
@@ -89,6 +90,18 @@ class ProjectEditorState {
 
   /// What earlier presses of Save came to, kept while the form is open.
   final ProjectFiling filing;
+
+  /// The project changed as the form was filled with it, and what earlier presses of Save came to; null for a new record.
+  ProjectChange? change;
+
+  /// The project changed, as the form was filled with it; null for a new record.
+  Project? get held => change?.opened;
+
+  /// What somebody else changed too, found at the last press of Save: nothing was saved then.
+  Set<ProjectPart> alsoChanged = const {};
+
+  /// Counts how often the form was filled. Its fields are built anew each time, so a date that could not be read goes too.
+  int fills = 0;
 
   /// The fields the server refused at the last press of Save, by their key.
   FieldErrors refused = const {};
@@ -124,35 +137,40 @@ class ProjectEditorState {
 
   ProjectKind get kind => request.kind;
 
-  /// The form filled with the values of [p], the project changed.
-  void _fill(Project p) {
+  /// Fills the form with [p], the project changed, as it stands now. What was typed or chosen is gone.
+  void fill(Project p) {
+    change = ProjectChange(p);
+    fills++;
+    alsoChanged = const {};
+    refused = const {};
     fields[ProjectField.label].text = p.title;
-    final id = p.categoryId;
-    if (id != null) {
-      category = (id: id, label: p.category);
-    } else if (p.category.isNotEmpty) {
-      unlinked = p.category;
-    }
+    category = switch (p.categoryId) {
+      final id? => (id: id, label: p.category),
+      null => null,
+    };
+    unlinked = category == null && p.category.isNotEmpty ? p.category : null;
     customer = p.customer;
+    startProblem = endProblem = null;
+    startMissing = _lengthGiven = false;
     day = DateTime.parse(p.starts);
     end = switch (p.ends) {
       final e? => DateTime.parse(e),
       null => null,
     };
     _sayDuration();
-    if (p.hours case final h?) {
-      fields[ProjectField.hours].text = projectNumberInput(h);
-    }
-    if (p.budget case final b?) {
-      fields[ProjectField.budget].text = projectAmountText(b);
-    }
-    if (p.costBudget case final b?) {
-      fields[ProjectField.costBudget].text = projectAmountText(b);
-    }
+    fields[ProjectField.hours].text = switch (p.hours) {
+      final h? => projectNumberInput(h),
+      null => '',
+    };
+    fields[ProjectField.budget].text = _amountInput(p.budget);
+    fields[ProjectField.costBudget].text = _amountInput(p.costBudget);
     lead = p.lead;
     supply = p.supply;
     vatRateId = p.vatRateId;
   }
+
+  /// [amount] as its field holds it; empty for none.
+  static String _amountInput(ExactDecimal? amount) => amount == null ? '' : projectAmountText(amount);
 
   /// Whether the server keeps who leads a project, its kind of service, its VAT rate and its cost budget.
   bool get keepsFacts => request.scope.book.keepsFacts;

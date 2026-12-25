@@ -71,7 +71,7 @@ class ProjectCustomerField extends ConsumerWidget {
 bool projectLeadOffered(WidgetRef ref, ProjectEditorState editor) {
   final read = ref.watch(workspaceMembersProvider);
   return editor.lead != null ||
-      editor.request.project?.lead != null ||
+      editor.held?.lead != null ||
       read.hasError && !read.hasValue || // #4414 kept: the field itself says why, over the shared view
       _mayLead(read.value).length > 1;
 }
@@ -98,7 +98,7 @@ class ProjectLeadField extends ConsumerWidget {
         const {}; // empty-ok: a name that was not read is said to be missing
     final ids = {
       for (final m in _mayLead(read.value)) m.id,
-      ?editor.request.project?.lead,
+      ?editor.held?.lead,
       ?editor.lead,
     };
     return _NamesRead(
