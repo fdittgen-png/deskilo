@@ -156,14 +156,7 @@ class DemoStock {
       itemsOfGroup: (item, group) async =>
           (await itemGroups.effective(id, item)).groupId == group,
     );
-    demoGoodsDeliveryOf(money, () => ledger, now).store = DemoDeliveryStore(ledger, tags, expiry, (item) async {
-      if (await config.item(id, item) == null) return null;
-      final params = (await itemGroups.effective(id, item)).params;
-      return (
-        tracking: params['tracking']?.value as String? ?? 'none',
-        tagMode: params['tag_mode']?.value as String? ?? 'none',
-      );
-    });
+    demoGoodsDeliveryOf(money, () => ledger, now).store = DemoDeliveryStore(ledger, tags, expiry, itemGroups.trackingOf);
     // #4558, #4561; #4623 SO5: the orders deliver too
     seeded =
         (key == DemoSpaceKey.home
