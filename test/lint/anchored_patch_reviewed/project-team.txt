@@ -1,0 +1,5 @@
+# restates project_work_v1 from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed schema), which
+# carries 1295's patch and 1389's body; against that body the change is the worker of an entry in add and convert, and the
+# operations assign, done and reopen of an event. pgTAP 757, 758, 762 and 763 are unchanged and green on this body, 1381 with
+# one case of a refusal that is gone (an event may have no hour), and 1390 reads every branch that changed.
+project_work_v1@1390

@@ -83,8 +83,8 @@ begin
   select id into v_m from public.members where workspace_id = v_ws;
   insert into public.freelance_projects (id, workspace_id, customer, title, category, starts, ends)
   values ('00000000-0000-4000-8000-0000047351b1', v_ws, v_m, 'Fair booth', 'Design', v_d + 2, v_d + 4);
-  insert into public.project_entries (id, workspace_id, project, kind, label, day, at_time, minutes)
-  values (gen_random_uuid(), v_ws, '00000000-0000-4000-8000-0000047351b1', 'Event', 'Kick-off', v_d + 3,
+  insert into public.project_entries (id, workspace_id, project, kind, label, worker, day, at_time, minutes)
+  values (gen_random_uuid(), v_ws, '00000000-0000-4000-8000-0000047351b1', 'Event', 'Kick-off', v_m, v_d + 3,
           (v_d + 3 + time '14:00') at time zone 'Europe/Paris', 90);
 end $seed$;
 create function pg_temp.feed() returns jsonb language sql as $f$
