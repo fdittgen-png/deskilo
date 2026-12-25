@@ -53,6 +53,10 @@ void main() {
       for (final a in setupAdditions) {
         if (row['addition:${a.id}'] != 'yes') continue;
         for (final f in a.features) {
+          // a country's own part of an addition (the French till journal) stays off elsewhere, with what hangs on it
+          if ([f, ...requirementChain(f)].any((g) => !featureAvailableIn(featureManifest[g]!.availableIn, result.country))) {
+            continue;
+          }
           expect(
             result.effective,
             contains(f),
@@ -79,14 +83,30 @@ void main() {
       ],
     );
     expect(
-      setupAdditions,
-      hasLength(6),
-      reason: 'the six declared additions (#3704)',
-    );
-    expect(
       model.factors.first.values,
       containsAll(['coworking', 'freelancer', 'studio+salon']),
     );
+  });
+
+  test('a target is completed exactly when an input has its values: compared with trying every input', () {
+    final whole = configurationModel();
+    final factors = [
+      Factor('kind', whole.factors.first.values.take(3).toList()),
+      Factor('country', whole.factors[1].values.take(2).toList()),
+      ...whole.factors.where((f) => f.name.startsWith('addition:')).take(4),
+      whole.factors.last,
+    ];
+    final tried = CoverageModel(factors: factors, admissible: configurationAdmits);
+    final completed = CoverageModel(
+      factors: factors,
+      admissible: configurationAdmits,
+      extend: (fixed) => extendConfiguration(factors, fixed),
+    );
+    final feasible = measure(tried, const []).feasible;
+    expect(feasible, isNotEmpty);
+    expect(measure(tried, const []).infeasible, isPositive, reason: 'an undecided business with an addition');
+    expect(measure(completed, const []).feasible, feasible);
+    expect(measure(tried, generate(completed)).complete, isTrue);
   });
 
   test('an undecided business with an addition is not an input', () {

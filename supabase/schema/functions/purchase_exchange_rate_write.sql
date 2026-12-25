@@ -43,6 +43,10 @@ begin
   if v_row.id is null and v_doc.state not in ('draft', 'pending', 'approved') then
     raise exception 'only an open or approved purchase receives a rate' using errcode = '22023';
   end if;
+  if (v_row.currency, v_row.functional_currency, v_row.rate, v_row.rate_date, v_row.source)
+     = (v_doc.currency, v_space, v_rate, v_day, v_source) then
+    return v_row;
+  end if;
   insert into public.document_exchange_rates
     (workspace_id, document_kind, document_id, currency, functional_currency, rate, rate_date,
      source, recorded_by_member_id)

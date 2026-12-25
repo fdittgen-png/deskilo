@@ -1,0 +1,5 @@
+{
+ "eventTypeSessionTeacherAccount": "Votre compte d'intervenant",
+ "eventSessionTeacherLinked": "Vous êtes maintenant l'intervenant {name} : ces cours figurent parmi les vôtres",
+ "eventSessionTeacherUnlinked": "Vous n'êtes plus lié à l'intervenant {name}"
+}

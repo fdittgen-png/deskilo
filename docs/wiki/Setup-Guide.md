@@ -1345,7 +1345,7 @@ Every domain starts with **Inherits default**: one validation by any administrat
 | **Owner must always validate** | One of the yes answers must come from an owner. | |
 | **The owner may validate their own** | The owner's own request is not left waiting for someone else. An administrator never gets this. | **Chained validations** |
 | **One after another** | The second is asked once the first has said yes. | **Chained validations** |
-| **Only above this amount** | Below it, the act applies at once. Money domains only. | **Chained validations** |
+| **Only above this amount** | Below it, the act applies at once. The amount is in the space's own currency. Money domains only. | **Chained validations** |
 | **Admins delete without validation** / **Owners delete without validation** | Their own **Booking deletion** settles itself and stays marked as auto-validated. Off by default. | |
 
 <p><img src="images/setup-people-validation-sheet.en.b8fa17aa9.jpg" width="280"></p>

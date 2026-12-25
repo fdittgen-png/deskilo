@@ -69,6 +69,7 @@ const BODIES: Record<Locale, Record<string, string>> = {
     // A room the business reserved or moved for a practitioner: never which room, when, nor its price.
     session_room_reserved: "A room was reserved for you.",
     session_room_moved: "Your room reservation was moved.",
+    session_teacher_account: "Your account as a teacher has changed.",
     update: "You have an update.",
   },
   fr: {
@@ -92,6 +93,7 @@ const BODIES: Record<Locale, Record<string, string>> = {
     session_request_declined: "Votre demande de participation à un cours n'a pas été acceptée.",
     session_room_reserved: "Une salle a été réservée pour vous.",
     session_room_moved: "Votre réservation de salle a été déplacée.",
+    session_teacher_account: "Votre compte d'intervenant a changé.",
     update: "Vous avez du nouveau.",
   },
   de: {
@@ -115,6 +117,7 @@ const BODIES: Record<Locale, Record<string, string>> = {
     session_request_declined: "Ihre Anfrage zur Teilnahme an einem Kurs wurde nicht angenommen.",
     session_room_reserved: "Ein Raum wurde für Sie reserviert.",
     session_room_moved: "Ihre Raumreservierung wurde verschoben.",
+    session_teacher_account: "Ihr Konto als Fachkraft hat sich geändert.",
     update: "Es gibt etwas Neues für Sie.",
   },
   es: {
@@ -138,6 +141,7 @@ const BODIES: Record<Locale, Record<string, string>> = {
     session_request_declined: "Su solicitud para unirse a una clase no fue aceptada.",
     session_room_reserved: "Se ha reservado una sala para usted.",
     session_room_moved: "Su reserva de sala se ha cambiado.",
+    session_teacher_account: "Su cuenta como profesional ha cambiado.",
     update: "Tiene una novedad.",
   },
   it: {
@@ -161,6 +165,7 @@ const BODIES: Record<Locale, Record<string, string>> = {
     session_request_declined: "La sua richiesta di partecipare a un corso non è stata accettata.",
     session_room_reserved: "Una sala è stata riservata per lei.",
     session_room_moved: "La sua prenotazione della sala è stata spostata.",
+    session_teacher_account: "Il suo account come professionista è cambiato.",
     update: "Ha una novità.",
   },
 };
@@ -187,6 +192,7 @@ export const SESSION_KINDS = new Set([
   "session_request_declined",
   "session_room_reserved",
   "session_room_moved",
+  "session_teacher_account",
 ]);
 
 /** What a session delivery's push reached, as the database reconciles it:

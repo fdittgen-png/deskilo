@@ -1,0 +1,24 @@
+{
+ "eventTypeSessionTeacherAccount": "Your account as a teacher",
+ "@eventTypeSessionTeacherAccount": {
+  "description": "type of the notice that a person was linked to a teacher, or no longer is"
+ },
+ "eventSessionTeacherLinked": "You are now the practitioner {name}: these classes stand under your own",
+ "@eventSessionTeacherLinked": {
+  "description": "notice: the reader was linked to a teacher; name is the teacher shown",
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "eventSessionTeacherUnlinked": "You are no longer linked to the practitioner {name}",
+ "@eventSessionTeacherUnlinked": {
+  "description": "notice: the link of the reader to a teacher was taken back",
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ }
+}

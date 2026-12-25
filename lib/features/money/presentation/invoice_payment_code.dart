@@ -66,14 +66,14 @@ pw.Widget? printedPaymentCode(
       );
 
 /// The code the PDF of [invoice] prints, in the invoice's own language; null where it has none.
-pw.Widget? invoicePaymentCode(Invoice invoice, InvoicePdfFileOptions options) {
+Future<pw.Widget?> invoicePaymentCode(Invoice invoice, InvoicePdfFileOptions options) async {
   final workspace = options.workspace;
   final locale = invoiceDocumentLocaleOf(invoice, country: workspace?.countryCode ?? '',
       locale: workspace?.defaultLocale ?? '', reference: options.reference);
   return printedPaymentCode(
     paymentCodeOf(invoice, options.owed, workspace, proforma: options.proforma),
     invoice.currency,
-    lookupAppLocalizations(Locale(locale.language)),
+    await loadAppLocalizations(Locale(locale.language)),
     locale.formatLocale,
   );
 }

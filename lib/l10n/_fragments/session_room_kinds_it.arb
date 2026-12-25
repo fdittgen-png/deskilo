@@ -1,0 +1,20 @@
+{
+ "roomKindNone": "Nessun tipo",
+ "roomKindAny": "Qualsiasi sala",
+ "roomKindNew": "Nuovo tipo",
+ "serviceLevelNone": "Nessun livello",
+ "serviceLevelNew": "Nuovo livello",
+ "serviceRoomKindUnmetAppointment": "Nessuna sala di questo tipo: questo appuntamento non si può prenotare.",
+ "serviceRoomKindUnmetClass": "Ancora nessuna sala di questo tipo.",
+ "serviceRoomKindChoose": "Scegli un tipo di sala",
+ "serviceSupplyLine": "Luogo della prestazione: {place}",
+ "sessionTeacherAccount": "Account del membro",
+ "sessionTeacherAccountNone": "Nessun account",
+ "sessionTeacherAccountHint": "Con un account, la persona trova le lezioni che tiene tra le proprie lezioni.",
+ "sessionTeacherAccountChange": "Cambia",
+ "sessionTeacherAccountChoose": "Scegli un membro",
+ "sessionTeacherAccountNobody": "Nessun membro attivo che non sia già un professionista.",
+ "sessionTeacherAccountTakeBack": "Togli il collegamento",
+ "sessionTeacherAccountTakeBackAsk": "{name} non vede più queste lezioni tra le proprie. I rendiconti confermati per questa persona restano suoi.",
+ "sessionTeacherAccountUnknown": "Questa persona non è più un membro attivo. Scegline un’altra."
+}

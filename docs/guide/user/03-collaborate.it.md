@@ -296,7 +296,7 @@ Vuole che le conferme vengano raccolte in ordine, così che la seconda persona v
 
 - La convalida successiva viene richiesta una volta superata la precedente, e il percorso di convalida numera ogni passaggio.
 - È più lento; lo usi quando l'ordine conta.
-- Sulle regole di denaro può anche impostare **Solo oltre questo importo**: gli importi inferiori si applicano subito.
+- Sulle regole di denaro può anche impostare **Solo oltre questo importo**: gli importi inferiori si applicano subito. L'importo è nella valuta del Suo spazio, con i suoi decimali. Un testo che non è un importo non viene salvato.
 
 **Vedi anche:** [Validazioni richieste](help:user.validation.required-count)
 

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Merges the per-feature ARB fragments in lib/l10n/_fragments/ into the
-// aggregated lib/l10n/app_<locale>.arb files that flutter gen-l10n consumes.
+// aggregated lib/l10n/app_<locale>.arb files that tool/build_l10n.dart consumes.
 //
 // Fragment naming: <feature>_<locale>.arb (e.g. common_en.arb, plan_fr.arb).
 // English (en) is the canonical locale: every key must exist in an _en
@@ -23,7 +23,7 @@
 // Usage:
 //   dart run tool/build_arb.dart [--fragments <dir>] [--out <dir>]
 //                                [--undescribed <file>]
-//   flutter gen-l10n   (always run afterwards)
+//   dart run tool/build_l10n.dart    (always run afterwards)
 
 import 'dart:convert';
 import 'dart:io';

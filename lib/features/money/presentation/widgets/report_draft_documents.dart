@@ -9,6 +9,7 @@ import 'package:deskilo_document_model/layout_units.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/l10n/language_words.dart';
 import '../../../../core/share/file_sharer.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -21,6 +22,7 @@ import '../../domain/report_template_assembly.dart' show reportDraftKey, reportT
 import '../../providers/money_providers.dart';
 import '../../providers/money_workspace_seam.dart' show currentWorkspaceProvider;
 import '../design_trial.dart';
+import '../document_pictures.dart';
 import '../invoice_actions.dart';
 import '../invoice_documents.dart';
 import '../prepared_letter.dart';
@@ -111,7 +113,7 @@ mixin ReportDraftDocuments on ReportDraftActions {
       copy: true,
       template: open,
       workspace: ref.read(currentWorkspaceProvider).value,
-      reportImage: (name) => layoutImage(ref, name),
+      reportImage: DocumentPictures(ref, of: newest.workspaceId).named,
       people: invoicePrintPeopleOf(ref, newest),
     ));
   }
@@ -189,7 +191,7 @@ mixin ReportDraftDocuments on ReportDraftActions {
               data: [
                 for (final data in [
                   ?liveReportData(context, ref, kind.id),
-                  sampleReportData(lang.isEmpty ? context.l10n : l10nForLanguage(lang)),
+                  sampleReportData(lang.isEmpty ? context.l10n : wordsInMemory(lang)),
                   const <String, Object?>{},
                 ])
                   withOwnerTexts(data, {

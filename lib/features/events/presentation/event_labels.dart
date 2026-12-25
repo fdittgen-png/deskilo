@@ -38,6 +38,7 @@ String eventTypeLabel(AppLocalizations l10n, EventType type) {
     EventType.sessionRequestDeclined: l10n.eventTypeSessionRequestDeclined,
     EventType.sessionRoomReserved: l10n.eventSessionRoomReserved,
     EventType.sessionRoomMoved: l10n.eventSessionRoomMoved,
+    EventType.sessionTeacherAccount: l10n.eventTypeSessionTeacherAccount,
     EventType.sessionJoinRequest: l10n.eventTypeSessionJoinRequest,
     EventType.partyLinkRequested: l10n.eventTypePartyLinkRequested,
     EventType.paymentInstructionsChange:

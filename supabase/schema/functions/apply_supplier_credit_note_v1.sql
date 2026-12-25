@@ -50,7 +50,7 @@ begin
   end if;
   if d.submitter_member_id = v_me then
     select coalesce(sum(l.gross_cents), 0)::bigint into v_amount from public.purchase_lines l where l.purchase_id = d.id;
-    v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, v_amount, d.currency);
+    v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, public.purchase_amount_functional(d.id, v_amount, v_me));
     if v_rule is null then
       perform public.refuse_own_decision(p_workspace_id, 'approveExpenses', v_me,
         'another person must apply a credit note you captured');

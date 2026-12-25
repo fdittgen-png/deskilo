@@ -31,6 +31,7 @@ import '../domain/invoice_mail.dart';
 import '../domain/reminder_mail.dart';
 import '../providers/invoice_mail_providers.dart';
 import '../providers/money_providers.dart';
+import 'business_shown.dart';
 import 'invoice_documents.dart';
 import 'invoice_journey.dart' show invoiceRemainingCents;
 import 'invoice_original_document.dart';
@@ -89,7 +90,8 @@ class InvoiceEmailFlow {
           errorText: context.l10n.readStateFailed,
           action: () => readDocumentPolicies(ref),
         ) ||
-        !context.mounted) {
+        !context.mounted ||
+        !showsBusiness(ref, invoice.workspaceId)) {
       return;
     }
     final language = languageOf == null
@@ -97,21 +99,28 @@ class InvoiceEmailFlow {
         : await languageOf!(invoice);
     if (!context.mounted) return;
     ({List<int> bytes, String fileName})? pdf;
+    late final AppLocalizations words;
     if (!await runGuarded(
           context,
           domain: 'money',
           message: 'invoice e-mail document failed',
           errorText: context.l10n.invoiceEmailFailed,
-          action: () async => pdf = documentOf == null
-              ? await _document(invoice)
-              : await documentOf!(invoice, language),
+          action: () async {
+            words = await l10nForLanguage(language);
+            if (!context.mounted) return;
+            pdf = documentOf == null
+                ? await _document(invoice)
+                : await documentOf!(invoice, language);
+          },
         ) ||
         !context.mounted ||
-        pdf == null) {
+        pdf == null ||
+        // What is owed is read below, from the books of the business shown then.
+        !showsBusiness(ref, invoice.workspaceId)) {
       return;
     }
     final letter = _commands.letter(
-      l10n: l10nForLanguage(language),
+      l10n: words,
       document: (
         title: '',
         language: language,

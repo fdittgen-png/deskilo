@@ -53,6 +53,9 @@ begin
              and s.state not in ('draft', 'cancelled', 'expired')
              and b.member_id = p_member_id and b.state in ('booked', 'held', 'attended', 'no_show')
              and p.member_id = v_me
+             -- the account counts since the booking, or since somebody else put the teacher there
+             and (public.session_practitioner_account_counts(p.id, b.created_datetime)
+                  or (t.placed_by <> auth.uid() and public.session_practitioner_account_counts(p.id, t.placed_at)))
              and (b.created_by_user is distinct from auth.uid()
                   or (b.state = 'attended' and b.checked_in_by is distinct from v_me)));
 end;

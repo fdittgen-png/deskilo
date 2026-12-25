@@ -10,6 +10,7 @@ import 'dart:typed_data';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/presentation/invoice_documents.dart';
 import 'package:deskilo/features/money/presentation/invoice_pdf_actions.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
@@ -66,17 +67,21 @@ Future<void> _act(
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: Consumer(
-            builder: (context, ref, _) => TextButton(
-              key: const ValueKey('go'),
-              onPressed: () => action(context, ref),
-              child: const Text('go'),
-            ),
+            builder: (context, ref, _) {
+              // the business is shown before a document of it is asked for
+              ref.watch(currentWorkspaceProvider);
+              return TextButton(
+                key: const ValueKey('go'),
+                onPressed: () => action(context, ref),
+                child: const Text('go'),
+              );
+            },
           ),
         ),
       ),
     ),
   );
-  await tester.pump();
+  await tester.pumpAndSettle();
   await tester.tap(find.byKey(const ValueKey('go')));
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 500));

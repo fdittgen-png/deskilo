@@ -27,14 +27,17 @@ class FakePurchaseApprovalReads implements PurchaseApprovalReads {
     // #4857 -- the queue is read with the approver's own right (the server's definer read), never narrowed to
     // the purchases they submitted
     final rows = purchases.allPurchases(workspaceId);
-    final threshold = await thresholdUnits?.call(workspaceId) ?? 0;
+    final threshold = purchases.limitMinor(await thresholdUnits?.call(workspaceId) ?? 0);
+    // a bill of one's own is listed as its decision answers: at a rate somebody else recorded, and never without one
+    bool below(PurchaseSummary d) =>
+        (purchases.inOurCurrency(d.id, d.grossCents, d.currency) ?? threshold) < threshold;
     // whoever is the only one who can decide sees their own bills in the queue too
     final alone = await purchases.decidesBillsAlone(workspaceId);
     return [
       for (final d in rows)
         if (d.kind == PurchaseKind.bill &&
             d.state == PurchaseState.pending &&
-            (alone || !purchases.isDemoMaker(d.id) || d.grossCents < threshold * 100))
+            (alone || !purchases.isDemoMaker(d.id) || below(d)))
           d,
     ]..sort((a, b) => b.id.compareTo(a.id));
   }
