@@ -24,7 +24,8 @@ MeBusinessDates meProjectsFromApp(Ref ref) => (workspaceId, business, from, to) 
 };
 
 /// The dates of [book] in the business [businessId] named [business] that touch [from]..[to], as me_calendar_page answers
-/// them: the work at its hour or for its day, each project's first day, and its last when it has one. The title alone.
+/// them: the work at its hour or for its day (a person on the team is no date), each project's first day, and its last
+/// when it has one. The title alone.
 @visibleForTesting
 List<MeCalendarItem> meProjectItems(ProjectBook book, String businessId, String business, DateTime from, DateTime to) {
   MeCalendarItem item(String project, String title, MeProjectDate date, String key, {DateTime? day, DateTime? at, DateTime? until}) =>
@@ -45,7 +46,7 @@ List<MeCalendarItem> meProjectItems(ProjectBook book, String businessId, String 
   bool near(DateTime day) =>
       day.subtract(_furthestAhead).isBefore(to) && day.add(_furthestBehind).isAfter(from);
   return [
-    for (final e in book.entries)
+    for (final e in book.entries.where((e) => e.kind != ProjectKind.partner))
       if (e.atTime case final at?) ...[
         if (at.add(Duration(minutes: e.minutes)) case final until when at.isBefore(to) && until.isAfter(from))
           item(e.project, e.label, MeProjectDate.entry, e.id, at: at, until: until),

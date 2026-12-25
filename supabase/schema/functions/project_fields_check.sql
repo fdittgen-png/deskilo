@@ -24,8 +24,10 @@ begin
   when data->>first_day is null then jsonb_build_object('field',first_day,'reason','missing')
   when entry and data->>'minutes' is null then '{"field": "minutes", "reason": "missing"}'
   when entry and data->>'kind' in ('Time','Sale') and data->>'sell' is null then '{"field": "sell", "reason": "missing"}'
-  when entry and data->>'kind' in ('Partner','Purchase') and data->>'supplier' is null then '{"field": "supplier", "reason": "missing"}'
-  when entry and data->>'kind'='Event' and data->>'at_time' is null then '{"field": "at_time", "reason": "missing"}'
+  when entry and data->>'supplier' is null and (data->>'kind'='Purchase' or data->>'kind'='Partner' and data->>'worker' is null) then '{"field": "supplier", "reason": "missing"}'
+  when entry and data->>'kind'='Time' and data->>'supplier' is null and data ? 'worker' and data->>'worker' is null then '{"field": "worker", "reason": "missing"}'
+  when entry and data->>'kind' in ('Sale','Purchase') and data->>'worker' is not null then '{"field": "worker", "reason": "unexpected"}'
+  when entry and data->>'worker' is not null and data->>'supplier' is not null then '{"field": "worker", "reason": "not_both"}'
   -- a category picked from the list replaces the text beside it, so only a typed one is measured
   when not entry and nullif(data->>'category_id','') is null and length(trim(data->>'category'))>60 then '{"field": "category", "reason": "too_long"}'
   when not entry and (data->>'ends')::date<(data->>'starts')::date then '{"field": "ends", "reason": "before_start"}'

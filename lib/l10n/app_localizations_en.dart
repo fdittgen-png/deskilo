@@ -41535,6 +41535,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsAmounts => 'Amounts before VAT';
 
   @override
+  String get projectsAssign => 'Assign';
+
+  @override
+  String projectsAssignTitle(String label) {
+    return 'Who does $label?';
+  }
+
+  @override
   String get projectsBudget => 'Budget';
 
   @override
@@ -41561,6 +41569,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectsChooseCustomer => 'Select a customer';
+
+  @override
+  String get projectsChooseMember => 'Select a member';
 
   @override
   String get projectsChooseProject => 'Select a project';
@@ -41623,6 +41634,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'This day is outside the dates of the project';
 
   @override
+  String projectsDoneOn(String day) {
+    return 'done on $day';
+  }
+
+  @override
   String get projectsDraftUnavailable =>
       'This draft can no longer be opened. Look for it among your invoices.';
 
@@ -41681,6 +41697,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get projectsEventDone => 'This event is already done.';
+
+  @override
+  String get projectsEventGone => 'This event no longer exists.';
+
+  @override
   String get projectsEventLogged => 'This event is already logged as time.';
 
   @override
@@ -41733,6 +41755,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectsFieldWorkType => 'Work type';
+
+  @override
+  String get projectsFieldWorker => 'Who does it';
 
   @override
   String get projectsGone => 'This project no longer exists.';
@@ -41805,6 +41830,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsNewSupplier => 'New supplier';
 
   @override
+  String projectsNextDayEvent(String label, String day, String length) {
+    return 'Next: $label, $day, $length';
+  }
+
+  @override
   String projectsNextEvent(
     String label,
     String day,
@@ -41826,6 +41856,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectsNoPlannedHours => 'no planned hours';
+
+  @override
+  String get projectsNobodyYet => 'nobody yet';
 
   @override
   String projectsOfPlanned(String planned) {
@@ -41911,6 +41944,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsShowOnCalendar => 'Show on calendar (optional)';
 
   @override
+  String get projectsStartOptional => 'Start time (optional)';
+
+  @override
+  String get projectsStartRemove => 'Remove the start time';
+
+  @override
   String projectsStartsOn(String day) {
     return 'Starts on $day';
   }
@@ -41993,6 +42032,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectsWholeNumber => 'Enter a positive whole number';
+
+  @override
+  String projectsWorkerChanged(String name) {
+    return 'Changed meanwhile. Who does it now: $name. Save again to change it.';
+  }
+
+  @override
+  String get projectsWorkerGone =>
+      'This person is no longer active here. Choose someone else.';
 
   @override
   String provenanceFromTemplate(String name) {

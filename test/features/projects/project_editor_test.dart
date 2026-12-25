@@ -360,10 +360,10 @@ void main() {
     expect(filed['minutes'], 1);
   });
 
-  testWidgets('a scheduled event needs a project and a start time', (
+  testWidgets('a scheduled event needs a project, and a start time where the server knows no event without one', (
     tester,
   ) async {
-    final door = FakeProjectDoor();
+    final door = FakeProjectDoor(entries: [entry('e-1', 'Time')]);
     await pumpProjects(tester, door);
     await _tap(tester, 'projects-schedule-event');
 

@@ -8436,7 +8436,7 @@ You make a project for a customer, record the work done on it, and see what it s
 
 **Good to know**
 
-- **The page of a project has three tabs.** **Overview**: where the project stands. **Work**: everything recorded, with the buttons to add. **Team**: the customer, who leads the project and the partners. On a wide screen the page opens beside the list.
+- **The page of a project has three tabs.** **Overview**: where the project stands. **Work**: everything recorded, with the buttons to add. **Team**: the customer, who leads the project, the members and the suppliers. On a wide screen the page opens beside the list.
 
 ![](assets/help/images/user-invoicing-project-overview.en.b74cb7135.jpg)
 
@@ -8445,6 +8445,9 @@ You make a project for a customer, record the work done on it, and see what it s
 - An entry whose invoice was voided or credited in full counts as no sale. The page says how many there are.
 - The **Timeline** shows what comes next and what was done last. **All work** opens the tab **Work**.
 - On the tab **Work**, tap **+ Time**, **+ Sale**, **+ Purchase**, **+ Person** or **+ Event**. The project is already chosen. In the middle of your day, tap a piece of work in the [Calendar](app:/calendar): its project opens on this tab, where that work stands.
+- **Who does what.** Once the business has several active members, an event and a time say who does it. An open event without anyone says **nobody yet**. In the form the field is called **Who does it**; with **Assign** you give an event to somebody else.
+- **Done** on an event keeps the day it was done; **Reopen** takes that back.
+- On the tab **Team**, **Add to team** takes in a member or a supplier, with what they do. A supplier gets no account by it. Whoever may order starts a **New purchase order** from a supplier's card; the supplier is already chosen.
 - To invoice a project, tap **Invoice time and sales** at the top of the overview. Its time and sales not yet invoiced go into one draft, also those dated after today; a scheduled event does not. Check and issue the draft like any invoice. Nothing is invoiced twice.
 - Type a time as you say it: "2 d", "7.5 h", "1:30" or "90 min". A day is eight hours, and the field shows how it was read, for example "2 days = 16 h". A number alone is hours.
 - When a freelancer does the work, pick the supplier and enter the **Cost before VAT / h** beside your price. It starts at what this supplier asked last on this project, else on any.

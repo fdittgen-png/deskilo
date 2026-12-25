@@ -49,7 +49,7 @@ void main() {
     expect(o.sales.done, 128123, reason: 'what is not only planned');
     final next = o.next!;
     expect((next.id, next.label, next.day, next.minutes), ('e-1', 'Review', '2026-12-26', 60));
-    expect(next.atTime.isAtSameMomentAs(DateTime.utc(2026, 12, 26, 8)), isTrue);
+    expect(next.atTime!.isAtSameMomentAs(DateTime.utc(2026, 12, 26, 8)), isTrue);
     final costs = o.costs!;
     expect((costs.cost, costs.budget, costs.withVat, costs.margin), (84000, 100000, 0, 44000));
     expect(costs.budgetState, ProjectBudgetState.over);
@@ -73,6 +73,13 @@ void main() {
       expect((less.minutesPosted, less.unpaid, less.sales.ready), (960, 9600, 128000), reason: key);
     }
     expect((await _read(_without('on_void_invoice'))).onVoidInvoice, 0, reason: 'named only when there is one');
+  });
+
+  test('the next event says who does it, and one of the whole day has no hour', () async {
+    expect((await _read(_whole)).next!.worker, isNull, reason: 'nobody, or a server of before');
+    final next = {'id': 'e-1', 'label': 'Review', 'day': '2026-12-26', 'minutes': 60, 'worker': 'm-2'};
+    final read = (await _read({..._whole, 'next': next})).next!;
+    expect((read.atTime, read.worker, read.day), (null, 'm-2', '2026-12-26'));
   });
 
   test('a state this app does not know says nothing', () async {

@@ -11,15 +11,15 @@ import 'package:deskilo/features/money/presentation/screens/customer_quote_edito
 import 'package:deskilo/features/money/providers/billing_customer_names.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
+import 'package:deskilo/features/money/providers/line_price_provider.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../helpers/mock_providers.dart';
-import '../../../helpers/pump_app.dart';
+import 'document_page.dart';
 
 /// Line [i] of the quote, wanted by [day] when it has a day of its own.
 StandaloneLine _line(int i, {DateTime? day}) => StandaloneLine(
@@ -41,30 +41,36 @@ Future<void> settleLines(WidgetTester tester) async {
 /// The part [part] of line [i].
 Finder lineAt(int i, String part) => find.byKey(ValueKey('standalone-line-$i-$part'));
 
-/// Opens a quote of four lines on a page of [size], read in [locale] at the text [scale]; the first line is wanted by
-/// a day of its own when it is [dated].
-Future<void> openFourLineQuote(WidgetTester tester, Size size, {String locale = 'en', double scale = 1, bool dated = false}) async {
-  tester.view
-    ..physicalSize = size
-    ..devicePixelRatio = 1;
-  tester.platformDispatcher.textScaleFactorTestValue = scale;
-  addTearDown(tester.view.reset);
-  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+/// Opens a quote of four lines, or of [lines], on a page of [size], read in [locale] at the text [scale]; the first line is
+/// wanted by a day of its own when it is [dated]. With [shell] it stands beside the menu of the business, which charges no
+/// VAT when it is [untaxed]. [linePrices] answers for the price of what a line sells; null: nothing is configured.
+Future<void> openFourLineQuote(
+  WidgetTester tester,
+  Size size, {
+  String locale = 'en',
+  double scale = 1,
+  bool dated = false,
+  bool shell = false,
+  bool untaxed = false,
+  List<StandaloneLine>? lines,
+  LinePriceReader? linePrices,
+}) async {
   var now = DateTime(2026, 11, 21);
-  final quotes = FakeCustomerQuoteRepository(clock: () => now);
+  final quotes = FakeCustomerQuoteRepository(clock: () => now)..linePrices = linePrices;
   final customers = FakeBillingCustomerRepository();
-  await pumpApp(
+  await pumpDocumentPage(
     tester,
-    null,
-    locale: Locale(locale),
-    router: GoRouter(
-      routes: [
-        GoRoute(path: '/', builder: (_, _) => const CustomerQuoteEditorScreen(quoteId: 'quote-1')),
-      ],
-    ),
+    path: '/money/quotes/quote-1/edit',
+    screen: const CustomerQuoteEditorScreen(quoteId: 'quote-1'),
+    size: size,
+    locale: locale,
+    scale: scale,
+    shell: shell,
+    untaxed: untaxed,
     overrides: [
       ...standardTestOverrides(),
       customerQuoteRepositoryProvider.overrideWithValue(quotes),
+      if (linePrices != null) linePriceReaderProvider.overrideWithValue(linePrices),
       billingCustomerRepositoryProvider.overrideWithValue(customers),
       billingCustomersReadableProvider.overrideWithValue(true),
       myPermissionsProvider.overrideWithValue(const {
@@ -92,7 +98,7 @@ Future<void> openFourLineQuote(WidgetTester tester, Size size, {String locale = 
       subjectId: 'c-1',
       issuedOn: DateTime(now.year, now.month, now.day),
       validUntil: DateTime(now.year, now.month, now.day + 30),
-      lines: [for (var i = 1; i <= 4; i++) _line(i, day: dated && i == 1 ? DateTime(now.year, now.month, now.day + 9) : null)],
+      lines: lines ?? [for (var i = 1; i <= 4; i++) _line(i, day: dated && i == 1 ? DateTime(now.year, now.month, now.day + 9) : null)],
     ),
   );
   container

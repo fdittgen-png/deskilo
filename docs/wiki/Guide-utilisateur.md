@@ -8871,7 +8871,7 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 
 **Bon à savoir**
 
-- **La page d'un projet a trois onglets.** **Aperçu** : où en est le projet. **Travail** : tout ce qui a été saisi, avec les boutons pour en ajouter. **Équipe** : le client, qui dirige le projet et les partenaires. Sur un grand écran, la page s'ouvre à côté de la liste.
+- **La page d'un projet a trois onglets.** **Aperçu** : où en est le projet. **Travail** : tout ce qui a été saisi, avec les boutons pour en ajouter. **Équipe** : le client, qui dirige le projet, les membres et les fournisseurs. Sur un grand écran, la page s'ouvre à côté de la liste.
 
 <p><img src="images/user-invoicing-project-overview.fr.b74cb7135.jpg" width="280"></p>
 
@@ -8880,6 +8880,9 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 - Une entrée dont la facture a été annulée ou entièrement créditée ne compte pas comme vente. La page dit combien il y en a.
 - La **Chronologie** montre ce qui vient ensuite et ce qui a été fait en dernier. **Tout le travail** ouvre l'onglet **Travail**.
 - Dans l'onglet **Travail**, touchez **+ Temps**, **+ Vente**, **+ Achat**, **+ Personne** ou **+ Événement**. Le projet est déjà choisi. Au milieu de votre journée, touchez un travail dans le [Calendrier](https://fdittgen-png.github.io/deskilo/#/calendar) : son projet s'ouvre sur cet onglet, là où se trouve ce travail.
+- **Qui fait quoi.** Dès que l'entreprise a plusieurs membres actifs, un événement et un temps disent qui s'en charge. Un événement ouvert dont personne ne s'occupe indique **encore personne**. Dans le formulaire, le champ s'appelle **Qui s’en charge** ; avec **Attribuer**, vous confiez un événement à quelqu'un d'autre.
+- **Terminé** garde, sur un événement, le jour où il a été fait ; **Rouvrir** l'annule.
+- Dans l'onglet **Équipe**, **Ajouter à l’équipe** fait entrer un membre ou un fournisseur, avec ce qu'il fait. Un fournisseur ne reçoit pas de compte pour autant. Qui peut commander ouvre un **Nouveau bon de commande** depuis la fiche d'un fournisseur de l'équipe ; le fournisseur est déjà choisi.
 - Pour facturer un projet, touchez **Facturer le temps et les ventes** en haut de l'aperçu. Le temps et les ventes non encore facturés vont dans un seul brouillon, même datés après aujourd'hui ; un événement planifié n'y va pas. Vérifiez et émettez le brouillon comme toute facture. Rien n'est facturé deux fois.
 - Écrivez une durée comme vous la dites : « 2 j », « 7,5 h », « 1:30 » ou « 90 min ». Une journée compte huit heures, et le champ montre comment il a lu la saisie, par exemple « 2 jours = 16 h ». Un nombre seul compte des heures.
 - Quand un indépendant fait le travail, choisissez le fournisseur et saisissez le **Coût HT / h** à côté de votre prix. Le champ reprend ce que ce fournisseur a demandé en dernier sur ce projet, sinon sur un autre.
