@@ -52,6 +52,7 @@ import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/premises_lease_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/room_rental_providers.dart';
+import 'package:deskilo/features/sessions/data/in_memory_fee_lines.dart';
 import 'package:deskilo/features/sessions/domain/session_roster.dart';
 import 'package:deskilo/features/sessions/providers/session_roster_providers.dart';
 import 'package:deskilo/features/workspace/domain/bi_modules.dart';
@@ -863,6 +864,21 @@ void main() {
       expect(worth.total.current.value(KpiAggregation.sum), demoStudioClassWorth(facts, his.id).minor);
     });
 
+    test("the fee of the class Emil gave stands once beside its worth on the page, and is his statement's", () async {
+      final facts = years();
+      final his = demoStudioStandIn(facts)!;
+      final rows = await container.read(sessionRowsProvider((
+        workspaceId: demoStudioSpaceId,
+        metricId: sessionsValueKpiId,
+        period: BiPeriod.parse(BiGrain.month, yearMonth(his.day.year, his.day.month))!,
+        filter: (by: biTeacherDimension, value: demoStudioEmilId),
+        currency: 'GBP',
+      )).future);
+      final line = demoStudioFees(facts).statements.single.lines.singleWhere((l) => l.sessionId == his.id);
+      expect(rows.fees, {rows.rows.lastIndexWhere((r) => r.sessionId == his.id): (minor: line.feeMinor, currency: 'GBP')});
+      expect(rows.rows.cast<SessionSaleRow>().fold(0, (n, r) => n + r.amountMinor), line.worthMinor);
+    });
+
     test('a pass sold at the desk is invoiced that day, received when it is paid and worth nothing yet', () async {
       final money = visit.space(DemoSpaceKey.studio).money;
       List<DemoSaleFact> now() => demoSaleFactsOf(money, const {}, now: visit.seededAt);
@@ -948,9 +964,11 @@ void main() {
           people: {for (final s in sales) s.customerId},
         ),
       };
+      final kept = demoStudioFees(facts);
       final question = DemoSalesQuestion(
         facts: demoSaleFactsOf(money, classes, now: now), classes: classes, from: DateTime.utc(2026, 4, 6, 23),
         to: DateTime.utc(2026, 4, 7, 23), query: const SessionKpiQuery(), now: now, timezone: 'Europe/London',
+        feeOf: (id) => feeOfClass(demoStudioFeeBooks(facts), kept.rules, kept.statements, id),
       );
       final answer = question.answer().currencies.single;
       expect(answer.whole, (invoiced: 8000, received: 8000, value: 14900));
@@ -958,8 +976,12 @@ void main() {
       int of(SessionSaleKind kind) => rows.where((r) => r.kind == kind).fold(0, (n, r) => n + r.amountMinor);
       expect((rows.length, of(SessionSaleKind.place), of(SessionSaleKind.pass)), (10, 8000, 6900));
       // 60 % of 149.00 is 89.40, once: a line of his statement, and the worth beside it stays whole
-      final fee = demoStudioFees(facts).statements.single.lines.where((l) => l.sessionId == held.id).single;
+      final fee = kept.statements.single.lines.where((l) => l.sessionId == held.id).single;
       expect((fee.worthMinor, fee.feeMinor), (14900, 8940));
+      // the page of the worth names it once, behind the last of the ten places
+      final counted = question.heldRows(after: 0, people: true).rows.cast<SessionHeldRow>();
+      expect(feesAfterRows(rows, counted), {9: (minor: 8940, currency: 'GBP')});
+      expect((question.heldRows(after: 0, people: false).rows.single as SessionHeldRow).fee, isNull);
       expect(question.answer().currencies.single.whole.value, 14900);
     });
   });

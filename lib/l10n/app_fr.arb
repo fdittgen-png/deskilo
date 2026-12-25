@@ -17375,6 +17375,15 @@
   "linkedBusinessTitle": "Entreprise liée",
   "linkedBusinessUnknown": "Elle n’a pas été ajoutée : la fiche choisie est introuvable.",
   "linkedBusinessWith": "Liée à {business}",
+  "linkedDelivered": "Remise à {business}",
+  "linkedDeliveredOn": "Remise à {business} · {day}",
+  "linkedDeliveryCopy": "Non remise : la copie d’une entreprise ne remet rien",
+  "linkedDeliveryCount": "{done, plural, =0{Aucune facture remise} one{{done} facture remise} other{{done} factures remises}}",
+  "linkedDeliveryNoLink": "Non remise : les deux entreprises ne sont pas liées dans les deux sens",
+  "linkedDeliveryNoPurchases": "{business} ne reçoit pas de factures ici",
+  "linkedDeliveryNotDelivered": "Non remise",
+  "linkedDeliverySendAgain": "Renvoyer",
+  "linkedDeliveryTo": "Va directement à {business}",
   "linkedDetailsChanged": "Ce fournisseur a été modifié entre-temps. Comparez à nouveau les données.",
   "linkedDetailsDiffer": "Ses propres données sont différentes",
   "linkedDetailsNoVat": "Ne facture pas la TVA",
@@ -17387,6 +17396,7 @@
   "linkedDetailsUse": "Utiliser les siennes",
   "linkedDetailsVat": "Facture la TVA",
   "linkedDetailsYours": "Les vôtres",
+  "linkedInvoiceSendTo": "Envoyer à {business}",
   "linkedRentalsNoCharge": "pas encore de frais",
   "linkedRentalsSpan": "Du {from} au {until}",
   "linkedRentalsTitle": "Ce que vous louez aux entreprises liées",
@@ -28375,6 +28385,10 @@
   "sessionRowsCourse": "Stage",
   "@sessionRowsCourse": {
     "description": "What was sold: a place in a course of several dates"
+  },
+  "sessionRowsFee": "Honoraires du cours",
+  "@sessionRowsFee": {
+    "description": "What the teachers of a class earn for it together, on a line beside what the class was worth"
   },
   "sessionRowsMembership": "Adhésion",
   "@sessionRowsMembership": {

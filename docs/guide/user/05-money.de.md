@@ -887,6 +887,22 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 18. Geldausgang für eine Rechnung, die noch nicht bezahlt werden kann: Tippen Sie auf die Bewegung. DesKilo nennt die Rechnung dieses Lieferanten über denselben Betrag und sagt, warum sie wartet, etwa *FN-9, 49,90 €, ist angehalten: sie weicht von der angenommenen Ware ab*. Tippen Sie auf **Rechnung öffnen**, um sie zu lesen. Geben Sie sie im [Einkauf](app:/money/purchases) frei, genehmigen oder vervollständigen Sie sie dort und bestätigen Sie dann hier die Zahlung. **Lieferantenrechnung erfassen** ist für eine Rechnung, die Sie noch nicht erfasst haben.
 19. Geldausgang für eine Rechnung, die stimmt und bezahlt ist: Erfassen Sie sie von der Bewegung aus mit **Lieferantenrechnung erfassen**, oder öffnen Sie die Bewegung, von der aus sie erfasst wurde, und tippen Sie auf **Die Rechnung stimmt und ist bezahlt · 793,43 €**. Die Rechnung ist dann freigegeben und die Bewegung ihr zugeordnet. Die Schaltfläche erscheint, wenn Sie diese Rechnung freigeben dürfen und die Rechnung ihr Datum, die Währung der Bewegung und genau den Betrag hat, der von der Bewegung übrig ist. Sonst sagt DesKilo, warum, etwa *Die Rechnung ist 10,00 € höher.* oder *Wartet auf: Marc, um die Rechnung freizugeben*. Ändert jemand die Rechnung inzwischen, wird nichts freigegeben, und Sie sehen die Rechnung, wie sie jetzt ist.
 
+Eine Bankgebühr, die Kategorie ist schon gewählt:
+
+<p><img src="images/user-money-bank-cost--f.de.jpg" width="280"></p>
+
+Eine Bewegung wie im letzten Monat, mit der Schaltfläche, die sie wieder so bucht:
+
+<p><img src="images/user-money-bank-list--f.de.jpg" width="280"></p>
+
+Eine Bewegung, die noch zu klären ist, oben in der Liste:
+
+<p><img src="images/user-money-bank-clarify--f.de.jpg" width="280"></p>
+
+Eine Kartenauszahlung mit der Gebühr, die die Bank einbehalten hat:
+
+<p><img src="images/user-money-bank-fee--f.de.jpg" width="280"></p>
+
 **Gut zu wissen**
 
 - Über jedem Auszug sagt eine Zeile, ob er vollständig ist: *Anfang 100,00 € + Bewegungen 40,00 € = Ende 140,00 € · Die Rechnung geht auf*. Darunter steht **Schließt an den letzten Auszug an** oder wie viel fehlt, etwa *50,00 € fehlen zwischen zwei Auszügen*: Importieren Sie dann den Auszug dazwischen. *5 von 6 geklärt* zählt die Bewegungen, die auf niemanden mehr warten. Die Vorschau sagt dasselbe, bevor Sie eine Datei importieren.
@@ -1148,6 +1164,31 @@ Wenn ein Kunde, ein Lieferant oder eine Lehrkraft von Ihnen ein Unternehmen ist,
 - Jede Seite beendet die Verknüpfung mit **Verknüpfung beenden**. Deren Angaben, das Schreiben aus dem Datensatz und die Liste des Gemieteten enden dann. Ihre Datensätze und Dokumente bleiben.
 
 **Siehe auch:** [Rechnungskunden](help:user.money.customers.billing) · [Kontozugang für einen Rechnungskunden](help:user.money.customers.access)
+
+<!-- anchor: user.money.invoices.linked -->
+### Eine Rechnung direkt an ein verknüpftes Unternehmen senden
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ihr Kunde ist ein verknüpftes Unternehmen, und Ihre Rechnung soll dort ohne Umweg über ein PDF ankommen. Sie brauchen das Recht, Rechnungen auszustellen, und die Verknüpfung muss bestätigt sein.
+
+**Schritte**
+
+1. Bereiten Sie die Rechnung oder die Gutschrift wie immer vor, bis zum letzten Schritt vor dem Ausstellen.
+2. Sehen Sie sich die angekreuzte Zeile **Geht direkt an** mit dem Namen des Unternehmens an. Lassen Sie das Kreuz stehen, um die Rechnung zuzustellen; nehmen Sie es weg, um sie selbst zu senden.
+3. Stellen Sie die Rechnung aus. Sie wird gleich danach zugestellt, und die App sagt **Zugestellt an** mit dem Namen des Unternehmens.
+4. Öffnen Sie die Rechnung später, um zu sehen, wo sie steht: **Zugestellt an** mit Namen und Tag, oder **Nicht zugestellt** mit **Erneut senden**.
+
+**Gut zu wissen**
+
+- **Nicht zugestellt.** Die Rechnung ist ausgestellt und bleibt, wie sie ist; nur der Weg zum anderen Unternehmen hat nicht geklappt, oder das Kreuz wurde weggenommen. **Erneut senden** stellt sie zu; so oft Sie auch senden, das andere Unternehmen hat sie einmal.
+- **Dort werden keine Rechnungen angenommen.** Führt das andere Unternehmen seine Einkäufe nicht in DesKilo, sagt die App, dass es hier keine Rechnungen annimmt. Senden Sie das PDF wie bisher.
+- **Eine ältere Rechnung.** Eine Rechnung, die vor der Bestätigung der Verknüpfung ausgestellt wurde, wird nicht von selbst gesendet. Öffnen Sie sie, wählen Sie **Mehr** und dann den Eintrag, der sie an das Unternehmen sendet.
+- **Mehrere Rechnungen auf einmal.** Jeder Kunde hat seine eigene Zeile, und die Rechnungen werden nacheinander zugestellt. Nicht zugestellte werden genannt.
+- Sie sehen, dass die Rechnung zugestellt wurde, und sonst nichts: Ob das andere Unternehmen sie gelesen, genehmigt oder bezahlt hat, sagt es Ihnen selbst.
+- Die Zeile fehlt, solange die Verknüpfung auf ihre Antwort wartet, und bei einem Kunden, der mit mehr als einem Unternehmen verknüpft ist. Eine stornierte Rechnung kann nicht gesendet werden.
+
+**Siehe auch:** [Mit einem verknüpften Unternehmen arbeiten](help:user.money.customers.link) · [Eine Kundenrechnung ohne Monat](help:user.money.invoices.standalone)
 
 <!-- anchor: user.money.invoices.standalone -->
 ### Eine Kundenrechnung ohne Monat

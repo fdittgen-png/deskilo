@@ -18,12 +18,13 @@ import 'invoice_unknown_outcome_dialog.dart';
 /// to look for the invoice, never to send it again.
 /// Returns whether the invoice is known to exist (the caller refreshes).
 /// #3853 — [afterIssue] runs once the invoice exists, in the same flow: it
-/// keeps the invoice's original.
+/// keeps the invoice's original. [onAnswered] runs once the outcome is known, whatever it is.
 Future<bool> runInvoiceIssue(
   BuildContext context,
   InvoiceIssuance issuance,
   InvoiceIssueAttempt attempt, {
   Future<void> Function(String invoiceId)? afterIssue,
+  VoidCallback? onAnswered,
 }) async {
   final l10n = context.l10n;
   var outcome = await issuance.issue(attempt);
@@ -38,6 +39,7 @@ Future<bool> runInvoiceIssue(
     if (found == null) return false;
     outcome = found;
   }
+  onAnswered?.call();
   if (!context.mounted) return false;
   switch (outcome) {
     case CommandDone(value: final invoiceId):

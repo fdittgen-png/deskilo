@@ -91,6 +91,14 @@ class _DemoFeeBills implements FeeBills {
 /// The rules and statements of each Demo business for as long as its money lives: a reset starts them again.
 final _feesKept = Expando<SessionFeeStore>('demo fees');
 
+/// What answers the fee of a class of the open Demo business, from the statements and the rules its fee pages show; null for
+/// whoever may not read them now. Whether the fees are switched on is asked by the page.
+({int minor, String currency})? Function(String classId)? demoClassFeesOf(Ref ref) =>
+    switch (ref.read(sessionFeePortProvider)) {
+      final InMemorySessionFees kept when kept.mayRead => kept.classFee,
+      _ => null,
+    };
+
 /// The fees of the open Demo business whose money is [money].
 Override demoSessionFeesOverride(DemoMoney Function(Ref ref) money) => sessionFeePortProvider.overrideWith((ref) {
   final owner = money(ref);

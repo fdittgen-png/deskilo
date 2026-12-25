@@ -1,0 +1,12 @@
+{
+  "linkedDeliveryTo": "Va directement à {business}",
+  "linkedDelivered": "Remise à {business}",
+  "linkedDeliveryNoPurchases": "{business} ne reçoit pas de factures ici",
+  "linkedDeliveryNoLink": "Non remise : les deux entreprises ne sont pas liées dans les deux sens",
+  "linkedDeliveryCopy": "Non remise : la copie d’une entreprise ne remet rien",
+  "linkedDeliveryNotDelivered": "Non remise",
+  "linkedDeliverySendAgain": "Renvoyer",
+  "linkedDeliveryCount": "{done, plural, =0{Aucune facture remise} one{{done} facture remise} other{{done} factures remises}}",
+  "linkedDeliveredOn": "Remise à {business} · {day}",
+  "linkedInvoiceSendTo": "Envoyer à {business}"
+}

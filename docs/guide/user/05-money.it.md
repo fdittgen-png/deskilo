@@ -887,6 +887,22 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 18. Denaro in uscita per una fattura che non si può ancora pagare: tocchi il movimento. DesKilo indica la fattura di quel fornitore dello stesso importo e dice perché attende, per esempio *FN-9, 49,90 €, è bloccata: differisce dalla merce accettata*. Tocchi **Aprire la fattura** per leggerla. La sblocchi, la approvi o la completi in [Acquisti](app:/money/purchases), poi confermi qui il pagamento. **Registrare la fattura del fornitore** serve per una fattura che non ha ancora registrato.
 19. Denaro in uscita per una fattura corretta e pagata: la registri dal movimento con **Registrare la fattura del fornitore**, oppure apra il movimento da cui è stata registrata, poi tocchi **La fattura è corretta e pagata · 793,43 €**. La fattura è approvata e il movimento le è abbinato. Il pulsante c'è quando Lei può approvare quella fattura e la fattura ha la sua data, la valuta del movimento ed esattamente l'importo che ne resta. Altrimenti DesKilo dice perché, per esempio *La fattura è più alta di 10,00 €.* o *In attesa di: Marc, per approvare la fattura*. Se qualcuno modifica la fattura nel frattempo, nulla è approvato e Lei vede la fattura com'è ora.
 
+Una commissione bancaria, con la categoria già scelta:
+
+<p><img src="images/user-money-bank-cost--f.it.jpg" width="280"></p>
+
+Un movimento come quello del mese scorso, con il pulsante che lo registra allo stesso modo:
+
+<p><img src="images/user-money-bank-list--f.it.jpg" width="280"></p>
+
+Un movimento ancora da chiarire, in cima all'elenco:
+
+<p><img src="images/user-money-bank-clarify--f.it.jpg" width="280"></p>
+
+Un accredito di carte con la commissione che la banca ha trattenuto:
+
+<p><img src="images/user-money-bank-fee--f.it.jpg" width="280"></p>
+
 **Da sapere**
 
 - Sopra ogni estratto una riga dice se è completo: *Iniziale 100,00 € + movimenti 40,00 € = finale 140,00 € · I conti tornano*. Sotto si legge **Segue l’ultimo estratto** oppure quanto manca, per esempio *Mancano 50,00 € tra due estratti*: importi allora l'estratto intermedio. *5 spiegati su 6* conta i movimenti che non attendono più nessuno. L'anteprima dice lo stesso prima di importare un file.
@@ -1148,6 +1164,31 @@ Quando un Suo cliente, fornitore o insegnante è un’azienda che usa anch’ess
 - Ciascuna parte termina il collegamento con **Termina il collegamento**. Cessano allora i suoi dati, i messaggi dalla scheda e l’elenco di ciò che si noleggia. Le Sue schede e i Suoi documenti restano.
 
 **Vedere anche:** [Clienti fatturati](help:user.money.customers.billing) · [Accesso con account per un cliente fatturato](help:user.money.customers.access)
+
+<!-- anchor: user.money.invoices.linked -->
+### Inviare una fattura direttamente a un’azienda collegata
+
+**Destinatari:** Amministratore · Proprietario
+
+Il suo cliente è un’azienda collegata e la sua fattura deve arrivarci senza passare da un PDF. Le serve il diritto di emettere fatture, e il collegamento deve essere confermato.
+
+**Passaggi**
+
+1. Prepari la fattura o la nota di credito come sempre, fino all’ultimo passaggio prima dell’emissione.
+2. Guardi la riga spuntata **Va direttamente a** con il nome dell’azienda. La lasci spuntata per consegnare la fattura; tolga la spunta per inviarla da sé.
+3. Emetta la fattura. Viene consegnata subito dopo, e l’app dice **Consegnata a** con il nome dell’azienda.
+4. Apra la fattura più tardi per vedere a che punto è: **Consegnata a** con il nome e il giorno, oppure **Non consegnata** con **Invia di nuovo**.
+
+**Da sapere**
+
+- **Non consegnata.** La fattura è emessa e resta com’è; solo la strada verso l’altra azienda non ha funzionato, oppure la spunta è stata tolta. **Invia di nuovo** la consegna; per quante volte la invii, l’altra azienda la ha una volta sola.
+- **Lì non si ricevono fatture.** Se l’altra azienda non tiene i suoi acquisti in DesKilo, l’app dice che non riceve fatture qui. Invii il PDF come prima.
+- **Una fattura precedente.** Una fattura emessa prima della conferma del collegamento non parte da sola. La apra, scelga **Altro** e poi **Invia a** con il nome dell’azienda.
+- **Più fatture insieme.** Ogni cliente ha la sua riga, e le fatture vengono consegnate una dopo l’altra. Quelle non consegnate vengono nominate.
+- Lei vede che la fattura è stata consegnata e nient’altro: se l’altra azienda l’ha letta, approvata o pagata, glielo dice lei stessa.
+- La riga manca finché il collegamento attende la sua risposta, e per un cliente collegato a più di un’azienda. Una fattura annullata non si può inviare.
+
+**Vedere anche:** [Lavorare con un’azienda collegata](help:user.money.customers.link) · [Una fattura cliente senza mese](help:user.money.invoices.standalone)
 
 <!-- anchor: user.money.invoices.standalone -->
 ### Una fattura cliente senza mese
