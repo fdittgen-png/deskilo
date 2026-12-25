@@ -175,14 +175,14 @@ select is(pg_temp.write_to(2, current_setting('t.m1')), current_setting('t.conv'
 select is(pg_temp.write_to(5, current_setting('t.l1')), 'ERR DKU04', 'a third business writes to nobody');
 select ok(pg_temp.write_to(1, current_setting('t.l1'), true) like 'ERR P0001%', 'nor does an assistant');
 select is(pg_temp.as_user(1, format('select public.open_linked_business_conversation_v1(%L, %L, %L)::text', current_setting('t.l1'), 'Hi', pg_temp.u(2))),
-  'ERR P0001 account changed', 'another account than the expected one is refused');
+  'ERR DKN01', 'another account than the expected one is refused');
 select is(pg_temp.as_user(1, format('select public.open_linked_business_conversation_v1(%L, %L, %L)::text', current_setting('t.l1'), ' ', pg_temp.u(1))),
-  'ERR P0001 invalid message', 'an empty message is refused');
+  'ERR DKN02', 'an empty message is refused');
 select pg_temp.as_user(2, format('select public.set_visibility(%L, %L)::text', 'reachability', 'nobody'));
-select is(pg_temp.write_to(1, current_setting('t.l1')), 'ERR P0001 recipient unavailable', 'who chose nobody is not written to first');
+select is(pg_temp.write_to(1, current_setting('t.l1')), 'ERR DKN03', 'who chose nobody is not written to first');
 select pg_temp.as_user(2, format('select public.set_visibility(%L, %L)::text', 'reachability', 'my_spaces'));
 select pg_temp.as_user(2, format('select public.block_account(%L)::text', pg_temp.u(1)));
-select is(pg_temp.write_to(1, current_setting('t.l1')), 'ERR P0001 recipient unavailable', 'nor who blocked the sender');
+select is(pg_temp.write_to(1, current_setting('t.l1')), 'ERR DKN03', 'nor who blocked the sender');
 update public.members set status = 'paused' where id = pg_temp.u(206);
 select is(pg_temp.write_to(2, current_setting('t.m1')), 'ERR DKU04', 'nor who is no longer active there');
 update public.members set status = 'active' where id = pg_temp.u(206);

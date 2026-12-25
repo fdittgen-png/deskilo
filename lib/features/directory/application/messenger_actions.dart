@@ -13,8 +13,7 @@ import '../domain/messenger_repository.dart';
 /// decides what is a valid request and which call it is. The server
 /// re-checks every rule — a locked message, a flag switched off, a
 /// conversation the caller left — and its refusal is what counts.
-/// #3745 — the request ids of the inquiry sends whose outcome is not known
-/// yet, for the whole session: a send repeated after a lost answer (also from
+/// #3745 — the request ids of the sends whose outcome is not known yet, for the whole session: a send repeated after a lost answer (also from
 /// a reopened sheet or thread) carries the same id and arrives once.
 final _sessionSendIds = PendingSendIds();
 
@@ -134,6 +133,9 @@ class MessengerActions {
   ///
   /// Answers the conversation the message landed in — for an account
   /// conversation that did not exist yet, the one the server just opened.
+  ///
+  /// Each send names its request, one per draft until the server answers: sent
+  /// again after a lost answer, the message is there once.
   Future<String> send({
     required MessageContextKind kind,
     required String contextId,
@@ -146,7 +148,10 @@ class MessengerActions {
         if (peer == null || peer.isEmpty) {
           throw ArgumentError('recipient required');
         }
-        return repository.sendAccountMessage(peer, text);
+        final key = 'account:$peer';
+        final conversation = await repository.sendAccountMessage(peer, text, requestId: _sendIds.idFor(key, text));
+        _sendIds.settled(key);
+        return conversation;
       case MessageContextKind.inquiryIn || MessageContextKind.inquiryOut:
         if (contextId.isEmpty) throw ArgumentError('inquiry required');
         final key = 'inquiry-reply:$contextId';
@@ -166,7 +171,9 @@ class MessengerActions {
         return contextId;
       case MessageContextKind.accountGroup:
         if (contextId.isEmpty) throw ArgumentError('group required');
-        await repository.sendGroupMessage(contextId, text);
+        final key = 'group:$contextId';
+        await repository.sendGroupMessage(contextId, text, requestId: _sendIds.idFor(key, text));
+        _sendIds.settled(key);
         return contextId;
     }
   }

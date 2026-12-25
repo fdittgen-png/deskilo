@@ -40,5 +40,7 @@
   "meMeetingTooMany": "Vous avez autant de réunions à venir que possible. Supprimez-en une avant d’en ajouter une autre.",
   "meMeetingGuestUnavailableNamed": "{name} ne peut plus être invité·e. Retirez cette personne et enregistrez à nouveau.",
   "meMeetingGuestInvitationsCap": "{name} a déjà autant de vos invitations en attente de réponse que possible. Attendez ses réponses avant de l’inviter de nouveau.",
-  "meMeetingGuestsDropped": "Enregistré. Ne sont plus invités, car ils n’acceptent plus d’invitations : {names}."
+  "meMeetingGuestsDropped": "Enregistré. Ne sont plus invités, car ils n’acceptent plus d’invitations : {names}.",
+  "meMeetingChangedMeanwhile": "Cette réunion a été modifiée sur un autre appareil depuis que vous l’avez ouverte. Rechargez-la, puis refaites votre modification.",
+  "meMeetingReadAgain": "Recharger"
 }

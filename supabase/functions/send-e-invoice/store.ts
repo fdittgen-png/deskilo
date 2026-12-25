@@ -115,6 +115,9 @@ export interface TransmissionStore {
   credentials(
     workspaceId: string,
   ): Promise<{ provider: string; config: Record<string, string> } | null>;
+  /** Whether [number] of a company register is the business's own or one of its sites'; null when nothing it gave can be
+   * compared with it. */
+  ownCompany(workspaceId: string, number: string): Promise<boolean | null>;
   workspaceEnvironment(workspaceId: string): Promise<string>;
   invoice(
     id: string,
@@ -231,6 +234,15 @@ export function supabaseStore(admin: SupabaseClient): TransmissionStore {
       return row
         ? { provider: row.provider ?? "generic", config: row.config ?? {} }
         : null;
+    },
+    async ownCompany(workspaceId, number) {
+      const { data, error } = await admin.rpc("einvoice_own_company_v1", {
+        p_workspace_id: workspaceId,
+        p_vat_id: null,
+        p_legal_id: number,
+      });
+      if (error) throw error;
+      return typeof data === "boolean" ? data : null;
     },
     async workspaceEnvironment(workspaceId) {
       const { data } = await admin.from("workspaces").select("environment")

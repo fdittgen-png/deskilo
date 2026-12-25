@@ -2,7 +2,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/backend/connected_installations.dart';
-import '../../../core/data/server_names.dart';
 import '../domain/public_workspace.dart';
 
 class SupabaseAccountContactRepository implements AccountContactRepository {
@@ -70,16 +69,4 @@ class SupabaseAccountContactRepository implements AccountContactRepository {
   @override
   Future<String?> conversationWith(String recipient) =>
       _rpc('my_account_conversation_with', {'p_recipient': recipient});
-  @override
-  Future<String> send(String recipient, String body) => connections.use(
-    source,
-    (client) => client.rpc<String>(
-      ServerRpc.sendAccountMessage,
-      params: {
-        'p_recipient': recipient,
-        'p_body': body,
-        'p_expected_account': client.auth.currentUser?.id,
-      },
-    ),
-  );
 }

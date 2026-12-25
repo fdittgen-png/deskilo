@@ -251,7 +251,7 @@ void main() {
     test('a message Bruno sends is signed Bruno', () async {
       final fixture = _as(DemoPersona.member);
       final group = await fixture.messenger.createGroup('Desk swap', const []);
-      await fixture.messenger.sendGroupMessage(group, 'Can we swap Friday?');
+      await fixture.messenger.sendGroupMessage(group, 'Can we swap Friday?', requestId: 'request-1');
       final sent = (await fixture.messenger.groupMessages(group)).first;
       expect(sent.authorName, 'Bruno Kessler');
     });
