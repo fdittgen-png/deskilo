@@ -82,10 +82,10 @@ void main() {
     var lines = await bank.fetchLines(id);
     final open = openInvoices(money.invoices, money.invoiceMatchesStore);
     expect(
-      (await commands.confirmReferenceMatches(
-        BankWorkList(lines, open, windowDays: 60).referenceBatch,
-      )).map((l) => l.result),
-      [BankBatchResult.confirmed, BankBatchResult.confirmed],
+      (await commands.confirmSureMatches(
+        BankWorkList(lines, open, windowDays: 60).sureBatch,
+      )).map((l) => l.status),
+      [BankLineStatus.matched, BankLineStatus.matched],
     );
     lines = await bank.fetchLines(id);
     expect(
@@ -106,12 +106,12 @@ void main() {
     expect(again.result!.statementId, id);
     expect(await bank.fetchStatements('ws-1'), hasLength(1));
     expect(
-      await commands.confirmReferenceMatches(
+      await commands.confirmSureMatches(
         BankWorkList(
           await bank.fetchLines(id),
           openInvoices(money.invoices, money.invoiceMatchesStore),
           windowDays: 60,
-        ).referenceBatch,
+        ).sureBatch,
       ),
       isEmpty,
       reason: 'a settled movement is not confirmed twice',
@@ -167,8 +167,8 @@ void main() {
     );
   });
 
-  test('two movements carrying one invoice\'s QR reference: the batch '
-      'confirms the first and leaves the second to its own decision', () async {
+  test('two movements carrying one invoice\'s QR reference: neither is sure, '
+      'each waits for its own decision', () async {
     const mapping = BankCsvMapping(
       account: 'CH9300762011623852957',
       delimiter: ';',
@@ -189,15 +189,23 @@ void main() {
       openInvoices(money.invoices, money.invoiceMatchesStore),
       windowDays: 60,
     );
-    expect(list.items.where((i) => i.referenceMatch != null), hasLength(2));
-    // #4053 — one invoice is named twice: the batch carries it once.
-    expect(
-      (await commands.confirmReferenceMatches(list.referenceBatch))
-          .map((l) => l.result),
-      [BankBatchResult.confirmed],
-    );
-    final lines = await bank.fetchLines(id);
-    expect(lines.map((l) => l.status), [BankLineStatus.matched, BankLineStatus.open]);
+    expect(list.items.every((i) => i.suggestions.single.basis == BankMatchBasis.qrReference), isTrue);
+    expect(list.sureBatch, isEmpty);
+  });
+
+  test('a lost answer: the match sent again keeps its request id, and each match has its own', () async {
+    final lossy = _LossyBank(money: money, today: DateTime.utc(2026, 10, 26));
+    commands = BankImportCommands(lossy);
+    final id = (await import(_fixture('camt054_notification.xml'), BankFileFormat.camt054)).result!.statementId;
+    final open = openInvoices(money.invoices, money.invoiceMatchesStore);
+    final batch = BankWorkList(await lossy.fetchLines(id), open, windowDays: 60).sureBatch;
+    final first = await commands.confirmSureMatches(batch);
+    expect([for (final l in first) l.error == null], [false, true]);
+    await commands.confirmSureMatches([first.first.item]);
+    expect(lossy.sent, hasLength(3));
+    expect(lossy.sent.first, lossy.sent.last);
+    expect(lossy.sent.toSet(), hasLength(2));
+    expect(money.ledger.where((e) => e.amountCents == 12000 || e.amountCents == 8050), hasLength(2));
   });
 
   test('a spreadsheet row worth nothing is refused, by its line', () async {
@@ -437,5 +445,26 @@ class _NoOriginals extends FakeBankStatementRepository {
       sourceSha256: sourceSha256,
       bytes: bytes,
     );
+  }
+}
+
+/// A bank that books, but loses its first answer on the way.
+class _LossyBank extends FakeBankStatementRepository {
+  _LossyBank({required super.money, required super.today});
+
+  /// The request ids it was sent, in their order.
+  final sent = <String>[];
+
+  @override
+  Future<BankLineStatus?> allocateLine(
+    String lineId, {
+    required List<BankSplitPart> parts,
+    required String note,
+    required String requestId,
+  }) async {
+    sent.add(requestId);
+    final status = await super.allocateLine(lineId, parts: parts, note: note, requestId: requestId);
+    if (sent.length == 1) throw StateError('the answer was lost');
+    return status;
   }
 }

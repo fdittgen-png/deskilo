@@ -256,6 +256,7 @@ class StoredBankLine implements StoredBankLineFacts {
 
   /// Minor units: positive money in, negative money out.
   final int amountCents;
+  @override
   final String currency;
   final BankLineStatus status;
   final String transactionId;
@@ -264,6 +265,7 @@ class StoredBankLine implements StoredBankLineFacts {
   final String counterpartyIban;
   @override
   final String reference;
+  @override
   final String endToEndId;
   @override
   final String remittance;
@@ -366,6 +368,10 @@ class StoredBankLine implements StoredBankLineFacts {
   /// Whether somebody still has to decide on it, as the statements count: it is open or to review, or part of it is
   /// free after it was spread over several customers.
   bool get isToDo => status.isOpen || leftOnLineCents > 0;
+
+  /// Whether several customers share money in: parts of more than one, or something nobody has yet beside a part.
+  bool get isSpread =>
+      allocations.isNotEmpty && (leftOnLineCents > 0 || {for (final a in allocations) ?a.memberId}.length > 1);
 
   /// #5202 -- what is left of a movement out to map: all of it while it is
   /// open and nothing once reconciled, unless the server says otherwise.

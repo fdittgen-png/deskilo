@@ -1,0 +1,10 @@
+{
+  "bankBillRightAndPaid": "La fattura è corretta e pagata · {amount}",
+  "bankBillMatchNow": "Abbinare il movimento · {amount}",
+  "bankBillApprovedNotMatched": "La fattura è approvata. Il movimento non è ancora abbinato alla fattura. {why}",
+  "bankBillWaitsFor": "In attesa di: {who}, per approvare la fattura",
+  "bankBillHigher": "La fattura è più alta di {amount}.",
+  "bankBillLower": "La fattura è più bassa di {amount}.",
+  "bankBillChanged": "La fattura è stata modificata nel frattempo. La ricontrolli.",
+  "bankBillOtherCurrency": "La fattura è in una valuta diversa da quella del movimento."
+}

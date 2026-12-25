@@ -1,0 +1,14 @@
+{
+  "bankCheckSum": "Anfang {opening} + Bewegungen {movements} = Ende {closing}",
+  "bankCheckSumUnknown": "Bewegungen {movements}. Die Bank nennt nicht beide Salden, daher lässt sich die Summe nicht prüfen.",
+  "bankCheckAddsUp": "Die Rechnung geht auf",
+  "bankCheckDiffers": "Die Rechnung geht nicht auf: {amount} Unterschied",
+  "bankCheckSumShared": "Ein anderer Auszug enthält einige derselben Tage, daher lässt sich die Summe nicht prüfen.",
+  "bankCheckWorkedOut": "Der Anfangssaldo ist aus dem Endsaldo errechnet.",
+  "bankCheckFollows": "Schließt an den letzten Auszug an",
+  "bankCheckFirst": "Der erste Auszug dieses Kontos",
+  "bankCheckMissing": "{amount} fehlen zwischen zwei Auszügen",
+  "bankCheckOverlaps": "Hat Tage mit dem letzten Auszug gemeinsam: Ob einer fehlt, ist nicht bekannt.",
+  "bankCheckUnknown": "Ob davor ein Auszug fehlt, ist nicht bekannt: Die Bank nennt nicht beide Salden.",
+  "bankCheckExplained": "{explained, plural, one{{explained}} other{{explained}}} von {movements, plural, one{{movements}} other{{movements}}} geklärt"
+}

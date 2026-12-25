@@ -1504,16 +1504,35 @@
   "bankBasisQrReference": "referencia QR",
   "bankBatchLine": "{amount} el {date}",
   "bankBatchLineConfirmed": "{invoice}: confirmada",
-  "bankBatchLineRefused": "{invoice}: no confirmada. Concilie este movimiento por separado.",
+  "bankBatchLineNotSaved": "{invoice}: no confirmada. {reason}",
   "bankBatchResultTitle": "{count, plural, =0{No se confirmó ninguna conciliación} one{Se confirmó 1 conciliación} other{Se confirmaron {count} conciliaciones}}",
   "bankBatchSettles": "Liquida {invoice} de {member}",
   "bankBatchTitle": "¿Confirmar estas conciliaciones?",
   "bankBatchTotal": "Total en {currency}: {amount}",
+  "bankBillApprovedNotMatched": "La factura está aprobada. El movimiento aún no está conciliado con ella. {why}",
   "bankBillBasisIban": "sugerida: IBAN del proveedor",
   "bankBillBasisName": "sugerida: nombre del proveedor",
+  "bankBillChanged": "La factura se ha modificado entretanto. Revísela de nuevo.",
+  "bankBillHigher": "La factura es {amount} más alta.",
+  "bankBillLower": "La factura es {amount} más baja.",
+  "bankBillMatchNow": "Conciliar el movimiento · {amount}",
+  "bankBillOtherCurrency": "La factura está en otra moneda que el movimiento.",
+  "bankBillRightAndPaid": "La factura es correcta y está pagada · {amount}",
+  "bankBillWaitsFor": "A la espera de: {who}, para aprobar la factura",
+  "bankCheckAddsUp": "La suma cuadra",
+  "bankCheckDiffers": "La suma no cuadra: {amount} de diferencia",
+  "bankCheckExplained": "{explained, plural, one{{explained} explicado} other{{explained} explicados}} de {movements, plural, one{{movements}} other{{movements}}}",
+  "bankCheckFirst": "El primer extracto de esta cuenta",
+  "bankCheckFollows": "Continúa el último extracto",
+  "bankCheckMissing": "Faltan {amount} entre dos extractos",
+  "bankCheckOverlaps": "Comparte días con el último extracto: no se sabe si falta alguno.",
+  "bankCheckSum": "Inicial {opening} + movimientos {movements} = final {closing}",
+  "bankCheckSumShared": "Otro extracto contiene algunos de los mismos días, por lo que no se puede comprobar la suma.",
+  "bankCheckSumUnknown": "Movimientos {movements}. El banco no indica los dos saldos, por lo que no se puede comprobar la suma.",
+  "bankCheckUnknown": "No se sabe si falta un extracto antes: el banco no indica los dos saldos.",
+  "bankCheckWorkedOut": "El saldo inicial se ha calculado a partir del saldo final.",
   "bankChooseMovement": "Elija a la izquierda un movimiento de entrada: aquí se listan sus facturas abiertas.",
   "bankChooseOtherEnd": "No es una factura: otras opciones",
-  "bankConfirmReferences": "{count, plural, one{Confirmar 1 conciliación por referencia} other{Confirmar {count} conciliaciones por referencia}}",
   "bankConfirmedReferences": "{count, plural, one{1 pago conciliado.} other{{count} pagos conciliados.}}",
   "bankCsvAccount": "Cuenta (IBAN)",
   "bankCsvAccountHint": "Una hoja de cálculo rara vez indica su cuenta; la misma cuenta mantiene sus movimientos separados de los de otra.",
@@ -1770,19 +1789,15 @@
   "@bankReconAccount": {
     "description": "#2380 partial bank reconciliation report: bankReconAccount."
   },
-  "bankReconArithmeticDifference": "Diferencia aritmética del archivo (movimientos contabilizados admitidos)",
+  "bankReconArithmeticDifference": "El archivo original no cuadra por sí solo; diferencia",
   "@bankReconArithmeticDifference": {
     "description": "#2380 statement-file arithmetic limitation: bankReconArithmeticDifference."
   },
-  "bankReconBookingDate": "Fecha contable guardada (puede usar la fecha valor)",
-  "@bankReconBookingDate": {
-    "description": "#2380 partial bank reconciliation report: bankReconBookingDate."
-  },
-  "bankReconBooksUnavailable": "Diferencia con libros no disponible: faltan el saldo inicial contable de la cuenta y los asientos completos.",
+  "bankReconBooksUnavailable": "El informe no compara el saldo del banco con la contabilidad: en ella falta el saldo inicial de esta cuenta.",
   "@bankReconBooksUnavailable": {
     "description": "#2380 partial bank reconciliation report: bankReconBooksUnavailable."
   },
-  "bankReconClearingUnavailable": "Saldo de compensación no disponible: faltan el saldo inicial y los datos completos de liquidación.",
+  "bankReconClearingUnavailable": "Lo que un proveedor de pagos aún retiene no figura en este informe.",
   "@bankReconClearingUnavailable": {
     "description": "#2380 partial bank reconciliation report: bankReconClearingUnavailable."
   },
@@ -1790,7 +1805,7 @@
   "@bankReconClosing": {
     "description": "#2380 partial bank reconciliation report: bankReconClosing."
   },
-  "bankReconCoverage": "Cobertura parcial: no se ha establecido el periodo declarado por el banco ni la cobertura completa de la cuenta.",
+  "bankReconCoverage": "No se sabe si están aquí todos los movimientos de la cuenta: solo cuentan los extractos importados.",
   "@bankReconCoverage": {
     "description": "#2380 partial bank reconciliation report: bankReconCoverage."
   },
@@ -1798,7 +1813,7 @@
   "@bankReconCsvMappingUnavailable": {
     "description": "#2380 statement-file arithmetic limitation: bankReconCsvMappingUnavailable."
   },
-  "bankReconFileArithmeticScope": "El cálculo del archivo compara sus saldos con movimientos contabilizados admitidos y aceptados por el analizador de importación; no es una conciliación con los libros.",
+  "bankReconFileArithmeticScope": "El archivo original contiene otros movimientos que los guardados aquí.",
   "@bankReconFileArithmeticScope": {
     "description": "#2380 scope of statement-file arithmetic, mandatory in customized output."
   },
@@ -1814,7 +1829,7 @@
   "@bankReconNotIncluded": {
     "description": "#2380 partial bank reconciliation report: bankReconNotIncluded."
   },
-  "bankReconObservedDates": "Fechas de movimientos registrados",
+  "bankReconObservedDates": "Movimientos",
   "@bankReconObservedDates": {
     "description": "#2380 partial bank reconciliation report: bankReconObservedDates."
   },
@@ -1834,7 +1849,7 @@
   "@bankReconRequestedPeriod": {
     "description": "#2380 partial bank reconciliation report: bankReconRequestedPeriod."
   },
-  "bankReconSeparateReads": "Extractos, movimientos y fuente se leen por separado; no forman una instantánea fija.",
+  "bankReconSeparateReads": "El informe muestra el extracto tal como estaba cuando se hizo el informe.",
   "@bankReconSeparateReads": {
     "description": "#2380 partial bank reconciliation report: bankReconSeparateReads."
   },
@@ -1859,7 +1874,7 @@
     "description": "#2380 statement-file arithmetic limitation: bankReconUnmappedCount."
   },
   "bankReconUnreadable": "Esta versión no puede leer algunos movimientos de este extracto, así que no se genera el informe. Actualice la aplicación y vuelva a abrir el extracto.",
-  "bankReconValueDate": "Fecha valor guardada (puede usar la fecha contable)",
+  "bankReconValueDate": "fecha valor",
   "@bankReconValueDate": {
     "description": "#2380 partial bank reconciliation report: bankReconValueDate."
   },
@@ -1881,6 +1896,9 @@
   "bankReopenBody": "El movimiento vuelve a estar abierto y espera su conciliación. Lo que era queda registrado con su motivo.",
   "bankReopenConfirm": "Reabrir",
   "bankReopenTitle": "¿Reabrir este movimiento?",
+  "bankReportMatched": "Conciliados ({count, plural, one{{count}} other{{count}}})",
+  "bankReportOpen": "Abiertos ({count, plural, one{{count}} other{{count}}})",
+  "bankReportSetAside": "Apartados ({count, plural, one{{count}} other{{count}}})",
   "bankReturnBody": "Este ingreso puede devolver un pago salido de la misma cuenta. Confirmado, cada pago hecho por la salida se anula con su motivo, una factura que pagó vuelve a estar pendiente y ambos movimientos se nombran entre sí. Reabrir uno reabre ambos; los pagos siguen anulados.",
   "bankReturnConfirm": "Confirmar la devolución",
   "bankReturnLine": "Pagado el {day}",
@@ -2037,7 +2055,7 @@
       }
     }
   },
-  "bankReviewSearch": "Buscar por número o cliente",
+  "bankReviewSearch": "Buscar por nombre, número o importe",
   "@bankReviewSearch": {
     "description": "Label of the search over invoices."
   },
@@ -2095,6 +2113,11 @@
   "@bankSplitReviewTitle": {
     "description": "Title of the review of a payment from the bank."
   },
+  "bankSpreadLine": "{count, plural, one{{count} factura} other{{count} facturas}} · {allocated} asignados · {free} libres",
+  "bankSpreadPaid": "Pagado hasta ahora",
+  "bankSpreadRestFree": "{amount} quedan libres en este movimiento. Podrá pagar con ellos una factura de cualquier cliente más adelante.",
+  "bankSpreadStillFree": "{amount} aún libres",
+  "bankSpreadUndoBody": "Solo se deshace esta parte: la factura vuelve a deberla y el dinero queda libre para cualquier cliente. Las demás facturas de este movimiento quedan como están. La parte y el motivo por el que se deshizo quedan registrados.",
   "bankStatementCounts": "{count, plural, one{1 movimiento} other{{count} movimientos}}, {open, plural, one{{open} pendiente} other{{open} pendientes}}",
   "bankStatementOriginal": "Descargar el archivo original",
   "bankStatementPeriod": "{account} · {from} – {to}",
@@ -2106,6 +2129,7 @@
   "bankSupplierRefundBody": "Un proveedor debe dinero a la empresa por un abono. Si usted concilia el movimiento, salda lo que debe el proveedor; no se registra ningún gasto ni IVA.",
   "bankSupplierRefundTitle": "¿Le devuelve dinero un proveedor?",
   "bankSupplierRefundUndo": "Deshacer el reembolso",
+  "bankSureConfirm": "{count, plural, one{Confirmar la conciliación segura · {total}} other{Confirmar las {count} conciliaciones seguras · {total}}}",
   "bankTakeBackBody": "El pago se anula en la cuenta del cliente con una corrección y el movimiento vuelve a estar abierto. El motivo queda registrado.",
   "bankTakeBackTitle": "¿Retirar este pago?",
   "bankUnattachedAssign": "Añadir a una cuenta",

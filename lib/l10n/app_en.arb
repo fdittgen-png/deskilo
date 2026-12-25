@@ -4433,11 +4433,14 @@
       }
     }
   },
-  "bankBatchLineRefused": "{invoice}: not confirmed. Match this movement by itself.",
-  "@bankBatchLineRefused": {
-    "description": "#4053 — the matches by reference shown before they are confirmed: bankBatchLineRefused.",
+  "bankBatchLineNotSaved": "{invoice}: not confirmed. {reason}",
+  "@bankBatchLineNotSaved": {
+    "description": "One match of the batch that was not saved, with the reason.",
     "placeholders": {
       "invoice": {
+        "type": "String"
+      },
+      "reason": {
         "type": "String"
       }
     }
@@ -4479,6 +4482,15 @@
       }
     }
   },
+  "bankBillApprovedNotMatched": "The bill is approved. The movement is not matched to it yet. {why}",
+  "@bankBillApprovedNotMatched": {
+    "description": "Says that the approval went through and the match did not. The reason is a whole sentence.",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
   "bankBillBasisIban": "suggested: the supplier's IBAN",
   "@bankBillBasisIban": {
     "description": "#5136 4a Why a bill is suggested: the supplier's bank account is the one the money went to."
@@ -4487,6 +4499,141 @@
   "@bankBillBasisName": {
     "description": "#5136 4a Why a bill is suggested: the line names the supplier."
   },
+  "bankBillChanged": "The bill was changed meanwhile. Look at it again.",
+  "@bankBillChanged": {
+    "description": "On a bank movement: somebody changed the bill between the reader's look and the press, so nothing was approved. The bill as it is now stands below."
+  },
+  "bankBillHigher": "The bill is {amount} higher.",
+  "@bankBillHigher": {
+    "description": "On a bank movement: the bill is over more than is left of the movement. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankBillLower": "The bill is {amount} lower.",
+  "@bankBillLower": {
+    "description": "On a bank movement: the bill is over less than is left of the movement. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankBillMatchNow": "Match the movement · {amount}",
+  "@bankBillMatchNow": {
+    "description": "Button after the bill was approved and the match did not go through: matches the movement. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankBillOtherCurrency": "The bill is in another currency than the movement.",
+  "@bankBillOtherCurrency": {
+    "description": "On a bank movement: the bill cannot be paid by it, because the two are in different currencies."
+  },
+  "bankBillRightAndPaid": "The bill is right and paid · {amount}",
+  "@bankBillRightAndPaid": {
+    "description": "Button on a bank movement out, and in the form of a bill recorded from it: approves the bill and matches the movement to it. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankBillWaitsFor": "Waiting for: {who} to approve the bill",
+  "@bankBillWaitsFor": {
+    "description": "On a bank movement whose bill the reader may not approve. The names arrive joined.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "bankCheckAddsUp": "It adds up",
+  "@bankCheckAddsUp": {
+    "description": "The figures of the statement add up."
+  },
+  "bankCheckDiffers": "It does not add up: {amount} apart",
+  "@bankCheckDiffers": {
+    "description": "The closing balance differs from opening plus movements by {amount}. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankCheckExplained": "{explained, plural, one{{explained}} other{{explained}}} of {movements, plural, one{{movements}} other{{movements}}} explained",
+  "@bankCheckExplained": {
+    "description": "How many movements of the statement wait for nobody any more.",
+    "placeholders": {
+      "explained": {
+        "type": "int"
+      },
+      "movements": {
+        "type": "int"
+      }
+    }
+  },
+  "bankCheckFirst": "The first statement of this account",
+  "@bankCheckFirst": {
+    "description": "No earlier statement of this account was imported."
+  },
+  "bankCheckFollows": "Follows the last statement",
+  "@bankCheckFollows": {
+    "description": "The statement opens with the closing balance of the one before."
+  },
+  "bankCheckMissing": "{amount} missing between two statements",
+  "@bankCheckMissing": {
+    "description": "The closing balance of the last statement and the opening balance of this one differ by {amount}. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankCheckOverlaps": "Shares days with the last statement: whether one is missing is not known.",
+  "@bankCheckOverlaps": {
+    "description": "The statement shares days with the one before, so the balances are not compared."
+  },
+  "bankCheckSum": "Opening {opening} + movements {movements} = closing {closing}",
+  "@bankCheckSum": {
+    "description": "The figures of a bank statement: opening balance, the sum of its movements, closing balance.",
+    "placeholders": {
+      "opening": {
+        "type": "String"
+      },
+      "movements": {
+        "type": "String"
+      },
+      "closing": {
+        "type": "String"
+      }
+    }
+  },
+  "bankCheckSumShared": "Another statement holds some of the same days, so the sum cannot be checked.",
+  "@bankCheckSumShared": {
+    "description": "The sum cannot be checked because an earlier statement holds some of the same days."
+  },
+  "bankCheckSumUnknown": "Movements {movements}. The bank does not state both balances, so the sum cannot be checked.",
+  "@bankCheckSumUnknown": {
+    "description": "The bank stated no opening or closing balance; the sum of the movements.",
+    "placeholders": {
+      "movements": {
+        "type": "String"
+      }
+    }
+  },
+  "bankCheckUnknown": "Whether a statement is missing before it is not known: the bank does not state both balances.",
+  "@bankCheckUnknown": {
+    "description": "One balance is not stated by the bank, so a gap between two statements cannot be seen."
+  },
+  "bankCheckWorkedOut": "The opening balance is worked out from the closing balance.",
+  "@bankCheckWorkedOut": {
+    "description": "The bank stated no opening balance; the app worked it out."
+  },
   "bankChooseMovement": "Choose a movement of money in on the left: its open invoices are listed here.",
   "@bankChooseMovement": {
     "description": "#3616 the bank statement's right pane at the desk before a movement is chosen"
@@ -4494,15 +4641,6 @@
   "bankChooseOtherEnd": "Not an invoice: other choices",
   "@bankChooseOtherEnd": {
     "description": "#5136 4b Bank page at the desk: opens the choices for money in that pays no invoice (a customer's payment, a payout, set aside)."
-  },
-  "bankConfirmReferences": "{count, plural, one{Confirm 1 match by reference} other{Confirm {count} matches by reference}}",
-  "@bankConfirmReferences": {
-    "description": "#2380 Lines sheet: confirm every match by structured reference.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
   },
   "bankConfirmedReferences": "{count, plural, one{1 payment matched.} other{{count} payments matched.}}",
   "@bankConfirmedReferences": {
@@ -5520,19 +5658,15 @@
   "@bankReconAccount": {
     "description": "#2380 partial bank reconciliation report: bankReconAccount."
   },
-  "bankReconArithmeticDifference": "Statement file arithmetic difference (supported booked movements)",
+  "bankReconArithmeticDifference": "The original file does not add up by itself; difference",
   "@bankReconArithmeticDifference": {
     "description": "#2380 statement-file arithmetic limitation: bankReconArithmeticDifference."
   },
-  "bankReconBookingDate": "Stored booking date (may default to value date)",
-  "@bankReconBookingDate": {
-    "description": "#2380 partial bank reconciliation report: bankReconBookingDate."
-  },
-  "bankReconBooksUnavailable": "Difference against books unavailable: account-linked booked opening and complete ledger facts are missing.",
+  "bankReconBooksUnavailable": "The report does not compare the bank balance with the books: the books hold no opening balance of this account.",
   "@bankReconBooksUnavailable": {
     "description": "#2380 partial bank reconciliation report: bankReconBooksUnavailable."
   },
-  "bankReconClearingUnavailable": "Provider clearing unavailable: clearing opening and complete settlement facts are missing.",
+  "bankReconClearingUnavailable": "What a payment provider still holds is not in this report.",
   "@bankReconClearingUnavailable": {
     "description": "#2380 partial bank reconciliation report: bankReconClearingUnavailable."
   },
@@ -5540,7 +5674,7 @@
   "@bankReconClosing": {
     "description": "#2380 partial bank reconciliation report: bankReconClosing."
   },
-  "bankReconCoverage": "Partial coverage: the bank-reported period and complete account coverage are not established.",
+  "bankReconCoverage": "Whether every movement of the account is here is not known: only the statements that were imported count.",
   "@bankReconCoverage": {
     "description": "#2380 partial bank reconciliation report: bankReconCoverage."
   },
@@ -5548,7 +5682,7 @@
   "@bankReconCsvMappingUnavailable": {
     "description": "#2380 statement-file arithmetic limitation: bankReconCsvMappingUnavailable."
   },
-  "bankReconFileArithmeticScope": "Statement-file arithmetic compares the file balances with supported booked movements accepted by the import parser; it is not reconciliation with the books.",
+  "bankReconFileArithmeticScope": "The original file holds other movements than the ones kept here.",
   "@bankReconFileArithmeticScope": {
     "description": "#2380 scope of statement-file arithmetic, mandatory in customized output."
   },
@@ -5564,7 +5698,7 @@
   "@bankReconNotIncluded": {
     "description": "#2380 partial bank reconciliation report: bankReconNotIncluded."
   },
-  "bankReconObservedDates": "Stored movement dates",
+  "bankReconObservedDates": "Movements",
   "@bankReconObservedDates": {
     "description": "#2380 partial bank reconciliation report: bankReconObservedDates."
   },
@@ -5584,7 +5718,7 @@
   "@bankReconRequestedPeriod": {
     "description": "#2380 partial bank reconciliation report: bankReconRequestedPeriod."
   },
-  "bankReconSeparateReads": "Statements, movements and source are separate reads; this is not a frozen snapshot.",
+  "bankReconSeparateReads": "The report shows the statement as it stood when the report was made.",
   "@bankReconSeparateReads": {
     "description": "#2380 partial bank reconciliation report: bankReconSeparateReads."
   },
@@ -5612,7 +5746,7 @@
   "@bankReconUnreadable": {
     "description": "#3913 A bank reconciliation report refused because a statement or a movement of it is one this version cannot read; names the next step."
   },
-  "bankReconValueDate": "Stored value date (may default to booking date)",
+  "bankReconValueDate": "value date",
   "@bankReconValueDate": {
     "description": "#2380 partial bank reconciliation report: bankReconValueDate."
   },
@@ -5713,6 +5847,33 @@
   "bankReopenTitle": "Reopen this movement?",
   "@bankReopenTitle": {
     "description": "#5136 4b Dialog title: undo a payout's arrival or a movement set aside."
+  },
+  "bankReportMatched": "Matched ({count, plural, one{{count}} other{{count}}})",
+  "@bankReportMatched": {
+    "description": "Heading in the report of a bank statement: the movements that are matched, with their number.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bankReportOpen": "Open ({count, plural, one{{count}} other{{count}}})",
+  "@bankReportOpen": {
+    "description": "Heading in the report of a bank statement: the movements still open, with their number.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bankReportSetAside": "Set aside ({count, plural, one{{count}} other{{count}}})",
+  "@bankReportSetAside": {
+    "description": "Heading in the report of a bank statement: the movements set aside, with their number.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "bankReturnBody": "This money in may bring back a payment out of the same account. Confirmed, each payment the movement out made is undone with your reason, a bill it paid is due again, and both movements name each other. Reopening either one reopens both; the payments stay undone.",
   "@bankReturnBody": {
@@ -5903,7 +6064,7 @@
       }
     }
   },
-  "bankReviewSearch": "Search by number or customer",
+  "bankReviewSearch": "Search by name, number or amount",
   "@bankReviewSearch": {
     "description": "Label of the search over invoices."
   },
@@ -6000,6 +6161,47 @@
   "@bankSplitReviewTitle": {
     "description": "Title of the review of a payment from the bank."
   },
+  "bankSpreadLine": "{count, plural, one{{count} invoice} other{{count} invoices}} · {allocated} allocated · {free} free",
+  "@bankSpreadLine": {
+    "description": "A bank movement that several customers share, in the list: how many invoices it paid, how much of its money they took, and how much is free for any customer. {allocated} and {free} arrive formatted.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "allocated": {
+        "type": "String"
+      },
+      "free": {
+        "type": "String"
+      }
+    }
+  },
+  "bankSpreadPaid": "Paid so far",
+  "@bankSpreadPaid": {
+    "description": "Heading over the invoices a bank movement paid already, in its review."
+  },
+  "bankSpreadRestFree": "{amount} stays free on this movement. It can pay an invoice of any customer later.",
+  "@bankSpreadRestFree": {
+    "description": "In the review of a bank movement with several customers: what no invoice takes stays on the movement and is no customer's credit. {amount} arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankSpreadStillFree": "{amount} still free",
+  "@bankSpreadStillFree": {
+    "description": "End of the message after a bank movement was given to several customers in part. {amount} arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankSpreadUndoBody": "Only this part is undone: the invoice owes it again, and the money is free for any customer. The other invoices of this movement stay as they are. The part and why it was undone stay on record.",
+  "@bankSpreadUndoBody": {
+    "description": "What undoing one part of a bank movement shared by several customers does."
+  },
   "bankStatementCounts": "{count, plural, one{1 movement} other{{count} movements}}, {open, plural, one{{open} to do} other{{open} to do}}",
   "@bankStatementCounts": {
     "description": "#2380 Bank statements: the movements of one statement and how many still wait.",
@@ -6070,6 +6272,18 @@
   "bankSupplierRefundUndo": "Undo the refund",
   "@bankSupplierRefundUndo": {
     "description": "Button: take back the refunds a movement carries."
+  },
+  "bankSureConfirm": "{count, plural, one{Confirm the sure match · {total}} other{Confirm the {count} sure matches · {total}}}",
+  "@bankSureConfirm": {
+    "description": "Button of a statement and of the list of its sure matches: confirms them all; {total} is their sum, formatted.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
   },
   "bankTakeBackBody": "The payment is reversed on the customer's account by a correction and the movement is open again. Why it was taken back stays on record.",
   "@bankTakeBackBody": {
