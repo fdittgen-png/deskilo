@@ -25,13 +25,15 @@ begin
   if char_length(v_name) not between 1 and 255 then
     perform public.refuse('DKG11', '{"field": "file_name", "reason": "malformed"}'::jsonb, 'the file needs a name of 1 to 255 characters');
   end if;
-  perform pg_advisory_xact_lock(hashtextextended('take_on:' || p_workspace::text, 0));
+  perform public.take_on_alone(p_workspace);
   select * into b from public.take_on_batches where workspace_id = p_workspace and kind = p_kind and sha256 = v_hash;
   if b.id is null then
     perform public.take_on_file_guard(p_workspace, p_kind, p_rows);
     insert into public.take_on_batches (workspace_id, kind, file_name, sha256)
     values (p_workspace, p_kind, v_name, v_hash) returning * into b;
     perform public.take_on_rows_store(b, p_rows);
+  else
+    perform public.take_on_rows_refill(b, p_rows);
   end if;
   perform public.command_request_end(p_workspace, p_request_id, jsonb_build_object('batch_id', b.id));
   return public.take_on_answer(b.id);

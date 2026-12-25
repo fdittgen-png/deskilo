@@ -183,7 +183,7 @@ select is(pg_temp.brief(pg_temp.checks(1, pg_temp.batch('customers', 'd'))), '20
 select is(pg_temp.brief(pg_temp.checks(1, pg_temp.batch('customers', 'd'))), '201 201 0 0 0', 'the next call the rest');
 select is(pg_temp.brief(pg_temp.checks(1, pg_temp.batch('customers', 'd'))), '201 201 0 0 0', 'and one more changes nothing');
 
--- ── a key brought before (the apply is not there yet: the record is noted by hand) ──
+-- ── a key brought before (the record is noted by hand; 1380_take_on_write.sql writes one) ──
 update public.take_on_rows set record_id = (select id from had where what = 'customer'), applied_at = now()
  where batch_id = pg_temp.batch('customers', 'a') and line = 1;
 do $d$ begin perform pg_temp.stage(1, 7, 'customers', 'e', '[{"key": "C-1", "company": "Acme again"}, {"key": "C-2", "company": "Never written"}]'); end $d$;
@@ -197,8 +197,8 @@ select is(pg_temp.brief(pg_temp.checks(1, pg_temp.batch('customers', 'f'))), '1 
 select is(pg_temp.brief(pg_temp.stage(1, 9, 'items', 'a', (select rows from files where name = 'items'))), '2 0 1 0 1', 'a barcode that repeats is refused');
 select is(pg_temp.brief(pg_temp.stage(1, 10, 'stock', 'a', (select rows from files where name = 'stock'))), '4 0 2 0 2', 'the same item at the same place is refused, at another place it is not');
 do $d$ begin perform pg_temp.checks(1, pg_temp.batch('items', 'a')); perform pg_temp.checks(1, pg_temp.batch('stock', 'a')); end $d$;
-select is(pg_temp.verdict(pg_temp.batch('items', 'a'), 1), 'refused DKT02 kind not_offered', 'items cannot be written yet and say so');
-select is(pg_temp.verdict(pg_temp.batch('stock', 'a'), 1), 'refused DKT02 kind not_offered', 'neither can stock');
+select is(pg_temp.verdict(pg_temp.batch('items', 'a'), 1), 'refused DKG11 inventory_unit unit_unknown', 'an item is tried by its writer');
+select is(pg_temp.verdict(pg_temp.batch('stock', 'a'), 1), 'refused DKG11 item unknown', 'and stock needs an item that was written before');
 
 -- ── who may ──
 select is(pg_temp.stage(2, 20, 'suppliers', 'b', '[{"key": "1", "name": "x"}]') || ', ' || pg_temp.stage(3, 20, 'customers', 'b', '[{"key": "1", "company": "x"}]')
@@ -220,7 +220,7 @@ select is(pg_temp.run_as(1, format('insert into public.take_on_batches (workspac
   || ', ' || pg_temp.run_as(1, 'update public.take_on_rows set verdict = null returning id::text') || ', ' || pg_temp.run_as(1, 'delete from public.take_on_batches returning id::text'),
   'ERR 42501, ERR 42501, ERR 42501', 'no client writes a file or a line');
 select is((select string_agg(p.proname, ' ' order by p.proname collate "C") from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'take\_on\_%'
-    and has_function_privilege('authenticated', p.oid, 'execute')), 'take_on_check_v1 take_on_columns_v1 take_on_may take_on_stage_v1', 'the rest is internal');
+    and has_function_privilege('authenticated', p.oid, 'execute')), 'take_on_apply_v1 take_on_check_v1 take_on_columns_v1 take_on_may take_on_stage_v1', 'the rest is internal');
 select is((select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'take\_on\_%' and has_function_privilege('anon', p.oid, 'execute')), 0::bigint, 'nobody calls any of it without signing in');
 
 -- ── the two settings, and the end ──

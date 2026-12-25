@@ -17,9 +17,8 @@ begin
     when 'suppliers' then
       return public.save_supplier(p_row.workspace_id, null, d ->> 'name', d ->> 'vat_id', null, d ->> 'street',
         d ->> 'postal_code', d ->> 'city', d ->> 'country_code', d ->> 'contact', d ->> 'number', d ->> 'subdivision');
-    else
-      perform public.refuse('DKT02', jsonb_build_object('field', 'kind', 'reason', 'not_offered', 'kind', v_kind),
-        'files of this kind cannot be written yet');
+    when 'items' then return public.take_on_write_item(p_row);
+    when 'stock' then return public.take_on_write_stock(p_row);
   end case;
 end;
 $function$

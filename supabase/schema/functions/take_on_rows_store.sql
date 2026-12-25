@@ -48,5 +48,8 @@ AS $function$
            'message', case reason when 'missing' then 'the line has no ' || field
                                   when 'too_long' then 'the ' || field || ' is too long'
                                   else 'the ' || field || ' stands in line ' || first_line || ' already' end)) end
-    from judged;
+    from judged
+  on conflict (batch_id, line) do update
+     set data = excluded.data, verdict = excluded.verdict, refusal = excluded.refusal, remarks = '[]'::jsonb
+   where take_on_rows.data is null and take_on_rows.record_id is null and take_on_rows.key = excluded.key;
 $function$

@@ -12,7 +12,11 @@
 --   * take_on_columns_v1 names the columns of a kind; take_on_guard and take_on_may ask the guards of the real writers.
 --   * take_on_stage_v1 takes a file in: unknown columns refuse it, a line that repeats an earlier one is refused.
 --   * take_on_check_v1 runs the real writer for the next 200 lines, takes each back, and keeps what the writer said.
---   * take_on_write is the one place that calls the writers. Items and stock are answered with a refusal (DKT02) as yet.
+--   * take_on_apply_v1 writes the next 200 accepted lines and keeps the record of each, so a line is written once.
+--   * take_on_write is the one place that calls the writers. The file adds one rule of its own: an item that has an
+--     opening at a place does not get a second one from a file.
+--   * take_on_values_purge empties the values of the lines after the days the business set, take_on_values_erase those
+--     of a customer in the moment the customer is erased (erase_my_membership and one_time_customer_release call it).
 --   * settings take_on.max_rows, the lines one file may have, and take_on.keep_days, the days its values are kept.
 --
 -- Nobody becomes a member, gets a message or can sign in through a file: a customer is made as one made by hand is.
@@ -38,6 +42,8 @@ create table public.take_on_batches (
   sha256 text not null check (sha256 ~ '^[0-9a-f]{64}$'),
   state text not null default 'staged' check (state in ('staged', 'applying', 'applied', 'undone')),
   counts jsonb not null default '{}'::jsonb check (jsonb_typeof(counts) = 'object'),
+  brought_at timestamptz not null default now(),
+  emptied_at timestamptz,
   unique (workspace_id, kind, sha256),
   unique (workspace_id, id)
 );
@@ -51,10 +57,10 @@ create table public.take_on_rows (
   batch_id uuid not null,
   line int not null check (line >= 1),
   key text not null default '' check (char_length(key) <= 1000),
-  data jsonb not null default '{}'::jsonb check (jsonb_typeof(data) = 'object'),
+  data jsonb default '{}'::jsonb check (jsonb_typeof(data) = 'object'),
   verdict text check (verdict in ('accepted', 'refused', 'known')),
   refusal jsonb check (jsonb_typeof(refusal) = 'object'),
-  remarks jsonb not null default '[]'::jsonb check (jsonb_typeof(remarks) = 'array'),
+  remarks jsonb default '[]'::jsonb check (jsonb_typeof(remarks) = 'array'),
   record_id uuid,
   applied_at timestamptz,
   foreign key (workspace_id, batch_id) references public.take_on_batches (workspace_id, id) on delete cascade,
@@ -69,19 +75,24 @@ select public.ensure_table_guards('public.take_on_rows',
   array['manageBillingCustomers', 'manageBilling', 'managePurchases', 'manageStock']);
 create index take_on_rows_unchecked on public.take_on_rows (batch_id, line) where verdict is null;
 create index take_on_rows_brought on public.take_on_rows (workspace_id, key) where verdict = 'accepted' and record_id is not null;
+create index take_on_rows_record on public.take_on_rows (record_id) where record_id is not null;
 
 comment on table public.take_on_batches is
   'The files a business brings from another system, each once per kind. Written by the take_on functions only.';
 comment on table public.take_on_rows is
   'The lines of a file brought from another system, with the verdict on each and the record made of it. Written by the take_on functions only.';
+comment on column public.take_on_batches.brought_at is
+  'When the values of the lines came in: the day the file was brought, or brought again after they were emptied. take_on.keep_days counts from here.';
+comment on column public.take_on_batches.emptied_at is
+  'When the values of the lines were emptied after their days; empty as long as they are kept.';
 comment on column public.take_on_rows.key is
   'The number or name of the record in the old system. For stock the JSON array [item, place], which are its key together. Empty when the line has none.';
 comment on column public.take_on_rows.data is
-  'The values of the line as the file has them, each a text. Emptied after take_on.keep_days.';
+  'The values of the line as the file has them, each a text. Null once they are emptied: after take_on.keep_days, or with the customer they describe.';
 comment on column public.take_on_rows.refusal is
-  'Why the line is refused: code, message and, where they are known, field, reason and the earlier line it repeats.';
+  'Why the line is refused: code, message and, where they are known, field, reason and the earlier line it repeats. The message goes with the values.';
 comment on column public.take_on_rows.remarks is
-  'What the line resembles: [{alike: name | email, record_id}], at most five. Never a refusal.';
+  'What the line resembles: [{alike: name | email, record_id}], at most five. Never a refusal. Null once the values are emptied.';
 comment on column public.take_on_rows.record_id is
   'The record made of the line; of a known line the record its key was brought as before.';
 
@@ -184,20 +195,82 @@ end;
 $fn$;
 revoke execute on function public.take_on_refusal(text, text, text) from public, anon, authenticated;
 
--- Counts the lines of a file by their verdict, keeps the counts with the file and answers it as the app reads it.
+-- Counts the lines of a file by their verdict, keeps the counts with the file and answers it as the app reads it: left
+-- is how many lines are still to be checked, to_write how many are accepted and not written yet.
 create function public.take_on_answer(p_batch uuid)
 returns jsonb language sql security definer set search_path = public as $fn$
   update public.take_on_batches b set counts = c.counts
     from (select jsonb_build_object('rows', count(*), 'accepted', count(*) filter (where r.verdict = 'accepted'),
                    'refused', count(*) filter (where r.verdict = 'refused'),
                    'known', count(*) filter (where r.verdict = 'known')) counts,
-                 count(*) filter (where r.verdict is null) unchecked
+                 count(*) filter (where r.verdict is null) unchecked,
+                 count(*) filter (where r.verdict = 'accepted' and r.record_id is null) unwritten
             from public.take_on_rows r where r.batch_id = p_batch) c
    where b.id = p_batch
   returning jsonb_build_object('batch_id', b.id, 'kind', b.kind, 'file_name', b.file_name, 'state', b.state,
-                               'counts', b.counts, 'left', c.unchecked);
+                               'counts', b.counts, 'left', c.unchecked, 'to_write', c.unwritten);
 $fn$;
 revoke execute on function public.take_on_answer(uuid) from public, anon, authenticated;
+
+-- One file at a time for a business, until the transaction ends: whoever takes a file in or writes one waits here, so
+-- two files with the same key are never written at the same moment. Taken before the file's own row, by everyone alike.
+create function public.take_on_alone(p_workspace uuid)
+returns void language sql security definer set search_path = public as $fn$
+  select pg_advisory_xact_lock(hashtextextended('take_on:' || p_workspace::text, 0));
+$fn$;
+revoke execute on function public.take_on_alone(uuid) from public, anon, authenticated;
+
+-- The file a call works on, asked for by someone who may bring its kind and held until the end: two calls at once work
+-- on it one after the other. p_alone also keeps every other file of the business waiting.
+create function public.take_on_batch_held(p_workspace uuid, p_batch uuid, p_alone boolean)
+returns public.take_on_batches language plpgsql security definer set search_path = public as $fn$
+declare
+  b public.take_on_batches;
+begin
+  if auth.uid() is null then
+    perform public.refuse('DKN01', null, 'whoever works on a file is signed in');
+  end if;
+  select * into b from public.take_on_batches where id = p_batch and workspace_id = p_workspace;
+  if b.id is not null then
+    perform public.take_on_guard(p_workspace, b.kind);
+    if p_alone then perform public.take_on_alone(p_workspace); end if;
+    select * into b from public.take_on_batches where id = p_batch and workspace_id = p_workspace for update;
+  end if;
+  if b.id is null then
+    perform public.refuse('DKG11', '{"field": "batch", "reason": "unknown"}'::jsonb, 'this file is not known here');
+  end if;
+  return b;
+end;
+$fn$;
+revoke execute on function public.take_on_batch_held(uuid, uuid, boolean) from public, anon, authenticated;
+
+-- Marks those of the named lines as known whose key another file of the business has brought, with the record made then.
+-- A file that was taken back brought nothing.
+create function public.take_on_known(p_batch public.take_on_batches, p_rows uuid[])
+returns void language sql security definer set search_path = public as $fn$
+  update public.take_on_rows n set verdict = 'known', record_id = k.record_id
+    from (select distinct on (o.key) o.key, o.record_id
+            from public.take_on_rows o join public.take_on_batches ob on ob.id = o.batch_id
+           where o.workspace_id = p_batch.workspace_id and o.verdict = 'accepted' and o.record_id is not null
+             and o.batch_id <> p_batch.id and ob.kind = p_batch.kind and ob.state <> 'undone'
+             and o.key in (select w.key from public.take_on_rows w where w.id = any (p_rows))
+           order by o.key, o.applied_at desc nulls last, o.id) k
+   where n.id = any (p_rows) and n.key = k.key;
+$fn$;
+revoke execute on function public.take_on_known(public.take_on_batches, uuid[]) from public, anon, authenticated;
+
+-- Refuses a file whose lines still to be worked on have lost their values after the days: it is brought again first.
+create function public.take_on_values_guard(p_batch uuid)
+returns void language plpgsql security definer set search_path = public as $fn$
+begin
+  if exists (select 1 from public.take_on_rows where batch_id = p_batch and data is null and record_id is null
+                and verdict is distinct from 'refused') then
+    perform public.refuse('DKG11', '{"field": "batch", "reason": "values_gone"}'::jsonb,
+      'the values of this file are not kept any more: bring the file again');
+  end if;
+end;
+$fn$;
+revoke execute on function public.take_on_values_guard(uuid) from public, anon, authenticated;
 
 -- ── a file is taken in ───────────────────────────────────────────────────────────────────────────────────
 
@@ -241,6 +314,8 @@ revoke execute on function public.take_on_file_guard(uuid, text, jsonb) from pub
 
 -- Writes the lines of a file. A line without a key is refused, and so is the later one of two lines that name the same
 -- key, VAT number, supplier number or barcode: the refusal names the first. In a stock file, item and place are the key.
+-- A line that is there already gets its values back when they were emptied before a record was made of it, and is judged
+-- anew; every other line stays as it is.
 create function public.take_on_rows_store(p_batch public.take_on_batches, p_rows jsonb)
 returns void language sql security definer set search_path = public as $fn$
   with entered as (
@@ -285,9 +360,35 @@ returns void language sql security definer set search_path = public as $fn$
            'message', case reason when 'missing' then 'the line has no ' || field
                                   when 'too_long' then 'the ' || field || ' is too long'
                                   else 'the ' || field || ' stands in line ' || first_line || ' already' end)) end
-    from judged;
+    from judged
+  on conflict (batch_id, line) do update
+     set data = excluded.data, verdict = excluded.verdict, refusal = excluded.refusal, remarks = '[]'::jsonb
+   where take_on_rows.data is null and take_on_rows.record_id is null and take_on_rows.key = excluded.key;
 $fn$;
 revoke execute on function public.take_on_rows_store(public.take_on_batches, jsonb) from public, anon, authenticated;
+
+-- Gives a file that is brought again the values back which it lost after its days: to the lines without a record alone,
+-- which are then checked anew. The fingerprint comes from the app, so the lines are compared with those kept.
+create function public.take_on_rows_refill(p_batch public.take_on_batches, p_rows jsonb)
+returns void language plpgsql security definer set search_path = public as $fn$
+begin
+  if not exists (select 1 from public.take_on_rows where batch_id = p_batch.id and data is null and record_id is null) then
+    return;
+  end if;
+  perform public.take_on_file_guard(p_batch.workspace_id, p_batch.kind, p_rows);
+  if jsonb_array_length(p_rows) = (select count(*) from public.take_on_rows where batch_id = p_batch.id) then
+    perform public.take_on_rows_store(p_batch, p_rows);
+  end if;
+  if exists (select 1 from public.take_on_rows where batch_id = p_batch.id and data is null and record_id is null) then
+    perform public.refuse('DKG11', '{"field": "rows", "reason": "other_file"}'::jsonb,
+      'these are not the lines the file with this fingerprint had');
+  end if;
+  update public.take_on_batches
+     set brought_at = now(), emptied_at = null, state = case state when 'applied' then 'applying' else state end
+   where id = p_batch.id;
+end;
+$fn$;
+revoke execute on function public.take_on_rows_refill(public.take_on_batches, jsonb) from public, anon, authenticated;
 
 -- Takes a file in: its lines as they are, before anything is asked of the writers. The same file again answers the
 -- batch it became the first time. Answers the file with its counts and how many lines are still to be checked.
@@ -313,13 +414,15 @@ begin
   if char_length(v_name) not between 1 and 255 then
     perform public.refuse('DKG11', '{"field": "file_name", "reason": "malformed"}'::jsonb, 'the file needs a name of 1 to 255 characters');
   end if;
-  perform pg_advisory_xact_lock(hashtextextended('take_on:' || p_workspace::text, 0));
+  perform public.take_on_alone(p_workspace);
   select * into b from public.take_on_batches where workspace_id = p_workspace and kind = p_kind and sha256 = v_hash;
   if b.id is null then
     perform public.take_on_file_guard(p_workspace, p_kind, p_rows);
     insert into public.take_on_batches (workspace_id, kind, file_name, sha256)
     values (p_workspace, p_kind, v_name, v_hash) returning * into b;
     perform public.take_on_rows_store(b, p_rows);
+  else
+    perform public.take_on_rows_refill(b, p_rows);
   end if;
   perform public.command_request_end(p_workspace, p_request_id, jsonb_build_object('batch_id', b.id));
   return public.take_on_answer(b.id);
@@ -330,8 +433,170 @@ grant execute on function public.take_on_stage_v1(uuid, uuid, text, text, text, 
 
 -- ── a line is written, or tried ──────────────────────────────────────────────────────────────────────────
 
+-- A number of a file: digits, and with a point at most so many decimals. Null when the field is empty; anything else,
+-- a comma, a sign or a currency, is refused with the field's name.
+create function public.take_on_decimal(p_text text, p_field text, p_decimals int)
+returns numeric language plpgsql immutable set search_path = public as $fn$
+declare
+  v_text text := btrim(coalesce(p_text, ''));
+begin
+  if v_text = '' then return null; end if;
+  if v_text !~ '^[0-9]{1,12}(\.[0-9]+)?$' or char_length(split_part(v_text, '.', 2)) > p_decimals then
+    perform public.refuse('DKG11', jsonb_build_object('field', p_field, 'reason', 'malformed'),
+      format('the %s is a number with a point and at most %s decimals', p_field, p_decimals));
+  end if;
+  return v_text::numeric;
+end;
+$fn$;
+revoke execute on function public.take_on_decimal(text, text, int) from public, anon, authenticated;
+
+-- How many decimals the money of a business has.
+create function public.take_on_money_digits(p_workspace uuid)
+returns int language sql stable security definer set search_path = public as $fn$
+  select public.currency_minor_digits(w.currency_code) from public.workspaces w where w.id = p_workspace;
+$fn$;
+revoke execute on function public.take_on_money_digits(uuid) from public, anon, authenticated;
+
+-- The place a file names: the one with this code, else the one with this whole path, its codes separated by " › " as
+-- the app shows it or by "/". Null when the field is empty; a text that names none, or several, is refused.
+create function public.take_on_place(p_workspace uuid, p_text text, p_field text)
+returns uuid language plpgsql stable security definer set search_path = public as $fn$
+declare
+  v_text text := btrim(coalesce(p_text, ''));
+  v_found uuid[];
+begin
+  if v_text = '' then return null; end if;
+  select array_agg(l.id) into v_found from public.stock_locations l
+   where l.workspace_id = p_workspace and l.active and l.code = v_text and not public.stock_place_is_virtual(l.id);
+  if v_found is null then
+    -- a code may hold a "/" itself, so both sides are brought to one spelling instead of taking the text apart
+    select array_agg(l.id) into v_found from public.stock_locations l
+     where l.workspace_id = p_workspace and l.active and not public.stock_place_is_virtual(l.id)
+       and replace(l.address_path, chr(31), '/') = regexp_replace(v_text, '\s*[›/]\s*', '/', 'g');
+  end if;
+  if v_found is null then
+    perform public.refuse('DKG11', jsonb_build_object('field', p_field, 'reason', 'unknown'), 'no place has this code or path');
+  elsif cardinality(v_found) > 1 then
+    perform public.refuse('DKG11', jsonb_build_object('field', p_field, 'reason', 'ambiguous'),
+      'several places have this code: name the whole path');
+  end if;
+  return v_found[1];
+end;
+$fn$;
+revoke execute on function public.take_on_place(uuid, text, text) from public, anon, authenticated;
+
+-- The rate a file names by its percentage. Null when the field is empty; a percentage no active rate of the business
+-- has, or several have, is refused.
+create function public.take_on_vat_rate(p_workspace uuid, p_text text)
+returns uuid language plpgsql stable security definer set search_path = public as $fn$
+declare
+  v_percent numeric := public.take_on_decimal(p_text, 'vat_rate', 6);
+  v_found uuid[];
+begin
+  if v_percent is null then return null; end if;
+  select array_agg(r.id) into v_found from public.vat_rates r
+   where r.workspace_id = p_workspace and r.active and r.percent = v_percent;
+  if v_found is null then
+    perform public.refuse('DKG11', '{"field": "vat_rate", "reason": "unknown"}'::jsonb, 'the business has no active rate of this percentage');
+  elsif cardinality(v_found) > 1 then
+    perform public.refuse('DKG11', '{"field": "vat_rate", "reason": "ambiguous"}'::jsonb, 'the business has several active rates of this percentage');
+  end if;
+  return v_found[1];
+end;
+$fn$;
+revoke execute on function public.take_on_vat_rate(uuid, text) from public, anon, authenticated;
+
+-- The item a stock file names: by the key it had in an item file that was written and not taken back, else by a
+-- barcode, which may name one variant of it.
+create function public.take_on_item(p_workspace uuid, p_text text, out item_id uuid, out variant_id uuid)
+language plpgsql stable security definer set search_path = public as $fn$
+declare
+  v_text text := btrim(coalesce(p_text, ''));
+  v_found jsonb;
+begin
+  select r.record_id into item_id
+    from public.take_on_rows r join public.take_on_batches b on b.id = r.batch_id
+   where r.workspace_id = p_workspace and r.key = v_text and r.verdict = 'accepted' and r.record_id is not null
+     and b.kind = 'items' and b.state <> 'undone'
+   order by r.applied_at desc nulls last, r.id limit 1;
+  if item_id is not null then return; end if;
+  select c.item_id, c.variant_id into item_id, variant_id
+    from public.item_codes c where c.workspace_id = p_workspace and c.code = v_text;
+  if item_id is not null then return; end if;
+  -- a barcode in another length of the same number is found as a scanner finds it
+  v_found := public.stock_resolve_code_v1(p_workspace, v_text);
+  if v_found ->> 'matched_by' in ('own_code', 'gtin', 'unit_code') then
+    item_id := (v_found #>> '{item,id}')::uuid;
+    variant_id := (v_found #>> '{variant,id}')::uuid;
+  else
+    perform public.refuse('DKG11', '{"field": "item", "reason": "unknown"}'::jsonb,
+      'no item was brought with this key, and none has this barcode');
+  end if;
+end;
+$fn$;
+revoke execute on function public.take_on_item(uuid, text, out uuid, out uuid) from public, anon, authenticated;
+
+-- Writes one line of an item file and answers the item's id.
+create function public.take_on_write_item(p_row public.take_on_rows)
+returns uuid language plpgsql security definer set search_path = public as $fn$
+declare
+  d jsonb := p_row.data;
+  v_digits int := public.take_on_money_digits(p_row.workspace_id);
+begin
+  return (public.create_stock_item_v1(p_row.workspace_id, p_row.id, jsonb_strip_nulls(jsonb_build_object(
+    'name', d ->> 'name',
+    'inventory_unit', d ->> 'unit',
+    'price_cents', (public.take_on_decimal(d ->> 'price', 'price', v_digits) * 10::numeric ^ v_digits)::bigint,
+    'vat_rate_id', public.take_on_vat_rate(p_row.workspace_id, d ->> 'vat_rate'),
+    'barcode', d ->> 'barcode',
+    'home_location_id', public.take_on_place(p_row.workspace_id, d ->> 'home_place', 'home_place')))) ->> 'item_id')::uuid;
+end;
+$fn$;
+revoke execute on function public.take_on_write_item(public.take_on_rows) from public, anon, authenticated;
+
+-- Writes one line of a stock file as one opening and answers the movement's id. The goods arrive as a new lot with what
+-- they cost, or with the word that nobody knows it.
+create function public.take_on_write_stock(p_row public.take_on_rows)
+returns uuid language plpgsql security definer set search_path = public as $fn$
+declare
+  w constant uuid := p_row.workspace_id;
+  d jsonb := p_row.data;
+  v_item record;
+  v_place uuid := public.take_on_place(w, d ->> 'place', 'place');
+  v_quantity numeric := public.take_on_decimal(d ->> 'quantity', 'quantity', 6);
+  v_cost numeric := public.take_on_decimal(d ->> 'unit_cost', 'unit_cost', 6);
+begin
+  if v_place is null or v_quantity is null then
+    perform public.refuse('DKG11', jsonb_build_object('field', case when v_place is null then 'place' else 'quantity' end, 'reason', 'missing'),
+      'an opening needs a place and a quantity');
+  end if;
+  select * into v_item from public.take_on_item(w, d ->> 'item');
+  -- held as the writer holds it: an opening typed at this moment is seen by the next question, or waits for this one
+  perform 1 from public.services where id = v_item.item_id and workspace_id = w for update;
+  -- what came in and went out again under the same reason was taken back, and may be brought anew
+  if (select sum(case when m.to_location_id = v_place then m.quantity else -m.quantity end)
+        from public.stock_movements m
+       where m.workspace_id = w and m.item_id = v_item.item_id and m.variant_id is not distinct from v_item.variant_id
+         and m.reason = 'opening' and v_place in (m.from_location_id, m.to_location_id)) > 0 then
+    perform public.refuse('DKG11', '{"field": "place", "reason": "opening_exists"}'::jsonb,
+      'this item has its opening at this place already');
+  end if;
+  return (public.stock_move_v1(w, p_row.id, jsonb_build_array(jsonb_strip_nulls(jsonb_build_object(
+    'item_id', v_item.item_id, 'variant_id', v_item.variant_id, 'quantity', v_quantity::text,
+    'unit', nullif(btrim(d ->> 'unit'), ''), 'from', public.stock_place(w, 'opening'), 'to', v_place,
+    'new_lot', jsonb_build_object('code', nullif(btrim(d ->> 'lot'), '')) || case
+      when v_cost is null then '{"cost_state": "unknown"}'::jsonb
+      -- rounded here, once: a lot holds the cost of all of it, not of one piece
+      else jsonb_build_object('total_cost_minor',
+             round(v_cost * v_quantity * 10::numeric ^ public.take_on_money_digits(w))::bigint::text) end))),
+    'opening') #>> '{movements,0,id}')::uuid;
+end;
+$fn$;
+revoke execute on function public.take_on_write_stock(public.take_on_rows) from public, anon, authenticated;
+
 -- Writes one line through the writer of its kind and answers the record's id. What the writer accepts is accepted; its
--- refusal goes up as it comes. A customer's request id is the line's own, so a line written twice is one customer.
+-- refusal goes up as it comes. Where the writer takes a request id it is the line's own, so a line written twice is one
+-- record.
 create function public.take_on_write(p_row public.take_on_rows)
 returns uuid language plpgsql security definer set search_path = public as $fn$
 declare
@@ -345,18 +610,18 @@ begin
     when 'suppliers' then
       return public.save_supplier(p_row.workspace_id, null, d ->> 'name', d ->> 'vat_id', null, d ->> 'street',
         d ->> 'postal_code', d ->> 'city', d ->> 'country_code', d ->> 'contact', d ->> 'number', d ->> 'subdivision');
-    else
-      perform public.refuse('DKT02', jsonb_build_object('field', 'kind', 'reason', 'not_offered', 'kind', v_kind),
-        'files of this kind cannot be written yet');
+    when 'items' then return public.take_on_write_item(p_row);
+    when 'stock' then return public.take_on_write_stock(p_row);
   end case;
 end;
 $fn$;
 revoke execute on function public.take_on_write(public.take_on_rows) from public, anon, authenticated;
 
--- Tries one line: the writer runs, and everything it did is taken back. Answers null when it went through, else the
--- refusal. A fault that says nothing about the line (a deadlock, no memory, a missing table) is no verdict and goes up.
-create function public.take_on_try(p_row public.take_on_rows)
-returns jsonb language plpgsql security definer set search_path = public as $fn$
+-- Runs the writer for one line. With p_keep what it wrote stays and made is its record; without, everything it did is
+-- taken back. The refusal is null when the line went through. A fault that says nothing about the line (a deadlock, no
+-- memory, a missing table) is no verdict and goes up.
+create function public.take_on_run(p_row public.take_on_rows, p_keep boolean, out made uuid, out refusal jsonb)
+language plpgsql security definer set search_path = public as $fn$
 declare
   v_written boolean := false;
   v_code text;
@@ -364,24 +629,30 @@ declare
   v_detail text;
 begin
   begin
-    perform public.take_on_write(p_row);
-    -- what the tables ask at the end of a transaction is asked here: the line is taken back before that end comes
+    made := public.take_on_write(p_row);
+    -- what the tables ask at the end of a transaction is asked here: a line that is taken back never sees that end, and
+    -- of the lines that stay one alone would undo all the others there
     set constraints all immediate;
-    v_written := true;
-    raise exception 'taken back' using errcode = 'DKI02';
+    if not p_keep then
+      v_written := true;
+      raise exception 'taken back' using errcode = 'DKI02';
+    end if;
+    -- the writer of the next line counts on being asked at its end, not at every step
+    set constraints all deferred;
   exception
     -- A state that ends in 000 stands for its whole class: every DK code, every refusal in words alone (P0), a value a
     -- column or a table does not take (22, 23), one too long for an index (54), and a right the writer asks for.
     when sqlstate 'DK000' or sqlstate 'P0000' or sqlstate '22000' or sqlstate '23000' or sqlstate '54000'
       or sqlstate '28000' or insufficient_privilege then
       -- a variable keeps its value when the block is taken back: only the raise above comes with v_written set
-      if v_written then return null; end if;
+      made := null;
+      if v_written then return; end if;
       get stacked diagnostics v_code = returned_sqlstate, v_message = message_text, v_detail = pg_exception_detail;
-      return public.take_on_refusal(v_code, v_message, v_detail);
+      refusal := public.take_on_refusal(v_code, v_message, v_detail);
   end;
 end;
 $fn$;
-revoke execute on function public.take_on_try(public.take_on_rows) from public, anon, authenticated;
+revoke execute on function public.take_on_run(public.take_on_rows, boolean, out uuid, out jsonb) from public, anon, authenticated;
 
 -- Notes on the lines named which customers or suppliers of the business have a name or an e-mail address like theirs:
 -- at most five per line, a help to whoever looks at the list. All lines at once, for one reading of the masters.
@@ -425,30 +696,18 @@ revoke execute on function public.take_on_remark(uuid, text, uuid[]) from public
 create function public.take_on_check_v1(p_workspace uuid, p_batch uuid)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare
-  b public.take_on_batches;
+  b public.take_on_batches := public.take_on_batch_held(p_workspace, p_batch, false);
   v_rows uuid[];
   r public.take_on_rows;
   v_refusal jsonb;
 begin
-  -- held until the end: two calls at once check one part of the file after the other, never the same lines
-  select * into b from public.take_on_batches where id = p_batch and workspace_id = p_workspace for update;
-  if b.id is null then
-    perform public.refuse('DKG11', '{"field": "batch", "reason": "unknown"}'::jsonb, 'this file is not known here');
-  end if;
-  perform public.take_on_guard(p_workspace, b.kind);
+  perform public.take_on_values_guard(b.id);
   select array_agg(x.id) into v_rows
     from (select id from public.take_on_rows where batch_id = b.id and verdict is null order by line limit 200) x;
-  update public.take_on_rows n set verdict = 'known', record_id = k.record_id
-    from (select distinct on (o.key) o.key, o.record_id
-            from public.take_on_rows o join public.take_on_batches ob on ob.id = o.batch_id
-           where o.workspace_id = p_workspace and o.verdict = 'accepted' and o.record_id is not null and o.batch_id <> b.id
-             and ob.kind = b.kind and ob.state <> 'undone'
-             and o.key in (select w.key from public.take_on_rows w where w.id = any (v_rows))
-           order by o.key, o.applied_at desc nulls last, o.id) k
-   where n.id = any (v_rows) and n.key = k.key;
+  perform public.take_on_known(b, v_rows);
   perform public.take_on_remark(p_workspace, b.kind, v_rows);
   for r in select * from public.take_on_rows where id = any (v_rows) and verdict is null order by line loop
-    v_refusal := public.take_on_try(r);
+    select t.refusal into v_refusal from public.take_on_run(r, false) t;
     update public.take_on_rows set verdict = case when v_refusal is null then 'accepted' else 'refused' end, refusal = v_refusal
      where id = r.id;
   end loop;
@@ -457,6 +716,138 @@ end;
 $fn$;
 revoke execute on function public.take_on_check_v1(uuid, uuid) from public, anon;
 grant execute on function public.take_on_check_v1(uuid, uuid) to authenticated;
+
+-- ── the accepted lines are written ───────────────────────────────────────────────────────────────────────
+
+-- Writes the next 200 accepted lines of a file whose every line has its verdict, and keeps the record of each in the
+-- same moment, so a call sent twice writes nothing twice. A key another file wrote since the check is known now; a line
+-- the writer refuses now is refused, and the others go through. The app calls until to_write is 0.
+create function public.take_on_apply_v1(p_workspace uuid, p_batch uuid)
+returns jsonb language plpgsql security definer set search_path = public as $fn$
+declare
+  b public.take_on_batches := public.take_on_batch_held(p_workspace, p_batch, true);
+  v_rows uuid[];
+  r public.take_on_rows;
+  v_done record;
+begin
+  if b.state = 'undone' then
+    perform public.refuse('DKG11', '{"field": "batch", "reason": "undone"}'::jsonb, 'this file was taken back');
+  end if;
+  perform public.take_on_values_guard(b.id);
+  if exists (select 1 from public.take_on_rows where batch_id = b.id and verdict is null) then
+    perform public.refuse('DKG11', '{"field": "batch", "reason": "unchecked"}'::jsonb, 'some lines of this file are not checked yet');
+  end if;
+  select array_agg(x.id) into v_rows
+    from (select id from public.take_on_rows
+           where batch_id = b.id and verdict = 'accepted' and record_id is null order by line limit 200) x;
+  perform public.take_on_known(b, v_rows);
+  for r in select * from public.take_on_rows where id = any (v_rows) and verdict = 'accepted' order by line loop
+    select * into v_done from public.take_on_run(r, true);
+    update public.take_on_rows
+       set verdict = case when v_done.refusal is null then 'accepted' else 'refused' end, refusal = v_done.refusal,
+           record_id = v_done.made, applied_at = case when v_done.refusal is null then now() end
+     where id = r.id;
+  end loop;
+  update public.take_on_batches
+     set state = case when exists (select 1 from public.take_on_rows
+                                    where batch_id = b.id and verdict = 'accepted' and record_id is null)
+                      then 'applying' else 'applied' end
+   where id = b.id;
+  return public.take_on_answer(b.id);
+end;
+$fn$;
+revoke execute on function public.take_on_apply_v1(uuid, uuid) from public, anon;
+grant execute on function public.take_on_apply_v1(uuid, uuid) to authenticated;
+
+-- ── the values go ────────────────────────────────────────────────────────────────────────────────────────
+
+-- Empties the values of the files brought longer ago than their business keeps them, and answers of how many lines. The
+-- key, the verdict and the record stay, and of a refusal what names it: a writer's message can repeat what was typed.
+create function public.take_on_values_purge()
+returns integer language plpgsql security definer set search_path = public as $fn$
+declare
+  v_batches uuid[];
+  v_lines integer;
+begin
+  -- a file somebody works on at this moment waits for the next day
+  select array_agg(x.id) into v_batches
+    from (select b.id from public.take_on_batches b
+           where b.emptied_at is null
+             and b.brought_at < now() - make_interval(days => (public.setting_value(b.workspace_id, 'take_on.keep_days') #>> '{}')::int)
+             for update skip locked) x;
+  update public.take_on_rows r
+     set data = null, remarks = null,
+         refusal = (select jsonb_object_agg(e.key, e.value) from jsonb_each(r.refusal) e where e.key in ('code', 'field', 'reason', 'line'))
+   where r.batch_id = any (v_batches);
+  get diagnostics v_lines = row_count;
+  update public.take_on_batches set emptied_at = now() where id = any (v_batches);
+  return v_lines;
+end;
+$fn$;
+revoke execute on function public.take_on_values_purge() from public, anon, authenticated;
+grant execute on function public.take_on_values_purge() to service_role;
+
+do $cron$
+begin
+  create extension if not exists pg_cron;
+  perform cron.unschedule('deskilo-take-on-values')
+    where exists (select 1 from cron.job where jobname = 'deskilo-take-on-values');
+  perform cron.schedule('deskilo-take-on-values', '20 4 * * *', $job$select public.take_on_values_purge()$job$);
+exception when others then
+  raise notice 'pg_cron unavailable (%): an operator runs take_on_values_purge() once a day instead', sqlerrm;
+end
+$cron$;
+
+-- What the files said about a customer goes with the customer, not after the days: the values and remarks of every line
+-- that brought the customer or named it again. The old key and the record's id stay.
+create function public.take_on_values_erase(p_workspace_id uuid, p_member uuid)
+returns void language sql security definer set search_path = public as $fn$
+  update public.take_on_rows set data = null, remarks = null where record_id = p_member and workspace_id = p_workspace_id;
+$fn$;
+revoke execute on function public.take_on_values_erase(uuid, uuid) from public, anon, authenticated;
+
+create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
+returns text language plpgsql as $f$
+begin
+  if p_def is null or (length(p_def) - length(replace(p_def, p_old, ''))) / length(p_old) <> 1 then return null; end if;
+  return replace(p_def, p_old, p_new);
+end;
+$f$;
+revoke execute on function pg_temp.anchor_replace(text, text, text) from public, anon;
+
+-- erase_my_membership: what a file said about the person goes with the addresses
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.anchor_replace(
+    pg_get_functiondef('public.erase_my_membership(uuid)'::regprocedure),
+    $o$  perform public.customer_addresses_erase(p_workspace_id, v_me.id);$o$,
+    $n$  perform public.customer_addresses_erase(p_workspace_id, v_me.id);
+  perform public.take_on_values_erase(p_workspace_id, v_me.id);$n$);
+  if v_def is null then
+    raise exception '1380: erase_my_membership anchor is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
+-- one_time_customer_release: what a file said about the customer goes with the addresses
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.anchor_replace(
+    pg_get_functiondef('public.one_time_customer_release(uuid, uuid)'::regprocedure),
+    $o$  perform public.customer_addresses_erase(p_workspace, p_member);$o$,
+    $n$  perform public.customer_addresses_erase(p_workspace, p_member);
+  perform public.take_on_values_erase(p_workspace, p_member);$n$);
+  if v_def is null then
+    raise exception '1380: one_time_customer_release anchor is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
 
 -- ── where a table and a command of a business stand ──────────────────────────────────────────────────────
 

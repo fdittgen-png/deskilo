@@ -10,9 +10,10 @@ AS $function$
     from (select jsonb_build_object('rows', count(*), 'accepted', count(*) filter (where r.verdict = 'accepted'),
                    'refused', count(*) filter (where r.verdict = 'refused'),
                    'known', count(*) filter (where r.verdict = 'known')) counts,
-                 count(*) filter (where r.verdict is null) unchecked
+                 count(*) filter (where r.verdict is null) unchecked,
+                 count(*) filter (where r.verdict = 'accepted' and r.record_id is null) unwritten
             from public.take_on_rows r where r.batch_id = p_batch) c
    where b.id = p_batch
   returning jsonb_build_object('batch_id', b.id, 'kind', b.kind, 'file_name', b.file_name, 'state', b.state,
-                               'counts', b.counts, 'left', c.unchecked);
+                               'counts', b.counts, 'left', c.unchecked, 'to_write', c.unwritten);
 $function$
