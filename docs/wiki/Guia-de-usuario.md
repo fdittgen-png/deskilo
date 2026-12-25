@@ -8823,7 +8823,7 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 
 **Conviene saber**
 
-- **La página de un proyecto tiene tres pestañas.** **Resumen**: cómo va el proyecto. **Trabajo**: todo lo registrado, con los botones para añadir. **Equipo**: el cliente, quién dirige el proyecto y quién colabora en él. En una pantalla ancha, la página se abre junto a la lista.
+- **La página de un proyecto tiene tres pestañas.** **Resumen**: cómo va el proyecto. **Trabajo**: todo lo registrado, con los botones para añadir. **Equipo**: el cliente, quién dirige el proyecto, los miembros y los proveedores. En una pantalla ancha, la página se abre junto a la lista.
 
 <p><img src="images/user-invoicing-project-overview.es.b74cb7135.jpg" width="280"></p>
 
@@ -8832,6 +8832,9 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 - Una entrada cuya factura se anuló o se abonó por completo no cuenta como venta. La página dice cuántas hay.
 - La **Cronología** muestra lo que viene después y lo último que se hizo. **Todo el trabajo** abre la pestaña **Trabajo**.
 - En la pestaña **Trabajo**, toque **+ Tiempo**, **+ Venta**, **+ Compra**, **+ Persona** o **+ Evento**. El proyecto ya está elegido. En mitad de su jornada, toque un trabajo en el [Calendario](https://fdittgen-png.github.io/deskilo/#/calendar): su proyecto se abre en esta pestaña, donde está ese trabajo.
+- **Quién hace qué.** En cuanto la empresa tiene varios miembros activos, un evento y un tiempo dicen quién lo hace. Un evento abierto que no hace nadie dice **nadie todavía**. En el formulario, el campo se llama **Quién lo hace**; con **Asignar** usted da un evento a otra persona.
+- **Hecho** guarda en un evento el día en que se hizo; **Reabrir** lo deshace.
+- En la pestaña **Equipo**, **Añadir al equipo** incorpora a un miembro o a un proveedor, con lo que hace. Un proveedor no recibe una cuenta por ello. Quien puede hacer pedidos abre un **Nuevo pedido de compra** desde la ficha de un proveedor del equipo; el proveedor ya está elegido.
 - Para facturar un proyecto, toque **Facturar tiempo y ventas** en la parte superior del resumen. El tiempo y las ventas aún sin facturar van a un solo borrador, también los de fecha posterior a hoy; un evento programado no. Revise y emita el borrador como cualquier factura. Nada se factura dos veces.
 - Escriba un tiempo como lo dice: «2 d», «7,5 h», «1:30» o «90 min». Un día son ocho horas, y el campo muestra cómo lo leyó, por ejemplo «2 días = 16 h». Un número solo son horas.
 - Cuando el trabajo lo hace un autónomo, elija el proveedor y escriba el **Coste sin IVA / h** junto a su precio. Empieza con lo último que pidió ese proveedor en este proyecto o, si no, en otro.
