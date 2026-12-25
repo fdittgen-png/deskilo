@@ -9,6 +9,7 @@ import 'dart:typed_data';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/files/file_drop_backend.dart';
 import 'package:deskilo/core/files/file_picker.dart';
+import 'package:deskilo/core/files/file_saver.dart';
 import 'package:deskilo/core/files/picked_file_limits.dart';
 import 'package:deskilo/features/stock/domain/workspace_units.dart';
 import 'package:deskilo/features/stock/providers/workspace_units_providers.dart';
@@ -102,16 +103,19 @@ Uint8List _threeCustomers() => Uint8List.fromList(
   ]),
 );
 
-/// The page of a person with the right for customers alone. The picker hands over [files] one after the other.
+/// The page of a person with the right for customers alone. The picker hands over [files] one after the other, and
+/// saving a file ends as [saves] say, one after the other.
 Future<_Server> _open(
   WidgetTester tester, {
   Size size = _phone,
   List<(String, Uint8List)> files = const [],
   FakeFileDrop? drop,
   int? maxBytes,
+  List<SaveOutcome> saves = const [],
 }) async {
   final server = _Server();
   final left = [...files];
+  final outcomes = [...saves];
   await pumpApp(
     tester,
     null,
@@ -128,6 +132,8 @@ Future<_Server> _open(
         final (name, bytes) = left.removeAt(0);
         return FakeDroppedFile(name, bytes: bytes);
       }),
+      fileDeliveryModeProvider.overrideWithValue(FileDeliveryMode.direct),
+      typedFileSaverProvider.overrideWithValue(({required bytes, required fileName}) async => outcomes.removeAt(0)),
       if (maxBytes != null) pickedFileLimitProvider(PickedFileKind.takeOn).overrideWithValue(maxBytes),
       ...?drop?.overrides(),
     ],
@@ -263,6 +269,45 @@ void main() {
       await _press(tester, _other);
       expect(find.text('Customers, 3 lines'), findsOneWidget, reason: 'the next file stands in the same task');
       expect(server.staged, isEmpty);
+    });
+  }
+
+  for (final size in [_phone, _desk]) {
+    testWidgets('${size.width}: what became of the template stands inside the task, on the card it is a notice', (
+      tester,
+    ) async {
+      await _open(
+        tester,
+        size: size,
+        files: [('empty.csv', _csv('$key;$company\n')), ('customers.xlsx', _threeCustomers())],
+        saves: const [SavedFile('first.xlsx'), SaveFailed(SaveFailure.noStorage), SavedFile('second.xlsx')],
+      );
+      await _press(tester, _template);
+      expect(find.widgetWithText(SnackBar, _en.commonSavedTo('first.xlsx')), findsOneWidget);
+      ScaffoldMessenger.of(tester.element(find.byType(Scaffold).first)).clearSnackBars();
+      await tester.pumpAndSettle();
+
+      await _choose(tester);
+      final task = find.byWidgetPredicate((w) => w is TakeOnFileTask);
+      final button = find.descendant(of: task, matching: find.byKey(_template));
+      final refused = _en.fileSaveFailedBecause(_en.fileSaveFailureNoStorage);
+      final red = Theme.of(tester.element(task)).colorScheme.error;
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      expect(_texts(tester), ['empty.csv', _en.takeOnNoLines, refused]);
+      expect(tester.widget<Text>(_inTask(find.text(refused))).style?.color, red);
+      expect(find.byType(SnackBar), findsNothing);
+
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      final saved = _en.commonSavedTo('second.xlsx');
+      expect(_texts(tester), ['empty.csv', _en.takeOnNoLines, saved]);
+      expect(tester.widget<Text>(_inTask(find.text(saved))).style?.color, isNot(red));
+      expect(find.byType(SnackBar), findsNothing);
+
+      await _press(tester, _other);
+      expect(find.text('Customers, 3 lines'), findsOneWidget);
+      expect(find.text(saved), findsNothing, reason: 'it was about the file before');
     });
   }
 

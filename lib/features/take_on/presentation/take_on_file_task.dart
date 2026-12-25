@@ -5,6 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/failure/problem_report.dart';
+import '../../../core/files/file_delivery.dart';
+import '../../../core/files/file_delivery_notice.dart';
+import '../../../core/files/file_saver.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/realtime/saved_to.dart';
@@ -75,6 +78,9 @@ class _TakeOnFileTaskState extends ConsumerState<TakeOnFileTask> {
   /// Why handing over stopped, or null.
   String? _stopped;
 
+  /// What became of the template that was asked for here, or null.
+  FileDelivery? _template;
+
   /// Puts another file in the place of this one. The one that is shown stays when none is chosen.
   Future<void> _chooseOther() async {
     final next = await widget.chooseOther();
@@ -82,6 +88,7 @@ class _TakeOnFileTaskState extends ConsumerState<TakeOnFileTask> {
     setState(() {
       _choice = next;
       _stopped = null;
+      _template = null;
     });
   }
 
@@ -141,18 +148,17 @@ class _TakeOnFileTaskState extends ConsumerState<TakeOnFileTask> {
               ],
               TakeOnChoiceUnreadable() => [_Said((text: l10n.fileReadRefusedUnreadable, about: const []))],
             },
-            if (_stopped case final stopped?)
-              Semantics(
-                liveRegion: true,
-                child: Padding(
-                  padding: const EdgeInsets.only(top: AppSpacing.md),
-                  child: Text(
-                    stopped,
-                    key: const ValueKey('take-on-stopped'),
-                    style: TextStyle(color: theme.colorScheme.error),
-                  ),
+            if (_stopped case final stopped?) _Outcome(stopped, key: const ValueKey('take-on-stopped'), failed: true),
+            if (_template case final delivery?)
+              if (fileDeliveryText(l10n, delivery) case final said?)
+                _Outcome(
+                  said,
+                  key: const ValueKey('take-on-template-said'),
+                  failed: switch (delivery) {
+                    LocalSave(outcome: SaveFailed()) || DeliveryFailed() => true,
+                    _ => false,
+                  },
                 ),
-              ),
           ],
         ),
         actions: switch (choice) {
@@ -165,7 +171,14 @@ class _TakeOnFileTaskState extends ConsumerState<TakeOnFileTask> {
               onPressed: () => _handOver(file),
             ),
           ],
-          _ => [TakeOnTemplateButton(kind: widget.kind, workspaceId: widget.workspaceId), other],
+          _ => [
+            TakeOnTemplateButton(
+              kind: widget.kind,
+              workspaceId: widget.workspaceId,
+              onDelivered: (delivery) => setState(() => _template = delivery),
+            ),
+            other,
+          ],
         },
       ),
     );
@@ -193,6 +206,24 @@ class _TakeOnFileTaskState extends ConsumerState<TakeOnFileTask> {
         ),
     ];
   }
+}
+
+/// What became of something the person asked for in the task, read out when it comes; in the error colour when it
+/// [failed].
+class _Outcome extends StatelessWidget {
+  const _Outcome(this.text, {required this.failed, super.key});
+
+  final String text;
+  final bool failed;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    liveRegion: true,
+    child: Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.md),
+      child: Text(text, style: failed ? TextStyle(color: Theme.of(context).colorScheme.error) : null),
+    ),
+  );
 }
 
 /// One sentence about a file that cannot be read, with the cells, columns or sheets it is about below it.

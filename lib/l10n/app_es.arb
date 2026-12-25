@@ -33978,7 +33978,7 @@
   "takeOnNotReached": "Se perdió la conexión. Inténtelo de nuevo: continúa donde se detuvo y nada se importa dos veces.",
   "takeOnNotYet": "Todavía no se ha importado nada.",
   "takeOnNotYetAfter": "{parts}. Todavía no se ha importado nada.",
-  "takeOnNothingLost": "Se perdió la conexión, pero nada de lo hecho. Continúe: sigue donde se detuvo y nada se importa dos veces.",
+  "takeOnNothingLost": "Se cortó la conexión, pero no se ha perdido nada. Continúe: sigue donde se detuvo y nada se importa dos veces.",
   "takeOnOldOrLocked": "Este archivo tiene contraseña o es de Excel 2003 o anterior. Ábralo en su hoja de cálculo, quite la contraseña, guárdelo como libro de Excel (.xlsx) y elija ese archivo.",
   "takeOnOpenQuote": "En la fila {row} se abren unas comillas que nunca se cierran, y lo que sigue no se puede separar. Bórrelas o añada las que faltan, guarde el archivo y elíjalo de nuevo.",
   "takeOnReadDecimals": "{count, plural, one{{example} ({place}) se lee como un número con tres decimales, según su formato de números.} other{{shown} números están escritos como {example} ({place}). Se leen según su formato de números, con tres decimales.}} Si no es correcto, guarde la tabla como libro de Excel (.xlsx) y elija ese archivo.",

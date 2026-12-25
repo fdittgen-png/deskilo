@@ -63884,7 +63884,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get takeOnNothingLost =>
-      'Se perdió la conexión, pero nada de lo hecho. Continúe: sigue donde se detuvo y nada se importa dos veces.';
+      'Se cortó la conexión, pero no se ha perdido nada. Continúe: sigue donde se detuvo y nada se importa dos veces.';
 
   @override
   String get takeOnOldOrLocked =>

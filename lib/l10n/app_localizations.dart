@@ -97476,7 +97476,7 @@ abstract class AppLocalizations {
   /// the connection was lost while a file was checked or added; the button Go on stands below
   ///
   /// In en, this message translates to:
-  /// **'The connection was lost, but nothing that was done. Go on: it continues where it stopped, and nothing is added twice.'**
+  /// **'The connection dropped, but nothing is lost. Go on: it continues where it stopped, and nothing is added twice.'**
   String get takeOnNothingLost;
 
   /// a chosen workbook is of Excel 2003 or older, or has a password

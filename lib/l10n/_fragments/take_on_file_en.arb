@@ -154,7 +154,7 @@
   "@takeOnNotYet": {
     "description": "a file is checked and nothing is written"
   },
-  "takeOnNothingLost": "The connection was lost, but nothing that was done. Go on: it continues where it stopped, and nothing is added twice.",
+  "takeOnNothingLost": "The connection dropped, but nothing is lost. Go on: it continues where it stopped, and nothing is added twice.",
   "@takeOnNothingLost": {
     "description": "the connection was lost while a file was checked or added; the button Go on stands below"
   },

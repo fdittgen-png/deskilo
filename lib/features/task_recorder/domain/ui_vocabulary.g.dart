@@ -6735,6 +6735,7 @@ const Set<String> uiKeys = {
   'take-on-show',
   'take-on-standing',
   'take-on-stopped',
+  'take-on-template-said',
   'task-body',
   'task-dialog',
   'task-first-text',

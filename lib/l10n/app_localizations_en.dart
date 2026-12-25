@@ -63400,7 +63400,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get takeOnNothingLost =>
-      'The connection was lost, but nothing that was done. Go on: it continues where it stopped, and nothing is added twice.';
+      'The connection dropped, but nothing is lost. Go on: it continues where it stopped, and nothing is added twice.';
 
   @override
   String get takeOnOldOrLocked =>
