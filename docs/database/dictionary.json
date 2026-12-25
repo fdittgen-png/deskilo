@@ -4,13 +4,13 @@
             "enums": 0,
             "views": 0,
             "tables": 468,
-            "columns": 7569,
+            "columns": 7571,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1293
+            "foreignKeys": 1294
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "a5f14591884325301ead4f85eaedfb0c4282c82ddae335a4d781979231fdcf89",
+        "checksum": "046d613db141259a82268da03cd71818d85a527fa8598cbfa6c3cc7acfd5542a",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1391,
+        "schemaMarker": 1393,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -73255,6 +73255,20 @@
                     "type": "numeric(14,4)",
                     "notNull": false,
                     "position": 20
+                },
+                {
+                    "name": "worker",
+                    "type": "uuid",
+                    "comment": "The member of the business who does the work, or who is on the team; being named gives no right.",
+                    "notNull": false,
+                    "position": 21
+                },
+                {
+                    "name": "done_on",
+                    "type": "date",
+                    "comment": "The day an event was done; empty while it is open.",
+                    "notNull": false,
+                    "position": 22
                 }
             ],
             "indexes": [
@@ -73264,6 +73278,13 @@
                     "unique": false,
                     "primary": false,
                     "definition": "CREATE INDEX project_entries_by_project ON public.project_entries USING btree (workspace_id, project)"
+                },
+                {
+                    "name": "project_entries_by_worker",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX project_entries_by_worker ON public.project_entries USING btree (workspace_id, worker) WHERE (worker IS NOT NULL)"
                 },
                 {
                     "name": "project_entries_pkey",
@@ -73298,18 +73319,6 @@
                     ]
                 },
                 {
-                    "name": "project_entries_check",
-                    "type": "check",
-                    "columns": [
-                        "kind",
-                        "supplier"
-                    ],
-                    "inherited": false,
-                    "validated": true,
-                    "deferrable": false,
-                    "definition": "CHECK (((kind <> ALL (ARRAY['Partner'::text, 'Purchase'::text])) OR (supplier IS NOT NULL)))"
-                },
-                {
                     "name": "project_entries_check1",
                     "type": "check",
                     "columns": [
@@ -73320,19 +73329,6 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((kind <> ALL (ARRAY['Time'::text, 'Sale'::text])) OR (sell IS NOT NULL)))"
-                },
-                {
-                    "name": "project_entries_check3",
-                    "type": "check",
-                    "columns": [
-                        "kind",
-                        "at_time",
-                        "supplier"
-                    ],
-                    "inherited": false,
-                    "validated": true,
-                    "deferrable": false,
-                    "definition": "CHECK (((kind <> 'Event'::text) OR ((at_time IS NOT NULL) AND (supplier IS NULL))))"
                 },
                 {
                     "name": "project_entries_check4",
@@ -73379,6 +73375,30 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((cost_net > (0)::numeric))"
+                },
+                {
+                    "name": "project_entries_event_done",
+                    "type": "check",
+                    "columns": [
+                        "kind",
+                        "done_on"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((kind = 'Event'::text) OR (done_on IS NULL)))"
+                },
+                {
+                    "name": "project_entries_event_supplier",
+                    "type": "check",
+                    "columns": [
+                        "kind",
+                        "supplier"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((kind <> 'Event'::text) OR (supplier IS NULL)))"
                 },
                 {
                     "name": "project_entries_invoice_fkey",
@@ -73449,6 +73469,18 @@
                     "definition": "CHECK (((kind <> ALL (ARRAY['Partner'::text, 'Event'::text])) OR (cost_net IS NULL)))"
                 },
                 {
+                    "name": "project_entries_no_worker",
+                    "type": "check",
+                    "columns": [
+                        "kind",
+                        "worker"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((kind <> ALL (ARRAY['Sale'::text, 'Purchase'::text])) OR (worker IS NULL)))"
+                },
+                {
                     "name": "project_entries_one_cost",
                     "type": "check",
                     "columns": [
@@ -73463,6 +73495,31 @@
                     "definition": "CHECK (((kind <> ALL (ARRAY['Purchase'::text, 'Time'::text, 'Sale'::text])) OR (num_nonnulls(cost, cost_net) =\nCASE\n    WHEN (supplier IS NULL) THEN 0\n    ELSE 1\nEND)))"
                 },
                 {
+                    "name": "project_entries_one_doer",
+                    "type": "check",
+                    "columns": [
+                        "supplier",
+                        "worker"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((supplier IS NULL) OR (worker IS NULL)))"
+                },
+                {
+                    "name": "project_entries_one_partner",
+                    "type": "check",
+                    "columns": [
+                        "kind",
+                        "supplier",
+                        "worker"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((kind <> 'Partner'::text) OR (supplier IS NOT NULL) OR (worker IS NOT NULL)))"
+                },
+                {
                     "name": "project_entries_pkey",
                     "type": "primary key",
                     "columns": [
@@ -73472,6 +73529,18 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "project_entries_purchase_supplier",
+                    "type": "check",
+                    "columns": [
+                        "kind",
+                        "supplier"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((kind <> 'Purchase'::text) OR (supplier IS NOT NULL)))"
                 },
                 {
                     "name": "project_entries_sell_check",
@@ -73500,6 +73569,31 @@
                     "definition": "FOREIGN KEY (workspace_id, project) REFERENCES freelance_projects(workspace_id, id)",
                     "references": {
                         "table": "freelance_projects",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "project_entries_workspace_id_worker_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "worker"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, worker) REFERENCES members(workspace_id, id)",
+                    "references": {
+                        "table": "members",
                         "schema": "public",
                         "columns": [
                             "workspace_id",
