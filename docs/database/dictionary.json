@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 466,
-            "columns": 7527,
+            "tables": 467,
+            "columns": 7549,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1288
+            "foreignKeys": 1290
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "525f744a4521c36b82d7f19c4aa26624d80ce368ad02f4f090d6e05ded0a18d9",
+        "checksum": "fce8a70c0a3d6deea4b96d14ecbd716df0c00d4d944c8136d2bc5928f36359b7",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1383,
+        "schemaMarker": 1386,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -18661,7 +18661,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text, 'take_on_stage'::text])))"
+                    "definition": "CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text, 'take_on_stage'::text, 'project_create'::text, 'project_add'::text, 'project_convert'::text, 'project_invoice'::text])))"
                 },
                 {
                     "name": "command_request_pkey",
@@ -35101,19 +35101,19 @@
                 {
                     "name": "syntax",
                     "type": "text",
-                    "notNull": true,
+                    "notNull": false,
                     "position": 3
                 },
                 {
                     "name": "document_hash",
                     "type": "text",
-                    "notNull": true,
+                    "notNull": false,
                     "position": 4
                 },
                 {
                     "name": "source_xml",
                     "type": "text",
-                    "notNull": true,
+                    "notNull": false,
                     "position": 5
                 },
                 {
@@ -35260,6 +35260,71 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 28
+                },
+                {
+                    "name": "origin",
+                    "type": "text",
+                    "comment": "How the entry came first: 'file' (uploaded, or from the platform) or 'linked' (from a linked business). With a source_invoice_id and an original it came both ways.",
+                    "default": "'file'::text",
+                    "notNull": true,
+                    "position": 29
+                },
+                {
+                    "name": "source_invoice_id",
+                    "type": "uuid",
+                    "comment": "The invoice at the seller. No foreign key: the seller's rows live and go without this one.",
+                    "notNull": false,
+                    "position": 30
+                },
+                {
+                    "name": "link_id",
+                    "type": "uuid",
+                    "comment": "The link of this business's supplier to the seller (party_links) at the delivery. No foreign key, for the same reason.",
+                    "notNull": false,
+                    "position": 31
+                },
+                {
+                    "name": "lines",
+                    "type": "jsonb",
+                    "comment": "The lines as issued: kind, text, item_code, quantity, unit, unit_price (net), discount, vat_percent, net_cents, tax_cents, supply ('goods' or 'service').",
+                    "notNull": false,
+                    "position": 32
+                },
+                {
+                    "name": "pay_to",
+                    "type": "jsonb",
+                    "comment": "The account the invoice asks to pay to, as it was issued.",
+                    "notNull": false,
+                    "position": 33
+                },
+                {
+                    "name": "credited_number",
+                    "type": "text",
+                    "comment": "Of a credit note: the number of the invoice it lowers.",
+                    "notNull": false,
+                    "position": 34
+                },
+                {
+                    "name": "credited_invoice_id",
+                    "type": "uuid",
+                    "comment": "Of a credit note: that invoice at the seller, the source_invoice_id of its entry here.",
+                    "notNull": false,
+                    "position": 35
+                },
+                {
+                    "name": "order_reference",
+                    "type": "text",
+                    "comment": "The order or the reference of the buyer that the invoice states.",
+                    "notNull": false,
+                    "position": 36
+                },
+                {
+                    "name": "check_reasons",
+                    "type": "text[]",
+                    "comment": "What a person has to look at: 'same_number' (an earlier entry has the number, and it is not known to be the same invoice), 'tax_number' (the invoice states another tax number than the supplier's record), 'pay_to' (the file and the invoice of the linked business do not name the same account).",
+                    "default": "'{}'::text[]",
+                    "notNull": true,
+                    "position": 37
                 }
             ],
             "indexes": [
@@ -35269,6 +35334,13 @@
                     "unique": true,
                     "primary": false,
                     "definition": "CREATE UNIQUE INDEX einvoice_inbox_one_per_expense ON public.einvoice_inbox USING btree (matched_event_id) WHERE (matched_event_id IS NOT NULL)"
+                },
+                {
+                    "name": "einvoice_inbox_one_per_source",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX einvoice_inbox_one_per_source ON public.einvoice_inbox USING btree (workspace_id, source_invoice_id) WHERE (source_invoice_id IS NOT NULL)"
                 },
                 {
                     "name": "einvoice_inbox_pkey",
@@ -35301,18 +35373,6 @@
             ],
             "constraints": [
                 {
-                    "name": "einvoice_inbox_check",
-                    "type": "check",
-                    "columns": [
-                        "status",
-                        "matched_event_id"
-                    ],
-                    "inherited": false,
-                    "validated": true,
-                    "deferrable": false,
-                    "definition": "CHECK (((status = 'matched'::text) = (matched_event_id IS NOT NULL)))"
-                },
-                {
                     "name": "einvoice_inbox_check1",
                     "type": "check",
                     "columns": [
@@ -35323,6 +35383,28 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((status = 'received'::text) = (decided_at IS NULL)))"
+                },
+                {
+                    "name": "einvoice_inbox_check_reasons_check",
+                    "type": "check",
+                    "columns": [
+                        "check_reasons"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((check_reasons <@ ARRAY['same_number'::text, 'tax_number'::text, 'pay_to'::text]))"
+                },
+                {
+                    "name": "einvoice_inbox_credited_number_check",
+                    "type": "check",
+                    "columns": [
+                        "credited_number"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(credited_number) <= 200))"
                 },
                 {
                     "name": "einvoice_inbox_currency_check",
@@ -35381,6 +35463,20 @@
                     "definition": "CHECK (((char_length(document_type) >= 1) AND (char_length(document_type) <= 10)))"
                 },
                 {
+                    "name": "einvoice_inbox_file_has_original",
+                    "type": "check",
+                    "columns": [
+                        "origin",
+                        "source_xml",
+                        "syntax",
+                        "document_hash"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((origin <> 'file'::text) OR ((source_xml IS NOT NULL) AND (syntax IS NOT NULL) AND (document_hash IS NOT NULL))))"
+                },
+                {
                     "name": "einvoice_inbox_invoice_number_check",
                     "type": "check",
                     "columns": [
@@ -35390,6 +35486,44 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((char_length(invoice_number) >= 1) AND (char_length(invoice_number) <= 200)))"
+                },
+                {
+                    "name": "einvoice_inbox_lines_check",
+                    "type": "check",
+                    "columns": [
+                        "lines"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((jsonb_typeof(lines) = 'array'::text))"
+                },
+                {
+                    "name": "einvoice_inbox_linked_has_source",
+                    "type": "check",
+                    "columns": [
+                        "origin",
+                        "source_invoice_id",
+                        "link_id",
+                        "lines"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((origin <> 'linked'::text) OR ((source_invoice_id IS NOT NULL) AND (link_id IS NOT NULL) AND (lines IS NOT NULL))))"
+                },
+                {
+                    "name": "einvoice_inbox_matched_by",
+                    "type": "check",
+                    "columns": [
+                        "matched_event_id",
+                        "status",
+                        "source_invoice_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((((matched_event_id IS NULL) OR (status = 'matched'::text)) AND ((status <> 'matched'::text) OR (matched_event_id IS NOT NULL) OR (source_invoice_id IS NOT NULL))))"
                 },
                 {
                     "name": "einvoice_inbox_matched_event_id_fkey",
@@ -35413,6 +35547,52 @@
                     },
                     "onDeleteColumns": [
                     ]
+                },
+                {
+                    "name": "einvoice_inbox_order_reference_check",
+                    "type": "check",
+                    "columns": [
+                        "order_reference"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(order_reference) <= 120))"
+                },
+                {
+                    "name": "einvoice_inbox_origin_check",
+                    "type": "check",
+                    "columns": [
+                        "origin"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((origin = ANY (ARRAY['file'::text, 'linked'::text])))"
+                },
+                {
+                    "name": "einvoice_inbox_original_whole",
+                    "type": "check",
+                    "columns": [
+                        "source_xml",
+                        "document_hash",
+                        "syntax"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((((source_xml IS NULL) = (document_hash IS NULL)) AND ((source_xml IS NULL) = (syntax IS NULL))))"
+                },
+                {
+                    "name": "einvoice_inbox_pay_to_check",
+                    "type": "check",
+                    "columns": [
+                        "pay_to"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((jsonb_typeof(pay_to) = 'object'::text))"
                 },
                 {
                     "name": "einvoice_inbox_pkey",
@@ -40280,7 +40460,7 @@
                 },
                 {
                     "name": "budget",
-                    "type": "numeric(14,2)",
+                    "type": "numeric(16,4)",
                     "notNull": false,
                     "position": 9
                 },
@@ -45718,6 +45898,220 @@
                     },
                     "onDeleteColumns": [
                     ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "invoice_link_deliveries",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "invoice_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "link_id",
+                    "type": "uuid",
+                    "comment": "The customer's link (billing_party_links) it was delivered by.",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "request_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "delivered_at",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                }
+            ],
+            "comment": "Which invoices reached a linked customer, and when: written by deliver_linked_invoice_v1, says nothing of what the customer did.",
+            "indexes": [
+                {
+                    "name": "invoice_link_deliveries_invoice_id_link_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX invoice_link_deliveries_invoice_id_link_id_key ON public.invoice_link_deliveries USING btree (invoice_id, link_id)"
+                },
+                {
+                    "name": "invoice_link_deliveries_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX invoice_link_deliveries_pkey ON public.invoice_link_deliveries USING btree (id)"
+                },
+                {
+                    "name": "invoice_link_deliveries_workspace_id_request_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX invoice_link_deliveries_workspace_id_request_id_key ON public.invoice_link_deliveries USING btree (workspace_id, request_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "invoice_link_deliveries_invoice_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "invoice_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (invoice_id) REFERENCES invoices(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "invoices",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "invoice_link_deliveries_invoice_id_link_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "invoice_id",
+                        "link_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (invoice_id, link_id)"
+                },
+                {
+                    "name": "invoice_link_deliveries_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "invoice_link_deliveries_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "invoice_link_deliveries_workspace_id_request_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "request_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, request_id)"
                 },
                 {
                     "name": "system_columns_order",
@@ -72690,13 +73084,13 @@
                 },
                 {
                     "name": "sell",
-                    "type": "numeric(12,2)",
+                    "type": "numeric(14,4)",
                     "notNull": false,
                     "position": 10
                 },
                 {
                     "name": "cost",
-                    "type": "numeric(12,2)",
+                    "type": "numeric(14,4)",
                     "notNull": false,
                     "position": 11
                 },
@@ -72752,7 +73146,7 @@
                 },
                 {
                     "name": "cost_net",
-                    "type": "numeric(12,2)",
+                    "type": "numeric(14,4)",
                     "notNull": false,
                     "position": 20
                 }
@@ -80178,6 +80572,12 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 15
+                },
+                {
+                    "name": "linked_after_draft",
+                    "type": "boolean",
+                    "notNull": false,
+                    "position": 16
                 }
             ],
             "indexes": [
