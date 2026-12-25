@@ -39,8 +39,8 @@ begin
   -- no other business of the project is read or counted here (rolled back)
   update public.einvoice_receive_states set receiving = false;
   delete from public.push_config;
-  update vault.secrets set name = name || '_hidden_' || gen_random_uuid() where name = 'deskilo_einvoice_receive_secret';
-  delete from net.http_request_queue;
+  perform vault.update_secret(id, new_name => name || '_test_hidden_' || gen_random_uuid()::text)
+     from vault.secrets where name = 'deskilo_einvoice_receive_secret';
 end;
 $seed$;
 
@@ -98,9 +98,15 @@ exception when sqlstate 'DKI14' then
 end
 $f$;
 
+-- The calls that wait for this function, with the secret each carries; null when there is none. Other calls are not counted.
+create or replace function pg_temp.posted() returns jsonb language sql as $f$
+  select jsonb_agg(jsonb_build_array(q.url, q.headers ->> 'x-deskilo-receive-secret')) from net.http_request_queue q
+   where q.url like '%/receive-e-invoice'
+$f$;
+
 -- ── the schedule while nobody receives ──
 select is(public.einvoice_receive_tick(), 'idle', 'nobody has receiving on: the schedule does nothing');
-select is((select count(*)::int from net.http_request_queue), 0, 'and posts nothing');
+select is(pg_temp.posted(), null, 'and posts nothing');
 select is((select count(*)::int from public.einvoice_receive_states where workspace_id in (pg_temp.u(11), pg_temp.u(12), pg_temp.u(13))), 0,
   'and writes no row');
 
@@ -134,11 +140,11 @@ select pg_temp.as_user(1);
 select is(public.einvoice_receive_tick(), 'not_configured', 'without the functions URL and the secret nothing is posted');
 insert into public.push_config (id, functions_url, anon_key) values (true, 'https://functions.example.test', 'public-test-key');
 select is(public.einvoice_receive_tick(), 'not_configured', 'nor without the secret');
-select is((select count(*)::int from net.http_request_queue), 0, 'nothing went out');
+select is(pg_temp.posted(), null, 'nothing went out');
 select ok((pg_temp.state()).last_error is null and (pg_temp.state()).last_attempt_at is null, 'and the business sees no error');
 select vault.create_secret('test-only-receive', 'deskilo_einvoice_receive_secret');
 select is(public.einvoice_receive_tick(), 'posted', 'with both it posts');
-select is((select jsonb_agg(jsonb_build_array(q.url, q.headers ->> 'x-deskilo-receive-secret')) from net.http_request_queue q),
+select is(pg_temp.posted(),
   '[["https://functions.example.test/receive-e-invoice", "test-only-receive"]]'::jsonb, 'once, to receive-e-invoice, with the secret');
 
 -- ── the claim and the lease ──
