@@ -489,11 +489,13 @@ revoke execute on function public.einvoice_entry_accounts(public.einvoice_inbox)
 -- front of them. Null on a link made before this was noted; the time of the approval tells it then.
 alter table public.purchase_sources add column linked_after_draft boolean;
 
--- What a person is told of the account to pay to: 'none' (the bill names none), 'first' (no decided bill of this supplier
--- names one), 'same' or 'changed' against the last decided bill of the supplier that names one. Decided is a bill whose entry
--- is matched, or was in its purchase when that was handed in, which is approved now, and is not rejected. A link that is not
--- marked counts when it is no later than the approval, and not when no time of that is known. The last is the one of the latest day, and where that day has several, it is compared with each. 'same' is said when every account the entry names is one that bill named, whichever of
--- the two has a file; one more, or another bank, is 'changed', and so is an entry marked 'pay_to'.
+-- What a person is told of the account to pay to: 'none' (the bill names none), 'first' (no decided bill of this
+-- supplier names one), 'same' or 'changed' against the last decided bill of the supplier that names one. Decided is a
+-- bill whose entry is matched, or was in its purchase when that was handed in, which is approved now, and is not
+-- rejected. A link that is not marked counts when it is no later than the approval, and not when no time of that is
+-- known. The last is the one of the latest day, and where that day has several, it is compared with each. 'same' is
+-- said when every account the entry names is one that bill named, whichever of the two has a file; one more, or
+-- another bank, is 'changed', and so is an entry marked 'pay_to'.
 create or replace function public.einvoice_account_to_pay(p_entry public.einvoice_inbox)
 returns text language plpgsql stable security definer set search_path = '' as $fn$
 declare
@@ -682,9 +684,9 @@ revoke execute on function public.einvoice_entry_follow_approval() from public, 
 create trigger einvoice_entry_follow_approval after update of state on public.purchase_documents
   for each row when (new.state = 'approved' and old.state <> 'approved') execute function public.einvoice_entry_follow_approval();
 
--- Linking an entry to a purchase that is no draft any more is noted on the link. With one approved before, a delivered entry is
--- matched when the person who links may decide it, in their name; otherwise it stays received. It runs before the row is written, so that a second person
--- who links the same again decides it.
+-- Linking an entry to a purchase that is no draft any more is noted on the link. With one approved before, a
+-- delivered entry is matched when the person who links may decide it, in their name; otherwise it stays received. It
+-- runs before the row is written, so that a second person who links the same again decides it.
 create or replace function public.einvoice_entry_follow_link()
 returns trigger language plpgsql security definer set search_path = '' as $fn$
 declare
@@ -770,4 +772,4 @@ insert into public.export_tables (table_name, required_permission) values
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1381);
+select public.set_deskilo_schema_version(1385);
