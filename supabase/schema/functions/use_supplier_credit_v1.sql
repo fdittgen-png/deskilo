@@ -12,7 +12,6 @@ declare
   v_done jsonb;
   c public.purchase_supplier_credits;
   o public.purchase_obligations;
-  v_units bigint;
   v_most bigint;
   v_alloc uuid;
   v_result jsonb;
@@ -46,9 +45,7 @@ begin
   if o.state <> 'open' then
     perform public.refuse('DKD01', jsonb_build_object('state', o.state), 'this payable is not open');
   end if;
-  v_units := coalesce((public.setting_value(p_workspace_id, 'purchase.payment_checker_from_units') #>> '{}')::bigint, 0);
-  if v_units > 0
-     and o.amount_cents >= v_units * power(10, public.currency_minor_digits((select w.currency_code from public.workspaces w where w.id = p_workspace_id)))::bigint
+  if public.purchase_needs_other_payer(o, v_me)
      and exists (select 1 from public.purchase_documents pd where pd.id = o.purchase_id and pd.decided_by_member_id = v_me) then
     v_rule := public.may_decide_own(p_workspace_id, 'recordOutgoingPayments', v_me);
     if v_rule is null then

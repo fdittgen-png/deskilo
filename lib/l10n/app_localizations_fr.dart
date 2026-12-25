@@ -53064,11 +53064,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingHintPurchasePaymentChecker =>
-      'Un paiement d\'au moins ce montant ne peut pas être enregistré par la personne qui a approuvé la facture qu\'il règle. 0 désactive la règle.';
+      'Un paiement d\'au moins ce montant ne peut pas être enregistré par la personne qui a approuvé la facture qu\'il règle. Un montant dans une autre devise compte au taux de change qu\'une autre personne a enregistré pour lui ; sinon, une autre personne enregistre le paiement. 0 désactive la règle.';
 
   @override
   String get settingHintPurchaseSingleApproval =>
-      'En dessous de ce montant, une personne qui en a le droit peut décider de ce qui est à elle : approuver une facture fournisseur qu\'elle a saisie ou envoyée, la débloquer quand elle est bloquée, appliquer un avoir qu\'elle a saisi, et payer, compenser ou annuler le paiement de son propre remboursement. Hors approbation d\'une facture, seuls les montants dans la devise de l\'entreprise sont mesurés. 0 conserve la règle selon laquelle une autre personne décide. Refuser la sienne demande toujours une autre personne. La seule personne qui peut décider n\'est pas retenue par cette règle ; chacune de ces décisions est enregistrée.';
+      'En dessous de ce montant, une personne qui en a le droit peut décider de ce qui est à elle : approuver une facture fournisseur qu\'elle a saisie ou envoyée, la débloquer quand elle est bloquée, appliquer un avoir qu\'elle a saisi, et payer, compenser ou annuler le paiement de son propre remboursement. Un montant dans une autre devise compte au taux de change qu\'une autre personne a enregistré pour lui ; sinon, une autre personne décide. 0 conserve la règle selon laquelle une autre personne décide. Refuser la sienne demande toujours une autre personne. La seule personne qui peut décider n\'est pas retenue par cette règle ; chacune de ces décisions est enregistrée.';
 
   @override
   String get settingHintPurchaseSupplierLookupPerMinute =>
