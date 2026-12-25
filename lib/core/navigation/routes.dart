@@ -242,7 +242,7 @@ abstract final class Routes {
   static String invoice(String id) => '/invoices/$id';
 
   /// The page of the purchase document [id]: a supplier's bill, a credit note or a receipt.
-  static String purchase(String id) => '$moneyPurchases/doc/${Uri.encodeComponent(id)}';
+  static String purchase(String id) => '/money/purchases/doc/${Uri.encodeComponent(id)}';
 
   /// The payments of [customerId] that wait for an invoice.
   static String paymentsToMatch(String customerId) => '/invoices/to-match/$customerId';
