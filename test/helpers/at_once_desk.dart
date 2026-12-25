@@ -37,6 +37,9 @@ class LosingOrders extends FakeCustomerOrderRepository {
   /// The commands that were carried out.
   final done = <String>[];
 
+  /// The service dates the invoices were prepared with.
+  final serviceDates = <DateTime>[];
+
   Future<T> _answer<T>(String command, Future<T> Function() act) async {
     final value = await act();
     done.add(command);
@@ -66,6 +69,7 @@ class LosingOrders extends FakeCustomerOrderRepository {
     required DateTime serviceDate,
     required DateTime dueOn,
   }) async {
+    serviceDates.add(serviceDate);
     final prep = await super.prepareInvoice(workspaceId, orderId, serviceDate: serviceDate, dueOn: dueOn);
     return QuoteConversionPrep(
       draftRevision: prep.draftRevision,
@@ -150,7 +154,12 @@ class LosingDeliveries implements GoodsDeliveryPort {
       }
     }
     final replayed = made.containsKey(requestId);
-    final delivery = made[requestId] ??= GoodsDelivery(id: 'd${made.length + 1}', deliveredAt: AtOnceDesk.day, lines: lines);
+    final delivery = made[requestId] ??= GoodsDelivery(
+      id: 'd${made.length + 1}',
+      deliveredAt: AtOnceDesk.day,
+      deliveredOn: extras.day,
+      lines: lines,
+    );
     if (lose) {
       lose = false;
       throw _lost;

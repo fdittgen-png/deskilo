@@ -180,9 +180,16 @@ class DeliverAndInvoice {
     return null;
   }
 
-  /// Prepares the invoice of [order] and issues it when it is the one that was said.
+  /// Prepares the invoice of [order] and issues it when it is the one that was said. Its service date is the last day the
+  /// goods left, which a delivery entered by hand may have said as an earlier one.
   Future<AtOnceAnswer> _invoice(CustomerOrder order) async {
-    final prepared = await orders.prepareInvoice(workspaceId, order.id, serviceDate: today(), dueOn: dueOn());
+    final made = await runCommand(
+      () => deliveries.deliveries(workspaceId, GoodsDeliverySource.order, order.id),
+      what: 'the deliveries of an order were not read',
+    );
+    if (made is! CommandDone<List<GoodsDelivery>>) return _stopped(made);
+    final day = lastDeliveryDay(made.value) ?? today();
+    final prepared = await orders.prepareInvoice(workspaceId, order.id, serviceDate: day, dueOn: dueOn());
     if (prepared is! CommandDone<QuoteConversionPrep>) return _stopped(prepared);
     final prep = prepared.value;
     if (!prep.issuable) {

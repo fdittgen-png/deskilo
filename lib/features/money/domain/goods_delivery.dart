@@ -103,6 +103,14 @@ class GoodsDelivery {
   final DeliveryCarriage carriage;
 }
 
+/// The last day the [deliveries] of a document say its goods left; null when there are none, and when one of them says no
+/// day, since that one may have been the last.
+DateTime? lastDeliveryDay(Iterable<GoodsDelivery> deliveries) {
+  final days = [for (final d in deliveries) d.deliveredOn];
+  if (days.contains(null)) return null;
+  return days.nonNulls.fold(null, (last, day) => last == null || day.isAfter(last) ? day : last);
+}
+
 /// Who carries a delivery and the code it is followed by; either may be blank, which is none.
 class DeliveryCarriage {
   const DeliveryCarriage({this.carrier = '', this.trackingCode = ''});

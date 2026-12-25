@@ -4,6 +4,7 @@
 // missing when a step does not go through.
 import 'package:deskilo/app/goods_leave_from.dart';
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
+import 'package:deskilo/core/ui/form_kit.dart' show AppDateField;
 import 'package:deskilo/features/money/domain/all_at_once.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
@@ -214,6 +215,35 @@ void main() {
         expect(desk.port.made, isEmpty);
         expect(_key('at-once-submit'), findsOneWidget);
       }
+    });
+  }
+
+  for (final (all, day) in [(true, DateTime(2026, 10, 3)), (false, AtOnceDesk.day)]) {
+    testWidgets('invoicing afterwards proposes ${all ? 'the day of the last delivery' : 'today while goods are left'}', (tester) async {
+      final (desk, router) = await _open(tester);
+      final workspace = ProviderScope.containerOf(tester.element(find.byType(Scaffold).first)).read(currentWorkspaceProvider).value!.id;
+      final made = await desk.orders.fromQuote(workspace, 'quote-1');
+      final draft = (await desk.orders.orderById(workspace, made.orderId)).draft!;
+      await desk.orders.confirm(workspace, made.orderId, revision: draft.revision, version: draft.draftVersion);
+      for (final (request, dayOfMonth, lines) in [('one', 2, {'l1': '20', 'l2': '5'}), if (all) ('two', 3, {'l3': '2'})]) {
+        await desk.port.deliver(
+          workspace,
+          GoodsDeliverySource.order,
+          made.orderId,
+          lines: {for (final e in lines.entries) e.key: ExactQuantity.parse(e.value)},
+          requestId: request,
+          extras: DeliveryExtras(day: DateTime(2026, 10, dayOfMonth)),
+        );
+      }
+      router.go('/money/orders/${made.orderId}');
+      await _settle(tester);
+      if (_key('order-invoice').evaluate().isEmpty) {
+        await tester.tap(_key('order-more'));
+        await _settle(tester);
+      }
+      await tester.tap(_key('order-invoice'));
+      await _settle(tester);
+      expect(tester.widget<AppDateField>(_key('order-invoice-service-date')).value, day);
     });
   }
 

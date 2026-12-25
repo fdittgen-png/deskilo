@@ -66,14 +66,14 @@ void main() {
       },
     );
 
-    /// Delivers [quantities] of [orderId] by hand, the pieces named.
-    Future<void> byHand(String orderId, Map<String, String> quantities) => desk.port.deliver(
+    /// Delivers [quantities] of [orderId] by hand, the pieces named, on the day [on] when one is said.
+    Future<void> byHand(String orderId, Map<String, String> quantities, {DateTime? on}) => desk.port.deliver(
       AtOnceDesk.workspaceId,
       GoodsDeliverySource.order,
       orderId,
       lines: {for (final e in quantities.entries) e.key: ExactQuantity.parse(e.value)},
       requestId: 'by-hand',
-      extras: pieces,
+      extras: DeliveryExtras(picks: pieces.picks, day: on),
     );
 
     test('stops the run before the delivery; delivered by hand, the same run invoices and makes nothing twice', () async {
@@ -100,6 +100,15 @@ void main() {
       expect(desk.port.made, hasLength(1));
       expect(desk.orders.done, isNot(contains('invoice')));
       expect(await run.go(), isA<AtOnceDone>());
+    });
+
+    test('delivered by hand on a day of its own: the invoice says that day', () async {
+      desk.port.tracked = const {'l3': cap};
+      final run = desk.run();
+      final stopped = await run.go();
+      await byHand(stopped.orderId!, const {'l1': '20', 'l2': '5', 'l3': '2'}, on: DateTime(2026, 10, 3));
+      expect(await run.go(delivers: false), isA<AtOnceDone>());
+      expect(desk.orders.serviceDates, [DateTime(2026, 10, 3)]);
     });
 
     test('that names its pieces itself, or is kept by lots, stops nothing', () async {
