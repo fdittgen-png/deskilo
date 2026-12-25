@@ -23,6 +23,9 @@ import {
   refused,
   Submission,
 } from "./common.ts";
+import { clientCredentialsToken } from "../../_shared/platform_client.ts";
+
+export { clientCredentialsToken };
 
 /** The flow syntax the standard names for each of the app's formats. */
 export const FLOW_SYNTAX: Record<string, string> = {
@@ -30,27 +33,6 @@ export const FLOW_SYNTAX: Record<string, string> = {
   en16931Ubl: "UBL",
   facturX: "Factur-X",
 };
-
-/** OAuth 2.0 client credentials: one short-lived token per send. */
-export async function clientCredentialsToken(
-  cfg: Config,
-  fetchImpl: Fetch,
-): Promise<string | Response> {
-  const body = new URLSearchParams({
-    grant_type: "client_credentials",
-    client_id: cfg.client_id,
-    client_secret: cfg.client_secret,
-  });
-  if (cfg.scope) body.set("scope", cfg.scope);
-  const res = await fetchImpl(cfg.token_url, {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body,
-  });
-  if (!res.ok) return res;
-  const token = parseJson(await res.text()).access_token;
-  return typeof token === "string" ? token : res;
-}
 
 export async function submitFrPa(
   cfg: Config,

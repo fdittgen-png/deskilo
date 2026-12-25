@@ -3,7 +3,7 @@
 -- states that hold together, the lease that guards every write, how far an account is read, the switch and its refusals,
 -- the schedule's quiet cases, the export and the deletion of a business. Rolled back.
 begin;
-select plan(78);
+select plan(79);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select ('00000000-0000-4000-8000-0013690000' || lpad(n::text, 2, '0'))::uuid
@@ -266,6 +266,11 @@ select pg_temp.as_user(1);
 select is((select jsonb_array_length(t -> 'rows') || '|' || (t -> 'columns' ? 'document_hash') || '|' || (t -> 'columns' ? 'source_bytes')
              from jsonb_array_elements(public.export_workspace_records(pg_temp.u(11))) t where t ->> 'table' = 'einvoice_deliveries'),
   '2|true|false', 'the export carries the documents, without their bytes');
+-- the bytes as a table export would write them (hex), as the function takes them (base64), and as they read
+select ok(e like '%flow-1%' and e not like '%source_bytes%' and e not like '%3c782f3e%' and e not like '%PHgvPg%' and e not like '%<x/>%',
+  'it names the document, and holds its bytes neither as a column nor as content')
+  from (select t::text as e from jsonb_array_elements(public.export_workspace_records(pg_temp.u(11))) t
+         where t ->> 'table' = 'einvoice_deliveries') x;
 select is((select count(*)::int from jsonb_array_elements(public.export_workspace_records(pg_temp.u(11))) t
             where t ->> 'table' = 'einvoice_receive_states'), 0, 'and not the job''s state');
 select is((select count(*)::int from public.einvoice_receive_states where workspace_id = pg_temp.u(13)), 0,

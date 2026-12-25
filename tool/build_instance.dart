@@ -61,6 +61,9 @@ const Map<String, bool> functionVerifyJwt = {
   // #3510 — the hourly database job through the gateway (the anon key);
   // the Vault secret in x-deskilo-poll-secret is its authority.
   'settlement-poll': true,
+  // The hourly database job through the gateway (the anon key); the Vault
+  // secret in x-deskilo-receive-secret is its authority.
+  'receive-e-invoice': true,
   // #4126 — the hourly database job through the gateway (the anon key);
   // the Vault secret in x-deskilo-reconcile-secret is its authority.
   'payment-reconcile': true,
