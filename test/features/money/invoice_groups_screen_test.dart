@@ -209,6 +209,19 @@ void main() {
     );
   });
 
+  testWidgets('on a phone the sheet of the groups stands on the keyboard, once', (tester) async {
+    await _show(tester);
+    tester.view.physicalSize = const Size(390, 844);
+    await tester.pumpAndSettle();
+    await openMenuOf(tester, 'a');
+    await tester.tap(find.byKey(const ValueKey('finances-group-a')));
+    await tester.pumpAndSettle();
+    tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+    await tester.pumpAndSettle();
+    final above = 844 - 300 - tester.getBottomLeft(find.byKey(const ValueKey('invoice-group-create'))).dy;
+    expect(above, inInclusiveRange(0, 48), reason: 'in sight, and the room of the keyboard is left once');
+  });
+
   testWidgets('an invoice that cannot be read now is named, left out of the '
       'totals, and can be removed', (tester) async {
     final repo = FakeInvoiceGroupRepository(
