@@ -20,7 +20,6 @@ import '../../../core/navigation/routes.dart';
 import '../../../core/realtime/saved_to.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
-import '../../../core/ui/adaptive/window_class.dart';
 import '../../../core/ui/kit/bar_title.dart';
 import '../../../core/ui/kit/master_list_page.dart';
 import '../../../core/ui/kit/page_bar.dart';
@@ -394,7 +393,8 @@ class _OpeningState extends ConsumerState<_Opening> {
       refreshOn: _typed,
       child: LayoutBuilder(
         builder: (context, box) {
-          final asTable = WindowClass.ofWidth(box.maxWidth).atLeast(WindowClass.medium);
+          // content-fit: a row of the table holds four fields with their whole names
+          final asTable = box.maxWidth >= MediaQuery.textScalerOf(context).scale(StockOpeningLineTile.tableFrom);
           return Align(
             alignment: Alignment.topCenter,
             child: ConstrainedBox(
