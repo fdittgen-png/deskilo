@@ -109,8 +109,6 @@ begin
   -- The bank line that brought this money now names the right credit.
   update public.bank_statement_lines set payment_ledger_id = v_new
    where workspace_id = v_ws and payment_ledger_id = p_credit_id;
-  update public.bank_line_receipts set payment_ledger_id = v_new, member_id = p_to_member_id
-   where workspace_id = v_ws and payment_ledger_id = p_credit_id;
   return jsonb_build_object('id', v_move, 'reversal_id', v_reversal, 'credit_id', v_new, 'replayed', false);
 end;
 $function$

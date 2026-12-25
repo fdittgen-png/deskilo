@@ -4996,6 +4996,7 @@ routine public.bank_line_money_in(l bank_statement_lines) -> jsonb | function | 
 routine public.bank_line_names_supplier(l bank_statement_lines, p_supplier_id uuid) -> boolean | function | definer | stable | exec:service_role | body:518f9b6df49c
 routine public.bank_line_out_facts(p_workspace_id uuid, p_payment_id uuid) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:fbd984ba5b4f
 routine public.bank_line_pairable(l bank_statement_lines) -> boolean | function | invoker | stable | exec:service_role | body:a8c62900311d
+routine public.bank_line_receipt_follows_move() -> trigger | function | definer | volatile | exec:service_role | body:3ba5fbffad71
 routine public.bank_line_receipts_of(l bank_statement_lines) -> TABLE(ledger_id uuid, is_first boolean) | function | definer | stable | exec:service_role | body:de045ba3538b
 routine public.bank_line_refund_answer(p_line_id uuid, p_credit_ids uuid[]) -> jsonb | function | definer | stable | exec:service_role | body:a42e71b7fa54
 routine public.bank_line_refund_core(p_actor uuid, p_line_id uuid, p_invoice_id uuid, p_refund_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:756ca5fb5fda
@@ -6290,7 +6291,7 @@ routine public.message_refs_allowed(p_body text, p_users uuid[]) -> boolean | fu
 routine public.message_source(p_kind text, p_message_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:bf18325b19fb
 routine public.min_age_in_force(s services) -> integer | function | invoker | stable | exec:authenticated,service_role | body:81f128f2a9d6
 routine public.money_at_rate(p_amount_cents bigint, p_from text, p_to text, p_rate numeric) -> bigint | function | invoker | stable | exec:service_role | body:051876f70462
-routine public.move_payment_credit_v1(p_credit_id uuid, p_to_member_id uuid, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e8bd03d77342
+routine public.move_payment_credit_v1(p_credit_id uuid, p_to_member_id uuid, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:60aa4005ed5a
 routine public.move_reservation(p_reservation_id uuid, p_request_id uuid, p_seat_id uuid, p_desk_id uuid, p_office_id uuid, p_level_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone) -> void | function | definer | volatile | exec:authenticated,service_role | body:3ffbe256b6b0
 routine public.move_session_room_reservation_v1(p_workspace_id uuid, p_request_id uuid, p_reservation_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_room_id uuid, p_buffer_before_minutes integer, p_buffer_after_minutes integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7875aa5f73e2
 routine public.my_account_conversation_with(p_recipient uuid) -> uuid | function | definer | stable | exec:authenticated,service_role | body:740ada36937d
@@ -8362,6 +8363,7 @@ trigger lease_settlements.lease_settlements_guard CREATE TRIGGER lease_settlemen
 trigger lease_settlements.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.lease_settlements FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger lease_terms.lease_terms_guard CREATE TRIGGER lease_terms_guard BEFORE DELETE OR UPDATE ON public.lease_terms FOR EACH ROW EXECUTE FUNCTION lease_terms_guard()
 trigger lease_terms.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.lease_terms FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger ledger_credit_moves.ledger_credit_moves_bank_line_receipt CREATE TRIGGER ledger_credit_moves_bank_line_receipt AFTER INSERT ON public.ledger_credit_moves FOR EACH ROW EXECUTE FUNCTION bank_line_receipt_follows_move()
 trigger ledger_credit_moves.ledger_credit_moves_refuse_taken_back CREATE TRIGGER ledger_credit_moves_refuse_taken_back BEFORE INSERT ON public.ledger_credit_moves FOR EACH ROW EXECUTE FUNCTION refuse_move_of_taken_back_credit()
 trigger ledger_credit_moves.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.ledger_credit_moves FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger ledger_entries.book_period_dated_guard CREATE TRIGGER book_period_dated_guard BEFORE INSERT ON public.ledger_entries FOR EACH ROW WHEN (((new.kind = 'credit'::text) AND (new.category = 'payment'::text) AND (new.event_id IS NOT NULL) AND (new.occurred_on IS NOT NULL))) EXECUTE FUNCTION book_period_dated_guard()

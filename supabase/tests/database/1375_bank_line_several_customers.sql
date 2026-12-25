@@ -257,11 +257,11 @@ select is((select string_agg(public.bank_line_facts(pg_temp.v('ws')::uuid, pg_te
           (select string_agg('{"value_date": "2026-10-21", "bank_reference": "RF1"}', ' ') from generate_series(1, 3)),
           'each invoice names the day and the reference of the bank');
 select is((select string_agg(i.number || ' ' || (r.facts ->> 'value_date') || ' ' || r.cents, ', ' order by i.number)
-             from public.invoice_receipts(pg_temp.v('ws')::uuid, current_date - 2, current_date + 2) r
+             from public.invoice_receipts(pg_temp.v('ws')::uuid, public.workspace_today(pg_temp.v('ws')::uuid) - 2, public.workspace_today(pg_temp.v('ws')::uuid) + 2) r
              join public.invoices i on i.id = r.invoice_id),
           'A1 2026-10-21 16000, B1 2026-10-21 7500, C1 2026-10-21 1000', 'and so does each payment the books receive');
 do $s$ begin perform pg_temp.act('owner'); end $s$;
-select is((select count(*)::int from jsonb_path_query(public.compute_postings(pg_temp.v('ws')::uuid, pg_temp.v('site')::uuid, current_date - 2, current_date + 2),
+select is((select count(*)::int from jsonb_path_query(public.compute_postings(pg_temp.v('ws')::uuid, pg_temp.v('site')::uuid, public.workspace_today(pg_temp.v('ws')::uuid) - 2, public.workspace_today(pg_temp.v('ws')::uuid) + 2),
              'strict $.** ? (@.bank_reference == "RF1")')), 3, 'the postings carry it on all three');
 
 -- ── the 10.00 undone and given to a fourth customer ─────────────────────────
