@@ -30,6 +30,7 @@ select is(public.my_public_profile()->>'published', 'true', 'and reads it back')
 select throws_ok($$select * from public.account_public_profiles$$, '42501', null, 'the table is not readable directly');
 reset role;
 
+select set_config('request.jwt.claims','{}',true);
 set local role anon;
 select results_eq($$select name, profession, bio from public.public_person_cards where user_id = '00000000-0000-4000-8000-0000002211a1'$$,
   $$values ('Pub Lic'::text, 'Architect'::text, 'Draws things'::text)$$,
@@ -43,6 +44,7 @@ set local role authenticated;
 select lives_ok($$select public.set_public_profile(false)$$, 'the person withdraws');
 reset role;
 
+select set_config('request.jwt.claims','{}',true);
 set local role anon;
 select is_empty($$select 1 from public.public_person_cards where user_id = '00000000-0000-4000-8000-0000002211a1'$$,
   'a withdrawn profile is gone at once');

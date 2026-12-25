@@ -10474,6 +10474,8 @@
   "exportSheetNameServiceCatalog": "Leistungspreise",
   "exportSheetNameServices": "Genutzte Leistungen",
   "exportSheetNameSettingValues": "Einstellungen",
+  "exportSheetNameTakeOnBatches": "Übernommene Dateien",
+  "exportSheetNameTakeOnRows": "Übernommene Zeilen",
   "exportSheetNameTaxExemptionCertificates": "Freistellungsbescheinigungen",
   "exportSheetNameUsageRecords": "Nutzung",
   "exportSheetNameUsers": "Mitglieder",
@@ -26980,6 +26982,14 @@
   "searchWordsSettingStockAllowNegative": "ausverkauft, nicht auf lager, minus",
   "searchWordsSettingStockPriceRounding": "aufrunden, abrunden, cent, glatter preis",
   "searchWordsSettingStockWeighedGoods": "waage, abwiegen, lose ware",
+  "searchWordsSettingTakeOnKeepDays": "Import, CSV, Umzug, Übernahme, alte Daten, löschen, Datenschutz, Aufbewahrung",
+  "@searchWordsSettingTakeOnKeepDays": {
+    "description": "other words the setting for the days the values are kept is found by, comma separated"
+  },
+  "searchWordsSettingTakeOnMaxRows": "Import, CSV, Excel, Tabelle, Dateigröße, Umzug, Umstieg, Übernahme, Softwarewechsel",
+  "@searchWordsSettingTakeOnMaxRows": {
+    "description": "other words the setting for the lines of a file is found by, comma separated"
+  },
   "seatDayAhead": "Später",
   "@seatDayAhead": {
     "description": "#903 seat day timeline: seatDayAhead"
@@ -28926,6 +28936,14 @@
   "settingHintStockTagReadUnitAsQuantity": "Bei einer Massenumlagerung wird eine Etikette auf einem Stück eines nicht stückweise geführten Artikels als Menge 1 dieses Artikels aufgenommen. Aus: Eine solche Etikette wird ausgelassen und aufgelistet.",
   "settingHintStockTagRebindGraceDays": "Wie viele Tage nach dem Entfernen ein Etikettencode wieder gebunden werden darf. 0 heißt sofort. Ein gültiges Etikett wird nie doppelt gebunden.",
   "settingHintStockWeighedGoods": "An: Ein neuer Lagerartikel wird in Kilogramm statt in Stück vorgeschlagen (Metzgerei, Bäckerei, Theke). Jeder Artikel kann weiterhin eine andere Einheit erhalten.",
+  "settingHintTakeOnKeepDays": "Wie viele Tage die Werte jeder Zeile einer Datei aus einem anderen System aufbewahrt werden. Danach werden sie geleert; der Schlüssel im alten System, das Ergebnis und der daraus entstandene Datensatz bleiben.",
+  "@settingHintTakeOnKeepDays": {
+    "description": "what the setting for the days such values are kept does"
+  },
+  "settingHintTakeOnMaxRows": "Wie viele Zeilen eine Datei mit Kunden, Lieferanten, Artikeln oder Anfangsbestand aus einem anderen System haben darf. Eine längere Datei wird nicht angenommen; teilen Sie sie vorher auf.",
+  "@settingHintTakeOnMaxRows": {
+    "description": "what the setting for the lines of a file brought from another system does"
+  },
   "settingHintTraceReportMaxBytes": "Der größte Fehlerbericht, den diese Installation annimmt. Die App kürzt den Stack des Berichts vor dem Senden; ein Bericht, der dann noch größer ist, wird verworfen.",
   "settingHintTraceReportRetentionDays": "Wie viele Tage diese Installation einen Fehlerbericht aufbewahrt. Ältere Berichte werden gelöscht, sobald ein neuer eintrifft.",
   "settingHintTraceReportsPerHour": "Wie viele Fehlerberichte eine Person in einer Stunde an diese Installation senden darf, über alle ihre Geräte zusammen. Weitere Berichte in dieser Stunde werden verworfen, nie zurückgestellt. 0 schaltet Fehlerberichte für alle ab.",
@@ -29321,6 +29339,14 @@
   "settingLabelStockTagReadUnitAsQuantity": "Ein gelesenes Stück in einer Umlagerung zählt als eins seines Artikels",
   "settingLabelStockTagRebindGraceDays": "Ein entferntes Etikett ist wieder verwendbar nach",
   "settingLabelStockWeighedGoods": "Ware wird nach Gewicht verkauft",
+  "settingLabelTakeOnKeepDays": "Tage, die die Werte einer solchen Datei bleiben",
+  "@settingLabelTakeOnKeepDays": {
+    "description": "the name of the setting for how many days the values of a file brought from another system are kept"
+  },
+  "settingLabelTakeOnMaxRows": "Zeilen einer Datei aus einem anderen System",
+  "@settingLabelTakeOnMaxRows": {
+    "description": "the name of the setting for how many lines a file brought from another system may have"
+  },
   "settingLabelTraceReportMaxBytes": "Größter Fehlerbericht",
   "settingLabelTraceReportRetentionDays": "Fehlerberichte aufbewahren für",
   "settingLabelTraceReportsPerHour": "Fehlerberichte pro Person und Stunde",

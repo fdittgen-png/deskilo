@@ -19467,6 +19467,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exportSheetNameSettingValues => 'Paramètres';
 
   @override
+  String get exportSheetNameTakeOnBatches => 'Fichiers repris';
+
+  @override
+  String get exportSheetNameTakeOnRows => 'Lignes reprises';
+
+  @override
   String get exportSheetNameTaxExemptionCertificates =>
       'Attestations d\'exonération';
 
@@ -50140,6 +50146,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get searchWordsSettingStockWeighedGoods => 'balance, peser, vrac';
 
   @override
+  String get searchWordsSettingTakeOnKeepDays =>
+      'import, csv, reprise, migration, anciennes données, supprimer, vie privée, conservation';
+
+  @override
+  String get searchWordsSettingTakeOnMaxRows =>
+      'import, csv, excel, tableur, taille du fichier, reprise, migration, changer de logiciel';
+
+  @override
   String get seatDayAhead => 'À venir';
 
   @override
@@ -54443,6 +54457,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Activé : un nouvel article de stock est proposé en kilogrammes plutôt qu’en pièces (boucherie, boulangerie, comptoir d’épicerie). Tout article peut garder une autre unité.';
 
   @override
+  String get settingHintTakeOnKeepDays =>
+      'Combien de jours les valeurs de chaque ligne d’un fichier venu d’un autre système sont conservées. Ensuite elles sont vidées ; la clé dans l’ancien système, le résultat et la fiche créée restent.';
+
+  @override
+  String get settingHintTakeOnMaxRows =>
+      'Combien de lignes peut avoir un fichier de clients, de fournisseurs, d’articles ou de stock initial venu d’un autre système. Un fichier plus long n’est pas accepté ; partagez-le avant de l’apporter.';
+
+  @override
   String get settingHintTraceReportMaxBytes =>
       'Le plus grand rapport d\'erreur que cette installation accepte. L\'application raccourcit la pile du rapport avant l\'envoi ; un rapport encore trop grand est abandonné.';
 
@@ -55234,6 +55256,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelStockWeighedGoods =>
       'Les marchandises se vendent au poids';
+
+  @override
+  String get settingLabelTakeOnKeepDays =>
+      'Jours de conservation des valeurs d’un tel fichier';
+
+  @override
+  String get settingLabelTakeOnMaxRows =>
+      'Lignes d’un fichier venu d’un autre système';
 
   @override
   String get settingLabelTraceReportMaxBytes =>
