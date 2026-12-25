@@ -6497,6 +6497,10 @@
   "@biBasisReservationTime": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biBasisSessionTime": "time of the class",
+  "@biBasisSessionTime": {
+    "description": "What places a class in a period of the analysis: the time the class itself starts, on an export"
+  },
   "biBookingBasis": "Reserved capacity measures bookings, not actual attendance.",
   "@biBookingBasis": {
     "description": "Shown as a text in capacity evidence (workspace)."
@@ -7189,6 +7193,10 @@
   "biEditorBasisReservationTime": "by time booked",
   "@biEditorBasisReservationTime": {
     "description": "#2580 BI report editor"
+  },
+  "biEditorBasisSessionTime": "by time of the class",
+  "@biEditorBasisSessionTime": {
+    "description": "The same in the report editor, after the name of a figure"
   },
   "biEditorChangeFigure": "Change",
   "@biEditorChangeFigure": {

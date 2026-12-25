@@ -7392,6 +7392,12 @@ abstract class AppLocalizations {
   /// **'booked time'**
   String get biBasisReservationTime;
 
+  /// What places a class in a period of the analysis: the time the class itself starts, on an export
+  ///
+  /// In en, this message translates to:
+  /// **'time of the class'**
+  String get biBasisSessionTime;
+
   /// Shown as a text in capacity evidence (workspace).
   ///
   /// In en, this message translates to:
@@ -8114,6 +8120,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'by time booked'**
   String get biEditorBasisReservationTime;
+
+  /// The same in the report editor, after the name of a figure
+  ///
+  /// In en, this message translates to:
+  /// **'by time of the class'**
+  String get biEditorBasisSessionTime;
 
   /// #2580 BI report editor
   ///

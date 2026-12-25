@@ -40,6 +40,10 @@ class FanOutBatchReader implements KpiBatchReader {
         );
         return BiBatchEntry.seat(r.key, k);
       }
+      // The classes held have no single-figure reader: the Demo answers that they are not available here yet.
+      if (r.sessions != null) {
+        return BiBatchEntry.failed(r.key, code: PgCode.featureNotSupported, message: 'not available here yet');
+      }
       if ((r.figure, _windowed) case (final figure?, final windowed?)) {
         final k = await windowed(
           figure,

@@ -51,7 +51,12 @@ declare
     "sales.open_quotes": "kpi_open_quotes",
     "purchases.open_payables": "kpi_open_payables",
     "sessions.appointments_ahead": "kpi_appointments_ahead",
-    "stock.below_minimum": "kpi_stock_below_minimum"
+    "stock.below_minimum": "kpi_stock_below_minimum",
+    "sessions.fill_rate": "kpi_sessions",
+    "sessions.attendance": "kpi_sessions",
+    "sessions.no_shows": "kpi_sessions",
+    "sessions.late_cancellations": "kpi_sessions",
+    "sessions.waiting_length": "kpi_sessions"
   }';
   r jsonb;
   v_out jsonb := '[]'::jsonb;
@@ -80,7 +85,11 @@ begin
      where e ->> 'metric_id' in ('capacity.seat_utilisation', 'finance.invoiced', 'finance.collected')
         or c_windowed ->> (e ->> 'metric_id') = e ->> 'function'
   loop
-    if public.mcp_is_delegated() or not public.kpi_readable(p_workspace_id, v_metric) then
+    if public.mcp_is_delegated() or not public.kpi_readable(p_workspace_id, v_metric)
+       or (public.has_permission(p_workspace_id, 'viewPersonalData') is not true
+           and exists (select 1 from jsonb_array_elements(p_requests) e
+                        where e ->> 'metric_id' = v_metric and e ->> 'function' = 'kpi_sessions'
+                          and 'practitioner' in (coalesce(e ->> 'cut', ''), coalesce(e ->> 'filter_by', '')))) then
       raise exception 'not allowed to read the % figures of this workspace', v_metric
         using errcode = '42501';
     end if;
@@ -165,6 +174,10 @@ begin
           v_res := public.kpi_appointments_ahead(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
         when 'kpi_stock_below_minimum' then
           v_res := public.kpi_stock_below_minimum(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
+        when 'kpi_sessions' then
+          v_res := public.kpi_sessions(
+            p_workspace_id, (r ->> 'from')::timestamptz, (r ->> 'to')::timestamptz, nullif(r ->> 'cut', ''),
+            nullif(r ->> 'filter_by', ''), nullif(r ->> 'filter_value', ''));
       end case;
       v_out := v_out || jsonb_build_array(v_meta || jsonb_build_object('ok', true, 'result', v_res));
     exception when others then

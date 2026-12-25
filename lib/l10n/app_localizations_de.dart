@@ -5016,6 +5016,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get biBasisReservationTime => 'gebuchte Zeit';
 
   @override
+  String get biBasisSessionTime => 'Zeit des Kurses';
+
+  @override
   String get biBookingBasis =>
       'Reservierte Kapazität misst Buchungen, nicht die tatsächliche Anwesenheit.';
 
@@ -5533,6 +5536,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biEditorBasisReservationTime => 'nach gebuchter Zeit';
+
+  @override
+  String get biEditorBasisSessionTime => 'nach Zeit des Kurses';
 
   @override
   String get biEditorChangeFigure => 'Ändern';
