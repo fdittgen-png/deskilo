@@ -144,19 +144,23 @@ class CoverageNotice extends StatelessWidget {
     super.key,
     required this.coverage,
     required this.operation,
+    this.beforeTheChoice = false,
   });
 
   final CountryCoverage coverage;
   final CoverageOperation operation;
 
+  /// The country is still being chosen: nothing has gone wrong, so the notice informs whatever the status is.
+  final bool beforeTheChoice;
+
   @override
   Widget build(BuildContext context) {
     final status = coverage[operation].status;
-    final settled = coverageSettled(status);
+    final informs = beforeTheChoice || coverageSettled(status);
     return InlineBanner(
       key: ValueKey('coverage-${operation.name}-${status.name}'),
-      icon: settled ? Icons.info_outline : Icons.report_outlined,
-      severity: settled
+      icon: informs ? Icons.info_outline : Icons.report_outlined,
+      severity: informs
           ? InlineBannerSeverity.info
           : InlineBannerSeverity.error,
       text: coverageText(context.l10n, coverage, operation),
@@ -187,11 +191,15 @@ class CountryCoverageNotices extends ConsumerWidget {
     required this.country,
     required this.operations,
     this.evidence = const CoverageEvidence(),
+    this.beforeTheChoice = false,
   });
 
   final String country;
   final List<CoverageOperation> operations;
   final CoverageEvidence evidence;
+
+  /// See [CoverageNotice.beforeTheChoice].
+  final bool beforeTheChoice;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -203,7 +211,7 @@ class CountryCoverageNotices extends ConsumerWidget {
       children: [
         for (final (i, op) in operations.indexed) ...[
           if (i > 0) const FormGap.small(),
-          CoverageNotice(coverage: coverage, operation: op),
+          CoverageNotice(coverage: coverage, operation: op, beforeTheChoice: beforeTheChoice),
         ],
       ],
     );

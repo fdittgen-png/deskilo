@@ -9,8 +9,8 @@ import '../features/money/presentation/widgets/usual_vat_rates.dart';
 import '../features/workspace/providers/country_choice_notice.dart';
 import '../features/workspace/providers/usual_vat_rates.dart';
 
-/// Puts the one sentence on what works in a chosen country, with its details behind a button, in a scope's overrides (main.dart, the demo container, the test
-/// helpers).
+/// Puts the one sentence on what works in a chosen country, with its details behind a button, in a scope's overrides
+/// (main.dart, the demo container, the test helpers).
 final Override countryChoiceNoticeFromMoney = countryChoiceNoticeProvider.overrideWithValue(
   (country) => CountrySummaryNotice(country: country),
 );

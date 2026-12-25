@@ -57,7 +57,11 @@ class _CountrySummaryNoticeState extends ConsumerState<CountrySummaryNotice> {
         ),
         if (_open) ...[
           const FormGap.small(),
-          CountryCoverageNotices(country: widget.country, operations: setupCoverageOperations),
+          CountryCoverageNotices(
+            country: widget.country,
+            operations: setupCoverageOperations,
+            beforeTheChoice: true,
+          ),
         ],
       ],
     );

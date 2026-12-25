@@ -12595,7 +12595,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String coverageVatFilingUnknown(String country) {
-    return 'Umsatzsteuererklärung: Hier steht nicht, ob dieses Land ($country) eine verlangt. Fragen Sie Ihre Steuerberatung; halten Sie sie nicht für freiwillig.';
+    return 'Umsatzsteuererklärung: Hier steht nicht, ob dieses Land ($country) eine verlangt. Fragen Sie Ihre Steuerberatung, und gehen Sie nicht davon aus, dass keine nötig ist.';
   }
 
   @override

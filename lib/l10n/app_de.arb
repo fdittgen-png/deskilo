@@ -6620,7 +6620,7 @@
       }
     }
   },
-  "coverageVatFilingUnknown": "Umsatzsteuererklärung: Hier steht nicht, ob dieses Land ({country}) eine verlangt. Fragen Sie Ihre Steuerberatung; halten Sie sie nicht für freiwillig.",
+  "coverageVatFilingUnknown": "Umsatzsteuererklärung: Hier steht nicht, ob dieses Land ({country}) eine verlangt. Fragen Sie Ihre Steuerberatung, und gehen Sie nicht davon aus, dass keine nötig ist.",
   "@coverageVatFilingUnknown": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the reference states no VAT rule for the country. the placeholder is the country code",
     "placeholders": {

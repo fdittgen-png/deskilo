@@ -112,6 +112,7 @@ void main() {
         [for (final n in tester.widgetList<CoverageNotice>(find.byType(CoverageNotice))) n.operation],
         setupCoverageOperations,
       );
+      expect({for (final b in _banners(tester)) b.severity}, {InlineBannerSeverity.info});
       expect(find.text('More'), findsNothing);
 
       await tester.tap(find.text('Less'));
