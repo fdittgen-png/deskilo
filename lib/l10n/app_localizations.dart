@@ -23976,6 +23976,186 @@ abstract class AppLocalizations {
   /// **'Pick the address scheme from the list.'**
   String get eInvoiceAddressSchemeRefused;
 
+  /// button and question title: a document that was set aside goes into the inbox
+  ///
+  /// In en, this message translates to:
+  /// **'File it all the same'**
+  String get eInvoiceArrivedAllTheSame;
+
+  /// the question before a set-aside document is filed
+  ///
+  /// In en, this message translates to:
+  /// **'Look at the file first. The invoice then stands in your inbox, to be matched or rejected; nothing is paid.'**
+  String get eInvoiceArrivedAllTheSameAsk;
+
+  /// why a document is set aside
+  ///
+  /// In en, this message translates to:
+  /// **'Already here: an invoice of this supplier with this number is in DesKilo.'**
+  String get eInvoiceArrivedAlreadyHere;
+
+  /// why a document cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'The file is empty.'**
+  String get eInvoiceArrivedEmpty;
+
+  /// why a document cannot be read: its text encoding
+  ///
+  /// In en, this message translates to:
+  /// **'The letters in this file cannot be read.'**
+  String get eInvoiceArrivedEncoding;
+
+  /// first words of the name of a saved original, before its day; letters without accents only
+  ///
+  /// In en, this message translates to:
+  /// **'received invoice'**
+  String get eInvoiceArrivedFileStem;
+
+  /// said after a set-aside document was filed
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice is in your inbox.'**
+  String get eInvoiceArrivedFiled;
+
+  /// why a document cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'A detail every invoice needs is missing, such as its number, its date or its total.'**
+  String get eInvoiceArrivedMissingField;
+
+  /// why a document cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'This PDF has no invoice data in it. Open it and enter the invoice by hand.'**
+  String get eInvoiceArrivedNoData;
+
+  /// an arrived document whose file has no name
+  ///
+  /// In en, this message translates to:
+  /// **'Document without a name'**
+  String get eInvoiceArrivedNoName;
+
+  /// why a document cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'Your platform does not have this file. Look for the invoice there.'**
+  String get eInvoiceArrivedNotAvailable;
+
+  /// why a document cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'Your platform did not hand over the file. Look for the invoice there.'**
+  String get eInvoiceArrivedNotDelivered;
+
+  /// filing a set-aside document failed
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice could not be filed. Try again.'**
+  String get eInvoiceArrivedNotFiled;
+
+  /// why a document cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'Your platform could not read the invoice in this PDF. Open it and enter the invoice by hand.'**
+  String get eInvoiceArrivedNotProcessed;
+
+  /// why a document cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'The file is damaged and cannot be read.'**
+  String get eInvoiceArrivedNotXml;
+
+  /// button: saves the original of an arrived document on the device
+  ///
+  /// In en, this message translates to:
+  /// **'Save the file'**
+  String get eInvoiceArrivedOpen;
+
+  /// fetching the original failed
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be fetched. Try again.'**
+  String get eInvoiceArrivedOpenFailed;
+
+  /// why a document is set aside: the buyer number in it is not the business's
+  ///
+  /// In en, this message translates to:
+  /// **'Addressed to another company'**
+  String get eInvoiceArrivedOtherCompany;
+
+  /// why a document cannot be read: a reason of a newer server
+  ///
+  /// In en, this message translates to:
+  /// **'It cannot be read, for a reason this version of the app does not know.'**
+  String get eInvoiceArrivedOtherReason;
+
+  /// link to the platform's own site; its name
+  ///
+  /// In en, this message translates to:
+  /// **'Go to {platform}'**
+  String eInvoiceArrivedPlatformSite(String platform);
+
+  /// shown while arrived documents are read and filed
+  ///
+  /// In en, this message translates to:
+  /// **'Reading what arrived…'**
+  String get eInvoiceArrivedReading;
+
+  /// in the reject dialog, for an invoice that arrived through the platform
+  ///
+  /// In en, this message translates to:
+  /// **'Your supplier learns this only on your platform. Refuse it there too.'**
+  String get eInvoiceArrivedRejectThere;
+
+  /// heading above the documents the platform handed over that are not in the inbox
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived from your platform'**
+  String get eInvoiceArrivedTitle;
+
+  /// why a document cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'The file is too large to be read.'**
+  String get eInvoiceArrivedTooLarge;
+
+  /// why a document cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'An amount has more decimals than its currency allows.'**
+  String get eInvoiceArrivedTooManyDecimals;
+
+  /// why an invoice is not taken, arrived or uploaded
+  ///
+  /// In en, this message translates to:
+  /// **'The totals do not add up: net plus tax is not the total.'**
+  String get eInvoiceArrivedTotalsDiffer;
+
+  /// why a document cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'The file is neither an XML nor a PDF.'**
+  String get eInvoiceArrivedUnknownType;
+
+  /// why a document cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'The file is not an electronic invoice.'**
+  String get eInvoiceArrivedUnsupportedRoot;
+
+  /// an arrived document that waits, for whoever may file it
+  ///
+  /// In en, this message translates to:
+  /// **'Not read yet. It is tried again the next time this page is opened.'**
+  String get eInvoiceArrivedWaiting;
+
+  /// an arrived document that waits, for whoever may not file it
+  ///
+  /// In en, this message translates to:
+  /// **'Not read yet. Someone who approves expenses and sees the finances files it by opening this page.'**
+  String get eInvoiceArrivedWaitingForOthers;
+
   /// #2358 channel gap
   ///
   /// In en, this message translates to:
@@ -24317,6 +24497,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No filed expense has this amount.'**
   String get eInvoiceInboxNoCandidate;
+
+  /// title of the page with the received invoices alone, and of the door to it
+  ///
+  /// In en, this message translates to:
+  /// **'Received e-invoices'**
+  String get eInvoiceInboxPageTitle;
+
+  /// above the received invoices, for somebody who reads them and does not decide on them
+  ///
+  /// In en, this message translates to:
+  /// **'E-invoices your suppliers send you. Someone who approves expenses matches or rejects them.'**
+  String get eInvoiceInboxReadIntro;
 
   /// #2358 supplier e-invoice inbox
   ///
@@ -24665,6 +24857,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The stored copy of what was sent is not intact: it was not handed out.'**
   String get eInvoiceSentNotIntact;
+
+  /// a sent invoice the platform refused; its reasons in its own words
+  ///
+  /// In en, this message translates to:
+  /// **'The platform refused it: {reasons}'**
+  String eInvoiceSentRefusedByPlatform(String reasons);
+
+  /// a sent invoice whose platform finished its own checks
+  ///
+  /// In en, this message translates to:
+  /// **'Taken by the platform, no answer from the customer yet.'**
+  String get eInvoiceSentTakenByPlatform;
 
   /// #2358 field: county or province
   ///
@@ -25398,6 +25602,78 @@ abstract class AppLocalizations {
   /// **'A token is stored (type a new one to replace it).'**
   String get einvoiceConfigTokenSet;
 
+  /// failure of the check with what to do
+  ///
+  /// In en, this message translates to:
+  /// **'The platform refused the access. Copy the client id and the client secret again from your account there, save, and check again.'**
+  String get einvoiceConnectionAccessRefused;
+
+  /// result of the check; company is the name the platform gives the account
+  ///
+  /// In en, this message translates to:
+  /// **'Connected as {company}.'**
+  String einvoiceConnectionAs(String company);
+
+  /// button that asks the platform whether the stored access works
+  ///
+  /// In en, this message translates to:
+  /// **'Check the connection'**
+  String get einvoiceConnectionCheck;
+
+  /// the check itself did not run, for instance without a network
+  ///
+  /// In en, this message translates to:
+  /// **'The connection was not checked. Try again.'**
+  String get einvoiceConnectionCheckFailed;
+
+  /// result of the check where the platform does not say whose account it is
+  ///
+  /// In en, this message translates to:
+  /// **'Connected.'**
+  String get einvoiceConnectionConnected;
+
+  /// result of the check: the account is a real one
+  ///
+  /// In en, this message translates to:
+  /// **'Live account.'**
+  String get einvoiceConnectionLive;
+
+  /// failure of the check with what to do
+  ///
+  /// In en, this message translates to:
+  /// **'The platform does not answer. Try again in a few minutes; if it stays like this, ask the platform.'**
+  String get einvoiceConnectionNotReachable;
+
+  /// the check is not available; it says nothing about the access
+  ///
+  /// In en, this message translates to:
+  /// **'The connection cannot be checked yet.'**
+  String get einvoiceConnectionNotYet;
+
+  /// warning of the check: the account has another company number than the business
+  ///
+  /// In en, this message translates to:
+  /// **'The company number of this account is not the one of your business. Use the account of your own business, or correct the number in your business details.'**
+  String get einvoiceConnectionOtherCompany;
+
+  /// the check is off while the form holds unsaved values
+  ///
+  /// In en, this message translates to:
+  /// **'Save first: the check uses the access that is saved.'**
+  String get einvoiceConnectionSaveFirst;
+
+  /// result of the check: the account is for trying out
+  ///
+  /// In en, this message translates to:
+  /// **'Test account: for trying out only, no real invoices.'**
+  String get einvoiceConnectionTest;
+
+  /// failure of the check with what to do
+  ///
+  /// In en, this message translates to:
+  /// **'The answer does not come from a platform with the standard interface. Check the addresses you got from your platform, save, and check again.'**
+  String get einvoiceConnectionUnexpected;
+
   /// E-invoicing config: customer delivery section help (#568)
   ///
   /// In en, this message translates to:
@@ -25457,6 +25733,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'UAT (test platform)'**
   String get einvoiceEnvUat;
+
+  /// in the test side of a business, above the switch
+  ///
+  /// In en, this message translates to:
+  /// **'This is the test side of your business. Receiving does not come along from the live side: it is off here until you turn it on.'**
+  String get einvoiceReceivingCopy;
+
+  /// when the platform last answered to the end; when is a date with a time
+  ///
+  /// In en, this message translates to:
+  /// **'Last asked: {when}'**
+  String einvoiceReceivingLastAsked(String when);
+
+  /// shown to a person without the right to manage the integrations
+  ///
+  /// In en, this message translates to:
+  /// **'Only someone who may manage the integrations can check the connection or change this.'**
+  String get einvoiceReceivingNoRight;
+
+  /// receiving is on and the platform was not read yet
+  ///
+  /// In en, this message translates to:
+  /// **'Not asked yet: the first time is within the hour.'**
+  String get einvoiceReceivingNotAskedYet;
+
+  /// turning the switch of receiving did not work
+  ///
+  /// In en, this message translates to:
+  /// **'The switch was not changed. Try again.'**
+  String get einvoiceReceivingNotChanged;
+
+  /// what went wrong when the platform was last asked
+  ///
+  /// In en, this message translates to:
+  /// **'The last time, the platform refused the access. Check the connection above.'**
+  String get einvoiceReceivingProblemAccess;
+
+  /// what went wrong when the platform was last asked
+  ///
+  /// In en, this message translates to:
+  /// **'DesKilo cannot use the address of the platform. Ask the platform for the right address, save it, and check the connection.'**
+  String get einvoiceReceivingProblemAddress;
+
+  /// what went wrong when the platform was last asked
+  ///
+  /// In en, this message translates to:
+  /// **'The last time, the platform did not answer. DesKilo tries again by itself.'**
+  String get einvoiceReceivingProblemReach;
+
+  /// what went wrong when the platform was last asked
+  ///
+  /// In en, this message translates to:
+  /// **'The last time, not everything could be fetched. DesKilo tries again by itself.'**
+  String get einvoiceReceivingProblemUnfinished;
+
+  /// switch: DesKilo fetches the invoices suppliers send through the platform
+  ///
+  /// In en, this message translates to:
+  /// **'Receive suppliers’ invoices'**
+  String get einvoiceReceivingSwitch;
+
+  /// under the switch: what it does
+  ///
+  /// In en, this message translates to:
+  /// **'DesKilo asks your platform for new invoices every hour.'**
+  String get einvoiceReceivingSwitchHelp;
+
+  /// title over the check of the e-invoicing connection and the switch that receives suppliers’ invoices
+  ///
+  /// In en, this message translates to:
+  /// **'Connection and receiving'**
+  String get einvoiceReceivingTitle;
+
+  /// a good check turned the switch on; how to go back
+  ///
+  /// In en, this message translates to:
+  /// **'Receiving suppliers’ invoices is on now. You can turn it off again with the switch below.'**
+  String get einvoiceReceivingTurnedOn;
 
   /// #3883 the sandbox test document that opens a national channel's issuing gate
   ///
@@ -34212,6 +34566,71 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{number}: a line this version cannot read'**
   String frEReportingDocumentUnsupportedCommercialLine(String number);
+
+  /// under an address field of another French platform that is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the address. You get it from your platform.'**
+  String get frenchPlatformAddressMissing;
+
+  /// the choice of the French e-invoicing platform
+  ///
+  /// In en, this message translates to:
+  /// **'French platform'**
+  String get frenchPlatformLabel;
+
+  /// the site could not be opened from the app; address is where to go
+  ///
+  /// In en, this message translates to:
+  /// **'The page could not be opened. Go to {address} in your browser.'**
+  String frenchPlatformNotOpened(String address);
+
+  /// button that opens the site of SUPER PDP
+  ///
+  /// In en, this message translates to:
+  /// **'Open an account at SUPER PDP'**
+  String get frenchPlatformOpen;
+
+  /// choice: a French platform other than SUPER PDP that speaks the standard interface
+  ///
+  /// In en, this message translates to:
+  /// **'Another platform with the standard interface'**
+  String get frenchPlatformOther;
+
+  /// what SUPER PDP charges, said before the link to it; the amounts are formatted, date is the day the prices were read
+  ///
+  /// In en, this message translates to:
+  /// **'SUPER PDP charges {perInvoice} per invoice, at least {perYear} a year, and {identity} for the identity check. Prices of {date}, set by SUPER PDP.'**
+  String frenchPlatformPrice(
+    String perInvoice,
+    String perYear,
+    String identity,
+    String date,
+  );
+
+  /// under the client secret when the platform changed
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the client secret again: the stored one belongs to the platform you used before.'**
+  String get frenchPlatformSecretAgain;
+
+  /// second of three steps to connect SUPER PDP
+  ///
+  /// In en, this message translates to:
+  /// **'In that account, create an access for DesKilo. You receive a client id and a client secret.'**
+  String get frenchPlatformStepAccess;
+
+  /// first of three steps to connect SUPER PDP
+  ///
+  /// In en, this message translates to:
+  /// **'Open an account for your business at SUPER PDP and confirm there who you are.'**
+  String get frenchPlatformStepAccount;
+
+  /// third of three steps to connect SUPER PDP
+  ///
+  /// In en, this message translates to:
+  /// **'Enter both below and save. DesKilo already knows the addresses.'**
+  String get frenchPlatformStepSave;
 
   /// #2377 The Swiss archive's procedures document: access logging (GeBüV art. 8).
   ///
@@ -66989,6 +67408,12 @@ abstract class AppLocalizations {
   /// **'Nothing was reverse-charged in this period.'**
   String get recapEmpty;
 
+  /// one line a French business without an e-invoicing platform reads
+  ///
+  /// In en, this message translates to:
+  /// **'Since September 2026 you must be able to receive electronic invoices. Choose a platform.'**
+  String get receivingDutyLine;
+
   /// Banner while the list is of a later day
   ///
   /// In en, this message translates to:
@@ -68783,6 +69208,12 @@ abstract class AppLocalizations {
   /// **'The VAT of this expense is not accepted: pick a VAT rate of this business, and enter the VAT a supplier abroad charged only as the rate and amount on its document.'**
   String get refusalExpenseVat;
 
+  /// an upload by hand of a document that is there
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice is already in the inbox.'**
+  String get refusalInboxAlreadyHere;
+
   /// #4170 a sale refused for what the main store holds
   ///
   /// In en, this message translates to:
@@ -68884,6 +69315,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Say why the goods of line {line} are rejected.'**
   String refusalReceiptRejectionReason(String line);
+
+  /// refusal DKI14, detail feature_off; function is the name of the function that is off
+  ///
+  /// In en, this message translates to:
+  /// **'Suppliers’ invoices cannot be received while the function “{function}” is off. Turn it on in the settings first.'**
+  String refusalReceivingFeatureOff(String function);
+
+  /// refusal DKI14, detail incomplete: a field of the access is missing
+  ///
+  /// In en, this message translates to:
+  /// **'The access to your platform is not complete. Fill in every field and save.'**
+  String get refusalReceivingIncomplete;
+
+  /// refusal DKI14 with a reason this app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Suppliers’ invoices cannot be received yet. Check the access to your platform and save it again.'**
+  String get refusalReceivingNotReady;
+
+  /// refusal DKI14, detail provider: the stored channel cannot receive
+  ///
+  /// In en, this message translates to:
+  /// **'Only a French platform can bring you your suppliers’ invoices. Choose it as the channel and save.'**
+  String get refusalReceivingProvider;
 
   /// #4456 DKG31: a request id sent again by a person other than the one who sent it first; nothing happened
   ///
@@ -75824,6 +76279,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'unpaid, overdue, chase'**
   String get searchWordsFunctionDunning;
+
+  /// never shown: everyday words, separated by commas, that lead the search to e-invoices sent to customers and received from suppliers; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'receive invoices, supplier invoices, incoming bills, electronic invoice, platform'**
+  String get searchWordsFunctionEinvoiceCustomerDelivery;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Employees"; words a person would type, not a translation
   ///
@@ -90984,12 +91445,6 @@ abstract class AppLocalizations {
   /// **'Nothing is in stock yet.'**
   String get stockEmpty;
 
-  /// Empty stock page: opens a new count, the way goods come in that lie on the shelf without a purchase
-  ///
-  /// In en, this message translates to:
-  /// **'Enter what is on your shelves'**
-  String get stockEmptyCount;
-
   /// #4161 empty result under filters
   ///
   /// In en, this message translates to:
@@ -91883,6 +92338,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No lot'**
   String get stockNoLot;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'Add a place'**
+  String get stockOpeningAddPlace;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'{item}: {problem}'**
+  String stockOpeningAtLine(String item, String problem);
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} item is now in stock.} other{{count} items are now in stock.}}'**
+  String stockOpeningBooked(int count);
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get stockOpeningConfirm;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount of at least zero, with at most six decimals.'**
+  String get stockOpeningCostInvalid;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'Cost not known'**
+  String get stockOpeningCostUnknown;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No item entered yet} one{{count} item entered} other{{count} items entered}}'**
+  String stockOpeningEntered(int count);
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'These items have never moved. Enter how many you have and what one cost. Leave a line empty if you have none.'**
+  String get stockOpeningIntro;
+
+  /// The page that enters the opening stock; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Together {amount}'**
+  String stockOpeningLineValue(String amount);
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the lot code.'**
+  String get stockOpeningLotMissing;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came. {count, plural, one{{count} item may already be booked.} other{{count} items may already be booked.}} Press Confirm again: nothing is booked twice.'**
+  String stockOpeningMayBeSaved(int count);
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'First say where your goods stand: add a place.'**
+  String get stockOpeningNoPlace;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing left to enter: every item in stock has already moved.'**
+  String get stockOpeningNone;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} item was not booked and is still here.} other{{count} items were not booked and are still here.}}'**
+  String stockOpeningNotBooked(int count);
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'The stock of your business is not set up yet. Turn the function “Stock” off and on again, then come back.'**
+  String get stockOpeningNotOpen;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a quantity in at least one line.'**
+  String get stockOpeningNothing;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No piece read yet} one{{count} piece read} other{{count} pieces read}}'**
+  String stockOpeningPieces(int count);
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity ({unit})'**
+  String stockOpeningQuantity(String unit);
+
+  /// The page that enters the opening stock: its title and the button that leads there. For who may not enter it the same button opens a stock count
+  ///
+  /// In en, this message translates to:
+  /// **'Enter what is on your shelves'**
+  String get stockOpeningTitle;
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'Cost per unit before VAT'**
+  String get stockOpeningUnitCost;
+
+  /// The page that enters the opening stock; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Value {amount}'**
+  String stockOpeningValue(String amount);
+
+  /// The page that enters the opening stock
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} of them without a known cost} other{{count} of them without a known cost}}'**
+  String stockOpeningWithoutCost(int count);
 
   /// On a purchase order none of whose goods were put away
   ///

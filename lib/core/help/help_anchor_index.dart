@@ -113,6 +113,7 @@ const helpAnchorIndex = <String>{
   AvailabilityHelpAnchor.availabilityLimits,
   HelpAnchor.einvoiceOverview,
   HelpAnchor.einvoiceSend,
+  HelpAnchor.einvoiceReceive,
   HelpAnchor.einvoiceEndpoint,
   HelpAnchor.einvoiceToken,
   HelpAnchor.einvoiceAuthHeader,

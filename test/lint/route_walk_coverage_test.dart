@@ -31,6 +31,7 @@ const Map<String, String> _noLayoutOfItsOwn = {
   '/stock/counts': '#4172 a list of cards and a sheet; its widget tests render it at phone and desk widths',
   '/stock/reorder': '#4294 two lists and a button; its widget tests render it at phone and desk widths',
   '/stock/value': '#4173 a total and two lists; its widget tests render it at phone and desk widths',
+  '/stock/opening': 'a list of lines and one Confirm; its widget tests render it at phone and desk widths',
   '/stock/units': '#4435 a list and sheets; widget tests render it at phone and desk',
   '/settings/values': 'sections of rows and a filter; its widget tests render it at phone, tablet and desk widths',
   '/installation/settings': 'the same page as /settings/values, for the operator',

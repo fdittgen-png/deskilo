@@ -84,5 +84,6 @@
   "searchWordsActionNewSupplier": "vendedor, acreedor, distribuidor",
   "searchWordsActionNewItem": "producto, mercancía, referencia",
   "searchWordsActionNewProject": "encargo, obra, trabajo",
-  "searchWordsActionInvite": "nueva persona, compañero, equipo"
+  "searchWordsActionInvite": "nueva persona, compañero, equipo",
+  "searchWordsFunctionEinvoiceCustomerDelivery": "recibir facturas, factura de proveedor, factura recibida, factura electrónica, plataforma"
 }

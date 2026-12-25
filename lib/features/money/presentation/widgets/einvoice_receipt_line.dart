@@ -57,6 +57,7 @@ class EInvoiceReceiptLine extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final summary = transmission.receiptSummary;
+    final refusals = transmission.platformRefusals;
     final askable =
         canAsk &&
         transmission.id.isNotEmpty &&
@@ -75,9 +76,27 @@ class EInvoiceReceiptLine extends ConsumerWidget {
               ),
             ),
           ),
+        if (refusals.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.xs),
+            child: Text(
+              l10n.eInvoiceSentRefusedByPlatform(refusals.join(' · ')),
+              key: const ValueKey('einvoice-platform-refused'),
+              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
+            ),
+          ),
+        if (transmission.takenByPlatform)
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.xs),
+            child: Text(
+              l10n.eInvoiceSentTakenByPlatform,
+              key: const ValueKey('einvoice-taken-by-platform'),
+              style: theme.textTheme.bodySmall,
+            ),
+          )
         // #3881 — taken but not confirmed: the person knows why nothing
         // moved, and what to do (ask again later).
-        if (transmission.awaitsDocumentVerdict)
+        else if (transmission.awaitsDocumentVerdict)
           Padding(
             padding: const EdgeInsets.only(top: AppSpacing.xs),
             child: Text(

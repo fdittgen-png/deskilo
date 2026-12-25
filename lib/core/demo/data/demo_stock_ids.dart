@@ -16,6 +16,9 @@ abstract final class DemoStockPlace {
   static const transit = 'demo-place-transit';
   static const supplier = 'demo-place-supplier';
 
+  /// Where the goods come from that were on the shelves before the stock was kept here.
+  static const opening = 'demo-place-opening';
+
   /// Goods sold on an invoice go there (#4433).
   static const customer = 'demo-place-customer';
   static const loss = 'demo-place-loss';

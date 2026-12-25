@@ -15919,6 +15919,117 @@ class AppLocalizationsEs extends AppLocalizations {
       'Elija el esquema de la dirección en la lista.';
 
   @override
+  String get eInvoiceArrivedAllTheSame => 'Archivar de todos modos';
+
+  @override
+  String get eInvoiceArrivedAllTheSameAsk =>
+      'Mire primero el archivo. La factura quedará en su bandeja, para asociarla o rechazarla; no se paga nada.';
+
+  @override
+  String get eInvoiceArrivedAlreadyHere =>
+      'Ya está aquí: hay una factura de este proveedor con este número en DesKilo.';
+
+  @override
+  String get eInvoiceArrivedEmpty => 'El archivo está vacío.';
+
+  @override
+  String get eInvoiceArrivedEncoding =>
+      'Los caracteres de este archivo no se pueden leer.';
+
+  @override
+  String get eInvoiceArrivedFileStem => 'factura recibida';
+
+  @override
+  String get eInvoiceArrivedFiled => 'La factura está en su bandeja.';
+
+  @override
+  String get eInvoiceArrivedMissingField =>
+      'Falta un dato que toda factura necesita, como su número, su fecha o su total.';
+
+  @override
+  String get eInvoiceArrivedNoData =>
+      'Este PDF no contiene datos de factura. Ábralo e introduzca la factura a mano.';
+
+  @override
+  String get eInvoiceArrivedNoName => 'Documento sin nombre';
+
+  @override
+  String get eInvoiceArrivedNotAvailable =>
+      'Su plataforma no tiene este archivo. Busque la factura allí.';
+
+  @override
+  String get eInvoiceArrivedNotDelivered =>
+      'Su plataforma no ha entregado el archivo. Busque la factura allí.';
+
+  @override
+  String get eInvoiceArrivedNotFiled =>
+      'No se pudo archivar la factura. Inténtelo de nuevo.';
+
+  @override
+  String get eInvoiceArrivedNotProcessed =>
+      'Su plataforma no pudo leer la factura de este PDF. Ábralo e introduzca la factura a mano.';
+
+  @override
+  String get eInvoiceArrivedNotXml =>
+      'El archivo está dañado y no se puede leer.';
+
+  @override
+  String get eInvoiceArrivedOpen => 'Guardar el archivo';
+
+  @override
+  String get eInvoiceArrivedOpenFailed =>
+      'No se pudo obtener el archivo. Inténtelo de nuevo.';
+
+  @override
+  String get eInvoiceArrivedOtherCompany => 'Dirigida a otra empresa';
+
+  @override
+  String get eInvoiceArrivedOtherReason =>
+      'No se puede leer, por un motivo que esta versión de la aplicación no conoce.';
+
+  @override
+  String eInvoiceArrivedPlatformSite(String platform) {
+    return 'Ir a $platform';
+  }
+
+  @override
+  String get eInvoiceArrivedReading => 'Leyendo lo que ha llegado…';
+
+  @override
+  String get eInvoiceArrivedRejectThere =>
+      'Su proveedor solo lo sabrá en su plataforma. Rechácela también allí.';
+
+  @override
+  String get eInvoiceArrivedTitle => 'Llegadas de su plataforma';
+
+  @override
+  String get eInvoiceArrivedTooLarge =>
+      'El archivo es demasiado grande para leerlo.';
+
+  @override
+  String get eInvoiceArrivedTooManyDecimals =>
+      'Un importe tiene más decimales de los que permite su moneda.';
+
+  @override
+  String get eInvoiceArrivedTotalsDiffer =>
+      'Los totales no cuadran: el neto más el impuesto no da el total.';
+
+  @override
+  String get eInvoiceArrivedUnknownType => 'El archivo no es ni XML ni PDF.';
+
+  @override
+  String get eInvoiceArrivedUnsupportedRoot =>
+      'El archivo no es una factura electrónica.';
+
+  @override
+  String get eInvoiceArrivedWaiting =>
+      'Aún no leída. Se intentará de nuevo la próxima vez que se abra esta página.';
+
+  @override
+  String get eInvoiceArrivedWaitingForOthers =>
+      'Aún no leída. Quien aprueba los gastos y ve las finanzas la archiva al abrir esta página.';
+
+  @override
   String get eInvoiceChannelGapBuyerEndpoint =>
       'la dirección electrónica del cliente (BT-49) en su perfil';
 
@@ -16128,6 +16239,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Ningún gasto registrado tiene este importe.';
 
   @override
+  String get eInvoiceInboxPageTitle => 'Facturas electrónicas recibidas';
+
+  @override
+  String get eInvoiceInboxReadIntro =>
+      'Las facturas electrónicas que sus proveedores le envían. Quien aprueba los gastos las concilia o las rechaza.';
+
+  @override
   String get eInvoiceInboxReason => 'Motivo';
 
   @override
@@ -16333,6 +16451,15 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get eInvoiceSentNotIntact =>
       'La copia conservada de lo enviado no está intacta: no se ha entregado.';
+
+  @override
+  String eInvoiceSentRefusedByPlatform(String reasons) {
+    return 'La plataforma la rechazó: $reasons';
+  }
+
+  @override
+  String get eInvoiceSentTakenByPlatform =>
+      'Aceptada por la plataforma, sin respuesta del cliente todavía.';
 
   @override
   String get eInvoiceSubdivisionField =>
@@ -16736,6 +16863,52 @@ class AppLocalizationsEs extends AppLocalizations {
       'Hay un token guardado (escriba uno nuevo para reemplazarlo).';
 
   @override
+  String get einvoiceConnectionAccessRefused =>
+      'La plataforma ha rechazado el acceso. Copie de nuevo el identificador y el secreto de cliente desde su cuenta, guarde y vuelva a comprobar.';
+
+  @override
+  String einvoiceConnectionAs(String company) {
+    return 'Conectado como $company.';
+  }
+
+  @override
+  String get einvoiceConnectionCheck => 'Comprobar la conexión';
+
+  @override
+  String get einvoiceConnectionCheckFailed =>
+      'No se comprobó la conexión. Inténtelo de nuevo.';
+
+  @override
+  String get einvoiceConnectionConnected => 'Conectado.';
+
+  @override
+  String get einvoiceConnectionLive => 'Cuenta real.';
+
+  @override
+  String get einvoiceConnectionNotReachable =>
+      'La plataforma no responde. Inténtelo de nuevo en unos minutos; si sigue igual, pregunte a la plataforma.';
+
+  @override
+  String get einvoiceConnectionNotYet =>
+      'La conexión aún no se puede comprobar.';
+
+  @override
+  String get einvoiceConnectionOtherCompany =>
+      'El número de empresa de esta cuenta no es el de su empresa. Use la cuenta de su propia empresa o corrija el número en los datos de su empresa.';
+
+  @override
+  String get einvoiceConnectionSaveFirst =>
+      'Guarde primero: se comprueba el acceso guardado.';
+
+  @override
+  String get einvoiceConnectionTest =>
+      'Cuenta de prueba: solo para probar, sin facturas reales.';
+
+  @override
+  String get einvoiceConnectionUnexpected =>
+      'La respuesta no viene de una plataforma con la interfaz estándar. Revise las direcciones que le dio su plataforma, guarde y vuelva a comprobar.';
+
+  @override
   String get einvoiceCustomerSectionHelp =>
       'Adónde van las facturas para el cliente: su punto de acceso Peppol, portal o la API acordada — separado de la plataforma gubernamental.';
 
@@ -16766,6 +16939,57 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get einvoiceEnvUat => 'UAT (plataforma de prueba)';
+
+  @override
+  String get einvoiceReceivingCopy =>
+      'Este es el lado de prueba de su empresa. La recepción no viene del lado real: aquí está desactivada hasta que la active.';
+
+  @override
+  String einvoiceReceivingLastAsked(String when) {
+    return 'Última consulta: $when';
+  }
+
+  @override
+  String get einvoiceReceivingNoRight =>
+      'Solo quien puede gestionar las integraciones puede comprobar la conexión o cambiar esto.';
+
+  @override
+  String get einvoiceReceivingNotAskedYet =>
+      'Aún sin consultar: la primera vez será en menos de una hora.';
+
+  @override
+  String get einvoiceReceivingNotChanged =>
+      'El interruptor no se cambió. Inténtelo de nuevo.';
+
+  @override
+  String get einvoiceReceivingProblemAccess =>
+      'La última vez, la plataforma rechazó el acceso. Compruebe la conexión arriba.';
+
+  @override
+  String get einvoiceReceivingProblemAddress =>
+      'DesKilo no puede usar la dirección de la plataforma. Pida la dirección correcta a la plataforma, guárdela y compruebe la conexión.';
+
+  @override
+  String get einvoiceReceivingProblemReach =>
+      'La última vez, la plataforma no respondió. DesKilo lo vuelve a intentar solo.';
+
+  @override
+  String get einvoiceReceivingProblemUnfinished =>
+      'La última vez no se pudo recoger todo. DesKilo lo vuelve a intentar solo.';
+
+  @override
+  String get einvoiceReceivingSwitch => 'Recibir facturas de proveedores';
+
+  @override
+  String get einvoiceReceivingSwitchHelp =>
+      'DesKilo pregunta cada hora a su plataforma si hay facturas nuevas.';
+
+  @override
+  String get einvoiceReceivingTitle => 'Conexión y recepción';
+
+  @override
+  String get einvoiceReceivingTurnedOn =>
+      'La recepción de facturas de proveedores ya está activada. Puede desactivarla con el interruptor de abajo.';
 
   @override
   String get einvoiceTestAccepted =>
@@ -22161,6 +22385,50 @@ class AppLocalizationsEs extends AppLocalizations {
   String frEReportingDocumentUnsupportedCommercialLine(String number) {
     return '$number: una línea que esta versión no sabe leer';
   }
+
+  @override
+  String get frenchPlatformAddressMissing =>
+      'Introduzca la dirección. Se la da su plataforma.';
+
+  @override
+  String get frenchPlatformLabel => 'Plataforma francesa';
+
+  @override
+  String frenchPlatformNotOpened(String address) {
+    return 'No se pudo abrir la página. Vaya a $address en su navegador.';
+  }
+
+  @override
+  String get frenchPlatformOpen => 'Abrir una cuenta en SUPER PDP';
+
+  @override
+  String get frenchPlatformOther => 'Otra plataforma con la interfaz estándar';
+
+  @override
+  String frenchPlatformPrice(
+    String perInvoice,
+    String perYear,
+    String identity,
+    String date,
+  ) {
+    return 'SUPER PDP cobra $perInvoice por factura, al menos $perYear al año, y $identity por la verificación de identidad. Precios del $date, fijados por SUPER PDP.';
+  }
+
+  @override
+  String get frenchPlatformSecretAgain =>
+      'Introduzca de nuevo el secreto de cliente: el guardado pertenece a la plataforma anterior.';
+
+  @override
+  String get frenchPlatformStepAccess =>
+      'En esa cuenta, cree un acceso para DesKilo. Recibirá un identificador de cliente y un secreto de cliente.';
+
+  @override
+  String get frenchPlatformStepAccount =>
+      'Abra una cuenta para su empresa en SUPER PDP y confirme allí su identidad.';
+
+  @override
+  String get frenchPlatformStepSave =>
+      'Introduzca ambos aquí abajo y guarde. DesKilo ya conoce las direcciones.';
 
   @override
   String get gebuevProcedureAccessBody =>
@@ -43450,6 +43718,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'No hubo inversión del sujeto pasivo en este periodo.';
 
   @override
+  String get receivingDutyLine =>
+      'Desde septiembre de 2026 debe poder recibir facturas electrónicas. Elija una plataforma.';
+
+  @override
   String recordDisposalAhead(String day) {
     return 'Esto solo mira adelante, al $day. Desde aquí no se puede eliminar nada.';
   }
@@ -44774,6 +45046,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se acepta el IVA de este gasto: elija un tipo de IVA de este negocio e indique el IVA repercutido por un proveedor en el extranjero solo como el tipo y el importe de su documento.';
 
   @override
+  String get refusalInboxAlreadyHere => 'Esta factura ya está en la bandeja.';
+
+  @override
   String refusalMainStoreExpired(String held, String asked) {
     return 'El almacén principal solo tiene $held de los $asked que pide esta venta aptos para vender: el resto ha caducado. No se retiró nada y la venta no se confirmó.';
   }
@@ -44845,6 +45120,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String refusalReceiptRejectionReason(String line) {
     return 'Indique por qué se rechazan las mercancías de la línea $line.';
   }
+
+  @override
+  String refusalReceivingFeatureOff(String function) {
+    return 'Las facturas de proveedores no se pueden recibir mientras la función «$function» esté desactivada. Actívela primero en los ajustes.';
+  }
+
+  @override
+  String get refusalReceivingIncomplete =>
+      'El acceso a su plataforma no está completo. Rellene todos los campos y guarde.';
+
+  @override
+  String get refusalReceivingNotReady =>
+      'Aún no se pueden recibir facturas de proveedores. Revise el acceso a su plataforma y guárdelo de nuevo.';
+
+  @override
+  String get refusalReceivingProvider =>
+      'Solo una plataforma francesa puede traerle las facturas de sus proveedores. Elíjala como canal y guarde.';
 
   @override
   String get refusalRequestOfAnother =>
@@ -49492,6 +49784,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchWordsFunctionDunning => 'vencido, impagado, moroso';
+
+  @override
+  String get searchWordsFunctionEinvoiceCustomerDelivery =>
+      'recibir facturas, factura de proveedor, factura recibida, factura electrónica, plataforma';
 
   @override
   String get searchWordsFunctionEmployees =>
@@ -59518,9 +59814,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockEmpty => 'Todavía no hay nada en existencias.';
 
   @override
-  String get stockEmptyCount => 'Introducir lo que hay en sus estanterías';
-
-  @override
   String get stockEmptyFiltered => 'Nada coincide con estos filtros.';
 
   @override
@@ -60039,6 +60332,135 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockNoLot => 'Sin lote';
+
+  @override
+  String get stockOpeningAddPlace => 'Añadir un lugar';
+
+  @override
+  String stockOpeningAtLine(String item, String problem) {
+    return '$item: $problem';
+  }
+
+  @override
+  String stockOpeningBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count artículos ya están en existencias.',
+      one: '$count artículo ya está en existencias.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockOpeningConfirm => 'Confirmar';
+
+  @override
+  String get stockOpeningCostInvalid =>
+      'Anote un importe desde cero, con seis decimales como máximo.';
+
+  @override
+  String get stockOpeningCostUnknown => 'Coste desconocido';
+
+  @override
+  String stockOpeningEntered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count artículos anotados',
+      one: '$count artículo anotado',
+      zero: 'Ningún artículo anotado todavía',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockOpeningIntro =>
+      'Estos artículos nunca se han movido. Anote cuántos tiene y cuánto costó cada uno. Deje vacía la línea de lo que no tenga.';
+
+  @override
+  String stockOpeningLineValue(String amount) {
+    return 'En total $amount';
+  }
+
+  @override
+  String get stockOpeningLotMissing => 'Anote el código del lote.';
+
+  @override
+  String stockOpeningMayBeSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Puede que $count artículos ya estén registrados.',
+      one: 'Puede que $count artículo ya esté registrado.',
+    );
+    return 'No llegó respuesta. $_temp0 Pulse Confirmar otra vez: nada se registra dos veces.';
+  }
+
+  @override
+  String get stockOpeningNoPlace =>
+      'Indique primero dónde está su mercancía: añada un lugar.';
+
+  @override
+  String get stockOpeningNone =>
+      'No queda nada por anotar: todos los artículos en existencias ya se han movido.';
+
+  @override
+  String stockOpeningNotBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count artículos no se han registrado y siguen aquí.',
+      one: '$count artículo no se ha registrado y sigue aquí.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockOpeningNotOpen =>
+      'Las existencias de su negocio aún no están preparadas. Desactive y vuelva a activar la función «Existencias» y regrese aquí.';
+
+  @override
+  String get stockOpeningNothing => 'Anote una cantidad en al menos una línea.';
+
+  @override
+  String stockOpeningPieces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count piezas leídas',
+      one: '$count pieza leída',
+      zero: 'Ninguna pieza leída todavía',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stockOpeningQuantity(String unit) {
+    return 'Cantidad ($unit)';
+  }
+
+  @override
+  String get stockOpeningTitle => 'Introducir lo que hay en sus estanterías';
+
+  @override
+  String get stockOpeningUnitCost => 'Coste unitario sin IVA';
+
+  @override
+  String stockOpeningValue(String amount) {
+    return 'Valor $amount';
+  }
+
+  @override
+  String stockOpeningWithoutCost(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de ellos sin coste conocido',
+      one: '$count de ellos sin coste conocido',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get stockOrderNothingInStock =>

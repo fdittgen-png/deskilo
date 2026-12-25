@@ -4042,7 +4042,13 @@ Open **Stock** in the menu, directly below **Purchases & suppliers**. Everything
 - **Places** holds the sites, zones, shelves and bins with their addresses.
 - **Stock settings** keeps every stock parameter on one page: the stock features with their switches, and the stock rules. A stock setting you find elsewhere links here. Each rule is changed by whoever holds its own right (most by **Edit workspace settings**, the count and expiry rules by **Move goods in and out of stock**); a rule you may not change shows its value and says which right changes it.
 
-**When nothing is in stock yet.** Without a place or an item, the page **Stock** offers **Add your first place** and **Add your first item**. With both, it says *Nothing is in stock yet.* and offers two ways to begin. **Enter what is on your shelves** opens a new stock count: choose the item and the place, type how much lies there and record it. Once the count is applied, the goods are in stock. An item kept by lot or with variants comes in with a delivery instead. **New purchase order** orders goods from a supplier. Each button appears only where its feature is on (*Stock counts*, *Order from suppliers*) and your role allows it. The empty tab **Movements** says *Every delivery, transfer, sale and correction of your goods will stand here.*
+**When nothing is in stock yet.** Without a place or an item, the page **Stock** offers **Add your first place** and **Add your first item**. With both, it says *Nothing is in stock yet.* and offers two ways to begin: **Enter what is on your shelves**, for the goods you have already, and **New purchase order**, which orders goods from a supplier. Each button appears only where your role allows it, and the order only where *Order from suppliers* is on. The empty tab **Movements** says *Every delivery, transfer, sale and correction of your goods will stand here.*
+
+**What is on your shelves on the first day.** **Enter what is on your shelves** lists every item that has never moved, one line each. Enter the place, how many there are and what one cost before VAT. Leave the cost empty if nobody knows it: the goods are in stock all the same, and the stock value names them under *Cost unknown*. An item kept by lot, by expiry date or with a tag on each piece asks for that in its line, and each variant has a line of its own. **Confirm** books what you entered; a line that cannot be booked stays and says why. An item you add later offers **Opening stock** under **Items** for as long as it has never moved.
+
+<p><img src="images/user-stock-opening.en.b4cc9279a.jpg" width="280"></p>
+
+Entering the opening stock takes two rights, **Move goods in and out of stock** and **Approve stock adjustments**. With the first alone, the button opens a new stock count, where *Stock counts* is on: choose the item and the place, type how much lies there and record it. Once the count is applied, the goods are in stock. A count does not ask what they cost, and an item kept by lot or with variants comes in with a delivery instead.
 
 **Moving goods.** On **Transfers**, **Move goods** takes an item from one place to another. Two places of the same site move the goods at once; places of different sites load them onto the way, and they stay on the way, visible on **Transfers**, until the other site receives them. **Receive** on a load takes all or part of it onto a place of the destination site; what you leave out stays on the way. A quantity is exact as you type it, and a request that asks for more than is on hand is refused whole: nothing moves.
 
@@ -8287,7 +8293,7 @@ You tell DesKilo where to post your invoices as machine-readable files.
 - Posting the file is the second of three steps: see [What the app issues, and what stays with your accountant](#what-the-app-issues-and-what-stays-with-your-accountant).
 - In Italy, Spain, Poland and Romania no live invoice is issued before the installation's operator has recorded the production authorisation of the national platform (in Italy the SdI): its reference and its day, under **National e-invoicing channels** on the operator's **My spaces** page. Check the connection first: **Send a test document** in the setup guide's e-invoicing step: the proforma of a member's current month, with a test number, goes to the platform's test environment with its test credentials. Nothing is issued, numbered or booked. Once the platform accepts it, the setup step says the test is accepted; it does not open live issuing. New credentials or another seller identity ask for a new test and a new record. A workspace that already issued on a test keeps issuing until the operator records its authorisation.
 
-**See also:** [Sending an e-invoice](#sending-an-e-invoice) · [Legal identity](#your-legal-identity)
+**See also:** [Sending an e-invoice](#sending-an-e-invoice) · [Receive your suppliers' e-invoices](#receive-your-suppliers-e-invoices) · [Legal identity](#your-legal-identity)
 
 <!-- anchor: user.money.einvoice.endpoint -->
 ### Upload URL
@@ -8459,6 +8465,52 @@ You want to hand an issued invoice over in its machine-readable form.
 - If the platform's answer is lost after the document may have left, the invoice shows **outcome unknown** and **Send** is not offered again. Check the platform's own record, then tap **Record what happened** and say what you found, why you are sure and what you checked. Someone who may issue invoices can do this once; nothing is sent by it.
 
 **See also:** [The e-invoicing platform](#the-e-invoicing-platform) · [The Invoicing screen](#the-invoicing-screen)
+
+<!-- anchor: user.money.einvoice.receive -->
+### Receive your suppliers' e-invoices
+
+**Audience:** Owner · Administrator with the permission
+
+You connect your French platform once. From then on your suppliers' electronic invoices arrive in DesKilo by themselves.
+
+**Steps**
+
+1. Open [E-invoicing platform](https://fdittgen-png.github.io/deskilo/#/einvoice-config) and choose **French accredited platform (PA)** under **Channel**.
+2. Under **French platform**, choose SUPER PDP and enter the **Client id** and the **Client secret** from your account there. **Open an account at SUPER PDP** takes you to its page. With **Another platform with the standard interface**, enter its addresses as well.
+3. Tap **Save**, then **Check the connection**. It says which company the account belongs to, and whether it is a live account or a test account.
+4. Look at **Receive suppliers’ invoices**. The first good check of your own live account turns it on. With a test account, turn it on yourself.
+
+**Good to know**
+
+- While it is on, DesKilo asks the platform for new invoices every hour. Below the switch you read when it last asked, and what went wrong if something did.
+- If you turn the switch off, it stays off: a later check does not turn it on again. On the test side of a business it is off until you turn it on there.
+- If the check says that the company number is not yours, use the account of your own business, or correct the number in your legal identity.
+- Receiving works once the server of your business has this function; until then the check says that the connection cannot be checked yet. **E-invoice delivery to customers** must be switched on, and only someone with the permission **Manage integrations** can connect the platform.
+
+**See also:** [Received e-invoices](#received-e-invoices) · [The e-invoicing platform](#the-e-invoicing-platform)
+
+<!-- anchor: user.money.einvoice.received -->
+### Received e-invoices
+
+**Audience:** Owner · Billing administrator
+
+You find the electronic invoices of your suppliers in one place and decide about each of them.
+
+**Steps**
+
+1. Open **Received e-invoices** from [Accounting & VAT](https://fdittgen-png.github.io/deskilo/#/money/accounting), or tap the line about supplier e-invoices in **What needs you**. If you also look after the connections, the page is called **E-invoicing platform** and the invoices stand below the settings.
+2. Look under **Supplier invoices**. What your platform handed over is read while the page opens and stands there as **To decide**. Nothing is approved or paid by that.
+3. Tap **Match to an expense** if the expense was filed already, or **Reject** and give a reason.
+4. Look under **Arrived from your platform** too: what stands there is not among your invoices yet, and says why. Tap **Save the file** to look at it, and **File it all the same** if it is yours after all.
+
+**Good to know**
+
+- An invoice addressed to another company is set aside, and so is one that is already here: the same supplier, the same number. It waits there until a person decides.
+- A file that cannot be read stays there with its reason: a PDF without invoice data, a damaged file, totals that do not add up. Save the file and enter the invoice by hand.
+- Your supplier does not learn from DesKilo that you rejected an invoice. Refuse it on your platform too.
+- Whoever sees the finances can read this page without looking after the connections. Filing, matching and rejecting also needs the permission **Approve expenses**: what arrived waits until someone who has both opens the page.
+
+**See also:** [Receive your suppliers' e-invoices](#receive-your-suppliers-e-invoices) · [The e-invoicing platform](#the-e-invoicing-platform)
 
 <!-- anchor: user.money.reports.invoice-template -->
 ### The invoice PDF template

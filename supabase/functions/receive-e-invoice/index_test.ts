@@ -19,9 +19,10 @@ import {
   TOKEN,
   WORDS,
 } from "./fakes_test.ts";
-import { cii, deflated, Pdf, ublInvoice } from "./pdf_fixtures_test.ts";
+import { cii, deflated, Pdf, ublInvoice } from "../_shared/pdf_fixtures_test.ts";
+import { ORIGINAL_BYTES } from "../_shared/received_document.ts";
 import { type Deps, handle, LEASE_SECONDS, RECEIVE_SECRET_HEADER, serve } from "./index.ts";
-import { CALL_TIMEOUT_MS, ORIGINAL_BYTES, SEARCH_BYTES } from "./platform.ts";
+import { CALL_TIMEOUT_MS, SEARCH_BYTES } from "./platform.ts";
 import { BYTES_A_ROUND, DOCUMENTS_A_ROUND, PAGES_A_ROUND, ROUNDS_UNTIL_GIVEN_UP, RUN_BUDGET_MS } from "./round.ts";
 
 const SECRET = "receive-secret-for-tests";

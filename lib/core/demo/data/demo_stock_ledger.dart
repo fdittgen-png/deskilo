@@ -169,6 +169,10 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
   /// The ledger every Demo stock fake reads and writes.
   late final StockLedger core;
 
+  /// What the opening stock of an item cost, as it was entered: the quantity and its cost in minor units, or null when
+  /// nobody knew it. The Demo keeps one cost per item, so a second opening adds to the first.
+  final Map<String, ({ExactQuantity quantity, int? totalMinor})> openingCosts = {};
+
   /// #4819 -- named in the language the Demo was entered in.
   static List<StockItem> get items => [_beans, _milk, _mugs, _syrup, _shirt, _basket, _apples, _bottle, _cable];
 

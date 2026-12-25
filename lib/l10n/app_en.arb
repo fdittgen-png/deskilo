@@ -21166,6 +21166,131 @@
   "@eInvoiceAddressSchemeRefused": {
     "description": "#4501 an e-invoicing address names a scheme not in the list"
   },
+  "eInvoiceArrivedAllTheSame": "File it all the same",
+  "@eInvoiceArrivedAllTheSame": {
+    "description": "button and question title: a document that was set aside goes into the inbox"
+  },
+  "eInvoiceArrivedAllTheSameAsk": "Look at the file first. The invoice then stands in your inbox, to be matched or rejected; nothing is paid.",
+  "@eInvoiceArrivedAllTheSameAsk": {
+    "description": "the question before a set-aside document is filed"
+  },
+  "eInvoiceArrivedAlreadyHere": "Already here: an invoice of this supplier with this number is in DesKilo.",
+  "@eInvoiceArrivedAlreadyHere": {
+    "description": "why a document is set aside"
+  },
+  "eInvoiceArrivedEmpty": "The file is empty.",
+  "@eInvoiceArrivedEmpty": {
+    "description": "why a document cannot be read"
+  },
+  "eInvoiceArrivedEncoding": "The letters in this file cannot be read.",
+  "@eInvoiceArrivedEncoding": {
+    "description": "why a document cannot be read: its text encoding"
+  },
+  "eInvoiceArrivedFileStem": "received invoice",
+  "@eInvoiceArrivedFileStem": {
+    "description": "first words of the name of a saved original, before its day; letters without accents only"
+  },
+  "eInvoiceArrivedFiled": "The invoice is in your inbox.",
+  "@eInvoiceArrivedFiled": {
+    "description": "said after a set-aside document was filed"
+  },
+  "eInvoiceArrivedMissingField": "A detail every invoice needs is missing, such as its number, its date or its total.",
+  "@eInvoiceArrivedMissingField": {
+    "description": "why a document cannot be read"
+  },
+  "eInvoiceArrivedNoData": "This PDF has no invoice data in it. Open it and enter the invoice by hand.",
+  "@eInvoiceArrivedNoData": {
+    "description": "why a document cannot be read"
+  },
+  "eInvoiceArrivedNoName": "Document without a name",
+  "@eInvoiceArrivedNoName": {
+    "description": "an arrived document whose file has no name"
+  },
+  "eInvoiceArrivedNotAvailable": "Your platform does not have this file. Look for the invoice there.",
+  "@eInvoiceArrivedNotAvailable": {
+    "description": "why a document cannot be read"
+  },
+  "eInvoiceArrivedNotDelivered": "Your platform did not hand over the file. Look for the invoice there.",
+  "@eInvoiceArrivedNotDelivered": {
+    "description": "why a document cannot be read"
+  },
+  "eInvoiceArrivedNotFiled": "The invoice could not be filed. Try again.",
+  "@eInvoiceArrivedNotFiled": {
+    "description": "filing a set-aside document failed"
+  },
+  "eInvoiceArrivedNotProcessed": "Your platform could not read the invoice in this PDF. Open it and enter the invoice by hand.",
+  "@eInvoiceArrivedNotProcessed": {
+    "description": "why a document cannot be read"
+  },
+  "eInvoiceArrivedNotXml": "The file is damaged and cannot be read.",
+  "@eInvoiceArrivedNotXml": {
+    "description": "why a document cannot be read"
+  },
+  "eInvoiceArrivedOpen": "Save the file",
+  "@eInvoiceArrivedOpen": {
+    "description": "button: saves the original of an arrived document on the device"
+  },
+  "eInvoiceArrivedOpenFailed": "The file could not be fetched. Try again.",
+  "@eInvoiceArrivedOpenFailed": {
+    "description": "fetching the original failed"
+  },
+  "eInvoiceArrivedOtherCompany": "Addressed to another company",
+  "@eInvoiceArrivedOtherCompany": {
+    "description": "why a document is set aside: the buyer number in it is not the business's"
+  },
+  "eInvoiceArrivedOtherReason": "It cannot be read, for a reason this version of the app does not know.",
+  "@eInvoiceArrivedOtherReason": {
+    "description": "why a document cannot be read: a reason of a newer server"
+  },
+  "eInvoiceArrivedPlatformSite": "Go to {platform}",
+  "@eInvoiceArrivedPlatformSite": {
+    "description": "link to the platform's own site; its name",
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "eInvoiceArrivedReading": "Reading what arrived…",
+  "@eInvoiceArrivedReading": {
+    "description": "shown while arrived documents are read and filed"
+  },
+  "eInvoiceArrivedRejectThere": "Your supplier learns this only on your platform. Refuse it there too.",
+  "@eInvoiceArrivedRejectThere": {
+    "description": "in the reject dialog, for an invoice that arrived through the platform"
+  },
+  "eInvoiceArrivedTitle": "Arrived from your platform",
+  "@eInvoiceArrivedTitle": {
+    "description": "heading above the documents the platform handed over that are not in the inbox"
+  },
+  "eInvoiceArrivedTooLarge": "The file is too large to be read.",
+  "@eInvoiceArrivedTooLarge": {
+    "description": "why a document cannot be read"
+  },
+  "eInvoiceArrivedTooManyDecimals": "An amount has more decimals than its currency allows.",
+  "@eInvoiceArrivedTooManyDecimals": {
+    "description": "why a document cannot be read"
+  },
+  "eInvoiceArrivedTotalsDiffer": "The totals do not add up: net plus tax is not the total.",
+  "@eInvoiceArrivedTotalsDiffer": {
+    "description": "why an invoice is not taken, arrived or uploaded"
+  },
+  "eInvoiceArrivedUnknownType": "The file is neither an XML nor a PDF.",
+  "@eInvoiceArrivedUnknownType": {
+    "description": "why a document cannot be read"
+  },
+  "eInvoiceArrivedUnsupportedRoot": "The file is not an electronic invoice.",
+  "@eInvoiceArrivedUnsupportedRoot": {
+    "description": "why a document cannot be read"
+  },
+  "eInvoiceArrivedWaiting": "Not read yet. It is tried again the next time this page is opened.",
+  "@eInvoiceArrivedWaiting": {
+    "description": "an arrived document that waits, for whoever may file it"
+  },
+  "eInvoiceArrivedWaitingForOthers": "Not read yet. Someone who approves expenses and sees the finances files it by opening this page.",
+  "@eInvoiceArrivedWaitingForOthers": {
+    "description": "an arrived document that waits, for whoever may not file it"
+  },
   "eInvoiceChannelGapBuyerEndpoint": "the customer’s electronic address (BT-49) on their profile",
   "@eInvoiceChannelGapBuyerEndpoint": {
     "description": "#2358 channel gap"
@@ -21432,6 +21557,14 @@
   "@eInvoiceInboxNoCandidate": {
     "description": "#2358 supplier e-invoice inbox"
   },
+  "eInvoiceInboxPageTitle": "Received e-invoices",
+  "@eInvoiceInboxPageTitle": {
+    "description": "title of the page with the received invoices alone, and of the door to it"
+  },
+  "eInvoiceInboxReadIntro": "E-invoices your suppliers send you. Someone who approves expenses matches or rejects them.",
+  "@eInvoiceInboxReadIntro": {
+    "description": "above the received invoices, for somebody who reads them and does not decide on them"
+  },
   "eInvoiceInboxReason": "Reason",
   "@eInvoiceInboxReason": {
     "description": "#2358 supplier e-invoice inbox"
@@ -21694,6 +21827,19 @@
   "eInvoiceSentNotIntact": "The stored copy of what was sent is not intact: it was not handed out.",
   "@eInvoiceSentNotIntact": {
     "description": "#4120 refusal DKI09: the stored sent document no longer matches its hash"
+  },
+  "eInvoiceSentRefusedByPlatform": "The platform refused it: {reasons}",
+  "@eInvoiceSentRefusedByPlatform": {
+    "description": "a sent invoice the platform refused; its reasons in its own words",
+    "placeholders": {
+      "reasons": {
+        "type": "String"
+      }
+    }
+  },
+  "eInvoiceSentTakenByPlatform": "Taken by the platform, no answer from the customer yet.",
+  "@eInvoiceSentTakenByPlatform": {
+    "description": "a sent invoice whose platform finished its own checks"
   },
   "eInvoiceSubdivisionField": "County or province (e.g. RO-B, MI)",
   "@eInvoiceSubdivisionField": {
@@ -22203,6 +22349,59 @@
   "@einvoiceConfigTokenSet": {
     "description": "Shown instead of the stored token"
   },
+  "einvoiceConnectionAccessRefused": "The platform refused the access. Copy the client id and the client secret again from your account there, save, and check again.",
+  "@einvoiceConnectionAccessRefused": {
+    "description": "failure of the check with what to do"
+  },
+  "einvoiceConnectionAs": "Connected as {company}.",
+  "@einvoiceConnectionAs": {
+    "description": "result of the check; company is the name the platform gives the account",
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "einvoiceConnectionCheck": "Check the connection",
+  "@einvoiceConnectionCheck": {
+    "description": "button that asks the platform whether the stored access works"
+  },
+  "einvoiceConnectionCheckFailed": "The connection was not checked. Try again.",
+  "@einvoiceConnectionCheckFailed": {
+    "description": "the check itself did not run, for instance without a network"
+  },
+  "einvoiceConnectionConnected": "Connected.",
+  "@einvoiceConnectionConnected": {
+    "description": "result of the check where the platform does not say whose account it is"
+  },
+  "einvoiceConnectionLive": "Live account.",
+  "@einvoiceConnectionLive": {
+    "description": "result of the check: the account is a real one"
+  },
+  "einvoiceConnectionNotReachable": "The platform does not answer. Try again in a few minutes; if it stays like this, ask the platform.",
+  "@einvoiceConnectionNotReachable": {
+    "description": "failure of the check with what to do"
+  },
+  "einvoiceConnectionNotYet": "The connection cannot be checked yet.",
+  "@einvoiceConnectionNotYet": {
+    "description": "the check is not available; it says nothing about the access"
+  },
+  "einvoiceConnectionOtherCompany": "The company number of this account is not the one of your business. Use the account of your own business, or correct the number in your business details.",
+  "@einvoiceConnectionOtherCompany": {
+    "description": "warning of the check: the account has another company number than the business"
+  },
+  "einvoiceConnectionSaveFirst": "Save first: the check uses the access that is saved.",
+  "@einvoiceConnectionSaveFirst": {
+    "description": "the check is off while the form holds unsaved values"
+  },
+  "einvoiceConnectionTest": "Test account: for trying out only, no real invoices.",
+  "@einvoiceConnectionTest": {
+    "description": "result of the check: the account is for trying out"
+  },
+  "einvoiceConnectionUnexpected": "The answer does not come from a platform with the standard interface. Check the addresses you got from your platform, save, and check again.",
+  "@einvoiceConnectionUnexpected": {
+    "description": "failure of the check with what to do"
+  },
   "einvoiceCustomerSectionHelp": "Where invoices go for the customer: their Peppol access point, portal or agreed upload API — separate from the government platform.",
   "@einvoiceCustomerSectionHelp": {
     "description": "E-invoicing config: customer delivery section help (#568)"
@@ -22242,6 +22441,63 @@
   "einvoiceEnvUat": "UAT (test platform)",
   "@einvoiceEnvUat": {
     "description": "Environment label: the UAT endpoint."
+  },
+  "einvoiceReceivingCopy": "This is the test side of your business. Receiving does not come along from the live side: it is off here until you turn it on.",
+  "@einvoiceReceivingCopy": {
+    "description": "in the test side of a business, above the switch"
+  },
+  "einvoiceReceivingLastAsked": "Last asked: {when}",
+  "@einvoiceReceivingLastAsked": {
+    "description": "when the platform last answered to the end; when is a date with a time",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "einvoiceReceivingNoRight": "Only someone who may manage the integrations can check the connection or change this.",
+  "@einvoiceReceivingNoRight": {
+    "description": "shown to a person without the right to manage the integrations"
+  },
+  "einvoiceReceivingNotAskedYet": "Not asked yet: the first time is within the hour.",
+  "@einvoiceReceivingNotAskedYet": {
+    "description": "receiving is on and the platform was not read yet"
+  },
+  "einvoiceReceivingNotChanged": "The switch was not changed. Try again.",
+  "@einvoiceReceivingNotChanged": {
+    "description": "turning the switch of receiving did not work"
+  },
+  "einvoiceReceivingProblemAccess": "The last time, the platform refused the access. Check the connection above.",
+  "@einvoiceReceivingProblemAccess": {
+    "description": "what went wrong when the platform was last asked"
+  },
+  "einvoiceReceivingProblemAddress": "DesKilo cannot use the address of the platform. Ask the platform for the right address, save it, and check the connection.",
+  "@einvoiceReceivingProblemAddress": {
+    "description": "what went wrong when the platform was last asked"
+  },
+  "einvoiceReceivingProblemReach": "The last time, the platform did not answer. DesKilo tries again by itself.",
+  "@einvoiceReceivingProblemReach": {
+    "description": "what went wrong when the platform was last asked"
+  },
+  "einvoiceReceivingProblemUnfinished": "The last time, not everything could be fetched. DesKilo tries again by itself.",
+  "@einvoiceReceivingProblemUnfinished": {
+    "description": "what went wrong when the platform was last asked"
+  },
+  "einvoiceReceivingSwitch": "Receive suppliers’ invoices",
+  "@einvoiceReceivingSwitch": {
+    "description": "switch: DesKilo fetches the invoices suppliers send through the platform"
+  },
+  "einvoiceReceivingSwitchHelp": "DesKilo asks your platform for new invoices every hour.",
+  "@einvoiceReceivingSwitchHelp": {
+    "description": "under the switch: what it does"
+  },
+  "einvoiceReceivingTitle": "Connection and receiving",
+  "@einvoiceReceivingTitle": {
+    "description": "title over the check of the e-invoicing connection and the switch that receives suppliers’ invoices"
+  },
+  "einvoiceReceivingTurnedOn": "Receiving suppliers’ invoices is on now. You can turn it off again with the switch below.",
+  "@einvoiceReceivingTurnedOn": {
+    "description": "a good check turned the switch on; how to go back"
   },
   "einvoiceTestAccepted": "The platform accepted the test document: this workspace is ready to go live. Live invoices wait for the production authorisation.",
   "@einvoiceTestAccepted": {
@@ -29419,6 +29675,65 @@
         "type": "String"
       }
     }
+  },
+  "frenchPlatformAddressMissing": "Enter the address. You get it from your platform.",
+  "@frenchPlatformAddressMissing": {
+    "description": "under an address field of another French platform that is empty"
+  },
+  "frenchPlatformLabel": "French platform",
+  "@frenchPlatformLabel": {
+    "description": "the choice of the French e-invoicing platform"
+  },
+  "frenchPlatformNotOpened": "The page could not be opened. Go to {address} in your browser.",
+  "@frenchPlatformNotOpened": {
+    "description": "the site could not be opened from the app; address is where to go",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "frenchPlatformOpen": "Open an account at SUPER PDP",
+  "@frenchPlatformOpen": {
+    "description": "button that opens the site of SUPER PDP"
+  },
+  "frenchPlatformOther": "Another platform with the standard interface",
+  "@frenchPlatformOther": {
+    "description": "choice: a French platform other than SUPER PDP that speaks the standard interface"
+  },
+  "frenchPlatformPrice": "SUPER PDP charges {perInvoice} per invoice, at least {perYear} a year, and {identity} for the identity check. Prices of {date}, set by SUPER PDP.",
+  "@frenchPlatformPrice": {
+    "description": "what SUPER PDP charges, said before the link to it; the amounts are formatted, date is the day the prices were read",
+    "placeholders": {
+      "perInvoice": {
+        "type": "String"
+      },
+      "perYear": {
+        "type": "String"
+      },
+      "identity": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "frenchPlatformSecretAgain": "Enter the client secret again: the stored one belongs to the platform you used before.",
+  "@frenchPlatformSecretAgain": {
+    "description": "under the client secret when the platform changed"
+  },
+  "frenchPlatformStepAccess": "In that account, create an access for DesKilo. You receive a client id and a client secret.",
+  "@frenchPlatformStepAccess": {
+    "description": "second of three steps to connect SUPER PDP"
+  },
+  "frenchPlatformStepAccount": "Open an account for your business at SUPER PDP and confirm there who you are.",
+  "@frenchPlatformStepAccount": {
+    "description": "first of three steps to connect SUPER PDP"
+  },
+  "frenchPlatformStepSave": "Enter both below and save. DesKilo already knows the addresses.",
+  "@frenchPlatformStepSave": {
+    "description": "third of three steps to connect SUPER PDP"
   },
   "gebuevProcedureAccessBody": "Each accounting export and each archive download is written to the export log: who made it, when, which file and its digest. The audit trail lists these accesses beside the documents.",
   "@gebuevProcedureAccessBody": {
@@ -57461,6 +57776,10 @@
   "@recapEmpty": {
     "description": "#2354 recapitulative statement: recapEmpty"
   },
+  "receivingDutyLine": "Since September 2026 you must be able to receive electronic invoices. Choose a platform.",
+  "@receivingDutyLine": {
+    "description": "one line a French business without an e-invoicing platform reads"
+  },
   "recordDisposalAhead": "This only looks ahead to {day}. Nothing can be disposed of from here.",
   "@recordDisposalAhead": {
     "description": "Banner while the list is of a later day",
@@ -58994,6 +59313,10 @@
   "@refusalExpenseVat": {
     "description": "#4479 (0994) DKV02: the VAT treatment of an expense is refused"
   },
+  "refusalInboxAlreadyHere": "This invoice is already in the inbox.",
+  "@refusalInboxAlreadyHere": {
+    "description": "an upload by hand of a document that is there"
+  },
   "refusalMainStoreExpired": "The main store holds only {held} of the {asked} this sale asks for that is fit to sell: the rest is past its date. Nothing was taken and the sale was not confirmed.",
   "@refusalMainStoreExpired": {
     "description": "#4170 a sale refused for what the main store holds",
@@ -59097,6 +59420,27 @@
         "type": "String"
       }
     }
+  },
+  "refusalReceivingFeatureOff": "Suppliers’ invoices cannot be received while the function “{function}” is off. Turn it on in the settings first.",
+  "@refusalReceivingFeatureOff": {
+    "description": "refusal DKI14, detail feature_off; function is the name of the function that is off",
+    "placeholders": {
+      "function": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalReceivingIncomplete": "The access to your platform is not complete. Fill in every field and save.",
+  "@refusalReceivingIncomplete": {
+    "description": "refusal DKI14, detail incomplete: a field of the access is missing"
+  },
+  "refusalReceivingNotReady": "Suppliers’ invoices cannot be received yet. Check the access to your platform and save it again.",
+  "@refusalReceivingNotReady": {
+    "description": "refusal DKI14 with a reason this app does not know"
+  },
+  "refusalReceivingProvider": "Only a French platform can bring you your suppliers’ invoices. Choose it as the channel and save.",
+  "@refusalReceivingProvider": {
+    "description": "refusal DKI14, detail provider: the stored channel cannot receive"
   },
   "refusalRequestOfAnother": "This request was sent by someone else. Nothing was changed; start it again yourself.",
   "@refusalRequestOfAnother": {
@@ -64906,6 +65250,10 @@
   "searchWordsFunctionDunning": "unpaid, overdue, chase",
   "@searchWordsFunctionDunning": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Payment reminders\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionEinvoiceCustomerDelivery": "receive invoices, supplier invoices, incoming bills, electronic invoice, platform",
+  "@searchWordsFunctionEinvoiceCustomerDelivery": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to e-invoices sent to customers and received from suppliers; words a person would type, not a translation"
   },
   "searchWordsFunctionEmployees": "staff, salary, wages, payroll, work contract",
   "@searchWordsFunctionEmployees": {
@@ -77408,10 +77756,6 @@
   "@stockEmpty": {
     "description": "#4161 empty stock, no filter"
   },
-  "stockEmptyCount": "Enter what is on your shelves",
-  "@stockEmptyCount": {
-    "description": "Empty stock page: opens a new count, the way goods come in that lie on the shelf without a purchase"
-  },
   "stockEmptyFiltered": "Nothing matches these filters.",
   "@stockEmptyFiltered": {
     "description": "#4161 empty result under filters"
@@ -78141,6 +78485,147 @@
   "stockNoLot": "No lot",
   "@stockNoLot": {
     "description": "#4161 an on-hand row with no lot"
+  },
+  "stockOpeningAddPlace": "Add a place",
+  "@stockOpeningAddPlace": {
+    "description": "The page that enters the opening stock"
+  },
+  "stockOpeningAtLine": "{item}: {problem}",
+  "@stockOpeningAtLine": {
+    "description": "The page that enters the opening stock",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "problem": {
+        "type": "String"
+      }
+    }
+  },
+  "stockOpeningBooked": "{count, plural, one{{count} item is now in stock.} other{{count} items are now in stock.}}",
+  "@stockOpeningBooked": {
+    "description": "The page that enters the opening stock",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockOpeningConfirm": "Confirm",
+  "@stockOpeningConfirm": {
+    "description": "The page that enters the opening stock"
+  },
+  "stockOpeningCostInvalid": "Enter an amount of at least zero, with at most six decimals.",
+  "@stockOpeningCostInvalid": {
+    "description": "The page that enters the opening stock"
+  },
+  "stockOpeningCostUnknown": "Cost not known",
+  "@stockOpeningCostUnknown": {
+    "description": "The page that enters the opening stock"
+  },
+  "stockOpeningEntered": "{count, plural, =0{No item entered yet} one{{count} item entered} other{{count} items entered}}",
+  "@stockOpeningEntered": {
+    "description": "The page that enters the opening stock",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockOpeningIntro": "These items have never moved. Enter how many you have and what one cost. Leave a line empty if you have none.",
+  "@stockOpeningIntro": {
+    "description": "The page that enters the opening stock"
+  },
+  "stockOpeningLineValue": "Together {amount}",
+  "@stockOpeningLineValue": {
+    "description": "The page that enters the opening stock; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "stockOpeningLotMissing": "Enter the lot code.",
+  "@stockOpeningLotMissing": {
+    "description": "The page that enters the opening stock"
+  },
+  "stockOpeningMayBeSaved": "No answer came. {count, plural, one{{count} item may already be booked.} other{{count} items may already be booked.}} Press Confirm again: nothing is booked twice.",
+  "@stockOpeningMayBeSaved": {
+    "description": "The page that enters the opening stock",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockOpeningNoPlace": "First say where your goods stand: add a place.",
+  "@stockOpeningNoPlace": {
+    "description": "The page that enters the opening stock"
+  },
+  "stockOpeningNone": "There is nothing left to enter: every item in stock has already moved.",
+  "@stockOpeningNone": {
+    "description": "The page that enters the opening stock"
+  },
+  "stockOpeningNotBooked": "{count, plural, one{{count} item was not booked and is still here.} other{{count} items were not booked and are still here.}}",
+  "@stockOpeningNotBooked": {
+    "description": "The page that enters the opening stock",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockOpeningNotOpen": "The stock of your business is not set up yet. Turn the function “Stock” off and on again, then come back.",
+  "@stockOpeningNotOpen": {
+    "description": "The page that enters the opening stock"
+  },
+  "stockOpeningNothing": "Enter a quantity in at least one line.",
+  "@stockOpeningNothing": {
+    "description": "The page that enters the opening stock"
+  },
+  "stockOpeningPieces": "{count, plural, =0{No piece read yet} one{{count} piece read} other{{count} pieces read}}",
+  "@stockOpeningPieces": {
+    "description": "The page that enters the opening stock",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockOpeningQuantity": "Quantity ({unit})",
+  "@stockOpeningQuantity": {
+    "description": "The page that enters the opening stock",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "stockOpeningTitle": "Enter what is on your shelves",
+  "@stockOpeningTitle": {
+    "description": "The page that enters the opening stock: its title and the button that leads there. For who may not enter it the same button opens a stock count"
+  },
+  "stockOpeningUnitCost": "Cost per unit before VAT",
+  "@stockOpeningUnitCost": {
+    "description": "The page that enters the opening stock"
+  },
+  "stockOpeningValue": "Value {amount}",
+  "@stockOpeningValue": {
+    "description": "The page that enters the opening stock; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "stockOpeningWithoutCost": "{count, plural, one{{count} of them without a known cost} other{{count} of them without a known cost}}",
+  "@stockOpeningWithoutCost": {
+    "description": "The page that enters the opening stock",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "stockOrderNothingInStock": "Nothing of this order is in stock.",
   "@stockOrderNothingInStock": {

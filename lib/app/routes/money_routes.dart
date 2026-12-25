@@ -13,7 +13,7 @@ import '../../features/money/presentation/invoicing/invoice_page.dart';
 import '../../features/money/presentation/invoicing/invoicing_customer_actions.dart';
 import '../../features/money/presentation/screens/accounting_sign_in_return_screen.dart';
 import '../../features/money/presentation/screens/billing_screen.dart';
-import '../../features/money/presentation/screens/einvoice_config_screen.dart';
+import '../../features/money/presentation/screens/einvoice_page.dart';
 import '../../features/money/presentation/screens/invoice_register_screen.dart';
 import '../../features/money/presentation/screens/invoices_screen.dart';
 import '../../features/money/presentation/screens/invoicing_wizard_screen.dart';
@@ -133,19 +133,26 @@ List<RouteBase> _invoicingRoutes(RouteEnv env) {
         to: state.uri.queryParameters['to'],
       ),
     ),
-    // Where invoices are POSTED (0073) — owner-only.
+    // Where invoices are sent through (0073), and the inbox of those that arrive: one address, whose page shows each
+    // person their part.
     GoRoute(
       path: '/einvoice-config',
       onExit: (_, _) => LeaveGuards.mayLeave(), // #5148 any way out asks as Back does
-      // #2137 — the credentials RPCs ask manageIntegrations.
+      // #2137 — the credentials RPCs ask manageIntegrations; the inbox is read by whoever sees the finances, and there
+      // is one only while receiving is on.
       redirect: env.guard(
         const RouteAccess(
           permission: WorkspacePermission.manageIntegrations,
           features: [WorkspaceFeature.invoicing],
           to: '/money',
+          or: RouteAccess(
+            permission: WorkspacePermission.viewFinances,
+            features: [WorkspaceFeature.invoicing, WorkspaceFeature.einvoiceCustomerDelivery],
+            to: '/money',
+          ),
         ),
       ),
-      builder: (context, state) => const EInvoiceConfigScreen(),
+      builder: (context, state) => const EInvoicePage(),
     ),
     // #513 — the central role→permission matrix. Anyone with a role
     // can READ it; editing needs manageRoles (enforced in-screen and

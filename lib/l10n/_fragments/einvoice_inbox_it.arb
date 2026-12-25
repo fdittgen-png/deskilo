@@ -8,6 +8,14 @@
   "@eInvoiceInboxIntro": {
     "description": "#2358 supplier e-invoice inbox"
   },
+  "eInvoiceInboxPageTitle": "Fatture elettroniche ricevute",
+  "@eInvoiceInboxPageTitle": {
+    "description": "title of the page with the received invoices alone, and of the door to it"
+  },
+  "eInvoiceInboxReadIntro": "Le fatture elettroniche che i fornitori le inviano. Chi approva le spese le abbina o le respinge.",
+  "@eInvoiceInboxReadIntro": {
+    "description": "above the received invoices, for somebody who reads them and does not decide on them"
+  },
   "eInvoiceInboxAdd": "Aggiungi una fattura fornitore (XML)",
   "@eInvoiceInboxAdd": {
     "description": "#2358 supplier e-invoice inbox"

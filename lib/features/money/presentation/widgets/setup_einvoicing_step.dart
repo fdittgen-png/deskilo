@@ -37,6 +37,7 @@ import 'e_invoice_sheet.dart';
 import 'einvoice_provider_section.dart';
 import 'einvoice_test_card.dart';
 import 'national_channel_status.dart';
+import 'receiving_duty_line.dart';
 
 class SetupEInvoicingStep extends ConsumerWidget {
   const SetupEInvoicingStep({super.key, required this.countryCode});
@@ -49,6 +50,7 @@ class SetupEInvoicingStep extends ConsumerWidget {
       switch (ref.watch(eInvoiceStatusProvider)) {
         AsyncValue(hasValue: true, :final value) => SetupStepLayout(
           form: _PlatformForm(
+            countryCode: countryCode,
             status: value ?? const EInvoiceProviderStatus(configured: false),
             gateway:
                 ref.watch(eInvoiceGatewayProvider).value ??
@@ -70,7 +72,10 @@ class SetupEInvoicingStep extends ConsumerWidget {
 }
 
 class _PlatformForm extends StatelessWidget {
-  const _PlatformForm({required this.status, required this.gateway});
+  const _PlatformForm({required this.countryCode, required this.status, required this.gateway});
+
+  /// The country of the business, which may ask for a platform.
+  final String countryCode;
 
   final EInvoiceProviderStatus status;
   final EInvoiceGatewayConfig gateway;
@@ -98,6 +103,7 @@ class _PlatformForm extends StatelessWidget {
           key: const ValueKey('setup-einvoicing-platform'),
           style: theme.textTheme.titleSmall,
         ),
+        ReceivingDutyLine(countryCode: countryCode, padding: const EdgeInsets.only(top: AppSpacing.sm)),
         const FormGap(),
         Semantics(
           header: true,

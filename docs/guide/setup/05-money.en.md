@@ -222,6 +222,35 @@ The screen is [Legal identity & e-invoicing](app:/legal-identity). Have these re
 
 **See also:** [VAT regime](help:user.money.vat.regime) · [The e-invoicing platform](help:user.money.einvoice.overview) · [Organisation type](help:user.money.legal.seller-kind)
 
+<!-- anchor: setup.money.einvoice-receive -->
+### Receive e-invoices from your suppliers (France)
+
+**Audience:** Owner
+
+Since September 2026 a business in France must be able to receive electronic invoices. You choose a platform once, and the invoices come to DesKilo by themselves.
+
+**Before you start**
+
+Have these ready:
+
+- an account of your own business at a French platform, with its **Client id** and **Client secret**;
+- your **Company registration number** in your [legal identity](app:/legal-identity): it tells whether an invoice is addressed to you.
+
+**Steps**
+
+1. Switch on **E-invoice delivery to customers** in [Features](app:/features).
+2. Open [E-invoicing platform](app:/einvoice-config), connect your platform and tap **Check the connection** (see [Receive your suppliers' e-invoices](help:user.money.einvoice.receive)).
+3. Check that **Receive suppliers’ invoices** is on. An hour later, the line below it says when the platform was last asked.
+4. Decide who looks at the invoices that arrive: that person needs the permissions **Approve expenses** and **View workspace finances**.
+
+**Good to know**
+
+- Receiving does not depend on sending: you can receive e-invoices before you send your first one.
+- A test account is for trying out: no real invoices arrive through it.
+- Receiving works once the server of your business has this function.
+
+**See also:** [Received e-invoices](help:user.money.einvoice.received) · [Receive your suppliers' e-invoices](help:user.money.einvoice.receive)
+
 <!-- anchor: setup.money.invoicing -->
 ### Invoice by hand or automatically
 

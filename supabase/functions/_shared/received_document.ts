@@ -2,7 +2,21 @@
 //
 // What a received original is, read from its bytes alone: neither the name nor
 // a header of the platform is asked. The data inside a PDF is found in
-// embedded.ts.
+// embedded.ts. Read by receive-e-invoice for what a platform hands over and by
+// send-e-invoice for what a person uploads: one reading for both ways in.
+
+/** The longest original taken: an invoice with its attachments stays well below, and the function's memory holds it twice
+ * (as bytes and as base64). The table's check holds the same number. */
+export const ORIGINAL_BYTES = 10 * 1024 * 1024;
+/** The longest file name kept, by the platforms' published description; the table's check holds the same number. */
+const FILE_NAME_CHARS = 255;
+
+/** [value] as a file name: its last path part, without control, invisible or direction characters, cut to length. */
+export function fileNameOf(value: unknown): string {
+  if (typeof value !== "string") return "";
+  const last = value.split(/[\\/]/).at(-1)!.replace(/\p{C}/gu, "").trim();
+  return last === "." || last === ".." ? "" : [...last].slice(0, FILE_NAME_CHARS).join("");
+}
 
 /** How a document stands in the table: its type and its bytes, the invoice's data
  * where it does not stand in the bytes themselves (a PDF's), and the reason when

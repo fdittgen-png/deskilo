@@ -181,14 +181,16 @@ class DemoStockTrace implements StockTraceReader {
     final unknown = <String, ExactQuantity>{};
     var total = BigInt.zero;
     for (final r in rows) {
-      final cost = DemoStockRegistry.catalogue[r.itemId]?.$3;
+      final opened = _ledger.openingCosts[r.itemId];
+      final cost = opened == null ? DemoStockRegistry.catalogue[r.itemId]?.$3 : opened.totalMinor?.toString();
       if (cost == null) {
         unknown[r.itemId] = (unknown[r.itemId] ?? ExactQuantity.zero) + r.quantity;
         continue;
       }
       // half away from zero, once: quantity (millionths) x unit cost (minor units) / 1e6
       final scaled = r.quantity.micro * BigInt.parse(cost);
-      final unit = BigInt.from(10).pow(exactQuantityScale);
+      // the cost of an opening is that of its whole quantity
+      final unit = opened?.quantity.micro ?? BigInt.from(10).pow(exactQuantityScale);
       final value = (scaled + unit ~/ BigInt.two) ~/ unit;
       total += value;
       lines.add(ValuationLine(itemId: r.itemId, lotId: r.lotId, quantity: r.quantity, valueMinor: value.toInt()));

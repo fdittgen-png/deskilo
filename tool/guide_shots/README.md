@@ -19,7 +19,7 @@ dart run tool/build_user_guide.dart && dart run tool/build_help.dart && dart run
   label `to`, or to the lower edge of the control `below`; `padBelow` keeps more under it, for a line that says the
   same words). `field:` before a name means the field that is called so, where a heading or a sentence says the same
   words.
-- Steps: `hash`, `click` (text, `@arbKey`, `@arbKey|name=value`, or a list of alternatives; `via` for a tab behind the
+- Steps: `hash`, `click` (text, `@arbKey`, `@arbKey|name=value`, where a value may be another `@arbKey`, or a list of alternatives; `via` for a tab behind the
   overflow button), `at`, `viewport` (`[width, height]`), `type`, `fill`, `scroll`, `press`, `css`, `eval`, `wait`. A `url` shot photographs a static
   page of the build (the setup wizard) without entering the demo.
 - A tip is clicked away by its own button, the smallest control that says it: at the desk the first control that

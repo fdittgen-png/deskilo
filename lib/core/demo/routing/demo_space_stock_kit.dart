@@ -132,7 +132,6 @@ class DemoStock {
 
     reorder = DemoStockReorder(id, ledger, config, orders: orders, promised: promised);
     supply = DemoOrderSupply(ledger, config, reorder, orders, promised, now);
-    operations = DemoStockOperations(ledger);
     reversals = DemoStockReversals(ledger);
     itemGroups = DemoItemGroups(id, config, now);
     tags = DemoStockTags(
@@ -142,6 +141,7 @@ class DemoStock {
       nameOf: (item) async =>
           DemoStockLedger.items.where((i) => i.id == item).firstOrNull?.name,
     );
+    operations = DemoStockOperations(ledger, config: config, tags: tags, mayOpen: () => viewer.mayOpenStock);
     codeResolver = DemoStockCodeResolver(id, config, registry, tags);
     units = DemoStockHandlingUnits(ledger);
     receiving = DemoStockReceivingCommands(id, orders, config, ledger, tags: tags);
