@@ -11,6 +11,7 @@ In this chapter:
 - [Open a document](help:user.money.documents.library) from the library
 - [Submit an expense](help:user.money.expense) and [approve or decline one](help:user.money.expense.approve)
 - [Recurring costs](help:user.money.purchases.recurring): what the business pays its suppliers regularly
+- [Bring data from a file](help:user.money.from-file): customers, suppliers, items and opening stock from another program
 - [How amounts are shown](help:user.money.amounts) and [your finances across spaces](help:user.money.finances)
 - For billing administrators: [Invoicing at a glance](help:user.money.invoicing)
 
@@ -1474,6 +1475,51 @@ The quote, the invoice and the payments stay exactly as they are beside it: the 
 An engagement you committed directly is billed from its page. **Invoice it** opens a new invoice with the engagement's customer and line already written: set the price, check it and **Issue the invoice**; the issued line is linked to the engagement, which opens again with the invoice under **Billed on**. If you invoiced it another way, **Link an invoice** lists the lines of the invoices issued to that customer: choose the one that billed it. A line already linked to another engagement, or one of another customer, is refused, and nothing is linked.
 
 If a step is refused because the engagement moved on meanwhile, it is read again and you try once more; if no answer came, the same request is tried again and the server answers it only once.
+
+<!-- anchor: user.money.from-file -->
+### Bring data from a file
+
+**Audience:** Owner · Administrator with the permission
+
+You come from another program and want your customers, suppliers and goods here without typing them one by one.
+
+<p><img src="images/user-money-from-file.en.jpg" width="280"></p>
+
+**Steps**
+
+1. Open **Master data** and tap [Bring data from a file](app:/settings/master-data/files).
+2. On the card of what you bring, tap **Get the template**.
+3. Write one line for each record and save the table as an Excel workbook (.xlsx) or as CSV.
+4. On the same card, tap **Choose a file** and pick your table.
+5. Tap the button that says how many lines were read, for example **Check 8 lines**.
+6. Read the result: what can be added, what is there already and which lines are refused. Nothing has been written yet.
+7. Tap the button that says how many records are added, for example **Add 6 customers** or **Put 5 items in stock**.
+
+<p><img src="images/user-money-from-file-checked.en.jpg" width="280"></p>
+
+<p><img src="images/user-money-from-file-checked--wide.en.jpg" width="560"></p>
+
+**The order.** The page shows four kinds in the order in which you bring them: **Customers**, **Suppliers**, **Items**, **Opening stock**. The items come before the stock, because a line of stock names its item by its number in the old system.
+
+**The template.** Its first row names the columns; leave it as it is. The two rows below it begin with # and are not read: the titles in your language, and an example. Write your own lines below them.
+
+**Refused lines.** Each one says why, for example that a name is missing or that a number is there twice. The other lines can be added without it. **Save the refused lines** gives you a table with only these lines, each with its row in your file and the reason. Correct them there and bring that table like any other.
+
+**Old and new numbers.** When customers, suppliers or items have been added, **Save old and new numbers** gives you a table with the number in the old system beside the number now. For an item it is the barcode.
+
+**Take a file back.** Open the file under **Files brought so far**, then choose **More** → **Take this file back**. The app asks **Take this file back?** and says what happens. Choose **Take back**, or **Leave it as it is**. Customers and suppliers go to the archive, items are switched off, and quantities leave the shelves again by a movement of their own. Nothing is deleted, and the same file can be brought again. While one of the records is in use, for example a customer who has an invoice, the file is not taken back, and the page lists what is in the way.
+
+**Good to know**
+
+- You see the cards of what you may also create by hand: customers with **Manage billing customers**, suppliers with **Capture supplier bills**, items with **Move goods in and out of stock**, the opening stock with this right and **Approve stock adjustments**.
+- Members, bookings, invoices and price lists are not brought by a file, and the columns are those of the template.
+- A file usually has at most 10,000 lines; split a longer one. What the lines say usually stays on the server for 30 days; after that only the number in the old system, the result and the record stay. Whoever holds **Edit workspace settings** changes both in [Workspace](app:/workspace-settings?section=business): **Lines in a file from another system** and **Days the values of such a file are kept**.
+- If the connection drops, nothing is lost: **Go on** continues where it stopped, and nothing is added twice.
+
+> **Tip** In the Demo, **Take an example** on each card brings a table that is already filled in.
+
+**See also:** [Master data](help:user.workspace.settings.master-data) · [Stock](help:user.money.stock)
+
 <!-- anchor: user.money.stock -->
 ### Stock
 

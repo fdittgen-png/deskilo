@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { amountText, appDriver, centsAfter, centsBefore, centsIn, controlOf, esc, fieldsOf, fileOf, serve, unseenOf, wordsOf } from '../app_driver.mjs';
 import { askedOf, countOf, heaviest, together } from './calls.mjs';
 import { assertLocal, endOf, failureReport, faultsOf, fixedWords, messageIn, stackOf, verdictOf, wordsFrom } from './guard.mjs';
+import { bringItems } from './journeys/trade.mjs';
 import { Person } from './person.mjs';
 import { measureForm, sizeFaults, sizeLines, sizesVerdict } from './sizes.mjs';
 import { lineOf, redOf, resultIn, tableOf } from './summary.mjs';
@@ -313,6 +314,53 @@ await test('the words of the app are filled in, with their plural', () => {
   assert.equal(t('left', { name: 'Trial', left: 1 }), 'Trial: 1 session left');
   assert.equal(fixedWords(t('open')), 'open of');
   assert.throws(() => t('gone'), /no words "gone"/);
+});
+
+await test('words that change with a choice are those of the value, with the plural in them, and "other" for one they do not name', () => {
+  const t = wordsFrom({
+    add: '{kind, select, items{{count, plural, one{Add {shown} item} other{Add {shown} items}}} other{{count, plural, one{Add {shown} line} other{Add {shown} lines}}}}',
+    show: '{kind, select, customers{Show the customers} items{Show the items} other{Show the stock}}',
+  });
+  assert.equal(t('add', { kind: 'items', count: 2, shown: 2 }), 'Add 2 items');
+  assert.equal(t('add', { kind: 'items', count: 1, shown: 1 }), 'Add 1 item');
+  assert.equal(t('add', { kind: 'else', count: 2, shown: 2 }), 'Add 2 lines');
+  assert.equal(t('show', { kind: 'items' }), 'Show the items');
+  assert.equal(t('show', { kind: 'stock' }), 'Show the stock');
+});
+
+await test('the file a button asks for is handed to the button under the heading that is named, also beside another card', async () => {
+  const says = (text, x, y) => ({ text, role: '', taps: false, wide: false, x, y, width: 81, height: 24, shown: true });
+  const button = (text, x, y) => ({ ...says(text, x, y), role: 'button', taps: true, width: 231, height: 48 });
+  // two cards beside each other, and the menu at the left names a page like a card
+  const page = [button('Items', 20, 300), says('Customers', 327, 286), button('Choose a file', 327, 366), says('Items', 327, 510),
+    button('Choose a file', 327, 610), says('Opening stock', 877, 510), button('Choose a file', 877, 590)];
+  const clicked = [];
+  let given = null;
+  const app = appDriver(() => ({
+    waitForEvent: async (event) => { assert.equal(event, 'filechooser'); return { setFiles: async (file) => { given = file; } }; },
+    evaluate: async () => page, waitForTimeout: async () => {}, mouse: { click: async (x, y) => { clicked.push([x, y]); } },
+  }));
+  await app.upload('Choose a file', 'items.csv', 'Name\nTea cup\n', { under: 'Items' });
+  assert.deepEqual(clicked, [[442.5, 634]]);
+  assert.deepEqual(controlOf(page, 'Choose a file', { under: 'Suppliers' }), []);
+  assert.deepEqual([given.name, given.mimeType, given.buffer.toString()], ['items.csv', 'text/csv', 'Name\nTea cup\n']);
+});
+
+await test('items come from a file whose columns are named as the app names them; what the check says is read before they are added', async () => {
+  const t = (key, values) => key + (values?.count ? ' ' + values.count : '');
+  const did = [];
+  const app = {
+    idle: async () => {}, has: async () => true, tap: async (words) => { did.push(words); }, see: async (words) => { did.push('sees ' + words); },
+    upload: async (words, name, text, where) => { did.push([words, name, text, where]); },
+  };
+  await bringItems(someone(app), t, [{ old: '101', name: 'Tea cup', list: '9.60' }, { old: '102', name: 'Glass carafe', list: '23.04' }]);
+  assert.deepEqual(did, [
+    'stockItemsTitle', 'featureDataTakeOnTitle',
+    ['takeOnChoose', 'items.csv', 'takeOnColumnKey,exportColumnNameName,standaloneInvoiceLineUnit,servicesPrice,standaloneInvoiceLineRate\n'
+      + '101,Tea cup,standaloneUnitPiece,9.60,20\n102,Glass carafe,standaloneUnitPiece,23.04,20\n', { under: 'takeOnKindItems' }],
+    'takeOnCheckLines 2', 'sees takeOnCanAdd 2', 'sees takeOnNotYet',
+    'takeOnAdd 2', 'sees takeOnAdded 2', 'takeOnShow', 'sees stockItemAddButton', 'sees Tea cup', 'sees Glass carafe',
+  ]);
 });
 
 await test('a fault of size turns a journey red, also one whose steps end as they should', () => {

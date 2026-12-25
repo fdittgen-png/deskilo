@@ -652,6 +652,8 @@ Les données de base sont les listes avec lesquelles votre entreprise est config
 - Vous ne voyez une carte que si vous pouvez ouvrir son écran : sa fonctionnalité est activée et vous détenez son autorisation.
 - Un nombre qui ne peut pas être lu le dit, avec **Réessayer** ; il n’est jamais affiché comme 0.
 
+**Voir aussi:** [Importer des données d’un fichier](help:user.money.from-file)
+
 <!-- anchor: user.workspace.master-data.measures -->
 #### Mesures et taxes
 

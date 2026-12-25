@@ -3,12 +3,14 @@
 // The fields of the projects editor, by the kind it files: a project has its
 // own form (project_form_fields.dart); an event its project and
 // start; time and sales the customer's price and, beside it, the supplier's
-// cost; everything but a project and an event its supplier.
+// cost; everything but a project and an event its supplier, and time, an
+// event and a place on the team the member who does it.
 import 'package:flutter/material.dart';
 
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/field_pair.dart';
@@ -44,11 +46,14 @@ List<Widget> projectEditorFields(
       _ => l10n.projectsFieldName,
     }),
     if (kind == ProjectKind.time) _rates(l10n, appFormatOf(context), editor),
-    if (kind == ProjectKind.event) _projectPicker(l10n, editor, refresh),
+    if (kind == ProjectKind.event)
+      ProjectDoerFields(editor: editor, onChosen: refresh, above: _projectPicker(l10n, editor, refresh)),
     if (kind != ProjectKind.partner) _day(context, editor, refresh),
     if (editor.timed) ..._timeFields(context, editor, refresh),
     if (editor.sold) FieldPair(first: _price(l10n, editor), second: _cost(l10n, editor)),
-    if (editor.supplied)
+    if (kind == ProjectKind.time || kind == ProjectKind.partner)
+      ProjectDoerFields(editor: editor, onChosen: refresh)
+    else if (editor.supplied)
       ProjectSupplierField(
         key: const ValueKey('project-field-supplier'),
         editor: editor,
@@ -109,6 +114,7 @@ Widget _projectPicker(
 Widget _day(BuildContext context, ProjectEditorState editor, VoidCallback refresh) =>
     ProjectStartField(key: const ValueKey('project-field-day'), editor: editor, label: context.l10n.sessionHoursExceptionDate, onChanged: refresh);
 
+/// How long it lasts and when it starts; a start that may be left out can be taken away again.
 List<Widget> _timeFields(
   BuildContext context,
   ProjectEditorState editor,
@@ -124,29 +130,63 @@ List<Widget> _timeFields(
       helper: projectTimeReading(l10n, appFormatOf(context), editor.fields.text(ProjectField.minutes)),
       onChanged: (_) => refresh(),
     ),
-    Builder(
-      builder: (context) => TextButton(
-        key: const ValueKey('project-field-at'),
-        onPressed: () async {
-          final t = await showAppTimePicker(
-            context: context,
-            initialTime: editor.at ?? const TimeOfDay(hour: 9, minute: 0),
-          );
-          if (t == null || !context.mounted) return;
-          editor.at = t;
-          FormErrorsScope.maybeOf(context)?.onEdit('at');
-          refresh();
-        },
-        child: Text(
-          editor.at?.format(context) ??
-              (editor.kind == ProjectKind.time
-                  ? l10n.projectsShowOnCalendar
-                  : l10n.projectsChooseStart),
-        ),
-      ),
-    ),
+    _StartButton(key: const ValueKey('project-start'), editor: editor, onChanged: refresh),
     const _TimeProblem(),
   ];
+}
+
+/// The hour the entry of [editor] starts at, chosen by a press. Beside a chosen one a symbol takes it away again, where the
+/// server knows an event without an hour.
+class _StartButton extends StatelessWidget {
+  const _StartButton({super.key, required this.editor, required this.onChanged});
+
+  final ProjectEditorState editor;
+
+  /// Told after the hour is kept, to draw the form again.
+  final VoidCallback onChanged;
+
+  /// Keeps [at] as the start, null for none: what was wrong with the one before is not said any more.
+  void _keep(BuildContext context, TimeOfDay? at) {
+    editor.at = at;
+    TaskSession.maybeOf(context)?.markChanged();
+    FormErrorsScope.maybeOf(context)?.onEdit(ProjectField.at);
+    onChanged();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final none = switch (editor.kind) {
+      ProjectKind.time => l10n.projectsShowOnCalendar,
+      _ when editor.knowsTeam => l10n.projectsStartOptional,
+      _ => l10n.projectsChooseStart,
+    };
+    return Row(
+      children: [
+        Expanded(
+          child: TextButton(
+            key: const ValueKey('project-field-at'),
+            onPressed: () async {
+              final t = await showAppTimePicker(
+                context: context,
+                initialTime: editor.at ?? const TimeOfDay(hour: 9, minute: 0),
+              );
+              if (t == null || !context.mounted) return;
+              _keep(context, t);
+            },
+            child: Text(editor.at?.format(context) ?? none),
+          ),
+        ),
+        if (editor.at != null && editor.knowsTeam)
+          IconButton(
+            key: const ValueKey('project-field-at-remove'),
+            tooltip: l10n.projectsStartRemove,
+            icon: const Icon(Icons.close),
+            onPressed: () => _keep(context, null),
+          ),
+      ],
+    );
+  }
 }
 
 /// The start time's problem, under its button.

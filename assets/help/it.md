@@ -2552,6 +2552,7 @@ In questo capitolo:
 - [Aprire un documento](help:user.money.documents.library) della biblioteca
 - [Inviare una spesa](help:user.money.expense) e [approvarla o rifiutarla](help:user.money.expense.approve)
 - [Costi ricorrenti](help:user.money.purchases.recurring): ciò che l'azienda paga regolarmente ai suoi fornitori
+- [Importare dati da un file](help:user.money.from-file): clienti, fornitori, articoli e giacenze iniziali da un altro programma
 - [Come sono mostrati gli importi](help:user.money.amounts) e [le Sue finanze in tutti gli spazi](help:user.money.finances)
 - Per gli amministratori di fatturazione: [La fatturazione in sintesi](help:user.money.invoicing)
 
@@ -3953,6 +3954,49 @@ Un servizio impegnato direttamente si fattura dalla sua pagina. **Fatturarlo** a
 
 Se un passaggio viene rifiutato perché il servizio è cambiato nel frattempo, viene riletto e riprovate; se non è arrivata risposta, la stessa richiesta viene reinviata e il server la soddisfa una volta sola.
 
+### Importare dati da un file
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+Viene da un altro programma e vuole avere qui i Suoi clienti, i Suoi fornitori e le Sue merci senza scriverli uno a uno.
+
+![](assets/help/images/user-money-from-file.it.b4b5360e5.jpg)
+
+**Passaggi**
+
+1. Apra **Dati anagrafici** e tocchi [Importare dati da un file](app:/settings/master-data/files).
+2. Sulla scheda di ciò che importa, tocchi **Scarica il modello**.
+3. Scriva una riga per ogni voce e salvi la tabella come cartella di Excel (.xlsx) o come CSV.
+4. Sulla stessa scheda, tocchi **Scegli un file** e prenda la Sua tabella.
+5. Tocchi il pulsante che dice quante righe sono state lette, per esempio **Controlla 8 righe**.
+6. Legga il risultato: che cosa si può importare, che cosa c’è già e quali righe sono rifiutate. Non è stato ancora scritto nulla.
+7. Tocchi il pulsante che dice quante voci si importano, per esempio **Importa 6 clienti** o **Metti 5 articoli in magazzino**.
+
+![](assets/help/images/user-money-from-file-checked.it.b4b5360e5.jpg)
+
+![](assets/help/images/user-money-from-file-checked--wide.it.b4b5360e5.jpg)
+
+**L’ordine.** La pagina mostra quattro tipi di dati nell’ordine in cui si importano: **Clienti**, **Fornitori**, **Articoli**, **Giacenze iniziali**. Gli articoli vengono prima delle giacenze, perché una riga di giacenza indica il suo articolo con il numero nel vecchio sistema.
+
+**Il modello.** La prima riga dà il nome alle colonne; la lasci com’è. Le due righe seguenti cominciano con # e non vengono lette: i titoli nella Sua lingua e un esempio. Scriva le Sue righe sotto di esse.
+
+**Le righe rifiutate.** Ognuna dice perché, per esempio perché manca un nome o perché un numero compare due volte. Le altre righe si possono importare senza di essa. **Salva le righe rifiutate** Le dà una tabella con queste sole righe, ognuna con la sua riga nel file e il motivo. Le corregga in quella tabella e la importi come ogni altra.
+
+**Numeri vecchi e nuovi.** Quando clienti, fornitori o articoli sono stati importati, **Salva i numeri vecchi e nuovi** Le dà una tabella con il numero nel vecchio sistema accanto al numero attuale. Per un articolo è il codice a barre.
+
+**Annullare l’importazione di un file.** Apra il file sotto **File importati finora** e scelga **Altro** → **Annulla l’importazione di questo file**. L’app chiede **Annullare l’importazione di questo file?** e dice che cosa succede. Scelga **Annulla l’importazione** o **Lasciare com’è**. Clienti e fornitori passano in archivio, gli articoli vengono disattivati e le quantità escono di nuovo dal magazzino con un movimento proprio. Nulla viene eliminato, e lo stesso file si può importare di nuovo. Finché una delle voci è in uso, per esempio un cliente che ha una fattura, l’importazione non viene annullata, e la pagina elenca che cosa lo impedisce.
+
+**Da sapere**
+
+- Vede le schede di ciò che può creare anche a mano: i clienti con **Gestire i clienti fatturati**, i fornitori con **Registrare le fatture dei fornitori**, gli articoli con **Movimentare la merce in entrata e in uscita**, le giacenze iniziali con questo diritto e **Approvare le rettifiche di magazzino**.
+- Membri, prenotazioni, fatture e listini prezzi non si importano da un file, e le colonne sono quelle del modello.
+- Un file ha di solito al massimo 10.000 righe; divida un file più lungo. Il contenuto delle righe resta di solito 30 giorni sul server; poi restano solo il numero nel vecchio sistema, il risultato e la voce creata. Chi ha **Modificare le impostazioni dello spazio** cambia entrambi in [Spazio di lavoro](app:/workspace-settings?section=business): **Righe di un file da un altro sistema** e **Giorni in cui si conservano i valori di un tale file**.
+- Se la connessione si interrompe, nulla va perso: **Continua** riprende da dove si era fermato, e nulla viene importato due volte.
+
+> **Consiglio** Nella Demo, **Prendere un esempio** su ogni scheda porta una tabella già compilata.
+
+**Vedi anche:** [Dati anagrafici](help:user.workspace.settings.master-data) · [Magazzino](help:user.money.stock)
+
 ### Magazzino
 
 **Destinatari:** Amministratore · Proprietario
@@ -5249,6 +5293,8 @@ I dati anagrafici sono gli elenchi con cui è configurata l’attività e che i 
 
 - Vede una scheda solo se può aprirne la schermata: la sua funzionalità è attiva e Lei ne ha il permesso.
 - Un numero che non si può leggere lo dice, con **Riprova**; non è mai mostrato come 0.
+
+**Vedi anche:** [Importare dati da un file](help:user.money.from-file)
 
 #### Misure e imposte
 
@@ -8398,7 +8444,7 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 
 **Da sapere**
 
-- **La pagina di un progetto ha tre schede.** **Panoramica**: a che punto è il progetto. **Lavoro**: tutto ciò che è stato registrato, con i pulsanti per aggiungere. **Team**: il cliente, chi guida il progetto e i partner. Su uno schermo ampio la pagina si apre accanto all'elenco.
+- **La pagina di un progetto ha tre schede.** **Panoramica**: a che punto è il progetto. **Lavoro**: tutto ciò che è stato registrato, con i pulsanti per aggiungere. **Team**: il cliente, chi guida il progetto, i membri e i fornitori. Su uno schermo ampio la pagina si apre accanto all'elenco.
 
 ![](assets/help/images/user-invoicing-project-overview.it.b74cb7135.jpg)
 
@@ -8407,6 +8453,9 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 - Una voce la cui fattura è stata annullata o interamente stornata non conta come vendita. La pagina dice quante sono.
 - La **Cronologia** mostra che cosa viene dopo e che cosa è stato fatto per ultimo. **Tutto il lavoro** apre la scheda **Lavoro**.
 - Nella scheda **Lavoro**, toccare **+ Tempo**, **+ Vendita**, **+ Acquisto**, **+ Persona** o **+ Evento**. Il progetto è già scelto. Nel mezzo della Sua giornata, toccare un lavoro nel [Calendario](app:/calendar): il suo progetto si apre in questa scheda, dove si trova quel lavoro.
+- **Chi fa che cosa.** Quando l'azienda ha più membri attivi, un evento e un tempo dicono chi se ne occupa. Un evento aperto di cui non si occupa nessuno riporta **ancora nessuno**. Nel modulo il campo si chiama **Chi se ne occupa**; con **Assegna** si affida un evento a un'altra persona.
+- **Fatto** conserva, su un evento, il giorno in cui è stato svolto; **Riapri** lo annulla.
+- Nella scheda **Team**, **Aggiungi al team** inserisce un membro o un fornitore, con ciò che fa. Un fornitore non riceve per questo un account. Chi può ordinare apre un **Nuovo ordine di acquisto** dalla voce di un fornitore del team; il fornitore è già scelto.
 - Per fatturare un progetto, toccare **Fatturare tempo e vendite** in alto nella panoramica. Il tempo e le vendite non ancora fatturati entrano in una sola bozza, anche con una data dopo oggi; un evento pianificato no. Verificare ed emettere la bozza come ogni fattura. Nulla viene fatturato due volte.
 - Scrivere un tempo come lo si dice: «2 g», «7,5 h», «1:30» o «90 min». Un giorno vale otto ore, e il campo mostra come lo ha letto, per esempio «2 giorni = 16 h». Un numero da solo indica le ore.
 - Quando il lavoro è svolto da un libero professionista, scegliere il fornitore e inserire il **Costo IVA esclusa / h** accanto al prezzo. Il campo parte da quanto quel fornitore ha chiesto l'ultima volta in questo progetto, altrimenti in un altro.
@@ -9799,6 +9848,8 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 1. Apra [Spazio di lavoro](app:/workspace-settings?section=business) oppure il passo **Nome, paese e fuso orario** della guida alla configurazione.
 2. Tocchi **Che tipo di attività è?** e scelga un tipo. Se l’attività è più cose insieme, spunti altri tipi sotto **È anche… (facoltativo)**.
 3. Legga i due elenchi, **Si attiva** e **Si disattiva**. Ogni riga è spuntata: tolga la spunta a ciò che non vuole. Ciò di cui una riga ha bisogno, o ciò che cade con essa, è indicato sotto. Un **Negozio** sceglie qui anche il suo tipo. Poi tocchi **Usa questo**.
+
+**Elenchi da un altro programma?** La guida alla configurazione lo chiede alla fine, quando Lei può importare qualcosa. Da lì si arriva a [Importare dati da un file](app:/settings/master-data/files): i Suoi clienti, i Suoi fornitori e le Sue merci vengono da tabelle, e ogni riga viene controllata prima che sia scritto qualcosa ([come funziona](help:user.money.from-file)). Le fatture che i Suoi clienti non hanno ancora pagato non si importano. Le incassi nel vecchio sistema finché non sono pagate; in DesKilo comincia con un elenco di fatture vuoto.
 
 **Da sapere**
 

@@ -49,7 +49,7 @@ Map<String, Object?> demoProjectOverview(
     },
     if (sold.onVoidInvoice > 0) 'on_void_invoice': sold.onVoidInvoice,
     'unpaid': sold.unpaid,
-    'next': ?_nextEvent(work, at.now),
+    'next': ?_nextEvent(work, at),
     if (buys) ..._costsOf(work, at.today, decimals, done: done, budget: _minorOf(project['cost_budget'], decimals)),
   };
 }
@@ -128,18 +128,35 @@ String? _budgetState(int spent, int? budget) => switch (budget) {
   final limit => spent > limit ? 'over' : 'within',
 };
 
-/// The first event of [work] at or after [now]; null when none is to come.
-Map<String, Object?>? _nextEvent(List<Map<String, Object?>> work, DateTime now) {
+/// The first event of [work] still to come that is not done; null when there is none. One without an hour counts for
+/// its whole day and stands before the hours of that day. What it does not say has no key.
+Map<String, Object?>? _nextEvent(List<Map<String, Object?>> work, ({DateTime now, String today}) at) {
+  DateTime? timeOf(Map<String, Object?> e) => switch (e['at_time']) {
+    final String time => DateTime.parse(time),
+    _ => null,
+  };
+  bool toCome(Map<String, Object?> e) => switch (timeOf(e)) {
+    final time? => !time.isBefore(at.now),
+    null => (e['day']! as String).compareTo(at.today) >= 0,
+  };
   final coming = [
     for (final e in work)
-      if (e case {'kind': 'Event', 'at_time': final String time} when !DateTime.parse(time).isBefore(now))
-        (at: DateTime.parse(time), entry: e),
+      if (e['kind'] == 'Event' && e['done_on'] == null && toCome(e)) e,
   ]..sort((a, b) {
-      final time = a.at.compareTo(b.at);
-      return time != 0 ? time : '${a.entry['id']}'.compareTo('${b.entry['id']}');
+      final day = (a['day']! as String).compareTo(b['day']! as String);
+      if (day != 0) return day;
+      final time = switch ((timeOf(a), timeOf(b))) {
+        (null, null) => 0,
+        (null, _) => -1,
+        (_, null) => 1,
+        (final a?, final b?) => a.compareTo(b),
+      };
+      return time != 0 ? time : '${a['id']}'.compareTo('${b['id']}');
     });
   if (coming.isEmpty) return null;
-  return {for (final key in const ['id', 'label', 'day', 'at_time', 'minutes']) key: coming.first.entry[key]};
+  return {
+    for (final key in const ['id', 'label', 'day', 'at_time', 'minutes', 'worker']) key: ?coming.first[key],
+  };
 }
 
 /// What the entry [e] comes to at its price under [key], in minor units: hours times the price for time, the price

@@ -8,15 +8,14 @@
 // moves nothing: less than asked on hand (named), a place of the wrong site, a
 // quantity that is not above zero, more received than was loaded. A retried
 // request id answers what it answered. Nothing leaves the process.
-import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_ledger.dart';
-import 'package:deskilo/features/stock/domain/stock_operations.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
 import '../../text/collation.dart';
 import 'demo_stock_config_commands.dart';
+import 'demo_stock_domain.dart';
 import 'demo_stock_ledger.dart';
 import 'demo_stock_tags.dart';
 
@@ -171,6 +170,37 @@ class DemoStockOperations implements StockOperations {
       entered: entered,
       enteredUnit: l.unit,
     );
+  }
+
+  /// Books the opening [opened] back to where the goods came from, and takes [totalMinor], what it cost, off the item.
+  /// The movement it answers stands beside the opening: nothing is deleted.
+  StockMovementRow takeOpeningBack(StockMovementRow opened, int? totalMinor) {
+    final back = _core.post(
+      StockPost(
+        item: _core.itemOf(opened.itemId)!,
+        quantity: opened.quantity,
+        from: opened.toLocationId,
+        to: opened.fromLocationId,
+        reason: 'opening',
+        lotId: opened.lotId,
+        lotCode: opened.lotCode,
+        variantId: opened.variantId,
+      ),
+    );
+    final cost = _ledger.openingCosts[opened.itemId];
+    if (cost != null) {
+      final left = cost.quantity - opened.quantity;
+      final total = cost.totalMinor;
+      if (left.isZero) {
+        _ledger.openingCosts.remove(opened.itemId);
+      } else {
+        _ledger.openingCosts[opened.itemId] = (
+          quantity: left,
+          totalMinor: total == null || totalMinor == null ? null : total - totalMinor,
+        );
+      }
+    }
+    return back;
   }
 
   /// Keeps what [p] cost beside what its item was opened with before; one unknown part leaves the whole unknown.

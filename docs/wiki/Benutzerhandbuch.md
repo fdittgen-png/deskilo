@@ -2665,6 +2665,7 @@ In diesem Kapitel:
 - [Ein Dokument öffnen](#ein-dokument-aus-der-bibliothek-öffnen) aus der Bibliothek
 - [Eine Ausgabe einreichen](#eine-ausgabe-einreichen) und [eine Ausgabe genehmigen oder ablehnen](#eine-ausgabe-genehmigen-oder-ablehnen)
 - [Wiederkehrende Kosten](#wiederkehrende-kosten): was das Unternehmen seinen Lieferanten regelmäßig zahlt
+- [Daten aus einer Datei übernehmen](#daten-aus-einer-datei-übernehmen): Kunden, Lieferanten, Artikel und Anfangsbestand aus einem anderen Programm
 - [Wie Beträge angezeigt werden](#wie-beträge-angezeigt-werden) und [Ihre Finanzen in allen Workspaces](#ihre-finanzen-in-allen-workspaces)
 - Für Abrechnungsadministrator:innen: [Rechnungsstellung im Überblick](#rechnungsstellung-im-überblick)
 
@@ -4128,6 +4129,51 @@ Angebot, Rechnung und Zahlungen bleiben daneben genau wie sie sind: Der Auftrag 
 Ein direkt erfasster Auftrag wird von seiner Seite aus abgerechnet. **Abrechnen** öffnet eine neue Rechnung, in der Kunde und Position des Auftrags schon stehen: Geben Sie den Preis ein, prüfen Sie sie und wählen Sie **Rechnung ausstellen**; die ausgestellte Position wird mit dem Auftrag verknüpft, der sich mit der Rechnung unter **Abgerechnet auf** wieder öffnet. Haben Sie ihn anders abgerechnet, listet **Rechnung verknüpfen** die Positionen der an diesen Kunden ausgestellten Rechnungen: Wählen Sie die, die ihn abgerechnet hat. Eine Position, die schon mit einem anderen Auftrag verknüpft ist, oder die eines anderen Kunden wird abgelehnt, und nichts wird verknüpft.
 
 Wird ein Schritt abgelehnt, weil sich der Auftrag inzwischen geändert hat, wird er neu gelesen und Sie versuchen es noch einmal; kam keine Antwort, wird dieselbe Anfrage erneut gesendet und der Server beantwortet sie nur einmal.
+
+<!-- anchor: user.money.from-file -->
+### Daten aus einer Datei übernehmen
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Sie kommen von einem anderen Programm und möchten Kunden, Lieferanten und Waren hier haben, ohne sie einzeln einzutippen.
+
+<p><img src="images/user-money-from-file.de.b4b5360e5.jpg" width="280"></p>
+
+**Schritte**
+
+1. Öffnen Sie **Stammdaten** und tippen Sie auf [Daten aus einer Datei übernehmen](https://fdittgen-png.github.io/deskilo/#/settings/master-data/files).
+2. Tippen Sie auf der Karte dessen, was Sie übernehmen, auf **Vorlage holen**.
+3. Schreiben Sie eine Zeile je Eintrag und speichern Sie die Tabelle als Excel-Datei (.xlsx) oder als CSV.
+4. Tippen Sie auf derselben Karte auf **Datei wählen** und wählen Sie Ihre Tabelle.
+5. Tippen Sie auf die Schaltfläche, die sagt, wie viele Zeilen gelesen wurden, zum Beispiel **8 Zeilen prüfen**.
+6. Lesen Sie das Ergebnis: was übernommen werden kann, was schon da ist und welche Zeilen abgelehnt sind. Geschrieben ist noch nichts.
+7. Tippen Sie auf die Schaltfläche, die sagt, wie viele Einträge übernommen werden, zum Beispiel **6 Kunden übernehmen** oder **5 Artikel in den Bestand übernehmen**.
+
+<p><img src="images/user-money-from-file-checked.de.b4b5360e5.jpg" width="280"></p>
+
+<p><img src="images/user-money-from-file-checked--wide.de.b4b5360e5.jpg" width="560"></p>
+
+**Die Reihenfolge.** Die Seite zeigt vier Arten in der Reihenfolge, in der Sie sie übernehmen: **Kunden**, **Lieferanten**, **Artikel**, **Anfangsbestand**. Die Artikel kommen vor dem Bestand, weil eine Bestandszeile ihren Artikel mit seiner Nummer im alten System nennt.
+
+**Die Vorlage.** Ihre erste Zeile benennt die Spalten; lassen Sie sie, wie sie ist. Die zwei Zeilen darunter beginnen mit # und werden nicht gelesen: die Titel in Ihrer Sprache und ein Beispiel. Schreiben Sie Ihre eigenen Zeilen darunter.
+
+**Abgelehnte Zeilen.** Jede sagt, warum, zum Beispiel weil ein Name fehlt oder eine Nummer zweimal vorkommt. Die anderen Zeilen lassen sich ohne sie übernehmen. **Abgelehnte Zeilen speichern** gibt Ihnen eine Tabelle nur mit diesen Zeilen, jede mit ihrer Zeile in Ihrer Datei und dem Grund. Korrigieren Sie sie dort und übernehmen Sie diese Tabelle wie jede andere.
+
+**Alte und neue Nummern.** Sind Kunden, Lieferanten oder Artikel übernommen, gibt Ihnen **Alte und neue Nummern speichern** eine Tabelle mit der Nummer im alten System neben der Nummer von jetzt. Bei einem Artikel ist das der Barcode.
+
+**Eine Datei zurücknehmen.** Öffnen Sie die Datei unter **Bisherige Dateien** und wählen Sie **Mehr** → **Diese Datei zurücknehmen**. Die App fragt **Diese Datei zurücknehmen?** und sagt, was geschieht. Wählen Sie **Zurücknehmen** oder **So lassen**. Kunden und Lieferanten kommen ins Archiv, Artikel werden ausgeschaltet, und Mengen verlassen das Lager wieder mit einer eigenen Bewegung. Es wird nichts gelöscht, und dieselbe Datei kann wieder übernommen werden. Solange einer der Einträge verwendet wird, zum Beispiel ein Kunde mit einer Rechnung, wird die Datei nicht zurückgenommen, und die Seite listet auf, was im Weg steht.
+
+**Gut zu wissen**
+
+- Sie sehen die Karten dessen, was Sie auch von Hand anlegen dürfen: Kunden mit **Rechnungskunden verwalten**, Lieferanten mit **Lieferantenrechnungen erfassen**, Artikel mit **Waren ein- und auslagern**, den Anfangsbestand mit diesem Recht und **Bestandskorrekturen genehmigen**.
+- Mitglieder, Buchungen, Rechnungen und Preislisten werden nicht aus einer Datei übernommen, und die Spalten sind die der Vorlage.
+- Eine Datei hat üblicherweise höchstens 10.000 Zeilen; teilen Sie eine längere auf. Was in den Zeilen steht, bleibt üblicherweise 30 Tage auf dem Server; danach bleiben nur die Nummer im alten System, das Ergebnis und der Eintrag. Wer **Workspace-Einstellungen bearbeiten** hat, ändert beides unter [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business): **Zeilen einer Datei aus einem anderen System** und **Tage, die die Werte einer solchen Datei bleiben**.
+- Bricht die Verbindung ab, geht nichts verloren: **Fortfahren** macht dort weiter, wo es aufgehört hat, und nichts wird doppelt übernommen.
+
+> **Tipp** In der Demo bringt **Beispiel nehmen** auf jeder Karte eine Tabelle, die schon ausgefüllt ist.
+
+**Siehe auch:** [Stammdaten](#stammdaten) · [Lager](#lager)
+
 <!-- anchor: user.money.stock -->
 ### Lager
 
@@ -5503,6 +5549,8 @@ Stammdaten sind die Listen, mit denen Ihr Unternehmen eingerichtet ist und die s
 
 - Sie sehen eine Karte nur, wenn Sie ihren Bildschirm öffnen dürfen: Ihre Funktion ist eingeschaltet und Sie haben ihre Berechtigung.
 - Eine Anzahl, die nicht gelesen werden kann, sagt es, mit **Erneut versuchen**; sie wird nie als 0 angezeigt.
+
+**Siehe auch:** [Daten aus einer Datei übernehmen](#daten-aus-einer-datei-übernehmen)
 
 <!-- anchor: user.workspace.master-data.measures -->
 #### Maße und Steuern
@@ -8831,7 +8879,7 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 
 **Gut zu wissen**
 
-- **Die Seite eines Projekts hat drei Tabs.** **Übersicht**: wo das Projekt steht. **Arbeit**: alles Erfasste, mit den Schaltflächen zum Hinzufügen. **Team**: der Kunde, wer das Projekt leitet, und die Partner. Auf einem breiten Bildschirm öffnet sich die Seite neben der Liste.
+- **Die Seite eines Projekts hat drei Tabs.** **Übersicht**: wo das Projekt steht. **Arbeit**: alles Erfasste, mit den Schaltflächen zum Hinzufügen. **Team**: der Kunde, wer das Projekt leitet, die Mitglieder und die Lieferanten. Auf einem breiten Bildschirm öffnet sich die Seite neben der Liste.
 
 <p><img src="images/user-invoicing-project-overview.de.b74cb7135.jpg" width="280"></p>
 
@@ -8840,6 +8888,9 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 - Ein Eintrag, dessen Rechnung storniert oder ganz gutgeschrieben wurde, zählt nicht als Verkauf. Die Seite sagt, wie viele es sind.
 - Der **Verlauf** zeigt, was als Nächstes kommt und was zuletzt getan wurde. **Alle Arbeiten** öffnet den Tab **Arbeit**.
 - Tippen Sie im Tab **Arbeit** auf **+ Zeit**, **+ Verkauf**, **+ Einkauf**, **+ Person** oder **+ Termin**. Das Projekt ist schon gewählt. Mitten am Tag tippen Sie im [Kalender](https://fdittgen-png.github.io/deskilo/#/calendar) auf eine Arbeit: Das Projekt dazu öffnet sich in diesem Tab, dort, wo diese Arbeit steht.
+- **Wer was macht.** Sobald das Unternehmen mehrere aktive Mitglieder hat, steht bei einem Termin und bei einer Zeit, wer sie macht. Bei einem offenen Termin, den niemand macht, steht **noch niemand**. Im Formular heißt das Feld **Wer macht es**; mit **Zuweisen** geben Sie einen Termin jemand anderem.
+- **Erledigt** hält bei einem Termin den Tag fest, an dem er erledigt wurde; **Wieder öffnen** nimmt das zurück.
+- Im Tab **Team** nehmen Sie mit **Ins Team aufnehmen** ein Mitglied oder einen Lieferanten auf, mit der Aufgabe im Projekt. Ein Lieferant bekommt dadurch kein Konto. Wer bestellen darf, beginnt auf der Karte eines Lieferanten eine **Neue Bestellung**; der Lieferant ist schon gewählt.
 - Um ein Projekt abzurechnen, tippen Sie oben in der Übersicht auf **Zeit und Verkäufe abrechnen**. Zeit und Verkäufe, die noch nicht abgerechnet sind, kommen in einen Entwurf, auch die nach heute datierten; ein geplanter Termin nicht. Prüfen Sie den Entwurf und stellen Sie ihn aus wie jede Rechnung. Nichts wird zweimal abgerechnet.
 - Geben Sie eine Zeit so ein, wie Sie sie sagen: „2 T“, „7,5 h“, „1:30“ oder „90 min“. Ein Tag hat acht Stunden, und das Feld zeigt, wie es gelesen wurde, zum Beispiel „2 Tage = 16 h“. Eine Zahl allein sind Stunden.
 - Macht eine freie Mitarbeiterin oder ein freier Mitarbeiter die Arbeit, wählen Sie den Lieferanten und geben Sie neben Ihrem Preis die **Kosten ohne MwSt. / h** ein. Vorgeschlagen wird, was dieser Lieferant zuletzt in diesem Projekt verlangt hat, sonst in einem anderen.

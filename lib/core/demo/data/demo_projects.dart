@@ -13,10 +13,12 @@ import '../../failure/app_failure.dart';
 import '../../format/decimal_input.dart';
 import '../demo_clock.dart';
 import '../demo_fixture.dart';
+import '../demo_persona.dart';
 import '../demo_space_ids.dart';
 import '../routing/demo_viewer.dart';
 import '../seed/demo_freelancer_seed.dart' show demoKesslerPrinter;
 import 'demo_project_overview.dart';
+import 'demo_project_team.dart';
 import 'money/demo_standalone_invoice_commands.dart';
 import 'money/standalone/demo_standalone_domain.dart';
 import 'purchases/demo_purchases_domain.dart';
@@ -63,7 +65,7 @@ demoProjects(
     }
     if (!buys) _checkNoCosts(op, data);
     if (const {'create', 'add', 'convert', 'remove'}.contains(op) && data['id'] == null) {
-      throw _refused('id', 'missing');
+      throw demoProjectRefused('id', 'missing');
     }
     if (op == 'create' && _asked(book, op, data)) return _replayed;
     if (const {'create', 'update', 'add', 'convert'}.contains(op)) _checkDecimals(data, _decimalsOf(visit, w));
@@ -77,9 +79,30 @@ demoProjects(
       return _change(book, data);
     }
     final documents = (sales: sales, purchases: purchases, vatPercent: vatPercent?.call() ?? 0, buys: buys);
-    return _onProject(book, w, op, data, documents);
+    return _onProject(book, w, op, data, documents, _teamOf(visit, w, viewer));
   };
 }
+
+/// The people of the business [w] of [visit], asked for by who looks through [viewer]. Without a visit nobody is known
+/// to have left.
+DemoProjectTeam _teamOf(DemoFixture? visit, String w, DemoViewer? viewer) {
+  final me = viewer?.memberId;
+  final tablet = me != null && (visit?.workspaces.memberOf(me)?.isKiosk ?? false);
+  return DemoProjectTeam(
+    isActive: (id) => visit?.workspaces.isActivePerson(id) ?? true,
+    me: tablet ? null : me,
+    today: _todayOf(visit, w),
+  );
+}
+
+/// The day it is in the business [w] of [visit], `yyyy-mm-dd`.
+String _todayOf(DemoFixture? visit, String w) {
+  final now = demoSeedNow, zone = visit?.workspaces.target(w)?.timezone;
+  return isoDay(zone == null ? demoDateOf(now) : demoWallClockOr(now, zone));
+}
+
+/// What an entry says of its team, for one nobody was named on.
+const _Row _noTeam = {'worker': null, 'done_on': null};
 
 /// What the [book] answers a person: the cost budgets, and what suppliers do for it, only when they manage purchases
 /// ([buys]).
@@ -90,7 +113,8 @@ _Row _listed(_Book book, {required bool buys}) => {
   ],
   'entries': [
     for (final e in book.entries)
-      if (buys) e else if (e['supplier'] == null) {...e}..removeWhere((key, _) => _bought.contains(key)),
+      if (buys || e['supplier'] == null)
+        {..._noTeam, ...e}..removeWhere((key, _) => !buys && _bought.contains(key)),
   ],
 };
 
@@ -107,16 +131,14 @@ _Row _overview(
   required bool buys,
 }) {
   final project = book.projects.where((p) => p['id'] == id).firstOrNull;
-  if (project == null) throw _refused('project', 'unknown');
-  final now = demoSeedNow;
-  final zone = visit?.workspaces.target(w)?.timezone;
+  if (project == null) throw demoProjectRefused('project', 'unknown');
   return demoProjectOverview(
     project,
     [
       for (final e in book.entries)
         if (e['project'] == id) e,
     ],
-    at: (now: now, today: isoDay(zone == null ? demoDateOf(now) : demoWallClockOr(now, zone))),
+    at: (now: demoSeedNow, today: _todayOf(visit, w)),
     decimals: _decimalsOf(visit, w),
     sales: () => switch (sales()) {
       final DemoStandaloneInvoiceCommands commands => commands,
@@ -158,17 +180,17 @@ const _largestBudget = 999999999999;
 void _checkFacts(DemoFixture? visit, String w, _Row? kept, _Row data) {
   final lead = data['lead'];
   if (visit != null && lead is String && lead != kept?['lead'] && !visit.workspaces.isActivePerson(lead)) {
-    throw _refused('lead', 'unknown');
+    throw demoProjectRefused('lead', 'unknown');
   }
-  if (!const [null, 'general', 'property'].contains(data['supply'])) throw _refused('supply', 'unknown');
+  if (!const [null, 'general', 'property'].contains(data['supply'])) throw demoProjectRefused('supply', 'unknown');
   final rate = data['vat_rate_id'];
   if (visit != null && rate != null && rate != kept?['vat_rate_id']) {
     final rates = visit.money.vatRatesOfCreated[w] ?? visit.money.vatRates;
-    if (!rates.any((r) => r.id == rate && r.active)) throw _refused('vat_rate_id', 'unknown');
+    if (!rates.any((r) => r.id == rate && r.active)) throw demoProjectRefused('vat_rate_id', 'unknown');
   }
   if (data['cost_budget'] case final String amount) {
-    if (num.parse(amount) <= 0) throw _refused('cost_budget', 'not_positive');
-    if (num.parse(amount) > _largestBudget) throw _refused('cost_budget', 'too_large');
+    if (num.parse(amount) <= 0) throw demoProjectRefused('cost_budget', 'not_positive');
+    if (num.parse(amount) > _largestBudget) throw demoProjectRefused('cost_budget', 'too_large');
   }
 }
 
@@ -188,13 +210,20 @@ int _decimalsOf(DemoFixture? visit, String w) =>
       null => 2,
     };
 
-/// Carries out [op] with [data] on the project it names, or on one of its entries.
-Future<_Row> _onProject(_Book book, String w, String op, _Row data, _Documents documents) async {
+/// Carries out [op] with [data] on the project it names, or on one of its entries; [team] says who may be given work.
+Future<_Row> _onProject(
+  _Book book,
+  String w,
+  String op,
+  _Row data,
+  _Documents documents,
+  DemoProjectTeam team,
+) async {
   final project = book.projects.where((p) => p['id'] == data['project']).firstOrNull;
   if (project == null) throw const Refusal(code: PgCode.noDataFound, message: 'unknown project');
   if (op == 'add' || op == 'convert') {
     if (_asked(book, op, data)) return _replayed;
-    _file(book, project, data, converting: op == 'convert');
+    _file(book, project, data, team, converting: op == 'convert');
     _keep(book, op, data);
     return {};
   }
@@ -202,6 +231,7 @@ Future<_Row> _onProject(_Book book, String w, String op, _Row data, _Documents d
   final e = book.entries.where((r) => r['id'] == data['id'] && r['project'] == project['id']).firstOrNull;
   if (e == null && op == 'remove') return _replayed;
   if (e == null) throw const Refusal(code: PgCode.noDataFound, message: 'unknown entry');
+  if (demoTeamOperations.contains(op)) return team.change(op, e, data) ? _replayed : {};
   if (op == 'remove' && e['invoice'] == null && e['bill'] == null) {
     book.entries.remove(e);
     return {};
@@ -210,7 +240,7 @@ Future<_Row> _onProject(_Book book, String w, String op, _Row data, _Documents d
   if (op == 'draft' && commands is DemoStandaloneInvoiceCommands) {
     return _draft(commands, e['invoice']! as String);
   }
-  if (op != 'bill') throw _refused('op', 'invalid');
+  if (op != 'bill') throw demoProjectRefused('op', 'invalid');
   await _bill(commands, documents.purchases(), w, project, e, documents.vatPercent);
   return {};
 }
@@ -220,7 +250,7 @@ Future<_Row> _invoiceOnce(_Book book, String w, _Row project, _Row data, _Docume
   final commands = documents.sales();
   if (commands is! DemoStandaloneInvoiceCommands) throw StateError('Unknown action');
   if (_draftAsked(book, data) case final draft?) {
-    if (commands.drafts[draft] == null) throw _refused('draft', 'unknown');
+    if (commands.drafts[draft] == null) throw demoProjectRefused('draft', 'unknown');
     return {..._draft(commands, draft), ..._replayed};
   }
   final made = await _invoice(commands, w, book, project, documents);
@@ -229,13 +259,6 @@ Future<_Row> _invoiceOnce(_Book book, String w, _Row project, _Row data, _Docume
   }
   return made;
 }
-
-/// The refusal of the value under [field] for [reason], as the server words it.
-Refusal _refused(String field, String reason, {int? digits}) => Refusal(
-  code: DkCode.dkg11,
-  message: '$field $reason',
-  details: jsonEncode({'field': field, 'reason': reason, 'digits': ?digits}),
-);
 
 /// Whether the request [op] with [data] was carried out before; other content under its id is refused. An event
 /// converted with other values is told apart by the event itself, which is one no more.
@@ -266,16 +289,17 @@ String? _draftAsked(_Book book, _Row data) {
 void _checkDecimals(_Row data, int decimals) {
   for (final field in const ['sell', 'cost', 'cost_net', 'budget', 'cost_budget']) {
     if (data[field] case final amount? when ExactDecimal.parse(withoutEmptyDecimals('$amount')).scale > decimals) {
-      throw _refused(field, 'precision', digits: decimals);
+      throw demoProjectRefused(field, 'precision', digits: decimals);
     }
   }
 }
 
 /// #5012 -- Kessler Conseil's project, for the freelancer's walk: the Domaine des Aires' website, two hours of design
 /// recorded two days ago at 10:00, a hosting sold yesterday, the proofs bought from the printer yesterday, a review
-/// planned tomorrow at 09:00 (on the calendar, not invoiced) and three hours of writing planned for next week.
+/// planned tomorrow at 09:00 (on the calendar, not invoiced) and three hours of writing planned for next week. The
+/// work is the owner's, who is alone in the business.
 _Book _kesslerBook() {
-  final today = demoDateOf(demoSeedNow);
+  final today = demoDateOf(demoSeedNow), owner = DemoPersona.member.person.memberId;
   String day(int offset) => isoDay(DateTime(today.year, today.month, today.day + offset));
   String at(int offset, int hour) =>
       demoAt(today.year, today.month, today.day + offset, hour).toIso8601String();
@@ -297,15 +321,15 @@ _Book _kesslerBook() {
     ],
     entries: <_Row>[
       {'id': 'kessler-entry-texts', 'project': 'kessler-project-website', 'kind': 'Time', 'label': 'Page texts',
-        'day': day(7), 'minutes': 180, 'sell': 90},
+        'day': day(7), 'minutes': 180, 'sell': 90, 'worker': owner},
       {'id': 'kessler-entry-review', 'project': 'kessler-project-website', 'kind': 'Event', 'label': 'Review',
-        'day': day(1), 'at_time': at(1, 9), 'minutes': 60},
+        'day': day(1), 'at_time': at(1, 9), 'minutes': 60, 'worker': owner},
       {'id': 'kessler-entry-proofs', 'project': 'kessler-project-website', 'kind': 'Purchase',
         'label': 'Printed proofs', 'day': day(-1), 'minutes': 1, 'supplier': demoKesslerPrinter.id, 'cost_net': 45},
       {'id': 'kessler-entry-hosting', 'project': 'kessler-project-website', 'kind': 'Sale', 'label': 'Hosting',
         'day': day(-1), 'minutes': 1, 'sell': 120},
       {'id': 'kessler-entry-design', 'project': 'kessler-project-website', 'kind': 'Time', 'label': 'Design',
-        'day': day(-2), 'at_time': at(-2, 10), 'minutes': 120, 'sell': 90},
+        'day': day(-2), 'at_time': at(-2, 10), 'minutes': 120, 'sell': 90, 'worker': owner},
     ],
     asked: {},
   );
@@ -354,27 +378,23 @@ _Row _change(_Book book, _Row data) {
   return seen == null ? {} : {'revision': revision + 1};
 }
 
-/// Adds the entry [data] inside the project's period; [converting] replaces
-/// the scheduled event it was made from.
-void _file(_Book book, _Row project, _Row data, {required bool converting}) {
+/// Adds the entry [data] inside the project's period, done by whom [team] says; [converting] replaces the scheduled
+/// event it was made from.
+void _file(_Book book, _Row project, _Row data, DemoProjectTeam team, {required bool converting}) {
+  final event = converting
+      ? book.entries.where((r) => r['id'] == data['id'] && r['kind'] == 'Event').firstOrNull
+      : null;
+  if (converting && event == null) throw demoEventChanged();
+  final worker = team.workerOf(data, event: event);
   final day = data['day'] as String;
   if (day.compareTo(project['starts'] as String) < 0 ||
       project['ends'] != null && day.compareTo(project['ends'] as String) > 0) {
-    throw _refused('day', 'outside_project');
+    throw demoProjectRefused('day', 'outside_project');
   }
-  if (converting) {
-    final event = book.entries.where((r) => r['id'] == data['id'] && r['kind'] == 'Event').firstOrNull;
-    if (event == null) {
-      throw Refusal(
-        code: DkCode.dk409,
-        message: 'the event changed',
-        details: jsonEncode({'reason': 'event_changed'}),
-      );
-    }
-    book.entries.remove(event);
-  }
+  book.entries.remove(event);
   book.entries.insert(0, {
     ...data,
+    'worker': worker,
     for (final k in ['sell', 'cost', 'cost_net'])
       if (data[k] != null) k: num.parse(data[k] as String),
   });

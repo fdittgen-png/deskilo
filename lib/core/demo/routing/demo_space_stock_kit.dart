@@ -107,7 +107,10 @@ class DemoStock {
     );
     // #4871 -- the ledger follows the business's own setting: stock may go below zero when it says so
     ledger.core.allowNegative = () => viewer.settings?.read<bool>('stock.allow_negative') ?? false;
-    registry = DemoStockRegistry(id, ledger, config);
+    registry = DemoStockRegistry(id, ledger, config)
+      ..prices = () async => {
+        for (final s in await money.commercialTerms.fetchServices(id, includeInactive: true)) s.id: s.priceCents,
+      };
     config.newItems = (
       service: (name, price, vat, request) async =>
           (await money.commercialTerms.createService(

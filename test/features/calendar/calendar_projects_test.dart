@@ -2,16 +2,20 @@
 //
 // The projects' dated work on the calendar: a recorded time or a task with its hour stands among the entries of its day
 // and opens its project's record. Undated work and the project itself stay off. The filters choose it like any kind, it is
-// offered to who may see the projects only; on another member's calendar it shows the work that member recorded, and a
-// failed read says so without hiding the rest.
+// offered to who may see the projects only; on another member's calendar it shows the work that member does (from a server
+// that does not say who does it, the work they recorded), and a failed read says so without hiding the rest.
+import 'dart:async';
+
 import 'package:deskilo/app/projects_calendar.dart';
 import 'package:deskilo/core/calendar/calendar_item.dart';
 import 'package:deskilo/features/projects/data/project_repository.dart';
+import 'package:deskilo/features/projects/domain/project.dart' show ProjectDoer;
 import 'package:deskilo/features/projects/providers/project_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
@@ -36,10 +40,11 @@ final _yoga = CalendarItem(
 /// Today at [hour] UTC, as the server writes a time.
 String _today(int hour) => DateTime.utc(kTestNow.year, kTestNow.month, kTestNow.day, hour).toIso8601String();
 
-Map<String, dynamic> _work(String id, String label, int hour, {String kind = 'Time', String? by}) => {
+Map<String, dynamic> _work(String id, String label, int hour, {String kind = 'Time', String? by, ProjectDoer? doer}) => {
   ...entry(id, kind, label: label, atTime: _today(hour)),
   'day': _today(hour).substring(0, 10),
   'created_by_user': ?by,
+  if (doer != null) 'worker': doer.member,
 };
 
 /// A door holding the project 'Website' with a dated time (12:00, 90 minutes) and an undated sale of the same day.
@@ -65,6 +70,43 @@ Future<FakeCalendarRepository> _pump(
     overrides: [projectCommandProvider.overrideWithValue(door.call), ...overrides],
   );
   return calendar;
+}
+
+/// The own calendar over [door] in a business with a second member, Ana (member-2, the account user-2).
+Future<void> _pumpWithAna(WidgetTester tester, FakeProjectDoor door) async {
+  final workspace =
+      FakeWorkspaceRepository.withWorkspace(
+          featureFlags: const {'sessions': true, 'invoicing': true, 'standaloneInvoicing': true},
+        )
+        ..memberNames = {'member-1': 'Flo', 'member-2': 'Ana'}
+        ..otherMembers.add(
+          const Member(
+            id: 'member-2',
+            workspaceId: 'ws-1',
+            userId: 'user-2',
+            isAdmin: false,
+            isOwner: false,
+            status: MemberStatus.active,
+          ),
+        );
+  await pumpBusinessCalendar(
+    tester,
+    workspace: workspace,
+    size: const Size(390, 1400),
+    query: '?board=mine&view=day',
+    overrides: [projectCommandProvider.overrideWithValue(door.call)],
+  );
+}
+
+/// Changes to Ana's calendar.
+Future<void> _showAna(WidgetTester tester) async {
+  await pressBoardTool(tester, 'filters');
+  await tester.tap(find.byKey(const ValueKey('my-calendar-whose')));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Ana').last);
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(const ValueKey('board-filters-close')));
+  await tester.pumpAndSettle();
 }
 
 /// Chooses or lets go of [kind] in the filters.
@@ -107,40 +149,59 @@ void main() {
         _work('t-3', 'Fixes', 14, by: 'user-2'),
       ],
     );
-    final workspace =
-        FakeWorkspaceRepository.withWorkspace(
-            featureFlags: const {'sessions': true, 'invoicing': true, 'standaloneInvoicing': true},
-          )
-          ..memberNames = {'member-1': 'Flo', 'member-2': 'Ana'}
-          ..otherMembers.add(
-            const Member(
-              id: 'member-2',
-              workspaceId: 'ws-1',
-              userId: 'user-2',
-              isAdmin: false,
-              isOwner: false,
-              status: MemberStatus.active,
-            ),
-          );
-    await pumpBusinessCalendar(
-      tester,
-      workspace: workspace,
-      size: const Size(390, 1400),
-      query: '?board=mine&view=day',
-      overrides: [projectCommandProvider.overrideWithValue(door.call)],
-    );
+    await _pumpWithAna(tester, door);
     expect(boardEntry('Draft · Website'), findsWidgets, reason: 'the own calendar shows all the dated work');
 
-    await pressBoardTool(tester, 'filters');
-    await tester.tap(find.byKey(const ValueKey('my-calendar-whose')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Ana').last);
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('board-filters-close')));
-    await tester.pumpAndSettle();
+    await _showAna(tester);
     expect(boardEntry('Kick-off · Website'), findsWidgets, reason: 'her planned work');
     expect(boardEntry('Fixes · Website'), findsWidgets, reason: 'her recorded time');
     expect(boardEntry('Draft · Website'), findsNothing, reason: 'recorded by somebody else');
+  });
+
+  testWidgets('another member\'s calendar shows the work that member does, whoever recorded it', (tester) async {
+    await _pumpWithAna(
+      tester,
+      FakeProjectDoor(
+        entries: [
+          _work('t-1', 'Draft', 12, by: 'user-2', doer: (member: 'member-1')),
+          _work('e-2', 'Kick-off', 10, kind: 'Event', by: 'user-1', doer: (member: 'member-2')),
+          _work('e-3', 'Fair', 14, kind: 'Event', by: 'user-2', doer: (member: null)),
+        ],
+      ),
+    );
+    await _showAna(tester);
+    expect(boardEntry('Kick-off · Website'), findsWidgets, reason: 'given to her by somebody else');
+    expect(boardEntry('Draft · Website'), findsNothing, reason: 'she recorded it, he does it');
+    expect(boardEntry('Fair · Website'), findsNothing, reason: 'nobody does it yet');
+  });
+
+  testWidgets('a book that says who does what does not wait for the members; one of before does', (tester) async {
+    Future<AsyncValue<List<CalendarItem>>> read(Map<String, dynamic> work) async {
+      late AsyncValue<List<CalendarItem>> seen;
+      await tester.pumpWidget(
+        ProviderScope(
+          key: UniqueKey(),
+          overrides: [
+            ...standardTestOverrides(),
+            projectCommandProvider.overrideWithValue(FakeProjectDoor(entries: [work]).call),
+            workspaceMembersProvider.overrideWith((ref) => Completer<List<Member>>().future),
+          ],
+          child: Consumer(
+            builder: (context, ref, _) {
+              final day = DateTime.utc(kTestNow.year, kTestNow.month, kTestNow.day);
+              seen = projectsOnCalendar.items(ref, day, day.add(const Duration(days: 1)), memberId: 'member-2');
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+      await settle(tester);
+      return seen;
+    }
+
+    final knowing = await read(_work('t-1', 'Draft', 12, doer: (member: 'member-2')));
+    expect(knowing.value?.single.title, 'Draft');
+    expect((await read(_work('t-1', 'Draft', 12, by: 'user-2'))).isLoading, isTrue);
   });
 
   testWidgets('who may not see the projects has neither their work nor its filter', (tester) async {

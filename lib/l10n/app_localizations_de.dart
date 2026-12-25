@@ -14458,6 +14458,18 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get demoTakeOnCustomers =>
+      '1001;Tischlerei Ahrens;;;Lindenweg 4;21335;Lüneburg;DE\n1002;Bäckerei Hafengasse;;;Hafengasse 18;23552;Lübeck;DE\n1003;;Marlene;Voss;Obstgarten 7;18055;Rostock;DE\n1004;;;;Mühlenstraße 22;21335;Lüneburg;DE\n1005;Buchhandlung Federkiel;;;Schlosstreppe 3;19053;Schwerin;DE\n1006;;Tobias;Renner;Seeblick 51;23966;Wismar;DE\n1007;Atelier Kiesel und Kiefer;;;Kapellenweg 9;18439;Stralsund;DE\n1002;Bäckerei Hafengasse;;;Hafengasse 18;23552;Lübeck;DE';
+
+  @override
+  String get demoTakeOnItems =>
+      '2001;Klappstuhl;45;STUHL-01;MAIN\n2002;Schreibtischlampe;39.90;LAMPE-01;MAIN\n2003;Notizbuch A5;6.50;HEFT-01;MAIN\n2004;Wasserkrug;18;KRUG-01;MAIN\n2005;Garderobenständer;72;GARD-01;DACHBODEN';
+
+  @override
+  String get demoTakeOnSuppliers =>
+      '501;Papierhaus Weidenbach;Ines Hartwig;Steinbruch 12;21335;Lüneburg;DE\n502;Kaffeerösterei Fennmoor;Piet Fennmoor;Am Kai 5;23552;Lübeck;DE\n503;;Lena Marsch;Feldrain 40;18055;Rostock;DE\n504;Büromöbel Eichhorst;Karl Eichhorst;Bahnhofshof 27;19053;Schwerin;DE\n505;Reinigung Hellbrunn;Rosa Hellbrunn;Klostergang 8;23966;Wismar;DE';
+
+  @override
   String get deployEntityBookingRules => 'Buchungsregeln';
 
   @override
@@ -20409,6 +20421,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureDataReportTitle => 'Datenbericht (PDF)';
 
   @override
+  String get featureDataTakeOnDesc =>
+      'Kunden, Lieferanten, Artikel und Anfangsbestand kommen aus Dateien eines anderen Systems. Jede Zeile wird zuerst geprüft, und man sieht, was abgelehnt würde, bevor etwas geschrieben wird.';
+
+  @override
+  String get featureDataTakeOnTitle => 'Daten aus einer Datei übernehmen';
+
+  @override
   String get featureDecisionSurfaceDesc =>
       'Ein Ort, der beantwortet: „Wartet etwas auf mich?“ — sortiert danach, was die Verzögerung kostet: zuerst Geld, das abfließt, dann jemand, der auf eine Antwort wartet. Eine Zeile erscheint nur, wenn jemand entscheiden oder handeln muss; eine Zahl, mit der niemand etwas anfangen kann, bleibt auf ihrem eigenen Bildschirm.';
 
@@ -23608,6 +23627,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'count': 'Öffnen Sie die gemeinte Zählung.',
       'customer': 'Öffnen Sie den gemeinten Kunden.',
       'engagement': 'Öffnen Sie den gemeinten Auftrag.',
+      'file': 'Öffnen Sie die gemeinte Datei.',
       'invoice': 'Öffnen Sie die gemeinte Rechnung.',
       'item': 'Öffnen Sie den gemeinten Artikel.',
       'level': 'Öffnen Sie die gemeinte Etage.',
@@ -23741,6 +23761,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'count': 'Zählung',
       'customer': 'Kunde',
       'engagement': 'Auftrag',
+      'file': 'Datei',
       'invoice': 'Rechnung',
       'item': 'Artikel',
       'level': 'Etage',
@@ -41934,6 +41955,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsAmounts => 'Beträge ohne MwSt.';
 
   @override
+  String get projectsAssign => 'Zuweisen';
+
+  @override
+  String projectsAssignTitle(String label) {
+    return 'Wer macht „$label“?';
+  }
+
+  @override
   String get projectsBudget => 'Budget';
 
   @override
@@ -41960,6 +41989,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsChooseCustomer => 'Wählen Sie einen Kunden';
+
+  @override
+  String get projectsChooseMember => 'Wählen Sie ein Mitglied';
 
   @override
   String get projectsChooseProject => 'Wählen Sie ein Projekt';
@@ -42024,6 +42056,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Tag liegt außerhalb der Projektdaten';
 
   @override
+  String projectsDoneOn(String day) {
+    return 'erledigt am $day';
+  }
+
+  @override
   String get projectsDraftUnavailable =>
       'Dieser Entwurf lässt sich nicht mehr öffnen. Suchen Sie ihn bei Ihren Rechnungen.';
 
@@ -42082,6 +42119,12 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get projectsEventDone => 'Dieser Termin ist bereits erledigt.';
+
+  @override
+  String get projectsEventGone => 'Dieser Termin existiert nicht mehr.';
+
+  @override
   String get projectsEventLogged =>
       'Dieser Termin ist bereits als Zeit erfasst.';
 
@@ -42135,6 +42178,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsFieldWorkType => 'Tätigkeit';
+
+  @override
+  String get projectsFieldWorker => 'Wer macht es';
 
   @override
   String get projectsGone => 'Dieses Projekt existiert nicht mehr.';
@@ -42207,6 +42253,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsNewSupplier => 'Neuer Lieferant';
 
   @override
+  String projectsNextDayEvent(String label, String day, String length) {
+    return 'Als Nächstes: $label, $day, $length';
+  }
+
+  @override
   String projectsNextEvent(
     String label,
     String day,
@@ -42228,6 +42279,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsNoPlannedHours => 'keine Stunden geplant';
+
+  @override
+  String get projectsNobodyYet => 'noch niemand';
 
   @override
   String projectsOfPlanned(String planned) {
@@ -42311,6 +42365,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsShowOnCalendar => 'Im Kalender zeigen (optional)';
+
+  @override
+  String get projectsStartOptional => 'Startzeit (optional)';
+
+  @override
+  String get projectsStartRemove => 'Startzeit entfernen';
 
   @override
   String projectsStartsOn(String day) {
@@ -42397,6 +42457,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsWholeNumber => 'Geben Sie eine positive ganze Zahl ein';
+
+  @override
+  String projectsWorkerChanged(String name) {
+    return 'Inzwischen geändert. Wer es jetzt macht: $name. Zum Ändern speichern Sie noch einmal.';
+  }
+
+  @override
+  String get projectsWorkerGone =>
+      'Diese Person ist hier nicht mehr aktiv. Wählen Sie eine andere.';
 
   @override
   String provenanceFromTemplate(String name) {
@@ -50667,6 +50736,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'kostenvoranschlag, offerte, preisangebot';
 
   @override
+  String get searchWordsFunctionDataTakeOn =>
+      'Import, importieren, CSV, Excel, Tabelle, Umzug, Umstieg, Übernahme, Migration, Softwarewechsel';
+
+  @override
   String get searchWordsFunctionDocuments => 'dateien, verträge, ordner';
 
   @override
@@ -50934,6 +51007,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get searchWordsSettingTakeOnKeepDays =>
       'Import, CSV, Umzug, Übernahme, alte Daten, löschen, Datenschutz, Aufbewahrung';
+
+  @override
+  String get searchWordsSettingTakeOnMaxBytes =>
+      'Import, CSV, Excel, Tabelle, Dateigröße, zu groß, Umzug, Umstieg, Übernahme, Softwarewechsel';
 
   @override
   String get searchWordsSettingTakeOnMaxRows =>
@@ -55301,6 +55378,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wie viele Tage die Werte jeder Zeile einer Datei aus einem anderen System aufbewahrt werden. Danach werden sie geleert; der Schlüssel im alten System, das Ergebnis und der daraus entstandene Datensatz bleiben.';
 
   @override
+  String get settingHintTakeOnMaxBytes =>
+      'Wie groß eine Datei mit Kunden, Lieferanten, Artikeln oder Anfangsbestand aus einem anderen System sein darf. Eine größere Datei wird nicht geöffnet; teilen Sie sie vorher auf.';
+
+  @override
   String get settingHintTakeOnMaxRows =>
       'Wie viele Zeilen eine Datei mit Kunden, Lieferanten, Artikeln oder Anfangsbestand aus einem anderen System haben darf. Eine längere Datei wird nicht angenommen; teilen Sie sie vorher auf.';
 
@@ -56081,6 +56162,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelTakeOnKeepDays =>
       'Tage, die die Werte einer solchen Datei bleiben';
+
+  @override
+  String get settingLabelTakeOnMaxBytes =>
+      'Größe einer Datei aus einem anderen System';
 
   @override
   String get settingLabelTakeOnMaxRows =>
@@ -57191,6 +57276,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupGuideDone => 'Erledigt';
+
+  @override
+  String get setupGuideFromFile => 'Listen aus einem anderen Programm?';
 
   @override
   String get setupGuideLevelsLink => 'Wählen, was Ihr Unternehmen tut';
@@ -64169,6 +64257,1230 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tabPlan => 'Plan';
+
+  @override
+  String takeOnAdd(String kind, int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Kunden übernehmen',
+      one: '$shown Kunden übernehmen',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Lieferanten übernehmen',
+      one: '$shown Lieferanten übernehmen',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Artikel übernehmen',
+      one: '$shown Artikel übernehmen',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Artikel in den Bestand übernehmen',
+      one: '$shown Artikel in den Bestand übernehmen',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Zeilen übernehmen',
+      one: '$shown Zeile übernehmen',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return '$_temp5';
+  }
+
+  @override
+  String takeOnAdded(String kind, int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Kunden wurden übernommen.',
+      one: '$shown Kunde wurde übernommen.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Lieferanten wurden übernommen.',
+      one: '$shown Lieferant wurde übernommen.',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Artikel wurden übernommen.',
+      one: '$shown Artikel wurde übernommen.',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Artikel sind jetzt im Bestand.',
+      one: '$shown Artikel ist jetzt im Bestand.',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Zeilen wurden übernommen.',
+      one: '$shown Zeile wurde übernommen.',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return '$_temp5';
+  }
+
+  @override
+  String takeOnAddingOf(String kind, int count, String done, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kunden',
+      one: 'Kunden',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Lieferanten',
+      one: 'Lieferanten',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Artikeln',
+      one: 'Artikel',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Artikeln',
+      one: 'Artikel',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Zeilen',
+      one: 'Zeile',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return 'Übernahme läuft: $done von $shown $_temp5';
+  }
+
+  @override
+  String takeOnAddingStopped(
+    String kind,
+    int count,
+    String done,
+    String shown,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kunden',
+      one: 'Kunden',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Lieferanten',
+      one: 'Lieferanten',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Artikeln',
+      one: 'Artikel',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Artikeln',
+      one: 'Artikel',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Zeilen',
+      one: 'Zeile',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return 'Übernahme angehalten bei $done von $shown $_temp5';
+  }
+
+  @override
+  String takeOnAlike(String alike, String who) {
+    String _temp0 = intl.Intl.selectLogic(alike, {
+      'name': 'Gleicher Name wie $who',
+      'email': 'Gleiche E-Mail-Adresse wie $who',
+      'other': 'Ähnlich wie $who',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnAlikeUnnamed(String alike) {
+    String _temp0 = intl.Intl.selectLogic(alike, {
+      'name': 'Gleicher Name wie ein schon vorhandener Eintrag',
+      'email': 'Gleiche E-Mail-Adresse wie ein schon vorhandener Eintrag',
+      'other': 'Ähnlich wie ein schon vorhandener Eintrag',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnAlreadyThere(String kind, int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Kunden sind schon da',
+      one: '$shown Kunde ist schon da',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Lieferanten sind schon da',
+      one: '$shown Lieferant ist schon da',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Artikel sind schon da',
+      one: '$shown Artikel ist schon da',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Artikel sind schon im Bestand',
+      one: '$shown Artikel ist schon im Bestand',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Zeilen sind schon da',
+      one: '$shown Zeile ist schon da',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return '$_temp5';
+  }
+
+  @override
+  String takeOnAndMore(String shown) {
+    return 'und $shown weitere';
+  }
+
+  @override
+  String takeOnCanAdd(String kind, int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Kunden können übernommen werden',
+      one: '$shown Kunde kann übernommen werden',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Lieferanten können übernommen werden',
+      one: '$shown Lieferant kann übernommen werden',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Artikel können übernommen werden',
+      one: '$shown Artikel kann übernommen werden',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Artikel können in den Bestand übernommen werden',
+      one: '$shown Artikel kann in den Bestand übernommen werden',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Zeilen können übernommen werden',
+      one: '$shown Zeile kann übernommen werden',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return '$_temp5';
+  }
+
+  @override
+  String get takeOnCanAddNone =>
+      'Aus dieser Datei kann nichts übernommen werden';
+
+  @override
+  String takeOnCellAt(String row, String title) {
+    return 'Zeile $row, $title';
+  }
+
+  @override
+  String takeOnCellEmpty(String row, String title) {
+    return 'Zeile $row, $title';
+  }
+
+  @override
+  String takeOnCellSays(String row, String title, String text) {
+    return 'Zeile $row, $title: $text';
+  }
+
+  @override
+  String takeOnCheckLines(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Zeilen prüfen',
+      one: '$shown Zeile prüfen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnCheckTitle => 'Diese Datei prüfen';
+
+  @override
+  String takeOnCheckingLines(int count, String done, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Prüfung läuft: $done von $shown Zeilen',
+      one: 'Prüfung läuft: $done von $shown Zeile',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnCheckingStopped(int count, String done, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Prüfung angehalten bei $done von $shown Zeilen',
+      one: 'Prüfung angehalten bei $done von $shown Zeile',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnChoose => 'Datei wählen';
+
+  @override
+  String get takeOnChooseAgain => 'Datei noch einmal wählen';
+
+  @override
+  String get takeOnChooseOther => 'Andere Datei wählen';
+
+  @override
+  String takeOnColumnAt(String letter, String title) {
+    return 'Spalte $letter: $title';
+  }
+
+  @override
+  String get takeOnColumnKey => 'Nummer im alten System';
+
+  @override
+  String get takeOnColumnNewNumber => 'Nummer jetzt';
+
+  @override
+  String get takeOnColumnReason => 'Warum sie nicht übernommen wurde';
+
+  @override
+  String get takeOnColumnRemark => 'Bemerkung';
+
+  @override
+  String get takeOnColumnRow => 'Zeile in Ihrer Datei';
+
+  @override
+  String get takeOnColumnSubdivision => 'Bundesland oder Provinz';
+
+  @override
+  String get takeOnColumnUnitCost => 'Kosten je Stück ohne MwSt.';
+
+  @override
+  String takeOnColumnUntitled(String letter) {
+    return 'Spalte $letter, ohne Überschrift';
+  }
+
+  @override
+  String get takeOnDamaged =>
+      'Diese Datei ist beschädigt oder unvollständig. Öffnen Sie sie in Ihrer Tabellenkalkulation, speichern Sie sie unter einem neuen Namen und wählen Sie die neue Datei. Lässt sie sich auch dort nicht öffnen, exportieren Sie sie noch einmal aus dem alten System.';
+
+  @override
+  String takeOnExampleFile(String kind) {
+    return 'Beispiel $kind';
+  }
+
+  @override
+  String get takeOnExampleItem => 'Stuhl';
+
+  @override
+  String get takeOnExampleTake => 'Beispiel nehmen';
+
+  @override
+  String get takeOnFileEmpty => 'Die Datei hat keine Zeilen.';
+
+  @override
+  String get takeOnFileFingerprint =>
+      'Die Datei konnte nicht erkannt werden. Wählen Sie sie noch einmal.';
+
+  @override
+  String get takeOnFileKindUnknown =>
+      'Eine Datei enthält Kunden, Lieferanten, Artikel oder den Anfangsbestand.';
+
+  @override
+  String get takeOnFileLinesMalformed =>
+      'Die Zeilen dieser Datei konnten nicht übernommen werden. Speichern Sie die Datei neu und wählen Sie sie noch einmal.';
+
+  @override
+  String get takeOnFileName =>
+      'Die Datei braucht einen Namen mit höchstens 255 Zeichen.';
+
+  @override
+  String get takeOnFileNothingWritten =>
+      'Aus dieser Datei wurde nichts übernommen, es gibt also nichts zurückzunehmen.';
+
+  @override
+  String get takeOnFileOther =>
+      'Diese Datei wurde schon mit anderen Zeilen übernommen. Speichern Sie Ihre Tabelle als neue Datei und übernehmen Sie diese.';
+
+  @override
+  String get takeOnFileTooMany =>
+      'Die Datei hat mehr Zeilen, als auf einmal angenommen werden. Teilen Sie sie auf.';
+
+  @override
+  String takeOnFileTooManyOf(String rows, String max) {
+    return 'Die Datei hat $rows Zeilen, und höchstens $max werden auf einmal angenommen. Teilen Sie sie auf mehrere Dateien auf.';
+  }
+
+  @override
+  String get takeOnFileUnchecked =>
+      'Einige Zeilen dieser Datei sind noch nicht geprüft.';
+
+  @override
+  String get takeOnFileUndone =>
+      'Diese Datei wurde zurückgenommen. Übernehmen Sie sie noch einmal, um fortzufahren.';
+
+  @override
+  String get takeOnFileUnknown => 'Diese Datei ist hier nicht bekannt.';
+
+  @override
+  String get takeOnFileUnknownColumns =>
+      'Die Datei hat Spalten, die hier nicht bekannt sind. Verwenden Sie die Vorlage.';
+
+  @override
+  String get takeOnFileValuesGone =>
+      'Die Werte dieser Datei werden nicht mehr aufbewahrt. Übernehmen Sie die Datei noch einmal.';
+
+  @override
+  String get takeOnFilesNone => 'Es gibt noch keine Datei.';
+
+  @override
+  String get takeOnFilesTitle => 'Bisherige Dateien';
+
+  @override
+  String get takeOnGoOn => 'Fortfahren';
+
+  @override
+  String takeOnHeadings(String row) {
+    return 'Zeile $row wurde als Überschriften der Spalten gelesen, und sie passen nicht. Verwenden Sie die Überschriften der Vorlage, speichern Sie die Datei und wählen Sie sie noch einmal.';
+  }
+
+  @override
+  String get takeOnHeadingsMissing => 'Diese Spalte fehlt:';
+
+  @override
+  String get takeOnHeadingsRepeated =>
+      'Diese Spalten sind doppelt. Behalten Sie jeweils eine:';
+
+  @override
+  String get takeOnHeadingsUnknown =>
+      'Diese Spalten sind hier nicht bekannt. Benennen Sie sie um oder löschen Sie sie:';
+
+  @override
+  String get takeOnHoldsCustomers =>
+      'Ein Kunde je Zeile, mit Adresse, USt-IdNr. und Kontakt.';
+
+  @override
+  String get takeOnHoldsItems =>
+      'Ein Artikel je Zeile, mit Einheit, Preis, MwSt.-Satz und Barcode.';
+
+  @override
+  String get takeOnHoldsStock =>
+      'Übernehmen Sie zuerst die Artikel: Eine Zeile nennt ihren Artikel mit seiner Nummer im alten System.';
+
+  @override
+  String get takeOnHoldsSuppliers =>
+      'Ein Lieferant je Zeile, mit Adresse, USt-IdNr. und Kontakt.';
+
+  @override
+  String get takeOnInUseAdvice =>
+      'Erledigen oder entfernen Sie, was sie verwendet, und versuchen Sie es noch einmal. Oder lassen Sie die Datei, wie sie ist.';
+
+  @override
+  String takeOnInUseFirst(String listed, String all) {
+    return 'Diese Liste zeigt die ersten $listed von $all.';
+  }
+
+  @override
+  String takeOnInUseNothing(String kind, int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Kunden werden noch verwendet.',
+      one: '$shown Kunde wird noch verwendet.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Lieferanten werden noch verwendet.',
+      one: '$shown Lieferant wird noch verwendet.',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Artikel werden noch verwendet.',
+      one: '$shown Artikel wird noch verwendet.',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Mengen werden noch verwendet.',
+      one: '$shown Menge wird noch verwendet.',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Zeilen werden noch verwendet.',
+      one: '$shown Zeile wird noch verwendet.',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return 'Es wurde nichts zurückgenommen: $_temp5';
+  }
+
+  @override
+  String takeOnInUseStopped(String kind, int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Kunden werden noch verwendet.',
+      one: '$shown Kunde wird noch verwendet.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Lieferanten werden noch verwendet.',
+      one: '$shown Lieferant wird noch verwendet.',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Artikel werden noch verwendet.',
+      one: '$shown Artikel wird noch verwendet.',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Mengen werden noch verwendet.',
+      one: '$shown Menge wird noch verwendet.',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Zeilen werden noch verwendet.',
+      one: '$shown Zeile wird noch verwendet.',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return 'Das steht im Weg: $_temp5';
+  }
+
+  @override
+  String get takeOnIntro =>
+      'Jede Zeile wird zuerst geprüft, und Sie sehen, was abgelehnt würde, bevor etwas geschrieben wird.';
+
+  @override
+  String get takeOnKeepFailed =>
+      'Die Datei konnte nicht erstellt werden. Versuchen Sie es noch einmal.';
+
+  @override
+  String takeOnKept(int days, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$shown Tage',
+      one: '$shown Tag',
+    );
+    return 'Was in den Zeilen steht, bleibt $_temp0 auf dem Server. Danach bleiben nur die Nummer im alten System, das Ergebnis und der angelegte Eintrag.';
+  }
+
+  @override
+  String get takeOnKindItems => 'Artikel';
+
+  @override
+  String get takeOnKindStock => 'Anfangsbestand';
+
+  @override
+  String get takeOnKindUnknown => 'Andere Daten';
+
+  @override
+  String get takeOnLineAddable => 'Kann übernommen werden';
+
+  @override
+  String get takeOnLineAdded => 'Übernommen';
+
+  @override
+  String get takeOnLineKnown => 'Schon vorhanden';
+
+  @override
+  String takeOnLineRow(String row) {
+    return 'Zeile $row';
+  }
+
+  @override
+  String get takeOnLineUnchecked => 'Noch nicht geprüft';
+
+  @override
+  String get takeOnLinesAddable => 'Kann übernommen werden';
+
+  @override
+  String get takeOnLinesAdded => 'Übernommen';
+
+  @override
+  String get takeOnLinesKnown => 'Schon vorhanden';
+
+  @override
+  String get takeOnLinesRemarked => 'Mit Hinweis';
+
+  @override
+  String takeOnListMore(String list, String shown) {
+    return '$list und $shown weitere';
+  }
+
+  @override
+  String get takeOnLostDigits =>
+      'Ihre Tabellenkalkulation hat diese langen Nummern gekürzt. Stellen Sie die Spalte auf Text, geben Sie die Nummern neu ein, speichern Sie die Datei und wählen Sie sie noch einmal.';
+
+  @override
+  String get takeOnLostError =>
+      'Die Formel in diesen Zellen zeigt einen Fehler. Berichtigen Sie sie oder schreiben Sie den Wert selbst hinein, speichern Sie die Datei und wählen Sie sie noch einmal.';
+
+  @override
+  String get takeOnLostNoResult =>
+      'In diesen Zellen steht eine Formel, und ihr Ergebnis ist nicht in der Datei. Öffnen Sie die Datei in Ihrer Tabellenkalkulation, speichern Sie sie dort und wählen Sie sie noch einmal.';
+
+  @override
+  String get takeOnMixed =>
+      'Manche Zahlen haben einen Dezimalpunkt, andere ein Dezimalkomma, und bei einigen ist es nicht zu erkennen. Schreiben Sie alle auf dieselbe Weise, speichern Sie die Datei und wählen Sie sie noch einmal.';
+
+  @override
+  String get takeOnMixedCommas => 'Mit Dezimalkomma:';
+
+  @override
+  String get takeOnMixedOpen => 'Auf beide Arten lesbar:';
+
+  @override
+  String get takeOnMixedPoints => 'Mit Dezimalpunkt:';
+
+  @override
+  String takeOnNeverDone(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Der Server kommt nicht weiter: $shown Zeilen sind noch offen.',
+      one: 'Der Server kommt nicht weiter: $shown Zeile ist noch offen.',
+    );
+    return '$_temp0 Was erledigt ist, bleibt. Versuchen Sie es später noch einmal.';
+  }
+
+  @override
+  String get takeOnNoLines =>
+      'Unter den Überschriften der Spalten steht keine Zeile. Schreiben Sie je Eintrag eine Zeile, speichern Sie die Datei und wählen Sie sie noch einmal.';
+
+  @override
+  String get takeOnNoLinesSheets =>
+      'Das erste Blatt hat keine Zeile unter den Überschriften, und nur das erste wird gelesen. Schieben Sie das richtige Blatt nach vorn, speichern Sie die Datei und wählen Sie sie noch einmal. Diese Blätter enthalten etwas:';
+
+  @override
+  String get takeOnNoTable =>
+      'Diese Datei ist keine Tabelle. Speichern Sie Ihre Tabelle als Excel-Datei (.xlsx) oder als CSV und wählen Sie diese Datei.';
+
+  @override
+  String get takeOnNotReached =>
+      'Die Verbindung ist abgebrochen. Versuchen Sie es noch einmal: Es geht dort weiter, wo es aufgehört hat, und nichts wird doppelt übernommen.';
+
+  @override
+  String get takeOnNotYet => 'Es ist noch nichts übernommen.';
+
+  @override
+  String takeOnNotYetAfter(String parts) {
+    return '$parts. Es ist noch nichts übernommen.';
+  }
+
+  @override
+  String get takeOnNothingLost =>
+      'Die Verbindung wurde unterbrochen, verloren ist nichts. Fahren Sie fort: Es geht dort weiter, wo es aufgehört hat, und nichts wird doppelt übernommen.';
+
+  @override
+  String takeOnNumbersFileName(String file) {
+    return 'Alte und neue Nummern $file';
+  }
+
+  @override
+  String get takeOnOldOrLocked =>
+      'Diese Datei hat ein Passwort oder stammt aus Excel 2003 oder älter. Öffnen Sie sie in Ihrer Tabellenkalkulation, entfernen Sie das Passwort, speichern Sie sie als Excel-Datei (.xlsx) und wählen Sie diese.';
+
+  @override
+  String takeOnOpenQuote(String row) {
+    return 'In Zeile $row beginnt ein Anführungszeichen, das nirgends endet. Was danach kommt, lässt sich nicht trennen. Löschen Sie es oder ergänzen Sie das fehlende, speichern Sie die Datei und wählen Sie sie noch einmal.';
+  }
+
+  @override
+  String takeOnReadDecimals(
+    int count,
+    String shown,
+    String example,
+    String place,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$shown Zahlen sind geschrieben wie $example ($place). Sie werden nach Ihrem Zahlenformat mit drei Nachkommastellen gelesen.',
+      one:
+          '$example ($place) wird nach Ihrem Zahlenformat als Zahl mit drei Nachkommastellen gelesen.',
+    );
+    return '$_temp0 Stimmt das nicht, speichern Sie die Tabelle als Excel-Datei (.xlsx) und wählen Sie diese.';
+  }
+
+  @override
+  String takeOnReadLines(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Zeilen',
+      one: '$shown Zeile',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnReadNotes(int count, String rows) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Die Zeilen $rows sind Hinweise und werden nicht gelesen.',
+      one: 'Zeile $rows ist ein Hinweis und wird nicht gelesen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnReadSheets(int count, String sheets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Weitere Blätter enthalten etwas und werden nicht gelesen: $sheets. Um sie auch zu übernehmen, speichern Sie jedes als eigene Datei.',
+      one:
+          'Ein weiteres Blatt enthält etwas und wird nicht gelesen: $sheets. Um es auch zu übernehmen, speichern Sie es als eigene Datei.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnReadThousands(
+    int count,
+    String shown,
+    String example,
+    String place,
+    String plain,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$shown Zahlen sind geschrieben wie $example ($place). Sie werden nach Ihrem Zahlenformat gelesen: $example ist $plain.',
+      one: '$example ($place) wird nach Ihrem Zahlenformat als $plain gelesen.',
+    );
+    return '$_temp0 Stimmt das nicht, speichern Sie die Tabelle als Excel-Datei (.xlsx) und wählen Sie diese.';
+  }
+
+  @override
+  String get takeOnReasonItemUnknown =>
+      'Kein Artikel hat diese Nummer. Bringen Sie zuerst die Artikel ein.';
+
+  @override
+  String takeOnReasonMissing(String column) {
+    return '„$column“ ist leer.';
+  }
+
+  @override
+  String takeOnReasonNotANumber(String column) {
+    return '„$column“ ist keine gültige Zahl oder hat zu viele Nachkommastellen.';
+  }
+
+  @override
+  String get takeOnReasonOpeningExists =>
+      'Dieser Artikel hat an diesem Lagerplatz schon seinen Anfangsbestand.';
+
+  @override
+  String takeOnReasonOtherColumn(String column) {
+    return '„$column“ wurde abgelehnt; diese Version der App kann den Grund nicht nennen.';
+  }
+
+  @override
+  String get takeOnReasonOtherLine =>
+      'Diese Zeile wurde abgelehnt; diese Version der App kann den Grund nicht nennen.';
+
+  @override
+  String takeOnReasonPlaceAmbiguous(String column) {
+    return '„$column“: Mehrere Lagerplätze haben diesen Code. Geben Sie den ganzen Pfad an.';
+  }
+
+  @override
+  String takeOnReasonPlaceUnknown(String column) {
+    return '„$column“: Kein Lagerplatz hat diesen Code.';
+  }
+
+  @override
+  String get takeOnReasonRateAmbiguous =>
+      'Das Unternehmen hat mehrere aktive MwSt.-Sätze mit diesem Prozentwert. Lassen Sie das Feld leer und wählen Sie den Satz am Artikel.';
+
+  @override
+  String get takeOnReasonRateUnknown =>
+      'Das Unternehmen hat keinen aktiven MwSt.-Satz mit diesem Prozentwert.';
+
+  @override
+  String takeOnReasonRepeated(String column, String line) {
+    return '„$column“ steht schon in Zeile $line.';
+  }
+
+  @override
+  String takeOnReasonTaken(String column) {
+    return '„$column“: Ein anderer Datensatz hat diese Angabe schon.';
+  }
+
+  @override
+  String takeOnReasonTooLong(String column) {
+    return '„$column“ ist zu lang.';
+  }
+
+  @override
+  String takeOnRefusedFileName(String file) {
+    return 'Abgelehnte Zeilen $file';
+  }
+
+  @override
+  String takeOnRefusedLines(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Zeilen sind abgelehnt',
+      one: '$shown Zeile ist abgelehnt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnResultAddable(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown können übernommen werden',
+      one: '$shown kann übernommen werden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnResultAdded(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown übernommen',
+      one: '$shown übernommen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnResultChecked(String parts) {
+    return 'Geprüft, noch nichts übernommen: $parts';
+  }
+
+  @override
+  String takeOnResultKnown(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown waren schon da',
+      one: '$shown war schon da',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnResultNothing => 'Es wurde nichts übernommen';
+
+  @override
+  String takeOnResultRefused(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown abgelehnt',
+      one: '$shown abgelehnt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnResultUnchecked => 'Nicht zu Ende geprüft';
+
+  @override
+  String get takeOnResultUndoing => 'Zurücknehmen angehalten';
+
+  @override
+  String get takeOnResultUndone => 'Zurückgenommen';
+
+  @override
+  String get takeOnResultUnknown =>
+      'Diese Version der App kennt den Stand dieser Datei nicht';
+
+  @override
+  String takeOnResultWaiting(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Übernahme angehalten, $shown Zeilen warten noch',
+      one: 'Übernahme angehalten, $shown Zeile wartet noch',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnResultWaitingSome =>
+      'Übernahme angehalten, einige Zeilen warten noch';
+
+  @override
+  String get takeOnRowNote =>
+      'Daten aus einem anderen System. Jede Zeile wird zuerst geprüft.';
+
+  @override
+  String get takeOnSaveNumbers => 'Alte und neue Nummern speichern';
+
+  @override
+  String get takeOnSaveRefused => 'Abgelehnte Zeilen speichern';
+
+  @override
+  String takeOnShow(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'customers': 'Kunden anzeigen',
+      'suppliers': 'Lieferanten anzeigen',
+      'items': 'Artikel anzeigen',
+      'other': 'Bestand anzeigen',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnTakeBack => 'Diese Datei zurücknehmen';
+
+  @override
+  String get takeOnTakeBackAsk => 'Diese Datei zurücknehmen?';
+
+  @override
+  String takeOnTakeBackCustomers(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Die $shown Kunden dieser Datei kommen ins Archiv. Es wird nichts gelöscht, und mit derselben Datei holen Sie sie zurück.',
+      one: 'Der Kunde dieser Datei kommt ins Archiv. Es wird nichts gelöscht, und mit derselben Datei holen Sie ihn zurück.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnTakeBackDo => 'Zurücknehmen';
+
+  @override
+  String takeOnTakeBackItems(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Die $shown Artikel dieser Datei werden ausgeschaltet. Es wird nichts gelöscht, und mit derselben Datei holen Sie sie zurück.',
+      one: 'Der Artikel dieser Datei wird ausgeschaltet. Es wird nichts gelöscht, und mit derselben Datei holen Sie ihn zurück.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnTakeBackNot => 'So lassen';
+
+  @override
+  String takeOnTakeBackStock(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Die $shown Mengen dieser Datei verlassen das Lager wieder, jede mit einer eigenen Bewegung. Es wird nichts gelöscht, und mit derselben Datei holen Sie sie zurück.',
+      one: 'Die Menge dieser Datei verlässt das Lager wieder mit einer eigenen Bewegung. Es wird nichts gelöscht, und mit derselben Datei holen Sie sie zurück.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnTakeBackSuppliers(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Die $shown Lieferanten dieser Datei kommen ins Archiv. Es wird nichts gelöscht, und mit derselben Datei holen Sie sie zurück.',
+      one: 'Der Lieferant dieser Datei kommt ins Archiv. Es wird nichts gelöscht, und mit derselben Datei holen Sie ihn zurück.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnTakenBackAfter(String parts) {
+    return '$parts. Dieselbe Datei kann wieder übernommen werden.';
+  }
+
+  @override
+  String get takeOnTakenBackAgain =>
+      'Dieselbe Datei kann wieder übernommen werden.';
+
+  @override
+  String takeOnTakenBackDone(String kind, int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Kunden sind im Archiv',
+      one: '$shown Kunde ist im Archiv',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Lieferanten sind im Archiv',
+      one: '$shown Lieferant ist im Archiv',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Artikel sind ausgeschaltet',
+      one: '$shown Artikel ist ausgeschaltet',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Mengen haben das Lager verlassen',
+      one: '$shown Menge hat das Lager verlassen',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown Zeilen wurden zurückgenommen',
+      one: '$shown Zeile wurde zurückgenommen',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return '$_temp5';
+  }
+
+  @override
+  String takeOnTakenBackOn(String date) {
+    return 'Zurückgenommen am $date';
+  }
+
+  @override
+  String takeOnTakingBack(String kind, int count, String done, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kunden',
+      one: 'Kunden',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Lieferanten',
+      one: 'Lieferanten',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Artikeln',
+      one: 'Artikel',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mengen',
+      one: 'Menge',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Zeilen',
+      one: 'Zeile',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return 'Zurücknehmen läuft: $done von $shown $_temp5';
+  }
+
+  @override
+  String get takeOnTakingBackNothingLost =>
+      'Die Verbindung wurde unterbrochen, verloren ist nichts. Fahren Sie fort: Das Zurücknehmen geht dort weiter, wo es aufgehört hat.';
+
+  @override
+  String takeOnTakingBackStopped(
+    String kind,
+    int count,
+    String done,
+    String shown,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kunden',
+      one: 'Kunden',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Lieferanten',
+      one: 'Lieferanten',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Artikeln',
+      one: 'Artikel',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mengen',
+      one: 'Menge',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Zeilen',
+      one: 'Zeile',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return 'Zurücknehmen angehalten bei $done von $shown $_temp5';
+  }
+
+  @override
+  String get takeOnTemplateFailed =>
+      'Die Vorlage konnte nicht erstellt werden. Versuchen Sie es noch einmal.';
+
+  @override
+  String takeOnTemplateFile(String kind) {
+    return 'Vorlage $kind';
+  }
+
+  @override
+  String get takeOnTemplateGet => 'Vorlage holen';
+
+  @override
+  String get takeOnTitleShort => 'Daten übernehmen';
+
+  @override
+  String get takeOnTooLarge =>
+      'Diese Datei ist größer, als auf einmal gelesen wird. Teilen Sie die Tabelle auf mehrere Dateien auf und wählen Sie eine nach der anderen.';
+
+  @override
+  String get takeOnUnknownLetters =>
+      'Die Umlaute und Akzente in dieser Datei sind nicht sicher zu erkennen, weil ein altes Programm sie geschrieben hat. Öffnen Sie sie in Ihrer Tabellenkalkulation, sehen Sie nach, ob die Namen stimmen, speichern Sie sie als Excel-Datei (.xlsx) und wählen Sie diese.';
+
+  @override
+  String takeOnUsedBy(String use) {
+    String _temp0 = intl.Intl.selectLogic(use, {
+      'invoice': 'hat eine Rechnung',
+      'quote': 'hat ein Angebot',
+      'order': 'hat einen Auftrag',
+      'project': 'hat ein Projekt',
+      'stock': 'hat eine spätere Lagerbewegung',
+      'purchase': 'hat einen Einkaufsbeleg',
+      'payment': 'hat eine Zahlung',
+      'booking': 'hat eine Buchung',
+      'other': 'wird an anderer Stelle im Betrieb verwendet',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnValuesGoneNote =>
+      'Die Werte dieser Zeilen werden nicht mehr aufbewahrt. Übernehmen Sie sie anhand der Zeile und der Nummer aus Ihrer eigenen Datei.';
+
+  @override
+  String get takeOnWasThere => 'War schon da';
 
   @override
   String get taskExportActionBack => 'Gehen Sie zurück.';

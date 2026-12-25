@@ -21,7 +21,7 @@ import 'package:archive/archive.dart';
 /// time zone first. [XlsxDate] marks a day without a time, [XlsxAmount] a
 /// money amount shown with two decimals.
 class XlsxSheet {
-  const XlsxSheet({required this.name, required this.rows, this.totals});
+  const XlsxSheet({required this.name, required this.rows, this.totals, this.textColumns = const {}});
 
   /// Tab name. Sanitised on write: Excel refuses names longer than 31
   /// chars or containing []:*?/\ — silently producing an unopenable file
@@ -36,6 +36,10 @@ class XlsxSheet {
   /// amount column summed with SUBTOTAL, so a filtered sheet totals what
   /// it shows. Null writes none.
   final String? totals;
+
+  /// The columns that hold text, from 0 for column A: an empty cell in one keeps what a person types into it, so the
+  /// postal code 01067 or a barcode keeps its zero.
+  final Set<int> textColumns;
 }
 
 /// #2861 — a calendar day, written as a date without a time.
@@ -67,9 +71,12 @@ Uint8List buildXlsx(List<XlsxSheet> sheets) {
   // #4938 -- the 0- and 3-decimal amount styles only where such an amount is: a workbook of 2-decimal amounts is as
   // it always was.
   final otherDigits = sheets.any((s) => s.rows.any((r) => r.any((v) => v is XlsxAmount && v.digits != 2)));
-  add('xl/styles.xml', otherDigits ? _stylesWithDigits : _styles);
+  final styles = otherDigits ? _stylesWithDigits : _styles;
+  final texts = sheets.any((s) => s.textColumns.isNotEmpty);
+  add('xl/styles.xml', texts ? _withTextStyle(styles) : styles);
+  final textStyle = otherDigits ? _textWithDigits : _textOnly;
   for (var i = 0; i < sheets.length; i++) {
-    add('xl/worksheets/sheet${i + 1}.xml', _worksheet(sheets[i]));
+    add('xl/worksheets/sheet${i + 1}.xml', _worksheet(sheets[i], textStyle));
   }
 
   return Uint8List.fromList(ZipEncoder().encode(archive));
@@ -86,8 +93,8 @@ String _sheetName(String raw) {
   return cleaned.length <= 31 ? cleaned : cleaned.substring(0, 31);
 }
 
-/// A1-style column letters: 0 → A, 25 → Z, 26 → AA.
-String _column(int index) {
+/// The letters a spreadsheet shows over column [index]: A for 0, Z for 25, AA for 26.
+String xlsxColumnName(int index) {
   var i = index;
   var name = '';
   while (i >= 0) {
@@ -107,6 +114,16 @@ const _date = 3;
 const _amount = 4;
 const _total = 5;
 const _totalAmount = 6;
+
+// The style of a text column stands behind all others, so its number depends on how many there are.
+const _textOnly = 7;
+const _textWithDigits = 11;
+
+/// [styles] with one more cell style at the end: the format @ (number 49), under which a spreadsheet keeps what is typed.
+/// Only a workbook with a text column has it, so that every other one stays as it was.
+String _withTextStyle(String styles) => styles
+    .replaceFirstMapped(RegExp(r'<cellXfs count="(\d+)">'), (m) => '<cellXfs count="${int.parse(m[1]!) + 1}">')
+    .replaceFirst('</cellXfs>', '<xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs>');
 
 /// #4938 -- the style of an amount (or a total of amounts) with [digits] decimals; 2 is the workbook's own.
 int _amountStyle(int digits, {bool total = false}) => switch (digits) {
@@ -176,7 +193,7 @@ String _totalsRow(XlsxSheet sheet, String label) {
   final cells = StringBuffer();
   var labelled = false;
   for (var c = 0; c < sheet.rows.first.length; c++) {
-    final ref = '${_column(c)}$r';
+    final ref = '${xlsxColumnName(c)}$r';
     if (_amountColumn(sheet, c)) {
       final sum = sheet.rows.skip(1).fold<num>(
         0,
@@ -184,7 +201,7 @@ String _totalsRow(XlsxSheet sheet, String label) {
             ? s + (row[c]! as XlsxAmount).value
             : s,
       );
-      final column = _column(c);
+      final column = xlsxColumnName(c);
       final digits = sheet.rows.skip(1).map((row) => c < row.length ? row[c] : null).whereType<XlsxAmount>().first.digits;
       cells.write('<c r="$ref" s="${_amountStyle(digits, total: true)}"><f>SUBTOTAL(109,'
           '${column}2:$column${sheet.rows.length})</f>'
@@ -200,19 +217,22 @@ String _totalsRow(XlsxSheet sheet, String label) {
 /// The cell range a sheet's filter covers: the header and every row.
 String _range(XlsxSheet sheet) {
   final columns = sheet.rows.fold(0, (m, r) => r.length > m ? r.length : m);
-  return 'A1:${_column(columns == 0 ? 0 : columns - 1)}${sheet.rows.length}';
+  return 'A1:${xlsxColumnName(columns == 0 ? 0 : columns - 1)}${sheet.rows.length}';
 }
 
-String _worksheet(XlsxSheet sheet) {
+/// The part of one [sheet]; [textStyle] is the cell style of its text columns.
+String _worksheet(XlsxSheet sheet, int textStyle) {
   final rows = StringBuffer();
   for (var r = 0; r < sheet.rows.length; r++) {
     rows.write('<row r="${r + 1}">');
     final cells = sheet.rows[r];
     for (var c = 0; c < cells.length; c++) {
-      final ref = '${_column(c)}${r + 1}';
-      rows.write(r == 0 && cells[c] != null
-          ? _text(ref, '${cells[c]}', style: _header)
-          : _cell(ref, cells[c]));
+      final ref = '${xlsxColumnName(c)}${r + 1}';
+      rows.write(switch (cells[c]) {
+        final Object title when r == 0 => _text(ref, '$title', style: _header),
+        final String text when sheet.textColumns.contains(c) => _text(ref, text, style: textStyle),
+        final value => _cell(ref, value),
+      });
     }
     rows.write('</row>');
   }
@@ -223,7 +243,7 @@ String _worksheet(XlsxSheet sheet) {
   final cols = StringBuffer();
   for (var c = 0; c < header.length; c++) {
     cols.write('<col min="${c + 1}" max="${c + 1}" '
-        'width="${_width(sheet.rows, c)}" customWidth="1"/>');
+        'width="${_width(sheet.rows, c)}" customWidth="1"${sheet.textColumns.contains(c) ? ' style="$textStyle"' : ''}/>');
   }
   return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
       '<worksheet xmlns="http://schemas.openxmlformats.org/'

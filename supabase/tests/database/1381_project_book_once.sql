@@ -237,7 +237,7 @@ insert into typed values
   (27, 'add', pg_temp.work(511) - 'sell', 'DKG11 {"field": "sell", "reason": "missing"}', 'time without a price'),
   (28, 'add', pg_temp.work(511, '{"sell": 10000000000}'), 'DKG11 {"field": "sell", "reason": "too_large"}', 'a price beyond what the book holds'),
   (29, 'add', pg_temp.work(511, '{"kind": "Purchase"}'), 'DKG11 {"field": "supplier", "reason": "missing"}', 'a purchase without a supplier'),
-  (30, 'add', pg_temp.work(511, '{"kind": "Event"}'), 'DKG11 {"field": "at_time", "reason": "missing"}', 'an event without a time');
+  (30, 'add', pg_temp.work(511, '{"kind": "Partner", "sell": null}'), 'DKG11 {"field": "supplier", "reason": "missing"}', 'a partner who is nobody');
 do $$ begin insert into answers values ('requests before', pg_temp.requests()); end $$;
 select is(pg_temp.got(101, op, data), answer, name || ' is refused by name') from typed order by n;
 select is(pg_temp.requests()::text, (select got from answers where step = 'requests before'), 'a refused request leaves no record');

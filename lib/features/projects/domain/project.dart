@@ -109,6 +109,9 @@ class Project {
   final int? revision;
 }
 
+/// Who does an entry: one of the business's members by id, or nobody yet.
+typedef ProjectDoer = ({String? member});
+
 /// One entry on a project.
 class ProjectEntry {
   const ProjectEntry({
@@ -127,6 +130,8 @@ class ProjectEntry {
     this.bill,
     this.recordedBy,
     this.kindName = '',
+    this.doer,
+    this.doneOn,
   });
 
   final String id, project, label, day;
@@ -138,6 +143,12 @@ class ProjectEntry {
   final String? recordedBy;
   final ProjectKind kind;
   final int minutes;
+
+  /// Who does it, or who is on the team by it; null when the server does not say, as one of before does not.
+  final ProjectDoer? doer;
+
+  /// The day an event was done, `yyyy-mm-dd`; null while it is open.
+  final String? doneOn;
 
   /// When it shows on the calendar; null for an entry with no time.
   final DateTime? atTime;
@@ -151,6 +162,12 @@ class ProjectEntry {
 
   /// The sales draft and the supplier bill made from it, once made.
   final String? invoice, bill;
+
+  /// The id of the member who does it; null for nobody, and when the server does not say.
+  String? get worker => doer?.member;
+
+  /// The event was done.
+  bool get done => doneOn != null;
 
   /// It lasts a time; a sale, a purchase and a person have none.
   bool get timed => kind == ProjectKind.time || kind == ProjectKind.event;
@@ -181,6 +198,10 @@ class ProjectBook {
   /// Whether the server keeps the [ProjectFact]s: a project read without a revision says it does not.
   bool get keepsFacts => projects.every((p) => p.revision != null);
 
+  /// Whether the server says who does what: an entry read without a [ProjectEntry.doer] says it does not. A book without
+  /// entries does not tell, and is taken as one that knows.
+  bool get knowsTeam => entries.every((e) => e.doer != null);
+
   Project? project(String? id) =>
       id == null ? null : projects.where((p) => p.id == id).firstOrNull;
 
@@ -198,10 +219,10 @@ class ProjectBook {
 
   /// The entries that show on the calendar between [from] and [to] (half-open): the dated work, a recorded time or
   /// a task with its hour. An entry with no time stays off the calendar, and so does the project itself. With
-  /// [recordedBy], only the work that account recorded.
-  List<ProjectEntry> timedBetween(DateTime from, DateTime to, {String? recordedBy}) => [
+  /// [recordedBy], only the work that account recorded; with [worker], only the work that member does.
+  List<ProjectEntry> timedBetween(DateTime from, DateTime to, {String? recordedBy, String? worker}) => [
     for (final e in entries)
       if (e.atTime case final at? when !at.isBefore(from) && at.isBefore(to))
-        if (recordedBy == null || e.recordedBy == recordedBy) e,
+        if ((recordedBy == null || e.recordedBy == recordedBy) && (worker == null || e.worker == worker)) e,
   ];
 }
