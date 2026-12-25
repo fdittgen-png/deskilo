@@ -168,7 +168,10 @@ class _LinkedAccountsScreenState
                       leading: const RowSign(Icons.verified_user_outlined),
                       title: Text(
                         SocialProvider.fromWire(identity.provider)?.label ??
-                            (identity.provider == 'email' ? l10n.authEmailLabel : identity.provider),
+                            switch (IdentityKind.fromWire(identity.provider)) {
+                              IdentityKind.email => l10n.authEmailLabel,
+                              IdentityKind.unknown => identity.provider,
+                            },
                       ),
                       subtitle: Text(
                         l10n.linkedAccountsLinked,

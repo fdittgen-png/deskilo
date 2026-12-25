@@ -48,16 +48,16 @@ final class ReceivablesDetail extends BusinessDetail {
   final ReceivableState? state;
 }
 
-/// The obligations a business has to pay, in one currency and optionally of one
-/// creditor kind (`supplier` or `member`).
+/// The obligations a business has to pay, in one currency and optionally to one
+/// kind of creditor.
 final class PayablesDetail extends BusinessDetail {
   const PayablesDetail(super.target, super.name, super.currency, this.creditorKind);
 
-  final String? creditorKind;
+  final CreditorKind? creditorKind;
 }
 
 /// The figure [detail] stands behind, in the words it has on the page.
-String businessDetailWord(AppLocalizations l10n, BusinessDetail detail) => switch (detail) {
+String _businessDetailWord(AppLocalizations l10n, BusinessDetail detail) => switch (detail) {
   ReceivablesDetail(:final state) => switch (state) {
     ReceivableState.toCollect => l10n.myBusinessToCollect,
     ReceivableState.declared => l10n.myBusinessDeclared,
@@ -67,9 +67,9 @@ String businessDetailWord(AppLocalizations l10n, BusinessDetail detail) => switc
     null => l10n.myBusinessStillOwed,
   },
   PayablesDetail(:final creditorKind) => switch (creditorKind) {
-    'supplier' => l10n.myBusinessSuppliers,
-    'member' => l10n.myBusinessMemberExpenses,
-    _ => l10n.cashHubToPay,
+    CreditorKind.supplier => l10n.myBusinessSuppliers,
+    CreditorKind.member => l10n.myBusinessMemberExpenses,
+    null => l10n.cashHubToPay,
   },
 };
 
@@ -109,7 +109,7 @@ class BusinessDetailSheet extends ConsumerWidget {
     );
     return MeSheet(
       title: detail.name,
-      about: Text('${businessDetailWord(l10n, detail)} · ${detail.currency}'),
+      about: Text('${_businessDetailWord(l10n, detail)} · ${detail.currency}'),
       fills: true,
       // the rows already read are the ones of before: when recording is switched they are read again
       child: KeyedSubtree(
@@ -139,12 +139,12 @@ class BusinessDetailSheet extends ConsumerWidget {
             ),
           ),
           final PayablesDetail d => _PagedRows<PayableRow, SupplierPayablesCursor>(
-            key: ValueKey('business-detail-${d.target.financeKey}-${d.currency}-${d.creditorKind}'),
+            key: ValueKey('business-detail-${d.target.financeKey}-${d.currency}-${d.creditorKind?.wire}'),
             load: (after) async {
               final page = await ref.read(businessDetailLoaderProvider).payables(
                 d.target.workspaceId,
                 d.currency,
-                creditorKind: d.creditorKind,
+                creditorKind: d.creditorKind?.wire,
                 after: after,
               );
               return (rows: page.rows, next: page.next);

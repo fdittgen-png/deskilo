@@ -16,6 +16,7 @@ import '../../../../core/ui/me_kit/me_says.dart';
 import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../domain/business_payables.dart';
 import '../../domain/business_receivables.dart';
+import '../../domain/purchase_obligation.dart';
 import 'business_detail_sheet.dart';
 
 class MyBusinessesFace extends StatelessWidget {
@@ -51,7 +52,7 @@ class MyBusinessesFace extends StatelessWidget {
       padding: MePage.listPadding(context),
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(MeSpace.s4, MeSpace.s2, MeSpace.s4, 0),
+          padding: const EdgeInsets.only(left: MeSpace.s4, top: MeSpace.s2, right: MeSpace.s4),
           child: MeReadingColumn(
             child: Text(
               l10n.myBusinessesIntro,
@@ -157,7 +158,7 @@ class _Payables extends StatelessWidget {
   const _Payables({required this.payables, required this.onKind});
 
   final BusinessPayables payables;
-  final void Function(String currency, String? kind) onKind;
+  final void Function(String currency, CreditorKind? kind) onKind;
 
   @override
   Widget build(BuildContext context) {
@@ -186,7 +187,7 @@ class _PayablesCurrency extends StatelessWidget {
   const _PayablesCurrency({required this.currency, required this.onKind});
 
   final PayablesCurrency currency;
-  final ValueChanged<String?> onKind;
+  final ValueChanged<CreditorKind?> onKind;
 
   @override
   Widget build(BuildContext context) {
@@ -208,9 +209,9 @@ class _PayablesCurrency extends StatelessWidget {
           ),
         ),
         if (currency.supplierCents != 0)
-          _Line(l10n.myBusinessSuppliers, money.formatMinor(currency.supplierCents), valueKey: 'my-business-payable-suppliers-$code', onTap: () => onKind('supplier')),
+          _Line(l10n.myBusinessSuppliers, money.formatMinor(currency.supplierCents), valueKey: 'my-business-payable-suppliers-$code', onTap: () => onKind(CreditorKind.supplier)),
         if (currency.memberCents != 0)
-          _Line(l10n.myBusinessMemberExpenses, money.formatMinor(currency.memberCents), valueKey: 'my-business-payable-members-$code', onTap: () => onKind('member')),
+          _Line(l10n.myBusinessMemberExpenses, money.formatMinor(currency.memberCents), valueKey: 'my-business-payable-members-$code', onTap: () => onKind(CreditorKind.member)),
         if (currency.heldCents != 0)
           _Line(l10n.myBusinessHeld, money.formatMinor(currency.heldCents),
               valueKey: 'my-business-payable-held-$code'),

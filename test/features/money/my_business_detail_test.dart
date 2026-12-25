@@ -8,6 +8,7 @@ import 'package:deskilo/core/backend/operation_context.dart';
 import 'package:deskilo/core/privacy/recording_privacy.dart';
 import 'package:deskilo/features/money/domain/business_payables.dart';
 import 'package:deskilo/features/money/domain/business_receivables.dart';
+import 'package:deskilo/features/money/domain/purchase_obligation.dart';
 import 'package:deskilo/features/money/domain/supplier_balance.dart';
 import 'package:deskilo/features/money/domain/supplier_payables_page.dart';
 import 'package:deskilo/features/money/presentation/widgets/business_detail_sheet.dart';
@@ -189,7 +190,7 @@ void main() {
     await pumpApp(
       tester,
       Scaffold(
-        body: BusinessDetailSheet(detail: PayablesDetail(_target, 'Studio A', 'EUR', 'member')),
+        body: BusinessDetailSheet(detail: PayablesDetail(_target, 'Studio A', 'EUR', CreditorKind.member)),
       ),
       overrides: [businessPayablesRepositoryProvider.overrideWithValue(repo)],
       size: const Size(800, 1200),
