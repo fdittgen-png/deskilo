@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- Customers, suppliers, items and stock from files (1382): a file is staged once, its unknown columns are named, a line
+-- Customers, suppliers, items and stock from files (1381): a file is staged once, its unknown columns are named, a line
 -- that repeats an earlier one is refused; the check asks the real writer line by line and leaves nothing behind but the
 -- verdicts; a key brought before is known; what resembles an existing record is a remark. Whoever may not write what a
 -- file brings neither brings it nor reads it, an assistant never. Rolled back.
@@ -7,7 +7,7 @@ begin;
 select plan(74);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $f$
-  select format('00000000-0000-4000-8000-1382%s', lpad(n::text, 8, '0'))::uuid $f$;
+  select format('00000000-0000-4000-8000-1381%s', lpad(n::text, 8, '0'))::uuid $f$;
 -- What a person gets for a statement: its answer, or the refusal as "ERR code field/reason".
 create function pg_temp.run_as(p_user int, p_sql text, p_delegated boolean default false) returns text language plpgsql as $f$
 declare v text; d text; j jsonb;
@@ -183,7 +183,7 @@ select is(pg_temp.brief(pg_temp.checks(1, pg_temp.batch('customers', 'd'))), '20
 select is(pg_temp.brief(pg_temp.checks(1, pg_temp.batch('customers', 'd'))), '201 201 0 0 0', 'the next call the rest');
 select is(pg_temp.brief(pg_temp.checks(1, pg_temp.batch('customers', 'd'))), '201 201 0 0 0', 'and one more changes nothing');
 
--- ── a key brought before (the record is noted by hand; 1382_take_on_write.sql writes one) ──
+-- ── a key brought before (the record is noted by hand; 1381_take_on_write.sql writes one) ──
 update public.take_on_rows set record_id = (select id from had where what = 'customer'), applied_at = now()
  where batch_id = pg_temp.batch('customers', 'a') and line = 1;
 do $d$ begin perform pg_temp.stage(1, 7, 'customers', 'e', '[{"key": "C-1", "company": "Acme again"}, {"key": "C-2", "company": "Never written"}]'); end $d$;

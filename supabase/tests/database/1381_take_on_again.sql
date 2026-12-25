@@ -1,12 +1,12 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- What was taken back comes again (1383): the same file brings the same records back with their numbers, values and goods;
+-- What was taken back comes again (1382): the same file brings the same records back with their numbers, values and goods;
 -- a corrected file puts its own values on them, also numbers and barcodes that were swapped; an item that moved keeps its
 -- unit; whom somebody brought back by hand is known; of an erased customer no value is left. Rolled back.
 begin;
 select plan(30);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $f$
-  select format('00000000-0000-4000-8000-1383%s', lpad(n::text, 8, '0'))::uuid $f$;
+  select format('00000000-0000-4000-8000-1382%s', lpad(n::text, 8, '0'))::uuid $f$;
 -- What a person gets for a statement: its answer, or the refusal as "ERR code field/reason".
 create function pg_temp.run_as(p_user int, p_sql text, p_delegated boolean default false) returns text language plpgsql as $f$
 declare v text; d text;

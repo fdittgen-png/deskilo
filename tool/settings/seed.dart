@@ -135,9 +135,9 @@ final List<({SettingSeed row, String since})> settingSeeds = [
     row: (
       key: 'payments.resend_window_stripe_minutes',
       type: 'duration',
-      defaultValue: 1382,
+      defaultValue: 1380,
       min: 1,
-      max: 1382,
+      max: 1380,
       unit: 'minutes',
       group: 'billing',
       scopes: ['platform'],
