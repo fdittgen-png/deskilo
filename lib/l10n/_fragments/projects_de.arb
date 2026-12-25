@@ -115,7 +115,7 @@
   "projectsCostOf": "Kosten {cost} von {budget}",
   "projectsCostsWithVat": "{count, plural, one{1 Kostenbetrag enthält MwSt.} other{{count} Kostenbeträge enthalten MwSt.}}",
   "projectsOnVoidInvoice": "{count, plural, one{1 Eintrag steht auf einer Rechnung, die storniert oder ganz gutgeschrieben wurde} other{{count} Einträge stehen auf einer Rechnung, die storniert oder ganz gutgeschrieben wurde}}",
-  "projectsSales": "Umsatz ohne MwSt.",
+  "projectsAmounts": "Beträge ohne MwSt.",
   "projectsSalesPlanned": "Für später geplant",
   "projectsSalesOnDraft": "Auf einem Entwurf",
   "projectsSalesInvoiced": "Berechnet, nicht bezahlt",

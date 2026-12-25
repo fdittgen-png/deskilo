@@ -41268,6 +41268,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get projectsAmounts => 'Amounts before VAT';
+
+  @override
   String get projectsBudget => 'Budget';
 
   @override
@@ -41627,9 +41630,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String projectsRunsUntil(String day) {
     return 'Runs until $day';
   }
-
-  @override
-  String get projectsSales => 'Sales before VAT';
 
   @override
   String get projectsSalesInvoiced => 'Invoiced, not paid';

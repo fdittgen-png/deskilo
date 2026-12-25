@@ -41624,6 +41624,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get projectsAmounts => 'Importi IVA esclusa';
+
+  @override
   String get projectsBudget => 'Budget';
 
   @override
@@ -41983,9 +41986,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String projectsRunsUntil(String day) {
     return 'In corso fino al $day';
   }
-
-  @override
-  String get projectsSales => 'Vendite IVA esclusa';
 
   @override
   String get projectsSalesInvoiced => 'Fatturato, non pagato';

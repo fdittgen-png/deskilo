@@ -8802,7 +8802,7 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 
 <!-- image: user-invoicing-project-overview -->
 
-- **Che cosa dicono le cinque cifre.** **Tempo**: lavorato fino a oggi, sulle **Ore previste**. **Budget**: pronto da fatturare, in una bozza o fatturato, sul **Budget IVA esclusa**. **Da fatturare**: ciò che può fatturare ora. **Non pagata**: fatturato e non pagato, con IVA; tutte le altre sono senza. **Margine**: le vendite meno i costi.
+- **Che cosa dicono le cinque cifre.** **Tempo**: lavorato fino a oggi, sulle **Ore previste**. **Budget**: pronto da fatturare, in una bozza o fatturato, sul **Budget IVA esclusa**. **Da fatturare**: ciò che può fatturare ora. **Non pagato**: fatturato e non pagato, con IVA; tutte le altre sono senza. **Margine**: le vendite meno i costi.
 - Costo e margine sono visibili solo a chi ha il permesso **Registrare le fatture dei fornitori**. Se un costo è stato inserito con l'IVA, al posto del margine c'è **Non noto**.
 - Una voce la cui fattura è stata annullata o interamente stornata non conta come vendita. La pagina dice quante sono.
 - La **Cronologia** mostra che cosa viene dopo e che cosa è stato fatto per ultimo. **Tutto il lavoro** apre la scheda **Lavoro**.

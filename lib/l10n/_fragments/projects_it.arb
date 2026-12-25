@@ -115,7 +115,7 @@
   "projectsCostOf": "costo {cost} su {budget}",
   "projectsCostsWithVat": "{count, plural, one{1 costo include l’IVA} other{{count} costi includono l’IVA}}",
   "projectsOnVoidInvoice": "{count, plural, one{1 voce è su una fattura annullata o interamente stornata} other{{count} voci sono su una fattura annullata o interamente stornata}}",
-  "projectsSales": "Vendite IVA esclusa",
+  "projectsAmounts": "Importi IVA esclusa",
   "projectsSalesPlanned": "Previsto per dopo",
   "projectsSalesOnDraft": "In una bozza",
   "projectsSalesInvoiced": "Fatturato, non pagato",

@@ -115,7 +115,7 @@
   "projectsCostOf": "coût {cost} sur {budget}",
   "projectsCostsWithVat": "{count, plural, one{{count} coût comprend la TVA} other{{count} coûts comprennent la TVA}}",
   "projectsOnVoidInvoice": "{count, plural, one{{count} entrée figure sur une facture annulée ou entièrement créditée} other{{count} entrées figurent sur une facture annulée ou entièrement créditée}}",
-  "projectsSales": "Ventes HT",
+  "projectsAmounts": "Montants HT",
   "projectsSalesPlanned": "Prévu pour plus tard",
   "projectsSalesOnDraft": "Sur un brouillon",
   "projectsSalesInvoiced": "Facturé, non payé",

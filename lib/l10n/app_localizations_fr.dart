@@ -41734,6 +41734,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get projectsAmounts => 'Montants HT';
+
+  @override
   String get projectsBudget => 'Budget';
 
   @override
@@ -42095,9 +42098,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String projectsRunsUntil(String day) {
     return 'En cours jusqu’au $day';
   }
-
-  @override
-  String get projectsSales => 'Ventes HT';
 
   @override
   String get projectsSalesInvoiced => 'Facturé, non payé';

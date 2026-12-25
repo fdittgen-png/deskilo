@@ -54750,6 +54750,10 @@
       }
     }
   },
+  "projectsAmounts": "Amounts before VAT",
+  "@projectsAmounts": {
+    "description": "Heading of a project's amounts: its sales by how far they are, its cost and its margin."
+  },
   "projectsBudget": "Budget",
   "@projectsBudget": {
     "description": "A figure of a project: what was done, against its budget."
@@ -55285,10 +55289,6 @@
         "type": "String"
       }
     }
-  },
-  "projectsSales": "Sales before VAT",
-  "@projectsSales": {
-    "description": "Heading of the sales of a project by how far they are."
   },
   "projectsSalesInvoiced": "Invoiced, not paid",
   "@projectsSalesInvoiced": {

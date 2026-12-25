@@ -63760,6 +63760,12 @@ abstract class AppLocalizations {
   /// **'{decimals, plural, =0{Enter a positive whole amount} one{Enter a positive amount with at most 1 decimal} other{Enter a positive amount with at most {decimals} decimals}}'**
   String projectsAmount(int decimals);
 
+  /// Heading of a project's amounts: its sales by how far they are, its cost and its margin.
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts before VAT'**
+  String get projectsAmounts;
+
   /// A figure of a project: what was done, against its budget.
   ///
   /// In en, this message translates to:
@@ -64322,12 +64328,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Runs until {day}'**
   String projectsRunsUntil(String day);
-
-  /// Heading of the sales of a project by how far they are.
-  ///
-  /// In en, this message translates to:
-  /// **'Sales before VAT'**
-  String get projectsSales;
 
   /// Sales of a project on an invoice that is not paid in full.
   ///

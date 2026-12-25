@@ -41680,6 +41680,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get projectsAmounts => 'Beträge ohne MwSt.';
+
+  @override
   String get projectsBudget => 'Budget';
 
   @override
@@ -42042,9 +42045,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String projectsRunsUntil(String day) {
     return 'Läuft bis $day';
   }
-
-  @override
-  String get projectsSales => 'Umsatz ohne MwSt.';
 
   @override
   String get projectsSalesInvoiced => 'Berechnet, nicht bezahlt';

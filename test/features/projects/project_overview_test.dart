@@ -121,7 +121,7 @@ void main() {
         ...['Unpaid', '€252.00', 'incl. VAT'],
         ...['Margin', '€1,180.00', 'cost €840.00 of €1,000.00, within'],
         '1 entry is on an invoice that was voided or credited in full',
-        'Sales before VAT',
+        'Amounts before VAT',
         ...['Planned for later', '€510.00'],
         ...['On a draft', '€460.00'],
         ...['Invoiced, not paid', '€210.00'],
