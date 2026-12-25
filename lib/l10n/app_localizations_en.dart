@@ -70076,6 +70076,30 @@ class AppLocalizationsEn extends AppLocalizations {
       'One ZIP: every dataset in a workbook (bookings, payments, invoices, members, the floor plan — a tab each), a manifest counting its rows, and the space\'s stored files.';
 
   @override
+  String get workspaceExportOriginalsEmpty =>
+      'DesKilo holds no file for this document.';
+
+  @override
+  String get workspaceExportOriginalsGone =>
+      'The file is no longer there, or you may not read it.';
+
+  @override
+  String get workspaceExportOriginalsListNotRead =>
+      'The list of the received e-invoices could not be read to its end. More of them may be missing. Make the export again.';
+
+  @override
+  String get workspaceExportOriginalsMissing =>
+      'Not every received e-invoice is in the export. The file manifest.json in it says which one is missing and why.';
+
+  @override
+  String get workspaceExportOriginalsNotRead =>
+      'The file could not be read. Make the export again.';
+
+  @override
+  String get workspaceExportOriginalsNotYet =>
+      'Reading the received e-invoices for an export is not yet possible here.';
+
+  @override
   String workspaceExportUnreadableBookings(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

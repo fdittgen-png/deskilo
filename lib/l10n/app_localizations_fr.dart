@@ -70940,6 +70940,30 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un ZIP : toutes les données dans un classeur (réservations, paiements, factures, membres, plan — un onglet chacun), un manifeste qui en compte les lignes, et les fichiers de l\'espace.';
 
   @override
+  String get workspaceExportOriginalsEmpty =>
+      'DesKilo n’a aucun fichier pour ce document.';
+
+  @override
+  String get workspaceExportOriginalsGone =>
+      'Le fichier n’est plus là, ou vous ne pouvez pas le lire.';
+
+  @override
+  String get workspaceExportOriginalsListNotRead =>
+      'La liste des factures électroniques reçues n’a pas pu être lue jusqu’au bout. Il peut en manquer d’autres. Refaites l’export.';
+
+  @override
+  String get workspaceExportOriginalsMissing =>
+      'Toutes les factures électroniques reçues ne sont pas dans l’export. Le fichier manifest.json qu’il contient dit laquelle manque et pourquoi.';
+
+  @override
+  String get workspaceExportOriginalsNotRead =>
+      'Le fichier n’a pas pu être lu. Refaites l’export.';
+
+  @override
+  String get workspaceExportOriginalsNotYet =>
+      'Il n’est pas encore possible de lire ici les factures électroniques reçues pour un export.';
+
+  @override
   String workspaceExportUnreadableBookings(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

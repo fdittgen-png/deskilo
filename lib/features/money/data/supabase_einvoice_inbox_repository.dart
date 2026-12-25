@@ -167,6 +167,43 @@ class SupabaseEInvoiceInboxRepository implements EInvoiceInboxRepository {
   }
 
   @override
+  Future<List<EInvoiceOriginal>> fetchOriginals(
+    String workspaceId, {
+    EInvoiceOriginal? after,
+    required int limit,
+  }) async {
+    final rows = await _client.rpc<List<Object?>>(
+      'einvoice_originals_v1',
+      params: {
+        'p_workspace_id': workspaceId,
+        'p_after_table': after?.table,
+        'p_after_id': after?.id,
+        'p_limit': limit,
+      },
+    );
+    return [for (final r in rows) EInvoiceOriginal.fromRow(r)];
+  }
+
+  /// A document that arrived is kept in its bytes, an entry of the inbox as its text, which is UTF-8 in an uploaded file.
+  @override
+  Future<Uint8List?> fetchOriginalBytes(EInvoiceOriginal original) async {
+    switch (original.table) {
+      case EInvoiceOriginal.deliveries:
+        return (await fetchDeliveryFile(original.id)).bytes;
+      case EInvoiceOriginal.inbox:
+        final r = JsonReader.of(
+          await _client.rpc<Object?>('einvoice_inbox_file_v1', params: {'p_inbox_id': original.id}),
+          context: 'einvoice_inbox_file_v1',
+        );
+        final xml = r.stringOrNull('source_xml');
+        return xml == null ? null : utf8.encode(xml);
+      case _:
+        // a table of a newer server: the archive names the file as not read
+        throw UnsupportedError('an original of an unknown table');
+    }
+  }
+
+  @override
   Future<void> reject(String documentId, String reason) async {
     await _client.rpc<Object?>(
       'reject_einvoice',

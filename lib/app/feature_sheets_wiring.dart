@@ -79,6 +79,7 @@ import '../features/workspace/providers/workspace_providers.dart';
 import 'billing_place_tariffs.dart';
 import 'credit_note_switch_on.dart';
 import 'goods_leave_from.dart';
+import 'received_invoices_wiring.dart';
 import 'shell/start_page_menu.dart';
 import 'stock_expiry_print.dart';
 import 'stock_purchase_drafts.dart';
@@ -92,6 +93,7 @@ final List<Override> featureSheetsFromApp = [
   goodsLeaveFromApp,
   goodsInStockApp,
   storedPlanPictureFromApp,
+  receivedInvoicesFromApp, // the originals of the received invoices, for the export of a business
   featureSheetsProvider.overrideWithValue({
     FeatureSheet.dataAccess: showAccessSheet,
     FeatureSheet.taxReferenceEditor: (context, ref) =>

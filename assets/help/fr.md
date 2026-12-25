@@ -6555,6 +6555,7 @@ Vous voulez vos chiffres dans un tableur pour votre propre analyse.
 **Bon à savoir**
 
 - Il arrive sous forme d'un seul ZIP : un classeur avec un onglet pour les réservations, les paiements, les factures, les membres et le plan, un manifeste qui compte les lignes, et les fichiers stockés de l'espace.
+- L'original de chaque facture électronique reçue se trouve inchangé, en XML ou en PDF, dans le dossier **e-invoices-received** du ZIP. Si l'un d'eux n'a pas pu être lu, le fichier **manifest.json** le nomme et dit pourquoi.
 - Il faut la fonctionnalité **Export des données (Excel)** et l'autorisation d'exporter les données. C'est un export seulement : rien ne le relit.
 
 **Voir aussi:** [Exporter l'espace (XML)](help:user.workspace.export.space-xml)

@@ -31,7 +31,7 @@ void main() {
           schemaVersion: schema,
           createdAt: DateTime.utc(2026, 9, 16, 12),
           sheets: sheets,
-          files: [(path: 'level-1', bytes: background)],
+          files: ExportedFiles(stored: [(path: 'level-1', bytes: background)]),
         ),
       );
 

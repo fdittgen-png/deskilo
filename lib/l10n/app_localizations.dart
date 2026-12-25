@@ -108626,6 +108626,42 @@ abstract class AppLocalizations {
   /// **'One ZIP: every dataset in a workbook (bookings, payments, invoices, members, the floor plan — a tab each), a manifest counting its rows, and the space\'s stored files.'**
   String get workspaceExcelExportSubtitle;
 
+  /// in the list inside the export: why the original of a received e-invoice is missing
+  ///
+  /// In en, this message translates to:
+  /// **'DesKilo holds no file for this document.'**
+  String get workspaceExportOriginalsEmpty;
+
+  /// in the list inside the export: why the original of a received e-invoice is missing
+  ///
+  /// In en, this message translates to:
+  /// **'The file is no longer there, or you may not read it.'**
+  String get workspaceExportOriginalsGone;
+
+  /// in the list inside the export: the received e-invoices could not all be listed
+  ///
+  /// In en, this message translates to:
+  /// **'The list of the received e-invoices could not be read to its end. More of them may be missing. Make the export again.'**
+  String get workspaceExportOriginalsListNotRead;
+
+  /// said after the export was saved, when an original of a received e-invoice is not in it; manifest.json is the name of a file
+  ///
+  /// In en, this message translates to:
+  /// **'Not every received e-invoice is in the export. The file manifest.json in it says which one is missing and why.'**
+  String get workspaceExportOriginalsMissing;
+
+  /// in the list inside the export: why the original of a received e-invoice is missing
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be read. Make the export again.'**
+  String get workspaceExportOriginalsNotRead;
+
+  /// in the list inside the export: the server does not hand out the received e-invoices yet
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the received e-invoices for an export is not yet possible here.'**
+  String get workspaceExportOriginalsNotYet;
+
   /// #3884 Note written on the Reservations sheet of the workspace export: bookings with a status this app version does not know are not in the file.
   ///
   /// In en, this message translates to:

@@ -29,10 +29,9 @@ import 'einvoice_pdf_upload.dart';
 import 'einvoice_purchase_draft_dialog.dart';
 import 'reject_on_platform_note.dart';
 
-/// The supplier invoices that reached the space: add a UBL or CII file, or
-/// the PDF that carries one, then match each to an expense that was filed, or reject it with a
-/// reason. Whoever may not decide on them reads them, without the buttons; the server asks for the same rights and keeps
-/// the file.
+/// The supplier invoices that reached the space: add a UBL or CII file, or the PDF that carries one, then match each to an
+/// expense that was filed, or reject it with a reason. Whoever may not decide on them reads them, without the buttons; the
+/// server asks for the same rights and keeps the file.
 class EInvoiceInboxSection extends ConsumerWidget {
   const EInvoiceInboxSection({required this.workspaceId, super.key});
 

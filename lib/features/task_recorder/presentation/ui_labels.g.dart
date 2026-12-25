@@ -1303,6 +1303,8 @@ Map<String, _Getter> _part1() => {
   'wizardRunStart': (l) => l.wizardRunStart,
   'wizardSendHint': (l) => l.wizardSendHint,
   'wizardTallySettled': (l) => l.wizardTallySettled,
+  'workspaceExportOriginalsListNotRead': (l) => l.workspaceExportOriginalsListNotRead,
+  'workspaceExportOriginalsNotRead': (l) => l.workspaceExportOriginalsNotRead,
   'workspaceResetDialogTitle': (l) => l.workspaceResetDialogTitle,
   'workspaceSettingsConflict': (l) => l.workspaceSettingsConflict,
   'workspaceTimezoneUnknown': (l) => l.workspaceTimezoneUnknown,
@@ -4978,6 +4980,7 @@ Map<String, _Getter> _part7() => {
   'wordingResetHint': (l) => l.wordingResetHint,
   'workbookExportBuilding': (l) => l.workbookExportBuilding,
   'workspaceCodeEdit': (l) => l.workspaceCodeEdit,
+  'workspaceExportOriginalsGone': (l) => l.workspaceExportOriginalsGone,
   'workspaceGenericError': (l) => l.workspaceGenericError,
   'workspaceInvitePasteHint': (l) => l.workspaceInvitePasteHint,
   'workspacePaperByDesign': (l) => l.workspacePaperByDesign,
@@ -5646,6 +5649,7 @@ Map<String, _Getter> _part8() => {
   'workspaceConfigInvitationDefault': (l) => l.workspaceConfigInvitationDefault,
   'workspaceConfigPdfExportSubtitle': (l) => l.workspaceConfigPdfExportSubtitle,
   'workspaceConfigPdfTitle': (l) => l.workspaceConfigPdfTitle,
+  'workspaceExportOriginalsMissing': (l) => l.workspaceExportOriginalsMissing,
   'workspaceTimezoneHint': (l) => l.workspaceTimezoneHint,
   'workspaceXmlImportPreviewTitle': (l) => l.workspaceXmlImportPreviewTitle,
   'xeroInvoiceDateOrder': (l) => l.xeroInvoiceDateOrder,
@@ -6283,6 +6287,7 @@ Map<String, _Getter> _part9() => {
   'whatYouCanDoTitle': (l) => l.whatYouCanDoTitle,
   'workbookStatePresent': (l) => l.workbookStatePresent,
   'workspaceConfigEmptyLevel': (l) => l.workspaceConfigEmptyLevel,
+  'workspaceExportOriginalsEmpty': (l) => l.workspaceExportOriginalsEmpty,
   'workspaceXmlImportConfigurationOffTitle': (l) => l.workspaceXmlImportConfigurationOffTitle,
 };
 
@@ -11275,6 +11280,7 @@ Map<String, _Getter> _part17() => {
   'workspaceCodeRejected': (l) => l.workspaceCodeRejected,
   'workspaceConfigColName': (l) => l.workspaceConfigColName,
   'workspaceDeskTransparencyHelper': (l) => l.workspaceDeskTransparencyHelper,
+  'workspaceExportOriginalsNotYet': (l) => l.workspaceExportOriginalsNotYet,
   'workspaceXmlExport': (l) => l.workspaceXmlExport,
 };
 

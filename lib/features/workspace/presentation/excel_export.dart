@@ -10,6 +10,7 @@ import '../../../core/time/workspace_time.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../events/domain/workspace_event.dart';
 import '../../events/providers/event_providers.dart';
 import '../../money/providers/money_providers.dart';
@@ -23,6 +24,7 @@ import '../domain/workspace.dart';
 import '../domain/workspace_excel.dart';
 import '../domain/workspace_export_bundle.dart';
 import '../domain/workspace_export_labels.dart';
+import '../providers/received_invoices_seam.dart';
 import '../providers/workspace_files_providers.dart';
 import '../providers/workspace_providers.dart';
 import 'workspace_export_words.dart';
@@ -135,16 +137,8 @@ Future<void> exportWorkspaceExcel(
         for (final path in await filesRepo.listFiles(workspace.id))
           (path: path, bytes: await filesRepo.download(workspace.id, path)),
       ];
-      // #1312 — which schema the rows came from. Unreadable is recorded as
-      // null rather than guessed.
-      int? schemaVersion;
-      try {
-        schemaVersion = await ref.read(schemaVersionSourceProvider).read();
-      } on SchemaVersionUnavailable catch (e, st) {
-        TraceLogger.instance.warn('workspace',
-            'export: schema version unreadable, manifest records null',
-            error: e, stackTrace: st);
-      }
+      final received = await ref.read(receivedInvoicesForExportProvider)(workspace.id, l10n);
+      final schemaVersion = await _schemaVersion(ref);
 
       final now = ref.read(clockProvider).now();
       final stamp = now.toIso8601String().substring(0, 10);
@@ -167,7 +161,7 @@ Future<void> exportWorkspaceExcel(
           ),
           ...localized,
         ],
-        files: files,
+        files: ExportedFiles(stored: files, received: received),
         dataSheets: sheets,
       );
       final path = await ref.read(fileSaverProvider)(
@@ -192,16 +186,27 @@ Future<void> exportWorkspaceExcel(
         }
       }
       if (!context.mounted) return;
-      if (path == null) {
-        AppSnack.error(context, l10n.commonSaveFailed);
-      } else {
-        AppSnack.success(
-          context,
-          l10n.commonSavedTo(path),
-        );
-      }
+      _sayExported(context, l10n, path, sayMissing: received.sayMissing);
     },
   );
+}
+
+/// Tells the person where the export was saved ([path], null when it was not), and whether received invoices are missing
+/// from it.
+void _sayExported(BuildContext context, AppLocalizations l10n, String? path, {required bool sayMissing}) {
+  if (path == null) return AppSnack.error(context, l10n.commonSaveFailed);
+  AppSnack.success(context, l10n.commonSavedTo(path));
+  if (sayMissing) AppSnack.info(context, l10n.workspaceExportOriginalsMissing);
+}
+
+/// Which schema the rows of the export came from; null, and not a guess, where that cannot be read.
+Future<int?> _schemaVersion(WidgetRef ref) async {
+  try {
+    return await ref.read(schemaVersionSourceProvider).read();
+  } on SchemaVersionUnavailable catch (e, st) {
+    TraceLogger.instance.warn('workspace', 'export: schema version unreadable, manifest records null', error: e, stackTrace: st);
+    return null;
+  }
 }
 
 /// #2862 — the rows the workbook's sheets are written from, as the data

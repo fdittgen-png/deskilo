@@ -91863,6 +91863,30 @@
   "@workspaceExcelExportSubtitle": {
     "description": "Subtitle under the Excel export tile (#395)."
   },
+  "workspaceExportOriginalsEmpty": "DesKilo holds no file for this document.",
+  "@workspaceExportOriginalsEmpty": {
+    "description": "in the list inside the export: why the original of a received e-invoice is missing"
+  },
+  "workspaceExportOriginalsGone": "The file is no longer there, or you may not read it.",
+  "@workspaceExportOriginalsGone": {
+    "description": "in the list inside the export: why the original of a received e-invoice is missing"
+  },
+  "workspaceExportOriginalsListNotRead": "The list of the received e-invoices could not be read to its end. More of them may be missing. Make the export again.",
+  "@workspaceExportOriginalsListNotRead": {
+    "description": "in the list inside the export: the received e-invoices could not all be listed"
+  },
+  "workspaceExportOriginalsMissing": "Not every received e-invoice is in the export. The file manifest.json in it says which one is missing and why.",
+  "@workspaceExportOriginalsMissing": {
+    "description": "said after the export was saved, when an original of a received e-invoice is not in it; manifest.json is the name of a file"
+  },
+  "workspaceExportOriginalsNotRead": "The file could not be read. Make the export again.",
+  "@workspaceExportOriginalsNotRead": {
+    "description": "in the list inside the export: why the original of a received e-invoice is missing"
+  },
+  "workspaceExportOriginalsNotYet": "Reading the received e-invoices for an export is not yet possible here.",
+  "@workspaceExportOriginalsNotYet": {
+    "description": "in the list inside the export: the server does not hand out the received e-invoices yet"
+  },
   "workspaceExportUnreadableBookings": "{count, plural, one{1 booking could not be read by this version of the app and is not in this file.} other{{count} bookings could not be read by this version of the app and are not in this file.}}",
   "@workspaceExportUnreadableBookings": {
     "description": "#3884 Note written on the Reservations sheet of the workspace export: bookings with a status this app version does not know are not in the file.",

@@ -6876,6 +6876,7 @@ Usted quiere sus cifras en una hoja de cálculo para su propio análisis.
 **Conviene saber**
 
 - Llega como un único ZIP: un libro con una pestaña para reservas, pagos, facturas, miembros y el plano, un manifiesto que cuenta las filas y los archivos guardados del espacio.
+- El original de cada factura electrónica recibida está sin cambios, como XML o PDF, en la carpeta **e-invoices-received** del ZIP. Si alguno no se pudo leer, el archivo **manifest.json** lo nombra y dice por qué.
 - Necesita la función **Exportación de datos (Excel)** y el permiso de exportar datos. Es solo una exportación: nada la vuelve a leer.
 
 **Véase también:** [Exportar el espacio (XML)](#exportar-el-espacio-xml)

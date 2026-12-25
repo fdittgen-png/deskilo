@@ -13,7 +13,9 @@ import 'demo_pdf_invoice.dart';
 /// #2358 — the supplier inbox in memory: a received document waits, a
 /// decision is remembered. Demo has no filed expenses to match, so it
 /// offers no candidate.
-class FakeEInvoiceInboxRepository with DemoEInvoiceDeliveries implements EInvoiceInboxRepository {
+class FakeEInvoiceInboxRepository
+    with DemoEInvoiceDeliveries, DemoEInvoiceOriginals
+    implements EInvoiceInboxRepository {
   final List<InboxDocument> documents = [];
 
   /// #5207 -- the purchase a document is the evidence of; the Demo's
@@ -269,5 +271,39 @@ mixin DemoEInvoiceDeliveries implements EInvoiceDeliveryRepository {
         ..reason = reason;
     }
     return _outcome(d);
+  }
+}
+
+/// The originals the Demo holds: of the deliveries that brought a file, and the XML of each entry of the inbox that came
+/// from one.
+mixin DemoEInvoiceOriginals on DemoEInvoiceDeliveries implements EInvoiceOriginalsRepository {
+  @override
+  Future<List<EInvoiceOriginal>> fetchOriginals(
+    String workspaceId, {
+    EInvoiceOriginal? after,
+    required int limit,
+  }) async {
+    final all = [
+      for (final d in deliveries)
+        if (d.bytes != null) EInvoiceOriginal(table: EInvoiceOriginal.deliveries, id: d.id, kind: d.kind),
+      for (final id in _entryOf.values)
+        EInvoiceOriginal(table: EInvoiceOriginal.inbox, id: id, kind: DeliveryFileKind.xml),
+    ]..sort(_inOrder);
+    return all.where((o) => after == null || _inOrder(o, after) > 0).take(limit).toList();
+  }
+
+  /// The server's order: by table, then by id.
+  static int _inOrder(EInvoiceOriginal a, EInvoiceOriginal b) => switch (a.table.compareTo(b.table)) {
+    0 => a.id.compareTo(b.id),
+    final byTable => byTable,
+  };
+
+  @override
+  Future<Uint8List?> fetchOriginalBytes(EInvoiceOriginal original) async {
+    if (original.table == EInvoiceOriginal.deliveries) return _at(original.id).bytes;
+    for (final MapEntry(key: xml, value: id) in _entryOf.entries) {
+      if (id == original.id) return utf8.encode(xml);
+    }
+    throw const PostgrestException(message: 'unknown document', code: DkCode.dkn01);
   }
 }
