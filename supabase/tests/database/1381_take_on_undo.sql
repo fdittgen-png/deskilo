@@ -1,12 +1,12 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- A file is taken back (1383): every kind through its own command, 200 lines a call, nothing twice; as long as a record of
+-- A file is taken back (1382): every kind through its own command, 200 lines a call, nothing twice; as long as a record of
 -- it is in use nothing changes and the answer says which and by what, also for a table nobody has thought of; a record
 -- that comes into use between two calls stops it, and both ways on work; who may not and what may not is refused. Rolled back.
 begin;
 select plan(48);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $f$
-  select format('00000000-0000-4000-8000-1383%s', lpad(n::text, 8, '0'))::uuid $f$;
+  select format('00000000-0000-4000-8000-1382%s', lpad(n::text, 8, '0'))::uuid $f$;
 -- What a person gets for a statement: its answer, or the refusal as "ERR code field/reason".
 create function pg_temp.run_as(p_user int, p_sql text, p_delegated boolean default false) returns text language plpgsql as $f$
 declare v text; d text;
