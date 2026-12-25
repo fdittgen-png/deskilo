@@ -16,8 +16,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/failure/problem_report.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
-import '../../../../core/i18n/app_format.dart';
-import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -30,23 +28,19 @@ import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../domain/bank/bank_match.dart';
 import '../../domain/bank/bank_records.dart';
-import '../../domain/bank/bank_split_plan.dart';
-import '../../domain/bank/bank_split_proposal.dart';
 import '../../domain/bank/bank_statement_check.dart';
 import '../../providers/bank_statement_providers.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/money_workspace_seam.dart' show memberNamesProvider;
-import '../../providers/recorded_bank_lines.dart' show BankMovementWords;
-import '../bank_labels.dart';
 import '../bank_reconciliation_words.dart';
 import 'bank_batch_dialog.dart';
-import 'bank_invoice_list.dart';
+import 'bank_candidates_pane.dart';
 import 'bank_line_decisions.dart';
+import 'bank_line_rights.dart';
+import 'bank_line_tile.dart';
 import 'bank_reconciliation_button.dart';
 import 'bank_review_sending.dart';
-import 'bank_split_review.dart';
 import 'bank_statement_check_note.dart';
-import 'bank_supplier_refund_dialog.dart';
 import 'recurring_cost_form.dart';
 
 /// The share of the screen's height the work list sheet takes: room for a
@@ -99,6 +93,8 @@ class BankLinesView extends ConsumerStatefulWidget {
 class _BankLinesViewState extends ConsumerState<BankLinesView> {
   bool _busy = false;
 
+  BankLineRights get _rights => BankLineRights(canMatch: widget.canMatch, canReconcile: widget.canReconcile);
+
   /// #3616 — the movement chosen on the left, at the desk.
   String? _chosen;
 
@@ -139,33 +135,6 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
       AppSnack.success(context, context.l10n.bankConfirmedReferences(sent.length));
     }
   }
-
-  bool _actionable(StoredBankLine line) => switch (line.status) {
-    // A supplier's refund is matched and undone by who records outgoing payments.
-    _ when line.supplierMoney.refunds.isNotEmpty => widget.canReconcile,
-    BankLineStatus.open when line.supplierMoney.credits.isNotEmpty && widget.canReconcile => true,
-    BankLineStatus.review => widget.canMatch,
-    BankLineStatus.open =>
-      line.isMoneyIn ? widget.canMatch : widget.canReconcile,
-    BankLineStatus.recorded => line.isMoneyIn && widget.canMatch,
-    BankLineStatus.reconciled => widget.canReconcile,
-    // #2380 — a confirmed match of money in is undone by whoever matches.
-    BankLineStatus.matched => line.isMoneyIn && widget.canMatch,
-    // A match awaiting approval opens to say where its money goes; nothing is decided here.
-    BankLineStatus.pending => line.allocations.isNotEmpty && widget.canMatch,
-    // #5136 L9 -- a payout's arrival or a movement set aside is reopened by the right of its direction.
-    BankLineStatus.payout || BankLineStatus.setAside => line.isMoneyIn ? widget.canMatch : widget.canReconcile,
-    _ => false,
-  };
-
-  /// Whether [line] is money in a person may match now: at the desk it is
-  /// chosen on the left, its invoices shown on the right.
-  bool _matchable(StoredBankLine line) =>
-      widget.canMatch &&
-      line.isMoneyIn &&
-      line.supplierMoney.refunds.isEmpty &&
-      (line.status == BankLineStatus.open ||
-          line.status == BankLineStatus.recorded);
 
   /// Reads the movements and the invoices again; the open review compares with them.
   Future<BankWorkList> _readAgain() {
@@ -319,7 +288,7 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
   /// on opening the first that can be matched.
   String? _chosenIn(BankWorkList list) =>
       _chosen ??
-      list.items.where((i) => _matchable(i.line)).firstOrNull?.line.id;
+      list.items.where((i) => _rights.matchable(i.line)).firstOrNull?.line.id;
 
   /// What the statement says about itself; nothing until the other statements are read.
   Widget _check(BankWorkList list) {
@@ -353,15 +322,15 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
         // #5136 L3 -- the name of the customer a payment is, when the line names none.
         final names = ref.watch(memberNamesProvider).value ?? const <String, String>{}; // empty-ok: names are labels, never a figure
         final item = list.items[i];
-        final open = !_busy && _actionable(item.line);
-        return _LineTile(
+        final open = !_busy && _rights.actionable(item.line);
+        return BankLineTile(
           key: ValueKey('bank-line-${item.line.id}'),
           item: item,
           names: names,
           selected: widget.panes && item.line.id == _chosenIn(list),
           onTap: !open
               ? null
-              : widget.panes && _matchable(item.line)
+              : widget.panes && _rights.matchable(item.line)
               ? () {
                   setState(() => _chosen = item.line.id);
                   // What a movement partly used paid already, and its undo, are in its breakdown.
@@ -379,10 +348,8 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
     final l10n = context.l10n;
     final chosen = _chosenIn(list);
     final item = list.items
-        .where((i) => i.line.id == chosen && _matchable(i.line))
+        .where((i) => i.line.id == chosen && _rights.matchable(i.line))
         .firstOrNull;
-    final proposal = item == null ? null : BankSplitProposal.of(item.line, list.open).plan;
-    final set = proposal?.parts ?? const <BankPlanPart>[];
     return Row(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -391,107 +358,13 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
         Expanded(
           child: item == null
               ? Center(child: Text(l10n.bankChooseMovement))
-              : ListView(
-                  key: const ValueKey('bank-candidates'),
-                  children: [
-                    BankMovementFacts(line: item.line),
-                    // What a supplier owes, before any invoice: one click matches the movement.
-                    for (final c in item.line.supplierMoney.credits)
-                      BankSupplierRefundTile(
-                        tileKey: ValueKey('bank-refund-credit-${c.creditId}'),
-                        refund: c,
-                        currency: item.line.currency,
-                        onTap: _busy ? null : () => _decide(list, item, credit: c),
-                      ),
-                    // #5136 -- money in that pays no invoice: a customer's payment, a payout, set aside.
-                    if (item.line.status == BankLineStatus.open)
-                      ListTile(
-                        key: const ValueKey('bank-other-end'),
-                        leading: const Icon(Icons.more_horiz),
-                        title: Text(l10n.bankChooseOtherEnd),
-                        onTap: _busy ? null : () => _decide(list, item),
-                      ),
-                    // BK1 (#5213) -- the payments customers declared of its amount, before any invoice.
-                    for (final p in item.line.declaredCandidates)
-                      ListTile(
-                        key: ValueKey('bank-candidate-declared-${p.id}'),
-                        leading: const Icon(Icons.how_to_reg_outlined),
-                        title: Text(p.payer),
-                        subtitle: Text(context.l10n.bankMatchDeclaredHeading),
-                        trailing: Text(appFormatOf(context).moneyIn(item.line.currency).formatMinor(p.amountCents)),
-                        onTap: _busy ? null : () => _decide(list, item, proposed: bankDeclaredChoice(p.id)),
-                      ),
-                    if (set.length > 1)
-                      ListTile(
-                        key: const ValueKey('bank-candidate-set'),
-                        leading: const Icon(Icons.auto_awesome_outlined),
-                        title: Text(l10n.bankReviewSet(set.length, appFormatOf(context).moneyIn(item.line.currency).formatMinor(proposal!.appliedCents))),
-                        subtitle: Text(set.map((p) => p.number).join(', ')),
-                        onTap: _busy ? null : () => _decide(list, item),
-                      ),
-                    for (final i in bankInvoicesFor(item, list.open))
-                      BankInvoiceTile(
-                        rowKey: ValueKey('bank-candidate-${i.id}'),
-                        line: item.line,
-                        invoice: i,
-                        onTap: _busy ? null : () => _decide(list, item, proposed: i.id),
-                      ),
-                  ],
+              : BankCandidatesPane(
+                  item: item,
+                  open: list.open,
+                  onDecide: _busy ? null : ({proposed, credit}) => _decide(list, item, proposed: proposed, credit: credit),
                 ),
         ),
       ],
-    );
-  }
-}
-
-class _LineTile extends StatelessWidget {
-  const _LineTile({
-    required this.item,
-    required this.onTap,
-    this.selected = false,
-    this.names = const {},
-    super.key,
-  });
-
-  final BankWorkItem item;
-  final Map<String, String> names;
-
-  /// Chosen on the left at the desk.
-  final bool selected;
-
-  /// Null when the movement waits for nobody, or for someone else.
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final line = item.line;
-    final money = appFormatOf(context).moneyIn(line.currency);
-    final day = appFormatOf(context).dates(DateShape.date);
-    final what = [
-      // #5205 -- what the bank's label named the movement, as the preview said it.
-      if (line.kind case final k?) bankLineKindLabel(l10n, k),
-      ...BankMovementWords.of(line),
-    ].join(' · ');
-    final best = item.suggestions.firstOrNull;
-    final status = best == null || !line.status.isOpen
-        ? bankLineStatusLabel(l10n, line, names: names, money: money.formatMinor, date: day.format)
-        : l10n.bankLineSuggested(
-            best.invoice.number,
-            bankMatchBasisLabel(l10n, best.basis),
-          );
-    return ListTile(
-      key: ValueKey('bank-line-tile-${line.id}'),
-      contentPadding: EdgeInsets.zero,
-      leading: Icon(line.isMoneyIn ? Icons.south_west : Icons.north_east),
-      title: Text(
-        '${money.formatMinor(line.amountCents)} · ${day.format(line.valueDate)}',
-      ),
-      subtitle: Text(what.isEmpty ? status : '$what\n$status'),
-      isThreeLine: what.isNotEmpty,
-      trailing: onTap == null ? null : const Icon(Icons.chevron_right),
-      selected: selected,
-      onTap: onTap,
     );
   }
 }
