@@ -20,6 +20,9 @@ enum LineUnitUse { sell, buy, receive }
 /// [addable]: the business's units the item does not convert from yet (a conversion may be added for one of them).
 typedef LineUnitOffer = ({List<LineUnit> units, String? startUnit, String? inventoryUnit, bool restricted, bool loading, List<LineUnit> addable});
 
+/// The lump sum: what a delivery charge is one of.
+const flatRateLineUnit = LineUnit(code: lineUnitFlatRate, unEceCode: 'LS');
+
 /// The units the app adds to the business's own on a free line, with their UN/ECE codes.
 const _appLineUnits = [
   LineUnit(code: lineUnitHour, unEceCode: 'HUR'),
@@ -27,7 +30,7 @@ const _appLineUnits = [
   LineUnit(code: lineUnitWeek, unEceCode: 'WEE'),
   LineUnit(code: lineUnitMonth, unEceCode: 'MON'),
   LineUnit(code: lineUnitYear, unEceCode: 'ANN'),
-  LineUnit(code: lineUnitFlatRate, unEceCode: 'LS'),
+  flatRateLineUnit,
 ];
 
 /// The one list of units of a free line: the piece, the [business]'s own, those of the app it has none for, and the

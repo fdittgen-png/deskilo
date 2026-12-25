@@ -10,6 +10,7 @@ import '../../../../core/ids/request_id.dart';
 import '../../domain/charge_code.dart';
 import '../../domain/document_charge.dart';
 import '../../domain/line_numbering.dart';
+import '../../domain/line_unit.dart';
 import '../../domain/standalone_line.dart';
 
 /// One charge as a row: its parts (one line per VAT rate) and, for a typed one, the field of its amount.
@@ -93,18 +94,19 @@ class DocumentCharges {
     return [for (final line in lines) if (line.charge == null) line];
   }
 
-  /// Puts a charge of [code] on the document as one a person typed, at the amount of the code, in [locale]'s writing.
+  /// Puts a charge of [code] on the document as one a person typed, at [amountText], counted as one [unit] called
+  /// [unitName].
   /// A code that otherwise comes by itself is declined with it, so that the next save does not charge it twice.
-  void add(ChargeCode code, {required String amountText, required String unitName}) {
+  void add(ChargeCode code, {required String amountText, required LineUnit unit, required String unitName}) {
     refusedBy = null;
     if (code.auto) _decline(code.code);
     rows.add(DocumentChargeRow([
       StandaloneLine(
         description: code.label,
         quantity: '1',
-        unitCode: 'flat',
+        unitCode: unit.code,
         unitLabel: unitName,
-        unEceCode: 'LS',
+        unEceCode: unit.unEceCode ?? '',
         unitPrice: amountText,
         charge: DocumentCharge(code: code.code, auto: false, group: newRequestId()),
       ),

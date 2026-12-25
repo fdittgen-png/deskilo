@@ -11,7 +11,6 @@ import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_editor_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
-import 'package:deskilo/features/money/domain/customer_order_header.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quote_editor_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quote_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quotes_screen.dart';

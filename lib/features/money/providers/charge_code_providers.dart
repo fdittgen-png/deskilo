@@ -7,6 +7,8 @@ import '../data/supabase_charge_code_repository.dart';
 import '../domain/charge_code.dart';
 import 'credit_providers.dart' show moneyClientProvider;
 
+export '../data/in_memory_charge_code_repository.dart';
+
 /// Where the charge codes are read and written.
 final chargeCodeRepositoryProvider = Provider<ChargeCodeRepository>(
   (ref) => SupabaseChargeCodeRepository(ref.watch(moneyClientProvider)),

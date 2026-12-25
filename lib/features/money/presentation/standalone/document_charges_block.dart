@@ -16,12 +16,14 @@ import '../../domain/charge_code.dart';
 import '../../domain/sales_policy.dart';
 import '../../domain/standalone_missing.dart';
 import '../../providers/charge_code_providers.dart';
+import '../../providers/line_unit_offer.dart' show flatRateLineUnit;
 import '../../providers/money_providers.dart' show vatRatesProvider;
 import '../../providers/sales_policy_providers.dart';
 import '../orders/partial_delivery_field.dart' show partialDeliverySourceText;
 import 'commercial_document_draft.dart';
 import 'document_charges.dart';
 import 'document_section_head.dart';
+import 'line_unit_text.dart' show freeLineUnitName;
 
 /// Says why a save was refused because of the delivery charges of a document.
 extension RefusedCharges on CommercialDocumentDraft {
@@ -136,7 +138,6 @@ class DocumentChargesBlock extends ConsumerWidget {
         if (stopped == null && offered.isNotEmpty) ...[
           const FormGap.small(),
           _AddCharge(
-            key: ValueKey('$keyPrefix-add-charge'),
             keyPrefix: keyPrefix,
             offered: offered,
             onChosen: locked ? null : (code) => _add(context, code),
@@ -168,7 +169,8 @@ class DocumentChargesBlock extends ConsumerWidget {
           final minor? => minorToText(minor, format.currencyCode),
           null => '',
         },
-        unitName: 'flat',
+        unit: flatRateLineUnit,
+        unitName: freeLineUnitName(context.l10n, flatRateLineUnit),
       );
     }
     onChanged();
@@ -177,7 +179,7 @@ class DocumentChargesBlock extends ConsumerWidget {
 
 /// The button that offers the codes of the business.
 class _AddCharge extends StatelessWidget {
-  const _AddCharge({super.key, required this.keyPrefix, required this.offered, required this.onChosen});
+  const _AddCharge({required this.keyPrefix, required this.offered, required this.onChosen});
 
   final String keyPrefix;
   final List<ChargeCode> offered;
@@ -196,6 +198,7 @@ class _AddCharge extends StatelessWidget {
         ),
     ],
     builder: (context, menu, _) => OutlinedButton.icon(
+      key: ValueKey('$keyPrefix-add-charge'),
       onPressed: onChosen == null ? null : () => menu.isOpen ? menu.close() : menu.open(),
       icon: const Icon(Icons.add),
       label: Text(context.l10n.documentChargeAdd),
