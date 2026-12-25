@@ -30,5 +30,10 @@
   "biSessionsNoRoom": "Senza sala",
   "biSessionsNoTeacher": "Senza insegnante",
   "biSessionsFewCustomers": "I dati di pochi clienti non sono mostrati uno per uno.",
-  "biSessionsTwoTeachers": "Una lezione tenuta da due insegnanti figura sotto entrambi: le righe superano quindi il totale."
+  "biSessionsTwoTeachers": "Una lezione tenuta da due insegnanti figura sotto entrambi: le righe superano quindi il totale.",
+  "teacherHoursTitle": "Ore tenute per insegnante",
+  "teacherHoursUnreadable": "Le ore non possono essere mostrate: il server non ha indicato la fine di ogni lezione.",
+  "teacherHoursNone": "In questo periodo non si è tenuta nessuna lezione.",
+  "teacherHoursShared": "Una lezione con due insegnanti conta per intero per entrambi.",
+  "teacherHoursCounted": "Le lezioni tenute in questo periodo, dall’inizio alla fine. Gli appuntamenti non sono contati."
 }

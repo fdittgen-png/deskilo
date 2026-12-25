@@ -83654,6 +83654,26 @@
   "@taxRefYears": {
     "description": "#2571 retention: taxRefYears"
   },
+  "teacherHoursCounted": "The classes held in this period, from start to end. Appointments are not counted.",
+  "@teacherHoursCounted": {
+    "description": "Under the hours: what is counted"
+  },
+  "teacherHoursNone": "No class was held in this period.",
+  "@teacherHoursNone": {
+    "description": "In place of the hours when there was no class"
+  },
+  "teacherHoursShared": "A class with two teachers counts its whole time for both.",
+  "@teacherHoursShared": {
+    "description": "Under the hours when a class had two teachers"
+  },
+  "teacherHoursTitle": "Hours given per teacher",
+  "@teacherHoursTitle": {
+    "description": "Button and title: how long each teacher gave classes in the period"
+  },
+  "teacherHoursUnreadable": "The hours cannot be shown: the server did not say when every class ended.",
+  "@teacherHoursUnreadable": {
+    "description": "In place of the hours when the answer has no end for some class"
+  },
   "templateApplyConflict": "This request was already used for something else. Nothing was applied.",
   "@templateApplyConflict": {
     "description": "#1658 template_exact_apply"

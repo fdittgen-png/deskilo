@@ -99015,6 +99015,36 @@ abstract class AppLocalizations {
   /// **'Years to keep'**
   String get taxRefYears;
 
+  /// Under the hours: what is counted
+  ///
+  /// In en, this message translates to:
+  /// **'The classes held in this period, from start to end. Appointments are not counted.'**
+  String get teacherHoursCounted;
+
+  /// In place of the hours when there was no class
+  ///
+  /// In en, this message translates to:
+  /// **'No class was held in this period.'**
+  String get teacherHoursNone;
+
+  /// Under the hours when a class had two teachers
+  ///
+  /// In en, this message translates to:
+  /// **'A class with two teachers counts its whole time for both.'**
+  String get teacherHoursShared;
+
+  /// Button and title: how long each teacher gave classes in the period
+  ///
+  /// In en, this message translates to:
+  /// **'Hours given per teacher'**
+  String get teacherHoursTitle;
+
+  /// In place of the hours when the answer has no end for some class
+  ///
+  /// In en, this message translates to:
+  /// **'The hours cannot be shown: the server did not say when every class ended.'**
+  String get teacherHoursUnreadable;
+
   /// #1658 template_exact_apply
   ///
   /// In en, this message translates to:

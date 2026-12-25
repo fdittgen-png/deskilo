@@ -39,7 +39,11 @@ class SessionHeldRow extends SessionFigureRow {
     required this.waiting,
     required this.teachers,
     required this.teachersWithheld,
+    this.endsAt,
   });
+
+  /// When it ended; null when the answer does not say.
+  final DateTime? endsAt;
 
   final String room;
   final int offered;
@@ -73,6 +77,7 @@ class SessionHeldRow extends SessionFigureRow {
     waiting: waiting,
     teachers: teachers,
     teachersWithheld: teachersWithheld,
+    endsAt: endsAt,
   );
 
   /// What the class adds to the figure [metricId]: above and below the line, 0 below for a count.
@@ -168,6 +173,7 @@ SessionHeldRow _held(JsonReader r) => SessionHeldRow(
       (id: t.stringOr('id'), name: t.stringOr('name')),
   ],
   teachersWithheld: r.boolOr('teachers_withheld', fallback: false),
+  endsAt: r.dateTimeOrNull('ends_at'),
 );
 
 SessionSaleRow _sale(JsonReader r) => SessionSaleRow(

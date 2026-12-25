@@ -34576,6 +34576,11 @@
   "@taxRefYears": {
     "description": "#2571 retention: taxRefYears"
   },
+  "teacherHoursCounted": "Les cours donnés pendant cette période, du début à la fin. Les rendez-vous ne sont pas comptés.",
+  "teacherHoursNone": "Aucun cours n’a eu lieu pendant cette période.",
+  "teacherHoursShared": "Un cours donné par deux enseignants compte en entier pour les deux.",
+  "teacherHoursTitle": "Heures données par enseignant",
+  "teacherHoursUnreadable": "Les heures ne peuvent pas être affichées : le serveur n’a pas indiqué la fin de chaque cours.",
   "templateApplyConflict": "Cette demande a déjà servi pour autre chose. Rien n'a été appliqué.",
   "templateChangedSinceReview": "Ce modèle a changé depuis votre relecture. Rien n'a été appliqué ; rouvrez-le pour relire la nouvelle version.",
   "templateClearFilters": "Effacer la recherche",

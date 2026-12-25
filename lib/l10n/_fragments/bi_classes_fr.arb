@@ -30,5 +30,10 @@
   "biSessionsNoRoom": "Sans salle",
   "biSessionsNoTeacher": "Sans enseignant",
   "biSessionsFewCustomers": "Les chiffres de quelques clients ne sont pas montrés un par un.",
-  "biSessionsTwoTeachers": "Un cours donné par deux enseignants figure sous les deux : les lignes dépassent donc le total."
+  "biSessionsTwoTeachers": "Un cours donné par deux enseignants figure sous les deux : les lignes dépassent donc le total.",
+  "teacherHoursTitle": "Heures données par enseignant",
+  "teacherHoursUnreadable": "Les heures ne peuvent pas être affichées : le serveur n’a pas indiqué la fin de chaque cours.",
+  "teacherHoursNone": "Aucun cours n’a eu lieu pendant cette période.",
+  "teacherHoursShared": "Un cours donné par deux enseignants compte en entier pour les deux.",
+  "teacherHoursCounted": "Les cours donnés pendant cette période, du début à la fin. Les rendez-vous ne sont pas comptés."
 }

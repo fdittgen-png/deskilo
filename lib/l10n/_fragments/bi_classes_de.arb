@@ -30,5 +30,10 @@
   "biSessionsNoRoom": "Ohne Raum",
   "biSessionsNoTeacher": "Ohne Lehrkraft",
   "biSessionsFewCustomers": "Zahlen zu wenigen Kunden werden nicht einzeln gezeigt.",
-  "biSessionsTwoTeachers": "Ein von zwei Lehrkräften gegebener Kurs steht bei beiden, die Zeilen ergeben also mehr als die Summe."
+  "biSessionsTwoTeachers": "Ein von zwei Lehrkräften gegebener Kurs steht bei beiden, die Zeilen ergeben also mehr als die Summe.",
+  "teacherHoursTitle": "Gegebene Stunden je Lehrkraft",
+  "teacherHoursUnreadable": "Die Stunden können nicht angezeigt werden: Der Server hat nicht für jeden Kurs das Ende genannt.",
+  "teacherHoursNone": "In diesem Zeitraum fand kein Kurs statt.",
+  "teacherHoursShared": "Ein Kurs mit zwei Lehrkräften zählt für beide mit seiner ganzen Dauer.",
+  "teacherHoursCounted": "Die Kurse, die in diesem Zeitraum stattfanden, von Anfang bis Ende. Termine zählen nicht mit."
 }

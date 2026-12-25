@@ -34576,6 +34576,11 @@
   "@taxRefYears": {
     "description": "#2571 retention: taxRefYears"
   },
+  "teacherHoursCounted": "Die Kurse, die in diesem Zeitraum stattfanden, von Anfang bis Ende. Termine zählen nicht mit.",
+  "teacherHoursNone": "In diesem Zeitraum fand kein Kurs statt.",
+  "teacherHoursShared": "Ein Kurs mit zwei Lehrkräften zählt für beide mit seiner ganzen Dauer.",
+  "teacherHoursTitle": "Gegebene Stunden je Lehrkraft",
+  "teacherHoursUnreadable": "Die Stunden können nicht angezeigt werden: Der Server hat nicht für jeden Kurs das Ende genannt.",
   "templateApplyConflict": "Diese Anfrage wurde bereits für etwas anderes verwendet. Es wurde nichts übernommen.",
   "templateChangedSinceReview": "Diese Vorlage hat sich seit Ihrer Prüfung geändert. Es wurde nichts übernommen; öffnen Sie sie erneut, um die neue Version zu prüfen.",
   "templateClearFilters": "Suche zurücksetzen",

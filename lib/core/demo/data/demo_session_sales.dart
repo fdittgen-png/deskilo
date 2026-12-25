@@ -382,6 +382,7 @@ class DemoSalesQuestion {
       waiting: c.waiting,
       teachers: [for (final t in c.teachers) if (keys.contains(t.id)) t],
       teachersWithheld: keys.contains(SessionKpiQuery.others),
+      endsAt: c.endsAt,
     );
   }
 }

@@ -22,6 +22,7 @@ import '../../domain/bi_class_scope.dart' show BiPageCard;
 import '../../domain/bi_modules.dart';
 import '../../domain/bi_query.dart';
 import '../../domain/bi_result.dart';
+import '../../domain/kpi_classes.dart' show fillRateKpiId;
 import '../../domain/kpi_contract.dart';
 import '../../domain/kpi_not_here.dart';
 import '../../providers/bi_providers.dart';
@@ -41,6 +42,7 @@ import 'bi_scope_line.dart';
 import 'bi_session_rows_open.dart';
 import 'bi_session_sales_views.dart';
 import 'bi_session_views.dart';
+import 'bi_teacher_hours.dart';
 import 'bi_tile_face.dart';
 import 'bi_toolbar.dart';
 import 'bi_vendor_views.dart';
@@ -472,6 +474,9 @@ class _Result extends ConsumerWidget {
             onPressed: openFigure,
             oneFilter: result.groups.any((g) => !g.current.unknown && opens(g) == null),
           ),
+        // of the whole business: a page narrowed to something would show hours that are not these
+        if (workspaceId != null && module.id == fillRateKpiId && query.filter == null)
+          BiTeacherHoursButton(workspaceId: workspaceId, period: result.period),
         if (drill != null)
           if (mayDrill) TextButton.icon(
                   key: const ValueKey('bi-drill'),

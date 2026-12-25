@@ -30,5 +30,10 @@
   "biSessionsNoRoom": "Sin sala",
   "biSessionsNoTeacher": "Sin profesor",
   "biSessionsFewCustomers": "Las cifras de pocos clientes no se muestran una por una.",
-  "biSessionsTwoTeachers": "Una clase dada por dos profesores figura en ambos: las filas suman más que el total."
+  "biSessionsTwoTeachers": "Una clase dada por dos profesores figura en ambos: las filas suman más que el total.",
+  "teacherHoursTitle": "Horas impartidas por profesor",
+  "teacherHoursUnreadable": "No se pueden mostrar las horas: el servidor no indicó cuándo terminó cada clase.",
+  "teacherHoursNone": "No se dio ninguna clase en este periodo.",
+  "teacherHoursShared": "Una clase con dos profesores cuenta entera para ambos.",
+  "teacherHoursCounted": "Las clases dadas en este periodo, de principio a fin. Las citas no se cuentan."
 }

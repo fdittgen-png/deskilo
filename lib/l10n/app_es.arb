@@ -34576,6 +34576,11 @@
   "@taxRefYears": {
     "description": "#2571 retention: taxRefYears"
   },
+  "teacherHoursCounted": "Las clases dadas en este periodo, de principio a fin. Las citas no se cuentan.",
+  "teacherHoursNone": "No se dio ninguna clase en este periodo.",
+  "teacherHoursShared": "Una clase con dos profesores cuenta entera para ambos.",
+  "teacherHoursTitle": "Horas impartidas por profesor",
+  "teacherHoursUnreadable": "No se pueden mostrar las horas: el servidor no indicó cuándo terminó cada clase.",
   "templateApplyConflict": "Esta solicitud ya se usó para otra cosa. No se aplicó nada.",
   "templateChangedSinceReview": "Esta plantilla cambió desde que la revisó. No se aplicó nada; ábrala de nuevo para revisar la nueva versión.",
   "templateClearFilters": "Borrar la búsqueda",

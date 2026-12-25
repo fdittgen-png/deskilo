@@ -63809,6 +63809,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taxRefYears => 'Years to keep';
 
   @override
+  String get teacherHoursCounted =>
+      'The classes held in this period, from start to end. Appointments are not counted.';
+
+  @override
+  String get teacherHoursNone => 'No class was held in this period.';
+
+  @override
+  String get teacherHoursShared =>
+      'A class with two teachers counts its whole time for both.';
+
+  @override
+  String get teacherHoursTitle => 'Hours given per teacher';
+
+  @override
+  String get teacherHoursUnreadable =>
+      'The hours cannot be shown: the server did not say when every class ended.';
+
+  @override
   String get templateApplyConflict =>
       'This request was already used for something else. Nothing was applied.';
 

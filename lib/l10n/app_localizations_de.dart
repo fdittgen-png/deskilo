@@ -64522,6 +64522,24 @@ class AppLocalizationsDe extends AppLocalizations {
   String get taxRefYears => 'Jahre der Aufbewahrung';
 
   @override
+  String get teacherHoursCounted =>
+      'Die Kurse, die in diesem Zeitraum stattfanden, von Anfang bis Ende. Termine zählen nicht mit.';
+
+  @override
+  String get teacherHoursNone => 'In diesem Zeitraum fand kein Kurs statt.';
+
+  @override
+  String get teacherHoursShared =>
+      'Ein Kurs mit zwei Lehrkräften zählt für beide mit seiner ganzen Dauer.';
+
+  @override
+  String get teacherHoursTitle => 'Gegebene Stunden je Lehrkraft';
+
+  @override
+  String get teacherHoursUnreadable =>
+      'Die Stunden können nicht angezeigt werden: Der Server hat nicht für jeden Kurs das Ende genannt.';
+
+  @override
   String get templateApplyConflict =>
       'Diese Anfrage wurde bereits für etwas anderes verwendet. Es wurde nichts übernommen.';
 
