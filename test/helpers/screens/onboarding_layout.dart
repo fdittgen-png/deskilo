@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import '../mock_providers.dart';
+import 'onboarding_flow.dart' show kindsOfServer;
 
 Future<void> pumpOnboardingLayout(WidgetTester tester, {
   Size size = const Size(360, 740), double? scale,
@@ -19,7 +20,7 @@ Future<void> pumpOnboardingLayout(WidgetTester tester, {
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(ProviderScope(
-    overrides: standardTestOverrides(workspace: FakeWorkspaceRepository()),
+    overrides: [...standardTestOverrides(workspace: FakeWorkspaceRepository()), kindsOfServer],
     child: MaterialApp(
       locale: Locale(locale),
       localizationsDelegates: AppLocalizations.localizationsDelegates,

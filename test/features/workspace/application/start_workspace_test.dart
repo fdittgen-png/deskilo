@@ -9,6 +9,7 @@ import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/features/workspace/application/start_workspace.dart';
 import 'package:deskilo/features/workspace/domain/invitation_answer.dart';
 import 'package:deskilo/features/workspace/domain/invite_uri.dart';
+import 'package:deskilo/features/workspace/domain/new_workspace.dart';
 import 'package:deskilo/features/workspace/domain/template_inspection.dart';
 import 'package:deskilo/features/workspace/domain/template_outline.dart';
 import 'package:deskilo/features/workspace/domain/template_preview.dart';
@@ -24,12 +25,14 @@ Future<({StartOutcome outcome, String? workspaceId})> _create(
   TemplateOutline? outline,
 }) =>
     WorkspaceStart(repo).create(
-      name: name,
-      countryCode: 'FR',
-      currencyCode: currencyCode,
-      timezone: timezone,
-      requestId: requestId,
-      templateId: templateId,
+      NewWorkspace(
+        name: name,
+        countryCode: 'FR',
+        currencyCode: currencyCode,
+        timezone: timezone,
+        requestId: requestId,
+        templateId: templateId,
+      ),
       outline: outline,
     );
 

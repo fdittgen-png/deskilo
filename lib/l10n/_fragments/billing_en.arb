@@ -25,6 +25,10 @@
   "@billingBandFee": {
     "description": "Label of a band's monthly fee field"
   },
+  "billingOneFeeHint": "What a member pays each month.",
+  "@billingOneFeeHint": {
+    "description": "Line under the one monthly fee of a business that books no places and asks everybody the same"
+  },
   "billingBandOverage": "Overage",
   "@billingBandOverage": {
     "description": "Label of a band's price-per-extra-half-day field"

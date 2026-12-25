@@ -1,7 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'business_start.dart';
+import 'new_workspace.dart';
 import 'workspace.dart';
 import 'workspace_overview.dart';
 import 'workspace_settings_save.dart';
+
+export 'business_start.dart' show BusinessStart, BusinessStartProfileChanged;
+export 'new_workspace.dart' show NewWorkspace;
 
 /// Creating, switching, configuring and resetting a workspace; environment, dev mode and feature flags.
 ///
@@ -22,31 +27,9 @@ abstract class WorkspaceLifecycleRepository {
   /// owner only; the read is logged (RPC `workspace_owners`).
   Future<List<WorkspaceOwner>> fetchWorkspaceOwners(String workspaceId);
 
-  /// Creates a workspace; the caller becomes its owner. Returns the id.
-  Future<String> createWorkspace({
-    required String name,
-    required String countryCode,
-    required String currencyCode,
-    required String timezone,
-
-    /// #917 — real, or a place to try things out. Development by
-    /// default: the safe answer to "is this real?" is no until somebody
-    /// says otherwise.
-    WorkspaceEnvironment environment = WorkspaceEnvironment.development,
-
-    /// #987 — create the other side of the pair at the same time.
-    bool withTwin = true,
-
-    /// #1303 — the id this creation is known by. Given, the server makes
-    /// ONE workspace however often the same id is sent: a retry after a
-    /// lost response returns the workspace the first attempt made. The
-    /// caller generates it once per onboarding session.
-    String? requestId,
-
-    /// #1303 — the template the new space starts from, applied in the
-    /// same transaction as the creation: both happen, or neither.
-    String? templateId,
-  });
+  /// Creates [creation]; the caller becomes its owner. Returns the id. Throws [BusinessStartProfileChanged] when the kind
+  /// of its start changed since it was read.
+  Future<String> createWorkspace(NewWorkspace creation);
 
   /// #987 (RPC `create_workspace_twin`, migration 0185): the missing side
   /// of a lone workspace — same name, country, currency and timezone,

@@ -28,6 +28,7 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 | **Freiberufler:in** | Eine Person, die ihre eigenen Leistungen verkauft und abrechnet: Kunden, Angebote und Rechnungen, ohne Räume. |
 | **Laden** | Ware, die eingekauft, gelagert und verkauft wird: ein Feinkostladen, eine Bäckerei, eine Metzgerei, ein Blumenladen oder ein Späti. |
 | **Dienstleistungsunternehmen** | Jedes andere Unternehmen, das seine Leistungen verkauft. |
+| **Verein** | Ein Klub, ein Verein oder eine Genossenschaft mit Mitgliedern, die einen Beitrag zahlen, und einem Vorstand, der entscheidet. |
 
 **Schritte**
 
@@ -45,6 +46,7 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 - **Studio**, **Praxis** und **Salon** schlagen außerdem **Kurse und Termine**, **Sitzungskarten**, **Termine** und **Hinweise zu Einheiten** vor; ein Studio dazu **Kurse auf Anfrage** und **Raumreservierungen**. Ein Studio bietet seine Leistungen zuerst als Kurse an, eine Praxis oder ein Salon als Termine ([Als Sitzung angeboten](help:user.money.services.session)).
 - Mit **Kurse und Termine** buchen die Mitglieder die Kurse des Stundenplans ([Kurse](help:user.sessions.booking)), ganze Kursreihen, jede mit ihrem Titel, der Anzahl ihrer Termine und ihrem Preis ([Eine Kursreihe im Stundenplan](help:user.sessions.timetable.course)), und mit **Termine** eine freie Zeit ([Termine](help:user.sessions.appointments)); Sie können auch für einen Kunden buchen ([Für einen Kunden buchen](help:user.sessions.book-for-client)). Mit **Sitzungskarten** verkaufen Sie Mehrfachkarten, Probestunden und Einzeltermine mit ihrer Rechnung ([Karten und Mitgliedschaften](help:user.sessions.products)).
 - **Freiberufler:in** und **Dienstleistungsunternehmen** schlagen außerdem **Kundenangebote** und **Leistungsverfolgung** vor. **Laden** schlägt das Lager, die Bestellungen und die Kasse vor. Die Kasse (**Kassenbelege**, **Kassensitzungen und Tagesabschluss**) wird jedem Laden vorgeschlagen und in Frankreich, Deutschland und Spanien eingeschaltet, den Ländern, für die die App eine Kasse hat.
+- Ein **Verein** schlägt außerdem Nachrichten, das **Mitgliederverzeichnis**, die **Mitgliedsseite**, die **Dokumentbibliothek** und den **Ereignis-Tab** vor, aber keinen Zahlungsanbieter, keine öffentliche Seite und keine Angebote.
 
 **Siehe auch:** [Was für ein Unternehmen ist es? (Benutzerhandbuch)](help:user.workspace.settings.business-kind) · [Ganze Prozesse ein- oder ausschalten](help:user.features.processes)
 
@@ -92,7 +94,7 @@ Sie möchten eine ganze Einrichtung für ein Unternehmen ohne Plätze sehen, von
 1. **Was für ein Unternehmen ist es?** Wählen Sie **Praxis**. Der Vorschlag schaltet Plätze aus und lässt Rechnungsstellung, Online-Zahlung, Nachrichten und die öffentliche Seite eingeschaltet. Tippen Sie auf **Das nehmen**.
 2. **Name, Land und Zeitzone.** Nennen Sie sie *Lindner Beratung*, Land Deutschland, Währung EUR, Zeitzone Europe/Berlin (siehe [Land, Währung, Zeitzone und Sprache](help:setup.place.where)).
 3. **Öffnungszeiten** und **Was Mitglieder dürfen.** Die Kunden der Praxis sind ihre Mitglieder: Legen Sie die Öffnungstage fest und was ein Kunde von seinem eigenen Konto sieht. Einen Schritt **Plätze auf dem Plan** gibt es nicht.
-4. **Leistungen.** Listen Sie auf, was die Praxis verkauft, jeweils mit Name, Preis und Steuersatz (siehe [Eine Leistung](help:user.money.services.overview)). Einen Schritt **Preise und Tarife** gibt es nicht: Eine Leistung hat ihren eigenen Preis.
+4. **Leistungen.** Listen Sie auf, was die Praxis verkauft, jeweils mit Name, Preis und, wenn Sie Umsatzsteuer berechnen, dem Steuersatz (siehe [Eine Leistung](help:user.money.services.overview)). Einen Schritt **Preise und Tarife** gibt es nicht: Eine Leistung hat ihren eigenen Preis.
 5. **Rechtliche Angaben.** Wählen Sie das Steuerregime **Umsatzsteuerpflichtig (berechnet USt.)**, tragen Sie die Registernummer und die Adresse Kastanienallee 12, 10435 Berlin ein (siehe [Ihre rechtliche Identität, und was Sie Ihren Steuerberater fragen](help:setup.money.identity)).
 6. **Umsatzsteuer** und **Rechnungsnummern.** Die Praxis erhebt die deutsche Umsatzsteuer von 19 % und behält die Rechnungsnummern, die die App vorschlägt (siehe [Umsatzsteuer im Überblick](help:setup.money.vat)).
 7. **Die erste Rechnung.** Öffnen Sie [Rechnungsstellung](app:/invoices), tippen Sie auf **Neu**, wählen Sie den Kunden und den Monat und tippen Sie dann auf **Rechnung ausstellen** (siehe [Eine Rechnung ausstellen](help:user.invoicing.new-invoice)).

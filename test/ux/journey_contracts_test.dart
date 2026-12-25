@@ -32,13 +32,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../helpers/mock_providers.dart';
-import '../helpers/screens/onboarding_flow.dart' show pumpWithoutWorkspace;
+import '../helpers/screens/onboarding_flow.dart' show goToConfirm, pumpWithoutWorkspace;
 
 /// Jumps the create wizard to a named step, the way its stepper header
 /// lets a member jump once the first two steps are filled in.
 Future<void> goToStep(WidgetTester tester, String label) async {
   await tester.pump(); // Rebuild enabled progress after the field edit.
-  await tester.tap(find.text(label));
+  if (label == 'Confirm') {
+    await goToConfirm(tester);
+    return;
+  }
+  // the steps ahead are not listed before the kind is chosen
+  await tester.tap(find.text(label).evaluate().isEmpty ? find.byKey(const ValueKey('wizard-next')) : find.text(label));
   await tester.pumpAndSettle();
 }
 

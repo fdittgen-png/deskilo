@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #1660 — a template request that is still out, or that failed, is not an
-// empty library: the picker says which it is, a retry asks again, and a
-// failure never leaves "Empty space" as the only choice on offer.
+// empty library: the picker says which it is under the empty plan, and a
+// retry asks again.
 import 'dart:async';
 
 import 'package:deskilo/features/workspace/domain/workspace_template.dart';
@@ -48,7 +48,7 @@ Future<void> _pump(WidgetTester tester, FakeWorkspaceRepository repo) async {
 void main() {
   const tiny = WorkspaceTemplate(id: 'tpl-tiny', key: 'tiny', name: 'Tiny');
 
-  testWidgets('still loading: a spinner, not an empty library', (tester) async {
+  testWidgets('still loading: it says so under the empty plan', (tester) async {
     final pending = Completer<List<WorkspaceTemplate>>();
     await _pump(tester, _ScriptedWorkspace([() => pending.future]));
     await tester.pump();
@@ -56,13 +56,13 @@ void main() {
       find.byKey(const ValueKey('template-picker-loading')),
       findsOneWidget,
     );
-    expect(find.text('Empty space'), findsNothing);
+    expect(find.text('Empty plan'), findsOneWidget);
     pending.complete(const [tiny]);
     await tester.pumpAndSettle();
     expect(find.text('Tiny'), findsOneWidget);
   });
 
-  testWidgets('a failure says so, offers no empty space, and a retry asks '
+  testWidgets('a failure says so under the empty plan, and a retry asks '
       'again', (tester) async {
     final repo = _ScriptedWorkspace([
       () async => throw Exception('offline'),
@@ -75,11 +75,7 @@ void main() {
       findsOneWidget,
     );
     expect(find.byKey(const ValueKey('read-failure')), findsOneWidget);
-    expect(
-      find.text('Empty space'),
-      findsNothing,
-      reason: 'a failed request must not look like an empty library',
-    );
+    expect(find.text('Empty plan'), findsOneWidget);
     await tester.tap(
       find.descendant(
         of: find.byKey(const ValueKey('template-picker-failed')),
@@ -90,6 +86,6 @@ void main() {
     expect(repo.calls, 2);
     expect(find.byKey(const ValueKey('template-picker-failed')), findsNothing);
     expect(find.text('Tiny'), findsOneWidget);
-    expect(find.text('Empty space'), findsOneWidget);
+    expect(find.text('Empty plan'), findsOneWidget);
   });
 }

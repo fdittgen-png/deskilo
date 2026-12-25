@@ -1,101 +1,169 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:ui' show SemanticsRole;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/inline_banner.dart';
-import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/kit/skeleton.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../domain/workspace_template.dart';
 import '../../providers/workspace_providers.dart';
-import 'template_gallery.dart';
+import '../screens/template_detail_screen.dart';
+import '../template_words.dart';
+import '../workspace_pages.dart';
+import 'start_plan_card.dart';
 
-/// #1120 — "Start from": the templates a person may read, one selected.
-/// Null selection means an empty canvas.
+/// "Start from": the plans a new business can start with, as pictures in the page's own scroll, the empty plan first.
 ///
-/// #1280 S1 — the cards are the shared [TemplateGallery], in a window of
-/// fixed height inside the onboarding form, so a hundred templates are
-/// searched and built lazily instead of wrapped into one tall block.
+/// The empty plan stays on offer while the list loads and when it cannot be read: nobody waits for a picture.
 ///
-/// No feature flag here on purpose: at onboarding there is no workspace
-/// yet to hold a flag, and a new space starting with a room is the whole
-/// point of #1120's first step. The server decides which rows are
-/// readable; the picker shows what it returned, builtin first.
-///
-/// #1660 — a request that is still out, or that failed, is not an empty
-/// library: it shows a spinner, or the failure with a retry, and never
-/// leaves "Empty space" as the only thing on offer.
-class TemplatePicker extends ConsumerWidget {
-  const TemplatePicker({
-    super.key,
-    required this.selectedId,
-    required this.onChanged,
-  });
+/// No feature flag: at creation there is no workspace yet to hold one. The server decides which plans are readable.
+class TemplatePicker extends ConsumerStatefulWidget {
+  const TemplatePicker({super.key, required this.selectedId, required this.onChanged});
 
+  /// The chosen template, null for the empty plan.
   final String? selectedId;
   final ValueChanged<String?> onChanged;
 
-  /// The gallery's window inside the scrolling onboarding form.
-  static const galleryHeight = 360.0;
+  /// How many plans show before the person asks for all.
+  static const firstPlans = 9;
+
+  /// The built-in plans, then the person's own, then the shared and public ones, each group by the name [l10n] shows.
+  static List<WorkspaceTemplate> ordered(AppLocalizations l10n, Iterable<WorkspaceTemplate> all) =>
+      [...all]..sort((a, b) {
+        final byGroup = _group(a.visibility).compareTo(_group(b.visibility));
+        return byGroup != 0 ? byGroup : compareNames(templateName(l10n, a), templateName(l10n, b));
+      });
+
+  /// The place of a group in [ordered].
+  static int _group(TemplateVisibility visibility) => switch (visibility) {
+    TemplateVisibility.builtin => 0,
+    TemplateVisibility.private => 1,
+    TemplateVisibility.shared || TemplateVisibility.public || TemplateVisibility.unknown => 2,
+  };
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<TemplatePicker> createState() => _TemplatePickerState();
+}
+
+/// Keeps whether the person asked for all plans.
+class _TemplatePickerState extends ConsumerState<TemplatePicker> {
+  bool _all = false;
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final async = ref.watch(workspaceTemplatesProvider);
-    final templates = async.value ?? const [];
+    final read = ref.watch(workspaceTemplatesProvider);
+    final plans = TemplatePicker.ordered(l10n, read.value ?? const []);
+    // A plan chosen among the later ones stays in sight when the person comes back to this step.
+    final all = _all || plans.indexWhere((t) => t.id == widget.selectedId) >= TemplatePicker.firstPlans;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(l10n.onboardingStartFrom,
-            style: Theme.of(context).textTheme.titleSmall),
+        Text(l10n.onboardingStartFrom, style: Theme.of(context).textTheme.titleSmall),
         const SizedBox(height: AppSpacing.sm),
-        SizedBox(
-          height: galleryHeight,
-          child: async.hasError && !async.hasValue
-              ? Align(
-                  alignment: Alignment.topCenter,
-                  child: ReadFailureBanner(
-                    key: const ValueKey('template-picker-failed'),
-                    error: async.error!,
-                    onRetry: () => ref.invalidate(workspaceTemplatesProvider),
-                  ),
-                )
-              : !async.hasValue
-              ? const LoadingView(key: ValueKey('template-picker-loading'))
-              : TemplateGallery(
-            key: const ValueKey('template-picker-onboarding-start-from'),
-            sections: [
-              TemplateGallerySection(
-                title: l10n.onboardingStartFrom,
-                templates: templates,
-              ),
-            ],
-            selectedId: selectedId,
-            onSelected: onChanged,
-            offerEmpty: true,
-          ),
+        Semantics(
+          role: SemanticsRole.radioGroup,
+          container: true,
+          explicitChildNodes: true,
+          label: l10n.onboardingStartFrom,
+          child: _PlanGrid([
+            StartPlanCard(
+              selected: widget.selectedId == null,
+              autofocus: widget.selectedId == null,
+              onChosen: () => widget.onChanged(null),
+            ),
+            for (final plan in all ? plans : plans.take(TemplatePicker.firstPlans)) _card(plan),
+          ]),
         ),
+        if (read.hasError && !read.hasValue) ...[
+          const SizedBox(height: AppSpacing.md),
+          ReadFailureBanner(
+            key: const ValueKey('template-picker-failed'),
+            error: read.error!,
+            onRetry: () => ref.invalidate(workspaceTemplatesProvider),
+          ),
+        ] else if (!read.hasValue) ...[
+          const SizedBox(height: AppSpacing.md),
+          const _PlansLoading(key: ValueKey('template-picker-loading')),
+        ],
+        if (!all && plans.length > TemplatePicker.firstPlans) ...[
+          const SizedBox(height: AppSpacing.md),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OutlinedButton(
+              key: const ValueKey('template-picker-show-all'),
+              onPressed: () => setState(() => _all = true),
+              child: Text(l10n.onboardingShowAllPlans(plans.length)),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  /// The card of one stored plan.
+  Widget _card(WorkspaceTemplate plan) => StartPlanCard(
+    template: plan,
+    selected: plan.id == widget.selectedId,
+    autofocus: plan.id == widget.selectedId,
+    onChosen: () => widget.onChanged(plan.id),
+    onDetails: () => templateDetailPage.open<void>(context, TemplateDetailScreen(template: plan)),
+  );
+}
+
+/// Cards side by side, as many as the window has room for, each row as high as its highest card.
+class _PlanGrid extends StatelessWidget {
+  const _PlanGrid(this.cards);
+
+  final List<Widget> cards;
+
+  @override
+  Widget build(BuildContext context) {
+    final columns = switch (WindowClass.of(context)) {
+      WindowClass.compact => 1,
+      WindowClass.medium => 2,
+      _ => 3,
+    };
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSpacing.md,
+      children: [
+        for (var first = 0; first < cards.length; first += columns)
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppSpacing.md,
+              children: [
+                for (var i = first; i < first + columns; i++)
+                  Expanded(child: i < cards.length ? cards[i] : const SizedBox.shrink()),
+              ],
+            ),
+          ),
       ],
     );
   }
 }
 
-/// #1660 — on the confirm step, when the templates never arrived: the
-/// empty space is what the failure leaves, not what was picked.
-class TemplatesFailedNotice extends ConsumerWidget {
-  const TemplatesFailedNotice({super.key});
+/// Three quiet cards where the plans will stand.
+class _PlansLoading extends StatelessWidget {
+  const _PlansLoading({super.key});
+
+  /// About the height of a drawn plan with its two lines.
+  static const _height = 180.0;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final async = ref.watch(workspaceTemplatesProvider);
-    // #4414 kept: says what the failure means here (the space starts empty)
-    if (!async.hasError || async.hasValue) return const SizedBox.shrink();
-    final l10n = context.l10n;
-    return InlineBanner(
-      key: const ValueKey('onboarding-confirm-templates-failed'),
-      icon: Icons.cloud_off_outlined,
-      text:
-          l10n.onboardingTemplatesFailedEmpty,
-    );
-  }
+  Widget build(BuildContext context) => Semantics(
+    label: context.l10n.onboardingPlansLoading,
+    child: const _PlanGrid([
+      SkeletonBlock(height: _height),
+      SkeletonBlock(height: _height),
+      SkeletonBlock(height: _height),
+    ]),
+  );
 }

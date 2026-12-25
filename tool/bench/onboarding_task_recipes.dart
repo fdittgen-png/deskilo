@@ -22,6 +22,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../test/helpers/mock_providers.dart';
+import '../../test/helpers/screens/onboarding_flow.dart' show kindsOfServer;
 import 'recipe_fixtures.dart';
 import 'recipe_probe.dart';
 import 'workload.dart';
@@ -62,6 +63,21 @@ Future<Boundary> _createSpace(RecipeProbe probe) {
   );
 }
 
+/// From the question what the business does to the last screen: a coworking space with its usual answers. It starts from
+/// the plan with the key [plan], or from the empty one, which is chosen already.
+Future<void> _asCoworkingSpace(RecipeProbe probe, {String? plan}) async {
+  final kind = find.byKey(const ValueKey('business-kind-coworking'));
+  await probe.arrive('kind', () => probe.shows(kind));
+  await probe.choose(kind);
+  await probe.choose(_next);
+  await probe.arrive('work', () => probe.shows(find.byKey(const ValueKey('onboarding-work'))));
+  await probe.choose(_next);
+  await probe.arrive('plan', () => probe.shows(find.byKey(const ValueKey('onboarding-template-picker'))));
+  if (plan != null) await probe.choose(find.byKey(ValueKey('template-$plan')));
+  await probe.choose(_next);
+  await probe.arrive('confirm', () => probe.shows(_create));
+}
+
 /// What a new owner passes through. #2869 — the setup guide opens over
 /// Reserve, so Reserve is seen again when its back arrow returns there.
 /// The pages a new owner may stand on: the business opens on its calendar, its
@@ -76,8 +92,9 @@ Future<void> _pastTheGuide(RecipeProbe probe) async {
   await probe.choose(find.byType(BackButton));
 }
 
-/// A new owner takes the suggested set-up, creates the space, meets its
-/// setup guide over their start page (#2869), goes back to it, opens Reserve
+/// A new owner takes the suggested country, says that the business is a
+/// coworking space, takes the tiny plan, creates the space, meets its setup
+/// guide over their start page (#2869), goes back to it, opens Reserve
 /// and books the first seat through the Get started card's hub. The plan the
 /// template sets up server-side is seeded under the id the creation will
 /// answer with. [dismiss] swaps the booking for "Not now" — the control
@@ -104,7 +121,7 @@ Future<RecipeRun> ownerFirstBooking(
           workspace: ws,
           floorPlan: smallPlans(meter, const [kCreatedSpace]),
           reservations: reservations,
-        ),
+        )..add(kindsOfServer),
       ),
       () => probe.shows(find.byKey(const ValueKey('me-home-create'))),
     );
@@ -112,7 +129,8 @@ Future<RecipeRun> ownerFirstBooking(
     await probe.arrive('create_workspace', () => probe.shows(_name));
     await probe.type(_name, 'Kraftwerk', name: 'name');
     await probe.choose(find.byKey(const ValueKey('onboarding-use-suggested')));
-    await probe.arrive('confirm', () => probe.shows(_create));
+    // Only a business with places has a plan to book on.
+    await _asCoworkingSpace(probe, plan: 'tiny');
     await _createSpace(probe);
     await _pastTheGuide(probe);
     final reserve = find.byType(ShellCenterButton);
@@ -287,7 +305,7 @@ Future<RecipeRun> wizardKeyboardBackEdit(
         standardTestOverrides(
           auth: MeteredAuth(meter, userId: 'user-1'),
           workspace: ws,
-        ),
+        )..add(kindsOfServer),
       ),
       () => probe.shows(find.byKey(const ValueKey('me-home-create'))),
     );
@@ -324,12 +342,7 @@ Future<RecipeRun> wizardKeyboardBackEdit(
     await probe.arrive('where_again', () => probe.shows(currency));
     await probe.expectKept(currency, name: 'currency');
     await probe.choose(_next);
-    await probe.arrive(
-      'start_from',
-      () => probe.shows(find.byKey(const ValueKey('template-gallery'))),
-    );
-    await probe.choose(_next);
-    await probe.arrive('confirm', () => probe.shows(_create));
+    await _asCoworkingSpace(probe);
     probe.authorize(
       'confirm shows the edited name and the kept currency',
       probe.shows(find.text('Kraftwerk Coworking')) &&

@@ -55,6 +55,7 @@ Future<DemoItemGroups> _open(
   bool places = true,
   bool finance = false,
   bool labels = true,
+  bool registered = true,
   Future<void> Function(DemoItemGroups groups)? seed,
 }) async {
   final config = places ? DemoStockConfigCommands('ws-1') : _NoPlaces();
@@ -69,7 +70,7 @@ Future<DemoItemGroups> _open(
       itemGroupsProvider.overrideWithValue(groups),
       tillDrawerPortProvider.overrideWithValue(DemoTillDrawer()), // #4530 the till categories the sheet offers
       currentWorkspaceProvider.overrideWith(
-        (ref) async => const Workspace(id: 'ws-1', name: 'Space', countryCode: 'FR', currencyCode: 'EUR', timezone: 'Europe/Paris', inviteCode: 'x'),
+        (ref) async => Workspace(id: 'ws-1', name: 'Space', countryCode: 'FR', currencyCode: 'EUR', timezone: 'Europe/Paris', inviteCode: 'x', vatRegime: registered ? 'vat_registered' : 'not_subject'),
       ),
       stockConfigCommandsProvider.overrideWithValue(config),
       myPermissionsProvider.overrideWithValue({WorkspacePermission.viewStock, WorkspacePermission.manageStock, if (finance) ...{WorkspacePermission.manageServices, WorkspacePermission.viewFinances}}),
@@ -283,6 +284,60 @@ void main() {
         expect(saved.params['supply_class'], 'general');
         expect(saved.params['price_rounding'], '0.05');
         expect(saved.params['target_margin_bps'], 3550);
+      });
+
+      testWidgets('a business that is not registered for VAT picks no rate, and the rates it stored come back when it registers', (tester) async {
+        final sale = find.byKey(const ValueKey('item-group-vat'));
+        final purchase = find.byKey(const ValueKey('item-group-purchase-vat'));
+        ItemGroup? stored;
+        Future<DemoItemGroups> open({required bool registered}) async {
+          final w = await _open(tester, size, finance: true, registered: registered, seed: (groups) async {
+            final drinks = (await groups.groups('ws-1')).firstWhere((g) => g.id == 'demo-group-drinks');
+            await groups.save('ws-1', requestId: 'r-rates', groupId: drinks.id, expectedRevision: drinks.revision, body: ItemGroupDraft(name: drinks.name, parentId: drinks.parentId, parameters: stored?.params ?? {...drinks.params, 'vat_rate_id': 'vat-red', groupParamPurchaseVat: 'vat-std'}));
+          });
+          await tester.tap(find.byKey(const ValueKey('item-group-demo-group-drinks')));
+          await _frames(tester);
+          return w;
+        }
+        await open(registered: true);
+        expect(sale, findsOneWidget);
+        expect(purchase, findsOneWidget);
+
+        await tester.pumpWidget(const SizedBox());
+        final w = await open(registered: false);
+        expect(find.byKey(const ValueKey('item-group-margin')), findsOneWidget, reason: 'the other finance fields stay');
+        expect(sale, findsNothing);
+        expect(purchase, findsNothing);
+        await tester.enterText(find.byKey(const ValueKey('item-group-margin')), '20');
+        await _tap(tester, 'item-group-save');
+        stored = (await w.groups('ws-1')).firstWhere((g) => g.id == 'demo-group-drinks');
+        expect(stored.params['target_margin_bps'], 2000);
+        expect(stored.params['vat_rate_id'], 'vat-red', reason: 'saving never clears a rate nobody was shown');
+        expect(stored.params[groupParamPurchaseVat], 'vat-std');
+
+        await tester.pumpWidget(const SizedBox());
+        await open(registered: true);
+        expect(tester.widget<AppDropdownField<String?>>(sale).value, 'vat-red');
+        expect(tester.widget<AppDropdownField<String?>>(purchase).value, 'vat-std');
+      });
+
+      testWidgets('an item takes a rate of its own only in a business registered for VAT', (tester) async {
+        for (final registered in [true, false]) {
+          await tester.pumpWidget(const SizedBox());
+          await _open(tester, size, finance: true, registered: registered, home: Builder(
+            builder: (context) => Scaffold(
+              body: TextButton(
+                key: const ValueKey('open'),
+                onPressed: () => showItemGroupAssign(context, workspaceId: 'ws-1', itemId: 'demo-item-syrup', itemName: 'Syrup'),
+                child: const Text('open'),
+              ),
+            ),
+          ));
+          await tester.tap(find.byKey(const ValueKey('open')));
+          await _frames(tester);
+          expect(find.byKey(const ValueKey('item-group-param-vat_rate_id')), findsOneWidget);
+          expect(find.byKey(const ValueKey('item-group-own-vat_rate_id')), registered ? findsOneWidget : findsNothing);
+        }
       });
 
       testWidgets('someone without the finances is not shown them and never changes them', (tester) async {

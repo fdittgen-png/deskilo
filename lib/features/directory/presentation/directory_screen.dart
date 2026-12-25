@@ -374,9 +374,9 @@ class _DirectoryState extends ConsumerState<DirectoryScreen> {
         ),
       );
     }
-    // A listing that could not be read is one line with its Retry above
-    // the start state, never a centred message on a blank page.
-    return Column(
+    // A listing that could not be read is one line with its Retry above the
+    // start state, never a centred message; in a low window both scroll.
+    return ListView(
       children: [
         Padding(
           padding: AppSpacing.mdAll,

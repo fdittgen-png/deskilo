@@ -13,7 +13,8 @@ enum KnownBusinessKind {
   salon('salon'),
   freelancer('freelancer'),
   shop('shop'),
-  service('service');
+  service('service'),
+  association('association');
 
   const KnownBusinessKind(this.code);
 
@@ -25,7 +26,7 @@ enum KnownBusinessKind {
   String? get firstSessionOffer => switch (this) {
     studio => 'class',
     practice || salon => 'appointment',
-    coworking || freelancer || shop || service => null,
+    coworking || freelancer || shop || service || association => null,
   };
 
   /// Whether the setup asks which type of shop (#4365).

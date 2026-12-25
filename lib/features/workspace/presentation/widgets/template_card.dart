@@ -1,17 +1,21 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/adaptive/window_class.dart';
 import '../../domain/template_capabilities.dart';
 import '../../domain/workspace_template.dart';
+import '../template_words.dart';
+import 'template_plan_picture.dart';
 import 'template_why_match.dart';
 
-class TemplateCard extends StatelessWidget {
+/// A template of the library: its plan as a picture where the window has room, its words, and its actions.
+class TemplateCard extends ConsumerWidget {
   const TemplateCard({
     super.key,
     required this.template,
-    this.selected,
-    this.onTap,
     this.trailing,
     this.shortlisted,
     this.onShortlist,
@@ -32,17 +36,16 @@ class TemplateCard extends StatelessWidget {
   /// #1660 — opens what the template holds, read-only.
   final VoidCallback? onDetails;
 
-  /// Null outside selection mode.
-  final bool? selected;
-  final VoidCallback? onTap;
   final Widget? trailing;
 
+  /// The width of the picture beside the words.
+  static const pictureWidth = 160.0;
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final c = template.counts;
     final gives = [
-      l10n.libraryCounts(c.levels, c.desks, c.seats),
+      templateCounts(l10n, template),
       if (template.carriesConfiguration)
         l10n.libraryCarriesSettings,
     ].join(' · ');
@@ -56,23 +59,24 @@ class TemplateCard extends StatelessWidget {
         l10n.libraryVisibilityPublic,
       TemplateVisibility.unknown => '',
     };
+    final description = templateDescription(l10n, template);
+    final picture = WindowClass.of(context).atLeast(WindowClass.medium)
+        ? templatePlanPicture(context, ref, template)
+        : null;
     final lines = [
       gives,
-      if (template.description.isNotEmpty) template.description,
+      if (description.isNotEmpty) description,
       [
         if (template.tags.isNotEmpty) template.tags.join(', '),
         if (visibility.isNotEmpty) visibility,
       ].join(' · '),
     ];
-    final isSelected = selected ?? false;
     final tile = ListTile(
       key: const ValueKey('template-card-compare-remove'),
-      leading: Icon(isSelected ? Icons.check : Icons.grid_view_outlined),
-      title: Text(template.name),
+      leading: picture != null ? null : const Icon(Icons.grid_view_outlined),
+      title: Text(templateName(l10n, template)),
       subtitle: Text(lines.where((l) => l.isNotEmpty).join('\n')),
       isThreeLine: lines.where((l) => l.isNotEmpty).length > 2,
-      selected: isSelected,
-      onTap: onTap,
       trailing: shortlisted == null
           ? trailing
           : Row(
@@ -93,23 +97,20 @@ class TemplateCard extends StatelessWidget {
             ),
     );
     return Card(
-      // The selection keys stay the ones onboarding tests pin; the
-      // library's row key stays the library's.
-      key: ValueKey(
-        selected == null
-            ? 'library-template-${template.key}'
-            : 'template-${template.key}',
-      ),
-      color: isSelected
-          ? Theme.of(context).colorScheme.secondaryContainer
-          : null,
+      key: ValueKey('library-template-${template.key}'),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // Where one template is chosen, a screen reader hears one choice of a group, chosen or not; the colour and the
-          // tick alone say it to the eye only. The buttons at the end stay stops of their own.
-          if (selected case final chosen?)
-            Semantics(container: true, inMutuallyExclusiveGroup: true, checked: chosen, child: tile)
+          if (picture != null)
+            Row(
+              children: [
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(start: AppSpacing.md),
+                  child: SizedBox(width: pictureWidth, child: picture),
+                ),
+                Expanded(child: tile),
+              ],
+            )
           else
             tile,
           if (evidence case final e? when e.isNotEmpty)
