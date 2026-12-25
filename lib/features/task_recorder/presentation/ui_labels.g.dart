@@ -478,6 +478,7 @@ Map<String, _Getter> _part0() => {
   'scheduleNoEnd': (l) => l.scheduleNoEnd,
   'schedulePayerPerson': (l) => l.schedulePayerPerson,
   'searchWordsActionNewRecurringCost': (l) => l.searchWordsActionNewRecurringCost,
+  'searchWordsFunctionGoodsDelivery': (l) => l.searchWordsFunctionGoodsDelivery,
   'searchWordsFunctionMultiSite': (l) => l.searchWordsFunctionMultiSite,
   'searchWordsSettingSalesMaxOrderDiscountPercent': (l) => l.searchWordsSettingSalesMaxOrderDiscountPercent,
   'searchWordsSettingSessionsLateCancelCost': (l) => l.searchWordsSettingSessionsLateCancelCost,

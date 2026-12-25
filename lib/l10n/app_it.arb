@@ -27434,6 +27434,7 @@
   "searchWordsFunctionDunning": "scaduto, non pagato, insoluto",
   "searchWordsFunctionEinvoiceCustomerDelivery": "ricevere fatture, fattura fornitore, fattura ricevuta, fattura elettronica, piattaforma",
   "searchWordsFunctionEmployees": "personale, stipendio, salario, contratto di lavoro",
+  "searchWordsFunctionGoodsDelivery": "numero di serie, partita, spedire, dare la merce",
   "searchWordsFunctionInvoiceCreditNotes": "rimborso, rimborsare, annullare una fattura, storno",
   "searchWordsFunctionMemberDataExport": "eliminare i miei dati, eliminare account",
   "searchWordsFunctionMultiSite": "filiale, succursale, secondo negozio",

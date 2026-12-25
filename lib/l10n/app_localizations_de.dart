@@ -50950,6 +50950,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'mitarbeiter, personal, gehalt, arbeitsvertrag';
 
   @override
+  String get searchWordsFunctionGoodsDelivery =>
+      'seriennummer, los, warenausgang, ware übergeben';
+
+  @override
   String get searchWordsFunctionInvoiceCreditNotes =>
       'rückerstattung, geld zurück, rechnung stornieren';
 

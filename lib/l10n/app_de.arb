@@ -27434,6 +27434,7 @@
   "searchWordsFunctionDunning": "überfällig, unbezahlt, zahlungsverzug",
   "searchWordsFunctionEinvoiceCustomerDelivery": "rechnungen empfangen, lieferantenrechnung, eingangsrechnung, elektronische rechnung, plattform",
   "searchWordsFunctionEmployees": "mitarbeiter, personal, gehalt, arbeitsvertrag",
+  "searchWordsFunctionGoodsDelivery": "seriennummer, los, warenausgang, ware übergeben",
   "searchWordsFunctionInvoiceCreditNotes": "rückerstattung, geld zurück, rechnung stornieren",
   "searchWordsFunctionMemberDataExport": "daten löschen, konto löschen",
   "searchWordsFunctionMultiSite": "filiale, zweigstelle, zweites geschäft",

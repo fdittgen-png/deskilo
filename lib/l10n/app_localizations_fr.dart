@@ -51005,6 +51005,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'employé, personnel, salaire, contrat de travail';
 
   @override
+  String get searchWordsFunctionGoodsDelivery =>
+      'numéro de série, expédier, remettre la marchandise';
+
+  @override
   String get searchWordsFunctionInvoiceCreditNotes =>
       'remboursement, rembourser, annuler une facture';
 

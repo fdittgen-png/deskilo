@@ -50439,6 +50439,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'staff, salary, wages, payroll, work contract';
 
   @override
+  String get searchWordsFunctionGoodsDelivery =>
+      'serial number, batch, hand over goods, dispatch';
+
+  @override
   String get searchWordsFunctionInvoiceCreditNotes =>
       'refund, cancel an invoice';
 

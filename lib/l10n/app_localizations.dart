@@ -77713,6 +77713,12 @@ abstract class AppLocalizations {
   /// **'staff, salary, wages, payroll, work contract'**
   String get searchWordsFunctionEmployees;
 
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Goods deliveries"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'serial number, batch, hand over goods, dispatch'**
+  String get searchWordsFunctionGoodsDelivery;
+
   /// never shown: everyday words, separated by commas, that lead the search to the function "Credit notes for invoices"; words a person would type, not a translation
   ///
   /// In en, this message translates to:

@@ -216,7 +216,7 @@ String _path(_App app) => app.c.read(routerProvider).routeInformationProvider.va
 
 /// How many settings and how many functions have no everyday words yet. Both may only fall: a new setting or function
 /// brings its words (search_words.dart), and whoever adds words to an old one lowers the number.
-const _settingsWithout = 165, _functionsWithout = 182;
+const _settingsWithout = 165, _functionsWithout = 181;
 
 void main() {
   test('no more settings and functions than before are without everyday words', () {

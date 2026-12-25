@@ -66632,6 +66632,10 @@
   "@searchWordsFunctionEmployees": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Employees\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionGoodsDelivery": "serial number, batch, hand over goods, dispatch",
+  "@searchWordsFunctionGoodsDelivery": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Goods deliveries\"; words a person would type, not a translation"
+  },
   "searchWordsFunctionInvoiceCreditNotes": "refund, cancel an invoice",
   "@searchWordsFunctionInvoiceCreditNotes": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Credit notes for invoices\"; words a person would type, not a translation"
