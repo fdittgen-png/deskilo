@@ -31058,6 +31058,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String linkedDeliveredOn(String business, String day) {
+    return 'Entregada a $business · $day';
+  }
+
+  @override
   String get linkedDeliveryCopy =>
       'No entregada: la copia de una empresa no entrega nada';
 
@@ -31134,6 +31139,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get linkedDetailsYours => 'Los suyos';
+
+  @override
+  String linkedInvoiceSendTo(String business) {
+    return 'Enviar a $business';
+  }
 
   @override
   String get linkedRentalsNoCharge => 'aún sin cargo';

@@ -47,11 +47,11 @@ BillingPartyLink linkTo(
 );
 
 /// An invoice of 12.00 to [memberId] with one line that can be credited, issued on [issuedAt].
-Invoice soldTo(String memberId, {String id = 'inv-1', DateTime? issuedAt, DateTime? voidedAt}) => Invoice(
+Invoice soldTo(String memberId, {String id = 'inv-1', String? number, DateTime? issuedAt, DateTime? voidedAt}) => Invoice(
   id: id,
   workspaceId: 'ws-1',
   memberId: memberId,
-  number: 'F-$id',
+  number: number ?? 'F-$id',
   issuedAt: issuedAt ?? DateTime.utc(2026, 12, 15, 12),
   voidedAt: voidedAt,
   title: 'Sale',

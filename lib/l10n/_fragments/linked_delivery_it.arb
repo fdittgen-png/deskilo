@@ -6,5 +6,7 @@
   "linkedDeliveryCopy": "Non consegnata: la copia di un’azienda non consegna nulla",
   "linkedDeliveryNotDelivered": "Non consegnata",
   "linkedDeliverySendAgain": "Invia di nuovo",
-  "linkedDeliveryCount": "{done, plural, =0{Nessuna fattura consegnata} one{{done} fattura consegnata} other{{done} fatture consegnate}}"
+  "linkedDeliveryCount": "{done, plural, =0{Nessuna fattura consegnata} one{{done} fattura consegnata} other{{done} fatture consegnate}}",
+  "linkedDeliveredOn": "Consegnata a {business} · {day}",
+  "linkedInvoiceSendTo": "Invia a {business}"
 }

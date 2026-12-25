@@ -50,5 +50,26 @@
         "type": "int"
       }
     }
+  },
+  "linkedDeliveredOn": "Delivered to {business} · {day}",
+  "@linkedDeliveredOn": {
+    "description": "On an issued invoice: the other business has it, and since which day.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedInvoiceSendTo": "Send to {business}",
+  "@linkedInvoiceSendTo": {
+    "description": "Sends an invoice issued before the link to the linked business, under More.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
   }
 }

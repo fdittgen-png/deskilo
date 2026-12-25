@@ -6,5 +6,7 @@
   "linkedDeliveryCopy": "Non remise : la copie d’une entreprise ne remet rien",
   "linkedDeliveryNotDelivered": "Non remise",
   "linkedDeliverySendAgain": "Renvoyer",
-  "linkedDeliveryCount": "{done, plural, =0{Aucune facture remise} one{{done} facture remise} other{{done} factures remises}}"
+  "linkedDeliveryCount": "{done, plural, =0{Aucune facture remise} one{{done} facture remise} other{{done} factures remises}}",
+  "linkedDeliveredOn": "Remise à {business} · {day}",
+  "linkedInvoiceSendTo": "Envoyer à {business}"
 }

@@ -6,5 +6,7 @@
   "linkedDeliveryCopy": "Nicht zugestellt: Die Kopie eines Betriebs stellt nichts zu",
   "linkedDeliveryNotDelivered": "Nicht zugestellt",
   "linkedDeliverySendAgain": "Erneut senden",
-  "linkedDeliveryCount": "{done, plural, =0{Keine Rechnung zugestellt} one{{done} Rechnung zugestellt} other{{done} Rechnungen zugestellt}}"
+  "linkedDeliveryCount": "{done, plural, =0{Keine Rechnung zugestellt} one{{done} Rechnung zugestellt} other{{done} Rechnungen zugestellt}}",
+  "linkedDeliveredOn": "Zugestellt an {business} · {day}",
+  "linkedInvoiceSendTo": "An {business} senden"
 }

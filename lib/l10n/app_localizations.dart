@@ -47563,6 +47563,12 @@ abstract class AppLocalizations {
   /// **'Delivered to {business}'**
   String linkedDelivered(String business);
 
+  /// On an issued invoice: the other business has it, and since which day.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered to {business} · {day}'**
+  String linkedDeliveredOn(String business, String day);
+
   /// Why an invoice was not delivered.
   ///
   /// In en, this message translates to:
@@ -47676,6 +47682,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Yours'**
   String get linkedDetailsYours;
+
+  /// Sends an invoice issued before the link to the linked business, under More.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to {business}'**
+  String linkedInvoiceSendTo(String business);
 
   /// Stands where the charge of a rental would be while there is none.
   ///

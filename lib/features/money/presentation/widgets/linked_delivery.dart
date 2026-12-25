@@ -119,14 +119,14 @@ class LinkedDeliveryRun {
     String? customer,
     this._document,
   }) : _unticked = {..._choice._unticked},
-      _filming = ref.read(recordingPrivacyProvider),
-      _container = ProviderScope.containerOf(context, listen: false),
-      _host = Navigator.of(context, rootNavigator: true) {
+       _filming = ref.read(recordingPrivacyProvider),
+       _container = ProviderScope.containerOf(context, listen: false),
+       _sending = LinkedSending(context) {
     if (customer != null) _choice.sent(customer, document: _document);
     final links = ref.read(linkedCustomersProvider(_workspaceId));
     // links that could not be read are no links here: the form showed no line, and the invoice is issued as ever
     _links = links.hasError && !links.isLoading ? const {} : links.settled;
-    if (_links?.isNotEmpty ?? false) _commands = ref.read(linkedDeliveryCommandProvider);
+    if (_links?.isNotEmpty ?? false) _sending.commands;
   }
 
   final LinkedDeliveryChoice _choice;
@@ -135,12 +135,11 @@ class LinkedDeliveryRun {
   final Set<String> _unticked;
   final bool _filming;
   final ProviderContainer _container;
-  final NavigatorState _host;
+  final LinkedSending _sending;
   final Set<String> _taken = {};
 
   /// The customers with a confirmed link; null while they were still being read at the press.
   Map<String, BillingPartyLink>? _links;
-  LinkedDeliveryCommands? _commands;
 
   /// Delivers the issued invoices of [invoiceOf] (by customer) in turn, each once however often this is called, and says
   /// what became of them. A customer who was unticked is left out.
@@ -154,10 +153,10 @@ class LinkedDeliveryRun {
     };
     if (going.isEmpty) return;
     final links = _links ??= await _readLinks();
-    await _send([
+    await _sending.send([
       for (final MapEntry(key: memberId, value: invoiceId) in going.entries)
         if (links[memberId] case final link?)
-          LinkedParcel(invoiceId, _filming ? recordingName(memberId, link.business) : link.business),
+          _sending.commands.parcelOf(invoiceId, _filming ? recordingName(memberId, link.business) : link.business),
     ]);
   }
 
@@ -173,12 +172,24 @@ class LinkedDeliveryRun {
       reading.close();
     }
   }
+}
+
+/// Sends invoices to linked businesses and says what became of them, on the page that is open when the answer comes.
+class LinkedSending {
+  /// Speaks on the root page of [context], which outlives the form or the sheet that sends.
+  LinkedSending(BuildContext context)
+    : _container = ProviderScope.containerOf(context, listen: false),
+      _host = Navigator.of(context, rootNavigator: true);
+
+  final ProviderContainer _container;
+  final NavigatorState _host;
+
+  /// The commands of the business that was open first: the parcels stay with it.
+  late final LinkedDeliveryCommands commands = _container.read(linkedDeliveryCommandProvider);
 
   /// Sends those of [parcels] without an answer, and says what became of all.
-  Future<void> _send(List<LinkedParcel> parcels) async {
+  Future<void> send(List<LinkedParcel> parcels) async {
     if (parcels.isEmpty) return;
-    final LinkedDeliveryCommands commands = _commands ?? _container.read(linkedDeliveryCommandProvider);
-    _commands = commands;
     await commands.send(parcels);
     _container.invalidate(linkedInvoiceDeliveriesProvider);
     if (_host.mounted) _say(_host.context, parcels);
@@ -204,7 +215,7 @@ class LinkedDeliveryRun {
       action: SnackBarAction(
         key: const ValueKey('linked-delivery-again'),
         label: l10n.linkedDeliverySendAgain,
-        onPressed: () => _send(parcels),
+        onPressed: () => send(parcels),
       ),
     );
   }

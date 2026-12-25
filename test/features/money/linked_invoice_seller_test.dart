@@ -5,9 +5,13 @@
 import 'package:deskilo/core/demo/data/fake_billing_party_links.dart';
 import 'package:deskilo/features/money/domain/billing_party_link.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoice_month_flow.dart';
+import 'package:deskilo/features/money/presentation/invoicing/invoice_page.dart';
+import 'package:deskilo/features/money/presentation/widgets/invoice_detail_sheet.dart';
 import 'package:deskilo/features/money/presentation/widgets/linked_delivery.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
@@ -21,6 +25,33 @@ import '../../helpers/pump_app.dart';
 
 /// Lets the page come to rest.
 Future<void> _settle(WidgetTester tester) => tester.pumpAndSettle();
+
+/// Lets the futures and frames of one step finish.
+Future<void> _frames(WidgetTester tester) async {
+  for (var i = 0; i < 8; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
+/// A page whose button opens the sheet of [invoice].
+class _SheetOpener extends ConsumerWidget {
+  const _SheetOpener(this.invoice);
+
+  final Invoice invoice;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => Scaffold(
+    body: TextButton(
+      key: const ValueKey('open-sheet'),
+      onPressed: () => showInvoiceDetailSheet(
+        context,
+        ref: ref,
+        view: InvoiceDetailView(invoice: invoice, match: null, canIssue: true, isEu: false),
+      ),
+      child: const Text('Open'),
+    ),
+  );
+}
 
 void main() {
   late LinkedServer server;
@@ -220,6 +251,135 @@ void main() {
       expect(server.asked, isEmpty);
     });
   }
+
+  /// The page of the invoice [sale] of the linked customer, or of [customer], in the hands of a person with [rights].
+  Future<void> openInvoice(
+    WidgetTester tester,
+    double width, {
+    Invoice? sale,
+    List<BillingPartyLink>? links,
+    Set<WorkspacePermission> rights = const {WorkspacePermission.issueInvoices, WorkspacePermission.viewFinances},
+    Widget Function(Invoice)? page,
+  }) async {
+    final invoice = sale ?? soldTo('numa');
+    await pumpApp(
+      tester,
+      page?.call(invoice) ?? InvoicePage(invoiceId: invoice.id),
+      size: Size(width, 1400),
+      overrides: [
+        ...standardTestOverrides(money: DemoMoney()..invoices.add(invoice)),
+        myPermissionsProvider.overrideWithValue(rights),
+        linkedInvoiceRepositoryProvider.overrideWithValue(server),
+        billingPartyLinksProvider.overrideWith((ref, _) async => links ?? [linkTo('numa', 'Agence Numa')]),
+      ],
+    );
+    await _frames(tester);
+  }
+
+  /// Presses the control under [key], brought into sight first.
+  Future<void> press(WidgetTester tester, String key) async {
+    await tester.ensureVisible(find.byKey(ValueKey(key)));
+    await tester.tap(find.byKey(ValueKey(key)));
+    await _frames(tester);
+  }
+
+  /// That the opened invoice says nothing of a delivery and offers none.
+  Future<void> expectNothing(WidgetTester tester) async {
+    expect(find.textContaining('elivered'), findsNothing);
+    expect(find.text('Send again'), findsNothing);
+    if (find.byKey(const ValueKey('invoice-page-more')).evaluate().isEmpty) return;
+    await press(tester, 'invoice-page-more');
+    expect(find.byKey(const ValueKey('invoice-more-linked-send')), findsNothing);
+  }
+
+  final before = DateTime.utc(2026, 12, 5, 12);
+
+  for (final width in [390.0, 1440.0]) {
+    group('the opened invoice at $width', () {
+      testWidgets('says to whom it was delivered and since when, and nothing of what became of it there', (tester) async {
+        server.delivered['inv-1'] = DateTime.utc(2026, 12, 20, 12);
+        await openInvoice(tester, width);
+        final said = tester.widget<Text>(find.byKey(const ValueKey('linked-invoice-delivered'))).data!;
+        expect(said, startsWith('Delivered to Agence Numa · '));
+        expect(said, contains('20'));
+        expect(find.text('Send again'), findsNothing);
+      });
+
+      testWidgets('not delivered since the link, it is sent again and then says so', (tester) async {
+        server.answers['inv-1'] = [StateError('lost')];
+        await openInvoice(tester, width);
+        expect(find.text('Not delivered'), findsOneWidget);
+        await press(tester, 'linked-invoice-again');
+        await press(tester, 'linked-invoice-again');
+        expect(server.asked, hasLength(2));
+        expect(server.asked.toSet(), hasLength(1), reason: 'the same request, for the first answer was lost');
+        expect(find.byKey(const ValueKey('linked-invoice-delivered')), findsOneWidget);
+        expect(find.byKey(const ValueKey('linked-invoice-again')), findsNothing);
+      });
+
+      testWidgets('issued before the link it is sent from More, and is not called undelivered', (tester) async {
+        await openInvoice(tester, width, sale: soldTo('numa', issuedAt: before));
+        expect(find.text('Not delivered'), findsNothing);
+        await press(tester, 'invoice-page-more');
+        expect(find.text('Send to Agence Numa'), findsOneWidget);
+        await press(tester, 'invoice-more-linked-send');
+        expect(server.asked.map((a) => a.$1), ['inv-1']);
+        expect(find.byKey(const ValueKey('linked-invoice-delivered')), findsOneWidget);
+      });
+
+      testWidgets('cancelled, it has neither', (tester) async {
+        await openInvoice(tester, width, sale: soldTo('numa', voidedAt: DateTime.utc(2026, 12, 16)));
+        await expectNothing(tester);
+      });
+
+      testWidgets('of a customer without a link, or with two, it has neither', (tester) async {
+        await openInvoice(tester, width, links: [linkTo('numa', 'Agence Numa'), linkTo('numa', 'Bureau Nord')]);
+        await expectNothing(tester);
+      });
+
+      testWidgets('without the right to issue invoices it has neither', (tester) async {
+        await openInvoice(tester, width, rights: const {WorkspacePermission.viewFinances});
+        await expectNothing(tester);
+      });
+
+      testWidgets('on an older server it has neither', (tester) async {
+        server.older = true;
+        await openInvoice(tester, width);
+        await expectNothing(tester);
+      });
+
+      testWidgets('its sheet closes and sends, for either kind', (tester) async {
+        for (final (key, sale) in [
+          ('linked-invoice-again', soldTo('numa')),
+          ('linked-invoice-send', soldTo('numa', issuedAt: before)),
+        ]) {
+          server
+            ..asked.clear()
+            ..delivered.clear();
+          await openInvoice(tester, width, sale: sale, page: _SheetOpener.new);
+          await press(tester, 'open-sheet');
+          await press(tester, key);
+          expect(find.byKey(const ValueKey('invoice-detail-number')), findsNothing, reason: 'the sheet is closed');
+          expect(server.asked.map((a) => a.$1), ['inv-1']);
+          expect(find.text('Delivered to Agence Numa'), findsOneWidget);
+          await tester.pumpWidget(const SizedBox());
+        }
+      });
+    });
+  }
+
+  test('a draft has no standing with a linked business', () {
+    final draft = soldTo('numa', number: '');
+    expect(
+      linkedStandingOf(
+        draft,
+        links: {'numa': linkTo('numa', 'Agence Numa')},
+        deliveries: const {},
+        dayOf: (t) => DateTime(t.year, t.month, t.day),
+      ),
+      isNull,
+    );
+  });
 
   test('the Demo delivers to no customer with two confirmed links', () async {
     final demo = FakeLinkedInvoices(

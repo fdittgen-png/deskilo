@@ -16,18 +16,27 @@ class LinkedParcel {
   LinkedDeliveryState state = LinkedDeliveryState.unanswered;
 }
 
-/// Sends issued invoices to linked businesses.
+/// Sends issued invoices to linked businesses, and remembers those whose answer did not come.
 class LinkedDeliveryCommands {
   /// Sends through [_repository].
-  const LinkedDeliveryCommands(this._repository);
+  LinkedDeliveryCommands(this._repository);
 
   final LinkedInvoiceRepository _repository;
+
+  /// The parcels sent without an answer, by invoice.
+  final Map<String, LinkedParcel> _unanswered = {};
+
+  /// The invoice [invoiceId] to send to [business]: the parcel that has no answer yet, else a new one. So an invoice sent
+  /// again goes under the same request, wherever it is sent from.
+  LinkedParcel parcelOf(String invoiceId, String business) => _unanswered[invoiceId] ?? LinkedParcel(invoiceId, business);
 
   /// Sends those of [parcels] that have no answer yet, in turn; one that fails stops none.
   Future<void> send(List<LinkedParcel> parcels) async {
     for (final p in parcels.where((p) => p.state == LinkedDeliveryState.unanswered)) {
+      _unanswered[p.invoiceId] = p;
       try {
         p.state = await _repository.deliver(p.invoiceId, p.requestId);
+        if (p.state != LinkedDeliveryState.unanswered) _unanswered.remove(p.invoiceId);
       } on Object catch (e, st) {
         TraceLogger.instance.error('money', 'linked invoice not delivered', error: e, stackTrace: st);
       }
