@@ -8,6 +8,14 @@
   "@eInvoiceInboxIntro": {
     "description": "#2358 supplier e-invoice inbox"
   },
+  "eInvoiceInboxPageTitle": "Empfangene E-Rechnungen",
+  "@eInvoiceInboxPageTitle": {
+    "description": "title of the page with the received invoices alone, and of the door to it"
+  },
+  "eInvoiceInboxReadIntro": "E-Rechnungen, die Ihre Lieferanten Ihnen schicken. Wer Ausgaben genehmigt, ordnet sie zu oder lehnt sie ab.",
+  "@eInvoiceInboxReadIntro": {
+    "description": "above the received invoices, for somebody who reads them and does not decide on them"
+  },
   "eInvoiceInboxAdd": "Lieferantenrechnung hinzufügen (XML)",
   "@eInvoiceInboxAdd": {
     "description": "#2358 supplier e-invoice inbox"

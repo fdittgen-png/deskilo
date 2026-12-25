@@ -60,6 +60,7 @@ scripts/purchase_decision_race.sh
 scripts/credit_move_match_race.sh
 scripts/bank_refund_part_race.sh
 scripts/bank_line_spread_race.sh
+scripts/bank_line_entry_race.sh
 scripts/capability_state_race.sh
 scripts/stock_variant_race.sh
 scripts/stock_receipt_race.sh

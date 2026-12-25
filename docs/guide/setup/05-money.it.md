@@ -222,6 +222,35 @@ La schermata è [Identità legale e fatturazione elettronica](app:/legal-identit
 
 **Vedi anche:** [Regime IVA](help:user.money.vat.regime) · [La piattaforma di fatturazione elettronica](help:user.money.einvoice.overview) · [Tipo di organizzazione](help:user.money.legal.seller-kind)
 
+<!-- anchor: setup.money.einvoice-receive -->
+### Ricevere fatture elettroniche dai Suoi fornitori (Francia)
+
+**Destinatari:** Proprietario
+
+Da settembre 2026 un'azienda in Francia deve poter ricevere fatture elettroniche. Sceglie una piattaforma una sola volta, e le fatture arrivano da sole in DesKilo.
+
+**Prima di iniziare**
+
+Tenga pronti:
+
+- un conto della Sua azienda presso una piattaforma francese, con **ID client** e **Segreto client**;
+- il Suo **Numero di registrazione** nella Sua [identità legale](app:/legal-identity): dice se una fattura è indirizzata a Lei.
+
+**Passaggi**
+
+1. Attivi **Recapito delle fatture al cliente** in [Funzionalità](app:/features).
+2. Apra [Piattaforma di fatturazione elettronica](app:/einvoice-config), colleghi la Sua piattaforma e tocchi **Controlla la connessione** (veda [Ricevere le fatture elettroniche dei Suoi fornitori](help:user.money.einvoice.receive)).
+3. Verifichi che **Ricevi le fatture dei fornitori** sia attivo. Un'ora dopo, la riga sotto dice quando è stata interrogata la piattaforma l'ultima volta.
+4. Decida chi guarda le fatture che arrivano: quella persona ha bisogno dei permessi **Approvare le spese** e **Consultare le finanze dello spazio**.
+
+**Da sapere**
+
+- Ricevere non dipende dall'inviare: può ricevere fatture elettroniche prima di inviare la prima.
+- Un conto di prova serve per provare: da lì non arrivano fatture vere.
+- La ricezione funziona non appena il server della Sua azienda ha questa funzione.
+
+**Vedi anche:** [Fatture elettroniche ricevute](help:user.money.einvoice.received) · [Ricevere le fatture elettroniche dei Suoi fornitori](help:user.money.einvoice.receive)
+
 <!-- anchor: setup.money.invoicing -->
 ### Fatturare a mano o in automatico
 

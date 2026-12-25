@@ -222,6 +222,35 @@ La pantalla es [Identidad legal y facturación electrónica](app:/legal-identity
 
 **Véase también:** [Régimen de IVA](help:user.money.vat.regime) · [La plataforma de facturación electrónica](help:user.money.einvoice.overview) · [Tipo de organización](help:user.money.legal.seller-kind)
 
+<!-- anchor: setup.money.einvoice-receive -->
+### Recibir facturas electrónicas de sus proveedores (Francia)
+
+**Público:** Propietario
+
+Desde septiembre de 2026, una empresa en Francia debe poder recibir facturas electrónicas. Elige una plataforma una sola vez y las facturas llegan solas a DesKilo.
+
+**Antes de empezar**
+
+Tenga preparado:
+
+- una cuenta de su propia empresa en una plataforma francesa, con su **Identificador de cliente** y su **Secreto de cliente**;
+- su **Número de registro** en su [identidad legal](app:/legal-identity): indica si una factura está dirigida a usted.
+
+**Pasos**
+
+1. Active **Entrega de facturas al cliente** en [Funciones](app:/features).
+2. Abra [Plataforma de facturación electrónica](app:/einvoice-config), conecte su plataforma y pulse **Comprobar la conexión** (véase [Recibir las facturas electrónicas de sus proveedores](help:user.money.einvoice.receive)).
+3. Compruebe que **Recibir facturas de proveedores** está activado. Una hora después, la línea de debajo dice cuándo se preguntó a la plataforma por última vez.
+4. Decida quién mira las facturas que llegan: esa persona necesita los permisos **Aprobar gastos** y **Ver las finanzas del espacio**.
+
+**Conviene saber**
+
+- Recibir no depende de enviar: puede recibir facturas electrónicas antes de enviar la primera.
+- Una cuenta de prueba sirve para probar: por ella no llegan facturas reales.
+- La recepción funciona en cuanto el servidor de su empresa tiene esta función.
+
+**Véase también:** [Facturas electrónicas recibidas](help:user.money.einvoice.received) · [Recibir las facturas electrónicas de sus proveedores](help:user.money.einvoice.receive)
+
 <!-- anchor: setup.money.invoicing -->
 ### Facturar a mano o automáticamente
 

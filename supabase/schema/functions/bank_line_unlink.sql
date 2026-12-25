@@ -35,6 +35,9 @@ begin
   if v_link.id is null then
     raise exception 'this movement is attached to nothing' using errcode = 'DKB01';
   end if;
+  if p_kind = 'declared' and exists (select 1 from public.bank_line_receipts r where r.line_id = p_line_id) then
+    raise exception 'another customer''s payment stands beside this one: undo that first' using errcode = 'DKB04';
+  end if;
   insert into public.bank_line_unlinks (workspace_id, line_id, link_id, reason, request_id, actor_member_id)
   values (p_ws, p_line_id, v_link.id, v_reason, p_request_id, p_me)
   returning id into v_id;

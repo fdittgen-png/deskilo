@@ -207,7 +207,8 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/accessories': {_P.manageServices},
   '/payment-methods': {_P.manageIntegrations},
   '/payment-config': {_P.manageIntegrations},
-  '/einvoice-config': {_P.manageIntegrations},
+  // the platform's settings, or the received invoices alone (einvoice_page.dart)
+  '/einvoice-config': {_P.manageIntegrations, _P.viewFinances},
   '/settings/assistants': {_P.manageIntegrations},
   '/settings/assistant-setup': {_P.manageIntegrations},
   '/nfc-config': {_P.operateKiosk},
