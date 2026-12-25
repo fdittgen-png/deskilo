@@ -65861,6 +65861,10 @@
   "@sessionFeeBasisSession": {
     "description": "a choice: the fee is counted per session"
   },
+  "sessionFeeBasisShare": "Share of the worth",
+  "@sessionFeeBasisShare": {
+    "description": "how a fee is counted, as a choice: a share of what the class was worth"
+  },
   "sessionFeeBillAgain": "Make the bill again",
   "@sessionFeeBillAgain": {
     "description": "button: makes the bill of a confirmed statement again after it was rejected"
@@ -66112,6 +66116,30 @@
       }
     }
   },
+  "sessionFeeGapCurrency": "payments in another currency",
+  "@sessionFeeGapCurrency": {
+    "description": "in a list: what the worth of a class leaves out"
+  },
+  "sessionFeeGapMembership": "visits by membership",
+  "@sessionFeeGapMembership": {
+    "description": "in a list: what the worth of a class leaves out"
+  },
+  "sessionFeeGapNotInvoiced": "places not invoiced yet",
+  "@sessionFeeGapNotInvoiced": {
+    "description": "in a list: what the worth of a class waits for"
+  },
+  "sessionFeeGapOther": "something this version of the app cannot name",
+  "@sessionFeeGapOther": {
+    "description": "in a list: a gap a newer server names"
+  },
+  "sessionFeeGapToPay": "places still to be paid",
+  "@sessionFeeGapToPay": {
+    "description": "in a list: what the worth of a class waits for"
+  },
+  "sessionFeeGapUnreadable": "a sale that cannot be shared out over its classes",
+  "@sessionFeeGapUnreadable": {
+    "description": "in a list: what the worth of a class leaves out"
+  },
   "sessionFeeLabel": "What for",
   "@sessionFeeLabel": {
     "description": "field: what an adjustment or a correction is for"
@@ -66297,6 +66325,63 @@
   "@sessionFeeSettleTitle": {
     "description": "heading of the sessions that are not on the statement yet"
   },
+  "sessionFeeSettleWorth": "What it was worth is not known yet: {what}.",
+  "@sessionFeeSettleWorth": {
+    "description": "why a class waits: its fee is a share and its worth is not known yet",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeShare": "{share} of what the class was worth",
+  "@sessionFeeShare": {
+    "description": "the rate of a fee by share; {share} is a percentage with its sign",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeShareField": "Share",
+  "@sessionFeeShareField": {
+    "description": "the field for the share, in percent"
+  },
+  "sessionFeeShareHelper": "Of what the class was worth, VAT included. A class worth {worth} at {share} earns {fee}.",
+  "@sessionFeeShareHelper": {
+    "description": "below the share field: one worked example",
+    "placeholders": {
+      "worth": {
+        "type": "String"
+      },
+      "share": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeShareMissing": "Enter a percentage from 0 to 100, with up to two decimals.",
+  "@sessionFeeShareMissing": {
+    "description": "the share typed is none"
+  },
+  "sessionFeeShareOfWorth": "{share} of {worth}, VAT included",
+  "@sessionFeeShareOfWorth": {
+    "description": "on a line of a statement: the share and the amount it was reckoned from",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "worth": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeShareRead": "The teacher sees on their statement what each of these classes was worth.",
+  "@sessionFeeShareRead": {
+    "description": "below the share field: what the teacher will read when a share is chosen"
+  },
   "sessionFeeStandingApproved": "Confirmed, bill approved",
   "@sessionFeeStandingApproved": {
     "description": "the state of a confirmed statement whose bill is approved"
@@ -66369,6 +66454,61 @@
   "sessionFeeUpdate": "Bring up to date",
   "@sessionFeeUpdate": {
     "description": "button: brings a proposed statement to what the sessions and fees say now"
+  },
+  "sessionFeeWorthHint": "Their statement is confirmed and stays as it is. Nothing is corrected until you take a difference over.",
+  "@sessionFeeWorthHint": {
+    "description": "below sessionFeeWorthTitle"
+  },
+  "sessionFeeWorthLabel": "The class was worth {now} instead of {then}",
+  "@sessionFeeWorthLabel": {
+    "description": "the wording filled in for the correction; at most 120 characters",
+    "placeholders": {
+      "then": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeWorthSettled": "This class no longer needs a correction.",
+  "@sessionFeeWorthSettled": {
+    "description": "on the correction sheet: the class was settled elsewhere meanwhile"
+  },
+  "sessionFeeWorthTake": "Take the difference over",
+  "@sessionFeeWorthTake": {
+    "description": "opens the correction, filled in"
+  },
+  "sessionFeeWorthThenNow": "Worth {then} then, {now} now. Fee {paid} then, {fee} now.",
+  "@sessionFeeWorthThenNow": {
+    "description": "one class whose worth changed: both worths and both fees",
+    "placeholders": {
+      "then": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      },
+      "paid": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeWorthTitle": "Classes whose worth changed",
+  "@sessionFeeWorthTitle": {
+    "description": "above the confirmed classes whose worth changed since"
+  },
+  "sessionFeeWorthWithout": "Not in it: {what}",
+  "@sessionFeeWorthWithout": {
+    "description": "on a line of a statement: what the worth leaves out; {what} is a list of the names below",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
   },
   "sessionFeesEmpty": "No teacher is engaged through a supplier yet. Say so in the teacher’s record, under how the person works for you.",
   "@sessionFeesEmpty": {

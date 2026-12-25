@@ -224,7 +224,7 @@ do $$ declare v text; e uuid; begin
   perform pg_temp.ask(4, 'book_session_once', 1304, pg_temp.u(705)::text, pg_temp.u(204)::text);
 end $$;
 create function pg_temp.old_shares() returns text language sql as $f$
-  select string_agg(a.kind || ' ' || a.basis || ' ' || a.amount_minor, ', ' order by a.written_at, a.kind desc) from public.session_sale_allocations a
+  select string_agg(a.kind || ' ' || a.basis || ' ' || a.amount_minor, ', ' order by a.ord) from public.session_sale_allocations a
     join public.session_bookings b on b.id = a.booking_id where b.member_id = pg_temp.u(204) and a.session_id in (pg_temp.u(704), pg_temp.u(705)) $f$;
 create function pg_temp.of_old(p_class int) returns bigint language sql as $f$ select pg_temp.worth(4, p_class) $f$;
 select is(pg_temp.of_old(704) || ' ' || pg_temp.of_old(705), '4000 1000', 'as it is written while it happens: 40.00, then half of the 20.00 left');

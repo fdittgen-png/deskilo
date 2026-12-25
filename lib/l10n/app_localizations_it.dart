@@ -50409,6 +50409,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionFeeBasisSession => 'Per sessione';
 
   @override
+  String get sessionFeeBasisShare => 'Quota del valore';
+
+  @override
   String get sessionFeeBillAgain => 'Crea di nuovo il documento';
 
   @override
@@ -50580,6 +50583,26 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get sessionFeeGapCurrency => 'pagamenti in un’altra valuta';
+
+  @override
+  String get sessionFeeGapMembership => 'presenze con abbonamento';
+
+  @override
+  String get sessionFeeGapNotInvoiced => 'posti non ancora fatturati';
+
+  @override
+  String get sessionFeeGapOther =>
+      'qualcosa che questa versione dell’app non sa indicare';
+
+  @override
+  String get sessionFeeGapToPay => 'posti ancora da pagare';
+
+  @override
+  String get sessionFeeGapUnreadable =>
+      'una vendita che non si può ripartire tra le sue sessioni';
+
+  @override
   String get sessionFeeLabel => 'Motivo';
 
   @override
@@ -50715,6 +50738,37 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionFeeSettleTitle => 'Sessioni da definire';
 
   @override
+  String sessionFeeSettleWorth(String what) {
+    return 'Il valore non è ancora noto: $what.';
+  }
+
+  @override
+  String sessionFeeShare(String share) {
+    return '$share del valore della sessione';
+  }
+
+  @override
+  String get sessionFeeShareField => 'Quota';
+
+  @override
+  String sessionFeeShareHelper(String worth, String share, String fee) {
+    return 'Del valore della sessione, IVA inclusa. Una sessione del valore di $worth al $share dà un compenso di $fee.';
+  }
+
+  @override
+  String get sessionFeeShareMissing =>
+      'Inserisca una percentuale da 0 a 100, con al massimo due decimali.';
+
+  @override
+  String sessionFeeShareOfWorth(String share, String worth) {
+    return '$share di $worth, IVA inclusa';
+  }
+
+  @override
+  String get sessionFeeShareRead =>
+      'L’insegnante vede sul proprio rendiconto il valore di ciascuna di queste sessioni.';
+
+  @override
   String get sessionFeeStandingApproved => 'Confermato, documento approvato';
 
   @override
@@ -50772,6 +50826,40 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionFeeUpdate => 'Aggiorna';
+
+  @override
+  String get sessionFeeWorthHint =>
+      'Il loro rendiconto è confermato e resta com’è. Nulla viene corretto finché Lei non riporta una differenza.';
+
+  @override
+  String sessionFeeWorthLabel(String then, String now) {
+    return 'La sessione valeva $now invece di $then';
+  }
+
+  @override
+  String get sessionFeeWorthSettled =>
+      'Questa sessione non ha più bisogno di correzione.';
+
+  @override
+  String get sessionFeeWorthTake => 'Riporta la differenza';
+
+  @override
+  String sessionFeeWorthThenNow(
+    String then,
+    String now,
+    String paid,
+    String fee,
+  ) {
+    return 'Valore allora $then, ora $now. Compenso allora $paid, ora $fee.';
+  }
+
+  @override
+  String get sessionFeeWorthTitle => 'Sessioni con valore cambiato';
+
+  @override
+  String sessionFeeWorthWithout(String what) {
+    return 'Non compreso: $what';
+  }
 
   @override
   String get sessionFeesEmpty =>

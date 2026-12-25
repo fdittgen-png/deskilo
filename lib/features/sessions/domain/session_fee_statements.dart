@@ -8,6 +8,7 @@ import 'package:meta/meta.dart';
 
 import 'practitioner_engagements.dart' show EngagementKind;
 import 'session_fee_rules.dart';
+import 'session_fee_worth.dart';
 
 /// What a line of a statement is about.
 enum FeeLineKind {
@@ -53,6 +54,9 @@ class SessionFeeLine {
     this.lateCancelled = 0,
     this.basis,
     this.rateMinor,
+    this.sharePoints,
+    this.worthMinor,
+    this.worthMissing = const [],
     this.label,
     this.correctsLineId,
   });
@@ -78,6 +82,9 @@ class SessionFeeLine {
       lateCancelled: r.intOrNull('late_cancelled') ?? 0,
       basis: FeeBasis.of(r.stringOrNull('basis')),
       rateMinor: r.intOrNull('rate_minor'),
+      sharePoints: r.intOrNull('share_points'),
+      worthMinor: r.intOrNull('worth_minor'),
+      worthMissing: FeeWorthGap.read(r),
       feeMinor: r.integer('fee_minor'),
       label: r.stringOrNull('label'),
       correctsLineId: r.stringOrNull('corrects_line_id'),
@@ -107,6 +114,15 @@ class SessionFeeLine {
   final int lateCancelled;
   final FeeBasis? basis;
   final int? rateMinor;
+
+  /// The share the fee was reckoned with, in hundredths of a percent; null for another basis.
+  final int? sharePoints;
+
+  /// What the class was worth, VAT included, when the line or the correction was made.
+  final int? worthMinor;
+
+  /// What is not in [worthMinor] and never will be by itself.
+  final List<FeeWorthGap> worthMissing;
   final int feeMinor;
 
   /// What an adjustment or a correction is for.
@@ -124,6 +140,9 @@ enum FeeSettleReason {
 
   /// Its attendance is not closed.
   notClosed('not_closed'),
+
+  /// Its fee is a share, and what the class was worth is not known yet.
+  worthOpen('worth_open'),
 
   /// A reason this app does not know.
   other('');
@@ -153,6 +172,7 @@ class FeeSessionToSettle {
     this.engagementId,
     this.minutes = 0,
     this.choices = const [],
+    this.worthMissing = const [],
   });
 
   /// Reads one entry of a statement's `to_settle`.
@@ -170,6 +190,7 @@ class FeeSessionToSettle {
       startsAt: r.dateTime('starts_at'),
       minutes: r.intOrNull('minutes') ?? 0,
       reason: FeeSettleReason.of(r.stringOrNull('reason')),
+      worthMissing: FeeWorthGap.read(r),
       choices: [
         if (r.raw('choices') != null)
           for (final c in r.list('choices'))
@@ -195,6 +216,9 @@ class FeeSessionToSettle {
 
   /// The engagements the session may have been given under; empty unless one is missing.
   final List<({String id, EngagementKind kind})> choices;
+
+  /// What the worth waits for, or never holds; empty unless the worth is open.
+  final List<FeeWorthGap> worthMissing;
 }
 
 /// A bill as a statement shows it.
@@ -253,6 +277,7 @@ class SessionFeeStatement {
     required this.totalMinor,
     this.confirmedAt,
     this.toSettle = const [],
+    this.worthChanged = const [],
     this.document,
     this.generated = false,
     this.invoice,
@@ -278,6 +303,11 @@ class SessionFeeStatement {
       lines: [for (final l in r.list('lines')) SessionFeeLine.fromJson(l)],
       totalMinor: r.integer('total_minor'),
       toSettle: [for (final s in r.list('to_settle')) FeeSessionToSettle.fromJson(s)],
+      worthChanged: [
+        // a server before the shares names none
+        if (r.raw('worth_changed') != null)
+          for (final c in r.list('worth_changed')) FeeWorthChange.fromJson(c),
+      ],
       document: document == null ? null : SessionFeeBill.fromJson(document),
       generated: r.objectOrNull('document')?.stringOrNull('origin') == 'generated',
       invoice: invoice == null ? null : SessionFeeBill.fromJson(invoice),
@@ -304,6 +334,9 @@ class SessionFeeStatement {
   final List<SessionFeeLine> lines;
   final int totalMinor;
   final List<FeeSessionToSettle> toSettle;
+
+  /// The classes confirmed before whose worth changed since; none on a confirmed statement.
+  final List<FeeWorthChange> worthChanged;
 
   /// The bill the fees are owed by; null while there is none.
   final SessionFeeBill? document;

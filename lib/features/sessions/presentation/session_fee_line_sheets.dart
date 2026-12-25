@@ -4,15 +4,19 @@
 // confirmed before. A sheet stays open with what was typed when the statement moved on or no answer came.
 import 'package:flutter/material.dart';
 
+import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../l10n/app_localizations.dart';
 import '../domain/session_fee_changes.dart';
 import '../domain/session_fee_port.dart';
 import '../domain/session_fee_statements.dart';
+import '../domain/session_fee_worth.dart';
 import 'session_fee_moved.dart';
 import 'session_fee_words.dart';
+import 'session_fee_worth_changed.dart';
 
 const _label = 'feeLabel';
 const _amount = 'feeLineAmount';
@@ -95,19 +99,22 @@ Future<bool> showFeeAdjustmentSheet(
 }
 
 /// Asks what a session confirmed before should have been paid; [confirmed] are the sessions it may be, the latest first.
-/// [write] and [moved] as for an adjustment.
+/// [write] and [moved] as for an adjustment. With [taken] the sheet takes over the changed worth of one class, filled in: it
+/// answers that change as the statement read last names it, null once it names none.
 Future<bool> showFeeCorrectionSheet(
   BuildContext context, {
   required String currency,
   required List<SessionFeeLine> confirmed,
   required Future<String?> Function(FeeLineChange change) write,
   required FeeStatementChanges? Function() moved,
+  FeeWorthChange? Function()? taken,
 }) {
   final l10n = context.l10n;
   final save = MaterialLocalizations.of(context).saveButtonLabel;
   final format = appFormatOf(context);
-  final fields = FormControllers({_label: '', _amount: ''});
-  String? line;
+  final taking = _TakenWorth(l10n, format, currency, taken);
+  final fields = FormControllers({_label: taking.wording, _amount: taking.fee});
+  String? line = taking.shown?.lineId;
   int? minor() => fields.text(_amount).trim().isEmpty
       ? null
       : format.readAmount(fields.text(_amount), currency: currency, allowNegative: false).minor;
@@ -122,26 +129,44 @@ Future<bool> showFeeCorrectionSheet(
       onDispose: fields.dispose,
       validate: () => {
         if (line == null) _session: l10n.sessionFeeCorrectSessionMissing,
-        if (minor() == null) _amount: l10n.sessionFeeCorrectFeeMissing,
+        if (taking.settled)
+          _amount: l10n.sessionFeeWorthSettled
+        else if (minor() == null)
+          _amount: l10n.sessionFeeCorrectFeeMissing,
         if (fields.text(_label).trim().isEmpty) _label: l10n.sessionFeeLabelMissing,
       },
-      onSubmit: () => write(CorrectionChange(lineId: line!, feeMinor: minor()!, label: fields.text(_label).trim())),
+      onSubmit: () async {
+        final undone = await write(
+          CorrectionChange(
+            lineId: line!,
+            feeMinor: minor()!,
+            label: fields.text(_label).trim(),
+            worthMinor: taking.shown?.worthNow,
+          ),
+        );
+        if (undone != null && moved() != null) taking.goOn(fields);
+        return undone;
+      },
       builder: (context, refresh) => [
         if (moved() case final changes?) ...[FeeMovedBanner(changes: changes, currency: currency), const FormGap()],
         Text(l10n.sessionFeeCorrectHint),
         const FormGap(),
-        AppDropdownField<String>(
-          key: const ValueKey('fee-correct-session'),
-          fieldKey: _session,
-          label: l10n.sessionFeeCorrectSession,
-          value: line,
-          items: [for (final l in confirmed) (l.id, named(l))],
-          itemKey: (id) => ValueKey('fee-correct-session-$id'),
-          onChanged: (id) {
-            line = id;
-            refresh();
-          },
-        ),
+        if (taking.shown case final change?) ...[
+          Text(feeWorthClassName(format, change)),
+          Text(feeWorthThenNow(l10n, format, change, currency), key: const ValueKey('fee-correct-worth')),
+        ] else
+          AppDropdownField<String>(
+            key: const ValueKey('fee-correct-session'),
+            fieldKey: _session,
+            label: l10n.sessionFeeCorrectSession,
+            value: line,
+            items: [for (final l in confirmed) (l.id, named(l))],
+            itemKey: (id) => ValueKey('fee-correct-session-$id'),
+            onChanged: (id) {
+              line = id;
+              refresh();
+            },
+          ),
         const FormGap(),
         AppAmountField(
           key: const ValueKey('fee-correct-amount'),
@@ -163,4 +188,47 @@ Future<bool> showFeeCorrectionSheet(
       ],
     ),
   );
+}
+
+/// The changed worth a correction sheet takes over: what it is filled in with, and what it goes on with when the worth changed
+/// once more. Without one the sheet is filled in by hand.
+class _TakenWorth {
+  _TakenWorth(this.l10n, this.format, this.currency, this._latest) : shown = _latest?.call();
+
+  final AppLocalizations l10n;
+  final AppFormat format;
+  final String currency;
+
+  /// The change as the statement read last names it.
+  final FeeWorthChange? Function()? _latest;
+
+  /// The change the sheet shows; null when it takes none over.
+  FeeWorthChange? shown;
+
+  /// Whether the statement read last names the class no more.
+  bool settled = false;
+
+  /// The fee the worth earns, as the field takes it.
+  String get fee =>
+      shown == null ? '' : amountInputText(shown!.feeNow, currency: currency, locale: format.locale);
+
+  /// What the correction is for.
+  String get wording => shown == null
+      ? ''
+      : l10n.sessionFeeWorthLabel(
+          format.money(shown!.worthThen, currency: currency),
+          format.money(shown!.worthNow, currency: currency),
+        );
+
+  /// Goes on with the worth of now in place of the one that was refused; wording a person wrote stays.
+  void goOn(FormControllers fields) {
+    if (_latest == null) return;
+    final now = _latest();
+    settled = now == null;
+    if (now == null) return;
+    final untouched = fields.text(_label) == wording;
+    shown = now;
+    if (untouched) fields[_label].text = wording;
+    fields[_amount].text = fee;
+  }
 }

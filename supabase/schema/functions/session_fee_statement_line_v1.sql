@@ -16,6 +16,8 @@ declare
   v_amount bigint;
   v_teacher uuid := nullif(p_line ->> 'practitioner_id', '')::uuid;
   v_teachers uuid[];
+  v_worth bigint;
+  v_replaced boolean;
 begin
   v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'fee_line', v_digest);
   if v_done is not null then return v_done; end if;
@@ -51,18 +53,28 @@ begin
                   where l.corrects_line_id = c.id and x.state = 'proposed' and x.id <> t.id) then
         perform public.refuse('DKO18', '{"reason": "corrected_elsewhere"}'::jsonb, 'another proposed statement corrects this session');
       end if;
+      if c.basis = 'share' then
+        v_worth := public.session_fee_worth(c.session_id, t.currency);
+        -- the amount was reckoned from a worth that is no longer the one of now
+        if p_line ->> 'worth_minor' <> v_worth::text then
+          raise exception 'the worth of the session changed since it was read' using errcode = 'DK409',
+                detail = jsonb_build_object('revision', t.revision, 'reason', 'lines_changed')::text;
+        end if;
+      end if;
       -- what was confirmed for the session so far, its earlier corrections with it
       v_amount := v_amount - c.fee_minor - coalesce((
         select sum(l.fee_minor) from public.session_fee_lines l join public.session_fee_statements x on x.id = l.statement_id
          where l.corrects_line_id = c.id and x.state = 'confirmed'), 0);
       delete from public.session_fee_lines l where l.statement_id = t.id and l.corrects_line_id = c.id;
-      if v_amount = 0 then
+      v_replaced := found;
+      -- a worth that is again what was paid for takes the correction off
+      if v_amount = 0 and not (v_replaced and v_worth is not null) then
         perform public.refuse('DKO18', '{"reason": "nothing_to_correct"}'::jsonb, 'the session is already paid that amount');
       end if;
       insert into public.session_fee_lines (workspace_id, statement_id, kind, session_id, practitioner_id, engagement_id, service_id,
-        day, starts_at, minutes, fee_minor, label, corrects_line_id)
-      values (t.workspace_id, t.id, 'correction', c.session_id, c.practitioner_id, c.engagement_id, c.service_id,
-        c.day, c.starts_at, c.minutes, v_amount, v_label, c.id);
+        day, starts_at, minutes, fee_minor, label, corrects_line_id, worth_minor)
+      select t.workspace_id, t.id, 'correction', c.session_id, c.practitioner_id, c.engagement_id, c.service_id,
+        c.day, c.starts_at, c.minutes, v_amount, v_label, c.id, v_worth where v_amount <> 0;
     elsif p_line ->> 'kind' = 'adjustment' then
       v_amount := case when p_line ->> 'amount_minor' ~ '^-?[0-9]{1,9}$' then (p_line ->> 'amount_minor')::bigint end;
       if coalesce(v_amount, 0) = 0 then
