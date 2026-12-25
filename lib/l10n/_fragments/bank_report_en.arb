@@ -17,6 +17,15 @@
       }
     }
   },
+  "bankReportToClarify": "To clarify ({count, plural, one{{count}} other{{count}}})",
+  "@bankReportToClarify": {
+    "description": "Heading in the report of a bank statement and in the list of its movements: the open movements nobody can explain yet, with their number.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "bankReportOpen": "Open ({count, plural, one{{count}} other{{count}}})",
   "@bankReportOpen": {
     "description": "Heading in the report of a bank statement: the movements still open, with their number.",

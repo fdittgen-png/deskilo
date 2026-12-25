@@ -6,14 +6,20 @@ import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/privacy/recording_providers.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
+import 'package:deskilo/features/money/domain/expense_category.dart';
 import 'package:deskilo/features/money/presentation/widgets/bank_lines_sheet.dart';
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart';
+import 'package:deskilo/features/money/providers/expense_category_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+/// The business whose bank it is.
+const _workspace = Workspace(id: 'ws-1', name: 'Space', countryCode: 'FR', currencyCode: 'EUR', timezone: 'Europe/Paris', inviteCode: 'x');
 
 /// An open invoice of [total] cents of [customer], issued on [day] of October.
 Invoice spreadInvoice(String number, int total, String customer, {int day = 20}) => Invoice(
@@ -39,20 +45,30 @@ Finder spreadKey(String k) => find.byKey(ValueKey(k));
 
 /// The page of the statement, the bank of the Demo behind it, and what a person does there.
 class SpreadBank {
-  SpreadBank(this.tester);
+  SpreadBank(this.tester, {this.makeBank = _plainBank});
 
   final WidgetTester tester;
+
+  /// Makes the bank of the Demo the page works on: a test gives one whose answers get lost.
+  final FakeBankStatementRepository Function(DemoMoney money, DateTime today) makeBank;
+
+  static FakeBankStatementRepository _plainBank(DemoMoney money, DateTime today) =>
+      FakeBankStatementRepository(money: money, today: today);
+
   late final FakeBankStatementRepository bank;
   late final String _statementId;
 
   /// Shows the page over [invoices] on a screen of [size]: at the desk with both [panes], [filmed] as a recording
-  /// shows it, with text [scale] times as large. [before] acts on the movement before the page reads it.
+  /// shows it, with text [scale] times as large, in [locale]. [before] acts on the movement before the page reads it;
+  /// the business files its costs under [categories].
   Future<void> open(
     List<Invoice> invoices, {
     Size size = const Size(1200, 2400),
     bool panes = false,
     bool filmed = false,
     double scale = 1,
+    Locale? locale,
+    List<ExpenseCategory> categories = const [],
     Future<void> Function(FakeBankStatementRepository bank, String lineId)? before,
   }) async {
     tester.view
@@ -60,7 +76,7 @@ class SpreadBank {
       ..devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final money = DemoMoney()..invoices.addAll(invoices);
-    bank = FakeBankStatementRepository(money: money, today: DateTime.utc(2026, 10, 26));
+    bank = makeBank(money, DateTime.utc(2026, 10, 26))..entryCategories = (() async => categories);
     final result = await bank.importStatement(
       'ws-1',
       statement: BankStatement(
@@ -90,11 +106,14 @@ class SpreadBank {
       ProviderScope(
         overrides: [
           bankStatementRepositoryProvider.overrideWithValue(bank),
+          currentWorkspaceProvider.overrideWith((ref) async => _workspace),
+          expenseCategoriesProvider.overrideWith((ref, _) async => categories),
           if (filmed) recordingPrivacyProvider.overrideWithValue(true),
           invoicesProvider.overrideWith((ref) async => [...invoices]),
           invoiceMatchesProvider.overrideWith((ref) async => {...money.invoiceMatchesStore}),
         ],
         child: MaterialApp(
+          locale: locale,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           builder: (context, page) => MediaQuery(

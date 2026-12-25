@@ -19,9 +19,9 @@ import 'package:deskilo/features/money/application/bank_import_commands.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
-import 'package:deskilo/features/money/presentation/widgets/bank_line_decisions.dart';
 import 'package:deskilo/features/money/presentation/widgets/bank_lines_sheet.dart';
 import 'package:deskilo/features/money/presentation/widgets/bank_payer_dialog.dart';
+import 'package:deskilo/features/money/presentation/widgets/bank_recorded_dialog.dart';
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart';
 import 'package:deskilo/features/money/providers/billing_customer_names.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
@@ -272,6 +272,7 @@ void main() {
       );
       bank.memberName = (id) => id == 'c-1' ? 'Studio Lumière' : '';
       await tapLine(tester, 1);
+      await press(tester, find.byKey(const ValueKey('bank-not-invoice')));
       await press(tester, find.byKey(const ValueKey('bank-match-as-payment')));
       await tester.enterText(find.byKey(const ValueKey('bank-payer-search')), 'studio lum');
       await tester.pump();
@@ -288,6 +289,9 @@ void main() {
     testWidgets('money in becomes the customer\'s payment, then is taken back', (tester) async {
       await pump(tester);
       await tapLine(tester, 1);
+      await tester.tap(find.byKey(const ValueKey('bank-not-invoice')));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
       await tester.tap(find.byKey(const ValueKey('bank-match-as-payment')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('bank-payer-confirm')));

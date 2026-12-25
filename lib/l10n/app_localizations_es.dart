@@ -3786,6 +3786,83 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankDetachTitle => '¿Separar del pago declarado?';
 
   @override
+  String bankEndsBook(String amount, String what) {
+    return 'Contabilizar $amount como $what';
+  }
+
+  @override
+  String get bankEndsCost => 'Comisión bancaria u otro gasto';
+
+  @override
+  String get bankEndsIncomeVat => 'Un ingreso con IVA necesita una factura.';
+
+  @override
+  String get bankEndsOther => 'O es otra cosa';
+
+  @override
+  String get bankEndsSecondPerson =>
+      'Un gasto de este importe debe aprobarlo una segunda persona. No se ha contabilizado nada. Regístrelo como factura: una factura puede esperar su aprobación.';
+
+  @override
+  String get bankEntryIncome => 'Intereses u otro ingreso';
+
+  @override
+  String get bankEntryUndoBody =>
+      'Un asiento contrario del mismo día lo retira de la contabilidad, y el movimiento vuelve a estar pendiente. Ambos asientos y el motivo quedan registrados.';
+
+  @override
+  String get bankEntryUndoReasonRequired => 'Indique por qué se deshace.';
+
+  @override
+  String bankEntryUndoTitle(String amount, String what) {
+    return '¿Deshacer $amount como $what?';
+  }
+
+  @override
+  String bankEntryUndoTooltip(String what) {
+    return 'Deshacer $what';
+  }
+
+  @override
+  String get bankEntryUndone =>
+      'Deshecho. El movimiento vuelve a estar pendiente.';
+
+  @override
+  String bankFeeBookedNotPaid(String why) {
+    return 'La comisión está contabilizada. Las facturas aún no están pagadas. $why';
+  }
+
+  @override
+  String bankFeeKept(String amount) {
+    return 'El banco retuvo una comisión de $amount';
+  }
+
+  @override
+  String get bankFeeLineChanged =>
+      'El movimiento ha cambiado entretanto. Revíselo de nuevo tal como está ahora.';
+
+  @override
+  String get bankFeeNotPaidReason => 'Las facturas no se pagaron';
+
+  @override
+  String bankFeePay(int count, String fee, String what) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pagar $count facturas · contabilizar $fee como $what',
+      one: 'Pagar $count factura · contabilizar $fee como $what',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankFeeSecondPerson =>
+      'Una comisión de este importe debe aprobarla una segunda persona. No se ha contabilizado ni pagado nada. Sin la comisión, las facturas pueden pagarse en parte.';
+
+  @override
+  String get bankFeeTakeBack => 'Anular la comisión';
+
+  @override
   String bankFileSaid(String file, String message) {
     return '$file: $message';
   }
@@ -3878,6 +3955,21 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String bankLastTime(String day, String what) {
+    return 'Como la última vez ($day): $what';
+  }
+
+  @override
+  String bankLastTimeRetired(String day, String what) {
+    return 'La última vez ($day): $what. Esta categoría ya no se usa: elija otra.';
+  }
+
+  @override
+  String bankLastTimeSetAside(String amount, String what) {
+    return 'Apartar $amount como $what';
+  }
+
+  @override
   String bankLineAllocated(int count, String allocated, String credit) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -3898,6 +3990,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bankLineBillAwaiting => 'Factura pendiente de aprobación';
+
+  @override
+  String bankLineBookedAs(String what) {
+    return 'Contabilizado como $what';
+  }
 
   @override
   String bankLineCameBack(String day) {
@@ -4009,6 +4106,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String bankLineToClarify(String note) {
+    return 'Por aclarar: $note';
+  }
+
+  @override
   String get bankMarkAmount => 'importe igual';
 
   @override
@@ -4071,6 +4173,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String bankMatchTitle(String amount) {
     return 'Conciliar $amount';
   }
+
+  @override
+  String get bankNotInvoice => 'No es una factura';
 
   @override
   String get bankNoticeMap => 'Asignar sus movimientos';
@@ -4556,6 +4661,17 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String bankReportToClarify(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count',
+      one: '$count',
+    );
+    return 'Por aclarar ($_temp0)';
+  }
+
+  @override
   String get bankReturnBody =>
       'Este ingreso puede devolver un pago salido de la misma cuenta. Confirmado, cada pago hecho por la salida se anula con su motivo, una factura que pagó vuelve a estar pendiente y ambos movimientos se nombran entre sí. Reabrir uno reabre ambos; los pagos siguen anulados.';
 
@@ -4711,7 +4827,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bankSetAsideBody =>
-      'Un movimiento apartado no necesita conciliarse. No se registra nada: ni gasto, ni traspaso entre cuentas, nada en los libros.';
+      'Un movimiento apartado no necesita conciliarse; uno por aclarar sigue pendiente. No se registra nada: ni gasto, ni traspaso entre cuentas, nada en los libros.';
 
   @override
   String get bankSetAsideKindBankFee => 'Comisión bancaria';
@@ -4733,6 +4849,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bankSetAsideKindTax => 'Impuesto';
+
+  @override
+  String get bankSetAsideKindToClarify => 'Por aclarar';
 
   @override
   String get bankSetAsideNoteLabel => 'Nota';
@@ -5328,7 +5447,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get biContributionNotProfit =>
-      'No es un beneficio: no incluye amortizaciones, nóminas ni gastos bancarios.';
+      'No es un beneficio: no incluye amortizaciones ni nóminas, y solo los gastos bancarios que haya registrado.';
 
   @override
   String get biContributionTitle =>
@@ -44837,6 +44956,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un justificante nunca se modifica ni se elimina: registre una corrección en su lugar.';
 
   @override
+  String get refusalBankFeeNeeded =>
+      'Los pagos o el ingreso de este movimiento necesitan esta comisión: deshaga primero uno de ellos. No se cambió nada.';
+
+  @override
   String get refusalBankFileRefused =>
       'El servidor rechazó el extracto entero (demasiado grande, demasiados movimientos o varias monedas). No se ha importado nada.';
 
@@ -49834,7 +49957,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get searchWordsFunctionBadgeSignIn => 'tarjeta, llave, acceso';
 
   @override
-  String get searchWordsFunctionBankImport => 'cuenta bancaria, transferencia';
+  String get searchWordsFunctionBankImport =>
+      'cuenta bancaria, transferencia, comisión bancaria, gastos bancarios, comisión de la tarjeta, datáfono, intereses, por aclarar, pago sin identificar';
 
   @override
   String get searchWordsFunctionBillingCustomers =>

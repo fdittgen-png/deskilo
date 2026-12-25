@@ -3748,6 +3748,82 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankDetachTitle => 'Detach from the declared payment?';
 
   @override
+  String bankEndsBook(String amount, String what) {
+    return 'Book $amount as $what';
+  }
+
+  @override
+  String get bankEndsCost => 'Bank charge or other cost';
+
+  @override
+  String get bankEndsIncomeVat => 'An income with VAT needs an invoice.';
+
+  @override
+  String get bankEndsOther => 'Or it is something else';
+
+  @override
+  String get bankEndsSecondPerson =>
+      'A second person must approve a cost of this amount. Nothing was booked. Record it as a bill: a bill can wait for its approval.';
+
+  @override
+  String get bankEntryIncome => 'Interest or other income';
+
+  @override
+  String get bankEntryUndoBody =>
+      'A counter-entry of the same day takes it out of the books, and the movement is to do again. Both entries and the reason stay on record.';
+
+  @override
+  String get bankEntryUndoReasonRequired => 'Say why it is undone.';
+
+  @override
+  String bankEntryUndoTitle(String amount, String what) {
+    return 'Undo $amount as $what?';
+  }
+
+  @override
+  String bankEntryUndoTooltip(String what) {
+    return 'Undo $what';
+  }
+
+  @override
+  String get bankEntryUndone => 'Undone. The movement is to do again.';
+
+  @override
+  String bankFeeBookedNotPaid(String why) {
+    return 'The fee is booked. The invoices are not paid yet. $why';
+  }
+
+  @override
+  String bankFeeKept(String amount) {
+    return 'The bank kept a fee of $amount';
+  }
+
+  @override
+  String get bankFeeLineChanged =>
+      'The movement has changed meanwhile. Review it again as it is now.';
+
+  @override
+  String get bankFeeNotPaidReason => 'The invoices were not paid';
+
+  @override
+  String bankFeePay(int count, String fee, String what) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pay $count invoices · book $fee as $what',
+      one: 'Pay $count invoice · book $fee as $what',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankFeeSecondPerson =>
+      'A second person must approve a fee of this amount. Nothing was booked or paid. Without the fee the invoices can be paid in part.';
+
+  @override
+  String get bankFeeTakeBack => 'Take the fee back';
+
+  @override
   String bankFileSaid(String file, String message) {
     return '$file: $message';
   }
@@ -3840,6 +3916,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String bankLastTime(String day, String what) {
+    return 'As last time ($day): $what';
+  }
+
+  @override
+  String bankLastTimeRetired(String day, String what) {
+    return 'Last time ($day): $what. This category is no longer in use: choose another one.';
+  }
+
+  @override
+  String bankLastTimeSetAside(String amount, String what) {
+    return 'Set aside $amount as $what';
+  }
+
+  @override
   String bankLineAllocated(int count, String allocated, String credit) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -3860,6 +3951,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankLineBillAwaiting => 'Bill awaiting approval';
+
+  @override
+  String bankLineBookedAs(String what) {
+    return 'Booked as $what';
+  }
 
   @override
   String bankLineCameBack(String day) {
@@ -3971,6 +4067,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String bankLineToClarify(String note) {
+    return 'To clarify: $note';
+  }
+
+  @override
   String get bankMarkAmount => 'amount equal';
 
   @override
@@ -4032,6 +4133,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String bankMatchTitle(String amount) {
     return 'Match $amount';
   }
+
+  @override
+  String get bankNotInvoice => 'Not an invoice';
 
   @override
   String get bankNoticeMap => 'Map its movements';
@@ -4516,6 +4620,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String bankReportToClarify(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count',
+      one: '$count',
+    );
+    return 'To clarify ($_temp0)';
+  }
+
+  @override
   String get bankReturnBody =>
       'This money in may bring back a payment out of the same account. Confirmed, each payment the movement out made is undone with your reason, a bill it paid is due again, and both movements name each other. Reopening either one reopens both; the payments stay undone.';
 
@@ -4670,7 +4785,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankSetAsideBody =>
-      'A movement set aside needs no match. Nothing is recorded: no expense, no transfer between accounts, nothing in the books.';
+      'A movement set aside needs no match; one to clarify stays to do. Nothing is recorded: no expense, no transfer between accounts, nothing in the books.';
 
   @override
   String get bankSetAsideKindBankFee => 'Bank fee';
@@ -4692,6 +4807,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankSetAsideKindTax => 'Tax';
+
+  @override
+  String get bankSetAsideKindToClarify => 'To clarify';
 
   @override
   String get bankSetAsideNoteLabel => 'Note';
@@ -5283,7 +5401,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biContributionNotProfit =>
-      'Not a profit: no depreciation, payroll or bank charges are in it.';
+      'Not a profit: no depreciation or payroll is in it, and only the bank charges you recorded are.';
 
   @override
   String get biContributionTitle => 'Invoiced less recorded operating costs';
@@ -44531,6 +44649,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'A receipt is never changed or deleted: record a correction instead.';
 
   @override
+  String get refusalBankFeeNeeded =>
+      'The payments or the income of this movement need this fee: undo one of them first. Nothing was changed.';
+
+  @override
   String get refusalBankFileRefused =>
       'The server refused the statement whole (too large, too many movements, or several currencies). Nothing was imported.';
 
@@ -49501,7 +49623,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionBankImport =>
-      'reconciliation, incoming payments';
+      'reconciliation, incoming payments, bank charges, bank fee, account fee, card fee, card terminal, interest, to clarify, unclear payment';
 
   @override
   String get searchWordsFunctionBillingCustomers => 'client, address book';

@@ -1,5 +1,6 @@
 {
   "bankReportMatched": "Rapprochés ({count, plural, one{{count}} other{{count}}})",
   "bankReportSetAside": "Mis de côté ({count, plural, one{{count}} other{{count}}})",
+  "bankReportToClarify": "À éclaircir ({count, plural, one{{count}} other{{count}}})",
   "bankReportOpen": "Ouverts ({count, plural, one{{count}} other{{count}}})"
 }
