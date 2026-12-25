@@ -5144,6 +5144,7 @@ Map<String, _Getter> _part8() => {
   'devicesUsbNone': (l) => l.devicesUsbNone,
   'devicesUsbRoleFlash': (l) => l.devicesUsbRoleFlash,
   'directoryLinkStateLinked': (l) => l.directoryLinkStateLinked,
+  'directoryMapCredits': (l) => l.directoryMapCredits,
   'discoveryFiltersNote': (l) => l.discoveryFiltersNote,
   'documentNoVatExport': (l) => l.documentNoVatExport,
   'documentsRoleAdmin': (l) => l.documentsRoleAdmin,

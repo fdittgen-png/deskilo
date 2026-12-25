@@ -23334,6 +23334,12 @@ abstract class AppLocalizations {
   /// **'Location unavailable. The owner can publish precise map coordinates.'**
   String get directoryLocationMissing;
 
+  /// Tooltip of the button on the map that shows whose map it is
+  ///
+  /// In en, this message translates to:
+  /// **'Credits of the map'**
+  String get directoryMapCredits;
+
   /// Shown as an error snackbar in directory screen (directory) when the map could not be opened.
   ///
   /// In en, this message translates to:

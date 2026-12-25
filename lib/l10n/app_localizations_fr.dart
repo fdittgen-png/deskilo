@@ -15561,6 +15561,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Position indisponible. Le propriétaire peut publier des coordonnées précises.';
 
   @override
+  String get directoryMapCredits => 'Crédits de la carte';
+
+  @override
   String get directoryMapOpenFailed => 'La carte n\'a pas pu être ouverte.';
 
   @override

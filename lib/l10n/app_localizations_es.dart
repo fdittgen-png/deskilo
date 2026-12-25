@@ -15491,6 +15491,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Ubicación no disponible. El propietario puede publicar coordenadas precisas.';
 
   @override
+  String get directoryMapCredits => 'Créditos del mapa';
+
+  @override
   String get directoryMapOpenFailed => 'No se pudo abrir el mapa.';
 
   @override

@@ -15402,6 +15402,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Location unavailable. The owner can publish precise map coordinates.';
 
   @override
+  String get directoryMapCredits => 'Credits of the map';
+
+  @override
   String get directoryMapOpenFailed => 'The map could not be opened.';
 
   @override

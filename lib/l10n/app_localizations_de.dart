@@ -15549,6 +15549,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Standort nicht verfügbar. Der Eigentümer kann genaue Koordinaten veröffentlichen.';
 
   @override
+  String get directoryMapCredits => 'Quellen der Karte';
+
+  @override
   String get directoryMapOpenFailed =>
       'Die Karte konnte nicht geöffnet werden.';
 

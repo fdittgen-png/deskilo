@@ -8046,6 +8046,7 @@
   "directoryLocate": "Localizar en el mapa",
   "directoryLocating": "Localizando la dirección pública…",
   "directoryLocationMissing": "Ubicación no disponible. El propietario puede publicar coordenadas precisas.",
+  "directoryMapCredits": "Créditos del mapa",
   "directoryMapOpenFailed": "No se pudo abrir el mapa.",
   "directoryNoUpcoming": "Sin reservas próximas",
   "directoryNothingToPin": "Ninguno de estos lugares se pudo situar en el mapa.",
