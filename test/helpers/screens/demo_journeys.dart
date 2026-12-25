@@ -5,10 +5,12 @@
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
+import 'package:deskilo/core/demo/demo_space_routing.dart' show kDemoInstallationId;
 import 'package:deskilo/core/navigation/navigation_style.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import '../demo_journey.dart';
 
@@ -46,4 +48,30 @@ Future<DemoJourney> pumpDemo(
     await openReserveHub(tester);
   }
   return journey;
+}
+
+/// The button of My places that goes into the business [id], by the reference the person's account gives it.
+Finder openPlace(String id) => find.byKey(ValueKey('my-space-open-$kDemoInstallationId:$id'));
+
+/// Brings the button of the business [id] into sight on My places and presses it.
+Future<void> enterFromMyPlaces(WidgetTester tester, String id) async {
+  // A fixed number of frames: the Demo keeps timers and streams alive.
+  Future<void> frames() async {
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+  }
+
+  GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/me/spaces');
+  await frames();
+  await tester.scrollUntilVisible(
+    openPlace(id),
+    300,
+    scrollable: find
+        .descendant(of: find.byKey(const ValueKey('my-spaces-list')), matching: find.byType(Scrollable))
+        .first,
+  );
+  await tester.pump();
+  await tester.tap(openPlace(id));
+  await frames();
 }

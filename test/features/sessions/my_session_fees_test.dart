@@ -149,6 +149,13 @@ Future<void> _pump(
 
 const _entry = ValueKey('me-calendar-my-fees');
 
+/// Opens the three dots of the calendar, behind which a teacher's own pages stand.
+Future<void> _more(WidgetTester tester) async {
+  await tester.tap(find.byKey(const ValueKey('me-calendar-more')));
+  await tester.pumpAndSettle();
+  expect(find.byKey(const ValueKey('me-calendar-download')), findsOneWidget, reason: 'the menu is open');
+}
+
 void main() {
   for (final (name, size, scale) in const [
     ('phone', Size(390, 844), 1.0),
@@ -158,6 +165,7 @@ void main() {
   ]) {
     testWidgets('a teacher opens their months from their calendar and reads their own lines ($name)', (tester) async {
       await _pump(tester, await _studio(), size: size, scale: scale);
+      await _more(tester);
       await tester.tap(find.byKey(_entry));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
@@ -182,10 +190,13 @@ void main() {
 
   testWidgets('nobody is offered an empty page: no statement, not confirmed yet, or the feature off', (tester) async {
     await _pump(tester, await _studio(reader: 'p-other'), held: {WorkspacePermission.viewRoster});
+    await _more(tester);
     expect(find.byKey(_entry), findsNothing);
     await _pump(tester, await _studio(confirmed: false), held: {WorkspacePermission.viewRoster});
+    await _more(tester);
     expect(find.byKey(_entry), findsNothing);
     await _pump(tester, await _studio(), feature: false);
+    await _more(tester);
     expect(find.byKey(_entry), findsNothing);
   });
 
@@ -199,6 +210,7 @@ void main() {
     final fees = await _studio()
       ..fails = true;
     await _pump(tester, fees, held: {WorkspacePermission.bookOwnAppointments});
+    await _more(tester);
     await tester.tap(find.byKey(_entry));
     await tester.pumpAndSettle();
     expect(find.textContaining('unread'), findsNothing);
@@ -211,6 +223,7 @@ void main() {
   testWidgets('a read that failed offers nothing to who does not teach', (tester) async {
     await _pump(tester, await _studio()
       ..fails = true);
+    await _more(tester);
     expect(find.byKey(_entry), findsNothing);
   });
 }

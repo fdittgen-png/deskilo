@@ -3,7 +3,8 @@
 // #1835 — Me › Home › My visits: nothing when the account holds no visit;
 // one card per visit with its status and the line that says it is not a
 // membership; Cancel asks the server and the list re-reads; a refusal is
-// said, not swallowed; a declined visit offers no cancel.
+// said, not swallowed; a declined visit offers no cancel. #5540 -- its
+// day stands beside it, its hours in its first line.
 import 'package:deskilo/features/visits/domain/guest_participation.dart';
 import 'package:deskilo/features/visits/presentation/my_visits_section.dart';
 import 'package:flutter/material.dart';
@@ -70,6 +71,45 @@ void main() {
       findsNothing,
       reason: 'a declined visit has nothing left to cancel',
     );
+  });
+
+  testWidgets('each visit says its day and its hours; an end on another day '
+      'names that day, and another year is said', (tester) async {
+    GuestParticipation visit(String id, DateTime starts, DateTime ends) =>
+        GuestParticipation(
+          id: id,
+          workspaceId: 'w-1',
+          workspaceName: 'Kraftwerk',
+          status: GuestVisitStatus.confirmed,
+          startsAt: starts,
+          endsAt: ends,
+        );
+    await _pump(
+      tester,
+      FakeGuestParticipationRepository(
+        visits: [
+          visit('v-1', DateTime(2026, 10, 10, 10), DateTime(2026, 10, 10, 14)),
+          visit('v-2', DateTime(2026, 10, 10, 18), DateTime(2026, 10, 11, 1)),
+          visit('v-3', DateTime(2027, 1, 5, 9), DateTime(2027, 1, 5, 12)),
+        ],
+      ),
+    );
+    for (final (id, words) in [
+      ('v-1', ['10', 'Oct', 'Sat, 10:00 – 14:00']),
+      ('v-2', ['10', 'Oct', 'Sat, 18:00 – Sun, Oct 11, 01:00']),
+      ('v-3', ['5', 'Jan', 'Tue, Jan 5, 2027, 09:00 – 12:00']),
+    ]) {
+      for (final text in words) {
+        expect(
+          find.descendant(
+            of: find.byKey(ValueKey('me-visit-$id')),
+            matching: find.text(text),
+          ),
+          findsOneWidget,
+          reason: '$id: $text',
+        );
+      }
+    }
   });
 
   testWidgets('Cancel asks the server and the list shows what it holds now', (

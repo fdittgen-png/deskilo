@@ -8,6 +8,8 @@
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_me_meetings.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
+import 'package:deskilo/core/i18n/app_format.dart';
+import 'package:deskilo/core/i18n/format_prefs.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/me/application/me_meeting_commands.dart';
 import 'package:deskilo/features/me/domain/me_calendar.dart';
@@ -91,11 +93,11 @@ class _Calendar implements MeCalendarRepository {
       ]);
 }
 
-MeMeeting _meeting({bool mine = false, List<MeMeetingPerson>? guests}) => MeMeeting(
+MeMeeting _meeting({bool mine = false, List<MeMeetingPerson>? guests, DateTime? ends}) => MeMeeting(
   id: 'm-1',
   title: 'Coffee and planning',
   startsAt: DateTime(2026, 5, 13, 10),
-  endsAt: DateTime(2026, 5, 13, 11),
+  endsAt: ends ?? DateTime(2026, 5, 13, 11),
   mine: mine,
   organiser: mine ? 'Me' : 'Ana Weber',
   answer: mine ? null : MeMeetingAnswer.pending,
@@ -253,6 +255,30 @@ void main() {
     expect(meetings.answers, [MeMeetingAnswer.accepted]);
   });
 
+  testWidgets('a meeting says its day with the weekday, and its last day the same way where that is another one', (
+    tester,
+  ) async {
+    const format = AppFormat(locale: 'en_US', currencyCode: 'EUR', timeZoneMode: TimeZoneMode.device);
+    final ends = DateTime(2026, 5, 14, 1), noon = DateTime(2026, 5, 13, 12);
+    for (final (last, until) in [
+      (noon, format.time(noon)),
+      (ends, 'Thu, May 14, 2026 ${format.time(ends)}'),
+    ]) {
+      await tester.pumpWidget(const SizedBox.shrink());
+      await _screen(tester, _Meetings(_meeting(ends: last)));
+      await tester.tap(boardEntry('Coffee and planning'));
+      await _settle(tester);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('me-meeting')),
+          matching: find.text('Wed, May 13, 2026\n${format.time(DateTime(2026, 5, 13, 10))} – $until'),
+        ),
+        findsOneWidget,
+        reason: 'ends $last',
+      );
+    }
+  });
+
   // #4921 S8 -- an invitation's keys: E accepts it, X declines it.
   testWidgets('a guest accepts with E and declines with X', (tester) async {
     final meetings = _Meetings(_meeting());
@@ -314,7 +340,10 @@ void main() {
       expect(find.text('Avery Cedar'), findsNWidgets(2), reason: 'each once, by account');
       expect(find.text('Atelier Nord, Atelier Sud'), findsOneWidget);
       expect(find.text('Hudson Cooperative'), findsOneWidget);
-      final first = tester.getSemantics(find.byKey(const ValueKey('me-meeting-invite-u-a1')));
+      final first = tester.getSemantics(find.descendant(
+        of: find.byKey(const ValueKey('me-meeting-invite-u-a1')),
+        matching: find.text('Avery Cedar'),
+      ));
       expect(first.label, contains('Atelier Nord'), reason: 'read out, not only seen');
       await tester.tap(find.byKey(const ValueKey('me-meeting-guest-search-close')));
       await _settle(tester);

@@ -2,8 +2,8 @@
 //
 // Invariant (ADR 0035): the documents of several workspaces arrive in Me ›
 // Finances together, and a workspace links there already narrowed to itself.
-// "All spaces" widens it again; another space's documents never show under a
-// filter; reminders follow their invoice.
+// "All businesses" widens it again; another space's documents never show under
+// a filter; reminders follow their invoice.
 import 'package:deskilo/features/money/domain/finance_overview.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -28,6 +28,15 @@ FinanceOverview _two() => FinanceOverview(
   ],
 );
 
+/// Taps a chip of the line of filters, which scrolls sideways.
+Future<void> _filter(WidgetTester tester, String key) async {
+  final chip = find.byKey(ValueKey(key));
+  await tester.ensureVisible(chip);
+  await tester.pumpAndSettle();
+  await tester.tap(chip);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   test('inWorkspace keeps one space and the reminders of its invoices', () {
     final only = _two().inWorkspace('ws-Office B');
@@ -37,17 +46,15 @@ void main() {
     expect(_two().inWorkspace(null).invoices, hasLength(2));
   });
 
-  testWidgets('opened for one workspace, only its documents show; All spaces '
-      'brings the rest back', (tester) async {
+  testWidgets('opened for one workspace, only its documents show; All '
+      'businesses brings the rest back', (tester) async {
     await show(tester, _two(), workspaceId: 'ws-Office B');
     expect(find.byKey(const ValueKey('finances-invoice-b')), findsOneWidget);
     expect(find.byKey(const ValueKey('finances-invoice-a')), findsNothing);
-    await tester.tap(find.byKey(const ValueKey('finances-filter-all')));
-    await tester.pumpAndSettle();
+    await _filter(tester, 'finances-filter-all');
     expect(find.byKey(const ValueKey('finances-invoice-a')), findsOneWidget);
     expect(find.byKey(const ValueKey('finances-invoice-b')), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('finances-filter-ws-Office A')));
-    await tester.pumpAndSettle();
+    await _filter(tester, 'finances-filter-ws-Office A');
     expect(find.byKey(const ValueKey('finances-invoice-b')), findsNothing);
   });
 
@@ -55,6 +62,8 @@ void main() {
     tester,
   ) async {
     await show(tester, FinanceOverview(invoices: [invoice('a')]));
-    expect(find.byKey(const ValueKey('finances-filter')), findsNothing);
+    expect(find.byKey(const ValueKey('finances-invoice-a')), findsOneWidget);
+    expect(find.byKey(const ValueKey('finances-filter-all')), findsNothing);
+    expect(find.byKey(const ValueKey('finances-filter-ws-Office A')), findsNothing);
   });
 }

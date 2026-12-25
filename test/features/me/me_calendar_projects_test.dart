@@ -176,8 +176,8 @@ void main() {
   testWidgets('the calendar file writes an all-day item as its own date', (tester) async {
     final saved = <String, Uint8List>{};
     await _pump(tester, _phone, saved: saved);
-    await tester.tap(find.byKey(const ValueKey('me-calendar-download')));
-    await tester.pumpAndSettle();
+    await press(tester, find.byKey(const ValueKey('me-calendar-more')));
+    await press(tester, find.byKey(const ValueKey('me-calendar-download')));
     final text = utf8.decode(saved.values.single);
     expect(text, contains('DTSTART;VALUE=DATE:20260513'));
     expect(text, contains('DTEND;VALUE=DATE:20260514'));

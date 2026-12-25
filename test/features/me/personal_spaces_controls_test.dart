@@ -2,26 +2,30 @@
 //
 // #2554 C3 — My spaces as cards: one per test/production pair of this
 // server (its test side inside), visible filters with Requests and visits,
-// a grid of cards at least 280 wide or a list, the favourite heart and My
-// review as two separate actions, Move up/down instead of a drag, my guest
-// visits on the page; and the Overview's preview ordered by when each
-// space was last entered, with Discover/Join as a small entry below.
+// places at least 400 wide beside each other or a list, the favourite heart
+// and My review as two separate actions and Move up/down instead of a drag,
+// all behind the three dots of the place, my guest visits on the page; and
+// the Overview's preview ordered by when each space was last entered, with
+// Join and Create behind the three dots of the page.
 // Success, refusal (nothing matches, an end that cannot move, another
 // installation's space never paired with this one's) and recovery (back to
 // All, the search kept across a layout switch). Every fake is set here.
 import 'package:deskilo/app/shell/shell_screen.dart';
 import 'package:deskilo/core/storage/space_prefs_store.dart';
+import 'package:deskilo/core/ui/kit/row_menu.dart';
+import 'package:deskilo/core/ui/me_kit/me_columns.dart';
 import 'package:deskilo/features/me/application/personal_spaces_view.dart';
 import 'package:deskilo/features/me/domain/personal_workspace_refs.dart';
-import 'package:deskilo/features/me/presentation/personal_spaces_view.dart';
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:deskilo/features/visits/domain/guest_participation.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/ui/me_kit/me_host.dart';
 import '../../helpers/mock_providers.dart';
 import 'me_app.dart';
 
@@ -110,6 +114,30 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
   await tester.pump();
   await tester.tap(finder);
   await tester.pumpAndSettle();
+}
+
+/// Opens what the person keeps about the place [key], behind its three dots, and does [act].
+Future<void> _choose(WidgetTester tester, String act, String key) async {
+  await _tap(tester, _key('my-space-more-$key'));
+  await _tap(tester, _key('my-space-$act-$key'));
+}
+
+/// Narrows the places to [filter]: its view is in sight where all of them have room, behind the chosen one elsewhere.
+Future<void> _narrow(WidgetTester tester, String filter) async {
+  final view = _key('my-spaces-filter-$filter');
+  if (view.evaluate().isEmpty) await _tap(tester, _key('me-choice-menu'));
+  await _tap(tester, view);
+}
+
+/// Whether the menu of the place [key] moves it [way], and what it says where it does not.
+Future<(bool, String?)> _moves(WidgetTester tester, String way, String key) async {
+  await _tap(tester, _key('my-space-more-$key'));
+  final entry = tester.widget<PopupMenuItem<RowAction>>(_key('my-space-$way-$key'));
+  final reason = _key('my-space-$way-$key-reason');
+  final said = reason.evaluate().isEmpty ? null : tester.widget<Text>(reason).data;
+  await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+  await tester.pumpAndSettle();
+  return (entry.enabled, said);
 }
 
 List<String?> _labels(List<PersonalSpaceRow> rows) => [
@@ -223,12 +251,22 @@ void main() {
       );
     });
 
-    test('a grid card is never narrower than 280; a phone lists them', () {
-      expect(personalSpaceColumns(288), 1);
-      expect(personalSpaceColumns(571), 1);
-      expect(personalSpaceColumns(572), 2);
-      expect(personalSpaceColumns(768), 2);
-      expect(personalSpaceColumns(1000), 3);
+    testWidgets('a column of places is never narrower than 400, and wider for whoever reads large letters; a phone '
+        'lists them', (tester) async {
+      late BuildContext page;
+      final home = Builder(
+        builder: (context) {
+          page = context;
+          return const SizedBox.shrink();
+        },
+      );
+      List<int> columns(List<double> rooms) => [
+        for (final room in rooms) MeColumns.fitting(page, room, least: MeColumns.wide),
+      ];
+      await pumpInMe(tester, home);
+      expect(columns([390, 799, 800, 1199, 1200]), [1, 1, 2, 2, 3]);
+      await pumpInMe(tester, home, textScale: 1.5);
+      expect(columns([390, 800, 1199, 1200]), [1, 1, 1, 2]);
     });
   });
 
@@ -273,16 +311,16 @@ void main() {
         visits: [_visit()],
       );
       expect(_key('me-visits'), findsOneWidget);
-      await _tap(tester, _key('my-spaces-filter-requests'));
+      await _narrow(tester, 'requests');
       expect(_key('my-space-$_home:$_one'), findsOneWidget);
       expect(_key('my-space-$_home:$_two'), findsNothing);
       expect(_key('me-visits'), findsOneWidget);
 
-      await _tap(tester, _key('my-spaces-filter-active'));
+      await _narrow(tester, 'active');
       expect(_key('my-spaces-no-match'), findsOneWidget);
       expect(_key('me-visits'), findsNothing);
 
-      await _tap(tester, _key('my-spaces-filter-all'));
+      await _narrow(tester, 'all');
       expect(_key('my-spaces-no-match'), findsNothing);
       expect(_key('my-space-$_home:$_one'), findsOneWidget);
       expect(_key('my-space-$_home:$_two'), findsOneWidget);
@@ -300,8 +338,20 @@ void main() {
       final a = _key('my-space-$_home:$_one');
       final b = _key('my-space-$_home:$_two');
       expect(tester.getTopLeft(a).dy, tester.getTopLeft(b).dy);
-      expect(tester.getSize(a).width, greaterThanOrEqualTo(280));
+      expect(tester.getSize(a).width, greaterThanOrEqualTo(400));
+      tester.view.physicalSize = const Size(780, 1600);
+      await tester.pumpAndSettle();
+      expect(
+        tester.getTopLeft(b).dy,
+        greaterThan(tester.getTopLeft(a).dy),
+        reason: 'a window with no room for two of 400 has one under the other',
+      );
+      tester.view.physicalSize = const Size(800, 1600);
+      await tester.pumpAndSettle();
+      expect(tester.getTopLeft(a).dy, tester.getTopLeft(b).dy);
 
+      // the search stands behind its sign at this width
+      await _tap(tester, _key('my-spaces-search-open'));
       await tester.enterText(_key('my-spaces-search'), 'p');
       await _tap(tester, _key('my-spaces-layout-list'));
       expect(find.text('p'), findsOneWidget, reason: 'the search is kept');
@@ -326,7 +376,7 @@ void main() {
       final first = _key('my-space-$_home:$_one');
       final second = _key('my-space-$_home:$_two');
       await _tap(tester, _key('my-spaces-layout-list'));
-      await _tap(tester, _key('my-space-favorite-space:ws-2'));
+      await _choose(tester, 'favorite', 'space:ws-2');
       // Kept on the account (#2554); the device copy is gone once read.
       expect(store.prefs.favorites, isEmpty);
       expect(store.prefs.ratings, isEmpty);
@@ -335,7 +385,7 @@ void main() {
         lessThan(tester.getTopLeft(first).dy),
       );
 
-      await _tap(tester, _key('my-space-review-space:ws-1'));
+      await _choose(tester, 'review', 'space:ws-1');
       await _tap(tester, _key('my-space-review-space:ws-1-4'));
       expect(store.prefs.ratings, {'space:ws-1': 4});
       expect(store.prefs.favorites, isEmpty);
@@ -343,7 +393,13 @@ void main() {
         tester.getTopLeft(second).dy,
         lessThan(tester.getTopLeft(first).dy),
       );
-      expect(find.text('My review: 4 of 5'), findsOneWidget);
+      final stars = find.descendant(of: first, matching: find.text('4'));
+      expect(stars, findsOneWidget, reason: 'the place shows its stars');
+      expect(
+        tester.getSemantics(stars).label,
+        contains('My review: 4 of 5'),
+        reason: 'and says them in words to who hears the page',
+      );
     });
 
     testWidgets('Move up/down reorder by hand; the first cannot move up, '
@@ -355,20 +411,19 @@ void main() {
           _ref(_home, _two, label: 'Second Space'),
         ]),
       );
-      IconButton button(String key) => tester.widget<IconButton>(_key(key));
-      expect(button('my-space-up-space:ws-1').onPressed, isNull);
-      expect(button('my-space-down-space:ws-2').onPressed, isNull);
-      await _tap(tester, _key('my-space-down-space:ws-1'));
+      expect(await _moves(tester, 'up', 'space:ws-1'), (false, 'It is the first already'));
+      expect(await _moves(tester, 'down', 'space:ws-2'), (false, 'It is the last already'));
+      await _choose(tester, 'down', 'space:ws-1');
       expect(store.prefs.order, ['space:ws-2', 'space:ws-1']);
-      expect(button('my-space-up-space:ws-2').onPressed, isNull);
-      expect(button('my-space-up-space:ws-1').onPressed, isNotNull);
+      expect(await _moves(tester, 'up', 'space:ws-2'), (false, 'It is the first already'));
+      expect(await _moves(tester, 'up', 'space:ws-1'), (true, null));
     });
   });
 
   group('Overview', () {
     testWidgets('the preview leads with the space entered most recently; '
-        'Discover and Join are a small entry below', (tester) async {
-      await _pump(
+        'Join and Create stand behind the three dots of the page', (tester) async {
+      final (router, _) = await _pump(
         tester,
         to: '/me',
         refs: _refs([
@@ -398,27 +453,19 @@ void main() {
         tester.getTopLeft(second).dy,
         lessThan(tester.getTopLeft(first).dy),
       );
-      expect(_key('my-space-up-space:ws-1'), findsNothing);
-      final entry = _key('me-overview-discover-join');
-      await tester.scrollUntilVisible(
-        entry,
-        200,
-        scrollable: find
-            .descendant(
-              of: _key('me-home-list'),
-              matching: find.byType(Scrollable),
-            )
-            .first,
-      );
       expect(
-        find.descendant(of: spaces, matching: _key('me-home-join')),
+        _key('my-space-more-space:ws-1'),
         findsNothing,
+        reason: 'their order and their groups are kept on the page of all places',
       );
-      expect(
-        find.descendant(of: entry, matching: _key('me-home-discover')),
-        findsOneWidget,
-      );
-      expect(tester.widget(_key('me-home-join')), isA<TextButton>());
+      expect(_key('me-home-join'), findsNothing, reason: 'who has a place reads about it, not about another one');
+      expect(_key('me-tab-discover'), findsOneWidget, reason: 'the way to another place is always in sight');
+      await _tap(tester, _key('me-overview-more'));
+      for (final way in ['me-home-join', 'me-home-create']) {
+        expect(tester.widget(_key(way)), isA<MenuItemButton>(), reason: way);
+      }
+      await _tap(tester, _key('me-home-join'));
+      expect(router.state.uri.toString(), '/onboarding?join=1');
     });
 
     testWidgets('with no space, the ways to one lead inside My spaces and '
@@ -429,7 +476,8 @@ void main() {
         refs: _refs([]),
         workspace: FakeWorkspaceRepository(workspaces: []),
       );
-      expect(_key('me-overview-discover-join'), findsNothing);
+      expect(_key('me-overview-more'), findsNothing);
+      expect(_key('me-home-join'), findsOneWidget);
       expect(
         find.descendant(
           of: _key('me-overview-spaces'),

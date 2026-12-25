@@ -12,6 +12,7 @@
 // being read, not its unread count, not its open conversation or draft.
 import 'dart:async';
 
+import 'package:deskilo/core/ui/me_kit/me_entry.dart';
 import 'package:deskilo/features/directory/domain/messenger.dart';
 import 'package:deskilo/features/me/presentation/me_dock.dart';
 import 'package:deskilo/features/me/presentation/me_shell.dart';
@@ -137,7 +138,7 @@ void main() {
     final row = find
         .byWidgetPredicate(
           (w) =>
-              w is ListTile &&
+              w is MeEntry &&
               w.key is ValueKey<String> &&
               (w.key! as ValueKey<String>).value.startsWith('inbox-entry-c-'),
         )

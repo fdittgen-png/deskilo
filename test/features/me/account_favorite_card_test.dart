@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #2554 — the heart of a My spaces card writes the account by the space's
-// qualified reference, and shows what the account holds. Success: a
+// #2554 — the heart of a place, the first thing behind its three dots, writes
+// the account by the space's qualified reference, and shows what the account
+// holds: the place stands among the favourites, and its menu takes the heart
+// away where it gave it. Success: a
 // remote space's heart is kept on the account and leads the list; clearing
 // takes it off. Refusal: a reference the home will not hold is kept on this
 // device only, and the person is told. Recovery: an unreachable home keeps
@@ -12,6 +14,7 @@ import 'package:deskilo/features/me/domain/account_favorite.dart';
 import 'package:deskilo/features/me/domain/personal_workspace_refs.dart';
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
@@ -57,34 +60,60 @@ Future<InMemorySpacePrefsStore> _pump(
   return store;
 }
 
+final _more = find.byKey(const ValueKey('my-space-more-ref:$_remote'));
 final _heart = find.byKey(const ValueKey('my-space-favorite-ref:$_remote'));
 
-Future<void> _tapHeart(WidgetTester tester) async {
-  await tester.ensureVisible(_heart);
+/// Opens what the person keeps about the place.
+Future<void> _open(WidgetTester tester) async {
+  await tester.ensureVisible(_more);
   await tester.pump();
+  await tester.tap(_more);
+  await tester.pumpAndSettle();
+}
+
+Future<void> _tapHeart(WidgetTester tester) async {
+  await _open(tester);
   await tester.tap(_heart);
   await tester.pumpAndSettle();
 }
 
-bool _selected(WidgetTester tester) =>
-    tester.widget<IconButton>(_heart).isSelected ?? false;
+/// Whether the place has the heart: its menu shows it full and takes it away, and the place stands among the favourites.
+Future<bool> _selected(WidgetTester tester) async {
+  await _open(tester);
+  final full = find.descendant(of: _heart, matching: find.byIcon(Icons.favorite_rounded)).evaluate().isNotEmpty;
+  expect(
+    find.descendant(of: _heart, matching: find.text(full ? 'Remove from favorites' : 'Add to favorites')),
+    findsOneWidget,
+  );
+  await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+  await tester.pumpAndSettle();
+  expect(
+    find.descendant(
+      of: find.byKey(const ValueKey('me-places-group-${SpaceGroup.favoritesGroup}')),
+      matching: find.byKey(const ValueKey('my-space-$_remote')),
+    ),
+    full ? findsOneWidget : findsNothing,
+    reason: 'the heart leads the list',
+  );
+  return full;
+}
 
 void main() {
   testWidgets('the heart keeps a remote space on the account, and clears it',
       (tester) async {
     final me = FakeMeRepository()..workspaceRefs = _refs();
     final store = await _pump(tester, me);
-    expect(_selected(tester), isFalse);
+    expect(await _selected(tester), isFalse);
 
     await _tapHeart(tester);
     expect(me.accountFavorites, {_remote: true});
     expect(store.prefs.favorites, isEmpty);
-    expect(_selected(tester), isTrue);
     expect(find.byType(SnackBar), findsNothing);
+    expect(await _selected(tester), isTrue);
 
     await _tapHeart(tester);
     expect(me.accountFavorites, {_remote: false});
-    expect(_selected(tester), isFalse);
+    expect(await _selected(tester), isFalse);
   });
 
   testWidgets('a refused reference is kept on this device, and says so',
@@ -98,12 +127,12 @@ void main() {
     await _tapHeart(tester);
     expect(store.prefs.favorites, {'ref:$_remote'});
     expect(me.accountFavorites, isEmpty);
-    expect(_selected(tester), isTrue);
     expect(
       find.text('Kept on this device only: your account cannot save this '
           'place.'),
       findsOneWidget,
     );
+    expect(await _selected(tester), isTrue);
   });
 
   testWidgets('an unreachable home keeps it here; tapped again once it '
@@ -124,6 +153,6 @@ void main() {
     await _tapHeart(tester);
     expect(me.accountFavorites, {_remote: true});
     expect(store.prefs.favorites, isEmpty);
-    expect(_selected(tester), isTrue);
+    expect(await _selected(tester), isTrue);
   });
 }

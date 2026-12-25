@@ -104,6 +104,12 @@ void main() {
       size: const Size(800, 1200),
     );
     await tester.pumpAndSettle();
+    expect(find.text('Studio A'), findsOneWidget);
+    expect(
+      find.text('To collect · EUR'),
+      findsOneWidget,
+      reason: 'the head says which figure of the page the rows stand behind',
+    );
     expect(find.byKey(const ValueKey('business-detail-row-a')), findsOneWidget);
     expect(find.byKey(const ValueKey('business-detail-row-b')), findsOneWidget);
     expect(find.byKey(const ValueKey('business-detail-row-c')), findsNothing);
@@ -190,6 +196,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(repo.kind, 'member');
+    expect(find.text('Expenses owed to members · EUR'), findsOneWidget);
     // an answered empty page is "no rows", not a failure
     expect(find.byKey(const ValueKey('business-detail-failed')), findsNothing);
     expect(find.text('No rows.'), findsOneWidget);

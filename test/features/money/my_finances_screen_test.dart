@@ -31,7 +31,7 @@ void main() {
   });
 
   testWidgets('outstanding leads: the total to pay, the overdue count and '
-      'one card per invoice', (tester) async {
+      'one entry per invoice', (tester) async {
     await show(
       tester,
       FinanceOverview(invoices: [

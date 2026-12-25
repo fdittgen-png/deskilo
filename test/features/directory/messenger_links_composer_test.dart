@@ -14,13 +14,13 @@ import 'dart:async';
 
 import 'package:deskilo/core/backend/backend_settings.dart';
 import 'package:deskilo/core/backend/connected_installations.dart';
+import 'package:deskilo/core/ui/me_kit/me_tokens.dart';
 import 'package:deskilo/features/directory/domain/conversation_delivery.dart';
 import 'package:deskilo/features/directory/domain/conversation_link.dart';
 import 'package:deskilo/features/directory/domain/conversation_target.dart';
 import 'package:deskilo/features/directory/domain/inbox_composition.dart';
 import 'package:deskilo/features/directory/domain/inbox_sources.dart';
 import 'package:deskilo/features/directory/domain/messenger.dart';
-import 'package:deskilo/features/directory/presentation/messenger/inbox_header.dart';
 import 'package:deskilo/features/directory/providers/conversation_pane_providers.dart';
 import 'package:deskilo/features/me/presentation/me_messages_tab.dart';
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
@@ -304,7 +304,7 @@ void main() {
 
     await _tap(tester, _key('inbox-entry-conv-2'));
     expect(_key('workspace-thread-pane'), findsOneWidget);
-    expect(_key('unified-inbox'), findsOneWidget, reason: 'the list stays');
+    expect(_key('unified-inbox-list'), findsOneWidget, reason: 'the list stays');
     expect(_key('conversation-page'), findsNothing, reason: 'no own route');
     expect(_key('conversation-back'), findsNothing);
     expect(find.text('see you at ten'), findsWidgets);
@@ -558,10 +558,10 @@ void main() {
     expect(home.sends, 1);
   });
 
-  testWidgets('the list is built row by row, each row at least 88 tall; '
-      'Requests are a labelled count in its header and New group and '
-      'Starred a secondary menu', (tester) async {
-    expect(InboxListRowMetrics.minHeight, 88);
+  testWidgets('the list is built row by row, each row at least 56 tall; a '
+      'request waits on top of it until it is answered, and New group and '
+      'Starred are a secondary menu', (tester) async {
+    expect(MeLayout.entryHeight, 56);
     home.requests.add(
       const MessageRequest(
         conversationId: 'r-1',
@@ -576,20 +576,31 @@ void main() {
     for (final id in ['c-ana', 'c-bo', 'conv-2', 'c-inq']) {
       expect(
         tester.getSize(_key('inbox-entry-$id')).height,
-        greaterThanOrEqualTo(InboxListRowMetrics.minHeight),
+        greaterThanOrEqualTo(MeLayout.entryHeight),
         reason: id,
       );
     }
 
-    expect(_key('message-requests'), findsNothing, reason: 'not above it');
-    expect(find.text(_en.inboxRequestsCount(1)), findsOneWidget);
-    await _tap(tester, _key('unified-inbox-requests'));
-    expect(_key('message-requests'), findsOneWidget);
+    final request = _key('request-r-1');
+    expect(
+      find.descendant(of: _key('unified-inbox-list'), matching: request),
+      findsOneWidget,
+      reason: 'it waits in the list itself, one tap from its answer',
+    );
+    expect(find.text(_en.messageRequestsTitle), findsOneWidget);
+    for (final words in ['Zoé', 'Hello from the third floor']) {
+      expect(find.descendant(of: request, matching: find.text(words)), findsOneWidget);
+    }
+    for (final id in ['c-ana', 'c-bo', 'conv-2', 'c-inq']) {
+      expect(
+        tester.getTopLeft(_key('inbox-entry-$id')).dy,
+        greaterThanOrEqualTo(tester.getBottomLeft(request).dy),
+        reason: '$id stands under what waits for an answer',
+      );
+    }
     await _tap(tester, _key('request-accept-r-1'));
     expect(home.requests, isEmpty);
-    await tester.tapAt(const Offset(600, 40));
-    await tester.pump(const Duration(seconds: 1));
-    expect(_key('unified-inbox-requests'), findsNothing, reason: 'none left');
+    expect(_key('message-requests'), findsNothing, reason: 'none left');
 
     expect(_key('unified-inbox-new-group'), findsNothing);
     expect(_key('unified-inbox-starred'), findsNothing);

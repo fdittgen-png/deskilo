@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4731 T3 -- only the installation's operator finds the Diagnostics page on the places page, and it opens there.
+// #4731 T3 -- only the installation's operator finds the Diagnostics page on the places page, and it opens there: behind
+// the three dots of the page, where its rare tools stand.
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:deskilo/features/workspace/domain/instance_responsibles.dart';
 import 'package:deskilo/features/workspace/providers/instance_providers.dart';
@@ -18,6 +19,9 @@ Future<void> _open(WidgetTester tester, InstanceResponsibles who) async {
     ],
   );
   await goTo(tester, router, '/me/spaces');
+  await tester.tap(find.byKey(const ValueKey('my-spaces-more')));
+  await tester.pumpAndSettle();
+  expect(find.byKey(const ValueKey('my-spaces-create')), findsOneWidget, reason: 'the menu is open');
 }
 
 void main() {

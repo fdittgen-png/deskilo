@@ -10,10 +10,12 @@ import 'package:deskilo/core/backend/backend_settings.dart';
 import 'package:deskilo/core/backend/connected_installations.dart';
 import 'package:deskilo/core/settings/active_settings.dart';
 import 'package:deskilo/core/settings/settings.dart';
+import 'package:deskilo/core/ui/me_kit/me_entry.dart';
 import 'package:deskilo/features/directory/domain/inbox_sources.dart';
 import 'package:deskilo/features/directory/domain/message_marks.dart';
 import 'package:deskilo/features/directory/domain/messenger.dart';
 import 'package:deskilo/features/me/presentation/me_messages_tab.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/conversation_thread.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -61,6 +63,11 @@ Future<void> pumpInbox(
         path: '/account-messages',
         builder: (_, _) => const Scaffold(body: Text('people search')),
       ),
+      GoRoute(
+        path: '/conversation/:id',
+        builder: (_, state) =>
+            ConversationThreadPage(conversationId: state.pathParameters['id']!),
+      ),
     ],
   );
   addTearDown(router.dispose);
@@ -89,6 +96,13 @@ Future<void> pumpInbox(
     ),
   );
   await tester.pumpAndSettle();
+}
+
+/// A finger holds a message to see what can be done with it.
+Future<void> holdMessage(WidgetTester tester, String id) async {
+  await tester.longPress(find.byKey(ValueKey('context-bubble-$id')));
+  await tester.pumpAndSettle();
+  expect(find.byKey(const ValueKey('message-actions-sheet')), findsOneWidget, reason: id);
 }
 
 void main() {
@@ -145,9 +159,9 @@ void main() {
       'newest first, each labelled', (tester) async {
     await pumpInbox(tester, home: home, remote: remote);
     final rows = tester
-        .widgetList<ListTile>(
+        .widgetList<MeEntry>(
           find.byWidgetPredicate(
-            (w) => w is ListTile && '${w.key}'.contains('inbox-entry-'),
+            (w) => w is MeEntry && '${w.key}'.contains('inbox-entry-'),
           ),
         )
         .map((t) => '${t.key}')
@@ -236,10 +250,10 @@ void main() {
       expect(find.byKey(const ValueKey('inbox-entry-c-ana')), findsNothing);
       expect(find.byKey(const ValueKey('inbox-entry-c-space')), findsOneWidget);
       expect(find.byKey(const ValueKey('inbox-entry-c-inq')), findsOneWidget);
-      // Restored, a tap reads it again.
+      // Restored, its Retry reads it again.
       home.roles = {...InboxSourceRole.values};
       await tester.tap(find.byKey(
-          const ValueKey('inbox-source-unavailable-Your personal messages')));
+          const ValueKey('inbox-source-unavailable-retry-Your personal messages')));
       await tester.pump();
       await tester.pump();
       expect(find.byKey(const ValueKey('inbox-entry-c-ana')), findsOneWidget);
@@ -277,8 +291,8 @@ void main() {
         ));
       await pumpInbox(tester, home: home, remote: remote);
       List<String> rows() => tester
-          .widgetList<ListTile>(find.byWidgetPredicate(
-            (w) => w is ListTile && '${w.key}'.contains('inbox-entry-'),
+          .widgetList<MeEntry>(find.byWidgetPredicate(
+            (w) => w is MeEntry && '${w.key}'.contains('inbox-entry-'),
           ))
           .map((t) => '${t.key}'.replaceAll(RegExp(r"[\[\]<>']"), ''))
           .toList();
@@ -374,13 +388,18 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('inbox-menu-pin')));
     await tester.pumpAndSettle();
     final first = tester
-        .widgetList<ListTile>(find.byWidgetPredicate(
-          (w) => w is ListTile && '${w.key}'.contains('inbox-entry-'),
+        .widgetList<MeEntry>(find.byWidgetPredicate(
+          (w) => w is MeEntry && '${w.key}'.contains('inbox-entry-'),
         ))
         .first
         .key;
     expect('$first', contains('c-ana'));
     expect(find.byKey(const ValueKey('inbox-pinned-c-ana')), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.byKey(const ValueKey('inbox-heading-pinned'))).dy,
+      lessThan(tester.getTopLeft(find.byKey(const ValueKey('inbox-entry-c-ana'))).dy),
+      reason: 'under a heading of its own',
+    );
 
     await tester.longPress(find.byKey(const ValueKey('inbox-entry-c-ana')));
     await tester.pumpAndSettle();
@@ -454,6 +473,7 @@ void main() {
       edited: {'m-1'},
     );
     await pumpInbox(tester, home: home, remote: remote);
+    final mouse = await connectMouse(tester);
     await tester.tap(find.byKey(const ValueKey('inbox-entry-c-ana')));
     await tester.pumpAndSettle();
     // drawn: the reaction with its count, the star, the edited mark
@@ -463,22 +483,22 @@ void main() {
     expect(find.byKey(const ValueKey('context-edited-m-1')), findsOneWidget);
 
     // react from the sheet
-    await tester.tap(find.byKey(const ValueKey('context-actions-m-1')));
-    await tester.pumpAndSettle();
+    await holdMessage(tester, 'm-1');
     await tester.tap(find.byKey(const ValueKey('message-react-❤️')));
     await tester.pumpAndSettle();
     expect(home.reactions.single.emoji, '❤️');
 
-    // star toggles
-    await tester.tap(find.byKey(const ValueKey('context-actions-m-1')));
-    await tester.pumpAndSettle();
+    // star toggles, from the ⋯ that comes under a mouse
+    const more = ValueKey('context-actions-m-1');
+    expect(find.byKey(more), findsNothing, reason: 'at rest there are only the words');
+    await hoverOver(tester, mouse, find.byKey(const ValueKey('context-bubble-m-1')));
+    await click(tester, find.byKey(more));
     await tester.tap(find.byKey(const ValueKey('message-action-star')));
     await tester.pumpAndSettle();
     expect(home.starredIds, contains('m-1'));
 
     // my own recent message can be edited
-    await tester.tap(find.byKey(const ValueKey('context-actions-m-1')));
-    await tester.pumpAndSettle();
+    await holdMessage(tester, 'm-1');
     await tester.tap(find.byKey(const ValueKey('message-action-edit')));
     await tester.pumpAndSettle();
     await tester.enterText(
@@ -512,8 +532,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('inbox-entry-c-ana')));
     await tester.pumpAndSettle();
     for (final id in ['m-old', 'm-in']) {
-      await tester.tap(find.byKey(ValueKey('context-actions-$id')));
-      await tester.pumpAndSettle();
+      await holdMessage(tester, id);
       expect(find.byKey(const ValueKey('message-action-edit')), findsNothing,
           reason: id);
       await tester.tapAt(const Offset(5, 5));
@@ -559,8 +578,7 @@ void main() {
       ]);
       await tester.tap(find.byKey(const ValueKey('inbox-entry-c-ana')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('context-actions-m-20')));
-      await tester.pumpAndSettle();
+      await holdMessage(tester, 'm-20');
       expect(find.byKey(const ValueKey('message-action-edit')),
           c.$3 ? findsOneWidget : findsNothing);
     });
@@ -651,15 +669,20 @@ void main() {
       await pumpInbox(tester, home: home, remote: remote);
       await tester.tap(find.byKey(const ValueKey('inbox-entry-c-ana')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('account-block')));
-      await tester.pumpAndSettle();
+      Future<void> block() async {
+        await tester.tap(find.byKey(const ValueKey('context-thread-more')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('account-block')));
+        await tester.pumpAndSettle();
+      }
+
+      await block();
       expect(find.textContaining('Block Ana?'), findsOneWidget);
       // Cancelling blocks nobody.
       await tester.tap(find.byKey(const ValueKey('account-block-cancel')));
       await tester.pumpAndSettle();
       expect(home.blocked, isEmpty);
-      await tester.tap(find.byKey(const ValueKey('account-block')));
-      await tester.pumpAndSettle();
+      await block();
       await tester.tap(find.byKey(const ValueKey('account-block-confirm')));
       await tester.pumpAndSettle();
       expect(home.blocked.keys, ['ana']);
@@ -670,7 +693,9 @@ void main() {
       await pumpInbox(tester, home: home, remote: remote);
       await tester.tap(find.byKey(const ValueKey('inbox-entry-c-space')));
       await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('conversation-header')), findsOneWidget);
       expect(find.byKey(const ValueKey('account-block')), findsNothing);
+      expect(find.byKey(const ValueKey('context-thread-more')), findsNothing, reason: 'nor a menu that holds it');
     });
   });
 }
