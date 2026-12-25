@@ -24,7 +24,7 @@ import '../helpers/which_me.dart';
 /// `demand` what only somebody without a place is asked, `known` what stands there once the places are read.
 final _bothMes = [
   (name: 'the old Me', me: oldMe(), places: '/profiles', failed: 'profiles-unavailable', demand: 'profiles-add', known: 'profiles-add', linked: '/linked-accounts'),
-  (name: 'the new Me', me: newMe(), places: '/me/spaces', failed: 'my-spaces-local-unavailable', demand: null, known: 'my-spaces-list', linked: '/me/account/linked'),
+  (name: 'the new Me', me: newMe(), places: '/me/spaces', failed: 'my-spaces-local-unavailable', demand: 'my-spaces-empty', known: 'my-spaces-list', linked: '/me/account/linked'),
 ];
 
 Future<GoRouter> pumpApp(
@@ -148,10 +148,7 @@ void main() {
         expect(find.byKey(ValueKey(which.failed)),
             findsOneWidget);
         // #4795 slice 9b -- "Add a profile" is the bar's worded action.
-        // My places of the new Me does ask it over a list that failed: nothing is claimed for it here
-        if (which.demand case final demand?) {
-          expect(find.byKey(ValueKey(demand)), findsNothing, reason: 'nothing of a list that is not known');
-        }
+        expect(find.byKey(ValueKey(which.demand)), findsNothing, reason: 'nothing of a list that is not known');
 
         // The server answers now: the list is back, the person stays on
         // the chooser they were sent to — it is theirs, not a detour.
