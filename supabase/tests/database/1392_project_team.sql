@@ -66,12 +66,12 @@ $f$;
 create temporary table answers (step text primary key, got text);
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
-select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'team1390-' || n || '@example.test', '', now(), now(), now()
+select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'team1392-' || n || '@example.test', '', now(), now(), now()
   from generate_series(1, 9) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, role_permissions) values
-  (pg_temp.u(101), 'Team 1390', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"standaloneInvoicing": true, "purchases": true}',
+  (pg_temp.u(101), 'Team 1392', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"standaloneInvoicing": true, "purchases": true}',
    '{"co_owner": ["issueInvoices"], "admin": ["viewFinances"]}'),
-  (pg_temp.u(102), 'Elsewhere 1390', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(8), '{"standaloneInvoicing": true, "purchases": true}', '{}');
+  (pg_temp.u(102), 'Elsewhere 1392', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(8), '{"standaloneInvoicing": true, "purchases": true}', '{}');
 -- 201 the owner, 202 bills and buys nothing, 203 on the team, 204 left, 205 a kiosk, 206 sees the finances, 207 on another
 -- team, 208 another business, 209 leaves later, 210 a customer
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, co_owner, is_kiosk, status, joined_at) values

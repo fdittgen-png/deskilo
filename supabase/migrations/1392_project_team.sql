@@ -521,4 +521,4 @@ revoke execute on function public.me_calendar_page(uuid, timestamptz, timestampt
 comment on function public.me_calendar_page(uuid, timestamptz, timestamptz, timestamptz, text, integer) is
  'What the person''s calendar shows between two moments, page by page: their bookings, classes, requests, invoices and meetings, and of the project books they may read the dated work, done or not, with each project''s first and last day. Who is on a project''s team is no date.';
 
-select public.set_deskilo_schema_version(1390);
+select public.set_deskilo_schema_version(1392);
