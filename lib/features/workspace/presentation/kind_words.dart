@@ -17,7 +17,7 @@ import '../domain/session_variant.dart';
 import '../domain/session_variants.g.dart';
 
 /// A word for one and for several.
-typedef WordPair = ({String one, String many});
+typedef _WordPair = ({String one, String many});
 
 /// The words of the kind of business or of activity [code], for
 /// [Lexicon.installKindWords]; null when it brings none, is not known or is
@@ -40,52 +40,114 @@ String? _variantWord(
   SessionVariant variant,
   AppLocalizations l10n,
   String key,
-) => switch (key) {
-  'sessionPractitionersTitle' => wordPairOf(variant.personWord, l10n)?.many,
-  'sessionTimetablePractitioner' => wordPairOf(variant.personWord, l10n)?.one,
-  'sessionBookingTitle' => wordPairOf(variant.sessionWord, l10n)?.many,
-  'sessionTimetableService' => wordPairOf(variant.sessionWord, l10n)?.one,
-  'sessionRosterParticipants' => wordPairOf(variant.clientWord, l10n)?.many,
-  'sessionPlannerBookedNotNotified' => notNotifiedSentenceOf(
-    variant.clientWord,
-    l10n,
+) {
+  _WordPair? pair(String? word) => _pairOf(SessionWord.fromKey(word), l10n);
+  return switch (key) {
+    'sessionPractitionersTitle' => pair(variant.personWord)?.many,
+    'sessionTimetablePractitioner' => pair(variant.personWord)?.one,
+    'sessionBookingTitle' => pair(variant.sessionWord)?.many,
+    'sessionTimetableService' => pair(variant.sessionWord)?.one,
+    'sessionRosterParticipants' => pair(variant.clientWord)?.many,
+    'sessionPlannerBookedNotNotified' => _notNotifiedOf(
+      SessionWord.fromKey(variant.clientWord),
+      l10n,
+    ),
+    _ => null,
+  };
+}
+
+/// The texts of [word] in [l10n]; null for no word.
+_WordPair? _pairOf(SessionWord? word, AppLocalizations l10n) => switch (word) {
+  null => null,
+  SessionWord.teacher => (
+    one: l10n.lexiconWordTeacher,
+    many: l10n.lexiconWordTeachers,
   ),
-  _ => null,
+  SessionWord.tutor => (
+    one: l10n.lexiconWordTutor,
+    many: l10n.lexiconWordTutors,
+  ),
+  SessionWord.trainer => (
+    one: l10n.lexiconWordTrainer,
+    many: l10n.lexiconWordTrainers,
+  ),
+  SessionWord.instructor => (
+    one: l10n.lexiconWordInstructor,
+    many: l10n.lexiconWordInstructors,
+  ),
+  SessionWord.therapist => (
+    one: l10n.lexiconWordTherapist,
+    many: l10n.lexiconWordTherapists,
+  ),
+  SessionWord.physiotherapist => (
+    one: l10n.lexiconWordPhysiotherapist,
+    many: l10n.lexiconWordPhysiotherapists,
+  ),
+  SessionWord.osteopath => (
+    one: l10n.lexiconWordOsteopath,
+    many: l10n.lexiconWordOsteopaths,
+  ),
+  SessionWord.coach => (
+    one: l10n.lexiconWordCoach,
+    many: l10n.lexiconWordCoaches,
+  ),
+  SessionWord.nutritionist => (
+    one: l10n.lexiconWordNutritionist,
+    many: l10n.lexiconWordNutritionists,
+  ),
+  SessionWord.speechTherapist => (
+    one: l10n.lexiconWordSpeechTherapist,
+    many: l10n.lexiconWordSpeechTherapists,
+  ),
+  SessionWord.stylist => (
+    one: l10n.lexiconWordStylist,
+    many: l10n.lexiconWordStylists,
+  ),
+  SessionWord.beautician => (
+    one: l10n.lexiconWordBeautician,
+    many: l10n.lexiconWordBeauticians,
+  ),
+  SessionWord.nailTechnician => (
+    one: l10n.lexiconWordNailTechnician,
+    many: l10n.lexiconWordNailTechnicians,
+  ),
+  SessionWord.barber => (
+    one: l10n.lexiconWordBarber,
+    many: l10n.lexiconWordBarbers,
+  ),
+  SessionWord.appointment => (
+    one: l10n.lexiconWordAppointment,
+    many: l10n.lexiconWordAppointments,
+  ),
+  SessionWord.lesson => (
+    one: l10n.lexiconWordLesson,
+    many: l10n.lexiconWordLessons,
+  ),
+  SessionWord.workshop => (
+    one: l10n.lexiconWordWorkshop,
+    many: l10n.lexiconWordWorkshops,
+  ),
+  SessionWord.client => (
+    one: l10n.lexiconWordClient,
+    many: l10n.lexiconWordClients,
+  ),
+  SessionWord.student => (
+    one: l10n.lexiconWordStudent,
+    many: l10n.lexiconWordStudents,
+  ),
+  SessionWord.patient => (
+    one: l10n.lexiconWordPatient,
+    many: l10n.lexiconWordPatients,
+  ),
 };
 
-/// The words in [l10n] for the key [word] of the registry; null for none and
-/// for a key this app has no words for.
-WordPair? wordPairOf(String? word, AppLocalizations l10n) => switch (word) {
-  'teacher' => (one: l10n.lexiconWordTeacher, many: l10n.lexiconWordTeachers),
-  'tutor' => (one: l10n.lexiconWordTutor, many: l10n.lexiconWordTutors),
-  'trainer' => (one: l10n.lexiconWordTrainer, many: l10n.lexiconWordTrainers),
-  'instructor' => (one: l10n.lexiconWordInstructor, many: l10n.lexiconWordInstructors),
-  'therapist' => (one: l10n.lexiconWordTherapist, many: l10n.lexiconWordTherapists),
-  'physiotherapist' => (one: l10n.lexiconWordPhysiotherapist, many: l10n.lexiconWordPhysiotherapists),
-  'osteopath' => (one: l10n.lexiconWordOsteopath, many: l10n.lexiconWordOsteopaths),
-  'coach' => (one: l10n.lexiconWordCoach, many: l10n.lexiconWordCoaches),
-  'nutritionist' => (one: l10n.lexiconWordNutritionist, many: l10n.lexiconWordNutritionists),
-  'speech_therapist' => (one: l10n.lexiconWordSpeechTherapist, many: l10n.lexiconWordSpeechTherapists),
-  'stylist' => (one: l10n.lexiconWordStylist, many: l10n.lexiconWordStylists),
-  'beautician' => (one: l10n.lexiconWordBeautician, many: l10n.lexiconWordBeauticians),
-  'nail_technician' => (one: l10n.lexiconWordNailTechnician, many: l10n.lexiconWordNailTechnicians),
-  'barber' => (one: l10n.lexiconWordBarber, many: l10n.lexiconWordBarbers),
-  'appointment' => (one: l10n.lexiconWordAppointment, many: l10n.lexiconWordAppointments),
-  'lesson' => (one: l10n.lexiconWordLesson, many: l10n.lexiconWordLessons),
-  'workshop' => (one: l10n.lexiconWordWorkshop, many: l10n.lexiconWordWorkshops),
-  'client' => (one: l10n.lexiconWordClient, many: l10n.lexiconWordClients),
-  'student' => (one: l10n.lexiconWordStudent, many: l10n.lexiconWordStudents),
-  'patient' => (one: l10n.lexiconWordPatient, many: l10n.lexiconWordPatients),
-  _ => null,
-};
-
-/// The sentence that nobody was told, about the people the key [clientWord]
-/// names; null where the product's sentence stays. It is a sentence per word,
-/// because an article and a verb follow the word in most languages.
-String? notNotifiedSentenceOf(String? clientWord, AppLocalizations l10n) =>
-    switch (clientWord) {
-      'client' => l10n.sessionPlannerBookedNotNotifiedClients,
-      'student' => l10n.sessionPlannerBookedNotNotifiedStudents,
-      'patient' => l10n.sessionPlannerBookedNotNotifiedPatients,
+/// The sentence that nobody was told, about the people [client] names; null
+/// where the product's sentence stays. It is a sentence per word, because an
+/// article and a verb follow the word in most languages.
+String? _notNotifiedOf(SessionWord? client, AppLocalizations l10n) =>
+    switch (client) {
+      SessionWord.client => l10n.sessionPlannerBookedNotNotifiedClients,
+      SessionWord.student => l10n.sessionPlannerBookedNotNotifiedStudents,
+      SessionWord.patient => l10n.sessionPlannerBookedNotNotifiedPatients,
       _ => null,
     };

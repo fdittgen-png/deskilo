@@ -110,27 +110,30 @@ void main() {
   });
 
   test('a word the app does not have is no word, never an error', () {
-    final en = lookupAppLocalizations(const Locale('en'));
-    expect(wordPairOf('astronaut', en), isNull);
-    expect(wordPairOf(null, en), isNull);
-    expect(notNotifiedSentenceOf('member', en), isNull);
+    expect(SessionWord.fromKey('astronaut'), isNull);
+    expect(SessionWord.fromKey(null), isNull);
+    expect([for (final word in SessionWord.values) SessionWord.fromKey(word.key)], SessionWord.values);
   });
 
   test('every word of the registry is there in five languages, one and several, and the sentence names the clients', () {
     for (final locale in AppLocalizations.supportedLocales) {
-      final l10n = lookupAppLocalizations(locale);
       for (final MapEntry(key: code, value: variant) in sessionVariants.entries) {
-        final where = '$locale: $code';
-        for (final word in [variant.personWord, variant.sessionWord, variant.clientWord].nonNulls) {
-          final pair = wordPairOf(word, l10n);
-          expect(pair, isNotNull, reason: '$where names $word, which kind_words.dart has no words for');
-          expect(pair!.one.trim(), isNotEmpty, reason: where);
-          expect(pair.many.trim(), isNotEmpty, reason: where);
+        final said = _said(code, locale.languageCode);
+        // Which keys of the app each word of the row answers; the last of them holds the word for several.
+        final answered = {
+          variant.personWord: ['sessionTimetablePractitioner', 'sessionPractitionersTitle'],
+          variant.sessionWord: ['sessionTimetableService', 'sessionBookingTitle'],
+          variant.clientWord: [_sentence, 'sessionRosterParticipants'],
+        };
+        for (final MapEntry(key: word, value: keys) in answered.entries) {
+          if (word == null) continue;
+          expect(SessionWord.fromKey(word), isNotNull, reason: '$code names $word, which the app has no word for');
+          for (final key in keys) {
+            expect(said[key] ?? '', isNotEmpty, reason: '$locale, $code: $word says nothing for $key');
+          }
         }
-        if (variant.clientWord case final word?) {
-          final sentence = notNotifiedSentenceOf(word, l10n);
-          expect(sentence, isNotNull, reason: '$where: no sentence for $word');
-          expect(sentence!.toLowerCase(), contains(wordPairOf(word, l10n)!.many.toLowerCase()), reason: where);
+        if (variant.clientWord != null) {
+          expect(said[_sentence]!.toLowerCase(), contains(said['sessionRosterParticipants']!.toLowerCase()), reason: '$locale, $code');
         }
       }
     }
