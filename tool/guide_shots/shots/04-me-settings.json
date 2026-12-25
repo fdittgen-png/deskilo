@@ -472,7 +472,7 @@
    "cut": {
     "from": "@regionalDeviceZone",
     "below": "@regionalDeviceZone",
-    "pad": 62
+    "pad": 70
    }
   },
   {

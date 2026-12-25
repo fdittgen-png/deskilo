@@ -215,7 +215,7 @@ Usted no recuerda su contraseña. Recibe por correo un código de un solo uso y 
 
 Usted quiere echar un vistazo antes de comprometerse a nada. La demo es un espacio inventado, Atelier du Marché: las personas, las reservas y las facturas son ficticias, nada de lo que haga llega a un espacio real y no hace falta ninguna cuenta.
 
-<p><img src="images/user-start-demo.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-demo.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -225,7 +225,7 @@ Usted quiere echar un vistazo antes de comprometerse a nada. La demo es un espac
 4. Toque **Reiniciar la demo** y confirme para dejarlo todo como estaba al principio: lo que hizo allí se pierde.
 5. Toque **Salir de la demo** cuando termine.
 
-<p><img src="images/user-start-demo--bar.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-demo--bar.es.bee5c9eb1.jpg" width="280"></p>
 
 **Conviene saber**
 
@@ -349,7 +349,7 @@ Lea el nombre, el lugar, la actividad, su respuesta sobre el IVA, el plano y las
 
 Usted no tiene ningún código pero quisiera encontrar un lugar cercano. Los negocios que publican una página aparecen en un directorio público.
 
-<p><img src="images/user-start-find.es.b13625c10.jpg" width="280"></p>
+<p><img src="images/user-start-find.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -377,7 +377,7 @@ Un lugar muestra su imagen, su ubicación y su tipo de negocio. Su página agrup
 
 Usted quiere ver en un solo sitio qué viene después, qué le espera y qué debe, en todos los negocios a los que pertenece. **Yo** es solo suyo. Nunca adopta el aspecto de un negocio; cada negocio conserva el mismo color en todas las páginas de Yo.
 
-<p><img src="images/user-me-home.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-me-home.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -386,7 +386,7 @@ Usted quiere ver en un solo sitio qué viene después, qué le espera y qué deb
 3. Abra [Mis lugares](https://fdittgen-png.github.io/deskilo/#/me/spaces) para entrar en un negocio. Toque **Abrir**, o **Abrir el negocio de prueba** para practicar en su lado de prueba. La pantalla se llena con el color, el motivo y el logotipo del negocio, y después el negocio se abre.
 4. Para añadir un lugar, elija **Unirse con un código** arriba, o **Crear un negocio** en el menú de los tres puntos.
 
-<p><img src="images/user-me-home--card.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-me-home--card.es.bee5c9eb1.jpg" width="280"></p>
 
 **Yo** tiene cinco páginas: **Hoy**, **Calendario**, **Mis lugares**, **Mensajes** y **Descubrir**. Lo que le concierne como persona está detrás de su foto, en **Su cuenta**: **Mis datos**, **Privacidad y cuenta**, y **Ayuda y asistente**. Todas las páginas están hechas igual: arriba, el nombre de la página y sus botones; debajo, una o dos líneas que acotan lo que ve; y después, las entradas. Toque una entrada para leerla. En una pantalla ancha se abre junto a la página; en un teléfono, encima de ella.
 
@@ -406,7 +406,7 @@ Usted quiere ver en un solo sitio qué viene después, qué le espera y qué deb
 
 Usted pertenece a varios negocios y quiere su propio orden. Los corazones, los grupos, las estrellas y el orden son solo suyos: ningún negocio los ve.
 
-<p><img src="images/user-me-organise.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-me-organise.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -416,7 +416,7 @@ Usted pertenece a varios negocios y quiere su propio orden. Los corazones, los g
 4. Elija **Mi valoración** y dé de una a cinco estrellas, o **Sin valoración** para borrarlas.
 5. Escriba en **Buscar mis lugares** para encontrar uno. El botón de orden ofrece **Mi orden**, **Usados recientemente**, **Mejor valorados** y **A–Z**; con **Todos**, **Activos**, **Solicitudes y visitas** y **Pasados** elige cuáles ve.
 
-<p><img src="images/user-me-organise--favourite.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-me-organise--favourite.es.bee5c9eb1.jpg" width="280"></p>
 
 **Conviene saber**
 
@@ -435,6 +435,8 @@ Usted pertenece a varios negocios y quiere su propio orden. Los corazones, los g
 Un solo calendario reúne las fechas de todas las empresas con las que está vinculado: sus reservas y las clases a las que asiste o que imparte, las solicitudes pendientes y las decisiones tomadas, y las facturas y recordatorios que una empresa le ha enviado, aunque no sea miembro. Siempre está ahí. Si no lo usa, ocúltelo para usted en [Privacidad y cuenta](https://fdittgen-png.github.io/deskilo/#/me/account), en **Lo que muestra Yo**: en el mismo lugar se ocultan **Reuniones compartidas**, **Exportación y suscripción del calendario**, **Descubrir** y **Mensajes**. Una función oculta desaparece de su menú y sus páginas en todos sus dispositivos y vuelve tal como estaba cuando la muestra de nuevo. **Hoy**, **Mis lugares** y **Mis datos**, donde están las facturas recibidas, siempre permanecen.
 
 [Simulación en inglés](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=es-calendar) · Sam reserva un escritorio a las 9:00 e imparte yoga a las 18:00. Compara su calendario con la reserva que ve North Desk.
+
+<p><img src="images/user-me-calendar.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -455,6 +457,8 @@ Una clase que usted dirige aparece una vez, como **Clase que imparte** o **Clase
 **Clases.** En Yo › **Descubrir**, **Clases** muestra las clases que puede reservar, una semana cada vez, como **Lista** o como **Calendario**. **Filtros** las reduce a una clase, un profesional o un nivel, cuando hay donde elegir. **Reservar** reserva su plaza al instante; la confirmación nombra el negocio, la hora en la zona horaria de ese negocio y hasta cuándo la cancelación es gratuita, y **Añadir a mi calendario** guarda la clase como archivo de calendario. Toque una clase para leerlo todo sobre ella y para guardarla de nuevo. **Cancelar la reserva** dice primero qué clase, en qué negocio y cuándo.
 
 **Sus clases en su lista.** En [Mis datos](https://fdittgen-png.github.io/deskilo/#/me/data?view=reservations) › **Reservas**, sus clases aparecen bajo sus reservas de plazas, en **Clases**. **Próximas**, **Pasadas** y **Canceladas**, el periodo y el negocio acotan unas y otras. Cada clase muestra su día y sus horas en la zona horaria de su negocio, quién la imparte, dónde, y en qué punto está usted: reservada (con hasta cuándo la cancelación es gratuita), su número en la lista de espera, una plaza guardada para usted hasta una hora, **Asistida** o **Perdida**. Toque una clase para leerla y para usar **Cancelar la reserva** o **Renunciar**; **Aceptar la plaza** está en la propia clase. Cada uno de estos botones actúa en el negocio del que se leyó la clase, tras decir qué clase, en qué negocio y cuándo; **Mantener mi plaza** no cambia nada. Si el negocio lo rechaza, la clase dice por qué con **Reintentar**; si la respuesta no llegó, **Enviar de nuevo** envía la misma solicitud, nunca una segunda reserva. Un negocio cuyas clases no se han podido leer lo dice con **Reintentar**. Con un lector de pantalla, cada botón nombra su clase, su día, su hora y su negocio.
+
+<p><img src="images/user-me-reservations.es.bee5c9eb1.jpg" width="280"></p>
 
 **Conviene saber**
 
@@ -1681,7 +1685,7 @@ Usted quiere que los administradores eliminen sus propias reservas sin esperar.
 
 Usted quiere todas sus conversaciones en una sola lista, sea cual sea el negocio o el servidor al que pertenezcan.
 
-<p><img src="images/user-collaborate-messages.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-messages.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -1708,7 +1712,7 @@ Usted quiere todas sus conversaciones en una sola lista, sea cual sea el negocio
 
 Usted quiere escribir a alguien nuevo, o a varias personas a la vez.
 
-<p><img src="images/user-collaborate-messages-new.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-messages-new.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -1717,7 +1721,7 @@ Usted quiere escribir a alguien nuevo, o a varias personas a la vez.
 3. Toque a la persona; se abre la conversación.
 4. Para un grupo, elija **Nuevo grupo** en el menú de los tres puntos de arriba, póngale un **Nombre del grupo**, **Añadir personas** y toque **Crear grupo**.
 
-<p><img src="images/user-collaborate-messages-group.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-messages-group.es.bee5c9eb1.jpg" width="280"></p>
 
 **Conviene saber**
 
@@ -1756,7 +1760,7 @@ Alguien de quien usted no eligió recibir noticias le ha escrito, y usted decide
 
 Usted quiere que una persona deje de verle y de escribirle.
 
-<p><img src="images/user-collaborate-me-privacy--blocked.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-me-privacy--blocked.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -1802,7 +1806,7 @@ Usted quiere saber qué le avisa y, si lo prefiere, desactivar los avisos en est
 
 Usted quiere encontrar negocios que se publican a sí mismos y escribir a sus anfitriones.
 
-<p><img src="images/user-collaborate-discover.es.b52c27427.jpg" width="280"></p>
+<p><img src="images/user-collaborate-discover.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -1850,7 +1854,7 @@ Quiere saber cuáles de los negocios que lista Descubrir tienen un puesto, una s
 
 Usted quiere que las personas ajenas a sus espacios puedan leer unas palabras sobre usted.
 
-<p><img src="images/user-collaborate-me-privacy--public-profile.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-me-privacy--public-profile.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -1956,8 +1960,8 @@ Usted quiere el inglés en un espacio y el francés en los demás, o un tema osc
 
 Usted quiere que le reconozcan en el directorio, en el plano y en los mensajes.
 
-<p><img src="images/user-profile-settings-photo.es.b8fa17aa9.jpg" width="280"></p>
-<p><img src="images/user-profile-settings-photo-sheet.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-photo.es.bee5c9eb1.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-photo-sheet.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -2070,7 +2074,7 @@ Usted quiere saber en qué condiciones se le factura.
 
 Usted quiere que sus compañeros puedan localizarle por WhatsApp, o dejar de compartir el número.
 
-<p><img src="images/user-profile-settings-whatsapp.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-whatsapp.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -2183,7 +2187,7 @@ Usted quiere iniciar sesión escaneando su credencial en lugar de escribir su co
 
 Usted quiere la app en su propio idioma.
 
-<p><img src="images/user-profile-settings-language.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-language.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -2204,7 +2208,7 @@ Usted quiere la app en su propio idioma.
 
 Usted quiere la app más clara o más oscura.
 
-<p><img src="images/user-profile-settings-theme.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-theme.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -2244,7 +2248,7 @@ Usted prefiere la barra inferior, o el menú que conoce de la web.
 
 Usted quiere que los importes y las fechas se escriban como usted los lee, sea cual sea el idioma de la app.
 
-<p><img src="images/user-profile-settings-regional-formats.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-regional-formats.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -2267,7 +2271,7 @@ Usted quiere que los importes y las fechas se escriban como usted los lee, sea c
 
 Usted prefiere las horas en formato de 24 o de 12 horas.
 
-<p><img src="images/user-profile-settings-clock.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-clock.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -2289,7 +2293,7 @@ Usted prefiere las horas en formato de 24 o de 12 horas.
 
 Usted está de viaje y quiere las horas tal como las marca su propio reloj.
 
-<p><img src="images/user-profile-settings-device-zone.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-device-zone.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -2311,7 +2315,7 @@ Usted está de viaje y quiere las horas tal como las marca su propio reloj.
 
 Usted ocultó los consejos de ayuda y ahora quiere recuperarlos.
 
-<p><img src="images/user-profile-settings-restore-hints.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-restore-hints.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -2353,7 +2357,7 @@ Usted escanea credenciales con una tableta fijada a la pared cuya cámara traser
 
 Usted quiere iniciar sesión con otra identidad, como una cuenta de Google, además de con su correo.
 
-<p><img src="images/user-profile-settings-linked-accounts.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-linked-accounts.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -2374,8 +2378,8 @@ Usted quiere iniciar sesión con otra identidad, como una cuenta de Google, adem
 
 Usted quiere saber quién puede leer qué sobre usted, y quién ha mirado realmente.
 
-<p><img src="images/user-privacy-overview.es.b8fa17aa9.jpg" width="280"></p>
-<p><img src="images/user-privacy-visibility.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-overview.es.bee5c9eb1.jpg" width="280"></p>
+<p><img src="images/user-privacy-visibility.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -2397,7 +2401,7 @@ Usted quiere saber quién puede leer qué sobre usted, y quién ha mirado realme
 
 Usted quiere decidir, elemento por elemento, quién ve su nombre, su biografía, sus datos de contacto y su presencia.
 
-<p><img src="images/user-privacy-audiences--card.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-audiences--card.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -2452,7 +2456,7 @@ Quiere saber qué negocios le conocen, en qué calidad y desde cuándo, y qué p
 
 Usted quiere una página con su nombre y unas pocas palabras que la gente pueda leer sin una cuenta.
 
-<p><img src="images/user-privacy-public-profile.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-public-profile.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -2474,7 +2478,7 @@ Usted quiere una página con su nombre y unas pocas palabras que la gente pueda 
 
 Usted quiere una copia de todo lo que DesKilo guarda sobre usted.
 
-<p><img src="images/user-privacy-export.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-export.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -2496,7 +2500,7 @@ Usted quiere una copia de todo lo que DesKilo guarda sobre usted.
 
 Usted quiere dejar un espacio y que se borren sus datos.
 
-<p><img src="images/user-privacy-erase.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-erase.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -2519,7 +2523,7 @@ Usted quiere dejar un espacio y que se borren sus datos.
 
 Usted quiere pedir al espacio una copia, una corrección, una limitación o la supresión, y conservar un registro.
 
-<p><img src="images/user-privacy-requests.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-requests.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -2541,7 +2545,7 @@ Usted quiere pedir al espacio una copia, una corrección, una limitación o la s
 
 Usted quiere dejar de recibir notificaciones en este dispositivo, o volver a activarlas.
 
-<p><img src="images/user-privacy-push.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-push.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -2586,7 +2590,7 @@ Usted quiere saber qué envía la app cuando algo falla, o impedirlo.
 
 Usted quiere volver a leer lo que aceptó sobre sus datos.
 
-<p><img src="images/user-privacy-consent.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-consent.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -4004,6 +4008,8 @@ Elija **Nuevo presupuesto**, el cliente, las fechas y añada las líneas. **Guar
 
 **Las líneas forman una tabla.** En un ordenador o una tableta cada línea es una fila: **Descripción**, **Cantidad**, **Unidad**, **Precio unitario**, **Tipo de IVA** y **Total**; **Deseado para el** es una columna solo mientras las líneas tienen días propios. En un teléfono cada línea es una tarjeta. Una línea que aún no ha empezado ofrece enseguida su artículo y su servicio. Lo demás que puede tener una línea (su artículo, su servicio y su variante, adónde va la mercancía, **El precio incluye el impuesto**, para cuántas unidades es el precio, de dónde viene el precio) se abre debajo con el botón **Más sobre esta línea**; una marca en el botón dice que ahí hay algo indicado, y una línea a la que le falta algo de esto se abre sola. Debajo de un precio unitario que incluye el impuesto pone **IVA incluido**. El tabulador recorre la fila en el orden de lectura, y la tecla Intro en el precio unitario de la última línea, o en su número, empieza la siguiente. Un pedido y una factura sin mes se escriben igual.
 
+<p><img src="images/user-money-quotes.es.bee5c9eb1.jpg" width="560"></p>
+
 **Un borrador puede esperar sin terminar.** **Guardar borrador** conserva también un presupuesto a cuyas líneas aún les falta un texto, un artículo, una variante, una cantidad, un precio o una unidad. Nada se rellena por usted: un precio que deja sin indicar queda vacío, no es 0, y un artículo cuyas variantes tienen precios propios no tiene precio hasta que elija la variante. En lugar del total, el presupuesto dice entonces **Total cuando cada línea tenga un precio**. La página nombra la primera línea en la que falta algo y dice qué hacer allí; **Ir al campo** le lleva hasta él. **Enviar** no envía nada mientras falte una parte, ni en el editor ni en la página del presupuesto, donde **Ir al campo** abre el editor en ese campo.
 
 Si el cliente quiere los artículos para un día concreto, indique **Deseado para el**. Ese día vale entonces para cada línea: todas lo muestran, bloqueado, hasta que usted lo borre y dé a las líneas sus propios días. No puede ser anterior a la fecha del presupuesto. Un pedido hecho a partir del presupuesto toma ese día, salvo que ya haya pasado.
@@ -4722,6 +4728,8 @@ Quiere leer una cifra sin dudar de lo que incluye.
 **Público:** Miembro
 
 Pertenece a varios espacios y quiere ver todas sus facturas, pagos y recordatorios en un solo lugar.
+
+<p><img src="images/user-money-finances.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 
@@ -9484,7 +9492,7 @@ En este capítulo:
 
 Quiere un lugar donde probar cosas sin tocar las reservas y facturas reales. Un espacio puede venir en pareja: una cara de pruebas y una cara real, con el mismo nombre.
 
-<p><img src="images/user-advanced-environments.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-advanced-environments.es.bee5c9eb1.jpg" width="280"></p>
 
 **Pasos**
 

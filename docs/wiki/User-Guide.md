@@ -215,7 +215,7 @@ You cannot remember your password. You get a one-time code by e-mail and use it 
 
 You want to look around before you commit to anything. The demo is a made-up space, Atelier du Marché: the people, bookings and bills are invented, nothing you do reaches a real space, and no account is needed.
 
-<p><img src="images/user-start-demo.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-demo.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -225,7 +225,7 @@ You want to look around before you commit to anything. The demo is a made-up spa
 4. Tap **Reset the demo** and confirm to put everything back as it started: what you did there is lost.
 5. Tap **Leave the demo** when you are done.
 
-<p><img src="images/user-start-demo--bar.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-demo--bar.en.bee5c9eb1.jpg" width="280"></p>
 
 **Good to know**
 
@@ -349,7 +349,7 @@ Read the name, the place, the kind, your answer about VAT, the plan, and what **
 
 You do not have a code but you would like to find a place near you. Businesses that publish a page appear in a public directory.
 
-<p><img src="images/user-start-find.en.b13625c10.jpg" width="280"></p>
+<p><img src="images/user-start-find.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -377,7 +377,7 @@ A place shows its picture, its location and its kind of business. Its page group
 
 You want one place that shows what comes next, what waits for you and what you owe, across every business you belong to. **Me** is yours alone. It never takes the look of a business; each business keeps one colour on all its pages.
 
-<p><img src="images/user-me-home.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-me-home.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -386,7 +386,7 @@ You want one place that shows what comes next, what waits for you and what you o
 3. Open [My places](https://fdittgen-png.github.io/deskilo/#/me/spaces) to go into a business. Tap **Open**, or **Open test business** for its practice side. The screen fills with the business's colour, pattern and logo, then the business opens.
 4. To add a place, choose **Join with a code** at the top, or **Create a business** behind the three dots.
 
-<p><img src="images/user-me-home--card.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-me-home--card.en.bee5c9eb1.jpg" width="280"></p>
 
 Me has five pages: **Today**, **Calendar**, **My places**, **Messages** and **Discover**. What concerns you as a person stands behind your picture, under **Your account**: **My data**, **Privacy and account**, and **Help and assistant**. Every page is built the same way: its name and its buttons at the top, below them one or two lines that narrow what you see, then the entries. Tap an entry to read it. On a wide screen it opens beside the page, on a phone over it.
 
@@ -406,7 +406,7 @@ Me has five pages: **Today**, **Calendar**, **My places**, **Messages** and **Di
 
 You belong to several businesses and want your own order. Hearts, groups, stars and the order are yours alone: no business sees them.
 
-<p><img src="images/user-me-organise.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-me-organise.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -416,7 +416,7 @@ You belong to several businesses and want your own order. Hearts, groups, stars 
 4. Choose **My review** and give one to five stars, or **No rating** to clear them.
 5. Type in **Search my places** to find one. The sort button offers **My order**, **Recently used**, **Best rated** and **A–Z**; **All**, **Active**, **Requests and visits** and **Past** show only some of them.
 
-<p><img src="images/user-me-organise--favourite.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-me-organise--favourite.en.bee5c9eb1.jpg" width="280"></p>
 
 **Good to know**
 
@@ -435,6 +435,8 @@ You belong to several businesses and want your own order. Hearts, groups, stars 
 One calendar holds the dates of every business you are connected to: your bookings and the classes you attend or teach, the requests you are waiting on and the decisions taken on them, and the invoices and reminders a business sent you even where you are not a member. It is always there. If you do not use it, hide it for yourself in [Privacy and account](https://fdittgen-png.github.io/deskilo/#/me/account), under **What Me shows**: the same place hides **Shared meetings**, **Calendar export and subscription**, **Discover** and **Messages**. A hidden function leaves your menu and pages on every device, and comes back as it was when you show it again. **Today**, **My places** and **My data**, where the invoices you received are, always stay.
 
 [Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-calendar) · Sam books a desk at 09:00 and teaches yoga at 18:00. Compare Sam’s calendar with the reservation North Desk sees.
+
+<p><img src="images/user-me-calendar.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -455,6 +457,8 @@ A class you lead shows once, as **Class you teach** or **Class you organise**. I
 **Classes.** In Me › **Discover**, **Classes** shows the classes you may book, one week at a time, as a **List** or as a **Calendar**. **Filters** narrows them to a class, a practitioner or a level, when there is a choice. **Book** books your place at once; the confirmation names the business, the time in that business's time zone and until when cancelling is free, and **Add to my calendar** saves the class as a calendar file. Tap a class to read everything about it and to save it again. **Cancel booking** first says which class, in which business and when.
 
 **Your classes in your list.** In [My data](https://fdittgen-png.github.io/deskilo/#/me/data?view=reservations) › **Reservations**, your classes stand under your place bookings, in **Classes**. **Upcoming**, **Past** and **Cancelled**, the period and the business narrow both. Each class shows its day and hours in its business's time zone, who gives it, where, and where you stand: booked (with until when cancelling is free), your number on the waiting list, a place held for you until a time, **Attended** or **Missed**. Tap a class to read it and to use **Cancel booking** or **Give up**; **Take the place** stands at the class itself. Each acts in the business the class was read from, after saying which class, in which business and when; **Keep my place** changes nothing. If the business refuses, the class says why with **Try again**; if the answer did not arrive, **Send again** sends the same request, never a second booking. A business whose classes could not be read says so with **Try again**. With a screen reader, each button names its class, day, time and business.
+
+<p><img src="images/user-me-reservations.en.bee5c9eb1.jpg" width="280"></p>
 
 **Good to know**
 
@@ -1681,7 +1685,7 @@ You want administrators to delete their own bookings without waiting.
 
 You want all your conversations in one list, whichever business or server they belong to.
 
-<p><img src="images/user-collaborate-messages.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-messages.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -1708,7 +1712,7 @@ You want all your conversations in one list, whichever business or server they b
 
 You want to write to someone new, or to several people at once.
 
-<p><img src="images/user-collaborate-messages-new.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-messages-new.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -1717,7 +1721,7 @@ You want to write to someone new, or to several people at once.
 3. Tap the person; the conversation opens.
 4. For a group, choose **New group** behind the three dots at the top, give it a **Group name**, **Add people** and tap **Create group**.
 
-<p><img src="images/user-collaborate-messages-group.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-messages-group.en.bee5c9eb1.jpg" width="280"></p>
 
 **Good to know**
 
@@ -1756,7 +1760,7 @@ Someone you did not choose to hear from wrote to you, and you decide what happen
 
 You want a person to stop seeing you and writing to you.
 
-<p><img src="images/user-collaborate-me-privacy--blocked.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-me-privacy--blocked.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -1802,7 +1806,7 @@ You want to know what alerts you, and to switch alerts off on this device if you
 
 You want to find businesses that publish themselves, and write to their hosts.
 
-<p><img src="images/user-collaborate-discover.en.b52c27427.jpg" width="280"></p>
+<p><img src="images/user-collaborate-discover.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -1850,7 +1854,7 @@ You want to know which of the businesses Discover lists has a desk, a meeting ro
 
 You want people outside your spaces to be able to read a few words about you.
 
-<p><img src="images/user-collaborate-me-privacy--public-profile.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-me-privacy--public-profile.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -1956,8 +1960,8 @@ You want English in one workspace and French in the others, or a dark theme in j
 
 You want people to recognise you in the directory, on the plan and in messages.
 
-<p><img src="images/user-profile-settings-photo.en.b8fa17aa9.jpg" width="280"></p>
-<p><img src="images/user-profile-settings-photo-sheet.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-photo.en.bee5c9eb1.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-photo-sheet.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -2070,7 +2074,7 @@ You want to know on what terms you are invoiced.
 
 You want colleagues to reach you on WhatsApp, or to stop sharing the number.
 
-<p><img src="images/user-profile-settings-whatsapp.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-whatsapp.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -2183,7 +2187,7 @@ You want to sign in by scanning your badge instead of typing your e-mail.
 
 You want the app in your own language.
 
-<p><img src="images/user-profile-settings-language.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-language.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -2204,7 +2208,7 @@ You want the app in your own language.
 
 You want the app lighter or darker.
 
-<p><img src="images/user-profile-settings-theme.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-theme.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -2244,7 +2248,7 @@ You prefer the bottom bar, or the menu you know from the web.
 
 You want amounts and dates written the way you read them, whatever the app language.
 
-<p><img src="images/user-profile-settings-regional-formats.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-regional-formats.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -2267,7 +2271,7 @@ You want amounts and dates written the way you read them, whatever the app langu
 
 You prefer 24-hour or 12-hour times.
 
-<p><img src="images/user-profile-settings-clock.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-clock.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -2289,7 +2293,7 @@ You prefer 24-hour or 12-hour times.
 
 You are travelling and want times as your own clock shows them.
 
-<p><img src="images/user-profile-settings-device-zone.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-device-zone.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -2311,7 +2315,7 @@ You are travelling and want times as your own clock shows them.
 
 You dismissed the help hints and now want them back.
 
-<p><img src="images/user-profile-settings-restore-hints.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-restore-hints.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -2353,7 +2357,7 @@ You scan badges with a wall-mounted tablet whose back camera faces the wall.
 
 You want to sign in with another identity, such as a Google account, as well as your e-mail.
 
-<p><img src="images/user-profile-settings-linked-accounts.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-linked-accounts.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -2374,8 +2378,8 @@ You want to sign in with another identity, such as a Google account, as well as 
 
 You want to know who can read what about you, and who actually looked.
 
-<p><img src="images/user-privacy-overview.en.b8fa17aa9.jpg" width="280"></p>
-<p><img src="images/user-privacy-visibility.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-overview.en.bee5c9eb1.jpg" width="280"></p>
+<p><img src="images/user-privacy-visibility.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -2397,7 +2401,7 @@ You want to know who can read what about you, and who actually looked.
 
 You want to decide, one item at a time, who sees your name, bio, contact details and presence.
 
-<p><img src="images/user-privacy-audiences--card.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-audiences--card.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -2452,7 +2456,7 @@ You want to know which businesses know you, in what capacity and since when, and
 
 You want a page with your name and a few words that people can read without an account.
 
-<p><img src="images/user-privacy-public-profile.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-public-profile.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -2474,7 +2478,7 @@ You want a page with your name and a few words that people can read without an a
 
 You want a copy of everything DesKilo holds about you.
 
-<p><img src="images/user-privacy-export.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-export.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -2496,7 +2500,7 @@ You want a copy of everything DesKilo holds about you.
 
 You want to leave a workspace and have your data erased.
 
-<p><img src="images/user-privacy-erase.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-erase.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -2519,7 +2523,7 @@ You want to leave a workspace and have your data erased.
 
 You want to ask the workspace for a copy, a correction, a restriction or erasure, and keep a record.
 
-<p><img src="images/user-privacy-requests.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-requests.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -2541,7 +2545,7 @@ You want to ask the workspace for a copy, a correction, a restriction or erasure
 
 You want to stop notifications from being sent to this device, or turn them back on.
 
-<p><img src="images/user-privacy-push.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-push.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -2586,7 +2590,7 @@ You want to know what the app sends when something goes wrong, or to stop it.
 
 You want to reread what you accepted about your data.
 
-<p><img src="images/user-privacy-consent.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-consent.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -4004,6 +4008,8 @@ Choose **New quote**, pick the customer, set the dates and add the lines. **Save
 
 **The lines are a table.** On a computer or a tablet each line is one row: **Description**, **Quantity**, **Unit**, **Unit price**, **VAT rate** and **Total**; **Wanted by** is a column only while the lines have days of their own. On a phone each line is a card. A line you have not begun offers its item and its service at once. What else a line can have (its item, service and variant, where the goods go, **The price includes tax**, how many units the price is for, where the price comes from) opens under it with the button **More about this line**; a mark on the button says that something is set there, and a line that lacks one of these opens by itself. A unit price that has the VAT in it says **incl. VAT** under it. Tab goes through a row as you read it, and Enter in the unit price of the last line, or in its number, begins the next line. An order and an invoice without a month are written the same way.
 
+<p><img src="images/user-money-quotes.en.bee5c9eb1.jpg" width="560"></p>
+
 **A draft may wait unfinished.** **Save draft** also keeps a quote whose lines still lack a text, an item, a variant, a quantity, a price or a unit. Nothing is filled in for you: a price you leave out stays empty, it is not 0, and an item whose variants have prices of their own has no price until you choose the variant. In place of the total the quote then reads **Total once every line has a price**. The page names the first line with something missing and says what to do there; **Go to the field** takes you to it. **Send** sends nothing while a part is missing, neither in the editor nor on the quote's own page, where **Go to the field** opens the editor at that field.
 
 When the customer wants the goods by a certain day, set **Wanted by**. That day then holds for every line: each line shows it, locked, until you clear it and give the lines days of their own. It cannot be before the quote's date. An order made from the quote takes the day over, unless it is already past.
@@ -4722,6 +4728,8 @@ You want to read a figure without second-guessing what it includes.
 **Audience:** Member
 
 You belong to several spaces and want all your invoices, payments and reminders in one place.
+
+<p><img src="images/user-money-finances.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 
@@ -9484,7 +9492,7 @@ In this chapter:
 
 You want a place to try things out without touching the real bookings and invoices. A space can come as a pair: a test side and a real side, with the same name.
 
-<p><img src="images/user-advanced-environments.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-advanced-environments.en.bee5c9eb1.jpg" width="280"></p>
 
 **Steps**
 

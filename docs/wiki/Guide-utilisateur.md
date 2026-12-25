@@ -215,7 +215,7 @@ Vous ne vous souvenez plus de votre mot de passe. Vous recevez un code à usage 
 
 Vous voulez jeter un coup d'œil avant de vous engager. La démo est un espace fictif, Atelier du Marché : les personnes, les réservations et les factures sont inventées, rien de ce que vous faites n'atteint un espace réel, et aucun compte n'est nécessaire.
 
-<p><img src="images/user-start-demo.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-demo.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -225,7 +225,7 @@ Vous voulez jeter un coup d'œil avant de vous engager. La démo est un espace f
 4. Touchez **Réinitialiser la démo** et confirmez pour tout remettre comme au départ : ce que vous y avez fait est perdu.
 5. Touchez **Quitter la démo** quand vous avez terminé.
 
-<p><img src="images/user-start-demo--bar.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-demo--bar.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Bon à savoir**
 
@@ -349,7 +349,7 @@ Lisez le nom, le lieu, l'activité, votre réponse sur la TVA, le plan, et les l
 
 Vous n'avez pas de code mais aimeriez trouver un lieu près de chez vous. Les entreprises qui publient une page figurent dans un annuaire public.
 
-<p><img src="images/user-start-find.fr.b13625c10.jpg" width="280"></p>
+<p><img src="images/user-start-find.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -377,7 +377,7 @@ De chaque lieu, vous voyez l’image, l’emplacement et le type d’activité. 
 
 Vous voulez un endroit unique qui montre ce qui vient ensuite, ce qui vous attend et ce que vous devez, dans toutes les entreprises dont vous faites partie. **Moi** est à vous seul. Il ne prend jamais l'apparence d'une entreprise ; chaque entreprise garde une seule couleur sur toutes les pages de Moi.
 
-<p><img src="images/user-me-home.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-me-home.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -386,7 +386,7 @@ Vous voulez un endroit unique qui montre ce qui vient ensuite, ce qui vous atten
 3. Ouvrez [Mes lieux](https://fdittgen-png.github.io/deskilo/#/me/spaces) pour entrer dans une entreprise. Touchez **Ouvrir**, ou **Ouvrir l'entreprise de test** pour le côté où s'entraîner. L'écran se remplit de la couleur, du motif et du logo de l'entreprise, puis l'entreprise s'ouvre.
 4. Pour ajouter un lieu, choisissez **Rejoindre avec un code** en haut, ou **Créer une entreprise** dans le menu à trois points.
 
-<p><img src="images/user-me-home--card.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-me-home--card.fr.bee5c9eb1.jpg" width="280"></p>
 
 Moi compte cinq pages : **Aujourd'hui**, **Agenda**, **Mes lieux**, **Messages** et **Découvrir**. Ce qui vous concerne en tant que personne s'ouvre depuis votre photo, sous **Votre compte** : **Mes données**, **Confidentialité et compte**, et **Aide et assistant**. Toutes les pages sont construites de la même façon : leur nom et leurs boutons en haut, en dessous une ou deux lignes pour affiner ce que vous voyez, puis les entrées. Touchez une entrée pour la lire. Sur un grand écran, elle s'ouvre à côté de la page ; sur un téléphone, par-dessus.
 
@@ -406,7 +406,7 @@ Moi compte cinq pages : **Aujourd'hui**, **Agenda**, **Mes lieux**, **Messages**
 
 Vous appartenez à plusieurs entreprises et voulez votre propre ordre. Les cœurs, les groupes, les étoiles et l'ordre n'appartiennent qu'à vous : aucune entreprise ne les voit.
 
-<p><img src="images/user-me-organise.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-me-organise.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -416,7 +416,7 @@ Vous appartenez à plusieurs entreprises et voulez votre propre ordre. Les cœur
 4. Choisissez **Mon avis** et donnez une à cinq étoiles, ou **Aucune note** pour les effacer.
 5. Saisissez quelques lettres dans **Rechercher mes lieux** pour en trouver un. Le bouton de tri propose **Mon ordre**, **Utilisés récemment**, **Mieux notés** et **A–Z** ; **Tous**, **Actifs**, **Demandes et visites** et **Passés** choisissent lesquels s'affichent.
 
-<p><img src="images/user-me-organise--favourite.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-me-organise--favourite.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Bon à savoir**
 
@@ -435,6 +435,8 @@ Vous appartenez à plusieurs entreprises et voulez votre propre ordre. Les cœur
 Un seul agenda réunit les dates de toutes les entreprises auxquelles vous êtes lié : vos réservations et les cours que vous suivez ou donnez, les demandes en attente et les décisions prises, et les factures et relances qu'une entreprise vous a envoyées, même si vous n'en êtes pas membre. Il est toujours là. Si vous ne l'utilisez pas, masquez-le pour vous-même dans [Confidentialité et compte](https://fdittgen-png.github.io/deskilo/#/me/account), sous **Ce que Moi affiche** : au même endroit se masquent **Réunions partagées**, **Export et abonnement de l'agenda**, **Découvrir** et **Messages**. Une fonction masquée quitte votre menu et vos pages sur tous vos appareils, et revient telle quelle quand vous l'affichez à nouveau. **Aujourd'hui**, **Mes lieux** et **Mes données**, où se trouvent les factures reçues, restent toujours là.
 
 [Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-calendar) · Sam réserve un bureau à 9 h et donne un cours de yoga à 18 h. Comparez son agenda avec la réservation visible chez North Desk.
+
+<p><img src="images/user-me-calendar.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -455,6 +457,8 @@ Un cours que vous animez y figure une fois, comme **Cours que vous donnez** ou *
 **Cours.** Dans Moi › **Découvrir**, **Cours** montre les cours que vous pouvez réserver, une semaine à la fois, en **Liste** ou en **Calendrier**. **Filtres** les réduit à un cours, un intervenant ou un niveau, quand il y a un choix. **Réserver** réserve votre place aussitôt ; la confirmation nomme l’établissement, l’heure dans le fuseau horaire de cet établissement et jusqu’à quand l’annulation est sans frais, et **Ajouter à mon agenda** enregistre le cours comme fichier d’agenda. Touchez un cours pour tout lire à son sujet et pour l’enregistrer de nouveau. **Annuler la réservation** dit d’abord quel cours, dans quel établissement et quand.
 
 **Vos cours dans votre liste.** Dans [Mes données](https://fdittgen-png.github.io/deskilo/#/me/data?view=reservations) › **Réservations**, vos cours figurent sous vos réservations de places, dans **Cours**. **À venir**, **Passées** et **Annulées**, la période et l’établissement affinent les deux listes. Chaque cours indique son jour et ses heures dans le fuseau horaire de son établissement, qui le donne, où, et où vous en êtes : réservé (avec jusqu’à quand l’annulation est sans frais), votre rang sur la liste d’attente, une place gardée pour vous jusqu’à une heure, **Suivi** ou **Manqué**. Touchez un cours pour le lire et pour utiliser **Annuler la réservation** ou **Renoncer** ; **Prendre la place** figure sur le cours lui-même. Les trois agissent dans l’établissement où le cours a été lu, après avoir dit quel cours, dans quel établissement et quand ; **Garder ma place** ne change rien. Si l’établissement refuse, le cours dit pourquoi avec **Réessayer** ; si la réponse n’est pas arrivée, **Renvoyer** renvoie la même demande, jamais une seconde réservation. Un établissement dont les cours n’ont pas pu être lus le dit avec **Réessayer**. Avec un lecteur d’écran, chaque bouton nomme son cours, son jour, son heure et son établissement.
+
+<p><img src="images/user-me-reservations.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Bon à savoir**
 
@@ -1681,7 +1685,7 @@ Vous voulez que les administrateurs suppriment leurs propres réservations sans 
 
 Vous voulez toutes vos conversations dans une seule liste, quelle que soit l'entreprise ou le serveur dont elles dépendent.
 
-<p><img src="images/user-collaborate-messages.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-messages.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -1708,7 +1712,7 @@ Vous voulez toutes vos conversations dans une seule liste, quelle que soit l'ent
 
 Vous voulez écrire à quelqu'un de nouveau, ou à plusieurs personnes à la fois.
 
-<p><img src="images/user-collaborate-messages-new.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-messages-new.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -1717,7 +1721,7 @@ Vous voulez écrire à quelqu'un de nouveau, ou à plusieurs personnes à la foi
 3. Touchez la personne ; la conversation s'ouvre.
 4. Pour un groupe, choisissez **Nouveau groupe** dans le menu à trois points en haut, donnez-lui un **Nom du groupe**, ajoutez des personnes avec **Ajouter des personnes** et touchez **Créer le groupe**.
 
-<p><img src="images/user-collaborate-messages-group.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-messages-group.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Bon à savoir**
 
@@ -1756,7 +1760,7 @@ Quelqu'un dont vous n'aviez pas choisi de recevoir des nouvelles vous a écrit, 
 
 Vous voulez qu'une personne cesse de vous voir et de vous écrire.
 
-<p><img src="images/user-collaborate-me-privacy--blocked.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-me-privacy--blocked.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -1802,7 +1806,7 @@ Vous voulez savoir ce qui vous alerte, et couper les alertes sur cet appareil si
 
 Vous voulez trouver des entreprises qui se publient, et écrire à leurs hôtes.
 
-<p><img src="images/user-collaborate-discover.fr.b52c27427.jpg" width="280"></p>
+<p><img src="images/user-collaborate-discover.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -1850,7 +1854,7 @@ Vous voulez savoir lesquelles des entreprises listées dans Découvrir ont un po
 
 Vous voulez que des personnes extérieures à vos espaces puissent lire quelques mots sur vous.
 
-<p><img src="images/user-collaborate-me-privacy--public-profile.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-me-privacy--public-profile.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -1956,8 +1960,8 @@ Vous voulez l'anglais dans un espace et le français dans les autres, ou un thè
 
 Vous voulez que l'on vous reconnaisse dans l'annuaire, sur le plan et dans les messages.
 
-<p><img src="images/user-profile-settings-photo.fr.b8fa17aa9.jpg" width="280"></p>
-<p><img src="images/user-profile-settings-photo-sheet.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-photo.fr.bee5c9eb1.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-photo-sheet.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2070,7 +2074,7 @@ Vous voulez savoir à quelles conditions vous êtes facturé.
 
 Vous voulez que vos collègues puissent vous joindre sur WhatsApp, ou cesser de partager le numéro.
 
-<p><img src="images/user-profile-settings-whatsapp.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-whatsapp.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2183,7 +2187,7 @@ Vous voulez vous connecter en scannant votre badge plutôt qu'en saisissant votr
 
 Vous voulez l'application dans votre langue.
 
-<p><img src="images/user-profile-settings-language.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-language.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2204,7 +2208,7 @@ Vous voulez l'application dans votre langue.
 
 Vous voulez l'application plus claire ou plus sombre.
 
-<p><img src="images/user-profile-settings-theme.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-theme.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2244,7 +2248,7 @@ Vous préférez la barre du bas, ou le menu que vous connaissez du web.
 
 Vous voulez que les montants et les dates soient écrits comme vous les lisez, quelle que soit la langue de l'application.
 
-<p><img src="images/user-profile-settings-regional-formats.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-regional-formats.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2267,7 +2271,7 @@ Vous voulez que les montants et les dates soient écrits comme vous les lisez, q
 
 Vous préférez les heures sur 24 heures ou sur 12 heures.
 
-<p><img src="images/user-profile-settings-clock.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-clock.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2289,7 +2293,7 @@ Vous préférez les heures sur 24 heures ou sur 12 heures.
 
 Vous voyagez et voulez les heures telles que votre propre horloge les montre.
 
-<p><img src="images/user-profile-settings-device-zone.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-device-zone.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2311,7 +2315,7 @@ Vous voyagez et voulez les heures telles que votre propre horloge les montre.
 
 Vous avez masqué les astuces d'aide et vous voulez les retrouver.
 
-<p><img src="images/user-profile-settings-restore-hints.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-restore-hints.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2353,7 +2357,7 @@ Vous scannez des badges avec une tablette fixée au mur dont la caméra arrière
 
 Vous voulez vous connecter avec une autre identité, comme un compte Google, en plus de votre e-mail.
 
-<p><img src="images/user-profile-settings-linked-accounts.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-linked-accounts.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2374,8 +2378,8 @@ Vous voulez vous connecter avec une autre identité, comme un compte Google, en 
 
 Vous voulez savoir qui peut lire quoi à votre sujet, et qui a réellement regardé.
 
-<p><img src="images/user-privacy-overview.fr.b8fa17aa9.jpg" width="280"></p>
-<p><img src="images/user-privacy-visibility.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-overview.fr.bee5c9eb1.jpg" width="280"></p>
+<p><img src="images/user-privacy-visibility.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2397,7 +2401,7 @@ Vous voulez savoir qui peut lire quoi à votre sujet, et qui a réellement regar
 
 Vous voulez décider, élément par élément, qui voit votre nom, votre présentation, vos coordonnées et votre présence.
 
-<p><img src="images/user-privacy-audiences--card.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-audiences--card.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2452,7 +2456,7 @@ Vous voulez savoir quelles entreprises vous connaissent, à quel titre et depuis
 
 Vous voulez une page avec votre nom et quelques mots que l'on puisse lire sans compte.
 
-<p><img src="images/user-privacy-public-profile.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-public-profile.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2474,7 +2478,7 @@ Vous voulez une page avec votre nom et quelques mots que l'on puisse lire sans c
 
 Vous voulez une copie de tout ce que DesKilo détient à votre sujet.
 
-<p><img src="images/user-privacy-export.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-export.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2496,7 +2500,7 @@ Vous voulez une copie de tout ce que DesKilo détient à votre sujet.
 
 Vous voulez quitter un espace et faire effacer vos données.
 
-<p><img src="images/user-privacy-erase.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-erase.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2519,7 +2523,7 @@ Vous voulez quitter un espace et faire effacer vos données.
 
 Vous voulez demander à l'espace une copie, une correction, une limitation ou un effacement, et en garder une trace.
 
-<p><img src="images/user-privacy-requests.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-requests.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2541,7 +2545,7 @@ Vous voulez demander à l'espace une copie, une correction, une limitation ou un
 
 Vous voulez cesser d'envoyer des notifications à cet appareil, ou les réactiver.
 
-<p><img src="images/user-privacy-push.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-push.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2586,7 +2590,7 @@ Vous voulez savoir ce que l'application envoie quand quelque chose se passe mal,
 
 Vous voulez relire ce que vous avez accepté au sujet de vos données.
 
-<p><img src="images/user-privacy-consent.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-consent.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -4004,6 +4008,8 @@ Choisissez **Nouveau devis**, le client, les dates et ajoutez les lignes. **Enre
 
 **Les lignes forment un tableau.** Sur un ordinateur ou une tablette, chaque ligne est une rangée : **Description**, **Quantité**, **Unité**, **Prix unitaire**, **Taux de TVA** et **Total** ; **Souhaitée pour le** n'est une colonne que si les lignes ont leurs propres jours. Sur un téléphone, chaque ligne est une carte. Une ligne que vous n'avez pas commencée propose tout de suite son article et son service. Ce qu'une ligne peut avoir d'autre (son article, son service et sa variante, où va la marchandise, **Le prix est TTC**, pour combien d'unités vaut le prix, d'où vient le prix) s'ouvre dessous avec le bouton **Plus sur cette ligne** ; une marque sur le bouton dit que quelque chose y est renseigné, et une ligne à laquelle il en manque un élément s'ouvre d'elle-même. Sous un prix unitaire TTC, il est écrit **TVA comprise**. La touche Tab parcourt la rangée dans l'ordre de lecture, et la touche Entrée dans le prix unitaire de la dernière ligne, ou dans son numéro, commence la suivante. Une commande et une facture sans mois s'écrivent de la même façon.
 
+<p><img src="images/user-money-quotes.fr.bee5c9eb1.jpg" width="560"></p>
+
 **Un brouillon peut attendre inachevé.** **Enregistrer le brouillon** garde aussi un devis dont les lignes n'ont pas encore de texte, d'article, de variante, de quantité, de prix ou d'unité. Rien n'est rempli à votre place : un prix que vous laissez de côté reste vide, il n'est pas de 0, et un article dont les variantes ont leurs propres prix n'a pas de prix tant que vous n'avez pas choisi la variante. À la place du total, le devis indique alors **Total dès que chaque ligne a un prix**. La page nomme la première ligne à laquelle il manque quelque chose et dit quoi y faire ; **Aller au champ** vous y conduit. **Envoyer** n'envoie rien tant qu'il manque une partie, ni dans l'éditeur ni sur la page du devis, où **Aller au champ** ouvre l'éditeur sur ce champ.
 
 Si le client veut les articles pour un jour précis, indiquez **Souhaitée pour le**. Ce jour vaut alors pour chaque ligne : chacune l'affiche, verrouillé, jusqu'à ce que vous l'effaciez pour donner aux lignes leurs propres jours. Il ne peut pas précéder la date du devis. Une commande faite du devis reprend ce jour, sauf s'il est déjà passé.
@@ -4722,6 +4728,8 @@ Vous voulez lire un chiffre sans vous demander ce qu'il inclut.
 **Public:** Membre
 
 Vous appartenez à plusieurs espaces et vous voulez toutes vos factures, vos paiements et vos rappels au même endroit.
+
+<p><img src="images/user-money-finances.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -9484,7 +9492,7 @@ Dans ce chapitre :
 
 Vous voulez un endroit pour essayer des choses sans toucher aux vraies réservations ni aux vraies factures. Un espace peut venir en paire : un côté test et un côté réel, avec le même nom.
 
-<p><img src="images/user-advanced-environments.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-advanced-environments.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
