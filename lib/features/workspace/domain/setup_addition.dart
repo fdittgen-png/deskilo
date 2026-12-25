@@ -153,6 +153,7 @@ final List<SetupAddition> setupAdditions = [
     features: {
       WorkspaceFeature.salesOrders,
       WorkspaceFeature.oneTimeCustomers,
+      WorkspaceFeature.deliveryCharges,
     },
   ),
   const SetupAddition(

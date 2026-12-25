@@ -111,6 +111,8 @@ public.capability_states.mcp_delegated_deny
 public.cash_denominations.cash_denominations_select
 public.cash_denominations.mcp_delegated_deny
 public.cash_denominations.personal_native_session
+public.charge_codes.charge_codes_select
+public.charge_codes.mcp_delegated_deny
 public.charging_stations.charging_stations_select
 public.charging_stations.charging_stations_write
 public.charging_stations.mcp_delegated_deny

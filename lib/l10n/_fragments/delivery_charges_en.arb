@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "featureDeliveryChargesTitle": "Delivery charges",
+  "@featureDeliveryChargesTitle": {
+    "description": "the name of the feature switch deliveryCharges"
+  },
+  "featureDeliveryChargesDesc": "Freight, packing and handling come onto quotes and orders with the right VAT: by themselves where you set it so, or typed by hand. A line, an order, a customer or a group can do without.",
+  "@featureDeliveryChargesDesc": {
+    "description": "what the feature switch deliveryCharges does, on the features page"
+  },
+  "searchWordsFunctionDeliveryCharges": "shipping, postage, freight, packing, handling, surcharge",
+  "@searchWordsFunctionDeliveryCharges": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Delivery charges\"; words a person would type, not a translation"
+  }
+}

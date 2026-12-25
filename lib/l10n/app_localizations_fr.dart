@@ -15951,6 +15951,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get documentBuyerNoAddress => 'Pas encore d’adresse';
 
   @override
+  String documentChargeStopped(String number, String source) {
+    return 'ligne $number : les frais de livraison sont bloqués ($source)';
+  }
+
+  @override
+  String documentChargesOff(String number) {
+    return 'ligne $number : les frais de livraison sont désactivés';
+  }
+
+  @override
   String get documentCustomerNew => 'Nouveau client';
 
   @override
@@ -20474,6 +20484,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get featureDeletionRequestsDesc =>
       'Les membres peuvent DEMANDER la suppression d\'une réservation passée ou pointée ; un propriétaire/admin valide. Désactivé, ces réservations ne peuvent pas être supprimées.';
+
+  @override
+  String get featureDeliveryChargesDesc =>
+      'Le transport, l’emballage et la manutention s’ajoutent aux devis et aux commandes avec la bonne TVA : d’eux-mêmes là où vous l’avez réglé, ou saisis à la main. Une ligne, une commande, un client ou un groupe peut en être dispensé.';
+
+  @override
+  String get featureDeliveryChargesTitle => 'Frais de livraison';
 
   @override
   String get featureDemoMode => 'L\'espace de démonstration';
@@ -50857,6 +50874,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'import, importer, csv, excel, tableur, reprise, migration, changer de logiciel';
 
   @override
+  String get searchWordsFunctionDeliveryCharges =>
+      'frais de port, transport, emballage, manutention, expédition';
+
+  @override
   String get searchWordsFunctionDocuments => 'fichiers, contrats, dossier';
 
   @override
@@ -55375,7 +55396,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingHintSalesDeliveryCharges =>
-      'Rien n’est encore facturé par ce réglage.';
+      'Désactivé : aucun frais de livraison n’est ajouté, sauf si le groupe de clients, le client ou la commande dit autre chose.';
 
   @override
   String get settingHintSalesMaxOrderDiscount =>

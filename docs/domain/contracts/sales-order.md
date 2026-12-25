@@ -206,7 +206,47 @@ list that says something wins; nothing said anywhere is allowed.
 | The order's JSON says `none`, `partial` or `complete`, and per goods line what was ordered, delivered and is left, whether a part may leave and which level says so; an order that delivers no goods has none | `customer_order_delivery`, read by `customer_order_json` |
 | An order invoiced while the invoice took the goods out is complete, and stands in no backlog | `order_goods_left` |
 | The backlog is one row per line of a confirmed or invoiced order with something left | `order_backlog_v1` |
-| `delivery_charges` is accepted at the same levels and used by nothing yet | `sales_policies_valid` |
+| `delivery_charges` is said at the same levels; the business's own word is the setting `sales.delivery_charges`. A line's own word only takes that line out: see [Delivery charges](#delivery-charges) | `sales_policies_valid`, `sales_policy_effective` |
+
+## Delivery charges
+
+Freight, packing and handling are lines of the quote or the order, with the line key `charge`: `{code, auto, group}`, the
+code of the business it was made from (`charge_codes`), whether the server made it, and the group of the lines one charge is
+split into. The feature is `deliveryCharges`; without it no code is read.
+
+A charge is one unit of a general supply, of no item and no service. So it has a number, a price, VAT and a place in the
+totals like any line, is frozen, amended and invoiced with the others, is never delivered (an order is complete once its
+goods are), and neither a price list nor a discount changes it.
+
+**How it is taxed.** The code says one of two ways:
+
+- `follow`: the charge takes the VAT rates of the lines it goes with. With several rates its amount is shared by the net of
+  those lines per rate, in whole minor units; the units left go to the largest share, of equal ones to the lowest line
+  number. One line per rate, one group. A line's rate is its own, else its item's, else the business's default.
+- `own_rate`: the charge has the rate of its code and is never split.
+
+The VAT category is the one of a general supply for that customer, as the issuer finds it for goods too: a charge and goods
+come out in the same category. Beside work on property alone the charge has the rate of that line but the category of a
+general supply.
+
+**What it goes with.** The goods lines of the document, less those whose own policy stops the charges; without goods lines, a
+typed charge goes with all other lines. Their net is what the issuer works out for that customer, also from a price with
+VAT in it; a line still without a price counts as nothing.
+
+| Rule | Enforcement |
+|---|---|
+| Every save of a draft drops the automatic charges it was sent and makes them anew, after the lines are priced: one per active code that comes by itself, when the goods are `delivered` and the policy allows, at the amount the code has that day | `document_charges_set`, called by `save_customer_quote_draft_v1` and `save_customer_order_draft_v1` |
+| An automatic charge goes when the net of the goods it goes with reaches the code's free amount, when the policy stops it, when the goods are no longer delivered, when its code is switched off, or when the document declines it | `document_charges_set` |
+| A charge a person deleted is declined by the header key `charges_declined`, the list of codes, and stays away until the header no longer names it. A line that is only missing declines nothing. The order of a quote takes the list over | `document_charges_declined_clean` (DKQ06 `charges_declined`), `create_order_from_quote_v1` |
+| A charge made anew keeps its `line_id`, number, origin and group, by code and rate, so an order still knows the line of its quote; a number another line was given meanwhile is given up | `document_charge_lines` |
+| A typed charge keeps its amount and is never dropped for the free amount; an amount changed on one part is shared again as a whole; without an amount it is one line that misses its price | `document_charges_set` |
+| Under a stop no charge is made and a typed one is refused, with the level that says so. The order's own word decides over its customer's; when every line a charge could go with says stop, the level is `line`. A line that allows does not bring back what its order stops | `document_charges_set` (DKQ17 `line_<n>_charge:<source>`; `feature` while the feature is off) |
+| A charge has one unit, no item and no service, a code of the business, and no key besides the three | `customer_quote_line_clean` (DKQ06 `line_<n>_charge`, `_quantity`, `_base_quantity`, `_supply`, `_item`, `_service`), `document_charges_set` (`line_<n>_charge` for an unknown code) |
+| A line sent without the key is what the draft stores it as, so an app that knows no charges neither loses nor doubles one; the key sent as null makes it an ordinary line | `document_charges_set` |
+| The charges count among the 100 lines of a document; one that would be line 101 refuses the save | `document_charges_set` (DKQ06 `lines_too_many`) |
+| A return order gets no charge, and a draft in another currency than the business's no automatic one | `document_charges_set` |
+| A confirmed revision is never rewritten; a charge after the confirmation comes by amending | trigger `customer_order_revisions_frozen` |
+| A code is made and changed by whoever changes the business's settings, at the revision it was read, and read also by whoever issues invoices or reads the finances. Its word never changes; it is switched off, never deleted | `save_charge_code_v1` (DKN01, DKQ01, DKQ02, DKQ06), `charge_codes_v1` |
 
 ## What leaves, from where and on which day
 
@@ -306,6 +346,8 @@ and never stored, printed, exported or sent.
   refused without one, the warning with the VAT as it was, and a quote that gives both to its order.
 - `supabase/tests/database/961_line_delivery_address.sql`: the address of a line, one delivery per address, the address a
   delivery keeps, an order that leaves whole to two addresses, and who says the carrier.
+- `supabase/tests/database/897_order_charges.sql`: the codes, the split over the rates, a rate of its own, the free amount, the
+  stop at each level, what was declined, an app that knows no charges, and the same charge on quote, order and invoice.
 - `supabase/tests/database/895_partial_delivery.sql`: the policy at its five levels, the stopped line and the stopped
   order, a delivery sent again, what is left, the backlog and who may read and set a policy.
 - `supabase/tests/database/717_sales_orders.sql`: drafting, confirming, amending and the rights.

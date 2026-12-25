@@ -15933,6 +15933,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get documentBuyerNoAddress => 'Noch keine Adresse';
 
   @override
+  String documentChargeStopped(String number, String source) {
+    return 'Zeile $number: Lieferzuschläge sind gesperrt ($source)';
+  }
+
+  @override
+  String documentChargesOff(String number) {
+    return 'Zeile $number: Lieferzuschläge sind ausgeschaltet';
+  }
+
+  @override
   String get documentCustomerNew => 'Neuer Kunde';
 
   @override
@@ -20453,6 +20463,13 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get featureDeletionRequestsDesc =>
       'Mitglieder können die Löschung einer vergangenen oder eingecheckten Buchung BEANTRAGEN; Inhaber/Admin validieren. Aus: solche Buchungen sind gar nicht löschbar.';
+
+  @override
+  String get featureDeliveryChargesDesc =>
+      'Fracht, Verpackung und Handling kommen mit der richtigen Mehrwertsteuer auf Angebote und Aufträge: von selbst, wo Sie es so einstellen, oder von Hand eingetragen. Eine Zeile, ein Auftrag, ein Kunde oder eine Gruppe kann davon ausgenommen werden.';
+
+  @override
+  String get featureDeliveryChargesTitle => 'Lieferkosten';
 
   @override
   String get featureDemoMode => 'Der Demobereich';
@@ -50801,6 +50818,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Import, importieren, CSV, Excel, Tabelle, Umzug, Umstieg, Übernahme, Migration, Softwarewechsel';
 
   @override
+  String get searchWordsFunctionDeliveryCharges =>
+      'fracht, frachtkosten, verpackung, versandkosten, porto, mindermengenzuschlag';
+
+  @override
   String get searchWordsFunctionDocuments => 'dateien, verträge, ordner';
 
   @override
@@ -55310,7 +55331,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingHintSalesDeliveryCharges =>
-      'Es wird dadurch noch nichts berechnet.';
+      'Aus: Es kommt kein Lieferzuschlag hinzu, sofern Kundengruppe, Kunde oder Auftrag nichts anderes sagen.';
 
   @override
   String get settingHintSalesMaxOrderDiscount =>

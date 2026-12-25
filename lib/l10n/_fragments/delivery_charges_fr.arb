@@ -1,0 +1,6 @@
+{
+  "@@locale": "fr",
+  "featureDeliveryChargesTitle": "Frais de livraison",
+  "featureDeliveryChargesDesc": "Le transport, l’emballage et la manutention s’ajoutent aux devis et aux commandes avec la bonne TVA : d’eux-mêmes là où vous l’avez réglé, ou saisis à la main. Une ligne, une commande, un client ou un groupe peut en être dispensé.",
+  "searchWordsFunctionDeliveryCharges": "frais de port, transport, emballage, manutention, expédition"
+}
