@@ -31,8 +31,14 @@ abstract interface class LinkedInvoiceRepository {
   Future<Map<String, DateTime>?> deliveriesOf(String workspaceId);
 }
 
-/// The confirmed links among [links], by the customer they belong to.
-Map<String, BillingPartyLink> confirmedLinks(Iterable<BillingPartyLink> links) => {
-  for (final l in links)
-    if (l.state == BillingPartyLinkState.confirmed) l.subjectId: l,
-};
+/// The confirmed links among [links], by the customer they belong to. A customer linked to more than one business is left
+/// out: which of them an invoice would go to could not be said.
+Map<String, BillingPartyLink> confirmedLinks(Iterable<BillingPartyLink> links) {
+  final one = <String, BillingPartyLink>{};
+  final several = <String>{};
+  for (final l in links.where((l) => l.state == BillingPartyLinkState.confirmed)) {
+    if (one.containsKey(l.subjectId)) several.add(l.subjectId);
+    one[l.subjectId] = l;
+  }
+  return one..removeWhere((customer, _) => several.contains(customer));
+}

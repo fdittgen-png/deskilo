@@ -44,6 +44,8 @@ void main() {
                     linkTo('numa', 'Agence Numa'),
                     linkTo('lumen', 'Yoga Lumen'),
                     linkTo('asked', 'Coworkonti', state: BillingPartyLinkState.requested),
+                    linkTo('twice', 'Bureau Nord'),
+                    linkTo('twice', 'Bureau Sud'),
                   ],
           ),
         ],
@@ -54,11 +56,11 @@ void main() {
             body: Consumer(
               builder: (context, ref, _) => Column(
                 children: [
-                  for (final id in ['numa', 'lumen', 'asked', 'nobody'])
+                  for (final id in ['numa', 'lumen', 'asked', 'twice', 'nobody'])
                     LinkedDeliveryLine(workspaceId: 'w', memberId: id, choice: choice),
                   for (final ids in [
                     ['numa'],
-                    ['numa', 'lumen', 'asked'],
+                    ['numa', 'lumen', 'asked', 'twice'],
                   ])
                     TextButton(
                       onPressed: () => LinkedDeliveryRun(ref, context, choice, 'w').deliver({for (final id in ids) id: 'inv-$id'}),
@@ -76,7 +78,7 @@ void main() {
 
   for (final width in [390.0, 1440.0]) {
     group('at $width', () {
-      testWidgets('only a customer with a confirmed link has the line, ticked', (tester) async {
+      testWidgets('only a customer with one confirmed link has the line, ticked', (tester) async {
         await open(tester, width);
         expect(find.text('Goes straight to Agence Numa'), findsOneWidget);
         expect(find.byType(Checkbox), findsNWidgets(2));
@@ -131,7 +133,7 @@ void main() {
       testWidgets('of several, one that fails stops none and is named', (tester) async {
         server.answers['inv-numa'] = [StateError('lost')];
         await open(tester, width);
-        await tester.tap(find.text('issue 3'));
+        await tester.tap(find.text('issue 4'));
         await _settle(tester);
         expect(server.asked.map((a) => a.$1), ['inv-numa', 'inv-lumen']);
         expect(find.textContaining('1 invoice delivered'), findsOneWidget);
@@ -218,6 +220,17 @@ void main() {
       expect(server.asked, isEmpty);
     });
   }
+
+  test('the Demo delivers to no customer with two confirmed links', () async {
+    final demo = FakeLinkedInvoices(
+      workspaceId: () => 'w',
+      invoicesOf: (_) async => [soldTo('twice')],
+      linksOf: (_) async => [linkTo('twice', 'Bureau Nord'), linkTo('twice', 'Bureau Sud')],
+      now: () => DateTime.utc(2026, 12, 25),
+    );
+    expect(await demo.deliver('inv-1', 'r'), LinkedDeliveryState.noLink);
+    expect(await demo.deliveriesOf('w'), isEmpty);
+  });
 
   test('the Demo delivers nothing it does not know', () async {
     final demo = FakeLinkedInvoices(
