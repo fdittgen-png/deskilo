@@ -3,9 +3,8 @@
 // The reference business is connected to its French platform, for both ways: one invoice has already gone and its
 // receipt says delivered, Chiara's submission, whose answer was lost, is the one an issuer settles
 // (demo_money_seed.dart), and its suppliers' invoices arrive by themselves (demo_arrived_einvoices_seed.dart). The
-// Demo's platform lives in memory: whatever address stands here, nothing is sent to it.
+// Demo's platform lives in memory: no address stands here, and nothing is sent anywhere.
 import 'package:deskilo/features/money/domain/einvoice_gateway.dart';
-import 'package:deskilo/features/money/domain/french_platform.dart';
 
 import '../data/demo_money.dart';
 import 'demo_people_seed.dart';
@@ -26,7 +25,7 @@ void seedDemoEInvoiceChannel(DemoMoney money, DateTime now) {
     ..einvoiceGateway = const EInvoiceGatewayConfig(configured: true, provider: EInvoiceProvider.frPa)
     ..einvoiceConfig.addAll({
       'provider': EInvoiceProvider.frPa.wire,
-      for (final MapEntry(:key, :value) in FrenchPlatform.superPdp.preset.entries) key.wire: value,
+      // without an address the platform is SUPER PDP, the one the app knows
       EInvoiceField.clientId.wire: 'demo-client',
       EInvoiceField.clientSecret.wire: 'demo',
     });

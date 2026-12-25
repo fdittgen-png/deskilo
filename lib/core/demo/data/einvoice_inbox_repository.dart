@@ -138,6 +138,10 @@ mixin DemoEInvoiceDeliveries implements EInvoiceDeliveryRepository {
   /// Puts an entry into the inbox and answers its id.
   String addToInbox(InboundEInvoice parsed);
 
+  /// Files the delivery [id] by what its XML says, as the page does with what waits when somebody opens it.
+  Future<void> readDelivery(String id) =>
+      fileDelivery(id, parseInboundEInvoice(deliveries.singleWhere((d) => d.id == id)._xml));
+
   /// The one way into the inbox, for an upload and for a delivery: the entry, or why there is none.
   (String?, DeliveryReason?) _take(String xml, InboundEInvoice parsed, {required bool compare}) {
     if (_entryOf[xml] case final entry?) return (entry, DeliveryReason.alreadyHere);
