@@ -14,6 +14,10 @@
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 
+import 'project_tab.dart';
+
+export 'project_tab.dart';
+
 /// The bare address, the way into the business that is open: the router answers it with the start page of the person in
 /// that business, or with the page they asked for before. Whoever opens a business goes here and names no page of it.
 const kHomeAddress = '/';
@@ -249,6 +253,9 @@ abstract final class Routes {
   static String editorLevel(String levelId) => '/editor/level/$levelId';
   static String invoice(String id) => '/invoices/$id';
 
+  /// The page of purchases with the delivered invoice [id] of a linked business opened over it.
+  static String deliveredInvoice(String id) => '/money/purchases?invoice=${Uri.encodeQueryComponent(id)}';
+
   /// The page of the purchase document [id]: a supplier's bill, a credit note or a receipt.
   static String purchase(String id) => '/money/purchases/doc/${Uri.encodeComponent(id)}';
 
@@ -296,7 +303,8 @@ abstract final class Routes {
 
   /// The editor of the order [id], opened at the first part the draft still lacks.
   static String moneyOrderEditMissing(String id) => '/money/orders/$id/edit?show=missing';
-  static String moneyProject(String id) => '/money/projects/$id';
+  /// The page of the project [id], open at [tab].
+  static String moneyProject(String id, {ProjectTab tab = ProjectTab.overview}) => '/money/projects/$id${tab.query}';
   static String projectSchedule(String id) => '/money/projects/$id/schedule';
   static String moneyQuote(String id) => '/money/quotes/$id';
   static String moneyQuoteEdit(String id) => '/money/quotes/$id/edit';

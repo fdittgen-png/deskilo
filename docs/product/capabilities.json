@@ -419,7 +419,7 @@
       "status": "shipped",
       "features": ["personalShell"],
       "component": ["lib/core/backend/personal_home.dart", "lib/core/backend/personal_home_providers.dart", "lib/features/me/", "lib/features/directory/domain/personal_message_directory.dart", "lib/features/directory/data/supabase_personal_message_directory_repository.dart"],
-      "prerequisites": "A configured personal-home installation and workspace registrations with valid sessions; personalShell enables the new Me presentation, while the underlying identity and installation boundaries remain enforced independently.",
+      "prerequisites": "A configured personal-home installation and workspace registrations with valid sessions; personalShell, on unless the installation switched it off, enables the new Me presentation, while the underlying identity and installation boundaries remain enforced independently.",
       "limitations": "CI exercises seeded identities on three separate local stacks, including signed HTTP, database readback, cross-target refusal, outages and account epochs. This does not prove the complete one-registration onboarding and external identity-provider flow, or the Android/iPhone/desktop acceptance of the wider personal rework; #3518 remains open. Workspace operational data remains on its own installation.",
       "issues": [3518],
       "evidence": [

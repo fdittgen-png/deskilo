@@ -65,7 +65,7 @@ class PrivateValuesDevice extends _$PrivateValuesDevice {
 }
 
 /// What the app knows beyond core: whether the preference is offered at
-/// all (the `personalShell` platform flag), and the account's choice.
+/// all (the `personalShell` platform flag, on unless switched off), and the account's choice.
 class PrivateValuesPolicy {
   const PrivateValuesPolicy({this.enabled = false, this.account});
 

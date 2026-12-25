@@ -3,6 +3,7 @@
 // The projects screens over a scripted projects door: one customer, one
 // supplier, a book the test writes, every call recorded, and the operations
 // the server refuses.
+import 'package:deskilo/core/demo/data/demo_projects.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/i18n/format_controller.dart';
 import 'package:deskilo/core/i18n/format_prefs.dart';
@@ -25,13 +26,13 @@ import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
 
 final en = AppLocalizationsEn();
-
 /// The workspace the fake workspace repository serves.
 const ws = 'ws-1';
 
@@ -121,8 +122,36 @@ class FakeProjectDoor {
   }
 }
 
+/// The Demo's book behind a connection that loses the next [lost] answers of an operation: the work is done, the app
+/// hears nothing.
+class LossyDoor extends FakeProjectDoor {
+  LossyDoor() : super(projects: [], entries: []);
+
+  /// The book itself, asked behind the connection's back.
+  final server = demoProjects(
+    () => throw StateError('no sales in this test'),
+    () => throw StateError('no purchases in this test'),
+  );
+  final lost = <String, int>{};
+
+  /// What the book holds under [list] ('projects' or 'entries').
+  Future<List<ProjectRow>> held(String list) async => (await server(ws, 'list', {}))[list]! as List<ProjectRow>;
+
+  @override
+  Future<ProjectRow> call(String w, String op, ProjectRow data) async {
+    calls.add((op, data));
+    if (failures[op] case final error?) throw error;
+    final answer = await server(w, op, data);
+    final open = lost[op] ?? 0;
+    if (open == 0) return answer;
+    lost[op] = open - 1;
+    throw Exception('SocketException: Connection reset by peer');
+  }
+}
+
 /// Pumps the Sales projects at [at] for a person who issues invoices, over
-/// [door], in a window of [size]; the paths they open show their address.
+/// [door], in a window of [size]; the paths they open show their address. [more] overrides what only one test needs; another
+/// [locale] than English is loaded by the test first.
 Future<void> pumpProjects(
   WidgetTester tester,
   FakeProjectDoor door, {
@@ -132,6 +161,7 @@ Future<void> pumpProjects(
     WorkspacePermission.issueInvoices,
   },
   ServiceCategoryRepository? serviceCategories,
+  List<BillingParty> customers = const [customer],
   Future<List<Supplier>> Function()? suppliers,
   Set<WorkspaceFeature> features = const {
     WorkspaceFeature.standaloneInvoicing,
@@ -139,6 +169,8 @@ Future<void> pumpProjects(
   },
   Clock? clock,
   String currency = 'EUR',
+  Locale locale = const Locale('en'),
+  List<Override> more = const [],
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -187,22 +219,29 @@ Future<void> pumpProjects(
       overrides: [
         ...standardTestOverrides(serviceCategories: serviceCategories ?? categories(), clock: clock, pinFormats: false),
         projectCommandProvider.overrideWithValue(door.call),
-        billingCustomersProvider.overrideWith((ref, w) async => [customer]),
+        billingCustomersProvider.overrideWith((ref, w) async => customers),
         suppliersProvider.overrideWith((ref, w) => suppliers?.call() ?? Future.value([supplier])),
         myPermissionsProvider.overrideWithValue(permissions),
         enabledFeaturesSyncProvider.overrideWithValue(features),
         appFormatProvider.overrideWithValue(
-          AppFormat(locale: 'en_US', currencyCode: currency, clock: ClockPref.h24, weekStart: WeekStartPref.monday),
+          AppFormat(locale: locale.languageCode == 'de' ? 'de_DE' : 'en_US', currencyCode: currency, clock: ClockPref.h24, weekStart: WeekStartPref.monday),
         ),
+        ...more,
       ],
       child: MaterialApp.router(
-        locale: const Locale('en'),
+        locale: locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         routerConfig: router,
       ),
     ),
   );
+  await settle(tester);
+}
+
+/// Opens the part of the project's page called [name].
+Future<void> openPart(WidgetTester tester, String name) async {
+  await tester.tap(find.descendant(of: find.byKey(const ValueKey('project-tabs')), matching: find.text(name)));
   await settle(tester);
 }
 

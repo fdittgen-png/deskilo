@@ -23,10 +23,12 @@ const SALE = { label: 'Workshop day', price: '450.00' };
 // Before VAT, like every price and cost the form asks.
 const PURCHASE = { label: 'Proof prints', cost: '80.00' };
 
-/** "Time: 16 h of 24 h". */
-const hoursUsed = (t) => t('projectsTimeOf', { time: t('projectsHours', { hours: '16' }), planned: t('projectsHours', { hours: '24' }) });
+/** What the overview says of the hours: 16 h of the 24 planned. */
+const hoursUsed = (t) => [t('projectsHours', { hours: '16' }), t('projectsOfPlanned', { planned: t('projectsHours', { hours: '24' }) })];
 // 16 × 80.00 = 1,280.00 and the workshop, 450.00: 1,730.00 of the 2,000. The purchase is not sold on, so not in it.
-const budgetUsed = (t) => t('projectsSalesOf', { sales: '€1,730.00', budget: '€2,000.00' });
+const budgetUsed = (t) => ['€1,730.00', t('projectsBudgetWithin', { budget: '€2,000.00' })];
+// 16 × 52.50 = 840.00 for the freelancer and 80.00 for the printer: 920.00, which leaves 810.00 of the sales.
+const marginLeft = (t) => ['€810.00', t('projectsEntryCost', { amount: '€920.00' })];
 // 20 % of 1,730.00 is 346.00, so the invoice is 2,076.00.
 const NET = 173000;
 const VAT = 34600;
@@ -97,7 +99,8 @@ async function startProject(owner, t) {
   await owner.step('makes a project with a budget', async (app) => {
     await typeProject(app);
     await app.tap(t('commonSave'));
-    await app.see([CUSTOMER, CATEGORY, t('projectsPeriod', { starts: shownDate(starts), ends: shownDate(ends) })].join(' · '));
+    await app.see([CUSTOMER, CATEGORY].join(' · '));
+    await app.see(t('projectsRunsUntil', { day: shownDate(ends) }));
   });
 }
 
@@ -130,20 +133,21 @@ async function recordWork(owner, t) {
       fill: async (app) => {
         await open(app, [t('uxNavSales')], t('projectsMenu'));
         await app.tap(PROJECT.name);
+        await app.tap(t('projectsTabWork'));
         await fill(app);
       },
       button: t('commonSave'),
     });
     await owner.step('records "' + one.label + '"', async (app) => {
+      await app.tap(t('projectsTabWork'));
       await fill(app);
       await app.tap(t('commonSave'));
       await app.see(entry(t, kind, one));
     });
   }
-  // The page shows hours and sales against what was planned; it has no total of the costs.
-  await owner.step('reads the hours and the budget against what was used', async (app) => {
-    await app.see(hoursUsed(t));
-    await app.see(budgetUsed(t));
+  await owner.step('reads the hours, the budget, the cost and the margin', async (app) => {
+    await app.tap(t('stockItemSectionOverview'));
+    for (const words of [...hoursUsed(t), ...budgetUsed(t), ...marginLeft(t)]) await app.see(words);
   });
 }
 
@@ -151,11 +155,13 @@ async function recordWork(owner, t) {
 async function invoiceProject(owner, t) {
   // Before the invoice no other entry has a bill, so its button shows that this one was made.
   await owner.step('makes a draft of the printer\'s bill', async (app) => {
+    await app.tap(t('projectsTabWork'));
     await app.tap(t('projectsCreateDraft'), { beside: entry(t, 'projectsKindPurchase', PURCHASE) });
     await app.see(t('projectsReviewBill'));
   });
   // The customer's name is missing on this page, but the customer is set, so the invoice can be checked.
   await owner.step('puts the time and the workshop on an invoice', async (app) => {
+    await app.tap(t('stockItemSectionOverview'));
     await app.tap(t('projectsInvoice'));
     await app.see(t('standaloneInvoiceServiceDate')); // at the top of the page; its buttons are at the foot
   });
@@ -206,6 +212,7 @@ export default {
     await owner.step('goes back to the project', async (app) => {
       await open(app, [t('uxNavSales')], t('projectsMenu'));
       await app.tap(PROJECT.name);
+      await app.tap(t('projectsTabWork'));
       await app.see(t('projectsReviewInvoice'));
     });
     await owner.step('opens the freelancer\'s bill from the project', async (app) => {

@@ -18,6 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/which_me.dart';
 import 'me_app.dart';
 
 const _brand = 0xFFB0413E;
@@ -39,7 +40,7 @@ Color _primaryAt(WidgetTester tester, Finder finder) =>
 void main() {
   testWidgets('a space shows its brand and its strip; Me shows neither, '
       'on its own screens and on the pages pushed from it', (tester) async {
-    final router = await pumpMeApp(tester, workspace: _brandedDevSpace());
+    final router = await pumpMeApp(tester, workspace: _brandedDevSpace(), extraOverrides: [oldMe()]);
     final brand = DeskiloTheme.light(brand: const Color(_brand)).colorScheme.primary;
     final ink = DeskiloTheme.light(brand: DeskiloTheme.meLayerSeed).colorScheme.primary;
     expect(brand, isNot(ink));
@@ -74,7 +75,7 @@ void main() {
       workspace: _brandedDevSpace(),
       directory: FakeDirectoryRepository()..cards.add(place),
       size: const Size(1440, 900),
-      extraOverrides: [personalShellEnabledProvider.overrideWithValue(true)],
+      extraOverrides: [oldMe(), personalShellEnabledProvider.overrideWithValue(true)],
     );
     final space = find.byType(ShellScreen);
     expect(Theme.of(tester.element(space)).extension<MeTokens>(), isNull);
@@ -87,7 +88,7 @@ void main() {
   });
 
   testWidgets('workspace identity does not switch spaces; Me is the entry point', (tester) async {
-    final router = await pumpMeApp(tester, workspace: twoSpaces());
+    final router = await pumpMeApp(tester, workspace: twoSpaces(), extraOverrides: [oldMe()]);
     expect(find.descendant(
         of: find.byKey(const ValueKey('space-chip')),
         matching: find.text('DesKilo · Test Space')), findsOneWidget);
@@ -114,7 +115,7 @@ void main() {
 
   testWidgets('entering a space from Me is a visible curtain, then the space',
       (tester) async {
-    final router = await pumpMeApp(tester, workspace: twoSpaces());
+    final router = await pumpMeApp(tester, workspace: twoSpaces(), extraOverrides: [oldMe()]);
     await goTo(tester, router, '/me');
     await tester.tap(find.byKey(const ValueKey('me-space-ws-2')));
     await tester.pump(const Duration(milliseconds: 120));
@@ -131,7 +132,7 @@ void main() {
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
-    final router = await pumpMeApp(tester, workspace: twoSpaces());
+    final router = await pumpMeApp(tester, workspace: twoSpaces(), extraOverrides: [oldMe()]);
     await goTo(tester, router, '/me');
     await tester.tap(find.byKey(const ValueKey('me-space-ws-2')));
     await tester.pump();

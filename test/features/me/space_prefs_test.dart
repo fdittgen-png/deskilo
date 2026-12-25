@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../helpers/which_me.dart';
 import 'me_app.dart';
 
 void main() {
@@ -42,6 +43,7 @@ void main() {
       tester,
       workspace: twoSpaces(),
       spacePrefs: const PrefsSpacePrefsStore(),
+      extraOverrides: [oldMe()],
     );
       await goTo(tester, router, '/me');
       double top(String key) =>

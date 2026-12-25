@@ -394,7 +394,7 @@ A UK workspace owner reviews the nine VAT return boxes, submits through the conf
 A person keeps a personal home and account context while switching among separately hosted workspaces; a failed workspace read is shown as unavailable or stale without replacing personal identity or another workspace's data.
 
 - **Code:** shipped
-- **Needs:** A configured personal-home installation and workspace registrations with valid sessions; personalShell enables the new Me presentation, while the underlying identity and installation boundaries remain enforced independently.
+- **Needs:** A configured personal-home installation and workspace registrations with valid sessions; personalShell, on unless the installation switched it off, enables the new Me presentation, while the underlying identity and installation boundaries remain enforced independently.
 - **Limits:** CI exercises seeded identities on three separate local stacks, including signed HTTP, database readback, cross-target refusal, outages and account epochs. This does not prove the complete one-registration onboarding and external identity-provider flow, or the Android/iPhone/desktop acceptance of the wider personal rework; #3518 remains open. Workspace operational data remains on its own installation.
 - **Feature flags:** `personalShell`
 - **Delivered by:** #3518

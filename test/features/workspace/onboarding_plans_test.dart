@@ -18,6 +18,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/screens/onboarding_flow.dart';
+import '../../helpers/which_me.dart';
 
 const _empty = ValueKey('template-empty');
 const _showAll = ValueKey('template-picker-show-all');
@@ -64,7 +65,7 @@ Future<List<String?>> _pump(
   await tester.pumpWidget(
     ProviderScope(
       retry: (_, _) => null,
-      overrides: [...standardTestOverrides(workspace: repo ?? FakeWorkspaceRepository()), kindsOfServer],
+      overrides: [...standardTestOverrides(workspace: repo ?? FakeWorkspaceRepository()), newMe(), kindsOfServer],
       child: MaterialApp(
         locale: Locale(locale),
         localizationsDelegates: AppLocalizations.localizationsDelegates,

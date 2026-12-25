@@ -27,6 +27,9 @@ import '../../providers/expense_schedule_providers.dart';
 import 'arrived_einvoices.dart';
 import 'einvoice_pdf_upload.dart';
 import 'einvoice_purchase_draft_dialog.dart';
+import 'linked_invoice_notes.dart';
+import 'linked_invoice_open.dart';
+import 'linked_invoice_words.dart';
 import 'reject_on_platform_note.dart';
 
 /// The supplier invoices that reached the space: add a UBL or CII file, or the PDF that carries one, then match each to an
@@ -222,12 +225,38 @@ class EInvoiceInboxSection extends ConsumerWidget {
     };
   }
 
+  /// What the person may do with the waiting invoice [d]; matching and rejecting only where [works].
+  Widget _decisions(BuildContext context, WidgetRef ref, InboxDocument d, {required bool works}) {
+    final l10n = context.l10n;
+    return Wrap(
+      children: [
+        if (ref.watch(mayCapturePurchasesProvider) && (d.isDelivered ? d.purchaseId == null : offersPurchaseDraft(d)))
+          TextButton(
+            key: ValueKey('inbox-draft-${d.id}'),
+            onPressed: () => d.isDelivered ? LinkedInvoiceFlow(ref).open(context, workspaceId, d.id) : _draft(context, ref, d),
+            child: Text(l10n.eInvoiceDraftAct),
+          ),
+        if (works) ...[
+          TextButton(
+            key: ValueKey('inbox-match-${d.id}'),
+            onPressed: () => _match(context, ref, d),
+            child: Text(l10n.eInvoiceInboxMatch),
+          ),
+          TextButton(
+            key: ValueKey('inbox-reject-${d.id}'),
+            onPressed: () => _reject(context, ref, d),
+            child: Text(l10n.eInvoiceInboxReject),
+          ),
+        ],
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final inbox = ref.watch(eInvoiceInboxProvider(workspaceId));
-    final drafts = ref.watch(mayCapturePurchasesProvider);
     // adding, matching and rejecting ask the server for one and the same right
     final works = ref.watch(mayFileArrivedEInvoicesProvider);
     final uploading = ref.watch(eInvoiceUploadRunningProvider(workspaceId));
@@ -289,33 +318,13 @@ class EInvoiceInboxSection extends ConsumerWidget {
                           appFormatOf(context).moneyIn(d.currency).formatMinor(d.grossCents),
                           _status(context, d),
                           if (d.supplierNumber.isNotEmpty) l10n.eInvoiceInboxSupplierNumber(d.supplierNumber),
+                          ?inboxOriginText(l10n, d),
                         ]),
                       ),
                     ),
+                    if (d.status == InboxStatus.received) InboxToCheck(document: d),
                     // under the text: beside it a phone has no room for them, and the last one could not be pressed
-                    if (d.status == InboxStatus.received)
-                      Wrap(
-                        children: [
-                          if (drafts && offersPurchaseDraft(d))
-                            TextButton(
-                              key: ValueKey('inbox-draft-${d.id}'),
-                              onPressed: () => _draft(context, ref, d),
-                              child: Text(l10n.eInvoiceDraftAct),
-                            ),
-                          if (works) ...[
-                            TextButton(
-                              key: ValueKey('inbox-match-${d.id}'),
-                              onPressed: () => _match(context, ref, d),
-                              child: Text(l10n.eInvoiceInboxMatch),
-                            ),
-                            TextButton(
-                              key: ValueKey('inbox-reject-${d.id}'),
-                              onPressed: () => _reject(context, ref, d),
-                              child: Text(l10n.eInvoiceInboxReject),
-                            ),
-                          ],
-                        ],
-                      ),
+                    if (d.status == InboxStatus.received) _decisions(context, ref, d, works: works),
                   ],
                 ),
             ],

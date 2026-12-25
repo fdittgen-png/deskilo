@@ -10,6 +10,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/which_me.dart';
 import 'me_app.dart';
 
 const _phone = Size(390, 1800);
@@ -62,6 +63,7 @@ Future<void> _open(WidgetTester tester, Size size) async {
     workspace: _spaces(),
     messenger: messenger,
     size: size,
+    extraOverrides: [oldMe()],
   );
 }
 

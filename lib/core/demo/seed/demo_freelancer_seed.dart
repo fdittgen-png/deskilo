@@ -13,6 +13,7 @@
 // net + 20 % VAT = EUR 642.00. A2 is EUR 60.00 and nothing is paid; A3 is
 // EUR 108.00 and paid; the printer's bill is EUR 120.00 and unpaid. They are
 // arithmetic fixtures, not a tax treatment of any jurisdiction.
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;
 import 'package:meta/meta.dart';
@@ -33,6 +34,7 @@ import '../data/fake_billing_party_links.dart';
 import '../data/fake_customer_quotes.dart';
 import '../data/fake_service_fulfilments.dart';
 import '../data/purchase_repository.dart';
+import '../data/supplier_repository.dart';
 import '../data/workspace_repository.dart';
 import '../demo_fixture.dart';
 import '../demo_persona.dart';
@@ -159,6 +161,8 @@ Workspace demoFreelancerSpace() => Workspace(
   city: 'Pézenas',
   vatRegime: 'vat_registered',
   legalId: '81234567800019',
+  // an invented account: its check digits are right, its bank code is nobody's
+  paymentInstructions: const {'iban': 'FR76 9993 4000 4200 0123 4567 838'},
   branding: const {
     'seed_color': '#7C3AED',
     'pattern': 'dots',
@@ -324,12 +328,12 @@ void seedFreelancerInvoices(DemoMoney money, DateTime today) {
 
   issue('kessler-a2', 'KC-2026-0002', demoKesslerChiaraId, 'Coaching session', 5000, daysAgo: 20);
   issue(
-    _lindnerInvoiceId,
+    demoLindnerInvoiceId,
     'KC-2026-0003',
     demoKesslerLindnerId,
     'Workshop preparation',
     9000,
-    daysAgo: _lindnerInvoiceDaysAgo,
+    daysAgo: demoLindnerInvoiceDaysAgo,
     paid: true,
   );
   // Chiara declared her payment of the EUR 60.00 invoice; Bruno has not
@@ -345,8 +349,17 @@ void seedFreelancerInvoices(DemoMoney money, DateTime today) {
   money.claims[declaredId] = ['kessler-a2'];
 }
 
-/// What the business owes: the printer's bill, EUR 120.00, unpaid.
-void seedFreelancerPurchases(FakePurchaseRepository purchases, DateTime today) {
+/// The printer the business buys from: of its unpaid bill, and of the proofs on its project.
+const demoKesslerPrinter = Supplier(
+  id: 'kessler-supplier-printer',
+  number: '1',
+  name: 'Imprimerie du Pays d’Oc',
+  countryCode: _country,
+);
+
+/// Whom the business buys from and what it owes: the printer among its [suppliers], and its bill, EUR 120.00, unpaid.
+void seedFreelancerPurchases(FakeSupplierRepository suppliers, FakePurchaseRepository purchases, DateTime today) {
+  suppliers.suppliers.add(demoKesslerPrinter);
   final received = addCalendarDays(today, -6);
   purchases.addApprovedBill(
     PurchaseDetail(
@@ -374,10 +387,10 @@ void seedFreelancerPurchases(FakePurchaseRepository purchases, DateTime today) {
         ),
       ],
       sources: const [],
-      supplierName: 'Imprimerie du Pays d’Oc',
+      supplierName: demoKesslerPrinter.name,
       dueOn: addCalendarDays(today, 24),
     ),
-    'kessler-supplier-printer',
+    demoKesslerPrinter.id,
   );
 }
 
@@ -423,12 +436,12 @@ Future<void> seedFreelancerEngagement(
 const demoLindnerLinkId = 'demo-link-lindner';
 
 /// The invoice Kessler Conseil delivered to Lindner Beratung on the day it was issued, since the link was confirmed.
-const _lindnerInvoiceId = 'kessler-a3';
-const _lindnerInvoiceDaysAgo = 9;
+const demoLindnerInvoiceId = 'kessler-a3';
+const demoLindnerInvoiceDaysAgo = 9;
 
 /// How many days ago Bruno asked, and how many days Ada took to confirm.
-const _lindnerAskedDaysAgo = 20;
-const _lindnerAnsweredAfterDays = 1;
+const demoLindnerAskedDaysAgo = 20;
+const demoLindnerAnsweredAfterDays = 1;
 
 /// The links of the reference business and Kessler Conseil, which hold each other as customer.
 const _atelierLinkId = 'demo-link-atelier', _kesslerLinkId = 'demo-link-kessler';
@@ -472,6 +485,18 @@ Map<String, String> demoBusinessNames(DemoFixture fixture) => {
   for (final w in [demoFreelancerSpace(), demoPracticeSpace(), demoShopSpace()]) w.id: w.name,
 };
 
+/// The Demo business [id] as it is set up now, whether or not the visitor belongs to it.
+Workspace demoBusiness(DemoFixture fixture, String id) => [
+  ...fixture.workspaces.workspaces,
+  demoFreelancerSpace(),
+  demoPracticeSpace(),
+  demoShopSpace(),
+].firstWhere((w) => w.id == id);
+
+/// Whether the Demo business [id] records purchases.
+bool demoRecordsPurchases(DemoFixture fixture, String id) =>
+    resolveEnabledFeatures(demoBusiness(fixture, id).featureFlags).contains(WorkspaceFeature.purchases);
+
 Future<Member?> _mine(DemoFixture fixture, String workspaceId) async => (await fixture.workspaces.fetchMyMembers())
     .where((m) => m.workspaceId == workspaceId && m.status == MemberStatus.active)
     .firstOrNull;
@@ -488,23 +513,6 @@ Future<bool> demoAdminOf(DemoFixture fixture, String workspaceId) async {
   return m != null && (m.isAdmin || m.isOwner);
 }
 
-/// The deliveries of invoices between the Demo's linked businesses: Kessler Conseil's invoice for Lindner Beratung went,
-/// and what the visitor sends from the open business ([workspaceId]) goes at [now].
-FakeLinkedInvoices demoLinkedInvoices(
-  DemoFixture fixture, {
-  required String? Function() workspaceId,
-  required DateTime Function() now,
-}) => FakeLinkedInvoices(
-  workspaceId: workspaceId,
-  invoicesOf: (id) => fixture.space(DemoSpaceKey.of(id)).money.invoiceQueries.fetchInvoices(id),
-  linksOf: demoBillingPartyLinks(fixture).linksOf,
-  now: now,
-)..seedDelivered(
-  demoFreelancerSpaceId,
-  _lindnerInvoiceId,
-  fixture.seededAt.subtract(const Duration(days: _lindnerInvoiceDaysAgo)),
-);
-
 FakeBillingPartyLinkRepository _seedLinks(DemoFixture fixture) {
   final repository = FakeBillingPartyLinkRepository(
     businesses: demoBusinessNames(fixture),
@@ -520,14 +528,14 @@ FakeBillingPartyLinkRepository _seedLinks(DemoFixture fixture) {
       repository.customerNames[p.subjectId] = p.displayName;
     }
   }
-  final asked = fixture.seededAt.subtract(const Duration(days: _lindnerAskedDaysAgo));
+  final asked = fixture.seededAt.subtract(const Duration(days: demoLindnerAskedDaysAgo));
   repository.seedConfirmed(
     linkId: demoLindnerLinkId,
     seller: demoFreelancerSpaceId,
     subjectId: demoKesslerLindnerId,
     targetWorkspaceId: demoPracticeSpaceId,
     requestedAt: asked,
-    decidedAt: asked.add(const Duration(days: _lindnerAnsweredAfterDays)),
+    decidedAt: asked.add(const Duration(days: demoLindnerAnsweredAfterDays)),
   );
   final paired = fixture.seededAt.subtract(const Duration(days: demoPairAskedDaysAgo));
   for (final (id, seller, customer, target) in const [

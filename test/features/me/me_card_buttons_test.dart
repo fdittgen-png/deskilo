@@ -9,6 +9,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/which_me.dart';
 import 'me_app.dart';
 
 /// The offsets at which [paragraph] breaks a line inside a word of [text].
@@ -99,6 +100,7 @@ void main() {
             tester,
             workspace: _pair(),
             size: Size(width, 1800),
+            extraOverrides: [oldMe()],
           );
           await goTo(tester, router, '/me');
           final breaks = _breaks(tester);
@@ -128,6 +130,7 @@ void main() {
       tester,
       workspace: _pair(),
       size: const Size(390, 1800),
+      extraOverrides: [oldMe()],
     );
     await goTo(tester, router, '/me');
     final prod = find.byKey(const ValueKey('me-space-ws-2'));

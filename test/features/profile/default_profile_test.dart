@@ -15,6 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/which_me.dart';
 
 FakeWorkspaceRepository _twoWorkspaces() {
   final workspace = FakeWorkspaceRepository.withWorkspace();
@@ -49,10 +50,10 @@ void main() {
     final store = InMemoryDefaultWorkspaceStore();
     await tester.pumpWidget(
       ProviderScope(
-        overrides: standardTestOverrides(
+        overrides: [...standardTestOverrides(
           workspace: _twoWorkspaces(),
           defaultWorkspace: store,
-        ),
+        ), oldMe()],
         child: const DeskiloApp(),
       ),
     );
@@ -86,11 +87,11 @@ void main() {
     final store = InMemoryDefaultWorkspaceStore();
     await tester.pumpWidget(
       ProviderScope(
-        overrides: standardTestOverrides(
+        overrides: [...standardTestOverrides(
           workspace: _twoWorkspaces()..serverDefaultWorkspaceId = 'ws-2',
           activeWorkspace: active,
           defaultWorkspace: store,
-        ),
+        ), oldMe()],
         child: const DeskiloApp(),
       ),
     );
@@ -122,11 +123,11 @@ void main() {
     final active = InMemoryActiveWorkspaceStore()..value = 'ws-2';
     await tester.pumpWidget(
       ProviderScope(
-        overrides: standardTestOverrides(
+        overrides: [...standardTestOverrides(
           // #1823 — no server default: the device's memory decides.
           workspace: _twoWorkspaces()..serverDefaultWorkspaceId = null,
           activeWorkspace: active,
-        ),
+        ), oldMe()],
         child: const DeskiloApp(),
       ),
     );

@@ -85,8 +85,6 @@ const Set<WorkspaceFeature> defaultOffFeatures = {
   WorkspaceFeature.purchaseAnalytics,
   // #2583 — the overview is asked for, never assumed.
   WorkspaceFeature.workspaceOverview,
-  // #2552 — the person's layer is the installation's decision, never assumed.
-  WorkspaceFeature.personalShell,
   WorkspaceFeature.foreignCurrencyPurchases,
   // #2370 — the systems the books go to are asked for.
   WorkspaceFeature.accountingConnectors,

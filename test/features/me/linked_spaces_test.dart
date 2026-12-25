@@ -36,6 +36,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/until_true.dart';
+import '../../helpers/which_me.dart';
 import 'me_app.dart';
 
 const _other = 'https://coworkonti.example';
@@ -100,6 +101,7 @@ void main() {
       tester,
       linkedMe: linked,
       connectedSources: [_linked(_other)],
+      extraOverrides: [oldMe()],
     );
     await goTo(tester, router, '/me');
     expect(find.text('COWORKONTI'), findsOneWidget);
@@ -134,6 +136,7 @@ void main() {
       tester,
       linkedMe: linked,
       connectedSources: [_linked(_other), _linked(_down)],
+      extraOverrides: [oldMe()],
     );
     await goTo(tester, router, '/me');
 
@@ -370,6 +373,7 @@ Future<GoRouter> _openLinked(
     connectedSources: [_linked(_other)],
     identityConnector: connector,
     extraOverrides: [
+      oldMe(),
       connectedSpaceEntryProvider.overrideWith(() => _FakeEntry(entry)),
       currentWorkspaceProvider.overrideWith((ref) async {
         final selected = ref.watch(selectedWorkspaceHostProvider);

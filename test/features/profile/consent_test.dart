@@ -16,6 +16,7 @@ import '../../helpers/fake_floor_plan_repository.dart';
 import '../../helpers/fake_profile_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/open_my_account.dart';
+import '../../helpers/which_me.dart';
 
 Future<FakeProfileRepository> pump(WidgetTester tester,
     {bool accepted = false, String? version}) async {
@@ -35,10 +36,10 @@ Future<FakeProfileRepository> pump(WidgetTester tester,
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(ProviderScope(
-    overrides: standardTestOverrides(
+    overrides: [...standardTestOverrides(
       profile: profile,
       floorPlan: FakeFloorPlanRepository()..seedSmallPlan(),
-    ),
+    ), newMe()],
     child: const DeskiloApp(),
   ));
   await tester.pumpAndSettle();
@@ -79,10 +80,10 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(ProviderScope(
-      overrides: standardTestOverrides(
+      overrides: [...standardTestOverrides(
         profile: FakeProfileRepository(profiles: const [], accepted: false),
         floorPlan: FakeFloorPlanRepository()..seedSmallPlan(),
-      ),
+      ), newMe()],
       child: const DeskiloApp(),
     ));
     await tester.pumpAndSettle();
@@ -112,11 +113,11 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(ProviderScope(
-      overrides: standardTestOverrides(
+      overrides: [...standardTestOverrides(
         profile: profile,
         workspace: workspace,
         floorPlan: FakeFloorPlanRepository()..seedSmallPlan(),
-      ),
+      ), newMe()],
       child: const DeskiloApp(),
     ));
     await tester.pumpAndSettle();

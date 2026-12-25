@@ -23,7 +23,13 @@ bool setAddressQuery(BuildContext context, Map<String, String?> values) {
   if (router == null) return false;
   final own = GoRouterState.of(context);
   if (own.pageKey != router.state.pageKey) return true;
-  final uri = own.uri;
+  final next = addressWith(own.uri, values);
+  if (next != own.uri) context.replace(next.toString());
+  return true;
+}
+
+/// [uri] with [values] in its query, a null value removing its key; [uri] itself when that changes nothing.
+Uri addressWith(Uri uri, Map<String, String?> values) {
   final query = {...uri.queryParameters};
   for (final MapEntry(:key, :value) in values.entries) {
     if (value == null) {
@@ -32,16 +38,14 @@ bool setAddressQuery(BuildContext context, Map<String, String?> values) {
       query[key] = value;
     }
   }
-  if (_same(query, uri.queryParameters)) return true;
+  if (_same(query, uri.queryParameters)) return uri;
   // Built anew: `Uri.replace` reads a null query as "keep the old one", so
   // the last key could never be removed.
-  final next = Uri(
+  return Uri(
     path: uri.path,
     queryParameters: query.isEmpty ? null : query,
     fragment: uri.hasFragment ? uri.fragment : null,
   );
-  context.replace(next.toString());
-  return true;
 }
 
 bool _same(Map<String, String> a, Map<String, String> b) =>

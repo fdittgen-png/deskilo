@@ -5,10 +5,23 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/dropdown_field.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'standalone_line_form.dart';
+
+/// How [rate] reads in a list to choose from: its figure and its name, or the name alone where it says the figure.
+String vatRateText(AppFormat format, VatRate rate) =>
+    rate.label.contains(format.number(rate.percent)) ? rate.label : '${format.ratePercent(rate.percent)} · ${rate.label}';
+
+/// How the choice of no rate of its own reads: the usual one of [rates], with its figure where there is one.
+String usualRateText(AppLocalizations l10n, AppFormat format, List<VatRate> rates) =>
+    switch (rates.where((r) => r.isDefault).firstOrNull) {
+      final usual? => l10n.standaloneRateUsual(format.ratePercent(usual.percent)),
+      null => l10n.standaloneInvoiceLineRateDefault,
+    };
 
 /// The rate of line [index], or why there is none.
 class LineRateField extends StatelessWidget {
@@ -40,8 +53,7 @@ class LineRateField extends StatelessWidget {
     if (rate.id == form.pickedRateId) {
       return form.serviceId == null ? l10n.standaloneRateFromItem(figure) : l10n.standaloneRateFromService(figure);
     }
-    // a name that is the figure, or says it, needs it no second time
-    return rate.label.contains(appFormatOf(context).number(rate.percent)) ? rate.label : '$figure · ${rate.label}';
+    return vatRateText(appFormatOf(context), rate);
   }
 
   @override
@@ -51,18 +63,12 @@ class LineRateField extends StatelessWidget {
       return Text(l10n.standaloneNoVatCharged(reason), key: ValueKey('standalone-line-$index-no-vat'));
     }
     if (rates.isEmpty) return const SizedBox.shrink();
-    final usual = rates.where((r) => r.isDefault).firstOrNull;
     return AppDropdownField<String?>(
       key: ValueKey('standalone-line-$index-rate'),
       value: form.rateId,
       label: l10n.standaloneInvoiceLineRate,
       items: [
-        (
-          null,
-          usual == null
-              ? l10n.standaloneInvoiceLineRateDefault
-              : l10n.standaloneRateUsual(appFormatOf(context).ratePercent(usual.percent)),
-        ),
+        (null, usualRateText(l10n, appFormatOf(context), rates)),
         for (final r in rates) (r.id, _word(context, r)),
       ],
       onChanged: enabled

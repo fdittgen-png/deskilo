@@ -11,10 +11,12 @@ import 'package:deskilo/features/workspace/domain/member_note.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/which_me.dart';
 
 /// Searches older messages only while [fail] is false.
 class _Workspace extends FakeWorkspaceRepository {
@@ -46,7 +48,7 @@ Future<void> _type(WidgetTester tester, String words) async {
   await tester.pumpAndSettle();
 }
 
-Future<(FakeMessengerRepository, _Workspace)> _search(WidgetTester tester, String words) async {
+Future<(FakeMessengerRepository, _Workspace)> _search(WidgetTester tester, String words, {Override? me}) async {
   final messenger = FakeMessengerRepository()
     ..inboxRows.add({
       'context_kind': MessageContextKind.space.wire,
@@ -70,7 +72,7 @@ Future<(FakeMessengerRepository, _Workspace)> _search(WidgetTester tester, Strin
   addTearDown(router.dispose);
   await tester.pumpWidget(ProviderScope(
     retry: (_, _) => null,
-    overrides: standardTestOverrides(messenger: messenger, workspace: workspace),
+    overrides: [...standardTestOverrides(messenger: messenger, workspace: workspace), me ?? newMe()],
     child: MaterialApp.router(
       routerConfig: router,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -85,8 +87,19 @@ Future<(FakeMessengerRepository, _Workspace)> _search(WidgetTester tester, Strin
 }
 
 void main() {
-  testWidgets('a word of an older message finds it, and a tap opens its conversation', (tester) async {
-    final (_, workspace) = await _search(tester, 'projector');
+  testWidgets('a word of an older message finds it, and a tap opens its conversation beside the list', (tester) async {
+    final (messenger, _) = await _search(tester, 'projector');
+    final beside = find.byKey(const ValueKey('messenger-split'));
+    expect(find.descendant(of: beside, matching: find.byKey(const ValueKey('messenger-choose'))), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('inbox-message-match-n-old')));
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: beside, matching: find.textContaining('The projector cable is in drawer three')), findsOneWidget,
+        reason: 'the conversation it is in is opened');
+    expect(messenger.reads, contains('c-space'));
+  });
+
+  testWidgets('in the old Me a tap on the message found opens its conversation on its own page', (tester) async {
+    final (_, workspace) = await _search(tester, 'projector', me: oldMe());
     expect(find.byKey(const ValueKey('inbox-entry-c-space')), findsNothing,
         reason: 'no title, last message or space holds the word');
     expect(find.byKey(const ValueKey('inbox-message-match-n-old')), findsOneWidget);
