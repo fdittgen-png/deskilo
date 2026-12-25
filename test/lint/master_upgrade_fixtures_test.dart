@@ -94,6 +94,9 @@ final class _Owed extends _Proof {
 
 /// Every migration from [_floor] on that changes a master's shape and writes its rows, and what proves it.
 const Map<String, _Proof> _shapeChanges = {
+  '1393_session_activities.sql': _NoOwnerRows(
+    'new columns on the categories of services, empty for every row that exists; their write is the save of a category',
+  ),
   // the built-in category of bank charges comes only where a business has none of that name, and no category changes
   '1378_bank_line_without_bill.sql': _Fixture(
     'supabase/tests/database/1378_upgrade_bank_charges_category.sql',
