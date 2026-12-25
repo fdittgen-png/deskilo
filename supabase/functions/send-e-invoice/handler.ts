@@ -19,7 +19,7 @@
 
 import { refuseDelegated } from "../_shared/delegated.ts";
 import { CORS, preflight } from "../_shared/cors.ts";
-import { actionFor } from "./actions/index.ts";
+import { actionFor, type Registered } from "./actions/index.ts";
 import {
   type ActionContext,
   type Config,
@@ -54,8 +54,9 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
   let payload: Payload;
   try {
     payload = await req.json();
-  } catch (error) {
-    logLine("warn", "send-e-invoice", "invalid_body", { error: safeError(error) });
+  } catch {
+    // the error's own words quote the body, and that can be a document
+    logLine("warn", "send-e-invoice", "invalid_body");
     return json({ error: "invalid body" }, 400);
   }
   const workspaceId = payload.workspace_id ?? "";
@@ -73,8 +74,9 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
   const userId = await store.user(authorization.replace("Bearer ", ""));
   if (!userId) return json({ error: "unauthorized" }, 401);
   const action = actionFor(payload.action);
-  const rights = await rightsOf(store, workspaceId, userId, action.manage);
+  const rights = await rightsOf(store, workspaceId, userId, action);
   if (!rights) {
+    if (action.receive) return json({ error: "not_allowed" }, 403);
     return json({ error: "not allowed to issue invoices in this workspace" }, 403);
   }
   const { mayIssue, mayManage } = rights;
@@ -139,15 +141,22 @@ async function liveGate(
 /** WHO may ask (#1078): an active owner, or an active member who holds
  * issueInvoices (from the base role or a role of the space). #3883 -- a
  * sandbox test document issues nothing: it is sent, and asked about, by
- * whoever manages the integrations (the credentials' right). Null: refused. */
+ * whoever manages the integrations (the credentials' right). A supplier's
+ * invoice is uploaded by whoever approves expenses and sees the finances, as
+ * the filing asks; the database judges it again. Null: refused. */
 async function rightsOf(
   store: Deps["store"],
   workspaceId: string,
   userId: string,
-  testing: boolean,
+  { manage: testing, receive }: Registered,
 ): Promise<{ mayIssue: boolean; mayManage: boolean } | null> {
   const me = await store.member(workspaceId, userId);
   const active = !!me && me.status === "active";
+  if (receive) {
+    const mayReceive = active && (me.is_owner ||
+      (await store.hasPermission(me.id, "approveExpenses") && await store.hasPermission(me.id, "viewFinances")));
+    return mayReceive ? { mayIssue: false, mayManage: false } : null;
+  }
   const mayIssue = active &&
     (me.is_owner || await store.hasPermission(me.id, "issueInvoices"));
   const mayManage = testing && active &&
