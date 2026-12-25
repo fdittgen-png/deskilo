@@ -5,6 +5,10 @@
 // and the exports read what they read; a retired category stays on the services that hold it and is not offered to another.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'service_activity.dart';
+
+export 'service_activity.dart';
+
 /// One category of a business.
 class ServiceCategory {
   const ServiceCategory({
@@ -13,8 +17,10 @@ class ServiceCategory {
     required this.label,
     required this.sortOrder,
     required this.retired,
+    this.activity = const ServiceActivity(),
   });
 
+  /// Reads the name, the place and the state of a row; its activity is read in the data layer.
   factory ServiceCategory.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'service_categories');
     return ServiceCategory(
@@ -22,8 +28,7 @@ class ServiceCategory {
       code: r.string('code'),
       label: r.stringOr('label'),
       sortOrder: r.integer('sort_order'),
-      retired: r.isTrue('retired') || r.stringOrNull('retired_at') != null,
-    );
+      retired: r.isTrue('retired') || r.stringOrNull('retired_at') != null,    );
   }
 
   final String id;
@@ -38,12 +43,17 @@ class ServiceCategory {
   /// Retired: not offered to another service, kept on the services that hold it.
   final bool retired;
 
-  ServiceCategory copyWith({String? label, int? sortOrder, bool? retired}) => ServiceCategory(
+  /// What makes it an activity: its kind, words, booking rules, rooms and teachers.
+  final ServiceActivity activity;
+
+  /// The same category with what is given changed.
+  ServiceCategory copyWith({String? label, int? sortOrder, bool? retired, ServiceActivity? activity}) => ServiceCategory(
     id: id,
     code: code,
     label: label ?? this.label,
     sortOrder: sortOrder ?? this.sortOrder,
     retired: retired ?? this.retired,
+    activity: activity ?? this.activity,
   );
 }
 
@@ -52,8 +62,16 @@ abstract interface class ServiceCategoryRepository {
   /// Every category, active and retired, in the order the business set.
   Future<List<ServiceCategory>> categories(String workspaceId);
 
-  /// A new category (no [id]), or a rename and a new place of [id].
-  Future<ServiceCategory> save(String workspaceId, {String? id, required String label, int? sortOrder, required String requestId});
+  /// A new category (no [id]), or a rename and a new place of [id]. [activity] is what changes of the activity
+  /// ([ServiceActivity.changesTo]); a field it does not name stays as the server has it.
+  Future<ServiceCategory> save(
+    String workspaceId, {
+    String? id,
+    required String label,
+    int? sortOrder,
+    Map<String, Object?> activity = const {},
+    required String requestId,
+  });
 
   /// Retires [id], or brings it back.
   Future<void> setRetired(String workspaceId, String id, {required bool retired, required String requestId});

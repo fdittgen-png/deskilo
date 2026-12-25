@@ -50843,6 +50843,71 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get serviceActivityAllRooms => 'Toutes les salles';
+
+  @override
+  String get serviceActivityEverybody =>
+      'Toutes les personnes qui donnent ses prestations';
+
+  @override
+  String get serviceActivityKind => 'Type d’activité';
+
+  @override
+  String get serviceActivityKindNone =>
+      'Aucun : une catégorie comme les autres';
+
+  @override
+  String get serviceActivityKindUnknown =>
+      'Un type que cette version ne connaît pas';
+
+  @override
+  String get serviceActivityNotRead =>
+      'Les salles et les enseignants de cette catégorie n’ont pas pu être lus. Ils restent tels quels.';
+
+  @override
+  String get serviceActivityPersonRefused =>
+      'L’une de ces personnes ne donne plus de séances ici. Choisissez-les à nouveau.';
+
+  @override
+  String get serviceActivityPlaces => 'Salles et enseignants';
+
+  @override
+  String get serviceActivityRoomRefused =>
+      'L’une de ces salles n’est plus utilisée. Choisissez à nouveau les salles.';
+
+  @override
+  String serviceActivityRuleBusiness(String value) {
+    return 'Comme l’entreprise : $value';
+  }
+
+  @override
+  String get serviceActivityRulesHint =>
+      'Ne remplissez que ce qui est différent ici. Une règle vide est celle de l’entreprise.';
+
+  @override
+  String get serviceActivityRulesRefused =>
+      'L’une de ces règles n’a pas été acceptée. Vérifiez les nombres.';
+
+  @override
+  String get serviceActivitySessionsOff =>
+      'L’entreprise ne donne pas de cours ni de rendez-vous en ce moment : la catégorie n’a pas été enregistrée comme activité.';
+
+  @override
+  String get serviceActivityVariantRefused =>
+      'Ce type d’activité n’est plus proposé. Choisissez-en un autre.';
+
+  @override
+  String get serviceActivityWords => 'Mots propres';
+
+  @override
+  String get serviceActivityWordsHint =>
+      'Comment cette activité nomme ses cours, qui les donne et qui vient. Un champ vide garde le mot qui y est affiché.';
+
+  @override
+  String get serviceActivityWordsRefused =>
+      'L’un de ces mots n’a pas été accepté. Écrivez un mot court, sans accolades.';
+
+  @override
   String get serviceCategoriesEmpty => 'Aucune catégorie pour l’instant.';
 
   @override
@@ -54030,6 +54095,66 @@ class AppLocalizationsFr extends AppLocalizations {
   String sessionTimetableWeeksRange(String min, String max) {
     return 'De $min à $max semaines.';
   }
+
+  @override
+  String get sessionVariantNameArtCraft => 'Atelier d’art et d’artisanat';
+
+  @override
+  String get sessionVariantNameBarber => 'Barbier';
+
+  @override
+  String get sessionVariantNameBeauty => 'Institut de beauté';
+
+  @override
+  String get sessionVariantNameCoaching => 'Coaching';
+
+  @override
+  String get sessionVariantNameCooking => 'École de cuisine';
+
+  @override
+  String get sessionVariantNameDance => 'École de danse';
+
+  @override
+  String get sessionVariantNameDrivingTheory => 'Cours de code de la route';
+
+  @override
+  String get sessionVariantNameFitness => 'Fitness et coaching sportif';
+
+  @override
+  String get sessionVariantNameHair => 'Salon de coiffure';
+
+  @override
+  String get sessionVariantNameLanguages => 'École de langues';
+
+  @override
+  String get sessionVariantNameMartialArts => 'École d’arts martiaux';
+
+  @override
+  String get sessionVariantNameMassage => 'Salon de massage';
+
+  @override
+  String get sessionVariantNameMusic => 'École de musique';
+
+  @override
+  String get sessionVariantNameNails => 'Salon de manucure';
+
+  @override
+  String get sessionVariantNameNutrition => 'Conseil en nutrition';
+
+  @override
+  String get sessionVariantNameOsteopathy => 'Cabinet d’ostéopathie';
+
+  @override
+  String get sessionVariantNamePhysiotherapy => 'Cabinet de kinésithérapie';
+
+  @override
+  String get sessionVariantNameSpeechTherapy => 'Cabinet d’orthophonie';
+
+  @override
+  String get sessionVariantNameTherapy => 'Cabinet de thérapie';
+
+  @override
+  String get sessionVariantNameTutoring => 'Soutien scolaire';
 
   @override
   String sessionWalkInDone(String name) {

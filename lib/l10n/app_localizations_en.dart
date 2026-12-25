@@ -50254,6 +50254,68 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get serviceActivityAllRooms => 'All rooms';
+
+  @override
+  String get serviceActivityEverybody => 'Everybody who gives its services';
+
+  @override
+  String get serviceActivityKind => 'Kind of activity';
+
+  @override
+  String get serviceActivityKindNone => 'None: a category like any other';
+
+  @override
+  String get serviceActivityKindUnknown => 'A kind this version does not know';
+
+  @override
+  String get serviceActivityNotRead =>
+      'The rooms and teachers of this category could not be read. They stay as they are.';
+
+  @override
+  String get serviceActivityPersonRefused =>
+      'One of these people no longer gives sessions here. Choose them again.';
+
+  @override
+  String get serviceActivityPlaces => 'Rooms and teachers';
+
+  @override
+  String get serviceActivityRoomRefused =>
+      'One of these rooms is no longer in use. Choose the rooms again.';
+
+  @override
+  String serviceActivityRuleBusiness(String value) {
+    return 'As the business: $value';
+  }
+
+  @override
+  String get serviceActivityRulesHint =>
+      'Set only what is different here. An empty rule is the rule of the business.';
+
+  @override
+  String get serviceActivityRulesRefused =>
+      'One of these rules was not accepted. Check the numbers.';
+
+  @override
+  String get serviceActivitySessionsOff =>
+      'The business does not give classes or appointments at the moment, so the category was not saved as an activity.';
+
+  @override
+  String get serviceActivityVariantRefused =>
+      'This kind of activity is no longer offered. Choose another one.';
+
+  @override
+  String get serviceActivityWords => 'Own words';
+
+  @override
+  String get serviceActivityWordsHint =>
+      'What this activity calls its classes, who gives them and who comes. An empty field keeps the word shown in it.';
+
+  @override
+  String get serviceActivityWordsRefused =>
+      'One of these words was not accepted. Write a short word, without braces.';
+
+  @override
   String get serviceCategoriesEmpty => 'No category yet.';
 
   @override
@@ -53409,6 +53471,66 @@ class AppLocalizationsEn extends AppLocalizations {
   String sessionTimetableWeeksRange(String min, String max) {
     return 'From $min to $max weeks.';
   }
+
+  @override
+  String get sessionVariantNameArtCraft => 'Art and craft workshop';
+
+  @override
+  String get sessionVariantNameBarber => 'Barber shop';
+
+  @override
+  String get sessionVariantNameBeauty => 'Beauty salon';
+
+  @override
+  String get sessionVariantNameCoaching => 'Coaching';
+
+  @override
+  String get sessionVariantNameCooking => 'Cooking school';
+
+  @override
+  String get sessionVariantNameDance => 'Dance school';
+
+  @override
+  String get sessionVariantNameDrivingTheory => 'Driving theory lessons';
+
+  @override
+  String get sessionVariantNameFitness => 'Fitness and personal training';
+
+  @override
+  String get sessionVariantNameHair => 'Hair salon';
+
+  @override
+  String get sessionVariantNameLanguages => 'Language school';
+
+  @override
+  String get sessionVariantNameMartialArts => 'Martial arts school';
+
+  @override
+  String get sessionVariantNameMassage => 'Massage studio';
+
+  @override
+  String get sessionVariantNameMusic => 'Music school';
+
+  @override
+  String get sessionVariantNameNails => 'Nail studio';
+
+  @override
+  String get sessionVariantNameNutrition => 'Nutrition advice';
+
+  @override
+  String get sessionVariantNameOsteopathy => 'Osteopathy practice';
+
+  @override
+  String get sessionVariantNamePhysiotherapy => 'Physiotherapy practice';
+
+  @override
+  String get sessionVariantNameSpeechTherapy => 'Speech therapy practice';
+
+  @override
+  String get sessionVariantNameTherapy => 'Therapy practice';
+
+  @override
+  String get sessionVariantNameTutoring => 'Tutoring';
 
   @override
   String sessionWalkInDone(String name) {

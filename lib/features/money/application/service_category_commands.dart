@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4529 -- what an owner does to the service categories of a business: add, rename, put in order, retire, bring back. The server
-// decides; what it refused is told by one of three reasons, never by its sentence.
+// decides; what it refused is told by the reason it names, never by its sentence.
 import '../../../core/data/server_error.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/guarded.dart';
@@ -15,6 +15,24 @@ enum ServiceCategoryProblem {
   /// A category needs a name.
   nameRequired,
 
+  /// The kind of activity is not offered.
+  variantUnknown,
+
+  /// A word of the activity is not one of the words of the sessions.
+  wordsMalformed,
+
+  /// A booking rule is out of its bounds.
+  rulesMalformed,
+
+  /// A room is not one of the business's any more.
+  roomUnknown,
+
+  /// A teacher is not one of the business's any more.
+  practitionerUnknown,
+
+  /// The business does not give sessions.
+  sessionsOff,
+
   /// Anything else: no right, no connection, a category that is not the business's.
   failed,
 }
@@ -22,6 +40,16 @@ enum ServiceCategoryProblem {
 // the reasons the server names in the detail of its refusal (DKX04, 1018)
 const _taken = 'label_taken';
 const _required = 'label_required';
+
+// what it names of an activity (1390)
+const _activityReasons = {
+  'variant_unknown': ServiceCategoryProblem.variantUnknown,
+  'words_malformed': ServiceCategoryProblem.wordsMalformed,
+  'rules_malformed': ServiceCategoryProblem.rulesMalformed,
+  'room_unknown': ServiceCategoryProblem.roomUnknown,
+  'practitioner_unknown': ServiceCategoryProblem.practitionerUnknown,
+  'sessions_off': ServiceCategoryProblem.sessionsOff,
+};
 
 class ServiceCategoryCommands {
   const ServiceCategoryCommands(this._repository);
@@ -31,11 +59,16 @@ class ServiceCategoryCommands {
   /// Every category of [workspaceId], active and retired.
   Future<List<ServiceCategory>> categories(String workspaceId) => _repository.categories(workspaceId);
 
-  /// A new category (no [id]) or the new name of [id].
-  Future<ServiceCategoryProblem?> save(String workspaceId, {String? id, required String label}) => _do(
+  /// A new category (no [id]) or the new name of [id], with what [activity] changes of the activity it is.
+  Future<ServiceCategoryProblem?> save(
+    String workspaceId, {
+    String? id,
+    required String label,
+    Map<String, Object?> activity = const {},
+  }) => _do(
     'save service category failed',
     () async {
-      await _repository.save(workspaceId, id: id, label: label.trim(), requestId: newRequestId());
+      await _repository.save(workspaceId, id: id, label: label.trim(), activity: activity, requestId: newRequestId());
     },
   );
 
@@ -69,7 +102,7 @@ class ServiceCategoryCommands {
       problem: (e) => switch (serverErrorDetails(e)) {
         _taken => ServiceCategoryProblem.nameTaken.name,
         _required => ServiceCategoryProblem.nameRequired.name,
-        _ => ServiceCategoryProblem.failed.name,
+        final detail => (_activityReasons[detail] ?? ServiceCategoryProblem.failed).name,
       },
     );
     return problem == null ? null : ServiceCategoryProblem.values.byName(problem);

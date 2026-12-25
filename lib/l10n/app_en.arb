@@ -66209,6 +66209,79 @@
       }
     }
   },
+  "serviceActivityAllRooms": "All rooms",
+  "@serviceActivityAllRooms": {
+    "description": "said while no room is chosen"
+  },
+  "serviceActivityEverybody": "Everybody who gives its services",
+  "@serviceActivityEverybody": {
+    "description": "said while nobody is chosen"
+  },
+  "serviceActivityKind": "Kind of activity",
+  "@serviceActivityKind": {
+    "description": "the field that says which kind of activity a category of services is"
+  },
+  "serviceActivityKindNone": "None: a category like any other",
+  "@serviceActivityKindNone": {
+    "description": "the choice of no kind of activity"
+  },
+  "serviceActivityKindUnknown": "A kind this version does not know",
+  "@serviceActivityKindUnknown": {
+    "description": "the kind a newer server names; it is kept"
+  },
+  "serviceActivityNotRead": "The rooms and teachers of this category could not be read. They stay as they are.",
+  "@serviceActivityNotRead": {
+    "description": "said in place of a choice whose stored value could not be read"
+  },
+  "serviceActivityPersonRefused": "One of these people no longer gives sessions here. Choose them again.",
+  "@serviceActivityPersonRefused": {
+    "description": "the server refused a teacher of the activity"
+  },
+  "serviceActivityPlaces": "Rooms and teachers",
+  "@serviceActivityPlaces": {
+    "description": "the part of the category sheet with the rooms and the people of the activity"
+  },
+  "serviceActivityRoomRefused": "One of these rooms is no longer in use. Choose the rooms again.",
+  "@serviceActivityRoomRefused": {
+    "description": "the server refused a room of the activity"
+  },
+  "serviceActivityRuleBusiness": "As the business: {value}",
+  "@serviceActivityRuleBusiness": {
+    "description": "the rule of the business, which applies while the activity sets none",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "serviceActivityRulesHint": "Set only what is different here. An empty rule is the rule of the business.",
+  "@serviceActivityRulesHint": {
+    "description": "under the title of the booking rules of an activity"
+  },
+  "serviceActivityRulesRefused": "One of these rules was not accepted. Check the numbers.",
+  "@serviceActivityRulesRefused": {
+    "description": "the server refused a booking rule of the activity"
+  },
+  "serviceActivitySessionsOff": "The business does not give classes or appointments at the moment, so the category was not saved as an activity.",
+  "@serviceActivitySessionsOff": {
+    "description": "the server refused an activity because the sessions are off"
+  },
+  "serviceActivityVariantRefused": "This kind of activity is no longer offered. Choose another one.",
+  "@serviceActivityVariantRefused": {
+    "description": "the server refused the kind of activity"
+  },
+  "serviceActivityWords": "Own words",
+  "@serviceActivityWords": {
+    "description": "the part of the category sheet with the words of the activity"
+  },
+  "serviceActivityWordsHint": "What this activity calls its classes, who gives them and who comes. An empty field keeps the word shown in it.",
+  "@serviceActivityWordsHint": {
+    "description": "under the title of the words of an activity"
+  },
+  "serviceActivityWordsRefused": "One of these words was not accepted. Write a short word, without braces.",
+  "@serviceActivityWordsRefused": {
+    "description": "the server refused a word of the activity"
+  },
   "serviceCategoriesEmpty": "No category yet.",
   "@serviceCategoriesEmpty": {
     "description": "#4529 service categories: serviceCategoriesEmpty"
@@ -70518,6 +70591,86 @@
         "type": "String"
       }
     }
+  },
+  "sessionVariantNameArtCraft": "Art and craft workshop",
+  "@sessionVariantNameArtCraft": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameBarber": "Barber shop",
+  "@sessionVariantNameBarber": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameBeauty": "Beauty salon",
+  "@sessionVariantNameBeauty": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameCoaching": "Coaching",
+  "@sessionVariantNameCoaching": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameCooking": "Cooking school",
+  "@sessionVariantNameCooking": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameDance": "Dance school",
+  "@sessionVariantNameDance": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameDrivingTheory": "Driving theory lessons",
+  "@sessionVariantNameDrivingTheory": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameFitness": "Fitness and personal training",
+  "@sessionVariantNameFitness": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameHair": "Hair salon",
+  "@sessionVariantNameHair": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameLanguages": "Language school",
+  "@sessionVariantNameLanguages": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameMartialArts": "Martial arts school",
+  "@sessionVariantNameMartialArts": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameMassage": "Massage studio",
+  "@sessionVariantNameMassage": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameMusic": "Music school",
+  "@sessionVariantNameMusic": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameNails": "Nail studio",
+  "@sessionVariantNameNails": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameNutrition": "Nutrition advice",
+  "@sessionVariantNameNutrition": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameOsteopathy": "Osteopathy practice",
+  "@sessionVariantNameOsteopathy": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNamePhysiotherapy": "Physiotherapy practice",
+  "@sessionVariantNamePhysiotherapy": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameSpeechTherapy": "Speech therapy practice",
+  "@sessionVariantNameSpeechTherapy": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameTherapy": "Therapy practice",
+  "@sessionVariantNameTherapy": {
+    "description": "the name of a kind of activity, as a business says it of itself"
+  },
+  "sessionVariantNameTutoring": "Tutoring",
+  "@sessionVariantNameTutoring": {
+    "description": "the name of a kind of activity, as a business says it of itself"
   },
   "sessionWalkInDone": "{name} is added and checked in.",
   "@sessionWalkInDone": {

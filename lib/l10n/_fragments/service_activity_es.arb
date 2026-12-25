@@ -1,0 +1,20 @@
+{
+  "@@locale": "es",
+  "serviceActivityKind": "Tipo de actividad",
+  "serviceActivityKindNone": "Ninguno: una categoría como las demás",
+  "serviceActivityKindUnknown": "Un tipo que esta versión no conoce",
+  "serviceActivityWords": "Palabras propias",
+  "serviceActivityWordsHint": "Cómo llama esta actividad a sus clases, a quien las da y a quien viene. Un campo vacío conserva la palabra que muestra.",
+  "serviceActivityPlaces": "Salas y profesores",
+  "serviceActivityAllRooms": "Todas las salas",
+  "serviceActivityEverybody": "Todas las personas que dan sus servicios",
+  "serviceActivityNotRead": "No se pudieron leer las salas y los profesores de esta categoría. Se quedan como están.",
+  "serviceActivityRulesHint": "Rellene solo lo que es distinto aquí. Una regla vacía es la de la empresa.",
+  "serviceActivityRuleBusiness": "Como la empresa: {value}",
+  "serviceActivityVariantRefused": "Este tipo de actividad ya no se ofrece. Elija otro.",
+  "serviceActivityWordsRefused": "Una de estas palabras no se aceptó. Escriba una palabra corta, sin llaves.",
+  "serviceActivityRulesRefused": "Una de estas reglas no se aceptó. Revise los números.",
+  "serviceActivityRoomRefused": "Una de estas salas ya no se usa. Elija las salas de nuevo.",
+  "serviceActivityPersonRefused": "Una de estas personas ya no da sesiones aquí. Elíjalas de nuevo.",
+  "serviceActivitySessionsOff": "La empresa no da clases ni citas en este momento, así que la categoría no se guardó como actividad."
+}

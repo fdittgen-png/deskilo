@@ -880,7 +880,7 @@ revoke execute on function public.sessions_rules() from public, anon, authentica
 comment on function public.sessions_rules() is 'The rules on a session, whoever writes it: its service, its room and its practitioner, and that both are free';
 
 -- Chooses the engagement a session that stands is given under, for its lead or for the teacher [p_practitioner_id].
--- restates 1331
+-- restates 1260, as 1331 left it
 create or replace function public.session_engagement_set_v1(p_workspace_id uuid, p_session_id uuid, p_engagement_id uuid,
   p_expected_revision integer default null, p_practitioner_id uuid default null)
 returns jsonb language plpgsql security definer set search_path = public as $fn$

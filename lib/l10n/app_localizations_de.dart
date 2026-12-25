@@ -50789,6 +50789,69 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get serviceActivityAllRooms => 'Alle Räume';
+
+  @override
+  String get serviceActivityEverybody => 'Alle, die ihre Leistungen geben';
+
+  @override
+  String get serviceActivityKind => 'Art der Aktivität';
+
+  @override
+  String get serviceActivityKindNone => 'Keine: eine Kategorie wie jede andere';
+
+  @override
+  String get serviceActivityKindUnknown =>
+      'Eine Art, die diese Version nicht kennt';
+
+  @override
+  String get serviceActivityNotRead =>
+      'Die Räume und Lehrkräfte dieser Kategorie konnten nicht gelesen werden. Sie bleiben, wie sie sind.';
+
+  @override
+  String get serviceActivityPersonRefused =>
+      'Eine dieser Personen gibt hier keine Termine mehr. Wählen Sie sie neu.';
+
+  @override
+  String get serviceActivityPlaces => 'Räume und Lehrkräfte';
+
+  @override
+  String get serviceActivityRoomRefused =>
+      'Einer dieser Räume wird nicht mehr genutzt. Wählen Sie die Räume neu.';
+
+  @override
+  String serviceActivityRuleBusiness(String value) {
+    return 'Wie das Unternehmen: $value';
+  }
+
+  @override
+  String get serviceActivityRulesHint =>
+      'Nur ausfüllen, was hier anders ist. Eine leere Regel ist die Regel des Unternehmens.';
+
+  @override
+  String get serviceActivityRulesRefused =>
+      'Eine dieser Regeln wurde nicht angenommen. Prüfen Sie die Zahlen.';
+
+  @override
+  String get serviceActivitySessionsOff =>
+      'Das Unternehmen gibt derzeit keine Kurse oder Termine, daher wurde die Kategorie nicht als Aktivität gespeichert.';
+
+  @override
+  String get serviceActivityVariantRefused =>
+      'Diese Art der Aktivität wird nicht mehr angeboten. Wählen Sie eine andere.';
+
+  @override
+  String get serviceActivityWords => 'Eigene Wörter';
+
+  @override
+  String get serviceActivityWordsHint =>
+      'Wie diese Aktivität ihre Kurse nennt, wer sie gibt und wer kommt. Ein leeres Feld behält das Wort, das darin steht.';
+
+  @override
+  String get serviceActivityWordsRefused =>
+      'Eines dieser Wörter wurde nicht angenommen. Schreiben Sie ein kurzes Wort ohne geschweifte Klammern.';
+
+  @override
   String get serviceCategoriesEmpty => 'Noch keine Kategorie.';
 
   @override
@@ -53969,6 +54032,67 @@ class AppLocalizationsDe extends AppLocalizations {
   String sessionTimetableWeeksRange(String min, String max) {
     return 'Von $min bis $max Wochen.';
   }
+
+  @override
+  String get sessionVariantNameArtCraft => 'Kunst- und Bastelwerkstatt';
+
+  @override
+  String get sessionVariantNameBarber => 'Barbershop';
+
+  @override
+  String get sessionVariantNameBeauty => 'Kosmetikstudio';
+
+  @override
+  String get sessionVariantNameCoaching => 'Coaching';
+
+  @override
+  String get sessionVariantNameCooking => 'Kochschule';
+
+  @override
+  String get sessionVariantNameDance => 'Tanzschule';
+
+  @override
+  String get sessionVariantNameDrivingTheory =>
+      'Theorieunterricht für den Führerschein';
+
+  @override
+  String get sessionVariantNameFitness => 'Fitness und Personal Training';
+
+  @override
+  String get sessionVariantNameHair => 'Friseursalon';
+
+  @override
+  String get sessionVariantNameLanguages => 'Sprachschule';
+
+  @override
+  String get sessionVariantNameMartialArts => 'Kampfsportschule';
+
+  @override
+  String get sessionVariantNameMassage => 'Massagestudio';
+
+  @override
+  String get sessionVariantNameMusic => 'Musikschule';
+
+  @override
+  String get sessionVariantNameNails => 'Nagelstudio';
+
+  @override
+  String get sessionVariantNameNutrition => 'Ernährungsberatung';
+
+  @override
+  String get sessionVariantNameOsteopathy => 'Praxis für Osteopathie';
+
+  @override
+  String get sessionVariantNamePhysiotherapy => 'Praxis für Physiotherapie';
+
+  @override
+  String get sessionVariantNameSpeechTherapy => 'Praxis für Logopädie';
+
+  @override
+  String get sessionVariantNameTherapy => 'Praxis für Therapie';
+
+  @override
+  String get sessionVariantNameTutoring => 'Nachhilfe';
 
   @override
   String sessionWalkInDone(String name) {

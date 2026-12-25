@@ -77535,6 +77535,108 @@ abstract class AppLocalizations {
   /// **'reference server ({host})'**
   String serverReferenceLabel(String host);
 
+  /// said while no room is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'All rooms'**
+  String get serviceActivityAllRooms;
+
+  /// said while nobody is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Everybody who gives its services'**
+  String get serviceActivityEverybody;
+
+  /// the field that says which kind of activity a category of services is
+  ///
+  /// In en, this message translates to:
+  /// **'Kind of activity'**
+  String get serviceActivityKind;
+
+  /// the choice of no kind of activity
+  ///
+  /// In en, this message translates to:
+  /// **'None: a category like any other'**
+  String get serviceActivityKindNone;
+
+  /// the kind a newer server names; it is kept
+  ///
+  /// In en, this message translates to:
+  /// **'A kind this version does not know'**
+  String get serviceActivityKindUnknown;
+
+  /// said in place of a choice whose stored value could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The rooms and teachers of this category could not be read. They stay as they are.'**
+  String get serviceActivityNotRead;
+
+  /// the server refused a teacher of the activity
+  ///
+  /// In en, this message translates to:
+  /// **'One of these people no longer gives sessions here. Choose them again.'**
+  String get serviceActivityPersonRefused;
+
+  /// the part of the category sheet with the rooms and the people of the activity
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms and teachers'**
+  String get serviceActivityPlaces;
+
+  /// the server refused a room of the activity
+  ///
+  /// In en, this message translates to:
+  /// **'One of these rooms is no longer in use. Choose the rooms again.'**
+  String get serviceActivityRoomRefused;
+
+  /// the rule of the business, which applies while the activity sets none
+  ///
+  /// In en, this message translates to:
+  /// **'As the business: {value}'**
+  String serviceActivityRuleBusiness(String value);
+
+  /// under the title of the booking rules of an activity
+  ///
+  /// In en, this message translates to:
+  /// **'Set only what is different here. An empty rule is the rule of the business.'**
+  String get serviceActivityRulesHint;
+
+  /// the server refused a booking rule of the activity
+  ///
+  /// In en, this message translates to:
+  /// **'One of these rules was not accepted. Check the numbers.'**
+  String get serviceActivityRulesRefused;
+
+  /// the server refused an activity because the sessions are off
+  ///
+  /// In en, this message translates to:
+  /// **'The business does not give classes or appointments at the moment, so the category was not saved as an activity.'**
+  String get serviceActivitySessionsOff;
+
+  /// the server refused the kind of activity
+  ///
+  /// In en, this message translates to:
+  /// **'This kind of activity is no longer offered. Choose another one.'**
+  String get serviceActivityVariantRefused;
+
+  /// the part of the category sheet with the words of the activity
+  ///
+  /// In en, this message translates to:
+  /// **'Own words'**
+  String get serviceActivityWords;
+
+  /// under the title of the words of an activity
+  ///
+  /// In en, this message translates to:
+  /// **'What this activity calls its classes, who gives them and who comes. An empty field keeps the word shown in it.'**
+  String get serviceActivityWordsHint;
+
+  /// the server refused a word of the activity
+  ///
+  /// In en, this message translates to:
+  /// **'One of these words was not accepted. Write a short word, without braces.'**
+  String get serviceActivityWordsRefused;
+
   /// #4529 service categories: serviceCategoriesEmpty
   ///
   /// In en, this message translates to:
@@ -82159,6 +82261,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From {min} to {max} weeks.'**
   String sessionTimetableWeeksRange(String min, String max);
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Art and craft workshop'**
+  String get sessionVariantNameArtCraft;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Barber shop'**
+  String get sessionVariantNameBarber;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Beauty salon'**
+  String get sessionVariantNameBeauty;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Coaching'**
+  String get sessionVariantNameCoaching;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking school'**
+  String get sessionVariantNameCooking;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Dance school'**
+  String get sessionVariantNameDance;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Driving theory lessons'**
+  String get sessionVariantNameDrivingTheory;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Fitness and personal training'**
+  String get sessionVariantNameFitness;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Hair salon'**
+  String get sessionVariantNameHair;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Language school'**
+  String get sessionVariantNameLanguages;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Martial arts school'**
+  String get sessionVariantNameMartialArts;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Massage studio'**
+  String get sessionVariantNameMassage;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Music school'**
+  String get sessionVariantNameMusic;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Nail studio'**
+  String get sessionVariantNameNails;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Nutrition advice'**
+  String get sessionVariantNameNutrition;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Osteopathy practice'**
+  String get sessionVariantNameOsteopathy;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Physiotherapy practice'**
+  String get sessionVariantNamePhysiotherapy;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Speech therapy practice'**
+  String get sessionVariantNameSpeechTherapy;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Therapy practice'**
+  String get sessionVariantNameTherapy;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Tutoring'**
+  String get sessionVariantNameTutoring;
 
   /// #3635 the roster: a walk-in added and checked in
   ///

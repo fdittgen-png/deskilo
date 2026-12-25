@@ -50618,6 +50618,69 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get serviceActivityAllRooms => 'Todas las salas';
+
+  @override
+  String get serviceActivityEverybody =>
+      'Todas las personas que dan sus servicios';
+
+  @override
+  String get serviceActivityKind => 'Tipo de actividad';
+
+  @override
+  String get serviceActivityKindNone => 'Ninguno: una categoría como las demás';
+
+  @override
+  String get serviceActivityKindUnknown => 'Un tipo que esta versión no conoce';
+
+  @override
+  String get serviceActivityNotRead =>
+      'No se pudieron leer las salas y los profesores de esta categoría. Se quedan como están.';
+
+  @override
+  String get serviceActivityPersonRefused =>
+      'Una de estas personas ya no da sesiones aquí. Elíjalas de nuevo.';
+
+  @override
+  String get serviceActivityPlaces => 'Salas y profesores';
+
+  @override
+  String get serviceActivityRoomRefused =>
+      'Una de estas salas ya no se usa. Elija las salas de nuevo.';
+
+  @override
+  String serviceActivityRuleBusiness(String value) {
+    return 'Como la empresa: $value';
+  }
+
+  @override
+  String get serviceActivityRulesHint =>
+      'Rellene solo lo que es distinto aquí. Una regla vacía es la de la empresa.';
+
+  @override
+  String get serviceActivityRulesRefused =>
+      'Una de estas reglas no se aceptó. Revise los números.';
+
+  @override
+  String get serviceActivitySessionsOff =>
+      'La empresa no da clases ni citas en este momento, así que la categoría no se guardó como actividad.';
+
+  @override
+  String get serviceActivityVariantRefused =>
+      'Este tipo de actividad ya no se ofrece. Elija otro.';
+
+  @override
+  String get serviceActivityWords => 'Palabras propias';
+
+  @override
+  String get serviceActivityWordsHint =>
+      'Cómo llama esta actividad a sus clases, a quien las da y a quien viene. Un campo vacío conserva la palabra que muestra.';
+
+  @override
+  String get serviceActivityWordsRefused =>
+      'Una de estas palabras no se aceptó. Escriba una palabra corta, sin llaves.';
+
+  @override
   String get serviceCategoriesEmpty => 'Aún no hay categorías.';
 
   @override
@@ -53784,6 +53847,66 @@ class AppLocalizationsEs extends AppLocalizations {
   String sessionTimetableWeeksRange(String min, String max) {
     return 'De $min a $max semanas.';
   }
+
+  @override
+  String get sessionVariantNameArtCraft => 'Taller de arte y manualidades';
+
+  @override
+  String get sessionVariantNameBarber => 'Barbería';
+
+  @override
+  String get sessionVariantNameBeauty => 'Salón de belleza';
+
+  @override
+  String get sessionVariantNameCoaching => 'Coaching';
+
+  @override
+  String get sessionVariantNameCooking => 'Escuela de cocina';
+
+  @override
+  String get sessionVariantNameDance => 'Escuela de danza';
+
+  @override
+  String get sessionVariantNameDrivingTheory => 'Clases de teórica de conducir';
+
+  @override
+  String get sessionVariantNameFitness => 'Fitness y entrenamiento personal';
+
+  @override
+  String get sessionVariantNameHair => 'Peluquería';
+
+  @override
+  String get sessionVariantNameLanguages => 'Escuela de idiomas';
+
+  @override
+  String get sessionVariantNameMartialArts => 'Escuela de artes marciales';
+
+  @override
+  String get sessionVariantNameMassage => 'Centro de masajes';
+
+  @override
+  String get sessionVariantNameMusic => 'Escuela de música';
+
+  @override
+  String get sessionVariantNameNails => 'Salón de uñas';
+
+  @override
+  String get sessionVariantNameNutrition => 'Consulta de nutrición';
+
+  @override
+  String get sessionVariantNameOsteopathy => 'Consulta de osteopatía';
+
+  @override
+  String get sessionVariantNamePhysiotherapy => 'Consulta de fisioterapia';
+
+  @override
+  String get sessionVariantNameSpeechTherapy => 'Consulta de logopedia';
+
+  @override
+  String get sessionVariantNameTherapy => 'Consulta de terapia';
+
+  @override
+  String get sessionVariantNameTutoring => 'Clases particulares';
 
   @override
   String sessionWalkInDone(String name) {
