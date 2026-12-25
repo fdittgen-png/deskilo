@@ -23,6 +23,7 @@ begin
    where member_id = v_me.id and status in ('reserved', 'checked_in');
   delete from public.member_notes where from_member_id = v_me.id;
   perform public.customer_addresses_erase(p_workspace_id, v_me.id);
+  perform public.take_on_values_erase(p_workspace_id, v_me.id);
   perform public.member_absences_erase(p_workspace_id, v_me.id);
   perform public.client_records_erase(p_workspace_id, v_me.id);
   perform public.employee_bank_erase(p_workspace_id, v_me.id);

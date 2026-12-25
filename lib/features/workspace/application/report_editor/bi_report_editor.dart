@@ -81,6 +81,15 @@ class BiReportEditor extends _$BiReportEditor {
     if (state.refusal == null) state = state.withSelection(null);
   }
 
+  /// Limits what is shown to [filter]: visual [visual] alone, else the page on screen, or with [forReport] every page.
+  void addFilter(BiReportFilter filter, {String? visual, bool forReport = false}) => run(
+    (report, page) => visual != null
+        ? biAddVisualFilter(report, page, visual, filter)
+        : forReport
+        ? biAddReportFilter(report, filter)
+        : biAddPageFilter(report, page, filter),
+  );
+
   /// Removes filter [index] of the report ([page] null) or of page [page].
   void removeFilter({required int? page, required int index}) =>
       run((report, _) => biRemoveFilter(report, page, index));

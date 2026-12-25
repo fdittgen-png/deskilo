@@ -28,6 +28,7 @@ begin
     if v_used then return false; end if;
   end loop;
   perform public.customer_addresses_erase(p_workspace, p_member);
+  perform public.take_on_values_erase(p_workspace, p_member);
   delete from public.billing_parties where member_id = p_member;
   delete from public.members where id = p_member;
   return true;

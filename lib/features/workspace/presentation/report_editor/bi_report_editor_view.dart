@@ -365,6 +365,12 @@ class _BiReportEditorViewState extends ConsumerState<BiReportEditorView> {
           _editor.removeFilter(page: page, index: index);
           _afterCommand();
         },
+        onAdd: (filter, {required forReport}) {
+          _editor.addFilter(filter, forReport: forReport);
+          _afterCommand();
+          final refused = ref.read(_provider).refusal;
+          return refused == null ? null : biEditRefusalText(context.l10n, refused);
+        },
       ),
       if (s.report.pages.length > 1)
         BiPageTabs(

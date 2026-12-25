@@ -344,7 +344,9 @@ void main() {
           _keyOf(c).substring('bi-module-'.length): find
               .descendant(
                 of: find.byKey(c.key!),
-                matching: find.byKey(const ValueKey('bi-unavailable')),
+                matching: find.byWidgetPredicate(
+                  (w) => w.key == const ValueKey('bi-unavailable') || w.key == const ValueKey('bi-not-here'),
+                ),
               )
               .evaluate()
               .isNotEmpty,
@@ -358,7 +360,7 @@ void main() {
           for (final id in cards.keys)
             if (demoServerOnlyAnalyses.contains(id)) id,
         },
-        reason: 'no analysis fails in the Demo (#3785)',
+        reason: 'no analysis fails in the Demo (#3785); one it does not have says so',
       );
       expect(shown, isNotEmpty);
       // A narrow page builds fewer analyses in the window: every one built

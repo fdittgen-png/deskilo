@@ -13,6 +13,8 @@
 # minutes of work that would lengthen any job as a step of its own. Here it works
 # while the others wait.
 #
+# The nightly run also starts the check of sizes, some minutes of one session.
+#
 #   scripts/races_run.sh <db-url>              every script
 #   scripts/races_run.sh <db-url> <name>...    these only, by file name in scripts/
 #
@@ -52,6 +54,7 @@ scripts/session_room_hire_race.sh
 scripts/invoice_void_return_race.sh
 scripts/counter_return_race.sh
 scripts/till_second_person_race.sh
+scripts/take_on_race.sh
 scripts/reimbursement_offset_race.sh
 scripts/supplier_credit_race.sh
 scripts/supplier_refund_race.sh
@@ -73,6 +76,9 @@ scripts/settlement_record_race.sh
 scripts/feature_flags_race.sh
 scripts/twice_is_once_check.sh
 '
+# What a file of a real size takes: too long for every merge, and nothing two sessions decide.
+NIGHTLY='scripts/take_on_volume_check.sh'
+[ "${GITHUB_EVENT_NAME:-}" != schedule ] || ALL="$NIGHTLY $ALL"
 
 DB_URL=${1:?usage: scripts/races_run.sh <db-url> [script name...]}; shift
 JOBS=${RACE_JOBS:-6}

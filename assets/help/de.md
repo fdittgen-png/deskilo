@@ -8800,7 +8800,7 @@ Sie sehen sich an, wie der Workspace abschneidet.
 **Schritte**
 
 1. Öffnen Sie die [Business-Analysen](app:/bi) oder im Menü **Reporting**.
-2. Wählen Sie die **Zeitraumlänge** (**Monat**, **Quartal**, **Jahr**), einen Vergleich und, wo angeboten, eine Gruppierung.
+2. Wählen Sie die **Zeitraumlänge** (**Woche**, **Monat**, **Quartal**, **Jahr**), einen Vergleich und, wo angeboten, eine Gruppierung.
 3. Lesen Sie die Analysen nach Bereich, etwa **Finanzen** (**Fakturiert**, **Eingenommen**) und **Flächen und Kapazität**.
 4. Speichern Sie unter **Ansichten** eine Ansicht oder tippen Sie auf **Als PDF exportieren**.
 
@@ -8815,6 +8815,32 @@ Sie sehen sich an, wie der Workspace abschneidet.
 - **So wird gezählt** am Ende der Seite öffnet alles Übrige: zuerst, einmal, was die Zahlen gemeinsam haben, dann die eigenen Hinweise jeder Zahl unter ihrem Namen. Das PDF druckt die Hinweise bei jeder Zahl.
 
 **Siehe auch:** [Der Bildschirm Rechnungsstellung](help:user.invoicing.hub)
+
+### Kurse in den Analysen
+
+**Zielgruppe:** Inhaber · Abrechnungsadministrator:in
+
+Sie möchten wissen, wie voll Ihre Kurse waren, was sie eingebracht haben und wie lange jede Lehrkraft unterrichtet hat.
+
+**Schritte**
+
+1. Öffnen Sie die [Business-Analysen](app:/bi) und wählen Sie den Zeitraum. **Woche** reicht von Montag bis Sonntag.
+2. Lesen Sie im Bereich Raum und Kapazität **Auslastung der Kurse**, **Anwesenheit**, **Nicht erschienen**, **Spät abgesagt** und **Bei Beginn noch auf der Warteliste**.
+3. Lesen Sie im Bereich Finanzen **Für Kurse berechnet**, **Für Kurse erhalten** und **Wert der Kurse**.
+4. Tippen Sie auf eine Zahl oder auf **Zeilen dahinter zeigen**, um die Kurse, Belege, Zahlungen oder Plätze zu sehen, aus denen sie besteht. Eine Zeile mit Pfeil öffnet ihren Kurs.
+5. Wählen Sie **Lehrkraft** unter **Gruppieren nach**, um Lehrkräfte zu vergleichen.
+6. Tippen Sie unter **Auslastung der Kurse** auf **Gegebene Stunden je Lehrkraft**, um die Stunden jeder Lehrkraft im Zeitraum zu sehen.
+
+**Gut zu wissen**
+
+- **Wert der Kurse** ist, was die genutzten Plätze gekostet hatten. Das ist keine zweite Einnahme, und es sind keine Kosten abgezogen.
+- Eine Lehrkraft, die einen Anteil erhält, sieht, was der Kurs wert war.
+- Zahlen zu wenigen Kunden werden nicht einzeln gezeigt.
+- Die Stunden zählen vom Anfang bis zum Ende jedes gehaltenen Kurses. Ein Kurs mit zwei Lehrkräften zählt für beide ganz; Termine zählen nicht mit. Die Namen stehen in alphabetischer Reihenfolge.
+- Die Beträge brauchen das Recht, Finanzen zu sehen; Lehrkräfte und ihre Stunden das Recht, persönliche Daten zu sehen.
+- Eine Datei enthält die Zahlen des Zeitraums mit ihren Hinweisen: **Als PDF exportieren** für die Seite, ein gespeicherter Bericht auch als **CSV (Daten)** oder **Arbeitsmappe (XLSX)**. Die Zeilen hinter einer Zahl und die Stunden je Lehrkraft lesen Sie auf der Seite, sie stehen in keiner Datei. Eine Woche lässt sich nicht exportieren.
+
+**Siehe auch:** [Business-Analysen](help:user.invoicing.bi)
 
 ### Kosten, Fälligkeiten und geteilte Kosten in der Analyse
 

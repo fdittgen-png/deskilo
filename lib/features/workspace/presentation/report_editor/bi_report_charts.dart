@@ -26,6 +26,7 @@ import '../../domain/bi_query.dart';
 import '../../domain/bi_report_definition.dart';
 import '../../domain/bi_result.dart';
 import '../../domain/bi_visual_choice.dart';
+import '../../domain/kpi_contract.dart' show KpiForbidden;
 import '../../providers/bi_providers.dart';
 import '../widgets/bi_module_section.dart' show BiModuleView;
 import '../widgets/bi_toolbar.dart' show biPeriodLabel;
@@ -243,13 +244,17 @@ class BiLineBody extends ConsumerWidget {
       biModuleSeriesProvider(
         workspaceId,
         module.id,
-        grain,
         end,
         biSeriesLength(grain, ref.watch(activeSettingsProvider)),
+        query.filter,
       ),
     );
-    final currency = ref
-        .watch(biModuleResultProvider(workspaceId, module.id, query))
+    final now = ref.watch(biModuleResultProvider(workspaceId, module.id, query));
+    // #4414 kept: a series only knows gaps, so the refusal of the figure itself is the one said
+    if (now case AsyncError(error: KpiForbidden())) {
+      return Text(l10n.biForbidden, key: ValueKey('bi-visual-forbidden-${visual.id}'));
+    }
+    final currency = now
         // A current answer only: a refusal never shows what came before.
         .asData
         ?.value

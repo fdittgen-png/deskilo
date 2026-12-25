@@ -14,10 +14,12 @@ import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/bi_modules.dart';
 import '../../domain/bi_query.dart';
+import '../../domain/kpi_sessions.dart' show SessionKpiDimension;
 
-/// The period's name: "March 2026", "Q1 2026", "2026".
+/// The period's name: "Week 27, 2026 (Jun 29 – Jul 5)", "March 2026", "Q1 2026", "2026".
 String biPeriodLabel(BiPeriod p, AppLocalizations l10n, String locale) =>
     switch (p.grain) {
+      BiGrain.week => _weekLabel(p, l10n, locale),
       BiGrain.month => DateFormat.yMMMM(
         locale,
       ).format(DateTime(p.year, p.index)),
@@ -26,10 +28,22 @@ String biPeriodLabel(BiPeriod p, AppLocalizations l10n, String locale) =>
       BiGrain.year => '${p.year}',
     };
 
+/// The number of the week [p] with its first and last day: a number alone tells few people when it was.
+String _weekLabel(BiPeriod p, AppLocalizations l10n, String locale) {
+  final day = DateFormat.MMMd(locale);
+  final last = p.firstDay.add(const Duration(days: DateTime.daysPerWeek - 1));
+  return l10n.biWeek('${p.index}', '${p.year}', day.format(p.firstDay), day.format(last));
+}
+
+/// The name of the grouping [dimension] in the reader's language.
 String biDimensionName(AppLocalizations l10n, String dimension) =>
-    switch (dimension) {
-      BiDrill.levelParameter => l10n.biDimensionLevel,
-      _ => dimension,
+    switch (SessionKpiDimension.values.asNameMap()[dimension]) {
+      SessionKpiDimension.service => l10n.houseKindService,
+      SessionKpiDimension.room => l10n.sessionTimetableRoom,
+      SessionKpiDimension.weekday => l10n.biDimensionWeekday,
+      SessionKpiDimension.hour => l10n.biDimensionHour,
+      SessionKpiDimension.practitioner => l10n.biDimensionTeacher,
+      null => dimension == BiDrill.levelParameter ? l10n.biDimensionLevel : dimension,
     };
 
 /// The width below which the view switch shows icons only (see _viewSwitch).
@@ -44,9 +58,13 @@ class BiToolbar extends StatelessWidget {
     required this.today,
     required this.onChanged,
     this.cardTitle,
+    this.showsPeople = false,
   });
 
   final BiQueryContext query;
+
+  /// Whether the reader may see people: only then is the grouping by teacher offered.
+  final bool showsPeople;
 
   /// The modules on the page: an option none of them supports is
   /// disabled with its reason.
@@ -195,6 +213,14 @@ class BiToolbar extends StatelessWidget {
     );
   }
 
+  /// The groupings in the list: the level, those an analysis on the page answers, and the one the address asks for.
+  Iterable<String> get _groupings => biDimensions.where(
+    (d) =>
+        d == BiDrill.levelParameter ||
+        d == query.groupBy ||
+        (modules.any((m) => m.groupings.contains(d)) && (d != biTeacherDimension || showsPeople)),
+  );
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -217,6 +243,7 @@ class BiToolbar extends StatelessWidget {
             items: [
               for (final g in BiGrain.values)
                 _item(context, g, switch (g) {
+                  BiGrain.week => l10n.reserveWeekView,
                   BiGrain.month => l10n.reserveMonthView,
                   BiGrain.quarter => l10n.biGrainQuarter,
                   BiGrain.year => l10n.numberSequenceDateYear,
@@ -275,7 +302,7 @@ class BiToolbar extends StatelessWidget {
             value: query.groupBy ?? '',
             items: [
               _item(context, '', l10n.biGroupNone, supported: true),
-              for (final d in biDimensions)
+              for (final d in _groupings)
                 _item(context, 
                   d,
                   biDimensionName(l10n, d),

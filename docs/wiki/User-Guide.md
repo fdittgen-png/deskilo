@@ -9287,7 +9287,7 @@ You look at how the workspace performs.
 **Steps**
 
 1. Open [Business analytics](https://fdittgen-png.github.io/deskilo/#/bi), or **Reporting** in the menu.
-2. Choose **Period length** (**Month**, **Quarter**, **Year**), a comparison, and a grouping where offered.
+2. Choose **Period length** (**Week**, **Month**, **Quarter**, **Year**), a comparison, and a grouping where offered.
 3. Read the analyses by area, such as **Finance** (**Invoiced**, **Collected**) and **Space and capacity**.
 4. Save a view under **Views**, or tap **Export as PDF**.
 
@@ -9302,6 +9302,33 @@ You look at how the workspace performs.
 - **How this is counted**, at the end of the page, opens everything else: what the figures share first, once, then each figure's own notes under its name. The PDF prints the notes with each figure.
 
 **See also:** [The Invoicing screen](#the-invoicing-screen)
+
+<!-- anchor: user.invoicing.bi-classes -->
+### Classes in the analytics
+
+**Audience:** Owner · Billing administrator
+
+You want to know how full your classes were, what they brought in and how long each teacher taught.
+
+**Steps**
+
+1. Open [Business analytics](https://fdittgen-png.github.io/deskilo/#/bi) and choose the period. **Week** shows Monday to Sunday.
+2. Under **Space and capacity**, read **How full the classes were**, **Who came**, **Did not come**, **Cancelled late** and **Still waiting at the start**.
+3. Under **Finance**, read **Invoiced for classes**, **Received for classes** and **Worth of the classes**.
+4. Tap a figure, or **Show the rows behind it**, to see the classes, documents, payments or places it is made of. A row with an arrow opens its class.
+5. Choose **Teacher** under **Group by** to compare teachers.
+6. Under **How full the classes were**, tap **Hours given per teacher** for the hours of each teacher in the period.
+
+**Good to know**
+
+- **Worth of the classes** is what the places people used had cost. It is not a second income, and no costs are taken off.
+- A teacher paid by share sees what the class was worth.
+- Figures of a few customers are not shown one by one.
+- The hours run from the start to the end of each class held. A class with two teachers counts its whole time for both; appointments are not counted. Names stand in alphabetical order.
+- The amounts need the right to see finances; teachers and their hours need the right to see personal data.
+- A file holds the figures of the period with their notes: **Export as PDF** for the page, and a saved report also as **CSV (data)** or **Workbook (XLSX)**. The rows behind a figure and the hours per teacher are read on the page and are in no file. A week cannot be exported.
+
+**See also:** [Business analytics](#business-analytics)
 
 <!-- anchor: user.invoicing.bi-costs -->
 ### Costs, commitments and shared costs in the analytics

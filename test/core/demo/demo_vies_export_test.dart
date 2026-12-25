@@ -62,6 +62,7 @@ void main() {
       final export = BiSnapshotExport(
         c.read(biExportRepositoryProvider),
         isCurrent: () => true,
+        teacherName: (_) async => null,
       );
       final snapshot = await export.take(
         plan,
