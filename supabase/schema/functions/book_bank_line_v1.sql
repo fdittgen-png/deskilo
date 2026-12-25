@@ -17,7 +17,9 @@ declare
   v_cost boolean;
   v_amount bigint;
   v_costs bigint;
-  v_category record;
+  -- plain variables, not a record: the insert below names them for an income too, which never reads a category
+  v_category_id uuid;
+  v_category text := '';
   v_vat jsonb;
   v_net bigint;
   v_deductible bigint := 0;
@@ -82,7 +84,7 @@ begin
 
   v_net := v_amount;
   if v_cost then
-    select * into v_category from public.expense_category_resolve(v_ws, p_category_id, null, null);
+    select c.category_id, c.snapshot into v_category_id, v_category from public.expense_category_resolve(v_ws, p_category_id, null, null) c;
     if p_vat_rate_id is not null then
       v_vat := public.expense_vat_payload(v_ws, jsonb_build_object('vat_rate_id', p_vat_rate_id));
       select s.net_cents, s.deductible_cents into v_net, v_deductible
@@ -107,8 +109,7 @@ begin
 
   insert into public.bank_line_entries (workspace_id, line_id, direction, amount_cents, category_id, category, vat_rate_id,
     vat_percent, net_cents, tax_cents, deductible_cents, entry_day, note, request_id, actor_member_id)
-  values (v_ws, v_line.id, case when v_cost then 'cost' else 'income' end, v_amount, case when v_cost then v_category.category_id end,
-    case when v_cost then v_category.snapshot else '' end, p_vat_rate_id, (v_vat ->> 'percent')::numeric, v_net, v_amount - v_net,
+  values (v_ws, v_line.id, case when v_cost then 'cost' else 'income' end, v_amount, v_category_id, v_category, p_vat_rate_id, (v_vat ->> 'percent')::numeric, v_net, v_amount - v_net,
     v_deductible, v_line.value_date, v_note, p_request_id, v_me)
   returning id into v_entry;
   return public.request_finish(v_ws, p_request_id, 'book_bank_line_v1', v_digest, jsonb_build_object(

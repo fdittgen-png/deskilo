@@ -212,6 +212,9 @@ do $limit$ begin perform pg_temp.set_limit('110'); end $limit$;
 -- ── income ──
 select is(r ->> 'refused', 'DKB02', 'an income with a rate is refused') from pg_temp.book('biller', 'interest', null, 'rate') r;
 select matches(pg_temp.book('biller', 'interest', null, 'rate') ->> 'message', 'needs an invoice', 'the sentence names the invoice');
+-- A session plans a statement once and keeps the plan. Without the plans of the costs above this income is the first
+-- thing the session books, as on a new connection.
+discard plans;
 select is(pg_temp.book('biller', 'interest') ->> 'status', 'matched', 'interest is booked as income');
 select is(pg_temp.line('interest') #>> '{entries,0,kind}', 'income', 'the movement says so');
 select is(pg_temp.code('biller', 'interest', x.q), 'DKB01', x.says) from (values
