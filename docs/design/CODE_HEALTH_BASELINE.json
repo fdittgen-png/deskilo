@@ -647,6 +647,7 @@
     "demoFeatureImports": {
       "auth": 14,
 
+      "take_on": 2,
       "calendar": 2,
 
       "directory": 28,

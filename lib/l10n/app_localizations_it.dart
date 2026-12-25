@@ -19556,6 +19556,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get featureDataReportTitle => 'Rapporto dati (PDF)';
 
   @override
+  String get featureDataTakeOnDesc =>
+      'Clienti, fornitori, articoli e giacenze iniziali arrivano dai file di un altro sistema. Ogni riga viene prima controllata, e si vede che cosa sarebbe rifiutato prima che venga scritto qualcosa.';
+
+  @override
+  String get featureDataTakeOnTitle => 'Portare dati da un file';
+
+  @override
   String get featureDecisionSurfaceDesc =>
       'Un solo posto che risponde a «c’è qualcosa che mi aspetta?», ordinato per quanto costa il ritardo: prima il denaro che se ne va, poi qualcuno che aspetta una risposta. Una riga appare solo se una persona deve decidere o agire; un numero su cui nessuno può agire resta sullo schermo che lo possiede.';
 
@@ -48905,6 +48912,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get searchWordsFunctionCustomerQuotes => 'stima, proposta';
 
   @override
+  String get searchWordsFunctionDataTakeOn =>
+      'importare, importazione, csv, excel, foglio di calcolo, passaggio, migrazione, cambiare programma';
+
+  @override
   String get searchWordsFunctionDocuments => 'file, contratti, cartella';
 
   @override
@@ -49161,6 +49172,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get searchWordsSettingTakeOnKeepDays =>
       'importare, csv, passaggio, migrazione, vecchi dati, cancellare, privacy, conservazione';
+
+  @override
+  String get searchWordsSettingTakeOnMaxBytes =>
+      'importare, csv, excel, foglio di calcolo, dimensione del file, troppo grande, passaggio, migrazione, cambiare programma';
 
   @override
   String get searchWordsSettingTakeOnMaxRows =>
@@ -53364,6 +53379,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Per quanti giorni si conservano i valori di ogni riga di un file da un altro sistema. Poi vengono svuotati; la chiave nel vecchio sistema, l’esito e la scheda creata restano.';
 
   @override
+  String get settingHintTakeOnMaxBytes =>
+      'Quanto può essere grande un file con clienti, fornitori, articoli o giacenze iniziali da un altro sistema. Un file più grande non viene aperto; lo divida prima di portarlo.';
+
+  @override
   String get settingHintTakeOnMaxRows =>
       'Quante righe può avere un file con clienti, fornitori, articoli o giacenze iniziali da un altro sistema. Un file più lungo non viene accettato; lo divida prima di portarlo.';
 
@@ -54161,6 +54180,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelTakeOnKeepDays =>
       'Giorni in cui si conservano i valori di un tale file';
+
+  @override
+  String get settingLabelTakeOnMaxBytes =>
+      'Dimensione di un file da un altro sistema';
 
   @override
   String get settingLabelTakeOnMaxRows =>

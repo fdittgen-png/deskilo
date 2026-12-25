@@ -10623,6 +10623,8 @@
   "featureDataExportDesc": "Télécharger toutes les données de l’espace dans un classeur Excel, et les rapports d’analyse en fichier CSV ou en classeur.",
   "featureDataReportDesc": "Les données de l’espace dans un PDF lisible : membres, réservations par mois, registre des factures, paiements et soldes, achats et fournisseurs, et le plan avec ses prix. Les mêmes lignes que le classeur Excel, avec les totaux.",
   "featureDataReportTitle": "Rapport de données (PDF)",
+  "featureDataTakeOnDesc": "Les clients, les fournisseurs, les articles et le stock initial viennent des fichiers d’un autre système. Chaque ligne est d’abord vérifiée, et l’on voit ce qui serait refusé avant que rien ne soit écrit.",
+  "featureDataTakeOnTitle": "Reprendre des données d’un fichier",
   "featureDecisionSurfaceDesc": "Un seul endroit qui répond à « est-ce que quelque chose m'attend ? », classé par ce que coûte le retard — l'argent qui part d'abord, puis quelqu'un qui attend une réponse. Une ligne n'apparaît que si une personne doit décider ou agir ; un chiffre sur lequel personne ne peut agir reste sur l'écran qui le porte.",
   "@featureDecisionSurfaceDesc": {
     "description": "#1247: featureDecisionSurfaceDesc"
@@ -26682,6 +26684,10 @@
   "searchWordsFunctionCounterTillSessions": "fermer la caisse, compter la caisse, fin de journée",
   "searchWordsFunctionCustomRoles": "droits, autorisations",
   "searchWordsFunctionCustomerQuotes": "estimation, proposition",
+  "searchWordsFunctionDataTakeOn": "import, importer, csv, excel, tableur, reprise, migration, changer de logiciel",
+  "@searchWordsFunctionDataTakeOn": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bring data from a file\"; words a person would type, not a translation"
+  },
   "searchWordsFunctionDocuments": "fichiers, contrats, dossier",
   "searchWordsFunctionDunning": "impayé, relancer",
   "searchWordsFunctionEmployees": "employé, personnel, salaire, contrat de travail",
@@ -26751,6 +26757,10 @@
   "searchWordsSettingTakeOnKeepDays": "import, csv, reprise, migration, anciennes données, supprimer, vie privée, conservation",
   "@searchWordsSettingTakeOnKeepDays": {
     "description": "other words the setting for the days the values are kept is found by, comma separated"
+  },
+  "searchWordsSettingTakeOnMaxBytes": "import, csv, excel, tableur, taille du fichier, trop gros, reprise, migration, changer de logiciel",
+  "@searchWordsSettingTakeOnMaxBytes": {
+    "description": "The words somebody may search for to find the setting of the size of a file from another system"
   },
   "searchWordsSettingTakeOnMaxRows": "import, csv, excel, tableur, taille du fichier, reprise, migration, changer de logiciel",
   "@searchWordsSettingTakeOnMaxRows": {
@@ -28685,6 +28695,10 @@
   "@settingHintTakeOnKeepDays": {
     "description": "what the setting for the days such values are kept does"
   },
+  "settingHintTakeOnMaxBytes": "Quelle taille peut avoir un fichier de clients, de fournisseurs, d’articles ou de stock initial venu d’un autre système. Un fichier plus gros n’est pas ouvert ; partagez-le avant de l’apporter.",
+  "@settingHintTakeOnMaxBytes": {
+    "description": "What the setting of the size of a file from another system does"
+  },
   "settingHintTakeOnMaxRows": "Combien de lignes peut avoir un fichier de clients, de fournisseurs, d’articles ou de stock initial venu d’un autre système. Un fichier plus long n’est pas accepté ; partagez-le avant de l’apporter.",
   "@settingHintTakeOnMaxRows": {
     "description": "what the setting for the lines of a file brought from another system does"
@@ -29087,6 +29101,10 @@
   "settingLabelTakeOnKeepDays": "Jours de conservation des valeurs d’un tel fichier",
   "@settingLabelTakeOnKeepDays": {
     "description": "the name of the setting for how many days the values of a file brought from another system are kept"
+  },
+  "settingLabelTakeOnMaxBytes": "Taille d’un fichier venu d’un autre système",
+  "@settingLabelTakeOnMaxBytes": {
+    "description": "The name of the setting that bounds the size of a file from another system"
   },
   "settingLabelTakeOnMaxRows": "Lignes d’un fichier venu d’un autre système",
   "@settingLabelTakeOnMaxRows": {

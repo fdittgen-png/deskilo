@@ -5,6 +5,7 @@
 // are searched and never shown.
 import '../../../l10n/app_localizations.dart';
 import '../domain/workspace_feature.dart';
+import 'take_on_setting_words.dart';
 
 /// The everyday words that lead to the setting [key], or null where its name and its hint are all there is.
 String? settingWords(AppLocalizations l10n, String key) => switch (key) {
@@ -31,7 +32,7 @@ String? settingWords(AppLocalizations l10n, String key) => switch (key) {
   _ => _settingWordsFromS(l10n, key),
 };
 
-/// The everyday words of the settings whose keys begin with the letters s and t.
+/// The everyday words of the settings whose keys begin with the letter s, and of the files from another system.
 String? _settingWordsFromS(AppLocalizations l10n, String key) => switch (key) {
   'sales.default_delivery_mode' => l10n.searchWordsSettingSalesDefaultDeliveryMode,
   'sales.delivery_charges' => l10n.searchWordsSettingSalesDeliveryCharges,
@@ -54,9 +55,7 @@ String? _settingWordsFromS(AppLocalizations l10n, String key) => switch (key) {
   'stock.allow_negative' => l10n.searchWordsSettingStockAllowNegative,
   'stock.price_rounding' => l10n.searchWordsSettingStockPriceRounding,
   'stock.weighed_goods' => l10n.searchWordsSettingStockWeighedGoods,
-  'take_on.keep_days' => l10n.searchWordsSettingTakeOnKeepDays,
-  'take_on.max_rows' => l10n.searchWordsSettingTakeOnMaxRows,
-  _ => null,
+  _ => takeOnSettingWords(l10n, key),
 };
 
 /// The everyday words that lead to the function [f], or null where its name and its description are all there is.
@@ -71,6 +70,7 @@ String? featureWords(AppLocalizations l10n, WorkspaceFeature f) => switch (f) {
   WorkspaceFeature.counterTillSessions => l10n.searchWordsFunctionCounterTillSessions,
   WorkspaceFeature.customRoles => l10n.searchWordsFunctionCustomRoles,
   WorkspaceFeature.customerQuotes => l10n.searchWordsFunctionCustomerQuotes,
+  WorkspaceFeature.dataTakeOn => l10n.searchWordsFunctionDataTakeOn,
   WorkspaceFeature.documents => l10n.searchWordsFunctionDocuments,
   WorkspaceFeature.dunning => l10n.searchWordsFunctionDunning,
   WorkspaceFeature.employees => l10n.searchWordsFunctionEmployees,

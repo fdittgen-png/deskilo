@@ -26034,6 +26034,14 @@
   "@featureDataReportTitle": {
     "description": "#2862 data report feature name"
   },
+  "featureDataTakeOnDesc": "Customers, suppliers, items and opening stock come from files of another system. Every line is checked first, and a person sees what would be refused before anything is written.",
+  "@featureDataTakeOnDesc": {
+    "description": "what the feature switch dataTakeOn does, on the features page"
+  },
+  "featureDataTakeOnTitle": "Bring data from a file",
+  "@featureDataTakeOnTitle": {
+    "description": "the name of the feature switch dataTakeOn"
+  },
   "featureDecisionSurfaceDesc": "One place that answers \"does anything need me?\", ranked by what the delay costs — money that leaves first, then somebody waiting on an answer. A line appears only when a person must decide or act; a number nobody can act on stays on the screen that owns it.",
   "@featureDecisionSurfaceDesc": {
     "description": "#1247: featureDecisionSurfaceDesc"
@@ -63964,6 +63972,10 @@
   "@searchWordsFunctionCustomerQuotes": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Customer quotes\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionDataTakeOn": "import, csv, excel, spreadsheet, upload, move, migration, switch software",
+  "@searchWordsFunctionDataTakeOn": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bring data from a file\"; words a person would type, not a translation"
+  },
   "searchWordsFunctionDocuments": "files, contracts, folder",
   "@searchWordsFunctionDocuments": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Document library\"; words a person would type, not a translation"
@@ -64231,6 +64243,10 @@
   "searchWordsSettingTakeOnKeepDays": "import, csv, move, migration, old data, delete, privacy, retention",
   "@searchWordsSettingTakeOnKeepDays": {
     "description": "other words the setting for the days the values are kept is found by, comma separated"
+  },
+  "searchWordsSettingTakeOnMaxBytes": "import, csv, excel, spreadsheet, file size, too large, move, migration, switch software",
+  "@searchWordsSettingTakeOnMaxBytes": {
+    "description": "The words somebody may search for to find the setting of the size of a file from another system"
   },
   "searchWordsSettingTakeOnMaxRows": "import, csv, excel, spreadsheet, file size, move, migration, switch software",
   "@searchWordsSettingTakeOnMaxRows": {
@@ -69581,6 +69597,10 @@
   "@settingHintTakeOnKeepDays": {
     "description": "what the setting for the days such values are kept does"
   },
+  "settingHintTakeOnMaxBytes": "How large a file with customers, suppliers, items or opening stock from another system may be. A larger file is not opened; split it before you bring it.",
+  "@settingHintTakeOnMaxBytes": {
+    "description": "What the setting of the size of a file from another system does"
+  },
   "settingHintTakeOnMaxRows": "How many lines a file with customers, suppliers, items or opening stock from another system may have. A longer file is not taken; split it before you bring it.",
   "@settingHintTakeOnMaxRows": {
     "description": "what the setting for the lines of a file brought from another system does"
@@ -70424,6 +70444,10 @@
   "settingLabelTakeOnKeepDays": "Days the values of such a file are kept",
   "@settingLabelTakeOnKeepDays": {
     "description": "the name of the setting for how many days the values of a file brought from another system are kept"
+  },
+  "settingLabelTakeOnMaxBytes": "Size of a file from another system",
+  "@settingLabelTakeOnMaxBytes": {
+    "description": "The name of the setting that bounds the size of a file from another system"
   },
   "settingLabelTakeOnMaxRows": "Lines in a file from another system",
   "@settingLabelTakeOnMaxRows": {

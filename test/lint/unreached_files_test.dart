@@ -28,33 +28,11 @@ const Map<String, String> _reviewed = {
   'lib/core/instance/mcp_readiness_runtime.dart':
       'mcp_readiness_checks.dart, for the instance tools',
   // The reader of a file a person brings: its tests read it until the page that brings one stands.
-  'lib/features/take_on/application/take_on_request_id.dart':
-      'its tests; #4492 wires in the page that brings a file',
-  'lib/features/take_on/application/take_on_run.dart':
-      'its tests; #4492 wires in the page that brings a file',
-  'lib/features/take_on/data/in_memory_take_on_repository.dart':
-      'its tests; #4492 wires in the page that brings a file',
-  'lib/features/take_on/data/supabase_take_on_repository.dart':
-      'its tests; #4492 wires in the page that brings a file',
-  'lib/features/take_on/data/take_on_refusals.dart':
-      'its tests; #4492 wires in the page that brings a file',
-  'lib/features/take_on/domain/take_on_batch.dart':
-      'its tests; #4492 wires in the page that brings a file',
-  'lib/features/take_on/domain/take_on_failure.dart':
-      'its tests; #4492 wires in the page that brings a file',
-  'lib/features/take_on/domain/take_on_repository.dart':
-      'its tests; #4492 wires in the page that brings a file',
   'lib/features/take_on/domain/take_on_workbook.dart':
       'its tests; #4492 wires in the page that brings a file',
   'lib/features/take_on/presentation/take_on_texts.dart':
       'its tests; #4492 wires in the page that brings a file',
-  'lib/features/take_on/providers/take_on_providers.dart':
-      'its tests; #4492 wires in the page that brings a file',
   'lib/features/take_on/domain/read_take_on_file.dart':
-      'its tests; #4492 wires in the page that brings a file',
-  'lib/features/take_on/domain/take_on_file.dart':
-      'its tests; #4492 wires in the page that brings a file',
-  'lib/features/take_on/domain/take_on_kind.dart':
       'its tests; #4492 wires in the page that brings a file',
   'lib/features/take_on/domain/take_on_numbers.dart':
       'its tests; #4492 wires in the page that brings a file',

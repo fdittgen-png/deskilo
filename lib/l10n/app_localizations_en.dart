@@ -19386,6 +19386,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureDataReportTitle => 'Data report (PDF)';
 
   @override
+  String get featureDataTakeOnDesc =>
+      'Customers, suppliers, items and opening stock come from files of another system. Every line is checked first, and a person sees what would be refused before anything is written.';
+
+  @override
+  String get featureDataTakeOnTitle => 'Bring data from a file';
+
+  @override
   String get featureDecisionSurfaceDesc =>
       'One place that answers \"does anything need me?\", ranked by what the delay costs — money that leaves first, then somebody waiting on an answer. A line appears only when a person must decide or act; a number nobody can act on stays on the screen that owns it.';
 
@@ -48480,6 +48487,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchWordsFunctionCustomerQuotes => 'estimate';
 
   @override
+  String get searchWordsFunctionDataTakeOn =>
+      'import, csv, excel, spreadsheet, upload, move, migration, switch software';
+
+  @override
   String get searchWordsFunctionDocuments => 'files, contracts, folder';
 
   @override
@@ -48710,6 +48721,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get searchWordsSettingTakeOnKeepDays =>
       'import, csv, move, migration, old data, delete, privacy, retention';
+
+  @override
+  String get searchWordsSettingTakeOnMaxBytes =>
+      'import, csv, excel, spreadsheet, file size, too large, move, migration, switch software';
 
   @override
   String get searchWordsSettingTakeOnMaxRows =>
@@ -52895,6 +52910,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'How many days the values of each line of a file from another system are kept. After that they are emptied; the key in the old system, the outcome and the record made of it stay.';
 
   @override
+  String get settingHintTakeOnMaxBytes =>
+      'How large a file with customers, suppliers, items or opening stock from another system may be. A larger file is not opened; split it before you bring it.';
+
+  @override
   String get settingHintTakeOnMaxRows =>
       'How many lines a file with customers, suppliers, items or opening stock from another system may have. A longer file is not taken; split it before you bring it.';
 
@@ -53662,6 +53681,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelTakeOnKeepDays =>
       'Days the values of such a file are kept';
+
+  @override
+  String get settingLabelTakeOnMaxBytes => 'Size of a file from another system';
 
   @override
   String get settingLabelTakeOnMaxRows => 'Lines in a file from another system';

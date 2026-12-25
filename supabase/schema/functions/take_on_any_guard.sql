@@ -7,6 +7,7 @@ CREATE OR REPLACE FUNCTION public.take_on_any_guard(p_workspace uuid)
  SET search_path TO 'public'
 AS $function$
 begin
+  perform public.take_on_function_guard(p_workspace);
   if not exists (select 1 from unnest(array['customers', 'suppliers', 'items', 'stock']) k where public.take_on_may(p_workspace, k)) then
     perform public.refuse('DKN01', null, 'not allowed to bring a file here');
   end if;

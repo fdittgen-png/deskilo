@@ -30133,6 +30133,18 @@ abstract class AppLocalizations {
   /// **'Data report (PDF)'**
   String get featureDataReportTitle;
 
+  /// what the feature switch dataTakeOn does, on the features page
+  ///
+  /// In en, this message translates to:
+  /// **'Customers, suppliers, items and opening stock come from files of another system. Every line is checked first, and a person sees what would be refused before anything is written.'**
+  String get featureDataTakeOnDesc;
+
+  /// the name of the feature switch dataTakeOn
+  ///
+  /// In en, this message translates to:
+  /// **'Bring data from a file'**
+  String get featureDataTakeOnTitle;
+
   /// #1247: featureDecisionSurfaceDesc
   ///
   /// In en, this message translates to:
@@ -74931,6 +74943,12 @@ abstract class AppLocalizations {
   /// **'estimate'**
   String get searchWordsFunctionCustomerQuotes;
 
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Bring data from a file"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'import, csv, excel, spreadsheet, upload, move, migration, switch software'**
+  String get searchWordsFunctionDataTakeOn;
+
   /// never shown: everyday words, separated by commas, that lead the search to the function "Document library"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -75332,6 +75350,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'import, csv, move, migration, old data, delete, privacy, retention'**
   String get searchWordsSettingTakeOnKeepDays;
+
+  /// The words somebody may search for to find the setting of the size of a file from another system
+  ///
+  /// In en, this message translates to:
+  /// **'import, csv, excel, spreadsheet, file size, too large, move, migration, switch software'**
+  String get searchWordsSettingTakeOnMaxBytes;
 
   /// other words the setting for the lines of a file is found by, comma separated
   ///
@@ -81549,6 +81573,12 @@ abstract class AppLocalizations {
   /// **'How many days the values of each line of a file from another system are kept. After that they are emptied; the key in the old system, the outcome and the record made of it stay.'**
   String get settingHintTakeOnKeepDays;
 
+  /// What the setting of the size of a file from another system does
+  ///
+  /// In en, this message translates to:
+  /// **'How large a file with customers, suppliers, items or opening stock from another system may be. A larger file is not opened; split it before you bring it.'**
+  String get settingHintTakeOnMaxBytes;
+
   /// what the setting for the lines of a file brought from another system does
   ///
   /// In en, this message translates to:
@@ -82814,6 +82844,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Days the values of such a file are kept'**
   String get settingLabelTakeOnKeepDays;
+
+  /// The name of the setting that bounds the size of a file from another system
+  ///
+  /// In en, this message translates to:
+  /// **'Size of a file from another system'**
+  String get settingLabelTakeOnMaxBytes;
 
   /// the name of the setting for how many lines a file brought from another system may have
   ///

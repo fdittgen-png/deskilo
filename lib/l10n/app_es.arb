@@ -10623,6 +10623,8 @@
   "featureDataExportDesc": "Descargue todos los datos del espacio en un libro de Excel, y los informes de análisis como archivo CSV o libro.",
   "featureDataReportDesc": "Los datos del espacio en un PDF legible: miembros, reservas por mes, registro de facturas, pagos y saldos, compras y proveedores, y el plano con sus precios. Las mismas filas que el libro de Excel, con totales.",
   "featureDataReportTitle": "Informe de datos (PDF)",
+  "featureDataTakeOnDesc": "Los clientes, los proveedores, los artículos y las existencias iniciales vienen de archivos de otro sistema. Cada línea se comprueba primero, y se ve lo que se rechazaría antes de que se escriba nada.",
+  "featureDataTakeOnTitle": "Traer datos de un archivo",
   "featureDecisionSurfaceDesc": "Un único lugar que responde «¿hay algo que me espere?», ordenado por lo que cuesta la demora: primero el dinero que se va, luego alguien que espera una respuesta. Una línea aparece solo si alguien debe decidir o actuar; una cifra sobre la que nadie puede actuar se queda en la pantalla que la tiene.",
   "@featureDecisionSurfaceDesc": {
     "description": "#1247: featureDecisionSurfaceDesc"
@@ -26682,6 +26684,10 @@
   "searchWordsFunctionCounterTillSessions": "cuadrar la caja, arqueo, cerrar la caja",
   "searchWordsFunctionCustomRoles": "derechos, quién puede",
   "searchWordsFunctionCustomerQuotes": "cotización, estimación",
+  "searchWordsFunctionDataTakeOn": "importar, importación, csv, excel, hoja de cálculo, traspaso, migración, cambiar de programa",
+  "@searchWordsFunctionDataTakeOn": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bring data from a file\"; words a person would type, not a translation"
+  },
   "searchWordsFunctionDocuments": "archivos, contratos, carpeta",
   "searchWordsFunctionDunning": "vencido, impagado, moroso",
   "searchWordsFunctionEmployees": "trabajador, nómina, salario, contrato de trabajo",
@@ -26751,6 +26757,10 @@
   "searchWordsSettingTakeOnKeepDays": "importar, csv, traspaso, migración, datos antiguos, borrar, privacidad, conservación",
   "@searchWordsSettingTakeOnKeepDays": {
     "description": "other words the setting for the days the values are kept is found by, comma separated"
+  },
+  "searchWordsSettingTakeOnMaxBytes": "importar, csv, excel, hoja de cálculo, tamaño del archivo, demasiado grande, traspaso, migración, cambiar de programa",
+  "@searchWordsSettingTakeOnMaxBytes": {
+    "description": "The words somebody may search for to find the setting of the size of a file from another system"
   },
   "searchWordsSettingTakeOnMaxRows": "importar, csv, excel, hoja de cálculo, tamaño del archivo, traspaso, migración, cambiar de programa",
   "@searchWordsSettingTakeOnMaxRows": {
@@ -28685,6 +28695,10 @@
   "@settingHintTakeOnKeepDays": {
     "description": "what the setting for the days such values are kept does"
   },
+  "settingHintTakeOnMaxBytes": "Qué tamaño puede tener un archivo con clientes, proveedores, artículos o existencias iniciales de otro sistema. Un archivo más grande no se abre; divídalo antes de traerlo.",
+  "@settingHintTakeOnMaxBytes": {
+    "description": "What the setting of the size of a file from another system does"
+  },
   "settingHintTakeOnMaxRows": "Cuántas líneas puede tener un archivo con clientes, proveedores, artículos o existencias iniciales de otro sistema. Un archivo más largo no se acepta; divídalo antes de traerlo.",
   "@settingHintTakeOnMaxRows": {
     "description": "what the setting for the lines of a file brought from another system does"
@@ -29087,6 +29101,10 @@
   "settingLabelTakeOnKeepDays": "Días que se guardan los valores de ese archivo",
   "@settingLabelTakeOnKeepDays": {
     "description": "the name of the setting for how many days the values of a file brought from another system are kept"
+  },
+  "settingLabelTakeOnMaxBytes": "Tamaño de un archivo de otro sistema",
+  "@settingLabelTakeOnMaxBytes": {
+    "description": "The name of the setting that bounds the size of a file from another system"
   },
   "settingLabelTakeOnMaxRows": "Líneas de un archivo de otro sistema",
   "@settingLabelTakeOnMaxRows": {

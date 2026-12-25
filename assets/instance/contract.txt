@@ -7514,7 +7514,7 @@ routine public.setup_hours_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | fu
 routine public.setup_invitation_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:5852379a5e56
 routine public.setup_journey_write(p_workspace_id uuid, p_answers jsonb, p_levels jsonb, p_expected_version integer, p_request_id uuid, p_answer_sources jsonb, p_level_sources jsonb, p_undecided text[], p_catalogue_version integer) -> jsonb | function | definer | volatile | exec:service_role | body:50376451aa13
 routine public.setup_level_arguments() -> text[] | function | invoker | immutable | exec:service_role | body:ee404aa15ad6
-routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:5418c6d04dc0
+routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:d9c4a6bff707
 routine public.setup_level_rank(p_process text, p_level text) -> integer | function | invoker | immutable | exec:service_role | body:a54edb860b1c
 routine public.setup_levels_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:7152aad2c827
 routine public.setup_member_rights_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:fa33dc1d0dfa
@@ -7765,7 +7765,7 @@ routine public.take_invoice_payment_v1(p_workspace_id uuid, p_invoice_id uuid, p
 routine public.take_on_alike(p_name text) -> text | function | invoker | immutable | exec:service_role | body:546f4a399d76
 routine public.take_on_alone(p_workspace uuid) -> void | function | definer | volatile | exec:service_role | body:cd979a0694ea
 routine public.take_on_answer(p_batch uuid) -> jsonb | function | definer | volatile | exec:service_role | body:3bd22ec20e33
-routine public.take_on_any_guard(p_workspace uuid) -> void | function | definer | stable | exec:service_role | body:c1a38d87199b
+routine public.take_on_any_guard(p_workspace uuid) -> void | function | definer | stable | exec:service_role | body:761a52f6a061
 routine public.take_on_apply_v1(p_workspace uuid, p_batch uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:589c5613229b
 routine public.take_on_batch_held(p_workspace uuid, p_batch uuid, p_alone boolean) -> take_on_batches | function | definer | volatile | exec:service_role | body:05a62d4497fd
 routine public.take_on_bring_customer(p_row take_on_rows, p_member uuid) -> uuid | function | definer | volatile | exec:service_role | body:d32501972661
@@ -7777,18 +7777,20 @@ routine public.take_on_decimal(p_text text, p_field text, p_decimals integer) ->
 routine public.take_on_describing(p_kind text) -> text[] | function | invoker | immutable | exec:service_role | body:8cb6d82c4fd5
 routine public.take_on_file_guard(p_workspace uuid, p_kind text, p_rows jsonb) -> void | function | definer | volatile | exec:service_role | body:d7e8e71030a5
 routine public.take_on_former(p_workspace uuid, p_kind text, p_keys text[]) -> TABLE(key text, record_id uuid, archived boolean) | function | definer | stable | exec:service_role | body:d0bd04184204
+routine public.take_on_function_guard(p_workspace uuid) -> void | function | definer | stable | exec:service_role | body:669bc6f8e0ad
 routine public.take_on_give_free(p_row take_on_rows, p_kind text, p_keep uuid) -> void | function | definer | volatile | exec:service_role | body:7b415ea2ae59
-routine public.take_on_guard(p_workspace uuid, p_kind text) -> void | function | definer | volatile | exec:service_role | body:52a43e7cb605
+routine public.take_on_guard(p_workspace uuid, p_kind text) -> void | function | definer | volatile | exec:service_role | body:ef327c6719ea
 routine public.take_on_hold(p_kind text, p_ids uuid[]) -> void | function | definer | volatile | exec:service_role | body:bd0a2b3cb3d4
 routine public.take_on_in_use(p_batch take_on_batches, p_rows uuid[]) -> jsonb | function | definer | stable | exec:service_role | body:d2cdf3b5fec7
 routine public.take_on_item(p_workspace uuid, p_text text, OUT item_id uuid, OUT variant_id uuid) -> record | function | definer | stable | exec:service_role | body:f8170cd03f15
 routine public.take_on_known(p_batch take_on_batches, p_rows uuid[]) -> void | function | definer | volatile | exec:service_role | body:7852dc38257f
-routine public.take_on_may(p_workspace uuid, p_kind text) -> boolean | function | definer | stable | exec:authenticated,service_role | body:e7ae1d0a274a
+routine public.take_on_may(p_workspace uuid, p_kind text) -> boolean | function | definer | stable | exec:authenticated,service_role | body:a8367255d542
 routine public.take_on_money_digits(p_workspace uuid) -> integer | function | definer | stable | exec:service_role | body:f55f3507480d
 routine public.take_on_place(p_workspace uuid, p_text text, p_field text) -> uuid | function | definer | stable | exec:service_role | body:61e3541a22c9
 routine public.take_on_refusal(p_code text, p_message text, p_detail text) -> jsonb | function | invoker | immutable | exec:service_role | body:a0c3dc2f87e3
 routine public.take_on_remark(p_workspace uuid, p_kind text, p_rows uuid[]) -> void | function | definer | volatile | exec:service_role | body:7f82b91ad4e4
 routine public.take_on_request(p_row take_on_rows, p_step text) -> uuid | function | invoker | immutable | exec:service_role | body:46c986721954
+routine public.take_on_right_guard(p_workspace uuid, p_kind text) -> void | function | definer | volatile | exec:service_role | body:bc0e73570b55
 routine public.take_on_rows_refill(p_batch take_on_batches, p_rows jsonb) -> void | function | definer | volatile | exec:service_role | body:92cd82ce5b7c
 routine public.take_on_rows_store(p_batch take_on_batches, p_rows jsonb) -> void | function | definer | volatile | exec:service_role | body:0fd49db74a85
 routine public.take_on_run(p_row take_on_rows, p_keep boolean, OUT made uuid, OUT refusal jsonb) -> record | function | definer | volatile | exec:service_role | body:4baeb5f8f7b0

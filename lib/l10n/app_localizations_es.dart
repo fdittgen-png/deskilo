@@ -19525,6 +19525,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get featureDataReportTitle => 'Informe de datos (PDF)';
 
   @override
+  String get featureDataTakeOnDesc =>
+      'Los clientes, los proveedores, los artículos y las existencias iniciales vienen de archivos de otro sistema. Cada línea se comprueba primero, y se ve lo que se rechazaría antes de que se escriba nada.';
+
+  @override
+  String get featureDataTakeOnTitle => 'Traer datos de un archivo';
+
+  @override
   String get featureDecisionSurfaceDesc =>
       'Un único lugar que responde «¿hay algo que me espere?», ordenado por lo que cuesta la demora: primero el dinero que se va, luego alguien que espera una respuesta. Una línea aparece solo si alguien debe decidir o actuar; una cifra sobre la que nadie puede actuar se queda en la pantalla que la tiene.';
 
@@ -48817,6 +48824,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get searchWordsFunctionCustomerQuotes => 'cotización, estimación';
 
   @override
+  String get searchWordsFunctionDataTakeOn =>
+      'importar, importación, csv, excel, hoja de cálculo, traspaso, migración, cambiar de programa';
+
+  @override
   String get searchWordsFunctionDocuments => 'archivos, contratos, carpeta';
 
   @override
@@ -49072,6 +49083,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get searchWordsSettingTakeOnKeepDays =>
       'importar, csv, traspaso, migración, datos antiguos, borrar, privacidad, conservación';
+
+  @override
+  String get searchWordsSettingTakeOnMaxBytes =>
+      'importar, csv, excel, hoja de cálculo, tamaño del archivo, demasiado grande, traspaso, migración, cambiar de programa';
 
   @override
   String get searchWordsSettingTakeOnMaxRows =>
@@ -53271,6 +53286,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuántos días se guardan los valores de cada línea de un archivo de otro sistema. Después se vacían; la clave en el sistema antiguo, el resultado y la ficha creada se quedan.';
 
   @override
+  String get settingHintTakeOnMaxBytes =>
+      'Qué tamaño puede tener un archivo con clientes, proveedores, artículos o existencias iniciales de otro sistema. Un archivo más grande no se abre; divídalo antes de traerlo.';
+
+  @override
   String get settingHintTakeOnMaxRows =>
       'Cuántas líneas puede tener un archivo con clientes, proveedores, artículos o existencias iniciales de otro sistema. Un archivo más largo no se acepta; divídalo antes de traerlo.';
 
@@ -54075,6 +54094,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelTakeOnKeepDays =>
       'Días que se guardan los valores de ese archivo';
+
+  @override
+  String get settingLabelTakeOnMaxBytes =>
+      'Tamaño de un archivo de otro sistema';
 
   @override
   String get settingLabelTakeOnMaxRows =>
