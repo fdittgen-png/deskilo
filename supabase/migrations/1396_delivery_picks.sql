@@ -627,7 +627,7 @@ begin
             then jsonb_build_object('delivered_tracking', public.goods_delivery_tracking(o.workspace_id, 'order', o.id))
             else '{}'::jsonb end;$n$);
   if v_def is null then
-    raise exception '1398: a customer_order_json anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1396: a customer_order_json anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -735,4 +735,4 @@ end;
 $function$;
 revoke execute on function public.confirm_customer_order_v1(uuid, uuid, integer, integer) from public, anon;
 
-select public.set_deskilo_schema_version(1398);
+select public.set_deskilo_schema_version(1396);

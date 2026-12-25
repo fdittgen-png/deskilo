@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- A delivery names what leaves (1398): an item kept piece by piece names every piece, a lot may be chosen, and a pick that
+-- A delivery names what leaves (1396): an item kept piece by piece names every piece, a lot may be chosen, and a pick that
 -- cannot leave is refused with its line and number. The day and the place can be said. An order freezes how its lines are
 -- tracked and tells which lots and pieces left, read from the movements. Rolled back.
 begin;
