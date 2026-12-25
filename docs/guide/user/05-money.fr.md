@@ -1355,6 +1355,8 @@ Choisissez **Nouveau devis**, le client, les dates et ajoutez les lignes. **Enre
 
 **Les lignes forment un tableau.** Sur un ordinateur ou une tablette, chaque ligne est une rangée : **Description**, **Quantité**, **Unité**, **Prix unitaire**, **Taux de TVA** et **Total** ; **Souhaitée pour le** n'est une colonne que si les lignes ont leurs propres jours. Sur un téléphone, chaque ligne est une carte. Une ligne que vous n'avez pas commencée propose tout de suite son article et son service. Ce qu'une ligne peut avoir d'autre (son article, son service et sa variante, où va la marchandise, **Le prix est TTC**, pour combien d'unités vaut le prix, d'où vient le prix) s'ouvre dessous avec le bouton **Plus sur cette ligne** ; une marque sur le bouton dit que quelque chose y est renseigné, et une ligne à laquelle il en manque un élément s'ouvre d'elle-même. Sous un prix unitaire TTC, il est écrit **TVA comprise**. La touche Tab parcourt la rangée dans l'ordre de lecture, et la touche Entrée dans le prix unitaire de la dernière ligne, ou dans son numéro, commence la suivante. Une commande et une facture sans mois s'écrivent de la même façon.
 
+<p><img src="images/user-money-quotes.fr.jpg" width="560"></p>
+
 **Un brouillon peut attendre inachevé.** **Enregistrer le brouillon** garde aussi un devis dont les lignes n'ont pas encore de texte, d'article, de variante, de quantité, de prix ou d'unité. Rien n'est rempli à votre place : un prix que vous laissez de côté reste vide, il n'est pas de 0, et un article dont les variantes ont leurs propres prix n'a pas de prix tant que vous n'avez pas choisi la variante. À la place du total, le devis indique alors **Total dès que chaque ligne a un prix**. La page nomme la première ligne à laquelle il manque quelque chose et dit quoi y faire ; **Aller au champ** vous y conduit. **Envoyer** n'envoie rien tant qu'il manque une partie, ni dans l'éditeur ni sur la page du devis, où **Aller au champ** ouvre l'éditeur sur ce champ.
 
 Si le client veut les articles pour un jour précis, indiquez **Souhaitée pour le**. Ce jour vaut alors pour chaque ligne : chacune l'affiche, verrouillé, jusqu'à ce que vous l'effaciez pour donner aux lignes leurs propres jours. Il ne peut pas précéder la date du devis. Une commande faite du devis reprend ce jour, sauf s'il est déjà passé.
@@ -2119,12 +2121,14 @@ Vous voulez lire un chiffre sans vous demander ce qu'il inclut.
 
 Vous appartenez à plusieurs espaces et vous voulez toutes vos factures, vos paiements et vos rappels au même endroit.
 
+<p><img src="images/user-money-finances.fr.jpg" width="280"></p>
+
 **Étapes**
 
 1. Ouvrez [Mes finances](app:/me/data?view=finances) dans Moi : elles se trouvent sur la page **Mes données**, qui s'ouvre depuis votre photo. Depuis les finances d'un espace, la carte **Vos finances dans tous vos espaces** y mène aussi.
 2. Choisissez **À payer**, **Payées**, **Paiements** ou **Rappels**.
 3. Si vous appartenez à plusieurs entreprises, touchez-en une sur la même ligne pour ne voir que ses documents. La période et le type de document se trouvent au-dessus, au bout de la ligne.
-4. Touchez une facture pour l'ouvrir dans son entreprise. **Payer** sert à la régler en ligne ; dans son menu à trois points, **J’ai payé** signale que vous l'avez payée autrement.
+4. Touchez une facture pour l'ouvrir dans son entreprise. **Payer** sert à la régler en ligne ; dans son menu à trois points, **J’ai payé** signale que vous l'avez payée autrement. Sur un téléphone, **Payer** se trouve aussi dans ce menu.
 
 **Bon à savoir**
 

@@ -29,6 +29,7 @@ import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/page_title.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../money/providers/activity_words_provider.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart'
     show currentWorkspaceProvider, myPermissionsProvider;
@@ -127,11 +128,14 @@ class _Places extends ConsumerWidget {
         e.bookingId: e,
     };
     final unsent = queued.values.where((e) => e.mark == RosterOutboxMark.unsent).length;
+    // the roster is told the service by its name alone
+    final activity = ref.watch(serviceActivityWordsProvider(workspaceId)).named(roster.service);
     final where = sessionWhereAndWho(
       l10n,
       room: roster.room,
       leaders: roster.leaders,
       practitioner: roster.practitioner,
+      activity: activity,
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -165,6 +169,7 @@ class _Places extends ConsumerWidget {
             context,
             key: 'sessionRosterParticipants',
             fallback: l10n.sessionRosterParticipants,
+            activity: activity,
           ),
           key: const ValueKey('roster-participants'),
           style: theme.textTheme.titleMedium,

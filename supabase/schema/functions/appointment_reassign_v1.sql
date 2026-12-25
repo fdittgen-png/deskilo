@@ -45,25 +45,37 @@ begin
   if not exists (select 1 from public.session_practitioners sp
                    join public.session_practitioner_services ps on ps.practitioner_id = sp.id
                   where sp.workspace_id = p_workspace_id and sp.id = p_practitioner_id and sp.retired_at is null
-                    and ps.service_id = v_s.service_id) then
+                    and ps.service_id = v_s.service_id)
+     or public.session_place_refusal(p_workspace_id, v_s.service_id, p_practitioner_id) is not null then
     perform public.refuse('DKO08', '{"reason": "not_delivered"}'::jsonb, 'this practitioner does not give this service');
   end if;
-  -- the room named is one of the service's kind still in use; none named keeps the room the appointment has
+  -- the room named is one of the service's kind still in use; none named keeps the room the appointment has. Either is one
+  -- of the service's activity
   v_room := coalesce(p_room_id, v_s.room_id);
-  if p_room_id is not null and not exists (
+  if (p_room_id is not null and not exists (
        select 1 from public.session_rooms r
         where r.workspace_id = p_workspace_id and r.id = p_room_id and r.retired_at is null
           and coalesce(v_service.delivery, 'on_site') <> 'online'
-          and (v_service.room_kind is null or lower(btrim(r.kind)) = lower(btrim(v_service.room_kind)))) then
+          and (v_service.room_kind is null or lower(btrim(r.kind)) = lower(btrim(v_service.room_kind)))))
+     or public.session_place_refusal(p_workspace_id, v_s.service_id, p_practitioner_id, v_room) is not null then
     perform public.refuse('DKO08', '{"reason": "no_room"}'::jsonb, 'this room does not take this service');
   end if;
   -- the new practitioner works then and holds nothing else over the time, buffers included; the next free time is
   -- theirs alone, so the desk can offer it
-  if not public.session_practitioner_works(p_workspace_id, p_practitioner_id, v_s.starts_at, v_s.ends_at)
+  if not public.session_practitioner_works(p_workspace_id, p_practitioner_id, v_s.starts_at, v_s.ends_at, v_s.service_id)
      or public.session_practitioner_taken(p_workspace_id, p_practitioner_id, v_s.occupied, v_s.id) then
     perform public.refuse('DKO08', jsonb_build_object('reason', 'practitioner_busy',
       'next', public.session_next_free_times(p_workspace_id, v_s.service_id, p_practitioner_id, v_s.starts_at, 1)),
       'this practitioner is not free then');
+  end if;
+  -- one and the same engagement of theirs allows the hour and the room
+  if v_room is not null and not exists (
+       select 1 from public.session_practitioner_ways(p_workspace_id, p_practitioner_id, v_s.service_id,
+                (v_s.starts_at at time zone (select w.timezone from public.workspaces w where w.id = p_workspace_id))::date) x
+        where x.open_hours @> tstzrange(v_s.starts_at, v_s.ends_at, '[)')
+          and public.session_place_refusal(p_workspace_id, v_s.service_id, p_practitioner_id, v_room,
+                case when x.engagement_id is not null then array[x.engagement_id] end) is null) then
+    perform public.refuse('DKO08', '{"reason": "no_room"}'::jsonb, 'this practitioner does not work in this room then');
   end if;
   -- one statement: the old practitioner (and room) are released only as the new ones are taken. A room is written
   -- only when it changes, so the shared-room guard reads only a room the appointment did not hold already.

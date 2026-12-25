@@ -26,6 +26,14 @@ GuideStep _step(String id, String action, {String? target}) => GuideStep(
   target: target,
 );
 
+/// Lets a page open and the guide look for its control: three bounded frames,
+/// because the ring keeps moving and there is no rest to wait for.
+Future<void> _frames(WidgetTester tester) async {
+  for (var i = 0; i < 3; i++) {
+    await tester.pump(const Duration(milliseconds: 400));
+  }
+}
+
 void main() {
   group('the page of a step', () {
     test('a screen seam names its page', () {
@@ -207,4 +215,101 @@ void main() {
     c.read(guideSessionProvider.notifier).close();
     await tester.pumpWidget(const SizedBox());
   });
+
+  // A guide names the page by the address of the Me it was recorded in; the
+  // installation may serve the other one, which leads the address on.
+  for (final (said, stands) in const [
+    ('/me?tab=me', '/me/account'),
+    ('/me/account', '/me?tab=me'),
+  ]) {
+    testWidgets('a step on $said rings its control where the page now '
+        'stands: $stands', (tester) async {
+      tester.view.physicalSize = const Size(800, 1400);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      const account = Scaffold(
+        body: TextField(key: ValueKey('me-workspaces')),
+      );
+      const today = Scaffold(body: Text('today'));
+      String? leadOn(GoRouterState state) =>
+          state.uri.toString() == said ? stands : null;
+      final router = GoRouter(
+        routes: [
+          GoRoute(path: '/', builder: (_, _) => const Scaffold()),
+          GoRoute(
+            path: '/me',
+            redirect: (_, state) => leadOn(state),
+            builder: (_, state) =>
+                state.uri.queryParameters['tab'] == 'me' ? account : today,
+          ),
+          GoRoute(
+            path: '/me/account',
+            redirect: (_, state) => leadOn(state),
+            builder: (_, _) => account,
+          ),
+        ],
+      );
+      addTearDown(router.dispose);
+      final c = ProviderContainer(
+        overrides: [
+          recorderScopeProvider.overrideWith((ref) => canaryScope),
+          taskRecorderAvailableProvider.overrideWith((ref) => true),
+        ],
+      );
+      addTearDown(c.dispose);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: c,
+          child: MaterialApp.router(
+            routerConfig: router,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            builder: (context, child) => Stack(
+              children: [
+                child!,
+                Positioned.fill(child: GuideHostLayer(router: router)),
+              ],
+            ),
+          ),
+        ),
+      );
+      await _frames(tester);
+      c
+          .read(guideSessionProvider.notifier)
+          .start(
+            TaskGuide(
+              actionContractVersion: actionContractVersion,
+              title: 'Your account',
+              steps: [
+                GuideStep(
+                  id: 'g1',
+                  kind: GuideStepKind.perform,
+                  action: RecorderActions.uiTap,
+                  target: 'me-workspaces',
+                  destination: said,
+                ),
+              ],
+            ),
+          );
+      await _frames(tester);
+      final ring = find.byKey(const ValueKey('guide-host-ring'));
+      expect(ring, findsNothing, reason: 'another page is open');
+      await tester.tap(find.byKey(const ValueKey('guide-host-go-to-page')));
+      await _frames(tester);
+      expect(router.state.uri.toString(), stands);
+      expect(ring, findsOneWidget);
+      expect(
+        tester
+            .getRect(ring)
+            .overlaps(tester.getRect(find.byType(TextField))),
+        isTrue,
+      );
+      // Another tab of Me is not that page.
+      router.go('/me?tab=messages');
+      await _frames(tester);
+      expect(ring, findsNothing);
+      c.read(guideSessionProvider.notifier).close();
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
 }

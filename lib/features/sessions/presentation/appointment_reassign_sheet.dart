@@ -12,6 +12,7 @@ import '../../../core/codes/dk_code.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/l10n/lexicon.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/server_answer_text.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -19,6 +20,7 @@ import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../money/providers/activity_words_provider.dart';
 import '../application/appointment_reassign_commands.dart';
 import '../domain/appointment_reassign.dart';
 import '../domain/appointments.dart';
@@ -26,11 +28,13 @@ import '../domain/session_booking.dart';
 import '../domain/session_booking_refusal.dart';
 import '../domain/session_refusal.dart';
 import '../domain/session_resources.dart';
+import '../domain/timetable_field_refusal.dart';
 import '../providers/session_booking_providers.dart';
 import '../providers/session_providers.dart' show sessionRoomsProvider;
 
 /// The fields of the form, by the key their problems are shown under.
 const _practitionerField = 'practitioner';
+const _roomField = 'room';
 
 /// The desk's reassignment of one appointment.
 abstract final class AppointmentReassignSheet {
@@ -63,7 +67,11 @@ abstract final class AppointmentReassignSheet {
     final form = _ReassignForm(workspaceId, session, candidates, rooms, format);
     final done = await showScopedFormSheet(
       context,
-      (ref) => form.sheet(ref.read(appointmentReassignCommandsProvider), l10n),
+      (ref) => form.sheet(
+        ref.read(appointmentReassignCommandsProvider),
+        l10n,
+        ref.watch(serviceActivityWordsProvider(workspaceId)).of(session.serviceId),
+      ),
     );
     if (!done || !context.mounted) return false;
     ref.invalidate(appointmentSessionsProvider);
@@ -88,19 +96,29 @@ class _ReassignForm {
   String? _practitioner;
   String? _room;
 
+  /// The field the last refusal is about, with its words; null when it is about the whole.
+  MapEntry<String, String>? _refusedField;
+
   /// The name of the practitioner chosen, for the words that say what was done.
   String get chosenName => candidates.where((p) => p.id == _practitioner).firstOrNull?.name ?? '';
 
-  /// The sheet of the reassignment, sent through [commands].
-  AppFormSheet sheet(AppointmentReassignCommands commands, AppLocalizations l10n) => AppFormSheet(
+  /// The sheet of the reassignment, sent through [commands]; the field says who gives it in the words of the [activity],
+  /// and the sentences beside it then name nobody.
+  AppFormSheet sheet(AppointmentReassignCommands commands, AppLocalizations l10n, ActivityWords? activity) => AppFormSheet(
     title: l10n.appointmentReassignAction,
     submitLabel: l10n.appointmentReassignAction,
     submitKey: const ValueKey('appointment-reassign-submit'),
-    validate: () => {if (_practitioner == null) _practitionerField: l10n.appointmentReassignPractitionerMissing},
+    validate: () => {
+      if (_practitioner == null)
+        _practitionerField: activity == null
+            ? l10n.appointmentReassignPractitionerMissing
+            : l10n.appointmentReassignMissingActivity,
+    },
     onSubmit: () => _send(commands, l10n),
+    refusedFields: () => {if (_refusedField case final refused?) refused.key: refused.value},
     builder: (context, refresh) => [
       Text(
-        l10n.appointmentReassignNote(
+        (activity == null ? l10n.appointmentReassignNote : l10n.appointmentReassignNoteActivity)(
           session.serviceName,
           format.dates(DateShape.weekdayMonthDay).format(format.wall(session.startsAt)),
           format.time(session.startsAt),
@@ -110,7 +128,12 @@ class _ReassignForm {
       AppDropdownField<String>(
         key: const ValueKey('appointment-reassign-practitioner'),
         fieldKey: _practitionerField,
-        label: l10n.sessionTimetablePractitioner,
+        label: lexiconText(
+          context,
+          key: 'sessionTimetablePractitioner',
+          fallback: l10n.sessionTimetablePractitioner,
+          activity: activity,
+        ),
         value: _practitioner,
         items: [for (final p in candidates) (p.id, p.name)],
         itemKey: (id) => ValueKey('appointment-reassign-practitioner-$id'),
@@ -123,6 +146,7 @@ class _ReassignForm {
         const FormGap(),
         AppDropdownField<String>(
           key: const ValueKey('appointment-reassign-room'),
+          fieldKey: _roomField,
           label: l10n.sessionTimetableRoom,
           value: _room,
           items: [
@@ -146,9 +170,22 @@ class _ReassignForm {
       practitionerId: to.id,
       roomId: _room == kept?.id ? null : _room,
     ));
-    return refused == null
-        ? null
-        : reassignRefusalText(l10n, format, refused, session, to.name, roomKind: kept?.kind.trim() ?? '');
+    _refusedField = null;
+    if (refused == null) return null;
+    final words = reassignRefusalText(l10n, format, refused, session, to.name, roomKind: kept?.kind.trim() ?? '');
+    if (_fieldOf(refused) case final field?) _refusedField = MapEntry(field, words);
+    return words;
+  }
+
+  /// The field [refused] is about: whom it goes to, or the room where one can be chosen; null for any other.
+  String? _fieldOf(Object refused) {
+    final (:code, :details) = refusalCodeOf(refused);
+    if (code != DkCode.dko02) return null;
+    return switch (TimetableFieldRefusal.of(details)?.fieldKey) {
+      _roomField when rooms.length > 1 => _roomField,
+      _practitionerField => _practitionerField,
+      _ => null,
+    };
   }
 }
 

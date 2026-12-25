@@ -27,6 +27,7 @@ class AppDropdownField<T> extends StatelessWidget {
     this.helper,
     this.details,
     this.itemKey,
+    this.headingBefore,
     this.help,
     this.isEnabled,
     this.validator,
@@ -50,6 +51,10 @@ class AppDropdownField<T> extends StatelessWidget {
 
   /// #4704 -- the key of a choice's menu item, for a test or a recording.
   final Key? Function(T value)? itemKey;
+
+  /// What stands over a choice in the open menu, for a list in groups: given for the first of each. It cannot be chosen,
+  /// and the closed field does not show it.
+  final Widget? Function(T value)? headingBefore;
 
   /// The key of the form's error this field shows ([FormErrorsScope]).
   final String? fieldKey;
@@ -92,11 +97,18 @@ class AppDropdownField<T> extends StatelessWidget {
       ),
       hint: hint == null ? null : Text(hint!),
       validator: validator,
-      selectedItemBuilder: describe == null
+      // one for each row of the menu, a heading's among them
+      selectedItemBuilder: describe == null && headingBefore == null
           ? null
-          : (context) => [for (final (_, text) in items) Text(text, overflow: TextOverflow.ellipsis)],
+          : (context) => [
+              for (final (v, text) in items) ...[
+                if (headingBefore?.call(v) != null) const SizedBox.shrink(),
+                Text(text, overflow: TextOverflow.ellipsis),
+              ],
+            ],
       items: [
-        for (final (v, text) in items)
+        for (final (v, text) in items) ...[
+          if (headingBefore?.call(v) case final heading?) DropdownMenuItem<T>(enabled: false, child: heading),
           DropdownMenuItem<T>(
             value: v,
             enabled: isEnabled?.call(v) ?? true,
@@ -113,6 +125,7 @@ class AppDropdownField<T> extends StatelessWidget {
               _ => Text(text, key: itemKey?.call(v), overflow: TextOverflow.ellipsis),
             },
           ),
+        ],
       ],
       onChanged: change == null
           ? null

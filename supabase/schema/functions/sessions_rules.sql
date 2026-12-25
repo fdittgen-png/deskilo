@@ -8,6 +8,8 @@ AS $function$
 declare
   v_service public.services;
   v_placed boolean;
+  v_chosen boolean := tg_op = 'INSERT';
+  v_refusal text;
 begin
   new.occupied := tstzrange(new.starts_at - make_interval(mins => new.buffer_before_minutes),
                             new.ends_at + make_interval(mins => new.buffer_after_minutes), '[)');
@@ -24,6 +26,24 @@ begin
   if not exists (select 1 from public.session_practitioner_services ps
                   where ps.practitioner_id = new.practitioner_id and ps.service_id = new.service_id) then
     raise exception 'the practitioner gives this service' using errcode = 'DKO01', detail = 'practitioner_service';
+  end if;
+  -- asked when what was chosen is new, never when a session that stands is moved in time, called off or completed
+  if not v_chosen then
+    v_chosen := (new.service_id, new.practitioner_id, new.room_id) is distinct from (old.service_id, old.practitioner_id, old.room_id);
+  end if;
+  if v_chosen then
+    v_refusal := public.session_place_refusal(new.workspace_id, new.service_id, new.practitioner_id, new.room_id,
+      case when new.room_id is null then null
+           when new.engagement_id is not null then array[new.engagement_id]
+           -- several in force and none chosen yet: one that allows the room is enough
+           else public.session_engagements_in_force(new.workspace_id, new.practitioner_id, new.service_id,
+             (select (new.starts_at at time zone w.timezone)::date from public.workspaces w where w.id = new.workspace_id)) end);
+    if v_refusal is not null then
+      raise exception '%', case v_refusal
+          when 'practitioner_activity' then 'the practitioner does not teach in this activity'
+          when 'room_activity' then 'the room is not one of this activity'
+          else 'the room is not one of the practitioner''s engagement' end using errcode = 'DKO02', detail = v_refusal;
+    end if;
   end if;
   if public.session_state_occupies(new.state) then
     v_placed := tg_op = 'INSERT';

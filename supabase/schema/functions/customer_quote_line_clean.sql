@@ -21,9 +21,22 @@ declare
   v_line_id uuid;
   v_rate uuid;
   v_service uuid;
+  v_charge jsonb := nullif(p_line -> 'charge', 'null'::jsonb);
 begin
   if p_line is null or jsonb_typeof(p_line) <> 'object' then
     return jsonb_build_object('line', null, 'missing', to_jsonb(array[v_pre || 'shape']));
+  end if;
+  -- a charge is one unit of a general supply, of no item and no service: one that says no quantity has that one
+  if v_charge is not null then
+    if v_qty = '' then v_qty := '1'; end if;
+    if not public.document_charge_valid(v_charge) then v_missing := v_missing || (v_pre || 'charge'); end if;
+    if v_qty ~ v_dec and v_qty::numeric <> 1 then v_missing := v_missing || (v_pre || 'quantity'); end if;
+    if v_base ~ v_dec and v_base::numeric > 0 and v_base::numeric <> 1 then v_missing := v_missing || (v_pre || 'base_quantity'); end if;
+    if v_supply in ('property', 'goods') then v_missing := v_missing || (v_pre || 'supply'); end if;
+    if coalesce(p_line ->> 'item_id', '') <> '' or coalesce(p_line ->> 'variant_id', '') <> '' then
+      v_missing := v_missing || (v_pre || 'item');
+    end if;
+    if coalesce(p_line ->> 'service_id', '') <> '' then v_missing := v_missing || (v_pre || 'service'); end if;
   end if;
   -- what is left out is no fault here: it is kept as absent, and document_lines_missing names it
   if char_length(v_desc) > 300 then v_missing := v_missing || (v_pre || 'description'); end if;
@@ -91,6 +104,10 @@ begin
     'requested_on', public.document_day(p_line ->> 'requested_on'),
     'price_source', nullif(p_line ->> 'price_source', ''),
     'policies', public.sales_policies_clean(p_line -> 'policies'),
+    -- a charge: its code, whether the server made it, and the group of the lines one charge is split into
+    'charge', case when v_charge is not null then jsonb_build_object('code', btrim(v_charge ->> 'code'),
+      'auto', coalesce((v_charge ->> 'auto')::boolean, false),
+      'group', lower(coalesce(v_charge ->> 'group', gen_random_uuid()::text))) end,
     -- which address the line's goods go to, as a choice alone; document_line_addresses_set copies the address
     'delivery_address', case when jsonb_typeof(p_line -> 'delivery_address') = 'object' then jsonb_build_object(
       'source', p_line #> '{delivery_address,source}', 'address_id', p_line #> '{delivery_address,address_id}') end)));

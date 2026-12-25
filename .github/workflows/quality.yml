@@ -697,6 +697,13 @@ jobs:
         id: tests
         if: steps.scope.outputs.run == 'true'
         continue-on-error: true
+        # Three processes, in nine bundles: with four, the runner had between
+        # 558 and 1,385 MB left at its lowest in nine batches up to 25 Dec
+        # 2026, and one that runs out of memory is reported as a shutdown that
+        # names no test. The job takes some minutes longer for it.
+        env:
+          TEST_CONCURRENCY: 3
+          TEST_BUNDLES_PER_CORE: 3
         run: bash scripts/test_shard_run.sh money
 
       - name: Shard envelope

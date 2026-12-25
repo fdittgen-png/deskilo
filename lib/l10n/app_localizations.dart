@@ -2821,6 +2821,12 @@ abstract class AppLocalizations {
   /// **'Keep {room}'**
   String appointmentReassignKeepRoom(String room);
 
+  /// Nobody chosen yet, same case
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who gives it.'**
+  String get appointmentReassignMissingActivity;
+
   /// the desk's reassignment refused: no room is free at the appointment's time; time its start
   ///
   /// In en, this message translates to:
@@ -2850,6 +2856,16 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{service} on {day} at {time} goes to another practitioner, at the same time. The client keeps their booking.'**
   String appointmentReassignNote(String service, String day, String time);
+
+  /// Handing an appointment to somebody else, same case
+  ///
+  /// In en, this message translates to:
+  /// **'{service} on {day} at {time} goes to somebody else, at the same time. The booking stays.'**
+  String appointmentReassignNoteActivity(
+    String service,
+    String day,
+    String time,
+  );
 
   /// the desk's reassignment form: no practitioner chosen yet
   ///
@@ -23843,6 +23859,18 @@ abstract class AppLocalizations {
   /// **'No address yet'**
   String get documentBuyerNoAddress;
 
+  /// a quote or order is not saved: a delivery charge a person typed stands where a level stops delivery charges; number is the position of the line and arrives formatted, source names the level
+  ///
+  /// In en, this message translates to:
+  /// **'line {number}: delivery charges are stopped ({source})'**
+  String documentChargeStopped(String number, String source);
+
+  /// a quote or order is not saved: it has a delivery charge a person typed and the feature is off; number is the position of the line and arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'line {number}: delivery charges are switched off'**
+  String documentChargesOff(String number);
+
   /// Last row of the list of the customer field: opens the form of a new billing customer, who is then chosen.
   ///
   /// In en, this message translates to:
@@ -31337,6 +31365,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Members may REQUEST deletion of a past or checked-in booking; an owner/admin validates. Off, such bookings cannot be deleted at all.'**
   String get featureDeletionRequestsDesc;
+
+  /// what the feature switch deliveryCharges does, on the features page
+  ///
+  /// In en, this message translates to:
+  /// **'Freight, packing and handling come onto quotes and orders with the right VAT: by themselves where you set it so, or typed by hand. A line, an order, a customer or a group can do without.'**
+  String get featureDeliveryChargesDesc;
+
+  /// the name of the feature switch deliveryCharges
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery charges'**
+  String get featureDeliveryChargesTitle;
 
   /// #1380 the demo workspace: featureDemoMode
   ///
@@ -70707,6 +70747,12 @@ abstract class AppLocalizations {
   /// **'This appointment asks a deposit, and no deposit can be invoiced here. Book a service without a deposit, or ask the business.'**
   String get refusalSessionDepositUnsupported;
 
+  /// Refusal of a class or an appointment for a reason this version of the app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'The time, the room or the practitioner does not fit here. Choose another.'**
+  String get refusalSessionDoesNotFit;
+
   /// a practitioner's engagement as an employee needs employment terms in force on its first day
   ///
   /// In en, this message translates to:
@@ -70725,6 +70771,12 @@ abstract class AppLocalizations {
   /// **'A completed session keeps the engagement it was given under'**
   String get refusalSessionEngagementFrozen;
 
+  /// Refusal: the weekly hours given to an engagement of a practitioner
+  ///
+  /// In en, this message translates to:
+  /// **'The hours of this engagement overlap or end before they start.'**
+  String get refusalSessionEngagementHours;
+
   /// #4352 practitioner engagements: the server refused an engagement without its member or supplier
   ///
   /// In en, this message translates to:
@@ -70742,6 +70794,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This practitioner already has an engagement of this kind on those dates'**
   String get refusalSessionEngagementOverlap;
+
+  /// Refusal: a room given to an engagement of a practitioner is unknown or out of use
+  ///
+  /// In en, this message translates to:
+  /// **'A room of this engagement is no longer in use here. Choose its rooms again.'**
+  String get refusalSessionEngagementRooms;
 
   /// #3631 a refusal of the timetable: refusalSessionEntryChanged
   ///
@@ -70911,6 +70969,12 @@ abstract class AppLocalizations {
   /// **'A class is led by a teacher. Put a teacher first.'**
   String get refusalSessionLeadTeacher;
 
+  /// Refusal: somebody named as a teacher of a class whose activity names other teachers
+  ///
+  /// In en, this message translates to:
+  /// **'One of the teachers does not teach in this activity. Name them as an organiser, or add them to the activity.'**
+  String get refusalSessionLeaderActivity;
+
   /// a change of who leads a class, or of one date's places, refused: refusalSessionLeaderAppointment
   ///
   /// In en, this message translates to:
@@ -71031,6 +71095,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{One place is already booked on that date. Set at least one place.} other{{count} places are already booked on that date. Set at least that many.}}'**
   String refusalSessionPlacesBooked(int count);
 
+  /// Refusal: a class or an appointment given by somebody its activity does not name
+  ///
+  /// In en, this message translates to:
+  /// **'This practitioner does not teach in this activity.'**
+  String get refusalSessionPractitionerActivity;
+
   /// a session refusal: the practitioner chosen is not free at that time
   ///
   /// In en, this message translates to:
@@ -71127,11 +71197,23 @@ abstract class AppLocalizations {
   /// **'{hours, plural, one{Requests close {hours} hour before the start} other{Requests close {hours} hours before the start}}'**
   String refusalSessionRequestsClosed(int hours);
 
+  /// Refusal: a class or an appointment in a room its activity does not name
+  ///
+  /// In en, this message translates to:
+  /// **'This room is not one of the rooms of this activity.'**
+  String get refusalSessionRoomActivity;
+
   /// linking a customer to a practitioner refused
   ///
   /// In en, this message translates to:
   /// **'This customer cannot be invoiced here'**
   String get refusalSessionRoomCustomerUnknown;
+
+  /// Refusal: a class or an appointment in a room the engagement it is given under is not for
+  ///
+  /// In en, this message translates to:
+  /// **'This practitioner’s engagement is not for this room.'**
+  String get refusalSessionRoomEngagement;
 
   /// invoicing a room reservation refused: nothing is owed
   ///
@@ -77443,6 +77525,12 @@ abstract class AppLocalizations {
   /// **'import, csv, excel, spreadsheet, upload, move, migration, switch software'**
   String get searchWordsFunctionDataTakeOn;
 
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Delivery charges"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'shipping, postage, freight, packing, handling, surcharge'**
+  String get searchWordsFunctionDeliveryCharges;
+
   /// never shown: everyday words, separated by commas, that lead the search to the function "Document library"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -78108,6 +78196,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'reference server ({host})'**
   String serverReferenceLabel(String host);
+
+  /// said while no room is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'All rooms'**
+  String get serviceActivityAllRooms;
+
+  /// said while nobody is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Everybody who gives its services'**
+  String get serviceActivityEverybody;
+
+  /// the field that says which kind of activity a category of services is
+  ///
+  /// In en, this message translates to:
+  /// **'Kind of activity'**
+  String get serviceActivityKind;
+
+  /// the choice of no kind of activity
+  ///
+  /// In en, this message translates to:
+  /// **'None: a category like any other'**
+  String get serviceActivityKindNone;
+
+  /// the kind a newer server names; it is kept
+  ///
+  /// In en, this message translates to:
+  /// **'A kind this version does not know'**
+  String get serviceActivityKindUnknown;
+
+  /// said in place of a choice whose stored value could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The rooms and teachers of this category could not be read. They stay as they are.'**
+  String get serviceActivityNotRead;
+
+  /// the server refused a teacher of the activity
+  ///
+  /// In en, this message translates to:
+  /// **'One of these people no longer gives sessions here. Choose them again.'**
+  String get serviceActivityPersonRefused;
+
+  /// the part of the category sheet with the rooms and the people of the activity
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms and teachers'**
+  String get serviceActivityPlaces;
+
+  /// the server refused a room of the activity
+  ///
+  /// In en, this message translates to:
+  /// **'One of these rooms is no longer in use. Choose the rooms again.'**
+  String get serviceActivityRoomRefused;
+
+  /// the rule of the business, which applies while the activity sets none
+  ///
+  /// In en, this message translates to:
+  /// **'As the business: {value}'**
+  String serviceActivityRuleBusiness(String value);
+
+  /// under the title of the booking rules of an activity
+  ///
+  /// In en, this message translates to:
+  /// **'Set only what is different here. An empty rule is the rule of the business.'**
+  String get serviceActivityRulesHint;
+
+  /// the server refused a booking rule of the activity
+  ///
+  /// In en, this message translates to:
+  /// **'One of these rules was not accepted. Check the numbers.'**
+  String get serviceActivityRulesRefused;
+
+  /// the server refused an activity because the sessions are off
+  ///
+  /// In en, this message translates to:
+  /// **'The business does not give classes or appointments at the moment, so the category was not saved as an activity.'**
+  String get serviceActivitySessionsOff;
+
+  /// the server refused the kind of activity
+  ///
+  /// In en, this message translates to:
+  /// **'This kind of activity is no longer offered. Choose another one.'**
+  String get serviceActivityVariantRefused;
+
+  /// the part of the category sheet with the words of the activity
+  ///
+  /// In en, this message translates to:
+  /// **'Own words'**
+  String get serviceActivityWords;
+
+  /// under the title of the words of an activity
+  ///
+  /// In en, this message translates to:
+  /// **'What this activity calls its classes, who gives them and who comes. An empty field keeps the word shown in it.'**
+  String get serviceActivityWordsHint;
+
+  /// the server refused a word of the activity
+  ///
+  /// In en, this message translates to:
+  /// **'One of these words was not accepted. Write a short word, without braces.'**
+  String get serviceActivityWordsRefused;
 
   /// #4529 service categories: serviceCategoriesEmpty
   ///
@@ -79211,6 +79401,12 @@ abstract class AppLocalizations {
   /// **'{from} – {until}'**
   String sessionEngagementFromTo(String from, String until);
 
+  /// What the weekly hours of an engagement say while it has none
+  ///
+  /// In en, this message translates to:
+  /// **'No hours of its own: the hours of the practitioner count.'**
+  String get sessionEngagementHoursNone;
+
   /// #4352 practitioner engagements: the label of the kind
   ///
   /// In en, this message translates to:
@@ -79276,6 +79472,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It meets another engagement of the same kind'**
   String get sessionEngagementOverlap;
+
+  /// On the line of an engagement that has weekly hours of its own
+  ///
+  /// In en, this message translates to:
+  /// **'own hours'**
+  String get sessionEngagementOwnHours;
+
+  /// On the line of an engagement that is for some rooms only, while their names are not read
+  ///
+  /// In en, this message translates to:
+  /// **'own rooms'**
+  String get sessionEngagementOwnRooms;
+
+  /// The action and the title of the form with the rooms and the weekly hours one engagement of a practitioner has of its own
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms and hours'**
+  String get sessionEngagementPlace;
 
   /// practitioner engagements: the heading of the services an engagement covers, in the dialog that adds one
   ///
@@ -80300,6 +80514,18 @@ abstract class AppLocalizations {
   /// **'Way to join this class'**
   String get sessionJoinModeSession;
 
+  /// In place of a name nobody agreed to show, after the activity's word for who leads
+  ///
+  /// In en, this message translates to:
+  /// **'{role}: name not given'**
+  String sessionLeaderNotNamed(String role);
+
+  /// Who leads a class, after the word of its activity for them: Tutor: Ana
+  ///
+  /// In en, this message translates to:
+  /// **'{role}: {names}'**
+  String sessionLeaderSaid(String role, String names);
+
   /// Choice to add somebody who does not give this class: they join as an organiser.
   ///
   /// In en, this message translates to:
@@ -80551,6 +80777,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notices I get'**
   String get sessionNoticesTitle;
+
+  /// Heading over the passes that are for everything the business gives
+  ///
+  /// In en, this message translates to:
+  /// **'All activities'**
+  String get sessionPassesAllActivities;
+
+  /// Heading over the passes that are for more than one activity of the business, such as yoga and languages
+  ///
+  /// In en, this message translates to:
+  /// **'Several activities'**
+  String get sessionPassesSeveralActivities;
 
   /// #3636 the week planner at the desk: its draft and its publication
   ///
@@ -82386,6 +82624,12 @@ abstract class AppLocalizations {
   /// **'Those who plan sessions receive your request for {service} on {when} and decide on it. You remain its practitioner until they change it.'**
   String sessionSubstituteLead(String service, String when);
 
+  /// Substitute request, where the activity has its own word for who leads
+  ///
+  /// In en, this message translates to:
+  /// **'Those who plan sessions receive your request for {service} on {when} and decide on it. Until a planner changes it, the session stays with you.'**
+  String sessionSubstituteLeadActivity(String service, String when);
+
   /// #5255 the substitute request's answer was lost; sending again uses the same request
   ///
   /// In en, this message translates to:
@@ -82415,6 +82659,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your request for a substitute was sent. You remain the practitioner of this session until a planner changes it.'**
   String get sessionSubstituteSent;
+
+  /// Said once the substitute request was sent, same case
+  ///
+  /// In en, this message translates to:
+  /// **'Your request for a substitute was sent. The session stays with you until a planner changes it.'**
+  String get sessionSubstituteSentActivity;
 
   /// label: the member account a practitioner is linked to
   ///
@@ -82733,6 +82983,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From {min} to {max} weeks.'**
   String sessionTimetableWeeksRange(String min, String max);
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Art and craft workshop'**
+  String get sessionVariantNameArtCraft;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Barber shop'**
+  String get sessionVariantNameBarber;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Beauty salon'**
+  String get sessionVariantNameBeauty;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Coaching'**
+  String get sessionVariantNameCoaching;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking school'**
+  String get sessionVariantNameCooking;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Dance school'**
+  String get sessionVariantNameDance;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Driving theory lessons'**
+  String get sessionVariantNameDrivingTheory;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Fitness and personal training'**
+  String get sessionVariantNameFitness;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Hair salon'**
+  String get sessionVariantNameHair;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Language school'**
+  String get sessionVariantNameLanguages;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Martial arts school'**
+  String get sessionVariantNameMartialArts;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Massage studio'**
+  String get sessionVariantNameMassage;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Music school'**
+  String get sessionVariantNameMusic;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Nail studio'**
+  String get sessionVariantNameNails;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Nutrition advice'**
+  String get sessionVariantNameNutrition;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Osteopathy practice'**
+  String get sessionVariantNameOsteopathy;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Physiotherapy practice'**
+  String get sessionVariantNamePhysiotherapy;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Speech therapy practice'**
+  String get sessionVariantNameSpeechTherapy;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Therapy practice'**
+  String get sessionVariantNameTherapy;
+
+  /// the name of a kind of activity, as a business says it of itself
+  ///
+  /// In en, this message translates to:
+  /// **'Tutoring'**
+  String get sessionVariantNameTutoring;
 
   /// #3635 the roster: a walk-in added and checked in
   ///
@@ -83889,7 +84259,7 @@ abstract class AppLocalizations {
   /// what the setting sales.delivery_charges does
   ///
   /// In en, this message translates to:
-  /// **'Nothing is charged by it yet.'**
+  /// **'Off: no delivery charge is added, unless the customer group, the customer or the order says otherwise.'**
   String get settingHintSalesDeliveryCharges;
 
   /// what the setting sales.max_order_discount_percent does

@@ -27,7 +27,8 @@ begin
                       from public.session_practitioners p
                       join public.session_practitioner_services ps on ps.practitioner_id = p.id and ps.service_id = sv.id
                      where p.workspace_id = p_workspace_id and p.retired_at is null
-                       and (v_any or p.member_id = v_me)) as practitioners
+                       and (v_any or p.member_id = v_me)
+                       and public.session_place_refusal(p_workspace_id, sv.id, p.id) is null) as practitioners
               from public.services sv
              where sv.workspace_id = p_workspace_id and sv.offered_as = 'appointment' and sv.active
                and sv.duration_minutes is not null) x

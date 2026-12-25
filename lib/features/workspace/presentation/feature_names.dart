@@ -228,4 +228,5 @@ String featureName(AppLocalizations l10n, WorkspaceFeature feature) => switch (f
       WorkspaceFeature.employees => l10n.featureEmployeesTitle,
       WorkspaceFeature.projectSchedule => l10n.featureProjectScheduleTitle,
       WorkspaceFeature.dataTakeOn => l10n.featureDataTakeOnTitle,
+      WorkspaceFeature.deliveryCharges => l10n.featureDeliveryChargesTitle,
 };

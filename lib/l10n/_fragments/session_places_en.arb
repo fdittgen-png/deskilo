@@ -1,0 +1,46 @@
+{
+  "sessionEngagementPlace": "Rooms and hours",
+  "@sessionEngagementPlace": {
+    "description": "The action and the title of the form with the rooms and the weekly hours one engagement of a practitioner has of its own"
+  },
+  "sessionEngagementHoursNone": "No hours of its own: the hours of the practitioner count.",
+  "@sessionEngagementHoursNone": {
+    "description": "What the weekly hours of an engagement say while it has none"
+  },
+  "sessionEngagementOwnRooms": "own rooms",
+  "@sessionEngagementOwnRooms": {
+    "description": "On the line of an engagement that is for some rooms only, while their names are not read"
+  },
+  "sessionEngagementOwnHours": "own hours",
+  "@sessionEngagementOwnHours": {
+    "description": "On the line of an engagement that has weekly hours of its own"
+  },
+  "refusalSessionEngagementRooms": "A room of this engagement is no longer in use here. Choose its rooms again.",
+  "@refusalSessionEngagementRooms": {
+    "description": "Refusal: a room given to an engagement of a practitioner is unknown or out of use"
+  },
+  "refusalSessionEngagementHours": "The hours of this engagement overlap or end before they start.",
+  "@refusalSessionEngagementHours": {
+    "description": "Refusal: the weekly hours given to an engagement of a practitioner"
+  },
+  "refusalSessionRoomActivity": "This room is not one of the rooms of this activity.",
+  "@refusalSessionRoomActivity": {
+    "description": "Refusal: a class or an appointment in a room its activity does not name"
+  },
+  "refusalSessionPractitionerActivity": "This practitioner does not teach in this activity.",
+  "@refusalSessionPractitionerActivity": {
+    "description": "Refusal: a class or an appointment given by somebody its activity does not name"
+  },
+  "refusalSessionRoomEngagement": "This practitioner’s engagement is not for this room.",
+  "@refusalSessionRoomEngagement": {
+    "description": "Refusal: a class or an appointment in a room the engagement it is given under is not for"
+  },
+  "refusalSessionLeaderActivity": "One of the teachers does not teach in this activity. Name them as an organiser, or add them to the activity.",
+  "@refusalSessionLeaderActivity": {
+    "description": "Refusal: somebody named as a teacher of a class whose activity names other teachers"
+  },
+  "refusalSessionDoesNotFit": "The time, the room or the practitioner does not fit here. Choose another.",
+  "@refusalSessionDoesNotFit": {
+    "description": "Refusal of a class or an appointment for a reason this version of the app does not know"
+  }
+}
