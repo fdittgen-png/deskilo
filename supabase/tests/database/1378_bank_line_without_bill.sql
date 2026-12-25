@@ -5,7 +5,7 @@
 -- 250.00. The limit of the business for one person, the same request twice, rights, another business's category, every
 -- function that writes on a movement on one that carries an entry, a movement to clarify, and what happened last time.
 begin;
-select plan(124);
+select plan(149);
 
 create or replace function pg_temp.v(p_key text) returns text language sql as $v$ select current_setting('be.' || p_key) $v$;
 create or replace function pg_temp.keep(p_key text, p_value text) returns void language sql as $k$ select set_config('be.' || p_key, p_value, false) $k$;
@@ -369,6 +369,86 @@ select is((select count(*)::int from jsonb_array_elements(pg_temp.site_lines() -
               and x ->> 'bank_line_id' in (pg_temp.v('line_charge'), pg_temp.v('line_vat'))), 2, 'each names its movement, in the fields the apps read');
 select is(pg_temp.unbook('payer', 'charge') ->> 'status', 'open', 'one is taken back');
 select is(pg_temp.costs(), '10510 10510', 'and counts to zero');
+
+-- ── a second own account, a movement to review, and a payment the customer declared ──
+-- They stand on a statement of their own, after every figure above.
+do $more$
+declare ws uuid := pg_temp.v('ws')::uuid; a uuid; b uuid; st uuid; r uuid; k record; d date := pg_temp.v('day')::date;
+begin
+  select id into a from public.bank_accounts where workspace_id = ws;
+  insert into public.bank_accounts (workspace_id, name, iban, currency) values (ws, 'Savings', 'CH5604835012345678009', 'CHF') returning id into b;
+  insert into public.bank_statements (workspace_id, format, account, currency, source_sha256, period_from, period_to)
+  values (ws, 'camt053', 'CH9300762011623852957', 'CHF', repeat('f', 64), d - 30, d + 30) returning id into st;
+  for k in select * from (values (1, 'moved', -4100, a), (2, 'arrived', 4100, b), (3, 'resembles', -350, a), (4, 'declared', 10000, a), (5, 'alone', 10000, a))
+      x(n, key, cents, account) loop
+    insert into public.bank_statement_lines (statement_id, workspace_id, account, position, booking_date, value_date, amount_cents, currency,
+                                             transaction_id, reference, line_hash, bank_account_id, state, resembles_line_id)
+    values (st, ws, 'CH9300762011623852957', k.n, d, d, k.cents, 'CHF', 'BF' || k.n, '', lpad(k.n::text, 64, '6'), k.account,
+            case when k.key = 'resembles' then 'review' else 'open' end, case when k.key = 'resembles' then pg_temp.v('line_charge')::uuid end)
+    returning id into r;
+    perform pg_temp.keep('line_' || k.key, r::text);
+  end loop;
+  for k in select * from (values ('F', 500, 6), ('G', 4000, 5)) x(number, cents, n) loop
+    insert into public.invoices (workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name, workspace_name,
+                                 issuer_name, signature, period, kind, source, service_date, due_on)
+    select ws, m.id, (select id from public.members where workspace_id = ws and is_owner), k.number, k.number, '[]'::jsonb, k.cents, 'CHF', 'Customer ' || k.n,
+           'Bank entries', 'Owner', 'sig', null, 'full', 'standalone', d, d + 30
+      from public.members m where m.workspace_id = ws and m.user_id = ('00000000-0000-4000-8000-0000137800a' || k.n)::uuid
+    returning id into r;
+    perform pg_temp.keep('inv_' || k.number, r::text);
+  end loop;
+  -- What the acceptance of a declared payment leaves: a confirmed event and the customer's credit.
+  foreach k.number in array array['declared', 'alone'] loop
+    insert into public.events (workspace_id, type, action, actor_member_id, subject_member_id, payload, status, decided_at)
+    values (ws, 'payment', 'created', pg_temp.v('m5')::uuid, pg_temp.v('m5')::uuid, '{"amount_cents": 10000}', 'confirmed', now()) returning id into r;
+    insert into public.ledger_entries (workspace_id, member_id, kind, category, amount_cents, description, period, occurred_on, allocation_mode, event_id)
+    values (ws, pg_temp.v('m5')::uuid, 'credit', 'payment', 10000, 'declared', to_char(d, 'YYYY-MM'), d, 'explicit', r) returning id into r;
+    perform pg_temp.keep('credit_' || k.number, r::text);
+  end loop;
+end
+$more$;
+-- Attaches the movement p_line to the payment its customer declared.
+create or replace function pg_temp.attach(p_line text) returns jsonb language sql as $a$
+  select pg_temp.ask('biller', format('select public.attach_bank_line_payment_v1(%L, %L, gen_random_uuid())', pg_temp.v('line_' || p_line), pg_temp.v('credit_' || p_line)))
+$a$;
+-- Detaches it again, the way every app undoes a match.
+create or replace function pg_temp.detach(p_line text) returns jsonb language sql as $a$
+  select pg_temp.ask('biller', format('select public.unmatch_bank_line_in_v1(%L, ''wrong'', gen_random_uuid())', pg_temp.v('line_' || p_line)))
+$a$;
+-- The movement as it is stored: its payment is the declared one or none, how many payments stand beside it, its entries, what is left.
+create or replace function pg_temp.stands(p_line text) returns text language sql as $a$
+  select concat_ws(' ', case when l.payment_ledger_id is null then 'none' when l.payment_ledger_id = pg_temp.v('credit_' || p_line)::uuid then 'declared' else 'other' end,
+    (select count(*) from public.bank_line_receipts r where r.line_id = l.id), (select count(*) from public.bank_line_entries_of(l.id)), public.bank_line_left_cents(l))
+    from public.bank_statement_lines l where l.id = pg_temp.v('line_' || p_line)::uuid
+$a$;
+
+select is(pg_temp.book('payer', 'moved', 'cat') ->> 'status', 'reconciled', '41.00 that left for another own account are booked as a cost');
+select is(pg_temp.code('owner', 'moved', format('select public.pair_bank_lines_v1(@, %L, gen_random_uuid())', pg_temp.v('line_arrived'))), 'DKB01', 'a movement with an entry is no transfer between own accounts');
+select is(pg_temp.code('owner', 'arrived', format('select public.pair_bank_lines_v1(@, %L, gen_random_uuid())', pg_temp.v('line_moved'))), 'DKB01', 'nor from its other side');
+select is(pg_temp.unbook('payer', 'moved') ->> 'status', 'open', 'the entry is undone');
+select is(pg_temp.ask('owner', format('select public.pair_bank_lines_v1(%L, %L, gen_random_uuid())', pg_temp.v('line_moved'), pg_temp.v('line_arrived'))) ->> 'status', 'set_aside', 'then the two are one transfer');
+select is(pg_temp.book('payer', 'moved', 'cat') ->> 'refused', 'DKB01', 'and nothing is booked from it');
+
+select is(pg_temp.book('payer', 'resembles', 'cat') ->> 'refused', 'DKB02', 'a movement to review is booked by nobody');
+select is(pg_temp.ask('biller', format('select public.review_bank_line_v1(%L, false)', pg_temp.v('line_resembles'))) ->> 'status', 'open', 'reviewed as one of its own');
+select is(pg_temp.book('payer', 'resembles', 'cat') ->> 'status', 'reconciled', 'it is booked');
+select is(pg_temp.code('biller', 'resembles', 'select public.review_bank_line_v1(@, true)'), 'DKB01', 'and is no duplicate afterwards');
+
+select is(pg_temp.attach('declared') ->> 'replayed', 'false', 'a movement of 100.00 is the payment its customer declared');
+select is(pg_temp.book('biller', 'declared', 'cat', null, 500) ->> 'left_cents', '500', 'the bank kept 5.00 of it');
+select is(pg_temp.give('declared', 'G') ->> 'refused', null, 'the declared payment pays an invoice of its customer');
+select is(pg_temp.ask('biller', format('select public.unallocate_bank_line_v1(%L, %L, ''x'', gen_random_uuid())', pg_temp.v('line_declared'), pg_temp.v('inv_G'))) ->> 'refused', null, 'which is undone');
+select is(pg_temp.stands('declared'), 'declared 0 1 500', 'the declared payment stays on the movement, for the customer made it');
+select is((select count(*)::int from public.ledger_entries where member_id = pg_temp.v('m5')::uuid and category = 'refund' and amount_cents = 10000), 0, 'and is not taken from the customer');
+select is(pg_temp.give('declared', 'F') ->> 'refused', null, 'the 5.00 the fee freed pay another customer''s invoice');
+select is(pg_temp.stands('declared'), 'declared 1 1 0', 'beside the declared payment');
+select is(pg_temp.detach('declared') ->> 'refused', 'DKB04', 'with that payment beside it the declared one is not detached');
+select is(pg_temp.stands('declared'), 'declared 1 1 0', 'and nothing is half undone');
+select is(pg_temp.ask('biller', format('select public.unallocate_bank_line_v1(%L, %L, ''x'', gen_random_uuid())', pg_temp.v('line_declared'), pg_temp.v('inv_F'))) ->> 'refused', null, 'the other customer''s part is undone');
+select is(pg_temp.stands('declared'), 'declared 0 1 500', 'its payment left the movement');
+select is(pg_temp.detach('declared') ->> 'status', 'open', 'then the declared payment is detached');
+select is(pg_temp.stands('declared'), 'none 0 1 10500', 'the fee stays: the bank kept it of the money that arrived, whoever paid it');
+select is(pg_temp.unbook('biller', 'declared') ->> 'left_cents', '10000', 'and is undone by itself');
 
 select * from finish();
 rollback;

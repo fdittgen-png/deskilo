@@ -441,6 +441,24 @@ $a$, $b$  if v_line.payment_ledger_id is null and v_line.amount_cents > 0 and v_
   end if;
   if v_line.state in ('review', 'duplicate') then
 $b$),
+    -- The payment a customer declared stays that customer's, also on a movement spread by an entry: it is detached, never
+    -- taken back. It is not detached while another customer's payment stands beside it, for that one would be left without
+    -- a first payment. The entry itself stays: it says what the bank kept of the money, whoever paid it.
+    ('public.bank_line_take_back_idle(uuid, uuid, uuid, uuid[], text, uuid)',
+     $a$       and not exists (select 1 from public.invoice_match_payments p where p.payment_ledger_id = r.ledger_id)
+$a$, $b$       and not exists (select 1 from public.invoice_match_payments p where p.payment_ledger_id = r.ledger_id)
+       and not exists (select 1 from public.bank_line_links k
+                        where k.line_id = l.id and k.kind = 'declared' and k.payment_ledger_id = r.ledger_id
+                          and not exists (select 1 from public.bank_line_unlinks u where u.link_id = k.id))
+$b$),
+    ('public.bank_line_unlink(uuid, uuid, uuid, text, text, uuid)', $a$    raise exception 'this movement is attached to nothing' using errcode = 'DKB01';
+  end if;
+$a$, $b$    raise exception 'this movement is attached to nothing' using errcode = 'DKB01';
+  end if;
+  if p_kind = 'declared' and exists (select 1 from public.bank_line_receipts r where r.line_id = p_line_id) then
+    raise exception 'another customer''s payment stands beside this one: undo that first' using errcode = 'DKB04';
+  end if;
+$b$),
     -- the bank figures: what is left counts for at most what the movement brought
     ('public.kpi_bank_movements(uuid, text, text)', $a$public.bank_line_left_cents(l) as left_cents$a$,
      $b$least(public.bank_line_left_cents(l), abs(l.amount_cents)) as left_cents$b$),
