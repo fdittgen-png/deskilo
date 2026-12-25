@@ -20662,6 +20662,10 @@
   "@directoryLocationMissing": {
     "description": "Shown as a text in directory map (directory)."
   },
+  "directoryMapCredits": "Credits of the map",
+  "@directoryMapCredits": {
+    "description": "Tooltip of the button on the map that shows whose map it is"
+  },
   "directoryMapOpenFailed": "The map could not be opened.",
   "@directoryMapOpenFailed": {
     "description": "Shown as an error snackbar in directory screen (directory) when the map could not be opened."
@@ -29538,6 +29542,10 @@
   "financesNothingOwed": "Nothing to pay — you are up to date.",
   "@financesNothingOwed": {
     "description": "Me › Finances"
+  },
+  "financesNothingOwedAsMember": "Nothing to pay as a member.",
+  "@financesNothingOwedAsMember": {
+    "description": "Me › Finances, above open invoices billed to me as a customer"
   },
   "financesNothingPaid": "No settled invoice yet.",
   "@financesNothingPaid": {
@@ -43694,7 +43702,7 @@
   "@meCalendarFeedRotate": {
     "description": "#4735 M2 button: replace the address with a new one"
   },
-  "meCalendarFeedRotateDesc": "The current address stops working: subscribe again with the new one.",
+  "meCalendarFeedRotateDesc": "With a new address, this one stops working.",
   "@meCalendarFeedRotateDesc": {
     "description": "#4735 M2 what a new address does to the old one"
   },

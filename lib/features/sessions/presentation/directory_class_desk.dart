@@ -14,6 +14,7 @@ import 'package:schedule_board/schedule_board.dart';
 
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
+import '../../../core/i18n/site_time_text.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/l10n/lexicon.dart';
 import '../../../core/navigation/routes.dart';
@@ -103,6 +104,15 @@ class DirectoryClassDesk implements ClassDesk {
     final row? => classTimeThere(context, formatOf(context), row),
     null => null,
   };
+
+  @override
+  String? siteTimeOf(BuildContext context, WidgetRef ref, ClassOffer offer) => siteTimeText(
+    context.l10n,
+    formatOf(context),
+    offer.session.startsAt,
+    offer.session.endsAt,
+    _row(ref, offer.session.id)?.timeZone,
+  );
 
   @override
   String nothing(BuildContext context, WidgetRef ref) => context.l10n.classDirectoryEmpty;

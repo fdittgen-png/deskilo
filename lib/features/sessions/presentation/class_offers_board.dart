@@ -93,7 +93,14 @@ class _ClassOffersBoardState extends ConsumerState<ClassOffersBoard> {
       read: offers.read,
       items: [
         for (final offer in shown)
-          classOfferItem(l10n, format, offer, colour: _ground.colour, activity: desk.activityOf(ref, offer)),
+          classOfferItem(
+            l10n,
+            format,
+            offer,
+            siteTime: desk.siteTimeOf(context, ref, offer),
+            colour: _ground.colour,
+            activity: desk.activityOf(ref, offer),
+          ),
       ],
       onRetry: again,
       zone: _ground.zone,

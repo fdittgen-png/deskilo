@@ -22,6 +22,11 @@ BrowserFacts? readBrowserFacts() {
   );
 }
 
+/// Whether the window has the keyboard but no element of the page does: where a browser puts the focus when the element
+/// that had it is taken away.
+bool browserFocusOnNothing() =>
+    web.document.hasFocus() && (web.document.activeElement == null || web.document.activeElement?.tagName == 'BODY');
+
 /// `navigator.doNotTrack` is outside the typed Navigator: '1' means on.
 bool _doNotTrack() {
   final value = (web.window.navigator as JSObject)['doNotTrack'];

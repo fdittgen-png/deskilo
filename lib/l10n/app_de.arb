@@ -8052,6 +8052,7 @@
   "directoryLocate": "Auf der Karte anzeigen",
   "directoryLocating": "Öffentliche Adresse wird gesucht…",
   "directoryLocationMissing": "Standort nicht verfügbar. Der Eigentümer kann genaue Koordinaten veröffentlichen.",
+  "directoryMapCredits": "Quellen der Karte",
   "directoryMapOpenFailed": "Die Karte konnte nicht geöffnet werden.",
   "directoryNoUpcoming": "Keine anstehenden Reservierungen",
   "directoryNothingToPin": "Keiner dieser Orte konnte auf der Karte platziert werden.",
@@ -12120,6 +12121,10 @@
   "financesNothingOwed": "Nichts zu zahlen — alles beglichen.",
   "@financesNothingOwed": {
     "description": "Me › Finances"
+  },
+  "financesNothingOwedAsMember": "Als Mitglied ist nichts zu zahlen.",
+  "@financesNothingOwedAsMember": {
+    "description": "Me › Finances, above open invoices billed to me as a customer"
   },
   "financesNothingPaid": "Noch keine beglichene Rechnung.",
   "@financesNothingPaid": {
@@ -18038,7 +18043,7 @@
   "meCalendarFeedOnce": "Kopieren Sie sie jetzt: Sie wird nur dieses eine Mal gezeigt.",
   "meCalendarFeedRevoke": "Adresse entfernen",
   "meCalendarFeedRotate": "Neue Adresse",
-  "meCalendarFeedRotateDesc": "Die aktuelle Adresse funktioniert nicht mehr: Abonnieren Sie mit der neuen erneut.",
+  "meCalendarFeedRotateDesc": "Mit einer neuen Adresse funktioniert diese nicht mehr.",
   "meCalendarFeedShowBusy": "Nur belegte Zeiten",
   "meCalendarFeedShowBusyDesc": "Ihr anderer Kalender zeigt, wann Sie belegt sind, und sonst nichts.",
   "meCalendarFeedShowFull": "Jeder Termin vollständig",

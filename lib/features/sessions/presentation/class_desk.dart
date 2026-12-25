@@ -45,6 +45,9 @@ abstract interface class ClassDesk {
   /// is told of none.
   ActivityWords? activityOf(WidgetRef ref, ClassOffer offer);
 
+  /// The hours of [offer] at its business, short enough for an entry of a list, where the reader's own clock shows others.
+  String? siteTimeOf(BuildContext context, WidgetRef ref, ClassOffer offer);
+
   /// Said in place of a board while there is no class to come.
   String nothing(BuildContext context, WidgetRef ref);
 
