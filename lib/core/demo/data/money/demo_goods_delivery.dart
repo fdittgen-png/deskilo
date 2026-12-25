@@ -173,8 +173,7 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     if (sold.isNotEmpty) {
       await _take(
         workspaceId,
-        id,
-        (source: GoodsDeliverySource.order, id: orderId),
+        (id: id, source: GoodsDeliverySource.order, sourceId: orderId),
         lines,
         extras,
         causes: {'goods_delivery': id},
@@ -235,8 +234,7 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     if (sold.isNotEmpty) {
       await _take(
         workspaceId,
-        id,
-        (source: source, id: sourceId),
+        (id: id, source: source, sourceId: sourceId),
         lines,
         extras,
         causes: {'invoice': invoice.id},
@@ -298,12 +296,11 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     ];
   }
 
-  /// Lets the goods of [lines] leave on the delivery [id] of the document [of] and keeps what left; [otherwise] sells them
+  /// Lets the goods of [lines] leave on the delivery [made] from its document and keeps what left; [otherwise] sells them
   /// where no stock follows them.
   Future<void> _take(
     String workspaceId,
-    String id,
-    ({GoodsDeliverySource source, String id}) of,
+    ({String id, GoodsDeliverySource source, String sourceId}) made,
     Map<String, ExactQuantity> lines,
     DeliveryExtras extras, {
     required Map<String, String> causes,
@@ -314,9 +311,9 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
       if (_goods() case final goods?) await otherwise(goods);
       return;
     }
-    final sold = [for (final l in _stockLines(workspaceId, of.source, of.id)) if (lines.containsKey(l.lineId)) l];
-    final took = await stock.take(id, sold, lines, extras: extras, today: _today, causes: causes);
-    final left = _left[of.id] ??= {};
+    final sold = [for (final l in _stockLines(workspaceId, made.source, made.sourceId)) if (lines.containsKey(l.lineId)) l];
+    final took = await stock.take(made.id, sold, lines, extras: extras, today: _today, causes: causes);
+    final left = _left[made.sourceId] ??= {};
     for (final MapEntry(:key, :value) in took.entries) {
       (left[key] ??= []).addAll(value);
     }
