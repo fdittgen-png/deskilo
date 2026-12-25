@@ -72,9 +72,18 @@ class _DirectoryMapState extends ConsumerState<DirectoryMap>
   /// How wide a place is on the map, and the selected one.
   static const _pinWidth = 132.0, _targetWidth = 168.0;
 
+  /// How much of the lower edge something else lies over: the cards of a
+  /// phone, its bar. What is brought into sight stays clear of it.
+  double get _covered => MediaQuery.paddingOf(context).bottom;
+
   /// Room around all the places in view: a pin stands over its place with
   /// half of its width on either side, and never under the camera buttons.
-  static const _around = EdgeInsets.fromLTRB(_pinWidth / 2, 64, _pinWidth / 2 + _clearOfControls, 32);
+  EdgeInsets get _around => EdgeInsets.fromLTRB(
+    _pinWidth / 2,
+    DirectoryMapPin.heightOf(context) + AppSpacing.sm,
+    _pinWidth / 2 + _clearOfControls,
+    _covered + 32,
+  );
 
   int _tileFailures = 0;
   bool _tilesFailed = false;
@@ -150,13 +159,20 @@ class _DirectoryMapState extends ConsumerState<DirectoryMap>
       ..forward();
   }
 
+  /// The middle of the map that puts [at] in the middle of what of the map
+  /// can be seen.
+  LatLng _middleFor(LatLng at, double zoom) {
+    final camera = _controller.camera;
+    return camera.unprojectAtZoom(camera.projectAtZoom(at, zoom) + Offset(0, _covered / 2), zoom);
+  }
+
   void _focus(List<_Point> points, PublicWorkspace? target,
       {bool animate = true}) {
     if (!_ready || points.isEmpty) return;
     final selected = points.where((p) => p.workspace == target).firstOrNull;
     if (selected != null || points.length == 1) {
       final point = (selected ?? points.first).location;
-      final at = LatLng(point.latitude, point.longitude);
+      final at = _middleFor(LatLng(point.latitude, point.longitude), _detailZoom);
       if (animate) {
         _glideTo(at, _detailZoom);
       } else {
@@ -209,8 +225,11 @@ class _DirectoryMapState extends ConsumerState<DirectoryMap>
         located.where((p) => p.workspace == target).firstOrNull?.location;
     if (!_ready || point == null) return;
     final at = LatLng(point.latitude, point.longitude);
-    final camera = _controller.camera;
-    if (!camera.visibleBounds.contains(at)) _glideTo(at, camera.zoom);
+    final camera = _controller.camera, size = camera.size;
+    final seen = Offset.zero & Size(size.width, size.height - _covered);
+    if (!seen.contains(camera.latLngToScreenOffset(at))) {
+      _glideTo(_middleFor(at, camera.zoom), camera.zoom);
+    }
   }
 
   /// A gesture of the person's own: the camera is theirs from now on, and
@@ -429,13 +448,14 @@ class _DirectoryMapState extends ConsumerState<DirectoryMap>
           options: MarkerClusterLayerOptions(
             // The pill is ~130 px wide: cluster before two of them overlap.
             maxClusterRadius: 120,
+            padding: _around,
             size: const Size(48, 48),
             markers: [
               for (final p in located)
                 Marker(
                   point: LatLng(p.location.latitude, p.location.longitude),
                   width: p.workspace == target ? _targetWidth : _pinWidth,
-                  height: p.workspace == target ? 66 : 56,
+                  height: DirectoryMapPin.heightOf(context),
                   alignment: Alignment.topCenter,
                   child: DirectoryMapPin(
                     key: ValueKey('directory-pin-${p.workspace.source}/${p.workspace.id}'),

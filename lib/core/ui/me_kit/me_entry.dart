@@ -61,10 +61,14 @@ class MeEntry extends StatelessWidget {
     this.open = false,
     this.strong = false,
     this.said,
+    this.titleLines,
     this.onTap,
   });
 
   final String title;
+
+  /// How many lines [title] may take where the entry has a fixed height; null for as many as it needs.
+  final int? titleLines;
 
   /// The colour of its business; null for what is of no business.
   final Color? hue;
@@ -169,7 +173,12 @@ class MeEntry extends StatelessWidget {
               Expanded(
                 child: ExcludeSemantics(
                   excluding: said != null,
-                  child: Text(title, style: strong ? name?.meSelected : name),
+                  child: Text(
+                    title,
+                    maxLines: titleLines,
+                    overflow: titleLines == null ? null : TextOverflow.ellipsis,
+                    style: strong ? name?.meSelected : name,
+                  ),
                 ),
               ),
               if (corner != null) ...[const SizedBox(width: MeSpace.s2), corner],

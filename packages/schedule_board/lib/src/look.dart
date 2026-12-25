@@ -62,6 +62,10 @@ class BoardLook extends ThemeExtension<BoardLook> {
 
   static const double _letters = 14;
 
+  /// The height of one line in [style], in the reader's size of text.
+  static double lineOf(BuildContext context, TextStyle? style) =>
+      MediaQuery.textScalerOf(context).scale(style?.fontSize ?? _letters) * (style?.height ?? 1.35);
+
   /// The width that the longest of [texts] needs in [style], on one line.
   static double widthOf(BuildContext context, TextStyle? style, Iterable<String> texts) {
     final painter = TextPainter(

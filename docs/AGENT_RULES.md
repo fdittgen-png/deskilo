@@ -747,6 +747,7 @@ It says nothing else, and it is the only thing that says it:
 | the row | trailing |
 |---|---|
 | pushes a route, opens a sheet or a dialog | `Icons.chevron_right` |
+| in Me: shows its value and is changed in the panel beside the page | nothing; there the chevron is kept for a row that leads to another page (`docs/design/ME_DESIGN_LANGUAGE.md` §7.1) |
 | leaves the app | `Icons.open_in_new` |
 | acts immediately — writes a file, fires a request | nothing; the subtitle says what happens |
 | is a switch | the switch |

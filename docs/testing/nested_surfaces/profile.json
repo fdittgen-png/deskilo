@@ -5,19 +5,17 @@
     "lib/features/profile/presentation/screens/privacy_screen.dart::showAppDialog>_EraseQuestion": 1,
     "lib/features/profile/presentation/screens/settings_screen.dart::showAppDialog>_StatusDialog": 1,
     "lib/features/profile/presentation/screens/settings_screen.dart::showAppDialog>inline": 2,
-    "lib/features/profile/presentation/widgets/account_settings_tiles.dart::showAppDialog>inline": 3,
     "lib/features/profile/presentation/widgets/account_settings_tiles.dart::showAppSheet>inline": 1,
     "lib/features/profile/presentation/widgets/app_receipt_form.dart::showAppFormSheet>inline": 1,
     "lib/features/profile/presentation/widgets/backend_candidate_form.dart::showAppSheet>inline": 1,
     "lib/features/profile/presentation/widgets/birthday_field.dart::showAppDatePicker>inline": 1,
-    "lib/features/profile/presentation/widgets/document_language_tile.dart::showAppDialog>_DocumentLanguageDialog": 1,
     "lib/features/profile/presentation/widgets/regional_formats_section.dart::showChoiceMenu>inline": 2,
     "lib/features/profile/presentation/widgets/rights_requests_tile.dart::showScopedFormSheet>inline": 1,
-    "lib/features/profile/presentation/widgets/rights_requests_tile.dart::showTask>_RightsRequestsSheet": 1,
-    "lib/features/profile/presentation/widgets/workspace_owners_sheet.dart::showAppSheet>inline": 1
+    "lib/features/profile/presentation/widgets/rights_requests_tile.dart::showTask>_RightsRequestsSheet": 1
   },
   "excluded": {
     "lib/features/profile/presentation/widgets/account_settings_tiles.dart::showSettingsDialog>inline": "the language, the theme and the navigation, opened from their rows: language_selection_test.dart, theme_selection_test.dart and navigation_selection_test.dart in test/features/profile choose in each",
+    "lib/features/profile/presentation/widgets/document_language_tile.dart::showSettingsDialog>_DocumentLanguageDialog": "the language of letters, opened from its row: test/features/profile/document_language_test.dart opens it on the page of Me and on the old one, chooses a language and reads a refusal",
     "lib/features/profile/presentation/widgets/workspace_owners_sheet.dart::showAppSheet>_OwnersSheet": "opened from a business of the installation: test/features/profile/platform_owner_screen_test.dart reads the owners, copies an address and puts it away"
   }
 }

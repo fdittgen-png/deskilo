@@ -26289,7 +26289,7 @@ abstract class AppLocalizations {
   /// an erasure preview, under what is kept: one fixed sentence, said to everyone, whether or not the space keeps a client record of the person
   ///
   /// In en, this message translates to:
-  /// **'The space keeps what it must keep by its own duty'**
+  /// **'The business keeps what it must keep by its own duty'**
   String get erasureStoreClientRecords;
 
   /// #1915 rights requests: erasureStoreDeviceCaches
@@ -62156,7 +62156,7 @@ abstract class AppLocalizations {
   /// #937 platform owner: profilesAllWorkspaces
   ///
   /// In en, this message translates to:
-  /// **'Every workspace (platform owner)'**
+  /// **'Every business (platform owner)'**
   String get profilesAllWorkspaces;
 
   /// #937 platform owner: profilesCopyEmail
@@ -106543,7 +106543,7 @@ abstract class AppLocalizations {
   /// #1288 custom fields: workspaceFieldsSaveFailed
   ///
   /// In en, this message translates to:
-  /// **'Your answers to this space\'s questions were not saved. Your other details were.'**
+  /// **'Your answers to this business\'s questions were not saved. Your other details were.'**
   String get workspaceFieldsSaveFailed;
 
   /// #1288 custom fields: workspaceFieldsTitle

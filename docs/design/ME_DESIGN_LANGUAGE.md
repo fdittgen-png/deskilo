@@ -284,6 +284,7 @@ The workspace kit is not used inside Me: no `RecordsTable`, no `KitCard`, no `pa
 - **A tap on an entry opens what it is about**: a conversation, a document, a date, a place. It never does something. What is done has a button.
 - Me leads into a business in one way only: the entry or the panel names the business and opens its page there, in the business's own look.
 - A page over another page has its way back at the start of the head. Esc closes what opened last.
+- A row that leads to another page ends in a chevron, and one that leaves the app in the sign for that. A row that shows its value and is changed in the panel has neither: the chevron says "another page" and nothing else.
 
 ### 7.2 Direct manipulation
 | Gesture | Where | Keyboard / menu equivalent |

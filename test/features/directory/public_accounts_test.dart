@@ -350,9 +350,9 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('Run by a person'), findsOneWidget);
+      final told = find.descendant(of: find.byType(PublicWorkspaceView), matching: find.byType(ListView));
       await tester.scrollUntilVisible(find.text('Alice'), 200,
-          scrollable: find.descendant(of: find.byType(PublicWorkspaceView),
-              matching: find.byType(Scrollable)).first);
+          scrollable: find.descendant(of: told, matching: find.byType(Scrollable)).first);
       expect(find.text('Alice'), findsOneWidget);
       expect(find.text('Owner'), findsOneWidget);
     },

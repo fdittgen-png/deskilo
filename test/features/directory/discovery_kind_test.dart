@@ -75,7 +75,7 @@ Future<void> _pumpDiscover(
 }
 
 bool _chosen(WidgetTester tester, String key) =>
-    tester.widget<ChoiceChip>(find.byKey(ValueKey(key))).selected;
+    tester.widget<RawChip>(find.byKey(ValueKey(key))).selected;
 
 void main() {
   test('page 1 holds coworking only; choosing Practices starts a new listing '
@@ -121,6 +121,9 @@ void main() {
     expect(find.text('Cabinet Garrigue'), findsNothing);
     expect(find.textContaining('found'), findsNothing, reason: 'no counts');
 
+    // the kinds stand on one line, which a finger moves sideways
+    await tester.ensureVisible(find.byKey(const ValueKey('directory-kind-practice')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('directory-kind-practice')));
     await tester.pumpAndSettle();
     expect(find.text('Cabinet Garrigue'), findsOneWidget);

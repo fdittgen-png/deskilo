@@ -17247,7 +17247,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get erasureStoreClientRecords =>
-      'Der Bereich behält, was er aus eigener Pflicht aufbewahren muss';
+      'Der Betrieb behält, was er aus eigener Pflicht aufbewahren muss';
 
   @override
   String get erasureStoreDeviceCaches =>
@@ -40521,8 +40521,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get profilesAdd => 'Profil hinzufügen';
 
   @override
-  String get profilesAllWorkspaces =>
-      'Alle Arbeitsbereiche (Plattformbetreiber)';
+  String get profilesAllWorkspaces => 'Alle Betriebe (Plattformbetreiber)';
 
   @override
   String get profilesCopyEmail => 'E-Mail kopieren';
@@ -69443,7 +69442,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get workspaceFieldsSaveFailed =>
-      'Ihre Antworten auf die Fragen dieses Bereichs wurden nicht gespeichert. Ihre übrigen Angaben schon.';
+      'Ihre Antworten auf die Fragen dieses Betriebs wurden nicht gespeichert. Ihre übrigen Angaben schon.';
 
   @override
   String workspaceFieldsTitle(String workspace) {

@@ -87,12 +87,15 @@ abstract final class TaskSurfaceMetrics {
   static const Duration exit = Duration(milliseconds: 200);
 }
 
-/// The container a task of [size] takes in a window of [windowClass].
-_TaskContainer _containerFor(TaskSize size, WindowClass windowClass) =>
-    switch (windowClass) {
+/// The container a task of [size] takes in the window of [context]. In Me a task comes from below wherever there is no room
+/// for the panel at the side, as everything does that opens there.
+_TaskContainer _containerFor(TaskSize size, BuildContext context) =>
+    switch (WindowClass.of(context)) {
       WindowClass.compact when size == TaskSize.review || size == TaskSize.question => _TaskContainer.page,
       _ when size == TaskSize.review => _TaskContainer.widePanel,
       WindowClass.compact => _TaskContainer.sheet,
+      WindowClass.medium when size == TaskSize.standard && Theme.of(context).extension<MeTokens>() != null =>
+        _TaskContainer.sheet,
       WindowClass.medium => _TaskContainer.dialog,
       _ => switch (size) {
         TaskSize.short || TaskSize.wide || TaskSize.question => _TaskContainer.dialog,
@@ -175,7 +178,7 @@ Future<T?> _pushTask<T>(
     builder: builder,
     barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
     themes: InheritedTheme.capture(from: context, to: navigator.context),
-    container: _containerFor(size, WindowClass.of(context)),
+    container: _containerFor(size, context),
   );
   if (sessionKey != null) {
     _openTasks[sessionKey] = route;
@@ -315,7 +318,7 @@ class _TaskPresenterState extends State<_TaskPresenter> {
 
   @override
   Widget build(BuildContext context) {
-    final container = _containerFor(_route.size, WindowClass.of(context));
+    final container = _containerFor(_route.size, context);
     _follow(container);
     final body = KeyedSubtree(
       key: _bodyKey,

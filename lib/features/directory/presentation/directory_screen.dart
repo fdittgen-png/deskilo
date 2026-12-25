@@ -30,6 +30,7 @@ import 'directory_pages.dart';
 import 'discovery_list_view.dart';
 import 'discovery_map_view.dart';
 import 'discovery_narrowing.dart';
+import 'discovery_nothing.dart';
 import 'discovery_notices.dart';
 import 'discovery_split.dart';
 import 'map_disclosure_dialog.dart';
@@ -210,11 +211,17 @@ class _DirectoryState extends ConsumerState<DirectoryScreen> {
         selected: _selected,
         onView: _open,
         onLocate: _locate,
-        onClear: _clear,
-        onAllKinds: () => _chooseKind(null),
-        onClearFacets: () => _chooseFacets(const [], const []),
+        nothing: _nothing(),
         revealSelected: beside,
       );
+
+  Widget _nothing() => DiscoveryNothing(
+    filter: _filter,
+    savedOnly: discoverSaved(ref).only,
+    onClear: _clear,
+    onAllKinds: () => _chooseKind(null),
+    onClearFacets: () => _chooseFacets(const [], const []),
+  );
 
   /// Wide enough for both: the whole loaded list beside the map, 53:47.
   /// A place selected in either pane is the selection of both.
@@ -276,6 +283,7 @@ class _DirectoryState extends ConsumerState<DirectoryScreen> {
               onSelect: _select,
               onOpen: _open,
               onRetry: _askAgain,
+              nothing: _nothing(),
             ),
     );
   }

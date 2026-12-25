@@ -117,9 +117,12 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('finances-tabs')), findsOneWidget);
       expect(
-        find.byKey(const ValueKey('my-finances-finances-workspace-filter')),
+        find.byKey(const ValueKey('finances-filter-all')),
         findsNothing,
+        reason: 'one business: nothing to narrow by',
       );
+      await tester.tap(find.byKey(const ValueKey('finances-page-more')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('personal-invoice-process')));
       await tester.pumpAndSettle();
       expect(

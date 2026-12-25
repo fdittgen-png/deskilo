@@ -9483,7 +9483,7 @@
   "@erasureStoreBackups": {
     "description": "#1915 rights requests: erasureStoreBackups"
   },
-  "erasureStoreClientRecords": "L’espace conserve ce qu’il doit conserver par obligation propre",
+  "erasureStoreClientRecords": "L’entreprise conserve ce qu’elle doit conserver par obligation propre",
   "erasureStoreDeviceCaches": "Copies sur vos appareils — effacées à la déconnexion de chacun",
   "@erasureStoreDeviceCaches": {
     "description": "#1915 rights requests: erasureStoreDeviceCaches"
@@ -21658,7 +21658,7 @@
   "profileStatusTitle": "Statut",
   "profilesActive": "Profil actif",
   "profilesAdd": "Ajouter un profil",
-  "profilesAllWorkspaces": "Tous les espaces (opérateur de la plateforme)",
+  "profilesAllWorkspaces": "Toutes les entreprises (opérateur de la plateforme)",
   "@profilesAllWorkspaces": {
     "description": "#937 platform owner: profilesAllWorkspaces"
   },
@@ -37567,7 +37567,7 @@
   "@workspaceFieldsPersonalNote": {
     "description": "#1912 custom fields: every answer is personal data"
   },
-  "workspaceFieldsSaveFailed": "Vos réponses aux questions de cet espace n'ont pas été enregistrées. Le reste de vos informations, si.",
+  "workspaceFieldsSaveFailed": "Vos réponses aux questions de cette entreprise n'ont pas été enregistrées. Le reste de vos informations, si.",
   "@workspaceFieldsSaveFailed": {
     "description": "#1288 custom fields: workspaceFieldsSaveFailed"
   },

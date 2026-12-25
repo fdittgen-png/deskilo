@@ -7,7 +7,6 @@
     "lib/core/ui/kit/choice_menu.dart::showChoiceMenu>inline": 1,
     "lib/core/ui/kit/row_menu.dart::showMenu>inline": 1,
     "lib/core/ui/lock_confirm.dart::showAppDialog>inline": 1,
-    "lib/core/ui/me_kit/me_command_bar.dart::showAppDialog>_Bar": 1,
     "lib/core/ui/unsaved_changes_guard.dart::showAppDialog>inline": 1,
     "lib/core/ui/wizard_navigation.dart::showAppDialog>inline": 1
   },

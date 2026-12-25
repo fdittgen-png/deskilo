@@ -62,6 +62,9 @@ signed-out on  /mcp/confirm/:id -> /auth
 signed-out on  /me -> /auth
 signed-out on  /me/account -> /auth
 signed-out on  /me/account/connections -> /auth
+signed-out on  /me/account/linked -> /auth
+signed-out on  /me/account/personal -> /auth
+signed-out on  /me/account/privacy -> /auth
 signed-out on  /me/calendar -> /auth
 signed-out on  /me/data -> /auth
 signed-out on  /me/discover -> /auth
@@ -300,6 +303,9 @@ signed-out off /mcp/confirm/:id -> /auth
 signed-out off /me -> /auth
 signed-out off /me/account -> /auth
 signed-out off /me/account/connections -> /auth
+signed-out off /me/account/linked -> /auth
+signed-out off /me/account/personal -> /auth
+signed-out off /me/account/privacy -> /auth
 signed-out off /me/calendar -> /auth
 signed-out off /me/data -> /auth
 signed-out off /me/discover -> /auth
@@ -538,6 +544,9 @@ no-space on  /mcp/confirm/:id -> (open)
 no-space on  /me -> (open)
 no-space on  /me/account -> /me
 no-space on  /me/account/connections -> /connections
+no-space on  /me/account/linked -> /linked-accounts
+no-space on  /me/account/personal -> /me
+no-space on  /me/account/privacy -> /privacy
 no-space on  /me/calendar -> (open)
 no-space on  /me/data -> /account-activity
 no-space on  /me/discover -> /me
@@ -776,6 +785,9 @@ no-space off /mcp/confirm/:id -> (open)
 no-space off /me -> (open)
 no-space off /me/account -> /me
 no-space off /me/account/connections -> /connections
+no-space off /me/account/linked -> /linked-accounts
+no-space off /me/account/personal -> /me
+no-space off /me/account/privacy -> /privacy
 no-space off /me/calendar -> (open)
 no-space off /me/data -> /account-activity
 no-space off /me/discover -> /me
@@ -1014,6 +1026,9 @@ member on  /mcp/confirm/:id -> (open)
 member on  /me -> (open)
 member on  /me/account -> /me
 member on  /me/account/connections -> /connections
+member on  /me/account/linked -> /linked-accounts
+member on  /me/account/personal -> /settings/personal-info
+member on  /me/account/privacy -> /privacy
 member on  /me/calendar -> (open)
 member on  /me/data -> /account-activity
 member on  /me/discover -> /me
@@ -1252,6 +1267,9 @@ member off /mcp/confirm/:id -> (open)
 member off /me -> (open)
 member off /me/account -> /me
 member off /me/account/connections -> /connections
+member off /me/account/linked -> /linked-accounts
+member off /me/account/personal -> /settings
+member off /me/account/privacy -> /privacy
 member off /me/calendar -> (open)
 member off /me/data -> /account-activity
 member off /me/discover -> /me
@@ -1490,6 +1508,9 @@ admin on  /mcp/confirm/:id -> (open)
 admin on  /me -> (open)
 admin on  /me/account -> /me
 admin on  /me/account/connections -> /connections
+admin on  /me/account/linked -> /linked-accounts
+admin on  /me/account/personal -> /settings/personal-info
+admin on  /me/account/privacy -> /privacy
 admin on  /me/calendar -> (open)
 admin on  /me/data -> /account-activity
 admin on  /me/discover -> /me
@@ -1729,6 +1750,9 @@ admin off /mcp/confirm/:id -> (open)
 admin off /me -> (open)
 admin off /me/account -> /me
 admin off /me/account/connections -> /connections
+admin off /me/account/linked -> /linked-accounts
+admin off /me/account/personal -> /settings
+admin off /me/account/privacy -> /privacy
 admin off /me/calendar -> (open)
 admin off /me/data -> /account-activity
 admin off /me/discover -> /me
@@ -1967,6 +1991,9 @@ owner on  /mcp/confirm/:id -> (open)
 owner on  /me -> (open)
 owner on  /me/account -> /me
 owner on  /me/account/connections -> /connections
+owner on  /me/account/linked -> /linked-accounts
+owner on  /me/account/personal -> /settings/personal-info
+owner on  /me/account/privacy -> /privacy
 owner on  /me/calendar -> (open)
 owner on  /me/data -> /account-activity
 owner on  /me/discover -> /me
@@ -2206,6 +2233,9 @@ owner off /mcp/confirm/:id -> (open)
 owner off /me -> (open)
 owner off /me/account -> /me
 owner off /me/account/connections -> /connections
+owner off /me/account/linked -> /linked-accounts
+owner off /me/account/personal -> /settings
+owner off /me/account/privacy -> /privacy
 owner off /me/calendar -> (open)
 owner off /me/data -> /account-activity
 owner off /me/discover -> /me

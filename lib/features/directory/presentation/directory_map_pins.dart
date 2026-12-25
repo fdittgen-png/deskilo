@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
-import 'package:schedule_board/schedule_board.dart' show TileShape;
+import 'package:schedule_board/schedule_board.dart' show BoardLook, TileShape;
 
 import '../../../core/ui/me_kit/me_tokens.dart';
 
@@ -19,6 +19,13 @@ class DirectoryMapPin extends StatelessWidget {
   final Color hue;
   final bool selected;
   final VoidCallback onTap;
+
+  /// How tall it is with its tail, in the reader's letters.
+  static double heightOf(BuildContext context) =>
+      BoardLook.lineOf(context, Theme.of(context).textTheme.labelLarge).ceilToDouble() +
+      2 * MeSpace.s2 +
+      MeSpace.s5 +
+      MeSpace.hair;
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +49,8 @@ class DirectoryMapPin extends StatelessWidget {
       button: true,
       selected: selected,
       child: Column(
-        mainAxisSize: MainAxisSize.min,
+        // the tail ends at the place, however tall the letters are
+        mainAxisAlignment: MainAxisAlignment.end,
         children: [
           DecoratedBox(
             decoration: BoxDecoration(

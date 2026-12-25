@@ -225,7 +225,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         find.text(
-          'This erases your data in Test Space only. Your other spaces and '
+          'This erases your data in Test Space only. Other businesses and '
           'other installations keep their own records.',
         ),
         findsOneWidget,

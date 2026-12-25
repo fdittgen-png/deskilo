@@ -68,6 +68,20 @@ void main() {
     });
   }
 
+  for (final width in const [390.0, 700.0]) {
+    testWidgets('at ${width.round()}, where no panel has room beside the page, a setting of Me comes from below', (
+      tester,
+    ) async {
+      await pumpInMe(tester, _choice(), width: width);
+      await _ask(tester);
+      expect(find.byKey(const ValueKey('task-sheet')), findsOneWidget);
+      expect(find.byType(Dialog), findsNothing);
+      await tester.tap(find.text('Dark'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('task-sheet')), findsNothing);
+    });
+  }
+
   testWidgets('in Me what was typed is asked about before it is lost', (tester) async {
     final typed = TextEditingController();
     addTearDown(typed.dispose);

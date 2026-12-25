@@ -22787,7 +22787,7 @@
   "@erasureStoreBackups": {
     "description": "#1915 rights requests: erasureStoreBackups"
   },
-  "erasureStoreClientRecords": "The space keeps what it must keep by its own duty",
+  "erasureStoreClientRecords": "The business keeps what it must keep by its own duty",
   "@erasureStoreClientRecords": {
     "description": "an erasure preview, under what is kept: one fixed sentence, said to everyone, whether or not the space keeps a client record of the person"
   },
@@ -53260,7 +53260,7 @@
   "@profilesAdd": {
     "description": "FAB opening create/join to add another membership"
   },
-  "profilesAllWorkspaces": "Every workspace (platform owner)",
+  "profilesAllWorkspaces": "Every business (platform owner)",
   "@profilesAllWorkspaces": {
     "description": "#937 platform owner: profilesAllWorkspaces"
   },
@@ -90026,7 +90026,7 @@
   "@workspaceFieldsPersonalNote": {
     "description": "#1912 custom fields: every answer is personal data"
   },
-  "workspaceFieldsSaveFailed": "Your answers to this space's questions were not saved. Your other details were.",
+  "workspaceFieldsSaveFailed": "Your answers to this business's questions were not saved. Your other details were.",
   "@workspaceFieldsSaveFailed": {
     "description": "#1288 custom fields: workspaceFieldsSaveFailed"
   },

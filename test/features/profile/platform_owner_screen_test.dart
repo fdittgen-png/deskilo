@@ -6,6 +6,7 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/features/profile/presentation/screens/profiles_screen.dart';
 import 'package:deskilo/features/workspace/domain/workspace_overview.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -58,6 +59,15 @@ Future<FakeWorkspaceRepository> pumpProfiles(
 final _section = find.byKey(const ValueKey('profiles-platform-section'));
 final _foreign = find.byKey(const ValueKey('platform-workspace-ws-9'));
 
+/// Asks who owns the greyed-out workspace.
+Future<void> _askOwners(WidgetTester tester) async {
+  // the platform's section stands under the person's own workspaces
+  await tester.ensureVisible(_foreign);
+  await tester.pumpAndSettle();
+  await tester.tap(_foreign);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   _pairing();
 
@@ -75,11 +85,7 @@ void main() {
     await tester.tap(_section);
     await tester.pumpAndSettle();
     expect(_foreign, findsOneWidget);
-    // the platform's section stands under the person's own workspaces
-    await tester.ensureVisible(_foreign);
-    await tester.pumpAndSettle();
-    await tester.tap(_foreign);
-    await tester.pumpAndSettle();
+    await _askOwners(tester);
     expect(find.text('Owners of Foreign Hub'), findsOneWidget);
   });
 
@@ -97,15 +103,53 @@ void main() {
   testWidgets('tapping a greyed-out workspace names its owners with their '
       'e-mail, and the read is logged', (tester) async {
     final workspace = await pumpProfiles(tester, platformOwner: true);
-    // the platform's section stands under the person's own workspaces
-    await tester.ensureVisible(_foreign);
-    await tester.pumpAndSettle();
-    await tester.tap(_foreign);
-    await tester.pumpAndSettle();
+    await _askOwners(tester);
     expect(find.text('Owners of Foreign Hub'), findsOneWidget);
     expect(find.text('Mathieu'), findsOneWidget);
     expect(find.text('m@x.fr'), findsOneWidget);
     expect(workspace.ownerReads, ['ws-9']);
+  });
+
+  testWidgets('an owner\'s e-mail is copied from the sheet, which is put away '
+      'with its own close', (tester) async {
+    String? copied;
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData') {
+        copied = (call.arguments as Map)['text'] as String?;
+      }
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+    await pumpProfiles(tester, platformOwner: true);
+    await _askOwners(tester);
+    await tester.tap(
+      find.byKey(const ValueKey('workspace-owner-copy-email-o-1')),
+    );
+    await tester.pump();
+    expect(copied, 'm@x.fr');
+    expect(find.text('E-mail copied.'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('workspace-owners-close')));
+    await tester.pumpAndSettle();
+    expect(find.text('Owners of Foreign Hub'), findsNothing);
+  });
+
+  testWidgets('owners that could not be read are never said to be none, and '
+      'are read again when asked', (tester) async {
+    final workspace = await pumpProfiles(tester, platformOwner: true);
+    workspace.platformOwner = false; // the server refuses this read
+    await _askOwners(tester);
+    expect(find.byKey(const ValueKey('read-failure')), findsOneWidget);
+    expect(find.text('No owner.'), findsNothing);
+
+    workspace.platformOwner = true;
+    await tester.tap(find.text('Try again'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('read-failure')), findsNothing);
+    expect(find.text('Mathieu'), findsOneWidget);
   });
 }
 

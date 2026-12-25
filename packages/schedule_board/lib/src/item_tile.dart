@@ -69,10 +69,7 @@ class ItemTile extends StatelessWidget {
       );
 
   /// The height of one line, for a view that has to leave room for it.
-  static double lineHeight(BuildContext context) {
-    final style = _style(context);
-    return MediaQuery.textScalerOf(context).scale(style.fontSize ?? 12) * (style.height ?? 1.35);
-  }
+  static double lineHeight(BuildContext context) => BoardLook.lineOf(context, _style(context));
 
   /// The height of a tile with one line, and the space under it.
   static double lineExtent(BuildContext context) => lineHeight(context) + 8;

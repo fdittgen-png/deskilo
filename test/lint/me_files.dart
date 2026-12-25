@@ -33,6 +33,7 @@ const List<String> meHanded = [
   'lib/features/directory/presentation/discovery_list_view.dart',
   'lib/features/directory/presentation/discovery_map_view.dart',
   'lib/features/directory/presentation/discovery_narrowing.dart',
+  'lib/features/directory/presentation/discovery_nothing.dart',
   'lib/features/directory/presentation/discovery_notices.dart',
   'lib/features/directory/presentation/place_look.dart',
   'lib/features/directory/presentation/public_profile_facts.dart',

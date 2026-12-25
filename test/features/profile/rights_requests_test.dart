@@ -144,7 +144,7 @@ void main() {
         home: Scaffold(body: ErasurePreviewView(preview: preview)),
       ),
     );
-    expect(find.textContaining('Your answers to the space'), findsOneWidget);
+    expect(find.textContaining("Your answers to the business's questions"), findsOneWidget);
     expect(
       find.textContaining('Messages you sent'),
       findsNothing,

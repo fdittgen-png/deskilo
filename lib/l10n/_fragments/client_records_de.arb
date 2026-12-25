@@ -76,5 +76,5 @@
   "clientRecordExportKept": "Der Grund wird mit dem Export aufbewahrt, und der Kunde kann ihn im Export seiner eigenen Daten lesen.",
   "clientRecordExportNotReached": "Es wurde keine Datei erstellt: Die Antwort kam nicht an. Exportieren Sie erneut: Es bleibt ein einziger Export.",
   "clientRecordExportNotDelivered": "Die Datei wurde weder gespeichert noch übergeben. Exportieren Sie erneut, um sie zu erhalten: Es bleibt ein einziger Export.",
-  "erasureStoreClientRecords": "Der Bereich behält, was er aus eigener Pflicht aufbewahren muss"
+  "erasureStoreClientRecords": "Der Betrieb behält, was er aus eigener Pflicht aufbewahren muss"
 }

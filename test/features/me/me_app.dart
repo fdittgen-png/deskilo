@@ -174,17 +174,6 @@ Future<void> openMoreSharing(WidgetTester tester) async {
   );
 }
 
-/// #4921 S5 -- whether the pill [key] of a Me dial is the chosen one.
+/// #4921 S5 -- whether the chip [key] of a Me dial is the chosen one.
 bool dialChosen(WidgetTester tester, String key) =>
-    tester
-        .widget<Semantics>(
-          find
-              .descendant(
-                of: find.byKey(ValueKey(key)),
-                matching: find.byType(Semantics),
-              )
-              .first,
-        )
-        .properties
-        .selected ==
-    true;
+    tester.widget<RawChip>(find.byKey(ValueKey(key))).selected;

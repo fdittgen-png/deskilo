@@ -5,9 +5,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/ui/me_kit/me_card.dart';
+import '../../../core/ui/me_kit/me_page.dart';
 import '../../../core/ui/me_kit/me_says.dart';
-import '../../../core/ui/me_kit/me_tokens.dart';
 import '../domain/discovery_paging.dart';
 import '../domain/public_workspace.dart';
 import 'directory_carousel.dart';
@@ -22,6 +21,7 @@ class DiscoveryMapView extends StatelessWidget {
     required this.onSelect,
     required this.onOpen,
     required this.onRetry,
+    required this.nothing,
   });
 
   final Widget map;
@@ -34,9 +34,12 @@ class DiscoveryMapView extends StatelessWidget {
   final ValueChanged<PublicWorkspace> onOpen;
   final VoidCallback onRetry;
 
+  /// What is said where there is no place to show: the list's own words, at the place they have in the list.
+  final Widget nothing;
+
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
+    final l10n = context.l10n, media = MediaQuery.of(context);
     // the list says it under the places of the source; here there is no such place
     final failed = [
       for (final origin in results.unavailable)
@@ -54,30 +57,35 @@ class DiscoveryMapView extends StatelessWidget {
             onAction: onRetry,
           ),
         Expanded(
-          child: Stack(
-            children: [
-              Positioned.fill(child: map),
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                child: SafeArea(
-                  top: false,
-                  child: places.isEmpty
-                      ? Padding(
-                          padding: const EdgeInsets.all(MeSpace.s4),
-                          child: MeCard(child: Text(l10n.discoveryStartTitle)),
-                        )
-                      : DirectoryCarousel(
+          child: places.isEmpty
+              ? ListView(padding: MePage.listPadding(context), children: [nothing])
+              : Stack(
+                  children: [
+                    Positioned.fill(
+                      // the cards cover the map as the bar of a phone does: it keeps its places and its credits clear of them
+                      child: MediaQuery(
+                        data: media.copyWith(
+                          padding: media.padding + EdgeInsets.only(bottom: DirectoryCarousel.heightOf(context)),
+                        ),
+                        child: map,
+                      ),
+                    ),
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      child: SafeArea(
+                        top: false,
+                        child: DirectoryCarousel(
                           workspaces: places,
                           selected: selected,
                           onSelect: onSelect,
                           onOpen: onOpen,
                         ),
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-            ],
-          ),
         ),
       ],
     );

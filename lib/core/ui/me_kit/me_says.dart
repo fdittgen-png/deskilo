@@ -3,7 +3,7 @@
 // What a page of Me says between its things: the day they belong to, what a person has to know before they read on, and
 // that there is nothing here.
 import 'package:flutter/material.dart';
-import 'package:schedule_board/schedule_board.dart' show TileShape, WordsAndButton;
+import 'package:schedule_board/schedule_board.dart' show BoardLook, TileShape, WordsAndButton;
 
 import 'me_tokens.dart';
 
@@ -114,9 +114,8 @@ class MeSignLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = DefaultTextStyle.of(context).style;
     // as tall as a line of the words, so that the sign stands in the middle of the first of them
-    final line = MediaQuery.textScalerOf(context).scale(style.fontSize ?? MeSpace.s4) * (style.height ?? 1);
+    final line = BoardLook.lineOf(context, DefaultTextStyle.of(context).style);
     return Padding(
       padding: const EdgeInsets.only(top: MeSpace.hair),
       child: Row(

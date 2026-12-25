@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
+import 'package:schedule_board/schedule_board.dart' show BoardLook;
 
 import '../../../core/ui/me_kit/me_entry.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
@@ -25,6 +26,16 @@ class DirectoryCarousel extends StatefulWidget {
   final PublicWorkspace? selected;
   final ValueChanged<PublicWorkspace> onSelect;
   final ValueChanged<PublicWorkspace> onOpen;
+
+  /// How many lines a name and an address have.
+  static const int _lines = 2;
+
+  /// How tall the cards are in the reader's letters: the lines of a name and of an address, and the room around them.
+  static double heightOf(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return _lines * (BoardLook.lineOf(context, text.bodyLarge) + BoardLook.lineOf(context, text.bodySmall)) +
+        MeSpace.s10;
+  }
 
   @override
   State<DirectoryCarousel> createState() => _DirectoryCarouselState();
@@ -62,15 +73,12 @@ class _DirectoryCarouselState extends State<DirectoryCarousel> {
     super.dispose();
   }
 
-  /// How tall a card is, at the reader's normal size: a name and two lines of an address.
-  static const double _height = 104;
-
   @override
   Widget build(BuildContext context) {
     if (widget.workspaces.isEmpty) return const SizedBox.shrink();
     final t = MeTokens.of(context);
     return SizedBox(
-      height: MediaQuery.textScalerOf(context).scale(_height),
+      height: DirectoryCarousel.heightOf(context),
       child: PageView.builder(
         key: const ValueKey('directory-carousel'),
         controller: _pages,
@@ -91,11 +99,12 @@ class _DirectoryCarouselState extends State<DirectoryCarousel> {
                 child: MeEntry(
                   key: ValueKey('directory-card-$id'),
                   title: place.name,
+                  titleLines: DirectoryCarousel._lines,
                   hue: placeHueOf(context, place),
                   face: PlaceFace(place, keys: 'directory-card-picture-$id', size: MeLayout.faceSize),
                   corner: WorkspaceFeedback(workspace: place),
                   lines: [
-                    if (address.isNotEmpty) Text(address, maxLines: 2, overflow: TextOverflow.ellipsis),
+                    if (address.isNotEmpty) Text(address, maxLines: DirectoryCarousel._lines, overflow: TextOverflow.ellipsis),
                   ],
                   onTap: () => widget.onOpen(place),
                 ),

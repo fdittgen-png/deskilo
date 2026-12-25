@@ -42,6 +42,7 @@ import '../helpers/screens/money_faces.dart' show openInvoice, pumpFaces;
 import '../helpers/screens/onboarding_flow.dart' show pumpWithoutWorkspace;
 import '../helpers/screens/reserve_hub.dart' show pumpHub, seatCenter;
 import '../helpers/screens/studio_in_me.dart' show pumpStudioInMe, showInClasses;
+import 'experience_guards.dart' show loadSheetFonts;
 
 /// Counts the taps a path costs.
 ///
@@ -83,6 +84,11 @@ void main() {
   // says what it is counting.
   const bookingBudget = 2;
   const decisionBudget = 1;
+
+  // The taps are counted in the app's own letters: those of a test are
+  // twice as wide, and put a button behind the three dots of a narrow page
+  // that stands in sight for a member.
+  setUpAll(() => loadSheetFonts(always: true));
 
   testWidgets('app open to booked: the member takes the default window '
       'and taps the seat', (tester) async {

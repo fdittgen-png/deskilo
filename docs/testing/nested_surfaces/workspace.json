@@ -1,6 +1,5 @@
 {
   "debt": {
-    "lib/features/workspace/presentation/member_admin/member_home_site_actions.dart::showAppDialog>inline": 1,
     "lib/features/workspace/presentation/member_admin/member_limit_actions.dart::showAppDialog>inline": 2,
     "lib/features/workspace/presentation/member_admin/member_radio_dialog.dart::showAppDialog>inline": 1,
     "lib/features/workspace/presentation/member_customer_capacity.dart::showAppDialog>inline": 1,
@@ -72,6 +71,7 @@
     "lib/features/workspace/presentation/widgets/workbook_export_dialog.dart::showAppDialog>_WorkbookExportDialog": 1
   },
   "excluded": {
+    "lib/features/workspace/presentation/member_admin/member_home_site_actions.dart::showSettingsDialog>inline": "the home site, opened from the site a profile names: test/features/profile/profiles_site_test.dart opens it on both pages of the businesses and switches it",
     "lib/features/workspace/presentation/widgets/bi_toolbar.dart::showAppDialog>_CardsDialog": "private to the toolbar and opened by its button: test/features/workspace/bi_default_analyses_test.dart opens it, chooses the analyses and goes back to the standard"
   }
 }

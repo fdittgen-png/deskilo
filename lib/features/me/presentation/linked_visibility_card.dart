@@ -23,6 +23,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../../core/ui/me_kit/me_menu.dart';
+import '../../../core/ui/me_kit/me_source_chip.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../core/ui/row_sign.dart';
 import '../../../core/ui/server_label.dart';
@@ -61,15 +62,14 @@ class LinkedVisibilityCard extends ConsumerWidget {
           if (sources.length > 1)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-              child: Wrap(
-                spacing: AppSpacing.sm,
+              child: MeChips(
                 children: [
                   for (final source in sources)
-                    ChoiceChip(
-                      key: ValueKey('legacy-account-${source.endpoint.host}'),
-                      label: Text(serverLabel(words, source.endpoint.url)),
+                    MeSourceChip(
+                      chipKey: ValueKey('legacy-account-${source.endpoint.host}'),
+                      label: serverLabel(words, source.endpoint.url),
                       selected: source.endpoint.url == shown,
-                      onSelected: (_) => _switchTo(
+                      onSelected: () => _switchTo(
                           context, ref, draft, shown, source.endpoint.url),
                     ),
                 ],

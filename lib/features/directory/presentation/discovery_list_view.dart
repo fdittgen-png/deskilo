@@ -10,7 +10,6 @@ import '../../../core/ui/me_kit/me_page.dart';
 import '../../../core/ui/me_kit/me_says.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../core/ui/motion.dart';
-import '../../workspace/presentation/business_kind_names.dart';
 import '../domain/discovery_paging.dart';
 import '../domain/public_workspace.dart';
 import '../providers/discovery_listing_providers.dart';
@@ -37,9 +36,7 @@ class DiscoveryListView extends ConsumerStatefulWidget {
     required this.selected,
     required this.onView,
     required this.onLocate,
-    required this.onClear,
-    required this.onAllKinds,
-    required this.onClearFacets,
+    required this.nothing,
     this.revealSelected = false,
   });
 
@@ -49,14 +46,8 @@ class DiscoveryListView extends ConsumerStatefulWidget {
   final PublicWorkspace? selected;
   final ValueChanged<PublicWorkspace> onView, onLocate;
 
-  /// Empties the search: the way out of a query with no result.
-  final VoidCallback onClear;
-
-  /// Drops the chosen kind: the way out of a kind with no result.
-  final VoidCallback onAllKinds;
-
-  /// #2832 — drops the facts asked for: the way out of a result with none.
-  final VoidCallback onClearFacets;
+  /// What is said where there is no place to show.
+  final Widget nothing;
   final bool revealSelected;
 
   @override
@@ -83,7 +74,6 @@ class _DiscoveryListState extends ConsumerState<DiscoveryListView> {
   /// build: how a card the list has not built yet is approached.
   var _selectedAt = -1, _shownRows = 0;
 
-  String get query => widget.filter.query;
   DiscoveryResults get results => widget.results;
 
   static bool _same(PublicWorkspace? a, PublicWorkspace? b) =>
@@ -200,64 +190,6 @@ class _DiscoveryListState extends ConsumerState<DiscoveryListView> {
     return results.moreSources ? _more('directory-portal-more-directories', l10n.portalMoreDirectories, more) : null;
   }
 
-  /// What an empty list says: no saved place, what to type before a search,
-  /// or what was looked for and the way to start over.
-  Widget _nothing({required bool savedOnly}) {
-    final l10n = context.l10n, typed = query.trim();
-    Widget way(String key, String label, VoidCallback onPressed) =>
-        // recorder-key-exempt: every way out is keyed by its caller
-        FilledButton.tonal(key: ValueKey(key), onPressed: onPressed, child: Text(label));
-    Widget clear() => way('directory-clear-search', l10n.discoveryClearSearch, widget.onClear);
-    if (savedOnly) {
-      return MeNothing(
-        key: const ValueKey('directory-empty-saved'),
-        icon: Icons.bookmark_border_rounded,
-        text: l10n.discoveryNoSaved,
-      );
-    }
-    // #2832 -- facts asked for and no business that answered publishes all of them: said as that (a directory that was not
-    // asked is the notice's), with the way back to every business
-    if (widget.filter.hasFacets) {
-      return MeNothing(
-        key: const ValueKey('directory-facet-no-match'),
-        icon: Icons.search_off_rounded,
-        text: l10n.discoveryFacetNoMatch,
-        button: way('directory-facet-clear', l10n.discoveryFiltersClear, widget.onClearFacets),
-      );
-    }
-    // #3554 -- a kind chosen and nothing of it found: said with the kind's name, with the way back to every kind (and out
-    // of the words typed)
-    if (widget.filter.kind case final kind?) {
-      return MeNothing(
-        key: const ValueKey('directory-kind-no-match'),
-        icon: Icons.search_off_rounded,
-        text: l10n.discoveryKindNoMatch(businessKindChipLabel(l10n, kind) ?? kind),
-        button: Wrap(
-          alignment: WrapAlignment.center,
-          spacing: MeSpace.s2,
-          runSpacing: MeSpace.s2,
-          children: [
-            way('directory-kind-show-all', l10n.discoveryKindAll, widget.onAllKinds),
-            if (typed.isNotEmpty) clear(),
-          ],
-        ),
-      );
-    }
-    return typed.isEmpty
-        ? MeNothing(
-            key: const ValueKey('directory-start'),
-            icon: Icons.travel_explore_outlined,
-            text: l10n.discoveryStartTitle,
-            hint: l10n.discoveryStartBody,
-          )
-        : MeNothing(
-            key: const ValueKey('directory-no-match'),
-            icon: Icons.search_off_rounded,
-            text: l10n.discoveryNoMatchTitle(typed),
-            button: clear(),
-          );
-  }
-
   /// Details, at the END of the list: the counts and the names of the
   /// directories that did not answer, for whoever asks.
   List<Widget> _detailsAtEnd(int loaded, int shown) {
@@ -316,7 +248,7 @@ class _DiscoveryListState extends ConsumerState<DiscoveryListView> {
       controller: _scroll,
       padding: MePage.listPadding(context),
       children: [
-        if (shown == 0) _nothing(savedOnly: kept.only),
+        if (shown == 0) widget.nothing,
         for (final s in results.sources) ...[
           if (results.sources.length > 1 && (s.cards.any(kept.shows) || s.status != SourceStatus.ready || s.more))
             MeHeading(_sourceLabel(s.origin), key: ValueKey('directory-source-${s.origin}')),

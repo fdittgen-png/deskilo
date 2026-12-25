@@ -17188,7 +17188,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get erasureStoreClientRecords =>
-      'El espacio conserva lo que debe conservar por obligación propia';
+      'El negocio conserva lo que debe conservar por obligación propia';
 
   @override
   String get erasureStoreDeviceCaches =>
@@ -40391,7 +40391,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get profilesAllWorkspaces =>
-      'Todos los espacios (operador de la plataforma)';
+      'Todos los negocios (operador de la plataforma)';
 
   @override
   String get profilesCopyEmail => 'Copiar correo';
@@ -69205,7 +69205,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get workspaceFieldsSaveFailed =>
-      'Sus respuestas a las preguntas de este espacio no se han guardado. El resto de sus datos sí.';
+      'Sus respuestas a las preguntas de este negocio no se han guardado. El resto de sus datos sí.';
 
   @override
   String workspaceFieldsTitle(String workspace) {

@@ -8,6 +8,7 @@
 // next try saves.
 import 'package:deskilo/core/demo/data/personal_preferences_repository.dart';
 import 'package:deskilo/core/locale/locale_controller.dart';
+import 'package:deskilo/core/ui/me_kit/me_peek.dart';
 import 'package:deskilo/features/profile/domain/personal_preferences.dart';
 import 'package:deskilo/features/profile/presentation/widgets/preference_scope_controls.dart';
 import 'package:deskilo/features/profile/presentation/widgets/regional_formats_section.dart';
@@ -15,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../core/ui/me_kit/me_host.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
@@ -42,15 +44,18 @@ class _RefusingPreferences extends FakePersonalPreferencesRepository {
 
 Future<WidgetRef> _formats(
   WidgetTester tester,
-  FakePersonalPreferencesRepository repository,
-) async {
+  FakePersonalPreferencesRepository repository, {
+  bool inMe = false,
+}) async {
   late WidgetRef captured;
   await pumpApp(
     tester,
     Consumer(
       builder: (context, ref, _) {
         captured = ref;
-        return const RegionalFormatsScreen();
+        return inMe
+            ? Theme(data: meTheme(), child: const RegionalFormatsScreen(mine: true))
+            : const RegionalFormatsScreen();
       },
     ),
     size: const Size(800, 1600),
@@ -103,6 +108,25 @@ void main() {
       'it',
       reason: 'once chosen, the interface language never writes it',
     );
+  });
+
+  testWidgets('in Me the languages open where everything opens there, and the '
+      'row has no chevron: it leads to no other page', (tester) async {
+    final repository = FakePersonalPreferencesRepository();
+    await _formats(tester, repository, inMe: true);
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('document-language')),
+        matching: find.byIcon(Icons.chevron_right),
+      ),
+      findsNothing,
+    );
+    await _open(tester);
+    expect(find.byType(MeSheet), findsOneWidget);
+    expect(find.byType(Dialog), findsNothing);
+    await _choose(tester, 'it');
+    expect(repository.defaults[PersonalPreference.documentLocale], 'it');
+    expect(find.byType(MeSheet), findsNothing);
   });
 
   testWidgets('while it follows the app, the interface language writes it as '

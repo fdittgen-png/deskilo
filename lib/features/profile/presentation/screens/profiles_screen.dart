@@ -312,8 +312,7 @@ class _HomeSiteLine extends ConsumerWidget {
       avatar: const Icon(Icons.location_city_outlined, size: 16),
       label: Text(l10n.profilesSiteLine(home.name)),
       tooltip: l10n.profilesSitePick,
-      visualDensity: VisualDensity.compact,
-      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      materialTapTargetSize: MaterialTapTargetSize.padded,
       onPressed: () => pickOwnHomeSite(context, ref, member),
     );
   }
