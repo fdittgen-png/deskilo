@@ -21,7 +21,7 @@ final _en = AppLocalizationsEn();
 
 const SettingService _hire = (id: 'aaaaaaaa-0000-4000-8000-000000000001', name: 'Room hire');
 const SettingService _yoga = (id: 'bbbbbbbb-0000-4000-8000-000000000002', name: 'Yoga');
-const _key = 'setting-edit-$settingKeyRoomHireService';
+const _key = 'setting-$settingKeyRoomHireService';
 
 final _definition = SettingDefinition(
   key: settingKeyRoomHireService,

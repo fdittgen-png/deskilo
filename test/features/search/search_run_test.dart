@@ -5,6 +5,7 @@
 // source that fails or never answers gives nothing.
 import 'dart:async';
 
+import 'package:deskilo/core/text/search_match.dart';
 import 'package:deskilo/features/search/application/search_run.dart';
 import 'package:deskilo/features/search/domain/search_result.dart';
 import 'package:flutter_test/flutter_test.dart';

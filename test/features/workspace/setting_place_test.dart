@@ -89,7 +89,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('several places'), findsOneWidget, reason: 'the ambiguity is on the setting');
 
-    await tester.tap(find.byKey(const ValueKey('setting-edit-stock.invoice_sale_place')));
+    await tester.tap(find.byKey(const ValueKey('setting-stock.invoice_sale_place')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('setting-value')), findsNothing, reason: 'a place is picked, never typed');
     await tester.tap(find.byKey(const ValueKey('setting-place')));

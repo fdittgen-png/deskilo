@@ -2,14 +2,11 @@
  "shots": [
   {
    "id": "user-collaborate-directory",
-   "persona": "owner",
+   "persona": "member",
    "fresh": true,
    "view": "phone",
    "shows": "the members directory seen by a member",
    "steps": [
-    {
-     "click": "@demoPersonaOwner"
-    },
     {
      "hash": "#/directory",
      "wait": 5000
@@ -19,14 +16,11 @@
   },
   {
    "id": "user-collaborate-member-page",
-   "persona": "owner",
+   "persona": "member",
    "fresh": true,
    "view": "phone",
    "shows": "a member's page",
    "steps": [
-    {
-     "click": "@demoPersonaOwner"
-    },
     {
      "hash": "#/directory",
      "wait": 5000
@@ -44,14 +38,11 @@
   },
   {
    "id": "user-collaborate-contact",
-   "persona": "owner",
+   "persona": "member",
    "fresh": true,
    "view": "phone",
    "shows": "a conversation with a member, one message sent",
    "steps": [
-    {
-     "click": "@demoPersonaOwner"
-    },
     {
      "hash": "#/directory",
      "wait": 5000
@@ -69,14 +60,11 @@
   },
   {
    "id": "user-collaborate-events",
-   "persona": "owner",
+   "persona": "member",
    "fresh": true,
    "view": "phone",
    "shows": "the alerts of a member: pending request with its validation trail and the event feed",
    "steps": [
-    {
-     "click": "@demoPersonaOwner"
-    },
     {
      "hash": "#/events",
      "wait": 5000

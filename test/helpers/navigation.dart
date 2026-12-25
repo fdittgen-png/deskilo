@@ -101,6 +101,15 @@ Future<void> tapAppBarIcon(WidgetTester tester, IconData icon) async {
   await tester.pumpAndSettle();
 }
 
+/// Taps a tab of a row of tabs. Where the words do not fit the width (a phone, large text) the row scrolls sideways, so
+/// it is pulled until the tab shows, as a finger does it.
+Future<void> tapTab(WidgetTester tester, String key) async {
+  final tab = find.byKey(ValueKey(key));
+  await tester.ensureVisible(tab);
+  await tester.pump();
+  await tester.tap(tab);
+}
+
 /// Opens the inbox's ALERTS face (#702) — where the app-bar bell used to
 /// lead before the events feed became a tab of the inbox.
 ///
@@ -127,7 +136,7 @@ Future<void> openAlertsTab(WidgetTester tester) async {
       await tester.tap(inbox);
     } else {
       await tapNavIcon(tester, Icons.calendar_month_outlined);
-      await tester.tap(find.byKey(const ValueKey('calendar-tab-alerts')));
+      await tapTab(tester, 'calendar-tab-alerts');
     }
   }
   await tester.pumpAndSettle();

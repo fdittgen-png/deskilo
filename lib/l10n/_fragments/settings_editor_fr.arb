@@ -28,7 +28,7 @@
   "@settingGroupDunning": {
     "description": "#2484 settings: Settings group title."
   },
-  "settingLabelDunningFirstAfterDays": "Jours pour payer avant la première relance",
+  "settingLabelDunningFirstAfterDays": "La première relance est prévue après",
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },
@@ -103,18 +103,6 @@
       }
     }
   },
-  "settingCurrentValue": "Actuellement : {value} {unit}",
-  "@settingCurrentValue": {
-    "description": "#2484 settings: Current value.",
-    "placeholders": {
-      "value": {
-        "type": "String"
-      },
-      "unit": {
-        "type": "String"
-      }
-    }
-  },
   "settingOriginWorkspace": "Défini pour cet espace",
   "@settingOriginWorkspace": {
     "description": "#2484 settings: Origin."
@@ -134,10 +122,6 @@
   "settingGuardrailFallback": "Fixé par le logiciel ; affiché pour que vous sachiez qu'il existe.",
   "@settingGuardrailFallback": {
     "description": "#2484 settings: Reason when a guardrail has no note."
-  },
-  "settingEdit": "Modifier",
-  "@settingEdit": {
-    "description": "#2484 settings: Edit button."
   },
   "settingHistory": "Historique",
   "@settingHistory": {
@@ -216,8 +200,6 @@
       }
     }
   },
-  "settingHistoryOf": "Historique de {setting}",
-  "settingEditOf": "Modifier {setting}",
   "settingValueWithUnit": "{value} {unit}",
   "@settingValueWithUnit": {
     "description": "a setting's value with its unit",

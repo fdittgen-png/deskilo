@@ -54,6 +54,7 @@ import '../master_data/master_data_page.dart';
 import '../route_access.dart';
 import '../route_env.dart';
 import 'analysis_list_routes.dart';
+import 'settings_values_routes.dart';
 import 'setup_grow_pages.dart';
 import 'setup_pages.dart';
 import 'setup_run_pages.dart';
@@ -225,6 +226,7 @@ List<RouteBase> _settingsRoutes(RouteEnv env) {
       ),
       builder: (context, state) => const UnitsOfMeasureScreen(),
     ),
+    ...settingsValuesRoutes(env),
     _customerLinksRoute(env), // #4168
     GoRoute(
       path: Routes.settingsDevices,

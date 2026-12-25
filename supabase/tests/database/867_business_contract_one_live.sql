@@ -1,8 +1,8 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- 1232: a supplier has one live contract of the business per amount and rhythm. The owner saves a telephone
--- contract of 35.00 a month. A buyer who holds managePurchases but neither viewFinances nor approveExpenses reads no
--- schedule of the owner's, so the offer "this comes back every month" stays open for them: saving the same supplier,
--- amount and rhythm is refused (DKX14) and the readback finds one contract. The owner's request id still replays its
+-- contract of 35.00 a month. A buyer who holds managePurchases but neither viewFinances nor approveExpenses reads the
+-- contract the owner made; saving the same supplier, amount and rhythm is refused (DKX14) and the readback finds one
+-- contract. The owner's request id still replays its
 -- contract. Saved: the same supplier at another amount, at another rhythm, and the same contract once the first has
 -- ended. Expected values are written by hand.
 begin;
@@ -96,8 +96,7 @@ end;
 $seed$;
 
 select ok(current_setting('t.c') ~ '^[0-9a-f-]{36}$', 'the owner saves a telephone contract of 35.00 a month');
--- the premise: without viewFinances or approveExpenses, row security shows a buyer only the schedules they made
-select is(pg_temp.visible(pg_temp.u(2)), 0, 'the buyer reads no schedule of the owner''s, so the offer stays open');
+select is(pg_temp.visible(pg_temp.u(2)), 1, 'the buyer reads the contract the owner made');
 
 -- ── the second live contract is refused ─────────────────────────────────
 select is(pg_temp.save(pg_temp.u(2), pg_temp.phone(), 2), 'DKX14',

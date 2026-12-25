@@ -20,7 +20,7 @@
 -- closure day. A generator that produced nothing would still pass every
 -- other number in the list.
 begin;
-select plan(19);
+select plan(20);
 
 create or replace function pg_temp.groups() returns text[] language sql as $$
   select array_agg(distinct e->>'group')
@@ -123,6 +123,16 @@ grant execute on all functions in schema pg_temp to authenticated, anon;
 select pg_temp.seed();
 select pg_temp.act_as('owner');
 select public.apply_workspace_template(pg_temp.ws(), pg_temp.template(), pg_temp.groups());
+
+-- The template brings the holidays of the year it is applied in and of the next one, so that is asserted on the years of
+-- today. The report below begins in October 2026: its own years are asked for here, or its first months would lose their
+-- holidays on the first day of 2027.
+select is(
+  (select count(*) from public.closure_days c where c.workspace_id = pg_temp.ws()),
+  (select count(*) from generate_series(0, 1) y
+     cross join lateral public.public_holidays('FR', extract(year from now() at time zone 'Europe/Paris')::int + y) h),
+  'the template brings the public holidays of this year and of the next');
+do $years$ begin perform public.generate_closure_days(pg_temp.ws(), 'FR', y, true) from generate_series(2026, 2027) y; end $years$;
 
 -- ── what the template configures ─────────────────────────────────────
 

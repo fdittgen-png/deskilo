@@ -55,7 +55,7 @@
   "@lineNumberFix": {
     "description": "#4996 a save refused while a line number is refused"
   },
-  "settingLabelQuoteLineNumberStep": "Paso de los números de línea de presupuestos y pedidos",
+  "settingLabelQuoteLineNumberStep": "Las líneas de presupuestos y pedidos se numeran en pasos de",
   "@settingLabelQuoteLineNumberStep": {
     "description": "#4996 label of the setting quotes.line_number_step"
   },

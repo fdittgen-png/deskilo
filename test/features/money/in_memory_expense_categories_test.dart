@@ -23,10 +23,10 @@ void main() {
     expect((off.vatRatePercent, off.deductiblePercent), (null, 0.0));
   });
 
-  test('a business starts with coffee, supplies, equipment and other, and the retired scheduled', () async {
+  test('a business starts with six active categories and the retired scheduled', () async {
     final all = await InMemoryExpenseCategories().categories('ws');
-    expect([for (final c in all) c.code], ['coffee', 'supplies', 'equipment', 'other', 'scheduled']);
-    expect([for (final c in all) c.retired], [false, false, false, false, true]);
+    expect([for (final c in all) c.code], ['coffee', 'supplies', 'equipment', 'rent', 'subscriptions', 'other', 'scheduled']);
+    expect([for (final c in all) c.retired], [false, false, false, false, false, false, true]);
     expect(all.every((c) => c.builtIn && c.label.isEmpty), isTrue);
   });
 

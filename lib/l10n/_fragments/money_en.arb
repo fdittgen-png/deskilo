@@ -98,6 +98,14 @@
   "@expenseCategorySupplies": {
     "description": "Expense category option"
   },
+  "expenseCategoryRent": "Rent",
+  "@expenseCategoryRent": {
+    "description": "Expense category option: the rent of the premises"
+  },
+  "expenseCategorySubscriptions": "Subscriptions",
+  "@expenseCategorySubscriptions": {
+    "description": "Expense category option: costs that come back, such as internet or software"
+  },
   "expenseCategoryEquipment": "Equipment",
   "@expenseCategoryEquipment": {
     "description": "Expense category option"

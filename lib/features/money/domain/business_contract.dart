@@ -77,6 +77,124 @@ enum BusinessContractOutcome {
   alreadyLive,
 }
 
+/// The field a refused change of a contract names (the detail of DKX13).
+enum BusinessContractField {
+  /// The new price.
+  amount('amount'),
+
+  /// The day it counts from.
+  effectiveFrom('effective_from'),
+
+  /// Another one, or one this app does not know.
+  unknown('');
+
+  const BusinessContractField(this.wireName);
+
+  /// The name the server gives it.
+  final String wireName;
+
+  /// The field of a refusal's [detail].
+  static BusinessContractField of(String? detail) =>
+      values.firstWhere((f) => f.wireName == detail, orElse: () => unknown);
+}
+
+/// What changing the price of a contract of the business came to.
+enum BusinessContractChangeOutcome {
+  /// The new price counts from the first period on or after the day; the periods before it keep theirs.
+  changed,
+
+  /// No amount above zero, or the amount the contract has: nothing was sent or changed.
+  amount,
+
+  /// A period on or after the day is matched to a bill, or none is left: nothing was changed.
+  effectiveFrom,
+
+  /// Another live contract of the supplier has this amount and rhythm: nothing was changed.
+  alreadyLive,
+
+  /// The server refused it for another reason it names (not a contract of the business, a lease's): nothing changed.
+  refused,
+}
+
+/// What ending a contract of the business came to.
+enum BusinessContractEndOutcome {
+  /// Ended on the day: the open periods after it are gone, the matched ones stay.
+  ended,
+
+  /// The reason is longer than [contractEndReasonMax]: nothing was sent.
+  reasonTooLong,
+
+  /// The server refused it (not a contract of the business, a lease's): nothing was ended.
+  refused,
+}
+
+/// The longest reason an end keeps.
+const contractEndReasonMax = 300;
+
+/// A changed price as `change_business_contract_v1` answers it. An answer without its facts is a failed read.
+class BusinessContractChanged {
+  const BusinessContractChanged({
+    required this.id,
+    required this.contractId,
+    required this.previousId,
+    required this.effectiveFrom,
+  });
+
+  /// Reads the server's answer; throws when a fact is missing or malformed.
+  factory BusinessContractChanged.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'business contract change');
+    return BusinessContractChanged(
+      id: r.string('id'),
+      contractId: r.string('contract_id'),
+      previousId: r.string('previous_id'),
+      effectiveFrom: DateTime.parse(r.string('effective_from')),
+    );
+  }
+
+  /// The schedule at the new price.
+  final String id;
+
+  /// The contract both prices belong to.
+  final String contractId;
+
+  /// The schedule at the price before.
+  final String previousId;
+
+  /// The first period's day at the new price.
+  final DateTime effectiveFrom;
+}
+
+/// An ended contract as `end_business_contract_v1` answers it. An answer without its facts is a failed read.
+class BusinessContractEnded {
+  const BusinessContractEnded({
+    required this.id,
+    required this.contractId,
+    required this.endsOn,
+    required this.removed,
+  });
+
+  /// Reads the server's answer; throws when a fact is missing or malformed.
+  factory BusinessContractEnded.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'business contract end');
+    return BusinessContractEnded(
+      id: r.string('id'),
+      contractId: r.string('contract_id'),
+      endsOn: DateTime.parse(r.string('ends_on')),
+      removed: r.integer('removed'),
+    );
+  }
+
+  /// The schedule the end was asked on.
+  final String id;
+  final String contractId;
+
+  /// The day it ends: the day asked, or an earlier end it already had.
+  final DateTime endsOn;
+
+  /// How many expected periods after that day went.
+  final int removed;
+}
+
 /// Whether [schedule] is a live (pending or active) contract that [draft] would repeat: the same supplier, amount
 /// and rhythm, whatever its title and dates. A supplier has one such contract; `save_business_contract_v1` refuses
 /// the second.
