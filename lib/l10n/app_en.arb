@@ -24307,6 +24307,10 @@
   "@expenseCategoryBadVatRate": {
     "description": "expense categories: a usual VAT rate outside 0 to 100"
   },
+  "expenseCategoryBankCharges": "Bank charges",
+  "@expenseCategoryBankCharges": {
+    "description": "Expense category option: what the bank takes for the account and for payments"
+  },
   "expenseCategoryBuiltInMark": "Built in",
   "@expenseCategoryBuiltInMark": {
     "description": "#4512 expense categories: expenseCategoryBuiltInMark"
@@ -25123,6 +25127,10 @@
   "exportSheetNameAssetValuationRows": "Asset valuation lines",
   "@exportSheetNameAssetValuationRows": {
     "description": "#3485 exportSheetName: the label for case 'asset_valuation_rows'."
+  },
+  "exportSheetNameBankLineEntries": "Bank costs and income",
+  "@exportSheetNameBankLineEntries": {
+    "description": "exportSheetName: the label for case 'bank_line_entries'."
   },
   "exportSheetNameBookAccounts": "Chart of accounts",
   "@exportSheetNameBookAccounts": {

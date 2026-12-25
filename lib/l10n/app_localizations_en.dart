@@ -18040,6 +18040,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseCategoryBadVatRate => 'Enter a rate between 0 and 100.';
 
   @override
+  String get expenseCategoryBankCharges => 'Bank charges';
+
+  @override
   String get expenseCategoryBuiltInMark => 'Built in';
 
   @override
@@ -18655,6 +18658,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportSheetNameAssetValuationRows => 'Asset valuation lines';
+
+  @override
+  String get exportSheetNameBankLineEntries => 'Bank costs and income';
 
   @override
   String get exportSheetNameBookAccounts => 'Chart of accounts';

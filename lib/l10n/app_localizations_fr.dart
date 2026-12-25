@@ -18250,6 +18250,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get expenseCategoryBadVatRate => 'Saisissez un taux entre 0 et 100.';
 
   @override
+  String get expenseCategoryBankCharges => 'Frais bancaires';
+
+  @override
   String get expenseCategoryBuiltInMark => 'Intégrée';
 
   @override
@@ -18872,6 +18875,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get exportSheetNameAssetValuationRows => 'Lignes d\'évaluation';
+
+  @override
+  String get exportSheetNameBankLineEntries => 'Frais et produits bancaires';
 
   @override
   String get exportSheetNameBookAccounts => 'Plan comptable';

@@ -76,6 +76,10 @@ begin
   if v_line.amount_cents <= 0 then
     raise exception 'money out settles no invoice' using errcode = 'DKB02';
   end if;
+  if v_line.payment_ledger_id is null and v_line.amount_cents > 0 and v_line.state = 'open'
+     and public.bank_line_left_cents(v_line) <= 0 then
+    raise exception 'this movement is booked as an income: undo that first' using errcode = 'DKB01';
+  end if;
   if v_line.state in ('review', 'duplicate') then
     raise exception 'this movement is to review, or a duplicate: it settles nothing' using errcode = 'DKB02';
   end if;
@@ -145,7 +149,7 @@ begin
   end loop;
 
   -- One customer on a movement without a payment: the whole movement is that customer's, as an app in use knows it.
-  if v_ledger is null and (select count(distinct i.member_id) from public.invoices i
+  if v_ledger is null and not public.bank_line_is_spread(v_line) and (select count(distinct i.member_id) from public.invoices i
                             where i.id in (select (x ->> 'invoice_id')::uuid from jsonb_array_elements(v_parts) x)) = 1 then
     select member_id into v_member from public.invoices where id = (v_parts -> 0 ->> 'invoice_id')::uuid;
     insert into public.ledger_entries

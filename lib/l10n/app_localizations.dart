@@ -27649,6 +27649,12 @@ abstract class AppLocalizations {
   /// **'Enter a rate between 0 and 100.'**
   String get expenseCategoryBadVatRate;
 
+  /// Expense category option: what the bank takes for the account and for payments
+  ///
+  /// In en, this message translates to:
+  /// **'Bank charges'**
+  String get expenseCategoryBankCharges;
+
   /// #4512 expense categories: expenseCategoryBuiltInMark
   ///
   /// In en, this message translates to:
@@ -28806,6 +28812,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Asset valuation lines'**
   String get exportSheetNameAssetValuationRows;
+
+  /// exportSheetName: the label for case 'bank_line_entries'.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank costs and income'**
+  String get exportSheetNameBankLineEntries;
 
   /// #3485 exportSheetName: the label for case 'book_accounts'.
   ///

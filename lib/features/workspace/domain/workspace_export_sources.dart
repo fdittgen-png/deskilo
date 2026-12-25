@@ -417,6 +417,8 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('purchase_supplier_credits'),
   // The money a supplier paid back for it.
   ExportSource.everyColumn('purchase_supplier_refunds'),
+  // The costs and the income booked from a bank movement without a bill.
+  ExportSource.everyColumn('bank_line_entries'),
   // #3307 — the orders to the suppliers.
   ExportSource.everyColumn('purchase_orders'),
   ExportSource.everyColumn('purchase_order_lines'),

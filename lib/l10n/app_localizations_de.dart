@@ -18234,6 +18234,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Geben Sie einen Satz zwischen 0 und 100 ein.';
 
   @override
+  String get expenseCategoryBankCharges => 'Bankspesen';
+
+  @override
   String get expenseCategoryBuiltInMark => 'Vorgegeben';
 
   @override
@@ -18855,6 +18858,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get exportSheetNameAssetValuationRows => 'Bewertungszeilen';
+
+  @override
+  String get exportSheetNameBankLineEntries => 'Bankkosten und -erträge';
 
   @override
   String get exportSheetNameBookAccounts => 'Kontenrahmen';

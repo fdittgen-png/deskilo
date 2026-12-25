@@ -9965,6 +9965,7 @@
   "@expenseCategoryBadVatRate": {
     "description": "expense categories: a usual VAT rate outside 0 to 100"
   },
+  "expenseCategoryBankCharges": "Bankspesen",
   "expenseCategoryBuiltInMark": "Vorgegeben",
   "@expenseCategoryBuiltInMark": {
     "description": "#4512 expense categories: expenseCategoryBuiltInMark"
@@ -10286,6 +10287,7 @@
   "exportSheetNameAbout": "Über diesen Export",
   "exportSheetNameAssetValuationBatches": "Anlagenbewertungen",
   "exportSheetNameAssetValuationRows": "Bewertungszeilen",
+  "exportSheetNameBankLineEntries": "Bankkosten und -erträge",
   "exportSheetNameBookAccounts": "Kontenrahmen",
   "exportSheetNameBookMappings": "Kontenzuordnungen",
   "exportSheetNameBookProfiles": "Buchhaltungsprofile",

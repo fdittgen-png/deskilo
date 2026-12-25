@@ -18200,6 +18200,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get expenseCategoryBadVatRate => 'Inserisca un\'aliquota tra 0 e 100.';
 
   @override
+  String get expenseCategoryBankCharges => 'Spese bancarie';
+
+  @override
   String get expenseCategoryBuiltInMark => 'Predefinita';
 
   @override
@@ -18820,6 +18823,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get exportSheetNameAssetValuationRows => 'Righe di valutazione';
+
+  @override
+  String get exportSheetNameBankLineEntries => 'Costi e proventi bancari';
 
   @override
   String get exportSheetNameBookAccounts => 'Piano dei conti';

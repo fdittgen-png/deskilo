@@ -1,0 +1,514 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- risk: transforming
+-- apps: additive
+-- (one table, one column, one built-in category; four new functions for apps, helpers; the functions that write on a
+--  movement patched; bank_line_left_cents, bank_line_is_spread, bank_line_status and bank_line_is_unmapped restated)
+--
+-- A movement of the bank is booked as a cost or as an income where it is seen, without a bill or an invoice.
+--   book_bank_line_v1 books what is left of a movement: a bank charge of 18.90 as a cost of a category, with the input tax
+--   of a rate when one is named; interest received as income. For money in it also books the fee the bank kept before it
+--   paid out: the fee is a cost, and the movement can be given to invoices of that much more.
+--   unbook_bank_line_v1 takes an entry back by a second row that names the first. Nothing is changed or deleted.
+--   A cost the person could not approve alone as a bill is refused (refuse_own_decision); its way is the supplier's bill.
+-- A movement can be marked "to clarify" (set_aside_bank_line_v1, kind to_clarify): it keeps its note and stays open.
+-- bank_line_last_time_v1 reads what an earlier movement like an open one ended as. It books nothing.
+--
+-- An app of the last release reads a movement that carries an entry as reconciled or matched. Its undoing meets DKB01, and
+-- the ends that would take the whole movement refuse. A movement to clarify is open to it, with every end it knows.
+
+create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
+returns text language plpgsql as $f$
+begin
+  if p_def is null or (length(p_def) - length(replace(p_def, p_old, ''))) / length(p_old) <> 1 then return null; end if;
+  return replace(p_def, p_old, p_new);
+end;
+$f$;
+
+-- ── the built-in category of a bank's charges ───────────────────────────────
+-- Gives a business the built-in categories it does not have yet, not where it made one of that name itself.
+-- restates 1365
+create or replace function public.expense_categories_seed(p_workspace_id uuid)
+returns void language sql security definer set search_path = public as $fn$
+  insert into public.expense_categories (workspace_id, code, built_in, sort_order, retired_at)
+  select p_workspace_id, b.code, true, b.ord, case when b.retired then now() end
+    from (values ('coffee', 10, false, '{}'::text[]), ('supplies', 20, false, '{}'), ('equipment', 30, false, '{}'),
+                 ('rent', 34, false, '{rent,miete,loyer,alquiler,affitto}'),
+                 ('subscriptions', 36, false, '{subscriptions,abonnements,suscripciones,abbonamenti}'),
+                 ('bank_charges', 38, false, '{bank charges,bank fees,bankspesen,bankgebühren,frais bancaires,gastos bancarios,comisiones bancarias,spese bancarie,commissioni bancarie}'),
+                 ('other', 40, false, '{}'), ('scheduled', 50, true, '{}')) as b (code, ord, retired, names)
+   where not exists (select 1 from public.expense_categories c
+                      where c.workspace_id = p_workspace_id and lower(btrim(c.label)) = any (b.names))
+  on conflict (workspace_id, code) do nothing;
+$fn$;
+revoke execute on function public.expense_categories_seed(uuid) from public, anon, authenticated;
+select public.expense_categories_seed(w.id) from public.workspaces w;
+
+-- ── the entries of a movement ───────────────────────────────────────────────
+create table public.bank_line_entries (
+  id uuid primary key default gen_random_uuid(),
+  workspace_id uuid not null references public.workspaces(id) on delete cascade,
+  line_id uuid not null references public.bank_statement_lines(id) on delete cascade,
+  direction text not null check (direction in ('cost', 'income')),
+  amount_cents bigint not null check (amount_cents > 0),
+  category_id uuid references public.expense_categories(id),
+  -- the category's name as it was; empty for an income
+  category text not null default '',
+  vat_rate_id uuid references public.vat_rates(id) on delete set null,
+  vat_percent numeric check (vat_percent > 0),
+  net_cents bigint not null,
+  tax_cents bigint not null default 0,
+  deductible_cents bigint not null default 0,
+  entry_day date not null,
+  note text not null default '' check (char_length(note) <= 300),
+  -- the entry this row takes back, with the reason
+  undoes_entry_id uuid,
+  reason text not null default '' check (char_length(reason) <= 300),
+  request_id uuid not null,
+  actor_member_id uuid not null,
+  unique (workspace_id, id),
+  constraint bank_line_entries_once unique (undoes_entry_id),
+  constraint bank_line_entries_request unique (workspace_id, request_id),
+  foreign key (workspace_id, undoes_entry_id) references public.bank_line_entries (workspace_id, id),
+  foreign key (workspace_id, actor_member_id) references public.members (workspace_id, id),
+  check ((direction = 'cost') = (category_id is not null)),
+  check (net_cents + tax_cents = amount_cents and deductible_cents between 0 and tax_cents),
+  check (direction = 'cost' or tax_cents = 0),
+  check ((undoes_entry_id is null) = (reason = ''))
+);
+select public.ensure_system_columns('bank_line_entries');
+select public.ensure_table_guards('public.bank_line_entries', array['viewFinances', 'issueInvoices', 'recordOutgoingPayments'], null);
+create index bank_line_entries_line on public.bank_line_entries (line_id);
+create index bank_line_entries_day on public.bank_line_entries (workspace_id, entry_day);
+
+-- BEGIN EXPORT TABLE ROWS (one row per table the export writes whole; a new table is appended)
+insert into public.export_tables (table_name, required_permission) values
+('bank_line_entries', null);
+-- END EXPORT TABLE ROWS
+
+-- The entries of the movement [p_line_id] that stand: neither an undoing nor undone. It says that it returns one row, as
+-- nearly every movement has none or one.
+create or replace function public.bank_line_entries_of(p_line_id uuid)
+returns setof public.bank_line_entries language sql stable security definer rows 1 set search_path = public as $fn$
+  select e.* from public.bank_line_entries e
+   where e.line_id = p_line_id and e.undoes_entry_id is null
+     and not exists (select 1 from public.bank_line_entries u where u.undoes_entry_id = e.id);
+$fn$;
+revoke execute on function public.bank_line_entries_of(uuid) from public, anon, authenticated;
+
+-- What the entries take of the movement [l]: a cost of money out and an income of money in take their amount. The fee the
+-- bank kept of money in gives its amount, for the customers paid that much more than arrived.
+create or replace function public.bank_line_booked_cents(l public.bank_statement_lines)
+returns bigint language sql stable security definer set search_path = public as $fn$
+  select coalesce(sum(case when (e.direction = 'income') = (l.amount_cents > 0) then e.amount_cents else -e.amount_cents end), 0)::bigint
+    from public.bank_line_entries_of(l.id) e;
+$fn$;
+revoke execute on function public.bank_line_booked_cents(public.bank_statement_lines) from public, anon, authenticated;
+
+-- What is left of a movement, in or out: the one figure every reader uses.
+-- restates 1377
+create or replace function public.bank_line_left_cents(l public.bank_statement_lines)
+returns bigint language sql stable security definer set search_path = public as $fn$
+  select case when l.amount_cents > 0 then
+    -- Money in: less what a supplier paid back with it and less every customer's payment made from it.
+    l.amount_cents::bigint - public.bank_line_refunded_cents(l.id)
+      - coalesce((select sum(le.amount_cents) from public.bank_line_receipts_of(l) r
+                    join public.ledger_entries le on le.id = r.ledger_id), 0) else
+    -l.amount_cents::bigint
+      - coalesce((select p.amount_cents from public.outgoing_payments p where p.id = l.outgoing_payment_id), 0)
+      - coalesce((select sum(b.amount_cents) from public.bank_line_payments b where b.line_id = l.id), 0) end
+    - public.bank_line_booked_cents(l);
+$fn$;
+revoke execute on function public.bank_line_left_cents(public.bank_statement_lines) from public, anon, authenticated;
+
+-- Whether the movement [l] carries nothing yet: no payment out, no refund of a supplier, no entry.
+-- restates 1208
+create or replace function public.bank_line_is_unmapped(l public.bank_statement_lines)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  select l.outgoing_payment_id is null and public.bank_line_refunded_cents(l.id) = 0
+     and not exists (select 1 from public.bank_line_payments b where b.line_id = l.id)
+     and not exists (select 1 from public.bank_line_entries_of(l.id));
+$fn$;
+revoke execute on function public.bank_line_is_unmapped(public.bank_statement_lines) from public, anon, authenticated;
+
+-- Whether the movement [l] is spread, so what is left is nobody's credit: its first payment is less than the movement, or
+-- an entry stands beside it.
+-- restates 1377
+create or replace function public.bank_line_is_spread(l public.bank_statement_lines)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  select l.amount_cents > 0 and (exists (
+    select 1 from public.ledger_entries le where le.id = l.payment_ledger_id and le.amount_cents < l.amount_cents)
+    or exists (select 1 from public.bank_line_entries_of(l.id)));
+$fn$;
+revoke execute on function public.bank_line_is_spread(public.bank_statement_lines) from public, anon, authenticated;
+
+-- ── Where a line stands: an entry that takes what is left ends it, with the words the apps know.
+-- restates 1377
+create or replace function public.bank_line_status(l public.bank_statement_lines)
+returns text language sql stable security definer set search_path = public as $fn$
+  select case
+    when l.outgoing_payment_id is not null
+      or (l.amount_cents < 0 and exists (select 1 from public.bank_line_entries_of(l.id))) then
+      case when public.bank_line_left_cents(l) > 0 then l.state else 'reconciled' end
+    -- Money out that paid back a refunded credit note names it.
+    when l.amount_cents < 0 and l.invoice_id is not null then 'reconciled'
+    when l.amount_cents > 0 and public.bank_line_refunded_cents(l.id) >= l.amount_cents then 'matched'
+    -- Money in counts the parts of every customer, and the entries, against the whole movement.
+    when l.payment_ledger_id is not null then
+      (select case when bool_or(e.status = 'pending') then 'pending'
+                   when sum(imp.amount_cents) >= l.amount_cents - public.bank_line_booked_cents(l) then 'matched'
+                   else 'recorded' end
+         from public.bank_line_receipts_of(l) r
+         join public.invoice_match_payments imp on imp.payment_ledger_id = r.ledger_id
+         left join public.events e on e.id = imp.event_id)
+    when l.amount_cents > 0 and l.state = 'open' and public.bank_line_left_cents(l) <= 0 then 'matched'
+    else l.state end;
+$fn$;
+revoke execute on function public.bank_line_status(public.bank_statement_lines) from public, anon;
+
+-- The name of the member who wrote a record of a movement, empty when none is known.
+create or replace function public.bank_line_by_name(p_member_id uuid)
+returns text language sql stable security definer set search_path = public as $fn$
+  select coalesce((select coalesce(nullif(m.managed_name, ''), (select public.profile_full_name(p) from public.profiles p where p.id = m.user_id))
+                     from public.members m where m.id = p_member_id), '');
+$fn$;
+revoke execute on function public.bank_line_by_name(uuid) from public, anon, authenticated;
+
+-- The entries of the movement [p_line_id] as an app reads them.
+create or replace function public.bank_line_entries_json(p_line_id uuid)
+returns jsonb language sql stable security definer set search_path = public as $fn$
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'id', e.id, 'kind', case when e.direction = 'income' then 'income' when l.amount_cents > 0 then 'fee' else 'cost' end,
+           'category_id', e.category_id, 'category_code', c.code, 'category', e.category,
+           'amount_cents', e.amount_cents, 'vat_percent', e.vat_percent, 'tax_cents', e.tax_cents,
+           'deductible_cents', e.deductible_cents, 'day', e.entry_day, 'note', e.note,
+           'by', public.bank_line_by_name(e.actor_member_id)) order by e.created_datetime, e.id), '[]'::jsonb)
+    from public.bank_line_entries_of(p_line_id) e
+    join public.bank_statement_lines l on l.id = e.line_id
+    left join public.expense_categories c on c.id = e.category_id;
+$fn$;
+revoke execute on function public.bank_line_entries_json(uuid) from public, anon, authenticated;
+
+-- ── Books what is left of a movement, or the fee kept of money in.
+create or replace function public.book_bank_line_v1(p_line_id uuid, p_category_id uuid, p_vat_rate_id uuid, p_note text,
+  p_request_id uuid, p_fee_cents bigint default null)
+returns jsonb language plpgsql security definer set search_path = public as $fn$
+declare
+  v_ws uuid;
+  v_in bigint;
+  v_me uuid;
+  v_line public.bank_statement_lines;
+  v_done public.purchase_requests;
+  v_digest text;
+  v_note text := btrim(coalesce(p_note, ''));
+  v_cost boolean;
+  v_amount bigint;
+  v_costs bigint;
+  v_category record;
+  v_vat jsonb;
+  v_net bigint;
+  v_deductible bigint := 0;
+  v_entry uuid;
+begin
+  -- Authorised first, locked after. The right follows the line: money in is the biller's, money out the payer's.
+  select workspace_id, amount_cents into v_ws, v_in from public.bank_statement_lines where id = p_line_id;
+  v_me := public.bank_import_actor(v_ws, case when v_in < 0 then 'recordOutgoingPayments' else 'issueInvoices' end);
+  if p_request_id is null then
+    raise exception 'a request id is required' using errcode = 'DKB02';
+  end if;
+  v_digest := md5(jsonb_build_object('line_id', p_line_id, 'category_id', p_category_id, 'vat_rate_id', p_vat_rate_id,
+                                     'note', v_note, 'fee_cents', p_fee_cents)::text);
+  select * into v_line from public.bank_statement_lines where id = p_line_id for update;
+  v_done := public.request_stored(v_ws, p_request_id);
+  if v_done.id is not null then
+    if v_done.operation <> 'book_bank_line_v1' or v_done.digest <> v_digest then
+      raise exception 'this request id was already used for a different request' using errcode = 'DKG30';
+    end if;
+    return v_done.result || jsonb_build_object('replayed', true);
+  end if;
+  if char_length(v_note) > 300 then
+    raise exception 'the note is longer than 300 characters' using errcode = 'DKB02';
+  end if;
+  if v_line.state in ('review', 'duplicate') then
+    raise exception 'this movement is to review, or a duplicate: nothing is booked from it' using errcode = 'DKB02';
+  end if;
+  if v_line.state <> 'open' then
+    raise exception 'this movement was decided meanwhile: reopen it first' using errcode = 'DKB01';
+  end if;
+  if public.bank_line_status(v_line) = 'pending' then
+    raise exception 'a match of this movement awaits its validation: decide it there first' using errcode = 'DKB01';
+  end if;
+  if public.bank_line_refunded_cents(v_line.id) > 0 then
+    raise exception 'this movement carries the refund of a supplier: undo that first' using errcode = 'DKB01';
+  end if;
+  if v_line.currency is distinct from (select upper(w.currency_code) from public.workspaces w where w.id = v_ws) then
+    raise exception 'the movement is in another currency than the business' using errcode = 'DKB02';
+  end if;
+
+  v_costs := coalesce((select sum(e.amount_cents) from public.bank_line_entries_of(v_line.id) e where e.direction = 'cost'), 0);
+  if p_fee_cents is not null then
+    if v_line.amount_cents < 0 then
+      raise exception 'the bank keeps a fee of money in only' using errcode = 'DKB02';
+    end if;
+    if p_fee_cents <= 0 or v_costs + p_fee_cents > v_line.amount_cents then
+      raise exception 'the fee is more than nothing and at most what the movement brought' using errcode = 'DKB02';
+    end if;
+    v_cost := true;
+    v_amount := p_fee_cents;
+  else
+    v_cost := v_line.amount_cents < 0;
+    v_amount := public.bank_line_left_cents(v_line);
+    if v_amount <= 0 or (v_cost and v_line.invoice_id is not null) then
+      raise exception 'nothing is left of this movement' using errcode = 'DKB01';
+    end if;
+  end if;
+  if public.book_period_closed(v_ws, v_line.value_date) then
+    perform public.refuse('DKB08', jsonb_build_object('day', v_line.value_date, 'what', 'entry'),
+      'this movement is dated inside a closed period of the books');
+  end if;
+
+  v_net := v_amount;
+  if v_cost then
+    select * into v_category from public.expense_category_resolve(v_ws, p_category_id, null, null);
+    if p_vat_rate_id is not null then
+      v_vat := public.expense_vat_payload(v_ws, jsonb_build_object('vat_rate_id', p_vat_rate_id));
+      select s.net_cents, s.deductible_cents into v_net, v_deductible
+        from public.vat_input_split(v_amount, (v_vat ->> 'percent')::numeric, (v_vat ->> 'deductible_pct')::numeric) s;
+    end if;
+    -- The rule for a bill the person approves alone holds for the costs of the movement together.
+    -- Below the limit of the business the right for the movement is enough.
+    if v_costs + v_amount >= public.workspace_limit_minor(v_ws, 'purchase.single_approval_below_units')
+       and public.may_decide_own(v_ws, 'approveExpenses', v_me, v_costs + v_amount) is null then
+      perform public.refuse_own_decision(v_ws, 'approveExpenses', v_me,
+        'another person must approve this cost: record the bill of the supplier');
+    end if;
+  else
+    if p_vat_rate_id is not null then
+      raise exception 'an income with VAT needs an invoice' using errcode = 'DKB02';
+    end if;
+    if p_category_id is not null then
+      raise exception 'an income names no category of costs' using errcode = 'DKB02';
+    end if;
+  end if;
+
+  insert into public.bank_line_entries (workspace_id, line_id, direction, amount_cents, category_id, category, vat_rate_id,
+    vat_percent, net_cents, tax_cents, deductible_cents, entry_day, note, request_id, actor_member_id)
+  values (v_ws, v_line.id, case when v_cost then 'cost' else 'income' end, v_amount, case when v_cost then v_category.category_id end,
+    case when v_cost then v_category.snapshot else '' end, p_vat_rate_id, (v_vat ->> 'percent')::numeric, v_net, v_amount - v_net,
+    v_deductible, v_line.value_date, v_note, p_request_id, v_me)
+  returning id into v_entry;
+  return public.request_finish(v_ws, p_request_id, 'book_bank_line_v1', v_digest, jsonb_build_object(
+    'id', v_line.id, 'entry_id', v_entry, 'entries', public.bank_line_entries_json(v_line.id),
+    'left_cents', public.bank_line_left_cents(v_line), 'status', public.bank_line_status(v_line), 'replayed', false));
+end;
+$fn$;
+revoke execute on function public.book_bank_line_v1(uuid, uuid, uuid, text, uuid, bigint) from public, anon;
+grant execute on function public.book_bank_line_v1(uuid, uuid, uuid, text, uuid, bigint) to authenticated;
+
+-- ── Takes an entry back by a row that names it, on the entry's own day.
+create or replace function public.unbook_bank_line_v1(p_line_id uuid, p_reason text, p_request_id uuid, p_entry_id uuid default null)
+returns jsonb language plpgsql security definer set search_path = public as $fn$
+declare
+  v_ws uuid;
+  v_in bigint;
+  v_me uuid;
+  v_line public.bank_statement_lines;
+  v_done public.purchase_requests;
+  v_digest text;
+  v_reason text := btrim(coalesce(p_reason, ''));
+  v_ids uuid[];
+  v_entry public.bank_line_entries;
+begin
+  select workspace_id, amount_cents into v_ws, v_in from public.bank_statement_lines where id = p_line_id;
+  v_me := public.bank_import_actor(v_ws, case when v_in < 0 then 'recordOutgoingPayments' else 'issueInvoices' end);
+  if p_request_id is null then
+    raise exception 'a request id is required' using errcode = 'DKB02';
+  end if;
+  v_digest := md5(jsonb_build_object('line_id', p_line_id, 'entry_id', p_entry_id, 'reason', v_reason)::text);
+  select * into v_line from public.bank_statement_lines where id = p_line_id for update;
+  v_done := public.request_stored(v_ws, p_request_id);
+  if v_done.id is not null then
+    if v_done.operation <> 'unbook_bank_line_v1' or v_done.digest <> v_digest then
+      raise exception 'this request id was already used for a different request' using errcode = 'DKG30';
+    end if;
+    return v_done.result || jsonb_build_object('replayed', true);
+  end if;
+  if v_reason = '' then
+    raise exception 'state why the entry is undone' using errcode = 'DKB02';
+  end if;
+  if char_length(v_reason) > 300 then
+    raise exception 'the reason is longer than 300 characters' using errcode = 'DKB02';
+  end if;
+  v_ids := array(select e.id from public.bank_line_entries_of(p_line_id) e where p_entry_id is null or e.id = p_entry_id);
+  if cardinality(v_ids) = 0 then
+    raise exception 'this movement carries no such entry' using errcode = 'DKB01';
+  end if;
+  if cardinality(v_ids) > 1 then
+    raise exception 'this movement carries several entries: name the one to undo' using errcode = 'DKB02';
+  end if;
+  select * into v_entry from public.bank_line_entries where id = v_ids[1];
+  if v_line.amount_cents > 0 and v_entry.direction = 'cost' and public.bank_line_left_cents(v_line) < v_entry.amount_cents then
+    raise exception 'the payments or the income of this movement need this fee: undo one of them first' using errcode = 'DKB04';
+  end if;
+  if public.book_period_closed(v_ws, v_entry.entry_day) then
+    perform public.refuse('DKB06', jsonb_build_object('day', v_entry.entry_day, 'what', 'entry'),
+      'this entry is dated inside a closed period of the books');
+  end if;
+  insert into public.bank_line_entries (workspace_id, line_id, direction, amount_cents, category_id, category, vat_rate_id,
+    vat_percent, net_cents, tax_cents, deductible_cents, entry_day, undoes_entry_id, reason, request_id, actor_member_id)
+  values (v_ws, v_line.id, v_entry.direction, v_entry.amount_cents, v_entry.category_id, v_entry.category, v_entry.vat_rate_id,
+    v_entry.vat_percent, v_entry.net_cents, v_entry.tax_cents, v_entry.deductible_cents, v_entry.entry_day, v_entry.id, v_reason,
+    p_request_id, v_me);
+  return public.request_finish(v_ws, p_request_id, 'unbook_bank_line_v1', v_digest, jsonb_build_object(
+    'id', v_line.id, 'entry_id', v_entry.id, 'entries', public.bank_line_entries_json(v_line.id),
+    'left_cents', public.bank_line_left_cents(v_line), 'status', public.bank_line_status(v_line), 'replayed', false));
+end;
+$fn$;
+revoke execute on function public.unbook_bank_line_v1(uuid, text, uuid, uuid) from public, anon;
+grant execute on function public.unbook_bank_line_v1(uuid, text, uuid, uuid) to authenticated;
+
+-- ── To clarify: a note on a movement that stays open ────────────────────────
+alter table public.bank_line_closures drop constraint bank_line_closures_kind_check;
+alter table public.bank_line_closures add constraint bank_line_closures_kind_check
+  check (kind in ('bank_fee', 'tax', 'own_transfer', 'private', 'other', 'returned', 'to_clarify'));
+-- audience: all row readers (the record that says why an open movement waits, read by whoever reads the line)
+alter table public.bank_statement_lines add column clarify_id uuid references public.bank_line_closures(id);
+
+-- What the open movement [l] waits for: the note of "to clarify", its day and who wrote it. Null once the movement ended.
+create or replace function public.bank_line_to_clarify(l public.bank_statement_lines)
+returns jsonb language sql stable security definer set search_path = public as $fn$
+  select jsonb_build_object('note', c.note, 'day', public.book_local_day(c.workspace_id, c.created_datetime),
+                            'by', public.bank_line_by_name(c.actor_member_id))
+    from public.bank_line_closures c
+   where c.id = l.clarify_id and l.state = 'open' and public.bank_line_left_cents(l) > 0;
+$fn$;
+revoke execute on function public.bank_line_to_clarify(public.bank_statement_lines) from public, anon, authenticated;
+
+-- ── The functions that write on a movement ──────────────────────────────────
+do $patch$
+declare
+  k record;
+  v text;
+begin
+  for k in select * from (values
+    -- a movement to clarify stays open; the record is named by the line
+    ('public.set_aside_bank_line_v1(uuid, text, text, uuid)', $a$'private', 'other') then$a$, $b$'private', 'other', 'to_clarify') then$b$),
+    ('public.set_aside_bank_line_v1(uuid, text, text, uuid)', $a$     set state = 'set_aside', closure_id = v_closure
+$a$, $b$     set state = case when p_kind = 'to_clarify' then 'open' else 'set_aside' end,
+         closure_id = case when p_kind <> 'to_clarify' then v_closure end,
+         clarify_id = case when p_kind = 'to_clarify' then v_closure end
+$b$),
+    ('public.reopen_bank_line_v1(uuid, text, uuid)', $a$  v_closure := v_line.closure_id;
+$a$, $b$  -- An open movement that is to clarify loses its note.
+  v_closure := coalesce(v_line.closure_id, case when public.bank_line_status(v_line) = 'open' then v_line.clarify_id end);
+$b$),
+    ('public.reopen_bank_line_v1(uuid, text, uuid)', $a$payout_id = null, closure_id = null, paired_line_id = null$a$,
+     $b$payout_id = null, closure_id = null, clarify_id = null, paired_line_id = null$b$),
+    -- a payment that takes the whole movement has no place beside an entry
+    ('public.match_bank_line_v1(uuid, uuid, text, text)', $a$  if v_line.amount_cents <= 0 then
+$a$, $b$  if v_line.payment_ledger_id is null and exists (select 1 from public.bank_line_entries_of(v_line.id)) then
+    raise exception 'this movement carries a cost or an income: undo that first' using errcode = 'DKB01';
+  end if;
+  if v_line.amount_cents <= 0 then
+$b$),
+    ('public.take_bank_line_payment_v1(uuid, uuid, uuid)', $a$  if v_line.amount_cents <= 0 then
+$a$, $b$  if exists (select 1 from public.bank_line_entries_of(v_line.id)) then
+    raise exception 'this movement carries a cost or an income: undo that first' using errcode = 'DKB01';
+  end if;
+  if v_line.amount_cents <= 0 then
+$b$),
+    ('public.attach_bank_line_payment_v1(uuid, uuid, uuid)', $a$  if v_line.amount_cents <= 0 then
+$a$, $b$  if exists (select 1 from public.bank_line_entries_of(v_line.id)) then
+    raise exception 'this movement carries a cost or an income: undo that first' using errcode = 'DKB01';
+  end if;
+  if v_line.amount_cents <= 0 then
+$b$),
+    ('public.match_bank_line_supplier_credit_v1(uuid, uuid, uuid)', $a$  if v_line.state <> 'open' or public.bank_line_status(v_line) <> 'open' then
+$a$, $b$  if v_line.state <> 'open' or public.bank_line_status(v_line) <> 'open'
+     or exists (select 1 from public.bank_line_entries_of(v_line.id)) then
+$b$),
+    ('public.bank_line_returnable(bank_statement_lines)', $a$ and l.closure_id is null;$a$,
+     $b$ and l.closure_id is null
+     and not exists (select 1 from public.bank_line_entries_of(l.id));$b$),
+    -- with an entry each customer's payment is exactly that customer's parts
+    ('public.allocate_bank_line_v1(uuid, jsonb, text, uuid)', $a$  if v_ledger is null and (select count(distinct i.member_id)$a$,
+     $b$  if v_ledger is null and not public.bank_line_is_spread(v_line) and (select count(distinct i.member_id)$b$),
+    ('public.allocate_bank_line_v1(uuid, jsonb, text, uuid)', $a$  if v_line.state in ('review', 'duplicate') then
+$a$, $b$  if v_line.payment_ledger_id is null and v_line.amount_cents > 0 and v_line.state = 'open'
+     and public.bank_line_left_cents(v_line) <= 0 then
+    raise exception 'this movement is booked as an income: undo that first' using errcode = 'DKB01';
+  end if;
+  if v_line.state in ('review', 'duplicate') then
+$b$),
+    -- the bank figures: what is left counts for at most what the movement brought
+    ('public.kpi_bank_movements(uuid, text, text)', $a$public.bank_line_left_cents(l) as left_cents$a$,
+     $b$least(public.bank_line_left_cents(l), abs(l.amount_cents)) as left_cents$b$),
+    ('public.bank_statement_lines_v1(uuid)', $a$      'status', public.bank_line_status(l),
+$a$, $b$      'status', public.bank_line_status(l),
+      -- the costs and the income booked from the movement, and why an open one waits
+      'entries', public.bank_line_entries_json(l.id),
+      'to_clarify', public.bank_line_to_clarify(l),
+$b$)) x(fn, old_text, new_text)
+  loop
+    v := pg_temp.anchor_replace(pg_get_functiondef(k.fn::regprocedure), k.old_text, k.new_text);
+    if v is null then raise exception '% is not as expected: %', k.fn, left(k.old_text, 60) using errcode = 'P0001'; end if;
+    execute v;
+  end loop;
+end
+$patch$;
+
+-- ── As last time ────────────────────────────────────────────────────────────
+-- What the text of a movement says without its digits and dates: "Fee 10/2026 no. 4711" and "Fee 11/2026 no. 4720" are
+-- the same. Empty when fewer than four letters remain, for that says nothing.
+create or replace function public.bank_line_text_key(p_text text)
+returns text language sql immutable set search_path = public as $fn$
+  select case when char_length(replace(x.k, ' ', '')) >= 4 then x.k else '' end
+    from (select btrim(regexp_replace(lower(coalesce(p_text, '')), '[^[:alpha:]]+', ' ', 'g')) as k) x;
+$fn$;
+revoke execute on function public.bank_line_text_key(text) from public, anon, authenticated;
+
+-- For each open movement of a statement, what the newest movement like it ended as: the same direction and the same
+-- account of the other side, else the same text. It is read, never booked.
+create or replace function public.bank_line_last_time_v1(p_statement_id uuid)
+returns jsonb language plpgsql stable security definer set search_path = public as $fn$
+declare
+  v_ws uuid;
+begin
+  select workspace_id into v_ws from public.bank_statements where id = p_statement_id;
+  perform public.bank_import_actor(v_ws, 'read');
+  return coalesce((
+    with ended as materialized (
+      select l.id, l.amount_cents > 0 as money_in, l.counterparty_iban as iban, l.value_date,
+             public.bank_line_text_key(concat_ws(' ', l.counterparty_name, l.remittance)) as key,
+             e.direction as ended_as, null::text as kind, e.category_id, e.category, e.created_datetime as at
+        from public.bank_line_entries e join public.bank_statement_lines l on l.id = e.line_id
+       where e.workspace_id = v_ws and e.undoes_entry_id is null and (e.direction = 'income') = (l.amount_cents > 0)
+         and not exists (select 1 from public.bank_line_entries u where u.undoes_entry_id = e.id)
+      union all
+      select l.id, l.amount_cents > 0, l.counterparty_iban, l.value_date,
+             public.bank_line_text_key(concat_ws(' ', l.counterparty_name, l.remittance)),
+             'set_aside', c.kind, null, '', c.created_datetime
+        from public.bank_statement_lines l join public.bank_line_closures c on c.id = l.closure_id
+       where l.workspace_id = v_ws and l.state = 'set_aside' and c.kind <> 'returned'
+    ), todo as materialized (
+      select l.id, l.position, l.amount_cents > 0 as money_in, l.counterparty_iban as iban,
+             public.bank_line_text_key(concat_ws(' ', l.counterparty_name, l.remittance)) as key
+        from public.bank_statement_lines l
+       where l.statement_id = p_statement_id and l.state = 'open' and public.bank_line_status(l) = 'open'
+         and public.bank_line_is_unmapped(l)
+    )
+    select jsonb_agg(jsonb_build_object('line_id', t.id, 'ended_as', b.ended_as, 'set_aside_kind', b.kind,
+                       -- a category that was retired since is named and not proposed
+                       'category_id', case when c.retired_at is null then b.category_id end, 'category_code', c.code,
+                       'category', b.category, 'reason', b.reason, 'day', b.value_date, 'from_line_id', b.id) order by t.position)
+      from todo t
+      cross join lateral (
+        select e.*, case when t.iban <> '' and e.iban = t.iban then 'iban' else 'text' end as reason from ended e
+         where e.money_in = t.money_in and ((t.iban <> '' and e.iban = t.iban) or (t.key <> '' and e.key = t.key))
+         order by (t.iban <> '' and e.iban = t.iban) desc, e.value_date desc, e.at desc, e.id limit 1) b
+      left join public.expense_categories c on c.id = b.category_id), '[]'::jsonb);
+end;
+$fn$;
+revoke execute on function public.bank_line_last_time_v1(uuid) from public, anon;
+grant execute on function public.bank_line_last_time_v1(uuid) to authenticated;
+
+select public.set_deskilo_schema_version(1378);
