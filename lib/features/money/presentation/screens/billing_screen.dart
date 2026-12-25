@@ -156,10 +156,8 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
 
   // ---- fee bands ----------------------------------------------------------
 
-  /// The one fee as typed, null when it is no amount; what was said about it goes.
-  void _setOneFee(int? cents) => setState(() => _bands.first
-    ..feeCents = cents
-    ..problems.clear());
+  /// Puts the [corrected] draft in the place of band [index]; what was said about the old one goes with it.
+  void _setBand(int index, BillingBandDraft corrected) => setState(() => _bands[index] = corrected);
 
   void _addBand() {
     // Split the last band at its midpoint; the owner adjusts the boundary
@@ -311,7 +309,7 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
       isLast: isLast,
       currencyCode: ref.read(currentWorkspaceProvider).value?.currencyCode ?? WorkspaceCurrency.code,
       overage: ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.placeBooking),
-      onDone: (corrected) => setState(() => _bands[index] = corrected),
+      onDone: (corrected) => _setBand(index, corrected),
       onRemove: isLast ? null : () => _removeBand(draft), // #194 the last band ends at 100 % and stays
     ).open(context));
   }
@@ -383,7 +381,12 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
           help: help(HelpAnchor.billingFeeBands),
           padded: true,
           children: [
-            BillingOneFee(draft: _bands.first, currencyCode: workspace?.currencyCode ?? WorkspaceCurrency.code, onChanged: _setOneFee),
+            BillingOneFee(
+              key: const ValueKey('billing-one-fee'),
+              draft: _bands.first,
+              currencyCode: workspace?.currencyCode ?? WorkspaceCurrency.code,
+              onChanged: (typed) => _setBand(0, typed),
+            ),
             vatHint,
             vatRate,
           ],

@@ -744,6 +744,7 @@ const Set<String> uiKeys = {
   'billing-new-level',
   'billing-new-package',
   'billing-one-fee',
+  'billing-one-fee-amount',
   'billing-package-days',
   'billing-package-edit-days',
   'billing-package-edit-name',

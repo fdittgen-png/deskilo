@@ -17,8 +17,8 @@ class BillingOneFee extends StatefulWidget {
   final BillingBandDraft draft;
   final String currencyCode;
 
-  /// Given the fee as typed, or null when it is no amount.
-  final ValueChanged<int?> onChanged;
+  /// Given the band with the fee as typed, which is null when it is no amount.
+  final ValueChanged<BillingBandDraft> onChanged;
 
   @override
   State<BillingOneFee> createState() => _BillingOneFeeState();
@@ -32,8 +32,12 @@ class _BillingOneFeeState extends State<BillingOneFee> {
   String _written(int? cents) =>
       cents == null ? '' : amountInputText(cents, currency: widget.currencyCode, locale: appFormatOf(context).locale);
 
-  /// The fee in [text], or null when it is empty, no number or below zero.
-  int? _read(String text) => appFormatOf(context).readAmount(text, currency: widget.currencyCode, allowNegative: false).minor;
+  /// The band with the fee in [text]: null when that is empty, no number or below zero.
+  BillingBandDraft _typed(String text) => BillingBandDraft(
+    toPct: widget.draft.toPct,
+    feeCents: appFormatOf(context).readAmount(text, currency: widget.currencyCode, allowNegative: false).minor,
+    overageCents: widget.draft.overageCents,
+  );
 
   @override
   void dispose() {
@@ -45,7 +49,7 @@ class _BillingOneFeeState extends State<BillingOneFee> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return AppAmountField(
-      key: const ValueKey('billing-one-fee'),
+      key: const ValueKey('billing-one-fee-amount'),
       controller: _fee,
       label: l10n.billingBandFee,
       helper: l10n.billingOneFeeHint,
@@ -53,7 +57,7 @@ class _BillingOneFeeState extends State<BillingOneFee> {
       allowNegative: false,
       isRequired: true,
       showProblem: widget.draft.problems.contains(BillingBandField.fee),
-      onChanged: (text) => widget.onChanged(_read(text)),
+      onChanged: (text) => widget.onChanged(_typed(text)),
     );
   }
 }

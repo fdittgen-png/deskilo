@@ -10,10 +10,10 @@ import 'office.dart';
 import 'seat.dart';
 
 /// The cells a level has at most from left to right and from top to bottom: an object that ends beyond is not drawn.
-const int storedLevelMaxCells = 1000;
+const int _maxCells = 1000;
 
 /// The rooms, desks, seats and symbols a level draws at most, so that no stored plan holds up the page that shows it.
-const int storedLevelMaxObjects = 2000;
+const int _maxObjects = 2000;
 
 /// The level of [levels] with the most seats as a [FloorPlan], the first of them when several have as many; null when no
 /// level holds anything that can be drawn.
@@ -28,14 +28,14 @@ FloorPlan? storedFloorPlan(List<Object?> levels) {
   return fullest;
 }
 
-/// One stored level, up to [storedLevelMaxObjects]: a snapshot has no ids, so each object is named by its place in the
+/// One stored level, up to [_maxObjects]: a snapshot has no ids, so each object is named by its place in the
 /// list.
 FloorPlan _levelPlan(String levelId, Object? level) {
   final offices = <Office>[];
   final desks = <Desk>[];
   final seats = <Seat>[];
   final images = <PlanImage>[];
-  bool full() => offices.length + desks.length + seats.length + images.length >= storedLevelMaxObjects;
+  bool full() => offices.length + desks.length + seats.length + images.length >= _maxObjects;
   for (final office in _rows(level, 'offices')) {
     if (full()) break;
     final officeRect = _rect(office);
@@ -115,15 +115,15 @@ List<Map<Object?, Object?>> _rows(Object? row, String key) => switch (row) {
   _ => const [],
 };
 
-/// Whether [rect] has a size and lies on a level of [storedLevelMaxCells]. The size is taken from the limit, not added
+/// Whether [rect] has a size and lies on a level of [_maxCells]. The size is taken from the limit, not added
 /// to the place: the sum of two very large numbers would turn negative and pass.
 bool _fitsLevel(GridRect rect) =>
     rect.x >= 0 &&
     rect.y >= 0 &&
     rect.w > 0 &&
     rect.h > 0 &&
-    rect.x <= storedLevelMaxCells - rect.w &&
-    rect.y <= storedLevelMaxCells - rect.h;
+    rect.x <= _maxCells - rect.w &&
+    rect.y <= _maxCells - rect.h;
 
 /// Where an object stands on a level, null when any side is missing or it does not fit there.
 GridRect? _rect(Map<Object?, Object?> row) {
