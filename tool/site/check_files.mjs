@@ -15,10 +15,23 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {Agent as HttpAgent, get as httpGet} from 'node:http';
 import {Agent as HttpsAgent, get as httpsGet} from 'node:https';
+import {setTimeout as sleep} from 'node:timers/promises';
 import {option} from '../web/build_layout.mjs';
 
 /// How long the site may be silent in the middle of an answer, in milliseconds.
 const patience = 30000;
+
+/// A host counts requests and answers 429 for a while when they are too many. How long to rest when it does not say it,
+/// the longest rest it may ask for, both in seconds, and how often one file is asked for again.
+const usualRest = 60, longestRest = 300, mostRests = 10;
+
+/// The site asked for a rest of [seconds]: that says nothing about the file.
+class RestAsked extends Error {
+  constructor(seconds) {
+    super(`the site asks for a rest of ${seconds} s`);
+    this.seconds = seconds;
+  }
+}
 
 /// A reason to stop before anything is asked: a wrong call.
 class UsageError extends Error {}
@@ -55,14 +68,18 @@ function listed(list) {
 const addressOf = (path) => (/^(b\/|[^/]+$)/.test(path) ? '/app/' : '/') + path.split('/').map(encodeURIComponent).join('/');
 
 /// What is wrong with the answer to [url] for a file of [size] bytes with the [digest];
-/// nothing when it is the built one. Fails when no whole answer came.
+/// nothing when it is the built one. Fails when no whole answer came or the site asked for a rest.
 function faultOf(url, {size, digest}, agent) {
   return new Promise((resolve, reject) => {
     const get = url.startsWith('https:') ? httpsGet : httpGet;
     const request = get(url, {agent, timeout: patience}, (response) => {
       if (response.statusCode !== 200) {
         response.resume();
-        response.on('end', () => resolve(`expected 200, got ${response.statusCode}`)).on('error', reject);
+        response.on('error', reject).on('end', () => {
+          if (response.statusCode !== 429) return resolve(`expected 200, got ${response.statusCode}`);
+          const asked = response.headers['retry-after'];
+          reject(new RestAsked(/^\d+$/.test(asked) ? Math.min(Number(asked), longestRest) : usualRest));
+        });
         return;
       }
       const hash = createHash('sha256');
@@ -80,16 +97,30 @@ function faultOf(url, {size, digest}, agent) {
 }
 
 /// Asks the site at [base] for each of [files], [atOnce] at a time; answers the faults as
-/// "path: what is wrong", in the order of the list.
+/// "path: what is wrong", in the order of the list. When the site asks for a rest, nothing is asked until it is over.
 async function faultsIn(files, base, atOnce) {
   const Agent = base.startsWith('https:') ? HttpsAgent : HttpAgent;
   const agent = new Agent({keepAlive: true, maxSockets: atOnce});
   const faults = [];
-  let next = 0;
+  let next = 0, restUntil = 0;
+  const askRested = async (file) => {
+    for (let rests = 0; rests <= mostRests; rests++) {
+      while (restUntil > Date.now()) await sleep(restUntil - Date.now());
+      try {
+        return await faultOf(base + addressOf(file.path), file, agent);
+      } catch (error) {
+        if (!(error instanceof RestAsked)) throw error;
+        // Those who asked at the same time are all refused: the first one says it.
+        if (restUntil <= Date.now()) console.log(`${error.message}, after ${next} of ${files.length} files`);
+        restUntil = Math.max(restUntil, Date.now() + error.seconds * 1000);
+      }
+    }
+    return `still refused as one request too many after ${mostRests} rests`;
+  };
   const worker = async () => {
     while (next < files.length) {
       const at = next++;
-      const ask = () => faultOf(base + addressOf(files[at].path), files[at], agent);
+      const ask = () => askRested(files[at]);
       // A server may close a waiting connection in the moment it is used again: that is no fault of the file.
       const fault = await ask().catch(ask).catch((error) => `no whole answer: ${error.message}`);
       if (fault) faults[at] = `${files[at].path}: ${fault}`;
