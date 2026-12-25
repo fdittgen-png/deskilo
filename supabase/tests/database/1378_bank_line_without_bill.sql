@@ -5,7 +5,7 @@
 -- 250.00. The limit of the business for one person, the same request twice, rights, another business's category, every
 -- function that writes on a movement on one that carries an entry, a movement to clarify, and what happened last time.
 begin;
-select plan(149);
+select plan(154);
 
 create or replace function pg_temp.v(p_key text) returns text language sql as $v$ select current_setting('be.' || p_key) $v$;
 create or replace function pg_temp.keep(p_key text, p_value text) returns void language sql as $k$ select set_config('be.' || p_key, p_value, false) $k$;
@@ -426,6 +426,13 @@ select is(pg_temp.book('payer', 'moved', 'cat') ->> 'status', 'reconciled', '41.
 select is(pg_temp.code('owner', 'moved', format('select public.pair_bank_lines_v1(@, %L, gen_random_uuid())', pg_temp.v('line_arrived'))), 'DKB01', 'a movement with an entry is no transfer between own accounts');
 select is(pg_temp.code('owner', 'arrived', format('select public.pair_bank_lines_v1(@, %L, gen_random_uuid())', pg_temp.v('line_moved'))), 'DKB01', 'nor from its other side');
 select is(pg_temp.unbook('payer', 'moved') ->> 'status', 'open', 'the entry is undone');
+-- A fee leaves the movement open: that it carries an entry is all that tells it from an untouched one.
+select is(pg_temp.book('biller', 'arrived', 'cat', null, 500) ->> 'status', 'open', 'a movement with the fee the bank kept is still open');
+select is(pg_temp.code(x.who, 'arrived', x.q), 'DKB01', x.says) from (values
+  ('biller', 'select public.set_aside_bank_line_v1(@, ''private'', '''', gen_random_uuid())', 'and is not set aside'),
+  ('owner', format('select public.pair_bank_lines_v1(@, %L, gen_random_uuid())', pg_temp.v('line_moved')), 'nor a transfer between own accounts'),
+  ('biller', 'select public.link_bank_line_payout_v1(@, gen_random_uuid(), gen_random_uuid())', 'nor a payout''s arrival')) x(who, q, says);
+select is(pg_temp.unbook('biller', 'arrived') ->> 'left_cents', '4100', 'the fee is undone');
 select is(pg_temp.ask('owner', format('select public.pair_bank_lines_v1(%L, %L, gen_random_uuid())', pg_temp.v('line_moved'), pg_temp.v('line_arrived'))) ->> 'status', 'set_aside', 'then the two are one transfer');
 select is(pg_temp.book('payer', 'moved', 'cat') ->> 'refused', 'DKB01', 'and nothing is booked from it');
 
