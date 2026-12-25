@@ -1141,6 +1141,31 @@ Cuando un cliente, un proveedor o un profesor suyo es una empresa que también u
 
 **Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Acceso por cuenta de un cliente facturado](help:user.money.customers.access)
 
+<!-- anchor: user.money.invoices.linked -->
+### Enviar una factura directamente a una empresa vinculada
+
+**Público:** Administrador/a · Propietario
+
+Su cliente es una empresa vinculada y quiere que su factura llegue allí sin pasar por un PDF. Necesita el derecho a emitir facturas, y el vínculo debe estar confirmado.
+
+**Pasos**
+
+1. Prepare la factura o el abono como siempre, hasta el último paso antes de emitir.
+2. Mire la línea marcada **Va directamente a** con el nombre de la empresa. Déjela marcada para entregar la factura; desmárquela para enviarla usted.
+3. Emita la factura. Se entrega justo después, y la aplicación dice **Entregada a** con el nombre de la empresa.
+4. Abra la factura más tarde para ver cómo está: **Entregada a** con el nombre y el día, o **No entregada** con **Enviar de nuevo**.
+
+**Conviene saber**
+
+- **No entregada.** La factura está emitida y queda como está; solo falló el camino hacia la otra empresa, o se quitó la marca. **Enviar de nuevo** la entrega; por muchas veces que la envíe, la otra empresa la tiene una sola vez.
+- **Allí no se reciben facturas.** Si la otra empresa no lleva sus compras en DesKilo, la aplicación dice que no recibe facturas aquí. Envíe el PDF como antes.
+- **Una factura anterior.** Una factura emitida antes de confirmarse el vínculo no se envía sola. Ábrala, elija **Más** y luego **Enviar a** con el nombre de la empresa.
+- **Varias facturas a la vez.** Cada cliente tiene su propia línea, y las facturas se entregan una tras otra. Las que no se entregaron se nombran.
+- Usted ve que la factura se entregó y nada más: si la otra empresa la ha leído, aprobado o pagado, se lo dice ella misma.
+- La línea falta mientras el vínculo espera su respuesta, y para un cliente vinculado a más de una empresa. Una factura anulada no se puede enviar.
+
+**Véase también:** [Trabajar con una empresa vinculada](help:user.money.customers.link) · [Una factura de cliente sin mes](help:user.money.invoices.standalone)
+
 <!-- anchor: user.money.invoices.standalone -->
 ### Una factura de cliente sin mes
 

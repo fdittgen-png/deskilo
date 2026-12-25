@@ -159,6 +159,7 @@
   "user.money.customers.billing": "Clients facturés",
   "user.money.customers.access": "Accès par compte d'un client facturé",
   "user.money.customers.link": "Travailler avec une entreprise liée",
+  "user.money.invoices.linked": "Envoyer une facture directement à une entreprise liée",
   "user.money.invoices.standalone": "Une facture client sans mois",
   "user.money.invoices.goods": "Des biens sur une facture",
   "user.money.invoices.credit-note": "Avoirs",

@@ -3772,6 +3772,31 @@ When a customer, a supplier or a teacher of yours is a business that also uses D
 
 **See also:** [Billing customers](#billing-customers) · [Account access for a billing customer](#account-access-for-a-billing-customer)
 
+<!-- anchor: user.money.invoices.linked -->
+### Send an invoice straight to a linked business
+
+**Audience:** Administrator · Owner
+
+When your customer is a linked business, you want your invoice to arrive there without a PDF in between. You need the right to issue invoices, and the link must be confirmed.
+
+**Steps**
+
+1. Prepare the invoice or the credit note as always, up to the last step before you issue it.
+2. Look at the ticked line **Goes straight to** with the name of the business. Leave it ticked to deliver the invoice; take the tick away to send it yourself.
+3. Issue. The invoice is delivered right after it was issued, and the app says **Delivered to** with the name of the business.
+4. Open the invoice later to see where it stands: **Delivered to** with the name and the day, or **Not delivered** with **Send again**.
+
+**Good to know**
+
+- **Not delivered.** The invoice is issued and stays as it is; only the way to the other business did not work out, or the tick was taken away. **Send again** delivers it; however often you send it, the other business has it once.
+- **No invoices taken there.** If the other business does not keep its purchases in DesKilo, the app says that it does not take invoices here. Send the PDF as before.
+- **An older invoice.** An invoice issued before the link was confirmed is not sent by itself. Open it, choose **More** and then **Send to** with the name of the business.
+- **Several invoices at once.** Each customer has a line of its own, and the invoices are delivered one after the other. Those that were not delivered are named.
+- You see that the invoice was delivered and nothing else: whether the other business has read, approved or paid it, it tells you itself.
+- The line is missing while the link waits for its answer, and for a customer linked to more than one business. A cancelled invoice cannot be sent.
+
+**See also:** [Work with a linked business](#work-with-a-linked-business) · [A customer invoice without a month](#a-customer-invoice-without-a-month)
+
 <!-- anchor: user.money.invoices.standalone -->
 ### A customer invoice without a month
 

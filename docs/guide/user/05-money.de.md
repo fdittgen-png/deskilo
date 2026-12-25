@@ -1141,6 +1141,31 @@ Wenn ein Kunde, ein Lieferant oder eine Lehrkraft von Ihnen ein Unternehmen ist,
 
 **Siehe auch:** [Rechnungskunden](help:user.money.customers.billing) · [Kontozugang für einen Rechnungskunden](help:user.money.customers.access)
 
+<!-- anchor: user.money.invoices.linked -->
+### Eine Rechnung direkt an ein verknüpftes Unternehmen senden
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ihr Kunde ist ein verknüpftes Unternehmen, und Ihre Rechnung soll dort ohne Umweg über ein PDF ankommen. Sie brauchen das Recht, Rechnungen auszustellen, und die Verknüpfung muss bestätigt sein.
+
+**Schritte**
+
+1. Bereiten Sie die Rechnung oder die Gutschrift wie immer vor, bis zum letzten Schritt vor dem Ausstellen.
+2. Sehen Sie sich die angekreuzte Zeile **Geht direkt an** mit dem Namen des Unternehmens an. Lassen Sie das Kreuz stehen, um die Rechnung zuzustellen; nehmen Sie es weg, um sie selbst zu senden.
+3. Stellen Sie die Rechnung aus. Sie wird gleich danach zugestellt, und die App sagt **Zugestellt an** mit dem Namen des Unternehmens.
+4. Öffnen Sie die Rechnung später, um zu sehen, wo sie steht: **Zugestellt an** mit Namen und Tag, oder **Nicht zugestellt** mit **Erneut senden**.
+
+**Gut zu wissen**
+
+- **Nicht zugestellt.** Die Rechnung ist ausgestellt und bleibt, wie sie ist; nur der Weg zum anderen Unternehmen hat nicht geklappt, oder das Kreuz wurde weggenommen. **Erneut senden** stellt sie zu; so oft Sie auch senden, das andere Unternehmen hat sie einmal.
+- **Dort werden keine Rechnungen angenommen.** Führt das andere Unternehmen seine Einkäufe nicht in DesKilo, sagt die App, dass es hier keine Rechnungen annimmt. Senden Sie das PDF wie bisher.
+- **Eine ältere Rechnung.** Eine Rechnung, die vor der Bestätigung der Verknüpfung ausgestellt wurde, wird nicht von selbst gesendet. Öffnen Sie sie, wählen Sie **Mehr** und dann den Eintrag, der sie an das Unternehmen sendet.
+- **Mehrere Rechnungen auf einmal.** Jeder Kunde hat seine eigene Zeile, und die Rechnungen werden nacheinander zugestellt. Nicht zugestellte werden genannt.
+- Sie sehen, dass die Rechnung zugestellt wurde, und sonst nichts: Ob das andere Unternehmen sie gelesen, genehmigt oder bezahlt hat, sagt es Ihnen selbst.
+- Die Zeile fehlt, solange die Verknüpfung auf ihre Antwort wartet, und bei einem Kunden, der mit mehr als einem Unternehmen verknüpft ist. Eine stornierte Rechnung kann nicht gesendet werden.
+
+**Siehe auch:** [Mit einem verknüpften Unternehmen arbeiten](help:user.money.customers.link) · [Eine Kundenrechnung ohne Monat](help:user.money.invoices.standalone)
+
 <!-- anchor: user.money.invoices.standalone -->
 ### Eine Kundenrechnung ohne Monat
 
