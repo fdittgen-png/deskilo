@@ -105,8 +105,6 @@ de memberBadgesTooltip
 de memberKioskLabel
 de membersColName
 de membersColStatus
-de myReservationsColumnStatus
-de myReservationsColumnWorkspace
 de navigationTitle
 de notifCategoryCheckIns
 de numberSequenceSuffix
@@ -249,7 +247,6 @@ es mcpConnectTabVscode
 es meContextPersonal
 es memberPlanShare
 es membersTabPlan
-es myBusinessesFacePersonal
 es payFieldClientId
 es paymentBicLabel
 es paymentInstructionsIbanTitle

@@ -8,8 +8,8 @@ import 'package:flutter/material.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
-import 'kit/me_menu.dart';
-import 'kit/me_tokens.dart';
+import '../../../core/ui/me_kit/me_menu.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 
 /// One way out of a space: the menu lists one per side of the row.
 class SpaceLeaveItem {
@@ -118,7 +118,6 @@ class SpaceRowControls extends StatelessWidget {
         ],
         MeMenuButton<_MenuAction>(
           key: ValueKey(key),
-          title: name,
           tooltip: l10n.spaceOptions(name),
           note: switch (hostedOn) {
             final server? => Row(

@@ -1,8 +1,8 @@
 {
   "@@locale": "de",
-  "profilesSectionMine": "Ihre Arbeitsbereiche",
+  "profilesSectionMine": "Ihre Orte",
   "profilesSectionPlatform": "Plattform",
-  "profilesAllWorkspaces": "Alle Arbeitsbereiche (Plattformbetreiber)",
+  "profilesAllWorkspaces": "Alle Betriebe (Plattformbetreiber)",
   "@profilesAllWorkspaces": {
     "description": "#937 platform owner: profilesAllWorkspaces"
   },

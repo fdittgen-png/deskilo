@@ -1,4 +1,6 @@
 {
   "@@locale": "it",
-  "meThreadShared": "In comune"
+  "meThreadShared": "In comune",
+  "inboxPinned": "Fissate",
+  "inboxEarlier": "Prima"
 }

@@ -1,91 +1,104 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3599 — Me › Finances, the card above my open documents: what I owe, one
-// figure per currency and never one across currencies; a credit taken off
-// the invoices of the business that issued it only; a credit a business
-// still holds for me said apart; a figure marked late only where an invoice
-// in that currency is.
+// #3599 — what I owe, over my open documents on a phone and in the panel beside them at the desk: one sum per currency and
+// never one across currencies; a credit taken off the invoices of the business that issued it only; a credit a business
+// still holds for me said apart; a sum marked late only where an invoice in that currency is.
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/theme/app_typography.dart';
+import '../../../../core/privacy/private_values.dart';
+import '../../../../core/ui/me_kit/me_card.dart';
+import '../../../../core/ui/me_kit/me_entry.dart' show MeStanding;
+import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../domain/finance_overview.dart';
 
-class FinancesOwedSummary extends StatelessWidget {
-  const FinancesOwedSummary({super.key, required this.data, required this.now});
+class FinancesOwedSummary extends ConsumerStatefulWidget {
+  const FinancesOwedSummary({super.key, required this.data, required this.now, this.hides = false});
 
-  /// My production documents, as the lists below show them.
+  /// My production documents, as the lists show them.
   final FinanceOverview data;
   final DateTime now;
 
+  /// Whether the sums wait until they are asked for, as the amounts of the documents under them do: on a phone, which is
+  /// read where others can see it.
+  final bool hides;
+
+  /// Whether there is a sum to say at all.
+  static bool says(FinanceOverview data) =>
+      data.owedByCurrency.isNotEmpty || data.beingValidatedByCurrency.isNotEmpty || data.inMyFavourByCurrency.isNotEmpty;
+
+  @override
+  ConsumerState<FinancesOwedSummary> createState() => _OwedState();
+}
+
+class _OwedState extends ConsumerState<FinancesOwedSummary> {
+  /// The eye: null follows the privacy choice; true or false is the person's choice for this view.
+  bool? _shown;
+
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
+    final l10n = context.l10n, t = MeTokens.of(context), data = widget.data;
     final money = personalFormatOf(context);
-    final toPay = data.owedByCurrency;
-    final credit = data.inMyFavourByCurrency;
-    final validating = data.beingValidatedByCurrency;
-    final late = data.overdueCurrencies(now);
-    final overdue = data.payable.where((i) => i.overdueAt(now)).length;
-    return Card(
+    final shown = !widget.hides || (_shown ?? !ref.watch(privateValuesMaskedProvider));
+    final late = data.overdueCurrencies(widget.now);
+    final overdue = data.payable.where((i) => i.overdueAt(widget.now)).length;
+    MeSum sum(String key, MapEntry<String, int> e, String word, IconData sign, Color color) => MeSum(
+      word: word,
+      sign: sign,
+      color: color,
+      amountKey: ValueKey('$key-${e.key}'),
+      amount: shown ? money.moneyNamed(e.key).formatMinor(e.value) : l10n.financesAmountMasked(e.key),
+      said: shown ? null : l10n.financesAmountHidden,
+    );
+    return Padding(
       key: const ValueKey('finances-summary'),
-      child: Padding(
-        padding: AppSpacing.mdAll,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (toPay.isNotEmpty) ...[
-              Text(l10n.cashHubToPay, style: theme.textTheme.labelLarge),
-              const SizedBox(height: AppSpacing.xs),
-            ],
-            for (final e in toPay.entries)
-              Text(
-                money.moneyNamed(e.key).formatMinor(e.value),
-                key: ValueKey('finances-to-pay-${e.key}'),
-                style: theme.textTheme.headlineSmall?.strong.copyWith(
-                  color: late.contains(e.key) ? theme.colorScheme.error : null,
+      padding: const EdgeInsetsDirectional.fromSTEB(MeSpace.s4, MeSpace.s2, MeSpace.s2, MeSpace.s1),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: MeSpace.s2,
+              children: [
+                Wrap(
+                  spacing: MeSpace.s2,
+                  runSpacing: MeSpace.s2,
+                  children: [
+                    for (final e in data.owedByCurrency.entries)
+                      sum(
+                        'finances-to-pay',
+                        e,
+                        l10n.cashHubToPay,
+                        Icons.south_east_rounded,
+                        late.contains(e.key) ? t.states.danger : t.states.warning,
+                      ),
+                    // #3682 — paid, the business has not confirmed yet: outside To pay
+                    for (final e in data.beingValidatedByCurrency.entries)
+                      sum('finances-being-validated', e, l10n.financesBeingValidated, MeStanding.waiting.sign!, t.accent),
+                    for (final e in data.inMyFavourByCurrency.entries)
+                      sum('finances-credit', e, l10n.financesYourCredit, Icons.north_west_rounded, t.states.success),
+                  ],
                 ),
-              ),
-            if (overdue > 0)
-              Padding(
-                padding: const EdgeInsets.only(top: AppSpacing.xs),
-                child: Text(
-                  l10n.financesOverdueCount(overdue),
-                  key: const ValueKey('finances-overdue'),
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.error,
+                if (overdue > 0)
+                  Text(
+                    l10n.financesOverdueCount(overdue),
+                    key: const ValueKey('finances-overdue'),
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(color: t.states.danger).meSelected,
                   ),
-                ),
-              ),
-            // #3682 — paid, the business has not confirmed yet: its own
-            // line per currency, outside To pay.
-            if (validating.isNotEmpty) ...[
-              if (toPay.isNotEmpty) const SizedBox(height: AppSpacing.sm),
-              Text(l10n.financesBeingValidated,
-                  style: theme.textTheme.labelLarge),
-              for (final e in validating.entries)
-                Text(
-                  money.moneyNamed(e.key).formatMinor(e.value),
-                  key: ValueKey('finances-being-validated-${e.key}'),
-                  style: theme.textTheme.titleMedium?.strong,
-                ),
-            ],
-            if (credit.isNotEmpty) ...[
-              if (toPay.isNotEmpty || validating.isNotEmpty)
-                const SizedBox(height: AppSpacing.sm),
-              Text(l10n.financesYourCredit, style: theme.textTheme.labelLarge),
-              for (final e in credit.entries)
-                Text(
-                  money.moneyNamed(e.key).formatMinor(e.value),
-                  key: ValueKey('finances-credit-${e.key}'),
-                  style: theme.textTheme.titleMedium?.strong,
-                ),
-            ],
-          ],
-        ),
+              ],
+            ),
+          ),
+          if (widget.hides)
+            IconButton(
+              key: const ValueKey('finances-summary-eye'),
+              tooltip: shown ? l10n.meMoneyHideAll : l10n.meMoneyShowAll,
+              icon: Icon(shown ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+              onPressed: () => setState(() => _shown = !shown),
+            ),
+        ],
       ),
     );
   }

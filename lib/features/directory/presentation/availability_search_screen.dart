@@ -4,29 +4,33 @@
 // desk, a meeting room, a parking place or an office free for some dates and a party, and sees each business's own
 // answer as one of seven outcomes. Offers stand side by side only under the full comparison key; one that cannot is
 // shown apart with why. An incomplete search says so, never "no results". A search books nothing.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/navigation/routes.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/calendar_days.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/time/personal_day.dart';
 import '../../../core/ui/app_date_picker.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
-import '../../../core/ui/kit/page_bar.dart';
+import '../../../core/ui/me_kit/me_card.dart';
+import '../../../core/ui/me_kit/me_page.dart';
+import '../../../core/ui/me_kit/me_says.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/availability_search.dart';
 import '../domain/availability_answer.dart';
 import '../domain/availability_outcome.dart';
-import '../domain/offer_comparison.dart';
 import '../providers/availability_search_providers.dart';
 import '../providers/discovery_search_providers.dart';
+import 'availability_answers.dart';
+import 'directory_pages.dart';
+import 'public_workspace_view.dart';
 
 /// The resource types a business answers as places (the read's own set).
 const _resources = ['desk', 'meeting_room', 'parking', 'office'];
@@ -117,26 +121,32 @@ class _AvailabilitySearchScreenState
     });
   }
 
+  /// Over the answers, which are still there when the person comes back to compare.
   void _open(PublicWorkspace host) {
     ref.read(discoverySearchProvider.notifier).select(host);
-    context.go(Routes.discover);
+    unawaited(publicWorkspacePage.open<void>(context, PublicWorkspaceView(workspace: host)));
   }
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l10n;
-    final hosts = ref.watch(availabilityHostsProvider);
-    return Scaffold(
-      appBar: pageBar(context, title: l.availabilitySearchTitle),
-      body: ListView(
-        padding: AppSpacing.lgAll,
-        children: hosts.isEmpty
-            ? [Text(l.availabilitySearchNoHosts)]
-            : [
-                ..._question(l, hosts),
-                if (_result case final result?) ..._answers(l, hosts, result),
+    final l = context.l10n, hosts = ref.watch(availabilityHostsProvider);
+    return MePage(
+      title: l.availabilitySearchTitle,
+      reading: _running != null,
+      child: hosts.isEmpty
+          ? MeNothing(icon: Icons.travel_explore_outlined, text: l.availabilitySearchNoHosts)
+          : ListView(
+              padding: MePage.listPadding(context),
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: MeSpace.s4),
+                  child: MeCard(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: _question(l, hosts)),
+                  ),
+                ),
+                if (_result case final result?) AvailabilityAnswers(hosts: hosts, result: result, onOpen: _open),
               ],
-      ),
+            ),
     );
   }
 
@@ -173,7 +183,10 @@ class _AvailabilitySearchScreenState
         ),
       ),
       const FormGap(),
-      Text(l.availabilitySearchNotChecked),
+      Text(
+        l.availabilitySearchNotChecked,
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(color: MeTokens.of(context).secondaryText),
+      ),
       const FormGap(),
       if (_running case final running?)
         OutlinedButton(
@@ -189,82 +202,6 @@ class _AvailabilitySearchScreenState
               : () => _search(hosts),
           child: Text(format.searchFieldLabel),
         ),
-      const FormGap.large(),
-    ];
-  }
-
-  List<Widget> _answers(
-    AppLocalizations l,
-    List<PublicWorkspace> hosts,
-    AvailabilitySearchResult result,
-  ) {
-    final now = ref.read(clockProvider).now();
-    final comparison = compareOffers(result.offers, now);
-    final unanswered = result.hosts
-        .where((h) => h.outcome == HostOutcome.unreachable)
-        .length;
-    // one installation hosts several businesses under one origin: an offer is its business's through the answer it
-    // came in, never by its source alone
-    PublicWorkspace? hostById(String id) =>
-        hosts.where((h) => h.id == id).firstOrNull;
-    final offerHost = Map<Offer, PublicWorkspace?>.identity();
-    for (final h in result.hosts) {
-      for (final o in h.answer?.offers ?? const <Offer>[]) {
-        offerHost[o] = hostById(h.workspaceId);
-      }
-    }
-    final money = personalFormatOf(context);
-    String priced(Offer o) => money
-        .moneyNamed(o.terms.currency)
-        .formatMinor(o.terms.priceMinor + (o.terms.mandatoryFeesMinor ?? 0));
-    Widget offerTile(Offer o, {String? note, bool cheapest = false}) {
-      final host = offerHost[o];
-      return ListTile(
-        key: ObjectKey(o),
-        title: Text(host?.name ?? o.source),
-        subtitle: Text(
-          [
-            priced(o),
-            if (cheapest) l.availabilitySearchCheapest,
-            ?note,
-          ].join(' · '),
-        ),
-        trailing: host == null
-            ? null
-            : TextButton(
-                key: ValueKey('availability-open-${host.id}'),
-                onPressed: () => _open(host),
-                child: Text(l.availabilitySearchOpenHost),
-              ),
-      );
-    }
-
-    return [
-      if (result.incomplete)
-        Card(
-          key: const ValueKey('availability-incomplete'),
-          child: Padding(
-            padding: AppSpacing.mdAll,
-            child: Text(l.availabilitySearchIncomplete(unanswered)),
-          ),
-        ),
-      if (result.nothingAvailable)
-        Text(
-          l.availabilitySearchNoneFound,
-          key: const ValueKey('availability-none'),
-        ),
-      for (final group in comparison.groups)
-        for (final o in group.offers)
-          offerTile(o, cheapest: identical(o, group.cheapest)),
-      for (final (o, reason) in comparison.apart)
-        offerTile(o, note: _apartWords[reason]!(l)),
-      const Divider(),
-      for (final h in result.hosts)
-        ListTile(
-          key: ValueKey('availability-host-${h.workspaceId}'),
-          title: Text(hostById(h.workspaceId)?.name ?? h.source),
-          subtitle: Text(_outcomeWords[h.outcome]!(l)),
-        ),
     ];
   }
 }
@@ -275,23 +212,3 @@ final Map<String, String Function(AppLocalizations)> _resourceWords = {
   'parking': (l) => l.serviceOfferResourceParking,
   'office': (l) => l.serviceOfferResourceOffice,
 };
-
-final Map<HostOutcome, String Function(AppLocalizations)> _outcomeWords = {
-  HostOutcome.available: (l) => l.availabilityOutcomeAvailable,
-  HostOutcome.indicative: (l) => l.availabilityOutcomeIndicative,
-  HostOutcome.expired: (l) => l.availabilityOutcomeExpired,
-  HostOutcome.unsupported: (l) => l.availabilityOutcomeUnsupported,
-  HostOutcome.unreachable: (l) => l.availabilityOutcomeUnreachable,
-  HostOutcome.unavailable: (l) => l.availabilityOutcomeUnavailable,
-};
-
-final Map<NotComparableReason, String Function(AppLocalizations)> _apartWords =
-    {
-      NotComparableReason.unit: (l) => l.availabilityApartUnit,
-      NotComparableReason.coveredTime: (l) => l.availabilityApartCoveredTime,
-      NotComparableReason.resource: (l) => l.availabilityApartResource,
-      NotComparableReason.partySize: (l) => l.availabilityApartPartySize,
-      NotComparableReason.eligibility: (l) => l.availabilityApartEligibility,
-      NotComparableReason.fees: (l) => l.availabilityApartFees,
-      NotComparableReason.expired: (l) => l.availabilityApartExpired,
-    };

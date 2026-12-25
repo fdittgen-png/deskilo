@@ -2009,13 +2009,14 @@ Pertenece a varios espacios y quiere ver todas sus facturas, pagos y recordatori
 
 **Pasos**
 
-1. Abra [Mis finanzas](app:/money), elija **Pagos** o **Facturas**, y pulse **Abrir para** su espacio en la tarjeta **Sus finanzas en todos sus espacios**.
-2. Elija una pestaña: **Pendiente**, **Pagadas**, **Pagos** o **Recordatorios**.
-3. Si pertenece a varios espacios, filtre por espacio en la parte superior.
+1. Abra [Mis finanzas](app:/me/data?view=finances) en Yo: están en **Mis datos**, detrás de su foto. Desde las finanzas de un espacio, la tarjeta **Sus finanzas en todos sus espacios** también lleva allí.
+2. Elija **Pendiente**, **Pagadas**, **Pagos** o **Recordatorios**.
+3. Si pertenece a varios negocios, pulse uno en la misma línea para ver solo sus documentos. El periodo y el tipo de documento están encima, al final de la línea.
+4. Pulse una factura para abrirla en el negocio que la emitió. **Pagar** la paga en línea; **He pagado**, en su menú de los tres puntos, indica que la pagó de otra manera.
 
 **Conviene saber**
 
-- **Pendiente** muestra «Nada que pagar — está al día» cuando no debe nada.
+- **Pendiente** pone primero lo vencido y después lo que está por pagar. Dice «Nada que pagar — está al día» cuando no debe nada.
 - **Recordatorios** enumera los recordatorios que ha recibido, con su nivel.
 - Desde la misma pantalla se accede al historial completo, al uso y a otros servidores.
 - Una factura aún por pagar muestra **Referencia que indicar**: la referencia impresa en la factura, fijada al emitirla. Cópiela con el botón de copiar e indíquela en su transferencia, para que la empresa encuentre su pago en su extracto. Una factura más antigua, o de un servidor que no la indica, no muestra ninguna.
@@ -2032,18 +2033,18 @@ Una empresa que le factura puede darle un código para que lea lo que le factura
 
 **Pasos**
 
-1. Abra [Mis finanzas](app:/money) y, en **Pendiente**, elija **Usar un código de facturación**.
+1. Abra [Mis finanzas](app:/me/data?view=finances), toque los tres puntos de arriba y elija **Usar un código de facturación**.
 2. Introduzca el código y elija **Comprobar el código**. Verá qué empresa le invita y a nombre de quién emite sus facturas.
 3. Elija **Aceptar**. Las facturas aparecen en **Facturado como cliente**.
 
 **Conviene saber**
 
-- Una tarjeta por empresa y por deudor: quien compra a título personal y para una empresa tiene dos tarjetas, y dos deudores de una misma empresa nunca se suman. Los importes de monedas distintas tampoco se suman.
+- Las facturas se enumeran por empresa y por deudor: quien compra a título personal y para una empresa tiene dos listas, y dos deudores de una misma empresa nunca se suman. Los importes de monedas distintas tampoco se suman.
 - Estas facturas no se cuentan con lo que debe como miembro y no figuran en sus listas de miembro ni en sus exportaciones.
 - Un código que no puede usarse (erróneo, caducado, retirado o ya tomado por otra cuenta) recibe siempre la misma respuesta: pida uno nuevo a la empresa.
 - Aceptar no le hace miembro de la empresa. La empresa puede terminar el acceso, y usted también; al terminar no se borra nada.
-- Si ya pagó, elija **Declarar como pagado** en la tarjeta y confirme: sus facturas abiertas se declaran pagadas para ese deudor, y la empresa confirma el pago. Si la empresa lo rechaza, se muestra el motivo y no se registra nada; si la respuesta se pierde, declare de nuevo.
-- Para pagar en línea, elija **Pagar** en la tarjeta y confirme: el pago se abre para ese deudor por lo que aún deben sus facturas abiertas, con el proveedor de pagos de la empresa. Si la empresa no acepta pagos en línea, se le indica; un pago interrumpido puede continuarse desde las mismas facturas.
+- Si ya pagó, elija **Declarar como pagado** junto al deudor y confirme: las facturas abiertas se declaran pagadas para ese deudor, y la empresa confirma el pago. Si la empresa lo rechaza, se muestra el motivo y no se registra nada; si la respuesta se pierde, declare de nuevo.
+- Para pagar en línea, elija **Pagar** junto al deudor y confirme: el pago se abre para ese deudor por lo que aún deben sus facturas abiertas, con el proveedor de pagos de la empresa. Si la empresa no acepta pagos en línea, se le indica; un pago interrumpido puede continuarse desde las mismas facturas.
 
 **Véase también:** [Sus finanzas en todos sus espacios](help:user.money.finances)
 
@@ -2052,12 +2053,12 @@ Una empresa que le factura puede darle un código para que lea lo que le factura
 
 **Público:** Miembro
 
-Una empresa le ha emitido facturas que no pertenecen a ningún mes. Se pagan juntas, aparte.
+Una empresa le ha emitido facturas que no pertenecen a ningún mes. Cada una se paga con su propio **Pagar**, o varias juntas.
 
 **Pasos**
 
-1. Abra [Mis finanzas](app:/money) y marque las facturas sin mes que quiere pagar. Son de una empresa y una moneda.
-2. Una barra indica cuántas ha marcado y su total. Elija **Pagar** para pagar en línea, o **He pagado** si ya pagó de otra manera.
+1. Abra [Mis finanzas](app:/me/data?view=finances) y marque las facturas sin mes que quiere pagar juntas. Son de una empresa y una moneda.
+2. La página indica cuántas ha marcado y su total: junto a la lista en una pantalla ancha, debajo de ella en un teléfono. Elija **Pagar** para pagar en línea, o **He pagado** si ya pagó de otra manera.
 3. La confirmación enumera las facturas y un único total. Confirme: se abre un pago o se envía una sola declaración.
 
 **Conviene saber**
@@ -2079,8 +2080,8 @@ Usted dirige o gestiona uno o varios negocios y quiere ver, desde Yo, lo que cad
 
 **Pasos**
 
-1. Abra [Mis finanzas](app:/money). Si puede leer las finanzas de un negocio, un selector arriba ofrece **Personal** y **Mis negocios**.
-2. Elija **Mis negocios**. Cada negocio tiene una tarjeta con un bloque por moneda: **Por cobrar**, **Declarado, pendiente de confirmación**, **Recibido, aún sin conciliar** y **Pendiente de aprobación**.
+1. Abra [Mis finanzas](app:/me/data?view=finances) en Yo.
+2. Elija **Mis negocios**, junto a **Recordatorios**. Esta opción aparece si puede leer las finanzas de un negocio. Cada negocio tiene una tarjeta con un bloque por moneda: **Por cobrar**, **Declarado, pendiente de confirmación**, **Recibido, aún sin conciliar** y **Pendiente de aprobación**.
 3. Toque una cifra para ver las facturas que la forman, **Mostrar más** si hay más, y toque una factura para abrirla en su negocio.
 4. Bajo **Por pagar**, **Proveedores** y **Gastos debidos a miembros** se listan por separado; toque cualquiera para ver las obligaciones que lo forman.
 

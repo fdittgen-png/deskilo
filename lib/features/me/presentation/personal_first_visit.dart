@@ -12,13 +12,15 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/theme/personal_theme.dart';
 import '../../../core/time/clock.dart';
+import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/form_kit.dart';
-import '../../../core/ui/kit/filled_field.dart';
-import '../../../core/ui/kit/status_chip.dart';
-import '../../../core/ui/kit/tile_row.dart';
+import '../../../core/ui/me_kit/me_card.dart';
+import '../../../core/ui/me_kit/me_entry.dart';
+import '../../../core/ui/me_kit/me_face.dart';
+import '../../../core/ui/me_kit/me_page.dart';
+import '../../../core/ui/me_kit/me_says.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../profile/domain/profile.dart';
 import '../../profile/providers/profile_providers.dart';
@@ -27,11 +29,9 @@ import '../../workspace/providers/workspace_providers.dart';
 import '../application/personal_commitments.dart';
 import '../application/personal_overview.dart';
 import '../domain/getting_started.dart';
-import '../domain/greeting.dart';
 import '../domain/my_spaces.dart';
 import '../domain/personal_workspace_refs.dart';
 import '../providers/me_providers.dart';
-import 'kit/me_card.dart';
 import 'me_shell.dart';
 import 'personal_overview_attention.dart';
 
@@ -146,71 +146,36 @@ IconData _stepIcon(StartedStep step) => switch (step) {
   StartedStep.profile => Icons.account_circle_outlined,
 };
 
-/// The card of the four first steps: a finished one is checked, the next is
-/// bold, the others quiet.
-class _FirstStepsCard extends StatelessWidget {
-  const _FirstStepsCard({required this.facts});
+/// One of the first steps: a finished one with its tick, the next one in the accent, the others quiet.
+class _Step extends StatelessWidget {
+  const _Step({required this.row});
 
-  final Map<StartedStep, bool?> facts;
+  final ({StartedStep step, StartedState state}) row;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final tokens = PersonalTheme.of(context);
-    return MeCard(
-      key: const ValueKey('me-getting-started'),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          MeCardLabel(l10n.meStartedTitle),
-          const SizedBox(height: AppSpacing.xs),
-          for (final row in startedRows(facts))
-            TileRow(
-              key: ValueKey('me-started-${row.step.name}'),
-              title: _stepLabel(l10n, row.step),
-              semanticLabel: switch (row.state) {
-                StartedState.done => l10n.commaPair(
-                  _stepLabel(l10n, row.step),
-                  l10n.meStartedDone,
-                ),
-                StartedState.next => l10n.commaPair(
-                  _stepLabel(l10n, row.step),
-                  l10n.meStartedNext,
-                ),
-                StartedState.later => _stepLabel(l10n, row.step),
-              },
-              leading: Icon(
-                row.state == StartedState.done
-                    ? Icons.check_circle
-                    : _stepIcon(row.step),
-                color: row.state == StartedState.done
-                    ? tokens.success
-                    : row.state == StartedState.later
-                    ? tokens.secondaryText
-                    : tokens.primary,
-              ),
-              trailing: switch (row.state) {
-                StartedState.done => StatusChip(
-                  tone: StatusTone.ok,
-                  label: l10n.meStartedDone,
-                ),
-                StartedState.next => StatusChip(
-                  tone: StatusTone.neutral,
-                  label: l10n.meStartedNext,
-                ),
-                StartedState.later => null,
-              },
-              onTap: _openStep(context, row.step),
-            ),
-        ],
-      ),
+    final l10n = context.l10n, t = MeTokens.of(context), done = row.state == StartedState.done;
+    final (color, word) = switch (row.state) {
+      StartedState.done => (t.states.success, l10n.meStartedDone),
+      StartedState.next => (t.accent, l10n.meStartedNext),
+      StartedState.later => (t.interactiveBorder, null),
+    };
+    return MeEntry(
+      key: ValueKey('me-started-${row.step.name}'),
+      title: _stepLabel(l10n, row.step),
+      hue: color,
+      face: MeFace.sign(done ? Icons.check_rounded : _stepIcon(row.step), hue: color),
+      corner: word == null
+          ? null
+          : Text(word, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: color)),
+      strong: row.state == StartedState.next,
+      onTap: _openStep(context, row.step),
     );
   }
 }
 
-/// While first steps remain, ONE line at the end of Home: how many are left
-/// and which comes next ("One step left · Add your name and photo"), one tap
-/// to it. The full card is the first visit's.
+/// While first steps remain, one line at the end of Today: how many are left and which comes next ("One step left · Add
+/// your name and photo"), one tap to it. All of them stand on the first visit's page.
 class FirstStepsRow extends StatelessWidget {
   const FirstStepsRow({super.key, required this.facts});
 
@@ -218,19 +183,16 @@ class FirstStepsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final rows = startedRows(facts);
-    final left = rows.where((r) => r.state != StartedState.done).toList();
+    final l10n = context.l10n, rows = startedRows(facts);
+    final left = rows.where((r) => r.state != StartedState.done).length;
     final next = rows.firstWhere((r) => r.state == StartedState.next).step;
-    final text = l10n.meStartedLeft(left.length, _stepLabel(l10n, next));
-    return MeCard(
+    return KeyedSubtree(
       key: const ValueKey('me-first-steps-row'),
-      child: TileRow(
+      child: MeEntry(
         key: const ValueKey('me-first-steps-open'),
-        title: text,
-        semanticLabel: text,
-        leading: Icon(_stepIcon(next)),
-        trailing: const Icon(Icons.chevron_right),
+        title: l10n.meStartedLeft(left, _stepLabel(l10n, next)),
+        face: MeFace.sign(_stepIcon(next)),
+        corner: Icon(Icons.chevron_right_rounded, color: MeTokens.of(context).secondaryText),
         onTap: _openStep(context, next),
       ),
     );
@@ -271,115 +233,88 @@ class _FirstVisitState extends ConsumerState<PersonalFirstVisit> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final tokens = PersonalTheme.of(context);
-    final profile = ref.watch(myProfileProvider).value;
-    final name = firstNameOf(
-      firstName: profile?.identity.firstName,
-      displayName: profile?.displayName,
-    );
-    void discover() => context.go(_discoverFocus);
-    return Column(
-      key: const ValueKey('me-first-visit'),
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          name == null ? l10n.meGreetingNoName : l10n.meWelcomeTitle(name),
-          style: theme.textTheme.headlineSmall?.copyWith(color: tokens.text),
-        ),
-        const SizedBox(height: AppSpacing.xs),
-        Text(
-          l10n.meWelcomeSubtitle,
-          style: theme.textTheme.bodyLarge?.copyWith(
-            color: tokens.secondaryText,
-          ),
-        ),
-        const SizedBox(height: AppSpacing.lg),
-        MeCard(
-          key: const ValueKey('me-first-visit-hero'),
-          hero: true,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                l10n.meFindPlaceTitle,
-                style: theme.textTheme.titleLarge?.copyWith(
-                  color: tokens.onPrimary,
+    final l10n = context.l10n, t = MeTokens.of(context), text = Theme.of(context).textTheme;
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
+        child: ListView(
+          key: const ValueKey('me-first-visit'),
+          padding: MePage.listPadding(context),
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(MeSpace.s4, MeSpace.s2, MeSpace.s4, MeSpace.s2),
+              child: MeCard(
+                key: const ValueKey('me-first-visit-hero'),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: MeSpace.s3,
+                  children: [
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        l10n.meFindPlaceTitle,
+                        style: text.titleLarge?.copyWith(color: t.text).meDisplay,
+                      ),
+                    ),
+                    AppTextField(
+                      key: const ValueKey('me-first-visit-search'),
+                      controller: _search,
+                      label: '',
+                      readOnly: true, // field-locked: a door to the search, opened by a tap
+                      onTap: () => context.go(_discoverFocus),
+                      hint: l10n.meFindPlaceHint,
+                      prefixIcon: const Icon(Icons.search_rounded),
+                    ),
+                    FilledButton(
+                      key: const ValueKey('me-first-visit-browse'),
+                      onPressed: () => context.go(MeTab.discover.path),
+                      child: Text(l10n.meFindPlaceBrowse),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(height: AppSpacing.md),
-              FilledField(
-                child: AppTextField(
-                  key: const ValueKey('me-first-visit-search'),
-                  controller: _search,
-                  label: '',
-                  readOnly: true, // field-locked: a door to the search, opened by a tap
-                  onTap: discover,
-                  hint: l10n.meFindPlaceHint,
-                  prefixIcon: const Icon(Icons.search),
-                  filled: true,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: FilledButton.tonal(
-                  key: const ValueKey('me-first-visit-browse'),
-                  style: FilledButton.styleFrom(
-                    minimumSize: const Size(0, PersonalShellMetrics.minTarget),
-                  ),
-                  onPressed: () => context.go(MeTab.discover.path),
-                  child: Text(l10n.meFindPlaceBrowse),
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        MeCard(
-          child: TileRow(
-            key: const ValueKey('me-first-visit-invitation'),
-            title: l10n.meInvitationTitle,
-            subtitle: l10n.meInvitationBody,
-            semanticLabel:
-                l10n.titleAndBody(l10n.meInvitationTitle, l10n.meInvitationBody),
-            leading: const Icon(Icons.qr_code_2_outlined),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => context.push(Routes.onboardingJoin),
-          ),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        _FirstStepsCard(facts: widget.facts),
-        const SizedBox(height: AppSpacing.md),
-        TextButton(
-          key: const ValueKey('me-first-visit-run'),
-          style: TextButton.styleFrom(
-            alignment: AlignmentDirectional.centerStart,
-            minimumSize: const Size(0, PersonalShellMetrics.minTarget),
-            tapTargetSize: MaterialTapTargetSize.padded,
-          ),
-          onPressed: () => context.push(Routes.onboarding),
-          child: Text.rich(
-            TextSpan(
+            ),
+            MeEntry(
+              key: const ValueKey('me-first-visit-invitation'),
+              title: l10n.meInvitationTitle,
+              face: const MeFace.sign(Icons.qr_code_2_outlined),
+              lines: [Text(l10n.meInvitationBody)],
+              corner: Icon(Icons.chevron_right_rounded, color: t.secondaryText),
+              onTap: () => context.push(Routes.onboardingJoin),
+            ),
+            Column(
+              key: const ValueKey('me-getting-started'),
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                TextSpan(
-                  text: '${l10n.meRunASpace} ',
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: tokens.secondaryText,
-                  ),
-                ),
-                TextSpan(
-                  text: l10n.meRunASpaceAction,
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: tokens.primary,
-                  ),
-                ),
+                MeHeading(l10n.meStartedTitle),
+                for (final row in startedRows(widget.facts)) _Step(row: row),
               ],
             ),
-          ),
+            Padding(
+              padding: const EdgeInsets.only(left: MeSpace.s1, top: MeSpace.s4, right: MeSpace.s1),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton(
+                  key: const ValueKey('me-first-visit-run'),
+                  onPressed: () => context.push(Routes.onboarding),
+                  child: Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(
+                          text: '${l10n.meRunASpace} ',
+                          style: text.bodyMedium?.copyWith(color: t.secondaryText),
+                        ),
+                        TextSpan(text: l10n.meRunASpaceAction),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
-      ],
+      ),
     );
   }
 }

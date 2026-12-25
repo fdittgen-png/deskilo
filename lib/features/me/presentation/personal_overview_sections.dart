@@ -1,13 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #2554 C2 — the Overview's Next commitment section, and the frame every
-// section shares. Each source has its own state: a read in progress, a
-// failure with its own Try again, a host that did not answer said beside
-// what the others answered. A successful empty answer is said for what it
-// covers, never as "nothing at all".
+// Me › Today: the next thing the person has to turn up for, and the frame every section of the page shares. Each source has
+// its own state: a read in progress, a failure with its own Try again, a host that did not answer said beside what the
+// others answered. A successful empty answer is said for what it covers, never as "nothing at all".
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:schedule_board/schedule_board.dart' show TileShape, WordsAndButton;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../../core/failure/problem_report.dart';
@@ -16,77 +15,66 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/time_zones.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/theme/personal_theme.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
-import '../../../core/ui/kit/retry_notice.dart';
-import '../../../core/ui/kit/status_chip.dart';
+import '../../../core/ui/me_kit/me_entry.dart';
+import '../../../core/ui/me_kit/me_face.dart';
+import '../../../core/ui/me_kit/me_says.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../sessions/presentation/session_leader_words.dart';
 import '../application/personal_commitments.dart';
 import '../application/personal_overview.dart';
 import '../domain/personal_commitment.dart';
 import 'commitment_words.dart';
-import 'kit/me_tokens.dart';
 import 'me_calendar_entry.dart' show MeCalendarEntry;
 import 'me_data_tab.dart';
 import 'personal_waiting_places.dart';
 
-/// One section of the Overview: a titled surface, never a button itself. #4921 -- a Me card: soft elevation, no
-/// hairline in the light scheme; [hero] is the tinted card that leads the page (Up next).
+/// One section of Today: its heading, with the way to all of it at the end of the line, and its things.
 class OverviewSection extends StatelessWidget {
   const OverviewSection({
     super.key,
     required this.sectionKey,
     required this.title,
-    required this.expanded,
     required this.children,
-    this.hero = false,
+    this.now = false,
+    this.end,
   });
 
   final String sectionKey;
   final String title;
-  final bool expanded;
+
+  /// Whether it is what the page leads with.
+  final bool now;
+  final Widget? end;
   final List<Widget> children;
-  final bool hero;
 
   @override
-  Widget build(BuildContext context) {
-    final tokens = PersonalTheme.of(context);
-    final me = MeTokens.of(context);
-    final theme = Theme.of(context);
-    return Container(
-      key: ValueKey(sectionKey),
-      width: double.infinity,
-      padding: EdgeInsets.all(expanded ? AppSpacing.xl : AppSpacing.lg),
-      decoration: BoxDecoration(
-        color: hero ? me.accentTint : me.surface,
-        borderRadius: hero ? MeRadius.panelAll : MeRadius.cardAll,
-        boxShadow: hero ? null : MeElevation.e1(me),
-        border: me.isDark && !hero ? Border.all(color: me.decorativeBorder) : null,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Semantics(
-            header: true,
-            child: Text(
-              title,
-              style: hero
-                  ? theme.textTheme.labelLarge?.copyWith(color: me.accent).meDisplay
-                  : theme.textTheme.titleLarge?.copyWith(color: tokens.text).meDisplay,
-            ),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          ...children,
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Column(
+    key: ValueKey(sectionKey),
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      MeHeading(title, now: now, end: end),
+      ...children,
+    ],
+  );
+}
+
+/// What a section says in words of its own, in line with its entries.
+class OverviewWords extends StatelessWidget {
+  const OverviewWords({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: MeSpace.s4, vertical: MeSpace.s2),
+    child: child,
+  );
 }
 
 /// A source that is still being read.
@@ -94,10 +82,7 @@ class SectionLoading extends StatelessWidget {
   const SectionLoading({super.key});
 
   @override
-  Widget build(BuildContext context) => const Padding(
-    padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
-    child: LinearProgressIndicator(),
-  );
+  Widget build(BuildContext context) => const OverviewWords(child: LinearProgressIndicator());
 }
 
 /// A source that could not be read, with its own way to ask again.
@@ -112,22 +97,17 @@ class SourceUnavailable extends StatelessWidget {
   final VoidCallback onRetry;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-    child: RetryNotice(
-      text: text,
-      retryLabel: context.l10n.commonRetry,
-      onRetry: onRetry,
-    ),
+  Widget build(BuildContext context) => MeNotice(
+    text: text,
+    action: context.l10n.commonRetry,
+    onAction: onRetry,
   );
 }
 
 /// The earliest own booking still to come, across every workspace host my
 /// account names, in the window My reservations starts with.
 class NextCommitmentSection extends ConsumerWidget {
-  const NextCommitmentSection({super.key, required this.expanded});
-
-  final bool expanded;
+  const NextCommitmentSection({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -137,8 +117,7 @@ class NextCommitmentSection extends ConsumerWidget {
     return OverviewSection(
       sectionKey: 'me-overview-next',
       title: l10n.meOverviewNextTitle,
-      expanded: expanded,
-      hero: true,
+      now: true,
       children: [
         if (value != null)
           _NextBody(window: value)
@@ -216,7 +195,7 @@ class _NextBody extends ConsumerWidget {
             text: l10n.meOverviewNextHostFailed(
               slot.labels.isEmpty
                   ? l10n.meSourceUnnamed
-                  : slot.labels.join(', '),
+                  : slot.labels.toSet().join(', '),
             ),
             onRetry: () {
               composer.retry(slot.sourceId);
@@ -235,9 +214,11 @@ class _NextBody extends ConsumerWidget {
         else if (next.complete)
           const _NothingBooked(key: ValueKey('me-overview-next-none'))
         else if (next.failed.isEmpty)
-          Text(
-            l10n.meOverviewNextNotYet,
-            key: const ValueKey('me-overview-next-not-yet'),
+          OverviewWords(
+            child: Text(
+              l10n.meOverviewNextNotYet,
+              key: const ValueKey('me-overview-next-not-yet'),
+            ),
           ),
         // #3634 -- the places waited for or offered: their own rows, never the commitment above.
         PersonalWaitingPlaces(
@@ -250,8 +231,8 @@ class _NextBody extends ConsumerWidget {
   }
 }
 
-/// One commitment: what and where, its day and hours in its business's own
-/// zone (named when it is not the device's), and where it stands.
+/// One commitment, drawn as the calendar draws it, in the colour of its business: its hours in the business's own zone
+/// (named when it is not the person's), what and where, and what can be done about it now.
 class _Commitment extends StatelessWidget {
   const _Commitment({
     required this.commitment,
@@ -267,98 +248,115 @@ class _Commitment extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final tokens = PersonalTheme.of(context);
-    final c = commitment;
-    final zone = c.zone;
-    final known = zone != null && TimeZones.isKnown(zone);
+    final c = commitment, hue = MeTokens.of(context).sourceHueOf(c.businessId);
+    return Padding(
+      key: ValueKey('me-overview-next-${c.source}-${c.id}'),
+      padding: const EdgeInsets.symmetric(horizontal: MeSpace.s2),
+      child: TileShape(
+        color: hue,
+        child: WordsAndButton(
+          words: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(MeSpace.s5, MeSpace.s4, MeSpace.s4, MeSpace.s4),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                MeFace.sign(commitmentIcon(c), hue: hue),
+                const SizedBox(width: MeSpace.s4),
+                Expanded(child: _words(context)),
+              ],
+            ),
+          ),
+          button: Padding(
+            padding: const EdgeInsetsDirectional.only(start: MeSpace.s4, end: MeSpace.s4, bottom: MeSpace.s2),
+            child: Wrap(
+              spacing: MeSpace.s2,
+              runSpacing: MeSpace.s2,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                _NextAction(commitment: c, checkIn: checkIn),
+                // the booking itself, beside the action where that is not already it
+                if (c.canCheckIn)
+                  TextButton(
+                    key: const ValueKey('me-overview-next-details'),
+                    onPressed: () => context.go(_detailsOf(c)),
+                    child: Text(context.l10n.bookingOpenDetails),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _words(BuildContext context) {
+    final l10n = context.l10n, text = Theme.of(context).textTheme, t = MeTokens.of(context);
+    final c = commitment, zone = c.zone, known = zone != null && TimeZones.isKnown(zone);
     DateTime wall(DateTime instant) => known
         ? tz.TZDateTime.from(instant, tz.getLocation(zone))
         : personalFormatOf(context).wall(instant);
-    final start = wall(c.startsAt);
-    final end = wall(c.endsAt);
-    final showZone =
-        known && start.timeZoneOffset != personalFormatOf(context).wall(c.startsAt).timeZoneOffset;
-    final place = c.label.isEmpty ? l10n.myReservationsUnnamedPlace : c.label;
-    final day = format.dates(DateShape.weekdayMonthDay).format(start);
-    final secondary = theme.textTheme.bodySmall?.copyWith(
-      color: tokens.secondaryText,
-    );
-    final kind = commitmentKindWords(l10n, c);
-    // #4921 -- within the hour before it starts, how soon.
+    final start = wall(c.startsAt), end = wall(c.endsAt);
+    final elsewhere = known && start.timeZoneOffset != personalFormatOf(context).wall(c.startsAt).timeZoneOffset;
+    String dayOf(DateTime at) => format.dates(DateShape.weekdayMonthDay).format(at);
+    // within the hour before it starts, how soon
     final until = c.startsAt.difference(now).inMinutes;
     final soon = c.state == CommitmentState.upcoming && until >= 0 && until < 60 ? until : null;
+    final quiet = text.bodySmall?.copyWith(color: t.secondaryText);
     return Column(
-      key: ValueKey('me-overview-next-${c.source}-${c.id}'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Icon(commitmentIcon(c), color: tokens.primary),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(
-              child: Text(
-                place,
-                style: (theme.textTheme.headlineSmall ?? theme.textTheme.titleMedium)
-                    ?.copyWith(color: tokens.text).meDisplay,
-              ),
-            ),
-            // Flexible: at twice the text on a narrow phone the state word
-            // gives way instead of pushing the row past the edge (#4022).
-            Flexible(
-              child: StatusChip(
-                tone: c.state == CommitmentState.ongoing
-                    ? StatusTone.ok
-                    : StatusTone.neutral,
-                label: commitmentStateWords(l10n, c.state, kind: c.kind),
-              ),
-            ),
-          ],
+        Text(
+          c.label.isEmpty ? l10n.myReservationsUnnamedPlace : c.label,
+          style: text.headlineSmall?.copyWith(color: t.text).meDisplay,
         ),
-        if (soon case final minutes?)
+        if (soon != null)
           Text(
-            context.l10n.meUpNextIn(minutes),
+            l10n.meUpNextIn(soon),
             key: ValueKey('me-overview-next-soon-${c.id}'),
-            style: theme.textTheme.labelLarge?.copyWith(color: MeTokens.of(context).accent).meDisplay,
+            style: text.labelLarge?.copyWith(color: t.accent).meSelected,
           ),
-        const SizedBox(height: AppSpacing.xs),
         Text(
-          '$day · ${format.wallTime(start)}–${format.wallTime(end)}',
-          style: theme.textTheme.bodyLarge,
+          '${dayOf(start)} · ${format.wallTime(start)}–${format.wallTime(end)}',
+          style: text.bodyLarge?.copyWith(color: t.text),
         ),
+        const SizedBox(height: MeSpace.hair),
         Text(
-          [kind, leaderNamesJoined(l10n, c.leaderNames), c.businessName].where((w) => w.isNotEmpty).join(' · '),
-          style: secondary,
+          [
+            commitmentKindWords(l10n, c),
+            leaderNamesJoined(l10n, c.leaderNames),
+            c.businessName,
+          ].where((words) => words.isNotEmpty).join(' · '),
+          style: quiet,
         ),
-        if (showZone) Text(l10n.meOverviewNextZone(zone), style: secondary),
-        // #3634 -- the cancellation deadline in words, on the business's clock.
+        if (elsewhere) Text(l10n.meOverviewNextZone(zone), style: quiet),
+        // until when it is given back without losing what paid it, on the business's clock
         if (c.cancelDeadline case final by? when c.state == CommitmentState.upcoming)
           Text(
-            l10n.meCommitmentCancelBy(
-              '${format.dates(DateShape.weekdayMonthDay).format(wall(by))} ${format.wallTime(wall(by))}',
-            ),
+            l10n.meCommitmentCancelBy('${dayOf(wall(by))} ${format.wallTime(wall(by))}'),
             key: ValueKey('me-overview-next-cancel-by-${c.id}'),
-            style: secondary,
+            style: quiet,
           ),
-        const SizedBox(height: AppSpacing.sm),
-        // #4921 -- the action itself, first; Details beside it while the action is not already Details.
-        Wrap(
-          spacing: AppSpacing.sm,
-          runSpacing: AppSpacing.sm,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            _NextAction(commitment: c, checkIn: checkIn),
-            if (c.canCheckIn)
-              TextButton(
-                key: const ValueKey('me-overview-next-details'),
-                style: TextButton.styleFrom(minimumSize: const Size(0, PersonalShellMetrics.minTarget)),
-                onPressed: () => context.go(_detailsOf(c)),
-                child: Text(l10n.bookingOpenDetails),
-              ),
-          ],
-        ),
+        const SizedBox(height: MeSpace.s1),
+        _State(commitment: c),
       ],
+    );
+  }
+}
+
+/// Where a commitment stands: quiet while it is to come, a tick beside the words once the person is there.
+class _State extends StatelessWidget {
+  const _State({required this.commitment});
+
+  final PersonalCommitment commitment;
+
+  @override
+  Widget build(BuildContext context) {
+    return DefaultTextStyle.merge(
+      style: Theme.of(context).textTheme.bodySmall,
+      child: MeStandingWords(
+        commitmentStateWords(context.l10n, commitment.state, kind: commitment.kind),
+        standing: commitment.state == CommitmentState.ongoing ? MeStanding.here : MeStanding.settled,
+      ),
     );
   }
 }
@@ -396,16 +394,8 @@ class _NextActionState extends State<_NextAction> {
     final l10n = context.l10n;
     // #3635 -- a class is checked in from here too, while its host opens the check-in.
     final open = widget.commitment.canCheckIn;
-    final me = MeTokens.of(context);
     return FilledButton(
       key: const ValueKey('me-overview-next-action'),
-      // #4921 -- the primary action is an ink pill (ME_DESIGN_LANGUAGE §5.1).
-      style: FilledButton.styleFrom(
-        minimumSize: const Size(0, PersonalShellMetrics.minTarget),
-        backgroundColor: me.text,
-        foregroundColor: me.surface,
-        shape: const StadiumBorder(),
-      ),
       onPressed: _busy
           ? null
           : open
@@ -435,20 +425,14 @@ class _NothingBooked extends StatelessWidget {
   const _NothingBooked({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Row(
-      children: [
-        Expanded(child: Text(l10n.meNextNothingWeek)),
-        FilledButton(
-          key: const ValueKey('me-overview-next-book'),
-          style: FilledButton.styleFrom(
-            minimumSize: const Size(0, PersonalShellMetrics.minTarget),
-          ),
-          onPressed: () => context.go(Routes.meSpaces),
-          child: Text(l10n.meNextBook),
-        ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => WordsAndButton(
+    words: OverviewWords(child: Text(context.l10n.meNextNothingWeek)),
+    button: OverviewWords(
+      child: FilledButton(
+        key: const ValueKey('me-overview-next-book'),
+        onPressed: () => context.go(Routes.meSpaces),
+        child: Text(context.l10n.meNextBook),
+      ),
+    ),
+  );
 }

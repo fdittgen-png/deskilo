@@ -71,8 +71,6 @@ financesGroupAddTitle number
 financesGroupUnreadableItem number
 financesPayAmount amount
 financesSelectInvoice number
-financesSelectionInvoiceAmount amount
-financesSelectionInvoiceAmount number
 financesSelectionMonthAmount amount
 financesSelectionSummary amount
 frEReportingDocumentAmountRuleUnsupported number

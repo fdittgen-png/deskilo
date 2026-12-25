@@ -14,22 +14,17 @@ abstract final class BottomActionBarInset {
   static final ValueNotifier<double> height = ValueNotifier(0);
 }
 
-class BottomActionBar extends StatefulWidget {
-  const BottomActionBar({super.key, required this.actions, this.maxWidth});
+/// Keeps floating notices above [child], a bar at the end of the page, for as long as it is on screen.
+class NoticesRiseAbove extends StatefulWidget {
+  const NoticesRiseAbove({super.key, required this.child});
 
-  /// The buttons, the main one last.
-  final List<Widget> actions;
-
-  /// The width the buttons keep to, centred, on a page whose content stands
-  /// in a column (a reading column on a wide window): the action stays under
-  /// what it acts on. Null lets them share the whole width.
-  final double? maxWidth;
+  final Widget child;
 
   @override
-  State<BottomActionBar> createState() => _BottomActionBarState();
+  State<NoticesRiseAbove> createState() => _NoticesRiseAboveState();
 }
 
-class _BottomActionBarState extends State<BottomActionBar> {
+class _NoticesRiseAboveState extends State<NoticesRiseAbove> {
   double _reported = 0;
 
   /// Says the bar's height once it is laid out, and again when it changes.
@@ -53,35 +48,52 @@ class _BottomActionBarState extends State<BottomActionBar> {
   @override
   Widget build(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((_) => _report());
-    final actions = widget.actions;
-    final maxWidth = widget.maxWidth;
+    return widget.child;
+  }
+}
+
+class BottomActionBar extends StatelessWidget {
+  const BottomActionBar({super.key, required this.actions, this.maxWidth});
+
+  /// The buttons, the main one last.
+  final List<Widget> actions;
+
+  /// The width the buttons keep to, centred, on a page whose content stands
+  /// in a column (a reading column on a wide window): the action stays under
+  /// what it acts on. Null lets them share the whole width.
+  final double? maxWidth;
+
+  @override
+  Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final buttons = Row(
       spacing: KitMetrics.gap,
       children: [for (final a in actions) Expanded(child: a)],
     );
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: scheme.surface,
-        border: Border(top: BorderSide(color: scheme.outlineVariant)),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.md,
-            vertical: KitMetrics.gap,
-          ),
-          child: switch (maxWidth) {
-            final width? => Align(
-              heightFactor: 1,
-              child: ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: width),
-                child: buttons,
-              ),
+    return NoticesRiseAbove(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: scheme.surface,
+          border: Border(top: BorderSide(color: scheme.outlineVariant)),
+        ),
+        child: SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.md,
+              vertical: KitMetrics.gap,
             ),
-            null => buttons,
-          },
+            child: switch (maxWidth) {
+              final width? => Align(
+                heightFactor: 1,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: width),
+                  child: buttons,
+                ),
+              ),
+              null => buttons,
+            },
+          ),
         ),
       ),
     );

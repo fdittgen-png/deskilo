@@ -12,7 +12,5 @@
   "conversationSendUnconfirmed": "Consegna non confermata: il messaggio potrebbe essere arrivato oppure no. Rilegga la conversazione prima di inviarlo di nuovo.",
   "conversationSendReview": "Rileggi",
   "conversationLinkRefused": "Questa conversazione non è disponibile per Lei. Non è stato aperto nulla.",
-  "conversationLinkUnreachable": "Non è stato possibile verificare questa conversazione perché il suo server non ha risposto. Non è stato aperto nulla.",
-  "inboxMoreActions": "Altre azioni",
-  "inboxRequestsCount": "Richieste: {count}"
+  "conversationLinkUnreachable": "Non è stato possibile verificare questa conversazione perché il suo server non ha risposto. Non è stato aperto nulla."
 }

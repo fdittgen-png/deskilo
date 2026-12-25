@@ -25,6 +25,7 @@ import 'package:go_router/go_router.dart';
 import '../helpers/demo_owed.dart';
 import '../helpers/directory_scroll.dart';
 import '../helpers/screens/demo_journeys.dart' show pumpDemo;
+import '../helpers/screens/my_finances_screen.dart' show showSums;
 
 Future<void> _go(WidgetTester tester, String route) async {
   GoRouter.of(tester.element(find.byType(Scaffold).first)).go(route);
@@ -99,33 +100,44 @@ void main() {
     final journey = await pumpDemo(tester, persona: DemoPersona.member);
     final owed = demoOwedFromTheSpaces(journey.fixture);
     expect(owed.keys.toSet(), {'EUR', 'GBP', 'USD', 'CHF'});
+    // #3599 — Me names a currency without doubt: the dollars read USD.
+    final amounts = {
+      for (final e in owed.entries)
+        e.key: MoneyFormat(
+          e.key,
+          locale: null,
+          spaceAlphabetic: true,
+          distinct: true,
+        ).formatMinor(e.value),
+    };
 
     await _go(tester, '/account-activity');
+    await showSums(tester);
     final summary = find.byKey(const ValueKey('finances-summary'));
-    for (final e in owed.entries) {
+    for (final MapEntry(key: currency, value: amount) in amounts.entries) {
       expect(
-        find.descendant(
-          of: summary,
-          // #3599 — Me names a currency without doubt: the dollars read USD.
-          matching: find.text(
-            MoneyFormat(
-              e.key,
-              locale: null,
-              spaceAlphabetic: true,
-              distinct: true,
-            ).formatMinor(e.value),
-          ),
-        ),
+        find.descendant(of: summary, matching: find.text(amount)),
         findsOneWidget,
-        reason: 'the ${e.key} amount to pay, in the summary',
+        reason: 'the $currency amount to pay, in the summary',
       );
     }
 
     await _go(tester, '/me');
-    for (final currency in owed.keys) {
+    // the glance is the Money card of Today; its eye shows what it hides
+    final eye = find.byKey(const ValueKey('me-money-eye'));
+    await tester.scrollUntilVisible(
+      eye,
+      300,
+      scrollable: find
+          .descendant(of: find.byKey(const ValueKey('me-home-list')), matching: find.byType(Scrollable))
+          .first,
+    );
+    await tester.pump();
+    await tester.tap(eye);
+    await tester.pump();
+    for (final MapEntry(key: currency, value: amount) in amounts.entries) {
       expect(
-        find.byKey(ValueKey('me-home-finance-glance-amount-$currency'),
-            skipOffstage: false),
+        find.descendant(of: find.byKey(ValueKey('me-money-pay-$currency')), matching: find.text(amount)),
         findsOneWidget,
         reason: 'the $currency amount on the Me home glance',
       );

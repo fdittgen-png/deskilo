@@ -8,6 +8,7 @@ import 'package:deskilo/features/me/domain/personal_workspace_refs.dart';
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
@@ -78,6 +79,11 @@ Finder _key(String key) => find.byKey(ValueKey(key));
 
 Finder get _atelier => _key('my-space-$_home:$_two');
 
+Future<void> _tap(WidgetTester tester, String key) async {
+  await tester.tap(_key(key));
+  await tester.pumpAndSettle();
+}
+
 /// Carries the Atelier card onto [group]: held first when [hold].
 Future<void> _carry(
   WidgetTester tester,
@@ -102,14 +108,19 @@ Future<void> _carry(
   await tester.pumpAndSettle();
 }
 
-Future<void> _menu(WidgetTester tester, String group) async {
-  final button = _key('my-space-group-space:ws-2');
-  await tester.ensureVisible(button);
+/// Opens what the person keeps about the Atelier, behind its three dots.
+Future<void> _more(WidgetTester tester) async {
+  const button = 'my-space-more-space:ws-2';
+  await tester.ensureVisible(_key(button));
   await tester.pump();
-  await tester.tap(button);
-  await tester.pumpAndSettle();
-  await tester.tap(_key('me-group-pick-$group'));
-  await tester.pumpAndSettle();
+  await _tap(tester, button);
+}
+
+/// "Move to group…" of the Atelier.
+Future<void> _menu(WidgetTester tester, String group) async {
+  await _more(tester);
+  await _tap(tester, 'my-space-group-space:ws-2');
+  await _tap(tester, 'me-group-pick-$group');
 }
 
 void main() {
@@ -194,16 +205,24 @@ void main() {
     'Move up and down stay within a group, and only where the own order is kept or starts',
     (tester) async {
       await _pump(tester, _desk);
+      await _more(tester);
       expect(_key('my-space-up-space:ws-2'), findsOneWidget);
+      expect(_key('my-space-down-space:ws-2'), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
       await tester.tap(_key('me-spaces-sort'));
       await tester.pumpAndSettle();
       await tester.tap(_key('me-spaces-sort-alphabet'));
       await tester.pumpAndSettle();
-      expect(
-        _key('my-space-up-space:ws-2'),
-        findsNothing,
-        reason: 'a sort orders the group, not the hand',
-      );
+      await _more(tester);
+      expect(_key('my-space-group-space:ws-2'), findsOneWidget, reason: 'its menu is open');
+      for (final way in ['up', 'down']) {
+        expect(
+          _key('my-space-$way-space:ws-2'),
+          findsNothing,
+          reason: 'a sort orders the group, not the hand',
+        );
+      }
     },
   );
 }

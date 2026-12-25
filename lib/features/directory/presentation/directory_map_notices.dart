@@ -4,10 +4,12 @@
 // area or a missing pin: the background that did not load, the places
 // that have no pin and why, and nothing to pin at all.
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../providers/directory_location_providers.dart';
 
 /// One line over or above the map, with its Try again when there is
 /// something to try again.
@@ -105,5 +107,69 @@ class DirectoryMapPlaceholder extends StatelessWidget {
               ),
       ),
     ),
+  );
+}
+
+/// How many cards have no pin and why: no address, or a lookup that failed, with Try again for every failed one. A place
+/// still being looked up is not counted yet, nor the selected place: unplaced, it has its own status line. Nothing when all
+/// are placed.
+class DirectoryPinsMissing extends ConsumerWidget {
+  const DirectoryPinsMissing({super.key, required this.unplaced, required this.noAddress, required this.failed});
+
+  final int unplaced;
+  final int noAddress;
+
+  /// The addresses whose lookup failed.
+  final List<String> failed;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (unplaced == 0) return const SizedBox.shrink();
+    final l10n = context.l10n;
+    return DirectoryMapNotice(
+      icon: Icons.location_off_outlined,
+      lines: [
+        (const ValueKey('directory-pins-missing'), l10n.directoryPinsMissing(unplaced)),
+        if (noAddress > 0) (const ValueKey('directory-pins-no-address'), l10n.directoryPinsNoAddress(noAddress)),
+        if (failed.isNotEmpty) (const ValueKey('directory-pins-failed'), l10n.directoryPinsLookupFailed(failed.length)),
+      ],
+      retryKey: const ValueKey('directory-pins-retry'),
+      onRetry: failed.isEmpty
+          ? null
+          : () {
+              for (final address in failed) {
+                ref.invalidate(directoryAddressLocationProvider(address));
+              }
+            },
+    );
+  }
+}
+
+/// Back to the selection, or every loaded place in view: the two explicit ways out of a map moved by hand.
+class DirectoryMapControls extends StatelessWidget {
+  const DirectoryMapControls({super.key, required this.onRecenter, required this.onShowAll});
+
+  /// Null while the map has no place to show.
+  final VoidCallback? onRecenter;
+  final VoidCallback? onShowAll;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    spacing: AppSpacing.xs,
+    children: [
+      IconButton.filledTonal(
+        key: const ValueKey('directory-map-recenter'),
+        tooltip: context.l10n.directoryLocate,
+        onPressed: onRecenter,
+        icon: const Icon(Icons.center_focus_strong),
+      ),
+      IconButton.filledTonal(
+        key: const ValueKey('directory-map-show-all'),
+        tooltip: context.l10n.discoveryShowAllLoaded,
+        onPressed: onShowAll,
+        icon: const Icon(Icons.zoom_out_map),
+      ),
+    ],
   );
 }

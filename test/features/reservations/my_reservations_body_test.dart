@@ -10,9 +10,12 @@
 import 'dart:async';
 
 import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/core/time/workspace_time.dart';
+import 'package:deskilo/core/ui/me_kit/me_entry.dart';
 import 'package:deskilo/features/reservations/domain/my_reservations.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/my_reservations_body.dart';
+import 'package:deskilo/features/reservations/presentation/widgets/my_reservations_narrowing.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
 import 'package:deskilo/features/visits/providers/visits_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -125,12 +128,13 @@ void main() {
     expect(asked.from, DateTime(kTestNow.year, kTestNow.month, kTestNow.day));
     expect(asked.to.difference(asked.from), const Duration(days: 7),
         reason: 'the default span is the personal home\'s setting');
-    expect(find.text(_l10n.myReservationsPeriodLimit(60)), findsOneWidget);
-    for (final id in ['r-1', 'r-2', 'r-3']) {
-      expect(find.byKey(ValueKey('my-reservation-$id')), findsOneWidget);
+    for (final (id, business) in [('r-1', 'One'), ('r-2', 'Two'), ('r-3', 'One')]) {
+      expect(
+        find.descendant(of: find.byKey(ValueKey('my-reservation-$id')), matching: find.textContaining(business)),
+        findsOneWidget,
+        reason: 'each booking names its business',
+      );
     }
-    expect(find.textContaining('One'), findsNWidgets(2));
-    expect(find.textContaining('Two'), findsOneWidget);
     expect(find.byKey(const ValueKey('my-reservations-load-more')), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('my-reservations-load-more')));
@@ -199,7 +203,7 @@ void main() {
     expect(repository.asked, isEmpty, reason: 'no window, no read');
   });
 
-  testWidgets('one column at 360 px: three bookings, nothing overflows', (tester) async {
+  testWidgets('at 360 px: three bookings under one another, nothing overflows', (tester) async {
     final repository = _FakeRepository(
       first: _pageOf([
         _item('r-1', day1),
@@ -211,13 +215,13 @@ void main() {
         overrides: _overrides(repository), size: const Size(360, 1400));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
-    final cards = find.byType(Card);
-    expect(cards, findsNWidgets(3));
-    final lefts = {for (final e in cards.evaluate()) tester.getTopLeft(find.byWidget(e.widget)).dx};
-    expect(lefts, hasLength(1), reason: 'one column: every card starts at the same x');
+    final rows = find.byType(MeEntry);
+    expect(rows, findsNWidgets(3));
+    final lefts = {for (final e in rows.evaluate()) tester.getTopLeft(find.byWidget(e.widget)).dx};
+    expect(lefts, hasLength(1), reason: 'every row starts at the same x');
   });
 
-  testWidgets('the period picker opens from its button, and a chosen period is cut to the ceiling',
+  testWidgets('the period picker opens from its button and says the longest period; a chosen one is cut to it',
       (tester) async {
     final repository = _FakeRepository(first: _pageOf(const []));
     await pumpApp(tester, const Scaffold(body: MyReservationsBody()), overrides: _overrides(repository));
@@ -226,6 +230,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('my-reservations-window')));
     await tester.pumpAndSettle();
     expect(find.byType(DateRangePickerDialog), findsOneWidget);
+    expect(find.text(_l10n.myReservationsPeriodLimit(60)), findsOneWidget);
     await tester.tap(find.byIcon(Icons.close));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
@@ -243,5 +248,48 @@ void main() {
     expect(asked.to, DateTime(first.year, first.month, first.day + 60),
         reason: 'the ceiling of 60 days, from the settings, cuts the chosen period');
     expect(repository.asked, hasLength(2), reason: 'a new window is a new read');
+  });
+
+  testWidgets('the period leaves out the year it is where the person reads the time', (tester) async {
+    WorkspaceTime.install('Pacific/Auckland');
+    addTearDown(WorkspaceTime.reset);
+    await pumpApp(
+      tester,
+      Scaffold(
+        body: MyReservationsNarrowing(
+          views: null,
+          filter: const MyReservationsFilter(),
+          period: MyReservationsWindow.fromToday(DateTime(2032), defaultDays: 7, maxDays: 60),
+          businesses: const {},
+          tests: const {},
+        ),
+      ),
+      // the last evening of 2031 in London is New Year's Day in Auckland
+      overrides: [clockProvider.overrideWithValue(FixedClock(DateTime.utc(2031, 12, 31, 22)))],
+      size: const Size(1280, 900),
+    );
+    await tester.pump();
+    expect(find.textContaining('Jan 1'), findsWidgets);
+    expect(find.textContaining('2032'), findsNothing);
+  });
+
+  testWidgets('a business of test data says so among the businesses, and only on the server it is a test on', (tester) async {
+    const there = MyReservationsSource(installationId: 'inst-b', workspaceIds: ['ws-Two'], labels: ['Two']);
+    final repository = _FakeRepository()
+      ..firstOf['inst-a'] = _pageOf([_item('r-1', day1), _item('r-2', day2, workspace: 'Two')])
+      ..firstOf['inst-b'] = _pageOf([_item('r-3', day2, workspace: 'Two')], source: 'inst-b');
+    await pumpApp(tester, Scaffold(body: MyReservationsBody(tests: (_) => const {'ws-Two'})),
+        overrides: _overrides(repository, sources: const [_a, there]), size: const Size(1280, 900));
+    await tester.pumpAndSettle();
+
+    Finder signOf(String business) => find.descendant(
+      of: find.byKey(ValueKey('my-reservations-business-$business')),
+      matching: find.byIcon(Icons.science_outlined),
+    );
+    expect(signOf('inst-a:ws-Two'), findsOneWidget);
+    expect(find.byKey(const ValueKey('my-reservations-business-inst-a:ws-One')), findsOneWidget);
+    expect(signOf('inst-a:ws-One'), findsNothing);
+    expect(find.byKey(const ValueKey('my-reservations-business-inst-b:ws-Two')), findsOneWidget);
+    expect(signOf('inst-b:ws-Two'), findsNothing);
   });
 }

@@ -21,11 +21,21 @@ List<String> partsOf<T>(Board<T> board, BoardItem<T> item) {
 /// One item as a line: when, what and who, its state, and the one button most people come for. With [columns] its parts stand
 /// side by side, each under that of the line above; without, one under the other.
 class AgendaLine<T> extends StatelessWidget {
-  const AgendaLine({required this.board, required this.item, required this.day, this.columns, super.key});
+  const AgendaLine({
+    required this.board,
+    required this.item,
+    required this.day,
+    required this.hours,
+    this.columns,
+    super.key,
+  });
 
   final Board<T> board;
   final BoardItem<T> item;
   final Day day;
+
+  /// The width of the hours before it, the same for every line of a list: see [hoursIn].
+  final double hours;
 
   /// How many parts the longest of the lines has, where there is room for them beside each other.
   final int? columns;
@@ -34,6 +44,16 @@ class AgendaLine<T> extends StatelessWidget {
 
   /// The width kept for the button in a line of columns, whatever its word: the parts beside it stay in line.
   static const double _button = 208;
+
+  /// The width an hour takes on one line, in the words of the reader's clock, and never less than a word of "all day" needs:
+  /// none is cut in two.
+  static double hoursIn(BuildContext context) {
+    final words = BoardScope.wordsOf(context), text = Theme.of(context).textTheme;
+    return [
+      for (final hour in const [10, 22]) BoardLook.widthOf(context, text.titleSmall, [words.time(hour * 60)]),
+      BoardLook.widthOf(context, text.bodySmall, words.allDay.split(' ')),
+    ].fold(BoardLook.grown(context, 48), math.max);
+  }
 
   /// Whether lines of [width] have the room for columns, at the size of text in use.
   static bool sideBySide(BuildContext context, double width) => width >= BoardLook.grown(context, _roomForColumns);
@@ -48,26 +68,30 @@ class AgendaLine<T> extends StatelessWidget {
       label: board.wordsFor(context, item),
       excludeSemantics: true,
       onTap: open == null ? null : () => open(item),
-      child: InkWell(onTap: open == null ? null : () => open(item), child: _line(context)),
+      child: LineInk(onTap: open == null ? null : () => open(item), child: _line(context)),
     );
     if (columns == null) {
-      return WordsAndButton(
-        words: line,
-        button: action == null ? null : Padding(padding: const EdgeInsetsDirectional.only(end: 16), child: action),
+      return InkLine(
+        child: WordsAndButton(
+          words: line,
+          button: action == null ? null : Padding(padding: const EdgeInsetsDirectional.only(end: 16), child: action),
+        ),
       );
     }
-    return Row(
-      children: [
-        Expanded(child: line),
-        if (board.action != null)
-          SizedBox(
-            width: BoardLook.grown(context, _button),
-            child: Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: Padding(padding: const EdgeInsetsDirectional.only(end: 16), child: action),
+    return InkLine(
+      child: Row(
+        children: [
+          Expanded(child: line),
+          if (board.action != null)
+            SizedBox(
+              width: BoardLook.grown(context, _button),
+              child: Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: Padding(padding: const EdgeInsetsDirectional.only(end: 16), child: action),
+              ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -83,11 +107,7 @@ class AgendaLine<T> extends StatelessWidget {
         child: Row(
           children: [
             SizedBox(
-              // the same for every line, and never less than a word of "all day" needs: none is cut in two
-              width: math.max(
-                BoardLook.grown(context, 48),
-                BoardLook.widthOf(context, quiet, words.allDay.split(' ')),
-              ),
+              width: hours,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: span == null

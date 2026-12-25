@@ -22,7 +22,10 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/me_kit/me_menu.dart';
+import '../../../core/ui/me_kit/me_source_chip.dart';
 import '../../../core/ui/open_modal.dart';
+import '../../../core/ui/row_sign.dart';
 import '../../../core/ui/server_label.dart';
 import '../domain/visibility.dart';
 import '../providers/legacy_visibility_draft.dart';
@@ -42,13 +45,13 @@ class LinkedVisibilityCard extends ConsumerWidget {
     final draft = ref.watch(legacyVisibilityDraftProvider);
     final urls = [for (final source in sources) source.endpoint.url];
     final shown = urls.contains(draft.source) ? draft.source! : urls.first;
-    return Card(
+    return KeyedSubtree(
       key: const ValueKey('me-linked-visibility-card'),
-      margin: AppSpacing.gutterAll,
       child: ExpansionTile(
         key: const ValueKey('visibility-legacy'),
+        leading: const RowSign(Icons.dns_outlined),
         title: Text(words.visibilityLegacyTitle),
-        subtitle: Text(words.visibilityLegacyIntro),
+        subtitle: Text(words.visibilityLegacyIntro, style: ListTileTheme.of(context).subtitleTextStyle),
         childrenPadding: const EdgeInsets.only(bottom: AppSpacing.sm),
         expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -59,15 +62,14 @@ class LinkedVisibilityCard extends ConsumerWidget {
           if (sources.length > 1)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-              child: Wrap(
-                spacing: AppSpacing.sm,
+              child: MeChips(
                 children: [
                   for (final source in sources)
-                    ChoiceChip(
-                      key: ValueKey('legacy-account-${source.endpoint.host}'),
-                      label: Text(serverLabel(words, source.endpoint.url)),
+                    MeSourceChip(
+                      chipKey: ValueKey('legacy-account-${source.endpoint.host}'),
+                      label: serverLabel(words, source.endpoint.url),
                       selected: source.endpoint.url == shown,
-                      onSelected: (_) => _switchTo(
+                      onSelected: () => _switchTo(
                           context, ref, draft, shown, source.endpoint.url),
                     ),
                 ],
@@ -190,27 +192,21 @@ class _LegacyAccount extends ConsumerWidget {
     FieldAudience current,
   ) async {
     final words = context.l10n;
-    final picked = await showAppDialog<VisibilityAudience>(
-      context: context,
-      builder: (dialog) => SimpleDialog(
-        title: Text(visibilityFieldLabel(words, field)),
-        children: [
-          for (final audience in field.allowedAudiences)
-            if (audience != VisibilityAudience.chosenSpaces)
-              ListTile(
-                key: ValueKey('linked-visibility-audience-${audience.wire}'),
-                leading: Icon(
-                  audience == current.audience
-                      ? Icons.radio_button_checked
-                      : Icons.radio_button_unchecked,
-                ),
-                title: Text(audienceLabel(words, audience)),
-                onTap: () => Navigator.of(dialog).pop(audience),
-              ),
-        ],
-      ),
+    final picked = await MeChoiceSheet.show<VisibilityAudience>(
+      context,
+      title: visibilityFieldLabel(words, field),
+      entries: [
+        for (final audience in field.allowedAudiences)
+          if (audience != VisibilityAudience.chosenSpaces)
+            MeMenuEntry(
+              key: ValueKey('linked-visibility-audience-${audience.wire}'),
+              value: audience,
+              checked: audience == current.audience,
+              child: Text(audienceLabel(words, audience)),
+            ),
+      ],
     );
-    return picked == null ? null : FieldAudience(picked);
+    return picked == null ? null : FieldAudience(picked.$1);
   }
 
   /// Holds the audience picked for [field] as this account's unsaved
@@ -254,7 +250,7 @@ class _LegacyAccount extends ConsumerWidget {
           ])
             ListTile(
               key: ValueKey('linked-visibility-field-${field.wire}'),
-              leading: Icon(visibilityFieldIcon(field)),
+              leading: RowSign(visibilityFieldIcon(field)),
               title: Text(visibilityFieldLabel(words, field)),
               subtitle: Text(draft.field == field
                   ? words.visibilityLegacyUnsaved(

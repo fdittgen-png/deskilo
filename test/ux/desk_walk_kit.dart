@@ -35,6 +35,7 @@ import 'package:deskilo/core/ui/adaptive/long_task_page.dart';
 import 'package:deskilo/core/ui/adaptive/window_class.dart';
 import 'package:deskilo/core/ui/kit/customer_row.dart';
 import 'package:deskilo/core/ui/kit/records_table_parts.dart';
+import 'package:deskilo/core/ui/me_kit/me_page.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
 import 'package:deskilo/features/money/application/receivables_answers.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
@@ -976,7 +977,7 @@ const walkWithoutWayBack = <String, String>{
 
 /// #4618 -- the top left of the page on screen shows the menu or a way back: the desk's navigation (sidebar or rail),
 /// the shell's bottom bar on a tab, Me's sidebar or its destinations at the bottom, or a back, close or menu button at
-/// the start of a bar. Null when it does, else
+/// the start of a bar or of the head of a page of Me, each measured from where it begins. Null when it does, else
 /// what is missing.
 String? wayBackProblem(WidgetTester tester) {
   bool shown(String key) => find.byKey(ValueKey(key)).evaluate().isNotEmpty;
@@ -1001,7 +1002,7 @@ String? wayBackProblem(WidgetTester tester) {
     final at = box.localToGlobal(Offset.zero);
     var barLeft = 0.0;
     e.visitAncestorElements((a) {
-      if (a.widget is! AppBar) return true;
+      if (a.widget is! AppBar && a.widget is! MePage) return true;
       final bar = a.renderObject as RenderBox?;
       if (bar != null && bar.hasSize) barLeft = bar.localToGlobal(Offset.zero).dx;
       return false;

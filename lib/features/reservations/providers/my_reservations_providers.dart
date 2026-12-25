@@ -140,28 +140,28 @@ class MyPastReservationsWindowController
 }
 
 /// #2553 C3 -- what My reservations shows: a tab and, optionally, one
-/// source (an installation) alone.
+/// business alone.
 @immutable
 class MyReservationsFilter {
   const MyReservationsFilter({
     this.tab = MyReservationsTab.upcoming,
-    this.source,
+    this.business,
   });
 
   final MyReservationsTab tab;
 
-  /// The installation shown alone; null for every source.
-  final String? source;
+  /// The business shown alone; null for all of them.
+  final MyReservationsBusiness? business;
 
   @override
   bool operator ==(Object other) =>
-      other is MyReservationsFilter && other.tab == tab && other.source == source;
+      other is MyReservationsFilter && other.tab == tab && other.business == business;
 
   @override
-  int get hashCode => Object.hash(tab, source);
+  int get hashCode => Object.hash(tab, business);
 }
 
-/// #2553 C3 -- the tab and source chosen; kept while the view is shown,
+/// #2553 C3 -- the tab and business chosen; kept while the view is shown,
 /// through a load-more or a retry.
 @riverpod
 class MyReservationsFilterController extends _$MyReservationsFilterController {
@@ -169,11 +169,11 @@ class MyReservationsFilterController extends _$MyReservationsFilterController {
   MyReservationsFilter build() => const MyReservationsFilter();
 
   void showTab(MyReservationsTab tab) =>
-      state = MyReservationsFilter(tab: tab, source: state.source);
+      state = MyReservationsFilter(tab: tab, business: state.business);
 
-  /// Only [installationId]; every source when null.
-  void showSource(String? installationId) =>
-      state = MyReservationsFilter(tab: state.tab, source: installationId);
+  /// Only [business]; all of them when null.
+  void showBusiness(MyReservationsBusiness? business) =>
+      state = MyReservationsFilter(tab: state.tab, business: business);
 }
 
 /// The composition of one [MyReservationsQuery] (a window): every source's

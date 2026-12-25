@@ -3,5 +3,13 @@
   "meThreadShared": "In common",
   "@meThreadShared": {
     "description": "#4921 S6 Me › Messages: under the header of a conversation with one person, the label before the businesses both people belong to, each shown as a chip in its colour."
+  },
+  "inboxPinned": "Pinned",
+  "@inboxPinned": {
+    "description": "#5540 Me › Messages: the heading over the conversations the person pinned to the top of the list."
+  },
+  "inboxEarlier": "Earlier",
+  "@inboxEarlier": {
+    "description": "#5540 Me › Messages: the heading over the conversations whose last message is older than yesterday. Short: it stands where Today and Yesterday stand."
   }
 }

@@ -7,7 +7,11 @@
 // Me; entering a space is a visible curtain unless motion is off.
 import 'package:deskilo/app/shell/shell_screen.dart';
 import 'package:deskilo/app/theme.dart';
+import 'package:deskilo/core/demo/data/public_directory_repository.dart';
+import 'package:deskilo/core/ui/me_kit/me_tokens.dart';
+import 'package:deskilo/features/directory/domain/public_workspace.dart';
 import 'package:deskilo/features/me/presentation/me_shell.dart';
+import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -57,6 +61,29 @@ void main() {
     await goTo(tester, router, '/reserve');
     expect(find.byKey(const ValueKey('development-banner')), findsOneWidget);
     expect(_primaryAt(tester, find.byType(ShellScreen)), brand);
+  });
+
+  testWidgets('what a page of Me opens as it arrives from a space wears Me too', (tester) async {
+    const place = PublicWorkspace('demo-quai', 'https://demo.invalid', 'key', {
+      'name': 'Le Quai Numérique',
+      'host_type': 'company',
+      'kinds': ['coworking'],
+    });
+    final router = await pumpMeApp(
+      tester,
+      workspace: _brandedDevSpace(),
+      directory: FakeDirectoryRepository()..cards.add(place),
+      size: const Size(1440, 900),
+      extraOverrides: [personalShellEnabledProvider.overrideWithValue(true)],
+    );
+    final space = find.byType(ShellScreen);
+    expect(Theme.of(tester.element(space)).extension<MeTokens>(), isNull);
+
+    await goTo(tester, router, '/me/discover?peek=place:${place.source}/${place.id}');
+    final peek = Theme.of(tester.element(find.byKey(const ValueKey('me-peek'))));
+    expect(peek.extension<MeTokens>(), isNotNull);
+    expect(peek.colorScheme.primary, MeTokens.light.accent);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('workspace identity does not switch spaces; Me is the entry point', (tester) async {

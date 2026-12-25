@@ -1586,8 +1586,12 @@
   "@journeyIssuerMemberPaysToday": {
     "description": "Journey line for the business on the invoice's due day: whom it waits for and how much; the amount arrives formatted.",
     "placeholders": {
-      "name": {"type": "String"},
-      "amount": {"type": "String"}
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "journeyIssuerMemberPaysOverdue": "{days, plural, one{{name} owes {amount} — overdue by {days} day} other{{name} owes {amount} — overdue by {days} days}}",
@@ -1699,7 +1703,9 @@
   "@journeyMemberPaysToday": {
     "description": "Journey line for the customer on the invoice's due day: what to pay today; the amount arrives formatted.",
     "placeholders": {
-      "amount": {"type": "String"}
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "journeyMemberPaysOverdue": "{days, plural, one{Your move: pay {amount} — overdue by {days} day} other{Your move: pay {amount} — overdue by {days} days}}",
@@ -1855,6 +1861,18 @@
   "journeyHowWorkspaceLabel": "Workspace",
   "@journeyHowWorkspaceLabel": {
     "description": "Shown as a button or chip label in invoice process sheet (money)."
+  },
+  "journeyHowInMeBusiness": "Business",
+  "@journeyHowInMeBusiness": {
+    "description": "Label of the side that issues the invoice, in the explanation of invoicing opened in Me."
+  },
+  "journeyHowInMePayment": "Pays online (settled at once) or by transfer, then records the payment so the business knows.",
+  "@journeyHowInMePayment": {
+    "description": "What the member does at the payment step, in the explanation of invoicing opened in Me."
+  },
+  "journeyHowInMeConfirmation": "Nothing to do — unless the business recorded the payment for them: then they confirm it in Events, if they have an account.",
+  "@journeyHowInMeConfirmation": {
+    "description": "What the member does at the confirmation step, in the explanation of invoicing opened in Me."
   },
   "journeyHowMemberLabel": "Member",
   "@journeyHowMemberLabel": {

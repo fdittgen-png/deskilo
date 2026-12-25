@@ -161,13 +161,16 @@ void main() {
     host.probe.answer(_page([_item('r1', tomorrow)]));
     await tester.pump(const Duration(milliseconds: 300));
 
+    await tester.tap(find.byKey(const ValueKey('my-reservation-view-r1')));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pump(const Duration(milliseconds: 300));
     final cancel = find.byKey(const ValueKey('my-reservation-cancel-r1'));
     await tester.tap(cancel);
     await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.byKey(const ValueKey('my-reservation-cancel-confirm')));
     await tester.pump();
     expect(actions.sent, ['r1']);
-    expect(tester.widget<TextButton>(cancel).onPressed, isNull);
+    expect(tester.widget<OutlinedButton>(cancel).onPressed, isNull);
 
     await tester.tap(cancel, warnIfMissed: false);
     await tester.pump(const Duration(milliseconds: 300));

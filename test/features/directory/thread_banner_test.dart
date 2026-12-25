@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4921 S6 -- the messenger's peer banner: a page that holds the messenger may give a conversation with one person a
-// line under its header (Me shows the businesses we share there). Passed, it renders under the AppBar and above the
+// line under its header (Me shows the businesses we share there). Passed, it renders under the head and above the
 // messages, for that person; not passed, the thread is as it was.
 import 'package:deskilo/features/directory/domain/messenger.dart';
 import 'package:deskilo/features/directory/presentation/messenger/conversation_pane.dart';
@@ -68,12 +68,15 @@ void main() {
       banner: (peer) => Text('with $peer', key: const ValueKey('banner')),
     );
     expect(find.text('with ana'), findsOneWidget);
-    final thread = _key('context-thread');
-    final header = find.descendant(of: thread, matching: find.byType(AppBar));
-    expect(
-      tester.getTopLeft(_key('banner')).dy,
-      greaterThanOrEqualTo(tester.getBottomLeft(header).dy),
-    );
+    // the head is one line: the name of the person and the three dots of the conversation
+    for (final part in ['agroup-title', 'context-thread-more']) {
+      final header = find.descendant(of: _key('context-thread'), matching: _key(part));
+      expect(
+        tester.getTopLeft(_key('banner')).dy,
+        greaterThanOrEqualTo(tester.getBottomLeft(header).dy),
+        reason: part,
+      );
+    }
     expect(
       tester.getTopLeft(_key('banner')).dy,
       lessThan(tester.getTopLeft(find.text('Are you in tomorrow?')).dy),

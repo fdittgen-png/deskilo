@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/feature_sheets.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/ui/row_sign.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import 'app_availability_sheet.dart';
@@ -24,7 +25,7 @@ class PlatformToolsEntries extends ConsumerWidget {
           // #2477 — rates, statutory texts and VAT id patterns.
           ListTile(
             key: const ValueKey('profiles-tax-reference'),
-            leading: const Icon(Icons.percent),
+            leading: const RowSign(Icons.percent),
             title: Text(context.l10n.taxRefTitle),
             onTap: () => openFeatureSheet(
               context,
@@ -35,14 +36,14 @@ class PlatformToolsEntries extends ConsumerWidget {
           // #3732 — since when each app is available on each promised channel.
           ListTile(
             key: const ValueKey('profiles-app-availability'),
-            leading: const Icon(Icons.system_update_outlined),
+            leading: const RowSign(Icons.system_update_outlined),
             title: Text(context.l10n.appAvailabilityTitle),
             onTap: () => showAppAvailabilitySheet(context),
           ),
           // #4735 — the installation's own features: the person's own layer.
           ListTile(
             key: const ValueKey('profiles-installation-features'),
-            leading: const Icon(Icons.toggle_on_outlined),
+            leading: const RowSign(Icons.toggle_on_outlined),
             title: Text(context.l10n.installationFeaturesTitle),
             onTap: () => openFeatureSheet(context, ref, FeatureSheet.installationFeatures),
           ),
@@ -52,7 +53,7 @@ class PlatformToolsEntries extends ConsumerWidget {
               .contains(WorkspaceFeature.configurableSettings))
             ListTile(
               key: const ValueKey('profiles-platform-settings'),
-              leading: const Icon(Icons.tune_outlined),
+              leading: const RowSign(Icons.tune_outlined),
               title: Text(context.l10n.settingsPlatformTitle),
               onTap: () => context.push(Routes.installationSettings),
             ),

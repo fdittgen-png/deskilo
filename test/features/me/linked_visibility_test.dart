@@ -148,9 +148,9 @@ void main() {
       await _pick(tester, 'contact_channels', 'my_spaces');
     }
 
-    bool showing(WidgetTester tester, String url) => tester
-        .widget<ChoiceChip>(_key('legacy-account-${Uri.parse(url).host}'))
-        .selected;
+    /// Whether the account at [url] is the one shown. Asked of whatever chip carries its key: Me draws its choices itself.
+    bool showing(WidgetTester tester, String url) =>
+        (tester.widget(_key('legacy-account-${Uri.parse(url).host}')) as SelectableChipAttributes).selected;
 
     testWidgets('keep editing stays on the account with the change', (
       tester,

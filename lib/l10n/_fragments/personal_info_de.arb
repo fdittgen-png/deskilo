@@ -68,5 +68,5 @@
   "@personalInfoPreview": {
     "description": "#886 personal-information form / feature: personalInfoPreview"
   },
-  "personalInfoCompanyScope": "Gilt für Ihr ganzes Konto, nicht für einen einzelnen Arbeitsbereich."
+  "personalInfoCompanyScope": "Gilt für Ihr ganzes Konto, nicht für einen einzelnen Betrieb."
 }

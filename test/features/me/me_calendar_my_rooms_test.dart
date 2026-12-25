@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../helpers/board_finders.dart';
 import '../../helpers/pump_app.dart';
 
 /// A week with nothing in it.
@@ -45,18 +46,22 @@ Future<void> _pump(WidgetTester tester, Set<WorkspacePermission> permissions) as
   await tester.pumpAndSettle();
 }
 
+/// It stands behind the three dots of the calendar.
+const _more = ValueKey('me-calendar-more');
 const _entry = ValueKey('me-calendar-my-rooms');
 
 void main() {
   testWidgets('a practitioner opens their rooms from their week', (tester) async {
     await _pump(tester, {WorkspacePermission.reserveRooms});
-    await tester.tap(find.byKey(_entry));
-    await tester.pumpAndSettle();
+    await press(tester, find.byKey(_more));
+    await press(tester, find.byKey(_entry));
     expect(find.text('my rooms'), findsOneWidget);
   });
 
   testWidgets('nobody else is offered them', (tester) async {
     await _pump(tester, {WorkspacePermission.viewRoster});
+    await press(tester, find.byKey(_more));
+    expect(find.byKey(const ValueKey('me-calendar-download')), findsOneWidget, reason: 'the menu is open');
     expect(find.byKey(_entry), findsNothing);
   });
 }

@@ -7,11 +7,13 @@
 // record once; the first spaces), refusal (a host, my documents or my
 // conversations that cannot be read are said with their own Try again
 // while the other sections stay), recovery (Try again reads them), a
-// searched period that holds nothing, and the 2:1 layout when wide.
+// searched period that holds nothing, the rest of a long list behind one
+// button, and the 3:2 layout when wide.
 import 'package:deskilo/core/demo/data/account_activity_repository.dart';
 import 'package:deskilo/core/i18n/format_prefs.dart';
 import 'package:deskilo/core/privacy/privacy_policy.dart';
 import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/core/ui/me_kit/me_tokens.dart';
 import 'package:deskilo/features/directory/domain/messenger.dart';
 import 'package:deskilo/features/me/application/personal_overview.dart';
 import 'package:deskilo/features/me/domain/personal_workspace_refs.dart';
@@ -446,16 +448,31 @@ void main() {
       expect(_key('me-overview-conversation||space|c1'), findsOneWidget);
       expect(find.text('2 unread messages'), findsOneWidget);
       expect(_key('me-overview-attention-none'), findsNothing);
-      // One row per document: what and where in the title, the due day on its
-      // second line, a chip for its state; the whole row is one named button.
-      expect(find.text('Invoice INV-eur · One'), findsOneWidget);
-      expect(find.text('Invoice INV-chf · Two'), findsOneWidget);
+      // One entry per document: what in the title, where on a line of its own,
+      // then its state and the due day; the whole entry is one named button.
+      expect(find.text('Invoice INV-eur'), findsOneWidget);
+      expect(find.text('Invoice INV-chf'), findsOneWidget);
+      for (final (document, texts) in [
+        ('ws-One|eur', ['Invoice INV-eur', 'One', 'To pay', 'Due Jan 1, 2999']),
+        ('ws-Two|chf', ['Invoice INV-chf', 'Two', 'To pay', 'Due Jan 1, 2999']),
+      ]) {
+        for (final text in texts) {
+          expect(
+            find.descendant(of: _key('me-overview-document|$document'), matching: find.text(text)),
+            findsOneWidget,
+            reason: '$document says $text',
+          );
+        }
+      }
       expect(find.descendant(of: _key('me-overview-attention'), matching: find.text('To pay')), findsNWidgets(2));
       expect(find.textContaining('Due '), findsNWidgets(2));
       final named = tester.getSemantics(
-        _key('me-overview-action-document|ws-One|eur'),
+        find.descendant(
+          of: _key('me-overview-action-document|ws-One|eur'),
+          matching: find.text('Invoice INV-eur'),
+        ),
       );
-      expect(named.label, 'Invoice INV-eur · One. Due Jan 1, 2999');
+      expect(named.label, 'Invoice INV-eur · One. To pay. Due Jan 1, 2999');
       expect(named.getSemanticsData().flagsCollection.isButton, isTrue);
       // #4921 -- each row names its verb as its own button.
       expect(
@@ -510,8 +527,8 @@ void main() {
       expect(router.state.uri.toString(), '/me/data?view=reservations');
     });
 
-    testWidgets('wide, the sections stand 2:1: Next commitment and My spaces '
-        'on the left, Needs attention on the right', (tester) async {
+    testWidgets('wide, the sections stand 3:2: Next commitment and My spaces '
+        'on the left, Needs attention and Money on the right', (tester) async {
       final hosts = _Hosts()..items['inst-a'] = [_item('soon', _day(1, 9))];
       await _pump(tester, hosts: hosts, size: const Size(1600, 1400));
       expect(_key('me-overview-expanded'), findsOneWidget);
@@ -520,9 +537,39 @@ void main() {
       final spaces = tester.getRect(_key('me-overview-spaces'));
       expect(attention.left, greaterThan(next.right));
       expect(attention.width, greaterThanOrEqualTo(290));
-      expect(next.width, closeTo(attention.width * 2, 1));
+      // the right part ends where the panels of the calendar end, a little before the edge of the page
+      expect(next.width * 2, closeTo((attention.width + MeLayout.dockInset) * 3, 1));
       expect(spaces.left, next.left);
       expect(spaces.top, greaterThan(next.bottom));
+      final money = tester.getRect(_key('me-money'));
+      expect((money.left, money.width), (attention.left, attention.width));
+      expect(money.top, greaterThanOrEqualTo(attention.bottom));
+    });
+
+    // #5540 -- what needs me is never left out of sight for good: the rest of it opens where the list is.
+    testWidgets('eleven documents: five are shown and "6 more"; a tap shows the rest in the same list, and the button '
+        'is gone', (tester) async {
+      const ids = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k'];
+      final documents = FakeAccountActivityRepository()
+        ..financeOverview = FinanceOverview(
+          invoices: [for (final id in ids) invoice(id, ws: 'One', due: DateTime(2999))],
+        );
+      final router = await _pump(tester, documents: documents);
+      Finder row(String id) => find.descendant(
+        of: _key('me-overview-attention'),
+        matching: _key('me-overview-document|ws-One|$id'),
+      );
+      final more = _key('me-overview-attention-more');
+      Iterable<String> shown() => ids.where((id) => row(id).evaluate().isNotEmpty);
+      expect(shown(), ids.take(5));
+      expect(find.descendant(of: more, matching: find.text('6 more')), findsOneWidget);
+
+      await tapIn(tester, 'me-home-list', more);
+      expect(shown(), ids);
+      final tops = [for (final id in ids) tester.getTopLeft(row(id)).dy];
+      expect(tops, [...tops]..sort(), reason: 'the rest follows what was there');
+      expect(more, findsNothing);
+      expect(router.state.uri.path, '/me', reason: 'the person stays on Today');
     });
 
     testWidgets('every host answered and none holds a booking: the period '

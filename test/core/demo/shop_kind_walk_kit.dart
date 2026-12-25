@@ -13,7 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../helpers/screens/demo_journeys.dart' show pumpDemo;
+import '../../helpers/screens/demo_journeys.dart' show enterFromMyPlaces, pumpDemo;
 
 final _en = AppLocalizationsEn();
 
@@ -33,11 +33,8 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
 
 Future<void> walkShopKind(WidgetTester tester, Size size) async {
   await pumpDemo(tester, persona: DemoPersona.member, openHub: false, size: size);
-  final router = GoRouter.of(tester.element(find.byType(Scaffold).first))..go('/me');
-  await _frames(tester);
-  final space = find.byKey(const ValueKey('me-space-ws-10'));
-  await tester.scrollUntilVisible(space, 300, scrollable: find.byType(Scrollable).first);
-  await _tap(tester, space);
+  final router = GoRouter.of(tester.element(find.byType(Scaffold).first));
+  await enterFromMyPlaces(tester, 'ws-10');
   router.go('/workspace-settings?section=business');
   await _frames(tester);
   await _frames(tester);

@@ -2,16 +2,21 @@
 //
 // A meeting open on two devices and changed on both: the second one is told
 // so, keeps what was typed, and reads the meeting again before it changes it.
+// What shows the meeting under the form follows, whatever becomes of the form.
 import 'package:deskilo/core/demo/data/demo_me_meetings.dart';
 import 'package:deskilo/core/demo/demo_clock.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
+import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/me/application/me_meeting_commands.dart';
 import 'package:deskilo/features/me/domain/me_meeting.dart';
 import 'package:deskilo/features/me/presentation/me_meeting_form.dart';
+import 'package:deskilo/features/me/presentation/me_meeting_sheet.dart';
+import 'package:deskilo/features/me/providers/me_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
 const _message = ValueKey('form-sheet-error');
@@ -86,8 +91,14 @@ Future<List<bool>> _open(
     Scaffold(
       body: Builder(
         builder: (context) => TextButton(
-          onPressed: () async =>
-              closed.add(await showMeMeetingForm(context, MeMeetingCommands(meetings), now: () => demoSeedNow, meeting: meeting)),
+          onPressed: () async => closed.add(
+            await showMeMeetingForm(
+              context,
+              MeMeetingCommands(meetings),
+              now: () => demoSeedNow,
+              toChange: meeting == null ? null : (meeting: meeting, readAgain: () {}),
+            ),
+          ),
           child: const Text('open'),
         ),
       ),
@@ -190,6 +201,48 @@ void main() {
     await tester.pumpAndSettle();
     expect(_typed(tester), 'By phone');
   });
+
+  for (final (name, calledOff, stands) in const [
+    ('changed', false, 'By phone'),
+    ('called off', true, 'Called off'),
+  ]) {
+    testWidgets('the panel under the form shows the meeting that was $name elsewhere, once it was read again and the form '
+        'is left without saving', (tester) async {
+      final meetings = _Meetings();
+      await pumpApp(
+        tester,
+        Scaffold(
+          body: Builder(
+            builder: (context) =>
+                TextButton(onPressed: () => showMeMeetingSheet(context, _meeting), child: const Text('open')),
+          ),
+        ),
+        size: const Size(390, 844),
+        overrides: [
+          ...standardTestOverrides(clock: FixedClock(demoSeedNow)),
+          meMeetingRepositoryProvider.overrideWithValue(meetings),
+        ],
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('me-meeting-change')));
+      await tester.pumpAndSettle();
+      await meetings.elsewhere(title: 'By phone');
+      await _change(tester, 'At the desk');
+      if (calledOff) await meetings.cancel(_meeting);
+      await tester.tap(find.byKey(_readAgain));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('form-sheet-cancel')));
+      await tester.pumpAndSettle();
+      if (find.byKey(const ValueKey('unsaved-changes-discard')).evaluate().isNotEmpty) {
+        await tester.tap(find.byKey(const ValueKey('unsaved-changes-discard')));
+        await tester.pumpAndSettle();
+      }
+      expect(find.byKey(_title), findsNothing, reason: 'the form is closed');
+      final panel = find.byKey(const ValueKey('me-meeting'));
+      expect(find.descendant(of: panel, matching: find.text(stands)), findsOneWidget);
+    });
+  }
 
   testWidgets('read again of a meeting called off meanwhile says that it is gone', (tester) async {
     final l10n = lookupAppLocalizations(const Locale('en'));

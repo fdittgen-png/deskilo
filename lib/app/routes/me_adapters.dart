@@ -2,7 +2,7 @@
 //
 // The addresses of the personal layer, both ways. While the personal shell
 // is on, a legacy personal path (`/me?tab=`, `/account-messages`,
-// `/account-activity`, `/profiles`, `/connections`) keeps its meaning at its
+// `/account-activity`, `/profiles`, `/connections`, `/linked-accounts`) keeps its meaning at its
 // new address; while it is off, a personal-shell path leads back to the
 // legacy screen that holds the same thing (me_routes.dart). The mapping is a
 // pure function of the URI; the hook reads the flag once per redirect.
@@ -47,6 +47,8 @@ String? personalShellAddressOf(Uri uri) {
       return MeTab.spaces.path;
     case '/connections':
       return '${MeTab.me.path}/connections';
+    case '/linked-accounts':
+      return '${MeTab.me.path}/linked';
   }
   return null;
 }

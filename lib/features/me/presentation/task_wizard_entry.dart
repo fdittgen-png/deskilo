@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/ui/row_sign.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
 
@@ -38,7 +39,7 @@ class TaskWizardEntry extends ConsumerWidget {
     if (!on) return const SizedBox.shrink();
     return ListTile(
       key: ValueKey(entryKey),
-      leading: const Icon(Icons.assistant_navigation),
+      leading: const RowSign(Icons.assistant_navigation),
       title: Text(context.l10n.taskWizardTitle),
       trailing: chevron ? const Icon(Icons.chevron_right) : null,
       onTap: () {

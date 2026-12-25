@@ -17,7 +17,8 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../../core/ui/kit/read_only_chip.dart';
+import '../../../../core/ui/me_kit/me_entry.dart';
+import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/finance_overview.dart';
@@ -182,32 +183,32 @@ class FinanceClaimState extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     if (invoice.paymentReceived) {
-      return _Chip(l10n.financesPaymentReceived(invoice.workspaceName));
+      return _Waits(l10n.financesPaymentReceived(invoice.workspaceName));
     }
     final ended = claimEndedText(l10n, invoice.claimState);
-    if (!invoice.inPayment) return ended == null ? const SizedBox.shrink() : _Chip(ended);
+    if (!invoice.inPayment) return ended == null ? const SizedBox.shrink() : Text(ended);
     if (invoice.claimPaymentId == null) {
-      final waits = _Chip(l10n.financesWaitsForBusiness(invoice.workspaceName));
+      final waits = _Waits(l10n.financesWaitsForBusiness(invoice.workspaceName));
       if (invoice.claimEventId == null) return waits;
       return Wrap(
-        spacing: 6,
+        spacing: MeSpace.s3,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           waits,
-          TextButton(
+          MeLineAct(
+            l10n.financesTakeBack,
             key: ValueKey('finances-take-back-${invoice.id}'),
             onPressed: invoice.target == null ? null : () => _withdraw(context, ref),
-            child: Text(l10n.financesTakeBack),
           ),
         ],
       );
     }
     final since = invoice.claimHandedAt;
     return Wrap(
-      spacing: 6,
+      spacing: MeSpace.s3,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        _Chip(
+        _Waits(
           since == null
               ? l10n.financesInPayment
               : l10n.financesInPaymentSince(
@@ -216,28 +217,28 @@ class FinanceClaimState extends ConsumerWidget {
                       .format(personalFormatOf(context).wall(since)),
                 ),
         ),
-        if (ended != null) _Chip(ended),
+        if (ended != null) Text(ended),
         if (invoice.claimCanContinue == true) FinanceContinuePayment(invoice),
         if (invoice.claimCanContinue == null || invoice.claimState == PaymentClaimState.unavailable)
-          Text(l10n.payOnlineClaimsUnsupported, style: Theme.of(context).textTheme.bodySmall),
-        TextButton(
+          Text(l10n.payOnlineClaimsUnsupported),
+        MeLineAct(
+          l10n.financesWithdraw,
           key: ValueKey('finances-withdraw-${invoice.id}'),
           onPressed: invoice.target == null ? null : () => _withdraw(context, ref),
-          child: Text(l10n.financesWithdraw),
         ),
       ],
     );
   }
 }
 
-class _Chip extends StatelessWidget {
-  const _Chip(this.label);
+/// What waits for a business or for its payment service.
+class _Waits extends StatelessWidget {
+  const _Waits(this.text);
 
-  final String label;
+  final String text;
 
   @override
-  Widget build(BuildContext context) =>
-      ReadOnlyChip(label: label, compact: true);
+  Widget build(BuildContext context) => MeStandingWords(text, standing: MeStanding.waiting);
 }
 
 /// #4418 -- the word for how the payment of an open claim ended; none for

@@ -58,9 +58,15 @@ void main() {
       matching: f,
     );
 
+    // A recovery is the outlined button of its row: one where it is needed, none where it is not.
+    Finder recoveries(String host) => inRow(host, find.byType(OutlinedButton));
+    for (final host in ['old', 'moved', 'down']) {
+      expect(recoveries(host), findsOneWidget, reason: 'the one recovery of $host');
+    }
+
     expect(inRow('ok', _key('connection-status-usable')), findsOneWidget);
     expect(
-      inRow('ok', find.byType(TextButton)),
+      recoveries('ok'),
       findsNothing,
       reason: 'a usable server offers no recovery',
     );
@@ -111,6 +117,32 @@ void main() {
     await tester.tap(_key('connection-action-retry'));
     await tester.pumpAndSettle();
     expect(_key('connection-status-usable'), findsOneWidget);
+  });
+
+  testWidgets('servers that could not be read are never said to be none: '
+      'they are read again, and a new one can still be connected', (
+    tester,
+  ) async {
+    var answers = false;
+    await pumpApp(tester, const ConnectionsScreen(), overrides: [
+          connectedInstallationsProvider.overrideWith(
+            (ref) => FakeConnectedInstallations(),
+          ),
+          connectedSourcesProvider.overrideWith(
+            (ref) async =>
+                answers ? [_row('ok')] : throw StateError('no answer'),
+          ),
+        ]);
+    await tester.pumpAndSettle();
+    expect(find.text('No other server is connected.'), findsNothing);
+    expect(_key('connections-none-connect'), findsNothing);
+    expect(_key('connections-portal-connect'), findsOneWidget);
+
+    answers = true;
+    await tester.tap(_key('connections-retry'));
+    await tester.pumpAndSettle();
+    expect(_key('connections-retry'), findsNothing);
+    expect(_key('connection-https://ok.example'), findsOneWidget);
   });
 
   test('every outcome has a sentence and exactly one recovery', () {

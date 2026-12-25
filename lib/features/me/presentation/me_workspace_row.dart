@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../workspace/domain/workspace_branding.dart';
 import '../../workspace/presentation/widgets/brand_swatch.dart';
 import 'hold_to_move.dart';
-import 'kit/me_tokens.dart';
 
 /// One of my spaces on Me › Home: a soft card with the identity on top —
 /// avatar, name, role, what I marked it with, one options menu — and the
