@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # A second person at the till, asked for once more than 5.00 is given back for one sale (1372), with two tills at once.
-# (A) One refund of 10.00 with one approval is sent by two connections: the holder keeps its transaction open, the
+# The business is a live one: on the practice side its owner decides alone. (A) One refund of 10.00 with one approval is sent by two connections: the holder keeps its transaction open, the
 # contender WAITS and then answers as done; the money is given back once and the approval is used once. (B) Two
 # corrections of another sale give back 3.00 each, at once: the holder stays under the limit, the contender WAITS (the
 # refunds of one sale wait for each other) and is then refused (DKL24), because 6.00 are above it. A holder that never
@@ -38,7 +38,7 @@ commit;
 update public.workspaces
    set feature_flags = coalesce(feature_flags, '{}'::jsonb)
          || '{"invoicing": true, "standaloneInvoicing": true, "services": true, "counterReceipts": true}',
-       vat_regime = 'vat_registered', live_since = now()
+       vat_regime = 'vat_registered', environment = 'prod'
  where id = :'ws';
 insert into public.members (workspace_id, user_id, is_owner, is_admin, co_owner, status) values (:'ws', '$second', false, false, 'active', 'active') returning id as approver \gset
 insert into public.account_badge_pins (user_id, pin_hash) values ('$second', extensions.crypt('482615', extensions.gen_salt('bf', 4)));
@@ -141,6 +141,7 @@ race a "$(refund "$request" "$c1" 1000 "'$approval'")" "$(refund "$request" "$c1
 grep -qx "replayed false" "$scratch/holder_a" || { echo "::error::the holder did not give the money back" >&2; cat "$scratch/holder_a" >&2; exit 1; }
 grep -qx "replayed true" "$scratch/contender_a" || { echo "::error::the contender did not answer as done" >&2; cat "$scratch/contender_a" >&2; exit 1; }
 expect "one approval gives the money back once" "$(given_back "'$c1'")" "1000"
+expect "the approval was asked for and is used" "$(q "select (a.used_at is not null)::text || ' ' || count(f.id) from public.counter_second_person_approvals a left join public.counter_refunds f on f.receipt_id = a.receipt_id and f.approved_by_member_id = a.approver_member_id where a.id = '$approval' group by a.used_at")" "true 1"
 
 # (B) two corrections of one sale, each under the limit
 race b "$(refund "$(uid)" "$c2" 300 null)" "$(refund "$(uid)" "$c3" 300 null)"
