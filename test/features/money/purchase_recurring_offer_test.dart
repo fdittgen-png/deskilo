@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #5203 PR 3 -- "this comes back every month". In the detail of an approved bill recorded from a bank debit, the
-// offer to make it a contract the business pays itself; it opens the form of a recurring expense with "The business
-// pays the supplier" chosen and the supplier, the amount and the day proposed: monthly, from the debit's day one month
+// offer to make it a contract the business pays itself; it opens the form of a recurring cost with
+// the supplier, the amount and the day proposed: monthly, from the debit's day one month
 // later. Absent when that supplier already has a live contract of that amount and rhythm, for a bill not recorded from a debit, for a
 // bill not approved, and without the form's own gate (scheduled expenses on, managePurchases held).
 import 'package:deskilo/core/demo/data/demo_money.dart';
@@ -174,8 +174,8 @@ void main() {
     await tester.tap(_offer);
     await tester.pumpAndSettle();
 
-    expect(find.text('The business pays the supplier'), findsOneWidget);
-    expect(find.byKey(const ValueKey('schedule-business-hint')), findsOneWidget);
+    // the payer is known here: nobody is asked
+    expect(find.byKey(const ValueKey('schedule-payer')), findsNothing);
     expect(find.text('3 · Opale Telecom'), findsOneWidget);
     TextField field(String key) => tester.widget<TextField>(
       find.descendant(of: find.byKey(ValueKey(key)), matching: find.byType(TextField)),

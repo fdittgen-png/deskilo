@@ -4,6 +4,7 @@
 // an order, the due day, and the draft all of it makes. The page itself is purchase_dialogs.dart.
 import 'dart:async';
 
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -17,11 +18,12 @@ import '../../domain/purchase.dart';
 import '../../domain/purchase_bill_due.dart';
 import '../../domain/purchase_order.dart';
 import '../../providers/credit_providers.dart';
-import '../../providers/supplier_providers.dart';
+import 'payee_supplier.dart';
 import 'purchase_bill_lines.dart';
 import 'purchase_bill_problems.dart';
 import 'purchase_bill_start.dart';
 import 'purchase_exchange_rate.dart';
+import 'recurring_cost_form.dart';
 import 'supplier_order_defaults.dart';
 
 /// The entries of the form. Tells its listeners when a choice changes what the page shows.
@@ -90,13 +92,8 @@ class PurchaseBillEntry extends ChangeNotifier {
 
   /// Picks the one supplier the payee of [p] names.
   Future<void> _findSupplier(BankBillProposal p) async {
-    try {
-      final all = await _ref.read(suppliersAsSentProvider(workspaceId).future);
-      final id = p.supplierAmong([for (final s in all) if (s.isActive) (id: s.id, name: s.name)]);
-      if (!_disposed && id != null && supplierId == null) pickSupplier(id);
-    } on Object catch (e, st) {
-      TraceLogger.instance.warn('money', 'the supplier of the bank line was not proposed', error: e, stackTrace: st);
-    }
+    final id = await supplierOfPayee(_ref, workspaceId, p);
+    if (!_disposed && id != null && supplierId == null) pickSupplier(id);
   }
 
   /// Keeps [read] among what a save waits for.
@@ -169,6 +166,17 @@ class PurchaseBillEntry extends ChangeNotifier {
     sourceBankLineId: proposal?.lineId,
     categoryId: categoryId,
   );
+
+  /// What a recurring cost started from this bill is proposed: its supplier, its total in the business's currency and its day.
+  RecurringCostFacts recurringFacts(AppFormat format, Iterable<Supplier> suppliers) {
+    final total = entered(format).fold(0, (sum, l) => sum + l.grossCents);
+    return (
+      supplierId: supplierId,
+      title: suppliers.where((s) => s.id == supplierId).firstOrNull?.name ?? '',
+      amountCents: money.currency == null && total > 0 ? total : null,
+      startsOn: invoiceDate.date ?? proposal?.day,
+    );
+  }
 
   /// Whether the bill charges another order than it was saved with.
   bool get orderChanged => orderId != saved?.orderId;

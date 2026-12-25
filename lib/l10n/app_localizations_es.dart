@@ -43593,6 +43593,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get recurringCostColWhat => 'Para qué';
 
   @override
+  String get recurringCostComesBack => 'Esto se repite regularmente';
+
+  @override
   String get recurringCostEnd => 'Terminar';
 
   @override
@@ -43617,9 +43620,21 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get recurringCostEndsDay => 'En un día concreto';
+
+  @override
+  String get recurringCostEndsLabel => 'Termina';
+
+  @override
+  String get recurringCostEndsNever => 'Cuando lo termine';
+
+  @override
   String recurringCostEndsOn(String day) {
     return 'Termina el $day';
   }
+
+  @override
+  String get recurringCostEndsTimes => 'Tras un número de veces';
 
   @override
   String get recurringCostFromRefused =>
@@ -43651,6 +43666,18 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get recurringCostNotSaved =>
       'No se ha podido guardar. Lo que ha escrito sigue aquí: inténtelo de nuevo.';
+
+  @override
+  String recurringCostPastPeriods(int count, String first, String last) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Al guardar se esperarán $count periodos pasados: del $first al $last.',
+      one: 'Al guardar se esperará un periodo pasado: $first.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String recurringCostPriceFrom(String amount, String day) {
@@ -43694,6 +43721,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String recurringCostSince(String day) {
     return 'Desde el $day';
   }
+
+  @override
+  String get recurringCostTimesLabel => 'Número de veces';
 
   @override
   String get recurringCostsIntro =>

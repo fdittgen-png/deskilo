@@ -30,5 +30,12 @@
   "recurringCostEndHint": "Ce qui est attendu après le dernier jour disparaît. Les échéances rapprochées d’une facture restent.",
   "recurringCostEndReason": "Motif (facultatif)",
   "recurringCostReasonTooLong": "{max, plural, one{{max} caractère au plus.} other{{max} caractères au plus.}}",
-  "recurringCostEndSaved": "Le dernier jour est enregistré."
+  "recurringCostEndSaved": "Le dernier jour est enregistré.",
+  "recurringCostComesBack": "Cela revient régulièrement",
+  "recurringCostEndsLabel": "Fin",
+  "recurringCostEndsNever": "Quand vous y mettez fin",
+  "recurringCostEndsTimes": "Après un nombre de fois",
+  "recurringCostEndsDay": "À une date",
+  "recurringCostPastPeriods": "{count, plural, one{{count} échéance passée sera attendue après l’enregistrement : {first}.} other{{count} échéances passées seront attendues après l’enregistrement : du {first} au {last}.}}",
+  "recurringCostTimesLabel": "Nombre de fois"
 }

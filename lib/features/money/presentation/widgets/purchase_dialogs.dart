@@ -41,6 +41,7 @@ import 'purchase_bill_totals.dart';
 import 'purchase_exchange_rate.dart';
 import 'purchase_labels.dart';
 import 'purchase_line_match_section.dart';
+import 'recurring_cost_form.dart';
 
 /// Captures a supplier bill as a draft and saves it. True once the server
 /// has it; a refusal keeps the dialog and every entry, and a retry of the
@@ -359,6 +360,9 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
                 // recorder-key-exempt: a data callback; the dropdown is keyed.
                 onChanged: _entry.takeOrder,
               ),
+              // a bill recorded for an expected period has its contract already
+              if (_entry.supplierId != null && widget.proposal?.onSaved == null)
+                RecurringCostStart(keyName: 'purchase-bill-recurring', facts: () => _entry.recurringFacts(format, suppliers)),
               // #4964 -- the bill as entered, compared with the order's lines.
               if (_entry.orderId case final order?)
                 ListenableBuilder(

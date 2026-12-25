@@ -30,5 +30,12 @@
   "recurringCostEndHint": "Lo que se espera después del último día desaparece. Los periodos asignados a una factura se conservan.",
   "recurringCostEndReason": "Motivo (opcional)",
   "recurringCostReasonTooLong": "{max, plural, one{Como máximo un carácter.} other{Como máximo {max} caracteres.}}",
-  "recurringCostEndSaved": "El último día se ha guardado."
+  "recurringCostEndSaved": "El último día se ha guardado.",
+  "recurringCostComesBack": "Esto se repite regularmente",
+  "recurringCostEndsLabel": "Termina",
+  "recurringCostEndsNever": "Cuando lo termine",
+  "recurringCostEndsTimes": "Tras un número de veces",
+  "recurringCostEndsDay": "En un día concreto",
+  "recurringCostPastPeriods": "{count, plural, one{Al guardar se esperará un periodo pasado: {first}.} other{Al guardar se esperarán {count} periodos pasados: del {first} al {last}.}}",
+  "recurringCostTimesLabel": "Número de veces"
 }

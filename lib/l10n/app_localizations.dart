@@ -67157,6 +67157,12 @@ abstract class AppLocalizations {
   /// **'What for'**
   String get recurringCostColWhat;
 
+  /// Button at a supplier, a bill and an open debit: opens the form of a recurring cost with the known facts filled in.
+  ///
+  /// In en, this message translates to:
+  /// **'This comes back regularly'**
+  String get recurringCostComesBack;
+
   /// Button: ends a recurring cost.
   ///
   /// In en, this message translates to:
@@ -67199,11 +67205,35 @@ abstract class AppLocalizations {
   /// **'Ended on {day}'**
   String recurringCostEndedOn(String day);
 
+  /// Choice of the end: a last day.
+  ///
+  /// In en, this message translates to:
+  /// **'On a day'**
+  String get recurringCostEndsDay;
+
+  /// Choice in the form: how the recurring cost ends.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get recurringCostEndsLabel;
+
+  /// Choice of the end: it goes on until somebody ends it.
+  ///
+  /// In en, this message translates to:
+  /// **'When you end it'**
+  String get recurringCostEndsNever;
+
   /// State: the recurring cost still runs and its last day is known.
   ///
   /// In en, this message translates to:
   /// **'Ends on {day}'**
   String recurringCostEndsOn(String day);
+
+  /// Choice of the end: a counted number of periods.
+  ///
+  /// In en, this message translates to:
+  /// **'After a number of times'**
+  String get recurringCostEndsTimes;
 
   /// Refusal under the day of a new price.
   ///
@@ -67252,6 +67282,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This could not be saved. What you typed is still here: try again.'**
   String get recurringCostNotSaved;
+
+  /// In the form before saving: how many periods up to today will be expected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One past period will be expected once you save: {first}.} other{{count} past periods will be expected once you save: {first} to {last}.}}'**
+  String recurringCostPastPeriods(int count, String first, String last);
 
   /// One price and the first day it counts from; {amount} arrives formatted with its currency.
   ///
@@ -67306,6 +67342,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Since {day}'**
   String recurringCostSince(String day);
+
+  /// Field shown after the choice "After a number of times": how many times the cost comes back.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of times'**
+  String get recurringCostTimesLabel;
 
   /// Said on the page while it lists nothing: what the page is for.
   ///

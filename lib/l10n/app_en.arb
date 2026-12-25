@@ -57467,6 +57467,10 @@
   "@recurringCostColWhat": {
     "description": "Column of the list: the title of the recurring cost."
   },
+  "recurringCostComesBack": "This comes back regularly",
+  "@recurringCostComesBack": {
+    "description": "Button at a supplier, a bill and an open debit: opens the form of a recurring cost with the known facts filled in."
+  },
   "recurringCostEnd": "End",
   "@recurringCostEnd": {
     "description": "Button: ends a recurring cost."
@@ -57500,6 +57504,18 @@
       }
     }
   },
+  "recurringCostEndsDay": "On a day",
+  "@recurringCostEndsDay": {
+    "description": "Choice of the end: a last day."
+  },
+  "recurringCostEndsLabel": "Ends",
+  "@recurringCostEndsLabel": {
+    "description": "Choice in the form: how the recurring cost ends."
+  },
+  "recurringCostEndsNever": "When you end it",
+  "@recurringCostEndsNever": {
+    "description": "Choice of the end: it goes on until somebody ends it."
+  },
   "recurringCostEndsOn": "Ends on {day}",
   "@recurringCostEndsOn": {
     "description": "State: the recurring cost still runs and its last day is known.",
@@ -57508,6 +57524,10 @@
         "type": "String"
       }
     }
+  },
+  "recurringCostEndsTimes": "After a number of times",
+  "@recurringCostEndsTimes": {
+    "description": "Choice of the end: a counted number of periods."
   },
   "recurringCostFromRefused": "A period on or after this day is already matched to a bill or has its own price. Choose a later day.",
   "@recurringCostFromRefused": {
@@ -57550,6 +57570,21 @@
   "recurringCostNotSaved": "This could not be saved. What you typed is still here: try again.",
   "@recurringCostNotSaved": {
     "description": "Said when the server was not reached; the form stays open."
+  },
+  "recurringCostPastPeriods": "{count, plural, one{One past period will be expected once you save: {first}.} other{{count} past periods will be expected once you save: {first} to {last}.}}",
+  "@recurringCostPastPeriods": {
+    "description": "In the form before saving: how many periods up to today will be expected.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
   },
   "recurringCostPriceFrom": "{amount} from {day}",
   "@recurringCostPriceFrom": {
@@ -57609,6 +57644,10 @@
         "type": "String"
       }
     }
+  },
+  "recurringCostTimesLabel": "Number of times",
+  "@recurringCostTimesLabel": {
+    "description": "Field shown after the choice \"After a number of times\": how many times the cost comes back."
   },
   "recurringCostsIntro": "Enter here what the business pays its suppliers regularly, such as the internet or an insurance, and see what is expected each period.",
   "@recurringCostsIntro": {

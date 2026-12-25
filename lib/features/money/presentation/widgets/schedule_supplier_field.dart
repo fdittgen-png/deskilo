@@ -97,7 +97,7 @@ String? scheduleSupplierName(
   return null;
 }
 
-/// The optional last date of a schedule; left empty, it runs until
+/// The last date of a schedule; left empty where that is allowed, it runs until
 /// stopped. [onChanged] receives what the typed or picked text reads as.
 class ScheduleEndsTile extends StatelessWidget {
   const ScheduleEndsTile({
@@ -105,8 +105,12 @@ class ScheduleEndsTile extends StatelessWidget {
     required this.endsOn,
     required this.onChanged,
     this.showProblem = false,
+    this.isRequired = false,
     super.key,
   });
+
+  /// Whether a last day was chosen as the end, so that it cannot stay empty.
+  final bool isRequired;
 
   final DateTime startsOn;
   final DateTime? endsOn;
@@ -119,7 +123,8 @@ class ScheduleEndsTile extends StatelessWidget {
     return AppDateField(
       key: const ValueKey('schedule-ends'),
       label: l10n.scheduleEndsOn,
-      helper: l10n.scheduleNoEnd,
+      helper: isRequired ? null : l10n.scheduleNoEnd,
+      isRequired: isRequired,
       value: endsOn,
       first: startsOn,
       last: startsOn.add(PickerWindows.tenYears),

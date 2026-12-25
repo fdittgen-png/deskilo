@@ -245,6 +245,7 @@ void main() {
                       onSettled: (_) {},
                     ),
                     canRecordBill: canRecordBill,
+                    canStartRecurring: canRecordBill,
                   ),
                 ),
                 child: const Text('open'),
@@ -258,8 +259,13 @@ void main() {
 
       await open(canRecordBill: false);
       expect(find.byKey(const ValueKey('bank-out-record-bill')), findsNothing);
+      expect(find.byKey(const ValueKey('bank-out-recurring')), findsNothing);
       await tester.tap(find.byKey(const ValueKey('bank-out-cancel')));
       await tester.pumpAndSettle();
+      await open(canRecordBill: true);
+      await tester.tap(find.byKey(const ValueKey('bank-out-recurring')));
+      await tester.pump(const Duration(milliseconds: 400)); // the review closes
+      expect(answers.last?.next, BankOutNext.recurring);
       await open(canRecordBill: true);
       await tester.tap(find.byKey(const ValueKey('bank-out-record-bill')));
       await tester.pumpAndSettle();
