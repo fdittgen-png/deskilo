@@ -22143,6 +22143,7 @@
   "projectsMore": "Más",
   "projectsNew": "Nuevo proyecto",
   "projectsNewSupplier": "Nuevo proveedor",
+  "projectsNextDayEvent": "Próximo evento: {label}, {day}, {length}",
   "projectsNextEvent": "Próximo evento: {label}, {day}, {time}, {length}",
   "projectsNoAnswer": "No llegó ninguna respuesta, así que no sabemos si se ha guardado. Inténtelo de nuevo: nada se guarda dos veces.",
   "projectsNoBudget": "sin presupuesto",

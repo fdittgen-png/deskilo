@@ -204,6 +204,7 @@ class ProjectEntryDraft {
     this.supplier,
     this.sell,
     this.costNet,
+    this.doer,
   });
 
   final String id, label;
@@ -217,6 +218,9 @@ class ProjectEntryDraft {
   /// What the supplier asks before VAT.
   final String? costNet;
 
+  /// Who does it; null when the form did not ask, so that the server's own rule holds.
+  final ProjectDoer? doer;
+
   /// The same entry filed under [id].
   ProjectEntryDraft under(String id) => ProjectEntryDraft(
     id: id,
@@ -229,6 +233,7 @@ class ProjectEntryDraft {
     supplier: supplier,
     sell: sell,
     costNet: costNet,
+    doer: doer,
   );
 }
 

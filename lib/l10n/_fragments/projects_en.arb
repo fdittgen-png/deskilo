@@ -562,6 +562,21 @@
       }
     }
   },
+  "projectsNextDayEvent": "Next: {label}, {day}, {length}",
+  "@projectsNextDayEvent": {
+    "description": "The next event of a project that has no hour; the day and how long it takes arrive formatted.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
   "projectsOfPlanned": "of {planned} planned",
   "@projectsOfPlanned": {
     "description": "Under the time recorded on a project: the planned hours.",

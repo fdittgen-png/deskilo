@@ -41634,6 +41634,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsNewSupplier => 'New supplier';
 
   @override
+  String projectsNextDayEvent(String label, String day, String length) {
+    return 'Next: $label, $day, $length';
+  }
+
+  @override
   String projectsNextEvent(
     String label,
     String day,

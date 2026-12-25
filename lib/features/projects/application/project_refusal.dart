@@ -32,6 +32,12 @@ enum RefusedField {
   vatRate('vat_rate_id'),
   costBudget('cost_budget'),
 
+  /// Who does the entry.
+  worker('worker'),
+
+  /// The entry itself, by its id.
+  id('id'),
+
   /// The project itself, which is no longer there.
   project('project'),
 
@@ -122,8 +128,14 @@ enum _Overtaken {
 /// Whether [error] refused a change of a project because the project is at another revision than the change was made on.
 bool projectChanged(Object error) => _Overtaken.by(error) == _Overtaken.project;
 
-/// Whether [error] says that the event to be logged as time is one no more.
-bool projectEventGone(Object error) => _Overtaken.by(error) == _Overtaken.event;
+/// Whether [error] says that the event is not as the app knew it: it was logged as time already, or somebody else does it.
+bool projectEventChanged(Object error) => _Overtaken.by(error) == _Overtaken.event;
+
+/// Whether [error] refused to give an event to somebody because it was done meanwhile.
+bool projectEventDone(Object error) => switch (projectRefusalOf(error)) {
+  (field: RefusedField.id, reason: 'done', digits: _, entries: _) => true,
+  _ => false,
+};
 
 /// Whether [error] says that the project is no longer there.
 bool projectGone(Object error) => switch (projectRefusalOf(error)) {

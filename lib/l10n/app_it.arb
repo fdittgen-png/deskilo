@@ -22143,6 +22143,7 @@
   "projectsMore": "Altro",
   "projectsNew": "Nuovo progetto",
   "projectsNewSupplier": "Nuovo fornitore",
+  "projectsNextDayEvent": "Prossimo evento: {label}, {day}, {length}",
   "projectsNextEvent": "Prossimo evento: {label}, {day}, {time}, {length}",
   "projectsNoAnswer": "Non è arrivata alcuna risposta, quindi non sappiamo se è stato salvato. Riprovi: nulla viene salvato due volte.",
   "projectsNoBudget": "nessun budget",

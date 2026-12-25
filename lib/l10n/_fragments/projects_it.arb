@@ -102,6 +102,7 @@
   "projectsEndedOn": "Terminato il {day}",
   "projectsLedBy": "Guidato da {name}",
   "projectsNextEvent": "Prossimo evento: {label}, {day}, {time}, {length}",
+  "projectsNextDayEvent": "Prossimo evento: {label}, {day}, {length}",
   "projectsOfPlanned": "su {planned} previste",
   "projectsNoPlannedHours": "nessuna ora prevista",
   "projectsBudget": "Budget",

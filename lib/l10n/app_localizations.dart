@@ -64384,6 +64384,12 @@ abstract class AppLocalizations {
   /// **'New supplier'**
   String get projectsNewSupplier;
 
+  /// The next event of a project that has no hour; the day and how long it takes arrive formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {label}, {day}, {length}'**
+  String projectsNextDayEvent(String label, String day, String length);
+
   /// The next event of a project; the day, the time and how long it takes arrive formatted.
   ///
   /// In en, this message translates to:

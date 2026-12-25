@@ -88,7 +88,7 @@ Future<String?> _file(WidgetRef ref, ProjectEditorState editor) async {
     saves: SavedTables(ref, [if (r.kind == ProjectKind.project) 'freelance_projects' else 'project_entries']),
     problem: (e) {
       editor.refused = editor.refusalAt(l10n, entriesOutsideProject(e) == null ? projectRefusalOf(e) : null);
-      if (projectEventGone(e)) unawaited(savedTo(ref, const ['project_entries']));
+      if (projectEventChanged(e)) unawaited(savedTo(ref, const ['project_entries']));
       return _problem(l10n, e);
     },
     action: () => switch (r.kind) {
@@ -133,7 +133,7 @@ Future<String?> _loadAgain(WidgetRef ref, ProjectEditorState editor) {
 String _problem(AppLocalizations l10n, Object error) => switch (entriesOutsideProject(error)) {
   final n? => l10n.projectsEntriesOutside(n),
   null when entryOnDocument(error) => l10n.projectsEntryOnDocument,
-  null when projectEventGone(error) => l10n.projectsEventLogged,
+  null when projectEventChanged(error) => l10n.projectsEventLogged,
   null when projectGone(error) => l10n.projectsGone,
   null => projectFailureText(l10n, error),
 };

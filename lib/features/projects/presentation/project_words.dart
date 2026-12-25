@@ -118,14 +118,14 @@ String projectStateText(AppLocalizations l10n, AppFormat format, Project project
   };
 }
 
-/// The next event of a project: "Next: Review, 26 Dec 2026, 09:00, 1 h".
-String projectNextText(AppLocalizations l10n, AppFormat format, WorkspaceCalendar? calendar, ProjectNextEvent next) =>
-    l10n.projectsNextEvent(
-      next.label,
-      format.isoDay(next.day),
-      format.wallTime(projectWall(calendar, next.atTime)),
-      projectTimeText(l10n, format, next.minutes),
-    );
+/// The next event of a project: "Next: Review, 26 Dec 2026, 09:00, 1 h", without the hour for an event that has none.
+String projectNextText(AppLocalizations l10n, AppFormat format, WorkspaceCalendar? calendar, ProjectNextEvent next) {
+  final day = format.isoDay(next.day), length = projectTimeText(l10n, format, next.minutes);
+  return switch (next.atTime) {
+    final at? => l10n.projectsNextEvent(next.label, day, format.wallTime(projectWall(calendar, at)), length),
+    null => l10n.projectsNextDayEvent(next.label, day, length),
+  };
+}
 
 /// What an entry is called: "Time · Illustration".
 String projectEntryName(AppLocalizations l10n, ProjectEntry e) =>
