@@ -19,6 +19,7 @@ import 'package:deskilo/features/workspace/providers/session_rows_providers.dart
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart' show SemanticsAction;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -315,6 +316,47 @@ void main() {
     expect(rows.asked.single.filter, (by: 'practitioner', value: 'ana'));
     expect(_key('session-rows-withheld'), findsOneWidget);
     expect(_key('session-row-0'), findsNothing);
+  });
+
+  testWidgets('in the chart a group and the whole open their rows as in the table, by press, by keyboard and by voice', (tester) async {
+    final semantics = tester.ensureSemantics();
+    server.currencies = [
+      _currency('GBP', 100, 200, 300, parts: [{'key': 'y', 'name': 'Yoga', ..._amounts(60, 60, 60)}]),
+    ];
+    await _pump(tester, server, rows, ids: const [salesReceivedKpiId], width: 390, text: 2,
+        query: const {'grain': 'week', 'at': '2026-W27', 'by': 'service', 'view': 'chart'});
+    rows.pages.addAll([for (var i = 0; i < 3; i++) _page([_sale(60)])]);
+    final group = _key('bi-row-open-y');
+    expect(tester.getSize(group).height, greaterThanOrEqualTo(kMinInteractiveDimension));
+    await _tap(tester, _key('bi-chart-y'));
+    expect(rows.asked.single.filter, (by: 'service', value: 'y'));
+    expect(_key('session-row-0'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    Focus.of(tester.element(_key('bi-chart-total'))).requestFocus();
+    await tester.pump();
+    await _enter(tester);
+    expect(rows.asked, hasLength(2));
+    expect(rows.asked.last.filter, isNull);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    final spoken = find.semantics.byLabel(RegExp('^Yoga, £0.60'));
+    final said = spoken.evaluate().single.getSemanticsData();
+    expect(said.flagsCollection.isButton, isTrue);
+    expect(said.hasAction(SemanticsAction.tap), isTrue);
+    tester.semantics.tap(spoken);
+    await tester.pumpAndSettle();
+    expect(rows.asked.last.filter, (by: 'service', value: 'y'));
+    expect(tester.takeException(), isNull);
+    semantics.dispose();
+  });
+
+  testWidgets('in the chart a group beside another filter opens nothing', (tester) async {
+    await _pump(tester, server, rows, ids: const [fillRateKpiId], filter: (by: 'hour', value: '9'),
+        query: const {'grain': 'week', 'at': '2026-W27', 'by': 'service', 'view': 'chart'});
+    expect(_key('bi-chart-y'), findsOneWidget);
+    expect(_key('bi-row-open-y'), findsNothing);
+    expect(_key('bi-rows-one-filter'), findsOneWidget);
   });
 
   testWidgets('a failure offers Try again, a failed next page keeps the rows, and a class opens', (tester) async {
