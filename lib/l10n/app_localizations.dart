@@ -84831,6 +84831,18 @@ abstract class AppLocalizations {
   /// **'SAMPLE: not a real invoice, and no number is taken'**
   String get setupGrowSampleBadge;
 
+  /// Buyer on the sample invoice of the setup guide, for a business that charges no membership fees.
+  ///
+  /// In en, this message translates to:
+  /// **'A customer'**
+  String get setupGrowSampleCustomer;
+
+  /// The one line of the sample invoice of the setup guide, for a business that charges no membership fees.
+  ///
+  /// In en, this message translates to:
+  /// **'Example line'**
+  String get setupGrowSampleItem;
+
   /// #2875 setup grow steps: setupGrowSampleLine
   ///
   /// In en, this message translates to:

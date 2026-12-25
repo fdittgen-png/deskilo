@@ -31,5 +31,7 @@
   "setupGrowSampleBadge": "BEISPIEL: keine echte Rechnung, und es wird keine Nummer vergeben",
   "setupGrowSampleNumber": "BEISPIEL",
   "setupGrowSampleMember": "Ein Mitglied",
-  "setupGrowSampleLine": "Mitgliedschaft"
+  "setupGrowSampleLine": "Mitgliedschaft",
+  "setupGrowSampleCustomer": "Ein Kunde",
+  "setupGrowSampleItem": "Beispielposten"
 }

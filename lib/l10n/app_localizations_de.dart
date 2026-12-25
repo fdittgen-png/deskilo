@@ -55605,6 +55605,12 @@ class AppLocalizationsDe extends AppLocalizations {
       'BEISPIEL: keine echte Rechnung, und es wird keine Nummer vergeben';
 
   @override
+  String get setupGrowSampleCustomer => 'Ein Kunde';
+
+  @override
+  String get setupGrowSampleItem => 'Beispielposten';
+
+  @override
   String get setupGrowSampleLine => 'Mitgliedschaft';
 
   @override

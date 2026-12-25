@@ -55029,6 +55029,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'SAMPLE: not a real invoice, and no number is taken';
 
   @override
+  String get setupGrowSampleCustomer => 'A customer';
+
+  @override
+  String get setupGrowSampleItem => 'Example line';
+
+  @override
   String get setupGrowSampleLine => 'Membership';
 
   @override

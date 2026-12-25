@@ -55699,6 +55699,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'EXEMPLE : ce n\'est pas une vraie facture, et aucun numéro n\'est pris';
 
   @override
+  String get setupGrowSampleCustomer => 'Un client';
+
+  @override
+  String get setupGrowSampleItem => 'Ligne d\'exemple';
+
+  @override
   String get setupGrowSampleLine => 'Abonnement';
 
   @override

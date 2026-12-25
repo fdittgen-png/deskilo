@@ -31,5 +31,7 @@
   "setupGrowSampleBadge": "EXEMPLE : ce n'est pas une vraie facture, et aucun numéro n'est pris",
   "setupGrowSampleNumber": "EXEMPLE",
   "setupGrowSampleMember": "Un membre",
-  "setupGrowSampleLine": "Abonnement"
+  "setupGrowSampleLine": "Abonnement",
+  "setupGrowSampleCustomer": "Un client",
+  "setupGrowSampleItem": "Ligne d'exemple"
 }

@@ -55453,6 +55453,12 @@ class AppLocalizationsEs extends AppLocalizations {
       'EJEMPLO: no es una factura real y no se toma ningún número';
 
   @override
+  String get setupGrowSampleCustomer => 'Un cliente';
+
+  @override
+  String get setupGrowSampleItem => 'Línea de ejemplo';
+
+  @override
   String get setupGrowSampleLine => 'Membresía';
 
   @override

@@ -29679,6 +29679,8 @@
   "setupGrowRemindersTerms": "Zahlungsbedingungen und Verzugsklauseln",
   "setupGrowRemindersTermsPrinted": "Das Schreiben nennt Ihre Zahlungsbedingungen: {terms}",
   "setupGrowSampleBadge": "BEISPIEL: keine echte Rechnung, und es wird keine Nummer vergeben",
+  "setupGrowSampleCustomer": "Ein Kunde",
+  "setupGrowSampleItem": "Beispielposten",
   "setupGrowSampleLine": "Mitgliedschaft",
   "setupGrowSampleMember": "Ein Mitglied",
   "setupGrowSampleNumber": "BEISPIEL",

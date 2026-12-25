@@ -29679,6 +29679,8 @@
   "setupGrowRemindersTerms": "Condiciones de pago y cláusulas de demora",
   "setupGrowRemindersTermsPrinted": "La carta recuerda sus condiciones de pago: {terms}",
   "setupGrowSampleBadge": "EJEMPLO: no es una factura real y no se toma ningún número",
+  "setupGrowSampleCustomer": "Un cliente",
+  "setupGrowSampleItem": "Línea de ejemplo",
   "setupGrowSampleLine": "Membresía",
   "setupGrowSampleMember": "Un miembro",
   "setupGrowSampleNumber": "EJEMPLO",

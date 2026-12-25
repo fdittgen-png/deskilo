@@ -22028,6 +22028,8 @@ const Set<String> uiLabelKeys = {
   'setupGrowRemindersPreviewNote',
   'setupGrowRemindersTerms',
   'setupGrowSampleBadge',
+  'setupGrowSampleCustomer',
+  'setupGrowSampleItem',
   'setupGrowSampleLine',
   'setupGrowSampleMember',
   'setupGrowSampleNumber',

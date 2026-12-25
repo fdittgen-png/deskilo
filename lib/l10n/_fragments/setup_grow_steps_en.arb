@@ -145,5 +145,13 @@
   "setupGrowSampleLine": "Membership",
   "@setupGrowSampleLine": {
     "description": "#2875 setup grow steps: setupGrowSampleLine"
+  },
+  "setupGrowSampleCustomer": "A customer",
+  "@setupGrowSampleCustomer": {
+    "description": "Buyer on the sample invoice of the setup guide, for a business that charges no membership fees."
+  },
+  "setupGrowSampleItem": "Example line",
+  "@setupGrowSampleItem": {
+    "description": "The one line of the sample invoice of the setup guide, for a business that charges no membership fees."
   }
 }

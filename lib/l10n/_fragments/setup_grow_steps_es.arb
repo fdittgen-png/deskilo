@@ -31,5 +31,7 @@
   "setupGrowSampleBadge": "EJEMPLO: no es una factura real y no se toma ningún número",
   "setupGrowSampleNumber": "EJEMPLO",
   "setupGrowSampleMember": "Un miembro",
-  "setupGrowSampleLine": "Membresía"
+  "setupGrowSampleLine": "Membresía",
+  "setupGrowSampleCustomer": "Un cliente",
+  "setupGrowSampleItem": "Línea de ejemplo"
 }

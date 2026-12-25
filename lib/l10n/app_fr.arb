@@ -29679,6 +29679,8 @@
   "setupGrowRemindersTerms": "Conditions de paiement et clauses de retard",
   "setupGrowRemindersTermsPrinted": "La lettre rappelle vos conditions de paiement : {terms}",
   "setupGrowSampleBadge": "EXEMPLE : ce n'est pas une vraie facture, et aucun numéro n'est pris",
+  "setupGrowSampleCustomer": "Un client",
+  "setupGrowSampleItem": "Ligne d'exemple",
   "setupGrowSampleLine": "Abonnement",
   "setupGrowSampleMember": "Un membre",
   "setupGrowSampleNumber": "EXEMPLE",
