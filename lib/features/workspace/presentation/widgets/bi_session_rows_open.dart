@@ -128,6 +128,7 @@ class _RowsTitle extends ConsumerWidget {
 }
 
 /// The rows behind one figure as they open beside the page: the whole's, or those of its group [row].
+@visibleForTesting
 class BiFigureRows extends StatelessWidget {
   const BiFigureRows({super.key, required this.question, this.row, this.teacher});
 
