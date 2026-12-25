@@ -5,7 +5,8 @@
 #   (D) one invoice delivered twenty times at once: one entry, one delivery kept, and every process is told the same;
 #   (F) one invoice delivered ten times while its file is uploaded: one entry, which has the original and the lines;
 #   (E) an invoice delivered while the buyer ends the link: delivered and there, or not delivered and nowhere;
-#   (T) one entry taken over ten times at once: one draft, linked to it, and every process is told that one.
+#   (T) one entry taken over ten times at once: one draft, linked to it, and every process is told that one;
+#   (R) an entry taken over while it is rejected: a draft and the entry open, or no draft and the entry rejected.
 # A deadlock or any other error fails the script. Fresh ids per run; the database is disposable: nothing is cleaned up.
 set -euo pipefail
 url=${1:?usage: linked_invoice_race.sh DATABASE_URL}
@@ -97,6 +98,21 @@ all_ended
 expect "(T) drafts" "$(q "select count(*) from public.purchase_documents where workspace_id = '$buyer' and original_reference = 'T-1'")" 1
 expect "(T) answers" "$(cat "$scratch"/t.* | sort -u)" \
   "$(q "select purchase_id from public.purchase_sources where workspace_id = '$buyer' and source_kind = 'inbox' and source_id = '$entry'")"
+
+# (R)
+for ((i = 0; i < n; i++)); do
+  invoice=$(issue "R-$i")
+  deliver "$invoice" >/dev/null
+  entry=$(q "select id from public.einvoice_inbox where workspace_id = '$buyer' and invoice_number = 'R-$i'")
+  # one of the two is refused, which is an error of its own process
+  { as_person "$clerk" "select public.take_over_einvoice_v1('$buyer', '$entry', '{\"original_reference\": \"R-$i\", \"original_date\": \"2026-12-01\",
+    \"lines\": [{\"gross_cents\": 12000, \"net_cents\": 10000, \"tax_cents\": 2000, \"tax_rate_percent\": 20}]}', gen_random_uuid()) ->> 'state'" || true; } >"$scratch/r.$i" 2>&1 & pids+=($!)
+  { as_person "$clerk" "select public.reject_einvoice('$entry', 'not ours')" || true; } >"$scratch/no.$i" 2>&1 & pids+=($!)
+  all_ended
+  expect "(R) refused of entry $i" "$(cat "$scratch/r.$i" "$scratch/no.$i" | grep -c 'already decided' || true)" 1
+  expect "(R) entry $i and its drafts" "$(q "select i.status || ' ' || (select count(*) from public.purchase_documents d where d.workspace_id = '$buyer' and d.original_reference = 'R-$i')
+    from public.einvoice_inbox i where i.id = '$entry'")" "$(grep -q '^draft' "$scratch/r.$i" && echo 'received 1' || echo 'rejected 0')"
+done
 
 # (E)
 for ((i = 0; i < n; i++)); do

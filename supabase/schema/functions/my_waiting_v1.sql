@@ -84,7 +84,7 @@ begin
                         or i.source_invoice_id is not null and r.linked and not exists (
                              select 1 from public.purchase_sources s join public.purchase_documents d on d.id = s.purchase_id
                               where s.workspace_id = i.workspace_id and s.source_kind = 'inbox' and s.source_id = i.id
-                                and d.state not in ('rejected', 'cancelled')))
+                                and d.state in ('draft', 'pending')))
              where me.user_id = auth.uid() and me.status = 'active'
              group by 1) x;
   exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' then
