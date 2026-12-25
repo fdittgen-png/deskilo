@@ -865,7 +865,7 @@ begin
     $n$  perform public.customer_addresses_erase(p_workspace_id, v_me.id);
   perform public.take_on_values_erase(p_workspace_id, v_me.id);$n$);
   if v_def is null then
-    raise exception '1380: erase_my_membership anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1382: erase_my_membership anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -882,7 +882,7 @@ begin
     $n$  perform public.customer_addresses_erase(p_workspace, p_member);
   perform public.take_on_values_erase(p_workspace, p_member);$n$);
   if v_def is null then
-    raise exception '1380: one_time_customer_release anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1382: one_time_customer_release anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -905,4 +905,4 @@ insert into public.export_tables (table_name, required_permission) values
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1380);
+select public.set_deskilo_schema_version(1382);

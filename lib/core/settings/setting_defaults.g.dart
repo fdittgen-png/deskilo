@@ -205,7 +205,7 @@ abstract final class SettingDefaults {
   /// `payments.resend_window_paypal_minutes`
   static const int paymentsResendWindowPaypalMinutes = 330;
   /// `payments.resend_window_stripe_minutes`
-  static const int paymentsResendWindowStripeMinutes = 1380;
+  static const int paymentsResendWindowStripeMinutes = 1382;
   /// `personal.message_directory_page_size`
   static const int personalMessageDirectoryPageSize = 50;
   /// `personal.message_directory_query_length`

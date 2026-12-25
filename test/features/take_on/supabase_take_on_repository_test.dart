@@ -129,7 +129,7 @@ void main() {
 
   test('the states and the verdicts are the ones of the server', () {
     final migrations = [
-      for (final name in ['1380_take_on', '1381_take_on_undo'])
+      for (final name in ['1382_take_on', '1383_take_on_undo'])
         File('supabase/migrations/$name.sql').readAsStringSync(),
     ].join();
     Set<String> of(String column) => {
