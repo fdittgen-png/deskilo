@@ -67,7 +67,10 @@ void main() {
     () async {
       final store = FileCacheStore(directory: dir);
       await store.put('seed', 1, ttl: ttl);
-      final fresh = File('${dir.path}/x.1.tmp')..writeAsStringSync('{');
+      // Written "now" as the app reads the time: a run that believes it is another day moves the app's clock, not the
+      // disk's.
+      final fresh = File('${dir.path}/x.1.tmp')..writeAsStringSync('{')
+        ..setLastModifiedSync(DateTime.now());
       final orphan = File('${dir.path}/y.2.tmp')..writeAsStringSync('{')
         ..setLastModifiedSync(DateTime.utc(2020));
       await store.evictExpired();
