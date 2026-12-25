@@ -1,11 +1,12 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 --
 -- The export of the figures of the classes: one teacher's exact week as the analysis shows it, refused to who may not
--- see people or may not export, and without a number for a teacher with few customers. The classes are those of
+-- see people or may not export, and without a number for a teacher with few customers; and the three amounts of the
+-- classes, equal to their figure, refused without the right to the finances. The classes are those of
 -- 993_session_kpis.sql: in the week from Monday 2 November 2026 Ana has 23 of 34 places taken; Cleo has two customers
 -- in the week from Monday 9 November.
 begin;
-select plan(9);
+select plan(20);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-0000998' || lpad(n::text, 5, '0'))::uuid $$;
@@ -94,56 +95,37 @@ do $$ begin
   perform pg_temp.class(707, '2026-11-07 11:00', 301, 401, '{501}', 12, 'draft');
   perform pg_temp.class(708, '2026-11-07 14:00', 301, 401, '{501}', 1, 'completed', 'appointment'); perform pg_temp.people(708, 1, 1, 'attended');
   perform pg_temp.class(709, '2026-11-04 09:00', 301, 401, '{501}', 9, 'completed', 'single', 102);
-  -- the week of the change of the clocks (25 October) and its edges: the last half hour of it, the first of the next
-  perform pg_temp.class(711, '2026-10-24 09:00', 301, 401, '{501}', 10); perform pg_temp.people(711, 1, 6, 'attended');
-  perform pg_temp.class(712, '2026-10-25 09:00', 301, 401, '{501}', 10); perform pg_temp.people(712, 1, 5, 'attended');
-  perform pg_temp.class(713, '2026-10-25 23:30', 301, 402, '{502}', 10); perform pg_temp.people(713, 1, 1, 'attended');
-  perform pg_temp.class(714, '2026-10-26 00:00', 301, 401, '{501}', 10); perform pg_temp.people(714, 1, 2, 'attended');
   -- a week in which Cleo has two customers, Ben six and Ana eight
   perform pg_temp.class(721, '2026-11-09 09:00', 301, 401, '{501}', 10); perform pg_temp.people(721, 1, 8, 'attended');
   perform pg_temp.class(722, '2026-11-10 09:00', 302, 402, '{502}', 10); perform pg_temp.people(722, 1, 6, 'attended');
   perform pg_temp.class(723, '2026-11-11 09:00', 302, 402, '{503}', 10); perform pg_temp.people(723, 1, 2, 'attended');
-  -- a week with a class given by Ana and Ben together; Cleo organises it and is no teacher of it
-  perform pg_temp.class(731, '2026-11-16 09:00', 301, 401, '{501,502}', 10); perform pg_temp.people(731, 1, 6, 'attended');
-  perform pg_temp.class(732, '2026-11-17 09:00', 301, null, '{501}', 10); perform pg_temp.people(732, 1, 5, 'attended');
-  insert into public.session_leaders (workspace_id, company_id, session_id, practitioner_id, role, position)
-  values (pg_temp.u(101), pg_temp.co(101), pg_temp.u(731), pg_temp.u(503), 'organiser', 2);
-  -- a week whose only class was called off
-  perform pg_temp.class(741, '2026-11-24 09:00', 301, 401, '{501}', 12, 'cancelled');
-  -- one day each: more people than places; a class nobody marked; places given back after the start
-  perform pg_temp.class(751, '2026-12-01 09:00', 301, 401, '{501}', 3); perform pg_temp.people(751, 1, 4, 'attended');
-  perform pg_temp.left_class(751, 5, '3 hours', true, 'person');
-  perform pg_temp.class(752, '2026-12-02 09:00', 301, 401, '{501}', 10, 'scheduled'); perform pg_temp.people(752, 1, 3, 'booked');
-  perform pg_temp.class(753, '2026-12-03 09:00', 301, 401, '{501}', 10); perform pg_temp.people(753, 1, 3, 'attended');
-  perform pg_temp.left_class(753, 4, '-10 minutes', false, 'business');
-  perform pg_temp.left_class(753, 5, '-10 minutes', false, 'person', false);
-  perform pg_temp.left_class(753, 6, '1 minute', false, 'person', false);
-  -- two late cancellations in a class with room to spare, and one place given between them
-  perform pg_temp.class(754, '2026-12-04 09:00', 301, 401, '{501}', 10); perform pg_temp.people(754, 1, 3, 'attended');
-  perform pg_temp.left_class(754, 5, '3 hours', true, 'person'); perform pg_temp.booked_before(754, 3, '2 hours');
-  perform pg_temp.left_class(754, 6, '1 hour', true, 'person');
 end $$;
-set local session_replication_role = origin;
 
--- A class of two places through the app's own functions: 1 and 2 are booked, 3 waits; 1 cancels late and 3 moves up;
--- then the business takes 2 out. Nobody took that second place, so one place of two was taken, and no late
--- cancellation is left. Only the answer kept with the cancellation says that 3 was given the place after it.
-insert into public.sessions (id, workspace_id, service_id, practitioner_id, room_id, starts_at, ends_at, capacity, origin, state)
-values (pg_temp.u(761), pg_temp.u(101), pg_temp.u(301), pg_temp.u(501), pg_temp.u(401), now() + interval '9 hours', now() + interval '10 hours', 2, 'single', 'scheduled');
-do $$ declare n int; begin
-  for n in 1 .. 3 loop perform public.session_book_core(pg_temp.u(101), pg_temp.u(761), pg_temp.u(1000 + n), true, false); end loop;
-  perform public.session_cancel_core(pg_temp.u(101), pg_temp.u(1901), b.id) from public.session_bookings b where b.session_id = pg_temp.u(761) and b.member_id = pg_temp.u(1001);
-  perform set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(1), 'role', 'authenticated', 'aal', 'aal2')::text, true);
-  perform public.session_cancel_core(pg_temp.u(101), pg_temp.u(1902), b.id) from public.session_bookings b where b.session_id = pg_temp.u(761) and b.member_id = pg_temp.u(1002);
+-- A day of this business's own calendar, and a time of its wall clock on it.
+create function pg_temp.day(p_days int, p_time time default '00:00') returns timestamp language sql stable as $$
+  select (public.workspace_today(pg_temp.u(101)) + p_days) + p_time $$;
+-- The place of a customer in a class, paid by an invoice of its own on the eve of the class.
+create function pg_temp.settle(p_class int, p_n int, p_inv int, p_minor int) returns void language sql as $$
+  insert into public.invoices (id, workspace_id, company_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name,
+                               workspace_name, issuer_name, signature, issued_at)
+  select pg_temp.u(p_inv), s.workspace_id, s.company_id, pg_temp.u(201), pg_temp.u(201), 'X-' || p_inv, 'Classes',
+         jsonb_build_array(jsonb_build_object('amount_cents', p_minor, 'commercial', jsonb_build_object(
+           'line_id', pg_temp.u(p_inv + 50000), 'amounts', jsonb_build_object('gross_minor', p_minor::text)))),
+         p_minor, 'EUR', 'Somebody', 'Studio', 'Owner', 'sig', s.starts_at - interval '1 day'
+    from public.sessions s where s.id = pg_temp.u(p_class);
+  update public.session_bookings set paid_kind = 'invoice', paid_ref = pg_temp.u(p_inv)
+   where session_id = pg_temp.u(p_class) and member_id = pg_temp.u(1000 + p_n) $$;
+-- What was sold, twenty days ago: ten places of Ana's Yoga at 20.00 and, the day after, eight of Ben's Pilates at 15.00.
+do $$ begin
+  perform pg_temp.class(771, pg_temp.day(-20, '09:00'), 301, 401, '{501}', 12); perform pg_temp.people(771, 1, 10, 'attended');
+  perform pg_temp.class(772, pg_temp.day(-19, '11:00'), 302, 402, '{502}', 12); perform pg_temp.people(772, 1, 8, 'attended');
 end $$;
--- the class is moved to 7 December as if it had been so, each step at its own time
-set local session_replication_role = replica;
-update public.sessions set starts_at = pg_temp.at('2026-12-07 09:00'), ends_at = pg_temp.at('2026-12-07 10:00'), state = 'completed' where id = pg_temp.u(761);
-update public.session_bookings b set created_datetime = pg_temp.at('2026-12-05 09:00'),
-       cancelled_at = case b.member_id when pg_temp.u(1001) then pg_temp.at('2026-12-07 04:00') when pg_temp.u(1002) then pg_temp.at('2026-12-07 05:00') end,
-       state = case when b.state = 'booked' then 'attended' else b.state end
- where b.session_id = pg_temp.u(761);
 set local session_replication_role = origin;
+-- paid with the triggers on: they write what each place was sold for
+do $$ begin
+  perform pg_temp.settle(771, n, 3000 + n, 2000) from generate_series(1, 10) n;
+  perform pg_temp.settle(772, n, 3100 + n, 1500) from generate_series(1, 8) n;
+end $$;
 
 create function pg_temp.as_user(n int, p_extra jsonb default '{}') returns void language sql as $$
   select set_config('request.jwt.claims', (jsonb_build_object('sub', pg_temp.u(n), 'role', 'authenticated', 'aal', 'aal2') || p_extra)::text, true) $$;
@@ -181,6 +163,62 @@ select is(pg_temp.export(2, 'sessions.fill_rate', '2026-11-02', '2026-11-09') #>
 select is(pg_temp.export(2, 'sessions.fill_rate', '2026-11-02', '2026-11-09', 501), '{"refused": "42501"}', 'and is refused one teacher');
 select is(pg_temp.export(4, 'sessions.fill_rate', '2026-11-09', '2026-11-16', 503) -> 'figures', '{}', 'a teacher with few customers has no figure');
 select is(pg_temp.export(4, 'sessions.fill_rate', '2026-11-09', '2026-11-16', 503) -> 'parts', '[]', 'and stands in no part');
+
+-- ── the three amounts ──
+-- What the person n is answered for the amounts named, over the week that holds both classes, or the code of the refusal.
+create function pg_temp.amounts(n int, p_metrics text[], p_by text default null, p_value text default null, p_report uuid default null) returns jsonb language plpgsql as $$
+begin
+  perform pg_temp.as_user(n);
+  return public.bi_export_snapshot_v1(pg_temp.u(101), (
+    select jsonb_agg(jsonb_strip_nulls(jsonb_build_object(
+             'request_key', m, 'metric_id', m, 'metric_version', 1, 'function', 'kpi_session_sales',
+             'from', pg_temp.at(pg_temp.day(-21)), 'to', pg_temp.at(pg_temp.day(-14)), 'filter_by', p_by, 'filter_value', p_value)) order by o)
+      from unnest(p_metrics) with ordinality x(m, o)), p_report, case when p_report is not null then 1 end, 'csv') -> 'results';
+exception when others then return jsonb_build_object('refused', sqlstate);
+end $$;
+-- The answer of the figure itself to the same question.
+create function pg_temp.asked(n int, p_by text default null, p_value text default null) returns jsonb language plpgsql as $$
+begin
+  perform pg_temp.as_user(n);
+  return public.kpi_session_sales(pg_temp.u(101), pg_temp.at(pg_temp.day(-21)), pg_temp.at(pg_temp.day(-14)), null, p_by, p_value);
+exception when others then return jsonb_build_object('refused', sqlstate);
+end $$;
+create function pg_temp.three() returns text[] language sql immutable as $$
+  select array['sessions.sales_invoiced', 'sessions.sales_received', 'sessions.value'] $$;
+
+select is(pg_temp.amounts(4, pg_temp.three()), '{"refused": "42501"}', 'without the right to the finances the three amounts are refused');
+select is(pg_temp.amounts(4, array['sessions.value']), '{"refused": "42501"}', 'and so is one of them');
+update public.workspace_roles set permissions = permissions || array['viewFinances'] where id = pg_temp.u(254);
+select is((select array_agg(((r -> 'result') - 'computed_at') = (pg_temp.asked(4) - 'computed_at')) from jsonb_array_elements(pg_temp.amounts(4, pg_temp.three())) r),
+          '{t,t,t}', 'with it each of the three holds the very answer of the figure for the same week');
+select is((select array_agg(r #>> '{result,currencies,0,value_minor}') from jsonb_array_elements(pg_temp.amounts(4, pg_temp.three())) r),
+          '{32000,32000,32000}', 'ten places at 20.00 and eight at 15.00 are worth 320.00');
+select is(pg_temp.amounts(4, pg_temp.three()) #>> '{0,result,currencies,0,invoiced_minor}', '32000', 'and as much was invoiced');
+select is((select array_agg(((r -> 'result') - 'computed_at') = (pg_temp.asked(4, f.by, f.value) - 'computed_at'))
+             from (values ('practitioner', pg_temp.u(501)::text), ('service', pg_temp.u(302)::text), ('hour', '9')) f(by, value),
+                  jsonb_array_elements(pg_temp.amounts(4, pg_temp.three(), f.by, f.value)) r),
+          '{t,t,t,t,t,t,t,t,t}', 'under a teacher, a service or an hour as well');
+select is(pg_temp.amounts(4, array['sessions.value'], 'practitioner', pg_temp.u(501)::text) #>> '{0,result,currencies,0,value_minor}', '20000',
+          'one teacher''s ten places are worth 200.00');
+select is(pg_temp.amounts(4, array['sessions.value'], 'service', pg_temp.u(302)::text) #>> '{0,result,currencies,0,value_minor}', '12000',
+          'one service''s eight places 120.00');
+
+-- a saved report of one amount
+insert into public.bi_views (id, workspace_id, user_id, scope, name, definition)
+values (pg_temp.u(801), pg_temp.u(101), pg_temp.u(4), 'private', 'Invoiced',
+        jsonb_build_object('v', 2, 'reportFilters', '[]'::jsonb,
+          'period', jsonb_build_object('mode', 'relative', 'grain', 'month', 'offset', 0),
+          'pages', jsonb_build_array(jsonb_build_object('id', 'p1', 'title', 'Classes', 'filters', '[]'::jsonb,
+            'visuals', jsonb_build_array(jsonb_build_object(
+              'id', 'v1', 'type', 'kpi', 'metricId', 'sessions.sales_invoiced', 'metricVersion', 1,
+              'layout', jsonb_build_object('order', 0, 'span', 6, 'height', 2)))))));
+select is(pg_temp.amounts(4, array['sessions.sales_invoiced'], null, null, pg_temp.u(801)) #>> '{0,result,currencies,0,invoiced_minor}', '32000',
+          'a saved report exports the amount it holds');
+select is(pg_temp.amounts(4, array['sessions.sales_invoiced', 'sessions.value'], null, null, pg_temp.u(801)), '{"refused": "42501"}',
+          'and is refused an amount it does not hold');
+update public.workspace_roles set permissions = array_remove(permissions, 'viewFinances') where id = pg_temp.u(254);
+select is(pg_temp.amounts(4, array['sessions.sales_invoiced'], null, null, pg_temp.u(801)), '{"refused": "42501"}',
+          'the right to the finances taken away refuses the saved report too');
 
 update public.workspace_roles set permissions = array_remove(permissions, 'viewPersonalData') where id = pg_temp.u(254);
 select is(pg_temp.export(4, 'sessions.fill_rate', '2026-11-02', '2026-11-09', 501), '{"refused": "42501"}', 'the right to people taken away refuses the next export');
