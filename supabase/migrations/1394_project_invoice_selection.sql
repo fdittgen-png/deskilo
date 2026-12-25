@@ -16,7 +16,10 @@
 --     Without the bill the work is invoiced all the same, and the bill can be made later. 'bill', asked for one entry, opens a
 --     bill draft of its own, as before.
 --   * A sale has a quantity, a unit and an item of the business; with an item its line goes out as goods and leaves the stock.
---   * Work that is not billable is no sale; its cost counts.
+--   * Work that is not billable is no sale; its cost counts. Whoever may issue invoices says so ('set_billable') until the work
+--     stands on a draft.
+--   * A project is closed ('close_project') once none of its work is ready or in review. It takes no new work and no invoice
+--     until it is opened again ('reopen_project').
 
 alter table public.project_entries
   add column billable boolean not null default true,
@@ -259,7 +262,75 @@ revoke execute on function public.project_overview(uuid, uuid) from public, anon
 comment on function public.project_overview(uuid, uuid) is
  'Where a project stands: the hours up to today, sales by how far they are, what is unpaid, the next event that is not done, the day it was closed and, only for whoever may manage purchases, cost and margin. Amounts are whole minor units before VAT; only unpaid includes it. Unpaid is what the receivables still expect on the invoices the project''s work is on: an invoice that carries lines of something else as well counts whole. Work on an invoice that was voided or credited whole is in no sum and counted apart; one credited in part stays as it is. Work that is not billable is no sale, and its cost counts. The sales count a partner''s work too, also for somebody the list does not show it to. An event without an hour is next for its whole day. For project_work_v1, which checks the right to ask; it writes nothing and takes no lock.';
 
--- restates 1392: 9 of 146 lines change
+-- restates 1392
+CREATE OR REPLACE FUNCTION public.project_fields_check(w uuid, op text, data jsonb)
+ RETURNS void
+ LANGUAGE plpgsql
+ STABLE
+ SET search_path TO 'public'
+AS $function$
+declare
+ entry boolean := op in ('add','convert');
+ name text := case when entry then 'label' else 'title' end;
+ first_day text := case when entry then 'day' else 'starts' end;
+ digits int := public.currency_minor_digits((select currency_code from public.workspaces where id=w));
+ kept public.freelance_projects; -- the project as it stands: what it has may stay, also after it left the lists
+ field text;
+ amount numeric;
+ wrong jsonb;
+ goods jsonb; -- what the issuer of invoices finds missing on a line of this item
+begin
+ if not entry then select * into kept from public.freelance_projects where workspace_id=w and id=(data->>'id')::uuid; end if;
+ wrong:=case
+  when coalesce(trim(data->>name),'')='' then jsonb_build_object('field',name,'reason','missing')
+  when length(trim(data->>name))>(case when entry then 180 else 90 end) then jsonb_build_object('field',name,'reason','too_long')
+  when entry and (data->>'kind' in ('Time','Sale','Purchase','Event','Partner')) is not true then '{"field": "kind", "reason": "unknown"}'
+  when data->>first_day is null then jsonb_build_object('field',first_day,'reason','missing')
+  when entry and data->>'minutes' is null then '{"field": "minutes", "reason": "missing"}'
+  when entry and data->>'kind' in ('Time','Sale') and data->>'sell' is null then '{"field": "sell", "reason": "missing"}'
+  when entry and data->>'supplier' is null and (data->>'kind'='Purchase' or data->>'kind'='Partner' and data->>'worker' is null) then '{"field": "supplier", "reason": "missing"}'
+  when entry and data->>'kind'='Time' and data->>'supplier' is null and data ? 'worker' and data->>'worker' is null then '{"field": "worker", "reason": "missing"}'
+  when entry and data->>'kind' in ('Sale','Purchase') and data->>'worker' is not null then '{"field": "worker", "reason": "unexpected"}'
+  when entry and data->>'worker' is not null and data->>'supplier' is not null then '{"field": "worker", "reason": "not_both"}'
+  when entry and data->>'kind'<>'Sale' and coalesce(data->>'quantity',data->>'unit',data->>'item',data->>'variant') is not null then
+   jsonb_build_object('field',(select f from unnest(array['quantity','unit','item','variant']) f where data->>f is not null limit 1),'reason','unexpected')
+  when entry and length(trim(data->>'unit'))>20 then '{"field": "unit", "reason": "too_long"}'
+  when entry and data->>'item' is null and data->>'variant' is not null then '{"field": "item", "reason": "missing"}'
+  -- a category picked from the list replaces the text beside it, so only a typed one is measured
+  when not entry and nullif(data->>'category_id','') is null and length(trim(data->>'category'))>60 then '{"field": "category", "reason": "too_long"}'
+  when not entry and (data->>'ends')::date<(data->>'starts')::date then '{"field": "ends", "reason": "before_start"}'
+  when not entry and data->>'lead' is not null and (data->>'lead')::uuid is distinct from kept.lead and not exists(select from public.members m
+    where m.workspace_id=w and m.id=(data->>'lead')::uuid and m.status='active' and not m.is_kiosk) then '{"field": "lead", "reason": "unknown"}'
+  when not entry and data->>'supply' not in ('general','property') then '{"field": "supply", "reason": "unknown"}'
+  when not entry and data->>'vat_rate_id' is not null and (data->>'vat_rate_id')::uuid is distinct from kept.vat_rate_id and not exists(select
+    from public.vat_rates r where r.workspace_id=w and r.id=(data->>'vat_rate_id')::uuid and r.active) then '{"field": "vat_rate_id", "reason": "unknown"}' end;
+ if wrong is null and entry and data->>'item' is not null then
+  -- the issuer of invoices is asked, so that no sale is filed whose invoice it would refuse; the two countries are the invoice's to judge
+  goods:=public.standalone_invoice_goods_input(w,jsonb_build_object('item_id',data->'item','variant_id',data->'variant','unit',jsonb_build_object('code',trim(data->>'unit'))),1,'','','auto')->'missing';
+  wrong:=case when goods ? 'line_1_goods_off' then '{"field": "item", "reason": "goods_off"}'
+   when goods ? 'line_1_item' then '{"field": "item", "reason": "unknown"}'
+   when goods ? 'line_1_variant' then jsonb_build_object('field','variant','reason',case when data->>'variant' is null then 'missing' else 'unknown' end)
+   when goods ? 'line_1_unit' then '{"field": "unit", "reason": "unknown"}' end;
+ end if;
+ foreach field in array case when entry then array['sell','cost','cost_net','minutes','quantity'] else array['hours','budget','cost_budget'] end loop
+  exit when wrong is not null;
+  amount:=(data->>field)::numeric;
+  if field='hours' then amount:=round(amount,2); end if; -- as the column keeps them
+  if field='quantity' then digits:=6; end if; -- as a line of an invoice keeps it; it comes last
+  if amount<=0 or amount='NaN' then wrong:=jsonb_build_object('field',field,'reason','not_positive');
+  elsif amount>(case field when 'minutes' then 525600 when 'hours' then 99999999 when 'quantity' then 999999999999 when 'budget' then 999999999999 when 'cost_budget' then 999999999999 else 9999999999 end) then
+   wrong:=jsonb_build_object('field',field,'reason','too_large');
+  elsif field not in ('hours','minutes') and scale(trim_scale(amount))>digits then
+   wrong:=jsonb_build_object('field',field,'reason','precision','digits',digits);
+  end if;
+ end loop;
+ if wrong is not null then perform public.refuse('DKG11', wrong, (wrong->>'field')||' '||(wrong->>'reason')); end if;
+end $function$;
+revoke execute on function public.project_fields_check(uuid, text, jsonb) from public, anon, authenticated;
+comment on function public.project_fields_check(uuid, text, jsonb) is
+ 'Refuses a project or an entry that cannot be filed, by the name of the field and the reason: DKG11, with the decimals allowed when a number has too many. The lead and the rate a project already has may stay after they left the lists. Of a worker it says whether one belongs on that kind of entry; project_work_v1 says who may be named. Only a sale has a quantity, a unit and an item; the item, its variant and its unit must be such that an invoice can take them from the stock.';
+
+-- restates 1392: 41 of 176 lines change
 CREATE OR REPLACE FUNCTION public.project_work_v1(w uuid, op text, data jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -279,6 +350,7 @@ declare
  key_id uuid := (data->>'id')::uuid;
  zone_name text;
  last_day date;
+ state text; -- how far a time or a sale is; other kinds have none
  -- what was sent, and the request it is: an app that lost the answer sends both again. The id of the row alone would not do:
  -- a converted event keeps the id its own 'add' was asked with. A convert names its content too, so somebody who converts
  -- the same event with other values is told that it changed, not that the request is another one.
@@ -344,6 +416,23 @@ begin
   return case when seen is null then '{}' else jsonb_build_object('revision',p.revision) end;
  end if;
  select * into strict p from public.freelance_projects where workspace_id=w and id=(data->>'project')::uuid for update;
+ -- a request that was answered before the project was closed gets its answer again
+ if p.closed_on is not null and (op in ('add','convert','invoice','bill') or op='set_billable' and (data->>'billable')::boolean)
+   and not exists(select from public.command_request r where r.workspace_id=w and r.request_id=coalesce(asked,(data->>'request_id')::uuid)) then
+  perform public.refuse('DKG11', '{"field": "project", "reason": "closed"}'::jsonb, 'the project is closed');
+ end if;
+ if op in ('close_project','reopen_project') then
+  if (p.closed_on is null)=(op='reopen_project') then return '{"replayed": true}'; end if; -- the first day stays
+  if op='close_project' then
+   last_day:=coalesce((data->>'day')::date,public.workspace_today(w));
+   if last_day>public.workspace_today(w) then perform public.refuse('DKG11', '{"field": "day", "reason": "in_future"}'::jsonb, 'the day is still to come'); end if;
+   perform public.refuse('DKG11', jsonb_build_object('field','project','reason','open_work','ready',o.ready,'in_review',o.in_review), 'work is still to be invoiced')
+    from (select count(*) filter (where s.state='ready') ready,count(*) filter (where s.state='in_review') in_review from public.project_entry_state(w,p.id) s) o
+    where o.ready+o.in_review>0;
+  end if;
+  update public.freelance_projects set closed_on=last_day where id=p.id; -- not a new revision: it is no change of what the form shows
+  return '{}';
+ end if;
  if op='invoice' then
   return public.project_invoice_entries(w,op,data,p,buys);
  end if;
@@ -359,9 +448,12 @@ begin
   -- a worker who left may stay on the time their event becomes
   if wid is not null and wid is distinct from e.worker and not employed then perform public.refuse('DKG11', '{"field": "worker", "reason": "unknown"}'::jsonb, 'unknown worker'); end if;
   if data->>'kind' in ('Time','Event') and sid is null and not data ? 'worker' then wid:=coalesce(e.worker,case when not me.is_kiosk then me.id end); end if;
-  insert into public.project_entries(id,workspace_id,project,kind,label,supplier,worker,day,at_time,minutes,sell,cost,cost_net)
+  insert into public.project_entries(id,workspace_id,project,kind,label,supplier,worker,day,at_time,minutes,sell,cost,cost_net,quantity,unit,item,variant)
    values(key_id,w,p.id,data->>'kind',data->>'label',sid,wid,(data->>'day')::date,(data->>'at_time')::timestamptz,
-    (data->>'minutes')::int,(data->>'sell')::numeric,(data->>'cost')::numeric,(data->>'cost_net')::numeric)
+    (data->>'minutes')::int,(data->>'sell')::numeric,(data->>'cost')::numeric,(data->>'cost_net')::numeric,(data->>'quantity')::numeric,
+    -- the unit the price was said for stays, also when the item gets another one
+    coalesce(nullif(btrim(data->>'unit'),''),(select i.inventory_unit from public.services i where i.workspace_id=w and i.id=(data->>'item')::uuid)),
+    (data->>'item')::uuid,(data->>'variant')::uuid)
    on conflict do nothing returning * into e;
   if e.id is null then perform public.refuse('DKG30', null, 'this id already holds another entry'); end if;
   select timezone into strict zone_name from public.workspaces where id=w;
@@ -396,7 +488,16 @@ begin
   update public.project_entries set done_on=last_day where id=e.id;
   return '{}';
  end if;
- if op='remove' and e.bill is null and coalesce((select s.state from public.project_entry_state(w,p.id) s where s.entry=e.id),'ready') in ('ready','not_billable') then
+ if op in ('remove','set_billable') then state:=(select s.state from public.project_entry_state(w,p.id) s where s.entry=e.id); end if;
+ if op='set_billable' then
+  if state is null then perform public.refuse('DKG11', '{"field": "id", "reason": "not_billable_kind"}'::jsonb, 'only time and sales are invoiced'); end if;
+  if data->>'billable' is null then perform public.refuse('DKG11', '{"field": "billable", "reason": "missing"}'::jsonb, 'billable or not is required'); end if;
+  if e.billable=(data->>'billable')::boolean then return '{"replayed": true}'; end if;
+  if state in ('in_review','invoiced') then perform public.refuse('DKG11', jsonb_build_object('field','id','reason','not_ready','state',state), 'the work is on an invoice or its draft'); end if;
+  update public.project_entries set billable=not e.billable where id=e.id;
+  return '{}';
+ end if;
+ if op='remove' and e.bill is null and coalesce(state,'ready') in ('ready','not_billable') then
   delete from public.project_entries where id=e.id;
   return '{}';
  end if;
@@ -408,6 +509,6 @@ begin
 end $function$;
 revoke execute on function public.project_work_v1(uuid, text, jsonb) from public, anon;
 comment on function public.project_work_v1(uuid, text, jsonb) is
- 'The one door of the project book: reads it, says where a project stands, and files, changes, invoices, bills and removes projects and entries; an event is assigned to a member, done and opened again. The list says of each time and sale how far it is. A request sent again after a lost answer is answered as replayed and changes nothing; a save on an older state of the project or of an event''s worker is refused. A draft states the project''s kind of service and rate on each line. Whom an entry names gets no right by it.';
+ 'The one door of the project book: reads it, says where a project stands, and files, changes, invoices, bills and removes projects and entries; an event is assigned to a member, done and opened again; a time or a sale is billable or not; a project is closed when none of its work is open, takes no new work then, and is opened again. The list says of each time and sale how far it is. A request sent again after a lost answer is answered as replayed and changes nothing; a save on an older state of the project or of an event''s worker is refused. A draft states the project''s kind of service and rate on each line. Whom an entry names gets no right by it.';
 
 select public.set_deskilo_schema_version(1394);

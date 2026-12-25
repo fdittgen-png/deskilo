@@ -19,6 +19,7 @@ declare
  key_id uuid := (data->>'id')::uuid;
  zone_name text;
  last_day date;
+ state text; -- how far a time or a sale is; other kinds have none
  -- what was sent, and the request it is: an app that lost the answer sends both again. The id of the row alone would not do:
  -- a converted event keeps the id its own 'add' was asked with. A convert names its content too, so somebody who converts
  -- the same event with other values is told that it changed, not that the request is another one.
@@ -84,6 +85,23 @@ begin
   return case when seen is null then '{}' else jsonb_build_object('revision',p.revision) end;
  end if;
  select * into strict p from public.freelance_projects where workspace_id=w and id=(data->>'project')::uuid for update;
+ -- a request that was answered before the project was closed gets its answer again
+ if p.closed_on is not null and (op in ('add','convert','invoice','bill') or op='set_billable' and (data->>'billable')::boolean)
+   and not exists(select from public.command_request r where r.workspace_id=w and r.request_id=coalesce(asked,(data->>'request_id')::uuid)) then
+  perform public.refuse('DKG11', '{"field": "project", "reason": "closed"}'::jsonb, 'the project is closed');
+ end if;
+ if op in ('close_project','reopen_project') then
+  if (p.closed_on is null)=(op='reopen_project') then return '{"replayed": true}'; end if; -- the first day stays
+  if op='close_project' then
+   last_day:=coalesce((data->>'day')::date,public.workspace_today(w));
+   if last_day>public.workspace_today(w) then perform public.refuse('DKG11', '{"field": "day", "reason": "in_future"}'::jsonb, 'the day is still to come'); end if;
+   perform public.refuse('DKG11', jsonb_build_object('field','project','reason','open_work','ready',o.ready,'in_review',o.in_review), 'work is still to be invoiced')
+    from (select count(*) filter (where s.state='ready') ready,count(*) filter (where s.state='in_review') in_review from public.project_entry_state(w,p.id) s) o
+    where o.ready+o.in_review>0;
+  end if;
+  update public.freelance_projects set closed_on=last_day where id=p.id; -- not a new revision: it is no change of what the form shows
+  return '{}';
+ end if;
  if op='invoice' then
   return public.project_invoice_entries(w,op,data,p,buys);
  end if;
@@ -99,9 +117,12 @@ begin
   -- a worker who left may stay on the time their event becomes
   if wid is not null and wid is distinct from e.worker and not employed then perform public.refuse('DKG11', '{"field": "worker", "reason": "unknown"}'::jsonb, 'unknown worker'); end if;
   if data->>'kind' in ('Time','Event') and sid is null and not data ? 'worker' then wid:=coalesce(e.worker,case when not me.is_kiosk then me.id end); end if;
-  insert into public.project_entries(id,workspace_id,project,kind,label,supplier,worker,day,at_time,minutes,sell,cost,cost_net)
+  insert into public.project_entries(id,workspace_id,project,kind,label,supplier,worker,day,at_time,minutes,sell,cost,cost_net,quantity,unit,item,variant)
    values(key_id,w,p.id,data->>'kind',data->>'label',sid,wid,(data->>'day')::date,(data->>'at_time')::timestamptz,
-    (data->>'minutes')::int,(data->>'sell')::numeric,(data->>'cost')::numeric,(data->>'cost_net')::numeric)
+    (data->>'minutes')::int,(data->>'sell')::numeric,(data->>'cost')::numeric,(data->>'cost_net')::numeric,(data->>'quantity')::numeric,
+    -- the unit the price was said for stays, also when the item gets another one
+    coalesce(nullif(btrim(data->>'unit'),''),(select i.inventory_unit from public.services i where i.workspace_id=w and i.id=(data->>'item')::uuid)),
+    (data->>'item')::uuid,(data->>'variant')::uuid)
    on conflict do nothing returning * into e;
   if e.id is null then perform public.refuse('DKG30', null, 'this id already holds another entry'); end if;
   select timezone into strict zone_name from public.workspaces where id=w;
@@ -136,7 +157,16 @@ begin
   update public.project_entries set done_on=last_day where id=e.id;
   return '{}';
  end if;
- if op='remove' and e.bill is null and coalesce((select s.state from public.project_entry_state(w,p.id) s where s.entry=e.id),'ready') in ('ready','not_billable') then
+ if op in ('remove','set_billable') then state:=(select s.state from public.project_entry_state(w,p.id) s where s.entry=e.id); end if;
+ if op='set_billable' then
+  if state is null then perform public.refuse('DKG11', '{"field": "id", "reason": "not_billable_kind"}'::jsonb, 'only time and sales are invoiced'); end if;
+  if data->>'billable' is null then perform public.refuse('DKG11', '{"field": "billable", "reason": "missing"}'::jsonb, 'billable or not is required'); end if;
+  if e.billable=(data->>'billable')::boolean then return '{"replayed": true}'; end if;
+  if state in ('in_review','invoiced') then perform public.refuse('DKG11', jsonb_build_object('field','id','reason','not_ready','state',state), 'the work is on an invoice or its draft'); end if;
+  update public.project_entries set billable=not e.billable where id=e.id;
+  return '{}';
+ end if;
+ if op='remove' and e.bill is null and coalesce(state,'ready') in ('ready','not_billable') then
   delete from public.project_entries where id=e.id;
   return '{}';
  end if;

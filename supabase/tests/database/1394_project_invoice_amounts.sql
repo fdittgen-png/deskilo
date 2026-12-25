@@ -3,7 +3,7 @@
 -- same lines by hand, and compares the lines and the whole preview of both. Then the VAT of the days, the goods that leave
 -- the stock, and what stays unpaid of an invoice that is paid in parts. Rolled back.
 begin;
-select plan(29);
+select plan(30);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00001395' || lpad(n::text, 4, '0'))::uuid;
@@ -165,7 +165,7 @@ select ok((select o #>> '{sales,ready}' = '12500' and o ->> 'cost' = '4000' and 
 do $$ begin perform pg_temp.invoice(101, 511, '{631}'); end $$;
 select is((select (l ->> 'quantity') || ' x ' || (l ->> 'unit_price') from public.standalone_invoice_drafts d, jsonb_array_elements(d.lines) l
   where d.id = (select invoice from public.project_entries where id = pg_temp.u(631))), '5 x 25.00', 'the sales line is 125.00');
-select ok((select l.net_cents = 4000 and l.quantity = 5 and l.unit = 'piece' and to_jsonb(l)::text not like '%125%' from public.purchase_lines l
+select ok((select l.net_cents = 4000 and l.quantity = 5 and l.unit = 'piece' and not exists (select from jsonb_each_text(to_jsonb(l)) f where f.value ~ '^(125|12500|25|2500)(\.0+)?$') from public.purchase_lines l
   where l.purchase_id = (select bill from public.project_entries where id = pg_temp.u(631))), 'the supplier''s line is 40.00 and names no price');
 
 -- ── two VAT rates on the days of the work ──
@@ -202,6 +202,10 @@ select is(pg_temp.left_over(), 35500, 'a payment of 500.00 leaves 355.00');
 do $$ begin perform pg_temp.pay(45500, 'over_credit_note'); end $$;
 select is(pg_temp.left_over(), 0, 'the rest and 100.00 too much leave nothing');
 select is((select sum(amount_cents)::int from public.ledger_entries where member_id = pg_temp.u(211) and kind = 'credit' and description <> 'Transfer'), 10000, 'and a credit of 100.00');
+-- a reversal of the money takes the parts and the match of the invoice away
+delete from public.invoice_match_payments where invoice_id = (select id from paid where what = 'invoice');
+delete from public.invoice_matches where invoice_id = (select id from paid where what = 'invoice');
+select is(pg_temp.left_over(), 85500, 'when the money is taken back, everything is unpaid again');
 
 select * from finish();
 rollback;

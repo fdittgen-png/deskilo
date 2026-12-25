@@ -1,5 +1,6 @@
 # restates project_work_v1 from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed schema), which
 # carries the earlier patches: against that body 'invoice' and 'bill' move to project_invoice_entries, the list says how far
-# an entry is, and 'remove' asks that state. Every other operation stands line for line. pgTAP 1394 runs both moved
-# operations and the removal, 762, 1381, 1391 and 1392 run what stayed.
+# an entry is, 'remove' asks that state, 'add' files the quantity, the unit and the item of a sale, a closed project refuses
+# new work, and 'set_billable', 'close_project' and 'reopen_project' are new. Every other operation stands line for line.
+# pgTAP 1394 (selection, amounts, doors) runs what is new or moved, 762, 1381, 1391 and 1392 run what stayed.
 project_work_v1@1394
