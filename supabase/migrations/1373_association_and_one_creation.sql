@@ -110,4 +110,4 @@ revoke execute on function public.create_business_v1(uuid, text, text, text, tex
 grant execute on function public.create_business_v1(uuid, text, text, text, text, text, boolean, uuid, jsonb, jsonb, jsonb, jsonb) to authenticated;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1370);
+select public.set_deskilo_schema_version(1373);
