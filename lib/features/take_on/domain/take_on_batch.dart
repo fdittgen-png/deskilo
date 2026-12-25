@@ -247,11 +247,7 @@ class TakeOnRow {
   final DateTime? appliedAt;
 
   /// The columns the key alone still tells once the values are emptied.
-  Map<String, String> keyValues(TakeOnKind kind) {
-    if (kind != TakeOnKind.stock || !key.startsWith('[')) return {if (key.isNotEmpty) kind.keyColumn: key};
-    final parts = [for (final part in jsonDecode(key) as List<Object?>) '$part'];
-    return {'item': parts.first, if (parts.length > 1 && parts[1].isNotEmpty) 'place': parts[1]};
-  }
+  Map<String, String> keyValues(TakeOnKind kind) => takeOnKeyValues(kind, key);
 
   /// What the line calls the record of [kind]: the company of a customer or else the person, the name of a supplier or an
   /// item. Empty for stock, whose lines are known by their key, and once the values are emptied.
@@ -283,4 +279,12 @@ class TakeOnPage {
 
   /// Whether lines follow after the last one here.
   final bool more;
+}
+
+/// What the kept [key] of a line of [kind] says, by the machine name of its column: a line of stock is known by its item
+/// and its place together.
+Map<String, String> takeOnKeyValues(TakeOnKind kind, String key) {
+  if (kind != TakeOnKind.stock || !key.startsWith('[')) return {if (key.isNotEmpty) kind.keyColumn: key};
+  final parts = [for (final part in jsonDecode(key) as List<Object?>) '$part'];
+  return {'item': parts.first, if (parts.length > 1 && parts[1].isNotEmpty) 'place': parts[1]};
 }

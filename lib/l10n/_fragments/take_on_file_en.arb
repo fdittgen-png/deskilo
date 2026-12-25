@@ -158,10 +158,6 @@
   "@takeOnNothingLost": {
     "description": "the connection was lost while a file was checked or added; the button Go on stands below"
   },
-  "takeOnTakingBackStopped": "Taking this file back stopped before the end. Some of its records may still be there.",
-  "@takeOnTakingBackStopped": {
-    "description": "taking a file back stopped before the end"
-  },
   "takeOnChooseAgain": "Choose the file again",
   "@takeOnChooseAgain": {
     "description": "button: choose the same file once more, because its values are not kept any more or it was taken back"

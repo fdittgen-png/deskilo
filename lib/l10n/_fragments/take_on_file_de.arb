@@ -12,7 +12,6 @@
   "takeOnNotYetAfter": "{parts}. Es ist noch nichts übernommen.",
   "takeOnNotYet": "Es ist noch nichts übernommen.",
   "takeOnNothingLost": "Die Verbindung wurde unterbrochen, verloren ist nichts. Fahren Sie fort: Es geht dort weiter, wo es aufgehört hat, und nichts wird doppelt übernommen.",
-  "takeOnTakingBackStopped": "Das Zurücknehmen dieser Datei wurde vor dem Ende angehalten. Einige ihrer Einträge können noch da sein.",
   "takeOnChooseAgain": "Datei noch einmal wählen",
   "takeOnGoOn": "Fortfahren",
   "takeOnShow": "{kind, select, customers{Kunden anzeigen} suppliers{Lieferanten anzeigen} items{Artikel anzeigen} other{Bestand anzeigen}}"

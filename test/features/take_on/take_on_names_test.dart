@@ -7,9 +7,13 @@ import 'dart:typed_data';
 
 import 'package:deskilo/app/theme.dart';
 import 'package:deskilo/core/files/file_picker.dart';
+import 'package:deskilo/features/take_on/application/take_on_hand_over.dart';
+import 'package:deskilo/features/take_on/application/take_on_run.dart';
 import 'package:deskilo/features/take_on/data/in_memory_take_on_repository.dart';
 import 'package:deskilo/features/take_on/domain/take_on_batch.dart';
+import 'package:deskilo/features/take_on/domain/take_on_in_use.dart';
 import 'package:deskilo/features/take_on/domain/take_on_kind.dart';
+import 'package:deskilo/features/take_on/domain/take_on_repository.dart';
 import 'package:deskilo/features/take_on/presentation/take_on_file_screen.dart';
 import 'package:deskilo/features/take_on/presentation/take_on_screen.dart';
 import 'package:deskilo/features/take_on/providers/take_on_providers.dart';
@@ -26,6 +30,7 @@ import '../../helpers/fake_file_drop.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../ux/experience_guards.dart' show loadRealFonts;
+import 'take_on_wire.dart';
 
 /// Six files in six states, the names as long as the ones people give.
 List<TakeOnBatch> _files() => [
@@ -89,13 +94,14 @@ List<String> _cut() => [
 ];
 
 /// The page of a business with [files] for whoever may bring every kind, in the app's own look. The picker hands over
-/// a workbook that is read, then a text with lost cells.
+/// a workbook that is read, then a text with lost cells. [server] stands in for the one that only lists [files].
 Future<void> _pump(
   WidgetTester tester,
   Locale locale,
   Size size,
   List<TakeOnBatch> files, {
   Widget page = const TakeOnScreen(),
+  TakeOnRepository? server,
 }) async {
   final chosen = [('Kundenstamm Export 2026-12-18 (Kopie 2).xlsx', _read), ('kunden.csv', _lost)];
   await pumpApp(
@@ -105,7 +111,7 @@ Future<void> _pump(
     locale: locale,
     overrides: [
       ...standardTestOverrides(),
-      takeOnRepositoryProvider.overrideWithValue(_Files(files)),
+      takeOnRepositoryProvider.overrideWithValue(server ?? _Files(files)),
       filePickerProvider.overrideWithValue((_) async {
         final (name, bytes) = chosen.removeAt(0);
         return FakeDroppedFile(name, bytes: bytes);
@@ -139,6 +145,33 @@ void main() {
         expect(find.byKey(const ValueKey('take-on-standing')), findsOneWidget, reason: file.fileName);
         expect(_cut(), isEmpty, reason: file.fileName);
       }
+    });
+
+    testWidgets('${locale.languageCode}: no word of the way back is cut at 390', (tester) async {
+      final records = KeptRecords();
+      final server = TakeOnWire(records: records);
+      final id = await tester.runAsync(() async {
+        final id = await TakeOnHandOver(server).handOver('ws-1', suppliersFile(3));
+        final run = TakeOnRun(server, 'ws-1');
+        await run.open((await server.batches('ws-1')).single);
+        await run.add();
+        return id;
+      });
+      records.used['S2'] = TakeOnUse.values.toSet();
+      final page = TakeOnFileScreen(fileId: id!, missing: const SizedBox());
+      await _pump(tester, locale, const Size(390, 844), const [], page: page, server: server);
+
+      await tester.tap(find.byKey(const ValueKey('take-on-more')));
+      await tester.pumpAndSettle();
+      expect(_cut(), isEmpty);
+      await tester.tap(find.byKey(const ValueKey('take-on-take-back')));
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsOneWidget);
+      expect(_cut(), isEmpty);
+      await tester.tap(find.byKey(const ValueKey('take-on-take-back-yes')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('take-on-in-use-3')), findsOneWidget);
+      expect(_cut(), isEmpty);
     });
 
     testWidgets('${locale.languageCode}: no word of the task about a file is cut at 390', (tester) async {

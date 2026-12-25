@@ -321,9 +321,12 @@ void main() {
       _file(TakeOnState.undone, counts),
       (_) => null,
       null,
-      [_en.takeOnFileUndone, 'Choose the file again'],
+      ['Taken back', _en.takeOnTakenBackAgain, 'Choose the file again'],
     ),
-    ('taking back stopped', _file(TakeOnState.undoing, counts), (_) => null, null, [_en.takeOnTakingBackStopped]),
+    ('taking back stopped', _file(TakeOnState.undoing, counts), (_) => null, null, [
+      'Taking back stopped at 0 of 1,180 customers',
+      'Go on',
+    ]),
     (
       'the values are gone and lines are open',
       _file(TakeOnState.staged, const TakeOnCounts(rows: 1200, accepted: 400), emptiedAt: DateTime(2027)),

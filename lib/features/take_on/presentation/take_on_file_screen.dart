@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The page of one file (Routes.takeOnFile): it checks the file as soon as it opens, adds its records when the person
-// says so, tells where the file stands, and shows its lines.
+// The page of one file (Routes.takeOnFile): it checks the file as soon as it opens, adds its records or takes them back
+// when the person says so, tells where the file stands, and shows its lines.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -15,6 +15,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/realtime/saved_to.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/time/clock.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/kit/bar_title.dart';
 import '../../../core/ui/kit/kit_action_button.dart';
@@ -28,8 +29,10 @@ import '../providers/take_on_providers.dart';
 import '../providers/take_on_record_providers.dart';
 import 'take_on_bring.dart';
 import 'take_on_file_standing.dart';
+import 'take_on_in_use_list.dart';
 import 'take_on_keep_file.dart';
 import 'take_on_lines.dart';
+import 'take_on_take_back.dart';
 import 'take_on_texts.dart';
 
 /// The page of one file a business brought.
@@ -57,7 +60,10 @@ class TakeOnFileScreen extends ConsumerWidget {
       appBar: titledPageBar(
         context,
         title: BarTitle(title, whenCut: l10n.takeOnTitleShort),
-        actions: [HelpDot(title, anchor: HelpAnchor.masterData)],
+        actions: [
+          HelpDot(title, anchor: HelpAnchor.masterData),
+          if (file != null) TakeOnFileMenu(batch: file, workspaceId: workspaceId!),
+        ],
       ),
       body: AsyncReadBody<TakeOnBatch>(
         value: file == null && read is! AsyncError
@@ -88,6 +94,12 @@ class _FileState extends ConsumerState<_File> {
   /// Whether the lines are shown: from the end of the first check on, and then as long as the page is there.
   bool _lines = false;
 
+  /// The day the file was taken back, once this page saw it.
+  DateTime? _backAt;
+
+  /// The top of the page: the name of the file and its card.
+  final _card = GlobalKey();
+
   @override
   void initState() {
     super.initState();
@@ -108,10 +120,22 @@ class _FileState extends ConsumerState<_File> {
   /// Adds the records; the lists of the app that show such records are read again.
   Future<void> _add() => _step((run) => run.add(), tables: takeOnTablesOf(widget.batch.kind));
 
-  /// Goes on where it stopped. Adding goes on by itself only here: the person has said so before.
+  /// Goes on where it stopped. Adding and taking back go on by themselves only here: the person has said so before.
   Future<void> _goOn() {
     final now = ref.read(_run);
+    if (now?.step == TakeOnStep.takingBack) return takeFileBack(ref, widget.batch, widget.workspaceId);
     return now?.step == TakeOnStep.adding && (now?.standing?.toWrite ?? 0) > 0 ? _add() : _step((run) => run.check());
+  }
+
+  /// Follows the way back: the menu begins it wherever the page is scrolled to, so the page goes to its top, and the day
+  /// it ends is kept, for the server does not tell it.
+  void _onProgress(TakeOnProgress? before, TakeOnProgress? now) {
+    if (now?.step == TakeOnStep.takingBack && before?.step != TakeOnStep.takingBack) {
+      if (_card.currentContext case final card?) Scrollable.maybeOf(card)?.position.jumpTo(0);
+    }
+    if (now?.step == TakeOnStep.takenBack && before?.step == TakeOnStep.takingBack) {
+      _backAt = ref.read(clockProvider).now();
+    }
   }
 
   /// Goes on with the file [id], which was chosen again. The same file goes on here; another one that was chosen instead
@@ -134,8 +158,15 @@ class _FileState extends ConsumerState<_File> {
       final known? => takeOnKindText(l10n, known),
       null => l10n.takeOnKindUnknown,
     };
+    ref.listen<TakeOnProgress?>(_run, _onProgress);
     final progress = ref.watch(_run);
-    final standing = TakeOnFileStanding.of(l10n, batch, progress ?? TakeOnProgress.first(batch), format.number);
+    final standing = TakeOnFileStanding.of(
+      l10n,
+      batch,
+      progress ?? TakeOnProgress.first(batch),
+      format.number,
+      backOn: _backAt == null ? null : format.date(_backAt!),
+    );
     // a file in a state this build does not know is never checked, but its lines can be read
     _lines = _lines || batch.state == TakeOnState.unknown || (progress != null && !progress.working);
     final now = progress?.standing ?? TakeOnStanding.ofBatch(batch);
@@ -149,6 +180,7 @@ class _FileState extends ConsumerState<_File> {
             slivers: [
               SliverToBoxAdapter(
                 child: Column(
+                  key: _card,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Semantics(header: true, child: Text(batch.fileName, style: theme.textTheme.titleLarge)),
@@ -172,12 +204,22 @@ class _FileState extends ConsumerState<_File> {
                   ],
                 ),
               ),
+              if ((progress?.inUse, batch.kind) case (final inUse?, final kind?))
+                TakeOnInUseList(
+                  inUse: inUse,
+                  kind: kind,
+                  workspaceId: widget.workspaceId,
+                  halfway: progress?.step == TakeOnStep.takingBack,
+                ),
               if (_lines)
                 TakeOnLinesList(
                   batch: batch,
                   workspaceId: widget.workspaceId,
                   counts: now.counts,
-                  added: now.state == TakeOnState.applied && now.toWrite == 0,
+                  // while a file goes back, what is left of it still stands in the business
+                  added:
+                      progress?.step == TakeOnStep.takingBack ||
+                      (now.state == TakeOnState.applied && now.toWrite == 0),
                 ),
             ],
           ),

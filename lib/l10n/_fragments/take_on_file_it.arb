@@ -12,7 +12,6 @@
   "takeOnNotYetAfter": "{parts}. Non è stato ancora importato nulla.",
   "takeOnNotYet": "Non è stato ancora importato nulla.",
   "takeOnNothingLost": "La connessione si è interrotta, ma nulla è andato perso. Continui: si riprende da dove si era fermato e nulla viene importato due volte.",
-  "takeOnTakingBackStopped": "Il ritiro di questo file si è interrotto prima della fine. Alcune delle sue registrazioni potrebbero esserci ancora.",
   "takeOnChooseAgain": "Scegli di nuovo il file",
   "takeOnGoOn": "Continua",
   "takeOnShow": "{kind, select, customers{Mostra i clienti} suppliers{Mostra i fornitori} items{Mostra gli articoli} other{Mostra il magazzino}}"

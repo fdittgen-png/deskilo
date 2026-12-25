@@ -272,6 +272,10 @@ GoRouter takeOnRouter({String at = Routes.takeOn}) => GoRouter(
       ),
     ),
     GoRoute(
+      path: '${Routes.moneySuppliers}/:id',
+      builder: (_, state) => Text('supplier ${state.pathParameters['id']}'),
+    ),
+    GoRoute(
       path: Routes.moneyCustomers,
       builder: (_, state) => switch (state.uri.queryParameters.values.firstOrNull) {
         null => const Text('the customers'),

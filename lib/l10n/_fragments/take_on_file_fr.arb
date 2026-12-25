@@ -12,7 +12,6 @@
   "takeOnNotYetAfter": "{parts}. Rien n’est encore importé.",
   "takeOnNotYet": "Rien n’est encore importé.",
   "takeOnNothingLost": "La connexion a été coupée, mais rien n’est perdu. Continuez : tout reprend là où cela s’est arrêté, et rien n’est importé deux fois.",
-  "takeOnTakingBackStopped": "L’annulation de cet import s’est arrêtée avant la fin. Certaines de ses fiches sont peut-être encore là.",
   "takeOnChooseAgain": "Choisir à nouveau le fichier",
   "takeOnGoOn": "Continuer",
   "takeOnShow": "{kind, select, customers{Voir les clients} suppliers{Voir les fournisseurs} items{Voir les articles} other{Voir le stock}}"

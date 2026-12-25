@@ -56225,7 +56225,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupGuideDone => 'Done';
 
   @override
-  String get setupGuideFromFile => 'Customers, suppliers or goods in a list?';
+  String get setupGuideFromFile => 'Lists from another program?';
 
   @override
   String get setupGuideLevelsLink => 'Choose what your business does';
@@ -63597,6 +63597,99 @@ class AppLocalizationsEn extends AppLocalizations {
       'One supplier per line, with address, VAT number and contact.';
 
   @override
+  String get takeOnInUseAdvice =>
+      'Settle or remove what uses them and try again, or leave the file as it is.';
+
+  @override
+  String takeOnInUseFirst(String listed, String all) {
+    return 'This list shows the first $listed of $all.';
+  }
+
+  @override
+  String takeOnInUseNothing(String kind, int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown customers are in use.',
+      one: '$shown customer is in use.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown suppliers are in use.',
+      one: '$shown supplier is in use.',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown items are in use.',
+      one: '$shown item is in use.',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown quantities are in use.',
+      one: '$shown quantity is in use.',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown lines are in use.',
+      one: '$shown line is in use.',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return 'Nothing was taken back: $_temp5';
+  }
+
+  @override
+  String takeOnInUseStopped(String kind, int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown customers are in use.',
+      one: '$shown customer is in use.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown suppliers are in use.',
+      one: '$shown supplier is in use.',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown items are in use.',
+      one: '$shown item is in use.',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown quantities are in use.',
+      one: '$shown quantity is in use.',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown lines are in use.',
+      one: '$shown line is in use.',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return 'This is in the way: $_temp5';
+  }
+
+  @override
   String get takeOnIntro =>
       'Every line is checked first, and you see what would be refused before anything is written.';
 
@@ -63983,8 +64076,212 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get takeOnTakingBackStopped =>
-      'Taking this file back stopped before the end. Some of its records may still be there.';
+  String get takeOnTakeBack => 'Take this file back';
+
+  @override
+  String get takeOnTakeBackAsk => 'Take this file back?';
+
+  @override
+  String takeOnTakeBackCustomers(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The $shown customers of this file go to the archive. Nothing is deleted, and the same file can bring them back.',
+      one: 'The customer of this file goes to the archive. Nothing is deleted, and the same file can bring it back.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnTakeBackDo => 'Take back';
+
+  @override
+  String takeOnTakeBackItems(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The $shown items of this file are switched off. Nothing is deleted, and the same file can bring them back.',
+      one: 'The item of this file is switched off. Nothing is deleted, and the same file can bring it back.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnTakeBackNot => 'Leave it as it is';
+
+  @override
+  String takeOnTakeBackStock(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The $shown quantities of this file leave the shelves again, each by a movement of its own. Nothing is deleted, and the same file can bring them back.',
+      one: 'The quantity of this file leaves the shelves again by a movement of its own. Nothing is deleted, and the same file can bring it back.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnTakeBackSuppliers(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The $shown suppliers of this file go to the archive. Nothing is deleted, and the same file can bring them back.',
+      one: 'The supplier of this file goes to the archive. Nothing is deleted, and the same file can bring it back.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnTakenBackAfter(String parts) {
+    return '$parts. The same file can be brought again.';
+  }
+
+  @override
+  String get takeOnTakenBackAgain => 'The same file can be brought again.';
+
+  @override
+  String takeOnTakenBackDone(String kind, int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown customers are in the archive',
+      one: '$shown customer is in the archive',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown suppliers are in the archive',
+      one: '$shown supplier is in the archive',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown items are switched off',
+      one: '$shown item is switched off',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown quantities have left the shelves',
+      one: '$shown quantity has left the shelves',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown lines were taken back',
+      one: '$shown line was taken back',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return '$_temp5';
+  }
+
+  @override
+  String takeOnTakenBackOn(String date) {
+    return 'Taken back on $date';
+  }
+
+  @override
+  String takeOnTakingBack(String kind, int count, String done, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'customers',
+      one: 'customer',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'suppliers',
+      one: 'supplier',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'items',
+      one: 'item',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'quantities',
+      one: 'quantity',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'lines',
+      one: 'line',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return 'Taking back: $done of $shown $_temp5';
+  }
+
+  @override
+  String get takeOnTakingBackNothingLost =>
+      'The connection dropped, but nothing is lost. Go on: taking back continues where it stopped.';
+
+  @override
+  String takeOnTakingBackStopped(
+    String kind,
+    int count,
+    String done,
+    String shown,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'customers',
+      one: 'customer',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'suppliers',
+      one: 'supplier',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'items',
+      one: 'item',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'quantities',
+      one: 'quantity',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'lines',
+      one: 'line',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return 'Taking back stopped at $done of $shown $_temp5';
+  }
 
   @override
   String get takeOnTemplateFailed =>
@@ -64008,6 +64305,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get takeOnUnknownLetters =>
       'The accents and umlauts in this file cannot be told for certain, because an old program wrote it. Open it in your spreadsheet, see that the names are right, save it as an Excel workbook (.xlsx) and choose that file.';
+
+  @override
+  String takeOnUsedBy(String use) {
+    String _temp0 = intl.Intl.selectLogic(use, {
+      'invoice': 'has an invoice',
+      'quote': 'has a quote',
+      'order': 'has an order',
+      'project': 'has a project',
+      'stock': 'has a later stock movement',
+      'purchase': 'has a purchase document',
+      'payment': 'has a payment',
+      'booking': 'has a booking',
+      'other': 'is used elsewhere in the business',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get takeOnValuesGoneNote =>

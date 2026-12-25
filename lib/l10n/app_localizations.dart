@@ -86534,10 +86534,10 @@ abstract class AppLocalizations {
   /// **'Done'**
   String get setupGuideDone;
 
-  /// a row at the foot of the setup guide, above "Bring data from a file", which it opens: whether the person has such a list in another program. Goods is everyday language for the items of the stock
+  /// a row at the foot of the setup guide, above "Bring data from a file", which it opens: whether the person has lists in another program. It names no kind: a business may keep no stock
   ///
   /// In en, this message translates to:
-  /// **'Customers, suppliers or goods in a list?'**
+  /// **'Lists from another program?'**
   String get setupGuideFromFile;
 
   /// #2868 setup levels: setupGuideLevelsLink
@@ -97684,6 +97684,30 @@ abstract class AppLocalizations {
   /// **'One supplier per line, with address, VAT number and contact.'**
   String get takeOnHoldsSuppliers;
 
+  /// below the list of records in use: what to do
+  ///
+  /// In en, this message translates to:
+  /// **'Settle or remove what uses them and try again, or leave the file as it is.'**
+  String get takeOnInUseAdvice;
+
+  /// below the list of records in use when there are more than it names
+  ///
+  /// In en, this message translates to:
+  /// **'This list shows the first {listed} of {all}.'**
+  String takeOnInUseFirst(String listed, String all);
+
+  /// heading of the list of records in use: they kept the whole file from being taken back
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was taken back: {kind, select, customers{{count, plural, one{{shown} customer is in use.} other{{shown} customers are in use.}}} suppliers{{count, plural, one{{shown} supplier is in use.} other{{shown} suppliers are in use.}}} items{{count, plural, one{{shown} item is in use.} other{{shown} items are in use.}}} stock{{count, plural, one{{shown} quantity is in use.} other{{shown} quantities are in use.}}} other{{count, plural, one{{shown} line is in use.} other{{shown} lines are in use.}}}}'**
+  String takeOnInUseNothing(String kind, int count, String shown);
+
+  /// heading of the list of records in use: they stopped the taking back halfway
+  ///
+  /// In en, this message translates to:
+  /// **'This is in the way: {kind, select, customers{{count, plural, one{{shown} customer is in use.} other{{shown} customers are in use.}}} suppliers{{count, plural, one{{shown} supplier is in use.} other{{shown} suppliers are in use.}}} items{{count, plural, one{{shown} item is in use.} other{{shown} items are in use.}}} stock{{count, plural, one{{shown} quantity is in use.} other{{shown} quantities are in use.}}} other{{count, plural, one{{shown} line is in use.} other{{shown} lines are in use.}}}}'**
+  String takeOnInUseStopped(String kind, int count, String shown);
+
   /// first sentence of the page that brings data from a file
   ///
   /// In en, this message translates to:
@@ -98115,11 +98139,100 @@ abstract class AppLocalizations {
   /// **'{kind, select, customers{Show the customers} suppliers{Show the suppliers} items{Show the items} other{Show the stock}}'**
   String takeOnShow(String kind);
 
-  /// taking a file back stopped before the end
+  /// menu line of the page of a file: everything the file wrote is taken back
   ///
   /// In en, this message translates to:
-  /// **'Taking this file back stopped before the end. Some of its records may still be there.'**
-  String get takeOnTakingBackStopped;
+  /// **'Take this file back'**
+  String get takeOnTakeBack;
+
+  /// title of the question before a file is taken back
+  ///
+  /// In en, this message translates to:
+  /// **'Take this file back?'**
+  String get takeOnTakeBackAsk;
+
+  /// what happens to the customers of a file when it is taken back
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{The customer of this file goes to the archive. Nothing is deleted, and the same file can bring it back.} other{The {shown} customers of this file go to the archive. Nothing is deleted, and the same file can bring them back.}}'**
+  String takeOnTakeBackCustomers(int count, String shown);
+
+  /// button in the question: the file is taken back
+  ///
+  /// In en, this message translates to:
+  /// **'Take back'**
+  String get takeOnTakeBackDo;
+
+  /// what happens to the items of a file when it is taken back
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{The item of this file is switched off. Nothing is deleted, and the same file can bring it back.} other{The {shown} items of this file are switched off. Nothing is deleted, and the same file can bring them back.}}'**
+  String takeOnTakeBackItems(int count, String shown);
+
+  /// button in the question: nothing happens. It must not read like the button that takes the file back
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it as it is'**
+  String get takeOnTakeBackNot;
+
+  /// what happens to the opening quantities of a file when it is taken back
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{The quantity of this file leaves the shelves again by a movement of its own. Nothing is deleted, and the same file can bring it back.} other{The {shown} quantities of this file leave the shelves again, each by a movement of its own. Nothing is deleted, and the same file can bring them back.}}'**
+  String takeOnTakeBackStock(int count, String shown);
+
+  /// what happens to the suppliers of a file when it is taken back
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{The supplier of this file goes to the archive. Nothing is deleted, and the same file can bring it back.} other{The {shown} suppliers of this file go to the archive. Nothing is deleted, and the same file can bring them back.}}'**
+  String takeOnTakeBackSuppliers(int count, String shown);
+
+  /// below a file that was just taken back: what became of its records, and that it can be brought again
+  ///
+  /// In en, this message translates to:
+  /// **'{parts}. The same file can be brought again.'**
+  String takeOnTakenBackAfter(String parts);
+
+  /// below a file that was taken back
+  ///
+  /// In en, this message translates to:
+  /// **'The same file can be brought again.'**
+  String get takeOnTakenBackAgain;
+
+  /// what became of the records of a file that was just taken back, without a full stop: the text after it follows
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, customers{{count, plural, one{{shown} customer is in the archive} other{{shown} customers are in the archive}}} suppliers{{count, plural, one{{shown} supplier is in the archive} other{{shown} suppliers are in the archive}}} items{{count, plural, one{{shown} item is switched off} other{{shown} items are switched off}}} stock{{count, plural, one{{shown} quantity has left the shelves} other{{shown} quantities have left the shelves}}} other{{count, plural, one{{shown} line was taken back} other{{shown} lines were taken back}}}}'**
+  String takeOnTakenBackDone(String kind, int count, String shown);
+
+  /// a file was taken back, with the day
+  ///
+  /// In en, this message translates to:
+  /// **'Taken back on {date}'**
+  String takeOnTakenBackOn(String date);
+
+  /// a file is being taken back: how far it is
+  ///
+  /// In en, this message translates to:
+  /// **'Taking back: {done} of {shown} {kind, select, customers{{count, plural, one{customer} other{customers}}} suppliers{{count, plural, one{supplier} other{suppliers}}} items{{count, plural, one{item} other{items}}} stock{{count, plural, one{quantity} other{quantities}}} other{{count, plural, one{line} other{lines}}}}'**
+  String takeOnTakingBack(String kind, int count, String done, String shown);
+
+  /// the connection was lost while a file was taken back; the button Go on stands below
+  ///
+  /// In en, this message translates to:
+  /// **'The connection dropped, but nothing is lost. Go on: taking back continues where it stopped.'**
+  String get takeOnTakingBackNothingLost;
+
+  /// taking a file back stopped before the end: how far it came
+  ///
+  /// In en, this message translates to:
+  /// **'Taking back stopped at {done} of {shown} {kind, select, customers{{count, plural, one{customer} other{customers}}} suppliers{{count, plural, one{supplier} other{suppliers}}} items{{count, plural, one{item} other{items}}} stock{{count, plural, one{quantity} other{quantities}}} other{{count, plural, one{line} other{lines}}}}'**
+  String takeOnTakingBackStopped(
+    String kind,
+    int count,
+    String done,
+    String shown,
+  );
 
   /// said when the template could not be made
   ///
@@ -98156,6 +98269,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The accents and umlauts in this file cannot be told for certain, because an old program wrote it. Open it in your spreadsheet, see that the names are right, save it as an Excel workbook (.xlsx) and choose that file.'**
   String get takeOnUnknownLetters;
+
+  /// what uses a record, after its name; several stand behind each other
+  ///
+  /// In en, this message translates to:
+  /// **'{use, select, invoice{has an invoice} quote{has a quote} order{has an order} project{has a project} stock{has a later stock movement} purchase{has a purchase document} payment{has a payment} booking{has a booking} other{is used elsewhere in the business}}'**
+  String takeOnUsedBy(String use);
 
   /// a note in the file of refused lines when the values were deleted after the days they are kept
   ///

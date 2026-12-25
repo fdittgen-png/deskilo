@@ -56740,8 +56740,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get setupGuideDone => 'Fatto';
 
   @override
-  String get setupGuideFromFile =>
-      'Clienti, fornitori o articoli in un elenco?';
+  String get setupGuideFromFile => 'Elenchi da un altro programma?';
 
   @override
   String get setupGuideLevelsLink => 'Scegliere che cosa fa la Sua attività';
@@ -64172,6 +64171,99 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un fornitore per riga, con indirizzo, partita IVA e contatto.';
 
   @override
+  String get takeOnInUseAdvice =>
+      'Sistemi o elimini ciò che li usa e riprovi, oppure lasci il file com’è.';
+
+  @override
+  String takeOnInUseFirst(String listed, String all) {
+    return 'Questo elenco ne mostra $listed su $all.';
+  }
+
+  @override
+  String takeOnInUseNothing(String kind, int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown clienti sono in uso.',
+      one: '$shown cliente è in uso.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown fornitori sono in uso.',
+      one: '$shown fornitore è in uso.',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown articoli sono in uso.',
+      one: '$shown articolo è in uso.',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown quantità sono in uso.',
+      one: '$shown quantità è in uso.',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown righe sono in uso.',
+      one: '$shown riga è in uso.',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return 'Non è stato annullato nulla: $_temp5';
+  }
+
+  @override
+  String takeOnInUseStopped(String kind, int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown clienti sono in uso.',
+      one: '$shown cliente è in uso.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown fornitori sono in uso.',
+      one: '$shown fornitore è in uso.',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown articoli sono in uso.',
+      one: '$shown articolo è in uso.',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown quantità sono in uso.',
+      one: '$shown quantità è in uso.',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown righe sono in uso.',
+      one: '$shown riga è in uso.',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return 'Ecco che cosa lo impedisce: $_temp5';
+  }
+
+  @override
   String get takeOnIntro =>
       'Ogni riga viene prima controllata, e Lei vede che cosa sarebbe rifiutato prima che venga scritto qualcosa.';
 
@@ -64561,8 +64653,213 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get takeOnTakingBackStopped =>
-      'Il ritiro di questo file si è interrotto prima della fine. Alcune delle sue registrazioni potrebbero esserci ancora.';
+  String get takeOnTakeBack => 'Annulla l’importazione di questo file';
+
+  @override
+  String get takeOnTakeBackAsk => 'Annullare l’importazione di questo file?';
+
+  @override
+  String takeOnTakeBackCustomers(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'I $shown clienti di questo file passano in archivio. Nulla viene eliminato, e con lo stesso file può riportarli indietro.',
+      one: 'Il cliente di questo file passa in archivio. Nulla viene eliminato, e con lo stesso file può riportarlo indietro.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnTakeBackDo => 'Annulla l’importazione';
+
+  @override
+  String takeOnTakeBackItems(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'I $shown articoli di questo file vengono disattivati. Nulla viene eliminato, e con lo stesso file può riportarli indietro.',
+      one: 'L’articolo di questo file viene disattivato. Nulla viene eliminato, e con lo stesso file può riportarlo indietro.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get takeOnTakeBackNot => 'Lasciare com’è';
+
+  @override
+  String takeOnTakeBackStock(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Le $shown quantità di questo file escono di nuovo dal magazzino, ciascuna con un movimento proprio. Nulla viene eliminato, e con lo stesso file può riportarle indietro.',
+      one: 'La quantità di questo file esce di nuovo dal magazzino con un movimento proprio. Nulla viene eliminato, e con lo stesso file può riportarla indietro.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnTakeBackSuppliers(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'I $shown fornitori di questo file passano in archivio. Nulla viene eliminato, e con lo stesso file può riportarli indietro.',
+      one: 'Il fornitore di questo file passa in archivio. Nulla viene eliminato, e con lo stesso file può riportarlo indietro.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOnTakenBackAfter(String parts) {
+    return '$parts. Lo stesso file può essere importato di nuovo.';
+  }
+
+  @override
+  String get takeOnTakenBackAgain =>
+      'Lo stesso file può essere importato di nuovo.';
+
+  @override
+  String takeOnTakenBackDone(String kind, int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown clienti sono in archivio',
+      one: '$shown cliente è in archivio',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown fornitori sono in archivio',
+      one: '$shown fornitore è in archivio',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown articoli sono disattivati',
+      one: '$shown articolo è disattivato',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown quantità sono uscite dal magazzino',
+      one: '$shown quantità è uscita dal magazzino',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown righe sono state annullate',
+      one: '$shown riga è stata annullata',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return '$_temp5';
+  }
+
+  @override
+  String takeOnTakenBackOn(String date) {
+    return 'Importazione annullata il $date';
+  }
+
+  @override
+  String takeOnTakingBack(String kind, int count, String done, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'clienti',
+      one: 'cliente',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'fornitori',
+      one: 'fornitore',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'articoli',
+      one: 'articolo',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'quantità',
+      one: 'quantità',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'righe',
+      one: 'riga',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return 'Annullamento in corso: $done di $shown $_temp5';
+  }
+
+  @override
+  String get takeOnTakingBackNothingLost =>
+      'La connessione si è interrotta, ma nulla è andato perso. Continui: l’annullamento riprende da dove si era fermato.';
+
+  @override
+  String takeOnTakingBackStopped(
+    String kind,
+    int count,
+    String done,
+    String shown,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'clienti',
+      one: 'cliente',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'fornitori',
+      one: 'fornitore',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'articoli',
+      one: 'articolo',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'quantità',
+      one: 'quantità',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'righe',
+      one: 'riga',
+    );
+    String _temp5 = intl.Intl.selectLogic(kind, {
+      'customers': '$_temp0',
+      'suppliers': '$_temp1',
+      'items': '$_temp2',
+      'stock': '$_temp3',
+      'other': '$_temp4',
+    });
+    return 'Annullamento interrotto a $done di $shown $_temp5';
+  }
 
   @override
   String get takeOnTemplateFailed =>
@@ -64586,6 +64883,22 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get takeOnUnknownLetters =>
       'Gli accenti di questo file non si riconoscono con certezza, perché lo ha scritto un vecchio programma. Lo apra nel Suo foglio di calcolo, controlli che i nomi siano giusti, lo salvi come cartella di Excel (.xlsx) e scelga quel file.';
+
+  @override
+  String takeOnUsedBy(String use) {
+    String _temp0 = intl.Intl.selectLogic(use, {
+      'invoice': 'ha una fattura',
+      'quote': 'ha un preventivo',
+      'order': 'ha un ordine',
+      'project': 'ha un progetto',
+      'stock': 'ha un movimento di magazzino successivo',
+      'purchase': 'ha un documento di acquisto',
+      'payment': 'ha un pagamento',
+      'booking': 'ha una prenotazione',
+      'other': 'è usato altrove nell’azienda',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get takeOnValuesGoneNote =>

@@ -73738,9 +73738,9 @@
   "@setupGuideDone": {
     "description": "#2869 setup guide: setupGuideDone"
   },
-  "setupGuideFromFile": "Customers, suppliers or goods in a list?",
+  "setupGuideFromFile": "Lists from another program?",
   "@setupGuideFromFile": {
-    "description": "a row at the foot of the setup guide, above \"Bring data from a file\", which it opens: whether the person has such a list in another program. Goods is everyday language for the items of the stock"
+    "description": "a row at the foot of the setup guide, above \"Bring data from a file\", which it opens: whether the person has lists in another program. It names no kind: a business may keep no stock"
   },
   "setupGuideLevelsLink": "Choose what your business does",
   "@setupGuideLevelsLink": {
@@ -83162,6 +83162,52 @@
   "@takeOnHoldsSuppliers": {
     "description": "what a file of suppliers holds"
   },
+  "takeOnInUseAdvice": "Settle or remove what uses them and try again, or leave the file as it is.",
+  "@takeOnInUseAdvice": {
+    "description": "below the list of records in use: what to do"
+  },
+  "takeOnInUseFirst": "This list shows the first {listed} of {all}.",
+  "@takeOnInUseFirst": {
+    "description": "below the list of records in use when there are more than it names",
+    "placeholders": {
+      "listed": {
+        "type": "String"
+      },
+      "all": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnInUseNothing": "Nothing was taken back: {kind, select, customers{{count, plural, one{{shown} customer is in use.} other{{shown} customers are in use.}}} suppliers{{count, plural, one{{shown} supplier is in use.} other{{shown} suppliers are in use.}}} items{{count, plural, one{{shown} item is in use.} other{{shown} items are in use.}}} stock{{count, plural, one{{shown} quantity is in use.} other{{shown} quantities are in use.}}} other{{count, plural, one{{shown} line is in use.} other{{shown} lines are in use.}}}}",
+  "@takeOnInUseNothing": {
+    "description": "heading of the list of records in use: they kept the whole file from being taken back",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnInUseStopped": "This is in the way: {kind, select, customers{{count, plural, one{{shown} customer is in use.} other{{shown} customers are in use.}}} suppliers{{count, plural, one{{shown} supplier is in use.} other{{shown} suppliers are in use.}}} items{{count, plural, one{{shown} item is in use.} other{{shown} items are in use.}}} stock{{count, plural, one{{shown} quantity is in use.} other{{shown} quantities are in use.}}} other{{count, plural, one{{shown} line is in use.} other{{shown} lines are in use.}}}}",
+  "@takeOnInUseStopped": {
+    "description": "heading of the list of records in use: they stopped the taking back halfway",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
   "takeOnIntro": "Every line is checked first, and you see what would be refused before anything is written.",
   "@takeOnIntro": {
     "description": "first sentence of the page that brings data from a file"
@@ -83647,9 +83693,146 @@
       }
     }
   },
-  "takeOnTakingBackStopped": "Taking this file back stopped before the end. Some of its records may still be there.",
+  "takeOnTakeBack": "Take this file back",
+  "@takeOnTakeBack": {
+    "description": "menu line of the page of a file: everything the file wrote is taken back"
+  },
+  "takeOnTakeBackAsk": "Take this file back?",
+  "@takeOnTakeBackAsk": {
+    "description": "title of the question before a file is taken back"
+  },
+  "takeOnTakeBackCustomers": "{count, plural, one{The customer of this file goes to the archive. Nothing is deleted, and the same file can bring it back.} other{The {shown} customers of this file go to the archive. Nothing is deleted, and the same file can bring them back.}}",
+  "@takeOnTakeBackCustomers": {
+    "description": "what happens to the customers of a file when it is taken back",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnTakeBackDo": "Take back",
+  "@takeOnTakeBackDo": {
+    "description": "button in the question: the file is taken back"
+  },
+  "takeOnTakeBackItems": "{count, plural, one{The item of this file is switched off. Nothing is deleted, and the same file can bring it back.} other{The {shown} items of this file are switched off. Nothing is deleted, and the same file can bring them back.}}",
+  "@takeOnTakeBackItems": {
+    "description": "what happens to the items of a file when it is taken back",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnTakeBackNot": "Leave it as it is",
+  "@takeOnTakeBackNot": {
+    "description": "button in the question: nothing happens. It must not read like the button that takes the file back"
+  },
+  "takeOnTakeBackStock": "{count, plural, one{The quantity of this file leaves the shelves again by a movement of its own. Nothing is deleted, and the same file can bring it back.} other{The {shown} quantities of this file leave the shelves again, each by a movement of its own. Nothing is deleted, and the same file can bring them back.}}",
+  "@takeOnTakeBackStock": {
+    "description": "what happens to the opening quantities of a file when it is taken back",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnTakeBackSuppliers": "{count, plural, one{The supplier of this file goes to the archive. Nothing is deleted, and the same file can bring it back.} other{The {shown} suppliers of this file go to the archive. Nothing is deleted, and the same file can bring them back.}}",
+  "@takeOnTakeBackSuppliers": {
+    "description": "what happens to the suppliers of a file when it is taken back",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnTakenBackAfter": "{parts}. The same file can be brought again.",
+  "@takeOnTakenBackAfter": {
+    "description": "below a file that was just taken back: what became of its records, and that it can be brought again",
+    "placeholders": {
+      "parts": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnTakenBackAgain": "The same file can be brought again.",
+  "@takeOnTakenBackAgain": {
+    "description": "below a file that was taken back"
+  },
+  "takeOnTakenBackDone": "{kind, select, customers{{count, plural, one{{shown} customer is in the archive} other{{shown} customers are in the archive}}} suppliers{{count, plural, one{{shown} supplier is in the archive} other{{shown} suppliers are in the archive}}} items{{count, plural, one{{shown} item is switched off} other{{shown} items are switched off}}} stock{{count, plural, one{{shown} quantity has left the shelves} other{{shown} quantities have left the shelves}}} other{{count, plural, one{{shown} line was taken back} other{{shown} lines were taken back}}}}",
+  "@takeOnTakenBackDone": {
+    "description": "what became of the records of a file that was just taken back, without a full stop: the text after it follows",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnTakenBackOn": "Taken back on {date}",
+  "@takeOnTakenBackOn": {
+    "description": "a file was taken back, with the day",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnTakingBack": "Taking back: {done} of {shown} {kind, select, customers{{count, plural, one{customer} other{customers}}} suppliers{{count, plural, one{supplier} other{suppliers}}} items{{count, plural, one{item} other{items}}} stock{{count, plural, one{quantity} other{quantities}}} other{{count, plural, one{line} other{lines}}}}",
+  "@takeOnTakingBack": {
+    "description": "a file is being taken back: how far it is",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "done": {
+        "type": "String"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "takeOnTakingBackNothingLost": "The connection dropped, but nothing is lost. Go on: taking back continues where it stopped.",
+  "@takeOnTakingBackNothingLost": {
+    "description": "the connection was lost while a file was taken back; the button Go on stands below"
+  },
+  "takeOnTakingBackStopped": "Taking back stopped at {done} of {shown} {kind, select, customers{{count, plural, one{customer} other{customers}}} suppliers{{count, plural, one{supplier} other{suppliers}}} items{{count, plural, one{item} other{items}}} stock{{count, plural, one{quantity} other{quantities}}} other{{count, plural, one{line} other{lines}}}}",
   "@takeOnTakingBackStopped": {
-    "description": "taking a file back stopped before the end"
+    "description": "taking a file back stopped before the end: how far it came",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "done": {
+        "type": "String"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
   },
   "takeOnTemplateFailed": "The template could not be made. Try again.",
   "@takeOnTemplateFailed": {
@@ -83679,6 +83862,15 @@
   "takeOnUnknownLetters": "The accents and umlauts in this file cannot be told for certain, because an old program wrote it. Open it in your spreadsheet, see that the names are right, save it as an Excel workbook (.xlsx) and choose that file.",
   "@takeOnUnknownLetters": {
     "description": "a chosen text was written by an old program: its accents and umlauts cannot be told apart"
+  },
+  "takeOnUsedBy": "{use, select, invoice{has an invoice} quote{has a quote} order{has an order} project{has a project} stock{has a later stock movement} purchase{has a purchase document} payment{has a payment} booking{has a booking} other{is used elsewhere in the business}}",
+  "@takeOnUsedBy": {
+    "description": "what uses a record, after its name; several stand behind each other",
+    "placeholders": {
+      "use": {
+        "type": "String"
+      }
+    }
   },
   "takeOnValuesGoneNote": "The values of these lines are not kept any more. Take them from your own file by the row and the number.",
   "@takeOnValuesGoneNote": {

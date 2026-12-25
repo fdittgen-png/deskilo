@@ -9,7 +9,7 @@ import 'take_on_problem_text.dart';
 
 /// The one thing to do next with a file.
 enum TakeOnNext {
-  /// Go on checking or adding where it stopped.
+  /// Go on checking, adding or taking back where it stopped.
   goOn,
 
   /// Add the accepted lines.
@@ -39,25 +39,28 @@ class TakeOnFileStanding {
   /// What the person can do, or null when there is nothing.
   final TakeOnNext? next;
 
-  /// The words for [batch] at [progress]; [number] writes a count in the person's own format.
+  /// The words for [batch] at [progress]; [number] writes a count in the person's own format. [backOn] is the day the
+  /// file was taken back, or null when this page did not see it: the list of files does not keep it.
   factory TakeOnFileStanding.of(
     AppLocalizations l10n,
     TakeOnBatch batch,
     TakeOnProgress progress,
-    String Function(int count) number,
-  ) {
+    String Function(int count) number, {
+    String? backOn,
+  }) {
     final now = progress.standing ?? TakeOnStanding.ofBatch(batch);
     if (now.state == TakeOnState.unknown) return TakeOnFileStanding(l10n.takeOnResultUnknown);
-    if (now.state == TakeOnState.undoing) return TakeOnFileStanding(l10n.takeOnTakingBackStopped);
     final words = _Words(l10n, progress, now, number);
-    if (words.gone(batch)) return words.chooseAgain();
+    // taking back needs no values: a file whose values are emptied goes back as every other one
+    final back = progress.step == TakeOnStep.takingBack || progress.step == TakeOnStep.takenBack;
+    if (!back && words.gone(batch)) return words.chooseAgain();
     return switch (progress.step) {
       TakeOnStep.staged || TakeOnStep.checking => words.checking(),
       TakeOnStep.checked => words.checked(),
       TakeOnStep.adding => words.adding(),
       TakeOnStep.added => words.added(),
-      TakeOnStep.takingBack => TakeOnFileStanding(l10n.takeOnTakingBackStopped),
-      TakeOnStep.takenBack => TakeOnFileStanding(l10n.takeOnFileUndone, next: TakeOnNext.chooseAgain),
+      TakeOnStep.takingBack => words.takingBack(),
+      TakeOnStep.takenBack => words.takenBack(backOn),
     };
   }
 }
@@ -137,20 +140,41 @@ class _Words {
     );
   }
 
+  /// What it wrote is being taken back, or that stopped. What is in the way is listed below the card.
+  TakeOnFileStanding takingBack() => progress.working
+      ? TakeOnFileStanding(l10n.takeOnTakingBack(kind, _all, _done, number(_all)), part: _part)
+      : _stopped(
+          l10n.takeOnTakingBackStopped(kind, _all, _done, number(_all)),
+          nothingLost: l10n.takeOnTakingBackNothingLost,
+        );
+
+  /// It was taken back, on the day [on] when this page saw it. How many records that were is only known then: later the
+  /// list of files counts the lines that were never added with them.
+  TakeOnFileStanding takenBack(String? on) => on == null
+      ? TakeOnFileStanding(l10n.takeOnResultUndone, note: l10n.takeOnTakenBackAgain, next: TakeOnNext.chooseAgain)
+      : TakeOnFileStanding(
+          l10n.takeOnTakenBackOn(on),
+          note: _all == 0
+              ? l10n.takeOnTakenBackAgain
+              : l10n.takeOnTakenBackAfter(l10n.takeOnTakenBackDone(kind, _all, number(_all))),
+          next: TakeOnNext.chooseAgain,
+        );
+
   String _addingStopped() => switch (now) {
     TakeOnStanding(written: _?) => l10n.takeOnAddingStopped(kind, _all, _done, number(_all)),
     TakeOnStanding(toWrite: 0) => l10n.takeOnResultWaitingSome,
     _ => l10n.takeOnResultWaiting(now.toWrite, number(now.toWrite)),
   };
 
-  /// A step that stopped at [headline]: why, and going on where that can help.
-  TakeOnFileStanding _stopped(String headline) {
+  /// A step that stopped at [headline]: why, and going on where that can help. [nothingLost] is what a lost connection
+  /// means for the step when it is not checking or adding.
+  TakeOnFileStanding _stopped(String headline, {String? nothingLost}) {
     final failure = progress.failure;
     return TakeOnFileStanding(
       headline,
       note: switch (failure) {
         null => null,
-        TakeOnNotReached() => l10n.takeOnNothingLost,
+        TakeOnNotReached() => nothingLost ?? l10n.takeOnNothingLost,
         _ => takeOnFailureText(l10n, failure, number),
       },
       next: switch (failure) {
