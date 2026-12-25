@@ -223,6 +223,7 @@ void main() {
         ('627800', AccountType.expense, BookRole.fees, 'stripe'),
         ('627801', AccountType.expense, BookRole.fees, 'paypal'),
         ('627802', AccountType.expense, BookRole.fees, 'mollie'),
+        ('768000', AccountType.income, BookRole.otherIncome, null),
       ],
     );
     expect(
