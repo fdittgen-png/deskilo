@@ -99,14 +99,13 @@ final _settlementReviewsAttention = AttentionSource(
   },
 );
 
-/// The supplier e-invoices received and not yet matched or rejected, as the
-/// inbox of the e-invoicing settings shows them; for whoever may file them
-/// also those that arrived and are not in it yet: waiting, or set aside. The screen sits behind
-/// invoicing as well, so without it the line is not offered.
+/// The supplier e-invoices received and not yet matched or rejected, and those that arrived and are not in the inbox yet:
+/// waiting, or set aside. Counted for whoever can act on them, who approves expenses and sees the finances. The page
+/// sits behind invoicing as well, so without it the line is not offered.
 final _eInvoiceInboxAttention = AttentionSource(
   id: 'eInvoiceInbox',
   feature: WorkspaceFeature.einvoiceCustomerDelivery,
-  permissions: const {WorkspacePermission.manageIntegrations},
+  permissions: const {WorkspacePermission.approveExpenses, WorkspacePermission.viewFinances},
   reads: [eInvoiceInboxProvider, eInvoiceDeliveriesProvider],
   lines: (ref) async {
     if (!ref
@@ -117,9 +116,7 @@ final _eInvoiceInboxAttention = AttentionSource(
     final id = await currentWorkspaceId(ref);
     if (id == null) return const [];
     final inbox = await ref.watch(eInvoiceInboxProvider(id).future);
-    final arrived = ref.watch(mayFileArrivedEInvoicesProvider)
-        ? await ref.watch(eInvoiceDeliveriesProvider(id).future)
-        : const <EInvoiceDelivery>[];
+    final arrived = await ref.watch(eInvoiceDeliveriesProvider(id).future);
     return _one(
       inbox.where((d) => d.status == InboxStatus.received).length +
           arrived.where((d) => d.state == DeliveryState.waiting || d.state == DeliveryState.setAside).length,

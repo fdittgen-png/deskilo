@@ -271,7 +271,10 @@ void main() {
       await _open(tester, inbox, rights: {right});
       expect(inbox.fetched, isEmpty);
       expect(inbox.at('a').state, DeliveryState.waiting);
-      expect(find.textContaining('Someone who approves expenses'), findsOneWidget);
+      expect(
+        find.descendant(of: _by('arrived-einvoices'), matching: find.textContaining('Someone who approves expenses')),
+        findsOneWidget,
+      );
     });
   }
 

@@ -30,7 +30,8 @@ import 'reject_on_platform_note.dart';
 
 /// #2358 — the supplier invoices that reached the space: add a UBL or CII
 /// file, then match each to an expense that was filed, or reject it with a
-/// reason. The server decides who may (approveExpenses) and keeps the file.
+/// reason. Whoever may not decide on them reads them, without the buttons; the server asks for the same rights and keeps
+/// the file.
 class EInvoiceInboxSection extends ConsumerWidget {
   const EInvoiceInboxSection({required this.workspaceId, super.key});
 
@@ -212,6 +213,8 @@ class EInvoiceInboxSection extends ConsumerWidget {
     final theme = Theme.of(context);
     final inbox = ref.watch(eInvoiceInboxProvider(workspaceId));
     final drafts = ref.watch(mayCapturePurchasesProvider);
+    // adding, matching and rejecting ask the server for one and the same right
+    final works = ref.watch(mayFileArrivedEInvoicesProvider);
     final column = Column(
       key: const ValueKey('einvoice-inbox'),
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -219,19 +222,21 @@ class EInvoiceInboxSection extends ConsumerWidget {
         Text(l10n.eInvoiceInboxTitle, style: theme.textTheme.titleSmall),
         const SizedBox(height: AppSpacing.sm),
         Text(
-          l10n.eInvoiceInboxIntro,
+          works ? l10n.eInvoiceInboxIntro : l10n.eInvoiceInboxReadIntro,
           style: theme.textTheme.bodySmall?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
-        OutlinedButton.icon(
-          key: const ValueKey('inbox-add'),
-          onPressed: () => _add(context, ref),
-          icon: const Icon(Icons.upload_file_outlined),
-          label: Text(l10n.eInvoiceInboxAdd),
-        ),
-        const SizedBox(height: AppSpacing.sm),
+        if (works) ...[
+          OutlinedButton.icon(
+            key: const ValueKey('inbox-add'),
+            onPressed: () => _add(context, ref),
+            icon: const Icon(Icons.upload_file_outlined),
+            label: Text(l10n.eInvoiceInboxAdd),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+        ],
         ArrivedEInvoices(workspaceId: workspaceId),
         switch (inbox) {
           AsyncData(:final value) when value.isEmpty => Text(
@@ -268,16 +273,18 @@ class EInvoiceInboxSection extends ConsumerWidget {
                               onPressed: () => _draft(context, ref, d),
                               child: Text(l10n.eInvoiceDraftAct),
                             ),
-                          TextButton(
-                            key: ValueKey('inbox-match-${d.id}'),
-                            onPressed: () => _match(context, ref, d),
-                            child: Text(l10n.eInvoiceInboxMatch),
-                          ),
-                          TextButton(
-                            key: ValueKey('inbox-reject-${d.id}'),
-                            onPressed: () => _reject(context, ref, d),
-                            child: Text(l10n.eInvoiceInboxReject),
-                          ),
+                          if (works) ...[
+                            TextButton(
+                              key: ValueKey('inbox-match-${d.id}'),
+                              onPressed: () => _match(context, ref, d),
+                              child: Text(l10n.eInvoiceInboxMatch),
+                            ),
+                            TextButton(
+                              key: ValueKey('inbox-reject-${d.id}'),
+                              onPressed: () => _reject(context, ref, d),
+                              child: Text(l10n.eInvoiceInboxReject),
+                            ),
+                          ],
                         ],
                       ),
                   ],
@@ -292,6 +299,7 @@ class EInvoiceInboxSection extends ConsumerWidget {
         },
       ],
     );
+    if (!works) return column;
     // #3623 — a UBL or CII file dropped onto the inbox is received as a
     // picked one; another kind says what the picker would have refused.
     return FileDropZone(

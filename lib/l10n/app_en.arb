@@ -21089,6 +21089,14 @@
   "@eInvoiceInboxNoCandidate": {
     "description": "#2358 supplier e-invoice inbox"
   },
+  "eInvoiceInboxPageTitle": "Received e-invoices",
+  "@eInvoiceInboxPageTitle": {
+    "description": "title of the page with the received invoices alone, and of the door to it"
+  },
+  "eInvoiceInboxReadIntro": "E-invoices your suppliers send you. Someone who approves expenses matches or rejects them.",
+  "@eInvoiceInboxReadIntro": {
+    "description": "above the received invoices, for somebody who reads them and does not decide on them"
+  },
   "eInvoiceInboxReason": "Reason",
   "@eInvoiceInboxReason": {
     "description": "#2358 supplier e-invoice inbox"

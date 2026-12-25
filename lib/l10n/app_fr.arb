@@ -8507,6 +8507,14 @@
   "@eInvoiceInboxNoCandidate": {
     "description": "#2358 supplier e-invoice inbox"
   },
+  "eInvoiceInboxPageTitle": "Factures électroniques reçues",
+  "@eInvoiceInboxPageTitle": {
+    "description": "title of the page with the received invoices alone, and of the door to it"
+  },
+  "eInvoiceInboxReadIntro": "Les factures électroniques que vos fournisseurs vous envoient. Une personne qui approuve les dépenses les rapproche ou les rejette.",
+  "@eInvoiceInboxReadIntro": {
+    "description": "above the received invoices, for somebody who reads them and does not decide on them"
+  },
   "eInvoiceInboxReason": "Motif",
   "@eInvoiceInboxReason": {
     "description": "#2358 supplier e-invoice inbox"

@@ -15981,6 +15981,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Keine erfasste Ausgabe hat diesen Betrag.';
 
   @override
+  String get eInvoiceInboxPageTitle => 'Empfangene E-Rechnungen';
+
+  @override
+  String get eInvoiceInboxReadIntro =>
+      'E-Rechnungen, die Ihre Lieferanten Ihnen schicken. Wer Ausgaben genehmigt, ordnet sie zu oder lehnt sie ab.';
+
+  @override
   String get eInvoiceInboxReason => 'Grund';
 
   @override

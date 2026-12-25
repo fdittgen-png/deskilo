@@ -17,8 +17,8 @@ final eInvoiceArrivalsCommandProvider = Provider<EInvoiceArrivals>(
   (ref) => EInvoiceArrivals(ref.watch(eInvoiceInboxRepositoryProvider)),
 );
 
-/// Whether the person may file arrived documents: whoever approves expenses and sees the finances, while e-invoicing is
-/// on. The server asks for the same.
+/// Whether the person may work with the inbox: file what arrived, add an invoice, match or reject one. That is whoever
+/// approves expenses and sees the finances, while e-invoicing is on. The server asks for the same.
 final mayFileArrivedEInvoicesProvider = Provider<bool>((ref) {
   final rights = ref.watch(myPermissionsProvider);
   return rights.contains(WorkspacePermission.approveExpenses) &&

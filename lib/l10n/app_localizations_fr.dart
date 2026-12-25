@@ -15999,6 +15999,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucune dépense saisie n’a ce montant.';
 
   @override
+  String get eInvoiceInboxPageTitle => 'Factures électroniques reçues';
+
+  @override
+  String get eInvoiceInboxReadIntro =>
+      'Les factures électroniques que vos fournisseurs vous envoient. Une personne qui approuve les dépenses les rapproche ou les rejette.';
+
+  @override
   String get eInvoiceInboxReason => 'Motif';
 
   @override

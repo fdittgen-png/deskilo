@@ -53,7 +53,7 @@ DemoMoney _connected(EInvoiceConnection connection) {
 
 /// A demo platform whose check waits until the test lets it answer; it keeps for which businesses receiving was changed.
 class _SlowPlatform extends DemoEInvoiceTransmissions {
-  _SlowPlatform(super.m);
+  _SlowPlatform(super._m);
 
   final Completer<EInvoiceConnection> answer = Completer();
   final List<String> changed = [];

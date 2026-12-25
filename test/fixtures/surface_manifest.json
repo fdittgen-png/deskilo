@@ -30,7 +30,7 @@
     "/documents": {"class":"workspace","role":"a member holding any of the permissions","permissions":["manageDocuments","viewDocuments"],"features":["documents"],"seed":"none"},
     "/editor": {"class":"workspace","role":"a member holding any of the permissions","permissions":["manageSites"],"features":["placeBooking"],"seed":"none"},
     "/editor/level/:levelId": {"class":"workspace","role":"a member holding any of the permissions","permissions":["manageSites"],"features":[],"seed":"a record for :levelId"},
-    "/einvoice-config": {"class":"workspace","role":"a member holding any of the permissions","permissions":["manageIntegrations"],"features":["invoicing"],"seed":"none"},
+    "/einvoice-config": {"class":"workspace","role":"a member holding any of the permissions","permissions":["manageIntegrations","viewFinances"],"features":["einvoiceCustomerDelivery","invoicing"],"seed":"none"},
     "/features": {"class":"workspace","role":"a member holding any of the permissions","permissions":["manageConfiguration"],"features":[],"seed":"none"},
     "/formats": {"class":"workspace","role":"any member of the workspace","permissions":[],"features":["regionalFormats"],"seed":"none"},
     "/installation/assistants": {"class":"nativeAccount","role":"a signed-in account","permissions":[],"features":[],"seed":"none"},

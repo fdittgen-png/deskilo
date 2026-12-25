@@ -24114,6 +24114,18 @@ abstract class AppLocalizations {
   /// **'No filed expense has this amount.'**
   String get eInvoiceInboxNoCandidate;
 
+  /// title of the page with the received invoices alone, and of the door to it
+  ///
+  /// In en, this message translates to:
+  /// **'Received e-invoices'**
+  String get eInvoiceInboxPageTitle;
+
+  /// above the received invoices, for somebody who reads them and does not decide on them
+  ///
+  /// In en, this message translates to:
+  /// **'E-invoices your suppliers send you. Someone who approves expenses matches or rejects them.'**
+  String get eInvoiceInboxReadIntro;
+
   /// #2358 supplier e-invoice inbox
   ///
   /// In en, this message translates to:

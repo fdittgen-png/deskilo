@@ -15822,6 +15822,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eInvoiceInboxNoCandidate => 'No filed expense has this amount.';
 
   @override
+  String get eInvoiceInboxPageTitle => 'Received e-invoices';
+
+  @override
+  String get eInvoiceInboxReadIntro =>
+      'E-invoices your suppliers send you. Someone who approves expenses matches or rejects them.';
+
+  @override
   String get eInvoiceInboxReason => 'Reason';
 
   @override

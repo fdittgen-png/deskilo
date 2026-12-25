@@ -15924,6 +15924,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Ningún gasto registrado tiene este importe.';
 
   @override
+  String get eInvoiceInboxPageTitle => 'Facturas electrónicas recibidas';
+
+  @override
+  String get eInvoiceInboxReadIntro =>
+      'Las facturas electrónicas que sus proveedores le envían. Quien aprueba los gastos las concilia o las rechaza.';
+
+  @override
   String get eInvoiceInboxReason => 'Motivo';
 
   @override

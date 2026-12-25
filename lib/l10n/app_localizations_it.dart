@@ -15948,6 +15948,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Nessuna spesa registrata ha questo importo.';
 
   @override
+  String get eInvoiceInboxPageTitle => 'Fatture elettroniche ricevute';
+
+  @override
+  String get eInvoiceInboxReadIntro =>
+      'Le fatture elettroniche che i fornitori le inviano. Chi approva le spese le abbina o le respinge.';
+
+  @override
   String get eInvoiceInboxReason => 'Motivo';
 
   @override
