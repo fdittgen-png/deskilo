@@ -115,5 +115,9 @@
   "biFinanceLastChange": "Ultima modifica della fonte: {date}",
   "biFinanceComputed": "Calcolato il {date}",
   "biIncompatible": "Il server definisce ora questo indicatore in modo diverso da come lo conosce questa versione dell'app: aggiorni l'app per vederlo.",
-  "biViewCardsIncompatible": "{count, plural, one{1 analisi di questa vista è stata salvata quando il suo indicatore significava altro e viene omessa invece di essere mostrata con un altro significato.} other{{count} analisi di questa vista sono state salvate quando il loro indicatore significava altro e vengono omesse invece di essere mostrate con un altro significato.}}"
+  "biViewCardsIncompatible": "{count, plural, one{1 analisi di questa vista è stata salvata quando il suo indicatore significava altro e viene omessa invece di essere mostrata con un altro significato.} other{{count} analisi di questa vista sono state salvate quando il loro indicatore significava altro e vengono omesse invece di essere mostrate con un altro significato.}}",
+  "biWeek": "Settimana {week}, {year} ({from} – {to})",
+  "biNoSameWeek": "L'anno precedente non ha la settimana 53: non c'è una stessa settimana con cui confrontare.",
+  "biExportFailedWeek": "Una settimana non si può esportare. Scelga un mese, un trimestre o un anno.",
+  "biReportWeekNotKept": "Un report copre un mese, un trimestre o un anno, non una settimana. Scelga un’altra durata o salvi una vista."
 }

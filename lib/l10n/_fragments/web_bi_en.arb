@@ -448,5 +448,35 @@
         "type": "int"
       }
     }
+  },
+  "biWeek": "Week {week}, {year} ({from} – {to})",
+  "@biWeek": {
+    "description": "A week as a period of the analysis: its number, its year, its first and its last day",
+    "placeholders": {
+      "week": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "biNoSameWeek": "The year before has no week 53, so there is no same week to compare with.",
+  "@biNoSameWeek": {
+    "description": "Shown when week 53 is compared with the year before"
+  },
+  "biExportFailedWeek": "A week cannot be exported. Choose a month, a quarter or a year.",
+  "@biExportFailedWeek": {
+    "description": "Why an export of a week was refused"
+  },
+  "biReportWeekNotKept": "A report covers a month, a quarter or a year, not a week. Choose another period length, or save a view.",
+  "@biReportWeekNotKept": {
+    "description": "Why the analysis of a week is not saved as a report"
   }
 }

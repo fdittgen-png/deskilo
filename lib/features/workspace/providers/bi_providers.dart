@@ -62,10 +62,10 @@ DateTime _biToday(Ref ref) =>
 
 /// `[from, to)` of [p] on the workspace clock: local midnight of its
 /// first day to local midnight after its last, whatever DST does.
-({DateTime from, DateTime to}) biInterval(BiPeriod p) => (
-  from: WorkspaceTime.at(p.year, p.startMonth, 1),
-  to: WorkspaceTime.at(p.year, p.startMonth + p.grain.months, 1),
-);
+({DateTime from, DateTime to}) biInterval(BiPeriod p) {
+  DateTime begin(DateTime day) => WorkspaceTime.at(day.year, day.month, day.day);
+  return (from: begin(p.firstDay), to: begin(p.shift(1).firstDay));
+}
 
 @Riverpod(retry: biRetry)
 Future<BiResult> biModuleResult(
@@ -195,14 +195,16 @@ Future<BiResult> biModuleResult(
 
 /// How many periods the evolution looks back over, by grain: the
 /// workspace's `bi.series_*` settings (#2578), the registry defaults while
-/// [settings] load or on a server without the keys.
+/// [settings] load or on a server without the keys. Weeks have no setting:
+/// [biSeriesWeeks] is theirs.
 int biSeriesLength(BiGrain grain, SettingsSet? settings) {
   final (key, fallback) = switch (grain) {
+    BiGrain.week => (null, biSeriesWeeks),
     BiGrain.month => ('bi.series_months', SettingDefaults.biSeriesMonths),
     BiGrain.quarter => ('bi.series_quarters', SettingDefaults.biSeriesQuarters),
     BiGrain.year => ('bi.series_years', SettingDefaults.biSeriesYears),
   };
-  return settings != null && settings.definitions.containsKey(key)
+  return key != null && settings != null && settings.definitions.containsKey(key)
       ? settings.read<int>(key)
       : fallback;
 }

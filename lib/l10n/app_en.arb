@@ -7829,6 +7829,10 @@
   "@biExportFailedUnavailable": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biExportFailedWeek": "A week cannot be exported. Choose a month, a quarter or a year.",
+  "@biExportFailedWeek": {
+    "description": "Why an export of a week was refused"
+  },
   "biExportFormatCsv": "CSV (data)",
   "@biExportFormatCsv": {
     "description": "#2581 analytical report print layout and exports"
@@ -8152,6 +8156,10 @@
   "biNoDataLabel": "no data",
   "@biNoDataLabel": {
     "description": "Business analytics dashboard: biNoDataLabel"
+  },
+  "biNoSameWeek": "The year before has no week 53, so there is no same week to compare with.",
+  "@biNoSameWeek": {
+    "description": "Shown when week 53 is compared with the year before"
   },
   "biNotOffered": "not offered by the analyses shown",
   "@biNotOffered": {
@@ -8617,6 +8625,10 @@
   "biReportSaveFailed": "The report could not be saved: no answer came back. Your changes are kept; retrying sends the same save again, it is never applied twice.",
   "@biReportSaveFailed": {
     "description": "#2579 analytical reports"
+  },
+  "biReportWeekNotKept": "A report covers a month, a quarter or a year, not a week. Choose another period length, or save a view.",
+  "@biReportWeekNotKept": {
+    "description": "Why the analysis of a week is not saved as a report"
   },
   "biReset": "Show the standard view",
   "@biReset": {
@@ -9296,6 +9308,24 @@
   "biViewsTeam": "Team views",
   "@biViewsTeam": {
     "description": "#1923 C Web-BI saved views"
+  },
+  "biWeek": "Week {week}, {year} ({from} – {to})",
+  "@biWeek": {
+    "description": "A week as a period of the analysis: its number, its year, its first and its last day",
+    "placeholders": {
+      "week": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
   },
   "billAccessorySupplements": "Accessory supplements",
   "@billAccessorySupplements": {

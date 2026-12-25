@@ -145,6 +145,11 @@ class BiReportSection extends ConsumerWidget {
             for (final c in query.cards)
               if (visibleModules.contains(c)) c,
           ];
+    // the server keeps no report over a week: say so rather than save a month in its place
+    if (open?.definition?.report == null && !query.grain.wholeMonths) {
+      AppSnack.error(page, l10n.biReportWeekNotKept);
+      return;
+    }
     final report =
         open?.definition?.report ??
         BiReportDefinition.standard(

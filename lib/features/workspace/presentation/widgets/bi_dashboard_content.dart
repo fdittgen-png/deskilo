@@ -21,8 +21,9 @@ import 'bi_toolbar.dart' show biPeriodLabel;
 
 export '../../domain/bi_report_content.dart';
 
-/// The short axis label of [p]: "Oct", "Q3", "2026".
+/// The short axis label of [p]: the Monday of a week, "Oct", "Q3", "2026".
 String _biShortPeriodLabel(BiPeriod p, String locale) => switch (p.grain) {
+  BiGrain.week => DateFormat.Md(locale).format(p.firstDay),
   BiGrain.month => DateFormat.MMM(locale).format(DateTime(p.year, p.index)),
   BiGrain.quarter => 'Q${p.index}',
   BiGrain.year => '${p.year}',

@@ -5942,6 +5942,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The server did not answer. Nothing was exported; try again.';
 
   @override
+  String get biExportFailedWeek =>
+      'A week cannot be exported. Choose a month, a quarter or a year.';
+
+  @override
   String get biExportFormatCsv => 'CSV (data)';
 
   @override
@@ -6200,6 +6204,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biNoDataLabel => 'no data';
+
+  @override
+  String get biNoSameWeek =>
+      'The year before has no week 53, so there is no same week to compare with.';
 
   @override
   String get biNotOffered => 'not offered by the analyses shown';
@@ -6555,6 +6563,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get biReportSaveFailed =>
       'The report could not be saved: no answer came back. Your changes are kept; retrying sends the same save again, it is never applied twice.';
+
+  @override
+  String get biReportWeekNotKept =>
+      'A report covers a month, a quarter or a year, not a week. Choose another period length, or save a view.';
 
   @override
   String get biReset => 'Show the standard view';
@@ -7040,6 +7052,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biViewsTeam => 'Team views';
+
+  @override
+  String biWeek(String week, String year, String from, String to) {
+    return 'Week $week, $year ($from – $to)';
+  }
 
   @override
   String get billAccessorySupplements => 'Accessory supplements';

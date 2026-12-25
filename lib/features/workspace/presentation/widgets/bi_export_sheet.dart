@@ -402,6 +402,7 @@ String _failureText(AppLocalizations l10n, BiExportFailure f) => switch (f) {
   BiExportFailure.tooLarge => l10n.biExportFailedTooLarge,
   BiExportFailure.stale => l10n.biExportFailedStale,
   BiExportFailure.empty => l10n.biExportFailedEmpty,
+  BiExportFailure.week => l10n.biExportFailedWeek,
   BiExportFailure.invalid => l10n.biExportFailedInvalid,
   BiExportFailure.unavailable => l10n.biExportFailedUnavailable,
 };

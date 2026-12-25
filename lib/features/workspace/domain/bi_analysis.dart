@@ -53,8 +53,10 @@ class BiSeries {
   BiSeriesPoint get current => points.last;
 
   /// The point [by] periods before the current one, if the series has it.
-  BiSeriesPoint? before(int by) {
-    final wanted = current.period.shift(-by);
+  BiSeriesPoint? before(int by) => _at(current.period.shift(-by));
+
+  /// The point of the period [wanted], if the series has it.
+  BiSeriesPoint? _at(BiPeriod? wanted) {
     for (final p in points) {
       if (p.period == wanted) return p;
     }
@@ -63,8 +65,8 @@ class BiSeries {
 
   BiSeriesPoint? get previous => before(1);
 
-  /// The same period one year earlier.
-  BiSeriesPoint? get yearAgo => before(current.period.grain.perYear);
+  /// The same period one year earlier; null too when that year has no such week.
+  BiSeriesPoint? get yearAgo => _at(current.period.yearEarlier);
 
   /// The complete periods before the current one.
   List<BiSeriesPoint> get history => [

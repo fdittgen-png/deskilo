@@ -18,18 +18,29 @@ import '../../../core/trace/trace_logger.dart';
 
 /// How long one period is.
 enum BiGrain {
+  /// Monday to Sunday, numbered as ISO 8601 numbers it. It is not made of whole months.
+  week(null),
   month(1),
   quarter(3),
   year(12);
 
-  const BiGrain(this.months);
+  const BiGrain(this._months);
 
-  /// Calendar months in one period.
-  final int months;
+  final int? _months;
 
-  /// Periods in one year.
+  /// Whether a period of this length is made of whole calendar months.
+  bool get wholeMonths => _months != null;
+
+  /// Calendar months in one period. A week has no such number: asking for it is a mistake and says so, so that no figure
+  /// counted in whole months is ever shown for a week.
+  int get months => _months ?? (throw UnsupportedError('a week is not made of whole months'));
+
+  /// Periods in one year. The years of weeks have 52 or 53 of them, so a week is refused here too.
   int get perYear => 12 ~/ months;
 }
+
+/// How many weeks the evolution looks back over, the one shown among them. The other lengths are settings of the business.
+const biSeriesWeeks = 12;
 
 /// What the current period is compared with.
 enum BiComparison {
@@ -57,7 +68,8 @@ enum BiView { dashboard, table, chart }
 const biDimensions = <String>{'level'};
 
 /// One calendar period on the workspace clock: [index] counts from 1
-/// within [year] (month 1–12, quarter 1–4, year always 1).
+/// within [year] (month 1–12, quarter 1–4, year always 1). For a week, [year]
+/// is the ISO year and [index] the ISO week, 1 to 52 or 53.
 class BiPeriod {
   const BiPeriod(this.grain, this.year, this.index);
 
@@ -66,25 +78,51 @@ class BiPeriod {
   final int index;
 
   /// The period containing the workspace date [today].
-  factory BiPeriod.containing(BiGrain grain, DateTime today) =>
-      BiPeriod(grain, today.year, (today.month - 1) ~/ grain.months + 1);
+  factory BiPeriod.containing(BiGrain grain, DateTime today) => grain == BiGrain.week
+      ? BiPeriod._week(DateTime.utc(today.year, today.month, today.day))
+      : BiPeriod(grain, today.year, (today.month - 1) ~/ grain.months + 1);
+
+  /// The week [day] is in, [day] being a date at midnight UTC. Its Thursday decides the year, as ISO 8601 has it.
+  factory BiPeriod._week(DateTime day) {
+    final thursday = day.add(Duration(days: DateTime.thursday - day.weekday));
+    final days = thursday.difference(DateTime.utc(thursday.year)).inDays;
+    return BiPeriod(BiGrain.week, thursday.year, days ~/ DateTime.daysPerWeek + 1);
+  }
+
+  /// How many weeks the ISO year [year] has. 28 December is always in the last one.
+  static int _weeksIn(int year) => BiPeriod._week(DateTime.utc(year, 12, 28)).index;
+
+  /// The first day of the period, as a date at midnight UTC: it names a day, not an instant.
+  DateTime get firstDay {
+    if (grain != BiGrain.week) return DateTime.utc(year, startMonth);
+    // 4 January is always in week 1
+    final early = DateTime.utc(year, 1, 4);
+    return early.add(Duration(days: DateTime.monday - early.weekday + (index - 1) * DateTime.daysPerWeek));
+  }
 
   /// [by] periods later (negative: earlier).
   BiPeriod shift(int by) {
+    if (grain == BiGrain.week) return BiPeriod._week(firstDay.add(Duration(days: by * DateTime.daysPerWeek)));
     final n = year * grain.perYear + (index - 1) + by;
     return BiPeriod(grain, n ~/ grain.perYear, n % grain.perYear + 1);
   }
 
   /// How many periods [other] lies after this one.
-  int distanceTo(BiPeriod other) =>
-      (other.year * grain.perYear + other.index) -
-      (year * grain.perYear + index);
+  int distanceTo(BiPeriod other) => grain == BiGrain.week
+      ? other.firstDay.difference(firstDay).inDays ~/ DateTime.daysPerWeek
+      : (other.year * grain.perYear + other.index) - (year * grain.perYear + index);
 
-  /// The first calendar month (1–12) of the period.
+  /// The same period one year earlier: the week of the same number for a week. Null for week 53 when the year before has
+  /// none; another week is never put in its place.
+  BiPeriod? get yearEarlier =>
+      grain == BiGrain.week && index > _weeksIn(year - 1) ? null : BiPeriod(grain, year - 1, index);
+
+  /// The first calendar month (1–12) of the period. A week has none and refuses ([BiGrain.months]).
   int get startMonth => (index - 1) * grain.months + 1;
 
-  /// The address form: `2026-03`, `2026-Q1`, `2026`.
+  /// The address form: `2026-W27`, `2026-03`, `2026-Q1`, `2026`.
   String get wire => switch (grain) {
+    BiGrain.week => '$year-W${index.toString().padLeft(2, '0')}',
     BiGrain.month => '$year-${index.toString().padLeft(2, '0')}',
     BiGrain.quarter => '$year-Q$index',
     BiGrain.year => '$year',
@@ -93,6 +131,7 @@ class BiPeriod {
   /// Parses [wire] for [grain]; null when it is not that grain's form.
   static BiPeriod? parse(BiGrain grain, String wire) {
     final pattern = switch (grain) {
+      BiGrain.week => RegExp(r'^(\d{4})-W(\d{2})$'),
       BiGrain.month => RegExp(r'^(\d{4})-(\d{2})$'),
       BiGrain.quarter => RegExp(r'^(\d{4})-Q([1-4])$'),
       BiGrain.year => RegExp(r'^(\d{4})$'),
@@ -101,7 +140,8 @@ class BiPeriod {
     if (m == null) return null;
     final year = int.parse(m.group(1)!);
     final index = grain == BiGrain.year ? 1 : int.parse(m.group(2)!);
-    if (year < 2000 || year > 2999 || index < 1 || index > grain.perYear) {
+    final last = grain == BiGrain.week ? _weeksIn(year) : grain.perYear;
+    if (year < 2000 || year > 2999 || index < 1 || index > last) {
       return null;
     }
     return BiPeriod(grain, year, index);
@@ -200,13 +240,13 @@ class BiQueryContext {
   /// The asked period on the workspace date [today].
   BiPeriod current(DateTime today) => period.resolve(grain, today);
 
-  /// The period compared with, or null.
+  /// The period compared with; null when nothing is compared, and when the year before has no such week.
   BiPeriod? compared(DateTime today) {
     final p = current(today);
     return switch (comparison) {
       BiComparison.none => null,
       BiComparison.previousPeriod => p.shift(-1),
-      BiComparison.previousYear => p.shift(-grain.perYear),
+      BiComparison.previousYear => p.yearEarlier,
       BiComparison.custom => comparedWith,
     };
   }

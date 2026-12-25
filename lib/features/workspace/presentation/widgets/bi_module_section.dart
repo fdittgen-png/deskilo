@@ -400,6 +400,8 @@ class _Result extends ConsumerWidget {
             ),
           ),
         ],
+        if (query.comparison == BiComparison.previousYear && comparedPeriod == null)
+          Text(l10n.biNoSameWeek, key: const ValueKey('bi-no-same-week'), style: small),
         if (note != null)
           Padding(
             padding: const EdgeInsets.only(top: AppSpacing.xs),

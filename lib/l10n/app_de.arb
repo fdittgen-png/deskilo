@@ -3278,6 +3278,7 @@
   "@biExportFailedUnavailable": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biExportFailedWeek": "Eine Woche kann nicht exportiert werden. Wählen Sie einen Monat, ein Quartal oder ein Jahr.",
   "biExportFormatCsv": "CSV (Daten)",
   "@biExportFormatCsv": {
     "description": "#2581 analytical report print layout and exports"
@@ -3425,6 +3426,7 @@
   "@biNoDataLabel": {
     "description": "Business analytics dashboard: biNoDataLabel"
   },
+  "biNoSameWeek": "Das Vorjahr hat keine Woche 53, es gibt also keine gleiche Woche zum Vergleichen.",
   "biNotOffered": "von den angezeigten Analysen nicht angeboten",
   "biOnPace": "im aktuellen Tempo",
   "@biOnPace": {
@@ -3802,6 +3804,7 @@
   "@biReportSaveFailed": {
     "description": "#2579 analytical reports"
   },
+  "biReportWeekNotKept": "Ein Bericht umfasst einen Monat, ein Quartal oder ein Jahr, keine Woche. Wählen Sie eine andere Zeitraumlänge oder speichern Sie eine Ansicht.",
   "biReset": "Standardansicht zeigen",
   "biRunRate": "Im bisherigen Tempo würde diese Periode bei etwa {value} enden.",
   "@biRunRate": {
@@ -3972,6 +3975,7 @@
   "biViews": "Ansichten",
   "biViewsMine": "Meine Ansichten",
   "biViewsTeam": "Team-Ansichten",
+  "biWeek": "KW {week}, {year} ({from} – {to})",
   "billAccessorySupplements": "Zubehör-Aufpreise",
   "billBalanceIncomplete": "Ein Beleg dieses Monats wartet auf Prüfung: Was darauf noch offen ist, ist in diesem Saldo nicht enthalten.",
   "@billBalanceIncomplete": {

@@ -60,6 +60,9 @@ enum BiExportFailure {
   /// Nothing in the report can be exported.
   empty,
 
+  /// The period is a week: an export asks in whole months, and never answers a week with a month.
+  week,
+
   /// The request was malformed or the answer did not hold together.
   invalid,
 
@@ -139,7 +142,7 @@ typedef BiWindow = ({DateTime from, DateTime to}) Function(BiPeriod period);
 /// chart or a table its last [seriesLength] periods. A figure asked by two
 /// visuals is asked once. Refuses ([BiExportFailure.tooLarge]) a report
 /// asking more than [limit] figures, and ([BiExportFailure.empty]) one with
-/// nothing to export.
+/// nothing to export. A week is refused by name ([BiExportFailure.week]).
 BiSnapshotPlan biSnapshotPlan(
   BiReportDefinition report, {
   required BiPeriod period,
@@ -147,6 +150,7 @@ BiSnapshotPlan biSnapshotPlan(
   required BiWindow window,
   required int limit,
 }) {
+  if (!period.grain.wholeMonths) throw const BiExportRefused(BiExportFailure.week);
   final items = <BiSnapshotItem>[];
   final leftOut = <BiLeftOut>[];
   final keyOf = <String, String>{};

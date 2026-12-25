@@ -15,9 +15,10 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/bi_modules.dart';
 import '../../domain/bi_query.dart';
 
-/// The period's name: "March 2026", "Q1 2026", "2026".
+/// The period's name: "Week 27, 2026 (Jun 29 – Jul 5)", "March 2026", "Q1 2026", "2026".
 String biPeriodLabel(BiPeriod p, AppLocalizations l10n, String locale) =>
     switch (p.grain) {
+      BiGrain.week => _weekLabel(p, l10n, locale),
       BiGrain.month => DateFormat.yMMMM(
         locale,
       ).format(DateTime(p.year, p.index)),
@@ -26,6 +27,14 @@ String biPeriodLabel(BiPeriod p, AppLocalizations l10n, String locale) =>
       BiGrain.year => '${p.year}',
     };
 
+/// The number of the week [p] with its first and last day: a number alone tells few people when it was.
+String _weekLabel(BiPeriod p, AppLocalizations l10n, String locale) {
+  final day = DateFormat.MMMd(locale);
+  final last = p.firstDay.add(const Duration(days: DateTime.daysPerWeek - 1));
+  return l10n.biWeek('${p.index}', '${p.year}', day.format(p.firstDay), day.format(last));
+}
+
+/// The name of the grouping [dimension] in the reader's language.
 String biDimensionName(AppLocalizations l10n, String dimension) =>
     switch (dimension) {
       BiDrill.levelParameter => l10n.biDimensionLevel,
@@ -217,6 +226,7 @@ class BiToolbar extends StatelessWidget {
             items: [
               for (final g in BiGrain.values)
                 _item(context, g, switch (g) {
+                  BiGrain.week => l10n.reserveWeekView,
                   BiGrain.month => l10n.reserveMonthView,
                   BiGrain.quarter => l10n.biGrainQuarter,
                   BiGrain.year => l10n.numberSequenceDateYear,

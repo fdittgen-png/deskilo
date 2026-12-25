@@ -8907,6 +8907,12 @@ abstract class AppLocalizations {
   /// **'The server did not answer. Nothing was exported; try again.'**
   String get biExportFailedUnavailable;
 
+  /// Why an export of a week was refused
+  ///
+  /// In en, this message translates to:
+  /// **'A week cannot be exported. Choose a month, a quarter or a year.'**
+  String get biExportFailedWeek;
+
   /// #2581 analytical report print layout and exports
   ///
   /// In en, this message translates to:
@@ -9260,6 +9266,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'no data'**
   String get biNoDataLabel;
+
+  /// Shown when week 53 is compared with the year before
+  ///
+  /// In en, this message translates to:
+  /// **'The year before has no week 53, so there is no same week to compare with.'**
+  String get biNoSameWeek;
 
   /// #1923 B Web-BI toolbar and module section
   ///
@@ -9824,6 +9836,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The report could not be saved: no answer came back. Your changes are kept; retrying sends the same save again, it is never applied twice.'**
   String get biReportSaveFailed;
+
+  /// Why the analysis of a week is not saved as a report
+  ///
+  /// In en, this message translates to:
+  /// **'A report covers a month, a quarter or a year, not a week. Choose another period length, or save a view.'**
+  String get biReportWeekNotKept;
 
   /// #1923 B Web-BI toolbar and module section
   ///
@@ -10522,6 +10540,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Team views'**
   String get biViewsTeam;
+
+  /// A week as a period of the analysis: its number, its year, its first and its last day
+  ///
+  /// In en, this message translates to:
+  /// **'Week {week}, {year} ({from} – {to})'**
+  String biWeek(String week, String year, String from, String to);
 
   /// Bill line for priced seat accessories charged per booked half-day (#170), shown only when the amount is non-zero; the amount renders trailing
   ///

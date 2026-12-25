@@ -3278,6 +3278,7 @@
   "@biExportFailedUnavailable": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biExportFailedWeek": "Une semaine ne peut pas être exportée. Choisissez un mois, un trimestre ou une année.",
   "biExportFormatCsv": "CSV (données)",
   "@biExportFormatCsv": {
     "description": "#2581 analytical report print layout and exports"
@@ -3425,6 +3426,7 @@
   "@biNoDataLabel": {
     "description": "Business analytics dashboard: biNoDataLabel"
   },
+  "biNoSameWeek": "L'année précédente n'a pas de semaine 53 : il n'y a pas de même semaine à comparer.",
   "biNotOffered": "non proposé par les analyses affichées",
   "biOnPace": "au rythme actuel",
   "@biOnPace": {
@@ -3802,6 +3804,7 @@
   "@biReportSaveFailed": {
     "description": "#2579 analytical reports"
   },
+  "biReportWeekNotKept": "Un rapport couvre un mois, un trimestre ou une année, pas une semaine. Choisissez une autre durée ou enregistrez une vue.",
   "biReset": "Afficher la vue standard",
   "biRunRate": "Au rythme actuel, cette période finirait autour de {value}.",
   "@biRunRate": {
@@ -3972,6 +3975,7 @@
   "biViews": "Vues",
   "biViewsMine": "Mes vues",
   "biViewsTeam": "Vues de l’équipe",
+  "biWeek": "Semaine {week}, {year} ({from} – {to})",
   "billAccessorySupplements": "Suppléments d'accessoires",
   "billBalanceIncomplete": "Un document du mois est en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans ce solde.",
   "@billBalanceIncomplete": {
