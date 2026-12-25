@@ -45,7 +45,7 @@ returns table (line_id uuid, delivered numeric) language sql stable security def
     join public.goods_delivery_lines gl on gl.workspace_id = d.workspace_id and gl.delivery_id = d.id
    group by gl.line_id
 $fn$;
-revoke execute on function public.goods_delivered(uuid, text, uuid) from public, anon;
+revoke execute on function public.goods_delivered(uuid, text, uuid) from public, anon, authenticated;
 
 -- the goods lines a document can deliver, in the shape an invoice keeps its lines in; null when it delivers nothing
 create function public.goods_delivery_source_lines(p_workspace_id uuid, p_source_kind text, p_source_id uuid)
@@ -196,6 +196,7 @@ begin
                          when u.state <> 'in_stock' then 'gone'
                          when u.location_id <> p_from then 'elsewhere'
                          when u.id = any (v_pieces) then 'twice'
+                         when public.stock_lot_expired(u.lot_id, public.workspace_today(p_workspace_id)) then 'expired'
                          when coalesce((e ->> 'quantity')::numeric, 1) <> 1 then 'malformed' end;
         exit when v_reason is not null;
         v_lot_id := u.lot_id;
@@ -627,7 +628,7 @@ begin
             then jsonb_build_object('delivered_tracking', public.goods_delivery_tracking(o.workspace_id, 'order', o.id))
             else '{}'::jsonb end;$n$);
   if v_def is null then
-    raise exception '1396: a customer_order_json anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1397: a customer_order_json anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -735,4 +736,4 @@ end;
 $function$;
 revoke execute on function public.confirm_customer_order_v1(uuid, uuid, integer, integer) from public, anon;
 
-select public.set_deskilo_schema_version(1396);
+select public.set_deskilo_schema_version(1397);

@@ -1,9 +1,9 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- A delivery names what leaves (1396): an item kept piece by piece names every piece, a lot may be chosen, and a pick that
+-- A delivery names what leaves (1397): an item kept piece by piece names every piece, a lot may be chosen, and a pick that
 -- cannot leave is refused with its line and number. The day and the place can be said. An order freezes how its lines are
 -- tracked and tells which lots and pieces left, read from the movements. Rolled back.
 begin;
-select plan(63);
+select plan(65);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00008592' || lpad(n::text, 4, '0'))::uuid;
@@ -207,6 +207,14 @@ select is(pg_temp.told(pg_temp.deliver(current_setting('o.a'), pg_temp.part('Mug
 select is(pg_temp.told(pg_temp.deliver(current_setting('o.a'), pg_temp.part('Teas', '1',
     jsonb_build_array(jsonb_build_object('lot_id', pg_temp.u(701), 'quantity', '1'))), 1012)),
   'DKJ10 {"pick": 1, "reason": "unknown"}', 'a lot of another business is unknown here');
+-- past its day neither a lot nor a piece of it leaves, and the pick is named
+update public.stock_lots set expires_on = pg_temp.today() - 1 where workspace_id = pg_temp.u(101) and lot_code in ('B1', 'T-LATE');
+select is(pg_temp.told(pg_temp.deliver(current_setting('o.a'), pg_temp.part('Teas', '1', jsonb_build_array(pg_temp.lot('T-LATE', '1'))), 1091)),
+  'DKJ10 {"pick": 1, "reason": "expired"}', 'a lot past its day');
+select is(pg_temp.told(pg_temp.deliver(current_setting('o.a'), pg_temp.part('Baskets', '1', jsonb_build_array(pg_temp.tag(3))), 1092)),
+  'DKJ10 {"pick": 1, "reason": "expired"}', 'a piece of a lot past its day');
+update public.stock_lots set expires_on = case lot_code when 'T-LATE' then pg_temp.today() + 90 end
+ where workspace_id = pg_temp.u(101) and lot_code in ('B1', 'T-LATE');
 
 -- ── lots ──
 select is(pg_temp.told(pg_temp.deliver(current_setting('o.a'), pg_temp.part('Teas', '1'), 1020)), 'ok', 'teas without a pick leave');

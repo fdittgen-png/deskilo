@@ -68,6 +68,7 @@ begin
                          when u.state <> 'in_stock' then 'gone'
                          when u.location_id <> p_from then 'elsewhere'
                          when u.id = any (v_pieces) then 'twice'
+                         when public.stock_lot_expired(u.lot_id, public.workspace_today(p_workspace_id)) then 'expired'
                          when coalesce((e ->> 'quantity')::numeric, 1) <> 1 then 'malformed' end;
         exit when v_reason is not null;
         v_lot_id := u.lot_id;
