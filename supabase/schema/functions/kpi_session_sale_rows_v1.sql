@@ -26,14 +26,14 @@ begin
   end if;
   return (
     with page as (
-      select s.*, o.among, d.shown, row_number() over (order by d.sorted, o.among, d.shown, s.ref, s.kind) as n
+      select s.*, o.among, d.shown, row_number() over (order by d.sorted, o.among, d.shown, s.ref, s.kind, s.sale) as n
         from public.session_sale_scope(p_workspace_id, p_from, p_to, case when v_people then 'practitioner' end, p_filter_by, p_filter_value) s
         cross join lateral (select 'others' = any (coalesce(s.keys, '{}')) as among) o
         cross join lateral (select date_trunc('day', s.at at time zone v_zone) at time zone v_zone as day) l
         cross join lateral (select case when p_measure = 'value' then l.day else s.at end as sorted,
                                    case when p_measure = 'value' and o.among then l.day else s.at end as shown) d
        where s.measure = p_measure
-       order by d.sorted, o.among, d.shown, s.ref, s.kind offset v_after limit v_limit + 1
+       order by d.sorted, o.among, d.shown, s.ref, s.kind, s.sale offset v_after limit v_limit + 1
     )
     select jsonb_build_object('withheld', false, 'next', case when count(*) > v_limit then v_after + v_limit end,
       'rows', coalesce(jsonb_agg(jsonb_build_object('at', p.shown, 'kind', p.kind, 'amount_minor', p.amount_minor, 'currency', p.currency,

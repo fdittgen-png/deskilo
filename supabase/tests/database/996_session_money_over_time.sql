@@ -6,8 +6,9 @@
 --   A pass of three at 100.00: 33.33 for the first class, over; 66.67 are not used. Later 33.33 and 33.34 for two classes to
 --   come, the first given back, 60.00 credited: 33.33 out of what is left, 26.67 from the newest, 20.00 of it paid back.
 --   Three passes at 1.11 net and 20 %: 4.00 in one line, 1.33, 1.33 and 1.34.
+--   Places at 25.00 and 20.00 gathered in one invoice of 45.00, 30.00 of it paid: 16.67 and 13.33.
 begin;
-select plan(40);
+select plan(43);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009961' || lpad(n::text, 4, '0'))::uuid $$;
@@ -191,6 +192,25 @@ do $$ begin perform set_config('t.sold', pg_temp.today('invoiced_minor')::text, 
 select is(pg_temp.today('invoiced_minor') - current_setting('t.sold')::bigint, 12000::bigint, 'a pass is sold');
 do $$ begin perform pg_temp.run_as(1, format('select public.void_invoice(%L)::text', pg_temp.got('unused'))); end $$;
 select is(pg_temp.today('invoiced_minor') || ' ' || pg_temp.today('not_used_minor'), current_setting('t.sold') || ' 2500', 'its invoice is voided: nothing sold and nothing left to use');
+
+-- ── two invoices gathered in one ──
+do $$ declare v text; begin
+  update public.workspaces set feature_flags = feature_flags || '{"invoiceSettlement": true}' where id = pg_temp.u(101);
+  v := pg_temp.ask(1, 'book_session_once', 1260, pg_temp.u(702)::text, pg_temp.u(204)::text);
+  perform pg_temp.put('place2', pg_temp.ask(1, 'session_place_settle_v1', 1261, pg_temp.at(pg_temp.u(702), 4)::text, 'invoice')::jsonb #>> '{paid_by,invoice_id}');
+  perform set_config('t.sold', pg_temp.today('invoiced_minor')::text, false);
+  perform set_config('t.paid', pg_temp.today('received_minor')::text, false);
+  perform pg_temp.put('gathered', pg_temp.run_as(1, format('select public.settle_invoices(%L, %L, %L)::text', pg_temp.u(101), pg_temp.u(204), array[pg_temp.got('place'), pg_temp.got('place2')])));
+end $$;
+select is(pg_temp.today('invoiced_minor')::text, current_setting('t.sold'), 'an invoice that gathers two others invoices nothing more');
+set local session_replication_role = replica;
+insert into public.invoice_match_payments (workspace_id, company_id, invoice_id, payment_ledger_id, amount_cents, resolution, matched_at)
+select i.workspace_id, i.company_id, i.id, gen_random_uuid(), 3000, 'exact', now() from public.invoices i where i.id = pg_temp.got('gathered');
+set local session_replication_role = origin;
+select is(pg_temp.today('received_minor') - current_setting('t.paid')::bigint, 3000::bigint, 'what is paid on it is received for the classes');
+select is((select string_agg(f.amount_minor || ' ' || (f.sale = pg_temp.got('place')) || ' ' || (f.session_ids = array[pg_temp.u(706)]), ', ' order by f.sale = pg_temp.got('place'))
+             from public.session_sale_facts(pg_temp.u(101), now() - interval '1 hour', now() + interval '1 hour') f where f.measure = 'received' and f.sale in (pg_temp.got('place'), pg_temp.got('place2'))),
+          '1333 false false, 1667 true true', 'each of the two has its part by its amount, with its own class');
 
 -- ── the uses there were before the shares were kept ──
 -- A pass of three at 120.00: a class, 60.00 credited, a class. 40.00; 20.00 left for two; 10.00. A membership has no share.

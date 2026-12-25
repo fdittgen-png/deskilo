@@ -17,6 +17,13 @@ AS $function$
       join public.invoices i on i.workspace_id = mp.workspace_id and i.id = mp.invoice_id and i.credit_of_invoice_id is null
      where mp.workspace_id = p_workspace_id and mp.matched_at >= p_from and mp.matched_at < p_to
     union all
+    -- a payment of an invoice that gathers others belongs to those, each by its amount
+    select 'received', mp.id, g.id, coalesce(g.credit_of_invoice_id, g.id), mp.matched_at, mp.amount_cents::numeric * g.total_cents / s.total_cents
+      from public.invoice_match_payments mp
+      join public.invoices s on s.workspace_id = mp.workspace_id and s.id = mp.invoice_id and s.kind = 'settlement' and s.total_cents <> 0
+      join public.invoices g on g.workspace_id = s.workspace_id and g.settled_by_invoice_id = s.id
+     where mp.workspace_id = p_workspace_id and mp.matched_at >= p_from and mp.matched_at < p_to
+    union all
     -- money paid back on a credit note; what is kept for the next invoice was not paid back
     select 'received', r.id, c.id, c.credit_of_invoice_id, r.paid_at, -r.amount_cents
       from public.credit_note_refunds r

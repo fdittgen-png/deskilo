@@ -6,7 +6,8 @@
 --
 -- What the classes earned: three amounts beside each other that are never added to one another.
 --   sessions.sales_invoiced   what was invoiced for classes, less what was credited, on the day of each document
---   sessions.sales_received   the money matched with those invoices, and what was sold at the counter, on its own day
+--   sessions.sales_received   the money matched with those invoices or with one that gathers them, and what was sold at the
+--                             counter, on its own day
 --   sessions.value            what the classes held were worth: for every place the share of the sale that paid for it
 -- None of them is recognised revenue: that stands in the book, where one is kept. Nothing here writes a ledger or charges.
 --
@@ -685,6 +686,13 @@ language sql stable security definer set search_path = public as $$
       join public.invoices i on i.workspace_id = mp.workspace_id and i.id = mp.invoice_id and i.credit_of_invoice_id is null
      where mp.workspace_id = p_workspace_id and mp.matched_at >= p_from and mp.matched_at < p_to
     union all
+    -- a payment of an invoice that gathers others belongs to those, each by its amount
+    select 'received', mp.id, g.id, coalesce(g.credit_of_invoice_id, g.id), mp.matched_at, mp.amount_cents::numeric * g.total_cents / s.total_cents
+      from public.invoice_match_payments mp
+      join public.invoices s on s.workspace_id = mp.workspace_id and s.id = mp.invoice_id and s.kind = 'settlement' and s.total_cents <> 0
+      join public.invoices g on g.workspace_id = s.workspace_id and g.settled_by_invoice_id = s.id
+     where mp.workspace_id = p_workspace_id and mp.matched_at >= p_from and mp.matched_at < p_to
+    union all
     -- money paid back on a credit note; what is kept for the next invoice was not paid back
     select 'received', r.id, c.id, c.credit_of_invoice_id, r.paid_at, -r.amount_cents
       from public.credit_note_refunds r
@@ -978,14 +986,14 @@ begin
   end if;
   return (
     with page as (
-      select s.*, o.among, d.shown, row_number() over (order by d.sorted, o.among, d.shown, s.ref, s.kind) as n
+      select s.*, o.among, d.shown, row_number() over (order by d.sorted, o.among, d.shown, s.ref, s.kind, s.sale) as n
         from public.session_sale_scope(p_workspace_id, p_from, p_to, case when v_people then 'practitioner' end, p_filter_by, p_filter_value) s
         cross join lateral (select 'others' = any (coalesce(s.keys, '{}')) as among) o
         cross join lateral (select date_trunc('day', s.at at time zone v_zone) at time zone v_zone as day) l
         cross join lateral (select case when p_measure = 'value' then l.day else s.at end as sorted,
                                    case when p_measure = 'value' and o.among then l.day else s.at end as shown) d
        where s.measure = p_measure
-       order by d.sorted, o.among, d.shown, s.ref, s.kind offset v_after limit v_limit + 1
+       order by d.sorted, o.among, d.shown, s.ref, s.kind, s.sale offset v_after limit v_limit + 1
     )
     select jsonb_build_object('withheld', false, 'next', case when count(*) > v_limit then v_after + v_limit end,
       'rows', coalesce(jsonb_agg(jsonb_build_object('at', p.shown, 'kind', p.kind, 'amount_minor', p.amount_minor, 'currency', p.currency,
