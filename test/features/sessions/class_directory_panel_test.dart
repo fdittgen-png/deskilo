@@ -13,6 +13,7 @@ import 'package:deskilo/core/demo/routing/demo_withdrawals.dart';
 import 'package:deskilo/core/files/file_saver.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/core/ui/me_kit/me_peek.dart';
 import 'package:deskilo/features/money/providers/withdrawal_providers.dart';
 import 'package:deskilo/features/sessions/presentation/class_directory_panel.dart';
@@ -23,6 +24,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+import 'package:timezone/timezone.dart' as tz;
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
@@ -72,13 +74,13 @@ class _Directory extends Fake implements ClassDirectory {
   }
 }
 
-ClassListing _yoga({bool booked = false}) => ClassListing(
+ClassListing _yoga({bool booked = false, DateTime? start, String zone = 'America/New_York'}) => ClassListing(
   id: 'c1',
   workspace: 'ws-1',
   service: 'Yoga',
   name: 'Studio Lumière',
   teacher: 'Ana',
-  start: DateTime.utc(2026, 12, 14, 9),
+  start: start ?? DateTime.utc(2026, 12, 14, 9),
   end: DateTime.utc(2026, 12, 14, 10),
   capacity: 12,
   left: 2,
@@ -88,7 +90,7 @@ ClassListing _yoga({bool booked = false}) => ClassListing(
   serviceId: 's-yoga',
   level: 'Beginner',
   practitioner: 'p-ana',
-  timeZone: 'America/New_York',
+  timeZone: zone,
 );
 
 /// A class of its own on [day] of December 2026; [state] is how the person stands in it.
@@ -301,6 +303,19 @@ void main() {
       find.descendant(of: _key('class-offer-there'), matching: find.textContaining('04:00 – 05:00')),
       findsOneWidget,
     );
+  });
+
+  testWidgets('and say it once where both clocks read the same, whatever carried the moment', (tester) async {
+    WorkspaceTime.install('Europe/Paris');
+    addTearDown(WorkspaceTime.reset);
+    for (final start in [DateTime.utc(2026, 12, 14, 9), tz.TZDateTime.utc(2026, 12, 14, 9)]) {
+      await _open(tester, _Directory([_yoga(start: start, zone: 'Europe/Paris')]));
+      await tester.tap(_key('c1'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('10:00'), findsWidgets, reason: 'the details are open');
+      expect(_key('class-offer-there'), findsNothing, reason: '$start');
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
   });
 
   testWidgets('the classes further ahead are read as the person goes there', (tester) async {

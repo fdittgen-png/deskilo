@@ -14,6 +14,7 @@ Future<void> _pump(
   double wordsHeight = 56,
   double buttonWidth = 100,
   double? first,
+  double? least,
   double textScale = 1,
   TextDirection direction = TextDirection.ltr,
 }) async {
@@ -21,6 +22,8 @@ Future<void> _pump(
     ..physicalSize = Size(width, 600)
     ..devicePixelRatio = 1;
   addTearDown(tester.view.reset);
+  final words = LineInk(onTap: () {}, child: SizedBox(key: _words, height: wordsHeight));
+  final button = SizedBox(key: _button, width: buttonWidth, height: 48);
   await tester.pumpWidget(
     MaterialApp(
       builder: (context, child) => MediaQuery(
@@ -31,11 +34,9 @@ Future<void> _pump(
         child: Align(
           alignment: AlignmentDirectional.topStart,
           child: InkLine(
-            child: WordsAndButton(
-              first: first,
-              words: LineInk(onTap: () {}, child: SizedBox(key: _words, height: wordsHeight)),
-              button: SizedBox(key: _button, width: buttonWidth, height: 48),
-            ),
+            child: least == null
+                ? WordsAndButton(first: first, words: words, button: button)
+                : WordsAndButton(first: first, least: least, words: words, button: button),
           ),
         ),
       ),
@@ -70,6 +71,19 @@ void main() {
     expect(await below(width: 331), isTrue);
     expect(await below(width: 400), isFalse);
     expect(await below(width: 400, textScale: 1.5), isTrue);
+  });
+
+  testWidgets('a few words need less room beside their button than those of a line, and more with large letters', (
+    tester,
+  ) async {
+    Future<bool> below({required double width, double textScale = 1}) async {
+      await _pump(tester, width: width, least: 120, textScale: textScale);
+      return tester.getRect(find.byKey(_button)).top >= tester.getRect(find.byKey(_words)).bottom;
+    }
+
+    expect(await below(width: 220), isFalse, reason: '120 for the words');
+    expect(await below(width: 219), isTrue);
+    expect(await below(width: 220, textScale: 1.5), isTrue);
   });
 
   testWidgets('words that go on far below keep the button beside their first part', (tester) async {

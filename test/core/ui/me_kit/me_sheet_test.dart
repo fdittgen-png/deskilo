@@ -30,11 +30,24 @@ Future<void> _ask(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+/// What lies over the page under the panel that opened last.
+Color? _overThePage(WidgetTester tester) => tester.widgetList<ModalBarrier>(find.byType(ModalBarrier)).last.color;
+
 void main() {
   for (final (name, show) in [
     ('a look at one thing', (BuildContext context) => MePeek.show<int>(context, builder: (_) => _content)),
     ('a sheet', (BuildContext context) => showAppSheet<int>(context: context, builder: (_) => _content)),
   ]) {
+    testWidgets('$name lays the light veil over the page at the desk, and a tap on it puts it away', (tester) async {
+      await pumpInMe(tester, width: 1440, height: 900, opener('ask', show));
+      await _ask(tester);
+      expect(_overThePage(tester), MeTokens.veil);
+      await tester.tapAt(const Offset(200, 450));
+      await tester.pumpAndSettle();
+      expect(find.byType(MeSheet), findsNothing);
+      expect(find.text('ask').hitTestable(), findsOneWidget);
+    });
+
     testWidgets('$name opens at the end edge at the desk, 380 wide, with the page beside it', (tester) async {
       await pumpInMe(tester, width: 1440, height: 900, opener('ask', show));
       await _ask(tester);
@@ -60,8 +73,31 @@ void main() {
     });
   }
 
+  testWidgets('the panel itself answers what it is closed with', (tester) async {
+    final answers = <int?>[];
+    await pumpInMe(
+      tester,
+      width: 1440,
+      height: 900,
+      opener(
+        'ask',
+        (context) async => answers.add(
+          await showMeSidePanel<int>(
+            context,
+            builder: (panel) => TextButton(onPressed: () => Navigator.of(panel).pop(7), child: const Text('seven')),
+          ),
+        ),
+      ),
+    );
+    await _ask(tester);
+    expect(_overThePage(tester), MeTokens.veil);
+    await tester.tap(find.text('seven'));
+    await tester.pumpAndSettle();
+    expect(answers, [7]);
+    expect(find.byType(MeSidePanel), findsNothing);
+  });
+
   testWidgets('what a panel opens covers it: as wide, and nothing more is laid over the page', (tester) async {
-    Color? over() => tester.widgetList<ModalBarrier>(find.byType(ModalBarrier)).last.color;
     late BuildContext form;
     await pumpInMe(
       tester,
@@ -83,11 +119,11 @@ void main() {
     );
     await _ask(tester);
     final under = tester.getRect(find.byType(MeSidePanel));
-    expect(over(), MeTokens.veil);
+    expect(_overThePage(tester), MeTokens.veil);
     unawaited(showAppSheet<int>(context: form, builder: (_) => _content));
     await tester.pumpAndSettle();
     expect(tester.getRect(find.byType(MeSidePanel).last), under);
-    expect(over(), isNull);
+    expect(_overThePage(tester), isNull);
   });
 
   testWidgets('on a phone a sheet lies over the bar at the foot of the page', (tester) async {

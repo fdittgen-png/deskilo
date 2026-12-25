@@ -14,5 +14,7 @@
     "lib/features/me/presentation/visibility_editing.dart::showAppDialog>AboutMeDialog": 1,
     "lib/features/me/presentation/visibility_flow.dart::showAppDialog>inline": 2
   },
-  "excluded": {}
+  "excluded": {
+    "lib/features/me/presentation/visibility_editing.dart::showTask>AboutMeSheet": "opened from the line of the profession: test/features/me/visibility_card_test.dart writes both lines and saves them"
+  }
 }

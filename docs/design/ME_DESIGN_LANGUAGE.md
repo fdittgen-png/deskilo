@@ -96,7 +96,9 @@ A line that is not needed is left out; none is moved. A thin line under the head
 
 ### The panel
 
-What opens over a page opens in the same place: at the desk as a white panel at the end edge, 380 wide, with the page in sight beside it; below 840 as a sheet from below. The content is a `MeSheet` and never decides which.
+What opens over a page opens in the same place: at the desk as a white panel at the end edge, 380 wide, with the page in sight beside it; below 840 as a sheet from below. The content is a `MeSheet` and never decides which. A form that needs the room is 480 wide.
+
+The page under a panel keeps its colours and stays readable: a light veil says that it waits, and a tap on it closes the panel. What is opened **from** a panel covers that panel exactly, as wide as it and without a second veil; ×, Esc and the way back lead to what was underneath.
 
 A dialog in the middle, no wider than 480, asks **one** thing: a question with its two answers ("Cancel this reservation?"), or one name (a group's). A choice from a list, a form, a search and a flow of steps open in the panel. A setting that a business's page asks for in a dialog is written once as a `SettingsDialog`, which is a dialog there and a panel in Me.
 
@@ -199,9 +201,9 @@ The ramp scales with the person's text size. The hours' column widens with its w
 | `e0` | none | none | the page, its entries, a white part beside a list |
 | `e1` | `0 1 2 rgba(25,26,46,.06), 0 4 12 rgba(25,26,46,.06)` | a tone | the dock, the phone's bar |
 | `e2` | `0 8 24 rgba(25,26,46,.10)` | a tone | a dragged thing, what floats over the end of a phone's list |
-| `e3` | `0 16 40 rgba(25,26,46,.16)` | a tone, over a scrim | the panel, the command bar, dialogs |
+| `e3` | `0 16 40 rgba(25,26,46,.16)` | a tone | the panel, the command bar, dialogs |
 
-In the dark theme, depth is shown by a tone, never by a shadow. No backdrop blur is used anywhere (§10.2).
+In the dark theme, depth is shown by a tone, never by a shadow. No backdrop blur is used anywhere (§10.2). A panel at the side lays the light veil (`MeTokens.veil`, 12 %) over the page; a dialog and a sheet from below ask for an answer first and dim it as the platform does.
 
 ### 5.5 Motion
 
@@ -227,7 +229,7 @@ It is said once, in the theme the Me layer wears (`meThemeFrom`, `me_theme.dart`
 | Icon button | no frame, quiet, drawn 40 and reached within 48; a tooltip names it |
 | Chip | a white pill with an edge; chosen: the accent's tint, edge and words. No tick: the colour, the weight and the semantics say it |
 | Field | a frame on white, radius 12, its label on the edge; focused: the accent, 2 px. A search is a filled pill |
-| Menu | white, radius 12, opens where it was asked for; the first entry has the focus, Esc closes it, the arrows walk it |
+| Menu | white, radius 12, opens where it was asked for; an entry that does something has its sign, one that chooses has the tick at what holds; the first entry has the focus, Esc closes it, the arrows walk it |
 | Dialog | white, radius 28, at most 480: a question and its two answers, or one name (§4) |
 | Badge | the accent, a number |
 | Progress | a thin line under the head while something is read again; a sign that fades in where nothing has been read yet, so a quick answer never flashes |
@@ -299,6 +301,7 @@ Every drag shows where it will land before it is dropped, and Esc cancels it.
 - What only the person sees is done at once and offers *Undo* (put aside, hide, pin). What others see, or what costs money, is asked first, and the question names the thing: "Cancel P2 on Wednesday?".
 - A failure is said where the act was made, on the entry or in the panel, with its cause and the way to do it again. The rest of the page stays as it was.
 - While an act is on its way its button is closed. Nothing is sent twice.
+- What was done is said in a notice at the foot of the page. It stands above the bar of acts and moves up when such a bar comes in: it never lies over a button.
 
 ### 7.4 Empty, being read, failed
 - **Nothing here** (`MeNothing`): a sign, one sentence, one act. A list that is only empty because it is narrowed says that, and offers to show everything.

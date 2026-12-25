@@ -58,6 +58,13 @@ void main() {
     expect(find.byKey(const ValueKey('finances-invoice-b')), findsNothing);
   });
 
+  testWidgets('a link to another business narrows the page that stands open to that one', (tester) async {
+    await show(tester, _two(), workspaceId: 'ws-Office B');
+    await show(tester, _two(), workspaceId: 'ws-Office A');
+    expect(find.byKey(const ValueKey('finances-invoice-a')), findsOneWidget);
+    expect(find.byKey(const ValueKey('finances-invoice-b')), findsNothing);
+  });
+
   testWidgets('with one workspace only there is no filter to show', (
     tester,
   ) async {

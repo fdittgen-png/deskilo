@@ -7,6 +7,7 @@
 // asked and the list re-reads; a refusal is said where it was asked, with
 // the way to ask again; a declined visit offers no cancel.
 import 'package:deskilo/features/visits/domain/guest_participation.dart';
+import 'package:deskilo/features/visits/presentation/my_visit_sheet.dart';
 import 'package:deskilo/features/visits/presentation/my_visits_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -94,7 +95,7 @@ void main() {
     await tester.tap(_key('me-visit-sheet-close'));
     await tester.pumpAndSettle();
     await _see(tester, 'v-2');
-    expect(_key('me-visit-sheet'), findsOneWidget);
+    expect(find.byType(MyVisitSheet), findsOneWidget);
     expect(_key('me-visit-cancel-v-2'), findsNothing, reason: 'a declined visit has nothing left to cancel');
   });
 

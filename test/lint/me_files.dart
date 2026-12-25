@@ -67,6 +67,7 @@ const List<String> meHanded = [
   'lib/features/sessions/presentation/my_session_list_row.dart',
   'lib/features/sessions/presentation/my_sessions_list_section.dart',
   'lib/features/sessions/presentation/session_course_entry.dart',
+  'lib/features/visits/presentation/my_visit_sheet.dart',
   'lib/features/visits/presentation/my_visits_section.dart',
   // my places as this installation manages them
   'lib/features/profile/presentation/widgets/workspace_owners_sheet.dart',
@@ -86,6 +87,7 @@ const List<String> meShared = [
   'lib/core/ui/kit/page_bar.dart',
   'lib/core/ui/kit/sectioned_page.dart',
   'lib/core/ui/row_sign.dart',
+  'lib/core/ui/settings_dialog.dart',
   'lib/features/profile/presentation/screens/personal_info_screen.dart',
   'lib/features/profile/presentation/screens/profiles_screen.dart',
   'lib/features/profile/presentation/screens/settings_screen.dart',

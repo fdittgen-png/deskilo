@@ -32,14 +32,25 @@ const _b = MyReservationsSource(installationId: 'inst-b', workspaceIds: ['ws-2']
 
 const _limits = MyReservationsLimits(windowDays: 7, maxDays: 60, concurrency: 4, timeout: Duration(seconds: 12));
 
-/// No place bookings on any host: the list holds the classes only.
+/// No place bookings on any host: the list holds the classes only. With [more] the first host says that it has further ones.
 class _NoPlaces implements MyReservationsRepository, MyReservationActions {
+  _NoPlaces({this.more = false});
+
+  final bool more;
+
   @override
   Future<MyReservationsLimits> limits() async => _limits;
 
   @override
-  Future<MyReservationsPage> page(MyReservationsSource source, MyReservationsQuery query) async =>
-      MyReservationsPage(source: source.installationId, items: const [], next: null, hasMore: false);
+  Future<MyReservationsPage> page(MyReservationsSource source, MyReservationsQuery query) async {
+    final further = more && source == _a && query.after == null;
+    return MyReservationsPage(
+      source: source.installationId,
+      items: const [],
+      next: further ? MyReservationsCursor(afterStart: kTestNow, afterId: 'r') : null,
+      hasMore: further,
+    );
+  }
 
   @override
   Future<MyReservationItem> view(MyReservationsSource source, MyReservationItem item) async => item;
@@ -137,10 +148,10 @@ MySessionItem _class(
 
 Finder _key(String key) => find.byKey(ValueKey(key));
 
-Future<(_Host, List<String>)> _pump(WidgetTester tester, _Classes classes) async {
+Future<(_Host, List<String>)> _pump(WidgetTester tester, _Classes classes, {bool morePlaces = false}) async {
   final host = _Host();
   final hosts = <String>[];
-  final places = _NoPlaces();
+  final places = _NoPlaces(more: morePlaces);
   final router = await pumpMeApp(
     tester,
     workspace: twoSpaces(),
@@ -284,6 +295,22 @@ void main() {
 
     await _tap(tester, 'my-reservations-tab-past');
     expect(_stands(tester, 'inst-a-came'), 'Attended');
+  });
+
+  testWidgets('further places are asked for above the classes: what comes stands where it was asked', (tester) async {
+    await _pump(
+      tester,
+      _Classes({
+        'inst-a': [_class('b', SessionBookingState.booked)],
+      }),
+      morePlaces: true,
+    );
+    final more = _key('my-reservations-load-more');
+    expect(more, findsOneWidget);
+    expect(tester.getRect(more).bottom, lessThanOrEqualTo(tester.getRect(_key('my-sessions-list')).top));
+    await _tap(tester, 'my-reservations-load-more');
+    expect(more, findsNothing);
+    expect(_key('my-sessions-list'), findsOneWidget);
   });
 
   testWidgets('a host whose classes could not be read says so beside the others, with Try again', (tester) async {

@@ -16,5 +16,8 @@
     "lib/features/profile/presentation/widgets/rights_requests_tile.dart::showTask>_RightsRequestsSheet": 1,
     "lib/features/profile/presentation/widgets/workspace_owners_sheet.dart::showAppSheet>inline": 1
   },
-  "excluded": {}
+  "excluded": {
+    "lib/features/profile/presentation/widgets/account_settings_tiles.dart::showSettingsDialog>inline": "the language, the theme and the navigation, opened from their rows: language_selection_test.dart, theme_selection_test.dart and navigation_selection_test.dart in test/features/profile choose in each",
+    "lib/features/profile/presentation/widgets/workspace_owners_sheet.dart::showAppSheet>_OwnersSheet": "opened from a business of the installation: test/features/profile/platform_owner_screen_test.dart reads the owners, copies an address and puts it away"
+  }
 }

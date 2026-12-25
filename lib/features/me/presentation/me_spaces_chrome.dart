@@ -185,11 +185,13 @@ class MeGroupHeader extends StatelessWidget {
                 MeMenuEntry(
                   key: ValueKey('me-group-rename-$id'),
                   value: _GroupAction.rename,
+                  icon: Icons.edit_outlined,
                   child: Text(l10n.meGroupRename),
                 ),
                 MeMenuEntry(
                   key: ValueKey('me-group-delete-$id'),
                   value: _GroupAction.delete,
+                  icon: Icons.delete_outline,
                   child: Text(l10n.meGroupDelete),
                 ),
               ],

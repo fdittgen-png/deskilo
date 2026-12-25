@@ -13,6 +13,7 @@
   },
   "excluded": {
     "lib/core/ui/board/board_ask.dart::showAppDialog>inline": "asked by moveBooking once a booking is carried elsewhere: test/app/calendar/places_calendar_test.dart leaves it and answers it",
-    "lib/core/ui/board/board_filters.dart::showTask>inline": "the filters of each board, opened by their button: test/app/calendar/places_calendar_test.dart, my_calendar_test.dart and classes_calendar_test.dart choose in them"
+    "lib/core/ui/board/board_filters.dart::showTask>inline": "the filters of each board, opened by their button: test/app/calendar/places_calendar_test.dart, my_calendar_test.dart and classes_calendar_test.dart choose in them",
+    "lib/core/ui/me_kit/me_command_bar.dart::showAppDialog>inline": "opened by Ctrl K: test/features/me/me_keyboard_test.dart searches in it, opens a day and a page from it and puts it away"
   }
 }

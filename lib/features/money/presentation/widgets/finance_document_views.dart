@@ -243,12 +243,14 @@ class FinanceDocumentEntry extends ConsumerWidget {
           MeMenuEntry<VoidCallback>(
             key: ValueKey('finances-pay-$id'),
             value: () => acts.pay(alone),
+            icon: Icons.payments_outlined,
             enabled: !acts.busy,
             child: Text(l10n.meNeedsVerbPay),
           ),
         MeMenuEntry<VoidCallback>(
           key: ValueKey('finances-declare-$id'),
           value: () => acts.declare(alone),
+          icon: Icons.check_circle_outline,
           enabled: !acts.busy,
           child: Text(l10n.financesIHavePaid),
         ),
@@ -258,6 +260,7 @@ class FinanceDocumentEntry extends ConsumerWidget {
         MeMenuEntry<VoidCallback>(
           key: ValueKey('finances-group-$id'),
           value: () => showInvoiceGroupSheet(context, invoice, groupRef),
+          icon: Icons.folder_outlined,
           startsGroup: selectable,
           child: Text(l10n.financesGroupAdd),
         ),
@@ -265,6 +268,7 @@ class FinanceDocumentEntry extends ConsumerWidget {
         MeMenuEntry<VoidCallback>(
           key: ValueKey('finances-export-$id'),
           value: () => acts.export(invoice),
+          icon: Icons.download_outlined,
           startsGroup: selectable && groupRef == null,
           child: Text(l10n.financesExportDocument),
         ),

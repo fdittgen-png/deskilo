@@ -73,8 +73,8 @@ class _DirectoryMapState extends ConsumerState<DirectoryMap>
   static const _pinWidth = 132.0, _targetWidth = 168.0;
 
   /// Room around all the places in view: a pin stands over its place with
-  /// half of its width on either side.
-  static const _around = EdgeInsets.fromLTRB(_pinWidth / 2, 64, _pinWidth / 2, 32);
+  /// half of its width on either side, and never under the camera buttons.
+  static const _around = EdgeInsets.fromLTRB(_pinWidth / 2, 64, _pinWidth / 2 + _clearOfControls, 32);
 
   int _tileFailures = 0;
   bool _tilesFailed = false;
