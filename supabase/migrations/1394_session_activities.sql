@@ -1510,4 +1510,4 @@ insert into public.export_tables (table_name, required_permission) values
 ('session_practitioner_engagement_hours', 'manageServices');
 -- END EXPORT TABLE ROWS
 
-select public.set_deskilo_schema_version(1393);
+select public.set_deskilo_schema_version(1394);
