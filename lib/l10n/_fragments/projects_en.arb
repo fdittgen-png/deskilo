@@ -471,6 +471,26 @@
   "@projectsLeadGone": {
     "description": "Under the field \"Lead\" of a project: the chosen member left meanwhile"
   },
+  "projectsFieldWorker": "Who does it",
+  "@projectsFieldWorker": {
+    "description": "Field on the form of time and of a scheduled event: the member who does the work"
+  },
+  "projectsWorkerGone": "This person is no longer active here. Choose someone else.",
+  "@projectsWorkerGone": {
+    "description": "Under the field \"Who does it\": the chosen member left meanwhile"
+  },
+  "projectsChooseMember": "Select a member",
+  "@projectsChooseMember": {
+    "description": "Under the list of members when somebody is put on a project's team and nobody was chosen"
+  },
+  "projectsStartOptional": "Start time (optional)",
+  "@projectsStartOptional": {
+    "description": "Button choosing the start time of a scheduled event that may have none"
+  },
+  "projectsStartRemove": "Remove the start time",
+  "@projectsStartRemove": {
+    "description": "Symbol beside a chosen start time that takes it away again"
+  },
   "projectsSupplyUnknown": "Choose one of the two kinds of service.",
   "@projectsSupplyUnknown": {
     "description": "Under the field \"Kind of service\" of a project: the server does not know the choice"

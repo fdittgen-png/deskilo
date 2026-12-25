@@ -63994,6 +63994,12 @@ abstract class AppLocalizations {
   /// **'Select a customer'**
   String get projectsChooseCustomer;
 
+  /// Under the list of members when somebody is put on a project's team and nobody was chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Select a member'**
+  String get projectsChooseMember;
+
   /// Shown under the project picker of an event when none is chosen.
   ///
   /// In en, this message translates to:
@@ -64263,6 +64269,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Work type'**
   String get projectsFieldWorkType;
+
+  /// Field on the form of time and of a scheduled event: the member who does the work
+  ///
+  /// In en, this message translates to:
+  /// **'Who does it'**
+  String get projectsFieldWorker;
 
   /// Shown on a project's page when the project it names is not among the business's projects.
   ///
@@ -64551,6 +64563,18 @@ abstract class AppLocalizations {
   /// **'Show on calendar (optional)'**
   String get projectsShowOnCalendar;
 
+  /// Button choosing the start time of a scheduled event that may have none
+  ///
+  /// In en, this message translates to:
+  /// **'Start time (optional)'**
+  String get projectsStartOptional;
+
+  /// Symbol beside a chosen start time that takes it away again
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the start time'**
+  String get projectsStartRemove;
+
   /// State of a project that has not begun.
   ///
   /// In en, this message translates to:
@@ -64670,6 +64694,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a positive whole number'**
   String get projectsWholeNumber;
+
+  /// Under the field "Who does it": the chosen member left meanwhile
+  ///
+  /// In en, this message translates to:
+  /// **'This person is no longer active here. Choose someone else.'**
+  String get projectsWorkerGone;
 
   /// #1307 S4 provenance chip
   ///

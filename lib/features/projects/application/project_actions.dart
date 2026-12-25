@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // What a person does with the projects of a workspace: file or change a
-// project, file an entry, turn an event into time, say who does an event and that it is done, bill an entry, remove it, open its draft, invoice the project.
-// Each is the server's decision; a refusal is thrown to the caller.
+// project, file an entry, turn an event into time, say who does an event and
+// that it is done, bill an entry, remove it, open its draft, invoice the
+// project. Each is the server's decision; a refusal is thrown to the caller.
 import '../data/project_repository.dart';
 import '../domain/project.dart';
 import '../domain/project_draft.dart';

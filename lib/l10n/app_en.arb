@@ -54921,6 +54921,10 @@
   "@projectsChooseCustomer": {
     "description": "Shown under the customer picker of a project when none is chosen."
   },
+  "projectsChooseMember": "Select a member",
+  "@projectsChooseMember": {
+    "description": "Under the list of members when somebody is put on a project's team and nobody was chosen"
+  },
   "projectsChooseProject": "Select a project",
   "@projectsChooseProject": {
     "description": "Shown under the project picker of an event when none is chosen."
@@ -55176,6 +55180,10 @@
   "projectsFieldWorkType": "Work type",
   "@projectsFieldWorkType": {
     "description": "Label of the field naming the kind of work of billable time."
+  },
+  "projectsFieldWorker": "Who does it",
+  "@projectsFieldWorker": {
+    "description": "Field on the form of time and of a scheduled event: the member who does the work"
   },
   "projectsGone": "This project no longer exists.",
   "@projectsGone": {
@@ -55449,6 +55457,14 @@
   "@projectsShowOnCalendar": {
     "description": "Button choosing the optional start time that shows billable time on the calendar."
   },
+  "projectsStartOptional": "Start time (optional)",
+  "@projectsStartOptional": {
+    "description": "Button choosing the start time of a scheduled event that may have none"
+  },
+  "projectsStartRemove": "Remove the start time",
+  "@projectsStartRemove": {
+    "description": "Symbol beside a chosen start time that takes it away again"
+  },
   "projectsStartsOn": "Starts on {day}",
   "@projectsStartsOn": {
     "description": "State of a project that has not begun.",
@@ -55554,6 +55570,10 @@
   "projectsWholeNumber": "Enter a positive whole number",
   "@projectsWholeNumber": {
     "description": "The problem under a number that must be whole"
+  },
+  "projectsWorkerGone": "This person is no longer active here. Choose someone else.",
+  "@projectsWorkerGone": {
+    "description": "Under the field \"Who does it\": the chosen member left meanwhile"
   },
   "provenanceFromTemplate": "From template «{name}»",
   "@provenanceFromTemplate": {

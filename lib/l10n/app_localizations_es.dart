@@ -41668,6 +41668,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectsChooseCustomer => 'Seleccione un cliente';
 
   @override
+  String get projectsChooseMember => 'Seleccione un miembro';
+
+  @override
   String get projectsChooseProject => 'Seleccione un proyecto';
 
   @override
@@ -41840,6 +41843,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get projectsFieldWorkType => 'Tipo de trabajo';
+
+  @override
+  String get projectsFieldWorker => 'Quién lo hace';
 
   @override
   String get projectsGone => 'Este proyecto ya no existe.';
@@ -42023,6 +42029,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectsShowOnCalendar => 'Mostrar en el calendario (opcional)';
 
   @override
+  String get projectsStartOptional => 'Hora de inicio (opcional)';
+
+  @override
+  String get projectsStartRemove => 'Quitar la hora de inicio';
+
+  @override
   String projectsStartsOn(String day) {
     return 'Empieza el $day';
   }
@@ -42105,6 +42117,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get projectsWholeNumber => 'Introduzca un número entero positivo';
+
+  @override
+  String get projectsWorkerGone =>
+      'Esta persona ya no está activa aquí. Elija a otra.';
 
   @override
   String provenanceFromTemplate(String name) {

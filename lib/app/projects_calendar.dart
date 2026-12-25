@@ -54,8 +54,8 @@ void _retry(WidgetRef ref) => ref
   ..invalidate(workspaceMembersProvider);
 
 /// The entries of [book] dated in `[from, to)` (with [worker], those that member does; with [recordedBy], those that
-/// account recorded), as calendar items of the projects' kind: the entry's label (else its project's title), its project beside it, its time span, and its
-/// project's record to open.
+/// account recorded), as calendar items of the projects' kind: the entry's label (else its project's title), its project
+/// beside it, its time span, and its project's record to open.
 @visibleForTesting
 List<CalendarItem> projectCalendarItems(
   ProjectBook book,

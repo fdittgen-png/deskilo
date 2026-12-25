@@ -26,6 +26,7 @@ import 'project_contacts.dart';
 import 'project_editor_fields.dart';
 import 'project_editor_state.dart';
 import 'project_words.dart';
+import 'project_worker_choice.dart';
 
 export 'project_editor_state.dart' show ProjectEditorRequest, ProjectEditorScope;
 
@@ -52,6 +53,7 @@ Future<bool> openProjectEditor(
           final all? => offeredContacts(all, held: editor.held?.customer).keys.toSet(),
           null => null,
         },
+        worker: _workerOf(ref, editor),
       ),
       onSubmit: () => _file(ref, editor),
       refusedFields: () => editor.refused,
@@ -68,6 +70,14 @@ Future<bool> openProjectEditor(
   });
 }
 
+/// What the form of [editor] shows now of who does the entry; null for a kind nobody is asked for.
+ProjectWorkerOffer? _workerOf(WidgetRef ref, ProjectEditorState editor) => switch (editor.kind) {
+  ProjectKind.time ||
+  ProjectKind.event ||
+  ProjectKind.partner => ProjectWorkerOffer(editor, ref.read(projectPeopleProvider)),
+  _ => null,
+};
+
 /// Files what [editor] holds. Null once it is filed and the page reads the new book; else what to say in the form.
 Future<String?> _file(WidgetRef ref, ProjectEditorState editor) async {
   final l10n = ref.context.l10n;
@@ -77,6 +87,7 @@ Future<String?> _file(WidgetRef ref, ProjectEditorState editor) async {
   }
   final repo = ref.read(projectActionsProvider);
   final isNew = r.project == null;
+  final worker = _workerOf(ref, editor);
   editor
     ..refused = const {}
     ..alsoChanged = const {};
@@ -87,7 +98,8 @@ Future<String?> _file(WidgetRef ref, ProjectEditorState editor) async {
     requestId: isNew ? r.id : null,
     saves: SavedTables(ref, [if (r.kind == ProjectKind.project) 'freelance_projects' else 'project_entries']),
     problem: (e) {
-      editor.refused = editor.refusalAt(l10n, entriesOutsideProject(e) == null ? projectRefusalOf(e) : null);
+      final refusal = entriesOutsideProject(e) == null ? projectRefusalOf(e) : null;
+      editor.refused = editor.refusalAt(l10n, refusal, worker: worker);
       if (projectEventChanged(e)) unawaited(savedTo(ref, const ['project_entries']));
       return _problem(l10n, e);
     },
@@ -98,8 +110,8 @@ Future<String?> _file(WidgetRef ref, ProjectEditorState editor) async {
         }(),
         null => repo.create(r.workspaceId, editor.projectDraft(), editor.filing),
       },
-      _ when r.event != null => repo.convert(r.workspaceId, editor.entryDraft()),
-      _ => repo.add(r.workspaceId, editor.entryDraft(), editor.filing),
+      _ when r.event != null => repo.convert(r.workspaceId, editor.entryDraft(worker)),
+      _ => repo.add(r.workspaceId, editor.entryDraft(worker), editor.filing),
     },
   );
   if (problem != null || editor.alsoChanged.isEmpty) return problem;

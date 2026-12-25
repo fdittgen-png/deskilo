@@ -20,6 +20,7 @@ import '../domain/project_draft.dart';
 import '../domain/project_rules.dart';
 import '../domain/project_time.dart';
 import 'project_words.dart';
+import 'project_worker_choice.dart';
 
 /// The keys of the editor's fields, under which each one's problem is said.
 abstract final class ProjectField {
@@ -27,7 +28,7 @@ abstract final class ProjectField {
   static const start = 'start', end = 'end';
   static const budget = 'budget', duration = 'duration', hours = 'hours', project = 'project';
   static const minutes = 'minutes', at = 'at', sell = 'sell';
-  static const supplier = 'supplier', cost = 'cost';
+  static const supplier = 'supplier', cost = 'cost', worker = 'worker';
   static const lead = 'lead', costBudget = 'cost-budget', supply = 'supply', vatRate = 'vat-rate';
 }
 
@@ -120,6 +121,12 @@ class ProjectEditorState {
   TimeOfDay? at;
   String? project, supplier, customer;
 
+  /// Who does the entry, once somebody was chosen; before that the form starts as [ProjectWorkerOffer] says.
+  ProjectDoer? doer;
+
+  /// Whether a member joins the team (true) or a supplier, once that was chosen.
+  bool? byMember;
+
   /// A project's service category, picked: its id and its label.
   ({String id, String label})? category;
 
@@ -174,6 +181,9 @@ class ProjectEditorState {
 
   /// Whether the server keeps who leads a project, its kind of service, its VAT rate and its cost budget.
   bool get keepsFacts => request.scope.book.keepsFacts;
+
+  /// Whether the server says who does what: the form then asks it, and an event may have no hour.
+  bool get knowsTeam => request.scope.book.knowsTeam;
 
   /// Whether the project holds another kind of service or VAT rate than the usual one.
   bool get taxedApart => supply != ProjectSupply.general || vatRateId != null;
@@ -262,17 +272,18 @@ class ProjectEditorState {
     null => null,
   };
 
-  /// An event needs a start; a start must exist on that day in the zone.
+  /// An event needs a start where the server does not know one without; a start must exist on that day in the zone.
   bool get timeValid {
     final s = start;
-    if (s == null) return kind != ProjectKind.event;
+    if (s == null) return kind != ProjectKind.event || knowsTeam;
     final t = at!;
     return projectWall(calendar, s) == DateTime(day.year, day.month, day.day, t.hour, t.minute);
   }
 
   /// The problem of every shown field, by its key. [customers] are the ids offered, once they were read: a customer archived
-  /// while the form was open is chosen again.
-  FieldErrors problems(AppLocalizations l10n, {Set<String>? customers}) {
+  /// while the form was open is chosen again. [worker] is what the form asks of who does the entry, null for a kind nobody
+  /// is asked for.
+  FieldErrors problems(AppLocalizations l10n, {Set<String>? customers, ProjectWorkerOffer? worker}) {
     final errors = <String, String>{};
     void check(String key, {bool optional = false, bool whole = false, int? decimals}) {
       final problem = projectFieldProblem(fields[key].text, optional: optional, whole: whole, decimals: decimals);
@@ -307,19 +318,29 @@ class ProjectEditorState {
       errors[ProjectField.minutes] = l10n.projectsTimeUnread;
     }
     if (sold) check(ProjectField.sell, decimals: decimals);
-    // a cost is somebody's: the person's own work has none
-    if (supplier == null && (kind == ProjectKind.partner || costed && (!sold || _amount(ProjectField.cost) != null))) {
-      errors[ProjectField.supplier] = l10n.projectsChooseSupplier;
-    }
+    errors.addAll(_nobodyChosen(l10n, worker));
     if (costed) check(ProjectField.cost, optional: supplier == null, decimals: decimals);
     if (!timeValid) errors[ProjectField.at] = l10n.projectsTimeInvalid;
     return errors;
   }
 
-  /// The field [refusal] is about and what to say under it; empty when the form shows no such field.
-  FieldErrors refusalAt(AppLocalizations l10n, ProjectRefusal? refusal) {
+  /// The member or the supplier the entry still needs, as [worker] says which of the two joins the team; empty when it needs
+  /// none.
+  FieldErrors _nobodyChosen(AppLocalizations l10n, ProjectWorkerOffer? worker) {
+    if (worker != null && worker.byMember) {
+      return worker.doer == null ? {ProjectField.worker: l10n.projectsChooseMember} : const {};
+    }
+    // a cost is somebody's: the person's own work has none
+    final needed = kind == ProjectKind.partner || costed && (!sold || _amount(ProjectField.cost) != null);
+    return supplier == null && needed ? {ProjectField.supplier: l10n.projectsChooseSupplier} : const {};
+  }
+
+  /// The field [refusal] is about and what to say under it; empty when the form shows no such field, as [worker] says it
+  /// of who does the entry.
+  FieldErrors refusalAt(AppLocalizations l10n, ProjectRefusal? refusal, {ProjectWorkerOffer? worker}) {
     final key = _fieldOf[refusal?.field];
     if (refusal == null || key == null) return const {};
+    if (key == ProjectField.worker && worker?.shown != true) return const {};
     final text = _refusalText(l10n, key, refusal);
     return text == null ? const {} : {key: text};
   }
@@ -344,6 +365,7 @@ class ProjectEditorState {
     RefusedField.supply: ProjectField.supply,
     RefusedField.vatRate: ProjectField.vatRate,
     RefusedField.costBudget: ProjectField.costBudget,
+    RefusedField.worker: ProjectField.worker,
   };
 
   /// What to say of [refusal] under the field [key], in the words the form's own check uses where it has one; null for
@@ -353,6 +375,8 @@ class ProjectEditorState {
     (ProjectField.at, _) => l10n.projectsTimeInvalid,
     (ProjectField.supplier, _) => l10n.projectsChooseSupplier,
     (ProjectField.lead, _) => l10n.projectsLeadGone,
+    (ProjectField.worker, 'missing') => l10n.projectsChooseMember,
+    (ProjectField.worker, 'unknown') => l10n.projectsWorkerGone,
     (ProjectField.supply, _) => l10n.projectsSupplyUnknown,
     (ProjectField.vatRate, _) => l10n.projectsRateGone,
     (ProjectField.start, 'missing') => l10n.dateFieldRequired,
@@ -396,8 +420,9 @@ class ProjectEditorState {
     );
   }
 
-  /// The entry the fields describe.
-  ProjectEntryDraft entryDraft() => ProjectEntryDraft(
+  /// The entry the fields describe, done by who [worker] says. A supplier chosen before a member joined the team is none
+  /// of it.
+  ProjectEntryDraft entryDraft(ProjectWorkerOffer? worker) => ProjectEntryDraft(
     id: request.id,
     kind: kind,
     project: project,
@@ -405,8 +430,9 @@ class ProjectEditorState {
     day: day,
     atTime: start,
     minutes: timed ? readProjectMinutes(fields.text(ProjectField.minutes))! : 1,
-    supplier: supplier,
+    supplier: worker?.byMember ?? false ? null : supplier,
     sell: _amount(ProjectField.sell),
     costNet: supplier == null ? null : _amount(ProjectField.cost),
+    doer: worker?.doer,
   );
 }
