@@ -23,7 +23,7 @@ begin
   end if;
   return jsonb_build_object(
     'id', v_row.id, 'title', v_row.title, 'starts_at', v_row.starts_at, 'ends_at', v_row.ends_at,
-    'place', v_row.place, 'link', v_row.link, 'note', v_row.note, 'cancelled', v_row.cancelled_at is not null,
+    'place', v_row.place, 'link', v_row.link, 'note', v_row.note, 'cancelled', v_row.cancelled_at is not null, 'revision', v_row.revision,
     'mine', v_mine, 'organiser', public.me_meeting_name(v_row.organiser), 'answer', v_answer,
     'guests', case when v_mine then
         (select coalesce(jsonb_agg(jsonb_build_object('id', g.user_id, 'name', public.me_meeting_name(g.user_id),
