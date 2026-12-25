@@ -116,12 +116,12 @@ class _Workbook {
 
   static final _content = RegExp(r'<(?:\w+:)?(?:v|t)(?:\s[^>]*)?>[^<]');
 
-  /// Whether the sheet at [path] has a cell with content. One too large or too broken to tell counts as holding some:
-  /// it is only named, and naming it is what keeps a person from missing it.
+  /// Whether the sheet at [path] has a cell with content.
   bool _holdsSomething(String? path) {
     try {
       return path != null && _content.hasMatch(_parts.text(path) ?? '');
     } on Object {
+      // trace-exempt: a sheet too large or too broken to tell is only named, which keeps a person from missing it
       return true;
     }
   }
