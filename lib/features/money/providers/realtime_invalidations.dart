@@ -75,9 +75,11 @@ final moneyInvalidations = [
   // A workspaces-row change reaches the money settings derived from it.
   InvalidationContribution(
     const ['workspaces'],
-    [invoicePdfTemplateProvider, dunningRulesProvider],
+    [invoicePdfTemplateProvider, dunningRulesProvider, subscriptionLevelsProvider],
   ),
   // The tables below are not on the change feed: they serve this app's own writes (savedTo).
+  InvalidationContribution(const ['vat_rates'], [vatRatesProvider]),
+  InvalidationContribution(const ['number_sequences'], [numberSequencesProvider]),
   InvalidationContribution(const ['suppliers'], [suppliersProvider, supplierReviewsProvider, supplierBankHistoryProvider]),
   // A contract of the business shows its price, its state and its periods with the bills matched to them.
   InvalidationContribution(const ['expense_schedules'], [expenseSchedulesProvider, leaseCommitmentsProvider]),

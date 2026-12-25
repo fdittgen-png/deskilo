@@ -448,5 +448,84 @@
         "type": "int"
       }
     }
+  },
+  "biWeek": "Week {week}, {year} ({from} – {to})",
+  "@biWeek": {
+    "description": "A week as a period of the analysis: its number, its year, its first and its last day",
+    "placeholders": {
+      "week": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "biNoSameWeek": "The year before has no week 53, so there is no same week to compare with.",
+  "@biNoSameWeek": {
+    "description": "Shown when week 53 is compared with the year before"
+  },
+  "biPrintLeftOutWeek": "not in this export: it has no answer for a week. Choose a month, a quarter or a year.",
+  "@biPrintLeftOutWeek": {
+    "description": "Beside the title of a figure an export of a week leaves out"
+  },
+  "biPrintLeftOutGrouped": "not in this export: a figure in groups cannot be exported yet",
+  "@biPrintLeftOutGrouped": {
+    "description": "Beside the title of a figure in groups, which an export leaves out"
+  },
+  "biExportNotGrouped": "Not in this export: the grouping by “{dimension}”. It holds the totals only.",
+  "@biExportNotGrouped": {
+    "description": "Said in every export of an analysis that is grouped on screen",
+    "placeholders": {
+      "dimension": {
+        "type": "String"
+      }
+    }
+  },
+  "biExportScopeUnnamed": "as chosen in the report",
+  "@biExportScopeUnnamed": {
+    "description": "Stands for the value of a filter whose name the answer does not tell"
+  },
+  "biExportFailedWeek": "A week cannot be exported. Choose a month, a quarter or a year.",
+  "@biExportFailedWeek": {
+    "description": "Why an export of a week was refused"
+  },
+  "biReportWeekNotKept": "A report covers a month, a quarter or a year, not a week. Choose another period length, or save a view.",
+  "@biReportWeekNotKept": {
+    "description": "Why the analysis of a week is not saved as a report"
+  },
+  "biFilterClasses": "Filter the classes",
+  "@biFilterClasses": {
+    "description": "Title and button of the form that narrows the figures of the classes in a report"
+  },
+  "biFilterApply": "Apply the filter",
+  "@biFilterApply": {
+    "description": "Button that applies the chosen filter"
+  },
+  "biFilterChooseValue": "Choose what the filter shows.",
+  "@biFilterChooseValue": {
+    "description": "Shown when the filter is applied without a value"
+  },
+  "biFilterWhere": "Where it applies",
+  "@biFilterWhere": {
+    "description": "Field: the filter stands on this page or on the whole report"
+  },
+  "biFilterBy": "Filter by",
+  "@biFilterBy": {
+    "description": "Field: what the filter goes by, such as service or teacher"
+  },
+  "biFilterOneAtATime": "Several filters on the classes meet here, and this figure answers one at a time. Remove one to see it.",
+  "@biFilterOneAtATime": {
+    "description": "Under a figure of the classes that several filters reach, in place of its number"
+  },
+  "biFilterNotReached": "A filter of the report does not narrow this figure.",
+  "@biFilterNotReached": {
+    "description": "Under a figure that a filter of the report does not reach"
   }
 }

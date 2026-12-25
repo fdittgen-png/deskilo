@@ -15,7 +15,7 @@ import '../domain/attention.dart';
 import '../domain/business_kind.dart';
 import '../domain/business_profile.dart';
 import '../domain/member.dart';
-import '../domain/setup_status.dart';
+import '../domain/setup_guide_plan.dart';
 import '../domain/switched_off_by_kind.dart';
 import '../domain/workspace.dart';
 import '../domain/workspace_feature.dart';
@@ -25,6 +25,7 @@ import '../domain/workspace_readiness.dart';
 import 'attention_sources.dart';
 import 'business_kind_providers.dart';
 import 'local_setup_providers.dart';
+import 'settings_providers.dart';
 import 'workspace_providers.dart';
 
 /// The workspace's own sources, in the order lib/app registers them.
@@ -116,8 +117,8 @@ final _heldBackAttention = AttentionSource(
 );
 
 /// The setup a configurer still owes the space. #2867 — with the setup guide
-/// on, the steps its next milestone can take now, by the status every other
-/// reader of the guide shows (a business without places has no place step);
+/// on, the open steps before its first goal, at most two, by the plan the
+/// guide's page and its banner show, none once the goal is reached;
 /// without it, the required readiness sections someone in the business can
 /// configure — a section waiting for the operator, or one that cannot be
 /// verified or reached, is nothing anybody here can act on.
@@ -141,16 +142,20 @@ final _setupAttention = AttentionSource(
       final status = ref
           .watch(visibleSetupStatusProvider(workspaceId))
           .requireValue;
-      finished.known = status.finished;
+      final open = SetupGuidePlan.of(status).openOfGoal;
+      // Without the settings the answer is early: the app may still name a
+      // goal from the kind of business they state.
+      finished.known =
+          (status.firstGoal?.reached ?? false) ||
+          (status.finished && open.isEmpty && ref.watch(currentSettingsProvider).hasValue);
       return [
-        for (final s in status.toDo)
-          if (s.state == SetupStepState.needsConfiguration)
-            Attention(
-              kind: AttentionKind.configuration,
-              subject: s.step,
-              action: AttentionAction.setUpStep,
-              route: s.route,
-            ),
+        for (final s in open)
+          Attention(
+            kind: AttentionKind.configuration,
+            subject: s.step,
+            action: AttentionAction.setUpStep,
+            route: s.route,
+          ),
       ];
     }
     final sections = await ref.watch(

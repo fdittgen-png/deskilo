@@ -1,16 +1,4 @@
 {
-  "setupDeskProgress": "{total, plural, one{{total} step} other{{total} steps}}, {done, plural, =0{none done} one{{done} done} other{{done} done}}",
-  "@setupDeskProgress": {
-    "description": "#3629 the setup guide's steps beside a step on a large window: how many of the steps the space uses are done.",
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "setupStepLeaveTitle": "Leave this step?",
   "@setupStepLeaveTitle": {
     "description": "#3629 asked when leaving a setup step whose answers are a draft not applied yet."

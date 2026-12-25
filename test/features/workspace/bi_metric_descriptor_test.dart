@@ -78,6 +78,10 @@ void main() {
     }
   });
 
+  test('every catalogued figure has its card, so an export checks the rights of each', () {
+    expect({for (final m in biModules) m.id}, {for (final k in kpiCatalogue) k.id});
+  });
+
   test('collected is dated by the match, never by the bank', () {
     expect(
       kpiDefinitionOf('finance.collected')!.dateBasis,

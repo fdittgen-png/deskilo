@@ -51,7 +51,7 @@ GettingStartedHint? _visibleGettingStartedHint(
   final readiness = workspaceId != null &&
           (standing == MembershipStanding.owner ||
               standing == MembershipStanding.administrator)
-      ? watchWorkspaceReadiness(ref, workspaceId)
+      ? watchGuidingReadiness(ref, workspaceId)
       : null;
   final hint = chooseGettingStartedHint(facts,
       dismissed: seenKey == null || dismissed.contains(seenKey),
@@ -81,7 +81,7 @@ class ReserveHelpHost extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     // #2869 (ADR 0047 §6) — for whoever configures the space, the setup
-    // guide's banner takes the slot while a milestone is still open.
+    // guide's banner takes the slot while its first goal is still ahead.
     final standing = facts.membership.known ? facts.membership.value : null;
     if (setupResumeBannerFor(
           ref,

@@ -3,9 +3,9 @@ import 'package:deskilo/core/settings/setting_defaults.g.dart';
 import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/features/money/domain/billing_rules.dart';
 import 'package:deskilo/features/money/domain/recorded_payments.dart';
-import 'package:deskilo/features/workspace/domain/kpi_contract.dart';
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'demo_kpi_domain.dart';
 import 'demo_money.dart';
 import 'workspace_repository.dart';
 

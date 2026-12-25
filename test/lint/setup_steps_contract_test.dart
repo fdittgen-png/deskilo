@@ -8,6 +8,7 @@
 // every evidence it names.
 import 'dart:io';
 
+import 'package:deskilo/features/workspace/domain/setup_first_goal.dart';
 import 'package:deskilo/features/workspace/domain/setup_steps.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -33,6 +34,16 @@ void main() {
     expect(
       _latestDefining('setup_step_catalogue'),
       contains(setupStepCatalogueSql()),
+      reason:
+          'paste the output of dart run tool/build_setup_steps.dart '
+          'unchanged into a new migration',
+    );
+  });
+
+  test('the latest setup_goal_table() carries the app\'s first goals', () {
+    expect(
+      _latestDefining('setup_goal_table'),
+      contains(setupGoalTableSql()),
       reason:
           'paste the output of dart run tool/build_setup_steps.dart '
           'unchanged into a new migration',

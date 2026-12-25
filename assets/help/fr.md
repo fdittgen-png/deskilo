@@ -329,7 +329,7 @@ Lisez le nom, le lieu, l'activité, votre réponse sur la TVA, le plan, et les l
 
 Vous n'avez pas de code mais aimeriez trouver un espace près de chez vous. Les espaces qui publient une page figurent dans un annuaire public.
 
-![](assets/help/images/user-start-find.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-start-find.fr.b13625c10.jpg)
 
 **Étapes**
 
@@ -600,20 +600,41 @@ Vous ouvrez un espace et ne savez pas par où commencer. La carte **Premiers pas
 
 **Public:** Propriétaire
 
-Configurez votre entreprise directement dans DesKilo. Le guide de configuration s'adapte au type d'activité, aux fonctionnalités choisies et aux réglages enregistrés.
+Le guide de mise en place mène votre entreprise à son premier objectif : la première facture, la première réservation ou la première cotisation. Deux étapes au plus l’en séparent. Tout le reste peut attendre.
+
+![](assets/help/images/user-start-guide-goal.fr.b13625c10.jpg)
+
+![](assets/help/images/user-start-guide-goal--wide.fr.b13625c10.jpg)
 
 **Étapes**
 
-1. Créez ou ouvrez votre espace dans l'application.
-2. Ouvrez le guide de configuration depuis le menu de l'espace.
-3. Choisissez l'objectif qui vous concerne et passez en revue les tâches requises.
-4. Suivez l'action recommandée pour configurer les réglages concernés, puis enregistrez-les.
-5. Vérifiez l'état de préparation et résolvez les tâches bloquées ou non vérifiées avant de commencer pour de vrai.
+1. Créez ou ouvrez votre entreprise dans l’application.
+2. Ouvrez **Configurer l’espace** > **Configurer l’espace**. Le titre nomme votre premier objectif et, dessous, une ligne dit où vous en êtes : « 0 sur 2 fait ».
+3. La prochaine étape figure sur une carte. Touchez **Continuer**, remplissez la page et enregistrez.
+4. Quand la carte affiche **Valeurs habituelles**, l’application a choisi ce que prennent la plupart des entreprises de votre genre. Touchez **Garder** pour accepter, ou **Modifier** pour indiquer les vôtres.
+5. Faites l’autre étape de l’objectif. La ligne dit maintenant « 1 sur 2 fait ».
+6. Quand la carte affiche **Tout est prêt**, touchez son bouton : il ouvre une nouvelle facture, le calendrier, le plan ou les cotisations.
+
+*Le premier objectif de chaque genre d’activité*
+
+| Genre d’activité | Premier objectif | Ses étapes |
+|---|---|---|
+| **Espace de coworking** | Prenez la première réservation | **Places sur le plan** · **Tarifs et formules** |
+| **Studio** | Prenez la première réservation | **Cours et rendez-vous** · **Planning hebdomadaire** |
+| **Cabinet** · **Salon** | Prenez la première réservation | **Cours et rendez-vous** · **Intervenants et horaires** |
+| **Commerce** · **Indépendant·e** · **Entreprise de services** | Envoyez votre première facture | **Identité légale** · **Comment recevoir vos paiements** |
+| **Association** | Facturez la première cotisation | **Tarifs et formules** · **Inviter des membres** |
 
 **Bon à savoir**
 
-- La progression reflète la configuration enregistrée, pas la simple visite d'une tâche.
-- Les tâches dépendent du type d'activité, des processus activés et des droits.
+- Une étape qui en attend une autre dit laquelle. Si une fonctionnalité est désactivée, ses étapes disparaissent et l’objectif suivant qui convient à votre entreprise prend la place.
+- **Plus tard** contient les étapes qui peuvent attendre, **Fait** celles qui sont terminées. Les deux sont repliés ; le nombre après le nom dit combien il y en a.
+- Après **Garder**, **Annuler** retire votre accord jusqu’à la fermeture de l’application.
+- Une fois l’objectif atteint, le titre disparaît. Les étapes sous **Plus tard** restent là pour le jour où vous en aurez besoin.
+- Ouvrir une étape ne la termine pas. Ce que vous enregistrez, si.
+- Sous la liste, **Ce que fait votre entreprise** change les fonctionnalités que vous utilisez, et **Vérifier et ouvrir** montre ce qui est prêt, ce qui reste à faire et ce qui est public. **Réglages avancés** se trouve replié en dessous.
+- Sur un téléphone, une barre en bas ramène au guide et mène à l’étape suivante. Dans une fenêtre large, la liste reste à côté de la page de l’étape.
+- Quand vous choisissez le pays, dans **Nom, pays et fuseau horaire** ou pour une autre entreprise, une phrase dit si les factures, les factures électroniques et la déclaration de TVA y sont prêtes. **Plus** ouvre les détails.
 - Le guide de mise en place en ligne est une documentation, pas un formulaire de configuration séparé.
 
 **Voir aussi:** [Créer un espace](help:user.start.create) · [Importer l'espace (XML)](help:user.workspace.export.space-import)
@@ -1705,7 +1726,7 @@ Vous voulez savoir ce qui vous alerte, et couper les alertes sur cet appareil si
 
 Vous voulez trouver des espaces qui se publient, et écrire à leurs hôtes.
 
-![](assets/help/images/user-collaborate-discover.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-collaborate-discover.fr.b52c27427.jpg)
 
 **Étapes**
 
@@ -6561,6 +6582,7 @@ Vous voulez vos chiffres dans un tableur pour votre propre analyse.
 **Bon à savoir**
 
 - Il arrive sous forme d'un seul ZIP : un classeur avec un onglet pour les réservations, les paiements, les factures, les membres et le plan, un manifeste qui compte les lignes, et les fichiers stockés de l'espace.
+- L'original de chaque facture électronique reçue se trouve inchangé, en XML ou en PDF, dans le dossier **e-invoices-received** du ZIP. Si l'un d'eux n'a pas pu être lu, le fichier **manifest.json** le nomme et dit pourquoi.
 - Il faut la fonctionnalité **Export des données (Excel)** et l'autorisation d'exporter les données. C'est un export seulement : rien ne le relit.
 
 **Voir aussi:** [Exporter l'espace (XML)](help:user.workspace.export.space-xml)
@@ -7878,7 +7900,7 @@ Vous voulez que chaque facture fournisseur approuvée compte dans la déclaratio
 
 Vous indiquez à DesKilo où déposer vos factures sous forme de fichiers lisibles par une machine.
 
-![](assets/help/images/user-money-einvoice-overview--f.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-overview--f.fr.bf4131303.jpg)
 
 **Étapes**
 
@@ -7902,7 +7924,7 @@ Vous indiquez à DesKilo où déposer vos factures sous forme de fichiers lisibl
 
 L'adresse à laquelle votre plateforme reçoit les factures.
 
-![](assets/help/images/user-money-einvoice-endpoint--f.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-endpoint--f.fr.bf4131303.jpg)
 
 **Étapes**
 
@@ -7922,7 +7944,7 @@ L'adresse à laquelle votre plateforme reçoit les factures.
 
 Le secret qui prouve à la plateforme que l'envoi vient bien de vous.
 
-![](assets/help/images/user-money-einvoice-token--f.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-token--f.fr.bf4131303.jpg)
 
 **Étapes**
 
@@ -7943,7 +7965,7 @@ Le secret qui prouve à la plateforme que l'envoi vient bien de vous.
 
 Le nom de l'en-tête qui porte le jeton.
 
-![](assets/help/images/user-money-einvoice-auth-header--f.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-auth-header--f.fr.bf4131303.jpg)
 
 **Étapes**
 
@@ -7963,7 +7985,7 @@ Le nom de l'en-tête qui porte le jeton.
 
 Le nom du champ de formulaire qui porte le fichier de la facture.
 
-![](assets/help/images/user-money-einvoice-file-field--f.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-file-field--f.fr.bf4131303.jpg)
 
 **Étapes**
 
@@ -7983,7 +8005,7 @@ Le nom du champ de formulaire qui porte le fichier de la facture.
 
 Votre client peut recevoir ses factures ailleurs que sur une plateforme gouvernementale : son propre point d'accès Peppol, un portail ou un service de dépôt convenu.
 
-![](assets/help/images/user-money-einvoice-customer-delivery--f.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-customer-delivery--f.fr.bf4131303.jpg)
 
 **Étapes**
 
@@ -8003,7 +8025,7 @@ Votre client peut recevoir ses factures ailleurs que sur une plateforme gouverne
 
 Vous voulez faire une répétition avant d'envoyer de vraies factures.
 
-![](assets/help/images/user-money-einvoice-uat--f.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-uat--f.fr.bf4131303.jpg)
 
 **Étapes**
 
@@ -8024,7 +8046,7 @@ Vous voulez faire une répétition avant d'envoyer de vraies factures.
 
 Un second point de terminaison de test, pour le développement.
 
-![](assets/help/images/user-money-einvoice-dev--f.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-dev--f.fr.bf4131303.jpg)
 
 **Étapes**
 
@@ -8065,6 +8087,8 @@ Vous voulez remettre une facture émise sous sa forme lisible par une machine.
 
 Vous connectez votre plateforme française une seule fois. Ensuite, les factures électroniques de vos fournisseurs arrivent d'elles-mêmes dans DesKilo.
 
+![](assets/help/images/user-money-einvoice-receive--f.fr.bf4131303.jpg)
+
 **Étapes**
 
 1. Ouvrez [Plateforme de facturation électronique](app:/einvoice-config) et choisissez **Plateforme agréée (PA)** sous **Canal**.
@@ -8087,17 +8111,21 @@ Vous connectez votre plateforme française une seule fois. Ensuite, les factures
 
 Vous trouvez les factures électroniques de vos fournisseurs au même endroit et décidez de chacune.
 
+![](assets/help/images/user-money-einvoice-received--f.fr.bf4131303.jpg)
+
 **Étapes**
 
 1. Ouvrez **Factures électroniques reçues** depuis [Comptabilité et TVA](app:/money/accounting), ou touchez la ligne sur les factures électroniques des fournisseurs dans **Ce qui vous attend**. Si vous vous occupez aussi des connexions, la page s'appelle **Plateforme de facturation électronique** et les factures se trouvent sous les réglages.
 2. Regardez sous **Factures fournisseurs**. Ce que votre plateforme a remis est lu à l'ouverture de la page et s'y trouve avec la mention **À traiter**. Rien n'est approuvé ni payé pour autant.
-3. Touchez **Rapprocher d’une dépense** si la dépense a déjà été déposée, ou **Rejeter** et donnez un motif.
-4. Regardez aussi sous **Arrivées de votre plateforme** : ce qui s'y trouve n'est pas encore parmi vos factures, et la raison est indiquée. Touchez **Enregistrer le fichier** pour le regarder, et **Classer quand même** si la facture est bien pour vous.
+3. Pour ajouter une facture que vous avez reçue vous-même, touchez **Ajouter une facture fournisseur (XML ou PDF)** ou déposez le fichier sur la page. DesKilo lit un fichier XML aussitôt ; dans un PDF, il cherche les données de facture qui l'accompagnent. Il dit ensuite si la facture est dans votre boîte, y était déjà ou a été mise de côté.
+4. Touchez **Rapprocher d’une dépense** si la dépense a déjà été déposée, ou **Rejeter** et donnez un motif.
+5. Regardez aussi sous **Arrivées, hors de votre boîte** : ce qui s'y trouve n'est pas encore parmi vos factures, et la raison est indiquée. Touchez **Enregistrer le fichier** pour le regarder, et **Classer quand même** si la facture est bien pour vous.
 
 **Bon à savoir**
 
 - Une facture adressée à une autre entreprise est mise de côté, tout comme une facture déjà présente : même fournisseur, même numéro. Elle y attend qu'une personne décide.
 - Un fichier illisible y reste avec sa raison : un PDF sans données de facture, un fichier endommagé, des totaux qui ne concordent pas. Enregistrez le fichier et saisissez la facture à la main.
+- Un PDF peut peser 10 Mo au plus. Si vous ajoutez à nouveau le même PDF, il n'est pas gardé deux fois.
 - Votre fournisseur n'apprend pas par DesKilo que vous avez rejeté une facture. Refusez-la aussi sur votre plateforme.
 - Qui voit les finances peut lire cette page sans s'occuper des connexions. Pour classer, rapprocher et rejeter, il faut aussi l'autorisation **Approuver les dépenses** : ce qui est arrivé attend qu'une personne ayant les deux ouvre la page.
 
@@ -8793,7 +8821,7 @@ Vous regardez comment l'espace se porte.
 **Étapes**
 
 1. Ouvrez [Analyse d’activité](app:/bi), ou **Reporting** dans le menu.
-2. Choisissez la **Durée de la période** (**Mois**, **Trimestre**, **Année**), une comparaison, et un regroupement là où il est proposé.
+2. Choisissez la **Durée de la période** (**Semaine**, **Mois**, **Trimestre**, **Année**), une comparaison, et un regroupement là où il est proposé.
 3. Lisez les analyses par domaine, comme **Finances** (**Facturé**, **Encaissé**) et **Espaces et capacité**.
 4. Enregistrez une vue sous **Vues**, ou touchez **Exporter en PDF**.
 
@@ -8808,6 +8836,32 @@ Vous regardez comment l'espace se porte.
 - **Comment c'est compté**, à la fin de la page, ouvre tout le reste : d'abord, une seule fois, ce que les chiffres ont en commun, puis les remarques propres à chaque chiffre sous son nom. Le PDF imprime les remarques avec chaque chiffre.
 
 **Voir aussi:** [L'écran Facturation](help:user.invoicing.hub)
+
+### Les cours dans l'analyse
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Vous voulez savoir si vos cours étaient remplis, ce qu'ils ont rapporté et combien de temps chaque enseignant a donné cours.
+
+**Étapes**
+
+1. Ouvrez [Analyse d’activité](app:/bi) et choisissez la période. **Semaine** va du lundi au dimanche.
+2. Dans le domaine de l'espace et de la capacité, lisez **Remplissage des cours**, **Présence**, **Absents**, **Annulations tardives** et **Encore en attente au début**.
+3. Dans le domaine des finances, lisez **Facturé pour les cours**, **Encaissé pour les cours** et **Valeur des cours**.
+4. Touchez un chiffre, ou **Afficher les lignes derrière**, pour voir les cours, documents, paiements ou places qui le composent. Une ligne avec une flèche ouvre son cours.
+5. Choisissez **Enseignant** sous **Regrouper par** pour comparer les enseignants.
+6. Sous **Remplissage des cours**, touchez **Heures données par enseignant** pour les heures de chaque enseignant sur la période.
+
+**Bon à savoir**
+
+- **Valeur des cours** est ce qu'avaient coûté les places utilisées. Ce n'est pas une seconde recette, et aucun coût n'en est retiré.
+- Un enseignant payé au pourcentage voit ce que valait le cours.
+- Les chiffres de quelques clients ne sont pas montrés un par un.
+- Les heures vont du début à la fin de chaque cours donné. Un cours à deux enseignants compte en entier pour les deux ; les rendez-vous ne sont pas comptés. Les noms sont dans l'ordre alphabétique.
+- Les montants demandent le droit de voir les finances ; les enseignants et leurs heures, celui de voir les données personnelles.
+- Un fichier contient les chiffres de la période avec leurs notes : **Exporter en PDF** pour la page, et un rapport enregistré aussi en **CSV (données)** ou **Classeur (XLSX)**. Les lignes derrière un chiffre et les heures par enseignant se lisent sur la page et ne sont dans aucun fichier. Une semaine ne peut pas être exportée.
+
+**Voir aussi:** [Analyse d'activité](help:user.invoicing.bi)
 
 ### Charges, échéances et charges partagées dans l'analyse
 
@@ -9609,7 +9663,7 @@ Seul le niveau *Ouvrir* est indispensable pour démarrer. Arrêtez-vous après n
 
 *Deux compagnons*
 
-- **Le guide de configuration de l'application** vous permet de configurer votre entreprise directement dans DesKilo. Suivez les tâches recommandées et vérifiez l'état de préparation à partir des réglages enregistrés. Voir [Configurer une entreprise avec le guide de configuration de l'application](help:user.start.questionnaire).
+- **Le guide de mise en place de l’application** mène votre entreprise à son premier objectif en deux étapes au plus et garde le reste pour plus tard. Voir [Configurer une entreprise avec le guide de configuration de l'application](help:user.start.questionnaire).
 
 - L’**espace de démonstration** vous laisse vous exercer d’abord, sans rien risquer de réel. Voir [L’espace de démonstration](help:user.advanced.demo).
 
@@ -9632,7 +9686,7 @@ Dans ce chapitre :
 
 **Public:** Propriétaire · Copropriétaire
 
-Vous voulez que l’application corresponde à votre activité avant de configurer quoi que ce soit. La première étape du guide dans l’application, **Nom, pays et fuseau horaire**, s’ouvre sur cette question.
+Vous voulez que l’application corresponde à votre activité avant de configurer quoi que ce soit. L’application pose cette question quand vous créez l’entreprise. Ensuite, elle se trouve dans l’étape **Nom, pays et fuseau horaire** du guide de mise en place. La réponse décide aussi de votre [premier objectif](help:user.start.questionnaire).
 
 <!-- image: setup-kind-choose -->
 
@@ -9651,7 +9705,7 @@ Vous voulez que l’application corresponde à votre activité avant de configur
 
 **Étapes**
 
-1. Ouvrez [Espace](app:/workspace-settings?section=business), ou suivez la première étape du guide de configuration.
+1. Ouvrez [Espace](app:/workspace-settings?section=business), ou l’étape **Nom, pays et fuseau horaire** du guide de mise en place.
 2. Touchez **Quel genre d’activité est-ce ?** et choisissez un genre. Si l’activité est plusieurs choses à la fois, cochez d’autres genres sous **C’est aussi… (facultatif)**.
 3. Lisez les deux listes, **S’active** et **Se désactive**. Chaque ligne est cochée : décochez ce que vous ne voulez pas. Ce dont une ligne a besoin, ou ce qui part avec elle, est indiqué dessous. Un **Commerce** choisit aussi son type ici. Touchez ensuite **Utiliser cela**.
 
@@ -9680,7 +9734,7 @@ Vous tenez un cabinet, un studio, un salon, une activité d’indépendant·e ou
 | Étape | Pourquoi elle n’y est pas |
 |---|---|
 | **Places sur le plan** | Il n’y a ni salles, ni bureaux, ni sièges à dessiner. |
-| **Tarifs et formules** | Ils tarifent la présence dans un lieu : il leur faut les places autant que la facturation. |
+| **Tarifs et formules** | Sans places, il n’y a pas de présence à tarifer. L’étape ne reste que là où les membres paient une cotisation, comme dans une **Association** : elle demande ce seul montant. |
 | **Limites de réservation** | Elles bornent à quelle distance, combien de temps et combien de places à la fois les membres réservent. |
 | **Borne et badges** | Une tablette à l’entrée et des badges de membre relèvent d’un lieu. |
 | **Une première réservation** | Il n’y a pas de place à réserver. |
@@ -9690,7 +9744,7 @@ Vous tenez un cabinet, un studio, un salon, une activité d’indépendant·e ou
 *Les étapes qui ne concernent pas les places restent, par exemple*
 
 - **Nom, pays et fuseau horaire**, **Horaires d’ouverture** et **Ce que les membres peuvent faire**.
-- **Inviter des membres**, **Services**, **Comment les membres paient** et **Paiement en ligne**.
+- **Inviter des membres**, **Services**, **Comment recevoir vos paiements** et **Paiement en ligne**.
 - Les étapes de facturation : **Identité légale**, **TVA**, **Numérotation des factures**, **Présentation des factures**, **Facturation électronique**, **Comptabilité** et **Relances**.
 
 **Bon à savoir**
@@ -9771,7 +9825,7 @@ Vous voulez une vue d’ensemble avant de choisir quoi que ce soit. DesKilo regr
 
 **Public:** Propriétaire · Copropriétaire · Administrateur·rice
 
-Le guide de mise en place reste accessible dans le menu de l’espace après la configuration. Son récapitulatif indique l’espace, l’objectif choisi et le nombre de tâches obligatoires restantes. Ouvrez le détail des résultats pour voir chaque jalon. L’action conseillée mène à une tâche réalisable maintenant ; les tâches en attente d’une autre étape ou de l’opérateur le précisent. Une vérification indisponible ne signifie pas que la tâche est terminée. La progression dépend des réglages enregistrés : ouvrir une tâche ne la termine pas. Chaque tâche garde l’espace, l’objectif et son état visibles, et nomme la destination suivante.
+Le guide de mise en place reste dans le menu, sous **Configurer l’espace** > **Configurer l’espace**. Il nomme le premier objectif de votre entreprise et les étapes qui le précèdent, deux au plus, avec une ligne comme « 1 sur 2 fait ». Elles seules sont nécessaires pour commencer. Ce qui peut attendre se trouve sous **Plus tard**, ce qui est terminé sous **Fait**. Une fois l’objectif atteint, son titre disparaît. **Vérifier et ouvrir** montre ce qui est prêt et ce qui reste à faire. Voir [le premier objectif de chaque genre d’activité](help:user.start.questionnaire).
 
 Vous voulez connaître le chemin le plus court vers un espace que l’on peut réserver. L’application tient une liste de préparation, **Mise en place de cet espace**, et, sur l’écran Réserver, dit aux propriétaires ce qui manque : *Avant que quiconque puisse réserver ici*.
 
@@ -11209,6 +11263,8 @@ L'écran est [Identité légale et facturation électronique](app:/legal-identit
 **Public:** Propriétaire
 
 Depuis septembre 2026, une entreprise en France doit pouvoir recevoir des factures électroniques. Vous choisissez une plateforme une seule fois, et les factures arrivent d'elles-mêmes dans DesKilo.
+
+![](assets/help/images/setup-money-einvoice-receive--f.fr.bf4131303.jpg)
 
 **Avant de commencer**
 

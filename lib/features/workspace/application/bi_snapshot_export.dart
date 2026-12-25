@@ -5,15 +5,20 @@
 // read each figure; an answer that arrives after the account changed is
 // dropped, never shown to the next person. The preview, the PDF and the
 // data files are then made from the snapshot alone.
+import '../domain/bi_class_scope.dart' show BiTeacherName;
+import '../domain/bi_query.dart' show biTeacherDimension;
 import '../domain/bi_report_snapshot.dart';
 
 class BiSnapshotExport {
-  BiSnapshotExport(this._repository, {required this.isCurrent});
+  BiSnapshotExport(this._repository, {required this.isCurrent, required this.teacherName});
 
   final BiExportRepository _repository;
 
   /// Whether the account that asked is still the one signed in.
   final bool Function() isCurrent;
+
+  /// How a copy names the teachers of a business: null for the names the server sent, invented ones while it is filmed.
+  final Future<BiTeacherName?> Function(String workspaceId) teacherName;
 
   /// The snapshot of [plan] for [format]. Throws [BiExportRefused].
   Future<BiReportSnapshot> take(
@@ -28,7 +33,11 @@ class BiSnapshotExport {
       reportId: source.reportId,
       reportRevision: source.reportRevision,
     );
+    // asked after the answer: filming may have begun while it was on its way
+    final name = plan.items.any((i) => i.filter?.dimension == biTeacherDimension)
+        ? await teacherName(source.workspaceId)
+        : null;
     if (!isCurrent()) throw const BiExportRefused(BiExportFailure.stale);
-    return biReportSnapshotOf(plan, answer, source: source, format: format);
+    return biReportSnapshotOf(plan, answer, source: source, format: format, teacherName: name);
   }
 }

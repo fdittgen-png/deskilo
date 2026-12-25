@@ -35,7 +35,7 @@
   "@setupStepTitleServices": {
     "description": "#3485 setupStepTitle: the label for case 'services'."
   },
-  "setupStepTitlePaymentMethods": "How members pay",
+  "setupStepTitlePaymentMethods": "How you get paid",
   "@setupStepTitlePaymentMethods": {
     "description": "#3485 setupStepTitle: the label for case 'payment_methods'."
   },
@@ -291,37 +291,9 @@
   "@setupGuideTitle": {
     "description": "#2869 setup guide: setupGuideTitle"
   },
-  "setupGuideNext": "Next",
-  "@setupGuideNext": {
-    "description": "#2869 setup guide: setupGuideNext"
-  },
-  "setupGuideToDo": "What it still needs",
-  "@setupGuideToDo": {
-    "description": "#2869 setup guide: setupGuideToDo"
-  },
-  "setupGuideLater": "For a later milestone",
-  "@setupGuideLater": {
-    "description": "#2869 setup guide: setupGuideLater"
-  },
-  "setupGuideWaiting": "Waiting",
-  "@setupGuideWaiting": {
-    "description": "#2869 setup guide: setupGuideWaiting"
-  },
-  "setupGuideDeferred": "Set aside",
-  "@setupGuideDeferred": {
-    "description": "#2869 setup guide: setupGuideDeferred"
-  },
-  "setupGuideOptional": "More for your space",
-  "@setupGuideOptional": {
-    "description": "#2869 setup guide: setupGuideOptional"
-  },
   "setupGuideDone": "Done",
   "@setupGuideDone": {
     "description": "#2869 setup guide: setupGuideDone"
-  },
-  "setupGuideAllDone": "Your space has everything you chose.",
-  "@setupGuideAllDone": {
-    "description": "#2869 setup guide: setupGuideAllDone"
   },
   "setupGuideUnavailable": "The setup status could not be read. Try again in a moment.",
   "@setupGuideUnavailable": {
@@ -343,18 +315,6 @@
       }
     }
   },
-  "setupGuideEstimate": "about {low}–{high} min",
-  "@setupGuideEstimate": {
-    "description": "#2869 setup guide: a step's time as a range (the catalogue estimate to twice it), never a promise. The number is not a count: it is a duration or size shown with an invariant unit symbol (h, min, s, MB). [not a count: low, high]",
-    "placeholders": {
-      "low": {
-        "type": "int"
-      },
-      "high": {
-        "type": "int"
-      }
-    }
-  },
   "setupGuideWaitsFor": "Waits for: {steps}",
   "@setupGuideWaitsFor": {
     "description": "#2869 setup guide: setupGuideWaitsFor",
@@ -364,42 +324,9 @@
       }
     }
   },
-  "setupGuideBanner": "{milestone}: {ready} of {required} done · Next: {step}",
-  "@setupGuideBanner": {
-    "description": "#2869 setup guide: setupGuideBanner. The number is not a count: it is a ratio or progress fraction of two numerals (a position). [not a count: ready, required]",
-    "placeholders": {
-      "milestone": {
-        "type": "String"
-      },
-      "ready": {
-        "type": "int"
-      },
-      "required": {
-        "type": "int"
-      },
-      "step": {
-        "type": "String"
-      }
-    }
-  },
   "setupGuideMarkDone": "Mark as done",
   "@setupGuideMarkDone": {
     "description": "#2869 — marks a setup step the server cannot verify as done."
-  },
-  "setupGuideUntil": "About {low}–{high} min until: {milestone}",
-  "@setupGuideUntil": {
-    "description": "#2869 — the time the next milestone still needs, as a range summed from its open steps' estimates. The number is not a count: it is a duration or size shown with an invariant unit symbol (h, min, s, MB). [not a count: low, high]",
-    "placeholders": {
-      "low": {
-        "type": "int"
-      },
-      "high": {
-        "type": "int"
-      },
-      "milestone": {
-        "type": "String"
-      }
-    }
   },
   "setupGuideTryDemo": "Try it in the demo",
   "@setupGuideTryDemo": {
@@ -408,18 +335,6 @@
   "setupGuideReturn": "Back to the setup guide",
   "@setupGuideReturn": {
     "description": "#2869 — the bar under a screen opened from the setup guide."
-  },
-  "setupGuideAddMore": "Add more to your space",
-  "@setupGuideAddMore": {
-    "description": "#2869 setup guide: the folded group of steps whose feature is outside the levels the owner chose"
-  },
-  "setupGuideNotInSetup": "Not in your setup",
-  "@setupGuideNotInSetup": {
-    "description": "#2869 setup guide: the state of a step outside the chosen levels"
-  },
-  "setupGuideAddIt": "Add it",
-  "@setupGuideAddIt": {
-    "description": "#2869 setup guide: opens the levels screen to add the step's part of the space"
   },
   "setupStepTitleSessionServices": "Classes and appointments",
   "@setupStepTitleSessionServices": {

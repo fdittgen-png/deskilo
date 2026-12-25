@@ -17,6 +17,7 @@ import '../../../../core/files/file_delivery.dart';
 import '../../../../core/files/file_delivery_notice.dart';
 import '../../../../core/files/file_names.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/settings/active_settings.dart';
 import '../../../../core/settings/setting_defaults.g.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -25,37 +26,22 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/bi_class_scope.dart';
+import '../../domain/bi_export_question.dart';
+import '../../domain/bi_export_rights.dart';
 import '../../domain/bi_modules.dart';
 import '../../domain/bi_query.dart';
 import '../../domain/bi_report_definition.dart';
 import '../../domain/bi_report_export.dart';
 import '../../domain/bi_report_print.dart';
 import '../../domain/bi_report_snapshot.dart';
-import '../../domain/workspace_feature.dart';
-import '../../domain/workspace_permission.dart';
 import '../../providers/bi_providers.dart';
 import '../../providers/workbook_export_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../bi_print_strings_l10n.dart';
-import 'bi_export.dart' show BiSnapshotPrinter, exportBiPdf;
+import 'bi_export.dart' show BiSnapshotPrinter, biExportFailureText, exportBiPdf;
 import 'bi_print_preview.dart';
-
-/// The files this reader may export here, in the order offered: none
-/// without the right to export data; a PDF while PDF export is on, the
-/// data files while data export is on. The server checks the same.
-@visibleForTesting
-List<BiExportFormat> biExportFormats(
-  Set<WorkspaceFeature> features,
-  Set<WorkspacePermission> permissions,
-) => [
-  if (permissions.contains(WorkspacePermission.exportData)) ...[
-    if (features.contains(WorkspaceFeature.pdfExport)) BiExportFormat.pdf,
-    if (features.contains(WorkspaceFeature.dataExport)) ...[
-      BiExportFormat.csv,
-      BiExportFormat.xlsx,
-    ],
-  ],
-];
+import 'bi_scope_line.dart' show biClassValueNames;
 
 /// What an export is of: the report on screen, its period and source.
 class _Target {
@@ -81,6 +67,7 @@ class BiExportActions extends ConsumerWidget {
     required this.openId,
     required this.query,
     required this.modules,
+    this.cards,
   });
 
   final String workspaceId;
@@ -92,6 +79,9 @@ class BiExportActions extends ConsumerWidget {
   /// The modules the page shows, in its order.
   final List<BiModule> modules;
 
+  /// The same cards with what the open report narrows them to; null without a report.
+  final List<BiPageCard>? cards;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -99,6 +89,13 @@ class BiExportActions extends ConsumerWidget {
       ref.watch(enabledFeaturesSyncProvider),
       ref.watch(myPermissionsProvider),
     );
+    if (formats.contains(BiExportFormat.pdf)) {
+      // read before the press, so that the page's own PDF names what its cards are narrowed to
+      final locale = Localizations.localeOf(context).toString();
+      for (final by in {for (final c in cards ?? const <BiPageCard>[]) ?c.filter?.by}) {
+        biClassValueNames(ref, l10n, locale, workspaceId, by);
+      }
+    }
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -126,7 +123,7 @@ class BiExportActions extends ConsumerWidget {
               ref,
               workspaceId: workspaceId,
               workspaceName: ref.read(currentWorkspaceProvider).value?.name ?? 'DesKilo',
-              modules: modules,
+              cards: cards ?? biPageCards(modules, null),
               query: query,
             ),
           ),
@@ -157,6 +154,7 @@ class BiExportActions extends ConsumerWidget {
         reportName: open?.name ?? l10n.biViewStandard,
         reportId: open?.id,
         reportRevision: open?.revision,
+        groupedBy: query.groupBy,
       ),
       formats: formats,
     );
@@ -214,6 +212,8 @@ class _BiExportSheetState extends ConsumerState<_BiExportSheet> {
         window: biInterval,
         limit: _limit,
       );
+      final refused = _refusal(plan, _format);
+      if (refused != null) throw BiExportRefused(refused);
       snapshot = await ref
           .read(biSnapshotExportProvider)
           .take(plan, source: target.source, format: _format);
@@ -232,29 +232,49 @@ class _BiExportSheetState extends ConsumerState<_BiExportSheet> {
       );
       failure = BiExportFailure.unavailable;
     }
-    if (!mounted) return;
-    setState(() {
-      _busy = false;
-      _failure = failure;
-      // A refused read drops the figures shown before it (a right revoked
-      // since is not answered by an older copy).
-      _snapshot = snapshot;
-      if (snapshot != null) _reads++;
-    });
+    if (mounted) _settle(snapshot, failure);
   }
 
+  /// Shows [snapshot], or why there is none. A refused read drops the figures
+  /// shown before it: a right taken away is not answered by an older copy.
+  void _settle(BiReportSnapshot? snapshot, BiExportFailure? failure) => setState(() {
+    _busy = false;
+    _failure = failure;
+    _snapshot = snapshot;
+    _bytes = null;
+    if (snapshot != null) _reads++;
+  });
+
+  /// Why the reader gets no file of [plan] as [format] at this moment, not when the sheet was opened; null when they do.
+  BiExportFailure? _refusal(BiSnapshotPlan plan, BiExportFormat format) {
+    final mine = ref.read(myPermissionsProvider);
+    final asked = [for (final i in plan.items) (metricId: i.visual.metricId!, filter: i.filter)];
+    if (!biMayExport(asked, mine)) return BiExportFailure.forbidden;
+    return biFormatRefusal(format, ref.read(enabledFeaturesSyncProvider), mine);
+  }
+
+  /// Whether the sheet still shows [snapshot]: a file made from another one, or from one dropped since, goes nowhere.
+  bool _shows(BiReportSnapshot snapshot) => mounted && identical(_snapshot, snapshot);
+
+  /// Writes the snapshot as its file. A right taken away since the preview, or while the file is made, refuses it and
+  /// drops the figures.
   Future<void> _save() async {
     final snapshot = _snapshot;
     if (_busy || snapshot == null) return;
+    final refused = _refusal(snapshot.plan, snapshot.format);
+    if (refused != null) return _settle(null, refused);
     setState(() => _busy = true);
+    final words = biPrintStringsFor(context, ref);
     BiExportFailure? failure;
     try {
-      _bytes ??= switch (snapshot.format) {
+      final bytes = _bytes ?? switch (snapshot.format) {
         BiExportFormat.pdf => await BiSnapshotPrinter(context, ref).pdf(snapshot),
-        BiExportFormat.csv => biExportCsv(snapshot, _title),
-        BiExportFormat.xlsx => biExportWorkbook(snapshot, _title),
+        BiExportFormat.csv => biExportCsv(snapshot, _title, words: words),
+        BiExportFormat.xlsx => biExportWorkbook(snapshot, _title, words: words),
       };
-      if (mounted) await _deliver(snapshot, _bytes!);
+      if (!_shows(snapshot)) return;
+      _bytes = bytes;
+      await _deliver(snapshot, bytes);
     } on Object catch (e, st) {
       TraceLogger.instance.warn(
         'bi',
@@ -263,7 +283,8 @@ class _BiExportSheetState extends ConsumerState<_BiExportSheet> {
       );
       failure = BiExportFailure.invalid;
     } finally {
-      if (mounted) {
+      // a dropped snapshot ended the busy state itself, and another read may be on its way by now
+      if (_shows(snapshot)) {
         setState(() {
           _busy = false;
           _failure = failure ?? _failure;
@@ -272,18 +293,30 @@ class _BiExportSheetState extends ConsumerState<_BiExportSheet> {
     }
   }
 
+  /// Hands [bytes] over as the file of [snapshot], while the sheet still shows it and the reader may still have it: asked
+  /// before the handover, and again once a person chose where the file goes.
   Future<void> _deliver(BiReportSnapshot snapshot, Uint8List bytes) async {
+    if (!_shows(snapshot)) return;
+    var refused = _refusal(snapshot.plan, snapshot.format);
+    if (refused != null) return _settle(null, refused);
     final name = biExportFileName(
       snapshot,
       safeFileSlug(snapshot.source.workspaceName),
+      period: biPeriodFileName(snapshot.period, context.l10n, Localizations.localeOf(context).toString()),
     );
     final delivery = await deliverFile(
       context,
       ref,
       bytes: bytes,
       fileName: name,
+      stillWanted: () {
+        if (!_shows(snapshot)) return false;
+        refused = _refusal(snapshot.plan, snapshot.format);
+        return refused == null;
+      },
     );
     if (!mounted) return;
+    if (refused != null) return _settle(null, refused);
     announceFileDelivery(
       context,
       delivery,
@@ -297,6 +330,12 @@ class _BiExportSheetState extends ConsumerState<_BiExportSheet> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final snapshot = _snapshot;
+    // a copy names its teachers as the pages did when it was taken: when filming begins or ends it is taken again
+    ref.listen(recordingPrivacyProvider, (before, now) {
+      if (_snapshot != null) _settle(null, null);
+    });
+    // read while the format is chosen, so that the preview and the file name the level a figure stands on
+    if (biNamesLevel(widget.target.report)) biLevelNames(ref, watched: true);
     return SheetShell(
       title: l10n.biExportTitle,
       children: [
@@ -330,7 +369,7 @@ class _BiExportSheetState extends ConsumerState<_BiExportSheet> {
         ],
         if (_failure != null)
           Text(
-            _failureText(l10n, _failure!),
+            biExportFailureText(l10n, _failure!),
             key: const ValueKey('bi-export-failure'),
             style: TextStyle(color: Theme.of(context).colorScheme.error),
           ),
@@ -394,14 +433,4 @@ String _formatName(AppLocalizations l10n, BiExportFormat f) => switch (f) {
   BiExportFormat.pdf => l10n.biExportFormatPdf,
   BiExportFormat.csv => l10n.biExportFormatCsv,
   BiExportFormat.xlsx => l10n.biExportFormatXlsx,
-};
-
-String _failureText(AppLocalizations l10n, BiExportFailure f) => switch (f) {
-  BiExportFailure.forbidden => l10n.biExportFailedForbidden,
-  BiExportFailure.off => l10n.biExportFailedOff,
-  BiExportFailure.tooLarge => l10n.biExportFailedTooLarge,
-  BiExportFailure.stale => l10n.biExportFailedStale,
-  BiExportFailure.empty => l10n.biExportFailedEmpty,
-  BiExportFailure.invalid => l10n.biExportFailedInvalid,
-  BiExportFailure.unavailable => l10n.biExportFailedUnavailable,
 };

@@ -8,12 +8,12 @@ part of 'setup_step_actions.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// #2869 (0545) — the guide's Later, Mark as done and Undo.
+/// The guide's Keep, Mark as done and Undo.
 
 @ProviderFor(setupStepActions)
 final setupStepActionsProvider = SetupStepActionsProvider._();
 
-/// #2869 (0545) — the guide's Later, Mark as done and Undo.
+/// The guide's Keep, Mark as done and Undo.
 
 final class SetupStepActionsProvider
     extends
@@ -23,7 +23,7 @@ final class SetupStepActionsProvider
           SetupStepActions
         >
     with $Provider<SetupStepActions> {
-  /// #2869 (0545) — the guide's Later, Mark as done and Undo.
+  /// The guide's Keep, Mark as done and Undo.
   SetupStepActionsProvider._()
     : super(
         from: null,

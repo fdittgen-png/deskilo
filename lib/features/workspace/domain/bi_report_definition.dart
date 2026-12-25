@@ -114,7 +114,8 @@ class BiReportPeriod {
     final r = biReportReader(raw);
     if (r == null) return null;
     final grain = BiGrain.values
-        .where((g) => g.name == r.raw('grain'))
+        // the server keeps no report over a week, so none is read either
+        .where((g) => g.wholeMonths && g.name == r.raw('grain'))
         .firstOrNull;
     if (grain == null) return null;
     switch (r.raw('mode')) {

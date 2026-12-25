@@ -9,6 +9,8 @@
 // the chips before anything is saved. Levels picked and not offered are
 // kept as the step's draft on the server (#2869), through the frame the
 // guide hands in.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -17,6 +19,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -34,8 +37,11 @@ import '../../domain/package.dart';
 import '../../domain/subscription_levels.dart';
 import '../../providers/credit_providers.dart';
 import '../../providers/money_providers.dart';
+import 'billing_one_fee.dart';
+import 'setup_one_fee_step.dart';
 import 'setup_price_list.dart';
 
+/// The step "prices": the levels a business with places offers, or the one fee of a business without.
 class SetupPricingStep extends ConsumerWidget {
   const SetupPricingStep({
     super.key,
@@ -62,6 +68,16 @@ class SetupPricingStep extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final bands = ref.watch(feeBandsProvider);
+    // whether one amount is all to ask is known from the fees alone, so nothing else is read before
+    if (!hasPlaces && bands.isLoading && !bands.hasValue) return const LoadingView();
+    if (bands.value case final stored? when BillingOneFee.asked(places: hasPlaces, bands: stored)) {
+      return SetupOneFeeStep(
+        workspaceId: workspaceId,
+        currencyCode: currencyCode,
+        stored: stored.firstOrNull,
+        draft: draft,
+      );
+    }
     final levels = ref.watch(subscriptionLevelsProvider);
     final packages = ref.watch(allPackagesProvider);
     final carnets = carnetsOn
@@ -175,6 +191,7 @@ class _PricingPageState extends ConsumerState<_PricingPage> {
   Future<void> _offer() async {
     final l10n = context.l10n;
     _busy.value = true;
+    final saves = SavedTables(ref, const ['workspaces']);
     final ok = await runGuarded(
       context,
       domain: 'money',
@@ -185,7 +202,7 @@ class _PricingPageState extends ConsumerState<_PricingPage> {
           .offer(widget.workspaceId, widget.stored, _presets.value),
     );
     // The page reads the stored levels again whether or not it landed.
-    ref.invalidate(subscriptionLevelsProvider);
+    unawaited(saves.refresh());
     if (!mounted) return;
     _busy.value = false;
     if (!ok) return;

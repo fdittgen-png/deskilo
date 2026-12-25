@@ -58,7 +58,7 @@ final class BiReportEditorProvider
   }
 }
 
-String _$biReportEditorHash() => r'f8d218ed9125966279bd25024ff6cfd26907602a';
+String _$biReportEditorHash() => r'da4125da1160a23b822941d3208dffc5ed073591';
 
 final class BiReportEditorFamily extends $Family
     with

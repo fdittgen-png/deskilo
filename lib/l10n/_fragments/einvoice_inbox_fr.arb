@@ -4,7 +4,7 @@
   "@eInvoiceInboxTitle": {
     "description": "#2358 supplier e-invoice inbox"
   },
-  "eInvoiceInboxIntro": "Les factures électroniques que vos fournisseurs vous envoient. Ajoutez le fichier XML (UBL ou CII), puis rapprochez-la d’une dépense saisie, ou rejetez-la.",
+  "eInvoiceInboxIntro": "Les factures électroniques que vos fournisseurs vous envoient. Ajoutez le fichier XML (UBL ou CII) ou le PDF qui contient la facture, puis rapprochez-la d’une dépense saisie, ou rejetez-la.",
   "@eInvoiceInboxIntro": {
     "description": "#2358 supplier e-invoice inbox"
   },
@@ -16,7 +16,7 @@
   "@eInvoiceInboxReadIntro": {
     "description": "above the received invoices, for somebody who reads them and does not decide on them"
   },
-  "eInvoiceInboxAdd": "Ajouter une facture fournisseur (XML)",
+  "eInvoiceInboxAdd": "Ajouter une facture fournisseur (XML ou PDF)",
   "@eInvoiceInboxAdd": {
     "description": "#2358 supplier e-invoice inbox"
   },

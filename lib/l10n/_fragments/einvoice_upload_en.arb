@@ -1,0 +1,52 @@
+{
+  "@@locale": "en",
+  "eInvoiceUploadFileTypes": "E-invoice (XML or PDF)",
+  "@eInvoiceUploadFileTypes": {
+    "description": "the kinds of file the inbox takes, in the file dialog"
+  },
+  "eInvoiceUploadReading": "Reading the PDF…",
+  "@eInvoiceUploadReading": {
+    "description": "shown while an uploaded PDF is sent and read"
+  },
+  "eInvoiceUploadToDecide": "The invoice is in your inbox, to decide.",
+  "@eInvoiceUploadToDecide": {
+    "description": "said after an uploaded PDF was filed in the inbox"
+  },
+  "eInvoiceUploadNotAPdf": "This file is not a PDF. Nothing was added.",
+  "@eInvoiceUploadNotAPdf": {
+    "description": "an uploaded file is no PDF"
+  },
+  "eInvoiceUploadTooLarge": "This PDF is larger than {megabytes} MB. Nothing was added.",
+  "@eInvoiceUploadTooLarge": {
+    "description": "an uploaded PDF is larger than the server takes [not a count: megabytes]",
+    "placeholders": {
+      "megabytes": {
+        "type": "int"
+      }
+    }
+  },
+  "eInvoiceUploadNotProcessed": "Reading this PDF took too long. Nothing was added, and you can send it again.",
+  "@eInvoiceUploadNotProcessed": {
+    "description": "the server ran out of time while it read an uploaded PDF"
+  },
+  "eInvoiceUploadSendAgain": "Send again",
+  "@eInvoiceUploadSendAgain": {
+    "description": "button: sends the same PDF once more"
+  },
+  "eInvoiceUploadNotAllowed": "You may not add supplier invoices here. Someone who approves expenses and sees the finances can.",
+  "@eInvoiceUploadNotAllowed": {
+    "description": "whoever uploads a PDF has not the rights"
+  },
+  "eInvoiceUploadFeatureOff": "E-invoicing is switched off here. Nothing was added.",
+  "@eInvoiceUploadFeatureOff": {
+    "description": "a PDF was uploaded while e-invoicing is off"
+  },
+  "eInvoiceUploadFailed": "The PDF could not be added. Try again.",
+  "@eInvoiceUploadFailed": {
+    "description": "the server could not store an uploaded PDF"
+  },
+  "eInvoiceUploadNotYet": "Adding a PDF is not yet possible here. Nothing was added; an XML file can be.",
+  "@eInvoiceUploadNotYet": {
+    "description": "the server does not know the upload of a PDF yet"
+  }
+}

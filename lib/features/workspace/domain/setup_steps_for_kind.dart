@@ -6,15 +6,29 @@
 // steps whose feature is `placeBooking` or needs it. They come back when the
 // business is of a kind that has places, or places are switched on; nothing is
 // written and no stored choice is removed. Pure Dart.
+import 'package:meta/meta.dart';
+
+import 'known_business_kind.dart';
 import 'setup_status.dart';
 import 'setup_steps.dart';
 import 'workspace_feature.dart';
 
 /// The ids of the catalogue's steps that exist for places.
+@visibleForTesting
 final Set<String> setupStepsNeedingPlaces = {
   for (final step in setupSteps)
     if (_needsPlaces(step)) step.id,
 };
+
+/// The steps for places a business of the main kind [kind] is not offered
+/// while its places are off: all of [setupStepsNeedingPlaces] but those its
+/// kind has for a reason of its own ([SetupStep.alsoFor]).
+Set<String> setupStepsHiddenWithoutPlaces(KnownBusinessKind? kind) => kind == null
+    ? setupStepsNeedingPlaces
+    : {
+        for (final step in setupSteps)
+          if (_needsPlaces(step) && step.alsoFor?.kind != kind) step.id,
+      };
 
 bool _needsPlaces(SetupStep step) {
   const places = WorkspaceFeature.placeBooking;
@@ -33,12 +47,17 @@ bool _needsPlaces(SetupStep step) {
 
 extension SetupStatusForKind on SetupStatus {
   /// This status without [ids] (the steps a business is not offered); the
-  /// milestones are the server's own and stay as they are.
-  SetupStatus withoutSteps(Set<String> ids) => SetupStatus(
-    steps: [
+  /// milestones are the server's own and stay as they are. The first goal
+  /// keeps the steps that are left, and goes when none is.
+  SetupStatus withoutSteps(Set<String> ids) {
+    final kept = [
       for (final s in steps)
         if (!ids.contains(s.step)) s,
-    ],
-    milestones: milestones,
-  );
+    ];
+    return SetupStatus(
+      steps: kept,
+      milestones: milestones,
+      firstGoal: firstGoal?.withStepsOf(kept),
+    );
+  }
 }

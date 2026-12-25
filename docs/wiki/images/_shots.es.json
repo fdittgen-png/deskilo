@@ -147,6 +147,20 @@
    "shows": "setup-money-bands"
   },
   {
+   "id": "setup-money-einvoice-receive",
+   "lang": "es",
+   "file": "setup-money-einvoice-receive.es.bf4131303.jpg",
+   "parts": [
+    "setup-money-einvoice-receive--f.es.bf4131303.jpg"
+   ],
+   "persona": "owner",
+   "view": "phone",
+   "build": "f4131303",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "The French platform chosen as the channel, with the fields of the account there."
+  },
+  {
    "id": "setup-money-legal",
    "lang": "es",
    "file": "setup-money-legal.es.b8fa17aa9.jpg",
@@ -667,13 +681,13 @@
   {
    "id": "user-collaborate-discover",
    "lang": "es",
-   "file": "user-collaborate-discover.es.b8fa17aa9.jpg",
+   "file": "user-collaborate-discover.es.b52c27427.jpg",
    "parts": [],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "52c27427",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
    "shows": "Discover: map"
   },
   {
@@ -1095,113 +1109,141 @@
   {
    "id": "user-money-einvoice-auth-header",
    "lang": "es",
-   "file": "user-money-einvoice-auth-header.es.b8fa17aa9.jpg",
+   "file": "user-money-einvoice-auth-header.es.bf4131303.jpg",
    "parts": [
-    "user-money-einvoice-auth-header--f.es.b8fa17aa9.jpg"
+    "user-money-einvoice-auth-header--f.es.bf4131303.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "f4131303",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
    "shows": "user-money-einvoice-auth-header"
   },
   {
    "id": "user-money-einvoice-customer-delivery",
    "lang": "es",
-   "file": "user-money-einvoice-customer-delivery.es.b8fa17aa9.jpg",
+   "file": "user-money-einvoice-customer-delivery.es.bf4131303.jpg",
    "parts": [
-    "user-money-einvoice-customer-delivery--f.es.b8fa17aa9.jpg"
+    "user-money-einvoice-customer-delivery--f.es.bf4131303.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "f4131303",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
    "shows": "user-money-einvoice-customer-delivery"
   },
   {
    "id": "user-money-einvoice-dev",
    "lang": "es",
-   "file": "user-money-einvoice-dev.es.b8fa17aa9.jpg",
+   "file": "user-money-einvoice-dev.es.bf4131303.jpg",
    "parts": [
-    "user-money-einvoice-dev--f.es.b8fa17aa9.jpg"
+    "user-money-einvoice-dev--f.es.bf4131303.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "f4131303",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
    "shows": "user-money-einvoice-dev"
   },
   {
    "id": "user-money-einvoice-endpoint",
    "lang": "es",
-   "file": "user-money-einvoice-endpoint.es.b8fa17aa9.jpg",
+   "file": "user-money-einvoice-endpoint.es.bf4131303.jpg",
    "parts": [
-    "user-money-einvoice-endpoint--f.es.b8fa17aa9.jpg"
+    "user-money-einvoice-endpoint--f.es.bf4131303.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "f4131303",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
    "shows": "user-money-einvoice-endpoint"
   },
   {
    "id": "user-money-einvoice-file-field",
    "lang": "es",
-   "file": "user-money-einvoice-file-field.es.b8fa17aa9.jpg",
+   "file": "user-money-einvoice-file-field.es.bf4131303.jpg",
    "parts": [
-    "user-money-einvoice-file-field--f.es.b8fa17aa9.jpg"
+    "user-money-einvoice-file-field--f.es.bf4131303.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "f4131303",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
    "shows": "user-money-einvoice-file-field"
   },
   {
    "id": "user-money-einvoice-overview",
    "lang": "es",
-   "file": "user-money-einvoice-overview.es.b8fa17aa9.jpg",
+   "file": "user-money-einvoice-overview.es.bf4131303.jpg",
    "parts": [
-    "user-money-einvoice-overview--f.es.b8fa17aa9.jpg"
+    "user-money-einvoice-overview--f.es.bf4131303.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "f4131303",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
    "shows": "user-money-einvoice-overview"
+  },
+  {
+   "id": "user-money-einvoice-receive",
+   "lang": "es",
+   "file": "user-money-einvoice-receive.es.bf4131303.jpg",
+   "parts": [
+    "user-money-einvoice-receive--f.es.bf4131303.jpg"
+   ],
+   "persona": "owner",
+   "view": "phone",
+   "build": "f4131303",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "The connection to the French platform, checked, and the switch that receives suppliers' invoices."
+  },
+  {
+   "id": "user-money-einvoice-received",
+   "lang": "es",
+   "file": "user-money-einvoice-received.es.bf4131303.jpg",
+   "parts": [
+    "user-money-einvoice-received--f.es.bf4131303.jpg"
+   ],
+   "persona": "owner",
+   "view": "phone",
+   "build": "f4131303",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "The suppliers' invoices that arrived: to decide, and one that is not in the inbox yet."
   },
   {
    "id": "user-money-einvoice-token",
    "lang": "es",
-   "file": "user-money-einvoice-token.es.b8fa17aa9.jpg",
+   "file": "user-money-einvoice-token.es.bf4131303.jpg",
    "parts": [
-    "user-money-einvoice-token--f.es.b8fa17aa9.jpg"
+    "user-money-einvoice-token--f.es.bf4131303.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "f4131303",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
    "shows": "user-money-einvoice-token"
   },
   {
    "id": "user-money-einvoice-uat",
    "lang": "es",
-   "file": "user-money-einvoice-uat.es.b8fa17aa9.jpg",
+   "file": "user-money-einvoice-uat.es.bf4131303.jpg",
    "parts": [
-    "user-money-einvoice-uat--f.es.b8fa17aa9.jpg"
+    "user-money-einvoice-uat--f.es.bf4131303.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "f4131303",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
    "shows": "user-money-einvoice-uat"
   },
   {
@@ -2567,13 +2609,13 @@
   {
    "id": "user-start-find",
    "lang": "es",
-   "file": "user-start-find.es.b8fa17aa9.jpg",
+   "file": "user-start-find.es.b13625c10.jpg",
    "parts": [],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "13625c10",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
    "shows": "Find a workspace"
   },
   {
@@ -2601,6 +2643,30 @@
    "version": "1.0.2+3",
    "taken": "2026-10-10",
    "shows": "the Get started card, reopened from the view menu"
+  },
+  {
+   "id": "user-start-guide-goal",
+   "lang": "es",
+   "file": "user-start-guide-goal.es.b52c27427.jpg",
+   "parts": [],
+   "persona": "owner",
+   "view": "phone",
+   "build": "52c27427",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "the setup guide of a practice at its start: the first goal, its next step and the one after it"
+  },
+  {
+   "id": "user-start-guide-goal--wide",
+   "lang": "es",
+   "file": "user-start-guide-goal--wide.es.b52c27427.jpg",
+   "parts": [],
+   "persona": "owner",
+   "view": "desktop",
+   "build": "52c27427",
+   "version": "1.0.3+4",
+   "taken": "2026-12-25",
+   "shows": "the same guide in a wide window: the list beside the page of a step, here the opening hours"
   },
   {
    "id": "user-start-join",

@@ -13,6 +13,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../core/data/retry.dart' show retryTransient;
 import '../../../core/settings/setting_defaults.g.dart';
 import '../../../core/settings/settings.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/time/workspace_time.dart';
 import '../../plan/providers/floor_plan_providers.dart';
@@ -26,18 +27,22 @@ import '../domain/bi_report_snapshot.dart' show biPeriodMonths;
 import '../domain/bi_result.dart';
 import '../domain/bi_saved_view.dart';
 import '../domain/bi_windowed_figure.dart';
+import '../domain/kpi_classes.dart';
 import '../domain/kpi_contract.dart';
+import '../domain/kpi_session_sales.dart';
 import 'bi_bank_reader.dart';
 import 'bi_cost_allocation_reader.dart';
 import 'bi_customer_reader.dart';
+import 'bi_evolution.dart';
 import 'bi_fresh_read.dart';
 import 'bi_item_reader.dart';
 import 'bi_overview_reader.dart';
 import 'bi_purchase_reader.dart';
 import 'bi_sales_reader.dart';
+import 'bi_session_reader.dart';
+import 'bi_session_sales_reader.dart';
 import 'bi_vendor_reader.dart';
 import 'bi_view_actions.dart';
-import 'bi_windowed_reader.dart';
 import 'kpi_providers.dart';
 import 'operation_context_providers.dart';
 
@@ -62,10 +67,10 @@ DateTime _biToday(Ref ref) =>
 
 /// `[from, to)` of [p] on the workspace clock: local midnight of its
 /// first day to local midnight after its last, whatever DST does.
-({DateTime from, DateTime to}) biInterval(BiPeriod p) => (
-  from: WorkspaceTime.at(p.year, p.startMonth, 1),
-  to: WorkspaceTime.at(p.year, p.startMonth + p.grain.months, 1),
-);
+({DateTime from, DateTime to}) biInterval(BiPeriod p) {
+  DateTime begin(DateTime day) => WorkspaceTime.at(day.year, day.month, day.day);
+  return (from: begin(p.firstDay), to: begin(p.shift(1).firstDay));
+}
 
 @Riverpod(retry: biRetry)
 Future<BiResult> biModuleResult(
@@ -183,6 +188,8 @@ Future<BiResult> biModuleResult(
       period,
       compared,
     ),
+    _ when heldKpiIds.contains(moduleId) => biSessionResult(ref, workspaceId, moduleId, context, period, compared),
+    _ when isSessionSalesKpi(moduleId) => biSessionSalesResult(ref, workspaceId, moduleId, context, period, compared),
     'finance.cost_allocation' => biCostAllocationResult(
       ref,
       workspaceId,
@@ -195,14 +202,16 @@ Future<BiResult> biModuleResult(
 
 /// How many periods the evolution looks back over, by grain: the
 /// workspace's `bi.series_*` settings (#2578), the registry defaults while
-/// [settings] load or on a server without the keys.
+/// [settings] load or on a server without the keys. Weeks have no setting:
+/// [biSeriesWeeks] is theirs.
 int biSeriesLength(BiGrain grain, SettingsSet? settings) {
   final (key, fallback) = switch (grain) {
+    BiGrain.week => (null, biSeriesWeeks),
     BiGrain.month => ('bi.series_months', SettingDefaults.biSeriesMonths),
     BiGrain.quarter => ('bi.series_quarters', SettingDefaults.biSeriesQuarters),
     BiGrain.year => ('bi.series_years', SettingDefaults.biSeriesYears),
   };
-  return settings != null && settings.definitions.containsKey(key)
+  return key != null && settings != null && settings.definitions.containsKey(key)
       ? settings.read<int>(key)
       : fallback;
 }
@@ -211,58 +220,29 @@ int biSeriesLength(BiGrain grain, SettingsSet? settings) {
 /// [end], oldest first, in one read however many periods there are. A period
 /// the data does not know (before the history, one the server could not
 /// answer or did not reach in time) is a gap in the series, never a zero, and
-/// never fails the others.
+/// never fails the others. [filter] narrows a figure of the classes, as its own
+/// card is narrowed. Asked again by a person, it asks the server again, once for
+/// the cards that share the read.
 @Riverpod(retry: biRetry)
 Future<BiSeries> biModuleSeries(
   Ref ref,
   String workspaceId,
   String moduleId,
-  BiGrain grain,
   BiPeriod end,
-  int count,
-) async {
+  int count, [
+  BiFigureFilter? filter,
+]) async {
   final module = _readable(ref, moduleId);
+  // read before the answers: nobody may watch this any more when they come
   final now = ref.read(clockProvider).now();
-  final figure = BiWindowedFigure.ofModule(moduleId);
-  final entries = await (figure == null
-      ? _readSeries(
-          ref,
-          workspaceId,
-          end,
-          count,
-          (key, p) => BiBatchRequest.capacity(key: key, from: biInterval(p).from, to: biInterval(p).to),
-        )
-      : ref
-            .watch(biWindowedSeriesProvider(workspaceId, figure, end, count).future)
-            // A read that failed as a whole is a gap in every period: the
-            // page keeps the figure it already shows, with its details.
-            .then(
-              (answered) => answered,
-              onError: (Object _) => [for (var i = 0; i < count; i++) BiBatchEntry.failed('$i')],
-            ));
-  // The newest answer's currency is the series': a month booked in another
-  // one is a gap, not a converted amount.
-  final currency = entries
-      .map((e) => _financeOf(e)?.currency ?? '')
-      .lastWhere((c) => c.isNotEmpty, orElse: () => '');
-  BiSeriesPoint point(int i, BiBatchEntry e) {
-    final p = end.shift(i - count + 1);
-    final measure = switch (e.seatCapacity) {
-      final seats? => _seatMeasure(seats),
-      null => windowedMeasure(_financeOf(e) ?? e.figure, moduleId, currency: currency),
-    };
-    if (measure == null) return BiSeriesPoint(period: p);
-    return BiSeriesPoint(
-      period: p,
-      value: measure.value(module.aggregation),
-      partial:
-          biInterval(p).to.isAfter(now) ||
-          measure.quality.contains(KpiQuality.partial) ||
-          measure.quality.contains(KpiQuality.stale),
-    );
-  }
-
-  return BiSeries([for (final (i, e) in entries.indexed) point(i, e)]);
+  final entries = await biSeriesEntries(ref, workspaceId, moduleId, end, count, filter)
+      // A read that failed as a whole is a gap in every period: the
+      // page keeps the figure it already shows, with its details.
+      .then(
+        (answered) => answered,
+        onError: (Object _) => [for (var i = 0; i < count; i++) BiBatchEntry.failed('$i')],
+      );
+  return biSeriesOf(entries, module, end, now);
 }
 
 /// The whole answers of [figure]'s function for the [count] periods ending at
@@ -276,7 +256,7 @@ Future<List<BiBatchEntry>> biWindowedSeries(
   int count,
 ) {
   watchReaderRights(ref);
-  return _readSeries(
+  return biReadSeries(
     ref,
     workspaceId,
     end,
@@ -290,7 +270,7 @@ Future<List<BiBatchEntry>> biWindowedSeries(
 /// [end]. The newest is asked first, because the server answers in order until
 /// its time is spent: what it does not reach is the oldest. Each is keyed by
 /// its place in the series, and answered oldest first, as a series is drawn.
-Future<List<BiBatchEntry>> _readSeries(
+Future<List<BiBatchEntry>> biReadSeries(
   Ref ref,
   String workspaceId,
   BiPeriod end,
@@ -302,13 +282,6 @@ Future<List<BiBatchEntry>> _readSeries(
   final entries = await retryTransient('bi_query_batch_v1', () => batch.read(workspaceId, asked));
   return entries.reversed.toList();
 }
-
-/// The finance summary [e] answers, asked alone or as the function's whole
-/// answer.
-FinanceSummaryKpi? _financeOf(BiBatchEntry e) => switch (e.figure) {
-  final FinanceSummaryKpi k => k,
-  _ => e.financeSummary,
-};
 
 /// The whole months of [p], `YYYY-MM` first and last (#1924).
 ({String from, String to}) biMonths(BiPeriod p) => biPeriodMonths(p);
@@ -458,6 +431,13 @@ Future<List<BiSavedView>> biViews(Ref ref, String workspaceId) {
 
 @Riverpod(keepAlive: true)
 BiViewActions biViewActions(Ref ref) => BiViewActions(ref);
+
+/// The names of the levels by id, as far as the app has read them. A build watches them ([watched]) and so has them read;
+/// outside of one they are taken as they are, and nothing is asked.
+Map<String, String> biLevelNames(WidgetRef ref, {bool watched = false}) => {
+  if (watched || ref.exists(levelsProvider))
+    for (final level in [...?(watched ? ref.watch(levelsProvider) : ref.read(levelsProvider)).settled]) level.id: level.name,
+};
 
 /// #2582 — the levels, each followed by its offices, that a shared cost can
 /// be spread over, as (kind, id, name); what has not loaded yet is absent.

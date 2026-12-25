@@ -104,7 +104,6 @@ void main() {
       biModuleSeriesProvider(
         'ws',
         'capacity.seat_utilisation',
-        BiGrain.month,
         const BiPeriod(BiGrain.month, 2026, 3),
         13,
       ).future,
@@ -129,7 +128,6 @@ void main() {
       biModuleSeriesProvider(
         'ws',
         'capacity.seat_utilisation',
-        BiGrain.month,
         const BiPeriod(BiGrain.month, 2026, 3),
         13,
       ).future,
@@ -202,7 +200,6 @@ void main() {
       biModuleSeriesProvider(
         'ws',
         'finance.invoiced',
-        BiGrain.month,
         const BiPeriod(BiGrain.month, 2026, 3),
         13,
       ).future,

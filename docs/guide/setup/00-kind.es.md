@@ -13,7 +13,7 @@ En este capítulo:
 
 **Público:** Propietario · Copropietario
 
-Quiere que la aplicación se ajuste a su negocio antes de configurar nada. El primer paso de la guía en la aplicación, **Nombre, país y zona horaria**, se abre con esta pregunta.
+Quiere que la aplicación se ajuste a su negocio antes de configurar nada. La aplicación hace esta pregunta cuando crea la empresa. Después está en el paso **Nombre, país y zona horaria** de la guía de configuración. La respuesta decide también su [primer objetivo](help:user.start.questionnaire).
 
 <!-- image: setup-kind-choose -->
 
@@ -32,7 +32,7 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. El pr
 
 **Pasos**
 
-1. Abra [Espacio](app:/workspace-settings?section=business), o dé el primer paso de la guía de configuración.
+1. Abra [Espacio](app:/workspace-settings?section=business) o el paso **Nombre, país y zona horaria** de la guía de configuración.
 2. Pulse **¿Qué tipo de negocio es?** y elija un tipo. Si el negocio es varias cosas, marque otros tipos en **También es… (opcional)**.
 3. Lea las dos listas, **Se activa** y **Se desactiva**. Todas las líneas están marcadas: desmarque lo que no quiera. Lo que una línea necesita, o lo que cae con ella, se indica debajo. Una **Tienda** elige aquí también su tipo. Después pulse **Usar esto**.
 
@@ -62,7 +62,7 @@ Lleva una consulta, un estudio, un salón, un negocio de profesional independien
 | Paso | Por qué no está |
 |---|---|
 | **Puestos en el plano** | No hay salas, mesas ni asientos que dibujar. |
-| **Precios y planes** | Ponen precio a la presencia en un lugar, así que necesitan las plazas además de la facturación. |
+| **Precios y planes** | Sin plazas no hay presencia a la que poner precio. El paso solo se queda donde los miembros pagan una cuota, como en una **Asociación**: pide ese único importe. |
 | **Límites de reserva** | Acotan con cuánta antelación, durante cuánto tiempo y cuántas plazas a la vez reservan los miembros. |
 | **Quiosco y tarjetas** | Una tableta en la puerta y las tarjetas de miembro pertenecen a un lugar. |
 | **Una primera reserva** | No hay ninguna plaza que reservar. |
@@ -72,7 +72,7 @@ Lleva una consulta, un estudio, un salón, un negocio de profesional independien
 *Los pasos que no tratan de plazas se quedan, por ejemplo*
 
 - **Nombre, país y zona horaria**, **Horario de apertura** y **Qué pueden hacer los miembros**.
-- **Invitar a miembros**, **Servicios**, **Cómo pagan los miembros** y **Pagos en línea**.
+- **Invitar a miembros**, **Servicios**, **Cómo le pagan** y **Pagos en línea**.
 - Los pasos de facturación: **Identidad legal**, **IVA**, **Numeración de facturas**, **Aspecto de las facturas**, **Facturación electrónica**, **Contabilidad** y **Recordatorios de pago**.
 
 **Conviene saber**

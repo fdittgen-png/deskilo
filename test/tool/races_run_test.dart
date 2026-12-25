@@ -4,7 +4,8 @@
 // side on copies of the database. The first test pins that none is missing from
 // its list; the others run it over harmless scripts of the same names and pin
 // that a red one is named, fails the run, and reaches the right row of the
-// quality report.
+// quality report. The check of sizes takes minutes: it runs in the night, or
+// when somebody names it.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -20,11 +21,16 @@ List<String> _listed() => [
     m[0]!,
 ];
 
+/// The script that only the nightly run starts by itself.
+const _nightly = 'scripts/take_on_volume_check.sh';
+
 /// Runs the runner with [names] in a folder where every script only says which
-/// database it was given; the one called [red] fails.
+/// database it was given; the one called [red] fails. [event] is what started
+/// the run on GitHub.
 Future<({StandInRun run, String outputs})> _races({
   List<String> names = const [],
   String red = '',
+  String event = 'push',
 }) async {
   final tree = Directory.systemTemp.createTempSync('races_');
   addTearDown(() => tree.deleteSync(recursive: true));
@@ -32,7 +38,7 @@ Future<({StandInRun run, String outputs})> _races({
   for (final f in ['races_run.sh', 'lib/db_copies.sh']) {
     File('scripts/$f').copySync('${tree.path}/scripts/$f');
   }
-  for (final f in _listed()) {
+  for (final f in [..._listed(), _nightly]) {
     File('${tree.path}/$f').writeAsStringSync(
       'echo "on \$1"; echo "${f.endsWith('/$red') ? 'both sessions won' : 'one won'}"; '
       'exit ${f.endsWith('/$red') ? 1 : 0}\n',
@@ -41,7 +47,7 @@ Future<({StandInRun run, String outputs})> _races({
   final outputs = File('${tree.path}/outputs')..createSync();
   final run = await runWithStandIns(
     ['scripts/races_run.sh', localUrl, ...names],
-    environment: {'GITHUB_OUTPUT': outputs.path},
+    environment: {'GITHUB_OUTPUT': outputs.path, 'GITHUB_EVENT_NAME': event},
     workingDirectory: tree.path,
   );
   return (run: run, outputs: outputs.readAsStringSync());
@@ -117,6 +123,25 @@ void main() {
       expect(end, contains('both sessions won'));
       expect(outputs, rows);
     }
+  });
+
+  test('the check of sizes runs in the night, or when it is named', () async {
+    expect(File(_nightly).existsSync(), isTrue);
+    final said = '::group::${_nightly.split('/').last}: success';
+    final (run: byDay, outputs: _) = await _races();
+    expect(byDay.output, isNot(contains(said)));
+    final (run: byNight, :outputs) = await _races(event: 'schedule');
+    expect(byNight.exitCode, 0, reason: byNight.output);
+    expect(byNight.output, contains(said));
+    expect(
+      '::group::'.allMatches(byNight.output),
+      hasLength(_listed().length + 1),
+    );
+    expect(outputs, startsWith('concurrency=success\n'));
+    final (run: named, outputs: _) = await _races(
+      names: [_nightly.split('/').last],
+    );
+    expect(named.output, contains(said));
   });
 
   test('named scripts run alone and say nothing for the report', () async {

@@ -18,19 +18,21 @@ import '../../../features/workspace/domain/workspace_feature.dart';
 /// steps hold their evidence, and whose [acknowledged] steps the owner set
 /// aside or marked done. [country] is the space's: a feature its country
 /// does not offer is not effective there (`feature_available_in`, 0486).
+/// [kind] is the code of the space's main kind, whose first goal the guide leads to, and
+/// [reached] the goals that have happened in it.
 SetupStatus demoSetupStatus(
   Map<String, Object?> flags, {
   required Set<String> ready,
   Set<String> acknowledged = const {},
   String? country,
+  String? kind,
+  Set<SetupGoal> reached = const {},
 }) {
   final effective = effectiveFeatures(
     resolveEnabledFeatures(flags),
     country: country,
   );
-  bool applies(SetupStep s) =>
-      (s.feature == null || effective.contains(s.feature)) &&
-      (s.alsoNeeds == null || effective.contains(s.alsoNeeds));
+  bool applies(SetupStep s) => s.appliesTo(kind, effective);
   bool done(SetupStep s) => s.evidence == 'manual'
       ? acknowledged.contains(s.id)
       : ready.contains(s.id);
@@ -48,7 +50,7 @@ SetupStatus demoSetupStatus(
         ],
       ),
   ];
-  return SetupStatus(
+  final status = SetupStatus(
     steps: steps,
     milestones: [
       for (final (rank, m) in SetupMilestone.values.indexed)
@@ -58,6 +60,7 @@ SetupStatus demoSetupStatus(
         ]),
     ],
   );
+  return status.withGoalOfKind(kind, features: effective, reached: reached);
 }
 
 SetupStepStatus _stepStatus(
@@ -77,7 +80,13 @@ SetupStepStatus _stepStatus(
     route: s.route,
     blockedBy: blockedBy,
     manual: s.evidence == 'manual',
-    estimateMinutes: s.estimateMinutes,
+    // The owner of a demo space set it up: what the space holds is set, never
+    // only the start of a new business.
+    value: !applies
+        ? null
+        : done
+        ? SetupStepValue.set
+        : SetupStepValue.missing,
     state: !applies
         ? SetupStepState.notApplicable
         : done

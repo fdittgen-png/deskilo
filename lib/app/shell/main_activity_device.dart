@@ -152,6 +152,7 @@ class _FirstActivityDialog extends ConsumerWidget {
           groupValue: ref.watch(deviceFirstActivityProvider).value,
           onChanged: (a) {
             unawaited(ref.read(deviceFirstActivityProvider.notifier).set(a));
+            // This is a dialog of its own: the choice closes it.
             Navigator.of(context).pop();
           },
           child: Column(

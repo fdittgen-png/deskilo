@@ -25,11 +25,10 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/events/domain/workspace_event.dart';
 import '../../../features/money/domain/invoice_due.dart';
-import '../../../features/workspace/domain/kpi_contract.dart';
-import '../../../features/workspace/domain/kpi_overview.dart';
 import '../../../features/workspace/domain/member.dart';
 import '../demo_clock.dart';
 import '../seed/demo_course_features.dart' show ClassAhead;
+import 'demo_kpi_domain.dart';
 import 'demo_money.dart';
 import 'demo_session_analysis.dart';
 import 'event_repository.dart';

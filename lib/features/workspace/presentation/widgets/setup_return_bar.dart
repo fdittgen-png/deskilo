@@ -4,7 +4,8 @@
 // "Back to the setup guide" bar, whatever screen it is and however deep the
 // owner went from there. The guide raises the flag while one of its steps
 // is open and lowers it on the way back; the bar sits above the navigator,
-// so no settings screen has to know it was opened from the guide.
+// so no settings screen has to know it was opened from the guide. On a wide
+// window the guide's own list stands beside its pages: there the bar is away.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -13,6 +14,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_surface.dart' show taskShown;
+import '../../providers/local_setup_providers.dart';
+import 'setup_desk.dart' show setupListBeside;
 import 'setup_next_step_button.dart';
 
 part 'setup_return_bar.g.dart';
@@ -35,6 +38,28 @@ class SetupOpenStep extends _$SetupOpenStep {
   void set(String? step) => state = step;
 }
 
+/// Opens [route], the screen [step] is done on, over the page on top, or in
+/// its place when [replace]: the way back to the guide stands under that screen
+/// until it is left, and what was saved there is read again. The guide's own
+/// list, the button to the next step and the page of a step without a form all
+/// open a screen here, so none forgets either.
+Future<void> openStepScreen(
+  ProviderContainer container,
+  GoRouter router, {
+  required String step,
+  required String route,
+  bool replace = false,
+}) async {
+  final pending = container.read(setupReturnPendingProvider.notifier)..set(open: true);
+  container.read(setupOpenStepProvider.notifier).set(step);
+  try {
+    await (replace ? router.pushReplacement<void>(route) : router.push<void>(route));
+  } finally {
+    pending.set(open: false);
+    container.invalidate(workspaceSetupStatusProvider);
+  }
+}
+
 /// [child], with the way back to the guide under it while a step is open.
 class SetupReturnBar extends ConsumerStatefulWidget {
   const SetupReturnBar({required this.router, required this.child, super.key});
@@ -47,8 +72,7 @@ class SetupReturnBar extends ConsumerStatefulWidget {
 }
 
 class _SetupReturnBarState extends ConsumerState<SetupReturnBar> {
-  late bool _onGuide = _guideOnTop();
-  late String? _routeStep = _stepOnTop();
+  late String _path = _pathOnTop();
 
   /// Whether a task is open over the page.
   bool _taskOpen = taskShown.value;
@@ -59,34 +83,24 @@ class _SetupReturnBarState extends ConsumerState<SetupReturnBar> {
   /// #2912 — the TOP route's own location, never the reported one: that
   /// is the route under a push, /reserve when the guide was pushed over
   /// Reserve.
-  bool _guideOnTop() =>
-      widget.router.routerDelegate.currentConfiguration.isNotEmpty &&
-      widget.router.state.uri.path == '/setup';
+  String _pathOnTop() =>
+      widget.router.routerDelegate.currentConfiguration.isEmpty ? '' : widget.router.state.uri.path;
 
   /// #3076 — the step whose own page (`/setup/step/<id>`) is on top, from
   /// the route itself: a step opened from the check page's "Fix it", from the
   /// guide or by a link all carry the bar and the next step.
-  String? _stepOnTop() {
-    if (widget.router.routerDelegate.currentConfiguration.isEmpty) return null;
-    return _stepPath.firstMatch(widget.router.state.uri.path)?.group(1);
-  }
+  String? get _routeStep => _stepPath.firstMatch(_path)?.group(1);
 
   static final _stepPath = RegExp(r'^/setup/step/([a-z_]+)$');
 
   /// The delegate announces a route while the Router itself is building,
   /// so the top route is re-read after that frame rather than inside it.
   void _routed() {
-    if (_guideOnTop() == _onGuide && _stepOnTop() == _routeStep) return;
+    if (_pathOnTop() == _path) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      final guide = _guideOnTop();
-      final step = _stepOnTop();
-      if (guide != _onGuide || step != _routeStep) {
-        setState(() {
-          _onGuide = guide;
-          _routeStep = step;
-        });
-      }
+      final path = _pathOnTop();
+      if (path != _path) setState(() => _path = path);
     });
   }
 
@@ -103,8 +117,7 @@ class _SetupReturnBarState extends ConsumerState<SetupReturnBar> {
     if (oldWidget.router != widget.router) {
       oldWidget.router.routerDelegate.removeListener(_routed);
       widget.router.routerDelegate.addListener(_routed);
-      _onGuide = _guideOnTop();
-      _routeStep = _stepOnTop();
+      _path = _pathOnTop();
     }
   }
 
@@ -117,6 +130,7 @@ class _SetupReturnBarState extends ConsumerState<SetupReturnBar> {
 
   @override
   Widget build(BuildContext context) {
+    final routeStep = _routeStep;
     final pending = ref.watch(setupReturnPendingProvider);
     // One shape whether the bar shows or not: a parent of the Router that
     // changes type rebuilds the Router, which restores the stack from the
@@ -125,7 +139,7 @@ class _SetupReturnBarState extends ConsumerState<SetupReturnBar> {
       children: [
         Expanded(child: widget.child),
         // the bar stands outside the navigator, so no task's barrier covers it: while one is open the bar is away
-        if ((pending || _routeStep != null) && !_onGuide && !_taskOpen)
+        if ((pending || routeStep != null) && _path != '/setup' && !_taskOpen && !setupListBeside(context, _path))
           Material(
             key: const ValueKey('setup-return-bar'),
             color: Theme.of(context).colorScheme.secondaryContainer,
@@ -151,9 +165,11 @@ class _SetupReturnBarState extends ConsumerState<SetupReturnBar> {
                             .read(setupReturnPendingProvider.notifier)
                             .set(open: false);
                         widget.router.go('/setup');
+                        // what the step saved is read again, whichever list shows it
+                        ref.invalidate(workspaceSetupStatusProvider);
                       },
                     ),
-                    SetupNextStepButton(router: widget.router, routeStep: _routeStep),
+                    SetupNextStepButton(router: widget.router, routeStep: routeStep),
                   ],
                 ),
               ),

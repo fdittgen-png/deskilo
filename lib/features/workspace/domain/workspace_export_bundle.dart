@@ -28,7 +28,10 @@ import 'workspace_export_labels.dart';
 ///     file with its size and SHA-256;
 ///   * `files/<path>` — the workspace's own files from storage (plan
 ///     backgrounds, plan images, the report-image library), under the
-///     path they have in the bucket minus the workspace prefix.
+///     path they have in the bucket minus the workspace prefix;
+///   * `e-invoices-received/<name>` — the original of every invoice the
+///     business received, byte for byte. The manifest also names what
+///     belongs there and could not be read, with its reason.
 ///
 /// Pure Dart: no Flutter, no Supabase. The caller fetches, this packs.
 @visibleForTesting
@@ -37,6 +40,37 @@ const int workspaceExportFormatVersion = 1;
 /// One stored file of the workspace, as it will sit under `files/`.
 typedef ExportedFile = ({String path, Uint8List bytes});
 
+/// The folder of the received invoices' originals.
+const String receivedInvoicesFolder = 'e-invoices-received/';
+
+/// A file the export should hold and does not: its path, or the folder where the list of the files is missing; the
+/// reason, the same in every language; and the reason in the reader's words.
+typedef ExportedGap = ({String path, String reason, String words});
+
+/// The received invoices as the export holds them: their originals by their names in [receivedInvoicesFolder], what of
+/// them is missing, and whether the person is told of it.
+class ReceivedInvoicesExport {
+  const ReceivedInvoicesExport({this.files = const [], this.notRead = const [], this.sayMissing = false});
+
+  final List<ExportedFile> files;
+  final List<ExportedGap> notRead;
+  final bool sayMissing;
+}
+
+/// Every file the export holds beside its rows: the [stored] files of the workspace and the [received] invoices.
+class ExportedFiles {
+  const ExportedFiles({this.stored = const [], this.received = const ReceivedInvoicesExport()});
+
+  final List<ExportedFile> stored;
+  final ReceivedInvoicesExport received;
+
+  /// All of them under their full paths in the archive.
+  List<ExportedFile> get all => [
+    for (final f in stored) (path: 'files/${f.path}', bytes: f.bytes),
+    for (final f in received.files) (path: '$receivedInvoicesFolder${f.path}', bytes: f.bytes),
+  ];
+}
+
 /// What `manifest.json` says, built from exactly what goes in the ZIP.
 Map<String, Object?> _workspaceExportManifest({
   required String workspaceId,
@@ -44,6 +78,7 @@ Map<String, Object?> _workspaceExportManifest({
   required DateTime createdAt,
   required List<XlsxSheet> sheets,
   required List<ExportedFile> files,
+  required List<ExportedGap> notRead,
 }) =>
     {
       'format_version': workspaceExportFormatVersion,
@@ -56,10 +91,13 @@ Map<String, Object?> _workspaceExportManifest({
       'files': [
         for (final f in files)
           {
-            'path': 'files/${f.path}',
+            'path': f.path,
             'bytes': f.bytes.length,
             'sha256': sha256.convert(f.bytes).toString(),
           },
+      ],
+      'files_not_read': [
+        for (final gap in notRead) {'path': gap.path, 'reason': gap.reason, 'words': gap.words},
       ],
     };
 
@@ -86,10 +124,12 @@ Uint8List buildWorkspaceExportZip({
   required int? schemaVersion,
   required DateTime createdAt,
   required List<XlsxSheet> sheets,
-  List<ExportedFile> files = const [],
+  ExportedFiles files = const ExportedFiles(),
   List<XlsxSheet> dataSheets = const [],
 }) {
   final archive = Archive();
+  // the manifest and the archive are written from one list, so that neither knows a file the other does not
+  final held = files.all;
   void add(String path, List<int> bytes) =>
       archive.addFile(ArchiveFile(path, bytes.length, bytes));
 
@@ -105,12 +145,13 @@ Uint8List buildWorkspaceExportZip({
     schemaVersion: schemaVersion,
     createdAt: createdAt,
     sheets: dataSheets.isEmpty ? sheets : dataSheets,
-    files: files,
+    files: held,
+    notRead: files.received.notRead,
   );
   add('manifest.json',
       utf8.encode(const JsonEncoder.withIndent('  ').convert(manifest)));
-  for (final f in files) {
-    add('files/${f.path}', f.bytes);
+  for (final f in held) {
+    add(f.path, f.bytes);
   }
   return Uint8List.fromList(ZipEncoder().encode(archive));
 }

@@ -8169,11 +8169,29 @@ abstract class AppLocalizations {
   /// **'Book depreciation (recorded)'**
   String get biDepreciationTitle;
 
+  /// A cut of the figures on classes
+  ///
+  /// In en, this message translates to:
+  /// **'Hour of the day'**
+  String get biDimensionHour;
+
   /// #1923 B Web-BI toolbar and module section
   ///
   /// In en, this message translates to:
   /// **'Level'**
   String get biDimensionLevel;
+
+  /// A cut of the figures on classes, offered to who may see people
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher'**
+  String get biDimensionTeacher;
+
+  /// A cut of the figures on classes
+  ///
+  /// In en, this message translates to:
+  /// **'Day of the week'**
+  String get biDimensionWeekday;
 
   /// #2580 BI report editor
   ///
@@ -9081,6 +9099,12 @@ abstract class AppLocalizations {
   /// **'The server did not answer. Nothing was exported; try again.'**
   String get biExportFailedUnavailable;
 
+  /// Why an export of a week was refused
+  ///
+  /// In en, this message translates to:
+  /// **'A week cannot be exported. Choose a month, a quarter or a year.'**
+  String get biExportFailedWeek;
+
   /// #2581 analytical report print layout and exports
   ///
   /// In en, this message translates to:
@@ -9104,6 +9128,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{1 card is not in this export: its figure, filters or grouping is not one an export answers yet.} other{{count} cards are not in this export: their figure, filters or grouping are not ones an export answers yet.}}'**
   String biExportLeftOut(int count);
+
+  /// Said in every export of an analysis that is grouped on screen
+  ///
+  /// In en, this message translates to:
+  /// **'Not in this export: the grouping by “{dimension}”. It holds the totals only.'**
+  String biExportNotGrouped(String dimension);
 
   /// Business analytics dashboard: biExportPdf
   ///
@@ -9141,6 +9171,12 @@ abstract class AppLocalizations {
   /// **'Save the file'**
   String get biExportSave;
 
+  /// Stands for the value of a filter whose name the answer does not tell
+  ///
+  /// In en, this message translates to:
+  /// **'as chosen in the report'**
+  String get biExportScopeUnnamed;
+
   /// #2581 analytical report print layout and exports
   ///
   /// In en, this message translates to:
@@ -9158,6 +9194,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The two periods do not offer the same base; the ratio accounts for it, the raw figures do not compare directly.'**
   String get biExposureDiffers;
+
+  /// Button that applies the chosen filter
+  ///
+  /// In en, this message translates to:
+  /// **'Apply the filter'**
+  String get biFilterApply;
+
+  /// Field: what the filter goes by, such as service or teacher
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by'**
+  String get biFilterBy;
+
+  /// Shown when the filter is applied without a value
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what the filter shows.'**
+  String get biFilterChooseValue;
+
+  /// Title and button of the form that narrows the figures of the classes in a report
+  ///
+  /// In en, this message translates to:
+  /// **'Filter the classes'**
+  String get biFilterClasses;
+
+  /// Under a figure that a filter of the report does not reach
+  ///
+  /// In en, this message translates to:
+  /// **'A filter of the report does not narrow this figure.'**
+  String get biFilterNotReached;
+
+  /// Under a figure of the classes that several filters reach, in place of its number
+  ///
+  /// In en, this message translates to:
+  /// **'Several filters on the classes meet here, and this figure answers one at a time. Remove one to see it.'**
+  String get biFilterOneAtATime;
+
+  /// Field: the filter stands on this page or on the whole report
+  ///
+  /// In en, this message translates to:
+  /// **'Where it applies'**
+  String get biFilterWhere;
 
   /// #1924 finance KPI / #1923 analyses picker
   ///
@@ -9435,6 +9513,12 @@ abstract class AppLocalizations {
   /// **'no data'**
   String get biNoDataLabel;
 
+  /// Shown when week 53 is compared with the year before
+  ///
+  /// In en, this message translates to:
+  /// **'The year before has no week 53, so there is no same week to compare with.'**
+  String get biNoSameWeek;
+
   /// #1923 B Web-BI toolbar and module section
   ///
   /// In en, this message translates to:
@@ -9596,6 +9680,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'not in this export'**
   String get biPrintLeftOut;
+
+  /// Beside the title of a figure in groups, which an export leaves out
+  ///
+  /// In en, this message translates to:
+  /// **'not in this export: a figure in groups cannot be exported yet'**
+  String get biPrintLeftOutGrouped;
+
+  /// Beside the title of a figure an export of a week leaves out
+  ///
+  /// In en, this message translates to:
+  /// **'not in this export: it has no answer for a week. Choose a month, a quarter or a year.'**
+  String get biPrintLeftOutWeek;
 
   /// #2581 analytical report print layout and exports
   ///
@@ -9999,6 +10095,12 @@ abstract class AppLocalizations {
   /// **'The report could not be saved: no answer came back. Your changes are kept; retrying sends the same save again, it is never applied twice.'**
   String get biReportSaveFailed;
 
+  /// Why the analysis of a week is not saved as a report
+  ///
+  /// In en, this message translates to:
+  /// **'A report covers a month, a quarter or a year, not a week. Choose another period length, or save a view.'**
+  String get biReportWeekNotKept;
+
   /// #1923 B Web-BI toolbar and module section
   ///
   /// In en, this message translates to:
@@ -10195,6 +10297,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reserved'**
   String get biSeatReserved;
+
+  /// Title of an analysis card
+  ///
+  /// In en, this message translates to:
+  /// **'Who came'**
+  String get biSessionsAttendance;
+
+  /// How attendance is counted
+  ///
+  /// In en, this message translates to:
+  /// **'People who came ÷ people whose attendance is marked, over the classes that are over.'**
+  String get biSessionsAttendanceCounted;
+
+  /// Beside a figure on attendance
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance is not marked everywhere.'**
+  String get biSessionsAttendanceOpen;
+
+  /// The two sides of attendance
+  ///
+  /// In en, this message translates to:
+  /// **'{came} of {marked} people came'**
+  String biSessionsCame(String came, String marked);
+
+  /// Under the figures cut by teacher
+  ///
+  /// In en, this message translates to:
+  /// **'Figures of a few customers are not shown one by one.'**
+  String get biSessionsFewCustomers;
+
+  /// Title of an analysis card
+  ///
+  /// In en, this message translates to:
+  /// **'How full the classes were'**
+  String get biSessionsFillRate;
+
+  /// How the fill rate is counted
+  ///
+  /// In en, this message translates to:
+  /// **'Places taken ÷ places offered, over the classes that are over. A place counts as taken when somebody had it at the start, came or not, or cancelled late and nobody took it.'**
+  String get biSessionsFillRateCounted;
+
+  /// How many classes stand behind a count of people
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{in {count} class} other{in {count} classes}}'**
+  String biSessionsInClasses(int count);
+
+  /// Title of an analysis card
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled late'**
+  String get biSessionsLate;
+
+  /// How late cancellations are counted
+  ///
+  /// In en, this message translates to:
+  /// **'The late cancellations whose place nobody took again, added up over the classes that are over.'**
+  String get biSessionsLateCounted;
+
+  /// The row of the classes that take place in no room
+  ///
+  /// In en, this message translates to:
+  /// **'No room'**
+  String get biSessionsNoRoom;
+
+  /// Title of an analysis card
+  ///
+  /// In en, this message translates to:
+  /// **'Did not come'**
+  String get biSessionsNoShows;
+
+  /// How no-shows are counted
+  ///
+  /// In en, this message translates to:
+  /// **'The people marked as not having come, added up over the classes that are over.'**
+  String get biSessionsNoShowsCounted;
+
+  /// The row of the classes nobody is named for
+  ///
+  /// In en, this message translates to:
+  /// **'No teacher'**
+  String get biSessionsNoTeacher;
+
+  /// Why a figure on classes is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No class was held in this period, so there is nothing to count: this is not 0.'**
+  String get biSessionsNothingHeld;
+
+  /// Why a figure on attendance is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No attendance is marked for the classes of this period.'**
+  String get biSessionsNothingMarked;
+
+  /// The row of the teachers whose figures are not shown one by one
+  ///
+  /// In en, this message translates to:
+  /// **'Others'**
+  String get biSessionsOthers;
+
+  /// The two sides of the fill rate
+  ///
+  /// In en, this message translates to:
+  /// **'{taken} of {offered} places taken'**
+  String biSessionsPlacesTaken(String taken, String offered);
+
+  /// Under the figures cut by teacher
+  ///
+  /// In en, this message translates to:
+  /// **'A class given by two teachers stands under both, so the rows add up to more than the total.'**
+  String get biSessionsTwoTeachers;
+
+  /// Title of an analysis card
+  ///
+  /// In en, this message translates to:
+  /// **'Still waiting at the start'**
+  String get biSessionsWaiting;
+
+  /// How the waiting list is counted
+  ///
+  /// In en, this message translates to:
+  /// **'The people still on the waiting list when the class began, added up over the classes that are over.'**
+  String get biSessionsWaitingCounted;
 
   /// Business analytics dashboard: biShareByLevel
   ///
@@ -10696,6 +10924,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Team views'**
   String get biViewsTeam;
+
+  /// A week as a period of the analysis: its number, its year, its first and its last day
+  ///
+  /// In en, this message translates to:
+  /// **'Week {week}, {year} ({from} – {to})'**
+  String biWeek(String week, String year, String from, String to);
 
   /// Bill line for priced seat accessories charged per booked half-day (#170), shown only when the amount is non-zero; the amount renders trailing
   ///
@@ -23952,10 +24186,10 @@ abstract class AppLocalizations {
   /// **'Your supplier learns this only on your platform. Refuse it there too.'**
   String get eInvoiceArrivedRejectThere;
 
-  /// heading above the documents the platform handed over that are not in the inbox
+  /// heading above the documents, handed over by the platform or uploaded, that are not in the inbox
   ///
   /// In en, this message translates to:
-  /// **'Arrived from your platform'**
+  /// **'Arrived, not in your inbox'**
   String get eInvoiceArrivedTitle;
 
   /// why a document cannot be read
@@ -24297,7 +24531,7 @@ abstract class AppLocalizations {
   /// #2358 supplier e-invoice inbox
   ///
   /// In en, this message translates to:
-  /// **'Add a supplier invoice (XML)'**
+  /// **'Add a supplier invoice (XML or PDF)'**
   String get eInvoiceInboxAdd;
 
   /// #2358 supplier e-invoice inbox
@@ -24315,7 +24549,7 @@ abstract class AppLocalizations {
   /// #2358 supplier e-invoice inbox
   ///
   /// In en, this message translates to:
-  /// **'E-invoices your suppliers send you. Add the XML file (UBL or CII), then match it to an expense that was filed, or reject it.'**
+  /// **'E-invoices your suppliers send you. Add the XML file (UBL or CII) or the PDF with the invoice in it, then match it to an expense that was filed, or reject it.'**
   String get eInvoiceInboxIntro;
 
   /// #2358 supplier e-invoice inbox
@@ -24737,6 +24971,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Test environment (UAT)'**
   String get eInvoiceTestFieldsTitle;
+
+  /// the server could not store an uploaded PDF
+  ///
+  /// In en, this message translates to:
+  /// **'The PDF could not be added. Try again.'**
+  String get eInvoiceUploadFailed;
+
+  /// a PDF was uploaded while e-invoicing is off
+  ///
+  /// In en, this message translates to:
+  /// **'E-invoicing is switched off here. Nothing was added.'**
+  String get eInvoiceUploadFeatureOff;
+
+  /// the kinds of file the inbox takes, in the file dialog
+  ///
+  /// In en, this message translates to:
+  /// **'E-invoice (XML or PDF)'**
+  String get eInvoiceUploadFileTypes;
+
+  /// an uploaded file is no PDF
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a PDF. Nothing was added.'**
+  String get eInvoiceUploadNotAPdf;
+
+  /// whoever uploads a PDF has not the rights
+  ///
+  /// In en, this message translates to:
+  /// **'You may not add supplier invoices here. Someone who approves expenses and sees the finances can.'**
+  String get eInvoiceUploadNotAllowed;
+
+  /// the server ran out of time while it read an uploaded PDF
+  ///
+  /// In en, this message translates to:
+  /// **'Reading this PDF took too long. Nothing was added, and you can send it again.'**
+  String get eInvoiceUploadNotProcessed;
+
+  /// the server does not know the upload of a PDF yet
+  ///
+  /// In en, this message translates to:
+  /// **'Adding a PDF is not yet possible here. Nothing was added; an XML file can be.'**
+  String get eInvoiceUploadNotYet;
+
+  /// shown while an uploaded PDF is sent and read
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the PDF…'**
+  String get eInvoiceUploadReading;
+
+  /// button: sends the same PDF once more
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get eInvoiceUploadSendAgain;
+
+  /// said after an uploaded PDF was filed in the inbox
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice is in your inbox, to decide.'**
+  String get eInvoiceUploadToDecide;
+
+  /// an uploaded PDF is larger than the server takes [not a count: megabytes]
+  ///
+  /// In en, this message translates to:
+  /// **'This PDF is larger than {megabytes} MB. Nothing was added.'**
+  String eInvoiceUploadTooLarge(int megabytes);
 
   /// FAB label / dialog title for creating a level (floor)
   ///
@@ -29724,6 +30024,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings'**
   String get exportSheetNameSettingValues;
+
+  /// exportSheetName: the label for case 'take_on_batches', the files brought from another system.
+  ///
+  /// In en, this message translates to:
+  /// **'Files taken over'**
+  String get exportSheetNameTakeOnBatches;
+
+  /// exportSheetName: the label for case 'take_on_rows', the lines of the files brought from another system.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines taken over'**
+  String get exportSheetNameTakeOnRows;
 
   /// #3485 exportSheetName: the label for case 'tax_exemption_certificates'.
   ///
@@ -76514,6 +76826,18 @@ abstract class AppLocalizations {
   /// **'scales'**
   String get searchWordsSettingStockWeighedGoods;
 
+  /// other words the setting for the days the values are kept is found by, comma separated
+  ///
+  /// In en, this message translates to:
+  /// **'import, csv, move, migration, old data, delete, privacy, retention'**
+  String get searchWordsSettingTakeOnKeepDays;
+
+  /// other words the setting for the lines of a file is found by, comma separated
+  ///
+  /// In en, this message translates to:
+  /// **'import, csv, excel, spreadsheet, file size, move, migration, switch software'**
+  String get searchWordsSettingTakeOnMaxRows;
+
   /// #903 seat day timeline: seatDayAhead
   ///
   /// In en, this message translates to:
@@ -80791,6 +81115,66 @@ abstract class AppLocalizations {
   /// **'Checked in from the app'**
   String get sessionRosterViaMe;
 
+  /// What was sold: a place in a course of several dates
+  ///
+  /// In en, this message translates to:
+  /// **'Course'**
+  String get sessionRowsCourse;
+
+  /// What was sold: a membership
+  ///
+  /// In en, this message translates to:
+  /// **'Membership'**
+  String get sessionRowsMembership;
+
+  /// Button that reads the next page of a list
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get sessionRowsMore;
+
+  /// The list behind a figure is empty
+  ///
+  /// In en, this message translates to:
+  /// **'There are no rows for this period.'**
+  String get sessionRowsNone;
+
+  /// Why a row of a cut opens nothing while the page is filtered by something else
+  ///
+  /// In en, this message translates to:
+  /// **'The rows of one group open when the page is not narrowed by something else.'**
+  String get sessionRowsOneFilter;
+
+  /// Mark of a row whose amount is not settled
+  ///
+  /// In en, this message translates to:
+  /// **'Still open'**
+  String get sessionRowsOpen;
+
+  /// What was sold: a pass for several classes
+  ///
+  /// In en, this message translates to:
+  /// **'Pass'**
+  String get sessionRowsPass;
+
+  /// Refusal in place of the list of what each place was worth
+  ///
+  /// In en, this message translates to:
+  /// **'What each place was worth is shown only to people who may see customer data.'**
+  String get sessionRowsPeople;
+
+  /// What was sold: one place in a class
+  ///
+  /// In en, this message translates to:
+  /// **'Single place'**
+  String get sessionRowsPlace;
+
+  /// Button that opens the list behind a figure of the classes
+  ///
+  /// In en, this message translates to:
+  /// **'Show the rows behind it'**
+  String get sessionRowsShow;
+
   /// under the search of the sheet that sells a pass when no client is chosen
   ///
   /// In en, this message translates to:
@@ -80827,6 +81211,36 @@ abstract class AppLocalizations {
   /// **'Invoiced for classes'**
   String get sessionSalesInvoicedTitle;
 
+  /// Line under what was invoiced for classes: the part for memberships, which has no share per visit; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'For memberships, not shared per visit: {amount}'**
+  String sessionSalesMembership(String amount);
+
+  /// Name of the row of a cut by service, room, day, hour or teacher that holds amounts belonging to no single one of them
+  ///
+  /// In en, this message translates to:
+  /// **'Of no single one'**
+  String get sessionSalesNotAllocated;
+
+  /// Said in place of a figure or its rows where they are not available, as in the demonstration
+  ///
+  /// In en, this message translates to:
+  /// **'This is not shown here yet.'**
+  String get sessionSalesNotHere;
+
+  /// Line under what was invoiced for classes: the part no class has used yet; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Sold, not used yet: {amount}'**
+  String sessionSalesNotUsed(String amount);
+
+  /// Why an amount of the classes is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was sold or used in this period.'**
+  String get sessionSalesNothing;
+
   /// How the figure sessionSalesReceivedTitle is counted
   ///
   /// In en, this message translates to:
@@ -80844,6 +81258,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For each place its share of the sale that paid for it, on the day of the class. A later correction counts on the day it is made. A visit of a membership has no share.'**
   String get sessionSalesWorthCounted;
+
+  /// Note under the worth of the classes
+  ///
+  /// In en, this message translates to:
+  /// **'What some places were worth is still open, so this amount can change.'**
+  String get sessionSalesWorthOpen;
 
   /// Name of a figure: what the classes held were worth, from the sales that paid for the places. Never a word for revenue or turnover
   ///
@@ -82849,6 +83269,18 @@ abstract class AppLocalizations {
   /// **'On: a new stock item is proposed in kilograms instead of pieces (a butcher, a bakery, a grocery counter). Any item can still be given another unit.'**
   String get settingHintStockWeighedGoods;
 
+  /// what the setting for the days such values are kept does
+  ///
+  /// In en, this message translates to:
+  /// **'How many days the values of each line of a file from another system are kept. After that they are emptied; the key in the old system, the outcome and the record made of it stay.'**
+  String get settingHintTakeOnKeepDays;
+
+  /// what the setting for the lines of a file brought from another system does
+  ///
+  /// In en, this message translates to:
+  /// **'How many lines a file with customers, suppliers, items or opening stock from another system may have. A longer file is not taken; split it before you bring it.'**
+  String get settingHintTakeOnMaxRows;
+
   /// #4416 Platform setting trace.report_max_bytes: what it decides, under its name
   ///
   /// In en, this message translates to:
@@ -84103,6 +84535,18 @@ abstract class AppLocalizations {
   /// **'Goods are sold by weight'**
   String get settingLabelStockWeighedGoods;
 
+  /// the name of the setting for how many days the values of a file brought from another system are kept
+  ///
+  /// In en, this message translates to:
+  /// **'Days the values of such a file are kept'**
+  String get settingLabelTakeOnKeepDays;
+
+  /// the name of the setting for how many lines a file brought from another system may have
+  ///
+  /// In en, this message translates to:
+  /// **'Lines in a file from another system'**
+  String get settingLabelTakeOnMaxRows;
+
   /// #4416 Platform setting trace.report_max_bytes: its name in the settings editor
   ///
   /// In en, this message translates to:
@@ -84967,18 +85411,6 @@ abstract class AppLocalizations {
   /// **'Advanced settings'**
   String get setupAdvancedSettings;
 
-  /// #4074 the setup head's count of every step the space uses, named as all steps. The numbers are figures after a label and a colon, read as values. [not a count: done, total]
-  ///
-  /// In en, this message translates to:
-  /// **'All steps: {done} of {total}'**
-  String setupAllSteps(int done, int total);
-
-  /// #4074 the line under the all-steps count: it includes steps for later.
-  ///
-  /// In en, this message translates to:
-  /// **'Includes steps for later'**
-  String get setupAllStepsNote;
-
   /// #3703 the setup questions: an answer saved before sources were kept, until the owner confirms it
   ///
   /// In en, this message translates to:
@@ -85165,6 +85597,12 @@ abstract class AppLocalizations {
   /// **'The basics could not be saved. Try again.'**
   String get setupBasicsSaveFailed;
 
+  /// Link of the setup guide to the page that reviews the answers and opens the business.
+  ///
+  /// In en, this message translates to:
+  /// **'Check and go live'**
+  String get setupCheckAndGoLive;
+
   /// Workspace configuration guidance and status.
   ///
   /// In en, this message translates to:
@@ -85237,12 +85675,6 @@ abstract class AppLocalizations {
   /// **'Preview only — nothing has been applied.'**
   String get setupChoicesUnsaved;
 
-  /// #3629 the setup guide's steps beside a step on a large window: how many of the steps the space uses are done.
-  ///
-  /// In en, this message translates to:
-  /// **'{total, plural, one{{total} step} other{{total} steps}}, {done, plural, =0{none done} one{{done} done} other{{done} done}}'**
-  String setupDeskProgress(int done, int total);
-
   /// #2869 setup drafts: another configurer changed the setup step's draft meanwhile
   ///
   /// In en, this message translates to:
@@ -85309,6 +85741,42 @@ abstract class AppLocalizations {
   /// **'Open the roles'**
   String get setupEmployeesRoles;
 
+  /// Heading of the setup guide while nobody has booked a place, a class or an appointment yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the first booking'**
+  String get setupFirstGoalBooking;
+
+  /// The one counter of the setup guide, under its heading: how many of the one or two steps before the first goal are done. Both numbers are figures read as values. [not a count: done, total]
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String setupFirstGoalCount(int done, int total);
+
+  /// Heading of the setup guide of an association that has not charged a membership fee yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Charge the first membership fee'**
+  String get setupFirstGoalFee;
+
+  /// Heading of the setup guide while a business has not issued an invoice yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Send your first invoice'**
+  String get setupFirstGoalInvoice;
+
+  /// The setup banner as one text, where it has no title: the first goal, such as Send your first invoice, then how far the business is, such as 1 of 2 done and the next step.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal}: {progress}'**
+  String setupGoalBannerLine(String goal, String progress);
+
+  /// Line of the setup banner on the overview, What needs you and Reserve: how many of the one or two steps before the first goal are done, and the step to do now. Both numbers are figures read as values. [not a count: done, total]
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done · Next: {step}'**
+  String setupGoalBannerNext(int done, int total, String step);
+
   /// #3076 — the check page says which goal decides what stops opening.
   ///
   /// In en, this message translates to:
@@ -85321,17 +85789,29 @@ abstract class AppLocalizations {
   /// **'Change'**
   String get setupGoalChange;
 
-  /// #4074 the setup head's count of the chosen goal's checks, named as the goal's. The count is of the checks (required); how many are done is a figure read as a value. [not a count: ready]
+  /// Button of the ready card: opens the page where the members' fees are charged.
   ///
   /// In en, this message translates to:
-  /// **'{required, plural, one{This goal: {ready} of {required} check done} other{This goal: {ready} of {required} checks done}}'**
-  String setupGoalChecks(int ready, int required);
+  /// **'Charge the fees'**
+  String get setupGoalChargeFees;
 
-  /// #3076 — the hub states the goal the space chose, derived from the last milestone that applies.
+  /// Button of the ready card: opens the calendar, where a class or an appointment is booked.
   ///
   /// In en, this message translates to:
-  /// **'Your goal: {milestone}'**
-  String setupGoalLine(String milestone);
+  /// **'Open the calendar'**
+  String get setupGoalOpenCalendar;
+
+  /// Button of the ready card: opens the plan, where a place is booked.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the plan'**
+  String get setupGoalOpenPlan;
+
+  /// Card of the setup guide once the steps before the first goal are done.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is ready'**
+  String get setupGoalReady;
 
   /// #2875 setup grow steps: setupGrowBooksAccrual
   ///
@@ -85522,7 +86002,7 @@ abstract class AppLocalizations {
   /// #2875 setup grow steps: setupGrowLegalAskRegime
   ///
   /// In en, this message translates to:
-  /// **'Which VAT regime applies to the space.'**
+  /// **'Which VAT regime applies to the business.'**
   String get setupGrowLegalAskRegime;
 
   /// #2875 setup grow steps: setupGrowLegalAskRegister
@@ -85627,6 +86107,18 @@ abstract class AppLocalizations {
   /// **'SAMPLE: not a real invoice, and no number is taken'**
   String get setupGrowSampleBadge;
 
+  /// Buyer on the sample invoice of the setup guide, for a business that charges no membership fees.
+  ///
+  /// In en, this message translates to:
+  /// **'A customer'**
+  String get setupGrowSampleCustomer;
+
+  /// The one line of the sample invoice of the setup guide, for a business that charges no membership fees.
+  ///
+  /// In en, this message translates to:
+  /// **'Example line'**
+  String get setupGrowSampleItem;
+
   /// #2875 setup grow steps: setupGrowSampleLine
   ///
   /// In en, this message translates to:
@@ -85705,58 +86197,17 @@ abstract class AppLocalizations {
   /// **'Guidance and checks'**
   String get setupGuidanceTitle;
 
-  /// #2869 setup guide: opens the levels screen to add the step's part of the space
+  /// Folded group of the setup guide: every step that can wait until after the first goal.
   ///
   /// In en, this message translates to:
-  /// **'Add it'**
-  String get setupGuideAddIt;
-
-  /// #2869 setup guide: the folded group of steps whose feature is outside the levels the owner chose
-  ///
-  /// In en, this message translates to:
-  /// **'Add more to your space'**
-  String get setupGuideAddMore;
-
-  /// #2869 setup guide: setupGuideAllDone
-  ///
-  /// In en, this message translates to:
-  /// **'Your space has everything you chose.'**
-  String get setupGuideAllDone;
-
-  /// #2869 setup guide: setupGuideBanner. The number is not a count: it is a ratio or progress fraction of two numerals (a position). [not a count: ready, required]
-  ///
-  /// In en, this message translates to:
-  /// **'{milestone}: {ready} of {required} done · Next: {step}'**
-  String setupGuideBanner(
-    String milestone,
-    int ready,
-    int required,
-    String step,
-  );
-
-  /// #2869 setup guide: setupGuideDeferred
-  ///
-  /// In en, this message translates to:
-  /// **'Set aside'**
-  String get setupGuideDeferred;
+  /// **'Later'**
+  String get setupGuideAfterGoal;
 
   /// #2869 setup guide: setupGuideDone
   ///
   /// In en, this message translates to:
   /// **'Done'**
   String get setupGuideDone;
-
-  /// #2869 setup guide: a step's time as a range (the catalogue estimate to twice it), never a promise. The number is not a count: it is a duration or size shown with an invariant unit symbol (h, min, s, MB). [not a count: low, high]
-  ///
-  /// In en, this message translates to:
-  /// **'about {low}–{high} min'**
-  String setupGuideEstimate(int low, int high);
-
-  /// #2869 setup guide: setupGuideLater
-  ///
-  /// In en, this message translates to:
-  /// **'For a later milestone'**
-  String get setupGuideLater;
 
   /// #2868 setup levels: setupGuideLevelsLink
   ///
@@ -85770,29 +86221,11 @@ abstract class AppLocalizations {
   /// **'Mark as done'**
   String get setupGuideMarkDone;
 
-  /// #2869 setup guide: setupGuideNext
-  ///
-  /// In en, this message translates to:
-  /// **'Next'**
-  String get setupGuideNext;
-
   /// #2875 setup guide locks: setupGuideNoInvoicing
   ///
   /// In en, this message translates to:
   /// **'{money, select, statements{Invoicing is not chosen: members get statements of what they owe and pay against them. No VAT, numbering or e-invoicing is needed, so the guide does not ask for them.} other{Invoicing is not chosen: no VAT, numbering or e-invoicing is needed, so the guide does not ask for them.}}'**
   String setupGuideNoInvoicing(String money);
-
-  /// #2869 setup guide: the state of a step outside the chosen levels
-  ///
-  /// In en, this message translates to:
-  /// **'Not in your setup'**
-  String get setupGuideNotInSetup;
-
-  /// #2869 setup guide: setupGuideOptional
-  ///
-  /// In en, this message translates to:
-  /// **'More for your space'**
-  String get setupGuideOptional;
 
   /// #2869 setup guide: setupGuideProgress. The number is not a count: it is a ratio or progress fraction of two numerals (a position). [not a count: ready, required]
   ///
@@ -85818,12 +86251,6 @@ abstract class AppLocalizations {
   /// **'Setup guide'**
   String get setupGuideTitle;
 
-  /// #2869 setup guide: setupGuideToDo
-  ///
-  /// In en, this message translates to:
-  /// **'What it still needs'**
-  String get setupGuideToDo;
-
   /// #2872 — opens the public demo at the screen where this step is done, in a space where it is already set up.
   ///
   /// In en, this message translates to:
@@ -85835,18 +86262,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The setup status could not be read. Try again in a moment.'**
   String get setupGuideUnavailable;
-
-  /// #2869 — the time the next milestone still needs, as a range summed from its open steps' estimates. The number is not a count: it is a duration or size shown with an invariant unit symbol (h, min, s, MB). [not a count: low, high]
-  ///
-  /// In en, this message translates to:
-  /// **'About {low}–{high} min until: {milestone}'**
-  String setupGuideUntil(int low, int high, String milestone);
-
-  /// #2869 setup guide: setupGuideWaiting
-  ///
-  /// In en, this message translates to:
-  /// **'Waiting'**
-  String get setupGuideWaiting;
 
   /// #2869 setup guide: setupGuideWaitsFor
   ///
@@ -85971,7 +86386,7 @@ abstract class AppLocalizations {
   /// #2876 setup launch: setupLaunchCannot
   ///
   /// In en, this message translates to:
-  /// **'Go live becomes possible once every milestone is reached.'**
+  /// **'You can go live once everything under “What is ready” is done.'**
   String get setupLaunchCannot;
 
   /// #2876 setup launch: setupLaunchChange
@@ -86007,7 +86422,7 @@ abstract class AppLocalizations {
   /// #2876 setup launch: setupLaunchGoLiveBody
   ///
   /// In en, this message translates to:
-  /// **'Your configuration is copied to the real space of this pair, where members see it at once. Bookings, invoices and payments made there are real and cannot be taken back. On the next screen you choose what to copy.'**
+  /// **'Your configuration is copied to your real business, where members see it at once. Bookings, invoices and payments made there are real and cannot be taken back. On the next screen you choose what to copy.'**
   String get setupLaunchGoLiveBody;
 
   /// #2876 setup launch: setupLaunchGoLiveConfirm
@@ -86049,19 +86464,19 @@ abstract class AppLocalizations {
   /// #2876 setup launch: setupLaunchIsLive
   ///
   /// In en, this message translates to:
-  /// **'This is the real space: it is live.'**
+  /// **'This business is live.'**
   String get setupLaunchIsLive;
 
-  /// #2876 setup launch: setupLaunchLink
+  /// The check page of a real business that has steps left; the steps follow below, each with its way to fix it
   ///
   /// In en, this message translates to:
-  /// **'Check your answers and go live'**
-  String get setupLaunchLink;
+  /// **'This business is live. Still open:'**
+  String get setupLaunchLiveOpen;
 
   /// #2876 setup launch: setupLaunchMilestones
   ///
   /// In en, this message translates to:
-  /// **'Milestones'**
+  /// **'What is ready'**
   String get setupLaunchMilestones;
 
   /// #3076 check page: opens at the nearest milestone reached when the goal is not
@@ -86079,7 +86494,7 @@ abstract class AppLocalizations {
   /// #2876 setup launch: setupLaunchPublicOff
   ///
   /// In en, this message translates to:
-  /// **'Nothing about your space is public yet.'**
+  /// **'Nothing about your business is public yet.'**
   String get setupLaunchPublicOff;
 
   /// #2876 setup launch: setupLaunchPublicOn
@@ -86087,12 +86502,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your public page is visible to everyone.'**
   String get setupLaunchPublicOn;
-
-  /// #2876 setup launch: setupLaunchReached
-  ///
-  /// In en, this message translates to:
-  /// **'Reached'**
-  String get setupLaunchReached;
 
   /// #2876 setup launch: setupLaunchReport
   ///
@@ -86655,12 +87064,6 @@ abstract class AppLocalizations {
   /// Workspace configuration guidance and status.
   ///
   /// In en, this message translates to:
-  /// **'You can do this while the earlier milestone is waiting.'**
-  String get setupNextIndependent;
-
-  /// Workspace configuration guidance and status.
-  ///
-  /// In en, this message translates to:
   /// **'Next: {step}'**
   String setupNextNamed(String step);
 
@@ -86922,24 +87325,6 @@ abstract class AppLocalizations {
   /// **'These keys do not show whether they are test or live keys. Check them in the provider\'s dashboard.'**
   String get setupOnlineTestUnverified;
 
-  /// Workspace configuration guidance and status.
-  ///
-  /// In en, this message translates to:
-  /// **'Progress by outcome'**
-  String get setupOutcomeProgress;
-
-  /// Workspace configuration guidance and status.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose what your workspace needs to see its setup plan.'**
-  String get setupOverviewChoose;
-
-  /// Workspace configuration guidance and status.
-  ///
-  /// In en, this message translates to:
-  /// **'Your chosen goal is configured. You can review or change it here at any time.'**
-  String get setupOverviewReady;
-
   /// Workspace configuration guidance and status. The number is not a count: it is a figure after a label and a colon or in brackets, read as a value; the sentence has no noun to agree with. [not a count: count]
   ///
   /// In en, this message translates to:
@@ -86949,20 +87334,8 @@ abstract class AppLocalizations {
   /// Workspace configuration guidance and status.
   ///
   /// In en, this message translates to:
-  /// **'Workspace status'**
-  String get setupOverviewTitle;
-
-  /// Workspace configuration guidance and status.
-  ///
-  /// In en, this message translates to:
   /// **'Some checks are unavailable. Refresh the status before considering setup complete.'**
   String get setupOverviewUnchecked;
-
-  /// Workspace configuration guidance and status.
-  ///
-  /// In en, this message translates to:
-  /// **'This milestone is waiting. The tasks below explain who can unblock it.'**
-  String get setupOverviewWaiting;
 
   /// #2871 setup run steps: setupPaymentsPreviewEmpty
   ///
@@ -87558,18 +87931,6 @@ abstract class AppLocalizations {
   /// **'The service could not be added. Try again.'**
   String get setupServicesSaveFailed;
 
-  /// #3282 a setup step whose feature is on but not configured yet.
-  ///
-  /// In en, this message translates to:
-  /// **'Switched on, still to configure'**
-  String get setupStateEnabled;
-
-  /// #3282 a setup step the server cannot verify, which the owner marked done.
-  ///
-  /// In en, this message translates to:
-  /// **'Configured, marked done by you'**
-  String get setupStateMarkedDone;
-
   /// #3485 setupStateName: the label for case 'blocked'.
   ///
   /// In en, this message translates to:
@@ -87606,17 +87967,11 @@ abstract class AppLocalizations {
   /// **'Done'**
   String get setupStateNameReady;
 
-  /// #3282 a setup step the server cannot verify, still open: the owner decides.
+  /// The one button of the next step in the setup guide: opens it.
   ///
   /// In en, this message translates to:
-  /// **'Needs your decision'**
-  String get setupStateNeedsDecision;
-
-  /// #3282 a setup step the server checked and found configured.
-  ///
-  /// In en, this message translates to:
-  /// **'Configured and checked'**
-  String get setupStateVerified;
+  /// **'Continue'**
+  String get setupStepContinue;
 
   /// #3076 — on the last step page of the guide: goes back to the guide, nothing is left.
   ///
@@ -87888,6 +88243,12 @@ abstract class AppLocalizations {
   /// **'Leave this step?'**
   String get setupStepLeaveTitle;
 
+  /// Under a step of the setup guide that another step waits for: names that step.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed for: {step}'**
+  String setupStepNeededFor(String step);
+
   /// #3076 — on a step page of the guide: goes on to the next step still to do.
   ///
   /// In en, this message translates to:
@@ -87899,12 +88260,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open it'**
   String get setupStepOpenScreen;
-
-  /// #4074 where a step stands in the guide and its name, beside its number. The numbers are positions, not a quantity. [not a count: number, total]
-  ///
-  /// In en, this message translates to:
-  /// **'Step {number} of {total} · {name}'**
-  String setupStepPosition(int number, int total, String name);
 
   /// #2870 setup steps: setupStepPreviewTitle
   ///
@@ -88041,7 +88396,7 @@ abstract class AppLocalizations {
   /// #3485 setupStepTitle: the label for case 'payment_methods'.
   ///
   /// In en, this message translates to:
-  /// **'How members pay'**
+  /// **'How you get paid'**
   String get setupStepTitlePaymentMethods;
 
   /// #3485 setupStepTitle: the label for case 'places'.
@@ -88146,17 +88501,185 @@ abstract class AppLocalizations {
   /// **'VAT'**
   String get setupStepTitleVat;
 
-  /// #3282 the breadcrumb on a setup task: the workspace, the configuration home, the task.
+  /// Value of the step Approvals: for how many kinds of request a rule asks for an approval.
   ///
   /// In en, this message translates to:
-  /// **'{workspace} › Configure workspace › {task}'**
-  String setupTaskBreadcrumb(String workspace, String task);
+  /// **'{count, plural, one{{count} kind of request needs an approval} other{{count} kinds of request need an approval}}'**
+  String setupValueApprovals(int count);
 
-  /// Workspace configuration guidance and status.
+  /// Value of the first setup step: the country, the currency code and the city of the time zone.
   ///
   /// In en, this message translates to:
-  /// **'Status is based on saved settings. Opening a task does not complete it.'**
-  String get setupTaskSaved;
+  /// **'{country}, {currency}, {city} time'**
+  String setupValueBasics(String country, String currency, String city);
+
+  /// Button: opens a step that holds the usual values, to change them.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get setupValueChange;
+
+  /// Several open days in a row, by the names of the first and the last, for example: Monday to Friday.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String setupValueDays(String from, String to);
+
+  /// Value of the step Opening hours: open on all seven days. Starts with a small letter; it can stand after a colon.
+  ///
+  /// In en, this message translates to:
+  /// **'every day'**
+  String get setupValueEveryDay;
+
+  /// Value of the step Prices with several monthly fees: how many, the lowest and the highest amount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} fee} other{{count} fees}}, from {low} to {high} a month'**
+  String setupValueFees(int count, String low, String high);
+
+  /// Value of the step Opening hours: the open days, then from when to when.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}, {from}–{to}'**
+  String setupValueHours(String days, String from, String to);
+
+  /// Button: the usual values of this step are right for the business; the step counts as done.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get setupValueKeep;
+
+  /// Value of the step Approvals: no request needs one. Starts with a small letter; it can stand after a colon.
+  ///
+  /// In en, this message translates to:
+  /// **'no approvals'**
+  String get setupValueNoApprovals;
+
+  /// Value of the step VAT for a business that charges none. Starts with a small letter; it can stand after a colon.
+  ///
+  /// In en, this message translates to:
+  /// **'you charge no VAT'**
+  String get setupValueNoVat;
+
+  /// Under a step of the setup guide that still holds what every new business starts with.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual values'**
+  String get setupValueUsual;
+
+  /// A step of the setup guide that still holds what every new business starts with, and what that is, for example: Usual values: France, EUR, Paris time. The value starts with a small letter where the language allows it.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual values: {value}'**
+  String setupValueUsualWith(String value);
+
+  /// The city of the time zone Europe/Amsterdam, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Amsterdam'**
+  String get setupZoneCityAmsterdam;
+
+  /// The city of the time zone Europe/Athens, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Athens'**
+  String get setupZoneCityAthens;
+
+  /// The city of the time zone Europe/Berlin, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Berlin'**
+  String get setupZoneCityBerlin;
+
+  /// The city of the time zone Europe/Brussels, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Brussels'**
+  String get setupZoneCityBrussels;
+
+  /// The city of the time zone Europe/Bucharest, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Bucharest'**
+  String get setupZoneCityBucharest;
+
+  /// The city of the time zone Europe/Copenhagen, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Copenhagen'**
+  String get setupZoneCityCopenhagen;
+
+  /// The city of the time zone Europe/Dublin, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Dublin'**
+  String get setupZoneCityDublin;
+
+  /// The city of the time zone Europe/Lisbon, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Lisbon'**
+  String get setupZoneCityLisbon;
+
+  /// The city of the time zone Europe/London, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'London'**
+  String get setupZoneCityLondon;
+
+  /// The city of the time zone Europe/Luxembourg, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Luxembourg'**
+  String get setupZoneCityLuxembourg;
+
+  /// The city of the time zone Europe/Paris, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Paris'**
+  String get setupZoneCityParis;
+
+  /// The city of the time zone Europe/Prague, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Prague'**
+  String get setupZoneCityPrague;
+
+  /// The city of the time zone Europe/Rome, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Rome'**
+  String get setupZoneCityRome;
+
+  /// The city of the time zone Europe/Stockholm, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Stockholm'**
+  String get setupZoneCityStockholm;
+
+  /// The city of the time zone Asia/Tokyo, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Tokyo'**
+  String get setupZoneCityTokyo;
+
+  /// The city of the time zone Europe/Vienna, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Vienna'**
+  String get setupZoneCityVienna;
+
+  /// The city of the time zone Europe/Warsaw, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Warsaw'**
+  String get setupZoneCityWarsaw;
+
+  /// The city of the time zone Europe/Zurich, as the person's language writes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Zurich'**
+  String get setupZoneCityZurich;
 
   /// Screen-reader announcement when the bar is swiped away (#1173)
   ///
@@ -99674,6 +100197,36 @@ abstract class AppLocalizations {
   /// **'Years to keep'**
   String get taxRefYears;
 
+  /// Under the hours: what is counted
+  ///
+  /// In en, this message translates to:
+  /// **'The classes held in this period, from start to end. Appointments are not counted.'**
+  String get teacherHoursCounted;
+
+  /// In place of the hours when there was no class
+  ///
+  /// In en, this message translates to:
+  /// **'No class was held in this period.'**
+  String get teacherHoursNone;
+
+  /// Under the hours when a class had two teachers
+  ///
+  /// In en, this message translates to:
+  /// **'A class with two teachers counts its whole time for both.'**
+  String get teacherHoursShared;
+
+  /// Button and title: how long each teacher gave classes in the period
+  ///
+  /// In en, this message translates to:
+  /// **'Hours given per teacher'**
+  String get teacherHoursTitle;
+
+  /// In place of the hours when the answer has no end for some class
+  ///
+  /// In en, this message translates to:
+  /// **'The hours cannot be shown: the server did not say when every class ended.'**
+  String get teacherHoursUnreadable;
+
   /// #1658 template_exact_apply
   ///
   /// In en, this message translates to:
@@ -108715,6 +109268,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'One ZIP: every dataset in a workbook (bookings, payments, invoices, members, the floor plan — a tab each), a manifest counting its rows, and the space\'s stored files.'**
   String get workspaceExcelExportSubtitle;
+
+  /// in the list inside the export: why the original of a received e-invoice is missing
+  ///
+  /// In en, this message translates to:
+  /// **'DesKilo holds no file for this document.'**
+  String get workspaceExportOriginalsEmpty;
+
+  /// in the list inside the export: why the original of a received e-invoice is missing
+  ///
+  /// In en, this message translates to:
+  /// **'The file is no longer there, or you may not read it.'**
+  String get workspaceExportOriginalsGone;
+
+  /// in the list inside the export: the received e-invoices could not all be listed
+  ///
+  /// In en, this message translates to:
+  /// **'The list of the received e-invoices could not be read to its end. More of them may be missing. Make the export again.'**
+  String get workspaceExportOriginalsListNotRead;
+
+  /// said after the export was saved, when an original of a received e-invoice is not in it; manifest.json is the name of a file
+  ///
+  /// In en, this message translates to:
+  /// **'Not every received e-invoice is in the export. The file manifest.json in it says which one is missing and why.'**
+  String get workspaceExportOriginalsMissing;
+
+  /// in the list inside the export: why the original of a received e-invoice is missing
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be read. Make the export again.'**
+  String get workspaceExportOriginalsNotRead;
+
+  /// in the list inside the export: the server does not hand out the received e-invoices yet
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the received e-invoices for an export is not yet possible here.'**
+  String get workspaceExportOriginalsNotYet;
 
   /// #3884 Note written on the Reservations sheet of the workspace export: bookings with a status this app version does not know are not in the file.
   ///
