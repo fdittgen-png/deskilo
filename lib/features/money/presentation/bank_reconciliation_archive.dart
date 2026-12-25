@@ -1,16 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
 import '../../../core/files/file_names.dart';
-import '../../../core/i18n/money_format.dart';
+import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/state/policy_read.dart';
 import '../../auth/providers/auth_providers.dart';
 import '../domain/archive_bundle.dart' show textBytes;
 import '../domain/bank/bank_records.dart' show bankStatementReaders;
-import '../domain/bank/reconciliation_report.dart';
 import '../domain/seller_address.dart';
 import '../providers/bank_statement_providers.dart';
 import '../providers/money_providers.dart';
@@ -55,9 +53,11 @@ class BankReconciliationArchive {
 
     final reader = ref.read(bankReconciliationReaderProvider);
     final limits = ref.read(bankImportSettingsProvider).limits;
+    final accounts = await ref.read(bankAccountsProvider(workspaceId).future);
     final reports = await reader.readYear(
       workspaceId: workspaceId,
       year: year,
+      accounts: accounts,
       sourceLimits: limits,
     );
     // #3742 — the letter is printed with the owner's template, read.
@@ -83,18 +83,11 @@ class BankReconciliationArchive {
       if (!sameScope() || workspace == null) {
         throw StateError('workspace changed while building bank report');
       }
-      final locale = Localizations.localeOf(context).toString();
-      final date = DateFormat.yMMMd(locale);
+      final content = bankReconciliationContent(report, words, appFormatOf(context));
       final data = <String, Object?>{
         'workspace': workspace.name,
         'workspace_address': sellerAddressOf(workspace: workspace),
-        ...bankReconciliationReportData(
-          report,
-          words: words,
-          money: (minor, currency) =>
-              moneyFormat(currency, locale: locale).formatMinor(minor),
-          date: date.format,
-        ),
+        ...content.data,
       };
       final letter = prepareLetter(
         context,
@@ -102,7 +95,7 @@ class BankReconciliationArchive {
         letter: PrintedLetter(
           kind: 'bank_reconciliation',
           title: title,
-          mandatoryNotices: bankReconciliationNotices(words, report),
+          mandatoryNotices: content.notices,
         ),
         data: data,
       );

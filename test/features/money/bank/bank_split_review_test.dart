@@ -225,7 +225,7 @@ void main() {
     expect(key('bank-customer-group-m2'), findsOneWidget);
     await tap(tester, key('bank-match-invoice-id-B1'));
     await tap(tester, key('bank-review-add'));
-    expect(key('bank-match-invoice-id-A1'), findsNothing, reason: 'one payment pays one customer');
+    expect(key('bank-match-invoice-id-A1'), findsOneWidget, reason: 'an invoice of any customer can join');
     await tap(tester, key('bank-match-invoice-id-B2'));
     expect(find.text('Confirm €150.00 for 2 invoices'), findsOneWidget);
     await tap(tester, key('bank-review-change-customer'));
@@ -473,6 +473,7 @@ void main() {
     final row = key('bank-line-tile-${(await line(25)).id}');
     final rows = find.descendant(of: find.byType(ListView).first, matching: find.byType(Scrollable)).first;
     await tester.scrollUntilVisible(row, 300, scrollable: rows);
+    await tester.pump(); // the row stands in its place only once the scrolled frame is drawn
     await tap(tester, row);
     final before = tester.getTopLeft(row);
     await tap(tester, key('bank-candidate-id-N10'));

@@ -1504,16 +1504,35 @@
   "bankBasisQrReference": "référence QR",
   "bankBatchLine": "{amount} le {date}",
   "bankBatchLineConfirmed": "{invoice} : confirmé",
-  "bankBatchLineRefused": "{invoice} : non confirmé. Rapprochez ce mouvement seul.",
+  "bankBatchLineNotSaved": "{invoice} : non confirmé. {reason}",
   "bankBatchResultTitle": "{count, plural, =0{Aucun rapprochement n’a été confirmé} one{1 rapprochement a été confirmé} other{{count} rapprochements ont été confirmés}}",
   "bankBatchSettles": "Règle {invoice} de {member}",
   "bankBatchTitle": "Confirmer ces rapprochements ?",
   "bankBatchTotal": "Total en {currency} : {amount}",
+  "bankBillApprovedNotMatched": "La facture est approuvée. Le mouvement n’y est pas encore rapproché. {why}",
   "bankBillBasisIban": "suggérée : IBAN du fournisseur",
   "bankBillBasisName": "suggérée : nom du fournisseur",
+  "bankBillChanged": "La facture a été modifiée entre-temps. Vérifiez-la de nouveau.",
+  "bankBillHigher": "La facture est plus élevée de {amount}.",
+  "bankBillLower": "La facture est moins élevée de {amount}.",
+  "bankBillMatchNow": "Rapprocher le mouvement · {amount}",
+  "bankBillOtherCurrency": "La facture est dans une autre devise que le mouvement.",
+  "bankBillRightAndPaid": "La facture est juste et payée · {amount}",
+  "bankBillWaitsFor": "En attente de : {who}, pour approuver la facture",
+  "bankCheckAddsUp": "Le compte est juste",
+  "bankCheckDiffers": "Le compte n’est pas juste : {amount} d’écart",
+  "bankCheckExplained": "{explained, plural, one{{explained} expliqué} other{{explained} expliqués}} sur {movements, plural, one{{movements}} other{{movements}}}",
+  "bankCheckFirst": "Le premier relevé de ce compte",
+  "bankCheckFollows": "Fait suite au dernier relevé",
+  "bankCheckMissing": "{amount} manquent entre deux relevés",
+  "bankCheckOverlaps": "A des jours en commun avec le dernier relevé : on ne sait pas s’il en manque un.",
+  "bankCheckSum": "Début {opening} + mouvements {movements} = fin {closing}",
+  "bankCheckSumShared": "Un autre relevé contient une partie des mêmes jours : la somme ne peut pas être vérifiée.",
+  "bankCheckSumUnknown": "Mouvements {movements}. La banque n’indique pas les deux soldes : la somme ne peut pas être vérifiée.",
+  "bankCheckUnknown": "On ne sait pas s’il manque un relevé avant celui-ci : la banque n’indique pas les deux soldes.",
+  "bankCheckWorkedOut": "Le solde de début est calculé à partir du solde de fin.",
   "bankChooseMovement": "Choisissez à gauche un mouvement entrant : ses factures ouvertes sont listées ici.",
   "bankChooseOtherEnd": "Pas une facture : autres choix",
-  "bankConfirmReferences": "{count, plural, one{Confirmer {count} rapprochement par référence} other{Confirmer {count} rapprochements par référence}}",
   "bankConfirmedReferences": "{count, plural, one{{count} paiement rapproché.} other{{count} paiements rapprochés.}}",
   "bankCsvAccount": "Compte (IBAN)",
   "bankCsvAccountHint": "Un tableur indique rarement son compte ; le même compte garde ses mouvements séparés de ceux d'un autre.",
@@ -1770,19 +1789,15 @@
   "@bankReconAccount": {
     "description": "#2380 partial bank reconciliation report: bankReconAccount."
   },
-  "bankReconArithmeticDifference": "Écart arithmétique du fichier (mouvements comptabilisés pris en charge)",
+  "bankReconArithmeticDifference": "Le fichier original ne tombe pas juste par lui-même ; écart",
   "@bankReconArithmeticDifference": {
     "description": "#2380 statement-file arithmetic limitation: bankReconArithmeticDifference."
   },
-  "bankReconBookingDate": "Date comptable enregistrée (par défaut, date de valeur)",
-  "@bankReconBookingDate": {
-    "description": "#2380 partial bank reconciliation report: bankReconBookingDate."
-  },
-  "bankReconBooksUnavailable": "Écart avec les livres indisponible : solde comptable initial lié au compte et écritures complètes manquants.",
+  "bankReconBooksUnavailable": "Le rapport ne compare pas le solde de la banque avec la comptabilité : elle ne contient pas le solde initial de ce compte.",
   "@bankReconBooksUnavailable": {
     "description": "#2380 partial bank reconciliation report: bankReconBooksUnavailable."
   },
-  "bankReconClearingUnavailable": "Compte de compensation indisponible : solde initial et données complètes de règlement manquants.",
+  "bankReconClearingUnavailable": "Ce qu’un prestataire de paiement détient encore ne figure pas dans ce rapport.",
   "@bankReconClearingUnavailable": {
     "description": "#2380 partial bank reconciliation report: bankReconClearingUnavailable."
   },
@@ -1790,7 +1805,7 @@
   "@bankReconClosing": {
     "description": "#2380 partial bank reconciliation report: bankReconClosing."
   },
-  "bankReconCoverage": "Couverture partielle : la période déclarée par la banque et la couverture complète du compte ne sont pas établies.",
+  "bankReconCoverage": "On ne sait pas si tous les mouvements du compte sont ici : seuls comptent les relevés importés.",
   "@bankReconCoverage": {
     "description": "#2380 partial bank reconciliation report: bankReconCoverage."
   },
@@ -1798,7 +1813,7 @@
   "@bankReconCsvMappingUnavailable": {
     "description": "#2380 statement-file arithmetic limitation: bankReconCsvMappingUnavailable."
   },
-  "bankReconFileArithmeticScope": "Le calcul du fichier compare ses soldes aux mouvements comptabilisés pris en charge et acceptés par l’analyseur d’import ; ce n’est pas un rapprochement avec les comptes.",
+  "bankReconFileArithmeticScope": "Le fichier original contient d’autres mouvements que ceux conservés ici.",
   "@bankReconFileArithmeticScope": {
     "description": "#2380 scope of statement-file arithmetic, mandatory in customized output."
   },
@@ -1814,7 +1829,7 @@
   "@bankReconNotIncluded": {
     "description": "#2380 partial bank reconciliation report: bankReconNotIncluded."
   },
-  "bankReconObservedDates": "Dates des mouvements enregistrés",
+  "bankReconObservedDates": "Mouvements",
   "@bankReconObservedDates": {
     "description": "#2380 partial bank reconciliation report: bankReconObservedDates."
   },
@@ -1834,7 +1849,7 @@
   "@bankReconRequestedPeriod": {
     "description": "#2380 partial bank reconciliation report: bankReconRequestedPeriod."
   },
-  "bankReconSeparateReads": "Les relevés, mouvements et sources sont lus séparément ; ce n’est pas un instantané figé.",
+  "bankReconSeparateReads": "Le rapport montre le relevé tel qu’il était au moment où le rapport a été établi.",
   "@bankReconSeparateReads": {
     "description": "#2380 partial bank reconciliation report: bankReconSeparateReads."
   },
@@ -1859,7 +1874,7 @@
     "description": "#2380 statement-file arithmetic limitation: bankReconUnmappedCount."
   },
   "bankReconUnreadable": "Cette version ne sait pas lire certains mouvements de ce relevé : aucun rapport n'est établi. Mettez l'application à jour, puis rouvrez le relevé.",
-  "bankReconValueDate": "Date de valeur enregistrée (par défaut, date comptable)",
+  "bankReconValueDate": "date de valeur",
   "@bankReconValueDate": {
     "description": "#2380 partial bank reconciliation report: bankReconValueDate."
   },
@@ -1881,6 +1896,9 @@
   "bankReopenBody": "Le mouvement est de nouveau ouvert et attend d'être rapproché. Ce qu'il était reste consigné avec votre raison.",
   "bankReopenConfirm": "Rouvrir",
   "bankReopenTitle": "Rouvrir ce mouvement ?",
+  "bankReportMatched": "Rapprochés ({count, plural, one{{count}} other{{count}}})",
+  "bankReportOpen": "Ouverts ({count, plural, one{{count}} other{{count}}})",
+  "bankReportSetAside": "Mis de côté ({count, plural, one{{count}} other{{count}}})",
   "bankReturnBody": "Cette entrée d'argent rapporte peut-être un paiement sorti du même compte. Confirmé, chaque paiement fait par la sortie est annulé avec votre motif, une facture qu'elle a payée est de nouveau due, et les deux mouvements se nomment l'un l'autre. Rouvrir l'un rouvre les deux ; les paiements restent annulés.",
   "bankReturnConfirm": "Confirmer le retour",
   "bankReturnLine": "Payé le {day}",
@@ -2037,7 +2055,7 @@
       }
     }
   },
-  "bankReviewSearch": "Chercher par numéro ou client",
+  "bankReviewSearch": "Chercher par nom, numéro ou montant",
   "@bankReviewSearch": {
     "description": "Label of the search over invoices."
   },
@@ -2095,6 +2113,11 @@
   "@bankSplitReviewTitle": {
     "description": "Title of the review of a payment from the bank."
   },
+  "bankSpreadLine": "{count, plural, one{{count} facture} other{{count} factures}} · {allocated} affectés · {free} libres",
+  "bankSpreadPaid": "Payé jusqu'ici",
+  "bankSpreadRestFree": "{amount} restent libres sur ce mouvement. Vous pourrez payer avec eux une facture de n'importe quel client plus tard.",
+  "bankSpreadStillFree": "{amount} encore libres",
+  "bankSpreadUndoBody": "Seule cette part est annulée : la facture la doit de nouveau, et l'argent est libre pour n'importe quel client. Les autres factures de ce mouvement restent comme elles sont. La part et la raison de son annulation restent conservées.",
   "bankStatementCounts": "{count, plural, one{{count} mouvement} other{{count} mouvements}}, {open, plural, one{{open} à traiter} other{{open} à traiter}}",
   "bankStatementOriginal": "Télécharger le fichier d'origine",
   "bankStatementPeriod": "{account} · {from} – {to}",
@@ -2106,6 +2129,7 @@
   "bankSupplierRefundBody": "Un fournisseur doit de l'argent à l'entreprise à la suite d'un avoir. Si vous rapprochez le mouvement, il solde ce que le fournisseur doit ; aucune charge ni TVA n'est comptabilisée.",
   "bankSupplierRefundTitle": "Un fournisseur vous rembourse ?",
   "bankSupplierRefundUndo": "Annuler le remboursement",
+  "bankSureConfirm": "{count, plural, one{Confirmer {count} rapprochement sûr · {total}} other{Confirmer les {count} rapprochements sûrs · {total}}}",
   "bankTakeBackBody": "Le paiement est annulé sur le compte du client par une correction et le mouvement est de nouveau ouvert. La raison reste consignée.",
   "bankTakeBackTitle": "Reprendre ce paiement ?",
   "bankUnattachedAssign": "Ajouter à un compte",

@@ -59,11 +59,8 @@ void main() {
         containsAll([
           l10n.bankReconCoverage,
           l10n.bankReconSeparateReads,
-          l10n.bankReconFileArithmeticScope,
           l10n.bankReconBooksUnavailable,
-          l10n.bankReconClearingUnavailable,
           l10n.bankReconOriginalUnavailable,
-          l10n.bankReconSourceUnassociated,
           '${l10n.bankReconUnmappedCount}: 2',
         ]),
       );
@@ -76,6 +73,9 @@ void main() {
       lines: const [],
       sourceIssue: BankSourceIssue.readUnavailable,
     );
+    // Movements of the file that could not be counted are said without a number.
+    final uncounted = BankReconciliationReport(statement: report.statement, lines: const [], sourceAssociationUnavailable: true);
+    expect(bankReconciliationNotices(words, uncounted), contains(l10n.bankReconSourceUnassociated));
     final result = withBankReconciliationNotices(
       renderReportBands(bands: designs['custom']!, data: data)!,
       bankReconciliationNotices(words, unavailable),
@@ -150,5 +150,81 @@ void main() {
         }
       }
     }
+  });
+
+  /// A movement of [cents] of 3 March 2026 that stands at [status].
+  StoredBankLine line(String id, int cents, BankLineStatus status) => StoredBankLine(
+    id: id,
+    position: 1,
+    bookingDate: DateTime.utc(2026, 3, 3),
+    valueDate: DateTime.utc(2026, 3, 3),
+    amountCents: cents,
+    currency: 'EUR',
+    status: status,
+    counterpartyName: id,
+  );
+
+  test('six movements stand under where they ended, each list with its total, and every reservation once', () {
+    final six = BankReconciliationReport(
+      statement: StoredBankStatement(
+        id: 'six',
+        format: BankFileFormat.camt053,
+        account: 'account',
+        currency: 'EUR',
+        from: DateTime.utc(2026, 3),
+        to: DateTime.utc(2026, 3, 31),
+        lineCount: 6,
+        openCount: 2,
+        closingCents: 7700,
+      ),
+      lines: [
+        line('a', 5000, BankLineStatus.matched),
+        line('b', -1000, BankLineStatus.reconciled),
+        line('c', 300, BankLineStatus.setAside),
+        line('d', 2000, BankLineStatus.matched),
+        line('e', 900, BankLineStatus.open),
+        line('f', -500, BankLineStatus.review),
+      ],
+      sourceUnavailableOrInaccessible: true,
+      sourceIssue: BankSourceIssue.readUnavailable,
+      sourceAssociationUnavailable: true,
+      unmappedSourceCount: 2,
+    );
+    final rows = bankReconciliationReportData(
+      six,
+      words: words,
+      money: (cents, currency) => '$cents',
+      date: (day) => '${day.day}.${day.month}.',
+    )['book_rows']! as List<Map<String, Object?>>;
+    // The answers on top are those of the page, with the opening balance named as worked out.
+    expect(rows.map((r) => r['label']), containsAllInOrder([
+      'Opening 1000 + movements 6700 = closing 7700 · It adds up',
+      l10n.bankCheckWorkedOut,
+      l10n.bankCheckFirst,
+      '4 of 6 explained',
+      'Matched (3)',
+      'Set aside (1)',
+      'Open (2)',
+    ]));
+    expect([for (final r in rows) if (r['strong'] == true) r['balance']], ['6000', '300', '400']);
+    expect([for (final r in rows) if (r['label'] == '3.3.') r['balance']], ['5000', '-1000', '2000', '300', '900', '-500']);
+    // Nothing waits for a clarification yet: no empty list says so.
+    expect(rows.where((r) => '${r['label']}'.contains('clarify')), isEmpty);
+    final printed = withBankReconciliationNotices(
+      renderReportBands(bands: designs['default']!, data: {...data, 'book_rows': rows})!,
+      bankReconciliationNotices(words, six),
+    );
+    final texts = [
+      for (final b in printed.body)
+        if (b is ReportText) b.text else if (b is ReportTableRow) ...b.cells,
+    ];
+    final notices = bankReconciliationNotices(words, six);
+    expect(notices.toSet(), hasLength(notices.length));
+    for (final notice in notices) {
+      expect(texts.where((t) => t.contains(notice)), hasLength(1), reason: notice);
+    }
+    // One absent original is one reservation; no payout arrived, so nothing is said about a provider's money.
+    expect(notices, isNot(contains(l10n.bankReconOriginalUnavailable)));
+    expect(notices, isNot(contains(l10n.bankReconClearingUnavailable)));
   });
 }

@@ -5268,11 +5268,11 @@ abstract class AppLocalizations {
   /// **'{invoice}: confirmed'**
   String bankBatchLineConfirmed(String invoice);
 
-  /// #4053 — the matches by reference shown before they are confirmed: bankBatchLineRefused.
+  /// One match of the batch that was not saved, with the reason.
   ///
   /// In en, this message translates to:
-  /// **'{invoice}: not confirmed. Match this movement by itself.'**
-  String bankBatchLineRefused(String invoice);
+  /// **'{invoice}: not confirmed. {reason}'**
+  String bankBatchLineNotSaved(String invoice, String reason);
 
   /// #4053 — how many matches of a batch were confirmed: bankBatchResultTitle.
   ///
@@ -5298,6 +5298,12 @@ abstract class AppLocalizations {
   /// **'Total in {currency}: {amount}'**
   String bankBatchTotal(String currency, String amount);
 
+  /// Says that the approval went through and the match did not. The reason is a whole sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is approved. The movement is not matched to it yet. {why}'**
+  String bankBillApprovedNotMatched(String why);
+
   /// #5136 4a Why a bill is suggested: the supplier's bank account is the one the money went to.
   ///
   /// In en, this message translates to:
@@ -5310,6 +5316,120 @@ abstract class AppLocalizations {
   /// **'suggested: the supplier\'s name'**
   String get bankBillBasisName;
 
+  /// On a bank movement: somebody changed the bill between the reader's look and the press, so nothing was approved. The bill as it is now stands below.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill was changed meanwhile. Look at it again.'**
+  String get bankBillChanged;
+
+  /// On a bank movement: the bill is over more than is left of the movement. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is {amount} higher.'**
+  String bankBillHigher(String amount);
+
+  /// On a bank movement: the bill is over less than is left of the movement. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is {amount} lower.'**
+  String bankBillLower(String amount);
+
+  /// Button after the bill was approved and the match did not go through: matches the movement. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Match the movement · {amount}'**
+  String bankBillMatchNow(String amount);
+
+  /// On a bank movement: the bill cannot be paid by it, because the two are in different currencies.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is in another currency than the movement.'**
+  String get bankBillOtherCurrency;
+
+  /// Button on a bank movement out, and in the form of a bill recorded from it: approves the bill and matches the movement to it. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is right and paid · {amount}'**
+  String bankBillRightAndPaid(String amount);
+
+  /// On a bank movement whose bill the reader may not approve. The names arrive joined.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for: {who} to approve the bill'**
+  String bankBillWaitsFor(String who);
+
+  /// The figures of the statement add up.
+  ///
+  /// In en, this message translates to:
+  /// **'It adds up'**
+  String get bankCheckAddsUp;
+
+  /// The closing balance differs from opening plus movements by {amount}. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'It does not add up: {amount} apart'**
+  String bankCheckDiffers(String amount);
+
+  /// How many movements of the statement wait for nobody any more.
+  ///
+  /// In en, this message translates to:
+  /// **'{explained, plural, one{{explained}} other{{explained}}} of {movements, plural, one{{movements}} other{{movements}}} explained'**
+  String bankCheckExplained(int explained, int movements);
+
+  /// No earlier statement of this account was imported.
+  ///
+  /// In en, this message translates to:
+  /// **'The first statement of this account'**
+  String get bankCheckFirst;
+
+  /// The statement opens with the closing balance of the one before.
+  ///
+  /// In en, this message translates to:
+  /// **'Follows the last statement'**
+  String get bankCheckFollows;
+
+  /// The closing balance of the last statement and the opening balance of this one differ by {amount}. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} missing between two statements'**
+  String bankCheckMissing(String amount);
+
+  /// The statement shares days with the one before, so the balances are not compared.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares days with the last statement: whether one is missing is not known.'**
+  String get bankCheckOverlaps;
+
+  /// The figures of a bank statement: opening balance, the sum of its movements, closing balance.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening {opening} + movements {movements} = closing {closing}'**
+  String bankCheckSum(String opening, String movements, String closing);
+
+  /// The sum cannot be checked because an earlier statement holds some of the same days.
+  ///
+  /// In en, this message translates to:
+  /// **'Another statement holds some of the same days, so the sum cannot be checked.'**
+  String get bankCheckSumShared;
+
+  /// The bank stated no opening or closing balance; the sum of the movements.
+  ///
+  /// In en, this message translates to:
+  /// **'Movements {movements}. The bank does not state both balances, so the sum cannot be checked.'**
+  String bankCheckSumUnknown(String movements);
+
+  /// One balance is not stated by the bank, so a gap between two statements cannot be seen.
+  ///
+  /// In en, this message translates to:
+  /// **'Whether a statement is missing before it is not known: the bank does not state both balances.'**
+  String get bankCheckUnknown;
+
+  /// The bank stated no opening balance; the app worked it out.
+  ///
+  /// In en, this message translates to:
+  /// **'The opening balance is worked out from the closing balance.'**
+  String get bankCheckWorkedOut;
+
   /// #3616 the bank statement's right pane at the desk before a movement is chosen
   ///
   /// In en, this message translates to:
@@ -5321,12 +5441,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not an invoice: other choices'**
   String get bankChooseOtherEnd;
-
-  /// #2380 Lines sheet: confirm every match by structured reference.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{Confirm 1 match by reference} other{Confirm {count} matches by reference}}'**
-  String bankConfirmReferences(int count);
 
   /// #2380 Snack: how many reference matches were confirmed.
   ///
@@ -6327,25 +6441,19 @@ abstract class AppLocalizations {
   /// #2380 statement-file arithmetic limitation: bankReconArithmeticDifference.
   ///
   /// In en, this message translates to:
-  /// **'Statement file arithmetic difference (supported booked movements)'**
+  /// **'The original file does not add up by itself; difference'**
   String get bankReconArithmeticDifference;
-
-  /// #2380 partial bank reconciliation report: bankReconBookingDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Stored booking date (may default to value date)'**
-  String get bankReconBookingDate;
 
   /// #2380 partial bank reconciliation report: bankReconBooksUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Difference against books unavailable: account-linked booked opening and complete ledger facts are missing.'**
+  /// **'The report does not compare the bank balance with the books: the books hold no opening balance of this account.'**
   String get bankReconBooksUnavailable;
 
   /// #2380 partial bank reconciliation report: bankReconClearingUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Provider clearing unavailable: clearing opening and complete settlement facts are missing.'**
+  /// **'What a payment provider still holds is not in this report.'**
   String get bankReconClearingUnavailable;
 
   /// #2380 partial bank reconciliation report: bankReconClosing.
@@ -6357,7 +6465,7 @@ abstract class AppLocalizations {
   /// #2380 partial bank reconciliation report: bankReconCoverage.
   ///
   /// In en, this message translates to:
-  /// **'Partial coverage: the bank-reported period and complete account coverage are not established.'**
+  /// **'Whether every movement of the account is here is not known: only the statements that were imported count.'**
   String get bankReconCoverage;
 
   /// #2380 statement-file arithmetic limitation: bankReconCsvMappingUnavailable.
@@ -6369,7 +6477,7 @@ abstract class AppLocalizations {
   /// #2380 scope of statement-file arithmetic, mandatory in customized output.
   ///
   /// In en, this message translates to:
-  /// **'Statement-file arithmetic compares the file balances with supported booked movements accepted by the import parser; it is not reconciliation with the books.'**
+  /// **'The original file holds other movements than the ones kept here.'**
   String get bankReconFileArithmeticScope;
 
   /// #2380 statement-file arithmetic limitation: bankReconFormatUnavailable.
@@ -6393,7 +6501,7 @@ abstract class AppLocalizations {
   /// #2380 partial bank reconciliation report: bankReconObservedDates.
   ///
   /// In en, this message translates to:
-  /// **'Stored movement dates'**
+  /// **'Movements'**
   String get bankReconObservedDates;
 
   /// #2380 partial bank reconciliation report: bankReconOpening.
@@ -6423,7 +6531,7 @@ abstract class AppLocalizations {
   /// #2380 partial bank reconciliation report: bankReconSeparateReads.
   ///
   /// In en, this message translates to:
-  /// **'Statements, movements and source are separate reads; this is not a frozen snapshot.'**
+  /// **'The report shows the statement as it stood when the report was made.'**
   String get bankReconSeparateReads;
 
   /// #2380 statement-file arithmetic limitation: bankReconSourceNotRetained.
@@ -6465,7 +6573,7 @@ abstract class AppLocalizations {
   /// #2380 partial bank reconciliation report: bankReconValueDate.
   ///
   /// In en, this message translates to:
-  /// **'Stored value date (may default to booking date)'**
+  /// **'value date'**
   String get bankReconValueDate;
 
   /// #5136 4a Dialog text for a customer's payment with no invoice: where it waits and the three ways on; {amount} arrives formatted in the line's currency.
@@ -6575,6 +6683,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reopen this movement?'**
   String get bankReopenTitle;
+
+  /// Heading in the report of a bank statement: the movements that are matched, with their number.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched ({count, plural, one{{count}} other{{count}}})'**
+  String bankReportMatched(int count);
+
+  /// Heading in the report of a bank statement: the movements still open, with their number.
+  ///
+  /// In en, this message translates to:
+  /// **'Open ({count, plural, one{{count}} other{{count}}})'**
+  String bankReportOpen(int count);
+
+  /// Heading in the report of a bank statement: the movements set aside, with their number.
+  ///
+  /// In en, this message translates to:
+  /// **'Set aside ({count, plural, one{{count}} other{{count}}})'**
+  String bankReportSetAside(int count);
 
   /// #5286 Dialog text: what confirming a returned payment does.
   ///
@@ -6753,7 +6879,7 @@ abstract class AppLocalizations {
   /// Label of the search over invoices.
   ///
   /// In en, this message translates to:
-  /// **'Search by number or customer'**
+  /// **'Search by name, number or amount'**
   String get bankReviewSearch;
 
   /// Invoices that together owe exactly what was received. Every amount arrives formatted.
@@ -6864,6 +6990,36 @@ abstract class AppLocalizations {
   /// **'Review the payment'**
   String get bankSplitReviewTitle;
 
+  /// A bank movement that several customers share, in the list: how many invoices it paid, how much of its money they took, and how much is free for any customer. {allocated} and {free} arrive formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} invoice} other{{count} invoices}} · {allocated} allocated · {free} free'**
+  String bankSpreadLine(int count, String allocated, String free);
+
+  /// Heading over the invoices a bank movement paid already, in its review.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid so far'**
+  String get bankSpreadPaid;
+
+  /// In the review of a bank movement with several customers: what no invoice takes stays on the movement and is no customer's credit. {amount} arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} stays free on this movement. It can pay an invoice of any customer later.'**
+  String bankSpreadRestFree(String amount);
+
+  /// End of the message after a bank movement was given to several customers in part. {amount} arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} still free'**
+  String bankSpreadStillFree(String amount);
+
+  /// What undoing one part of a bank movement shared by several customers does.
+  ///
+  /// In en, this message translates to:
+  /// **'Only this part is undone: the invoice owes it again, and the money is free for any customer. The other invoices of this movement stay as they are. The part and why it was undone stay on record.'**
+  String get bankSpreadUndoBody;
+
   /// #2380 Bank statements: the movements of one statement and how many still wait.
   ///
   /// In en, this message translates to:
@@ -6929,6 +7085,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Undo the refund'**
   String get bankSupplierRefundUndo;
+
+  /// Button of a statement and of the list of its sure matches: confirms them all; {total} is their sum, formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Confirm the sure match · {total}} other{Confirm the {count} sure matches · {total}}}'**
+  String bankSureConfirm(int count, String total);
 
   /// #5136 4a Undo dialog text: what taking back a customer's payment does.
   ///
