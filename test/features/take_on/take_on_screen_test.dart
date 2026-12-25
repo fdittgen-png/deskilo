@@ -91,7 +91,11 @@ Future<List<({String name, Uint8List bytes})>> _open(
     router: GoRouter(
       initialLocation: at,
       routes: [
-        GoRoute(path: Routes.takeOn, builder: (_, _) => const TakeOnScreen()),
+        GoRoute(
+          path: Routes.takeOn,
+          builder: (_, state) =>
+              TakeOnScreen(inSight: TakeOnKind.values.asNameMap()[state.uri.queryParameters[Routes.takeOnKindQuery]]),
+        ),
         GoRoute(path: Routes.settingsMasterData, builder: (_, _) => const MasterDataPage()),
       ],
     ),
@@ -119,6 +123,28 @@ Set<TakeOnKind> _cards(WidgetTester tester) => {
 };
 
 void main() {
+  for (final size in [_phone, _desk]) {
+    testWidgets('${size.width}: the page opens at the card of the kind it was asked for', (tester) async {
+      Finder card(TakeOnKind kind) => find.byKey(ValueKey('take-on-kind-${kind.wire}'));
+      double scrolled() => tester.state<ScrollableState>(find.byType(Scrollable).first).position.pixels;
+      final screen = Offset.zero & size;
+
+      await _open(tester, held: _P.values.toSet(), size: size, at: Routes.takeOnOf(TakeOnKind.customers.wire));
+      expect(scrolled(), 0, reason: 'the card is in sight without scrolling');
+      await tester.pumpWidget(const SizedBox.shrink());
+      await _open(tester, held: _P.values.toSet(), size: size, at: Routes.takeOnOf(TakeOnKind.items.wire));
+      final items = tester.getRect(card(TakeOnKind.items));
+      expect((screen.contains(items.topLeft), items.bottom <= screen.bottom), (true, true));
+      if (size == _phone) expect(card(TakeOnKind.customers).hitTestable(), findsNothing);
+
+      // an address with a kind the app does not know is the page itself
+      await tester.pumpWidget(const SizedBox.shrink());
+      await _open(tester, held: _P.values.toSet(), size: size, at: Routes.takeOnOf('cars'));
+      expect(_cards(tester), TakeOnKind.values.toSet());
+      expect(scrolled(), 0);
+    });
+  }
+
   for (final size in [_phone, _desk]) {
     testWidgets('${size.width}: the right for customers alone offers customers alone, with a template the app reads', (
       tester,

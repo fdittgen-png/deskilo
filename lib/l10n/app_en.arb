@@ -73738,6 +73738,10 @@
   "@setupGuideDone": {
     "description": "#2869 setup guide: setupGuideDone"
   },
+  "setupGuideFromFile": "Customers, suppliers or goods in a list?",
+  "@setupGuideFromFile": {
+    "description": "a row at the foot of the setup guide, above \"Bring data from a file\", which it opens: whether the person has such a list in another program. Goods is everyday language for the items of the stock"
+  },
   "setupGuideLevelsLink": "Choose what your business does",
   "@setupGuideLevelsLink": {
     "description": "#2868 setup levels: setupGuideLevelsLink"

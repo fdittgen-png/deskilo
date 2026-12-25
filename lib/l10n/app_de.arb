@@ -30107,6 +30107,7 @@
   "setupGuidanceTitle": "Hinweise und Prüfungen",
   "setupGuideAfterGoal": "Später",
   "setupGuideDone": "Erledigt",
+  "setupGuideFromFile": "Kunden, Lieferanten oder Waren in einer Liste?",
   "setupGuideLevelsLink": "Wählen, was Ihr Unternehmen tut",
   "setupGuideMarkDone": "Als erledigt markieren",
   "setupGuideNoInvoicing": "{money, select, statements{Rechnungen sind nicht gewählt: Mitglieder erhalten Kontoauszüge über das, was sie schulden, und zahlen darauf. Weder Umsatzsteuer noch Rechnungsnummern noch E-Rechnung sind nötig, daher fragt der Leitfaden nicht danach.} other{Rechnungen sind nicht gewählt: Weder Umsatzsteuer noch Rechnungsnummern noch E-Rechnung sind nötig, daher fragt der Leitfaden nicht danach.}}",

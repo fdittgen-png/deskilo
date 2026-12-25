@@ -160,5 +160,9 @@
   "takeOnResultUnknown": "This version of the app does not know how far this file is",
   "@takeOnResultUnknown": {
     "description": "the result of a file in a state this version of the app does not know"
+  },
+  "setupGuideFromFile": "Customers, suppliers or goods in a list?",
+  "@setupGuideFromFile": {
+    "description": "a row at the foot of the setup guide, above \"Bring data from a file\", which it opens: whether the person has such a list in another program. Goods is everyday language for the items of the stock"
   }
 }

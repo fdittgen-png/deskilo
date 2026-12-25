@@ -30107,6 +30107,7 @@
   "setupGuidanceTitle": "Orientación y comprobaciones",
   "setupGuideAfterGoal": "Más tarde",
   "setupGuideDone": "Hecho",
+  "setupGuideFromFile": "¿Clientes, proveedores o artículos en una lista?",
   "setupGuideLevelsLink": "Elegir lo que hace su empresa",
   "setupGuideMarkDone": "Marcar como hecho",
   "setupGuideNoInvoicing": "{money, select, statements{La facturación no está elegida: los miembros reciben extractos de lo que deben y pagan según ellos. No se necesita IVA, numeración ni facturación electrónica, así que la guía no los pide.} other{La facturación no está elegida: no se necesita IVA, numeración ni facturación electrónica, así que la guía no los pide.}}",

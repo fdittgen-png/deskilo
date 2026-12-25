@@ -24,5 +24,6 @@
   "takeOnResultNothing": "Es wurde nichts übernommen",
   "takeOnResultUndoing": "Zurücknehmen angehalten",
   "takeOnResultUndone": "Zurückgenommen",
-  "takeOnResultUnknown": "Diese Version der App kennt den Stand dieser Datei nicht"
+  "takeOnResultUnknown": "Diese Version der App kennt den Stand dieser Datei nicht",
+  "setupGuideFromFile": "Kunden, Lieferanten oder Waren in einer Liste?"
 }

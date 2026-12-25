@@ -56652,6 +56652,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get setupGuideDone => 'Hecho';
 
   @override
+  String get setupGuideFromFile =>
+      '¿Clientes, proveedores o artículos en una lista?';
+
+  @override
   String get setupGuideLevelsLink => 'Elegir lo que hace su empresa';
 
   @override

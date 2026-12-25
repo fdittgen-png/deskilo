@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart' show ValueKey, visibleForTesting;
 import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/routes.dart';
+import '../../features/take_on/domain/take_on_kind.dart';
 import '../../features/take_on/presentation/take_on_file_screen.dart';
 import '../../features/take_on/presentation/take_on_screen.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
@@ -29,7 +30,8 @@ List<RouteBase> takeOnRoutes(RouteEnv env) => [
   GoRoute(
     path: Routes.takeOn,
     redirect: env.guard(takeOnAccess),
-    builder: (context, state) => const TakeOnScreen(),
+    builder: (context, state) =>
+        TakeOnScreen(inSight: TakeOnKind.values.asNameMap()[state.uri.queryParameters[Routes.takeOnKindQuery]]),
   ),
   GoRoute(
     path: '${Routes.takeOn}/:$_idParam',

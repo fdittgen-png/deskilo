@@ -4,6 +4,7 @@
 // to keep, and where they open.
 import 'package:deskilo/app/take_on_wiring.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
+import 'package:deskilo/core/navigation/from_file_page.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/stock/domain/stock_page.dart';
@@ -131,5 +132,19 @@ void main() {
     expect(page(all, TakeOnKind.stock), Routes.stockMovement('a b'));
     final some = scope(_Registry(), held: {WorkspacePermission.manageBillingCustomers});
     expect([for (final kind in TakeOnKind.values) page(some, kind) != null], [true, false, false, false]);
+  });
+
+  test('the pages of other features get the way to the files of what the person may bring', () {
+    List<String?> ways(Set<WorkspacePermission> held) {
+      final container = scope(_Registry(), held: held);
+      return [for (final records in FromFile.values) container.read(fromFilePageProvider(records))];
+    }
+
+    const page = Routes.takeOn;
+    expect(ways(WorkspacePermission.values.toSet()), [
+      page, '$page?kind=customers', '$page?kind=suppliers', '$page?kind=items', //
+    ]);
+    expect(ways({WorkspacePermission.managePurchases}), [page, null, '$page?kind=suppliers', null]);
+    expect(ways({}), [null, null, null, null]);
   });
 }

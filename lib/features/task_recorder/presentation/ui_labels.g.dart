@@ -13225,6 +13225,7 @@ Map<String, _Getter> _part20() => {
   'setupChoicesOperations': (l) => l.setupChoicesOperations,
   'setupGrowDocumentsReplaces': (l) => l.setupGrowDocumentsReplaces,
   'setupGrowNumberingPreviewNote': (l) => l.setupGrowNumberingPreviewNote,
+  'setupGuideFromFile': (l) => l.setupGuideFromFile,
   'setupGuideTryDemo': (l) => l.setupGuideTryDemo,
   'setupLevelOutcomeBookingsMeasured': (l) => l.setupLevelOutcomeBookingsMeasured,
   'setupLevelOutcomeMoneyInvoices': (l) => l.setupLevelOutcomeMoneyInvoices,

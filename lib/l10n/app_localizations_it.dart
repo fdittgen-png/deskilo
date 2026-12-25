@@ -56740,6 +56740,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get setupGuideDone => 'Fatto';
 
   @override
+  String get setupGuideFromFile =>
+      'Clienti, fornitori o articoli in un elenco?';
+
+  @override
   String get setupGuideLevelsLink => 'Scegliere che cosa fa la Sua attività';
 
   @override

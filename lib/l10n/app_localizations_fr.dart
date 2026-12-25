@@ -56903,6 +56903,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupGuideDone => 'Fait';
 
   @override
+  String get setupGuideFromFile =>
+      'Des clients, des fournisseurs ou des articles dans une liste ?';
+
+  @override
   String get setupGuideLevelsLink => 'Choisir ce que fait votre entreprise';
 
   @override

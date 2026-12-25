@@ -24,5 +24,6 @@
   "takeOnResultNothing": "Non è stato aggiunto nulla",
   "takeOnResultUndoing": "Annullamento interrotto",
   "takeOnResultUndone": "Importazione annullata",
-  "takeOnResultUnknown": "Questa versione dell’app non conosce lo stato di questo file"
+  "takeOnResultUnknown": "Questa versione dell’app non conosce lo stato di questo file",
+  "setupGuideFromFile": "Clienti, fornitori o articoli in un elenco?"
 }

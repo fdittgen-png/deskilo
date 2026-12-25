@@ -86534,6 +86534,12 @@ abstract class AppLocalizations {
   /// **'Done'**
   String get setupGuideDone;
 
+  /// a row at the foot of the setup guide, above "Bring data from a file", which it opens: whether the person has such a list in another program. Goods is everyday language for the items of the stock
+  ///
+  /// In en, this message translates to:
+  /// **'Customers, suppliers or goods in a list?'**
+  String get setupGuideFromFile;
+
   /// #2868 setup levels: setupGuideLevelsLink
   ///
   /// In en, this message translates to:

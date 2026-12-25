@@ -322,6 +322,12 @@ abstract final class Routes {
   static String reservation(String id) => '/res/$id';
   static String setupStep(String id) => '/setup/step/$id';
   static String stockCycleCount(String taskId) => '/stock/cycle-counts/$taskId';
+  /// [takeOn] with the card of [kind] in sight.
+  static String takeOnOf(String kind) => '$takeOn?$takeOnKindQuery=${Uri.encodeQueryComponent(kind)}';
+
+  /// The part of [takeOn] that names the kind whose card is in sight.
+  static const takeOnKindQuery = 'kind';
+
   /// The page of the file [id] that was brought from another system.
   static String takeOnFile(String id) => '$takeOn/${Uri.encodeComponent(id)}';
   static String stockMovement(String id) => '/stock/movements/$id';

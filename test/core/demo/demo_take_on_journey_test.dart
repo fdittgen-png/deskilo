@@ -24,7 +24,7 @@ import 'package:deskilo/features/take_on/providers/take_on_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:file_selector/file_selector.dart' show XFile;
-import 'package:flutter/widgets.dart' show Locale, Size, ValueKey;
+import 'package:flutter/material.dart' show BackButton, Locale, Size, ValueKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -53,6 +53,27 @@ Future<List<TakeOnRow>> _bring(
 
 void main() {
   final en = englishL10n;
+
+  for (final size in const [Size(390, 844), Size(1440, 900)]) {
+    testWidgets('${size.width.toInt()}: the owner of the practice goes from the setup guide to the files and back', (
+      tester,
+    ) async {
+      final (_, _, router) = await openDemoSpaceAsOwner(tester, space: 'practice', size: size);
+      router.go(Routes.setup);
+      await tester.pumpAndSettle();
+      final row = find.byKey(const ValueKey('setup-guide-from-file'));
+      await tester.ensureVisible(row);
+      await tester.pumpAndSettle();
+      await tester.tap(row);
+      await tester.pumpAndSettle();
+      expect(router.state.uri.toString(), Routes.takeOn);
+      expect(find.byKey(const ValueKey('take-on-example-customers')), findsOneWidget);
+      await tester.tap(find.byType(BackButton).hitTestable());
+      await tester.pumpAndSettle();
+      expect(router.state.uri.toString(), Routes.setup);
+      expect(row, findsOneWidget);
+    });
+  }
 
   testWidgets('the owner of the practice takes the example of customers, corrects the refused line and brings it', (
     tester,

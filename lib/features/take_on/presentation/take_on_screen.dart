@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// "Bring data from a file" (Routes.takeOn), reached from the Master data page: what a person may bring from another
-// system, an empty table for each of it, and the files the business brought so far with what became of them.
+// "Bring data from a file" (Routes.takeOn), reached from the Master data page, the setup guide and the empty lists: what a
+// person may bring from another system, an empty table for each of it, and the files the business brought so far with what became of them.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/help/help_anchors.dart';
@@ -22,7 +25,10 @@ import 'take_on_kind_card.dart';
 /// What a person may bring from a file, and the files brought so far.
 class TakeOnScreen extends ConsumerWidget {
   /// The page of the open business.
-  const TakeOnScreen({super.key});
+  const TakeOnScreen({super.key, this.inSight});
+
+  /// The kind whose card the page opens at, for whoever comes from its empty list; null opens it at the top.
+  final TakeOnKind? inSight;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -45,7 +51,7 @@ class TakeOnScreen extends ConsumerWidget {
           Text(l10n.takeOnKept(days, appFormatOf(context).number(days))),
           const SizedBox(height: AppSpacing.lg),
           if (workspaceId != null) ...[
-            _Kinds(kinds: ref.watch(takeOnKindsProvider), workspaceId: workspaceId),
+            _Kinds(kinds: ref.watch(takeOnKindsProvider), workspaceId: workspaceId, inSight: inSight),
             const SizedBox(height: AppSpacing.xl),
             TakeOnFilesList(workspaceId: workspaceId),
           ],
@@ -57,10 +63,13 @@ class TakeOnScreen extends ConsumerWidget {
 
 /// The cards of the kinds a person may bring: below each other, and two beside each other from an expanded window on.
 class _Kinds extends StatelessWidget {
-  const _Kinds({required this.kinds, required this.workspaceId});
+  const _Kinds({required this.kinds, required this.workspaceId, required this.inSight});
 
   final List<TakeOnKind> kinds;
   final String workspaceId;
+
+  /// The kind whose card is brought into sight.
+  final TakeOnKind? inSight;
 
   @override
   Widget build(BuildContext context) {
@@ -79,10 +88,13 @@ class _Kinds extends StatelessWidget {
                   if (i > first) const SizedBox(width: AppSpacing.md),
                   Expanded(
                     child: i < kinds.length
-                        ? TakeOnKindCard(
-                            key: ValueKey('take-on-kind-${kinds[i].wire}'),
-                            kind: kinds[i],
-                            workspaceId: workspaceId,
+                        ? _InSight(
+                            on: kinds[i] == inSight,
+                            child: TakeOnKindCard(
+                              key: ValueKey('take-on-kind-${kinds[i].wire}'),
+                              kind: kinds[i],
+                              workspaceId: workspaceId,
+                            ),
                           )
                         : const SizedBox.shrink(),
                   ),
@@ -94,4 +106,36 @@ class _Kinds extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Brings [child] to the top of the page when it is first drawn, if [on] and not all of it is in sight there already.
+class _InSight extends StatefulWidget {
+  const _InSight({required this.on, required this.child});
+
+  final bool on;
+  final Widget child;
+
+  @override
+  State<_InSight> createState() => _InSightState();
+}
+
+/// Scrolls once, after the first frame: from then on the page is the person's.
+class _InSightState extends State<_InSight> {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.on) WidgetsBinding.instance.addPostFrameCallback((_) => _show());
+  }
+
+  /// Scrolls to the card unless the page as it opened shows it whole.
+  void _show() {
+    if (!mounted) return;
+    final card = context.findRenderObject()!;
+    final whole = RenderAbstractViewport.of(card).getOffsetToReveal(card, 1).offset;
+    final page = Scrollable.of(context).position;
+    if (whole > page.pixels) unawaited(Scrollable.ensureVisible(context));
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

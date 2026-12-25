@@ -5,6 +5,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../core/navigation/from_file_page.dart';
 import '../core/navigation/routes.dart';
 import '../core/trace/trace_logger.dart';
 import '../features/money/providers/billing_customer_providers.dart';
@@ -37,7 +38,8 @@ List<TakeOnKind> takeOnKindsFor(Set<WorkspaceFeature> features, Set<WorkspacePer
 ];
 
 /// Puts what the feature take_on asks the rest of the app in a scope's overrides (main.dart, the demo container, the test
-/// helpers): what the person may bring from a file, and what its records are called and where they open.
+/// helpers): what the person may bring from a file, and what its records are called and where they open. The pages of the
+/// other features get the way to its page here too.
 final List<Override> takeOnFromApp = [
   takeOnKindsProvider.overrideWith(
     (ref) => takeOnKindsFor(ref.watch(enabledFeaturesSyncProvider), ref.watch(myPermissionsProvider)),
@@ -46,7 +48,20 @@ final List<Override> takeOnFromApp = [
     (ref, kind) => ref.watch(takeOnKindsProvider).contains(kind) ? (id) => _pageOf(kind, id) : null,
   ),
   takeOnRecordsProvider.overrideWith(_recordsOf),
+  fromFilePageProvider.overrideWith((ref, records) => _fromFilePage(ref.watch(takeOnKindsProvider), records)),
 ];
+
+/// The page that brings [records] for whoever may bring [kinds], with their card in sight; null without the right.
+String? _fromFilePage(List<TakeOnKind> kinds, FromFile records) {
+  final kind = switch (records) {
+    FromFile.anything => null,
+    FromFile.customers => TakeOnKind.customers,
+    FromFile.suppliers => TakeOnKind.suppliers,
+    FromFile.items => TakeOnKind.items,
+  };
+  if (kind == null) return kinds.isEmpty ? null : Routes.takeOn;
+  return kinds.contains(kind) ? Routes.takeOnOf(kind.wire) : null;
+}
 
 /// The most rows the registry of items answers at once.
 const _registryPart = 200;
