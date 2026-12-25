@@ -212,9 +212,16 @@ class DemoEInvoiceTransmissions implements EInvoiceTransmissions {
     );
   }
 
+  /// Mirrors the RPC: without the access nothing is received either, and a new access does not start it by itself.
   @override
-  Future<void> clearEInvoiceCredentials(String workspaceId) async =>
-      _m.einvoiceConfig.clear();
+  Future<void> clearEInvoiceCredentials(String workspaceId) async {
+    _m.einvoiceConfig.clear();
+    receiving = EInvoiceReceiving(
+      everOn: receiving.everOn,
+      lastAskedAt: receiving.lastAskedAt,
+      problem: receiving.problem,
+    );
+  }
 
   /// #3883 — offered where the configured channel is the SdI, the one whose
   /// verdict opens an issuing gate; the demo's test awaits until a test
