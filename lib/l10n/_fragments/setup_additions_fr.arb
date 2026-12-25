@@ -36,6 +36,6 @@
   "setupAdditionSuggested": "Proposé d'après vos réponses : activez-le si vous en avez besoin.",
   "setupAdditionConflict": "Il faut d'abord : {features}",
   "setupNeedsLevel": "Il faut d'abord : {process}, {level}",
-  "setupNeedsFeaturesAndMore": "Il faut d'abord : {features} et {count, plural, one{1 autre} other{{count} autres}}",
+  "setupNeedsFeaturesAndMore": "Il faut d'abord : {features} et {count, plural, one{{count} autre} other{{count} autres}}",
   "setupAdditionUnsupported": "Inconnu de cette version de l'application : conservé tel quel."
 }

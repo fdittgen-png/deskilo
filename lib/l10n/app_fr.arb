@@ -29635,7 +29635,7 @@
   "setupMilestoneNameInvoice": "Prêt à facturer",
   "setupMilestoneNameLive": "En service",
   "setupMilestoneNameMoney": "Prêt pour l'argent",
-  "setupNeedsFeaturesAndMore": "Il faut d'abord : {features} et {count, plural, one{1 autre} other{{count} autres}}",
+  "setupNeedsFeaturesAndMore": "Il faut d'abord : {features} et {count, plural, one{{count} autre} other{{count} autres}}",
   "setupNeedsLevel": "Il faut d'abord : {process}, {level}",
   "setupNewMembersEditQuestions": "Rédiger les questions",
   "setupNewMembersNoQuestions": "Aucune question : on rejoint avec son nom et son adresse e-mail.",

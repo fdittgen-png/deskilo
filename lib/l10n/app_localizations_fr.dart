@@ -55403,7 +55403,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count autres',
-      one: '1 autre',
+      one: '$count autre',
     );
     return 'Il faut d\'abord : $features et $_temp0';
   }
