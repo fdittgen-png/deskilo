@@ -73,13 +73,17 @@ class ShellMenu {
     final features = ref.watch(enabledFeaturesSyncProvider);
     final workspace = ref.watch(currentWorkspaceProvider).value;
     final perms = ref.watch(myPermissionsProvider);
+    /// Opens [route] from a line of the menu: over the tabs, or in their
+    /// place without [push].
     void go(String route, {bool push = true}) {
-      if (!permanent) Navigator.of(context).pop();
+      leaveDrawer(context, permanent: permanent);
       // #4821 — beside the page the menu is always there: what it opens is a
       // navigation root, in place of the page before, with no back arrow. A
       // phone's drawer belongs to the tabs: its page is pushed over them.
       if (push && !permanent) {
-        unawaited(context.push(route));
+        // The page a quick first tap has just opened is not opened again.
+        final shown = currentRouteOf(GoRouter.of(context));
+        if (shown != Uri.parse(route)) unawaited(context.push(route));
       } else {
         context.go(route);
       }

@@ -90,7 +90,7 @@ void _openToPay(
   final navigator = permanent
       ? GoRouter.of(context).routerDelegate.navigatorKey.currentState!
       : Navigator.of(context);
-  if (!permanent) navigator.pop();
+  leaveDrawer(context, permanent: permanent);
   unawaited(showPurchasesSheet(
     navigator.context,
     workspaceId,
@@ -119,7 +119,7 @@ void _openBankStatements(
 }) {
   // #5136 -- the statements are a page: load the file, map its movements
   final router = GoRouter.of(context);
-  if (!permanent) Navigator.of(context).pop();
+  leaveDrawer(context, permanent: permanent);
   router.go(Routes.moneyBank);
 }
 
@@ -221,7 +221,7 @@ class ShellDrawer extends ConsumerWidget {
     // #4836 — the one entry that owns the page: one highlighted row.
     final active = menu.activeAt(uri);
     void backToMe() {
-      if (!permanent) Navigator.of(context).pop();
+      leaveDrawer(context, permanent: permanent);
       context.go(Routes.me);
     }
 
