@@ -96,7 +96,7 @@ expect "before: the invoice is due" "$(due)" "10000 0"
 wait_marker() {
   local i=0
   while (( i < 100 )); do [[ -e "$1" ]] && return 0; sleep 0.1; ((i+=1)); done
-  echo "::error::holder did not take its lock" >&2; return 1
+  return 1
 }
 wait_lock() {
   local i=0 result
@@ -107,6 +107,8 @@ wait_lock() {
   done
   echo "::error::contender did not wait on a lock: $1" >&2; return 1
 }
+# holder_failed NAME WHAT: ends the script with what the holder of that race printed, so the cause is read at once
+holder_failed() { echo "::error::race $1: the holder $2" >&2; cat "$scratch/$1-holder" >&2; exit 1; }
 # race NAME HOLDER-SQL CONTENDER-SQL: the holder commits while the contender waits for it
 race() {
   psql "$url" -X -qAt -v ON_ERROR_STOP=1 >"$scratch/$1-holder" 2>&1 <<SQL &
@@ -118,7 +120,7 @@ select pg_sleep(4);
 commit;
 SQL
   local holder=$!
-  wait_marker "$scratch/$1-ready"
+  wait_marker "$scratch/$1-ready" || holder_failed "$1" "did not take its lock"
   PGAPPNAME="entry-race-$1" psql "$url" -X -qAt -v ON_ERROR_STOP=1 -v VERBOSITY=verbose >"$scratch/$1-contender" 2>&1 <<SQL &
 begin;
 $3
@@ -126,9 +128,9 @@ commit;
 SQL
   local contender=$!
   wait_lock "entry-race-$1"
-  wait "$holder"
+  wait "$holder" || holder_failed "$1" "did not commit"
   wait "$contender" || true
-  grep -qx 'done' "$scratch/$1-holder" || { echo "::error::race $1: the holder did not finish" >&2; cat "$scratch/$1-holder" >&2; exit 1; }
+  grep -qx 'done' "$scratch/$1-holder" || holder_failed "$1" "did not finish"
 }
 
 race once "$(book)" "$(book)"
