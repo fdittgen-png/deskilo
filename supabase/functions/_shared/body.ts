@@ -7,16 +7,20 @@
 // one past the limit. The limit is in bytes of UTF-8, never in characters.
 // Moved here from deskilo-mcp (#2393), which uses it too.
 
-/** The body of [req] as bytes, or null once it passes [maxBytes]: a declared
- * length past the limit is refused before reading, a body that sends more
- * than it declared (or declares nothing) at the first byte too many. An
- * aborted [signal] cancels the read and throws its reason. */
+/** The body of [req] as bytes, or null once it passes [maxBytes]: a request's
+ * declared length past the limit is refused before reading, a body that sends
+ * more than it declared (or declares nothing) at the first byte too many. Of a
+ * response only the bytes count: its header can weigh the compressed body, or
+ * be wrong, and a document would be given up unread. An aborted [signal]
+ * cancels the read and throws its reason. [arrived] hears the size of each
+ * part, those of a body that does not come whole included. */
 export async function readBoundedBytes(
-  req: Request,
+  req: Request | Response,
   maxBytes: number,
   signal?: AbortSignal,
-): Promise<Uint8Array | null> {
-  const declared = Number(req.headers.get("content-length") ?? "0");
+  arrived?: (bytes: number) => void,
+): Promise<Uint8Array<ArrayBuffer> | null> {
+  const declared = req instanceof Request ? Number(req.headers.get("content-length") ?? "0") : 0;
   const reader = req.body?.getReader();
   const cancel = () => {
     if (!reader) return;
@@ -39,6 +43,7 @@ export async function readBoundedBytes(
       signal?.throwIfAborted();
       if (done) break;
       size += value.byteLength;
+      arrived?.(value.byteLength);
       if (size > maxBytes) {
         cancel();
         return null;

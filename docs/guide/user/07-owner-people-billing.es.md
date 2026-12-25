@@ -645,7 +645,7 @@ Paga algo que se repite, como internet o la electricidad. Lo describe una sola v
 - Una programación nueva está **Pendiente de validación** hasta que los validadores la confirman, y después **Activa**. También puede acabar **Rechazada** o **Terminada**.
 - Cada vencimiento se le presenta después, antes de que cuente: confírmelo con el importe validado, o con otro importe y una explicación, que se valida de nuevo.
 - Pulse **Terminar esta programación** para detener una. Las finalizadas figuran en **Finalizadas y rechazadas**.
-- Una factura que la empresa pagó con un cargo bancario, una vez aprobada, ofrece **Esto se repite cada mes** en su detalle: abre este formulario con **La empresa paga al proveedor** elegido y el proveedor, el importe y el día propuestos, cada mes desde un mes después del cargo. La oferta deja de mostrarse en cuanto ese proveedor tiene un contrato de ese importe.
+- Si puede registrar facturas de proveedor, el formulario pregunta **Quién paga**. **Lo adelanto y me lo reembolsan** es la programación que se describe aquí. **La empresa paga al proveedor** crea en su lugar un contrato de la empresa, que nadie valida y cuyas facturas se aprueban: véase [Costes recurrentes](help:user.money.purchases.recurring).
 - La función debe estar activada en [Funciones](help:user.features.switch).
 
 **Véase también:** [Reglas de validación](help:user.validation.overview)

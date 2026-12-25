@@ -14,6 +14,7 @@ import '../domain/archive_bundle.dart';
 import '../domain/audit_trail.dart';
 import '../domain/invoice_line_text.dart';
 import '../providers/book_period_providers.dart';
+import '../providers/till_second_person_providers.dart';
 import 'accounting_export_handover.dart';
 import 'accounting_export_run.dart';
 import 'accounting_export_swiss.dart';
@@ -99,6 +100,7 @@ extension ArchiveAccountingExports on AccountingExportRun {
     final exports = await ref
         .read(bookPeriodCommandProvider)
         .exportLog(workspace.id, year);
+    final alone = await tillDecidedAloneIn(ref, workspace.id, year);
     if (!context.mounted) return null;
     final integrity = <String, String>{
       for (var i = 0; i < yearInvoices.length; i++)
@@ -132,6 +134,7 @@ extension ArchiveAccountingExports on AccountingExportRun {
       matches: matches,
       ledger: ledger,
       exports: exports,
+      decidedAlone: alone,
       memberNames: memberNames,
     );
     files.addAll(
@@ -192,6 +195,7 @@ extension ArchiveAccountingExports on AccountingExportRun {
         final exports = await ref
             .read(bookPeriodCommandProvider)
             .exportLog(workspace.id, year);
+        final alone = await tillDecidedAloneIn(ref, workspace.id, year);
         await save(
           _auditTrailCsv(
             buildAuditEvents(
@@ -199,6 +203,7 @@ extension ArchiveAccountingExports on AccountingExportRun {
               matches: matches,
               ledger: ledger,
               exports: exports,
+              decidedAlone: alone,
               memberNames: memberNames,
             ),
           ),

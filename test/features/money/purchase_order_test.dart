@@ -232,7 +232,7 @@ void main() {
       o,
       supplier: _alpha,
       format: (money: (m) => '$m', date: (d) => '$d', quantity: (q) => '$q'),
-      issued: (on: DateTime(2026, 11, 4), by: 'Atelier'),
+      issued: (on: DateTime(2026, 11, 4), by: 'Atelier', chargesVat: true),
       contactName: contact,
     );
     expect((data('Ana Martin')['client_address']! as String).split('\n').first, 'Ana Martin');
@@ -252,7 +252,7 @@ void main() {
           date: (d) => '${d.day}/${d.month}/${d.year}',
           quantity: (q) => q.toStringAsFixed(0),
         ),
-        issued: (on: DateTime(2026, 11, 4), by: 'Atelier'),
+        issued: (on: DateTime(2026, 11, 4), by: 'Atelier', chargesVat: true),
         letterhead: const {'workspace': 'Atelier'},
       );
       expect(data['workspace'], 'Atelier');
@@ -279,7 +279,7 @@ void main() {
       o,
       supplier: _alpha,
       format: (money: (m) => '$m', date: (d) => '${d.day}/${d.month}/${d.year}', quantity: (q) => '$q'),
-      issued: (on: DateTime(2026, 11, 4), by: 'Atelier'),
+      issued: (on: DateTime(2026, 11, 4), by: 'Atelier', chargesVat: true),
       letterhead: const {'workspace': 'Atelier', 'workspace_address': '2 place Haute'},
     );
     final header = Template.parse(defaultBandsForDoc('purchase_order', AppLocalizationsEn()).header, data: data).render();

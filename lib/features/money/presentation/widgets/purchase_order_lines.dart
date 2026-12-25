@@ -1,15 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The lines of an order, each once: what was ordered, what came of it, what is in stock and what it costs, then the VAT
-// and the total. A table where its columns fit, else one card per line.
+// and the total; no VAT for an order that names none in a business that charges none. A table where its columns fit, else one card per
+// line.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/labeled_rows.dart';
 import '../../domain/purchase_order.dart';
+import '../../providers/credit_providers.dart' show businessChargesVatProvider;
 import 'purchase_labels.dart';
 
 /// The least width of a column of figures; the item takes [_itemShare] of them.
@@ -24,7 +27,7 @@ const String _none = '–';
 typedef _Column = ({String label, Widget Function(PurchaseOrderLine line) cell});
 
 /// The lines of [order] with their quantities and prices, its VAT and its total.
-class PurchaseOrderLines extends StatelessWidget {
+class PurchaseOrderLines extends ConsumerWidget {
   const PurchaseOrderLines({required this.order, this.inStock, super.key});
 
   final PurchaseOrder order;
@@ -39,8 +42,8 @@ class PurchaseOrderLines extends StatelessWidget {
     _ => true,
   };
 
-  /// The columns after the item.
-  List<_Column> _columns(BuildContext context) {
+  /// The columns after the item; the prices are before VAT where the order speaks of it ([withVat]), else what is paid.
+  List<_Column> _columns(BuildContext context, {required bool withVat}) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
     final money = format.moneyIn(order.currency);
@@ -53,16 +56,17 @@ class PurchaseOrderLines extends StatelessWidget {
         if (inStock case final goods?)
           (label: l10n.purchaseOrderColumnInStock, cell: (l) => goods[l.lineNo] ?? const Text(_none)),
       ],
-      (label: l10n.purchaseOrderColumnPrice, cell: (l) => Text(money.formatMinor(l.unitPriceCents))),
-      (label: l10n.purchaseOrderColumnTotal, cell: (l) => Text(money.formatMinor(l.netCents))),
+      (label: withVat ? l10n.purchaseOrderColumnPrice : l10n.purchaseOrderColumnPriceWithTax, cell: (l) => Text(money.formatMinor(l.unitPriceCents))),
+      (label: withVat ? l10n.purchaseOrderColumnTotal : l10n.purchasesGross, cell: (l) => Text(money.formatMinor(l.netCents))),
     ];
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final money = appFormatOf(context).moneyIn(order.currency);
-    final columns = _columns(context);
+    final withVat = order.statesVat || ref.watch(businessChargesVatProvider);
+    final columns = _columns(context, withVat: withVat);
     // larger text needs wider columns, so the cards come sooner
     final least = MediaQuery.textScalerOf(context).scale(_figureWidth * (_itemShare + columns.length));
     return Column(
@@ -73,7 +77,7 @@ class PurchaseOrderLines extends StatelessWidget {
           builder: (context, box) => box.maxWidth >= least ? _table(context, columns) : _cards(context, columns),
         ),
         const SizedBox(height: AppSpacing.sm),
-        LabeledRow(label: l10n.purchaseOrderSummaryVat, value: money.formatMinor(order.vatCents)),
+        if (withVat) LabeledRow(label: l10n.purchaseOrderSummaryVat, value: money.formatMinor(order.vatCents)),
         LabeledRow(label: l10n.purchasesTotal, value: money.formatMinor(order.totalCents)),
       ],
     );

@@ -124,6 +124,8 @@ class DemoDrawerDay {
             bankedMinor: s.banked,
             unresolvedCardMinor: 0,
             closedWithUnsent: s.unsent != null,
+            approvedBy: s.second.approvedBy,
+            decidedAlone: s.second.decidedAlone,
             unsentCount: s.unsent?.count,
             unsentMinor: s.unsent?.minor,
           ),
@@ -149,10 +151,11 @@ class DemoDrawerDay {
   /// [reasonName] in the list of reasons), and the day [businessDate] closed with the session in its report.
   void seedClosedDay(
     String sessionId, {
-    required ({int minor, String purchaseId}) paidOut,
+    ({int minor, String purchaseId})? paidOut,
     required int countedMinor,
     required ({String code, String name}) reason,
     required String businessDate,
+    bool decidedAlone = false,
   }) {
     if (!_s.reasons.any((r) => r.code == reason.code)) {
       _s.reasons.add(
@@ -166,17 +169,12 @@ class DemoDrawerDay {
       );
     }
     final s = _s.sessions[sessionId]!
-      ..entries.add(
-        DemoDrawerEntry(
-          'paid_out',
-          paidOut.minor,
-          purchase: paidOut.purchaseId,
-        ),
-      )
+      ..second = (approvedBy: null, decidedAlone: decidedAlone)
       ..closed = true
       ..counted = countedMinor
       ..reason = reason.code
       ..inDayClose = true;
+    if (paidOut != null) s.entries.add(DemoDrawerEntry('paid_out', paidOut.minor, purchase: paidOut.purchaseId));
     _s.closes.add((businessDate, _report([s], businessDate)));
   }
 

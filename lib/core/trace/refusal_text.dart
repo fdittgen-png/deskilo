@@ -62,6 +62,10 @@ enum KnownRefusal {
   /// DKI13: a payment is not rejected while the credit it left already pays an invoice; the details name that invoice.
   creditAlreadyUsed,
 
+  /// DKI15: another business on this installation is connected with the same e-invoicing account; the server does not say
+  /// which one.
+  einvoiceAccountTaken,
+
   /// #5287 (1218) -- DKR04: a new workspace in a currency already withdrawn on its own day; nothing was created.
   currencyWithdrawn,
 
@@ -113,6 +117,9 @@ enum KnownRefusal {
   /// reversed, awaiting its validation, later payments first, or inside a closed period of the books).
   counterPaymentNotReversible,
 
+  /// a refund, a payment taken back or a cash difference at the till waits for a second person and their PIN
+  counterSecondPerson,
+
   /// #4008 (0782) — DKM01: a member who left comes back as a new member,
   /// never by changing their old row (for instance to paused).
   memberReturnsAsNew,
@@ -158,6 +165,7 @@ const Map<String, KnownRefusal> _codedRefusals = {
   DkCode.dki11: KnownRefusal.creditNoteNothingToRefund,
   DkCode.dki12: KnownRefusal.creditAwaitsApproval,
   DkCode.dki13: KnownRefusal.creditAlreadyUsed,
+  DkCode.dki15: KnownRefusal.einvoiceAccountTaken,
   // #4674 (1087) — a request id that holds another request: the action changed since it was first sent.
   DkCode.dkg30: KnownRefusal.changedMeanwhile,
   // #4674 (1087) — what was read changed since (0241's conflict, raised now by the billing rules too).
@@ -196,6 +204,7 @@ const Map<String, KnownRefusal> _codedRefusals = {
   DkCode.dkl21: KnownRefusal.counterInvoiceClosed,
   DkCode.dkl22: KnownRefusal.counterInvoiceCurrency,
   DkCode.dkl23: KnownRefusal.counterPaymentNotReversible,
+  DkCode.dkl24: KnownRefusal.counterSecondPerson,
   // #4008 — a member who left (0782).
   DkCode.dkm01: KnownRefusal.memberReturnsAsNew,
   // #4498 — a choice that has been made (0986).
@@ -278,6 +287,7 @@ String? knownRefusalText(AppLocalizations l10n, Object error) =>
       KnownRefusal.currencyWithdrawn => l10n.refusalCurrencyWithdrawn,
       KnownRefusal.creditNoteNothingToRefund => l10n.refusalNothingToRefund,
       KnownRefusal.creditAwaitsApproval => l10n.refusalCreditAwaitsApproval,
+      KnownRefusal.einvoiceAccountTaken => l10n.refusalEinvoiceAccountTaken,
       // Without the number there is nothing to undo by name: the caller keeps its own words.
       KnownRefusal.creditAlreadyUsed => switch (_invoiceNumberIn(error)) {
         final number? => l10n.refusalCreditAlreadyUsed(number),
@@ -341,6 +351,7 @@ String? _tillInvoiceRefusalText(AppLocalizations l10n, KnownRefusal refusal) => 
       KnownRefusal.counterInvoiceClosed => l10n.refusalCounterInvoiceClosed,
       KnownRefusal.counterInvoiceCurrency => l10n.refusalCounterInvoiceCurrency,
       KnownRefusal.counterPaymentNotReversible => l10n.refusalCounterPaymentNotReversible,
+      KnownRefusal.counterSecondPerson => l10n.refusalCounterSecondPerson,
       _ => null,
     };
 

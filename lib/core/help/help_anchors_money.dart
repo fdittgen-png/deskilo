@@ -105,6 +105,8 @@ abstract final class MoneyHelpAnchor {
   static const moneySales = 'user.money.sales';
   static const moneyPurchases = 'user.money.purchases';
   static const moneyPurchasesDelivery = 'user.money.purchases.delivery';
+  /// What the business pays its suppliers regularly: the page, and the form of a new one.
+  static const moneyPurchasesRecurring = 'user.money.purchases.recurring';
   static const moneyCash = 'user.money.cash';
 
   /// Whether a period adds up, asked on the accounting page and before the hand-over to the accountant.

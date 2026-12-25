@@ -645,7 +645,7 @@ Vous payez quelque chose qui revient, comme internet ou l'électricité. Vous la
 - Une nouvelle programmation est **En attente de validation** jusqu'à ce que les validateurs la confirment, puis **Active**. Elle peut aussi finir **Rejetée** ou **Terminée**.
 - Chaque échéance vous est ensuite présentée avant de compter : confirmez-la au montant validé, ou à un autre montant avec une explication, qui est validé à nouveau.
 - Touchez **Terminer cette programmation** pour en arrêter une. Les programmations terminées sont listées sous **Terminées et refusées**.
-- Une facture que l'entreprise a payée par un prélèvement bancaire, une fois approuvée, propose **Cela revient chaque mois** dans son détail : ce formulaire s'ouvre avec **L'entreprise paie le fournisseur** choisi, et le fournisseur, le montant et le jour proposés, chaque mois à partir d'un mois après le prélèvement. L'offre n'est plus montrée dès que ce fournisseur a un contrat de ce montant.
+- Si vous pouvez saisir les factures fournisseur, le formulaire demande **Qui paie**. **Je l'avance et suis remboursé** est la programmation décrite ici. **L'entreprise paie le fournisseur** crée à la place un contrat de l'entreprise, que personne ne valide et dont les factures sont approuvées : voir [Coûts récurrents](help:user.money.purchases.recurring).
 - La fonctionnalité doit être activée dans [Fonctionnalités](help:user.features.switch).
 
 **Voir aussi:** [Règles de validation](help:user.validation.overview)

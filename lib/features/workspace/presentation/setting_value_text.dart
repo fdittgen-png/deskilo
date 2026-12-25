@@ -14,6 +14,7 @@ import 'calendar_setting_words.dart';
 import 'session_request_setting_words.dart';
 import 'session_room_setting_words.dart';
 import 'settings_labels.dart';
+import 'till_second_person_setting_words.dart';
 
 /// Formats an amount in minor units as money in the business's currency.
 typedef MinorMoney = String Function(int minor);
@@ -70,7 +71,7 @@ String? _everydayChoiceLabel(AppLocalizations l10n, String key, String value) =>
   ('security.badge_signin_where', 'any_device') => l10n.kioskSigninWhereAnyDevice,
   ('sessions.late_cancel_cost' || 'sessions.no_show_cost', 'credit') => l10n.settingChoiceSessionsCostCredit,
   ('sessions.late_cancel_cost' || 'sessions.no_show_cost', 'nothing') => l10n.settingChoiceSessionsCostNothing,
-  _ => null,
+  _ => tillSecondPersonChoiceLabel(l10n, key, value),
 };
 
 /// #4652 -- a rule's [value] in words, without its unit: yes or no, a number as the reader writes it, anything else as

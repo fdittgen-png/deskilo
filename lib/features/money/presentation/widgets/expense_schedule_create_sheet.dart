@@ -20,6 +20,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../application/schedule_expense.dart';
 import '../../domain/business_contract.dart';
 import '../../domain/expense_schedule.dart';
@@ -30,11 +31,16 @@ import 'expense_schedule_refresh.dart';
 import 'expense_schedule_texts.dart';
 import 'expense_vat_fields.dart';
 import 'schedule_cadence_preview.dart';
+import 'schedule_ends_choice.dart';
 import 'schedule_supplier_field.dart';
+import 'supplier_order_defaults.dart';
 
 /// What the form holds while it is open, and its write once submitted.
 class _ScheduleDraft {
-  _ScheduleDraft(this.now) : startsOn = now;
+  _ScheduleDraft(this.now, {required this.today}) : startsOn = now;
+
+  /// The business's day, up to which the past periods of a contract are written.
+  final DateTime today;
 
   final title = TextEditingController();
   final amount = TextEditingController();
@@ -50,7 +56,34 @@ class _ScheduleDraft {
   bool invalid = false;
   String? supplierId;
   SchedulePayer payer = SchedulePayer.person;
-  final requestId = newRequestId();
+
+  /// Whether the payer was decided where the form was opened: the choice is then not shown.
+  bool payerDecided = false;
+
+  /// The help of the form: the business's recurring costs where the payer was decided, else a person's own schedule.
+  HelpDot help(AppLocalizations l10n) => payerDecided
+      ? HelpDot(l10n.recurringCostsTitle, anchor: MoneyHelpAnchor.moneyPurchasesRecurring)
+      : HelpDot(l10n.helpTopicScheduledExpenses, anchor: HelpAnchor.expenseSchedule);
+
+  /// How a contract of the business ends. A person's own expense is asked for a count and a last day side by side.
+  ScheduleEnding ending = ScheduleEnding.never;
+
+  /// Whether the number of times is asked.
+  bool get asksTimes => payer == SchedulePayer.person || ending == ScheduleEnding.times;
+
+  /// Whether the last day is asked.
+  bool get asksLastDay => payer == SchedulePayer.person || ending == ScheduleEnding.day;
+
+  /// The last day that counts: none while it is not asked.
+  DateTime? get lastDay => asksLastDay ? endsOn : null;
+
+  /// Whether a last day was chosen as the end and none is given.
+  bool get lastDayMissing => ending == ScheduleEnding.day && payer == SchedulePayer.business && endsOn == null;
+
+  /// One id per content: a repeated send of the same entries is the same request, changed entries are another one.
+  String requestId = newRequestId();
+  String? _sent;
+
   final everyFocus = FocusNode();
   final timesFocus = FocusNode();
 
@@ -69,7 +102,13 @@ class _ScheduleDraft {
   /// #5217 -- the interval and the count as typed, read exactly: never "1" for a malformed interval, never "no
   /// limit" for a malformed count.
   CadenceNumber get everyRead => readScheduleEvery(every.text);
-  CadenceNumber get timesRead => readScheduleRepeat(times.text);
+  /// Nothing while the count is not asked; chosen as the end of a contract, it cannot stay empty.
+  CadenceNumber get timesRead {
+    if (!asksTimes) return (value: null, problem: null);
+    final read = readScheduleRepeat(times.text);
+    final missing = payer == SchedulePayer.business && read.value == null && read.problem == null;
+    return missing ? (value: null, problem: CadenceProblem.missing) : read;
+  }
   bool get cadenceRead => everyRead.problem == null && timesRead.problem == null;
 
   /// Puts the cursor on the first cadence entry that is not taken.
@@ -146,9 +185,12 @@ class _ScheduleDraft {
       unit: unit,
       every: every,
       repeatCount: timesRead.value,
-      endsOn: endsOn,
+      endsOn: lastDay,
       description: description.text,
     );
+    final content = '${draft.toJson()}';
+    if (_sent != null && _sent != content) requestId = newRequestId();
+    _sent = content;
     var outcome = BusinessContractOutcome.incomplete;
     final ok = await runGuarded(
       context,
@@ -181,16 +223,18 @@ class _ScheduleDraft {
 typedef ScheduleTarget = ({String id, String vatRegime, String countryCode});
 
 /// The creation form: what, how much, from when, how often, how long. #5203 PR 3 -- [proposal]: a contract of the
-/// business proposed by an approved bill recorded from a debit, its fields filled in.
+/// business proposed by an approved bill recorded from a debit, its fields filled in. [businessPays]: opened where only
+/// the business can be the payer, so nobody is asked who pays.
 Future<bool> showCreateExpenseScheduleSheet(
   BuildContext context,
   WidgetRef ref,
   MoneyFormat currency,
   ScheduleTarget workspace, {
   BusinessContractDraft? proposal,
+  bool businessPays = false,
 }) async {
   final l10n = context.l10n;
-  final draft = _ScheduleDraft(ref.read(clockProvider).now());
+  final draft = _ScheduleDraft(ref.read(clockProvider).now(), today: SupplierOrderDefaults.today(ref));
   // #2357 — the VAT every occurrence will carry.
   final vatRates = await expenseVatRates(ref, workspace.vatRegime);
   if (!context.mounted) return false;
@@ -204,20 +248,18 @@ Future<bool> showCreateExpenseScheduleSheet(
   // #5203 -- the business pays a contract itself only where its bills are captured: purchases on, managePurchases held
   final mayContract = ref.read(mayCapturePurchasesProvider);
   if (proposal != null && mayContract) draft.propose(proposal);
+  draft.payerDecided = businessPays && mayContract;
 
-  final submitted = await showTask<bool>(
+  Future<bool?> ask() => showTask<bool>(
     context,
     size: TaskSize.standard,
     builder: (context) => StatefulBuilder(
       builder: (context, setSheetState) => SheetShell(
-        title: l10n.scheduleNew,
+        title: draft.payerDecided ? l10n.recurringCostNew : l10n.scheduleNew,
         children: [
           Align(
             alignment: Alignment.centerRight,
-            child: HelpDot(
-              l10n.helpTopicScheduledExpenses,
-              anchor: HelpAnchor.expenseSchedule,
-            ),
+            child: draft.help(l10n),
           ),
           AppTextField(
             key: const ValueKey('schedule-title'),
@@ -239,7 +281,7 @@ Future<bool> showCreateExpenseScheduleSheet(
             controller: draft.description,
             label: l10n.moneyDescriptionLabel,
           ),
-          if (mayContract) ..._payerFields(context, draft, setSheetState),
+          if (mayContract && !draft.payerDecided) ..._payerFields(context, draft, setSheetState),
           // the VAT of a contract of the business is on its supplier's bills
           if (draft.payer == SchedulePayer.person)
             ...expenseVatFields(
@@ -253,6 +295,7 @@ Future<bool> showCreateExpenseScheduleSheet(
           ScheduleSupplierField(
             key: const ValueKey('schedule-supplier-field'),
             workspaceId: workspaceId,
+            forBusiness: draft.payer == SchedulePayer.business,
             value: draft.supplierId,
             onChanged: (v) => setSheetState(() => draft.supplierId = v),
           ),
@@ -272,10 +315,13 @@ Future<bool> showCreateExpenseScheduleSheet(
       ),
     ),
   );
-  if (submitted != true || !context.mounted) return false;
-  return draft.payer == SchedulePayer.business
-      ? draft.contract(context, ref, workspaceId)
-      : draft.create(context, ref, workspaceId, vat);
+  while (true) {
+    if (await ask() != true || !context.mounted) return false;
+    if (draft.payer == SchedulePayer.person) return draft.create(context, ref, workspaceId, vat);
+    if (await draft.contract(context, ref, workspaceId)) return true;
+    if (!context.mounted) return false;
+    // refused or not reached: the form comes back with everything that was typed
+  }
 }
 
 /// #5203 -- who pays: the person, who is paid back, or the business, whose supplier's bills are matched.
@@ -301,6 +347,49 @@ List<Widget> _payerFields(BuildContext context, _ScheduleDraft draft, StateSette
         style: Theme.of(context).textTheme.bodySmall,
       ),
     ],
+  ];
+}
+
+/// When it stops. A person's own expense shows the count and the last day; a contract of the business first asks how it
+/// ends, and then only for what was chosen.
+List<Widget> _endFields(BuildContext context, _ScheduleDraft draft, StateSetter setSheetState) {
+  final l10n = context.l10n;
+  final own = draft.payer == SchedulePayer.person;
+  final problem = draft.invalid ? draft.timesRead.problem : null;
+  return [
+    if (!own) ...[
+      ScheduleEndsChoice(
+        key: const ValueKey('schedule-ends-choice'),
+        value: draft.ending,
+        onChanged: (v) => setSheetState(() => draft.ending = v),
+      ),
+      const SizedBox(height: AppSpacing.md),
+    ],
+    if (draft.asksTimes)
+      AppTextField(
+        key: const ValueKey('schedule-times'),
+        controller: draft.times,
+        focusNode: draft.timesFocus,
+        label: own ? l10n.scheduleTimesLabel : l10n.recurringCostTimesLabel,
+        keyboardType: TextInputType.number,
+        error: problem != null && !own
+            ? l10n.scheduleEveryProblem(scheduleRepeatMax)
+            : scheduleCadenceProblemText(l10n, problem, every: false),
+        onChanged: (_) => setSheetState(() {}),
+      ),
+    if (draft.asksLastDay)
+      ScheduleEndsTile(
+        key: const ValueKey('schedule-ends-tile'),
+        startsOn: draft.startsOn,
+        endsOn: draft.endsOn,
+        isRequired: !own,
+        showProblem: draft.invalid,
+        onChanged: (read) => setSheetState(() {
+          draft
+            ..ends = read
+            ..endsOn = read.date;
+        }),
+      ),
   ];
 }
 
@@ -339,26 +428,7 @@ List<Widget> _cadenceFields(
       ],
     ),
     const SizedBox(height: AppSpacing.md),
-    AppTextField(
-      key: const ValueKey('schedule-times'),
-      controller: draft.times,
-      focusNode: draft.timesFocus,
-      label: l10n.scheduleTimesLabel,
-      keyboardType: TextInputType.number,
-      error: draft.invalid ? scheduleCadenceProblemText(l10n, draft.timesRead.problem, every: false) : null,
-      onChanged: (_) => setSheetState(() {}),
-    ),
-    ScheduleEndsTile(
-      key: const ValueKey('schedule-ends-tile'),
-      startsOn: draft.startsOn,
-      endsOn: draft.endsOn,
-      showProblem: draft.invalid,
-      onChanged: (read) => setSheetState(() {
-        draft
-          ..ends = read
-          ..endsOn = read.date;
-      }),
-    ),
+    ..._endFields(context, draft, setSheetState),
     // #5217 -- what the entries come to: the first due dates and when it stops, before anything is sent
     if (draft.everyRead.value case final every? when draft.timesRead.problem == null)
       ScheduleCadencePreview(
@@ -367,13 +437,17 @@ List<Widget> _cadenceFields(
         unit: draft.unit,
         every: every,
         repeatCount: draft.timesRead.value,
-        endsOn: draft.endsOn,
+        endsOn: draft.lastDay,
+        today: draft.payer == SchedulePayer.business ? draft.today : null,
       ),
-    const SizedBox(height: AppSpacing.sm),
-    Text(
-      l10n.scheduleValidationHint,
-      style: Theme.of(context).textTheme.bodySmall,
-    ),
+    // a contract of the business is not sent to the validators
+    if (draft.payer == SchedulePayer.person) ...[
+      const SizedBox(height: AppSpacing.sm),
+      Text(
+        l10n.scheduleValidationHint,
+        style: Theme.of(context).textTheme.bodySmall,
+      ),
+    ],
     const SizedBox(height: AppSpacing.md),
     FilledButton(
       key: const ValueKey('schedule-submit'),
@@ -384,11 +458,11 @@ List<Widget> _cadenceFields(
         }
 
         // #5217 -- a malformed interval or count keeps the draft open, its reason under its field
-        if (!draft.cadenceRead) return unread();
+        if (!draft.cadenceRead || draft.lastDayMissing) return unread();
         submitScheduleEntries(
           context,
           starts: draft.starts,
-          ends: draft.ends,
+          ends: draft.asksLastDay ? draft.ends : (date: null, problem: null),
           amount: draft.amount.text,
           currency: currency.code,
           onUnread: unread,
