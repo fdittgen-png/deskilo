@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'take_on_batch.dart';
 import 'take_on_file.dart';
+import 'take_on_in_use.dart';
 
 /// Which lines of a file are read.
 enum TakeOnFilter {
@@ -42,6 +43,10 @@ abstract interface class TakeOnRepository {
 
   /// Writes the next accepted lines of [batchId].
   Future<TakeOnStanding> apply(String workspaceId, String batchId);
+
+  /// Takes back what the next lines of [batchId] wrote. A record in use stops it: before the first line nothing of the
+  /// file is changed, later the lines taken back so far stay so.
+  Future<TakeOnTakenBack> undo(String workspaceId, String batchId);
 
   /// The files of the business the person may see, the newest first.
   Future<List<TakeOnBatch>> batches(String workspaceId);

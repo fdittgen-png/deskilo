@@ -99,6 +99,9 @@ class TakeOnRunner extends Notifier<TakeOnProgress?> {
   /// Adds the accepted lines, once the person says so.
   Future<void> add() => _whole((run) => run.add());
 
+  /// Takes back what the file wrote, once the person says so.
+  Future<void> takeBack() => _whole((run) => run.takeBack());
+
   /// Lets [step] come to its end also when the person leaves the page meanwhile.
   Future<void> _whole(Future<TakeOnProgress> Function(TakeOnRun run) step) async {
     final link = ref.keepAlive();

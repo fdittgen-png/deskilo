@@ -130,13 +130,12 @@ String? _fileText(AppLocalizations l10n, TakeOnLineRefusal refusal) =>
       TakeOnRefusal.batchUndone => l10n.takeOnFileUndone,
       TakeOnRefusal.batchValuesGone => l10n.takeOnFileValuesGone,
       TakeOnRefusal.batchUnchecked => l10n.takeOnFileUnchecked,
+      TakeOnRefusal.batchNothingWritten => l10n.takeOnFileNothingWritten,
       null => null,
     };
 
-/// The sentence for what is wrong with a column of the line itself, or that nothing of the file
-/// was written; null when a writer refused it.
+/// The sentence for what is wrong with a column of the line itself, or null when a writer refused it.
 String? _columnText(AppLocalizations l10n, TakeOnLineRefusal refusal) {
-  if ((refusal.field, refusal.reason) == ('batch', 'nothing_written')) return l10n.takeOnFileNothingWritten;
   final title = _titles(l10n)[refusal.field];
   if (title == null || refusal.code != DkCode.dkg11) return null;
   return switch ((refusal.field, refusal.reason)) {

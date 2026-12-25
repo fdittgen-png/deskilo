@@ -9,6 +9,7 @@ import '../../../core/failure/app_failure.dart' show isReportableFailure;
 import '../../../core/trace/trace_logger.dart';
 import '../domain/take_on_batch.dart';
 import '../domain/take_on_file.dart';
+import '../domain/take_on_in_use.dart';
 import '../domain/take_on_kind.dart';
 import '../domain/take_on_repository.dart';
 import 'take_on_refusals.dart';
@@ -42,6 +43,27 @@ class SupabaseTakeOnRepository implements TakeOnRepository {
   @override
   Future<TakeOnStanding> apply(String workspaceId, String batchId) =>
       _call('take_on_apply_v1', {'p_workspace': workspaceId, 'p_batch': batchId});
+
+  @override
+  Future<TakeOnTakenBack> undo(String workspaceId, String batchId) =>
+      _answered('take_on_undo_v1', {'p_workspace': workspaceId, 'p_batch': batchId}, (answer) {
+        final count = answer.integer('in_use_count');
+        final records = [for (final record in answer.requiredList('in_use')) _used(record)];
+        return (standing: _standing(answer), inUse: count == 0 ? null : TakeOnInUse(count: count, records: records));
+      });
+
+  /// One record that is in the way.
+  static TakeOnUsedRecord _used(Object? raw) {
+    final record = JsonReader.of(raw, context: 'take_on_undo_v1.in_use');
+    return TakeOnUsedRecord(
+      line: record.integer('line'),
+      key: record.string('key'),
+      recordId: record.string('record_id'),
+      usedBy: {
+        for (final word in record.strings('used_by')) enumOr(TakeOnUse.values, word, TakeOnUse.unknown, area: _area),
+      },
+    );
+  }
 
   @override
   Future<List<TakeOnBatch>> batches(String workspaceId) => _guard('take_on_batches', () async {
@@ -135,20 +157,24 @@ class SupabaseTakeOnRepository implements TakeOnRepository {
   }
 
   /// Calls [fn] with [params] and reads where the server stands with the file.
-  Future<TakeOnStanding> _call(String fn, Map<String, Object?> params) => _guard(fn, () async {
-    final answer = JsonReader.of(await _client.rpc<Object?>(fn, params: params), context: fn);
-    return TakeOnStanding(
-      batchId: answer.string('batch_id'),
-      kind: _kind(answer),
-      fileName: answer.string('file_name'),
-      state: _state(answer),
-      counts: _counts(answer),
-      left: answer.integer('left'),
-      toWrite: answer.integer('to_write'),
-      written: answer.integer('written'),
-      replayed: answer.isTrue('replayed'),
-    );
-  });
+  Future<TakeOnStanding> _call(String fn, Map<String, Object?> params) => _answered(fn, params, _standing);
+
+  /// Calls [fn] with [params] and gives what [read] makes of the answer.
+  Future<T> _answered<T>(String fn, Map<String, Object?> params, T Function(JsonReader answer) read) =>
+      _guard(fn, () async => read(JsonReader.of(await _client.rpc<Object?>(fn, params: params), context: fn)));
+
+  /// Where the server stands with the file, as every call about it [answer]s.
+  static TakeOnStanding _standing(JsonReader answer) => TakeOnStanding(
+    batchId: answer.string('batch_id'),
+    kind: _kind(answer),
+    fileName: answer.string('file_name'),
+    state: _state(answer),
+    counts: _counts(answer),
+    left: answer.integer('left'),
+    toWrite: answer.integer('to_write'),
+    written: answer.integer('written'),
+    replayed: answer.isTrue('replayed'),
+  );
 
   /// Runs [work]; whatever it meets is logged once and thrown as its typed failure. A refusal and a lost connection
   /// are answers and only warned of.
@@ -162,7 +188,8 @@ class SupabaseTakeOnRepository implements TakeOnRepository {
     }
   }
 
-  /// The file [row] tells of. Only one whose adding stopped is asked for the lines that wait.
+  /// The file [row] tells of. Only one whose adding or taking back stopped is asked for the lines
+  /// that wait.
   Future<TakeOnBatch> _batch(String workspaceId, JsonReader row) async {
     final id = row.string('id');
     final state = _state(row);
@@ -174,7 +201,7 @@ class SupabaseTakeOnRepository implements TakeOnRepository {
       counts: _counts(row),
       broughtAt: row.dateTime('brought_at'),
       emptiedAt: row.dateTimeOrNull('emptied_at'),
-      waiting: state == TakeOnState.applying ? await _waiting(workspaceId, id) : null,
+      waiting: state == TakeOnState.applying || state == TakeOnState.undoing ? await _waiting(workspaceId, id) : null,
     );
   }
 

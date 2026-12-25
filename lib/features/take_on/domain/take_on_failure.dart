@@ -37,7 +37,10 @@ enum TakeOnRefusal {
   batchValuesGone('batch', 'values_gone'),
 
   /// Some lines are not checked yet.
-  batchUnchecked('batch', 'unchecked');
+  batchUnchecked('batch', 'unchecked'),
+
+  /// Nothing of the file was written, so nothing can be taken back.
+  batchNothingWritten('batch', 'nothing_written');
 
   const TakeOnRefusal(this.field, this.reason);
 

@@ -8,6 +8,7 @@ import '../../time/clock.dart';
 import '../data/demo_take_on_domain.dart';
 import '../data/demo_take_on_records.dart';
 import '../demo_fixture.dart';
+import '../demo_space_orders.dart';
 import '../demo_space_pick.dart';
 import '../seed/demo_take_on_seed.dart';
 import 'demo_space_stock_kit.dart';
@@ -42,6 +43,28 @@ class DemoTakeOns {
   Future<List<Map<String, String>>> example(String workspaceId, TakeOnKind kind, String language) async =>
       demoTakeOnExample(kind, language, items: _records.broughtItems(workspaceId));
 
+  /// The records of [kind] the documents of the business [key] name.
+  DemoTakeOnDocuments _documents(DemoSpaceKey key, TakeOnKind kind) {
+    final stores = _fixture.stores.at(key);
+    final space = _fixture.space(key);
+    return switch (kind) {
+      TakeOnKind.customers => {
+        TakeOnUse.invoice: space.money.invoices.map((invoice) => invoice.memberId),
+        TakeOnUse.quote: stores.customerQuotes.of(key.id).map((quote) => quote.subjectId),
+        TakeOnUse.order: demoCustomerOrders(_fixture, key).customersOf(key.id),
+        TakeOnUse.booking: space.reservations.reservations.map((booking) => booking.memberId),
+      },
+      TakeOnKind.suppliers => {
+        TakeOnUse.purchase: [
+          for (final bill in stores.buying.purchases.held) bill.summary.supplierId,
+          for (final order in stores.orders.orders) order.supplierId,
+        ],
+      },
+      // what moved is in the ledger, which the records read themselves
+      TakeOnKind.items || TakeOnKind.stock => const {},
+    };
+  }
+
   DemoTakeOnStores _storesOf(String workspaceId) {
     final key = DemoSpaceKey.of(workspaceId);
     final stores = _fixture.stores.at(key);
@@ -49,7 +72,9 @@ class DemoTakeOns {
     return (
       customers: stores.billingCustomers,
       suppliers: stores.buying.suppliers,
+      services: _fixture.space(key).money.commercialTerms,
       vatRates: _fixture.space(key).money.vatRates,
+      documents: (kind) => _documents(key, kind),
       goods: goods == null
           ? null
           : (config: goods.config, ledger: goods.ledger, operations: goods.operations, seeded: goods.seeded),

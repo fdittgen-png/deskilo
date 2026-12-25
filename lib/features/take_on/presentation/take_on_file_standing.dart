@@ -56,6 +56,7 @@ class TakeOnFileStanding {
       TakeOnStep.checked => words.checked(),
       TakeOnStep.adding => words.adding(),
       TakeOnStep.added => words.added(),
+      TakeOnStep.takingBack => TakeOnFileStanding(l10n.takeOnTakingBackStopped),
       TakeOnStep.takenBack => TakeOnFileStanding(l10n.takeOnFileUndone, next: TakeOnNext.chooseAgain),
     };
   }

@@ -5,6 +5,7 @@
 export '../domain/take_on_batch.dart';
 export '../domain/take_on_failure.dart';
 export '../domain/take_on_file.dart';
+export '../domain/take_on_in_use.dart';
 export '../domain/take_on_kind.dart';
 export 'in_memory_take_on_repository.dart';
 export 'take_on_refusals.dart' show takeOnFailureFrom;

@@ -172,6 +172,37 @@ class DemoStockOperations implements StockOperations {
     );
   }
 
+  /// Books the opening [opened] back to where the goods came from, and takes [totalMinor], what it cost, off the item.
+  /// The movement it answers stands beside the opening: nothing is deleted.
+  StockMovementRow takeOpeningBack(StockMovementRow opened, int? totalMinor) {
+    final back = _core.post(
+      StockPost(
+        item: _core.itemOf(opened.itemId)!,
+        quantity: opened.quantity,
+        from: opened.toLocationId,
+        to: opened.fromLocationId,
+        reason: 'opening',
+        lotId: opened.lotId,
+        lotCode: opened.lotCode,
+        variantId: opened.variantId,
+      ),
+    );
+    final cost = _ledger.openingCosts[opened.itemId];
+    if (cost != null) {
+      final left = cost.quantity - opened.quantity;
+      final total = cost.totalMinor;
+      if (left.isZero) {
+        _ledger.openingCosts.remove(opened.itemId);
+      } else {
+        _ledger.openingCosts[opened.itemId] = (
+          quantity: left,
+          totalMinor: total == null || totalMinor == null ? null : total - totalMinor,
+        );
+      }
+    }
+    return back;
+  }
+
   /// Keeps what [p] cost beside what its item was opened with before; one unknown part leaves the whole unknown.
   void _keepCost(StockPost p, int? totalMinor) {
     final before = _ledger.openingCosts[p.item.id];

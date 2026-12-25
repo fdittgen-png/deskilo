@@ -293,6 +293,29 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
     return _made[requestId] = (id: id, revision: saved.revision, replayed: false);
   }
 
+  /// Gives an item that was switched off the barcode and the home of [draft], as a file that brings it again does. What
+  /// the file leaves empty stays as it is.
+  Future<void> renewItem(String workspaceId, String itemId, NewStockItemDraft draft, String requestId) async {
+    final old = await item(workspaceId, itemId);
+    if (old == null) throw const StockConfigRefused('item_id', StockRefusal.itemForeign);
+    if (draft.barcode case final code? when !old.codes.any((c) => c.unit == null && c.code == code)) {
+      await saveItem(
+        workspaceId,
+        StockItemConfig(
+          itemId: itemId, revision: old.revision, stockable: old.stockable,
+          purchasable: old.purchasable, sellable: old.sellable,
+          inventoryUnit: old.inventoryUnit, tracking: old.tracking,
+          shelfLifeDays: old.shelfLifeDays, units: old.units,
+          codes: [for (final c in old.codes) if (c.unit != null) c, StockCodeDraft(code: code, kind: 'own')],
+          ownSale: old.ownSale, ownPurchase: old.ownPurchase,
+          ownReceive: old.ownReceive, hasMovements: old.hasMovements,
+        ),
+        '$requestId:settings',
+      );
+    }
+    if (draft.homeLocationId case final home?) await newItems?.home(itemId, home, '$requestId:home');
+  }
+
   @override
   Future<StockSaved> savePlace(
     String workspaceId, {

@@ -109,8 +109,8 @@ class TakeOnBatch {
   /// When the values of its lines were emptied, or null while they are kept.
   final DateTime? emptiedAt;
 
-  /// The accepted lines that are not written yet, or null when it was not asked: only a file whose adding stopped is
-  /// asked, and the question may have failed.
+  /// The accepted lines that are not written yet, or null when it was not asked: only a file whose adding or taking back
+  /// stopped is asked, and the question may have failed.
   final int? waiting;
 }
 
@@ -130,7 +130,7 @@ class TakeOnStanding {
   });
 
   /// What the list of files says of [batch]: every accepted line of a file nothing is written of still waits, and of one
-  /// whose adding stopped as many as were counted. How many are written is not in the list.
+  /// whose adding or taking back stopped as many as were counted. How many are written is not in the list.
   TakeOnStanding.ofBatch(TakeOnBatch batch)
     : this(
         batchId: batch.id,

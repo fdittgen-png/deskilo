@@ -9,6 +9,7 @@ import 'package:deskilo/features/take_on/data/supabase_take_on_repository.dart';
 import 'package:deskilo/features/take_on/domain/take_on_batch.dart';
 import 'package:deskilo/features/take_on/domain/take_on_failure.dart';
 import 'package:deskilo/features/take_on/domain/take_on_file.dart';
+import 'package:deskilo/features/take_on/domain/take_on_in_use.dart';
 import 'package:deskilo/features/take_on/domain/take_on_kind.dart';
 import 'package:deskilo/features/take_on/domain/take_on_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -38,6 +39,9 @@ const _answer = {
   'written': 2,
   'replayed': true,
 };
+
+/// What taking back answers when nothing is in the way: the same and two keys more.
+final _undone = {..._answer, 'state': 'undoing', 'in_use_count': 0, 'in_use': <Object?>[]};
 
 /// The sources of every function of the server that takes a file on.
 final _sql = {
@@ -91,18 +95,20 @@ void main() {
   }
 
   test('each call sends exactly the parameters of its function', () async {
-    final repository = answering(_answer);
+    final repository = answering(_undone);
     await repository.stage('ws', _file, requestId: 'r');
     await repository.check('ws', 'b');
     await repository.apply('ws', 'b');
+    await repository.undo('ws', 'b');
     expect(
       [for (final request in sent) request.url.pathSegments.last],
-      ['take_on_stage_v1', 'take_on_check_v1', 'take_on_apply_v1'],
+      ['take_on_stage_v1', 'take_on_check_v1', 'take_on_apply_v1', 'take_on_undo_v1'],
     );
     for (final request in sent) {
       final body = (jsonDecode(request.body) as Map).cast<String, Object?>();
       expect(body.keys.toSet(), _parameters(request.url.pathSegments.last), reason: request.url.path);
     }
+    expect(jsonDecode(sent.last.body), {'p_workspace': 'ws', 'p_batch': 'b'});
     expect(jsonDecode(sent.first.body), {
       'p_workspace': 'ws',
       'p_request_id': 'r',
@@ -127,6 +133,34 @@ void main() {
     expect((newer.kind, newer.state), (null, TakeOnState.unknown));
   });
 
+  test('reads how far a file is taken back, and what is in the way', () async {
+    final (:standing, :inUse) = await answering(_undone).undo('ws', 'b');
+    expect((standing.state, standing.left, standing.toWrite, standing.written), (TakeOnState.undoing, 2, 3, 2));
+    expect(standing.counts, const TakeOnCounts(rows: 9, accepted: 5, refused: 1, known: 1));
+    expect(inUse, isNull);
+
+    final stopped = await answering({
+      ..._answer,
+      'in_use_count': 1180,
+      'in_use': [
+        {
+          'line': 7,
+          'key': 'A1',
+          'record_id': 'r',
+          'used_by': ['invoice', 'moon', 'other'],
+        },
+      ],
+    }).undo('ws', 'b');
+    final record = stopped.inUse!.records.single;
+    expect((stopped.inUse!.count, record.line, record.key, record.recordId), (1180, 7, 'A1', 'r'));
+    expect(record.usedBy, {TakeOnUse.invoice, TakeOnUse.unknown, TakeOnUse.other});
+  });
+
+  test('the uses are the ones of the server', () {
+    final words = RegExp(r"(?:then|else) '(\w+)'").allMatches(_sql['take_on_use_word.sql']!).map((m) => m[1]);
+    expect({for (final use in TakeOnUse.values) use.name}, {...words, 'unknown'});
+  });
+
   test('the states and the verdicts are the ones of the server', () {
     final migrations = [
       // found by its name: the number is given when the migration is handed in
@@ -142,11 +176,10 @@ void main() {
   });
 
   test('every refusal of a whole call has its typed form', () async {
-    // what the functions behind stage, check and apply say about the call itself, never about a value of a line
+    // what the functions say about the call itself, never about a value of a line
     final named = <(String, String)>{
-      for (final source in _sql.entries)
-        if (source.key != 'take_on_undo_v1.sql')
-          for (final m in RegExp(r'"field": "(\w+)", "reason": "(\w+)"').allMatches(source.value)) (m[1]!, m[2]!),
+      for (final source in _sql.values)
+        for (final m in RegExp(r'"field": "(\w+)", "reason": "(\w+)"').allMatches(source)) (m[1]!, m[2]!),
       for (final source in _sql.values)
         for (final m in RegExp(r"'field', '(\w+)', 'reason', '(\w+)'").allMatches(source)) (m[1]!, m[2]!),
     }.where((r) => const {'kind', 'rows', 'sha256', 'file_name', 'batch'}.contains(r.$1)).toSet();

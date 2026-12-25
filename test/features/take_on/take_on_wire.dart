@@ -10,6 +10,7 @@ import 'package:deskilo/features/take_on/data/in_memory_take_on_repository.dart'
 import 'package:deskilo/features/take_on/domain/take_on_batch.dart';
 import 'package:deskilo/features/take_on/domain/take_on_failure.dart';
 import 'package:deskilo/features/take_on/domain/take_on_file.dart';
+import 'package:deskilo/features/take_on/domain/take_on_in_use.dart';
 import 'package:deskilo/features/take_on/domain/take_on_kind.dart';
 import 'package:deskilo/features/take_on/domain/take_on_repository.dart';
 import 'package:deskilo/features/take_on/presentation/take_on_file_screen.dart';
@@ -28,10 +29,57 @@ TakeOnFile customersFile(int rows, {String name = 'a.xlsx', String sha = 'a', in
   ],
 );
 
+/// A file of [rows] suppliers, S1 in line 2 and so on.
+TakeOnFile suppliersFile(int rows, {String name = 's.xlsx', String sha = 's'}) => TakeOnFile(
+  kind: TakeOnKind.suppliers,
+  name: name,
+  sha256: sha * 64,
+  lines: [
+    for (var i = 1; i <= rows; i++) TakeOnLine(i + 1, {'key': 'S$i', 'name': 'Supplier $i'}),
+  ],
+);
+
+/// The records behind a server in memory: which stand, what uses them, and how often each was made and taken back.
+class KeptRecords implements InMemoryTakeOnRecords {
+  /// The keys of the lines something uses, with what it is.
+  final used = <String, Set<TakeOnUse>>{};
+
+  /// The id of the record of every key, and the ones that stand.
+  final ids = <String, String>{};
+  final standing = <String>{};
+
+  /// The ids in the order they were taken back.
+  final takenBack = <String>[];
+
+  @override
+  Future<TakeOnJudgement> judge(String workspaceId, TakeOnKind kind, TakeOnRow row, {String? former}) async =>
+      (refusal: null, remarks: const <TakeOnRemark>[]);
+
+  @override
+  Future<TakeOnMade> make(String workspaceId, TakeOnKind kind, TakeOnRow row, {String? former}) async {
+    final id = former ?? 'record-${ids.length + 1}';
+    ids[row.key] = id;
+    standing.add(id);
+    return (recordId: id, refusal: null);
+  }
+
+  @override
+  Future<Map<String, Set<TakeOnUse>>> uses(String workspaceId, TakeOnKind kind, Set<String> ids) async => {
+    for (final MapEntry(:key, :value) in used.entries)
+      if (this.ids[key] case final id? when ids.contains(id)) id: value,
+  };
+
+  @override
+  Future<void> takeBack(String workspaceId, TakeOnKind kind, String id) async {
+    takenBack.add(id);
+    standing.remove(id);
+  }
+}
+
 /// A server that loses the connection at the calls named, after or before it did its work, and hears what is called.
 class TakeOnWire extends InMemoryTakeOnRepository {
   /// Loses the connection at the calls [losesAt].
-  TakeOnWire({this.losesAt = const {}, this.answerOnly = true});
+  TakeOnWire({this.losesAt = const {}, this.answerOnly = true, super.records});
 
   /// The calls that fail, counted from 1 over the whole life of the server.
   Set<int> losesAt;
@@ -55,7 +103,7 @@ class TakeOnWire extends InMemoryTakeOnRepository {
   int now = 0;
   int most = 0;
 
-  Future<TakeOnStanding> _over(String what, Future<TakeOnStanding> Function() work) async {
+  Future<T> _over<T>(String what, Future<T> Function() work) async {
     calls.add(what);
     final lost = losesAt.contains(calls.length);
     if (++now > most) most = now;
@@ -87,6 +135,10 @@ class TakeOnWire extends InMemoryTakeOnRepository {
   @override
   Future<TakeOnStanding> apply(String workspaceId, String batchId) =>
       _over('apply', () => super.apply(workspaceId, batchId));
+
+  @override
+  Future<TakeOnTakenBack> undo(String workspaceId, String batchId) =>
+      _over('undo', () => super.undo(workspaceId, batchId));
 
   /// The ids of the records the first file of [workspaceId] made.
   Future<List<String?>> records(String workspaceId) async {
