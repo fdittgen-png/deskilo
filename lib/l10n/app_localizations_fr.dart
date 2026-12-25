@@ -4844,7 +4844,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankSetAsideBody =>
-      'Un mouvement mis de côté n\'a pas besoin d\'être rapproché. Rien n\'est enregistré : ni dépense, ni virement entre comptes, rien dans les livres.';
+      'Un mouvement mis de côté n\'a pas besoin d\'être rapproché ; un mouvement à éclaircir reste à traiter. Rien n\'est enregistré : ni dépense, ni virement entre comptes, rien dans les livres.';
 
   @override
   String get bankSetAsideKindBankFee => 'Frais bancaires';
@@ -5465,7 +5465,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get biContributionNotProfit =>
-      'Pas un bénéfice : ni amortissements, ni salaires, ni frais bancaires n\'y figurent.';
+      'Pas un bénéfice : ni amortissements ni salaires n\'y figurent, et les frais bancaires seulement si vous les avez enregistrés.';
 
   @override
   String get biContributionTitle =>
@@ -49978,7 +49978,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get searchWordsFunctionBadgeSignIn => 'carte, clé, accès';
 
   @override
-  String get searchWordsFunctionBankImport => 'compte bancaire, virement';
+  String get searchWordsFunctionBankImport =>
+      'compte bancaire, virement, frais bancaires, commission bancaire, agios, frais de carte, terminal de paiement, intérêts, à éclaircir, paiement non identifié';
 
   @override
   String get searchWordsFunctionBillingCustomers =>

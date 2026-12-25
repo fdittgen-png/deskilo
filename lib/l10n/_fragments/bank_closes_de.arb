@@ -15,7 +15,7 @@
   "bankPayoutSuggested": "vorgeschlagen: gleicher Betrag, erwartet innerhalb von {days, plural, one{{days} Tag} other{{days} Tagen}}",
   "bankPayoutConfirm": "Als eingegangen markieren",
   "bankSetAsideTitle": "Diese Bewegung beiseitelegen?",
-  "bankSetAsideBody": "Eine beiseitegelegte Bewegung braucht keine Zuordnung. Es wird nichts erfasst: keine Ausgabe, kein Übertrag zwischen Konten, nichts in den Büchern.",
+  "bankSetAsideBody": "Eine beiseitegelegte Bewegung braucht keine Zuordnung; eine zu klärende bleibt offen. Es wird nichts erfasst: keine Ausgabe, kein Übertrag zwischen Konten, nichts in den Büchern.",
   "bankSetAsideKindLabel": "Was es ist",
   "bankSetAsideNoteLabel": "Notiz",
   "bankSetAsideNoteRequired": "Sagen Sie, was diese Bewegung ist.",

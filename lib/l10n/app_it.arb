@@ -2123,7 +2123,7 @@
     }
   },
   "bankSetAsideAction": "Metti da parte",
-  "bankSetAsideBody": "Un movimento messo da parte non va abbinato. Non si registra nulla: né spesa, né giroconto, niente nei libri.",
+  "bankSetAsideBody": "Un movimento messo da parte non va abbinato; uno da chiarire resta da trattare. Non si registra nulla: né spesa, né giroconto, niente nei libri.",
   "bankSetAsideKindBankFee": "Commissione bancaria",
   "bankSetAsideKindLabel": "Che cos'è",
   "bankSetAsideKindOther": "Altro",
@@ -2510,7 +2510,7 @@
   "@biContributionDefinition": {
     "description": "#2582 cost figures"
   },
-  "biContributionNotProfit": "Non è un utile: non comprende ammortamenti, stipendi né spese bancarie.",
+  "biContributionNotProfit": "Non è un utile: non comprende ammortamenti né stipendi, e solo le spese bancarie che ha registrato.",
   "@biContributionNotProfit": {
     "description": "#2582 cost figures"
   },
@@ -26932,7 +26932,7 @@
   "searchWordsFunctionAccountingBook": "commercialista, libro mastro",
   "searchWordsFunctionAccountingExportProfiles": "contabilità, fec",
   "searchWordsFunctionBadgeSignIn": "tessera, chiave, entrare",
-  "searchWordsFunctionBankImport": "riconciliazione, conto bancario, bonifico",
+  "searchWordsFunctionBankImport": "riconciliazione, conto bancario, bonifico, spese bancarie, commissione bancaria, commissione carta, commissioni pos, interessi, da chiarire, pagamento non identificato",
   "searchWordsFunctionBillingCustomers": "rubrica, anagrafica, indirizzario",
   "searchWordsFunctionCalendarFileExport": "ical, outlook, google calendar",
   "searchWordsFunctionCounterReceipts": "negozio, vendere, registratore di cassa",

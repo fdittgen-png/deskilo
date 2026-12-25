@@ -110,7 +110,7 @@
   "@biContributionDefinition": {
     "description": "#2582 cost figures"
   },
-  "biContributionNotProfit": "Not a profit: no depreciation, payroll or bank charges are in it.",
+  "biContributionNotProfit": "Not a profit: no depreciation or payroll is in it, and only the bank charges you recorded are.",
   "@biContributionNotProfit": {
     "description": "#2582 cost figures"
   },

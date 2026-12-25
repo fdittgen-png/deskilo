@@ -2123,7 +2123,7 @@
     }
   },
   "bankSetAsideAction": "Beiseitelegen",
-  "bankSetAsideBody": "Eine beiseitegelegte Bewegung braucht keine Zuordnung. Es wird nichts erfasst: keine Ausgabe, kein Übertrag zwischen Konten, nichts in den Büchern.",
+  "bankSetAsideBody": "Eine beiseitegelegte Bewegung braucht keine Zuordnung; eine zu klärende bleibt offen. Es wird nichts erfasst: keine Ausgabe, kein Übertrag zwischen Konten, nichts in den Büchern.",
   "bankSetAsideKindBankFee": "Bankgebühr",
   "bankSetAsideKindLabel": "Was es ist",
   "bankSetAsideKindOther": "Sonstiges",
@@ -2510,7 +2510,7 @@
   "@biContributionDefinition": {
     "description": "#2582 cost figures"
   },
-  "biContributionNotProfit": "Kein Gewinn: Abschreibungen, Löhne und Bankgebühren sind nicht enthalten.",
+  "biContributionNotProfit": "Kein Gewinn: Abschreibungen und Löhne sind nicht enthalten, Bankgebühren nur, soweit Sie sie erfasst haben.",
   "@biContributionNotProfit": {
     "description": "#2582 cost figures"
   },
@@ -26932,7 +26932,7 @@
   "searchWordsFunctionAccountingBook": "steuerberater, hauptbuch",
   "searchWordsFunctionAccountingExportProfiles": "buchhalter, fec",
   "searchWordsFunctionBadgeSignIn": "karte, schlüssel, zugang, einloggen",
-  "searchWordsFunctionBankImport": "bankabgleich, zahlungseingang, umsätze",
+  "searchWordsFunctionBankImport": "bankabgleich, zahlungseingang, umsätze, bankspesen, bankgebühr, kontoführung, kartengebühr, kartenterminal, zinsen, zu klären, unklare zahlung",
   "searchWordsFunctionBillingCustomers": "adressbuch, kundenkartei, debitoren",
   "searchWordsFunctionCalendarFileExport": "ical, outlook, google kalender",
   "searchWordsFunctionCounterReceipts": "registrierkasse, laden, verkaufen, kassenbon",

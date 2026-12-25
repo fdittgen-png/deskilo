@@ -2123,7 +2123,7 @@
     }
   },
   "bankSetAsideAction": "Mettre de côté",
-  "bankSetAsideBody": "Un mouvement mis de côté n'a pas besoin d'être rapproché. Rien n'est enregistré : ni dépense, ni virement entre comptes, rien dans les livres.",
+  "bankSetAsideBody": "Un mouvement mis de côté n'a pas besoin d'être rapproché ; un mouvement à éclaircir reste à traiter. Rien n'est enregistré : ni dépense, ni virement entre comptes, rien dans les livres.",
   "bankSetAsideKindBankFee": "Frais bancaires",
   "bankSetAsideKindLabel": "Ce que c'est",
   "bankSetAsideKindOther": "Autre",
@@ -2510,7 +2510,7 @@
   "@biContributionDefinition": {
     "description": "#2582 cost figures"
   },
-  "biContributionNotProfit": "Pas un bénéfice : ni amortissements, ni salaires, ni frais bancaires n'y figurent.",
+  "biContributionNotProfit": "Pas un bénéfice : ni amortissements ni salaires n'y figurent, et les frais bancaires seulement si vous les avez enregistrés.",
   "@biContributionNotProfit": {
     "description": "#2582 cost figures"
   },
@@ -26932,7 +26932,7 @@
   "searchWordsFunctionAccountingBook": "grand livre, expert-comptable",
   "searchWordsFunctionAccountingExportProfiles": "expert-comptable, comptabilité, fec",
   "searchWordsFunctionBadgeSignIn": "carte, clé, accès",
-  "searchWordsFunctionBankImport": "compte bancaire, virement",
+  "searchWordsFunctionBankImport": "compte bancaire, virement, frais bancaires, commission bancaire, agios, frais de carte, terminal de paiement, intérêts, à éclaircir, paiement non identifié",
   "searchWordsFunctionBillingCustomers": "carnet, répertoire, fichier client",
   "searchWordsFunctionCalendarFileExport": "ical, outlook, google agenda",
   "searchWordsFunctionCounterReceipts": "boutique, magasin, vendre, caisse enregistreuse",

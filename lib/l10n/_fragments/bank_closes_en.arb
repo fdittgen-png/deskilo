@@ -86,7 +86,7 @@
   "@bankSetAsideTitle": {
     "description": "#5136 4b Dialog title: set a bank movement aside."
   },
-  "bankSetAsideBody": "A movement set aside needs no match. Nothing is recorded: no expense, no transfer between accounts, nothing in the books.",
+  "bankSetAsideBody": "A movement set aside needs no match; one to clarify stays to do. Nothing is recorded: no expense, no transfer between accounts, nothing in the books.",
   "@bankSetAsideBody": {
     "description": "#5136 4b Dialog text: what setting a movement aside does and does not do."
   },

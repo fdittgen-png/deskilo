@@ -4827,7 +4827,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bankSetAsideBody =>
-      'Un movimiento apartado no necesita conciliarse. No se registra nada: ni gasto, ni traspaso entre cuentas, nada en los libros.';
+      'Un movimiento apartado no necesita conciliarse; uno por aclarar sigue pendiente. No se registra nada: ni gasto, ni traspaso entre cuentas, nada en los libros.';
 
   @override
   String get bankSetAsideKindBankFee => 'Comisión bancaria';
@@ -5447,7 +5447,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get biContributionNotProfit =>
-      'No es un beneficio: no incluye amortizaciones, nóminas ni gastos bancarios.';
+      'No es un beneficio: no incluye amortizaciones ni nóminas, y solo los gastos bancarios que haya registrado.';
 
   @override
   String get biContributionTitle =>
@@ -49755,7 +49755,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get searchWordsFunctionBadgeSignIn => 'tarjeta, llave, acceso';
 
   @override
-  String get searchWordsFunctionBankImport => 'cuenta bancaria, transferencia';
+  String get searchWordsFunctionBankImport =>
+      'cuenta bancaria, transferencia, comisión bancaria, gastos bancarios, comisión de la tarjeta, datáfono, intereses, por aclarar, pago sin identificar';
 
   @override
   String get searchWordsFunctionBillingCustomers =>

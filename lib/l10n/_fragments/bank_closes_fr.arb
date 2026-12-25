@@ -15,7 +15,7 @@
   "bankPayoutSuggested": "suggéré : même montant, attendu à {days, plural, one{{days} jour} other{{days} jours}} près",
   "bankPayoutConfirm": "Le marquer arrivé",
   "bankSetAsideTitle": "Mettre ce mouvement de côté ?",
-  "bankSetAsideBody": "Un mouvement mis de côté n'a pas besoin d'être rapproché. Rien n'est enregistré : ni dépense, ni virement entre comptes, rien dans les livres.",
+  "bankSetAsideBody": "Un mouvement mis de côté n'a pas besoin d'être rapproché ; un mouvement à éclaircir reste à traiter. Rien n'est enregistré : ni dépense, ni virement entre comptes, rien dans les livres.",
   "bankSetAsideKindLabel": "Ce que c'est",
   "bankSetAsideNoteLabel": "Remarque",
   "bankSetAsideNoteRequired": "Dites ce qu'est ce mouvement.",

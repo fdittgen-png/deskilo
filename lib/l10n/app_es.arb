@@ -2123,7 +2123,7 @@
     }
   },
   "bankSetAsideAction": "Apartar",
-  "bankSetAsideBody": "Un movimiento apartado no necesita conciliarse. No se registra nada: ni gasto, ni traspaso entre cuentas, nada en los libros.",
+  "bankSetAsideBody": "Un movimiento apartado no necesita conciliarse; uno por aclarar sigue pendiente. No se registra nada: ni gasto, ni traspaso entre cuentas, nada en los libros.",
   "bankSetAsideKindBankFee": "Comisión bancaria",
   "bankSetAsideKindLabel": "Qué es",
   "bankSetAsideKindOther": "Otro",
@@ -2510,7 +2510,7 @@
   "@biContributionDefinition": {
     "description": "#2582 cost figures"
   },
-  "biContributionNotProfit": "No es un beneficio: no incluye amortizaciones, nóminas ni gastos bancarios.",
+  "biContributionNotProfit": "No es un beneficio: no incluye amortizaciones ni nóminas, y solo los gastos bancarios que haya registrado.",
   "@biContributionNotProfit": {
     "description": "#2582 cost figures"
   },
@@ -26932,7 +26932,7 @@
   "searchWordsFunctionAccountingBook": "gestoría, libro mayor",
   "searchWordsFunctionAccountingExportProfiles": "gestoría, asesor fiscal, contabilidad",
   "searchWordsFunctionBadgeSignIn": "tarjeta, llave, acceso",
-  "searchWordsFunctionBankImport": "cuenta bancaria, transferencia",
+  "searchWordsFunctionBankImport": "cuenta bancaria, transferencia, comisión bancaria, gastos bancarios, comisión de la tarjeta, datáfono, intereses, por aclarar, pago sin identificar",
   "searchWordsFunctionBillingCustomers": "agenda, libreta, fichero de clientes",
   "searchWordsFunctionCalendarFileExport": "ical, outlook, google calendar",
   "searchWordsFunctionCounterReceipts": "tienda, vender, caja registradora",
