@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The first line of the delivery sheet: the day of the delivery and the place its goods leave from. Untouched it says today
-// and the usual place, and the delivery says neither to the server.
+// and the usual place, and the delivery says neither to the server. Goods that lie in one other place leave from there, which
+// is said and sent; when several others hold them, the person says which.
 import 'package:flutter/material.dart';
 
 import '../../../core/i18n/app_format.dart';
@@ -15,28 +16,43 @@ import '../domain/delivery_facts.dart';
 /// The key the problem of the day is reported under.
 const deliveryDayField = 'goods-deliver-day';
 
+/// The key the problem of the place is reported under.
+const deliveryPlaceField = 'goods-deliver-place';
+
 /// What the person said of the day and the place; null is what the server takes without a word.
 class DeliveryWhenWhere {
   DateTime? day;
-  DeliveryPlace? place;
+  String? _placeId;
   bool _open = false;
   DateInputProblem? _problem;
 
   /// The words of a day that cannot be sent, null when there is none.
   String? problem(AppLocalizations l10n) => _problem == null ? null : dateInputProblemText(l10n, _problem!);
 
-  /// The sentence, and once asked for the fields: the day from the server's first to its today, and the place among
-  /// [choices]. [usual] names the place without a choice, null while it is not known.
+  /// The place to send for [lineIds]: the one chosen, else the only one that holds them when it is not the usual one.
+  DeliveryPlace? placeFor(DeliveryFacts facts, Iterable<String> lineIds) => facts.placeFor(lineIds, _placeId);
+
+  /// The words of a place that is still to be said, null when none is.
+  String? placeProblem(AppLocalizations l10n, DeliveryFacts facts, Iterable<String> lineIds) =>
+      facts.mustChoose(lineIds) && placeFor(facts, lineIds) == null ? l10n.goodsDeliverPlaceMissing : null;
+
+  /// The sentence, and once asked for the fields: the day from the server's first to its today, and the place among those
+  /// that hold [lineIds]. They stand open at once when the place has to be said. [usual] names the place without a choice,
+  /// null while it is not known.
   List<Widget> fields(
     BuildContext context, {
     required DeliveryFacts facts,
-    required List<DeliveryPlace> choices,
+    required Iterable<String> lineIds,
     required String? usual,
     required VoidCallback refresh,
     required ValueChanged<DeliveryPlace> onPlace,
   }) {
     final l10n = context.l10n;
-    final from = place?.title ?? usual;
+    final choices = facts.choicesFor(lineIds);
+    final place = placeFor(facts, lineIds);
+    final asks = facts.mustChoose(lineIds);
+    // the usual place is not said for goods that do not lie there
+    final from = place?.title ?? (asks ? null : usual);
     final said = day == null ? null : appFormatOf(context).dates(DateShape.date).format(day!);
     return [
       Text(switch ((said, from)) {
@@ -46,7 +62,7 @@ class DeliveryWhenWhere {
         (final said?, final from?) => l10n.goodsDeliverOnFrom(said, from),
       }, key: const ValueKey('goods-deliver-when-where')),
       if (facts.today case final today?)
-        if (!_open)
+        if (!_open && !asks)
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: TextButton(
@@ -79,11 +95,17 @@ class DeliveryWhenWhere {
             const FormGap(),
             AppDropdownField<String>(
               key: const ValueKey('goods-deliver-place'),
+              fieldKey: deliveryPlaceField,
               label: l10n.goodsDeliverPlaceField,
               value: place?.id ?? choices.where((p) => p.id == facts.salePlace?.id).firstOrNull?.id,
               items: [for (final p in choices) (p.id, p.title)],
               onChanged: (id) {
-                if (choices.where((p) => p.id == id).firstOrNull case final chosen?) onPlace(place = chosen);
+                if (choices.where((p) => p.id == id).firstOrNull case final chosen?) {
+                  _placeId = chosen.id;
+                  // a place said does not close the fields it was said in
+                  _open = true;
+                  onPlace(chosen);
+                }
               },
             ),
           ],

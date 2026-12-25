@@ -60,6 +60,18 @@ void main() {
     expect(picks.of('l1').map((p) => p.goods.code), ['B']);
   });
 
+  test('goods in the usual place alone ask nothing; in two others and not there, the place must be said', () {
+    const main = DeliveryPlace(id: 'p1', code: 'MAIN', name: '', lineIds: {'l1'});
+    const north = DeliveryPlace(id: 'p2', code: 'NORTH', name: '', lineIds: {'l2'});
+    const south = DeliveryPlace(id: 'p3', code: 'SOUTH', name: '', lineIds: {'l2'});
+    const facts = DeliveryFacts(salePlace: main, places: [main, north, south]);
+    expect(facts.choicesFor(['l1']), isEmpty);
+    expect(facts.placeFor(['l1'], 'p2'), isNull);
+    expect(facts.mustChoose(['l2']), isTrue);
+    expect(facts.placeFor(['l2'], null), isNull);
+    expect(facts.placeFor(['l2'], 'p3')?.id, 'p3');
+  });
+
   test('the facts of the server: days, places to choose from, pieces of a unit', () {
     final facts = DeliveryFacts.fromJson(const {
       'today': '2026-12-20',
@@ -74,7 +86,12 @@ void main() {
     });
     expect(facts.today, DateTime(2026, 12, 20));
     expect(facts.choicesFor(['l1']).map((p) => p.title), ['MAIN · Main store', 'NORTH']);
-    expect(facts.choicesFor(['l2']), isEmpty);
+    // l2 lies in one other place than the usual one: that one is proposed
+    expect(facts.choicesFor(['l2']).map((p) => p.code), ['NORTH']);
+    expect(facts.placeFor(['l2'], null)?.id, 'p2');
+    expect(facts.placeFor(['l1'], null), isNull);
+    expect(facts.placeFor(['l1'], 'p2')?.id, 'p2');
+    expect(facts.mustChoose(['l1']), isFalse);
     expect(facts.lines['l1']!.piecesOf(ExactQuantity.parse('2')), 24);
     expect(facts.lines['l1']!.piecesOf(ExactQuantity.parse('0.3')), isNull);
     expect(facts.delivered['l1']!.single.tag, 'A');

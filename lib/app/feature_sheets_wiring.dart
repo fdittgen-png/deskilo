@@ -60,7 +60,7 @@ import '../features/stock/domain/stock_config.dart' show ItemUnitsChange, OwnUni
 import '../features/stock/domain/unit_conversions.dart';
 import '../features/stock/domain/workspace_units.dart';
 import '../features/stock/presentation/credit_goods_places_impl.dart';
-import '../features/stock/presentation/delivery_scan_field.dart' show deliveryScannerFromStock;
+import '../features/stock/presentation/delivery_scan_field.dart' show deliveryCodesFromStock, deliveryScannerFromStock;
 import '../features/stock/presentation/purchase_order_stock_seam_impl.dart';
 import '../features/stock/presentation/stock_event_names.dart';
 import '../features/stock/presentation/stock_item_form_open.dart' show StockItemForms;
@@ -94,6 +94,7 @@ final List<Override> featureSheetsFromApp = [
   goodsLeaveFromApp,
   goodsInStockApp,
   deliveryScannerFromStock,
+  deliveryCodesFromStock,
   storedPlanPictureFromApp,
   receivedInvoicesFromApp, // the originals of the received invoices, for the export of a business
   featureSheetsProvider.overrideWithValue({

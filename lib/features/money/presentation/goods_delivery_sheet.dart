@@ -118,21 +118,28 @@ class _DeliveryForm {
   /// What the document's facts say, nothing while they are not read.
   DeliveryFacts _facts(WidgetRef ref) => ref.read(goodsDeliveryFactsProvider(document)).value ?? const DeliveryFacts(); // empty-ok: the server decides without them
 
-  /// The problems of the day and of the scanned goods, under their fields.
+  /// The lines this delivery takes out; all that are open while nothing is typed, so that the place stays said meanwhile.
+  Iterable<String> get _leaving {
+    final sent = outcome.lines.keys;
+    return sent.isEmpty ? open.map((r) => r.lineId) : sent;
+  }
+
+  /// The problems of the day, of the place and of the scanned goods, under their fields.
   Map<String, String> goodsErrors(WidgetRef ref, AppLocalizations l10n, AppFormat format) {
     final sent = outcome.lines;
     return {
       deliveryDayField: ?_when.problem(l10n),
+      deliveryPlaceField: ?_when.placeProblem(l10n, _facts(ref), _leaving),
       if (ref.read(deliveryScannerProvider) != null)
         for (final MapEntry(:key, :value) in _tracked(_facts(ref)).entries)
           if (sent[key] case final quantity?) key: ?_goods.problem(l10n, format, key, value, quantity),
     };
   }
 
-  /// What the delivery of [lines] says beyond its quantities.
-  DeliveryExtras _extras(Iterable<String> lines) => DeliveryExtras(
+  /// What the delivery of [lines] says beyond its quantities, with the place [placeId] when it is not the usual one.
+  DeliveryExtras _extras(Iterable<String> lines, String? placeId) => DeliveryExtras(
     day: _when.day,
-    placeId: _when.place?.id,
+    placeId: placeId,
     picks: {
       for (final line in lines)
         if (_goods.toSend(line) case final named when named.isNotEmpty) line: named,
@@ -152,11 +159,13 @@ class _DeliveryForm {
     if (!typed.ok) return null; // the fields say it
     // the deliveries, the order, the list of orders and its counts change together
     final saves = SavedTables(ref, const ['goods_deliveries']);
+    // one place for every address: what was said in the sheet, however many of the deliveries are made already
+    final placeId = _when.placeFor(_facts(ref), _leaving)?.id;
     try {
       for (final (i, group) in groups.indexed) {
         final lines = {for (final r in group.lines) r.lineId: ?typed.lines[r.lineId]};
         if (lines.isEmpty) continue;
-        final extras = _extras(lines.keys);
+        final extras = _extras(lines.keys, placeId);
         final requestId = _intents[i].idFor('${deliveryLinesJson(lines, extras.picks)}${extras.day ?? ''}${extras.placeId ?? ''}');
         Future<void> deliver() => sentRequests.send(
           requestId,
@@ -197,7 +206,7 @@ class _DeliveryForm {
       ..._when.fields(
         context,
         facts: facts,
-        choices: facts.choicesFor(open.map((r) => r.lineId)),
+        lineIds: _leaving,
         usual: ref.watch(goodsLeaveFromProvider),
         refresh: refresh,
         onPlace: (place) {
@@ -206,13 +215,19 @@ class _DeliveryForm {
         },
       ),
       const FormGap(),
-      if (scanner != null && tracked.values.any((t) => !t.named))
+      if (!ref.watch(deliveryCodesReadableProvider)) ...[
+        if (tracked.entries.any((e) => e.value.byPiece && !e.value.named && _leaving.contains(e.key))) ...[
+          Text(l10n.goodsDeliverPiecesNeedStock, key: const ValueKey('goods-deliver-need-stock')),
+          const FormGap(),
+        ],
+      ] else if (scanner != null && tracked.values.any((t) => !t.named))
         ..._goods.scanFields(
           l10n,
           scanner,
           tracked,
           about: (quantityOf: (line) => sent[line], labelOf: _labelOf),
-          placeId: _when.place?.id ?? facts.salePlace?.id,
+          // while the place is still to be said, no piece is refused for lying elsewhere
+          placeId: _when.placeFor(facts, _leaving)?.id ?? (facts.mustChoose(_leaving) ? null : facts.salePlace?.id),
           refresh: refresh,
         ),
       ..._lines(context, l10n, tracked, refresh),

@@ -48,6 +48,10 @@ final goodsDeliveryFactsProvider = FutureProvider.autoDispose
 typedef DeliveryScanner = Widget Function(ValueChanged<ScannedGoods> onGoods, {String? error});
 final deliveryScannerProvider = Provider.autoDispose<DeliveryScanner?>((ref) => null);
 
+/// Whether the person may read what a scanned code names, which takes the right to see the stock. The composition root
+/// (lib/app) wires that right behind it.
+final deliveryCodesReadableProvider = Provider.autoDispose<bool>((ref) => true);
+
 /// The deliveries of one document, oldest first; read again when a delivery is made. A refusal stays an error the
 /// section words, never "nothing delivered".
 final goodsDeliveriesProvider = FutureProvider.autoDispose

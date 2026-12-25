@@ -3,12 +3,16 @@
 // The scan field of a delivery hands on what a code names and where that lies: a piece by its tag, a piece that left as in
 // no place, and a code whose places cannot be read without any, so that the server decides.
 import 'package:deskilo/features/money/domain/delivery_picks.dart';
+import 'package:deskilo/features/money/providers/goods_delivery_providers.dart' show deliveryCodesReadableProvider;
 import 'package:deskilo/features/stock/domain/stock_code_resolver.dart';
 import 'package:deskilo/features/stock/domain/stock_where_is.dart';
 import 'package:deskilo/features/stock/presentation/delivery_scan_field.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart' show myPermissionsProvider;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' show ProviderContainer;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
@@ -50,6 +54,20 @@ class _Where implements StockWhereIs {
 }
 
 void main() {
+  test('a code is read by who may see the stock, not by who may only invoice', () {
+    bool readable(Set<WorkspacePermission> held) {
+      final container = ProviderContainer(
+        overrides: [myPermissionsProvider.overrideWithValue(held), deliveryCodesFromStock],
+      );
+      addTearDown(container.dispose);
+      return container.read(deliveryCodesReadableProvider);
+    }
+
+    expect(readable({WorkspacePermission.issueInvoices}), isFalse);
+    expect(readable({WorkspacePermission.viewStock}), isTrue);
+    expect(readable({WorkspacePermission.manageStock}), isTrue);
+  });
+
   testWidgets('a typed code is answered with its places, and the field is ready for the next', (tester) async {
     final read = <ScannedGoods>[];
     final where = _Where();

@@ -404,5 +404,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "goodsDeliverPlaceMissing": "Wählen Sie, ab welchem Lagerort geliefert wird: Am üblichen Ort liegt nichts davon.",
+  "goodsDeliverPiecesNeedStock": "Einige Artikel werden Stück für Stück geführt. Um die Stücke zu nennen, braucht man das Recht, den Bestand zu sehen: Bitten Sie jemanden mit diesem Recht, die Lieferung einzutragen."
 }

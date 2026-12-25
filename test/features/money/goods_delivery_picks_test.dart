@@ -6,7 +6,7 @@ import 'package:deskilo/app/goods_leave_from.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/money/presentation/goods_delivery_section.dart';
 import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
-import 'package:deskilo/features/stock/presentation/delivery_scan_field.dart' show deliveryScannerFromStock;
+import 'package:deskilo/features/stock/presentation/delivery_scan_field.dart' show deliveryCodesFromStock, deliveryScannerFromStock;
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
@@ -21,6 +21,8 @@ ExactQuantity _q(String t) => ExactQuantity.parse(t);
 
 const _main = DeliveryPlace(id: 'p1', code: 'MAIN', name: '', lineIds: {'drills', 'milk'});
 const _north = DeliveryPlace(id: 'p2', code: 'NORTH', name: '', lineIds: {'drills'});
+const _northAll = DeliveryPlace(id: 'p2', code: 'NORTH', name: '', lineIds: {'drills', 'milk'});
+const _southAll = DeliveryPlace(id: 'p3', code: 'SOUTH', name: '', lineIds: {'drills', 'milk'});
 
 /// Remembers what was sent; answers the facts it was given, and refuses once when told to.
 class _Port implements GoodsDeliveryPort {
@@ -81,6 +83,9 @@ Widget _scanner(ValueChanged<ScannedGoods> onGoods, {String? error}) => TextFiel
   onSubmitted: (code) => onGoods(_stock[code] ?? ScannedGoods(kind: ScannedGoodsKind.unknown, code: code)),
 );
 
+/// What the app puts behind the seams of the sheet; this test answers in their place.
+final _seams = [goodsLeaveFromApp, deliveryScannerFromStock, deliveryCodesFromStock];
+
 /// Lets a sheet open, or an answer arrive and be shown.
 Future<void> _frames(WidgetTester tester) async {
   for (var i = 0; i < 6; i++) {
@@ -89,7 +94,7 @@ Future<void> _frames(WidgetTester tester) async {
 }
 
 /// Opens the sheet over two drills, two milk and one untracked line.
-Future<void> _open(WidgetTester tester, _Port port, Size size) async {
+Future<void> _open(WidgetTester tester, _Port port, Size size, {bool readsStock = true}) async {
   await pumpApp(
     tester,
     Scaffold(
@@ -110,10 +115,11 @@ Future<void> _open(WidgetTester tester, _Port port, Size size) async {
     size: size,
     overrides: [
       for (final o in standardTestOverrides())
-        if (!identical(o, goodsLeaveFromApp) && !identical(o, deliveryScannerFromStock)) o,
+        if (!_seams.any((s) => identical(s, o))) o,
       goodsLeaveFromProvider.overrideWith((ref) => 'MAIN'),
       goodsDeliveryPortProvider.overrideWithValue(port),
       deliveryScannerProvider.overrideWith((ref) => _scanner),
+      deliveryCodesReadableProvider.overrideWith((ref) => readsStock),
     ],
   );
   await _frames(tester);
@@ -203,6 +209,54 @@ void main() {
         await _frames(tester);
         expect(find.text(_en.goodsDeliverTakenBack('NORTH', 'A')), findsOneWidget);
         expect(find.text(_en.goodsDeliverPieces('1', '2')), findsOneWidget);
+      });
+
+      testWidgets('everything in one other place: that place is proposed, said and sent', (tester) async {
+        final port = _Port(places: const [_northAll]);
+        await _open(tester, port, size);
+        expect(find.text(_en.goodsDeliverTodayFrom('NORTH')), findsOneWidget);
+        expect(find.text(_en.goodsDeliverTodayFrom('MAIN')), findsNothing);
+        await _tap(tester, 'goods-deliver-change');
+        expect(find.byKey(const ValueKey('goods-deliver-place')), findsOneWidget);
+        await _scan(tester, 'B');
+        // A lies in the usual place alone, which this delivery does not leave from
+        await _scan(tester, 'A');
+        expect(find.text(_en.goodsDeliverPickLiesIn('A', 'MAIN')), findsOneWidget);
+        await tester.enterText(find.byKey(const ValueKey('goods-deliver-drills')), '1');
+        await _tap(tester, 'goods-deliver-submit');
+        expect(port.sent.single.extras.placeId, 'p2');
+      });
+
+      testWidgets('two other places and nothing in the usual one: the place is asked before anything is sent', (tester) async {
+        final port = _Port(places: const [_northAll, _southAll], tracked: false);
+        await _open(tester, port, size);
+        expect(find.text(_en.goodsDeliverToday), findsOneWidget);
+        await _tap(tester, 'goods-deliver-submit');
+        expect(port.sent, isEmpty);
+        expect(find.text(_en.goodsDeliverPlaceMissing), findsOneWidget);
+        await _tap(tester, 'goods-deliver-place');
+        await tester.tap(find.text('SOUTH').last);
+        await _frames(tester);
+        await _tap(tester, 'goods-deliver-submit');
+        expect(port.sent.single.extras.placeId, 'p3');
+      });
+
+      testWidgets('a line left out does not decide the place', (tester) async {
+        final port = _Port(places: const [_main, _north], tracked: false);
+        await _open(tester, port, size);
+        await tester.enterText(find.byKey(const ValueKey('goods-deliver-drills')), '0');
+        await _tap(tester, 'goods-deliver-submit');
+        expect(port.sent.single.lines.keys, isNot(contains('drills')));
+        expect(port.sent.single.extras.isEmpty, isTrue);
+      });
+
+      testWidgets('who may not read the stock reads a sentence, and only where a line is kept piece by piece', (tester) async {
+        await _open(tester, _Port(), size, readsStock: false);
+        expect(find.byKey(const ValueKey('scan')), findsNothing);
+        expect(find.text(_en.goodsDeliverPiecesNeedStock), findsOneWidget);
+        await tester.enterText(find.byKey(const ValueKey('goods-deliver-drills')), '0');
+        await _frames(tester);
+        expect(find.text(_en.goodsDeliverPiecesNeedStock), findsNothing);
       });
 
       testWidgets('a day in the past is sent, tomorrow is not; one place is not asked about', (tester) async {

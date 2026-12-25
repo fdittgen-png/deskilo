@@ -22895,6 +22895,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get goodsDeliverPiecesNeedStock =>
+      'Some goods here are kept piece by piece. To name the pieces, a person needs the right to see the stock: ask someone who has it to enter this delivery.';
+
+  @override
   String goodsDeliverPiecesTooMany(String extra) {
     return 'More pieces are scanned than leave. Take back: $extra.';
   }
@@ -22905,6 +22909,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goodsDeliverPlaceField => 'From';
+
+  @override
+  String get goodsDeliverPlaceMissing =>
+      'Choose where the goods leave from: none of them lie in the usual place.';
 
   @override
   String get goodsDeliverQuantity => 'Quantity delivered now';
@@ -49808,6 +49816,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String salesAtOnceOrderMissing(String why) {
     return 'The order was not made. $why';
   }
+
+  @override
+  String get salesAtOncePieces =>
+      'Some goods are kept piece by piece: name the pieces that leave.';
+
+  @override
+  String get salesAtOnceRest => 'Part of the goods is still to be delivered.';
 
   @override
   String salesAtOnceWithVat(String amount) {

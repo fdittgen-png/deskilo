@@ -23051,6 +23051,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get goodsDeliverPiecesNeedStock =>
+      'Algunos artículos se llevan pieza por pieza. Para indicar las piezas hace falta el derecho a ver las existencias: pida a alguien que lo tenga que registre esta entrega.';
+
+  @override
   String goodsDeliverPiecesTooMany(String extra) {
     return 'Hay más piezas escaneadas de las que salen. Retire: $extra.';
   }
@@ -23061,6 +23065,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get goodsDeliverPlaceField => 'Desde';
+
+  @override
+  String get goodsDeliverPlaceMissing =>
+      'Elija desde dónde salen los artículos: en el lugar habitual no hay ninguno.';
 
   @override
   String get goodsDeliverQuantity => 'Cantidad entregada ahora';
@@ -50140,6 +50148,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String salesAtOnceOrderMissing(String why) {
     return 'El pedido no se ha creado. $why';
   }
+
+  @override
+  String get salesAtOncePieces =>
+      'Algunos artículos se llevan pieza por pieza: indique las piezas que salen.';
+
+  @override
+  String get salesAtOnceRest =>
+      'Queda una parte de los artículos por entregar.';
 
   @override
   String salesAtOnceWithVat(String amount) {

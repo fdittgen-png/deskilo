@@ -122,11 +122,27 @@ class DeliveryFacts {
   /// What left of each line, by line id.
   final Map<String, List<DeliveredGoods>> delivered;
 
-  /// The places to choose from for [lineIds]: none when what is delivered lies in one place only.
+  /// The places to ask about for [lineIds]: every one that holds some of them, none when they lie in the usual place alone.
   List<DeliveryPlace> choicesFor(Iterable<String> lineIds) {
     final holding = [for (final p in places) if (lineIds.any(p.lineIds.contains)) p];
-    return holding.length > 1 ? holding : const [];
+    return holding.every(_isUsual) ? const [] : holding;
   }
+
+  /// Where [lineIds] leave from: the place [chosen] by its id while it holds some of them, else the only one that does.
+  /// Null when the server takes the usual place, or when the person still has to choose ([mustChoose]).
+  DeliveryPlace? placeFor(Iterable<String> lineIds, String? chosen) {
+    final choices = choicesFor(lineIds);
+    return choices.where((p) => p.id == chosen).firstOrNull ?? (choices.length == 1 ? choices.single : null);
+  }
+
+  /// Whether the place has to be said for [lineIds]: several hold them, and the usual one is none of these.
+  bool mustChoose(Iterable<String> lineIds) {
+    final choices = choicesFor(lineIds);
+    return choices.length > 1 && !choices.any(_isUsual);
+  }
+
+  /// Whether [place] is the one goods leave from without a choice.
+  bool _isUsual(DeliveryPlace place) => place.id == salePlace?.id;
 
   static DateTime? _day(JsonReader r, String key) => switch (r.stringOrNull(key)) { final d? => DateTime.parse(d), null => null };
 

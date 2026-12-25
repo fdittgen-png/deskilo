@@ -424,5 +424,13 @@
         "type": "String"
       }
     }
+  },
+  "goodsDeliverPlaceMissing": "Choose where the goods leave from: none of them lie in the usual place.",
+  "@goodsDeliverPlaceMissing": {
+    "description": "Problem of the place of a delivery: its goods lie in several places and none of them is the usual one"
+  },
+  "goodsDeliverPiecesNeedStock": "Some goods here are kept piece by piece. To name the pieces, a person needs the right to see the stock: ask someone who has it to enter this delivery.",
+  "@goodsDeliverPiecesNeedStock": {
+    "description": "Sentence of the delivery sheet in place of the scan field, for a person without the right to see the stock"
   }
 }

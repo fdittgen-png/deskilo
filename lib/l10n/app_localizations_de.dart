@@ -23133,6 +23133,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get goodsDeliverPiecesNeedStock =>
+      'Einige Artikel werden Stück für Stück geführt. Um die Stücke zu nennen, braucht man das Recht, den Bestand zu sehen: Bitten Sie jemanden mit diesem Recht, die Lieferung einzutragen.';
+
+  @override
   String goodsDeliverPiecesTooMany(String extra) {
     return 'Es sind mehr Stücke gescannt, als hinausgehen. Nehmen Sie zurück: $extra.';
   }
@@ -23143,6 +23147,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get goodsDeliverPlaceField => 'Ab Lagerort';
+
+  @override
+  String get goodsDeliverPlaceMissing =>
+      'Wählen Sie, ab welchem Lagerort geliefert wird: Am üblichen Ort liegt nichts davon.';
 
   @override
   String get goodsDeliverQuantity => 'Jetzt gelieferte Menge';
@@ -50307,6 +50315,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String salesAtOnceOrderMissing(String why) {
     return 'Der Auftrag wurde nicht angelegt. $why';
   }
+
+  @override
+  String get salesAtOncePieces =>
+      'Einige Artikel werden Stück für Stück geführt: Nennen Sie die Stücke, die hinausgehen.';
+
+  @override
+  String get salesAtOnceRest => 'Ein Teil der Ware ist noch zu liefern.';
 
   @override
   String salesAtOnceWithVat(String amount) {

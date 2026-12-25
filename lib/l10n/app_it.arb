@@ -12617,6 +12617,7 @@
       }
     }
   },
+  "goodsDeliverPiecesNeedStock": "Alcuni articoli sono gestiti pezzo per pezzo. Per indicare i pezzi serve il diritto di vedere le giacenze: chieda a chi lo ha di registrare questa consegna.",
   "goodsDeliverPiecesTooMany": "Sono scansionati più pezzi di quanti ne escono. Da togliere: {extra}.",
   "@goodsDeliverPiecesTooMany": {
     "description": "Problem of a line with more scanned pieces than it delivers",
@@ -12634,6 +12635,7 @@
   "@goodsDeliverPlaceField": {
     "description": "Choice of the delivery sheet: the stock place the goods leave from"
   },
+  "goodsDeliverPlaceMissing": "Scelga da dove escono gli articoli: nel luogo abituale non ce n’è nessuno.",
   "goodsDeliverQuantity": "Quantità consegnata ora",
   "@goodsDeliverQuantity": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -27176,6 +27178,8 @@
   "salesAtOnceOfOrder": "Consegna di {lines, plural, one{{lines} riga} other{{lines} righe}} oggi da {place}, fattura {total}",
   "salesAtOnceOfQuote": "Ordine, consegna di {lines, plural, one{{lines} riga} other{{lines} righe}} oggi da {place}, fattura {total}",
   "salesAtOnceOrderMissing": "L'ordine non è stato creato. {why}",
+  "salesAtOncePieces": "Alcuni articoli sono gestiti pezzo per pezzo: indichi i pezzi che escono.",
+  "salesAtOnceRest": "Una parte degli articoli è ancora da consegnare.",
   "salesAtOnceWithVat": "{amount} IVA incl.",
   "salesContributionDelivered": "Consegnato: {quantity} a {each} = {total}",
   "salesContributionGaps": "{count, plural, one{Incompleto: manca un costo o un prezzo in {count} riga.} other{Incompleto: manca un costo o un prezzo in {count} righe.}}",

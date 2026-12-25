@@ -32,5 +32,7 @@
   "salesAtOnceConfirmMissing": "L'ordine è creato, ma non confermato. {why}",
   "salesAtOnceDeliveryMissing": "L'ordine è confermato, manca la consegna. {why}",
   "salesAtOnceInvoiceMissing": "L'ordine e la consegna sono fatti, manca la fattura. {why}",
-  "salesAtOnceLater": "Alcuni articoli sono richiesti per un giorno successivo: confermi e consegni l'ordine dalla sua pagina."
+  "salesAtOnceLater": "Alcuni articoli sono richiesti per un giorno successivo: confermi e consegni l'ordine dalla sua pagina.",
+  "salesAtOncePieces": "Alcuni articoli sono gestiti pezzo per pezzo: indichi i pezzi che escono.",
+  "salesAtOnceRest": "Una parte degli articoli è ancora da consegnare."
 }

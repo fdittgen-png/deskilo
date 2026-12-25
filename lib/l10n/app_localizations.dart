@@ -35553,6 +35553,12 @@ abstract class AppLocalizations {
   /// **'Pieces still missing: {missing}. Scan every piece that leaves.'**
   String goodsDeliverPiecesMissing(String missing);
 
+  /// Sentence of the delivery sheet in place of the scan field, for a person without the right to see the stock
+  ///
+  /// In en, this message translates to:
+  /// **'Some goods here are kept piece by piece. To name the pieces, a person needs the right to see the stock: ask someone who has it to enter this delivery.'**
+  String get goodsDeliverPiecesNeedStock;
+
   /// Problem of a line with more scanned pieces than it delivers
   ///
   /// In en, this message translates to:
@@ -35570,6 +35576,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From'**
   String get goodsDeliverPlaceField;
+
+  /// Problem of the place of a delivery: its goods lie in several places and none of them is the usual one
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where the goods leave from: none of them lie in the usual place.'**
+  String get goodsDeliverPlaceMissing;
 
   /// #4561 the goods delivery of an invoice or a quote
   ///
@@ -76812,6 +76824,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The order was not made. {why}'**
   String salesAtOnceOrderMissing(String why);
+
+  /// Why the one press stopped before the delivery: a line is kept piece by piece and its pieces are not named
+  ///
+  /// In en, this message translates to:
+  /// **'Some goods are kept piece by piece: name the pieces that leave.'**
+  String get salesAtOncePieces;
+
+  /// Why the one press stopped after a delivery entered by hand: part of the goods was left out of it
+  ///
+  /// In en, this message translates to:
+  /// **'Part of the goods is still to be delivered.'**
+  String get salesAtOnceRest;
 
   /// an invoice total that holds VAT; the amount arrives formatted with its currency
   ///

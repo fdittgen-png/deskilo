@@ -12,7 +12,8 @@ import '../../../core/trace/guarded.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../money/providers/goods_delivery_providers.dart';
 import '../../workspace/domain/workspace_feature.dart';
-import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, enabledFeaturesSyncProvider;
+import '../../workspace/domain/workspace_permission.dart';
+import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, enabledFeaturesSyncProvider, myPermissionsProvider;
 import '../domain/stock_bulk_read.dart' show pieceInStock;
 import '../domain/stock_code_resolver.dart';
 import '../domain/stock_scan_session.dart';
@@ -25,6 +26,12 @@ import 'stock_scan_feed.dart';
 final deliveryScannerFromStock = deliveryScannerProvider.overrideWith((ref) {
   if (!ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockManagement)) return null;
   return (onGoods, {error}) => DeliveryScanField(onGoods: onGoods, error: error);
+});
+
+/// Lets codes be read by who may see the stock: the server answers nobody else what a code names.
+final deliveryCodesFromStock = deliveryCodesReadableProvider.overrideWith((ref) {
+  final held = ref.watch(myPermissionsProvider);
+  return held.contains(WorkspacePermission.viewStock) || held.contains(WorkspacePermission.manageStock);
 });
 
 /// The scan bar and the field of one delivery; [error] is what the delivery says of the last code. Drawn through the seam;
