@@ -15,17 +15,21 @@ const String demoReconciliationStatementXml = '''
 </Document>
 ''';
 
-/// The statement of March of the same account: it opens with 90.00, while the one of January closed with 140.00, so 50.00
-/// are missing between the two. By itself it adds up: 90.00 - 12.00 = 78.00.
+/// The statement of March of the same account: it opens with 90.00, while the one of
+/// January closed with 140.00, so 50.00 are missing between the two. By itself it adds up: 90.00 - 12.00 = 78.00.
 const String demoLaterStatementXml = '''
 <?xml version="1.0" encoding="UTF-8"?>
 <Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.053.001.08">
   <BkToCstmrStmt><GrpHdr><MsgId>DEMO-REPORT-2</MsgId></GrpHdr><Stmt>
     <Id>DEMO-REPORT-202603</Id>
     <Acct><Id><Othr><Id>DEMO-REPORT-ACCOUNT</Id></Othr></Id><Ccy>EUR</Ccy></Acct>
-    <Bal><Tp><CdOrPrtry><Cd>OPBD</Cd></CdOrPrtry></Tp><Amt Ccy="EUR">90.00</Amt><CdtDbtInd>CRDT</CdtDbtInd><Dt><Dt>2026-03-01</Dt></Dt></Bal>
-    <Bal><Tp><CdOrPrtry><Cd>CLBD</Cd></CdOrPrtry></Tp><Amt Ccy="EUR">78.00</Amt><CdtDbtInd>CRDT</CdtDbtInd><Dt><Dt>2026-03-31</Dt></Dt></Bal>
-    <Ntry><Amt Ccy="EUR">12.00</Amt><CdtDbtInd>DBIT</CdtDbtInd><Sts><Cd>BOOK</Cd></Sts><BookgDt><Dt>2026-03-12</Dt></BookgDt><ValDt><Dt>2026-03-12</Dt></ValDt><AcctSvcrRef>DEMO-REPORT-3</AcctSvcrRef><NtryDtls><TxDtls><RmtInf><Ustrd>Demo parking</Ustrd></RmtInf></TxDtls></NtryDtls></Ntry>
+    <Bal><Tp><CdOrPrtry><Cd>OPBD</Cd></CdOrPrtry></Tp><Amt Ccy="EUR">90.00</Amt>
+      <CdtDbtInd>CRDT</CdtDbtInd><Dt><Dt>2026-03-01</Dt></Dt></Bal>
+    <Bal><Tp><CdOrPrtry><Cd>CLBD</Cd></CdOrPrtry></Tp><Amt Ccy="EUR">78.00</Amt>
+      <CdtDbtInd>CRDT</CdtDbtInd><Dt><Dt>2026-03-31</Dt></Dt></Bal>
+    <Ntry><Amt Ccy="EUR">12.00</Amt><CdtDbtInd>DBIT</CdtDbtInd><Sts><Cd>BOOK</Cd></Sts>
+      <BookgDt><Dt>2026-03-12</Dt></BookgDt><ValDt><Dt>2026-03-12</Dt></ValDt><AcctSvcrRef>DEMO-REPORT-3</AcctSvcrRef>
+      <NtryDtls><TxDtls><RmtInf><Ustrd>Demo parking</Ustrd></RmtInf></TxDtls></NtryDtls></Ntry>
   </Stmt></BkToCstmrStmt>
 </Document>
 ''';

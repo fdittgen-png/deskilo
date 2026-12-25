@@ -44,8 +44,8 @@ const _demoRentAndChargesCents = 222000 + 15000;
 /// BK1 (#5213) -- made-up: a customer's one transfer for three invoices, declared in Me and accepted.
 const _demoDeclaredCents = 36000;
 
-/// The demo space's last statement: two open invoices paid with their printed references (QR, RF), a third with its number
-/// in the text, one transfer whose
+/// The demo space's last statement: two open invoices paid with their printed references (QR, RF), a third with its
+/// number in the text, one transfer whose
 /// payer gave neither, a reimbursement and a supplier's bill going out and that transfer coming back (#5286), the card
 /// provider's payout arriving (L6), the bank's monthly fee to set aside (L8), a customer's transfer already declared
 /// for three invoices (#5213), and the refund of a credit note going out (#5204).
@@ -99,7 +99,9 @@ FakeBankStatementRepository seedDemoBankStatements(
       .where((i) => i != byQr && scorReferenceOf(i.number) != null)
       .firstOrNull;
   // the third sure match: its payer gave no reference and wrote the number of the invoice in the text
-  final byNumber = open.where((i) => i != byQr && i != byRf && i.currency == currency && i.number.isNotEmpty).firstOrNull;
+  final byNumber = open
+      .where((i) => i != byQr && i != byRf && i.currency == currency && i.number.isNotEmpty)
+      .firstOrNull;
   final lines = <BankLine>[
     if (byQr != null)
       line(1, byQr.dueCents, reference: qrr(byQr)!, payer: byQr.memberName),
