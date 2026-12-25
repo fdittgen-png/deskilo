@@ -23819,13 +23819,13 @@ abstract class AppLocalizations {
   /// **'No address yet'**
   String get documentBuyerNoAddress;
 
-  /// a quote or order is not saved: a delivery charge a person typed stands where a level stops delivery charges; source names the level
+  /// a quote or order is not saved: a delivery charge a person typed stands where a level stops delivery charges; number is the position of the line and arrives formatted, source names the level
   ///
   /// In en, this message translates to:
   /// **'line {number}: delivery charges are stopped ({source})'**
   String documentChargeStopped(String number, String source);
 
-  /// a quote or order is not saved: it has a delivery charge a person typed and the feature is off
+  /// a quote or order is not saved: it has a delivery charge a person typed and the feature is off; number is the position of the line and arrives formatted
   ///
   /// In en, this message translates to:
   /// **'line {number}: delivery charges are switched off'**
