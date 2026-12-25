@@ -4,13 +4,13 @@
             "enums": 0,
             "views": 0,
             "tables": 456,
-            "columns": 7327,
+            "columns": 7330,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1250
+            "foreignKeys": 1251
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "653ac6b28e316f91ebef5ffdd8bcfd0f453ee48cdbf504dc761425630ad083ff",
+        "checksum": "c9ce222b8895172721c8d2117dfa5bbd8fa85b63afb21709a55dcdeb9b660cf4",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1364,
+        "schemaMarker": 1365,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -36706,6 +36706,28 @@
                     "type": "jsonb",
                     "notNull": false,
                     "position": 27
+                },
+                {
+                    "name": "anchor_on",
+                    "type": "date",
+                    "comment": "The day the due dates are counted from; null: starts_on. Set where a schedule continues another at a new price.",
+                    "notNull": false,
+                    "position": 28
+                },
+                {
+                    "name": "end_reason",
+                    "type": "text",
+                    "comment": "Why a contract of the business was ended, as typed; may be empty.",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 29
+                },
+                {
+                    "name": "ended_by_member_id",
+                    "type": "uuid",
+                    "comment": "Who ended a contract of the business.",
+                    "notNull": false,
+                    "position": 30
                 }
             ],
             "indexes": [
@@ -36754,6 +36776,43 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((ends_on IS NULL) OR (ends_on >= starts_on)))"
+                },
+                {
+                    "name": "expense_schedules_end_reason_check",
+                    "type": "check",
+                    "columns": [
+                        "end_reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(end_reason) <= 300))"
+                },
+                {
+                    "name": "expense_schedules_ended_by_same_workspace",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "ended_by_member_id"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, ended_by_member_id) REFERENCES members(workspace_id, id) ON DELETE SET NULL (ended_by_member_id)",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                        "ended_by_member_id"
+                    ]
                 },
                 {
                     "name": "expense_schedules_event_id_fkey",

@@ -144,6 +144,7 @@ Map<String, Object> menuTargetTree({required bool desk}) => {
     'purchase-approvals',
     'purchases-to-pay',
     'suppliers',
+    'recurring-costs',
     'fee-statements',
   ],
   'stock': {

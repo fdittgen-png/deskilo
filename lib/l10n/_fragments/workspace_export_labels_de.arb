@@ -62,6 +62,7 @@
   "exportSheetNameBookMappings": "Kontenzuordnungen",
   "exportSheetNameVatDeclarations": "USt.-Voranmeldungen",
   "exportSheetNameEinvoiceInbox": "Empfangene E-Rechnungen",
+  "exportSheetNameEinvoiceDeliveries": "Eingänge der Plattform",
   "exportSheetNameGuestParticipations": "Gästebesuche",
   "exportSheetNameRightsRequests": "Datenschutzanfragen",
   "exportSheetNameOverview": "Überblick",

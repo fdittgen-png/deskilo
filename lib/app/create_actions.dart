@@ -18,6 +18,7 @@ import '../features/money/presentation/widgets/new_invoice_choice.dart';
 import '../features/money/presentation/widgets/new_supplier.dart' show NewSupplierFlow;
 import '../features/money/presentation/widgets/purchase_dialogs.dart';
 import '../features/money/presentation/widgets/purchase_order_sheet.dart';
+import '../features/money/presentation/widgets/recurring_cost_form.dart';
 import '../features/money/providers/purchase_providers.dart';
 import '../features/workspace/domain/invite_uri.dart';
 import '../features/workspace/domain/workspace_feature.dart';
@@ -117,6 +118,13 @@ List<NewAction> _purchaseActions(_Who who, WidgetRef appRef) {
         (at) => unawaited(
           PurchaseOrderSheet(at, appRef).open(workspaceId: workspaceId, supplierId: _partyOf(at)?.supplier),
         ),
+      ),
+    if (features.contains(_F.scheduledExpenses))
+      _action(
+        'new-recurring-cost',
+        l10n.recurringCostNew,
+        l10n.searchWordsActionNewRecurringCost,
+        (at) => unawaited(RecurringCostFlow(appRef).add(at, supplierId: _partyOf(at)?.supplier)),
       ),
   ];
 }

@@ -244,6 +244,7 @@ extension DictionaryLabels on AppLocalizations {
     'book_periods' => bookPeriodsTitle,
     'vat_declarations' => exportSheetNameVatDeclarations,
     'einvoice_inbox' => exportSheetNameEinvoiceInbox,
+    'einvoice_deliveries' => exportSheetNameEinvoiceDeliveries,
     'guest_participations' => exportSheetNameGuestParticipations,
     'rights_requests' => exportSheetNameRightsRequests,
     'overview' => exportSheetNameOverview,

@@ -15,7 +15,9 @@ enum SoleDecisionKind {
   billPaid('bill_paid'),
   billTaxStated('bill_tax_stated'),
   requestAccepted('request_accepted'),
-  requestDeclined('request_declined');
+  requestDeclined('request_declined'),
+  tillRefund('till_refund'),
+  cashDifference('cash_difference');
 
   const SoleDecisionKind(this.wire);
 

@@ -159,9 +159,6 @@ Future<void> _startOrder(WidgetTester tester, _Business b, {required bool filmin
   await tester.enterText(find.byKey(const ValueKey('purchase-order-desc-0')), 'Paper towels');
   await tester.enterText(find.byKey(const ValueKey('purchase-order-qty-0')), '5');
   await tester.enterText(find.byKey(const ValueKey('purchase-order-price-0')), '12,50');
-  await tester.tap(find.byKey(const ValueKey('purchase-order-vat-0')));
-  await _settle(tester);
-  await tester.tap(find.textContaining('No VAT').last);
   await _settle(tester);
 }
 

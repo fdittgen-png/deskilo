@@ -1755,6 +1755,29 @@ Vuole sapere che cosa l'IVA Le chiederà prima di attivarla.
 
 **Vedi anche:** [Regime IVA](Guida-utente#regime-iva) · [Quando l'IVA diventa esigibile](Guida-utente#quando-liva-diventa-esigibile)
 
+<!-- anchor: setup.money.till-second-person -->
+### Una seconda persona alla cassa
+
+**Destinatari:** Proprietario
+
+Lei decide quando il denaro esce dalla cassa, o vi manca, solo con un secondo paio d'occhi.
+
+**Passaggi**
+
+1. Apra le impostazioni e cerchi **Seconda persona**.
+2. Scelga **Mai**, **Sempre** oppure **Oltre il limite** per **Seconda persona per un rimborso** e per **Seconda persona per una differenza di cassa**.
+3. Per **Oltre il limite**, inserisca **Limite di rimborso senza seconda persona** e **Limite di differenza di cassa senza seconda persona**, in centesimi.
+4. Dia il PIN e il diritto ad almeno due persone: chi può registrare pagamenti in uscita approva un rimborso, chi può vedere le finanze approva una differenza.
+
+**Da sapere**
+
+- Entrambi sono su **Mai** finché non sceglie altro: la cassa funziona allora come prima.
+- Un importo pari al limite non richiede nessuno.
+- Il pagamento di una fattura restituito alla cassa conta come un rimborso.
+- Il contante prelevato a mano non ne fa parte: ha un limite proprio, **Prelievo massimo senza autorizzazione**.
+- Se una sola persona ha il diritto, prosegue da sola, e ogni caso compare nel registro delle attività e nella traccia di controllo.
+- Alla cassa: [Differenza di conteggio](Guida-utente#differenza-di-conteggio)
+
 <!-- anchor: setup.money.permanent -->
 ### Ciò che non si può annullare
 

@@ -51,7 +51,7 @@ class _Reverser implements TillInvoicePaymentPort {
       throw UnimplementedError();
 
   @override
-  Future<TillInvoicePaid> reverse(String workspaceId, {required String requestId, required String? sessionId, required String receiptId}) async {
+  Future<TillInvoicePaid> reverse(String workspaceId, {required String requestId, required String? sessionId, required String receiptId, String? approvalId}) async {
     reversed.add(receiptId);
     return const TillInvoicePaid(receiptId: 'rev-1', number: 'T-0009', dueAfterMinor: 4000);
   }

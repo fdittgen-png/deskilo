@@ -1,20 +1,25 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #5203 PR 3 -- "this comes back every month". In the detail of an approved bill recorded from a bank debit, the
-// offer to make it a contract the business pays itself; it opens the form of a recurring expense with "The business
-// pays the supplier" chosen and the supplier, the amount and the day proposed: monthly, from the debit's day one month
+// offer to make it a contract the business pays itself; it opens the form of a recurring cost with
+// the supplier, the amount and the day proposed: monthly, from the debit's day one month
 // later. Absent when that supplier already has a live contract of that amount and rhythm, for a bill not recorded from a debit, for a
 // bill not approved, and without the form's own gate (scheduled expenses on, managePurchases held).
+import 'package:deskilo/app/realtime_invalidations.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
+import 'package:deskilo/core/demo/data/purchase_repository.dart';
+import 'package:deskilo/core/realtime/realtime_wiring.dart';
 import 'package:deskilo/features/money/domain/bank/bank_line_parts.dart';
 import 'package:deskilo/features/money/domain/business_contract.dart';
 import 'package:deskilo/features/money/domain/expense_schedule.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_recurring_offer.dart';
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart';
-import 'package:deskilo/features/money/providers/expense_category_providers.dart';
 import 'package:deskilo/features/money/providers/expense_schedule_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/money/providers/premises_lease_providers.dart';
+import 'package:deskilo/features/money/providers/purchase_providers.dart';
+import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
@@ -99,9 +104,13 @@ Future<void> _pump(
         myPermissionsProvider.overrideWithValue({if (managePurchases) WorkspacePermission.managePurchases}),
         currentWorkspaceProvider.overrideWith((ref) async => workspace),
         expenseRepositoryProvider.overrideWithValue(money.expenses),
+        invalidationLookupProvider.overrideWithValue(invalidationFor), // a saved contract is read again by its table
         expenseCategoryRepositoryProvider.overrideWith((ref) => InMemoryExpenseCategories()),
         scheduleSuppliersProvider(workspace.id).overrideWith((ref) async => const [_phone]),
+        suppliersProvider(workspace.id).overrideWith((ref) async => const [_phone]),
         purchaseBankLinesProvider.overrideWith((ref, key) async => lines ?? _debit),
+        purchaseRepositoryProvider.overrideWithValue(_OneBill(detail)),
+        leaseCommitmentRepositoryProvider.overrideWithValue(money.contractPeriods),
       ],
       child: MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -113,6 +122,16 @@ Future<void> _pump(
     ),
   );
   await tester.pumpAndSettle();
+}
+
+/// The purchases of a business that has this one bill.
+class _OneBill extends FakePurchaseRepository {
+  _OneBill(this.bill);
+
+  final PurchaseDetail bill;
+
+  @override
+  Future<PurchaseDetail> fetchDetail(String workspaceId, String purchaseId) async => bill;
 }
 
 final _offer = find.byKey(const ValueKey('purchase-recurring-offer'));
@@ -164,6 +183,32 @@ void main() {
     expect(_offer, findsNothing);
   });
 
+  testWidgets('for a running contract of another amount the bill is matched to its period, and no second contract is made', (
+    tester,
+  ) async {
+    final money = DemoMoney();
+    money.expenseSchedules.add(_contract(3990));
+    for (final month in [10, 11, 12]) {
+      money.contractPeriods.addPeriod(
+        'contract-9',
+        scheduleId: 'contract-9',
+        dueOn: DateTime(2026, month, 3),
+        cents: 3990,
+        label: 'Telephone',
+      );
+    }
+    await _pump(tester, money);
+    await tester.tap(_offer);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('recurring-match-contract-9')));
+    await tester.pumpAndSettle();
+    expect(
+      [for (final p in money.contractPeriods.periodsOf('contract-9')) (p.dueOn.month, p.matchedCents)],
+      [(10, 0), (11, 0), (12, 3990)],
+    );
+    expect(money.expenseSchedules, hasLength(1));
+  });
+
   testWidgets('opened, the form proposes the business, the supplier, the amount and the day; saved, the offer goes', (
     tester,
   ) async {
@@ -172,8 +217,8 @@ void main() {
     await tester.tap(_offer);
     await tester.pumpAndSettle();
 
-    expect(find.text('The business pays the supplier'), findsOneWidget);
-    expect(find.byKey(const ValueKey('schedule-business-hint')), findsOneWidget);
+    // the payer is known here: nobody is asked
+    expect(find.byKey(const ValueKey('schedule-payer')), findsNothing);
     expect(find.text('3 · Opale Telecom'), findsOneWidget);
     TextField field(String key) => tester.widget<TextField>(
       find.descendant(of: find.byKey(ValueKey(key)), matching: find.byType(TextField)),

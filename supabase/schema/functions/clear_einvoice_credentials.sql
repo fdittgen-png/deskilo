@@ -16,6 +16,8 @@ begin
    where c.workspace_id = p_workspace_id;
   delete from vault.secrets
    where name like public.einvoice_secret_name(p_workspace_id, '') || '%';
+  update public.einvoice_receive_states set receiving = false, lease_token = null, lease_until = null
+   where workspace_id = p_workspace_id;
   delete from public.einvoice_credentials where workspace_id = p_workspace_id;
   -- #3914 -- what was cleared, by the names of its keys; nothing stored,
   -- nothing to record.

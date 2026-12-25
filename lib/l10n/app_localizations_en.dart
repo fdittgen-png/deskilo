@@ -18681,6 +18681,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportSheetNameDesks => 'Desks';
 
   @override
+  String get exportSheetNameEinvoiceDeliveries => 'Platform deliveries';
+
+  @override
   String get exportSheetNameEinvoiceInbox => 'Received e-invoices';
 
   @override
@@ -22514,6 +22517,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'project': 'project',
       'purchaseOrder': 'purchase order',
       'quote': 'quote',
+      'recurringCost': 'recurring cost',
       'report': 'report',
       'request': 'request',
       'session': 'session',
@@ -22644,6 +22648,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'project': 'Project',
       'purchaseOrder': 'Purchase order',
       'quote': 'Quote',
+      'recurringCost': 'Recurring cost',
       'report': 'Report',
       'request': 'Request',
       'session': 'Session',
@@ -40794,6 +40799,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String purchaseBillForPeriod(String period, String day) {
+    return 'For $period, expected on $day';
+  }
+
+  @override
+  String get purchaseBillForPeriodDrop => 'Do not match to this period';
+
+  @override
+  String get purchaseBillForPeriodHint =>
+      'Once saved, the bill goes to approval and is matched to this period.';
+
+  @override
   String get purchaseBillLinesKept =>
       'The lines you typed were kept beside those of the order. Remove what would be charged twice.';
 
@@ -40814,6 +40831,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseBillNoOrder => 'No order';
 
   @override
+  String get purchaseBillNotMatched =>
+      'The bill is saved, but it was not matched to its period: only a bill with one line, from the supplier of the contract, is matched by itself. If the bill is still a draft, send it to approval. Then open the contract and choose the bill at its period.';
+
+  @override
   String purchaseBillOptional(String label) {
     return '$label (optional)';
   }
@@ -40826,8 +40847,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'The order this bill charges: its amounts are taken and stay editable';
 
   @override
+  String purchaseBillPaidByBank(String day) {
+    return 'Paid on $day, by the bank';
+  }
+
+  @override
   String get purchaseBillReadFailed =>
       'The draft could not be read. Nothing was changed; try again.';
+
+  @override
+  String get purchaseBillReceivedOn => 'Received on';
+
+  @override
+  String get purchaseBillSameDate => 'The bill has the same date';
 
   @override
   String get purchaseBillSectionAccounting => 'Accounting';
@@ -40849,6 +40881,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String purchaseBillTaxRange(String low, String high) {
     return 'At this rate the VAT is between $low and $high.';
   }
+
+  @override
+  String get purchaseBillUndatedHint =>
+      'Without its date the bill stays a draft. It needs the date before it is sent.';
 
   @override
   String purchaseBillVatLine(String rate, String tax, String deductible) {
@@ -41034,6 +41070,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchaseOrderColumnPrice => 'Price before VAT';
+
+  @override
+  String get purchaseOrderColumnPriceWithTax => 'Price including tax';
 
   @override
   String get purchaseOrderColumnReceived => 'Received';
@@ -43348,6 +43387,191 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recordsTryAgain => 'Try again';
 
   @override
+  String recurringCostAllMatched(String title) {
+    return 'Every period of $title so far already has its bill.';
+  }
+
+  @override
+  String get recurringCostAmountRefused =>
+      'Enter an amount above zero that differs from the price it has.';
+
+  @override
+  String get recurringCostAnotherOne => 'Another one';
+
+  @override
+  String get recurringCostColNext => 'Next expected';
+
+  @override
+  String get recurringCostColWhat => 'What for';
+
+  @override
+  String get recurringCostComesBack => 'This comes back regularly';
+
+  @override
+  String get recurringCostEnd => 'End';
+
+  @override
+  String get recurringCostEndHint =>
+      'What is expected after the last day goes away. Periods matched to a bill stay.';
+
+  @override
+  String get recurringCostEndReason => 'Reason (optional)';
+
+  @override
+  String get recurringCostEndSaved => 'The last day is saved.';
+
+  @override
+  String get recurringCostEndTitle => 'End this recurring cost';
+
+  @override
+  String get recurringCostEndedChip => 'Ended';
+
+  @override
+  String recurringCostEndedOn(String day) {
+    return 'Ended on $day';
+  }
+
+  @override
+  String get recurringCostEndsDay => 'On a day';
+
+  @override
+  String get recurringCostEndsLabel => 'Ends';
+
+  @override
+  String get recurringCostEndsNever => 'When you end it';
+
+  @override
+  String recurringCostEndsOn(String day) {
+    return 'Ends on $day';
+  }
+
+  @override
+  String get recurringCostEndsTimes => 'After a number of times';
+
+  @override
+  String get recurringCostFromRefused =>
+      'A period on or after this day is already matched to a bill or has its own price. Choose a later day.';
+
+  @override
+  String get recurringCostMatchFirst =>
+      'This supplier already has a running contract. Is this one of its bills?';
+
+  @override
+  String recurringCostMatchTo(String title, String amount) {
+    return 'Match to $title, $amount';
+  }
+
+  @override
+  String get recurringCostNew => 'New recurring cost';
+
+  @override
+  String get recurringCostNewPrice => 'New price';
+
+  @override
+  String recurringCostNewPriceCounts(String day) {
+    return 'The new price counts from the period of $day.';
+  }
+
+  @override
+  String get recurringCostNewPriceFrom => 'Counts from';
+
+  @override
+  String recurringCostNext(String day) {
+    return 'Next expected on $day';
+  }
+
+  @override
+  String get recurringCostNoPeriodLeft =>
+      'Nothing is expected any more from this day on.';
+
+  @override
+  String get recurringCostNotSaved =>
+      'This could not be saved. What you typed is still here: try again.';
+
+  @override
+  String recurringCostPastPeriods(int count, String first, String last) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count past periods will be expected once you save: $first to $last.',
+      one: 'One past period will be expected once you save: $first.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurringCostPeriodsUnread =>
+      'The periods of this contract could not be read. Try again.';
+
+  @override
+  String recurringCostPriceFrom(String amount, String day) {
+    return '$amount from $day';
+  }
+
+  @override
+  String get recurringCostPriceSave => 'Save the new price';
+
+  @override
+  String recurringCostPriceSaved(String day) {
+    return 'The new price counts from $day.';
+  }
+
+  @override
+  String get recurringCostPrices => 'Prices';
+
+  @override
+  String recurringCostReasonTooLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'At most $max characters.',
+      one: 'At most one character.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurringCostRefused =>
+      'This contract cannot be changed here. Nothing was changed.';
+
+  @override
+  String get recurringCostRunning => 'Running';
+
+  @override
+  String get recurringCostRunningUnread =>
+      'The running contracts could not be read. Try again.';
+
+  @override
+  String get recurringCostSamePriceLive =>
+      'Another running contract of this supplier already has this amount and rhythm.';
+
+  @override
+  String recurringCostSince(String day) {
+    return 'Since $day';
+  }
+
+  @override
+  String get recurringCostTimesLabel => 'Number of times';
+
+  @override
+  String get recurringCostsIntro =>
+      'Enter here what the business pays its suppliers regularly, such as the internet or an insurance, and see what is expected each period.';
+
+  @override
+  String recurringCostsOff(String feature) {
+    return 'To enter what the business pays regularly, switch on \"$feature\".';
+  }
+
+  @override
+  String recurringCostsRentElsewhere(String lease) {
+    return 'Rents are not listed here. You find them under \"$lease\" and with the rented rooms.';
+  }
+
+  @override
+  String get recurringCostsTitle => 'Recurring costs';
+
+  @override
   String get refFacetPerson => 'Person';
 
   @override
@@ -43648,6 +43872,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This payment cannot be reversed here: it is not a payment of an invoice, is already reversed, awaits its validation, is followed by a later payment of the invoice, or is dated inside a closed period of the books. Nothing was paid back.';
 
   @override
+  String get refusalCounterSecondPerson =>
+      'A second person must approve this with their PIN.';
+
+  @override
   String get refusalCounterTenderState =>
       'This card authorization is still open, unknown or already settled: ask the provider about it instead of asking again.';
 
@@ -43773,6 +44001,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String refusalDecideOwnWho(String who) {
     return 'Another person has to do this: the document or the reimbursement is your own, or you approved it yourself. Who can: $who.';
   }
+
+  @override
+  String get refusalEinvoiceAccountTaken =>
+      'Another business on this installation is already connected with this account. An account serves one business: disconnect it there first, or enter this business\'s own account.';
 
   @override
   String get refusalExpenseCategory =>
@@ -48428,6 +48660,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchWordsActionNewQuote => 'offer, estimate, proposal';
 
   @override
+  String get searchWordsActionNewRecurringCost =>
+      'subscription, internet, phone, insurance, contract';
+
+  @override
   String get searchWordsActionNewSupplier => 'vendor, seller, creditor';
 
   @override
@@ -48515,6 +48751,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchWordsFunctionSalesOrders => 'order confirmation';
 
   @override
+  String get searchWordsFunctionScheduledExpenses =>
+      'subscription, internet, phone, insurance, recurring bill';
+
+  @override
   String get searchWordsFunctionSessionAppointments =>
       'consultation, treatment';
 
@@ -48573,6 +48813,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchWordsSettingCounterCustomerlessSales => 'walk-in, anonymous';
 
   @override
+  String get searchWordsSettingCounterDifferenceSecondPerson =>
+      'four eyes, supervisor, pin, till count, cash up';
+
+  @override
   String get searchWordsSettingCounterFiscalYearStartMonth =>
       'financial year, accounting year';
 
@@ -48583,6 +48827,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get searchWordsSettingCounterPaidOutLimitMinor =>
       'petty cash, money out of the drawer';
+
+  @override
+  String get searchWordsSettingCounterRefundSecondPerson =>
+      'four eyes, supervisor, pin, money back';
 
   @override
   String get searchWordsSettingDunningFirstAfterDays =>
@@ -51923,6 +52171,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Fiscal register required';
 
   @override
+  String get settingChoiceCounterSecondPersonAbove => 'Above the limit';
+
+  @override
   String get settingChoicePurchaseItemCostMethodAverage =>
       'The average of its purchases';
 
@@ -52252,6 +52503,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Allowed: a sale may be made without naming a customer. Refused: every sale names one. A sale without a customer never creates an account, a member or a subscription.';
 
   @override
+  String get settingHintCounterDifferenceSecondPerson =>
+      'Whether closing a till with a cash difference needs a second person who enters their PIN: never, always, or when the difference is larger than the limit, too much or too little. The second person may see the finances.';
+
+  @override
+  String get settingHintCounterDifferenceSecondPersonLimit =>
+      'In minor units of the business currency (cents). Applies when a second person is asked for above the limit: a difference of exactly this amount needs none.';
+
+  @override
   String get settingHintCounterDocumentChannel =>
       'Shared (a message or a mail), printed, or both. The receipt is the same immutable document in every case.';
 
@@ -52290,6 +52549,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingHintCounterPaidOutLimit =>
       'The largest amount, in minor units of the business currency (cents), that a paid-out from the drawer may be without someone who may record outgoing payments. 0 means no limit.';
+
+  @override
+  String get settingHintCounterRefundSecondPerson =>
+      'Whether a refund at the till needs a second person who enters their PIN: never, always, or once more than the limit is given back for one sale, over all its corrections. A payment of an invoice taken back at the till counts too. The second person may record outgoing payments.';
+
+  @override
+  String get settingHintCounterRefundSecondPersonLimit =>
+      'In minor units of the business currency (cents). Applies when a second person is asked for above the limit: a refund of exactly this amount needs none.';
 
   @override
   String get settingHintCounterSellingPlace =>
@@ -52593,6 +52860,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingHintSecurityInvitationExpiryDays =>
       'Days a personal invitation can be redeemed after it is created. Invitations already sent keep their date. Can only be shortened.';
+
+  @override
+  String get settingHintSecurityTillApprovalMinutes =>
+      'How many minutes the approval of a second person for a refund or a cash difference at the till may be used.';
 
   @override
   String get settingHintSessionsAppointmentBufferAfterMinutes =>
@@ -53031,6 +53302,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sales without a named customer';
 
   @override
+  String get settingLabelCounterDifferenceSecondPerson =>
+      'Second person for a cash difference';
+
+  @override
+  String get settingLabelCounterDifferenceSecondPersonLimit =>
+      'Cash difference limit without a second person';
+
+  @override
   String get settingLabelCounterDocumentChannel =>
       'How a counter receipt leaves the counter';
 
@@ -53067,6 +53346,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelCounterPaidOutLimit =>
       'Largest paid-out without approval';
+
+  @override
+  String get settingLabelCounterRefundSecondPerson =>
+      'Second person for a refund';
+
+  @override
+  String get settingLabelCounterRefundSecondPersonLimit =>
+      'Refund limit without a second person';
 
   @override
   String get settingLabelCounterSellingPlace => 'Place the till sells from';
@@ -53346,6 +53633,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelSecurityInvitationExpiryDays =>
       'An invitation is valid for';
+
+  @override
+  String get settingLabelSecurityTillApprovalMinutes =>
+      'Minutes an approval at the till lasts';
 
   @override
   String get settingLabelSessionsAppointmentBufferAfterMinutes =>
@@ -56413,6 +56704,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'billTaxStated': 'VAT of a bill stated',
       'requestAccepted': 'Own request accepted',
       'requestDeclined': 'Own request declined',
+      'tillRefund': 'Money given back at the till',
+      'cashDifference': 'Till closed with a difference',
       'other': 'Decided',
     });
     return '$_temp0';
@@ -58633,6 +58926,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String stockMappingPriceOf(String price, String unit) {
     return '$price per $unit';
+  }
+
+  @override
+  String stockMappingPriceWithTax(String unit) {
+    return 'Price including tax per $unit';
   }
 
   @override
@@ -65521,6 +65819,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String tillScanUnknown(String code) {
     return 'The code $code names no item. Nothing was added.';
   }
+
+  @override
+  String get tillSecondPersonAlone =>
+      'Decided alone, because nobody else may approve it';
+
+  @override
+  String tillSecondPersonApprovedBy(String name) {
+    return 'Approved by $name';
+  }
+
+  @override
+  String get tillSecondPersonDifferenceTitle =>
+      'A second person approves closing this till';
+
+  @override
+  String tillSecondPersonDifferenceWhy(String amount) {
+    return 'The counted cash of $amount differs from the expected cash. This business asks for a second person.';
+  }
+
+  @override
+  String get tillSecondPersonLocked =>
+      'Too many wrong PINs for this person: try again later. Nothing was recorded.';
+
+  @override
+  String get tillSecondPersonNobody => 'Nobody else here may approve this.';
+
+  @override
+  String get tillSecondPersonNotAllowed =>
+      'This person may not approve this. Nothing was recorded.';
+
+  @override
+  String tillSecondPersonRefundTitle(String amount) {
+    return 'A second person approves the refund of $amount';
+  }
+
+  @override
+  String get tillSecondPersonRefundWhy =>
+      'This business asks for a second person before this much is given back for a sale.';
+
+  @override
+  String get tillSecondPersonWho => 'Second person';
+
+  @override
+  String get tillSecondPersonWrongPin =>
+      'This PIN is not right for this person. Nothing was recorded.';
 
   @override
   String get tillSoldTitle => 'Sold';

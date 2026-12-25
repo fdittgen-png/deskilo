@@ -10294,6 +10294,7 @@
   "exportSheetNameCreditProducts": "Tipi di carnet",
   "exportSheetNameDecisions": "Decisioni",
   "exportSheetNameDesks": "Scrivanie",
+  "exportSheetNameEinvoiceDeliveries": "Consegne della piattaforma",
   "exportSheetNameEinvoiceInbox": "Fatture elettroniche ricevute",
   "exportSheetNameEvents": "Richieste",
   "exportSheetNameExpenseOccurrences": "Scadenze di spesa",
@@ -12439,7 +12440,7 @@
   },
   "guideHostNotOnScreen": "Apra la pagina del passaggio e segua i passaggi precedenti per mostrare questo controllo.",
   "guideHostOpenLabel": "Apra «{label}».",
-  "guideHostOpenRecord": "{kind, select, absence{Apra l’assenza desiderata.} bill{Apra la fattura desiderata.} booking{Apra la prenotazione desiderata.} conversation{Apra la conversazione desiderata.} count{Apra l’inventario desiderato.} customer{Apra il cliente desiderato.} engagement{Apra il servizio desiderato.} invoice{Apra la fattura desiderata.} item{Apra l’articolo desiderato.} level{Apra il piano desiderato.} member{Apra il membro desiderato.} movement{Apra il movimento desiderato.} order{Apra l’ordine desiderato.} organisation{Apra l’organizzazione desiderata.} place{Apra il posto desiderato.} plan{Apra il piano desiderato.} project{Apra il progetto desiderato.} purchaseOrder{Apra l’ordine di acquisto desiderato.} quote{Apra il preventivo desiderato.} report{Apra il rapporto desiderato.} request{Apra la richiesta desiderata.} session{Apra la sessione desiderata.} step{Apra il passaggio desiderato.} supplier{Apra il fornitore desiderato.} till{Apra la cassa desiderata.} vatReturn{Apra la dichiarazione IVA desiderata.} other{Apra l’elemento desiderato.}}",
+  "guideHostOpenRecord": "{kind, select, absence{Apra l’assenza desiderata.} bill{Apra la fattura desiderata.} booking{Apra la prenotazione desiderata.} conversation{Apra la conversazione desiderata.} count{Apra l’inventario desiderato.} customer{Apra il cliente desiderato.} engagement{Apra il servizio desiderato.} invoice{Apra la fattura desiderata.} item{Apra l’articolo desiderato.} level{Apra il piano desiderato.} member{Apra il membro desiderato.} movement{Apra il movimento desiderato.} order{Apra l’ordine desiderato.} organisation{Apra l’organizzazione desiderata.} place{Apra il posto desiderato.} plan{Apra il piano desiderato.} project{Apra il progetto desiderato.} purchaseOrder{Apra l’ordine di acquisto desiderato.} quote{Apra il preventivo desiderato.} recurringCost{Apra il costo ricorrente desiderato.} report{Apra il rapporto desiderato.} request{Apra la richiesta desiderata.} session{Apra la sessione desiderata.} step{Apra il passaggio desiderato.} supplier{Apra il fornitore desiderato.} till{Apra la cassa desiderata.} vatReturn{Apra la dichiarazione IVA desiderata.} other{Apra l’elemento desiderato.}}",
   "@guideHostOpenRecord": {
     "description": "A guide step on the page of one record, while none is open; the kind comes from the page.",
     "placeholders": {
@@ -12505,7 +12506,7 @@
   "guideHostUncertain": "La risposta non è arrivata. Verifichi se è avvenuto prima di riprovare.",
   "guideHostWaiting": "In attesa del risultato…",
   "guidePageUnnamed": "un’altra pagina",
-  "guideRecordKind": "{kind, select, absence{Assenza} bill{Fattura} booking{Prenotazione} conversation{Conversazione} count{Inventario} customer{Cliente} engagement{Servizio} invoice{Fattura} item{Articolo} level{Piano} member{Membro} movement{Movimento} order{Ordine} organisation{Organizzazione} place{Posto} plan{Piano} project{Progetto} purchaseOrder{Ordine di acquisto} quote{Preventivo} report{Rapporto} request{Richiesta} session{Sessione} step{Passaggio} supplier{Fornitore} till{Cassa} vatReturn{Dichiarazione IVA} other{Elemento}}",
+  "guideRecordKind": "{kind, select, absence{Assenza} bill{Fattura} booking{Prenotazione} conversation{Conversazione} count{Inventario} customer{Cliente} engagement{Servizio} invoice{Fattura} item{Articolo} level{Piano} member{Membro} movement{Movimento} order{Ordine} organisation{Organizzazione} place{Posto} plan{Piano} project{Progetto} purchaseOrder{Ordine di acquisto} quote{Preventivo} recurringCost{Costo ricorrente} report{Rapporto} request{Richiesta} session{Sessione} step{Passaggio} supplier{Fornitore} till{Cassa} vatReturn{Dichiarazione IVA} other{Elemento}}",
   "@guideRecordKind": {
     "description": "The page of one record, named after the kind of record it shows.",
     "placeholders": {
@@ -21945,6 +21946,9 @@
   "purchaseBillDateMissing": "Questa fattura non ha ancora una data. Le serve la data riportata sul documento prima di poter essere inviata.",
   "purchaseBillEditTitle": "Modificare la fattura del fornitore",
   "purchaseBillForOrder": "Ordine di acquisto {reference}",
+  "purchaseBillForPeriod": "Per {period}, previsto il {day}",
+  "purchaseBillForPeriodDrop": "Non abbinare a questa scadenza",
+  "purchaseBillForPeriodHint": "Dopo il salvataggio la fattura passa all’approvazione e viene abbinata a questa scadenza.",
   "purchaseBillLinesKept": "Le righe inserite da Lei restano accanto a quelle dell’ordine. Rimuova ciò che sarebbe addebitato due volte.",
   "@purchaseBillLinesKept": {
     "description": "The form of a supplier's bill"
@@ -21957,10 +21961,14 @@
   "purchaseBillNoCategory": "Nessuna categoria",
   "purchaseBillNoDraft": "Questa fattura è stata inviata nel frattempo e non è più una bozza. I Suoi dati non sono stati salvati.",
   "purchaseBillNoOrder": "Nessun ordine",
+  "purchaseBillNotMatched": "La fattura è salvata, ma non è stata abbinata alla sua scadenza: solo una fattura con una riga, del fornitore del contratto, viene abbinata da sola. Se la fattura è ancora una bozza, la invii in approvazione. Poi apra il contratto e scelga la fattura alla sua scadenza.",
   "purchaseBillOptional": "{label} (facoltativo)",
   "purchaseBillOrder": "Ordine di acquisto",
   "purchaseBillOrderHint": "L’ordine che questa fattura addebita: i suoi importi vengono ripresi e restano modificabili",
+  "purchaseBillPaidByBank": "Pagata il {day}, dalla banca",
   "purchaseBillReadFailed": "Non è stato possibile leggere la bozza. Non è stato modificato nulla; riprovi.",
+  "purchaseBillReceivedOn": "Ricevuta il",
+  "purchaseBillSameDate": "La fattura ha la stessa data",
   "purchaseBillSectionAccounting": "Contabilità",
   "purchaseBillSectionAmount": "Importo e imposta",
   "purchaseBillSectionDescription": "Descrizione e articolo",
@@ -21981,6 +21989,7 @@
       }
     }
   },
+  "purchaseBillUndatedHint": "Senza la sua data la fattura resta una bozza. Le serve la data prima dell’invio.",
   "purchaseBillVatLine": "IVA {rate} · {tax} · detraibile {deductible}",
   "@purchaseBillVatLine": {
     "description": "The form of a supplier's bill",
@@ -22049,6 +22058,7 @@
   "purchaseOrderColumnInStock": "A magazzino",
   "purchaseOrderColumnOrdered": "Ordinato",
   "purchaseOrderColumnPrice": "Prezzo senza IVA",
+  "purchaseOrderColumnPriceWithTax": "Prezzo imposte incluse",
   "purchaseOrderColumnReceived": "Ricevuto",
   "purchaseOrderColumnTotal": "Totale senza IVA",
   "purchaseOrderDescription": "Cosa si ordina",
@@ -23303,6 +23313,51 @@
   "recordsTotalOfSelection": "Totale della selezione",
   "recordsTotalOfShown": "Totale delle righe mostrate",
   "recordsTryAgain": "Riprova",
+  "recurringCostAllMatched": "Ogni scadenza di {title} finora ha già la sua fattura.",
+  "recurringCostAmountRefused": "Inserisca un importo maggiore di zero e diverso dal prezzo attuale.",
+  "recurringCostAnotherOne": "Un altro",
+  "recurringCostColNext": "Prossima scadenza",
+  "recurringCostColWhat": "Per che cosa",
+  "recurringCostComesBack": "Questo si ripete regolarmente",
+  "recurringCostEnd": "Termina",
+  "recurringCostEndHint": "Ciò che è atteso dopo l’ultimo giorno scompare. Le scadenze abbinate a una fattura restano.",
+  "recurringCostEndReason": "Motivo (facoltativo)",
+  "recurringCostEndSaved": "L’ultimo giorno è salvato.",
+  "recurringCostEndTitle": "Termina questo costo ricorrente",
+  "recurringCostEndedChip": "Terminati",
+  "recurringCostEndedOn": "Terminato il {day}",
+  "recurringCostEndsDay": "In un giorno",
+  "recurringCostEndsLabel": "Fine",
+  "recurringCostEndsNever": "Quando lo termina",
+  "recurringCostEndsOn": "Termina il {day}",
+  "recurringCostEndsTimes": "Dopo un numero di volte",
+  "recurringCostFromRefused": "Una scadenza in questo giorno o dopo è già abbinata a una fattura o ha un proprio prezzo. Scelga un giorno successivo.",
+  "recurringCostMatchFirst": "Questo fornitore ha già un contratto in corso. Ne fa parte?",
+  "recurringCostMatchTo": "Abbina a {title}, {amount}",
+  "recurringCostNew": "Nuovo costo ricorrente",
+  "recurringCostNewPrice": "Nuovo prezzo",
+  "recurringCostNewPriceCounts": "Il nuovo prezzo vale dalla scadenza del {day}.",
+  "recurringCostNewPriceFrom": "Valido dal",
+  "recurringCostNext": "Prossima scadenza il {day}",
+  "recurringCostNoPeriodLeft": "Da questo giorno non è più atteso nulla.",
+  "recurringCostNotSaved": "Non è stato possibile salvare. I dati inseriti sono ancora qui: riprovi.",
+  "recurringCostPastPeriods": "{count, plural, one{Dopo il salvataggio sarà attesa una scadenza passata: {first}.} other{Dopo il salvataggio saranno attese {count} scadenze passate: dal {first} al {last}.}}",
+  "recurringCostPeriodsUnread": "Non è stato possibile leggere le scadenze di questo contratto. Riprovi.",
+  "recurringCostPriceFrom": "{amount} dal {day}",
+  "recurringCostPriceSave": "Salva il nuovo prezzo",
+  "recurringCostPriceSaved": "Il nuovo prezzo vale dal {day}.",
+  "recurringCostPrices": "Prezzi",
+  "recurringCostReasonTooLong": "{max, plural, one{Al massimo un carattere.} other{Al massimo {max} caratteri.}}",
+  "recurringCostRefused": "Questo contratto non può essere modificato qui. Non è stato cambiato nulla.",
+  "recurringCostRunning": "In corso",
+  "recurringCostRunningUnread": "Non è stato possibile leggere i contratti in corso. Riprovi.",
+  "recurringCostSamePriceLive": "Un altro contratto in corso di questo fornitore ha già questo importo e questa frequenza.",
+  "recurringCostSince": "Dal {day}",
+  "recurringCostTimesLabel": "Numero di volte",
+  "recurringCostsIntro": "Inserisca qui ciò che l’azienda paga regolarmente ai suoi fornitori, come internet o un’assicurazione, e veda che cosa è atteso in ogni periodo.",
+  "recurringCostsOff": "Per inserire ciò che l’azienda paga regolarmente, attivi «{feature}».",
+  "recurringCostsRentElsewhere": "Gli affitti non sono elencati qui. Li trova in «{lease}» e tra le stanze affittate.",
+  "recurringCostsTitle": "Costi ricorrenti",
   "refFacetPerson": "Persona",
   "refFacetStatus": "Stato",
   "refFacetType": "Tipo",
@@ -23423,6 +23478,7 @@
     "description": "#4373 refusal"
   },
   "refusalCounterPaymentNotReversible": "Questo pagamento non può essere stornato qui: non è il pagamento di una fattura, è già stornato, attende la sua convalida, è seguito da un pagamento successivo della fattura, oppure è datato in un periodo contabile chiuso. Non è stato restituito nulla.",
+  "refusalCounterSecondPerson": "Una seconda persona deve approvarlo con il proprio PIN.",
   "refusalCounterTenderState": "Questa autorizzazione della carta è ancora aperta, sconosciuta o già conclusa: chieda al fornitore invece di richiederla di nuovo.",
   "refusalCounterTenders": "I pagamenti non saldano esattamente questa vendita, oppure uno di essi non è accettato qui.",
   "refusalCounterTill": "La cassa non è pronta per questo: la apra prima, oppure è già aperta o chiusa.",
@@ -23462,6 +23518,10 @@
   },
   "refusalDecideOwn": "Deve farlo un'altra persona: il documento o il rimborso è Suo, oppure lo ha approvato Lei.",
   "refusalDecideOwnWho": "Deve farlo un'altra persona: il documento o il rimborso è Suo, oppure lo ha approvato Lei. Chi può: {who}.",
+  "refusalEinvoiceAccountTaken": "Un'altra azienda di questa installazione è già collegata a questo account. Un account serve una sola azienda: lo scolleghi prima lì, oppure inserisca l'account di questa azienda.",
+  "@refusalEinvoiceAccountTaken": {
+    "description": "Refusal DKI15: the address and keys entered for the e-invoicing platform are those another business on this installation is connected with; it is not said which one"
+  },
   "refusalExpenseCategory": "Questa categoria di spesa non può essere usata: scegliere una che l’attività offre, oppure chiedere al titolare di ripristinarla.",
   "@refusalExpenseCategory": {
     "description": "#4512 expense categories: refusalExpenseCategory"
@@ -26663,6 +26723,7 @@
   "searchWordsActionNewPurchase": "spesa, ricevuta, scontrino",
   "searchWordsActionNewPurchaseOrder": "comprare, rifornire, ordinare",
   "searchWordsActionNewQuote": "offerta, stima, proposta",
+  "searchWordsActionNewRecurringCost": "abbonamento, internet, telefono, assicurazione, contratto",
   "searchWordsActionNewSupplier": "venditore, creditore, distributore",
   "searchWordsFunctionAccountingBook": "commercialista, libro mastro",
   "searchWordsFunctionAccountingExportProfiles": "contabilità, fec",
@@ -26690,6 +26751,7 @@
   "searchWordsFunctionPurchaseOrders": "comprare, acquisto, riordinare",
   "searchWordsFunctionRoleManagement": "diritti, permessi, chi può",
   "searchWordsFunctionSalesOrders": "ordinazione, prenotare merce",
+  "searchWordsFunctionScheduledExpenses": "abbonamento, internet, telefono, assicurazione, bolletta ricorrente",
   "searchWordsFunctionSessionAppointments": "consulenza, trattamento, visita",
   "searchWordsFunctionSessionPasses": "tessera, dieci lezioni, crediti, pacchetto",
   "searchWordsFunctionSessionRoomHire": "affittare una sala, affitto, studio",
@@ -26707,9 +26769,11 @@
   "searchWordsSettingClientRecordsAccessWindowMonths": "note, salute, cartella, paziente",
   "searchWordsSettingCounterBlindCount": "chiudere la cassa, fondo cassa, fine giornata",
   "searchWordsSettingCounterCustomerlessSales": "cliente di passaggio, anonimo, vendita al banco",
+  "searchWordsSettingCounterDifferenceSecondPerson": "quattro occhi, responsabile, pin, conteggio di cassa",
   "searchWordsSettingCounterFiscalYearStartMonth": "anno fiscale, anno contabile",
   "searchWordsSettingCounterMaxDiscountPercent": "riduzione, ribasso, registratore di cassa",
   "searchWordsSettingCounterPaidOutLimitMinor": "piccola cassa, uscita di cassa, contanti",
+  "searchWordsSettingCounterRefundSecondPerson": "quattro occhi, responsabile, pin, restituire denaro",
   "searchWordsSettingDunningFirstAfterDays": "scaduto, non pagato, insoluto, in ritardo",
   "searchWordsSettingLocaleDefaultCurrency": "euro, franco svizzero, sterlina, dollaro",
   "searchWordsSettingMenuMemberFirstActivity": "pagina iniziale, home, prima pagina",
@@ -28181,6 +28245,7 @@
   "settingChoiceCounterDocumentChannelShare": "Condiviso",
   "settingChoiceCounterFiscalObligationNone": "Nessun obbligo di registratore fiscale",
   "settingChoiceCounterFiscalObligationRegister": "Registratore fiscale obbligatorio",
+  "settingChoiceCounterSecondPersonAbove": "Oltre il limite",
   "settingChoicePurchaseItemCostMethodAverage": "La media dei suoi acquisti",
   "settingChoicePurchaseItemCostMethodLast": "Quello del suo ultimo acquisto",
   "settingChoiceSessionsCostCredit": "La sessione usata",
@@ -28373,6 +28438,8 @@
   "settingHintCounterCommissioningMode": "Avvisa: una cassa non messa in servizio continua ad aprire e vendere, lo segnala, e ogni sessione e scontrino lo registra. Imponi: una cassa apre e vende solo se messa in servizio. Solo il titolare la cambia, dalla messa in servizio della cassa, una volta registrate le prove o un'esenzione.",
   "settingHintCounterCountByDenomination": "Il fondo e il cassetto contato si indicano per tagli (quanti di ogni banconota e moneta) invece che come totale. I conteggi devono dare l'importo.",
   "settingHintCounterCustomerlessSales": "Consentite: si può vendere senza indicare un cliente. Rifiutate: ogni vendita ne indica uno. Una vendita senza cliente non crea mai un account, un socio o un abbonamento.",
+  "settingHintCounterDifferenceSecondPerson": "Se la chiusura di una cassa con una differenza richiede una seconda persona che inserisce il proprio PIN: mai, sempre, o quando la differenza supera il limite, in più o in meno. La seconda persona può vedere le finanze.",
+  "settingHintCounterDifferenceSecondPersonLimit": "In unità minori della valuta dell’azienda (centesimi). Vale quando si richiede una seconda persona oltre il limite: una differenza di esattamente questo importo non la richiede.",
   "settingHintCounterDocumentChannel": "Condiviso (messaggio o posta), stampato o entrambi. Lo scontrino è lo stesso documento immutabile in ogni caso.",
   "settingHintCounterFiscalObligation": "Ciò che dichiara sulle regole fiscali di una vendita al banco: nessuna significa che al Suo esercizio non si applica alcun obbligo fiscale di registratore (una Sua dichiarazione, annotata su ogni scontrino); registratore richiesto significa che si applica. Lo scontrino è emesso solo dove l'operazione del Suo paese è supportata nel caso dichiarato.",
   "settingHintCounterFiscalYearStartMonth": "Il giornale di cassa chiude un esercizio di dodici mesi dal primo giorno di questo mese (1 = gennaio), chiamato con l'anno in cui inizia. Una modifica vale dal prossimo esercizio non ancora chiuso: un esercizio che si sovrappone a uno già chiuso viene rifiutato.",
@@ -28395,6 +28462,8 @@
     "description": "#4373 setting hint"
   },
   "settingHintCounterPaidOutLimit": "L'importo massimo, in unità minori della valuta dell'attività (centesimi), di un prelievo dal cassetto senza qualcuno che possa registrare pagamenti in uscita. 0 significa nessun limite.",
+  "settingHintCounterRefundSecondPerson": "Se un rimborso alla cassa richiede una seconda persona che inserisce il proprio PIN: mai, sempre, o quando si restituisce più del limite per una vendita, contando tutte le correzioni. Vale anche per il pagamento di una fattura restituito alla cassa. La seconda persona può registrare pagamenti in uscita.",
+  "settingHintCounterRefundSecondPersonLimit": "In unità minori della valuta dell’azienda (centesimi). Vale quando si richiede una seconda persona oltre il limite: un rimborso di esattamente questo importo non la richiede.",
   "settingHintCounterSellingPlace": "Il codice di un luogo dell’attività che detiene scorte, per esempio MAIN. Una vendita in cassa prende la merce da questo luogo e da tutti i luoghi sottostanti; una cassa può indicare un luogo proprio.",
   "settingHintCounterTerminalOperatorMinutes": "Per quanto tempo un cassiere che ha autorizzato un terminale di cassa vi vende prima di autorizzarlo di nuovo; mai più a lungo del proprio accesso.",
   "settingHintCounterTerminalPairAttempts": "Quante volte un codice può essere presentato con un dispositivo o una prova errati prima di esaurirsi.",
@@ -28558,6 +28627,7 @@
   "@settingHintSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting hint."
   },
+  "settingHintSecurityTillApprovalMinutes": "Per quanti minuti si può usare l’approvazione di una seconda persona per un rimborso o una differenza di cassa.",
   "settingHintSessionsAppointmentBufferAfterMinutes": "Quanti minuti un appuntamento tiene liberi il professionista e la sala dopo la fine, per riordinare. Un servizio può fissare i propri.",
   "settingHintSessionsAppointmentBufferBeforeMinutes": "Quanti minuti un appuntamento tiene liberi il professionista e la sala prima di iniziare, per preparare. Un servizio può fissare i propri.",
   "settingHintSessionsAppointmentDepositPercent": "La parte del prezzo di un appuntamento pagata come acconto alla prenotazione; 0 non ne chiede. Un acconto è chiesto solo dove il paese dell’azienda lo fattura (oggi Francia e Regno Unito); altrove un servizio che lo chiede non si può prenotare. Un servizio può fissare il proprio.",
@@ -28763,6 +28833,8 @@
   "settingLabelCounterCommissioningMode": "Messa in servizio delle casse",
   "settingLabelCounterCountByDenomination": "Contare per tagli",
   "settingLabelCounterCustomerlessSales": "Vendite senza cliente indicato",
+  "settingLabelCounterDifferenceSecondPerson": "Seconda persona per una differenza di cassa",
+  "settingLabelCounterDifferenceSecondPersonLimit": "Limite di differenza di cassa senza seconda persona",
   "settingLabelCounterDocumentChannel": "Come lo scontrino lascia il banco",
   "settingLabelCounterFiscalObligation": "Regole fiscali delle vendite al banco",
   "settingLabelCounterFiscalYearStartMonth": "Mese di inizio dell'esercizio",
@@ -28785,6 +28857,8 @@
     "description": "#4373 setting label"
   },
   "settingLabelCounterPaidOutLimit": "Prelievo massimo senza autorizzazione",
+  "settingLabelCounterRefundSecondPerson": "Seconda persona per un rimborso",
+  "settingLabelCounterRefundSecondPersonLimit": "Limite di rimborso senza seconda persona",
   "settingLabelCounterSellingPlace": "Luogo da cui vende la cassa",
   "settingLabelCounterTerminalOperatorMinutes": "Un cassiere resta connesso a un terminale di cassa per",
   "settingLabelCounterTerminalPairAttempts": "Codice di collegamento di un dispositivo: tentativi",
@@ -28948,6 +29022,7 @@
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
   },
+  "settingLabelSecurityTillApprovalMinutes": "Minuti di validità di un’approvazione alla cassa",
   "settingLabelSessionsAppointmentBufferAfterMinutes": "Appuntamenti: tempo tenuto libero dopo",
   "settingLabelSessionsAppointmentBufferBeforeMinutes": "Appuntamenti: tempo tenuto libero prima",
   "settingLabelSessionsAppointmentDepositPercent": "Appuntamenti: acconto, come parte del prezzo",
@@ -30221,7 +30296,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Fattura approvata} billRejected{Fattura respinta} holdReleased{Fattura bloccata sbloccata} creditApplied{Nota di credito applicata} claimOffset{Proprio rimborso compensato} claimPaid{Proprio rimborso pagato} paymentReversed{Pagamento del proprio rimborso annullato} billPaid{Fattura pagata} billTaxStated{IVA della fattura indicata} requestAccepted{Propria richiesta accettata} requestDeclined{Propria richiesta rifiutata} other{Deciso}}",
+  "soleDecisionWhat": "{what, select, billApproved{Fattura approvata} billRejected{Fattura respinta} holdReleased{Fattura bloccata sbloccata} creditApplied{Nota di credito applicata} claimOffset{Proprio rimborso compensato} claimPaid{Proprio rimborso pagato} paymentReversed{Pagamento del proprio rimborso annullato} billPaid{Fattura pagata} billTaxStated{IVA della fattura indicata} requestAccepted{Propria richiesta accettata} requestDeclined{Propria richiesta rifiutata} tillRefund{Denaro restituito alla cassa} cashDifference{Cassa chiusa con una differenza} other{Deciso}}",
   "spaceAlreadyCheckedInHere": "È già registrato qui. Scelga « Registra l'uscita » per liberare il posto.",
   "spaceBackToMe": "Torna a Io",
   "spaceBlockedByYou": "Ha già questo spazio per quel periodo.",
@@ -31534,6 +31609,15 @@
       "price": {
         "type": "String"
       },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingPriceWithTax": "Prezzo imposte incluse per {unit}",
+  "@stockMappingPriceWithTax": {
+    "description": "the price of a supplier article in a business that is not registered for VAT, tax included, for one of the unit it is bought in",
+    "placeholders": {
       "unit": {
         "type": "String"
       }
@@ -35553,6 +35637,17 @@
       }
     }
   },
+  "tillSecondPersonAlone": "Deciso da solo, perché nessun altro può approvarlo",
+  "tillSecondPersonApprovedBy": "Approvato da {name}",
+  "tillSecondPersonDifferenceTitle": "Una seconda persona approva la chiusura di questa cassa",
+  "tillSecondPersonDifferenceWhy": "Il contante contato, {amount}, è diverso da quello atteso. Questa azienda chiede una seconda persona.",
+  "tillSecondPersonLocked": "Troppi PIN errati per questa persona: riprovi più tardi. Non è stato registrato nulla.",
+  "tillSecondPersonNobody": "Nessun altro qui può approvarlo.",
+  "tillSecondPersonNotAllowed": "Questa persona non può approvarlo. Non è stato registrato nulla.",
+  "tillSecondPersonRefundTitle": "Una seconda persona approva il rimborso di {amount}",
+  "tillSecondPersonRefundWhy": "Questa azienda chiede una seconda persona prima di restituire così tanto per una vendita.",
+  "tillSecondPersonWho": "Seconda persona",
+  "tillSecondPersonWrongPin": "Questo PIN non è quello di questa persona. Non è stato registrato nulla.",
   "tillSoldTitle": "Venduto",
   "tillTaxIncluded": "di cui imposta {amount}",
   "tillTitle": "Cassa",
