@@ -38,22 +38,31 @@ class MeSidePanel extends StatelessWidget {
 // content-fit: a short glide reads as "from the side" without crossing the page
 const double _glide = 0.2;
 
-/// Opens [builder]'s content in the panel (at once under reduced motion); answers what it is closed with.
-Future<T?> showMeSidePanel<T>(BuildContext context, {required WidgetBuilder builder}) => showAppDialog<T>(
-  context: context,
-  // a question asked from the same page while the panel is open is another modal, as it is over a sheet
-  id: (context, ModalKind.sheet),
-  builder: (dialog) => Align(
-    alignment: AlignmentDirectional.centerEnd,
-    child: TweenAnimationBuilder<double>(
-      tween: Tween(begin: _glide, end: 0),
-      duration: MeMotion.standardOf(dialog),
-      curve: MeMotion.standardCurve,
-      builder: (context, shift, panel) => FractionalTranslation(
-        translation: Offset(Directionality.of(context) == TextDirection.rtl ? -shift : shift, 0),
-        child: panel,
+/// Opens [builder]'s content in the panel (at once under reduced motion); answers what it is closed with. What is opened
+/// from a panel covers that one, as the next thing in the same place: it is as wide, and nothing more is laid over the page.
+Future<T?> showMeSidePanel<T>(BuildContext context, {required WidgetBuilder builder}) {
+  final under = context.findAncestorWidgetOfExactType<MeSidePanel>();
+  return showAppDialog<T>(
+    context: context,
+    // a question asked from the same page while the panel is open is another modal, as it is over a sheet
+    id: (context, ModalKind.sheet),
+    barrierColor: under == null ? MeTokens.veil : MeTokens.none,
+    builder: (dialog) => Align(
+      alignment: AlignmentDirectional.centerEnd,
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: _glide, end: 0),
+        duration: MeMotion.standardOf(dialog),
+        curve: MeMotion.standardCurve,
+        builder: (context, shift, panel) => FractionalTranslation(
+          translation: Offset(Directionality.of(context) == TextDirection.rtl ? -shift : shift, 0),
+          child: panel,
+        ),
+        child: MeSidePanel(
+          key: const ValueKey('me-peek'),
+          width: under?.width ?? MeLayout.peekWidth,
+          child: builder(dialog),
+        ),
       ),
-      child: MeSidePanel(key: const ValueKey('me-peek'), child: builder(dialog)),
     ),
-  ),
-);
+  );
+}

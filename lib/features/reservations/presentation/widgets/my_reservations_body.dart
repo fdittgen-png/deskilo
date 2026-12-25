@@ -444,7 +444,7 @@ class _List extends ConsumerWidget {
       onRefresh: () => _refresh(ref),
       child: ListView(
         key: const ValueKey('my-reservations-list'),
-        padding: const EdgeInsets.only(bottom: MeSpace.s8),
+        padding: MePage.listPadding(context),
         physics: const AlwaysScrollableScrollPhysics(),
         children: [
           // #3884 -- bookings this version could not read, said in one line.

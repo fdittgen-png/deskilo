@@ -20,33 +20,40 @@ class MeHeading extends StatelessWidget {
   /// Drawn in place of [text] where the words carry a mark of their own.
   final Widget? words;
 
-  /// At the end of its line: how many there are, the way to all of them.
+  /// At the end of its line: how many there are, the way to all of them. Under the words where both have no room beside each
+  /// other.
   final Widget? end;
+
+  /// The room a heading's words keep beside what stands at the end of them.
+  static const double _words = 96;
 
   @override
   Widget build(BuildContext context) {
     final t = MeTokens.of(context);
     return Padding(
       padding: const EdgeInsets.fromLTRB(MeSpace.s4, MeSpace.s4, MeSpace.s4, MeSpace.s1),
-      child: Row(
-        children: [
-          if (hue case final hue?) ...[
-            Icon(Icons.circle, size: MeSpace.s3, color: hue),
-            const SizedBox(width: MeSpace.s2),
-          ],
-          Expanded(
-            child: Semantics(
-              header: true,
-              child: DefaultTextStyle.merge(
-                style: Theme.of(context).textTheme.labelLarge?.meSelected.copyWith(
-                  color: now ? t.accent : t.secondaryText,
+      child: WordsAndButton(
+        least: _words,
+        words: Row(
+          children: [
+            if (hue case final hue?) ...[
+              Icon(Icons.circle, size: MeSpace.s3, color: hue),
+              const SizedBox(width: MeSpace.s2),
+            ],
+            Expanded(
+              child: Semantics(
+                header: true,
+                child: DefaultTextStyle.merge(
+                  style: Theme.of(context).textTheme.labelLarge?.meSelected.copyWith(
+                    color: now ? t.accent : t.secondaryText,
+                  ),
+                  child: words ?? Text(text),
                 ),
-                child: words ?? Text(text),
               ),
             ),
-          ),
-          ?end,
-        ],
+          ],
+        ),
+        button: end,
       ),
     );
   }

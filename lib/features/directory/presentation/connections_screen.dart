@@ -26,7 +26,6 @@ class ConnectionsScreen extends ConsumerWidget {
     final sources = ref.watch(connectedSourcesProvider);
     return MePage(
       title: l.portalConnections,
-      about: Text(l.portalConnectionsHint),
       tools: [
         BoardTool.keyed(
           key: const ValueKey('connections-portal-connect'),
@@ -41,10 +40,26 @@ class ConnectionsScreen extends ConsumerWidget {
           text: l.portalConnectionsNone,
           hint: l.portalConnectionsNoneHint,
           icon: Icons.dns_outlined,
+          button: FilledButton.tonal(
+            key: const ValueKey('connections-none-connect'),
+            onPressed: () => showConnectionTask(context),
+            child: Text(l.portalConnect),
+          ),
         ),
         AsyncData(value: final rows) => ListView(
-          padding: const EdgeInsets.only(bottom: MeSpace.s6),
-          children: [for (final row in rows) MeReadingColumn(child: _ConnectionTile(row))],
+          padding: MePage.listPadding(context),
+          children: [
+            MeReadingColumn(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(MeSpace.s4, 0, MeSpace.s4, MeSpace.s2),
+                child: Text(
+                  l.portalConnectionsHint,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: MeTokens.of(context).secondaryText),
+                ),
+              ),
+            ),
+            for (final row in rows) MeReadingColumn(child: _ConnectionTile(row)),
+          ],
         ),
         AsyncError(:final error) => Align(
           alignment: Alignment.topCenter,

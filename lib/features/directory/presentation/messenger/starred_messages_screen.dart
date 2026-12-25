@@ -34,7 +34,7 @@ class StarredMessagesScreen extends ConsumerWidget {
           text: l10n.messengerNoStarred,
         ),
         AsyncData(value: final rows) => ListView(
-          padding: const EdgeInsets.only(bottom: MeSpace.s6),
+          padding: MePage.listPadding(context),
           children: [
             for (final m in rows)
               MeEntry(

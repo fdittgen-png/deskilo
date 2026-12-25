@@ -329,7 +329,7 @@ class PublicWorkspaceView extends ConsumerWidget {
     final workspace = live?.value ?? this.workspace;
     final asks = _takesInquiries(workspace, withdrawn: withdrawn);
     final told = ListView(
-      padding: const EdgeInsets.only(bottom: MeSpace.s8),
+      padding: MePage.listPadding(context),
       children: [
         for (final part in [
           PlacePicture(workspace),

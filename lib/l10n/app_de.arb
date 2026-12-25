@@ -17846,6 +17846,7 @@
   "meGreetingMorning": "Guten Morgen, {name}",
   "meGreetingNoName": "Willkommen",
   "meGroupAdd": "Neue Gruppe",
+  "meGroupConnections": "Verbindungen",
   "meGroupDelete": "Gruppe löschen",
   "meGroupEmptyOwn": "Verschieben Sie Orte über ihr Menü hierher.",
   "meGroupFavorites": "Favoriten",

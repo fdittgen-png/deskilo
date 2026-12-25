@@ -3,7 +3,8 @@
 // One group of My places: its heading (fold, count, rename or remove my own), then its places. A place is carried onto
 // another group to move it there: held first on a phone, so scrolling stays scrolling, and picked up at once with a
 // pointer. The group under a carried place lights up. The drop and "Move to group…" go through the same command, so both
-// give the same result.
+// give the same result. The houses of an organisation are a group of their own that nothing is carried into or out of; under
+// them stand the organisation's other houses, which the person may ask to join.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -14,16 +15,16 @@ import '../../../core/storage/space_prefs_store.dart';
 import '../../../core/ui/me_kit/me_columns.dart';
 import '../../../core/ui/me_kit/me_stagger.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
+import '../../workspace/domain/organisation.dart';
+import '../../workspace/presentation/screens/organisation_overview_screen.dart';
 import '../application/personal_spaces_view.dart';
 import '../providers/space_prefs_provider.dart';
+import 'me_other_houses.dart';
 import 'me_space_group_actions.dart';
 import 'me_spaces_chrome.dart';
 
 /// How wide a carried place is drawn under the finger or the pointer.
 const double _carriedWidth = 320;
-
-/// What a face, a name, its state and its buttons need beside each other.
-const double _columnWidth = 400;
 
 class MePlacesGroup extends ConsumerWidget {
   const MePlacesGroup({
@@ -33,6 +34,8 @@ class MePlacesGroup extends ConsumerWidget {
     required this.beside,
     required this.hold,
     required this.place,
+    this.organisation,
+    this.others = false,
   });
 
   final PersonalSpaceGroup group;
@@ -49,19 +52,64 @@ class MePlacesGroup extends ConsumerWidget {
   /// Draws one place.
   final Widget Function(PersonalSpaceRow row) place;
 
+  /// The organisation whose houses these are.
+  final Organisation? organisation;
+
+  /// Whether the organisation's other houses stand under them: not where the page is narrowed to some of my places.
+  final bool others;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final actions = MeSpaceGroupActions(ref);
     final notifier = ref.read(spacePrefsProvider.notifier);
     final (:id, :rows) = group;
-    final folded = prefs.folded.contains(id);
+    final folded = prefs.folded.contains(id), house = organisation;
     final places = [
       // they arrive one after the other the first time
       for (final (i, row) in rows.indexed)
-        MeStagger(key: ValueKey('me-stagger-${row.key}'), index: i, child: _carried(row)),
+        MeStagger(
+          key: ValueKey('me-stagger-${row.key}'),
+          index: i,
+          child: house == null ? _carried(row) : place(row),
+        ),
     ];
     final tokens = MeTokens.of(context);
+    final content = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        MeGroupHeader(
+          id: id,
+          title: house?.name ?? MeSpaceGroupActions.nameOf(l10n, prefs, id),
+          count: rows.length,
+          folded: folded,
+          own: prefs.groups.any((g) => g.id == id),
+          onToggle: () => unawaited(notifier.toggleFolded(id)),
+          onRename: () async {
+            final name = await actions.askName(
+              context,
+              initial: MeSpaceGroupActions.nameOf(l10n, prefs, id),
+              exceptId: id,
+            );
+            if (name != null) await notifier.renameGroup(id, name);
+          },
+          onDelete: () => unawaited(notifier.removeGroup(id)),
+          onOverview: house == null ? null : () => unawaited(OrganisationOverviewScreen.open(context, house.id)),
+        ),
+        if (!folded) ...[
+          if (beside) MeColumns(least: MeColumns.wide, children: places) else ...places,
+          if (house != null && others)
+            MeOtherHouses(
+              organisationId: house.id,
+              shown: {
+                for (final row in rows)
+                  for (final side in row.sides) side.local?.id ?? side.ref.workspaceId,
+              },
+            ),
+        ],
+      ],
+    );
+    if (house != null) return KeyedSubtree(key: ValueKey('me-places-group-$id'), child: content);
     return DragTarget<PersonalSpaceRow>(
       key: ValueKey('me-places-group-$id'),
       onWillAcceptWithDetails: (d) => personalSpaceGroupOf(d.data, prefs) != id,
@@ -73,33 +121,7 @@ class MePlacesGroup extends ConsumerWidget {
           color: carried.isEmpty ? null : tokens.accentTint,
           borderRadius: MeRadius.panelAll,
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            MeGroupHeader(
-              id: id,
-              title: MeSpaceGroupActions.nameOf(l10n, prefs, id),
-              count: rows.length,
-              folded: folded,
-              own: prefs.groups.any((g) => g.id == id),
-              onToggle: () => unawaited(notifier.toggleFolded(id)),
-              onRename: () async {
-                final name = await actions.askName(
-                  context,
-                  initial: MeSpaceGroupActions.nameOf(l10n, prefs, id),
-                  exceptId: id,
-                );
-                if (name != null) await notifier.renameGroup(id, name);
-              },
-              onDelete: () => unawaited(notifier.removeGroup(id)),
-            ),
-            if (!folded)
-              if (beside)
-                MeColumns(least: _columnWidth, children: places)
-              else
-                ...places,
-          ],
-        ),
+        child: content,
       ),
     );
   }

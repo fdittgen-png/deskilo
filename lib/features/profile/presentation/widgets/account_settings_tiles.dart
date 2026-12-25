@@ -186,8 +186,8 @@ Widget _languageTile(BuildContext context, WidgetRef ref,
           : _endonyms[localeOverride.languageCode] ??
                 localeOverride.languageCode,
     ),
-    onTap: () => showAppDialog<void>(
-      context: context,
+    onTap: () => showSettingsDialog<void>(
+      context,
       builder: (_) => _LanguageDialog(defaultsOnly: defaultsOnly),
     ),
   );
@@ -208,8 +208,8 @@ Widget _themeTile(BuildContext context, WidgetRef ref,
       ThemeMode.dark => l10n.themeDark,
       _ => l10n.themeSystem,
     }),
-    onTap: () => showAppDialog<void>(
-      context: context,
+    onTap: () => showSettingsDialog<void>(
+      context,
       builder: (_) => _ThemeDialog(defaultsOnly: defaultsOnly),
     ),
   );
@@ -269,6 +269,7 @@ List<Widget> accountSettingsTiles(
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),
+        trailing: const Icon(Icons.chevron_right),
         onTap: () => context.push(inMe ? Routes.mePersonalInfo : Routes.settingsPersonalInfo),
       )
     else if (identity)
@@ -286,8 +287,8 @@ List<Widget> accountSettingsTiles(
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
-        onTap: () => showAppDialog<void>(
-          context: context,
+        onTap: () => showSettingsDialog<void>(
+          context,
           builder: (_) => const _AddressDialog(),
         ),
       ),
@@ -305,8 +306,8 @@ List<Widget> accountSettingsTiles(
               ? phoneDisplay(myProfile!.whatsappEntry)
               : (l10n.whatsappNotShared),
         ),
-        onTap: () => showAppDialog<void>(
-          context: context,
+        onTap: () => showSettingsDialog<void>(
+          context,
           builder: (_) => const WhatsappDialog(),
         ),
       ),
@@ -374,8 +375,8 @@ Widget? _navigationTile(BuildContext context, WidgetRef ref) {
       NavigationStyle.menu => menu,
       _ => '${l10n.navigationDefault} · $byDefault',
     }),
-    onTap: () => showAppDialog<void>(
-      context: context,
+    onTap: () => showSettingsDialog<void>(
+      context,
       builder: (_) => const _NavigationDialog(),
     ),
   );

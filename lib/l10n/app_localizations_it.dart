@@ -32277,6 +32277,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get meGroupAdd => 'Nuovo gruppo';
 
   @override
+  String get meGroupConnections => 'Collegamenti';
+
+  @override
   String get meGroupDelete => 'Elimina gruppo';
 
   @override

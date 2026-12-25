@@ -38,6 +38,9 @@ class MeTokens extends ThemeExtension<MeTokens> {
   /// #4921 S9 -- nothing painted: a surface that only takes taps, a button without its own fill.
   static const Color none = Colors.transparent;
 
+  /// What a panel at the side lays over the page: so little that the page stays readable beside it.
+  static const Color veil = Color(0x1F000000);
+
   /// A place's stars, the one warm mark Me keeps from the places' own rating: one amber, given and being chosen.
   static const Color star = Colors.amber;
 

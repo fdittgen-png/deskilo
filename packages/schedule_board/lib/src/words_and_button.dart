@@ -9,7 +9,7 @@ import 'look.dart';
 /// The words of a line and its button at the end: beside each other, or the button below where it would leave the words too
 /// little room. That is decided by the button alone, so lines with the same button all look the same.
 class WordsAndButton extends StatelessWidget {
-  const WordsAndButton({required this.words, this.button, this.first, super.key});
+  const WordsAndButton({required this.words, this.button, this.first, this.least = _line, super.key});
 
   final Widget words;
   final Widget? button;
@@ -18,12 +18,14 @@ class WordsAndButton extends StatelessWidget {
   /// them. In the middle of the words where it is null.
   final double? first;
 
-  /// The least a line keeps for its words beside a button, at the usual size of text.
-  static const double _least = 232;
+  /// The room the words keep beside a button, at the usual size of text; a few words need less than those of a line.
+  final double least;
+
+  static const double _line = 232;
 
   @override
   Widget build(BuildContext context) => _Line(
-    least: BoardLook.grown(context, _least),
+    least: BoardLook.grown(context, least),
     first: first,
     direction: Directionality.of(context),
     children: [words, ?button],

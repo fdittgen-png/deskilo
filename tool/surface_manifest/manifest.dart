@@ -50,7 +50,7 @@ class SurfaceRow {
   String get kind => switch (site.launcher) {
     'showTask' || 'showLongTask' || 'showTaskSurface' => 'task',
     'showAppFormSheet' || 'showScopedFormSheet' || 'showAppSheet' => 'sheet',
-    'showAppDialog' => 'dialog',
+    'showAppDialog' || 'showSettingsDialog' => 'dialog',
     'showChoiceMenu' || 'showMenu' => 'menu',
     'showAppDatePicker' ||
     'showAppDateRangePicker' ||

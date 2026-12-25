@@ -194,7 +194,7 @@ class RegionalFormatsScreen extends ConsumerWidget {
       return MePage(
         title: l10n.regionalFormatsTitle,
         child: ListView(
-          padding: const EdgeInsets.only(bottom: MeSpace.s6),
+          padding: MePage.listPadding(context),
           children: [
             MeReadingColumn(
               child: Padding(

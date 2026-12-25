@@ -35,6 +35,7 @@ import '../domain/getting_started.dart';
 import '../domain/greeting.dart';
 import '../providers/me_providers.dart';
 import '../providers/space_prefs_provider.dart';
+import 'linked_spaces_section.dart';
 import 'me_shell.dart';
 import 'me_ways_to_a_place.dart';
 import 'personal_first_visit.dart';
@@ -153,7 +154,7 @@ class _Sections extends StatelessWidget {
       ];
       return ListView.builder(
         key: const ValueKey('me-home-list'),
-        padding: const EdgeInsets.only(bottom: MeSpace.s8),
+        padding: MePage.listPadding(context),
         itemCount: sections.length,
         itemBuilder: (context, i) => sections[i],
       );
@@ -241,6 +242,9 @@ class _SpacesSection extends ConsumerWidget {
             hint: l10n.meNoSpaceBody,
             button: MeWaysToAPlace(keys: 'me-home', onCreate: () => context.push(Routes.onboarding)),
           )
+        else if (preview.isEmpty)
+          // all of them are on servers this device is linked to
+          const LinkedSpacesSection()
         else
           for (final row in preview) PersonalSpaceCompactRow(row: row),
         // my guest visits: beside my places, never among them

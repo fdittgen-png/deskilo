@@ -22,6 +22,28 @@ void main() {
     semantics.dispose();
   });
 
+  testWidgets('what stands at the end of a heading goes under its words where both have no room', (tester) async {
+    final heading = meList([
+      MeHeading('Atelier du Marché', end: TextButton(onPressed: () {}, child: const Text('All my places'))),
+    ]);
+    final words = find.text('Atelier du Marché'), end = find.byType(TextButton);
+    await pumpInMe(tester, heading);
+    expect(tester.getCenter(end).dy, closeTo(tester.getCenter(words).dy, 1));
+    expect(tester.getRect(end).right, 390 - MeSpace.s4);
+    await pumpInMe(tester, heading, width: 320, textScale: 2);
+    expect(tester.getRect(end).top, greaterThanOrEqualTo(tester.getRect(words).bottom));
+    expect(tester.getRect(end).right, lessThanOrEqualTo(320 - MeSpace.s4));
+  });
+
+  testWidgets('the sign that folds a list stands beside its heading, however long that is', (tester) async {
+    const long = 'A business whose name is much longer than one line of a phone has room for';
+    await pumpInMe(tester, meList(const [MeFold(long, child: Text('its people'))]));
+    final words = tester.getRect(find.text(long)), sign = tester.getRect(find.byIcon(Icons.expand_less_rounded));
+    expect(sign.left, greaterThanOrEqualTo(words.right));
+    expect(sign.center.dy, closeTo(words.center.dy, 1));
+    expect(sign.right, 390 - MeSpace.s4);
+  });
+
   testWidgets('a list under a heading is put away and brought back, and says which it is', (tester) async {
     final semantics = tester.ensureSemantics();
     await pumpInMe(tester, meList(const [MeFold('Atelier du Marché', child: Text('its people'))]));

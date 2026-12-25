@@ -32322,6 +32322,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meGroupAdd => 'Neue Gruppe';
 
   @override
+  String get meGroupConnections => 'Verbindungen';
+
+  @override
   String get meGroupDelete => 'Gruppe löschen';
 
   @override

@@ -138,7 +138,7 @@ class _AvailabilitySearchScreenState
       child: hosts.isEmpty
           ? MeNothing(icon: Icons.travel_explore_outlined, text: l.availabilitySearchNoHosts)
           : ListView(
-              padding: const EdgeInsets.only(bottom: MeSpace.s8),
+              padding: MePage.listPadding(context),
               children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: MeSpace.s4),

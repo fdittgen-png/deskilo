@@ -5,6 +5,7 @@
 // dots and never lost; a page over another one has its way back; nothing moves while a page is read again.
 import 'package:deskilo/core/ui/board/board_tools.dart';
 import 'package:deskilo/core/ui/me_kit/me_page.dart';
+import 'package:deskilo/core/ui/me_kit/me_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -136,6 +137,24 @@ void main() {
     await pumpInMe(tester, MePageScope(titled: false, child: _page()));
     expect(find.text('Messages'), findsNothing);
     expect(find.text('the things'), findsOneWidget);
+  });
+
+  testWidgets('its list ends clear of the bar that floats over the foot of the page', (tester) async {
+    late EdgeInsets ends;
+    await pumpInMe(
+      tester,
+      Scaffold(
+        extendBody: true,
+        bottomNavigationBar: const SizedBox(height: 72),
+        body: Builder(
+          builder: (context) {
+            ends = MePage.listPadding(context);
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+    expect(ends.bottom, 72 + MeSpace.s8);
   });
 
   testWidgets('its name is a heading, and nothing moves while the page is read again', (tester) async {

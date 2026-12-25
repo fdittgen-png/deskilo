@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/shell/space_entry.dart';
+import '../../../core/i18n/country_names.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/storage/space_prefs_store.dart';
@@ -22,12 +23,19 @@ import '../../../core/ui/me_kit/me_face.dart';
 import '../../../core/ui/me_kit/me_menu.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../workspace/domain/member.dart';
 import '../../workspace/domain/workspace.dart';
+import '../../workspace/presentation/business_kind_names.dart';
+import '../../workspace/presentation/member_labels.dart';
+import '../../workspace/providers/my_business_kind_providers.dart';
+import '../../workspace/providers/workspace_providers.dart';
 import '../application/personal_spaces_view.dart';
 import '../domain/personal_workspace_refs.dart';
 import '../domain/space_pairs.dart';
 import '../providers/me_providers.dart';
+import '../providers/space_attention_provider.dart';
 import '../providers/space_prefs_provider.dart';
+import 'ending_acts.dart';
 import 'me_space_group_actions.dart';
 import 'personal_refs_section.dart';
 import 'space_row_controls.dart';
@@ -41,8 +49,9 @@ class MePlace extends ConsumerStatefulWidget {
     required this.row,
     required this.prefs,
     this.hosted = false,
+    this.where = false,
     this.move,
-    required this.onMoveToGroup,
+    this.onMoveToGroup,
   });
 
   final PersonalSpaceRow row;
@@ -50,12 +59,18 @@ class MePlace extends ConsumerStatefulWidget {
   /// Whether it says on which server it lives: as soon as the person's places live on more than one.
   final bool hosted;
 
+  /// Whether it says in which country it is and what it counts in: a house of an organisation does, and every place of a
+  /// person whose places differ in it.
+  final bool where;
+
   /// The person's layout as the page read it (never a default).
   final SpacePrefs prefs;
 
   /// Null where the places follow a sort and not the hand.
   final PersonalSpaceMove? move;
-  final VoidCallback onMoveToGroup;
+
+  /// Null for a house, which stays with its organisation.
+  final VoidCallback? onMoveToGroup;
 
   @override
   ConsumerState<MePlace> createState() => _MePlaceState();
@@ -72,11 +87,15 @@ class _MePlaceState extends ConsumerState<MePlace> {
     ref.watch(accountFavoriteCommandProvider);
     final l10n = context.l10n, main = _row.main, id = main.ref.networkId;
     final name = main.ref.label ?? l10n.meRefUnnamed, hue = MeTokens.of(context).sourceHueOf(id);
-    final test = _row.testSide, stars = widget.prefs.ratings[_row.key];
+    final test = _row.testSide, stars = widget.prefs.ratings[_row.key], place = main.local;
+    final memberships = ref.watch(myMembershipsProvider).value ?? const <Member>[]; // empty-ok: "Member" until the role is read
+    Member? mine(Workspace? place) => memberships.where((m) => m.workspaceId == place?.id).firstOrNull;
+    final kind = ref.watch(myBusinessKindsProvider).value?[place?.id];
+    final waiting = ref.watch(spaceAttentionCountsProvider.select((counts) => counts[place?.id] ?? 0));
     return RowMenu(
       key: _menu,
       keyPrefix: 'my-space',
-      actions: _acts(l10n),
+      actions: _acts(l10n, mine),
       button: RowMenuButton.none,
       // a press picks the place up to carry it onto a group
       pressed: false,
@@ -91,21 +110,37 @@ class _MePlaceState extends ConsumerState<MePlace> {
             _ => MeStanding.settled,
           },
           face: MeFace.business(name, hue: hue),
-          corner: stars == null ? null : _Stars(stars: stars),
+          corner: stars == null && waiting == 0
+              ? null
+              : Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: MeSpace.s2,
+                  children: [
+                    if (waiting > 0) PlaceWaiting(key: ValueKey('my-space-waiting-$id'), waiting),
+                    if (stars != null) _Stars(stars: stars),
+                  ],
+                ),
           lines: [
             Text(
-              placeStanding(l10n, main),
+              [
+                placeStanding(l10n, main, mine(place)),
+                if (kind != null) businessKindLabel(l10n, kind) ?? kind,
+              ].join(' · '),
               key: ValueKey('my-space-state-$id'),
               style: main.ref.freshness == RefFreshness.unavailable
                   ? TextStyle(color: MeTokens.of(context).states.warning)
                   : null,
             ),
+            if (widget.where && place != null)
+              if (countryAndCurrency(l10n, countryCode: place.countryCode, currencyCode: place.currencyCode) case final where
+                  when where.isNotEmpty)
+                Text(where, key: ValueKey('my-space-where-$id')),
             if (widget.hosted)
               Text(
                 main.host == PersonalSpaceHost.here ? l10n.mySpacesHostHere : l10n.mySpacesHostElsewhere,
                 key: ValueKey('my-space-host-$id'),
               ),
-            if (test != null) _TestSide(entry: test),
+            if (test != null) _TestSide(entry: test, member: mine(test.local)),
           ],
           button: Row(
             mainAxisSize: MainAxisSize.min,
@@ -151,13 +186,34 @@ class _MePlaceState extends ConsumerState<MePlace> {
     };
   }
 
-  /// What the person keeps about this place.
-  List<RowAction> _acts(AppLocalizations l10n) {
-    final key = _row.key, favorite = _row.favoriteIn(widget.prefs);
-    RowAction act(String id, String label, IconData icon, FutureOr<void> Function() onSelected, {String? not}) =>
+  /// What the person keeps about this place, and the way to leave it.
+  List<RowAction> _acts(AppLocalizations l10n, Member? Function(Workspace? place) mine) {
+    final key = _row.key, favorite = _row.favoriteIn(widget.prefs), name = _row.main.ref.label ?? l10n.meRefUnnamed;
+    RowAction act(
+      String id,
+      String label,
+      IconData icon,
+      FutureOr<void> Function() onSelected, {
+      String? not,
+      bool ends = false,
+    }) =>
         // recorder-key-exempt: the RowMenu keys this entry <keyPrefix>-<id>
-        RowAction(id: '$id-$key', label: label, icon: icon, onSelected: onSelected, disabledReason: not);
+        RowAction(id: '$id-$key', label: label, icon: icon, onSelected: onSelected, disabledReason: not, destructive: ends);
     void nothing() {}
+    RowAction leave(PersonalSpaceEntry side, Workspace place) {
+      final owner = mine(place)?.isOwner ?? false;
+      return act(
+        side.isTest ? 'leave-test' : 'leave',
+        _row.sides.length == 1
+            ? l10n.meLeaveAction
+            : l10n.meLeaveSide(side.isTest ? '$name (${l10n.mySpacesTestSpace})' : name),
+        Icons.logout_rounded,
+        () => EndingActs(ref).leave(context, id: place.id, name: name, isOwner: owner),
+        not: owner ? l10n.meLeaveOwner : null,
+        ends: true,
+      );
+    }
+
     return [
       act(
         'favorite',
@@ -166,7 +222,7 @@ class _MePlaceState extends ConsumerState<MePlace> {
         () => MeSpaceGroupActions(ref).setFavorite(context, _row, on: !favorite),
       ),
       act('review', l10n.mySpacesReview, Icons.star_outline_rounded, _review),
-      act('group', l10n.meGroupMove, Icons.drive_file_move_outlined, widget.onMoveToGroup),
+      if (widget.onMoveToGroup case final move?) act('group', l10n.meGroupMove, Icons.drive_file_move_outlined, move),
       if (widget.move case (:final up, :final down)) ...[
         act('up', l10n.spaceMoveUp, Icons.arrow_upward_rounded, up ?? nothing, not: up == null ? l10n.spaceMoveFirst : null),
         act(
@@ -177,6 +233,8 @@ class _MePlaceState extends ConsumerState<MePlace> {
           not: down == null ? l10n.spaceMoveLast : null,
         ),
       ],
+      for (final side in _row.sides)
+        if (side.local case final place? when side.ref.status == RefStatus.active) leave(side, place),
     ];
   }
 
@@ -202,13 +260,13 @@ class _MePlaceState extends ConsumerState<MePlace> {
   }
 }
 
-/// Where the person stands at [entry], in the words they would use. A membership its server confirmed is said as one word;
-/// one that could not be confirmed, or not lately, says so instead.
-String placeStanding(AppLocalizations l10n, PersonalSpaceEntry entry) {
+/// Where the person stands at [entry], in the words they would use. A membership its server confirmed is said as one word,
+/// their role there once [member] is read; one that could not be confirmed, or not lately, says so instead.
+String placeStanding(AppLocalizations l10n, PersonalSpaceEntry entry, Member? member) {
   final ref = entry.ref, confirmed = ref.freshness == RefFreshness.local;
   return [
     switch (ref.status) {
-      RefStatus.active when confirmed => l10n.mePlaceMember,
+      RefStatus.active when confirmed => member == null ? l10n.mePlaceMember : memberRoleLabel(l10n, member),
       RefStatus.pending when confirmed => l10n.mePlaceRequestSent,
       _ => PersonalRefsSection.standing(l10n, ref),
     },
@@ -226,6 +284,20 @@ void openMySpace(WidgetRef ref, BuildContext context, Workspace space) {
         .touch(spaceRowKeyOf(space), ref.read(clockProvider).now()),
   );
   unawaited(enterSpace(context, ref, space));
+}
+
+/// How much waits at a place, so the number on the app's own icon can be traced to the business it comes from.
+class PlaceWaiting extends StatelessWidget {
+  const PlaceWaiting(this.count, {super.key});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: context.l10n.meSpaceNotifications(count),
+    excludeSemantics: true,
+    child: Badge.count(count: count, maxCount: 99),
+  );
 }
 
 /// The stars the person gave a place.
@@ -251,24 +323,37 @@ class _Stars extends StatelessWidget {
 
 /// The test side of a business, a line of its entry: the way in, or why there is none.
 class _TestSide extends ConsumerWidget implements MeEntryControl {
-  const _TestSide({required this.entry});
+  const _TestSide({required this.entry, required this.member});
 
   final PersonalSpaceEntry entry;
+
+  /// The person's membership of the test side, once it is read.
+  final Member? member;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n, id = entry.ref.networkId, local = entry.local;
+    final waiting = ref.watch(spaceAttentionCountsProvider.select((counts) => counts[local?.id] ?? 0));
     return Align(
       key: ValueKey('my-space-test-$id'),
       alignment: AlignmentDirectional.centerStart,
       heightFactor: 1,
       child: entry.action == PersonalSpaceAction.open && local != null
-          ? MeLineAct(
-              l10n.mySpacesOpenTest,
-              key: ValueKey('my-space-open-$id'),
-              onPressed: () => openMySpace(ref, context, local),
+          ? Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: MeSpace.s2,
+              children: [
+                Flexible(
+                  child: MeLineAct(
+                    l10n.mySpacesOpenTest,
+                    key: ValueKey('my-space-open-$id'),
+                    onPressed: () => openMySpace(ref, context, local),
+                  ),
+                ),
+                if (waiting > 0) PlaceWaiting(key: ValueKey('my-space-waiting-$id'), waiting),
+              ],
             )
-          : Text(placeStanding(l10n, entry), key: ValueKey('my-space-state-$id')),
+          : Text(placeStanding(l10n, entry, member), key: ValueKey('my-space-state-$id')),
     );
   }
 }

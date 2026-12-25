@@ -6,20 +6,22 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/ui/me_kit/me_peek.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../application/me_actions.dart';
 
 /// Edits profession and bio; pops `(profession, bio)` or null.
-class AboutMeDialog extends StatefulWidget {
-  const AboutMeDialog({super.key, required this.profession, required this.bio});
+class AboutMeSheet extends StatefulWidget {
+  const AboutMeSheet({super.key, required this.profession, required this.bio});
 
   final String profession;
   final String bio;
 
   @override
-  State<AboutMeDialog> createState() => _AboutDialogState();
+  State<AboutMeSheet> createState() => _AboutSheetState();
 }
 
-class _AboutDialogState extends State<AboutMeDialog> {
+class _AboutSheetState extends State<AboutMeSheet> {
   late final _profession = TextEditingController(text: widget.profession);
   late final _bio = TextEditingController(text: widget.bio);
 
@@ -33,18 +35,24 @@ class _AboutDialogState extends State<AboutMeDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return AlertDialog(
-      title: Text(l10n.visibilityAboutMe),
-      content: SingleChildScrollView(
+    return MeSheet(
+      title: l10n.visibilityAboutMe,
+      closeKey: const ValueKey('about-dialog-cancel'),
+      button: FilledButton(
+        key: const ValueKey('about-save'),
+        onPressed: () => Navigator.of(context).pop((_profession.text, _bio.text)),
+        child: Text(l10n.commonSave),
+      ),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: MeSpace.s4, vertical: MeSpace.s2),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
+          spacing: MeSpace.s2,
           children: [
             TextField(
               key: const ValueKey('about-profession'),
               controller: _profession,
               maxLength: AboutLimits.profession,
-              decoration: InputDecoration(
-                  labelText: l10n.visibilityProfession),
+              decoration: InputDecoration(labelText: l10n.visibilityProfession),
             ),
             TextField(
               key: const ValueKey('about-bio'),
@@ -52,25 +60,11 @@ class _AboutDialogState extends State<AboutMeDialog> {
               maxLength: AboutLimits.bio,
               minLines: 2,
               maxLines: 5,
-              decoration: InputDecoration(
-                  labelText: l10n.visibilityBio),
+              decoration: InputDecoration(labelText: l10n.visibilityBio),
             ),
           ],
         ),
       ),
-      actions: [
-        TextButton(
-          key: const ValueKey('about-dialog-cancel'),
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(l10n.commonCancel),
-        ),
-        FilledButton(
-          key: const ValueKey('about-save'),
-          onPressed: () =>
-              Navigator.of(context).pop((_profession.text, _bio.text)),
-          child: Text(l10n.commonSave),
-        ),
-      ],
     );
   }
 }

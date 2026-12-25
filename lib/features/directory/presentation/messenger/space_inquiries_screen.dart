@@ -82,7 +82,7 @@ class SpaceInquiriesScreen extends ConsumerWidget {
         AsyncData(value: final list) => RefreshIndicator(
           onRefresh: () async => ref.invalidate(provider),
           child: ListView(
-            padding: const EdgeInsets.only(bottom: MeSpace.s6),
+            padding: MePage.listPadding(context),
             children: [
               for (final inquiry in list)
                 MeEntry(

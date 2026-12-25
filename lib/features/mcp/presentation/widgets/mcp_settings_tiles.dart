@@ -46,6 +46,7 @@ class McpSettingsTiles extends ConsumerWidget {
             key: const ValueKey('settings-assistants'),
             leading: const RowSign(Icons.smart_toy_outlined),
             title: Text(l10n.mcpAssistantsTitle),
+            trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push(Routes.assistants),
           ),
         // #2145 — the journey to a first call, for every member here.
@@ -54,6 +55,7 @@ class McpSettingsTiles extends ConsumerWidget {
             key: const ValueKey('settings-connect-assistant'),
             leading: const RowSign(Icons.add_link),
             title: Text(l10n.mcpConnectTitle),
+            trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push(connectAssistantRoute),
           ),
         // #1827 — offered before mcpAccess is on: that is its second step.
@@ -62,6 +64,7 @@ class McpSettingsTiles extends ConsumerWidget {
             key: const ValueKey('settings-assistant-setup'),
             leading: const RowSign(Icons.checklist_outlined),
             title: Text(l10n.assistantSetupTitle),
+            trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push(Routes.settingsAssistantSetup),
           ),
         if (on && manages)
@@ -69,6 +72,7 @@ class McpSettingsTiles extends ConsumerWidget {
             key: const ValueKey('settings-assistant-policy'),
             leading: const RowSign(Icons.admin_panel_settings_outlined),
             title: Text(l10n.mcpPolicyTitle),
+            trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push(Routes.settingsAssistants),
           ),
         // #1827 B — only the instance operator gets an answer here.
@@ -78,6 +82,7 @@ class McpSettingsTiles extends ConsumerWidget {
             key: const ValueKey('settings-assistant-review'),
             leading: const RowSign(Icons.how_to_reg_outlined),
             title: Text(l10n.mcpReviewTitle),
+            trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push(Routes.databaseAssistantApprovals),
           ),
       ],

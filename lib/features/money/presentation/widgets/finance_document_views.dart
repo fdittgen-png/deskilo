@@ -282,6 +282,7 @@ class FinanceDocumentEntry extends ConsumerWidget {
         MeMenuButton<VoidCallback>(
           key: ValueKey('finances-more-$id'),
           tooltip: MaterialLocalizations.of(context).moreButtonTooltip,
+          icon: Icons.more_horiz_rounded,
           entries: menu,
           onSelected: (act) => act(),
         ),

@@ -18,7 +18,7 @@ import 'open_modal.dart';
 /// and the system bar. It opens once (#4722, open_modal.dart).
 ///
 /// In Me a sheet opens where a date of the calendar does: in the panel at the side at the desk, and with its handle from
-/// below on a phone. One whose [builder] draws no name of its own, a choice between two or three things, says what it is
+/// below on a phone, over the whole page with the bar at its end. One whose [builder] draws no name of its own, a choice between two or three things, says what it is
 /// about there by its [title]; a business's page has just been touched where the choice was asked for.
 Future<T?> showAppSheet<T>({
   required BuildContext context,
@@ -43,6 +43,7 @@ Future<T?> showAppSheet<T>({
     isScrollControlled: isScrollControlled,
     showDragHandle: showDragHandle ?? (inMe ? true : null),
     useSafeArea: useSafeArea,
+    useRootNavigator: inMe,
     constraints: constraints,
     sheetAnimationStyle: sheetAnimationStyle,
   ));

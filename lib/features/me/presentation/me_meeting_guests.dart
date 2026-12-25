@@ -7,10 +7,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/ui/app_sheet.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/debouncer.dart';
 import '../../../core/ui/form_kit.dart';
-import '../../../core/ui/open_modal.dart';
+import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/me_kit/me_entry.dart';
+import '../../../core/ui/me_kit/me_face.dart';
+import '../../../core/ui/me_kit/me_peek.dart';
+import '../../../core/ui/me_kit/me_says.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../domain/me_meeting.dart';
 import '../providers/me_calendar_providers.dart';
 
@@ -54,8 +60,9 @@ class MeMeetingGuests extends ConsumerWidget {
           onPressed: guests.length >= meMeetingMaxGuests
               ? null
               : () async {
-                  final picked = await showAppDialog<MeMeetingPerson>(
+                  final picked = await showAppSheet<MeMeetingPerson>(
                     context: context,
+                    isScrollControlled: true,
                     builder: (_) => MeMeetingGuestSearch(chosen: {for (final g in guests) g.id}),
                   );
                   if (picked != null) onChanged([...guests, picked]);
@@ -95,14 +102,16 @@ class _MeMeetingGuestSearchState extends ConsumerState<MeMeetingGuestSearch> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return AlertDialog(
-      title: Text(l10n.meMeetingAddGuests),
-      content: SizedBox(
-        width: double.maxFinite,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            AppTextField(
+    return MeSheet(
+      title: l10n.meMeetingAddGuests,
+      closeKey: const ValueKey('me-meeting-guest-search-close'),
+      fills: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(MeSpace.s4, MeSpace.s2, MeSpace.s4, MeSpace.s2),
+            child: AppTextField(
               key: const ValueKey('me-meeting-guest-query'),
               controller: _query,
               label: l10n.meMeetingGuestSearch,
@@ -114,43 +123,43 @@ class _MeMeetingGuestSearchState extends ConsumerState<MeMeetingGuestSearch> {
                 });
               },
             ),
-            const FormGap.small(),
-            Flexible(
-              child: FutureBuilder<List<MeMeetingPerson>>(
-                future: _people,
-                builder: (context, read) {
-                  if (read.error case final error?) {
-                    return ReadFailureBanner(error: error, onRetry: () => setState(() { _people = _read(); }));
-                  }
-                  final people = [for (final p in read.data ?? const <MeMeetingPerson>[]) if (!widget.chosen.contains(p.id)) p];
-                  if (read.connectionState != ConnectionState.done) return const LinearProgressIndicator();
-                  if (people.isEmpty) return Text(l10n.meMeetingNoOneToInvite, key: const ValueKey('me-meeting-no-one'));
+          ),
+          Expanded(
+            child: FutureBuilder<List<MeMeetingPerson>>(
+              future: _people,
+              builder: (context, read) {
+                if (read.error case final error?) {
                   return ListView(
-                    shrinkWrap: true,
-                    children: [
-                      for (final p in people)
-                        ListTile(
-                          key: ValueKey('me-meeting-invite-${p.id}'),
-                          title: Text(p.name),
-                          // #5223 -- the businesses shared with them: two namesakes are told apart, seen and read out
-                          subtitle: p.spaces.isEmpty ? null : Text(p.spaces.join(', ')),
-                          onTap: () => Navigator.of(context).pop(p),
-                        ),
-                    ],
+                    children: [ReadFailureBanner(error: error, onRetry: () => setState(() { _people = _read(); }))],
                   );
-                },
-              ),
+                }
+                if (read.connectionState != ConnectionState.done) return const LoadingView();
+                final people = [for (final p in read.data ?? const <MeMeetingPerson>[]) if (!widget.chosen.contains(p.id)) p];
+                if (people.isEmpty) {
+                  return MeNothing(
+                    key: const ValueKey('me-meeting-no-one'),
+                    icon: Icons.person_search_outlined,
+                    text: l10n.meMeetingNoOneToInvite,
+                  );
+                }
+                return ListView(
+                  children: [
+                    for (final p in people)
+                      MeEntry(
+                        key: ValueKey('me-meeting-invite-${p.id}'),
+                        title: p.name,
+                        face: MeFace.person(p.name),
+                        // #5223 -- the businesses shared with them: two namesakes are told apart, seen and read out
+                        lines: [if (p.spaces.isNotEmpty) Text(p.spaces.join(', '))],
+                        onTap: () => Navigator.of(context).pop(p),
+                      ),
+                  ],
+                );
+              },
             ),
-          ],
-        ),
+          ),
+        ],
       ),
-      actions: [
-        TextButton(
-          key: const ValueKey('me-meeting-guest-search-close'),
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(MaterialLocalizations.of(context).closeButtonLabel),
-        ),
-      ],
     );
   }
 }

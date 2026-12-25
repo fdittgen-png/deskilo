@@ -36,6 +36,7 @@ import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../core/ui/row_sign.dart';
+import '../../../../core/ui/settings_dialog.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/presentation/widgets/badge_pin_tile.dart';
 import '../../../mcp/presentation/widgets/mcp_settings_tiles.dart';

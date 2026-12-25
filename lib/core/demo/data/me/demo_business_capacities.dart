@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// Which businesses know the Demo's visitor, read from what the Demo already holds: the memberships of the persona, the
-// engagements of the practitioner that member is, and the billing accesses it accepted. No business is built for it: a
-// membership stands in the list of spaces, an engagement and an access in their own seeds.
+// Which businesses the Demo's visitor is related to and which know them, read from what the Demo already holds: the
+// memberships of the persona, the engagements of the practitioner that member is, and the billing accesses it accepted. No
+// business is built for it: a membership stands in the list of spaces, an engagement and an access in their own seeds.
 import '../../../text/collation.dart';
 import '../../dataset/demo_dataset_domain.dart' show Member, MemberStatus;
 import '../../demo_fixture.dart';
+import '../../demo_space_routing.dart' show kDemoInstallationId;
 import '../../demo_spaces.dart';
 import '../../seed/demo_session_seed.dart' show demoEngagementDays;
 import 'demo_me_domain.dart';
@@ -43,6 +44,34 @@ List<KnowingBusiness> demoKnowingBusinesses(DemoFixture fixture, {Set<String> le
       ),
   ];
   return businesses..sort((a, b) => compareNames(a.name ?? '', b.name ?? ''));
+}
+
+/// The businesses the persona of [fixture] belongs to now or has asked to join, as their personal home names them. A business
+/// of [left] was left during the visit.
+List<PersonalWorkspaceRef> demoWorkspaceRefs(DemoFixture fixture, {Set<String> left = const {}}) {
+  final me = fixture.profiles.myUserId, home = fixture.workspaces;
+  final mine = {
+    for (final m in [home.myMember, ...home.extraMyMemberships])
+      if (m.userId == me && !m.isKiosk) m.workspaceId: m,
+  };
+  return [
+    // the one list holds the row of every business the persona is related to
+    for (final w in home.workspaces.toList()..sort((a, b) => a.id.compareTo(b.id)))
+      PersonalWorkspaceRef(
+        networkId: '$kDemoInstallationId:${w.id}',
+        hostedHere: true,
+        freshness: RefFreshness.local,
+        status: left.contains(w.id)
+            ? RefStatus.exited
+            : switch (mine[w.id]?.status) {
+                MemberStatus.paused => RefStatus.paused,
+                MemberStatus.pending => RefStatus.pending,
+                MemberStatus.exited => RefStatus.exited,
+                MemberStatus.active || null => RefStatus.active,
+              },
+        label: w.name,
+      ),
+  ];
 }
 
 /// The accesses to invoices the persona accepted and still holds, by business and then by the day they were accepted.

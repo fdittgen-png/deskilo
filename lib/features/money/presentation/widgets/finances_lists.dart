@@ -13,6 +13,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/me_kit/me_entry.dart';
+import '../../../../core/ui/me_kit/me_page.dart';
 import '../../../../core/ui/me_kit/me_says.dart';
 import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../domain/account_activity.dart';
@@ -40,7 +41,7 @@ class FinancesList extends StatelessWidget {
     onRefresh: onRefresh,
     child: ListView(
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.only(bottom: MeSpace.s8),
+      padding: MePage.listPadding(context),
       children: [...children, FinancesCoverage(overview: overview)],
     ),
   );

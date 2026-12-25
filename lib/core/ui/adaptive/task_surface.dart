@@ -74,7 +74,7 @@ abstract final class TaskSurfaceMetrics {
 
   /// The scrim over the page beside a side panel: light, the page stays
   /// readable.
-  static const Color sidePanelScrim = Color(0x1F000000);
+  static const Color sidePanelScrim = MeTokens.veil;
 
   /// The scrim under a sheet or a dialog (the framework's own).
   static const Color modalScrim = Colors.black54;

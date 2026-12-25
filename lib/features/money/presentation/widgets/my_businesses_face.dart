@@ -11,6 +11,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/me_kit/me_card.dart';
 import '../../../../core/ui/me_kit/me_columns.dart';
+import '../../../../core/ui/me_kit/me_page.dart';
 import '../../../../core/ui/me_kit/me_says.dart';
 import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../domain/business_payables.dart';
@@ -47,7 +48,7 @@ class MyBusinessesFace extends StatelessWidget {
     final l10n = context.l10n;
     return ListView(
       key: const ValueKey('my-businesses-face'),
-      padding: const EdgeInsets.only(bottom: MeSpace.s8),
+      padding: MePage.listPadding(context),
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(MeSpace.s4, MeSpace.s2, MeSpace.s4, 0),

@@ -160,7 +160,7 @@ class _MessengerState extends ConsumerState<AccountMessengerScreen> {
         ),
       ],
       child: ListView(
-        padding: const EdgeInsets.only(bottom: MeSpace.s6),
+        padding: MePage.listPadding(context),
         children: [
           // whoever was searched for stands before everybody one could write to
           if (_query.isNotEmpty)

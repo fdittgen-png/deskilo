@@ -2,5 +2,6 @@
   "@@locale": "es",
   "meGroupProfile": "Mi perfil",
   "meGroupWorkspaces": "Mis lugares",
-  "meGroupInstallations": "Instalaciones conectadas"
+  "meGroupInstallations": "Instalaciones conectadas",
+  "meGroupConnections": "Conexiones"
 }

@@ -13,8 +13,12 @@ import '../../../core/ui/me_kit/me_entry.dart';
 import '../../../core/ui/me_kit/me_face.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../workspace/domain/member.dart';
+import '../../workspace/presentation/member_labels.dart';
+import '../../workspace/providers/workspace_providers.dart';
 import '../application/personal_spaces_view.dart';
 import '../domain/personal_workspace_refs.dart';
+import '../providers/space_attention_provider.dart';
 import 'me_place.dart';
 
 class PersonalSpaceCompactRow extends ConsumerWidget {
@@ -22,13 +26,13 @@ class PersonalSpaceCompactRow extends ConsumerWidget {
 
   final PersonalSpaceRow row;
 
-  /// Where the person stands, in plain words.
-  static String stand(AppLocalizations l10n, PersonalSpaceEntry entry) {
+  /// Where the person stands, in plain words: their role there once [member] is read.
+  static String stand(AppLocalizations l10n, PersonalSpaceEntry entry, Member? member) {
     final ref = entry.ref;
     if (ref.freshness == RefFreshness.unavailable) return l10n.meRefUnverified;
     return switch (ref.status) {
       RefStatus.pending => l10n.mePlaceRequestSent,
-      RefStatus.active => l10n.mePlaceMember,
+      RefStatus.active => member == null ? l10n.mePlaceMember : memberRoleLabel(l10n, member),
       _ => l10n.meRefNoRelationship,
     };
   }
@@ -43,6 +47,9 @@ class PersonalSpaceCompactRow extends ConsumerWidget {
     final open = entry.action == PersonalSpaceAction.open && local != null;
     final pending = entry.action == PersonalSpaceAction.requestStatus;
     final hue = MeTokens.of(context).sourceHueOf(id);
+    final memberships = ref.watch(myMembershipsProvider).value ?? const <Member>[]; // empty-ok: "Member" until the role is read
+    final member = memberships.where((m) => m.workspaceId == local?.id).firstOrNull;
+    final waiting = ref.watch(spaceAttentionCountsProvider.select((counts) => counts[local?.id] ?? 0));
     return KeyedSubtree(
       key: ValueKey('my-space-$id'),
       child: MeEntry(
@@ -51,7 +58,8 @@ class PersonalSpaceCompactRow extends ConsumerWidget {
         hue: hue,
         standing: pending ? MeStanding.waiting : MeStanding.settled,
         face: MeFace.business(name, hue: hue),
-        lines: [Text(stand(l10n, entry))],
+        corner: waiting == 0 ? null : PlaceWaiting(key: ValueKey('my-space-waiting-$id'), waiting),
+        lines: [Text(stand(l10n, entry, member))],
         // the test side of a business is entered, never booked from here
         button: open && !entry.isTest
             ? FilledButton.tonal(

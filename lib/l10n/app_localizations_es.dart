@@ -32214,6 +32214,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get meGroupAdd => 'Nuevo grupo';
 
   @override
+  String get meGroupConnections => 'Conexiones';
+
+  @override
   String get meGroupDelete => 'Eliminar grupo';
 
   @override

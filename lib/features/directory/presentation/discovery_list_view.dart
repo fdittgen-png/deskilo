@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/me_kit/me_columns.dart';
+import '../../../core/ui/me_kit/me_page.dart';
 import '../../../core/ui/me_kit/me_says.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../core/ui/motion.dart';
@@ -313,7 +314,7 @@ class _DiscoveryListState extends ConsumerState<DiscoveryListView> {
         : order.indexOf('${widget.selected!.source}/${widget.selected!.id}');
     return ListView(
       controller: _scroll,
-      padding: const EdgeInsets.only(bottom: MeSpace.s8),
+      padding: MePage.listPadding(context),
       children: [
         if (shown == 0) _nothing(savedOnly: kept.only),
         for (final s in results.sources) ...[

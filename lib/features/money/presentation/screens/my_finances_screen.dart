@@ -38,7 +38,7 @@ import '../finance_paying.dart';
 import '../my_finances_open.dart';
 import '../own_finance_export.dart';
 import '../widgets/billed_section.dart';
-import '../widgets/billing_access_accept_dialog.dart';
+import '../widgets/billing_access_accept_sheet.dart';
 import '../widgets/business_detail_sheet.dart';
 import '../widgets/finance_selection_bar.dart';
 import '../widgets/finances_lists.dart';
@@ -194,7 +194,7 @@ class _MyFinancesState extends ConsumerState<MyFinancesScreen> with FinancePayin
   }
 
   Future<void> _enterCode() async {
-    final accepted = await showBillingAccessAcceptDialog(context, commands: ref.read(billingAccessCommandProvider));
+    final accepted = await showBillingAccessAccept(context, commands: ref.read(billingAccessCommandProvider));
     if (accepted && mounted) ref.invalidate(financeOverviewProvider);
   }
 
@@ -239,7 +239,7 @@ class _MyFinancesState extends ConsumerState<MyFinancesScreen> with FinancePayin
         if (shown == FinancesShown.payments) FinancesPayments.refresh(ref),
       ]),
       children: [
-        if (group != null) InvoiceGroupHeader(view: group, onDeleted: () => setState(() => _groupId = null)),
+        if (group != null) InvoiceGroupHeader(view: group, hides: !roomy, onDeleted: () => setState(() => _groupId = null)),
         ...switch (shown) {
           FinancesShown.outstanding => [
             if (!roomy && FinancesOwedSummary.says(mine)) FinancesOwedSummary(data: mine, now: now, hides: true),

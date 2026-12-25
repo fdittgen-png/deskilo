@@ -139,9 +139,12 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
       };
 
   /// The page, with what the dock says where there is room for one: the door to the other pages, the Personal badge and
-  /// the person's avatar stand in the page's own head on a phone.
+  /// the person's avatar stand in the page's own head on a phone. Where all of Me was opened over a business's page, as its
+  /// alerts open the messages, the way back there stands before the name.
   Widget _page(PersonalLayout layout, {required bool docked, required List<MeAvatarEntry> menu}) => MePageScope(
-        start: layout == PersonalLayout.menu
+        start: ModalRoute.of(context)?.impliesAppBarDismissal ?? false
+            ? BackButton(key: const ValueKey('me-shell-back'), onPressed: () => context.pop())
+            : layout == PersonalLayout.menu
             ? IconButton(
                 key: const ValueKey('me-open-menu'),
                 tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,

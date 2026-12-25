@@ -3,6 +3,9 @@
 // What opens over a page of Me (docs/design/ME_DESIGN_LANGUAGE.md §4): at the desk a white panel at the end edge, on a
 // phone a sheet from below, whatever asked for it. It has a name and a way to put it away, and a task asks before it loses
 // what was typed.
+import 'dart:async';
+
+import 'package:deskilo/core/ui/adaptive/task_surface.dart';
 import 'package:deskilo/core/ui/app_date_picker.dart';
 import 'package:deskilo/core/ui/app_sheet.dart';
 import 'package:deskilo/core/ui/kit/copy_value.dart';
@@ -56,6 +59,52 @@ void main() {
       expect(find.byType(MeSheet), findsNothing);
     });
   }
+
+  testWidgets('what a panel opens covers it: as wide, and nothing more is laid over the page', (tester) async {
+    Color? over() => tester.widgetList<ModalBarrier>(find.byType(ModalBarrier)).last.color;
+    late BuildContext form;
+    await pumpInMe(
+      tester,
+      width: 1440,
+      height: 900,
+      opener(
+        'ask',
+        (context) => showTask<void>(
+          context,
+          size: TaskSize.standard,
+          builder: (_) => Builder(
+            builder: (inside) {
+              form = inside;
+              return const Text('the form');
+            },
+          ),
+        ),
+      ),
+    );
+    await _ask(tester);
+    final under = tester.getRect(find.byType(MeSidePanel));
+    expect(over(), MeTokens.veil);
+    unawaited(showAppSheet<int>(context: form, builder: (_) => _content));
+    await tester.pumpAndSettle();
+    expect(tester.getRect(find.byType(MeSidePanel).last), under);
+    expect(over(), isNull);
+  });
+
+  testWidgets('on a phone a sheet lies over the bar at the foot of the page', (tester) async {
+    await pumpInMe(
+      tester,
+      Scaffold(
+        bottomNavigationBar: const SizedBox(height: 60, child: Text('the bar')),
+        body: Navigator(
+          onGenerateRoute: (_) => MaterialPageRoute<void>(
+            builder: (_) => opener('ask', (context) => showAppSheet<int>(context: context, builder: (_) => _content)),
+          ),
+        ),
+      ),
+    );
+    await _ask(tester);
+    expect(tester.getRect(find.byType(MeSheet)).bottom, 800);
+  });
 
   testWidgets('under less motion the panel is there at once', (tester) async {
     await pumpInMe(tester, width: 1440, reduced: true, opener('ask', (context) => MePeek.show<int>(context, builder: (_) => _content)));

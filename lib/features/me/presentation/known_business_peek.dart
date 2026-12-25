@@ -13,6 +13,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/me_kit/me_entry.dart';
 import '../../../core/ui/me_kit/me_face.dart';
 import '../../../core/ui/me_kit/me_peek.dart';
 import '../../../core/ui/me_kit/me_says.dart';
@@ -203,7 +204,8 @@ class _LeaveAct extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    return TextButton(
+    return MeLineAct(
+      l10n.meLeaveAction,
       key: const ValueKey('known-business-leave'),
       onPressed: current
           ? () => unawaited(
@@ -217,7 +219,6 @@ class _LeaveAct extends ConsumerWidget {
               ),
             )
           : null,
-      child: Text(l10n.meLeaveAction),
     );
   }
 }
@@ -253,12 +254,12 @@ class _EndBillingAct extends ConsumerWidget {
     // Both lists come in the order the accesses were accepted. While they do not match, one of them is older than the
     // other: no access is ended by guess.
     final grant = grants.length == standing.length ? grants[index] : null;
-    return TextButton(
+    return MeLineAct(
+      context.l10n.meEndBillingAction,
       key: ValueKey('known-business-end-billing-$index'),
       onPressed: current && refs.isCurrent && grant != null
           ? () => unawaited(EndingActs(ref).endBilling(context, business: business, grant: grant))
           : null,
-      child: Text(context.l10n.meEndBillingAction),
     );
   }
 }
@@ -301,7 +302,8 @@ class _ChosenFor extends ConsumerWidget {
           _line(
             visibilityFieldIcon(field),
             visibilityFieldLabel(l10n, field),
-            act: TextButton(
+            act: MeLineAct(
+              l10n.meTakeOutAction,
               key: ValueKey('known-business-take-out-${field.wire}'),
               onPressed: read.isCurrent
                   ? () => unawaited(
@@ -313,7 +315,6 @@ class _ChosenFor extends ConsumerWidget {
                       ),
                     )
                   : null,
-              child: Text(l10n.meTakeOutAction),
             ),
           ),
       ],

@@ -10,6 +10,7 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/kit/row_menu.dart';
 import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../../../core/ui/private_value.dart';
@@ -129,15 +130,17 @@ class _Floating extends StatelessWidget {
     final t = MeTokens.of(context);
     return SafeArea(
       top: false,
-      child: Container(
-        margin: const EdgeInsets.fromLTRB(MeSpace.s2, MeSpace.s1, MeSpace.s2, MeSpace.s2),
-        decoration: BoxDecoration(
-          color: t.surface,
-          borderRadius: MeRadius.cardAll,
-          boxShadow: MeElevation.e2(t),
-          border: t.isDark ? Border.all(color: t.decorativeBorder) : null,
+      child: NoticesRiseAbove(
+        child: Container(
+          margin: const EdgeInsets.fromLTRB(MeSpace.s2, MeSpace.s1, MeSpace.s2, MeSpace.s2),
+          decoration: BoxDecoration(
+            color: t.surface,
+            borderRadius: MeRadius.cardAll,
+            boxShadow: MeElevation.e2(t),
+            border: t.isDark ? Border.all(color: t.decorativeBorder) : null,
+          ),
+          child: Material(type: MaterialType.transparency, child: child),
         ),
-        child: Material(type: MaterialType.transparency, child: child),
       ),
     );
   }

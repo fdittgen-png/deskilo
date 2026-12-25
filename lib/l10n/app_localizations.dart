@@ -49646,6 +49646,12 @@ abstract class AppLocalizations {
   /// **'New group'**
   String get meGroupAdd;
 
+  /// Heading of the account page: the servers the person is connected to, and the assistants that may act for them
+  ///
+  /// In en, this message translates to:
+  /// **'Connections'**
+  String get meGroupConnections;
+
   /// Shown as a text in me spaces chrome (me).
   ///
   /// In en, this message translates to:

@@ -82,7 +82,7 @@ class _CreateGroupState extends ConsumerState<CreateGroupScreen> {
       title: l10n.meGroupAdd,
       face: const MeFace.group(),
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(MeSpace.s4, MeSpace.s2, MeSpace.s4, MeSpace.s6),
+        padding: const EdgeInsets.fromLTRB(MeSpace.s4, MeSpace.s2, MeSpace.s4, 0) + MePage.listPadding(context),
         children: [
           Align(
             alignment: AlignmentDirectional.topStart,

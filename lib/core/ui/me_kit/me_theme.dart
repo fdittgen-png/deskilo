@@ -13,6 +13,8 @@ import 'me_tokens.dart';
 ThemeData meThemeFrom(ThemeData base) {
   final t = MeTokens.forBrightness(base.brightness);
   final derived = personalThemeFrom(base, tokens: t.personal), text = derived.textTheme;
+  // a line of a business's page passes into Me while the page leaves: only styles that are complete can pass into each other
+  final whole = derived.typography.englishLike.merge(text);
   const pill = StadiumBorder();
   WidgetStateProperty<T> chosen<T>(T on, T off) =>
       WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? on : off);
@@ -71,8 +73,8 @@ ThemeData meThemeFrom(ThemeData base) {
     // a line of a list: rounded where it is pointed at, its second line quiet
     listTileTheme: derived.listTileTheme.copyWith(
       shape: const RoundedRectangleBorder(borderRadius: MeRadius.entryAll),
-      titleTextStyle: text.bodyLarge?.copyWith(color: t.text),
-      subtitleTextStyle: text.bodySmall?.copyWith(color: t.secondaryText),
+      titleTextStyle: whole.bodyLarge?.copyWith(color: t.text),
+      subtitleTextStyle: whole.bodySmall?.copyWith(color: t.secondaryText),
     ),
     // what stands behind a line opens under it, with no rule around the two
     expansionTileTheme: ExpansionTileThemeData(
@@ -112,6 +114,8 @@ ThemeData meThemeFrom(ThemeData base) {
       backgroundColor: t.surface,
       shape: const RoundedRectangleBorder(borderRadius: MeRadius.panelAll),
     ),
+    // what is said and done over the days of a period
+    datePickerTheme: derived.datePickerTheme.copyWith(rangePickerHeaderForegroundColor: t.accent),
     bottomSheetTheme: derived.bottomSheetTheme.copyWith(
       backgroundColor: t.surface,
       modalBackgroundColor: t.surface,

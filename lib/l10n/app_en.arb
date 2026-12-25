@@ -42511,6 +42511,10 @@
   "@meGroupAdd": {
     "description": "Shown as a title in me spaces list (me), and 1 other place."
   },
+  "meGroupConnections": "Connections",
+  "@meGroupConnections": {
+    "description": "Heading of the account page: the servers the person is connected to, and the assistants that may act for them"
+  },
   "meGroupDelete": "Delete group",
   "@meGroupDelete": {
     "description": "Shown as a text in me spaces chrome (me)."

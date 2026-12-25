@@ -129,6 +129,10 @@ class MePage extends StatelessWidget {
   final bool reading;
   final Widget child;
 
+  /// What a list of a page keeps free below its last thing: a phone's page runs on under the bar at its end.
+  static EdgeInsets listPadding(BuildContext context) =>
+      EdgeInsets.only(bottom: MeSpace.s8 + MediaQuery.paddingOf(context).bottom);
+
   @override
   Widget build(BuildContext context) {
     final t = MeTokens.of(context);

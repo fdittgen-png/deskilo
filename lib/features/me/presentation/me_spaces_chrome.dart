@@ -122,6 +122,8 @@ class MeGroupHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n, t = MeTokens.of(context);
+    // a heading's words stand a little under its middle: what stands beside them goes down with them
+    Widget beside(Widget button) => Padding(padding: const EdgeInsets.only(top: MeSpace.s1), child: button);
     return Row(
       children: [
         Expanded(
@@ -162,32 +164,36 @@ class MeGroupHeader extends StatelessWidget {
           ),
         ),
         if (onOverview case final open?)
-          TextButton(
-            key: ValueKey('me-group-overview-$id'),
-            onPressed: open,
-            child: Text(l10n.organisationOverviewTitle),
+          beside(
+            TextButton(
+              key: ValueKey('me-group-overview-$id'),
+              onPressed: open,
+              child: Text(l10n.organisationOverviewTitle),
+            ),
           ),
         if (own)
-          MeMenuButton<_GroupAction>(
-            key: ValueKey('me-group-menu-$id'),
-            tooltip: l10n.spaceOptions(title),
-            icon: Icons.more_horiz_rounded,
-            onSelected: (v) => switch (v) {
-              _GroupAction.rename => onRename(),
-              _GroupAction.delete => onDelete(),
-            },
-            entries: [
-              MeMenuEntry(
-                key: ValueKey('me-group-rename-$id'),
-                value: _GroupAction.rename,
-                child: Text(l10n.meGroupRename),
-              ),
-              MeMenuEntry(
-                key: ValueKey('me-group-delete-$id'),
-                value: _GroupAction.delete,
-                child: Text(l10n.meGroupDelete),
-              ),
-            ],
+          beside(
+            MeMenuButton<_GroupAction>(
+              key: ValueKey('me-group-menu-$id'),
+              tooltip: l10n.spaceOptions(title),
+              icon: Icons.more_horiz_rounded,
+              onSelected: (v) => switch (v) {
+                _GroupAction.rename => onRename(),
+                _GroupAction.delete => onDelete(),
+              },
+              entries: [
+                MeMenuEntry(
+                  key: ValueKey('me-group-rename-$id'),
+                  value: _GroupAction.rename,
+                  child: Text(l10n.meGroupRename),
+                ),
+                MeMenuEntry(
+                  key: ValueKey('me-group-delete-$id'),
+                  value: _GroupAction.delete,
+                  child: Text(l10n.meGroupDelete),
+                ),
+              ],
+            ),
           ),
       ],
     );

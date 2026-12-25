@@ -101,7 +101,7 @@ class _MeAccountPageState extends ConsumerState<MeAccountPage> {
       _Part.profile => l10n.uxProfileSection,
       _Part.seen => l10n.visibilityTitle,
       _Part.preferences => l10n.uxPreferencesSection,
-      _Part.installations => l10n.meGroupInstallations,
+      _Part.installations => l10n.meGroupConnections,
       _Part.help => l10n.helpTitle,
     };
   }
@@ -126,7 +126,7 @@ class _MeAccountPageState extends ConsumerState<MeAccountPage> {
         _Door(
           'me-servers',
           Icons.dns_outlined,
-          l10n.meWhereSpacesLive,
+          l10n.portalConnections,
           onTap: () => context.push('/connections'),
         ),
         ...rows(AccountTileGroup.installations),
@@ -150,7 +150,7 @@ class _MeAccountPageState extends ConsumerState<MeAccountPage> {
       onNotification: _follow,
       child: SingleChildScrollView(
         key: const ValueKey('me-account-list'),
-        padding: const EdgeInsets.only(bottom: MeSpace.s6),
+        padding: MePage.listPadding(context),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

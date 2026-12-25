@@ -15,6 +15,7 @@ import 'package:deskilo/core/demo/data/my_reservations_repository.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/seed/demo_course_features.dart';
+import 'package:deskilo/core/ui/app_durations.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
 import 'package:deskilo/features/sessions/providers/my_sessions_providers.dart';
@@ -92,6 +93,9 @@ void main() {
       expect(saved.values.single, contains('LOCATION:${business.name}'));
       expect(saved.values.single, contains('SUMMARY:Barre'));
       expect(_key('class-booked'), findsNothing);
+      // the notice that it was saved stands over the last class of the list for a moment
+      await tester.pump(AppDurations.notice);
+      await tester.pumpAndSettle();
 
       await _tap(tester, _key(demoFreeClass));
       expect(_key('class-offer-calendar'), findsOneWidget, reason: 'a booked class can still be added to a calendar');

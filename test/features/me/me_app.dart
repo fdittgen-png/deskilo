@@ -8,6 +8,7 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/backend/connected_installations.dart';
 import 'package:deskilo/core/backend/secondary_federation.dart';
 import 'package:deskilo/core/demo/data/account_activity_repository.dart';
+import 'package:deskilo/core/demo/data/fake_organisation_repository.dart';
 import 'package:deskilo/core/demo/data/personal_preferences_repository.dart';
 import 'package:deskilo/core/demo/data/public_directory_repository.dart';
 import 'package:deskilo/core/i18n/format_prefs.dart';
@@ -63,6 +64,7 @@ Future<GoRouter> pumpMeApp(
   FakeAuthRepository? auth,
   FakeMeRepository? me,
   FakeLinkedMeRepository? linkedMe,
+  FakeOrganisationRepository? organisations,
   FakePersonalPreferencesRepository? preferences,
   FakeDirectoryRepository? directory,
   FakeAccountActivityRepository? accountActivity,
@@ -93,6 +95,7 @@ Future<GoRouter> pumpMeApp(
             auth: auth,
             me: me,
             linkedMe: linkedMe,
+            organisations: organisations,
             personalPreferences: preferences,
             directory: directory,
             accountActivity: accountActivity,

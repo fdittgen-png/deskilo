@@ -15,14 +15,18 @@ import '../../../../core/ui/me_kit/me_card.dart';
 import '../../../../core/ui/me_kit/me_face.dart';
 import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../../../core/ui/open_modal.dart';
+import '../../../../core/ui/private_value.dart';
 import '../../domain/invoice_groups.dart';
 import '../../providers/invoice_group_providers.dart';
 import 'invoice_group_rename.dart';
 
 class InvoiceGroupHeader extends ConsumerWidget {
-  const InvoiceGroupHeader({super.key, required this.view, required this.onDeleted});
+  const InvoiceGroupHeader({super.key, required this.view, required this.onDeleted, this.hides = false});
 
   final InvoiceGroupView view;
+
+  /// Whether what they come to waits until it is asked for, as the amounts of the list do on a phone.
+  final bool hides;
   final VoidCallback onDeleted;
 
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
@@ -74,10 +78,11 @@ class InvoiceGroupHeader extends ConsumerWidget {
     final l10n = context.l10n, t = MeTokens.of(context), text = Theme.of(context).textTheme;
     final format = personalFormatOf(context);
     final quiet = text.bodySmall?.copyWith(color: t.secondaryText);
-    final totals = [
-      for (final (currency, cents) in view.totals)
-        format.moneyNamed(currency).formatMinor(cents),
-    ].join(' · ');
+    final total = Text(
+      [for (final (currency, cents) in view.totals) format.moneyNamed(currency).formatMinor(cents)].join(' · '),
+      key: const ValueKey('finances-group-totals'),
+      style: text.titleLarge?.copyWith(color: t.text).meDisplay,
+    );
     return Padding(
       key: const ValueKey('finances-group-header'),
       padding: const EdgeInsets.fromLTRB(MeSpace.s4, MeSpace.s2, MeSpace.s4, 0),
@@ -116,13 +121,22 @@ class InvoiceGroupHeader extends ConsumerWidget {
                 ),
               ],
             ),
-            if (totals.isNotEmpty) ...[
+            if (view.totals.isNotEmpty) ...[
               const SizedBox(height: MeSpace.s2),
-              Text(
-                totals,
-                key: const ValueKey('finances-group-totals'),
-                style: text.titleLarge?.copyWith(color: t.text).meDisplay,
-              ),
+              if (hides)
+                PrivateValue(
+                  revealKey: const ValueKey('finances-group-totals-reveal'),
+                  maskedText: [
+                    for (final (currency, _) in view.totals) l10n.financesAmountMasked(currency),
+                  ].join(' · '),
+                  hiddenLabel: l10n.financesAmountHidden,
+                  showLabel: l10n.financesShowAmount,
+                  hideLabel: l10n.financesHideAmount,
+                  inLine: true,
+                  child: total,
+                )
+              else
+                total,
             ],
             if (view.unreadable.isNotEmpty) ...[
               const SizedBox(height: MeSpace.s2),

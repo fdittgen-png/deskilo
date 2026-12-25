@@ -91,6 +91,8 @@ class BoardTools extends StatelessWidget {
           ),
         if (behind.isNotEmpty)
           MenuAnchor(
+            // no wider than the window: a long name goes on in a second line
+            crossAxisUnconstrained: false,
             menuChildren: [
               for (final (i, tool) in behind.indexed)
                 MenuItemButton(

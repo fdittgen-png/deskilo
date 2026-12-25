@@ -193,7 +193,7 @@ class _InboxList extends ConsumerWidget {
       onRefresh: () async => ref.invalidate(messengerInboxProvider),
       child: ListView.builder(
         key: const ValueKey('unified-inbox-list'),
-        padding: EdgeInsets.only(bottom: MeSpace.s6 + MediaQuery.paddingOf(context).bottom),
+        padding: MePage.listPadding(context),
         itemCount: before.length + lines.length + after.length,
         itemBuilder: (context, index) {
           if (index < before.length) return before[index];

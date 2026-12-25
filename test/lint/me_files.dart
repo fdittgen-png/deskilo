@@ -45,6 +45,7 @@ const List<String> meHanded = [
   'lib/features/money/presentation/own_finance_export.dart',
   'lib/features/money/presentation/screens/my_finances_screen.dart',
   'lib/features/money/presentation/widgets/billed_section.dart',
+  'lib/features/money/presentation/widgets/billing_access_accept_sheet.dart',
   'lib/features/money/presentation/widgets/business_detail_sheet.dart',
   'lib/features/money/presentation/widgets/finance_claim_state.dart',
   'lib/features/money/presentation/widgets/finance_continue_payment.dart',

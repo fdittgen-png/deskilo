@@ -55,6 +55,8 @@ class MeMenu<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final first = entries.where((entry) => entry.enabled).firstOrNull;
     return MenuAnchor(
+      // no wider than the window: a long name goes on in a second line
+      crossAxisUnconstrained: false,
       menuChildren: [
         if (note case final fact?)
           Padding(

@@ -157,8 +157,9 @@ class _WaitingRowState extends ConsumerState<_WaitingRow> {
         ),
         MeStandingWords(status, standing: MeStanding.waiting),
       ],
-      button: Row(
-        mainAxisSize: MainAxisSize.min,
+      // one under the other where large letters leave no room for both
+      button: Wrap(
+        alignment: WrapAlignment.end,
         children: [
           TextButton(
             key: ValueKey('me-waiting-give-up-$key'),

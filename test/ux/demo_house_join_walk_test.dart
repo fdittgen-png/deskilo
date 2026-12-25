@@ -2,19 +2,20 @@
 //
 // #4008 — through the Demo's own screens: once Ada has added the house in
 // Kraków, Bruno, a member of the organisation's other houses, finds it under
-// the organisation on Me and asks to join it, after one question that says
+// the organisation on My places and asks to join it, after one question that says
 // what joining means. The house decides: the request waits for it. Where the
 // house welcomes the organisation's members, he is a member at once and it
 // is one of his businesses. Ada sets her house's welcome in Settings ›
 // Organisation.
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
+import 'package:deskilo/core/demo/demo_space_routing.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-import '../helpers/screens/demo_journeys.dart' show pumpDemo;
+import '../helpers/screens/demo_journeys.dart' show openPlace, pumpDemo;
 import '../helpers/settings_sections.dart';
 import '../helpers/shell_bar.dart';
 
@@ -32,8 +33,8 @@ Future<void> _tap(WidgetTester tester, Finder target) async {
   await _settle(tester);
 }
 
-Future<void> _openMe(WidgetTester tester) async {
-  GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/me');
+Future<void> _openMyPlaces(WidgetTester tester) async {
+  GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/me/spaces');
   await _settle(tester);
 }
 
@@ -49,7 +50,7 @@ void main() {
         openHub: false,
       );
       journey.fixture.revealHouse();
-      await _openMe(tester);
+      await _openMyPlaces(tester);
       final section = find.byKey(
         const ValueKey('me-other-houses-$_organisation'),
         skipOffstage: false,
@@ -82,14 +83,16 @@ void main() {
         house.memberOf(journey.fixture.actor.memberId)?.status,
         MemberStatus.pending,
       );
+      final place = find.byKey(
+        const ValueKey('my-space-$kDemoInstallationId:$demoHouseSpaceId'),
+        skipOffstage: false,
+      );
       expect(
-        find.byKey(
-          const ValueKey('house-join-asked-$demoHouseSpaceId'),
-          skipOffstage: false,
-        ),
+        find.descendant(of: place, matching: find.textContaining('Request sent'), skipOffstage: false),
         findsOneWidget,
         reason: 'the request, waiting for the house',
       );
+      expect(section, findsNothing, reason: 'it is asked once and stands there once');
     },
   );
 
@@ -102,7 +105,7 @@ void main() {
     journey.fixture
       ..revealHouse()
       ..houseWelcomes.add(demoHouseSpaceId);
-    await _openMe(tester);
+    await _openMyPlaces(tester);
     expect(
       find.descendant(
         of: find.byKey(
@@ -136,10 +139,7 @@ void main() {
       reason: 'no longer a house to ask',
     );
     expect(
-      find.byKey(
-        const ValueKey('me-space-pair-$demoHouseSpaceId'),
-        skipOffstage: false,
-      ),
+      openPlace(demoHouseSpaceId),
       findsOneWidget,
       reason: 'the house is one of his businesses now',
     );

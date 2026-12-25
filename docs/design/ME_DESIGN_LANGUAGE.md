@@ -96,7 +96,9 @@ A line that is not needed is left out; none is moved. A thin line under the head
 
 ### The panel
 
-What opens over a page opens in the same place: at the desk as a white panel at the end edge, 380 wide, with the page in sight beside it; below 840 as a sheet from below. The content is a `MeSheet` and never decides which. A question ("Cancel this reservation?") is a dialog in the middle, no wider than 480.
+What opens over a page opens in the same place: at the desk as a white panel at the end edge, 380 wide, with the page in sight beside it; below 840 as a sheet from below. The content is a `MeSheet` and never decides which.
+
+A dialog in the middle, no wider than 480, asks **one** thing: a question with its two answers ("Cancel this reservation?"), or one name (a group's). A choice from a list, a form, a search and a flow of steps open in the panel. A setting that a business's page asks for in a dialog is written once as a `SettingsDialog`, which is a dialog there and a panel in Me.
 
 A page that is a list *and* the thing chosen from it (Messages, My finances) has a white `MePanel` as its second part from 840. On a phone the second part is a page of its own, or stands under the list.
 
@@ -226,7 +228,7 @@ It is said once, in the theme the Me layer wears (`meThemeFrom`, `me_theme.dart`
 | Chip | a white pill with an edge; chosen: the accent's tint, edge and words. No tick: the colour, the weight and the semantics say it |
 | Field | a frame on white, radius 12, its label on the edge; focused: the accent, 2 px. A search is a filled pill |
 | Menu | white, radius 12, opens where it was asked for; the first entry has the focus, Esc closes it, the arrows walk it |
-| Dialog | white, radius 28, at most 480: a question and its two answers |
+| Dialog | white, radius 28, at most 480: a question and its two answers, or one name (§4) |
 | Badge | the accent, a number |
 | Progress | a thin line under the head while something is read again; a sign that fades in where nothing has been read yet, so a quick answer never flashes |
 | Snack bar | radius 12, for what was done and can be undone |
@@ -322,7 +324,7 @@ Each picture shows the desk (1440) on the left and the phone (390) on the right,
 
 1. **Today** ([picture](me/today.png)). The page's name is the greeting. Left, what comes next and my places; right, in white, what needs me and my money. *Join* and *Create* stand behind ⋮.
 2. **Calendar** ([picture](me/calendar.png)). The reference. Every date in its business's colour, meetings in the accent; a date opens in the panel, a meeting is written there.
-3. **Places** ([picture](me/places.png)). An entry per place with its one act; heart, review, group and order behind ⋯. The server is named only where there are several.
+3. **Places** ([picture](me/places.png)). An entry per place: my role there, how much waits, and its one act; heart, review, group, order and leaving behind ⋯. The houses of an organisation stand together under its name, and the places of a linked server under that server's.
 4. **Messages** ([picture](me/messages.png)). Requests first, then Pinned, Today, Yesterday, Earlier; people have faces, businesses their colour. The conversation stands in the white part beside the list.
 5. **Discover** ([picture](me/discover.png)). The search leads. List and map show the same places in the same colours; a place opens in the panel, *Open* keeps the answers behind it.
 6. **My data** ([picture](me/my-data.png)). My finances, reservations and personal information as three views of one page. Pay stands on each invoice; what is ticked is summed up in the white part.

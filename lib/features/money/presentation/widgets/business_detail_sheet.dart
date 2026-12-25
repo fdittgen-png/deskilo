@@ -24,6 +24,7 @@ import '../../../../core/ui/me_kit/me_entry.dart';
 import '../../../../core/ui/me_kit/me_peek.dart';
 import '../../../../core/ui/me_kit/me_says.dart';
 import '../../../../core/ui/me_kit/me_tokens.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/business_payables.dart';
 import '../../domain/business_receivables.dart';
 import '../../domain/purchase_obligation.dart';
@@ -54,6 +55,23 @@ final class PayablesDetail extends BusinessDetail {
 
   final String? creditorKind;
 }
+
+/// The figure [detail] stands behind, in the words it has on the page.
+String businessDetailWord(AppLocalizations l10n, BusinessDetail detail) => switch (detail) {
+  ReceivablesDetail(:final state) => switch (state) {
+    ReceivableState.toCollect => l10n.myBusinessToCollect,
+    ReceivableState.declared => l10n.myBusinessDeclared,
+    ReceivableState.receivedUnmatched => l10n.myBusinessReceived,
+    ReceivableState.awaiting => l10n.myBusinessAwaiting,
+    ReceivableState.refundDue => l10n.myBusinessRefunds,
+    null => l10n.myBusinessStillOwed,
+  },
+  PayablesDetail(:final creditorKind) => switch (creditorKind) {
+    'supplier' => l10n.myBusinessSuppliers,
+    'member' => l10n.myBusinessMemberExpenses,
+    _ => l10n.cashHubToPay,
+  },
+};
 
 /// Opens the rows behind a figure of My businesses.
 Future<void> showBusinessDetail(
@@ -91,7 +109,7 @@ class BusinessDetailSheet extends ConsumerWidget {
     );
     return MeSheet(
       title: detail.name,
-      about: Text(detail.currency),
+      about: Text('${businessDetailWord(l10n, detail)} · ${detail.currency}'),
       fills: true,
       // the rows already read are the ones of before: when recording is switched they are read again
       child: KeyedSubtree(

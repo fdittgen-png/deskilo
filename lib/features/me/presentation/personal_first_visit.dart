@@ -18,6 +18,7 @@ import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/me_kit/me_card.dart';
 import '../../../core/ui/me_kit/me_entry.dart';
 import '../../../core/ui/me_kit/me_face.dart';
+import '../../../core/ui/me_kit/me_page.dart';
 import '../../../core/ui/me_kit/me_says.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../l10n/app_localizations.dart';
@@ -239,7 +240,7 @@ class _FirstVisitState extends ConsumerState<PersonalFirstVisit> {
         constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
         child: ListView(
           key: const ValueKey('me-first-visit'),
-          padding: const EdgeInsets.only(bottom: MeSpace.s8),
+          padding: MePage.listPadding(context),
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(MeSpace.s4, MeSpace.s2, MeSpace.s4, MeSpace.s2),

@@ -8,6 +8,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/phone_field.dart';
+import '../../../../core/ui/settings_dialog.dart';
 import '../../providers/profile_providers.dart';
 
 /// Editor for the opt-in WhatsApp number on my profile (#223). #3650 — the
@@ -84,10 +85,16 @@ class WhatsappDialogState extends ConsumerState<WhatsappDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return AlertDialog(
-      scrollable: true,
-      title: Text(l10n.whatsappTitle),
-      content: Column(
+    return SettingsDialog.fields(
+      title: l10n.whatsappTitle,
+      busy: _saving,
+      cancelKey: const ValueKey('whatsapp-dialog-cancel'),
+      save: FilledButton(
+        key: const ValueKey('whatsapp-dialog-save'),
+        onPressed: _saving ? null : _save,
+        child: Text(l10n.commonSave),
+      ),
+      child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -113,19 +120,6 @@ class WhatsappDialogState extends ConsumerState<WhatsappDialog> {
           ),
         ],
       ),
-      actions: [
-        TextButton(
-          key: const ValueKey('whatsapp-dialog-cancel'),
-          onPressed:
-              _saving ? null : () => Navigator.of(context).pop(),
-          child: Text(l10n.commonCancel),
-        ),
-        FilledButton(
-          key: const ValueKey('whatsapp-dialog-save'),
-          onPressed: _saving ? null : _save,
-          child: Text(l10n.commonSave),
-        ),
-      ],
     );
   }
 }

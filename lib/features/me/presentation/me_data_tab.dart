@@ -115,7 +115,7 @@ class _Personal extends ConsumerWidget {
     ];
     Widget list(List<Widget> children) => ListView(
       key: const ValueKey('me-data-profile'),
-      padding: const EdgeInsets.only(bottom: MeSpace.s8),
+      padding: MePage.listPadding(context),
       children: children,
     );
     return MePage(

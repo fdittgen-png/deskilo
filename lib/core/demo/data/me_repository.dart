@@ -108,6 +108,10 @@ class FakeMeRepository implements MeRepository, WorkspaceAccessRepository {
   /// Null derives it: every space of my account and of [spaceLabels], hosted
   /// here, active, read locally.
   PersonalWorkspaceRefs? workspaceRefs;
+
+  /// What my account is related to now, read at each call, where [workspaceRefs] does not say it; null derives it as
+  /// above.
+  List<PersonalWorkspaceRef> Function()? relations;
   Exception? refsFailure;
 
   /// How many times [myWorkspaceRefs] was asked.
@@ -173,17 +177,18 @@ class FakeMeRepository implements MeRepository, WorkspaceAccessRepository {
       workspaceRefs ??
         PersonalWorkspaceRefs(
           homeInstallationId: homeInstallationId,
-          refs: [
-            for (final id in ({..._me.spaces, ...spaceLabels.keys}.toList()
-              ..sort()))
-              PersonalWorkspaceRef(
-                networkId: refOf(id),
-                hostedHere: true,
-                freshness: RefFreshness.local,
-                status: RefStatus.active,
-                label: spaceLabels[id],
-              ),
-          ],
+          refs: relations?.call() ??
+              [
+                for (final id in ({..._me.spaces, ...spaceLabels.keys}.toList()
+                  ..sort()))
+                  PersonalWorkspaceRef(
+                    networkId: refOf(id),
+                    hostedHere: true,
+                    freshness: RefFreshness.local,
+                    status: RefStatus.active,
+                    label: spaceLabels[id],
+                  ),
+              ],
         );
 
   /// #2557 C2 — what [exportMyPersonalData] answers, decoded as the home's

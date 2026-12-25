@@ -22,6 +22,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/me_kit/me_menu.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../core/ui/row_sign.dart';
 import '../../../core/ui/server_label.dart';
@@ -191,27 +192,21 @@ class _LegacyAccount extends ConsumerWidget {
     FieldAudience current,
   ) async {
     final words = context.l10n;
-    final picked = await showAppDialog<VisibilityAudience>(
-      context: context,
-      builder: (dialog) => SimpleDialog(
-        title: Text(visibilityFieldLabel(words, field)),
-        children: [
-          for (final audience in field.allowedAudiences)
-            if (audience != VisibilityAudience.chosenSpaces)
-              ListTile(
-                key: ValueKey('linked-visibility-audience-${audience.wire}'),
-                leading: Icon(
-                  audience == current.audience
-                      ? Icons.radio_button_checked
-                      : Icons.radio_button_unchecked,
-                ),
-                title: Text(audienceLabel(words, audience)),
-                onTap: () => Navigator.of(dialog).pop(audience),
-              ),
-        ],
-      ),
+    final picked = await MeChoiceSheet.show<VisibilityAudience>(
+      context,
+      title: visibilityFieldLabel(words, field),
+      entries: [
+        for (final audience in field.allowedAudiences)
+          if (audience != VisibilityAudience.chosenSpaces)
+            MeMenuEntry(
+              key: ValueKey('linked-visibility-audience-${audience.wire}'),
+              value: audience,
+              checked: audience == current.audience,
+              child: Text(audienceLabel(words, audience)),
+            ),
+      ],
     );
-    return picked == null ? null : FieldAudience(picked);
+    return picked == null ? null : FieldAudience(picked.$1);
   }
 
   /// Holds the audience picked for [field] as this account's unsaved

@@ -55,8 +55,9 @@ class _MeMoneyViewState extends ConsumerState<MeMoneyView> {
     return OverviewSection(
       sectionKey: 'me-money',
       title: l10n.meMoneyTitle,
-      end: Row(
-        mainAxisSize: MainAxisSize.min,
+      end: Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        alignment: WrapAlignment.end,
         children: [
           if (hasAmounts)
             IconButton(
