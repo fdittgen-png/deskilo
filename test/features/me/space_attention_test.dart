@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/fake_my_waiting.dart';
+import '../../helpers/which_me.dart';
 import 'me_app.dart';
 
 Map<String, dynamic> _row(
@@ -76,6 +77,7 @@ void main() {
       tester,
       workspace: twoSpaces(serverDefault: null),
       messenger: messenger,
+      extraOverrides: [oldMe()],
     );
 
     Badge badge(String id) =>
@@ -102,6 +104,7 @@ void main() {
       workspace: twoSpaces(serverDefault: null),
       messenger: messenger,
       waiting: waiting,
+      extraOverrides: [oldMe()],
     );
     expect(
       find.descendant(of: find.byKey(const ValueKey('me-space-badge-ws-2')), matching: find.text('5')),

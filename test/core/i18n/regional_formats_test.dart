@@ -18,17 +18,18 @@ import '../../helpers/fake_floor_plan_repository.dart';
 import '../../helpers/fake_profile_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/open_my_account.dart';
+import '../../helpers/which_me.dart';
 
 Future<({FakeProfileRepository profile, FakeWorkspaceRepository workspace})>
     pumpSettings(WidgetTester tester, {Map<String, dynamic> flags = const {}}) async {
   final profile = FakeProfileRepository();
   final workspace = FakeWorkspaceRepository.withWorkspace(featureFlags: flags);
   await tester.pumpWidget(ProviderScope(
-    overrides: standardTestOverrides(pinFormats: false, 
+    overrides: [...standardTestOverrides(pinFormats: false, 
       profile: profile,
       workspace: workspace,
       floorPlan: FakeFloorPlanRepository()..seedSmallPlan(),
-    ),
+    ), newMe()],
     child: const DeskiloApp(),
   ));
   await tester.pumpAndSettle();
@@ -114,7 +115,7 @@ void main() {
       workspace.workspaces[0] =
           workspace.workspaces[0].copyWith(countryCode: country);
       return ProviderScope(
-        overrides: standardTestOverrides(pinFormats: false, workspace: workspace),
+        overrides: [...standardTestOverrides(pinFormats: false, workspace: workspace), newMe()],
         child: MaterialApp(
           home: Scaffold(
             body: HowToPayCard(instructions: instructions),

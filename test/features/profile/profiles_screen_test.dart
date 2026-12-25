@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/shell_bar.dart';
+import '../../helpers/which_me.dart';
 import '../me/me_app.dart' show tapIn;
 
 Future<(FakeWorkspaceRepository, InMemoryActiveWorkspaceStore)> pumpProfiles(
@@ -40,10 +41,10 @@ Future<(FakeWorkspaceRepository, InMemoryActiveWorkspaceStore)> pumpProfiles(
   final store = InMemoryActiveWorkspaceStore();
   await tester.pumpWidget(
     ProviderScope(
-      overrides: standardTestOverrides(
+      overrides: [...standardTestOverrides(
         workspace: workspace,
         activeWorkspace: store,
-      ),
+      ), newMe()],
       child: const DeskiloApp(),
     ),
   );
@@ -52,8 +53,7 @@ Future<(FakeWorkspaceRepository, InMemoryActiveWorkspaceStore)> pumpProfiles(
   await tester.pumpAndSettle();
   await tester.tap(find.text('Back to Me'));
   await tester.pumpAndSettle();
-  // The list is longer and lazy: scroll to the link, then tap it.
-  await tapIn(tester, 'me-home-list', find.byKey(const ValueKey('me-home-manage')));
+  await openPlacesToManage(tester);
   return (workspace, store);
 }
 
@@ -131,10 +131,10 @@ void main() {
       );
     await tester.pumpWidget(
       ProviderScope(
-        overrides: standardTestOverrides(
+        overrides: [...standardTestOverrides(
           workspace: workspace,
           activeWorkspace: store,
-        ),
+        ), newMe()],
         child: const DeskiloApp(),
       ),
     );

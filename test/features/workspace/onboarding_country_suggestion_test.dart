@@ -14,20 +14,20 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/country_lookup.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/screens/onboarding_flow.dart';
+import '../../helpers/which_me.dart';
 
 Future<void> _open(WidgetTester tester, {required String configured}) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        ...standardTestOverrides(workspace: FakeWorkspaceRepository(), deviceLocale: const Locale('ja', 'JP')), kindsOfServer,
+        ...standardTestOverrides(workspace: FakeWorkspaceRepository(), deviceLocale: const Locale('ja', 'JP')), newMe(), kindsOfServer,
         regionDefaultsProvider.overrideWithValue(RegionDefaults(country: configured)),
       ],
       child: const DeskiloApp(),
     ),
   );
   await tester.pumpAndSettle();
-  await tester.tap(find.byKey(const ValueKey('me-home-create')));
-  await tester.pumpAndSettle();
+  await tapWayToAPlace(tester, 'create');
   await tester.enterText(find.byType(TextFormField).first, 'Kraftwerk');
   await tester.pump();
 }

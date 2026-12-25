@@ -17,6 +17,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/which_me.dart';
 
 const _phone = Size(390, 844);
 
@@ -45,7 +46,7 @@ Future<void> _pump(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        ...standardTestOverrides(),
+        ...standardTestOverrides(), newMe(),
         enabledFeaturesSyncProvider.overrideWithValue(features ?? WorkspaceFeature.values.toSet()),
         sessionHoldingsPortProvider.overrideWithValue(
           port ?? InMemorySessionHoldings((_, _) => demoSessionHoldings(_today)),

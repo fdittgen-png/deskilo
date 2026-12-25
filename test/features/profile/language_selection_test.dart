@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/open_my_account.dart';
+import '../../helpers/which_me.dart';
 
 /// In-memory [LocaleStore] so widget tests never touch SharedPreferences.
 class InMemoryLocaleStore implements LocaleStore {
@@ -31,7 +32,7 @@ Future<void> pumpSettings(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        ...standardTestOverrides(),
+        ...standardTestOverrides(), newMe(),
         localeStoreProvider.overrideWithValue(store),
         
       ],
@@ -90,7 +91,7 @@ void main() {
       'persists to the store', (tester) async {
     final store = InMemoryLocaleStore();
     await pumpSettings(tester, store: store);
-    expect(find.widgetWithText(AppBar, 'Profile & account'), findsOneWidget); // #1823: in Me
+    expect(find.text('Privacy and account'), findsWidgets); // #1823: in Me
 
     await revealTile(tester, 'Language');
     await tester.tap(find.text('Language'));
@@ -116,7 +117,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // No restart: My account (in Me) now renders in German.
-    expect(find.widgetWithText(AppBar, 'Profil und Konto'), findsOneWidget);
+    expect(find.text('Privatsphäre und Konto'), findsWidgets);
     expect(find.text('Sprache'), findsOneWidget);
     expect(find.text('Deutsch'), findsOneWidget);
     expect(find.widgetWithText(AppBar, 'Profile & account'), findsNothing);

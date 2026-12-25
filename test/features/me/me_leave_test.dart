@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/which_me.dart';
 import 'me_app.dart';
 
 Future<void> _openMenu(WidgetTester tester, String id) async {
@@ -35,7 +36,7 @@ void main() {
   testWidgets('SPACE-04: leave a space from its card: confirmed, then left',
       (tester) async {
     final me = FakeMeRepository();
-    final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me);
+    final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me, extraOverrides: [oldMe()]);
     await goTo(tester, router, '/me');
 
     await _openMenu(tester, 'ws-2');
@@ -57,7 +58,7 @@ void main() {
   testWidgets('SPACE-04: an owner is not offered to leave',
       (tester) async {
     final me = FakeMeRepository();
-    final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me);
+    final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me, extraOverrides: [oldMe()]);
     await goTo(tester, router, '/me');
     await _openMenu(tester, 'ws-1');
     final item = tester.widget<MenuItemButton>(_leave('ws-1'));
@@ -72,7 +73,7 @@ void main() {
   testWidgets('SPACE-04: a refused leave says so and changes nothing',
       (tester) async {
     final me = FakeMeRepository()..failure = Exception('server says no');
-    final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me);
+    final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me, extraOverrides: [oldMe()]);
     await goTo(tester, router, '/me');
     await _openMenu(tester, 'ws-2');
     await tester.tap(_leave('ws-2'));
@@ -92,6 +93,7 @@ void main() {
       workspace: twoSpaces(),
       me: me,
       extraOverrides: [
+        oldMe(),
         personalWorkspaceRefsProvider.overrideWith((ref) async {
           reads++;
           return PersonalWorkspaceRefs.none;

@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/which_me.dart';
 import 'me_app.dart';
 
 Future<void> _choose(WidgetTester tester, VisibilityField field,
@@ -59,7 +60,7 @@ void main() {
 
   testWidgets('the defaults are private: a stranger sees nothing, a member '
       'of my spaces my name', (tester) async {
-    final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me);
+    final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me, extraOverrides: [oldMe()]);
     await goTo(tester, router, '/me?tab=me');
     await openMoreSharing(tester);
     expect(find.descendant(
@@ -76,7 +77,7 @@ void main() {
 
   testWidgets('widening asks first and names the audience; cancelling keeps '
       'the field as it was', (tester) async {
-    final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me);
+    final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me, extraOverrides: [oldMe()]);
     await goTo(tester, router, '/me?tab=me');
     await openMoreSharing(tester);
     await tapIn(tester, 'me-account-list',
@@ -96,7 +97,7 @@ void main() {
 
   testWidgets('profession and bio are written on the card and read only by '
       'their audience', (tester) async {
-    final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me);
+    final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me, extraOverrides: [oldMe()]);
     await goTo(tester, router, '/me?tab=me');
     await openMoreSharing(tester);
     await tapIn(tester, 'me-account-list',
@@ -119,7 +120,7 @@ void main() {
 
   testWidgets('a change shows in the preview and in what another account '
       'reads', (tester) async {
-    final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me);
+    final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me, extraOverrides: [oldMe()]);
     await goTo(tester, router, '/me?tab=me');
     await openMoreSharing(tester);
 
@@ -147,7 +148,7 @@ void main() {
 
   testWidgets('chosen spaces: only members of the chosen space read it, and '
       'reachability is chosen apart', (tester) async {
-    final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me);
+    final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me, extraOverrides: [oldMe()]);
     await goTo(tester, router, '/me?tab=me');
     await openMoreSharing(tester);
     await _choose(tester, VisibilityField.contactChannels,
@@ -170,7 +171,7 @@ void main() {
 
   testWidgets('contact channels and presence never offer every signed-in '
       'person; name and photo still may (#2211)', (tester) async {
-    final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me);
+    final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me, extraOverrides: [oldMe()]);
     await goTo(tester, router, '/me?tab=me');
     await openMoreSharing(tester);
     for (final field in [VisibilityField.contactChannels, VisibilityField.presence]) {
@@ -189,7 +190,7 @@ void main() {
 
   testWidgets('"chosen spaces" with none chosen cannot be saved',
       (tester) async {
-    final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me);
+    final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me, extraOverrides: [oldMe()]);
     await goTo(tester, router, '/me?tab=me');
     await openMoreSharing(tester);
     await tapIn(tester, 'me-account-list',
@@ -202,7 +203,7 @@ void main() {
 
   testWidgets('the account messenger no longer holds a switch: its menu opens '
       'the card in Me', (tester) async {
-    final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me);
+    final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me, extraOverrides: [oldMe()]);
     await pushTo(tester, router, '/account-messages');
     expect(find.byType(SwitchListTile), findsNothing);
     await tester.tap(find.byKey(const ValueKey('account-messenger-more')));
@@ -217,7 +218,7 @@ void main() {
   testWidgets('#4809 the public preview shows the published card: the name alone until About is shown to anyone '
       'signed in', (tester) async {
     me.published.add('user-1');
-    final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me);
+    final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me, extraOverrides: [oldMe()]);
     await goTo(tester, router, '/me?tab=me');
     await openMoreSharing(tester);
     await _previewAs(tester, PreviewAudience.public);

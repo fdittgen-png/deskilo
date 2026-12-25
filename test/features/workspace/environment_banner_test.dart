@@ -14,6 +14,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/settings_sections.dart';
+import '../../helpers/which_me.dart';
 
 Future<FakeWorkspaceRepository> _pump(
   WidgetTester tester, {
@@ -32,7 +33,7 @@ Future<FakeWorkspaceRepository> _pump(
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(
     ProviderScope(
-      overrides: standardTestOverrides(workspace: workspace),
+      overrides: [...standardTestOverrides(workspace: workspace), newMe()],
       child: const DeskiloApp(),
     ),
   );

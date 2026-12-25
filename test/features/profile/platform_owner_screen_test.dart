@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/which_me.dart';
 import '../me/me_app.dart' show tapIn;
 
 Future<FakeWorkspaceRepository> pumpProfiles(
@@ -35,10 +36,10 @@ Future<FakeWorkspaceRepository> pumpProfiles(
     ];
   await tester.pumpWidget(
     ProviderScope(
-      overrides: standardTestOverrides(
+      overrides: [...standardTestOverrides(
         workspace: workspace,
         activeWorkspace: InMemoryActiveWorkspaceStore(),
-      ),
+      ), newMe()],
       child: const DeskiloApp(),
     ),
   );
@@ -47,8 +48,7 @@ Future<FakeWorkspaceRepository> pumpProfiles(
   await tester.pumpAndSettle();
   await tester.tap(find.text('Back to Me'));
   await tester.pumpAndSettle();
-  // The list is longer and lazy: scroll to the link, then tap it.
-  await tapIn(tester, 'me-home-list', find.byKey(const ValueKey('me-home-manage')));
+  await openPlacesToManage(tester);
   if (platformOwner && expand) {
     await tester.tap(find.byKey(const ValueKey('profiles-platform-section')));
     await tester.pumpAndSettle();

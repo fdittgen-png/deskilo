@@ -30,6 +30,7 @@ import 'package:visibility_detector/visibility_detector.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/open_my_account.dart';
 import '../../helpers/router_paths.dart';
+import '../../helpers/which_me.dart';
 
 Override _helpOverride() => helpContentProvider.overrideWith(
   (ref, languageCode) async => '# User Guide\n\n## 1. Intro\n\nHi.\n',
@@ -55,7 +56,7 @@ Future<void> _pumpApp(
           workspace: FakeWorkspaceRepository.withWorkspace(
             featureFlags: {'memberGettingStarted': false, ...featureFlags},
           ),
-        ),
+        ), newMe(),
         _helpOverride(),
         if (launcher != null) linkLauncherProvider.overrideWithValue(launcher),
       ],

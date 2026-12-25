@@ -15,6 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/which_me.dart';
 
 FakeWorkspaceRepository _twoWorkspaces() {
   final workspace = FakeWorkspaceRepository.withWorkspace();
@@ -49,16 +50,16 @@ void main() {
     final store = InMemoryDefaultWorkspaceStore();
     await tester.pumpWidget(
       ProviderScope(
-        overrides: standardTestOverrides(
+        overrides: [...standardTestOverrides(
           workspace: _twoWorkspaces(),
           defaultWorkspace: store,
-        ),
+        ), newMe()],
         child: const DeskiloApp(),
       ),
     );
     await tester.pumpAndSettle();
     final context = tester.element(find.byType(Scaffold).first);
-    unawaited(GoRouter.of(context).push('/profiles'));
+    unawaited(GoRouter.of(context).push('/me/spaces/manage'));
     await tester.pumpAndSettle();
 
     await tester.tap(find.byKey(const ValueKey('profile-default-ws-2')));
@@ -86,17 +87,17 @@ void main() {
     final store = InMemoryDefaultWorkspaceStore();
     await tester.pumpWidget(
       ProviderScope(
-        overrides: standardTestOverrides(
+        overrides: [...standardTestOverrides(
           workspace: _twoWorkspaces()..serverDefaultWorkspaceId = 'ws-2',
           activeWorkspace: active,
           defaultWorkspace: store,
-        ),
+        ), newMe()],
         child: const DeskiloApp(),
       ),
     );
     await tester.pumpAndSettle();
     final context = tester.element(find.byType(Scaffold).first);
-    unawaited(GoRouter.of(context).push('/profiles'));
+    unawaited(GoRouter.of(context).push('/me/spaces/manage'));
     await tester.pumpAndSettle();
 
     // The active check sits on the DEFAULT workspace, not the stored
@@ -122,17 +123,17 @@ void main() {
     final active = InMemoryActiveWorkspaceStore()..value = 'ws-2';
     await tester.pumpWidget(
       ProviderScope(
-        overrides: standardTestOverrides(
+        overrides: [...standardTestOverrides(
           // #1823 — no server default: the device's memory decides.
           workspace: _twoWorkspaces()..serverDefaultWorkspaceId = null,
           activeWorkspace: active,
-        ),
+        ), newMe()],
         child: const DeskiloApp(),
       ),
     );
     await tester.pumpAndSettle();
     final context = tester.element(find.byType(Scaffold).first);
-    unawaited(GoRouter.of(context).push('/profiles'));
+    unawaited(GoRouter.of(context).push('/me/spaces/manage'));
     await tester.pumpAndSettle();
 
     final row = find.ancestor(

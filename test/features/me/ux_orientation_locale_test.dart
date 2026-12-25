@@ -9,6 +9,7 @@ import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/which_me.dart';
 import 'me_app.dart';
 
 void main() {
@@ -39,6 +40,7 @@ void main() {
         workspace: repo,
         preferences: preferences,
         size: const Size(320, 900),
+        extraOverrides: [oldMe()],
       );
       await goTo(tester, router, '/me');
       final words = AppLocalizations.of(tester.element(find.byType(MeShell)))!;

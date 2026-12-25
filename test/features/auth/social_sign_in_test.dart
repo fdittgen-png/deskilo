@@ -16,6 +16,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show AuthException;
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/open_my_account.dart';
+import '../../helpers/which_me.dart';
 
 void main() {
   Future<FakeAuthRepository> pumpSignedOut(WidgetTester tester) async {
@@ -25,7 +26,7 @@ void main() {
     final auth = FakeAuthRepository();
     await tester.pumpWidget(
       ProviderScope(
-        overrides: standardTestOverrides(auth: auth),
+        overrides: [...standardTestOverrides(auth: auth), newMe()],
         child: const DeskiloApp(),
       ),
     );
@@ -77,7 +78,7 @@ void main() {
     if (allProviders) auth.enabledSocialProviders = SocialProvider.values;
     await tester.pumpWidget(
       ProviderScope(
-        overrides: standardTestOverrides(auth: auth),
+        overrides: [...standardTestOverrides(auth: auth), newMe()],
         child: const DeskiloApp(),
       ),
     );
@@ -162,7 +163,7 @@ void main() {
       (id: 'ident-google', provider: 'google'),
     ];
     // Re-open to load the seeded pair.
-    await tester.pageBack();
+    await tester.tap(find.byKey(const ValueKey('me-page-back')));
     await tester.pumpAndSettle();
     final context = tester.element(find.byType(Scaffold).first);
     unawaited(GoRouter.of(context).push('/linked-accounts'));
@@ -182,7 +183,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       ProviderScope(
-        overrides: standardTestOverrides(),
+        overrides: [...standardTestOverrides(), newMe()],
         child: const DeskiloApp(),
       ),
     );
