@@ -3872,7 +3872,7 @@ Aprite **Magazzino** nel menu, subito sotto **Acquisti e fornitori**. Tutto ciò
 
 **Ciò che c’è sui Suoi scaffali il primo giorno.** **Inserire ciò che c’è sui Suoi scaffali** mostra ogni articolo che non si è mai mosso, una riga per ciascuno. Inserisca la posizione, quanti ce ne sono e quanto è costata un’unità, IVA esclusa. Lasci vuoto il costo se nessuno lo conosce: la merce è comunque in magazzino, e il valore del magazzino la nomina sotto *Costo ignoto*. Un articolo tenuto per lotti, per data di scadenza o con un tag su ogni pezzo lo chiede nella sua riga, e ogni variante ha una riga propria. **Confermare** registra ciò che ha inserito; una riga che non può essere registrata resta e dice perché. Un articolo aggiunto più tardi offre **Giacenza iniziale** in **Articoli** finché non si è mai mosso.
 
-<!-- image: user-stock-opening -->
+![](assets/help/images/user-stock-opening.it.b4cc9279a.jpg)
 
 Inserire la giacenza iniziale richiede due diritti, **Movimentare la merce in entrata e in uscita** e **Approvare le rettifiche di magazzino**. Con il solo primo, il pulsante apre un nuovo conteggio di magazzino, dove *Conteggi di magazzino* è attivo: scelga l’articolo e la posizione, scriva quanto c’è e lo registri. Una volta applicato il conteggio, la merce è in magazzino. Un conteggio non chiede quanto è costata, e un articolo tenuto per lotti o con varianti entra invece con una consegna.
 

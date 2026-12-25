@@ -417,7 +417,7 @@
    "view": "phone",
    "fresh": true,
    "full": false,
-   "shows": "The items that have never moved, one line each, the first filled in with a quantity and a cost.",
+   "shows": "The items that have never moved, one line each, one of them filled in with a quantity and a cost.",
    "steps": [
     {
      "hash": "#/stock/opening",
@@ -425,15 +425,15 @@
     },
     {
      "fill": [
-      "@stockOpeningUnitCost",
-      "9"
+      "@stockOpeningQuantity|unit=@standaloneUnitPiece",
+      "12"
      ]
     },
     {
-     "press": "Shift+Tab"
+     "press": "Tab"
     },
     {
-     "type": "12"
+     "type": "9"
     },
     {
      "press": "Tab"

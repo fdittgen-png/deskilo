@@ -4046,7 +4046,7 @@ Wird ein Schritt abgelehnt, weil sich der Auftrag inzwischen geändert hat, wird
 
 **Was am ersten Tag in Ihren Regalen liegt.** **Eingeben, was in Ihren Regalen liegt** zeigt jeden Artikel, der noch nie bewegt wurde, in einer eigenen Zeile. Tragen Sie ein, an welchem Ort er liegt, wie viel davon da ist und was eine Einheit vor MwSt. gekostet hat. Lassen Sie die Kosten leer, wenn niemand sie kennt: Die Ware ist trotzdem auf Lager, und der Lagerwert nennt sie unter *Kosten unbekannt*. Ein Artikel, der nach Charge oder Ablaufdatum geführt wird oder an jedem Stück einen Tag trägt, fragt in seiner Zeile danach, und jede Variante hat eine eigene Zeile. **Bestätigen** bucht, was Sie eingetragen haben; eine Zeile, die sich nicht buchen lässt, bleibt stehen und sagt, warum. Ein Artikel, den Sie später hinzufügen, bietet unter **Artikel** den **Anfangsbestand** an, solange er noch nie bewegt wurde.
 
-<!-- image: user-stock-opening -->
+<p><img src="images/user-stock-opening.de.b4cc9279a.jpg" width="280"></p>
 
 Für den Anfangsbestand brauchen Sie zwei Rechte, **Waren ein- und auslagern** und **Bestandskorrekturen genehmigen**. Haben Sie nur das erste, öffnet die Schaltfläche eine neue Bestandszählung, wo *Bestandszählungen* eingeschaltet ist: Wählen Sie Artikel und Ort, geben Sie ein, wie viel dort liegt, und erfassen Sie es. Sobald die Zählung angewendet ist, ist die Ware auf Lager. Eine Zählung fragt nicht nach den Kosten, und ein Artikel, der nach Chargen geführt wird oder Varianten hat, kommt stattdessen mit einer Lieferung herein.
 

@@ -4046,7 +4046,7 @@ Ouvrez **Stock** dans le menu, juste sous **Achats et fournisseurs**. Tout ce qu
 
 **Ce qui est sur vos étagères le premier jour.** **Saisir ce qui est sur vos étagères** affiche chaque article qui n’a jamais bougé, une ligne pour chacun. Saisissez l’emplacement, la quantité et ce qu’une unité a coûté hors TVA. Laissez le coût vide si personne ne le connaît : les marchandises sont en stock malgré tout, et la valeur du stock les nomme sous *Coût inconnu*. Un article suivi par lot, par date de péremption ou avec une puce sur chaque pièce le demande dans sa ligne, et chaque variante a sa propre ligne. **Confirmer** enregistre ce que vous avez saisi ; une ligne qui ne peut pas être enregistrée reste affichée et dit pourquoi. Un article ajouté plus tard propose **Stock d'ouverture** sous **Articles** tant qu’il n’a jamais bougé.
 
-<!-- image: user-stock-opening -->
+<p><img src="images/user-stock-opening.fr.b4cc9279a.jpg" width="280"></p>
 
 Saisir le stock d’ouverture demande deux droits, **Entrer et sortir des marchandises du stock** et **Approuver les ajustements de stock**. Avec le premier seul, le bouton ouvre un nouveau comptage de stock, là où *Inventaires de stock* est activé : choisissez l’article et l’emplacement, saisissez la quantité qui s’y trouve et enregistrez-la. Une fois le comptage appliqué, les marchandises sont en stock. Un comptage ne demande pas ce qu’elles ont coûté, et un article suivi par lot ou avec des variantes entre plutôt par une livraison.
 

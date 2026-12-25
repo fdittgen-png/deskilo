@@ -4046,7 +4046,7 @@ Open **Stock** in the menu, directly below **Purchases & suppliers**. Everything
 
 **What is on your shelves on the first day.** **Enter what is on your shelves** lists every item that has never moved, one line each. Enter the place, how many there are and what one cost before VAT. Leave the cost empty if nobody knows it: the goods are in stock all the same, and the stock value names them under *Cost unknown*. An item kept by lot, by expiry date or with a tag on each piece asks for that in its line, and each variant has a line of its own. **Confirm** books what you entered; a line that cannot be booked stays and says why. An item you add later offers **Opening stock** under **Items** for as long as it has never moved.
 
-<!-- image: user-stock-opening -->
+<p><img src="images/user-stock-opening.en.b4cc9279a.jpg" width="280"></p>
 
 Entering the opening stock takes two rights, **Move goods in and out of stock** and **Approve stock adjustments**. With the first alone, the button opens a new stock count, where *Stock counts* is on: choose the item and the place, type how much lies there and record it. Once the count is applied, the goods are in stock. A count does not ask what they cost, and an item kept by lot or with variants comes in with a delivery instead.
 
