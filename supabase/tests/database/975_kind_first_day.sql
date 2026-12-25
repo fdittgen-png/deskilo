@@ -6,7 +6,7 @@
 -- A shop is walked three times: in France, where a till exists; in Portugal, where only the till is missing; and in
 -- Italy, where the shop buys and receives, and its invoice waits for the national channel. Rolled back.
 begin;
-select plan(115);
+select plan(116);
 
 -- every act of every day: ok, or the words it was refused with
 create temp table day (n serial, place text, act text, said text);
@@ -286,6 +286,17 @@ select is(pg_temp.said(e.place, e.act), 'ok', format('%s: %s', e.place, e.act))
       (10, 'association', 'business,kind,identity,fee,member,fee invoice,expense,decision')) w (ord, place, acts),
       unnest(string_to_array(acts, ',')) with ordinality a (act, n)) e
  order by e.ord, e.n;
+-- the guide knows it too: the first goal of the kind is reached on the first day, by the acts above
+create function pg_temp.goal_of(p_place text) returns text language plpgsql as $f$
+declare g jsonb;
+begin
+  g := pg_temp.act(p_place, 'guide', format('select public.workspace_setup_status(%L) ->> ''first_goal''', pg_temp.g(p_place, 'ws')))::jsonb;
+  return concat_ws(' ', p_place, g ->> 'goal', g ->> 'reached');
+end
+$f$;
+select is((select string_agg(pg_temp.goal_of(p), ', ' order by i) from unnest(array['coworking', 'studio', 'practice', 'salon', 'freelancer', 'service', 'association']) with ordinality x(p, i)),
+  'coworking place_booking true, studio class_booking true, practice appointment true, salon appointment true, freelancer invoice true, service invoice true, association membership_fee true',
+  'the first goal of each kind is reached by its first day');
 -- the association's day ended with what it is for: the fee is on an invoice without VAT, and the expense is decided
 select is((select string_agg(i.total_cents::text, ',') from public.invoices i where i.member_id = pg_temp.g('association', 'member')::uuid),
   '1000', 'association: one invoice, of the fee');

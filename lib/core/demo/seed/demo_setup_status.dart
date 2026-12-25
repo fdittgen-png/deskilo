@@ -10,6 +10,8 @@
 // when its required steps and those of the milestones before it are. What
 // each demo space holds is read from its fixture
 // (`data/demo_setup_repository.dart`).
+import '../../../features/workspace/domain/known_business_kind.dart';
+import '../../../features/workspace/domain/setup_first_goal.dart';
 import '../../../features/workspace/domain/setup_status.dart';
 import '../../../features/workspace/domain/setup_steps.dart';
 import '../../../features/workspace/domain/workspace_feature.dart';
@@ -18,11 +20,15 @@ import '../../../features/workspace/domain/workspace_feature.dart';
 /// steps hold their evidence, and whose [acknowledged] steps the owner set
 /// aside or marked done. [country] is the space's: a feature its country
 /// does not offer is not effective there (`feature_available_in`, 0486).
+/// [kind] is the space's main kind, whose first goal the guide leads to, and
+/// [reached] the goals that have happened in it.
 SetupStatus demoSetupStatus(
   Map<String, Object?> flags, {
   required Set<String> ready,
   Set<String> acknowledged = const {},
   String? country,
+  KnownBusinessKind? kind,
+  Set<SetupGoal> reached = const {},
 }) {
   final effective = effectiveFeatures(
     resolveEnabledFeatures(flags),
@@ -48,7 +54,7 @@ SetupStatus demoSetupStatus(
         ],
       ),
   ];
-  return SetupStatus(
+  final status = SetupStatus(
     steps: steps,
     milestones: [
       for (final (rank, m) in SetupMilestone.values.indexed)
@@ -58,6 +64,7 @@ SetupStatus demoSetupStatus(
         ]),
     ],
   );
+  return status.withFirstGoal(setupGoalFor(kind, status, reached: reached));
 }
 
 SetupStepStatus _stepStatus(

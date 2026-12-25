@@ -1,0 +1,130 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The first thing a business wants to have done, by what kind of business it
+// is, and the one or two steps of the setup guide before it. The table here
+// is the one table: the server's `setup_goal_table()` is generated from it,
+// and a test holds the two equal. Pure Dart.
+import 'dart:convert';
+
+import 'known_business_kind.dart';
+import 'setup_status.dart';
+import 'setup_step_id.dart';
+
+/// A first goal, with the [steps] that come before it.
+enum SetupGoal {
+  invoice('invoice', [SetupStepId.legalIdentity, SetupStepId.paymentMethods]),
+  classBooking('class_booking', [SetupStepId.sessionServices, SetupStepId.sessionTimetable]),
+  appointment('appointment', [SetupStepId.sessionServices, SetupStepId.sessionPractitioners]),
+  placeBooking('place_booking', [SetupStepId.places, SetupStepId.pricing]),
+  membershipFee('membership_fee', [SetupStepId.pricing, SetupStepId.invite]);
+
+  const SetupGoal(this.code, this.steps);
+
+  /// The goal as the server names it.
+  final String code;
+
+  /// What has to be set before the goal can be reached, in order.
+  final List<SetupStepId> steps;
+
+  /// The goal [code] names; null for one this app does not know.
+  static SetupGoal? fromCode(String? code) {
+    for (final goal in values) {
+      if (goal.code == code) return goal;
+    }
+    return null;
+  }
+}
+
+/// The first goal of a business and how far it is from it.
+class SetupFirstGoal {
+  const SetupFirstGoal({required this.goal, required this.steps, required this.reached});
+
+  final SetupGoal goal;
+
+  /// The steps before the goal that apply to the business, one or two.
+  final List<SetupStepStatus> steps;
+
+  /// Whether it has happened: the invoice is issued, the class is booked.
+  final bool reached;
+
+  /// How many of [steps] a person has set.
+  int get done => steps.where((s) => s.settled).length;
+
+  /// This goal with its steps as [among] has them; null when none is there.
+  SetupFirstGoal? withStepsOf(List<SetupStepStatus> among) {
+    final ids = {for (final s in steps) s.step};
+    final kept = [
+      for (final id in ids)
+        for (final s in among)
+          if (s.step == id) s,
+    ];
+    return kept.isEmpty ? null : SetupFirstGoal(goal: goal, steps: kept, reached: reached);
+  }
+}
+
+/// The goals of a business that has not said its kind, or one this app does
+/// not know.
+const List<SetupGoal> _usualOrder = [
+  SetupGoal.placeBooking,
+  SetupGoal.classBooking,
+  SetupGoal.appointment,
+  SetupGoal.invoice,
+  SetupGoal.membershipFee,
+];
+
+/// The goals of a business of the main kind [kind], the likeliest first.
+List<SetupGoal> _orderOf(KnownBusinessKind? kind) => switch (kind) {
+  KnownBusinessKind.shop || KnownBusinessKind.service || KnownBusinessKind.freelancer => const [SetupGoal.invoice],
+  KnownBusinessKind.studio => const [SetupGoal.classBooking, SetupGoal.appointment, SetupGoal.invoice],
+  KnownBusinessKind.practice ||
+  KnownBusinessKind.salon => const [SetupGoal.appointment, SetupGoal.classBooking, SetupGoal.invoice],
+  KnownBusinessKind.coworking => const [SetupGoal.placeBooking, SetupGoal.membershipFee, SetupGoal.invoice],
+  KnownBusinessKind.association => const [SetupGoal.membershipFee, SetupGoal.invoice, SetupGoal.placeBooking],
+  null => _usualOrder,
+};
+
+/// The first goal of a business of the main kind [kind] whose guide stands at
+/// [status]: the first of the kind's goals with a step that applies; null when
+/// none has one. [reached] names the goals known to have happened; a place
+/// booked is read from the guide itself.
+SetupFirstGoal? setupGoalFor(KnownBusinessKind? kind, SetupStatus status, {Set<SetupGoal> reached = const {}}) {
+  final applying = [
+    for (final s in status.steps)
+      if (s.state != SetupStepState.notApplicable) s,
+  ];
+  bool ready(SetupStepId id) => applying.any((s) => s.step == id.wire && s.state == SetupStepState.ready);
+  for (final goal in _orderOf(kind)) {
+    final steps = [
+      for (final id in goal.steps)
+        for (final s in applying)
+          if (s.step == id.wire) s,
+    ];
+    if (steps.isEmpty) continue;
+    final happened = reached.contains(goal) || (goal == SetupGoal.placeBooking && ready(SetupStepId.firstBooking));
+    return SetupFirstGoal(goal: goal, steps: steps, reached: happened);
+  }
+  return null;
+}
+
+/// The server's statement of the same table, for a migration.
+String setupGoalTableSql() {
+  final table = {
+    'steps': {
+      for (final goal in SetupGoal.values) goal.code: [for (final id in goal.steps) id.wire],
+    },
+    'order': {
+      for (final kind in KnownBusinessKind.values) kind.code: [for (final goal in _orderOf(kind)) goal.code],
+    },
+    'usual_order': [for (final goal in _usualOrder) goal.code],
+  };
+  return '''
+create or replace function public.setup_goal_table()
+returns jsonb language sql immutable set search_path = public as $_fn
+  select $_json${jsonEncode(table)}$_json::jsonb;
+$_fn;
+revoke execute on function public.setup_goal_table() from public, anon, authenticated;''';
+}
+
+// The SQL dollar-quotes, kept out of interpolation.
+const _fn = r'$fn$';
+const _json = r'$json$';

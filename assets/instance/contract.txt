@@ -6003,7 +6003,7 @@ routine public.mcp_op_get_member_statement(c mcp_call_context, p_args jsonb) -> 
 routine public.mcp_op_get_my_statement(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:5fc3df2ca3c6
 routine public.mcp_op_get_place(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:70380d90b3bb
 routine public.mcp_op_get_session_roster(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:ee012be38e5c
-routine public.mcp_op_get_setup_status(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:a0e47cdc8ffc
+routine public.mcp_op_get_setup_status(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:267d7dbdc854
 routine public.mcp_op_get_validation(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:f6374a1f86f5
 routine public.mcp_op_list_member_term_changes(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:4c92da098e6c
 routine public.mcp_op_list_my_favorites(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:d7499ca9384e
@@ -6038,7 +6038,7 @@ routine public.mcp_op_set_payment_instructions(c mcp_call_context, p_args jsonb)
 routine public.mcp_op_set_workspace_basics(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:4eec85af0fed
 routine public.mcp_op_update_reservation(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:bff39598b3aa
 routine public.mcp_op_withdraw_join_request(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:fe5f07b0325b
-routine public.mcp_operation_catalogue() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:f5fadf023e7a
+routine public.mcp_operation_catalogue() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:8177a0fa7359
 routine public.mcp_operator_decider() -> jsonb | function | definer | stable | exec:service_role | body:711177ce7de3
 routine public.mcp_optional_field_names() -> text[] | function | invoker | immutable | exec:service_role | body:223bd5dd519c
 routine public.mcp_outcome(p_status text, p_data jsonb, p_code text) -> jsonb | function | invoker | immutable | exec:service_role | body:94cac01e58f4
@@ -7331,6 +7331,10 @@ routine public.setup_basics_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | f
 routine public.setup_closure_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:29a10771479f
 routine public.setup_current_additions(p_flags jsonb, p_country text) -> jsonb | function | invoker | stable | exec:service_role | body:a3c7c251c7ed
 routine public.setup_current_levels(p_flags jsonb, p_country text) -> jsonb | function | invoker | stable | exec:service_role | body:d35de9383c8c
+routine public.setup_first_goal(p_workspace_id uuid, p_steps jsonb) -> jsonb | function | definer | stable | exec:service_role | body:5270adb35315
+routine public.setup_goal_next_step(p_status jsonb) -> text | function | invoker | stable | exec:service_role | body:484924221b2b
+routine public.setup_goal_reached(p_workspace_id uuid, p_goal text, p_steps jsonb) -> boolean | function | definer | stable | exec:service_role | body:5a41e1ca830b
+routine public.setup_goal_table() -> jsonb | function | invoker | immutable | exec:service_role | body:fcb445318780
 routine public.setup_hours_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:4f359045c81a
 routine public.setup_invitation_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:5852379a5e56
 routine public.setup_journey_write(p_workspace_id uuid, p_answers jsonb, p_levels jsonb, p_expected_version integer, p_request_id uuid, p_answer_sources jsonb, p_level_sources jsonb, p_undecided text[], p_catalogue_version integer) -> jsonb | function | definer | volatile | exec:service_role | body:50376451aa13
@@ -7341,6 +7345,7 @@ routine public.setup_levels_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | f
 routine public.setup_member_rights_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:fa33dc1d0dfa
 routine public.setup_numbering_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:f7a6b955ae3c
 routine public.setup_price_stored(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:6ad21c6a29aa
+routine public.setup_session_booked(p_workspace_id uuid, p_appointment boolean) -> boolean | function | definer | stable | exec:service_role | body:e349f446ccb4
 routine public.setup_sources_valid(p jsonb, p_allowed text[]) -> boolean | function | invoker | immutable | exec:service_role | body:a8346da5166e
 routine public.setup_step_acknowledge(p_workspace_id uuid, p_step text) -> readiness_acknowledgements | function | definer | volatile | exec:service_role | body:54d48a072d2e
 routine public.setup_step_catalogue() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:8285b6c5fb32
@@ -7806,7 +7811,7 @@ routine public.workspace_readiness(p_workspace_id uuid) -> jsonb | function | de
 routine public.workspace_recorded_payments_v1(p_workspace_id uuid, p_from date, p_to date, p_after jsonb, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:528d86e0739d
 routine public.workspace_roles_export(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:28a091daecbb
 routine public.workspace_roles_import(p_workspace_id uuid, p_roles jsonb, p_mode text) -> void | function | definer | volatile | exec:service_role | body:c591069462d9
-routine public.workspace_setup_status(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:a6ee15be35fc
+routine public.workspace_setup_status(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:8399a1e446c3
 routine public.workspace_sites_needing_house(p_workspace_id uuid) -> integer | function | definer | stable | exec:service_role | body:66bd39d939fe
 routine public.workspace_status(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3040dc2c43da
 routine public.workspace_tariff_vat_percent(p_workspace_id uuid) -> numeric | function | definer | stable | exec:service_role | body:3cebd09878ca

@@ -10,6 +10,7 @@ import '../domain/business_kind.dart';
 import '../domain/business_profile.dart';
 import '../domain/business_shape.dart';
 import '../domain/known_business_kind.dart';
+import '../domain/setup_first_goal.dart';
 import '../domain/setup_status.dart';
 import '../domain/setup_steps_for_kind.dart';
 import '../domain/switched_off_by_kind.dart';
@@ -67,13 +68,21 @@ final businessShapeProvider = Provider<BusinessShape>((ref) {
 
 /// #4223, #4232 — the setup status a business is shown: a business whose kind
 /// keeps places off has no place step in it, so no list, "Next" or resume line
-/// can name one. Every reader of the guide's status reads this one.
+/// can name one. Every reader of the guide's status reads this one. A server
+/// that names no first goal leaves it to the app's own table, once the
+/// settings say what kind of business it is.
 @riverpod
 AsyncValue<SetupStatus> visibleSetupStatus(Ref ref, String workspaceId) {
   final noPlaces = ref.watch(businessShapeProvider).kindKeepsPlacesOff;
-  return ref
-      .watch(workspaceSetupStatusProvider(workspaceId))
-      .whenData((s) => noPlaces ? s.withoutSteps(setupStepsNeedingPlaces) : s);
+  final settings = ref.watch(currentSettingsProvider);
+  return ref.watch(workspaceSetupStatusProvider(workspaceId)).whenData((s) {
+    final shown = noPlaces ? s.withoutSteps(setupStepsNeedingPlaces) : s;
+    return switch (settings) {
+      AsyncData(:final value) when shown.firstGoal == null =>
+        shown.withFirstGoal(setupGoalFor(saidMainKind(value), shown)),
+      _ => shown,
+    };
+  });
 }
 
 /// #4619 — the business's floors, the places in use a kind sheet keeps by default. Wired by the app from the plan

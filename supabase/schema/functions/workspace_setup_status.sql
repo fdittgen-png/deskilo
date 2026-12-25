@@ -191,6 +191,7 @@ begin
        where array_position(v_order, s->>'milestone') <= v_rank));
   end loop;
 
-  return jsonb_build_object('version', 9, 'steps', v_steps, 'milestones', v_milestones);
+  return jsonb_build_object('version', 9, 'steps', v_steps, 'milestones', v_milestones,
+    'first_goal', public.setup_first_goal(p_workspace_id, v_steps));
 end;
 $function$

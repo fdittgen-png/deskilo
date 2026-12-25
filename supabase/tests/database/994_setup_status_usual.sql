@@ -3,7 +3,7 @@
 -- a person set; what is changed is set, what is changed back is usual again, and a person can keep the usual value: that
 -- counts for everybody who configures the business, until it is taken back. Rolled back.
 begin;
-select plan(31);
+select plan(47);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009941' || lpad(n::text, 4, '0'))::uuid;
@@ -37,6 +37,13 @@ $$;
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'usual-' || n || '@example.test', '', now(), now(), now()
   from generate_series(1, 3) n;
+-- the first goal of the business of the kind [p_kind], in one line: the goal, its steps, how many are set, whether it is
+-- reached, and the step that leads to it
+create function pg_temp.goal(p_kind text) returns text language sql as $$
+  select concat_ws(' ', g ->> 'goal', (select string_agg(x, '+') from jsonb_array_elements_text(g -> 'steps') x), g ->> 'done', g ->> 'reached',
+           coalesce('next ' || public.setup_goal_next_step(s), 'nothing next'))
+    from (select public.workspace_setup_status(b.id) as s from business b where b.kind = p_kind) a cross join lateral (select a.s -> 'first_goal' as g) f
+$$;
 do $$ begin insert into business select k.code, pg_temp.opens(k.code) from public.business_kinds k; end $$;
 
 -- ── one second old ──
@@ -45,6 +52,58 @@ select is((select string_agg(b.kind || ' ' || (s ->> 'step') || ' ' || coalesce(
             where s ->> 'state' = 'ready' and coalesce(s ->> 'value', '') not in ('usual', 'missing')),
   null, 'a business of any kind, one second old, has nothing that a person set');
 
+
+-- ── what comes first ──
+select is(pg_temp.goal('shop'), 'invoice legal_identity+payment_methods 0 false next legal_identity', 'a shop: an invoice');
+select is(pg_temp.goal('service'), 'invoice legal_identity+payment_methods 0 false next legal_identity', 'a service company: an invoice');
+select is(pg_temp.goal('freelancer'), 'invoice legal_identity+payment_methods 0 false next legal_identity', 'a freelancer: an invoice');
+select is(pg_temp.goal('studio'), 'class_booking session_services+session_timetable 0 false next session_services', 'a studio: a class booked');
+select is(pg_temp.goal('practice'), 'appointment session_services+session_practitioners 0 false next session_services', 'a practice: an appointment');
+select is(pg_temp.goal('salon'), 'appointment session_services+session_practitioners 0 false next session_services', 'a salon: an appointment');
+select is(pg_temp.goal('coworking'), 'place_booking places+pricing 0 false next places', 'a coworking space: a place booked');
+select is(pg_temp.goal('association'), 'membership_fee invite 0 false next member_rights',
+  'an association: a membership fee; without places the guide has no fees step, and the invitation waits for the members'' rights');
+
+-- a studio that gives no sessions has the next goal of its kind
+update public.workspaces set feature_flags = feature_flags || '{"sessions": false}' where id = (select id from business where kind = 'studio');
+select is(pg_temp.goal('studio'), 'invoice legal_identity+payment_methods 0 false next legal_identity', 'a studio without classes: an invoice');
+-- a business that never said its kind, and one of a kind this table does not know
+select is(public.setup_first_goal(gen_random_uuid(), '[{"step": "session_services", "state": "blocked", "value": "missing"}, {"step": "places", "state": "not_applicable"}]') ->> 'goal',
+  'class_booking', 'without a kind, the first goal with a step that applies');
+select is(public.setup_first_goal(gen_random_uuid(), '[{"step": "basics", "state": "ready", "value": "usual"}]'), null, 'no goal where none has a step');
+
+-- the service company on its way to the first invoice
+update public.workspaces set legal_id = '30326504500017', vat_id = 'FR40303265045', street = '1 rue du Test', city = 'Paris', postal_code = '75001'
+ where id = (select id from business where kind = 'service');
+select is(pg_temp.goal('service'), 'invoice legal_identity+payment_methods 1 false next payment_methods', 'who the business is: one of two');
+update public.workspaces set payment_instructions = '{"iban": "FR7630006000011234567890189"}' where id = (select id from business where kind = 'service');
+select is(pg_temp.goal('service'), 'invoice legal_identity+payment_methods 2 false nothing next', 'and its bank account: both');
+create temp table issued (id uuid);
+do $$
+declare ws uuid := (select id from business where kind = 'service'); customer uuid; service jsonb; draft jsonb;
+begin
+  customer := public.billing_customer_create_v1(ws, '{"first_name": "Ada", "last_name": "Client", "street": "2 rue du Test", "city": "Paris", "postal_code": "75002", "country_code": "FR"}');
+  service := to_jsonb(public.create_service_v1(ws, gen_random_uuid(), '{"name": "First service", "price_cents": 6000, "duration_minutes": 60, "supply_class": "general"}'));
+  draft := to_jsonb(public.save_standalone_invoice_draft_v1(ws, null, null, customer, current_date, current_date + 30, '', '', jsonb_build_array(jsonb_build_object(
+    'description', 'First service', 'quantity', '1', 'unit_price', '60', 'basis', 'gross', 'supply', 'general', 'base_quantity', '1', 'service_id', service ->> 'id',
+    'unit', '{"code": "piece", "label": "pc", "un_ece_code": "H87"}'::jsonb))));
+  perform set_config('t.draft', draft::text, true);
+end $$;
+select is(pg_temp.goal('service'), 'invoice legal_identity+payment_methods 2 false nothing next', 'a draft is no invoice yet');
+do $$
+declare ws uuid := (select id from business where kind = 'service'); draft jsonb := current_setting('t.draft')::jsonb;
+begin
+  insert into issued select (public.issue_standalone_invoice_v1(ws, (draft ->> 'draft_id')::uuid, (draft ->> 'revision')::int, gen_random_uuid()) ->> 'invoice_id')::uuid;
+end $$;
+select is(pg_temp.goal('service'), 'invoice legal_identity+payment_methods 2 true nothing next', 'the first invoice is issued: reached');
+do $$
+declare ws uuid := (select id from business where kind = 'service'); batch uuid;
+begin
+  insert into public.sample_data_batches (workspace_id, request_id) values (ws, gen_random_uuid()) returning id into batch;
+  insert into public.sample_data_records (batch_id, workspace_id, table_name, record_id)
+  select batch, ws, 'members', i.member_id from public.invoices i join issued on issued.id = i.id;
+end $$;
+select is(pg_temp.goal('service'), 'invoice legal_identity+payment_methods 2 false nothing next', 'an invoice to a sample person counts for nothing');
 
 -- person 2 configures the business too, person 3 is a member who does not
 insert into public.members (workspace_id, user_id, is_admin, status)

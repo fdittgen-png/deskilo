@@ -5,8 +5,17 @@
 // so the business kinds show in the Demo; every other space, Leipzig
 // included, keeps the registry default (coworking).
 import '../../features/workspace/domain/business_profile.dart';
+import '../../features/workspace/domain/known_business_kind.dart';
 import '../settings/settings.dart';
 import 'demo_space_ids.dart';
+
+/// The main kind the space [workspaceId] says it is in the seed; null for one that says none.
+KnownBusinessKind? demoSeedKind(String workspaceId) {
+  for (final v in demoSettingSeed) {
+    if (v.workspaceId == workspaceId && v.key == businessKindKey) return KnownBusinessKind.fromCode('${v.value}');
+  }
+  return null;
+}
 
 const List<SettingVersion> demoSettingSeed = [
   SettingVersion(

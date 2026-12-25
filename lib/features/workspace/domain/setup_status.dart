@@ -8,6 +8,8 @@
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'setup_first_goal.dart';
+
 /// A time as the guide says it: a range, never a promise.
 typedef SetupEstimate = ({int low, int high});
 
@@ -144,18 +146,28 @@ class SetupMilestoneStatus {
 
 /// The whole answer.
 class SetupStatus {
-  const SetupStatus({this.steps = const [], this.milestones = const []});
+  const SetupStatus({
+    this.steps = const [],
+    this.milestones = const [],
+    this.firstGoal,
+  });
 
   final List<SetupStepStatus> steps;
   final List<SetupMilestoneStatus> milestones;
 
+  /// The first thing this kind of business wants to have done, with the steps
+  /// before it; null when none fits and from a server that does not say it.
+  final SetupFirstGoal? firstGoal;
+
   static SetupStatus fromJson(Object? json) {
     final r = JsonReader.orEmpty(json, context: 'workspace_setup_status');
+    final steps = [
+      for (final raw in r.list('steps'))
+        if (raw is Map) _step(JsonReader.of(raw, context: 'setup step')),
+    ];
     return SetupStatus(
-      steps: [
-        for (final raw in r.list('steps'))
-          if (raw is Map) _step(JsonReader.of(raw, context: 'setup step')),
-      ],
+      steps: steps,
+      firstGoal: _firstGoal(r.raw('first_goal'), steps),
       milestones: [
         for (final raw in r.list('milestones'))
           if (raw is Map)
@@ -178,6 +190,27 @@ class SetupStatus {
       manual: s.boolOr('manual', fallback: false),
       estimateMinutes: s.intOrNull('estimate_minutes') ?? 5,
     );
+  }
+
+  /// The first goal of the answer, its steps taken from [steps]; null for a
+  /// goal this app does not know and for one without a step it knows.
+  static SetupFirstGoal? _firstGoal(
+    Object? json,
+    List<SetupStepStatus> steps,
+  ) {
+    if (json is! Map) return null;
+    final r = JsonReader.of(json, context: 'setup first goal');
+    final goal = SetupGoal.fromCode(r.stringOrNull('goal'));
+    if (goal == null) return null;
+    final ids = r.strings('steps');
+    return SetupFirstGoal(
+      goal: goal,
+      steps: [
+        for (final s in steps)
+          if (ids.contains(s.step)) s,
+      ],
+      reached: r.boolOr('reached', fallback: false),
+    ).withStepsOf(steps);
   }
 
   static SetupMilestoneStatus _milestone(JsonReader m) => SetupMilestoneStatus(
@@ -237,9 +270,42 @@ class SetupStatus {
         s,
   ];
 
-  /// The one next action: the first of [toDo] the owner can act on now,
-  /// else the first of a later milestone, else the first optional step.
+  /// The step that leads to [firstGoal]: the first of its steps nobody has
+  /// set yet. Null once the goal is reached or its steps are set; a step the
+  /// owner set aside for later is left alone.
+  SetupStepStatus? get _nextForGoal {
+    final goal = firstGoal;
+    if (goal == null || goal.reached) return null;
+    for (final s in goal.steps) {
+      if (s.settled || s.state == SetupStepState.deferred) continue;
+      if (_openFirst(s) case final open?) return open;
+    }
+    return null;
+  }
+
+  /// [step] when the owner can act on it now; when it waits for another step,
+  /// the one it waits for, however far back. Null when that is nothing the
+  /// owner can do.
+  SetupStepStatus? _openFirst(SetupStepStatus step) {
+    final seen = <String>{};
+    SetupStepStatus? at = step;
+    while (at != null && at.state == SetupStepState.blocked) {
+      // A server's list could name a circle; the guide must still open.
+      if (!seen.add(at.step)) return null;
+      final waitsFor = at.blockedBy.firstOrNull;
+      at = steps.where((s) => s.step == waitsFor).firstOrNull;
+    }
+    return switch (at?.state) {
+      SetupStepState.needsConfiguration || SetupStepState.ready => at,
+      _ => null,
+    };
+  }
+
+  /// The one next action: what the first goal still needs, else the first of
+  /// [toDo] the owner can act on now, else the first of a later milestone,
+  /// else the first optional step.
   SetupStepStatus? get nextStep {
+    if (_nextForGoal case final step?) return step;
     for (final s in toDo) {
       if (s.state == SetupStepState.needsConfiguration) return s;
     }
@@ -285,9 +351,20 @@ class SetupStatus {
 
   /// This status with every step's observed range taken from [ranges]
   /// (by step id); a step the instance has not observed keeps none.
-  SetupStatus withObserved(Map<String, SetupEstimate> ranges) => SetupStatus(
-    steps: [for (final s in steps) s.withObserved(ranges[s.step])],
+  SetupStatus withObserved(Map<String, SetupEstimate> ranges) {
+    final observed = [for (final s in steps) s.withObserved(ranges[s.step])];
+    return SetupStatus(
+      steps: observed,
+      milestones: milestones,
+      firstGoal: firstGoal?.withStepsOf(observed),
+    );
+  }
+
+  /// This status with [goal] as its first goal.
+  SetupStatus withFirstGoal(SetupFirstGoal? goal) => SetupStatus(
+    steps: steps,
     milestones: milestones,
+    firstGoal: goal,
   );
 
   /// #2869 — steps outside the levels the owner chose. The server marks a

@@ -10,7 +10,9 @@ import '../../../features/events/domain/validation_policy.dart';
 import '../../../features/money/domain/dunning.dart';
 import '../../../features/money/domain/invoice_pdf_template.dart';
 import '../../../features/reservations/domain/reservation.dart';
+import '../../../features/workspace/domain/known_business_kind.dart';
 import '../../../features/workspace/domain/member.dart';
+import '../../../features/workspace/domain/setup_first_goal.dart';
 import '../../../features/workspace/domain/setup_status.dart';
 import '../../../features/workspace/domain/setup_steps.dart';
 import '../../../features/workspace/domain/workspace.dart';
@@ -104,6 +106,7 @@ class DemoSetupRepository extends FakeLocalSetupRepository {
     required this.rows,
     this.spaces = const {},
     this.sourcesOf,
+    this.kindOf,
     Map<String, Set<String>> acknowledged = const {},
   }) : _acknowledged = {
          for (final e in acknowledged.entries) e.key: {...e.value},
@@ -118,6 +121,9 @@ class DemoSetupRepository extends FakeLocalSetupRepository {
   /// #3846 — the sources of a space, made when the guide of that space is
   /// read, for the spaces [spaces] does not list.
   final DemoSetupSources? Function(String workspaceId)? sourcesOf;
+
+  /// The main kind of a space; null for one that has not said it.
+  final KnownBusinessKind? Function(String workspaceId)? kindOf;
   final Map<String, Set<String>> _acknowledged;
 
   @override
@@ -130,6 +136,8 @@ class DemoSetupRepository extends FakeLocalSetupRepository {
       country: row.countryCode,
       ready: await _demoSetupEvidence(row, sources),
       acknowledged: {...?_acknowledged[workspaceId]},
+      kind: kindOf?.call(workspaceId),
+      reached: _reachedGoals(workspaceId, sources.money),
     );
   }
 
@@ -153,6 +161,24 @@ class DemoSetupRepository extends FakeLocalSetupRepository {
     String workspaceId,
     String step,
   ) async => _acknowledged[workspaceId]?.remove(step);
+}
+
+/// The first goals that have happened in the space [id]. The seed books a
+/// client in every timetable and with every practitioner it has, so those
+/// stand for the bookings; a place booked is a step of the guide itself.
+Set<SetupGoal> _reachedGoals(String id, DemoMoney money) {
+  final issued = [
+    for (final i in money.invoices)
+      if (i.workspaceId == id && !i.isCreditNote) i,
+  ];
+  final sessions = demoSessionSetupEvidence(id, money.clock());
+  return {
+    if (issued.isNotEmpty) SetupGoal.invoice,
+    if (issued.any((i) => i.lines.any((l) => l.kind == 'subscription')))
+      SetupGoal.membershipFee,
+    if (sessions['session_timetable'] ?? false) SetupGoal.classBooking,
+    if (sessions['session_practitioners'] ?? false) SetupGoal.appointment,
+  };
 }
 
 /// The steps whose evidence [row]'s space holds, by step id.

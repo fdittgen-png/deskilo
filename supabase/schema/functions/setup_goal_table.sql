@@ -1,0 +1,10 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.setup_goal_table()
+ RETURNS jsonb
+ LANGUAGE sql
+ IMMUTABLE
+ SET search_path TO 'public'
+AS $function$
+  select $json${"steps":{"invoice":["legal_identity","payment_methods"],"class_booking":["session_services","session_timetable"],"appointment":["session_services","session_practitioners"],"place_booking":["places","pricing"],"membership_fee":["pricing","invite"]},"order":{"coworking":["place_booking","membership_fee","invoice"],"studio":["class_booking","appointment","invoice"],"practice":["appointment","class_booking","invoice"],"salon":["appointment","class_booking","invoice"],"freelancer":["invoice"],"shop":["invoice"],"service":["invoice"],"association":["membership_fee","invoice","place_booking"]},"usual_order":["place_booking","class_booking","appointment","invoice","membership_fee"]}$json$::jsonb;
+$function$
