@@ -15,6 +15,6 @@ begin
   end if;
   -- encode breaks its lines, and a strict base64 reader refuses a line break
   return jsonb_build_object('file_name', v_doc.file_name, 'file_type', v_doc.file_type,
-    'content_base64', translate(encode(v_doc.source_bytes, 'base64'), E'\n', ''));
+    'content_base64', translate(encode(v_doc.source_bytes, 'base64'), E'\n', ''), 'source_xml', v_doc.source_xml);
 end;
 $function$

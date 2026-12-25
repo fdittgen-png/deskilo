@@ -19,6 +19,7 @@ import {
   TOKEN,
   WORDS,
 } from "./fakes_test.ts";
+import { cii, deflated, Pdf, ublInvoice } from "./pdf_fixtures_test.ts";
 import { type Deps, handle, LEASE_SECONDS, RECEIVE_SECRET_HEADER, serve } from "./index.ts";
 import { CALL_TIMEOUT_MS, ORIGINAL_BYTES, SEARCH_BYTES } from "./platform.ts";
 import { BYTES_A_ROUND, DOCUMENTS_A_ROUND, PAGES_A_ROUND, ROUNDS_UNTIL_GIVEN_UP, RUN_BUDGET_MS } from "./round.ts";
@@ -225,6 +226,81 @@ Deno.test("too large whatever it declares, refused for good, empty, of an unknow
   assert(db.of("flow-4").p_content !== null, "the bytes of an unknown kind are kept");
   assert(pulled <= ORIGINAL_BYTES / mega + 2, "the reading stops at the limit");
   assertEquals([read.stored, read.unreadable, read.complete, db.states.ws1.position], [6, 5, true, time(6)]);
+});
+
+/** What stands in the table of [flows]: type, reason, and the start of the data beside it. */
+const standing = (db: Db, flows: string[]) =>
+  flows.map((id) => [db.of(id).p_file_type, db.of(id).p_reason, (db.of(id).p_source_xml as string | null)?.slice(0, 5000) ?? null]);
+
+Deno.test("a PDF waits with the data inside it; without any, the platform is asked once for the XML it made", async () => {
+  const db = database({ ws1: account("one") });
+  const data = cii(CONTENT);
+  const pdf = new Pdf().stream(5, await deflated(data)).end();
+  const bare = new Pdf().end();
+  const ids = ["flow-1", "flow-2", "flow-3", "flow-4", "flow-5", "flow-6", "flow-7", "flow-8", "flow-9"];
+  const documents: Record<string, number | string | (() => Response)> = {
+    "flow-1": () => new Response(pdf),
+    "flow-2": `<order>${CONTENT}</order>`,
+    "converted flow-3": ublInvoice(CONTENT),
+    "converted flow-4": () => new Response(pdf),
+    "converted flow-5": 404,
+    "converted flow-6": 400,
+    "converted flow-7": "<order/>",
+    "converted flow-8": () => new Response(new Uint8Array(ORIGINAL_BYTES + 1)),
+    "converted flow-9": () => new Response(null),
+  };
+  for (const id of ids.slice(2)) documents[id] = () => new Response(bare);
+  const p = platform({ "": { results: ids.map((id, i) => flow(id, i + 1)) } }, documents);
+  const [read] = await run(db, p.fetchFn);
+  assertEquals(standing(db, ids), [
+    ["pdf", null, data],
+    ["xml", null, null],
+    ["pdf", null, ublInvoice(CONTENT)],
+    ...ids.slice(3).map(() => ["pdf", "no_data", null]),
+  ]);
+  assertEquals([fromBase64(String(db.of("flow-1").p_content)), fromBase64(String(db.of("flow-4").p_content))], [pdf, bare], "the original stays as it came");
+  assertEquals([p.converted, read.stored, read.unreadable, read.complete], [ids.slice(2), 9, 6, true]);
+  await run(db, p.fetchFn);
+  assertEquals([p.fetched.length, p.converted.length], [9, 7], "each is asked for once");
+});
+
+Deno.test("while the platform does not say what it made of a PDF, the document is not stored; given up, the PDF is kept", async () => {
+  const documents = (converted: number | (() => Response)) => {
+    const four = ["flow-1", "flow-2", "flow-3", "flow-4"];
+    const files = Object.fromEntries(four.map((id) => [id, () => new Response(new Pdf().end())]));
+    return platform({ "": { results: four.map((id) => flow(id, 1)) } }, { ...files, ...Object.fromEntries(four.map((id) => [`converted ${id}`, converted])) });
+  };
+  const late = () => {
+    throw new DOMException(WORDS, "TimeoutError");
+  };
+  const waits: Array<[number | (() => Response), Row]> = [
+    [503, { kind: "unreachable", status: 503 }],
+    [403, { kind: "unreachable", status: 403 }],
+    [late, { kind: "unreachable" }],
+  ];
+  for (const [converted, failure] of waits) {
+    const db = database({ ws1: account("one") });
+    assertEquals((await run(db, documents(converted).fetchFn))[0].failure, failure);
+    assertEquals([db.deliveries.size, Object.values(db.states.ws1.undelivered)], [0, [1, 1, 1, 1]], "the platform gave the PDFs: the fault is theirs");
+    await run(db, documents(() => new Response(cii("F-1"))).fetchFn);
+    assertEquals(standing(db, ["flow-4"]), [["pdf", null, cii("F-1")]]);
+  }
+  const db = database({ ws1: account("one") });
+  for (let round = 1; round < ROUNDS_UNTIL_GIVEN_UP; round++) await run(db, documents(503).fetchFn);
+  assertEquals([(await run(db, documents(503).fetchFn))[0].complete, standing(db, ["flow-1", "flow-4"])], [true, [["pdf", "no_data", null], ["pdf", "no_data", null]]]);
+  assert(db.of("flow-1").p_content !== null, "a person can still open it");
+  const refused = database({ ws1: account("one") });
+  assertEquals((await run(refused, documents(401).fetchFn))[0].failure, { kind: "refused", status: 401 });
+  assertEquals([refused.deliveries.size, refused.states.ws1.undelivered], [0, {}]);
+});
+
+Deno.test("what was made of a PDF counts to the round's bytes: without room for it the PDF waits for the next round", async () => {
+  const db = database({ ws1: account("one") });
+  const large = () => new Response(new Pdf().raw(" ".repeat(9 * 1024 * 1024)).end());
+  const ids = ["flow-1", "flow-2", "flow-3", "flow-4"];
+  const p = platform({ "": { results: ids.map((id) => flow(id, 1)) } }, Object.fromEntries(ids.map((id) => [id, large])));
+  assertEquals([(await run(db, p.fetchFn))[0].complete, db.flows(), p.fetched.length, p.converted.length], [false, ids.slice(0, 3), 4, 3]);
+  assertEquals([(await run(db, p.fetchFn))[0].complete, db.flows()], [true, ids]);
 });
 
 Deno.test("a search answer past its limit, or one without results, is no page: the position does not move", async () => {

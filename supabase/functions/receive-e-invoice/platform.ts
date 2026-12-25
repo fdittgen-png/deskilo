@@ -10,11 +10,12 @@ import { readBoundedBytes } from "../_shared/body.ts";
 import { clientCredentialsToken, type Config, type Fetch, join, parseJson } from "../_shared/platform_client.ts";
 import { DestinationRefused } from "../_shared/safe_fetch.ts";
 import { type Received, receivedDocument, unreadable } from "./document.ts";
+import { invoiceXml } from "./embedded.ts";
 
 /** The longest one call may take, its answer read to the end. */
 export const CALL_TIMEOUT_MS = 15_000;
-/** One original: an invoice with its attachments stays well below, and the function's memory holds it twice (as bytes
- * and as base64). The table's check holds the same number. */
+/** One file of a flow: an invoice with its attachments stays well below, and the function's memory holds it twice (as
+ * bytes and as base64). The table's check holds the same number. */
 export const ORIGINAL_BYTES = 10 * 1024 * 1024;
 /** One page of the search: a hundred flows with their acknowledgements weigh a few hundred kilobytes. */
 export const SEARCH_BYTES = 2 * 1024 * 1024;
@@ -51,6 +52,14 @@ export type Page = { flows: Flow[]; skipped: number; next: string | null | undef
 /** Rejects once [signal] fires: whatever a call still waits for, a name or a body, is given up. */
 const ended = (signal: AbortSignal) =>
   new Promise<never>((_, reject) => signal.addEventListener("abort", () => reject(signal.reason), { once: true }));
+
+/** The answers after which an original is not asked for again. */
+const FINAL_FOR_ORIGINAL = new Set([404, 410, 413]);
+/** The refusals that can pass: a right that is missing, a call that took too long or came too early. */
+const TRANSIENT = new Set([403, 408, 425]);
+
+/** A document not handed over this time, answered with [status]. */
+const failedWith = (status: number): { failed: Failure } => ({ failed: { kind: "unreachable", status } });
 
 /** One call, its answer read by [read] within the same time. A failure is told as its kind, never in its own words. */
 async function call<T>(
@@ -124,21 +133,38 @@ export class Platform {
     });
   }
 
-  /** The original of [flowId], or why the platform did not hand it over this time. Only a refused key (401) and a
-   * platform that is asked too often (429) end the read; whatever else goes wrong is the document's own. */
+  /** The original of [flowId], or why the platform did not hand it over this time. */
   async original(flowId: string): Promise<Received | { failed: Failure }> {
-    const url = join(this.config.base_url, `v1/flows/${encodeURIComponent(flowId)}?docType=Original`);
+    const got = await this.#file(flowId, "Original");
+    if ("failed" in got) return got;
+    if ("status" in got) return FINAL_FOR_ORIGINAL.has(got.status) ? unreadable("not_available") : failedWith(got.status);
+    return got.bytes === null ? unreadable("too_large") : receivedDocument(got.bytes);
+  }
+
+  /** The invoice's XML the platform made of [flowId]: null when it made none, or something else, and why when it did not
+   * say this time. */
+  async converted(flowId: string): Promise<string | null | { failed: Failure }> {
+    const got = await this.#file(flowId, "Converted");
+    if ("failed" in got) return got;
+    if ("status" in got) return got.status >= 400 && got.status < 500 && !TRANSIENT.has(got.status) ? null : failedWith(got.status);
+    return got.bytes === null ? null : await invoiceXml(got.bytes);
+  }
+
+  /** One file of [flowId]: its bytes (null when it is too large), the status of a refusal, or how the call failed. Only
+   * a refused key (401) and a platform that is asked too often (429) end the read; whatever else goes wrong is the
+   * document's own. */
+  async #file(
+    flowId: string,
+    docType: "Original" | "Converted",
+  ): Promise<{ bytes: Uint8Array<ArrayBuffer> | null } | { status: number } | { failed: Failure }> {
+    const url = join(this.config.base_url, `v1/flows/${encodeURIComponent(flowId)}?docType=${docType}`);
     const init = { method: "GET", headers: { "Authorization": `Bearer ${this.#token}`, "Accept": "*/*" } };
     try {
       return await call(this.fetchImpl, url, init, async (res, signal) => {
-        if (res.ok) {
-          const bytes = await readBoundedBytes(res, ORIGINAL_BYTES, signal, (n) => this.documentBytes += n);
-          return bytes === null ? unreadable("too_large") : receivedDocument(bytes);
-        }
+        if (res.ok) return { bytes: await readBoundedBytes(res, ORIGINAL_BYTES, signal, (n) => this.documentBytes += n) };
         await res.body?.cancel();
-        if (res.status === 404 || res.status === 410 || res.status === 413) return unreadable("not_available");
         if (res.status === 401 || res.status === 429) throw refusal(res.status);
-        return { failed: { kind: "unreachable", status: res.status } as const };
+        return { status: res.status };
       });
     } catch (error) {
       // a timeout, a broken connection or a refused address: [call] told it as its kind, without a status

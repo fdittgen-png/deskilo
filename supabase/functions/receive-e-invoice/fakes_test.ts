@@ -138,7 +138,8 @@ export const flow = (id: unknown, n: number, more: Row = {}): Row => ({
 export type Page = { results: unknown; nextCursor?: unknown } | number;
 
 /** The platform: its pages by cursor ("" the first), its documents by flow id
- * (a status, a text or an answer; an XML invoice when none is named). */
+ * (a status, a text or an answer; an XML invoice when none is named), and by
+ * the id after "converted " what it made of one (404 when none is named). */
 export function platform(
   pages: Record<string, Page>,
   documents: Record<string, number | string | (() => Response)> = {},
@@ -146,6 +147,7 @@ export function platform(
 ) {
   const searches: Row[] = [];
   const fetched: string[] = [];
+  const converted: string[] = [];
   const refusal = (status: number) => new Response(JSON.stringify({ errorCode: "E", errorMessage: WORDS }), { status });
   const answer = (url: URL, init?: RequestInit): Response => {
     if (url.pathname === "/token") {
@@ -158,10 +160,11 @@ export function platform(
       const page = pages[String(body.cursor ?? "")] ?? 400;
       return typeof page === "number" ? refusal(page) : Response.json({ limit: 100, ...page });
     }
-    assertEquals(url.searchParams.get("docType"), "Original");
+    const docType = url.searchParams.get("docType");
+    assertEquals(["Original", "Converted"].includes(String(docType)), true);
     const id = decodeURIComponent(url.pathname.replace("/flow/v1/flows/", ""));
-    fetched.push(id);
-    const doc = documents[id] ?? `<?xml version="1.0"?><Invoice>${CONTENT} ${id}</Invoice>`;
+    (docType === "Original" ? fetched : converted).push(id);
+    const doc = docType === "Converted" ? documents[`converted ${id}`] ?? 404 : documents[id] ?? `<?xml version="1.0"?><Invoice>${CONTENT} ${id}</Invoice>`;
     return typeof doc === "number" ? refusal(doc) : typeof doc === "string" ? new Response(doc) : doc();
   };
   const fetchFn = ((input: string | URL | Request, init?: RequestInit) => {
@@ -171,5 +174,5 @@ export function platform(
       return Promise.reject(error);
     }
   }) as typeof fetch;
-  return { fetchFn, searches, fetched };
+  return { fetchFn, searches, fetched, converted };
 }

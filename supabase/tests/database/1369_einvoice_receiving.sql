@@ -3,7 +3,7 @@
 -- states that hold together, the lease that guards every write, how far an account is read, the switch and its refusals,
 -- the schedule's quiet cases, the export and the deletion of a business. Rolled back.
 begin;
-select plan(90);
+select plan(98);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select ('00000000-0000-4000-8000-0013690000' || lpad(n::text, 2, '0'))::uuid
@@ -69,9 +69,9 @@ create or replace function pg_temp.claimed(p_key text) returns text language sql
   select current_setting('t.claim')::jsonb ->> p_key
 $f$;
 create or replace function pg_temp.store(p_flow text, p_content text default 'PHgvPg==', p_reason text default null,
-  p_type text default 'xml', p_name text default 'a.xml', p_ws int default 11) returns text language sql as $f$
+  p_type text default 'xml', p_name text default 'a.xml', p_ws int default 11, p_xml text default null) returns text language sql as $f$
   select public.einvoice_receive_store_v1(pg_temp.u(p_ws), current_setting('t.lease')::uuid, p_flow, p_name, p_type,
-    p_content, p_reason, '2026-12-01T10:00:00Z')
+    p_content, p_xml, p_reason, '2026-12-01T10:00:00Z')
 $f$;
 create or replace function pg_temp.known(p_flows text[], p_ws int default 11) returns text[] language sql as $f$
   select public.einvoice_receive_known_v1(pg_temp.u(p_ws), current_setting('t.lease')::uuid, p_flows)
@@ -159,6 +159,12 @@ select is(pg_temp.known(array['flow-9', 'flow-2', 'flow-1']), array['flow-1', 'f
 select is(pg_temp.known(array['flow-1'], 12), '{}'::text[], 'another business has none of them');
 select is(public.einvoice_receive_known_v1(pg_temp.u(11), gen_random_uuid(), array['flow-1']), '{}'::text[], 'nor hears whoever does not hold the lease');
 
+-- a PDF: its bytes as they came, its data beside them
+select is(pg_temp.store('flow-pdf', 'JVBERi0=', null, 'pdf', 'c.pdf', p_xml => '<cii/>'), 'stored', 'a PDF is stored with its data');
+select is(pg_temp.store('flow-bare', 'JVBERi0=', 'no_data', 'pdf', 'd.pdf'), 'stored', 'a PDF without data is stored with the reason');
+select throws_ok($$select pg_temp.store('flow-3', 'JVBERi0=', null, 'pdf', 'e.pdf')$$, '23514', NULL, 'it cannot wait without its data');
+select throws_ok($$select pg_temp.store('flow-3', p_xml => '<cii/>')$$, '23514', NULL, 'and an XML has no second one beside it');
+
 -- ── the states hold together ──
 select throws_ok($$update public.einvoice_deliveries set state = 'filed' where flow_id = 'flow-1'$$, '23514', NULL,
   'filed needs its place in the inbox');
@@ -237,12 +243,19 @@ exception when insufficient_privilege then
   return sqlstate;
 end
 $f$;
-select is(pg_temp.file_of('flow-1'), '{"file_name": "a.xml", "file_type": "xml", "content_base64": "PHgvPg=="}'::jsonb,
+select is(pg_temp.file_of('flow-1'), '{"file_name": "a.xml", "file_type": "xml", "content_base64": "PHgvPg==", "source_xml": null}'::jsonb,
   'whoever sees the finances opens the original');
+select is(pg_temp.file_of('flow-pdf'), '{"file_name": "c.pdf", "file_type": "pdf", "content_base64": "JVBERi0=", "source_xml": "<cii/>"}'::jsonb,
+  'a PDF comes with the data found of it');
+select is((select document_hash from public.einvoice_deliveries where flow_id = 'flow-pdf'), encode(sha256('%PDF-'::bytea), 'hex'),
+  'and its hash is that of the PDF');
+select is(pg_temp.file_of('flow-bare') - 'file_name' - 'file_type', '{"content_base64": "JVBERi0=", "source_xml": null}'::jsonb,
+  'a PDF without data can still be opened');
 select is(pg_temp.file_of('flow-2') ->> 'content_base64', null, 'a document without bytes says so');
 select is(pg_temp.read_as('authenticated', 'select string_agg(flow_id, '','' order by flow_id collate "C") from public.einvoice_deliveries'),
-  'flow-1,flow-2', 'and reads the list');
+  'flow-1,flow-2,flow-bare,flow-pdf', 'and reads the list');
 select is(pg_temp.read_as('authenticated', 'select source_bytes from public.einvoice_deliveries limit 1'), '42501', 'but never the bytes from the table');
+select is(pg_temp.read_as('authenticated', 'select source_xml from public.einvoice_deliveries limit 1'), '42501', 'nor the data of a PDF');
 select is(pg_temp.read_as('authenticated', 'insert into public.einvoice_deliveries (workspace_id, provider, flow_id) values (gen_random_uuid(), ''fr_pa'', ''x'') returning flow_id'),
   '42501', 'and writes nothing');
 select is(pg_temp.read_as('authenticated', 'select count(*) from public.einvoice_receive_states'), '42501', 'nor reads the job''s state');
@@ -274,10 +287,12 @@ select is((select count(*)::int from pg_proc p
 -- ── the export and the end of a business ──
 select pg_temp.as_user(1);
 select is((select jsonb_array_length(t -> 'rows') || '|' || (t -> 'columns' ? 'document_hash') || '|' || (t -> 'columns' ? 'source_bytes')
+                  || '|' || (t -> 'columns' ? 'source_xml')
              from jsonb_array_elements(public.export_workspace_records(pg_temp.u(11))) t where t ->> 'table' = 'einvoice_deliveries'),
-  '2|true|false', 'the export carries the documents, without their bytes');
+  '4|true|false|false', 'the export carries the documents, without their bytes and without the data of a PDF');
 -- the bytes as a table export would write them (hex), as the function takes them (base64), and as they read
-select ok(e like '%flow-1%' and e not like '%source_bytes%' and e not like '%3c782f3e%' and e not like '%PHgvPg%' and e not like '%<x/>%',
+select ok(e like '%flow-1%' and e not like '%source_bytes%' and e not like '%3c782f3e%' and e not like '%PHgvPg%' and e not like '%<x/>%'
+          and e not like '%<cii/>%',
   'it names the document, and holds its bytes neither as a column nor as content')
   from (select t::text as e from jsonb_array_elements(public.export_workspace_records(pg_temp.u(11))) t
          where t ->> 'table' = 'einvoice_deliveries') x;

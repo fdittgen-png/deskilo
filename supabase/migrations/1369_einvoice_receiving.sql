@@ -6,8 +6,9 @@
 -- The invoices of a business's suppliers arrive from its French platform by themselves (AFNOR XP Z12-013, Flow Service).
 --
 --   * einvoice_deliveries: one row per document the platform handed over, with the original bytes as received and the
---     server's own SHA-256 over them. It waits, is filed in einvoice_inbox, is set aside, or cannot be read; the reason
---     is a fixed key. No client writes it, and the bytes come only through einvoice_delivery_file_v1.
+--     server's own SHA-256 over them, and beside a PDF the invoice's XML found inside it or made of it by the platform.
+--     It waits, is filed in einvoice_inbox, is set aside, or cannot be read; the reason is a fixed key. No client writes
+--     it, and the bytes and the XML come only through einvoice_delivery_file_v1.
 --   * einvoice_receive_states: the job's state per business: the switch, the account it read, how far it has read, the
 --     search it has not finished, its lease, failures and next attempt. No client reads or writes it.
 --   * set_einvoice_receiving_v1 turns receiving on or off, einvoice_receiving_v1 says how it stands.
@@ -31,6 +32,7 @@ create table public.einvoice_deliveries (
   file_name text not null default '' check (char_length(file_name) <= 255),
   file_type text check (file_type in ('xml', 'pdf')),
   source_bytes bytea check (octet_length(source_bytes) between 1 and 10485760),
+  source_xml text check (char_length(source_xml) between 1 and 5000000),
   arrived_at timestamptz not null default now(),
   flow_updated_at timestamptz,
   state text not null default 'waiting' check (state in ('waiting', 'filed', 'set_aside', 'unreadable')),
@@ -42,14 +44,17 @@ create table public.einvoice_deliveries (
   constraint einvoice_deliveries_hash_of_bytes check ((document_hash is null) = (source_bytes is null)),
   constraint einvoice_deliveries_filed_in_inbox check ((state = 'filed') = (inbox_id is not null)),
   constraint einvoice_deliveries_reason_given check ((state in ('set_aside', 'unreadable')) = (reason is not null)),
-  constraint einvoice_deliveries_bytes_or_unreadable check (source_bytes is not null or state = 'unreadable')
+  constraint einvoice_deliveries_bytes_or_unreadable check (source_bytes is not null or state = 'unreadable'),
+  -- an XML is its own data; a PDF waits only with what was found of its data
+  constraint einvoice_deliveries_data_of_pdf check (source_xml is null or (file_type is not null and file_type = 'pdf')),
+  constraint einvoice_deliveries_pdf_waits_with_data check (state <> 'waiting' or file_type is distinct from 'pdf' or source_xml is not null)
 );
 select public.ensure_system_columns('einvoice_deliveries');
 select public.ensure_table_guards('public.einvoice_deliveries', array['viewFinances']);
 create index einvoice_deliveries_waiting on public.einvoice_deliveries (workspace_id, state, arrived_at);
 create index einvoice_deliveries_inbox on public.einvoice_deliveries (inbox_id) where inbox_id is not null;
 
--- A client reads every column but the bytes: a list of documents never carries their files.
+-- A client reads every column but the files and the account's hash: a list of documents never carries their content.
 revoke select on public.einvoice_deliveries from authenticated;
 grant select (id, workspace_id, provider, flow_id, document_hash, file_name, file_type, arrived_at, flow_updated_at, state,
               reason, inbox_id, created_datetime, modified_datetime, company_id, site_id, created_by_user, modified_by_user)
@@ -59,6 +64,8 @@ comment on table public.einvoice_deliveries is
   'The documents a business''s e-invoicing platform handed over, each once, with the original as received. Written by the service role only.';
 comment on column public.einvoice_deliveries.source_bytes is
   'The original as received; read through einvoice_delivery_file_v1. Null where nothing usable came: the state is then unreadable.';
+comment on column public.einvoice_deliveries.source_xml is
+  'The invoice''s XML of a PDF: attached to it, or made of it by the platform; read through einvoice_delivery_file_v1. Null for an XML, whose bytes are the invoice.';
 comment on column public.einvoice_deliveries.account_hash is
   'SHA-256 of the base URL and the client id of the account the flow id belongs to, as in einvoice_receive_states.';
 comment on column public.einvoice_deliveries.flow_updated_at is 'When the platform last changed the flow, by its own clock.';
@@ -166,8 +173,8 @@ $fn$;
 revoke execute on function public.einvoice_receiving_v1(uuid) from public, anon;
 grant execute on function public.einvoice_receiving_v1(uuid) to authenticated;
 
--- The original of one document: {file_name, file_type, content_base64 (null when nothing usable came)}, for whoever sees
--- the finances of its business. Any other caller hears what an unknown id hears.
+-- The original of one document: {file_name, file_type, content_base64 (null when nothing usable came), source_xml (the
+-- invoice's XML of a PDF, else null)}, for whoever sees the finances of its business. Any other caller hears what an unknown id hears.
 create or replace function public.einvoice_delivery_file_v1(p_delivery_id uuid)
 returns jsonb language plpgsql stable security definer set search_path = '' as $fn$
 declare
@@ -179,7 +186,7 @@ begin
   end if;
   -- encode breaks its lines, and a strict base64 reader refuses a line break
   return jsonb_build_object('file_name', v_doc.file_name, 'file_type', v_doc.file_type,
-    'content_base64', translate(encode(v_doc.source_bytes, 'base64'), E'\n', ''));
+    'content_base64', translate(encode(v_doc.source_bytes, 'base64'), E'\n', ''), 'source_xml', v_doc.source_xml);
 end;
 $fn$;
 revoke execute on function public.einvoice_delivery_file_v1(uuid) from public, anon;
@@ -262,32 +269,33 @@ $fn$;
 revoke execute on function public.einvoice_receive_leased(uuid, uuid) from public, anon, authenticated;
 
 -- One document: 'stored', 'known' when its flow is stored already (the row stays as it is), or 'lease_lost' when nothing
--- was written. p_content is the original in base64, null when nothing usable came; a reason makes it unreadable.
+-- was written. p_content is the original in base64, null when nothing usable came; p_source_xml is the invoice's XML of a
+-- PDF; a reason makes it unreadable.
 create or replace function public.einvoice_receive_store_v1(
   p_workspace_id uuid, p_lease_token uuid, p_flow_id text, p_file_name text, p_file_type text, p_content text,
-  p_reason text, p_flow_updated_at timestamptz)
+  p_source_xml text, p_reason text, p_flow_updated_at timestamptz)
 returns text language plpgsql volatile security definer set search_path = '' as $fn$
 declare
   v_bytes bytea := decode(p_content, 'base64');
 begin
   if p_reason is not null
-     and p_reason not in ('too_large', 'empty', 'not_available', 'not_delivered', 'unknown_type') then
+     and p_reason not in ('too_large', 'empty', 'not_available', 'not_delivered', 'unknown_type', 'no_data') then
     raise exception 'unknown reason' using errcode = 'DK409';
   end if;
   if not public.einvoice_receive_leased(p_workspace_id, p_lease_token) then return 'lease_lost'; end if;
   insert into public.einvoice_deliveries
-    (workspace_id, provider, account_hash, flow_id, document_hash, file_name, file_type, source_bytes, flow_updated_at,
-     state, reason)
+    (workspace_id, provider, account_hash, flow_id, document_hash, file_name, file_type, source_bytes, source_xml,
+     flow_updated_at, state, reason)
   -- the account of the lease, whatever the connection says by now
   select p_workspace_id, 'fr_pa', s.account_hash, p_flow_id, encode(sha256(v_bytes), 'hex'), coalesce(p_file_name, ''),
-         p_file_type, v_bytes, p_flow_updated_at, case when p_reason is null then 'waiting' else 'unreadable' end, p_reason
+         p_file_type, v_bytes, p_source_xml, p_flow_updated_at, case when p_reason is null then 'waiting' else 'unreadable' end, p_reason
     from public.einvoice_receive_states s where s.workspace_id = p_workspace_id
   on conflict (workspace_id, provider, account_hash, flow_id) do nothing;
   return case when found then 'stored' else 'known' end;
 end;
 $fn$;
-revoke execute on function public.einvoice_receive_store_v1(uuid, uuid, text, text, text, text, text, timestamptz) from public, anon, authenticated;
-grant execute on function public.einvoice_receive_store_v1(uuid, uuid, text, text, text, text, text, timestamptz) to service_role;
+revoke execute on function public.einvoice_receive_store_v1(uuid, uuid, text, text, text, text, text, text, timestamptz) from public, anon, authenticated;
+grant execute on function public.einvoice_receive_store_v1(uuid, uuid, text, text, text, text, text, text, timestamptz) to service_role;
 
 -- One page is done, each of its flows stored. p_step: 'next' keeps the cursor of the following page and the highest time
 -- seen; 'end' moves the position to the highest time of the whole search; 'restart' drops the search, the position

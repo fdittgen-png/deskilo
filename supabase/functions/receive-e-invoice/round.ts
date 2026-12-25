@@ -9,6 +9,7 @@
 import { describeError, logLine } from "../_shared/log.ts";
 import { type Config, type Fetch, toBase64 } from "../_shared/platform_client.ts";
 import { type Received, unreadable } from "./document.ts";
+import { embeddedInvoice } from "./embedded.ts";
 import { type Failure, type Flow, ORIGINAL_BYTES, type Page, Platform, ReadEnded } from "./platform.ts";
 
 export const FN = "receive-e-invoice";
@@ -34,8 +35,8 @@ export const ROUNDS_UNTIL_GIVEN_UP = 10;
 const FAILING_ALONE = 3;
 
 type Row = Record<string, unknown>;
-/** A flow whose document was not handed over this time, and why. */
-type Failed = { flow: Flow; failure: Failure };
+/** A flow whose document was not handed over this time, why, and what did come of it. */
+type Failed = { flow: Flow; failure: Failure; came: Received | null };
 
 export type Db = {
   rpc: (fn: string, args: Row) => PromiseLike<{ data: unknown; error: unknown }>;
@@ -172,22 +173,39 @@ export class Round {
     const failed: Failed[] = [];
     let whole = true;
     for (const flow of wanted) {
-      const room = this.#platform.documentBytes + ORIGINAL_BYTES <= BYTES_A_ROUND;
-      if (!room || this.#fetched >= DOCUMENTS_A_ROUND || this.#spent()) {
+      const got = this.#fetched < DOCUMENTS_A_ROUND && this.#hasRoom() ? await this.#document(flow) : null;
+      if (got === null) {
         whole = false;
         break;
       }
-      this.#fetched++;
-      const got = await this.#platform.original(flow.id);
-      if ("failed" in got) {
-        failed.push({ flow, failure: got.failed });
-        continue;
-      }
-      this.#handedOver++;
-      await this.#store(flow, got);
+      if ("failed" in got) failed.push({ flow, failure: got.failed, came: got.came });
+      else await this.#store(flow, got);
     }
     await this.#countFailed(failed, whole);
     return whole;
+  }
+
+  /** Whether one more file still fits into the round, by its bytes and its time. */
+  #hasRoom(): boolean {
+    return this.#platform.documentBytes + ORIGINAL_BYTES <= BYTES_A_ROUND && !this.#spent();
+  }
+
+  /** The document of [flow] as it is stored, why it was not handed over this time, or null when the round has no room to
+   * settle it. The data of a PDF is what is attached to it; where nothing is, the platform is asked once for the XML it
+   * may have made of it. */
+  async #document(flow: Flow): Promise<Received | { failed: Failure; came: Received | null } | null> {
+    this.#fetched++;
+    const original = await this.#platform.original(flow.id);
+    if ("failed" in original) return { ...original, came: null };
+    this.#handedOver++;
+    if (original.type !== "pdf" || original.bytes === null) return original;
+    const attached = await embeddedInvoice(original.bytes);
+    if (attached !== null) return { ...original, xml: attached };
+    if (!this.#hasRoom()) return null;
+    const withoutData: Received = { ...original, reason: "no_data" };
+    const converted = await this.#platform.converted(flow.id);
+    if (converted === null) return withoutData;
+    return typeof converted === "string" ? { ...original, xml: converted } : { ...converted, came: withoutData };
   }
 
   /** Counts the documents that were not handed over, gives up those that failed often enough, and ends the read while
@@ -195,10 +213,10 @@ export class Round {
   async #countFailed(failed: Failed[], whole: boolean): Promise<void> {
     const theirOwn = this.#handedOver > 0 || (whole && failed.length <= FAILING_ALONE);
     let wanted: Failure | null = null;
-    for (const { flow, failure } of failed) {
+    for (const { flow, failure, came } of failed) {
       const rounds = (this.result.undelivered[flow.id] ?? 0) + (theirOwn ? 1 : 0);
       if (rounds >= ROUNDS_UNTIL_GIVEN_UP) {
-        await this.#store(flow, unreadable("not_delivered"));
+        await this.#store(flow, came ?? unreadable("not_delivered"));
         delete this.result.undelivered[flow.id];
         continue;
       }
@@ -217,6 +235,7 @@ export class Round {
       p_file_name: flow.fileName,
       p_file_type: got.type,
       p_content: got.bytes === null ? null : toBase64(got.bytes),
+      p_source_xml: got.xml,
       p_reason: got.reason,
       p_flow_updated_at: flow.updatedAt,
     });

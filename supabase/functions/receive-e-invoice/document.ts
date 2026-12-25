@@ -1,18 +1,21 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // What a received original is, read from its bytes alone: neither the name nor
-// a header of the platform is asked.
+// a header of the platform is asked. The data inside a PDF is found in
+// embedded.ts.
 
-/** How a document stands in the table: its type and its bytes, and the reason
- * when nobody can read it. Without a reason it waits. */
+/** How a document stands in the table: its type and its bytes, the invoice's data
+ * where it does not stand in the bytes themselves (a PDF's), and the reason when
+ * nobody can read it. Without a reason it waits. */
 export type Received = {
   type: "xml" | "pdf" | null;
   bytes: Uint8Array<ArrayBuffer> | null;
-  reason: "too_large" | "empty" | "not_available" | "not_delivered" | "unknown_type" | null;
+  xml: string | null;
+  reason: "too_large" | "empty" | "not_available" | "not_delivered" | "unknown_type" | "no_data" | null;
 };
 
 /** A document of which nothing usable came, for [reason]. */
-export const unreadable = (reason: NonNullable<Received["reason"]>): Received => ({ type: null, bytes: null, reason });
+export const unreadable = (reason: NonNullable<Received["reason"]>): Received => ({ type: null, bytes: null, xml: null, reason });
 
 /** The first bytes that say what a file is; a byte order mark and blank lines before them are passed over. */
 const HEAD_BYTES = 1024;
@@ -23,12 +26,13 @@ function head(bytes: Uint8Array): string {
   return new TextDecoder(encoding).decode(bytes.subarray(0, HEAD_BYTES)).trimStart();
 }
 
-/** An original as it is stored: an XML and a PDF wait to be read, anything else is unreadable and keeps its bytes. */
+/** An original as it is stored: an XML waits as it is, whatever its root (the app's reader decides), a PDF waits for the
+ * data inside it, anything else is unreadable and keeps its bytes. */
 export function receivedDocument(bytes: Uint8Array<ArrayBuffer>): Received {
   if (bytes.byteLength === 0) return unreadable("empty");
   const start = head(bytes);
-  if (start.startsWith("%PDF-")) return { type: "pdf", bytes, reason: null };
+  if (start.startsWith("%PDF-")) return { type: "pdf", bytes, xml: null, reason: null };
   // A web page begins like an XML document and is none: a platform's error page is no invoice.
   const xml = /^<(\?xml\s|!--|[A-Za-z_])/.test(start) && !/<(!doctype\s+html|html)[\s>]/i.test(start);
-  return { type: xml ? "xml" : null, bytes, reason: xml ? null : "unknown_type" };
+  return { type: xml ? "xml" : null, bytes, xml: null, reason: xml ? null : "unknown_type" };
 }
