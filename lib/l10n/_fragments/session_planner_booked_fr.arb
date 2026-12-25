@@ -11,5 +11,7 @@
   "refusalSessionBookedMoveRemoved": "Un cours retiré du planning ne peut pas être déplacé avec les personnes inscrites : gardez-le ou annulez-le pour elles.",
   "refusalSessionBookedUnknown": "Un cours réservé est gardé, déplacé ou annulé : choisissez l’une des trois réponses.",
   "sessionPlannerBookedNotNotified": "Les membres ne sont pas prévenus : les avis sont désactivés.",
+  "sessionPlannerBookedNotNotifiedStudents": "Les élèves ne sont pas prévenus : les avis sont désactivés.",
+  "sessionPlannerBookedNotNotifiedPatients": "Les patients ne sont pas prévenus : les avis sont désactivés.",
   "sessionPlannerBookedNotNotifiedClients": "Les clients ne sont pas prévenus : les avis sont désactivés."
 }

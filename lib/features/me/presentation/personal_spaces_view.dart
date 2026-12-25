@@ -241,12 +241,16 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
     List<GuestParticipation> visits,
     List<LinkedServerSpaces> linked,
   ) {
+    // a list of this server's places that could not be read is not an empty one: the page says that it failed, above
+    final unread = !ref.watch(myWorkspacesProvider).hasValue;
     final l10n = context.l10n, nothing = noSpaceAtAll(loaded, local, linked);
     final rows = personalSpaceRows(loaded, local, prefs: prefs, query: _query, filter: _filter);
     final showVisits = _filter.showsVisits && visits.isNotEmpty;
     final elsewhere = linkedPlaces(linked, query: _query, filter: _filter);
     final lines = [
-      if (nothing)
+      if (nothing && unread)
+        const SizedBox.shrink()
+      else if (nothing)
         MeNothing(
           key: const ValueKey('my-spaces-empty'),
           icon: Icons.meeting_room_outlined,

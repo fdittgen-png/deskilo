@@ -17,6 +17,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/settings_sections.dart';
+import '../../helpers/which_me.dart';
 
 Future<FakeWorkspaceRepository> _pump(WidgetTester tester,
     {required FakeWorkspaceRepository workspace, String route = '/profiles',
@@ -27,7 +28,7 @@ Future<FakeWorkspaceRepository> _pump(WidgetTester tester,
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(ProviderScope(
-    overrides: standardTestOverrides(workspace: workspace),
+    overrides: [...standardTestOverrides(workspace: workspace), oldMe()],
     child: const DeskiloApp(),
   ));
   await tester.pumpAndSettle();

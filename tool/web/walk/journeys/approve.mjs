@@ -99,7 +99,7 @@ async function inviteAdministrator(owner, t) {
 /** Joins the business with [code]; that alone lets nobody in. */
 async function join(partner, t, code) {
   const typeCode = async (app) => {
-    await app.tap(t('meJoinSpace'));
+    await app.tap(t('meInvitationTitle'));
     await app.fill(t('workspaceInviteCodeLabel'), code);
   };
   await partner.measure('Join with a code', { fill: typeCode, button: t('invitationReviewButton') });

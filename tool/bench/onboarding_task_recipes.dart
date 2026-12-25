@@ -11,7 +11,6 @@ import 'dart:async';
 import 'package:deskilo/app/shell/shell_bottom_bar.dart';
 import 'package:deskilo/app/shell/shell_center_button.dart';
 import 'package:deskilo/core/ui/master_data_offer_list.dart';
-import 'package:deskilo/features/me/presentation/me_shell.dart';
 import 'package:deskilo/features/plan/presentation/widgets/plan_canvas.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/booking_sheet.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
@@ -23,6 +22,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../test/helpers/mock_providers.dart';
 import '../../test/helpers/screens/onboarding_flow.dart' show kindsOfServer;
+import '../../test/helpers/which_me.dart';
 import 'recipe_fixtures.dart';
 import 'recipe_probe.dart';
 import 'workload.dart';
@@ -210,6 +210,7 @@ Future<RecipeRun> pendingLeaveReturn(WidgetTester tester) async {
         standardTestOverrides(
           auth: MeteredAuth(meter, userId: 'user-1'),
           workspace: ws,
+          me: FakeMeRepository(spaceLabels: {kSpaceB.id: kSpaceB.name}),
           identityBinding: identity,
         ),
       ),
@@ -218,9 +219,9 @@ Future<RecipeRun> pendingLeaveReturn(WidgetTester tester) async {
     await probe.choose(find.byKey(const ValueKey('pending-switch')));
     await probe.arrive(
       'personal_home',
-      () => probe.shows(find.byType(MeShell)),
+      () => probe.shows(find.byKey(const ValueKey('me-home-list'))) && probe.shows(placeButton(kSpaceB.id)),
     );
-    await probe.choose(find.byKey(ValueKey('me-space-${kSpaceB.id}')));
+    await probe.choose(placeButton(kSpaceB.id));
     await probe.arrive('return_from_me', () => probe.shows(waiting));
     shellSeen |= probe.shows(find.byType(ShellBottomBar));
 

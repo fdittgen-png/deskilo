@@ -10,6 +10,7 @@ import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/which_me.dart';
 import 'me_app.dart';
 
 class _Kinds implements MyBusinessKindsReader {
@@ -33,7 +34,7 @@ Future<AppLocalizations> _open(
   final router = await pumpMeApp(
     tester,
     workspace: twoSpaces(),
-    extraOverrides: [myBusinessKindsReaderProvider.overrideWithValue(reader)],
+    extraOverrides: [oldMe(), myBusinessKindsReaderProvider.overrideWithValue(reader)],
   );
   await goTo(tester, router, '/me');
   return AppLocalizations.of(tester.element(find.byType(MeShell)))!;

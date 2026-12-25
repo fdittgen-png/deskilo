@@ -46705,11 +46705,161 @@ abstract class AppLocalizations {
   /// **'Appointments'**
   String get lexiconWordAppointments;
 
+  /// One person or session, in the words of a kind of activity: who works in a barber shop
+  ///
+  /// In en, this message translates to:
+  /// **'Barber'**
+  String get lexiconWordBarber;
+
+  /// Several persons or sessions, in the words of a kind of activity: who works in a barber shop
+  ///
+  /// In en, this message translates to:
+  /// **'Barbers'**
+  String get lexiconWordBarbers;
+
+  /// One person or session, in the words of a kind of activity: who gives beauty treatments
+  ///
+  /// In en, this message translates to:
+  /// **'Beautician'**
+  String get lexiconWordBeautician;
+
+  /// Several persons or sessions, in the words of a kind of activity: who gives beauty treatments
+  ///
+  /// In en, this message translates to:
+  /// **'Beauticians'**
+  String get lexiconWordBeauticians;
+
+  /// One person or session, in the words of a kind of activity: who comes to an appointment
+  ///
+  /// In en, this message translates to:
+  /// **'Client'**
+  String get lexiconWordClient;
+
   /// #3635 a practice's and a salon's word for the people of a session
   ///
   /// In en, this message translates to:
   /// **'Clients'**
   String get lexiconWordClients;
+
+  /// One person or session, in the words of a kind of activity: who coaches people in their life or their work
+  ///
+  /// In en, this message translates to:
+  /// **'Coach'**
+  String get lexiconWordCoach;
+
+  /// Several persons or sessions, in the words of a kind of activity: who coaches people in their life or their work
+  ///
+  /// In en, this message translates to:
+  /// **'Coaches'**
+  String get lexiconWordCoaches;
+
+  /// One person or session, in the words of a kind of activity: who gives the theory lessons of a driving school
+  ///
+  /// In en, this message translates to:
+  /// **'Instructor'**
+  String get lexiconWordInstructor;
+
+  /// Several persons or sessions, in the words of a kind of activity: who gives the theory lessons of a driving school
+  ///
+  /// In en, this message translates to:
+  /// **'Instructors'**
+  String get lexiconWordInstructors;
+
+  /// One person or session, in the words of a kind of activity: a session of a school, a tutor or a music teacher
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson'**
+  String get lexiconWordLesson;
+
+  /// Several persons or sessions, in the words of a kind of activity: a session of a school, a tutor or a music teacher
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons'**
+  String get lexiconWordLessons;
+
+  /// One person or session, in the words of a kind of activity: who does nails
+  ///
+  /// In en, this message translates to:
+  /// **'Nail technician'**
+  String get lexiconWordNailTechnician;
+
+  /// Several persons or sessions, in the words of a kind of activity: who does nails
+  ///
+  /// In en, this message translates to:
+  /// **'Nail technicians'**
+  String get lexiconWordNailTechnicians;
+
+  /// One person or session, in the words of a kind of activity: who advises people about what they eat
+  ///
+  /// In en, this message translates to:
+  /// **'Nutritionist'**
+  String get lexiconWordNutritionist;
+
+  /// Several persons or sessions, in the words of a kind of activity: who advises people about what they eat
+  ///
+  /// In en, this message translates to:
+  /// **'Nutritionists'**
+  String get lexiconWordNutritionists;
+
+  /// One person or session, in the words of a kind of activity: who treats people with osteopathy
+  ///
+  /// In en, this message translates to:
+  /// **'Osteopath'**
+  String get lexiconWordOsteopath;
+
+  /// Several persons or sessions, in the words of a kind of activity: who treats people with osteopathy
+  ///
+  /// In en, this message translates to:
+  /// **'Osteopaths'**
+  String get lexiconWordOsteopaths;
+
+  /// One person or session, in the words of a kind of activity: who comes to a treatment
+  ///
+  /// In en, this message translates to:
+  /// **'Patient'**
+  String get lexiconWordPatient;
+
+  /// Several persons or sessions, in the words of a kind of activity: who comes to a treatment
+  ///
+  /// In en, this message translates to:
+  /// **'Patients'**
+  String get lexiconWordPatients;
+
+  /// One person or session, in the words of a kind of activity: who treats people with physiotherapy
+  ///
+  /// In en, this message translates to:
+  /// **'Physiotherapist'**
+  String get lexiconWordPhysiotherapist;
+
+  /// Several persons or sessions, in the words of a kind of activity: who treats people with physiotherapy
+  ///
+  /// In en, this message translates to:
+  /// **'Physiotherapists'**
+  String get lexiconWordPhysiotherapists;
+
+  /// One person or session, in the words of a kind of activity: who treats people with speech therapy
+  ///
+  /// In en, this message translates to:
+  /// **'Speech therapist'**
+  String get lexiconWordSpeechTherapist;
+
+  /// Several persons or sessions, in the words of a kind of activity: who treats people with speech therapy
+  ///
+  /// In en, this message translates to:
+  /// **'Speech therapists'**
+  String get lexiconWordSpeechTherapists;
+
+  /// One person or session, in the words of a kind of activity: who comes to lessons
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get lexiconWordStudent;
+
+  /// Several persons or sessions, in the words of a kind of activity: who comes to lessons
+  ///
+  /// In en, this message translates to:
+  /// **'Students'**
+  String get lexiconWordStudents;
 
   /// #3641 the word a business kind gives its sessions
   ///
@@ -46746,6 +46896,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Therapists'**
   String get lexiconWordTherapists;
+
+  /// One person or session, in the words of a kind of activity: who trains people in fitness or a martial art
+  ///
+  /// In en, this message translates to:
+  /// **'Trainer'**
+  String get lexiconWordTrainer;
+
+  /// Several persons or sessions, in the words of a kind of activity: who trains people in fitness or a martial art
+  ///
+  /// In en, this message translates to:
+  /// **'Trainers'**
+  String get lexiconWordTrainers;
+
+  /// One person or session, in the words of a kind of activity: who gives private tuition
+  ///
+  /// In en, this message translates to:
+  /// **'Tutor'**
+  String get lexiconWordTutor;
+
+  /// Several persons or sessions, in the words of a kind of activity: who gives private tuition
+  ///
+  /// In en, this message translates to:
+  /// **'Tutors'**
+  String get lexiconWordTutors;
+
+  /// One person or session, in the words of a kind of activity: a session of art or craft
+  ///
+  /// In en, this message translates to:
+  /// **'Workshop'**
+  String get lexiconWordWorkshop;
+
+  /// Several persons or sessions, in the words of a kind of activity: a session of art or craft
+  ///
+  /// In en, this message translates to:
+  /// **'Workshops'**
+  String get lexiconWordWorkshops;
 
   /// Template apply preview (#1280): libraryAppliedChanges
   ///
@@ -79857,6 +80043,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clients are not notified: notices are off.'**
   String get sessionPlannerBookedNotNotifiedClients;
+
+  /// As sessionPlannerBookedNotNotified, for a business whose people are patients
+  ///
+  /// In en, this message translates to:
+  /// **'Patients are not notified: notices are off.'**
+  String get sessionPlannerBookedNotNotifiedPatients;
+
+  /// As sessionPlannerBookedNotNotified, for a business whose people are students
+  ///
+  /// In en, this message translates to:
+  /// **'Students are not notified: notices are off.'**
+  String get sessionPlannerBookedNotNotifiedStudents;
 
   /// #3636 the planner: the question a change to a booked class asks
   ///

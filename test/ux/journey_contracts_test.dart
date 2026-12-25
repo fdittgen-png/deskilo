@@ -33,6 +33,7 @@ import 'package:go_router/go_router.dart';
 
 import '../helpers/mock_providers.dart';
 import '../helpers/screens/onboarding_flow.dart' show goToConfirm, pumpWithoutWorkspace;
+import '../helpers/which_me.dart';
 
 /// Jumps the create wizard to a named step, the way its stepper header
 /// lets a member jump once the first two steps are filled in.
@@ -162,7 +163,7 @@ void main() {
 
     repo.serverDefaultWorkspaceId = 'ws-1'; // #1823: last in Kraftwerk
     await tester.pumpWidget(ProviderScope(
-      overrides: standardTestOverrides(workspace: repo),
+      overrides: [...standardTestOverrides(workspace: repo, me: FakeMeRepository(spaceLabels: {'ws-2': 'Pezenas'})), newMe()],
       child: const DeskiloApp(),
     ));
     await tester.pumpAndSettle();
@@ -181,8 +182,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Back to Me'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('me-space-ws-2')));
-    await tester.pumpAndSettle();
+    await enterFromMyPlaces(tester, 'ws-2');
     GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/settings');
     await tester.pumpAndSettle();
 

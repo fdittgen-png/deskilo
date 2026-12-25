@@ -14,6 +14,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/fake_profile_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/open_my_account.dart';
+import '../../helpers/which_me.dart';
 
 Future<void> _openForm(
   WidgetTester tester,
@@ -24,7 +25,7 @@ Future<void> _openForm(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
-      overrides: standardTestOverrides(profile: profile),
+      overrides: [...standardTestOverrides(profile: profile), newMe()],
       child: const DeskiloApp(),
     ),
   );
@@ -33,6 +34,7 @@ Future<void> _openForm(
   await tester.scrollUntilVisible(
     find.byKey(const ValueKey('settings-personal-info')),
     120,
+    scrollable: accountScrollable(),
   );
   final icon = find.descendant(
     of: find.byKey(const ValueKey('settings-personal-info')),

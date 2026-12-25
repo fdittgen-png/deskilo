@@ -24,6 +24,7 @@ import '../../helpers/fake_notification_service.dart';
 import '../../helpers/fake_profile_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/open_my_account.dart';
+import '../../helpers/which_me.dart';
 
 const _operatorNotice = PrivacyNotice(
   version: '2026-10-05',
@@ -116,7 +117,7 @@ Future<FakeProfileRepository> _pump(
           profile: profile,
           floorPlan: FakeFloorPlanRepository()..seedSmallPlan(),
           notifications: notifications,
-        ),
+        ), newMe(),
         pushOptOutStoreProvider.overrideWithValue(optOut ?? _MemoryOptOut()),
         traceReportDeviceStoreProvider.overrideWithValue(
           reports ?? _MemoryReports(),
