@@ -212,6 +212,10 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
   @override
   bool sells(String itemId) => itemOf(itemId) != null;
 
+  /// The unit the item [itemId] is counted in; null for one the ledger does not keep.
+  @override
+  String? unitOf(String itemId) => itemOf(itemId)?.unit;
+
   @override
   ExactQuantity? inInventoryUnit(String itemId, String unit, ExactQuantity quantity) {
     final item = itemOf(itemId);

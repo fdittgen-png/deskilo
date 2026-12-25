@@ -36,6 +36,13 @@ ExactDecimal projectTimeAmount(ExactDecimal hourly, int minutes, int decimals) {
   return _decimal(_halfUp(projectAmountUnits(hourly, scale) * parts, _hourParts), scale);
 }
 
+/// What [quantity] units cost at [price] each, rounded half up to [decimals], or to the decimals of [price] where it has
+/// more: the net amount the invoice will state for them.
+ExactDecimal projectQuantityAmount(ExactDecimal price, ExactDecimal quantity, int decimals) {
+  final scale = math.max(decimals, projectAmountDecimals(price));
+  return _decimal(_halfUp(projectAmountUnits(price, scale) * quantity.units, quantity.denominator), scale);
+}
+
 /// How many decimals of an hour an invoice line holds.
 const _hourDecimals = 6;
 

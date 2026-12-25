@@ -90,7 +90,7 @@ class ProjectEntryCard extends ConsumerWidget {
                   onPressed: () => actions.logTime(e),
                   child: Text(l10n.projectsLogTime),
                 ),
-              if (e.billable)
+              if (e.draftable)
                 FilledButton.tonal(
                   key: ValueKey('project-entry-draft-${e.id}'),
                   onPressed: () => actions.bill(e),

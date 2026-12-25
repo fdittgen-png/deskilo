@@ -2,8 +2,8 @@
 //
 // What a person does with the projects of a workspace: file or change a
 // project, file an entry, turn an event into time, say who does an event and
-// that it is done, bill an entry, remove it, open its draft, invoice the
-// project. Each is the server's decision; a refusal is thrown to the caller.
+// that it is done, bill an entry, say that it is not billable, remove it,
+// open its draft, invoice the project, close it. Each is the server's decision; a refusal is thrown to the caller.
 import '../data/project_repository.dart';
 import '../domain/project.dart';
 import '../domain/project_draft.dart';
@@ -51,10 +51,26 @@ class ProjectActions {
   Future<void> remove(String workspace, ProjectEntry entry) =>
       _repository.remove(workspace, id: entry.id, project: entry.project);
 
-  /// One sales draft of the open time and sales of [project], to review in the invoice editor. Asked again under the same
-  /// [requestId] it is the same draft.
-  Future<ProjectDraftOpening> invoice(String workspace, String project, {required String requestId}) =>
-      _repository.invoice(workspace, project, requestId: requestId);
+  /// One sales draft of the time and sales [entries] of [project], or of all that are ready, to review in the invoice
+  /// editor; with [bills] false the bills of their suppliers are left for later. Asked again under the same [requestId]
+  /// it is the same draft.
+  Future<ProjectDraftOpening> invoice(
+    String workspace,
+    String project, {
+    required String requestId,
+    List<String>? entries,
+    bool? bills,
+  }) => _repository.invoice(workspace, project, requestId: requestId, entries: entries, bills: bills);
+
+  /// Says whether anybody is billed for the time or the sale [entry].
+  Future<void> setBillable(String workspace, ProjectEntry entry, {required bool billable}) =>
+      _repository.setBillable(workspace, entry, billable: billable);
+
+  /// Closes [project], once none of its work is left to invoice.
+  Future<void> close(String workspace, String project) => _repository.close(workspace, project);
+
+  /// Opens the closed [project] again.
+  Future<void> reopenProject(String workspace, String project) => _repository.reopenProject(workspace, project);
 
   /// The sales draft of [entry], or the invoice it was issued as.
   Future<ProjectDraftOpening> draft(String workspace, ProjectEntry entry) =>

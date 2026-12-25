@@ -42,6 +42,33 @@ enum ProjectSupply {
   static ProjectSupply of(String? wire) => wire == property.name ? property : general;
 }
 
+/// How far a time or a sale is on its way to an invoice.
+enum ProjectEntryState {
+  /// It may go on an invoice.
+  ready('ready'),
+
+  /// It is on a draft that was not issued yet.
+  inReview('in_review'),
+
+  /// It is on an issued invoice.
+  invoiced('invoiced'),
+
+  /// It was said that nobody is billed for it.
+  notBillable('not_billable'),
+
+  /// A state a newer server names and this app does not know: it offers nothing, so that nothing is invoiced twice.
+  unknown('');
+
+  const ProjectEntryState(this.wire);
+
+  /// The server's name of it.
+  final String wire;
+
+  /// The state the server calls [wire]; null when it says none.
+  static ProjectEntryState? of(String? wire) =>
+      wire == null ? null : values.firstWhere((s) => s.wire == wire, orElse: () => unknown);
+}
+
 /// The facts of a project a server of before knows nothing of. Each is sent only when the person changed it, so one that
 /// could not be chosen today stands in the way of no other change.
 enum ProjectFact {
@@ -73,6 +100,7 @@ class Project {
     this.vatRateId,
     this.costBudget,
     this.revision,
+    this.closedOn,
   });
 
   final String id, title, starts;
@@ -107,6 +135,12 @@ class Project {
 
   /// Counts its changes; null from a server that does not know a project's [ProjectFact]s.
   final int? revision;
+
+  /// The day it was closed, `yyyy-mm-dd`; null while it is open.
+  final String? closedOn;
+
+  /// It takes no new work and no invoice until it is opened again.
+  bool get closed => closedOn != null;
 }
 
 /// Who does an entry: one of the business's members by id, or nobody yet.
@@ -132,6 +166,11 @@ class ProjectEntry {
     this.kindName = '',
     this.doer,
     this.doneOn,
+    this.state,
+    this.quantity,
+    this.unit,
+    this.item,
+    this.variant,
   });
 
   final String id, project, label, day;
@@ -150,14 +189,26 @@ class ProjectEntry {
   /// The day an event was done, `yyyy-mm-dd`; null while it is open.
   final String? doneOn;
 
+  /// How far a time or a sale is; null for any other kind, and when the server does not say, as one of before does not.
+  final ProjectEntryState? state;
+
+  /// How much a sale is of, in its [unit]; null when it is sold as one.
+  final ExactDecimal? quantity;
+
+  /// The code of the unit the price of a sale is for; null when none was said.
+  final String? unit;
+
+  /// The ids of the business's item a sale is of, and of its variant.
+  final String? item, variant;
+
   /// When it shows on the calendar; null for an entry with no time.
   final DateTime? atTime;
   final String? supplier;
 
-  /// The customer's price before VAT, per hour for time.
+  /// The customer's price before VAT: per hour for time, for one unit of a sale.
   final ExactDecimal? sell;
 
-  /// What the supplier asks, per hour for time: [costNet] before VAT, or [cost] with VAT on an entry from before.
+  /// What the supplier asks, per hour for time and for one unit of a sale: [costNet] before VAT, or [cost] with VAT on an entry from before.
   final ExactDecimal? cost, costNet;
 
   /// The sales draft and the supplier bill made from it, once made.
@@ -172,20 +223,37 @@ class ProjectEntry {
   /// It lasts a time; a sale, a purchase and a person have none.
   bool get timed => kind == ProjectKind.time || kind == ProjectKind.event;
 
-  /// No document was made from it yet: it may still be billed or removed.
+  /// No document was made from it yet.
   bool get open => invoice == null && bill == null;
 
-  /// A draft may be made from it: time, a sale or a purchase.
-  bool get billable => removable && kind != ProjectKind.partner && kind != ProjectKind.event;
+  /// It may go on an invoice of its project: time or a sale that is ready, also when its supplier's bill was made
+  /// already. Where the server says no state, no document may have been made from it.
+  bool get invoiceable =>
+      (kind == ProjectKind.time || kind == ProjectKind.sale) &&
+      (state == null ? open : state == ProjectEntryState.ready);
 
-  /// It may be taken out again: no document was made from it, and this app knows what it is.
-  bool get removable => open && kind != ProjectKind.unknown;
+  /// A draft may be made from it: a sales draft, or the bill of its supplier that is still missing.
+  bool get draftable => switch (kind) {
+    ProjectKind.purchase => open,
+    ProjectKind.time || ProjectKind.sale =>
+      invoiceable || state != null && state != ProjectEntryState.unknown && supplier != null && bill == null,
+    _ => false,
+  };
 
-  /// A scheduled event that may become billable time.
-  bool get loggable => open && kind == ProjectKind.event;
+  /// It may be taken out again: it stands on no document, and this app knows what it is.
+  bool get removable =>
+      kind != ProjectKind.unknown &&
+      switch (state) {
+        null => open,
+        ProjectEntryState.ready || ProjectEntryState.notBillable => bill == null,
+        ProjectEntryState.inReview || ProjectEntryState.invoiced || ProjectEntryState.unknown => false,
+      };
+
+  /// A scheduled event of the business's own that may become billable time.
+  bool get loggable => open && kind == ProjectKind.event && supplier == null;
 
   /// Billing it makes a supplier bill beside the sales draft.
-  bool get makesBothDrafts => supplier != null && kind != ProjectKind.purchase;
+  bool get makesBothDrafts => supplier != null && bill == null && invoiceable;
 }
 
 /// Every project of a workspace and every entry on them, as read.
@@ -201,6 +269,12 @@ class ProjectBook {
   /// Whether the server says who does what: an entry read without a [ProjectEntry.doer] says it does not. A book without
   /// entries does not tell, and is taken as one that knows.
   bool get knowsTeam => entries.every((e) => e.doer != null);
+
+  /// Whether the server says how far time and sales are: one of them read without a [ProjectEntry.state] says it does not.
+  /// A book without any does not tell, and is taken as one that knows.
+  bool get knowsStates => entries
+      .where((e) => e.kind == ProjectKind.time || e.kind == ProjectKind.sale)
+      .every((e) => e.state != null);
 
   Project? project(String? id) =>
       id == null ? null : projects.where((p) => p.id == id).firstOrNull;
