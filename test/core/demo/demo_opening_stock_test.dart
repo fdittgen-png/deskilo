@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The Demo books the opening stock as the server does (pgTAP 1378): with a cost, with an unknown cost, the same request
+// The Demo books the opening stock as the server does (pgTAP 1379): with a cost, with an unknown cost, the same request
 // once, and its refusals.
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_stock_ids.dart';
