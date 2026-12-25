@@ -254,6 +254,7 @@ class StoredBankLine implements StoredBankLineFacts {
 
   /// Minor units: positive money in, negative money out.
   final int amountCents;
+  @override
   final String currency;
   final BankLineStatus status;
   final String transactionId;
