@@ -23,6 +23,7 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:schedule_board/schedule_board.dart';
 
+import '../helpers/device_answers.dart';
 import 'experience_guards.dart' show deskRowMinHeight;
 import 'me_screens.dart';
 
@@ -108,6 +109,9 @@ void main() => guardMeScreens(meScreens);
 
 /// Walks [screens] in every state through the rules above, a test for each state.
 void guardMeScreens(List<MeScreen> screens) {
+  // every state starts the whole app twenty times: none of them waits for an answer of the device that never comes
+  setUp(answerForTheDevice);
+  tearDown(noDeviceAnswers);
   for (final screen in screens) {
     for (final state in screen.states.entries) {
       testWidgets('${screen.id} · ${state.key}', (tester) async {
@@ -133,8 +137,8 @@ void guardMeScreens(List<MeScreen> screens) {
               final scenario = state.value();
               // Tall enough that no row is cut by the viewport: a clipped row's
               // semantics rect is shorter than the row and would read as a
-              // target under 48 dp.
-              final at = await pumpMeScreen(tester, screen, scenario, size: Size(width, 9000));
+              // target under 48 dp. The account at 320 px with large text is the longest page, a good 9000.
+              final at = await pumpMeScreen(tester, screen, scenario, size: Size(width, 12000));
               var thrown = false;
               while (tester.takeException() != null) {
                 thrown = true;

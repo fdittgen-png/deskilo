@@ -281,8 +281,11 @@ MeScenario _oldMe() => MeScenario(
 MeScreen _old(String name, String route) =>
     MeScreen(id: 'old Me · $name', route: route, sources: const [], states: const {'populated': _oldMe}, inShell: false);
 
-/// The states above, one row for each page they stand on.
-final List<MeScreen> meReachedScreens = [
+/// Every row below, for the pictures.
+final List<MeScreen> meReachedScreens = [...meReachedPlaces, ...meReachedAccount, ...meOldScreens];
+
+/// The states of Today, My places and the calendar, one row for each page they stand on.
+final List<MeScreen> meReachedPlaces = [
   const MeScreen(id: 'home · first visit', route: '/me', sources: [], states: {'no place yet': _firstVisit}),
   const MeScreen(
     id: 'spaces · linked servers',
@@ -324,6 +327,10 @@ final List<MeScreen> meReachedScreens = [
       'none': () => _owners(const []),
     },
   ),
+];
+
+/// The states of the account, of another server and of My data.
+final List<MeScreen> meReachedAccount = [
   const MeScreen(
     id: 'account · blocked people',
     route: '/me/account',
@@ -352,14 +359,16 @@ final List<MeScreen> meReachedScreens = [
     sources: [],
     states: {'chosen': _aGroup},
   ),
+];
+
+/// The pages of the old Me, at the addresses it leads to itself.
+final List<MeScreen> meOldScreens = [
   _old('home', '/me'),
-  _old('messages', '/me/messages'),
-  _old('discover', '/me/discover'),
-  _old('data', '/me/data'),
-  _old('finances', '/me/data?view=finances'),
-  _old('reservations', '/me/data?view=reservations'),
+  _old('messages', '/me?tab=messages'),
+  _old('discover', '/me?tab=discover'),
+  _old('data', '/account-activity'),
   _old('calendar', '/me/calendar'),
-  _old('account', '/me/account'),
-  _old('privacy', '/me/account/privacy'),
-  _old('spaces · manage', '/me/spaces/manage'),
+  _old('account', '/me?tab=me'),
+  _old('privacy', '/privacy'),
+  _old('spaces · manage', '/profiles'),
 ];
