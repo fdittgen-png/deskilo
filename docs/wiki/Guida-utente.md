@@ -6882,6 +6882,7 @@ Vuole i suoi numeri in un foglio di calcolo per le sue analisi.
 **Da sapere**
 
 - Arriva come un unico ZIP: una cartella di lavoro con una scheda per prenotazioni, pagamenti, fatture, membri e piantina, un manifesto che conta le righe e i file conservati dello spazio.
+- L'originale di ogni fattura elettronica ricevuta è, invariato, come XML o PDF, nella cartella **e-invoices-received** dello ZIP. Se uno non si è potuto leggere, il file **manifest.json** lo nomina e dice perché.
 - Richiede la funzionalità **Esportazione dati (Excel)** e il permesso di esportare i dati. È solo un'esportazione: nulla la rilegge.
 
 **Vedi anche:** [Esportare lo spazio (XML)](#esportare-lo-spazio-xml)
@@ -8277,7 +8278,7 @@ Vuole che ogni fattura fornitore approvata conti nella dichiarazione IVA. DesKil
 
 Indica a DesKilo dove inviare le Sue fatture come file leggibili dalle macchine.
 
-<p><img src="images/user-money-einvoice-overview--f.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-overview--f.it.bf4131303.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -8302,7 +8303,7 @@ Indica a DesKilo dove inviare le Sue fatture come file leggibili dalle macchine.
 
 L'indirizzo al quale la Sua piattaforma riceve le fatture.
 
-<p><img src="images/user-money-einvoice-endpoint--f.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-endpoint--f.it.bf4131303.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -8323,7 +8324,7 @@ L'indirizzo al quale la Sua piattaforma riceve le fatture.
 
 Il segreto che dimostra alla piattaforma che il caricamento è Suo.
 
-<p><img src="images/user-money-einvoice-token--f.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-token--f.it.bf4131303.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -8345,7 +8346,7 @@ Il segreto che dimostra alla piattaforma che il caricamento è Suo.
 
 Il nome dell'header che trasporta il token.
 
-<p><img src="images/user-money-einvoice-auth-header--f.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-auth-header--f.it.bf4131303.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -8366,7 +8367,7 @@ Il nome dell'header che trasporta il token.
 
 Il nome del campo del modulo che trasporta il file della fattura.
 
-<p><img src="images/user-money-einvoice-file-field--f.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-file-field--f.it.bf4131303.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -8387,7 +8388,7 @@ Il nome del campo del modulo che trasporta il file della fattura.
 
 Il Suo cliente può ricevere le fatture altrove che su una piattaforma governativa: il proprio punto di accesso Peppol, un portale o un servizio di caricamento concordato.
 
-<p><img src="images/user-money-einvoice-customer-delivery--f.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-customer-delivery--f.it.bf4131303.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -8408,7 +8409,7 @@ Il Suo cliente può ricevere le fatture altrove che su una piattaforma governati
 
 Vuole fare una prova prima di inviare fatture reali.
 
-<p><img src="images/user-money-einvoice-uat--f.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-uat--f.it.bf4131303.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -8430,7 +8431,7 @@ Vuole fare una prova prima di inviare fatture reali.
 
 Un secondo endpoint di prova, per lo sviluppo.
 
-<p><img src="images/user-money-einvoice-dev--f.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-dev--f.it.bf4131303.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -8473,6 +8474,8 @@ Vuole consegnare una fattura emessa nella sua forma leggibile dalle macchine.
 
 Collega la Sua piattaforma francese una sola volta. Da quel momento le fatture elettroniche dei Suoi fornitori arrivano da sole in DesKilo.
 
+<p><img src="images/user-money-einvoice-receive--f.it.bf4131303.jpg" width="280"></p>
+
 **Passaggi**
 
 1. Apra [Piattaforma di fatturazione elettronica](https://fdittgen-png.github.io/deskilo/#/einvoice-config) e scelga **Piattaforma accreditata francese (PA)** in **Canale**.
@@ -8496,17 +8499,21 @@ Collega la Sua piattaforma francese una sola volta. Da quel momento le fatture e
 
 Trova le fatture elettroniche dei Suoi fornitori in un solo posto e decide su ognuna.
 
+<p><img src="images/user-money-einvoice-received--f.it.bf4131303.jpg" width="280"></p>
+
 **Passaggi**
 
 1. Apra **Fatture elettroniche ricevute** da [Contabilità e IVA](https://fdittgen-png.github.io/deskilo/#/money/accounting), o tocchi la riga sulle fatture elettroniche dei fornitori in **Cosa la aspetta**. Se si occupa anche delle connessioni, la pagina si chiama **Piattaforma di fatturazione elettronica** e le fatture stanno sotto le impostazioni.
 2. Guardi sotto **Fatture dei fornitori**. Ciò che la Sua piattaforma ha consegnato viene letto all'apertura della pagina e sta lì come **Da decidere**. Con questo nulla viene approvato o pagato.
-3. Tocchi **Abbina a una spesa** se la spesa è già stata presentata, oppure **Respingi** e indichi un motivo.
-4. Guardi anche sotto **Arrivate dalla sua piattaforma**: ciò che sta lì non è ancora tra le Sue fatture, e dice perché. Tocchi **Salva il file** per guardarlo, e **Archivia comunque** se la fattura è davvero per Lei.
+3. Per aggiungere una fattura che ha ricevuto Lei, tocchi **Aggiungi una fattura fornitore (XML o PDF)** o trascini il file sulla pagina. DesKilo legge subito un file XML; in un PDF cerca i dati di fattura che contiene. Poi dice se la fattura è nella Sua casella, se c'era già o se è stata messa da parte.
+4. Tocchi **Abbina a una spesa** se la spesa è già stata presentata, oppure **Respingi** e indichi un motivo.
+5. Guardi anche sotto **Arrivate, non nella sua casella**: ciò che sta lì non è ancora tra le Sue fatture, e dice perché. Tocchi **Salva il file** per guardarlo, e **Archivia comunque** se la fattura è davvero per Lei.
 
 **Da sapere**
 
 - Una fattura indirizzata a un'altra azienda viene messa da parte, come una già presente: lo stesso fornitore, lo stesso numero. Aspetta lì finché una persona non decide.
 - Un file che non si può leggere resta lì con il suo motivo: un PDF senza dati di fattura, un file danneggiato, totali che non tornano. Salvi il file e inserisca la fattura a mano.
+- Un PDF può occupare al massimo 10 MB. Se aggiunge di nuovo lo stesso PDF, non viene salvato due volte.
 - Il Suo fornitore non viene a sapere da DesKilo che ha respinto una fattura. La rifiuti anche sulla Sua piattaforma.
 - Chi vede le finanze può leggere questa pagina senza occuparsi delle connessioni. Per archiviare, abbinare e respingere serve anche il permesso **Approvare le spese**: ciò che è arrivato aspetta finché qualcuno con entrambi non apre la pagina.
 

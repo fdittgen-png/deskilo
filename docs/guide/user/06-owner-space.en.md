@@ -2132,6 +2132,7 @@ You want your figures in a spreadsheet for your own analysis.
 **Good to know**
 
 - It arrives as one ZIP: a workbook with a tab for bookings, payments, invoices, members and the floor plan, a manifest that counts the rows, and the space's stored files.
+- The original of every e-invoice you received is in the folder **e-invoices-received** of the ZIP, unchanged, as XML or PDF. If one could not be read, the file **manifest.json** names it and says why.
 - It needs the **Data export (Excel)** feature and the permission to export data. It is an export only: nothing reads it back.
 
 **See also:** [Export the space (XML)](help:user.workspace.export.space-xml)

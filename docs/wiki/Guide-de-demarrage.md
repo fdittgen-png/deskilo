@@ -1689,6 +1689,8 @@ L'écran est [Identité légale et facturation électronique](https://fdittgen-p
 
 Depuis septembre 2026, une entreprise en France doit pouvoir recevoir des factures électroniques. Vous choisissez une plateforme une seule fois, et les factures arrivent d'elles-mêmes dans DesKilo.
 
+<p><img src="images/setup-money-einvoice-receive--f.fr.bf4131303.jpg" width="280"></p>
+
 **Avant de commencer**
 
 Préparez :

@@ -1689,6 +1689,8 @@ La schermata è [Identità legale e fatturazione elettronica](https://fdittgen-p
 
 Da settembre 2026 un'azienda in Francia deve poter ricevere fatture elettroniche. Sceglie una piattaforma una sola volta, e le fatture arrivano da sole in DesKilo.
 
+<p><img src="images/setup-money-einvoice-receive--f.it.bf4131303.jpg" width="280"></p>
+
 **Prima di iniziare**
 
 Tenga pronti:

@@ -6882,6 +6882,7 @@ Vous voulez vos chiffres dans un tableur pour votre propre analyse.
 **Bon à savoir**
 
 - Il arrive sous forme d'un seul ZIP : un classeur avec un onglet pour les réservations, les paiements, les factures, les membres et le plan, un manifeste qui compte les lignes, et les fichiers stockés de l'espace.
+- L'original de chaque facture électronique reçue se trouve inchangé, en XML ou en PDF, dans le dossier **e-invoices-received** du ZIP. Si l'un d'eux n'a pas pu être lu, le fichier **manifest.json** le nomme et dit pourquoi.
 - Il faut la fonctionnalité **Export des données (Excel)** et l'autorisation d'exporter les données. C'est un export seulement : rien ne le relit.
 
 **Voir aussi:** [Exporter l'espace (XML)](#exporter-lespace-xml)
@@ -8277,7 +8278,7 @@ Vous voulez que chaque facture fournisseur approuvée compte dans la déclaratio
 
 Vous indiquez à DesKilo où déposer vos factures sous forme de fichiers lisibles par une machine.
 
-<p><img src="images/user-money-einvoice-overview--f.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-overview--f.fr.bf4131303.jpg" width="280"></p>
 
 **Étapes**
 
@@ -8302,7 +8303,7 @@ Vous indiquez à DesKilo où déposer vos factures sous forme de fichiers lisibl
 
 L'adresse à laquelle votre plateforme reçoit les factures.
 
-<p><img src="images/user-money-einvoice-endpoint--f.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-endpoint--f.fr.bf4131303.jpg" width="280"></p>
 
 **Étapes**
 
@@ -8323,7 +8324,7 @@ L'adresse à laquelle votre plateforme reçoit les factures.
 
 Le secret qui prouve à la plateforme que l'envoi vient bien de vous.
 
-<p><img src="images/user-money-einvoice-token--f.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-token--f.fr.bf4131303.jpg" width="280"></p>
 
 **Étapes**
 
@@ -8345,7 +8346,7 @@ Le secret qui prouve à la plateforme que l'envoi vient bien de vous.
 
 Le nom de l'en-tête qui porte le jeton.
 
-<p><img src="images/user-money-einvoice-auth-header--f.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-auth-header--f.fr.bf4131303.jpg" width="280"></p>
 
 **Étapes**
 
@@ -8366,7 +8367,7 @@ Le nom de l'en-tête qui porte le jeton.
 
 Le nom du champ de formulaire qui porte le fichier de la facture.
 
-<p><img src="images/user-money-einvoice-file-field--f.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-file-field--f.fr.bf4131303.jpg" width="280"></p>
 
 **Étapes**
 
@@ -8387,7 +8388,7 @@ Le nom du champ de formulaire qui porte le fichier de la facture.
 
 Votre client peut recevoir ses factures ailleurs que sur une plateforme gouvernementale : son propre point d'accès Peppol, un portail ou un service de dépôt convenu.
 
-<p><img src="images/user-money-einvoice-customer-delivery--f.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-customer-delivery--f.fr.bf4131303.jpg" width="280"></p>
 
 **Étapes**
 
@@ -8408,7 +8409,7 @@ Votre client peut recevoir ses factures ailleurs que sur une plateforme gouverne
 
 Vous voulez faire une répétition avant d'envoyer de vraies factures.
 
-<p><img src="images/user-money-einvoice-uat--f.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-uat--f.fr.bf4131303.jpg" width="280"></p>
 
 **Étapes**
 
@@ -8430,7 +8431,7 @@ Vous voulez faire une répétition avant d'envoyer de vraies factures.
 
 Un second point de terminaison de test, pour le développement.
 
-<p><img src="images/user-money-einvoice-dev--f.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-dev--f.fr.bf4131303.jpg" width="280"></p>
 
 **Étapes**
 
@@ -8473,6 +8474,8 @@ Vous voulez remettre une facture émise sous sa forme lisible par une machine.
 
 Vous connectez votre plateforme française une seule fois. Ensuite, les factures électroniques de vos fournisseurs arrivent d'elles-mêmes dans DesKilo.
 
+<p><img src="images/user-money-einvoice-receive--f.fr.bf4131303.jpg" width="280"></p>
+
 **Étapes**
 
 1. Ouvrez [Plateforme de facturation électronique](https://fdittgen-png.github.io/deskilo/#/einvoice-config) et choisissez **Plateforme agréée (PA)** sous **Canal**.
@@ -8496,17 +8499,21 @@ Vous connectez votre plateforme française une seule fois. Ensuite, les factures
 
 Vous trouvez les factures électroniques de vos fournisseurs au même endroit et décidez de chacune.
 
+<p><img src="images/user-money-einvoice-received--f.fr.bf4131303.jpg" width="280"></p>
+
 **Étapes**
 
 1. Ouvrez **Factures électroniques reçues** depuis [Comptabilité et TVA](https://fdittgen-png.github.io/deskilo/#/money/accounting), ou touchez la ligne sur les factures électroniques des fournisseurs dans **Ce qui vous attend**. Si vous vous occupez aussi des connexions, la page s'appelle **Plateforme de facturation électronique** et les factures se trouvent sous les réglages.
 2. Regardez sous **Factures fournisseurs**. Ce que votre plateforme a remis est lu à l'ouverture de la page et s'y trouve avec la mention **À traiter**. Rien n'est approuvé ni payé pour autant.
-3. Touchez **Rapprocher d’une dépense** si la dépense a déjà été déposée, ou **Rejeter** et donnez un motif.
-4. Regardez aussi sous **Arrivées de votre plateforme** : ce qui s'y trouve n'est pas encore parmi vos factures, et la raison est indiquée. Touchez **Enregistrer le fichier** pour le regarder, et **Classer quand même** si la facture est bien pour vous.
+3. Pour ajouter une facture que vous avez reçue vous-même, touchez **Ajouter une facture fournisseur (XML ou PDF)** ou déposez le fichier sur la page. DesKilo lit un fichier XML aussitôt ; dans un PDF, il cherche les données de facture qui l'accompagnent. Il dit ensuite si la facture est dans votre boîte, y était déjà ou a été mise de côté.
+4. Touchez **Rapprocher d’une dépense** si la dépense a déjà été déposée, ou **Rejeter** et donnez un motif.
+5. Regardez aussi sous **Arrivées, hors de votre boîte** : ce qui s'y trouve n'est pas encore parmi vos factures, et la raison est indiquée. Touchez **Enregistrer le fichier** pour le regarder, et **Classer quand même** si la facture est bien pour vous.
 
 **Bon à savoir**
 
 - Une facture adressée à une autre entreprise est mise de côté, tout comme une facture déjà présente : même fournisseur, même numéro. Elle y attend qu'une personne décide.
 - Un fichier illisible y reste avec sa raison : un PDF sans données de facture, un fichier endommagé, des totaux qui ne concordent pas. Enregistrez le fichier et saisissez la facture à la main.
+- Un PDF peut peser 10 Mo au plus. Si vous ajoutez à nouveau le même PDF, il n'est pas gardé deux fois.
 - Votre fournisseur n'apprend pas par DesKilo que vous avez rejeté une facture. Refusez-la aussi sur votre plateforme.
 - Qui voit les finances peut lire cette page sans s'occuper des connexions. Pour classer, rapprocher et rejeter, il faut aussi l'autorisation **Approuver les dépenses** : ce qui est arrivé attend qu'une personne ayant les deux ouvre la page.
 

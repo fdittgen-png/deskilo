@@ -229,6 +229,8 @@ La pantalla es [Identidad legal y facturación electrónica](app:/legal-identity
 
 Desde septiembre de 2026, una empresa en Francia debe poder recibir facturas electrónicas. Elige una plataforma una sola vez y las facturas llegan solas a DesKilo.
 
+<p><img src="images/setup-money-einvoice-receive--f.es.jpg" width="280"></p>
+
 **Antes de empezar**
 
 Tenga preparado:

@@ -6561,6 +6561,7 @@ Usted quiere sus cifras en una hoja de cálculo para su propio análisis.
 **Conviene saber**
 
 - Llega como un único ZIP: un libro con una pestaña para reservas, pagos, facturas, miembros y el plano, un manifiesto que cuenta las filas y los archivos guardados del espacio.
+- El original de cada factura electrónica recibida está sin cambios, como XML o PDF, en la carpeta **e-invoices-received** del ZIP. Si alguno no se pudo leer, el archivo **manifest.json** lo nombra y dice por qué.
 - Necesita la función **Exportación de datos (Excel)** y el permiso de exportar datos. Es solo una exportación: nada la vuelve a leer.
 
 **Véase también:** [Exportar el espacio (XML)](help:user.workspace.export.space-xml)
@@ -7878,7 +7879,7 @@ Quiere que cada factura de proveedor aprobada cuente en la declaración de IVA. 
 
 Indica a DesKilo dónde enviar sus facturas como archivos legibles por máquina.
 
-![](assets/help/images/user-money-einvoice-overview--f.es.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-overview--f.es.bf4131303.jpg)
 
 **Pasos**
 
@@ -7902,7 +7903,7 @@ Indica a DesKilo dónde enviar sus facturas como archivos legibles por máquina.
 
 La dirección en la que su plataforma recibe las facturas.
 
-![](assets/help/images/user-money-einvoice-endpoint--f.es.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-endpoint--f.es.bf4131303.jpg)
 
 **Pasos**
 
@@ -7922,7 +7923,7 @@ La dirección en la que su plataforma recibe las facturas.
 
 El secreto que demuestra a la plataforma que la subida es suya.
 
-![](assets/help/images/user-money-einvoice-token--f.es.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-token--f.es.bf4131303.jpg)
 
 **Pasos**
 
@@ -7943,7 +7944,7 @@ El secreto que demuestra a la plataforma que la subida es suya.
 
 El nombre de la cabecera que lleva el token.
 
-![](assets/help/images/user-money-einvoice-auth-header--f.es.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-auth-header--f.es.bf4131303.jpg)
 
 **Pasos**
 
@@ -7963,7 +7964,7 @@ El nombre de la cabecera que lleva el token.
 
 El nombre del campo del formulario que lleva el archivo de la factura.
 
-![](assets/help/images/user-money-einvoice-file-field--f.es.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-file-field--f.es.bf4131303.jpg)
 
 **Pasos**
 
@@ -7983,7 +7984,7 @@ El nombre del campo del formulario que lleva el archivo de la factura.
 
 Es posible que su cliente reciba sus facturas en otro lugar que no sea una plataforma gubernamental: su propio punto de acceso Peppol, un portal o un servicio de subida acordado.
 
-![](assets/help/images/user-money-einvoice-customer-delivery--f.es.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-customer-delivery--f.es.bf4131303.jpg)
 
 **Pasos**
 
@@ -8003,7 +8004,7 @@ Es posible que su cliente reciba sus facturas en otro lugar que no sea una plata
 
 Quiere hacer un ensayo antes de enviar facturas reales.
 
-![](assets/help/images/user-money-einvoice-uat--f.es.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-uat--f.es.bf4131303.jpg)
 
 **Pasos**
 
@@ -8024,7 +8025,7 @@ Quiere hacer un ensayo antes de enviar facturas reales.
 
 Un segundo endpoint de prueba, para desarrollo.
 
-![](assets/help/images/user-money-einvoice-dev--f.es.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-dev--f.es.bf4131303.jpg)
 
 **Pasos**
 
@@ -8065,6 +8066,8 @@ Quiere entregar una factura emitida en su forma legible por máquina.
 
 Conecta su plataforma francesa una sola vez. A partir de ahí, las facturas electrónicas de sus proveedores llegan solas a DesKilo.
 
+![](assets/help/images/user-money-einvoice-receive--f.es.bf4131303.jpg)
+
 **Pasos**
 
 1. Abra [Plataforma de facturación electrónica](app:/einvoice-config) y elija **Plataforma acreditada francesa (PA)** en **Canal**.
@@ -8087,17 +8090,21 @@ Conecta su plataforma francesa una sola vez. A partir de ahí, las facturas elec
 
 Encuentra las facturas electrónicas de sus proveedores en un solo lugar y decide sobre cada una.
 
+![](assets/help/images/user-money-einvoice-received--f.es.bf4131303.jpg)
+
 **Pasos**
 
 1. Abra **Facturas electrónicas recibidas** desde [Contabilidad e IVA](app:/money/accounting), o pulse la línea sobre las facturas electrónicas de proveedores en **Lo que le espera**. Si también se ocupa de las conexiones, la página se llama **Plataforma de facturación electrónica** y las facturas están debajo de los ajustes.
 2. Mire en **Facturas de proveedores**. Lo que su plataforma ha entregado se lee al abrir la página y aparece ahí como **Por decidir**. Con eso no se aprueba ni se paga nada.
-3. Pulse **Conciliar con un gasto** si el gasto ya se presentó, o **Rechazar** e indique un motivo.
-4. Mire también en **Llegadas de su plataforma**: lo que hay ahí aún no está entre sus facturas, y dice por qué. Pulse **Guardar el archivo** para verlo, y **Archivar de todos modos** si la factura es para usted.
+3. Para añadir una factura que ha recibido usted, pulse **Añadir una factura de proveedor (XML o PDF)** o suelte el archivo sobre la página. DesKilo lee un archivo XML al momento; en un PDF busca los datos de factura que lleva dentro. Después dice si la factura está en su bandeja, si ya estaba o si se ha apartado.
+4. Pulse **Conciliar con un gasto** si el gasto ya se presentó, o **Rechazar** e indique un motivo.
+5. Mire también en **Llegadas, fuera de su bandeja**: lo que hay ahí aún no está entre sus facturas, y dice por qué. Pulse **Guardar el archivo** para verlo, y **Archivar de todos modos** si la factura es para usted.
 
 **Conviene saber**
 
 - Una factura dirigida a otra empresa se aparta, igual que una que ya está aquí: el mismo proveedor, el mismo número. Espera ahí hasta que una persona decida.
 - Un archivo que no se puede leer se queda ahí con su motivo: un PDF sin datos de factura, un archivo dañado, totales que no cuadran. Guarde el archivo e introduzca la factura a mano.
+- Un PDF puede ocupar 10 MB como máximo. Si añade otra vez el mismo PDF, no se guarda dos veces.
 - Su proveedor no sabe por DesKilo que usted ha rechazado una factura. Rechácela también en su plataforma.
 - Quien ve las finanzas puede leer esta página sin ocuparse de las conexiones. Para archivar, conciliar y rechazar hace falta también el permiso **Aprobar gastos**: lo que ha llegado espera hasta que alguien con los dos abra la página.
 
@@ -11235,6 +11242,8 @@ La pantalla es [Identidad legal y facturación electrónica](app:/legal-identity
 **Público:** Propietario
 
 Desde septiembre de 2026, una empresa en Francia debe poder recibir facturas electrónicas. Elige una plataforma una sola vez y las facturas llegan solas a DesKilo.
+
+![](assets/help/images/setup-money-einvoice-receive--f.es.bf4131303.jpg)
 
 **Antes de empezar**
 

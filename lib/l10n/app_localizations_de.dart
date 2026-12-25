@@ -16091,7 +16091,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ihr Lieferant erfährt das nur auf Ihrer Plattform. Lehnen Sie die Rechnung auch dort ab.';
 
   @override
-  String get eInvoiceArrivedTitle => 'Von Ihrer Plattform angekommen';
+  String get eInvoiceArrivedTitle => 'Angekommen, nicht in Ihrem Eingang';
 
   @override
   String get eInvoiceArrivedTooLarge =>
@@ -16299,7 +16299,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get eInvoiceIdentityTitle => 'E-Rechnungsadresse';
 
   @override
-  String get eInvoiceInboxAdd => 'Lieferantenrechnung hinzufügen (XML)';
+  String get eInvoiceInboxAdd =>
+      'Lieferantenrechnung hinzufügen (XML oder PDF)';
 
   @override
   String eInvoiceInboxAdded(String number, String supplier) {
@@ -16311,7 +16312,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eInvoiceInboxIntro =>
-      'E-Rechnungen, die Ihre Lieferanten Ihnen schicken. Fügen Sie die XML-Datei (UBL oder CII) hinzu und ordnen Sie sie einer erfassten Ausgabe zu oder lehnen Sie sie ab.';
+      'E-Rechnungen, die Ihre Lieferanten Ihnen schicken. Fügen Sie die XML-Datei (UBL oder CII) oder das PDF mit der Rechnung darin hinzu und ordnen Sie die Rechnung einer erfassten Ausgabe zu oder lehnen Sie sie ab.';
 
   @override
   String get eInvoiceInboxMatch => 'Einer Ausgabe zuordnen';
@@ -16568,6 +16569,48 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eInvoiceTestFieldsTitle => 'Testumgebung (UAT)';
+
+  @override
+  String get eInvoiceUploadFailed =>
+      'Das PDF konnte nicht hinzugefügt werden. Versuchen Sie es noch einmal.';
+
+  @override
+  String get eInvoiceUploadFeatureOff =>
+      'E-Rechnungen sind hier ausgeschaltet. Es wurde nichts hinzugefügt.';
+
+  @override
+  String get eInvoiceUploadFileTypes => 'E-Rechnung (XML oder PDF)';
+
+  @override
+  String get eInvoiceUploadNotAPdf =>
+      'Diese Datei ist kein PDF. Es wurde nichts hinzugefügt.';
+
+  @override
+  String get eInvoiceUploadNotAllowed =>
+      'Sie dürfen hier keine Lieferantenrechnungen hinzufügen. Das kann, wer Ausgaben genehmigt und die Finanzen sieht.';
+
+  @override
+  String get eInvoiceUploadNotProcessed =>
+      'Das Lesen dieses PDFs hat zu lange gedauert. Es wurde nichts hinzugefügt, und Sie können es noch einmal senden.';
+
+  @override
+  String get eInvoiceUploadNotYet =>
+      'Ein PDF kann hier noch nicht hinzugefügt werden. Es wurde nichts hinzugefügt; eine XML-Datei geht.';
+
+  @override
+  String get eInvoiceUploadReading => 'Das PDF wird gelesen…';
+
+  @override
+  String get eInvoiceUploadSendAgain => 'Noch einmal senden';
+
+  @override
+  String get eInvoiceUploadToDecide =>
+      'Die Rechnung ist in Ihrem Eingang: zu entscheiden.';
+
+  @override
+  String eInvoiceUploadTooLarge(int megabytes) {
+    return 'Dieses PDF ist größer als $megabytes MB. Es wurde nichts hinzugefügt.';
+  }
 
   @override
   String get editorAddLevel => 'Etage hinzufügen';
@@ -71208,6 +71251,30 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get workspaceExcelExportSubtitle =>
       'Ein ZIP: alle Daten in einer Arbeitsmappe (Buchungen, Zahlungen, Rechnungen, Mitglieder, Plan — je ein Tab), ein Manifest, das ihre Zeilen zählt, und die gespeicherten Dateien des Space.';
+
+  @override
+  String get workspaceExportOriginalsEmpty =>
+      'DesKilo hat zu diesem Dokument keine Datei.';
+
+  @override
+  String get workspaceExportOriginalsGone =>
+      'Die Datei ist nicht mehr da, oder Sie dürfen sie nicht lesen.';
+
+  @override
+  String get workspaceExportOriginalsListNotRead =>
+      'Die Liste der empfangenen E-Rechnungen konnte nicht bis zum Ende gelesen werden. Es können weitere fehlen. Machen Sie den Export noch einmal.';
+
+  @override
+  String get workspaceExportOriginalsMissing =>
+      'Nicht jede empfangene E-Rechnung ist im Export. Die Datei manifest.json darin sagt, welche fehlt und warum.';
+
+  @override
+  String get workspaceExportOriginalsNotRead =>
+      'Die Datei konnte nicht gelesen werden. Machen Sie den Export noch einmal.';
+
+  @override
+  String get workspaceExportOriginalsNotYet =>
+      'Empfangene E-Rechnungen können hier noch nicht für einen Export gelesen werden.';
 
   @override
   String workspaceExportUnreadableBookings(int count) {

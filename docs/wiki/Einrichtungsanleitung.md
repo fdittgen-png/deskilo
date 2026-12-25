@@ -1689,6 +1689,8 @@ Der Bildschirm heißt [Rechtliche Identität & E-Rechnung](https://fdittgen-png.
 
 Seit September 2026 muss ein Unternehmen in Frankreich elektronische Rechnungen empfangen können. Sie wählen einmal eine Plattform, und die Rechnungen kommen von selbst in DesKilo an.
 
+<p><img src="images/setup-money-einvoice-receive--f.de.bf4131303.jpg" width="280"></p>
+
 **Bevor Sie beginnen**
 
 Halten Sie bereit:

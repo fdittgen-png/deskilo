@@ -24186,10 +24186,10 @@ abstract class AppLocalizations {
   /// **'Your supplier learns this only on your platform. Refuse it there too.'**
   String get eInvoiceArrivedRejectThere;
 
-  /// heading above the documents the platform handed over that are not in the inbox
+  /// heading above the documents, handed over by the platform or uploaded, that are not in the inbox
   ///
   /// In en, this message translates to:
-  /// **'Arrived from your platform'**
+  /// **'Arrived, not in your inbox'**
   String get eInvoiceArrivedTitle;
 
   /// why a document cannot be read
@@ -24531,7 +24531,7 @@ abstract class AppLocalizations {
   /// #2358 supplier e-invoice inbox
   ///
   /// In en, this message translates to:
-  /// **'Add a supplier invoice (XML)'**
+  /// **'Add a supplier invoice (XML or PDF)'**
   String get eInvoiceInboxAdd;
 
   /// #2358 supplier e-invoice inbox
@@ -24549,7 +24549,7 @@ abstract class AppLocalizations {
   /// #2358 supplier e-invoice inbox
   ///
   /// In en, this message translates to:
-  /// **'E-invoices your suppliers send you. Add the XML file (UBL or CII), then match it to an expense that was filed, or reject it.'**
+  /// **'E-invoices your suppliers send you. Add the XML file (UBL or CII) or the PDF with the invoice in it, then match it to an expense that was filed, or reject it.'**
   String get eInvoiceInboxIntro;
 
   /// #2358 supplier e-invoice inbox
@@ -24971,6 +24971,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Test environment (UAT)'**
   String get eInvoiceTestFieldsTitle;
+
+  /// the server could not store an uploaded PDF
+  ///
+  /// In en, this message translates to:
+  /// **'The PDF could not be added. Try again.'**
+  String get eInvoiceUploadFailed;
+
+  /// a PDF was uploaded while e-invoicing is off
+  ///
+  /// In en, this message translates to:
+  /// **'E-invoicing is switched off here. Nothing was added.'**
+  String get eInvoiceUploadFeatureOff;
+
+  /// the kinds of file the inbox takes, in the file dialog
+  ///
+  /// In en, this message translates to:
+  /// **'E-invoice (XML or PDF)'**
+  String get eInvoiceUploadFileTypes;
+
+  /// an uploaded file is no PDF
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a PDF. Nothing was added.'**
+  String get eInvoiceUploadNotAPdf;
+
+  /// whoever uploads a PDF has not the rights
+  ///
+  /// In en, this message translates to:
+  /// **'You may not add supplier invoices here. Someone who approves expenses and sees the finances can.'**
+  String get eInvoiceUploadNotAllowed;
+
+  /// the server ran out of time while it read an uploaded PDF
+  ///
+  /// In en, this message translates to:
+  /// **'Reading this PDF took too long. Nothing was added, and you can send it again.'**
+  String get eInvoiceUploadNotProcessed;
+
+  /// the server does not know the upload of a PDF yet
+  ///
+  /// In en, this message translates to:
+  /// **'Adding a PDF is not yet possible here. Nothing was added; an XML file can be.'**
+  String get eInvoiceUploadNotYet;
+
+  /// shown while an uploaded PDF is sent and read
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the PDF…'**
+  String get eInvoiceUploadReading;
+
+  /// button: sends the same PDF once more
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get eInvoiceUploadSendAgain;
+
+  /// said after an uploaded PDF was filed in the inbox
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice is in your inbox, to decide.'**
+  String get eInvoiceUploadToDecide;
+
+  /// an uploaded PDF is larger than the server takes [not a count: megabytes]
+  ///
+  /// In en, this message translates to:
+  /// **'This PDF is larger than {megabytes} MB. Nothing was added.'**
+  String eInvoiceUploadTooLarge(int megabytes);
 
   /// FAB label / dialog title for creating a level (floor)
   ///
@@ -109129,6 +109195,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'One ZIP: every dataset in a workbook (bookings, payments, invoices, members, the floor plan — a tab each), a manifest counting its rows, and the space\'s stored files.'**
   String get workspaceExcelExportSubtitle;
+
+  /// in the list inside the export: why the original of a received e-invoice is missing
+  ///
+  /// In en, this message translates to:
+  /// **'DesKilo holds no file for this document.'**
+  String get workspaceExportOriginalsEmpty;
+
+  /// in the list inside the export: why the original of a received e-invoice is missing
+  ///
+  /// In en, this message translates to:
+  /// **'The file is no longer there, or you may not read it.'**
+  String get workspaceExportOriginalsGone;
+
+  /// in the list inside the export: the received e-invoices could not all be listed
+  ///
+  /// In en, this message translates to:
+  /// **'The list of the received e-invoices could not be read to its end. More of them may be missing. Make the export again.'**
+  String get workspaceExportOriginalsListNotRead;
+
+  /// said after the export was saved, when an original of a received e-invoice is not in it; manifest.json is the name of a file
+  ///
+  /// In en, this message translates to:
+  /// **'Not every received e-invoice is in the export. The file manifest.json in it says which one is missing and why.'**
+  String get workspaceExportOriginalsMissing;
+
+  /// in the list inside the export: why the original of a received e-invoice is missing
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be read. Make the export again.'**
+  String get workspaceExportOriginalsNotRead;
+
+  /// in the list inside the export: the server does not hand out the received e-invoices yet
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the received e-invoices for an export is not yet possible here.'**
+  String get workspaceExportOriginalsNotYet;
 
   /// #3884 Note written on the Reservations sheet of the workspace export: bookings with a status this app version does not know are not in the file.
   ///

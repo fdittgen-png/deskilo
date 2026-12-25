@@ -16057,7 +16057,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il suo fornitore lo viene a sapere solo sulla sua piattaforma. La rifiuti anche lì.';
 
   @override
-  String get eInvoiceArrivedTitle => 'Arrivate dalla sua piattaforma';
+  String get eInvoiceArrivedTitle => 'Arrivate, non nella sua casella';
 
   @override
   String get eInvoiceArrivedTooLarge =>
@@ -16266,7 +16266,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get eInvoiceIdentityTitle => 'Indirizzo di fatturazione elettronica';
 
   @override
-  String get eInvoiceInboxAdd => 'Aggiungi una fattura fornitore (XML)';
+  String get eInvoiceInboxAdd => 'Aggiungi una fattura fornitore (XML o PDF)';
 
   @override
   String eInvoiceInboxAdded(String number, String supplier) {
@@ -16278,7 +16278,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get eInvoiceInboxIntro =>
-      'Le fatture elettroniche che i fornitori le inviano. Aggiunga il file XML (UBL o CII), poi lo abbini a una spesa registrata oppure lo respinga.';
+      'Le fatture elettroniche che i fornitori le inviano. Aggiunga il file XML (UBL o CII) o il PDF che contiene la fattura, poi la abbini a una spesa registrata oppure la respinga.';
 
   @override
   String get eInvoiceInboxMatch => 'Abbina a una spesa';
@@ -16533,6 +16533,48 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get eInvoiceTestFieldsTitle => 'Ambiente di prova (UAT)';
+
+  @override
+  String get eInvoiceUploadFailed =>
+      'Non è stato possibile aggiungere il PDF. Riprovi.';
+
+  @override
+  String get eInvoiceUploadFeatureOff =>
+      'La fatturazione elettronica qui è disattivata. Non è stato aggiunto nulla.';
+
+  @override
+  String get eInvoiceUploadFileTypes => 'Fattura elettronica (XML o PDF)';
+
+  @override
+  String get eInvoiceUploadNotAPdf =>
+      'Questo file non è un PDF. Non è stato aggiunto nulla.';
+
+  @override
+  String get eInvoiceUploadNotAllowed =>
+      'Qui non può aggiungere fatture dei fornitori. Può farlo chi approva le spese e vede le finanze.';
+
+  @override
+  String get eInvoiceUploadNotProcessed =>
+      'La lettura di questo PDF ha richiesto troppo tempo. Non è stato aggiunto nulla e può inviarlo di nuovo.';
+
+  @override
+  String get eInvoiceUploadNotYet =>
+      'Qui non è ancora possibile aggiungere un PDF. Non è stato aggiunto nulla; un file XML si può aggiungere.';
+
+  @override
+  String get eInvoiceUploadReading => 'Lettura del PDF…';
+
+  @override
+  String get eInvoiceUploadSendAgain => 'Invia di nuovo';
+
+  @override
+  String get eInvoiceUploadToDecide =>
+      'La fattura è nella sua casella, da decidere.';
+
+  @override
+  String eInvoiceUploadTooLarge(int megabytes) {
+    return 'Questo PDF supera $megabytes MB. Non è stato aggiunto nulla.';
+  }
 
   @override
   String get editorAddLevel => 'Aggiungi piano';
@@ -71092,6 +71134,30 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get workspaceExcelExportSubtitle =>
       'Uno ZIP: tutti i dati in una cartella (prenotazioni, pagamenti, fatture, membri, piantina — una scheda ciascuno), un manifesto che ne conta le righe e i file salvati dello spazio.';
+
+  @override
+  String get workspaceExportOriginalsEmpty =>
+      'DesKilo non ha alcun file per questo documento.';
+
+  @override
+  String get workspaceExportOriginalsGone =>
+      'Il file non c’è più, o Lei non può leggerlo.';
+
+  @override
+  String get workspaceExportOriginalsListNotRead =>
+      'Non è stato possibile leggere fino in fondo l’elenco delle fatture elettroniche ricevute. Potrebbero mancarne altre. Ripeta l’esportazione.';
+
+  @override
+  String get workspaceExportOriginalsMissing =>
+      'Non tutte le fatture elettroniche ricevute sono nell’esportazione. Il file manifest.json al suo interno dice quale manca e perché.';
+
+  @override
+  String get workspaceExportOriginalsNotRead =>
+      'Non è stato possibile leggere il file. Ripeta l’esportazione.';
+
+  @override
+  String get workspaceExportOriginalsNotYet =>
+      'Qui non è ancora possibile leggere le fatture elettroniche ricevute per un’esportazione.';
 
   @override
   String workspaceExportUnreadableBookings(int count) {

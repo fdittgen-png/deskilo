@@ -65,6 +65,30 @@ final eInvoiceArrivalsFiledProvider = FutureProvider.autoDispose.family<void, St
   refreshArrivedEInvoices(container.invalidate, workspaceId);
 });
 
+/// Whether a PDF is being uploaded into the inbox of a business right now: one at a time, and the page says so.
+final eInvoiceUploadRunningProvider = NotifierProvider.autoDispose.family<EInvoiceUploadRunning, bool, String>(
+  EInvoiceUploadRunning.new,
+);
+
+/// Says that an upload runs, for as long as its page stands.
+class EInvoiceUploadRunning extends Notifier<bool> {
+  EInvoiceUploadRunning(this.workspaceId);
+
+  /// The business the PDF is uploaded for.
+  final String workspaceId;
+
+  @override
+  bool build() => false;
+
+  /// An upload begins.
+  void start() => state = true;
+
+  /// It has its answer. The page may be gone by then, and this with it.
+  void end() {
+    if (ref.mounted) state = false;
+  }
+}
+
 /// Asks whether an entry of the inbox came through the platform; false where that cannot be read.
 final eInvoiceArrivedByPlatformProvider = Provider<Future<bool> Function(String workspaceId, String documentId)>((ref) {
   final inbox = ref.watch(eInvoiceInboxRepositoryProvider);
