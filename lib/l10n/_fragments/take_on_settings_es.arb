@@ -1,0 +1,26 @@
+{
+  "settingLabelTakeOnMaxRows": "Líneas de un archivo de otro sistema",
+  "@settingLabelTakeOnMaxRows": {
+    "description": "the name of the setting for how many lines a file brought from another system may have"
+  },
+  "settingHintTakeOnMaxRows": "Cuántas líneas puede tener un archivo con clientes, proveedores, artículos o existencias iniciales de otro sistema. Un archivo más largo no se acepta; divídalo antes de traerlo.",
+  "@settingHintTakeOnMaxRows": {
+    "description": "what the setting for the lines of a file brought from another system does"
+  },
+  "settingLabelTakeOnKeepDays": "Días que se guardan los valores de ese archivo",
+  "@settingLabelTakeOnKeepDays": {
+    "description": "the name of the setting for how many days the values of a file brought from another system are kept"
+  },
+  "settingHintTakeOnKeepDays": "Cuántos días se guardan los valores de cada línea de un archivo de otro sistema. Después se vacían; la clave en el sistema antiguo, el resultado y la ficha creada se quedan.",
+  "@settingHintTakeOnKeepDays": {
+    "description": "what the setting for the days such values are kept does"
+  },
+  "searchWordsSettingTakeOnMaxRows": "importar, csv, excel, hoja de cálculo, tamaño del archivo, traspaso, migración, cambiar de programa",
+  "@searchWordsSettingTakeOnMaxRows": {
+    "description": "other words the setting for the lines of a file is found by, comma separated"
+  },
+  "searchWordsSettingTakeOnKeepDays": "importar, csv, traspaso, migración, datos antiguos, borrar, privacidad, conservación",
+  "@searchWordsSettingTakeOnKeepDays": {
+    "description": "other words the setting for the days the values are kept is found by, comma separated"
+  }
+}

@@ -76,6 +76,27 @@ loop, an image decoded per seat.
    measures **73 ms** on the dev project; the budget is 400. Its job is to
    catch a 5× regression on a shared runner, not to measure the runner.
 
+### A list of a real size (`scripts/take_on_volume_check.sh`)
+
+A business that brings its files on the first day writes more in ten
+minutes than in the following year. The check brings 2 000 customers,
+5 000 items and 15 000 opening quantities through the calls the app makes
+(200 lines each), takes all of it back and brings it again. It names the
+longest call of every step and is red when one takes longer than 5 s: the
+server stops a signed-in person's call after 8 s.
+
+- **Measured on the shared runner: 2.4 s** for the longest call (checking
+  items, the 24th of 26), 2.1 s for writing items, 1.2 s for writing
+  opening quantities, 0.8 s for taking them back.
+- It takes over nine minutes, so it runs at night, or when somebody names
+  it (`db-preview.yml`, input `race`), not on every merge.
+- It runs `ANALYZE` between checking and writing. The server's upkeep does
+  the same at a moment nobody chooses, and it matters: with the numbers of
+  an empty table in its books, the planner asked "does this line's record
+  stand?" for every row of the table instead of for the two hundred in
+  hand, and one call took 8.9 s. A check that leaves the moment to chance
+  is green on most days and says nothing about the others.
+
 ## Cold start: reported, not held at 2.5 s
 
 `android-boot.yml` measures `am start -W` `TotalTime` and fails over

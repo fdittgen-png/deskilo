@@ -43,6 +43,7 @@ Future<bool> exportJourney() => withDemoSession((f, o, c) async {
   final export = BiSnapshotExport(
     c.read(biExportRepositoryProvider),
     isCurrent: () => true,
+    teacherName: (_) async => null,
   );
   Future<BiReportSnapshot> take() =>
       export.take(plan, source: fixtureSource, format: BiExportFormat.csv);

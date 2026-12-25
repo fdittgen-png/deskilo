@@ -1,0 +1,26 @@
+{
+  "settingLabelTakeOnMaxRows": "Lines in a file from another system",
+  "@settingLabelTakeOnMaxRows": {
+    "description": "the name of the setting for how many lines a file brought from another system may have"
+  },
+  "settingHintTakeOnMaxRows": "How many lines a file with customers, suppliers, items or opening stock from another system may have. A longer file is not taken; split it before you bring it.",
+  "@settingHintTakeOnMaxRows": {
+    "description": "what the setting for the lines of a file brought from another system does"
+  },
+  "settingLabelTakeOnKeepDays": "Days the values of such a file are kept",
+  "@settingLabelTakeOnKeepDays": {
+    "description": "the name of the setting for how many days the values of a file brought from another system are kept"
+  },
+  "settingHintTakeOnKeepDays": "How many days the values of each line of a file from another system are kept. After that they are emptied; the key in the old system, the outcome and the record made of it stay.",
+  "@settingHintTakeOnKeepDays": {
+    "description": "what the setting for the days such values are kept does"
+  },
+  "searchWordsSettingTakeOnMaxRows": "import, csv, excel, spreadsheet, file size, move, migration, switch software",
+  "@searchWordsSettingTakeOnMaxRows": {
+    "description": "other words the setting for the lines of a file is found by, comma separated"
+  },
+  "searchWordsSettingTakeOnKeepDays": "import, csv, move, migration, old data, delete, privacy, retention",
+  "@searchWordsSettingTakeOnKeepDays": {
+    "description": "other words the setting for the days the values are kept is found by, comma separated"
+  }
+}
