@@ -101,6 +101,7 @@ class MePlacesGroup extends ConsumerWidget {
           if (house != null && others)
             MeOtherHouses(
               organisationId: house.id,
+              beside: beside,
               shown: {
                 for (final row in rows)
                   for (final side in row.sides) side.local?.id ?? side.ref.workspaceId,

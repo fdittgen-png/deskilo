@@ -252,7 +252,7 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
           text: l10n.mySpacesNoMatch,
         ),
       ..._groups(rows, personalSpaceRows(loaded, local, prefs: prefs), prefs),
-      if (elsewhere.isNotEmpty) LinkedSpacesSection(servers: elsewhere),
+      if (elsewhere.isNotEmpty) LinkedSpacesSection(servers: elsewhere, beside: _beside),
       if (showVisits) const MyVisitsSection(),
     ];
     return ListView.builder(
