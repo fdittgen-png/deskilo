@@ -146,7 +146,7 @@ void main() {
   testWidgets('a project whose work is all billed offers no Invoice', (tester) async {
     final door = FakeProjectDoor(entries: [entry('t-1', 'Time', invoice: 'd-1'), entry('e-1', 'Event', sell: null)]);
     await pumpProjects(tester, door, at: '${Routes.moneyProjects}/p-1', size: const Size(1280, 1600));
-    expect(find.byKey(const ValueKey('project-entry-invoice-t-1')), findsOneWidget);
+    expect(find.byKey(const ValueKey('project-add-time')), findsOneWidget);
     expect(find.byKey(const ValueKey('project-invoice')), findsNothing);
   });
 

@@ -1274,6 +1274,85 @@
     }
    ],
    "clip": false
+  },
+  {
+   "id": "user-invoicing-project-overview",
+   "fresh": true,
+   "link": "space=freelancer&persona=member&to=/money",
+   "persona": "member",
+   "view": "phone",
+   "shows": "the overview of a freelancer's project on a phone: customer, next event, the five figures and the sales by how far they are",
+   "full": false,
+   "steps": [
+    {
+     "viewport": [
+      390,
+      1000
+     ]
+    },
+    {
+     "hash": "#/money/projects/kessler-project-website",
+     "wait": 5000
+    }
+   ],
+   "clip": [
+    0,
+    0,
+    390,
+    787
+   ]
+  },
+  {
+   "id": "user-invoicing-project-desk",
+   "fresh": true,
+   "link": "space=freelancer&persona=member&to=/money",
+   "persona": "member",
+   "view": "desktop",
+   "shows": "the same project beside the list of projects in a wide window",
+   "full": false,
+   "steps": [
+    {
+     "viewport": [
+      1280,
+      940
+     ]
+    },
+    {
+     "hash": "#/money/projects/kessler-project-website",
+     "wait": 5000
+    }
+   ]
+  },
+  {
+   "id": "user-invoicing-project-more",
+   "fresh": true,
+   "link": "space=freelancer&persona=member&to=/money",
+   "persona": "member",
+   "view": "phone",
+   "shows": "the form of the project with More open: category, lead, cost budget, kind of service and VAT rate",
+   "full": false,
+   "steps": [
+    {
+     "viewport": [
+      390,
+      1140
+     ]
+    },
+    {
+     "hash": "#/money/projects/kessler-project-website",
+     "wait": 5000
+    },
+    {
+     "click": "@projectsEditProject",
+     "wait": 2500
+    }
+   ],
+   "clip": [
+    0,
+    46,
+    390,
+    1034
+   ]
   }
  ]
 }

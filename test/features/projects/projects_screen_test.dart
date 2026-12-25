@@ -16,17 +16,19 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'projects_fixture.dart';
 
+/// Opens the project of the table, at its work.
 Future<void> _openProject(WidgetTester tester) async {
   await tester.tap(find.text('Website'));
   await settle(tester);
+  await openPart(tester, en.projectsTabWork);
 }
 
 /// The card of the entry [id].
 Finder _card(String id) => find.byKey(ValueKey('project-entry-$id'));
 
 void main() {
-  testWidgets('the table reads the projects; an open one shows its figures '
-      'and entries, and Back returns to the table', (tester) async {
+  testWidgets('the table reads the projects; an open one shows its '
+      'entries, and Back returns to the table', (tester) async {
     final door = FakeProjectDoor(
       entries: [entry('t-1', 'Time'), entry('s-1', 'Sale', sell: 50)],
     );
@@ -39,8 +41,6 @@ void main() {
     expect(find.text('Nov 1, 2026, open end'), findsOneWidget);
 
     await _openProject(tester);
-    expect(find.text('Time: 1 h 30 min of 10 h'), findsOneWidget);
-    expect(find.text('Sales before VAT: €170.00 of €1,000.00'), findsOneWidget);
     expect(find.text(en.projectsEntryTitle('Time', 'Design')), findsOneWidget);
     expect(
       find.text(en.projectsAddKind(en.refFacetPerson)),
@@ -57,7 +57,7 @@ void main() {
     tester,
   ) async {
     final door = FakeProjectDoor(projects: [project(), project(id: 'p-2', title: 'Shop')]);
-    await pumpProjects(tester, door, at: '/money/projects/p-1');
+    await pumpProjects(tester, door, at: '/money/projects/p-1?part=work');
     for (final chip in ['+ Time', '+ Sale', '+ Purchase', '+ Person', '+ Event']) {
       expect(find.text(chip), findsOneWidget);
     }
@@ -83,7 +83,7 @@ void main() {
     await pumpProjects(
       tester,
       FakeProjectDoor(entries: [entry('t-1', 'Time', minutes: 960), entry('s-1', 'Sale', minutes: 1, sell: 50)]),
-      at: '/money/projects/p-1',
+      at: '/money/projects/p-1?part=work',
     );
     expect(find.descendant(of: _card('t-1'), matching: find.textContaining('16 h')), findsOneWidget);
     expect(find.descendant(of: _card('s-1'), matching: find.textContaining(RegExp(r'\b1 min|\bh\b'))), findsNothing);
@@ -100,13 +100,14 @@ void main() {
           {...entry('w-1', 'Partner', label: 'Architect', minutes: 1, sell: null, supplier: 's-1'), 'cost': null},
         ],
       ),
-      at: '/money/projects/p-1',
+      at: '/money/projects/p-1?part=work',
     );
     Finder on(String id, String text) => find.descendant(of: _card(id), matching: find.text(text));
     expect(on('t-1', 'Dec 12, 2026 · 16 h × €80.00 = €1,280.00 · cost €840.00 (Studio Nord)'), findsOneWidget);
     expect(on('t-2', 'Dec 12, 2026 · 16 h × €80.00 = €1,280.00 · cost €640.00 incl. VAT (Studio Nord)'), findsOneWidget);
     expect(on('b-1', 'Dec 12, 2026 · cost €30.00 (Studio Nord)'), findsOneWidget);
     // a person on the team: the name and the role, nothing else
+    await openPart(tester, en.projectsTabTeam);
     final said = tester.widgetList<Text>(find.descendant(of: _card('w-1'), matching: find.byType(Text)));
     expect(said.map((t) => t.data), ['Studio Nord', 'Architect']);
   });
@@ -141,7 +142,7 @@ void main() {
 
   for (final size in const [Size(390, 844), Size(1440, 900)]) {
     testWidgets('the name of the open project stands once in its panel at ${size.width.round()} px', (tester) async {
-      await pumpProjects(tester, FakeProjectDoor(), at: '/money/projects/p-1', size: size);
+      await pumpProjects(tester, FakeProjectDoor(), at: '/money/projects/p-1?part=work', size: size);
       expect(
         find.descendant(of: find.byType(ProjectRecordScreen), matching: find.text('Website')),
         findsOneWidget,
@@ -159,7 +160,7 @@ void main() {
         entry('t-1', 'Time'),
       ],
     );
-    await pumpProjects(tester, door, at: '/money/projects/p-1');
+    await pumpProjects(tester, door, at: '/money/projects/p-1?part=work');
 
     for (final (id, text) in [('x-1', 'Drive to Lyon'), ('x-2', 'Drive back')]) {
       final said = tester.widgetList<Text>(find.descendant(of: _card(id), matching: find.byType(Text)));
@@ -170,9 +171,7 @@ void main() {
       );
       expect(find.descendant(of: _card(id), matching: find.byType(IconButton)), findsNothing);
     }
-    // it counts in no total, and the entries beside it keep what they offer
-    expect(find.text('Time: 1 h 30 min of 10 h'), findsOneWidget);
-    expect(find.text('Sales before VAT: €120.00 of €1,000.00'), findsOneWidget);
+    // the entries beside it keep what they offer
     expect(find.byKey(const ValueKey('project-entry-draft-t-1')), findsOneWidget);
   });
 
@@ -188,10 +187,8 @@ void main() {
     await pumpProjects(tester, door);
     expect(find.text('Mentoring'), findsOneWidget);
     await _openProject(tester);
-    expect(
-      find.text('Atelier Lumi · Mentoring · Nov 1, 2026, open end'),
-      findsOneWidget,
-    );
+    await openPart(tester, 'Overview');
+    expect(find.text('Atelier Lumi · Mentoring'), findsOneWidget);
   });
 
   testWidgets('a failed read says so, and Try again reads again', (
@@ -303,7 +300,7 @@ void main() {
   for (final size in const [Size(390, 844), Size(1440, 900)]) {
     testWidgets('Review supplier bill shows the bill at ${size.width.round()} px', (tester) async {
       final door = FakeProjectDoor(entries: [entry('e-1', 'Purchase', sell: null, supplier: 's-1', bill: 'b-1')]);
-      await pumpProjects(tester, door, at: '/money/projects/p-1', size: size);
+      await pumpProjects(tester, door, at: '/money/projects/p-1?part=work', size: size);
       await tester.ensureVisible(find.byKey(const ValueKey('project-entry-bill-e-1')));
       await tester.tap(find.byKey(const ValueKey('project-entry-bill-e-1')));
       await settle(tester);
@@ -318,7 +315,7 @@ void main() {
         await pumpProjects(
           tester,
           FakeProjectDoor(),
-          at: '${Routes.moneyProjects}/p-1',
+          at: Routes.moneyProject('p-1'),
           features: {WorkspaceFeature.standaloneInvoicing, if (plans) WorkspaceFeature.projectSchedule},
         );
         final way = find.byKey(const ValueKey('project-schedule'));

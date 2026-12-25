@@ -39,7 +39,7 @@ class ProjectEntryCard extends ConsumerWidget {
             title: Text(
               e.kind == ProjectKind.partner
                   ? supplier ?? projectKindName(l10n, e.kind)
-                  : l10n.projectsEntryTitle(projectKindName(l10n, e.kind, given: e.kindName), e.label),
+                  : projectEntryName(l10n, e),
             ),
             subtitle: Text(
               e.kind == ProjectKind.partner

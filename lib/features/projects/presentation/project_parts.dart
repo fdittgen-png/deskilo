@@ -1,0 +1,143 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The parts of a project's page that show its work and its people, and what every part is given.
+import 'package:flutter/material.dart';
+
+import '../../../core/l10n/context_l10n.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../domain/project.dart';
+import '../domain/project_rules.dart';
+import 'project_contacts.dart';
+import 'project_entry_card.dart';
+import 'project_words.dart';
+
+/// The open project as its page shows it.
+class ProjectShown {
+  const ProjectShown({
+    required this.project,
+    required this.entries,
+    required this.contacts,
+    required this.today,
+    this.leadName,
+  });
+
+  final Project project;
+
+  /// Everything on the project, the people on it too.
+  final List<ProjectEntry> entries;
+  final ProjectContacts contacts;
+
+  /// The day in the business, `yyyy-mm-dd`.
+  final String today;
+
+  /// Who leads it; null for nobody, and while the name is not known.
+  final String? leadName;
+
+  /// The supplier of [e] by name, when the person may see it.
+  String? supplierOf(ProjectEntry e) => contacts.suppliers[e.supplier];
+}
+
+/// What a person can do on the page of a project.
+class ProjectPageActions {
+  const ProjectPageActions({
+    required this.add,
+    required this.invoice,
+    required this.edit,
+    required this.schedule,
+    required this.openWork,
+    required this.entry,
+  });
+
+  /// Opens the editor of a new entry of a kind.
+  final ValueChanged<ProjectKind> add;
+
+  /// Puts the open time and sales into one invoice draft.
+  final VoidCallback invoice;
+
+  /// Opens the editor on the project; null while the values shown are not the server's present ones.
+  final VoidCallback? edit;
+
+  /// Opens its schedule; null where the business does not plan its projects.
+  final VoidCallback? schedule;
+
+  /// Opens the part with the whole work.
+  final VoidCallback openWork;
+  final ProjectEntryActions entry;
+}
+
+/// The work of a project: the kinds of entry to add, and every entry with what can be done with it.
+class ProjectWorkPart extends StatelessWidget {
+  const ProjectWorkPart({super.key, required this.shown, required this.actions});
+
+  final ProjectShown shown;
+  final ProjectPageActions actions;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: AppSpacing.xs,
+          children: [
+            for (final kind in ProjectKind.added)
+              ActionChip(
+                key: ValueKey('project-add-${kind.name}'),
+                label: Text(l10n.projectsAddKind(projectKindName(l10n, kind))),
+                onPressed: () => actions.add(kind),
+              ),
+          ],
+        ),
+        for (final e in projectWork(shown.entries))
+          ProjectEntryCard(entry: e, supplier: shown.supplierOf(e), actions: actions.entry),
+      ],
+    );
+  }
+}
+
+/// The people of a project: its customer, who leads it, and the partners with what they do.
+class ProjectTeamPart extends StatelessWidget {
+  const ProjectTeamPart({super.key, required this.shown, required this.actions});
+
+  final ProjectShown shown;
+  final ProjectPageActions actions;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final project = shown.project;
+    // a name that is not known is left out: the page says when names could not be read
+    final customer = projectCustomerText(l10n, project, shown.contacts.customers);
+    final lead = project.lead == null ? l10n.visibilityNobody : shown.leadName;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (customer.isNotEmpty) _Person(name: customer, role: l10n.invoicingColCustomer),
+        if (lead != null) _Person(name: lead, role: l10n.projectsFieldLead),
+        for (final e in shown.entries)
+          if (e.kind == ProjectKind.partner)
+            ProjectEntryCard(entry: e, supplier: shown.supplierOf(e), actions: actions.entry),
+        const SizedBox(height: AppSpacing.sm),
+        FilledButton.tonalIcon(
+          key: const ValueKey('project-team-add'),
+          onPressed: () => actions.add(ProjectKind.partner),
+          icon: const Icon(Icons.person_add_outlined),
+          label: Text(l10n.projectsAddToTeam),
+        ),
+      ],
+    );
+  }
+}
+
+/// One of the team by [name], and what they are to the project.
+class _Person extends StatelessWidget {
+  const _Person({required this.name, required this.role});
+
+  final String name, role;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    child: ListTile(title: Text(name), subtitle: Text(role)),
+  );
+}

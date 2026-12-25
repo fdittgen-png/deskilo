@@ -20,15 +20,13 @@ AppFormat _format(String locale) =>
     AppFormat(locale: locale, currencyCode: 'EUR', clock: ClockPref.h24, weekStart: WeekStartPref.monday);
 
 /// A project of the customer c-1 with the parts a test names.
-Project _project({String? customer = 'c-1', String category = 'Design', String? ends, num? hours, num? budget}) => Project(
+Project _project({String? customer = 'c-1', String category = 'Design', String? ends}) => Project(
   id: 'p-1',
   title: 'Website',
   category: category,
   customer: customer,
   starts: '2026-12-13',
   ends: ends,
-  hours: hours,
-  budget: budget == null ? null : projectAmount(budget),
 );
 
 const _contacts = ProjectContacts(customers: {'c-1': 'Atelier Lumi'}, suppliers: {});
@@ -59,28 +57,6 @@ void main() {
     }
     expect(projectTimeText(en, british, 60000), '1,000 h');
     expect(projectTimeText(de, german, 60000), '1.000 h');
-  });
-
-  test('the time stands out of the hours planned, or beside the word that none are', () {
-    expect(projectTimeFigure(en, british, _project(hours: 20), 330), 'Time: 5 h 30 min of 20 h');
-    expect(projectTimeFigure(en, british, _project(hours: 7.5), 60), 'Time: 1 h of 7 h 30 min');
-    expect(projectTimeFigure(en, british, _project(), 330), 'Time: 5 h 30 min, no planned hours');
-    expect(projectTimeFigure(de, german, _project(hours: 20), 330), 'Zeit: 5 h 30 min von 20 h');
-    expect(projectTimeFigure(de, german, _project(), 330), 'Zeit: 5 h 30 min, keine Stunden geplant');
-  });
-
-  test('the sales stand out of the budget, both with their currency, or beside the word that there is none', () {
-    final sales = projectAmount(1478.33);
-    expect(
-      projectSalesFigure(en, british, _project(budget: 12000), sales),
-      'Sales before VAT: €1,478.33 of €12,000.00',
-    );
-    expect(projectSalesFigure(en, british, _project(), sales), 'Sales before VAT: €1,478.33, no budget');
-    expect(
-      _plain(projectSalesFigure(de, german, _project(budget: 12000), sales)),
-      'Umsatz ohne MwSt.: 1.478,33 € von 12.000,00 €',
-    );
-    expect(_plain(projectSalesFigure(de, german, _project(), sales)), 'Umsatz ohne MwSt.: 1.478,33 €, kein Budget');
   });
 
   test('a customer that is missing is said, one whose name could not be read is left out', () {

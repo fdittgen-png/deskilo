@@ -43,7 +43,7 @@ void main() {
     expect(find.byKey(const ValueKey('planner-draft')), findsNothing, reason: 'a project is not planned here');
     await tester.tap(boardItem(board.items.first.id));
     await tester.pumpAndSettle();
-    expect(find.text('went to /money/projects/p-1'), findsOneWidget);
+    expect(find.text('went to /money/projects/p-1?part=work'), findsOneWidget);
   });
 
   testWidgets('work that cannot be read says so with Try again, and then stands there', (tester) async {

@@ -8813,6 +8813,8 @@ You invoice a member for a month.
 
 You make a project for a customer, record the work done on it, and see what it sells for and what it costs.
 
+<p><img src="images/user-invoicing-project-desk.en.b74cb7135.jpg" width="560"></p>
+
 **Steps**
 
 1. In **Sales & collections**, open [Projects](https://fdittgen-png.github.io/deskilo/#/money/projects) and tap **New project**.
@@ -8821,21 +8823,27 @@ You make a project for a customer, record the work done on it, and see what it s
 
 **Good to know**
 
-- **Start** is today until you change it. Give the **End** or a **Duration** in days, weeks or months: the one you typed last counts and works out the other. A new start leaves the end where it is; an end before the start is said under its field.
-- **Planned hours** and **Budget before VAT** are what the project is measured against.
-- The category stands under **More**. **New category** makes one from there, for whoever may change the settings of the business. Without a category the project is simply not grouped.
-- On the open project tap **+ Time**, **+ Sale**, **+ Purchase**, **+ Person** or **+ Event**. The project is already chosen.
+- **The page of a project has three tabs.** **Overview**: where the project stands. **Work**: everything recorded, with the buttons to add. **Team**: the customer, who leads the project and the partners. On a wide screen the page opens beside the list.
+
+<p><img src="images/user-invoicing-project-overview.en.b74cb7135.jpg" width="280"></p>
+
+- **What the five figures mean.** **Time**: worked up to today, of the **Planned hours**. **Budget**: ready to invoice, on a draft or invoiced, of the **Budget before VAT**. **To invoice**: what can be invoiced now. **Unpaid**: invoiced and not paid, with VAT; all others are without. **Margin**: the sales less the costs.
+- Cost and margin are seen only with the right **Capture supplier bills**. When a cost was typed with VAT, **Not known** stands instead of the margin.
+- An entry whose invoice was voided or credited in full counts as no sale. The page says how many there are.
+- The **Timeline** shows what comes next and what was done last. **All work** opens the tab **Work**.
+- On the tab **Work**, tap **+ Time**, **+ Sale**, **+ Purchase**, **+ Person** or **+ Event**. The project is already chosen. In the middle of your day, tap a piece of work in the [Calendar](https://fdittgen-png.github.io/deskilo/#/calendar): its project opens on this tab, where that work stands.
+- To invoice a project, tap **Invoice time and sales** at the top of the overview. Its time and sales not yet invoiced go into one draft, also those dated after today; a scheduled event does not. Check and issue the draft like any invoice. Nothing is invoiced twice.
 - Type a time as you say it: "2 d", "7.5 h", "1:30" or "90 min". A day is eight hours, and the field shows how it was read, for example "2 days = 16 h". A number alone is hours.
-- When a freelancer does the work, pick the supplier and enter the **Cost before VAT / h** beside your price. It starts at what this supplier asked last on this project, else on any. The entry then says how both amounts come about: "16 h × €80.00 = €1,280.00 · cost €840.00 (Atelier Plume)".
-- The supplier's bill made from an entry adds the VAT, at the rate of that supplier's last bill, else at your own standard rate. Check it against the paper before you submit it. An entry from before that says "incl. VAT" keeps its amount.
-- The list is your own: open **Settings**, then **Master data**, then **Service categories** to add or rename one. A rename shows on every project grouped under it.
-- A retired category is not offered for a new project.
-- A project created before categories were picked keeps the words it was given. When those words are the name of one of your categories, the project is grouped under it; otherwise the project shows its own words.
-- To change a project, open it and tap **Edit project**: the form it was created with opens, filled with its name, customer, category, dates and limits. Words that are none of your categories stand in the field, with "Choose a category" under it, until you pick one; saved without a pick, the project keeps its words.
-- If the change is refused, for example because a new period would leave recorded work outside it, the form stays open with what you typed and says so.
-- If the categories, the customers or the suppliers cannot be read, the form says why and offers **Try again**; what you typed stays.
-- Projects stand in **Sales & collections**, beside the quotes and the orders. On a wide screen a project opens beside the list.
-- To invoice a project, open it and tap **Invoice time and sales**. Its recorded time (the hours at the hourly rate) and its sales (one each at their price) go into one invoice draft, each line named after the project, the time first. The draft opens to be checked and issued like any invoice. Each entry then names that draft, so nothing is invoiced twice; a scheduled event is not invoiced. The button shows while the project has time or sales not yet invoiced.
+- When a freelancer does the work, pick the supplier and enter the **Cost before VAT / h** beside your price. It starts at what this supplier asked last on this project, else on any.
+- The supplier's bill made from an entry adds the VAT, at the rate of that supplier's last bill, else at your own standard rate. Check it against the paper before you submit it.
+- **Start** is today until you change it. Give the **End** or a **Duration** in days, weeks or months: the one you typed last counts and works out the other. A new start leaves the end where it is.
+- **More** in the form holds the category, the **Lead** (an active member, once there are several) and, with the right **Capture supplier bills**, the **Cost budget**. When the business charges VAT, two more stand there: the **Kind of service**, which decides which country's VAT applies for customers abroad, and the **VAT rate** of the invoice drafts.
+
+<p><img src="images/user-invoicing-project-more.en.b74cb7135.jpg" width="280"></p>
+
+- **New category** under **More** makes one, for whoever may change the settings of the business. To add or rename one later, open **Settings**, then **Master data**, then **Service categories**. A project from before keeps its own words until you pick a category.
+- To change a project, tap **Edit project** on the overview. If the change is refused, for example because a new period would leave recorded work outside it, the form says why and keeps what you typed.
+- **When somebody else changed the project meanwhile.** Changes to different fields both stand. If you both changed the same field, the form names it and saves nothing. Tap **Save** again to file what you typed, or **Load the project again** to see what stands now; what you typed is then gone.
 
 **See also:** [Issue an invoice](#issue-an-invoice)
 
