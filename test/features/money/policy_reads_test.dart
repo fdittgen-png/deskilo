@@ -190,16 +190,19 @@ void main() {
         overrides,
         Scaffold(
           body: Consumer(
-            builder: (context, ref, _) => TextButton(
-              key: const ValueKey('go'),
-              onPressed: () => action(context, ref),
-              child: const Text('go'),
-            ),
+            builder: (context, ref, _) {
+              ref.watch(currentWorkspaceProvider); // shown before anything is asked of it
+              return TextButton(
+                key: const ValueKey('go'),
+                onPressed: () => action(context, ref),
+                child: const Text('go'),
+              );
+            },
           ),
         ),
       ),
     );
-    await tester.pump();
+    await tester.pumpAndSettle();
   }
 
   Future<void> tapGo(WidgetTester tester) async {

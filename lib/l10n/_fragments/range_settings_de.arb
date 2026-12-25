@@ -12,7 +12,7 @@
   "@settingUnitMonths": {
     "description": "#2487 settings: Unit."
   },
-  "settingLabelReadinessRecentExportDays": "Zeitfenster für aktuelle Exporte",
+  "settingLabelReadinessRecentExportDays": "Ein Export der Daten gilt als aktuell für",
   "@settingLabelReadinessRecentExportDays": {
     "description": "#2487 settings: Setting label."
   },
@@ -60,7 +60,7 @@
   "@settingHintMcpNoticeReadRetentionDays": {
     "description": "#2487 retention settings"
   },
-  "settingLabelVatViesEvidenceDays": "Aktualität der USt-IdNr.-Prüfung",
+  "settingLabelVatViesEvidenceDays": "Eine geprüfte USt-IdNr. gilt für",
   "@settingLabelVatViesEvidenceDays": {
     "description": "#2487 retention settings"
   },
@@ -72,7 +72,7 @@
   "@settingGroupVat": {
     "description": "#2487 retention settings"
   },
-  "settingLabelRetentionUsYears": "Aufbewahrung in den USA, Bundesstaat (Jahre)",
+  "settingLabelRetentionUsYears": "Der US-Bundesstaat verlangt die Aufbewahrung für",
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
@@ -84,7 +84,7 @@
   "@settingUnitYears": {
     "description": "#2571 retention settings"
   },
-  "settingLabelPurchaseSingleApproval": "Betrag, unter dem eine Person über eigene Rechnungen und Erstattungen entscheiden darf (Währungseinheiten)",
+  "settingLabelPurchaseSingleApproval": "Eine Person darf Rechnungen allein genehmigen unter",
   "@settingLabelPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
@@ -92,7 +92,7 @@
   "@settingHintPurchaseSingleApproval": {
     "description": "#2574 maker-checker settings"
   },
-  "settingLabelPurchasePaymentChecker": "Zahlungen, die eine zweite Person erfasst, ab (Währungseinheiten)",
+  "settingLabelPurchasePaymentChecker": "Eine zweite Person erfasst Zahlungen ab",
   "@settingLabelPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },

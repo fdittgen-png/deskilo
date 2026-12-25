@@ -71,6 +71,7 @@ begin
             jsonb_build_object('kind', 'service_charge_settlement', 'version', 1,
               'values', jsonb_build_object('supplier', coalesce(v_name, ''))))
     returning id into v_schedule;
+    perform public.expense_schedule_run(v_schedule, public.workspace_today(l.workspace_id));
     insert into public.lease_terms
       (workspace_id, lease_id, kind, label, amount_cents, every_months, effective_from, effective_to,
        schedule_id, created_by, text_facts)

@@ -160,7 +160,7 @@
   "supplierSaving": "Enregistrement du fournisseur…",
   "supplierSimilarName": "Un fournisseur porte déjà ce nom : {supplier}. Vérifiez qu’il ne s’agit pas de la même société ; vous pouvez tout de même enregistrer.",
   "suppliersSavedOpen": "Ouvrir",
-  "settingLabelPurchaseSupplierLookupTimeoutSeconds": "Attente de la recherche fournisseur (secondes)",
+  "settingLabelPurchaseSupplierLookupTimeoutSeconds": "La recherche d'un fournisseur s'arrête après",
   "settingHintPurchaseSupplierLookupTimeoutSeconds": "Durée pendant laquelle le serveur attend le registre des sociétés (VIES) avant qu’une recherche fournisseur soit considérée comme expirée. La personne garde ce qu’elle a saisi et peut réessayer ou continuer à la main.",
   "settingLabelPurchaseSupplierLookupPerMinute": "Recherches fournisseur par personne et par minute",
   "settingHintPurchaseSupplierLookupPerMinute": "Le nombre maximal de recherches fournisseur qu’une personne peut faire par minute sur ce serveur. Au-delà, rien n’est envoyé au registre et la recherche est signalée comme occupée."

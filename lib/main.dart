@@ -34,6 +34,8 @@ import 'app/till_wiring.dart';
 import 'core/cache/read_retry.dart';
 import 'core/files/file_saver.dart';
 import 'core/instance/tax_reference_bundle_asset.dart';
+import 'core/l10n/app_language.dart' show fetchFirstLanguage;
+import 'core/locale/locale_controller.dart' show languageChosenHere;
 import 'core/navigation/view_focus_after_frame.dart';
 import 'core/notifications/browser_notification_service.dart';
 import 'core/notifications/deferred_notification_service.dart';
@@ -78,6 +80,11 @@ Future<void> main() async {
   // reported to the trace, never trusted silently.
   SystemColumns.onBreach = (detail) => trace.warn('data', detail);
 
+  // On the web every language but English is fetched. The person's one is
+  // fetched beside the start-up below and awaited with it, so the first page
+  // is already in it.
+  final language = languageChosenHere().then(fetchFirstLanguage);
+
   // #2343 — a build without a default server (F-Droid) asks which server
   // to use before anything is contacted. The choice is stored, and the
   // essential start-up below runs on it: no restart.
@@ -86,7 +93,7 @@ Future<void> main() async {
     return false;
   })) {
     final chosen = Completer<void>();
-    await taxReference;
+    await (taxReference, language).wait;
     runApp(ProviderScope(
       overrides: [
         enabledFeaturesSyncProvider
@@ -125,22 +132,7 @@ Future<void> main() async {
   // #2559 C2 — the taps inbox exists before the platform service, so the
   // tap that launched the app waits for the router instead of being lost.
   final taps = NotificationTaps();
-  // #614: the web has no local-notification scheduling (zonedSchedule
-  // and the pending mirror both throw) — said once instead of erroring on
-  // every sweep. The browser's service only knows whether it is allowed.
-  if (kIsWeb) {
-    unawaited(notifications.attach(const BrowserNotificationService()));
-    trace.log(TraceLevel.info, 'notifications', 'web build — local notifications disabled');
-  } else {
-    unawaited(LocalNotificationService.initialize(taps: taps).then(
-      notifications.attach,
-      onError: (Object e, StackTrace st) {
-        debugPrint('Notification initialization failed: $e\n$st');
-        trace.error('boot', 'Notification initialization failed',
-            error: e, stackTrace: st);
-      },
-    ));
-  }
+  _attachNotifications(notifications, taps, trace);
   void startApp() => runApp(
     ProviderScope(
       // #742 — every provider failure lands in the trace.
@@ -190,6 +182,7 @@ Future<void> main() async {
   );
   await taxReference;
   final state = await boot.settle(Future<void>.delayed(kEssentialBootDeadline));
+  await language;
   if (state == BootState.ready) return startApp();
   trace.warn('boot', 'essential start-up ${state.name}: recovery screen shown');
   var started = false;
@@ -206,4 +199,24 @@ Future<void> main() async {
       },
     ),
   ));
+}
+
+/// Gives the app the notifications this platform has, when they are ready.
+void _attachNotifications(DeferredNotificationService notifications, NotificationTaps taps, TraceLogger trace) {
+  // #614: the web has no local-notification scheduling (zonedSchedule
+  // and the pending mirror both throw) — said once instead of erroring on
+  // every sweep. The browser's service only knows whether it is allowed.
+  if (kIsWeb) {
+    unawaited(notifications.attach(const BrowserNotificationService()));
+    trace.log(TraceLevel.info, 'notifications', 'web build — local notifications disabled');
+  } else {
+    unawaited(LocalNotificationService.initialize(taps: taps).then(
+      notifications.attach,
+      onError: (Object e, StackTrace st) {
+        debugPrint('Notification initialization failed: $e\n$st');
+        trace.error('boot', 'Notification initialization failed',
+            error: e, stackTrace: st);
+      },
+    ));
+  }
 }

@@ -250,12 +250,12 @@ class MoneyViewData {
   /// #2567 — the suppliers are master data of the expense flows, for those
   /// who manage the money (the server decides who may write).
   bool get suppliersOn =>
-      _on(WorkspaceFeature.supplyExpenses) &&
+      suppliersOpenWith(features) &&
       _holdsAny(MoneyToolRights.suppliers);
 
   /// Whether the person may open one supplier's page: a link to a supplier is drawn, and its links are read, only then.
   bool get supplierRecordOn =>
-      _on(WorkspaceFeature.supplyExpenses) &&
+      suppliersOpenWith(features) &&
       _holdsAny(MoneyToolRights.supplierRecord);
 
   /// Whether the person may link a supplier to a member or a billing customer (both rights, as the server asks).
@@ -271,7 +271,7 @@ class MoneyViewData {
   /// Whether a customer's form may ask the same registry. The server answers for a business that has suppliers, to who
   /// holds `manageBilling`; managing the customers alone is not enough, so the form says no before the server does.
   bool get customerLookupOn =>
-      supplierLookupOn && _on(WorkspaceFeature.supplyExpenses) && permissionNames.contains('manageBilling');
+      supplierLookupOn && suppliersOpenWith(features) && permissionNames.contains('manageBilling');
 
   /// #4518 — the suppliers' contacts, their roles and the terms agreed with each supplier.
   bool get supplierContactsOn => _on(WorkspaceFeature.supplierContacts);

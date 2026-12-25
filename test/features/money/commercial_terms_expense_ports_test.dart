@@ -71,6 +71,24 @@ class _Expenses implements ExpenseRepository {
   }) => throw UnimplementedError();
 
   @override
+  Future<BusinessContractChanged> changeBusinessContract(
+    String workspaceId, {
+    required String scheduleId,
+    required int amountCents,
+    required DateTime effectiveFrom,
+    required String requestId,
+  }) => throw UnimplementedError();
+
+  @override
+  Future<BusinessContractEnded> endBusinessContract(
+    String workspaceId, {
+    required String scheduleId,
+    required DateTime endsOn,
+    required String reason,
+    required String requestId,
+  }) => throw UnimplementedError();
+
+  @override
   Future<void> cancelExpenseSchedule(String scheduleId) =>
       throw UnimplementedError();
 

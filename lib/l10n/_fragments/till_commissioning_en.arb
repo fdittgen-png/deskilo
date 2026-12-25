@@ -1,5 +1,5 @@
 {
-  "settingLabelCounterTseOutageCutoffHours": "TSE outage cutoff (hours)",
+  "settingLabelCounterTseOutageCutoffHours": "The till goes on without its TSE for",
   "@settingLabelCounterTseOutageCutoffHours": {
     "description": "#4932 till commissioning"
   },

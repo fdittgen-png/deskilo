@@ -24,6 +24,8 @@
   "moneyExpensePending": "Spesa inviata — in attesa di approvazione.",
   "expenseCategoryCoffee": "Caffè e cucina",
   "expenseCategorySupplies": "Materiale",
+  "expenseCategoryRent": "Affitto",
+  "expenseCategorySubscriptions": "Abbonamenti",
   "expenseCategoryEquipment": "Attrezzatura",
   "expenseCategoryOther": "Altro",
   "plansEditorTitle": "Piani",

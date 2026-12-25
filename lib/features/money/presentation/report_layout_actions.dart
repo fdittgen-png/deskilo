@@ -17,6 +17,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../../../core/country/country_catalog.dart';
+import '../../../core/failure/action_stopped.dart';
 import '../../../core/text/collation.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../l10n/app_localizations.dart';
@@ -179,6 +180,8 @@ Future<Uint8List?> tryLayoutPdf({
     );
     final at = print.datedAt;
     return at == null ? bytes : pinnedPdf(bytes, at);
+  } on ActionStopped {
+    rethrow; // no other design makes up for the business having changed
   } on LayoutException catch (e, st) {
     traceRefusedDesign('report layout for $what', e, st, instead: 'rendering the bands');
     return null;

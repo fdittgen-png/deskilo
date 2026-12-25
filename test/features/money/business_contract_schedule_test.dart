@@ -207,6 +207,60 @@ void main() {
     },
   );
 
+  testWidgets('a contract of the business ends from the list on the business\'s day, and its state is read back', (
+    tester,
+  ) async {
+    final money = DemoMoney();
+    await _pump(tester, money);
+    await _choose(tester, 'schedule-payer', 'The business pays the supplier');
+    await _choose(tester, 'schedule-supplier', '3 · Opale Telecom');
+    await _fillAndSubmit(tester);
+    final saved = money.expenseSchedules.single;
+    expect(saved.status, ScheduleStatus.active);
+    final cancel = find.byKey(ValueKey('schedule-cancel-${saved.id}'));
+    await tester.ensureVisible(cancel);
+    await tester.tap(cancel);
+    await tester.pump();
+    final ended = money.expenseSchedules.single;
+    expect(ended.status, ScheduleStatus.ended);
+    expect((ended.endsOn != null, ended.contractId, ended.nextDue), (true, saved.id, null));
+  });
+
+  test('a person\'s end never reaches a contract, and a contract\'s refusals are told apart', () async {
+    final money = DemoMoney();
+    final schedules = ExpenseSchedules(DemoExpenses(money));
+    await schedules.contract(
+      workspaceId: 'ws-1',
+      draft: BusinessContractDraft(
+        supplierId: 'sup-phone',
+        title: 'Internet',
+        amountCents: 2499,
+        startsOn: DateTime(2020),
+        unit: ScheduleUnit.year,
+      ),
+      requestId: 'r1',
+    );
+    final contract = money.expenseSchedules.single;
+    expect(contract.occurrencesDone, greaterThan(1), reason: 'the past periods exist when the save returns');
+    expect(await schedules.end(contract), isFalse);
+    await expectLater(DemoExpenses(money).cancelExpenseSchedule(contract.id), throwsA(isA<PostgrestException>()));
+    Future<BusinessContractChangeOutcome> change(int? cents, DateTime from) =>
+        schedules.changeContract(schedule: contract, amountCents: cents, effectiveFrom: from, requestId: 'c-$cents-$from');
+    expect(await change(null, DateTime(2021)), BusinessContractChangeOutcome.amount);
+    expect(await change(2499, DateTime(2021)), BusinessContractChangeOutcome.amount);
+    expect(await change(2999, DateTime(2021)), BusinessContractChangeOutcome.changed);
+    expect(await change(3999, DateTime(2021)), BusinessContractChangeOutcome.effectiveFrom);
+    expect(
+      await schedules.endContract(schedule: contract, endsOn: DateTime(2022), reason: 'x' * 301, requestId: 'e1'),
+      BusinessContractEndOutcome.reasonTooLong,
+    );
+    expect(
+      await schedules.endContract(schedule: contract, endsOn: DateTime(2022), requestId: 'e2'),
+      BusinessContractEndOutcome.ended,
+    );
+    expect([for (final s in money.expenseSchedules) s.status], everyElement(ScheduleStatus.ended));
+  });
+
   testWidgets('without purchases the form does not ask who pays', (
     tester,
   ) async {

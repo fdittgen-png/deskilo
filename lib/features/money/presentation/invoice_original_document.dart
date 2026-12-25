@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/failure/action_stopped.dart';
 import '../../../core/files/file_names.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -29,13 +30,14 @@ import '../domain/e_invoice_routing.dart';
 import '../providers/guest_pass_providers.dart' show currentWorkspaceProvider;
 import '../providers/invoice_original_providers.dart';
 import '../providers/money_providers.dart';
+import 'business_shown.dart';
+import 'document_pictures.dart';
 import 'e_invoice_identity.dart';
 import 'invoice_actions.dart' show requireWorkspaceTaxReference;
 import 'invoice_documents.dart';
 import 'invoice_factur_x_xml.dart';
 import 'invoice_pdf_actions.dart' show invoiceShareOptions, savePdfToDownloads;
 import 'report_facts_of.dart';
-import 'report_layout_actions.dart';
 import 'sent_invoice.dart';
 import 'widgets/report_image_picker.dart' show showReportImagePicker;
 
@@ -60,13 +62,19 @@ class InvoiceDocumentFlow {
     List<Invoice> annexes,
   ) async {
     if (annexes.isNotEmpty) {
-      return buildInvoicePdfFile(
+      final words = await invoiceWordsOf(ref, invoice);
+      stopUnlessShown(ref, invoice.workspaceId);
+      if (!context.mounted) return (bytes: const <int>[], fileName: '');
+      final bundle = await buildInvoicePdfFile(
         context,
         invoice,
-        invoiceShareOptions(context, ref, invoice, annexes, copy: true),
+        invoiceShareOptions(context, ref, invoice, annexes, words: words, copy: true),
       );
+      stopUnlessShown(ref, invoice.workspaceId);
+      return bundle;
     }
     final document = await documentOf(invoice);
+    stopUnlessShown(ref, invoice.workspaceId);
     final why = _whyACopy(document);
     if (why != null && context.mounted) {
       final l10n = context.l10n;
@@ -111,6 +119,7 @@ class InvoiceDocumentFlow {
     required String iban,
   }) async {
     final original = await facturXOriginal(invoice);
+    stopUnlessShown(ref, invoice.workspaceId);
     if (original != null) return original;
     if (!context.mounted) return (bytes: const <int>[], fileName: '');
     return buildFacturXFile(
@@ -134,14 +143,19 @@ class InvoiceDocumentFlow {
     required InvoiceParty buyer,
     required String iban,
   }) async {
+    // Asked for each invoice of a loop that files several.
+    stopUnlessShown(ref, invoice.workspaceId);
     final document = await documentOf(invoice);
+    stopUnlessShown(ref, invoice.workspaceId);
     if (document.source == InvoiceDocumentSource.original) {
+      final xml = await ref.read(invoiceOriginalsProvider).storedXmlOf(invoice);
+      stopUnlessShown(ref, invoice.workspaceId);
       return (
         bytes: document.bytes,
         fileName: '${safeFileSlug('facturx ${invoice.number}')}.pdf',
         source: document.source,
         why: '',
-        xml: await ref.read(invoiceOriginalsProvider).storedXmlOf(invoice),
+        xml: xml,
       );
     }
     if (!context.mounted) {
@@ -177,6 +191,8 @@ class InvoiceDocumentFlow {
   }) async {
     final ids = invoiceIds.toSet();
     if (ids.isEmpty) return;
+    // Only ids are given: the business of the invoices is the one shown as the run begins.
+    String? business;
     var kept = 0;
     final done = ValueNotifier<int>(0);
     // The progress is closed by the run that opened it, on the navigator it
@@ -199,17 +215,21 @@ class InvoiceDocumentFlow {
     }
 
     try {
+      business = (await ref.read(currentWorkspaceProvider.future))?.id ?? '';
       await readDocumentPolicies(ref);
       // the list as it stands now, with the invoices just issued in it
       ref.invalidate(invoicesProvider);
+      stopUnlessShown(ref, business);
       final invoices = await ref.read(invoicesProvider.future);
       for (final invoice in invoices.where((i) => ids.contains(i.id))) {
-        if (!context.mounted) break;
+        if (!showsBusiness(ref, invoice.workspaceId)) break;
         // one that is not kept never stops the others
         try {
           final document = await documentOf(invoice);
           if (document.source == InvoiceDocumentSource.original) kept++;
           done.value++;
+        } on ActionStopped {
+          rethrow;
         } on Object catch (e, st) {
           done.value++;
           TraceLogger.instance.warn(
@@ -220,6 +240,8 @@ class InvoiceDocumentFlow {
           );
         }
       }
+    } on ActionStopped catch (e, st) {
+      TraceLogger.instance.log(TraceLevel.info, 'money', 'keeping the originals stopped', error: e, stackTrace: st);
     } on Object catch (e, st) {
       TraceLogger.instance.warn(
         'money',
@@ -229,7 +251,8 @@ class InvoiceDocumentFlow {
       );
     }
     closeProgress();
-    if (!context.mounted) return;
+    // The person has gone on: nothing is counted to somebody in another business.
+    if (!context.mounted || (business != null && !showsBusiness(ref, business))) return;
     final l10n = context.l10n;
     final notKept = ids.length - kept;
     AppSnack.info(
@@ -277,12 +300,17 @@ class InvoiceDocumentFlow {
     if (!context.mounted) return;
     final invoice = await SentInvoice(context, ref).of(shown);
     if (invoice == null || !context.mounted) return;
+    final words = await wordsForThisBusiness(ref,
+      invoiceDocumentLocale(ref, invoice).language,
+      of: invoice.workspaceId,
+    );
+    if (words == null || !context.mounted) return;
     final made = await buildInvoicePdfFile(
       context,
       invoice,
-      invoiceShareOptions(context, ref, invoice, const [], copy: true),
+      invoiceShareOptions(context, ref, invoice, const [], words: words, copy: true),
     );
-    if (!context.mounted) return;
+    if (!context.mounted || !showsBusiness(ref, invoice.workspaceId)) return;
     await savePdfToDownloads(
       context,
       ref,
@@ -292,14 +320,26 @@ class InvoiceDocumentFlow {
   }
 
   /// The invoice alone, rendered now from its frozen language, format and
-  /// paper: as a [copy], or as the original with the CII it carries.
+  /// paper: as a [copy], or as the original with the CII it carries. What it
+  /// answers is stored for good, so it stops, and answers nothing, once
+  /// another business is shown than the invoice's.
   Future<InvoiceRendered> _render(Invoice invoice, {required bool copy}) async {
+    stopUnlessShown(ref, invoice.workspaceId);
     final reference = requireWorkspaceTaxReference(ref);
     final workspace = await ref.read(currentWorkspaceProvider.future);
+    stopUnlessShown(ref, invoice.workspaceId);
+    // Read together, before the waits for the language and the profile: the person may change the business meanwhile.
+    final memberTerms = memberTermsFor(ref, invoice.memberId);
+    final people = invoicePrintPeopleOf(ref, invoice);
+    final dueAt = invoiceDueAt(ref, invoice);
+    final template = invoicePdfTemplateFor(ref);
+    // #4892 — a copy says what is still owed; the original is as issued.
+    final balance = copy ? invoiceBalanceFor(ref, invoice) : null;
+    final owed = owedNow(ref, invoice);
     var xml = '';
     Uint8List? icc;
-    if (!copy && workspace != null && context.mounted) {
-      xml = facturXmlOf(
+    if (!copy && workspace != null) {
+      xml = await facturXmlOf(
         ref,
         invoice,
         seller: sellerOf(invoice, workspace),
@@ -313,26 +353,27 @@ class InvoiceDocumentFlow {
             .asUint8List();
       }
     }
+    stopUnlessShown(ref, invoice.workspaceId);
     if (!context.mounted) return (pdf: Uint8List(0), xml: '');
     final made = await buildInvoicePdfFile(
       context,
       invoice,
       InvoicePdfFileOptions(
         reference: reference,
-        reportImage: (String name) => layoutImage(ref, name),
-        memberTerms: memberTermsFor(ref, invoice.memberId),
-        people: invoicePrintPeopleOf(ref, invoice),
-        dueAt: invoiceDueAt(ref, invoice),
+        reportImage: DocumentPictures(ref, of: invoice.workspaceId).named,
+        memberTerms: memberTerms,
+        people: people,
+        dueAt: dueAt,
         copy: copy,
         facturXml: icc == null ? '' : xml,
         colorProfile: icc,
-        template: invoicePdfTemplateFor(ref),
+        template: template,
         workspace: workspace,
-        // #4892 — a copy says what is still owed; the original is as issued.
-        balance: copy ? invoiceBalanceFor(ref, invoice) : null,
-        owed: owedNow(ref, invoice),
+        balance: balance,
+        owed: owed,
       ),
     );
+    stopUnlessShown(ref, invoice.workspaceId);
     return (pdf: Uint8List.fromList(made.bytes), xml: xml);
   }
 }

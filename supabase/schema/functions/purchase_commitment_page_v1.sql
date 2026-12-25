@@ -39,7 +39,7 @@ begin
       join public.expense_schedules sc on sc.id = o.schedule_id
       left join public.lease_terms t on t.schedule_id = o.schedule_id
      where sc.origin = 'workspace_contract' and sc.contract_id = p_lease_id
-       and o.workspace_id = p_workspace_id
+       and o.workspace_id = p_workspace_id and o.status <> 'rejected'
        and (p_before is null or o.due_on < p_before)
      order by o.due_on desc, o.id
      limit v_limit + 1

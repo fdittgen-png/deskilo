@@ -372,7 +372,7 @@ Dans ce chapitre :
 
 Vous voulez que l’espace sache où il vit. Ces quatre choix pèsent plus qu’il n’y paraît.
 
-<p><img src="images/setup-place-country.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-place-country.fr.b254ff59b.jpg" width="280"></p>
 
 *Ce que décide chaque choix*
 
@@ -1229,7 +1229,7 @@ Vous voulez une invitation qui ressemble à votre espace, dans la langue de la p
 
 <p><img src="images/setup-people-invite.fr.b8fa17aa9.jpg" width="280"></p>
 
-<p><img src="images/setup-people-invitation-message--message.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-people-invitation-message--message.fr.b254ff59b.jpg" width="280"></p>
 
 **Étapes**
 

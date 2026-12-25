@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/app_localizations.dart';
 import '../backend/sent_requests.dart';
 import '../data/app_failure_from.dart';
+import '../failure/action_stopped.dart';
 import '../failure/app_failure.dart';
 import '../failure/problem_report.dart';
 import '../l10n/context_l10n.dart';
@@ -34,6 +35,8 @@ import 'workspace_context_not_ready.dart';
 ///     errorText: context.l10n.workspaceGenericError,
 ///     action: () => repo.replaceFeeBands(id, bands))) return;
 /// ```
+///
+/// An [ActionStopped] is no failure: traced, not shown, and answered as not done.
 ///
 /// [requestId] is the id a repeat of this action is sent under again: after an answer that did not come, a repeat the
 /// server stopped does not say that nothing was saved.
@@ -68,6 +71,10 @@ Future<bool> runGuarded(
         context.l10n.validationSentForApproval,
       );
     }
+    return false;
+  } on ActionStopped catch (e, st) {
+    watched?.ended();
+    TraceLogger.instance.log(TraceLevel.info, domain, '$message: $e', stackTrace: st);
     return false;
   } on Object catch (e, st) {
     watched?.ended(error: e);

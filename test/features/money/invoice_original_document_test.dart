@@ -11,6 +11,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:deskilo/core/demo/data/money/demo_invoice_original_repository.dart';
+import 'package:deskilo/core/failure/action_stopped.dart';
 import 'package:deskilo/features/money/application/invoice_originals.dart';
 import 'package:deskilo/features/money/domain/invoice_original.dart';
 import 'package:deskilo/features/money/presentation/document_policies.dart';
@@ -249,6 +250,82 @@ void main() {
     expect(first.source, InvoiceDocumentSource.original);
     expect(second.source, InvoiceDocumentSource.original);
     expect(second.bytes, first.bytes);
+  });
+
+  testWidgets('no original is stored when the business is changed while the language is being fetched', (tester) async {
+    addTearDown(() async {
+      forgetFetchedLanguages();
+      for (final l in AppLocalizations.supportedLocales) {
+        await loadAppLocalizations(l);
+      }
+    });
+    final (money, invoice) = await _issued();
+    money.invoices[0] = invoice;
+    final store = _store();
+    final business = _business();
+    business.workspaces.add(business.workspaces.first.copyWith(id: 'ws-2', name: 'ANOTHER HOUSE'));
+    final fetch = Completer<void>();
+    var asked = 0;
+    forgetFetchedLanguages(beforeFetch: (_) {
+      asked++;
+      return fetch.future;
+    });
+    Object? ended;
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ...standardTestOverrides(money: money, workspace: business, invoiceOriginals: store),
+          testReadyWorkspaceContext(),
+          myPermissionsProvider.overrideWithValue({WorkspacePermission.issueInvoices}),
+        ],
+        child: MaterialApp(
+          builder: sessionListened,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: Consumer(
+              builder: (context, ref, _) {
+                // as every page of the app does
+                ref.watch(currentWorkspaceProvider);
+                return TextButton(
+                  key: const ValueKey('go'),
+                  onPressed: () async {
+                    await readDocumentPolicies(ref);
+                    if (!context.mounted) return;
+                    try {
+                      ended = await InvoiceDocumentFlow(context, ref).documentOf(invoice);
+                    } on Object catch (e) {
+                      ended = e;
+                    }
+                  },
+                  child: const Text('go'),
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final container = ProviderScope.containerOf(tester.element(find.byKey(const ValueKey('go'))));
+    await tester.runAsync(() => tester.tap(find.byKey(const ValueKey('go'))));
+    await untilRealAndPumped(tester, () => asked > 0, what: 'the wait for French');
+
+    await container.read(activeWorkspaceIdProvider.notifier).select('ws-2');
+    await tester.pumpAndSettle();
+    expect(container.read(currentWorkspaceProvider).requireValue!.id, 'ws-2');
+    fetch.complete();
+    await untilRealAndPumped(tester, () => ended != null, what: 'the end of the action');
+    expect(ended, isA<ActionStopped>());
+    expect(await store.originalOf(invoice.workspaceId, invoice.id), isNull);
+
+    // Back in the invoice's business it is made and stored.
+    ended = null;
+    await container.read(activeWorkspaceIdProvider.notifier).select('ws-1');
+    await tester.pumpAndSettle();
+    await tester.runAsync(() => tester.tap(find.byKey(const ValueKey('go'))));
+    await untilRealAndPumped(tester, () => ended != null, what: 'the original');
+    expect(await store.originalOf(invoice.workspaceId, invoice.id), isNotNull);
   });
 
   testWidgets('once stored, it is what everyone receives, whatever changed '

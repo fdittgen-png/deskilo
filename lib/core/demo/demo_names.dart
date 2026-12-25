@@ -9,6 +9,8 @@
 import 'package:flutter/widgets.dart' show Locale;
 
 import '../../l10n/app_localizations.dart';
+import '../l10n/context_l10n.dart';
+import '../trace/trace_logger.dart';
 
 /// A thing of the Demo's data that carries a name in the visitor's language.
 enum DemoName {
@@ -50,16 +52,18 @@ enum DemoName {
 abstract final class DemoNames {
   static String _language = 'en';
 
-  /// The language the next Demo data is built in; a language the app does not ship reads English.
+  /// The language the next Demo data is built in; English for one the app does not ship, or could not fetch before the
+  /// Demo was entered.
   static String get language => _language;
-  static set language(String code) => _language =
-      AppLocalizations.supportedLocales.any((l) => l.languageCode == code)
-      ? code
-      : 'en';
+  static set language(String code) {
+    final here = loadedAppLocalizations(Locale(code)) != null;
+    if (!here) TraceLogger.instance.warn('demo', 'no words in "$code": the Demo is named in English');
+    _language = here ? code : 'en';
+  }
 
   /// [name] in [language].
   static String of(DemoName name) {
-    final l = lookupAppLocalizations(Locale(_language));
+    final l = loadedAppLocalizations(Locale(_language)) ?? englishL10n;
     return switch (name) {
       DemoName.groundFloor => l.demoNameGroundFloor,
       DemoName.firstFloor => l.demoNameFirstFloor,

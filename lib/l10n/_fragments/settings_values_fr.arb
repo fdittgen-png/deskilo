@@ -1,0 +1,11 @@
+{
+  "settingSectionSessions": "Cours, rendez-vous et salles",
+  "settingSectionPeople": "Messages et personnes",
+  "settingSectionSecurity": "Sécurité et archives",
+  "settingSectionTechnical": "Technique",
+  "settingPartFees": "Honoraires des enseignants",
+  "settingsFind": "Chercher une valeur",
+  "settingsNoMatch": "Aucune valeur ne correspond à « {query} ».",
+  "settingEarlierValues": "Valeurs précédentes",
+  "settingsInstallationOnly": "Seul l’opérateur de cette installation peut voir ses valeurs."
+}

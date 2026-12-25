@@ -116,6 +116,10 @@ class SettingDefinition {
   final String source;
   final String note;
 
+  /// The unit a person reads beside the value: [unit], or percent where the registry names none and only the key says
+  /// that the value is a share.
+  String get shownUnit => unit.isEmpty && key.endsWith('_percent') ? 'percent' : unit;
+
   bool allows(SettingScope scope) => scopes.contains(scope);
 
   /// #2589 C1 -- the canonical fingerprint of everything that decides

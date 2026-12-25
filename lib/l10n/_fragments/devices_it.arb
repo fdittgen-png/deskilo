@@ -41,7 +41,7 @@
   "settingHintCounterTerminalPairMinutes": "Per quanto tempo vale il codice che collega un dispositivo di cassa. Una modifica vale per il prossimo codice, non per uno già dato.",
   "settingLabelCounterTerminalPairAttempts": "Codice di collegamento di un dispositivo: tentativi",
   "settingHintCounterTerminalPairAttempts": "Quante volte un codice può essere presentato con un dispositivo o una prova errati prima di esaurirsi.",
-  "settingLabelCounterTerminalOperatorMinutes": "Cassiere di un dispositivo: minuti",
+  "settingLabelCounterTerminalOperatorMinutes": "Un cassiere resta connesso a un terminale di cassa per",
   "settingHintCounterTerminalOperatorMinutes": "Per quanto tempo un cassiere che ha autorizzato un terminale di cassa vi vende prima di autorizzarlo di nuovo; mai più a lungo del proprio accesso.",
   "devicePairingLayoutOver": "Il layout della sua cassa è più grande di quanto mostra un terminale ({pages, plural, one{{pages} pagina} other{{pages} pagine}}, {keys, plural, one{{keys} tasto} other{{keys} tasti}} per pagina): il terminale tiene il suo ultimo layout.",
   "devicePairingPreview": "Anteprima sul terminale",

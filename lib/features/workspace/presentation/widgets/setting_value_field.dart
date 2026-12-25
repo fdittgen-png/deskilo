@@ -53,7 +53,7 @@ Widget settingValueField(AppLocalizations l10n, SettingDefinition definition, Fo
       fieldKey: _valueField,
       label: l10n.biPrintColValue,
       // an amount in minor units names no "currency units": the typed figure is said as money below it
-      suffixText: asMoney ? null : settingUnitLabel(l10n, d.unit),
+      suffixText: asMoney ? null : settingUnitLabel(l10n, d.shownUnit),
       keyboardType: TextInputType.text,
       maxLength: d.type == SettingType.text ? d.max?.toInt() : null,
       helper: asMoney ? _moneyHelper(l10n, d, text, money) : settingRangeLabel(l10n, d),

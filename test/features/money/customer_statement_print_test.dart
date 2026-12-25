@@ -8,6 +8,7 @@
 import 'package:deskilo/features/money/domain/customer_statement.dart';
 import 'package:deskilo/features/money/presentation/customer_statement_print.dart';
 import 'package:deskilo/features/money/providers/customer_statement_providers.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
@@ -83,19 +84,24 @@ Future<void> _open(WidgetTester tester, _Reader reader) async {
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: Consumer(
-            builder: (context, ref, _) => TextButton(
-              key: const ValueKey('statement'),
-              onPressed: () => CustomerStatementPrint(
-                context,
-                ref,
-              ).show(workspaceId: 'ws', customerId: 'm'),
-              child: const Text('statement'),
-            ),
+            builder: (context, ref, _) {
+              // the business is shown before one of its statements is asked for
+              ref.watch(currentWorkspaceProvider);
+              return TextButton(
+                key: const ValueKey('statement'),
+                onPressed: () => CustomerStatementPrint(
+                  context,
+                  ref,
+                ).show(workspaceId: 'ws-1', customerId: 'm'),
+                child: const Text('statement'),
+              );
+            },
           ),
         ),
       ),
     ),
   );
+  await tester.pumpAndSettle();
   await tester.tap(find.byKey(const ValueKey('statement')));
   await tester.pumpAndSettle();
 }
