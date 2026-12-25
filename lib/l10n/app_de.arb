@@ -1916,6 +1916,7 @@
   "bankReportMatched": "Zugeordnet ({count, plural, one{{count}} other{{count}}})",
   "bankReportOpen": "Offen ({count, plural, one{{count}} other{{count}}})",
   "bankReportSetAside": "Beiseitegelegt ({count, plural, one{{count}} other{{count}}})",
+  "bankReportToClarify": "Zu klären ({count, plural, one{{count}} other{{count}}})",
   "bankReturnBody": "Dieser Geldeingang bringt vielleicht eine Zahlung vom selben Konto zurück. Bestätigt, wird jede Zahlung des Ausgangs mit Ihrer Begründung rückgängig gemacht, eine damit bezahlte Rechnung ist wieder fällig, und beide Bewegungen nennen einander. Wird eine wieder geöffnet, öffnen sich beide; die Zahlungen bleiben rückgängig gemacht.",
   "bankReturnConfirm": "Rückkehr bestätigen",
   "bankReturnLine": "Ausgezahlt am {day}",

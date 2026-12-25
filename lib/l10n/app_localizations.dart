@@ -6804,6 +6804,12 @@ abstract class AppLocalizations {
   /// **'Set aside ({count, plural, one{{count}} other{{count}}})'**
   String bankReportSetAside(int count);
 
+  /// Heading in the report of a bank statement and in the list of its movements: the open movements nobody can explain yet, with their number.
+  ///
+  /// In en, this message translates to:
+  /// **'To clarify ({count, plural, one{{count}} other{{count}}})'**
+  String bankReportToClarify(int count);
+
   /// #5286 Dialog text: what confirming a returned payment does.
   ///
   /// In en, this message translates to:

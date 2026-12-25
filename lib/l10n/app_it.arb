@@ -1916,6 +1916,7 @@
   "bankReportMatched": "Abbinati ({count, plural, one{{count}} other{{count}}})",
   "bankReportOpen": "Aperti ({count, plural, one{{count}} other{{count}}})",
   "bankReportSetAside": "Messi da parte ({count, plural, one{{count}} other{{count}}})",
+  "bankReportToClarify": "Da chiarire ({count, plural, one{{count}} other{{count}}})",
   "bankReturnBody": "Questa entrata potrebbe riportare un pagamento uscito dallo stesso conto. Confermato, ogni pagamento fatto dall'uscita viene annullato con il suo motivo, una fattura che ha pagato torna da pagare e i due movimenti si nominano a vicenda. Riaprirne uno li riapre entrambi; i pagamenti restano annullati.",
   "bankReturnConfirm": "Conferma il ritorno",
   "bankReturnLine": "Pagato il {day}",

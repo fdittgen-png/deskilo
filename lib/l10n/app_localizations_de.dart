@@ -4640,6 +4640,17 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String bankReportToClarify(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count',
+      one: '$count',
+    );
+    return 'Zu klären ($_temp0)';
+  }
+
+  @override
   String get bankReturnBody =>
       'Dieser Geldeingang bringt vielleicht eine Zahlung vom selben Konto zurück. Bestätigt, wird jede Zahlung des Ausgangs mit Ihrer Begründung rückgängig gemacht, eine damit bezahlte Rechnung ist wieder fällig, und beide Bewegungen nennen einander. Wird eine wieder geöffnet, öffnen sich beide; die Zahlungen bleiben rückgängig gemacht.';
 

@@ -4585,6 +4585,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String bankReportToClarify(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count',
+      one: '$count',
+    );
+    return 'To clarify ($_temp0)';
+  }
+
+  @override
   String get bankReturnBody =>
       'This money in may bring back a payment out of the same account. Confirmed, each payment the movement out made is undone with your reason, a bill it paid is due again, and both movements name each other. Reopening either one reopens both; the payments stay undone.';
 

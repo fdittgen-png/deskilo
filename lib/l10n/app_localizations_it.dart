@@ -4631,6 +4631,17 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String bankReportToClarify(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count',
+      one: '$count',
+    );
+    return 'Da chiarire ($_temp0)';
+  }
+
+  @override
   String get bankReturnBody =>
       'Questa entrata potrebbe riportare un pagamento uscito dallo stesso conto. Confermato, ogni pagamento fatto dall\'uscita viene annullato con il suo motivo, una fattura che ha pagato torna da pagare e i due movimenti si nominano a vicenda. Riaprirne uno li riapre entrambi; i pagamenti restano annullati.';
 

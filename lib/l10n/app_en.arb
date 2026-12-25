@@ -5998,6 +5998,15 @@
       }
     }
   },
+  "bankReportToClarify": "To clarify ({count, plural, one{{count}} other{{count}}})",
+  "@bankReportToClarify": {
+    "description": "Heading in the report of a bank statement and in the list of its movements: the open movements nobody can explain yet, with their number.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "bankReturnBody": "This money in may bring back a payment out of the same account. Confirmed, each payment the movement out made is undone with your reason, a bill it paid is due again, and both movements name each other. Reopening either one reopens both; the payments stay undone.",
   "@bankReturnBody": {
     "description": "#5286 Dialog text: what confirming a returned payment does."

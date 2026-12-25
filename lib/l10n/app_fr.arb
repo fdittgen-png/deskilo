@@ -1916,6 +1916,7 @@
   "bankReportMatched": "Rapprochés ({count, plural, one{{count}} other{{count}}})",
   "bankReportOpen": "Ouverts ({count, plural, one{{count}} other{{count}}})",
   "bankReportSetAside": "Mis de côté ({count, plural, one{{count}} other{{count}}})",
+  "bankReportToClarify": "À éclaircir ({count, plural, one{{count}} other{{count}}})",
   "bankReturnBody": "Cette entrée d'argent rapporte peut-être un paiement sorti du même compte. Confirmé, chaque paiement fait par la sortie est annulé avec votre motif, une facture qu'elle a payée est de nouveau due, et les deux mouvements se nomment l'un l'autre. Rouvrir l'un rouvre les deux ; les paiements restent annulés.",
   "bankReturnConfirm": "Confirmer le retour",
   "bankReturnLine": "Payé le {day}",

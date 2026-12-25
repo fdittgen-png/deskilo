@@ -8,11 +8,33 @@ import 'package:flutter/material.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../domain/bank/bank_match.dart';
 import '../../domain/bank/bank_records.dart';
 import '../../providers/recorded_bank_lines.dart' show BankMovementWords;
 import '../bank_labels.dart';
 import 'bank_last_time.dart';
+
+/// Over the movements nobody can explain yet, in the list of a statement: how many they are and what they come to.
+class BankToClarifyHeading extends StatelessWidget {
+  const BankToClarifyHeading(this.lines) : super(key: const ValueKey('bank-lines-to-clarify'));
+
+  final List<StoredBankLine> lines;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = Theme.of(context).textTheme.titleSmall;
+    final total = lines.fold(0, (sum, l) => sum + l.amountCents);
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      spacing: AppSpacing.md,
+      children: [
+        Text(context.l10n.bankReportToClarify(lines.length), style: style),
+        Text(appFormatOf(context).moneyIn(lines.first.currency).formatMinor(total), style: style),
+      ],
+    );
+  }
+}
 
 /// The movement of [item] as a row; pressing it opens what can be decided.
 class BankLineTile extends StatelessWidget {
