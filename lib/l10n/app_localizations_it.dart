@@ -32275,6 +32275,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get meGroupMove => 'Sposta in un gruppo…';
 
   @override
+  String get meGroupMoveTitle => 'Sposta in un gruppo';
+
+  @override
   String get meGroupOther => 'Altri';
 
   @override
@@ -56653,6 +56656,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get spaceMoveDown => 'Sposta giù';
+
+  @override
+  String get spaceMoveFirst => 'È già al primo posto';
+
+  @override
+  String get spaceMoveLast => 'È già all\'ultimo posto';
 
   @override
   String get spaceMoveUp => 'Sposta su';

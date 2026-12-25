@@ -62,12 +62,13 @@ class MeChoice<T extends Object> extends StatelessWidget {
 }
 
 /// What a page is narrowed by: its [choice] of views, then its [line] of businesses; under one another in a window that
-/// has no room for both.
+/// has no room for both. How what is left is ordered stands at the [end] of the line.
 class MeNarrowing extends StatelessWidget {
-  const MeNarrowing({super.key, required this.choice, this.line});
+  const MeNarrowing({super.key, required this.choice, this.line, this.end});
 
   final Widget choice;
   final Widget? line;
+  final Widget? end;
 
   /// The room from which on both stand on one line.
   static const double _together = 720;
@@ -80,6 +81,14 @@ class MeNarrowing extends StatelessWidget {
         padding: const EdgeInsetsDirectional.only(start: MeSpace.s4, end: MeSpace.s2),
         child: choice,
       );
+      if (end case final end?) {
+        return Row(
+          children: [
+            Expanded(child: Align(alignment: AlignmentDirectional.centerStart, child: views)),
+            Padding(padding: const EdgeInsetsDirectional.only(end: MeSpace.s2), child: end),
+          ],
+        );
+      }
       if (line == null) return Align(alignment: AlignmentDirectional.centerStart, child: views);
       if (room.maxWidth < _together) {
         return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [views, line]);

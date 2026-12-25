@@ -5,6 +5,7 @@
   "meGroupRename": "Renommer",
   "meGroupDelete": "Supprimer le groupe",
   "meGroupMove": "Déplacer vers un groupe…",
+  "meGroupMoveTitle": "Déplacer vers un groupe",
   "meGroupEmptyOwn": "Déplacez des lieux ici depuis leur menu.",
   "meSortHand": "Mon ordre",
   "meSortRecent": "Utilisés récemment",

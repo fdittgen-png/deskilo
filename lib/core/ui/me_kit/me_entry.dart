@@ -16,6 +16,9 @@ enum MeStanding {
   /// It waits for an answer, the person's or a business's.
   waiting(Icons.hourglass_top_rounded),
 
+  /// It lies behind them: a membership that ended.
+  past,
+
   /// It was called off.
   over(Icons.block_rounded);
 
@@ -39,6 +42,7 @@ class MeEntry extends StatelessWidget {
     this.button,
     this.open = false,
     this.strong = false,
+    this.said,
     this.onTap,
   });
 
@@ -69,6 +73,9 @@ class MeEntry extends StatelessWidget {
 
   /// Whether it is new to the person.
   final bool strong;
+
+  /// What a screen reader says for its title and its lines, where that is another order or another wording than is seen.
+  final String? said;
   final VoidCallback? onTap;
 
   @override
@@ -79,6 +86,7 @@ class MeEntry extends StatelessWidget {
       container: true,
       button: onTap == null ? null : true,
       selected: open ? true : null,
+      label: said,
       child: InkWell(
       onTap: onTap,
       borderRadius: MeRadius.entryAll,
@@ -119,7 +127,7 @@ class MeEntry extends StatelessWidget {
   Widget _words(BuildContext context) {
     final t = MeTokens.of(context), text = Theme.of(context).textTheme, corner = this.corner;
     final name = text.bodyLarge?.copyWith(
-      color: t.text,
+      color: standing == MeStanding.past ? t.secondaryText : t.text,
       decoration: standing == MeStanding.over ? TextDecoration.lineThrough : null,
     );
     return Column(
@@ -128,16 +136,27 @@ class MeEntry extends StatelessWidget {
       children: [
         Row(
           children: [
-            Expanded(child: Text(title, style: strong ? name?.meSelected : name)),
+            Expanded(
+              child: ExcludeSemantics(
+                excluding: said != null,
+                child: Text(title, style: strong ? name?.meSelected : name),
+              ),
+            ),
             if (corner != null) ...[const SizedBox(width: MeSpace.s2), corner],
           ],
         ),
         for (final line in lines)
-          DefaultTextStyle.merge(style: text.bodySmall?.copyWith(color: t.secondaryText), child: line),
+          ExcludeSemantics(
+            excluding: said != null && line is! MeEntryControl,
+            child: DefaultTextStyle.merge(style: text.bodySmall?.copyWith(color: t.secondaryText), child: line),
+          ),
       ],
     );
   }
 }
+
+/// A line of an entry that is a control: it says itself, also where the words of the entry are said in another way.
+abstract interface class MeEntryControl implements Widget {}
 
 /// The bar before an entry: the colour of its business, as in the calendar's list.
 class MeBar extends StatelessWidget {

@@ -81,6 +81,7 @@ class RowMenu extends StatefulWidget {
     this.focusable = false,
     this.tooltip,
     this.fullTarget = false,
+    this.pressed = true,
     this.opens,
   });
 
@@ -115,6 +116,9 @@ class RowMenu extends StatefulWidget {
 
   /// The button's tooltip; the platform's "More options" when null.
   final String? tooltip;
+
+  /// Whether a long press opens the menu too; not where a press picks the row up to carry it, and its ⋯ is always there.
+  final bool pressed;
 
   /// What the button, a press and the keys open in place of the menu: a page's own, richer one. [actions] stay what a
   /// screen reader offers.
@@ -274,8 +278,7 @@ class RowMenuState extends State<RowMenu> {
       onSecondaryTapUp: (details) =>
           unawaited(open(at: details.globalPosition)),
       // parity: ${widget.keyPrefix}-more
-      onLongPressStart: (details) =>
-          unawaited(open(at: details.globalPosition)),
+      onLongPressStart: widget.pressed ? (details) => unawaited(open(at: details.globalPosition)) : null,
       child: widget.child,
     );
     final semantic = Semantics(

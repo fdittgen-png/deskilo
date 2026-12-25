@@ -13,10 +13,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
-import '../../../core/ui/kit/read_only_chip.dart';
+import '../../../core/ui/me_kit/me_columns.dart';
+import '../../../core/ui/me_kit/me_entry.dart';
+import '../../../core/ui/me_kit/me_face.dart';
+import '../../../core/ui/me_kit/me_says.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/guest_participation.dart';
 import '../providers/visits_providers.dart';
@@ -34,43 +37,35 @@ class MyVisitsSection extends ConsumerWidget {
       key: const ValueKey('me-visits'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: AppSpacing.lg),
-        Text(
-          l10n.myVisitsTitle,
-          style: Theme.of(context).textTheme.titleMedium,
+        MeHeading(l10n.myVisitsTitle),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(MeSpace.s4, 0, MeSpace.s4, MeSpace.s1),
+          child: Text(
+            l10n.myVisitsHelp,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: MeTokens.of(context).secondaryText),
+          ),
         ),
-        Text(
-          l10n.myVisitsHelp,
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        for (final visit in visits) GuestVisitCard(visit: visit),
+        MeColumns(least: _columnWidth, children: [for (final visit in visits) GuestVisitEntry(visit: visit)]),
       ],
     );
   }
 }
 
-/// One guest visit: where, when, that it is a visit and not a membership,
-/// and Cancel while it lies ahead.
-class GuestVisitCard extends ConsumerStatefulWidget {
-  const GuestVisitCard({
-    super.key,
-    required this.visit,
-    this.shape,
-    this.padding = const EdgeInsets.all(AppSpacing.md),
-  });
+/// What the words of a visit and its button need beside each other.
+const double _columnWidth = 400;
+
+/// One guest visit, drawn as every date of the person's: where, when, that it is a visit and not a membership, and Cancel
+/// while it lies ahead.
+class GuestVisitEntry extends ConsumerStatefulWidget {
+  const GuestVisitEntry({super.key, required this.visit});
 
   final GuestParticipation visit;
 
-  /// The card's shape; the theme's when null.
-  final ShapeBorder? shape;
-  final EdgeInsetsGeometry padding;
-
   @override
-  ConsumerState<GuestVisitCard> createState() => _GuestVisitCardState();
+  ConsumerState<GuestVisitEntry> createState() => _GuestVisitState();
 }
 
-class _GuestVisitCardState extends ConsumerState<GuestVisitCard> {
+class _GuestVisitState extends ConsumerState<GuestVisitEntry> {
   bool _busy = false;
 
   Future<void> _cancel() async {
@@ -112,45 +107,34 @@ class _GuestVisitCardState extends ConsumerState<GuestVisitCard> {
     final where = visit.siteName == null || visit.siteName!.isEmpty
         ? visit.workspaceName
         : '${visit.workspaceName} · ${visit.siteName}';
-    final note = l10n.visitGuestNote;
-    return Card(
+    final standing = switch (visit.status) {
+      GuestVisitStatus.requested => MeStanding.waiting,
+      GuestVisitStatus.confirmed || GuestVisitStatus.unknown => MeStanding.settled,
+      GuestVisitStatus.declined || GuestVisitStatus.cancelled || GuestVisitStatus.expired => MeStanding.over,
+    };
+    final hue = MeTokens.of(context).sourceHueOf(visit.workspaceId);
+    return MeEntry(
       key: ValueKey('me-visit-${visit.id}'),
-      margin: const EdgeInsets.only(bottom: AppSpacing.sm),
-      shape: widget.shape,
-      child: Padding(
-        padding: widget.padding,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    where,
-                    style: Theme.of(context).textTheme.titleSmall,
-                  ),
-                ),
-                ReadOnlyChip(
-                  key: ValueKey('me-visit-status-${visit.status.name}'),
-                  label: _guestVisitStatusLabel(l10n, visit.status),
-                  compact: true,
-                ),
-              ],
-            ),
-            Text(when),
-            Text(note, style: Theme.of(context).textTheme.bodySmall),
-            if (visit.status.cancellable)
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  key: ValueKey('me-visit-cancel-${visit.id}'),
-                  onPressed: _busy ? null : _cancel,
-                  child: Text(l10n.visitCancel),
-                ),
-              ),
-          ],
+      title: where,
+      hue: hue,
+      standing: standing,
+      face: MeFace.sign(Icons.badge_outlined, hue: hue),
+      lines: [
+        Text(when),
+        MeStandingWords(
+          _guestVisitStatusLabel(l10n, visit.status),
+          key: ValueKey('me-visit-status-${visit.status.name}'),
+          standing: standing,
         ),
-      ),
+        Text(l10n.visitGuestNote),
+      ],
+      button: visit.status.cancellable
+          ? TextButton(
+              key: ValueKey('me-visit-cancel-${visit.id}'),
+              onPressed: _busy ? null : _cancel,
+              child: Text(l10n.visitCancel),
+            )
+          : null,
     );
   }
 }

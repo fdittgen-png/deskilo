@@ -134,8 +134,9 @@ class MeTokens extends ThemeExtension<MeTokens> {
     return theme.extension<MeTokens>() ?? forBrightness(theme.brightness);
   }
 
-  /// The hue of the business [id]: stable for the id, the same on every device.
-  Color sourceHueOf(String id) => sourceHues[EntityHues.indexOf(id)];
+  /// The hue of the business [id]: stable for the id, the same on every device and on every page, also where it is named
+  /// with its installation (`<installation>:<business>`).
+  Color sourceHueOf(String id) => sourceHues[EntityHues.indexOf(id.split(':').last)];
 
   /// The accent gradient, reserved for the greeting band, the primary action and the person's own avatar ring.
   LinearGradient get gradient => LinearGradient(

@@ -12,10 +12,10 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/time_zones.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/theme/app_typography.dart';
-import '../../../core/theme/personal_theme.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/me_kit/me_entry.dart';
+import '../../../core/ui/me_kit/me_says.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../core/ui/open_modal.dart';
 import '../application/personal_commitments.dart';
 import '../domain/personal_commitment.dart';
@@ -33,13 +33,11 @@ class PersonalWaitingPlaces extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (places.isEmpty) return const SizedBox.shrink();
-    final theme = Theme.of(context);
     return Column(
       key: const ValueKey('me-waiting-places'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: AppSpacing.md),
-        Text(context.l10n.meWaitingTitle, style: theme.textTheme.titleSmall?.strong),
+        MeHeading(context.l10n.meWaitingTitle),
         for (final p in places) _WaitingRow(place: p, format: format, afterChange: afterChange),
       ],
     );
@@ -130,42 +128,36 @@ class _WaitingRowState extends ConsumerState<_WaitingRow> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final p = widget.place;
-    final secondary = theme.textTheme.bodySmall?.copyWith(color: PersonalTheme.of(context).secondaryText);
+    final l10n = context.l10n, p = widget.place;
     // #4951 -- each act names its class to a screen reader, and is keyed by its host and booking
     final spoken = '${p.label}, $_when, ${p.businessName}';
     final key = '${p.host.installationId}-${p.id}';
     final status = p.offered
         ? l10n.meWaitingOfferedUntil(widget.format.wallTime(_wall(p.offeredUntil!)))
         : l10n.meWaitingPosition('${p.position ?? ''}');
-    return Padding(
+    return MeEntry(
       key: ValueKey('me-waiting-$key'),
-      padding: const EdgeInsets.only(top: AppSpacing.sm),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      title: p.label,
+      hue: MeTokens.of(context).sourceHueOf(p.businessId),
+      standing: MeStanding.waiting,
+      lines: [
+        Text('$_when · ${p.businessName}'),
+        MeStandingWords(status, standing: MeStanding.waiting),
+      ],
+      button: Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Text(p.label, style: theme.textTheme.titleSmall),
-          Text('$_when · ${p.businessName}', style: secondary),
-          Text(status, style: secondary),
-          Wrap(
-            alignment: WrapAlignment.end,
-            spacing: AppSpacing.sm,
-            children: [
-              TextButton(
-                key: ValueKey('me-waiting-give-up-$key'),
-                onPressed: _busy ? null : _giveUp,
-                child: Text(l10n.meWaitingGiveUp, semanticsLabel: l10n.sessionActOn(l10n.meWaitingGiveUp, spoken)),
-              ),
-              if (p.offered && p.memberId != null)
-                FilledButton(
-                  key: ValueKey('me-waiting-take-$key'),
-                  onPressed: _busy ? null : _take,
-                  child: Text(l10n.meWaitingTake, semanticsLabel: l10n.sessionActOn(l10n.meWaitingTake, spoken)),
-                ),
-            ],
+          TextButton(
+            key: ValueKey('me-waiting-give-up-$key'),
+            onPressed: _busy ? null : _giveUp,
+            child: Text(l10n.meWaitingGiveUp, semanticsLabel: l10n.sessionActOn(l10n.meWaitingGiveUp, spoken)),
           ),
+          if (p.offered && p.memberId != null)
+            FilledButton(
+              key: ValueKey('me-waiting-take-$key'),
+              onPressed: _busy ? null : _take,
+              child: Text(l10n.meWaitingTake, semanticsLabel: l10n.sessionActOn(l10n.meWaitingTake, spoken)),
+            ),
         ],
       ),
     );

@@ -9,8 +9,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/storage/space_prefs_store.dart';
 import '../../../core/trace/trace_logger.dart';
-import '../../../core/ui/app_sheet.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/me_kit/me_menu.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/account_favorite.dart';
@@ -18,20 +18,6 @@ import '../application/personal_spaces_view.dart';
 import '../providers/me_providers.dart';
 import '../providers/space_prefs_provider.dart';
 import 'group_name_dialog.dart';
-
-/// What the group picker returns: one of the groups, or a new one to name.
-sealed class _GroupChoice {
-  const _GroupChoice();
-}
-
-class _ExistingGroup extends _GroupChoice {
-  const _ExistingGroup(this.id);
-  final String id;
-}
-
-class _NewGroup extends _GroupChoice {
-  const _NewGroup();
-}
 
 /// The group actions of a page that holds [ref].
 class MeSpaceGroupActions {
@@ -149,40 +135,31 @@ class MeSpaceGroupActions {
     }
     if (!context.mounted) return;
     final current = prefs.groupIdOf(key);
-    final picked = await showAppSheet<_GroupChoice>(
-      context: context,
-      showDragHandle: true,
-      builder: (sheet) => SafeArea(
-        child: ListView(
-          shrinkWrap: true,
-          children: [
-            for (final id in prefs.groupIds)
-              ListTile(
-                key: ValueKey('me-group-pick-$id'),
-                leading: Icon(
-                  id == current
-                      ? Icons.radio_button_checked
-                      : Icons.radio_button_unchecked,
-                ),
-                title: Text(nameOf(l10n, prefs, id)),
-                onTap: () => Navigator.of(sheet).pop(_ExistingGroup(id)),
-              ),
-            const Divider(),
-            ListTile(
-              key: const ValueKey('me-group-pick-new'),
-              leading: const Icon(Icons.add),
-              title: Text(l10n.meGroupAdd),
-              onTap: () => Navigator.of(sheet).pop(const _NewGroup()),
-            ),
-          ],
+    // a group by its id, a new one by null
+    final picked = await MeChoiceSheet.show<String?>(
+      context,
+      title: l10n.meGroupMoveTitle,
+      entries: [
+        for (final id in prefs.groupIds)
+          MeMenuEntry(
+            key: ValueKey('me-group-pick-$id'),
+            value: id,
+            checked: id == current,
+            child: Text(nameOf(l10n, prefs, id)),
+          ),
+        MeMenuEntry(
+          key: const ValueKey('me-group-pick-new'),
+          value: null,
+          startsGroup: true,
+          child: Text(l10n.meGroupAdd),
         ),
-      ),
+      ],
     );
     if (picked == null || !context.mounted) return;
-    switch (picked) {
-      case _NewGroup():
+    switch (picked.$1) {
+      case null:
         await add(context, thenMove: key);
-      case _ExistingGroup(:final id):
+      case final id:
         await ref.read(spacePrefsProvider.notifier).moveToGroup(key, id);
     }
   }

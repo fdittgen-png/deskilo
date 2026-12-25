@@ -76,6 +76,8 @@ class MePage extends StatelessWidget {
 
   /// What the name opens: the person, who is in a group.
   final VoidCallback? onTitle;
+
+  /// The key of the name, or of the control it is.
   final Key? titleKey;
 
   /// The way back from a page that stands over another. A page that was opened over another one has it without saying so.
@@ -288,7 +290,8 @@ class _Name extends StatelessWidget {
           header: true,
           child: Text(
             page.title,
-            maxLines: 1,
+            key: page.onTitle == null ? page.titleKey : null,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: style?.copyWith(color: t.text).meDisplay,
           ),

@@ -42511,6 +42511,10 @@
   "@meGroupMove": {
     "description": "Shown as a text in space row controls (me)."
   },
+  "meGroupMoveTitle": "Move to a group",
+  "@meGroupMoveTitle": {
+    "description": "The title over the groups a place can be moved to (me)."
+  },
   "meGroupOther": "Other",
   "@meGroupOther": {
     "description": "Shown as a text in me spaces list (me)."
@@ -73569,6 +73573,14 @@
   "spaceMoveDown": "Move down",
   "@spaceMoveDown": {
     "description": "Shown as the text in space row controls (me), and 1 other place."
+  },
+  "spaceMoveFirst": "It is the first already",
+  "@spaceMoveFirst": {
+    "description": "Why a place cannot be moved up in the menu of a place (me)."
+  },
+  "spaceMoveLast": "It is the last already",
+  "@spaceMoveLast": {
+    "description": "Why a place cannot be moved down in the menu of a place (me)."
   },
   "spaceMoveUp": "Move up",
   "@spaceMoveUp": {

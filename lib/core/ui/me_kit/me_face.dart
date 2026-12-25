@@ -18,9 +18,15 @@ class MeFace extends StatelessWidget {
       icon = Icons.groups_outlined,
       hue = null;
 
+  /// What is neither a person nor a business: an invoice, a booked room, a step to take.
+  const MeFace.sign(IconData this.icon, {super.key, this.hue, this.size = MeLayout.faceSize}) : name = null;
+
   /// The business [name] in its colour [hue].
   const MeFace.business(String this.name, {super.key, required Color this.hue, this.size = MeLayout.faceSize})
     : icon = null;
+
+  /// How much of its colour the ground of a sign takes.
+  static const double _signGround = 0.14;
 
   final String? name;
   final IconData? icon;
@@ -37,12 +43,13 @@ class MeFace extends StatelessWidget {
         height: size,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: hue ?? t.accentTint,
+          // a sign's ground is seen on a block of the same colour too
+          color: icon != null ? (hue ?? t.accent).withValues(alpha: _signGround) : hue ?? t.accentTint,
           shape: person ? BoxShape.circle : BoxShape.rectangle,
           borderRadius: person ? null : MeRadius.controlAll,
         ),
         child: icon != null
-            ? Icon(icon, size: size / 2, color: t.accent)
+            ? Icon(icon, size: size / 2, color: hue ?? t.accent)
             : Text(
                 initialsOf(name!),
                 textScaler: TextScaler.noScaling,

@@ -49646,6 +49646,12 @@ abstract class AppLocalizations {
   /// **'Move to group…'**
   String get meGroupMove;
 
+  /// The title over the groups a place can be moved to (me).
+  ///
+  /// In en, this message translates to:
+  /// **'Move to a group'**
+  String get meGroupMoveTitle;
+
   /// Shown as a text in me spaces list (me).
   ///
   /// In en, this message translates to:
@@ -86671,6 +86677,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Move down'**
   String get spaceMoveDown;
+
+  /// Why a place cannot be moved up in the menu of a place (me).
+  ///
+  /// In en, this message translates to:
+  /// **'It is the first already'**
+  String get spaceMoveFirst;
+
+  /// Why a place cannot be moved down in the menu of a place (me).
+  ///
+  /// In en, this message translates to:
+  /// **'It is the last already'**
+  String get spaceMoveLast;
 
   /// Shown as the text in space row controls (me), and 1 other place.
   ///

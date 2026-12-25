@@ -118,7 +118,6 @@ class SpaceRowControls extends StatelessWidget {
         ],
         MeMenuButton<_MenuAction>(
           key: ValueKey(key),
-          title: name,
           tooltip: l10n.spaceOptions(name),
           note: switch (hostedOn) {
             final server? => Row(

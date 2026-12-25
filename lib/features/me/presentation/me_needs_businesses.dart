@@ -12,11 +12,12 @@ import '../../../app/shell/space_entry.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
-import '../../../core/ui/kit/tile_row.dart';
+import '../../../core/ui/me_kit/me_entry.dart';
+import '../../../core/ui/me_kit/me_face.dart';
 import '../../../core/ui/me_kit/me_item_keys.dart';
 import '../../../core/ui/me_kit/me_stagger.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../workspace/domain/workspace.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -122,23 +123,21 @@ class _BusinessRow extends ConsumerWidget {
       ?_since(context, ref),
     ];
     void open() => _open(context, ref);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-      child: MeItemKeys(
-        acts: {MeItemAct.main: open},
-        child: TileRow(
-          key: ValueKey('me-needs-business-${business.id}'),
-          leading: const Icon(Icons.storefront_outlined),
-          title: business.name,
-          subtitle: words.join(' · '),
-          semanticLabel: [business.name, ...words].join('. '),
-          trailing: MeNeedsVerb(
-            buttonKey: ValueKey('me-needs-business-open-${business.id}'),
-            label: l10n.meNeedsVerbOpen,
-            onPressed: open,
-          ),
-          onTap: open,
+    final hue = MeTokens.of(context).sourceHueOf(business.id);
+    return MeItemKeys(
+      acts: {MeItemAct.main: open},
+      child: MeEntry(
+        key: ValueKey('me-needs-business-${business.id}'),
+        title: business.name,
+        hue: hue,
+        face: MeFace.business(business.name, hue: hue),
+        lines: [Text(words.join(' · '))],
+        button: MeNeedsVerb(
+          buttonKey: ValueKey('me-needs-business-open-${business.id}'),
+          label: l10n.meNeedsVerbOpen,
+          onPressed: open,
         ),
+        onTap: open,
       ),
     );
   }

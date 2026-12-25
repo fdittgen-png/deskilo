@@ -31985,6 +31985,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meGroupMove => 'Move to group…';
 
   @override
+  String get meGroupMoveTitle => 'Move to a group';
+
+  @override
   String get meGroupOther => 'Other';
 
   @override
@@ -56126,6 +56129,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get spaceMoveDown => 'Move down';
+
+  @override
+  String get spaceMoveFirst => 'It is the first already';
+
+  @override
+  String get spaceMoveLast => 'It is the last already';
 
   @override
   String get spaceMoveUp => 'Move up';

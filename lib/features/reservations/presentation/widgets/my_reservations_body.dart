@@ -388,12 +388,7 @@ class _List extends ConsumerWidget {
             ),
           ),
           for (final v in visits)
-            GuestVisitCard(
-              key: ValueKey('my-reservations-visit-${v.id}'),
-              visit: v,
-              shape: myReservationsCardShape(context),
-              padding: layout.cardPadding,
-            ),
+            GuestVisitEntry(key: ValueKey('my-reservations-visit-${v.id}'), visit: v),
         ],
         if (table && entries.isNotEmpty) const MyReservationsTableHeader(),
         for (final (i, e) in entries.indexed) ...[
