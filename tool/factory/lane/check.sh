@@ -50,6 +50,7 @@ if grep -qE '^supabase/|^assets/instance/(contract|policies)|^scripts/(contract_
   else dbsaid="; NO DATABASE VERDICT here ($(tail -1 "$work/db" | cut -c1-120)): it needs a green db-preview"; fi
 fi
 bash "$T/regen.sh" "$mb"; x=$?
+[[ $x == 75 || $x == 99 ]] && { echo "check: no room for the generators on this Mac: no verdict, run this again"; exit 75; }
 if [[ $x == 1 || ( $x == 0 && $wrote == 1 ) ]]; then
   [[ ${#red[@]} -gt 0 ]] && echo "check: and the database is red, see above"
   echo "check: commit what was written, then run this again"; exit 4
