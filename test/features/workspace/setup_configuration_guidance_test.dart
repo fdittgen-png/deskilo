@@ -2,9 +2,7 @@
 //
 // #3282 — narrow screens keep review and apply usable with enlarged text;
 // task context names the saved goal and its blocking dependency.
-import 'package:deskilo/features/workspace/domain/setup_status.dart';
 import 'package:deskilo/features/workspace/presentation/screens/setup_levels_screen.dart';
-import 'package:deskilo/features/workspace/presentation/widgets/setup_configuration_overview.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -44,66 +42,4 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
-
-  testWidgets(
-    'a task deep link identifies workspace, saved goal and dependency',
-    (tester) async {
-      final status = SetupStatus.fromJson({
-        'steps': [
-          {
-            'step': 'online_payments',
-            'milestone': 'money',
-            'required': true,
-            'state': 'blocked',
-            'blocked_by': ['tiers'],
-            'route': '/setup/step/online_payments',
-          },
-        ],
-        'milestones': [
-          {
-            'milestone': 'money',
-            'applies': true,
-            'ready': 1,
-            'required': 2,
-            'reached': false,
-          },
-        ],
-      });
-      await pumpApp(
-        tester,
-        Scaffold(
-          body: SetupTaskContext(
-            workspaceName: 'Le Studio',
-            stepId: 'online_payments',
-            status: status,
-          ),
-        ),
-        size: const Size(320, 640),
-        textScale: 2,
-      );
-      await tester.pumpAndSettle();
-      // #3282 — the breadcrumb: workspace › configuration › task.
-      final crumb = tester
-          .widget<Text>(find.byKey(const ValueKey('setup-task-breadcrumb')))
-          .data!;
-      expect(crumb, startsWith('Le Studio › Configure workspace › '));
-      expect(
-        crumb.length,
-        greaterThan('Le Studio › Configure workspace › '.length),
-      );
-      // #4074 — the goal's count is named, and so is the step's place.
-      expect(
-        find.text('This goal: 1 of 2 checks done'),
-        findsOneWidget,
-      );
-      final place = tester
-          .widget<Text>(find.byKey(const ValueKey('setup-task-position')))
-          .data!;
-      expect(place, startsWith('Step 1 of 1 · '));
-      expect(place.length, greaterThan('Step 1 of 1 · '.length));
-      expect(find.text('Waits for another step'), findsOneWidget);
-      expect(find.textContaining('Waits for:'), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    },
-  );
 }

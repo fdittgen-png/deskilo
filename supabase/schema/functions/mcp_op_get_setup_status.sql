@@ -33,8 +33,9 @@ begin
            else 'in_app' end) order by i), '[]'::jsonb)
     into v_steps
     from jsonb_array_elements(v_status->'steps') with ordinality x(s, i);
-  -- The one next action (the app's SetupStatus.nextStep): what the next
-  -- milestone needs, else what a later one needs, else an optional step.
+  -- The one next action (the app's SetupStatus.nextStep): what the first
+  -- goal needs, else what the next milestone needs, else what a later one
+  -- needs, else an optional step.
   select s->>'step' into v_next_step
     from jsonb_array_elements(v_status->'steps') with ordinality x(s, i)
    where s->>'state' = 'needs_configuration'
@@ -48,8 +49,9 @@ begin
   return public.mcp_outcome('completed', jsonb_build_object(
     'steps', v_steps,
     'milestones', v_status->'milestones',
+    'first_goal', v_status->'first_goal',
     'next_milestone', v_next_milestone,
-    'next_step', v_next_step,
+    'next_step', coalesce(public.setup_goal_next_step(v_status), v_next_step),
     'levels', public.setup_current_levels(
       (select coalesce(feature_flags, '{}'::jsonb) from public.workspaces where id = c.workspace_id),
       (select country_code from public.workspaces where id = c.workspace_id))));

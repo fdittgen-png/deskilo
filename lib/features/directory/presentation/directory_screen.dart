@@ -479,7 +479,7 @@ class _DirectoryState extends ConsumerState<DirectoryScreen> {
         automaticallyImplyLeading: !widget.embedded,
         title: widget.embedded
             ? null
-            : PageTitle(l.meTabDiscover),
+            : PageTitle(l.meTabDiscover, whenCut: ''),
         actions: [
           AvailabilitySearchAction(listed: rows.value?.workspaces ?? const []),
           _viewSwitch(map),

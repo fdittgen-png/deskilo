@@ -6,10 +6,13 @@
 // the badge switch of the NFC screen (one feature write, the server merges
 // it). The preview is the kiosk's own greeting, which the kiosk feature
 // draws and the router hands in.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -58,6 +61,7 @@ class _SetupKioskStepState extends ConsumerState<SetupKioskStep> {
   Future<void> _make(Member member) async {
     final l10n = context.l10n;
     _busy.value = true;
+    final saves = SavedTables(ref, const ['members']);
     final ok = await runGuarded(
       context,
       domain: 'workspace',
@@ -65,7 +69,7 @@ class _SetupKioskStepState extends ConsumerState<SetupKioskStep> {
       errorText: l10n.setupKioskSaveFailed,
       action: () => ref.read(setMemberKioskProvider).make(member),
     );
-    ref.invalidate(workspaceMembersProvider);
+    unawaited(saves.refresh());
     if (!mounted) return;
     _busy.value = false;
     if (!ok) return;

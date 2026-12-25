@@ -858,11 +858,13 @@ const Map<String, Set<String>> _notExportedColumns = {
   },
   'einvoice_inbox': {
     // The received document itself: it travels as a file of its own, not
-    // as one cell of a sheet (0540).
+    // as one cell of a sheet: e-invoices-received/einvoice_inbox-<id>.xml in
+    // the export's ZIP.
     'source_xml',
   },
   'einvoice_deliveries': {
-    // The original as received: a file, not one cell of a sheet, as above.
+    // The original as received: a file, not one cell of a sheet, as above:
+    // e-invoices-received/einvoice_deliveries-<id>.xml, .pdf or .bin.
     'source_bytes',
   },
   'ledger_entries': {

@@ -2,8 +2,6 @@
 //
 // #3551, #4673 -- the entries of the shell's destination table (shell_destinations.dart), one each: a branch opens
 // its tab; a page of a branch (the overview, the classes) opens its location.
-import 'package:flutter/material.dart';
-
 import '../../features/sessions/domain/studio_pages.dart';
 import '../route_classes.dart' show placeOf;
 import 'shell_destinations.dart';
@@ -21,7 +19,7 @@ extension NavTableEntries on DrawerEntries {
           shellBranchIcon(nav.branch),
           tabTitles[nav.branch],
           () {
-            if (!permanent) Navigator.of(context).pop();
+            leaveDrawer(context, permanent: permanent);
             onBranch(nav.branch);
           },
           selected: currentIndex == nav.branch,

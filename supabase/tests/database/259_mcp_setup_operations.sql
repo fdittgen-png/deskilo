@@ -10,7 +10,7 @@
 -- step command itself still refuses a delegated token: only the confirmed
 -- operation acknowledges for an assistant.
 begin;
-select plan(44);
+select plan(47);
 
 create function pg_temp.act_as(p_user uuid, p_client text default null) returns void language plpgsql as $$
 begin
@@ -171,6 +171,11 @@ select is((select s->>'assistant' from jsonb_array_elements(current_setting('t.s
 select ok(current_setting('t.s1')::jsonb->'data' ? 'next_milestone'
           and current_setting('t.s1')::jsonb->'data' ? 'next_step',
   'with the next milestone and the next step');
+select is((select s->>'value' from jsonb_array_elements(current_setting('t.s1')::jsonb->'data'->'steps') s where s->>'step' = 'basics'), 'usual',
+  'the assistant reads that the basics are only the usual ones');
+select ok(current_setting('t.s1')::jsonb->'data'->'first_goal' ?& array['goal', 'steps', 'done', 'reached'], 'and the first goal, with nothing of it cut');
+select is(current_setting('t.s1')::jsonb->'data'->>'next_step', current_setting('t.s1')::jsonb->'data'->'first_goal'->'steps'->>0,
+  'the next step is the first one before that goal');
 select is(jsonb_array_length(current_setting('t.s1')::jsonb->'data'->'levels'),
   jsonb_array_length(public.setup_level_catalogue()->'processes'), 'and the level of every process');
 select is(current_setting('t.l1')::jsonb->'error'->>'code', 'not_exposed',

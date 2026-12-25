@@ -10,12 +10,15 @@
 // The rules a request type has of its own are listed below, each with
 // whether it can be satisfied, and are changed in the rule editor: a
 // short one keeps the step open on the server until it is fixed there.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -114,6 +117,7 @@ class _ApprovalsPageState extends ConsumerState<_ApprovalsPage> {
   Future<void> _apply() async {
     final l10n = context.l10n;
     _busy.value = true;
+    final saves = SavedTables(ref, const ['validation_policies']);
     final ok = await runGuarded(
       context,
       domain: 'events',
@@ -128,7 +132,7 @@ class _ApprovalsPageState extends ConsumerState<_ApprovalsPage> {
             requiredCount: _required.value,
           ),
     );
-    ref.invalidate(validationPoliciesProvider);
+    unawaited(saves.refresh());
     if (!mounted) return;
     _busy.value = false;
     if (ok) AppSnack.success(context, l10n.validationSaved);

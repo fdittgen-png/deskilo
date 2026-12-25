@@ -4,7 +4,8 @@
 -- places are off does not have it, and the step that waits on it
 -- (payment_methods) is not held back; a business with places keeps its step,
 -- one with billing off keeps today's answer, and the catalogue names the second
--- feature on that step alone.
+-- feature on that step alone. An association that charges its members has the step
+-- without places (994).
 begin;
 select plan(9);
 

@@ -74,13 +74,18 @@ Future<FileRead<String>> readPickedText(
     case FileReadRefused(:final reason):
       return FileReadRefused(reason);
     case FileReadOk(:final value):
-      try {
-        return FileReadOk(utf8.decode(value));
-      } on FormatException catch (e, st) {
-        TraceLogger.instance.log(TraceLevel.info, 'files',
-            'a picked file is not UTF-8 text', error: e, stackTrace: st);
-        return const FileReadRefused(FileReadRefusal.notText);
-      }
+      return pickedTextOf(value);
+  }
+}
+
+/// The UTF-8 text the [bytes] of a picked file are, for a place that takes text and other files and looks at the bytes
+/// first.
+FileRead<String> pickedTextOf(Uint8List bytes) {
+  try {
+    return FileReadOk(utf8.decode(bytes));
+  } on FormatException catch (e, st) {
+    TraceLogger.instance.log(TraceLevel.info, 'files', 'a picked file is not UTF-8 text', error: e, stackTrace: st);
+    return const FileReadRefused(FileReadRefusal.notText);
   }
 }
 

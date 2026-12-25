@@ -8,6 +8,8 @@
 // one tap away. The preview splits a sample line into net, VAT and total
 // with the app's own arithmetic (`vatSplit`), at the rate an issued
 // invoice would charge.
+import 'dart:async';
+
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,6 +18,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
@@ -94,6 +97,7 @@ class _VatFormState extends ConsumerState<_VatForm> {
   Future<void> _useUsual(List<VatRate> usual) async {
     final l10n = context.l10n;
     _busy.value = true;
+    final saves = SavedTables(ref, const ['vat_rates']);
     final ok = await runGuarded(
       context,
       domain: 'money',
@@ -102,7 +106,7 @@ class _VatFormState extends ConsumerState<_VatForm> {
       action: () =>
           ref.read(saveVatRatesProvider).save(widget.step.workspaceId, usual),
     );
-    ref.invalidate(vatRatesProvider);
+    unawaited(saves.refresh());
     if (!mounted) return;
     _busy.value = false;
     if (ok) AppSnack.success(context, l10n.vatSaved);

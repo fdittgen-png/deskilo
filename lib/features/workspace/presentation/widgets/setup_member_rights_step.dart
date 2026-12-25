@@ -6,12 +6,15 @@
 // permission by permission; nothing administrative is ever part of it. The
 // preview lists what a member can do now, in the role matrix's own words,
 // read from the stored matrix, so it changes only once the server has.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -31,6 +34,7 @@ class SetupMemberRightsStep extends ConsumerWidget {
 
   Future<void> _apply(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
+    final saves = SavedTables(ref, const ['workspaces']);
     final ok = await runGuarded(
       context,
       domain: 'workspace',
@@ -40,7 +44,7 @@ class SetupMemberRightsStep extends ConsumerWidget {
     );
     // The matrix lives on the workspace row: the chain root reads it again
     // whether or not every permission made it.
-    ref.invalidate(myWorkspacesProvider);
+    unawaited(saves.refresh());
     if (ok && context.mounted) {
       AppSnack.success(context, l10n.readinessGrantMembersDone);
     }

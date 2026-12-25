@@ -2,16 +2,20 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../features/money/domain/einvoice_inbox.dart';
 import '../../../features/money/domain/inbound_einvoice.dart';
 import '../../codes/dk_code.dart';
+import 'demo_pdf_invoice.dart';
 
 /// #2358 — the supplier inbox in memory: a received document waits, a
 /// decision is remembered. Demo has no filed expenses to match, so it
 /// offers no candidate.
-class FakeEInvoiceInboxRepository with DemoEInvoiceDeliveries implements EInvoiceInboxRepository {
+class FakeEInvoiceInboxRepository
+    with DemoEInvoiceDeliveries, DemoEInvoiceOriginals
+    implements EInvoiceInboxRepository {
   final List<InboxDocument> documents = [];
 
   /// #5207 -- the purchase a document is the evidence of; the Demo's
@@ -86,7 +90,7 @@ Set<String> _companyKeys({String vatId = '', String legalId = ''}) {
   return keys;
 }
 
-/// One document the Demo's platform handed over.
+/// One document the Demo's platform handed over, or somebody uploaded as a PDF.
 class DemoDelivery {
   DemoDelivery({
     required this.id,
@@ -97,6 +101,7 @@ class DemoDelivery {
     this.sourceXml,
     this.state = DeliveryState.waiting,
     this.reason,
+    this.uploaded = false,
   });
 
   /// An XML that waits.
@@ -104,6 +109,7 @@ class DemoDelivery {
     : kind = DeliveryFileKind.xml,
       bytes = utf8.encode(xml),
       sourceXml = null,
+      uploaded = false,
       state = DeliveryState.waiting;
 
   final String id;
@@ -114,6 +120,9 @@ class DemoDelivery {
 
   /// The invoice's data of a PDF.
   final String? sourceXml;
+
+  /// Whether a person uploaded it; else the platform handed it over.
+  final bool uploaded;
   DeliveryState state;
   DeliveryReason? reason;
 
@@ -130,6 +139,9 @@ mixin DemoEInvoiceDeliveries implements EInvoiceDeliveryRepository {
 
   /// The business's own VAT number and register number, to tell whether a document is addressed to it.
   ({String vatId, String legalId}) Function() ownNumbers = () => (vatId: '', legalId: '');
+
+  /// The moment an uploaded document arrives at.
+  DateTime Function() now = DateTime.now;
 
   /// The inbox entry of each document's data, and the supplier and number each entry has.
   final Map<String, String> _entryOf = {};
@@ -198,7 +210,35 @@ mixin DemoEInvoiceDeliveries implements EInvoiceDeliveryRepository {
 
   @override
   Future<bool> arrivedByPlatform(String workspaceId, String documentId) async =>
-      deliveries.any((d) => d.inboxId == documentId);
+      deliveries.any((d) => !d.uploaded && d.inboxId == documentId);
+
+  /// Takes a PDF by the server's rules: the same bytes are one document, and one without invoice data is unreadable.
+  @override
+  Future<EInvoiceUploadAnswer> uploadPdf(
+    String workspaceId, {
+    required String fileName,
+    required Uint8List bytes,
+  }) async {
+    if (!isPdfFile(bytes)) return const EInvoiceUploadRefused(EInvoiceUploadRefusal.notAPdf);
+    if (bytes.length > eInvoiceUploadMaxBytes) return const EInvoiceUploadRefused(EInvoiceUploadRefusal.tooLarge);
+    for (final d in deliveries) {
+      if (d.bytes case final had? when listEquals(had, bytes)) return EInvoiceUploadStored(d.id, _outcome(d));
+    }
+    final xml = demoInvoiceInPdf(bytes);
+    final added = DemoDelivery(
+      id: 'demo-upload-${deliveries.length + 1}',
+      arrivedAt: now(),
+      fileName: fileName,
+      kind: DeliveryFileKind.pdf,
+      bytes: bytes,
+      sourceXml: xml,
+      uploaded: true,
+      state: xml == null ? DeliveryState.unreadable : DeliveryState.waiting,
+      reason: xml == null ? DeliveryReason.noData : null,
+    );
+    deliveries.insert(0, added);
+    return EInvoiceUploadStored(added.id, _outcome(added));
+  }
 
   @override
   Future<EInvoiceDeliveryFile> fetchDeliveryFile(String deliveryId) async {
@@ -231,5 +271,39 @@ mixin DemoEInvoiceDeliveries implements EInvoiceDeliveryRepository {
         ..reason = reason;
     }
     return _outcome(d);
+  }
+}
+
+/// The originals the Demo holds: of the deliveries that brought a file, and the XML of each entry of the inbox that came
+/// from one.
+mixin DemoEInvoiceOriginals on DemoEInvoiceDeliveries implements EInvoiceOriginalsRepository {
+  @override
+  Future<List<EInvoiceOriginal>> fetchOriginals(
+    String workspaceId, {
+    EInvoiceOriginal? after,
+    required int limit,
+  }) async {
+    final all = [
+      for (final d in deliveries)
+        if (d.bytes != null) EInvoiceOriginal(table: EInvoiceOriginal.deliveries, id: d.id, kind: d.kind),
+      for (final id in _entryOf.values)
+        EInvoiceOriginal(table: EInvoiceOriginal.inbox, id: id, kind: DeliveryFileKind.xml),
+    ]..sort(_inOrder);
+    return all.where((o) => after == null || _inOrder(o, after) > 0).take(limit).toList();
+  }
+
+  /// The server's order: by table, then by id.
+  static int _inOrder(EInvoiceOriginal a, EInvoiceOriginal b) => switch (a.table.compareTo(b.table)) {
+    0 => a.id.compareTo(b.id),
+    final byTable => byTable,
+  };
+
+  @override
+  Future<Uint8List?> fetchOriginalBytes(EInvoiceOriginal original) async {
+    if (original.table == EInvoiceOriginal.deliveries) return _at(original.id).bytes;
+    for (final MapEntry(key: xml, value: id) in _entryOf.entries) {
+      if (id == original.id) return utf8.encode(xml);
+    }
+    throw const PostgrestException(message: 'unknown document', code: DkCode.dkn01);
   }
 }

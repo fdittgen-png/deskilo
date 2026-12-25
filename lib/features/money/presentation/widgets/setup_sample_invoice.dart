@@ -16,6 +16,7 @@ import '../../domain/invoice_pdf_template.dart';
 import '../../domain/invoice_report.dart';
 import '../../domain/report_data_sample.dart';
 import '../../domain/report_facts.dart';
+import '../../providers/billing_invoice_sweep.dart';
 import '../../providers/money_providers.dart';
 import '../invoice_actions.dart' show watchWorkspaceTaxReference;
 import '../invoice_documents.dart' show invoicePdfTemplateFor;
@@ -29,7 +30,9 @@ import 'report_preview.dart';
 
 /// The sample invoice through [look], or through the workspace's own
 /// invoice design; a design that does not render falls back to the
-/// built-in one, as the PDF does. [seller] is an identity being typed.
+/// built-in one, as the PDF does. [seller] is an identity being typed. It
+/// bills a member the membership where the business charges fees by invoice,
+/// and a customer an example line everywhere else.
 InvoiceReport? setupSampleReport(
   BuildContext context,
   WidgetRef ref, {
@@ -46,6 +49,7 @@ InvoiceReport? setupSampleReport(
   // #3742 — nor before the owner's template texts are read.
   if (!ref.watch(invoicePdfTemplateProvider).hasValue) return null;
   final l10n = context.l10n;
+  final fees = ref.watch(membershipFeesInvoicedProvider);
   final template = invoicePdfTemplateFor(ref);
   final data = withOwnerTexts(
     sampleInvoiceReportData(
@@ -53,8 +57,8 @@ InvoiceReport? setupSampleReport(
       sampleInvoiceFactsOf(ref, seller: seller),
       (
         number: l10n.setupGrowSampleNumber,
-        member: l10n.setupGrowSampleMember,
-        line: l10n.setupGrowSampleLine,
+        member: fees ? l10n.setupGrowSampleMember : l10n.setupGrowSampleCustomer,
+        line: fees ? l10n.setupGrowSampleLine : l10n.setupGrowSampleItem,
       ),
       reference: reference,
     ),

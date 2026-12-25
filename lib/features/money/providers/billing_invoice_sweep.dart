@@ -8,6 +8,12 @@ import 'money_providers.dart';
 
 part 'billing_invoice_sweep.g.dart';
 
+/// Whether the business charges its members fees by invoice, so that its
+/// papers speak of members and memberships.
+@riverpod
+bool membershipFeesInvoiced(Ref ref) =>
+    ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.subscriptionInvoices);
+
 /// #816 — the client-side clock for the billing cycle (#802): the first
 /// issuer who opens Finances in a session runs `sweep_billing_invoices`
 /// for the workspace, exactly as the reminder sweep runs (#726). The
