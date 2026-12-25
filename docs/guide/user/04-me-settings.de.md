@@ -192,7 +192,7 @@ Sie möchten, dass Kolleginnen und Kollegen Sie auf WhatsApp erreichen, oder die
 **Gut zu wissen**
 
 - Es steht auf **Nicht geteilt**, bis Sie es festlegen.
-- Wer die Nummer sieht, legen Sie unter **WhatsApp und E-Mail** in [Wer mich sieht](help:user.privacy.audiences) fest.
+- Wer die Nummer sieht, legen Sie unter **Wer kann meine Kontaktdaten sehen?** in [Wer mich sieht](help:user.privacy.audiences) fest.
 - Die Zeile erscheint nur, wenn Ihr Workspace WhatsApp nutzt.
 
 **Siehe auch:** [Wer mich sieht](help:user.privacy.audiences)
@@ -513,8 +513,8 @@ Sie möchten Punkt für Punkt entscheiden, wer Ihren Namen, Ihre Kurzbiografie, 
 **Schritte**
 
 1. Öffnen Sie [Privatsphäre und Konto](app:/me/account) und gehen Sie zu **Wer mich sieht**.
-2. Tippen Sie auf einen Punkt: **Über mich**, **Name und Foto**, **Beruf und Kurzprofil**, **WhatsApp und E-Mail**, **Heute am Ort** oder **Wer ein Gespräch mit mir beginnen darf**.
-3. Wählen Sie ein Publikum, zum Beispiel **Niemand**, **Mitglieder meiner Orte** oder **Mitglieder ausgewählter Orte**, haken Sie Orte an, wenn Sie welche gewählt haben, und tippen Sie auf **Speichern**.
+2. Unter jedem Punkt steht, wer ihn sehen kann: **Name und Foto**, **Beruf und Kurzprofil**, **Wer kann meine Kontaktdaten sehen?**, **Heute am Ort**, **Wer kann mir schreiben?** und **Meine belegten Zeiten**.
+3. Tippen Sie auf ein Publikum, zum Beispiel **Niemand** oder **Mitglieder meiner Orte**: Es gilt sofort. **Mitglieder ausgewählter Orte** öffnet die Liste Ihrer Orte; haken Sie welche an und tippen Sie auf **Speichern**.
 4. Prüfen Sie **Wie andere mich sehen**: Dort steht Ihr Profil so, wie es jeder von ihnen liest.
 
 **Gut zu wissen**
@@ -522,7 +522,7 @@ Sie möchten Punkt für Punkt entscheiden, wer Ihren Namen, Ihre Kurzbiografie, 
 - Nichts ist öffentlich, es sei denn, Sie wählen es.
 - Wenn Sie ein Publikum erweitern, werden Sie zuerst um Bestätigung gebeten.
 - **Blockierte Personen** unter diesen Einträgen listet, wen Sie blockiert haben; diese Personen können Sie weder sehen noch erreichen, und Sie können sie nicht erreichen. Tippen Sie auf **Blockierung aufheben**, um es rückgängig zu machen.
-- **Alle Angemeldeten** wird nur für manche Einträge angeboten, etwa **Name und Foto** und **Beruf und Kurzprofil**. **WhatsApp und E-Mail** und **Heute am Ort** gehen nie über Ihre eigenen Orte hinaus.
+- **Alle Angemeldeten** wird nur für manche Einträge angeboten, etwa **Name und Foto** und **Beruf und Kurzprofil**. **Wer kann meine Kontaktdaten sehen?** und **Heute am Ort** gehen nie über Ihre eigenen Orte hinaus.
 
 **Siehe auch:** [Öffentliches Profil](help:user.privacy.public-profile) · [Wer meine Daten sehen kann](help:user.privacy.visibility)
 

@@ -220,7 +220,7 @@ A space publishes a page on purpose; the global directory lives on the reference
 
 Federation is built from small, checkable pieces. `FederationAuthority` accepts only public routing metadata (an installation id and an HTTPS issuer for a custom OIDC provider); it carries no credential and grants no membership. Connected installations keep their own sessions. The public-network contract (`lib/core/public_network`) names three surfaces, **public** (anonymous), **participant** (an account acting for itself) and **management** (authoring what the public sees), and its catalogue grants nothing: SQL grants, RLS and the RPC bodies decide.
 
-<p align="center"><img src="images/user-me-home.en.b8fa17aa9.jpg" width="280" alt="Me home with My spaces."></p>
+<p align="center"><img src="images/user-me-home.en.bee5c9eb1.jpg" width="280" alt="Me home with My spaces."></p>
 <p align="center"><em>Me home: one account, every space. <a href="https://fdittgen-png.github.io/deskilo/guide/en.html#user.me.home">Read the guide</a>.</em></p>
 
 > **Rule.** Me is production. A development space never counts in Me; its documents are shown apart and marked DEV.
