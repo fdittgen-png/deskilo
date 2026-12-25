@@ -30303,7 +30303,82 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lexiconWordAppointments => 'Appointments';
 
   @override
+  String get lexiconWordBarber => 'Barber';
+
+  @override
+  String get lexiconWordBarbers => 'Barbers';
+
+  @override
+  String get lexiconWordBeautician => 'Beautician';
+
+  @override
+  String get lexiconWordBeauticians => 'Beauticians';
+
+  @override
+  String get lexiconWordClient => 'Client';
+
+  @override
   String get lexiconWordClients => 'Clients';
+
+  @override
+  String get lexiconWordCoach => 'Coach';
+
+  @override
+  String get lexiconWordCoaches => 'Coaches';
+
+  @override
+  String get lexiconWordInstructor => 'Instructor';
+
+  @override
+  String get lexiconWordInstructors => 'Instructors';
+
+  @override
+  String get lexiconWordLesson => 'Lesson';
+
+  @override
+  String get lexiconWordLessons => 'Lessons';
+
+  @override
+  String get lexiconWordNailTechnician => 'Nail technician';
+
+  @override
+  String get lexiconWordNailTechnicians => 'Nail technicians';
+
+  @override
+  String get lexiconWordNutritionist => 'Nutritionist';
+
+  @override
+  String get lexiconWordNutritionists => 'Nutritionists';
+
+  @override
+  String get lexiconWordOsteopath => 'Osteopath';
+
+  @override
+  String get lexiconWordOsteopaths => 'Osteopaths';
+
+  @override
+  String get lexiconWordPatient => 'Patient';
+
+  @override
+  String get lexiconWordPatients => 'Patients';
+
+  @override
+  String get lexiconWordPhysiotherapist => 'Physiotherapist';
+
+  @override
+  String get lexiconWordPhysiotherapists => 'Physiotherapists';
+
+  @override
+  String get lexiconWordSpeechTherapist => 'Speech therapist';
+
+  @override
+  String get lexiconWordSpeechTherapists => 'Speech therapists';
+
+  @override
+  String get lexiconWordStudent => 'Student';
+
+  @override
+  String get lexiconWordStudents => 'Students';
 
   @override
   String get lexiconWordStylist => 'Stylist';
@@ -30322,6 +30397,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lexiconWordTherapists => 'Therapists';
+
+  @override
+  String get lexiconWordTrainer => 'Trainer';
+
+  @override
+  String get lexiconWordTrainers => 'Trainers';
+
+  @override
+  String get lexiconWordTutor => 'Tutor';
+
+  @override
+  String get lexiconWordTutors => 'Tutors';
+
+  @override
+  String get lexiconWordWorkshop => 'Workshop';
+
+  @override
+  String get lexiconWordWorkshops => 'Workshops';
 
   @override
   String libraryAppliedChanges(int count) {
@@ -51811,6 +51904,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sessionPlannerBookedNotNotifiedClients =>
       'Clients are not notified: notices are off.';
+
+  @override
+  String get sessionPlannerBookedNotNotifiedPatients =>
+      'Patients are not notified: notices are off.';
+
+  @override
+  String get sessionPlannerBookedNotNotifiedStudents =>
+      'Students are not notified: notices are off.';
 
   @override
   String get sessionPlannerBookedQuestion =>
