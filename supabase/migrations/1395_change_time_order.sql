@@ -8,6 +8,7 @@
 -- then changed it wrote a change time before the creation time, and system_columns_order refused the save. On an update the
 -- change time is now the later one of now() and the one the record has.
 
+-- restates 0184
 create or replace function public.system_columns_stamp()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -46,5 +47,6 @@ begin
   return new;
 end;
 $function$;
+revoke execute on function public.system_columns_stamp() from public, anon;
 
 select public.set_deskilo_schema_version(1395);
