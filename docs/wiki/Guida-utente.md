@@ -3246,6 +3246,31 @@ Un fornitore storna una parte di una fattura, per esempio per merce che Lei ha r
 
 **Vedi anche:** [Una fattura fornitore, dalla registrazione all'approvazione](#una-fattura-fornitore-dalla-registrazione-allapprovazione) · [Registrare una consegna](#registrare-una-consegna)
 
+<!-- anchor: user.money.purchases.linked -->
+### Una fattura di un’azienda collegata
+
+**Destinatari:** Amministratore · Proprietario
+
+Un’azienda collegata che La rifornisce Le invia la sua fattura direttamente. Nessuno la ridigita: Lei la guarda, la registra, ed è una bozza nei Suoi acquisti.
+
+**Passaggi**
+
+1. La fattura si trova in [Cosa la aspetta](https://fdittgen-png.github.io/deskilo/#/attention), con il suo numero, l’azienda e l’importo. Più fatture vi stanno in una sola riga. In [Acquisti](https://fdittgen-png.github.io/deskilo/#/money/purchases) attendono sotto **Fatture di attività collegate**.
+2. Tocchi la fattura. La pagina è compilata con le righe, l’IVA e la scadenza come le indica il venditore, e il fornitore è la Sua scheda di quell’azienda.
+3. Legga ciò che è detto in alto: **Da controllare** e **Conto nuovo**, quando c’è qualcosa.
+4. Scelga **Registra**. La fattura è ora una bozza di acquisto, e si apre la sua pagina. Da lì viene inviata all’approvazione e pagata come ogni altra fattura.
+
+**Da sapere**
+
+- **Da controllare** nomina ciò che va guardato: c’è già un’altra fattura con questo numero, il numero fiscale non è quello che ha registrato, o la fattura è arrivata due volte con conti di pagamento diversi. Può comunque registrare la fattura.
+- **Conto nuovo.** L’app dice **Conto nuovo. Chieda a … prima di pagare** con il nome dell’azienda quando non ha ancora deciso su nessuna fattura di questa azienda con questo conto. Chieda per una via che già conosce, non con i dati della fattura. **Scrivere** invia un messaggio all’azienda: la fattura resta aperta come l’ha lasciata, e **Apri la conversazione** La porta lì. La scheda del fornitore non viene modificata. L’avviso si trova anche sulla pagina dell’acquisto finché non è approvato o rifiutato.
+- **Una nota di credito** si apre con la fattura che corregge. Se l’app non trova una Sua fattura approvata, la scelga sotto **Quale fattura corregge?**. Poi la salvi come in [Registrare la nota di credito di un fornitore](#registrare-la-nota-di-credito-di-un-fornitore).
+- **Si registra una volta.** Se qualcuno è stato più veloce, l’app lo dice e apre quella bozza.
+- **Senza il diritto di registrare acquisti** (**Registrare le fatture dei fornitori**) può leggere la fattura, e la registra chi gestisce gli acquisti. Per vederla Le serve **Consultare le finanze dello spazio**.
+- Nulla viene approvato, contabilizzato o pagato da solo, e il venditore non viene a sapere che cosa Lei fa della fattura.
+
+**Vedere anche:** [Inviare una fattura direttamente a un’azienda collegata](#inviare-una-fattura-direttamente-a-unazienda-collegata) · [Lavorare con un’azienda collegata](#lavorare-con-unazienda-collegata) · [Una fattura fornitore, dalla registrazione all'approvazione](#una-fattura-fornitore-dalla-registrazione-allapprovazione)
+
 <!-- anchor: user.money.purchases.category -->
 ### La categoria di una fattura fornitore
 
@@ -3813,7 +3838,7 @@ Quando un Suo cliente, fornitore o insegnante è un’azienda che usa anch’ess
 - Un codice errato, usato, scaduto o revocato è rifiutato con le stesse parole. Chiedere di nuovo dopo una risposta persa chiede una volta sola; dopo un rifiuto usi un codice nuovo.
 - Ciascuna parte termina il collegamento con **Termina il collegamento**. Cessano allora i suoi dati, i messaggi dalla scheda e l’elenco di ciò che si noleggia. Le Sue schede e i Suoi documenti restano.
 
-**Vedere anche:** [Clienti fatturati](#clienti-fatturati) · [Accesso con account per un cliente fatturato](#accesso-con-account-per-un-cliente-fatturato)
+**Vedere anche:** [Clienti fatturati](#clienti-fatturati) · [Accesso con account per un cliente fatturato](#accesso-con-account-per-un-cliente-fatturato) · [Una fattura di un’azienda collegata](#una-fattura-di-unazienda-collegata)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Inviare una fattura direttamente a un’azienda collegata
@@ -3838,7 +3863,7 @@ Il suo cliente è un’azienda collegata e la sua fattura deve arrivarci senza p
 - Lei vede che la fattura è stata consegnata e nient’altro: se l’altra azienda l’ha letta, approvata o pagata, glielo dice lei stessa.
 - La riga manca finché il collegamento attende la sua risposta, e per un cliente collegato a più di un’azienda. Una fattura annullata non si può inviare.
 
-**Vedere anche:** [Lavorare con un’azienda collegata](#lavorare-con-unazienda-collegata) · [Una fattura cliente senza mese](#una-fattura-cliente-senza-mese)
+**Vedere anche:** [Lavorare con un’azienda collegata](#lavorare-con-unazienda-collegata) · [Una fattura cliente senza mese](#una-fattura-cliente-senza-mese) · [Una fattura di un’azienda collegata](#una-fattura-di-unazienda-collegata)
 
 <!-- anchor: user.money.invoices.standalone -->
 ### Una fattura cliente senza mese
@@ -8788,7 +8813,7 @@ Fattura un mese a un membro.
 
 Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto rende e quanto costa.
 
-<!-- image: user-invoicing-project-desk -->
+<p><img src="images/user-invoicing-project-desk.it.b74cb7135.jpg" width="560"></p>
 
 **Passaggi**
 
@@ -8800,7 +8825,7 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 
 - **La pagina di un progetto ha tre schede.** **Panoramica**: a che punto è il progetto. **Lavoro**: tutto ciò che è stato registrato, con i pulsanti per aggiungere. **Team**: il cliente, chi guida il progetto e i partner. Su uno schermo ampio la pagina si apre accanto all'elenco.
 
-<!-- image: user-invoicing-project-overview -->
+<p><img src="images/user-invoicing-project-overview.it.b74cb7135.jpg" width="280"></p>
 
 - **Che cosa dicono le cinque cifre.** **Tempo**: lavorato fino a oggi, sulle **Ore previste**. **Budget**: pronto da fatturare, in una bozza o fatturato, sul **Budget IVA esclusa**. **Da fatturare**: ciò che può fatturare ora. **Non pagato**: fatturato e non pagato, con IVA; tutte le altre sono senza. **Margine**: le vendite meno i costi.
 - Costo e margine sono visibili solo a chi ha il permesso **Registrare le fatture dei fornitori**. Se un costo è stato inserito con l'IVA, al posto del margine c'è **Non noto**.
@@ -8814,7 +8839,7 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 - L'**Inizio** è oggi finché non lo si cambia. Indicare la **Fine** o una **Durata** in giorni, settimane o mesi: vale l'ultima inserita e calcola l'altra. Un nuovo inizio lascia la fine dov'è.
 - **Altro**, nel modulo, contiene la categoria, il **Responsabile** (un membro attivo, quando sono più di uno) e, con il permesso **Registrare le fatture dei fornitori**, il **Budget dei costi**. Se l'azienda applica l'IVA, ci sono altri due campi: il **Tipo di prestazione**, che determina l'IVA di quale Paese si applica ai clienti all'estero, e l'**Aliquota IVA** delle bozze di fattura.
 
-<!-- image: user-invoicing-project-more -->
+<p><img src="images/user-invoicing-project-more.it.b74cb7135.jpg" width="280"></p>
 
 - **Nuova categoria**, sotto **Altro**, crea una categoria, per chi può modificare le impostazioni dell'azienda. Per aggiungerne o rinominarne una più tardi, aprire **Impostazioni**, poi **Dati anagrafici**, poi **Categorie di servizi**. Un progetto precedente conserva le sue parole finché non si sceglie una categoria.
 - Per modificare un progetto, toccare **Modificare il progetto** nella panoramica. Se la modifica viene rifiutata, per esempio perché un nuovo periodo lascerebbe fuori lavoro registrato, il modulo dice perché e conserva quanto inserito.

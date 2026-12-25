@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../helpers/which_me.dart';
 import 'me_app.dart';
 
 double _top(WidgetTester tester, String id) =>
@@ -93,6 +94,7 @@ void main() {
       tester,
       workspace: twoSpaces(),
       spacePrefs: const PrefsSpacePrefsStore(),
+      extraOverrides: [oldMe()],
     );
     await goTo(tester, router, '/me');
     expect(find.byKey(const ValueKey('me-group-favorites')), findsOneWidget);
@@ -144,6 +146,7 @@ void main() {
       tester,
       workspace: twoSpaces(),
       spacePrefs: const PrefsSpacePrefsStore(),
+      extraOverrides: [oldMe()],
     );
     await goTo(tester, router, '/me');
     // #3281: an empty Favorites keeps its header and no explainer block.
@@ -163,6 +166,7 @@ void main() {
       tester,
       workspace: twoSpaces(),
       spacePrefs: const PrefsSpacePrefsStore(),
+      extraOverrides: [oldMe()],
     );
     await goTo(tester, router, '/me');
     await tester.enterText(find.byKey(const ValueKey('me-spaces-search')), 'second');
@@ -191,7 +195,7 @@ void main() {
     final repo = twoSpaces();
     repo.workspaces.add(repo.workspaces.last.copyWith(id: 'ws-3', name: 'Third Space'));
     repo.extraMyMemberships.add(repo.extraMyMemberships.last.copyWith(id: 'member-c', workspaceId: 'ws-3'));
-    final router = await pumpMeApp(tester, workspace: repo, spacePrefs: store);
+    final router = await pumpMeApp(tester, workspace: repo, spacePrefs: store, extraOverrides: [oldMe()]);
     await goTo(tester, router, '/me');
     expect(_top(tester, 'ws-2'), lessThan(_top(tester, 'ws-3')));
     expect(_top(tester, 'ws-3'), lessThan(_top(tester, 'ws-1')), reason: 'never entered here');
@@ -215,6 +219,7 @@ void main() {
       tester,
       workspace: twoSpaces(),
       spacePrefs: const PrefsSpacePrefsStore(),
+      extraOverrides: [oldMe()],
     );
     await goTo(tester, router, '/me');
     final first = find.byKey(const ValueKey('me-hold-move-0'));

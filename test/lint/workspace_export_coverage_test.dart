@@ -623,6 +623,13 @@ void main() {
     expect(replaySchema()['members']!.columns, contains('one_time'));
   });
 
+  test('a received invoice is exported with the way it came and its lines', () {
+    final source = workspaceExportSources.singleWhere((s) => s.table == 'einvoice_inbox');
+    expect(source.everyColumn, isTrue);
+    expect(replaySchema()['einvoice_inbox']!.columns, containsAll(['origin', 'lines']));
+    expect(_notExportedColumns['einvoice_inbox'], isNot(anyOf(contains('origin'), contains('lines'))));
+  });
+
   test('the column replay sees what the export needs (#2859)', () {
     final schema = replaySchema();
     for (final source in workspaceExportSources) {

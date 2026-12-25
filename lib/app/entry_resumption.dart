@@ -15,6 +15,7 @@ import 'entry_intent.dart';
 import 'entry_intents.dart';
 import 'resume_places.dart';
 import 'route_classes.dart';
+import 'routes/me_adapters.dart' show arrivedAt;
 
 /// A refresh makes GoRouter re-ask the top-level redirect about the LAST
 /// REPORTED location, and the report lags the navigator by a frame.
@@ -71,8 +72,8 @@ void spendOnArrival(GoRouter router, Ref ref) {
   final intent = ref.read(entryIntentsProvider);
   if (intent == null || ref.read(authStateProvider).value == null) return;
   if (ref.read(myProfileProvider).isLoading) return;
-  final wanted = Uri.parse(intent.destination ?? '').path;
-  if (wanted.isEmpty || router.state.uri.path != wanted) return;
+  final wanted = Uri.parse(intent.destination ?? '');
+  if (wanted.path.isEmpty || !arrivedAt(router.state.uri, wanted)) return;
   final id = intent.id;
   unawaited(
     Future.microtask(() => ref.read(entryIntentsProvider.notifier).consume(id)),

@@ -14,6 +14,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/settings_sections.dart';
+import '../../helpers/which_me.dart';
 
 void main() {
   testWidgets(
@@ -22,15 +23,14 @@ void main() {
     final workspace = FakeWorkspaceRepository()..joinsArePending = true;
     await tester.pumpWidget(
       ProviderScope(
-        overrides: standardTestOverrides(workspace: workspace),
+        overrides: [...standardTestOverrides(workspace: workspace), newMe()],
         child: const DeskiloApp(),
       ),
     );
     await tester.pumpAndSettle();
 
     // Fresh user: onboarding → join.
-    await tester.tap(find.byKey(const ValueKey('me-home-join')));
-    await tester.pumpAndSettle();
+    await tapWayToAPlace(tester, 'join');
     await tester.enterText(find.byType(TextFormField).first, 'GOODCODE22');
     await tester.tap(find.byKey(const ValueKey('invitation-review-button')));
     await tester.pumpAndSettle();
@@ -86,7 +86,7 @@ void main() {
       );
     await tester.pumpWidget(
       ProviderScope(
-        overrides: standardTestOverrides(workspace: workspace),
+        overrides: [...standardTestOverrides(workspace: workspace), newMe()],
         child: const DeskiloApp(),
       ),
     );
@@ -126,7 +126,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       ProviderScope(
-        overrides: standardTestOverrides(),
+        overrides: [...standardTestOverrides(), newMe()],
         child: const DeskiloApp(),
       ),
     );

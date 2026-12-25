@@ -1116,7 +1116,7 @@ Sie stellen einem Mitglied einen Monat in Rechnung.
 
 Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen, was es einbringt und was es kostet.
 
-<!-- image: user-invoicing-project-desk -->
+<p><img src="images/user-invoicing-project-desk.de.jpg" width="560"></p>
 
 **Schritte**
 
@@ -1128,7 +1128,7 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 
 - **Die Seite eines Projekts hat drei Tabs.** **Übersicht**: wo das Projekt steht. **Arbeit**: alles Erfasste, mit den Schaltflächen zum Hinzufügen. **Team**: der Kunde, wer das Projekt leitet, und die Partner. Auf einem breiten Bildschirm öffnet sich die Seite neben der Liste.
 
-<!-- image: user-invoicing-project-overview -->
+<p><img src="images/user-invoicing-project-overview.de.jpg" width="280"></p>
 
 - **Was die fünf Zahlen bedeuten.** **Zeit**: bis heute gearbeitet, gemessen an **Geplante Stunden**. **Budget**: abrechenbar, auf einem Entwurf oder berechnet, gemessen an **Budget ohne MwSt.** **Zu berechnen**: was Sie jetzt abrechnen können. **Unbezahlt**: berechnet und nicht bezahlt, mit MwSt.; alle anderen sind ohne. **Marge**: der Umsatz abzüglich der Kosten.
 - Kosten und Marge sieht nur, wer das Recht **Lieferantenrechnungen erfassen** hat. Wurden Kosten mit MwSt. eingegeben, steht statt der Marge **Unbekannt**.
@@ -1142,7 +1142,7 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 - Der **Beginn** ist heute, bis Sie ihn ändern. Geben Sie das **Ende** oder eine **Dauer** in Tagen, Wochen oder Monaten an: Es gilt, was Sie zuletzt eingegeben haben, und das andere wird daraus berechnet. Ein neuer Beginn lässt das Ende stehen.
 - **Mehr** im Formular enthält die Kategorie, die **Leitung** (ein aktives Mitglied, sobald es mehrere gibt) und, mit dem Recht **Lieferantenrechnungen erfassen**, das **Kostenbudget**. Berechnet das Unternehmen MwSt., stehen dort zwei weitere Felder: die **Art der Leistung**, von der abhängt, in welchem Land bei Kunden im Ausland die Mehrwertsteuer anfällt, und der **Steuersatz** der Rechnungsentwürfe.
 
-<!-- image: user-invoicing-project-more -->
+<p><img src="images/user-invoicing-project-more.de.jpg" width="280"></p>
 
 - **Neue Kategorie** unter **Mehr** legt eine Kategorie an, für alle, die die Einstellungen des Unternehmens ändern dürfen. Um später eine hinzuzufügen oder umzubenennen, öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Leistungskategorien**. Ein früheres Projekt behält seine eigenen Worte, bis Sie eine Kategorie wählen.
 - Um ein Projekt zu ändern, tippen Sie in der Übersicht auf **Projekt bearbeiten**. Wird die Änderung abgelehnt, etwa weil ein neuer Zeitraum erfasste Arbeit außerhalb ließe, nennt das Formular den Grund und behält Ihre Eingaben.

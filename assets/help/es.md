@@ -3104,6 +3104,30 @@ Un proveedor devuelve parte de una factura, por ejemplo por mercancía que usted
 
 **Véase también:** [Una factura de proveedor, del registro a la aprobación](help:user.money.purchases.bills) · [Registrar una entrega](help:user.money.purchases.delivery)
 
+### Una factura de una empresa vinculada
+
+**Público:** Administrador/a · Propietario
+
+Una empresa vinculada que le suministra le envía su factura directamente. Nadie la teclea: usted la mira, la registra, y es un borrador en sus compras.
+
+**Pasos**
+
+1. La factura está en [Lo que le espera](app:/attention), con su número, la empresa y el importe. Varias aparecen allí en una sola línea. En [Compras](app:/money/purchases) esperan en **Facturas de empresas vinculadas**.
+2. Toque la factura. La página está rellena con las líneas, el IVA y el vencimiento tal como los indica el vendedor, y el proveedor es su propia ficha de esa empresa.
+3. Lea lo que se dice arriba: **Por comprobar** y **Cuenta nueva**, cuando hay algo.
+4. Elija **Registrar**. La factura es ahora un borrador de compra, y se abre su página. Desde allí se envía a aprobación y se paga como cualquier otra factura.
+
+**Conviene saber**
+
+- **Por comprobar** nombra lo que hay que mirar: ya hay otra factura con este número, el número fiscal no es el que tiene registrado, o la factura llegó dos veces con cuentas de pago distintas. Aun así puede registrar la factura.
+- **Cuenta nueva.** La aplicación dice **Cuenta nueva. Pregunte a … antes de pagar** con el nombre de la empresa cuando todavía no ha decidido sobre ninguna factura de esta empresa con esta cuenta. Pregunte por un medio que ya conozca, no con los datos de la factura. **Escribir** envía un mensaje a la empresa: la factura sigue abierta como la dejó, y **Abrir la conversación** le lleva allí. La ficha del proveedor no se modifica. El aviso está también en la página de la compra hasta que se aprueba o se rechaza.
+- **Una nota de abono** se abre con la factura que corrige. Si la aplicación no encuentra ninguna factura suya aprobada, elíjala en **¿Qué factura corrige?**. Guárdela después como en [Registrar el abono de un proveedor](help:user.money.purchases.credit-note).
+- **Se registra una vez.** Si alguien fue más rápido, la aplicación lo dice y abre ese borrador.
+- **Sin el derecho a registrar compras** (**Registrar facturas de proveedor**) puede leer la factura, y la registra quien gestiona las compras. Para verla necesita **Ver las finanzas del espacio**.
+- Nada se aprueba, se contabiliza ni se paga solo, y el vendedor no se entera de lo que usted hace con la factura.
+
+**Véase también:** [Enviar una factura directamente a una empresa vinculada](help:user.money.invoices.linked) · [Trabajar con una empresa vinculada](help:user.money.customers.link) · [Una factura de proveedor, del registro a la aprobación](help:user.money.purchases.bills)
+
 ### La categoría de una factura de proveedor
 
 **Público:** Administrador/a · Propietario
@@ -3649,7 +3673,7 @@ Cuando un cliente, un proveedor o un profesor suyo es una empresa que también u
 - Un código mal escrito, usado, caducado o revocado se rechaza con las mismas palabras. Repetir la solicitud tras una respuesta perdida pregunta una sola vez; después de un rechazo, use un código nuevo.
 - Cualquiera de las partes termina el vínculo con **Terminar el vínculo**. Entonces dejan de estar disponibles sus datos, los mensajes desde la ficha y la lista de lo alquilado. Sus fichas y documentos se conservan.
 
-**Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Acceso por cuenta de un cliente facturado](help:user.money.customers.access)
+**Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Acceso por cuenta de un cliente facturado](help:user.money.customers.access) · [Una factura de una empresa vinculada](help:user.money.purchases.linked)
 
 ### Enviar una factura directamente a una empresa vinculada
 
@@ -3673,7 +3697,7 @@ Su cliente es una empresa vinculada y quiere que su factura llegue allí sin pas
 - Usted ve que la factura se entregó y nada más: si la otra empresa la ha leído, aprobado o pagado, se lo dice ella misma.
 - La línea falta mientras el vínculo espera su respuesta, y para un cliente vinculado a más de una empresa. Una factura anulada no se puede enviar.
 
-**Véase también:** [Trabajar con una empresa vinculada](help:user.money.customers.link) · [Una factura de cliente sin mes](help:user.money.invoices.standalone)
+**Véase también:** [Trabajar con una empresa vinculada](help:user.money.customers.link) · [Una factura de cliente sin mes](help:user.money.invoices.standalone) · [Una factura de una empresa vinculada](help:user.money.purchases.linked)
 
 ### Una factura de cliente sin mes
 
@@ -8356,7 +8380,7 @@ Factura un mes a un miembro.
 
 Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que aporta y lo que cuesta.
 
-<!-- image: user-invoicing-project-desk -->
+![](assets/help/images/user-invoicing-project-desk.es.b74cb7135.jpg)
 
 **Pasos**
 
@@ -8368,7 +8392,7 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 
 - **La página de un proyecto tiene tres pestañas.** **Resumen**: cómo va el proyecto. **Trabajo**: todo lo registrado, con los botones para añadir. **Equipo**: el cliente, quién dirige el proyecto y quién colabora en él. En una pantalla ancha, la página se abre junto a la lista.
 
-<!-- image: user-invoicing-project-overview -->
+![](assets/help/images/user-invoicing-project-overview.es.b74cb7135.jpg)
 
 - **Qué significan las cinco cifras.** **Tiempo**: lo trabajado hasta hoy, de las **Horas previstas**. **Presupuesto**: listo para facturar, en un borrador o facturado, del **Presupuesto sin IVA**. **Por facturar**: lo que puede facturar ahora. **Sin pagar**: facturado y no pagado, con IVA; todas las demás van sin IVA. **Margen**: las ventas menos los costes.
 - El coste y el margen solo los ve quien tiene el permiso **Registrar facturas de proveedor**. Si un coste se escribió con IVA, en lugar del margen pone **Desconocido**.
@@ -8382,7 +8406,7 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 - El **Inicio** es hoy hasta que lo cambie. Indique el **Fin** o una **Duración** en días, semanas o meses: cuenta lo último que escribió y calcula lo otro. Un nuevo inicio deja el fin donde está.
 - **Más**, en el formulario, contiene la categoría, el **Responsable** (un miembro activo, cuando hay varios) y, con el permiso **Registrar facturas de proveedor**, el **Presupuesto de costes**. Si la empresa cobra IVA, hay dos campos más: el **Tipo de servicio**, que determina el IVA de qué país se aplica a los clientes en el extranjero, y el **Tipo de IVA** de los borradores de factura.
 
-<!-- image: user-invoicing-project-more -->
+![](assets/help/images/user-invoicing-project-more.es.b74cb7135.jpg)
 
 - **Nueva categoría**, en **Más**, crea una categoría, para quien puede cambiar los ajustes de la empresa. Para añadir o renombrar una más tarde, abra **Ajustes**, luego **Datos maestros**, luego **Categorías de servicios**. Un proyecto anterior conserva sus propias palabras hasta que elija una categoría.
 - Para cambiar un proyecto, toque **Editar proyecto** en el resumen. Si el cambio se rechaza, por ejemplo porque un nuevo periodo dejaría trabajo registrado fuera, el formulario dice por qué y conserva lo que escribió.

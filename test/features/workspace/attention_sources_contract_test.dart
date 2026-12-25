@@ -376,6 +376,29 @@ final _fixtures = <String, _Fixture>{
       ),
     ],
   ),
+  'linkedInvoices': _Fixture(
+    _Shape.count,
+    aged: false,
+    (n) => [
+      ...standardTestOverrides(workspace: FakeWorkspaceRepository.withWorkspace()),
+      eInvoiceInboxProvider.overrideWith(
+        (ref, id) async => [
+          // n that wait, one decided, and one that came as a file alone
+          for (var i = 0; i < n + 2; i++)
+            InboxDocument(
+              id: 'linked-$i',
+              number: 'L-$i',
+              issueDate: '2026-12-01',
+              currency: 'EUR',
+              supplierName: 'Linked $i',
+              grossCents: 1200,
+              status: i == n ? InboxStatus.matched : InboxStatus.received,
+              isDelivered: i <= n,
+            ),
+        ],
+      ),
+    ],
+  ),
   'eInvoiceInbox': _Fixture(
     _Shape.count,
     aged: false,
@@ -994,6 +1017,7 @@ void main() {
     // them. A new source belongs into _attentionTables (lib/app/attention_wiring.dart) when a table does report on it.
     expect(container.read(unheardSourcesProvider), {
       'settlementReviews',
+      'linkedInvoices',
       'eInvoiceInbox',
       'accountingConnections',
       'stockCounts',

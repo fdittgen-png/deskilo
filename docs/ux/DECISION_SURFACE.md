@@ -101,6 +101,7 @@ read stands above everything.
 | M1 | `invoicing` | each entry of the invoicing "To do", credit notes apart | month | `invoicing` | `issueInvoices` | `/invoices`, or the invoicing wizard |
 | M2 | `purchaseApprovals` | Decide on n purchase documents | money | `purchases` | `approveExpenses` | `/money/purchases/approvals` |
 | M4 | `settlementReviews` | Look at n settlement reports kept for review | money | `onlinePayments` | `manageIntegrations` | `/payment-config` |
+| M5-linked | `linkedInvoices` | Take over the invoice of a linked business, by its name; several by their number | money | `purchases` | `approveExpenses`, `viewFinances` | `/money/purchases` |
 | M5 | `eInvoiceInbox` | Match or reject n supplier e-invoices | money | `einvoiceCustomerDelivery` | `approveExpenses`, `viewFinances` | `/einvoice-config` |
 | M6 | `bankLines` | Match n bank movements | money | `bankImport` | `viewFinances` | `/money/bank` |
 | M7 | `vatReturns` | File n VAT returns (the owner only) | month | `vatDeclarations` | `viewFinances` | `/vat-declarations` |

@@ -227,7 +227,9 @@ class _DockItemState extends State<_DockItem> {
         onTap: widget.onTap,
         onHover: (h) => setState(() => _lifted = h),
         onFocusChange: (f) => setState(() => _lifted = f),
+        // as wide as the rail, not as its word: a short one would be no target for a finger
         child: SizedBox(
+          width: double.infinity,
           height: widget.height,
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: widget.compact ? MeSpace.s1 : MeSpace.s3),

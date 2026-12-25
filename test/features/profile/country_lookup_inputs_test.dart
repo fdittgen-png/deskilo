@@ -21,6 +21,7 @@ import '../../helpers/fake_profile_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/open_my_account.dart';
 import '../../helpers/pump_app.dart';
+import '../../helpers/which_me.dart';
 
 const _identity = ValueKey('personal-info-country');
 const _address = ValueKey('address-country');
@@ -61,19 +62,19 @@ Future<FakeProfileRepository> _openAddress(WidgetTester tester, String country) 
   );
   await tester.pumpWidget(
     ProviderScope(
-      overrides: standardTestOverrides(
+      overrides: [...standardTestOverrides(
         profile: profile,
         workspace: FakeWorkspaceRepository.withWorkspace(
           featureFlags: {WorkspaceFeature.personalInfo.name: false},
         ),
-      ),
+      ), newMe()],
       child: const DeskiloApp(),
     ),
   );
   await tester.pumpAndSettle();
   await openMyAccount(tester);
   final tile = find.byKey(const ValueKey('settings-address'));
-  await tester.scrollUntilVisible(tile, 120);
+  await tester.scrollUntilVisible(tile, 120, scrollable: accountScrollable());
   await tester.pumpAndSettle();
   await tester.tap(tile);
   await tester.pumpAndSettle();

@@ -6,6 +6,7 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
@@ -51,15 +52,20 @@ Future<({GoRouter router, BuildContext context})> bootRouter(
   // owner of the one seeded workspace, as before.
   FakeAuthRepository? auth,
   FakeWorkspaceRepository? workspace,
+  // which Me the installation serves (which_me.dart): it decides the route table
+  Override? me,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
-      overrides: standardTestOverrides(
-        auth: auth,
-        workspace:
-            workspace ??
-            FakeWorkspaceRepository.withWorkspace(featureFlags: featureFlags),
-      ),
+      overrides: [
+        ...standardTestOverrides(
+          auth: auth,
+          workspace:
+              workspace ??
+              FakeWorkspaceRepository.withWorkspace(featureFlags: featureFlags),
+        ),
+        ?me,
+      ],
       child: const DeskiloApp(),
     ),
   );

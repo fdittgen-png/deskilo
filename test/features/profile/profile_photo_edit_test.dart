@@ -18,6 +18,7 @@ import '../../helpers/fake_file_drop.dart';
 import '../../helpers/fake_profile_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/open_my_account.dart';
+import '../../helpers/which_me.dart';
 
 // A 1×1 transparent PNG — enough for MemoryImage/codec to accept.
 final _png = Uint8List.fromList([
@@ -37,7 +38,7 @@ Future<void> pumpSettings(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        ...standardTestOverrides(profile: profile),
+        ...standardTestOverrides(profile: profile), newMe(),
         ...?drop?.overrides(),
         filePickerProvider.overrideWithValue(
           (XTypeGroup group) async =>

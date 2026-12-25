@@ -39,3 +39,28 @@ class PurchaseBillProblems extends StatelessWidget {
           ],
         );
 }
+
+/// Says that somebody changed the draft meanwhile, and offers to load it again; [onLoadAgain] is null while it is being saved.
+class PurchaseBillChanged extends StatelessWidget {
+  const PurchaseBillChanged({required this.onLoadAgain, super.key});
+
+  final VoidCallback? onLoadAgain;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        context.l10n.purchaseBillChanged,
+        key: const ValueKey('purchase-changed-meanwhile'),
+        style: TextStyle(color: Theme.of(context).colorScheme.error),
+      ),
+      TextButton.icon(
+        key: const ValueKey('purchase-load-again'),
+        onPressed: onLoadAgain,
+        icon: const Icon(Icons.refresh),
+        label: Text(context.l10n.purchaseBillLoadAgain),
+      ),
+    ],
+  );
+}

@@ -47,6 +47,30 @@ class BillLineEntry {
       .._savedAs = e._now;
   }
 
+  /// The line [l] of an invoice a linked business sent. Its amounts and its VAT are the seller's and no preset changes them; its
+  /// purpose and its deductible share follow the presets.
+  factory BillLineEntry.ofDelivered(PurchaseLineDraft l) => BillLineEntry()
+    ..fill(l)
+    ..isService = l.isService
+    .._sent = l
+    ..vatTouched = true;
+
+  // the line as a linked business sent it
+  PurchaseLineDraft? _sent;
+
+  /// Whether a linked business sent the line.
+  bool get isDelivered => _sent != null;
+
+  /// The VAT the seller states on a delivered line, in cents; null on any other line.
+  int? get sentTaxCents => _sent?.taxCents;
+
+  /// The line as it was sent, while its amount, its rate and its VAT still are the seller's: those are taken as they stand,
+  /// whatever the rate would come to here.
+  PurchaseLineDraft? _asSent(AppFormat format, String currency) {
+    final sent = _sent;
+    return sent != null && percent == sent.taxRatePercent && tax.text == _taxGiven && grossCents(format, currency) == sent.grossCents ? sent : null;
+  }
+
   /// The line of the order this one charges; null for a line of its own.
   PurchaseOrderLine? orderLine;
 
@@ -169,10 +193,11 @@ class BillLineEntry {
     final (rate, deductible, quantity) = (percent, _share, _quantity);
     final fits =
         printed.minor == null || cents == null || rate == null || rate == 0 || billTaxFits(grossCents: cents, percent: rate, taxCents: printed.minor!);
+    final asSent = _asSent(format, currency) != null;
     return [
       if (cents == null) BillLineProblem.gross,
-      if (withVat && rate == null) BillLineProblem.vat,
-      if (withVat && (printed.problem != null || !fits)) BillLineProblem.tax,
+      if (withVat && rate == null && !asSent) BillLineProblem.vat,
+      if (withVat && (printed.problem != null || !fits) && !asSent) BillLineProblem.tax,
       if (withVat && (deductible == null || deductible < 0 || deductible > 100)) BillLineProblem.share,
       if (item.value.itemId != null && !((quantity ?? 0) > 0)) BillLineProblem.quantity,
     ];
@@ -197,6 +222,18 @@ class BillLineEntry {
           );
     final printed = format.readAmount(tax.text, currency: currency, allowNegative: false).minor;
     if (printed != null && (rate ?? 0) > 0) line = line.withPrintedTax(printed, deductiblePct: deductible);
+    if (_asSent(format, currency)?.taxCents case final sentTax? when withVat) {
+      line = PurchaseLineDraft(
+        grossCents: cents,
+        description: line.description,
+        taxCents: sentTax,
+        taxRatePercent: rate,
+        // only the share is worked out here: the VAT is the seller's, whatever its rate
+        recoverableTaxCents: deductibleTaxOf(sentTax, deductible),
+        recognitionKind: line.recognitionKind,
+        place: place,
+      );
+    }
     final (:itemId, quantity: _, :unit) = item.value;
     return line.charging(
       item: itemId == null ? null : PurchaseItem(serviceId: itemId, quantity: _quantity ?? 0, unit: unit.trim()),

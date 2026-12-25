@@ -10,12 +10,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/which_me.dart';
 import 'me_app.dart';
 
 void main() {
   testWidgets('the app opens in the last space of the signed-in person',
       (tester) async {
-    final router = await pumpMeApp(tester, workspace: twoSpaces(serverDefault: 'ws-2'));
+    final router = await pumpMeApp(tester, workspace: twoSpaces(serverDefault: 'ws-2'), extraOverrides: [oldMe()]);
     expect(router.state.uri.path, '/reserve');
     final container = ProviderScope.containerOf(tester.element(find.byType(ShellScreen)));
     expect(container.read(currentWorkspaceProvider).value?.id, 'ws-2');
@@ -23,7 +24,7 @@ void main() {
 
   testWidgets('with no space of theirs to return to, the app opens on Me',
       (tester) async {
-    final router = await pumpMeApp(tester, workspace: twoSpaces(serverDefault: null));
+    final router = await pumpMeApp(tester, workspace: twoSpaces(serverDefault: null), extraOverrides: [oldMe()]);
     expect(router.state.uri.path, '/me');
   });
 
@@ -31,7 +32,7 @@ void main() {
       'person\'s space', (tester) async {
     final repo = twoSpaces();
     final auth = FakeAuthRepository.signedIn();
-    final router = await pumpMeApp(tester, workspace: repo, auth: auth);
+    final router = await pumpMeApp(tester, workspace: repo, auth: auth, extraOverrides: [oldMe()]);
     expect(router.state.uri.path, '/reserve');
 
     // user-1 moves to ws-2 in this session: the device remembers it.

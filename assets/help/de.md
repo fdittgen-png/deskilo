@@ -3104,6 +3104,30 @@ Ein Lieferant nimmt einen Teil einer Rechnung zurück, zum Beispiel für abgeleh
 
 **Siehe auch:** [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](help:user.money.purchases.bills) · [Eine Lieferung erfassen](help:user.money.purchases.delivery)
 
+### Eine Rechnung eines verknüpften Unternehmens
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ein verknüpftes Unternehmen, das Sie beliefert, sendet Ihnen seine Rechnung direkt. Niemand tippt sie ab: Sie sehen sie an, übernehmen sie, und sie ist ein Entwurf in Ihren Einkäufen.
+
+**Schritte**
+
+1. Die Rechnung steht unter [Was auf Sie wartet](app:/attention), mit ihrer Nummer, dem Unternehmen und dem Betrag. Mehrere stehen dort als eine Zeile. In [Einkäufe](app:/money/purchases) warten sie unter **Rechnungen verbundener Betriebe**.
+2. Tippen Sie auf die Rechnung. Die Seite ist mit den Zeilen, der MwSt. und dem Fälligkeitstag ausgefüllt, wie der Verkäufer sie nennt, und der Lieferant ist Ihr eigener Datensatz dieses Unternehmens.
+3. Lesen Sie, was oben steht: **Zu prüfen** und **Neues Konto**, wo es etwas gibt.
+4. Wählen Sie **Übernehmen**. Die Rechnung ist jetzt ein Einkaufsentwurf, und seine Seite öffnet sich. Von dort wird sie wie jede andere Rechnung zur Genehmigung eingereicht und bezahlt.
+
+**Gut zu wissen**
+
+- **Zu prüfen** nennt, worauf Sie achten sollten: Eine andere Rechnung mit dieser Nummer ist da, die Steuernummer ist nicht die erfasste, oder die Rechnung kam zweimal mit verschiedenen Konten für die Zahlung. Übernehmen können Sie die Rechnung trotzdem.
+- **Neues Konto.** Die App sagt **Neues Konto. Fragen Sie …, bevor Sie zahlen** mit dem Namen des Unternehmens, wenn Sie noch über keine Rechnung dieses Unternehmens mit diesem Konto entschieden haben. Fragen Sie auf einem Weg, den Sie schon kennen, nicht mit den Angaben auf der Rechnung. **Schreiben** sendet dem Unternehmen eine Nachricht: Die Rechnung bleibt offen, wie Sie sie verlassen haben, und **Zur Unterhaltung** bringt Sie dorthin. Der Datensatz des Lieferanten wird nicht geändert. Der Hinweis steht auch auf der Seite des Einkaufs, bis er genehmigt oder abgelehnt ist.
+- **Eine Gutschrift** öffnet sich mit der Rechnung, die sie berichtigt. Findet die App keine genehmigte Rechnung bei Ihnen, wählen Sie sie unter **Welche Rechnung berichtigt sie?**. Speichern Sie sie dann wie in [Die Gutschrift eines Lieferanten erfassen](help:user.money.purchases.credit-note).
+- **Einmal übernommen.** War jemand schneller, sagt die App es und öffnet diesen Entwurf.
+- **Ohne das Recht, Einkäufe zu erfassen** (**Lieferantenrechnungen erfassen**), können Sie die Rechnung lesen, und wer die Einkäufe verwaltet, übernimmt sie. Um sie überhaupt zu sehen, brauchen Sie **Workspace-Finanzen einsehen**.
+- Nichts wird von selbst genehmigt, gebucht oder bezahlt, und der Verkäufer erfährt nicht, was Sie mit der Rechnung tun.
+
+**Siehe auch:** [Eine Rechnung direkt an ein verknüpftes Unternehmen senden](help:user.money.invoices.linked) · [Mit einem verknüpften Unternehmen arbeiten](help:user.money.customers.link) · [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](help:user.money.purchases.bills)
+
 ### Die Kategorie einer Lieferantenrechnung
 
 **Zielgruppe:** Administrator:in · Inhaber
@@ -3649,7 +3673,7 @@ Wenn ein Kunde, ein Lieferant oder eine Lehrkraft von Ihnen ein Unternehmen ist,
 - Ein vertippter, benutzter, abgelaufener oder widerrufener Code wird mit denselben Worten abgelehnt. Eine erneute Anfrage nach einer verlorenen Antwort fragt nur einmal; nach einer Ablehnung nehmen Sie einen neuen Code.
 - Jede Seite beendet die Verknüpfung mit **Verknüpfung beenden**. Deren Angaben, das Schreiben aus dem Datensatz und die Liste des Gemieteten enden dann. Ihre Datensätze und Dokumente bleiben.
 
-**Siehe auch:** [Rechnungskunden](help:user.money.customers.billing) · [Kontozugang für einen Rechnungskunden](help:user.money.customers.access)
+**Siehe auch:** [Rechnungskunden](help:user.money.customers.billing) · [Kontozugang für einen Rechnungskunden](help:user.money.customers.access) · [Eine Rechnung eines verknüpften Unternehmens](help:user.money.purchases.linked)
 
 ### Eine Rechnung direkt an ein verknüpftes Unternehmen senden
 
@@ -3673,7 +3697,7 @@ Ihr Kunde ist ein verknüpftes Unternehmen, und Ihre Rechnung soll dort ohne Umw
 - Sie sehen, dass die Rechnung zugestellt wurde, und sonst nichts: Ob das andere Unternehmen sie gelesen, genehmigt oder bezahlt hat, sagt es Ihnen selbst.
 - Die Zeile fehlt, solange die Verknüpfung auf ihre Antwort wartet, und bei einem Kunden, der mit mehr als einem Unternehmen verknüpft ist. Eine stornierte Rechnung kann nicht gesendet werden.
 
-**Siehe auch:** [Mit einem verknüpften Unternehmen arbeiten](help:user.money.customers.link) · [Eine Kundenrechnung ohne Monat](help:user.money.invoices.standalone)
+**Siehe auch:** [Mit einem verknüpften Unternehmen arbeiten](help:user.money.customers.link) · [Eine Kundenrechnung ohne Monat](help:user.money.invoices.standalone) · [Eine Rechnung eines verknüpften Unternehmens](help:user.money.purchases.linked)
 
 ### Eine Kundenrechnung ohne Monat
 
@@ -8356,7 +8380,7 @@ Sie stellen einem Mitglied einen Monat in Rechnung.
 
 Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen, was es einbringt und was es kostet.
 
-<!-- image: user-invoicing-project-desk -->
+![](assets/help/images/user-invoicing-project-desk.de.b74cb7135.jpg)
 
 **Schritte**
 
@@ -8368,7 +8392,7 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 
 - **Die Seite eines Projekts hat drei Tabs.** **Übersicht**: wo das Projekt steht. **Arbeit**: alles Erfasste, mit den Schaltflächen zum Hinzufügen. **Team**: der Kunde, wer das Projekt leitet, und die Partner. Auf einem breiten Bildschirm öffnet sich die Seite neben der Liste.
 
-<!-- image: user-invoicing-project-overview -->
+![](assets/help/images/user-invoicing-project-overview.de.b74cb7135.jpg)
 
 - **Was die fünf Zahlen bedeuten.** **Zeit**: bis heute gearbeitet, gemessen an **Geplante Stunden**. **Budget**: abrechenbar, auf einem Entwurf oder berechnet, gemessen an **Budget ohne MwSt.** **Zu berechnen**: was Sie jetzt abrechnen können. **Unbezahlt**: berechnet und nicht bezahlt, mit MwSt.; alle anderen sind ohne. **Marge**: der Umsatz abzüglich der Kosten.
 - Kosten und Marge sieht nur, wer das Recht **Lieferantenrechnungen erfassen** hat. Wurden Kosten mit MwSt. eingegeben, steht statt der Marge **Unbekannt**.
@@ -8382,7 +8406,7 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 - Der **Beginn** ist heute, bis Sie ihn ändern. Geben Sie das **Ende** oder eine **Dauer** in Tagen, Wochen oder Monaten an: Es gilt, was Sie zuletzt eingegeben haben, und das andere wird daraus berechnet. Ein neuer Beginn lässt das Ende stehen.
 - **Mehr** im Formular enthält die Kategorie, die **Leitung** (ein aktives Mitglied, sobald es mehrere gibt) und, mit dem Recht **Lieferantenrechnungen erfassen**, das **Kostenbudget**. Berechnet das Unternehmen MwSt., stehen dort zwei weitere Felder: die **Art der Leistung**, von der abhängt, in welchem Land bei Kunden im Ausland die Mehrwertsteuer anfällt, und der **Steuersatz** der Rechnungsentwürfe.
 
-<!-- image: user-invoicing-project-more -->
+![](assets/help/images/user-invoicing-project-more.de.b74cb7135.jpg)
 
 - **Neue Kategorie** unter **Mehr** legt eine Kategorie an, für alle, die die Einstellungen des Unternehmens ändern dürfen. Um später eine hinzuzufügen oder umzubenennen, öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Leistungskategorien**. Ein früheres Projekt behält seine eigenen Worte, bis Sie eine Kategorie wählen.
 - Um ein Projekt zu ändern, tippen Sie in der Übersicht auf **Projekt bearbeiten**. Wird die Änderung abgelehnt, etwa weil ein neuer Zeitraum erfasste Arbeit außerhalb ließe, nennt das Formular den Grund und behält Ihre Eingaben.

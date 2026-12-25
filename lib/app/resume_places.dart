@@ -37,6 +37,9 @@ import 'route_classes.dart';
 
 part 'resume_places.g.dart';
 
+/// Where somebody waits until the business admits them.
+const String _waitingRoom = '/pending';
+
 bool _owns(ResumePlaces places, PersonalContext person) => places.belongsTo(
   issuer: person.identity.issuer,
   subject: person.identity.subject,
@@ -81,6 +84,9 @@ class StartPlace {
 
   const StartPlace.at(String this.location, {this.personal}) : pending = false;
 
+  /// The business left last, on the person's start page there.
+  const StartPlace.startPage({this.personal}) : pending = false, location = null;
+
   final bool pending;
   final String? location;
   final String? personal;
@@ -117,6 +123,8 @@ StartPlace startPlace(Ref ref) {
     true => switch (ref.watch(opensOnSummaryProvider)) {
       null => StartPlace.waiting,
       true => StartPlace.at(Routes.businesses, personal: places.personal),
+      // Admitted since they waited there: the waiting room is closed to them, the business is open.
+      false when last.location == _waitingRoom => StartPlace.startPage(personal: places.personal),
       false => StartPlace.at(last.location, personal: places.personal),
     },
   };
@@ -181,6 +189,9 @@ class ResumeKeeper {
   ResumePlaces? _places;
   String? _written;
 
+  /// Where the person stands, as the router told last; null before it told anything.
+  Uri? get at => _at;
+
   /// Whether this process's start was decided.
   bool get started => _started;
 
@@ -223,6 +234,25 @@ class ResumeKeeper {
       _start(start);
     }
     _keep();
+  }
+
+  /// Whether the start sent the person to the place they left, and they have not arrived there yet.
+  bool _onTheWay = false;
+
+  /// The place a start from [requested] goes to, or null to stay.
+  String? startFrom(Uri requested) {
+    if (_started || !_isLanding(requested)) return null;
+    final to = _ref.read(startPlaceProvider).location;
+    if (to == null || to == '$requested') return null;
+    _onTheWay = true;
+    return to;
+  }
+
+  /// The page asked for does not open for this person. Where that is the place they left, the start is spent: offered
+  /// again it would refuse them again, without end.
+  void turnedAway() {
+    if (_started || !_onTheWay) return;
+    _start(StartPlace.startPage(personal: _ref.read(startPlaceProvider).personal));
   }
 
   void _settled(StartPlace start) {
@@ -317,10 +347,4 @@ ResumeKeeper resumeKeeper(Ref ref) {
 }
 
 /// The location the app opens on goes where the account was last, once.
-String? startRedirect(Ref ref, Uri requested) {
-  if (ref.read(resumeKeeperProvider).started || !_isLanding(requested)) {
-    return null;
-  }
-  final to = ref.read(startPlaceProvider).location;
-  return to == null || to == '$requested' ? null : to;
-}
+String? startRedirect(Ref ref, Uri requested) => ref.read(resumeKeeperProvider).startFrom(requested);
