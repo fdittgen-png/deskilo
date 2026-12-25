@@ -9,6 +9,7 @@ AS $function$
 declare
   v_hash text := encode(sha256(convert_to(p_xml, 'UTF8')), 'hex');
   v_linked public.einvoice_inbox;
+  v_agrees boolean := true;
 begin
   if not public.feature_effective(p_workspace_id, 'einvoiceCustomerDelivery') then
     raise exception 'e-invoicing is switched off in this space' using errcode = 'DKI14', detail = 'feature_off';
@@ -31,6 +32,12 @@ begin
    where e.source_xml is null and public.einvoice_inbox_same_content(e, p_parsed)
      and public.supplier_record_has_tax_number(p_workspace_id, e.supplier_id, p_parsed ->> 'supplier_vat_id')
    order by e.id limit 1;
+  if v_linked.id is not null then
+    -- a decision taken at this moment is waited for
+    select i.* into v_linked from public.einvoice_inbox i where i.id = v_linked.id for update;
+    v_agrees := public.einvoice_file_agrees_on_account(p_xml, v_linked.pay_to);
+    if v_linked.status = 'rejected' or v_linked.status = 'matched' and not v_agrees then v_linked := null; end if;
+  end if;
   if p_compare then
     outcome := public.einvoice_aside_reason(p_workspace_id, p_parsed);
     -- here already as the linked business's own delivery: this file is its original
@@ -38,9 +45,9 @@ begin
   end if;
   outcome := 'stored';
   if v_linked.id is not null then
-    -- an entry that is decided gains its original and nothing else
+    -- a matched entry gains its original and nothing else
     update public.einvoice_inbox set syntax = p_syntax, source_xml = p_xml, document_hash = v_hash,
-           check_reasons = case when status = 'received' and not public.einvoice_file_names_account(p_xml, pay_to)
+           check_reasons = case when status = 'received' and not v_agrees
                                 then array_append(check_reasons, 'pay_to') else check_reasons end
      where id = v_linked.id;
     inbox_id := v_linked.id;
@@ -55,7 +62,9 @@ begin
      p_parsed ->> 'currency', p_parsed ->> 'supplier_name', coalesce(p_parsed ->> 'supplier_vat_id', ''),
      coalesce(p_parsed ->> 'supplier_endpoint', ''), (p_parsed ->> 'net_cents')::bigint,
      (p_parsed ->> 'tax_cents')::bigint, (p_parsed ->> 'gross_cents')::bigint,
-     case when exists (select 1 from public.einvoice_inbox_same_number(p_workspace_id, p_parsed, null)) then '{same_number}'::text[] else '{}' end)
+     array_remove(array[
+       case when exists (select 1 from public.einvoice_inbox_same_number(p_workspace_id, p_parsed, null)) then 'same_number' end,
+       case when not v_agrees then 'pay_to' end], null))
   returning id into inbox_id;
   perform public.supplier_link_source('einvoice_inbox', inbox_id);
 end;

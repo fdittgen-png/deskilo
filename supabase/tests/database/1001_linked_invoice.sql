@@ -3,7 +3,7 @@
 -- hears only that it was delivered. Without the link both ways, or without purchases at the buyer, nothing is written. A
 -- file of the same invoice and the delivery make one entry in either order. Rolled back.
 begin;
-select plan(63);
+select plan(73);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8001-%s', lpad(n::text, 12, '0'))::uuid
@@ -32,10 +32,26 @@ $f$;
 create or replace function pg_temp.entry(p_number text) returns public.einvoice_inbox language sql as $f$
   select i.* from public.einvoice_inbox i where i.workspace_id = pg_temp.u(102) and i.invoice_number = p_number order by i.origin, i.gross_cents limit 1
 $f$;
+-- a file with this note, and this account to pay to in its own element ('' for none)
+create or replace function pg_temp.file(p_note text, p_iban text) returns text language sql as $f$
+  select '<?xml version="1.0" encoding="UTF-8"?><Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"'
+    || ' xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"'
+    || ' xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"><cbc:Note>' || p_note || '</cbc:Note>'
+    || case when p_iban = '' then '' else '<cac:PaymentMeans><cac:PayeeFinancialAccount><cbc:ID>' || p_iban
+         || '</cbc:ID></cac:PayeeFinancialAccount></cac:PaymentMeans>' end || '</Invoice>'
+$f$;
+-- the entry of that number that came as a file is matched with an expense of the buyer
+create or replace function pg_temp.match(p_number text, p_event int) returns text language plpgsql as $f$
+begin
+  insert into public.events (id, workspace_id, type, action, actor_member_id, subject_member_id, payload, status)
+  values (pg_temp.u(p_event), pg_temp.u(102), 'expense', 'created', pg_temp.u(202), pg_temp.u(202),
+          '{"amount_cents": 12000, "category": "other", "note": "bill"}', 'pending');
+  return pg_temp.as_user(2, format('select public.match_einvoice(%L, %L)::text', (select id from pg_temp.entry(p_number)), pg_temp.u(p_event)));
+end $f$;
 -- the buyer uploads a file of an invoice of the seller
 create or replace function pg_temp.upload(p_number text, p_net int, p_tax int, p_vat text default 'DE123456789',
   p_iban text default 'DE89 3704 0044 0532 0130 00') returns text language sql as $f$
-  select pg_temp.as_user(2, format('select public.ingest_einvoice(%L, ''ubl'', %L, %L)::text', pg_temp.u(102), '<ubl>' || p_number || p_net || '<iban>' || p_iban || '</iban></ubl>',
+  select pg_temp.as_user(2, format('select public.ingest_einvoice(%L, ''ubl'', %L, %L)::text', pg_temp.u(102), pg_temp.file(p_number || p_net, p_iban),
     jsonb_build_object('number', p_number, 'issue_date', '2026-12-01', 'currency', 'EUR', 'supplier_name', 'Coworkonti GmbH',
       'supplier_vat_id', p_vat, 'net_cents', p_net, 'tax_cents', p_tax, 'gross_cents', p_net + p_tax)))
 $f$;
@@ -113,7 +129,9 @@ do $do$ begin
   perform pg_temp.issue(609, 'F-106', '{10000}', '{20}');
   perform pg_temp.issue(610, 'G-1', '{10000}', '{20}', 301, null, 'DE222222222');
   perform pg_temp.issue(611, 'G-2', '{10000}', '{20}', 301, null, 'DE222222222');
-  perform pg_temp.issue(n, 'G-' || n - 609, '{10000}', '{20}') from generate_series(612, 618) n;
+  perform pg_temp.issue(n, 'G-' || n - 609, '{10000}', '{20}') from generate_series(612, 620) n where n <> 619;
+  perform pg_temp.issue(621, 'G-12', '{10000}', '{20}');
+  perform pg_temp.issue(619, 'G-10', '{10000}', '{20}', 301, null, 'DE222222222');
 end $do$;
 
 -- who may
@@ -217,13 +235,45 @@ do $do$ begin
   perform set_config('t.b', pg_temp.whole('G-3', 'file'), false);
 end $do$;
 select is(pg_temp.deliver(1, 612, 722), '{"state": "delivered"}', 'the invoice of an entry that is decided is delivered');
-select is(pg_temp.whole('G-3', 'file') || pg_temp.entries('G-3'), current_setting('t.b') || 'file 401 {}', 'and changes nothing of it');
+select is(pg_temp.whole('G-3', 'file'), current_setting('t.b'), 'and changes nothing of it');
+select is(pg_temp.entries('G-3'), 'file 401 {} | linked 401 {same_number}', 'a rejected file: the invoice is an entry of its own, to be checked');
+do $do$ begin
+  perform pg_temp.upload('G-8', 10000, 2000, 'DE123456789', 'DE02 1203 0000 0000 2020 51'), pg_temp.upload('G-9', 10000, 2000), pg_temp.upload('G-10', 10000, 2000);
+end $do$;
+select is(pg_temp.match('G-8', 801) || pg_temp.match('G-9', 802) || pg_temp.match('G-10', 803), '', 'three files are matched');
+do $do$ begin perform set_config('t.b', pg_temp.whole('G-8', 'file') || pg_temp.whole('G-9', 'file') || pg_temp.whole('G-10', 'file'), false); end $do$;
+select is(pg_temp.deliver(1, 617, 727) || pg_temp.deliver(1, 618, 728) || pg_temp.deliver(1, 619, 729),
+          repeat('{"state": "delivered"}', 3), 'the seller hears the same of all three');
+select is(pg_temp.whole('G-8', 'file') || pg_temp.whole('G-9', 'file') || pg_temp.whole('G-10', 'file'), current_setting('t.b'), 'none of them changes');
+select is(pg_temp.entries('G-8'), 'file 401 {} | linked 401 {same_number,pay_to}', 'matched with another account: an entry of its own, to be checked');
+select is(pg_temp.entries('G-9'), 'file 401 {}', 'matched and agreeing: no new entry');
+select is(pg_temp.entries('G-10'), 'file 401 {} | linked 401 {same_number,tax_number}', 'matched with another tax number: an entry of its own, to be checked');
 do $do$ begin perform pg_temp.upload('G-4', 10000, 2000, 'DE123456789', 'DE02 1203 0000 0000 2020 51'), pg_temp.deliver(1, 613, 723); end $do$;
 select is((select row(e.pay_to, e.check_reasons, e.source_invoice_id is not null)::text from pg_temp.entry('G-4') e), '(,{pay_to},t)',
           'another account than in the file is a mark, and the file stays the evidence');
 do $do$ begin perform pg_temp.deliver(1, 614, 724), pg_temp.upload('G-5', 10000, 2000, 'DE123456789', 'DE02 1203 0000 0000 2020 51'); end $do$;
 select is((select row(e.pay_to ->> 'iban', e.check_reasons, e.source_xml is not null)::text from pg_temp.entry('G-5') e), '(DE89370400440532013000,{pay_to},t)',
           'in the other order too');
+
+do $do$ begin
+  perform pg_temp.as_user(2, format('select public.ingest_einvoice(%L, ''ubl'', %L, %L)::text', pg_temp.u(102),
+    pg_temp.file('formerly DE89370400440532013000', 'DE02 1203 0000 0000 2020 51'),
+    '{"number": "G-11", "issue_date": "2026-12-01", "currency": "EUR", "supplier_name": "C", "supplier_vat_id": "DE123456789", "net_cents": 10000, "tax_cents": 2000, "gross_cents": 12000}'));
+  perform pg_temp.deliver(1, 620, 730);
+end $do$;
+select is(pg_temp.entries('G-11'), 'file 401 {pay_to}', 'the account in a note of the file is not the account to pay to');
+select is(array[public.einvoice_file_agrees_on_account(pg_temp.file('a', ''), '{}'), public.einvoice_file_agrees_on_account(pg_temp.file('a', ''), '{"iban": "DE1"}'),
+                public.einvoice_file_agrees_on_account(pg_temp.file('a', 'de 1'), '{"iban": "DE1", "qr_iban": "DE2"}'),
+                public.einvoice_file_agrees_on_account(pg_temp.file('a', 'DE1'), '{}'), public.einvoice_file_agrees_on_account('no xml', '{}'),
+                public.einvoice_file_agrees_on_account('<r:I xmlns:r="urn:r"><r:PayeePartyCreditorFinancialAccount><r:IBANID>DE1</r:IBANID></r:PayeePartyCreditorFinancialAccount><r:PayeePartyCreditorFinancialAccount><r:ProprietaryID>77</r:ProprietaryID></r:PayeePartyCreditorFinancialAccount></r:I>', '{"iban": "DE1"}')],
+          array[true, false, true, false, false, false], 'the accounts agree when neither names one, or the invoice has every one the file names');
+
+do $do$ begin
+  perform pg_temp.deliver(1, 621, 731), pg_temp.as_user(2, format('select public.reject_einvoice(%L, ''twice'')::text', (select id from pg_temp.entry('G-12'))));
+  perform set_config('t.b', pg_temp.whole('G-12', 'linked'), false), set_config('t.a', pg_temp.upload('G-12', 10000, 2000), false);
+end $do$;
+select is(pg_temp.entries('G-12') || pg_temp.whole('G-12', 'linked'), 'file 401 {same_number} | linked 401 {}' || current_setting('t.b'),
+          'a rejected delivery stays as it is, and the file is an entry of its own');
 
 -- a supplier record without a tax identifier proves nothing
 do $do$ begin
