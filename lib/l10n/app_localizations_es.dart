@@ -12231,6 +12231,26 @@ class AppLocalizationsEs extends AppLocalizations {
   String get countryNameUS => 'Estados Unidos';
 
   @override
+  String countrySummaryInvoicesOnly(String country) {
+    return '$country: las facturas están listas aquí. Pregunte a su asesor fiscal por la declaración de IVA y las facturas electrónicas; la aplicación todavía no prepara ninguna de las dos para este país.';
+  }
+
+  @override
+  String countrySummaryNoVatReturn(String country) {
+    return '$country: las facturas y las facturas electrónicas están listas aquí. No hay declaración de IVA.';
+  }
+
+  @override
+  String countrySummaryOwnReturn(String country) {
+    return '$country: las facturas y las facturas electrónicas están listas aquí. La declaración de IVA la rellena usted en el sitio web de la administración tributaria.';
+  }
+
+  @override
+  String countrySummaryReady(String country) {
+    return '$country: las facturas, las facturas electrónicas y la declaración de IVA están listas aquí. La declaración la presenta usted ante la administración tributaria.';
+  }
+
+  @override
   String countryUnknownRecovery(String code) {
     return 'El país de este espacio ($code) no figura en la lista de la aplicación. No se ofrecen los datos que dependen de él: elija el país en los ajustes del espacio.';
   }

@@ -18331,6 +18331,30 @@ abstract class AppLocalizations {
   /// **'United States'**
   String get countryNameUS;
 
+  /// The one sentence beside a country being chosen (setup, Add house): the app does only the invoices. The placeholder is the country's name, first and with a colon so that no article is needed
+  ///
+  /// In en, this message translates to:
+  /// **'{country}: invoices are ready here. Ask your tax adviser about the VAT return and e-invoices; the app writes neither for this country yet.'**
+  String countrySummaryInvoicesOnly(String country);
+
+  /// The one sentence beside a country being chosen (setup, Add house): the app does the e-invoice and the country has no VAT return. The placeholder is the country's name, first and with a colon so that no article is needed
+  ///
+  /// In en, this message translates to:
+  /// **'{country}: invoices and e-invoices are ready here. There is no VAT return.'**
+  String countrySummaryNoVatReturn(String country);
+
+  /// The one sentence beside a country being chosen (setup, Add house): the app does the e-invoice, the VAT return is filled in on the official site. The placeholder is the country's name, first and with a colon so that no article is needed
+  ///
+  /// In en, this message translates to:
+  /// **'{country}: invoices and e-invoices are ready here. You fill in the VAT return on the tax office\'s own site.'**
+  String countrySummaryOwnReturn(String country);
+
+  /// The one sentence beside a country being chosen (setup, Add house): the app does the VAT return and the e-invoice. The placeholder is the country's name, first and with a colon so that no article is needed
+  ///
+  /// In en, this message translates to:
+  /// **'{country}: invoices, e-invoices and the VAT return are ready here. You send the return to the tax office yourself.'**
+  String countrySummaryReady(String country);
+
   /// #5115 a setting that depends on the workspace's country, whose stored code the app does not list; code is the stored value as is
   ///
   /// In en, this message translates to:

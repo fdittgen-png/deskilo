@@ -1,5 +1,41 @@
 {
   "@@locale": "it",
+  "countrySummaryReady": "{country}: le fatture, le fatture elettroniche e la dichiarazione IVA sono pronte qui. La dichiarazione la presenta Lei all'amministrazione fiscale.",
+  "@countrySummaryReady": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does the VAT return and the e-invoice. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countrySummaryOwnReturn": "{country}: le fatture e le fatture elettroniche sono pronte qui. La dichiarazione IVA la compila Lei sul sito dell'amministrazione fiscale.",
+  "@countrySummaryOwnReturn": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does the e-invoice, the VAT return is filled in on the official site. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countrySummaryNoVatReturn": "{country}: le fatture e le fatture elettroniche sono pronte qui. Non c'è una dichiarazione IVA.",
+  "@countrySummaryNoVatReturn": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does the e-invoice and the country has no VAT return. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countrySummaryInvoicesOnly": "{country}: le fatture sono pronte qui. Chieda al Suo consulente fiscale della dichiarazione IVA e delle fatture elettroniche; per questo paese l'app non prepara ancora né l'una né le altre.",
+  "@countrySummaryInvoicesOnly": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does only the invoices. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
   "coverageVatFilingNotApplicable": "File della dichiarazione IVA: non applicabile. {country} tassa le vendite, non il valore aggiunto: nessun file di dichiarazione IVA si applica.",
   "@coverageVatFilingNotApplicable": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country taxes sales, not value added. the placeholder is the country code",

@@ -6333,6 +6333,42 @@
     "description": "#711 - globalization"
   },
   "countryNameUS": "Vereinigte Staaten",
+  "countrySummaryInvoicesOnly": "{country}: Rechnungen sind hier bereit. Fragen Sie Ihre Steuerberatung nach der Umsatzsteuererklärung und den E-Rechnungen; beides erstellt die App für dieses Land noch nicht.",
+  "@countrySummaryInvoicesOnly": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does only the invoices. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countrySummaryNoVatReturn": "{country}: Rechnungen und E-Rechnungen sind hier bereit. Eine Umsatzsteuererklärung gibt es nicht.",
+  "@countrySummaryNoVatReturn": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does the e-invoice and the country has no VAT return. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countrySummaryOwnReturn": "{country}: Rechnungen und E-Rechnungen sind hier bereit. Die Umsatzsteuererklärung füllen Sie auf der Website des Finanzamts aus.",
+  "@countrySummaryOwnReturn": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does the e-invoice, the VAT return is filled in on the official site. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countrySummaryReady": "{country}: Rechnungen, E-Rechnungen und die Umsatzsteuererklärung sind hier bereit. Die Erklärung reichen Sie selbst beim Finanzamt ein.",
+  "@countrySummaryReady": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does the VAT return and the e-invoice. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
   "countryUnknownRecovery": "Das Land dieses Workspace ({code}) steht nicht in der Liste der App. Die davon abhängigen Angaben werden nicht angeboten: Bitte wählen Sie das Land in den Workspace-Einstellungen.",
   "countryUnsupportedRecovery": "Das Land dieses Workspace ({code}) erfordert eine neuere Version der App. Die davon abhängigen Angaben werden nicht angeboten: Bitte aktualisieren Sie die App.",
   "courseAsk": "Kursreihe anfragen",

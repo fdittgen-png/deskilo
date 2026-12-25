@@ -12155,6 +12155,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get countryNameUS => 'United States';
 
   @override
+  String countrySummaryInvoicesOnly(String country) {
+    return '$country: invoices are ready here. Ask your tax adviser about the VAT return and e-invoices; the app writes neither for this country yet.';
+  }
+
+  @override
+  String countrySummaryNoVatReturn(String country) {
+    return '$country: invoices and e-invoices are ready here. There is no VAT return.';
+  }
+
+  @override
+  String countrySummaryOwnReturn(String country) {
+    return '$country: invoices and e-invoices are ready here. You fill in the VAT return on the tax office\'s own site.';
+  }
+
+  @override
+  String countrySummaryReady(String country) {
+    return '$country: invoices, e-invoices and the VAT return are ready here. You send the return to the tax office yourself.';
+  }
+
+  @override
   String countryUnknownRecovery(String code) {
     return 'This workspace\'s country ($code) is not in this app\'s list. The details that depend on it are not offered: choose the country in the workspace settings.';
   }

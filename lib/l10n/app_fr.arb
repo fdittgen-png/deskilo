@@ -6333,6 +6333,42 @@
     "description": "#711 - globalization"
   },
   "countryNameUS": "États-Unis",
+  "countrySummaryInvoicesOnly": "{country} : les factures sont prêtes ici. Interrogez votre conseiller fiscal sur la déclaration de TVA et les factures électroniques ; l'application n'établit encore ni l'une ni les autres pour ce pays.",
+  "@countrySummaryInvoicesOnly": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does only the invoices. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countrySummaryNoVatReturn": "{country} : les factures et les factures électroniques sont prêtes ici. Il n'y a pas de déclaration de TVA.",
+  "@countrySummaryNoVatReturn": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does the e-invoice and the country has no VAT return. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countrySummaryOwnReturn": "{country} : les factures et les factures électroniques sont prêtes ici. Vous remplissez la déclaration de TVA sur le site de l'administration fiscale.",
+  "@countrySummaryOwnReturn": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does the e-invoice, the VAT return is filled in on the official site. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countrySummaryReady": "{country} : les factures, les factures électroniques et la déclaration de TVA sont prêtes ici. Vous déposez vous-même la déclaration auprès de l'administration fiscale.",
+  "@countrySummaryReady": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does the VAT return and the e-invoice. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
   "countryUnknownRecovery": "Le pays de cet espace ({code}) ne figure pas dans la liste de l'application. Les informations qui en dépendent ne sont pas proposées : choisissez le pays dans les réglages de l'espace.",
   "countryUnsupportedRecovery": "Le pays de cet espace ({code}) demande une version plus récente de l'application. Les informations qui en dépendent ne sont pas proposées : veuillez mettre l'application à jour.",
   "courseAsk": "Demander le cycle",

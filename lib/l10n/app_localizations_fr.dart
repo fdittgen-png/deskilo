@@ -12283,6 +12283,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get countryNameUS => 'États-Unis';
 
   @override
+  String countrySummaryInvoicesOnly(String country) {
+    return '$country : les factures sont prêtes ici. Interrogez votre conseiller fiscal sur la déclaration de TVA et les factures électroniques ; l\'application n\'établit encore ni l\'une ni les autres pour ce pays.';
+  }
+
+  @override
+  String countrySummaryNoVatReturn(String country) {
+    return '$country : les factures et les factures électroniques sont prêtes ici. Il n\'y a pas de déclaration de TVA.';
+  }
+
+  @override
+  String countrySummaryOwnReturn(String country) {
+    return '$country : les factures et les factures électroniques sont prêtes ici. Vous remplissez la déclaration de TVA sur le site de l\'administration fiscale.';
+  }
+
+  @override
+  String countrySummaryReady(String country) {
+    return '$country : les factures, les factures électroniques et la déclaration de TVA sont prêtes ici. Vous déposez vous-même la déclaration auprès de l\'administration fiscale.';
+  }
+
+  @override
   String countryUnknownRecovery(String code) {
     return 'Le pays de cet espace ($code) ne figure pas dans la liste de l\'application. Les informations qui en dépendent ne sont pas proposées : choisissez le pays dans les réglages de l\'espace.';
   }

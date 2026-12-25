@@ -147,6 +147,20 @@ class CoverageNotice extends StatelessWidget {
   }
 }
 
+/// [country]'s coverage in this build, over the workspace's own tax reference resolved to today; null for no country, or
+/// while that reference is not ready, so that nobody shows a cell computed on a guessed one. Watched, so the caller
+/// draws again once the reference is there.
+CountryCoverage? watchCountryCoverage(
+  WidgetRef ref,
+  String country, {
+  CoverageEvidence evidence = const CoverageEvidence(),
+}) {
+  final reference = ref.watch(readyWorkspaceContextProvider)?.taxReference.set;
+  if (reference == null || country.trim().isEmpty) return null;
+  final day = ref.watch(clockProvider).now().toIso8601String().substring(0, 10);
+  return installedCountryCoverage(country, reference.on(day), evidence: evidence);
+}
+
 /// The cells of [operations] for [country] in this build, over the workspace's own tax reference resolved to today:
 /// what setup, Add house and the connector settings show beside the choice they ask for. Draws nothing while that
 /// reference is not ready, or for no country, rather than a cell computed on a guessed reference.
@@ -164,24 +178,8 @@ class CountryCoverageNotices extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // The workspace's own reference, watched so the notices appear once its context is ready.
-    final reference = ref
-        .watch(readyWorkspaceContextProvider)
-        ?.taxReference
-        .set;
-    if (reference == null || country.trim().isEmpty || operations.isEmpty) {
-      return const SizedBox.shrink();
-    }
-    final day = ref
-        .watch(clockProvider)
-        .now()
-        .toIso8601String()
-        .substring(0, 10);
-    final coverage = installedCountryCoverage(
-      country,
-      reference.on(day),
-      evidence: evidence,
-    );
+    final coverage = watchCountryCoverage(ref, country, evidence: evidence);
+    if (coverage == null || operations.isEmpty) return const SizedBox.shrink();
     return Column(
       key: ValueKey('coverage-notices-${coverage.country}'),
       crossAxisAlignment: CrossAxisAlignment.stretch,

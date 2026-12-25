@@ -12273,6 +12273,26 @@ class AppLocalizationsDe extends AppLocalizations {
   String get countryNameUS => 'Vereinigte Staaten';
 
   @override
+  String countrySummaryInvoicesOnly(String country) {
+    return '$country: Rechnungen sind hier bereit. Fragen Sie Ihre Steuerberatung nach der Umsatzsteuererklärung und den E-Rechnungen; beides erstellt die App für dieses Land noch nicht.';
+  }
+
+  @override
+  String countrySummaryNoVatReturn(String country) {
+    return '$country: Rechnungen und E-Rechnungen sind hier bereit. Eine Umsatzsteuererklärung gibt es nicht.';
+  }
+
+  @override
+  String countrySummaryOwnReturn(String country) {
+    return '$country: Rechnungen und E-Rechnungen sind hier bereit. Die Umsatzsteuererklärung füllen Sie auf der Website des Finanzamts aus.';
+  }
+
+  @override
+  String countrySummaryReady(String country) {
+    return '$country: Rechnungen, E-Rechnungen und die Umsatzsteuererklärung sind hier bereit. Die Erklärung reichen Sie selbst beim Finanzamt ein.';
+  }
+
+  @override
   String countryUnknownRecovery(String code) {
     return 'Das Land dieses Workspace ($code) steht nicht in der Liste der App. Die davon abhängigen Angaben werden nicht angeboten: Bitte wählen Sie das Land in den Workspace-Einstellungen.';
   }
