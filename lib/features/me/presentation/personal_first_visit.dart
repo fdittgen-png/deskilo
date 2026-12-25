@@ -23,7 +23,6 @@ import '../../../core/ui/me_kit/me_says.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../directory/providers/messenger_providers.dart';
-import '../../money/providers/finance_overview_provider.dart';
 import '../../profile/domain/profile.dart';
 import '../../profile/providers/profile_providers.dart';
 import '../../workspace/domain/workspace.dart';
@@ -70,17 +69,18 @@ bool _placeKnown(WidgetRef ref, PersonalWorkspaceRefs? refs) =>
 
 /// Whether a source of the first-visit decision gave a failure instead of an answer: its section says so and tries again.
 bool _sourceFailed(WidgetRef ref, NextCommitment? next) {
+  final finances = financesAnswer(ref);
   final answers = <AsyncValue<Object?>>[
     ref.watch(personalWorkspaceRefsProvider),
     ref.watch(myWorkspacesProvider),
     ref.watch(myReservationsWindowControllerProvider),
-    ref.watch(financeOverviewProvider),
+    finances.read,
     ref.watch(messengerInboxProvider),
   ];
-  final documents = ref.watch(financeOverviewProvider).value;
+  // #4414 kept: a first-visit fact; the section of the source shows the failed read
   return answers.any((a) => a.hasError && !a.hasValue) ||
       (next?.failed.isNotEmpty ?? false) ||
-      (documents != null && documents.notAnswered.isNotEmpty && !documents.stillReading);
+      finances.missing;
 }
 
 /// What the spaces say: the place fact (a place, or a pending request) and
