@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/l10n/language_words.dart';
 import '../../../../core/navigation/page_spec.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
@@ -189,11 +190,11 @@ class _ReportTemplateEditorState extends ConsumerState<ReportTemplateEditor>
     // #3742 — the reminder kinds come from the business's own rules: until
     // they are read the editor waits, or says they could not be, with Try
     // again; it never throws.
-    if (ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.dunning)) {
-      if (readsStandIn(ref, [dunningRulesProvider]) case final standIn?) {
-        return standIn;
-      }
-    }
+    // The designs are written in every language of the app, so all of them
+    // are here before it opens.
+    final dunning = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.dunning);
+    final standIn = readsStandIn(ref, [everyLanguageWordsProvider, if (dunning) dunningRulesProvider]);
+    if (standIn != null) return standIn;
     editorOpen();
     final content = _content(context);
     if (!widget.asPage) {

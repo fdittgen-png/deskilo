@@ -10,10 +10,10 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' as date_text;
 import 'package:meta/meta.dart';
-import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import 'work_hours.dart';
+import 'zone_database.dart';
 
 /// The workspace's calendar cannot be built from what its installation
 /// holds: an unknown zone name, for instance. A configuration failure,
@@ -82,14 +82,9 @@ class CalendarClosure {
   );
 }
 
-bool _tzReady = false;
-
 /// The IANA [name] as a location, or the typed failure.
 tz.Location _workspaceLocation(String name) {
-  if (!_tzReady) {
-    tzdata.initializeTimeZones();
-    _tzReady = true;
-  }
+  loadTimeZones();
   final trimmed = name.trim();
   if (trimmed.isEmpty) {
     throw const WorkspaceCalendarUnavailable('the workspace has no time zone');

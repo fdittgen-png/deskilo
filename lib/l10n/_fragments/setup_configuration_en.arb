@@ -147,27 +147,67 @@
       }
     }
   },
-  "businessExampleApproveBookings": "For example: a member asks for Thursday's meeting room and the manager confirms it.",
+  "businessExampleApproveBookings": "For example: somebody asks for Thursday at 10:00 and the manager confirms it.",
   "@businessExampleApproveBookings": {
     "description": "#3283 a business example under the setup question approve_bookings."
   },
-  "businessExampleSeveralRoomsOrSites": "For example: an open space, two meeting rooms and a second address across town.",
+  "businessExampleSeveralRoomsOrSites": "For example: an open space and two meeting rooms.",
   "@businessExampleSeveralRoomsOrSites": {
     "description": "#3283 a business example under the setup question several_rooms_or_sites."
   },
-  "businessExamplePublicPage": "For example: someone looking for a desk nearby finds your page and writes to you.",
+  "businessExamplePublicPage": "For example: somebody nearby finds your page and writes to you.",
   "@businessExamplePublicPage": {
     "description": "#3283 a business example under the setup question public_page."
+  },
+  "businessExampleBooksPlaces": "For example: a member takes desk A3 for Thursday morning.",
+  "@businessExampleBooksPlaces": {
+    "description": "The example under the setup question 'books_places'; it holds for every kind of business that is asked it."
+  },
+  "businessExampleGivesSessions": "For example: a yoga class on Tuesday at 18:00 or a haircut on Friday at 10:00.",
+  "@businessExampleGivesSessions": {
+    "description": "The example under the setup question 'gives_sessions'; it holds for every kind of business that is asked it."
+  },
+  "businessExampleSellsAtCounter": "For example: a customer pays for a coffee and takes the receipt.",
+  "@businessExampleSellsAtCounter": {
+    "description": "The example under the setup question 'sells_at_counter'; it holds for every kind of business that is asked it."
+  },
+  "businessExampleMakesQuotes": "For example: a customer asks what the work costs before they say yes.",
+  "@businessExampleMakesQuotes": {
+    "description": "The example under the setup question 'makes_quotes'; it holds for every kind of business that is asked it."
+  },
+  "businessExampleTakesOrders": "For example: twenty chairs are ordered, eight are delivered today and the rest next week.",
+  "@businessExampleTakesOrders": {
+    "description": "The example under the setup question 'takes_orders'; it holds for every kind of business that is asked it."
+  },
+  "businessExampleRunsProjects": "For example: a new kitchen, with its tasks and the day it is finished.",
+  "@businessExampleRunsProjects": {
+    "description": "The example under the setup question 'runs_projects'; it holds for every kind of business that is asked it."
+  },
+  "businessExampleKeepsStock": "For example: how many mugs are left, and when to order more.",
+  "@businessExampleKeepsStock": {
+    "description": "The example under the setup question 'keeps_stock'; it holds for every kind of business that is asked it."
+  },
+  "businessExampleSeveralSites": "For example: a main address and a second one across town.",
+  "@businessExampleSeveralSites": {
+    "description": "The example under the setup question 'several_sites'; it holds for every kind of business that is asked it."
+  },
+  "businessExampleKeepsClientRecords": "For example: what was agreed with a client last time, for those who may read it.",
+  "@businessExampleKeepsClientRecords": {
+    "description": "The example under the setup question 'keeps_client_records'; it holds for every kind of business that is asked it."
+  },
+  "businessExampleEmploysPeople": "For example: a receptionist since March, with their contract and their holidays.",
+  "@businessExampleEmploysPeople": {
+    "description": "The example under the setup question 'employs_people'; it holds for every kind of business that is asked it."
   },
   "businessExampleMembersOweMoney": "For example: a monthly membership, a day pass or coffee and printing on the bill.",
   "@businessExampleMembersOweMoney": {
     "description": "#3283 a business example under the setup question members_owe_money."
   },
-  "businessExampleIssueInvoices": "For example: a company member needs a numbered invoice for its accounts each month.",
+  "businessExampleIssueInvoices": "For example: a customer needs a numbered invoice for their accounts.",
   "@businessExampleIssueInvoices": {
     "description": "#3283 a business example under the setup question issue_invoices."
   },
-  "businessExamplePayOnline": "For example: a member pays this month's statement by card from their phone.",
+  "businessExamplePayOnline": "For example: an invoice is paid by card from a phone.",
   "@businessExamplePayOnline": {
     "description": "#3283 a business example under the setup question pay_online."
   },
@@ -183,7 +223,7 @@
   "@businessExampleKeepBooks": {
     "description": "#3283 a business example under the setup question keep_books."
   },
-  "businessExampleTracksPurchases": "For example: the rent, the cleaning and the coffee machine you buy for the space.",
+  "businessExampleTracksPurchases": "For example: the rent, the cleaning, the coffee machine.",
   "@businessExampleTracksPurchases": {
     "description": "#3283 a business example under the setup question tracks_purchases."
   },
@@ -191,7 +231,7 @@
   "@businessExampleDoorTablet": {
     "description": "#3283 a business example under the setup question door_tablet."
   },
-  "businessExampleOrganised": "For example: an expense over a set amount needs the approval of two board members.",
+  "businessExampleOrganised": "For example: an expense over a set amount needs the approval of two people.",
   "@businessExampleOrganised": {
     "description": "#3283 a business example under the setup question organised."
   },
@@ -241,21 +281,5 @@
         "type": "String"
       }
     }
-  },
-  "noPlacesBusinessExampleApproveBookings": "For example: a client asks for Thursday and the manager confirms it.",
-  "@noPlacesBusinessExampleApproveBookings": {
-    "description": "#4223 the example under the approve-bookings question, for a business without places"
-  },
-  "noPlacesBusinessExampleSeveralSites": "For example: a main address and a second one across town.",
-  "@noPlacesBusinessExampleSeveralSites": {
-    "description": "#4223 the example under the several-sites question, for a business without places"
-  },
-  "noPlacesBusinessExamplePublicPage": "For example: someone looking for a consultation nearby finds your page and writes to you.",
-  "@noPlacesBusinessExamplePublicPage": {
-    "description": "#4223 the example under the public-page question, for a business without places"
-  },
-  "noPlacesSetupQuestionSeveralSites": "Several sites or addresses",
-  "@noPlacesSetupQuestionSeveralSites": {
-    "description": "#4223 the several rooms or sites question, for a business without places"
   }
 }

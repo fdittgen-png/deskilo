@@ -15,6 +15,8 @@ import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../domain/service_session_facts.dart';
+import 'service_level_field.dart';
+import 'service_room_kind_field.dart';
 
 /// The known ways of offering a session, [first] ahead of the others, which keep the product's order.
 List<ServiceOffer> _offerChoices(ServiceOffer? first) => [
@@ -65,6 +67,17 @@ class ServiceSessionDraft extends ChangeNotifier {
   ServiceOffer? get offer => _offer;
   set offer(ServiceOffer? value) {
     _offer = value;
+    _offerChosen = true;
+    notifyListeners();
+  }
+
+  /// Whether the person chose the way of offering: from then on nothing is proposed over it.
+  bool _offerChosen = false;
+
+  /// Presets a new service with the way of offering its kind of business proposes, until the person chose one.
+  void propose(ServiceOffer? first) {
+    if (_offerChosen || first == null || first == ServiceOffer.unknown || first == _offer) return;
+    _offer = first;
     notifyListeners();
   }
 
@@ -114,6 +127,7 @@ class ServiceSessionFields extends StatelessWidget {
   const ServiceSessionFields({
     super.key,
     required this.draft,
+    required this.workspaceId,
     this.capacityProblem = false,
     this.first,
     this.appointmentTimes = false,
@@ -123,6 +137,7 @@ class ServiceSessionFields extends StatelessWidget {
   });
 
   final ServiceSessionDraft draft;
+  final String workspaceId;
 
   /// The classes on request are on: a class or a course sets how it is joined.
   final bool joinModes;
@@ -179,6 +194,7 @@ class ServiceSessionFields extends StatelessWidget {
               ],
             ),
             if (offer != null) ...[
+              const FormGap(),
               AppTextField(
                 key: const ValueKey('services-usual-capacity'),
                 controller: draft.capacity,
@@ -189,25 +205,21 @@ class ServiceSessionFields extends StatelessWidget {
                     ? l10n.servicesUsualCapacityRange('${ServiceSessionFacts.maxUsualCapacity}')
                     : null,
               ),
-              AppTextField(
-                key: const ValueKey('services-level'),
-                controller: draft.level,
-                label: l10n.servicesLevel,
-                maxLength: ServiceSessionFacts.labelMaxLength,
-              ),
-              AppTextField(
-                key: const ValueKey('services-room-kind'),
-                controller: draft.roomKind,
-                label: l10n.servicesRoomKind,
-                maxLength: ServiceSessionFacts.labelMaxLength,
-              ),
+              const FormGap(),
+              ServiceLevelField(level: draft.level),
+              const FormGap(),
+              ServiceRoomKindField(workspaceId: workspaceId, kind: draft.roomKind, facts: () => draft.facts),
+              const FormGap(),
               AppSwitchRow(
                 key: const ValueKey('services-online'),
                 title: l10n.servicesOnline,
                 value: draft.online,
                 onChanged: (v) => draft.online = v,
               ),
-              if (joinModes && (offer == ServiceOffer.klass || offer == ServiceOffer.course)) _JoinModeField(draft),
+              if (joinModes && (offer == ServiceOffer.klass || offer == ServiceOffer.course)) ...[
+                const FormGap(),
+                _JoinModeField(draft),
+              ],
               if (appointmentTimes && offer == ServiceOffer.appointment) _AppointmentTimesFields(draft, problem: timesProblem, depositUnavailableIn: depositUnavailableIn),
             ],
           ],

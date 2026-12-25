@@ -48,7 +48,6 @@ const List<SetupLevel> operationsLevels = [
       WorkspaceFeature.deployments,
       WorkspaceFeature.configurationTransfer,
       WorkspaceFeature.configurableSettings,
-      WorkspaceFeature.multiSite, // a second address, with places or without
       WorkspaceFeature.workspaceLibrary,
       WorkspaceFeature.instanceWizard,
       WorkspaceFeature

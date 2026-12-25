@@ -133,7 +133,7 @@ List<NewAction> _recordActions(_Who who, WidgetRef ref, WidgetRef appRef) {
         l10n.searchWordsActionNewCustomer,
         (at) => unawaited(BillingCustomerFlow(appRef, workspaceId: workspaceId).edit(at)),
       ),
-    if (features.contains(_F.supplyExpenses) && MoneyViewData.mayManagePurchases(ref))
+    if (suppliersOpenWith(features) && MoneyViewData.mayManagePurchases(ref))
       _action('new-supplier', l10n.projectsNewSupplier, l10n.searchWordsActionNewSupplier, (at) async {
         final id = await NewSupplierFlow(appRef, workspaceId: workspaceId).add(at);
         if (id != null && at.mounted) openRecordFrom(at, '${Routes.moneySuppliers}/${Uri.encodeComponent(id)}');

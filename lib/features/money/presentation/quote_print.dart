@@ -71,7 +71,8 @@ class QuotePrint {
     // A customer has no language here: the quote is written in the business's
     // document language and its country's conventions.
     final locale = businessDocumentLocale(ref);
-    final l10n = l10nForLanguage(locale.language);
+    final l10n = await wordsForThisBusiness(ref, locale.language, of: workspaceId);
+    if (l10n == null || !context.mounted) return;
     final letterhead = quoteLetterheadOf(ref);
     final customer = documentCustomerBlock(
       customers.where((c) => c.subjectId == quote.subjectId).firstOrNull,

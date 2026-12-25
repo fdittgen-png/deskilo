@@ -45,11 +45,11 @@ void main() {
 
     test('a missing or unknown answer is a no; a malformed one is a '
         'defect, not a no', () {
-      final answers = SetupAnswers.fromJson({'retired_question': true});
+      final answers = SetupAnswers.fromJson(const {'retired_question': true});
       expect(answers, const SetupAnswers());
       expect(() => answers['retired_question'], throwsArgumentError);
       expect(
-        () => SetupAnswers.fromJson({'issue_invoices': 'yes'}),
+        () => SetupAnswers.fromJson(const {'issue_invoices': 'yes'}),
         throwsA(isA<JsonShapeException>()),
       );
     });
@@ -63,7 +63,7 @@ void main() {
       'updated_at': '2026-10-23T10:00:00Z',
       'updated_by_name': 'Ada OWNER',
     })!;
-    expect(journey.answers.vatRegistered, isTrue);
+    expect(journey.answers['vat_registered'], isTrue);
     expect(journey.levels, {SetupProcess.money: 'invoices'});
     expect(journey.version, 3);
     expect(journey.updatedByName, 'Ada OWNER');
@@ -81,7 +81,7 @@ void main() {
         '<level of="tax" value="gold"/><level of="catering" value="full"/>'
         '</profile></setup></deskilo-workspace>';
     final profile = SetupProfile.fromWorkspaceXml(file)!;
-    expect(profile.answers, const SetupAnswers(approveBookings: true));
+    expect(profile.answers, const SetupAnswers({'approve_bookings'}));
     expect(profile.levels, {SetupProcess.community: 'organised'});
     expect(
       SetupProfile.fromWorkspaceXml(
@@ -102,7 +102,7 @@ void main() {
       ('approve_bookings', 'approve_bookings'),
     ]) {
       final r = recommendSetupLevels(
-        const SetupAnswers().withAnswer(question, yes: true),
+        SetupAnswers({'books_places', question}),
       )[SetupProcess.community]!;
       expect((r.level, r.reason), ('organised', reason), reason: question);
     }
@@ -123,7 +123,7 @@ void main() {
           contains(rule.level),
           reason: '${process.name}: ${rule.level}',
         );
-        expect(setupQuestions, containsAll(rule.anyOf));
+        expect(setupQuestions, containsAll({...rule.anyOf, ...rule.allOf}));
       }
     }
   });

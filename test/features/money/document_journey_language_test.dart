@@ -37,6 +37,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:xml/xml.dart';
 
+import '../../helpers/document_words.dart';
+
 const _ws = demoFirstSpaceId;
 
 /// A customer of the business with an e-mail address on file.
@@ -163,7 +165,7 @@ void main() {
       _cii(
         credit,
         business,
-        documentStringsOf(creditLocale),
+        documentWords(creditLocale),
         preceding: invoice,
       ),
     );
@@ -251,7 +253,7 @@ void main() {
     }
 
     // ── a reminder: today's letter, in the invoice's language ────────────
-    final words = documentStringsOf(invoiceLocale);
+    final words = documentWords(invoiceLocale);
     final data = reminderReportData(
       words,
       ReminderFacts(
@@ -331,8 +333,8 @@ void main() {
     );
 
     // ── the exports: the same codes and amounts in any language ──────────
-    final deWords = documentStringsOf((language: 'de', formatLocale: 'de_FR'));
-    final frWords = documentStringsOf((language: 'fr', formatLocale: 'fr_FR'));
+    final deWords = documentWords((language: 'de', formatLocale: 'de_FR'));
+    final frWords = documentWords((language: 'fr', formatLocale: 'fr_FR'));
     expect(
       _cii(invoice, business, frWords),
       _cii(invoice, business, deWords),

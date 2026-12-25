@@ -22,13 +22,13 @@ import '../../workspace/providers/workspace_providers.dart';
 import '../domain/report_data.dart';
 import '../domain/seller_address.dart';
 import '../providers/money_providers.dart';
+import 'document_pictures.dart';
 import 'invoice_actions.dart' show workspaceTaxReference;
 import 'invoice_document_locale.dart';
 import 'invoice_documents.dart';
 import 'invoice_on_screen.dart';
 import 'report_actions.dart';
 import 'report_facts_of.dart';
-import 'report_layout_actions.dart';
 import 'sent_invoice.dart';
 
 /// Renders the month as a PROFORMA and hands it to the share sheet — the
@@ -61,11 +61,15 @@ Future<void> shareProforma(
       AppSnack.error(context, l10n.workspaceTaxContextNotReady);
       return;
     }
+    // #3850 — a proforma has no frozen language: the business's.
+    final locale = businessDocumentLocale(ref);
+    final words = await wordsForThisBusiness(ref, locale.language, of: invoice.workspaceId);
+    if (words == null || !context.mounted) return;
     final options = InvoicePdfFileOptions(
       reference: reference,
       // #920 — through layoutImage, so the shipped layouts' `logo`
       // resolves to whatever the owner actually called theirs.
-      reportImage: (String name) => layoutImage(ref, name),
+      reportImage: DocumentPictures(ref, of: invoice.workspaceId).named,
       memberTerms: memberTermsFor(ref, invoice.memberId),
       memberCapacity: memberCapacityFor(ref, invoice.memberId),
       people: invoicePrintPeopleOf(ref, invoice),
@@ -82,16 +86,15 @@ Future<void> shareProforma(
       logMessage: 'proforma share failed',
       document: SheetDocument(
         view: () {
-          // #3850 — a proforma has no frozen language: the business's.
-          final locale = businessDocumentLocale(ref);
           return invoiceLetter(
             ref,
             invoice,
             options,
             locale: locale,
+            words: words,
             data: {
               ...invoiceReportData(
-                documentStringsOf(locale),
+                documentStringsIn(words, locale),
                 invoice,
                 memberTerms: options.memberTerms,
                 memberCapacity: options.memberCapacity,

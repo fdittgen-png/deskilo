@@ -14,11 +14,13 @@ published.
 ## How a language is resolved
 
 - **App strings.** Flutter's own resolution over `supportedLocales`, which lists
-  English first (`preferred-supported-locales` in `l10n.yaml`). A device in a
+  English first (`tool/build_l10n.dart` puts it there). A device in a
   shipped language reads it in any region (`fr_LU` reads French); a device in a
   language the app does not ship reads English (`test/i18n/locale_fallback_test.dart`).
   There is no `localeResolutionCallback`, and the script of a locale is not used:
-  a language is one bundle.
+  a language is one bundle. On the web only English is in the first download; the
+  others are fetched when a person or a document needs them (`loadAppLocalizations`).
+  There is no `l10n.yaml`: with one, the Flutter tools write over that part.
 - **Regional formats.** Numbers and dates follow the format locale, which is
   independent of the reading language: the shown language paired with the
   device's region (personal surfaces) or the business's country (business
@@ -39,7 +41,7 @@ published.
 2. **Translate the strings.** Add `<feature>_<lang>.arb` beside every
    `<feature>_en.arb` in `lib/l10n/_fragments/`, add the code to
    `supportedLocales` in `tool/build_arb.dart`, then run
-   `dart run tool/build_arb.dart` and `flutter gen-l10n`. Placeholders, plural
+   `dart run tool/build_arb.dart` and `dart run tool/build_l10n.dart`. Placeholders, plural
    and select branches follow the English entry (`test/i18n/arb_icu_test.dart`);
    proper names and technical codes stay as they are.
 3. **Run `flutter test test/lint/locale_lists_test.dart`.** Each failure names a

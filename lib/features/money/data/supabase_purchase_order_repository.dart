@@ -272,7 +272,7 @@ class SupabasePurchaseOrderRepository implements PurchaseOrderRepository {
     final bills = await fetchAllPages(table: ServerTable.purchaseDocuments, build: () => _client
         .from(ServerTable.purchaseDocuments)
         .select(
-          'id, kind, state, original_reference, '
+          'id, kind, state, original_reference, currency, '
           'purchase_lines(line_no, description, service_id, quantity, unit, gross_cents, net_cents, tax_cents, recognition_kind)',
         )
         .eq('workspace_id', workspaceId)

@@ -1492,7 +1492,7 @@ Vous voulez que les confirmations soient recueillies dans l'ordre, pour que la d
 
 - La validation suivante est demandée une fois la précédente passée, et le suivi des validations numérote chaque étape.
 - C'est plus lent ; utilisez-le quand l'ordre compte.
-- Sur les règles d'argent, vous pouvez aussi définir **Seulement au-delà de ce montant** : les montants plus petits s'appliquent directement.
+- Sur les règles d'argent, vous pouvez aussi définir **Seulement au-delà de ce montant** : les montants plus petits s'appliquent directement. Le montant est dans la devise de votre espace, avec ses décimales. Un texte qui n'est pas un montant n'est pas enregistré.
 
 **Voir aussi:** [Validations requises](help:user.validation.required-count)
 
@@ -2893,7 +2893,7 @@ Un fournisseur a envoyé une facture et vous voulez que l'espace la doive, avec 
 - Une autre personne décide d'une facture que vous avez saisie ou envoyée : sa page montre **En attente de :** et les noms de celles qui le peuvent.
 - Si personne d'autre ne peut décider, c'est vous : le bouton indique **Approuver (vous êtes la seule personne à pouvoir le faire)**. Une personne invitée qui n'a pas encore rejoint l'espace, un membre en pause et un membre sans compte de connexion ne comptent pas. La décision reste sur la page de la facture, sous **Décidé par la seule personne qui le pouvait**, et dans les événements. Dès qu'une deuxième personne peut décider, votre prochaine facture l'attend.
 - Sur un côté test qui n'a jamais été réel, le propriétaire approuve et paie seul sa propre facture, même si une autre personne le pouvait. La page dit qui déciderait du côté réel : voir [À quoi sert un espace de test](help:user.advanced.test-space).
-- **Vous l'autoriser jusqu'à un montant**, sur une facture en attente, ouvre le réglage **Une seule personne peut approuver une facture de moins de**. En dessous, vous décidez de vos propres factures, avoirs et remboursements, si vous en avez le droit. 0 conserve la règle selon laquelle une autre personne décide. Refuser la vôtre demande toujours une autre personne, sauf si vous êtes la seule.
+- **Vous l'autoriser jusqu'à un montant**, sur une facture en attente, ouvre le réglage **Une seule personne peut approuver une facture de moins de**. En dessous, vous décidez de vos propres factures, avoirs et remboursements, si vous en avez le droit. Un montant dans une autre devise compte au taux de change qu'une autre personne a enregistré pour lui ; sinon, une autre personne décide. 0 conserve la règle selon laquelle une autre personne décide. Refuser la vôtre demande toujours une autre personne, sauf si vous êtes la seule.
 - Un mot dit où en est la facture, sur sa page et dans la liste : voir [Où en est une facture fournisseur](help:user.money.purchases.bill-state).
 - Une facture qui demande plus que les marchandises acceptées est **En attente** une fois approuvée. Quand le fournisseur la corrige, touchez **Enregistrer l'avoir** sur sa page : voir [Enregistrer l'avoir d'un fournisseur](help:user.money.purchases.credit-note).
 - Saisir une facture demande **Saisir les factures fournisseur**. La décider demande **Approuver les dépenses**.
@@ -2999,6 +2999,7 @@ Les marchandises d’une commande sont arrivées ; vous voulez dire ce qui est a
 **Bon à savoir**
 
 - **Des marchandises achetées et rapportées par vous-même** ne demandent pas de commande préalable : sous **Nouvelle commande**, choisissez le fournisseur, les articles et les quantités, puis touchez **Déjà là**. La commande est enregistrée et marquée comme envoyée, sans e-mail, et ce formulaire s’ouvre. Si vous le fermez, la commande attend sa livraison.
+- **Une commande que vous avez déjà passée**, par téléphone ou dans la boutique du fournisseur : terminez le formulaire par **Enregistrer et marquer comme envoyée**. La commande est enregistrée et marquée comme envoyée en une seule étape, sans e-mail, et sa page s’ouvre. Si le marquage échoue, le brouillon est conservé et la page dit pourquoi : touchez-y **Marquer comme envoyée**.
 - Une ligne d’une nouvelle commande commence avec l’unité, le prix et la TVA d’achat de l’article ; pour un fournisseur à l’étranger, vous choisissez la TVA. **Dernier prix payé** montre le prix de la dernière facture. Si vous changez le prix, **Retenir pour ce fournisseur** le garde pour la prochaine commande dès que celle-ci est envoyée.
 - Est accepté ce qui est arrivé, moins ce qui est refusé. Les marchandises refusées n’entrent jamais en stock.
 - **Mettre les marchandises en stock** est activé quand l’entreprise tient en stock un article de la commande. Les marchandises vont à l’emplacement habituel de chaque article, au prix de la commande. Désactivez-le pour n’enregistrer que la livraison.
@@ -3008,6 +3009,7 @@ Les marchandises d’une commande sont arrivées ; vous voulez dire ce qui est a
 - La page de la commande montre chaque article une fois : ce qui est commandé, reçu, refusé et en stock, son prix et son total hors TVA. Touchez la quantité en stock pour voir où sont allées les marchandises.
 - Un brouillon n’a pas encore de numéro. Il indique le jour où il a été commencé, ses lignes et son total, pour distinguer deux brouillons.
 - Dès que des marchandises sont acceptées et qu’aucune facture ne nomme la commande, **Saisir la facture du fournisseur** ouvre la facture avec le fournisseur et la commande choisis.
+- Une facture enregistrée pour la commande figure sur sa page avec son numéro, son état et son montant, tout comme un avoir. Touchez-la pour l’ouvrir ; **Retour** ramène à la commande. Une facture retirée n’est pas nommée.
 - Le fournisseur a facturé des marchandises refusées ? Une fois cette facture approuvée, la commande montre **Enregistrer l'avoir** : voir [Enregistrer l'avoir d'un fournisseur](help:user.money.purchases.credit-note).
 
 **Voir aussi:** [Une facture fournisseur, de la saisie à l'approbation](help:user.money.purchases.bills)
@@ -3075,8 +3077,8 @@ Vous voulez voir ce que l'espace doit encore, et enregistrer ce qui a été pay�
 - N'enregistrez que de l'argent réellement versé. Le paiement est déclaré par vous ; il n'est pas confirmé par la banque.
 - Un paiement erroné n'est jamais supprimé. Touchez **Annuler** et donnez la raison. Un paiement déjà appliqué à une facture ne peut pas être annulé.
 - Une compensation garde les ventes et la TVA de la facture ; seul son paiement est expliqué.
-- Un avoir s'applique à une facture approuvée du même fournisseur, même en attente ou payée, et ne reprend jamais plus que ce qu'elle a facturé. Ce qui dépasse le montant ouvert, le fournisseur vous le doit: voir [Où en est une facture fournisseur](help:user.money.purchases.bill-state). Une autre personne que celle qui l'a saisi l'applique, et une autre personne que le membre à qui il est dû paie, compense ou annule un remboursement, sauf si personne d'autre ne le peut ou si le montant est inférieur à celui du réglage **Une seule personne peut approuver une facture de moins de**. Ce montant est dans la devise de l'espace ; un remboursement ou un avoir dans une autre devise n'y est pas comparé.
-- Dans les paramètres de l'espace, **Une seconde personne enregistre les paiements à partir de** signifie qu'un paiement d'au moins ce montant ne peut pas être enregistré par la personne qui a approuvé la facture qu'il paie. 0 désactive la règle. Si la personne qui a approuvé est la seule à pouvoir enregistrer des paiements, elle l'enregistre, et cela reste dans les événements.
+- Un avoir s'applique à une facture approuvée du même fournisseur, même en attente ou payée, et ne reprend jamais plus que ce qu'elle a facturé. Ce qui dépasse le montant ouvert, le fournisseur vous le doit: voir [Où en est une facture fournisseur](help:user.money.purchases.bill-state). Une autre personne que celle qui l'a saisi l'applique, et une autre personne que le membre à qui il est dû paie, compense ou annule un remboursement, sauf si personne d'autre ne le peut ou si le montant est inférieur à celui du réglage **Une seule personne peut approuver une facture de moins de**. Ce montant est dans la devise de l'espace ; un remboursement ou un avoir dans une autre devise compte au taux de change qu'une autre personne a enregistré pour lui.
+- Dans les paramètres de l'espace, **Une seconde personne enregistre les paiements à partir de** signifie qu'un paiement d'au moins ce montant ne peut pas être enregistré par la personne qui a approuvé la facture qu'il paie. Un montant dans une autre devise compte au taux de change qu'une autre personne a enregistré pour lui ; sinon, une autre personne enregistre le paiement. 0 désactive la règle. Si la personne qui a approuvé est la seule à pouvoir enregistrer des paiements, elle l'enregistre, et cela reste dans les événements.
 - Enregistrer un paiement demande **Enregistrer les paiements aux membres** ; une compensation demande **Émettre les factures et rapprocher les paiements**.
 
 **Voir aussi:** [La page Trésorerie](help:user.money.cash)
@@ -3422,7 +3424,7 @@ Un fournisseur a des contacts, chacun avec un rôle, et l’un d’eux est son c
 
 **Public:** Administrateur·rice · Propriétaire
 
-Ouvrez **Achats**, puis **Fournisseurs**. Le solde dû à chaque fournisseur est distinct des achats enregistrés pour l'année ; les devises sont affichées séparément. Un montant en attente fait partie du solde dû, mais n'est pas payable actuellement.
+**Fournisseurs** est dans le menu dès que **Achats** ou **Fournitures via les dépenses** est activé. Ouvrez **Achats**, puis **Fournisseurs**. Le solde dû à chaque fournisseur est distinct des achats enregistrés pour l'année ; les devises sont affichées séparément. Un montant en attente fait partie du solde dû, mais n'est pas payable actuellement.
 
 Choisissez **Voir les dettes fournisseur** pour consulter ses factures et les montants restants. Utilisez **Charger plus** si proposé. Si le solde ou la liste est indisponible, réessayez au lieu de le considérer comme nul. La fonction Achats doit être activée et vous devez pouvoir voir les finances ou gérer les achats.
 
@@ -5062,7 +5064,7 @@ Vous tenez les salles où se donnent vos séances : leur type et le nombre de pe
 
 - La carte apparaît quand la fonction **Cours et rendez-vous** est active et que vous pouvez gérer les prestations.
 - Deux salles en service ne portent jamais le même nom. Une salle n'est jamais supprimée : retirez-la, et rétablissez-la depuis la liste des retirées.
-- Le **Type de salle** est rapproché du type de salle demandé par une prestation ; laissez-le vide pour tout type.
+- Le **Type de salle** est rapproché du type de salle demandé par une prestation ; laissez-le vide pour tout type. Choisissez-en un dans la liste ou créez-en un autre avec **Nouveau type** ; deux graphies du même mot sont un seul type.
 
 **Voir aussi:** [Intervenants](help:user.sessions.practitioners)
 
@@ -5083,6 +5085,7 @@ Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
 - Seules les prestations proposées en séance peuvent être choisies : s'il n'y en a aucune, la fiche le dit.
 - La page publique ne montre un intervenant qu'une fois qu'il y a consenti lui-même ; changer le nom ou les lignes redemande son accord.
 - Un intervenant n'est jamais supprimé : retirez-le, et rétablissez-le depuis la liste des retirés.
+- **Compte** relie la personne à son adhésion : ouvrez sa fiche, touchez **Modifier**, puis choisissez un membre actif qui n’est pas encore intervenant. Elle retrouve alors les cours qu’elle donne parmi les siens et en est avertie ; **Retirer le lien** y met fin, et les relevés confirmés pour elle restent les siens. C’est écrit aussitôt, sans **Enregistrer**, et demande le droit de gérer les services et le droit de gérer les membres.
 - Un enseignant qui a sa propre entreprise dans l'application peut y être lié, avec son accord : ouvrez l'enseignant et utilisez **Entreprise liée** (pour le code, voir [Travailler avec une entreprise liée](help:user.money.customers.link)).
 
 #### Horaires et exceptions
@@ -5379,7 +5382,7 @@ Quand le commerce propose des rendez-vous (un massage, un cours particulier), vo
 - Votre rendez-vous apparaît ensuite dans **Cours** comme un cours d’une personne. Tant que dure l’annulation gratuite, **Déplacer** à côté ouvre les créneaux libres de la même prestation : choisissez-en un et touchez **Déplacer au**. Un acompte, payé ou encore réservé, et le prix suivent le rendez-vous, et l’ancien créneau redevient libre.
 - **Annuler** libère le créneau. Annulé à temps, un acompte payé est rendu par un avoir ; un acompte impayé est annulé par un avoir, comme à la fin de sa réservation. Annulé après l’annulation gratuite, ou si vous ne venez pas, les règles de la prestation peuvent conserver l’acompte : le commerce le traite comme son propriétaire l’a choisi.
 - Une fois le rendez-vous passé, le reste du prix (le prix moins l’acompte) vous est facturé, en citant la facture d’acompte ; les deux font le prix.
-- Pour le commerce : sur la page **Prestations**, **Acomptes conservés sur une annulation tardive** fixe le traitement d’un acompte conservé : conservé tel que facturé, annulé par un avoir avec une indemnité d’annulation hors champ de la TVA, ou rendu par un avoir. Le traitement suggéré pour votre pays est présélectionné ; confirmez-le avec votre comptable, puis touchez **Confirmer ce choix**. Tant que ce n’est pas fait, tout acompte est rendu. L’historique des réglages garde qui l’a choisi et quand. Un avoir se règle avec la personne comme tout avoir (remboursé, ou imputé sur une facture) ; rien n’est remboursé automatiquement.
+- Pour le commerce : sous **Valeurs des réglages**, au-dessous des réglages des rendez-vous et tant qu’un acompte est demandé (par le commerce ou par une de ses prestations), **Acomptes conservés sur une annulation tardive** fixe le traitement d’un acompte conservé : conservé tel que facturé, annulé par un avoir avec une indemnité d’annulation hors champ de la TVA, ou rendu par un avoir. Le traitement suggéré pour votre pays est présélectionné ; confirmez-le avec votre comptable, puis touchez **Confirmer ce choix**. Tant que ce n’est pas fait, tout acompte est rendu. L’historique des réglages garde qui l’a choisi et quand. Un avoir se règle avec la personne comme tout avoir (remboursé, ou imputé sur une facture) ; rien n’est remboursé automatiquement.
 - Dans **Moi**, un rendez-vous apparaît comme tel, à côté de vos cours et de vos places. Un assistant que vous avez connecté peut prendre un rendez-vous pour vous, selon les mêmes règles.
 
 ### Tenir le dossier client d’un client
@@ -6939,7 +6942,7 @@ Le prix d'une unité, TTC : le membre paie exactement cette somme, TVA comprise.
 
 #### Lieu de prestation d'un service
 
-Où la TVA de ce service est due. **Rattaché aux locaux**, la valeur par défaut d'une activité qui réserve des espaces, garde votre TVA pour tout client : un poste, un bureau, une salle et ce qui s'utilise sur place sont imposés là où se trouve l'immeuble. Choisissez **Prestation générale (non rattachée aux locaux)** uniquement pour ce qui n'est pas lié à l'immeuble, comme le traitement du courrier ou la domiciliation : pour une entreprise d'un autre pays de l'UE, cette ligne est alors autoliquidée, et pour une entreprise hors de l'UE elle est hors champ ; un consommateur paie toujours votre TVA. Chaque prestation enregistrée garde le choix en vigueur à ce moment. Une activité qui ne réserve aucun espace commence au contraire un nouveau service comme prestation générale, une valeur par défaut que vous confirmez : chaque choix de la liste indique comment il est imposé. Un service existant garde sa classe quand vous activez ou désactivez la réservation d'espaces. Le champ apparaît quand vous facturez la TVA et que la fonctionnalité **Lieu de prestation par service** est activée, ou quand votre activité ne réserve aucun espace.
+Où la TVA de ce service est due. **Rattaché aux locaux**, la valeur par défaut d'une activité qui réserve des espaces, garde votre TVA pour tout client : un poste, un bureau, une salle et ce qui s'utilise sur place sont imposés là où se trouve l'immeuble. Choisissez **Prestation générale (non rattachée aux locaux)** uniquement pour ce qui n'est pas lié à l'immeuble, comme le traitement du courrier ou la domiciliation : pour une entreprise d'un autre pays de l'UE, cette ligne est alors autoliquidée, et pour une entreprise hors de l'UE elle est hors champ ; un consommateur paie toujours votre TVA. Chaque prestation enregistrée garde le choix en vigueur à ce moment. Une activité qui ne réserve aucun espace commence au contraire un nouveau service comme prestation générale, une valeur par défaut que vous confirmez : chaque choix de la liste indique comment il est imposé. Un service existant garde sa classe quand vous activez ou désactivez la réservation d'espaces. Le champ apparaît quand vous facturez la TVA et que la fonctionnalité **Lieu de prestation par service** est activée, ou quand votre activité ne réserve aucun espace. Il se trouve derrière **Plus**, dont la ligne indique le choix actuel.
 
 #### Actif
 
@@ -6947,7 +6950,7 @@ Quand vous modifiez un service, l'interrupteur **Actif** décide s'il peut encor
 
 #### Proposée en séance
 
-Avec la fonction **Cours et rendez-vous** active, **Proposée en** dit si la prestation est **Un cours collectif**, **Un rendez-vous** ou **Un cycle**, ou **Pas une séance**. Le type d'entreprise décide laquelle vient en premier : un **Studio** propose d'abord **Un cours collectif**, un **Cabinet** ou un **Salon** **Un rendez-vous**. Une séance a une durée, et la **Capacité habituelle** va de 1 à 1000. **Niveau**, **Type de salle** et **Donnée en ligne** sont facultatifs. Une façon de proposer que cette version ne connaît pas s'affiche **Proposée autrement** et reste telle quelle.
+Avec la fonction **Cours et rendez-vous** active, **Proposée en** dit si la prestation est **Un cours collectif**, **Un rendez-vous** ou **Un cycle**, ou **Pas une séance**. Le type d'entreprise décide laquelle vient en premier : un **Studio** propose d'abord **Un cours collectif**, un **Cabinet** ou un **Salon** **Un rendez-vous**. Une séance a une durée, et la **Capacité habituelle** va de 1 à 1000. **Niveau**, **Type de salle** et **Donnée en ligne** sont facultatifs. Une façon de proposer que cette version ne connaît pas s'affiche **Proposée autrement** et reste telle quelle. Une nouvelle prestation commence par cette façon ; choisissez-en une autre dans la liste. **Niveau** et **Type de salle** se choisissent parmi ceux déjà utilisés, avec **Nouveau niveau** et **Nouveau type** en fin de liste ; **Toutes les salles** n’en demande aucun. Quand aucune salle en service n’est de ce type, la prestation le dit, dans la liste et dans son formulaire, avec **Choisir un type de salle** : un rendez-vous ne peut alors pas être réservé, un cours peut toujours être planifié sans salle.
 
 Un cours collectif du planning coûte ce que coûte sa prestation, TVA comprise : une carte, un abonnement ou un essai paie la place. Un nouveau prix vaut pour les cours à venir que personne n'a réservés ; un cours réservé garde le prix auquel il a été réservé. Un cours à 0 est gratuit, et une séance d'un cycle n'a pas de prix à elle. Qui réserve lit ce prix à côté du cours, avec son taux de TVA, ou que sa carte le couvre. Les places encore impayées figurent dans **Ce qui vous attend** pour qui gère la facturation.
 
@@ -10063,7 +10066,7 @@ Chaque ligne de **Interrupteurs** porte un badge de maturité, qui dit jusqu’o
 
 **Public:** Propriétaire · Copropriétaire
 
-Pour choisir ce que fait l’espace, répondez aux questions regroupées autour des réservations, de l’argent et du fonctionnement quotidien. Les commandes de vérification et d’application restent visibles pendant le défilement. Vérifiez le nombre de réglages qui changeraient et leurs effets concrets avant d’appliquer ; répondre ne modifie pas l’espace. Les niveaux détaillés et les démarrages rapides se trouvent dans la section avancée. Un niveau choisi volontairement est conservé lorsque vous répondez à d’autres questions ; l’action des niveaux conseillés rétablit les recommandations. « Je ne sais pas encore » conserve la réponse précédente et empêche l’application tant que vous ne l’avez pas précisée ; ce choix est enregistré avec vos réponses. Une réponse que vous n’avez pas donnée vous-même indique son origine sous sa question (supposée d’après ce que fait déjà l’entreprise, donnée avant que les réponses gardent leur origine, proposée par votre type d’entreprise, ou lue dans la fiche de l’entreprise) jusqu’à ce que vous la confirmiez ou la modifiiez. Une fois le régime de TVA enregistré sur la page de l’identité légale, c’est lui qui dit si l’entreprise est assujettie. Les réponses qu’apporte un fichier (celui d’un espace importé, par exemple) arrivent à confirmer, jamais comme les vôtres.
+Pour choisir ce que fait votre entreprise, répondez aux questions regroupées autour des réservations, de l’argent et du fonctionnement quotidien. Seul vous est demandé ce qui convient à votre type d’entreprise ou ce qu’elle fait déjà ; une entreprise qui n’a pas dit son type voit toutes les questions. Quand un oui ne peut pas encore s’appliquer, la ligne sous la question dit ce qu’il faut d’abord. Les commandes de vérification et d’application restent visibles pendant le défilement. Vérifiez le nombre de réglages qui changeraient et leurs effets concrets avant d’appliquer ; répondre ne modifie rien. Les niveaux détaillés et les démarrages rapides se trouvent dans la section avancée. Un niveau choisi volontairement est conservé lorsque vous répondez à d’autres questions ; l’action des niveaux conseillés rétablit les recommandations. « Je ne sais pas encore » conserve la réponse précédente et empêche l’application tant que vous ne l’avez pas précisée ; ce choix est enregistré avec vos réponses. Une réponse que vous n’avez pas donnée vous-même indique son origine sous sa question (supposée d’après ce que fait déjà l’entreprise, donnée avant que les réponses gardent leur origine, proposée par votre type d’entreprise, ou lue dans la fiche de l’entreprise) jusqu’à ce que vous la confirmiez ou la modifiiez. Une fois le régime de TVA enregistré sur la page de l’identité légale, c’est lui qui dit si l’entreprise est assujettie. Les réponses qu’apporte un fichier (celui d’un espace importé, par exemple) arrivent à confirmer, jamais comme les vôtres.
 
 Vous ne voulez pas décider cent choses. Voici trois points de départ réalistes ; chacun liste exactement ce qui est activé. Choisissez le plus proche, puis ajustez.
 
@@ -10073,12 +10076,48 @@ Le premier n’a besoin d’aucun modèle. Le deuxième est le modèle prêt à 
 
 **Public:** Propriétaire · Copropriétaire
 
-Un niveau est une étape dans un processus ; un ajout est une capacité que vous activez ou désactivez seule, dès que son processus a atteint le niveau requis. Il y en a six : **Une tablette à l'entrée** (réservations, dès le niveau simple, ou avec **Cours et rendez-vous** activé, avec ou sans places), **Relances de paiement**, **Carnets**, **Pass invités** et **Mise en page des documents** (argent, dès les factures), et **Stock** (achats, dès les dépenses). Ils se trouvent dans la section avancée, chacun sous son processus, avec son interrupteur et une phrase sur ce qu'il fait.
+Un niveau est une étape dans un processus ; un ajout est une capacité que vous activez ou désactivez seule, dès que son processus a atteint le niveau requis. Il y en a dix-sept, dans la section avancée, chacun sous son processus, avec son interrupteur et une phrase sur ce qu'il fait.
 
+*Personnes et places*
+
+- **Une tablette à l'entrée** : les membres s'identifient avec un badge, un code QR ou leur photo.
+- **Carnets** : vous vendez des visites d'avance, et chaque visite en utilise une.
+- **Pass invités** : les membres font venir des invités avec un pass.
+- **Dossiers clients** : des notes sur un client et les consentements qu'il a donnés, lus seulement par les personnes autorisées.
+- **Personnel** : qui est salarié depuis quand et à quelles conditions, et qui est absent.
+
+*Cours*
+
+- **Cours et rendez-vous** : les clients réservent un cours ou un créneau libre, et paient avec un pass si vous en vendez.
+- **Salles et honoraires des professeurs** : les professeurs réservent une salle, et ce que gagne un professeur indépendant devient un relevé par mois.
+
+*Ventes*
+
+- **Devis** : une offre devient une facture une fois acceptée par le client.
+- **Commandes clients** : ce qu'un client a commandé est livré et facturé en une ou plusieurs fois.
+- **Projets** : une prestation commandée est suivie du début à la fin, avec des tâches et des jalons.
+- **Vente en caisse** : vous vendez au comptoir, avec tickets, espèces et clôture de la journée.
+- **Abonnements sur facture** : l'abonnement est facturé d'avance, et l'usage au-delà en fin de mois.
+- **Relances de paiement** : les factures impayées sont relancées par e-mail, selon un calendrier.
+
+*Achats et stock*
+
+- **Stock** : des marchandises avec leurs lots, comptages, étiquettes et livraisons.
+
+*L'entreprise elle-même*
+
+- **Plusieurs adresses** : chaque adresse a ses propres coordonnées, et un document nomme celle qu'il concerne.
+- **Bail et équipements** : le bail de vos locaux avec ses paiements, et un registre de ce que vous possédez.
+- **Mise en page des documents** : vos propres mises en page et textes pour les factures et les courriers.
+
+**Bon à savoir**
+
+- **Ce qu'il faut à chacun.** Les ajouts sous *Ventes*, **Carnets**, **Pass invités** et **Mise en page des documents** demandent l'argent au niveau des factures ; les deux sous *Cours* le demandent au niveau des relevés. **Stock** demande les achats au niveau des dépenses, **Bail et équipements** le niveau **Achats complets**. **Une tablette à l'entrée** demande les réservations au niveau simple, ou **Cours et rendez-vous** activé. **Dossiers clients**, **Personnel** et **Plusieurs adresses** ne demandent rien d'abord.
+- **Ce qu'apporte un démarrage rapide.** **Essentiel** n'apporte aucun ajout. **Standard** apporte **Relances de paiement**, **Carnets**, **Pass invités**, **Mise en page des documents** et **Abonnements sur facture**. **Complet** apporte ceux-ci, et aussi **Une tablette à l'entrée**, **Stock**, **Plusieurs adresses**, **Dossiers clients** et **Personnel**. Une entreprise qui ne réserve pas de places ne reçoit d'un démarrage rapide ni places, ni tablette, ni carnets, ni pass invités.
+- **Il reste activé.** Un ajout activé le reste quand vous changez un niveau ou choisissez un démarrage rapide qui ne le nomme pas.
 - **Personnalisé.** Quand seules certaines fonctions d'un ajout sont activées, il l'indique et reste ainsi tant que vous ne le changez pas : répondre aux questions ou changer un niveau n'y touche jamais.
-- **Proposé.** Émettre des factures propose les quatre ajouts d'argent ; chacun reste désactivé tant que vous ne l'activez pas.
-- **Il faut d'abord.** Un ajout dont la fonction parente reste désactivée n'est pas appliqué ; il nomme ce qu'il faut d'abord.
-- **Choix antérieurs.** Un espace, un fichier ou un modèle créé avant les ajouts garde tout ce qu'il avait : ses niveaux sont lus comme ils l'étaient alors, ajouts compris, et un démarrage rapide active ces ajouts avec ses niveaux.
+- **Proposé.** Émettre des factures propose **Relances de paiement**, **Carnets**, **Pass invités** et **Mise en page des documents**, ainsi que **Abonnements sur facture** si des membres vous doivent de l'argent ; chacun reste désactivé tant que vous ne l'activez pas.
+- **Il faut d'abord.** Un ajout dont le niveau ou la fonction parente manque n'est pas appliqué ; une ligne nomme ce qu'il faut choisir d'abord : le domaine et son niveau, comme « Il faut d'abord : Réservations, Places partagées », ou trois fonctions au plus et combien d'autres il y a. **Salles et honoraires des professeurs** demande **Cours et rendez-vous**.
 - **L'assistant.** Un assistant connecté peut aussi activer ou désactiver un ajout, par son nom ; comme pour les niveaux, vous confirmez d'abord le changement dans l'application.
 - **Fichiers.** Un fichier d'espace importé indique l'état de chaque ajout ; un ajout inconnu de cette application est conservé tel quel.
 
@@ -10658,7 +10697,7 @@ Chaque domaine démarre sur **Hérite de la règle par défaut** : une validatio
 | **Le propriétaire doit toujours valider** | Un des oui doit venir d’un propriétaire. | |
 | **Le propriétaire peut valider le sien** | La demande du propriétaire lui-même n’attend pas quelqu’un d’autre. Un administrateur n’obtient jamais cela. | **Validations enchaînées** |
 | **L'une après l'autre** | La seconde est demandée quand la première a dit oui. | **Validations enchaînées** |
-| **Seulement au-delà de ce montant** | En dessous, l’acte s’applique aussitôt. Domaines d’argent uniquement. | **Validations enchaînées** |
+| **Seulement au-delà de ce montant** | En dessous, l’acte s’applique aussitôt. Le montant est dans la devise de l’espace. Domaines d’argent uniquement. | **Validations enchaînées** |
 | **Les admins suppriment sans validation** / **Les propriétaires suppriment sans validation** | Leur propre **Suppression de réservation** se règle d’elle-même et reste marquée comme validée automatiquement. Désactivé par défaut. | |
 
 ![](assets/help/images/setup-people-validation-sheet.fr.b8fa17aa9.jpg)

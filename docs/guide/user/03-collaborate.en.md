@@ -296,7 +296,7 @@ You want the confirmations collected in order, so the second person sees the fir
 
 - The next validation is asked for once the previous one has passed, and the validation trail numbers each step.
 - It is slower; use it when the order matters.
-- On money rules you can also set **Only above this amount**: smaller amounts apply straight away.
+- On money rules you can also set **Only above this amount**: smaller amounts apply straight away. The amount is in the currency of your space, with its decimals. A text that is no amount is not saved.
 
 **See also:** [Required validations](help:user.validation.required-count)
 

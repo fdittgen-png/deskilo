@@ -395,13 +395,14 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
       validate: _problems,
       onDispose: _count.dispose,
       onSubmit: _rent,
-      alternative: widget.onInvoice != null && ref.watch(mayInvoiceRentalsProvider)
-          ? (
-              label: l10n.rentOutAndInvoice,
-              key: const ValueKey('space-rent-out-invoice'),
-              onSubmit: _rentAndInvoice,
-            )
-          : null,
+      alternatives: [
+        if (widget.onInvoice != null && ref.watch(mayInvoiceRentalsProvider))
+          (
+            label: l10n.rentOutAndInvoice,
+            key: const ValueKey('space-rent-out-invoice'),
+            onSubmit: _rentAndInvoice,
+          ),
+      ],
       pinned: (context) => _priceBar(l10n),
       builder: (context, refresh) {
         // the title and what was refused belong to this form: both are drawn again with the fields
