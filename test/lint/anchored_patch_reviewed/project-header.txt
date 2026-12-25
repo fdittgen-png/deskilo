@@ -1,6 +1,6 @@
 # restates project_work_v1 from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed schema), which
 # carries 1295's patch and 1386's body; against that body the change is the header of a project (lead, kind of service, rate,
 # cost budget and revision) in list, create and update, the kind of service and the rate on the lines of invoice and bill,
-# and the operation overview. pgTAP 757, 758, 762, 763 and 1381 are unchanged and green on this body, the two files 1387
+# and the operation overview. pgTAP 757, 758, 762, 763 and 1381 are unchanged and green on this body, the two files 1389
 # read every branch that changed.
-project_work_v1@1387
+project_work_v1@1389
