@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # A second person at the till, asked for once more than 5.00 is given back for one sale (1372), with two tills at once.
-# The business is a live one: on the practice side its owner decides alone. (A) One refund of 10.00 with one approval is sent by two connections: the holder keeps its transaction open, the
-# contender WAITS and then answers as done; the money is given back once and the approval is used once. (B) Two
+# The business is a live one: on the practice side its owner decides alone. (A) One refund of 10.00 with one approval is
+# sent by two connections: the holder keeps its transaction open, the contender WAITS and then answers as done; the money
+# is given back once and the approval is used once. (B) Two
 # corrections of another sale give back 3.00 each, at once: the holder stays under the limit, the contender WAITS (the
 # refunds of one sale wait for each other) and is then refused (DKL24), because 6.00 are above it. A holder that never
 # took its lock, or a contender that never waited, fails the script. Fresh ids per run; the cleanup removes the business.
@@ -110,7 +111,6 @@ wait_lock() {
   done
   echo "::error::contender did not wait on a lock: $1" >&2; return 1
 }
-
 
 # race NAME HOLDER CONTENDER: the holder keeps its transaction open until the contender waits for it
 race() {
