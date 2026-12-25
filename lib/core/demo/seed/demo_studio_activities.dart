@@ -5,30 +5,34 @@
 // private lesson booked as an appointment, prices of its own, a pass for it alone and one for both activities. All of it
 // is new: the first class is more than a week ahead, nobody booked it yet and nothing of it was ever sold, so what the
 // studio counts and earned stays as it was.
-import '../../../features/money/domain/service_category.dart';
-import '../../../features/money/domain/service_item.dart';
+import 'package:meta/meta.dart' show visibleForTesting;
+
 import '../demo_space_ids.dart';
 import 'demo_course_features.dart';
+import 'demo_offer_domain.dart';
 import 'demo_session_facts.dart' show demoStudioARoomId;
 
 /// The categories of the two activities.
 const demoStudioYogaCategoryId = '$demoStudioSpaceId-cat-yoga';
-const demoStudioLanguagesCategoryId = '$demoStudioSpaceId-cat-languages';
+const _languagesCategoryId = '$demoStudioSpaceId-cat-languages';
 
 /// How they are called.
-const demoStudioYogaCategory = 'Yoga & Pilates', demoStudioLanguagesCategory = 'Languages';
+const demoStudioYogaCategory = 'Yoga & Pilates', _languagesCategory = 'Languages';
 
 /// The room of the French, and the one who teaches it: nobody real, and no member of the studio.
+@visibleForTesting
 const demoLanguageRoomId = 'demo-studio-room-language';
+@visibleForTesting
 const demoStudioTutorId = 'demo-studio-colette';
 
 /// The class of French and the private lesson.
 const demoStudioFrenchClassId = 'demo-service-french-beginners';
+@visibleForTesting
 const demoStudioFrenchLessonId = 'demo-studio-french-lesson';
 
 /// The pass for the French alone and the one for both activities.
-const demoStudioLanguagePassId = 'demo-studio-product-languages';
-const demoStudioBothPassId = 'demo-studio-product-both';
+const _languagePassId = 'demo-studio-product-languages';
+const _bothPassId = 'demo-studio-product-both';
 
 /// The two activities as the studio set them up, behind its general categories: yoga speaks the words of its kind, a
 /// teacher; the French has its own, a tutor.
@@ -46,9 +50,9 @@ const demoStudioActivities = [
     ),
   ),
   ServiceCategory(
-    id: demoStudioLanguagesCategoryId,
+    id: _languagesCategoryId,
     code: 'c_languages',
-    label: demoStudioLanguagesCategory,
+    label: _languagesCategory,
     sortOrder: 50,
     retired: false,
     activity: ServiceActivity(
@@ -75,8 +79,8 @@ const demoStudioLanguageServices = [
     name: 'French for beginners',
     priceCents: 1600,
     active: true,
-    category: demoStudioLanguagesCategory,
-    categoryId: demoStudioLanguagesCategoryId,
+    category: _languagesCategory,
+    categoryId: _languagesCategoryId,
     durationMinutes: 60,
     session: ServiceSessionFacts(
       offeredAs: ServiceOffer.klass,
@@ -91,8 +95,8 @@ const demoStudioLanguageServices = [
     name: 'Private French lesson',
     priceCents: 3500,
     active: true,
-    category: demoStudioLanguagesCategory,
-    categoryId: demoStudioLanguagesCategoryId,
+    category: _languagesCategory,
+    categoryId: _languagesCategoryId,
     durationMinutes: 60,
     session: ServiceSessionFacts(
       offeredAs: ServiceOffer.appointment,
@@ -130,7 +134,7 @@ PractitionerEngagement demoStudioTutorEngagement() => PractitionerEngagement(
 
 /// The first class of French, seen on [today]: the first Tuesday more than a week ahead, so that the coming seven days the
 /// studio counts hold the classes they held.
-DateTime demoStudioFrenchStart(DateTime today) {
+DateTime _frenchStart(DateTime today) {
   final ahead = (DateTime.tuesday - today.weekday) % DateTime.daysPerWeek;
   return DateTime(today.year, today.month, today.day + ahead + (ahead == 0 ? 2 : 1) * DateTime.daysPerWeek);
 }
@@ -145,28 +149,28 @@ TimetableEntry demoStudioFrenchEntry(DateTime today) => TimetableEntry(
   startMinute: 18 * 60,
   durationMinutes: 60,
   capacity: 8,
-  validFrom: demoStudioFrenchStart(today),
+  validFrom: _frenchStart(today),
 );
 
 /// The pass for the French alone, and the one for both activities; the studio's other passes stay for everything.
 const demoStudioActivityPasses = [
   SessionProduct(
-    id: demoStudioLanguagePassId,
+    id: _languagePassId,
     kind: SessionProductKind.sessionPass,
     name: 'Five French classes',
     sessions: 5,
     validityDays: 90,
-    categoryIds: {demoStudioLanguagesCategoryId},
+    categoryIds: {_languagesCategoryId},
     priceMinor: 7000,
     currency: 'GBP',
   ),
   SessionProduct(
-    id: demoStudioBothPassId,
+    id: _bothPassId,
     kind: SessionProductKind.sessionPass,
     name: 'Yoga and French, ten classes',
     sessions: 10,
     validityDays: 180,
-    categoryIds: {demoStudioYogaCategoryId, demoStudioLanguagesCategoryId},
+    categoryIds: {demoStudioYogaCategoryId, _languagesCategoryId},
     priceMinor: 13000,
     currency: 'GBP',
   ),

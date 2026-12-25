@@ -47,7 +47,7 @@ final demoStudioRates = <PriceRuleLine>[
 
 /// What Dalia pays for a room she hires for clients of her own: she is a member of the studio, and has the member's rate, in
 /// pence an hour, where everybody else pays [demoStudioRates].
-const demoStudioMemberRates = <PriceRuleLine>[
+const _studioMemberRates = <PriceRuleLine>[
   PriceRuleLine(
     id: 'demo-rate-member-dalia',
     place: (kind: RentalPlaceKind.sessionRoom, id: demoTreatmentRoomId),
@@ -269,7 +269,7 @@ FakeRentalSeriesRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey ke
       if (key.id == demoStudioSpaceId) {
         // the rooms the studio hires out to the practitioners who give their own classes there
         rentals.prices.addAll([
-          for (final line in demoStudioRates.followedBy(demoStudioMemberRates)) (workspaceId: key.id, line: line),
+          for (final line in demoStudioRates.followedBy(_studioMemberRates)) (workspaceId: key.id, line: line),
         ]);
       }
       return rentals;
