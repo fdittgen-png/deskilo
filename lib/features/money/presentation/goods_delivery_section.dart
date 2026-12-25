@@ -4,7 +4,6 @@
 // left of it, the deliveries made so far, and Deliver, which opens the sheet (goods_delivery_sheet.dart).
 // What is left is the domain's rule (goods_delivery.dart); whether a line of an order may leave in parts is the server's
 // word (order_delivery.dart).
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -198,7 +197,7 @@ class GoodsDeliverySection extends ConsumerWidget {
     final format = appFormatOf(context);
     final words = deliveredGoodsWords(l10n, (
       date: format.dates(DateShape.date).format,
-      quantity: (text) => format.quantity(ExactQuantity.parse(text)),
+      quantity: format.quantity,
     ), facts, deliveryId);
     return [
       for (final line in lines)

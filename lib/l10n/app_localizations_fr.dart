@@ -23227,6 +23227,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: 'Pièces $codes',
       one: 'Pièce $codes',
+      zero: 'Pièces $codes',
     );
     return '$_temp0';
   }

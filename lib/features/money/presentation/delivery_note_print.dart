@@ -4,6 +4,7 @@
 // (the customer in the window) when the letter standard is on, else its bands; quick view, save or share like every
 // document. It names the day the goods left and the document they were sold on, each line with what this delivery
 // took and what is left; no price.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -66,9 +67,10 @@ class DeliveryNotePrint {
       currency: letterhead.currency,
     );
     final format = (date: formats.date, quantity: formats.quantity);
+    final wordFormats = (date: formats.date, quantity: (ExactQuantity left) => formats.quantity(left.text));
     final data = deliveryNoteReportData(
       delivery,
-      goods: (lines: goods, tracked: deliveredGoodsWords(l10n, format, left, delivery.id)),
+      goods: (lines: goods, tracked: deliveredGoodsWords(l10n, wordFormats, left, delivery.id)),
       deliveries: deliveries,
       heading: (
         source: source,

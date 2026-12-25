@@ -154,7 +154,7 @@ void main() {
   });
 
   test('the words: a lot once with its day of expiry, pieces by their codes, nothing of another delivery', () {
-    final format = (date: (DateTime day) => '${day.day}/${day.month}/${day.year}', quantity: (String text) => text);
+    final format = (date: (DateTime day) => '${day.day}/${day.month}/${day.year}', quantity: (ExactQuantity left) => left.text);
     expect(deliveredGoodsWords(_en, format, _facts, 'd1'), {
       'milk': 'Lot L7, expires 31/1/2027: 1.5 kg; Lot L8: 0.5 kg',
       'drills': 'Pieces A, B',
