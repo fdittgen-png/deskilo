@@ -12107,6 +12107,10 @@
   "@financesNothingOwed": {
     "description": "Me › Finances"
   },
+  "financesNothingOwedAsMember": "Als Mitglied ist nichts zu zahlen.",
+  "@financesNothingOwedAsMember": {
+    "description": "Me › Finances, above open invoices billed to me as a customer"
+  },
   "financesNothingPaid": "Noch keine beglichene Rechnung.",
   "@financesNothingPaid": {
     "description": "Me › Finances"

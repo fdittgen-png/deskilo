@@ -1500,6 +1500,7 @@ Map<String, _Getter> _part2() => {
   'featureWebMcpDesc': (l) => l.featureWebMcpDesc,
   'featuresTogetherNone': (l) => l.featuresTogetherNone,
   'federationDetails': (l) => l.federationDetails,
+  'financesNothingOwedAsMember': (l) => l.financesNothingOwedAsMember,
   'firstPlanHelper': (l) => l.firstPlanHelper,
   'frenchPlatformSecretAgain': (l) => l.frenchPlatformSecretAgain,
   'gettingStartedEnvDev': (l) => l.gettingStartedEnvDev,

@@ -22278,6 +22278,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get financesNothingOwed => 'Niente da pagare — è in regola.';
 
   @override
+  String get financesNothingOwedAsMember => 'Niente da pagare come membro.';
+
+  @override
   String get financesNothingPaid => 'Nessuna fattura ancora saldata.';
 
   @override

@@ -34417,6 +34417,12 @@ abstract class AppLocalizations {
   /// **'Nothing to pay — you are up to date.'**
   String get financesNothingOwed;
 
+  /// Me › Finances, above open invoices billed to me as a customer
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to pay as a member.'**
+  String get financesNothingOwedAsMember;
+
   /// Me › Finances
   ///
   /// In en, this message translates to:

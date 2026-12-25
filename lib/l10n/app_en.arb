@@ -29431,6 +29431,10 @@
   "@financesNothingOwed": {
     "description": "Me › Finances"
   },
+  "financesNothingOwedAsMember": "Nothing to pay as a member.",
+  "@financesNothingOwedAsMember": {
+    "description": "Me › Finances, above open invoices billed to me as a customer"
+  },
   "financesNothingPaid": "No settled invoice yet.",
   "@financesNothingPaid": {
     "description": "Me › Finances"

@@ -22087,6 +22087,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get financesNothingOwed => 'Nothing to pay — you are up to date.';
 
   @override
+  String get financesNothingOwedAsMember => 'Nothing to pay as a member.';
+
+  @override
   String get financesNothingPaid => 'No settled invoice yet.';
 
   @override

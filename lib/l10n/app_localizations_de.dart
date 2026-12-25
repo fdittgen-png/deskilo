@@ -22315,6 +22315,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get financesNothingOwed => 'Nichts zu zahlen — alles beglichen.';
 
   @override
+  String get financesNothingOwedAsMember =>
+      'Als Mitglied ist nichts zu zahlen.';
+
+  @override
   String get financesNothingPaid => 'Noch keine beglichene Rechnung.';
 
   @override

@@ -22241,6 +22241,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get financesNothingOwed => 'Nada que pagar — está al día.';
 
   @override
+  String get financesNothingOwedAsMember => 'Nada que pagar como miembro.';
+
+  @override
   String get financesNothingPaid => 'Aún no hay facturas saldadas.';
 
   @override
