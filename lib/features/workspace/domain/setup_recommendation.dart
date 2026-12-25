@@ -1,130 +1,21 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #2868 (ADR 0047 §3) — the plain questions the owner answers about the
-// space, and the rules that turn the answers into a level per process,
-// each with its reason. Data rather than code: one table the levels
-// screen reads. Legal obligations are not asked: they come from the tax
-// reference data (`setup_obligations.dart`).
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+// #2868 (ADR 0047 §3) — the rules that turn the owner's answers into a level
+// per process, each with its reason, and the additions the answers ask for or
+// suggest beside them. Data rather than code: one table the levels screen
+// reads. The questions themselves stand in `setup_question.dart`.
 import 'package:meta/meta.dart';
 import 'setup_levels.dart';
 
-/// The plain questions, in the order they are asked. Each is a fact the
-/// owner states about the space (ADR 0047 §3); legal obligations are not
-/// asked: they come from the tax reference data (`setup_obligations.dart`).
-const List<String> setupQuestions = [
-  'association',
-  'approve_bookings',
-  'members_owe_money',
-  'issue_invoices',
-  'pay_online',
-  'vat_registered',
-  'keep_books',
-  'tracks_purchases',
-  'several_rooms_or_sites',
-  'door_tablet',
-  'public_page',
-  'organised',
-];
-
-/// The owner's answer to each of [setupQuestions].
-class SetupAnswers {
-  const SetupAnswers({
-    this.association = false,
-    this.approveBookings = false,
-    this.membersOweMoney = false,
-    this.issueInvoices = false,
-    this.payOnline = false,
-    this.vatRegistered = false,
-    this.keepBooks = false,
-    this.tracksPurchases = false,
-    this.severalRoomsOrSites = false,
-    this.doorTablet = false,
-    this.publicPage = false,
-    this.organised = false,
-  });
-
-  /// The answers as stored (`workspace_setup_journeys.answers`): a
-  /// question missing is a no, and one this app does not ask is ignored.
-  factory SetupAnswers.fromJson(Object? json) {
-    final r = JsonReader.of(json, context: 'setup answers');
-    bool yes(String q) => r.boolOr(q, fallback: false);
-    return SetupAnswers(
-      association: yes('association'),
-      approveBookings: yes('approve_bookings'),
-      membersOweMoney: yes('members_owe_money'),
-      issueInvoices: yes('issue_invoices'),
-      payOnline: yes('pay_online'),
-      vatRegistered: yes('vat_registered'),
-      keepBooks: yes('keep_books'),
-      tracksPurchases: yes('tracks_purchases'),
-      severalRoomsOrSites: yes('several_rooms_or_sites'),
-      doorTablet: yes('door_tablet'),
-      publicPage: yes('public_page'),
-      organised: yes('organised'),
-    );
-  }
-
-  /// The kind of organisation: an association, a cooperative or a club
-  /// rather than a company.
-  final bool association;
-
-  /// Whether a booking waits for someone's approval; no means members
-  /// book directly.
-  final bool approveBookings;
-  final bool membersOweMoney;
-  final bool issueInvoices;
-  final bool payOnline;
-  final bool vatRegistered;
-  final bool keepBooks;
-  final bool tracksPurchases;
-  final bool severalRoomsOrSites;
-  final bool doorTablet;
-  final bool publicPage;
-
-  /// Committees, custom roles and questions, approvals by several people.
-  final bool organised;
-
-  /// The answer to [question], one of [setupQuestions].
-  bool operator [](String question) => switch (question) {
-    'association' => association,
-    'approve_bookings' => approveBookings,
-    'members_owe_money' => membersOweMoney,
-    'issue_invoices' => issueInvoices,
-    'pay_online' => payOnline,
-    'vat_registered' => vatRegistered,
-    'keep_books' => keepBooks,
-    'tracks_purchases' => tracksPurchases,
-    'several_rooms_or_sites' => severalRoomsOrSites,
-    'door_tablet' => doorTablet,
-    'public_page' => publicPage,
-    'organised' => organised,
-    _ => throw ArgumentError.value(question, 'question', 'not asked'),
-  };
-
-  /// These answers with [question] answered [yes] or no.
-  SetupAnswers withAnswer(String question, {required bool yes}) =>
-      SetupAnswers.fromJson({...toJson(), question: yes});
-
-  /// Every question and its answer, as stored.
-  Map<String, bool> toJson() => {for (final q in setupQuestions) q: this[q]};
-
-  @override
-  bool operator ==(Object other) =>
-      other is SetupAnswers && setupQuestions.every((q) => this[q] == other[q]);
-
-  @override
-  int get hashCode => Object.hashAll(setupQuestions.map((q) => this[q]));
-}
-
 /// One rule of the recommendation: [level] for [reason] when the owner
-/// answers yes to any of [anyOf]; a rule without questions always holds.
+/// answers yes to any of [anyOf] and to all of [allOf]; a rule without
+/// questions always holds.
 class SetupRule {
   const SetupRule(
     this.level,
     this.reason, {
     this.anyOf = const {},
-    this.whenPlaces,
+    this.allOf = const {},
   });
 
   final String level;
@@ -133,29 +24,26 @@ class SetupRule {
   final String reason;
   final Set<String> anyOf;
 
-  /// Whether the rule holds only for a business that books places (true) or
-  /// one that books none (false); null: either (#3702). The fallback of a
-  /// process that is about places is not "simple" for a studio without them.
-  final bool? whenPlaces;
+  /// What must be a yes as well: meeting rooms only for a business that books places.
+  final Set<String> allOf;
 
-  bool holdsFor(SetupAnswers answers, {bool booksPlaces = true}) =>
-      (whenPlaces == null || whenPlaces == booksPlaces) &&
-      (anyOf.isEmpty || anyOf.any((q) => answers[q]));
+  /// Whether [answers] call for this rule's level.
+  bool holdsFor(SetupAnswers answers) =>
+      (anyOf.isEmpty || anyOf.any((q) => answers[q])) && allOf.every((q) => answers[q]);
+
+  /// Whether the rule reads the answer to [question].
+  bool names(String question) => anyOf.contains(question) || allOf.contains(question);
 }
 
 /// Each process's rules, the first that holds wins; the last one of each
 /// process holds always. Data rather than code: a rule is a row.
 @visibleForTesting
 const Map<SetupProcess, List<SetupRule>> setupRecommendationRules = {
+  // The tablet at the door has no rule: it is an addition, for places or for classes, and says what it needs first.
   SetupProcess.bookings: [
-    // #3704 -- a tablet at the door is an addition (door_tablet), no longer the `measured` level: it needs bookings at
-    // `simple`, with or without places, and asks for no meeting rooms, parking or sites.
-    SetupRule('simple', 'door_tablet', anyOf: {'door_tablet'}),
-    SetupRule('resources', 'several_rooms', anyOf: {'several_rooms_or_sites'}),
-    SetupRule('simple', 'shared_places', whenPlaces: true),
-    // A business that books no places (its kind, or a choice already made)
-    // is not given place booking by an unrelated answer.
-    SetupRule('none', 'books_no_places', whenPlaces: false),
+    SetupRule('resources', 'several_rooms', anyOf: {'several_rooms_or_sites'}, allOf: {'books_places'}),
+    SetupRule('simple', 'shared_places', anyOf: {'books_places'}),
+    SetupRule('none', 'books_no_places'),
   ],
   SetupProcess.community: [
     SetupRule('organised', 'organised', anyOf: {'organised'}),
@@ -171,14 +59,17 @@ const Map<SetupProcess, List<SetupRule>> setupRecommendationRules = {
       'issues_invoices',
       anyOf: {'issue_invoices', 'vat_registered', 'keep_books'},
     ),
-    // Tracking purchases shares their costs on invoices
-    // (expenseRepartition).
-    SetupRule('invoices', 'tracks_purchases', anyOf: {'tracks_purchases'}),
     SetupRule(
-      'statements',
-      'members_owe',
-      anyOf: {'members_owe_money', 'pay_online'},
+      'invoices',
+      'sells_to_customers',
+      anyOf: {'sells_at_counter', 'makes_quotes', 'takes_orders', 'runs_projects'},
     ),
+    // More than the purchases levels need: a business that tracks what it buys is taken to sell by invoice.
+    SetupRule('invoices', 'tracks_purchases', anyOf: {'tracks_purchases'}),
+    SetupRule('invoices', 'keeps_stock', anyOf: {'keeps_stock'}),
+    SetupRule('statements', 'members_owe', anyOf: {'members_owe_money'}),
+    SetupRule('statements', 'pay_online', anyOf: {'pay_online'}),
+    SetupRule('statements', 'gives_sessions', anyOf: {'gives_sessions'}),
     SetupRule('none', 'no_money'),
   ],
   SetupProcess.payments: [
@@ -192,6 +83,7 @@ const Map<SetupProcess, List<SetupRule>> setupRecommendationRules = {
   ],
   SetupProcess.purchases: [
     SetupRule('full', 'tracks_purchases', anyOf: {'tracks_purchases'}),
+    SetupRule('expenses', 'keeps_stock', anyOf: {'keeps_stock'}),
     SetupRule('none', 'no_purchases'),
   ],
   SetupProcess.presentation: [
@@ -206,71 +98,51 @@ const Map<SetupProcess, List<SetupRule>> setupRecommendationRules = {
 typedef SetupRecommendation = ({String level, String reason});
 
 /// The levels [answers] call for, each with its reason; every process is
-/// named, and the result never has a gap ([setupVectorGaps] is empty).
-Map<SetupProcess, SetupRecommendation> recommendSetupLevels(
-  SetupAnswers answers, {
-  bool booksPlaces = true,
-}) => {
-  for (final MapEntry(key: process, value: rules)
-      in setupRecommendationRules.entries)
-    process: () {
-      final rule = rules.firstWhere(
-        (r) => r.holdsFor(answers, booksPlaces: booksPlaces),
-      );
-      return (level: rule.level, reason: rule.reason);
-    }(),
-};
-
-/// The processes whose rules name one of [questions]: answering a question
-/// recomputes only these (#3702), derived from [setupRecommendationRules].
-Set<SetupProcess> setupProcessesNaming(Iterable<String> questions) => {
-  for (final MapEntry(key: process, value: rules)
-      in setupRecommendationRules.entries)
-    if (rules.any((r) => questions.any(r.anyOf.contains))) process,
-};
-
-/// What a space already does that answers a question yes: the process and
-/// the lowest level that stands for it (#3076). A question with no such
-/// evidence in the levels (an association, approval before booking) is not
-/// listed and stays a no until the owner says otherwise.
-const Map<String, ({SetupProcess process, String level})>
-setupQuestionEvidence = {
-  'members_owe_money': (process: SetupProcess.money, level: 'statements'),
-  'issue_invoices': (process: SetupProcess.money, level: 'invoices'),
-  'pay_online': (process: SetupProcess.payments, level: 'online'),
-  'vat_registered': (process: SetupProcess.tax, level: 'vat'),
-  'keep_books': (process: SetupProcess.tax, level: 'books'),
-  'tracks_purchases': (process: SetupProcess.purchases, level: 'expenses'),
-  'several_rooms_or_sites': (
-    process: SetupProcess.bookings,
-    level: 'resources',
-  ),
-  // #3704 -- the door tablet is an addition now: no level stands for it, so it is asked
-  'public_page': (process: SetupProcess.presentation, level: 'public'),
-  'organised': (process: SetupProcess.community, level: 'organised'),
-};
-
-/// The answers the levels a space reaches stand for: a question is yes
-/// where its evidence is reached. The questions open from these, so an
-/// owner who arrives mid-way is not asked to describe a space the app
-/// already knows.
-SetupAnswers setupAnswersFromLevels(SetupLevelVector now) {
-  int rank(SetupProcess p, String? level) =>
-      setupLevels[p]!.indexWhere((l) => l.id == level);
-  return SetupAnswers.fromJson({
-    for (final MapEntry(key: question, value: e) in setupQuestionEvidence.entries)
-      question: rank(e.process, now[e.process]) >= rank(e.process, e.level),
-  });
+/// named, and the result never has a gap ([setupVectorGaps] is empty). An
+/// answer that makes no sense without another one counts as no.
+Map<SetupProcess, SetupRecommendation> recommendSetupLevels(SetupAnswers answers) {
+  final settled = answers.settled;
+  return {
+    for (final MapEntry(key: process, value: rules) in setupRecommendationRules.entries)
+      process: () {
+        final rule = rules.firstWhere((r) => r.holdsFor(settled));
+        return (level: rule.level, reason: rule.reason);
+      }(),
+  };
 }
 
-/// #3704 -- the additions [answers] ask for (switched on with the levels) and those they suggest beside [levels] (shown
-/// with their own switch, left off until the owner switches them): a tablet at the door asks for `door_tablet`; money at
-/// `invoices` suggests the reminders, the carnets, the guest passes and the report design. Stock is never implied.
+/// Where [level] stands among the levels of [process], the lowest at 0.
+int setupLevelRank(SetupProcess process, String? level) => setupLevels[process]!.indexWhere((l) => l.id == level);
+
+/// The level a yes to [question] calls for in each process whose rules name it. Answering a question works out only
+/// these processes again.
+Map<SetupProcess, String> setupLevelsNaming(String question) => {
+  for (final MapEntry(key: process, value: rules) in setupRecommendationRules.entries)
+    if (rules.where((r) => r.names(question)).firstOrNull case final rule?) process: rule.level,
+};
+
+/// The additions a yes in [answers] asks for beside [levels] and those the answers only suggest (shown with their own
+/// switch, left off until the owner switches them). An addition is asked for once its process reaches the level it
+/// needs: members who owe money get invoices only where invoices are issued. One whose question calls for no level of
+/// that process is asked for all the same, so the page can say what it needs first (the tablet at the door).
 ({Set<String> asked, Set<String> suggested}) recommendSetupAdditions(SetupAnswers answers, SetupLevelVector levels) {
-  int rank(SetupProcess p, String? level) => setupLevels[p]!.indexWhere((l) => l.id == level);
-  final invoices = rank(SetupProcess.money, levels[SetupProcess.money]) >= rank(SetupProcess.money, 'invoices');
+  bool reached(SetupProcess p, String level) => setupLevelRank(p, levels[p]) >= setupLevelRank(p, level);
+  final yes = answers.settled.yes;
+  final invoices = reached(SetupProcess.money, 'invoices');
   return (
-    asked: {if (answers.doorTablet) 'door_tablet'},
-    suggested: {if (invoices) ...{'payment_reminders', 'carnets', 'guest_passes', 'report_design'}},
+    asked: {
+      for (final q in setupQuestionTable)
+        if (yes.contains(q.id))
+          for (final id in q.brings)
+            if (setupAdditionOf(id) case final a?
+                when reached(a.process, a.needs) || !setupLevelsNaming(q.id).containsKey(a.process))
+              id,
+    },
+    suggested: {
+      if (invoices) ...{'payment_reminders', 'report_design'},
+      if (invoices && yes.contains('books_places')) ...{'carnets', 'guest_passes'},
+      if (yes.contains('gives_sessions')) 'teachers',
+      if (reached(SetupProcess.purchases, 'full')) 'premises',
+    },
   );
 }

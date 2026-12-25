@@ -94,6 +94,10 @@ final class _Owed extends _Proof {
 
 /// Every migration from [_floor] on that changes a master's shape and writes its rows, and what proves it.
 const Map<String, _Proof> _shapeChanges = {
+  // a live recurring cost keeps every period it has written and continues on the day of its series
+  '1365_recurring_cost_dates.sql': _Fixture(
+    'supabase/tests/database/1365_recurring_cost_dates.sql',
+  ),
   // whoever was marked as employed is employed since a day nobody knows
   '1356_employment_terms.sql': _Fixture(
     'supabase/tests/database/899_employment_terms.sql',

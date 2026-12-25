@@ -72,7 +72,6 @@ const _withoutRequestId = <String, String>{
   'respond_to_event': _refusedByState, // an event already decided is refused
   'supplier_party_link_v1': _toDo,
   'supplier_party_unlink_v1': _toDo,
-  'sweep_expense_schedules': _refusedByState, // one occurrence per schedule and day (on conflict do nothing)
   'sweep_payment_reminders': _toDo,
 };
 

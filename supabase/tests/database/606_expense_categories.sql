@@ -55,7 +55,7 @@ insert into public.members (id, workspace_id, user_id, is_owner, is_admin, statu
 -- ── what a business starts with ──
 select is((select string_agg(code || case when retired_at is null then '' else '!' end, ',' order by sort_order)
              from public.expense_categories where workspace_id = pg_temp.u(101)),
-  'coffee,supplies,equipment,other,scheduled!', 'a business starts with four active categories and the retired scheduled');
+  'coffee,supplies,equipment,rent,subscriptions,other,scheduled!', 'a business starts with six active categories and the retired scheduled');
 
 -- ── naming one ──
 select is(pg_temp.exp(2, 101, 'Coffee') ~ '^[0-9a-f-]{36}$', true, 'an expense names a category by its code, case-folded');

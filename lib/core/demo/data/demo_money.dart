@@ -26,6 +26,7 @@ import '../demo_space_ids.dart';
 import '../seed/demo_studio_course.dart' show demoStudioCoursePriceMinor, demoStudioCourseServiceId;
 import 'event_repository.dart';
 import 'fixture_clock.dart';
+import 'lease_commitment_repository.dart';
 import 'money/demo_accounting_source_queries.dart';
 import 'money/demo_billing_rules_repository.dart';
 import 'money/demo_commercial_terms_repository.dart';
@@ -552,6 +553,10 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
   /// two-lane rule: matching amount → added, deviation → needs a reason
   /// and goes pending; a rejected one resends the same way.
   final expenseSchedules = <ExpenseSchedule>[];
+
+  /// The periods of the contracts the business pays, as the commitments page lists them; the space's own page once
+  /// its stores are open.
+  FakeLeaseCommitmentRepository contractPeriods = FakeLeaseCommitmentRepository();
   final expenseOccurrences = <ExpenseOccurrence>[];
   final createdSchedules =
       <({String title, int amountCents, ScheduleUnit unit, int every,

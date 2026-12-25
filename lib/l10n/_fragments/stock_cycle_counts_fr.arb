@@ -1,7 +1,7 @@
 {
-  "settingLabelStockCycleCountHighValueMinor": "Inventaire tournant : seuil de forte valeur",
+  "settingLabelStockCycleCountHighValueMinor": "Les articles sont considérés de valeur à partir de",
   "settingHintStockCycleCountHighValueMinor": "La valeur, en unités mineures de la devise de l’entreprise, à partir de laquelle ce qu’un lieu contient d’un article est de forte valeur pour un plan d’inventaire tournant sans seuil propre.",
-  "settingLabelStockExpiryHorizonDays": "Rapport de péremption : horizon",
+  "settingLabelStockExpiryHorizonDays": "Le rapport de péremption couvre les prochains",
   "@settingLabelStockExpiryHorizonDays": {
     "description": "#4431 setting label"
   },
@@ -9,6 +9,6 @@
   "@settingHintStockExpiryHorizonDays": {
     "description": "#4431 setting hint"
   },
-  "settingLabelStockCycleCountOverdueDays": "Inventaire tournant : en retard après",
+  "settingLabelStockCycleCountOverdueDays": "Un comptage échu est signalé après",
   "settingHintStockCycleCountOverdueDays": "Combien de jours une tâche d’inventaire tournant peut rester ouverte après son échéance avant que la boîte de réception la dise en retard."
 }

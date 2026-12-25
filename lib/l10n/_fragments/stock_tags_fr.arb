@@ -1,6 +1,6 @@
 {
   "@@locale": "fr",
-  "settingLabelStockTagRebindGraceDays": "Jours avant de réutiliser une étiquette retirée",
+  "settingLabelStockTagRebindGraceDays": "Une étiquette retirée peut resservir après",
   "settingHintStockTagRebindGraceDays": "Combien de jours après son retrait un code d'étiquette peut être lié de nouveau. 0 : tout de suite. Une étiquette en vigueur n'est jamais liée deux fois.",
   "settingLabelStockRepeatedScan": "Un code scanné de nouveau",
   "settingHintStockRepeatedScan": "Ce que fait une feuille de marchandises quand le même code est scanné de nouveau : ajouter un de plus à la ligne, ou demander la quantité.",

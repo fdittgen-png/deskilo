@@ -11,7 +11,7 @@
   "@settingLabelMenuStaffFirstActivity": {
     "description": "#4620 a setting: the staff's first main activity"
   },
-  "settingHintMenuStaffFirstActivity": "calendar, reserve, classes or till: the main activity that opens the menu and the bar for the staff, and for the owners after the overview. The others follow in the usual order.",
+  "settingHintMenuStaffFirstActivity": "The main activity that opens the menu and the bar for the staff, and for the owners after the overview. The others follow in the usual order.",
   "@settingHintMenuStaffFirstActivity": {
     "description": "#4620 a setting: the staff's first main activity"
   },
@@ -19,7 +19,7 @@
   "@settingLabelMenuMemberFirstActivity": {
     "description": "#4620 a setting: a member's first main activity"
   },
-  "settingHintMenuMemberFirstActivity": "reserve, calendar or classes: the main activity that opens the menu and the bar for a member. The others follow in the usual order.",
+  "settingHintMenuMemberFirstActivity": "The main activity that opens the menu and the bar for a member. The others follow in the usual order.",
   "@settingHintMenuMemberFirstActivity": {
     "description": "#4620 a setting: a member's first main activity"
   },

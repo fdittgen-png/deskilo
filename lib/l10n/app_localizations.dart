@@ -13993,7 +13993,7 @@ abstract class AppLocalizations {
   /// #3283 a business example under the setup question approve_bookings.
   ///
   /// In en, this message translates to:
-  /// **'For example: a member asks for Thursday\'s meeting room and the manager confirms it.'**
+  /// **'For example: somebody asks for Thursday at 10:00 and the manager confirms it.'**
   String get businessExampleApproveBookings;
 
   /// #3283 a business example under the setup question association.
@@ -14002,16 +14002,34 @@ abstract class AppLocalizations {
   /// **'For example: the members elect a board and hold a general meeting each year.'**
   String get businessExampleAssociation;
 
+  /// The example under the setup question 'books_places'; it holds for every kind of business that is asked it.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: a member takes desk A3 for Thursday morning.'**
+  String get businessExampleBooksPlaces;
+
   /// #3283 a business example under the setup question door_tablet.
   ///
   /// In en, this message translates to:
   /// **'For example: members tap their badge on a tablet by the entrance as they arrive.'**
   String get businessExampleDoorTablet;
 
+  /// The example under the setup question 'employs_people'; it holds for every kind of business that is asked it.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: a receptionist since March, with their contract and their holidays.'**
+  String get businessExampleEmploysPeople;
+
+  /// The example under the setup question 'gives_sessions'; it holds for every kind of business that is asked it.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: a yoga class on Tuesday at 18:00 or a haircut on Friday at 10:00.'**
+  String get businessExampleGivesSessions;
+
   /// #3283 a business example under the setup question issue_invoices.
   ///
   /// In en, this message translates to:
-  /// **'For example: a company member needs a numbered invoice for its accounts each month.'**
+  /// **'For example: a customer needs a numbered invoice for their accounts.'**
   String get businessExampleIssueInvoices;
 
   /// #3283 a business example under the setup question keep_books.
@@ -14019,6 +14037,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For example: your accountant asks for the year\'s books and the bank statements.'**
   String get businessExampleKeepBooks;
+
+  /// The example under the setup question 'keeps_client_records'; it holds for every kind of business that is asked it.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: what was agreed with a client last time, for those who may read it.'**
+  String get businessExampleKeepsClientRecords;
+
+  /// The example under the setup question 'keeps_stock'; it holds for every kind of business that is asked it.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: how many mugs are left, and when to order more.'**
+  String get businessExampleKeepsStock;
+
+  /// The example under the setup question 'makes_quotes'; it holds for every kind of business that is asked it.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: a customer asks what the work costs before they say yes.'**
+  String get businessExampleMakesQuotes;
 
   /// #3283 a business example under the setup question members_owe_money.
   ///
@@ -14029,31 +14065,55 @@ abstract class AppLocalizations {
   /// #3283 a business example under the setup question organised.
   ///
   /// In en, this message translates to:
-  /// **'For example: an expense over a set amount needs the approval of two board members.'**
+  /// **'For example: an expense over a set amount needs the approval of two people.'**
   String get businessExampleOrganised;
 
   /// #3283 a business example under the setup question pay_online.
   ///
   /// In en, this message translates to:
-  /// **'For example: a member pays this month\'s statement by card from their phone.'**
+  /// **'For example: an invoice is paid by card from a phone.'**
   String get businessExamplePayOnline;
 
   /// #3283 a business example under the setup question public_page.
   ///
   /// In en, this message translates to:
-  /// **'For example: someone looking for a desk nearby finds your page and writes to you.'**
+  /// **'For example: somebody nearby finds your page and writes to you.'**
   String get businessExamplePublicPage;
+
+  /// The example under the setup question 'runs_projects'; it holds for every kind of business that is asked it.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: a new kitchen, with its tasks and the day it is finished.'**
+  String get businessExampleRunsProjects;
+
+  /// The example under the setup question 'sells_at_counter'; it holds for every kind of business that is asked it.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: a customer pays for a coffee and takes the receipt.'**
+  String get businessExampleSellsAtCounter;
 
   /// #3283 a business example under the setup question several_rooms_or_sites.
   ///
   /// In en, this message translates to:
-  /// **'For example: an open space, two meeting rooms and a second address across town.'**
+  /// **'For example: an open space and two meeting rooms.'**
   String get businessExampleSeveralRoomsOrSites;
+
+  /// The example under the setup question 'several_sites'; it holds for every kind of business that is asked it.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: a main address and a second one across town.'**
+  String get businessExampleSeveralSites;
+
+  /// The example under the setup question 'takes_orders'; it holds for every kind of business that is asked it.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: twenty chairs are ordered, eight are delivered today and the rest next week.'**
+  String get businessExampleTakesOrders;
 
   /// #3283 a business example under the setup question tracks_purchases.
   ///
   /// In en, this message translates to:
-  /// **'For example: the rent, the cleaning and the coffee machine you buy for the space.'**
+  /// **'For example: the rent, the cleaning, the coffee machine.'**
   String get businessExampleTracksPurchases;
 
   /// #3283 a business example under the setup question vat_registered.
@@ -18936,6 +18996,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Move this payment'**
   String get creditMoveTitle;
+
+  /// the title of the page of one credit note; number is its number, a reference
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note {number}'**
+  String creditNotePageTitle(String number);
 
   /// Credit note: question to someone who may switch the feature on
   ///
@@ -27655,6 +27721,12 @@ abstract class AppLocalizations {
   /// **'Other'**
   String get expenseCategoryOther;
 
+  /// Expense category option: the rent of the premises
+  ///
+  /// In en, this message translates to:
+  /// **'Rent'**
+  String get expenseCategoryRent;
+
   /// #4512 expense categories: expenseCategoryRestore
   ///
   /// In en, this message translates to:
@@ -27690,6 +27762,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scheduled expenses'**
   String get expenseCategoryScheduled;
+
+  /// Expense category option: costs that come back, such as internet or software
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions'**
+  String get expenseCategorySubscriptions;
 
   /// Expense category option
   ///
@@ -54134,24 +54212,6 @@ abstract class AppLocalizations {
   /// **'RFID / NFC badges'**
   String get nfcConfigTitle;
 
-  /// #4223 the example under the approve-bookings question, for a business without places
-  ///
-  /// In en, this message translates to:
-  /// **'For example: a client asks for Thursday and the manager confirms it.'**
-  String get noPlacesBusinessExampleApproveBookings;
-
-  /// #4223 the example under the public-page question, for a business without places
-  ///
-  /// In en, this message translates to:
-  /// **'For example: someone looking for a consultation nearby finds your page and writes to you.'**
-  String get noPlacesBusinessExamplePublicPage;
-
-  /// #4223 the example under the several-sites question, for a business without places
-  ///
-  /// In en, this message translates to:
-  /// **'For example: a main address and a second one across town.'**
-  String get noPlacesBusinessExampleSeveralSites;
-
   /// #4223 setupStepHint: the label for case 'hours' of a business without bookable places.
   ///
   /// In en, this message translates to:
@@ -54163,12 +54223,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What your offer costs: prices and plans.'**
   String get noPlacesSetupPricingHint;
-
-  /// #4223 the several rooms or sites question, for a business without places
-  ///
-  /// In en, this message translates to:
-  /// **'Several sites or addresses'**
-  String get noPlacesSetupQuestionSeveralSites;
 
   /// #3547 setupStepHint: the label for case 'services' of a business without bookable places.
   ///
@@ -74985,7 +75039,7 @@ abstract class AppLocalizations {
   /// **'weekend, saturday, sunday'**
   String get searchWordsSettingCalendarWeekdays;
 
-  /// never shown: everyday words, separated by commas, that lead the search to the setting "Client records: months after the last appointment"; words a person would type, not a translation
+  /// never shown: everyday words, separated by commas, that lead the search to the setting "Client records: readable after the last appointment for"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
   /// **'notes, health'**
@@ -79779,6 +79833,36 @@ abstract class AppLocalizations {
   /// **'Warn only'**
   String get settingChoiceCounterCommissioningModeWarn;
 
+  /// a choice of the setting "Sales without a named customer", in a list of settings and in its form; about two words
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed'**
+  String get settingChoiceCounterCustomerlessSalesAllowed;
+
+  /// a choice of the setting "Sales without a named customer", in a list of settings and in its form; about two words
+  ///
+  /// In en, this message translates to:
+  /// **'Refused'**
+  String get settingChoiceCounterCustomerlessSalesRefused;
+
+  /// a choice of the setting "How a counter receipt leaves the counter", in a list of settings and in its form; about two words
+  ///
+  /// In en, this message translates to:
+  /// **'Shared and printed'**
+  String get settingChoiceCounterDocumentChannelBoth;
+
+  /// a choice of the setting "How a counter receipt leaves the counter", in a list of settings and in its form; about two words
+  ///
+  /// In en, this message translates to:
+  /// **'Printed'**
+  String get settingChoiceCounterDocumentChannelPrint;
+
+  /// a choice of the setting "How a counter receipt leaves the counter", in a list of settings and in its form; about two words
+  ///
+  /// In en, this message translates to:
+  /// **'Shared'**
+  String get settingChoiceCounterDocumentChannelShare;
+
   /// #5230 the counter.fiscal_obligation choice none
   ///
   /// In en, this message translates to:
@@ -79790,6 +79874,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fiscal register required'**
   String get settingChoiceCounterFiscalObligationRegister;
+
+  /// a choice of the setting "The cost of an item in the margins is", in a list of settings and in its form; it goes on from the name of the setting
+  ///
+  /// In en, this message translates to:
+  /// **'The average of its purchases'**
+  String get settingChoicePurchaseItemCostMethodAverage;
+
+  /// a choice of the setting "The cost of an item in the margins is", in a list of settings and in its form; it goes on from the name of the setting
+  ///
+  /// In en, this message translates to:
+  /// **'That of its last purchase'**
+  String get settingChoicePurchaseItemCostMethodLast;
+
+  /// a choice of the settings "Classes: what a late cancellation costs" and "Classes: what a booking nobody came to costs": the session of a card or subscription that the booking used stays spent
+  ///
+  /// In en, this message translates to:
+  /// **'The session it used'**
+  String get settingChoiceSessionsCostCredit;
+
+  /// the other choice of the same two settings: the session comes back
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing'**
+  String get settingChoiceSessionsCostNothing;
 
   /// the choice await of the setting sessions.fee_on_confirm
   ///
@@ -79917,23 +80025,11 @@ abstract class AppLocalizations {
   /// **'The setting could not be saved'**
   String get settingCouldNotSave;
 
-  /// #2484 settings: Current value.
+  /// the button and the title of the values a setting has had
   ///
   /// In en, this message translates to:
-  /// **'Now: {value} {unit}'**
-  String settingCurrentValue(String value, String unit);
-
-  /// #2484 settings: Edit button.
-  ///
-  /// In en, this message translates to:
-  /// **'Change'**
-  String get settingEdit;
-
-  /// #5229 settings: the accessible name of a setting's Change button
-  ///
-  /// In en, this message translates to:
-  /// **'Change {setting}'**
-  String settingEditOf(String setting);
+  /// **'Earlier values'**
+  String get settingEarlierValues;
 
   /// #4655 settings: a setting the person may not change says which right changes it.
   ///
@@ -80538,13 +80634,13 @@ abstract class AppLocalizations {
   /// #4620 a setting: a member's first main activity
   ///
   /// In en, this message translates to:
-  /// **'reserve, calendar or classes: the main activity that opens the menu and the bar for a member. The others follow in the usual order.'**
+  /// **'The main activity that opens the menu and the bar for a member. The others follow in the usual order.'**
   String get settingHintMenuMemberFirstActivity;
 
   /// #4620 a setting: the staff's first main activity
   ///
   /// In en, this message translates to:
-  /// **'calendar, reserve, classes or till: the main activity that opens the menu and the bar for the staff, and for the owners after the overview. The others follow in the usual order.'**
+  /// **'The main activity that opens the menu and the bar for the staff, and for the owners after the overview. The others follow in the usual order.'**
   String get settingHintMenuStaffFirstActivity;
 
   /// #2487 settings: Setting hint.
@@ -80670,7 +80766,7 @@ abstract class AppLocalizations {
   /// #3294 step 4 items on purchase lines
   ///
   /// In en, this message translates to:
-  /// **'average: every approved purchase of the item up to the end of the period, weighed by its units. last: the latest purchase dated by then. It changes no document, only the margin figures.'**
+  /// **'The average: every approved purchase of the item up to the end of the period, weighed by its units. The last purchase: the latest one dated by then. It changes no document, only the margin figures.'**
   String get settingHintPurchaseItemCostMethod;
 
   /// #2574 maker-checker settings
@@ -80814,7 +80910,7 @@ abstract class AppLocalizations {
   /// Shown as a text in settings labels (workspace).
   ///
   /// In en, this message translates to:
-  /// **'enrolled_kiosks: only on the devices this business enrolled as kiosks, which greet each person by name. any_device: on any device, where nobody is named before the PIN.'**
+  /// **'Enrolled kiosks only: the devices this business enrolled as kiosks, which greet each person by name. Any device: nobody is named before the PIN.'**
   String get settingHintSecurityBadgeSigninWhere;
 
   /// Shown as a text in settings labels (workspace).
@@ -80940,7 +81036,7 @@ abstract class AppLocalizations {
   /// #3632 a booking rule in the settings
   ///
   /// In en, this message translates to:
-  /// **'credit: the session the booking used stays spent; nothing: it comes back.'**
+  /// **'The session it used: it stays spent. Nothing: it comes back.'**
   String get settingHintSessionsLateCancelCost;
 
   /// what the setting sessions.max_leaders does
@@ -80970,7 +81066,7 @@ abstract class AppLocalizations {
   /// #3632 a booking rule in the settings
   ///
   /// In en, this message translates to:
-  /// **'credit: the session it used stays spent; nothing: it comes back.'**
+  /// **'The session it used: it stays spent. Nothing: it comes back.'**
   String get settingHintSessionsNoShowCost;
 
   /// #3632 a booking rule in the settings
@@ -81255,12 +81351,6 @@ abstract class AppLocalizations {
   /// **'No stored version: the default applies.'**
   String get settingHistoryEmpty;
 
-  /// #5229 settings: the accessible name of a setting's History button
-  ///
-  /// In en, this message translates to:
-  /// **'History of {setting}'**
-  String settingHistoryOf(String setting);
-
   /// #3732 Platform setting apps.promises_android_fdroid: its name in the settings editor
   ///
   /// In en, this message translates to:
@@ -81330,7 +81420,7 @@ abstract class AppLocalizations {
   /// #2380 Settings: the window of a suggestion by amount.
   ///
   /// In en, this message translates to:
-  /// **'Invoice window for a payment without reference'**
+  /// **'A payment without a reference may match invoices of the last'**
   String get settingLabelBankMatchWindowDays;
 
   /// #2578 BI settings
@@ -81372,19 +81462,19 @@ abstract class AppLocalizations {
   /// #2578 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Monthly evolution length'**
+  /// **'A chart by month shows'**
   String get settingLabelBiSeriesMonths;
 
   /// #2578 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Quarterly evolution length'**
+  /// **'A chart by quarter shows'**
   String get settingLabelBiSeriesQuarters;
 
   /// #2578 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Yearly evolution length'**
+  /// **'A chart by year shows'**
   String get settingLabelBiSeriesYears;
 
   /// #2486 settings: Setting label.
@@ -81402,13 +81492,13 @@ abstract class AppLocalizations {
   /// #2486 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Check-in reminder lead time'**
+  /// **'The reminder to check in comes before the start by'**
   String get settingLabelBookingCheckInReminderLeadMinutes;
 
   /// #2486 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Check-in reminder horizon'**
+  /// **'A device prepares check-in reminders for the next'**
   String get settingLabelBookingCheckInReminderLookaheadDays;
 
   /// #2486 settings: Setting label.
@@ -81420,13 +81510,13 @@ abstract class AppLocalizations {
   /// #2486 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Shortest on-the-spot stay'**
+  /// **'A stay taken on the spot lasts at least'**
   String get settingLabelBookingWalkUpFloorMinutes;
 
   /// #2486 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'On-the-spot stay'**
+  /// **'A stay taken on the spot lasts'**
   String get settingLabelBookingWalkUpWindowMinutes;
 
   /// Settings editor: the label of the setting that says what kind of business the workspace is (#3549).
@@ -81516,13 +81606,13 @@ abstract class AppLocalizations {
   /// #4182 the setting: the window after a practitioner's last appointment
   ///
   /// In en, this message translates to:
-  /// **'Client records: months after the last appointment'**
+  /// **'Client records: readable after the last appointment for'**
   String get settingLabelClientRecordsAccessWindowMonths;
 
   /// #4367 setting label/hint or refusal
   ///
   /// In en, this message translates to:
-  /// **'Count the drawer blind'**
+  /// **'The count does not show what is expected'**
   String get settingLabelCounterBlindCount;
 
   /// #4932 till commissioning
@@ -81582,19 +81672,19 @@ abstract class AppLocalizations {
   /// #4373 setting label
   ///
   /// In en, this message translates to:
-  /// **'Longest offline period (minutes)'**
+  /// **'The till may sell without a connection for'**
   String get settingLabelCounterOfflineMaxMinutes;
 
   /// #4373 setting label
   ///
   /// In en, this message translates to:
-  /// **'Most offline sales per till session'**
+  /// **'Sales without a connection per till session at most'**
   String get settingLabelCounterOfflineMaxSales;
 
   /// #4373 setting label
   ///
   /// In en, this message translates to:
-  /// **'Price difference allowed offline (%)'**
+  /// **'The price of a sale without a connection may differ by'**
   String get settingLabelCounterOfflinePriceTolerance;
 
   /// #4367 setting label/hint or refusal
@@ -81612,7 +81702,7 @@ abstract class AppLocalizations {
   /// #4454 the setting counter.terminal_operator_minutes in the business settings
   ///
   /// In en, this message translates to:
-  /// **'Board cashier: minutes'**
+  /// **'A cashier stays signed in at a board for'**
   String get settingLabelCounterTerminalOperatorMinutes;
 
   /// #4454 the setting counter.terminal_pair_attempts in the business settings
@@ -81630,7 +81720,7 @@ abstract class AppLocalizations {
   /// #4932 till commissioning
   ///
   /// In en, this message translates to:
-  /// **'TSE outage cutoff (hours)'**
+  /// **'The till goes on without its TSE for'**
   String get settingLabelCounterTseOutageCutoffHours;
 
   /// #2488 Setting label.
@@ -81648,13 +81738,13 @@ abstract class AppLocalizations {
   /// #2486 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Directory look-ahead'**
+  /// **'The list of members shows who comes in the next'**
   String get settingLabelDirectoryUpcomingWindowDays;
 
   /// #2484 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Days to pay before the first reminder'**
+  /// **'The first reminder is due after'**
   String get settingLabelDunningFirstAfterDays;
 
   /// #5145 Settings: the largest supplier e-invoice the inbox reads.
@@ -81666,7 +81756,7 @@ abstract class AppLocalizations {
   /// #4325 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'E-invoice attempt left half-way'**
+  /// **'An e-invoice that was not sent is reported after'**
   String get settingLabelEinvoiceStuckAttemptMinutes;
 
   /// #2563 C2 answer wait: settingLabelFederationAnswerWaitSeconds
@@ -81780,7 +81870,7 @@ abstract class AppLocalizations {
   /// #2487 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Message edit window'**
+  /// **'A sent message can be changed for'**
   String get settingLabelMessagingEditWindowMinutes;
 
   /// #2485 settings: Settings group title.
@@ -81882,7 +81972,7 @@ abstract class AppLocalizations {
   /// #2486 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Online window'**
+  /// **'Somebody counts as online for'**
   String get settingLabelPresenceOnlineWindowMinutes;
 
   /// #3098 settings: Setting label.
@@ -81900,19 +81990,19 @@ abstract class AppLocalizations {
   /// #3294 step 4 items on purchase lines
   ///
   /// In en, this message translates to:
-  /// **'How an item\'s unit cost is read in the margins'**
+  /// **'The cost of an item in the margins is'**
   String get settingLabelPurchaseItemCostMethod;
 
   /// #2574 maker-checker settings
   ///
   /// In en, this message translates to:
-  /// **'Payments a second person records from (currency units)'**
+  /// **'A second person records payments from'**
   String get settingLabelPurchasePaymentChecker;
 
   /// #2574 maker-checker settings
   ///
   /// In en, this message translates to:
-  /// **'Amount below which one person may decide their own bills and reimbursements (currency units)'**
+  /// **'One person may approve a bill below'**
   String get settingLabelPurchaseSingleApproval;
 
   /// #2863 supplier lookup
@@ -81924,37 +82014,37 @@ abstract class AppLocalizations {
   /// #2863 supplier lookup
   ///
   /// In en, this message translates to:
-  /// **'Supplier lookup wait (seconds)'**
+  /// **'A supplier lookup gives up after'**
   String get settingLabelPurchaseSupplierLookupTimeoutSeconds;
 
   /// #4968 purchase controls
   ///
   /// In en, this message translates to:
-  /// **'Bill variance tolerance'**
+  /// **'A bill may differ from its order by'**
   String get settingLabelPurchaseVarianceTolerance;
 
   /// #4291 label of the setting quotes.default_validity_days
   ///
   /// In en, this message translates to:
-  /// **'Default validity of a quote'**
+  /// **'A new quote is valid for'**
   String get settingLabelQuoteDefaultValidity;
 
   /// #4996 label of the setting quotes.line_number_step
   ///
   /// In en, this message translates to:
-  /// **'Line number step of quotes and orders'**
+  /// **'Lines of quotes and orders are numbered in steps of'**
   String get settingLabelQuoteLineNumberStep;
 
   /// #4291 label of the setting quotes.max_validity_days
   ///
   /// In en, this message translates to:
-  /// **'Longest validity of a quote'**
+  /// **'A quote may be valid for at most'**
   String get settingLabelQuoteMaxValidity;
 
   /// #2487 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Recent export window'**
+  /// **'An export of the data counts as recent for'**
   String get settingLabelReadinessRecentExportDays;
 
   /// #2378 records location
@@ -81984,7 +82074,7 @@ abstract class AppLocalizations {
   /// #2571 retention settings
   ///
   /// In en, this message translates to:
-  /// **'Record retention, US state (years)'**
+  /// **'The US state asks to keep records for'**
   String get settingLabelRetentionUsYears;
 
   /// Name of the setting: how the goods of a new quote or order change hands.
@@ -82002,7 +82092,7 @@ abstract class AppLocalizations {
   /// the name of the setting sales.max_order_discount_percent
   ///
   /// In en, this message translates to:
-  /// **'Largest discount on an order (%)'**
+  /// **'Largest discount on an order'**
   String get settingLabelSalesMaxOrderDiscount;
 
   /// the name of the setting sales.partial_delivery
@@ -82050,13 +82140,13 @@ abstract class AppLocalizations {
   /// Shown as a text in settings labels (workspace).
   ///
   /// In en, this message translates to:
-  /// **'Workspace badge failure ceiling'**
+  /// **'Wrong PINs that pause the badges for everybody'**
   String get settingLabelSecurityBadgeWorkspaceFailureLimit;
 
   /// #2485 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Invitation validity'**
+  /// **'An invitation is valid for'**
   String get settingLabelSecurityInvitationExpiryDays;
 
   /// #3637 the setting: the buffer after an appointment
@@ -82074,7 +82164,7 @@ abstract class AppLocalizations {
   /// #3637 the setting: the share of the price asked as a deposit
   ///
   /// In en, this message translates to:
-  /// **'Appointments: deposit (% of the price)'**
+  /// **'Appointments: deposit, as a share of the price'**
   String get settingLabelSessionsAppointmentDepositPercent;
 
   /// #3637 the setting: how long a time is held while its deposit is paid
@@ -82098,31 +82188,31 @@ abstract class AppLocalizations {
   /// #3635 settings: label of sessions.attendance_close_minutes
   ///
   /// In en, this message translates to:
-  /// **'Classes: attendance closes (minutes after)'**
+  /// **'Classes: attendance stays open after the end for'**
   String get settingLabelSessionsAttendanceCloseMinutes;
 
   /// #3632 a booking rule in the settings
   ///
   /// In en, this message translates to:
-  /// **'Classes: booking closes (minutes before)'**
+  /// **'Classes: booking closes before the start by'**
   String get settingLabelSessionsBookingClosesMinutes;
 
   /// #3632 a booking rule in the settings
   ///
   /// In en, this message translates to:
-  /// **'Classes: booking opens (days before)'**
+  /// **'Classes: booking opens before the start by'**
   String get settingLabelSessionsBookingOpensDays;
 
   /// #3632 a booking rule in the settings
   ///
   /// In en, this message translates to:
-  /// **'Classes: cancel in time until (hours before)'**
+  /// **'Classes: cancelling in time ends before the start by'**
   String get settingLabelSessionsCancelDeadlineHours;
 
   /// #3635 settings: label of sessions.check_in_opens_minutes
   ///
   /// In en, this message translates to:
-  /// **'Classes: check-in opens (minutes before)'**
+  /// **'Classes: check-in opens before the start by'**
   String get settingLabelSessionsCheckInOpensMinutes;
 
   /// The setting: how many class places with an unpaid pass one person may hold at once.
@@ -82194,7 +82284,7 @@ abstract class AppLocalizations {
   /// #3632 a booking rule in the settings
   ///
   /// In en, this message translates to:
-  /// **'Classes: the smallest class is checked (hours before)'**
+  /// **'Classes: the smallest class is checked before the start by'**
   String get settingLabelSessionsMinParticipantsCheckHours;
 
   /// #3632 a booking rule in the settings
@@ -82224,7 +82314,7 @@ abstract class AppLocalizations {
   /// label of the setting sessions.request_close_hours
   ///
   /// In en, this message translates to:
-  /// **'Classes: requests close before the start'**
+  /// **'Classes: requests close before the start by'**
   String get settingLabelSessionsRequestCloseHours;
 
   /// label of the setting sessions.request_deciders
@@ -82320,7 +82410,7 @@ abstract class AppLocalizations {
   /// #3635 settings: label of sessions.self_check_in_minutes
   ///
   /// In en, this message translates to:
-  /// **'Classes: self check-in (minutes before)'**
+  /// **'Classes: self check-in opens before the start by'**
   String get settingLabelSessionsSelfCheckInMinutes;
 
   /// #3632 a booking rule in the settings
@@ -82332,7 +82422,7 @@ abstract class AppLocalizations {
   /// #3632 a booking rule in the settings
   ///
   /// In en, this message translates to:
-  /// **'Classes: a freed place moves someone in until (minutes before)'**
+  /// **'Classes: the waiting list stops moving up before the start by'**
   String get settingLabelSessionsWaitingPromoteUntilMinutes;
 
   /// #4293 the places of the stock: a label, a message or a setting
@@ -82350,25 +82440,25 @@ abstract class AppLocalizations {
   /// #4295 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Cycle count: high-value threshold'**
+  /// **'Goods count as valuable from'**
   String get settingLabelStockCycleCountHighValueMinor;
 
   /// #4295 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Cycle count: overdue after'**
+  /// **'A count past its due date is reported after'**
   String get settingLabelStockCycleCountOverdueDays;
 
   /// #4431 setting label
   ///
   /// In en, this message translates to:
-  /// **'Expiry report: look ahead'**
+  /// **'The expiry report looks ahead'**
   String get settingLabelStockExpiryHorizonDays;
 
   /// #4361 setting label/hint
   ///
   /// In en, this message translates to:
-  /// **'Default count cycle (days)'**
+  /// **'Goods are counted every'**
   String get settingLabelStockGroupDefaultCountDays;
 
   /// #4361 setting label/hint
@@ -82410,7 +82500,7 @@ abstract class AppLocalizations {
   /// #4362/#4359 setting label/hint
   ///
   /// In en, this message translates to:
-  /// **'Days before a retired tag is bound again'**
+  /// **'A retired tag can be used again after'**
   String get settingLabelStockTagRebindGraceDays;
 
   /// #4365 G16 the shop business kind
@@ -82464,7 +82554,7 @@ abstract class AppLocalizations {
   /// #2487 retention settings
   ///
   /// In en, this message translates to:
-  /// **'VAT-number check freshness'**
+  /// **'A checked VAT number counts for'**
   String get settingLabelVatViesEvidenceDays;
 
   /// #5145 Settings: the largest configuration file a restore reads.
@@ -82508,6 +82598,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set for this workspace'**
   String get settingOriginWorkspace;
+
+  /// a small heading among the settings values
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers’ fees'**
+  String get settingPartFees;
 
   /// #4495 the place of a setting
   ///
@@ -82592,6 +82688,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Setting saved'**
   String get settingSaved;
+
+  /// the section of the settings values about messages, presence and the directory
+  ///
+  /// In en, this message translates to:
+  /// **'Messages and people'**
+  String get settingSectionPeople;
+
+  /// the section of the settings values about access, privacy and records
+  ///
+  /// In en, this message translates to:
+  /// **'Security and records'**
+  String get settingSectionSecurity;
+
+  /// the section of the settings values about classes, appointments, rooms and teachers’ fees
+  ///
+  /// In en, this message translates to:
+  /// **'Classes, appointments and rooms'**
+  String get settingSectionSessions;
+
+  /// the last section of the settings values: what only tunes the program
+  ///
+  /// In en, this message translates to:
+  /// **'Technical'**
+  String get settingSectionTechnical;
 
   /// a setting that names a service: the one chosen is gone
   ///
@@ -82827,6 +82947,12 @@ abstract class AppLocalizations {
   /// **'No settings here.'**
   String get settingsEmpty;
 
+  /// the hint of the filter over the settings values
+  ///
+  /// In en, this message translates to:
+  /// **'Find a value'**
+  String get settingsFind;
+
   /// Settings switch: badge QR scanning uses the screen-side camera (default on)
   ///
   /// In en, this message translates to:
@@ -82838,6 +82964,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Badges are read with the screen-side camera — turn off to use the back camera.'**
   String get settingsFrontCameraDesc;
+
+  /// the page of the installation’s values, opened by somebody else
+  ///
+  /// In en, this message translates to:
+  /// **'Only the operator of this installation can see its values.'**
+  String get settingsInstallationOnly;
+
+  /// the filter over the settings values found nothing
+  ///
+  /// In en, this message translates to:
+  /// **'No value matches “{query}”.'**
+  String settingsNoMatch(String query);
 
   /// #2484 settings: Banner: the editor shows the bundled registry.
   ///
@@ -83019,6 +83157,12 @@ abstract class AppLocalizations {
   /// **'Prepaid carnets of visits, sold and used.'**
   String get setupAdditionCarnetsDesc;
 
+  /// setup additions: what 'Client records' lets the business do
+  ///
+  /// In en, this message translates to:
+  /// **'Notes on a customer in their own record, with the consents they gave, read only by those with the right to.'**
+  String get setupAdditionClientRecordsDesc;
+
   /// #3704 an addition switched on whose parent feature is off: what it needs first
   ///
   /// In en, this message translates to:
@@ -83055,6 +83199,30 @@ abstract class AppLocalizations {
   /// **'Passes for guests of members.'**
   String get setupAdditionGuestPassesDesc;
 
+  /// setup additions: the name of 'Memberships on invoices'
+  ///
+  /// In en, this message translates to:
+  /// **'Memberships on invoices'**
+  String get setupAdditionMemberInvoices;
+
+  /// setup additions: what 'Memberships on invoices' lets the business do
+  ///
+  /// In en, this message translates to:
+  /// **'The membership is invoiced ahead and the use beyond it at the end of the month, with the records behind it; a cost can be shared among the members.'**
+  String get setupAdditionMemberInvoicesDesc;
+
+  /// setup additions: the name of 'Orders from customers'
+  ///
+  /// In en, this message translates to:
+  /// **'Orders from customers'**
+  String get setupAdditionOrders;
+
+  /// setup additions: what 'Orders from customers' lets the business do
+  ///
+  /// In en, this message translates to:
+  /// **'What a customer ordered, delivered and invoiced at once or in several steps.'**
+  String get setupAdditionOrdersDesc;
+
   /// #3704 the payment reminders addition's name
   ///
   /// In en, this message translates to:
@@ -83066,6 +83234,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reminders for unpaid invoices, on a schedule, by e-mail.'**
   String get setupAdditionPaymentRemindersDesc;
+
+  /// setup additions: the name of 'Lease and assets'
+  ///
+  /// In en, this message translates to:
+  /// **'Lease and assets'**
+  String get setupAdditionPremises;
+
+  /// setup additions: what 'Lease and assets' lets the business do
+  ///
+  /// In en, this message translates to:
+  /// **'The lease of your premises with its payments, and a register of what the business owns.'**
+  String get setupAdditionPremisesDesc;
+
+  /// setup additions: the name of 'Projects'
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get setupAdditionProjects;
+
+  /// setup additions: what 'Projects' lets the business do
+  ///
+  /// In en, this message translates to:
+  /// **'An ordered service followed from its start to its end, with tasks and milestones.'**
+  String get setupAdditionProjectsDesc;
+
+  /// setup additions: the name of 'Quotes'
+  ///
+  /// In en, this message translates to:
+  /// **'Quotes'**
+  String get setupAdditionQuotes;
+
+  /// setup additions: what 'Quotes' lets the business do
+  ///
+  /// In en, this message translates to:
+  /// **'An offer for a customer that becomes an invoice once it is accepted.'**
+  String get setupAdditionQuotesDesc;
 
   /// #3704 the report design addition's name
   ///
@@ -83079,6 +83283,36 @@ abstract class AppLocalizations {
   /// **'Your own layouts and texts for invoices and letters.'**
   String get setupAdditionReportDesignDesc;
 
+  /// setup additions: what 'Classes and appointments' lets the business do
+  ///
+  /// In en, this message translates to:
+  /// **'Classes on a timetable and appointments at free times, booked by your customers, and the passes that pay for them.'**
+  String get setupAdditionSessionsDesc;
+
+  /// setup additions: the name of 'Several addresses'
+  ///
+  /// In en, this message translates to:
+  /// **'Several addresses'**
+  String get setupAdditionSites;
+
+  /// setup additions: what 'Several addresses' lets the business do
+  ///
+  /// In en, this message translates to:
+  /// **'Each address with its own details and registration, and documents that name the one they concern.'**
+  String get setupAdditionSitesDesc;
+
+  /// setup additions: the name of 'Staff'
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get setupAdditionStaff;
+
+  /// setup additions: what 'Staff' lets the business do
+  ///
+  /// In en, this message translates to:
+  /// **'Who is employed since when and on what terms, and who is away.'**
+  String get setupAdditionStaffDesc;
+
   /// #3704 the stock addition's name
   ///
   /// In en, this message translates to:
@@ -83091,11 +83325,35 @@ abstract class AppLocalizations {
   /// **'Goods kept in stock: lots, counts, labels and deliveries.'**
   String get setupAdditionStockDesc;
 
-  /// #3704 an addition suggested by the invoices, left off
+  /// #3704 an addition the answers suggest, left off
   ///
   /// In en, this message translates to:
-  /// **'Suggested with your invoices: switch it on if you need it.'**
+  /// **'Suggested by your answers: switch it on if you need it.'**
   String get setupAdditionSuggested;
+
+  /// setup additions: the name of 'Teachers’ rooms and fees'
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers’ rooms and fees'**
+  String get setupAdditionTeachers;
+
+  /// setup additions: what 'Teachers’ rooms and fees' lets the business do
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers reserve a room, also for their own work, and what a freelance teacher earns becomes one statement a month.'**
+  String get setupAdditionTeachersDesc;
+
+  /// setup additions: the name of 'Sales at a till'
+  ///
+  /// In en, this message translates to:
+  /// **'Sales at a till'**
+  String get setupAdditionTill;
+
+  /// setup additions: what 'Sales at a till' lets the business do
+  ///
+  /// In en, this message translates to:
+  /// **'Sell at the counter: receipts, cash, the day\'s closing and the printer.'**
+  String get setupAdditionTillDesc;
 
   /// #3704 an addition id this app version does not know: kept
   ///
@@ -83909,7 +84167,7 @@ abstract class AppLocalizations {
   /// #2868 setup levels: setupGuideLevelsLink
   ///
   /// In en, this message translates to:
-  /// **'Choose what your space does'**
+  /// **'Choose what your business does'**
   String get setupGuideLevelsLink;
 
   /// #2869 — marks a setup step the server cannot verify as done.
@@ -84407,13 +84665,13 @@ abstract class AppLocalizations {
   /// #3283 the setup review: what the level assistant_off lets the business do, one truthful sentence.
   ///
   /// In en, this message translates to:
-  /// **'You will be able to run the space without any assistant reaching its data.'**
+  /// **'You will be able to run the business without any assistant reaching its data.'**
   String get setupLevelOutcomeAssistantOff;
 
   /// #3283 the setup review: what the level assistant_on lets the business do, one truthful sentence.
   ///
   /// In en, this message translates to:
-  /// **'You will be able to let an assistant you choose act in the space for you, and record tasks that guide others.'**
+  /// **'You will be able to let an assistant you choose act for you, and record tasks that guide others.'**
   String get setupLevelOutcomeAssistantOn;
 
   /// #3283 the setup review: what the level bookings_measured lets the business do, one truthful sentence.
@@ -84455,13 +84713,13 @@ abstract class AppLocalizations {
   /// #3283 the setup review: what the level money_invoices lets the business do, one truthful sentence.
   ///
   /// In en, this message translates to:
-  /// **'You will be able to issue numbered invoices for memberships and usage, send payment reminders and design your documents.'**
+  /// **'You will be able to issue numbered invoices to your customers, send them by e-mail and follow them until they are paid.'**
   String get setupLevelOutcomeMoneyInvoices;
 
   /// #3283 the setup review: what the level money_none lets the business do, one truthful sentence.
   ///
   /// In en, this message translates to:
-  /// **'You will be able to run the space without any money in the app.'**
+  /// **'You will be able to run the business without any money in the app.'**
   String get setupLevelOutcomeMoneyNone;
 
   /// #3283 the setup review: what the level money_statements lets the business do, one truthful sentence.
@@ -84473,7 +84731,7 @@ abstract class AppLocalizations {
   /// #3283 the setup review: what the level operations_advanced lets the business do, one truthful sentence.
   ///
   /// In en, this message translates to:
-  /// **'You will be able to try changes in a development copy, deploy them and move configuration between spaces.'**
+  /// **'You will be able to try changes in a development copy, deploy them and move configuration between businesses.'**
   String get setupLevelOutcomeOperationsAdvanced;
 
   /// #3283 the setup review: what the level operations_basic lets the business do, one truthful sentence.
@@ -84485,7 +84743,7 @@ abstract class AppLocalizations {
   /// #3283 the setup review: what the level operations_insight lets the business do, one truthful sentence.
   ///
   /// In en, this message translates to:
-  /// **'You will be able to see an overview of the space and design your own reports.'**
+  /// **'You will be able to see an overview of the business and design your own reports.'**
   String get setupLevelOutcomeOperationsInsight;
 
   /// #3283 the setup review: what the level payments_off lets the business do, one truthful sentence.
@@ -84509,7 +84767,7 @@ abstract class AppLocalizations {
   /// #3283 the setup review: what the level presentation_branded lets the business do, one truthful sentence.
   ///
   /// In en, this message translates to:
-  /// **'You will be able to give the space your own colours and your own words.'**
+  /// **'You will be able to give the business your own colours and your own words.'**
   String get setupLevelOutcomePresentationBranded;
 
   /// #3283 the setup review: what the level presentation_public lets the business do, one truthful sentence.
@@ -84521,19 +84779,19 @@ abstract class AppLocalizations {
   /// #3283 the setup review: what the level purchases_expenses lets the business do, one truthful sentence.
   ///
   /// In en, this message translates to:
-  /// **'You will be able to record your expenses, repeat them each month and share them among members.'**
+  /// **'You will be able to record your expenses by category and supplier, and repeat them each month.'**
   String get setupLevelOutcomePurchasesExpenses;
 
   /// #3283 the setup review: what the level purchases_full lets the business do, one truthful sentence.
   ///
   /// In en, this message translates to:
-  /// **'You will be able to order from suppliers, record bills and leases, keep an asset register and analyse what you buy.'**
+  /// **'You will be able to order from suppliers, record their bills, also in another currency, and analyse what you buy.'**
   String get setupLevelOutcomePurchasesFull;
 
   /// #3283 the setup review: what the level purchases_none lets the business do, one truthful sentence.
   ///
   /// In en, this message translates to:
-  /// **'You will be able to run the space without recording your own purchases.'**
+  /// **'You will be able to run the business without recording your own purchases.'**
   String get setupLevelOutcomePurchasesNone;
 
   /// #3283 the setup review: what the level tax_books lets the business do, one truthful sentence.
@@ -84557,7 +84815,7 @@ abstract class AppLocalizations {
   /// #2868 setup levels: setupLevelsApplied
   ///
   /// In en, this message translates to:
-  /// **'Your space now does what you chose.'**
+  /// **'Your business now does what you chose.'**
   String get setupLevelsApplied;
 
   /// #2868 setup levels: setupLevelsApply
@@ -84599,13 +84857,13 @@ abstract class AppLocalizations {
   /// #2868 setup levels: setupLevelsIntro
   ///
   /// In en, this message translates to:
-  /// **'Tell us how your workspace works. Review what will change before applying your choices.'**
+  /// **'Tell us how your business works. Review what will change before applying your choices.'**
   String get setupLevelsIntro;
 
   /// #2868 setup levels: setupLevelsNoChange
   ///
   /// In en, this message translates to:
-  /// **'Nothing changes: the space already does this.'**
+  /// **'Nothing changes: your business already does this.'**
   String get setupLevelsNoChange;
 
   /// #3283 the setup review: heading above the outcome sentence of each changed level.
@@ -84623,7 +84881,7 @@ abstract class AppLocalizations {
   /// #2868 setup levels: setupLevelsQuestions
   ///
   /// In en, this message translates to:
-  /// **'About your space'**
+  /// **'About your business'**
   String get setupLevelsQuestions;
 
   /// #2868 setup levels: opens the demo at the screen that shows this process at this level
@@ -84641,19 +84899,19 @@ abstract class AppLocalizations {
   /// #3076 setup levels preview: setupLevelsSwitchOff
   ///
   /// In en, this message translates to:
-  /// **'Your space no longer gets:'**
+  /// **'Your business no longer gets:'**
   String get setupLevelsSwitchOff;
 
   /// #3076 setup levels preview: setupLevelsSwitchOn
   ///
   /// In en, this message translates to:
-  /// **'Your space gets:'**
+  /// **'Your business gets:'**
   String get setupLevelsSwitchOn;
 
   /// #2868 setup levels: setupLevelsTitle
   ///
   /// In en, this message translates to:
-  /// **'What your space does'**
+  /// **'What your business does'**
   String get setupLevelsTitle;
 
   /// #2871 setup run steps: setupLimitsPerMember
@@ -84745,6 +85003,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ready for money'**
   String get setupMilestoneNameMoney;
+
+  /// An addition that lacks features from several places: the first three by name and how many more
+  ///
+  /// In en, this message translates to:
+  /// **'It needs first: {features} and {count, plural, one{1 more} other{{count} more}}'**
+  String setupNeedsFeaturesAndMore(String features, int count);
+
+  /// An addition that lacks a whole level of a process: the process and the level to choose first, by the names the page gives them
+  ///
+  /// In en, this message translates to:
+  /// **'It needs first: {process}, {level}'**
+  String setupNeedsLevel(String process, String level);
 
   /// #2871 setup run steps: setupNewMembersEditQuestions
   ///
@@ -85325,20 +85595,38 @@ abstract class AppLocalizations {
   /// #3485 setupQuestion: the label for case 'approve_bookings'.
   ///
   /// In en, this message translates to:
-  /// **'Bookings wait for an approval; members do not book directly'**
+  /// **'Bookings wait until somebody approves them'**
   String get setupQuestionApproveBookings;
 
   /// #3485 setupQuestion: the label for case 'association'.
   ///
   /// In en, this message translates to:
-  /// **'The space is run by an association, a cooperative or a club'**
+  /// **'An association, a cooperative or a club runs the business'**
   String get setupQuestionAssociation;
+
+  /// A setup question the owner answers with yes or no, said as a fact about the business: 'books_places'.
+  ///
+  /// In en, this message translates to:
+  /// **'People book a place with you'**
+  String get setupQuestionBooksPlaces;
 
   /// #3485 setupQuestion: the label for case 'door_tablet'.
   ///
   /// In en, this message translates to:
   /// **'A tablet at the door checks people in'**
   String get setupQuestionDoorTablet;
+
+  /// A setup question the owner answers with yes or no, said as a fact about the business: 'employs_people'.
+  ///
+  /// In en, this message translates to:
+  /// **'You employ people'**
+  String get setupQuestionEmploysPeople;
+
+  /// A setup question the owner answers with yes or no, said as a fact about the business: 'gives_sessions'.
+  ///
+  /// In en, this message translates to:
+  /// **'You give classes or appointments'**
+  String get setupQuestionGivesSessions;
 
   /// #3485 setupQuestion: the label for case 'issue_invoices'.
   ///
@@ -85352,10 +85640,28 @@ abstract class AppLocalizations {
   /// **'You keep accounting books'**
   String get setupQuestionKeepBooks;
 
+  /// A setup question the owner answers with yes or no, said as a fact about the business: 'keeps_client_records'.
+  ///
+  /// In en, this message translates to:
+  /// **'You keep a record for each client'**
+  String get setupQuestionKeepsClientRecords;
+
+  /// A setup question the owner answers with yes or no, said as a fact about the business: 'keeps_stock'.
+  ///
+  /// In en, this message translates to:
+  /// **'You keep goods in stock'**
+  String get setupQuestionKeepsStock;
+
+  /// A setup question the owner answers with yes or no, said as a fact about the business: 'makes_quotes'.
+  ///
+  /// In en, this message translates to:
+  /// **'You make quotes'**
+  String get setupQuestionMakesQuotes;
+
   /// #3485 setupQuestion: the label for case 'members_owe_money'.
   ///
   /// In en, this message translates to:
-  /// **'Members owe the space money (rent, passes, extras)'**
+  /// **'Members owe you money (rent, passes, extras)'**
   String get setupQuestionMembersOweMoney;
 
   /// #3485 setupQuestion: the label for case 'organised'.
@@ -85367,31 +85673,55 @@ abstract class AppLocalizations {
   /// #3485 setupQuestion: the label for case 'pay_online'.
   ///
   /// In en, this message translates to:
-  /// **'Members pay online'**
+  /// **'People pay you online'**
   String get setupQuestionPayOnline;
 
   /// #3485 setupQuestion: the label for case 'public_page'.
   ///
   /// In en, this message translates to:
-  /// **'A public page shows the space'**
+  /// **'A public page shows your business'**
   String get setupQuestionPublicPage;
+
+  /// A setup question the owner answers with yes or no, said as a fact about the business: 'runs_projects'.
+  ///
+  /// In en, this message translates to:
+  /// **'You run projects for customers'**
+  String get setupQuestionRunsProjects;
+
+  /// A setup question the owner answers with yes or no, said as a fact about the business: 'sells_at_counter'.
+  ///
+  /// In en, this message translates to:
+  /// **'You sell at the counter'**
+  String get setupQuestionSellsAtCounter;
 
   /// #3485 setupQuestion: the label for case 'several_rooms_or_sites'.
   ///
   /// In en, this message translates to:
-  /// **'Several rooms, a meeting room or several sites'**
+  /// **'Several rooms or a meeting room'**
   String get setupQuestionSeveralRoomsOrSites;
+
+  /// A setup question the owner answers with yes or no, said as a fact about the business: 'several_sites'.
+  ///
+  /// In en, this message translates to:
+  /// **'You work at several addresses'**
+  String get setupQuestionSeveralSites;
+
+  /// A setup question the owner answers with yes or no, said as a fact about the business: 'takes_orders'.
+  ///
+  /// In en, this message translates to:
+  /// **'You take orders'**
+  String get setupQuestionTakesOrders;
 
   /// #3485 setupQuestion: the label for case 'tracks_purchases'.
   ///
   /// In en, this message translates to:
-  /// **'You track what the space buys'**
+  /// **'You track what you buy'**
   String get setupQuestionTracksPurchases;
 
   /// #3485 setupQuestion: the label for case 'vat_registered'.
   ///
   /// In en, this message translates to:
-  /// **'The space is registered for VAT'**
+  /// **'The business is registered for VAT'**
   String get setupQuestionVatRegistered;
 
   /// #3485 setupReason: the label for case 'approve_bookings'.
@@ -85412,11 +85742,11 @@ abstract class AppLocalizations {
   /// **'Because this business books no places'**
   String get setupReasonBooksNoPlaces;
 
-  /// #3485 setupReason: the label for case 'door_tablet'.
+  /// Why the setup suggests a level, as a whole sentence: 'gives_sessions'.
   ///
   /// In en, this message translates to:
-  /// **'Because a tablet at the door checks people in'**
-  String get setupReasonDoorTablet;
+  /// **'Because you give classes or appointments'**
+  String get setupReasonGivesSessions;
 
   /// #3485 setupReason: the label for case 'issues_invoices'.
   ///
@@ -85430,6 +85760,12 @@ abstract class AppLocalizations {
   /// **'Because you keep accounting books'**
   String get setupReasonKeepsBooks;
 
+  /// Why the setup suggests a level, as a whole sentence: 'keeps_stock'.
+  ///
+  /// In en, this message translates to:
+  /// **'Because you keep goods in stock'**
+  String get setupReasonKeepsStock;
+
   /// #3485 setupReason: the label for case 'later'.
   ///
   /// In en, this message translates to:
@@ -85439,13 +85775,13 @@ abstract class AppLocalizations {
   /// #3485 setupReason: the label for case 'members_only'.
   ///
   /// In en, this message translates to:
-  /// **'Because only members see the space'**
+  /// **'Because there is no public page'**
   String get setupReasonMembersOnly;
 
   /// #3485 setupReason: the label for case 'members_owe'.
   ///
   /// In en, this message translates to:
-  /// **'Because members owe the space money'**
+  /// **'Because members owe you money'**
   String get setupReasonMembersOwe;
 
   /// #3485 setupReason: the label for case 'no_money'.
@@ -85457,13 +85793,13 @@ abstract class AppLocalizations {
   /// #3485 setupReason: the label for case 'no_purchases'.
   ///
   /// In en, this message translates to:
-  /// **'Because the space buys nothing it tracks'**
+  /// **'Because you do not track what you buy'**
   String get setupReasonNoPurchases;
 
   /// #3485 setupReason: the label for case 'no_vat'.
   ///
   /// In en, this message translates to:
-  /// **'Because the space is not registered for VAT'**
+  /// **'Because the business is not registered for VAT'**
   String get setupReasonNoVat;
 
   /// #3485 setupReason: the label for case 'organised'.
@@ -85475,25 +85811,31 @@ abstract class AppLocalizations {
   /// #3485 setupReason: the label for case 'pay_by_transfer'.
   ///
   /// In en, this message translates to:
-  /// **'Because members pay by transfer'**
+  /// **'Because people pay you by transfer or in cash'**
   String get setupReasonPayByTransfer;
 
   /// #3485 setupReason: the label for case 'pay_online'.
   ///
   /// In en, this message translates to:
-  /// **'Because members pay online'**
+  /// **'Because people pay you online'**
   String get setupReasonPayOnline;
 
   /// #3485 setupReason: the label for case 'public_page'.
   ///
   /// In en, this message translates to:
-  /// **'Because the space has a public page'**
+  /// **'Because the business has a public page'**
   String get setupReasonPublicPage;
+
+  /// Why the setup suggests a level, as a whole sentence: 'sells_to_customers'.
+  ///
+  /// In en, this message translates to:
+  /// **'Because you sell to customers'**
+  String get setupReasonSellsToCustomers;
 
   /// #3485 setupReason: the label for case 'several_rooms'.
   ///
   /// In en, this message translates to:
-  /// **'Because there are several rooms or sites'**
+  /// **'Because there are several rooms'**
   String get setupReasonSeveralRooms;
 
   /// #3485 setupReason: the label for case 'shared_places'.
@@ -85505,7 +85847,7 @@ abstract class AppLocalizations {
   /// #3485 setupReason: the label for case 'small_community'.
   ///
   /// In en, this message translates to:
-  /// **'Because the community is small'**
+  /// **'Because there are no committees and no approvals by several people'**
   String get setupReasonSmallCommunity;
 
   /// #3485 setupReason: the label for case 'start_simple'.
@@ -85517,13 +85859,13 @@ abstract class AppLocalizations {
   /// #3485 setupReason: the label for case 'tracks_purchases'.
   ///
   /// In en, this message translates to:
-  /// **'Because you track what the space buys'**
+  /// **'Because you track what you buy'**
   String get setupReasonTracksPurchases;
 
   /// #3485 setupReason: the label for case 'vat_registered'.
   ///
   /// In en, this message translates to:
-  /// **'Because the space is registered for VAT'**
+  /// **'Because the business is registered for VAT'**
   String get setupReasonVatRegistered;
 
   /// #2870 setup steps: setupRightsApplied

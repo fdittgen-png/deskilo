@@ -202,6 +202,8 @@ void _additions(
       'process',
       'needs',
       'or_feature',
+      // no dependency: it only tells a quick start to leave the addition out where no places are booked
+      'for_places',
       'features',
     }, problems);
     // the one bounded alternative (ADR 0054 §4): a single known feature standing in for the level, never a list

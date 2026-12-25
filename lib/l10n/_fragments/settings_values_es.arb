@@ -1,0 +1,11 @@
+{
+  "settingSectionSessions": "Clases, citas y salas",
+  "settingSectionPeople": "Mensajes y personas",
+  "settingSectionSecurity": "Seguridad y registros",
+  "settingSectionTechnical": "Técnico",
+  "settingPartFees": "Honorarios de los profesores",
+  "settingsFind": "Buscar un valor",
+  "settingsNoMatch": "Ningún valor coincide con «{query}».",
+  "settingEarlierValues": "Valores anteriores",
+  "settingsInstallationOnly": "Solo quien opera esta instalación puede ver sus valores."
+}

@@ -298,10 +298,11 @@ create or replace function pg_temp.december() returns text language sql as $f$
   select pg_temp.sums('2026-12-01', '2026-12-31', 'EUR', 'unspent') || ' ' || (pg_temp.section('2026-12-01', '2026-12-31', 'receivables') ->> 'state')
 $f$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
+-- the money that was moved keeps its description, so the move is found by its business and not by the name of the payment
 select is(pg_temp.after($q$
     select pg_temp.command(format('select public.move_payment_credit_v1(%L, %L, ''theirs'', gen_random_uuid())::text', pg_temp.money('W'), pg_temp.u(12)));
     set local session_replication_role = replica;
-    update public.ledger_credit_moves set created_datetime = '2026-12-10 10:00+01' where from_credit_id = pg_temp.money('W');
+    update public.ledger_credit_moves set created_datetime = '2026-12-10 10:00+01' where workspace_id = pg_temp.u(10);
     set local session_replication_role = origin;
     select pg_temp.dated('2026-12-10 10:00+01');
   $q$, 'select pg_temp.december()'), '1950 applied -1200 freed 400 moved -250 received 1450 2350 clean', 'money moved to another customer leaves one and reaches the other');

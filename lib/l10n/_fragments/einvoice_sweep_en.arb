@@ -1,5 +1,5 @@
 {
-  "settingLabelEinvoiceStuckAttemptMinutes": "E-invoice attempt left half-way",
+  "settingLabelEinvoiceStuckAttemptMinutes": "An e-invoice that was not sent is reported after",
   "@settingLabelEinvoiceStuckAttemptMinutes": {
     "description": "#4325 settings: Setting label."
   },
