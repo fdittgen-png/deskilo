@@ -25,8 +25,9 @@ StoredBankStatement _statement(int month, int? opening, int closing) => StoredBa
   closingCents: closing,
 );
 
-/// Shows the note of a statement that opens with [opening], after one that closed with 8,148.08.
-Future<void> _pump(WidgetTester tester, {required int? opening, required int closing}) {
+/// Shows the note of a statement that opens with [opening], after one that closed with 8,148.08, its text [scale] times
+/// as large.
+Future<void> _pump(WidgetTester tester, {required int? opening, required int closing, double scale = 2}) {
   final line = StoredBankLine(
     id: 'l',
     position: 1,
@@ -43,7 +44,8 @@ Future<void> _pump(WidgetTester tester, {required int? opening, required int clo
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: MediaQuery.withClampedTextScaling(
-          minScaleFactor: 2,
+          minScaleFactor: scale,
+          maxScaleFactor: scale,
           child: Scaffold(body: BankStatementCheckNote(check: check, currency: 'EUR')),
         ),
       ),
@@ -52,16 +54,17 @@ Future<void> _pump(WidgetTester tester, {required int? opening, required int clo
 }
 
 void main() {
-  for (final width in [390.0, 768.0, 1440.0]) {
-    testWidgets('a gap between two statements is said with its amount, at ${width.toInt()}', (tester) async {
+  for (final (width, scale) in [(390.0, 1.0), (390.0, 2.0), (768.0, 1.0), (768.0, 2.0), (1440.0, 1.0), (1440.0, 2.0)]) {
+    testWidgets('a gap is said with its amount, at ${width.toInt()}, text ${scale.toInt()}x', (tester) async {
       tester.view
         ..physicalSize = Size(width, 900)
         ..devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      await _pump(tester, opening: 309889, closing: 319889);
+      await _pump(tester, opening: 309889, closing: 319889, scale: scale);
       expect(find.textContaining('5,049.19 missing between two statements'), findsOneWidget);
       expect(find.textContaining('It adds up'), findsOneWidget);
       expect(find.text('1 of 1 explained'), findsOneWidget);
+      expect(tester.getRect(find.byType(BankStatementCheckNote)).right, lessThanOrEqualTo(width));
       expect(tester.takeException(), isNull);
     });
   }

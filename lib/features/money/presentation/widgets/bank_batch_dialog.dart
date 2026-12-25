@@ -12,7 +12,9 @@ import '../../../../core/failure/problem_report.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/app_dialog.dart';
 import '../../../../core/ui/kit/progress_mark.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -95,56 +97,107 @@ class _BankBatchDialogState extends State<_BankBatchDialog> {
     final format = appFormatOf(context);
     final toSend = _toSend;
     final answered = _sent.isNotEmpty;
+    final heading = Text(
+      answered
+          ? l10n.bankBatchResultTitle(_sent.values.where((l) => l.error == null).length)
+          : l10n.bankBatchTitle,
+    );
+    final rows = [
+      if (answered)
+        for (final line in _sent.values) _answer(l10n, line)
+      else
+        for (final item in widget.batch) _choice(l10n, format, item),
+      const Divider(),
+      for (final MapEntry(key: currency, value: cents) in bankBatchTotals(toSend).entries)
+        ListTile(
+          key: ValueKey('bank-batch-total-$currency'),
+          contentPadding: EdgeInsets.zero,
+          title: Text(l10n.bankBatchTotal(currency, format.moneyIn(currency).formatMinor(cents))),
+        ),
+    ];
+    final actions = _actions(l10n, toSend, answered: answered);
+    final key = ValueKey(answered ? 'bank-batch-result' : 'bank-batch');
     return PopScope(
       canPop: !_sending && !answered,
-      child: AlertDialog(
-        key: ValueKey(answered ? 'bank-batch-result' : 'bank-batch'),
-        title: Text(
-          answered
-              ? l10n.bankBatchResultTitle(_sent.values.where((l) => l.error == null).length)
-              : l10n.bankBatchTitle,
-        ),
-        content: SizedBox(
-          width: double.maxFinite,
-          child: ListView(
-            shrinkWrap: true,
-            children: [
-              if (answered)
-                for (final line in _sent.values) _answer(l10n, line)
-              else
-                for (final item in widget.batch) _choice(l10n, format, item),
-              const Divider(),
-              for (final MapEntry(key: currency, value: cents) in bankBatchTotals(toSend).entries)
-                ListTile(
-                  key: ValueKey('bank-batch-total-$currency'),
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(l10n.bankBatchTotal(currency, format.moneyIn(currency).formatMinor(cents))),
-                ),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            key: ValueKey(answered ? 'bank-batch-result-ok' : 'bank-batch-cancel'),
-            onPressed: _sending ? null : _close,
-            child: Text(
-              answered
-                  ? MaterialLocalizations.of(context).closeButtonLabel
-                  : MaterialLocalizations.of(context).cancelButtonLabel,
+      child: _fillsWindow(context)
+          ? _filling(context, key: key, heading: heading, rows: rows, actions: actions)
+          : AlertDialog(
+              key: key,
+              title: heading,
+              content: SizedBox(
+                width: double.maxFinite,
+                child: ListView(shrinkWrap: true, children: rows),
+              ),
+              actions: actions,
             ),
-          ),
-          if (!answered || toSend.isNotEmpty)
-            FilledButton(
-              key: ValueKey(answered ? 'bank-batch-retry' : 'bank-batch-confirm'),
-              onPressed: _sending || toSend.isEmpty ? null : _confirm,
-              child: _sending
-                  ? const ProgressMark()
-                  : Text(answered ? l10n.commonRetry : bankSureConfirmLabel(context, toSend)),
-            ),
-        ],
-      ),
     );
   }
+
+  /// Whether the list takes the whole window. On a phone a dialog with large
+  /// text leaves its list less room than one movement needs.
+  bool _fillsWindow(BuildContext context) => MediaQuery.sizeOf(context).shortestSide < 600;
+
+  /// The list over the whole window: the title moves with the [rows], the
+  /// [actions] stay at the bottom.
+  Widget _filling(
+    BuildContext context, {
+    required Key key,
+    required Widget heading,
+    required List<Widget> rows,
+    required List<Widget> actions,
+  }) => AppDialog.fullscreen(
+    key: key,
+    child: SafeArea(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: ListView(
+              padding: AppSpacing.lgAll,
+              children: [
+                Semantics(
+                  namesRoute: true,
+                  container: true,
+                  child: DefaultTextStyle.merge(style: Theme.of(context).textTheme.headlineSmall, child: heading),
+                ),
+                const SizedBox(height: AppSpacing.lg),
+                ...rows,
+              ],
+            ),
+          ),
+          Padding(
+            padding: AppSpacing.lgAll,
+            child: OverflowBar(
+              alignment: MainAxisAlignment.end,
+              overflowAlignment: OverflowBarAlignment.end,
+              spacing: AppSpacing.sm,
+              overflowSpacing: AppSpacing.sm,
+              children: actions,
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+
+  /// The way out, and the press that sends [toSend] while something is left to send.
+  List<Widget> _actions(AppLocalizations l10n, List<BankWorkItem> toSend, {required bool answered}) => [
+    TextButton(
+      key: ValueKey(answered ? 'bank-batch-result-ok' : 'bank-batch-cancel'),
+      onPressed: _sending ? null : _close,
+      child: Text(
+        answered
+            ? MaterialLocalizations.of(context).closeButtonLabel
+            : MaterialLocalizations.of(context).cancelButtonLabel,
+      ),
+    ),
+    if (!answered || toSend.isNotEmpty)
+      FilledButton(
+        key: ValueKey(answered ? 'bank-batch-retry' : 'bank-batch-confirm'),
+        onPressed: _sending || toSend.isEmpty ? null : _confirm,
+        child: _sending ? const ProgressMark() : Text(answered ? l10n.commonRetry : bankSureConfirmLabel(context, toSend)),
+      ),
+  ];
 
   /// One movement with its tick, before anything is sent.
   Widget _choice(AppLocalizations l10n, AppFormat format, BankWorkItem item) {
