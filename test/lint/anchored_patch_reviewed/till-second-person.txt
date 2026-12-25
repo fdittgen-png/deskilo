@@ -2,3 +2,6 @@
 # replayed schema), which carries the patches; against it the change is the approval's parameter, the check for a second
 # person and the two columns it fills. pgTAP 1371 and 524 run it.
 counter_refund_v1@1371
+# restates counter_invoice_payment_reverse_v1 (1174, patched by 1191) from its live definition; against it the change is the
+# approval's parameter, the check for a second person before the number is taken and the two columns it fills.
+counter_invoice_payment_reverse_v1@1371
