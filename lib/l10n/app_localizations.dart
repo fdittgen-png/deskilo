@@ -63136,6 +63136,24 @@ abstract class AppLocalizations {
   /// **'Purchase order {reference}'**
   String purchaseBillForOrder(String reference);
 
+  /// In the form of a bill: the period of a contract it is for, as "Rent of January", and the day it was expected.
+  ///
+  /// In en, this message translates to:
+  /// **'For {period}, expected on {day}'**
+  String purchaseBillForPeriod(String period, String day);
+
+  /// Button beside the period: the bill is recorded without matching it.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not match to this period'**
+  String get purchaseBillForPeriodDrop;
+
+  /// Under the period: what follows the save.
+  ///
+  /// In en, this message translates to:
+  /// **'Once saved, the bill goes to approval and is matched to this period.'**
+  String get purchaseBillForPeriodHint;
+
   /// The form of a supplier's bill
   ///
   /// In en, this message translates to:
@@ -63171,6 +63189,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No order'**
   String get purchaseBillNoOrder;
+
+  /// Said after the save when the bill could not be matched to the period by itself.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is saved, but it was not matched to its period: only a bill with one line, from the supplier of the contract, is matched by itself. If the bill is still a draft, send it to approval. Then open the contract and choose the bill at its period.'**
+  String get purchaseBillNotMatched;
 
   /// #4065 — a field's label, marked as one that may stay empty.
   ///
@@ -67139,11 +67163,23 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get recordsTryAgain;
 
+  /// Said when the chosen contract has no period left without a bill.
+  ///
+  /// In en, this message translates to:
+  /// **'Every period of {title} so far already has its bill.'**
+  String recurringCostAllMatched(String title);
+
   /// Refusal under the amount of a new price.
   ///
   /// In en, this message translates to:
   /// **'Enter an amount above zero that differs from the price it has.'**
   String get recurringCostAmountRefused;
+
+  /// Choice: none of the running contracts, go on to the form of a new one.
+  ///
+  /// In en, this message translates to:
+  /// **'Another one'**
+  String get recurringCostAnotherOne;
 
   /// Column of the list: the day of the next expected period.
   ///
@@ -67241,6 +67277,18 @@ abstract class AppLocalizations {
   /// **'A period on or after this day is already matched to a bill or has its own price. Choose a later day.'**
   String get recurringCostFromRefused;
 
+  /// Asked before the form of a new recurring cost opens for a supplier with a running contract.
+  ///
+  /// In en, this message translates to:
+  /// **'This supplier already has a running contract. Is this one of its bills?'**
+  String get recurringCostMatchFirst;
+
+  /// Choice: match to this running contract, named by its title; {amount} arrives formatted with its currency and rhythm.
+  ///
+  /// In en, this message translates to:
+  /// **'Match to {title}, {amount}'**
+  String recurringCostMatchTo(String title, String amount);
+
   /// Button and form title: enters a cost the business pays regularly.
   ///
   /// In en, this message translates to:
@@ -67289,6 +67337,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{One past period will be expected once you save: {first}.} other{{count} past periods will be expected once you save: {first} to {last}.}}'**
   String recurringCostPastPeriods(int count, String first, String last);
 
+  /// Said when the periods of the chosen contract could not be read; nothing opened.
+  ///
+  /// In en, this message translates to:
+  /// **'The periods of this contract could not be read. Try again.'**
+  String get recurringCostPeriodsUnread;
+
   /// One price and the first day it counts from; {amount} arrives formatted with its currency.
   ///
   /// In en, this message translates to:
@@ -67330,6 +67384,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Running'**
   String get recurringCostRunning;
+
+  /// Said when the running contracts of the supplier could not be read; nothing opened.
+  ///
+  /// In en, this message translates to:
+  /// **'The running contracts could not be read. Try again.'**
+  String get recurringCostRunningUnread;
 
   /// Refusal under the amount of a new price: it would repeat another contract.
   ///

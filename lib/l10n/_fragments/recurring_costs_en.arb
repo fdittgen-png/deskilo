@@ -218,5 +218,42 @@
   "recurringCostTimesLabel": "Number of times",
   "@recurringCostTimesLabel": {
     "description": "Field shown after the choice \"After a number of times\": how many times the cost comes back."
+  },
+  "recurringCostMatchFirst": "This supplier already has a running contract. Is this one of its bills?",
+  "@recurringCostMatchFirst": {
+    "description": "Asked before the form of a new recurring cost opens for a supplier with a running contract."
+  },
+  "recurringCostMatchTo": "Match to {title}, {amount}",
+  "@recurringCostMatchTo": {
+    "description": "Choice: match to this running contract, named by its title; {amount} arrives formatted with its currency and rhythm.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringCostAnotherOne": "Another one",
+  "@recurringCostAnotherOne": {
+    "description": "Choice: none of the running contracts, go on to the form of a new one."
+  },
+  "recurringCostRunningUnread": "The running contracts could not be read. Try again.",
+  "@recurringCostRunningUnread": {
+    "description": "Said when the running contracts of the supplier could not be read; nothing opened."
+  },
+  "recurringCostPeriodsUnread": "The periods of this contract could not be read. Try again.",
+  "@recurringCostPeriodsUnread": {
+    "description": "Said when the periods of the chosen contract could not be read; nothing opened."
+  },
+  "recurringCostAllMatched": "Every period of {title} so far already has its bill.",
+  "@recurringCostAllMatched": {
+    "description": "Said when the chosen contract has no period left without a bill.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
   }
 }

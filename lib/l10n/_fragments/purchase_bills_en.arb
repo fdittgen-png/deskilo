@@ -121,5 +121,29 @@
   "purchaseBillReadFailed": "The draft could not be read. Nothing was changed; try again.",
   "@purchaseBillReadFailed": {
     "description": "A saved draft bill could not be read to be edited or loaded again."
+  },
+  "purchaseBillForPeriod": "For {period}, expected on {day}",
+  "@purchaseBillForPeriod": {
+    "description": "In the form of a bill: the period of a contract it is for, as \"Rent of January\", and the day it was expected.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseBillForPeriodHint": "Once saved, the bill goes to approval and is matched to this period.",
+  "@purchaseBillForPeriodHint": {
+    "description": "Under the period: what follows the save."
+  },
+  "purchaseBillForPeriodDrop": "Do not match to this period",
+  "@purchaseBillForPeriodDrop": {
+    "description": "Button beside the period: the bill is recorded without matching it."
+  },
+  "purchaseBillNotMatched": "The bill is saved, but it was not matched to its period: only a bill with one line, from the supplier of the contract, is matched by itself. If the bill is still a draft, send it to approval. Then open the contract and choose the bill at its period.",
+  "@purchaseBillNotMatched": {
+    "description": "Said after the save when the bill could not be matched to the period by itself."
   }
 }

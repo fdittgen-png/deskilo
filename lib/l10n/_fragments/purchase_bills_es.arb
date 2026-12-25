@@ -103,5 +103,9 @@
   "purchaseBillLoadAgain": "Volver a cargar y descartar mis datos",
   "purchaseBillDateMissing": "Esta factura todavía no tiene fecha. Necesita la fecha que figura en el papel antes de poder enviarse.",
   "purchaseBillNoDraft": "Esta factura se ha enviado entretanto y ya no es un borrador. Sus datos no se han guardado.",
-  "purchaseBillReadFailed": "No se ha podido leer el borrador. No se ha cambiado nada; inténtelo de nuevo."
+  "purchaseBillReadFailed": "No se ha podido leer el borrador. No se ha cambiado nada; inténtelo de nuevo.",
+  "purchaseBillForPeriod": "Para {period}, previsto el {day}",
+  "purchaseBillForPeriodHint": "Al guardarla, la factura pasa a aprobación y se asigna a este periodo.",
+  "purchaseBillForPeriodDrop": "No asignar a este periodo",
+  "purchaseBillNotMatched": "La factura está guardada, pero no se ha asignado a su periodo: solo se asigna por sí sola una factura de una línea del proveedor del contrato. Si la factura sigue en borrador, envíela a aprobación. Después abra el contrato y elija la factura en su periodo."
 }

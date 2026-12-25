@@ -103,5 +103,9 @@
   "purchaseBillLoadAgain": "Neu laden und meine Eingaben verwerfen",
   "purchaseBillDateMissing": "Diese Rechnung hat noch kein Datum. Sie braucht das Datum, das auf dem Papier steht, bevor sie gesendet werden kann.",
   "purchaseBillNoDraft": "Diese Rechnung wurde inzwischen eingereicht und ist kein Entwurf mehr. Ihre Eingaben wurden nicht gespeichert.",
-  "purchaseBillReadFailed": "Der Entwurf konnte nicht gelesen werden. Es wurde nichts geändert; versuchen Sie es noch einmal."
+  "purchaseBillReadFailed": "Der Entwurf konnte nicht gelesen werden. Es wurde nichts geändert; versuchen Sie es noch einmal.",
+  "purchaseBillForPeriod": "Für {period}, erwartet am {day}",
+  "purchaseBillForPeriodHint": "Nach dem Speichern geht die Rechnung zur Freigabe und wird diesem Termin zugeordnet.",
+  "purchaseBillForPeriodDrop": "Diesem Termin nicht zuordnen",
+  "purchaseBillNotMatched": "Die Rechnung ist gespeichert, wurde ihrem Termin aber nicht zugeordnet: Von selbst wird nur eine Rechnung mit einer Zeile vom Lieferanten des Vertrags zugeordnet. Ist die Rechnung noch ein Entwurf, senden Sie sie zur Freigabe. Öffnen Sie dann den Vertrag und wählen Sie die Rechnung bei ihrem Termin."
 }

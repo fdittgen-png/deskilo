@@ -308,7 +308,9 @@ Future<Future<void> Function()?> _askOut(BuildContext context, BankLineAsk ask) 
   );
   if (answer == null || !context.mounted) return null;
   // The supplier's bill recorded from the line, then matched to it.
-  if (answer.expected case final expected?) return recordExpectedBill(context, workspaceId, line, expected);
+  if (answer.expected case final expected?) {
+    return recordExpectedBill(context, workspaceId, BankBillProposal.of(line), expected);
+  }
   // A bill that waits: released, approved or completed on its own page, then the movements are read again.
   if (answer.waiting case final bill?) {
     await showPurchaseDetail(context, workspaceId, bill.purchaseId);

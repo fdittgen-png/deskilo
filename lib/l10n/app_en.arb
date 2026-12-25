@@ -54100,6 +54100,26 @@
       }
     }
   },
+  "purchaseBillForPeriod": "For {period}, expected on {day}",
+  "@purchaseBillForPeriod": {
+    "description": "In the form of a bill: the period of a contract it is for, as \"Rent of January\", and the day it was expected.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseBillForPeriodDrop": "Do not match to this period",
+  "@purchaseBillForPeriodDrop": {
+    "description": "Button beside the period: the bill is recorded without matching it."
+  },
+  "purchaseBillForPeriodHint": "Once saved, the bill goes to approval and is matched to this period.",
+  "@purchaseBillForPeriodHint": {
+    "description": "Under the period: what follows the save."
+  },
   "purchaseBillLinesKept": "The lines you typed were kept beside those of the order. Remove what would be charged twice.",
   "@purchaseBillLinesKept": {
     "description": "The form of a supplier's bill"
@@ -54123,6 +54143,10 @@
   "purchaseBillNoOrder": "No order",
   "@purchaseBillNoOrder": {
     "description": "#3307 goods receipts"
+  },
+  "purchaseBillNotMatched": "The bill is saved, but it was not matched to its period: only a bill with one line, from the supplier of the contract, is matched by itself. If the bill is still a draft, send it to approval. Then open the contract and choose the bill at its period.",
+  "@purchaseBillNotMatched": {
+    "description": "Said after the save when the bill could not be matched to the period by itself."
   },
   "purchaseBillOptional": "{label} (optional)",
   "@purchaseBillOptional": {
@@ -57455,9 +57479,22 @@
   "@recordsTryAgain": {
     "description": "#3606 records table"
   },
+  "recurringCostAllMatched": "Every period of {title} so far already has its bill.",
+  "@recurringCostAllMatched": {
+    "description": "Said when the chosen contract has no period left without a bill.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "recurringCostAmountRefused": "Enter an amount above zero that differs from the price it has.",
   "@recurringCostAmountRefused": {
     "description": "Refusal under the amount of a new price."
+  },
+  "recurringCostAnotherOne": "Another one",
+  "@recurringCostAnotherOne": {
+    "description": "Choice: none of the running contracts, go on to the form of a new one."
   },
   "recurringCostColNext": "Next expected",
   "@recurringCostColNext": {
@@ -57533,6 +57570,22 @@
   "@recurringCostFromRefused": {
     "description": "Refusal under the day of a new price."
   },
+  "recurringCostMatchFirst": "This supplier already has a running contract. Is this one of its bills?",
+  "@recurringCostMatchFirst": {
+    "description": "Asked before the form of a new recurring cost opens for a supplier with a running contract."
+  },
+  "recurringCostMatchTo": "Match to {title}, {amount}",
+  "@recurringCostMatchTo": {
+    "description": "Choice: match to this running contract, named by its title; {amount} arrives formatted with its currency and rhythm.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "recurringCostNew": "New recurring cost",
   "@recurringCostNew": {
     "description": "Button and form title: enters a cost the business pays regularly."
@@ -57586,6 +57639,10 @@
       }
     }
   },
+  "recurringCostPeriodsUnread": "The periods of this contract could not be read. Try again.",
+  "@recurringCostPeriodsUnread": {
+    "description": "Said when the periods of the chosen contract could not be read; nothing opened."
+  },
   "recurringCostPriceFrom": "{amount} from {day}",
   "@recurringCostPriceFrom": {
     "description": "One price and the first day it counts from; {amount} arrives formatted with its currency.",
@@ -57631,6 +57688,10 @@
   "recurringCostRunning": "Running",
   "@recurringCostRunning": {
     "description": "State and filter: the recurring cost goes on."
+  },
+  "recurringCostRunningUnread": "The running contracts could not be read. Try again.",
+  "@recurringCostRunningUnread": {
+    "description": "Said when the running contracts of the supplier could not be read; nothing opened."
   },
   "recurringCostSamePriceLive": "Another running contract of this supplier already has this amount and rhythm.",
   "@recurringCostSamePriceLive": {

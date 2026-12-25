@@ -3,6 +3,7 @@
 // A cost the business pays again and again, as a person sees it: one entry, however many prices it had. The server keeps
 // one schedule per price; here the schedules of a contract are read together.
 import 'expense_schedule.dart';
+import 'lease_commitment.dart';
 import 'schedule_cadence.dart';
 
 /// Where a recurring cost of the business stands.
@@ -114,6 +115,23 @@ int _byNextDay(RecurringCost a, RecurringCost b) {
   if (y != null) return 1;
   return (b.until ?? b.since).compareTo(a.until ?? a.since);
 }
+
+/// The period among [all] that still expects money and lies nearest [day], the earlier one of two as near; null when every
+/// period has its bill.
+CommitmentOccurrence? openPeriodNear(Iterable<CommitmentOccurrence> all, DateTime day) {
+  int gap(CommitmentOccurrence o) => daysApart(o.dueOn, day);
+  CommitmentOccurrence? near;
+  for (final o in all) {
+    if (o.remainingCents <= 0) continue;
+    final best = near;
+    if (best == null || gap(o) < gap(best) || (gap(o) == gap(best) && o.dueOn.isBefore(best.dueOn))) near = o;
+  }
+  return near;
+}
+
+/// How many days lie between [a] and [b], whichever comes first; their hours do not count.
+int daysApart(DateTime a, DateTime b) =>
+    DateTime.utc(a.year, a.month, a.day).difference(DateTime.utc(b.year, b.month, b.day)).inDays.abs();
 
 /// Whether [schedules] hold the rent of a lease or of a rented room, which has its own page.
 bool hasRentElsewhere(Iterable<ExpenseSchedule> schedules) =>

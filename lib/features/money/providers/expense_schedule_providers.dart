@@ -7,10 +7,12 @@ import '../../../core/navigation/event_sources.dart';
 import '../../../core/trace/traced.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
+import '../application/recurring_cost_matching.dart';
 import '../domain/expense_schedule.dart';
 import '../domain/purchase.dart' show purchaseManagePermission;
 import '../presentation/purchase_source_opener.dart';
 import 'money_providers.dart';
+import 'premises_lease_providers.dart';
 import 'purchase_providers.dart';
 import 'supplier_providers.dart';
 
@@ -72,6 +74,17 @@ final eventSourceOpenersFromMoney = eventSourceOpenersProvider.overrideWith(
 /// what runs can always be ended. The server decides again.
 final mayEndBusinessContractsProvider = Provider<bool>(
   (ref) => ref.watch(myPermissionsProvider).any((p) => p.wireName == purchaseManagePermission),
+);
+
+/// Finds the contracts of a supplier that still run.
+final runningCostsProvider = Provider<RunningCosts>((ref) => RunningCosts(ref.watch(expenseRepositoryProvider)));
+
+/// Finds the period of a running contract a bill is for, and matches the bill to it.
+final recurringCostMatchingProvider = Provider<RecurringCostMatching>(
+  (ref) => RecurringCostMatching(
+    ref.watch(purchaseRepositoryProvider),
+    ref.watch(leaseCommitmentRepositoryProvider),
+  ),
 );
 
 /// #5207 -- whether the person may capture supplier bills: purchases on and

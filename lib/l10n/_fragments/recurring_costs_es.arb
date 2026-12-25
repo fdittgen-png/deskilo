@@ -37,5 +37,11 @@
   "recurringCostEndsTimes": "Tras un número de veces",
   "recurringCostEndsDay": "En un día concreto",
   "recurringCostPastPeriods": "{count, plural, one{Al guardar se esperará un periodo pasado: {first}.} other{Al guardar se esperarán {count} periodos pasados: del {first} al {last}.}}",
-  "recurringCostTimesLabel": "Número de veces"
+  "recurringCostTimesLabel": "Número de veces",
+  "recurringCostMatchFirst": "Este proveedor ya tiene un contrato en curso. ¿Pertenece a él?",
+  "recurringCostMatchTo": "Asignar a {title}, {amount}",
+  "recurringCostAnotherOne": "Otro distinto",
+  "recurringCostRunningUnread": "No se han podido leer los contratos en curso. Inténtelo de nuevo.",
+  "recurringCostPeriodsUnread": "No se han podido leer los periodos de este contrato. Inténtelo de nuevo.",
+  "recurringCostAllMatched": "Todos los periodos de {title} hasta hoy ya tienen su factura."
 }

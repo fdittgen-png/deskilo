@@ -37,5 +37,11 @@
   "recurringCostEndsTimes": "Après un nombre de fois",
   "recurringCostEndsDay": "À une date",
   "recurringCostPastPeriods": "{count, plural, one{{count} échéance passée sera attendue après l’enregistrement : {first}.} other{{count} échéances passées seront attendues après l’enregistrement : du {first} au {last}.}}",
-  "recurringCostTimesLabel": "Nombre de fois"
+  "recurringCostTimesLabel": "Nombre de fois",
+  "recurringCostMatchFirst": "Ce fournisseur a déjà un contrat en cours. Est-ce que cela en fait partie ?",
+  "recurringCostMatchTo": "Rapprocher de {title}, {amount}",
+  "recurringCostAnotherOne": "Un autre",
+  "recurringCostRunningUnread": "Les contrats en cours n’ont pas pu être lus. Réessayez.",
+  "recurringCostPeriodsUnread": "Les échéances de ce contrat n’ont pas pu être lues. Réessayez.",
+  "recurringCostAllMatched": "Chaque échéance de {title} jusqu’ici a déjà sa facture."
 }

@@ -103,5 +103,9 @@
   "purchaseBillLoadAgain": "Ricaricare e scartare i miei dati",
   "purchaseBillDateMissing": "Questa fattura non ha ancora una data. Le serve la data riportata sul documento prima di poter essere inviata.",
   "purchaseBillNoDraft": "Questa fattura è stata inviata nel frattempo e non è più una bozza. I Suoi dati non sono stati salvati.",
-  "purchaseBillReadFailed": "Non è stato possibile leggere la bozza. Non è stato modificato nulla; riprovi."
+  "purchaseBillReadFailed": "Non è stato possibile leggere la bozza. Non è stato modificato nulla; riprovi.",
+  "purchaseBillForPeriod": "Per {period}, previsto il {day}",
+  "purchaseBillForPeriodHint": "Dopo il salvataggio la fattura passa all’approvazione e viene abbinata a questa scadenza.",
+  "purchaseBillForPeriodDrop": "Non abbinare a questa scadenza",
+  "purchaseBillNotMatched": "La fattura è salvata, ma non è stata abbinata alla sua scadenza: solo una fattura con una riga, del fornitore del contratto, viene abbinata da sola. Se la fattura è ancora una bozza, la invii in approvazione. Poi apra il contratto e scelga la fattura alla sua scadenza."
 }

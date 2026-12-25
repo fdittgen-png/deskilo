@@ -40735,6 +40735,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String purchaseBillForPeriod(String period, String day) {
+    return 'For $period, expected on $day';
+  }
+
+  @override
+  String get purchaseBillForPeriodDrop => 'Do not match to this period';
+
+  @override
+  String get purchaseBillForPeriodHint =>
+      'Once saved, the bill goes to approval and is matched to this period.';
+
+  @override
   String get purchaseBillLinesKept =>
       'The lines you typed were kept beside those of the order. Remove what would be charged twice.';
 
@@ -40753,6 +40765,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchaseBillNoOrder => 'No order';
+
+  @override
+  String get purchaseBillNotMatched =>
+      'The bill is saved, but it was not matched to its period: only a bill with one line, from the supplier of the contract, is matched by itself. If the bill is still a draft, send it to approval. Then open the contract and choose the bill at its period.';
 
   @override
   String purchaseBillOptional(String label) {
@@ -43278,8 +43294,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recordsTryAgain => 'Try again';
 
   @override
+  String recurringCostAllMatched(String title) {
+    return 'Every period of $title so far already has its bill.';
+  }
+
+  @override
   String get recurringCostAmountRefused =>
       'Enter an amount above zero that differs from the price it has.';
+
+  @override
+  String get recurringCostAnotherOne => 'Another one';
 
   @override
   String get recurringCostColNext => 'Next expected';
@@ -43336,6 +43360,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'A period on or after this day is already matched to a bill or has its own price. Choose a later day.';
 
   @override
+  String get recurringCostMatchFirst =>
+      'This supplier already has a running contract. Is this one of its bills?';
+
+  @override
+  String recurringCostMatchTo(String title, String amount) {
+    return 'Match to $title, $amount';
+  }
+
+  @override
   String get recurringCostNew => 'New recurring cost';
 
   @override
@@ -43375,6 +43408,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get recurringCostPeriodsUnread =>
+      'The periods of this contract could not be read. Try again.';
+
+  @override
   String recurringCostPriceFrom(String amount, String day) {
     return '$amount from $day';
   }
@@ -43407,6 +43444,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recurringCostRunning => 'Running';
+
+  @override
+  String get recurringCostRunningUnread =>
+      'The running contracts could not be read. Try again.';
 
   @override
   String get recurringCostSamePriceLive =>

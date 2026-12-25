@@ -12,12 +12,16 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../application/expected_bill_match.dart';
 import '../../application/saved_bill.dart';
+import '../../domain/bank/bank_expected.dart';
 import '../../domain/bank/bank_records.dart' show BankBillProposal;
 import '../../domain/purchase.dart';
 import '../../domain/purchase_bill_due.dart';
 import '../../domain/purchase_order.dart';
 import '../../providers/credit_providers.dart';
+import '../../providers/expense_schedule_providers.dart';
+import '../../providers/premises_lease_providers.dart';
 import 'payee_supplier.dart';
 import 'purchase_bill_lines.dart';
 import 'purchase_bill_problems.dart';
@@ -57,6 +61,10 @@ class PurchaseBillEntry extends ChangeNotifier {
 
   /// The draft being changed; null for a new bill.
   final SavedBill? saved;
+
+  /// The periods of a contract the bill is for: those of the debit's proposal, or the one the person named.
+  late List<ExpectedOccurrence> periods = proposal?.expected ?? const [];
+  ExpectedBillMatch? _match;
 
   final reference = TextEditingController();
   final lines = BillLines();
@@ -176,6 +184,23 @@ class PurchaseBillEntry extends ChangeNotifier {
       amountCents: money.currency == null && total > 0 ? total : null,
       startsOn: invoiceDate.date ?? proposal?.day,
     );
+  }
+
+  /// Records the bill for [chosen]; for none it is a plain bill again.
+  void takePeriods(List<ExpectedOccurrence> chosen) {
+    periods = chosen;
+    _match = null;
+    notifyListeners();
+  }
+
+  /// Sends the saved bill [purchaseId] to approval and matches it to its periods. False when it has some and was not matched.
+  /// The same match is kept for a retry, which is answered once.
+  Future<bool> matchSaved(String purchaseId) async {
+    if (periods.isEmpty) return true;
+    final match = _match ??= _ref.read(recurringCostMatchingProvider).matchTo(periods);
+    final matched = await match(workspaceId, purchaseId);
+    if (!_disposed) _ref.invalidate(leaseCommitmentsProvider);
+    return matched;
   }
 
   /// Whether the bill charges another order than it was saved with.

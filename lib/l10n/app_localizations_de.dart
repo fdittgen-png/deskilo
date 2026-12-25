@@ -41149,6 +41149,18 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String purchaseBillForPeriod(String period, String day) {
+    return 'Für $period, erwartet am $day';
+  }
+
+  @override
+  String get purchaseBillForPeriodDrop => 'Diesem Termin nicht zuordnen';
+
+  @override
+  String get purchaseBillForPeriodHint =>
+      'Nach dem Speichern geht die Rechnung zur Freigabe und wird diesem Termin zugeordnet.';
+
+  @override
   String get purchaseBillLinesKept =>
       'Ihre eingegebenen Zeilen stehen weiter neben denen der Bestellung. Entfernen Sie, was doppelt berechnet würde.';
 
@@ -41167,6 +41179,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchaseBillNoOrder => 'Keine Bestellung';
+
+  @override
+  String get purchaseBillNotMatched =>
+      'Die Rechnung ist gespeichert, wurde ihrem Termin aber nicht zugeordnet: Von selbst wird nur eine Rechnung mit einer Zeile vom Lieferanten des Vertrags zugeordnet. Ist die Rechnung noch ein Entwurf, senden Sie sie zur Freigabe. Öffnen Sie dann den Vertrag und wählen Sie die Rechnung bei ihrem Termin.';
 
   @override
   String purchaseBillOptional(String label) {
@@ -43722,8 +43738,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get recordsTryAgain => 'Erneut versuchen';
 
   @override
+  String recurringCostAllMatched(String title) {
+    return 'Jeder bisherige Termin von $title hat schon seine Rechnung.';
+  }
+
+  @override
   String get recurringCostAmountRefused =>
       'Geben Sie einen Betrag über null ein, der vom jetzigen Preis abweicht.';
+
+  @override
+  String get recurringCostAnotherOne => 'Ein anderer';
 
   @override
   String get recurringCostColNext => 'Nächster Termin';
@@ -43780,6 +43804,15 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein Termin an oder nach diesem Tag ist schon einer Rechnung zugeordnet oder hat einen eigenen Preis. Wählen Sie einen späteren Tag.';
 
   @override
+  String get recurringCostMatchFirst =>
+      'Dieser Lieferant hat schon einen laufenden Vertrag. Gehört das zu ihm?';
+
+  @override
+  String recurringCostMatchTo(String title, String amount) {
+    return '$title, $amount zuordnen';
+  }
+
+  @override
   String get recurringCostNew => 'Neue wiederkehrende Kosten';
 
   @override
@@ -43819,6 +43852,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get recurringCostPeriodsUnread =>
+      'Die Termine dieses Vertrags konnten nicht gelesen werden. Versuchen Sie es noch einmal.';
+
+  @override
   String recurringCostPriceFrom(String amount, String day) {
     return '$amount ab $day';
   }
@@ -43851,6 +43888,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get recurringCostRunning => 'Läuft';
+
+  @override
+  String get recurringCostRunningUnread =>
+      'Die laufenden Verträge konnten nicht gelesen werden. Versuchen Sie es noch einmal.';
 
   @override
   String get recurringCostSamePriceLive =>

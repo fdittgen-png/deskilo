@@ -37,5 +37,11 @@
   "recurringCostEndsTimes": "Nach einer Anzahl von Malen",
   "recurringCostEndsDay": "An einem Tag",
   "recurringCostPastPeriods": "{count, plural, one{Nach dem Speichern wird ein vergangener Termin erwartet: {first}.} other{Nach dem Speichern werden {count} vergangene Termine erwartet: {first} bis {last}.}}",
-  "recurringCostTimesLabel": "Anzahl"
+  "recurringCostTimesLabel": "Anzahl",
+  "recurringCostMatchFirst": "Dieser Lieferant hat schon einen laufenden Vertrag. Gehört das zu ihm?",
+  "recurringCostMatchTo": "{title}, {amount} zuordnen",
+  "recurringCostAnotherOne": "Ein anderer",
+  "recurringCostRunningUnread": "Die laufenden Verträge konnten nicht gelesen werden. Versuchen Sie es noch einmal.",
+  "recurringCostPeriodsUnread": "Die Termine dieses Vertrags konnten nicht gelesen werden. Versuchen Sie es noch einmal.",
+  "recurringCostAllMatched": "Jeder bisherige Termin von {title} hat schon seine Rechnung."
 }

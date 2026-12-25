@@ -9,10 +9,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/workspace_currency.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/app_snack.dart';
 import '../../domain/business_contract.dart';
 import '../../domain/purchase.dart';
+import '../../domain/recurring_cost.dart';
 import '../../providers/bank_statement_providers.dart';
 import '../../providers/expense_schedule_providers.dart';
+import '../../providers/premises_lease_providers.dart';
+import 'purchase_bill_period.dart';
 import 'recurring_cost_form.dart';
 
 /// The offer of [detail] to become a contract of the business; nothing when it makes none, or while it is read.
@@ -56,16 +61,42 @@ class PurchaseRecurringOffer extends ConsumerWidget {
             key: const ValueKey('purchase-recurring-offer'),
             icon: const Icon(Icons.event_repeat_outlined),
             label: Text(l10n.purchaseRecurringOfferAction),
-            onPressed: () => _open(context, ref, offer),
+            onPressed: () => _open(context, ref, offer, from.bookingDate),
           ),
         ),
       ],
     );
   }
 
-  /// The form of a recurring cost with the offer filled in; once saved, the offer reads the contract and goes.
-  Future<void> _open(BuildContext context, WidgetRef ref, BusinessContractDraft offer) => RecurringCostFlow(ref).add(
-    context,
-    facts: (supplierId: offer.supplierId, title: offer.title, amountCents: offer.amountCents, startsOn: offer.startsOn),
-  );
+  /// The form of a recurring cost with the offer filled in; once saved, the offer reads the contract and goes. For a
+  /// running contract of the supplier the bill is matched to its open period nearest [debitDay] instead.
+  Future<void> _open(BuildContext context, WidgetRef ref, BusinessContractDraft offer, DateTime debitDay) =>
+      RecurringCostFlow(ref).add(
+        context,
+        facts: (supplierId: offer.supplierId, title: offer.title, amountCents: offer.amountCents, startsOn: offer.startsOn),
+        onMatch: (context, cost) => _match(context, ref, cost, debitDay),
+      );
+
+  /// Matches this bill to the open period of [cost] nearest [day]. True once it is matched.
+  Future<bool> _match(BuildContext context, WidgetRef ref, RecurringCost cost, DateTime day) async {
+    final period = await RecurringCostFlow(ref).openPeriod(context, cost, day);
+    if (period == null || !context.mounted) return false;
+    final match = ref.read(recurringCostMatchingProvider).matchTo([period]);
+    var matched = false;
+    final sent = await runGuarded(
+      context,
+      domain: 'money',
+      message: 'the bill was not matched to its period',
+      errorText: context.l10n.leaseMatchRefused,
+      action: () async => matched = await match(workspaceId, detail.summary.id),
+    );
+    if (!sent || !context.mounted) return false;
+    ref.invalidate(leaseCommitmentsProvider);
+    if (matched) {
+      AppSnack.success(context, context.l10n.billingSaved);
+    } else {
+      await tellBillNotMatched(context);
+    }
+    return matched;
+  }
 }

@@ -103,5 +103,9 @@
   "purchaseBillLoadAgain": "Recharger et abandonner mes saisies",
   "purchaseBillDateMissing": "Cette facture n'a pas encore de date. Il lui faut la date inscrite sur le papier avant de pouvoir être envoyée.",
   "purchaseBillNoDraft": "Cette facture a été envoyée entre-temps et n'est plus un brouillon. Vos saisies n'ont pas été enregistrées.",
-  "purchaseBillReadFailed": "Le brouillon n'a pas pu être lu. Rien n'a été modifié ; réessayez."
+  "purchaseBillReadFailed": "Le brouillon n'a pas pu être lu. Rien n'a été modifié ; réessayez.",
+  "purchaseBillForPeriod": "Pour {period}, prévu le {day}",
+  "purchaseBillForPeriodHint": "Une fois enregistrée, la facture part en approbation et est rapprochée de cette échéance.",
+  "purchaseBillForPeriodDrop": "Ne pas rapprocher de cette échéance",
+  "purchaseBillNotMatched": "La facture est enregistrée, mais elle n’a pas été rapprochée de son échéance : seule une facture d’une ligne, du fournisseur du contrat, l’est automatiquement. Si la facture est encore un brouillon, envoyez-la en approbation. Ouvrez ensuite le contrat et choisissez la facture à son échéance."
 }

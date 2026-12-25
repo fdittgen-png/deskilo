@@ -41203,6 +41203,18 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String purchaseBillForPeriod(String period, String day) {
+    return 'Pour $period, prévu le $day';
+  }
+
+  @override
+  String get purchaseBillForPeriodDrop => 'Ne pas rapprocher de cette échéance';
+
+  @override
+  String get purchaseBillForPeriodHint =>
+      'Une fois enregistrée, la facture part en approbation et est rapprochée de cette échéance.';
+
+  @override
   String get purchaseBillLinesKept =>
       'Les lignes que vous avez saisies restent à côté de celles de la commande. Supprimez ce qui serait compté deux fois.';
 
@@ -41221,6 +41233,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchaseBillNoOrder => 'Aucune commande';
+
+  @override
+  String get purchaseBillNotMatched =>
+      'La facture est enregistrée, mais elle n’a pas été rapprochée de son échéance : seule une facture d’une ligne, du fournisseur du contrat, l’est automatiquement. Si la facture est encore un brouillon, envoyez-la en approbation. Ouvrez ensuite le contrat et choisissez la facture à son échéance.';
 
   @override
   String purchaseBillOptional(String label) {
@@ -43773,8 +43789,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get recordsTryAgain => 'Réessayer';
 
   @override
+  String recurringCostAllMatched(String title) {
+    return 'Chaque échéance de $title jusqu’ici a déjà sa facture.';
+  }
+
+  @override
   String get recurringCostAmountRefused =>
       'Saisissez un montant supérieur à zéro et différent du prix actuel.';
+
+  @override
+  String get recurringCostAnotherOne => 'Un autre';
 
   @override
   String get recurringCostColNext => 'Prochaine échéance';
@@ -43831,6 +43855,15 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une échéance à cette date ou après est déjà rapprochée d’une facture ou a son propre prix. Choisissez un jour plus tardif.';
 
   @override
+  String get recurringCostMatchFirst =>
+      'Ce fournisseur a déjà un contrat en cours. Est-ce que cela en fait partie ?';
+
+  @override
+  String recurringCostMatchTo(String title, String amount) {
+    return 'Rapprocher de $title, $amount';
+  }
+
+  @override
   String get recurringCostNew => 'Nouveau coût récurrent';
 
   @override
@@ -43871,6 +43904,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get recurringCostPeriodsUnread =>
+      'Les échéances de ce contrat n’ont pas pu être lues. Réessayez.';
+
+  @override
   String recurringCostPriceFrom(String amount, String day) {
     return '$amount à partir du $day';
   }
@@ -43903,6 +43940,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get recurringCostRunning => 'En cours';
+
+  @override
+  String get recurringCostRunningUnread =>
+      'Les contrats en cours n’ont pas pu être lus. Réessayez.';
 
   @override
   String get recurringCostSamePriceLive =>
