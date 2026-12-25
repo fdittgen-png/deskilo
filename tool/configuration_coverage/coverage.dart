@@ -25,6 +25,7 @@ class CoverageModel {
     required this.factors,
     bool Function(CoverageRow row)? admissible,
     bool Function(CoverageRow row)? conflict,
+    this.extend,
     this.strength = 3,
   }) : admissible = admissible ?? _always,
        conflict = conflict ?? _never {
@@ -51,6 +52,10 @@ class CoverageModel {
 
   /// Whether the configurator must refuse this admissible input with an explicit conflict.
   final bool Function(CoverageRow row) conflict;
+
+  /// An admissible complete input that has the values of [fixed], or null when there is none. A model of many factors
+  /// gives it, because the complete inputs double with every yes-or-no factor; without it every one of them is tried.
+  final CoverageRow? Function(CoverageRow fixed)? extend;
 
   /// How many distinct factors one target fixes (default three).
   final int strength;
@@ -112,6 +117,35 @@ class CoverageModel {
     }
     return out;
   }
+
+  /// An admissible complete input with the values [fixed] (factor index -> value index), or null. What [extend] gives is
+  /// checked: a row that is no input, or not one of [fixed], would count a target that cannot exist.
+  List<int>? _extended(Map<int, int> fixed) {
+    bool fits(List<int> indexes) =>
+        fixed.entries.every((e) => indexes[e.key] == e.value) && admissible(_rowOf(indexes));
+    final extend = this.extend;
+    if (extend == null) {
+      for (final candidate in _allIndexes()) {
+        if (fits(candidate)) return candidate;
+      }
+      return null;
+    }
+    final row = extend({
+      for (final MapEntry(key: i, value: v) in fixed.entries) factors[i].name: factors[i].values[v],
+    });
+    if (row == null) return null;
+    final indexes = _indexesOf(row);
+    if (indexes == null || !fits(indexes)) {
+      throw StateError('the model completes a target with a row that is not an input of it: $row');
+    }
+    return indexes;
+  }
+
+  /// Whether the factors set so far (null: not yet) can still become an input. Only a model with [extend] can say it at
+  /// every step; for the others the finished row is checked.
+  bool _completes(List<int?> indexes) =>
+      extend == null ||
+      _extended({for (final (i, v) in indexes.indexed) i: ?v}) != null;
 
   int _code(int subset, List<int> indexes) {
     var code = 0;
@@ -218,6 +252,12 @@ class CoverageReport {
 /// Computed from the model alone.
 Uint8List _feasibleOf(CoverageModel model) {
   final marks = Uint8List(model.rawTargets);
+  if (model.extend != null) {
+    for (var target = 0; target < model.rawTargets; target++) {
+      if (model._extended(_fixedOf(model, target)) != null) marks[target] = 1;
+    }
+    return marks;
+  }
   for (final indexes in model._allIndexes()) {
     if (!model.admissible(model._rowOf(indexes))) continue;
     for (final id in model._tuples(indexes)) {
@@ -246,8 +286,8 @@ CoverageReport measure(CoverageModel model, Iterable<CoverageRow> rows) {
 
 /// Admissible rows covering every feasible target of [model], in a fixed order. For each target still uncovered (by
 /// id), the row starts from the target's values and takes, factor by factor in model order, the value that covers the
-/// most uncovered targets among the factors already set (the first of equals). A row the model does not admit is
-/// replaced by the first admissible input extending the target.
+/// most uncovered targets among the factors already set (the first of equals; none that leads to no input). A row the model does not admit is
+/// replaced by an admissible input extending the target.
 List<CoverageRow> generate(CoverageModel model) {
   final uncovered = _feasibleOf(model);
   final rows = <CoverageRow>[];
@@ -263,6 +303,7 @@ List<CoverageRow> generate(CoverageModel model) {
       var bestGain = -1;
       for (var v = 0; v < model.factors[f].values.length; v++) {
         indexes[f] = v;
+        if (!model._completes(indexes)) continue;
         final gain = _gain(model, indexes, uncovered, f);
         if (gain > bestGain) {
           best = v;
@@ -273,11 +314,7 @@ List<CoverageRow> generate(CoverageModel model) {
     }
     var row = [for (final i in indexes) i!];
     if (!model.admissible(model._rowOf(row))) {
-      row = model._allIndexes().firstWhere(
-        (candidate) =>
-            fixed.entries.every((e) => candidate[e.key] == e.value) &&
-            model.admissible(model._rowOf(candidate)),
-      );
+      row = model._extended(fixed)!;
     }
     rows.add(model._rowOf(row));
     for (final id in model._tuples(row)) {

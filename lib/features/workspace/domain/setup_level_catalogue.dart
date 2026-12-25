@@ -22,11 +22,10 @@ Map<String, Object?> _setupLevelCatalogue() => {
           for (final level in setupLevels[process]!)
             {
               'level': level.id,
-              // #3704 -- the earlier meaning (the level and the additions it carried): the server's readers and the
-              // assistant switch on exactly what they did; the additions are listed beside, for the app
+              // the level's own features only, as in the app; the additions stand beside the levels
               'features': [
                 for (final f in WorkspaceFeature.values)
-                  if (setupLegacyLevelFeatures(process, level).contains(f)) f.dbKey,
+                  if (level.features.contains(f)) f.dbKey,
               ],
               'needs': [
                 for (final MapEntry(key: needed, value: minimum)
@@ -43,7 +42,7 @@ Map<String, Object?> _setupLevelCatalogue() => {
 };
 
 /// #3704 -- the additions, each with its process, the level it needs, the feature that stands in for that level (only
-/// where one does) and its features by stored key.
+/// where one does), whether it is for places (only where it is) and its features by stored key.
 List<Object?> _additionsJson() => [
   for (final a in setupAdditions)
     {
@@ -51,6 +50,7 @@ List<Object?> _additionsJson() => [
       'process': a.process.name,
       'needs': a.needs,
       if (a.orFeature case final f?) 'or_feature': f.dbKey,
+      if (a.forPlaces) 'for_places': true,
       'features': [
         for (final f in WorkspaceFeature.values)
           if (a.features.contains(f)) f.dbKey,
@@ -58,7 +58,8 @@ List<Object?> _additionsJson() => [
     },
 ];
 
-/// The presets, each with its levels and the additions that keep its features as they were.
+/// The presets, each with its levels and the additions it switches on. What a business without places leaves out is
+/// decided by the reader, from `for_places`.
 List<Object?> _presetsJson() => [
     for (final preset in SetupPreset.values)
       {
@@ -68,10 +69,9 @@ List<Object?> _presetsJson() => [
             if (setupPresets[preset]![process] case final level?)
               {'process': process.name, 'level': level},
         ],
-        // #3704 -- the additions that keep the preset's effective features as they were
         'additions': [
           for (final a in setupAdditions)
-            if (setupLegacyAdditionsOf(setupPresets[preset]!).contains(a.id)) a.id,
+            if (setupPresetAdditions[preset]!.contains(a.id)) a.id,
         ],
       },
   ];

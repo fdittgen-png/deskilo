@@ -12,9 +12,31 @@
   "setupAdditionReportDesignDesc": "Your own layouts and texts for invoices and letters.",
   "setupAdditionStock": "Stock",
   "setupAdditionStockDesc": "Goods kept in stock: lots, counts, labels and deliveries.",
+  "setupAdditionSessionsDesc": "Classes on a timetable and appointments at free times, booked by your customers, and the passes that pay for them.",
+  "setupAdditionTeachers": "Teachers’ rooms and fees",
+  "setupAdditionTeachersDesc": "Teachers reserve a room, also for their own work, and what a freelance teacher earns becomes one statement a month.",
+  "setupAdditionMemberInvoices": "Memberships on invoices",
+  "setupAdditionMemberInvoicesDesc": "The membership is invoiced ahead and the use beyond it at the end of the month, with the records behind it; a cost can be shared among the members.",
+  "setupAdditionQuotes": "Quotes",
+  "setupAdditionQuotesDesc": "An offer for a customer that becomes an invoice once it is accepted.",
+  "setupAdditionOrders": "Orders from customers",
+  "setupAdditionOrdersDesc": "What a customer ordered, delivered and invoiced at once or in several steps.",
+  "setupAdditionProjects": "Projects",
+  "setupAdditionProjectsDesc": "An ordered service followed from its start to its end, with tasks and milestones.",
+  "setupAdditionTill": "Sales at a till",
+  "setupAdditionTillDesc": "Sell at the counter: receipts, cash, the day's closing and the printer.",
+  "setupAdditionPremises": "Lease and assets",
+  "setupAdditionPremisesDesc": "The lease of your premises with its payments, and a register of what the business owns.",
+  "setupAdditionSites": "Several addresses",
+  "setupAdditionSitesDesc": "Each address with its own details and registration, and documents that name the one they concern.",
+  "setupAdditionClientRecordsDesc": "Notes on a customer in their own record, with the consents they gave, read only by those with the right to.",
+  "setupAdditionStaff": "Staff",
+  "setupAdditionStaffDesc": "Who is employed since when and on what terms, and who is away.",
   "setupAdditionCustom": "Custom: some of its features are on, some off; it stays as it is until you switch it.",
-  "setupAdditionSuggested": "Suggested with your invoices: switch it on if you need it.",
+  "setupAdditionSuggested": "Suggested by your answers: switch it on if you need it.",
   "setupAdditionConflict": "It needs first: {features}",
+  "setupNeedsLevel": "It needs first: {process}, {level}",
+  "setupNeedsFeaturesAndMore": "It needs first: {features} and {count, plural, one{1 more} other{{count} more}}",
   "setupAdditionUnsupported": "Not known to this version of the app: kept as it is.",
   "@setupAdditionsTitle": {
     "description": "#3704 the setup screen: the additions section's title"
@@ -55,17 +77,99 @@
   "@setupAdditionStockDesc": {
     "description": "#3704 its sentence"
   },
+  "@setupAdditionSessionsDesc": {
+    "description": "setup additions: what 'Classes and appointments' lets the business do"
+  },
+  "@setupAdditionTeachers": {
+    "description": "setup additions: the name of 'Teachers’ rooms and fees'"
+  },
+  "@setupAdditionTeachersDesc": {
+    "description": "setup additions: what 'Teachers’ rooms and fees' lets the business do"
+  },
+  "@setupAdditionMemberInvoices": {
+    "description": "setup additions: the name of 'Memberships on invoices'"
+  },
+  "@setupAdditionMemberInvoicesDesc": {
+    "description": "setup additions: what 'Memberships on invoices' lets the business do"
+  },
+  "@setupAdditionQuotes": {
+    "description": "setup additions: the name of 'Quotes'"
+  },
+  "@setupAdditionQuotesDesc": {
+    "description": "setup additions: what 'Quotes' lets the business do"
+  },
+  "@setupAdditionOrders": {
+    "description": "setup additions: the name of 'Orders from customers'"
+  },
+  "@setupAdditionOrdersDesc": {
+    "description": "setup additions: what 'Orders from customers' lets the business do"
+  },
+  "@setupAdditionProjects": {
+    "description": "setup additions: the name of 'Projects'"
+  },
+  "@setupAdditionProjectsDesc": {
+    "description": "setup additions: what 'Projects' lets the business do"
+  },
+  "@setupAdditionTill": {
+    "description": "setup additions: the name of 'Sales at a till'"
+  },
+  "@setupAdditionTillDesc": {
+    "description": "setup additions: what 'Sales at a till' lets the business do"
+  },
+  "@setupAdditionPremises": {
+    "description": "setup additions: the name of 'Lease and assets'"
+  },
+  "@setupAdditionPremisesDesc": {
+    "description": "setup additions: what 'Lease and assets' lets the business do"
+  },
+  "@setupAdditionSites": {
+    "description": "setup additions: the name of 'Several addresses'"
+  },
+  "@setupAdditionSitesDesc": {
+    "description": "setup additions: what 'Several addresses' lets the business do"
+  },
+  "@setupAdditionClientRecordsDesc": {
+    "description": "setup additions: what 'Client records' lets the business do"
+  },
+  "@setupAdditionStaff": {
+    "description": "setup additions: the name of 'Staff'"
+  },
+  "@setupAdditionStaffDesc": {
+    "description": "setup additions: what 'Staff' lets the business do"
+  },
   "@setupAdditionCustom": {
     "description": "#3704 an addition with some of its features on: kept as it is"
   },
   "@setupAdditionSuggested": {
-    "description": "#3704 an addition suggested by the invoices, left off"
+    "description": "#3704 an addition the answers suggest, left off"
   },
   "@setupAdditionConflict": {
     "description": "#3704 an addition switched on whose parent feature is off: what it needs first",
     "placeholders": {
       "features": {
         "type": "String"
+      }
+    }
+  },
+  "@setupNeedsLevel": {
+    "description": "An addition that lacks a whole level of a process: the process and the level to choose first, by the names the page gives them",
+    "placeholders": {
+      "process": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "@setupNeedsFeaturesAndMore": {
+    "description": "An addition that lacks features from several places: the first three by name and how many more",
+    "placeholders": {
+      "features": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
       }
     }
   },

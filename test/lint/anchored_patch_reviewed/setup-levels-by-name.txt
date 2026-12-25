@@ -1,0 +1,5 @@
+# restates setup_levels_plan (1141, patched by 1249) from its snapshot (supabase/schema/functions, pg_get_functiondef of
+# the replayed schema), which carries the patch: the feature standing in for the level the door tablet needs. Against it
+# the change is the preset's additions, places, the parent an addition rests on and a gap from before. pgTAP 741, 780
+# and 944 run it, 944 the patched rule.
+setup_levels_plan@1369
