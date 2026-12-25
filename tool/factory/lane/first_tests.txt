@@ -3,9 +3,12 @@
 # Why (22 Dec): of the 13 red previews of a day that no source rule explained, 9 were such a list: a new route missing in the
 # route golden, the walk list and the recorder manifest, or a migration missing in the upgrade fixtures or the export.
 # Same format as lane_map.txt: <path prefix, * allowed> <test file> [...]. Only tests that hold a list belong here.
-lib/*route  test/app/route_outcomes_golden_test.dart test/lint/route_walk_coverage_test.dart test/features/task_recorder/coverage_manifest_test.dart
+lib/*route  test/lint/route_registry_test.dart test/app/route_outcomes_golden_test.dart test/lint/route_walk_coverage_test.dart test/features/task_recorder/coverage_manifest_test.dart
 supabase/migrations/  test/lint/master_upgrade_fixtures_test.dart test/lint/workspace_export_coverage_test.dart
 assets/instance/policies.txt  test/lint/policy_manifest_test.dart
 lib/*realtime_invalidations.dart  test/core/realtime/invalidation_mapping_golden_test.dart
 # 23 Dec: two red previews in one evening were a count without plural forms or a text longer than the ceiling (#5509, #5465).
 lib/l10n/_fragments/  test/i18n/arb_icu_test.dart
+# 24 Dec: of the 22 red previews of a day 6 had no other red than a rule file that rules.py leaves to CI: the route registry
+# twice (above), the table of Me's pages once, the literals audit once (rules_first.txt), the refreshes by hand twice (split).
+lib/features/me/presentation/  test/lint/me_scaffold_table_test.dart
