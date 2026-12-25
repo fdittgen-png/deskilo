@@ -40,7 +40,8 @@ class ManagedProfileScreen extends ConsumerStatefulWidget {
   final String? memberId;
 
   /// Builds the choice of the plan a new person starts with: the chosen share
-  /// in percent, and what a choice calls.
+  /// in percent, and what a choice calls. Null: the business has no plan to ask
+  /// for, and the person starts without one.
   final Widget Function(int share, ValueChanged<int> onChanged)? planField;
 
   /// Reads the share that waits for a decision for a person just created, in
@@ -62,11 +63,6 @@ class _ManagedProfileScreenState extends ConsumerState<ManagedProfileScreen> {
   /// The plan a new person begins with, in percent; 0 is none.
   int _share = 0;
 
-  /// Whether the business books places: only then is there a plan to choose.
-  bool get _placesOn => ref
-      .read(enabledFeaturesSyncProvider)
-      .contains(WorkspaceFeature.placeBooking);
-
   Future<void> _save(PersonalInfo info) async {
     // #1514 — this form was prefilled from the recording seam.
     if (refusedWhileRecording(context, ref)) return;
@@ -77,7 +73,7 @@ class _ManagedProfileScreenState extends ConsumerState<ManagedProfileScreen> {
     String? createdId;
     final repository = ref.read(workspaceRepositoryProvider);
     final editing = widget.memberId;
-    final share = _placesOn ? _share : 0;
+    final share = widget.planField == null ? 0 : _share;
     final ok = await runGuarded(
       context,
       domain: 'workspace',
@@ -146,7 +142,7 @@ class _ManagedProfileScreenState extends ConsumerState<ManagedProfileScreen> {
         workspaceCountry: workspaceCountry,
         saving: _saving,
         intro: l10n.managedProfileIntro,
-        extraSection: widget.memberId == null && _placesOn
+        extraSection: widget.memberId == null
             ? widget.planField?.call(
                 _share,
                 (share) => setState(() => _share = share),
@@ -158,7 +154,6 @@ class _ManagedProfileScreenState extends ConsumerState<ManagedProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    ref.watch(enabledFeaturesSyncProvider); // _placesOn reads it
     final members = ref.watch(workspaceMembersProvider).value ?? const [];
     final existing = members.where((m) => m.id == widget.memberId).firstOrNull;
     final workspaceCountry =

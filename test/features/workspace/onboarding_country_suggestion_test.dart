@@ -13,12 +13,13 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/country_lookup.dart';
 import '../../helpers/mock_providers.dart';
+import '../../helpers/screens/onboarding_flow.dart';
 
 Future<void> _open(WidgetTester tester, {required String configured}) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        ...standardTestOverrides(workspace: FakeWorkspaceRepository(), deviceLocale: const Locale('ja', 'JP')),
+        ...standardTestOverrides(workspace: FakeWorkspaceRepository(), deviceLocale: const Locale('ja', 'JP')), kindsOfServer,
         regionDefaultsProvider.overrideWithValue(RegionDefaults(country: configured)),
       ],
       child: const DeskiloApp(),

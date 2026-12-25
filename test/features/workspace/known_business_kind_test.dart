@@ -24,6 +24,7 @@ void main() {
       KnownBusinessKind.freelancer: null,
       KnownBusinessKind.shop: null,
       KnownBusinessKind.service: null,
+      KnownBusinessKind.association: null,
     });
   });
 

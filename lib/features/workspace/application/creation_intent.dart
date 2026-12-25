@@ -17,6 +17,7 @@
 //     the template remedy.
 import 'dart:convert';
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/storage/prefs_stores.dart';
@@ -24,6 +25,9 @@ import '../../../core/time/clock.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../auth/providers/auth_providers.dart';
+import '../domain/business_start.dart';
+import '../domain/business_start_draft.dart';
+import '../domain/new_workspace.dart';
 import '../domain/workspace.dart';
 import '../providers/workspace_host_providers.dart';
 
@@ -63,6 +67,7 @@ class CreationIntent {
     required this.timezone,
     required this.shape,
     required this.templateId,
+    this.start = const BusinessStartDraft(),
   });
 
   final String requestId;
@@ -73,6 +78,23 @@ class CreationIntent {
   final CreationShape shape;
   final String? templateId;
 
+  /// What the person said the business is and does; without a kind on an enrolled host, and in a draft kept before the
+  /// kind was asked.
+  final BusinessStartDraft start;
+
+  /// The one object the server is sent, with [start], what the draft comes to by the kinds read now.
+  NewWorkspace toCreate(BusinessStart? start) => NewWorkspace(
+        name: name,
+        countryCode: countryCode,
+        currencyCode: currencyCode,
+        timezone: timezone,
+        requestId: requestId,
+        environment: shape.environment,
+        withTwin: shape.withTwin,
+        templateId: templateId,
+        start: start,
+      );
+
   /// Same material payload — the fields the server would create from.
   /// The request id is not material: it is what the payload is known by.
   bool sameMaterial(CreationIntent other) =>
@@ -82,7 +104,8 @@ class CreationIntent {
           other.currencyCode.trim().toUpperCase() &&
       timezone.trim() == other.timezone.trim() &&
       shape == other.shape &&
-      templateId == other.templateId;
+      templateId == other.templateId &&
+      start == other.start;
 
   Map<String, Object?> toJson() => {
         'requestId': requestId,
@@ -92,6 +115,7 @@ class CreationIntent {
         'timezone': timezone,
         'shape': shape.name,
         'templateId': templateId,
+        'start': start.toJson(),
       };
 
   static CreationIntent? fromJson(Object? json) {
@@ -122,6 +146,7 @@ class CreationIntent {
       timezone: timezone,
       shape: shape,
       templateId: template as String?,
+      start: BusinessStartDraft.fromJson(JsonReader.orEmpty(json).raw('start')),
     );
   }
 }
@@ -143,7 +168,9 @@ class CreationDraft {
   /// that did create the workspace shows it in the list by then.
   static const Duration lifetime = Duration(days: 7);
 
-  static const int _version = 1;
+  /// The version written. The first one had no kind and no answers: it is read with its name and its place, and the
+  /// person is asked the rest.
+  static const int _version = 2;
 
   String encode() => jsonEncode({
         'v': _version,
@@ -165,7 +192,7 @@ class CreationDraft {
       TraceLogger.instance.log(TraceLevel.debug, 'workspace', 'creation_intent: FormatException handled', error: e, stackTrace: st);
       return null;
     }
-    if (json is! Map || json['v'] != _version || json['userId'] != userId) {
+    if (json is! Map || !const {1, _version}.contains(json['v']) || json['userId'] != userId) {
       return null;
     }
     final savedAt = DateTime.tryParse('${json['savedAt']}');

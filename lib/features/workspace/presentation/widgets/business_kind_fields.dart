@@ -4,59 +4,22 @@
 // shop, and the places in use that are kept. The lists of what comes on and goes off follow (business_kind_lists.dart).
 import 'package:flutter/material.dart';
 
-import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/kit/radio_row.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/business_kind_choice.dart';
-import '../../domain/known_business_kind.dart';
 import '../../domain/workspace_feature.dart';
-import '../business_kind_names.dart';
+import 'business_kind_group.dart';
 import 'business_kind_lists.dart';
-
-/// The name of the kind [code] (the code itself for a kind this app does not know yet: the owner chooses among codes, a
-/// card never shows one).
-String businessKindNameOrCode(AppLocalizations l10n, String code) => businessKindLabel(l10n, code) ?? code;
-
-/// The line under the name of the kind [code].
-String _kindDescription(AppLocalizations l10n, String code) => switch (KnownBusinessKind.fromCode(code)) {
-  KnownBusinessKind.coworking => l10n.businessKindDescCoworking,
-  KnownBusinessKind.studio => l10n.businessKindDescStudio,
-  KnownBusinessKind.practice => l10n.businessKindDescPractice,
-  KnownBusinessKind.salon => l10n.businessKindDescSalon,
-  KnownBusinessKind.freelancer => l10n.businessKindDescFreelancer,
-  KnownBusinessKind.shop => l10n.businessKindDescShop,
-  KnownBusinessKind.service => l10n.businessKindDescService,
-  null => '',
-};
 
 /// The fields of the kind sheet for [choice]; [refresh] draws them again after a choice.
 List<Widget> businessKindFields(AppLocalizations l10n, BusinessKindChoice choice, VoidCallback refresh) => [
-  Semantics(
-    container: true,
-    explicitChildNodes: true,
-    label: l10n.businessKindTitle,
-    child: RadioGroup<String>(
-      key: const ValueKey('business-kind-group'),
-      groupValue: choice.kind,
-      onChanged: (code) {
-        if (code == null || code == choice.kind) return;
-        choice.choose(code);
-        refresh();
-      },
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (final k in choice.kinds)
-            RadioRow<String>(
-              key: ValueKey('business-kind-${k.code}'),
-              value: k.code,
-              title: Text(businessKindNameOrCode(l10n, k.code)),
-              subtitle: Text(_kindDescription(l10n, k.code)),
-            ),
-        ],
-      ),
-    ),
+  BusinessKindGroup(
+    codes: [for (final k in choice.kinds) k.code],
+    chosen: choice.kind,
+    onChosen: (code) {
+      choice.choose(code);
+      refresh();
+    },
   ),
   const Divider(),
   FormSection(
@@ -76,13 +39,11 @@ List<Widget> businessKindFields(AppLocalizations l10n, BusinessKindChoice choice
     ],
   ),
   if (choice.isShop)
-    AppDropdownField<String>(
-      key: const ValueKey('business-kind-shop-type'),
-      label: l10n.settingLabelBusinessShopType,
-      value: choice.shopType,
-      items: [for (final t in shopTypesFor(choice.shopType)) (t, shopTypeLabel(l10n, t))],
-      onChanged: (v) {
-        choice.shopType = v ?? choice.shopType;
+    ShopTypeField(
+      type: choice.shopType,
+      // recorder-key-exempt: a section, not a control; its field carries the key
+      onChanged: (type) {
+        choice.shopType = type;
         refresh();
       },
     ),

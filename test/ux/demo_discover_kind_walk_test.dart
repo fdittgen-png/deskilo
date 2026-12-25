@@ -32,6 +32,7 @@ void main() {
     );
     await tester.testTextInput.receiveAction(TextInputAction.search);
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const ValueKey('directory-kind-practice')));
     await tester.tap(find.byKey(const ValueKey('directory-kind-practice')));
     await tester.pumpAndSettle();
 
@@ -42,6 +43,7 @@ void main() {
     expect(find.textContaining('· no tax'), findsNWidgets(3));
     expect(find.textContaining('Five massages'), findsNothing);
 
+    await tester.ensureVisible(find.byKey(const ValueKey('directory-kind-all')));
     await tester.tap(find.byKey(const ValueKey('directory-kind-all')));
     await tester.pumpAndSettle();
     final zurich = tester

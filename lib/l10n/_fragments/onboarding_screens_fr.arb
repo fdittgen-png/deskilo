@@ -1,0 +1,23 @@
+{
+  "wizardStepNumber": "Étape {number}",
+  "wizardStepNumberOf": "Étape {number} sur {total}",
+  "wizardStepPlaceSoFar": "{step}, étape {number}",
+  "onboardingStepKind": "Que faites-vous ?",
+  "onboardingStepWork": "Comment travaillez-vous ?",
+  "onboardingStepPlan": "Votre plan",
+  "onboardingKindMissing": "Choisissez ce que vous faites pour continuer.",
+  "onboardingMoreKinds": "Nous faisons aussi …",
+  "onboardingKindsUnread": "Les genres d'activité n'ont pas pu être lus.",
+  "onboardingKindsChanged": "Les genres d'activité ont été mis à jour entre-temps et relus. Vérifiez ce qui s'active, puis créez l'espace.",
+  "onboardingWorkIntro": "Rempli comme d'habitude. Changez ce qui est différent chez vous.",
+  "onboardingUsualFor": "{kind, select, coworking{habituel pour un espace de coworking} studio{habituel pour un studio} practice{habituel pour un cabinet} salon{habituel pour un salon} freelancer{habituel pour un indépendant} shop{habituel pour un commerce} service{habituel pour une entreprise de services} association{habituel pour une association} other{habituel pour votre activité}}",
+  "onboardingWhoBuys": "Qui achète chez vous",
+  "onboardingOrdersProjects": "Devis, commandes, projets",
+  "onboardingRateBecomesUsual": "{rate} devient votre taux habituel.",
+  "onboardingUsualVatRate": "Votre taux de TVA habituel : {rate}",
+  "onboardingNoVat": "Vous ne facturez pas la TVA",
+  "onboardingStaysOff": "Reste désactivé",
+  "onboardingShowAllFunctions": "{count, plural, one{Tout afficher ({count})} other{Tout afficher ({count})}}",
+  "onboardingChange": "Modifier",
+  "onboardingChangeNamed": "Modifier : {what}"
+}

@@ -106,4 +106,5 @@ const Map<KnownBusinessKind, Set<String>> usualSetupFeatures = {
     'counterIscaFr',
   },
   KnownBusinessKind.service: {..._everyKind, ..._vat, ..._page, 'purchaseOrders', 'projectSchedule'},
+  KnownBusinessKind.association: {..._everyKind, ..._members, 'purchaseOrders'},
 };

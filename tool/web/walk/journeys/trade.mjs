@@ -5,7 +5,7 @@
 // comes before a task is set-up and counts for nothing: the business, the goods, and a first order at the supplier, on
 // which the prices are typed once.
 import { fixedWords } from '../guard.mjs';
-import { addCustomer, addItem, addSupplier, createBusiness, open, registerForVat, signIn, switchOn } from '../ways.mjs';
+import { addCustomer, addItem, addSupplier, createBusiness, open, registerForVat, signIn } from '../ways.mjs';
 
 const SUPPLIER = 'Verrerie Bellevue';
 const CUSTOMER = 'Table Saint-Paul';
@@ -37,9 +37,8 @@ async function orderItem(app, t, nth, { name }, quantity) {
 
 /** The goods, whom they are bought from and sold to, and the first order: its goods are in the shop already. */
 async function openShop(owner, t) {
-  // Ordering brings "Purchases" along, which puts the suppliers into the menu, and input VAT brings "VAT management".
-  await switchOn(owner, t, ['featurePurchaseOrdersTitle', 'featureStockReceivingTitle', 'featureInputVatTitle',
-    'featureCustomerQuotesTitle', 'featureSalesOrdersTitle', 'featureGoodsDeliveryTitle']);
+  // With the shop came its stock, purchase orders, goods received and VAT on both sides; with two answers quotes, orders and
+  // delivery.
   await registerForVat(owner, t);
   await addCustomer(owner, t, { name: CUSTOMER, street: '3 place Saint-Paul', postalCode: '69005', city: 'Lyon' });
   await addSupplier(owner, t, SUPPLIER);
@@ -163,7 +162,10 @@ export default {
   people: ['owner'],
   async run({ owner, t }) {
     await signIn(owner, t);
-    await createBusiness(owner, t, 'Maison Lorentz', { country: t('countryNameFR') });
+    await createBusiness(owner, t, 'Maison Lorentz', {
+      country: 'countryNameFR', kind: 'businessKindDescShop',
+      answers: { 'setupQuestionMakesQuotes': true, 'setupQuestionTakesOrders': true },
+    });
     await openShop(owner, t);
     await buy(owner, t);
     await sell(owner, t);
