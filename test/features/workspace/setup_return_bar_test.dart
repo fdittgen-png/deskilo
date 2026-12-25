@@ -4,6 +4,7 @@
 // and the bar is gone once the owner is back on the guide.
 import 'dart:async';
 
+import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/entry_resumption.dart';
 import 'package:deskilo/core/demo/data/local_setup_repository.dart';
 import 'package:deskilo/core/ui/adaptive/task_surface.dart';
@@ -15,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/mock_providers.dart';
 
@@ -252,6 +254,34 @@ void main() {
     expect(find.byKey(const ValueKey('setup-return-bar')), findsNothing);
     pending.set(open: false);
   });
+
+  for (final (width, beside) in [(1440.0, true), (800.0, false)]) {
+    testWidgets('at ${width.toInt()} px the step of the guide ${beside ? 'has its list beside it and no bar' : 'carries the bar'}, '
+        'and a page outside the guide carries it', (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      tester.view.physicalSize = Size(width, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: standardTestOverrides(localSetup: FakeLocalSetupRepository(status: _status)),
+          child: const DeskiloApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      GoRouter.of(tester.element(find.byType(Navigator).first)).go('/setup/step/hours');
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('setup-desk-steps')), beside ? findsOneWidget : findsNothing);
+      expect(find.byKey(const ValueKey('setup-return-bar')), beside ? findsNothing : findsOneWidget);
+
+      ProviderScope.containerOf(tester.element(find.byType(SetupReturnBar)))
+          .read(setupReturnPendingProvider.notifier)
+          .set(open: true);
+      GoRouter.of(tester.element(find.byType(Navigator).first)).go('/services');
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('setup-return-bar')), findsOneWidget);
+    });
+  }
 }
 
 /// A second of frames: a page transition and the fake's answers.

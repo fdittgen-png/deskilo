@@ -8,10 +8,6 @@
       }
     }
   },
-  "setupOverviewWaiting": "This milestone is waiting. The tasks below explain who can unblock it.",
-  "@setupOverviewWaiting": {
-    "description": "Workspace configuration guidance and status."
-  },
   "setupOverviewUnchecked": "Some checks are unavailable. Refresh the status before considering setup complete.",
   "@setupOverviewUnchecked": {
     "description": "Workspace configuration guidance and status."

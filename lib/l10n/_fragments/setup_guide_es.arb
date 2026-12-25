@@ -77,7 +77,6 @@
   "setupGuideResume": "Continuar",
   "setupGuideProgress": "{ready} de {required} hechos",
   "setupGuideWaitsFor": "Espera: {steps}",
-  "setupGuideBanner": "{milestone}: {ready} de {required} hechos · Siguiente: {step}",
   "setupGuideMarkDone": "Marcar como hecho",
   "setupGuideTryDemo": "Probarlo en la demo",
   "setupGuideReturn": "Volver a la guía de configuración",

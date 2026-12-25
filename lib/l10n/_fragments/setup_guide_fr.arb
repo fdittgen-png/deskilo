@@ -77,7 +77,6 @@
   "setupGuideResume": "Reprendre",
   "setupGuideProgress": "{ready} sur {required} faits",
   "setupGuideWaitsFor": "Attend : {steps}",
-  "setupGuideBanner": "{milestone} : {ready} sur {required} faits · Ensuite : {step}",
   "setupGuideMarkDone": "Marquer comme fait",
   "setupGuideTryDemo": "L’essayer dans la démo",
   "setupGuideReturn": "Retour au guide de mise en place",

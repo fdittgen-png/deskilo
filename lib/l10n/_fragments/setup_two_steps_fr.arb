@@ -9,6 +9,8 @@
   "setupStepContinue": "Continuer",
   "setupStepNeededFor": "Nécessaire pour : {step}",
   "setupGuideAfterGoal": "Plus tard",
+  "setupGoalBannerNext": "{done} sur {total} fait · Ensuite : {step}",
+  "setupGoalBannerLine": "{goal} : {progress}",
   "setupGoalReady": "Tout est prêt",
   "setupGoalOpenCalendar": "Ouvrir le calendrier",
   "setupGoalOpenPlan": "Ouvrir le plan",

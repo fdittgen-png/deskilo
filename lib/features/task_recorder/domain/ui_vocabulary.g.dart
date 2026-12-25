@@ -22202,7 +22202,6 @@ const Set<String> uiLabelKeys = {
   'setupOnlineTestTitle',
   'setupOnlineTestUnverified',
   'setupOverviewUnchecked',
-  'setupOverviewWaiting',
   'setupPaymentsPreviewEmpty',
   'setupPaymentsPreviewNote',
   'setupPaymentsSaveFailed',

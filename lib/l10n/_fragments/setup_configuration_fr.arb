@@ -1,6 +1,5 @@
 {
   "setupOverviewRemaining": "Tâches indispensables restantes : {count}",
-  "setupOverviewWaiting": "Cette étape est en attente. Les tâches ci-dessous indiquent qui peut la débloquer.",
   "setupOverviewUnchecked": "Certaines vérifications sont indisponibles. Actualisez l’état avant de considérer la mise en place terminée.",
   "setupNextNamed": "Ensuite : {step}",
   "setupGuidanceTitle": "Conseils et vérifications",

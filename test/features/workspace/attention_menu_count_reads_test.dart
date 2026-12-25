@@ -109,6 +109,11 @@ class _Setup extends FakeLocalSetupRepository {
 
 /// A setup with one step, done or still to do.
 SetupStatus _status({required bool finished}) => SetupStatus.fromJson({
+  'first_goal': {
+    'goal': 'invoice',
+    'steps': ['basics'],
+    'reached': finished,
+  },
   'steps': [
     {
       'step': 'basics',

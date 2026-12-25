@@ -324,24 +324,6 @@
       }
     }
   },
-  "setupGuideBanner": "{milestone}: {ready} of {required} done · Next: {step}",
-  "@setupGuideBanner": {
-    "description": "#2869 setup guide: setupGuideBanner. The number is not a count: it is a ratio or progress fraction of two numerals (a position). [not a count: ready, required]",
-    "placeholders": {
-      "milestone": {
-        "type": "String"
-      },
-      "ready": {
-        "type": "int"
-      },
-      "required": {
-        "type": "int"
-      },
-      "step": {
-        "type": "String"
-      }
-    }
-  },
   "setupGuideMarkDone": "Mark as done",
   "@setupGuideMarkDone": {
     "description": "#2869 — marks a setup step the server cannot verify as done."

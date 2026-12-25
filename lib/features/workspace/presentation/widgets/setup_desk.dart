@@ -100,6 +100,12 @@ String? _addressIn(String path) {
   return rest.isEmpty ? null : rest;
 }
 
+/// Whether the guide's list stands beside the page at [path]: a page of the
+/// guide, in a window that holds both. What only leads back to that list, or
+/// repeats its next step, has nothing to add there.
+bool setupListBeside(BuildContext context, String path) =>
+    (path == _setupPath || _addressIn(path) != null) && _stepsBeside(context);
+
 class _SetupDesk extends ConsumerStatefulWidget {
   const _SetupDesk({required this.pageFor, required this.mayLeave});
 

@@ -41,7 +41,7 @@ class SetupGoalHeading extends StatelessWidget {
           Semantics(
             header: true,
             child: Text(
-              _goalTitle(l10n, goal.goal),
+              setupGoalTitle(l10n, goal.goal),
               key: const ValueKey('setup-goal-title'),
               style: theme.textTheme.headlineSmall,
             ),
@@ -59,13 +59,6 @@ class SetupGoalHeading extends StatelessWidget {
       ),
     );
   }
-
-  /// What the owner wants to have done, as a sentence.
-  static String _goalTitle(AppLocalizations l10n, SetupGoal goal) => switch (goal) {
-    SetupGoal.invoice => l10n.setupFirstGoalInvoice,
-    SetupGoal.classBooking || SetupGoal.appointment || SetupGoal.placeBooking => l10n.setupFirstGoalBooking,
-    SetupGoal.membershipFee => l10n.setupFirstGoalFee,
-  };
 }
 
 /// What stands behind [step] in the guide's words.

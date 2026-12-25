@@ -5460,7 +5460,6 @@ Map<String, _Getter> _part8() => {
   'setupLevelNameBookingsResources': (l) => l.setupLevelNameBookingsResources,
   'setupLevelNameCommunityOrganised': (l) => l.setupLevelNameCommunityOrganised,
   'setupLevelNamePurchasesExpenses': (l) => l.setupLevelNamePurchasesExpenses,
-  'setupOverviewWaiting': (l) => l.setupOverviewWaiting,
   'setupProcessNamePresentation': (l) => l.setupProcessNamePresentation,
   'setupReasonNoVat': (l) => l.setupReasonNoVat,
   'setupStateNameBlocked': (l) => l.setupStateNameBlocked,

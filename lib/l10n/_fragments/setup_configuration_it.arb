@@ -1,6 +1,5 @@
 {
   "setupOverviewRemaining": "Attività necessarie rimanenti: {count}",
-  "setupOverviewWaiting": "Questa tappa è in attesa. Le attività indicano chi può sbloccarla.",
   "setupOverviewUnchecked": "Alcune verifiche non sono disponibili. Aggiorni lo stato prima di considerare conclusa la configurazione.",
   "setupNextNamed": "Successiva: {step}",
   "setupGuidanceTitle": "Indicazioni e verifiche",

@@ -1,6 +1,5 @@
 {
   "setupOverviewRemaining": "Noch erforderliche Aufgaben: {count}",
-  "setupOverviewWaiting": "Dieser Meilenstein wartet. Die Aufgaben unten zeigen, wer ihn freigeben kann.",
   "setupOverviewUnchecked": "Einige Prüfungen sind nicht verfügbar. Aktualisieren Sie den Status, bevor Sie die Einrichtung als abgeschlossen betrachten.",
   "setupNextNamed": "Weiter: {step}",
   "setupGuidanceTitle": "Hinweise und Prüfungen",

@@ -77,7 +77,6 @@
   "setupGuideResume": "Fortsetzen",
   "setupGuideProgress": "{ready} von {required} erledigt",
   "setupGuideWaitsFor": "Wartet auf: {steps}",
-  "setupGuideBanner": "{milestone}: {ready} von {required} erledigt · Als Nächstes: {step}",
   "setupGuideMarkDone": "Als erledigt markieren",
   "setupGuideTryDemo": "In der Demo ausprobieren",
   "setupGuideReturn": "Zurück zum Einrichtungsleitfaden",

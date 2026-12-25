@@ -62,6 +62,12 @@ class SetupGuidePlan {
       if (s.step != next?.step) s,
   ];
 
+  /// The steps of [goal] nobody has settled yet, in its order.
+  List<SetupStepStatus> get openOfGoal => [
+    for (final s in goal?.steps ?? const <SetupStepStatus>[])
+      if (!s.settled) s,
+  ];
+
   /// The step of [goal] that waits for [next]; null when [next] is itself one.
   SetupStepStatus? get waitsForNext {
     final now = next;

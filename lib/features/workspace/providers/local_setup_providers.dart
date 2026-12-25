@@ -7,6 +7,7 @@ import '../domain/local_setup.dart';
 import '../domain/setup_journey.dart';
 import '../domain/setup_status.dart';
 import '../domain/workspace_readiness.dart';
+import 'attention_changes.dart';
 import 'workspace_providers.dart';
 
 part 'local_setup_providers.g.dart';
@@ -47,9 +48,23 @@ Future<SetupStatus> workspaceSetupStatus(Ref ref, String workspaceId) async {
   final status = await repository.setupStatus(workspaceId);
   // Whoever asked, a page of the setup or What needs you, the answer kept
   // before no longer stands; What needs you marks it again from this one.
-  if (ref.mounted) ref.read(finishedSetupProvider).known = false;
+  if (ref.mounted) {
+    ref.read(finishedSetupProvider).known = false;
+    // Reaching the goal is no save of the setup: the first invoice or the
+    // first booking is what ends the banner. Heard only until then, so a busy
+    // business does not read its setup again with every document.
+    if (status.firstGoal case final first? when !first.reached) {
+      ref.listen(attentionChangeProvider(_tableOf(first.goal)), (_, _) => ref.invalidateSelf());
+    }
+  }
   return status;
 }
+
+/// The table a row is added to when [goal] is reached.
+String _tableOf(SetupGoal goal) => switch (goal) {
+  SetupGoal.invoice || SetupGoal.membershipFee => 'invoices',
+  SetupGoal.placeBooking || SetupGoal.classBooking || SetupGoal.appointment => 'reservations',
+};
 
 /// Whether the open business's setup is known to be finished, so What needs
 /// you stops asking the server for a status that has nothing left to say.

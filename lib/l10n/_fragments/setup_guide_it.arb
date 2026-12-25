@@ -77,7 +77,6 @@
   "setupGuideResume": "Riprenda",
   "setupGuideProgress": "{ready} su {required} fatti",
   "setupGuideWaitsFor": "Attende: {steps}",
-  "setupGuideBanner": "{milestone}: {ready} su {required} fatti · Prossimo: {step}",
   "setupGuideMarkDone": "Segnare come fatto",
   "setupGuideTryDemo": "Provarlo nella demo",
   "setupGuideReturn": "Torna alla guida di configurazione",

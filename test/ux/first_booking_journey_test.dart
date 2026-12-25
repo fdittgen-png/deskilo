@@ -124,13 +124,20 @@ String _path(WidgetTester tester) => _container(
 ).read(routerProvider).routeInformationProvider.value.uri.path;
 
 /// Starts the app afresh over [space] and opens the setup guide the way an
-/// owner does: from the resume banner the Reserve screen shows.
-Future<void> _reloadIntoGuide(WidgetTester tester, _Space space) async {
+/// owner does: from the resume banner the Reserve screen shows, or once the
+/// first goal is [reached], which ends the banner, from the guide's address.
+Future<void> _reloadIntoGuide(WidgetTester tester, _Space space, {bool reached = false}) async {
   await tester.pumpWidget(const SizedBox());
   await tester.pumpWidget(space.app());
   await tester.pumpAndSettle();
   expect(_path(tester), '/reserve', reason: 'the space opens on a restart');
-  await tester.tap(find.byKey(const ValueKey('setup-resume-open')));
+  final open = find.byKey(const ValueKey('setup-resume-open'));
+  if (reached) {
+    expect(open, findsNothing);
+    _container(tester).read(routerProvider).go('/setup');
+  } else {
+    await tester.tap(open);
+  }
   await tester.pumpAndSettle();
   expect(find.byKey(const ValueKey('setup-guide-list')), findsOneWidget);
 }
@@ -279,7 +286,7 @@ void main() {
       day,
       reason: 'the slot the member picked',
     );
-    await _reloadIntoGuide(tester, space);
+    await _reloadIntoGuide(tester, space, reached: true);
     expect(await space.step('first_booking'), SetupStepState.ready);
     expect(await space.reached('bookable'), isTrue);
 

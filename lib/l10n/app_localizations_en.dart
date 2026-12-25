@@ -54806,6 +54806,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupFirstGoalInvoice => 'Send your first invoice';
 
   @override
+  String setupGoalBannerLine(String goal, String progress) {
+    return '$goal: $progress';
+  }
+
+  @override
+  String setupGoalBannerNext(int done, int total, String step) {
+    return '$done of $total done · Next: $step';
+  }
+
+  @override
   String setupGoalBecause(String milestone) {
     return 'Because your goal is $milestone.';
   }
@@ -55067,16 +55077,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupGuideAfterGoal => 'Later';
-
-  @override
-  String setupGuideBanner(
-    String milestone,
-    int ready,
-    int required,
-    String step,
-  ) {
-    return '$milestone: $ready of $required done · Next: $step';
-  }
 
   @override
   String get setupGuideDone => 'Done';
@@ -55796,10 +55796,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get setupOverviewUnchecked =>
       'Some checks are unavailable. Refresh the status before considering setup complete.';
-
-  @override
-  String get setupOverviewWaiting =>
-      'This milestone is waiting. The tasks below explain who can unblock it.';
 
   @override
   String get setupPaymentsPreviewEmpty =>

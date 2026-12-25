@@ -21,7 +21,9 @@ import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
 
-SetupStatus _status({bool done = false}) => SetupStatus.fromJson({
+SetupStatus _status({bool done = false, bool goal = false}) => SetupStatus.fromJson({
+  if (goal)
+    'first_goal': {'goal': 'place_booking', 'steps': ['basics', 'places'], 'reached': false},
   'steps': [
     {
       'step': 'basics',
@@ -239,7 +241,7 @@ void main() {
     (tester) async {
       final pushed = await _pump(
         tester,
-        _status(),
+        _status(goal: true),
         home: Scaffold(body: Column(children: setupReadinessCards('ws-1'))),
         features: {WorkspaceFeature.setupGuide},
       );
@@ -252,12 +254,12 @@ void main() {
     },
   );
 
-  testWidgets('compact, the banner is one dense line without a title', (
+  testWidgets('compact, the banner is one dense text without a title', (
     tester,
   ) async {
     await _pump(
       tester,
-      _status(),
+      _status(goal: true),
       home: const Scaffold(
         body: SetupResumeBanner(workspaceId: 'ws-1', compact: true),
       ),
@@ -271,7 +273,7 @@ void main() {
     );
     expect(tile.dense, isTrue);
     expect(tile.title, isNull);
-    expect(find.textContaining('Next: Places on the plan'), findsOneWidget);
+    expect(find.text('Take the first booking: 1 of 2 done · Next: Places on the plan'), findsOneWidget);
   });
 
   testWidgets('with the guide off, the settings keep their cards', (

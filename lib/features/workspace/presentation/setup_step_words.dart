@@ -6,6 +6,18 @@ import '../../../l10n/app_localizations.dart';
 import '../../../l10n/dictionary_labels.dart';
 import '../domain/setup_status.dart';
 
+/// The first goal of a business as a person reads it, on the guide's page and on its banner.
+String setupGoalTitle(AppLocalizations l10n, SetupGoal goal) => switch (goal) {
+  SetupGoal.invoice => l10n.setupFirstGoalInvoice,
+  SetupGoal.classBooking || SetupGoal.appointment || SetupGoal.placeBooking => l10n.setupFirstGoalBooking,
+  SetupGoal.membershipFee => l10n.setupFirstGoalFee,
+};
+
+/// How far a business is from [goal], and its [next] step; without one, that all is ready for the goal itself.
+String setupGoalProgressLine(AppLocalizations l10n, SetupFirstGoal goal, SetupStepStatus? next) => next == null
+    ? l10n.setupGoalReady
+    : l10n.setupGoalBannerNext(goal.done, goal.steps.length, l10n.setupStepTitle(next.step));
+
 /// Where a step stands, for the check before going live: the guide's own line for a step that is done or waits for the
 /// owner, and for what the owner cannot settle there, why.
 String setupStepWord(AppLocalizations l10n, SetupStepStatus step, {required bool hasPlaces, String? value}) =>

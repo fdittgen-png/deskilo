@@ -84489,6 +84489,18 @@ abstract class AppLocalizations {
   /// **'Send your first invoice'**
   String get setupFirstGoalInvoice;
 
+  /// The setup banner as one text, where it has no title: the first goal, such as Send your first invoice, then how far the business is, such as 1 of 2 done and the next step.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal}: {progress}'**
+  String setupGoalBannerLine(String goal, String progress);
+
+  /// Line of the setup banner on the overview, What needs you and Reserve: how many of the one or two steps before the first goal are done, and the step to do now. Both numbers are figures read as values. [not a count: done, total]
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done · Next: {step}'**
+  String setupGoalBannerNext(int done, int total, String step);
+
   /// #3076 — the check page says which goal decides what stops opening.
   ///
   /// In en, this message translates to:
@@ -84902,17 +84914,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Later'**
   String get setupGuideAfterGoal;
-
-  /// #2869 setup guide: setupGuideBanner. The number is not a count: it is a ratio or progress fraction of two numerals (a position). [not a count: ready, required]
-  ///
-  /// In en, this message translates to:
-  /// **'{milestone}: {ready} of {required} done · Next: {step}'**
-  String setupGuideBanner(
-    String milestone,
-    int ready,
-    int required,
-    String step,
-  );
 
   /// #2869 setup guide: setupGuideDone
   ///
@@ -86047,12 +86048,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Some checks are unavailable. Refresh the status before considering setup complete.'**
   String get setupOverviewUnchecked;
-
-  /// Workspace configuration guidance and status.
-  ///
-  /// In en, this message translates to:
-  /// **'This milestone is waiting. The tasks below explain who can unblock it.'**
-  String get setupOverviewWaiting;
 
   /// #2871 setup run steps: setupPaymentsPreviewEmpty
   ///

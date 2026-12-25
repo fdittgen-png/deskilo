@@ -1,6 +1,5 @@
 {
   "setupOverviewRemaining": "Tareas necesarias pendientes: {count}",
-  "setupOverviewWaiting": "Este hito está en espera. Las tareas indican quién puede desbloquearlo.",
   "setupOverviewUnchecked": "Algunas comprobaciones no están disponibles. Actualice el estado antes de dar por terminada la configuración.",
   "setupNextNamed": "Siguiente: {step}",
   "setupGuidanceTitle": "Orientación y comprobaciones",
