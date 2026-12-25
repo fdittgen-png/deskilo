@@ -4,7 +4,7 @@
 -- verdicts; a key brought before is known; what resembles an existing record is a remark. Whoever may not write what a
 -- file brings neither brings it nor reads it, an assistant never. Rolled back.
 begin;
-select plan(73);
+select plan(74);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-1380%s', lpad(n::text, 8, '0'))::uuid $f$;
@@ -219,6 +219,8 @@ select is(pg_temp.stage(1, 20, 'suppliers', 'b', '[{"key": "1", "name": "x"}]', 
   || ', ' || pg_temp.run_as(1, $$select public.take_on_columns_v1('items')::text$$, true), 'ERR DKU02, ERR DKU02, ERR DKU02', 'an assistant does none of it');
 select is(pg_temp.checks(4, pg_temp.batch('customers', 'c')) || ', ' || pg_temp.checks(6, pg_temp.batch('customers', 'c')) || ', ' || pg_temp.checks(5, pg_temp.batch('customers', 'c'))
   || ', ' || pg_temp.checks(5, pg_temp.batch('customers', 'c'), 102), 'ERR DKN01, ERR DKN01, ERR DKN01, ERR DKG11 batch/unknown', 'nor does anyone check a file of another business');
+select is(pg_temp.stage(4, 24, 'members', '6', '[{"key": "1"}]') || ', ' || pg_temp.checks(4, pg_temp.u(999)) || ', ' || pg_temp.checks(1, pg_temp.u(999)),
+  'ERR DKN01, ERR DKN01, ERR DKG11 batch/unknown', 'whoever may bring nothing is told so before a kind or a file is said to be unknown');
 do $d$ begin perform pg_temp.stage(2, 21, 'customers', '1', '[{"key": "1", "company": "x", "capacity": "business"}, {"key": "2", "company": "y"}]'); end $d$;
 do $d$ begin perform pg_temp.checks(2, pg_temp.batch('customers', '1')); end $d$;
 select is(pg_temp.verdict(pg_temp.batch('customers', '1'), 1) || ', ' || pg_temp.verdict(pg_temp.batch('customers', '1'), 2), 'refused DKN01, accepted',

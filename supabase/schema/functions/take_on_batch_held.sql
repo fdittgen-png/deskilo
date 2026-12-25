@@ -19,6 +19,7 @@ begin
     select * into b from public.take_on_batches where id = p_batch and workspace_id = p_workspace for update;
   end if;
   if b.id is null then
+    perform public.take_on_any_guard(p_workspace);
     perform public.refuse('DKG11', '{"field": "batch", "reason": "unknown"}'::jsonb, 'this file is not known here');
   end if;
   return b;

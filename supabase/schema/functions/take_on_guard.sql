@@ -23,6 +23,7 @@ begin
       perform public.stock_config_actor(p_workspace);
       perform public.command_actor(p_workspace, 'approveStockAdjustments', null, 'an opening is made by someone who may approve adjustments');
     else
+      perform public.take_on_any_guard(p_workspace);
       perform public.refuse('DKG11', '{"field": "kind", "reason": "unknown"}'::jsonb, 'a file brings customers, suppliers, items or stock');
   end case;
 end;

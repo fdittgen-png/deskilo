@@ -143,6 +143,7 @@ begin
       perform public.stock_config_actor(p_workspace);
       perform public.command_actor(p_workspace, 'approveStockAdjustments', null, 'an opening is made by someone who may approve adjustments');
     else
+      perform public.take_on_any_guard(p_workspace);
       perform public.refuse('DKG11', '{"field": "kind", "reason": "unknown"}'::jsonb, 'a file brings customers, suppliers, items or stock');
   end case;
 end;
@@ -161,6 +162,18 @@ end;
 $fn$;
 revoke execute on function public.take_on_may(uuid, text) from public, anon;
 grant execute on function public.take_on_may(uuid, text) to authenticated;
+
+-- Refuses whoever may bring none of the four kinds here. A kind or a file that is not known is said only to somebody
+-- who may bring one.
+create function public.take_on_any_guard(p_workspace uuid)
+returns void language plpgsql stable security definer set search_path = public as $fn$
+begin
+  if not exists (select 1 from unnest(array['customers', 'suppliers', 'items', 'stock']) k where public.take_on_may(p_workspace, k)) then
+    perform public.refuse('DKN01', null, 'not allowed to bring a file here');
+  end if;
+end;
+$fn$;
+revoke execute on function public.take_on_any_guard(uuid) from public, anon, authenticated;
 
 -- The guards of the tables let in whoever holds one of the four rights; which files that person sees goes by the kind.
 create policy take_on_batches_kind on public.take_on_batches as restrictive for select to authenticated
@@ -237,6 +250,7 @@ begin
     select * into b from public.take_on_batches where id = p_batch and workspace_id = p_workspace for update;
   end if;
   if b.id is null then
+    perform public.take_on_any_guard(p_workspace);
     perform public.refuse('DKG11', '{"field": "batch", "reason": "unknown"}'::jsonb, 'this file is not known here');
   end if;
   return b;

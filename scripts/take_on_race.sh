@@ -15,7 +15,12 @@ cleanup() {
   local original_status=$?
   if [[ -n "${ws:-}" ]]; then
     psql "$url" -X -q -v ON_ERROR_STOP=1 >/dev/null 2>&1 <<SQL ||
+begin;
+-- the business goes with its last owner
+alter table public.members disable trigger members_protect_last_owner;
 delete from public.workspaces where id = '$ws';
+alter table public.members enable trigger members_protect_last_owner;
+commit;
 SQL
       echo "::warning::take-on race fixture cleanup failed" >&2
   fi
