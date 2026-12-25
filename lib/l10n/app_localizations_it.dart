@@ -54912,7 +54912,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingHintSalesDeliveryCharges =>
-      'Per ora non viene addebitato nulla.';
+      'Disattivato: non si aggiunge alcuna spesa di consegna, salvo che il gruppo di clienti, il cliente o l’ordine dicano altro.';
 
   @override
   String get settingHintSalesMaxOrderDiscount =>

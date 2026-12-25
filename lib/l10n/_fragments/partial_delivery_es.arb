@@ -90,5 +90,5 @@
   "settingLabelSalesPartialDelivery": "Entregar los pedidos por partes",
   "settingHintSalesPartialDelivery": "Desactivado: un pedido sale en una sola entrega con todo lo que queda, salvo que el grupo de clientes, el cliente, el pedido o una línea digan otra cosa.",
   "settingLabelSalesDeliveryCharges": "Cobrar la entrega",
-  "settingHintSalesDeliveryCharges": "Todavía no se cobra nada con este ajuste."
+  "settingHintSalesDeliveryCharges": "Desactivado: no se añade ningún gasto de entrega, salvo que el grupo de clientes, el cliente o el pedido digan otra cosa."
 }

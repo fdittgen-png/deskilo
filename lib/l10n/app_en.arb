@@ -71744,7 +71744,7 @@
   "@settingHintSalesDefaultDeliveryMode": {
     "description": "Hint of that setting."
   },
-  "settingHintSalesDeliveryCharges": "Nothing is charged by it yet.",
+  "settingHintSalesDeliveryCharges": "Off: no delivery charge is added, unless the customer group, the customer or the order says otherwise.",
   "@settingHintSalesDeliveryCharges": {
     "description": "what the setting sales.delivery_charges does"
   },

@@ -54439,7 +54439,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Taken by a new quote or order that does not say it itself. A retail order is handed over at the counter.';
 
   @override
-  String get settingHintSalesDeliveryCharges => 'Nothing is charged by it yet.';
+  String get settingHintSalesDeliveryCharges =>
+      'Off: no delivery charge is added, unless the customer group, the customer or the order says otherwise.';
 
   @override
   String get settingHintSalesMaxOrderDiscount =>

@@ -29113,7 +29113,7 @@
     "description": "#2571 retention settings"
   },
   "settingHintSalesDefaultDeliveryMode": "Gilt für ein neues Angebot oder einen neuen Auftrag ohne eigene Angabe. Die Ware eines Thekenauftrags wird an der Theke übergeben.",
-  "settingHintSalesDeliveryCharges": "Es wird dadurch noch nichts berechnet.",
+  "settingHintSalesDeliveryCharges": "Aus: Es kommt kein Lieferzuschlag hinzu, sofern Kundengruppe, Kunde oder Auftrag nichts anderes sagen.",
   "settingHintSalesMaxOrderDiscount": "Der höchste Rabatt in Prozent, der auf einen ganzen Kundenauftrag gegeben werden darf. 100 setzt keine Grenze, 0 erlaubt keinen. Ein höherer wird abgelehnt, außer dem, mit dem ein Auftrag bereits bestätigt wurde.",
   "@settingHintSalesMaxOrderDiscount": {
     "description": "what the setting sales.max_order_discount_percent does"

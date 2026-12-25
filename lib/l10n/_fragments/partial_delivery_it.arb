@@ -90,5 +90,5 @@
   "settingLabelSalesPartialDelivery": "Consegnare gli ordini in più volte",
   "settingHintSalesPartialDelivery": "Disattivato: un ordine parte in una sola consegna con tutto ciò che resta, salvo che il gruppo di clienti, il cliente, l’ordine o una riga dicano altro.",
   "settingLabelSalesDeliveryCharges": "Addebitare la consegna",
-  "settingHintSalesDeliveryCharges": "Per ora non viene addebitato nulla."
+  "settingHintSalesDeliveryCharges": "Disattivato: non si aggiunge alcuna spesa di consegna, salvo che il gruppo di clienti, il cliente o l’ordine dicano altro."
 }

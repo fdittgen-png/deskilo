@@ -58,6 +58,18 @@ void main() {
     }
   });
 
+  test('a setting opened later is locked in its seed, open in the registry, and opened by the migration it names', () {
+    for (final e in openedSettings.entries) {
+      final file = Directory('supabase/migrations')
+          .listSync()
+          .whereType<File>()
+          .singleWhere((f) => f.path.endsWith('_${e.value.since}.sql'));
+      expect(file.readAsStringSync(), contains(settingOpeningSql(e.key)), reason: file.path);
+      expect(settingSeeds.singleWhere((s) => s.row.key == e.key).row.editable, isFalse, reason: e.key);
+      expect(liveSettingSeeds.singleWhere((s) => s.row.key == e.key).row.editable, isTrue, reason: e.key);
+    }
+  });
+
   test('a retired setting is removed by the migration it names (#4514)', () {
     for (final e in retiredSettingKeys.entries) {
       final file = Directory('supabase/migrations').listSync().whereType<File>().singleWhere((f) => f.path.endsWith('_${e.value}.sql'));

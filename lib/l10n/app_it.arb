@@ -29113,7 +29113,7 @@
     "description": "#2571 retention settings"
   },
   "settingHintSalesDefaultDeliveryMode": "Vale per un nuovo preventivo o ordine che non lo indica. La merce di un ordine al banco è consegnata al banco.",
-  "settingHintSalesDeliveryCharges": "Per ora non viene addebitato nulla.",
+  "settingHintSalesDeliveryCharges": "Disattivato: non si aggiunge alcuna spesa di consegna, salvo che il gruppo di clienti, il cliente o l’ordine dicano altro.",
   "settingHintSalesMaxOrderDiscount": "Lo sconto massimo, in percentuale, che può essere concesso su un intero ordine cliente. 100 non pone limiti; 0 non ne consente alcuno. Uno maggiore viene rifiutato, tranne quello con cui un ordine è già stato confermato.",
   "@settingHintSalesMaxOrderDiscount": {
     "description": "what the setting sales.max_order_discount_percent does"

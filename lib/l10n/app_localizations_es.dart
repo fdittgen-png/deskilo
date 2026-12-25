@@ -54816,7 +54816,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingHintSalesDeliveryCharges =>
-      'Todavía no se cobra nada con este ajuste.';
+      'Desactivado: no se añade ningún gasto de entrega, salvo que el grupo de clientes, el cliente o el pedido digan otra cosa.';
 
   @override
   String get settingHintSalesMaxOrderDiscount =>

@@ -55003,7 +55003,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingHintSalesDeliveryCharges =>
-      'Es wird dadurch noch nichts berechnet.';
+      'Aus: Es kommt kein Lieferzuschlag hinzu, sofern Kundengruppe, Kunde oder Auftrag nichts anderes sagen.';
 
   @override
   String get settingHintSalesMaxOrderDiscount =>

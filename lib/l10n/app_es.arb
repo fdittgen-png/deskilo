@@ -29113,7 +29113,7 @@
     "description": "#2571 retention settings"
   },
   "settingHintSalesDefaultDeliveryMode": "Lo toma un presupuesto o pedido nuevo que no lo indica. La mercancía de un pedido de mostrador se entrega en el mostrador.",
-  "settingHintSalesDeliveryCharges": "Todavía no se cobra nada con este ajuste.",
+  "settingHintSalesDeliveryCharges": "Desactivado: no se añade ningún gasto de entrega, salvo que el grupo de clientes, el cliente o el pedido digan otra cosa.",
   "settingHintSalesMaxOrderDiscount": "El mayor descuento, en porcentaje, que puede darse en un pedido de cliente completo. 100 no pone límite; 0 no permite ninguno. Uno mayor se rechaza, salvo aquel con el que un pedido ya se confirmó.",
   "@settingHintSalesMaxOrderDiscount": {
     "description": "what the setting sales.max_order_discount_percent does"

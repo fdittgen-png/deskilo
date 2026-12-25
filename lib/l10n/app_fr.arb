@@ -29113,7 +29113,7 @@
     "description": "#2571 retention settings"
   },
   "settingHintSalesDefaultDeliveryMode": "Repris par un nouveau devis ou une nouvelle commande qui ne le précise pas. La marchandise d’une commande comptoir est remise au comptoir.",
-  "settingHintSalesDeliveryCharges": "Rien n’est encore facturé par ce réglage.",
+  "settingHintSalesDeliveryCharges": "Désactivé : aucun frais de livraison n’est ajouté, sauf si le groupe de clients, le client ou la commande dit autre chose.",
   "settingHintSalesMaxOrderDiscount": "La remise maximale, en pourcentage, qui peut être accordée sur une commande client entière. 100 ne fixe aucune limite ; 0 n'en autorise aucune. Une remise plus élevée est refusée, sauf celle avec laquelle une commande a déjà été confirmée.",
   "@settingHintSalesMaxOrderDiscount": {
     "description": "what the setting sales.max_order_discount_percent does"

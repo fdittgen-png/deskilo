@@ -83751,7 +83751,7 @@ abstract class AppLocalizations {
   /// what the setting sales.delivery_charges does
   ///
   /// In en, this message translates to:
-  /// **'Nothing is charged by it yet.'**
+  /// **'Off: no delivery charge is added, unless the customer group, the customer or the order says otherwise.'**
   String get settingHintSalesDeliveryCharges;
 
   /// what the setting sales.max_order_discount_percent does
