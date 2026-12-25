@@ -50,6 +50,112 @@ final class KpiRepositoryProvider
 
 String _$kpiRepositoryHash() => r'66194a70b45dfb89eb364e6f9b12da3c3d32e149';
 
+/// Reads the classes held where no server batch does: the Demo's reader; null everywhere else.
+
+@ProviderFor(sessionFiguresReader)
+final sessionFiguresReaderProvider = SessionFiguresReaderProvider._();
+
+/// Reads the classes held where no server batch does: the Demo's reader; null everywhere else.
+
+final class SessionFiguresReaderProvider
+    extends
+        $FunctionalProvider<
+          SessionFiguresReader?,
+          SessionFiguresReader?,
+          SessionFiguresReader?
+        >
+    with $Provider<SessionFiguresReader?> {
+  /// Reads the classes held where no server batch does: the Demo's reader; null everywhere else.
+  SessionFiguresReaderProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'sessionFiguresReaderProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$sessionFiguresReaderHash();
+
+  @$internal
+  @override
+  $ProviderElement<SessionFiguresReader?> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  SessionFiguresReader? create(Ref ref) {
+    return sessionFiguresReader(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SessionFiguresReader? value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SessionFiguresReader?>(value),
+    );
+  }
+}
+
+String _$sessionFiguresReaderHash() =>
+    r'708f1f6d2f34bcf890f72e45f112f8759947207d';
+
+/// Reads the three amounts of the classes where no server batch does: the Demo's reader; null everywhere else.
+
+@ProviderFor(sessionSalesReader)
+final sessionSalesReaderProvider = SessionSalesReaderProvider._();
+
+/// Reads the three amounts of the classes where no server batch does: the Demo's reader; null everywhere else.
+
+final class SessionSalesReaderProvider
+    extends
+        $FunctionalProvider<
+          SessionSalesReader?,
+          SessionSalesReader?,
+          SessionSalesReader?
+        >
+    with $Provider<SessionSalesReader?> {
+  /// Reads the three amounts of the classes where no server batch does: the Demo's reader; null everywhere else.
+  SessionSalesReaderProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'sessionSalesReaderProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$sessionSalesReaderHash();
+
+  @$internal
+  @override
+  $ProviderElement<SessionSalesReader?> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  SessionSalesReader? create(Ref ref) {
+    return sessionSalesReader(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SessionSalesReader? value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SessionSalesReader?>(value),
+    );
+  }
+}
+
+String _$sessionSalesReaderHash() =>
+    r'5d7f349a91345c6af08bfd324268e2dda2263af1';
+
 /// #2578 — many figures in one read. The server's batch when the KPI
 /// repository is the server's; otherwise (tests, the demonstration) each
 /// figure is asked of the repository on its own.
@@ -100,7 +206,7 @@ final class BiBatchReaderProvider
   }
 }
 
-String _$biBatchReaderHash() => r'48b6d6d9e39ff1e040b80e8e8d7f5cd927f1cdb2';
+String _$biBatchReaderHash() => r'45dd0586cfff684460b093e87b0794cd7ccc7458';
 
 /// #1924 — the finance KPIs.
 

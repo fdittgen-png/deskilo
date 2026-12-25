@@ -139,10 +139,18 @@ void main() {
     Set<String> areas(Map<String, bool> flags) => {for (final m in shown(flags)) m.area.name};
     final everything = {for (final f in WorkspaceFeature.values) f.name: true};
     expect(areas(everything), contains('capacity'));
-    // A business that gives classes without renting places out still fills the places of its classes.
+    // A business that gives classes without renting places out still fills the places of its classes: those of the coming
+    // days, and how full the classes held were.
     expect(
       [for (final m in shown({...everything, 'placeBooking': false})) if (m.area.name == 'capacity') m.id],
-      [classPlacesKpiId],
+      [
+        classPlacesKpiId,
+        fillRateKpiId,
+        attendanceKpiId,
+        noShowsKpiId,
+        lateCancellationsKpiId,
+        waitingLengthKpiId,
+      ],
     );
     final noPlaces = areas({...everything, 'placeBooking': false, 'sessions': false});
     expect(noPlaces, isNot(contains('capacity')));

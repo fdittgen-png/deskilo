@@ -21,13 +21,13 @@ const _ceilings = <String, int>{
   'lib/features/calendar': 0,
   'lib/features/directory': 52,
   'lib/features/editor': 10,
-  'lib/features/events': 3,
+  'lib/features/events': 2,
   'lib/features/help': 0,
   'lib/features/kiosk': 0,
   'lib/features/mcp': 30,
   'lib/features/me': 27,
   'lib/features/members': 16,
-  'lib/features/money': 333,
+  'lib/features/money': 328,
   'lib/features/plan': 2,
   'lib/features/profile': 18,
   'lib/features/projects': 1,
@@ -38,7 +38,7 @@ const _ceilings = <String, int>{
   'lib/features/take_on': 0,
   'lib/features/task_recorder': 11,
   'lib/features/visits': 1,
-  'lib/features/workspace': 159,
+  'lib/features/workspace': 150,
 };
 
 final _call = RegExp(r'\binvalidate\(');

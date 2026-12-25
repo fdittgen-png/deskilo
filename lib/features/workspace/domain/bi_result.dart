@@ -96,6 +96,7 @@ class BiResult {
     this.groups = const [],
     required this.computedAt,
     this.currency,
+    this.further = const [],
   });
 
   final BiPeriod period;
@@ -110,6 +111,9 @@ class BiResult {
   /// The ISO currency of an amount measure (#1924); null otherwise. Never
   /// assumed: a result in no known currency shows no amount.
   final String? currency;
+
+  /// The same question in every further currency, each an answer of its own beside this one and never added to it.
+  final List<BiResult> further;
 }
 
 /// The change from a compared value to the current one.

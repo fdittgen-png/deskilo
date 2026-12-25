@@ -112,6 +112,30 @@
    "fresh": true
   },
   {
+   "id": "setup-money-einvoice-receive",
+   "persona": "owner",
+   "view": "phone",
+   "fresh": true,
+   "shows": "The French platform chosen as the channel, with the fields of the account there.",
+   "steps": [
+    {
+     "hash": "#/einvoice-config"
+    },
+    {
+     "wait": 1500
+    }
+   ],
+   "parts": [
+    {
+     "id": "f",
+     "from": "@eInvoiceProviderLabel",
+     "below": "field:@eInvoiceFieldClientSecret",
+     "pad": 12
+    }
+   ],
+   "clip": false
+  },
+  {
    "id": "setup-money-vat",
    "persona": "owner",
    "view": "tablet",

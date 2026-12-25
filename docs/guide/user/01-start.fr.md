@@ -569,20 +569,41 @@ Vous ouvrez un espace et ne savez pas par où commencer. La carte **Premiers pas
 
 **Public:** Propriétaire
 
-Configurez votre entreprise directement dans DesKilo. Le guide de configuration s'adapte au type d'activité, aux fonctionnalités choisies et aux réglages enregistrés.
+Le guide de mise en place mène votre entreprise à son premier objectif : la première facture, la première réservation ou la première cotisation. Deux étapes au plus l’en séparent. Tout le reste peut attendre.
+
+<p><img src="images/user-start-guide-goal.fr.jpg" width="280"></p>
+
+<p><img src="images/user-start-guide-goal--wide.fr.jpg" width="560"></p>
 
 **Étapes**
 
-1. Créez ou ouvrez votre espace dans l'application.
-2. Ouvrez le guide de configuration depuis le menu de l'espace.
-3. Choisissez l'objectif qui vous concerne et passez en revue les tâches requises.
-4. Suivez l'action recommandée pour configurer les réglages concernés, puis enregistrez-les.
-5. Vérifiez l'état de préparation et résolvez les tâches bloquées ou non vérifiées avant de commencer pour de vrai.
+1. Créez ou ouvrez votre entreprise dans l’application.
+2. Ouvrez **Configurer l’espace** > **Configurer l’espace**. Le titre nomme votre premier objectif et, dessous, une ligne dit où vous en êtes : « 0 sur 2 fait ».
+3. La prochaine étape figure sur une carte. Touchez **Continuer**, remplissez la page et enregistrez.
+4. Quand la carte affiche **Valeurs habituelles**, l’application a choisi ce que prennent la plupart des entreprises de votre genre. Touchez **Garder** pour accepter, ou **Modifier** pour indiquer les vôtres.
+5. Faites l’autre étape de l’objectif. La ligne dit maintenant « 1 sur 2 fait ».
+6. Quand la carte affiche **Tout est prêt**, touchez son bouton : il ouvre une nouvelle facture, le calendrier, le plan ou les cotisations.
+
+*Le premier objectif de chaque genre d’activité*
+
+| Genre d’activité | Premier objectif | Ses étapes |
+|---|---|---|
+| **Espace de coworking** | Prenez la première réservation | **Places sur le plan** · **Tarifs et formules** |
+| **Studio** | Prenez la première réservation | **Cours et rendez-vous** · **Planning hebdomadaire** |
+| **Cabinet** · **Salon** | Prenez la première réservation | **Cours et rendez-vous** · **Intervenants et horaires** |
+| **Commerce** · **Indépendant·e** · **Entreprise de services** | Envoyez votre première facture | **Identité légale** · **Comment recevoir vos paiements** |
+| **Association** | Facturez la première cotisation | **Tarifs et formules** · **Inviter des membres** |
 
 **Bon à savoir**
 
-- La progression reflète la configuration enregistrée, pas la simple visite d'une tâche.
-- Les tâches dépendent du type d'activité, des processus activés et des droits.
+- Une étape qui en attend une autre dit laquelle. Si une fonctionnalité est désactivée, ses étapes disparaissent et l’objectif suivant qui convient à votre entreprise prend la place.
+- **Plus tard** contient les étapes qui peuvent attendre, **Fait** celles qui sont terminées. Les deux sont repliés ; le nombre après le nom dit combien il y en a.
+- Après **Garder**, **Annuler** retire votre accord jusqu’à la fermeture de l’application.
+- Une fois l’objectif atteint, le titre disparaît. Les étapes sous **Plus tard** restent là pour le jour où vous en aurez besoin.
+- Ouvrir une étape ne la termine pas. Ce que vous enregistrez, si.
+- Sous la liste, **Ce que fait votre entreprise** change les fonctionnalités que vous utilisez, et **Vérifier et ouvrir** montre ce qui est prêt, ce qui reste à faire et ce qui est public. **Réglages avancés** se trouve replié en dessous.
+- Sur un téléphone, une barre en bas ramène au guide et mène à l’étape suivante. Dans une fenêtre large, la liste reste à côté de la page de l’étape.
+- Quand vous choisissez le pays, dans **Nom, pays et fuseau horaire** ou pour une autre entreprise, une phrase dit si les factures, les factures électroniques et la déclaration de TVA y sont prêtes. **Plus** ouvre les détails.
 - Le guide de mise en place en ligne est une documentation, pas un formulaire de configuration séparé.
 
 **Voir aussi:** [Créer un espace](help:user.start.create) · [Importer l'espace (XML)](help:user.workspace.export.space-import)

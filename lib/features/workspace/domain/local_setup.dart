@@ -151,10 +151,6 @@ abstract interface class LocalSetupRepository {
   /// server keeps no person with it, and none while the workspace films
   /// with invented people.
   Future<void> recordStepTiming(SetupStepObservation observation);
-
-  /// 9999 — per step, the range the instance observed (median to 80th
-  /// percentile, in minutes), only for steps with enough sessions.
-  Future<Map<String, SetupEstimate>> stepTimingRanges();
 }
 
 /// #3713 -- what applying a level change whole did: both written, or nothing because the features or the journey moved.

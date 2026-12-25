@@ -319,6 +319,30 @@ extension DictionaryLabels on AppLocalizations {
     _ => key,
   };
 
+  /// The `setupZoneCity` label for [city], the last part of a time zone's name with
+  /// spaces between its words.
+  String setupZoneCity(String city) => switch (city) {
+    'Rome' => setupZoneCityRome,
+    'Vienna' => setupZoneCityVienna,
+    'Brussels' => setupZoneCityBrussels,
+    'Paris' => setupZoneCityParis,
+    'Berlin' => setupZoneCityBerlin,
+    'London' => setupZoneCityLondon,
+    'Zurich' => setupZoneCityZurich,
+    'Lisbon' => setupZoneCityLisbon,
+    'Athens' => setupZoneCityAthens,
+    'Copenhagen' => setupZoneCityCopenhagen,
+    'Prague' => setupZoneCityPrague,
+    'Warsaw' => setupZoneCityWarsaw,
+    'Bucharest' => setupZoneCityBucharest,
+    'Dublin' => setupZoneCityDublin,
+    'Luxembourg' => setupZoneCityLuxembourg,
+    'Amsterdam' => setupZoneCityAmsterdam,
+    'Stockholm' => setupZoneCityStockholm,
+    'Tokyo' => setupZoneCityTokyo,
+    _ => city,
+  };
+
   /// The `setupLevelName` label for [key].
   String setupLevelName(String key) => switch (key) {
     'bookings_none' => setupLevelNameBookingsNone,

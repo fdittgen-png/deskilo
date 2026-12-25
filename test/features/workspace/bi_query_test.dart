@@ -56,7 +56,7 @@ void main() {
         return const {};
       }
 
-      expect(issues({'grain': 'week'}), {BiContextIssue.unknownGrain});
+      expect(issues({'grain': 'fortnight'}), {BiContextIssue.unknownGrain});
       expect(issues({'by': 'member', 'sort': 'random', 'view': 'pie'}), {
         BiContextIssue.unknownDimension,
         BiContextIssue.unknownSort,

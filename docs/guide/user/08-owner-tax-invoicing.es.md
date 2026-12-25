@@ -871,6 +871,8 @@ Quiere entregar una factura emitida en su forma legible por máquina.
 
 Conecta su plataforma francesa una sola vez. A partir de ahí, las facturas electrónicas de sus proveedores llegan solas a DesKilo.
 
+<p><img src="images/user-money-einvoice-receive--f.es.jpg" width="280"></p>
+
 **Pasos**
 
 1. Abra [Plataforma de facturación electrónica](app:/einvoice-config) y elija **Plataforma acreditada francesa (PA)** en **Canal**.
@@ -894,17 +896,21 @@ Conecta su plataforma francesa una sola vez. A partir de ahí, las facturas elec
 
 Encuentra las facturas electrónicas de sus proveedores en un solo lugar y decide sobre cada una.
 
+<p><img src="images/user-money-einvoice-received--f.es.jpg" width="280"></p>
+
 **Pasos**
 
 1. Abra **Facturas electrónicas recibidas** desde [Contabilidad e IVA](app:/money/accounting), o pulse la línea sobre las facturas electrónicas de proveedores en **Lo que le espera**. Si también se ocupa de las conexiones, la página se llama **Plataforma de facturación electrónica** y las facturas están debajo de los ajustes.
 2. Mire en **Facturas de proveedores**. Lo que su plataforma ha entregado se lee al abrir la página y aparece ahí como **Por decidir**. Con eso no se aprueba ni se paga nada.
-3. Pulse **Conciliar con un gasto** si el gasto ya se presentó, o **Rechazar** e indique un motivo.
-4. Mire también en **Llegadas de su plataforma**: lo que hay ahí aún no está entre sus facturas, y dice por qué. Pulse **Guardar el archivo** para verlo, y **Archivar de todos modos** si la factura es para usted.
+3. Para añadir una factura que ha recibido usted, pulse **Añadir una factura de proveedor (XML o PDF)** o suelte el archivo sobre la página. DesKilo lee un archivo XML al momento; en un PDF busca los datos de factura que lleva dentro. Después dice si la factura está en su bandeja, si ya estaba o si se ha apartado.
+4. Pulse **Conciliar con un gasto** si el gasto ya se presentó, o **Rechazar** e indique un motivo.
+5. Mire también en **Llegadas, fuera de su bandeja**: lo que hay ahí aún no está entre sus facturas, y dice por qué. Pulse **Guardar el archivo** para verlo, y **Archivar de todos modos** si la factura es para usted.
 
 **Conviene saber**
 
 - Una factura dirigida a otra empresa se aparta, igual que una que ya está aquí: el mismo proveedor, el mismo número. Espera ahí hasta que una persona decida.
 - Un archivo que no se puede leer se queda ahí con su motivo: un PDF sin datos de factura, un archivo dañado, totales que no cuadran. Guarde el archivo e introduzca la factura a mano.
+- Un PDF puede ocupar 10 MB como máximo. Si añade otra vez el mismo PDF, no se guarda dos veces.
 - Su proveedor no sabe por DesKilo que usted ha rechazado una factura. Rechácela también en su plataforma.
 - Quien ve las finanzas puede leer esta página sin ocuparse de las conexiones. Para archivar, conciliar y rechazar hace falta también el permiso **Aprobar gastos**: lo que ha llegado espera hasta que alguien con los dos abra la página.
 
@@ -1678,7 +1684,7 @@ Observa cómo rinde el espacio.
 **Pasos**
 
 1. Abra [Análisis de negocio](app:/bi), o **Informes** en el menú.
-2. Elija la **Duración del periodo** (**Mes**, **Trimestre**, **Año**), una comparación y, cuando se ofrezca, una agrupación.
+2. Elija la **Duración del periodo** (**Semana**, **Mes**, **Trimestre**, **Año**), una comparación y, cuando se ofrezca, una agrupación.
 3. Lea los análisis por área, como **Finanzas** (**Facturado**, **Cobrado**) y **Espacios y capacidad**.
 4. Guarde una vista en **Vistas**, o pulse **Exportar a PDF**.
 
@@ -1693,6 +1699,33 @@ Observa cómo rinde el espacio.
 - **Cómo se cuenta**, al final de la página, abre todo lo demás: primero, una sola vez, lo que las cifras tienen en común, y después las notas propias de cada cifra bajo su nombre. El PDF imprime las notas junto a cada cifra.
 
 **Véase también:** [La pantalla de Facturación](help:user.invoicing.hub)
+
+<!-- anchor: user.invoicing.bi-classes -->
+### Las clases en el análisis
+
+**Público:** Propietario · Administrador/a de facturación
+
+Quiere saber si sus clases estaban llenas, qué ingresaron y cuánto tiempo dio clase cada profesor.
+
+**Pasos**
+
+1. Abra [Análisis de negocio](app:/bi) y elija el periodo. **Semana** va de lunes a domingo.
+2. En el área de espacio y capacidad, lea **Ocupación de las clases**, **Asistencia**, **No vinieron**, **Cancelaciones tardías** y **Aún en espera al empezar**.
+3. En el área de finanzas, lea **Facturado por las clases**, **Cobrado por las clases** y **Valor de las clases**.
+4. Toque una cifra, o **Mostrar las filas de detrás**, para ver las clases, documentos, pagos o plazas que la forman. Una fila con flecha abre su clase.
+5. Elija **Profesor** en **Agrupar por** para comparar profesores.
+6. En **Ocupación de las clases**, toque **Horas impartidas por profesor** para ver las horas de cada profesor en el periodo.
+
+**Conviene saber**
+
+- **Valor de las clases** es lo que habían costado las plazas usadas. No es un segundo ingreso, y no se le resta ningún coste.
+- Un profesor que cobra un porcentaje ve lo que valía la clase.
+- Las cifras de pocos clientes no se muestran una por una.
+- Las horas van del principio al final de cada clase dada. Una clase con dos profesores cuenta entera para ambos; las citas no se cuentan. Los nombres van en orden alfabético.
+- Los importes requieren el derecho de ver las finanzas; los profesores y sus horas, el de ver datos personales.
+- Un archivo contiene las cifras del periodo con sus notas: **Exportar a PDF** para la página, y un informe guardado también como **CSV (datos)** o **Libro (XLSX)**. Las filas de detrás de una cifra y las horas por profesor se leen en la página y no están en ningún archivo. Una semana no se puede exportar.
+
+**Véase también:** [Análisis de negocio](help:user.invoicing.bi)
 
 <!-- anchor: user.invoicing.bi-costs -->
 ### Costes, vencimientos y costes compartidos en el análisis

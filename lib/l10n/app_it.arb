@@ -2589,7 +2589,10 @@
   "biDepreciationIncomplete": "Nessun valore contabile confermato copre esattamente questi mesi: l'ammortamento è sconosciuto, mai 0.",
   "biDepreciationNoCash": "Un ammortamento non muove denaro.",
   "biDepreciationTitle": "Ammortamenti contabili (registrati)",
+  "biDimensionHour": "Ora del giorno",
   "biDimensionLevel": "Piano",
+  "biDimensionTeacher": "Insegnante",
+  "biDimensionWeekday": "Giorno della settimana",
   "biEditorAddPage": "Aggiunga una pagina",
   "@biEditorAddPage": {
     "description": "#2580 BI report editor"
@@ -3304,6 +3307,7 @@
   "@biExportFailedUnavailable": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biExportFailedWeek": "Una settimana non si può esportare. Scelga un mese, un trimestre o un anno.",
   "biExportFormatCsv": "CSV (dati)",
   "@biExportFormatCsv": {
     "description": "#2581 analytical report print layout and exports"
@@ -3325,6 +3329,7 @@
       }
     }
   },
+  "biExportNotGrouped": "Non in questa esportazione: il raggruppamento per «{dimension}». Contiene solo i totali.",
   "biExportPdf": "Esporta in PDF",
   "@biExportPdf": {
     "description": "Business analytics dashboard: biExportPdf"
@@ -3354,6 +3359,7 @@
   "@biExportSave": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biExportScopeUnnamed": "come scelto nel report",
   "biExportTaking": "Lettura delle cifre per questa esportazione…",
   "@biExportTaking": {
     "description": "#2581 analytical report print layout and exports"
@@ -3363,6 +3369,13 @@
     "description": "#2581 analytical report print layout and exports"
   },
   "biExposureDiffers": "I due periodi non hanno la stessa base; il tasso ne tiene conto, i valori grezzi non si confrontano direttamente.",
+  "biFilterApply": "Applica il filtro",
+  "biFilterBy": "Filtra per",
+  "biFilterChooseValue": "Scelga che cosa mostra il filtro.",
+  "biFilterClasses": "Filtra le lezioni",
+  "biFilterNotReached": "Un filtro del report non restringe questo dato.",
+  "biFilterOneAtATime": "Qui si incontrano più filtri sulle lezioni e questo dato risponde a uno alla volta. Ne tolga uno per vederlo.",
+  "biFilterWhere": "Dove si applica",
   "biFinanceCollected": "Incassato",
   "biFinanceCollectedBasis": "{count, plural, one{Da 1 pagamento abbinato a fatture} other{Da {count} pagamenti abbinati a fatture}}",
   "biFinanceCollectedDefinition": "Pagamenti abbinati a fatture, secondo il mese dell’abbinamento nell’ora dello spazio.",
@@ -3451,6 +3464,7 @@
   "@biNoDataLabel": {
     "description": "Business analytics dashboard: biNoDataLabel"
   },
+  "biNoSameWeek": "L'anno precedente non ha la settimana 53: non c'è una stessa settimana con cui confrontare.",
   "biNotOffered": "non offerto dalle analisi mostrate",
   "biOnPace": "al ritmo attuale",
   "@biOnPace": {
@@ -3549,6 +3563,8 @@
   "@biPrintLeftOut": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biPrintLeftOutGrouped": "non in questa esportazione: un dato per gruppi non si può ancora esportare",
+  "biPrintLeftOutWeek": "non in questa esportazione: questo dato non esiste per una settimana. Scelga un mese, un trimestre o un anno.",
   "biPrintLineHelper": "Testo semplice, stampato su ogni foglio.",
   "@biPrintLineHelper": {
     "description": "#2581 analytical report print layout and exports"
@@ -3828,6 +3844,7 @@
   "@biReportSaveFailed": {
     "description": "#2579 analytical reports"
   },
+  "biReportWeekNotKept": "Un report copre un mese, un trimestre o un anno, non una settimana. Scelga un’altra durata o salvi una vista.",
   "biReset": "Mostra la vista standard",
   "biRunRate": "Al ritmo attuale, questo periodo finirebbe intorno a {value}.",
   "@biRunRate": {
@@ -3897,6 +3914,27 @@
   "@biSeatReserved": {
     "description": "Business analytics dashboard: biSeatReserved"
   },
+  "biSessionsAttendance": "Presenze",
+  "biSessionsAttendanceCounted": "Persone venute ÷ persone con presenza registrata, sulle lezioni concluse.",
+  "biSessionsAttendanceOpen": "La presenza non è registrata ovunque.",
+  "biSessionsCame": "{came} persone venute su {marked}",
+  "biSessionsFewCustomers": "I dati di pochi clienti non sono mostrati uno per uno.",
+  "biSessionsFillRate": "Riempimento delle lezioni",
+  "biSessionsFillRateCounted": "Posti occupati ÷ posti offerti, sulle lezioni concluse. Un posto è occupato se qualcuno lo aveva all’inizio, venuto o no, o se lo ha disdetto tardi e nessuno lo ha preso.",
+  "biSessionsInClasses": "{count, plural, one{in {count} lezione} other{in {count} lezioni}}",
+  "biSessionsLate": "Disdette tardive",
+  "biSessionsLateCounted": "Le disdette tardive il cui posto nessuno ha ripreso, sommate sulle lezioni concluse.",
+  "biSessionsNoRoom": "Senza sala",
+  "biSessionsNoShows": "Non si sono presentati",
+  "biSessionsNoShowsCounted": "Le persone segnate come assenti, sommate sulle lezioni concluse.",
+  "biSessionsNoTeacher": "Senza insegnante",
+  "biSessionsNothingHeld": "Nessuna lezione si è tenuta in questo periodo: non c’è nulla da contare, non è 0.",
+  "biSessionsNothingMarked": "Nessuna presenza è registrata per le lezioni di questo periodo.",
+  "biSessionsOthers": "Altri",
+  "biSessionsPlacesTaken": "{taken} posti occupati su {offered}",
+  "biSessionsTwoTeachers": "Una lezione tenuta da due insegnanti figura sotto entrambi: le righe superano quindi il totale.",
+  "biSessionsWaiting": "Ancora in attesa all’inizio",
+  "biSessionsWaitingCounted": "Le persone ancora in lista d’attesa all’inizio della lezione, sommate sulle lezioni concluse.",
   "biShareByLevel": "Tempo prenotato per piano",
   "@biShareByLevel": {
     "description": "Business analytics dashboard: biShareByLevel"
@@ -3998,6 +4036,7 @@
   "biViews": "Viste",
   "biViewsMine": "Le mie viste",
   "biViewsTeam": "Viste del team",
+  "biWeek": "Settimana {week}, {year} ({from} – {to})",
   "billAccessorySupplements": "Supplementi accessori",
   "billBalanceIncomplete": "Un documento di questo mese è in attesa di verifica: quanto resta da pagare non è compreso in questo saldo.",
   "@billBalanceIncomplete": {
@@ -8359,7 +8398,7 @@
   "eInvoiceArrivedPlatformSite": "Vai a {platform}",
   "eInvoiceArrivedReading": "Lettura delle fatture arrivate…",
   "eInvoiceArrivedRejectThere": "Il suo fornitore lo viene a sapere solo sulla sua piattaforma. La rifiuti anche lì.",
-  "eInvoiceArrivedTitle": "Arrivate dalla sua piattaforma",
+  "eInvoiceArrivedTitle": "Arrivate, non nella sua casella",
   "eInvoiceArrivedTooLarge": "Il file è troppo grande per essere letto.",
   "eInvoiceArrivedTooManyDecimals": "Un importo ha più decimali di quelli ammessi dalla sua valuta.",
   "eInvoiceArrivedTotalsDiffer": "I totali non tornano: netto più imposta non dà il totale.",
@@ -8529,7 +8568,7 @@
   "@eInvoiceIdentityTitle": {
     "description": "#2358 legal identity: the e-invoicing address section"
   },
-  "eInvoiceInboxAdd": "Aggiungi una fattura fornitore (XML)",
+  "eInvoiceInboxAdd": "Aggiungi una fattura fornitore (XML o PDF)",
   "@eInvoiceInboxAdd": {
     "description": "#2358 supplier e-invoice inbox"
   },
@@ -8549,7 +8588,7 @@
   "@eInvoiceInboxEmpty": {
     "description": "#2358 supplier e-invoice inbox"
   },
-  "eInvoiceInboxIntro": "Le fatture elettroniche che i fornitori le inviano. Aggiunga il file XML (UBL o CII), poi lo abbini a una spesa registrata oppure lo respinga.",
+  "eInvoiceInboxIntro": "Le fatture elettroniche che i fornitori le inviano. Aggiunga il file XML (UBL o CII) o il PDF che contiene la fattura, poi la abbini a una spesa registrata oppure la respinga.",
   "@eInvoiceInboxIntro": {
     "description": "#2358 supplier e-invoice inbox"
   },
@@ -8809,6 +8848,17 @@
   "@eInvoiceTestFieldsTitle": {
     "description": "#3882 e-invoice config: the test-environment fields of the chosen connector"
   },
+  "eInvoiceUploadFailed": "Non è stato possibile aggiungere il PDF. Riprovi.",
+  "eInvoiceUploadFeatureOff": "La fatturazione elettronica qui è disattivata. Non è stato aggiunto nulla.",
+  "eInvoiceUploadFileTypes": "Fattura elettronica (XML o PDF)",
+  "eInvoiceUploadNotAPdf": "Questo file non è un PDF. Non è stato aggiunto nulla.",
+  "eInvoiceUploadNotAllowed": "Qui non può aggiungere fatture dei fornitori. Può farlo chi approva le spese e vede le finanze.",
+  "eInvoiceUploadNotProcessed": "La lettura di questo PDF ha richiesto troppo tempo. Non è stato aggiunto nulla e può inviarlo di nuovo.",
+  "eInvoiceUploadNotYet": "Qui non è ancora possibile aggiungere un PDF. Non è stato aggiunto nulla; un file XML si può aggiungere.",
+  "eInvoiceUploadReading": "Lettura del PDF…",
+  "eInvoiceUploadSendAgain": "Invia di nuovo",
+  "eInvoiceUploadToDecide": "La fattura è nella sua casella, da decidere.",
+  "eInvoiceUploadTooLarge": "Questo PDF supera {megabytes} MB. Non è stato aggiunto nulla.",
   "editorAddLevel": "Aggiungi piano",
   "editorAmenitiesLabel": "Dotazioni",
   "editorAreaKindTitle": "Che tipo di area?",
@@ -28276,6 +28326,46 @@
   "sessionRosterUndo": "Annulla",
   "sessionRosterViaDoor": "Registrato all'ingresso",
   "sessionRosterViaMe": "Registrato dall'app",
+  "sessionRowsCourse": "Corso",
+  "@sessionRowsCourse": {
+    "description": "What was sold: a place in a course of several dates"
+  },
+  "sessionRowsMembership": "Iscrizione",
+  "@sessionRowsMembership": {
+    "description": "What was sold: a membership"
+  },
+  "sessionRowsMore": "Mostra altro",
+  "@sessionRowsMore": {
+    "description": "Button that reads the next page of a list"
+  },
+  "sessionRowsNone": "Non ci sono righe per questo periodo.",
+  "@sessionRowsNone": {
+    "description": "The list behind a figure is empty"
+  },
+  "sessionRowsOneFilter": "Le righe di un gruppo si aprono quando la pagina non è limitata in altro modo.",
+  "@sessionRowsOneFilter": {
+    "description": "Why a row of a cut opens nothing while the page is filtered by something else"
+  },
+  "sessionRowsOpen": "Ancora aperto",
+  "@sessionRowsOpen": {
+    "description": "Mark of a row whose amount is not settled"
+  },
+  "sessionRowsPass": "Carnet",
+  "@sessionRowsPass": {
+    "description": "What was sold: a pass for several classes"
+  },
+  "sessionRowsPeople": "Quanto valeva ogni posto lo vede solo chi può vedere i dati dei clienti.",
+  "@sessionRowsPeople": {
+    "description": "Refusal in place of the list of what each place was worth"
+  },
+  "sessionRowsPlace": "Posto singolo",
+  "@sessionRowsPlace": {
+    "description": "What was sold: one place in a class"
+  },
+  "sessionRowsShow": "Mostra le righe dietro",
+  "@sessionRowsShow": {
+    "description": "Button that opens the list behind a figure of the classes"
+  },
   "sessionSaleClientNeeded": "Scelga il cliente.",
   "sessionSaleInvoicesOff": "Una vendita emette una fattura, e le fatture ai clienti sono disattivate.",
   "sessionSaleNewClientNote": "Una persona nuova diventa cliente con la prima prenotazione. Poi può venderle una tessera.",
@@ -28288,6 +28378,38 @@
   "@sessionSalesInvoicedTitle": {
     "description": "Name of a figure: what was invoiced for classes less what was credited. Never a word for revenue or turnover"
   },
+  "sessionSalesMembership": "Per iscrizioni, non ripartito per visita: {amount}",
+  "@sessionSalesMembership": {
+    "description": "Line under what was invoiced for classes: the part for memberships, which has no share per visit; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "60.00 GBP"
+      }
+    }
+  },
+  "sessionSalesNotAllocated": "Di nessuno in particolare",
+  "@sessionSalesNotAllocated": {
+    "description": "Name of the row of a cut by service, room, day, hour or teacher that holds amounts belonging to no single one of them"
+  },
+  "sessionSalesNotHere": "Qui non viene ancora mostrato.",
+  "@sessionSalesNotHere": {
+    "description": "Said in place of a figure or its rows where they are not available, as in the demonstration"
+  },
+  "sessionSalesNotUsed": "Venduto, non ancora usato: {amount}",
+  "@sessionSalesNotUsed": {
+    "description": "Line under what was invoiced for classes: the part no class has used yet; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "60.00 GBP"
+      }
+    }
+  },
+  "sessionSalesNothing": "In questo periodo non è stato venduto né usato nulla.",
+  "@sessionSalesNothing": {
+    "description": "Why an amount of the classes is missing"
+  },
   "sessionSalesReceivedCounted": "I pagamenti abbinati a queste fatture nel periodo e quanto è stato pagato alla cassa, meno il denaro rimborsato. Un importo tenuto per una fattura successiva resta compreso.",
   "@sessionSalesReceivedCounted": {
     "description": "How the figure sessionSalesReceivedTitle is counted"
@@ -28299,6 +28421,10 @@
   "sessionSalesWorthCounted": "Per ogni posto la sua quota della vendita che l'ha pagato, nel giorno del corso. Una correzione successiva conta nel giorno in cui è fatta. Una visita con un abbonamento non ha quota.",
   "@sessionSalesWorthCounted": {
     "description": "How the figure sessionSalesWorthTitle is counted"
+  },
+  "sessionSalesWorthOpen": "Il valore di alcuni posti non è ancora definito, questo importo può cambiare.",
+  "@sessionSalesWorthOpen": {
+    "description": "Note under the worth of the classes"
   },
   "sessionSalesWorthTitle": "Valore dei corsi",
   "@sessionSalesWorthTitle": {
@@ -29768,8 +29894,6 @@
   "setupAdditionUnsupported": "Sconosciuto a questa versione dell'app: conservato così com'è.",
   "setupAdditionsTitle": "Aggiunte",
   "setupAdvancedSettings": "Impostazioni avanzate",
-  "setupAllSteps": "Tutti i passaggi: {done} su {total}",
-  "setupAllStepsNote": "Include i passaggi per dopo",
   "setupAnswerSourceEarlier": "Risposto prima che le risposte indicassero la loro origine: lo confermi o lo cambi.",
   "setupAnswerSourceInferred": "Supposto da ciò che la Sua attività già fa: lo confermi o lo cambi.",
   "setupAnswerSourceKind": "Proposto dal Suo tipo di attività: lo confermi o lo cambi.",
@@ -29801,6 +29925,7 @@
   "setupBasicsPreviewTime": "L’ora attuale",
   "setupBasicsPreviewTimeIn": "{time} ({offset})",
   "setupBasicsSaveFailed": "Non è stato possibile salvare i dati di base. Riprovi.",
+  "setupCheckAndGoLive": "Controlla e apri",
   "setupChoicesAdvanced": "Regolare ogni area",
   "setupChoicesBookings": "Persone e prenotazioni",
   "setupChoicesDetails": "Esaminare tutte le modifiche",
@@ -29813,7 +29938,6 @@
   "setupChoicesSaving": "Salvataggio…",
   "setupChoicesSummary": "Impostazioni che cambieranno: {count}",
   "setupChoicesUnsaved": "Solo anteprima: non è stato applicato nulla.",
-  "setupDeskProgress": "{total, plural, one{{total} passo} other{{total} passi}}, {done, plural, =0{nessuno fatto} one{{done} fatto} other{{done} fatti}}",
   "setupDraftChanged": "Modificato da un’altra persona mentre Lei stava modificando.",
   "setupDraftDiscard": "Scarta",
   "setupDraftKeepMine": "Mantieni le mie",
@@ -29825,6 +29949,12 @@
   "setupEmployeesNoRight": "Non ha ancora nessuno dei due diritti. La pagina dei dipendenti si apre appena il Suo ruolo ne ha uno.",
   "setupEmployeesOpen": "Apri i dipendenti",
   "setupEmployeesRoles": "Apri i ruoli",
+  "setupFirstGoalBooking": "Riceva la prima prenotazione",
+  "setupFirstGoalCount": "{done} di {total} fatti",
+  "setupFirstGoalFee": "Addebiti la prima quota associativa",
+  "setupFirstGoalInvoice": "Invii la Sua prima fattura",
+  "setupGoalBannerLine": "{goal}: {progress}",
+  "setupGoalBannerNext": "{done} di {total} fatti · Prossimo: {step}",
   "setupGoalBecause": "Perché il Suo obiettivo è: {milestone}.",
   "@setupGoalBecause": {
     "description": "#3076 — the check page says which goal decides what stops opening.",
@@ -29838,16 +29968,10 @@
   "@setupGoalChange": {
     "description": "#3076 — opens the screen where the space's levels, and so its goal, are chosen."
   },
-  "setupGoalChecks": "{required, plural, one{Questo obiettivo: {ready} controllo su {required} fatto} other{Questo obiettivo: {ready} controlli su {required} fatti}}",
-  "setupGoalLine": "Il Suo obiettivo: {milestone}",
-  "@setupGoalLine": {
-    "description": "#3076 — the hub states the goal the space chose, derived from the last milestone that applies.",
-    "placeholders": {
-      "milestone": {
-        "type": "String"
-      }
-    }
-  },
+  "setupGoalChargeFees": "Addebita le quote",
+  "setupGoalOpenCalendar": "Apri il calendario",
+  "setupGoalOpenPlan": "Apri la pianta",
+  "setupGoalReady": "È tutto pronto",
   "setupGrowBooksAccrual": "I ricavi contano alla fatturazione.",
   "setupGrowBooksCash": "I ricavi contano all'incasso.",
   "setupGrowBooksCurrency": "Gli importi sono tenuti in {currency}.",
@@ -29879,7 +30003,7 @@
   "setupGrowLegalAskForm": "La forma giuridica e il capitale sociale, come devono essere stampati.",
   "setupGrowLegalAskIntro": "Il Suo commercialista conosce queste risposte. Le chieda prima di compilare:",
   "setupGrowLegalAskNumber": "Quale numero devono riportare le Sue fatture: la partita IVA o il numero di registrazione dell'impresa.",
-  "setupGrowLegalAskRegime": "Quale regime IVA si applica allo spazio.",
+  "setupGrowLegalAskRegime": "Quale regime IVA si applica all'attività.",
   "setupGrowLegalAskRegister": "Il registro in cui è iscritta l'impresa, con il relativo numero.",
   "setupGrowLegalAskTitle": "Chieda al Suo commercialista",
   "setupGrowLegalLock": "Una volta emessa la prima fattura, il paese e la valuta non possono più cambiare, e ogni fattura emessa conserva l'identità con cui è stata emessa.",
@@ -29897,6 +30021,8 @@
   "setupGrowRemindersTerms": "Condizioni di pagamento e clausole di ritardo",
   "setupGrowRemindersTermsPrinted": "La lettera ricorda le Sue condizioni di pagamento: {terms}",
   "setupGrowSampleBadge": "ESEMPIO: non è una fattura reale e non viene preso alcun numero",
+  "setupGrowSampleCustomer": "Un cliente",
+  "setupGrowSampleItem": "Riga di esempio",
   "setupGrowSampleLine": "Abbonamento",
   "setupGrowSampleMember": "Un membro",
   "setupGrowSampleNumber": "ESEMPIO",
@@ -29910,29 +30036,17 @@
   "setupGrowVatUsualNote": "Un punto di partenza, non una consulenza fiscale: il Suo commercialista conferma quale aliquota si applica a ciò che vende.",
   "setupGrowVatUsualTitle": "Le aliquote abituali del Suo paese",
   "setupGuidanceTitle": "Indicazioni e verifiche",
-  "setupGuideAddIt": "Lo aggiunga",
-  "setupGuideAddMore": "Aggiunga altro al suo spazio",
-  "setupGuideAllDone": "Il suo spazio ha tutto ciò che ha scelto.",
-  "setupGuideBanner": "{milestone}: {ready} su {required} fatti · Prossimo: {step}",
-  "setupGuideDeferred": "Messo da parte",
+  "setupGuideAfterGoal": "Più tardi",
   "setupGuideDone": "Fatto",
-  "setupGuideEstimate": "circa {low}–{high} min",
-  "setupGuideLater": "Per una tappa successiva",
   "setupGuideLevelsLink": "Scegliere che cosa fa la Sua attività",
   "setupGuideMarkDone": "Segnare come fatto",
-  "setupGuideNext": "Prossimo passo",
   "setupGuideNoInvoicing": "{money, select, statements{La fatturazione non è scelta: i membri ricevono estratti di quanto devono e pagano in base a essi. Non servono IVA, numerazione né fatturazione elettronica, quindi la guida non li chiede.} other{La fatturazione non è scelta: non servono IVA, numerazione né fatturazione elettronica, quindi la guida non li chiede.}}",
-  "setupGuideNotInSetup": "Non nella sua configurazione",
-  "setupGuideOptional": "Altro per il suo spazio",
   "setupGuideProgress": "{ready} su {required} fatti",
   "setupGuideResume": "Riprenda",
   "setupGuideReturn": "Torna alla guida di configurazione",
   "setupGuideTitle": "Guida alla configurazione",
-  "setupGuideToDo": "Cosa manca ancora",
   "setupGuideTryDemo": "Provarlo nella demo",
   "setupGuideUnavailable": "Non è stato possibile leggere lo stato della configurazione. Riprovi tra poco.",
-  "setupGuideUntil": "Circa {low}–{high} min a: {milestone}",
-  "setupGuideWaiting": "In attesa",
   "setupGuideWaitsFor": "Attende: {steps}",
   "setupHoursClosed": "Chiuso",
   "setupHoursNextClosures": "Prossime chiusure e festività",
@@ -29959,7 +30073,7 @@
   "@setupLaunchBlockers": {
     "description": "#2876 setup launch: setupLaunchBlockers"
   },
-  "setupLaunchCannot": "Aprire sarà possibile quando ogni traguardo sarà raggiunto.",
+  "setupLaunchCannot": "Potrà aprire quando tutto ciò che è elencato in «Che cosa è pronto» sarà fatto.",
   "@setupLaunchCannot": {
     "description": "#2876 setup launch: setupLaunchCannot"
   },
@@ -29983,7 +30097,7 @@
   "@setupLaunchGoLive": {
     "description": "#2876 setup launch: setupLaunchGoLive"
   },
-  "setupLaunchGoLiveBody": "La Sua configurazione viene copiata nello spazio reale di questa coppia, dove i membri la vedono subito. Prenotazioni, fatture e pagamenti fatti lì sono reali e non si possono annullare. Nella schermata successiva sceglie cosa copiare.",
+  "setupLaunchGoLiveBody": "La Sua configurazione viene copiata nella Sua attività reale, dove i membri la vedono subito. Prenotazioni, fatture e pagamenti fatti lì sono reali e non si possono annullare. Nella schermata successiva sceglie cosa copiare.",
   "@setupLaunchGoLiveBody": {
     "description": "#2876 setup launch: setupLaunchGoLiveBody"
   },
@@ -29999,15 +30113,15 @@
   "setupLaunchGroupLaunch": "Avviare",
   "setupLaunchGroupOpen": "Aprire",
   "setupLaunchGroupRun": "Gestire",
-  "setupLaunchIsLive": "Questo è lo spazio reale: è aperto.",
+  "setupLaunchIsLive": "Questa attività è aperta.",
   "@setupLaunchIsLive": {
     "description": "#2876 setup launch: setupLaunchIsLive"
   },
-  "setupLaunchLink": "Verifichi le Sue risposte e apra",
-  "@setupLaunchLink": {
-    "description": "#2876 setup launch: setupLaunchLink"
+  "setupLaunchLiveOpen": "Questa attività è aperta. Resta da fare:",
+  "@setupLaunchLiveOpen": {
+    "description": "The check page of a real business that has steps left; the steps follow below, each with its way to fix it"
   },
-  "setupLaunchMilestones": "Traguardi",
+  "setupLaunchMilestones": "Che cosa è pronto",
   "@setupLaunchMilestones": {
     "description": "#2876 setup launch: setupLaunchMilestones"
   },
@@ -30016,17 +30130,13 @@
   "@setupLaunchOperator": {
     "description": "#2876 setup launch: setupLaunchOperator"
   },
-  "setupLaunchPublicOff": "Nulla del Suo spazio è ancora pubblico.",
+  "setupLaunchPublicOff": "Nulla della Sua attività è ancora pubblico.",
   "@setupLaunchPublicOff": {
     "description": "#2876 setup launch: setupLaunchPublicOff"
   },
   "setupLaunchPublicOn": "La Sua pagina pubblica è visibile a tutti.",
   "@setupLaunchPublicOn": {
     "description": "#2876 setup launch: setupLaunchPublicOn"
-  },
-  "setupLaunchReached": "Raggiunto",
-  "@setupLaunchReached": {
-    "description": "#2876 setup launch: setupLaunchReached"
   },
   "setupLaunchReport": "Copi il rapporto di preparazione",
   "@setupLaunchReport": {
@@ -30130,7 +30240,6 @@
   "setupNewMembersPreviewStart": "Un nuovo membro inizia con un abbonamento al {pct} ({policy}).",
   "setupNewMembersQuestions": "Domande poste all’adesione",
   "setupNewMembersSaveFailed": "Non è stato possibile salvare le impostazioni dei nuovi membri. Riprovi.",
-  "setupNextIndependent": "Può svolgere questa attività mentre la tappa precedente è in attesa.",
   "setupNextNamed": "Successiva: {step}",
   "setupNotificationsAudienceDeciders": "Chi la decide",
   "setupNotificationsAudienceMembers": "I membri",
@@ -30175,13 +30284,8 @@
   "setupOnlineTestTestKeys": "Chiavi di prova: il pagamento di un membro non muove denaro reale.",
   "setupOnlineTestTitle": "Pagamento di prova",
   "setupOnlineTestUnverified": "Queste chiavi non indicano se sono di prova o reali. Le verifichi nel pannello del fornitore.",
-  "setupOutcomeProgress": "Avanzamento per obiettivo",
-  "setupOverviewChoose": "Scelga ciò che serve al Suo spazio per vedere il piano di configurazione.",
-  "setupOverviewReady": "Il Suo obiettivo è configurato. Può verificarlo o modificarlo qui in qualsiasi momento.",
   "setupOverviewRemaining": "Attività necessarie rimanenti: {count}",
-  "setupOverviewTitle": "Stato dello spazio",
   "setupOverviewUnchecked": "Alcune verifiche non sono disponibili. Aggiorni lo stato prima di considerare conclusa la configurazione.",
-  "setupOverviewWaiting": "Questa tappa è in attesa. Le attività indicano chi può sbloccarla.",
   "setupPaymentsPreviewEmpty": "I membri non vedono alcuna istruzione di pagamento finché Lei non ne compila una.",
   "setupPaymentsPreviewNote": "Su un estratto non pagato, sotto quanto il membro deve:",
   "setupPaymentsSaveFailed": "Non è stato possibile salvare le istruzioni di pagamento. Riprovi.",
@@ -30281,16 +30385,13 @@
   "setupServicesPreviewEmpty": "Ancora nessun servizio: i membri non hanno nulla da aggiungere al conto.",
   "setupServicesPreviewNote": "I membri scelgono da questo elenco quando aggiungono un consumo al conto.",
   "setupServicesSaveFailed": "Non è stato possibile aggiungere il servizio. Riprovi.",
-  "setupStateEnabled": "Attivato, ancora da configurare",
-  "setupStateMarkedDone": "Configurato, segnato come fatto da Lei",
   "setupStateNameBlocked": "Attende un altro passo",
   "setupStateNameDeferred": "Messo da parte",
   "setupStateNameNeedsConfiguration": "Da fare",
   "setupStateNameNeedsOperator": "Interviene il suo operatore",
   "setupStateNameNotApplicable": "Non usato",
   "setupStateNameReady": "Fatto",
-  "setupStateNeedsDecision": "Richiede la Sua decisione",
-  "setupStateVerified": "Configurato e verificato",
+  "setupStepContinue": "Continua",
   "setupStepDone": "Fatto",
   "@setupStepDone": {
     "description": "#3076 — on the last step page of the guide: goes back to the guide, nothing is left."
@@ -30339,12 +30440,12 @@
   "setupStepLeave": "Esci",
   "setupStepLeaveMessage": "Le risposte non sono ancora applicate. Restano salvate come bozza e le ritrovi qui quando torni.",
   "setupStepLeaveTitle": "Lasciare questo passo?",
+  "setupStepNeededFor": "Necessario per: {step}",
   "setupStepNext": "Passo successivo",
   "@setupStepNext": {
     "description": "#3076 — on a step page of the guide: goes on to the next step still to do."
   },
   "setupStepOpenScreen": "Apra",
-  "setupStepPosition": "Passaggio {number} di {total} · {name}",
   "setupStepPreviewTitle": "Cosa vedranno i Suoi membri",
   "setupStepTitleAccounting": "Contabilità",
   "setupStepTitleApprovals": "Approvazioni",
@@ -30367,7 +30468,7 @@
   "setupStepTitleNotifications": "Notifiche",
   "setupStepTitleNumbering": "Numerazione delle fatture",
   "setupStepTitleOnlinePayments": "Pagamenti online",
-  "setupStepTitlePaymentMethods": "Come pagano i membri",
+  "setupStepTitlePaymentMethods": "Come riceve i pagamenti",
   "setupStepTitlePlaces": "Posti sulla pianta",
   "setupStepTitlePricing": "Prezzi e piani",
   "setupStepTitlePublicPage": "Pagina pubblica",
@@ -30385,8 +30486,36 @@
   "setupStepTitleSharedRoom": "Una sala corsi condivisa con il coworking",
   "setupStepTitleSpaceRental": "Spazi affittati",
   "setupStepTitleVat": "IVA",
-  "setupTaskBreadcrumb": "{workspace} › Configurare lo spazio › {task}",
-  "setupTaskSaved": "Lo stato riflette le impostazioni salvate. Aprire un’attività non la completa.",
+  "setupValueApprovals": "{count, plural, one{{count} tipo di richiesta richiede un'approvazione} other{{count} tipi di richiesta richiedono un'approvazione}}",
+  "setupValueBasics": "{country}, {currency}, fuso orario {city}",
+  "setupValueChange": "Modifica",
+  "setupValueDays": "da {from} a {to}",
+  "setupValueEveryDay": "tutti i giorni",
+  "setupValueFees": "{count, plural, one{{count} canone} other{{count} canoni}}, da {low} a {high} al mese",
+  "setupValueHours": "{days}, {from}–{to}",
+  "setupValueKeep": "Mantieni",
+  "setupValueNoApprovals": "nessuna approvazione",
+  "setupValueNoVat": "Lei non addebita IVA",
+  "setupValueUsual": "Valori abituali",
+  "setupValueUsualWith": "Valori abituali: {value}",
+  "setupZoneCityAmsterdam": "Amsterdam",
+  "setupZoneCityAthens": "Atene",
+  "setupZoneCityBerlin": "Berlino",
+  "setupZoneCityBrussels": "Bruxelles",
+  "setupZoneCityBucharest": "Bucarest",
+  "setupZoneCityCopenhagen": "Copenaghen",
+  "setupZoneCityDublin": "Dublino",
+  "setupZoneCityLisbon": "Lisbona",
+  "setupZoneCityLondon": "Londra",
+  "setupZoneCityLuxembourg": "Lussemburgo",
+  "setupZoneCityParis": "Parigi",
+  "setupZoneCityPrague": "Praga",
+  "setupZoneCityRome": "Roma",
+  "setupZoneCityStockholm": "Stoccolma",
+  "setupZoneCityTokyo": "Tokyo",
+  "setupZoneCityVienna": "Vienna",
+  "setupZoneCityWarsaw": "Varsavia",
+  "setupZoneCityZurich": "Zurigo",
   "shellBarHiddenAnnounce": "Barra di navigazione nascosta",
   "shellBarHideAction": "Nascondi la barra di navigazione",
   "shellBarHideHint": "Tenga premuto per la vista a schermo intero",
@@ -34805,6 +34934,11 @@
   "@taxRefYears": {
     "description": "#2571 retention: taxRefYears"
   },
+  "teacherHoursCounted": "Le lezioni tenute in questo periodo, dall’inizio alla fine. Gli appuntamenti non sono contati.",
+  "teacherHoursNone": "In questo periodo non si è tenuta nessuna lezione.",
+  "teacherHoursShared": "Una lezione con due insegnanti conta per intero per entrambi.",
+  "teacherHoursTitle": "Ore tenute per insegnante",
+  "teacherHoursUnreadable": "Le ore non possono essere mostrate: il server non ha indicato la fine di ogni lezione.",
   "templateApplyConflict": "Questa richiesta è già stata usata per altro. Non è stato applicato nulla.",
   "templateAssociationFrDescription": "Per un'associazione di coworking in Francia: mezze giornate dal lunedì al venerdì, giorni festivi, quote al 50% e al 100%, due carnet per chi non paga la quota, i ruoli del consiglio e due piani pronti da prenotare.",
   "templateAssociationFrName": "Associazione di coworking (Francia)",
@@ -38151,6 +38285,12 @@
   "workspaceDeskTransparencyTitle": "Trasparenza dei tavoli",
   "workspaceExcelExport": "Esporta i dati (Excel)",
   "workspaceExcelExportSubtitle": "Uno ZIP: tutti i dati in una cartella (prenotazioni, pagamenti, fatture, membri, piantina — una scheda ciascuno), un manifesto che ne conta le righe e i file salvati dello spazio.",
+  "workspaceExportOriginalsEmpty": "DesKilo non ha alcun file per questo documento.",
+  "workspaceExportOriginalsGone": "Il file non c’è più, o Lei non può leggerlo.",
+  "workspaceExportOriginalsListNotRead": "Non è stato possibile leggere fino in fondo l’elenco delle fatture elettroniche ricevute. Potrebbero mancarne altre. Ripeta l’esportazione.",
+  "workspaceExportOriginalsMissing": "Non tutte le fatture elettroniche ricevute sono nell’esportazione. Il file manifest.json al suo interno dice quale manca e perché.",
+  "workspaceExportOriginalsNotRead": "Non è stato possibile leggere il file. Ripeta l’esportazione.",
+  "workspaceExportOriginalsNotYet": "Qui non è ancora possibile leggere le fatture elettroniche ricevute per un’esportazione.",
   "workspaceExportUnreadableBookings": "{count, plural, one{1 prenotazione non è stata letta da questa versione dell'app e non è in questo file.} other{{count} prenotazioni non sono state lette da questa versione dell'app e non sono in questo file.}}",
   "workspaceExportUnreadableLedger": "{count, plural, one{{count} movimento del conto non è stato letto da questa versione dell'app e non è in questo file.} other{{count} movimenti del conto non sono stati letti da questa versione dell'app e non sono in questo file.}}",
   "workspaceFieldsOptional": "facoltativo",

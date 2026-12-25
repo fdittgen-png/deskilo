@@ -264,6 +264,7 @@ void main() {
 
   group('#2869 — an unfinished setup', () {
     final open = SetupStatus.fromJson({
+      'first_goal': {'goal': 'place_booking', 'steps': ['places'], 'reached': false},
       'steps': [
         {
           'step': 'places',

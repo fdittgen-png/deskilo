@@ -6,11 +6,14 @@
 // member reads them on an unpaid statement, redrawn as the owner types.
 // What the owner typed and has not saved is kept as the step's draft on
 // the server (#2869).
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/country/country_catalog.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -20,7 +23,6 @@ import '../../../../l10n/dictionary_labels.dart';
 import '../../application/save_payment_instructions.dart';
 import '../../domain/payment_instructions.dart';
 import '../../domain/workspace.dart';
-import '../../providers/workspace_providers.dart';
 import 'payment_instructions_fields.dart';
 import 'setup_draft_frame.dart';
 
@@ -76,6 +78,7 @@ class _SetupPaymentMethodsStepState
     _busy.value = true;
     var saved = false;
     final save = ref.read(savePaymentInstructionsProvider);
+    final saves = SavedTables(ref, const ['workspaces']);
     final ok = await runGuarded(
       context,
       domain: 'workspace',
@@ -85,7 +88,7 @@ class _SetupPaymentMethodsStepState
       action: () async => saved = await _draft.savedOrShown(() => save.save(widget.workspace.id, _draft.value)),
     );
     // The instructions live on the workspace row: read it again either way.
-    ref.invalidate(myWorkspacesProvider);
+    unawaited(saves.refresh());
     if (!mounted) return;
     _busy.value = false;
     if (!ok || !saved) return;

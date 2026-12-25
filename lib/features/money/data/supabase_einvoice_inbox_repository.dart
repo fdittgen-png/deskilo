@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../domain/einvoice_inbox.dart';
 import '../domain/inbound_einvoice.dart';
+import 'einvoice_upload_answer.dart';
+import 'send_e_invoice_call.dart';
 import 'supabase_purchase_repository.dart';
 
 /// #2358 — the inbox table and its three RPCs (0415).
@@ -88,11 +91,34 @@ class SupabaseEInvoiceInboxRepository implements EInvoiceInboxRepository {
     return [for (final r in rows) EInvoiceDelivery.fromRow(r)];
   }
 
+  /// Names the business, the action and the file, and never an invoice: a function that does not know the upload takes it
+  /// for the sending of an invoice, and without one it sends nothing to anybody.
+  @override
+  Future<EInvoiceUploadAnswer> uploadPdf(
+    String workspaceId, {
+    required String fileName,
+    required Uint8List bytes,
+  }) async {
+    final said = await askSendEInvoice(_client, {
+      'action': 'upload_pdf',
+      'workspace_id': workspaceId,
+      'file_name': fileName,
+      'content_base64': base64Encode(bytes),
+    });
+    final answer = eInvoiceUploadFromAnswer(said.status, said.body);
+    if (answer != null) return answer;
+    Error.throwWithStackTrace(
+      FunctionException(status: said.status, details: said.body, reasonPhrase: said.reason),
+      said.trace ?? StackTrace.current,
+    );
+  }
+
   @override
   Future<bool> arrivedByPlatform(String workspaceId, String documentId) async => (await _client
           .from('einvoice_deliveries')
           .select('id')
           .eq('workspace_id', workspaceId)
+          .neq('provider', 'upload')
           .eq('inbox_id', documentId)
           .limit(1))
       .isNotEmpty;
@@ -138,6 +164,43 @@ class SupabaseEInvoiceInboxRepository implements EInvoiceInboxRepository {
   static DeliveryOutcome _outcome(Object? raw) {
     final r = JsonReader.of(raw, context: 'einvoice delivery');
     return (state: DeliveryState.of(r.stringOrNull('state')), reason: DeliveryReason.of(r.stringOrNull('reason')));
+  }
+
+  @override
+  Future<List<EInvoiceOriginal>> fetchOriginals(
+    String workspaceId, {
+    EInvoiceOriginal? after,
+    required int limit,
+  }) async {
+    final rows = await _client.rpc<List<Object?>>(
+      'einvoice_originals_v1',
+      params: {
+        'p_workspace_id': workspaceId,
+        'p_after_table': after?.table,
+        'p_after_id': after?.id,
+        'p_limit': limit,
+      },
+    );
+    return [for (final r in rows) EInvoiceOriginal.fromRow(r)];
+  }
+
+  /// A document that arrived is kept in its bytes, an entry of the inbox as its text, which is UTF-8 in an uploaded file.
+  @override
+  Future<Uint8List?> fetchOriginalBytes(EInvoiceOriginal original) async {
+    switch (original.table) {
+      case EInvoiceOriginal.deliveries:
+        return (await fetchDeliveryFile(original.id)).bytes;
+      case EInvoiceOriginal.inbox:
+        final r = JsonReader.of(
+          await _client.rpc<Object?>('einvoice_inbox_file_v1', params: {'p_inbox_id': original.id}),
+          context: 'einvoice_inbox_file_v1',
+        );
+        final xml = r.stringOrNull('source_xml');
+        return xml == null ? null : utf8.encode(xml);
+      case _:
+        // a table of a newer server: the archive names the file as not read
+        throw UnsupportedError('an original of an unknown table');
+    }
   }
 
   @override

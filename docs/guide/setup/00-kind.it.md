@@ -13,7 +13,7 @@ In questo capitolo:
 
 **Destinatari:** Proprietario · Comproprietario
 
-Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi cosa. Il primo passo della guida nell’app, **Nome, paese e fuso orario**, si apre con questa domanda.
+Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi cosa. L’app pone questa domanda quando crea l’attività. In seguito si trova nel passo **Nome, paese e fuso orario** della guida alla configurazione. La risposta decide anche il Suo [primo obiettivo](help:user.start.questionnaire).
 
 <!-- image: setup-kind-choose -->
 
@@ -32,7 +32,7 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 
 **Passaggi**
 
-1. Apra [Spazio di lavoro](app:/workspace-settings?section=business), oppure faccia il primo passo della guida alla configurazione.
+1. Apra [Spazio di lavoro](app:/workspace-settings?section=business) oppure il passo **Nome, paese e fuso orario** della guida alla configurazione.
 2. Tocchi **Che tipo di attività è?** e scelga un tipo. Se l’attività è più cose insieme, spunti altri tipi sotto **È anche… (facoltativo)**.
 3. Legga i due elenchi, **Si attiva** e **Si disattiva**. Ogni riga è spuntata: tolga la spunta a ciò che non vuole. Ciò di cui una riga ha bisogno, o ciò che cade con essa, è indicato sotto. Un **Negozio** sceglie qui anche il suo tipo. Poi tocchi **Usa questo**.
 
@@ -62,7 +62,7 @@ Gestisce un ambulatorio, uno studio, un salone, un’attività da libero profess
 | Passo | Perché non c’è |
 |---|---|
 | **Posti sulla pianta** | Non ci sono sale, scrivanie o sedute da disegnare. |
-| **Prezzi e piani** | Fissano il prezzo della presenza in un luogo, quindi servono i posti oltre alla fatturazione. |
+| **Prezzi e piani** | Senza posti non c’è una presenza a cui dare un prezzo. Il passo resta solo dove i membri pagano una quota, come in un’**Associazione**: chiede quell’unico importo. |
 | **Limiti di prenotazione** | Limitano con quanto anticipo, per quanto tempo e quanti posti alla volta i membri prenotano. |
 | **Chiosco e badge** | Un tablet all’ingresso e i badge dei membri appartengono a un luogo. |
 | **Una prima prenotazione** | Non c’è nessun posto da prenotare. |
@@ -72,7 +72,7 @@ Gestisce un ambulatorio, uno studio, un salone, un’attività da libero profess
 *I passi che non riguardano i posti restano, per esempio*
 
 - **Nome, paese e fuso orario**, **Orari di apertura** e **Cosa possono fare i membri**.
-- **Invitare membri**, **Servizi**, **Come pagano i membri** e **Pagamenti online**.
+- **Invitare membri**, **Servizi**, **Come riceve i pagamenti** e **Pagamenti online**.
 - I passi della fatturazione: **Identità legale**, **IVA**, **Numerazione delle fatture**, **Aspetto delle fatture**, **Fatturazione elettronica**, **Contabilità** e **Solleciti di pagamento**.
 
 **Da sapere**

@@ -24,6 +24,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/bi_class_scope.dart';
 import '../../domain/bi_modules.dart';
 import '../../domain/bi_query.dart';
 import '../../domain/bi_report_definition.dart';
@@ -31,9 +32,13 @@ import '../../domain/bi_report_rules.dart';
 import '../../domain/bi_report_selection.dart';
 import '../../domain/bi_result.dart';
 import '../../domain/bi_visual_choice.dart';
+import '../../domain/kpi_contract.dart' show KpiForbidden;
 import '../../providers/bi_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../widgets/bi_module_section.dart' show BiModuleView, biModuleViews;
+import '../widgets/bi_scope_line.dart';
+import '../widgets/bi_session_rows_open.dart' show biHasSessionRows;
+import '../widgets/bi_session_views.dart' show sessionNoneText;
 import 'bi_report_charts.dart';
 import 'bi_report_labels.dart';
 
@@ -78,22 +83,25 @@ class BiVisualBody extends ConsumerWidget {
         BiQueryContext.tryParse(report.period.toQuery()) ??
         BiQueryContext.standard;
     final plan = biReadPlanOf(visual, filters);
-    final query = plan.groupBy == null
+    final query = (plan.groupBy == null
         ? base
-        : base.copyWith(groupBy: plan.groupBy);
+        : base.copyWith(groupBy: plan.groupBy)).narrowedTo(biFigureFilterOf(plan.held?.filter));
     // The workspace's own calendar decides which month "now" is.
     final now = ref.watch(clockProvider).now();
     final today =
         ref.watch(readyWorkspaceContextProvider)?.calendar.dateOf(now) ??
         DateTime(now.year, now.month, now.day);
     final period = query.current(today);
-    final body = visual.type == BiVisualType.line
+    final several = plan.held?.refused ?? false;
+    final body = several
+        ? const SizedBox.shrink()
+        : visual.type == BiVisualType.line
         ? BiLineBody(
             workspaceId: workspaceId,
             module: module,
             view: view,
             visual: visual,
-            query: base,
+            query: query,
             end: period,
           )
         : switch (ref.watch(
@@ -108,6 +116,11 @@ class BiVisualBody extends ConsumerWidget {
               selection: selection,
               onPick: onPick,
             ),
+            // #4414 kept: a teacher's figure without the right to people is refused, and asking again changes nothing
+            AsyncError(error: KpiForbidden()) => Text(
+              l10n.biForbidden,
+              key: ValueKey('bi-visual-forbidden-${visual.id}'),
+            ),
             // #4414 kept: on the canvas a tap selects the card, so no button
             AsyncError() => _unavailable(l10n),
             _ => const LinearProgressIndicator(),
@@ -121,7 +134,15 @@ class BiVisualBody extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         body,
-        if (plan.unapplied.isNotEmpty)
+        if (plan.held case final held?)
+          BiScopeLine(
+            workspaceId: workspaceId,
+            id: visual.id,
+            filter: biFigureFilterOf(held.filter),
+            unapplied: held.unapplied.isNotEmpty,
+            refused: held.refused,
+          )
+        else if (plan.unapplied.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(top: AppSpacing.xs),
             child: Text(
@@ -197,7 +218,10 @@ class _ResultBody extends StatelessWidget {
     final locale = Localizations.localeOf(context).toString();
     final theme = Theme.of(context);
     num? valueOf(BiRow r) => r.current.value(module.aggregation);
-    String text(BiRow r) => r.current.unknown || valueOf(r) == null
+    final none = biHasSessionRows(module.id) && valueOf(result.total) == null;
+    String text(BiRow r) => none
+        ? '—'
+        : r.current.unknown || valueOf(r) == null
         ? l10n.overviewUnavailable
         : view.value(valueOf(r), locale, result.currency);
     final filtered = plan.applied.isNotEmpty;
@@ -252,13 +276,51 @@ class _ResultBody extends StatelessWidget {
       ),
       _ => rows,
     };
-    return selectedNote == null
+    final why = none
+        ? Text(
+            sessionNoneText(l10n, module.id, result.total.current),
+            key: ValueKey('bi-visual-none-${visual.id}'),
+            style: theme.textTheme.bodySmall,
+          )
+        : null;
+    return selectedNote == null && why == null && result.further.isEmpty
         ? shown
         : Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [shown, selectedNote],
+            children: [
+              shown,
+              _FurtherCurrencies(visualId: visual.id, module: module, view: view, result: result),
+              ?why,
+              ?selectedNote,
+            ],
           );
   }
+}
+
+/// The amounts of [result] in its further currencies, each of its own and never added.
+class _FurtherCurrencies extends StatelessWidget {
+  const _FurtherCurrencies({required this.visualId, required this.module, required this.view, required this.result});
+
+  final String visualId;
+  final BiModule module;
+  final BiModuleView view;
+  final BiResult result;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      for (final other in result.further)
+        Text(
+          view.value(
+            other.total.current.value(module.aggregation),
+            Localizations.localeOf(context).toString(),
+            other.currency,
+          ),
+          key: ValueKey('bi-visual-further-$visualId-${other.currency}'),
+        ),
+    ],
+  );
 }
 
 /// Rows of label and value; with [onPick], each row picks its group.

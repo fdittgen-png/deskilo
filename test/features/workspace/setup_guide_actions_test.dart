@@ -1,9 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #2869 (0545) — the guide's own actions on a step: an optional step is
-// set aside for later and comes back with Undo, a step the server cannot
-// verify is marked done, and a required step the server verifies offers
-// neither — it has to be set up.
+// The guide's own actions on a step: a step the server cannot verify is
+// marked done and taken back, one it verifies has to be set up.
 import 'package:deskilo/core/demo/data/local_setup_repository.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/presentation/demo_workspace.dart';
@@ -90,28 +88,12 @@ Future<FakeLocalSetupRepository> _pump(
     ),
   );
   await tester.pumpAndSettle();
-  await tester.tap(find.byKey(const ValueKey('setup-guide-optional')));
+  await tester.tap(find.byKey(const ValueKey('setup-guide-later')));
   await tester.pumpAndSettle();
   return repository;
 }
 
 void main() {
-  testWidgets('an optional step is set aside for later, and Undo brings it '
-      'back', (tester) async {
-    final repository = await _pump(tester);
-    await tester.tap(find.byKey(const ValueKey('setup-step-later-services')));
-    await tester.pumpAndSettle();
-    expect(repository.stepCalls, ['ack:services']);
-    expect(find.byKey(const ValueKey('setup-guide-deferred')), findsOneWidget);
-
-    await tester.tap(find.byKey(const ValueKey('setup-guide-deferred')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('setup-step-undo-services')));
-    await tester.pumpAndSettle();
-    expect(repository.stepCalls, ['ack:services', 'clear:services']);
-    expect(find.byKey(const ValueKey('setup-guide-deferred')), findsNothing);
-  });
-
   testWidgets('a step the server cannot verify is marked done', (tester) async {
     final repository = await _pump(tester);
     await tester.tap(find.byKey(const ValueKey('setup-step-done-new_members')));
@@ -130,17 +112,6 @@ void main() {
     expect(find.byKey(const ValueKey('setup-step-later-places')), findsNothing);
     expect(find.byKey(const ValueKey('setup-step-done-places')), findsNothing);
   });
-
-  testWidgets('the guide says how long the next milestone still takes', (
-    tester,
-  ) async {
-    await _pump(tester);
-    // Only the required open step counts: places, at its default 5 min,
-    // read as 5 to twice 5.
-    expect(find.byKey(const ValueKey('setup-guide-until')), findsOneWidget);
-    expect(find.textContaining('About 5–10 min until'), findsOneWidget);
-  });
-
   testWidgets('#3235 — the next step opens its example inside the app, after '
       'the visitor agreed, and never as an outgoing link', (tester) async {
     final opened = <Uri>[];

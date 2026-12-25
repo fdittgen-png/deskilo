@@ -5634,7 +5634,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get biDepreciationTitle => 'Bilanzielle Abschreibungen (erfasst)';
 
   @override
+  String get biDimensionHour => 'Uhrzeit';
+
+  @override
   String get biDimensionLevel => 'Ebene';
+
+  @override
+  String get biDimensionTeacher => 'Lehrkraft';
+
+  @override
+  String get biDimensionWeekday => 'Wochentag';
 
   @override
   String get biEditorAddPage => 'Seite hinzufügen';
@@ -6170,6 +6179,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Server hat nicht geantwortet. Es wurde nichts exportiert; versuchen Sie es erneut.';
 
   @override
+  String get biExportFailedWeek =>
+      'Eine Woche kann nicht exportiert werden. Wählen Sie einen Monat, ein Quartal oder ein Jahr.';
+
+  @override
   String get biExportFormatCsv => 'CSV (Daten)';
 
   @override
@@ -6188,6 +6201,11 @@ class AppLocalizationsDe extends AppLocalizations {
       one: '1 Karte ist nicht in diesem Export: Ihre Zahl, ihre Filter oder ihre Gruppierung kann ein Export noch nicht beantworten.',
     );
     return '$_temp0';
+  }
+
+  @override
+  String biExportNotGrouped(String dimension) {
+    return 'Nicht in diesem Export: die Gruppierung nach „$dimension“. Er enthält nur die Gesamtwerte.';
   }
 
   @override
@@ -6212,6 +6230,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get biExportSave => 'Datei speichern';
 
   @override
+  String get biExportScopeUnnamed => 'wie im Bericht gewählt';
+
+  @override
   String get biExportTaking => 'Die Zahlen für diesen Export werden gelesen …';
 
   @override
@@ -6220,6 +6241,29 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get biExposureDiffers =>
       'Die beiden Zeiträume haben nicht dieselbe Basis; die Quote berücksichtigt das, die Rohwerte sind nicht direkt vergleichbar.';
+
+  @override
+  String get biFilterApply => 'Filter anwenden';
+
+  @override
+  String get biFilterBy => 'Filtern nach';
+
+  @override
+  String get biFilterChooseValue => 'Wählen Sie, was der Filter zeigt.';
+
+  @override
+  String get biFilterClasses => 'Kurse filtern';
+
+  @override
+  String get biFilterNotReached =>
+      'Ein Filter des Berichts grenzt diese Zahl nicht ein.';
+
+  @override
+  String get biFilterOneAtATime =>
+      'Hier treffen mehrere Filter auf die Kurse zusammen, und diese Zahl beantwortet nur einen. Entfernen Sie einen, um sie zu sehen.';
+
+  @override
+  String get biFilterWhere => 'Wo er gilt';
 
   @override
   String get biFinanceCollected => 'Eingenommen';
@@ -6432,6 +6476,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get biNoDataLabel => 'keine Daten';
 
   @override
+  String get biNoSameWeek =>
+      'Das Vorjahr hat keine Woche 53, es gibt also keine gleiche Woche zum Vergleichen.';
+
+  @override
   String get biNotOffered => 'von den angezeigten Analysen nicht angeboten';
 
   @override
@@ -6520,6 +6568,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biPrintLeftOut => 'nicht in diesem Export';
+
+  @override
+  String get biPrintLeftOutGrouped =>
+      'nicht in diesem Export: Eine Zahl in Gruppen lässt sich noch nicht exportieren';
+
+  @override
+  String get biPrintLeftOutWeek =>
+      'nicht in diesem Export: Für eine Woche gibt es diese Zahl nicht. Wählen Sie einen Monat, ein Quartal oder ein Jahr.';
 
   @override
   String get biPrintLineHelper => 'Reiner Text, auf jedem Blatt gedruckt.';
@@ -6790,6 +6846,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Bericht konnte nicht gespeichert werden: Es kam keine Antwort. Ihre Änderungen bleiben erhalten; ein erneuter Versuch sendet dieselbe Speicherung, die nie zweimal angewendet wird.';
 
   @override
+  String get biReportWeekNotKept =>
+      'Ein Bericht umfasst einen Monat, ein Quartal oder ein Jahr, keine Woche. Wählen Sie eine andere Zeitraumlänge oder speichern Sie eine Ansicht.';
+
+  @override
   String get biReset => 'Standardansicht zeigen';
 
   @override
@@ -6927,6 +6987,91 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biSeatReserved => 'Reserviert';
+
+  @override
+  String get biSessionsAttendance => 'Anwesenheit';
+
+  @override
+  String get biSessionsAttendanceCounted =>
+      'Erschienene ÷ Personen mit erfasster Anwesenheit, über die beendeten Kurse.';
+
+  @override
+  String get biSessionsAttendanceOpen =>
+      'Die Anwesenheit ist nicht überall erfasst.';
+
+  @override
+  String biSessionsCame(String came, String marked) {
+    return '$came von $marked Personen erschienen';
+  }
+
+  @override
+  String get biSessionsFewCustomers =>
+      'Zahlen zu wenigen Kunden werden nicht einzeln gezeigt.';
+
+  @override
+  String get biSessionsFillRate => 'Auslastung der Kurse';
+
+  @override
+  String get biSessionsFillRateCounted =>
+      'Belegte Plätze ÷ angebotene Plätze, über die beendeten Kurse. Ein Platz gilt als belegt, wenn ihn bei Beginn jemand hatte, ob erschienen oder nicht, oder wenn jemand spät abgesagt und niemand ihn übernommen hat.';
+
+  @override
+  String biSessionsInClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'in $count Kursen',
+      one: 'in $count Kurs',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get biSessionsLate => 'Spät abgesagt';
+
+  @override
+  String get biSessionsLateCounted =>
+      'Die späten Absagen, deren Platz niemand übernommen hat, summiert über die beendeten Kurse.';
+
+  @override
+  String get biSessionsNoRoom => 'Ohne Raum';
+
+  @override
+  String get biSessionsNoShows => 'Nicht erschienen';
+
+  @override
+  String get biSessionsNoShowsCounted =>
+      'Die als nicht erschienen erfassten Personen, summiert über die beendeten Kurse.';
+
+  @override
+  String get biSessionsNoTeacher => 'Ohne Lehrkraft';
+
+  @override
+  String get biSessionsNothingHeld =>
+      'In diesem Zeitraum fand kein Kurs statt, es gibt also nichts zu zählen: Das ist nicht 0.';
+
+  @override
+  String get biSessionsNothingMarked =>
+      'Für die Kurse dieses Zeitraums ist keine Anwesenheit erfasst.';
+
+  @override
+  String get biSessionsOthers => 'Übrige';
+
+  @override
+  String biSessionsPlacesTaken(String taken, String offered) {
+    return '$taken von $offered Plätzen belegt';
+  }
+
+  @override
+  String get biSessionsTwoTeachers =>
+      'Ein von zwei Lehrkräften gegebener Kurs steht bei beiden, die Zeilen ergeben also mehr als die Summe.';
+
+  @override
+  String get biSessionsWaiting => 'Bei Beginn noch auf der Warteliste';
+
+  @override
+  String get biSessionsWaitingCounted =>
+      'Die Personen, die bei Kursbeginn noch auf der Warteliste standen, summiert über die beendeten Kurse.';
 
   @override
   String get biShareByLevel => 'Reservierte Zeit je Ebene';
@@ -7276,6 +7421,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biViewsTeam => 'Team-Ansichten';
+
+  @override
+  String biWeek(String week, String year, String from, String to) {
+    return 'KW $week, $year ($from – $to)';
+  }
 
   @override
   String get billAccessorySupplements => 'Zubehör-Aufpreise';
@@ -15941,7 +16091,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ihr Lieferant erfährt das nur auf Ihrer Plattform. Lehnen Sie die Rechnung auch dort ab.';
 
   @override
-  String get eInvoiceArrivedTitle => 'Von Ihrer Plattform angekommen';
+  String get eInvoiceArrivedTitle => 'Angekommen, nicht in Ihrem Eingang';
 
   @override
   String get eInvoiceArrivedTooLarge =>
@@ -16149,7 +16299,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get eInvoiceIdentityTitle => 'E-Rechnungsadresse';
 
   @override
-  String get eInvoiceInboxAdd => 'Lieferantenrechnung hinzufügen (XML)';
+  String get eInvoiceInboxAdd =>
+      'Lieferantenrechnung hinzufügen (XML oder PDF)';
 
   @override
   String eInvoiceInboxAdded(String number, String supplier) {
@@ -16161,7 +16312,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eInvoiceInboxIntro =>
-      'E-Rechnungen, die Ihre Lieferanten Ihnen schicken. Fügen Sie die XML-Datei (UBL oder CII) hinzu und ordnen Sie sie einer erfassten Ausgabe zu oder lehnen Sie sie ab.';
+      'E-Rechnungen, die Ihre Lieferanten Ihnen schicken. Fügen Sie die XML-Datei (UBL oder CII) oder das PDF mit der Rechnung darin hinzu und ordnen Sie die Rechnung einer erfassten Ausgabe zu oder lehnen Sie sie ab.';
 
   @override
   String get eInvoiceInboxMatch => 'Einer Ausgabe zuordnen';
@@ -16418,6 +16569,48 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eInvoiceTestFieldsTitle => 'Testumgebung (UAT)';
+
+  @override
+  String get eInvoiceUploadFailed =>
+      'Das PDF konnte nicht hinzugefügt werden. Versuchen Sie es noch einmal.';
+
+  @override
+  String get eInvoiceUploadFeatureOff =>
+      'E-Rechnungen sind hier ausgeschaltet. Es wurde nichts hinzugefügt.';
+
+  @override
+  String get eInvoiceUploadFileTypes => 'E-Rechnung (XML oder PDF)';
+
+  @override
+  String get eInvoiceUploadNotAPdf =>
+      'Diese Datei ist kein PDF. Es wurde nichts hinzugefügt.';
+
+  @override
+  String get eInvoiceUploadNotAllowed =>
+      'Sie dürfen hier keine Lieferantenrechnungen hinzufügen. Das kann, wer Ausgaben genehmigt und die Finanzen sieht.';
+
+  @override
+  String get eInvoiceUploadNotProcessed =>
+      'Das Lesen dieses PDFs hat zu lange gedauert. Es wurde nichts hinzugefügt, und Sie können es noch einmal senden.';
+
+  @override
+  String get eInvoiceUploadNotYet =>
+      'Ein PDF kann hier noch nicht hinzugefügt werden. Es wurde nichts hinzugefügt; eine XML-Datei geht.';
+
+  @override
+  String get eInvoiceUploadReading => 'Das PDF wird gelesen…';
+
+  @override
+  String get eInvoiceUploadSendAgain => 'Noch einmal senden';
+
+  @override
+  String get eInvoiceUploadToDecide =>
+      'Die Rechnung ist in Ihrem Eingang: zu entscheiden.';
+
+  @override
+  String eInvoiceUploadTooLarge(int megabytes) {
+    return 'Dieses PDF ist größer als $megabytes MB. Es wurde nichts hinzugefügt.';
+  }
 
   @override
   String get editorAddLevel => 'Etage hinzufügen';
@@ -53062,6 +53255,38 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionRosterViaMe => 'Über die App eingecheckt';
 
   @override
+  String get sessionRowsCourse => 'Kursreihe';
+
+  @override
+  String get sessionRowsMembership => 'Mitgliedschaft';
+
+  @override
+  String get sessionRowsMore => 'Mehr anzeigen';
+
+  @override
+  String get sessionRowsNone => 'Für diesen Zeitraum gibt es keine Zeilen.';
+
+  @override
+  String get sessionRowsOneFilter =>
+      'Die Zeilen einer Gruppe öffnen sich, wenn die Seite nicht anders eingegrenzt ist.';
+
+  @override
+  String get sessionRowsOpen => 'Noch offen';
+
+  @override
+  String get sessionRowsPass => 'Karte';
+
+  @override
+  String get sessionRowsPeople =>
+      'Was jeder Platz wert war, sehen nur Personen, die Kundendaten sehen dürfen.';
+
+  @override
+  String get sessionRowsPlace => 'Einzelner Platz';
+
+  @override
+  String get sessionRowsShow => 'Zeilen dahinter zeigen';
+
+  @override
   String get sessionSaleClientNeeded => 'Bitte wählen Sie den Kunden.';
 
   @override
@@ -53084,6 +53309,26 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionSalesInvoicedTitle => 'Für Kurse berechnet';
 
   @override
+  String sessionSalesMembership(String amount) {
+    return 'Für Mitgliedschaften, nicht auf Besuche verteilt: $amount';
+  }
+
+  @override
+  String get sessionSalesNotAllocated => 'Keinem einzelnen zuzuordnen';
+
+  @override
+  String get sessionSalesNotHere => 'Das wird hier noch nicht gezeigt.';
+
+  @override
+  String sessionSalesNotUsed(String amount) {
+    return 'Verkauft, noch nicht genutzt: $amount';
+  }
+
+  @override
+  String get sessionSalesNothing =>
+      'In diesem Zeitraum wurde nichts verkauft oder genutzt.';
+
+  @override
   String get sessionSalesReceivedCounted =>
       'Die Zahlungen, die in diesem Zeitraum diesen Rechnungen zugeordnet wurden, und was an der Kasse bezahlt wurde, abzüglich des zurückgezahlten Geldes. Ein Betrag, der für eine spätere Rechnung stehen bleibt, zählt weiter mit.';
 
@@ -53093,6 +53338,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get sessionSalesWorthCounted =>
       'Für jeden Platz sein Anteil an dem Verkauf, der ihn bezahlt hat, am Tag des Kurses. Eine spätere Korrektur zählt an dem Tag, an dem sie gemacht wird. Der Besuch mit einer Mitgliedschaft hat keinen Anteil.';
+
+  @override
+  String get sessionSalesWorthOpen =>
+      'Der Wert einiger Plätze steht noch nicht fest, der Betrag kann sich ändern.';
 
   @override
   String get sessionSalesWorthTitle => 'Wert der Kurse';
@@ -55724,14 +55973,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupAdvancedSettings => 'Erweiterte Einstellungen';
 
   @override
-  String setupAllSteps(int done, int total) {
-    return 'Alle Schritte: $done von $total';
-  }
-
-  @override
-  String get setupAllStepsNote => 'Mit den Schritten für später';
-
-  @override
   String get setupAnswerSourceEarlier =>
       'Beantwortet, bevor Antworten ihre Herkunft nannten: bestätigen oder ändern Sie es.';
 
@@ -55938,6 +56179,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Grunddaten konnten nicht gespeichert werden. Versuchen Sie es erneut.';
 
   @override
+  String get setupCheckAndGoLive => 'Prüfen und live gehen';
+
+  @override
   String get setupChoicesAdvanced => 'Bereiche einzeln anpassen';
 
   @override
@@ -55980,24 +56224,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupChoicesUnsaved => 'Nur Vorschau – noch nichts angewendet.';
 
   @override
-  String setupDeskProgress(int done, int total) {
-    String _temp0 = intl.Intl.pluralLogic(
-      total,
-      locale: localeName,
-      other: '$total Schritte',
-      one: '$total Schritt',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      done,
-      locale: localeName,
-      other: '$done erledigt',
-      one: '$done erledigt',
-      zero: 'keiner erledigt',
-    );
-    return '$_temp0, $_temp1';
-  }
-
-  @override
   String get setupDraftChanged =>
       'Von jemand anderem geändert, während Sie bearbeitet haben.';
 
@@ -56035,6 +56261,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupEmployeesRoles => 'Rollen öffnen';
 
   @override
+  String get setupFirstGoalBooking => 'Nehmen Sie die erste Buchung an';
+
+  @override
+  String setupFirstGoalCount(int done, int total) {
+    return '$done von $total erledigt';
+  }
+
+  @override
+  String get setupFirstGoalFee => 'Berechnen Sie den ersten Mitgliedsbeitrag';
+
+  @override
+  String get setupFirstGoalInvoice => 'Verschicken Sie Ihre erste Rechnung';
+
+  @override
+  String setupGoalBannerLine(String goal, String progress) {
+    return '$goal: $progress';
+  }
+
+  @override
+  String setupGoalBannerNext(int done, int total, String step) {
+    return '$done von $total erledigt · Als Nächstes: $step';
+  }
+
+  @override
   String setupGoalBecause(String milestone) {
     return 'Weil Ihr Ziel lautet: $milestone.';
   }
@@ -56043,20 +56293,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupGoalChange => 'Ändern';
 
   @override
-  String setupGoalChecks(int ready, int required) {
-    String _temp0 = intl.Intl.pluralLogic(
-      required,
-      locale: localeName,
-      other: 'Dieses Ziel: $ready von $required Prüfungen erledigt',
-      one: 'Dieses Ziel: $ready von $required Prüfung erledigt',
-    );
-    return '$_temp0';
-  }
+  String get setupGoalChargeFees => 'Beiträge berechnen';
 
   @override
-  String setupGoalLine(String milestone) {
-    return 'Ihr Ziel: $milestone';
-  }
+  String get setupGoalOpenCalendar => 'Kalender öffnen';
+
+  @override
+  String get setupGoalOpenPlan => 'Plan öffnen';
+
+  @override
+  String get setupGoalReady => 'Alles ist bereit';
 
   @override
   String get setupGrowBooksAccrual =>
@@ -56182,7 +56428,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupGrowLegalAskRegime =>
-      'Welche Umsatzsteuerregelung für den Space gilt.';
+      'Welche Umsatzsteuerregelung für das Unternehmen gilt.';
 
   @override
   String get setupGrowLegalAskRegister =>
@@ -56255,6 +56501,12 @@ class AppLocalizationsDe extends AppLocalizations {
       'BEISPIEL: keine echte Rechnung, und es wird keine Nummer vergeben';
 
   @override
+  String get setupGrowSampleCustomer => 'Ein Kunde';
+
+  @override
+  String get setupGrowSampleItem => 'Beispielposten';
+
+  @override
   String get setupGrowSampleLine => 'Mitgliedschaft';
 
   @override
@@ -56303,47 +56555,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupGuidanceTitle => 'Hinweise und Prüfungen';
 
   @override
-  String get setupGuideAddIt => 'Hinzufügen';
-
-  @override
-  String get setupGuideAddMore => 'Mehr zu Ihrem Bereich hinzufügen';
-
-  @override
-  String get setupGuideAllDone =>
-      'Ihr Bereich hat alles, was Sie gewählt haben.';
-
-  @override
-  String setupGuideBanner(
-    String milestone,
-    int ready,
-    int required,
-    String step,
-  ) {
-    return '$milestone: $ready von $required erledigt · Als Nächstes: $step';
-  }
-
-  @override
-  String get setupGuideDeferred => 'Zurückgestellt';
+  String get setupGuideAfterGoal => 'Später';
 
   @override
   String get setupGuideDone => 'Erledigt';
-
-  @override
-  String setupGuideEstimate(int low, int high) {
-    return 'etwa $low–$high Min.';
-  }
-
-  @override
-  String get setupGuideLater => 'Für ein späteres Ziel';
 
   @override
   String get setupGuideLevelsLink => 'Wählen, was Ihr Unternehmen tut';
 
   @override
   String get setupGuideMarkDone => 'Als erledigt markieren';
-
-  @override
-  String get setupGuideNext => 'Als Nächstes';
 
   @override
   String setupGuideNoInvoicing(String money) {
@@ -56353,12 +56574,6 @@ class AppLocalizationsDe extends AppLocalizations {
     });
     return '$_temp0';
   }
-
-  @override
-  String get setupGuideNotInSetup => 'Nicht in Ihrer Einrichtung';
-
-  @override
-  String get setupGuideOptional => 'Mehr für Ihren Bereich';
 
   @override
   String setupGuideProgress(int ready, int required) {
@@ -56375,22 +56590,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupGuideTitle => 'Einrichtungsassistent';
 
   @override
-  String get setupGuideToDo => 'Was noch fehlt';
-
-  @override
   String get setupGuideTryDemo => 'In der Demo ausprobieren';
 
   @override
   String get setupGuideUnavailable =>
       'Der Einrichtungsstand konnte nicht gelesen werden. Bitte gleich erneut versuchen.';
-
-  @override
-  String setupGuideUntil(int low, int high, String milestone) {
-    return 'Etwa $low–$high Min. bis: $milestone';
-  }
-
-  @override
-  String get setupGuideWaiting => 'Wartet';
 
   @override
   String setupGuideWaitsFor(String steps) {
@@ -56471,7 +56675,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupLaunchCannot =>
-      'Live gehen ist möglich, sobald jeder Meilenstein erreicht ist.';
+      'Sie können live gehen, sobald alles unter „Was bereit ist“ erledigt ist.';
 
   @override
   String get setupLaunchChange => 'Ändern';
@@ -56490,7 +56694,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupLaunchGoLiveBody =>
-      'Ihre Konfiguration wird in den echten Space dieses Paares kopiert, wo Mitglieder sie sofort sehen. Buchungen, Rechnungen und Zahlungen dort sind echt und lassen sich nicht zurücknehmen. Im nächsten Schritt wählen Sie, was kopiert wird.';
+      'Ihre Konfiguration wird in Ihr echtes Unternehmen kopiert, wo Mitglieder sie sofort sehen. Buchungen, Rechnungen und Zahlungen dort sind echt und lassen sich nicht zurücknehmen. Im nächsten Schritt wählen Sie, was kopiert wird.';
 
   @override
   String get setupLaunchGoLiveConfirm => 'Weiter zur Bereitstellung';
@@ -56511,13 +56715,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupLaunchGroupRun => 'Betreiben';
 
   @override
-  String get setupLaunchIsLive => 'Dies ist der echte Space: er ist live.';
+  String get setupLaunchIsLive => 'Dieses Unternehmen ist live.';
 
   @override
-  String get setupLaunchLink => 'Antworten prüfen und live gehen';
+  String get setupLaunchLiveOpen => 'Dieses Unternehmen ist live. Noch offen:';
 
   @override
-  String get setupLaunchMilestones => 'Meilensteine';
+  String get setupLaunchMilestones => 'Was bereit ist';
 
   @override
   String setupLaunchOpenLower(String milestone) {
@@ -56529,14 +56733,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupLaunchPublicOff =>
-      'Noch ist nichts von Ihrem Space öffentlich.';
+      'Noch ist nichts von Ihrem Unternehmen öffentlich.';
 
   @override
   String get setupLaunchPublicOn =>
       'Ihre öffentliche Seite ist für alle sichtbar.';
-
-  @override
-  String get setupLaunchReached => 'Erreicht';
 
   @override
   String get setupLaunchReport => 'Bereitschaftsbericht kopieren';
@@ -56896,10 +57097,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Vorgaben für neue Mitglieder konnten nicht gespeichert werden. Versuchen Sie es erneut.';
 
   @override
-  String get setupNextIndependent =>
-      'Sie können dies erledigen, während der frühere Meilenstein wartet.';
-
-  @override
   String setupNextNamed(String step) {
     return 'Weiter: $step';
   }
@@ -57077,31 +57274,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Schlüssel zeigen nicht, ob es Test- oder Live-Schlüssel sind. Prüfen Sie sie im Dashboard des Anbieters.';
 
   @override
-  String get setupOutcomeProgress => 'Fortschritt nach Ziel';
-
-  @override
-  String get setupOverviewChoose =>
-      'Wählen Sie, was Ihr Arbeitsraum benötigt, um den Einrichtungsplan zu sehen.';
-
-  @override
-  String get setupOverviewReady =>
-      'Ihr gewähltes Ziel ist eingerichtet. Sie können es hier jederzeit prüfen oder ändern.';
-
-  @override
   String setupOverviewRemaining(int count) {
     return 'Noch erforderliche Aufgaben: $count';
   }
 
   @override
-  String get setupOverviewTitle => 'Status des Arbeitsraums';
-
-  @override
   String get setupOverviewUnchecked =>
       'Einige Prüfungen sind nicht verfügbar. Aktualisieren Sie den Status, bevor Sie die Einrichtung als abgeschlossen betrachten.';
-
-  @override
-  String get setupOverviewWaiting =>
-      'Dieser Meilenstein wartet. Die Aufgaben unten zeigen, wer ihn freigeben kann.';
 
   @override
   String get setupPaymentsPreviewEmpty =>
@@ -57490,13 +57669,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Service konnte nicht hinzugefügt werden. Versuchen Sie es erneut.';
 
   @override
-  String get setupStateEnabled => 'Eingeschaltet, noch einzurichten';
-
-  @override
-  String get setupStateMarkedDone =>
-      'Eingerichtet, von Ihnen als erledigt markiert';
-
-  @override
   String get setupStateNameBlocked => 'Wartet auf einen anderen Schritt';
 
   @override
@@ -57515,10 +57687,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupStateNameReady => 'Erledigt';
 
   @override
-  String get setupStateNeedsDecision => 'Braucht Ihre Entscheidung';
-
-  @override
-  String get setupStateVerified => 'Eingerichtet und geprüft';
+  String get setupStepContinue => 'Weiter';
 
   @override
   String get setupStepDone => 'Fertig';
@@ -57695,15 +57864,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupStepLeaveTitle => 'Diesen Schritt verlassen?';
 
   @override
+  String setupStepNeededFor(String step) {
+    return 'Nötig für: $step';
+  }
+
+  @override
   String get setupStepNext => 'Nächster Schritt';
 
   @override
   String get setupStepOpenScreen => 'Öffnen';
-
-  @override
-  String setupStepPosition(int number, int total, String name) {
-    return 'Schritt $number von $total · $name';
-  }
 
   @override
   String get setupStepPreviewTitle => 'Was Ihre Mitglieder sehen';
@@ -57772,7 +57941,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupStepTitleOnlinePayments => 'Online-Zahlung';
 
   @override
-  String get setupStepTitlePaymentMethods => 'Wie Mitglieder zahlen';
+  String get setupStepTitlePaymentMethods => 'Wie Sie bezahlt werden';
 
   @override
   String get setupStepTitlePlaces => 'Plätze auf dem Plan';
@@ -57828,13 +57997,118 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupStepTitleVat => 'Umsatzsteuer';
 
   @override
-  String setupTaskBreadcrumb(String workspace, String task) {
-    return '$workspace › Bereich konfigurieren › $task';
+  String setupValueApprovals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Arten von Anfragen brauchen eine Freigabe',
+      one: '$count Art von Anfrage braucht eine Freigabe',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get setupTaskSaved =>
-      'Der Status basiert auf gespeicherten Einstellungen. Das Öffnen einer Aufgabe schließt sie nicht ab.';
+  String setupValueBasics(String country, String currency, String city) {
+    return '$country, $currency, Zeitzone $city';
+  }
+
+  @override
+  String get setupValueChange => 'Ändern';
+
+  @override
+  String setupValueDays(String from, String to) {
+    return '$from bis $to';
+  }
+
+  @override
+  String get setupValueEveryDay => 'jeden Tag';
+
+  @override
+  String setupValueFees(int count, String low, String high) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Gebühren',
+      one: '$count Gebühr',
+    );
+    return '$_temp0, von $low bis $high im Monat';
+  }
+
+  @override
+  String setupValueHours(String days, String from, String to) {
+    return '$days, $from–$to';
+  }
+
+  @override
+  String get setupValueKeep => 'Beibehalten';
+
+  @override
+  String get setupValueNoApprovals => 'keine Freigaben';
+
+  @override
+  String get setupValueNoVat => 'Sie berechnen keine Umsatzsteuer';
+
+  @override
+  String get setupValueUsual => 'Übliche Werte';
+
+  @override
+  String setupValueUsualWith(String value) {
+    return 'Übliche Werte: $value';
+  }
+
+  @override
+  String get setupZoneCityAmsterdam => 'Amsterdam';
+
+  @override
+  String get setupZoneCityAthens => 'Athen';
+
+  @override
+  String get setupZoneCityBerlin => 'Berlin';
+
+  @override
+  String get setupZoneCityBrussels => 'Brüssel';
+
+  @override
+  String get setupZoneCityBucharest => 'Bukarest';
+
+  @override
+  String get setupZoneCityCopenhagen => 'Kopenhagen';
+
+  @override
+  String get setupZoneCityDublin => 'Dublin';
+
+  @override
+  String get setupZoneCityLisbon => 'Lissabon';
+
+  @override
+  String get setupZoneCityLondon => 'London';
+
+  @override
+  String get setupZoneCityLuxembourg => 'Luxemburg';
+
+  @override
+  String get setupZoneCityParis => 'Paris';
+
+  @override
+  String get setupZoneCityPrague => 'Prag';
+
+  @override
+  String get setupZoneCityRome => 'Rom';
+
+  @override
+  String get setupZoneCityStockholm => 'Stockholm';
+
+  @override
+  String get setupZoneCityTokyo => 'Tokio';
+
+  @override
+  String get setupZoneCityVienna => 'Wien';
+
+  @override
+  String get setupZoneCityWarsaw => 'Warschau';
+
+  @override
+  String get setupZoneCityZurich => 'Zürich';
 
   @override
   String get shellBarHiddenAnnounce => 'Navigationsleiste ausgeblendet';
@@ -65626,6 +65900,24 @@ class AppLocalizationsDe extends AppLocalizations {
   String get taxRefYears => 'Jahre der Aufbewahrung';
 
   @override
+  String get teacherHoursCounted =>
+      'Die Kurse, die in diesem Zeitraum stattfanden, von Anfang bis Ende. Termine zählen nicht mit.';
+
+  @override
+  String get teacherHoursNone => 'In diesem Zeitraum fand kein Kurs statt.';
+
+  @override
+  String get teacherHoursShared =>
+      'Ein Kurs mit zwei Lehrkräften zählt für beide mit seiner ganzen Dauer.';
+
+  @override
+  String get teacherHoursTitle => 'Gegebene Stunden je Lehrkraft';
+
+  @override
+  String get teacherHoursUnreadable =>
+      'Die Stunden können nicht angezeigt werden: Der Server hat nicht für jeden Kurs das Ende genannt.';
+
+  @override
   String get templateApplyConflict =>
       'Diese Anfrage wurde bereits für etwas anderes verwendet. Es wurde nichts übernommen.';
 
@@ -71504,6 +71796,30 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get workspaceExcelExportSubtitle =>
       'Ein ZIP: alle Daten in einer Arbeitsmappe (Buchungen, Zahlungen, Rechnungen, Mitglieder, Plan — je ein Tab), ein Manifest, das ihre Zeilen zählt, und die gespeicherten Dateien des Space.';
+
+  @override
+  String get workspaceExportOriginalsEmpty =>
+      'DesKilo hat zu diesem Dokument keine Datei.';
+
+  @override
+  String get workspaceExportOriginalsGone =>
+      'Die Datei ist nicht mehr da, oder Sie dürfen sie nicht lesen.';
+
+  @override
+  String get workspaceExportOriginalsListNotRead =>
+      'Die Liste der empfangenen E-Rechnungen konnte nicht bis zum Ende gelesen werden. Es können weitere fehlen. Machen Sie den Export noch einmal.';
+
+  @override
+  String get workspaceExportOriginalsMissing =>
+      'Nicht jede empfangene E-Rechnung ist im Export. Die Datei manifest.json darin sagt, welche fehlt und warum.';
+
+  @override
+  String get workspaceExportOriginalsNotRead =>
+      'Die Datei konnte nicht gelesen werden. Machen Sie den Export noch einmal.';
+
+  @override
+  String get workspaceExportOriginalsNotYet =>
+      'Empfangene E-Rechnungen können hier noch nicht für einen Export gelesen werden.';
 
   @override
   String workspaceExportUnreadableBookings(int count) {

@@ -245,6 +245,40 @@ void main() {
     expect(pushed, ['/deployment']);
   });
 
+  testWidgets('a real business with an open step is live: the banner says so '
+      'and still names the step', (tester) async {
+    final pushed = await _pump(tester, _status(placesDone: false));
+    expect(find.text('This business is live. Still open:'), findsOneWidget);
+    expect(find.textContaining('go live'), findsOneWidget, reason: 'only the title of the page speaks of going live');
+    expect(find.text('Nothing about your business is public yet.'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('setup-launch-fix-places')));
+    await tester.pumpAndSettle();
+    expect(pushed, ['/editor']);
+  });
+
+  testWidgets('a real business without a step to name says only that it is '
+      'live', (tester) async {
+    await _pump(tester, const SetupStatus());
+    expect(find.text('This business is live.'), findsOneWidget);
+    expect(find.text('Nothing about your business is public yet.'), findsOneWidget);
+    expect(find.textContaining('once everything'), findsNothing);
+  });
+
+  testWidgets('a test business with an open step cannot go live yet, and the '
+      'step is named', (tester) async {
+    await _pump(tester, _status(placesDone: false), testSpace: true);
+    expect(find.text('Cannot go live yet. These steps stop it:'), findsOneWidget);
+    expect(find.byKey(const ValueKey('setup-launch-fix-places')), findsOneWidget);
+    expect(find.textContaining('This business is live'), findsNothing);
+  });
+
+  testWidgets('a test business without a step to name reads what has to be '
+      'done first', (tester) async {
+    await _pump(tester, const SetupStatus(), testSpace: true);
+    expect(find.text('You can go live once everything under “What is ready” is done.'), findsOneWidget);
+    expect(find.text('What is ready'), findsOneWidget);
+  });
+
   testWidgets('a real space that reached every milestone says it is live, '
       'with no Go live button', (tester) async {
     await _pump(tester, _status(placesDone: true));

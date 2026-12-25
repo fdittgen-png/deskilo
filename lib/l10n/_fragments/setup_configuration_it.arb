@@ -1,13 +1,6 @@
 {
-  "setupOverviewTitle": "Stato dello spazio",
   "setupOverviewRemaining": "Attività necessarie rimanenti: {count}",
-  "setupOverviewWaiting": "Questa tappa è in attesa. Le attività indicano chi può sbloccarla.",
   "setupOverviewUnchecked": "Alcune verifiche non sono disponibili. Aggiorni lo stato prima di considerare conclusa la configurazione.",
-  "setupOverviewReady": "Il Suo obiettivo è configurato. Può verificarlo o modificarlo qui in qualsiasi momento.",
-  "setupOverviewChoose": "Scelga ciò che serve al Suo spazio per vedere il piano di configurazione.",
-  "setupOutcomeProgress": "Avanzamento per obiettivo",
-  "setupNextIndependent": "Può svolgere questa attività mentre la tappa precedente è in attesa.",
-  "setupTaskSaved": "Lo stato riflette le impostazioni salvate. Aprire un’attività non la completa.",
   "setupNextNamed": "Successiva: {step}",
   "setupGuidanceTitle": "Indicazioni e verifiche",
   "setupChoicesSummary": "Impostazioni che cambieranno: {count}",
@@ -24,11 +17,6 @@
   "setupChoicesSaving": "Salvataggio…",
   "configureWorkspaceTitle": "Configurare lo spazio",
   "setupAdvancedSettings": "Impostazioni avanzate",
-  "setupStateVerified": "Configurato e verificato",
-  "setupStateMarkedDone": "Configurato, segnato come fatto da Lei",
-  "setupStateEnabled": "Attivato, ancora da configurare",
-  "setupStateNeedsDecision": "Richiede la Sua decisione",
-  "setupTaskBreadcrumb": "{workspace} › Configurare lo spazio › {task}",
   "businessExampleApproveBookings": "Per esempio: qualcuno chiede giovedì alle 10:00 e la responsabile lo conferma.",
   "businessExampleSeveralRoomsOrSites": "Per esempio: un open space e due sale riunioni.",
   "businessExamplePublicPage": "Per esempio: qualcuno della zona trova la Sua pagina e Le scrive.",
@@ -51,9 +39,5 @@
   "businessExampleTracksPurchases": "Per esempio: l’affitto, le pulizie, la macchina del caffè.",
   "businessExampleDoorTablet": "Per esempio: i membri passano il badge su un tablet all'ingresso quando arrivano.",
   "businessExampleOrganised": "Per esempio: una spesa oltre un importo stabilito richiede l’approvazione di due persone.",
-  "setupLevelsApplyFailed": "Non è stato possibile salvare le scelte. Riprovi.",
-  "setupGoalChecks": "{required, plural, one{Questo obiettivo: {ready} controllo su {required} fatto} other{Questo obiettivo: {ready} controlli su {required} fatti}}",
-  "setupAllSteps": "Tutti i passaggi: {done} su {total}",
-  "setupAllStepsNote": "Include i passaggi per dopo",
-  "setupStepPosition": "Passaggio {number} di {total} · {name}"
+  "setupLevelsApplyFailed": "Non è stato possibile salvare le scelte. Riprovi."
 }

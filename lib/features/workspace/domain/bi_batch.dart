@@ -9,9 +9,11 @@
 library;
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import '../../../core/codes/pg_code.dart';
 import 'bi_windowed_figure.dart';
 import 'kpi_classes.dart';
 import 'kpi_contract.dart';
+import 'kpi_not_here.dart';
 import 'kpi_session_sales.dart';
 import 'kpi_sessions.dart';
 
@@ -54,27 +56,28 @@ class BiBatchRequest {
        levelId = null,
        sessions = null;
 
-  /// The five figures of the classes that start in `[from, to)`, in one answer.
+  /// The five figures of the classes that start in `[from, to)`, in one answer. [metricId] is the one of them it is
+  /// asked under: the export of a saved report may only name a figure the report holds.
   const BiBatchRequest.sessions({
     required this.key,
     required DateTime this.from,
     required DateTime this.to,
+    this.metricId = fillRateKpiId,
     SessionKpiQuery query = const SessionKpiQuery(),
-  }) : metricId = fillRateKpiId,
-       sessions = query,
+  }) : sessions = query,
        figure = null,
        levelId = null,
        fromMonth = null,
        toMonth = null;
 
-  /// The three amounts of the classes in `[from, to)`, in one answer per currency.
+  /// The three amounts of the classes in `[from, to)`, in one answer per currency, asked under any one of them.
   const BiBatchRequest.sessionSales({
     required this.key,
     required DateTime this.from,
     required DateTime this.to,
+    this.metricId = sessionsValueKpiId,
     SessionKpiQuery query = const SessionKpiQuery(),
-  }) : metricId = sessionsValueKpiId,
-       sessions = query,
+  }) : sessions = query,
        figure = null,
        levelId = null,
        fromMonth = null,
@@ -211,9 +214,11 @@ class BiBatchEntry {
   );
 
   /// The failure the single-figure read would have thrown.
-  KpiUnavailable toError() => code == incompatibleCode
-      ? const KpiIncompatible()
-      : KpiUnavailable(message ?? code ?? 'unavailable');
+  KpiUnavailable toError() => switch (code) {
+    incompatibleCode => const KpiIncompatible(),
+    PgCode.featureNotSupported => const KpiNotHere(),
+    _ => KpiUnavailable(message ?? code ?? 'unavailable'),
+  };
 
   /// The [code] of an answer about another metric than this client knows.
   static const incompatibleCode = 'incompatible';
@@ -266,7 +271,7 @@ BiBatchEntry biBatchEntryFromJson(
   if (request.sessions != null) {
     return BiBatchEntry.windowed(
       request.key,
-      isSessionSalesKpi(request.metricId) ? sessionSalesFromJson(result.json) : sessionsHeldFromJson(result.json),
+      isSessionSalesKpi(request.metricId) ? sessionSalesAnswerFromJson(result.json) : sessionsHeldFromJson(result.json),
     );
   }
   return request.metricId == 'capacity.seat_utilisation'

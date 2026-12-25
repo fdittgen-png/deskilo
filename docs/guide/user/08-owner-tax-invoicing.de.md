@@ -871,6 +871,8 @@ Sie möchten eine ausgestellte Rechnung in ihrer maschinenlesbaren Form übergeb
 
 Sie verbinden Ihre französische Plattform einmal. Danach kommen die elektronischen Rechnungen Ihrer Lieferanten von selbst in DesKilo an.
 
+<p><img src="images/user-money-einvoice-receive--f.de.jpg" width="280"></p>
+
 **Schritte**
 
 1. Öffnen Sie die [E-Rechnungs-Plattform](app:/einvoice-config) und wählen Sie unter **Kanal** die **Französische zugelassene Plattform (PA)**.
@@ -894,17 +896,21 @@ Sie verbinden Ihre französische Plattform einmal. Danach kommen die elektronisc
 
 Sie finden die elektronischen Rechnungen Ihrer Lieferanten an einem Ort und entscheiden über jede.
 
+<p><img src="images/user-money-einvoice-received--f.de.jpg" width="280"></p>
+
 **Schritte**
 
 1. Öffnen Sie **Empfangene E-Rechnungen** über [Buchhaltung & MwSt](app:/money/accounting) oder tippen Sie in **Was auf Sie wartet** auf die Zeile zu den E-Rechnungen der Lieferanten. Kümmern Sie sich auch um die Verbindungen, heißt die Seite **E-Rechnungs-Plattform** und die Rechnungen stehen unter den Einstellungen.
 2. Sehen Sie unter **Lieferantenrechnungen** nach. Was Ihre Plattform übergeben hat, wird beim Öffnen der Seite gelesen und steht dort als **Zu entscheiden**. Genehmigt oder bezahlt wird dadurch nichts.
-3. Tippen Sie auf **Einer Ausgabe zuordnen**, wenn die Ausgabe schon eingereicht ist, oder auf **Ablehnen** und nennen Sie einen Grund.
-4. Sehen Sie auch unter **Von Ihrer Plattform angekommen** nach: Was dort steht, ist noch nicht unter Ihren Rechnungen, und der Grund steht dabei. Tippen Sie auf **Datei speichern**, um es anzusehen, und auf **Trotzdem ablegen**, wenn die Rechnung doch für Sie ist.
+3. Haben Sie eine Rechnung selbst erhalten, tippen Sie auf **Lieferantenrechnung hinzufügen (XML oder PDF)** oder ziehen Sie die Datei auf die Seite. Eine XML-Datei liest DesKilo sofort; in einem PDF sucht es die mitgelieferten Rechnungsdaten. Danach steht da, ob die Rechnung in Ihrem Eingang ist, schon da war oder beiseitegelegt wurde.
+4. Tippen Sie auf **Einer Ausgabe zuordnen**, wenn die Ausgabe schon eingereicht ist, oder auf **Ablehnen** und nennen Sie einen Grund.
+5. Sehen Sie auch unter **Angekommen, nicht in Ihrem Eingang** nach: Was dort steht, ist noch nicht unter Ihren Rechnungen, und der Grund steht dabei. Tippen Sie auf **Datei speichern**, um es anzusehen, und auf **Trotzdem ablegen**, wenn die Rechnung doch für Sie ist.
 
 **Gut zu wissen**
 
 - Eine Rechnung an ein anderes Unternehmen wird beiseitegelegt, ebenso eine, die schon da ist: derselbe Lieferant, dieselbe Nummer. Sie wartet dort, bis jemand entscheidet.
 - Eine Datei, die sich nicht lesen lässt, bleibt mit ihrem Grund dort: ein PDF ohne Rechnungsdaten, eine beschädigte Datei, Summen, die nicht stimmen. Speichern Sie die Datei und geben Sie die Rechnung von Hand ein.
+- Ein PDF darf höchstens 10 MB groß sein. Fügen Sie dasselbe PDF noch einmal hinzu, wird es nicht zweimal abgelegt.
 - Ihr Lieferant erfährt nicht durch DesKilo, dass Sie eine Rechnung abgelehnt haben. Lehnen Sie sie auch auf Ihrer Plattform ab.
 - Wer die Finanzen sieht, kann diese Seite lesen, ohne sich um die Verbindungen zu kümmern. Zum Ablegen, Zuordnen und Ablehnen braucht es auch die Berechtigung **Ausgaben genehmigen**: Was angekommen ist, wartet, bis jemand mit beiden die Seite öffnet.
 
@@ -1678,7 +1684,7 @@ Sie sehen sich an, wie der Workspace abschneidet.
 **Schritte**
 
 1. Öffnen Sie die [Business-Analysen](app:/bi) oder im Menü **Reporting**.
-2. Wählen Sie die **Zeitraumlänge** (**Monat**, **Quartal**, **Jahr**), einen Vergleich und, wo angeboten, eine Gruppierung.
+2. Wählen Sie die **Zeitraumlänge** (**Woche**, **Monat**, **Quartal**, **Jahr**), einen Vergleich und, wo angeboten, eine Gruppierung.
 3. Lesen Sie die Analysen nach Bereich, etwa **Finanzen** (**Fakturiert**, **Eingenommen**) und **Flächen und Kapazität**.
 4. Speichern Sie unter **Ansichten** eine Ansicht oder tippen Sie auf **Als PDF exportieren**.
 
@@ -1693,6 +1699,33 @@ Sie sehen sich an, wie der Workspace abschneidet.
 - **So wird gezählt** am Ende der Seite öffnet alles Übrige: zuerst, einmal, was die Zahlen gemeinsam haben, dann die eigenen Hinweise jeder Zahl unter ihrem Namen. Das PDF druckt die Hinweise bei jeder Zahl.
 
 **Siehe auch:** [Der Bildschirm Rechnungsstellung](help:user.invoicing.hub)
+
+<!-- anchor: user.invoicing.bi-classes -->
+### Kurse in den Analysen
+
+**Zielgruppe:** Inhaber · Abrechnungsadministrator:in
+
+Sie möchten wissen, wie voll Ihre Kurse waren, was sie eingebracht haben und wie lange jede Lehrkraft unterrichtet hat.
+
+**Schritte**
+
+1. Öffnen Sie die [Business-Analysen](app:/bi) und wählen Sie den Zeitraum. **Woche** reicht von Montag bis Sonntag.
+2. Lesen Sie im Bereich Raum und Kapazität **Auslastung der Kurse**, **Anwesenheit**, **Nicht erschienen**, **Spät abgesagt** und **Bei Beginn noch auf der Warteliste**.
+3. Lesen Sie im Bereich Finanzen **Für Kurse berechnet**, **Für Kurse erhalten** und **Wert der Kurse**.
+4. Tippen Sie auf eine Zahl oder auf **Zeilen dahinter zeigen**, um die Kurse, Belege, Zahlungen oder Plätze zu sehen, aus denen sie besteht. Eine Zeile mit Pfeil öffnet ihren Kurs.
+5. Wählen Sie **Lehrkraft** unter **Gruppieren nach**, um Lehrkräfte zu vergleichen.
+6. Tippen Sie unter **Auslastung der Kurse** auf **Gegebene Stunden je Lehrkraft**, um die Stunden jeder Lehrkraft im Zeitraum zu sehen.
+
+**Gut zu wissen**
+
+- **Wert der Kurse** ist, was die genutzten Plätze gekostet hatten. Das ist keine zweite Einnahme, und es sind keine Kosten abgezogen.
+- Eine Lehrkraft, die einen Anteil erhält, sieht, was der Kurs wert war.
+- Zahlen zu wenigen Kunden werden nicht einzeln gezeigt.
+- Die Stunden zählen vom Anfang bis zum Ende jedes gehaltenen Kurses. Ein Kurs mit zwei Lehrkräften zählt für beide ganz; Termine zählen nicht mit. Die Namen stehen in alphabetischer Reihenfolge.
+- Die Beträge brauchen das Recht, Finanzen zu sehen; Lehrkräfte und ihre Stunden das Recht, persönliche Daten zu sehen.
+- Eine Datei enthält die Zahlen des Zeitraums mit ihren Hinweisen: **Als PDF exportieren** für die Seite, ein gespeicherter Bericht auch als **CSV (Daten)** oder **Arbeitsmappe (XLSX)**. Die Zeilen hinter einer Zahl und die Stunden je Lehrkraft lesen Sie auf der Seite, sie stehen in keiner Datei. Eine Woche lässt sich nicht exportieren.
+
+**Siehe auch:** [Business-Analysen](help:user.invoicing.bi)
 
 <!-- anchor: user.invoicing.bi-costs -->
 ### Kosten, Fälligkeiten und geteilte Kosten in der Analyse

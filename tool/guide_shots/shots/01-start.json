@@ -495,6 +495,30 @@
     }
    ],
    "keepTips": true
+  },
+  {
+   "id": "user-start-guide-goal",
+   "fresh": true,
+   "link": "space=practice&persona=owner&to=/setup",
+   "persona": "owner",
+   "view": "phone",
+   "shows": "the setup guide of a practice at its start: the first goal, its next step and the one after it",
+   "full": false,
+   "steps": [
+    {"wait": 3000}
+   ]
+  },
+  {
+   "id": "user-start-guide-goal--wide",
+   "fresh": true,
+   "link": "space=practice&persona=owner&to=/setup/step/hours",
+   "persona": "owner",
+   "view": "desktop",
+   "shows": "the same guide in a wide window: the list beside the page of a step, here the opening hours",
+   "full": false,
+   "steps": [
+    {"wait": 3000}
+   ]
   }
  ]
 }

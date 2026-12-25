@@ -428,6 +428,7 @@
   "user.invoicing.records-location": "Where the records are kept",
   "user.invoicing.accounting-state": "Stopping new accounting work",
   "user.invoicing.bi": "Business analytics",
+  "user.invoicing.bi-classes": "Classes in the analytics",
   "user.invoicing.bi-costs": "Costs, commitments and shared costs in the analytics",
   "user.advanced.overview": "Advanced",
   "user.advanced.environments": "A space has two sides",

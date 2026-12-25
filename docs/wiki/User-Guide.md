@@ -349,7 +349,7 @@ Read the name, the place, the kind, your answer about VAT, the plan, and what **
 
 You do not have a code but you would like to find a space near you. Spaces that publish a page appear in a public directory.
 
-<p><img src="images/user-start-find.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-find.en.b13625c10.jpg" width="280"></p>
 
 **Steps**
 
@@ -630,20 +630,41 @@ You open a space and are not sure what to do first. The **Get started** card nam
 
 **Audience:** Owner
 
-Configure your business directly in DesKilo. The setup guide adapts to the business kind, selected features and saved settings.
+The setup guide leads your business to its first goal: the first invoice, the first booking or the first membership fee. At most two steps stand before it. Everything else can wait.
+
+<p><img src="images/user-start-guide-goal.en.b52c27427.jpg" width="280"></p>
+
+<p><img src="images/user-start-guide-goal--wide.en.b52c27427.jpg" width="560"></p>
 
 **Steps**
 
-1. Create or open your workspace in the app.
-2. Open the setup guide from the workspace menu.
-3. Choose the relevant business goal and review the required tasks.
-4. Follow the recommended action to configure the relevant settings and save them.
-5. Review readiness and resolve blocked or unverified tasks before starting real operations.
+1. Create or open your business in the app.
+2. Open **Workspace setup** > **Configure workspace**. The heading names your first goal, and under it stands how far you are: "0 of 2 done".
+3. The next step stands on a card. Tap **Continue**, fill in the page and save.
+4. Where the card shows **Usual values**, the app has chosen what most businesses of your kind take. Tap **Keep** to say yes, or **Change** to set your own.
+5. Do the other step of the goal. The line now says "1 of 2 done".
+6. When the card says **Everything is ready**, tap its button: it opens a new invoice, the calendar, the plan or the fees.
+
+*The first goal of each kind of business*
+
+| Kind of business | First goal | Its steps |
+|---|---|---|
+| **Coworking space** | Take the first booking | **Places on the plan** · **Prices and plans** |
+| **Studio** | Take the first booking | **Classes and appointments** · **Weekly timetable** |
+| **Practice** · **Salon** | Take the first booking | **Classes and appointments** · **Teachers and their hours** |
+| **Shop** · **Freelancer** · **Service business** | Send your first invoice | **Legal identity** · **How you get paid** |
+| **Association** | Charge the first membership fee | **Prices and plans** · **Invite members** |
 
 **Good to know**
 
-- Progress reflects saved configuration, not merely visiting a task.
-- Tasks depend on the business kind, enabled processes and permissions.
+- A step that waits for another one says which. If a function is off, its steps fall away and the next goal that fits your business takes its place.
+- **Later** holds the steps that can wait, **Done** the ones that are finished. Both are folded; the number behind the name says how many there are.
+- After **Keep**, **Undo** takes your yes back until you close the app.
+- Once the goal is reached, the heading goes. The steps under **Later** stay for whenever you need them.
+- Opening a step does not finish it. What you save does.
+- Below the list, **What your business does** changes the functions you use, and **Check and go live** shows what is ready, what is still open and what is public. **Advanced settings** is folded under them.
+- On a phone, a bar at the foot leads back to the guide and on to the next step. In a wide window, the list stays beside the page of the step.
+- When you choose the country, in **Name, country and time zone** or for a further business, one sentence says whether invoices, e-invoices and the VAT return are ready there. **More** opens the details.
 - The online Setup Guide is documentation, not a separate configuration form.
 
 **See also:** [Create a workspace](#create-a-workspace) · [Import the space (XML)](#import-the-space-xml)
@@ -1782,7 +1803,7 @@ You want to know what alerts you, and to switch alerts off on this device if you
 
 You want to find workspaces that publish themselves, and write to their hosts.
 
-<p><img src="images/user-collaborate-discover.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-discover.en.b52c27427.jpg" width="280"></p>
 
 **Steps**
 
@@ -6882,6 +6903,7 @@ You want your figures in a spreadsheet for your own analysis.
 **Good to know**
 
 - It arrives as one ZIP: a workbook with a tab for bookings, payments, invoices, members and the floor plan, a manifest that counts the rows, and the space's stored files.
+- The original of every e-invoice you received is in the folder **e-invoices-received** of the ZIP, unchanged, as XML or PDF. If one could not be read, the file **manifest.json** names it and says why.
 - It needs the **Data export (Excel)** feature and the permission to export data. It is an export only: nothing reads it back.
 
 **See also:** [Export the space (XML)](#export-the-space-xml)
@@ -8277,7 +8299,7 @@ You want every approved supplier bill to count in the VAT return. DesKilo leaves
 
 You tell DesKilo where to post your invoices as machine-readable files.
 
-<p><img src="images/user-money-einvoice-overview--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-overview--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8302,7 +8324,7 @@ You tell DesKilo where to post your invoices as machine-readable files.
 
 The address at which your platform receives invoices.
 
-<p><img src="images/user-money-einvoice-endpoint--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-endpoint--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8323,7 +8345,7 @@ The address at which your platform receives invoices.
 
 The secret that proves to the platform that the upload is yours.
 
-<p><img src="images/user-money-einvoice-token--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-token--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8345,7 +8367,7 @@ The secret that proves to the platform that the upload is yours.
 
 The name of the header that carries the token.
 
-<p><img src="images/user-money-einvoice-auth-header--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-auth-header--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8366,7 +8388,7 @@ The name of the header that carries the token.
 
 The name of the form field that carries the invoice file.
 
-<p><img src="images/user-money-einvoice-file-field--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-file-field--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8387,7 +8409,7 @@ The name of the form field that carries the invoice file.
 
 Your customer may receive its invoices elsewhere than a government platform: its own Peppol access point, portal or agreed upload service.
 
-<p><img src="images/user-money-einvoice-customer-delivery--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-customer-delivery--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8408,7 +8430,7 @@ Your customer may receive its invoices elsewhere than a government platform: its
 
 You want to rehearse before sending real invoices.
 
-<p><img src="images/user-money-einvoice-uat--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-uat--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8430,7 +8452,7 @@ You want to rehearse before sending real invoices.
 
 A second test endpoint, for development.
 
-<p><img src="images/user-money-einvoice-dev--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-dev--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8473,6 +8495,8 @@ You want to hand an issued invoice over in its machine-readable form.
 
 You connect your French platform once. From then on your suppliers' electronic invoices arrive in DesKilo by themselves.
 
+<p><img src="images/user-money-einvoice-receive--f.en.bf4131303.jpg" width="280"></p>
+
 **Steps**
 
 1. Open [E-invoicing platform](https://fdittgen-png.github.io/deskilo/#/einvoice-config) and choose **French accredited platform (PA)** under **Channel**.
@@ -8496,17 +8520,21 @@ You connect your French platform once. From then on your suppliers' electronic i
 
 You find the electronic invoices of your suppliers in one place and decide about each of them.
 
+<p><img src="images/user-money-einvoice-received--f.en.bf4131303.jpg" width="280"></p>
+
 **Steps**
 
 1. Open **Received e-invoices** from [Accounting & VAT](https://fdittgen-png.github.io/deskilo/#/money/accounting), or tap the line about supplier e-invoices in **What needs you**. If you also look after the connections, the page is called **E-invoicing platform** and the invoices stand below the settings.
 2. Look under **Supplier invoices**. What your platform handed over is read while the page opens and stands there as **To decide**. Nothing is approved or paid by that.
-3. Tap **Match to an expense** if the expense was filed already, or **Reject** and give a reason.
-4. Look under **Arrived from your platform** too: what stands there is not among your invoices yet, and says why. Tap **Save the file** to look at it, and **File it all the same** if it is yours after all.
+3. To add an invoice you received yourself, tap **Add a supplier invoice (XML or PDF)**, or drop the file on the page. DesKilo reads an XML file at once; in a PDF it looks for the invoice data that comes with it. It then says whether the invoice is in your inbox, was there already, or was set aside.
+4. Tap **Match to an expense** if the expense was filed already, or **Reject** and give a reason.
+5. Look under **Arrived, not in your inbox** too: what stands there is not among your invoices yet, and says why. Tap **Save the file** to look at it, and **File it all the same** if it is yours after all.
 
 **Good to know**
 
 - An invoice addressed to another company is set aside, and so is one that is already here: the same supplier, the same number. It waits there until a person decides.
 - A file that cannot be read stays there with its reason: a PDF without invoice data, a damaged file, totals that do not add up. Save the file and enter the invoice by hand.
+- A PDF may be 10 MB at the most. If you add the same PDF again, it is not stored twice.
 - Your supplier does not learn from DesKilo that you rejected an invoice. Refuse it on your platform too.
 - Whoever sees the finances can read this page without looking after the connections. Filing, matching and rejecting also needs the permission **Approve expenses**: what arrived waits until someone who has both opens the page.
 
@@ -9280,7 +9308,7 @@ You look at how the workspace performs.
 **Steps**
 
 1. Open [Business analytics](https://fdittgen-png.github.io/deskilo/#/bi), or **Reporting** in the menu.
-2. Choose **Period length** (**Month**, **Quarter**, **Year**), a comparison, and a grouping where offered.
+2. Choose **Period length** (**Week**, **Month**, **Quarter**, **Year**), a comparison, and a grouping where offered.
 3. Read the analyses by area, such as **Finance** (**Invoiced**, **Collected**) and **Space and capacity**.
 4. Save a view under **Views**, or tap **Export as PDF**.
 
@@ -9295,6 +9323,33 @@ You look at how the workspace performs.
 - **How this is counted**, at the end of the page, opens everything else: what the figures share first, once, then each figure's own notes under its name. The PDF prints the notes with each figure.
 
 **See also:** [The Invoicing screen](#the-invoicing-screen)
+
+<!-- anchor: user.invoicing.bi-classes -->
+### Classes in the analytics
+
+**Audience:** Owner · Billing administrator
+
+You want to know how full your classes were, what they brought in and how long each teacher taught.
+
+**Steps**
+
+1. Open [Business analytics](https://fdittgen-png.github.io/deskilo/#/bi) and choose the period. **Week** shows Monday to Sunday.
+2. Under **Space and capacity**, read **How full the classes were**, **Who came**, **Did not come**, **Cancelled late** and **Still waiting at the start**.
+3. Under **Finance**, read **Invoiced for classes**, **Received for classes** and **Worth of the classes**.
+4. Tap a figure, or **Show the rows behind it**, to see the classes, documents, payments or places it is made of. A row with an arrow opens its class.
+5. Choose **Teacher** under **Group by** to compare teachers.
+6. Under **How full the classes were**, tap **Hours given per teacher** for the hours of each teacher in the period.
+
+**Good to know**
+
+- **Worth of the classes** is what the places people used had cost. It is not a second income, and no costs are taken off.
+- A teacher paid by share sees what the class was worth.
+- Figures of a few customers are not shown one by one.
+- The hours run from the start to the end of each class held. A class with two teachers counts its whole time for both; appointments are not counted. Names stand in alphabetical order.
+- The amounts need the right to see finances; teachers and their hours need the right to see personal data.
+- A file holds the figures of the period with their notes: **Export as PDF** for the page, and a saved report also as **CSV (data)** or **Workbook (XLSX)**. The rows behind a figure and the hours per teacher are read on the page and are in no file. A week cannot be exported.
+
+**See also:** [Business analytics](#business-analytics)
 
 <!-- anchor: user.invoicing.bi-costs -->
 ### Costs, commitments and shared costs in the analytics

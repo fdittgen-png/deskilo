@@ -386,6 +386,7 @@ const Set<String> demoOverriddenProviders = {
   'workspaceFieldsRepositoryProvider',
   'workspaceRolesRepositoryProvider',
   'kpiRepositoryProvider',
+  'sessionRowsRepositoryProvider', // the rows behind the figures of the classes
   'biViewRepositoryProvider', // #1923 C
   'financeKpiRepositoryProvider', // #1924
   'recordedPaymentsRepositoryProvider', // #2578

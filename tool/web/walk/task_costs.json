@@ -1,4 +1,22 @@
 {
+  "start": {
+    "I give yoga classes.": {
+      "aim": { "typed": 3, "chosen": 1, "pressed": 3 },
+      "steps": {
+        "opens the next step of the guide": { "pressed": 1, "pages": 1 },
+        "offers \"Yin yoga\" as a class": { "typed": 4, "chosen": 1, "pressed": 2, "sheets": 1 },
+        "comes back to the guide": { "pressed": 1, "pages": 1 }
+      }
+    },
+    "Mila teaches them.": {
+      "aim": { "typed": 1, "pressed": 3 },
+      "steps": {
+        "opens the next step of the guide": { "pressed": 1, "pages": 1 },
+        "adds the teacher \"Mila Soler\"": { "typed": 1, "pressed": 3, "sheets": 1 },
+        "comes back to the guide": { "pressed": 1, "pages": 1 }
+      }
+    }
+  },
   "trade": {
     "I bought these three items from them.": {
       "aim": { "typed": 3, "chosen": 4 },

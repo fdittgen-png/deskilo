@@ -30,7 +30,11 @@ class BiRows extends StatelessWidget {
     required this.change,
     this.comparedLabel,
     this.groupHeader,
+    this.openOf,
   });
+
+  /// What a row opens; null for a row, or a figure, that opens nothing.
+  final VoidCallback? Function(BiRow row)? openOf;
 
   /// The groups, then the total, in display order.
   final List<BiRow> rows;
@@ -79,10 +83,7 @@ class BiRows extends StatelessWidget {
           for (final row in rows)
             TableRow(
               children: [
-                cell([_biRowLabel(row, l10n),
-                  biQualityLabel(row.current.quality, l10n)]
-                  .where((s) => s.isNotEmpty).join(' · '),
-                  style: row.isTotal ? bold : null),
+                _named(row, cell, l10n, row.isTotal ? bold : null),
                 cell(
                   format(row.current.value(aggregation)),
                   key: ValueKey('bi-table-${row.key}'),
@@ -99,6 +100,47 @@ class BiRows extends StatelessWidget {
     );
   }
 
+  /// The name of [row] with what qualifies it, made by [cell]; underlined and a button where the row opens something.
+  Widget _named(
+    BiRow row,
+    Widget Function(String text, {Key? key, TextStyle? style}) cell,
+    AppLocalizations l10n,
+    TextStyle? style,
+  ) {
+    final name = [
+      _biRowLabel(row, l10n),
+      biQualityLabel(row.current.quality, l10n),
+    ].where((s) => s.isNotEmpty).join(' · ');
+    final open = openOf?.call(row);
+    if (open == null) return cell(name, style: style);
+    return InkWell(
+      key: ValueKey('bi-row-open-${row.key}'),
+      onTap: open,
+      child: Semantics(
+        button: true,
+        child: cell(name, style: (style ?? const TextStyle()).copyWith(decoration: TextDecoration.underline)),
+      ),
+    );
+  }
+
+  /// The bars of [row], drawn as [child]: a full touch target where the row opens something.
+  Widget _opening(BiRow row, Widget child) {
+    final open = openOf?.call(row);
+    final spaced = Padding(padding: const EdgeInsets.only(bottom: AppSpacing.sm), child: child);
+    return open == null
+        ? spaced
+        : InkWell(
+            key: ValueKey('bi-row-open-${row.key}'),
+            onTap: open,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: kMinInteractiveDimension),
+              child: spaced,
+            ),
+          );
+  }
+
+  /// The rows as bars, each with its value in words. A row opens what it opens in the table: by a press on its words or
+  /// its bar, by the keyboard and by a screen reader.
   Widget _chart(BuildContext context) {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
@@ -134,11 +176,15 @@ class BiRows extends StatelessWidget {
                 '$comparedLabel ${format(row.compared?.value(aggregation))}',
                 change(row),
               ],
-            ].join(', '),
+            ].where((s) => s.isNotEmpty).join(', '),
+            button: openOf?.call(row) == null ? null : true,
+            // the words above stand for what is drawn, so the press is given here too
+            // recorder-key-exempt: the semantics of the row; its InkWell below carries the key
+            onTap: openOf?.call(row),
             excludeSemantics: true,
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-              child: Column(
+            child: _opening(
+              row,
+              Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Text first: the value never depends on colour alone.
@@ -149,6 +195,7 @@ class BiRows extends StatelessWidget {
                               '${format(row.compared?.value(aggregation))} '
                               '(${change(row)})'}',
                     key: ValueKey('bi-chart-${row.key}'),
+                    style: openOf?.call(row) == null ? null : const TextStyle(decoration: TextDecoration.underline),
                   ),
                   if (biQualityLabel(row.current.quality, l10n).isNotEmpty)
                     Text(biQualityLabel(row.current.quality, l10n)),

@@ -115,5 +115,20 @@
   "biFinanceLastChange": "Dernière modification de la source : {date}",
   "biFinanceComputed": "Calculé le {date}",
   "biIncompatible": "Le serveur définit désormais cet indicateur autrement que ne le connaît cette version de l'application : mettez l'application à jour pour le voir.",
-  "biViewCardsIncompatible": "{count, plural, one{{count} analyse de cette vue a été enregistrée quand son indicateur avait un autre sens ; elle est omise plutôt que montrées avec un autre sens.} other{{count} analyses de cette vue ont été enregistrées quand leur indicateur avait un autre sens ; elles sont omises plutôt que montrées avec un autre sens.}}"
+  "biViewCardsIncompatible": "{count, plural, one{{count} analyse de cette vue a été enregistrée quand son indicateur avait un autre sens ; elle est omise plutôt que montrées avec un autre sens.} other{{count} analyses de cette vue ont été enregistrées quand leur indicateur avait un autre sens ; elles sont omises plutôt que montrées avec un autre sens.}}",
+  "biWeek": "Semaine {week}, {year} ({from} – {to})",
+  "biNoSameWeek": "L'année précédente n'a pas de semaine 53 : il n'y a pas de même semaine à comparer.",
+  "biPrintLeftOutWeek": "pas dans cet export : ce chiffre n’existe pas pour une semaine. Choisissez un mois, un trimestre ou une année.",
+  "biPrintLeftOutGrouped": "pas dans cet export : un chiffre par groupes ne peut pas encore être exporté",
+  "biExportNotGrouped": "Pas dans cet export : le regroupement par « {dimension} ». Il ne contient que les totaux.",
+  "biExportScopeUnnamed": "comme choisi dans le rapport",
+  "biExportFailedWeek": "Une semaine ne peut pas être exportée. Choisissez un mois, un trimestre ou une année.",
+  "biReportWeekNotKept": "Un rapport couvre un mois, un trimestre ou une année, pas une semaine. Choisissez une autre durée ou enregistrez une vue.",
+  "biFilterClasses": "Filtrer les cours",
+  "biFilterApply": "Appliquer le filtre",
+  "biFilterChooseValue": "Choisissez ce que le filtre montre.",
+  "biFilterWhere": "Où il s’applique",
+  "biFilterBy": "Filtrer par",
+  "biFilterOneAtATime": "Plusieurs filtres sur les cours se rencontrent ici, et ce chiffre n’en suit qu’un à la fois. Retirez-en un pour le voir.",
+  "biFilterNotReached": "Un filtre du rapport ne restreint pas ce chiffre."
 }

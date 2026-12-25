@@ -8,6 +8,8 @@
 // the bar with the space's name and a button, in the light and the dark
 // theme the colour derives, redrawn as the owner picks. A colour typed or
 // picked and not saved is kept as the step's draft on the server (#2869).
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -15,6 +17,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/theme.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
@@ -72,6 +75,7 @@ class _SetupLookStepState extends ConsumerState<SetupLookStep> {
     final l10n = context.l10n;
     _busy.value = true;
     ColourOutcome? outcome;
+    final saves = SavedTables(ref, const ['workspaces']);
     final ok = await runGuarded(
       context,
       domain: 'workspace',
@@ -86,11 +90,11 @@ class _SetupLookStepState extends ConsumerState<SetupLookStep> {
     if (!ok) return;
     switch (outcome) {
       case ColourApplied(:final hex):
-        ref.invalidate(myWorkspacesProvider);
+        unawaited(saves.refresh());
         AppSnack.success(context, l10n.coloursApplied(hex));
         await _draft.applied();
       case ColourReset():
-        ref.invalidate(myWorkspacesProvider);
+        unawaited(saves.refresh());
         AppSnack.success(context, l10n.coloursResetDone);
         await _draft.applied();
       case ColourMalformed(:final text):
