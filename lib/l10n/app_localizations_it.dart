@@ -19617,6 +19617,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get exportSheetNameInvoiceLines => 'Righe di fattura';
 
   @override
+  String get exportSheetNameInvoiceLinkDeliveries =>
+      'Consegne ai clienti collegati';
+
+  @override
   String get exportSheetNameInvoiceMatches => 'Saldo delle fatture';
 
   @override

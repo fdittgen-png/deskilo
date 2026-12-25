@@ -26177,6 +26177,10 @@
   "@exportSheetNameInvoiceLines": {
     "description": "#3485 exportSheetName: the label for case 'invoice_lines'."
   },
+  "exportSheetNameInvoiceLinkDeliveries": "Delivered to linked customers",
+  "@exportSheetNameInvoiceLinkDeliveries": {
+    "description": "exportSheetName: the label for case 'invoice_link_deliveries', which invoices reached a linked customer."
+  },
   "exportSheetNameInvoiceMatches": "Invoice settlements",
   "@exportSheetNameInvoiceMatches": {
     "description": "#3485 exportSheetName: the label for case 'invoice_matches'."

@@ -12797,6 +12797,7 @@ Map<String, _Getter> _part20() => {
   'exportColumnNameFeature': (l) => l.exportColumnNameFeature,
   'exportColumnNameResourceKind': (l) => l.exportColumnNameResourceKind,
   'exportSheetNameBookAccounts': (l) => l.exportSheetNameBookAccounts,
+  'exportSheetNameInvoiceLinkDeliveries': (l) => l.exportSheetNameInvoiceLinkDeliveries,
   'exportSheetNamePurchaseDocuments': (l) => l.exportSheetNamePurchaseDocuments,
   'exportSheetNameRightsRequests': (l) => l.exportSheetNameRightsRequests,
   'exportValueNameConfirmed': (l) => l.exportValueNameConfirmed,

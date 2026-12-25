@@ -10515,6 +10515,7 @@
   "exportSheetNameGuestParticipations": "Visites d'invités",
   "exportSheetNameInvoiceDunningHolds": "Relances suspendues",
   "exportSheetNameInvoiceLines": "Lignes de facture",
+  "exportSheetNameInvoiceLinkDeliveries": "Remises aux clients liés",
   "exportSheetNameInvoiceMatches": "Règlements des factures",
   "exportSheetNameInvoiceReminders": "Relances",
   "exportSheetNameLeaseSettlements": "Régularisations du bail",

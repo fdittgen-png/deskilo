@@ -19449,6 +19449,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportSheetNameInvoiceLines => 'Invoice lines';
 
   @override
+  String get exportSheetNameInvoiceLinkDeliveries =>
+      'Delivered to linked customers';
+
+  @override
   String get exportSheetNameInvoiceMatches => 'Invoice settlements';
 
   @override

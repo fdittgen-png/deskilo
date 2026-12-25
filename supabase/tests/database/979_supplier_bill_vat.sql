@@ -3,10 +3,10 @@
 -- A two bills by the commands, 444.00 + 256.00; B 20.00 against 68.00; C a share of 50 %; D a credit note on goods;
 -- E a service paid in two parts; F a bill approved after its quarter was filed; G what an expense carries; H the date;
 -- I the tax stated later; J what is left out; K another currency; L the numbers of the parts; M credit notes on services;
--- Q a bill and a credit note typed without a rate.
+-- Q a bill and a credit note typed without a rate; R an invoice a linked business delivered, taken over with its lines.
 -- After each case the books and the return hold the same deductible tax.
 begin;
-select plan(87);
+select plan(90);
 
 insert into auth.users(id,instance_id,aud,role,email,encrypted_password,email_confirmed_at,created_at,updated_at)
 select ('00000000-0000-4000-8000-000000544'||s)::uuid,'00000000-0000-0000-0000-000000000000','authenticated','authenticated',s||'@billvat.test','',now(),now(),now()
@@ -394,6 +394,36 @@ select is((select string_agg(p ->> 'id', ',' order by p ->> 'id')
   (select string_agg(p ->> 'document_id', ',' order by p ->> 'document_id')
      from jsonb_array_elements(public.compute_postings(pg_temp.w(), '00000000-0000-4000-8000-0000005440d1', '2022-01-01', '2022-12-31') -> 'postings') p
     where p ->> 'kind' in ('supplier_bill', 'supplier_credit_note', 'member_receipt')), 'Q: the ledger and the books of an export name the same documents');
+
+-- R. Goods of 2,664.00 with VAT 444.00 are invoiced by a linked business, taken over with the lines as delivered, and approved.
+do $r$ declare v_entry jsonb; v jsonb; begin
+  update public.workspaces set feature_flags = '{"moneyTab":true,"invoicing":true,"billingCustomers":true}' where id = '00000000-0000-4000-8000-0000005440b2';
+  insert into public.members (id, workspace_id, status) values ('00000000-0000-4000-8000-0000005440c9', '00000000-0000-4000-8000-0000005440b2', 'customer');
+  insert into public.billing_party_links (workspace_id, member_id, target_workspace_id, state, request_id, requested_by, decided_at)
+  values ('00000000-0000-4000-8000-0000005440b2', '00000000-0000-4000-8000-0000005440c9', pg_temp.w(), 'confirmed', gen_random_uuid(), '00000000-0000-4000-8000-0000005440c4', now());
+  insert into public.party_links (workspace_id, subject_kind, supplier_id, target_workspace_id, state, request_id, requested_by, decided_at)
+  values (pg_temp.w(), 'supplier', '00000000-0000-4000-8000-0000005440f1', '00000000-0000-4000-8000-0000005440b2', 'confirmed', gen_random_uuid(), '00000000-0000-4000-8000-0000005440c1', now());
+  insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name, workspace_name, issuer_name, signature,
+                               kind, period, issued_at, due_on, service_date, vat_totals, parties, source)
+  values ('00000000-0000-4000-8000-0000005440e9', '00000000-0000-4000-8000-0000005440b2', '00000000-0000-4000-8000-0000005440c9', '00000000-0000-4000-8000-0000005440c4', 'R1', 't',
+          '[{"kind": "service", "label": "Desks", "quantity": 1, "amount_cents": 266400, "vat_percent": 20, "supply": "goods"}]', 266400, 'EUR', 'Numa', 'Other', 'O', 'sig', 'full', null, '2025-11-05 12:00+01', '2025-12-05', '2025-11-05',
+          '[{"percent": 20, "gross_cents": 266400, "net_cents": 222000, "vat_cents": 44400}]', '{"seller": {"name": "Other", "country": "FR"}}', 'standalone');
+  perform pg_temp.me(4), public.deliver_linked_invoice_v1('00000000-0000-4000-8000-0000005440e9', gen_random_uuid());
+  perform pg_temp.me(1);
+  v_entry := public.einvoice_inbox_entry_v1((select i.id from public.einvoice_inbox i where i.workspace_id = pg_temp.w() and i.invoice_number = 'R1'));
+  v := public.take_over_einvoice_v1(pg_temp.w(), (v_entry ->> 'id')::uuid, jsonb_build_object('original_reference', v_entry ->> 'invoice_number', 'original_date', v_entry ->> 'issue_date',
+    'lines', (select jsonb_agg(jsonb_build_object('description', l ->> 'text', 'gross_cents', (l ->> 'net_cents')::int + (l ->> 'tax_cents')::int, 'net_cents', l -> 'net_cents',
+      'tax_cents', l -> 'tax_cents', 'tax_rate_percent', l -> 'vat_percent', 'recoverable_tax_cents', l -> 'tax_cents', 'is_service', l ->> 'supply' = 'service', 'recognition_kind', 'operating'))
+      from jsonb_array_elements(v_entry -> 'lines') l)), gen_random_uuid());
+  insert into kept values ('r', (v ->> 'purchase_id')::uuid);
+  perform public.submit_purchase_v1(pg_temp.w(), pg_temp.k('r'), 1, gen_random_uuid());
+end $r$;
+select set_config('t.r', (select sum(vat_cents) from public.compute_vat_return(pg_temp.w(), '2025-10-01', '2025-12-31') where direction = 'input')::text, true);
+select is(pg_temp.both('2025-10-01', '2025-12-31'), '0 0', 'R: a delivered invoice that is a draft or waits for approval gives nothing yet');
+do $r$ begin perform pg_temp.me(3), public.decide_purchase_v1(pg_temp.w(), pg_temp.k('r'), 1, true, '', gen_random_uuid()); perform pg_temp.me(1); end $r$;
+select is((select sum(vat_cents)::bigint from public.compute_vat_return(pg_temp.w(), '2025-10-01', '2025-12-31') where direction = 'input') - current_setting('t.r')::bigint, 44400::bigint,
+  'R: with the approval the return has 444.00 more to deduct');
+select is(pg_temp.both('2025-10-01', '2025-12-31'), '44400 44400', 'R: the books hold the same');
 
 -- N. The internal readings answer nobody directly.
 select is((select count(*)::int from unnest(array['purchase_settlements', 'purchase_tax_country', 'purchase_tax_lines', 'purchase_tax_points', 'invoice_payment_numbers', 'purchase_tax_off_rate', 'purchase_check_rates', 'vat_input_amounts']) n

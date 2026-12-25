@@ -29971,6 +29971,12 @@ abstract class AppLocalizations {
   /// **'Invoice lines'**
   String get exportSheetNameInvoiceLines;
 
+  /// exportSheetName: the label for case 'invoice_link_deliveries', which invoices reached a linked customer.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered to linked customers'**
+  String get exportSheetNameInvoiceLinkDeliveries;
+
   /// #3485 exportSheetName: the label for case 'invoice_matches'.
   ///
   /// In en, this message translates to:
