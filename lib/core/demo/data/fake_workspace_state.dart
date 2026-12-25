@@ -252,15 +252,15 @@ abstract class FakeWorkspaceState {
                 <String, Object?>{
                   'name': 'Desk 1', 'x': 2, 'y': 2, 'w': 14, 'h': 8,
                   'seats': <Object?>[
-                    <String, Object?>{'x': 4, 'y': 4, 'orientation': 'n'},
-                    <String, Object?>{'x': 12, 'y': 4, 'orientation': 'n'},
+                    <String, Object?>{'x': 3, 'y': 4, 'orientation': 'n'},
+                    <String, Object?>{'x': 9, 'y': 4, 'orientation': 'n'},
                   ],
                 },
                 <String, Object?>{
                   'name': 'Desk 2', 'x': 22, 'y': 2, 'w': 14, 'h': 8,
                   'seats': <Object?>[
-                    <String, Object?>{'x': 24, 'y': 4, 'orientation': 'n'},
-                    <String, Object?>{'x': 32, 'y': 4, 'orientation': 'n'},
+                    <String, Object?>{'x': 23, 'y': 4, 'orientation': 'n'},
+                    <String, Object?>{'x': 29, 'y': 4, 'orientation': 'n'},
                   ],
                 },
               ],
@@ -276,15 +276,15 @@ abstract class FakeWorkspaceState {
                 <String, Object?>{
                   'name': 'Desk 3', 'x': 2, 'y': 2, 'w': 14, 'h': 8,
                   'seats': <Object?>[
-                    <String, Object?>{'x': 4, 'y': 4, 'orientation': 'n'},
-                    <String, Object?>{'x': 12, 'y': 4, 'orientation': 'n'},
+                    <String, Object?>{'x': 3, 'y': 4, 'orientation': 'n'},
+                    <String, Object?>{'x': 9, 'y': 4, 'orientation': 'n'},
                   ],
                 },
                 <String, Object?>{
                   'name': 'Desk 4', 'x': 22, 'y': 2, 'w': 14, 'h': 8,
                   'seats': <Object?>[
-                    <String, Object?>{'x': 24, 'y': 4, 'orientation': 'n'},
-                    <String, Object?>{'x': 32, 'y': 4, 'orientation': 'n'},
+                    <String, Object?>{'x': 23, 'y': 4, 'orientation': 'n'},
+                    <String, Object?>{'x': 29, 'y': 4, 'orientation': 'n'},
                   ],
                 },
               ],

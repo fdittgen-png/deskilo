@@ -56,15 +56,19 @@ void main() {
       final insert = RegExp(
           "insert into public\\.workspace_templates[^;]*?'$key'[^;]*?\\\$tpl\\\$(.*?)\\\$tpl\\\$",
           dotAll: true);
+      // The insert states the plan, and so may a later update of the plan alone.
+      final stated = RegExp(
+          "(?:insert into|update) public\\.workspace_templates[^;]*?'$key'[^;]*?\\\$tpl\\\$(.*?)\\\$tpl\\\$",
+          dotAll: true);
       final latest = migrations.lastWhere(
           (f) => insert.hasMatch(f.readAsStringSync()),
           orElse: () => fail('$key: no migration inserts this builtin'));
-      final text = latest.readAsStringSync();
-      final plan = jsonDecode(insert.firstMatch(text)!.group(1)!);
-      final name = latest.path.split('/').last;
-      expect(plan, b['floor_plan'],
-          reason: '$key: supabase/templates/$key.json and $name carry '
+      final planned = migrations.lastWhere((f) => stated.hasMatch(f.readAsStringSync()));
+      expect(jsonDecode(stated.firstMatch(planned.readAsStringSync())!.group(1)!), b['floor_plan'],
+          reason: '$key: supabase/templates/$key.json and ${planned.path.split('/').last} carry '
               'different floor plans');
+      final text = latest.readAsStringSync();
+      final name = latest.path.split('/').last;
       // A builtin with configuration carries it in the same insert.
       final cfg = RegExp(
               "insert into public\\.workspace_templates[^;]*?'$key'[^;]*?\\\$cfg\\\$(.*?)\\\$cfg\\\$",
@@ -171,6 +175,37 @@ void main() {
       expect(problems, contains('fixture: fee bands 30–60 and 50–100 overlap'));
       expect(problems, contains('fixture: fee band price -1 is not a non-negative integer'));
       expect(problems, contains('fixture: working hours 780 / 420 / 1140 are not in order'));
+    });
+
+    test('a seat over the edge of its desk, two seats on the same cells, a desk outside its room', () {
+      Map<String, Object?> desk(String name, int x, List<(String, int)> seats) => {
+        'name': name, 'x': x, 'y': 2, 'w': 14, 'h': 8,
+        'seats': [
+          for (final (seat, x) in seats) {'name': seat, 'x': x, 'y': 4, 'orientation': 'n'},
+        ],
+      };
+      final t = base()
+        ..['floor_plan'] = <Object?>[
+          {
+            'name': 'Ground floor',
+            'offices': [
+              {
+                'name': 'Room', 'x': 0, 'y': 0, 'w': 40, 'h': 24,
+                'desks': [
+                  desk('Desk 1', 2, [('A1', 4), ('A2', 12)]),
+                  desk('Desk 2', 17, [('B1', 18), ('B2', 20)]),
+                  desk('Desk 3', 32, const []),
+                ],
+              },
+            ],
+          },
+        ];
+      expect(checkTemplate(t, rules), [
+        'fixture: plan Ground floor: desk "Desk 3" stands outside its room',
+        'fixture: plan Ground floor: seat "A2" stands outside its desk',
+        'fixture: plan Ground floor: seat "B1" stands on another one',
+        'fixture: plan Ground floor: seat "B2" stands on another one',
+      ]);
     });
 
     test('a holidays marker that is not one', () {

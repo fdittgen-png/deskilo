@@ -3,7 +3,7 @@
 -- answers, the place in VAT and the default rate. Whatever is refused leaves nothing behind, and the same request again
 -- answers with the same business and writes nothing. Rolled back.
 begin;
-select plan(32);
+select plan(33);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009931' || lpad(n::text, 4, '0'))::uuid;
@@ -111,5 +111,13 @@ select is((select answer -> 'left_off' from made where name = 'shop'), '["counte
 select is(pg_temp.creates(4, 42, pg_temp.kind('shop'), null, 'PT', false) -> 'left_off', '["counterReceipts", "counterTillSessions"]'::jsonb, 'and again when the request is sent again');
 select is((select string_agg(concat_ws(' ', public.feature_raw(w.feature_flags, 'counterReceipts'), w.vat_regime_confirmed_at is null, public.setting_value(w.id, 'business.shop_type') #>> '{}'), ',')
              from public.workspaces w where w.created_by = pg_temp.u(4)), 'f t bakery', 'the till is off, the type of shop is kept, VAT was not asked');
+
+-- ── the plans the app ships ──
+select is((select bool_and((s.value ->> 'x')::int >= (d.value ->> 'x')::int
+                       and (s.value ->> 'x')::int + case when s.value ->> 'orientation' in ('n', 's') then 6 else 4 end
+                           <= (d.value ->> 'x')::int + (d.value ->> 'w')::int)
+             from public.workspace_templates t, jsonb_array_elements(t.floor_plan) l, jsonb_array_elements(l.value -> 'offices') o,
+                  jsonb_array_elements(o.value -> 'desks') d, jsonb_array_elements(d.value -> 'seats') s
+            where t.owner_workspace_id is null), true, 'every seat of a plan the app ships stands on its desk');
 select * from finish();
 rollback;

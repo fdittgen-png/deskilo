@@ -32,6 +32,17 @@
     {
      "click": "@wizardNext",
      "wait": 1800
+    },
+    {
+     "fill": [
+      "@workspaceCountryLabel",
+      "@countryNameFR"
+     ],
+     "wait": 900
+    },
+    {
+     "press": "Tab",
+     "wait": 900
     }
    ]
   },

@@ -54,7 +54,7 @@ void main() {
       expect(plan.desks.first.rect, const GridRect(x: 2, y: 2, w: 14, h: 8));
       expect(plan.seats, hasLength(4));
       expect([for (final d in plan.desks) plan.seatsOf(d.id).length], [2, 2]);
-      expect((plan.seats.first.x, plan.seats.first.y, plan.seats.first.orientation), (4, 4, SeatOrientation.n));
+      expect((plan.seats.first.x, plan.seats.first.y, plan.seats.first.orientation), (3, 4, SeatOrientation.n));
       expect({for (final s in plan.seats) s.id}, hasLength(4), reason: 'every seat has an identity of its own');
     });
   }
