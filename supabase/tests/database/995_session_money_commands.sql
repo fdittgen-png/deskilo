@@ -169,10 +169,11 @@ select is((select a.kind || ' ' || a.amount_minor || ' ' || a.basis from public.
 drop trigger broken on public.session_sale_allocations;
 
 -- ── a course ──
+-- it begins after the last of the classes above: they stand at the hour the test runs, in the same room with the same teacher
 do $$ declare v text; begin
   v := pg_temp.run_as(1, format('select public.session_entry_save(%L, null, null, %L)::text', pg_temp.u(101), (select jsonb_build_object('service_id', pg_temp.u(303),
     'practitioner_id', pg_temp.u(501), 'room_id', pg_temp.u(401), 'weekday', extract(isodow from d.day)::int, 'starts_local', '05:00', 'duration_minutes', 50,
-    'capacity', 12, 'valid_from', d.day, 'course', '{"title": "Beginners", "occurrences": 4}'::jsonb) from (select (now() at time zone 'Europe/Paris')::date + 3 as day) d)));
+    'capacity', 12, 'valid_from', d.day, 'course', '{"title": "Beginners", "occurrences": 4}'::jsonb) from (select (now() at time zone 'Europe/Paris')::date + 11 as day) d)));
   v := pg_temp.ask(1, 'session_course_book_v1', 1030, (select c.id::text from public.session_course_series c where c.workspace_id = pg_temp.u(101)), pg_temp.u(205)::text);
   perform pg_temp.put('course', pg_temp.ask(1, 'session_place_settle_v1', 1031, pg_temp.at(pg_temp.evening(2), 5)::text, 'invoice')::jsonb #>> '{paid_by,invoice_id}');
 end $$;
