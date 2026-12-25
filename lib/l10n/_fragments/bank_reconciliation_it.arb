@@ -6,9 +6,6 @@
   "@bankReconArithmeticDifference": {
     "description": "#2380 statement-file arithmetic limitation: bankReconArithmeticDifference."
   },
-  "@bankReconBookingDate": {
-    "description": "#2380 partial bank reconciliation report: bankReconBookingDate."
-  },
   "@bankReconBooksUnavailable": {
     "description": "#2380 partial bank reconciliation report: bankReconBooksUnavailable."
   },
@@ -73,27 +70,26 @@
     "description": "#2380 partial bank reconciliation report: bankReconValueDate."
   },
   "bankReconAccount": "Conto",
-  "bankReconArithmeticDifference": "Differenza aritmetica del file (movimenti contabilizzati supportati)",
-  "bankReconBookingDate": "Data contabile registrata (può usare la data valuta)",
-  "bankReconBooksUnavailable": "Differenza con i libri non disponibile: mancano il saldo contabile iniziale del conto e le registrazioni complete.",
-  "bankReconClearingUnavailable": "Saldo di compensazione non disponibile: mancano saldo iniziale e dati completi di regolamento.",
+  "bankReconArithmeticDifference": "Il file originale da solo non torna; differenza",
+  "bankReconBooksUnavailable": "Il rapporto non confronta il saldo della banca con la contabilità: lì manca il saldo iniziale di questo conto.",
+  "bankReconClearingUnavailable": "Ciò che un fornitore di pagamenti trattiene ancora non è in questo rapporto.",
   "bankReconClosing": "Saldo finale indicato dalla banca",
-  "bankReconCoverage": "Copertura parziale: il periodo dichiarato dalla banca e la copertura completa del conto non sono accertati.",
+  "bankReconCoverage": "Non si sa se qui ci sono tutti i movimenti del conto: contano solo gli estratti importati.",
   "bankReconCsvMappingUnavailable": "Mappatura delle colonne CSV non conservata",
-  "bankReconFileArithmeticScope": "Il calcolo del file confronta i suoi saldi con i movimenti contabilizzati supportati e accettati dall’analizzatore di importazione; non è una riconciliazione con la contabilità.",
+  "bankReconFileArithmeticScope": "Il file originale contiene movimenti diversi da quelli conservati qui.",
   "bankReconFormatUnavailable": "Formato o limiti della fonte non consentono di verificare il calcolo",
   "bankReconIdentityAmbiguous": "Identità del movimento della fonte mancante o duplicata",
   "bankReconNotIncluded": "I rapporti di riconciliazione bancaria non sono disponibili per questa esportazione.",
-  "bankReconObservedDates": "Date dei movimenti registrati",
+  "bankReconObservedDates": "Movimenti",
   "bankReconOpening": "Saldo iniziale indicato dalla banca",
   "bankReconOriginalUnavailable": "Fonte originale non disponibile o inaccessibile",
   "bankReconReadUnavailable": "Fonte originale non disponibile o inaccessibile; assenza e rifiuto non sono distinguibili",
   "bankReconRequestedPeriod": "Periodo richiesto",
-  "bankReconSeparateReads": "Estratti, movimenti e fonte sono letti separatamente; non costituiscono una fotografia fissa.",
+  "bankReconSeparateReads": "Il rapporto mostra l’estratto com’era quando il rapporto è stato fatto.",
   "bankReconSourceNotRetained": "Fonte originale non conservata o impronta non disponibile",
   "bankReconSourceUnassociated": "Alcuni movimenti della fonte non hanno un’associazione verificata a una riga conservata; il loro stato non è disponibile.",
   "bankReconSourceVerificationFailed": "Impronta, analisi, stato o importi dei movimenti, conto, valuta o saldi della fonte non verificabili.",
   "bankReconTitle": "Rapporto di riconciliazione bancaria",
   "bankReconUnmappedCount": "Movimenti della fonte senza associazione verificata a una riga conservata",
-  "bankReconValueDate": "Data valuta registrata (può usare la data contabile)"
+  "bankReconValueDate": "data valuta"
 }

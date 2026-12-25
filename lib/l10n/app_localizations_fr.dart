@@ -4330,26 +4330,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankReconArithmeticDifference =>
-      'Écart arithmétique du fichier (mouvements comptabilisés pris en charge)';
-
-  @override
-  String get bankReconBookingDate =>
-      'Date comptable enregistrée (par défaut, date de valeur)';
+      'Le fichier original ne tombe pas juste par lui-même ; écart';
 
   @override
   String get bankReconBooksUnavailable =>
-      'Écart avec les livres indisponible : solde comptable initial lié au compte et écritures complètes manquants.';
+      'Le rapport ne compare pas le solde de la banque avec la comptabilité : elle ne contient pas le solde initial de ce compte.';
 
   @override
   String get bankReconClearingUnavailable =>
-      'Compte de compensation indisponible : solde initial et données complètes de règlement manquants.';
+      'Ce qu’un prestataire de paiement détient encore ne figure pas dans ce rapport.';
 
   @override
   String get bankReconClosing => 'Solde final indiqué par la banque';
 
   @override
   String get bankReconCoverage =>
-      'Couverture partielle : la période déclarée par la banque et la couverture complète du compte ne sont pas établies.';
+      'On ne sait pas si tous les mouvements du compte sont ici : seuls comptent les relevés importés.';
 
   @override
   String get bankReconCsvMappingUnavailable =>
@@ -4357,7 +4353,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankReconFileArithmeticScope =>
-      'Le calcul du fichier compare ses soldes aux mouvements comptabilisés pris en charge et acceptés par l’analyseur d’import ; ce n’est pas un rapprochement avec les comptes.';
+      'Le fichier original contient d’autres mouvements que ceux conservés ici.';
 
   @override
   String get bankReconFormatUnavailable =>
@@ -4372,7 +4368,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les rapports de rapprochement bancaire ne sont pas disponibles pour cet export.';
 
   @override
-  String get bankReconObservedDates => 'Dates des mouvements enregistrés';
+  String get bankReconObservedDates => 'Mouvements';
 
   @override
   String get bankReconOpening => 'Solde initial indiqué par la banque';
@@ -4390,7 +4386,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankReconSeparateReads =>
-      'Les relevés, mouvements et sources sont lus séparément ; ce n’est pas un instantané figé.';
+      'Le rapport montre le relevé tel qu’il était au moment où le rapport a été établi.';
 
   @override
   String get bankReconSourceNotRetained =>
@@ -4416,8 +4412,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette version ne sait pas lire certains mouvements de ce relevé : aucun rapport n\'est établi. Mettez l\'application à jour, puis rouvrez le relevé.';
 
   @override
-  String get bankReconValueDate =>
-      'Date de valeur enregistrée (par défaut, date comptable)';
+  String get bankReconValueDate => 'date de valeur';
 
   @override
   String bankRecordedBody(String amount, String name) {
@@ -4497,6 +4492,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankReopenTitle => 'Rouvrir ce mouvement ?';
+
+  @override
+  String bankReportMatched(int count) {
+    return 'Rapprochés ($count)';
+  }
+
+  @override
+  String bankReportOpen(int count) {
+    return 'Ouverts ($count)';
+  }
+
+  @override
+  String bankReportSetAside(int count) {
+    return 'Mis de côté ($count)';
+  }
 
   @override
   String get bankReturnBody =>

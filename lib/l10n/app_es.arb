@@ -1779,19 +1779,15 @@
   "@bankReconAccount": {
     "description": "#2380 partial bank reconciliation report: bankReconAccount."
   },
-  "bankReconArithmeticDifference": "Diferencia aritmética del archivo (movimientos contabilizados admitidos)",
+  "bankReconArithmeticDifference": "El archivo original no cuadra por sí solo; diferencia",
   "@bankReconArithmeticDifference": {
     "description": "#2380 statement-file arithmetic limitation: bankReconArithmeticDifference."
   },
-  "bankReconBookingDate": "Fecha contable guardada (puede usar la fecha valor)",
-  "@bankReconBookingDate": {
-    "description": "#2380 partial bank reconciliation report: bankReconBookingDate."
-  },
-  "bankReconBooksUnavailable": "Diferencia con libros no disponible: faltan el saldo inicial contable de la cuenta y los asientos completos.",
+  "bankReconBooksUnavailable": "El informe no compara el saldo del banco con la contabilidad: en ella falta el saldo inicial de esta cuenta.",
   "@bankReconBooksUnavailable": {
     "description": "#2380 partial bank reconciliation report: bankReconBooksUnavailable."
   },
-  "bankReconClearingUnavailable": "Saldo de compensación no disponible: faltan el saldo inicial y los datos completos de liquidación.",
+  "bankReconClearingUnavailable": "Lo que un proveedor de pagos aún retiene no figura en este informe.",
   "@bankReconClearingUnavailable": {
     "description": "#2380 partial bank reconciliation report: bankReconClearingUnavailable."
   },
@@ -1799,7 +1795,7 @@
   "@bankReconClosing": {
     "description": "#2380 partial bank reconciliation report: bankReconClosing."
   },
-  "bankReconCoverage": "Cobertura parcial: no se ha establecido el periodo declarado por el banco ni la cobertura completa de la cuenta.",
+  "bankReconCoverage": "No se sabe si están aquí todos los movimientos de la cuenta: solo cuentan los extractos importados.",
   "@bankReconCoverage": {
     "description": "#2380 partial bank reconciliation report: bankReconCoverage."
   },
@@ -1807,7 +1803,7 @@
   "@bankReconCsvMappingUnavailable": {
     "description": "#2380 statement-file arithmetic limitation: bankReconCsvMappingUnavailable."
   },
-  "bankReconFileArithmeticScope": "El cálculo del archivo compara sus saldos con movimientos contabilizados admitidos y aceptados por el analizador de importación; no es una conciliación con los libros.",
+  "bankReconFileArithmeticScope": "El archivo original contiene otros movimientos que los guardados aquí.",
   "@bankReconFileArithmeticScope": {
     "description": "#2380 scope of statement-file arithmetic, mandatory in customized output."
   },
@@ -1823,7 +1819,7 @@
   "@bankReconNotIncluded": {
     "description": "#2380 partial bank reconciliation report: bankReconNotIncluded."
   },
-  "bankReconObservedDates": "Fechas de movimientos registrados",
+  "bankReconObservedDates": "Movimientos",
   "@bankReconObservedDates": {
     "description": "#2380 partial bank reconciliation report: bankReconObservedDates."
   },
@@ -1843,7 +1839,7 @@
   "@bankReconRequestedPeriod": {
     "description": "#2380 partial bank reconciliation report: bankReconRequestedPeriod."
   },
-  "bankReconSeparateReads": "Extractos, movimientos y fuente se leen por separado; no forman una instantánea fija.",
+  "bankReconSeparateReads": "El informe muestra el extracto tal como estaba cuando se hizo el informe.",
   "@bankReconSeparateReads": {
     "description": "#2380 partial bank reconciliation report: bankReconSeparateReads."
   },
@@ -1868,7 +1864,7 @@
     "description": "#2380 statement-file arithmetic limitation: bankReconUnmappedCount."
   },
   "bankReconUnreadable": "Esta versión no puede leer algunos movimientos de este extracto, así que no se genera el informe. Actualice la aplicación y vuelva a abrir el extracto.",
-  "bankReconValueDate": "Fecha valor guardada (puede usar la fecha contable)",
+  "bankReconValueDate": "fecha valor",
   "@bankReconValueDate": {
     "description": "#2380 partial bank reconciliation report: bankReconValueDate."
   },
@@ -1890,6 +1886,9 @@
   "bankReopenBody": "El movimiento vuelve a estar abierto y espera su conciliación. Lo que era queda registrado con su motivo.",
   "bankReopenConfirm": "Reabrir",
   "bankReopenTitle": "¿Reabrir este movimiento?",
+  "bankReportMatched": "Conciliados ({count})",
+  "bankReportOpen": "Abiertos ({count})",
+  "bankReportSetAside": "Apartados ({count})",
   "bankReturnBody": "Este ingreso puede devolver un pago salido de la misma cuenta. Confirmado, cada pago hecho por la salida se anula con su motivo, una factura que pagó vuelve a estar pendiente y ambos movimientos se nombran entre sí. Reabrir uno reabre ambos; los pagos siguen anulados.",
   "bankReturnConfirm": "Confirmar la devolución",
   "bankReturnLine": "Pagado el {day}",

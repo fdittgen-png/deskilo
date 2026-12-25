@@ -8148,7 +8148,6 @@ Map<String, _Getter> _part13() => {
   'bankMatchFailed': (l) => l.bankMatchFailed,
   'bankPreviewNotStated': (l) => l.bankPreviewNotStated,
   'bankReconAccount': (l) => l.bankReconAccount,
-  'bankReconBookingDate': (l) => l.bankReconBookingDate,
   'bankReconSourceVerificationFailed': (l) => l.bankReconSourceVerificationFailed,
   'bankReviewAgain': (l) => l.bankReviewAgain,
   'bankSetAsideAction': (l) => l.bankSetAsideAction,

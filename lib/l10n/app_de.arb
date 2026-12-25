@@ -1779,19 +1779,15 @@
   "@bankReconAccount": {
     "description": "#2380 partial bank reconciliation report: bankReconAccount."
   },
-  "bankReconArithmeticDifference": "Rechnerische Differenz der Auszugsdatei (unterstützte gebuchte Bewegungen)",
+  "bankReconArithmeticDifference": "Die Originaldatei geht für sich nicht auf; Unterschied",
   "@bankReconArithmeticDifference": {
     "description": "#2380 statement-file arithmetic limitation: bankReconArithmeticDifference."
   },
-  "bankReconBookingDate": "Gespeichertes Buchungsdatum (gegebenenfalls Valutadatum)",
-  "@bankReconBookingDate": {
-    "description": "#2380 partial bank reconciliation report: bankReconBookingDate."
-  },
-  "bankReconBooksUnavailable": "Differenz zum Buchwerk nicht verfügbar: kontobezogener Anfangssaldo und vollständige Buchungen fehlen.",
+  "bankReconBooksUnavailable": "Der Bericht vergleicht den Banksaldo nicht mit der Buchhaltung: Dort fehlt der Anfangssaldo dieses Kontos.",
   "@bankReconBooksUnavailable": {
     "description": "#2380 partial bank reconciliation report: bankReconBooksUnavailable."
   },
-  "bankReconClearingUnavailable": "Verrechnungssaldo nicht verfügbar: Anfangssaldo und vollständige Abrechnungsdaten fehlen.",
+  "bankReconClearingUnavailable": "Was ein Zahlungsanbieter noch hält, steht nicht in diesem Bericht.",
   "@bankReconClearingUnavailable": {
     "description": "#2380 partial bank reconciliation report: bankReconClearingUnavailable."
   },
@@ -1799,7 +1795,7 @@
   "@bankReconClosing": {
     "description": "#2380 partial bank reconciliation report: bankReconClosing."
   },
-  "bankReconCoverage": "Teilweise Abdeckung: Der gemeldete Bankzeitraum und die vollständige Kontoabdeckung sind nicht belegt.",
+  "bankReconCoverage": "Ob hier alle Bewegungen des Kontos stehen, ist nicht bekannt: Es zählen nur die eingelesenen Auszüge.",
   "@bankReconCoverage": {
     "description": "#2380 partial bank reconciliation report: bankReconCoverage."
   },
@@ -1807,7 +1803,7 @@
   "@bankReconCsvMappingUnavailable": {
     "description": "#2380 statement-file arithmetic limitation: bankReconCsvMappingUnavailable."
   },
-  "bankReconFileArithmeticScope": "Die Auszugsdatei-Berechnung vergleicht ihre Salden mit unterstützten gebuchten Bewegungen, die der Importparser annimmt; sie ist kein Abgleich mit der Buchhaltung.",
+  "bankReconFileArithmeticScope": "Die Originaldatei enthält andere Bewegungen als die hier gespeicherten.",
   "@bankReconFileArithmeticScope": {
     "description": "#2380 scope of statement-file arithmetic, mandatory in customized output."
   },
@@ -1823,7 +1819,7 @@
   "@bankReconNotIncluded": {
     "description": "#2380 partial bank reconciliation report: bankReconNotIncluded."
   },
-  "bankReconObservedDates": "Daten gespeicherter Bewegungen",
+  "bankReconObservedDates": "Bewegungen",
   "@bankReconObservedDates": {
     "description": "#2380 partial bank reconciliation report: bankReconObservedDates."
   },
@@ -1843,7 +1839,7 @@
   "@bankReconRequestedPeriod": {
     "description": "#2380 partial bank reconciliation report: bankReconRequestedPeriod."
   },
-  "bankReconSeparateReads": "Auszüge, Bewegungen und Quelle werden getrennt gelesen; dies ist keine feste Momentaufnahme.",
+  "bankReconSeparateReads": "Der Bericht zeigt den Auszug so, wie er beim Erstellen des Berichts stand.",
   "@bankReconSeparateReads": {
     "description": "#2380 partial bank reconciliation report: bankReconSeparateReads."
   },
@@ -1868,7 +1864,7 @@
     "description": "#2380 statement-file arithmetic limitation: bankReconUnmappedCount."
   },
   "bankReconUnreadable": "Diese Version kann einige Buchungen dieses Kontoauszugs nicht lesen, daher wird kein Bericht erstellt. Aktualisieren Sie die App und öffnen Sie den Kontoauszug erneut.",
-  "bankReconValueDate": "Gespeichertes Valutadatum (gegebenenfalls Buchungsdatum)",
+  "bankReconValueDate": "Wertstellung",
   "@bankReconValueDate": {
     "description": "#2380 partial bank reconciliation report: bankReconValueDate."
   },
@@ -1890,6 +1886,9 @@
   "bankReopenBody": "Die Bewegung ist wieder offen und wartet auf ihre Zuordnung. Was sie war, bleibt mit Ihrem Grund festgehalten.",
   "bankReopenConfirm": "Wieder öffnen",
   "bankReopenTitle": "Diese Bewegung wieder öffnen?",
+  "bankReportMatched": "Zugeordnet ({count})",
+  "bankReportOpen": "Offen ({count})",
+  "bankReportSetAside": "Beiseitegelegt ({count})",
   "bankReturnBody": "Dieser Geldeingang bringt vielleicht eine Zahlung vom selben Konto zurück. Bestätigt, wird jede Zahlung des Ausgangs mit Ihrer Begründung rückgängig gemacht, eine damit bezahlte Rechnung ist wieder fällig, und beide Bewegungen nennen einander. Wird eine wieder geöffnet, öffnen sich beide; die Zahlungen bleiben rückgängig gemacht.",
   "bankReturnConfirm": "Rückkehr bestätigen",
   "bankReturnLine": "Ausgezahlt am {day}",

@@ -304,7 +304,7 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
           statement,
           [for (final i in list.items) i.line],
           others,
-          sameAccount: accounts.where((a) => a.knownBy(statement.account)).firstOrNull?.knownBy,
+          sameAccount: sameBankAccount(accounts, statement.account),
         ),
       ),
     );

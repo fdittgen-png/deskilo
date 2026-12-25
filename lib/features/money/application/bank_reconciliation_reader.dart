@@ -3,12 +3,14 @@ import '../../../core/data/unreadable_rows.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/bank/bank_records.dart';
 import '../domain/bank/bank_statement.dart';
+import '../domain/bank/bank_statement_check.dart';
 import '../domain/bank/reconciliation_report.dart';
 import '../domain/bank/reconciliation_source.dart';
 
 /// Reads one statement through the same server-authorized bank read paths.
 /// These calls do not create a cross-request snapshot. Errors are propagated;
-/// neither a refusal nor a missing statement is an empty report.
+/// neither a refusal nor a missing statement is an empty report. The accounts
+/// of the business tell which statements are of one account, as on the page.
 class BankReconciliationReader {
   const BankReconciliationReader(this.repository);
 
@@ -17,6 +19,7 @@ class BankReconciliationReader {
   Future<BankReconciliationReport> read({
     required String workspaceId,
     required String statementId,
+    List<BankAccount> accounts = const [],
     BankFileLimits? sourceLimits,
   }) async {
     final statements = await repository.fetchStatements(workspaceId);
@@ -25,7 +28,7 @@ class BankReconciliationReader {
     if (selected.length != 1) {
       throw StateError('statement unavailable or ambiguous');
     }
-    return _readSelected(workspaceId, selected.single, sourceLimits);
+    return _readSelected(workspaceId, selected.single, sourceLimits, others: statements, accounts: accounts);
   }
 
   /// Reads each statement overlapping the year from one authorized statement
@@ -33,6 +36,7 @@ class BankReconciliationReader {
   Future<List<BankReconciliationReport>> readYear({
     required String workspaceId,
     required int year,
+    List<BankAccount> accounts = const [],
     BankFileLimits? sourceLimits,
   }) async {
     final statements = await repository.fetchStatements(workspaceId);
@@ -45,7 +49,7 @@ class BankReconciliationReader {
     for (final statement in statements) {
       if (statement.from.year <= year && statement.to.year >= year) {
         reports.add(
-          await _readSelected(workspaceId, statement, sourceLimits, year: year),
+          await _readSelected(workspaceId, statement, sourceLimits, others: statements, accounts: accounts, year: year),
         );
       }
     }
@@ -56,6 +60,8 @@ class BankReconciliationReader {
     String workspaceId,
     StoredBankStatement statement,
     BankFileLimits? sourceLimits, {
+    required List<StoredBankStatement> others,
+    required List<BankAccount> accounts,
     int? year,
   }) async {
     final lines = await repository.fetchLines(statement.id);
@@ -70,6 +76,7 @@ class BankReconciliationReader {
       return BankReconciliationReport(
         statement: statement,
         lines: verified.lines ?? lines,
+        check: _check(statement, lines, others, accounts),
         acceptedSourceLinesMatch:
             verified.lines != null && verified.issue == null,
         sourceAssociationUnavailable:
@@ -82,7 +89,7 @@ class BankReconciliationReader {
       );
     } on BankOriginalUnavailable catch (e, st) {
       TraceLogger.instance.log(TraceLevel.debug, 'money', 'bank_reconciliation_reader: BankOriginalUnavailable handled', error: e, stackTrace: st);
-      return _unavailable(workspaceId, statement.id, year);
+      return _unavailable(workspaceId, statement.id, accounts, year);
     }
   }
 
@@ -151,6 +158,7 @@ class BankReconciliationReader {
   Future<BankReconciliationReport> _unavailable(
     String workspaceId,
     String statementId,
+    List<BankAccount> accounts,
     int? year,
   ) async {
     // A 404 may conceal a refusal; re-authorize both reads.
@@ -164,12 +172,21 @@ class BankReconciliationReader {
     return BankReconciliationReport(
       statement: selected.single,
       lines: lines,
+      check: _check(selected.single, lines, statements, accounts),
       sourceUnavailableOrInaccessible: true,
       sourceIssue: BankSourceIssue.readUnavailable,
       requestedFrom: year == null ? null : DateTime.utc(year),
       requestedTo: year == null ? null : DateTime.utc(year, 12, 31),
     );
   }
+
+  /// The answers on top of [statement], among all statements of the business.
+  static BankStatementCheck _check(
+    StoredBankStatement statement,
+    List<StoredBankLine> lines,
+    List<StoredBankStatement> others,
+    List<BankAccount> accounts,
+  ) => BankStatementCheck.of(statement, lines, others, sameAccount: sameBankAccount(accounts, statement.account));
 
   /// #3913 — a report never leaves out a movement (or a statement) this
   /// build could not read: it is refused instead.

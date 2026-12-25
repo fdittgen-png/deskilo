@@ -6,9 +6,6 @@
   "@bankReconArithmeticDifference": {
     "description": "#2380 statement-file arithmetic limitation: bankReconArithmeticDifference."
   },
-  "@bankReconBookingDate": {
-    "description": "#2380 partial bank reconciliation report: bankReconBookingDate."
-  },
   "@bankReconBooksUnavailable": {
     "description": "#2380 partial bank reconciliation report: bankReconBooksUnavailable."
   },
@@ -73,27 +70,26 @@
     "description": "#2380 partial bank reconciliation report: bankReconValueDate."
   },
   "bankReconAccount": "Konto",
-  "bankReconArithmeticDifference": "Rechnerische Differenz der Auszugsdatei (unterstützte gebuchte Bewegungen)",
-  "bankReconBookingDate": "Gespeichertes Buchungsdatum (gegebenenfalls Valutadatum)",
-  "bankReconBooksUnavailable": "Differenz zum Buchwerk nicht verfügbar: kontobezogener Anfangssaldo und vollständige Buchungen fehlen.",
-  "bankReconClearingUnavailable": "Verrechnungssaldo nicht verfügbar: Anfangssaldo und vollständige Abrechnungsdaten fehlen.",
+  "bankReconArithmeticDifference": "Die Originaldatei geht für sich nicht auf; Unterschied",
+  "bankReconBooksUnavailable": "Der Bericht vergleicht den Banksaldo nicht mit der Buchhaltung: Dort fehlt der Anfangssaldo dieses Kontos.",
+  "bankReconClearingUnavailable": "Was ein Zahlungsanbieter noch hält, steht nicht in diesem Bericht.",
   "bankReconClosing": "Schlusssaldo laut Bank",
-  "bankReconCoverage": "Teilweise Abdeckung: Der gemeldete Bankzeitraum und die vollständige Kontoabdeckung sind nicht belegt.",
+  "bankReconCoverage": "Ob hier alle Bewegungen des Kontos stehen, ist nicht bekannt: Es zählen nur die eingelesenen Auszüge.",
   "bankReconCsvMappingUnavailable": "CSV-Spaltenzuordnung wurde nicht aufbewahrt",
-  "bankReconFileArithmeticScope": "Die Auszugsdatei-Berechnung vergleicht ihre Salden mit unterstützten gebuchten Bewegungen, die der Importparser annimmt; sie ist kein Abgleich mit der Buchhaltung.",
+  "bankReconFileArithmeticScope": "Die Originaldatei enthält andere Bewegungen als die hier gespeicherten.",
   "bankReconFormatUnavailable": "Dateiformat oder Quellgrenzen erlauben keine Prüfung der Berechnung",
   "bankReconIdentityAmbiguous": "Quellbewegungskennung fehlt oder ist doppelt",
   "bankReconNotIncluded": "Bankabstimmungsberichte sind für diesen Export nicht verfügbar.",
-  "bankReconObservedDates": "Daten gespeicherter Bewegungen",
+  "bankReconObservedDates": "Bewegungen",
   "bankReconOpening": "Anfangssaldo laut Bank",
   "bankReconOriginalUnavailable": "Originalquelle nicht verfügbar oder nicht zugänglich",
   "bankReconReadUnavailable": "Originalquelle nicht verfügbar oder nicht zugänglich; Fehlen und Verweigerung sind nicht unterscheidbar",
   "bankReconRequestedPeriod": "Angefragter Zeitraum",
-  "bankReconSeparateReads": "Auszüge, Bewegungen und Quelle werden getrennt gelesen; dies ist keine feste Momentaufnahme.",
+  "bankReconSeparateReads": "Der Bericht zeigt den Auszug so, wie er beim Erstellen des Berichts stand.",
   "bankReconSourceNotRetained": "Originalquelle nicht aufbewahrt oder Prüfsumme nicht verfügbar",
   "bankReconSourceUnassociated": "Einige Quellbewegungen haben keine geprüfte Zuordnung zu einer gespeicherten Zeile; ihr Status ist nicht verfügbar.",
   "bankReconSourceVerificationFailed": "Quellprüfsumme, Verarbeitung, Status oder Beträge der Bewegungen, Konto, Währung oder Salden nicht überprüfbar.",
   "bankReconTitle": "Bankabstimmungsbericht",
   "bankReconUnmappedCount": "Quellbewegungen ohne geprüfte Zuordnung zu einer gespeicherten Zeile",
-  "bankReconValueDate": "Gespeichertes Valutadatum (gegebenenfalls Buchungsdatum)"
+  "bankReconValueDate": "Wertstellung"
 }

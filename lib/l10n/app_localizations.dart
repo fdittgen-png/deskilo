@@ -6381,25 +6381,19 @@ abstract class AppLocalizations {
   /// #2380 statement-file arithmetic limitation: bankReconArithmeticDifference.
   ///
   /// In en, this message translates to:
-  /// **'Statement file arithmetic difference (supported booked movements)'**
+  /// **'The original file does not add up by itself; difference'**
   String get bankReconArithmeticDifference;
-
-  /// #2380 partial bank reconciliation report: bankReconBookingDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Stored booking date (may default to value date)'**
-  String get bankReconBookingDate;
 
   /// #2380 partial bank reconciliation report: bankReconBooksUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Difference against books unavailable: account-linked booked opening and complete ledger facts are missing.'**
+  /// **'The report does not compare the bank balance with the books: the books hold no opening balance of this account.'**
   String get bankReconBooksUnavailable;
 
   /// #2380 partial bank reconciliation report: bankReconClearingUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Provider clearing unavailable: clearing opening and complete settlement facts are missing.'**
+  /// **'What a payment provider still holds is not in this report.'**
   String get bankReconClearingUnavailable;
 
   /// #2380 partial bank reconciliation report: bankReconClosing.
@@ -6411,7 +6405,7 @@ abstract class AppLocalizations {
   /// #2380 partial bank reconciliation report: bankReconCoverage.
   ///
   /// In en, this message translates to:
-  /// **'Partial coverage: the bank-reported period and complete account coverage are not established.'**
+  /// **'Whether every movement of the account is here is not known: only the statements that were imported count.'**
   String get bankReconCoverage;
 
   /// #2380 statement-file arithmetic limitation: bankReconCsvMappingUnavailable.
@@ -6423,7 +6417,7 @@ abstract class AppLocalizations {
   /// #2380 scope of statement-file arithmetic, mandatory in customized output.
   ///
   /// In en, this message translates to:
-  /// **'Statement-file arithmetic compares the file balances with supported booked movements accepted by the import parser; it is not reconciliation with the books.'**
+  /// **'The original file holds other movements than the ones kept here.'**
   String get bankReconFileArithmeticScope;
 
   /// #2380 statement-file arithmetic limitation: bankReconFormatUnavailable.
@@ -6447,7 +6441,7 @@ abstract class AppLocalizations {
   /// #2380 partial bank reconciliation report: bankReconObservedDates.
   ///
   /// In en, this message translates to:
-  /// **'Stored movement dates'**
+  /// **'Movements'**
   String get bankReconObservedDates;
 
   /// #2380 partial bank reconciliation report: bankReconOpening.
@@ -6477,7 +6471,7 @@ abstract class AppLocalizations {
   /// #2380 partial bank reconciliation report: bankReconSeparateReads.
   ///
   /// In en, this message translates to:
-  /// **'Statements, movements and source are separate reads; this is not a frozen snapshot.'**
+  /// **'The report shows the statement as it stood when the report was made.'**
   String get bankReconSeparateReads;
 
   /// #2380 statement-file arithmetic limitation: bankReconSourceNotRetained.
@@ -6519,7 +6513,7 @@ abstract class AppLocalizations {
   /// #2380 partial bank reconciliation report: bankReconValueDate.
   ///
   /// In en, this message translates to:
-  /// **'Stored value date (may default to booking date)'**
+  /// **'value date'**
   String get bankReconValueDate;
 
   /// #5136 4a Dialog text for a customer's payment with no invoice: where it waits and the three ways on; {amount} arrives formatted in the line's currency.
@@ -6629,6 +6623,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reopen this movement?'**
   String get bankReopenTitle;
+
+  /// Heading in the report of a bank statement: the movements that are matched, with their number.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched ({count})'**
+  String bankReportMatched(int count);
+
+  /// Heading in the report of a bank statement: the movements still open, with their number.
+  ///
+  /// In en, this message translates to:
+  /// **'Open ({count})'**
+  String bankReportOpen(int count);
+
+  /// Heading in the report of a bank statement: the movements set aside, with their number.
+  ///
+  /// In en, this message translates to:
+  /// **'Set aside ({count})'**
+  String bankReportSetAside(int count);
 
   /// #5286 Dialog text: what confirming a returned payment does.
   ///

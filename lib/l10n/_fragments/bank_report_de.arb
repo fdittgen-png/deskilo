@@ -1,0 +1,5 @@
+{
+  "bankReportMatched": "Zugeordnet ({count})",
+  "bankReportSetAside": "Beiseitegelegt ({count})",
+  "bankReportOpen": "Offen ({count})"
+}

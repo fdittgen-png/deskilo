@@ -11334,7 +11334,6 @@ const Set<String> uiLabelKeys = {
   'bankPreviewTitle',
   'bankReconAccount',
   'bankReconArithmeticDifference',
-  'bankReconBookingDate',
   'bankReconBooksUnavailable',
   'bankReconClearingUnavailable',
   'bankReconClosing',

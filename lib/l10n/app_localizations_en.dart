@@ -4275,26 +4275,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankReconArithmeticDifference =>
-      'Statement file arithmetic difference (supported booked movements)';
-
-  @override
-  String get bankReconBookingDate =>
-      'Stored booking date (may default to value date)';
+      'The original file does not add up by itself; difference';
 
   @override
   String get bankReconBooksUnavailable =>
-      'Difference against books unavailable: account-linked booked opening and complete ledger facts are missing.';
+      'The report does not compare the bank balance with the books: the books hold no opening balance of this account.';
 
   @override
   String get bankReconClearingUnavailable =>
-      'Provider clearing unavailable: clearing opening and complete settlement facts are missing.';
+      'What a payment provider still holds is not in this report.';
 
   @override
   String get bankReconClosing => 'Closing balance stated by bank';
 
   @override
   String get bankReconCoverage =>
-      'Partial coverage: the bank-reported period and complete account coverage are not established.';
+      'Whether every movement of the account is here is not known: only the statements that were imported count.';
 
   @override
   String get bankReconCsvMappingUnavailable =>
@@ -4302,7 +4298,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankReconFileArithmeticScope =>
-      'Statement-file arithmetic compares the file balances with supported booked movements accepted by the import parser; it is not reconciliation with the books.';
+      'The original file holds other movements than the ones kept here.';
 
   @override
   String get bankReconFormatUnavailable =>
@@ -4317,7 +4313,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Bank reconciliation reports are unavailable for this export.';
 
   @override
-  String get bankReconObservedDates => 'Stored movement dates';
+  String get bankReconObservedDates => 'Movements';
 
   @override
   String get bankReconOpening => 'Opening balance stated by bank';
@@ -4335,7 +4331,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankReconSeparateReads =>
-      'Statements, movements and source are separate reads; this is not a frozen snapshot.';
+      'The report shows the statement as it stood when the report was made.';
 
   @override
   String get bankReconSourceNotRetained =>
@@ -4361,8 +4357,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'This version cannot read some movements of this statement, so no report is made. Update the app, then open the statement again.';
 
   @override
-  String get bankReconValueDate =>
-      'Stored value date (may default to booking date)';
+  String get bankReconValueDate => 'value date';
 
   @override
   String bankRecordedBody(String amount, String name) {
@@ -4442,6 +4437,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankReopenTitle => 'Reopen this movement?';
+
+  @override
+  String bankReportMatched(int count) {
+    return 'Matched ($count)';
+  }
+
+  @override
+  String bankReportOpen(int count) {
+    return 'Open ($count)';
+  }
+
+  @override
+  String bankReportSetAside(int count) {
+    return 'Set aside ($count)';
+  }
 
   @override
   String get bankReturnBody =>

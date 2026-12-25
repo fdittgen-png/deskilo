@@ -9,8 +9,8 @@ import 'package:flutter/material.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../domain/bank/bank_statement_check.dart';
+import '../bank_statement_check_words.dart';
 
 /// The three answers of [check], each on a line of its own. [explained] is
 /// left out before an import: nothing is matched yet.
@@ -23,46 +23,26 @@ class BankStatementCheckNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final money = appFormatOf(context).moneyIn(currency).formatMinor;
+    final words = BankStatementCheckWords(context.l10n, check, appFormatOf(context).moneyIn(currency).formatMinor);
     return Column(
       key: const ValueKey('bank-check'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(_sum(l10n, money), key: const ValueKey('bank-check-sum')),
-        if (check.openingWorkedOut) Text(l10n.bankCheckWorkedOut),
+        Text(words.sum, key: const ValueKey('bank-check-sum')),
+        if (words.workedOut case final workedOut?) Text(workedOut),
         _Answer(
           key: const ValueKey('bank-check-continuity'),
           good: check.continuity == BankContinuity.follows,
           wrong: check.continuity == BankContinuity.missing,
-          text: switch (check.continuity) {
-            BankContinuity.first => l10n.bankCheckFirst,
-            BankContinuity.follows => l10n.bankCheckFollows,
-            BankContinuity.missing => l10n.bankCheckMissing(money(check.missingCents ?? 0)),
-            BankContinuity.overlaps => l10n.bankCheckOverlaps,
-            BankContinuity.unknown => l10n.bankCheckUnknown,
-          },
+          text: words.continuity,
         ),
         if (explained)
           Text(
-            l10n.bankCheckExplained(check.explained, check.movements),
+            words.explained,
             key: const ValueKey('bank-check-explained'),
           ),
       ],
     );
-  }
-
-  /// The three figures and whether they add up, as far as the bank states them.
-  String _sum(AppLocalizations l10n, String Function(int) money) {
-    final (opening, closing) = (check.openingCents, check.closingCents);
-    final movements = money(check.movementsCents);
-    if (opening == null || closing == null) return l10n.bankCheckSumUnknown(movements);
-    final verdict = switch (check.differenceCents) {
-      null => l10n.bankCheckSumShared,
-      0 => l10n.bankCheckAddsUp,
-      final d => l10n.bankCheckDiffers(money(d.abs())),
-    };
-    return '${l10n.bankCheckSum(money(opening), movements, money(closing))} · $verdict';
   }
 }
 

@@ -1,16 +1,20 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import '../../../core/i18n/app_format.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/bank/bank_records.dart';
+import '../domain/bank/bank_statement_check.dart';
 import '../domain/bank/reconciliation_report.dart';
 import '../domain/invoice_report.dart';
 import 'bank_labels.dart';
+import 'bank_statement_check_words.dart';
 
+/// The words of the report in the reader's language.
 BankReconciliationWords bankReconciliationWordsOf(AppLocalizations l10n) =>
     BankReconciliationWords(
       account: l10n.bankReconAccount,
       coverageUnavailable: l10n.bankReconCoverage,
       recordedDateRange: l10n.bankReconObservedDates,
       requestedDateRange: l10n.bankReconRequestedPeriod,
-      bookingDate: l10n.bankReconBookingDate,
       valueDate: l10n.bankReconValueDate,
       separateReadsNotice: l10n.bankReconSeparateReads,
       sourceUnavailableOrInaccessible: l10n.bankReconOriginalUnavailable,
@@ -18,10 +22,16 @@ BankReconciliationWords bankReconciliationWordsOf(AppLocalizations l10n) =>
       opening: l10n.bankReconOpening,
       closing: l10n.bankReconClosing,
       statementDifference: l10n.bankReconArithmeticDifference,
-      unavailable: l10n.biDataUnavailable,
       clearingUnavailable: l10n.bankReconClearingUnavailable,
       bookDifferenceUnavailable: l10n.bankReconBooksUnavailable,
-      status: (line) => bankLineStatusLabel(l10n, line),
+      check: (check, money) => BankStatementCheckWords(l10n, check, money).all,
+      section: (section, count) => switch (section) {
+        BankReportSection.matched => l10n.bankReportMatched(count),
+        BankReportSection.setAside => l10n.bankReportSetAside(count),
+        BankReportSection.open => l10n.bankReportOpen(count),
+      },
+      total: l10n.bookReportTotal,
+      status: (line, money, date) => bankLineStatusLabel(l10n, line, money: money, date: date),
       unmappedLabel: l10n.bankReconUnmappedCount,
       fileArithmeticScope: l10n.bankReconFileArithmeticScope,
       sourceIssueText: (issue) => switch (issue) {
@@ -35,23 +45,54 @@ BankReconciliationWords bankReconciliationWordsOf(AppLocalizations l10n) =>
       },
     );
 
-/// These limitations belong to the report, not to its editable template.
+/// The reservations at the foot of the report, each once and only where it
+/// applies. They belong to the report, not to its editable template; [money]
+/// writes the difference found in the original file.
 List<String> bankReconciliationNotices(
   BankReconciliationWords words,
+  BankReconciliationReport report, {
+  String Function(int cents)? money,
+}) {
+  final check = report.check;
+  final difference = report.statementDifferenceCents ?? 0;
+  final unmapped = report.unmappedSourceCount ?? 0;
+  return [
+    if (check.continuity != BankContinuity.follows || check.differenceCents != 0) words.coverageUnavailable,
+    words.separateReadsNotice,
+    // The figures on top are of the movements kept here; the original file may say something else.
+    if (difference != 0 && money != null) ...[
+      '${words.statementDifference}: ${money(difference)}',
+      if (words.fileArithmeticScope.isNotEmpty) words.fileArithmeticScope,
+    ],
+    words.bookDifferenceUnavailable,
+    if (report.lines.any((l) => l.status == BankLineStatus.payout)) words.clearingUnavailable,
+    // An original that could not be read is one reservation, whichever read met it.
+    if (report.sourceIssue case final issue?)
+      words.sourceIssueText(issue)
+    else if (report.sourceUnavailableOrInaccessible)
+      words.sourceUnavailableOrInaccessible,
+    if (unmapped > 0)
+      '${words.unmappedLabel}: $unmapped'
+    else if (report.sourceAssociationUnavailable)
+      words.sourceAssociationUnavailable,
+  ];
+}
+
+/// What the letter of [report] prints: its rows, and the reservations at its
+/// foot. Amounts and days are written as [format] writes them on the screen.
+({Map<String, Object?> data, List<String> notices}) bankReconciliationContent(
   BankReconciliationReport report,
-) => [
-  words.coverageUnavailable,
-  words.separateReadsNotice,
-  if (words.fileArithmeticScope.isNotEmpty) words.fileArithmeticScope,
-  words.bookDifferenceUnavailable,
-  words.clearingUnavailable,
-  if (report.sourceIssue != null) words.sourceIssueText(report.sourceIssue!),
-  if (report.unmappedSourceCount != null)
-    '${words.unmappedLabel}: ${report.unmappedSourceCount}',
-  if (report.sourceUnavailableOrInaccessible)
-    words.sourceUnavailableOrInaccessible,
-  if (report.sourceAssociationUnavailable) words.sourceAssociationUnavailable,
-];
+  BankReconciliationWords words,
+  AppFormat format,
+) => (
+  data: bankReconciliationReportData(
+    report,
+    words: words,
+    money: (cents, currency) => format.moneyIn(currency).formatMinor(cents),
+    date: format.dates(DateShape.date).format,
+  ),
+  notices: bankReconciliationNotices(words, report, money: format.moneyIn(report.statement.currency).formatMinor),
+);
 
 /// Notices are outside editable bands, including the quick preview.
 InvoiceReport withBankReconciliationNotices(

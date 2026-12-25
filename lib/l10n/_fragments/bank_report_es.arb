@@ -1,0 +1,5 @@
+{
+  "bankReportMatched": "Conciliados ({count})",
+  "bankReportSetAside": "Apartados ({count})",
+  "bankReportOpen": "Abiertos ({count})"
+}

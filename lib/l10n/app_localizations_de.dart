@@ -4327,26 +4327,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bankReconArithmeticDifference =>
-      'Rechnerische Differenz der Auszugsdatei (unterstützte gebuchte Bewegungen)';
-
-  @override
-  String get bankReconBookingDate =>
-      'Gespeichertes Buchungsdatum (gegebenenfalls Valutadatum)';
+      'Die Originaldatei geht für sich nicht auf; Unterschied';
 
   @override
   String get bankReconBooksUnavailable =>
-      'Differenz zum Buchwerk nicht verfügbar: kontobezogener Anfangssaldo und vollständige Buchungen fehlen.';
+      'Der Bericht vergleicht den Banksaldo nicht mit der Buchhaltung: Dort fehlt der Anfangssaldo dieses Kontos.';
 
   @override
   String get bankReconClearingUnavailable =>
-      'Verrechnungssaldo nicht verfügbar: Anfangssaldo und vollständige Abrechnungsdaten fehlen.';
+      'Was ein Zahlungsanbieter noch hält, steht nicht in diesem Bericht.';
 
   @override
   String get bankReconClosing => 'Schlusssaldo laut Bank';
 
   @override
   String get bankReconCoverage =>
-      'Teilweise Abdeckung: Der gemeldete Bankzeitraum und die vollständige Kontoabdeckung sind nicht belegt.';
+      'Ob hier alle Bewegungen des Kontos stehen, ist nicht bekannt: Es zählen nur die eingelesenen Auszüge.';
 
   @override
   String get bankReconCsvMappingUnavailable =>
@@ -4354,7 +4350,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bankReconFileArithmeticScope =>
-      'Die Auszugsdatei-Berechnung vergleicht ihre Salden mit unterstützten gebuchten Bewegungen, die der Importparser annimmt; sie ist kein Abgleich mit der Buchhaltung.';
+      'Die Originaldatei enthält andere Bewegungen als die hier gespeicherten.';
 
   @override
   String get bankReconFormatUnavailable =>
@@ -4369,7 +4365,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Bankabstimmungsberichte sind für diesen Export nicht verfügbar.';
 
   @override
-  String get bankReconObservedDates => 'Daten gespeicherter Bewegungen';
+  String get bankReconObservedDates => 'Bewegungen';
 
   @override
   String get bankReconOpening => 'Anfangssaldo laut Bank';
@@ -4387,7 +4383,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bankReconSeparateReads =>
-      'Auszüge, Bewegungen und Quelle werden getrennt gelesen; dies ist keine feste Momentaufnahme.';
+      'Der Bericht zeigt den Auszug so, wie er beim Erstellen des Berichts stand.';
 
   @override
   String get bankReconSourceNotRetained =>
@@ -4413,8 +4409,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Version kann einige Buchungen dieses Kontoauszugs nicht lesen, daher wird kein Bericht erstellt. Aktualisieren Sie die App und öffnen Sie den Kontoauszug erneut.';
 
   @override
-  String get bankReconValueDate =>
-      'Gespeichertes Valutadatum (gegebenenfalls Buchungsdatum)';
+  String get bankReconValueDate => 'Wertstellung';
 
   @override
   String bankRecordedBody(String amount, String name) {
@@ -4494,6 +4489,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bankReopenTitle => 'Diese Bewegung wieder öffnen?';
+
+  @override
+  String bankReportMatched(int count) {
+    return 'Zugeordnet ($count)';
+  }
+
+  @override
+  String bankReportOpen(int count) {
+    return 'Offen ($count)';
+  }
+
+  @override
+  String bankReportSetAside(int count) {
+    return 'Beiseitegelegt ($count)';
+  }
 
   @override
   String get bankReturnBody =>
