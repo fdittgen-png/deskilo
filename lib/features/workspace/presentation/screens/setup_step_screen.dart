@@ -27,9 +27,9 @@ import '../../domain/workspace.dart';
 import '../../domain/workspace_feature.dart';
 import '../../providers/business_kind_providers.dart';
 import '../../providers/workspace_providers.dart';
+import '../setup_step_words.dart';
 import '../widgets/setup_basics_step.dart';
 import '../widgets/setup_client_records_step.dart';
-import '../widgets/setup_configuration_overview.dart';
 import '../widgets/setup_employees_step.dart';
 import '../widgets/setup_grow_pages.dart';
 import '../widgets/setup_hours_step.dart';
@@ -41,6 +41,7 @@ import '../widgets/setup_new_members_step.dart';
 import '../widgets/setup_notifications_step.dart';
 import '../widgets/setup_run_pages.dart';
 
+/// The page of one step, with one title: the step's own.
 class SetupStepScreen extends ConsumerWidget {
   const SetupStepScreen({
     super.key,
@@ -106,13 +107,7 @@ class SetupStepScreen extends ConsumerWidget {
             ? const LoadingView()
             : Column(
                 children: [
-                  SetupTaskContext(
-                    workspaceName: workspace.name,
-                    stepId: stepId,
-                    status: ref
-                        .watch(visibleSetupStatusProvider(workspace.id))
-                        .value,
-                  ),
+                  _WaitsFor(workspaceId: workspace.id, stepId: stepId),
                   Expanded(
                     child: _Session(
                       key: ValueKey('setup-step-session|$scope'),
@@ -167,6 +162,26 @@ class SetupStepScreen extends ConsumerWidget {
 
 /// Watches whether the space [workspaceId] has recorded money.
 typedef SetupMoneyRecorded = bool Function(WidgetRef ref, String workspaceId);
+
+/// What the step waits for, over its form; nothing when it waits for nothing.
+class _WaitsFor extends ConsumerWidget {
+  const _WaitsFor({required this.workspaceId, required this.stepId});
+  final String workspaceId;
+  final String stepId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final status = ref.watch(visibleSetupStatusProvider(workspaceId)).value;
+    final step = status?.steps.where((s) => s.step == stepId).firstOrNull;
+    final waits = step == null ? null : setupStepWaitsLine(context.l10n, step);
+    if (waits == null) return const SizedBox.shrink();
+    return Padding(
+      key: const ValueKey('setup-step-waits'),
+      padding: AppSpacing.mdAll,
+      child: Align(alignment: AlignmentDirectional.centerStart, child: Text(waits)),
+    );
+  }
+}
 
 /// The page's opening and leaving, told to the recorder (9999): the
 /// guide's observed times are these sessions, settled by the status the

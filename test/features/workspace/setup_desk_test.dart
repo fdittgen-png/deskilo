@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3629 (desk M10) — the setup guide at the desk: its steps beside the page
-// the address names, a list where the room allows and a rail of numbers
-// where it does not, and the phone's pages as before. A step's draft is its
+// The setup guide on a wide window: its list beside the page the address
+// names, and the phone's pages as before. A step's draft is its
 // own: leaving a step whose answers are a draft asks first by every way out
 // — the steps beside it, Next and Back by the keys, Escape and the
 // browser's history — and the draft read afterwards is the step's own.
@@ -12,10 +11,10 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/demo/data/local_setup_repository.dart';
 import 'package:deskilo/core/demo/seed/demo_setup_status.dart';
 import 'package:deskilo/core/ui/app_durations.dart';
-import 'package:deskilo/features/workspace/domain/launch_review.dart';
+import 'package:deskilo/features/workspace/domain/setup_guide_plan.dart';
 import 'package:deskilo/features/workspace/domain/setup_status.dart';
-import 'package:deskilo/features/workspace/presentation/setup_step_words.dart';
-import 'package:deskilo/features/workspace/presentation/widgets/setup_steps_pane.dart';
+import 'package:deskilo/features/workspace/presentation/screens/setup_step_screen.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/setup_desk.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo/l10n/dictionary_labels.dart';
 import 'package:flutter/material.dart';
@@ -95,56 +94,21 @@ Future<void> _keys(WidgetTester tester, List<LogicalKeyboardKey> keys) async {
 }
 
 void main() {
-  testWidgets('on a desk window with room the steps are a list beside the '
-      'page, each in the words and mark of the guide', (tester) async {
+  testWidgets('on a wide window the list stands beside the page of the step to '
+      'do now, under the guide\'s one title', (tester) async {
     await _pump(tester, size: const Size(1440, 1000));
     expect(_steps, findsOneWidget);
-    final shown = [
-      for (final g in LaunchReview.from(_status).groups) ...g.steps,
-    ];
-    final done = shown.where((s) => s.state == SetupStepState.ready).length;
-    expect(
-      find.byKey(const ValueKey('setup-desk-guide-detail')),
-      findsOneWidget,
-    );
-    expect(
-      find.text(_l10n.setupDeskProgress(done, shown.length)),
-      findsOneWidget,
-    );
-    for (final s in shown) {
-      await tester.scrollUntilVisible(
-        find.byKey(ValueKey('setup-desk-step-${s.step}')),
-        100,
-        scrollable: find.descendant(
-          of: _steps,
-          matching: find.byType(Scrollable),
-        ),
-      );
-      await tester.pump();
-      final word = tester.widget<Text>(
-        find.byKey(ValueKey('setup-desk-state-${s.step}')),
-      );
-      expect(word.data, setupStepWord(_l10n, s), reason: s.step);
-      expect(
-        find.descendant(
-          of: find.byKey(ValueKey('setup-desk-step-${s.step}')),
-          matching: find.byIcon(setupStepIcon(s.state)),
-        ),
-        findsOneWidget,
-        reason: s.step,
-      );
-    }
+    expect(tester.getSize(_steps).width, 320);
+    expect(find.text(_l10n.setupGuideTitle), findsOneWidget);
+    final next = SetupGuidePlan.of(_status).beside!.step;
+    expect(_at(tester), '/setup');
+    expect(tester.widget<SetupStepScreen>(find.byType(SetupStepScreen)).stepId, next);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('with less room the steps are a rail of numbers', (tester) async {
+  testWidgets('from 840 px the list keeps its width beside the page', (tester) async {
     await _pump(tester, size: const Size(1024, 800), at: '/setup/step/look');
-    expect(_steps, findsOneWidget);
-    expect(find.byKey(const ValueKey('setup-desk-state-basics')), findsNothing);
-    expect(
-      find.byKey(const ValueKey('setup-desk-step-basics')),
-      findsOneWidget,
-    );
+    expect(tester.getSize(_steps).width, 320);
     expect(find.byKey(const ValueKey('setup-look-hex')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -185,13 +149,16 @@ void main() {
     await _typeDraft(tester);
 
     // The steps beside it: Stay keeps the step; Leave opens the other.
-    await tester.tap(find.byKey(const ValueKey('setup-desk-step-hours')));
+    await tester.tap(find.byKey(const ValueKey('setup-guide-done')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.tap(find.byKey(const ValueKey('setup-step-hours')));
     await tester.pumpAndSettle();
     expect(_keep, findsOneWidget);
     await tester.tap(_keep);
     await tester.pumpAndSettle();
     expect(_at(tester), '/setup/step/look');
-    await tester.tap(find.byKey(const ValueKey('setup-desk-step-hours')));
+    await tester.tap(find.byKey(const ValueKey('setup-step-hours')));
     await tester.pumpAndSettle();
     await tester.tap(_leave);
     await tester.pumpAndSettle();

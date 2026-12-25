@@ -190,15 +190,7 @@ void main() {
   ) async {
     final pushed = await _pump(tester, _status());
     expect(find.text('Places on the plan'), findsOneWidget);
-    expect(find.text('about 10–20 min'), findsOneWidget);
-    expect(find.text('This goal: 1 of 2 checks done'), findsOneWidget);
-    // #4074 — the other count is named too: every step the space uses.
-    expect(find.text('All steps: 1 of 3'), findsOneWidget);
-    expect(find.text('Includes steps for later'), findsOneWidget);
-    expect(
-      find.byKey(const ValueKey('setup-configuration-overview')),
-      findsOneWidget,
-    );
+    expect(find.text('0 of 1 done'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('setup-guide-next-places')));
     await tester.pump();
     await tester.pump();
@@ -233,39 +225,15 @@ void main() {
     expect(pushed, ['/editor']);
   });
 
-  testWidgets('a step the instance has timed often enough says the observed '
-      'range, and the milestone line follows it', (tester) async {
-    await _pump(tester, _status(), observed: {'places': (low: 4, high: 7)});
-    expect(find.text('about 4–7 min'), findsOneWidget);
-    expect(find.text('about 10–20 min'), findsNothing);
-    expect(find.text('About 4–7 min until: Take bookings'), findsOneWidget);
-  });
-
-  testWidgets('without observations the range is the catalogue rule', (
-    tester,
-  ) async {
-    await _pump(tester, _status());
-    expect(find.text('about 10–20 min'), findsOneWidget);
-    expect(find.text('About 10–20 min until: Take bookings'), findsOneWidget);
-  });
-
-  testWidgets('what can wait is folded, by group', (tester) async {
-    // The list builds what is in view: room for the head's two counts.
-    tester.view
+  testWidgets('what can wait is folded under Later, what is done under Done', (tester) async {
+        tester.view
       ..physicalSize = const Size(800, 1600)
       ..devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await _pump(tester, _status());
-    expect(find.byKey(const ValueKey('setup-guide-optional')), findsOneWidget);
+    expect(find.byKey(const ValueKey('setup-guide-later')), findsOneWidget);
     expect(find.byKey(const ValueKey('setup-guide-done')), findsOneWidget);
     expect(find.text('Services'), findsNothing, reason: 'folded until opened');
-  });
-
-  testWidgets('every chosen milestone reached: the guide says so', (
-    tester,
-  ) async {
-    await _pump(tester, _status(done: true));
-    expect(find.byKey(const ValueKey('setup-guide-all-done')), findsOneWidget);
   });
 
   testWidgets(

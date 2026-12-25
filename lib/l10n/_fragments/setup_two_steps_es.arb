@@ -1,0 +1,17 @@
+{
+  "setupFirstGoalInvoice": "Envíe su primera factura",
+  "setupFirstGoalBooking": "Reciba la primera reserva",
+  "setupFirstGoalFee": "Cobre la primera cuota de socio",
+  "setupFirstGoalCount": "{done} de {total} hechos",
+  "setupValueUsual": "Valores habituales",
+  "setupValueKeep": "Conservar",
+  "setupValueChange": "Cambiar",
+  "setupStepContinue": "Continuar",
+  "setupStepNeededFor": "Necesario para: {step}",
+  "setupGuideAfterGoal": "Más tarde",
+  "setupGoalReady": "Todo está listo",
+  "setupGoalOpenCalendar": "Abrir el calendario",
+  "setupGoalOpenPlan": "Abrir el plano",
+  "setupGoalChargeFees": "Cobrar las cuotas",
+  "setupCheckAndGoLive": "Revisar y abrir"
+}

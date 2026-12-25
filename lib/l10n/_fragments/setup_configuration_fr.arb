@@ -1,13 +1,7 @@
 {
-  "setupOverviewTitle": "État de l’espace",
   "setupOverviewRemaining": "Tâches indispensables restantes : {count}",
   "setupOverviewWaiting": "Cette étape est en attente. Les tâches ci-dessous indiquent qui peut la débloquer.",
   "setupOverviewUnchecked": "Certaines vérifications sont indisponibles. Actualisez l’état avant de considérer la mise en place terminée.",
-  "setupOverviewReady": "Votre objectif est configuré. Vous pouvez le vérifier ou le modifier ici à tout moment.",
-  "setupOverviewChoose": "Choisissez ce dont votre espace a besoin pour voir son parcours de mise en place.",
-  "setupOutcomeProgress": "Avancement par objectif",
-  "setupNextIndependent": "Vous pouvez avancer sur cette tâche pendant que l’étape précédente est en attente.",
-  "setupTaskSaved": "L’état repose sur les réglages enregistrés. Ouvrir une tâche ne la termine pas.",
   "setupNextNamed": "Ensuite : {step}",
   "setupGuidanceTitle": "Conseils et vérifications",
   "setupChoicesSummary": "Réglages qui changeront : {count}",
@@ -28,7 +22,6 @@
   "setupStateMarkedDone": "Configuré, marqué fait par vous",
   "setupStateEnabled": "Activé, encore à configurer",
   "setupStateNeedsDecision": "Attend votre décision",
-  "setupTaskBreadcrumb": "{workspace} › Configurer l'espace › {task}",
   "businessExampleApproveBookings": "Par exemple : quelqu’un demande le jeudi à 10:00 et la gérante le confirme.",
   "businessExampleSeveralRoomsOrSites": "Par exemple : un open space et deux salles de réunion.",
   "businessExamplePublicPage": "Par exemple : quelqu’un du quartier trouve votre page et vous écrit.",
@@ -51,9 +44,5 @@
   "businessExampleTracksPurchases": "Par exemple : le loyer, le ménage, la machine à café.",
   "businessExampleDoorTablet": "Par exemple : les membres passent leur badge sur une tablette à l'entrée en arrivant.",
   "businessExampleOrganised": "Par exemple : une dépense au-delà d’un montant fixé doit être approuvée par deux personnes.",
-  "setupLevelsApplyFailed": "Les choix n'ont pas pu être enregistrés. Réessayez.",
-  "setupGoalChecks": "{required, plural, one{Cet objectif : {ready} contrôle sur {required} terminé} other{Cet objectif : {ready} contrôles sur {required} terminés}}",
-  "setupAllSteps": "Toutes les étapes : {done} sur {total}",
-  "setupAllStepsNote": "Avec les étapes pour plus tard",
-  "setupStepPosition": "Étape {number} sur {total} · {name}"
+  "setupLevelsApplyFailed": "Les choix n'ont pas pu être enregistrés. Réessayez."
 }

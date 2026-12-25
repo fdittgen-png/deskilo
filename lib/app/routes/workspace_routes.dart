@@ -392,7 +392,7 @@ List<RouteBase> _peopleRoutes(RouteEnv env) {
         ),
       ),
       builder: (context, state) =>
-          const SetupGuidePage(pageFor: setupPageFor),
+          SetupGuidePage(pageFor: setupPageFor, mayLeave: setupStepNavigation.requestExit),
       routes: [
         // #2868 — what the space does: a level per process from plain answers.
         GoRoute(

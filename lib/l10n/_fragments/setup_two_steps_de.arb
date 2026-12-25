@@ -1,0 +1,17 @@
+{
+  "setupFirstGoalInvoice": "Verschicken Sie Ihre erste Rechnung",
+  "setupFirstGoalBooking": "Nehmen Sie die erste Buchung an",
+  "setupFirstGoalFee": "Berechnen Sie den ersten Mitgliedsbeitrag",
+  "setupFirstGoalCount": "{done} von {total} erledigt",
+  "setupValueUsual": "Übliche Werte",
+  "setupValueKeep": "Beibehalten",
+  "setupValueChange": "Ändern",
+  "setupStepContinue": "Weiter",
+  "setupStepNeededFor": "Nötig für: {step}",
+  "setupGuideAfterGoal": "Später",
+  "setupGoalReady": "Alles ist bereit",
+  "setupGoalOpenCalendar": "Kalender öffnen",
+  "setupGoalOpenPlan": "Plan öffnen",
+  "setupGoalChargeFees": "Beiträge berechnen",
+  "setupCheckAndGoLive": "Prüfen und live gehen"
+}

@@ -35,7 +35,6 @@ import 'package:deskilo/core/demo/data/floor_plan_repository.dart';
 import 'package:deskilo/core/demo/data/reservation_repository.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/week_grid.dart';
 import 'package:deskilo/features/workspace/domain/setup_status.dart';
-import 'package:deskilo/features/workspace/presentation/screens/setup_guide_screen.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -132,27 +131,15 @@ Future<void> _reloadIntoGuide(WidgetTester tester, _Space space) async {
   expect(_path(tester), '/reserve', reason: 'the space opens on a restart');
   await tester.tap(find.byKey(const ValueKey('setup-resume-open')));
   await tester.pumpAndSettle();
-  expect(find.byType(SetupGuideScreen), findsOneWidget);
+  expect(find.byKey(const ValueKey('setup-guide-list')), findsOneWidget);
 }
 
 const _next = 'setup-guide-next';
 
-/// #3282 — the guide keeps each goal's progress in its "Progress by outcome"
-/// panel, disclosed on demand: the panel is opened and the goal's line read
-/// there, as the guide always showed it.
-Future<void> _expectGoalProgress(WidgetTester tester, String line) async {
-  final details = find.byKey(const ValueKey('setup-outcome-details'));
-  expect(details, findsOneWidget);
-  if (find.textContaining('Take bookings · ').evaluate().isEmpty) {
-    await tester.ensureVisible(details);
-    await tester.tap(details);
-    await tester.pumpAndSettle();
-  }
-  expect(
-    find.descendant(of: details, matching: find.textContaining(line)),
-    findsOneWidget,
-  );
-}
+/// The first goal stands over the guide's list while it is [ahead]; once the
+/// first place is booked it is gone.
+void _expectGoal({required bool ahead}) =>
+    expect(find.byKey(const ValueKey('setup-goal-title')), ahead ? findsOneWidget : findsNothing);
 
 void main() {
   testWidgets('a clean workspace reaches a first booking, reload included', (
@@ -184,7 +171,7 @@ void main() {
     await space.workspace.setDefaultWorkspaceId(id);
 
     await _reloadIntoGuide(tester, space);
-    await _expectGoalProgress(tester, 'Take bookings · 2 of 4 done');
+    _expectGoal(ahead: true);
     expect(await space.step('places'), SetupStepState.needsConfiguration);
     expect(
       await space.step('member_rights'),
@@ -207,7 +194,7 @@ void main() {
     // 3. The resource is created; the app starts afresh over the same data.
     space.plan.seedSmallPlan(workspaceId: id);
     await _reloadIntoGuide(tester, space);
-    await _expectGoalProgress(tester, 'Take bookings · 3 of 4 done');
+    _expectGoal(ahead: true);
     expect(await space.step('places'), SetupStepState.ready);
     expect(await space.step('hours'), SetupStepState.ready);
     expect(
@@ -223,7 +210,11 @@ void main() {
     );
     expect(find.byKey(const ValueKey('$_next-places')), findsNothing);
     // The steps beside the guide are open to the owner in any order.
-    final rights = find.byKey(const ValueKey('setup-desk-step-member_rights'));
+    final later = find.byKey(const ValueKey('setup-guide-later'));
+    await tester.ensureVisible(later);
+    await tester.tap(later);
+    await tester.pumpAndSettle();
+    final rights = find.byKey(const ValueKey('setup-step-member_rights'));
     await tester.ensureVisible(rights);
     await tester.tap(rights);
     await tester.pumpAndSettle();
@@ -248,7 +239,7 @@ void main() {
       await space.step('first_booking'),
       SetupStepState.needsConfiguration,
     );
-    await _expectGoalProgress(tester, 'Take bookings · Done');
+    _expectGoal(ahead: true); // everything is ready, nobody has booked yet
     expect(
       find.byKey(const ValueKey('$_next-pricing')),
       findsOneWidget,
@@ -291,8 +282,7 @@ void main() {
 
     // The owner is shown what remains: the later outcomes are not reached.
     expect(await space.reached('money'), isFalse);
-    await _expectGoalProgress(tester, 'Take bookings · Done');
-    expect(find.textContaining('Ready for money · 5 of 7 done'), findsOneWidget);
-    expect(find.textContaining('Live · 6 of 9 done'), findsOneWidget);
+    _expectGoal(ahead: false);
+    expect(find.byKey(const ValueKey('setup-guide-later')), findsOneWidget);
   });
 }

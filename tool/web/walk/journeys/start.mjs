@@ -20,7 +20,7 @@ export default {
     await createBusiness(owner, t, business);
     // A new business opens on its status: what is set up and what comes next.
     await owner.step('sees its overview', async (app) => {
-      await app.see(t('setupOverviewTitle'));
+      await app.see(t('setupGuideTitle'));
       await app.see(business);
     });
   },

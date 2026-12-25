@@ -209,19 +209,38 @@ class FakeLocalSetupRepository implements LocalSetupRepository {
   @override
   Future<void> acknowledgeStep(String workspaceId, String step) async {
     stepCalls.add('ack:$step');
-    _markStep(step, (s) => s.manual
-        ? SetupStepState.ready
-        : SetupStepState.deferred);
+    // a yes to the usual values settles the step, as setup_step_acknowledge does
+    final usual = status.steps.any((s) => s.step == step && s.value == SetupStepValue.usual);
+    if (usual) _kept.add(step);
+    _markStep(
+      step,
+      (s) => usual || s.manual ? SetupStepState.ready : SetupStepState.deferred,
+      value: usual ? SetupStepValue.set : null,
+    );
   }
 
   @override
   Future<void> clearStepAcknowledgement(String workspaceId, String step) async {
     stepCalls.add('clear:$step');
-    _markStep(step, (_) => SetupStepState.needsConfiguration);
+    final wasKept = _kept.remove(step);
+    _markStep(
+      step,
+      (_) => wasKept ? SetupStepState.ready : SetupStepState.needsConfiguration,
+      value: wasKept ? SetupStepValue.usual : null,
+    );
   }
 
-  /// Like the server: the step's state follows the acknowledgement.
-  void _markStep(String step, SetupStepState Function(SetupStepStatus) state) {
+  /// The steps whose usual values were kept, which Undo takes back.
+  final Set<String> _kept = {};
+
+  /// Like the server: the step's state follows the acknowledgement, and so does
+  /// its [value]; a status that names values calls a step marked done set.
+  void _markStep(String step, SetupStepState Function(SetupStepStatus) state, {SetupStepValue? value}) {
+    SetupStepValue? valueOf(SetupStepStatus s) => switch ((value, s.value)) {
+      (final v?, _) => v,
+      (_, null) => null,
+      _ => state(s) == SetupStepState.ready ? SetupStepValue.set : SetupStepValue.missing,
+    };
     final before = status;
     status = SetupStatus(
       milestones: before.milestones,
@@ -233,6 +252,7 @@ class FakeLocalSetupRepository implements LocalSetupRepository {
               milestone: s.milestone,
               required: s.required,
               state: state(s),
+              value: valueOf(s),
               route: s.route,
               blockedBy: s.blockedBy,
               manual: s.manual,
@@ -242,6 +262,12 @@ class FakeLocalSetupRepository implements LocalSetupRepository {
           else
             s,
       ],
+    );
+    // the goal's steps are the guide's steps: they change with them
+    status = SetupStatus(
+      steps: status.steps,
+      milestones: before.milestones,
+      firstGoal: before.firstGoal?.withStepsOf(status.steps),
     );
   }
 

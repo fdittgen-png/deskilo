@@ -1,0 +1,75 @@
+{
+  "setupFirstGoalInvoice": "Send your first invoice",
+  "@setupFirstGoalInvoice": {
+    "description": "Heading of the setup guide while a business has not issued an invoice yet."
+  },
+  "setupFirstGoalBooking": "Take the first booking",
+  "@setupFirstGoalBooking": {
+    "description": "Heading of the setup guide while nobody has booked a place, a class or an appointment yet."
+  },
+  "setupFirstGoalFee": "Charge the first membership fee",
+  "@setupFirstGoalFee": {
+    "description": "Heading of the setup guide of an association that has not charged a membership fee yet."
+  },
+  "setupFirstGoalCount": "{done} of {total} done",
+  "@setupFirstGoalCount": {
+    "description": "The one counter of the setup guide, under its heading: how many of the one or two steps before the first goal are done. Both numbers are figures read as values. [not a count: done, total]",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "setupValueUsual": "Usual values",
+  "@setupValueUsual": {
+    "description": "Under a step of the setup guide that still holds what every new business starts with."
+  },
+  "setupValueKeep": "Keep",
+  "@setupValueKeep": {
+    "description": "Button: the usual values of this step are right for the business; the step counts as done."
+  },
+  "setupValueChange": "Change",
+  "@setupValueChange": {
+    "description": "Button: opens a step that holds the usual values, to change them."
+  },
+  "setupStepContinue": "Continue",
+  "@setupStepContinue": {
+    "description": "The one button of the next step in the setup guide: opens it."
+  },
+  "setupStepNeededFor": "Needed for: {step}",
+  "@setupStepNeededFor": {
+    "description": "Under a step of the setup guide that another step waits for: names that step.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "setupGuideAfterGoal": "Later",
+  "@setupGuideAfterGoal": {
+    "description": "Folded group of the setup guide: every step that can wait until after the first goal."
+  },
+  "setupGoalReady": "Everything is ready",
+  "@setupGoalReady": {
+    "description": "Card of the setup guide once the steps before the first goal are done."
+  },
+  "setupGoalOpenCalendar": "Open the calendar",
+  "@setupGoalOpenCalendar": {
+    "description": "Button of the ready card: opens the calendar, where a class or an appointment is booked."
+  },
+  "setupGoalOpenPlan": "Open the plan",
+  "@setupGoalOpenPlan": {
+    "description": "Button of the ready card: opens the plan, where a place is booked."
+  },
+  "setupGoalChargeFees": "Charge the fees",
+  "@setupGoalChargeFees": {
+    "description": "Button of the ready card: opens the page where the members' fees are charged."
+  },
+  "setupCheckAndGoLive": "Check and go live",
+  "@setupCheckAndGoLive": {
+    "description": "Link of the setup guide to the page that reviews the answers and opens the business."
+  }
+}

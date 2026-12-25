@@ -13,6 +13,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_surface.dart' show taskShown;
+import '../../providers/local_setup_providers.dart';
 import 'setup_next_step_button.dart';
 
 part 'setup_return_bar.g.dart';
@@ -151,6 +152,8 @@ class _SetupReturnBarState extends ConsumerState<SetupReturnBar> {
                             .read(setupReturnPendingProvider.notifier)
                             .set(open: false);
                         widget.router.go('/setup');
+                        // what the step saved is read again, whichever list shows it
+                        ref.invalidate(workspaceSetupStatusProvider);
                       },
                     ),
                     SetupNextStepButton(router: widget.router, routeStep: _routeStep),

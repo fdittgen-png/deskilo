@@ -83553,18 +83553,6 @@ abstract class AppLocalizations {
   /// **'Advanced settings'**
   String get setupAdvancedSettings;
 
-  /// #4074 the setup head's count of every step the space uses, named as all steps. The numbers are figures after a label and a colon, read as values. [not a count: done, total]
-  ///
-  /// In en, this message translates to:
-  /// **'All steps: {done} of {total}'**
-  String setupAllSteps(int done, int total);
-
-  /// #4074 the line under the all-steps count: it includes steps for later.
-  ///
-  /// In en, this message translates to:
-  /// **'Includes steps for later'**
-  String get setupAllStepsNote;
-
   /// #3703 the setup questions: an answer saved before sources were kept, until the owner confirms it
   ///
   /// In en, this message translates to:
@@ -83751,6 +83739,12 @@ abstract class AppLocalizations {
   /// **'The basics could not be saved. Try again.'**
   String get setupBasicsSaveFailed;
 
+  /// Link of the setup guide to the page that reviews the answers and opens the business.
+  ///
+  /// In en, this message translates to:
+  /// **'Check and go live'**
+  String get setupCheckAndGoLive;
+
   /// Workspace configuration guidance and status.
   ///
   /// In en, this message translates to:
@@ -83823,12 +83817,6 @@ abstract class AppLocalizations {
   /// **'Preview only — nothing has been applied.'**
   String get setupChoicesUnsaved;
 
-  /// #3629 the setup guide's steps beside a step on a large window: how many of the steps the space uses are done.
-  ///
-  /// In en, this message translates to:
-  /// **'{total, plural, one{{total} step} other{{total} steps}}, {done, plural, =0{none done} one{{done} done} other{{done} done}}'**
-  String setupDeskProgress(int done, int total);
-
   /// #2869 setup drafts: another configurer changed the setup step's draft meanwhile
   ///
   /// In en, this message translates to:
@@ -83895,6 +83883,30 @@ abstract class AppLocalizations {
   /// **'Open the roles'**
   String get setupEmployeesRoles;
 
+  /// Heading of the setup guide while nobody has booked a place, a class or an appointment yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the first booking'**
+  String get setupFirstGoalBooking;
+
+  /// The one counter of the setup guide, under its heading: how many of the one or two steps before the first goal are done. Both numbers are figures read as values. [not a count: done, total]
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String setupFirstGoalCount(int done, int total);
+
+  /// Heading of the setup guide of an association that has not charged a membership fee yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Charge the first membership fee'**
+  String get setupFirstGoalFee;
+
+  /// Heading of the setup guide while a business has not issued an invoice yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Send your first invoice'**
+  String get setupFirstGoalInvoice;
+
   /// #3076 — the check page says which goal decides what stops opening.
   ///
   /// In en, this message translates to:
@@ -83907,17 +83919,29 @@ abstract class AppLocalizations {
   /// **'Change'**
   String get setupGoalChange;
 
-  /// #4074 the setup head's count of the chosen goal's checks, named as the goal's. The count is of the checks (required); how many are done is a figure read as a value. [not a count: ready]
+  /// Button of the ready card: opens the page where the members' fees are charged.
   ///
   /// In en, this message translates to:
-  /// **'{required, plural, one{This goal: {ready} of {required} check done} other{This goal: {ready} of {required} checks done}}'**
-  String setupGoalChecks(int ready, int required);
+  /// **'Charge the fees'**
+  String get setupGoalChargeFees;
 
-  /// #3076 — the hub states the goal the space chose, derived from the last milestone that applies.
+  /// Button of the ready card: opens the calendar, where a class or an appointment is booked.
   ///
   /// In en, this message translates to:
-  /// **'Your goal: {milestone}'**
-  String setupGoalLine(String milestone);
+  /// **'Open the calendar'**
+  String get setupGoalOpenCalendar;
+
+  /// Button of the ready card: opens the plan, where a place is booked.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the plan'**
+  String get setupGoalOpenPlan;
+
+  /// Card of the setup guide once the steps before the first goal are done.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is ready'**
+  String get setupGoalReady;
 
   /// #2875 setup grow steps: setupGrowBooksAccrual
   ///
@@ -84291,23 +84315,11 @@ abstract class AppLocalizations {
   /// **'Guidance and checks'**
   String get setupGuidanceTitle;
 
-  /// #2869 setup guide: opens the levels screen to add the step's part of the space
+  /// Folded group of the setup guide: every step that can wait until after the first goal.
   ///
   /// In en, this message translates to:
-  /// **'Add it'**
-  String get setupGuideAddIt;
-
-  /// #2869 setup guide: the folded group of steps whose feature is outside the levels the owner chose
-  ///
-  /// In en, this message translates to:
-  /// **'Add more to your space'**
-  String get setupGuideAddMore;
-
-  /// #2869 setup guide: setupGuideAllDone
-  ///
-  /// In en, this message translates to:
-  /// **'Your space has everything you chose.'**
-  String get setupGuideAllDone;
+  /// **'Later'**
+  String get setupGuideAfterGoal;
 
   /// #2869 setup guide: setupGuideBanner. The number is not a count: it is a ratio or progress fraction of two numerals (a position). [not a count: ready, required]
   ///
@@ -84320,29 +84332,11 @@ abstract class AppLocalizations {
     String step,
   );
 
-  /// #2869 setup guide: setupGuideDeferred
-  ///
-  /// In en, this message translates to:
-  /// **'Set aside'**
-  String get setupGuideDeferred;
-
   /// #2869 setup guide: setupGuideDone
   ///
   /// In en, this message translates to:
   /// **'Done'**
   String get setupGuideDone;
-
-  /// #2869 setup guide: a step's time as a range (the catalogue estimate to twice it), never a promise. The number is not a count: it is a duration or size shown with an invariant unit symbol (h, min, s, MB). [not a count: low, high]
-  ///
-  /// In en, this message translates to:
-  /// **'about {low}–{high} min'**
-  String setupGuideEstimate(int low, int high);
-
-  /// #2869 setup guide: setupGuideLater
-  ///
-  /// In en, this message translates to:
-  /// **'For a later milestone'**
-  String get setupGuideLater;
 
   /// #2868 setup levels: setupGuideLevelsLink
   ///
@@ -84356,29 +84350,11 @@ abstract class AppLocalizations {
   /// **'Mark as done'**
   String get setupGuideMarkDone;
 
-  /// #2869 setup guide: setupGuideNext
-  ///
-  /// In en, this message translates to:
-  /// **'Next'**
-  String get setupGuideNext;
-
   /// #2875 setup guide locks: setupGuideNoInvoicing
   ///
   /// In en, this message translates to:
   /// **'{money, select, statements{Invoicing is not chosen: members get statements of what they owe and pay against them. No VAT, numbering or e-invoicing is needed, so the guide does not ask for them.} other{Invoicing is not chosen: no VAT, numbering or e-invoicing is needed, so the guide does not ask for them.}}'**
   String setupGuideNoInvoicing(String money);
-
-  /// #2869 setup guide: the state of a step outside the chosen levels
-  ///
-  /// In en, this message translates to:
-  /// **'Not in your setup'**
-  String get setupGuideNotInSetup;
-
-  /// #2869 setup guide: setupGuideOptional
-  ///
-  /// In en, this message translates to:
-  /// **'More for your space'**
-  String get setupGuideOptional;
 
   /// #2869 setup guide: setupGuideProgress. The number is not a count: it is a ratio or progress fraction of two numerals (a position). [not a count: ready, required]
   ///
@@ -84404,12 +84380,6 @@ abstract class AppLocalizations {
   /// **'Setup guide'**
   String get setupGuideTitle;
 
-  /// #2869 setup guide: setupGuideToDo
-  ///
-  /// In en, this message translates to:
-  /// **'What it still needs'**
-  String get setupGuideToDo;
-
   /// #2872 — opens the public demo at the screen where this step is done, in a space where it is already set up.
   ///
   /// In en, this message translates to:
@@ -84421,18 +84391,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The setup status could not be read. Try again in a moment.'**
   String get setupGuideUnavailable;
-
-  /// #2869 — the time the next milestone still needs, as a range summed from its open steps' estimates. The number is not a count: it is a duration or size shown with an invariant unit symbol (h, min, s, MB). [not a count: low, high]
-  ///
-  /// In en, this message translates to:
-  /// **'About {low}–{high} min until: {milestone}'**
-  String setupGuideUntil(int low, int high, String milestone);
-
-  /// #2869 setup guide: setupGuideWaiting
-  ///
-  /// In en, this message translates to:
-  /// **'Waiting'**
-  String get setupGuideWaiting;
 
   /// #2869 setup guide: setupGuideWaitsFor
   ///
@@ -84637,12 +84595,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This is the real space: it is live.'**
   String get setupLaunchIsLive;
-
-  /// #2876 setup launch: setupLaunchLink
-  ///
-  /// In en, this message translates to:
-  /// **'Check your answers and go live'**
-  String get setupLaunchLink;
 
   /// #2876 setup launch: setupLaunchMilestones
   ///
@@ -85241,12 +85193,6 @@ abstract class AppLocalizations {
   /// Workspace configuration guidance and status.
   ///
   /// In en, this message translates to:
-  /// **'You can do this while the earlier milestone is waiting.'**
-  String get setupNextIndependent;
-
-  /// Workspace configuration guidance and status.
-  ///
-  /// In en, this message translates to:
   /// **'Next: {step}'**
   String setupNextNamed(String step);
 
@@ -85508,35 +85454,11 @@ abstract class AppLocalizations {
   /// **'These keys do not show whether they are test or live keys. Check them in the provider\'s dashboard.'**
   String get setupOnlineTestUnverified;
 
-  /// Workspace configuration guidance and status.
-  ///
-  /// In en, this message translates to:
-  /// **'Progress by outcome'**
-  String get setupOutcomeProgress;
-
-  /// Workspace configuration guidance and status.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose what your workspace needs to see its setup plan.'**
-  String get setupOverviewChoose;
-
-  /// Workspace configuration guidance and status.
-  ///
-  /// In en, this message translates to:
-  /// **'Your chosen goal is configured. You can review or change it here at any time.'**
-  String get setupOverviewReady;
-
   /// Workspace configuration guidance and status. The number is not a count: it is a figure after a label and a colon or in brackets, read as a value; the sentence has no noun to agree with. [not a count: count]
   ///
   /// In en, this message translates to:
   /// **'Required tasks remaining: {count}'**
   String setupOverviewRemaining(int count);
-
-  /// Workspace configuration guidance and status.
-  ///
-  /// In en, this message translates to:
-  /// **'Workspace status'**
-  String get setupOverviewTitle;
 
   /// Workspace configuration guidance and status.
   ///
@@ -86204,6 +86126,12 @@ abstract class AppLocalizations {
   /// **'Configured and checked'**
   String get setupStateVerified;
 
+  /// The one button of the next step in the setup guide: opens it.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get setupStepContinue;
+
   /// #3076 — on the last step page of the guide: goes back to the guide, nothing is left.
   ///
   /// In en, this message translates to:
@@ -86474,6 +86402,12 @@ abstract class AppLocalizations {
   /// **'Leave this step?'**
   String get setupStepLeaveTitle;
 
+  /// Under a step of the setup guide that another step waits for: names that step.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed for: {step}'**
+  String setupStepNeededFor(String step);
+
   /// #3076 — on a step page of the guide: goes on to the next step still to do.
   ///
   /// In en, this message translates to:
@@ -86485,12 +86419,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open it'**
   String get setupStepOpenScreen;
-
-  /// #4074 where a step stands in the guide and its name, beside its number. The numbers are positions, not a quantity. [not a count: number, total]
-  ///
-  /// In en, this message translates to:
-  /// **'Step {number} of {total} · {name}'**
-  String setupStepPosition(int number, int total, String name);
 
   /// #2870 setup steps: setupStepPreviewTitle
   ///
@@ -86732,17 +86660,23 @@ abstract class AppLocalizations {
   /// **'VAT'**
   String get setupStepTitleVat;
 
-  /// #3282 the breadcrumb on a setup task: the workspace, the configuration home, the task.
+  /// Button: opens a step that holds the usual values, to change them.
   ///
   /// In en, this message translates to:
-  /// **'{workspace} › Configure workspace › {task}'**
-  String setupTaskBreadcrumb(String workspace, String task);
+  /// **'Change'**
+  String get setupValueChange;
 
-  /// Workspace configuration guidance and status.
+  /// Button: the usual values of this step are right for the business; the step counts as done.
   ///
   /// In en, this message translates to:
-  /// **'Status is based on saved settings. Opening a task does not complete it.'**
-  String get setupTaskSaved;
+  /// **'Keep'**
+  String get setupValueKeep;
+
+  /// Under a step of the setup guide that still holds what every new business starts with.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual values'**
+  String get setupValueUsual;
 
   /// Screen-reader announcement when the bar is swiped away (#1173)
   ///

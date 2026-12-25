@@ -3,10 +3,6 @@
   "@setupLaunchTitle": {
     "description": "#2876 setup launch: setupLaunchTitle"
   },
-  "setupLaunchLink": "Antworten prüfen und live gehen",
-  "@setupLaunchLink": {
-    "description": "#2876 setup launch: setupLaunchLink"
-  },
   "setupLaunchMilestones": "Meilensteine",
   "@setupLaunchMilestones": {
     "description": "#2876 setup launch: setupLaunchMilestones"

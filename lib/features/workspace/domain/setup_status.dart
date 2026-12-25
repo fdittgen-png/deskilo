@@ -210,8 +210,10 @@ class SetupStatus {
     return SetupFirstGoal(
       goal: goal,
       steps: [
-        for (final s in steps)
-          if (ids.contains(s.step)) s,
+        // in the goal's own order, which is not the guide's
+        for (final id in ids)
+          for (final s in steps)
+            if (s.step == id) s,
       ],
       reached: r.boolOr('reached', fallback: false),
     ).withStepsOf(steps);
@@ -243,16 +245,6 @@ class SetupStatus {
   SetupMilestoneStatus? get goal {
     for (final m in milestones.reversed) {
       if (m.applies) return m;
-    }
-    return null;
-  }
-
-  /// #3076 — the next step to open after [step]: the first one behind it,
-  /// in guide order, that still needs configuring; null when none is left.
-  SetupStepStatus? stepAfter(String step) {
-    final at = steps.indexWhere((s) => s.step == step);
-    for (final s in steps.skip(at + 1)) {
-      if (s.state == SetupStepState.needsConfiguration) return s;
     }
     return null;
   }
@@ -345,13 +337,6 @@ class SetupStatus {
     for (final s in steps)
       if (!s.required && s.state == SetupStepState.needsConfiguration) s,
   ];
-
-  /// #2869 — what the next milestone still needs, as a range: its open
-  /// steps' ranges summed end to end, each observed or from the catalogue.
-  SetupEstimate get toNextMilestone => (
-    low: toDo.fold(0, (sum, s) => sum + s.estimate.low),
-    high: toDo.fold(0, (sum, s) => sum + s.estimate.high),
-  );
 
   /// This status with every step's observed range taken from [ranges]
   /// (by step id); a step the instance has not observed keeps none.

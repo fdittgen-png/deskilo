@@ -1,10 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #2869 (0545) — the setup guide's own actions on a step. A step the
-// server cannot verify is marked done, an optional one set aside for
-// later, and either taken back; a required step the server verifies
-// offers neither — it has to be set up. The server applies the same rules
-// (acknowledge_setup_step) and refuses what this would not offer.
+// The setup guide's own actions on a step. A step that holds the usual values
+// is kept as it is, one the server cannot verify is marked done, and either is
+// taken back; any other step has to be set up. The server applies the same
+// rules (acknowledge_setup_step) and refuses what this would not offer.
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../domain/local_setup.dart';
@@ -14,40 +13,38 @@ import '../providers/local_setup_providers.dart';
 part 'setup_step_actions.g.dart';
 
 /// What a step offers.
-enum SetupStepOffer { later, done, undo }
+enum SetupStepOffer { keep, done, undo }
 
+/// Does what a person answers to a step on the guide's own page.
 class SetupStepActions {
   const SetupStepActions(this._repository);
   final LocalSetupRepository _repository;
 
-  /// The one action [step] offers, or null.
-  static SetupStepOffer? offerFor(SetupStepStatus step) {
-    final open = step.state == SetupStepState.needsConfiguration;
-    if (step.state == SetupStepState.deferred ||
-        (step.manual && step.state == SetupStepState.ready)) {
-      return SetupStepOffer.undo;
-    }
-    if (step.manual && open) return SetupStepOffer.done;
-    if (!step.required && open) return SetupStepOffer.later;
+  /// The one action [step] offers, or null. The status does not say whether a
+  /// set step was set or only kept, so [kept] tells it.
+  static SetupStepOffer? offerFor(SetupStepStatus step, {bool kept = false}) {
+    if (step.settled) return step.manual || kept ? SetupStepOffer.undo : null;
+    if (step.value == SetupStepValue.usual) return SetupStepOffer.keep;
+    if (step.manual && step.state == SetupStepState.needsConfiguration) return SetupStepOffer.done;
     return null;
   }
 
   /// Does what [step] offers in [workspaceId]. Returns false, writing
   /// nothing, when it offers nothing; a server refusal propagates.
-  Future<bool> run(String workspaceId, SetupStepStatus step) async {
-    switch (offerFor(step)) {
+  Future<bool> run(String workspaceId, SetupStepStatus step, {bool kept = false}) async {
+    switch (offerFor(step, kept: kept)) {
       case null:
         return false;
       case SetupStepOffer.undo:
         await _repository.clearStepAcknowledgement(workspaceId, step.step);
-      case SetupStepOffer.later || SetupStepOffer.done:
+      case SetupStepOffer.keep || SetupStepOffer.done:
         await _repository.acknowledgeStep(workspaceId, step.step);
     }
     return true;
   }
 }
 
-/// #2869 (0545) — the guide's Later, Mark as done and Undo.
+/// The guide's Keep, Mark as done and Undo.
 @riverpod
 SetupStepActions setupStepActions(Ref ref) =>
     SetupStepActions(ref.watch(localSetupRepositoryProvider));

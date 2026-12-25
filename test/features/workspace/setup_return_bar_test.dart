@@ -195,7 +195,7 @@ void main() {
     await tester.tap(find.byType(BackButton).hitTestable());
     await _frames(tester);
     expect(find.byType(SetupGuideScreen), findsOneWidget);
-    expect(find.byKey(const ValueKey('setup-guide-all-done')), findsOneWidget);
+    expect(find.byKey(const ValueKey('setup-guide-ready')), findsOneWidget);
     expect(find.byKey(const ValueKey('setup-return-bar')), findsNothing);
   });
 

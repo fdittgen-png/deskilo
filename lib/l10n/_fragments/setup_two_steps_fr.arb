@@ -1,0 +1,17 @@
+{
+  "setupFirstGoalInvoice": "Envoyez votre première facture",
+  "setupFirstGoalBooking": "Prenez la première réservation",
+  "setupFirstGoalFee": "Facturez la première cotisation",
+  "setupFirstGoalCount": "{done} sur {total} fait",
+  "setupValueUsual": "Valeurs habituelles",
+  "setupValueKeep": "Garder",
+  "setupValueChange": "Modifier",
+  "setupStepContinue": "Continuer",
+  "setupStepNeededFor": "Nécessaire pour : {step}",
+  "setupGuideAfterGoal": "Plus tard",
+  "setupGoalReady": "Tout est prêt",
+  "setupGoalOpenCalendar": "Ouvrir le calendrier",
+  "setupGoalOpenPlan": "Ouvrir le plan",
+  "setupGoalChargeFees": "Facturer les cotisations",
+  "setupCheckAndGoLive": "Vérifier et ouvrir"
+}

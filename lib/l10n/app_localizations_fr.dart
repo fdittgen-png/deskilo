@@ -54765,14 +54765,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupAdvancedSettings => 'Réglages avancés';
 
   @override
-  String setupAllSteps(int done, int total) {
-    return 'Toutes les étapes : $done sur $total';
-  }
-
-  @override
-  String get setupAllStepsNote => 'Avec les étapes pour plus tard';
-
-  @override
   String get setupAnswerSourceEarlier =>
       'Répondu avant que les réponses disent leur origine : confirmez ou modifiez.';
 
@@ -54984,6 +54976,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les informations de base n’ont pas pu être enregistrées. Réessayez.';
 
   @override
+  String get setupCheckAndGoLive => 'Vérifier et ouvrir';
+
+  @override
   String get setupChoicesAdvanced => 'Ajuster chaque domaine';
 
   @override
@@ -55027,24 +55022,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aperçu uniquement : rien n’a été appliqué.';
 
   @override
-  String setupDeskProgress(int done, int total) {
-    String _temp0 = intl.Intl.pluralLogic(
-      total,
-      locale: localeName,
-      other: '$total étapes',
-      one: '$total étape',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      done,
-      locale: localeName,
-      other: '$done faites',
-      one: '$done faite',
-      zero: 'aucune faite',
-    );
-    return '$_temp0, $_temp1';
-  }
-
-  @override
   String get setupDraftChanged =>
       'Modifié par quelqu’un d’autre pendant votre saisie.';
 
@@ -55082,6 +55059,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupEmployeesRoles => 'Ouvrir les rôles';
 
   @override
+  String get setupFirstGoalBooking => 'Prenez la première réservation';
+
+  @override
+  String setupFirstGoalCount(int done, int total) {
+    return '$done sur $total fait';
+  }
+
+  @override
+  String get setupFirstGoalFee => 'Facturez la première cotisation';
+
+  @override
+  String get setupFirstGoalInvoice => 'Envoyez votre première facture';
+
+  @override
   String setupGoalBecause(String milestone) {
     return 'Parce que votre objectif est : $milestone.';
   }
@@ -55090,20 +55081,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupGoalChange => 'Changer';
 
   @override
-  String setupGoalChecks(int ready, int required) {
-    String _temp0 = intl.Intl.pluralLogic(
-      required,
-      locale: localeName,
-      other: 'Cet objectif : $ready contrôles sur $required terminés',
-      one: 'Cet objectif : $ready contrôle sur $required terminé',
-    );
-    return '$_temp0';
-  }
+  String get setupGoalChargeFees => 'Facturer les cotisations';
 
   @override
-  String setupGoalLine(String milestone) {
-    return 'Votre objectif : $milestone';
-  }
+  String get setupGoalOpenCalendar => 'Ouvrir le calendrier';
+
+  @override
+  String get setupGoalOpenPlan => 'Ouvrir le plan';
+
+  @override
+  String get setupGoalReady => 'Tout est prêt';
 
   @override
   String get setupGrowBooksAccrual => 'Les produits comptent à la facturation.';
@@ -55349,14 +55336,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupGuidanceTitle => 'Conseils et vérifications';
 
   @override
-  String get setupGuideAddIt => 'L\'ajouter';
-
-  @override
-  String get setupGuideAddMore => 'Ajouter à votre espace';
-
-  @override
-  String get setupGuideAllDone =>
-      'Votre espace a tout ce que vous avez choisi.';
+  String get setupGuideAfterGoal => 'Plus tard';
 
   @override
   String setupGuideBanner(
@@ -55369,27 +55349,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get setupGuideDeferred => 'Mis de côté';
-
-  @override
   String get setupGuideDone => 'Fait';
-
-  @override
-  String setupGuideEstimate(int low, int high) {
-    return 'environ $low à $high min';
-  }
-
-  @override
-  String get setupGuideLater => 'Pour une étape suivante';
 
   @override
   String get setupGuideLevelsLink => 'Choisir ce que fait votre entreprise';
 
   @override
   String get setupGuideMarkDone => 'Marquer comme fait';
-
-  @override
-  String get setupGuideNext => 'Ensuite';
 
   @override
   String setupGuideNoInvoicing(String money) {
@@ -55399,12 +55365,6 @@ class AppLocalizationsFr extends AppLocalizations {
     });
     return '$_temp0';
   }
-
-  @override
-  String get setupGuideNotInSetup => 'Pas dans votre configuration';
-
-  @override
-  String get setupGuideOptional => 'Plus pour votre espace';
 
   @override
   String setupGuideProgress(int ready, int required) {
@@ -55421,22 +55381,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupGuideTitle => 'Guide de mise en place';
 
   @override
-  String get setupGuideToDo => 'Ce qu\'il reste à faire';
-
-  @override
   String get setupGuideTryDemo => 'L’essayer dans la démo';
 
   @override
   String get setupGuideUnavailable =>
       'L\'état de la mise en place n\'a pas pu être lu. Réessayez dans un instant.';
-
-  @override
-  String setupGuideUntil(int low, int high, String milestone) {
-    return 'Environ $low à $high min avant : $milestone';
-  }
-
-  @override
-  String get setupGuideWaiting => 'En attente';
 
   @override
   String setupGuideWaitsFor(String steps) {
@@ -55558,9 +55507,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get setupLaunchIsLive => 'C’est l’espace réel : il est ouvert.';
-
-  @override
-  String get setupLaunchLink => 'Vérifier vos réponses et ouvrir';
 
   @override
   String get setupLaunchMilestones => 'Étapes clés';
@@ -55943,10 +55889,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les réglages des nouveaux membres n’ont pas pu être enregistrés. Réessayez.';
 
   @override
-  String get setupNextIndependent =>
-      'Vous pouvez avancer sur cette tâche pendant que l’étape précédente est en attente.';
-
-  @override
   String setupNextNamed(String step) {
     return 'Ensuite : $step';
   }
@@ -56123,23 +56065,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ces clés n’indiquent pas si ce sont des clés de test ou de production. Vérifiez-les dans le tableau de bord du prestataire.';
 
   @override
-  String get setupOutcomeProgress => 'Avancement par objectif';
-
-  @override
-  String get setupOverviewChoose =>
-      'Choisissez ce dont votre espace a besoin pour voir son parcours de mise en place.';
-
-  @override
-  String get setupOverviewReady =>
-      'Votre objectif est configuré. Vous pouvez le vérifier ou le modifier ici à tout moment.';
-
-  @override
   String setupOverviewRemaining(int count) {
     return 'Tâches indispensables restantes : $count';
   }
-
-  @override
-  String get setupOverviewTitle => 'État de l’espace';
 
   @override
   String get setupOverviewUnchecked =>
@@ -56576,6 +56504,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupStateVerified => 'Configuré et vérifié';
 
   @override
+  String get setupStepContinue => 'Continuer';
+
+  @override
   String get setupStepDone => 'Terminé';
 
   @override
@@ -56752,15 +56683,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupStepLeaveTitle => 'Quitter cette étape ?';
 
   @override
+  String setupStepNeededFor(String step) {
+    return 'Nécessaire pour : $step';
+  }
+
+  @override
   String get setupStepNext => 'Étape suivante';
 
   @override
   String get setupStepOpenScreen => 'L’ouvrir';
-
-  @override
-  String setupStepPosition(int number, int total, String name) {
-    return 'Étape $number sur $total · $name';
-  }
 
   @override
   String get setupStepPreviewTitle => 'Ce que verront vos membres';
@@ -56887,13 +56818,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupStepTitleVat => 'TVA';
 
   @override
-  String setupTaskBreadcrumb(String workspace, String task) {
-    return '$workspace › Configurer l\'espace › $task';
-  }
+  String get setupValueChange => 'Modifier';
 
   @override
-  String get setupTaskSaved =>
-      'L’état repose sur les réglages enregistrés. Ouvrir une tâche ne la termine pas.';
+  String get setupValueKeep => 'Garder';
+
+  @override
+  String get setupValueUsual => 'Valeurs habituelles';
 
   @override
   String get shellBarHiddenAnnounce => 'Barre de navigation masquée';

@@ -16,7 +16,6 @@ import 'package:deskilo/core/demo/seed/demo_second_space_seed.dart';
 import 'package:deskilo/features/reservations/application/getting_started_hint.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/getting_started_card.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
-import 'package:deskilo/features/workspace/presentation/screens/setup_guide_screen.dart';
 import 'package:deskilo/features/workspace/providers/local_setup_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -105,13 +104,13 @@ void main() {
     await tester.ensureVisible(find.byKey(const ValueKey('setup-resume-open')));
     await tester.tap(find.byKey(const ValueKey('setup-resume-open')));
     await tester.pumpAndSettle();
-    expect(find.byType(SetupGuideScreen), findsOneWidget);
+    expect(find.byKey(const ValueKey('setup-guide-list')), findsOneWidget);
     expect(
       container.read(routerProvider).routeInformationProvider.value.uri.path,
       '/setup',
     );
     expect(
-      find.byKey(const ValueKey('setup-guide-next-pricing')),
+      find.byKey(const ValueKey('setup-step-pricing')),
       findsOneWidget,
     );
   });

@@ -33,10 +33,11 @@ Future<void> walkPracticeGuide(WidgetTester tester, Size size) async {
   };
   router.go('/setup');
   await settleFrames(tester);
-  final add = find.byKey(const ValueKey('setup-guide-add-more'));
-  if (add.evaluate().isNotEmpty) {
-    await tester.ensureVisible(add);
-    await tester.tap(add);
+  for (final group in ['later', 'done']) {
+    final fold = find.byKey(ValueKey('setup-guide-$group'));
+    if (fold.evaluate().isEmpty) continue;
+    await tester.ensureVisible(fold);
+    await tester.tap(fold);
     await settleFrames(tester);
   }
   expect(placeWordsShown(tester), isEmpty, reason: 'the guide');
@@ -45,7 +46,7 @@ Future<void> walkPracticeGuide(WidgetTester tester, Size size) async {
       find.byKey(ValueKey('setup-step-$noPlaceStep'), skipOffstage: false),
       findsNothing,
       reason:
-          'no place step ($noPlaceStep) is offered, in the list or under Add more',
+          'no place step ($noPlaceStep) is offered, under the goal, Later or Done',
     );
   }
   final problems = <String, List<String>>{};

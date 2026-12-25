@@ -3,31 +3,57 @@
 // #3629 (desk M10) — the setup guide at the desk. The guide's pages are
 // addresses under `/setup` (`levels`, `step/<id>`, `launch`). On the desk
 // such an address is an entry in the history that draws nothing
-// (`besidePage`): the guide's page stays the one page on screen, the steps
-// beside it, and draws the page the address names. So only the navigation
+// (`besidePage`): the guide's page stays the one page on screen, its list
+// beside it, and draws the page the address names; the guide's own address
+// draws the page of the step to do now. So only the navigation
 // around a step stays; the step itself is a new page per address, its form,
 // draft and timing keyed by account, source, workspace and step
 // (SetupStepScreen). The browser's Back and Forward walk the steps opened,
 // Ctrl/⌘+Enter opens the next one in the list and Alt+← the one before;
 // each way out of a step passes the router's one exit decision (`onExit`).
 // Below the desk every address is a page of its own, as before.
-//
-// Whether the steps are a list or a rail of numbers is decided by the room
-// the guide is given, not by the window: the list where a step's form and
-// its preview still stand side by side beside it, the rail otherwise.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/shortcuts/app_shortcuts.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/kit/route_tab_reach.dart';
+import '../../../../core/ui/loading_view.dart';
+import '../../domain/launch_review.dart';
+import '../../domain/setup_guide_plan.dart';
+import '../../domain/setup_status.dart';
 import '../../providers/business_kind_providers.dart';
+import '../../providers/local_setup_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../screens/setup_guide_screen.dart';
-import 'setup_steps_pane.dart';
+import 'setup_guide_list.dart';
+import 'setup_guide_rows.dart';
+
+/// The guide's first and last pages for the keys, by their address under
+/// `/setup`.
+const _levelsPage = 'levels';
+const _launchPage = 'launch';
+
+/// The guide's pages in the order the keys walk them: what the business does,
+/// every step it uses, the check before going live. Each is its address under
+/// `/setup`.
+@visibleForTesting
+List<String> setupDeskSequence(SetupStatus status) => [
+  _levelsPage,
+  for (final g in LaunchReview.from(status).groups)
+    for (final s in g.steps) 'step/${s.step}',
+  _launchPage,
+];
+
+/// The width of the list beside the page.
+// content-fit: a step's name and its button stay on one line
+const double _listWidth = 320;
 
 /// The guide's address; its pages are under it.
 const String _setupPath = '/setup';
@@ -51,13 +77,17 @@ typedef SetupPageFor = Widget? Function(String address);
 /// The guide's own page (`/setup`): on the desk, its steps beside the page
 /// the address names; elsewhere the guide as before.
 class SetupGuidePage extends StatelessWidget {
-  const SetupGuidePage({required this.pageFor, super.key});
+  const SetupGuidePage({required this.pageFor, this.mayLeave, super.key});
 
   final SetupPageFor pageFor;
 
+  /// Asks the step open on the guide's own address before another page takes its
+  /// place: that address has no way out of its own in the router. Null: free.
+  final Future<bool> Function()? mayLeave;
+
   @override
   Widget build(BuildContext context) => _stepsBeside(context)
-      ? _SetupDesk(pageFor: pageFor)
+      ? _SetupDesk(pageFor: pageFor, mayLeave: mayLeave)
       : const SetupGuideScreen();
 }
 
@@ -71,9 +101,10 @@ String? _addressIn(String path) {
 }
 
 class _SetupDesk extends ConsumerStatefulWidget {
-  const _SetupDesk({required this.pageFor});
+  const _SetupDesk({required this.pageFor, required this.mayLeave});
 
   final SetupPageFor pageFor;
+  final Future<bool> Function()? mayLeave;
 
   @override
   ConsumerState<_SetupDesk> createState() => _SetupDeskState();
@@ -107,6 +138,7 @@ class _SetupDeskState extends ConsumerState<_SetupDesk> {
     // The router's own configuration, not the reported address: a way out
     // a step refused (`onExit`) leaves the configuration where it was.
     final delegate = GoRouter.of(context).routerDelegate;
+    final plan = _plan(ref);
     return ListenableBuilder(
       listenable: delegate,
       builder: (context, _) {
@@ -116,101 +148,140 @@ class _SetupDeskState extends ConsumerState<_SetupDesk> {
             ? ''
             : delegate.state.uri.path;
         final open = _addressIn(path);
-        final page = open == null ? null : widget.pageFor(open);
         final shown = path == _setupPath || open != null;
         if (shown && open != _keysFor) {
           _keysFor = open;
           _takeKeys();
         }
-        return LayoutBuilder(
-          builder: (context, box) {
-            // content-fit: the list where a step's form and its preview
-            // still stand side by side beside it (SetupStepLayout); the
-            // rail of numbers otherwise.
-            final list =
-                box.maxWidth >=
-                SetupStepsPane.listWidth + WindowClass.expandedMinWidth;
-            // The keys work wherever the focus is on the desk: in the
-            // steps beside the page or in the page itself.
-            // The page's route is under an entry that draws nothing: it
-            // stays in the Tab cycle while a page under the guide is shown.
-            return RouteTabReach(
-              active: shown && open != null,
-              child: Focus(
-                focusNode: _own,
-                child: CallbackShortcuts(
-                  bindings: shortcutBindings({
-                    AppShortcutId.submit: () => _step(context, ref, open, 1),
-                    AppShortcutId.previousStep: () =>
-                        _step(context, ref, open, -1),
-                  }),
-                  // The steps, then the page: stated, so a list scrolled by
-                  // Tab keeps its place in the cycle (#3891).
-                  child: FocusTraversalGroup(
-                    policy: OrderedTraversalPolicy(),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        FocusTraversalOrder(
-                          order: const NumericFocusOrder(1),
-                          child: FocusTraversalGroup(
-                            child: SizedBox(
-                              width: list
-                                  ? SetupStepsPane.listWidth
-                                  : SetupStepsPane.railWidth,
-                              child: SetupStepsPane(
-                                open: page == null ? null : open,
-                                rail: !list,
+        final now = open ?? _pageNow(plan);
+        final ready = open == null && (plan?.ready ?? false);
+        final page = now == null ? null : widget.pageFor(now);
+        // The keys work wherever the focus is on the desk: in the list or in
+        // the page beside it. The page's route is under an entry that draws
+        // nothing: it stays in the Tab cycle while a page of the guide is shown.
+        return RouteTabReach(
+          active: shown && open != null,
+          child: Focus(
+            focusNode: _own,
+            child: CallbackShortcuts(
+              bindings: shortcutBindings({
+                AppShortcutId.submit: () => _step(context, now, 1),
+                AppShortcutId.previousStep: () => _step(context, now, -1),
+              }),
+              // The list, then the page: stated, so a list scrolled by Tab
+              // keeps its place in the cycle.
+              child: FocusTraversalGroup(
+                policy: OrderedTraversalPolicy(),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    FocusTraversalOrder(
+                      order: const NumericFocusOrder(1),
+                      child: FocusTraversalGroup(
+                        child: SizedBox(
+                          width: _listWidth,
+                          child: Material(
+                            key: const ValueKey('setup-desk-steps'),
+                            color: Theme.of(context).colorScheme.surfaceContainerLow,
+                            child: SetupGuideList(
+                              beside: SetupListBeside(
+                                open: ready ? null : now,
+                                readyShown: ready,
                                 onOpen: (to) => _go(context, to),
                               ),
                             ),
                           ),
                         ),
-                        const VerticalDivider(width: 1),
-                        Expanded(
-                          child: FocusTraversalOrder(
-                            order: const NumericFocusOrder(2),
-                            child: FocusTraversalGroup(
-                              child: KeyedSubtree(
-                                key: ValueKey('setup-desk-page|${open ?? ''}'),
-                                child: BesidePageTitle(
-                                  shown: shown && page != null,
-                                  child:
-                                      page ??
-                                      const SetupGuideScreen(listBeside: true),
-                                ),
-                              ),
+                      ),
+                    ),
+                    const VerticalDivider(width: 1),
+                    Expanded(
+                      child: FocusTraversalOrder(
+                        order: const NumericFocusOrder(2),
+                        child: FocusTraversalGroup(
+                          child: KeyedSubtree(
+                            // the same step on the guide's address and on its own keeps its page
+                            key: ValueKey('setup-desk-page|${ready ? 'ready' : now ?? ''}'),
+                            child: BesidePageTitle(
+                              shown: shown && open != null && page != null,
+                              child: ready ? _readyPage(plan!.goal!.goal) : page ?? const Scaffold(body: LoadingView()),
                             ),
                           ),
                         ),
-                      ],
+                      ),
                     ),
-                  ),
+                  ],
                 ),
               ),
-            );
-          },
+            ),
+          ),
         );
       },
     );
   }
 
-  /// Goes to [to] under the guide (null: the guide): an entry in the
-  /// history, so the browser's Back returns.
-  void _go(BuildContext context, String? to) =>
-      context.go(to == null ? _setupPath : '$_setupPath/$to');
+  /// The business whose guide this is; null until it is read.
+  String? get _workspaceId => ref.read(currentWorkspaceProvider).value?.id;
 
-  /// The page [by] places after (1) or before (-1) [open] in the steps'
-  /// order; nothing past either end.
-  void _step(BuildContext context, WidgetRef ref, String? open, int by) {
-    final workspaceId = ref.read(currentWorkspaceProvider).value?.id;
-    if (workspaceId == null) return;
-    final status = ref.read(visibleSetupStatusProvider(workspaceId)).value;
+  /// What the guide shows; null until its status is read.
+  SetupGuidePlan? _plan(WidgetRef ref) {
+    final id = ref.watch(currentWorkspaceProvider).value?.id;
+    final status = id == null ? null : ref.watch(visibleSetupStatusProvider(id)).value;
+    return status == null ? null : SetupGuidePlan.of(status);
+  }
+
+  /// The same as [_plan], read once in answer to a tap or a key.
+  SetupGuidePlan? _planNow() {
+    final id = _workspaceId;
+    final status = id == null ? null : ref.read(visibleSetupStatusProvider(id)).value;
+    return status == null ? null : SetupGuidePlan.of(status);
+  }
+
+  /// The page the guide's own address shows: the step to do now, or without
+  /// one the check before going live.
+  static String? _pageNow(SetupGuidePlan? plan) => switch (plan?.beside) {
+    final step? => 'step/${step.step}',
+    null => plan == null ? null : _launchPage,
+  };
+
+  /// The page beside the list once every step before [goal] is settled.
+  Widget _readyPage(SetupGoal goal) => Scaffold(
+    body: SafeArea(
+      child: Padding(
+        padding: AppSpacing.lgAll,
+        child: Align(
+          alignment: AlignmentDirectional.topStart,
+          child: SetupReadyCard(
+            goal: goal,
+            onReturn: () {
+              if (_workspaceId case final id?) ref.invalidate(workspaceSetupStatusProvider(id));
+            },
+          ),
+        ),
+      ),
+    ),
+  );
+
+  /// Goes to [to] under the guide: an entry in the history, so the browser's
+  /// Back returns. The step on the guide's own address is asked first.
+  Future<void> _go(BuildContext context, String to) async {
+    final router = GoRouter.of(context);
+    final onGuide = router.routerDelegate.state.uri.path == _setupPath;
+    // the same step under its own address stays as it is
+    final stays = onGuide && to == _pageNow(_planNow());
+    if (onGuide && !stays && !(await widget.mayLeave?.call() ?? true)) return;
+    router.go('$_setupPath/$to');
+  }
+
+  /// The page [by] places after (1) or before (-1) [shown] in the keys' order;
+  /// nothing past either end.
+  void _step(BuildContext context, String? shown, int by) {
+    final id = _workspaceId;
+    final status = id == null ? null : ref.read(visibleSetupStatusProvider(id)).value;
     if (status == null) return;
     final order = setupDeskSequence(status);
-    final at = open == null ? -1 : order.indexOf(open);
-    final to = at + by;
+    final to = (shown == null ? -1 : order.indexOf(shown)) + by;
     if (to < 0 || to >= order.length) return;
-    _go(context, order[to]);
+    unawaited(_go(context, order[to]));
   }
 }

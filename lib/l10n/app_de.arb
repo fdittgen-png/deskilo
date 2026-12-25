@@ -29434,8 +29434,6 @@
   "setupAdditionUnsupported": "Dieser App-Version unbekannt: bleibt, wie es ist.",
   "setupAdditionsTitle": "Ergänzungen",
   "setupAdvancedSettings": "Erweiterte Einstellungen",
-  "setupAllSteps": "Alle Schritte: {done} von {total}",
-  "setupAllStepsNote": "Mit den Schritten für später",
   "setupAnswerSourceEarlier": "Beantwortet, bevor Antworten ihre Herkunft nannten: bestätigen oder ändern Sie es.",
   "setupAnswerSourceInferred": "Angenommen nach dem, was Ihr Unternehmen schon tut: bestätigen oder ändern Sie es.",
   "setupAnswerSourceKind": "Vorgeschlagen von Ihrer Art von Unternehmen: bestätigen oder ändern Sie es.",
@@ -29467,6 +29465,7 @@
   "setupBasicsPreviewTime": "Die aktuelle Uhrzeit",
   "setupBasicsPreviewTimeIn": "{time} ({offset})",
   "setupBasicsSaveFailed": "Die Grunddaten konnten nicht gespeichert werden. Versuchen Sie es erneut.",
+  "setupCheckAndGoLive": "Prüfen und live gehen",
   "setupChoicesAdvanced": "Bereiche einzeln anpassen",
   "setupChoicesBookings": "Personen und Buchungen",
   "setupChoicesDetails": "Alle Änderungen prüfen",
@@ -29479,7 +29478,6 @@
   "setupChoicesSaving": "Wird gespeichert…",
   "setupChoicesSummary": "Einstellungen, die sich ändern: {count}",
   "setupChoicesUnsaved": "Nur Vorschau – noch nichts angewendet.",
-  "setupDeskProgress": "{total, plural, one{{total} Schritt} other{{total} Schritte}}, {done, plural, =0{keiner erledigt} one{{done} erledigt} other{{done} erledigt}}",
   "setupDraftChanged": "Von jemand anderem geändert, während Sie bearbeitet haben.",
   "setupDraftDiscard": "Verwerfen",
   "setupDraftKeepMine": "Meine behalten",
@@ -29491,6 +29489,10 @@
   "setupEmployeesNoRight": "Sie haben noch keines der beiden Rechte. Die Seite der Beschäftigten öffnet sich, sobald Ihre Rolle eines davon hat.",
   "setupEmployeesOpen": "Beschäftigte öffnen",
   "setupEmployeesRoles": "Rollen öffnen",
+  "setupFirstGoalBooking": "Nehmen Sie die erste Buchung an",
+  "setupFirstGoalCount": "{done} von {total} erledigt",
+  "setupFirstGoalFee": "Berechnen Sie den ersten Mitgliedsbeitrag",
+  "setupFirstGoalInvoice": "Verschicken Sie Ihre erste Rechnung",
   "setupGoalBecause": "Weil Ihr Ziel lautet: {milestone}.",
   "@setupGoalBecause": {
     "description": "#3076 — the check page says which goal decides what stops opening.",
@@ -29504,16 +29506,10 @@
   "@setupGoalChange": {
     "description": "#3076 — opens the screen where the space's levels, and so its goal, are chosen."
   },
-  "setupGoalChecks": "{required, plural, one{Dieses Ziel: {ready} von {required} Prüfung erledigt} other{Dieses Ziel: {ready} von {required} Prüfungen erledigt}}",
-  "setupGoalLine": "Ihr Ziel: {milestone}",
-  "@setupGoalLine": {
-    "description": "#3076 — the hub states the goal the space chose, derived from the last milestone that applies.",
-    "placeholders": {
-      "milestone": {
-        "type": "String"
-      }
-    }
-  },
+  "setupGoalChargeFees": "Beiträge berechnen",
+  "setupGoalOpenCalendar": "Kalender öffnen",
+  "setupGoalOpenPlan": "Plan öffnen",
+  "setupGoalReady": "Alles ist bereit",
   "setupGrowBooksAccrual": "Erträge zählen bei der Rechnungsstellung.",
   "setupGrowBooksCash": "Erträge zählen bei Zahlungseingang.",
   "setupGrowBooksCurrency": "Beträge werden in {currency} geführt.",
@@ -29576,29 +29572,18 @@
   "setupGrowVatUsualNote": "Ein Ausgangspunkt, keine Steuerberatung: Ihre Steuerberatung bestätigt, welcher Satz für Ihre Leistungen gilt.",
   "setupGrowVatUsualTitle": "Die üblichen Sätze Ihres Landes",
   "setupGuidanceTitle": "Hinweise und Prüfungen",
-  "setupGuideAddIt": "Hinzufügen",
-  "setupGuideAddMore": "Mehr zu Ihrem Bereich hinzufügen",
-  "setupGuideAllDone": "Ihr Bereich hat alles, was Sie gewählt haben.",
+  "setupGuideAfterGoal": "Später",
   "setupGuideBanner": "{milestone}: {ready} von {required} erledigt · Als Nächstes: {step}",
-  "setupGuideDeferred": "Zurückgestellt",
   "setupGuideDone": "Erledigt",
-  "setupGuideEstimate": "etwa {low}–{high} Min.",
-  "setupGuideLater": "Für ein späteres Ziel",
   "setupGuideLevelsLink": "Wählen, was Ihr Unternehmen tut",
   "setupGuideMarkDone": "Als erledigt markieren",
-  "setupGuideNext": "Als Nächstes",
   "setupGuideNoInvoicing": "{money, select, statements{Rechnungen sind nicht gewählt: Mitglieder erhalten Kontoauszüge über das, was sie schulden, und zahlen darauf. Weder Umsatzsteuer noch Rechnungsnummern noch E-Rechnung sind nötig, daher fragt der Leitfaden nicht danach.} other{Rechnungen sind nicht gewählt: Weder Umsatzsteuer noch Rechnungsnummern noch E-Rechnung sind nötig, daher fragt der Leitfaden nicht danach.}}",
-  "setupGuideNotInSetup": "Nicht in Ihrer Einrichtung",
-  "setupGuideOptional": "Mehr für Ihren Bereich",
   "setupGuideProgress": "{ready} von {required} erledigt",
   "setupGuideResume": "Fortsetzen",
   "setupGuideReturn": "Zurück zum Einrichtungsleitfaden",
   "setupGuideTitle": "Einrichtungsassistent",
-  "setupGuideToDo": "Was noch fehlt",
   "setupGuideTryDemo": "In der Demo ausprobieren",
   "setupGuideUnavailable": "Der Einrichtungsstand konnte nicht gelesen werden. Bitte gleich erneut versuchen.",
-  "setupGuideUntil": "Etwa {low}–{high} Min. bis: {milestone}",
-  "setupGuideWaiting": "Wartet",
   "setupGuideWaitsFor": "Wartet auf: {steps}",
   "setupHoursClosed": "Geschlossen",
   "setupHoursNextClosures": "Nächste Schließtage und Feiertage",
@@ -29668,10 +29653,6 @@
   "setupLaunchIsLive": "Dies ist der echte Space: er ist live.",
   "@setupLaunchIsLive": {
     "description": "#2876 setup launch: setupLaunchIsLive"
-  },
-  "setupLaunchLink": "Antworten prüfen und live gehen",
-  "@setupLaunchLink": {
-    "description": "#2876 setup launch: setupLaunchLink"
   },
   "setupLaunchMilestones": "Meilensteine",
   "@setupLaunchMilestones": {
@@ -29796,7 +29777,6 @@
   "setupNewMembersPreviewStart": "Ein neues Mitglied beginnt mit einem Abonnement zu {pct} ({policy}).",
   "setupNewMembersQuestions": "Fragen beim Beitritt",
   "setupNewMembersSaveFailed": "Die Vorgaben für neue Mitglieder konnten nicht gespeichert werden. Versuchen Sie es erneut.",
-  "setupNextIndependent": "Sie können dies erledigen, während der frühere Meilenstein wartet.",
   "setupNextNamed": "Weiter: {step}",
   "setupNotificationsAudienceDeciders": "Wer darüber entscheidet",
   "setupNotificationsAudienceMembers": "Mitglieder",
@@ -29841,11 +29821,7 @@
   "setupOnlineTestTestKeys": "Testschlüssel: Die Zahlung eines Mitglieds bewegt kein echtes Geld.",
   "setupOnlineTestTitle": "Testzahlung",
   "setupOnlineTestUnverified": "Diese Schlüssel zeigen nicht, ob es Test- oder Live-Schlüssel sind. Prüfen Sie sie im Dashboard des Anbieters.",
-  "setupOutcomeProgress": "Fortschritt nach Ziel",
-  "setupOverviewChoose": "Wählen Sie, was Ihr Arbeitsraum benötigt, um den Einrichtungsplan zu sehen.",
-  "setupOverviewReady": "Ihr gewähltes Ziel ist eingerichtet. Sie können es hier jederzeit prüfen oder ändern.",
   "setupOverviewRemaining": "Noch erforderliche Aufgaben: {count}",
-  "setupOverviewTitle": "Status des Arbeitsraums",
   "setupOverviewUnchecked": "Einige Prüfungen sind nicht verfügbar. Aktualisieren Sie den Status, bevor Sie die Einrichtung als abgeschlossen betrachten.",
   "setupOverviewWaiting": "Dieser Meilenstein wartet. Die Aufgaben unten zeigen, wer ihn freigeben kann.",
   "setupPaymentsPreviewEmpty": "Mitglieder sehen keine Zahlungshinweise, bis Sie einen eintragen.",
@@ -29957,6 +29933,7 @@
   "setupStateNameReady": "Erledigt",
   "setupStateNeedsDecision": "Braucht Ihre Entscheidung",
   "setupStateVerified": "Eingerichtet und geprüft",
+  "setupStepContinue": "Weiter",
   "setupStepDone": "Fertig",
   "@setupStepDone": {
     "description": "#3076 — on the last step page of the guide: goes back to the guide, nothing is left."
@@ -30005,12 +29982,12 @@
   "setupStepLeave": "Verlassen",
   "setupStepLeaveMessage": "Ihre Antworten sind noch nicht übernommen. Sie bleiben als Entwurf gespeichert, und Sie finden sie hier wieder, wenn Sie zurückkommen.",
   "setupStepLeaveTitle": "Diesen Schritt verlassen?",
+  "setupStepNeededFor": "Nötig für: {step}",
   "setupStepNext": "Nächster Schritt",
   "@setupStepNext": {
     "description": "#3076 — on a step page of the guide: goes on to the next step still to do."
   },
   "setupStepOpenScreen": "Öffnen",
-  "setupStepPosition": "Schritt {number} von {total} · {name}",
   "setupStepPreviewTitle": "Was Ihre Mitglieder sehen",
   "setupStepTitleAccounting": "Buchhaltung",
   "setupStepTitleApprovals": "Freigaben",
@@ -30051,8 +30028,9 @@
   "setupStepTitleSharedRoom": "Ein mit dem Coworking geteilter Kursraum",
   "setupStepTitleSpaceRental": "Vermietete Räume",
   "setupStepTitleVat": "Umsatzsteuer",
-  "setupTaskBreadcrumb": "{workspace} › Bereich konfigurieren › {task}",
-  "setupTaskSaved": "Der Status basiert auf gespeicherten Einstellungen. Das Öffnen einer Aufgabe schließt sie nicht ab.",
+  "setupValueChange": "Ändern",
+  "setupValueKeep": "Beibehalten",
+  "setupValueUsual": "Übliche Werte",
   "shellBarHiddenAnnounce": "Navigationsleiste ausgeblendet",
   "shellBarHideAction": "Navigationsleiste ausblenden",
   "shellBarHideHint": "Lange drücken für die Vollbildansicht",

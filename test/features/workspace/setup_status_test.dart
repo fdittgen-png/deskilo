@@ -108,7 +108,6 @@ void main() {
       'next milestone', () {
     expect(status.steps.first.estimate, (low: 3, high: 6));
     // places and member_rights, 3 min each.
-    expect(status.toNextMilestone, (low: 6, high: 12));
   });
 
   test('a step the instance observed says its observed range; the others '
@@ -121,7 +120,6 @@ void main() {
     expect(places.estimate, (low: 4, high: 7));
     expect(places.estimateMinutes, 3, reason: 'the catalogue figure stays');
     expect(rights.estimate, (low: 3, high: 6));
-    expect(observed.toNextMilestone, (low: 7, high: 13));
     expect(_ids(observed.toDo), _ids(status.toDo), reason: 'nothing moved');
   });
 
