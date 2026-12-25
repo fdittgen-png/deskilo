@@ -123,6 +123,35 @@ class SupabaseStockOperations implements StockOperations {
     },
   );
 
+  /// `stock_never_moved_v1`, in the order of the items' names.
+  @override
+  Future<List<StockNeverMoved>> neverMoved(String workspaceId) =>
+      StockRpc(_client).guard('what never moved', () async {
+        final answer = await _client.rpc<Object?>('stock_never_moved_v1', params: {'p_workspace_id': workspaceId});
+        return JsonReader.of({'rows': answer}, context: 'stock_never_moved_v1').objects(
+          'rows',
+          (r) => (
+            itemId: r.string('item_id'),
+            variantId: r.stringOrNull('variant_id'),
+            variantLabel: r.stringOrNull('variant_label'),
+          ),
+        );
+      });
+
+  /// `stock_move_v1` with the reason `opening`.
+  @override
+  Future<StockCommandResult> openStock(
+    String workspaceId,
+    List<StockOpeningLine> lines,
+    String requestId, {
+    required String openingPlaceId,
+  }) => _command('stock_move_v1', {
+    'p_workspace_id': workspaceId,
+    'p_request_id': requestId,
+    'p_reason': 'opening',
+    'p_lines': [for (final l in lines) l.toJson(openingPlaceId: openingPlaceId)],
+  });
+
   @override
   Future<StockProposal> proposal(
     String workspaceId, {

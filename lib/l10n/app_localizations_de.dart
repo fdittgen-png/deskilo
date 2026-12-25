@@ -59869,9 +59869,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockEmpty => 'Es ist noch nichts auf Lager.';
 
   @override
-  String get stockEmptyCount => 'Eingeben, was in Ihren Regalen liegt';
-
-  @override
   String get stockEmptyFiltered => 'Zu diesen Filtern gibt es nichts.';
 
   @override
@@ -60390,6 +60387,136 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockNoLot => 'Ohne Charge';
+
+  @override
+  String get stockOpeningAddPlace => 'Platz hinzufügen';
+
+  @override
+  String stockOpeningAtLine(String item, String problem) {
+    return '$item: $problem';
+  }
+
+  @override
+  String stockOpeningBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel sind jetzt im Bestand.',
+      one: '$count Artikel ist jetzt im Bestand.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockOpeningConfirm => 'Bestätigen';
+
+  @override
+  String get stockOpeningCostInvalid =>
+      'Tragen Sie einen Betrag ab null mit höchstens sechs Nachkommastellen ein.';
+
+  @override
+  String get stockOpeningCostUnknown => 'Kosten nicht bekannt';
+
+  @override
+  String stockOpeningEntered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel eingetragen',
+      one: '$count Artikel eingetragen',
+      zero: 'Noch kein Artikel eingetragen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockOpeningIntro =>
+      'Diese Artikel wurden noch nie bewegt. Tragen Sie ein, wie viele Sie haben und was einer gekostet hat. Lassen Sie eine Zeile leer, wenn Sie nichts davon haben.';
+
+  @override
+  String stockOpeningLineValue(String amount) {
+    return 'Zusammen $amount';
+  }
+
+  @override
+  String get stockOpeningLotMissing => 'Tragen Sie die Chargennummer ein.';
+
+  @override
+  String stockOpeningMayBeSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel sind vielleicht schon gebucht.',
+      one: '$count Artikel ist vielleicht schon gebucht.',
+    );
+    return 'Es kam keine Antwort. $_temp0 Drücken Sie noch einmal auf Bestätigen: Nichts wird doppelt gebucht.';
+  }
+
+  @override
+  String get stockOpeningNoPlace =>
+      'Sagen Sie zuerst, wo Ihre Waren stehen: Fügen Sie einen Platz hinzu.';
+
+  @override
+  String get stockOpeningNone =>
+      'Es gibt nichts mehr einzutragen: Jeder Artikel im Bestand wurde schon bewegt.';
+
+  @override
+  String stockOpeningNotBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel wurden nicht gebucht und stehen noch hier.',
+      one: '$count Artikel wurde nicht gebucht und steht noch hier.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockOpeningNotOpen =>
+      'Der Bestand Ihres Betriebs ist noch nicht eingerichtet. Schalten Sie die Funktion „Lager“ aus und wieder ein und kommen Sie dann zurück.';
+
+  @override
+  String get stockOpeningNothing =>
+      'Tragen Sie in mindestens einer Zeile eine Menge ein.';
+
+  @override
+  String stockOpeningPieces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Stück gelesen',
+      one: '$count Stück gelesen',
+      zero: 'Noch kein Stück gelesen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stockOpeningQuantity(String unit) {
+    return 'Menge ($unit)';
+  }
+
+  @override
+  String get stockOpeningTitle => 'Eingeben, was in Ihren Regalen liegt';
+
+  @override
+  String get stockOpeningUnitCost => 'Einheitskosten vor MwSt.';
+
+  @override
+  String stockOpeningValue(String amount) {
+    return 'Wert $amount';
+  }
+
+  @override
+  String stockOpeningWithoutCost(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'davon $count ohne bekannte Kosten',
+      one: 'davon $count ohne bekannte Kosten',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get stockOrderNothingInStock =>

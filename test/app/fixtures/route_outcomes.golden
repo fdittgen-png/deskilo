@@ -209,6 +209,7 @@ signed-out on  /stock/items -> /auth
 signed-out on  /stock/items/:itemId -> /auth
 signed-out on  /stock/movements -> /auth
 signed-out on  /stock/movements/:id -> /auth
+signed-out on  /stock/opening -> /auth
 signed-out on  /stock/places -> /auth
 signed-out on  /stock/reorder -> /auth
 signed-out on  /stock/settings -> /auth
@@ -451,6 +452,7 @@ signed-out off /stock/items -> /auth
 signed-out off /stock/items/:itemId -> /auth
 signed-out off /stock/movements -> /auth
 signed-out off /stock/movements/:id -> /auth
+signed-out off /stock/opening -> /auth
 signed-out off /stock/places -> /auth
 signed-out off /stock/reorder -> /auth
 signed-out off /stock/settings -> /auth
@@ -693,6 +695,7 @@ no-space on  /stock/items -> /me
 no-space on  /stock/items/:itemId -> /me
 no-space on  /stock/movements -> /me
 no-space on  /stock/movements/:id -> /me
+no-space on  /stock/opening -> /me
 no-space on  /stock/places -> /me
 no-space on  /stock/reorder -> /me
 no-space on  /stock/settings -> /me
@@ -935,6 +938,7 @@ no-space off /stock/items -> /me
 no-space off /stock/items/:itemId -> /me
 no-space off /stock/movements -> /me
 no-space off /stock/movements/:id -> /me
+no-space off /stock/opening -> /me
 no-space off /stock/places -> /me
 no-space off /stock/reorder -> /me
 no-space off /stock/settings -> /me
@@ -1177,6 +1181,7 @@ member on  /stock/items -> /reserve
 member on  /stock/items/:itemId -> /reserve
 member on  /stock/movements -> /reserve
 member on  /stock/movements/:id -> /reserve
+member on  /stock/opening -> /reserve
 member on  /stock/places -> /reserve
 member on  /stock/reorder -> /reserve
 member on  /stock/settings -> /reserve
@@ -1419,6 +1424,7 @@ member off /stock/items -> /messages
 member off /stock/items/:itemId -> /messages
 member off /stock/movements -> /messages
 member off /stock/movements/:id -> /messages
+member off /stock/opening -> /messages
 member off /stock/places -> /messages
 member off /stock/reorder -> /messages
 member off /stock/settings -> /messages
@@ -1661,6 +1667,7 @@ admin on  /stock/items -> /calendar
 admin on  /stock/items/:itemId -> /calendar
 admin on  /stock/movements -> /calendar
 admin on  /stock/movements/:id -> /calendar
+admin on  /stock/opening -> /calendar
 admin on  /stock/places -> /calendar
 admin on  /stock/reorder -> /calendar
 admin on  /stock/settings -> /calendar
@@ -1904,6 +1911,7 @@ admin off /stock/items -> /messages
 admin off /stock/items/:itemId -> /messages
 admin off /stock/movements -> /messages
 admin off /stock/movements/:id -> /messages
+admin off /stock/opening -> /messages
 admin off /stock/places -> /messages
 admin off /stock/reorder -> /messages
 admin off /stock/settings -> /messages
@@ -2146,6 +2154,7 @@ owner on  /stock/items -> /reserve
 owner on  /stock/items/:itemId -> /reserve
 owner on  /stock/movements -> /reserve
 owner on  /stock/movements/:id -> /reserve
+owner on  /stock/opening -> /reserve
 owner on  /stock/places -> /reserve
 owner on  /stock/reorder -> /reserve
 owner on  /stock/settings -> /reserve
@@ -2389,6 +2398,7 @@ owner off /stock/items -> /messages
 owner off /stock/items/:itemId -> /messages
 owner off /stock/movements -> /messages
 owner off /stock/movements/:id -> /messages
+owner off /stock/opening -> /messages
 owner off /stock/places -> /messages
 owner off /stock/reorder -> /messages
 owner off /stock/settings -> /messages

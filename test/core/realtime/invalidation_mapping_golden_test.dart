@@ -31,6 +31,8 @@ void main() {
     final lines = <String>[];
     for (final table in {...mappedTables, ...realtimeInvalidationRegistry.tables, ..._extraTables}.toList()..sort()) {
       final entry = invalidationFor(table);
+      // without a name a provider prints a mark that differs at every run, and the file could never match again
+      expect([for (final p in entry.providers) if (p.name == null) '$p'], isEmpty, reason: 'give these providers of $table a name');
       final names = [for (final p in entry.providers) '${p.name ?? p}']..sort();
       lines.add(
         '$table bustsPlanCache=${entry.bustsPlanCache} ${names.join(', ')}',

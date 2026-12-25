@@ -59691,9 +59691,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockEmpty => 'Todavía no hay nada en existencias.';
 
   @override
-  String get stockEmptyCount => 'Introducir lo que hay en sus estanterías';
-
-  @override
   String get stockEmptyFiltered => 'Nada coincide con estos filtros.';
 
   @override
@@ -60212,6 +60209,135 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockNoLot => 'Sin lote';
+
+  @override
+  String get stockOpeningAddPlace => 'Añadir un lugar';
+
+  @override
+  String stockOpeningAtLine(String item, String problem) {
+    return '$item: $problem';
+  }
+
+  @override
+  String stockOpeningBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count artículos ya están en existencias.',
+      one: '$count artículo ya está en existencias.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockOpeningConfirm => 'Confirmar';
+
+  @override
+  String get stockOpeningCostInvalid =>
+      'Anote un importe desde cero, con seis decimales como máximo.';
+
+  @override
+  String get stockOpeningCostUnknown => 'Coste desconocido';
+
+  @override
+  String stockOpeningEntered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count artículos anotados',
+      one: '$count artículo anotado',
+      zero: 'Ningún artículo anotado todavía',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockOpeningIntro =>
+      'Estos artículos nunca se han movido. Anote cuántos tiene y cuánto costó cada uno. Deje vacía la línea de lo que no tenga.';
+
+  @override
+  String stockOpeningLineValue(String amount) {
+    return 'En total $amount';
+  }
+
+  @override
+  String get stockOpeningLotMissing => 'Anote el código del lote.';
+
+  @override
+  String stockOpeningMayBeSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Puede que $count artículos ya estén registrados.',
+      one: 'Puede que $count artículo ya esté registrado.',
+    );
+    return 'No llegó respuesta. $_temp0 Pulse Confirmar otra vez: nada se registra dos veces.';
+  }
+
+  @override
+  String get stockOpeningNoPlace =>
+      'Indique primero dónde está su mercancía: añada un lugar.';
+
+  @override
+  String get stockOpeningNone =>
+      'No queda nada por anotar: todos los artículos en existencias ya se han movido.';
+
+  @override
+  String stockOpeningNotBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count artículos no se han registrado y siguen aquí.',
+      one: '$count artículo no se ha registrado y sigue aquí.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockOpeningNotOpen =>
+      'Las existencias de su negocio aún no están preparadas. Desactive y vuelva a activar la función «Existencias» y regrese aquí.';
+
+  @override
+  String get stockOpeningNothing => 'Anote una cantidad en al menos una línea.';
+
+  @override
+  String stockOpeningPieces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count piezas leídas',
+      one: '$count pieza leída',
+      zero: 'Ninguna pieza leída todavía',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stockOpeningQuantity(String unit) {
+    return 'Cantidad ($unit)';
+  }
+
+  @override
+  String get stockOpeningTitle => 'Introducir lo que hay en sus estanterías';
+
+  @override
+  String get stockOpeningUnitCost => 'Coste unitario sin IVA';
+
+  @override
+  String stockOpeningValue(String amount) {
+    return 'Valor $amount';
+  }
+
+  @override
+  String stockOpeningWithoutCost(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de ellos sin coste conocido',
+      one: '$count de ellos sin coste conocido',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get stockOrderNothingInStock =>

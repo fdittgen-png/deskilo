@@ -187,6 +187,7 @@ class StockItemView extends ConsumerWidget {
     ref.watch(stockPlaceConfigsProvider(workspaceId));
     final acts = _actions(context, ref);
     final several = ref.watch(stockSeveralPlacesProvider(workspaceId));
+    final opens = ref.watch(stockOpeningOfferProvider(workspaceId)).value?.contains(itemId) ?? false;
     // null: a business with one place says nothing about an item without a home place
     String? home(StockRegistryRow r) {
       final said = stockItemHome(context, r, separator, several: several);
@@ -219,6 +220,14 @@ class StockItemView extends ConsumerWidget {
         StockItemPlaces(workspaceId: workspaceId, itemId: itemId),
       ],
       actions: [
+        if (opens)
+          KitActionButton(
+            key: stockItemActionKey(StockItemActionKind.opening, _main),
+            label: l10n.stockMoveReasonOpening,
+            tonal: true,
+            showProgress: false,
+            onPressed: () => acts.enterOpening(_main),
+          ),
         if (mayManage)
           KitActionButton(
             key: stockItemActionKey(StockItemActionKind.settings, _main),

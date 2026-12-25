@@ -10,6 +10,7 @@ import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/core/demo/demo_link.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
+import 'package:deskilo/features/stock/providers/stock_item_providers.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
@@ -63,14 +64,22 @@ void main() {
       // an item: a service of the business that is not kept in stock yet
       router.go('/stock/items');
       await _frames(tester);
-      final before = (await container.read(stockQueriesProvider).items(demoFirstSpaceId)).length;
+      Future<Set<String>> kept() async => {
+        for (final item in await container.read(stockQueriesProvider).items(demoFirstSpaceId)) item.id,
+      };
+      final before = await kept();
       await _tap(tester, find.byKey(const ValueKey('stock-item-add')));
       final candidate = find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('stock-item-candidate-'));
       expect(candidate, findsWidgets, reason: 'the business has services that are not items yet');
       await _tap(tester, candidate.first);
       await _tap(tester, find.byKey(const ValueKey('stock-item-save')));
-      final items = await container.read(stockQueriesProvider).items(demoFirstSpaceId);
-      expect(items.length, before + 1, reason: 'the service is an item now');
+      final added = (await kept()).difference(before);
+      expect(added, hasLength(1), reason: 'the service is an item now');
+      expect(
+        container.read(stockOpeningOfferProvider(demoFirstSpaceId)).value,
+        containsAll(added),
+        reason: 'the page behind the form offers its opening stock at once',
+      );
 
       // a place
       router.go('/stock/places');

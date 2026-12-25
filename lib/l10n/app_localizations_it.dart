@@ -59777,9 +59777,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockEmpty => 'Non c’è ancora nulla in magazzino.';
 
   @override
-  String get stockEmptyCount => 'Inserisci ciò che è sui suoi scaffali';
-
-  @override
   String get stockEmptyFiltered => 'Nulla corrisponde a questi filtri.';
 
   @override
@@ -60295,6 +60292,136 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockNoLot => 'Senza lotto';
+
+  @override
+  String get stockOpeningAddPlace => 'Aggiungere un posto';
+
+  @override
+  String stockOpeningAtLine(String item, String problem) {
+    return '$item: $problem';
+  }
+
+  @override
+  String stockOpeningBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count articoli sono ora in magazzino.',
+      one: '$count articolo è ora in magazzino.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockOpeningConfirm => 'Confermare';
+
+  @override
+  String get stockOpeningCostInvalid =>
+      'Inserisca un importo a partire da zero, con al massimo sei decimali.';
+
+  @override
+  String get stockOpeningCostUnknown => 'Costo non noto';
+
+  @override
+  String stockOpeningEntered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count articoli inseriti',
+      one: '$count articolo inserito',
+      zero: 'Nessun articolo inserito',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockOpeningIntro =>
+      'Questi articoli non si sono mai mossi. Inserisca quanti ne ha e quanto è costato ciascuno. Lasci vuota la riga di ciò che non ha.';
+
+  @override
+  String stockOpeningLineValue(String amount) {
+    return 'In tutto $amount';
+  }
+
+  @override
+  String get stockOpeningLotMissing => 'Inserisca il codice del lotto.';
+
+  @override
+  String stockOpeningMayBeSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count articoli sono forse già registrati.',
+      one: '$count articolo è forse già registrato.',
+    );
+    return 'Non è arrivata alcuna risposta. $_temp0 Prema di nuovo Confermare: nulla viene registrato due volte.';
+  }
+
+  @override
+  String get stockOpeningNoPlace =>
+      'Indichi prima dove si trova la Sua merce: aggiunga un posto.';
+
+  @override
+  String get stockOpeningNone =>
+      'Non c’è più nulla da inserire: ogni articolo in magazzino si è già mosso.';
+
+  @override
+  String stockOpeningNotBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count articoli non sono stati registrati e sono ancora qui.',
+      one: '$count articolo non è stato registrato ed è ancora qui.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockOpeningNotOpen =>
+      'Il magazzino della Sua attività non è ancora pronto. Disattivi e riattivi la funzione «Magazzino», poi torni qui.';
+
+  @override
+  String get stockOpeningNothing =>
+      'Inserisca una quantità in almeno una riga.';
+
+  @override
+  String stockOpeningPieces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pezzi letti',
+      one: '$count pezzo letto',
+      zero: 'Nessun pezzo letto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stockOpeningQuantity(String unit) {
+    return 'Quantità ($unit)';
+  }
+
+  @override
+  String get stockOpeningTitle => 'Inserire ciò che c’è sui Suoi scaffali';
+
+  @override
+  String get stockOpeningUnitCost => 'Costo unitario IVA esclusa';
+
+  @override
+  String stockOpeningValue(String amount) {
+    return 'Valore $amount';
+  }
+
+  @override
+  String stockOpeningWithoutCost(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'di cui $count senza costo noto',
+      one: 'di cui $count senza costo noto',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get stockOrderNothingInStock =>

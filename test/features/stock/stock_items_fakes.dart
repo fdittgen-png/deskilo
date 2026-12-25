@@ -7,6 +7,7 @@ import 'package:deskilo/features/stock/domain/stock_code_resolver.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_config_commands.dart';
 import 'package:deskilo/features/stock/domain/stock_drafts.dart';
+import 'package:deskilo/features/stock/domain/stock_operations.dart';
 import 'package:deskilo/features/stock/domain/stock_page.dart';
 import 'package:deskilo/features/stock/domain/stock_queries.dart';
 import 'package:deskilo/features/stock/domain/stock_registry.dart';
@@ -68,6 +69,29 @@ class FakeItemQueries implements StockQueries {
 
   @override
   Future<List<StockItem>> unstocked(String workspaceId) async => const [];
+}
+
+/// The writes of the stock, of which the pages around an item ask one thing: which items have never moved.
+class FakeNeverMoved implements StockOperations {
+  FakeNeverMoved(this.still);
+
+  /// The ids of the items without a movement; null: the question fails, as at a server that does not know it.
+  final Set<String>? still;
+
+  /// How often it was asked.
+  int asked = 0;
+
+  @override
+  Future<List<StockNeverMoved>> neverMoved(String workspaceId) async {
+    asked++;
+    return [
+      for (final id in still ?? (throw StateError('the server does not know this question')))
+        (itemId: id, variantId: null, variantLabel: null),
+    ];
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 /// The registry as the server answers it: Wine has its home shelf and a known cost, Tea has none.
