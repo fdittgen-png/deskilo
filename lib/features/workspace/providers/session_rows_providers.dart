@@ -75,6 +75,8 @@ class SessionRowsRead {
 class SessionRows extends _$SessionRows {
   @override
   Future<SessionRowsRead> build(SessionRowsQuestion question) {
+    // before anything can refuse: a refusal ends the page on its way too
+    _built++;
     watchReaderRights(ref);
     ref.watch(sessionRowsRepositoryProvider);
     final rights = ref.watch(myPermissionsProvider);
@@ -84,7 +86,6 @@ class SessionRows extends _$SessionRows {
         (people && !rights.contains(WorkspacePermission.viewPersonalData))) {
       throw const KpiForbidden();
     }
-    _built++;
     _names = ref.watch(biTeacherNamesShownProvider(question.workspaceId).future);
     return _from(null, const []);
   }

@@ -28,38 +28,20 @@ import '../../../../core/ui/form_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/bi_class_scope.dart';
 import '../../domain/bi_export_question.dart';
+import '../../domain/bi_export_rights.dart';
 import '../../domain/bi_modules.dart';
 import '../../domain/bi_query.dart';
 import '../../domain/bi_report_definition.dart';
 import '../../domain/bi_report_export.dart';
 import '../../domain/bi_report_print.dart';
 import '../../domain/bi_report_snapshot.dart';
-import '../../domain/workspace_feature.dart';
-import '../../domain/workspace_permission.dart';
 import '../../providers/bi_providers.dart';
 import '../../providers/workbook_export_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../bi_print_strings_l10n.dart';
-import 'bi_export.dart' show BiSnapshotPrinter, exportBiPdf;
+import 'bi_export.dart' show BiSnapshotPrinter, biExportFailureText, exportBiPdf;
 import 'bi_print_preview.dart';
 import 'bi_scope_line.dart' show biClassValueNames;
-
-/// The files this reader may export here, in the order offered: none
-/// without the right to export data; a PDF while PDF export is on, the
-/// data files while data export is on. The server checks the same.
-@visibleForTesting
-List<BiExportFormat> biExportFormats(
-  Set<WorkspaceFeature> features,
-  Set<WorkspacePermission> permissions,
-) => [
-  if (permissions.contains(WorkspacePermission.exportData)) ...[
-    if (features.contains(WorkspaceFeature.pdfExport)) BiExportFormat.pdf,
-    if (features.contains(WorkspaceFeature.dataExport)) ...[
-      BiExportFormat.csv,
-      BiExportFormat.xlsx,
-    ],
-  ],
-];
 
 /// What an export is of: the report on screen, its period and source.
 class _Target {
@@ -230,7 +212,8 @@ class _BiExportSheetState extends ConsumerState<_BiExportSheet> {
         window: biInterval,
         limit: _limit,
       );
-      if (!_mayExport(plan)) throw const BiExportRefused(BiExportFailure.forbidden);
+      final refused = _refusal(plan, _format);
+      if (refused != null) throw BiExportRefused(refused);
       snapshot = await ref
           .read(biSnapshotExportProvider)
           .take(plan, source: target.source, format: _format);
@@ -262,19 +245,24 @@ class _BiExportSheetState extends ConsumerState<_BiExportSheet> {
     if (snapshot != null) _reads++;
   });
 
-  /// Whether the reader holds the rights to [plan] at this moment, not when the sheet was opened.
-  bool _mayExport(BiSnapshotPlan plan) => biMayExport([
-    for (final i in plan.items) (metricId: i.visual.metricId!, filter: i.filter),
-  ], ref.read(myPermissionsProvider));
+  /// Why the reader gets no file of [plan] as [format] at this moment, not when the sheet was opened; null when they do.
+  BiExportFailure? _refusal(BiSnapshotPlan plan, BiExportFormat format) {
+    final mine = ref.read(myPermissionsProvider);
+    final asked = [for (final i in plan.items) (metricId: i.visual.metricId!, filter: i.filter)];
+    if (!biMayExport(asked, mine)) return BiExportFailure.forbidden;
+    return biFormatRefusal(format, ref.read(enabledFeaturesSyncProvider), mine);
+  }
 
   /// Whether the sheet still shows [snapshot]: a file made from another one, or from one dropped since, goes nowhere.
   bool _shows(BiReportSnapshot snapshot) => mounted && identical(_snapshot, snapshot);
 
-  /// Writes the snapshot as its file. A right taken away since the preview refuses it and drops the figures.
+  /// Writes the snapshot as its file. A right taken away since the preview, or while the file is made, refuses it and
+  /// drops the figures.
   Future<void> _save() async {
     final snapshot = _snapshot;
     if (_busy || snapshot == null) return;
-    if (!_mayExport(snapshot.plan)) return _settle(null, BiExportFailure.forbidden);
+    final refused = _refusal(snapshot.plan, snapshot.format);
+    if (refused != null) return _settle(null, refused);
     setState(() => _busy = true);
     final words = biPrintStringsFor(context, ref);
     BiExportFailure? failure;
@@ -305,9 +293,12 @@ class _BiExportSheetState extends ConsumerState<_BiExportSheet> {
     }
   }
 
-  /// Hands [bytes] over as the file of [snapshot], while the sheet still shows it.
+  /// Hands [bytes] over as the file of [snapshot], while the sheet still shows it and the reader may still have it: asked
+  /// before the handover, and again once a person chose where the file goes.
   Future<void> _deliver(BiReportSnapshot snapshot, Uint8List bytes) async {
     if (!_shows(snapshot)) return;
+    var refused = _refusal(snapshot.plan, snapshot.format);
+    if (refused != null) return _settle(null, refused);
     final name = biExportFileName(
       snapshot,
       safeFileSlug(snapshot.source.workspaceName),
@@ -318,9 +309,14 @@ class _BiExportSheetState extends ConsumerState<_BiExportSheet> {
       ref,
       bytes: bytes,
       fileName: name,
-      stillWanted: () => _shows(snapshot),
+      stillWanted: () {
+        if (!_shows(snapshot)) return false;
+        refused = _refusal(snapshot.plan, snapshot.format);
+        return refused == null;
+      },
     );
     if (!mounted) return;
+    if (refused != null) return _settle(null, refused);
     announceFileDelivery(
       context,
       delivery,
@@ -373,7 +369,7 @@ class _BiExportSheetState extends ConsumerState<_BiExportSheet> {
         ],
         if (_failure != null)
           Text(
-            _failureText(l10n, _failure!),
+            biExportFailureText(l10n, _failure!),
             key: const ValueKey('bi-export-failure'),
             style: TextStyle(color: Theme.of(context).colorScheme.error),
           ),
@@ -437,15 +433,4 @@ String _formatName(AppLocalizations l10n, BiExportFormat f) => switch (f) {
   BiExportFormat.pdf => l10n.biExportFormatPdf,
   BiExportFormat.csv => l10n.biExportFormatCsv,
   BiExportFormat.xlsx => l10n.biExportFormatXlsx,
-};
-
-String _failureText(AppLocalizations l10n, BiExportFailure f) => switch (f) {
-  BiExportFailure.forbidden => l10n.biExportFailedForbidden,
-  BiExportFailure.off => l10n.biExportFailedOff,
-  BiExportFailure.tooLarge => l10n.biExportFailedTooLarge,
-  BiExportFailure.stale => l10n.biExportFailedStale,
-  BiExportFailure.empty => l10n.biExportFailedEmpty,
-  BiExportFailure.week => l10n.biExportFailedWeek,
-  BiExportFailure.invalid => l10n.biExportFailedInvalid,
-  BiExportFailure.unavailable => l10n.biExportFailedUnavailable,
 };

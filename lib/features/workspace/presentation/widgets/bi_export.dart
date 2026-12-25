@@ -30,6 +30,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../money/presentation/money_letters.dart'; // #4766 money's printing door
 import '../../domain/bi_class_scope.dart' show BiPageCard;
+import '../../domain/bi_export_rights.dart';
 import '../../domain/bi_modules.dart' show BiDrill, BiModule;
 import '../../domain/bi_query.dart';
 import '../../domain/bi_report_pdf.dart';
@@ -124,9 +125,32 @@ class _PageSections {
   }
 }
 
+/// Why there is no file, in the words of the export: the same for the export of a report and for the page's own PDF.
+String biExportFailureText(AppLocalizations l10n, BiExportFailure f) => switch (f) {
+  BiExportFailure.forbidden => l10n.biExportFailedForbidden,
+  BiExportFailure.off => l10n.biExportFailedOff,
+  BiExportFailure.tooLarge => l10n.biExportFailedTooLarge,
+  BiExportFailure.stale => l10n.biExportFailedStale,
+  BiExportFailure.empty => l10n.biExportFailedEmpty,
+  BiExportFailure.week => l10n.biExportFailedWeek,
+  BiExportFailure.invalid => l10n.biExportFailedInvalid,
+  BiExportFailure.unavailable => l10n.biExportFailedUnavailable,
+};
+
+/// What of [cards] the reader may have at this moment.
+List<BiPageCard> _cardsNow(WidgetRef ref, List<BiPageCard> cards) =>
+    biCardsAllowed(cards, ref.read(enabledFeaturesSyncProvider), ref.read(myPermissionsProvider));
+
+/// Why the reader gets no PDF that holds [held] at this moment, or null when they do.
+BiExportFailure? _pdfRefusal(WidgetRef ref, List<BiPageCard> held) =>
+    biFormatRefusal(BiExportFormat.pdf, ref.read(enabledFeaturesSyncProvider), ref.read(myPermissionsProvider)) ??
+    (_cardsNow(ref, held).any((c) => c.refused) ? BiExportFailure.forbidden : null);
+
 /// Builds and saves the report of [cards] for [query]: each figure under its own filter, which stands beside its title.
 /// The groups of a grouped page are not in it, except the levels, and each card says so. When filming begins before it is
 /// handed over it counts as not made, because it carries the names read before.
+/// What the reader may have is asked at the start and again before the handover, never taken from when the button was
+/// drawn: a card refused by now is left out unasked, and a file that holds one refused since is refused as a whole.
 Future<void> exportBiPdf(
   BuildContext context,
   WidgetRef ref, {
@@ -140,12 +164,20 @@ Future<void> exportBiPdf(
   final now = ref.read(clockProvider).now();
   final today = WorkspaceTime.dateOf(now);
   final filmed = ref.read(recordingPrivacyProvider);
+  final allowed = _cardsNow(ref, cards);
+  final held = [for (final c in allowed) if (!c.refused) c];
+  final refused =
+      _pdfRefusal(ref, held) ?? (held.isEmpty && cards.any((c) => !c.refused) ? BiExportFailure.forbidden : null);
+  if (refused != null) {
+    AppSnack.error(context, biExportFailureText(l10n, refused));
+    return;
+  }
   try {
     await readDocumentPolicies(ref); // #3742 — the owner's template texts
     final sections = <BiDashboardContent>[];
     var left = 0;
     final pages = _PageSections(ref, workspaceId, query, l10n, locale, now);
-    for (final (module: m, :filter, unapplied: _, :refused) in cards) {
+    for (final (module: m, :filter, unapplied: _, :refused) in allowed) {
       final view = biModuleViews[m.id];
       if (view == null || refused || m.unsupported(query).isNotEmpty) {
         left++;
@@ -194,6 +226,8 @@ Future<void> exportBiPdf(
       baseFont: pw.Font.ttf(regular), boldFont: pw.Font.ttf(bold),
     )));
     if (!context.mounted || ref.read(currentWorkspaceProvider).value?.id != workspaceId) return;
+    final refusedNow = _pdfRefusal(ref, held);
+    if (refusedNow != null) throw BiExportRefused(refusedNow);
     // the names were read before the filming began: this copy is not handed over
     if (!filmed && ref.read(recordingPrivacyProvider)) throw StateError('filming began');
     final path = await ref.read(fileSaverProvider)(
@@ -214,7 +248,12 @@ Future<void> exportBiPdf(
     }
   } on Object catch (e, st) {
     TraceLogger.instance.warn('bi', 'report not made (${e.runtimeType})', stackTrace: st);
-    if (context.mounted) {
+    if (!context.mounted) return;
+    // a right gone meanwhile is the reason, also where a card's own read met it first
+    final refusedNow = _pdfRefusal(ref, held);
+    if (refusedNow != null) {
+      AppSnack.error(context, biExportFailureText(l10n, refusedNow));
+    } else {
       AppSnack.error(
         context,
         l10n.biPdfFailed,
