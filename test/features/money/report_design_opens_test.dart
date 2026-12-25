@@ -9,9 +9,9 @@ import 'package:deskilo/core/l10n/context_l10n.dart' show englishL10n;
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/report_design_file.dart';
 import 'package:deskilo/features/money/domain/report_kind.dart';
-import 'package:deskilo/features/money/presentation/invoice_documents.dart' show l10nForLanguage;
 import 'package:deskilo/features/money/presentation/report_defaults.dart' show defaultBandsForDoc;
 import 'package:deskilo/features/money/presentation/widgets/report_visual_line.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:file_selector/file_selector.dart' show XFile;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -107,7 +107,7 @@ void main() {
   test('the lines of the designer give every standard design back as it is', () {
     for (final language in ['en', 'fr', 'de', 'es', 'it']) {
       for (final kind in reportKinds(reminderLevels: 3)) {
-        for (final text in texts(defaultBandsForDoc(kind.id, l10nForLanguage(language)))) {
+        for (final text in texts(defaultBandsForDoc(kind.id, lookupAppLocalizations(Locale(language))))) {
           expect(text.split('\n').map((line) => ReportVisualLine.parse(line).serialize()).join('\n').trim(), text,
               reason: '${kind.id} in $language');
         }
@@ -231,7 +231,7 @@ void main() {
     testWidgets('shows the standard in its own words when the base has none', (tester) async {
       await pump(tester);
       await tap(tester, _french);
-      expect(bands(tester), texts(defaultBandsForDoc('invoice', l10nForLanguage('fr'))));
+      expect(bands(tester), texts(defaultBandsForDoc('invoice', lookupAppLocalizations(const Locale('fr')))));
       expect(notice(tester), englishL10n.reportDesignNoticeLanguage);
     });
 

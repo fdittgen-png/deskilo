@@ -296,7 +296,7 @@ Vous voulez que les confirmations soient recueillies dans l'ordre, pour que la d
 
 - La validation suivante est demandée une fois la précédente passée, et le suivi des validations numérote chaque étape.
 - C'est plus lent ; utilisez-le quand l'ordre compte.
-- Sur les règles d'argent, vous pouvez aussi définir **Seulement au-delà de ce montant** : les montants plus petits s'appliquent directement.
+- Sur les règles d'argent, vous pouvez aussi définir **Seulement au-delà de ce montant** : les montants plus petits s'appliquent directement. Le montant est dans la devise de votre espace, avec ses décimales. Un texte qui n'est pas un montant n'est pas enregistré.
 
 **Voir aussi:** [Validations requises](help:user.validation.required-count)
 

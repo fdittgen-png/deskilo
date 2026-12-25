@@ -53,6 +53,16 @@ if ! grep -q "'DESKILO_NO_DEFAULT_SERVER', defaultValue: true" lib/core/backend/
   exit 1
 fi
 
+# #3828 — the recipe runs `flutter gen-l10n` after this script. The app's strings are committed as tool/build_l10n.dart writes
+# them, with the part that loads a language; the generator alone would write over it. These options send what it writes to a
+# folder nobody reads, here and in `flutter build`, so the recipe stays the same commands.
+cat > l10n.yaml <<'YAML'
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-dir: build/l10n_not_used
+YAML
+
 # Fail loudly rather than quietly shipping Firebase in a libre build.
 if grep -q 'packages/deskilo_push"' pubspec.lock; then
   echo "lockfile still points at the Firebase package" >&2

@@ -13,10 +13,13 @@ import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/backend/backend_settings.dart';
+import '../../../../core/l10n/app_language.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/l10n/language_words.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/setup_step_layout.dart';
 import '../../../../l10n/dictionary_labels.dart';
 import '../../domain/invite_uri.dart';
@@ -47,7 +50,7 @@ class _SetupInviteStepState extends ConsumerState<SetupInviteStep> {
   String _defaultLanguage(BuildContext context) {
     final configured = widget.workspace.defaultLocale;
     if (inviteLanguages.containsKey(configured)) return configured;
-    return Localizations.localeOf(context).languageCode;
+    return readerLocaleOf(context)?.languageCode ?? 'en';
   }
 
   @override
@@ -69,7 +72,7 @@ class _SetupInviteStepState extends ConsumerState<SetupInviteStep> {
           return _MessagePreview(
             language: language,
             onLanguage: (l) => _language.value = l,
-            message: buildInvitationMessage(
+            message: () => buildInvitationMessage(
               workspace: workspace,
               code: code,
               role: InviteRole.user,
@@ -187,7 +190,8 @@ class _InviteForm extends StatelessWidget {
   }
 }
 
-class _MessagePreview extends StatelessWidget {
+/// The message as it will be sent, under the choice of its language, which stays there while a language is fetched.
+class _MessagePreview extends ConsumerWidget {
   const _MessagePreview({
     required this.language,
     required this.onLanguage,
@@ -196,10 +200,13 @@ class _MessagePreview extends StatelessWidget {
 
   final String language;
   final ValueChanged<String> onLanguage;
-  final String message;
+
+  /// Writes the message, once the words of [language] are here.
+  final String Function() message;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final waiting = readsStandIn(ref, [languageWordsProvider(language)]);
     final l10n = context.l10n;
     final theme = Theme.of(context);
     return Column(
@@ -221,11 +228,11 @@ class _MessagePreview extends StatelessWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.sm),
-        Card(
+        waiting ?? Card(
           child: Padding(
             padding: AppSpacing.lgAll,
             child: SelectableText(
-              message,
+              message(),
               key: const ValueKey('setup-invite-message'),
             ),
           ),

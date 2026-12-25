@@ -1345,7 +1345,7 @@ Todo dominio empieza con **Hereda la predeterminada**: una validación de cualqu
 | **El propietario siempre debe validar** | Uno de los síes debe venir de un propietario. | |
 | **La propiedad puede validar lo propio** | La solicitud del propio propietario no se queda esperando a otra persona. Un administrador nunca recibe esto. | **Validaciones encadenadas** |
 | **Una tras otra** | La segunda se pide cuando la primera ha dicho que sí. | **Validaciones encadenadas** |
-| **Solo por encima de este importe** | Por debajo, el acto se aplica de inmediato. Solo en los dominios de dinero. | **Validaciones encadenadas** |
+| **Solo por encima de este importe** | Por debajo, el acto se aplica de inmediato. El importe está en la moneda del espacio. Solo en los dominios de dinero. | **Validaciones encadenadas** |
 | **Los admins eliminan sin validación** / **Los propietarios eliminan sin validación** | Su propia **Eliminación de reserva** se resuelve sola y queda marcada como autovalidada. Desactivado por defecto. | |
 
 <p><img src="images/setup-people-validation-sheet.es.b8fa17aa9.jpg" width="280"></p>

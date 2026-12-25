@@ -59,7 +59,7 @@ begin
   if d.submitter_member_id = v_me or d.submitted_by_member_id = v_me then
     select coalesce(sum(l.gross_cents), 0)::bigint into v_gross from public.purchase_lines l where l.purchase_id = d.id;
     -- the amount the business allows covers an approval alone: rejecting one's own is for whoever is alone
-    v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, case when p_approve then v_gross end);
+    v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, case when p_approve then public.purchase_gross_functional(d.id, v_me) end);
     if v_rule is null then
       perform public.refuse_own_decision(p_workspace_id, 'approveExpenses', v_me,
         'another person must decide a purchase you submitted');

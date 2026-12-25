@@ -13,6 +13,8 @@
 // It used to be the SENDER'S DEVICE language, which is nobody's
 // agreement. An English-speaking workspace was shown "31 août" because
 // the person who happened to send the message held a French phone.
+import 'dart:async';
+
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/presentation/reference_locale.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -59,7 +61,7 @@ Future<(String?, AppLocalizations?)> probe(
             // rather than watch.
             ref.watch(currentWorkspaceProvider);
             locale = referenceLocale(ref, context);
-            strings = referenceL10n(ref, context);
+            unawaited(referenceL10n(ref, context).then((words) => strings = words));
             return const SizedBox.shrink();
           },
         ),

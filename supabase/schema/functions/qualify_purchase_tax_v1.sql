@@ -50,7 +50,7 @@ begin
   -- the gate of the approval: whoever typed or sent the document leaves its tax to a second person while there is one
   if d.submitter_member_id = v_me or d.submitted_by_member_id = v_me then
     select coalesce(sum(x.gross_cents), 0)::bigint into v_gross from public.purchase_lines x where x.purchase_id = d.id;
-    v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, v_gross, d.currency);
+    v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, public.purchase_amount_functional(d.id, v_gross, v_me));
     if v_rule is null then
       perform public.refuse_own_decision(p_workspace_id, 'approveExpenses', v_me,
         'another person must state the tax of a purchase you submitted');

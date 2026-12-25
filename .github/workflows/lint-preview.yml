@@ -174,9 +174,9 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           dart run tool/build_arb.dart
-          flutter gen-l10n
+          dart run tool/build_l10n.dart
           git diff --exit-code -- lib/l10n \
-            || { echo "::error::lib/l10n drift — run 'dart run tool/build_arb.dart && flutter gen-l10n' and commit (HARD RULE #4)"; exit 1; }
+            || { echo "::error::lib/l10n drift — run 'dart run tool/build_arb.dart && dart run tool/build_l10n.dart' and commit (HARD RULE #4)"; exit 1; }
       - name: codegen gate — build_runner output is committed
         if: ${{ !cancelled() && steps.scope.outputs.codegen == 'true' }}
         run: |

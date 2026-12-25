@@ -24,6 +24,9 @@ abstract final class MoneyToolRights {
   /// drawn only for who may follow it.
   static const Set<String> supplierRecord = {'viewFinances', 'managePurchases'};
 
+  /// The supplier's bills of an order on its page, as the server lets the documents be read.
+  static const Set<String> orderBills = {'viewFinances', 'managePurchases'};
+
   /// The billing customers, as their page and the server's reader ask.
   static const Set<String> billingCustomers = {'manageBillingCustomers', 'issueInvoices', 'viewFinances'};
 

@@ -107,6 +107,23 @@ void main() {
     });
   });
 
+  group('a model that completes a target itself', () {
+    CoverageModel completedBy(CoverageRow? Function(CoverageRow fixed) extend) =>
+        CoverageModel(factors: _equal().factors, admissible: _equal().admissible, extend: extend);
+
+    test('finds the same eight of 32 targets as trying every input', () {
+      final model = completedBy((fixed) => fixed.values.toSet().length == 1 ? _all(fixed.values.first) : null);
+      final report = measure(model, generate(model));
+      expect((report.raw, report.feasibleCount, report.complete), (32, 8, true));
+      expect(report.feasible, measure(_equal(), const []).feasible);
+    });
+
+    test('with a row that is no input of the target is refused, never counted', () {
+      expect(() => measure(completedBy((_) => _all('false')), const []), throwsStateError);
+      expect(() => measure(completedBy((fixed) => {..._all('false'), ...fixed}), const []), throwsStateError);
+    });
+  });
+
   test('a model without an admissible input fails and says so', () {
     final model = CoverageModel(
       factors: [

@@ -20,10 +20,12 @@ import '../../../../core/ui/kit/sections_beside.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/unsaved_changes_guard.dart';
 import '../../domain/workspace_permission.dart';
+import '../../providers/kept_deposits_provider.dart';
 import '../../providers/settings_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../setting_sections.dart';
 import '../settings_labels.dart';
+import '../widgets/kept_deposit_card.dart';
 import '../widgets/setting_row.dart';
 
 /// The page of the values of [scope]: the business the reader is in, or the installation.
@@ -66,6 +68,7 @@ class SettingsValuesScreen extends ConsumerWidget {
         scope: scope,
         workspaceId: workspaceId,
         held: ofBusiness ? ref.watch(myPermissionsProvider) : null,
+        keptDeposits: ofBusiness && ref.watch(asksKeptDepositsProvider),
       ),
     );
   }
@@ -79,6 +82,7 @@ class _SettingsValues extends StatefulWidget {
     required this.scope,
     required this.workspaceId,
     required this.held,
+    required this.keptDeposits,
   });
 
   final String title;
@@ -88,6 +92,9 @@ class _SettingsValues extends StatefulWidget {
 
   /// The rights the reader holds in the business; null for the installation's values.
   final Set<WorkspacePermission>? held;
+
+  /// Whether the business is asked what happens to a deposit it keeps.
+  final bool keptDeposits;
 
   @override
   State<_SettingsValues> createState() => _SettingsValuesState();
@@ -105,6 +112,9 @@ class _SettingsValuesState extends State<_SettingsValues> {
     _filter.dispose();
     super.dispose();
   }
+
+  /// Whether [d] is chosen on a card of its own, which says more than a row can.
+  bool _onCard(SettingDefinition d) => widget.scope == SettingScope.workspace && d.key == keptDepositSettingKey;
 
   /// The values [definitions] by their section, each section by name.
   Map<SettingSection, List<SettingDefinition>> _bySection(Iterable<SettingDefinition> definitions) {
@@ -130,7 +140,9 @@ class _SettingsValuesState extends State<_SettingsValues> {
         if (definitions.any((d) => SessionSettingPart.of(d.key) == part)) ...[
           _heading(part.title(context.l10n), Theme.of(context).textTheme.titleSmall),
           for (final d in definitions)
-            if (SessionSettingPart.of(d.key) == part) row(d),
+            if (SessionSettingPart.of(d.key) == part && !_onCard(d)) row(d),
+          // the kept deposits come after the settings that ask for one
+          if (part == SessionSettingPart.appointments && definitions.any(_onCard)) const KeptDeposits(),
         ],
     ];
   }
@@ -209,7 +221,9 @@ class _SettingsValuesState extends State<_SettingsValues> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final all = widget.set.definitions.values.where((d) => d.allows(widget.scope));
+    final all = widget.set.definitions.values.where(
+      (d) => d.allows(widget.scope) && (widget.keptDeposits || !_onCard(d)),
+    );
     bool keptElsewhere(SettingDefinition d) =>
         widget.scope == SettingScope.workspace && d.key.startsWith(_elsewhere);
     final here = [for (final d in all) if (!keptElsewhere(d)) d];

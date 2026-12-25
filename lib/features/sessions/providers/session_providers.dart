@@ -118,6 +118,11 @@ final sessionRoomsProvider = FutureProvider.family<List<SessionRoom>, String>(
   (ref, workspaceId) => ref.watch(sessionResourceRepositoryProvider).rooms(workspaceId),
 );
 
+/// The kinds of rooms of [workspaceId] by name, read again whenever a form that offers them opens.
+final sessionRoomKindsProvider = FutureProvider.autoDispose.family<List<String>, String>(
+  (ref, workspaceId) => ref.watch(sessionResourceRepositoryProvider).roomKinds(workspaceId),
+);
+
 /// #4719 -- the bookings that meet the planned classes of a room, read again whenever the rooms are (a save reads both).
 final sessionRoomClashesProvider =
     FutureProvider.autoDispose.family<List<RoomPlaceClash>, ({String workspaceId, String roomId})>((ref, key) {

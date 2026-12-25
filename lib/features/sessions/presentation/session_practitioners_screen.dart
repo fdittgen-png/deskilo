@@ -3,7 +3,8 @@
 // #3630 (studio S1) -- Master data › Practitioners: who gives the business's sessions, the lines the public page may show of
 // them, and the services each one gives -- among those offered as a session. Whoever manages the services adds one, changes
 // it, and retires one (it stays on the sessions it gave, and can be brought back). The public page shows a practitioner only
-// once they agreed to it themselves, and the link to a member is written elsewhere (#3855): neither is set here. Their week
+// once they agreed to it themselves, which is not set here; the member they are is linked in the sheet, apart from its Save
+// (practitioner_account_field.dart). Their week
 // and its dated exceptions are written in the same sheet (practitioner_hours_fields.dart), and so are its engagements
 // (#4352, practitioner_engagements_fields.dart).
 import 'package:flutter/material.dart';
@@ -33,6 +34,7 @@ import '../application/session_resource_commands.dart';
 import '../domain/session_resources.dart';
 import '../providers/practitioner_record_cards.dart';
 import '../providers/session_providers.dart';
+import 'practitioner_account_field.dart';
 import 'practitioner_engagements_fields.dart';
 import 'practitioner_hours_fields.dart';
 import 'session_engagements_waiting.dart';
@@ -112,6 +114,8 @@ abstract final class _Editor {
       hours: held?.hours ?? const [],
       exceptions: held?.exceptions ?? const [],
     );
+    // the account is written apart from the sheet, which then saves over the revision that left
+    var revision = held?.revision;
     // #4352 -- the engagements the sheet ends and adds, saved with the practitioner
     final engagements = PractitionerEngagementsDraft();
     // #4910 -- the sheet reads and saves through the app's providers, not the page under it, which may be built again.
@@ -146,7 +150,7 @@ abstract final class _Editor {
               engagements: engagements.changes,
             ),
             id: held?.id,
-            expectedRevision: held?.revision,
+            expectedRevision: revision,
           );
           scope.invalidate(sessionPractitionersProvider(workspaceId));
           return problem == null
@@ -171,6 +175,7 @@ abstract final class _Editor {
             maxLines: 3,
             maxLength: SessionResourceLimits.publicLinesMaxLength,
           ),
+          ...PractitionerAccountField.inSheet(workspaceId, held, onSaved: (account) => revision = account.revision),
           const FormGap(),
           Text(l10n.sessionPractitionerServices, style: Theme.of(context).textTheme.titleSmall),
           const FormGap.small(),

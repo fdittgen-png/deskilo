@@ -99,6 +99,9 @@ class MatchBill {
     this.pending = false,
     this.credit = false,
     this.withdrawn = false,
+    this.stateWire = '',
+    this.grossCents = 0,
+    this.currency = '',
   });
 
   /// A `purchase_documents` row with its `purchase_lines`.
@@ -112,6 +115,9 @@ class MatchBill {
       pending: state == 'pending',
       credit: r.stringOr('kind') == 'credit_note',
       withdrawn: const {'cancelled', 'rejected'}.contains(state),
+      stateWire: state,
+      grossCents: r.objects('purchase_lines', (l) => l.integer('gross_cents')).fold(0, (sum, c) => sum + c),
+      currency: r.stringOr('currency'),
       lines: r.objects('purchase_lines', MatchBillLine.fromJson),
     );
   }
@@ -129,6 +135,12 @@ class MatchBill {
 
   /// Cancelled or refused: it charges the order nothing, so the supplier's bill is still to be recorded.
   final bool withdrawn;
+
+  /// The document's state in the server's word, what it comes to with VAT and in which currency: how the page of the
+  /// order names the bill.
+  final String stateWire;
+  final int grossCents;
+  final String currency;
 }
 
 /// An order, its deliveries and every bill charging it: what the comparison of one of them reads.

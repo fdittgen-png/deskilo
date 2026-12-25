@@ -164,7 +164,7 @@ class ReminderQueueMail {
       reference: requireWorkspaceTaxReference(_ref),
     );
     return _commands.letter(
-      l10n: l10nForLanguage(pdf.language),
+      l10n: await l10nForLanguage(pdf.language),
       document: (
         title: pdf.title,
         language: pdf.language,

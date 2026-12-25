@@ -253,7 +253,7 @@ Chaque domaine démarre sur **Hérite de la règle par défaut** : une validatio
 | **Le propriétaire doit toujours valider** | Un des oui doit venir d’un propriétaire. | |
 | **Le propriétaire peut valider le sien** | La demande du propriétaire lui-même n’attend pas quelqu’un d’autre. Un administrateur n’obtient jamais cela. | **Validations enchaînées** |
 | **L'une après l'autre** | La seconde est demandée quand la première a dit oui. | **Validations enchaînées** |
-| **Seulement au-delà de ce montant** | En dessous, l’acte s’applique aussitôt. Domaines d’argent uniquement. | **Validations enchaînées** |
+| **Seulement au-delà de ce montant** | En dessous, l’acte s’applique aussitôt. Le montant est dans la devise de l’espace. Domaines d’argent uniquement. | **Validations enchaînées** |
 | **Les admins suppriment sans validation** / **Les propriétaires suppriment sans validation** | Leur propre **Suppression de réservation** se règle d’elle-même et reste marquée comme validée automatiquement. Désactivé par défaut. | |
 
 <p><img src="images/setup-people-validation-sheet.fr.jpg" width="280"></p>

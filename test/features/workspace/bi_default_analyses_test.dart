@@ -9,6 +9,7 @@
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/shell/shell_drawer.dart';
+import 'package:deskilo/core/l10n/context_l10n.dart';
 import 'package:deskilo/core/navigation/navigation_style.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/workspace/domain/bi_saved_view.dart';
@@ -16,6 +17,7 @@ import 'package:deskilo/features/workspace/domain/kpi_contract.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -134,6 +136,47 @@ void main() {
     await _go(tester, '/reserve');
     await _go(tester, '/bi');
     expect(_cards(tester), chosen, reason: 'the default opens again, in its order');
+  });
+
+  testWidgets('the view a person made in French is found again when they read English', (tester) async {
+    final french = lookupAppLocalizations(const Locale('fr')).biDefaultViewName;
+    addTearDown(() async {
+      forgetFetchedLanguages();
+      for (final l in AppLocalizations.supportedLocales) {
+        await loadAppLocalizations(l);
+      }
+    });
+    forgetFetchedLanguages();
+    final views = InMemoryBiViewRepository();
+    await views.save(
+      'ws-1',
+      scope: BiViewScope.private,
+      name: french,
+      definition: const BiViewDefinition(cards: ['finance.collected']),
+      expectedRevision: 0,
+    );
+    await _pump(tester, views);
+    await _go(tester, '/bi');
+    await _choose(tester, off: const ['capacity.seat_utilisation']);
+    final mine = [for (final v in await views.list('ws-1')) if (v.mine) v.name];
+    expect(mine, [french], reason: 'the same view, not a second one beside it');
+  });
+
+  testWidgets('without the languages the choice is not kept, says so, and makes no second view', (tester) async {
+    addTearDown(() async {
+      forgetFetchedLanguages();
+      for (final l in AppLocalizations.supportedLocales) {
+        await loadAppLocalizations(l);
+      }
+    });
+    forgetFetchedLanguages(beforeFetch: (_) async => throw StateError('no network'));
+    final views = InMemoryBiViewRepository();
+    await _pump(tester, views);
+    await _go(tester, '/bi');
+    await _choose(tester, off: const ['capacity.seat_utilisation']);
+    expect(await views.list('ws-1'), isEmpty);
+    expect(find.text(englishL10n.commonSaveFailed), findsOneWidget);
+    expect(_cards(tester), isNot(contains('capacity.seat_utilisation')), reason: 'the page stays usable');
   });
 
   testWidgets('an address that names analyses, or an opened saved view, wins for that visit', (tester) async {

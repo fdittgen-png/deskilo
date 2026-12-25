@@ -6,6 +6,7 @@ import 'package:deskilo/features/money/application/generic_journal_export.dart';
 import 'package:deskilo/features/money/domain/accounting_journals.dart';
 import 'package:deskilo/features/money/presentation/accounting_export_fec.dart';
 import 'package:deskilo/features/money/presentation/accounting_export_run.dart';
+import 'package:deskilo/features/money/presentation/report_strings_l10n.dart';
 import 'package:deskilo/features/money/presentation/widgets/export_accounts_dialogs.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -166,6 +167,7 @@ void main() {
       };
       final result =
           AccountingExportRun(context, ref, [invoice], label: 'Export')
+            ..words = reportStringsOf(lookupAppLocalizations(const Locale('en')), formatLocale: null)
             ..taxReference = reference
             ..workspaceDayOf = dayOf
             ..year = 2026
