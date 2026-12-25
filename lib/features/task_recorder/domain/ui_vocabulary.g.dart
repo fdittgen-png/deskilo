@@ -2312,6 +2312,7 @@ const Set<String> uiKeys = {
   'e-reporting',
   'edge-fade-back',
   'edge-fade-forward',
+  'edge-fade-strip',
   'edit-repeat-daily',
   'edit-repeat-none',
   'edit-repeat-weekdays',
