@@ -37,12 +37,12 @@ SQL
 [[ "$ws" =~ ^[0-9a-f-]{36}$ ]] || { echo "::error::the business was not made: '$ws'" >&2; exit 1; }
 
 # Runs the statements on its input as the owner, each a transaction of its own as the app's calls are, and says after each
-# how long it took. The longest is kept under the name $1, and what they answered is passed on.
+# how long it took. The longest is kept under the name $1 with its place among them, and what they answered is passed on.
 as_owner() {
   local out
   out=$({ printf '%s\n' "select set_config('request.jwt.claims', '$claims', false) as claims \\gset" 'set role authenticated;' '\timing on'; cat; } |
     psql "$url" -X -qAt -v ON_ERROR_STOP=1)
-  awk -v name="$1" '/^Time: / && $2 + 0 > most { most = $2 + 0 } END { printf "%s|%d\n", name, most }' <<<"$out" >>"$work/times"
+  awk -v name="$1" '/^Time: / { n++; if ($2 + 0 > most) { most = $2 + 0; at = n } } END { printf "%s|%d|%d of %d\n", name, most, at, n }' <<<"$out" >>"$work/times"
   grep -v '^Time: ' <<<"$out"
 }
 
@@ -63,11 +63,14 @@ select format('select concat_ws('' '', a ->> ''state'', a ->> ''left'', a ->> ''
 SQL
 }
 
-# bring KIND LETTER LINES ROWS: a file is brought, checked and written to its end; answers its batch
+# bring KIND LETTER LINES ROWS: a file is brought, checked and written to its end; answers its batch. The server counts its
+# tables between the two, as its upkeep does at some moment of every long list: the writing starts with the plans for
+# tables that are still empty and has to stay quick while they fill.
 bring() {
   local batch
   batch=$(stage "$1" "$2" "$4")
   expect "$1: every line is checked and accepted" "$(calls check "$1" "$batch" "$3")" "staged 0 $3 0 0"
+  q analyze
   expect "$1: every line is written" "$(calls apply "$1" "$batch" "$3")" "applied 0 0 $3 0"
   echo "$batch"
 }
@@ -131,7 +134,7 @@ bring_all
 expect "the same customers, items, goods and costs stand again" "$(stands)" "$before"
 
 echo "the longest call of each step, in ms:"
-awk -F'|' '$2 > most[$1] { most[$1] = $2 } END { for (n in most) printf "%6d  %s\n", most[n], n }' "$work/times" | sort -rn
-slow=$(awk -F'|' -v limit="$LIMIT_MS" '$2 > limit { print $1 " " $2 " ms" }' "$work/times" | sort -u)
+awk -F'|' '$2 > most[$1] { most[$1] = $2; at[$1] = $3 } END { for (n in most) printf "%6d  %s, call %s\n", most[n], n, at[n] }' "$work/times" | sort -rn
+slow=$(awk -F'|' -v limit="$LIMIT_MS" '$2 > limit { print $1 " " $2 " ms (call " $3 ")" }' "$work/times" | sort -u)
 [[ -z "$slow" ]] || { echo "::error::longer than $LIMIT_MS ms: ${slow//$'\n'/, }" >&2; exit 1; }
 echo "take-on volume: $CUSTOMERS customers, $ITEMS items and $((3 * ITEMS)) openings, brought, taken back and brought again in $SECONDS s"

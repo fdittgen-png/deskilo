@@ -7777,7 +7777,7 @@ routine public.take_on_decimal(p_text text, p_field text, p_decimals integer) ->
 routine public.take_on_describing(p_kind text) -> text[] | function | invoker | immutable | exec:service_role | body:8cb6d82c4fd5
 routine public.take_on_file_guard(p_workspace uuid, p_kind text, p_rows jsonb) -> void | function | definer | volatile | exec:service_role | body:d7e8e71030a5
 routine public.take_on_former(p_workspace uuid, p_kind text, p_keys text[]) -> TABLE(key text, record_id uuid, archived boolean) | function | definer | stable | exec:service_role | body:d0bd04184204
-routine public.take_on_give_free(p_row take_on_rows, p_kind text, p_keep uuid) -> void | function | definer | volatile | exec:service_role | body:7b415ea2ae59
+routine public.take_on_give_free(p_row take_on_rows, p_kind text, p_keep uuid) -> void | function | definer | volatile | exec:service_role | body:3b4a4c54b7fb
 routine public.take_on_guard(p_workspace uuid, p_kind text) -> void | function | definer | volatile | exec:service_role | body:52a43e7cb605
 routine public.take_on_hold(p_kind text, p_ids uuid[]) -> void | function | definer | volatile | exec:service_role | body:bd0a2b3cb3d4
 routine public.take_on_in_use(p_batch take_on_batches, p_rows uuid[]) -> jsonb | function | definer | stable | exec:service_role | body:d2cdf3b5fec7
@@ -7802,7 +7802,7 @@ routine public.take_on_values_erase(p_workspace_id uuid, p_member uuid) -> void 
 routine public.take_on_values_guard(p_batch uuid) -> void | function | definer | volatile | exec:service_role | body:c2db551646d3
 routine public.take_on_values_purge() -> integer | function | definer | volatile | exec:service_role | body:5afaee87766d
 routine public.take_on_vat_rate(p_workspace uuid, p_text text) -> uuid | function | definer | stable | exec:service_role | body:29a30c3dc193
-routine public.take_on_withdrawn(p_workspace uuid, p_kind text, p_ids uuid[]) -> SETOF uuid | function | definer | stable | exec:service_role | body:1385e150649f
+routine public.take_on_withdrawn(p_workspace uuid, p_kind text, p_ids uuid[]) -> SETOF uuid | function | definer | stable | exec:service_role | body:930bceec5efe
 routine public.take_on_write(p_row take_on_rows) -> uuid | function | definer | volatile | exec:service_role | body:14f8685c7906
 routine public.take_on_write_item(p_row take_on_rows) -> uuid | function | definer | volatile | exec:service_role | body:4356afeb690a
 routine public.take_on_write_stock(p_row take_on_rows) -> uuid | function | definer | volatile | exec:service_role | body:99c252f85cee

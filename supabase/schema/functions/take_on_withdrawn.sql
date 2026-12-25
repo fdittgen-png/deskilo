@@ -10,7 +10,8 @@ AS $function$
     select distinct r.former_id id
       from public.take_on_rows r join public.take_on_batches b on b.id = r.batch_id
      where r.workspace_id = p_workspace and b.kind = p_kind and r.former_id is not null
-       and (p_ids is null or r.former_id = any (p_ids))
+       and r.former_id = any (coalesce(p_ids,
+             array(select a.former_id from public.take_on_rows a where a.workspace_id = p_workspace and a.former_id is not null)))
        and not exists (select 1 from public.take_on_rows s where s.record_id = r.former_id and s.verdict = 'accepted')
   )
   select s.id from public.take_on_standing(p_kind, (select array_agg(id) from had)) s where s.archived;
