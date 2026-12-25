@@ -94,8 +94,8 @@ Positions read: label, field label, field hint, field helper, field error, field
 | `lib/core/instance/instance_builder.dart:25` | label | Tokyo (ap-northeast-1) | core/instance | KEEP_NON_UI_LITERAL |
 | `lib/core/instance/instance_builder.dart:26` | label | Sydney (ap-southeast-2) | core/instance | KEEP_NON_UI_LITERAL |
 | `lib/core/instance/instance_builder.dart:27` | label | São Paulo (sa-east-1) | core/instance | KEEP_NON_UI_LITERAL |
-| `lib/features/money/data/in_memory_charge_code_repository.dart:13` | label | Freight | features/money | KEEP_NON_UI_LITERAL |
-| `lib/features/money/data/in_memory_charge_code_repository.dart:14` | label | Packing | features/money | KEEP_NON_UI_LITERAL |
+| `lib/features/money/data/in_memory_charge_code_repository.dart:16` | label | Freight | features/money | KEEP_NON_UI_LITERAL |
+| `lib/features/money/data/in_memory_charge_code_repository.dart:17` | label | Packing | features/money | KEEP_NON_UI_LITERAL |
 | `lib/features/money/data/in_memory_payment_term_profile_repository.dart:33` | label | Net 10 | features/money | KEEP_NON_UI_LITERAL |
 | `lib/features/money/data/in_memory_payment_term_profile_repository.dart:41` | label | Net 30 | features/money | KEEP_NON_UI_LITERAL |
 | `lib/features/money/data/in_memory_payment_term_profile_repository.dart:48` | label | 45 days end of month | features/money | KEEP_NON_UI_LITERAL |

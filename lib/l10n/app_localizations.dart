@@ -16321,6 +16321,150 @@ abstract class AppLocalizations {
   /// **'Option effective from (YYYY-MM-DD)'**
   String get chOptionToTaxDate;
 
+  /// Switch: the kind of delivery charge can be used
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get chargeCodeActive;
+
+  /// Under the switch that a delivery charge is in use
+  ///
+  /// In en, this message translates to:
+  /// **'Switched off, no document gets it any more; those that carry it keep it.'**
+  String get chargeCodeActiveHint;
+
+  /// Button that makes a new kind of delivery charge
+  ///
+  /// In en, this message translates to:
+  /// **'Add a delivery charge'**
+  String get chargeCodeAdd;
+
+  /// An amount of a delivery charge is missing, zero or too large
+  ///
+  /// In en, this message translates to:
+  /// **'This amount cannot be used. Give one above zero.'**
+  String get chargeCodeAmountInvalid;
+
+  /// Switch and column: the delivery charge is put on documents without anybody adding it
+  ///
+  /// In en, this message translates to:
+  /// **'Comes by itself'**
+  String get chargeCodeAuto;
+
+  /// Under the switch that a delivery charge comes by itself
+  ///
+  /// In en, this message translates to:
+  /// **'Every quote and order that is delivered gets it when it is saved.'**
+  String get chargeCodeAutoHint;
+
+  /// Field and column: the short word of a kind of delivery charge
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get chargeCodeCode;
+
+  /// Under the field of the code of a delivery charge
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 20 characters. It cannot be changed later.'**
+  String get chargeCodeCodeHint;
+
+  /// The code of a delivery charge is missing or too long
+  ///
+  /// In en, this message translates to:
+  /// **'Give a code of up to 20 characters.'**
+  String get chargeCodeCodeInvalid;
+
+  /// Another delivery charge has the code
+  ///
+  /// In en, this message translates to:
+  /// **'Another delivery charge has this code.'**
+  String get chargeCodeCodeTaken;
+
+  /// Field: the net value of the goods from which the delivery charge is not made
+  ///
+  /// In en, this message translates to:
+  /// **'Free from this value of goods before VAT'**
+  String get chargeCodeFreeFrom;
+
+  /// Under the field of the value from which a delivery charge is free
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it empty to charge it always.'**
+  String get chargeCodeFreeFromHint;
+
+  /// Field and column: the name of a delivery charge as a document prints it
+  ///
+  /// In en, this message translates to:
+  /// **'Name on the document'**
+  String get chargeCodeName;
+
+  /// The name of a delivery charge is missing or too long
+  ///
+  /// In en, this message translates to:
+  /// **'Give a name of up to 80 characters.'**
+  String get chargeCodeNameInvalid;
+
+  /// Title of the form of a new kind of delivery charge
+  ///
+  /// In en, this message translates to:
+  /// **'New delivery charge'**
+  String get chargeCodeNewTitle;
+
+  /// A delivery charge could not be saved
+  ///
+  /// In en, this message translates to:
+  /// **'The delivery charge was not saved. Try again.'**
+  String get chargeCodeNotSaved;
+
+  /// State of a kind of delivery charge that is no longer used
+  ///
+  /// In en, this message translates to:
+  /// **'Switched off'**
+  String get chargeCodeOff;
+
+  /// Field: the VAT rate a delivery charge has of its own
+  ///
+  /// In en, this message translates to:
+  /// **'VAT rate'**
+  String get chargeCodeRate;
+
+  /// A delivery charge with a rate of its own names none that is in use
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a VAT rate that is in use.'**
+  String get chargeCodeRateMissing;
+
+  /// A delivery charge was changed by somebody else since it was opened
+  ///
+  /// In en, this message translates to:
+  /// **'This delivery charge changed since you opened it. Close it and open it again; nothing was saved.'**
+  String get chargeCodeStale;
+
+  /// Field and column: how a delivery charge is taxed
+  ///
+  /// In en, this message translates to:
+  /// **'VAT'**
+  String get chargeCodeVat;
+
+  /// Choice: the delivery charge has a VAT rate of its own instead of that of the goods
+  ///
+  /// In en, this message translates to:
+  /// **'A rate of its own'**
+  String get chargeCodeVatOwn;
+
+  /// The list of the kinds of delivery charge is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No delivery charges yet.'**
+  String get chargeCodesEmpty;
+
+  /// Under the title of the page of the kinds of delivery charge
+  ///
+  /// In en, this message translates to:
+  /// **'The freight, packing and handling your quotes and orders can carry'**
+  String get chargeCodesSubtitle;
+
   /// #4019 — the chip's announcement where it switches houses: the label, then the tooltip's words.
   ///
   /// In en, this message translates to:

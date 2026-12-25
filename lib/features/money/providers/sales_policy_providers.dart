@@ -19,24 +19,24 @@ final salesPolicyCommandsProvider = Provider<SalesPolicyCommands>(
 
 /// What holds for partial delivery at one level, as the server answers it. No silent retry: the control says that it
 /// does not know what it inherits.
-final partialDeliveryProvider = FutureProvider.autoDispose.family<PartialDelivery, SalesPolicyKey>(
+final _partialDeliveryProvider = FutureProvider.autoDispose.family<PartialDelivery, SalesPolicyKey>(
   (ref, key) => ref.watch(billingCustomerRepositoryProvider).policies.partialDelivery(key.workspaceId, key.scope, key.id),
   retry: (_, _) => null,
 );
 
 /// What holds for [policy] at the level [key] names.
 FutureProvider<PartialDelivery> salesPolicyProvider(SalesPolicy policy, SalesPolicyKey key) => switch (policy) {
-  SalesPolicy.partialDelivery => partialDeliveryProvider(key),
+  SalesPolicy.partialDelivery => _partialDeliveryProvider(key),
   SalesPolicy.deliveryCharges => deliveryChargesPolicyProvider(key),
 };
 
 /// Reads every policy again after a customer or a group changed: who is in the group may inherit something else now.
 void salesPoliciesChanged(void Function(ProviderOrFamily provider) invalidate) {
-  invalidate(partialDeliveryProvider);
+  invalidate(_partialDeliveryProvider);
   invalidate(deliveryChargesPolicyProvider);
 }
 
-/// What holds for the delivery charges at one level, read like [partialDeliveryProvider].
+/// What holds for the delivery charges at one level, read like the partial delivery.
 final deliveryChargesPolicyProvider = FutureProvider.autoDispose.family<PartialDelivery, SalesPolicyKey>(
   (ref, key) => ref.watch(billingCustomerRepositoryProvider).policies.deliveryCharges(key.workspaceId, key.scope, key.id),
   retry: (_, _) => null,

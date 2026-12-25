@@ -11076,6 +11076,89 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chOptionToTaxDate => 'Option effective dès (AAAA-MM-JJ)';
 
   @override
+  String get chargeCodeActive => 'Utilisé';
+
+  @override
+  String get chargeCodeActiveHint =>
+      'Désactivé, aucun document ne le reçoit plus ; ceux qui le portent le gardent.';
+
+  @override
+  String get chargeCodeAdd => 'Ajouter des frais de livraison';
+
+  @override
+  String get chargeCodeAmountInvalid =>
+      'Ce montant ne peut pas être utilisé. Indiquez-en un supérieur à zéro.';
+
+  @override
+  String get chargeCodeAuto => 'S’ajoute tout seul';
+
+  @override
+  String get chargeCodeAutoHint =>
+      'Chaque devis et commande avec livraison le reçoit à l’enregistrement.';
+
+  @override
+  String get chargeCodeCode => 'Code des frais';
+
+  @override
+  String get chargeCodeCodeHint =>
+      '20 caractères au plus. Il ne peut plus être changé ensuite.';
+
+  @override
+  String get chargeCodeCodeInvalid =>
+      'Indiquez un code de 20 caractères au plus.';
+
+  @override
+  String get chargeCodeCodeTaken => 'D’autres frais de livraison ont ce code.';
+
+  @override
+  String get chargeCodeFreeFrom =>
+      'Offert à partir de cette valeur de marchandises hors TVA';
+
+  @override
+  String get chargeCodeFreeFromHint =>
+      'Laissez vide pour le facturer toujours.';
+
+  @override
+  String get chargeCodeName => 'Nom sur le document';
+
+  @override
+  String get chargeCodeNameInvalid =>
+      'Indiquez un nom de 80 caractères au plus.';
+
+  @override
+  String get chargeCodeNewTitle => 'Nouveaux frais de livraison';
+
+  @override
+  String get chargeCodeNotSaved =>
+      'Les frais de livraison n’ont pas été enregistrés. Réessayez.';
+
+  @override
+  String get chargeCodeOff => 'Désactivé';
+
+  @override
+  String get chargeCodeRate => 'Taux de TVA';
+
+  @override
+  String get chargeCodeRateMissing => 'Choisissez un taux de TVA utilisé.';
+
+  @override
+  String get chargeCodeStale =>
+      'Ces frais de livraison ont changé depuis que vous les avez ouverts. Fermez-les et rouvrez-les ; rien n’a été enregistré.';
+
+  @override
+  String get chargeCodeVat => 'TVA';
+
+  @override
+  String get chargeCodeVatOwn => 'Un taux propre';
+
+  @override
+  String get chargeCodesEmpty => 'Aucun frais de livraison pour l’instant.';
+
+  @override
+  String get chargeCodesSubtitle =>
+      'Le port, l’emballage et la manutention que vos devis et commandes peuvent porter';
+
+  @override
   String chromeChipWithHint(String label, String hint) {
     return '$label, $hint';
   }

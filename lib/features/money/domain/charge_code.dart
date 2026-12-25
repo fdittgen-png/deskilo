@@ -68,6 +68,34 @@ class ChargeCode {
   };
 }
 
+/// The fields of a charge code's form, as its problems name them.
+abstract final class ChargeCodeFields {
+  static const code = 'code', label = 'label', rate = 'vat_rate_id', amount = 'amount_minor', freeFrom = 'free_from_minor';
+}
+
+/// How long the word and the name of a charge code may be, as the server takes them.
+abstract final class ChargeCodeLimits {
+  static const code = 20, label = 80;
+}
+
+/// Why a charge code was not saved, and the field it is about; null: the whole code.
+enum ChargeCodeProblem {
+  codeInvalid(ChargeCodeFields.code),
+  codeTaken(ChargeCodeFields.code),
+  labelInvalid(ChargeCodeFields.label),
+  rateMissing(ChargeCodeFields.rate),
+  amountInvalid(ChargeCodeFields.amount),
+  freeFromInvalid(ChargeCodeFields.freeFrom),
+
+  /// Somebody else changed it since it was read, or it is no longer there.
+  stale(null),
+  failed(null);
+
+  const ChargeCodeProblem(this.field);
+
+  final String? field;
+}
+
 /// The server's list of the charge codes of a business, and the one command that writes one.
 abstract interface class ChargeCodeRepository {
   /// Every code of the business, the active ones first.

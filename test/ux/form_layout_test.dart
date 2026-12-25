@@ -22,6 +22,7 @@ import 'package:deskilo/core/parties/party_values.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/application/billing_customer_commands.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart' show CustomerGroup;
+import 'package:deskilo/features/money/domain/charge_code.dart' show ChargeCode;
 import 'package:deskilo/features/money/domain/customer_quote.dart' show CustomerQuote;
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/purchase_obligation.dart';
@@ -30,6 +31,7 @@ import 'package:deskilo/features/money/domain/sales_policy.dart' show SalesPolic
 import 'package:deskilo/features/money/domain/standalone_invoice.dart' show StandaloneLine;
 import 'package:deskilo/features/money/presentation/quotes/quote_conversion_sheet.dart';
 import 'package:deskilo/features/money/presentation/widgets/billing_customer_sheet.dart';
+import 'package:deskilo/features/money/presentation/widgets/charge_code_sheet.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_dialogs.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_offset_dialog.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_payment_dialogs.dart';
@@ -91,6 +93,14 @@ final Map<String, void Function(BuildContext context)> _openers = {
       commands: BillingCustomerCommands(FakeBillingCustomerRepository()),
       business: (id: 'ws', country: 'IT', byCode: null),
       may: _mayAll,
+    ),
+  ),
+  'charge-code': (c) => unawaited(
+    showChargeCodeSheet(
+      c,
+      workspaceId: 'ws',
+      // every field: a rate of its own, by itself, free from an amount, in use or not
+      code: const ChargeCode(id: 'c', code: 'FREIGHT', label: 'Freight', vatRateId: 'r', auto: true, amountMinor: 1500, freeFromMinor: 50000),
     ),
   ),
   'supplier': (c) => unawaited(

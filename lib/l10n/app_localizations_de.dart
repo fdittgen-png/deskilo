@@ -11069,6 +11069,89 @@ class AppLocalizationsDe extends AppLocalizations {
   String get chOptionToTaxDate => 'Option wirksam ab (JJJJ-MM-TT)';
 
   @override
+  String get chargeCodeActive => 'In Verwendung';
+
+  @override
+  String get chargeCodeActiveHint =>
+      'Ausgeschaltet erhält sie kein Beleg mehr; Belege, auf denen sie steht, behalten sie.';
+
+  @override
+  String get chargeCodeAdd => 'Lieferkosten anlegen';
+
+  @override
+  String get chargeCodeAmountInvalid =>
+      'Dieser Betrag ist nicht möglich. Geben Sie einen über null an.';
+
+  @override
+  String get chargeCodeAuto => 'Kommt von selbst';
+
+  @override
+  String get chargeCodeAutoHint =>
+      'Jedes Angebot und jeder Auftrag mit Lieferung erhält sie beim Speichern.';
+
+  @override
+  String get chargeCodeCode => 'Kürzel';
+
+  @override
+  String get chargeCodeCodeHint =>
+      'Bis zu 20 Zeichen. Später nicht mehr änderbar.';
+
+  @override
+  String get chargeCodeCodeInvalid =>
+      'Geben Sie ein Kürzel mit bis zu 20 Zeichen an.';
+
+  @override
+  String get chargeCodeCodeTaken => 'Andere Lieferkosten haben dieses Kürzel.';
+
+  @override
+  String get chargeCodeFreeFrom => 'Frei ab diesem Warenwert ohne MwSt.';
+
+  @override
+  String get chargeCodeFreeFromHint =>
+      'Leer lassen, um sie immer zu berechnen.';
+
+  @override
+  String get chargeCodeName => 'Name auf dem Beleg';
+
+  @override
+  String get chargeCodeNameInvalid =>
+      'Geben Sie einen Namen mit bis zu 80 Zeichen an.';
+
+  @override
+  String get chargeCodeNewTitle => 'Neue Lieferkosten';
+
+  @override
+  String get chargeCodeNotSaved =>
+      'Die Lieferkosten wurden nicht gespeichert. Versuchen Sie es noch einmal.';
+
+  @override
+  String get chargeCodeOff => 'Ausgeschaltet';
+
+  @override
+  String get chargeCodeRate => 'MwSt.-Satz';
+
+  @override
+  String get chargeCodeRateMissing =>
+      'Wählen Sie einen MwSt.-Satz, der in Verwendung ist.';
+
+  @override
+  String get chargeCodeStale =>
+      'Diese Lieferkosten wurden seit dem Öffnen geändert. Schließen und öffnen Sie sie erneut; es wurde nichts gespeichert.';
+
+  @override
+  String get chargeCodeVat => 'MwSt.';
+
+  @override
+  String get chargeCodeVatOwn => 'Ein eigener Satz';
+
+  @override
+  String get chargeCodesEmpty => 'Noch keine Lieferkosten.';
+
+  @override
+  String get chargeCodesSubtitle =>
+      'Fracht, Verpackung und Handling, die auf Ihren Angeboten und Aufträgen stehen können';
+
+  @override
   String chromeChipWithHint(String label, String hint) {
     return '$label, $hint';
   }

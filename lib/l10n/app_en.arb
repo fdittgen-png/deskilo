@@ -14503,6 +14503,102 @@
   "@chOptionToTaxDate": {
     "description": "#2360: chOptionToTaxDate"
   },
+  "chargeCodeActive": "In use",
+  "@chargeCodeActive": {
+    "description": "Switch: the kind of delivery charge can be used"
+  },
+  "chargeCodeActiveHint": "Switched off, no document gets it any more; those that carry it keep it.",
+  "@chargeCodeActiveHint": {
+    "description": "Under the switch that a delivery charge is in use"
+  },
+  "chargeCodeAdd": "Add a delivery charge",
+  "@chargeCodeAdd": {
+    "description": "Button that makes a new kind of delivery charge"
+  },
+  "chargeCodeAmountInvalid": "This amount cannot be used. Give one above zero.",
+  "@chargeCodeAmountInvalid": {
+    "description": "An amount of a delivery charge is missing, zero or too large"
+  },
+  "chargeCodeAuto": "Comes by itself",
+  "@chargeCodeAuto": {
+    "description": "Switch and column: the delivery charge is put on documents without anybody adding it"
+  },
+  "chargeCodeAutoHint": "Every quote and order that is delivered gets it when it is saved.",
+  "@chargeCodeAutoHint": {
+    "description": "Under the switch that a delivery charge comes by itself"
+  },
+  "chargeCodeCode": "Code",
+  "@chargeCodeCode": {
+    "description": "Field and column: the short word of a kind of delivery charge"
+  },
+  "chargeCodeCodeHint": "Up to 20 characters. It cannot be changed later.",
+  "@chargeCodeCodeHint": {
+    "description": "Under the field of the code of a delivery charge"
+  },
+  "chargeCodeCodeInvalid": "Give a code of up to 20 characters.",
+  "@chargeCodeCodeInvalid": {
+    "description": "The code of a delivery charge is missing or too long"
+  },
+  "chargeCodeCodeTaken": "Another delivery charge has this code.",
+  "@chargeCodeCodeTaken": {
+    "description": "Another delivery charge has the code"
+  },
+  "chargeCodeFreeFrom": "Free from this value of goods before VAT",
+  "@chargeCodeFreeFrom": {
+    "description": "Field: the net value of the goods from which the delivery charge is not made"
+  },
+  "chargeCodeFreeFromHint": "Leave it empty to charge it always.",
+  "@chargeCodeFreeFromHint": {
+    "description": "Under the field of the value from which a delivery charge is free"
+  },
+  "chargeCodeName": "Name on the document",
+  "@chargeCodeName": {
+    "description": "Field and column: the name of a delivery charge as a document prints it"
+  },
+  "chargeCodeNameInvalid": "Give a name of up to 80 characters.",
+  "@chargeCodeNameInvalid": {
+    "description": "The name of a delivery charge is missing or too long"
+  },
+  "chargeCodeNewTitle": "New delivery charge",
+  "@chargeCodeNewTitle": {
+    "description": "Title of the form of a new kind of delivery charge"
+  },
+  "chargeCodeNotSaved": "The delivery charge was not saved. Try again.",
+  "@chargeCodeNotSaved": {
+    "description": "A delivery charge could not be saved"
+  },
+  "chargeCodeOff": "Switched off",
+  "@chargeCodeOff": {
+    "description": "State of a kind of delivery charge that is no longer used"
+  },
+  "chargeCodeRate": "VAT rate",
+  "@chargeCodeRate": {
+    "description": "Field: the VAT rate a delivery charge has of its own"
+  },
+  "chargeCodeRateMissing": "Choose a VAT rate that is in use.",
+  "@chargeCodeRateMissing": {
+    "description": "A delivery charge with a rate of its own names none that is in use"
+  },
+  "chargeCodeStale": "This delivery charge changed since you opened it. Close it and open it again; nothing was saved.",
+  "@chargeCodeStale": {
+    "description": "A delivery charge was changed by somebody else since it was opened"
+  },
+  "chargeCodeVat": "VAT",
+  "@chargeCodeVat": {
+    "description": "Field and column: how a delivery charge is taxed"
+  },
+  "chargeCodeVatOwn": "A rate of its own",
+  "@chargeCodeVatOwn": {
+    "description": "Choice: the delivery charge has a VAT rate of its own instead of that of the goods"
+  },
+  "chargeCodesEmpty": "No delivery charges yet.",
+  "@chargeCodesEmpty": {
+    "description": "The list of the kinds of delivery charge is empty"
+  },
+  "chargeCodesSubtitle": "The freight, packing and handling your quotes and orders can carry",
+  "@chargeCodesSubtitle": {
+    "description": "Under the title of the page of the kinds of delivery charge"
+  },
   "chromeChipWithHint": "{label}, {hint}",
   "@chromeChipWithHint": {
     "description": "#4019 — the chip's announcement where it switches houses: the label, then the tooltip's words.",

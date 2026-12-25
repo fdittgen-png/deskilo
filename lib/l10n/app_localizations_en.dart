@@ -10958,6 +10958,85 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chOptionToTaxDate => 'Option effective from (YYYY-MM-DD)';
 
   @override
+  String get chargeCodeActive => 'In use';
+
+  @override
+  String get chargeCodeActiveHint =>
+      'Switched off, no document gets it any more; those that carry it keep it.';
+
+  @override
+  String get chargeCodeAdd => 'Add a delivery charge';
+
+  @override
+  String get chargeCodeAmountInvalid =>
+      'This amount cannot be used. Give one above zero.';
+
+  @override
+  String get chargeCodeAuto => 'Comes by itself';
+
+  @override
+  String get chargeCodeAutoHint =>
+      'Every quote and order that is delivered gets it when it is saved.';
+
+  @override
+  String get chargeCodeCode => 'Code';
+
+  @override
+  String get chargeCodeCodeHint =>
+      'Up to 20 characters. It cannot be changed later.';
+
+  @override
+  String get chargeCodeCodeInvalid => 'Give a code of up to 20 characters.';
+
+  @override
+  String get chargeCodeCodeTaken => 'Another delivery charge has this code.';
+
+  @override
+  String get chargeCodeFreeFrom => 'Free from this value of goods before VAT';
+
+  @override
+  String get chargeCodeFreeFromHint => 'Leave it empty to charge it always.';
+
+  @override
+  String get chargeCodeName => 'Name on the document';
+
+  @override
+  String get chargeCodeNameInvalid => 'Give a name of up to 80 characters.';
+
+  @override
+  String get chargeCodeNewTitle => 'New delivery charge';
+
+  @override
+  String get chargeCodeNotSaved =>
+      'The delivery charge was not saved. Try again.';
+
+  @override
+  String get chargeCodeOff => 'Switched off';
+
+  @override
+  String get chargeCodeRate => 'VAT rate';
+
+  @override
+  String get chargeCodeRateMissing => 'Choose a VAT rate that is in use.';
+
+  @override
+  String get chargeCodeStale =>
+      'This delivery charge changed since you opened it. Close it and open it again; nothing was saved.';
+
+  @override
+  String get chargeCodeVat => 'VAT';
+
+  @override
+  String get chargeCodeVatOwn => 'A rate of its own';
+
+  @override
+  String get chargeCodesEmpty => 'No delivery charges yet.';
+
+  @override
+  String get chargeCodesSubtitle =>
+      'The freight, packing and handling your quotes and orders can carry';
+
+  @override
   String chromeChipWithHint(String label, String hint) {
     return '$label, $hint';
   }

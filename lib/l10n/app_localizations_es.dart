@@ -11029,6 +11029,88 @@ class AppLocalizationsEs extends AppLocalizations {
   String get chOptionToTaxDate => 'Opción efectiva desde (AAAA-MM-DD)';
 
   @override
+  String get chargeCodeActive => 'En uso';
+
+  @override
+  String get chargeCodeActiveHint =>
+      'Desactivado, ningún documento lo recibe ya; los que lo llevan lo conservan.';
+
+  @override
+  String get chargeCodeAdd => 'Añadir un gasto de entrega';
+
+  @override
+  String get chargeCodeAmountInvalid =>
+      'Este importe no se puede usar. Indique uno mayor que cero.';
+
+  @override
+  String get chargeCodeAuto => 'Se añade solo';
+
+  @override
+  String get chargeCodeAutoHint =>
+      'Cada presupuesto y pedido con entrega lo recibe al guardarse.';
+
+  @override
+  String get chargeCodeCode => 'Código';
+
+  @override
+  String get chargeCodeCodeHint =>
+      'Hasta 20 caracteres. Después no se puede cambiar.';
+
+  @override
+  String get chargeCodeCodeInvalid =>
+      'Indique un código de hasta 20 caracteres.';
+
+  @override
+  String get chargeCodeCodeTaken => 'Otro gasto de entrega tiene este código.';
+
+  @override
+  String get chargeCodeFreeFrom =>
+      'Gratis desde este valor de mercancía sin IVA';
+
+  @override
+  String get chargeCodeFreeFromHint => 'Déjelo vacío para cobrarlo siempre.';
+
+  @override
+  String get chargeCodeName => 'Nombre en el documento';
+
+  @override
+  String get chargeCodeNameInvalid =>
+      'Indique un nombre de hasta 80 caracteres.';
+
+  @override
+  String get chargeCodeNewTitle => 'Nuevo gasto de entrega';
+
+  @override
+  String get chargeCodeNotSaved =>
+      'El gasto de entrega no se guardó. Inténtelo de nuevo.';
+
+  @override
+  String get chargeCodeOff => 'Desactivado';
+
+  @override
+  String get chargeCodeRate => 'Tipo de IVA';
+
+  @override
+  String get chargeCodeRateMissing => 'Elija un tipo de IVA en uso.';
+
+  @override
+  String get chargeCodeStale =>
+      'Este gasto de entrega cambió desde que lo abrió. Ciérrelo y ábralo de nuevo; no se guardó nada.';
+
+  @override
+  String get chargeCodeVat => 'IVA';
+
+  @override
+  String get chargeCodeVatOwn => 'Un tipo propio';
+
+  @override
+  String get chargeCodesEmpty => 'Aún no hay gastos de entrega.';
+
+  @override
+  String get chargeCodesSubtitle =>
+      'El transporte, el embalaje y la manipulación que pueden llevar sus presupuestos y pedidos';
+
+  @override
   String chromeChipWithHint(String label, String hint) {
     return '$label, $hint';
   }
