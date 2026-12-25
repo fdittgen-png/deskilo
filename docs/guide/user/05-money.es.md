@@ -887,6 +887,22 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 18. Dinero pagado por una factura que aún no se puede pagar: toque el movimiento. DesKilo nombra la factura de ese proveedor por el mismo importe y dice por qué espera, por ejemplo *FN-9, 49,90 €, está retenida: difiere de la mercancía aceptada*. Toque **Abrir la factura** para leerla. Libérela, apruébela o complétela en [Compras](app:/money/purchases) y después confirme aquí el pago. **Registrar la factura del proveedor** sirve para una factura que usted aún no ha registrado.
 19. Dinero salido por una factura que es correcta y está pagada: regístrela desde el movimiento con **Registrar la factura del proveedor**, o abra el movimiento desde el que se registró, y toque **La factura es correcta y está pagada · 793,43 €**. La factura queda aprobada y el movimiento conciliado con ella. El botón aparece cuando usted puede aprobar esa factura y la factura tiene su fecha, la moneda del movimiento y exactamente el importe que queda de él. Si no, DesKilo dice por qué, por ejemplo *La factura es 10,00 € más alta.* o *A la espera de: Marc, para aprobar la factura*. Si alguien modifica la factura entretanto, no se aprueba nada y usted ve la factura como está ahora.
 
+Una comisión bancaria, con la categoría ya elegida:
+
+<p><img src="images/user-money-bank-cost--f.es.jpg" width="280"></p>
+
+Un movimiento como el del mes pasado, con el botón que lo contabiliza igual:
+
+<p><img src="images/user-money-bank-list--f.es.jpg" width="280"></p>
+
+Un movimiento aún por aclarar, al principio de la lista:
+
+<p><img src="images/user-money-bank-clarify--f.es.jpg" width="280"></p>
+
+Un abono de tarjetas con la comisión que el banco retuvo:
+
+<p><img src="images/user-money-bank-fee--f.es.jpg" width="280"></p>
+
 **Conviene saber**
 
 - Encima de cada extracto una línea dice si está completo: *Inicial 100,00 € + movimientos 40,00 € = final 140,00 € · La suma cuadra*. Debajo aparece **Continúa el último extracto** o cuánto falta, por ejemplo *Faltan 50,00 € entre dos extractos*: importe entonces el extracto intermedio. *5 explicados de 6* cuenta los movimientos que ya no esperan a nadie. La vista previa dice lo mismo antes de importar un archivo.

@@ -1688,6 +1688,8 @@ You look at how the workspace performs.
 3. Read the analyses by area, such as **Finance** (**Invoiced**, **Collected**) and **Space and capacity**.
 4. Save a view under **Views**, or tap **Export as PDF**.
 
+<p><img src="images/user-invoicing-bi--week.en.jpg" width="280"></p>
+
 **Analyses shown** chooses which analyses the page shows and in what order: tick the ones you want and drag the handle of a row to move it (the arrows beside it do the same from the keyboard). Your choice is remembered for you in this workspace, on any device, and opens again next time; an address that names analyses, or a view you open, wins for that visit. **Back to the standard** clears it.
 
 **Good to know**
@@ -1715,6 +1717,8 @@ You want to know how full your classes were, what they brought in and how long e
 4. Tap a figure, or **Show the rows behind it**, to see the classes, documents, payments or places it is made of. A row with an arrow opens its class. If you agreed fees with freelance teachers, **Fee of the class** stands beside the worth of a class; it is not taken off it.
 5. Choose **Teacher** under **Group by** to compare teachers.
 6. Under **How full the classes were**, tap **Hours given per teacher** for the hours of each teacher in the period.
+
+<p><img src="images/user-invoicing-bi-classes--rows.en.jpg" width="280"></p>
 
 **Good to know**
 

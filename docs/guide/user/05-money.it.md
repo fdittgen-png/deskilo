@@ -887,6 +887,22 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 18. Denaro in uscita per una fattura che non si può ancora pagare: tocchi il movimento. DesKilo indica la fattura di quel fornitore dello stesso importo e dice perché attende, per esempio *FN-9, 49,90 €, è bloccata: differisce dalla merce accettata*. Tocchi **Aprire la fattura** per leggerla. La sblocchi, la approvi o la completi in [Acquisti](app:/money/purchases), poi confermi qui il pagamento. **Registrare la fattura del fornitore** serve per una fattura che non ha ancora registrato.
 19. Denaro in uscita per una fattura corretta e pagata: la registri dal movimento con **Registrare la fattura del fornitore**, oppure apra il movimento da cui è stata registrata, poi tocchi **La fattura è corretta e pagata · 793,43 €**. La fattura è approvata e il movimento le è abbinato. Il pulsante c'è quando Lei può approvare quella fattura e la fattura ha la sua data, la valuta del movimento ed esattamente l'importo che ne resta. Altrimenti DesKilo dice perché, per esempio *La fattura è più alta di 10,00 €.* o *In attesa di: Marc, per approvare la fattura*. Se qualcuno modifica la fattura nel frattempo, nulla è approvato e Lei vede la fattura com'è ora.
 
+Una commissione bancaria, con la categoria già scelta:
+
+<p><img src="images/user-money-bank-cost--f.it.jpg" width="280"></p>
+
+Un movimento come quello del mese scorso, con il pulsante che lo registra allo stesso modo:
+
+<p><img src="images/user-money-bank-list--f.it.jpg" width="280"></p>
+
+Un movimento ancora da chiarire, in cima all'elenco:
+
+<p><img src="images/user-money-bank-clarify--f.it.jpg" width="280"></p>
+
+Un accredito di carte con la commissione che la banca ha trattenuto:
+
+<p><img src="images/user-money-bank-fee--f.it.jpg" width="280"></p>
+
 **Da sapere**
 
 - Sopra ogni estratto una riga dice se è completo: *Iniziale 100,00 € + movimenti 40,00 € = finale 140,00 € · I conti tornano*. Sotto si legge **Segue l’ultimo estratto** oppure quanto manca, per esempio *Mancano 50,00 € tra due estratti*: importi allora l'estratto intermedio. *5 spiegati su 6* conta i movimenti che non attendono più nessuno. L'anteprima dice lo stesso prima di importare un file.

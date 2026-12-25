@@ -1688,6 +1688,8 @@ Observa cómo rinde el espacio.
 3. Lea los análisis por área, como **Finanzas** (**Facturado**, **Cobrado**) y **Espacios y capacidad**.
 4. Guarde una vista en **Vistas**, o pulse **Exportar a PDF**.
 
+<p><img src="images/user-invoicing-bi--week.es.jpg" width="280"></p>
+
 **Análisis mostrados** elige qué análisis muestra la página y en qué orden: marque los que quiera y arrastre el asa de una fila para moverla (las flechas junto a ella hacen lo mismo con el teclado). Su elección se recuerda para usted en este espacio, en cualquier dispositivo, y se abre de nuevo la próxima vez; una dirección que nombra análisis, o una vista que abra, prevalece en esa visita. **Volver al estándar** la borra.
 
 **Conviene saber**
@@ -1715,6 +1717,8 @@ Quiere saber si sus clases estaban llenas, qué ingresaron y cuánto tiempo dio 
 4. Toque una cifra, o **Mostrar las filas de detrás**, para ver las clases, documentos, pagos o plazas que la forman. Una fila con flecha abre su clase. Si acordó honorarios con profesores autónomos, **Honorarios de la clase** figura junto al valor de una clase; no se le restan.
 5. Elija **Profesor** en **Agrupar por** para comparar profesores.
 6. En **Ocupación de las clases**, toque **Horas impartidas por profesor** para ver las horas de cada profesor en el periodo.
+
+<p><img src="images/user-invoicing-bi-classes--rows.es.jpg" width="280"></p>
 
 **Conviene saber**
 
