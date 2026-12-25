@@ -2,6 +2,8 @@
 //
 // The five figures of the classes held as cards of the analysis: one read for all five, a cut in its own order and
 // words, teachers only for who may see people, and what is said when there is nothing to show.
+import 'dart:async';
+
 import 'package:deskilo/core/demo/data/demo_session_kpi.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/workspace/domain/bi_batch.dart';
@@ -14,6 +16,7 @@ import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/bi_module_section.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/bi_toolbar.dart';
+import 'package:deskilo/features/workspace/providers/bi_providers.dart';
 import 'package:deskilo/features/workspace/providers/kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -57,13 +60,17 @@ final _week = [
 class _Batch implements KpiBatchReader {
   _Batch(this.classes);
 
-  final List<DemoCountedClass> classes;
+  List<DemoCountedClass> classes;
   final asked = <List<BiBatchRequest>>[];
   bool down = false;
+
+  /// Holds every answer back until it completes.
+  Completer<void>? gate;
 
   @override
   Future<List<BiBatchEntry>> read(String workspaceId, List<BiBatchRequest> requests) async {
     asked.add(requests);
+    await gate?.future;
     return [
       for (final r in requests)
         if (down)
@@ -245,6 +252,43 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('bi-retry')));
     await tester.pumpAndSettle();
     expect(_text(tester, 'bi-value'), '75.0%');
+  });
+
+  testWidgets('each press of refresh asks the server once for the five cards, and all show the new answer', (tester) async {
+    final batch = await _pump(tester, ids: _five);
+    final before = batch.asked.length;
+    for (final (press, card) in [0, 0, 3].indexed) {
+      // a customer more on Friday's class than at the press before
+      batch.classes = [..._week.take(3), _held(3, 9, 10, 7 + press, teachers: const ['cho']), _week.last];
+      await tester.tap(find.byKey(const ValueKey('bi-refresh')).at(card));
+      await tester.pumpAndSettle();
+      expect(batch.asked, hasLength(before + press + 1), reason: 'press ${press + 1}');
+      expect(batch.asked.last, hasLength(1), reason: 'the figure is asked, not its evolution');
+      expect(find.text('${40 + press} of 52 places taken'), findsOneWidget);
+    }
+  });
+
+  testWidgets('cards asked again together share one question', (tester) async {
+    final batch = await _pump(tester, ids: _five);
+    final before = batch.asked.length;
+    ProviderScope.containerOf(tester.element(find.byType(BiModuleSection).first)).invalidate(biModuleResultProvider);
+    await tester.pumpAndSettle();
+    expect(batch.asked, hasLength(before + 1));
+  });
+
+  testWidgets('a second press while the answer is on its way asks nothing more', (tester) async {
+    final batch = await _pump(tester, ids: _five);
+    final before = batch.asked.length;
+    final gate = batch.gate = Completer<void>();
+    for (var press = 0; press < 2; press++) {
+      await tester.tap(find.byKey(const ValueKey('bi-refresh')).first);
+      await tester.pump();
+    }
+    expect(batch.asked, hasLength(before + 1));
+    gate.complete();
+    await tester.pumpAndSettle();
+    expect(batch.asked, hasLength(before + 1));
+    expect(find.byKey(const ValueKey('bi-value')), findsNWidgets(5));
   });
 
   testWidgets('week 53 has no same week a year earlier, and the card says so', (tester) async {
