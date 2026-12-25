@@ -18,6 +18,7 @@
 library;
 
 import 'kpi_contract.dart';
+import 'kpi_session_sales.dart';
 
 /// The module ids of the two figures on classes.
 const classPlacesKpiId = 'sessions.places_booked_ahead';
@@ -177,4 +178,5 @@ const classKpis = <KpiDefinition>[
   _noShowsKpi,
   _lateCancellationsKpi,
   _waitingLengthKpi,
+  ...sessionSalesKpis,
 ];
