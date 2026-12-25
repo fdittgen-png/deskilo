@@ -447,4 +447,4 @@ grant execute on function public.me_calendar_feed_read_v1(text) to service_role;
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1374);
+select public.set_deskilo_schema_version(1375);
