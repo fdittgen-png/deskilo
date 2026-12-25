@@ -58,9 +58,13 @@ class MeMeeting {
     this.answer,
     this.guests = const [],
     this.otherGuests = 0,
+    this.revision,
   });
 
   final String id;
+
+  /// Which save of the meeting this is, counted up by each; null where the installation does not tell.
+  final int? revision;
   final String title;
   final DateTime startsAt;
   final DateTime endsAt;
@@ -90,7 +94,9 @@ class MeMeeting {
 /// A meeting being set: a new one ([id] null) or one its organiser changes.
 class MeMeetingDraft {
   const MeMeetingDraft({
+    required this.requestId,
     this.id,
+    this.revision,
     required this.title,
     required this.startsAt,
     required this.endsAt,
@@ -100,7 +106,12 @@ class MeMeetingDraft {
     this.guests = const [],
   });
 
+  /// The id of the intent behind this draft: sent again with it after a lost answer, the meeting is there once.
+  final String requestId;
   final String? id;
+
+  /// The [MeMeeting.revision] the change was made from; null for a new meeting.
+  final int? revision;
   final String title;
   final DateTime startsAt;
   final DateTime endsAt;
@@ -111,6 +122,10 @@ class MeMeetingDraft {
   /// The ids of the guests.
   final List<String> guests;
 }
+
+/// What a save answers: the meeting's [id], its [revision] after the save, and the kept guests it left out because they
+/// no longer accept invitations ([dropped]). Null says that the installation does not tell.
+typedef MeMeetingSaveAnswer = ({String id, int? revision, List<String>? dropped});
 
 /// What a draft breaks, field by field.
 enum MeMeetingProblem { title, ends, starts, link, place, note, guests }
@@ -164,8 +179,9 @@ abstract interface class MeMeetingRepository {
   /// The meeting [id] as the person may see it.
   Future<MeMeeting> read(String id);
 
-  /// Sets [draft]; answers its id.
-  Future<String> save(MeMeetingDraft draft);
+  /// Sets [draft], once for its request: the same save again is answered again. Content made from an older revision by
+  /// another request is refused.
+  Future<MeMeetingSaveAnswer> save(MeMeetingDraft draft);
 
   /// Calls the meeting [id] off.
   Future<void> cancel(String id);

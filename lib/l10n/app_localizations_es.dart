@@ -32681,6 +32681,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get meMeetingChange => 'Cambiar la reunión';
 
   @override
+  String get meMeetingChangedMeanwhile =>
+      'Esta reunión se modificó en otro dispositivo desde que la abrió. Vuelva a cargarla y repita su cambio.';
+
+  @override
   String get meMeetingDay => 'Día';
 
   @override
@@ -32774,6 +32778,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get meMeetingPlace => 'Dónde';
+
+  @override
+  String get meMeetingReadAgain => 'Volver a cargar';
 
   @override
   String get meMeetingSaveFailed =>

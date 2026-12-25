@@ -191,7 +191,8 @@ void main() {
 
   group('a declaration is one request (#4321)', () {
     /// A client whose answers come from [answers] in order: a status, or
-    /// null for an answer lost on the way back. The request ids it saw
+    /// null for an answer lost on the way back; 502 is the error page of a
+    /// gateway, which says nothing of the server's. The request ids it saw
     /// are collected in [ids].
     SupabaseClient scripted(List<int?> answers, List<String> ids) {
       var n = 0;
@@ -205,6 +206,14 @@ void main() {
           );
           final status = answers[n++];
           if (status == null) throw http.ClientException('connection lost');
+          if (status == 502) {
+            return http.Response(
+              '<html><body>502 Bad Gateway</body></html>',
+              status,
+              headers: {'content-type': 'text/html'},
+              request: request,
+            );
+          }
           return http.Response(
             jsonEncode(
               status == 200
@@ -230,6 +239,16 @@ void main() {
       expect(await declare(commands), isNull);
       expect(ids, hasLength(2));
       expect(ids[1], ids[0]);
+    });
+
+    test('the error page of a gateway is a lost answer: the same id again', () async {
+      final ids = <String>[];
+      final commands = SupabaseMemberAccountCommands(scripted([502, 200, 200], ids));
+      expect(await declare(commands), isA<PostgrestException>());
+      expect(await declare(commands), isNull);
+      expect(ids[1], ids[0]);
+      await declare(commands);
+      expect(ids[2], isNot(ids[0]), reason: 'answered: the next one is a new payment');
     });
 
     test('an answered declaration is forgotten: the next is a new payment', () async {
