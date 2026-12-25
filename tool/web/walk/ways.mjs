@@ -46,7 +46,7 @@ export async function arrive(app, t, person, { timeout = 60000 } = {}) {
       typed = true;
     }
     if (person.place === 'me' && await says(t('meNoSpaceTitle'))) return;
-    if (person.place === 'business' && (await says(t('spaceBackToMe')) || await says(t('meTestBusiness')))) {
+    if (person.place === 'business' && (await says(t('spaceBackToMe')) || await says(t('meTestBusiness')) || await says(t('mySpacesOpenTest')))) {
       await enterBusiness(app, t);
       return void await app.idle();
     }
@@ -149,6 +149,7 @@ export async function enterBusiness(app, t, { timeout = 20000 } = {}) {
   for (const end = Date.now() + timeout; ; await app.sleep(250)) {
     if (await says(t('spaceBackToMe'))) return;
     if (await says(t('meTestBusiness'))) return app.tap(t('meTestBusiness')); // each of these businesses is for practice
+    if (await says(t('mySpacesOpenTest'))) return app.tap(t('mySpacesOpenTest')); // the same button in the new Me
     if (Date.now() >= end) throw new Error('the page shows neither the business nor the way into it');
   }
 }

@@ -361,13 +361,13 @@ const Map<WorkspaceFeature, FeatureManifestEntry> lateFeatureManifest = {
   // Me as five route-owned destinations (Overview, My spaces, Discover,
   // Messages, My data) in the personal layer's own tokens. The person's own
   // layer is the installation's decision, read from the feature set the
-  // installation serves: a root of its own, asked for, never assumed. Off,
-  // Me keeps its four-tab shell and its `/me?tab=` addresses exactly.
+  // installation serves: a root of its own, on unless the installation decided
+  // otherwise. Off, Me keeps its four-tab shell and its `/me?tab=` addresses.
   WorkspaceFeature.personalShell: FeatureManifestEntry(
     feature: WorkspaceFeature.personalShell,
     surface: FeatureSurface.everywhere,
     tier: FeatureTier.platform,
-    defaultOn: false,
+    defaultOn: true,
   ),
   // A supplier's bill in another currency than the space's: the rate is
   // recorded with the document, and the books read the space's currency.
