@@ -268,6 +268,10 @@ const Map<String, String> _notExported = {
       '#5202 — the further payments out one bank movement carries; it names '
           'who mapped it (a member) but is an accounting history of the space, '
           'and the payments are exported with the payments made',
+  'bank_line_entries':
+      'the costs and the income booked from a bank movement without a bill; it '
+          'names who booked them (a member) but is an accounting history of the '
+          'space, exported whole with it',
   'bank_line_receipts':
       'the further payments of customers one bank movement carries; it names '
           'the customer and who recorded it (members) but is an accounting '

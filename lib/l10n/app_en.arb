@@ -1176,6 +1176,14 @@
   "@acctKindAcquisitionTax": {
     "description": "#3152 accounting: the posting kind of the tax owed on a service bought abroad (CH Bezugsteuer, reverse charge)."
   },
+  "acctKindBankCost": "Cost from a bank movement",
+  "@acctKindBankCost": {
+    "description": "Accounting: the posting kind of a cost booked from a movement of the bank, without a bill."
+  },
+  "acctKindBankIncome": "Income from a bank movement",
+  "@acctKindBankIncome": {
+    "description": "Accounting: the posting kind of an income booked from a movement of the bank, without an invoice."
+  },
   "acctKindCreditNote": "Credit note",
   "@acctKindCreditNote": {
     "description": "#2370 Transfers list: the kind of document event a line carried."
@@ -11926,6 +11934,10 @@
   "bookRoleMappedUnreadable": "Mapped to an account this version of the app cannot read.",
   "@bookRoleMappedUnreadable": {
     "description": "#3884 Book chart sheet: a posting role is mapped to an account this app version cannot read; it is not unmapped, and cannot be changed here."
+  },
+  "bookRoleOtherIncome": "Other income",
+  "@bookRoleOtherIncome": {
+    "description": "Accounting: the booking role of an income without an invoice, such as the interest of the bank."
   },
   "bookRolePrepayments": "Prepaid expenses",
   "@bookRolePrepayments": {
@@ -24573,6 +24585,10 @@
   "@expenseCategoryBadVatRate": {
     "description": "expense categories: a usual VAT rate outside 0 to 100"
   },
+  "expenseCategoryBankCharges": "Bank charges",
+  "@expenseCategoryBankCharges": {
+    "description": "Expense category option: what the bank takes for the account and for payments"
+  },
   "expenseCategoryBuiltInMark": "Built in",
   "@expenseCategoryBuiltInMark": {
     "description": "#4512 expense categories: expenseCategoryBuiltInMark"
@@ -25389,6 +25405,10 @@
   "exportSheetNameAssetValuationRows": "Asset valuation lines",
   "@exportSheetNameAssetValuationRows": {
     "description": "#3485 exportSheetName: the label for case 'asset_valuation_rows'."
+  },
+  "exportSheetNameBankLineEntries": "Bank costs and income",
+  "@exportSheetNameBankLineEntries": {
+    "description": "exportSheetName: the label for case 'bank_line_entries'."
   },
   "exportSheetNameBookAccounts": "Chart of accounts",
   "@exportSheetNameBookAccounts": {

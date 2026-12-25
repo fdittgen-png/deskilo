@@ -13,5 +13,6 @@ AS $function$
                     join public.ledger_entries le on le.id = r.ledger_id), 0) else
     -l.amount_cents::bigint
       - coalesce((select p.amount_cents from public.outgoing_payments p where p.id = l.outgoing_payment_id), 0)
-      - coalesce((select sum(b.amount_cents) from public.bank_line_payments b where b.line_id = l.id), 0) end;
+      - coalesce((select sum(b.amount_cents) from public.bank_line_payments b where b.line_id = l.id), 0) end
+    - public.bank_line_booked_cents(l);
 $function$

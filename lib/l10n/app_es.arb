@@ -414,6 +414,8 @@
   "acctEntraTitle": "Conectar {target} con una aplicación de Microsoft Entra",
   "acctJournalLogged": "{logged, plural, =0{Ningún documento nuevo registrado} one{Un documento registrado} other{{logged} documentos registrados}}, {unchanged, plural, one{{unchanged} sin cambios} other{{unchanged} sin cambios}}",
   "acctKindAcquisitionTax": "Impuesto sobre adquisiciones",
+  "acctKindBankCost": "Gasto de un movimiento bancario",
+  "acctKindBankIncome": "Ingreso de un movimiento bancario",
   "acctKindCreditNote": "Factura rectificativa",
   "acctKindExpense": "Gasto",
   "acctKindMemberReceipt": "Justificante de un miembro",
@@ -4673,6 +4675,7 @@
   "bookRoleFees": "Comisiones del proveedor de pagos",
   "bookRoleFixedAssets": "Inmovilizado (equipos)",
   "bookRoleMappedUnreadable": "Asignado a una cuenta que esta versión de la aplicación no puede leer.",
+  "bookRoleOtherIncome": "Otros ingresos",
   "bookRolePrepayments": "Gastos anticipados",
   "bookRolePurchasesGoods": "Compra de mercancías para reventa",
   "bookRoleRevenue": "Ingresos",
@@ -10029,6 +10032,7 @@
   "@expenseCategoryBadVatRate": {
     "description": "expense categories: a usual VAT rate outside 0 to 100"
   },
+  "expenseCategoryBankCharges": "Comisiones bancarias",
   "expenseCategoryBuiltInMark": "Integrada",
   "@expenseCategoryBuiltInMark": {
     "description": "#4512 expense categories: expenseCategoryBuiltInMark"
@@ -10350,6 +10354,7 @@
   "exportSheetNameAbout": "Acerca de esta exportación",
   "exportSheetNameAssetValuationBatches": "Valoraciones de activos",
   "exportSheetNameAssetValuationRows": "Líneas de valoración",
+  "exportSheetNameBankLineEntries": "Gastos e ingresos bancarios",
   "exportSheetNameBookAccounts": "Plan de cuentas",
   "exportSheetNameBookMappings": "Asignación de cuentas",
   "exportSheetNameBookProfiles": "Perfiles contables",

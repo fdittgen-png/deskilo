@@ -414,6 +414,8 @@
   "acctEntraTitle": "{target} mit einer Microsoft-Entra-Anwendung verbinden",
   "acctJournalLogged": "{logged, plural, =0{Kein neuer Beleg protokolliert} one{Ein Beleg protokolliert} other{{logged} Belege protokolliert}}, {unchanged, plural, one{{unchanged} unverändert} other{{unchanged} unverändert}}",
   "acctKindAcquisitionTax": "Bezugsteuer",
+  "acctKindBankCost": "Kosten aus einer Bankbewegung",
+  "acctKindBankIncome": "Ertrag aus einer Bankbewegung",
   "acctKindCreditNote": "Gutschrift",
   "acctKindExpense": "Ausgabe",
   "acctKindMemberReceipt": "Beleg eines Mitglieds",
@@ -4673,6 +4675,7 @@
   "bookRoleFees": "Gebühren des Zahlungsdienstes",
   "bookRoleFixedAssets": "Anlagevermögen (Ausstattung)",
   "bookRoleMappedUnreadable": "Einem Konto zugeordnet, das diese Version der App nicht lesen kann.",
+  "bookRoleOtherIncome": "Übrige Erträge",
   "bookRolePrepayments": "Aktive Rechnungsabgrenzung",
   "bookRolePurchasesGoods": "Wareneinkauf zum Weiterverkauf",
   "bookRoleRevenue": "Erlöse",
@@ -10029,6 +10032,7 @@
   "@expenseCategoryBadVatRate": {
     "description": "expense categories: a usual VAT rate outside 0 to 100"
   },
+  "expenseCategoryBankCharges": "Bankspesen",
   "expenseCategoryBuiltInMark": "Vorgegeben",
   "@expenseCategoryBuiltInMark": {
     "description": "#4512 expense categories: expenseCategoryBuiltInMark"
@@ -10350,6 +10354,7 @@
   "exportSheetNameAbout": "Über diesen Export",
   "exportSheetNameAssetValuationBatches": "Anlagenbewertungen",
   "exportSheetNameAssetValuationRows": "Bewertungszeilen",
+  "exportSheetNameBankLineEntries": "Bankkosten und -erträge",
   "exportSheetNameBookAccounts": "Kontenrahmen",
   "exportSheetNameBookMappings": "Kontenzuordnungen",
   "exportSheetNameBookProfiles": "Buchhaltungsprofile",

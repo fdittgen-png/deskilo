@@ -44,7 +44,8 @@ begin
   if char_length(v_reason) > 300 then
     raise exception 'the reason is longer than 300 characters' using errcode = 'DKB02';
   end if;
-  v_closure := v_line.closure_id;
+  -- An open movement that is to clarify loses its note.
+  v_closure := coalesce(v_line.closure_id, case when public.bank_line_status(v_line) = 'open' then v_line.clarify_id end);
   if v_closure is null then
     raise exception 'this movement is neither set aside nor a payout''s arrival' using errcode = 'DKB01';
   end if;
@@ -59,7 +60,7 @@ begin
       case when v_other.amount_cents > 0 then 'issueInvoices' else 'recordOutgoingPayments' end);
   end if;
   update public.bank_statement_lines
-     set state = 'open', payout_id = null, closure_id = null, paired_line_id = null
+     set state = 'open', payout_id = null, closure_id = null, clarify_id = null, paired_line_id = null
    where id = p_line_id
   returning * into v_line;
   if v_other.id is not null then

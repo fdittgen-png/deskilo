@@ -40,7 +40,11 @@ enum BookRole {
   /// costs. Never required: unmapped, a sale books to [revenue] and a
   /// purchase to [stock].
   revenueGoods('revenue_goods', AccountType.income),
-  purchasesGoods('purchases_goods', AccountType.expense);
+  purchasesGoods('purchases_goods', AccountType.expense),
+
+  /// Income without an invoice, such as the interest of the bank. Never
+  /// required: unmapped, it books to [revenue].
+  otherIncome('other_income', AccountType.income);
 
   const BookRole(this.wire, this.type);
   final String wire;

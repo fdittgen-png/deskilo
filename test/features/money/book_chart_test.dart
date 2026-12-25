@@ -223,6 +223,7 @@ void main() {
         ('627800', AccountType.expense, BookRole.fees, 'stripe'),
         ('627801', AccountType.expense, BookRole.fees, 'paypal'),
         ('627802', AccountType.expense, BookRole.fees, 'mollie'),
+        ('768000', AccountType.income, BookRole.otherIncome, null),
       ],
     );
     expect(
@@ -244,7 +245,7 @@ void main() {
         ))
           d.account.code,
       ],
-      ['10000', '8400', '1200', '4900', '70000', '2400', '8300', '1360', '1361', '1362', '4970', '4971', '4972'],
+      ['10000', '8400', '1200', '4900', '70000', '2400', '8300', '1360', '1361', '1362', '4970', '4971', '4972', '2650'],
       reason: 'no tax account where no VAT is charged',
     );
   });
