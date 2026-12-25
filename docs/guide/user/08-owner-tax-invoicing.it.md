@@ -871,6 +871,8 @@ Vuole consegnare una fattura emessa nella sua forma leggibile dalle macchine.
 
 Collega la Sua piattaforma francese una sola volta. Da quel momento le fatture elettroniche dei Suoi fornitori arrivano da sole in DesKilo.
 
+<p><img src="images/user-money-einvoice-receive--f.it.jpg" width="280"></p>
+
 **Passaggi**
 
 1. Apra [Piattaforma di fatturazione elettronica](app:/einvoice-config) e scelga **Piattaforma accreditata francese (PA)** in **Canale**.
@@ -893,6 +895,8 @@ Collega la Sua piattaforma francese una sola volta. Da quel momento le fatture e
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Trova le fatture elettroniche dei Suoi fornitori in un solo posto e decide su ognuna.
+
+<p><img src="images/user-money-einvoice-received--f.it.jpg" width="280"></p>
 
 **Passaggi**
 

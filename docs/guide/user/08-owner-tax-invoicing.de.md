@@ -871,6 +871,8 @@ Sie möchten eine ausgestellte Rechnung in ihrer maschinenlesbaren Form übergeb
 
 Sie verbinden Ihre französische Plattform einmal. Danach kommen die elektronischen Rechnungen Ihrer Lieferanten von selbst in DesKilo an.
 
+<p><img src="images/user-money-einvoice-receive--f.de.jpg" width="280"></p>
+
 **Schritte**
 
 1. Öffnen Sie die [E-Rechnungs-Plattform](app:/einvoice-config) und wählen Sie unter **Kanal** die **Französische zugelassene Plattform (PA)**.
@@ -893,6 +895,8 @@ Sie verbinden Ihre französische Plattform einmal. Danach kommen die elektronisc
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie finden die elektronischen Rechnungen Ihrer Lieferanten an einem Ort und entscheiden über jede.
+
+<p><img src="images/user-money-einvoice-received--f.de.jpg" width="280"></p>
 
 **Schritte**
 

@@ -8278,7 +8278,7 @@ Vous voulez que chaque facture fournisseur approuvée compte dans la déclaratio
 
 Vous indiquez à DesKilo où déposer vos factures sous forme de fichiers lisibles par une machine.
 
-<p><img src="images/user-money-einvoice-overview--f.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-overview--f.fr.bf4131303.jpg" width="280"></p>
 
 **Étapes**
 
@@ -8303,7 +8303,7 @@ Vous indiquez à DesKilo où déposer vos factures sous forme de fichiers lisibl
 
 L'adresse à laquelle votre plateforme reçoit les factures.
 
-<p><img src="images/user-money-einvoice-endpoint--f.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-endpoint--f.fr.bf4131303.jpg" width="280"></p>
 
 **Étapes**
 
@@ -8324,7 +8324,7 @@ L'adresse à laquelle votre plateforme reçoit les factures.
 
 Le secret qui prouve à la plateforme que l'envoi vient bien de vous.
 
-<p><img src="images/user-money-einvoice-token--f.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-token--f.fr.bf4131303.jpg" width="280"></p>
 
 **Étapes**
 
@@ -8346,7 +8346,7 @@ Le secret qui prouve à la plateforme que l'envoi vient bien de vous.
 
 Le nom de l'en-tête qui porte le jeton.
 
-<p><img src="images/user-money-einvoice-auth-header--f.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-auth-header--f.fr.bf4131303.jpg" width="280"></p>
 
 **Étapes**
 
@@ -8367,7 +8367,7 @@ Le nom de l'en-tête qui porte le jeton.
 
 Le nom du champ de formulaire qui porte le fichier de la facture.
 
-<p><img src="images/user-money-einvoice-file-field--f.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-file-field--f.fr.bf4131303.jpg" width="280"></p>
 
 **Étapes**
 
@@ -8388,7 +8388,7 @@ Le nom du champ de formulaire qui porte le fichier de la facture.
 
 Votre client peut recevoir ses factures ailleurs que sur une plateforme gouvernementale : son propre point d'accès Peppol, un portail ou un service de dépôt convenu.
 
-<p><img src="images/user-money-einvoice-customer-delivery--f.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-customer-delivery--f.fr.bf4131303.jpg" width="280"></p>
 
 **Étapes**
 
@@ -8409,7 +8409,7 @@ Votre client peut recevoir ses factures ailleurs que sur une plateforme gouverne
 
 Vous voulez faire une répétition avant d'envoyer de vraies factures.
 
-<p><img src="images/user-money-einvoice-uat--f.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-uat--f.fr.bf4131303.jpg" width="280"></p>
 
 **Étapes**
 
@@ -8431,7 +8431,7 @@ Vous voulez faire une répétition avant d'envoyer de vraies factures.
 
 Un second point de terminaison de test, pour le développement.
 
-<p><img src="images/user-money-einvoice-dev--f.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-dev--f.fr.bf4131303.jpg" width="280"></p>
 
 **Étapes**
 
@@ -8474,6 +8474,8 @@ Vous voulez remettre une facture émise sous sa forme lisible par une machine.
 
 Vous connectez votre plateforme française une seule fois. Ensuite, les factures électroniques de vos fournisseurs arrivent d'elles-mêmes dans DesKilo.
 
+<p><img src="images/user-money-einvoice-receive--f.fr.bf4131303.jpg" width="280"></p>
+
 **Étapes**
 
 1. Ouvrez [Plateforme de facturation électronique](https://fdittgen-png.github.io/deskilo/#/einvoice-config) et choisissez **Plateforme agréée (PA)** sous **Canal**.
@@ -8496,6 +8498,8 @@ Vous connectez votre plateforme française une seule fois. Ensuite, les factures
 **Public:** Propriétaire · Administrateur·rice facturation
 
 Vous trouvez les factures électroniques de vos fournisseurs au même endroit et décidez de chacune.
+
+<p><img src="images/user-money-einvoice-received--f.fr.bf4131303.jpg" width="280"></p>
 
 **Étapes**
 

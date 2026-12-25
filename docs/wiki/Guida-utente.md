@@ -8278,7 +8278,7 @@ Vuole che ogni fattura fornitore approvata conti nella dichiarazione IVA. DesKil
 
 Indica a DesKilo dove inviare le Sue fatture come file leggibili dalle macchine.
 
-<p><img src="images/user-money-einvoice-overview--f.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-overview--f.it.bf4131303.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -8303,7 +8303,7 @@ Indica a DesKilo dove inviare le Sue fatture come file leggibili dalle macchine.
 
 L'indirizzo al quale la Sua piattaforma riceve le fatture.
 
-<p><img src="images/user-money-einvoice-endpoint--f.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-endpoint--f.it.bf4131303.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -8324,7 +8324,7 @@ L'indirizzo al quale la Sua piattaforma riceve le fatture.
 
 Il segreto che dimostra alla piattaforma che il caricamento è Suo.
 
-<p><img src="images/user-money-einvoice-token--f.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-token--f.it.bf4131303.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -8346,7 +8346,7 @@ Il segreto che dimostra alla piattaforma che il caricamento è Suo.
 
 Il nome dell'header che trasporta il token.
 
-<p><img src="images/user-money-einvoice-auth-header--f.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-auth-header--f.it.bf4131303.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -8367,7 +8367,7 @@ Il nome dell'header che trasporta il token.
 
 Il nome del campo del modulo che trasporta il file della fattura.
 
-<p><img src="images/user-money-einvoice-file-field--f.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-file-field--f.it.bf4131303.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -8388,7 +8388,7 @@ Il nome del campo del modulo che trasporta il file della fattura.
 
 Il Suo cliente può ricevere le fatture altrove che su una piattaforma governativa: il proprio punto di accesso Peppol, un portale o un servizio di caricamento concordato.
 
-<p><img src="images/user-money-einvoice-customer-delivery--f.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-customer-delivery--f.it.bf4131303.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -8409,7 +8409,7 @@ Il Suo cliente può ricevere le fatture altrove che su una piattaforma governati
 
 Vuole fare una prova prima di inviare fatture reali.
 
-<p><img src="images/user-money-einvoice-uat--f.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-uat--f.it.bf4131303.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -8431,7 +8431,7 @@ Vuole fare una prova prima di inviare fatture reali.
 
 Un secondo endpoint di prova, per lo sviluppo.
 
-<p><img src="images/user-money-einvoice-dev--f.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-dev--f.it.bf4131303.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -8474,6 +8474,8 @@ Vuole consegnare una fattura emessa nella sua forma leggibile dalle macchine.
 
 Collega la Sua piattaforma francese una sola volta. Da quel momento le fatture elettroniche dei Suoi fornitori arrivano da sole in DesKilo.
 
+<p><img src="images/user-money-einvoice-receive--f.it.bf4131303.jpg" width="280"></p>
+
 **Passaggi**
 
 1. Apra [Piattaforma di fatturazione elettronica](https://fdittgen-png.github.io/deskilo/#/einvoice-config) e scelga **Piattaforma accreditata francese (PA)** in **Canale**.
@@ -8496,6 +8498,8 @@ Collega la Sua piattaforma francese una sola volta. Da quel momento le fatture e
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Trova le fatture elettroniche dei Suoi fornitori in un solo posto e decide su ognuna.
+
+<p><img src="images/user-money-einvoice-received--f.it.bf4131303.jpg" width="280"></p>
 
 **Passaggi**
 

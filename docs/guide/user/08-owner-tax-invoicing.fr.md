@@ -871,6 +871,8 @@ Vous voulez remettre une facture émise sous sa forme lisible par une machine.
 
 Vous connectez votre plateforme française une seule fois. Ensuite, les factures électroniques de vos fournisseurs arrivent d'elles-mêmes dans DesKilo.
 
+<p><img src="images/user-money-einvoice-receive--f.fr.jpg" width="280"></p>
+
 **Étapes**
 
 1. Ouvrez [Plateforme de facturation électronique](app:/einvoice-config) et choisissez **Plateforme agréée (PA)** sous **Canal**.
@@ -893,6 +895,8 @@ Vous connectez votre plateforme française une seule fois. Ensuite, les factures
 **Public:** Propriétaire · Administrateur·rice facturation
 
 Vous trouvez les factures électroniques de vos fournisseurs au même endroit et décidez de chacune.
+
+<p><img src="images/user-money-einvoice-received--f.fr.jpg" width="280"></p>
 
 **Étapes**
 

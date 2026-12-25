@@ -497,12 +497,9 @@
    "parts": [
     {
      "id": "f",
-     "clip": [
-      0,
-      56,
-      390,
-      140
-     ]
+     "from": "@einvoiceConfigIntro",
+     "to": "field:@einvoiceConfigEndpoint",
+     "pad": 8
     }
    ],
    "clip": false
@@ -526,12 +523,10 @@
    "parts": [
     {
      "id": "f",
-     "clip": [
-      0,
-      132,
-      390,
-      64
-     ]
+     "from": "field:@einvoiceConfigEndpoint",
+     "below": "field:@einvoiceConfigEndpoint",
+     "pad": 8,
+     "padBelow": 2
     }
    ],
    "clip": false
@@ -555,12 +550,10 @@
    "parts": [
     {
      "id": "f",
-     "clip": [
-      0,
-      192,
-      390,
-      64
-     ]
+     "from": "field:@einvoiceConfigToken",
+     "below": "field:@einvoiceConfigToken",
+     "pad": 8,
+     "padBelow": 2
     }
    ],
    "clip": false
@@ -584,12 +577,10 @@
    "parts": [
     {
      "id": "f",
-     "clip": [
-      0,
-      252,
-      390,
-      64
-     ]
+     "from": "field:@einvoiceConfigHeader",
+     "below": "field:@einvoiceConfigHeader",
+     "pad": 8,
+     "padBelow": 2
     }
    ],
    "clip": false
@@ -613,12 +604,10 @@
    "parts": [
     {
      "id": "f",
-     "clip": [
-      0,
-      312,
-      390,
-      64
-     ]
+     "from": "field:@einvoiceConfigField",
+     "below": "field:@einvoiceConfigField",
+     "pad": 8,
+     "padBelow": 2
     }
    ],
    "clip": false
@@ -636,15 +625,14 @@
    "parts": [
     {
      "id": "f",
-     "clip": [
-      0,
-      385,
-      390,
-      320
-     ]
+     "from": "@einvoiceCustomerSectionHelp",
+     "below": "@commonSave",
+     "pad": 36,
+     "padBelow": 8
     }
    ],
-   "clip": false
+   "clip": false,
+   "fresh": true
   },
   {
    "id": "user-money-einvoice-uat",
@@ -665,12 +653,10 @@
    "parts": [
     {
      "id": "f",
-     "clip": [
-      0,
-      716,
-      390,
-      186
-     ]
+     "from": "@einvoiceTestEnvsHelp",
+     "below": "field:@einvoiceUatToken",
+     "pad": 36,
+     "padBelow": 2
     }
    ],
    "clip": false
@@ -694,12 +680,65 @@
    "parts": [
     {
      "id": "f",
-     "clip": [
-      0,
-      902,
+     "from": "field:@einvoiceDevEndpoint",
+     "below": "field:@einvoiceDevToken",
+     "pad": 8,
+     "padBelow": 2
+    }
+   ],
+   "clip": false
+  },
+  {
+   "id": "user-money-einvoice-receive",
+   "persona": "owner",
+   "view": "phone",
+   "fresh": true,
+   "shows": "The connection to the French platform, checked, and the switch that receives suppliers' invoices.",
+   "steps": [
+    {
+     "hash": "#/einvoice-config"
+    },
+    {
+     "viewport": [
       390,
-      170
+      2600
      ]
+    },
+    {
+     "click": "@einvoiceConnectionCheck",
+     "wait": 2000
+    }
+   ],
+   "parts": [
+    {
+     "id": "f",
+     "from": "@einvoiceConnectionCheck",
+     "below": "@einvoiceReceivingSwitchHelp",
+     "pad": 42,
+     "padBelow": 36
+    }
+   ],
+   "clip": false
+  },
+  {
+   "id": "user-money-einvoice-received",
+   "persona": "owner",
+   "view": "phone",
+   "fresh": true,
+   "shows": "The suppliers' invoices that arrived: to decide, and one that is not in the inbox yet.",
+   "steps": [
+    {
+     "hash": "#/einvoice-config"
+    },
+    {
+     "wait": 1500
+    }
+   ],
+   "parts": [
+    {
+     "id": "f",
+     "from": "@eInvoiceInboxTitle",
+     "below": "X-77"
     }
    ],
    "clip": false

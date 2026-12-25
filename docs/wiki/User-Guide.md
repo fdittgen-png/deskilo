@@ -8278,7 +8278,7 @@ You want every approved supplier bill to count in the VAT return. DesKilo leaves
 
 You tell DesKilo where to post your invoices as machine-readable files.
 
-<p><img src="images/user-money-einvoice-overview--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-overview--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8303,7 +8303,7 @@ You tell DesKilo where to post your invoices as machine-readable files.
 
 The address at which your platform receives invoices.
 
-<p><img src="images/user-money-einvoice-endpoint--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-endpoint--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8324,7 +8324,7 @@ The address at which your platform receives invoices.
 
 The secret that proves to the platform that the upload is yours.
 
-<p><img src="images/user-money-einvoice-token--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-token--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8346,7 +8346,7 @@ The secret that proves to the platform that the upload is yours.
 
 The name of the header that carries the token.
 
-<p><img src="images/user-money-einvoice-auth-header--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-auth-header--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8367,7 +8367,7 @@ The name of the header that carries the token.
 
 The name of the form field that carries the invoice file.
 
-<p><img src="images/user-money-einvoice-file-field--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-file-field--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8388,7 +8388,7 @@ The name of the form field that carries the invoice file.
 
 Your customer may receive its invoices elsewhere than a government platform: its own Peppol access point, portal or agreed upload service.
 
-<p><img src="images/user-money-einvoice-customer-delivery--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-customer-delivery--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8409,7 +8409,7 @@ Your customer may receive its invoices elsewhere than a government platform: its
 
 You want to rehearse before sending real invoices.
 
-<p><img src="images/user-money-einvoice-uat--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-uat--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8431,7 +8431,7 @@ You want to rehearse before sending real invoices.
 
 A second test endpoint, for development.
 
-<p><img src="images/user-money-einvoice-dev--f.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-money-einvoice-dev--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 
@@ -8474,6 +8474,8 @@ You want to hand an issued invoice over in its machine-readable form.
 
 You connect your French platform once. From then on your suppliers' electronic invoices arrive in DesKilo by themselves.
 
+<p><img src="images/user-money-einvoice-receive--f.en.bf4131303.jpg" width="280"></p>
+
 **Steps**
 
 1. Open [E-invoicing platform](https://fdittgen-png.github.io/deskilo/#/einvoice-config) and choose **French accredited platform (PA)** under **Channel**.
@@ -8496,6 +8498,8 @@ You connect your French platform once. From then on your suppliers' electronic i
 **Audience:** Owner · Billing administrator
 
 You find the electronic invoices of your suppliers in one place and decide about each of them.
+
+<p><img src="images/user-money-einvoice-received--f.en.bf4131303.jpg" width="280"></p>
 
 **Steps**
 

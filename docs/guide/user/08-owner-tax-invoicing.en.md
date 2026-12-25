@@ -871,6 +871,8 @@ You want to hand an issued invoice over in its machine-readable form.
 
 You connect your French platform once. From then on your suppliers' electronic invoices arrive in DesKilo by themselves.
 
+<p><img src="images/user-money-einvoice-receive--f.en.jpg" width="280"></p>
+
 **Steps**
 
 1. Open [E-invoicing platform](app:/einvoice-config) and choose **French accredited platform (PA)** under **Channel**.
@@ -893,6 +895,8 @@ You connect your French platform once. From then on your suppliers' electronic i
 **Audience:** Owner · Billing administrator
 
 You find the electronic invoices of your suppliers in one place and decide about each of them.
+
+<p><img src="images/user-money-einvoice-received--f.en.jpg" width="280"></p>
 
 **Steps**
 

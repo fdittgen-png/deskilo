@@ -7879,7 +7879,7 @@ Quiere que cada factura de proveedor aprobada cuente en la declaración de IVA. 
 
 Indica a DesKilo dónde enviar sus facturas como archivos legibles por máquina.
 
-![](assets/help/images/user-money-einvoice-overview--f.es.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-overview--f.es.bf4131303.jpg)
 
 **Pasos**
 
@@ -7903,7 +7903,7 @@ Indica a DesKilo dónde enviar sus facturas como archivos legibles por máquina.
 
 La dirección en la que su plataforma recibe las facturas.
 
-![](assets/help/images/user-money-einvoice-endpoint--f.es.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-endpoint--f.es.bf4131303.jpg)
 
 **Pasos**
 
@@ -7923,7 +7923,7 @@ La dirección en la que su plataforma recibe las facturas.
 
 El secreto que demuestra a la plataforma que la subida es suya.
 
-![](assets/help/images/user-money-einvoice-token--f.es.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-token--f.es.bf4131303.jpg)
 
 **Pasos**
 
@@ -7944,7 +7944,7 @@ El secreto que demuestra a la plataforma que la subida es suya.
 
 El nombre de la cabecera que lleva el token.
 
-![](assets/help/images/user-money-einvoice-auth-header--f.es.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-auth-header--f.es.bf4131303.jpg)
 
 **Pasos**
 
@@ -7964,7 +7964,7 @@ El nombre de la cabecera que lleva el token.
 
 El nombre del campo del formulario que lleva el archivo de la factura.
 
-![](assets/help/images/user-money-einvoice-file-field--f.es.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-file-field--f.es.bf4131303.jpg)
 
 **Pasos**
 
@@ -7984,7 +7984,7 @@ El nombre del campo del formulario que lleva el archivo de la factura.
 
 Es posible que su cliente reciba sus facturas en otro lugar que no sea una plataforma gubernamental: su propio punto de acceso Peppol, un portal o un servicio de subida acordado.
 
-![](assets/help/images/user-money-einvoice-customer-delivery--f.es.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-customer-delivery--f.es.bf4131303.jpg)
 
 **Pasos**
 
@@ -8004,7 +8004,7 @@ Es posible que su cliente reciba sus facturas en otro lugar que no sea una plata
 
 Quiere hacer un ensayo antes de enviar facturas reales.
 
-![](assets/help/images/user-money-einvoice-uat--f.es.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-uat--f.es.bf4131303.jpg)
 
 **Pasos**
 
@@ -8025,7 +8025,7 @@ Quiere hacer un ensayo antes de enviar facturas reales.
 
 Un segundo endpoint de prueba, para desarrollo.
 
-![](assets/help/images/user-money-einvoice-dev--f.es.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-dev--f.es.bf4131303.jpg)
 
 **Pasos**
 
@@ -8066,6 +8066,8 @@ Quiere entregar una factura emitida en su forma legible por máquina.
 
 Conecta su plataforma francesa una sola vez. A partir de ahí, las facturas electrónicas de sus proveedores llegan solas a DesKilo.
 
+![](assets/help/images/user-money-einvoice-receive--f.es.bf4131303.jpg)
+
 **Pasos**
 
 1. Abra [Plataforma de facturación electrónica](app:/einvoice-config) y elija **Plataforma acreditada francesa (PA)** en **Canal**.
@@ -8087,6 +8089,8 @@ Conecta su plataforma francesa una sola vez. A partir de ahí, las facturas elec
 **Público:** Propietario · Administrador/a de facturación
 
 Encuentra las facturas electrónicas de sus proveedores en un solo lugar y decide sobre cada una.
+
+![](assets/help/images/user-money-einvoice-received--f.es.bf4131303.jpg)
 
 **Pasos**
 
@@ -11212,6 +11216,8 @@ La pantalla es [Identidad legal y facturación electrónica](app:/legal-identity
 **Público:** Propietario
 
 Desde septiembre de 2026, una empresa en Francia debe poder recibir facturas electrónicas. Elige una plataforma una sola vez y las facturas llegan solas a DesKilo.
+
+![](assets/help/images/setup-money-einvoice-receive--f.es.bf4131303.jpg)
 
 **Antes de empezar**
 

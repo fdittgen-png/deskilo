@@ -7879,7 +7879,7 @@ Sie möchten, dass jede genehmigte Lieferantenrechnung in der Umsatzsteuer-Voran
 
 Sie sagen DesKilo, wohin es Ihre Rechnungen als maschinenlesbare Dateien senden soll.
 
-![](assets/help/images/user-money-einvoice-overview--f.de.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-overview--f.de.bf4131303.jpg)
 
 **Schritte**
 
@@ -7903,7 +7903,7 @@ Sie sagen DesKilo, wohin es Ihre Rechnungen als maschinenlesbare Dateien senden 
 
 Die Adresse, unter der Ihre Plattform Rechnungen entgegennimmt.
 
-![](assets/help/images/user-money-einvoice-endpoint--f.de.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-endpoint--f.de.bf4131303.jpg)
 
 **Schritte**
 
@@ -7923,7 +7923,7 @@ Die Adresse, unter der Ihre Plattform Rechnungen entgegennimmt.
 
 Das Geheimnis, das der Plattform beweist, dass der Upload von Ihnen stammt.
 
-![](assets/help/images/user-money-einvoice-token--f.de.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-token--f.de.bf4131303.jpg)
 
 **Schritte**
 
@@ -7944,7 +7944,7 @@ Das Geheimnis, das der Plattform beweist, dass der Upload von Ihnen stammt.
 
 Der Name des Headers, der den Token trägt.
 
-![](assets/help/images/user-money-einvoice-auth-header--f.de.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-auth-header--f.de.bf4131303.jpg)
 
 **Schritte**
 
@@ -7964,7 +7964,7 @@ Der Name des Headers, der den Token trägt.
 
 Der Name des Formularfelds, das die Rechnungsdatei trägt.
 
-![](assets/help/images/user-money-einvoice-file-field--f.de.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-file-field--f.de.bf4131303.jpg)
 
 **Schritte**
 
@@ -7984,7 +7984,7 @@ Der Name des Formularfelds, das die Rechnungsdatei trägt.
 
 Ihr Kunde erhält seine Rechnungen vielleicht nicht über eine staatliche Plattform, sondern über seinen eigenen Peppol-Zugangspunkt, ein Portal oder einen vereinbarten Upload-Dienst.
 
-![](assets/help/images/user-money-einvoice-customer-delivery--f.de.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-customer-delivery--f.de.bf4131303.jpg)
 
 **Schritte**
 
@@ -8004,7 +8004,7 @@ Ihr Kunde erhält seine Rechnungen vielleicht nicht über eine staatliche Plattf
 
 Sie möchten üben, bevor Sie echte Rechnungen senden.
 
-![](assets/help/images/user-money-einvoice-uat--f.de.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-uat--f.de.bf4131303.jpg)
 
 **Schritte**
 
@@ -8025,7 +8025,7 @@ Sie möchten üben, bevor Sie echte Rechnungen senden.
 
 Ein zweiter Test-Endpunkt, für die Entwicklung.
 
-![](assets/help/images/user-money-einvoice-dev--f.de.b8fa17aa9.jpg)
+![](assets/help/images/user-money-einvoice-dev--f.de.bf4131303.jpg)
 
 **Schritte**
 
@@ -8066,6 +8066,8 @@ Sie möchten eine ausgestellte Rechnung in ihrer maschinenlesbaren Form übergeb
 
 Sie verbinden Ihre französische Plattform einmal. Danach kommen die elektronischen Rechnungen Ihrer Lieferanten von selbst in DesKilo an.
 
+![](assets/help/images/user-money-einvoice-receive--f.de.bf4131303.jpg)
+
 **Schritte**
 
 1. Öffnen Sie die [E-Rechnungs-Plattform](app:/einvoice-config) und wählen Sie unter **Kanal** die **Französische zugelassene Plattform (PA)**.
@@ -8087,6 +8089,8 @@ Sie verbinden Ihre französische Plattform einmal. Danach kommen die elektronisc
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Sie finden die elektronischen Rechnungen Ihrer Lieferanten an einem Ort und entscheiden über jede.
+
+![](assets/help/images/user-money-einvoice-received--f.de.bf4131303.jpg)
 
 **Schritte**
 
@@ -11212,6 +11216,8 @@ Der Bildschirm heißt [Rechtliche Identität & E-Rechnung](app:/legal-identity).
 **Zielgruppe:** Inhaber
 
 Seit September 2026 muss ein Unternehmen in Frankreich elektronische Rechnungen empfangen können. Sie wählen einmal eine Plattform, und die Rechnungen kommen von selbst in DesKilo an.
+
+![](assets/help/images/setup-money-einvoice-receive--f.de.bf4131303.jpg)
 
 **Bevor Sie beginnen**
 

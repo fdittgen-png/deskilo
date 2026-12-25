@@ -871,6 +871,8 @@ Quiere entregar una factura emitida en su forma legible por máquina.
 
 Conecta su plataforma francesa una sola vez. A partir de ahí, las facturas electrónicas de sus proveedores llegan solas a DesKilo.
 
+<p><img src="images/user-money-einvoice-receive--f.es.jpg" width="280"></p>
+
 **Pasos**
 
 1. Abra [Plataforma de facturación electrónica](app:/einvoice-config) y elija **Plataforma acreditada francesa (PA)** en **Canal**.
@@ -893,6 +895,8 @@ Conecta su plataforma francesa una sola vez. A partir de ahí, las facturas elec
 **Público:** Propietario · Administrador/a de facturación
 
 Encuentra las facturas electrónicas de sus proveedores en un solo lugar y decide sobre cada una.
+
+<p><img src="images/user-money-einvoice-received--f.es.jpg" width="280"></p>
 
 **Pasos**
 
