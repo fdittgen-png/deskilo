@@ -181,6 +181,9 @@ class ResumeKeeper {
   ResumePlaces? _places;
   String? _written;
 
+  /// Where the person stands, as the router told last; null before it told anything.
+  Uri? get at => _at;
+
   /// Whether this process's start was decided.
   bool get started => _started;
 
