@@ -37,6 +37,7 @@ import 'purchase_bill_days.dart';
 import 'purchase_bill_entry.dart';
 import 'purchase_bill_line_fields.dart';
 import 'purchase_bill_order_field.dart';
+import 'purchase_bill_paid_action.dart';
 import 'purchase_bill_period.dart';
 import 'purchase_bill_problems.dart';
 import 'purchase_bill_supplier_field.dart';
@@ -54,15 +55,23 @@ import 'supplier_order_defaults.dart';
 /// [order]: the purchase order the bill charges, chosen with its supplier from the start.
 /// [saved]: a draft to be changed and saved over its revision; true also once it was found to be sent or decided meanwhile, so
 /// that its page is read again.
-Future<bool?> showPurchaseBillDialog(BuildContext context, String workspaceId, {BankBillProposal? proposal, PurchaseOrder? order, SavedBill? saved}) =>
+/// [onRightAndPaid]: offers "The bill is right and paid" too, and is told the bill saved by that press.
+Future<bool?> showPurchaseBillDialog(
+  BuildContext context,
+  String workspaceId, {
+  BankBillProposal? proposal,
+  PurchaseOrder? order,
+  SavedBill? saved,
+  ValueChanged<String>? onRightAndPaid,
+}) =>
     showTask<bool>(
       context,
       size: TaskSize.wide,
-      builder: (_) => _BillDialog(workspaceId: workspaceId, proposal: proposal, order: order, saved: saved),
+      builder: (_) => _BillDialog(workspaceId: workspaceId, proposal: proposal, order: order, saved: saved, onRightAndPaid: onRightAndPaid),
     );
 
 class _BillDialog extends ConsumerStatefulWidget {
-  const _BillDialog({required this.workspaceId, this.proposal, this.order, this.saved});
+  const _BillDialog({required this.workspaceId, this.proposal, this.order, this.saved, this.onRightAndPaid});
 
   final String workspaceId;
   final BankBillProposal? proposal;
@@ -70,6 +79,9 @@ class _BillDialog extends ConsumerStatefulWidget {
 
   /// The draft to be changed; null for a new bill.
   final SavedBill? saved;
+
+  /// Told the bill that was saved as right and paid; null where the form does not offer it.
+  final ValueChanged<String>? onRightAndPaid;
 
   @override
   ConsumerState<_BillDialog> createState() => _BillDialogState();
@@ -130,10 +142,13 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
     super.dispose();
   }
 
-  /// Saves the bill once everything it is worked out from was read.
-  Future<void> _save() async {
+  /// Saves the bill once everything it is worked out from was read. [paid]: as right and paid, which needs its date.
+  Future<void> _save({bool paid = false}) async {
     if (_busy) return;
-    _show(() => _busy = true);
+    _show(() {
+      _busy = true;
+      _entry.rightAndPaid = paid;
+    });
     await _entry.settled();
     if (!mounted) return;
     final format = appFormatOf(context);
@@ -179,6 +194,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
           );
         }
         if (id != null) matched = await _entry.matchSaved(id);
+        if (id != null && paid) widget.onRightAndPaid?.call(id);
       },
     );
     if (sent && mounted) return _closeSent();
@@ -430,6 +446,13 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
                 )
               : Text(l10n.purchasesSave),
         ),
+        if (widget.onRightAndPaid != null)
+          PurchaseBillPaidAction(
+            key: const ValueKey('purchase-paid-action'),
+            workspaceId: widget.workspaceId,
+            entry: _entry,
+            onPressed: _busy ? null : () => _save(paid: true),
+          ),
       ],
     );
   }

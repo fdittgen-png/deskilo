@@ -3518,10 +3518,40 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String bankBillApprovedNotMatched(String why) {
+    return 'The bill is approved. The movement is not matched to it yet. $why';
+  }
+
+  @override
   String get bankBillBasisIban => 'suggested: the supplier\'s IBAN';
 
   @override
   String get bankBillBasisName => 'suggested: the supplier\'s name';
+
+  @override
+  String bankBillHigher(String amount) {
+    return 'The bill is $amount higher.';
+  }
+
+  @override
+  String bankBillLower(String amount) {
+    return 'The bill is $amount lower.';
+  }
+
+  @override
+  String bankBillMatchNow(String amount) {
+    return 'Match the movement · $amount';
+  }
+
+  @override
+  String bankBillRightAndPaid(String amount) {
+    return 'The bill is right and paid · $amount';
+  }
+
+  @override
+  String bankBillWaitsFor(String who) {
+    return 'Waiting for: $who to approve the bill';
+  }
 
   @override
   String get bankCheckAddsUp => 'It adds up';

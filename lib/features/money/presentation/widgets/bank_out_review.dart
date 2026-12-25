@@ -24,6 +24,7 @@ import '../../domain/bank/bank_records.dart';
 import '../../domain/bank/bank_split_proposal.dart';
 import '../../domain/purchase_obligation.dart' show ObligationHold;
 import '../bank_labels.dart';
+import 'bank_bill_paid.dart';
 import 'bank_invoice_list.dart';
 import 'bank_out_expected.dart';
 import 'bank_review_sending.dart';
@@ -36,29 +37,51 @@ enum BankOutNext { recordBill, openBill, undo, setAside, recurring }
 typedef BankOutAnswer = ({BankOutNext? next, ExpectedOccurrence? expected, WaitingBill? waiting});
 
 /// Opens the review of [item], open money out, as a task. [canRecordBill]: the person may record a supplier's bill.
+/// [business]: which one, whether the person may start a cost that comes back, and the bill just recorded as right and paid
+/// ([paid]), whose steps start as the review opens.
 /// Null when the person left, or when the review booked the movement itself.
 Future<BankOutAnswer?> showBankOutReview(
   BuildContext context, {
   required BankWorkItem item,
   required BankImportCommands commands,
   required BankReviewPage page,
+  ({String workspaceId, bool canStartRecurring, String? paid}) business = (workspaceId: '', canStartRecurring: false, paid: null),
   bool canRecordBill = false,
-  bool canStartRecurring = false,
 }) => showTask<BankOutAnswer>(
   context,
   size: TaskSize.standard,
-  builder: (_) => _BankOutReview(item: item, commands: commands, page: page, canRecordBill: canRecordBill, canStartRecurring: canStartRecurring),
+  builder: (_) => _BankOutReview(
+    item: item,
+    commands: commands,
+    page: page,
+    workspaceId: business.workspaceId,
+    paid: business.paid,
+    canRecordBill: canRecordBill,
+    canStartRecurring: business.canStartRecurring,
+  ),
 );
 
 /// The choice of [refund] across the lists. One credit note may be paid back in several parts, so the part counts too.
 String _refundChoice(RefundCandidate refund) => 'r:${refund.invoiceId}:${refund.refundId ?? ''}';
 
 class _BankOutReview extends StatefulWidget {
-  const _BankOutReview({required this.item, required this.commands, required this.page, required this.canRecordBill, required this.canStartRecurring});
+  const _BankOutReview({
+    required this.item,
+    required this.commands,
+    required this.page,
+    required this.workspaceId,
+    required this.paid,
+    required this.canRecordBill,
+    required this.canStartRecurring,
+  });
 
   final BankWorkItem item;
   final BankImportCommands commands;
   final BankReviewPage page;
+  final String workspaceId;
+
+  /// The bill whose steps start by themselves.
+  final String? paid;
   final bool canRecordBill;
 
   /// The person may enter a cost the business pays regularly.
@@ -181,13 +204,32 @@ class _BankOutReviewState extends State<_BankOutReview> with BankReviewSending<_
   void _answer({BankOutNext? next, ExpectedOccurrence? expected, WaitingBill? waiting}) =>
       Navigator.of(context).pop<BankOutAnswer>((next: next, expected: expected, waiting: waiting));
 
-  /// The bills of this payee and amount that wait, each with why and the way to it.
+  /// The one press for the bill [purchaseId]; nothing without a business to ask who may approve it.
+  List<Widget> _paidPress(String purchaseId) => [
+    if (widget.workspaceId.isNotEmpty)
+      BankBillPaidPress(
+        key: ValueKey('bank-bill-paid-$purchaseId'),
+        workspaceId: widget.workspaceId,
+        purchaseId: purchaseId,
+        line: _line,
+        commands: widget.commands,
+        page: widget.page,
+        starts: widget.paid == purchaseId,
+      ),
+  ];
+
+  /// The bill recorded from this movement and the bills of its payee and amount that wait, each with the one press or why
+  /// there is none, and the way to it.
   List<Widget> _waiting({required bool enabled}) {
     final l10n = context.l10n;
+    final waiting = _line.supplierMoney.waitingBills;
+    final own = _line.lineBill?.purchaseId ?? widget.paid;
     return [
-      for (final b in _line.supplierMoney.waitingBills) ...[
+      if (own != null && !waiting.any((b) => b.purchaseId == own)) ..._paidPress(own),
+      for (final b in waiting) ...[
         Text(_waitingWords(b), key: ValueKey('bank-out-waiting-${b.purchaseId}')),
         const FormGap.small(),
+        if (b.state != WaitingBillState.held) ..._paidPress(b.purchaseId),
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: FilledButton(

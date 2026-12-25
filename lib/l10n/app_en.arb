@@ -4474,6 +4474,15 @@
       }
     }
   },
+  "bankBillApprovedNotMatched": "The bill is approved. The movement is not matched to it yet. {why}",
+  "@bankBillApprovedNotMatched": {
+    "description": "Says that the approval went through and the match did not. The reason is a whole sentence.",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
   "bankBillBasisIban": "suggested: the supplier's IBAN",
   "@bankBillBasisIban": {
     "description": "#5136 4a Why a bill is suggested: the supplier's bank account is the one the money went to."
@@ -4481,6 +4490,51 @@
   "bankBillBasisName": "suggested: the supplier's name",
   "@bankBillBasisName": {
     "description": "#5136 4a Why a bill is suggested: the line names the supplier."
+  },
+  "bankBillHigher": "The bill is {amount} higher.",
+  "@bankBillHigher": {
+    "description": "On a bank movement: the bill is over more than is left of the movement. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankBillLower": "The bill is {amount} lower.",
+  "@bankBillLower": {
+    "description": "On a bank movement: the bill is over less than is left of the movement. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankBillMatchNow": "Match the movement · {amount}",
+  "@bankBillMatchNow": {
+    "description": "Button after the bill was approved and the match did not go through: matches the movement. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankBillRightAndPaid": "The bill is right and paid · {amount}",
+  "@bankBillRightAndPaid": {
+    "description": "Button on a bank movement out, and in the form of a bill recorded from it: approves the bill and matches the movement to it. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankBillWaitsFor": "Waiting for: {who} to approve the bill",
+  "@bankBillWaitsFor": {
+    "description": "On a bank movement whose bill the reader may not approve. The names arrive joined.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
   },
   "bankCheckAddsUp": "It adds up",
   "@bankCheckAddsUp": {

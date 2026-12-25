@@ -143,8 +143,11 @@ class PurchaseBillEntry extends ChangeNotifier {
   /// Nobody said the date of the bill yet; a date that cannot be read is said under its field instead.
   bool get isUndated => invoiceDate.date == null && invoiceDate.problem == null;
 
-  /// The bill is sent on with its save, to be matched to its period: that needs its date.
-  bool get isSentOn => periods.isNotEmpty;
+  /// The person says that the bill is right and paid: it is approved once it is saved.
+  bool rightAndPaid = false;
+
+  /// The bill is sent on with its save, to be matched to its period or approved: that needs its date.
+  bool get isSentOn => periods.isNotEmpty || rightAndPaid;
 
   /// Whether the form asks the day the bill came in: without a date the lists place it there. A draft keeps the day it has.
   bool get asksReceived => isUndated || saved?.draft.receivedOn != null;

@@ -1,0 +1,8 @@
+{
+  "bankBillRightAndPaid": "Die Rechnung stimmt und ist bezahlt · {amount}",
+  "bankBillMatchNow": "Buchung zuordnen · {amount}",
+  "bankBillApprovedNotMatched": "Die Rechnung ist freigegeben. Die Buchung ist ihr noch nicht zugeordnet. {why}",
+  "bankBillWaitsFor": "Wartet auf: {who}, um die Rechnung freizugeben",
+  "bankBillHigher": "Die Rechnung ist {amount} höher.",
+  "bankBillLower": "Die Rechnung ist {amount} niedriger."
+}

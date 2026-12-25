@@ -1,0 +1,135 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// A business whose bank paid Agence Numa 793.43 for a bill nobody recorded yet: Olga works in it, Marc may join her. The
+// Demo's bank and purchases answer by the server's rules.
+import 'dart:async';
+
+import 'package:deskilo/core/demo/data/bank_line_ends.dart';
+import 'package:deskilo/core/demo/data/bank_statement_repository.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
+import 'package:deskilo/core/demo/data/purchase_repository.dart';
+import 'package:deskilo/features/money/domain/bank/bank_records.dart';
+import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
+import 'package:deskilo/features/money/domain/purchase.dart';
+import 'package:deskilo/features/money/presentation/widgets/bank_lines_sheet.dart';
+import 'package:deskilo/features/money/providers/bank_statement_providers.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../purchase_bill_form_kit.dart';
+
+const _rights = {'approveExpenses', 'recordOutgoingPayments', 'issueInvoices', 'managePurchases', 'manageBilling'};
+
+/// The purchases, with every approval counted; the first answer is lost when [loseApproval] says so.
+class PaidBillPurchases extends FakePurchaseRepository {
+  PaidBillPurchases() : super(workspaceId: 'ws');
+
+  int approvals = 0;
+  bool loseApproval = false;
+
+  @override
+  Future<PurchaseState> decideBill(
+    String workspaceId,
+    String purchaseId,
+    int revision, {
+    required bool approve,
+    required String reason,
+    required String requestId,
+  }) async {
+    final state = await super.decideBill(workspaceId, purchaseId, revision, approve: approve, reason: reason, requestId: requestId);
+    approvals++;
+    if (loseApproval) {
+      loseApproval = false;
+      throw TimeoutException('no answer');
+    }
+    return state;
+  }
+}
+
+/// The bank, whose first match is refused when [refuseMatch] says so.
+class PaidBillBank extends FakeBankStatementRepository {
+  PaidBillBank() : super(money: DemoMoney(), today: DateTime.utc(2026, 11, 5));
+
+  bool refuseMatch = false;
+
+  @override
+  Future<BankLineStatus?> payBill(String lineId, {required BillCandidate bill, required String requestId}) async {
+    if (refuseMatch) {
+      refuseMatch = false;
+      throw StateError('not now');
+    }
+    return super.payBill(lineId, bill: bill, requestId: requestId);
+  }
+}
+
+/// Olga's business with its one movement.
+class PaidBillBusiness {
+  PaidBillBusiness({List<String> others = const []}) {
+    purchases.decisionFacts = (_) async => (
+      people: [
+        (id: 'member-1', name: 'Olga', rights: _rights),
+        for (final name in others) (id: 'other-$name', name: name, rights: _rights),
+      ],
+      limitUnits: 0,
+      checkerUnits: 0,
+      settingsOn: true,
+      testSide: false,
+      practises: false,
+      now: DateTime.utc(2026, 11, 2, 9),
+    );
+    final bills = DemoPurchaseBankBills(purchases, 'ws');
+    bank
+      ..bills = bills
+      ..billOfLine = bills.billOfLine;
+  }
+
+  final purchases = PaidBillPurchases();
+  final bank = PaidBillBank();
+
+  /// The movement as the bank has it now.
+  Future<StoredBankLine> line() async => (await bank.fetchLines((await bank.fetchStatements('ws')).single.id)).single;
+
+  /// Opens the statement in a window of [size] with text at [scale]. [approves]: Olga may approve bills.
+  Future<void> open(WidgetTester tester, {Size size = const Size(1440, 1200), double scale = 1, bool approves = true}) async {
+    await bank.importStatement(
+      'ws',
+      statement: BankStatement(
+        format: BankFileFormat.camt054,
+        account: 'FR7630006000011234567890189',
+        currency: 'EUR',
+        lines: [
+          BankLine(
+            position: 1, bookingDate: DateTime.utc(2026, 11, 3), valueDate: DateTime.utc(2026, 11, 3), amountCents: -79343,
+            currency: 'EUR', transactionId: 'T1', counterpartyName: 'AGENCE NUMA', remittance: 'Website',
+          ),
+        ],
+      ),
+      sourceSha256: 'f' * 64,
+      fileName: 'paid.xml',
+    );
+    final statement = (await bank.fetchStatements('ws')).single;
+    await pumpBill(
+      tester,
+      BankLinesView(
+        workspaceId: 'ws', statement: statement, canMatch: true, canReconcile: true, canRecordBill: true,
+        panes: size.width > 1000, onClose: () {},
+      ),
+      purchases: purchases,
+      size: size,
+      scale: scale,
+      overrides: [
+        bankStatementRepositoryProvider.overrideWithValue(bank),
+        invoicesProvider.overrideWith((ref) async => const []),
+        invoiceMatchesProvider.overrideWith((ref) async => const {}),
+        purchaseApprovalAccessProvider.overrideWith((ref, id) => approves),
+        purchaseDecisionReadsProvider.overrideWithValue(purchases),
+      ],
+    );
+    await tester.pumpAndSettle();
+  }
+
+  /// Clicks the movement.
+  Future<void> openLine(WidgetTester tester) async => tapBill(tester, 'bank-line-tile-${(await line()).id}');
+}

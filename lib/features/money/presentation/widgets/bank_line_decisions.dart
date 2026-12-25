@@ -306,7 +306,8 @@ Future<void> Function()? _goToInvoices(BuildContext context) {
 
 /// Money out reviewed: the review books what pays a bill, a refund or a recorded payment itself. The page asks for the
 /// rest: the supplier's bill recorded or opened, one payment undone, set aside, or the bill of what a contract expects.
-Future<Future<void> Function()?> _askOut(BuildContext context, BankLineAsk ask) async {
+/// [paid]: the bill just recorded from the movement as right and paid.
+Future<Future<void> Function()?> _askOut(BuildContext context, BankLineAsk ask, {String? paid}) async {
   final line = ask.line;
   final workspaceId = ask.bills?.workspaceId ?? '';
   final answer = await showBankOutReview(
@@ -314,8 +315,8 @@ Future<Future<void> Function()?> _askOut(BuildContext context, BankLineAsk ask) 
     item: ask.item,
     commands: ask.commands,
     page: ask.page,
+    business: (workspaceId: workspaceId, canStartRecurring: ask.recurring != null && workspaceId.isNotEmpty, paid: paid),
     canRecordBill: (ask.bills?.canRecordBill ?? false) && workspaceId.isNotEmpty,
-    canStartRecurring: ask.recurring != null && workspaceId.isNotEmpty,
   );
   if (answer == null || !context.mounted) return null;
   // The supplier's bill recorded from the line, then matched to it.
@@ -328,7 +329,15 @@ Future<Future<void> Function()?> _askOut(BuildContext context, BankLineAsk ask) 
   }
   switch (answer.next) {
     case BankOutNext.recordBill:
-      final saved = await showPurchaseBillDialog(context, workspaceId, proposal: ask.item.billProposal);
+      String? rightAndPaid;
+      final saved = await showPurchaseBillDialog(
+        context,
+        workspaceId,
+        proposal: ask.item.billProposal,
+        onRightAndPaid: (purchaseId) => rightAndPaid = purchaseId,
+      );
+      // approved and matched in the review, which says where the bill stands when a step does not go through
+      if (rightAndPaid != null && context.mounted) return _askAgain(context, ask, paid: rightAndPaid);
       // The bill is saved by its own dialog: the list is read again.
       return saved == true ? () async {} : null;
     case BankOutNext.openBill:
@@ -355,7 +364,11 @@ Future<Future<void> Function()?> _askOut(BuildContext context, BankLineAsk ask) 
 /// for as long as the movement is open.
 Future<Future<void> Function()?> _openBill(BuildContext context, BankLineAsk ask, String purchaseId) async {
   await visitRecordOver(context, Routes.purchase(purchaseId));
-  if (!context.mounted) return null;
+  return context.mounted ? _askAgain(context, ask) : null;
+}
+
+/// Opens the review of the movement of [ask] on what it reads now, for as long as it is open; [paid] as in [_askOut].
+Future<Future<void> Function()?> _askAgain(BuildContext context, BankLineAsk ask, {String? paid}) async {
   final BankWorkItem? now;
   try {
     final work = await ask.page.readAgain();
@@ -366,7 +379,7 @@ Future<Future<void> Function()?> _openBill(BuildContext context, BankLineAsk ask
     return null;
   }
   if (now == null || now.line.status != BankLineStatus.open || !context.mounted) return null;
-  return _askOut(context, ask.about(now));
+  return _askOut(context, ask.about(now), paid: paid);
 }
 
 /// #5136 -- money in that settles no invoice: a customer's payment (L3), a payout's arrival (L6) or set aside (L8).

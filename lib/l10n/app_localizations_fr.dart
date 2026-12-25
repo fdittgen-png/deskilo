@@ -3568,10 +3568,40 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String bankBillApprovedNotMatched(String why) {
+    return 'La facture est approuvée. Le mouvement n’y est pas encore rapproché. $why';
+  }
+
+  @override
   String get bankBillBasisIban => 'suggérée : IBAN du fournisseur';
 
   @override
   String get bankBillBasisName => 'suggérée : nom du fournisseur';
+
+  @override
+  String bankBillHigher(String amount) {
+    return 'La facture est plus élevée de $amount.';
+  }
+
+  @override
+  String bankBillLower(String amount) {
+    return 'La facture est moins élevée de $amount.';
+  }
+
+  @override
+  String bankBillMatchNow(String amount) {
+    return 'Rapprocher le mouvement · $amount';
+  }
+
+  @override
+  String bankBillRightAndPaid(String amount) {
+    return 'La facture est juste et payée · $amount';
+  }
+
+  @override
+  String bankBillWaitsFor(String who) {
+    return 'En attente de : $who, pour approuver la facture';
+  }
 
   @override
   String get bankCheckAddsUp => 'Le compte est juste';

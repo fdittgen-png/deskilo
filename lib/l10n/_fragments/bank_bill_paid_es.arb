@@ -1,0 +1,8 @@
+{
+  "bankBillRightAndPaid": "La factura es correcta y está pagada · {amount}",
+  "bankBillMatchNow": "Conciliar el movimiento · {amount}",
+  "bankBillApprovedNotMatched": "La factura está aprobada. El movimiento aún no está conciliado con ella. {why}",
+  "bankBillWaitsFor": "A la espera de: {who}, para aprobar la factura",
+  "bankBillHigher": "La factura es {amount} más alta.",
+  "bankBillLower": "La factura es {amount} más baja."
+}

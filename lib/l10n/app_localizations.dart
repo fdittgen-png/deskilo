@@ -5286,6 +5286,12 @@ abstract class AppLocalizations {
   /// **'Total in {currency}: {amount}'**
   String bankBatchTotal(String currency, String amount);
 
+  /// Says that the approval went through and the match did not. The reason is a whole sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is approved. The movement is not matched to it yet. {why}'**
+  String bankBillApprovedNotMatched(String why);
+
   /// #5136 4a Why a bill is suggested: the supplier's bank account is the one the money went to.
   ///
   /// In en, this message translates to:
@@ -5297,6 +5303,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'suggested: the supplier\'s name'**
   String get bankBillBasisName;
+
+  /// On a bank movement: the bill is over more than is left of the movement. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is {amount} higher.'**
+  String bankBillHigher(String amount);
+
+  /// On a bank movement: the bill is over less than is left of the movement. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is {amount} lower.'**
+  String bankBillLower(String amount);
+
+  /// Button after the bill was approved and the match did not go through: matches the movement. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Match the movement · {amount}'**
+  String bankBillMatchNow(String amount);
+
+  /// Button on a bank movement out, and in the form of a bill recorded from it: approves the bill and matches the movement to it. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is right and paid · {amount}'**
+  String bankBillRightAndPaid(String amount);
+
+  /// On a bank movement whose bill the reader may not approve. The names arrive joined.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for: {who} to approve the bill'**
+  String bankBillWaitsFor(String who);
 
   /// The figures of the statement add up.
   ///

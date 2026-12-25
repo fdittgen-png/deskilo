@@ -3568,10 +3568,40 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String bankBillApprovedNotMatched(String why) {
+    return 'Die Rechnung ist freigegeben. Die Buchung ist ihr noch nicht zugeordnet. $why';
+  }
+
+  @override
   String get bankBillBasisIban => 'vorgeschlagen: IBAN des Lieferanten';
 
   @override
   String get bankBillBasisName => 'vorgeschlagen: Name des Lieferanten';
+
+  @override
+  String bankBillHigher(String amount) {
+    return 'Die Rechnung ist $amount höher.';
+  }
+
+  @override
+  String bankBillLower(String amount) {
+    return 'Die Rechnung ist $amount niedriger.';
+  }
+
+  @override
+  String bankBillMatchNow(String amount) {
+    return 'Buchung zuordnen · $amount';
+  }
+
+  @override
+  String bankBillRightAndPaid(String amount) {
+    return 'Die Rechnung stimmt und ist bezahlt · $amount';
+  }
+
+  @override
+  String bankBillWaitsFor(String who) {
+    return 'Wartet auf: $who, um die Rechnung freizugeben';
+  }
 
   @override
   String get bankCheckAddsUp => 'Die Rechnung geht auf';
