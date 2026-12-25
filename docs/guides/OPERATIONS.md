@@ -361,19 +361,33 @@ Signing out ends it at the next command.
 A business that receives its suppliers' invoices from an e-invoicing platform
 gets nothing by itself until two functions are delivered and share one secret
 with the database. Everything else is set by the business on its page
-**E-invoicing**.
+**E-invoicing platform**. `PROJECT-REF` is the reference of your Supabase
+project.
 
-1. Make the secret: 32 random bytes.
+1. Make one long random value, and keep it out of chats and files:
    `openssl rand -hex 32`
-2. Give it to the function:
-   `supabase secrets set EINVOICE_RECEIVE_SECRET=<the secret>`
-3. Give the same value to the database, as a Vault secret with the name
-   `deskilo_einvoice_receive_secret` (Supabase dashboard, Vault). The two
-   must be equal, or the function refuses the call.
-4. The row `push_config` must name your project's functions, as it does for
-   notifications: `dart run tool/instance.dart push --ref <ref>` sets it.
-5. Deliver `receive-e-invoice` and `send-e-invoice` with the workflow
-   **Publish · Edge functions**, one run each, with `deploy` ticked.
+2. Give it to the functions: Supabase dashboard, **Edge Functions**,
+   **Secrets**, key `EINVOICE_RECEIVE_SECRET`.
+3. Give the same value to the database, in the **SQL Editor**:
+   `select vault.create_secret('THE LONG VALUE', 'deskilo_einvoice_receive_secret');`
+   The two must be equal, or the function refuses the call.
+4. Deliver both functions from a checkout of the repository. If it asks for a
+   login first: `supabase login`.
+   `supabase functions deploy receive-e-invoice --project-ref PROJECT-REF --use-api`
+   `supabase functions deploy send-e-invoice --project-ref PROJECT-REF --use-api`
+5. The row `push_config` must name your project's functions, as it does for
+   notifications: `dart run tool/instance.dart push --ref PROJECT-REF` sets it.
+6. In the app, the business switches on **E-invoice delivery to customers**
+   under **Features**, connects its platform under **E-invoicing platform**,
+   taps **Check the connection** and sees that **Receive suppliers’ invoices**
+   is on. An hour later the line below that switch says when the platform was
+   last asked.
+
+The second way for step 4 is the workflow **Publish · Edge functions**, one run
+for each function with `deploy` ticked. It needs the repository secrets
+`SUPABASE_ACCESS_TOKEN` and `SUPABASE_PROJECT_REF`. Without them the run ends
+green and delivers nothing: read its summary. **Deployed** means that the
+function was delivered, **Not configured** that it was not.
 
 How to see that it works: the job `deskilo-einvoice-receive` runs at 13
 minutes past every hour and calls `einvoice_receive_tick()`. It answers
@@ -381,7 +395,7 @@ minutes past every hour and calls `einvoice_receive_tick()`. It answers
 - `idle`: no business has receiving switched on, or none of them is ready;
 - `not_configured`: the Vault secret or the address of the functions is missing;
 - `posted`: the function was called. What it found stands on the page
-  **E-invoicing** of each business.
+  **E-invoicing platform** of each business.
 
 Without `pg_cron` nothing runs by itself: call `einvoice_receive_tick()` once
 an hour with the service role. To change the secret, set both places again;
