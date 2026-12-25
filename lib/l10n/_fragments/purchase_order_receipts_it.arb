@@ -25,6 +25,7 @@
   "purchaseOrderColumnOrdered": "Ordinato",
   "purchaseOrderColumnReceived": "Ricevuto",
   "purchaseOrderColumnInStock": "A magazzino",
+  "purchaseOrderColumnPriceWithTax": "Prezzo imposte incluse",
   "purchaseOrderColumnPrice": "Prezzo senza IVA",
   "purchaseOrderColumnTotal": "Totale senza IVA"
 }

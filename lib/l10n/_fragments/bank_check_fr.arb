@@ -1,0 +1,14 @@
+{
+  "bankCheckSum": "Début {opening} + mouvements {movements} = fin {closing}",
+  "bankCheckSumUnknown": "Mouvements {movements}. La banque n’indique pas les deux soldes : la somme ne peut pas être vérifiée.",
+  "bankCheckAddsUp": "Le compte est juste",
+  "bankCheckDiffers": "Le compte n’est pas juste : {amount} d’écart",
+  "bankCheckSumShared": "Un autre relevé contient une partie des mêmes jours : la somme ne peut pas être vérifiée.",
+  "bankCheckWorkedOut": "Le solde de début est calculé à partir du solde de fin.",
+  "bankCheckFollows": "Fait suite au dernier relevé",
+  "bankCheckFirst": "Le premier relevé de ce compte",
+  "bankCheckMissing": "{amount} manquent entre deux relevés",
+  "bankCheckOverlaps": "A des jours en commun avec le dernier relevé : on ne sait pas s’il en manque un.",
+  "bankCheckUnknown": "On ne sait pas s’il manque un relevé avant celui-ci : la banque n’indique pas les deux soldes.",
+  "bankCheckExplained": "{explained, plural, one{{explained} expliqué} other{{explained} expliqués}} sur {movements, plural, one{{movements}} other{{movements}}}"
+}

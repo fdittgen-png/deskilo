@@ -1,5 +1,5 @@
 {
-  "stockOpeningTitle": "Anotar lo que hay en sus estanterías",
+  "stockOpeningTitle": "Introducir lo que hay en sus estanterías",
   "stockOpeningIntro": "Estos artículos nunca se han movido. Anote cuántos tiene y cuánto costó cada uno. Deje vacía la línea de lo que no tenga.",
   "stockOpeningQuantity": "Cantidad ({unit})",
   "stockOpeningUnitCost": "Coste unitario sin IVA",

@@ -82,12 +82,12 @@ class PurchaseOrderLineFields {
     },
   );
 
-  /// The price of one unit before VAT.
+  /// The price of one unit: before VAT where the line has a rate to pick, else what is paid.
   Widget price(BuildContext context) => AppAmountField(
     key: ValueKey('purchase-order-price-$index'),
     controller: form.fields['price-$index'],
     fieldKey: 'price-$index',
-    label: context.l10n.purchaseOrderColumnPrice,
+    label: asksVat ? context.l10n.purchaseOrderColumnPrice : context.l10n.purchaseOrderColumnPriceWithTax,
     helper: switch (form.starts[index].elsewhere) {
       final other? => context.l10n.purchaseOrderPriceElsewhere(
         appFormatOf(context).moneyIn(other.currency).formatMinor(other.cents),
@@ -99,7 +99,10 @@ class PurchaseOrderLineFields {
     allowNegative: false,
   );
 
-  /// The VAT rate, proposed or picked.
+  /// Whether the line has a VAT rate to pick (see [PurchaseOrderForm.asksVat]).
+  bool get asksVat => form.asksVat(index);
+
+  /// The VAT rate, proposed or picked; only where the line [asksVat].
   Widget vat(BuildContext context) => VatRatePicker(
     key: ValueKey('purchase-order-vat-$index'),
     rateId: form.vatRateIds[index],
@@ -114,7 +117,7 @@ class PurchaseOrderLineFields {
     },
   );
 
-  /// What the line comes to before VAT, following what is typed.
+  /// What the line comes to at its price, following what is typed.
   Widget total(BuildContext context) => ValueListenableBuilder<int>(
     valueListenable: form.changes,
     builder: (context, _, _) {

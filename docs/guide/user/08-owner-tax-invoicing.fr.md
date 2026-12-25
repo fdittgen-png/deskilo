@@ -24,10 +24,9 @@ Vous voulez savoir, avant de vous y fier, quelles factures DesKilo émet lui-mê
 
 | Situation | Dans l'application | Hors de l'application |
 |---|---|---|
-| Un espace dans l'Union européenne, au Royaume-Uni, en Suisse ou au Canada, assujetti à la TVA ou hors du champ de la TVA | Factures émises, numérotées, envoyées et suivies | — |
+| Un espace dans l'Union européenne, au Royaume-Uni, en Suisse ou au Canada, qu'il facture la TVA ou non | Factures émises, numérotées, envoyées et suivies | — |
 | Un poste, un bureau ou une salle, quel que soit le client, même à l'étranger | Émis avec votre TVA : le lieu de la prestation est le bâtiment | — |
 | Un espace dans un autre pays | Réservations, relevés et paiements | Les factures, avec votre comptable |
-| Le régime d'exonération de TVA | — | Les factures, avec votre comptable |
 | Autoliquidation, export, acheteur exonéré | Enregistré sur le membre | Les factures, avec votre comptable |
 | Facturation électronique | Le fichier EN 16931, déposé sur la plateforme que vous configurez | Le choix de la plateforme et ce que le dispositif national vous demande |
 | Comptabilité | Des exports reconstruits à partir des factures et des paiements | Le grand livre, la clôture et les comptes |
@@ -442,7 +441,7 @@ Votre numéro d'identification à la TVA figure sur vos factures et vos factures
 
 **Bon à savoir**
 
-- Le champ apparaît pour les régimes exonéré et assujetti. Hors du champ de la TVA, il est remplacé par le numéro d'immatriculation.
+- Le champ se trouve à côté du numéro d'immatriculation, quelle que soit votre réponse sur la TVA. Hors du champ de la TVA, c'est le numéro d'immatriculation qui vous identifie.
 - Vos membres ont leur propre numéro de TVA dans leurs réglages, pour leurs documents.
 
 **Voir aussi:** [Numéro d'immatriculation](help:user.money.legal.legal-id)
@@ -459,13 +458,14 @@ Quand aucune TVA n'est facturée, la loi exige généralement que le motif soit 
 **Étapes**
 
 1. Ouvrez [Identité légale et facturation électronique](app:/legal-identity).
-2. Saisissez le fondement juridique dans **Motif de non-application de la TVA**, par exemple « TVA non applicable, art. 293 B du CGI ».
-3. Touchez **Enregistrer**.
+2. Sous **Facturez-vous la TVA ?**, lisez la phrase que vos factures impriment. L'app la tire de votre réponse et de votre pays.
+3. Pour un autre motif, touchez **Utiliser un autre texte** et saisissez-le dans **Motif de non-application de la TVA**.
+4. Touchez **Enregistrer**.
 
 **Bon à savoir**
 
-- L'app ne peut pas savoir quel fondement s'applique à vous. Prenez la formulation exacte auprès de votre comptable.
-- La formulation est imprimée sur la facture. Pour l'instant, l'app n'émet pas elle-même de factures sous le régime d'exonération : elles sont émises hors de l'app avec votre comptable.
+- L'app propose la phrase habituelle. Votre comptable confirme que c'est bien celle qui s'applique à vous.
+- La phrase est imprimée sur chaque facture sans TVA, y compris celles d'une petite entreprise. L'app émet elle-même ces factures.
 
 **Voir aussi:** [Régime de TVA](help:user.money.vat.regime)
 
@@ -480,13 +480,13 @@ Si vous êtes hors du champ de la TVA, votre numéro d'immatriculation vous iden
 
 **Étapes**
 
-1. Réglez **Régime de TVA** sur **Hors du champ de la TVA**.
+1. Sous **Facturez-vous la TVA ?**, choisissez **Notre activité est hors du champ de la TVA (association, organisme public)**.
 2. Saisissez le numéro dans **Numéro d'immatriculation**.
 3. Touchez **Enregistrer**.
 
 **Bon à savoir**
 
-- Sous les autres régimes, ce champ est remplacé par le numéro de TVA.
+- Le champ se trouve à côté du numéro de TVA, quelle que soit votre réponse sur la TVA.
 - Une association utilise en général son immatriculation (par exemple le RNA, ou le SIRET s'il est attribué).
 
 **Voir aussi:** [Registre du commerce](help:user.money.legal.registration)
@@ -691,7 +691,7 @@ Vous indiquez à DesKilo où déposer vos factures sous forme de fichiers lisibl
 - Déposer le fichier est la deuxième de trois étapes : voir [Ce que l'application émet, et ce qui reste chez votre comptable](help:user.invoicing.scope).
 - En Italie, en Espagne, en Pologne et en Roumanie, aucune facture réelle n'est émise avant que l'opérateur de l'installation ait enregistré l'autorisation de production de la plateforme nationale (en Italie le SdI) : sa référence et son jour, sous **Canaux nationaux de facturation électronique** sur sa page **Mes espaces**. Vérifiez d'abord la connexion : **Envoyer un document de test** dans l'étape facturation électronique du guide de configuration : la facture pro forma du mois en cours d'un membre, avec un numéro de test, part vers l'environnement de test de la plateforme avec ses identifiants de test. Rien n'est émis, numéroté ni comptabilisé. Une fois la plateforme d'accord, l'étape dit que le test est accepté ; il n'ouvre pas l'émission réelle. De nouveaux identifiants ou une autre identité du vendeur demandent un nouveau test et un nouvel enregistrement. Un espace qui émettait déjà sur un test continue d'émettre jusqu'à ce que l'opérateur enregistre son autorisation.
 
-**Voir aussi:** [Envoyer une facture électronique](help:user.money.einvoice.send) · [Identité légale](help:user.money.legal.identity)
+**Voir aussi:** [Envoyer une facture électronique](help:user.money.einvoice.send) · [Recevoir les factures électroniques de vos fournisseurs](help:user.money.einvoice.receive) · [Identité légale](help:user.money.legal.identity)
 
 <!-- anchor: user.money.einvoice.endpoint -->
 ### URL de dépôt
@@ -863,6 +863,52 @@ Vous voulez remettre une facture émise sous sa forme lisible par une machine.
 - Si la réponse de la plateforme se perd alors que le document a peut-être été envoyé, la facture affiche **résultat inconnu** et **Envoyer** n'est plus proposé. Vérifiez l'enregistrement de la plateforme, puis touchez **Consigner ce qui s'est passé** et indiquez ce que vous avez constaté, pourquoi vous en êtes sûr et ce que vous avez vérifié. Une personne autorisée à émettre des factures peut le faire une fois ; rien n'est envoyé par ce geste.
 
 **Voir aussi:** [La plateforme de facturation électronique](help:user.money.einvoice.overview) · [L'écran Facturation](help:user.invoicing.hub)
+
+<!-- anchor: user.money.einvoice.receive -->
+### Recevoir les factures électroniques de vos fournisseurs
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Vous connectez votre plateforme française une seule fois. Ensuite, les factures électroniques de vos fournisseurs arrivent d'elles-mêmes dans DesKilo.
+
+**Étapes**
+
+1. Ouvrez [Plateforme de facturation électronique](app:/einvoice-config) et choisissez **Plateforme agréée (PA)** sous **Canal**.
+2. Sous **Plateforme française**, choisissez SUPER PDP et saisissez l'**Identifiant client** et le **Secret client** de votre compte. **Ouvrir un compte chez SUPER PDP** vous mène à sa page. Avec **Une autre plateforme avec l’interface standard**, saisissez aussi ses adresses.
+3. Touchez **Enregistrer**, puis **Vérifier la connexion**. Vous lisez à quelle entreprise appartient le compte, et s'il s'agit d'un compte réel ou d'un compte de test.
+4. Regardez **Recevoir les factures des fournisseurs**. La première vérification réussie de votre propre compte réel l'active. Avec un compte de test, activez-le vous-même.
+
+**Bon à savoir**
+
+- Tant que c'est activé, DesKilo demande chaque heure à la plateforme s'il y a de nouvelles factures. Sous l'interrupteur, vous lisez quand il a demandé pour la dernière fois, et ce qui n'a pas marché le cas échéant.
+- Si vous désactivez l'interrupteur, il le reste : une vérification ultérieure ne le réactive pas. Du côté test d'une entreprise, il est désactivé jusqu'à ce que vous l'activiez là.
+- Si la vérification dit que le numéro d'entreprise n'est pas le vôtre, utilisez le compte de votre propre entreprise, ou corrigez le numéro dans votre identité légale.
+- La réception fonctionne dès que le serveur de votre entreprise dispose de cette fonction ; d'ici là, la vérification dit que la connexion ne peut pas encore être vérifiée. **Remise des factures au client** doit être activée, et seule une personne ayant l'autorisation **Gérer les intégrations** peut connecter la plateforme.
+
+**Voir aussi:** [Factures électroniques reçues](help:user.money.einvoice.received) · [La plateforme de facturation électronique](help:user.money.einvoice.overview)
+
+<!-- anchor: user.money.einvoice.received -->
+### Factures électroniques reçues
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Vous trouvez les factures électroniques de vos fournisseurs au même endroit et décidez de chacune.
+
+**Étapes**
+
+1. Ouvrez **Factures électroniques reçues** depuis [Comptabilité et TVA](app:/money/accounting), ou touchez la ligne sur les factures électroniques des fournisseurs dans **Ce qui vous attend**. Si vous vous occupez aussi des connexions, la page s'appelle **Plateforme de facturation électronique** et les factures se trouvent sous les réglages.
+2. Regardez sous **Factures fournisseurs**. Ce que votre plateforme a remis est lu à l'ouverture de la page et s'y trouve avec la mention **À traiter**. Rien n'est approuvé ni payé pour autant.
+3. Touchez **Rapprocher d’une dépense** si la dépense a déjà été déposée, ou **Rejeter** et donnez un motif.
+4. Regardez aussi sous **Arrivées de votre plateforme** : ce qui s'y trouve n'est pas encore parmi vos factures, et la raison est indiquée. Touchez **Enregistrer le fichier** pour le regarder, et **Classer quand même** si la facture est bien pour vous.
+
+**Bon à savoir**
+
+- Une facture adressée à une autre entreprise est mise de côté, tout comme une facture déjà présente : même fournisseur, même numéro. Elle y attend qu'une personne décide.
+- Un fichier illisible y reste avec sa raison : un PDF sans données de facture, un fichier endommagé, des totaux qui ne concordent pas. Enregistrez le fichier et saisissez la facture à la main.
+- Votre fournisseur n'apprend pas par DesKilo que vous avez rejeté une facture. Refusez-la aussi sur votre plateforme.
+- Qui voit les finances peut lire cette page sans s'occuper des connexions. Pour classer, rapprocher et rejeter, il faut aussi l'autorisation **Approuver les dépenses** : ce qui est arrivé attend qu'une personne ayant les deux ouvre la page.
+
+**Voir aussi:** [Recevoir les factures électroniques de vos fournisseurs](help:user.money.einvoice.receive) · [La plateforme de facturation électronique](help:user.money.einvoice.overview)
 
 <!-- anchor: user.money.reports.invoice-template -->
 ### Le modèle PDF de facture

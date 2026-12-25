@@ -10,6 +10,7 @@ In this chapter:
 - [Finance alerts](help:user.money.alerts), [reports](help:user.money.reports) and [your negotiated prices](help:user.money.negotiation)
 - [Open a document](help:user.money.documents.library) from the library
 - [Submit an expense](help:user.money.expense) and [approve or decline one](help:user.money.expense.approve)
+- [Recurring costs](help:user.money.purchases.recurring): what the business pays its suppliers regularly
 - [How amounts are shown](help:user.money.amounts) and [your finances across spaces](help:user.money.finances)
 - For billing administrators: [Invoicing at a glance](help:user.money.invoicing)
 
@@ -284,7 +285,7 @@ You paid something for the space and you want the workspace to reimburse you.
 - You see "Expense submitted — waiting for approval". The expense counts only once it is confirmed.
 - A confirmed supply goes on the shelf as a service: members who use it pay for it.
 - In a VAT-registered space with **Input VAT** switched on, choose the **VAT on this expense** and the **Deductible share (%)** — 100 % unless part of the expense is private or serves an exempt activity. Once the expense is approved, its deductible VAT is subtracted on the VAT return of the month it was approved. Turn on **A fixed asset** for equipment the space keeps and depreciates: its VAT is declared on its own line (CA3 line 19). A scheduled expense asks the same once, and every occurrence carries it.
-- Recurring costs have their own door, **Scheduled expenses**, next to this button.
+- What you advance regularly has its own door, **Scheduled expenses**, next to this button. What the business pays a supplier regularly is entered under [Recurring costs](help:user.money.purchases.recurring).
 
 **See also:** [Approve or decline an expense](help:user.money.expense.approve)
 
@@ -416,7 +417,7 @@ You bought something for the space, or a supplier sent a bill, and you want to r
 **Good to know**
 
 - Without the right to capture supplier bills, the question is skipped and the expense form opens.
-- The other buttons on the page open **Suppliers**, **Purchases** (the list of purchase documents), the lease, the equipment and the rented rooms, each when the space uses it.
+- The other buttons on the page open **Suppliers**, **Purchases** (the list of purchase documents), the [recurring costs](help:user.money.purchases.recurring), the lease, the equipment and the rented rooms, each when the space uses it.
 - **Purchases** lists supplier bills and the receipts members paid for the space, one document each. The tabs are **Documents** and **To pay**.
 
 **See also:** [Submit an expense](help:user.money.expense) · [A supplier bill, from capture to approval](help:user.money.purchases.bills)
@@ -512,6 +513,8 @@ You have the supplier's paper in front of you and want to record what it charges
 - **The order.** The amounts start at what the accepted goods leave to charge, earlier bills taken off; while nothing was accepted, at the order's total. Correct them to what the paper says. Lines you typed before stay beside those of the order: remove what would be charged twice. Under **Compared with the order**, a line that charges more than was accepted offers **Take the accepted quantity**.
 - **The due date** is worked out from the invoice date and the payment term of the supplier, or else the usual term of the business. A day you enter yourself stays.
 - A business without VAT sees no rate, no share and no VAT total.
+- **The days of a bill.** From a bank debit the form says when the bank paid, such as **Paid on 3 January 2027, by the bank**. That is not yet the date of the bill: enter the **Invoice date**, or tap **The bill has the same date**. Without its date the bill stays a draft; until then you can note the day it came under **Received on**.
+- **This comes back regularly** turns a bill into a recurring cost of its supplier: see [Recurring costs](help:user.money.purchases.recurring).
 
 **See also:** [The category of a supplier bill](help:user.money.purchases.category) · [Expense categories](help:user.money.expense.categories) · [Record a delivery](help:user.money.purchases.delivery)
 
@@ -555,13 +558,13 @@ The goods of an order have come and you want to say what arrived, and have it in
 
 - **Goods you bought and brought back yourself** need no order beforehand: under **New order** choose the supplier, the items and the quantities, then tap **Already here**. The order is saved and marked as sent, without a mail, and this form opens. Close it and the order waits for its delivery.
 - **An order you have placed yourself**, by phone or in the supplier's shop: end the form with **Save and mark as sent**. The order is saved and marked as sent in one step, without a mail, and its page opens. If marking it fails, the draft stays and the page says why: tap **Mark as sent** there.
-- A line of a new order starts with the unit, the price and the VAT the item is bought with; for a supplier abroad you choose the VAT. **Last paid** shows the price of the latest bill. When you change the price, **Remember for this supplier** keeps it for the next order once this one is sent.
+- A line of a new order starts with the unit, the price and the VAT the item is bought with; for a supplier abroad you choose the VAT. **Last paid** shows the price of the latest bill. When you change the price, **Remember for this supplier** keeps it for the next order once this one is sent. A business that is not registered for VAT is asked for no rate: the price of a line is what it pays, tax included.
 - What is accepted is what arrived less what was rejected. Rejected goods never enter the stock.
 - **Put the goods into stock** is on when the business keeps an item of the order in stock. The goods go to the home place of each item, at the price of the order. Turn it off to record the delivery only.
 - **Place for the whole delivery** sends every line to one place. With a single place it is not shown.
 - An order in another currency has no known cost: enter the total in your own currency, or leave it.
 - If the connection drops while you save, the form says that the delivery may be saved. Tap **Check**: it reads the order again.
-- The order's page shows each item once: what was ordered, received, rejected and is in stock, its price and its total before VAT. Tap the quantity in stock to see where the goods went.
+- The order's page shows each item once: what was ordered, received, rejected and is in stock, its price and its total before VAT, or including the tax in a business that is not registered for VAT. Tap the quantity in stock to see where the goods went.
 - A draft has no number yet. It reads the day it was started, its lines and its total, so you can tell two drafts apart.
 - Once goods were accepted and no bill names the order, **Record the supplier's bill** opens the bill with the supplier and the order chosen.
 - A bill recorded for the order stands on its page with its number, its state and its amount; so does a credit note. Tap it to open it, and **Back** returns to the order. A bill that was withdrawn is not named.
@@ -640,6 +643,75 @@ You want to see what the space still owes, and record what was paid.
 - Recording a payment needs **Record payments to members**; an offset needs **Issue invoices & match payments**.
 
 **See also:** [The Cash page](help:user.money.cash)
+
+<!-- anchor: user.money.purchases.recurring -->
+### Recurring costs
+
+**Audience:** Owner · Administrator with the permission
+
+The business pays a supplier regularly, for the internet or an insurance, and you want to see what is expected each time.
+
+**Steps**
+
+1. Open [Purchases](app:/money/purchases) and tap [Recurring costs](app:/money/recurring-costs). The list shows each running contract with its supplier, its price and when it is next expected. **Ended** shows those that are over.
+2. Tap **New recurring cost**. You need no bill for it.
+3. Choose the **Supplier**, say what it is for, and enter the **Amount** and the day of the first payment.
+4. Set how often it comes back under **Every**. Under **Ends** say when it stops: **When you end it**, **After a number of times** or **On a day**.
+5. Tap **Schedule it**.
+
+**Good to know**
+
+- **From where you are.** **This comes back regularly** opens the same form with what is known there: on a supplier's page, in a supplier bill and on a movement of money out of the bank. An approved bill that a bank debit paid offers **This comes back every month**.
+- **A first day in the past.** The form says how many past periods will be expected once you save. You match their bills afterwards.
+- **A supplier with a running contract.** From a bill, a debit or the supplier, DesKilo first asks whether this is one of its bills. Tap the contract to match it, such as **Match to Internet, €24.99**, or **Another one** to enter a second contract.
+- Rents are not listed here: see [The premises lease](help:user.money.purchases.lease) and [Rented rooms](help:user.money.purchases.rented-rooms). What you advance yourself and get back is something else: see [Scheduled expenses](help:user.money.expenses.schedule).
+- It needs **Capture supplier bills**, and **Scheduled expenses** switched on in [Features](help:user.features.switch).
+
+**See also:** [Match the bills of a recurring cost](help:user.money.purchases.recurring-bills) · [Change the price of a recurring cost, or end it](help:user.money.purchases.recurring-change)
+
+<!-- anchor: user.money.purchases.recurring-bills -->
+### Match the bills of a recurring cost
+
+**Audience:** Owner · Administrator with the permission
+
+A bill or a bank debit has come, and you want it to take the place of what the contract expected.
+
+**Steps**
+
+1. Open [Recurring costs](app:/money/recurring-costs) and tap the contract. Under **Commitments** each period is **Expected**, **Partly matched** or **Matched**.
+2. Tap **Match a bill** on a period. Choose the **Bill** and the **Line of the bill**, and enter the **Amount covered**.
+3. If only the bank debit is there, open its movement in [Bank statements](app:/money/bank). Under **Expected by a contract** choose the period it pays, then tap **Record the supplier's bill**.
+4. The form names the period. Once saved, the bill goes to approval and is matched to that period.
+
+**Good to know**
+
+- A matched bill replaces what was expected; it never adds a second cost.
+- **Do not match to this period** in the form makes it a bill like any other.
+- If the bill was saved but not matched, DesKilo says so. Match it on the contract's page.
+- A bill that differs from the price, and a wrong match, are handled as for a rent: see [Rent commitments and the bills that meet them](help:user.money.purchases.commitments).
+
+**See also:** [Fill in a supplier bill](help:user.money.purchases.bill-form) · [Map the bank movements](help:user.money.bank.lines)
+
+<!-- anchor: user.money.purchases.recurring-change -->
+### Change the price of a recurring cost, or end it
+
+**Audience:** Owner · Administrator with the permission
+
+The supplier charges a new price, or the contract is over.
+
+**Steps**
+
+1. Open [Recurring costs](app:/money/recurring-costs) and tap the contract.
+2. For another price, tap **New price**. Enter the **Amount** and, under **Counts from**, the first day. The form says from which period the price counts. Tap **Save the new price**.
+3. To stop the contract, tap **End**, choose the **Last day** and, if you like, a reason. Tap **End** again.
+
+**Good to know**
+
+- Earlier periods keep their price. The contract's page lists every price under **Prices**.
+- A period that is already matched to a bill, or has a price of its own, keeps it: choose a later day for the new price.
+- What is expected after the last day goes away. Periods matched to a bill stay.
+
+**See also:** [Recurring costs](help:user.money.purchases.recurring)
 
 <!-- anchor: user.money.purchases.lease -->
 ### The premises lease
@@ -796,7 +868,7 @@ Each movement of an imported statement waits until a person says what it is. A s
 **Steps**
 
 1. Open [Bank statements](app:/money/bank) and tap a statement: its movements are listed under **2 · Map the movements**.
-2. Money in: tap the movement and pick the invoice it pays. The likely ones come first, each with its reason: *Amount equal, number in the text, 2 days apart*. **Review the payment** opens and shows, for each invoice, what is open, what this payment covers and what is still due. Check it and tap the button that names the amount, such as **Confirm €150.00 for 2 invoices**. When some invoices add up to exactly the amount received, they are already chosen. **Confirm 1 match by reference** confirms in one go the movements whose reference names one invoice for exactly what it owes.
+2. Money in: tap the movement and pick the invoice it pays. The likely ones come first, each with its reason: *Amount equal, number in the text, 2 days apart*. **Review the payment** opens and shows, for each invoice, what is open, what this payment covers and what is still due. Check it and tap the button that names the amount, such as **Confirm €150.00 for 2 invoices**. When some invoices add up to exactly the amount received, they are already chosen. When DesKilo is sure of some movements, one button names them with their total, such as **Confirm the 3 sure matches · €1,234.00**. Sure means: the bank's text names one open invoice, by its number or its reference, and the amount is exactly what it still owes. The list opens before anything is written; take the tick off what you do not want and confirm. A match that fails is named with its reason, the others stay done, and **Try again** sends only what is left.
 3. Money in from a customer with no invoice yet: tap **No invoice yet: a customer's payment**, choose the **Customer** and tap **Record the payment**. The movement then reads as that customer's payment, to assign in Invoices.
 4. A customer's payment waiting to be assigned: tap it, then **Open Invoices** to assign it under **To do** to one invoice or several, **Match to an invoice** to settle one invoice here, or **Take back** when it is not this customer's money.
 5. Money out: tap the movement. Pick the payment already recorded as made, or under **Open bills it pays** the supplier's bill it paid. DesKilo shows what the bill owes, what this movement pays and what is still due. Tap the button that names the amount, such as **Confirm €300.00 for bill F-2041**. A bill is suggested when the movement went to the supplier's IBAN, or names the supplier, and pays exactly what remains of it.
@@ -809,13 +881,17 @@ Each movement of an imported statement waits until a person says what it is. A s
 12. Money that came back: tap the movement in. **A payment that came back?** proposes the payments out of the same account of the same amount, the nearest day first, and comes first when the bank's label says a direct debit was returned. Fill in **Why it came back** and tap **Confirm the return**, or **Decide otherwise** to go on to the other choices.
 13. Money in that a supplier pays back: tap the movement. **Money a supplier pays back?** lists what your suppliers still owe from their credit notes, the payer's first, each with its amount: *Refund of Fibre Nord, credit note GS-7*. Tap the one it pays back and the movement is matched, or **Decide otherwise** to go on to the other choices. On a wide window the same credit notes stand beside the movement, above the invoices.
 14. Money out for a bill that is not ready to be paid: tap the movement. DesKilo names the bill of that supplier for the same amount and says why it waits, such as *FN-9, €49.90, is on hold: it differs from the goods accepted*. Tap **Open the bill** to read it. Release, approve or complete it in [Purchases](app:/money/purchases), then confirm the payment here. **Record the supplier's bill** is for a bill you have not recorded yet.
+15. Money out for a bill that is right and paid: record it from the movement with **Record the supplier's bill**, or open the movement it was recorded from, then tap **The bill is right and paid · €793.43**. The bill is approved and the movement is matched to it. The button is there when you may approve that bill and the bill has its date, the currency of the movement and exactly the amount that is left of it. Otherwise DesKilo says why, such as *The bill is €10.00 higher.* or *Waiting for: Marc to approve the bill*. If somebody changes the bill in the meantime, nothing is approved and you see the bill as it is now.
 
 **Good to know**
 
+- On top of each statement one line says whether it is complete: *Opening €100.00 + movements €40.00 = closing €140.00 · It adds up*. Below it stands **Follows the last statement**, or how much is missing, such as *€50.00 missing between two statements*: then import the statement between the two. *5 of 6 explained* counts the movements that wait for nobody any more. The preview says the same before you import a file.
+- **Bank reconciliation report** begins with that line and then lists the movements under **Matched**, **Set aside** and **Open**, each list with its total. What the report cannot know stands once, at its end.
 - While you review a payment you can change an amount, remove an invoice or tap **Add another invoice**. **Change invoice** goes back to the list, and **Change customer** starts again with another customer.
 - A payment that covers less than the invoice leaves the rest open; no note is asked. What is paid beyond the invoices stays as credit of the customer. For a single invoice you can instead create a credit note for the excess, or accept the payment anyway with a note.
 - When saving fails, the review stays open with everything as you entered it: tap **Try again**, and the payment is still booked only once. After **No answer yet**, tap **Check again**: DesKilo reads the movement and tells you whether the payment is booked.
 - A movement in that paid several invoices, or left a credit, says so: *2 invoices · €150.00 allocated · €0.00 credit*. Tap a mapped movement to see each invoice it paid, also through a credit note, with its amount and what is still due; tap an invoice to open it. **Undo** is a separate button there and asks for a reason.
+- **One payment for several customers.** The payout of a card terminal, for example €245.00, often holds the money of several customers. When the invoices of that day or the day before add up exactly in one way only, the movement proposes them with every name: check them and confirm once. Without a proposal, choose the first invoice and add the others with **Add another invoice**; search by name, number or amount. What is left stays free on the movement: the list says *2 invoices · €235.00 allocated · €10.00 free* and still counts it as to do. Tap it to add the next invoice, or to undo the part of one customer. A movement recorded as the payment of one customer has to be taken back before another customer can use it.
 - One invoice of several is undone alone: tap the movement, then the undo symbol beside the invoice, and say why. That invoice owes the amount again, the other invoices stay paid, and the money is free for another invoice of the same customer: **Allocate remaining**, with the amount, gives it to one. A match that made a credit note is not undone this way.
 - Every decision is undone from the movement, with a reason that stays on record: **Undo** reopens the invoice or the payment out. Undoing a bill paid from a movement leaves the bill paid unless you also switch on **Also reverse the payment of the bill: the bill is open again**.
 - **Take back** reverses a customer's payment by a correction on their account and opens the movement again. A payment already assigned to an invoice is first undone there.
@@ -1335,7 +1411,13 @@ Open **Stock** in the menu, directly below **Purchases & suppliers**. Everything
 - **Places** holds the sites, zones, shelves and bins with their addresses.
 - **Stock settings** keeps every stock parameter on one page: the stock features with their switches, and the stock rules. A stock setting you find elsewhere links here. Each rule is changed by whoever holds its own right (most by **Edit workspace settings**, the count and expiry rules by **Move goods in and out of stock**); a rule you may not change shows its value and says which right changes it.
 
-**When nothing is in stock yet.** Without a place or an item, the page **Stock** offers **Add your first place** and **Add your first item**. With both, it says *Nothing is in stock yet.* and offers two ways to begin. **Enter what is on your shelves** opens a new stock count: choose the item and the place, type how much lies there and record it. Once the count is applied, the goods are in stock. An item kept by lot or with variants comes in with a delivery instead. **New purchase order** orders goods from a supplier. Each button appears only where its feature is on (*Stock counts*, *Order from suppliers*) and your role allows it. The empty tab **Movements** says *Every delivery, transfer, sale and correction of your goods will stand here.*
+**When nothing is in stock yet.** Without a place or an item, the page **Stock** offers **Add your first place** and **Add your first item**. With both, it says *Nothing is in stock yet.* and offers two ways to begin: **Enter what is on your shelves**, for the goods you have already, and **New purchase order**, which orders goods from a supplier. Each button appears only where your role allows it, and the order only where *Order from suppliers* is on. The empty tab **Movements** says *Every delivery, transfer, sale and correction of your goods will stand here.*
+
+**What is on your shelves on the first day.** **Enter what is on your shelves** lists every item that has never moved, one line each. Enter the place, how many there are and what one cost before VAT. Leave the cost empty if nobody knows it: the goods are in stock all the same, and the stock value names them under *Cost unknown*. An item kept by lot, by expiry date or with a tag on each piece asks for that in its line, and each variant has a line of its own. **Confirm** books what you entered; a line that cannot be booked stays and says why. An item you add later offers **Opening stock** under **Items** for as long as it has never moved.
+
+<p><img src="images/user-stock-opening.en.jpg" width="280"></p>
+
+Entering the opening stock takes two rights, **Move goods in and out of stock** and **Approve stock adjustments**. With the first alone, the button opens a new stock count, where *Stock counts* is on: choose the item and the place, type how much lies there and record it. Once the count is applied, the goods are in stock. A count does not ask what they cost, and an item kept by lot or with variants comes in with a delivery instead.
 
 **Moving goods.** On **Transfers**, **Move goods** takes an item from one place to another. Two places of the same site move the goods at once; places of different sites load them onto the way, and they stay on the way, visible on **Transfers**, until the other site receives them. **Receive** on a load takes all or part of it onto a place of the destination site; what you leave out stays on the way. A quantity is exact as you type it, and a request that asks for more than is on hand is refused whole: nothing moves.
 

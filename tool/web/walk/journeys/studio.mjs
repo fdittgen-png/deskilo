@@ -217,7 +217,7 @@ async function bePaid(owner, t) {
   await startOver(owner, t); // the page of the bank does not know the invoices of the desk yet
   await readStatement(owner, t, lines);
   await owner.step('confirms that the four payments settle the four invoices', async (app) => {
-    const confirm = t('bankConfirmReferences', { count: 4 });
+    const confirm = t('bankSureConfirm', { count: 4, total: '€405.00' });
     await app.tap(confirm);
     await app.see(t('bankBatchTitle'));
     await app.tap(confirm); // the question's own button says the same
@@ -251,11 +251,11 @@ export default {
   people: ['owner'],
   async run({ owner, t }) {
     await signIn(owner, t);
-    await createBusiness(owner, t, 'Yoga Lumen', { country: t('countryNameFR') });
+    // It begins as a service business: this is the one journey that changes the kind on the page of the settings.
+    await createBusiness(owner, t, 'Yoga Lumen', { country: 'countryNameFR', kind: 'businessKindDescService' });
     await becomeStudio(owner, t);
-    await switchOn(owner, t, [
-      'featureVatDeclarationsTitle', 'featureBankImportTitle', // the invoices came on with the studio
-    ]);
+    // With the service business came invoices and the VAT return, with the studio its classes and passes.
+    await switchOn(owner, t, ['featureBankImportTitle']);
     await registerForVat(owner, t);
     await openStudio(owner, t);
     await sellPasses(owner, t);

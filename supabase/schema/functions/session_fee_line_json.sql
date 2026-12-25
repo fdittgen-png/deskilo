@@ -11,5 +11,6 @@ AS $function$
            'service_id', l.service_id, 'service_name', (select s.name from public.services s where s.id = l.service_id),
            'day', l.day, 'starts_at', l.starts_at, 'minutes', l.minutes, 'outcome', l.outcome, 'booked', l.booked,
            'attended', l.attended, 'no_shows', l.no_shows, 'late_cancelled', l.late_cancelled, 'basis', l.basis,
-           'rate_minor', l.rate_minor, 'fee_minor', l.fee_minor, 'label', l.label, 'corrects_line_id', l.corrects_line_id);
+           'rate_minor', l.rate_minor, 'fee_minor', l.fee_minor, 'label', l.label, 'corrects_line_id', l.corrects_line_id,
+           'share_points', l.share_points, 'worth_minor', l.worth_minor, 'worth_missing', l.worth_missing);
 $function$

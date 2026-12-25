@@ -10,6 +10,7 @@ Dans ce chapitre :
 - [Les alertes financières](help:user.money.alerts), [les rapports](help:user.money.reports) et [vos conditions négociées](help:user.money.negotiation)
 - [Ouvrir un document](help:user.money.documents.library) de la bibliothèque
 - [Soumettre une dépense](help:user.money.expense) et [l'approuver ou la refuser](help:user.money.expense.approve)
+- [Coûts récurrents](help:user.money.purchases.recurring) : ce que l'entreprise paie régulièrement à ses fournisseurs
 - [Comment les montants sont affichés](help:user.money.amounts) et [vos finances dans tous vos espaces](help:user.money.finances)
 - Pour les administrateurs facturation : [La facturation en un coup d'œil](help:user.money.invoicing)
 
@@ -284,7 +285,7 @@ Vous avez payé quelque chose pour l'espace et vous voulez que l'espace vous rem
 - Vous voyez « Dépense soumise — en attente d'approbation ». La dépense ne compte qu'une fois confirmée.
 - Une fourniture confirmée est mise en rayon comme un service : les membres qui l'utilisent la paient.
 - Dans un espace assujetti à la TVA où **TVA déductible** est activée, choisissez la **TVA sur cette dépense** et la **Part déductible (%)** — 100 % sauf si une partie de la dépense est privée ou sert une activité exonérée. Une fois la dépense approuvée, sa TVA déductible est retranchée sur la déclaration de TVA du mois de l'approbation. Activez **Une immobilisation** pour un équipement que l'espace garde et amortit : sa TVA est déclarée sur sa propre ligne (ligne 19 de la CA3). Une dépense programmée pose la même question une fois, et chaque échéance la reprend.
-- Les coûts récurrents ont leur propre entrée, **Dépenses programmées**, à côté de ce bouton.
+- Ce que vous avancez régulièrement a sa propre entrée, **Dépenses programmées**, à côté de ce bouton. Ce que l'entreprise paie régulièrement à un fournisseur se saisit sous [Coûts récurrents](help:user.money.purchases.recurring).
 
 **Voir aussi:** [Approuver ou refuser une dépense](help:user.money.expense.approve)
 
@@ -416,7 +417,7 @@ Vous avez acheté quelque chose pour l'espace, ou un fournisseur a envoyé une f
 **Bon à savoir**
 
 - Sans le droit de saisir les factures fournisseur, la question est sautée et le formulaire de dépense s'ouvre.
-- Les autres boutons de la page ouvrent **Fournisseurs**, **Achats** (la liste des pièces d'achat), le bail, l'équipement et les salles louées, chacun quand l'espace s'en sert.
+- Les autres boutons de la page ouvrent **Fournisseurs**, **Achats** (la liste des pièces d'achat), les [coûts récurrents](help:user.money.purchases.recurring), le bail, l'équipement et les salles louées, chacun quand l'espace s'en sert.
 - **Achats** liste les factures fournisseur et les justificatifs que les membres ont payés pour l'espace, une pièce chacun. Les onglets sont **Documents** et **À payer**.
 
 **Voir aussi:** [Soumettre une dépense](help:user.money.expense) · [Une facture fournisseur, de la saisie à l'approbation](help:user.money.purchases.bills)
@@ -512,6 +513,8 @@ Vous avez le papier du fournisseur devant vous et vous voulez enregistrer ce qu'
 - **La commande.** Les montants partent de ce que la marchandise acceptée laisse à facturer, factures précédentes déduites ; tant que rien n'est accepté, du total de la commande. Corrigez-les d'après le papier. Les lignes que vous aviez saisies restent à côté de celles de la commande : supprimez ce qui serait compté deux fois. Sous **Comparaison avec la commande**, une ligne qui facture plus que l'accepté propose **Reprendre la quantité acceptée**.
 - **L'échéance** est calculée d'après la date de la facture et le délai de paiement du fournisseur, sinon le délai habituel de l'entreprise. Un jour que vous saisissez vous-même reste.
 - Une entreprise sans TVA ne voit ni taux, ni part, ni total de TVA.
+- **Les jours d'une facture.** Depuis un prélèvement, le formulaire dit quand la banque a payé, par exemple **Payée le 3 janvier 2027, par la banque**. Ce n'est pas encore la date de la facture : saisissez la **Date de la facture**, ou touchez **La facture porte la même date**. Sans sa date, la facture reste un brouillon ; en attendant, vous pouvez noter son arrivée sous **Reçue le**.
+- **Cela revient régulièrement** fait d'une facture un coût récurrent de son fournisseur : voir [Coûts récurrents](help:user.money.purchases.recurring).
 
 **Voir aussi:** [La catégorie d'une facture fournisseur](help:user.money.purchases.category) · [Catégories de dépenses](help:user.money.expense.categories) · [Enregistrer une livraison](help:user.money.purchases.delivery)
 
@@ -555,13 +558,13 @@ Les marchandises d’une commande sont arrivées ; vous voulez dire ce qui est a
 
 - **Des marchandises achetées et rapportées par vous-même** ne demandent pas de commande préalable : sous **Nouvelle commande**, choisissez le fournisseur, les articles et les quantités, puis touchez **Déjà là**. La commande est enregistrée et marquée comme envoyée, sans e-mail, et ce formulaire s’ouvre. Si vous le fermez, la commande attend sa livraison.
 - **Une commande que vous avez déjà passée**, par téléphone ou dans la boutique du fournisseur : terminez le formulaire par **Enregistrer et marquer comme envoyée**. La commande est enregistrée et marquée comme envoyée en une seule étape, sans e-mail, et sa page s’ouvre. Si le marquage échoue, le brouillon est conservé et la page dit pourquoi : touchez-y **Marquer comme envoyée**.
-- Une ligne d’une nouvelle commande commence avec l’unité, le prix et la TVA d’achat de l’article ; pour un fournisseur à l’étranger, vous choisissez la TVA. **Dernier prix payé** montre le prix de la dernière facture. Si vous changez le prix, **Retenir pour ce fournisseur** le garde pour la prochaine commande dès que celle-ci est envoyée.
+- Une ligne d’une nouvelle commande commence avec l’unité, le prix et la TVA d’achat de l’article ; pour un fournisseur à l’étranger, vous choisissez la TVA. **Dernier prix payé** montre le prix de la dernière facture. Si vous changez le prix, **Retenir pour ce fournisseur** le garde pour la prochaine commande dès que celle-ci est envoyée. Une entreprise non assujettie à la TVA ne se voit demander aucun taux : le prix d’une ligne est ce qu’elle paie, taxe comprise.
 - Est accepté ce qui est arrivé, moins ce qui est refusé. Les marchandises refusées n’entrent jamais en stock.
 - **Mettre les marchandises en stock** est activé quand l’entreprise tient en stock un article de la commande. Les marchandises vont à l’emplacement habituel de chaque article, au prix de la commande. Désactivez-le pour n’enregistrer que la livraison.
 - **Emplacement pour toute la livraison** envoie chaque ligne au même emplacement. Avec un seul emplacement, le champ n’apparaît pas.
 - Une commande dans une autre devise n’a pas de coût connu : saisissez le total dans votre devise, ou laissez-le.
 - Si la connexion se coupe pendant l’enregistrement, le formulaire dit que la livraison est peut-être enregistrée. Touchez **Vérifier** : la commande est relue.
-- La page de la commande montre chaque article une fois : ce qui est commandé, reçu, refusé et en stock, son prix et son total hors TVA. Touchez la quantité en stock pour voir où sont allées les marchandises.
+- La page de la commande montre chaque article une fois : ce qui est commandé, reçu, refusé et en stock, son prix et son total hors TVA, ou taxe comprise si l’entreprise n’est pas assujettie à la TVA. Touchez la quantité en stock pour voir où sont allées les marchandises.
 - Un brouillon n’a pas encore de numéro. Il indique le jour où il a été commencé, ses lignes et son total, pour distinguer deux brouillons.
 - Dès que des marchandises sont acceptées et qu’aucune facture ne nomme la commande, **Saisir la facture du fournisseur** ouvre la facture avec le fournisseur et la commande choisis.
 - Une facture enregistrée pour la commande figure sur sa page avec son numéro, son état et son montant, tout comme un avoir. Touchez-la pour l’ouvrir ; **Retour** ramène à la commande. Une facture retirée n’est pas nommée.
@@ -640,6 +643,75 @@ Vous voulez voir ce que l'espace doit encore, et enregistrer ce qui a été pay�
 - Enregistrer un paiement demande **Enregistrer les paiements aux membres** ; une compensation demande **Émettre les factures et rapprocher les paiements**.
 
 **Voir aussi:** [La page Trésorerie](help:user.money.cash)
+
+<!-- anchor: user.money.purchases.recurring -->
+### Coûts récurrents
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+L'entreprise paie régulièrement un fournisseur, pour l'internet ou une assurance, et vous voulez voir ce qui est attendu à chaque fois.
+
+**Étapes**
+
+1. Ouvrez [Achats](app:/money/purchases) et touchez [Coûts récurrents](app:/money/recurring-costs). La liste montre chaque contrat en cours avec son fournisseur, son prix et la prochaine date attendue. **Terminés** montre ceux qui sont finis.
+2. Touchez **Nouveau coût récurrent**. Aucune facture n'est nécessaire.
+3. Choisissez le **Fournisseur**, dites de quoi il s'agit, puis saisissez le **Montant** et le jour du premier paiement.
+4. Réglez la fréquence sous **Tous les**. Sous **Fin**, dites quand cela s'arrête : **Quand vous y mettez fin**, **Après un nombre de fois** ou **À une date**.
+5. Touchez **Programmer**.
+
+**Bon à savoir**
+
+- **Depuis l'endroit où vous êtes.** **Cela revient régulièrement** ouvre le même formulaire avec ce qui y est connu : sur la page d'un fournisseur, dans une facture fournisseur et sur une sortie d'argent de la banque. Une facture approuvée qu'un prélèvement a payée propose **Cela revient chaque mois**.
+- **Un premier jour dans le passé.** Le formulaire dit combien d'échéances passées seront attendues une fois enregistré. Vous rapprochez leurs factures ensuite.
+- **Un fournisseur avec un contrat en cours.** Depuis une facture, un prélèvement ou le fournisseur, DesKilo demande d'abord s'il s'agit de l'une de ses factures. Touchez le contrat pour la rapprocher, par exemple **Rapprocher de Internet, 24,99 €**, ou **Un autre** pour saisir un second contrat.
+- Les loyers ne figurent pas ici : voir [Le bail des locaux](help:user.money.purchases.lease) et [Salles louées](help:user.money.purchases.rented-rooms). Ce que vous avancez vous-même et qui vous est remboursé est autre chose : voir [Dépenses programmées](help:user.money.expenses.schedule).
+- Il faut **Saisir les factures fournisseur**, et **Dépenses programmées** activé dans [Fonctionnalités](help:user.features.switch).
+
+**Voir aussi:** [Rapprocher les factures d'un coût récurrent](help:user.money.purchases.recurring-bills) · [Changer le prix d'un coût récurrent, ou y mettre fin](help:user.money.purchases.recurring-change)
+
+<!-- anchor: user.money.purchases.recurring-bills -->
+### Rapprocher les factures d'un coût récurrent
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Une facture ou un prélèvement est arrivé, et vous voulez qu'il prenne la place de ce que le contrat attendait.
+
+**Étapes**
+
+1. Ouvrez [Coûts récurrents](app:/money/recurring-costs) et touchez le contrat. Sous **Échéances**, chaque échéance est **Attendu**, **En partie rapproché** ou **Rapproché**.
+2. Touchez **Rapprocher une facture** sur une échéance. Choisissez la **Facture** et la **Ligne de la facture**, puis saisissez le **Montant couvert**.
+3. Si seul le prélèvement est là, ouvrez son mouvement dans [Relevés bancaires](app:/money/bank). Sous **Attendu par un contrat**, choisissez l'échéance qu'il paie, puis touchez **Saisir la facture du fournisseur**.
+4. Le formulaire nomme l'échéance. Une fois enregistrée, la facture part en approbation et est rapprochée de cette échéance.
+
+**Bon à savoir**
+
+- Une facture rapprochée remplace ce qui était attendu ; elle n'ajoute jamais un second coût.
+- **Ne pas rapprocher de cette échéance** dans le formulaire en fait une facture comme les autres.
+- Si la facture a été enregistrée sans être rapprochée, DesKilo le dit. Rapprochez-la sur la page du contrat.
+- Une facture qui diffère du prix et un rapprochement erroné se traitent comme pour un loyer : voir [Les échéances de loyer et les factures qui les règlent](help:user.money.purchases.commitments).
+
+**Voir aussi:** [Remplir une facture fournisseur](help:user.money.purchases.bill-form) · [Affecter les mouvements bancaires](help:user.money.bank.lines)
+
+<!-- anchor: user.money.purchases.recurring-change -->
+### Changer le prix d'un coût récurrent, ou y mettre fin
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Le fournisseur facture un nouveau prix, ou le contrat est terminé.
+
+**Étapes**
+
+1. Ouvrez [Coûts récurrents](app:/money/recurring-costs) et touchez le contrat.
+2. Pour un autre prix, touchez **Nouveau prix**. Saisissez le **Montant** et, sous **Valable à partir du**, le premier jour. Le formulaire dit à partir de quelle échéance le prix compte. Touchez **Enregistrer le nouveau prix**.
+3. Pour arrêter le contrat, touchez **Terminer**, choisissez le **Dernier jour** et, si vous le souhaitez, un motif. Touchez de nouveau **Terminer**.
+
+**Bon à savoir**
+
+- Les échéances précédentes gardent leur prix. La page du contrat liste tous les prix sous **Prix**.
+- Une échéance déjà rapprochée d'une facture, ou qui a son propre prix, le garde : choisissez un jour plus tardif pour le nouveau prix.
+- Ce qui est attendu après le dernier jour disparaît. Les échéances rapprochées d'une facture restent.
+
+**Voir aussi:** [Coûts récurrents](help:user.money.purchases.recurring)
 
 <!-- anchor: user.money.purchases.lease -->
 ### Le bail des locaux
@@ -796,7 +868,7 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 **Étapes**
 
 1. Ouvrez [Relevés bancaires](app:/money/bank) et touchez un relevé : ses mouvements sont listés sous **2 · Affecter les mouvements**.
-2. Argent reçu : touchez le mouvement et choisissez la facture qu'il règle. Les plus probables viennent d'abord, chacune avec sa raison : *Montant égal, numéro dans le texte, 2 jours d'écart*. **Vérifier le paiement** s'ouvre et montre, pour chaque facture, ce qui est dû, ce que ce paiement couvre et ce qui reste dû. Vérifiez et touchez le bouton qui nomme le montant, par exemple **Confirmer 150,00 € pour 2 factures**. Si des factures font ensemble exactement le montant reçu, elles sont déjà choisies. **Confirmer 1 rapprochement par référence** confirme d'un coup les mouvements dont la référence nomme une facture pour exactement ce qu'elle doit.
+2. Argent reçu : touchez le mouvement et choisissez la facture qu'il règle. Les plus probables viennent d'abord, chacune avec sa raison : *Montant égal, numéro dans le texte, 2 jours d'écart*. **Vérifier le paiement** s'ouvre et montre, pour chaque facture, ce qui est dû, ce que ce paiement couvre et ce qui reste dû. Vérifiez et touchez le bouton qui nomme le montant, par exemple **Confirmer 150,00 € pour 2 factures**. Si des factures font ensemble exactement le montant reçu, elles sont déjà choisies. Quand DesKilo est sûr de certains mouvements, un bouton les nomme avec leur total, par exemple **Confirmer les 3 rapprochements sûrs · 1 234,00 €**. Sûr veut dire : le texte de la banque nomme une seule facture ouverte, par son numéro ou sa référence, et le montant est exactement ce qu'elle doit encore. La liste s'ouvre avant que rien ne soit écrit ; décochez ce que vous ne voulez pas et confirmez. Un rapprochement qui échoue est nommé avec sa raison, les autres restent faits, et **Réessayer** n'envoie que ce qui reste.
 3. Argent reçu d'un client sans facture pour l'instant : touchez **Pas encore de facture : paiement d'un client**, choisissez le **Client** et touchez **Enregistrer le paiement**. Le mouvement se lit alors comme le paiement de ce client, à affecter dans Factures.
 4. Un paiement de client en attente d'affectation : touchez-le, puis **Ouvrir Factures** pour l'affecter sous **À faire** à une ou plusieurs factures, **Rapprocher d'une facture** pour régler ici une facture, ou **Reprendre** si ce n'est pas l'argent de ce client.
 5. Argent sorti : touchez le mouvement. Choisissez le paiement déjà enregistré comme effectué ou, sous **Factures ouvertes qu'il règle**, la facture du fournisseur. DesKilo montre ce que la facture doit, ce que ce mouvement paie et ce qui reste dû. Touchez le bouton qui nomme le montant, par exemple **Confirmer 300,00 € pour la facture F-2041**. Une facture est suggérée quand l'argent est allé à l'IBAN du fournisseur, ou que le mouvement nomme le fournisseur, et qu'il paie exactement ce qui reste dû.
@@ -809,13 +881,17 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 12. De l'argent revenu : touchez le mouvement entrant. **Un paiement revenu ?** propose les paiements sortis du même compte du même montant, le jour le plus proche d'abord, et vient en premier quand le libellé de la banque indique un prélèvement retourné. Remplissez **Pourquoi il est revenu** et touchez **Confirmer le retour**, ou **Décider autrement** pour passer aux autres choix.
 13. Argent reçu qu'un fournisseur vous rembourse : touchez le mouvement. **Un fournisseur vous rembourse ?** liste ce que vos fournisseurs doivent encore à la suite de leurs avoirs, ceux du payeur d'abord, chacun avec son montant : *Remboursement de Fibre Nord, avoir GS-7*. Touchez celui qui est remboursé et le mouvement est rapproché, ou **Décider autrement** pour passer aux autres choix. Dans une fenêtre large, les mêmes avoirs figurent à côté du mouvement, au-dessus des factures.
 14. Argent sorti pour une facture qui ne peut pas encore être payée : touchez le mouvement. DesKilo nomme la facture de ce fournisseur pour le même montant et dit pourquoi elle attend, par exemple *FN-9, 49,90 €, est bloquée : elle diffère des marchandises acceptées*. Touchez **Ouvrir la facture** pour la lire. Débloquez-la, approuvez-la ou complétez-la dans [Achats](app:/money/purchases), puis confirmez le paiement ici. **Saisir la facture du fournisseur** sert pour une facture que vous n'avez pas encore saisie.
+15. Argent sorti pour une facture juste et payée : enregistrez-la depuis le mouvement avec **Saisir la facture du fournisseur**, ou ouvrez le mouvement depuis lequel elle a été saisie, puis touchez **La facture est juste et payée · 793,43 €**. La facture est approuvée et le mouvement en est rapproché. Le bouton est là quand vous pouvez approuver cette facture et que la facture a sa date, la devise du mouvement et exactement le montant qui en reste. Sinon, DesKilo dit pourquoi, par exemple *La facture est plus élevée de 10,00 €.* ou *En attente de : Marc, pour approuver la facture*. Si quelqu'un modifie la facture entre-temps, rien n'est approuvé et vous voyez la facture telle qu'elle est maintenant.
 
 **Bon à savoir**
 
+- Au-dessus de chaque relevé, une ligne dit s'il est complet : *Début 100,00 € + mouvements 40,00 € = fin 140,00 € · Le compte est juste*. En dessous figure **Fait suite au dernier relevé** ou combien il manque, par exemple *50,00 € manquent entre deux relevés* : importez alors le relevé entre les deux. *5 expliqués sur 6* compte les mouvements qui n'attendent plus personne. L'aperçu dit la même chose avant l'import d'un fichier.
+- Le **Rapport de rapprochement bancaire** commence par cette ligne, puis liste les mouvements sous **Rapprochés**, **Mis de côté** et **Ouverts**, chaque liste avec son total. Ce que le rapport ne peut pas savoir figure une seule fois, à la fin.
 - Pendant la vérification d'un paiement, vous pouvez modifier un montant, retirer une facture ou toucher **Ajouter une autre facture**. **Changer de facture** revient à la liste, **Changer de client** recommence avec un autre client.
 - Un paiement qui couvre moins que la facture laisse le reste dû, sans demander de remarque. Ce qui est payé au-delà des factures reste en avoir du client. Pour une seule facture, vous pouvez aussi créer un avoir pour l'excédent, ou accepter quand même le paiement en le justifiant.
 - Si l'enregistrement échoue, la vérification reste ouverte avec tout ce que vous avez saisi : touchez **Réessayer**, le paiement n'est tout de même enregistré qu'une fois. Après **Pas encore de réponse**, touchez **Vérifier à nouveau** : DesKilo relit le mouvement et dit si le paiement est enregistré.
 - Un encaissement qui a payé plusieurs factures, ou laissé un avoir, l'indique : *2 factures · 150,00 € affectés · 0,00 € en avoir*. Touchez un mouvement affecté pour voir chaque facture qu'il a payée, y compris par un avoir, avec son montant et ce qui reste dû ; touchez une facture pour l'ouvrir. **Annuler le rapprochement** y est un bouton à part et demande une raison.
+- **Un paiement pour plusieurs clients.** Le versement d'un terminal de carte, par exemple 245,00 €, contient souvent l'argent de plusieurs clients. Quand les factures de ce jour ou de la veille donnent le montant exact d'une seule façon, le mouvement les propose avec tous les noms : vérifiez-les et confirmez une fois. Sans proposition, choisissez la première facture et ajoutez les autres avec **Ajouter une autre facture** ; cherchez par nom, numéro ou montant. Ce qui reste est libre sur le mouvement : la liste indique *2 factures · 235,00 € affectés · 10,00 € libres* et le compte toujours comme à faire. Touchez-le pour ajouter la facture suivante ou annuler la part d'un client. Un mouvement enregistré comme paiement d'un client doit être repris avant de servir à un autre.
 - Une facture parmi plusieurs s'annule seule : touchez le mouvement, puis le symbole d'annulation à côté de la facture, et dites pourquoi. Cette facture doit de nouveau le montant, les autres restent payées, et l'argent est libre pour une autre facture du même client : **Affecter les … restants**, avec le montant, le lui affecte. Un rapprochement qui a créé un avoir ne s'annule pas ainsi.
 - Chaque décision s'annule depuis le mouvement, avec une raison qui reste consignée : **Annuler le rapprochement** rouvre la facture ou le paiement sortant. Annuler une facture payée depuis un mouvement la laisse payée, sauf si vous activez aussi **Annuler aussi le paiement de la facture : la facture est de nouveau ouverte**.
 - **Reprendre** annule le paiement d'un client par une correction sur son compte et rouvre le mouvement. Un paiement déjà affecté à une facture s'annule d'abord là-bas.
@@ -1335,7 +1411,13 @@ Ouvrez **Stock** dans le menu, juste sous **Achats et fournisseurs**. Tout ce qu
 - **Emplacements** réunit les sites, zones, étagères et bacs avec leurs adresses.
 - **Réglages du stock** garde tous les paramètres du stock sur une page : les fonctions du stock avec leurs interrupteurs, et les règles du stock. Un réglage du stock trouvé ailleurs renvoie ici. Chaque règle se change avec son propre droit (la plupart avec **Modifier les réglages de l'espace**, les règles de comptage et de péremption avec **Entrer et sortir des marchandises du stock**) ; une règle que vous ne pouvez pas changer montre sa valeur et nomme le droit qui la change.
 
-**Quand rien n’est encore en stock.** Sans emplacement ou sans article, la page **Stock** propose **Ajouter votre premier emplacement** et **Ajouter votre premier article**. Avec les deux, elle dit *Rien n’est encore en stock.* et propose deux façons de commencer. **Saisir ce qui est sur vos étagères** ouvre un nouveau comptage de stock : choisissez l’article et l’emplacement, saisissez la quantité qui s’y trouve et enregistrez-la. Une fois le comptage appliqué, les marchandises sont en stock. Un article suivi par lot ou avec des variantes entre plutôt par une livraison. **Nouveau bon de commande** commande des marchandises à un fournisseur. Chaque bouton n’apparaît que là où sa fonction est activée (*Inventaires de stock*, *Commander auprès des fournisseurs*) et où votre rôle le permet. L’onglet vide **Mouvements** dit *Chaque livraison, transfert, vente et correction de vos marchandises apparaîtra ici.*
+**Quand rien n’est encore en stock.** Sans emplacement ou sans article, la page **Stock** propose **Ajouter votre premier emplacement** et **Ajouter votre premier article**. Avec les deux, elle dit *Rien n’est encore en stock.* et propose deux façons de commencer : **Saisir ce qui est sur vos étagères**, pour les marchandises que vous avez déjà, et **Nouveau bon de commande**, pour en commander à un fournisseur. Chaque bouton n’apparaît que si votre rôle le permet, et la commande seulement là où *Commander auprès des fournisseurs* est activé. L’onglet vide **Mouvements** dit *Chaque livraison, transfert, vente et correction de vos marchandises apparaîtra ici.*
+
+**Ce qui est sur vos étagères le premier jour.** **Saisir ce qui est sur vos étagères** affiche chaque article qui n’a jamais bougé, une ligne pour chacun. Saisissez l’emplacement, la quantité et ce qu’une unité a coûté hors TVA. Laissez le coût vide si personne ne le connaît : les marchandises sont en stock malgré tout, et la valeur du stock les nomme sous *Coût inconnu*. Un article suivi par lot, par date de péremption ou avec une puce sur chaque pièce le demande dans sa ligne, et chaque variante a sa propre ligne. **Confirmer** enregistre ce que vous avez saisi ; une ligne qui ne peut pas être enregistrée reste affichée et dit pourquoi. Un article ajouté plus tard propose **Stock d'ouverture** sous **Articles** tant qu’il n’a jamais bougé.
+
+<p><img src="images/user-stock-opening.fr.jpg" width="280"></p>
+
+Saisir le stock d’ouverture demande deux droits, **Entrer et sortir des marchandises du stock** et **Approuver les ajustements de stock**. Avec le premier seul, le bouton ouvre un nouveau comptage de stock, là où *Inventaires de stock* est activé : choisissez l’article et l’emplacement, saisissez la quantité qui s’y trouve et enregistrez-la. Une fois le comptage appliqué, les marchandises sont en stock. Un comptage ne demande pas ce qu’elles ont coûté, et un article suivi par lot ou avec des variantes entre plutôt par une livraison.
 
 **Déplacer des marchandises.** Sur **Transferts**, **Déplacer des marchandises** prend un article d'un emplacement pour le mettre sur un autre. Deux emplacements d'un même site déplacent les marchandises immédiatement ; des emplacements de sites différents les chargent « en route », et elles y restent, visibles sur **Transferts**, jusqu'à leur réception par l'autre site. **Réceptionner** sur un chargement en prend tout ou partie sur un emplacement du site de destination ; ce que vous laissez de côté reste en route. Une quantité est exacte telle que vous la saisissez, et une demande de plus que le stock disponible est refusée en entier : rien ne bouge.
 

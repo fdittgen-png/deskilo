@@ -24,8 +24,9 @@ String? liveDecisionText(AppLocalizations l10n, OwnDecisionRule? rule, DecisionW
   return who.isEmpty ? null : l10n.testSideLiveDecides(who);
 }
 
-/// Why a decision on one's own was refused, with who can take it when the server names somebody.
-String ownDecisionRefusedText(AppLocalizations l10n, DecisionWaits waits) {
-  final who = decisionPeople(l10n, waits);
+/// Why a decision on one's own was refused, with who can take it when the server names somebody. While the app is filmed
+/// ([filming]) the people are named as on the page the refusal stands on.
+String ownDecisionRefusedText(AppLocalizations l10n, DecisionWaits waits, {required bool filming}) {
+  final who = decisionPeople(l10n, waits, filming: filming);
   return who.isEmpty ? l10n.refusalDecideOwn : l10n.refusalDecideOwnWho(who);
 }

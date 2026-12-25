@@ -105,9 +105,11 @@ const _eurHolders = {
   'lib/features/money/domain/fr_ereporting.dart':
       'the French e-reporting flow is euro-denominated; production passes the '
           "workspace's currency",
+  'lib/features/money/domain/french_platform.dart':
+      'the prices SUPER PDP publishes, in euro whatever the currency of the business that reads them',
 };
 
-const _eurCeiling = 6; // 60 -> 11 -> 7 -> 6 (#3429: the Italian stamp-duty rule, euro only, is the Italian add-on's now) (#3184: FEC, DATEV and the accountant CSV left the file-format list; the one euro-format constant remains) (#2488: display fallbacks read the registry default currency, exports and payments refuse without a workspace currency, the audit trail uses the workspace's; the 11 left are classified in _allowed)
+const _eurCeiling = 7; // 6 -> 7: the prices SUPER PDP publishes are in euro, whatever the currency of the business that reads them; 60 -> 11 -> 7 -> 6 (#3429: the Italian stamp-duty rule, euro only, is the Italian add-on's now) (#3184: FEC, DATEV and the accountant CSV left the file-format list; the one euro-format constant remains) (#2488: display fallbacks read the registry default currency, exports and payments refuse without a workspace currency, the audit trail uses the workspace's; the 11 left are classified in _allowed)
 
 int _count(String file, String pattern) {
   final f = File(file);

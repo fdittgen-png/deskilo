@@ -246,7 +246,7 @@ Un livello è un passo dentro un processo; un'aggiunta è una capacità che si a
 
 **Destinatari:** Proprietario
 
-Gestisce una manciata di scrivanie o di sale che le persone prenotano, e per ora nient’altro. Crei lo spazio con **Spazio vuoto** oppure con il modello «A tiny space» sotto **Partire da**: due piani, quattro scrivanie e otto posti, abbastanza per prenotare, scansionare ed esplorare.
+Gestisce una manciata di scrivanie o di sale che le persone prenotano, e per ora nient’altro. Crei lo spazio e, sotto **La Sua planimetria**, tenga **Pianta vuota** oppure scelga «Un piccolo spazio»: due piani, quattro scrivanie e otto posti, abbastanza per prenotare, scansionare ed esplorare.
 
 Il modello non imposta alcuna funzionalità, quindi lo spazio ha esattamente le 45 funzionalità Essenziali descritte in [Essenziale e Piattaforma](help:setup.features.tiers). Nulla è attivato oltre a questo. Per questo profilo, lasci stare il resto:
 
@@ -568,7 +568,7 @@ Vuole un unico punto che dica, per le funzionalità principali, che cosa ricevon
 | **Registratore di attività** | Registrare e riprodurre i passaggi di un’attività. | | Nessuno |
 | **Notifiche push** | Conferme in sospeso sul telefono. | Il servizio push dell’installazione | Operatore |
 | **Integrazione WhatsApp** | Una chat con un membro con un tocco, il link del gruppo. | **Elenco dei membri** | Proprietario |
-| **Recapito delle fatture al cliente** | Invio alla piattaforma del cliente (Beta). | **Fatture**, un account | Amministratore fatturazione |
+| **Recapito delle fatture al cliente** | Invio alla piattaforma del cliente e ricezione delle fatture elettroniche dei Suoi fornitori (Beta). | **Fatture**, un account | Amministratore fatturazione |
 | **Interfaccia MCP** | Si può collegare un assistente. | Un’autorizzazione per persona, approvata dall’installazione | Proprietario, poi Operatore |
 
 **Da sapere**

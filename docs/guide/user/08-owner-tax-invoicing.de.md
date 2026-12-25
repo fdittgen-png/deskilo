@@ -24,10 +24,9 @@ Sie möchten wissen, bevor Sie sich darauf verlassen, welche Rechnungen DesKilo 
 
 | Situation | In der App | Außerhalb der App |
 |---|---|---|
-| Ein Space in der Europäischen Union, im Vereinigten Königreich, in der Schweiz oder in Kanada, umsatzsteuerpflichtig oder außerhalb des Anwendungsbereichs der Umsatzsteuer | Rechnungen ausgestellt, nummeriert, versendet und verfolgt | — |
+| Ein Space in der Europäischen Union, im Vereinigten Königreich, in der Schweiz oder in Kanada, ob er Umsatzsteuer berechnet oder nicht | Rechnungen ausgestellt, nummeriert, versendet und verfolgt | — |
 | Ein Platz, ein Büro oder ein Raum, für jeden Kunden, auch im Ausland | Mit Ihrer Umsatzsteuer ausgestellt: Ort der Leistung ist das Gebäude | — |
 | Ein Space in einem anderen Land | Buchungen, Abrechnungen und Zahlungen | Die Rechnungen, mit Ihrer Steuerberatung |
-| Das steuerbefreite Regime | — | Die Rechnungen, mit Ihrer Steuerberatung |
 | Reverse-Charge, Ausfuhr, befreiter Käufer | Beim Mitglied erfasst | Die Rechnungen, mit Ihrer Steuerberatung |
 | E-Rechnung | Die Datei nach EN 16931, an die von Ihnen eingerichtete Plattform übermittelt | Die Wahl der Plattform und was das nationale Verfahren von Ihnen verlangt |
 | Buchhaltung | Exporte, aus Rechnungen und Zahlungen neu aufgebaut | Das Hauptbuch, der Abschluss und die Bücher |
@@ -442,7 +441,7 @@ Ihre Umsatzsteuer-Identifikationsnummer erscheint auf Ihren Rechnungen und E-Rec
 
 **Gut zu wissen**
 
-- Das Feld erscheint bei den Regimen „steuerfrei“ und „steuerpflichtig“. Außerhalb der Umsatzsteuer wird es durch die Registernummer ersetzt.
+- Das Feld steht neben der Registernummer, gleich was Sie zur Umsatzsteuer antworten. Außerhalb der Umsatzsteuer weist die Registernummer Sie aus.
 - Ihre Mitglieder haben in ihren Einstellungen eine eigene Umsatzsteuer-ID für ihre Dokumente.
 
 **Siehe auch:** [Registernummer](help:user.money.legal.legal-id)
@@ -459,13 +458,14 @@ Wenn keine Umsatzsteuer berechnet wird, verlangt das Gesetz meist, dass der Grun
 **Schritte**
 
 1. Öffnen Sie [Rechtliche Identität & E-Rechnung](app:/legal-identity).
-2. Geben Sie die Rechtsgrundlage bei **Grund der Steuerbefreiung** ein, zum Beispiel „Kein Ausweis von Umsatzsteuer, da Kleinunternehmer gemäß § 19 UStG“.
-3. Tippen Sie auf **Speichern**.
+2. Lesen Sie unter **Berechnen Sie Umsatzsteuer?** den Satz, den Ihre Rechnungen drucken. Die App nimmt ihn aus Ihrer Antwort und Ihrem Land.
+3. Für einen anderen Grund tippen Sie auf **Anderen Text verwenden** und geben ihn bei **Grund der Steuerbefreiung** ein.
+4. Tippen Sie auf **Speichern**.
 
 **Gut zu wissen**
 
-- Die App kann nicht wissen, welche Grundlage für Sie gilt. Lassen Sie sich den genauen Wortlaut von Ihrer Buchhaltung geben.
-- Der Wortlaut wird auf der Rechnung gedruckt. Zurzeit stellt die App unter dem Regime „steuerfrei“ keine Rechnungen selbst aus: Sie werden außerhalb der App mit Ihrer Buchhaltung ausgestellt.
+- Die App schlägt den üblichen Satz vor. Ihre Steuerberatung bestätigt, dass er für Sie gilt.
+- Der Satz steht auf jeder Rechnung ohne Umsatzsteuer, auch auf denen eines kleinen Unternehmens. Die App stellt diese Rechnungen selbst aus.
 
 **Siehe auch:** [Steuerregime](help:user.money.vat.regime)
 
@@ -480,13 +480,13 @@ Wenn Sie außerhalb der Umsatzsteuer stehen, identifiziert Sie Ihre Registernumm
 
 **Schritte**
 
-1. Stellen Sie das **Steuerregime** auf **Nicht der Umsatzsteuer unterliegend**.
+1. Wählen Sie unter **Berechnen Sie Umsatzsteuer?** **Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)**.
 2. Geben Sie die Nummer bei der **Registernummer** ein.
 3. Tippen Sie auf **Speichern**.
 
 **Gut zu wissen**
 
-- Bei den anderen Regimen wird dieses Feld durch die Umsatzsteuer-ID ersetzt.
+- Das Feld steht neben der Umsatzsteuer-ID, gleich was Sie zur Umsatzsteuer antworten.
 - Ein Verein nutzt meist seine Eintragung (zum Beispiel RNA oder SIRET, falls vergeben).
 
 **Siehe auch:** [Handelsregister](help:user.money.legal.registration)
@@ -691,7 +691,7 @@ Sie sagen DesKilo, wohin es Ihre Rechnungen als maschinenlesbare Dateien senden 
 - Die Datei zu übermitteln ist der zweite von drei Schritten: siehe [Was die App ausstellt und was bei Ihrer Steuerberatung bleibt](help:user.invoicing.scope).
 - In Italien, Spanien, Polen und Rumänien wird keine echte Rechnung ausgestellt, bevor der Betreiber der Installation die Produktivzulassung der nationalen Plattform (in Italien das SdI) erfasst hat: ihre Referenz und ihren Tag, unter **Nationale E-Rechnungskanäle** auf seiner Seite **Meine Bereiche**. Prüfen Sie zuerst die Verbindung: **Testdokument senden** im Schritt E-Rechnung des Einrichtungsleitfadens: Die Proforma des laufenden Monats eines Mitglieds geht mit einer Testnummer an die Testumgebung der Plattform, mit deren Test-Zugangsdaten. Nichts wird ausgestellt, nummeriert oder gebucht. Sobald die Plattform es annimmt, sagt der Schritt, dass der Test angenommen ist; die echte Ausstellung öffnet er nicht. Neue Zugangsdaten oder eine andere Identität des Verkäufers verlangen einen neuen Test und eine neue Erfassung. Ein Bereich, der schon auf einen Test hin ausstellte, stellt weiter aus, bis der Betreiber seine Zulassung erfasst.
 
-**Siehe auch:** [Eine E-Rechnung senden](help:user.money.einvoice.send) · [Rechtliche Identität](help:user.money.legal.identity)
+**Siehe auch:** [Eine E-Rechnung senden](help:user.money.einvoice.send) · [E-Rechnungen Ihrer Lieferanten empfangen](help:user.money.einvoice.receive) · [Rechtliche Identität](help:user.money.legal.identity)
 
 <!-- anchor: user.money.einvoice.endpoint -->
 ### Upload-URL
@@ -863,6 +863,52 @@ Sie möchten eine ausgestellte Rechnung in ihrer maschinenlesbaren Form übergeb
 - Geht die Antwort der Plattform verloren, nachdem das Dokument möglicherweise gesendet wurde, zeigt die Rechnung **Ergebnis unbekannt** und **Senden** wird nicht mehr angeboten. Prüfen Sie den Eintrag der Plattform, tippen Sie dann auf **Festhalten, was passiert ist** und geben Sie an, was Sie gefunden haben, woher Sie sicher sind und was Sie geprüft haben. Wer Rechnungen ausstellen darf, kann das einmal tun; dabei wird nichts gesendet.
 
 **Siehe auch:** [Die E-Rechnungs-Plattform](help:user.money.einvoice.overview) · [Der Bildschirm Rechnungsstellung](help:user.invoicing.hub)
+
+<!-- anchor: user.money.einvoice.receive -->
+### E-Rechnungen Ihrer Lieferanten empfangen
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Sie verbinden Ihre französische Plattform einmal. Danach kommen die elektronischen Rechnungen Ihrer Lieferanten von selbst in DesKilo an.
+
+**Schritte**
+
+1. Öffnen Sie die [E-Rechnungs-Plattform](app:/einvoice-config) und wählen Sie unter **Kanal** die **Französische zugelassene Plattform (PA)**.
+2. Wählen Sie unter **Französische Plattform** SUPER PDP und geben Sie **Client-ID** und **Client-Geheimnis** aus Ihrem Konto dort ein. **Konto bei SUPER PDP eröffnen** führt Sie auf deren Seite. Bei **Eine andere Plattform mit der Standardschnittstelle** geben Sie auch deren Adressen ein.
+3. Tippen Sie auf **Speichern** und dann auf **Verbindung prüfen**. Sie lesen, welchem Unternehmen das Konto gehört und ob es ein echtes Konto oder ein Testkonto ist.
+4. Sehen Sie nach **Rechnungen von Lieferanten empfangen**. Die erste gute Prüfung Ihres eigenen echten Kontos schaltet es ein. Bei einem Testkonto schalten Sie es selbst ein.
+
+**Gut zu wissen**
+
+- Solange es eingeschaltet ist, fragt DesKilo die Plattform jede Stunde nach neuen Rechnungen. Unter dem Schalter lesen Sie, wann zuletzt gefragt wurde und was gegebenenfalls schiefging.
+- Schalten Sie den Schalter aus, bleibt er aus: Eine spätere Prüfung schaltet ihn nicht wieder ein. Auf der Testseite eines Unternehmens ist er aus, bis Sie ihn dort einschalten.
+- Sagt die Prüfung, dass die Unternehmensnummer nicht Ihre ist, nehmen Sie das Konto Ihres eigenen Unternehmens oder berichtigen Sie die Nummer in Ihrer rechtlichen Identität.
+- Der Empfang funktioniert, sobald der Server Ihres Unternehmens diese Funktion hat; bis dahin sagt die Prüfung, dass die Verbindung noch nicht geprüft werden kann. **E-Rechnungszustellung an Kunden** muss eingeschaltet sein, und nur wer die Berechtigung **Integrationen verwalten** hat, kann die Plattform verbinden.
+
+**Siehe auch:** [Empfangene E-Rechnungen](help:user.money.einvoice.received) · [Die E-Rechnungs-Plattform](help:user.money.einvoice.overview)
+
+<!-- anchor: user.money.einvoice.received -->
+### Empfangene E-Rechnungen
+
+**Zielgruppe:** Inhaber · Abrechnungsadministrator:in
+
+Sie finden die elektronischen Rechnungen Ihrer Lieferanten an einem Ort und entscheiden über jede.
+
+**Schritte**
+
+1. Öffnen Sie **Empfangene E-Rechnungen** über [Buchhaltung & MwSt](app:/money/accounting) oder tippen Sie in **Was auf Sie wartet** auf die Zeile zu den E-Rechnungen der Lieferanten. Kümmern Sie sich auch um die Verbindungen, heißt die Seite **E-Rechnungs-Plattform** und die Rechnungen stehen unter den Einstellungen.
+2. Sehen Sie unter **Lieferantenrechnungen** nach. Was Ihre Plattform übergeben hat, wird beim Öffnen der Seite gelesen und steht dort als **Zu entscheiden**. Genehmigt oder bezahlt wird dadurch nichts.
+3. Tippen Sie auf **Einer Ausgabe zuordnen**, wenn die Ausgabe schon eingereicht ist, oder auf **Ablehnen** und nennen Sie einen Grund.
+4. Sehen Sie auch unter **Von Ihrer Plattform angekommen** nach: Was dort steht, ist noch nicht unter Ihren Rechnungen, und der Grund steht dabei. Tippen Sie auf **Datei speichern**, um es anzusehen, und auf **Trotzdem ablegen**, wenn die Rechnung doch für Sie ist.
+
+**Gut zu wissen**
+
+- Eine Rechnung an ein anderes Unternehmen wird beiseitegelegt, ebenso eine, die schon da ist: derselbe Lieferant, dieselbe Nummer. Sie wartet dort, bis jemand entscheidet.
+- Eine Datei, die sich nicht lesen lässt, bleibt mit ihrem Grund dort: ein PDF ohne Rechnungsdaten, eine beschädigte Datei, Summen, die nicht stimmen. Speichern Sie die Datei und geben Sie die Rechnung von Hand ein.
+- Ihr Lieferant erfährt nicht durch DesKilo, dass Sie eine Rechnung abgelehnt haben. Lehnen Sie sie auch auf Ihrer Plattform ab.
+- Wer die Finanzen sieht, kann diese Seite lesen, ohne sich um die Verbindungen zu kümmern. Zum Ablegen, Zuordnen und Ablehnen braucht es auch die Berechtigung **Ausgaben genehmigen**: Was angekommen ist, wartet, bis jemand mit beiden die Seite öffnet.
+
+**Siehe auch:** [E-Rechnungen Ihrer Lieferanten empfangen](help:user.money.einvoice.receive) · [Die E-Rechnungs-Plattform](help:user.money.einvoice.overview)
 
 <!-- anchor: user.money.reports.invoice-template -->
 ### Die PDF-Vorlage der Rechnung

@@ -12,6 +12,7 @@ import '../../features/money/domain/einvoice_inbox.dart';
 import '../../features/money/providers/accounting_connection_providers.dart';
 import '../../features/money/providers/bank_statement_providers.dart'
     show bankStatementsProvider;
+import '../../features/money/providers/einvoice_arrival_providers.dart';
 import '../../features/money/providers/einvoice_inbox_providers.dart';
 import '../../features/money/providers/purchase_approval_provider.dart';
 import '../../features/money/providers/settlement_review_providers.dart';
@@ -98,14 +99,14 @@ final _settlementReviewsAttention = AttentionSource(
   },
 );
 
-/// The supplier e-invoices received and not yet matched or rejected, as the
-/// inbox of the e-invoicing settings shows them. The screen sits behind
-/// invoicing as well, so without it the line is not offered.
+/// The supplier e-invoices received and not yet matched or rejected, and those that arrived and are not in the inbox yet:
+/// waiting, or set aside. Counted for whoever can act on them, who approves expenses and sees the finances. The page
+/// sits behind invoicing as well, so without it the line is not offered.
 final _eInvoiceInboxAttention = AttentionSource(
   id: 'eInvoiceInbox',
   feature: WorkspaceFeature.einvoiceCustomerDelivery,
-  permissions: const {WorkspacePermission.manageIntegrations},
-  reads: [eInvoiceInboxProvider],
+  permissions: const {WorkspacePermission.approveExpenses, WorkspacePermission.viewFinances},
+  reads: [eInvoiceInboxProvider, eInvoiceDeliveriesProvider],
   lines: (ref) async {
     if (!ref
         .watch(enabledFeaturesSyncProvider)
@@ -115,8 +116,10 @@ final _eInvoiceInboxAttention = AttentionSource(
     final id = await currentWorkspaceId(ref);
     if (id == null) return const [];
     final inbox = await ref.watch(eInvoiceInboxProvider(id).future);
+    final arrived = await ref.watch(eInvoiceDeliveriesProvider(id).future);
     return _one(
-      inbox.where((d) => d.status == InboxStatus.received).length,
+      inbox.where((d) => d.status == InboxStatus.received).length +
+          arrived.where((d) => d.state == DeliveryState.waiting || d.state == DeliveryState.setAside).length,
       kind: AttentionKind.money,
       subject: 'eInvoiceInbox',
       action: AttentionAction.reviewEInvoices,

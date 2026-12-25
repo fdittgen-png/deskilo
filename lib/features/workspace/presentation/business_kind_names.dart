@@ -16,6 +16,7 @@ String? businessKindLabel(AppLocalizations l10n, String code) => switch (KnownBu
   KnownBusinessKind.freelancer => l10n.businessKindNameFreelancer,
   KnownBusinessKind.shop => l10n.businessKindNameShop,
   KnownBusinessKind.service => l10n.businessKindNameService,
+  KnownBusinessKind.association => l10n.businessKindNameAssociation,
   null => null,
 };
 
@@ -35,6 +36,7 @@ String? businessKindChipLabel(AppLocalizations l10n, String code) =>
       KnownBusinessKind.freelancer => l10n.discoveryKindFreelancers,
       KnownBusinessKind.shop => l10n.discoveryKindShops,
       KnownBusinessKind.service => l10n.discoveryKindServices,
+      KnownBusinessKind.association => l10n.discoveryKindAssociations,
       null => null,
     };
 

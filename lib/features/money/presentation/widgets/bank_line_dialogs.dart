@@ -69,7 +69,11 @@ class BankUndoAsk {
     this.link,
     this.several,
     this.part,
+    this.ofSpread = false,
   });
+
+  /// The [part] is of a movement several customers share: its money is then free for any of them.
+  final bool ofSpread;
 
   /// Money in: the words are those of a match, not of a reconciliation.
   final bool ofMatch;
@@ -153,7 +157,7 @@ class _BankUndoDialogState extends State<_BankUndoDialog> {
   ({String title, String body, String confirm}) _words(AppLocalizations l10n) => switch (widget.ask) {
     BankUndoAsk(part: (:final number, :final amount)) => (
       title: l10n.bankUndoPartTitle(amount, number),
-      body: l10n.bankUndoPartBody,
+      body: widget.ask.ofSpread ? l10n.bankSpreadUndoBody : l10n.bankUndoPartBody,
       confirm: l10n.bankUnmatchConfirm,
     ),
     BankUndoAsk(link: BankLinkUndo.detach) => (

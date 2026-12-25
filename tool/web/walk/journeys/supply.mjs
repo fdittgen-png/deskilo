@@ -6,7 +6,7 @@
 import { fixedWords } from '../guard.mjs';
 import {
   addCustomer, addItem, addSupplier, createBusiness, creditInvoice, invoiceNumber, MORE, open, priceBeforeVat, registerForVat,
-  signIn, switchOn, typeCredit, typeItem,
+  signIn, typeCredit, typeItem,
 } from '../ways.mjs';
 
 const CUSTOMER = 'Coworking Rivoli';
@@ -54,8 +54,7 @@ async function credit(seller, t, { text, quantity, credited, owed }) {
 
 /** The goods, their customer and what lies on the shelves before the first sale. */
 async function openShop(seller, t) {
-  await switchOn(seller, t, ['featureCustomerQuotesTitle', 'featureSalesOrdersTitle', 'featureGoodsDeliveryTitle',
-    'featureStockCountsTitle', 'featureInvoiceCreditNotesTitle', 'featureVatManagementTitle']);
+  // With the shop came its stock and its counts, invoices, credit notes and VAT; with two answers quotes, orders, delivery.
   await registerForVat(seller, t);
   await addCustomer(seller, t, {
     name: CUSTOMER, street: '5 rue de Rivoli', postalCode: '75004', city: 'Paris', vatId: 'FR96552100554',
@@ -177,7 +176,7 @@ async function invoicePantry(seller, t) {
 
 /** The customer types the invoice as a supplier's bill, sends it for approval and, being alone, approves it. */
 async function recordBill(buyer, t) {
-  await switchOn(buyer, t, ['featurePurchasesTitle', 'featureSupplyExpensesTitle']);
+  // With the service business came its purchases.
   await addSupplier(buyer, t, 'Atelier Boismont');
   const typeBill = async (app) => {
     await open(app, [t('navPurchasesGroup')], t('hubPurchasesTitle'));
@@ -216,7 +215,10 @@ export default {
   people: ['seller', 'buyer'],
   async run({ seller, buyer, t }) {
     await signIn(seller, t);
-    await createBusiness(seller, t, 'Atelier Boismont', { country: t('countryNameFR') });
+    await createBusiness(seller, t, 'Atelier Boismont', {
+      country: 'countryNameFR', kind: 'businessKindDescShop',
+      answers: { 'setupQuestionMakesQuotes': true, 'setupQuestionTakesOrders': true, 'setupQuestionSellsAtCounter': false },
+    });
     await openShop(seller, t);
     await sell(seller, t);
     const returned = { text: GOODS[0].name, quantity: '2', credited: CREDIT, owed: OWED };
@@ -231,7 +233,7 @@ export default {
     });
     await credit(seller, t, returned);
     await signIn(buyer, t);
-    await createBusiness(buyer, t, CUSTOMER, { country: t('countryNameFR') });
+    await createBusiness(buyer, t, CUSTOMER, { country: 'countryNameFR', kind: 'businessKindDescService' });
     await recordBill(buyer, t);
     await invoicePantry(seller, t);
     await credit(seller, t, { text: PANTRY[0].text, quantity: '5', credited: PANTRY_CREDIT, owed: PANTRY_OWED });

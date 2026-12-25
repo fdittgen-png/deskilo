@@ -18,11 +18,27 @@ import '../../features/events/providers/event_providers.dart';
 import '../../features/money/domain/fee_band.dart';
 import '../../features/money/presentation/vat_price_label.dart';
 import '../../features/money/providers/money_providers.dart';
+import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../../l10n/app_localizations.dart';
 
+/// Whether a new person is asked for their first plan: where places are booked,
+/// and in a business without places that has one fee for everybody.
+final asksFirstPlanProvider = Provider.autoDispose<bool>((ref) {
+  if (ref
+      .watch(enabledFeaturesSyncProvider)
+      .contains(WorkspaceFeature.placeBooking)) {
+    return true;
+  }
+  return switch (ref.watch(feeBandsProvider)) {
+    AsyncData(value: [final only]) => only.feeCents > 0,
+    _ => false,
+  };
+});
+
 /// The choice "Plan": no plan first, then the levels the business offers, each
-/// with what it costs a month.
+/// with what it costs a month. With one fee for everybody the choice reads the
+/// fee alone, unless the shares still differ in the places they give.
 class FirstPlanField extends ConsumerWidget {
   const FirstPlanField({super.key, required this.share, required this.onChanged});
 
@@ -47,6 +63,18 @@ class FirstPlanField extends ConsumerWidget {
       AsyncData(:final value) => value,
       _ => const <FeeBand>[],
     };
+    final oneFee = bands.length == 1;
+    final places = ref
+        .watch(enabledFeaturesSyncProvider)
+        .contains(WorkspaceFeature.placeBooking);
+    // Without places every share costs and gives the same: one choice is left,
+    // the full one.
+    final offered = [
+      for (final level in levels)
+        if (level > 0 &&
+            (places || !oneFee || level == levels.last || level == share))
+          level,
+    ];
     final rates = switch (ref.watch(vatRatesProvider)) {
       AsyncData(:final value) => value,
       _ => const <VatRate>[],
@@ -67,19 +95,18 @@ class FirstPlanField extends ConsumerWidget {
         value: share,
         items: [
           (0, l10n.planNone),
-          for (final level in levels)
-            if (level > 0)
-              (
+          for (final level in offered)
+            (
+              level,
+              _level(
+                l10n,
+                format,
                 level,
-                _level(
-                  l10n,
-                  format,
-                  level,
-                  currency: workspace?.currencyCode,
-                  bands: bands,
-                  withVat: vat != null,
-                ),
+                money: (currency: workspace?.currencyCode, withVat: vat != null),
+                bands: bands,
+                feeOnly: oneFee && offered.length == 1,
               ),
+            ),
         ],
         itemKey: (level) => ValueKey('managed-plan-$level'),
         onChanged: (level) => onChanged(level ?? 0),
@@ -87,19 +114,24 @@ class FirstPlanField extends ConsumerWidget {
     );
   }
 
-  /// [level] with its monthly price; the share alone while no fee is known.
+  /// [level] with its monthly price, or with [feeOnly] that price alone; the
+  /// share alone while no fee is known.
   String _level(
     AppLocalizations l10n,
     AppFormat format,
     int level, {
-    required String? currency,
+    required ({String? currency, bool withVat}) money,
     required List<FeeBand> bands,
-    required bool withVat,
+    required bool feeOnly,
   }) {
+    final (:currency, :withVat) = money;
     final share = format.ratePercent(level);
     final band = feeBandFor(bands, level);
     if (band == null || currency == null) return share;
     final amount = format.moneyIn(currency).formatMinor(band.feeCents);
+    if (feeOnly) {
+      return withVat ? l10n.firstPlanFeeVat(amount) : l10n.firstPlanFee(amount);
+    }
     return withVat
         ? l10n.planLevelMonthVat(share, amount)
         : l10n.planLevelMonth(share, amount);

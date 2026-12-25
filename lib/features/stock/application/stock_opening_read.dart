@@ -35,9 +35,12 @@ final stockOpeningProvider = FutureProvider.autoDispose.family<StockOpeningData,
   final config = ref.watch(stockConfigCommandsProvider);
   final groups = ref.watch(stockTagsProvider) ? ref.watch(itemGroupsProvider) : null;
   final reads = StockReads(config, groups: groups);
-  final named = ref.watch(stockQueriesProvider).items(workspaceId);
+  // The three lists are read side by side. When two of them fail, the first await tells its failure and nobody comes to
+  // await the other one: `ignore` keeps that from being an error without a listener.
+  final named = ref.watch(stockQueriesProvider).items(workspaceId)..ignore();
+  final untouched = ref.watch(stockOperationsProvider).neverMoved(workspaceId)..ignore();
   final all = await config.places(workspaceId);
-  final never = await ref.watch(stockOperationsProvider).neverMoved(workspaceId);
+  final never = await untouched;
   final names = {for (final i in await named) i.id: i};
   final ids = {for (final n in never) n.itemId}.toList();
   final kept = <String, ({StockItemConfig config, bool perPiece})>{};
@@ -72,7 +75,7 @@ final stockOpeningProvider = FutureProvider.autoDispose.family<StockOpeningData,
     ]..sort((a, b) => a.code.compareTo(b.code)),
     openingPlaceId: all.where((p) => p.placePart == StockPlacePart.opening).firstOrNull?.id,
   );
-}, retry: (_, _) => null);
+}, name: 'stockOpeningProvider', retry: (_, _) => null);
 
 /// The line of [never], from its settings, its name and the homes that were read.
 StockOpeningItem _itemOf(

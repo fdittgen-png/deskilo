@@ -120,9 +120,8 @@ void main() {
       await tapBill(tester, 'purchase-submit');
       expect(find.byType(PurchaseBillDateMissing), findsOneWidget);
       await tapBill(tester, 'purchase-date-missing-edit');
-      await tapBill(tester, 'purchase-save');
-      expect(billField('purchase-problem-invoiceDate'), findsOneWidget);
-      expect(purchases.sent, isEmpty);
+      // the draft may stay without its date, and the form says what that means
+      expect(billField('purchase-bill-undated'), findsOneWidget);
       await tester.enterText(find.descendant(of: billField('purchase-invoice-date'), matching: find.byType(EditableText)), '12/20/2026');
       await tester.pumpAndSettle();
       await tapBill(tester, 'purchase-save');

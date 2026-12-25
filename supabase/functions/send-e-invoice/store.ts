@@ -9,6 +9,7 @@
 
 import { SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { describeError, logLine } from "../_shared/log.ts";
+import { toBase64 } from "../_shared/platform_client.ts";
 
 export type Phase =
   | "prepared"
@@ -108,6 +109,22 @@ export interface Artifact {
   receiverId: string;
 }
 
+/** A supplier's invoice a person uploads: the PDF, and the invoice's XML found in it (null when there is none). */
+export interface UploadInput {
+  workspaceId: string;
+  userId: string;
+  fileName: string;
+  bytes: Uint8Array<ArrayBuffer>;
+  xml: string | null;
+}
+
+/** How an uploaded document stands: its row in einvoice_deliveries, its state, and the key of the reason or null. */
+export interface UploadResult {
+  delivery_id: string;
+  state: string;
+  reason: string | null;
+}
+
 export interface TransmissionStore {
   user(token: string): Promise<string | null>;
   member(workspaceId: string, userId: string): Promise<Member | null>;
@@ -115,6 +132,11 @@ export interface TransmissionStore {
   credentials(
     workspaceId: string,
   ): Promise<{ provider: string; config: Record<string, string> } | null>;
+  /** Whether [number] of a company register is the business's own or one of its sites'; null when nothing it gave can be
+   * compared with it. */
+  ownCompany(workspaceId: string, number: string): Promise<boolean | null>;
+  /** Keeps an uploaded document once, for a person whose rights the database judges (DKN01, and DKI14 without the feature). */
+  storeUpload(input: UploadInput): Promise<UploadResult>;
   workspaceEnvironment(workspaceId: string): Promise<string>;
   invoice(
     id: string,
@@ -231,6 +253,24 @@ export function supabaseStore(admin: SupabaseClient): TransmissionStore {
       return row
         ? { provider: row.provider ?? "generic", config: row.config ?? {} }
         : null;
+    },
+    async ownCompany(workspaceId, number) {
+      const { data, error } = await admin.rpc("einvoice_own_company_v1", {
+        p_workspace_id: workspaceId,
+        p_vat_id: null,
+        p_legal_id: number,
+      });
+      if (error) throw error;
+      return typeof data === "boolean" ? data : null;
+    },
+    storeUpload(i) {
+      return rpc<UploadResult>("einvoice_upload_store_v1", {
+        p_workspace_id: i.workspaceId,
+        p_user_id: i.userId,
+        p_file_name: i.fileName,
+        p_content: toBase64(i.bytes),
+        p_source_xml: i.xml,
+      });
     },
     async workspaceEnvironment(workspaceId) {
       const { data } = await admin.from("workspaces").select("environment")

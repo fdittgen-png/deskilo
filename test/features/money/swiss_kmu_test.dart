@@ -403,6 +403,7 @@ void main() {
         'fees:stripe': '6940',
         'fees:paypal': '6941',
         'fees:mollie': '6942',
+        'other_income': '6950',
       },
     );
     final codes = _chart.accounts.map((a) => a.code).toList();

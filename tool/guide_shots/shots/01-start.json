@@ -119,53 +119,202 @@
      "id": "where",
      "steps": [
       {
-       "at": [
-        195,
-        202
-       ],
-       "wait": 800
-      },
-      {
-       "press": "S"
-      },
-      {
-       "press": "t"
-      },
-      {
-       "press": "u"
-      },
-      {
-       "press": "d"
-      },
-      {
-       "press": "i"
-      },
-      {
-       "press": "o"
-      },
-      {
-       "press": "Space"
-      },
-      {
-       "press": "L"
-      },
-      {
-       "press": "u"
-      },
-      {
-       "press": "m"
-      },
-      {
-       "press": "e"
-      },
-      {
-       "press": "n"
+       "fill": [
+        "@workspaceNameLabel",
+        "Studio Lumen"
+       ]
       },
       {
        "click": "@wizardNext",
        "wait": 1800
+      },
+      {
+       "fill": [
+        "@workspaceCountryLabel",
+        "@countryNameFR"
+       ],
+       "wait": 900
+      },
+      {
+       "press": "Tab",
+       "wait": 900
       }
      ]
+    }
+   ]
+  },
+  {
+   "id": "user-start-kind",
+   "persona": "owner",
+   "view": "phone",
+   "shows": "creating a workspace: what do you do, a studio chosen",
+   "full": false,
+   "steps": [
+    {
+     "hash": "#/onboarding?join=1"
+    },
+    {
+     "click": "@onboardingCreateTab"
+    },
+    {
+     "fill": [
+      "@workspaceNameLabel",
+      "Studio Lumen"
+     ]
+    },
+    {
+     "click": "@wizardNext",
+     "wait": 1800
+    },
+    {
+     "fill": [
+      "@workspaceCountryLabel",
+      "@countryNameFR"
+     ]
+    },
+    {
+     "click": "@wizardNext",
+     "wait": 1800
+    },
+    {
+     "click": "@businessKindDescStudio"
+    }
+   ]
+  },
+  {
+   "id": "user-start-work",
+   "persona": "owner",
+   "view": "phone",
+   "shows": "creating a workspace: how do you work, the usual answers of a studio",
+   "full": false,
+   "steps": [
+    {
+     "hash": "#/onboarding?join=1"
+    },
+    {
+     "click": "@onboardingCreateTab"
+    },
+    {
+     "fill": [
+      "@workspaceNameLabel",
+      "Studio Lumen"
+     ]
+    },
+    {
+     "click": "@wizardNext",
+     "wait": 1800
+    },
+    {
+     "fill": [
+      "@workspaceCountryLabel",
+      "@countryNameFR"
+     ]
+    },
+    {
+     "click": "@wizardNext",
+     "wait": 1800
+    },
+    {
+     "click": "@businessKindDescStudio"
+    },
+    {
+     "click": "@wizardNext",
+     "wait": 1800
+    }
+   ]
+  },
+  {
+   "id": "user-start-plan",
+   "persona": "owner",
+   "view": "phone",
+   "shows": "creating a workspace: your plan, the tiny one chosen for a coworking space",
+   "full": false,
+   "steps": [
+    {
+     "hash": "#/onboarding?join=1"
+    },
+    {
+     "click": "@onboardingCreateTab"
+    },
+    {
+     "fill": [
+      "@workspaceNameLabel",
+      "Studio Lumen"
+     ]
+    },
+    {
+     "click": "@wizardNext",
+     "wait": 1800
+    },
+    {
+     "fill": [
+      "@workspaceCountryLabel",
+      "@countryNameFR"
+     ]
+    },
+    {
+     "click": "@wizardNext",
+     "wait": 1800
+    },
+    {
+     "click": "@businessKindDescCoworking"
+    },
+    {
+     "click": "@wizardNext",
+     "wait": 1800
+    },
+    {
+     "click": "@wizardNext",
+     "wait": 1800
+    },
+    {
+     "click": "@templateTinyName"
+    }
+   ]
+  },
+  {
+   "id": "user-start-confirm",
+   "persona": "owner",
+   "view": "phone",
+   "shows": "creating a workspace: what is about to be made, for a studio",
+   "full": false,
+   "steps": [
+    {
+     "hash": "#/onboarding?join=1"
+    },
+    {
+     "click": "@onboardingCreateTab"
+    },
+    {
+     "fill": [
+      "@workspaceNameLabel",
+      "Studio Lumen"
+     ]
+    },
+    {
+     "click": "@wizardNext",
+     "wait": 1800
+    },
+    {
+     "fill": [
+      "@workspaceCountryLabel",
+      "@countryNameFR"
+     ]
+    },
+    {
+     "click": "@wizardNext",
+     "wait": 1800
+    },
+    {
+     "click": "@businessKindDescStudio"
+    },
+    {
+     "click": "@wizardNext",
+     "wait": 1800
+    },
+    {
+     "click": "@wizardNext",
+     "wait": 1800
     }
    ]
   },

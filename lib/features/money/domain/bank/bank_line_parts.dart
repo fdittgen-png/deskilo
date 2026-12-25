@@ -10,6 +10,7 @@ import 'package:meta/meta.dart';
 
 import '../../../../core/text/collation.dart';
 import 'bank_expected.dart';
+import 'bank_text.dart';
 
 /// One payment out a movement out carries, first one first.
 @immutable
@@ -94,7 +95,7 @@ class BankLineBill {
 /// its amount, its booking day, its text, the name the supplier is found by,
 /// and the line the bill will name. The bank's text never fills the bill's
 /// reference or its tax. #5203 -- from what a contract expects: its supplier,
-/// a title for the period, and what follows the save ([onSaved]).
+/// a title for the period, and the periods it is for ([expected]).
 @immutable
 class BankBillProposal {
   const BankBillProposal({
@@ -104,24 +105,22 @@ class BankBillProposal {
     this.description = '',
     this.counterpartyName = '',
     this.supplierId,
-    this.onSaved,
+    this.expected = const [],
+    this.text = '',
+    this.currency = '',
   });
 
-  /// #5203 -- the bill of [expected]'s supplier for the whole debit, titled
-  /// [title]; [onSaved] matches it once saved.
-  factory BankBillProposal.expected(
-    StoredBankLineFacts line,
-    ExpectedOccurrence expected, {
-    required String title,
-    Future<void> Function(String purchaseId)? onSaved,
-  }) => BankBillProposal(
-    lineId: line.id,
-    grossCents: line.leftCents,
-    day: line.bookingDate,
+  /// The debit as the bill of [period]'s supplier, titled [title]: once saved it is matched to [period] and its partner.
+  BankBillProposal forPeriod(ExpectedOccurrence period, {required String title}) => BankBillProposal(
+    lineId: lineId,
+    grossCents: grossCents,
+    day: day,
     description: title,
-    counterpartyName: expected.supplier,
-    supplierId: expected.supplierId,
-    onSaved: onSaved,
+    counterpartyName: period.supplier,
+    supplierId: period.supplierId,
+    expected: period.together,
+    text: text,
+    currency: currency,
   );
 
   /// What [line], money out, proposes: what is left of it, its booking day,
@@ -132,6 +131,8 @@ class BankBillProposal {
     day: line.bookingDate,
     description: line.remittance.isNotEmpty ? line.remittance : line.reference,
     counterpartyName: line.counterpartyName,
+    text: '${line.remittance} ${line.reference} ${line.endToEndId}',
+    currency: line.currency,
   );
 
   final String lineId;
@@ -143,8 +144,17 @@ class BankBillProposal {
   /// #5203 -- the contract's supplier, chosen for the person.
   final String? supplierId;
 
-  /// #5203 -- what follows once the bill is saved, given its id.
-  final Future<void> Function(String purchaseId)? onSaved;
+  /// The periods of a contract the saved bill is matched to; empty for a bill nothing expected.
+  final List<ExpectedOccurrence> expected;
+
+  /// Everything the bank wrote on the debit, as the number of an order is looked for in it; empty while the app is filmed.
+  final String text;
+
+  /// The currency of the debit; empty for the business's own.
+  final String currency;
+
+  /// Whether the bank's words name the document [number].
+  bool names(String number) => bankWordsName(text, number);
 
   /// The one supplier of [suppliers] (id, name) whose name is the line's,
   /// folded; null when none or several. #5203 -- [supplierId] when among them.
@@ -161,9 +171,11 @@ class BankBillProposal {
 abstract interface class StoredBankLineFacts {
   String get id;
   int get leftCents;
+  String get currency;
   DateTime get bookingDate;
   String get remittance;
   String get reference;
+  String get endToEndId;
   String get counterpartyName;
 }
 

@@ -407,16 +407,16 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('employment_terms'), ExportSource.everyColumn('employee_bank_revisions'),
   // #4178 — the engagements of the services ordered, their steps and the invoice
   // lines that billed a direct commitment.
-  ExportSource.everyColumn('service_fulfilments'),
-  ExportSource.everyColumn('service_fulfilment_transitions'),
+  ExportSource.everyColumn('service_fulfilments'), ExportSource.everyColumn('service_fulfilment_transitions'),
   ExportSource.everyColumn('service_fulfilment_invoice_links'),
-  ExportSource.everyColumn('purchase_documents'),
-  ExportSource.everyColumn('purchase_lines'),
+  ExportSource.everyColumn('purchase_documents'), ExportSource.everyColumn('purchase_lines'),
   ExportSource.everyColumn('purchase_obligations'),
   // What a supplier owes for a credit note above its bill.
   ExportSource.everyColumn('purchase_supplier_credits'),
   // The money a supplier paid back for it.
   ExportSource.everyColumn('purchase_supplier_refunds'),
+  // The costs and the income booked from a bank movement without a bill.
+  ExportSource.everyColumn('bank_line_entries'),
   // #3307 — the orders to the suppliers.
   ExportSource.everyColumn('purchase_orders'),
   ExportSource.everyColumn('purchase_order_lines'),

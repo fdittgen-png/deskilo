@@ -21,11 +21,13 @@ import '../../domain/purchase.dart' show
         purchaseOffsetPermission,
         purchasePayPermission;
 import '../../domain/room_rental.dart' show roomRentalManagePermission;
+import '../../providers/expense_schedule_providers.dart' show mayCapturePurchasesProvider;
 import '../widgets/accounting_journals_sheet.dart';
 import '../widgets/accounting_targets_sheet.dart';
 import '../widgets/bank_statements_sheet.dart';
 import '../widgets/book_periods_sheet.dart';
 import '../widgets/consumption_sheet.dart';
+import '../widgets/einvoice_door.dart';
 import '../widgets/equipment_sheet.dart';
 import '../widgets/expense_repartition_sheet.dart';
 import '../widgets/expense_schedule_sheet.dart';
@@ -35,6 +37,7 @@ import '../widgets/management_tile.dart';
 import '../widgets/money_faces_view.dart';
 import '../widgets/premises_lease_sheet.dart';
 import '../widgets/purchases_sheet.dart';
+import '../widgets/recurring_cost_entry.dart';
 import '../widgets/rented_rooms_sheet.dart';
 import 'accounting_status.dart';
 import 'money_screen_ops.dart';
@@ -334,6 +337,12 @@ class MoneyActionSet {
           icon: const Icon(Icons.shopping_cart_outlined),
           label: fitted(l10n.purchasesTitle),
         ),
+      if (data.purchasesOn)
+        ...recurringCostEntry(
+          manage: ref.read(mayCapturePurchasesProvider),
+          on: data.scheduledExpensesOn,
+          owner: data.member?.isOwner ?? false,
+        ),
       // #828, #3597 — a shared expense split over the members: it lives
       // with the expenses, for who issues the invoices its shares land on.
       if (data.expenseRepartitionOn &&
@@ -434,9 +443,8 @@ class MoneyActionSet {
       if (data.numberSequencesOn && has(['manageBilling']))
         door('accounting-hub-sequences', Icons.pin_outlined,
             l10n.numberSequencesTitle, '/settings/number-sequences'),
-      if (data.invoicingOn && has(['manageIntegrations']))
-        door('accounting-hub-einvoice', Icons.cloud_upload_outlined,
-            l10n.einvoiceConfigTitle, '/einvoice-config'),
+      ...EInvoiceDoor.of(ref.watch(myPermissionsProvider), ref.watch(enabledFeaturesSyncProvider),
+          owner: data.member?.isOwner ?? false),
       // #2365 — the closed periods of the books and the export log, for the
       // owner and those who read the finances or export.
       if (data.accountingPeriodsOn && data.workspace != null)

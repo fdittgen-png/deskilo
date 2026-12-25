@@ -4,6 +4,7 @@ import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
+import '../../../core/data/server_names.dart';
 import '../domain/tax_reporting_repository.dart';
 
 /// #2591 C3 — VAT rates and returns, with their own client. The bodies are
@@ -59,8 +60,8 @@ class SupabaseTaxReportingRepository implements TaxReportingRepository {
 
   @override
   Future<List<VatRate>> fetchVatRates(String workspaceId) async {
-    final rows = await fetchConfigurationList(table: 'vat_rates', build: () => _client
-        .from('vat_rates')
+    final rows = await fetchConfigurationList(table: ServerTable.vatRates, build: () => _client
+        .from(ServerTable.vatRates)
         .select()
         .eq('workspace_id', workspaceId)
         .order('percent', ascending: false)
@@ -71,7 +72,7 @@ class SupabaseTaxReportingRepository implements TaxReportingRepository {
   @override
   Future<void> setVatRates(String workspaceId, List<VatRate> rates) async {
     await _client.rpc<void>(
-      'set_vat_rates',
+      ServerRpc.setVatRates,
       params: {
         'p_workspace_id': workspaceId,
         'p_rates': [for (final rate in rates) rate.toJson()],

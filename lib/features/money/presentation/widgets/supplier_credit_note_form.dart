@@ -12,6 +12,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/state/keeps_shown_people.dart';
 import '../../../../core/state/settled_value.dart';
@@ -240,7 +241,7 @@ class _CreditNoteFormState extends ConsumerState<_CreditNoteForm> {
   Widget _waits(CreditNoteStart start) => _asEntered(start, (context, {required mayApply}) {
     final rule = start.bill.creditNoteRule;
     if (mayApply || rule == null) return const SizedBox.shrink();
-    final who = decisionPeople(context.l10n, rule.waits);
+    final who = decisionPeople(context.l10n, rule.waits, filming: ref.watch(recordingPrivacyProvider));
     return Text(
       who.isEmpty ? context.l10n.supplierCreditNoteWaits : context.l10n.supplierCreditNoteWaitsWho(who),
       key: const ValueKey('credit-note-waits'),

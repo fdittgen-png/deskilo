@@ -13,7 +13,7 @@ abstract final class ServerRpc {
   static const publicIdentityAuthority = 'public_identity_authority';
   static const publicNetworkDescriptor = 'public_network_descriptor';
   static const roomOfferV1 = 'room_offer_v1';
-  static const sendAccountMessage = 'send_account_message';
+  static const setVatRates = 'set_vat_rates';
 }
 
 /// Tables read or written from more than one file.
@@ -34,6 +34,7 @@ abstract final class ServerTable {
   static const sites = 'sites';
   static const stockLocations = 'stock_locations';
   static const suppliers = 'suppliers';
+  static const vatRates = 'vat_rates';
   static const workspaces = 'workspaces';
 }
 

@@ -367,7 +367,7 @@ class _LevelCanvasScreenState extends ConsumerState<LevelCanvasScreen> {
         delta: (x: cell.x - start.x, y: cell.y - start.y));
     setState(() {
       _draft = draft;
-      _draftValid = validateElement(draft, kind, id) == null;
+      _draftValid = validateElement(draft, kind, id, before: plan) == null;
     });
   }
 
@@ -382,7 +382,7 @@ class _LevelCanvasScreenState extends ConsumerState<LevelCanvasScreen> {
           _draft = null;
           _draftValid = true;
         });
-    final problem = validateElement(draft, kind, id);
+    final problem = validateElement(draft, kind, id, before: plan);
     if (problem != null) {
       dropDraft();
       showPlacementProblem(context, problem);

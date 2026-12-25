@@ -17,6 +17,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import '../../app/attention_wiring.dart';
 import '../../app/business_day_wiring.dart';
 import '../../app/country_coverage_wiring.dart';
+import '../../app/demo_business_start_wiring.dart';
 import '../../app/finance_hosts_wiring.dart';
 import '../../app/me_money_wiring.dart';
 import '../../app/member_roles_wiring.dart';
@@ -33,6 +34,7 @@ import 'data/money/demo_invoice_issue_drafts.dart';
 import 'data/money/demo_invoice_original_repository.dart';
 import 'data/my_reservations_repository.dart';
 import 'data/series_previewer.dart';
+import 'data/workspace_repository.dart' show FakeWorkspaceRepository;
 import 'data/workspace_repository.dart' show FakeWorkspaceMembership;
 import 'demo_app_seams.dart';
 import 'demo_finance_commands.dart';
@@ -104,6 +106,10 @@ DemoFinanceKpiRepository _cityKpi(DemoFixture fixture, DemoMoney money, Future<v
 /// Whether the person looking at the open space holds [permission] there.
 bool _may(Ref ref, WorkspacePermission permission) => ref.read(myPermissionsProvider).contains(permission);
 
+/// The workspaces of [space], which keep everything a business made there starts with.
+FakeWorkspaceRepository _workspacesOf(Ref ref, DemoSpaceParts space) =>
+    space.workspaces..keepBusinessStart = demoStartKeeper(ref, keepRates: space.money.keepRatesOfCreated);
+
 /// The per-space overrides of a Demo scope over [fixture]. Each provider
 /// answers with the space being looked at, and that space is built when it is
 /// first read (#3846): nothing here builds the others.
@@ -134,7 +140,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
   );
   return [
     invoiceOriginalRepositoryProvider.overrideWith((ref) => originals),
-    workspaceRepositoryProvider.overrideWith((ref) => open(ref).workspaces),
+    workspaceRepositoryProvider.overrideWith((ref) => _workspacesOf(ref, open(ref))),
     floorPlanRepositoryProvider.overrideWith((ref) => open(ref).floorPlan),
     // #2631 — rooms, parking areas and chargers live in memory.
     planResourceRepositoryProvider.overrideWith(
@@ -172,7 +178,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     financeHostsFromMe, financeHomeFromMe, demoFinanceCommands(fixture), demoBilledFinanceCommands(fixture),
     ...memberRolesFromFeatures, ...overviewTodayFromFeatures, // #4690 #4935
     ...attentionFromFeatures, // what needs you, from the features that own the work
-    countryChoiceNoticeFromMoney, // the coverage beside a country choice
+    countryChoiceNoticeFromMoney, usualVatRatesFromMoney, // the coverage beside a country choice, and its rates
     // #4167 — My businesses names the person's production spaces.
     businessWorkspacesFromApp,
     // #4426 — the money screens offer the business's day.

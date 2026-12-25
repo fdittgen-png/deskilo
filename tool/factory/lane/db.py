@@ -16,7 +16,8 @@ them, then run regen.sh as always. --no-write only says so. --snapshots does onl
 script (-f race=<script>): the train repeats the whole database part in CI before it merges anything.
 What it cannot see: two connections at once (locks, races), and the writes attempted on posted
 documents (scripts/posted_documents_check.sh, in the train), what a superuser may do and the platform's role may not
-(set_config of session_replication_role is looked for in the text).
+(set_config of session_replication_role is looked for in the text), and the order of sorted names: here a text sorts by its
+bytes (capitals first), in CI and on the hosted server by the language. A test that sorts names says: order by name collate "C".
 Exit: 0 green, 1 red, 75 no verdict. EDIT RULE: write a copy, try it, mv it over this file.
 """
 import glob, hashlib, json, os, re, shutil, subprocess, sys, tarfile, tempfile, time

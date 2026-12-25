@@ -17,7 +17,7 @@
   "capabilityBrowserTitle": "Explorar funciones",
   "capabilityBrowserRequire": "Exigir",
   "capabilityBrowserPrefer": "Preferir",
-  "templateDetails": "Qué contiene",
+  "templateDetails": "Ver el contenido",
   "templateDetailSearch": "Buscar un ajuste en esta plantilla",
   "templateDetailNone": "Ningún ajuste coincide."
 }

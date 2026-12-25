@@ -28,8 +28,13 @@ class ScheduleCadencePreview extends StatelessWidget {
     required this.every,
     required this.repeatCount,
     required this.endsOn,
+    this.today,
     super.key,
   });
+
+  /// The business's day, for a contract whose past periods are written when it is saved: they are counted here and the next
+  /// dates follow today. Null: the first dates are shown from the start.
+  final DateTime? today;
 
   final DateTime startsOn;
   final ScheduleUnit unit;
@@ -41,13 +46,12 @@ class ScheduleCadencePreview extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final dates = appFormatOf(context).dates(DateShape.date);
-    final first = scheduleFirstDates(
-      startsOn: startsOn,
-      unit: unit,
-      every: every,
-      repeatCount: repeatCount,
-      endsOn: endsOn,
-    );
+    final rhythm = (startsOn: startsOn, unit: unit, every: every, repeatCount: repeatCount, endsOn: endsOn);
+    final day = today;
+    final past = day == null ? null : schedulePastPeriods(rhythm, today: day);
+    final next = day != null
+        ? scheduleDatesAfter(rhythm, today: day)
+        : scheduleFirstDates(startsOn: startsOn, unit: unit, every: every, repeatCount: repeatCount, endsOn: endsOn);
     final ends = endsOn;
     final stops = switch (repeatCount) {
       final count? => l10n.scheduleStopsAfter(count),
@@ -59,7 +63,11 @@ class ScheduleCadencePreview extends StatelessWidget {
       children: [
         const SizedBox(height: AppSpacing.sm),
         Text(
-          '${l10n.scheduleNextDates(first.map(dates.format).join(', '))}\n$stops',
+          [
+            if (past != null) l10n.recurringCostPastPeriods(past.count, dates.format(past.first), dates.format(past.last)),
+            if (next.isNotEmpty || past == null) l10n.scheduleNextDates(next.map(dates.format).join(', ')),
+            stops,
+          ].join('\n'),
           style: Theme.of(context).textTheme.bodySmall,
         ),
       ],

@@ -11,6 +11,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/backend/write_may_be_saved.dart';
+import '../../../core/help/help_anchors.dart';
+import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
@@ -18,7 +20,7 @@ import '../../../core/navigation/routes.dart';
 import '../../../core/realtime/saved_to.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
-import '../../../core/ui/adaptive/window_class.dart';
+import '../../../core/ui/kit/bar_title.dart';
 import '../../../core/ui/kit/master_list_page.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/loading_view.dart';
@@ -73,7 +75,11 @@ class StockOpeningPage extends ConsumerWidget {
       );
     }
     return Scaffold(
-      appBar: pageBar(context, title: l10n.stockOpeningTitle),
+      appBar: titledPageBar(
+        context,
+        title: BarTitle(l10n.stockOpeningTitle, whenCut: l10n.stockMoveReasonOpening),
+        actions: [HelpDot(l10n.permModuleStock, anchor: MoneyHelpAnchor.moneyStock)],
+      ),
       body: SafeArea(child: body),
     );
   }
@@ -387,10 +393,12 @@ class _OpeningState extends ConsumerState<_Opening> {
       refreshOn: _typed,
       child: LayoutBuilder(
         builder: (context, box) {
-          final asTable = WindowClass.ofWidth(box.maxWidth).atLeast(WindowClass.medium);
+          // content-fit: a row of the table holds four fields with their whole names
+          final asTable = box.maxWidth >= MediaQuery.textScalerOf(context).scale(StockOpeningLineTile.tableFrom);
           return Align(
             alignment: Alignment.topCenter,
             child: ConstrainedBox(
+              // content-fit: the fields of one line stay close enough to be read as a row
               constraints: const BoxConstraints(maxWidth: _widest),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,

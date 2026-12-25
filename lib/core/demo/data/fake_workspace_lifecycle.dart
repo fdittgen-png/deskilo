@@ -13,11 +13,22 @@ import 'package:deskilo/features/workspace/domain/workspace_lifecycle_repository
 import 'package:deskilo/features/workspace/domain/workspace_overview.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/domain/workspace_settings_save.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show vatRegimeWire;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
+import '../../country/till_countries.g.dart';
 import '../../trace/trace_logger.dart';
 import 'fake_workspace_state.dart';
+
+/// The functions a country without a till leaves off.
+const _tillFeatures = {'counterReceipts', 'counterTillSessions'};
+
+/// The functions of [start] a business in [country] gets; as on the server, a till stays off where there is none.
+Map<String, bool> _startFlags(BusinessStart? start, String country) => {
+  for (final MapEntry(:key, :value) in (start?.flags ?? const <String, bool>{}).entries)
+    if (!value || !_tillFeatures.contains(key) || countriesWithTill.contains(country.toUpperCase())) key: value,
+};
 
 /// The write of a business's switches in the Demo, refused when `expected` is no longer what is stored.
 typedef DemoSwitchWrite =
@@ -39,6 +50,15 @@ mixin FakeWorkspaceLifecycle on FakeWorkspaceState
         WorkspaceLifecycleRepository,
         WorkspaceIdentityRepository,
         MembershipRepository {
+  /// What each business was created with, by its id.
+  final businessStarts = <String, BusinessStart>{};
+
+  /// Whether the kinds changed since they were read: a creation with a start is refused then, once.
+  bool kindProfileMoved = false;
+
+  /// Keeps the kind and the answers of a new business where the Demo reads them; null: only [businessStarts] has them.
+  Future<void> Function(String workspaceId, BusinessStart start, String requestId)? keepBusinessStart;
+
   /// Workspace-wide dev mode (#419): mirrors the 0081 column + RPC.
   /// Admin-gated like the server; [applyDevMode] seeds the initial state.
   void applyDevMode({required bool enabled}) {
@@ -85,19 +105,17 @@ mixin FakeWorkspaceLifecycle on FakeWorkspaceState
   }
 
   @override
-  Future<String> createWorkspace({
-    required String name,
-    required String countryCode,
-    required String currencyCode,
-    required String timezone,
-    WorkspaceEnvironment environment = WorkspaceEnvironment.development,
-    bool withTwin = true,
-    String? requestId,
-    String? templateId,
-  }) async {
+  Future<String> createWorkspace(NewWorkspace creation) async {
+    final NewWorkspace(:name, :countryCode, :currencyCode, :timezone, :environment) = creation;
+    final NewWorkspace(:withTwin, :requestId, :templateId, :start) = creation;
     // #1303 — the server's replay rule: one workspace per request id.
     final replayed = requestId == null ? null : createdByRequest[requestId];
     if (replayed != null) return replayed;
+    if (start != null && requestId == null) throw ArgumentError.notNull('requestId');
+    if (start != null && kindProfileMoved) {
+      kindProfileMoved = false;
+      throw const BusinessStartProfileChanged();
+    }
     createRequests.add((
       requestId: requestId,
       templateId: templateId,
@@ -118,9 +136,16 @@ mixin FakeWorkspaceLifecycle on FakeWorkspaceState
       inviteCode: 'NEWCODE$nextId',
       // #917 — what the server's default does, mirrored here.
       environment: environment.wire,
+      vatRegime: start?.tax == null ? 'not_subject' : vatRegimeWire(start!.tax!.regime),
+      vatRegimeConfirmedAt: start?.tax == null ? null : DateTime.utc(2026), // confirmed with it
+      featureFlags: _startFlags(start, countryCode),
     );
     workspaces.add(workspace);
     if (requestId != null) createdByRequest[requestId] = workspace.id;
+    if (start != null) {
+      businessStarts[workspace.id] = start;
+      await keepBusinessStart?.call(workspace.id, start, requestId!);
+    }
     return workspace.id;
   }
 

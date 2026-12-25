@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "businessKindNameAssociation": "Association",
+  "@businessKindNameAssociation": {
+    "description": "The business kind of a club, an association or a cooperative: its name"
+  },
+  "businessKindDescAssociation": "A club, an association or a cooperative with members who pay a fee and a board that decides.",
+  "@businessKindDescAssociation": {
+    "description": "The line under the name of the business kind Association"
+  },
+  "discoveryKindAssociations": "Associations",
+  "@discoveryKindAssociations": {
+    "description": "The chip in Discover that narrows to associations (plural)"
+  }
+}

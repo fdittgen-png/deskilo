@@ -80,6 +80,7 @@ Tenga presente el modelo. Se lee de izquierda a derecha, y cada paso alimenta al
 
 **Conviene saber**
 
+- Si con usted no se reservan plazas, no hay nada que diseñar: fije una sola [Cuota mensual](help:user.money.billing.fee-bands), lo que paga un miembro cada mes.
 - La aritmética queda congelada en cada documento emitido. Cambiar un precio cambia el mes siguiente, nunca un mes ya facturado.
 - El horario de apertura y los días de cierre determinan cuántos días abiertos tiene un mes, y por tanto el tamaño del derecho. Defínalos primero.
 - Un miembro sin suscripción es para visitantes que compran bonos; no puede estar en pago por uso.
@@ -188,7 +189,7 @@ La pantalla es [Identidad legal y facturación electrónica](app:/legal-identity
 - su respuesta a **¿Cobra IVA?**: **Nuestra actividad está fuera del IVA (asociación, organismo público)**, **Estamos por debajo del límite de las pequeñas empresas** o **Cobramos IVA**. DesKilo emite facturas en los tres casos;
 - su número de registro y, si lo tiene, su número de IVA;
 - su dirección postal, tal como figura en su registro;
-- el motivo por el que no se cobra IVA, si no cobra ninguno.
+- el motivo por el que no se cobra IVA, si no cobra ninguno: la aplicación propone la frase y usted puede dar otra.
 
 > **Atención** Elegir el régimen es una decisión fiscal, no un ajuste del programa. Una asociación sin actividad comercial normalmente está fuera del IVA, y la pantalla le avisa si elige «exento» para una. Confirme la elección antes de emitir la primera factura.
 
@@ -220,6 +221,35 @@ La pantalla es [Identidad legal y facturación electrónica](app:/legal-identity
 - Quien no puede cambiar los ajustes de la empresa lee qué falta y quién puede introducirlo.
 
 **Véase también:** [Régimen de IVA](help:user.money.vat.regime) · [La plataforma de facturación electrónica](help:user.money.einvoice.overview) · [Tipo de organización](help:user.money.legal.seller-kind)
+
+<!-- anchor: setup.money.einvoice-receive -->
+### Recibir facturas electrónicas de sus proveedores (Francia)
+
+**Público:** Propietario
+
+Desde septiembre de 2026, una empresa en Francia debe poder recibir facturas electrónicas. Elige una plataforma una sola vez y las facturas llegan solas a DesKilo.
+
+**Antes de empezar**
+
+Tenga preparado:
+
+- una cuenta de su propia empresa en una plataforma francesa, con su **Identificador de cliente** y su **Secreto de cliente**;
+- su **Número de registro** en su [identidad legal](app:/legal-identity): indica si una factura está dirigida a usted.
+
+**Pasos**
+
+1. Active **Entrega de facturas al cliente** en [Funciones](app:/features).
+2. Abra [Plataforma de facturación electrónica](app:/einvoice-config), conecte su plataforma y pulse **Comprobar la conexión** (véase [Recibir las facturas electrónicas de sus proveedores](help:user.money.einvoice.receive)).
+3. Compruebe que **Recibir facturas de proveedores** está activado. Una hora después, la línea de debajo dice cuándo se preguntó a la plataforma por última vez.
+4. Decida quién mira las facturas que llegan: esa persona necesita los permisos **Aprobar gastos** y **Ver las finanzas del espacio**.
+
+**Conviene saber**
+
+- Recibir no depende de enviar: puede recibir facturas electrónicas antes de enviar la primera.
+- Una cuenta de prueba sirve para probar: por ella no llegan facturas reales.
+- La recepción funciona en cuanto el servidor de su empresa tiene esta función.
+
+**Véase también:** [Facturas electrónicas recibidas](help:user.money.einvoice.received) · [Recibir las facturas electrónicas de sus proveedores](help:user.money.einvoice.receive)
 
 <!-- anchor: setup.money.invoicing -->
 ### Facturar a mano o automáticamente

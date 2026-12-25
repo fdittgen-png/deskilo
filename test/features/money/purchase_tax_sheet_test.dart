@@ -2,9 +2,12 @@
 //
 // From a bill the VAT return leaves out to its VAT stated: the button, the sheet, the list, and the question before filing.
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
+import 'package:deskilo/core/privacy/recording_privacy.dart';
+import 'package:deskilo/core/privacy/recording_providers.dart';
 import 'package:deskilo/features/money/domain/purchase_tax_repository.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_tax_sheet.dart';
 import 'package:deskilo/features/money/presentation/widgets/vat_left_out_section.dart';
+import 'package:deskilo/features/money/providers/supplier_providers.dart' show recordedSupplierKeysProvider;
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
@@ -31,7 +34,7 @@ void main() {
   });
 
   /// The list of the quarter and a button that files its return.
-  Future<void> show(WidgetTester tester, {bool mayState = true, double width = 1440, double scale = 1}) => pumpPurchaseTax(
+  Future<void> show(WidgetTester tester, {bool mayState = true, double width = 1440, double scale = 1, bool recording = false}) => pumpPurchaseTax(
     tester,
     Column(
       children: [
@@ -47,6 +50,10 @@ void main() {
     overrides: [
       ...purchaseTaxOverrides(purchases, taxes, mayState: mayState),
       enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.purchases}),
+      if (recording) ...[
+        recordingPrivacyProvider.overrideWithValue(true),
+        recordedSupplierKeysProvider.overrideWith((ref, workspaceId) async => const {}),
+      ],
     ],
     width: width,
     scale: scale,
@@ -95,6 +102,16 @@ void main() {
     expect(taxes.requests.toSet(), hasLength(1));
     expect(taxes.requests, hasLength(2));
     expect(find.byKey(const ValueKey('vat-left-out')), findsNothing);
+  });
+
+  testWidgets('the refusal of one\'s own bill names people as the list beside it does', (tester) async {
+    purchases.held.add(supplierBill('B', _day, [billLine(12000, 2000, null, null)]));
+    await show(tester, recording: true);
+    await tap(tester, 'purchase-tax-state-B');
+    taxes.failSave = const PurchaseTaxRefused(PurchaseTaxRefusal.ownBill, waits: (who: ['Ada Holm'], more: 0));
+    await tap(tester, 'purchase-tax-save');
+    expect(find.textContaining('Ada Holm'), findsNothing);
+    expect(find.textContaining(recordingName('Ada Holm', 'Ada Holm')), findsOneWidget);
   });
 
   testWidgets('a VAT more than a cent off the rate is refused at its field', (tester) async {

@@ -77,10 +77,13 @@
   "searchWordsActionNewQuote": "offerte, kostenvoranschlag, preisvorschlag",
   "searchWordsActionNewOrder": "verkauf, bestellung",
   "searchWordsActionNewPurchase": "ausgabe, beleg, eingangsrechnung",
+  "searchWordsActionNewRecurringCost": "abo, internet, telefon, versicherung, vertrag",
+  "searchWordsFunctionScheduledExpenses": "abo, internet, telefon, versicherung, wiederkehrende rechnung",
   "searchWordsActionNewPurchaseOrder": "einkaufen, nachbestellen, ware",
   "searchWordsActionNewCustomer": "klient, auftraggeber, käufer",
   "searchWordsActionNewSupplier": "kreditor, verkäufer, händler",
   "searchWordsActionNewItem": "produkt, ware, gegenstand",
   "searchWordsActionNewProject": "vorhaben, mandat, einsatz",
-  "searchWordsActionInvite": "neue person, kollege, team"
+  "searchWordsActionInvite": "neue person, kollege, team",
+  "searchWordsFunctionEinvoiceCustomerDelivery": "rechnungen empfangen, lieferantenrechnung, eingangsrechnung, elektronische rechnung, plattform"
 }

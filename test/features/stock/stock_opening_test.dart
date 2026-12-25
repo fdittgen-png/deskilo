@@ -2,13 +2,17 @@
 //
 // "Enter what is on your shelves" on a phone and on a desk: the owner enters 14 chairs at 120.00 and the stock value
 // says 1,680.00; an empty cost is not known; what moved is not listed; a line without a place is named and nothing is
-// sent; 201 lines go in two requests, and neither a refusal nor a lost answer books anything twice.
+// sent; an item kept by lot, by expiry date or with a tag on each piece asks for that in its line; 201 lines go in two
+// requests, and neither a refusal nor a lost answer books anything twice.
 import 'dart:async';
 
 import 'package:deskilo/app/route_access.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
+import 'package:deskilo/core/format/date_input.dart';
+import 'package:deskilo/core/i18n/format_controller.dart';
 import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/features/stock/domain/item_groups.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_config_commands.dart';
 import 'package:deskilo/features/stock/domain/stock_operations.dart';
@@ -18,10 +22,12 @@ import 'package:deskilo/features/stock/domain/stock_trace.dart';
 import 'package:deskilo/features/stock/presentation/stock_opening_page.dart';
 import 'package:deskilo/features/stock/presentation/stock_value_screen.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -41,10 +47,22 @@ const _owner = {
 
 /// A shop with [names] on its shelves: it books an opening as the server does, all lines or none, and one request once.
 class _Shop implements StockOperations, StockTraceReader {
-  _Shop(this.names, {this.places = const ['MAIN'], this.moved = const {}});
+  _Shop(
+    this.names, {
+    this.places = const ['MAIN'],
+    this.moved = const {},
+    this.tracking = const {},
+    this.tagged = const {},
+  });
 
   final List<String> names;
   final List<String> places;
+
+  /// How the goods of an item are told apart (`lot`, `expiry`); an item that is not named here is not tracked.
+  final Map<String, String> tracking;
+
+  /// The items with a tag on each piece.
+  final Set<String> tagged;
 
   /// The items with a movement.
   final Set<String> moved;
@@ -137,7 +155,7 @@ class _Config implements StockConfigCommands {
     purchasable: true,
     sellable: true,
     inventoryUnit: 'pcs',
-    tracking: 'none',
+    tracking: shop.tracking[itemId] ?? 'none',
     shelfLifeDays: null,
     units: const [],
     codes: const [],
@@ -167,6 +185,24 @@ class _Config implements StockConfigCommands {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
+/// The tag mode of the shop's items.
+class _Groups implements ItemGroups {
+  _Groups(this.shop);
+
+  final _Shop shop;
+
+  @override
+  Future<ItemEffective> effective(String workspaceId, String itemId) async => ItemEffective(
+    itemId: itemId,
+    groupId: null,
+    params: {if (shop.tagged.contains(itemId)) 'tag_mode': const EffectiveParam(value: 'per_unit', source: 'item')},
+    problems: const [],
+  );
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 /// Shows [page] over [shop].
 Future<void> _open(
   WidgetTester tester,
@@ -184,6 +220,8 @@ Future<void> _open(
       stockTraceReaderProvider.overrideWithValue(shop),
       stockQueriesProvider.overrideWithValue(_Queries(shop)),
       stockConfigCommandsProvider.overrideWithValue(_Config(shop)),
+      itemGroupsProvider.overrideWithValue(_Groups(shop)),
+      enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.stockManagement, WorkspaceFeature.stockTags}),
       myPermissionsProvider.overrideWithValue(_owner),
     ],
   );
@@ -275,6 +313,70 @@ void main() {
     expect(find.text('Chair: Choose a place.'), findsOneWidget);
     expect(find.text('Choose a place.'), findsOneWidget);
     expect(find.text('1 item entered'), findsOneWidget, reason: 'what lacks a place is entered all the same');
+  });
+
+  testWidgets('an item kept by lot or by expiry date asks for them in its line, and sends them', (tester) async {
+    final shop = _Shop(['Milk', 'Wine'], tracking: {'Milk': 'expiry', 'Wine': 'lot'});
+    await _open(tester, shop);
+    expect(find.byKey(const ValueKey('stock-opening-2-expiry')), findsNothing);
+    await tester.enterText(_field('stock-opening-1-quantity'), '6');
+    await tester.enterText(_field('stock-opening-2-quantity'), '2');
+    await _confirm(tester);
+    expect(find.text('Milk: Enter the lot code.'), findsOneWidget);
+    expect(find.text('Wine: Enter the lot code.'), findsOneWidget);
+
+    await tester.enterText(_field('stock-opening-1-lot'), 'M-7');
+    await tester.enterText(_field('stock-opening-2-lot'), 'W-3');
+    await _confirm(tester);
+    expect(shop.arrived, isEmpty, reason: 'the milk has no expiry date yet');
+    expect(find.textContaining('Milk: '), findsOneWidget);
+    expect(find.textContaining('Wine: '), findsNothing);
+
+    final date = _field('stock-opening-1-expiry');
+    final locale = appFormatOf(tester.element(date)).locale;
+    await tester.enterText(date, formatDateInput(DateTime(2027, 1, 31), locale: locale));
+    await tester.pump();
+    await _confirm(tester);
+    expect(
+      [for (final l in shop.lines) (l.itemId, l.quantity, l.lotCode, l.expiresOn)],
+      [('Milk', '6', 'M-7', '2027-01-31'), ('Wine', '2', 'W-3', null)],
+    );
+  });
+
+  testWidgets('an item with a tag on each piece has as many as tags were read, each tag once', (tester) async {
+    final shop = _Shop(['Chair', 'Table'], tagged: {'Chair'});
+    await _open(tester, shop);
+    expect(find.byKey(const ValueKey('stock-opening-1-quantity')), findsNothing);
+    expect(find.byKey(const ValueKey('stock-opening-2-quantity')), findsOneWidget);
+    for (final tag in ['e2 00:01', 'E2-0002', 'E20001']) {
+      await tester.enterText(_field('putaway-1-tag'), tag);
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pump();
+    }
+    expect(tester.widget<Text>(find.byKey(const ValueKey('stock-opening-1-pieces'))).data, '2 pieces read');
+    await tester.enterText(_field('stock-opening-1-cost'), '15');
+    await _confirm(tester);
+    final line = shop.lines.single;
+    expect((line.itemId, line.quantity, line.totalCostMinor), ('Chair', '2', 3000));
+    expect(line.tags, ['E20001', 'E20002']);
+  });
+
+  testWidgets('at the desk Tab goes through a line and on to the next', (tester) async {
+    await _open(tester, _Shop(['Chair', 'Table'], places: ['CELLAR', 'SHOP']), size: _desk);
+    bool at(String key) => tester.widget<EditableText>(_field(key)).focusNode.hasFocus;
+    Future<void> tab() async {
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+    }
+
+    await tester.tap(_field('stock-opening-1-quantity'));
+    await tester.pump();
+    await tab();
+    expect(at('stock-opening-1-cost'), isTrue);
+    await tab();
+    expect(at('stock-opening-1-cost') || at('stock-opening-2-quantity'), isFalse, reason: 'the place of the next line');
+    await tab();
+    expect(at('stock-opening-2-quantity'), isTrue);
   });
 
   testWidgets('without a place the page says to add one', (tester) async {
@@ -372,6 +474,8 @@ void main() {
     await tester.enterText(_field('stock-opening-2-cost'), '120');
     await tester.pump();
     if (find.byKey(const ValueKey('stock-opening-2-place')).evaluate().isNotEmpty) {
+      await tester.ensureVisible(find.byKey(const ValueKey('stock-opening-2-place')));
+      await _settle(tester);
       await tester.tap(find.byKey(const ValueKey('stock-opening-2-place')));
       await _settle(tester);
       await tester.tap(find.textContaining('MAIN').last);

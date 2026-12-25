@@ -121,5 +121,8 @@
   "exportFixPaymentMethods": "Ouvrir les instructions de paiement",
   "exportFixAgain": "Saisir à nouveau les informations",
   "exportFixClosed": "{why} La page où cela se saisit vous est fermée : sa fonction est désactivée, ou elle demande un droit que vous n'avez pas.",
-  "exportFixNone": "{why} Aucune saisie dans l'application n'y change rien. Signalez-le sur {url} ou écrivez à {email}."
+  "exportFixNone": "{why} Aucune saisie dans l'application n'y change rien. Signalez-le sur {url} ou écrivez à {email}.",
+  "bookRoleOtherIncome": "Autres produits",
+  "acctKindBankCost": "Charge d'un mouvement bancaire",
+  "acctKindBankIncome": "Produit d'un mouvement bancaire"
 }

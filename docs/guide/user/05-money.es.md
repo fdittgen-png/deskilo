@@ -10,6 +10,7 @@ En este capítulo:
 - [Avisos financieros](help:user.money.alerts), [informes](help:user.money.reports) y [sus precios negociados](help:user.money.negotiation)
 - [Abra un documento](help:user.money.documents.library) de la biblioteca
 - [Envíe un gasto](help:user.money.expense) y [apruebe o rechace uno](help:user.money.expense.approve)
+- [Costes recurrentes](help:user.money.purchases.recurring): lo que la empresa paga con regularidad a sus proveedores
 - [Cómo se muestran los importes](help:user.money.amounts) y [sus finanzas en todos sus espacios](help:user.money.finances)
 - Para administradores de facturación: [La facturación de un vistazo](help:user.money.invoicing)
 
@@ -284,7 +285,7 @@ Ha pagado algo para el espacio y quiere que el espacio se lo reembolse.
 - Verá «Gasto enviado — a la espera de aprobación». El gasto solo cuenta una vez confirmado.
 - Un suministro confirmado pasa al catálogo como servicio: los miembros que lo usan lo pagan.
 - En un espacio sujeto a IVA con **IVA soportado** activado, elija el **IVA de este gasto** y la **Parte deducible (%)** — 100 % salvo que parte del gasto sea privada o sirva a una actividad exenta. Una vez aprobado el gasto, su IVA deducible se resta en la declaración del IVA del mes de la aprobación. Active **Un bien de inversión** para un equipo que el espacio conserva y amortiza: su IVA se declara en su propia línea (casillas 30/31 del Modelo 303). Un gasto programado pregunta lo mismo una vez, y cada vencimiento lo lleva.
-- Los costes recurrentes tienen su propia puerta, **Gastos programados**, junto a este botón.
+- Lo que usted adelanta con regularidad tiene su propia puerta, **Gastos programados**, junto a este botón. Lo que la empresa paga con regularidad a un proveedor se introduce en [Costes recurrentes](help:user.money.purchases.recurring).
 
 **Véase también:** [Apruebe o rechace un gasto](help:user.money.expense.approve)
 
@@ -416,7 +417,7 @@ Compró algo para el espacio, o un proveedor envió una factura, y quiere regist
 **Conviene saber**
 
 - Sin el derecho a registrar facturas de proveedor, la pregunta se omite y se abre el formulario de gasto.
-- Los demás botones de la página abren **Proveedores**, **Compras** (la lista de documentos de compra), el arrendamiento, el equipamiento y las salas alquiladas, cada uno cuando el espacio lo usa.
+- Los demás botones de la página abren **Proveedores**, **Compras** (la lista de documentos de compra), los [costes recurrentes](help:user.money.purchases.recurring), el arrendamiento, el equipamiento y las salas alquiladas, cada uno cuando el espacio lo usa.
 - **Compras** lista las facturas de proveedor y los justificantes que los miembros pagaron para el espacio, un documento cada uno. Las pestañas son **Documentos** y **Por pagar**.
 
 **Véase también:** [Envíe un gasto](help:user.money.expense) · [Una factura de proveedor, del registro a la aprobación](help:user.money.purchases.bills)
@@ -512,6 +513,8 @@ Tiene delante el papel del proveedor y quiere registrar lo que cobra y el IVA qu
 - **El pedido.** Los importes parten de lo que la mercancía aceptada deja por facturar, descontadas las facturas anteriores; mientras no se haya aceptado nada, del total del pedido. Corríjalos según el papel. Las líneas que usted ya había escrito siguen junto a las del pedido: elimine lo que se cobraría dos veces. En **Comparación con el pedido**, una línea que factura más de lo aceptado ofrece **Tomar la cantidad aceptada**.
 - **El vencimiento** se calcula con la fecha de la factura y el plazo de pago del proveedor o, si no lo hay, el plazo habitual de la empresa. Un día que introduzca usted se queda.
 - Una empresa sin IVA no ve tipo, ni parte, ni total de IVA.
+- **Los días de una factura.** Desde un cargo bancario, el formulario dice cuándo pagó el banco, por ejemplo **Pagada el 3 de enero de 2027, por el banco**. Esa no es todavía la fecha de la factura: introduzca la **Fecha de la factura** o toque **La factura tiene la misma fecha**. Sin su fecha, la factura queda como borrador; mientras tanto puede anotar cuándo llegó en **Recibida el**.
+- **Esto se repite regularmente** convierte una factura en un coste recurrente de su proveedor: véase [Costes recurrentes](help:user.money.purchases.recurring).
 
 **Véase también:** [La categoría de una factura de proveedor](help:user.money.purchases.category) · [Categorías de gastos](help:user.money.expense.categories) · [Registrar una entrega](help:user.money.purchases.delivery)
 
@@ -555,13 +558,13 @@ La mercancía de un pedido ha llegado y quiere anotar lo que llegó y tenerlo en
 
 - **La mercancía que usted mismo compró y trajo** no necesita un pedido previo: en **Nuevo pedido** elija el proveedor, los artículos y las cantidades, y toque **Ya está aquí**. El pedido se guarda y se marca como enviado, sin correo, y se abre este formulario. Si lo cierra, el pedido espera su entrega.
 - **Un pedido que usted ya ha hecho**, por teléfono o en la tienda del proveedor: termine el formulario con **Guardar y marcar como enviado**. El pedido se guarda y se marca como enviado en un solo paso, sin correo, y se abre su página. Si no se puede marcar, el borrador se conserva y la página dice por qué: toque allí **Marcar como enviado**.
-- Una línea de un pedido nuevo empieza con la unidad, el precio y el IVA con que se compra el artículo; con un proveedor extranjero, el IVA lo elige usted. **Último pago** muestra el precio de la última factura. Si cambia el precio, **Recordar para este proveedor** lo guarda para el próximo pedido en cuanto este se envía.
+- Una línea de un pedido nuevo empieza con la unidad, el precio y el IVA con que se compra el artículo; con un proveedor extranjero, el IVA lo elige usted. **Último pago** muestra el precio de la última factura. Si cambia el precio, **Recordar para este proveedor** lo guarda para el próximo pedido en cuanto este se envía. A una empresa no registrada a efectos del IVA no se le pide ningún tipo: el precio de una línea es lo que paga, impuestos incluidos.
 - Se acepta lo que llegó menos lo rechazado. La mercancía rechazada nunca entra en existencias.
 - **Poner la mercancía en existencias** está activado cuando el negocio lleva en existencias un artículo del pedido. La mercancía va al lugar habitual de cada artículo, al precio del pedido. Desactívelo para registrar solo la entrega.
 - **Lugar para toda la entrega** envía cada línea a un mismo lugar. Con un solo lugar, el campo no aparece.
 - Un pedido en otra moneda no tiene coste conocido: introduzca el total en su moneda, o déjelo.
 - Si se corta la conexión al guardar, el formulario dice que la entrega puede estar guardada. Toque **Comprobar**: el pedido se lee de nuevo.
-- La página del pedido muestra cada artículo una vez: lo pedido, lo recibido, lo rechazado y lo que está en existencias, su precio y su total sin IVA. Toque la cantidad en existencias para ver adónde fue la mercancía.
+- La página del pedido muestra cada artículo una vez: lo pedido, lo recibido, lo rechazado y lo que está en existencias, su precio y su total sin IVA, o con impuestos si la empresa no está registrada a efectos del IVA. Toque la cantidad en existencias para ver adónde fue la mercancía.
 - Un borrador aún no tiene número. Indica el día en que se empezó, sus líneas y su total, para distinguir dos borradores.
 - Cuando se ha aceptado mercancía y ninguna factura nombra el pedido, **Registrar la factura del proveedor** abre la factura con el proveedor y el pedido elegidos.
 - Una factura registrada para el pedido figura en su página con su número, su estado y su importe, igual que un abono. Tóquela para abrirla; **Atrás** vuelve al pedido. Una factura retirada no se nombra.
@@ -640,6 +643,75 @@ Quiere ver lo que el espacio todavía debe y registrar lo que se pagó.
 - Registrar un pago requiere **Registrar pagos a miembros**; una compensación requiere **Emitir facturas y conciliar pagos**.
 
 **Véase también:** [La página Tesorería](help:user.money.cash)
+
+<!-- anchor: user.money.purchases.recurring -->
+### Costes recurrentes
+
+**Público:** Propietario · Administrador/a con el permiso
+
+La empresa paga con regularidad a un proveedor, por internet o un seguro, y usted quiere ver qué se espera cada vez.
+
+**Pasos**
+
+1. Abra [Compras](app:/money/purchases) y toque [Costes recurrentes](app:/money/recurring-costs). La lista muestra cada contrato en curso con su proveedor, su precio y el próximo día previsto. **Terminados** muestra los que ya acabaron.
+2. Toque **Nuevo coste recurrente**. No necesita ninguna factura.
+3. Elija el **Proveedor**, diga de qué se trata e introduzca el **Importe** y el día del primer pago.
+4. Indique cada cuánto se repite en **Cada**. En **Termina** diga cuándo acaba: **Cuando lo termine**, **Tras un número de veces** o **En un día concreto**.
+5. Toque **Programar**.
+
+**Conviene saber**
+
+- **Desde donde esté.** **Esto se repite regularmente** abre el mismo formulario con lo que allí se sabe: en la página de un proveedor, en una factura de proveedor y en una salida de dinero del banco. Una factura aprobada que pagó un cargo bancario ofrece **Esto se repite cada mes**.
+- **Un primer día en el pasado.** El formulario dice cuántos periodos pasados se esperarán al guardar. Sus facturas las asigna después.
+- **Un proveedor con un contrato en curso.** Desde una factura, un cargo o el proveedor, DesKilo pregunta primero si es una de sus facturas. Toque el contrato para asignarla, por ejemplo **Asignar a Internet, 24,99 €**, u **Otro distinto** para introducir un segundo contrato.
+- Los alquileres no figuran aquí: véase [El contrato de alquiler del local](help:user.money.purchases.lease) y [Salas alquiladas](help:user.money.purchases.rented-rooms). Lo que usted adelanta y le reembolsan es otra cosa: véase [Gastos programados](help:user.money.expenses.schedule).
+- Hace falta **Registrar facturas de proveedor**, y **Gastos programados** activado en [Funciones](help:user.features.switch).
+
+**Véase también:** [Asignar las facturas de un coste recurrente](help:user.money.purchases.recurring-bills) · [Cambiar el precio de un coste recurrente o terminarlo](help:user.money.purchases.recurring-change)
+
+<!-- anchor: user.money.purchases.recurring-bills -->
+### Asignar las facturas de un coste recurrente
+
+**Público:** Propietario · Administrador/a con el permiso
+
+Ha llegado una factura o un cargo bancario y quiere que ocupe el lugar de lo que el contrato esperaba.
+
+**Pasos**
+
+1. Abra [Costes recurrentes](app:/money/recurring-costs) y toque el contrato. En **Vencimientos** cada periodo está **Esperado**, **Parcialmente conciliado** o **Conciliado**.
+2. Toque **Conciliar una factura** en un periodo. Elija la **Factura** y la **Línea de la factura**, e introduzca el **Importe cubierto**.
+3. Si solo está el cargo bancario, abra su movimiento en [Extractos bancarios](app:/money/bank). En **Previsto por un contrato** elija el periodo que paga y toque **Registrar la factura del proveedor**.
+4. El formulario nombra el periodo. Al guardarla, la factura pasa a aprobación y se asigna a ese periodo.
+
+**Conviene saber**
+
+- Una factura asignada sustituye lo que se esperaba; nunca añade un segundo coste.
+- **No asignar a este periodo** en el formulario la convierte en una factura como las demás.
+- Si la factura se guardó pero no se asignó, DesKilo lo dice. Asígnela en la página del contrato.
+- Una factura que difiere del precio y una asignación errónea se tratan como en un alquiler: véase [Los vencimientos de renta y las facturas que los cubren](help:user.money.purchases.commitments).
+
+**Véase también:** [Rellenar una factura de proveedor](help:user.money.purchases.bill-form) · [Asignar los movimientos bancarios](help:user.money.bank.lines)
+
+<!-- anchor: user.money.purchases.recurring-change -->
+### Cambiar el precio de un coste recurrente o terminarlo
+
+**Público:** Propietario · Administrador/a con el permiso
+
+El proveedor cobra un precio nuevo, o el contrato ha acabado.
+
+**Pasos**
+
+1. Abra [Costes recurrentes](app:/money/recurring-costs) y toque el contrato.
+2. Para otro precio, toque **Nuevo precio**. Introduzca el **Importe** y, en **Válido desde**, el primer día. El formulario dice desde qué periodo cuenta el precio. Toque **Guardar el nuevo precio**.
+3. Para acabar el contrato, toque **Terminar**, elija el **Último día** y, si quiere, un motivo. Toque **Terminar** otra vez.
+
+**Conviene saber**
+
+- Los periodos anteriores conservan su precio. La página del contrato muestra todos los precios en **Precios**.
+- Un periodo ya asignado a una factura, o con un precio propio, lo conserva: elija un día posterior para el nuevo precio.
+- Lo que se espera después del último día desaparece. Los periodos asignados a una factura se quedan.
+
+**Véase también:** [Costes recurrentes](help:user.money.purchases.recurring)
 
 <!-- anchor: user.money.purchases.lease -->
 ### El contrato de alquiler del local
@@ -796,7 +868,7 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 **Pasos**
 
 1. Abra [Extractos bancarios](app:/money/bank) y toque un extracto: sus movimientos aparecen bajo **2 · Asignar los movimientos**.
-2. Dinero recibido: toque el movimiento y elija la factura que paga. Las probables aparecen primero, cada una con su motivo: *Importe igual, número en el texto, 2 días de diferencia*. Se abre **Revisar el pago**, que muestra para cada factura lo que está pendiente, lo que cubre este pago y lo que queda. Compruébelo y toque el botón que nombra el importe, por ejemplo **Confirmar 150,00 € para 2 facturas**. Si varias facturas suman exactamente el importe recibido, ya están elegidas. **Confirmar 1 conciliación por referencia** confirma de una vez los movimientos cuya referencia nombra una factura por exactamente lo que debe.
+2. Dinero recibido: toque el movimiento y elija la factura que paga. Las probables aparecen primero, cada una con su motivo: *Importe igual, número en el texto, 2 días de diferencia*. Se abre **Revisar el pago**, que muestra para cada factura lo que está pendiente, lo que cubre este pago y lo que queda. Compruébelo y toque el botón que nombra el importe, por ejemplo **Confirmar 150,00 € para 2 facturas**. Si varias facturas suman exactamente el importe recibido, ya están elegidas. Cuando DesKilo está seguro de algunos movimientos, un botón los nombra con su total, por ejemplo **Confirmar las 3 conciliaciones seguras · 1.234,00 €**. Seguro quiere decir: el texto del banco nombra una sola factura abierta, por su número o su referencia, y el importe es exactamente lo que aún debe. La lista se abre antes de escribir nada; quite la marca de lo que no quiera y confirme. Una conciliación que falla se nombra con su motivo, las demás quedan hechas y **Reintentar** envía solo lo que falta.
 3. Dinero recibido de un cliente aún sin factura: toque **Aún sin factura: pago de un cliente**, elija el **Cliente** y toque **Registrar el pago**. El movimiento se lee entonces como el pago de ese cliente, por asignar en Facturas.
 4. Un pago de cliente pendiente de asignar: tóquelo y luego **Abrir Facturas** para asignarlo en **Pendiente** a una o varias facturas, **Conciliar con una factura** para saldar aquí una factura, o **Retirar** si no es dinero de ese cliente.
 5. Dinero salido: toque el movimiento. Elija el pago ya registrado como hecho o, en **Facturas abiertas que paga**, la factura del proveedor. DesKilo muestra lo que la factura debe, lo que paga este movimiento y lo que queda por pagar. Toque el botón que indica el importe, por ejemplo **Confirmar 300,00 € para la factura F-2041**. Se sugiere una factura cuando el dinero fue al IBAN del proveedor, o el movimiento nombra al proveedor, y paga exactamente lo que queda.
@@ -809,13 +881,17 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 12. Dinero devuelto: toque el movimiento de entrada. **¿Un pago devuelto?** propone los pagos salidos de la misma cuenta del mismo importe, el día más cercano primero, y aparece primero cuando la etiqueta del banco indica un adeudo devuelto. Rellene **Por qué se devolvió** y toque **Confirmar la devolución**, o **Decidir de otro modo** para pasar a las demás opciones.
 13. Dinero recibido que un proveedor le devuelve: toque el movimiento. **¿Le devuelve dinero un proveedor?** muestra lo que sus proveedores aún deben por sus abonos, primero las de quien paga, cada una con su importe: *Reembolso de Fibre Nord, abono GS-7*. Toque la que se devuelve y el movimiento queda conciliado, o **Decidir de otro modo** para pasar a las demás opciones. En una ventana ancha, los mismos abonos aparecen junto al movimiento, encima de las facturas.
 14. Dinero pagado por una factura que aún no se puede pagar: toque el movimiento. DesKilo nombra la factura de ese proveedor por el mismo importe y dice por qué espera, por ejemplo *FN-9, 49,90 €, está retenida: difiere de la mercancía aceptada*. Toque **Abrir la factura** para leerla. Libérela, apruébela o complétela en [Compras](app:/money/purchases) y después confirme aquí el pago. **Registrar la factura del proveedor** sirve para una factura que usted aún no ha registrado.
+15. Dinero salido por una factura que es correcta y está pagada: regístrela desde el movimiento con **Registrar la factura del proveedor**, o abra el movimiento desde el que se registró, y toque **La factura es correcta y está pagada · 793,43 €**. La factura queda aprobada y el movimiento conciliado con ella. El botón aparece cuando usted puede aprobar esa factura y la factura tiene su fecha, la moneda del movimiento y exactamente el importe que queda de él. Si no, DesKilo dice por qué, por ejemplo *La factura es 10,00 € más alta.* o *A la espera de: Marc, para aprobar la factura*. Si alguien modifica la factura entretanto, no se aprueba nada y usted ve la factura como está ahora.
 
 **Conviene saber**
 
+- Encima de cada extracto una línea dice si está completo: *Inicial 100,00 € + movimientos 40,00 € = final 140,00 € · La suma cuadra*. Debajo aparece **Continúa el último extracto** o cuánto falta, por ejemplo *Faltan 50,00 € entre dos extractos*: importe entonces el extracto intermedio. *5 explicados de 6* cuenta los movimientos que ya no esperan a nadie. La vista previa dice lo mismo antes de importar un archivo.
+- El **Informe de conciliación bancaria** empieza con esa línea y enumera después los movimientos en **Conciliados**, **Apartados** y **Abiertos**, cada lista con su total. Lo que el informe no puede saber aparece una sola vez, al final.
 - Al revisar un pago puede cambiar un importe, quitar una factura o tocar **Añadir otra factura**. **Cambiar factura** vuelve a la lista y **Cambiar cliente** empieza de nuevo con otro cliente.
 - Un pago que cubre menos que la factura deja el resto pendiente, sin pedir ninguna nota. Lo pagado por encima de las facturas queda como saldo a favor del cliente. Con una sola factura puede, en cambio, crear una nota de crédito por el exceso o aceptar el pago de todos modos con una justificación.
 - Si no se puede guardar, la revisión sigue abierta con todo lo que introdujo: toque **Reintentar**; el pago se registra una sola vez. Después de **Aún no hay respuesta**, toque **Comprobar de nuevo**: DesKilo lee el movimiento y dice si el pago está registrado.
 - Un cobro que pagó varias facturas, o dejó un saldo a favor, lo indica: *2 facturas · 150,00 € asignados · 0,00 € a favor*. Toque un movimiento asignado para ver cada factura que pagó, también mediante un abono, con su importe y lo que queda pendiente; toque una factura para abrirla. **Deshacer** es allí un botón aparte y pide un motivo.
+- **Un pago de varios clientes.** El abono de un terminal de tarjetas, por ejemplo 245,00 €, suele contener el dinero de varios clientes. Si las facturas de ese día o del día anterior suman el importe exacto de una sola manera, el movimiento las propone con todos los nombres: compruébelas y confirme una vez. Sin propuesta, elija la primera factura y añada las demás con **Añadir otra factura**; busque por nombre, número o importe. Lo que sobra queda libre en el movimiento: la lista indica *2 facturas · 235,00 € asignados · 10,00 € libres* y lo sigue contando como pendiente. Tóquelo para añadir la factura siguiente o deshacer la parte de un cliente. Un movimiento registrado como pago de un cliente debe retirarse antes de usarlo para otro.
 - Una de varias facturas se deshace sola: toque el movimiento, luego el símbolo de deshacer junto a la factura, y diga por qué. Esa factura vuelve a deber el importe, las demás siguen pagadas y el dinero queda libre para otra factura del mismo cliente: **Asignar los … restantes**, con el importe, se lo asigna. Una conciliación que creó un abono no se deshace así.
 - Cada decisión se deshace desde el movimiento, con un motivo que queda registrado: **Deshacer** reabre la factura o el pago saliente. Deshacer una factura pagada desde un movimiento la deja pagada, salvo que active también **Anular también el pago de la factura: la factura vuelve a estar abierta**.
 - **Retirar** anula el pago de un cliente con una corrección en su cuenta y reabre el movimiento. Un pago ya asignado a una factura se deshace primero allí.
@@ -1335,7 +1411,13 @@ Abra **Existencias** en el menú, justo debajo de **Compras y proveedores**. Tod
 - **Ubicaciones** reúne los sitios, zonas, estantes y cajones con sus direcciones.
 - **Ajustes de existencias** guarda cada parámetro de existencias en una página: las funciones de existencias con sus interruptores y las reglas de existencias. Un ajuste de existencias que encuentre en otro lugar enlaza aquí. Cada regla la cambia quien tiene su propio derecho (la mayoría **Editar la configuración del espacio**, las reglas de recuento y caducidad **Entrar y sacar mercancías del almacén**); una regla que no puede cambiar muestra su valor y dice qué derecho la cambia.
 
-**Cuando todavía no hay nada en existencias.** Sin una ubicación o sin un artículo, la página **Existencias** ofrece **Añadir su primera ubicación** y **Añadir su primer artículo**. Con ambos, dice *Todavía no hay nada en existencias.* y ofrece dos formas de empezar. **Introducir lo que hay en sus estanterías** abre un nuevo recuento de stock: elija el artículo y la ubicación, escriba cuánto hay allí y regístrelo. Una vez aplicado el recuento, la mercancía está en existencias. Un artículo que se lleva por lotes o con variantes entra en cambio con una entrega. **Nuevo pedido de compra** pide mercancía a un proveedor. Cada botón aparece solo donde su función está activada (*Recuentos de stock*, *Pedir a los proveedores*) y su rol lo permite. La pestaña **Movimientos**, vacía, dice *Aquí aparecerá cada entrega, traslado, venta y corrección de su mercancía.*
+**Cuando todavía no hay nada en existencias.** Sin una ubicación o sin un artículo, la página **Existencias** ofrece **Añadir su primera ubicación** y **Añadir su primer artículo**. Con ambos, dice *Todavía no hay nada en existencias.* y ofrece dos formas de empezar: **Introducir lo que hay en sus estanterías**, para la mercancía que ya tiene, y **Nuevo pedido de compra**, para pedirla a un proveedor. Cada botón aparece solo si su rol lo permite, y el pedido solo donde *Pedir a los proveedores* está activado. La pestaña **Movimientos**, vacía, dice *Aquí aparecerá cada entrega, traslado, venta y corrección de su mercancía.*
+
+**Lo que hay en sus estanterías el primer día.** **Introducir lo que hay en sus estanterías** muestra cada artículo que nunca se ha movido, una línea por artículo. Introduzca la ubicación, cuánto hay y lo que costó una unidad sin IVA. Deje el coste vacío si nadie lo conoce: la mercancía está en existencias igualmente, y el valor de las existencias la nombra en *Coste desconocido*. Un artículo que se lleva por lotes, por fecha de caducidad o con una etiqueta en cada pieza lo pide en su línea, y cada variante tiene una línea propia. **Confirmar** registra lo que ha introducido; una línea que no se puede registrar se queda y dice por qué. Un artículo que añada más tarde ofrece **Existencias iniciales** en **Artículos** mientras nunca se haya movido.
+
+<p><img src="images/user-stock-opening.es.jpg" width="280"></p>
+
+Introducir las existencias iniciales requiere dos derechos, **Entrar y sacar mercancías del almacén** y **Aprobar ajustes de existencias**. Con solo el primero, el botón abre un nuevo recuento de stock, donde *Recuentos de stock* está activado: elija el artículo y la ubicación, escriba cuánto hay allí y regístrelo. Una vez aplicado el recuento, la mercancía está en existencias. Un recuento no pregunta lo que costó, y un artículo que se lleva por lotes o con variantes entra en cambio con una entrega.
 
 **Mover mercancía.** En **Traslados**, **Mover mercancía** lleva un artículo de un lugar a otro. Dos lugares de una misma sede mueven la mercancía de inmediato; lugares de sedes distintas la cargan «en camino», y allí queda, visible en **Traslados**, hasta que la otra sede la reciba. **Recibir** en una carga toma todo o parte en un lugar de la sede de destino; lo que deje fuera sigue en camino. Una cantidad es exacta tal como la escribe, y una solicitud de más de lo disponible se rechaza entera: nada se mueve.
 

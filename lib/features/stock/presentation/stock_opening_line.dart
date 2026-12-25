@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // One line of "Enter what is on your shelves": the item, where it stands, how many there are and what one cost. On a
-// phone a card with the quantity and the cost side by side, from the medium window on a row of the table.
+// phone a card, with the quantity and the cost side by side where their names have room; on a wider page a row of the
+// table.
 import 'package:flutter/material.dart';
 
 import '../../../core/i18n/app_format.dart';
@@ -88,6 +89,10 @@ class StockOpeningDraft {
   }
 }
 
+/// What the quantity and the cost need so that their names stand whole in every language.
+const _quantityWidth = 140.0;
+const _costWidth = 188.0;
+
 /// The widgets of [draft].
 class StockOpeningLineTile extends StatelessWidget {
   const StockOpeningLineTile({
@@ -101,6 +106,9 @@ class StockOpeningLineTile extends StatelessWidget {
     required this.onNext,
     required this.onPiece,
   });
+
+  /// The width of a page from which a line is a row of the table: the item and its place keep room beside the fields.
+  static const tableFrom = 744.0;
 
   final StockOpeningDraft draft;
 
@@ -124,10 +132,23 @@ class StockOpeningLineTile extends StatelessWidget {
   String? _problemAt(StockOpeningProblem at) =>
       draft.problem != null && (draft.problemAt ?? StockOpeningProblem.quantity) == at ? draft.problem : null;
 
+  /// The names of the fields stand above what is typed, also while a field is empty: inside it they are cut on a phone.
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Theme(
+      data: theme.copyWith(
+        inputDecorationTheme: theme.inputDecorationTheme.copyWith(floatingLabelBehavior: FloatingLabelBehavior.always),
+      ),
+      child: Builder(builder: _line),
+    );
+  }
+
+  /// The line as a row of the table or as a card.
+  Widget _line(BuildContext context) {
     const gap = SizedBox(width: AppSpacing.md, height: AppSpacing.sm);
     final more = _moreFields(context);
+    final text = MediaQuery.textScalerOf(context);
     if (asTable) {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
@@ -148,9 +169,9 @@ class StockOpeningLineTile extends StatelessWidget {
                 gap,
                 Expanded(flex: 3, child: _place(context)),
                 gap,
-                Expanded(flex: 2, child: _quantity(context)),
+                SizedBox(width: text.scale(_quantityWidth), child: _quantity(context)),
                 gap,
-                Expanded(flex: 3, child: _cost(context)),
+                SizedBox(width: text.scale(_costWidth), child: _cost(context)),
               ],
             ),
             for (final field in more)
@@ -173,13 +194,21 @@ class StockOpeningLineTile extends StatelessWidget {
             gap,
             _place(context),
             gap,
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(flex: 2, child: _quantity(context)),
-                gap,
-                Expanded(flex: 3, child: _cost(context)),
-              ],
+            LayoutBuilder(
+              builder: (context, room) {
+                // content-fit: the two stand side by side only where both names stand whole
+                final beside = room.maxWidth >= text.scale(_quantityWidth + AppSpacing.md + _costWidth);
+                return Flex(
+                  direction: beside ? Axis.horizontal : Axis.vertical,
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: beside ? CrossAxisAlignment.start : CrossAxisAlignment.stretch,
+                  children: [
+                    if (beside) Expanded(flex: 3, child: _quantity(context)) else _quantity(context),
+                    gap,
+                    if (beside) Expanded(flex: 4, child: _cost(context)) else _cost(context),
+                  ],
+                );
+              },
             ),
             for (final field in more)
               Padding(

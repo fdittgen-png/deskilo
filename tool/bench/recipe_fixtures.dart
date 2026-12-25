@@ -12,6 +12,7 @@ import 'package:deskilo/features/auth/domain/auth_outcome.dart';
 import 'package:deskilo/features/auth/domain/identity_binding.dart';
 import 'package:deskilo/features/workspace/domain/invitation_answer.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
+import 'package:deskilo/features/workspace/domain/new_workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:flutter/widgets.dart';
@@ -121,28 +122,8 @@ class MeteredWorkspace extends FakeWorkspaceRepository {
   );
 
   @override
-  Future<String> createWorkspace({
-    required String name,
-    required String countryCode,
-    required String currencyCode,
-    required String timezone,
-    WorkspaceEnvironment environment = WorkspaceEnvironment.development,
-    bool withTwin = true,
-    String? requestId,
-    String? templateId,
-  }) => meter.trip(
-    'workspace.create',
-    () => super.createWorkspace(
-      name: name,
-      countryCode: countryCode,
-      currencyCode: currencyCode,
-      timezone: timezone,
-      environment: environment,
-      withTwin: withTwin,
-      requestId: requestId,
-      templateId: templateId,
-    ),
-  );
+  Future<String> createWorkspace(NewWorkspace creation) =>
+      meter.trip('workspace.create', () => super.createWorkspace(creation));
 
   @override
   Future<InvitationAnswer> previewInvitation(String inviteCode) => meter.trip(

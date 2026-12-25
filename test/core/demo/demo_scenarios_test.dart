@@ -955,8 +955,8 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
   ),
   WorkspaceFeature.bankImport: _state(
     _owner,
-    "the bank's last statement: two "
-    'invoices paid with their QR and RF references, a transfer without one '
+    "the bank's last statement: three "
+    'invoices paid, two with their QR and RF references and one with its number in the text, a transfer without one '
     'in the work list, and a reimbursement going out that reconciles the '
     'payment reported as made',
     (w) async {
@@ -965,8 +965,8 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
           .singleWhere((s) => s.statementRef == 'DEMO-NTFCTN-1');
       final lines = await repo.fetchLines(statement.id);
       final open = openInvoices(w.f.money.invoices, w.f.money.invoiceMatchesStore);
-      final byReference = BankWorkList(lines, open, windowDays: 60).referenceBatch;
-      return byReference.length == 2 &&
+      final byReference = BankWorkList(lines, open, windowDays: 60).sureBatch;
+      return byReference.length == 3 &&
           lines.any((l) => l.isMoneyIn && l.reference.isEmpty) &&
           lines.any((l) => !l.isMoneyIn && l.outgoingCandidates.isNotEmpty);
     },
@@ -1492,7 +1492,7 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     (w) async {
       final config = DemoStockConfigCommands(demoFirstSpaceId);
       final ledger = DemoStockLedger(demoFirstSpaceId, config);
-      final operations = DemoStockOperations(ledger);
+      final operations = DemoStockOperations(ledger, config: config, tags: DemoStockTags(), mayOpen: () => true);
       final main = (await config.places(demoFirstSpaceId)).firstWhere((p) => p.code == 'MAIN').id;
       await operations.takeOut(demoFirstSpaceId, StockTakeOutReason.loss, [
         StockLineDraft(itemId: 'demo-item-mugs', quantity: '1', fromLocationId: main),

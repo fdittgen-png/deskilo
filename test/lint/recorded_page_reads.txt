@@ -58,9 +58,9 @@
 1 lib/features/money/presentation/widgets/guest_pass_records.dart
 1 lib/features/money/presentation/widgets/move_credit_dialog.dart
 1 lib/features/money/presentation/widgets/new_supplier.dart
+1 lib/features/money/presentation/widgets/payee_supplier.dart
 1 lib/features/money/presentation/widgets/premises_lease_dialogs.dart
 1 lib/features/money/presentation/widgets/premises_lease_sheet.dart
-1 lib/features/money/presentation/widgets/purchase_bill_entry.dart
 1 lib/features/money/presentation/widgets/purchase_payables.dart
 1 lib/features/money/presentation/widgets/purchases_sheet.dart
 1 lib/features/money/presentation/widgets/register_payment_sheet.dart

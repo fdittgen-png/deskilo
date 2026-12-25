@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'einvoice_delivery.dart';
 import 'inbound_einvoice.dart';
+
+export 'einvoice_delivery.dart';
 
 /// #2358 — where a decision stands.
 enum InboxStatus {
@@ -136,7 +139,8 @@ class InboxCandidate {
   final int amountCents;
 }
 
-abstract interface class EInvoiceInboxRepository {
+/// The inbox of a business: its documents, the decisions on them, and what the platform handed over for it.
+abstract interface class EInvoiceInboxRepository implements EInvoiceDeliveryRepository {
   Future<List<InboxDocument>> fetchInbox(String workspaceId);
 
   /// Stores [xml] with what the parser read; throws when the server

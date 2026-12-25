@@ -159,6 +159,10 @@
   "@exportSheetNamePurchaseSupplierRefunds": {
     "description": "exportSheetName: the label for case 'purchase_supplier_refunds'."
   },
+  "exportSheetNameBankLineEntries": "Bank costs and income",
+  "@exportSheetNameBankLineEntries": {
+    "description": "exportSheetName: the label for case 'bank_line_entries'."
+  },
   "exportSheetNamePurchaseObligations": "Amounts to pay",
   "@exportSheetNamePurchaseObligations": {
     "description": "#3485 exportSheetName: the label for case 'purchase_obligations'."

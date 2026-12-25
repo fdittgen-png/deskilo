@@ -888,6 +888,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get acctKindAcquisitionTax => 'Impôt sur les acquisitions';
 
   @override
+  String get acctKindBankCost => 'Charge d\'un mouvement bancaire';
+
+  @override
+  String get acctKindBankIncome => 'Produit d\'un mouvement bancaire';
+
+  @override
   String get acctKindCreditNote => 'Avoir';
 
   @override
@@ -3538,8 +3544,8 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String bankBatchLineRefused(String invoice) {
-    return '$invoice : non confirmé. Rapprochez ce mouvement seul.';
+  String bankBatchLineNotSaved(String invoice, String reason) {
+    return '$invoice : non confirmé. $reason';
   }
 
   @override
@@ -3568,10 +3574,110 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String bankBillApprovedNotMatched(String why) {
+    return 'La facture est approuvée. Le mouvement n’y est pas encore rapproché. $why';
+  }
+
+  @override
   String get bankBillBasisIban => 'suggérée : IBAN du fournisseur';
 
   @override
   String get bankBillBasisName => 'suggérée : nom du fournisseur';
+
+  @override
+  String get bankBillChanged =>
+      'La facture a été modifiée entre-temps. Vérifiez-la de nouveau.';
+
+  @override
+  String bankBillHigher(String amount) {
+    return 'La facture est plus élevée de $amount.';
+  }
+
+  @override
+  String bankBillLower(String amount) {
+    return 'La facture est moins élevée de $amount.';
+  }
+
+  @override
+  String bankBillMatchNow(String amount) {
+    return 'Rapprocher le mouvement · $amount';
+  }
+
+  @override
+  String get bankBillOtherCurrency =>
+      'La facture est dans une autre devise que le mouvement.';
+
+  @override
+  String bankBillRightAndPaid(String amount) {
+    return 'La facture est juste et payée · $amount';
+  }
+
+  @override
+  String bankBillWaitsFor(String who) {
+    return 'En attente de : $who, pour approuver la facture';
+  }
+
+  @override
+  String get bankCheckAddsUp => 'Le compte est juste';
+
+  @override
+  String bankCheckDiffers(String amount) {
+    return 'Le compte n’est pas juste : $amount d’écart';
+  }
+
+  @override
+  String bankCheckExplained(int explained, int movements) {
+    String _temp0 = intl.Intl.pluralLogic(
+      explained,
+      locale: localeName,
+      other: '$explained expliqués',
+      one: '$explained expliqué',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      movements,
+      locale: localeName,
+      other: '$movements',
+      one: '$movements',
+    );
+    return '$_temp0 sur $_temp1';
+  }
+
+  @override
+  String get bankCheckFirst => 'Le premier relevé de ce compte';
+
+  @override
+  String get bankCheckFollows => 'Fait suite au dernier relevé';
+
+  @override
+  String bankCheckMissing(String amount) {
+    return '$amount manquent entre deux relevés';
+  }
+
+  @override
+  String get bankCheckOverlaps =>
+      'A des jours en commun avec le dernier relevé : on ne sait pas s’il en manque un.';
+
+  @override
+  String bankCheckSum(String opening, String movements, String closing) {
+    return 'Début $opening + mouvements $movements = fin $closing';
+  }
+
+  @override
+  String get bankCheckSumShared =>
+      'Un autre relevé contient une partie des mêmes jours : la somme ne peut pas être vérifiée.';
+
+  @override
+  String bankCheckSumUnknown(String movements) {
+    return 'Mouvements $movements. La banque n’indique pas les deux soldes : la somme ne peut pas être vérifiée.';
+  }
+
+  @override
+  String get bankCheckUnknown =>
+      'On ne sait pas s’il manque un relevé avant celui-ci : la banque n’indique pas les deux soldes.';
+
+  @override
+  String get bankCheckWorkedOut =>
+      'Le solde de début est calculé à partir du solde de fin.';
 
   @override
   String get bankChooseMovement =>
@@ -3579,17 +3685,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankChooseOtherEnd => 'Pas une facture : autres choix';
-
-  @override
-  String bankConfirmReferences(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Confirmer $count rapprochements par référence',
-      one: 'Confirmer $count rapprochement par référence',
-    );
-    return '$_temp0';
-  }
 
   @override
   String bankConfirmedReferences(int count) {
@@ -4279,26 +4374,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankReconArithmeticDifference =>
-      'Écart arithmétique du fichier (mouvements comptabilisés pris en charge)';
-
-  @override
-  String get bankReconBookingDate =>
-      'Date comptable enregistrée (par défaut, date de valeur)';
+      'Le fichier original ne tombe pas juste par lui-même ; écart';
 
   @override
   String get bankReconBooksUnavailable =>
-      'Écart avec les livres indisponible : solde comptable initial lié au compte et écritures complètes manquants.';
+      'Le rapport ne compare pas le solde de la banque avec la comptabilité : elle ne contient pas le solde initial de ce compte.';
 
   @override
   String get bankReconClearingUnavailable =>
-      'Compte de compensation indisponible : solde initial et données complètes de règlement manquants.';
+      'Ce qu’un prestataire de paiement détient encore ne figure pas dans ce rapport.';
 
   @override
   String get bankReconClosing => 'Solde final indiqué par la banque';
 
   @override
   String get bankReconCoverage =>
-      'Couverture partielle : la période déclarée par la banque et la couverture complète du compte ne sont pas établies.';
+      'On ne sait pas si tous les mouvements du compte sont ici : seuls comptent les relevés importés.';
 
   @override
   String get bankReconCsvMappingUnavailable =>
@@ -4306,7 +4397,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankReconFileArithmeticScope =>
-      'Le calcul du fichier compare ses soldes aux mouvements comptabilisés pris en charge et acceptés par l’analyseur d’import ; ce n’est pas un rapprochement avec les comptes.';
+      'Le fichier original contient d’autres mouvements que ceux conservés ici.';
 
   @override
   String get bankReconFormatUnavailable =>
@@ -4321,7 +4412,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les rapports de rapprochement bancaire ne sont pas disponibles pour cet export.';
 
   @override
-  String get bankReconObservedDates => 'Dates des mouvements enregistrés';
+  String get bankReconObservedDates => 'Mouvements';
 
   @override
   String get bankReconOpening => 'Solde initial indiqué par la banque';
@@ -4339,7 +4430,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankReconSeparateReads =>
-      'Les relevés, mouvements et sources sont lus séparément ; ce n’est pas un instantané figé.';
+      'Le rapport montre le relevé tel qu’il était au moment où le rapport a été établi.';
 
   @override
   String get bankReconSourceNotRetained =>
@@ -4365,8 +4456,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette version ne sait pas lire certains mouvements de ce relevé : aucun rapport n\'est établi. Mettez l\'application à jour, puis rouvrez le relevé.';
 
   @override
-  String get bankReconValueDate =>
-      'Date de valeur enregistrée (par défaut, date comptable)';
+  String get bankReconValueDate => 'date de valeur';
 
   @override
   String bankRecordedBody(String amount, String name) {
@@ -4446,6 +4536,39 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankReopenTitle => 'Rouvrir ce mouvement ?';
+
+  @override
+  String bankReportMatched(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count',
+      one: '$count',
+    );
+    return 'Rapprochés ($_temp0)';
+  }
+
+  @override
+  String bankReportOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count',
+      one: '$count',
+    );
+    return 'Ouverts ($_temp0)';
+  }
+
+  @override
+  String bankReportSetAside(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count',
+      one: '$count',
+    );
+    return 'Mis de côté ($_temp0)';
+  }
 
   @override
   String get bankReturnBody =>
@@ -4570,7 +4693,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get bankReviewSearch => 'Chercher par numéro ou client';
+  String get bankReviewSearch => 'Chercher par nom, numéro ou montant';
 
   @override
   String bankReviewSet(int count, String amount) {
@@ -4641,6 +4764,34 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankSplitReviewTitle => 'Vérifier le paiement';
 
   @override
+  String bankSpreadLine(int count, String allocated, String free) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count factures',
+      one: '$count facture',
+    );
+    return '$_temp0 · $allocated affectés · $free libres';
+  }
+
+  @override
+  String get bankSpreadPaid => 'Payé jusqu\'ici';
+
+  @override
+  String bankSpreadRestFree(String amount) {
+    return '$amount restent libres sur ce mouvement. Vous pourrez payer avec eux une facture de n\'importe quel client plus tard.';
+  }
+
+  @override
+  String bankSpreadStillFree(String amount) {
+    return '$amount encore libres';
+  }
+
+  @override
+  String get bankSpreadUndoBody =>
+      'Seule cette part est annulée : la facture la doit de nouveau, et l\'argent est libre pour n\'importe quel client. Les autres factures de ce mouvement restent comme elles sont. La part et la raison de son annulation restent conservées.';
+
+  @override
   String bankStatementCounts(int count, int open) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -4693,6 +4844,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankSupplierRefundUndo => 'Annuler le remboursement';
+
+  @override
+  String bankSureConfirm(int count, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Confirmer les $count rapprochements sûrs · $total',
+      one: 'Confirmer $count rapprochement sûr · $total',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get bankTakeBackBody =>
@@ -7764,6 +7926,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billingOnColumn => 'En vente';
 
   @override
+  String get billingOneFeeHint => 'Ce qu’un membre paie chaque mois.';
+
+  @override
   String get billingPackageDays => 'Jours';
 
   @override
@@ -8938,6 +9103,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Associé à un compte que cette version de l\'application ne peut pas lire.';
 
   @override
+  String get bookRoleOtherIncome => 'Autres produits';
+
+  @override
   String get bookRolePrepayments => 'Charges constatées d\'avance';
 
   @override
@@ -9562,6 +9730,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Pas encore stable — activé seulement si vous cochez';
 
   @override
+  String get businessKindDescAssociation =>
+      'Un club, une association ou une coopérative dont les membres paient une cotisation et dont un bureau décide.';
+
+  @override
   String get businessKindDescCoworking =>
       'Les membres réservent places, bureaux et salles sur un plan.';
 
@@ -9634,6 +9806,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get businessKindMoreTitle => 'C’est aussi… (facultatif)';
+
+  @override
+  String get businessKindNameAssociation => 'Association';
 
   @override
   String get businessKindNameCoworking => 'Espace de coworking';
@@ -12273,6 +12448,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get countryNameUS => 'États-Unis';
 
   @override
+  String countrySummaryInvoicesOnly(String country) {
+    return '$country : les factures sont prêtes ici. Interrogez votre conseiller fiscal sur la déclaration de TVA et les factures électroniques ; l\'application n\'établit encore ni l\'une ni les autres pour ce pays.';
+  }
+
+  @override
+  String countrySummaryNoVatReturn(String country) {
+    return '$country : les factures et les factures électroniques sont prêtes ici. Il n\'y a pas de déclaration de TVA.';
+  }
+
+  @override
+  String countrySummaryOwnReturn(String country) {
+    return '$country : les factures et les factures électroniques sont prêtes ici. Vous remplissez la déclaration de TVA sur le site de l\'administration fiscale.';
+  }
+
+  @override
+  String countrySummaryReady(String country) {
+    return '$country : les factures, les factures électroniques et la déclaration de TVA sont prêtes ici. Vous déposez vous-même la déclaration auprès de l\'administration fiscale.';
+  }
+
+  @override
   String countryUnknownRecovery(String code) {
     return 'Le pays de cet espace ($code) ne figure pas dans la liste de l\'application. Les informations qui en dépendent ne sont pas proposées : choisissez le pays dans les réglages de l\'espace.';
   }
@@ -12467,17 +12662,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String coverageCatalogueOnly(String operation, String country) {
-    return '$operation : catalogue seulement. $country figure au catalogue, mais aucun de ses modules n\'est installé. Vérifiez chaque obligation avec votre conseiller fiscal.';
+    return '$operation : l\'application ne le fait pas encore pour ce pays ($country). Demandez à votre conseiller fiscal ce que vous devez faire.';
   }
 
   @override
   String coverageNeedsSetup(String operation, String subject) {
-    return '$operation : à configurer. $subject est installé et n\'est pas configuré dans cet espace. Saisissez ses données dans les réglages de la plateforme de facturation électronique.';
+    return '$operation : l\'application sait le faire ($subject), mais il manque les données nécessaires. Saisissez-les dans les réglages de la plateforme de facturation électronique.';
   }
 
   @override
   String coverageNotApplicable(String operation, String country) {
-    return '$operation : sans objet. La règle ne s\'applique pas en $country.';
+    return '$operation : cela ne s\'applique pas dans ce pays ($country). Vous n\'avez rien à faire.';
   }
 
   @override
@@ -12496,11 +12691,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get coverageOpDocumentFormat => 'Format de la facture';
 
   @override
-  String get coverageOpEinvoiceGeneration => 'Fichier de facture électronique';
+  String get coverageOpEinvoiceGeneration => 'Facture électronique';
 
   @override
   String get coverageOpEinvoiceTransmission =>
-      'Transmission de la facture électronique';
+      'Envoi des factures électroniques';
 
   @override
   String get coverageOpFiscalCounterSale =>
@@ -12514,68 +12709,68 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String coverageQualified(String operation, String subject) {
-    return '$operation : qualifié. Il suit $subject, et son acceptation est enregistrée.';
+    return '$operation : l\'application sait le faire ($subject), et c\'est confirmé.';
   }
 
   @override
   String coverageStale(String operation, String subject) {
-    return '$operation : périmé. La preuve enregistrée ne correspond plus à $subject. Vérifiez le résultat avant de vous y fier.';
+    return '$operation : l\'application sait le faire ($subject). C\'était confirmé, mais cela a changé depuis : vérifiez le résultat avant de vous y fier.';
   }
 
   @override
   String get coverageSubjectCounterRegistry =>
-      'le registre des caisses du serveur';
+      'les règles de caisse de votre pays';
 
   @override
   String coverageTestOnly(String operation, String subject) {
-    return '$operation : en test seulement. Il suit $subject ; il est testé ici, et aucune acceptation n\'est enregistrée. Vérifiez le résultat avant de vous y fier.';
+    return '$operation : l\'application sait le faire ($subject). Rien d\'officiel ne le confirme encore : vérifiez le résultat avant de vous y fier.';
   }
 
   @override
   String coverageUnavailable(String operation, String country) {
-    return '$operation : indisponible. $country l\'exige, et rien d\'installé ici ne le prend en charge. Passez par le service de l\'administration ou d\'un prestataire.';
+    return '$operation : ce pays ($country) a des règles que l\'application ne respecte pas encore. Passez par le service de l\'administration fiscale ou d\'un autre prestataire.';
   }
 
   @override
   String coverageUnknown(String operation, String country) {
-    return '$operation : inconnu. Rien ici ne dit si $country l\'exige, ce qui ne le rend pas facultatif. Vérifiez l\'obligation avec votre conseiller fiscal.';
+    return '$operation : rien ici ne dit si ce pays ($country) l\'exige. Interrogez votre conseiller fiscal ; ne le considérez pas comme facultatif.';
   }
 
   @override
   String coverageVatFilingCatalogueOnly(String country) {
-    return 'Fichier de déclaration de TVA : catalogue seulement. $country figure au catalogue, mais aucun de ses modules n\'est installé : rien de propre au pays n\'est écrit. Vérifiez chaque obligation avec votre conseiller fiscal.';
+    return 'Déclaration de TVA : l\'application n\'en établit pas pour ce pays ($country). Demandez à votre conseiller fiscal ce que vous devez déposer.';
   }
 
   @override
   String coverageVatFilingNeedsSetup(String country) {
-    return 'Fichier de déclaration de TVA : à configurer. Complétez l\'identité légale que demande le fichier de déclaration de $country.';
+    return 'Déclaration de TVA : l\'application l\'établit dès que les informations légales de votre entreprise sont complètes. Complétez ce que ce pays ($country) demande.';
   }
 
   @override
   String coverageVatFilingNotApplicable(String country) {
-    return 'Fichier de déclaration de TVA : sans objet. $country taxe les ventes, pas la valeur ajoutée : aucun fichier de déclaration de TVA ne s\'applique.';
+    return 'Déclaration de TVA : il n\'y en a pas. Ce pays ($country) taxe les ventes, pas la valeur ajoutée. Demandez à votre conseiller fiscal quelles déclarations de taxe sur les ventes vous devez déposer.';
   }
 
   @override
   String get coverageVatFilingQualified =>
-      'Fichier de déclaration de TVA : qualifié. Son acceptation par l\'administration est enregistrée.';
+      'Déclaration de TVA : l\'application l\'établit, et l\'administration fiscale en a déjà accepté une venant de cette application. Vous l\'envoyez vous-même.';
 
   @override
   String get coverageVatFilingStale =>
-      'Fichier de déclaration de TVA : preuve périmée. La preuve enregistrée ne correspond plus au fichier écrit ici. Vérifiez le fichier avant de le déposer.';
+      'Déclaration de TVA : l\'application l\'établit. L\'administration fiscale en a accepté une venant de cette application, mais la déclaration a changé depuis : relisez-la avant de l\'envoyer.';
 
   @override
   String get coverageVatFilingTestOnly =>
-      'Fichier de déclaration de TVA : en test seulement. Il est testé ici, et aucune acceptation par l\'administration n\'est enregistrée. Vérifiez le fichier avant de le déposer.';
+      'Déclaration de TVA : l\'application l\'établit. L\'administration fiscale n\'en a pas encore confirmé une venant de cette application : relisez-la avant de l\'envoyer.';
 
   @override
   String coverageVatFilingUnavailable(String country) {
-    return 'Fichier de déclaration de TVA : indisponible. Aucun module installé n\'écrit le fichier de déclaration de $country, bien que ses taux de TVA soient connus. Préparez la déclaration ci-dessous et déposez-la sur le portail de l\'administration.';
+    return 'Déclaration de TVA : l\'application calcule les montants ; vous remplissez le formulaire officiel ($country) sur le site de l\'administration fiscale.';
   }
 
   @override
   String coverageVatFilingUnknown(String country) {
-    return 'Fichier de déclaration de TVA : inconnu. La référence fiscale ne pose aucune règle de TVA pour $country : on ne sait pas ici si une déclaration est due. Vérifiez l\'obligation avec votre conseiller fiscal.';
+    return 'Déclaration de TVA : rien ici ne dit si ce pays ($country) en exige une. Interrogez votre conseiller fiscal ; ne la considérez pas comme facultative.';
   }
 
   @override
@@ -15282,6 +15477,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get discoveryKindAll => 'Tous les types';
 
   @override
+  String get discoveryKindAssociations => 'Associations';
+
+  @override
   String get discoveryKindCoworking => 'Coworking';
 
   @override
@@ -15680,6 +15878,117 @@ class AppLocalizationsFr extends AppLocalizations {
       'Choisissez le schéma de l’adresse dans la liste.';
 
   @override
+  String get eInvoiceArrivedAllTheSame => 'Classer quand même';
+
+  @override
+  String get eInvoiceArrivedAllTheSameAsk =>
+      'Regardez d’abord le fichier. La facture sera ensuite dans votre boîte, à rattacher ou à refuser ; rien n’est payé.';
+
+  @override
+  String get eInvoiceArrivedAlreadyHere =>
+      'Déjà là : une facture de ce fournisseur avec ce numéro est dans DesKilo.';
+
+  @override
+  String get eInvoiceArrivedEmpty => 'Le fichier est vide.';
+
+  @override
+  String get eInvoiceArrivedEncoding =>
+      'Les caractères de ce fichier ne sont pas lisibles.';
+
+  @override
+  String get eInvoiceArrivedFileStem => 'facture fournisseur';
+
+  @override
+  String get eInvoiceArrivedFiled => 'La facture est dans votre boîte.';
+
+  @override
+  String get eInvoiceArrivedMissingField =>
+      'Il manque une donnée nécessaire à toute facture, comme son numéro, sa date ou son total.';
+
+  @override
+  String get eInvoiceArrivedNoData =>
+      'Ce PDF ne contient pas de données de facture. Ouvrez-le et saisissez la facture à la main.';
+
+  @override
+  String get eInvoiceArrivedNoName => 'Document sans nom';
+
+  @override
+  String get eInvoiceArrivedNotAvailable =>
+      'Votre plateforme n’a pas ce fichier. Cherchez la facture sur la plateforme.';
+
+  @override
+  String get eInvoiceArrivedNotDelivered =>
+      'Votre plateforme n’a pas transmis le fichier. Cherchez la facture sur la plateforme.';
+
+  @override
+  String get eInvoiceArrivedNotFiled =>
+      'La facture n’a pas pu être classée. Réessayez.';
+
+  @override
+  String get eInvoiceArrivedNotProcessed =>
+      'Votre plateforme n’a pas pu lire la facture de ce PDF. Ouvrez-le et saisissez la facture à la main.';
+
+  @override
+  String get eInvoiceArrivedNotXml => 'Le fichier est endommagé et illisible.';
+
+  @override
+  String get eInvoiceArrivedOpen => 'Enregistrer le fichier';
+
+  @override
+  String get eInvoiceArrivedOpenFailed =>
+      'Le fichier n’a pas pu être récupéré. Réessayez.';
+
+  @override
+  String get eInvoiceArrivedOtherCompany => 'Adressée à une autre entreprise';
+
+  @override
+  String get eInvoiceArrivedOtherReason =>
+      'Illisible, pour une raison que cette version de l’application ne connaît pas.';
+
+  @override
+  String eInvoiceArrivedPlatformSite(String platform) {
+    return 'Aller sur $platform';
+  }
+
+  @override
+  String get eInvoiceArrivedReading => 'Lecture des factures arrivées…';
+
+  @override
+  String get eInvoiceArrivedRejectThere =>
+      'Votre fournisseur ne l’apprend que sur votre plateforme. Refusez-la là-bas aussi.';
+
+  @override
+  String get eInvoiceArrivedTitle => 'Arrivées de votre plateforme';
+
+  @override
+  String get eInvoiceArrivedTooLarge =>
+      'Le fichier est trop volumineux pour être lu.';
+
+  @override
+  String get eInvoiceArrivedTooManyDecimals =>
+      'Un montant a plus de décimales que sa monnaie n’en permet.';
+
+  @override
+  String get eInvoiceArrivedTotalsDiffer =>
+      'Les totaux ne concordent pas : le net plus la taxe ne donne pas le total.';
+
+  @override
+  String get eInvoiceArrivedUnknownType =>
+      'Le fichier n’est ni un XML ni un PDF.';
+
+  @override
+  String get eInvoiceArrivedUnsupportedRoot =>
+      'Le fichier n’est pas une facture électronique.';
+
+  @override
+  String get eInvoiceArrivedWaiting =>
+      'Pas encore lue. Un nouvel essai a lieu à la prochaine ouverture de cette page.';
+
+  @override
+  String get eInvoiceArrivedWaitingForOthers =>
+      'Pas encore lue. Une personne qui approuve les dépenses et voit les finances la classe en ouvrant cette page.';
+
+  @override
   String get eInvoiceChannelGapBuyerEndpoint =>
       'l’adresse électronique du client (BT-49) sur son profil';
 
@@ -15888,6 +16197,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucune dépense saisie n’a ce montant.';
 
   @override
+  String get eInvoiceInboxPageTitle => 'Factures électroniques reçues';
+
+  @override
+  String get eInvoiceInboxReadIntro =>
+      'Les factures électroniques que vos fournisseurs vous envoient. Une personne qui approuve les dépenses les rapproche ou les rejette.';
+
+  @override
   String get eInvoiceInboxReason => 'Motif';
 
   @override
@@ -16094,6 +16410,15 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get eInvoiceSentNotIntact =>
       'La copie conservée de ce qui a été envoyé n\'est pas intacte : elle n\'a pas été délivrée.';
+
+  @override
+  String eInvoiceSentRefusedByPlatform(String reasons) {
+    return 'La plateforme l’a refusée : $reasons';
+  }
+
+  @override
+  String get eInvoiceSentTakenByPlatform =>
+      'Prise en charge par la plateforme, pas encore de réponse du client.';
 
   @override
   String get eInvoiceSubdivisionField =>
@@ -16495,6 +16820,52 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un jeton est enregistré (saisissez-en un nouveau pour le remplacer).';
 
   @override
+  String get einvoiceConnectionAccessRefused =>
+      'La plateforme a refusé l’accès. Copiez à nouveau l’identifiant client et le secret client depuis votre compte, enregistrez, puis vérifiez encore.';
+
+  @override
+  String einvoiceConnectionAs(String company) {
+    return 'Connecté en tant que $company.';
+  }
+
+  @override
+  String get einvoiceConnectionCheck => 'Vérifier la connexion';
+
+  @override
+  String get einvoiceConnectionCheckFailed =>
+      'La connexion n’a pas été vérifiée. Réessayez.';
+
+  @override
+  String get einvoiceConnectionConnected => 'Connecté.';
+
+  @override
+  String get einvoiceConnectionLive => 'Compte réel.';
+
+  @override
+  String get einvoiceConnectionNotReachable =>
+      'La plateforme ne répond pas. Réessayez dans quelques minutes ; si cela continue, demandez à la plateforme.';
+
+  @override
+  String get einvoiceConnectionNotYet =>
+      'La connexion ne peut pas encore être vérifiée.';
+
+  @override
+  String get einvoiceConnectionOtherCompany =>
+      'Le numéro d’entreprise de ce compte n’est pas celui de votre entreprise. Utilisez le compte de votre propre entreprise ou corrigez le numéro dans les données de votre entreprise.';
+
+  @override
+  String get einvoiceConnectionSaveFirst =>
+      'Enregistrez d’abord : la vérification utilise l’accès enregistré.';
+
+  @override
+  String get einvoiceConnectionTest =>
+      'Compte de test : pour essayer seulement, sans vraies factures.';
+
+  @override
+  String get einvoiceConnectionUnexpected =>
+      'La réponse ne vient pas d’une plateforme avec l’interface standard. Vérifiez les adresses données par votre plateforme, enregistrez, puis vérifiez encore.';
+
+  @override
   String get einvoiceCustomerSectionHelp =>
       'Où partent les factures destinées au client : son point d’accès Peppol, son portail ou l’API convenue — distinct de la plateforme gouvernementale.';
 
@@ -16525,6 +16896,58 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get einvoiceEnvUat => 'UAT (plateforme de test)';
+
+  @override
+  String get einvoiceReceivingCopy =>
+      'Ceci est le côté test de votre entreprise. La réception ne suit pas depuis le côté réel : elle est désactivée ici jusqu’à ce que vous l’activiez.';
+
+  @override
+  String einvoiceReceivingLastAsked(String when) {
+    return 'Dernière demande : $when';
+  }
+
+  @override
+  String get einvoiceReceivingNoRight =>
+      'Seule une personne autorisée à gérer les intégrations peut vérifier la connexion ou modifier ceci.';
+
+  @override
+  String get einvoiceReceivingNotAskedYet =>
+      'Pas encore demandé : la première fois sera dans l’heure.';
+
+  @override
+  String get einvoiceReceivingNotChanged =>
+      'L’interrupteur n’a pas été modifié. Réessayez.';
+
+  @override
+  String get einvoiceReceivingProblemAccess =>
+      'La dernière fois, la plateforme a refusé l’accès. Vérifiez la connexion ci-dessus.';
+
+  @override
+  String get einvoiceReceivingProblemAddress =>
+      'DesKilo ne peut pas utiliser l’adresse de la plateforme. Demandez la bonne adresse à la plateforme, enregistrez-la et vérifiez la connexion.';
+
+  @override
+  String get einvoiceReceivingProblemReach =>
+      'La dernière fois, la plateforme n’a pas répondu. DesKilo réessaie tout seul.';
+
+  @override
+  String get einvoiceReceivingProblemUnfinished =>
+      'La dernière fois, tout n’a pas pu être récupéré. DesKilo réessaie tout seul.';
+
+  @override
+  String get einvoiceReceivingSwitch =>
+      'Recevoir les factures des fournisseurs';
+
+  @override
+  String get einvoiceReceivingSwitchHelp =>
+      'DesKilo demande chaque heure à votre plateforme s’il y a de nouvelles factures.';
+
+  @override
+  String get einvoiceReceivingTitle => 'Connexion et réception';
+
+  @override
+  String get einvoiceReceivingTurnedOn =>
+      'La réception des factures des fournisseurs est maintenant activée. Vous pouvez la désactiver avec l’interrupteur ci-dessous.';
 
   @override
   String get einvoiceTestAccepted =>
@@ -18250,6 +18673,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get expenseCategoryBadVatRate => 'Saisissez un taux entre 0 et 100.';
 
   @override
+  String get expenseCategoryBankCharges => 'Frais bancaires';
+
+  @override
   String get expenseCategoryBuiltInMark => 'Intégrée';
 
   @override
@@ -18872,6 +19298,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get exportSheetNameAssetValuationRows => 'Lignes d\'évaluation';
+
+  @override
+  String get exportSheetNameBankLineEntries => 'Frais et produits bancaires';
 
   @override
   String get exportSheetNameBookAccounts => 'Plan comptable';
@@ -21844,6 +22273,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get financesYourCredit => 'Votre avoir';
 
   @override
+  String firstPlanFee(String amount) {
+    return '$amount par mois';
+  }
+
+  @override
+  String firstPlanFeeVat(String amount) {
+    return '$amount TTC par mois';
+  }
+
+  @override
   String get firstPlanHelper =>
       'La personne commence avec cette formule. Vous pourrez la changer plus tard.';
 
@@ -21937,6 +22376,51 @@ class AppLocalizationsFr extends AppLocalizations {
   String frEReportingDocumentUnsupportedCommercialLine(String number) {
     return '$number: une ligne que cette version ne sait pas lire';
   }
+
+  @override
+  String get frenchPlatformAddressMissing =>
+      'Saisissez l’adresse. Votre plateforme vous la donne.';
+
+  @override
+  String get frenchPlatformLabel => 'Plateforme française';
+
+  @override
+  String frenchPlatformNotOpened(String address) {
+    return 'La page n’a pas pu s’ouvrir. Allez sur $address dans votre navigateur.';
+  }
+
+  @override
+  String get frenchPlatformOpen => 'Ouvrir un compte chez SUPER PDP';
+
+  @override
+  String get frenchPlatformOther =>
+      'Une autre plateforme avec l’interface standard';
+
+  @override
+  String frenchPlatformPrice(
+    String perInvoice,
+    String perYear,
+    String identity,
+    String date,
+  ) {
+    return 'SUPER PDP facture $perInvoice par facture, au moins $perYear par an, et $identity pour la vérification d’identité. Prix du $date, fixés par SUPER PDP.';
+  }
+
+  @override
+  String get frenchPlatformSecretAgain =>
+      'Saisissez à nouveau le secret client : celui qui est enregistré appartient à la plateforme précédente.';
+
+  @override
+  String get frenchPlatformStepAccess =>
+      'Dans ce compte, créez un accès pour DesKilo. Vous recevez un identifiant client et un secret client.';
+
+  @override
+  String get frenchPlatformStepAccount =>
+      'Ouvrez un compte pour votre entreprise chez SUPER PDP et confirmez-y votre identité.';
+
+  @override
+  String get frenchPlatformStepSave =>
+      'Saisissez les deux ci-dessous et enregistrez. DesKilo connaît déjà les adresses.';
 
   @override
   String get gebuevProcedureAccessBody =>
@@ -22786,6 +23270,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'project': 'Ouvrez le projet voulu.',
       'purchaseOrder': 'Ouvrez le bon de commande voulu.',
       'quote': 'Ouvrez le devis voulu.',
+      'recurringCost': 'Ouvrez le coût récurrent voulu.',
       'report': 'Ouvrez le rapport voulu.',
       'request': 'Ouvrez la demande voulue.',
       'session': 'Ouvrez la séance voulue.',
@@ -22916,6 +23401,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'project': 'Projet',
       'purchaseOrder': 'Bon de commande',
       'quote': 'Devis',
+      'recurringCost': 'Coût récurrent',
       'report': 'Rapport',
       'request': 'Demande',
       'session': 'Séance',
@@ -23963,6 +24449,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String houseNoVat(String country) {
     return '$country n’a pas de TVA : rien à définir ici.';
   }
+
+  @override
+  String get houseNotRegistered =>
+      'Cette entreprise n’est pas assujettie à la TVA : rien à définir ici.';
 
   @override
   String get houseOwnFeeBands => 'Les tranches de cotisation';
@@ -29892,8 +30382,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       levels,
       locale: localeName,
-      other: '$levels niveaux',
-      one: '$levels niveau',
+      other: '$levels étages',
+      one: '$levels étage',
     );
     String _temp1 = intl.Intl.pluralLogic(
       desks,
@@ -29907,7 +30397,7 @@ class AppLocalizationsFr extends AppLocalizations {
       other: '$seats places',
       one: '$seats place',
     );
-    return '$_temp0 · $_temp1 · $_temp2';
+    return '$_temp0, $_temp1, $_temp2';
   }
 
   @override
@@ -29999,6 +30489,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get libraryNeverSites => 'Les sites et leurs adresses';
+
+  @override
+  String get libraryNoFloorPlan => 'Sans plan';
 
   @override
   String get libraryNotSupported => 'Ce modèle ne peut pas être appliqué ici.';
@@ -32692,6 +33185,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get meMeetingChange => 'Modifier la réunion';
 
   @override
+  String get meMeetingChangedMeanwhile =>
+      'Cette réunion a été modifiée sur un autre appareil depuis que vous l’avez ouverte. Rechargez-la, puis refaites votre modification.';
+
+  @override
   String get meMeetingDay => 'Jour';
 
   @override
@@ -32785,6 +33282,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get meMeetingPlace => 'Où';
+
+  @override
+  String get meMeetingReadAgain => 'Recharger';
 
   @override
   String get meMeetingSaveFailed =>
@@ -35597,6 +36097,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get officeSupplementLabel => 'Réservations de bureau';
 
   @override
+  String get onboardingChange => 'Modifier';
+
+  @override
+  String onboardingChangeNamed(String what) {
+    return 'Modifier : $what';
+  }
+
+  @override
   String get onboardingConfirmIntro => 'Voici ce qui sera créé :';
 
   @override
@@ -35631,6 +36139,35 @@ class AppLocalizationsFr extends AppLocalizations {
   String get onboardingJoinTab => 'Rejoindre un espace';
 
   @override
+  String get onboardingKindMissing =>
+      'Choisissez ce que vous faites pour continuer.';
+
+  @override
+  String get onboardingKindsChanged =>
+      'Les genres d\'activité ont été mis à jour entre-temps et relus. Vérifiez ce qui s\'active, puis créez l\'espace.';
+
+  @override
+  String get onboardingKindsUnread =>
+      'Les genres d\'activité n\'ont pas pu être lus.';
+
+  @override
+  String get onboardingMoreKinds => 'Nous faisons aussi …';
+
+  @override
+  String get onboardingNoVat => 'Vous ne facturez pas la TVA';
+
+  @override
+  String get onboardingOrdersProjects => 'Devis, commandes, projets';
+
+  @override
+  String get onboardingPlansLoading => 'Chargement des plans…';
+
+  @override
+  String onboardingRateBecomesUsual(String rate) {
+    return '$rate devient votre taux habituel.';
+  }
+
+  @override
   String get onboardingRetryAsSent => 'Relancer telle quelle';
 
   @override
@@ -35657,23 +36194,57 @@ class AppLocalizationsFr extends AppLocalizations {
       'Idéal pour essayer : chaque écran et chaque document indique qu\'il s\'agit d\'un test. Aucune facturation réelle.';
 
   @override
-  String get onboardingStartEmpty => 'Espace vide';
+  String onboardingShowAllFunctions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tout afficher ($count)',
+      one: 'Tout afficher ($count)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String onboardingShowAllPlans(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Afficher tous les plans ($count)',
+      one: 'Afficher tous les plans ($count)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingStartEmpty => 'Plan vide';
 
   @override
   String get onboardingStartEmptyDesc =>
-      'Dessinez votre propre plan sur une toile vierge.';
+      'Vous dessinez vos salles et vos tables vous-même, ou vous les ajoutez plus tard.';
 
   @override
   String get onboardingStartFrom => 'Partir de';
 
   @override
+  String get onboardingStaysOff => 'Reste désactivé';
+
+  @override
   String get onboardingStepConfirm => 'Confirmer';
+
+  @override
+  String get onboardingStepKind => 'Que faites-vous ?';
 
   @override
   String get onboardingStepName => 'Nom';
 
   @override
+  String get onboardingStepPlan => 'Votre plan';
+
+  @override
   String get onboardingStepWhere => 'Où';
+
+  @override
+  String get onboardingStepWork => 'Comment travaillez-vous ?';
 
   @override
   String get onboardingSummaryBillingOff =>
@@ -35706,10 +36277,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get onboardingTemplatesFailedEmpty =>
-      'Les modèles n’ont pas pu être chargés : cet espace démarrerait vide. Revenez en arrière pour réessayer.';
-
-  @override
   String get onboardingTitle => 'Bienvenue sur DesKilo';
 
   @override
@@ -35720,11 +36287,39 @@ class AppLocalizationsFr extends AppLocalizations {
   String get onboardingUseSuggested => 'Utiliser les réglages proposés';
 
   @override
+  String onboardingUsualFor(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'coworking': 'habituel pour un espace de coworking',
+      'studio': 'habituel pour un studio',
+      'practice': 'habituel pour un cabinet',
+      'salon': 'habituel pour un salon',
+      'freelancer': 'habituel pour un indépendant',
+      'shop': 'habituel pour un commerce',
+      'service': 'habituel pour une entreprise de services',
+      'association': 'habituel pour une association',
+      'other': 'habituel pour votre activité',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String onboardingUsualVatRate(String rate) {
+    return 'Votre taux de TVA habituel : $rate';
+  }
+
+  @override
+  String get onboardingWhoBuys => 'Qui achète chez vous';
+
+  @override
   String get onboardingWithTwin => 'Créer la paire développement et production';
 
   @override
   String get onboardingWithTwinHint =>
       'Deux espaces du même nom : un pour essayer, un qui est réel. Vous possédez les deux.';
+
+  @override
+  String get onboardingWorkIntro =>
+      'Rempli comme d\'habitude. Changez ce qui est différent chez vous.';
 
   @override
   String get orderAddressRefused =>
@@ -41271,6 +41866,18 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String purchaseBillForPeriod(String period, String day) {
+    return 'Pour $period, prévu le $day';
+  }
+
+  @override
+  String get purchaseBillForPeriodDrop => 'Ne pas rapprocher de cette échéance';
+
+  @override
+  String get purchaseBillForPeriodHint =>
+      'Une fois enregistrée, la facture part en approbation et est rapprochée de cette échéance.';
+
+  @override
   String get purchaseBillLinesKept =>
       'Les lignes que vous avez saisies restent à côté de celles de la commande. Supprimez ce qui serait compté deux fois.';
 
@@ -41291,6 +41898,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get purchaseBillNoOrder => 'Aucune commande';
 
   @override
+  String get purchaseBillNotMatched =>
+      'La facture est enregistrée, mais elle n’a pas été rapprochée de son échéance : seule une facture d’une ligne, du fournisseur du contrat, l’est automatiquement. Si la facture est encore un brouillon, envoyez-la en approbation. Ouvrez ensuite le contrat et choisissez la facture à son échéance.';
+
+  @override
   String purchaseBillOptional(String label) {
     return '$label (facultatif)';
   }
@@ -41303,8 +41914,19 @@ class AppLocalizationsFr extends AppLocalizations {
       'La commande que cette facture règle : ses montants sont repris et restent modifiables';
 
   @override
+  String purchaseBillPaidByBank(String day) {
+    return 'Payée le $day, par la banque';
+  }
+
+  @override
   String get purchaseBillReadFailed =>
       'Le brouillon n\'a pas pu être lu. Rien n\'a été modifié ; réessayez.';
+
+  @override
+  String get purchaseBillReceivedOn => 'Reçue le';
+
+  @override
+  String get purchaseBillSameDate => 'La facture porte la même date';
 
   @override
   String get purchaseBillSectionAccounting => 'Comptabilité';
@@ -41326,6 +41948,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String purchaseBillTaxRange(String low, String high) {
     return 'À ce taux, la TVA est comprise entre $low et $high.';
   }
+
+  @override
+  String get purchaseBillUndatedHint =>
+      'Sans sa date, la facture reste un brouillon. Il lui faut sa date avant l’envoi.';
 
   @override
   String purchaseBillVatLine(String rate, String tax, String deductible) {
@@ -41512,6 +42138,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchaseOrderColumnPrice => 'Prix hors TVA';
+
+  @override
+  String get purchaseOrderColumnPriceWithTax => 'Prix TTC';
 
   @override
   String get purchaseOrderColumnReceived => 'Reçu';
@@ -43167,6 +43796,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get recapEmpty => 'Rien n\'a été autoliquidé sur cette période.';
 
   @override
+  String get receivingDutyLine =>
+      'Depuis septembre 2026, vous devez pouvoir recevoir des factures électroniques. Choisissez une plateforme.';
+
+  @override
   String recordDisposalAhead(String day) {
     return 'Ceci n’est qu’un aperçu au $day. Rien ne peut être éliminé d’ici.';
   }
@@ -43853,6 +44486,192 @@ class AppLocalizationsFr extends AppLocalizations {
   String get recordsTryAgain => 'Réessayer';
 
   @override
+  String recurringCostAllMatched(String title) {
+    return 'Chaque échéance de $title jusqu’ici a déjà sa facture.';
+  }
+
+  @override
+  String get recurringCostAmountRefused =>
+      'Saisissez un montant supérieur à zéro et différent du prix actuel.';
+
+  @override
+  String get recurringCostAnotherOne => 'Un autre';
+
+  @override
+  String get recurringCostColNext => 'Prochaine échéance';
+
+  @override
+  String get recurringCostColWhat => 'Pour quoi';
+
+  @override
+  String get recurringCostComesBack => 'Cela revient régulièrement';
+
+  @override
+  String get recurringCostEnd => 'Terminer';
+
+  @override
+  String get recurringCostEndHint =>
+      'Ce qui est attendu après le dernier jour disparaît. Les échéances rapprochées d’une facture restent.';
+
+  @override
+  String get recurringCostEndReason => 'Motif (facultatif)';
+
+  @override
+  String get recurringCostEndSaved => 'Le dernier jour est enregistré.';
+
+  @override
+  String get recurringCostEndTitle => 'Terminer ce coût récurrent';
+
+  @override
+  String get recurringCostEndedChip => 'Terminés';
+
+  @override
+  String recurringCostEndedOn(String day) {
+    return 'Terminé le $day';
+  }
+
+  @override
+  String get recurringCostEndsDay => 'À une date';
+
+  @override
+  String get recurringCostEndsLabel => 'Fin';
+
+  @override
+  String get recurringCostEndsNever => 'Quand vous y mettez fin';
+
+  @override
+  String recurringCostEndsOn(String day) {
+    return 'Se termine le $day';
+  }
+
+  @override
+  String get recurringCostEndsTimes => 'Après un nombre de fois';
+
+  @override
+  String get recurringCostFromRefused =>
+      'Une échéance à cette date ou après est déjà rapprochée d’une facture ou a son propre prix. Choisissez un jour plus tardif.';
+
+  @override
+  String get recurringCostMatchFirst =>
+      'Ce fournisseur a déjà un contrat en cours. Est-ce que cela en fait partie ?';
+
+  @override
+  String recurringCostMatchTo(String title, String amount) {
+    return 'Rapprocher de $title, $amount';
+  }
+
+  @override
+  String get recurringCostNew => 'Nouveau coût récurrent';
+
+  @override
+  String get recurringCostNewPrice => 'Nouveau prix';
+
+  @override
+  String recurringCostNewPriceCounts(String day) {
+    return 'Le nouveau prix s’applique à partir de l’échéance du $day.';
+  }
+
+  @override
+  String get recurringCostNewPriceFrom => 'Valable à partir du';
+
+  @override
+  String recurringCostNext(String day) {
+    return 'Prochaine échéance le $day';
+  }
+
+  @override
+  String get recurringCostNoPeriodLeft =>
+      'Plus rien n’est attendu à partir de ce jour.';
+
+  @override
+  String get recurringCostNotSaved =>
+      'L’enregistrement a échoué. Votre saisie est conservée : réessayez.';
+
+  @override
+  String recurringCostPastPeriods(int count, String first, String last) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count échéances passées seront attendues après l’enregistrement : du $first au $last.',
+      one:
+          '$count échéance passée sera attendue après l’enregistrement : $first.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurringCostPeriodsUnread =>
+      'Les échéances de ce contrat n’ont pas pu être lues. Réessayez.';
+
+  @override
+  String recurringCostPriceFrom(String amount, String day) {
+    return '$amount à partir du $day';
+  }
+
+  @override
+  String get recurringCostPriceSave => 'Enregistrer le nouveau prix';
+
+  @override
+  String recurringCostPriceSaved(String day) {
+    return 'Le nouveau prix s’applique à partir du $day.';
+  }
+
+  @override
+  String get recurringCostPrices => 'Prix';
+
+  @override
+  String recurringCostReasonTooLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max caractères au plus.',
+      one: '$max caractère au plus.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurringCostRefused =>
+      'Ce contrat ne peut pas être modifié ici. Rien n’a été changé.';
+
+  @override
+  String get recurringCostRunning => 'En cours';
+
+  @override
+  String get recurringCostRunningUnread =>
+      'Les contrats en cours n’ont pas pu être lus. Réessayez.';
+
+  @override
+  String get recurringCostSamePriceLive =>
+      'Un autre contrat en cours de ce fournisseur a déjà ce montant et ce rythme.';
+
+  @override
+  String recurringCostSince(String day) {
+    return 'Depuis le $day';
+  }
+
+  @override
+  String get recurringCostTimesLabel => 'Nombre de fois';
+
+  @override
+  String get recurringCostsIntro =>
+      'Saisissez ici ce que l’entreprise paie régulièrement à ses fournisseurs, comme l’internet ou une assurance, et voyez ce qui est attendu à chaque période.';
+
+  @override
+  String recurringCostsOff(String feature) {
+    return 'Pour saisir ce que l’entreprise paie régulièrement, activez « $feature ».';
+  }
+
+  @override
+  String recurringCostsRentElsewhere(String lease) {
+    return 'Les loyers ne figurent pas ici. Vous les trouvez sous « $lease » et avec les pièces louées.';
+  }
+
+  @override
+  String get recurringCostsTitle => 'Coûts récurrents';
+
+  @override
   String get refFacetPerson => 'Personne';
 
   @override
@@ -44044,6 +44863,15 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalBankMatchUndoLaterFirst =>
       'C\'est le premier paiement de la facture : annulez d\'abord les paiements suivants. Rien n\'a été modifié.';
+
+  @override
+  String refusalBankRecordedFor(String customer) {
+    return 'Ce paiement est enregistré pour $customer. Annulez-le d\'abord.';
+  }
+
+  @override
+  String get refusalBankRecordedForOther =>
+      'Ce paiement est enregistré pour un autre client. Annulez-le d\'abord.';
 
   @override
   String get refusalBooksClosedPeriodDated =>
@@ -44297,6 +45125,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'La TVA de cette dépense n’est pas acceptée : choisissez un taux de TVA de cette entreprise et saisissez la TVA facturée par un fournisseur à l’étranger uniquement comme taux et montant de son document.';
 
   @override
+  String get refusalInboxAlreadyHere => 'Cette facture est déjà dans la boîte.';
+
+  @override
   String refusalMainStoreExpired(String held, String asked) {
     return 'Le magasin principal ne contient que $held sur les $asked que cette vente demande qui soient vendables : le reste a dépassé sa date. Rien n’a été prélevé et la vente n’a pas été confirmée.';
   }
@@ -44368,6 +45199,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String refusalReceiptRejectionReason(String line) {
     return 'Indiquez pourquoi les marchandises de la ligne $line sont refusées.';
   }
+
+  @override
+  String refusalReceivingFeatureOff(String function) {
+    return 'Les factures des fournisseurs ne peuvent pas être reçues tant que la fonction « $function » est désactivée. Activez-la d’abord dans les réglages.';
+  }
+
+  @override
+  String get refusalReceivingIncomplete =>
+      'L’accès à votre plateforme n’est pas complet. Remplissez tous les champs et enregistrez.';
+
+  @override
+  String get refusalReceivingNotReady =>
+      'Les factures des fournisseurs ne peuvent pas encore être reçues. Vérifiez l’accès à votre plateforme et enregistrez-le à nouveau.';
+
+  @override
+  String get refusalReceivingProvider =>
+      'Seule une plateforme française peut vous apporter les factures de vos fournisseurs. Choisissez-la comme canal et enregistrez.';
 
   @override
   String get refusalRequestOfAnother =>
@@ -48995,6 +49843,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get searchWordsActionNewQuote => 'offre, estimation, proposition';
 
   @override
+  String get searchWordsActionNewRecurringCost =>
+      'abonnement, internet, téléphone, assurance, contrat';
+
+  @override
   String get searchWordsActionNewSupplier => 'vendeur, prestataire, créancier';
 
   @override
@@ -49038,6 +49890,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionDunning => 'impayé, relancer';
+
+  @override
+  String get searchWordsFunctionEinvoiceCustomerDelivery =>
+      'recevoir factures, facture fournisseur, facture reçue, facture électronique, plateforme agréée';
 
   @override
   String get searchWordsFunctionEmployees =>
@@ -49090,6 +49946,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get searchWordsFunctionSalesOrders =>
       'bon de commande, confirmation, précommande';
+
+  @override
+  String get searchWordsFunctionScheduledExpenses =>
+      'abonnement, internet, téléphone, assurance, facture récurrente';
 
   @override
   String get searchWordsFunctionSessionAppointments =>
@@ -50319,6 +51179,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionFeeBasisSession => 'Par séance';
 
   @override
+  String get sessionFeeBasisShare => 'Part de la valeur';
+
+  @override
   String get sessionFeeBillAgain => 'Créer la facture à nouveau';
 
   @override
@@ -50490,6 +51353,26 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get sessionFeeGapCurrency => 'paiements dans une autre devise';
+
+  @override
+  String get sessionFeeGapMembership => 'venues avec un abonnement';
+
+  @override
+  String get sessionFeeGapNotInvoiced => 'places pas encore facturées';
+
+  @override
+  String get sessionFeeGapOther =>
+      'un élément que cette version de l’app ne sait pas nommer';
+
+  @override
+  String get sessionFeeGapToPay => 'places encore à payer';
+
+  @override
+  String get sessionFeeGapUnreadable =>
+      'une vente impossible à répartir entre ses séances';
+
+  @override
   String get sessionFeeLabel => 'Motif';
 
   @override
@@ -50626,6 +51509,37 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionFeeSettleTitle => 'Séances à régler';
 
   @override
+  String sessionFeeSettleWorth(String what) {
+    return 'Sa valeur n’est pas encore connue : $what.';
+  }
+
+  @override
+  String sessionFeeShare(String share) {
+    return '$share de la valeur de la séance';
+  }
+
+  @override
+  String get sessionFeeShareField => 'Part';
+
+  @override
+  String sessionFeeShareHelper(String worth, String share, String fee) {
+    return 'De la valeur de la séance, TVA comprise. Une séance d’une valeur de $worth à $share donne $fee d’honoraires.';
+  }
+
+  @override
+  String get sessionFeeShareMissing =>
+      'Saisissez un pourcentage de 0 à 100, avec deux décimales au plus.';
+
+  @override
+  String sessionFeeShareOfWorth(String share, String worth) {
+    return '$share de $worth, TVA comprise';
+  }
+
+  @override
+  String get sessionFeeShareRead =>
+      'L’intervenant voit sur son relevé la valeur de chacune de ces séances.';
+
+  @override
   String get sessionFeeStandingApproved => 'Confirmé, facture approuvée';
 
   @override
@@ -50683,6 +51597,40 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionFeeUpdate => 'Mettre à jour';
+
+  @override
+  String get sessionFeeWorthHint =>
+      'Leur relevé est confirmé et reste tel quel. Rien n’est corrigé tant que vous ne reprenez pas une différence.';
+
+  @override
+  String sessionFeeWorthLabel(String then, String now) {
+    return 'La séance valait $now au lieu de $then';
+  }
+
+  @override
+  String get sessionFeeWorthSettled =>
+      'Cette séance n’a plus besoin de correction.';
+
+  @override
+  String get sessionFeeWorthTake => 'Reprendre la différence';
+
+  @override
+  String sessionFeeWorthThenNow(
+    String then,
+    String now,
+    String paid,
+    String fee,
+  ) {
+    return 'Valeur alors $then, maintenant $now. Honoraires alors $paid, maintenant $fee.';
+  }
+
+  @override
+  String get sessionFeeWorthTitle => 'Séances dont la valeur a changé';
+
+  @override
+  String sessionFeeWorthWithout(String what) {
+    return 'Non compris : $what';
+  }
 
   @override
   String get sessionFeesEmpty =>
@@ -56471,8 +57419,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupQuestionTracksPurchases => 'Vous suivez vos achats';
 
   @override
-  String get setupQuestionVatRegistered =>
-      'L’entreprise est assujettie à la TVA';
+  String get setupQuestionVatRegistered => 'Vous facturez la TVA';
 
   @override
   String get setupReasonApproveBookings =>
@@ -56559,8 +57506,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupReasonTracksPurchases => 'Parce que vous suivez vos achats';
 
   @override
-  String get setupReasonVatRegistered =>
-      'Parce que l’entreprise est assujettie à la TVA';
+  String get setupReasonVatRegistered => 'Parce que vous facturez la TVA';
 
   @override
   String get setupRightsApplied => 'Les membres ont déjà ces droits.';
@@ -59047,9 +59993,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockEmpty => 'Rien n’est encore en stock.';
 
   @override
-  String get stockEmptyCount => 'Saisir ce qui est sur vos étagères';
-
-  @override
   String get stockEmptyFiltered => 'Rien ne correspond à ces filtres.';
 
   @override
@@ -59454,6 +60397,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String stockMappingPriceOf(String price, String unit) {
     return '$price par $unit';
+  }
+
+  @override
+  String stockMappingPriceWithTax(String unit) {
+    return 'Prix TTC par $unit';
   }
 
   @override
@@ -64235,6 +65183,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette demande a déjà servi pour autre chose. Rien n\'a été appliqué.';
 
   @override
+  String get templateAssociationFrDescription =>
+      'Pour une association de coworking en France : demi-journées du lundi au vendredi, jours fériés, cotisations à 50 % et 100 %, deux carnets pour qui ne cotise pas, les rôles du bureau et deux étages prêts à réserver.';
+
+  @override
+  String get templateAssociationFrName => 'Association de coworking (France)';
+
+  @override
   String get templateChangedSinceReview =>
       'Ce modèle a changé depuis votre relecture. Rien n\'a été appliqué ; rouvrez-le pour relire la nouvelle version.';
 
@@ -64248,7 +65203,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get templateDetailSearch => 'Chercher un réglage dans ce modèle';
 
   @override
-  String get templateDetails => 'Ce qu’il contient';
+  String get templateDetails => 'Voir le contenu';
 
   @override
   String templateExportResults(String count) {
@@ -64263,6 +65218,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get templateNoMatch =>
       'Aucun modèle ne correspond. Changez les mots, une étiquette ou une exigence.';
+
+  @override
+  String templatePlanPictureLabel(String name, String contents) {
+    return 'Plan de $name : $contents';
+  }
 
   @override
   String templatePrefer(String capability) {
@@ -64320,6 +65280,13 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get templateTinyDescription =>
+      'De quoi réserver, scanner et tout découvrir dès la première minute.';
+
+  @override
+  String get templateTinyName => 'Un petit espace';
 
   @override
   String templateValidatorsToChoose(String types) {
@@ -69766,6 +70733,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wizardStepIssue => 'Émettre';
 
   @override
+  String wizardStepNumber(String number) {
+    return 'Étape $number';
+  }
+
+  @override
+  String wizardStepNumberOf(String number, String total) {
+    return 'Étape $number sur $total';
+  }
+
+  @override
   String get wizardStepOpen => 'ouverte maintenant';
 
   @override
@@ -69776,6 +70753,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String wizardStepPlace(String step, String number, String total) {
     return '$step, étape $number sur $total';
+  }
+
+  @override
+  String wizardStepPlaceSoFar(String step, String number) {
+    return '$step, étape $number';
   }
 
   @override

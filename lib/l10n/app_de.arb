@@ -414,6 +414,8 @@
   "acctEntraTitle": "{target} mit einer Microsoft-Entra-Anwendung verbinden",
   "acctJournalLogged": "{logged, plural, =0{Kein neuer Beleg protokolliert} one{Ein Beleg protokolliert} other{{logged} Belege protokolliert}}, {unchanged, plural, one{{unchanged} unverändert} other{{unchanged} unverändert}}",
   "acctKindAcquisitionTax": "Bezugsteuer",
+  "acctKindBankCost": "Kosten aus einer Bankbewegung",
+  "acctKindBankIncome": "Ertrag aus einer Bankbewegung",
   "acctKindCreditNote": "Gutschrift",
   "acctKindExpense": "Ausgabe",
   "acctKindMemberReceipt": "Beleg eines Mitglieds",
@@ -1502,16 +1504,35 @@
   "bankBasisQrReference": "QR-Referenz",
   "bankBatchLine": "{amount} am {date}",
   "bankBatchLineConfirmed": "{invoice}: bestätigt",
-  "bankBatchLineRefused": "{invoice}: nicht bestätigt. Ordnen Sie diese Bewegung einzeln zu.",
+  "bankBatchLineNotSaved": "{invoice}: nicht bestätigt. {reason}",
   "bankBatchResultTitle": "{count, plural, =0{Keine Zuordnung wurde bestätigt} one{1 Zuordnung wurde bestätigt} other{{count} Zuordnungen wurden bestätigt}}",
   "bankBatchSettles": "Begleicht {invoice} von {member}",
   "bankBatchTitle": "Diese Zuordnungen bestätigen?",
   "bankBatchTotal": "Summe in {currency}: {amount}",
+  "bankBillApprovedNotMatched": "Die Rechnung ist freigegeben. Die Buchung ist ihr noch nicht zugeordnet. {why}",
   "bankBillBasisIban": "vorgeschlagen: IBAN des Lieferanten",
   "bankBillBasisName": "vorgeschlagen: Name des Lieferanten",
+  "bankBillChanged": "Die Rechnung wurde inzwischen geändert. Sehen Sie sie sich noch einmal an.",
+  "bankBillHigher": "Die Rechnung ist {amount} höher.",
+  "bankBillLower": "Die Rechnung ist {amount} niedriger.",
+  "bankBillMatchNow": "Buchung zuordnen · {amount}",
+  "bankBillOtherCurrency": "Die Rechnung ist in einer anderen Währung als die Buchung.",
+  "bankBillRightAndPaid": "Die Rechnung stimmt und ist bezahlt · {amount}",
+  "bankBillWaitsFor": "Wartet auf: {who}, um die Rechnung freizugeben",
+  "bankCheckAddsUp": "Die Rechnung geht auf",
+  "bankCheckDiffers": "Die Rechnung geht nicht auf: {amount} Unterschied",
+  "bankCheckExplained": "{explained, plural, one{{explained}} other{{explained}}} von {movements, plural, one{{movements}} other{{movements}}} geklärt",
+  "bankCheckFirst": "Der erste Auszug dieses Kontos",
+  "bankCheckFollows": "Schließt an den letzten Auszug an",
+  "bankCheckMissing": "{amount} fehlen zwischen zwei Auszügen",
+  "bankCheckOverlaps": "Hat Tage mit dem letzten Auszug gemeinsam: Ob einer fehlt, ist nicht bekannt.",
+  "bankCheckSum": "Anfang {opening} + Bewegungen {movements} = Ende {closing}",
+  "bankCheckSumShared": "Ein anderer Auszug enthält einige derselben Tage, daher lässt sich die Summe nicht prüfen.",
+  "bankCheckSumUnknown": "Bewegungen {movements}. Die Bank nennt nicht beide Salden, daher lässt sich die Summe nicht prüfen.",
+  "bankCheckUnknown": "Ob davor ein Auszug fehlt, ist nicht bekannt: Die Bank nennt nicht beide Salden.",
+  "bankCheckWorkedOut": "Der Anfangssaldo ist aus dem Endsaldo errechnet.",
   "bankChooseMovement": "Wählen Sie links einen Zahlungseingang: seine offenen Rechnungen stehen dann hier.",
   "bankChooseOtherEnd": "Keine Rechnung: andere Möglichkeiten",
-  "bankConfirmReferences": "{count, plural, one{1 Zuordnung per Referenz bestätigen} other{{count} Zuordnungen per Referenz bestätigen}}",
   "bankConfirmedReferences": "{count, plural, one{1 Zahlung zugeordnet.} other{{count} Zahlungen zugeordnet.}}",
   "bankCsvAccount": "Konto (IBAN)",
   "bankCsvAccountHint": "Eine Tabelle nennt selten ihr Konto; dasselbe Konto hält seine Bewegungen von denen eines anderen getrennt.",
@@ -1768,19 +1789,15 @@
   "@bankReconAccount": {
     "description": "#2380 partial bank reconciliation report: bankReconAccount."
   },
-  "bankReconArithmeticDifference": "Rechnerische Differenz der Auszugsdatei (unterstützte gebuchte Bewegungen)",
+  "bankReconArithmeticDifference": "Die Originaldatei geht für sich nicht auf; Unterschied",
   "@bankReconArithmeticDifference": {
     "description": "#2380 statement-file arithmetic limitation: bankReconArithmeticDifference."
   },
-  "bankReconBookingDate": "Gespeichertes Buchungsdatum (gegebenenfalls Valutadatum)",
-  "@bankReconBookingDate": {
-    "description": "#2380 partial bank reconciliation report: bankReconBookingDate."
-  },
-  "bankReconBooksUnavailable": "Differenz zum Buchwerk nicht verfügbar: kontobezogener Anfangssaldo und vollständige Buchungen fehlen.",
+  "bankReconBooksUnavailable": "Der Bericht vergleicht den Banksaldo nicht mit der Buchhaltung: Dort fehlt der Anfangssaldo dieses Kontos.",
   "@bankReconBooksUnavailable": {
     "description": "#2380 partial bank reconciliation report: bankReconBooksUnavailable."
   },
-  "bankReconClearingUnavailable": "Verrechnungssaldo nicht verfügbar: Anfangssaldo und vollständige Abrechnungsdaten fehlen.",
+  "bankReconClearingUnavailable": "Was ein Zahlungsanbieter noch hält, steht nicht in diesem Bericht.",
   "@bankReconClearingUnavailable": {
     "description": "#2380 partial bank reconciliation report: bankReconClearingUnavailable."
   },
@@ -1788,7 +1805,7 @@
   "@bankReconClosing": {
     "description": "#2380 partial bank reconciliation report: bankReconClosing."
   },
-  "bankReconCoverage": "Teilweise Abdeckung: Der gemeldete Bankzeitraum und die vollständige Kontoabdeckung sind nicht belegt.",
+  "bankReconCoverage": "Ob hier alle Bewegungen des Kontos stehen, ist nicht bekannt: Es zählen nur die eingelesenen Auszüge.",
   "@bankReconCoverage": {
     "description": "#2380 partial bank reconciliation report: bankReconCoverage."
   },
@@ -1796,7 +1813,7 @@
   "@bankReconCsvMappingUnavailable": {
     "description": "#2380 statement-file arithmetic limitation: bankReconCsvMappingUnavailable."
   },
-  "bankReconFileArithmeticScope": "Die Auszugsdatei-Berechnung vergleicht ihre Salden mit unterstützten gebuchten Bewegungen, die der Importparser annimmt; sie ist kein Abgleich mit der Buchhaltung.",
+  "bankReconFileArithmeticScope": "Die Originaldatei enthält andere Bewegungen als die hier gespeicherten.",
   "@bankReconFileArithmeticScope": {
     "description": "#2380 scope of statement-file arithmetic, mandatory in customized output."
   },
@@ -1812,7 +1829,7 @@
   "@bankReconNotIncluded": {
     "description": "#2380 partial bank reconciliation report: bankReconNotIncluded."
   },
-  "bankReconObservedDates": "Daten gespeicherter Bewegungen",
+  "bankReconObservedDates": "Bewegungen",
   "@bankReconObservedDates": {
     "description": "#2380 partial bank reconciliation report: bankReconObservedDates."
   },
@@ -1832,7 +1849,7 @@
   "@bankReconRequestedPeriod": {
     "description": "#2380 partial bank reconciliation report: bankReconRequestedPeriod."
   },
-  "bankReconSeparateReads": "Auszüge, Bewegungen und Quelle werden getrennt gelesen; dies ist keine feste Momentaufnahme.",
+  "bankReconSeparateReads": "Der Bericht zeigt den Auszug so, wie er beim Erstellen des Berichts stand.",
   "@bankReconSeparateReads": {
     "description": "#2380 partial bank reconciliation report: bankReconSeparateReads."
   },
@@ -1857,7 +1874,7 @@
     "description": "#2380 statement-file arithmetic limitation: bankReconUnmappedCount."
   },
   "bankReconUnreadable": "Diese Version kann einige Buchungen dieses Kontoauszugs nicht lesen, daher wird kein Bericht erstellt. Aktualisieren Sie die App und öffnen Sie den Kontoauszug erneut.",
-  "bankReconValueDate": "Gespeichertes Valutadatum (gegebenenfalls Buchungsdatum)",
+  "bankReconValueDate": "Wertstellung",
   "@bankReconValueDate": {
     "description": "#2380 partial bank reconciliation report: bankReconValueDate."
   },
@@ -1879,6 +1896,9 @@
   "bankReopenBody": "Die Bewegung ist wieder offen und wartet auf ihre Zuordnung. Was sie war, bleibt mit Ihrem Grund festgehalten.",
   "bankReopenConfirm": "Wieder öffnen",
   "bankReopenTitle": "Diese Bewegung wieder öffnen?",
+  "bankReportMatched": "Zugeordnet ({count, plural, one{{count}} other{{count}}})",
+  "bankReportOpen": "Offen ({count, plural, one{{count}} other{{count}}})",
+  "bankReportSetAside": "Beiseitegelegt ({count, plural, one{{count}} other{{count}}})",
   "bankReturnBody": "Dieser Geldeingang bringt vielleicht eine Zahlung vom selben Konto zurück. Bestätigt, wird jede Zahlung des Ausgangs mit Ihrer Begründung rückgängig gemacht, eine damit bezahlte Rechnung ist wieder fällig, und beide Bewegungen nennen einander. Wird eine wieder geöffnet, öffnen sich beide; die Zahlungen bleiben rückgängig gemacht.",
   "bankReturnConfirm": "Rückkehr bestätigen",
   "bankReturnLine": "Ausgezahlt am {day}",
@@ -2035,7 +2055,7 @@
       }
     }
   },
-  "bankReviewSearch": "Nach Nummer oder Kunde suchen",
+  "bankReviewSearch": "Nach Name, Nummer oder Betrag suchen",
   "@bankReviewSearch": {
     "description": "Label of the search over invoices."
   },
@@ -2093,6 +2113,11 @@
   "@bankSplitReviewTitle": {
     "description": "Title of the review of a payment from the bank."
   },
+  "bankSpreadLine": "{count, plural, one{{count} Rechnung} other{{count} Rechnungen}} · {allocated} zugeordnet · {free} frei",
+  "bankSpreadPaid": "Bisher bezahlt",
+  "bankSpreadRestFree": "{amount} bleiben auf dieser Bewegung frei. Damit können Sie später eine Rechnung jedes Kunden bezahlen.",
+  "bankSpreadStillFree": "{amount} noch frei",
+  "bankSpreadUndoBody": "Nur dieser Teil wird zurückgenommen: Die Rechnung ist um diesen Betrag wieder offen, und das Geld ist für jeden Kunden frei. Die übrigen Rechnungen dieser Bewegung bleiben, wie sie sind. Der Teil und der Grund der Rücknahme bleiben festgehalten.",
   "bankStatementCounts": "{count, plural, one{1 Bewegung} other{{count} Bewegungen}}, {open, plural, one{{open} offen} other{{open} offen}}",
   "bankStatementOriginal": "Originaldatei herunterladen",
   "bankStatementPeriod": "{account} · {from} – {to}",
@@ -2104,6 +2129,7 @@
   "bankSupplierRefundBody": "Ein Lieferant schuldet dem Unternehmen Geld aus einer Gutschrift. Ordnen Sie die Bewegung zu, gleicht sie aus, was der Lieferant schuldet; Kosten und Umsatzsteuer werden nicht gebucht.",
   "bankSupplierRefundTitle": "Zahlt ein Lieferant Geld zurück?",
   "bankSupplierRefundUndo": "Erstattung rückgängig machen",
+  "bankSureConfirm": "{count, plural, one{Die sichere Zuordnung bestätigen · {total}} other{Die {count} sicheren Zuordnungen bestätigen · {total}}}",
   "bankTakeBackBody": "Die Zahlung wird auf dem Konto des Kunden durch eine Korrektur aufgehoben und die Bewegung ist wieder offen. Der Grund bleibt festgehalten.",
   "bankTakeBackTitle": "Diese Zahlung zurücknehmen?",
   "bankUnattachedAssign": "Einem Konto hinzufügen",
@@ -4221,6 +4247,7 @@
     "description": "Title above the new-day-pack form on the billing screen (#537)"
   },
   "billingOnColumn": "Im Verkauf",
+  "billingOneFeeHint": "Was ein Mitglied jeden Monat zahlt.",
   "billingPackageDays": "Tage",
   "billingPackageDaysInvalid": "Eine ganze Zahl von Tagen, mindestens 1.",
   "@billingPackageDaysInvalid": {
@@ -4648,6 +4675,7 @@
   "bookRoleFees": "Gebühren des Zahlungsdienstes",
   "bookRoleFixedAssets": "Anlagevermögen (Ausstattung)",
   "bookRoleMappedUnreadable": "Einem Konto zugeordnet, das diese Version der App nicht lesen kann.",
+  "bookRoleOtherIncome": "Übrige Erträge",
   "bookRolePrepayments": "Aktive Rechnungsabgrenzung",
   "bookRolePurchasesGoods": "Wareneinkauf zum Weiterverkauf",
   "bookRoleRevenue": "Erlöse",
@@ -4988,6 +5016,7 @@
   "businessKindComesOn": "Kommt dazu",
   "businessKindConsentLater": "Sie können sie später unter Funktionen einschalten.",
   "businessKindConsentTitle": "Noch nicht stabil — nur eingeschaltet, wenn Sie es ankreuzen",
+  "businessKindDescAssociation": "Ein Klub, ein Verein oder eine Genossenschaft mit Mitgliedern, die einen Beitrag zahlen, und einem Vorstand, der entscheidet.",
   "businessKindDescCoworking": "Mitglieder buchen Plätze, Tische und Räume auf einem Raumplan.",
   "businessKindDescFreelancer": "Eine Person, die ihre eigenen Leistungen verkauft und abrechnet: Kunden, Angebote und Rechnungen, ohne Räume.",
   "businessKindDescPractice": "Termine: Massage, Therapie, Coaching, Beratung.",
@@ -5007,6 +5036,7 @@
   "businessKindKeepPlaces": "{floors, plural, one{Platzbuchung behalten: die Etage und ihre Buchungen bleiben, wie sie sind} other{Platzbuchung behalten: die {floors} Etagen und ihre Buchungen bleiben, wie sie sind}}",
   "businessKindListAnd": "{list} und {last}",
   "businessKindMoreTitle": "Es ist auch … (optional)",
+  "businessKindNameAssociation": "Verein",
   "businessKindNameCoworking": "Coworking-Space",
   "businessKindNameFreelancer": "Freiberufler:in",
   "businessKindNamePractice": "Praxis",
@@ -6330,6 +6360,42 @@
     "description": "#711 - globalization"
   },
   "countryNameUS": "Vereinigte Staaten",
+  "countrySummaryInvoicesOnly": "{country}: Rechnungen sind hier bereit. Fragen Sie Ihre Steuerberatung nach der Umsatzsteuererklärung und den E-Rechnungen; beides erstellt die App für dieses Land noch nicht.",
+  "@countrySummaryInvoicesOnly": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does only the invoices. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countrySummaryNoVatReturn": "{country}: Rechnungen und E-Rechnungen sind hier bereit. Eine Umsatzsteuererklärung gibt es nicht.",
+  "@countrySummaryNoVatReturn": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does the e-invoice and the country has no VAT return. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countrySummaryOwnReturn": "{country}: Rechnungen und E-Rechnungen sind hier bereit. Die Umsatzsteuererklärung füllen Sie auf der Website des Finanzamts aus.",
+  "@countrySummaryOwnReturn": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does the e-invoice, the VAT return is filled in on the official site. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countrySummaryReady": "{country}: Rechnungen, E-Rechnungen und die Umsatzsteuererklärung sind hier bereit. Die Erklärung reichen Sie selbst beim Finanzamt ein.",
+  "@countrySummaryReady": {
+    "description": "The one sentence beside a country being chosen (setup, Add house): the app does the VAT return and the e-invoice. The placeholder is the country's name, first and with a colon so that no article is needed",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
   "countryUnknownRecovery": "Das Land dieses Workspace ({code}) steht nicht in der Liste der App. Die davon abhängigen Angaben werden nicht angeboten: Bitte wählen Sie das Land in den Workspace-Einstellungen.",
   "countryUnsupportedRecovery": "Das Land dieses Workspace ({code}) erfordert eine neuere Version der App. Die davon abhängigen Angaben werden nicht angeboten: Bitte aktualisieren Sie die App.",
   "courseAsk": "Kursreihe anfragen",
@@ -6393,7 +6459,7 @@
   "@courtesyNone": {
     "description": "#912 courtesy title: courtesyNone"
   },
-  "coverageCatalogueOnly": "{operation}: nur im Katalog. {country} steht im Katalog, aber kein Modul dafür ist installiert. Prüfen Sie jede Pflicht mit Ihrer Steuerberatung.",
+  "coverageCatalogueOnly": "{operation}: Für dieses Land ({country}) kann die App das noch nicht. Fragen Sie Ihre Steuerberatung, was Sie tun müssen.",
   "@coverageCatalogueOnly": {
     "description": "#5305 country coverage of an operation: the country is in the catalogue with no installed module. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -6405,7 +6471,7 @@
       }
     }
   },
-  "coverageNeedsSetup": "{operation}: Einrichtung nötig. {subject} ist installiert und in diesem Bereich nicht eingerichtet. Tragen Sie die Angaben in den Einstellungen der E-Rechnungsplattform ein.",
+  "coverageNeedsSetup": "{operation}: Die App kann das ({subject}), aber die nötigen Angaben fehlen. Tragen Sie sie in den Einstellungen der E-Rechnungs-Plattform ein.",
   "@coverageNeedsSetup": {
     "description": "#5305 country coverage of an operation: the connector is installed and this space has not configured it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -6417,7 +6483,7 @@
       }
     }
   },
-  "coverageNotApplicable": "{operation}: nicht anwendbar. Die Regel gilt in {country} nicht.",
+  "coverageNotApplicable": "{operation}: In diesem Land ({country}) gilt das nicht. Sie müssen nichts tun.",
   "@coverageNotApplicable": {
     "description": "#5305 country coverage of an operation: the rule does not apply in the country. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -6449,11 +6515,11 @@
   "@coverageOpDocumentFormat": {
     "description": "The operation name in a country coverage notice: the printed invoice format the country requires"
   },
-  "coverageOpEinvoiceGeneration": "E-Rechnungsdatei",
+  "coverageOpEinvoiceGeneration": "E-Rechnung",
   "@coverageOpEinvoiceGeneration": {
     "description": "#5305 the operation name in a country coverage notice"
   },
-  "coverageOpEinvoiceTransmission": "Übermittlung der E-Rechnung",
+  "coverageOpEinvoiceTransmission": "Versand von E-Rechnungen",
   "@coverageOpEinvoiceTransmission": {
     "description": "#5305 the operation name in a country coverage notice"
   },
@@ -6469,7 +6535,7 @@
   "@coverageOpPayments": {
     "description": "The operation name in a country coverage notice: the payment means the country uses"
   },
-  "coverageQualified": "{operation}: qualifiziert. Es folgt {subject}, und seine Annahme ist erfasst.",
+  "coverageQualified": "{operation}: Die App kann das ({subject}), und es ist bestätigt.",
   "@coverageQualified": {
     "description": "#5305 country coverage of an operation: a per-country record confirms it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -6481,7 +6547,7 @@
       }
     }
   },
-  "coverageStale": "{operation}: veraltet. Der erfasste Nachweis passt nicht mehr zu {subject}. Prüfen Sie das Ergebnis, bevor Sie sich darauf verlassen.",
+  "coverageStale": "{operation}: Die App kann das ({subject}). Es war bestätigt und hat sich seitdem geändert; prüfen Sie das Ergebnis, bevor Sie sich darauf verlassen.",
   "@coverageStale": {
     "description": "#5305 country coverage of an operation: the recorded proof no longer matches. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -6493,11 +6559,11 @@
       }
     }
   },
-  "coverageSubjectCounterRegistry": "das Kassenregister des Servers",
+  "coverageSubjectCounterRegistry": "die Kassenregeln Ihres Landes",
   "@coverageSubjectCounterRegistry": {
     "description": "#5305 what a till cell rests on, inserted as subject in the coverage sentences"
   },
-  "coverageTestOnly": "{operation}: nur getestet. Es folgt {subject}; es ist hier getestet, eine Annahme ist nicht erfasst. Prüfen Sie das Ergebnis, bevor Sie sich darauf verlassen.",
+  "coverageTestOnly": "{operation}: Die App kann das ({subject}). Amtlich bestätigt ist es noch nicht; prüfen Sie das Ergebnis, bevor Sie sich darauf verlassen.",
   "@coverageTestOnly": {
     "description": "#5305 country coverage of an operation: installed and tested; no acceptance recorded. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -6509,7 +6575,7 @@
       }
     }
   },
-  "coverageUnavailable": "{operation}: nicht verfügbar. {country} verlangt es, und nichts hier Installiertes leistet es. Nutzen Sie dafür den Dienst der Behörde oder eines Anbieters.",
+  "coverageUnavailable": "{operation}: Dafür gelten in diesem Land ({country}) Regeln, die die App noch nicht erfüllt. Nutzen Sie den Dienst des Finanzamts oder eines anderen Anbieters.",
   "@coverageUnavailable": {
     "description": "#5305 country coverage of an operation: the obligation is known and nothing installed carries it. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -6521,7 +6587,7 @@
       }
     }
   },
-  "coverageUnknown": "{operation}: unbekannt. Nichts hier sagt, ob {country} es verlangt; freiwillig ist es dadurch nicht. Prüfen Sie die Pflicht mit Ihrer Steuerberatung.",
+  "coverageUnknown": "{operation}: Hier steht nicht, ob dieses Land ({country}) das verlangt. Fragen Sie Ihre Steuerberatung; halten Sie es nicht für freiwillig.",
   "@coverageUnknown": {
     "description": "#5305 country coverage of an operation: nothing says whether the obligation exists; never optional. placeholders: the operation name, then the localized country name or the connector, format or registry it rests on",
     "placeholders": {
@@ -6533,7 +6599,7 @@
       }
     }
   },
-  "coverageVatFilingCatalogueOnly": "Datei der Umsatzsteuererklärung: nur im Katalog. {country} steht im Katalog, aber kein Modul dafür ist installiert: Nichts Landesspezifisches wird geschrieben. Prüfen Sie jede Pflicht mit Ihrer Steuerberatung.",
+  "coverageVatFilingCatalogueOnly": "Umsatzsteuererklärung: Für dieses Land ({country}) erstellt die App keine. Fragen Sie Ihre Steuerberatung, was Sie abgeben müssen.",
   "@coverageVatFilingCatalogueOnly": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country is in the catalogue with no installed module. the placeholder is the country code",
     "placeholders": {
@@ -6542,7 +6608,7 @@
       }
     }
   },
-  "coverageVatFilingNeedsSetup": "Datei der Umsatzsteuererklärung: Einrichtung nötig. Ergänzen Sie die rechtlichen Angaben, die die Erklärungsdatei für {country} verlangt.",
+  "coverageVatFilingNeedsSetup": "Umsatzsteuererklärung: Die App erstellt sie, sobald die rechtlichen Angaben Ihres Unternehmens vollständig sind. Ergänzen Sie, was dieses Land ({country}) verlangt.",
   "@coverageVatFilingNeedsSetup": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the writer is installed and asks for setup. the placeholder is the country code",
     "placeholders": {
@@ -6551,7 +6617,7 @@
       }
     }
   },
-  "coverageVatFilingNotApplicable": "Datei der Umsatzsteuererklärung: nicht anwendbar. {country} besteuert Verkäufe, nicht den Mehrwert: Es gilt keine Datei einer Umsatzsteuererklärung.",
+  "coverageVatFilingNotApplicable": "Umsatzsteuererklärung: Es gibt keine. In diesem Land ({country}) werden Verkäufe besteuert, nicht der Mehrwert. Fragen Sie Ihre Steuerberatung, welche Erklärungen zur Verkaufssteuer Sie abgeben müssen.",
   "@coverageVatFilingNotApplicable": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the country taxes sales, not value added. the placeholder is the country code",
     "placeholders": {
@@ -6560,19 +6626,19 @@
       }
     }
   },
-  "coverageVatFilingQualified": "Datei der Umsatzsteuererklärung: qualifiziert. Ihre Annahme durch die Behörde ist erfasst.",
+  "coverageVatFilingQualified": "Umsatzsteuererklärung: Die App erstellt sie, und das Finanzamt hat bereits eine aus dieser App angenommen. Sie geben sie selbst ab.",
   "@coverageVatFilingQualified": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a per-country record confirms the writer."
   },
-  "coverageVatFilingStale": "Datei der Umsatzsteuererklärung: Nachweis veraltet. Der erfasste Nachweis passt nicht mehr zu der Datei, die hier geschrieben wird. Prüfen Sie die Datei vor der Abgabe.",
+  "coverageVatFilingStale": "Umsatzsteuererklärung: Die App erstellt sie. Das Finanzamt hat eine aus dieser App angenommen, seitdem hat sich die Erklärung aber geändert; lesen Sie sie deshalb durch, bevor Sie sie abgeben.",
   "@coverageVatFilingStale": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the recorded proof no longer matches the module."
   },
-  "coverageVatFilingTestOnly": "Datei der Umsatzsteuererklärung: nur getestet. Sie ist hier getestet, eine Annahme durch die Behörde ist nicht erfasst. Prüfen Sie die Datei vor der Abgabe.",
+  "coverageVatFilingTestOnly": "Umsatzsteuererklärung: Die App erstellt sie. Das Finanzamt hat noch keine aus dieser App bestätigt; lesen Sie sie deshalb durch, bevor Sie sie abgeben.",
   "@coverageVatFilingTestOnly": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: a writer is installed and tested; no acceptance recorded."
   },
-  "coverageVatFilingUnavailable": "Datei der Umsatzsteuererklärung: nicht verfügbar. Kein installiertes Modul schreibt die Erklärungsdatei für {country}, obwohl die Steuersätze bekannt sind. Bereiten Sie die Erklärung unten vor und reichen Sie sie im Portal der Behörde ein.",
+  "coverageVatFilingUnavailable": "Umsatzsteuererklärung: Die App berechnet die Zahlen; das amtliche Formular ({country}) füllen Sie auf der Website des Finanzamts aus.",
   "@coverageVatFilingUnavailable": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: VAT rates known, no installed writer. the placeholder is the country code",
     "placeholders": {
@@ -6581,7 +6647,7 @@
       }
     }
   },
-  "coverageVatFilingUnknown": "Datei der Umsatzsteuererklärung: unbekannt. Die Steuerreferenz nennt für {country} keine Umsatzsteuerregel, daher ist hier nicht bekannt, ob eine Erklärung fällig ist. Prüfen Sie die Pflicht mit Ihrer Steuerberatung.",
+  "coverageVatFilingUnknown": "Umsatzsteuererklärung: Hier steht nicht, ob dieses Land ({country}) eine verlangt. Fragen Sie Ihre Steuerberatung, und gehen Sie nicht davon aus, dass keine nötig ist.",
   "@coverageVatFilingUnknown": {
     "description": "#5116 VAT declarations screen, country coverage of the VAT return file: the reference states no VAT rule for the country. the placeholder is the country code",
     "placeholders": {
@@ -7955,6 +8021,7 @@
   "discoveryFiltersTitle": "Nach Veröffentlichtem filtern",
   "discoveryHoursClosed": "Keine regelmäßigen Öffnungstage veröffentlicht",
   "discoveryKindAll": "Alle Arten",
+  "discoveryKindAssociations": "Vereine",
   "discoveryKindCoworking": "Coworking",
   "discoveryKindFreelancers": "Freiberufler:innen",
   "discoveryKindNoMatch": "Nichts gefunden in „{kind}“",
@@ -8270,6 +8337,36 @@
   "dunningSettingsTitle": "Mahnregeln",
   "eInvoiceAddressIdentifierRefused": "Diese Kennung hat nicht die Form des Schemas {scheme}.",
   "eInvoiceAddressSchemeRefused": "Wählen Sie das Adressschema aus der Liste.",
+  "eInvoiceArrivedAllTheSame": "Trotzdem ablegen",
+  "eInvoiceArrivedAllTheSameAsk": "Sehen Sie sich die Datei zuerst an. Die Rechnung steht dann in Ihrem Eingang und kann zugeordnet oder abgelehnt werden; bezahlt wird nichts.",
+  "eInvoiceArrivedAlreadyHere": "Schon da: Eine Rechnung dieses Lieferanten mit dieser Nummer ist bereits in DesKilo.",
+  "eInvoiceArrivedEmpty": "Die Datei ist leer.",
+  "eInvoiceArrivedEncoding": "Die Zeichen in dieser Datei sind nicht lesbar.",
+  "eInvoiceArrivedFileStem": "eingegangene Rechnung",
+  "eInvoiceArrivedFiled": "Die Rechnung ist in Ihrem Eingang.",
+  "eInvoiceArrivedMissingField": "Eine Angabe fehlt, die jede Rechnung braucht, etwa Nummer, Datum oder Gesamtbetrag.",
+  "eInvoiceArrivedNoData": "Dieses PDF enthält keine Rechnungsdaten. Öffnen Sie es und geben Sie die Rechnung von Hand ein.",
+  "eInvoiceArrivedNoName": "Dokument ohne Namen",
+  "eInvoiceArrivedNotAvailable": "Ihre Plattform hat diese Datei nicht. Suchen Sie die Rechnung dort.",
+  "eInvoiceArrivedNotDelivered": "Ihre Plattform hat die Datei nicht übergeben. Suchen Sie die Rechnung dort.",
+  "eInvoiceArrivedNotFiled": "Die Rechnung konnte nicht abgelegt werden. Versuchen Sie es noch einmal.",
+  "eInvoiceArrivedNotProcessed": "Ihre Plattform konnte die Rechnung in diesem PDF nicht lesen. Öffnen Sie es und geben Sie die Rechnung von Hand ein.",
+  "eInvoiceArrivedNotXml": "Die Datei ist beschädigt und nicht lesbar.",
+  "eInvoiceArrivedOpen": "Datei speichern",
+  "eInvoiceArrivedOpenFailed": "Die Datei konnte nicht geholt werden. Versuchen Sie es noch einmal.",
+  "eInvoiceArrivedOtherCompany": "An ein anderes Unternehmen gerichtet",
+  "eInvoiceArrivedOtherReason": "Nicht lesbar, aus einem Grund, den diese Version der App nicht kennt.",
+  "eInvoiceArrivedPlatformSite": "Zu {platform}",
+  "eInvoiceArrivedReading": "Die angekommenen Rechnungen werden gelesen…",
+  "eInvoiceArrivedRejectThere": "Ihr Lieferant erfährt das nur auf Ihrer Plattform. Lehnen Sie die Rechnung auch dort ab.",
+  "eInvoiceArrivedTitle": "Von Ihrer Plattform angekommen",
+  "eInvoiceArrivedTooLarge": "Die Datei ist zu groß, um gelesen zu werden.",
+  "eInvoiceArrivedTooManyDecimals": "Ein Betrag hat mehr Nachkommastellen, als seine Währung erlaubt.",
+  "eInvoiceArrivedTotalsDiffer": "Die Summen stimmen nicht: Netto plus Steuer ergibt nicht den Gesamtbetrag.",
+  "eInvoiceArrivedUnknownType": "Die Datei ist weder XML noch PDF.",
+  "eInvoiceArrivedUnsupportedRoot": "Die Datei ist keine elektronische Rechnung.",
+  "eInvoiceArrivedWaiting": "Noch nicht gelesen. Beim nächsten Öffnen dieser Seite wird es noch einmal versucht.",
+  "eInvoiceArrivedWaitingForOthers": "Noch nicht gelesen. Wer Ausgaben genehmigt und die Finanzen sieht, legt sie durch Öffnen dieser Seite ab.",
   "eInvoiceChannelGapBuyerEndpoint": "die elektronische Adresse des Kunden (BT-49) in seinem Profil",
   "@eInvoiceChannelGapBuyerEndpoint": {
     "description": "#2358 channel gap"
@@ -8477,6 +8574,14 @@
   "@eInvoiceInboxNoCandidate": {
     "description": "#2358 supplier e-invoice inbox"
   },
+  "eInvoiceInboxPageTitle": "Empfangene E-Rechnungen",
+  "@eInvoiceInboxPageTitle": {
+    "description": "title of the page with the received invoices alone, and of the door to it"
+  },
+  "eInvoiceInboxReadIntro": "E-Rechnungen, die Ihre Lieferanten Ihnen schicken. Wer Ausgaben genehmigt, ordnet sie zu oder lehnt sie ab.",
+  "@eInvoiceInboxReadIntro": {
+    "description": "above the received invoices, for somebody who reads them and does not decide on them"
+  },
   "eInvoiceInboxReason": "Grund",
   "@eInvoiceInboxReason": {
     "description": "#2358 supplier e-invoice inbox"
@@ -8681,6 +8786,8 @@
   "@eInvoiceSentNotIntact": {
     "description": "#4120 refusal DKI09: the stored sent document no longer matches its hash"
   },
+  "eInvoiceSentRefusedByPlatform": "Die Plattform hat sie abgelehnt: {reasons}",
+  "eInvoiceSentTakenByPlatform": "Von der Plattform angenommen, noch keine Antwort des Kunden.",
   "eInvoiceSubdivisionField": "Kreis oder Provinz (z. B. RO-B, MI)",
   "@eInvoiceSubdivisionField": {
     "description": "#2358 field: county or province"
@@ -8925,6 +9032,18 @@
   "einvoiceConfigTitle": "E-Rechnungs-Plattform",
   "einvoiceConfigToken": "Token oder Zugangsdaten",
   "einvoiceConfigTokenSet": "Ein Token ist gespeichert (neues eingeben, um es zu ersetzen).",
+  "einvoiceConnectionAccessRefused": "Die Plattform hat den Zugang abgelehnt. Kopieren Sie Client-ID und Client-Geheimnis noch einmal aus Ihrem Konto dort, speichern Sie und prüfen Sie erneut.",
+  "einvoiceConnectionAs": "Verbunden als {company}.",
+  "einvoiceConnectionCheck": "Verbindung prüfen",
+  "einvoiceConnectionCheckFailed": "Die Verbindung wurde nicht geprüft. Versuchen Sie es noch einmal.",
+  "einvoiceConnectionConnected": "Verbunden.",
+  "einvoiceConnectionLive": "Echtes Konto.",
+  "einvoiceConnectionNotReachable": "Die Plattform antwortet nicht. Versuchen Sie es in einigen Minuten noch einmal; bleibt es so, fragen Sie die Plattform.",
+  "einvoiceConnectionNotYet": "Die Verbindung kann noch nicht geprüft werden.",
+  "einvoiceConnectionOtherCompany": "Die Unternehmensnummer dieses Kontos ist nicht die Ihres Unternehmens. Verwenden Sie das Konto Ihres eigenen Unternehmens oder berichtigen Sie die Nummer in Ihren Unternehmensdaten.",
+  "einvoiceConnectionSaveFirst": "Speichern Sie zuerst: Geprüft wird der gespeicherte Zugang.",
+  "einvoiceConnectionTest": "Testkonto: nur zum Ausprobieren, keine echten Rechnungen.",
+  "einvoiceConnectionUnexpected": "Die Antwort kommt nicht von einer Plattform mit der Standardschnittstelle. Prüfen Sie die Adressen, die Sie von Ihrer Plattform haben, speichern Sie und prüfen Sie erneut.",
   "einvoiceCustomerSectionHelp": "Wohin Rechnungen für den Kunden gehen: sein Peppol-Zugangspunkt, Portal oder die vereinbarte Upload-API — getrennt von der staatlichen Plattform.",
   "@einvoiceCustomerSectionHelp": {
     "description": "E-invoicing config: customer delivery section help (#568)"
@@ -8941,6 +9060,19 @@
   "einvoiceEnvTestHint": "Eine Probe — als Testversand protokolliert.",
   "einvoiceEnvTitle": "An welche Plattform senden?",
   "einvoiceEnvUat": "UAT (Testplattform)",
+  "einvoiceReceivingCopy": "Dies ist die Testseite Ihres Unternehmens. Der Empfang kommt nicht von der echten Seite mit: Er ist hier aus, bis Sie ihn einschalten.",
+  "einvoiceReceivingLastAsked": "Zuletzt gefragt: {when}",
+  "einvoiceReceivingNoRight": "Nur wer die Anbindungen verwalten darf, kann die Verbindung prüfen oder dies ändern.",
+  "einvoiceReceivingNotAskedYet": "Noch nicht gefragt: Das erste Mal ist innerhalb einer Stunde.",
+  "einvoiceReceivingNotChanged": "Der Schalter wurde nicht geändert. Versuchen Sie es noch einmal.",
+  "einvoiceReceivingProblemAccess": "Beim letzten Mal hat die Plattform den Zugang abgelehnt. Prüfen Sie die Verbindung oben.",
+  "einvoiceReceivingProblemAddress": "DesKilo kann die Adresse der Plattform nicht verwenden. Fragen Sie die Plattform nach der richtigen Adresse, speichern Sie sie und prüfen Sie die Verbindung.",
+  "einvoiceReceivingProblemReach": "Beim letzten Mal hat die Plattform nicht geantwortet. DesKilo versucht es von selbst wieder.",
+  "einvoiceReceivingProblemUnfinished": "Beim letzten Mal konnte nicht alles geholt werden. DesKilo versucht es von selbst wieder.",
+  "einvoiceReceivingSwitch": "Rechnungen von Lieferanten empfangen",
+  "einvoiceReceivingSwitchHelp": "DesKilo fragt Ihre Plattform jede Stunde nach neuen Rechnungen.",
+  "einvoiceReceivingTitle": "Verbindung und Empfang",
+  "einvoiceReceivingTurnedOn": "Der Empfang von Lieferantenrechnungen ist jetzt eingeschaltet. Mit dem Schalter unten schalten Sie ihn wieder aus.",
   "einvoiceTestAccepted": "Die Plattform hat das Testdokument angenommen: Dieser Bereich ist bereit für den Echtbetrieb. Echte Rechnungen warten auf die Produktivzulassung.",
   "einvoiceTestAwaiting": "Ein Testdokument wartet auf das Urteil der Plattform. Fragen Sie in einigen Minuten erneut nach.",
   "einvoiceTestEnvsHelp": "Eigene Endpunkte und Token für Proben. Die Auswahl erscheint beim Senden nur bei aktivem Entwicklermodus.",
@@ -9965,6 +10097,7 @@
   "@expenseCategoryBadVatRate": {
     "description": "expense categories: a usual VAT rate outside 0 to 100"
   },
+  "expenseCategoryBankCharges": "Bankspesen",
   "expenseCategoryBuiltInMark": "Vorgegeben",
   "@expenseCategoryBuiltInMark": {
     "description": "#4512 expense categories: expenseCategoryBuiltInMark"
@@ -10286,6 +10419,7 @@
   "exportSheetNameAbout": "Über diesen Export",
   "exportSheetNameAssetValuationBatches": "Anlagenbewertungen",
   "exportSheetNameAssetValuationRows": "Bewertungszeilen",
+  "exportSheetNameBankLineEntries": "Bankkosten und -erträge",
   "exportSheetNameBookAccounts": "Kontenrahmen",
   "exportSheetNameBookMappings": "Kontenzuordnungen",
   "exportSheetNameBookProfiles": "Buchhaltungsprofile",
@@ -12050,6 +12184,8 @@
   "financesWithdrawTitle": "Diese Zahlung zurückziehen?",
   "financesWithdrawn": "Zahlung zurückgezogen. Ihre Rechnungen können wieder bezahlt werden.",
   "financesYourCredit": "Ihr Guthaben",
+  "firstPlanFee": "{amount} im Monat",
+  "firstPlanFeeVat": "{amount} im Monat inkl. MwSt.",
   "firstPlanHelper": "Die Person startet mit diesem Tarif. Sie können ihn später ändern.",
   "@firstPlanHelper": {
     "description": "under the choice of plan of a person the desk adds"
@@ -12088,6 +12224,16 @@
   "frEReportingDocumentMissingReceiptAllocation": "{number}: Waren und Dienstleistungen mit einer Zahlung: die Zahlung hat keine belastbare Aufteilung auf beide",
   "frEReportingDocumentNoFrozenCapacity": "{number}: ausgestellt, bevor die Eigenschaft des Kunden festgehalten wurde",
   "frEReportingDocumentUnsupportedCommercialLine": "{number}: eine Position, die diese Version nicht lesen kann",
+  "frenchPlatformAddressMissing": "Tragen Sie die Adresse ein. Sie bekommen sie von Ihrer Plattform.",
+  "frenchPlatformLabel": "Französische Plattform",
+  "frenchPlatformNotOpened": "Die Seite konnte nicht geöffnet werden. Gehen Sie im Browser zu {address}.",
+  "frenchPlatformOpen": "Konto bei SUPER PDP eröffnen",
+  "frenchPlatformOther": "Eine andere Plattform mit der Standardschnittstelle",
+  "frenchPlatformPrice": "SUPER PDP berechnet {perInvoice} pro Rechnung, mindestens {perYear} im Jahr, und {identity} für die Identitätsprüfung. Preise vom {date}, festgelegt von SUPER PDP.",
+  "frenchPlatformSecretAgain": "Tragen Sie das Client-Geheimnis noch einmal ein: Das gespeicherte gehört zur bisherigen Plattform.",
+  "frenchPlatformStepAccess": "Legen Sie in diesem Konto einen Zugang für DesKilo an. Sie erhalten eine Client-ID und ein Client-Geheimnis.",
+  "frenchPlatformStepAccount": "Eröffnen Sie bei SUPER PDP ein Konto für Ihr Unternehmen und weisen Sie sich dort aus.",
+  "frenchPlatformStepSave": "Tragen Sie beides unten ein und speichern Sie. Die Adressen kennt DesKilo schon.",
   "gebuevProcedureAccessBody": "Jeder Buchhaltungsexport und jeder Download eines Archivs wird im Exportprotokoll festgehalten: wer, wann, welche Datei und ihr Hashwert. Der Prüfpfad führt diese Zugriffe neben den Belegen auf.",
   "gebuevProcedureAccessHeading": "Zugriffe (Art. 8)",
   "gebuevProcedureCarriersBody": "Dieses Archiv lässt sich mit jedem Zip-Programm und Texteditor lesen. Eine Kopie des ganzen Space wird durch einen abgeschlossenen Export des Space belegt, der mit seinem Hashwert festgehalten wird: die Bereitschafts-Checkliste zeigt, wann der letzte erstellt wurde, und verlangt einen neuen, wenn er alt ist.",
@@ -12442,7 +12588,7 @@
   },
   "guideHostNotOnScreen": "Öffnen Sie die Seite des Schritts und folgen Sie den vorherigen Schritten, um dieses Bedienelement anzuzeigen.",
   "guideHostOpenLabel": "Öffnen Sie „{label}“.",
-  "guideHostOpenRecord": "{kind, select, absence{Öffnen Sie die gemeinte Abwesenheit.} bill{Öffnen Sie die gemeinte Rechnung.} booking{Öffnen Sie die gemeinte Buchung.} conversation{Öffnen Sie die gemeinte Unterhaltung.} count{Öffnen Sie die gemeinte Zählung.} customer{Öffnen Sie den gemeinten Kunden.} engagement{Öffnen Sie den gemeinten Auftrag.} invoice{Öffnen Sie die gemeinte Rechnung.} item{Öffnen Sie den gemeinten Artikel.} level{Öffnen Sie die gemeinte Etage.} member{Öffnen Sie das gemeinte Mitglied.} movement{Öffnen Sie die gemeinte Bewegung.} order{Öffnen Sie die gemeinte Bestellung.} organisation{Öffnen Sie die gemeinte Organisation.} place{Öffnen Sie den gemeinten Platz.} plan{Öffnen Sie den gemeinten Tarif.} project{Öffnen Sie das gemeinte Projekt.} purchaseOrder{Öffnen Sie die gemeinte Bestellung.} quote{Öffnen Sie das gemeinte Angebot.} report{Öffnen Sie den gemeinten Bericht.} request{Öffnen Sie die gemeinte Anfrage.} session{Öffnen Sie den gemeinten Termin.} step{Öffnen Sie den gemeinten Schritt.} supplier{Öffnen Sie den gemeinten Lieferanten.} till{Öffnen Sie die gemeinte Kasse.} vatReturn{Öffnen Sie die gemeinte Umsatzsteuererklärung.} other{Öffnen Sie den gemeinten Eintrag.}}",
+  "guideHostOpenRecord": "{kind, select, absence{Öffnen Sie die gemeinte Abwesenheit.} bill{Öffnen Sie die gemeinte Rechnung.} booking{Öffnen Sie die gemeinte Buchung.} conversation{Öffnen Sie die gemeinte Unterhaltung.} count{Öffnen Sie die gemeinte Zählung.} customer{Öffnen Sie den gemeinten Kunden.} engagement{Öffnen Sie den gemeinten Auftrag.} invoice{Öffnen Sie die gemeinte Rechnung.} item{Öffnen Sie den gemeinten Artikel.} level{Öffnen Sie die gemeinte Etage.} member{Öffnen Sie das gemeinte Mitglied.} movement{Öffnen Sie die gemeinte Bewegung.} order{Öffnen Sie die gemeinte Bestellung.} organisation{Öffnen Sie die gemeinte Organisation.} place{Öffnen Sie den gemeinten Platz.} plan{Öffnen Sie den gemeinten Tarif.} project{Öffnen Sie das gemeinte Projekt.} purchaseOrder{Öffnen Sie die gemeinte Bestellung.} quote{Öffnen Sie das gemeinte Angebot.} recurringCost{Öffnen Sie die gemeinten wiederkehrenden Kosten.} report{Öffnen Sie den gemeinten Bericht.} request{Öffnen Sie die gemeinte Anfrage.} session{Öffnen Sie den gemeinten Termin.} step{Öffnen Sie den gemeinten Schritt.} supplier{Öffnen Sie den gemeinten Lieferanten.} till{Öffnen Sie die gemeinte Kasse.} vatReturn{Öffnen Sie die gemeinte Umsatzsteuererklärung.} other{Öffnen Sie den gemeinten Eintrag.}}",
   "@guideHostOpenRecord": {
     "description": "A guide step on the page of one record, while none is open; the kind comes from the page.",
     "placeholders": {
@@ -12508,7 +12654,7 @@
   "guideHostUncertain": "Die Antwort kam nicht an. Prüfen Sie, ob es geklappt hat, bevor Sie es erneut versuchen.",
   "guideHostWaiting": "Auf das Ergebnis wird gewartet …",
   "guidePageUnnamed": "eine andere Seite",
-  "guideRecordKind": "{kind, select, absence{Abwesenheit} bill{Rechnung} booking{Buchung} conversation{Unterhaltung} count{Zählung} customer{Kunde} engagement{Auftrag} invoice{Rechnung} item{Artikel} level{Etage} member{Mitglied} movement{Bewegung} order{Bestellung} organisation{Organisation} place{Platz} plan{Tarif} project{Projekt} purchaseOrder{Bestellung} quote{Angebot} report{Bericht} request{Anfrage} session{Termin} step{Schritt} supplier{Lieferant} till{Kasse} vatReturn{Umsatzsteuererklärung} other{Eintrag}}",
+  "guideRecordKind": "{kind, select, absence{Abwesenheit} bill{Rechnung} booking{Buchung} conversation{Unterhaltung} count{Zählung} customer{Kunde} engagement{Auftrag} invoice{Rechnung} item{Artikel} level{Etage} member{Mitglied} movement{Bewegung} order{Bestellung} organisation{Organisation} place{Platz} plan{Tarif} project{Projekt} purchaseOrder{Bestellung} quote{Angebot} recurringCost{Wiederkehrende Kosten} report{Bericht} request{Anfrage} session{Termin} step{Schritt} supplier{Lieferant} till{Kasse} vatReturn{Umsatzsteuererklärung} other{Eintrag}}",
   "@guideRecordKind": {
     "description": "The page of one record, named after the kind of record it shows.",
     "placeholders": {
@@ -12938,6 +13084,7 @@
   "houseNamePrices": "{count, plural, =0{Ihre Preise festlegen (keiner übrig)} one{Ihre Preise festlegen (1 übrig)} other{Ihre Preise festlegen ({count} übrig)}}",
   "houseNamePricesAfterRates": "Legen Sie zuerst die Steuersätze fest.",
   "houseNoVat": "{country} hat keine Mehrwertsteuer: Hier ist nichts festzulegen.",
+  "houseNotRegistered": "Dieser Betrieb ist nicht umsatzsteuerpflichtig: Hier ist nichts festzulegen.",
   "houseOwnFeeBands": "Die Beitragsstufen",
   "houseOwnLayout": "Das Dokumentlayout",
   "houseOwnLinks": "Die Dokumentlinks",
@@ -16727,7 +16874,7 @@
   "libraryApplyChanges": "{count, plural, =0{Nichts ausgewählt} one{1 Änderung anwenden} other{{count} Änderungen anwenden}}",
   "libraryCarriesSettings": "mit ihren Einstellungen",
   "libraryConfirmSensitive": "Das ändert: {groups}. Anwenden?",
-  "libraryCounts": "{levels, plural, one{1 Ebene} other{{levels} Ebenen}} · {desks, plural, one{1 Tisch} other{{desks} Tische}} · {seats, plural, one{1 Platz} other{{seats} Plätze}}",
+  "libraryCounts": "{levels, plural, one{1 Etage} other{{levels} Etagen}}, {desks, plural, one{1 Tisch} other{{desks} Tische}}, {seats, plural, one{1 Platz} other{{seats} Plätze}}",
   "@libraryCounts": {
     "placeholders": {
       "levels": {
@@ -16782,6 +16929,7 @@
   "libraryNeverPayment": "Bankdaten",
   "libraryNeverPublished": "Nie veröffentlicht",
   "libraryNeverSites": "Standorte und ihre Adressen",
+  "libraryNoFloorPlan": "Ohne Raumplan",
   "libraryNotSupported": "Diese Vorlage kann hier nicht angewendet werden.",
   "libraryNothingToApply": "Alles, was diese Vorlage mitbringt, ist schon da.",
   "libraryPartial": "Ein Teil dieser Vorlage kann hier nicht angewendet werden und bleibt außen vor.",
@@ -18103,6 +18251,7 @@
   "meMeetingCallOffQuestion": "Die Besprechung absagen? Der Kalender jedes Gastes wird es zeigen.",
   "meMeetingCancelled": "Abgesagt",
   "meMeetingChange": "Besprechung ändern",
+  "meMeetingChangedMeanwhile": "Dieses Treffen wurde auf einem anderen Gerät geändert, seit Sie es geöffnet haben. Laden Sie es neu und ändern Sie es dann noch einmal.",
   "meMeetingDay": "Tag",
   "meMeetingDecline": "Ablehnen",
   "meMeetingEndDay": "Endet am",
@@ -18126,6 +18275,7 @@
   "meMeetingOrganisedBy": "Organisiert von {name}",
   "meMeetingOtherGuests": "{count, plural, one{{count} weiterer Gast} other{{count} weitere Gäste}}",
   "meMeetingPlace": "Wo",
+  "meMeetingReadAgain": "Neu laden",
   "meMeetingSaveFailed": "Die Besprechung konnte nicht gespeichert werden. Versuchen Sie es erneut.",
   "meMeetingStartsAt": "Beginn {time}",
   "meMeetingStartsFromNow": "Eine Besprechung beginnt ab jetzt.",
@@ -19483,16 +19633,26 @@
   "occurrenceScheduledAmount": "Validiert: {amount}",
   "occurrenceSentForValidation": "An die Validierer gesendet — es zählt nach ihrer Bestätigung.",
   "officeSupplementLabel": "Büro-Reservierungen",
+  "onboardingChange": "Ändern",
+  "onboardingChangeNamed": "Ändern: {what}",
   "onboardingConfirmIntro": "Das wird erstellt:",
-  "onboardingCreateButton": "Workspace erstellen",
-  "onboardingCreateTab": "Workspace erstellen",
+  "onboardingCreateButton": "Arbeitsbereich erstellen",
+  "onboardingCreateTab": "Arbeitsbereich erstellen",
   "onboardingCreateWithoutTemplate": "Ohne Vorlage erstellen",
   "onboardingCurrencyUnknown": "Geben Sie einen unterstützten Währungscode ein, z. B. EUR",
   "onboardingDiscardDraft": "Die Eingaben gehen verloren. Eine bereits gesendete Anfrage wird dadurch nicht storniert.",
   "onboardingIntentChanged": "Ihre frühere Anfrage wurde möglicherweise bereits ausgeführt. Wiederholen Sie sie genau wie gesendet, bevor Sie etwas ändern.",
   "onboardingIntentResumed": "Eine frühere Erstellung ist möglicherweise durchgegangen. Wiederholen Sie, um dieselbe Anfrage zu prüfen.",
   "onboardingJoinButton": "Beitreten",
-  "onboardingJoinTab": "Workspace beitreten",
+  "onboardingJoinTab": "Arbeitsbereich beitreten",
+  "onboardingKindMissing": "Wählen Sie, was Sie machen, um fortzufahren.",
+  "onboardingKindsChanged": "Die Arten von Unternehmen wurden inzwischen aktualisiert und neu gelesen. Prüfen Sie, was dazukommt, und erstellen Sie dann den Arbeitsbereich.",
+  "onboardingKindsUnread": "Die Arten von Unternehmen konnten nicht gelesen werden.",
+  "onboardingMoreKinds": "Wir machen auch …",
+  "onboardingNoVat": "Sie berechnen keine Umsatzsteuer",
+  "onboardingOrdersProjects": "Angebote, Aufträge, Projekte",
+  "onboardingPlansLoading": "Pläne werden geladen…",
+  "onboardingRateBecomesUsual": "{rate} wird Ihr üblicher Satz.",
   "onboardingRetryAsSent": "Wie gesendet wiederholen",
   "onboardingScanButton": "QR-Code scannen",
   "onboardingShapeLabel": "Was erstellt wird",
@@ -19501,29 +19661,38 @@
   "onboardingShapeRealHint": "Für den echten Betrieb: Die ausgestellten Rechnungen sind geschuldet.",
   "onboardingShapeTest": "Ein Test-Arbeitsbereich",
   "onboardingShapeTestHint": "Sicher zum Ausprobieren: Jeder Bildschirm und jedes Dokument zeigt, dass es ein Test ist. Keine echte Abrechnung.",
-  "onboardingStartEmpty": "Leerer Raum",
-  "onboardingStartEmptyDesc": "Zeichnen Sie Ihren eigenen Plan auf einer leeren Fläche.",
+  "onboardingShowAllFunctions": "{count, plural, one{Alle anzeigen (1)} other{Alle anzeigen ({count})}}",
+  "onboardingShowAllPlans": "{count, plural, one{Alle Pläne anzeigen (1)} other{Alle Pläne anzeigen ({count})}}",
+  "onboardingStartEmpty": "Leerer Plan",
+  "onboardingStartEmptyDesc": "Sie zeichnen Ihre Räume und Tische selbst oder ergänzen sie später.",
   "onboardingStartFrom": "Beginnen mit",
+  "onboardingStaysOff": "Bleibt aus",
   "onboardingStepConfirm": "Bestätigen",
+  "onboardingStepKind": "Was machen Sie?",
   "onboardingStepName": "Name",
+  "onboardingStepPlan": "Ihr Raumplan",
   "onboardingStepWhere": "Wo",
+  "onboardingStepWork": "Wie arbeiten Sie?",
   "onboardingSummaryBillingOff": "Keine echte Abrechnung: Dokumente sind als Test markiert.",
   "onboardingSummaryBillingOn": "Echte Abrechnung ist möglich: Die Rechnungen sind geschuldet.",
   "onboardingSummaryCount": "{count, plural, one{Erstellt einen Arbeitsbereich} other{Erstellt {count} Arbeitsbereiche}}",
   "onboardingSummaryServer": "Auf dem Server {host}",
   "onboardingTemplateSetsUp": "Richtet ein: {groups}",
-  "onboardingTemplatesFailedEmpty": "Die Vorlagen konnten nicht geladen werden, daher würde dieser Bereich leer beginnen. Gehen Sie zurück, um es erneut zu versuchen.",
   "onboardingTitle": "Willkommen bei DesKilo",
   "onboardingUnconfirmed": "Das Ergebnis konnte nicht bestätigt werden. Die Eingaben bleiben erhalten. Erneut versuchen prüft dieselbe Anfrage.",
   "onboardingUseSuggested": "Vorgeschlagene Einstellungen verwenden",
+  "onboardingUsualFor": "{kind, select, coworking{üblich für einen Coworking-Space} studio{üblich für ein Studio} practice{üblich für eine Praxis} salon{üblich für einen Salon} freelancer{üblich für Freiberufler:innen} shop{üblich für einen Laden} service{üblich für einen Dienstleister} association{üblich für einen Verein} other{üblich für Ihr Unternehmen}}",
+  "onboardingUsualVatRate": "Ihr üblicher Umsatzsteuersatz: {rate}",
+  "onboardingWhoBuys": "Wer bei Ihnen kauft",
   "onboardingWithTwin": "Das Paar Entwicklung und Produktion anlegen",
   "@onboardingWithTwin": {
     "description": "#987/#989 environment pairs: onboardingWithTwin"
   },
-  "onboardingWithTwinHint": "Zwei Räume gleichen Namens: einer zum Ausprobieren, einer, der echt ist. Beide gehören Ihnen.",
+  "onboardingWithTwinHint": "Zwei Arbeitsbereiche gleichen Namens: einer zum Ausprobieren, einer, der echt ist. Beide gehören Ihnen.",
   "@onboardingWithTwinHint": {
     "description": "#987/#989 environment pairs: onboardingWithTwinHint"
   },
+  "onboardingWorkIntro": "Wie üblich ausgefüllt. Ändern Sie, was bei Ihnen anders ist.",
   "orderAddressRefused": "Die Ware wird geliefert, aber der Auftrag hat keine Lieferadresse. Wählen Sie im Auftrag eine Adresse oder eine andere Übergabe.",
   "orderAdvanceHint": "Sobald sie bestätigt ist, ist diese Zahlung ein Guthaben auf dem Konto des Kunden, das Sie später der Rechnung zuordnen. Je nach dem Recht, dem Ihr Unternehmen unterliegt, kann eine Anzahlung eine eigene Rechnung erfordern.",
   "orderAdvancePending": "{amount} im Voraus erfasst, wartet auf Bestätigung",
@@ -21948,6 +22117,9 @@
   "purchaseBillDateMissing": "Diese Rechnung hat noch kein Datum. Sie braucht das Datum, das auf dem Papier steht, bevor sie gesendet werden kann.",
   "purchaseBillEditTitle": "Lieferantenrechnung bearbeiten",
   "purchaseBillForOrder": "Bestellung {reference}",
+  "purchaseBillForPeriod": "Für {period}, erwartet am {day}",
+  "purchaseBillForPeriodDrop": "Diesem Termin nicht zuordnen",
+  "purchaseBillForPeriodHint": "Nach dem Speichern geht die Rechnung zur Freigabe und wird diesem Termin zugeordnet.",
   "purchaseBillLinesKept": "Ihre eingegebenen Zeilen stehen weiter neben denen der Bestellung. Entfernen Sie, was doppelt berechnet würde.",
   "@purchaseBillLinesKept": {
     "description": "The form of a supplier's bill"
@@ -21960,10 +22132,14 @@
   "purchaseBillNoCategory": "Keine Kategorie",
   "purchaseBillNoDraft": "Diese Rechnung wurde inzwischen eingereicht und ist kein Entwurf mehr. Ihre Eingaben wurden nicht gespeichert.",
   "purchaseBillNoOrder": "Keine Bestellung",
+  "purchaseBillNotMatched": "Die Rechnung ist gespeichert, wurde ihrem Termin aber nicht zugeordnet: Von selbst wird nur eine Rechnung mit einer Zeile vom Lieferanten des Vertrags zugeordnet. Ist die Rechnung noch ein Entwurf, senden Sie sie zur Freigabe. Öffnen Sie dann den Vertrag und wählen Sie die Rechnung bei ihrem Termin.",
   "purchaseBillOptional": "{label} (optional)",
   "purchaseBillOrder": "Bestellung",
   "purchaseBillOrderHint": "Die Bestellung, die diese Rechnung abrechnet: ihre Beträge werden übernommen und bleiben änderbar",
+  "purchaseBillPaidByBank": "Bezahlt am {day}, durch die Bank",
   "purchaseBillReadFailed": "Der Entwurf konnte nicht gelesen werden. Es wurde nichts geändert; versuchen Sie es noch einmal.",
+  "purchaseBillReceivedOn": "Eingegangen am",
+  "purchaseBillSameDate": "Die Rechnung hat dasselbe Datum",
   "purchaseBillSectionAccounting": "Buchhaltung",
   "purchaseBillSectionAmount": "Betrag und Steuer",
   "purchaseBillSectionDescription": "Beschreibung und Artikel",
@@ -21984,6 +22160,7 @@
       }
     }
   },
+  "purchaseBillUndatedHint": "Ohne ihr Datum bleibt die Rechnung ein Entwurf. Sie braucht das Datum, bevor sie gesendet wird.",
   "purchaseBillVatLine": "USt. {rate} · {tax} · abziehbar {deductible}",
   "@purchaseBillVatLine": {
     "description": "The form of a supplier's bill",
@@ -22052,6 +22229,7 @@
   "purchaseOrderColumnInStock": "Im Lager",
   "purchaseOrderColumnOrdered": "Bestellt",
   "purchaseOrderColumnPrice": "Preis vor MwSt.",
+  "purchaseOrderColumnPriceWithTax": "Preis inkl. Steuer",
   "purchaseOrderColumnReceived": "Erhalten",
   "purchaseOrderColumnTotal": "Summe vor MwSt.",
   "purchaseOrderDescription": "Was bestellt wird",
@@ -23151,6 +23329,7 @@
     }
   },
   "recapEmpty": "In diesem Zeitraum gab es keine Steuerschuldnerschaft des Empfängers.",
+  "receivingDutyLine": "Seit September 2026 müssen Sie elektronische Rechnungen empfangen können. Wählen Sie eine Plattform.",
   "recordDisposalAhead": "Dies ist nur eine Vorschau auf den {day}. Von hier aus kann nichts ausgesondert werden.",
   "recordDisposalAskAgain": "Noch einmal fragen",
   "recordDisposalChooseAll": "{count, plural, one{Die {count} Akte auswählen, die gehen kann} other{Alle {count} Akten auswählen, die gehen können}}",
@@ -23306,6 +23485,51 @@
   "recordsTotalOfSelection": "Summe der Auswahl",
   "recordsTotalOfShown": "Summe der angezeigten Zeilen",
   "recordsTryAgain": "Erneut versuchen",
+  "recurringCostAllMatched": "Jeder bisherige Termin von {title} hat schon seine Rechnung.",
+  "recurringCostAmountRefused": "Geben Sie einen Betrag über null ein, der vom jetzigen Preis abweicht.",
+  "recurringCostAnotherOne": "Ein anderer",
+  "recurringCostColNext": "Nächster Termin",
+  "recurringCostColWhat": "Wofür",
+  "recurringCostComesBack": "Das kommt regelmäßig wieder",
+  "recurringCostEnd": "Beenden",
+  "recurringCostEndHint": "Was nach dem letzten Tag erwartet wird, entfällt. Termine mit zugeordneter Rechnung bleiben.",
+  "recurringCostEndReason": "Grund (freiwillig)",
+  "recurringCostEndSaved": "Der letzte Tag ist gespeichert.",
+  "recurringCostEndTitle": "Wiederkehrende Kosten beenden",
+  "recurringCostEndedChip": "Beendet",
+  "recurringCostEndedOn": "Beendet am {day}",
+  "recurringCostEndsDay": "An einem Tag",
+  "recurringCostEndsLabel": "Ende",
+  "recurringCostEndsNever": "Wenn Sie es beenden",
+  "recurringCostEndsOn": "Endet am {day}",
+  "recurringCostEndsTimes": "Nach einer Anzahl von Malen",
+  "recurringCostFromRefused": "Ein Termin an oder nach diesem Tag ist schon einer Rechnung zugeordnet oder hat einen eigenen Preis. Wählen Sie einen späteren Tag.",
+  "recurringCostMatchFirst": "Dieser Lieferant hat schon einen laufenden Vertrag. Gehört das zu ihm?",
+  "recurringCostMatchTo": "{title}, {amount} zuordnen",
+  "recurringCostNew": "Neue wiederkehrende Kosten",
+  "recurringCostNewPrice": "Neuer Preis",
+  "recurringCostNewPriceCounts": "Der neue Preis gilt ab dem Termin vom {day}.",
+  "recurringCostNewPriceFrom": "Gilt ab",
+  "recurringCostNext": "Nächster Termin am {day}",
+  "recurringCostNoPeriodLeft": "Ab diesem Tag wird nichts mehr erwartet.",
+  "recurringCostNotSaved": "Das konnte nicht gespeichert werden. Ihre Eingaben sind noch da: Versuchen Sie es erneut.",
+  "recurringCostPastPeriods": "{count, plural, one{Nach dem Speichern wird ein vergangener Termin erwartet: {first}.} other{Nach dem Speichern werden {count} vergangene Termine erwartet: {first} bis {last}.}}",
+  "recurringCostPeriodsUnread": "Die Termine dieses Vertrags konnten nicht gelesen werden. Versuchen Sie es noch einmal.",
+  "recurringCostPriceFrom": "{amount} ab {day}",
+  "recurringCostPriceSave": "Neuen Preis speichern",
+  "recurringCostPriceSaved": "Der neue Preis gilt ab {day}.",
+  "recurringCostPrices": "Preise",
+  "recurringCostReasonTooLong": "{max, plural, one{Höchstens ein Zeichen.} other{Höchstens {max} Zeichen.}}",
+  "recurringCostRefused": "Dieser Vertrag kann hier nicht geändert werden. Es wurde nichts geändert.",
+  "recurringCostRunning": "Läuft",
+  "recurringCostRunningUnread": "Die laufenden Verträge konnten nicht gelesen werden. Versuchen Sie es noch einmal.",
+  "recurringCostSamePriceLive": "Ein anderer laufender Vertrag dieses Lieferanten hat schon diesen Betrag und Rhythmus.",
+  "recurringCostSince": "Seit {day}",
+  "recurringCostTimesLabel": "Anzahl",
+  "recurringCostsIntro": "Tragen Sie hier ein, was das Unternehmen seinen Lieferanten regelmäßig zahlt, etwa das Internet oder eine Versicherung, und sehen Sie, was jeweils erwartet wird.",
+  "recurringCostsOff": "Um einzutragen, was das Unternehmen regelmäßig zahlt, schalten Sie „{feature}“ ein.",
+  "recurringCostsRentElsewhere": "Mieten stehen nicht hier. Sie finden sie unter „{lease}“ und bei den gemieteten Räumen.",
+  "recurringCostsTitle": "Wiederkehrende Kosten",
   "refFacetPerson": "Person",
   "refFacetStatus": "Status",
   "refFacetType": "Art",
@@ -23390,6 +23614,8 @@
   "@refusalBankMatchUndoLaterFirst": {
     "description": "#2380 (0660) Refusal DKB07: the first payment of an invoice is undone after its later payments."
   },
+  "refusalBankRecordedFor": "Diese Zahlung ist für {customer} erfasst. Nehmen Sie sie zuerst zurück.",
+  "refusalBankRecordedForOther": "Diese Zahlung ist für einen anderen Kunden erfasst. Nehmen Sie sie zuerst zurück.",
   "refusalBooksClosedPeriodDated": "Dieses Datum liegt in einem abgeschlossenen Buchungszeitraum: Es wurde nichts erfasst. Ein Datum im offenen Zeitraum ist möglich; nur der Inhaber kann den Zeitraum wieder öffnen.",
   "@refusalBooksClosedPeriodDated": {
     "description": "#4492 Refusal DKB08: a goods movement or a payment is dated inside a closed period of the books."
@@ -23478,6 +23704,7 @@
   "@refusalExpenseVat": {
     "description": "#4479 (0994) DKV02: the VAT treatment of an expense is refused"
   },
+  "refusalInboxAlreadyHere": "Diese Rechnung ist schon im Eingang.",
   "refusalMainStoreExpired": "Das Hauptlager enthält nur {held} von den {asked}, die dieser Verkauf verlangt, die verkäuflich sind: der Rest ist abgelaufen. Nichts wurde entnommen und der Verkauf wurde nicht bestätigt.",
   "@refusalMainStoreExpired": {
     "description": "#4170 a sale refused for what the main store holds",
@@ -23535,6 +23762,10 @@
   "refusalReceiptLineTwice": "Zeile {line} steht zweimal in dieser Lieferung: Erfassen Sie sie nur einmal.",
   "refusalReceiptQuantities": "Zeile {line}: angenommen und abgelehnt zusammen übersteigen nicht, was noch aussteht, und etwas muss ankommen.",
   "refusalReceiptRejectionReason": "Geben Sie an, warum die Ware der Zeile {line} abgelehnt wird.",
+  "refusalReceivingFeatureOff": "Rechnungen von Lieferanten können nicht empfangen werden, solange die Funktion „{function}“ aus ist. Schalten Sie sie zuerst in den Einstellungen ein.",
+  "refusalReceivingIncomplete": "Der Zugang zu Ihrer Plattform ist nicht vollständig. Füllen Sie alle Felder aus und speichern Sie.",
+  "refusalReceivingNotReady": "Rechnungen von Lieferanten können noch nicht empfangen werden. Prüfen Sie den Zugang zu Ihrer Plattform und speichern Sie ihn noch einmal.",
+  "refusalReceivingProvider": "Nur eine französische Plattform kann Ihnen die Rechnungen Ihrer Lieferanten bringen. Wählen Sie sie als Kanal und speichern Sie.",
   "refusalRequestOfAnother": "Diese Anfrage wurde von jemand anderem gesendet. Es wurde nichts geändert; starten Sie sie selbst erneut.",
   "refusalRetentionHold": "Diese Sperre wurde nicht gesetzt: Ihr Aussteller, ihre Belegart oder ihr Grund wurde abgelehnt.",
   "@refusalRetentionHold": {
@@ -26671,6 +26902,7 @@
   "searchWordsActionNewPurchase": "ausgabe, beleg, eingangsrechnung",
   "searchWordsActionNewPurchaseOrder": "einkaufen, nachbestellen, ware",
   "searchWordsActionNewQuote": "offerte, kostenvoranschlag, preisvorschlag",
+  "searchWordsActionNewRecurringCost": "abo, internet, telefon, versicherung, vertrag",
   "searchWordsActionNewSupplier": "kreditor, verkäufer, händler",
   "searchWordsFunctionAccountingBook": "steuerberater, hauptbuch",
   "searchWordsFunctionAccountingExportProfiles": "buchhalter, fec",
@@ -26684,6 +26916,7 @@
   "searchWordsFunctionCustomerQuotes": "kostenvoranschlag, offerte, preisangebot",
   "searchWordsFunctionDocuments": "dateien, verträge, ordner",
   "searchWordsFunctionDunning": "überfällig, unbezahlt, zahlungsverzug",
+  "searchWordsFunctionEinvoiceCustomerDelivery": "rechnungen empfangen, lieferantenrechnung, eingangsrechnung, elektronische rechnung, plattform",
   "searchWordsFunctionEmployees": "mitarbeiter, personal, gehalt, arbeitsvertrag",
   "searchWordsFunctionInvoiceCreditNotes": "rückerstattung, geld zurück, rechnung stornieren",
   "searchWordsFunctionMemberDataExport": "daten löschen, konto löschen",
@@ -26698,6 +26931,7 @@
   "searchWordsFunctionPurchaseOrders": "einkaufen, einkauf, nachbestellen",
   "searchWordsFunctionRoleManagement": "rechte, berechtigungen, wer darf",
   "searchWordsFunctionSalesOrders": "auftragsbestätigung, bestellung, vorbestellung",
+  "searchWordsFunctionScheduledExpenses": "abo, internet, telefon, versicherung, wiederkehrende rechnung",
   "searchWordsFunctionSessionAppointments": "behandlung, beratung, sprechstunde",
   "searchWordsFunctionSessionPasses": "zehnerkarte, mehrfachkarte, guthaben",
   "searchWordsFunctionSessionRoomHire": "raum mieten, kursraum, studio mieten",
@@ -27255,6 +27489,7 @@
   "sessionFeeAttendance": "{attended, plural, one{{attended} Person da} other{{attended} Personen da}} · {booked, plural, one{{booked} Platz gebucht} other{{booked} Plätze gebucht}}",
   "sessionFeeBasisHour": "Je Stunde",
   "sessionFeeBasisSession": "Je Termin",
+  "sessionFeeBasisShare": "Anteil am Wert",
   "sessionFeeBillAgain": "Beleg neu erstellen",
   "sessionFeeBillEvidence": "Die Rechnung {number} des Lieferanten liegt bei.",
   "sessionFeeBillGenerated": "Durch einen eigenen Beleg des Betriebs über {amount}. Er ist keine Rechnung der Lehrkraft.",
@@ -27296,6 +27531,12 @@
   "sessionFeeEveryService": "Alle Leistungen",
   "sessionFeeFrom": "ab {day}",
   "sessionFeeFromTo": "vom {from} bis {until}",
+  "sessionFeeGapCurrency": "Zahlungen in einer anderen Währung",
+  "sessionFeeGapMembership": "Besuche mit Mitgliedschaft",
+  "sessionFeeGapNotInvoiced": "noch nicht berechnete Plätze",
+  "sessionFeeGapOther": "etwas, das diese Version der App nicht benennen kann",
+  "sessionFeeGapToPay": "noch zu bezahlende Plätze",
+  "sessionFeeGapUnreadable": "ein Verkauf, der sich nicht auf seine Stunden verteilen lässt",
   "sessionFeeLabel": "Wofür",
   "sessionFeeLabelMissing": "Geben Sie an, wofür.",
   "sessionFeeLastDayHint": "Leer lassen, solange das Honorar gilt.",
@@ -27329,6 +27570,13 @@
   "sessionFeeSettleRule": "Für diesen Tag ist kein Honorar festgelegt.",
   "sessionFeeSettleStaff": "Das klärt, wer die Stunden verwaltet.",
   "sessionFeeSettleTitle": "Zu klärende Stunden",
+  "sessionFeeSettleWorth": "Der Wert steht noch nicht fest: {what}.",
+  "sessionFeeShare": "{share} vom Wert der Stunde",
+  "sessionFeeShareField": "Anteil",
+  "sessionFeeShareHelper": "Vom Wert der Stunde, inkl. MwSt. Eine Stunde im Wert von {worth} ergibt bei {share} ein Honorar von {fee}.",
+  "sessionFeeShareMissing": "Geben Sie einen Prozentsatz von 0 bis 100 ein, mit höchstens zwei Nachkommastellen.",
+  "sessionFeeShareOfWorth": "{share} von {worth}, inkl. MwSt.",
+  "sessionFeeShareRead": "Die Lehrkraft sieht auf ihrer Abrechnung, was jede dieser Stunden wert war.",
   "sessionFeeStandingApproved": "Bestätigt, Beleg genehmigt",
   "sessionFeeStandingAwaiting": "Bestätigt, Rechnung erwartet",
   "sessionFeeStandingNone": "Noch keine Abrechnung",
@@ -27344,6 +27592,13 @@
   "sessionFeeUnlinked": "{count, plural, one{1 Beleg dieses Lieferanten gehört zu keiner Abrechnung. Ist er für diese Honorare, verknüpfen Sie ihn zuerst, damit sie nicht doppelt geschuldet sind.} other{{count} Belege dieses Lieferanten gehören zu keiner Abrechnung. Ist einer für diese Honorare, verknüpfen Sie ihn zuerst, damit sie nicht doppelt geschuldet sind.}}",
   "sessionFeeUnlinkedUnread": "Die Belege dieses Lieferanten konnten nicht gelesen werden. Prüfen Sie bei den Einkäufen, dass keiner für diese Honorare ist, damit sie nicht doppelt geschuldet sind.",
   "sessionFeeUpdate": "Aktualisieren",
+  "sessionFeeWorthHint": "Ihre Abrechnung ist bestätigt und bleibt, wie sie ist. Nichts wird korrigiert, bevor Sie eine Differenz übernehmen.",
+  "sessionFeeWorthLabel": "Die Stunde war {now} statt {then} wert",
+  "sessionFeeWorthSettled": "Diese Stunde braucht keine Korrektur mehr.",
+  "sessionFeeWorthTake": "Differenz übernehmen",
+  "sessionFeeWorthThenNow": "Wert damals {then}, jetzt {now}. Honorar damals {paid}, jetzt {fee}.",
+  "sessionFeeWorthTitle": "Stunden mit geändertem Wert",
+  "sessionFeeWorthWithout": "Nicht enthalten: {what}",
   "sessionFeesEmpty": "Noch keine Lehrkraft ist über einen Lieferanten beauftragt. Geben Sie es bei der Lehrkraft an, unter der Art der Zusammenarbeit.",
   "sessionFeesIntro": "Was der Betrieb seinen freiberuflichen Lehrkräften für einen Monat schuldet: eine Abrechnung je Lieferant.",
   "sessionFeesNextMonth": "Nächster Monat",
@@ -29967,7 +30222,7 @@
   "setupQuestionSeveralSites": "Sie arbeiten an mehreren Adressen",
   "setupQuestionTakesOrders": "Sie nehmen Aufträge an",
   "setupQuestionTracksPurchases": "Sie verfolgen, was Sie einkaufen",
-  "setupQuestionVatRegistered": "Das Unternehmen ist umsatzsteuerpflichtig",
+  "setupQuestionVatRegistered": "Sie berechnen Umsatzsteuer",
   "setupReasonApproveBookings": "Weil Buchungen auf eine Freigabe warten",
   "setupReasonAssociation": "Weil ein Verein mit seinem Vorstand gemeinsam entscheidet",
   "setupReasonBooksNoPlaces": "Weil dieses Unternehmen keine Plätze vergibt",
@@ -29991,7 +30246,7 @@
   "setupReasonSmallCommunity": "Weil es keine Gremien und keine Freigaben durch mehrere gibt",
   "setupReasonStartSimple": "Weil Sie einfach beginnen möchten",
   "setupReasonTracksPurchases": "Weil Sie verfolgen, was Sie einkaufen",
-  "setupReasonVatRegistered": "Weil das Unternehmen umsatzsteuerpflichtig ist",
+  "setupReasonVatRegistered": "Weil Sie Umsatzsteuer berechnen",
   "setupRightsApplied": "Mitglieder haben diese Rechte bereits.",
   "setupRightsApplyFailed": "Die Rechte konnten nicht geändert werden. Bitte versuchen Sie es erneut.",
   "setupRightsNeedsManageRoles": "Nur wer Rollen verwaltet, kann ändern, was Mitglieder dürfen.",
@@ -31306,7 +31561,6 @@
     "description": "The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group"
   },
   "stockEmpty": "Es ist noch nichts auf Lager.",
-  "stockEmptyCount": "Eingeben, was in Ihren Regalen liegt",
   "stockEmptyFiltered": "Zu diesen Filtern gibt es nichts.",
   "stockEmptyOrder": "Neue Bestellung",
   "stockEnteredLabel": "Erfasst",
@@ -31584,6 +31838,15 @@
       }
     }
   },
+  "stockMappingPriceWithTax": "Preis inkl. Steuer je {unit}",
+  "@stockMappingPriceWithTax": {
+    "description": "the price of a supplier article in a business that is not registered for VAT, tax included, for one of the unit it is bought in",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "stockMappingStop": "Diesen Artikel nicht mehr verwenden",
   "@stockMappingStop": {
     "description": "the button under a supplier article that is not to be bought any more"
@@ -31712,7 +31975,7 @@
   "stockOpeningNothing": "Tragen Sie in mindestens einer Zeile eine Menge ein.",
   "stockOpeningPieces": "{count, plural, =0{Noch kein Stück gelesen} one{{count} Stück gelesen} other{{count} Stück gelesen}}",
   "stockOpeningQuantity": "Menge ({unit})",
-  "stockOpeningTitle": "Eintragen, was in Ihren Regalen steht",
+  "stockOpeningTitle": "Eingeben, was in Ihren Regalen liegt",
   "stockOpeningUnitCost": "Einheitskosten vor MwSt.",
   "stockOpeningValue": "Wert {amount}",
   "stockOpeningWithoutCost": "{count, plural, one{davon {count} ohne bekannte Kosten} other{davon {count} ohne bekannte Kosten}}",
@@ -34424,14 +34687,17 @@
     "description": "#2571 retention: taxRefYears"
   },
   "templateApplyConflict": "Diese Anfrage wurde bereits für etwas anderes verwendet. Es wurde nichts übernommen.",
+  "templateAssociationFrDescription": "Für einen Coworking-Verein in Frankreich: Halbtage von Montag bis Freitag, Feiertage, Beiträge zu 50 % und 100 %, zwei Mehrfachkarten für alle ohne Beitrag, die Rollen des Vorstands und zwei buchbare Etagen.",
+  "templateAssociationFrName": "Coworking-Verein (Frankreich)",
   "templateChangedSinceReview": "Diese Vorlage hat sich seit Ihrer Prüfung geändert. Es wurde nichts übernommen; öffnen Sie sie erneut, um die neue Version zu prüfen.",
   "templateClearFilters": "Suche zurücksetzen",
   "templateDetailNone": "Keine Einstellung passt.",
   "templateDetailSearch": "Eine Einstellung in dieser Vorlage finden",
-  "templateDetails": "Was sie enthält",
+  "templateDetails": "Inhalt ansehen",
   "templateExportResults": "Diese Ergebnisse exportieren ({count})",
   "templateExportTooMany": "Höchstens {max} Vorlagen pro Arbeitsmappe. Grenzen Sie die Suche zuerst ein.",
   "templateNoMatch": "Keine Vorlage passt. Ändern Sie die Wörter, ein Schlagwort oder eine Voraussetzung.",
+  "templatePlanPictureLabel": "Plan von {name}: {contents}",
   "templatePrefer": "Bevorzugen: {capability}",
   "templatePreferredChip": "Bevorzugt: {capability}",
   "templatePricesOtherCurrency": "Die Preise der Vorlage sind in einer anderen Währung, daher wurden die Preise hier nicht geändert.",
@@ -34444,6 +34710,8 @@
   "templateRequirementRemove": "Voraussetzung entfernen",
   "templateRequirementsReset": "Zurücksetzen",
   "templateResultCount": "{count, plural, =0{Keine Vorlage angezeigt} one{1 Vorlage angezeigt} other{{count} Vorlagen angezeigt}}",
+  "templateTinyDescription": "Genug, um ab der ersten Minute zu buchen und zu scannen.",
+  "templateTinyName": "Ein kleiner Raum",
   "templateValidatorsToChoose": "Wählen Sie in den Freigabeeinstellungen, wer {types} freigibt; diese Regeln blieben unverändert.",
   "templateWhy": "Warum diese Vorlage passt",
   "templateWhyHide": "Begründung ausblenden",
@@ -37612,9 +37880,12 @@
   "wizardStepClose": "Abschließen",
   "wizardStepCompleted": "abgeschlossen",
   "wizardStepIssue": "Ausstellen",
+  "wizardStepNumber": "Schritt {number}",
+  "wizardStepNumberOf": "Schritt {number} von {total}",
   "wizardStepOpen": "jetzt geöffnet",
   "wizardStepOpensAfter": "öffnet sich nach Schritt {number}",
   "wizardStepPlace": "{step}, Schritt {number} von {total}",
+  "wizardStepPlaceSoFar": "{step}, Schritt {number}",
   "wizardStepRemind": "Mahnen",
   "wizardStepReview": "Prüfen",
   "wizardStepSend": "Versenden",
@@ -37800,7 +38071,7 @@
   "@workspaceLanguageUnset": {
     "description": "Finance/settings UX + workspace language (#486)"
   },
-  "workspaceNameLabel": "Name des Workspace",
+  "workspaceNameLabel": "Name des Arbeitsbereichs",
   "workspacePaperA4": "A4",
   "workspacePaperByDesign": "Das Papier des Layouts jedes Dokuments",
   "workspacePaperFollows": "{paper} (üblich: {country})",
