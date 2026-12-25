@@ -24,6 +24,8 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/document_words.dart';
+
 const _write = bool.fromEnvironment('WRITE_GOLDEN');
 
 final _invoice = Invoice(
@@ -161,7 +163,7 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           home: Builder(builder: (context) {
             data = invoiceReportData(
-              documentStringsOf(invoiceDocumentLocaleOf(frozen, country: 'FR')),
+              documentWords(invoiceDocumentLocaleOf(frozen, country: 'FR')),
               frozen,
               proforma: false,
               copy: false,

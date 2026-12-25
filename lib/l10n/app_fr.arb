@@ -2360,6 +2360,10 @@
   "@biBasisReservationTime": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biBasisSessionTime": "heure du cours",
+  "@biBasisSessionTime": {
+    "description": "What places a class in a period of the analysis: the time the class itself starts, on an export"
+  },
   "biBookingBasis": "La capacité réservée mesure les réservations, pas la présence réelle.",
   "biCards": "Analyses affichées",
   "biCardsDragHandle": "Glisser pour réordonner",
@@ -2638,6 +2642,10 @@
   "biEditorBasisReservationTime": "selon le temps réservé",
   "@biEditorBasisReservationTime": {
     "description": "#2580 BI report editor"
+  },
+  "biEditorBasisSessionTime": "par heure du cours",
+  "@biEditorBasisSessionTime": {
+    "description": "The same in the report editor, after the name of a figure"
   },
   "biEditorChangeFigure": "Changer",
   "@biEditorChangeFigure": {
@@ -9800,6 +9808,8 @@
     "description": "notice to a practitioner: the business reserved a room for them"
   },
   "eventSessionSubstituteLine": "{actor} demande un remplaçant pour {service}",
+  "eventSessionTeacherLinked": "Vous êtes maintenant l'intervenant {name} : ces cours figurent parmi les vôtres",
+  "eventSessionTeacherUnlinked": "Vous n'êtes plus lié à l'intervenant {name}",
   "eventSettlementReview": "{settlement} : {reason, select, costs_changed{le prestataire a modifié ses frais après son enregistrement} amount_changed{le prestataire a modifié son montant après son enregistrement} currency_mismatch{un frais est dans une autre devise que le versement} other{le relevé diffère de ce qui a été enregistré}}. Rien n'en a été comptabilisé ; il attend une vérification.",
   "eventSoleDecision": "{actor} a décidé, étant la seule personne à le pouvoir : {what} · {amount}",
   "eventSoleDecisionPlain": "{actor} a décidé, étant la seule personne à le pouvoir : {what}",
@@ -9896,6 +9906,7 @@
   "eventTypeSessionRequestDeclined": "Demande refusée",
   "eventTypeSessionRoomReservation": "Réservation de salle",
   "eventTypeSessionSubstitute": "Remplaçant pour une séance",
+  "eventTypeSessionTeacherAccount": "Votre compte d'intervenant",
   "eventTypeSettlementReview": "Versement à vérifier",
   "eventTypeSoleDecision": "Décidé seul",
   "eventTypeSpaceReservation": "Réservations d'espaces entiers",
@@ -15970,6 +15981,7 @@
   "kitScrollForward": "Faire défiler en avant",
   "labelWithValue": "{label} : {value}",
   "languageAvailableHint": "DesKilo existe dans les langues ci-dessous. Sur un appareil réglé dans une autre langue, il s'affiche en {fallback}.",
+  "languageBeingFetched": "Chargement de la langue : {language} …",
   "languageNameCS": "Tchèque",
   "@languageNameCS": {
     "description": "#713 - language name in the format picker"
@@ -16038,6 +16050,7 @@
   "@languageNameSV": {
     "description": "#713 - language name in the format picker"
   },
+  "languageNotFetched": "Impossible de charger DesKilo dans cette langue : {language}. Pour l’instant, il s’affiche en anglais.",
   "languageSystemDefault": "Par défaut du système",
   "languageTitle": "Langue",
   "lateDepositAmounts": "{late} reçus pour l’acompte {number} de {deposit}",
@@ -22146,6 +22159,23 @@
   },
   "purchaseOrderRemoveLine": "Retirer la ligne",
   "purchaseOrderSave": "Enregistrer le brouillon",
+  "purchaseOrderSaveSent": "Enregistrer et marquer comme envoyée",
+  "@purchaseOrderSaveSent": {
+    "description": "Order form: the button beside Save that saves and marks the order as sent (purchaseOrderSaveSent)"
+  },
+  "purchaseOrderSavedNotSent": "Le brouillon est enregistré, mais la commande n'est pas marquée comme envoyée. {reason}",
+  "@purchaseOrderSavedNotSent": {
+    "description": "Order form: the draft was saved, marking it as sent was refused; {reason} is a whole sentence (purchaseOrderSavedNotSent)",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderSendAgain": "Appuyez sur « Marquer comme envoyée » pour réessayer.",
+  "@purchaseOrderSendAgain": {
+    "description": "The reason after purchaseOrderSavedNotSent when none is known: what to press (purchaseOrderSendAgain)"
+  },
   "purchaseOrderSendArrived": "Il est arrivé",
   "purchaseOrderSendAwaits": "Un e-mail à {recipient} n’a pas de résultat confirmé. Est-il arrivé ?",
   "purchaseOrderSendDecideFirst": "Un e-mail précédent de cette commande n'a pas de résultat confirmé. Indiquez ci-dessous s'il est arrivé avant de renvoyer.",
@@ -26098,6 +26128,9 @@
   "@rolesYourRole": {
     "description": "Chip on the reader's own role card (#513)"
   },
+  "roomKindAny": "Toutes les salles",
+  "roomKindNew": "Nouveau type",
+  "roomKindNone": "Aucun type",
   "roomOfferFee": "{amount} par {unit}",
   "@roomOfferFee": {
     "description": "#2575 rented room offer",
@@ -26655,7 +26688,7 @@
   "searchWordsFunctionSessionAppointments": "consultation, soin, massage",
   "searchWordsFunctionSessionPasses": "carnet, dix cours, forfait, crédits",
   "searchWordsFunctionSessionRoomHire": "louer une salle, louer un studio, sous-louer",
-  "searchWordsFunctionSessions": "leçon, planning, yoga, atelier",
+  "searchWordsFunctionSessions": "leçon, planning, yoga, atelier, professeur, enseignant",
   "searchWordsFunctionSpaceRental": "louer une salle, louer, bail",
   "searchWordsFunctionStockManagement": "inventaire, entrepôt, produits",
   "searchWordsFunctionStockReorder": "rupture, réassort",
@@ -26690,7 +26723,7 @@
   "searchWordsSettingSecurityBadgeLockoutFailures": "mauvais code, code faux, bloqué",
   "searchWordsSettingSecurityBadgePinMinLength": "mot de passe, code secret",
   "searchWordsSettingSecurityInvitationExpiryDays": "inviter, lien, nouveau membre",
-  "searchWordsSettingSessionsAppointmentDepositPercent": "arrhes, avance, prépaiement",
+  "searchWordsSettingSessionsAppointmentDepositPercent": "arrhes, avance, prépaiement, acompte conservé",
   "searchWordsSettingSessionsBookingOpensDays": "inscription, réserver, en avance",
   "searchWordsSettingSessionsCancelDeadlineHours": "se désinscrire, désistement",
   "searchWordsSettingSessionsFeePeriod": "coach, salaire, rémunération, paie",
@@ -26840,6 +26873,8 @@
       }
     }
   },
+  "serviceLevelNew": "Nouveau niveau",
+  "serviceLevelNone": "Aucun niveau",
   "serviceOfferEligibility": "Qui peut en bénéficier",
   "serviceOfferEligibilityAnyone": "Tout le monde",
   "serviceOfferEligibilityMembers": "Membres uniquement",
@@ -26893,7 +26928,11 @@
   "@servicePromoUntilBeforeFrom": {
     "description": "#4681 promotional prices: servicePromoUntilBeforeFrom"
   },
+  "serviceRoomKindChoose": "Choisir un type de salle",
+  "serviceRoomKindUnmetAppointment": "Aucune salle de ce type : ce rendez-vous ne peut pas être réservé.",
+  "serviceRoomKindUnmetClass": "Pas encore de salle de ce type.",
   "serviceStockCount": "{count} en stock",
+  "serviceSupplyLine": "Lieu de prestation : {place}",
   "servicesActive": "Actif",
   "servicesAppointmentStep": "Minutes entre les créneaux (vide : celles de l’entreprise)",
   "servicesAppointmentTimes": "Temps du rendez-vous",
@@ -28020,6 +28059,15 @@
   "sessionSubstituteNoteHelper": "Facultatif : ce que les personnes qui planifient les séances doivent savoir.",
   "sessionSubstituteSend": "Envoyer la demande",
   "sessionSubstituteSent": "Votre demande de remplaçant a été envoyée. Vous restez l'intervenant de cette séance jusqu'à ce que la planification le change.",
+  "sessionTeacherAccount": "Compte",
+  "sessionTeacherAccountChange": "Modifier",
+  "sessionTeacherAccountChoose": "Choisir un membre",
+  "sessionTeacherAccountHint": "Avec un compte, la personne retrouve les cours qu’elle donne parmi ses propres cours.",
+  "sessionTeacherAccountNobody": "Aucun membre actif qui ne soit déjà intervenant.",
+  "sessionTeacherAccountNone": "Aucun compte",
+  "sessionTeacherAccountTakeBack": "Retirer le lien",
+  "sessionTeacherAccountTakeBackAsk": "{name} ne voit plus ces cours parmi les siens. Les relevés confirmés pour cette personne restent les siens.",
+  "sessionTeacherAccountUnknown": "Cette personne n’est plus un membre actif. Choisissez quelqu’un d’autre.",
   "sessionTeacherNameShown": "Les clients voient maintenant votre nom.",
   "sessionTeacherShowName": "Montrer mon nom aux clients",
   "sessionTeacherShowNameNote": "D'ici là, les clients lisent que l'intervenant n'est pas communiqué.",

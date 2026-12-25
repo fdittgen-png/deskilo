@@ -5018,6 +5018,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get biBasisReservationTime => 'temps réservé';
 
   @override
+  String get biBasisSessionTime => 'heure du cours';
+
+  @override
   String get biBookingBasis =>
       'La capacité réservée mesure les réservations, pas la présence réelle.';
 
@@ -5538,6 +5541,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get biEditorBasisReservationTime => 'selon le temps réservé';
+
+  @override
+  String get biEditorBasisSessionTime => 'par heure du cours';
 
   @override
   String get biEditorChangeFigure => 'Changer';
@@ -17830,6 +17836,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String eventSessionTeacherLinked(String name) {
+    return 'Vous êtes maintenant l\'intervenant $name : ces cours figurent parmi les vôtres';
+  }
+
+  @override
+  String eventSessionTeacherUnlinked(String name) {
+    return 'Vous n\'êtes plus lié à l\'intervenant $name';
+  }
+
+  @override
   String eventSettlementReview(String settlement, String reason) {
     String _temp0 = intl.Intl.selectLogic(reason, {
       'costs_changed':
@@ -18058,6 +18074,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get eventTypeSessionSubstitute => 'Remplaçant pour une séance';
+
+  @override
+  String get eventTypeSessionTeacherAccount => 'Votre compte d\'intervenant';
 
   @override
   String get eventTypeSettlementReview => 'Versement à vérifier';
@@ -29084,6 +29103,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String languageBeingFetched(String language) {
+    return 'Chargement de la langue : $language …';
+  }
+
+  @override
   String get languageNameCS => 'Tchèque';
 
   @override
@@ -29133,6 +29157,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get languageNameSV => 'Suédois';
+
+  @override
+  String languageNotFetched(String language) {
+    return 'Impossible de charger DesKilo dans cette langue : $language. Pour l’instant, il s’affiche en anglais.';
+  }
 
   @override
   String get languageSystemDefault => 'Par défaut du système';
@@ -41680,6 +41709,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get purchaseOrderSave => 'Enregistrer le brouillon';
 
   @override
+  String get purchaseOrderSaveSent => 'Enregistrer et marquer comme envoyée';
+
+  @override
+  String purchaseOrderSavedNotSent(String reason) {
+    return 'Le brouillon est enregistré, mais la commande n\'est pas marquée comme envoyée. $reason';
+  }
+
+  @override
+  String get purchaseOrderSendAgain =>
+      'Appuyez sur « Marquer comme envoyée » pour réessayer.';
+
+  @override
   String get purchaseOrderSendArrived => 'Il est arrivé';
 
   @override
@@ -47890,6 +47931,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rolesYourRole => 'Votre rôle';
 
   @override
+  String get roomKindAny => 'Toutes les salles';
+
+  @override
+  String get roomKindNew => 'Nouveau type';
+
+  @override
+  String get roomKindNone => 'Aucun type';
+
+  @override
   String roomOfferFee(String amount, String unit) {
     return '$amount par $unit';
   }
@@ -49016,7 +49066,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'louer une salle, louer un studio, sous-louer';
 
   @override
-  String get searchWordsFunctionSessions => 'leçon, planning, yoga, atelier';
+  String get searchWordsFunctionSessions =>
+      'leçon, planning, yoga, atelier, professeur, enseignant';
 
   @override
   String get searchWordsFunctionSpaceRental => 'louer une salle, louer, bail';
@@ -49152,7 +49203,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsSettingSessionsAppointmentDepositPercent =>
-      'arrhes, avance, prépaiement';
+      'arrhes, avance, prépaiement, acompte conservé';
 
   @override
   String get searchWordsSettingSessionsBookingOpensDays =>
@@ -49417,6 +49468,12 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get serviceLevelNew => 'Nouveau niveau';
+
+  @override
+  String get serviceLevelNone => 'Aucun niveau';
+
+  @override
   String get serviceOfferEligibility => 'Qui peut en bénéficier';
 
   @override
@@ -49515,8 +49572,23 @@ class AppLocalizationsFr extends AppLocalizations {
       'La fin tombe le jour du début ou après.';
 
   @override
+  String get serviceRoomKindChoose => 'Choisir un type de salle';
+
+  @override
+  String get serviceRoomKindUnmetAppointment =>
+      'Aucune salle de ce type : ce rendez-vous ne peut pas être réservé.';
+
+  @override
+  String get serviceRoomKindUnmetClass => 'Pas encore de salle de ce type.';
+
+  @override
   String serviceStockCount(int count) {
     return '$count en stock';
+  }
+
+  @override
+  String serviceSupplyLine(String place) {
+    return 'Lieu de prestation : $place';
   }
 
   @override
@@ -52117,6 +52189,38 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get sessionSubstituteSent =>
       'Votre demande de remplaçant a été envoyée. Vous restez l\'intervenant de cette séance jusqu\'à ce que la planification le change.';
+
+  @override
+  String get sessionTeacherAccount => 'Compte';
+
+  @override
+  String get sessionTeacherAccountChange => 'Modifier';
+
+  @override
+  String get sessionTeacherAccountChoose => 'Choisir un membre';
+
+  @override
+  String get sessionTeacherAccountHint =>
+      'Avec un compte, la personne retrouve les cours qu’elle donne parmi ses propres cours.';
+
+  @override
+  String get sessionTeacherAccountNobody =>
+      'Aucun membre actif qui ne soit déjà intervenant.';
+
+  @override
+  String get sessionTeacherAccountNone => 'Aucun compte';
+
+  @override
+  String get sessionTeacherAccountTakeBack => 'Retirer le lien';
+
+  @override
+  String sessionTeacherAccountTakeBackAsk(String name) {
+    return '$name ne voit plus ces cours parmi les siens. Les relevés confirmés pour cette personne restent les siens.';
+  }
+
+  @override
+  String get sessionTeacherAccountUnknown =>
+      'Cette personne n’est plus un membre actif. Choisissez quelqu’un d’autre.';
 
   @override
   String get sessionTeacherNameShown =>

@@ -2999,6 +2999,7 @@ Die Ware einer Bestellung ist gekommen, und Sie wollen festhalten, was angekomme
 **Gut zu wissen**
 
 - **Ware, die Sie selbst eingekauft und mitgebracht haben**, braucht vorher keine Bestellung: Wählen Sie unter **Neue Bestellung** den Lieferanten, die Artikel und die Mengen und tippen Sie auf **Schon da**. Die Bestellung wird gespeichert und ohne E-Mail als gesendet markiert, und dieses Formular öffnet sich. Schließen Sie es, wartet die Bestellung auf ihre Lieferung.
+- **Eine Bestellung, die Sie selbst schon aufgegeben haben**, am Telefon oder im Shop des Lieferanten: Schließen Sie das Formular mit **Speichern und als gesendet markieren** ab. Die Bestellung wird in einem Schritt gespeichert und als gesendet markiert, ohne E-Mail, und ihre Seite öffnet sich. Gelingt das Markieren nicht, bleibt der Entwurf bestehen und die Seite nennt den Grund: Tippen Sie dort auf **Als gesendet markieren**.
 - Eine Zeile einer neuen Bestellung beginnt mit der Einheit, dem Preis und der MwSt., mit denen der Artikel eingekauft wird; bei einem Lieferanten im Ausland wählen Sie die MwSt. selbst. **Zuletzt bezahlt** zeigt den Preis der letzten Rechnung. Ändern Sie den Preis, behält **Für diesen Lieferanten merken** ihn für die nächste Bestellung, sobald diese gesendet ist.
 - Angenommen ist, was ankam, abzüglich des Abgelehnten. Abgelehnte Ware kommt nie ins Lager.
 - **Ware ins Lager legen** ist eingeschaltet, wenn der Betrieb einen Artikel der Bestellung im Lager führt. Die Ware geht an den Stammplatz jedes Artikels, zum Preis der Bestellung. Schalten Sie es aus, um nur die Lieferung zu erfassen.
@@ -3008,6 +3009,7 @@ Die Ware einer Bestellung ist gekommen, und Sie wollen festhalten, was angekomme
 - Die Seite der Bestellung zeigt jeden Artikel einmal: was bestellt, erhalten, abgelehnt und im Lager ist, den Preis und die Summe vor MwSt. Tippen Sie auf die Menge im Lager, um zu sehen, wohin die Ware ging.
 - Ein Entwurf hat noch keine Nummer. Er nennt den Tag, an dem er begonnen wurde, seine Zeilen und seine Summe, damit Sie zwei Entwürfe unterscheiden.
 - Sobald Ware angenommen ist und keine Rechnung die Bestellung nennt, öffnet **Lieferantenrechnung erfassen** die Rechnung mit Lieferant und Bestellung.
+- Eine zur Bestellung erfasste Rechnung steht auf ihrer Seite mit Nummer, Status und Betrag, ebenso eine Gutschrift. Tippen Sie darauf, um sie zu öffnen; **Zurück** führt wieder zur Bestellung. Eine zurückgezogene Rechnung wird nicht genannt.
 - Hat der Lieferant abgelehnte Ware berechnet? Sobald diese Rechnung genehmigt ist, zeigt die Bestellung **Gutschrift erfassen**: siehe [Die Gutschrift eines Lieferanten erfassen](help:user.money.purchases.credit-note).
 
 **Siehe auch:** [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](help:user.money.purchases.bills)
@@ -3422,7 +3424,7 @@ Ein Lieferant hat Kontakte mit je einer Rolle, einer davon ist sein bevorzugter 
 
 **Zielgruppe:** Administrator:in · Inhaber
 
-Öffnen Sie **Einkauf** und dann **Lieferanten**. Der offene Betrag je Lieferant ist vom Jahresbetrag der Einkaufsbelege getrennt; verschiedene Währungen werden getrennt angezeigt. Ein zurückgestellter Betrag gehört zum offenen Saldo, ist aber derzeit nicht zahlbar.
+**Lieferanten** steht im Menü, sobald **Einkäufe** oder **Vorräte aus Ausgaben** eingeschaltet ist. Öffnen Sie **Einkauf** und dann **Lieferanten**. Der offene Betrag je Lieferant ist vom Jahresbetrag der Einkaufsbelege getrennt; verschiedene Währungen werden getrennt angezeigt. Ein zurückgestellter Betrag gehört zum offenen Saldo, ist aber derzeit nicht zahlbar.
 
 Wählen Sie **Lieferantenverbindlichkeiten anzeigen**, um dessen Rechnungen und Restbeträge zu sehen. Nutzen Sie **Mehr laden**, wenn angeboten. Ist der Saldo oder die Liste nicht verfügbar, versuchen Sie es erneut, statt null anzunehmen. Einkäufe muss aktiviert sein; Sie brauchen die Berechtigung, Finanzen einzusehen oder Einkäufe zu verwalten.
 
@@ -5066,7 +5068,7 @@ Sie führen die Räume, in denen Ihre Sitzungen stattfinden: ihre Art und wie vi
 
 - Die Karte erscheint, wenn die Funktion **Kurse und Termine** eingeschaltet ist und Sie die Leistungen verwalten dürfen.
 - Zwei genutzte Räume tragen nie denselben Namen. Ein Raum wird nie gelöscht: Nehmen Sie ihn außer Betrieb und holen Sie ihn aus der Liste zurück.
-- Die **Raumart** wird mit der Raumart verglichen, die eine Leistung verlangt; leer gilt für jede Art.
+- Die **Raumart** wird mit der Raumart verglichen, die eine Leistung verlangt; leer gilt für jede Art. Wählen Sie eine aus der Liste oder legen Sie mit **Neue Raumart** eine weitere an; zwei Schreibweisen desselben Wortes sind eine Raumart.
 
 **Siehe auch:** [Fachkräfte](help:user.sessions.practitioners)
 
@@ -5087,6 +5089,7 @@ Sie führen, wer Ihre Sitzungen gibt, welche Leistungen jede Person gibt und wan
 - Wählbar sind nur Leistungen, die als Sitzung angeboten werden: Gibt es keine, sagt es das Blatt.
 - Die öffentliche Seite zeigt eine Fachkraft erst, wenn sie selbst zugestimmt hat; ein geänderter Name oder Text fragt erneut.
 - Eine Fachkraft wird nie gelöscht: Nehmen Sie sie außer Betrieb und holen Sie sie aus der Liste zurück.
+- **Konto** verknüpft die Person mit ihrer Mitgliedschaft: Öffnen Sie sie, tippen Sie auf **Ändern** und wählen Sie ein aktives Mitglied, das noch keine Fachkraft ist. Die Person findet dann die Stunden, die sie gibt, unter ihren eigenen und wird benachrichtigt; **Verknüpfung aufheben** beendet das, und für sie bestätigte Abrechnungen bleiben ihre. Es wird sofort geschrieben, nicht mit **Speichern**, und verlangt das Recht, die Leistungen zu verwalten, und das Recht, die Mitglieder zu verwalten.
 - Eine Lehrkraft mit eigenem Unternehmen in der App kann mit diesem verknüpft werden, mit dessen Zustimmung: Öffnen Sie die Lehrkraft und nutzen Sie **Verknüpftes Unternehmen** (zum Code siehe [Mit einem verknüpften Unternehmen arbeiten](help:user.money.customers.link)).
 
 #### Zeiten und Ausnahmen
@@ -5383,7 +5386,7 @@ Bietet der Betrieb Termine an (eine Massage, eine Einzelstunde), buchen Sie eine
 - Ihr Termin erscheint danach unter **Kurse** wie ein Kurs für eine Person. Solange die kostenlose Stornierung läuft, öffnet **Verschieben** daneben die freien Zeiten derselben Leistung: wählen Sie eine und tippen Sie **Verschieben auf**. Eine Anzahlung, bezahlt oder noch reserviert, und der Preis gehen mit, und die alte Zeit ist wieder frei.
 - **Stornieren** gibt die Zeit frei. Rechtzeitig storniert, wird eine bezahlte Anzahlung per Gutschrift erstattet; eine unbezahlte wird per Gutschrift storniert, wie am Ende ihrer Reservierung. Nach Ende der kostenlosen Stornierung storniert, oder wenn Sie nicht kommen, können die Regeln der Leistung die Anzahlung einbehalten: der Betrieb behandelt sie so, wie seine Inhaberin oder sein Inhaber es gewählt hat.
 - Hat der Termin stattgefunden, wird Ihnen der Rest des Preises (der Preis abzüglich der Anzahlung) berechnet, mit Verweis auf die Anzahlungsrechnung; beide ergeben den Preis.
-- Für den Betrieb: auf der Seite **Leistungen** legt **Einbehaltene Anzahlungen bei später Absage** fest, wie eine einbehaltene Anzahlung behandelt wird: wie berechnet einbehalten, per Gutschrift storniert mit einer nicht steuerbaren Stornoentschädigung, oder per Gutschrift erstattet. Die für Ihr Land vorgeschlagene Behandlung ist vorausgewählt; stimmen Sie sie mit Ihrer Steuerberatung ab und tippen Sie dann **Diese Wahl bestätigen**. Bis dahin wird jede Anzahlung erstattet. Der Verlauf der Einstellungen hält fest, wer wann gewählt hat. Eine Gutschrift wird mit der Person wie jede Gutschrift ausgeglichen (erstattet oder mit einer Rechnung verrechnet); nichts wird automatisch erstattet.
+- Für den Betrieb: unter **Einstellungswerte**, unterhalb der Einstellungen der Termine und solange eine Anzahlung verlangt wird (vom Betrieb oder von einer seiner Leistungen), legt **Einbehaltene Anzahlungen bei später Absage** fest, wie eine einbehaltene Anzahlung behandelt wird: wie berechnet einbehalten, per Gutschrift storniert mit einer nicht steuerbaren Stornoentschädigung, oder per Gutschrift erstattet. Die für Ihr Land vorgeschlagene Behandlung ist vorausgewählt; stimmen Sie sie mit Ihrer Steuerberatung ab und tippen Sie dann **Diese Wahl bestätigen**. Bis dahin wird jede Anzahlung erstattet. Der Verlauf der Einstellungen hält fest, wer wann gewählt hat. Eine Gutschrift wird mit der Person wie jede Gutschrift ausgeglichen (erstattet oder mit einer Rechnung verrechnet); nichts wird automatisch erstattet.
 - Unter **Ich** erscheint ein Termin als Termin, neben Ihren Kursen und Plätzen. Ein verbundener Assistent kann für Sie einen Termin buchen, nach denselben Regeln.
 
 ### Die Kundenakte eines Kunden führen
@@ -6943,7 +6946,7 @@ Der Preis einer Einheit, brutto: Das Mitglied zahlt genau diesen Betrag, und die
 
 #### Leistungsort einer Leistung
 
-Wo die Umsatzsteuer auf diese Leistung geschuldet wird. **Mit den Räumlichkeiten verbunden**, die Voreinstellung eines Betriebs, der Plätze bucht, behält Ihre Umsatzsteuer für jeden Kunden: Ein Arbeitsplatz, ein Büro, ein Raum und alles, was vor Ort genutzt wird, werden dort besteuert, wo das Gebäude liegt. Wählen Sie **Allgemeine Dienstleistung (nicht mit den Räumlichkeiten verbunden)** nur für das, was nicht an das Gebäude gebunden ist, etwa Postbearbeitung oder ein virtuelles Büro: Für ein Unternehmen in einem anderen EU-Land fällt diese Position dann unter die Steuerschuldnerschaft des Empfängers, für ein Unternehmen außerhalb der EU ist sie nicht steuerbar; ein Verbraucher zahlt weiterhin Ihre Umsatzsteuer. Jede erfasste Leistung behält die Wahl, die bei ihrer Erfassung galt. Ein Betrieb, der keine Plätze bucht, beginnt eine neue Leistung dagegen als allgemeine Dienstleistung, eine Voreinstellung, die Sie bestätigen: Jede Wahl in der Liste sagt, wie sie besteuert wird. Eine bestehende Leistung behält ihre Klasse, wenn Sie die Platzbuchung ein- oder ausschalten. Das Feld erscheint, wenn Sie Umsatzsteuer berechnen und die Funktion **Leistungsort je Leistung** eingeschaltet ist oder Ihr Betrieb keine Plätze bucht.
+Wo die Umsatzsteuer auf diese Leistung geschuldet wird. **Mit den Räumlichkeiten verbunden**, die Voreinstellung eines Betriebs, der Plätze bucht, behält Ihre Umsatzsteuer für jeden Kunden: Ein Arbeitsplatz, ein Büro, ein Raum und alles, was vor Ort genutzt wird, werden dort besteuert, wo das Gebäude liegt. Wählen Sie **Allgemeine Dienstleistung (nicht mit den Räumlichkeiten verbunden)** nur für das, was nicht an das Gebäude gebunden ist, etwa Postbearbeitung oder ein virtuelles Büro: Für ein Unternehmen in einem anderen EU-Land fällt diese Position dann unter die Steuerschuldnerschaft des Empfängers, für ein Unternehmen außerhalb der EU ist sie nicht steuerbar; ein Verbraucher zahlt weiterhin Ihre Umsatzsteuer. Jede erfasste Leistung behält die Wahl, die bei ihrer Erfassung galt. Ein Betrieb, der keine Plätze bucht, beginnt eine neue Leistung dagegen als allgemeine Dienstleistung, eine Voreinstellung, die Sie bestätigen: Jede Wahl in der Liste sagt, wie sie besteuert wird. Eine bestehende Leistung behält ihre Klasse, wenn Sie die Platzbuchung ein- oder ausschalten. Das Feld erscheint, wenn Sie Umsatzsteuer berechnen und die Funktion **Leistungsort je Leistung** eingeschaltet ist oder Ihr Betrieb keine Plätze bucht. Es steht hinter **Mehr**, dessen Zeile die aktuelle Wahl nennt.
 
 #### Aktiv
 
@@ -6951,7 +6954,7 @@ Beim Bearbeiten einer Leistung entscheidet der Schalter **Aktiv**, ob sie noch v
 
 #### Als Sitzung angeboten
 
-Mit eingeschalteter Funktion **Kurse und Termine** sagt **Angeboten als**, ob die Leistung **Ein Kurs**, **Ein Termin** oder **Eine Kursreihe** ist, oder **Keine Sitzung**. Die Art des Unternehmens bestimmt, was zuerst steht: ein **Studio** nennt zuerst **Ein Kurs**, eine **Praxis** oder ein **Salon** **Ein Termin**. Eine Sitzung hat eine Dauer, und die **Übliche Teilnehmerzahl** liegt zwischen 1 und 1000. **Stufe**, **Raumart** und **Online gegeben** sind freiwillig. Eine Angebotsform, die diese Version nicht kennt, erscheint als **Anders angeboten** und bleibt, wie sie ist.
+Mit eingeschalteter Funktion **Kurse und Termine** sagt **Angeboten als**, ob die Leistung **Ein Kurs**, **Ein Termin** oder **Eine Kursreihe** ist, oder **Keine Sitzung**. Die Art des Unternehmens bestimmt, was zuerst steht: ein **Studio** nennt zuerst **Ein Kurs**, eine **Praxis** oder ein **Salon** **Ein Termin**. Eine Sitzung hat eine Dauer, und die **Übliche Teilnehmerzahl** liegt zwischen 1 und 1000. **Stufe**, **Raumart** und **Online gegeben** sind freiwillig. Eine Angebotsform, die diese Version nicht kennt, erscheint als **Anders angeboten** und bleibt, wie sie ist. Eine neue Leistung beginnt mit dieser Form; wählen Sie in der Liste eine andere. **Stufe** und **Raumart** wählen Sie aus den verwendeten, mit **Neue Stufe** und **Neue Raumart** am Ende der Liste; **Jeder Raum** verlangt keine Raumart. Hat kein benutzter Raum die Raumart, sagt es die Leistung in der Liste und im Formular, mit **Raumart wählen**: Ein Termin kann dann nicht gebucht werden, ein Kurs lässt sich weiterhin ohne Raum planen.
 
 Ein Kurs des Stundenplans kostet, was seine Leistung kostet, inklusive MwSt.: Eine Karte, eine Mitgliedschaft oder eine Probestunde bezahlt den Platz. Ein neuer Preis gilt für die kommenden Kurse, die niemand gebucht hat; ein gebuchter Kurs behält den Preis, zu dem er gebucht wurde. Ein Kurs zu 0 ist kostenlos, und eine Sitzung einer Kursreihe hat keinen eigenen Preis. Wer bucht, liest diesen Preis neben dem Kurs, mit seinem MwSt.-Satz, oder dass die eigene Karte ihn abdeckt. Die noch unbezahlten Plätze stehen unter **Was auf Sie wartet** für alle, die die Abrechnung verwalten.
 

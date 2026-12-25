@@ -273,9 +273,9 @@ jobs:
       - name: l10n gate — the ARB pipeline is clean and committed
         run: |
           dart run tool/build_arb.dart
-          flutter gen-l10n
+          dart run tool/build_l10n.dart
           git diff --exit-code -- lib/l10n \
-            || { echo "::error::lib/l10n drift — run 'dart run tool/build_arb.dart && flutter gen-l10n' and commit (HARD RULE #4)"; exit 1; }
+            || { echo "::error::lib/l10n drift — run 'dart run tool/build_arb.dart && dart run tool/build_l10n.dart' and commit (HARD RULE #4)"; exit 1; }
 
       # #1446 C5a — HARD RULE 3, enforced: the generated code is what
       # build_runner writes for this tree. This job compiles what is

@@ -2999,6 +2999,7 @@ The goods of an order have come and you want to say what arrived, and have it in
 **Good to know**
 
 - **Goods you bought and brought back yourself** need no order beforehand: under **New order** choose the supplier, the items and the quantities, then tap **Already here**. The order is saved and marked as sent, without a mail, and this form opens. Close it and the order waits for its delivery.
+- **An order you have placed yourself**, by phone or in the supplier's shop: end the form with **Save and mark as sent**. The order is saved and marked as sent in one step, without a mail, and its page opens. If marking it fails, the draft stays and the page says why: tap **Mark as sent** there.
 - A line of a new order starts with the unit, the price and the VAT the item is bought with; for a supplier abroad you choose the VAT. **Last paid** shows the price of the latest bill. When you change the price, **Remember for this supplier** keeps it for the next order once this one is sent.
 - What is accepted is what arrived less what was rejected. Rejected goods never enter the stock.
 - **Put the goods into stock** is on when the business keeps an item of the order in stock. The goods go to the home place of each item, at the price of the order. Turn it off to record the delivery only.
@@ -3008,6 +3009,7 @@ The goods of an order have come and you want to say what arrived, and have it in
 - The order's page shows each item once: what was ordered, received, rejected and is in stock, its price and its total before VAT. Tap the quantity in stock to see where the goods went.
 - A draft has no number yet. It reads the day it was started, its lines and its total, so you can tell two drafts apart.
 - Once goods were accepted and no bill names the order, **Record the supplier's bill** opens the bill with the supplier and the order chosen.
+- A bill recorded for the order stands on its page with its number, its state and its amount; so does a credit note. Tap it to open it, and **Back** returns to the order. A bill that was withdrawn is not named.
 - Did the supplier bill goods you rejected? Once that bill is approved, the order shows **Record the credit note**: see [Record a supplier's credit note](help:user.money.purchases.credit-note).
 
 **See also:** [A supplier bill, from capture to approval](help:user.money.purchases.bills)
@@ -3422,7 +3424,7 @@ A supplier has contacts, each with a role, and one of them is its preferred purc
 
 **Audience:** Administrator · Owner
 
-Open **Purchases** and then **Suppliers**. Each supplier's outstanding balance is separate from its annual purchase-document spend, and amounts in different currencies are shown separately. An amount on hold is part of the outstanding balance but is not currently payable.
+**Suppliers** is in the menu as soon as **Purchases** or **Supplies from expenses** is switched on. Open **Purchases** and then **Suppliers**. Each supplier's outstanding balance is separate from its annual purchase-document spend, and amounts in different currencies are shown separately. An amount on hold is part of the outstanding balance but is not currently payable.
 
 Choose **View supplier payables** to see that supplier's bills and their remaining amounts. Use **Load more** when offered. If the balance or list is unavailable, retry rather than treating it as zero. The workspace needs Purchases enabled and you need permission to view finances or manage purchases.
 
@@ -5066,7 +5068,7 @@ You keep the rooms your sessions are given in: their kind and how many people ea
 
 - The card shows when the **Classes and appointments** feature is on and you may manage the services.
 - Two rooms in use never share a name. A room is never deleted: retire it, and bring it back from the retired list.
-- **Kind of room** is matched with the kind of room a service asks for; leave it empty for any kind.
+- **Kind of room** is matched with the kind of room a service asks for; leave it empty for any kind. Choose one from the list, or make another one with **New kind**; two spellings of the same word are one kind.
 
 **See also:** [Practitioners](help:user.sessions.practitioners)
 
@@ -5087,6 +5089,7 @@ You keep who gives your sessions, the services each one gives, and when they wor
 - Only services offered as a session can be chosen: with none, the sheet says so.
 - The public page shows a practitioner only once they agreed to it themselves; changing the name or the lines asks again.
 - A practitioner is never deleted: retire them, and bring them back from the retired list.
+- **Account** links the person to their membership: open them and tap **Change**, then choose an active member who is no practitioner yet. They then find the classes they give under their own, and are told; **Take the link back** ends it, and statements confirmed for them stay theirs. It is written at once, not with **Save**, and asks for the right to manage the services and the right to manage the members.
 - A teacher who runs their own business on the app can be linked to it, with its consent: open the teacher and use **Linked business** (see [Work with a linked business](help:user.money.customers.link) for the code).
 
 #### Hours and exceptions
@@ -5383,7 +5386,7 @@ When the business gives appointments (a massage, a private class), you book one 
 - Your appointment then appears in **Classes** like a class of one person. While its free cancellation lasts, **Move** beside it opens the free times of the same service: pick one and tap **Move to**. A deposit, paid or still held, and the price follow it to the new time, and the old time is free again.
 - **Cancel** frees the time. Cancelled in time, a paid deposit is returned by a credit note; an unpaid one is cancelled by a credit note, as when its hold ends. Cancelled after the free cancellation, or when you do not come, the service's rules may keep the deposit: the business treats it as its owner chose.
 - When the appointment took place, the rest of the price (the price less the deposit) is invoiced to you, naming the deposit invoice; the two add up to the price.
-- For the business: on the **Services** page, **Deposits kept on a late cancellation** sets how a kept deposit is treated: kept as invoiced, credited with a cancellation indemnity outside the scope of VAT, or returned by a credit note. The treatment your country suggests is preselected; confirm it with your accountant, then tap **Confirm this choice**. Until you do, every deposit is returned. The settings' history keeps who chose and when. A credit note is settled with the person as any credit note is (refunded, or set against an invoice); nothing is refunded automatically.
+- For the business: under **Settings values**, below the settings of the appointments and while a deposit is asked (by the business or by one of its services), **Deposits kept on a late cancellation** sets how a kept deposit is treated: kept as invoiced, credited with a cancellation indemnity outside the scope of VAT, or returned by a credit note. The treatment your country suggests is preselected; confirm it with your accountant, then tap **Confirm this choice**. Until you do, every deposit is returned. The settings' history keeps who chose and when. A credit note is settled with the person as any credit note is (refunded, or set against an invoice); nothing is refunded automatically.
 - In **Me**, an appointment shows as one, beside your classes and your places. An assistant you connected can book an appointment for you, under the same rules.
 
 ### Keep a customer's client record
@@ -6943,7 +6946,7 @@ The price of one unit, gross: the member pays exactly this, and VAT is part of i
 
 #### Place of supply of a service
 
-Where the VAT on this service is due. **Connected with the premises**, the default in a business that books places, keeps your VAT for every customer: a desk, an office, a room and whatever is used on the premises are taxed where the building stands. Choose **General service (not connected with the premises)** only for what is not tied to the building, such as mail handling or a virtual office: for a business in another EU country that line is then reverse-charged, and for a business outside the EU it is outside the scope; a consumer still pays your VAT. Each charge keeps the choice it was recorded with. A business that books no places starts a new service as a general service instead, a default you confirm: each choice in the list says how it is taxed. An existing service keeps its class when you switch place booking on or off. The field shows when you charge VAT and the **Place of supply per service** feature is on, or when your business books no places.
+Where the VAT on this service is due. **Connected with the premises**, the default in a business that books places, keeps your VAT for every customer: a desk, an office, a room and whatever is used on the premises are taxed where the building stands. Choose **General service (not connected with the premises)** only for what is not tied to the building, such as mail handling or a virtual office: for a business in another EU country that line is then reverse-charged, and for a business outside the EU it is outside the scope; a consumer still pays your VAT. Each charge keeps the choice it was recorded with. A business that books no places starts a new service as a general service instead, a default you confirm: each choice in the list says how it is taxed. An existing service keeps its class when you switch place booking on or off. The field shows when you charge VAT and the **Place of supply per service** feature is on, or when your business books no places. It stands behind **More**, whose line says the present choice.
 
 #### Active
 
@@ -6951,7 +6954,7 @@ When editing a service, the **Active** switch decides whether it can still be so
 
 #### Offered as a session
 
-With the **Classes and appointments** feature on, **Offered as** says whether the service is **A class**, **An appointment** or **A course**, or **Not a session**. The kind of business sets which comes first: a **Studio** lists **A class** first, a **Practice** or a **Salon** **An appointment**. A session has a duration, and **Usual capacity** is between 1 and 1000. **Level**, **Kind of room** and **Given online** are optional. A way of offering this version does not know shows as **Offered in another way** and is kept as it is.
+With the **Classes and appointments** feature on, **Offered as** says whether the service is **A class**, **An appointment** or **A course**, or **Not a session**. The kind of business sets which comes first: a **Studio** lists **A class** first, a **Practice** or a **Salon** **An appointment**. A session has a duration, and **Usual capacity** is between 1 and 1000. **Level**, **Kind of room** and **Given online** are optional. A way of offering this version does not know shows as **Offered in another way** and is kept as it is. A new service starts with that way; choose another in the list. **Level** and **Kind of room** are chosen from those in use, with **New level** and **New kind** at the end of the list; **Any room** asks for no kind. When no room in use has the kind, the service says so, in the list and in its form, with **Choose a room kind**: an appointment cannot be booked then, a class can still be planned without a room.
 
 A class of the timetable costs what its service costs, VAT included: a session pass, a membership or a trial pays for the place. A new price applies to the classes still to come that nobody booked; a booked one keeps the price it was booked at. A class at 0 is free, and a session of a course has no price of its own. Whoever books reads this price beside the class, with its VAT rate, or that their pass covers it. The places still unpaid stand in **What needs you** for whoever manages the billing.
 

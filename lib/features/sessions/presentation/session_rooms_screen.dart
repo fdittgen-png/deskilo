@@ -23,6 +23,7 @@ import '../providers/session_providers.dart';
 import '../providers/session_room_hire_providers.dart' show openRoomRateCardProvider;
 import 'session_refused_text.dart';
 import 'widgets/room_place_clashes.dart';
+import 'widgets/session_room_kind_field.dart';
 import 'widgets/session_room_place_field.dart';
 import 'widgets/session_setup_grid.dart';
 
@@ -117,14 +118,7 @@ abstract final class _Editor {
           ),
           FieldPair(
             labels: (l10n.sessionRoomKind, l10n.sessionRoomCapacity),
-            first: AppTextField(
-              key: const ValueKey('session-room-kind'),
-              controller: fields['roomKind'],
-              fieldKey: 'roomKind',
-              label: l10n.sessionRoomKind,
-              helper: l10n.sessionRoomKindHint,
-              maxLength: SessionResourceLimits.kindMaxLength,
-            ),
+            first: SessionRoomKindField(workspaceId: workspaceId, kind: fields['roomKind']),
             second: AppTextField(
               key: const ValueKey('session-room-capacity'),
               controller: fields['roomCapacity'],

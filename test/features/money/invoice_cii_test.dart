@@ -151,7 +151,7 @@ void main() {
       auth: FakeAuthRepository.signedIn(), workspace: workspaces,
     ));
     addTearDown(container.dispose);
-    late String Function(Invoice) render;
+    late Future<String> Function(Invoice) render;
     await tester.pumpWidget(UncontrolledProviderScope(container: container,
       child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -167,11 +167,11 @@ void main() {
     await tester.pumpAndSettle();
     final fr = _frozen('FR'), de = _frozen('DE');
     expect(container.read(currentWorkspaceProvider).requireValue!.countryCode, 'FR');
-    final before = [render(fr), render(de)];
+    final before = [await render(fr), await render(de)];
     await container.read(activeWorkspaceIdProvider.notifier).select('ws-2');
     await tester.pumpAndSettle();
     expect(container.read(currentWorkspaceProvider).requireValue!.countryCode, 'DE');
-    final after = [render(fr), render(de)];
+    final after = [await render(fr), await render(de)];
     expect(after, before, reason: 'every XML byte follows the frozen document');
     expect(_notes(XmlDocument.parse(after.first)), hasLength(3));
     expect(_schemes(XmlDocument.parse(after.first)), ['0009', '0002']);

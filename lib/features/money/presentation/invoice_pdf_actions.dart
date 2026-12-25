@@ -20,12 +20,14 @@ import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../core/ui/print_or_retry.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/invoice_report.dart';
 import '../domain/report_data.dart';
 import '../domain/report_data_balance.dart';
 import '../providers/money_providers.dart';
+import 'document_pictures.dart';
 import 'invoice_actions.dart' show requireWorkspaceTaxReference, workspaceTaxReference;
 import 'invoice_document_locale.dart';
 import 'invoice_documents.dart';
@@ -33,7 +35,6 @@ import 'invoice_on_screen.dart';
 import 'invoice_original_document.dart';
 import 'period_label.dart';
 import 'report_facts_of.dart';
-import 'report_layout_actions.dart';
 import 'sent_invoice.dart';
 import 'widgets/report_preview.dart';
 
@@ -128,22 +129,18 @@ InvoicePdfFileOptions invoiceShareOptions(
   WidgetRef ref,
   Invoice invoice,
   List<Invoice> annexes, {
+  required AppLocalizations words,
   bool copy = false,
 }) => InvoicePdfFileOptions(
   reference: requireWorkspaceTaxReference(ref),
   // #920 — through layoutImage, so the shipped layouts' `logo`
   // resolves to whatever the owner actually called theirs.
-  reportImage: (String name) => layoutImage(ref, name),
+  reportImage: DocumentPictures(ref, of: invoice.workspaceId).named,
   memberTerms: memberTermsFor(ref, invoice.memberId),
   people: invoicePrintPeopleOf(ref, invoice),
   dueAt: invoiceDueAt(ref, invoice),
   copy: copy || rendersCopy(ref),
-  settledIn: settledStampOf(
-    context,
-    ref,
-    invoice,
-    l10n: l10nForLanguage(invoiceDocumentLocale(ref, invoice).language),
-  ),
+  settledIn: settledStampOf(ref, invoice)(words),
   annexInvoices: annexes,
   template: invoicePdfTemplateFor(ref),
   workspace: ref.read(currentWorkspaceProvider).value,
@@ -209,11 +206,13 @@ Future<void> quickViewInvoice(
     if (annexes == null || !context.mounted) return;
     // #3850 — the document's own language and conventions, as it prints.
     final locale = invoiceDocumentLocale(ref, invoice);
-    final words = l10nForLanguage(locale.language);
+    final words = await wordsForThisBusiness(ref, locale.language, of: invoice.workspaceId);
+    if (words == null || !context.mounted) return;
+    final said = documentStringsIn(words, locale);
     final template = invoicePdfTemplateFor(ref).forLocale(locale.language);
     final data = {
       ...invoiceReportData(
-        documentStringsOf(locale),
+        said,
         invoice,
         memberTerms: memberTermsFor(ref, invoice.memberId),
         proforma: false,
@@ -225,14 +224,15 @@ Future<void> quickViewInvoice(
       ),
       ...invoicePrintPeopleOf(ref, invoice).data,
       // #4892 — what is still owed, as the PDF prints it.
-      ...invoiceBalanceData(documentStringsOf(locale), invoice.currency,
+      ...invoiceBalanceData(said, invoice.currency,
             invoiceBalanceFor(ref, invoice)),
     };
     final letter = invoiceLetter(
       ref,
       invoice,
-      invoiceShareOptions(context, ref, invoice, annexes),
+      invoiceShareOptions(context, ref, invoice, annexes, words: words),
       locale: locale,
+      words: words,
       data: data,
     );
     // #837 — the regrouped invoices as further sheets, same stamp as the
@@ -244,7 +244,7 @@ Future<void> quickViewInvoice(
         bands: letter.design.onBands.bands,
         data: withOwnerTexts(
           {...invoiceReportData(
-            documentStringsOf(locale),
+            said,
             source,
             memberTerms: memberTermsFor(ref, source.memberId),
             proforma: false,

@@ -15,7 +15,6 @@ import 'dart:typed_data';
 import 'package:deskilo/core/i18n/money_format.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/invoice_client_block.dart';
-import 'package:deskilo/features/money/presentation/invoice_document_locale.dart';
 import 'package:deskilo/features/money/presentation/invoice_documents.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -25,6 +24,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/document_words.dart';
 import '../../helpers/pdf_geometry.dart';
 import '../../helpers/pdf_text.dart';
 import '../../helpers/real_async.dart';
@@ -82,7 +82,7 @@ Workspace _business({required bool positioned}) => Workspace(
 );
 
 /// The words of the document: English, in Canada's conventions.
-final _words = documentStringsOf((language: 'en', formatLocale: 'en_CA'));
+final _words = documentWords((language: 'en', formatLocale: 'en_CA'));
 
 /// The invoice to [buyer] as issued: the frozen party, and the flat postal
 /// block beside it that the server writes with the same renderer.

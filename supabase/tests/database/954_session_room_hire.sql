@@ -9,7 +9,7 @@
 -- feature off a room is reserved, moved and cancelled as before. Two closings at once: scripts/session_room_hire_race.sh.
 -- Rolled back.
 begin;
-select plan(90);
+select plan(92);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009541' || lpad(n::text, 4, '0'))::uuid;
@@ -284,6 +284,25 @@ select is((select string_agg(pg_temp.run_as(n, 'select (select count(*) from pub
   from unnest(array[1, 2, 4, 6, 7]) n), '2-3 0-0 0-0 0-0 0-0', 'the table itself is read with the finances only');
 select pg_temp.admins('["viewFinances"]');
 select is(pg_temp.read(4, 9010)::jsonb #>> '{prices,0,amount_minor}', '4800', 'the finances read it, without the services');
+-- Emil's profile gets the account of Mia, linked by person [p_by], an hour after the reservation was made: which price she then
+-- reads of it and is quoted for it; the link is undone again
+create function pg_temp.hire_of_the_linked(p_by int) returns text language plpgsql as $f$
+declare v text; r public.session_room_reservations;
+begin
+  perform pg_temp.admins('["manageServices", "manageMembers"]');
+  alter table public.session_room_reservations disable trigger user;
+  update public.session_room_reservations set created_datetime = created_datetime - interval '1 hour' where id = pg_temp.rid(9010) returning * into r;
+  v := right(pg_temp.run_as(p_by, format('select (public.session_practitioner_account_v1(%L, %L, %L, %L) ->> ''member_id'')', pg_temp.u(101), pg_temp.u(502),
+         pg_temp.u(204), (select revision from public.session_practitioners where id = pg_temp.u(502)))), 3)
+    || ' ' || coalesce(pg_temp.f(pg_temp.read(4, 9010), 'x'), '') || coalesce((case when pg_temp.read(4, 9010) like '{%' then pg_temp.read(4, 9010)::jsonb #>> '{prices,0,amount_minor}' end), '')
+    || ' ' || pg_temp.f(pg_temp.run_as(4, format('select public.session_room_hire_quote_v1(%L, %L, %L, %L, null, %L)::text', pg_temp.u(101), r.room_id,
+         r.starts_at, r.ends_at, r.id)), 'charged,hidden,amount_minor');
+  raise exception 'undone';
+exception when raise_exception then
+  return v;
+end $f$;
+select is(pg_temp.hire_of_the_linked(4), '204 DKO17 unknown true:true:-', 'an account somebody gives themself reads the price of what is reserved from then on');
+select is(pg_temp.hire_of_the_linked(1), '204 -4800 true:-:4800', 'one the owner gives reads the earlier ones too');
 select pg_temp.admins('["manageServices", "viewRoster"]');
 select is(pg_temp.run_as(2, 'insert into public.session_room_hire_charges (workspace_id) values (null) returning id::text') || '/'
   || pg_temp.run_as(1, 'update public.session_room_hires set amount_minor = 1 returning id::text'), 'ERR 42501/ERR 42501', 'nobody writes a price or a charge directly');
