@@ -5,7 +5,7 @@
 -- 250.00. The limit of the business for one person, the same request twice, rights, another business's category, every
 -- function that writes on a movement on one that carries an entry, a movement to clarify, and what happened last time.
 begin;
-select plan(100);
+select plan(113);
 
 create or replace function pg_temp.v(p_key text) returns text language sql as $v$ select current_setting('be.' || p_key) $v$;
 create or replace function pg_temp.keep(p_key text, p_value text) returns void language sql as $k$ select set_config('be.' || p_key, p_value, false) $k$;
@@ -67,7 +67,8 @@ begin
     (15, 'none', -4444),
     (16, 'returned', 700),
     (17, 'own', -600),
-    (18, 'review', -300)) x(n, key, cents) loop
+    (18, 'review', -300),
+    (19, 'above', -18000)) x(n, key, cents) loop
     insert into public.bank_statement_lines (statement_id, workspace_id, account, position, booking_date, value_date, amount_cents, currency,
                                              transaction_id, reference, line_hash, bank_account_id, counterparty_iban, remittance, state, resembles_line_id)
     values (st, ws, 'CH9300762011623852957', k.n, d, case when k.key in ('iban', 'text') then d + 20 else d end, k.cents, 'CHF', 'BE' || k.n, '',
@@ -81,6 +82,7 @@ begin
   perform pg_temp.keep('owner', u[1]::text); perform pg_temp.keep('stranger', u[7]::text);
   perform pg_temp.keep('m5', (select id::text from public.members where workspace_id = ws and user_id = u[5]));
   perform pg_temp.keep('cat', coalesce((select id::text from public.expense_categories where workspace_id = ws and code = 'bank_charges'), gen_random_uuid()::text));
+  perform pg_temp.keep('cat_supplies', (select id::text from public.expense_categories where workspace_id = ws and code = 'supplies'));
   perform pg_temp.keep('cat_other', (select id::text from public.expense_categories where workspace_id = other_ws and code = 'other'));
 end
 $seed$;
@@ -172,6 +174,34 @@ select is(r ->> 'refused', 'DKX11', 'a cost above what one person may approve is
 select ok(jsonb_array_length((pg_temp.book('payer', 'big', 'cat') ->> 'detail')::jsonb -> 'who') > 0, 'the refusal names who may');
 select is((select count(*)::int from public.bank_line_entries where line_id = pg_temp.v('line_big')::uuid), 0, 'nothing was written');
 update public.setting_values set value = '110' where workspace_id = pg_temp.v('ws')::uuid and key = 'purchase.single_approval_below_units';
+
+-- What the bank took itself asks for a second person only where a limit was stored; every other cost follows the default too.
+-- Stores the limit of the business, null: nothing is stored, here or for the installation.
+create or replace function pg_temp.set_limit(p_units text) returns void language sql as $s$
+  delete from public.setting_values where key = 'purchase.single_approval_below_units';
+  insert into public.setting_values (scope, workspace_id, key, value)
+  select 'workspace', pg_temp.v('ws')::uuid, 'purchase.single_approval_below_units', p_units::jsonb where p_units is not null;
+$s$;
+do $limit$ begin perform pg_temp.set_limit(null); end $limit$;
+select is(r ->> 'refused', 'DKX11', 'nothing stored: office supplies ask for a second person') from pg_temp.book('payer', 'charge', 'cat_supplies') r;
+select ok(jsonb_array_length((pg_temp.book('payer', 'charge', 'cat_supplies') ->> 'detail')::jsonb -> 'who') > 0, 'the refusal names who');
+select is(pg_temp.book('payer', 'charge', 'cat') ->> 'status', 'reconciled', 'nothing stored: a bank charge is booked, for the bank has taken it');
+select is(pg_temp.unbook('payer', 'charge') ->> 'status', 'open', 'undone');
+select is(pg_temp.book('biller', 'fee2', 'cat_supplies', null, 500) ->> 'left_cents', '25000', 'nothing stored: the fee the bank kept is booked, whatever its category');
+select is(pg_temp.unbook('biller', 'fee2') ->> 'left_cents', '24500', 'undone');
+do $limit$ begin perform pg_temp.set_limit('0'); end $limit$;
+select is(pg_temp.book('payer', 'charge', x.cat) ->> 'refused', 'DKX11', 'a limit of 0 stored: ' || x.cat || ' asks for a second person') from (values ('cat'), ('cat_supplies')) x(cat);
+select is(pg_temp.book('biller', 'fee2', 'cat', null, 500) ->> 'refused', 'DKX11', 'a limit of 0 stored: so does the fee');
+do $limit$ begin perform pg_temp.set_limit('100'); end $limit$;
+select is(pg_temp.book('payer', 'charge', 'cat') ->> 'status', 'reconciled', 'a limit of 100 stored: 18.90 are booked');
+select is(pg_temp.unbook('payer', 'charge') ->> 'status', 'open', 'undone');
+select is(pg_temp.book('payer', 'above', 'cat') ->> 'refused', 'DKX11', 'a limit of 100 stored: a bank charge of 180.00 is refused');
+do $limit$ begin
+  perform pg_temp.set_limit(null);
+  insert into public.setting_values (scope, workspace_id, key, value) values ('platform', null, 'purchase.single_approval_below_units', '0');
+end $limit$;
+select is(pg_temp.book('payer', 'charge', 'cat') ->> 'refused', 'DKX11', 'a limit the installation stored counts as well');
+do $limit$ begin perform pg_temp.set_limit('110'); end $limit$;
 
 -- ── income ──
 select is(r ->> 'refused', 'DKB02', 'an income with a rate is refused') from pg_temp.book('biller', 'interest', null, 'rate') r;
