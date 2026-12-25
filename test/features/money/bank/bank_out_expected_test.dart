@@ -275,6 +275,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(fieldText(tester, 'purchase-description'), 'Rent of January');
       expect(find.byKey(const ValueKey('purchase-supplier-of-$_lessor')), findsOneWidget, reason: 'the lessor chosen');
+      await tester.ensureVisible(find.byKey(const ValueKey('purchase-bill-same-date')));
+      await tester.tap(find.byKey(const ValueKey('purchase-bill-same-date')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('purchase-save')));
       await tester.pumpAndSettle();
 

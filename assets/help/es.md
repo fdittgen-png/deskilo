@@ -2483,6 +2483,7 @@ En este capítulo:
 - [Avisos financieros](help:user.money.alerts), [informes](help:user.money.reports) y [sus precios negociados](help:user.money.negotiation)
 - [Abra un documento](help:user.money.documents.library) de la biblioteca
 - [Envíe un gasto](help:user.money.expense) y [apruebe o rechace uno](help:user.money.expense.approve)
+- [Costes recurrentes](help:user.money.purchases.recurring): lo que la empresa paga con regularidad a sus proveedores
 - [Cómo se muestran los importes](help:user.money.amounts) y [sus finanzas en todos sus espacios](help:user.money.finances)
 - Para administradores de facturación: [La facturación de un vistazo](help:user.money.invoicing)
 
@@ -2746,7 +2747,7 @@ Ha pagado algo para el espacio y quiere que el espacio se lo reembolse.
 - Verá «Gasto enviado — a la espera de aprobación». El gasto solo cuenta una vez confirmado.
 - Un suministro confirmado pasa al catálogo como servicio: los miembros que lo usan lo pagan.
 - En un espacio sujeto a IVA con **IVA soportado** activado, elija el **IVA de este gasto** y la **Parte deducible (%)** — 100 % salvo que parte del gasto sea privada o sirva a una actividad exenta. Una vez aprobado el gasto, su IVA deducible se resta en la declaración del IVA del mes de la aprobación. Active **Un bien de inversión** para un equipo que el espacio conserva y amortiza: su IVA se declara en su propia línea (casillas 30/31 del Modelo 303). Un gasto programado pregunta lo mismo una vez, y cada vencimiento lo lleva.
-- Los costes recurrentes tienen su propia puerta, **Gastos programados**, junto a este botón.
+- Lo que usted adelanta con regularidad tiene su propia puerta, **Gastos programados**, junto a este botón. Lo que la empresa paga con regularidad a un proveedor se introduce en [Costes recurrentes](help:user.money.purchases.recurring).
 
 **Véase también:** [Apruebe o rechace un gasto](help:user.money.expense.approve)
 
@@ -2866,7 +2867,7 @@ Compró algo para el espacio, o un proveedor envió una factura, y quiere regist
 **Conviene saber**
 
 - Sin el derecho a registrar facturas de proveedor, la pregunta se omite y se abre el formulario de gasto.
-- Los demás botones de la página abren **Proveedores**, **Compras** (la lista de documentos de compra), el arrendamiento, el equipamiento y las salas alquiladas, cada uno cuando el espacio lo usa.
+- Los demás botones de la página abren **Proveedores**, **Compras** (la lista de documentos de compra), los [costes recurrentes](help:user.money.purchases.recurring), el arrendamiento, el equipamiento y las salas alquiladas, cada uno cuando el espacio lo usa.
 - **Compras** lista las facturas de proveedor y los justificantes que los miembros pagaron para el espacio, un documento cada uno. Las pestañas son **Documentos** y **Por pagar**.
 
 **Véase también:** [Envíe un gasto](help:user.money.expense) · [Una factura de proveedor, del registro a la aprobación](help:user.money.purchases.bills)
@@ -2959,6 +2960,8 @@ Tiene delante el papel del proveedor y quiere registrar lo que cobra y el IVA qu
 - **El pedido.** Los importes parten de lo que la mercancía aceptada deja por facturar, descontadas las facturas anteriores; mientras no se haya aceptado nada, del total del pedido. Corríjalos según el papel. Las líneas que usted ya había escrito siguen junto a las del pedido: elimine lo que se cobraría dos veces. En **Comparación con el pedido**, una línea que factura más de lo aceptado ofrece **Tomar la cantidad aceptada**.
 - **El vencimiento** se calcula con la fecha de la factura y el plazo de pago del proveedor o, si no lo hay, el plazo habitual de la empresa. Un día que introduzca usted se queda.
 - Una empresa sin IVA no ve tipo, ni parte, ni total de IVA.
+- **Los días de una factura.** Desde un cargo bancario, el formulario dice cuándo pagó el banco, por ejemplo **Pagada el 3 de enero de 2027, por el banco**. Esa no es todavía la fecha de la factura: introduzca la **Fecha de la factura** o toque **La factura tiene la misma fecha**. Sin su fecha, la factura queda como borrador; mientras tanto puede anotar cuándo llegó en **Recibida el**.
+- **Esto se repite regularmente** convierte una factura en un coste recurrente de su proveedor: véase [Costes recurrentes](help:user.money.purchases.recurring).
 
 **Véase también:** [La categoría de una factura de proveedor](help:user.money.purchases.category) · [Categorías de gastos](help:user.money.expense.categories) · [Registrar una entrega](help:user.money.purchases.delivery)
 
@@ -3000,13 +3003,13 @@ La mercancía de un pedido ha llegado y quiere anotar lo que llegó y tenerlo en
 
 - **La mercancía que usted mismo compró y trajo** no necesita un pedido previo: en **Nuevo pedido** elija el proveedor, los artículos y las cantidades, y toque **Ya está aquí**. El pedido se guarda y se marca como enviado, sin correo, y se abre este formulario. Si lo cierra, el pedido espera su entrega.
 - **Un pedido que usted ya ha hecho**, por teléfono o en la tienda del proveedor: termine el formulario con **Guardar y marcar como enviado**. El pedido se guarda y se marca como enviado en un solo paso, sin correo, y se abre su página. Si no se puede marcar, el borrador se conserva y la página dice por qué: toque allí **Marcar como enviado**.
-- Una línea de un pedido nuevo empieza con la unidad, el precio y el IVA con que se compra el artículo; con un proveedor extranjero, el IVA lo elige usted. **Último pago** muestra el precio de la última factura. Si cambia el precio, **Recordar para este proveedor** lo guarda para el próximo pedido en cuanto este se envía.
+- Una línea de un pedido nuevo empieza con la unidad, el precio y el IVA con que se compra el artículo; con un proveedor extranjero, el IVA lo elige usted. **Último pago** muestra el precio de la última factura. Si cambia el precio, **Recordar para este proveedor** lo guarda para el próximo pedido en cuanto este se envía. A una empresa no registrada a efectos del IVA no se le pide ningún tipo: el precio de una línea es lo que paga, impuestos incluidos.
 - Se acepta lo que llegó menos lo rechazado. La mercancía rechazada nunca entra en existencias.
 - **Poner la mercancía en existencias** está activado cuando el negocio lleva en existencias un artículo del pedido. La mercancía va al lugar habitual de cada artículo, al precio del pedido. Desactívelo para registrar solo la entrega.
 - **Lugar para toda la entrega** envía cada línea a un mismo lugar. Con un solo lugar, el campo no aparece.
 - Un pedido en otra moneda no tiene coste conocido: introduzca el total en su moneda, o déjelo.
 - Si se corta la conexión al guardar, el formulario dice que la entrega puede estar guardada. Toque **Comprobar**: el pedido se lee de nuevo.
-- La página del pedido muestra cada artículo una vez: lo pedido, lo recibido, lo rechazado y lo que está en existencias, su precio y su total sin IVA. Toque la cantidad en existencias para ver adónde fue la mercancía.
+- La página del pedido muestra cada artículo una vez: lo pedido, lo recibido, lo rechazado y lo que está en existencias, su precio y su total sin IVA, o con impuestos si la empresa no está registrada a efectos del IVA. Toque la cantidad en existencias para ver adónde fue la mercancía.
 - Un borrador aún no tiene número. Indica el día en que se empezó, sus líneas y su total, para distinguir dos borradores.
 - Cuando se ha aceptado mercancía y ninguna factura nombra el pedido, **Registrar la factura del proveedor** abre la factura con el proveedor y el pedido elegidos.
 - Una factura registrada para el pedido figura en su página con su número, su estado y su importe, igual que un abono. Tóquela para abrirla; **Atrás** vuelve al pedido. Una factura retirada no se nombra.
@@ -3082,6 +3085,72 @@ Quiere ver lo que el espacio todavía debe y registrar lo que se pagó.
 - Registrar un pago requiere **Registrar pagos a miembros**; una compensación requiere **Emitir facturas y conciliar pagos**.
 
 **Véase también:** [La página Tesorería](help:user.money.cash)
+
+### Costes recurrentes
+
+**Público:** Propietario · Administrador/a con el permiso
+
+La empresa paga con regularidad a un proveedor, por internet o un seguro, y usted quiere ver qué se espera cada vez.
+
+**Pasos**
+
+1. Abra [Compras](app:/money/purchases) y toque [Costes recurrentes](app:/money/recurring-costs). La lista muestra cada contrato en curso con su proveedor, su precio y el próximo día previsto. **Terminados** muestra los que ya acabaron.
+2. Toque **Nuevo coste recurrente**. No necesita ninguna factura.
+3. Elija el **Proveedor**, diga de qué se trata e introduzca el **Importe** y el día del primer pago.
+4. Indique cada cuánto se repite en **Cada**. En **Termina** diga cuándo acaba: **Cuando lo termine**, **Tras un número de veces** o **En un día concreto**.
+5. Toque **Programar**.
+
+**Conviene saber**
+
+- **Desde donde esté.** **Esto se repite regularmente** abre el mismo formulario con lo que allí se sabe: en la página de un proveedor, en una factura de proveedor y en una salida de dinero del banco. Una factura aprobada que pagó un cargo bancario ofrece **Esto se repite cada mes**.
+- **Un primer día en el pasado.** El formulario dice cuántos periodos pasados se esperarán al guardar. Sus facturas las asigna después.
+- **Un proveedor con un contrato en curso.** Desde una factura, un cargo o el proveedor, DesKilo pregunta primero si es una de sus facturas. Toque el contrato para asignarla, por ejemplo **Asignar a Internet, 24,99 €**, u **Otro distinto** para introducir un segundo contrato.
+- Los alquileres no figuran aquí: véase [El contrato de alquiler del local](help:user.money.purchases.lease) y [Salas alquiladas](help:user.money.purchases.rented-rooms). Lo que usted adelanta y le reembolsan es otra cosa: véase [Gastos programados](help:user.money.expenses.schedule).
+- Hace falta **Registrar facturas de proveedor**, y **Gastos programados** activado en [Funciones](help:user.features.switch).
+
+**Véase también:** [Asignar las facturas de un coste recurrente](help:user.money.purchases.recurring-bills) · [Cambiar el precio de un coste recurrente o terminarlo](help:user.money.purchases.recurring-change)
+
+### Asignar las facturas de un coste recurrente
+
+**Público:** Propietario · Administrador/a con el permiso
+
+Ha llegado una factura o un cargo bancario y quiere que ocupe el lugar de lo que el contrato esperaba.
+
+**Pasos**
+
+1. Abra [Costes recurrentes](app:/money/recurring-costs) y toque el contrato. En **Vencimientos** cada periodo está **Esperado**, **Parcialmente conciliado** o **Conciliado**.
+2. Toque **Conciliar una factura** en un periodo. Elija la **Factura** y la **Línea de la factura**, e introduzca el **Importe cubierto**.
+3. Si solo está el cargo bancario, abra su movimiento en [Extractos bancarios](app:/money/bank). En **Previsto por un contrato** elija el periodo que paga y toque **Registrar la factura del proveedor**.
+4. El formulario nombra el periodo. Al guardarla, la factura pasa a aprobación y se asigna a ese periodo.
+
+**Conviene saber**
+
+- Una factura asignada sustituye lo que se esperaba; nunca añade un segundo coste.
+- **No asignar a este periodo** en el formulario la convierte en una factura como las demás.
+- Si la factura se guardó pero no se asignó, DesKilo lo dice. Asígnela en la página del contrato.
+- Una factura que difiere del precio y una asignación errónea se tratan como en un alquiler: véase [Los vencimientos de renta y las facturas que los cubren](help:user.money.purchases.commitments).
+
+**Véase también:** [Rellenar una factura de proveedor](help:user.money.purchases.bill-form) · [Asignar los movimientos bancarios](help:user.money.bank.lines)
+
+### Cambiar el precio de un coste recurrente o terminarlo
+
+**Público:** Propietario · Administrador/a con el permiso
+
+El proveedor cobra un precio nuevo, o el contrato ha acabado.
+
+**Pasos**
+
+1. Abra [Costes recurrentes](app:/money/recurring-costs) y toque el contrato.
+2. Para otro precio, toque **Nuevo precio**. Introduzca el **Importe** y, en **Válido desde**, el primer día. El formulario dice desde qué periodo cuenta el precio. Toque **Guardar el nuevo precio**.
+3. Para acabar el contrato, toque **Terminar**, elija el **Último día** y, si quiere, un motivo. Toque **Terminar** otra vez.
+
+**Conviene saber**
+
+- Los periodos anteriores conservan su precio. La página del contrato muestra todos los precios en **Precios**.
+- Un periodo ya asignado a una factura, o con un precio propio, lo conserva: elija un día posterior para el nuevo precio.
+- Lo que se espera después del último día desaparece. Los periodos asignados a una factura se quedan.
+
+**Véase también:** [Costes recurrentes](help:user.money.purchases.recurring)
 
 ### El contrato de alquiler del local
 
@@ -5652,15 +5721,16 @@ Los honorarios son lo que un profesional independiente gana por una sesión o po
 
 **Pasos**
 
-1. Abra a la persona desde **Profesionales**. Bajo una relación que nombra a un proveedor, toque **Fijar honorarios** y elija **Por sesión** o **Por hora**, el importe y el primer día, para todos los servicios o para uno. Cuentan los honorarios vigentes el día de la sesión.
+1. Abra a la persona desde **Profesionales**. Bajo una relación que nombra a un proveedor, toque **Fijar honorarios** y elija **Por sesión** o **Por hora**, el importe y el primer día, para todos los servicios o para uno. Cuentan los honorarios vigentes el día de la sesión. Con **Parte del valor** introduce un porcentaje en lugar del importe: al 60 %, una sesión con un valor de 149,00, IVA incluido, da 89,40 de honorarios. El profesor ve en su liquidación el valor de cada una de estas sesiones.
 2. Abra **Liquidaciones de honorarios** en el menú, elija el mes y el proveedor, y toque **Preparar la liquidación**. Cada sesión es una línea con su día, servicio, minutos, asistencia, tarifa y honorarios; una sesión anulada figura a 0. **Actualizar** vuelve a leer las sesiones y los honorarios.
-3. Mire **Sesiones por resolver**: allí figura una sesión sin relación, sin honorarios o con la asistencia abierta, con el botón que lleva a lo que falta. Resuélvala o déjela para la siguiente liquidación.
+3. Mire **Sesiones por resolver**: allí figura una sesión sin relación, sin honorarios o con la asistencia abierta, con el botón que lleva a lo que falta. Con una parte, también espera allí una sesión que alguien aún tiene que pagar o que aún no está facturada. Resuélvala o déjela para la siguiente liquidación.
 4. Toque **Añadir un ajuste** para un importe aparte de las sesiones, como un desplazamiento. Con un signo menos se descuenta.
 5. Cuando el mes haya terminado, toque **Confirmar la liquidación**. La pregunta dice lo que se deberá. Después las líneas ya no cambian, y cada profesional lee las suyas.
 6. Cuando llegue la factura del proveedor, introdúzcala en **Compras** y toque **Vincular la factura del proveedor** en la liquidación. Puede vincularla antes o después de confirmar.
 
 **Conviene saber**
 
+- Si después de la confirmación se devuelve un pago o se corrige una factura, la liquidación confirmada queda como está. La siguiente abierta nombra la sesión en **Sesiones cuyo valor ha cambiado**, con el valor y los honorarios de entonces y de ahora. **Incorporar la diferencia** abre la corrección ya rellenada; no se corrige nada hasta que usted la guarde.
 - Lo que hace la confirmación se elige en **Honorarios: al confirmar una liquidación**: se crea un cargo enseguida, o no se crea ninguno y se espera la factura del proveedor. El cargo creado aquí es su propio registro, no la factura del profesional; no indica ningún impuesto y solo se debe cuando una segunda persona lo ha aprobado.
 - Una factura vinculada antes de la aprobación ocupa el lugar del cargo. Una vinculada después queda adjunta a él, y debe tener el mismo importe y no indicar ningún impuesto. En ambos casos los honorarios se deben una sola vez.
 - **Los importes difieren**: si la factura tiene otro importe, usted ve los dos y la diferencia. Si la acepta, se debe la factura; si vuelve atrás, nada cambia. Si una factura vinculada se modifica más tarde, la liquidación muestra la diferencia: corrija el cargo mientras no esté aprobado o lleve la diferencia a la siguiente liquidación como ajuste.
@@ -7066,7 +7136,7 @@ Paga algo que se repite, como internet o la electricidad. Lo describe una sola v
 - Una programación nueva está **Pendiente de validación** hasta que los validadores la confirman, y después **Activa**. También puede acabar **Rechazada** o **Terminada**.
 - Cada vencimiento se le presenta después, antes de que cuente: confírmelo con el importe validado, o con otro importe y una explicación, que se valida de nuevo.
 - Pulse **Terminar esta programación** para detener una. Las finalizadas figuran en **Finalizadas y rechazadas**.
-- Una factura que la empresa pagó con un cargo bancario, una vez aprobada, ofrece **Esto se repite cada mes** en su detalle: abre este formulario con **La empresa paga al proveedor** elegido y el proveedor, el importe y el día propuestos, cada mes desde un mes después del cargo. La oferta deja de mostrarse en cuanto ese proveedor tiene un contrato de ese importe.
+- Si puede registrar facturas de proveedor, el formulario pregunta **Quién paga**. **Lo adelanto y me lo reembolsan** es la programación que se describe aquí. **La empresa paga al proveedor** crea en su lugar un contrato de la empresa, que nadie valida y cuyas facturas se aprueban: véase [Costes recurrentes](help:user.money.purchases.recurring).
 - La función debe estar activada en [Funciones](help:user.features.switch).
 
 **Véase también:** [Reglas de validación](help:user.validation.overview)

@@ -29,6 +29,7 @@ export '../data/in_memory_session_fees.dart' show InMemorySessionFees;
 export '../domain/session_fee_port.dart';
 export '../domain/session_fee_rules.dart';
 export '../domain/session_fee_statements.dart';
+export '../domain/session_fee_worth.dart' show FeeWorth, FeeWorthGap;
 
 /// Where fees are set, stated and read.
 final sessionFeePortProvider = Provider<SessionFeePort>(

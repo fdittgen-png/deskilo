@@ -22750,6 +22750,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'project': 'Öffnen Sie das gemeinte Projekt.',
       'purchaseOrder': 'Öffnen Sie die gemeinte Bestellung.',
       'quote': 'Öffnen Sie das gemeinte Angebot.',
+      'recurringCost': 'Öffnen Sie die gemeinten wiederkehrenden Kosten.',
       'report': 'Öffnen Sie den gemeinten Bericht.',
       'request': 'Öffnen Sie die gemeinte Anfrage.',
       'session': 'Öffnen Sie den gemeinten Termin.',
@@ -22882,6 +22883,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'project': 'Projekt',
       'purchaseOrder': 'Bestellung',
       'quote': 'Angebot',
+      'recurringCost': 'Wiederkehrende Kosten',
       'report': 'Bericht',
       'request': 'Anfrage',
       'session': 'Termin',
@@ -41217,6 +41219,18 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String purchaseBillForPeriod(String period, String day) {
+    return 'Für $period, erwartet am $day';
+  }
+
+  @override
+  String get purchaseBillForPeriodDrop => 'Diesem Termin nicht zuordnen';
+
+  @override
+  String get purchaseBillForPeriodHint =>
+      'Nach dem Speichern geht die Rechnung zur Freigabe und wird diesem Termin zugeordnet.';
+
+  @override
   String get purchaseBillLinesKept =>
       'Ihre eingegebenen Zeilen stehen weiter neben denen der Bestellung. Entfernen Sie, was doppelt berechnet würde.';
 
@@ -41237,6 +41251,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseBillNoOrder => 'Keine Bestellung';
 
   @override
+  String get purchaseBillNotMatched =>
+      'Die Rechnung ist gespeichert, wurde ihrem Termin aber nicht zugeordnet: Von selbst wird nur eine Rechnung mit einer Zeile vom Lieferanten des Vertrags zugeordnet. Ist die Rechnung noch ein Entwurf, senden Sie sie zur Freigabe. Öffnen Sie dann den Vertrag und wählen Sie die Rechnung bei ihrem Termin.';
+
+  @override
   String purchaseBillOptional(String label) {
     return '$label (optional)';
   }
@@ -41249,8 +41267,19 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Bestellung, die diese Rechnung abrechnet: ihre Beträge werden übernommen und bleiben änderbar';
 
   @override
+  String purchaseBillPaidByBank(String day) {
+    return 'Bezahlt am $day, durch die Bank';
+  }
+
+  @override
   String get purchaseBillReadFailed =>
       'Der Entwurf konnte nicht gelesen werden. Es wurde nichts geändert; versuchen Sie es noch einmal.';
+
+  @override
+  String get purchaseBillReceivedOn => 'Eingegangen am';
+
+  @override
+  String get purchaseBillSameDate => 'Die Rechnung hat dasselbe Datum';
 
   @override
   String get purchaseBillSectionAccounting => 'Buchhaltung';
@@ -41272,6 +41301,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String purchaseBillTaxRange(String low, String high) {
     return 'Bei diesem Satz liegt die Steuer zwischen $low und $high.';
   }
+
+  @override
+  String get purchaseBillUndatedHint =>
+      'Ohne ihr Datum bleibt die Rechnung ein Entwurf. Sie braucht das Datum, bevor sie gesendet wird.';
 
   @override
   String purchaseBillVatLine(String rate, String tax, String deductible) {
@@ -41460,6 +41493,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchaseOrderColumnPrice => 'Preis vor MwSt.';
+
+  @override
+  String get purchaseOrderColumnPriceWithTax => 'Preis inkl. Steuer';
 
   @override
   String get purchaseOrderColumnReceived => 'Erhalten';
@@ -43800,6 +43836,191 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get recordsTryAgain => 'Erneut versuchen';
+
+  @override
+  String recurringCostAllMatched(String title) {
+    return 'Jeder bisherige Termin von $title hat schon seine Rechnung.';
+  }
+
+  @override
+  String get recurringCostAmountRefused =>
+      'Geben Sie einen Betrag über null ein, der vom jetzigen Preis abweicht.';
+
+  @override
+  String get recurringCostAnotherOne => 'Ein anderer';
+
+  @override
+  String get recurringCostColNext => 'Nächster Termin';
+
+  @override
+  String get recurringCostColWhat => 'Wofür';
+
+  @override
+  String get recurringCostComesBack => 'Das kommt regelmäßig wieder';
+
+  @override
+  String get recurringCostEnd => 'Beenden';
+
+  @override
+  String get recurringCostEndHint =>
+      'Was nach dem letzten Tag erwartet wird, entfällt. Termine mit zugeordneter Rechnung bleiben.';
+
+  @override
+  String get recurringCostEndReason => 'Grund (freiwillig)';
+
+  @override
+  String get recurringCostEndSaved => 'Der letzte Tag ist gespeichert.';
+
+  @override
+  String get recurringCostEndTitle => 'Wiederkehrende Kosten beenden';
+
+  @override
+  String get recurringCostEndedChip => 'Beendet';
+
+  @override
+  String recurringCostEndedOn(String day) {
+    return 'Beendet am $day';
+  }
+
+  @override
+  String get recurringCostEndsDay => 'An einem Tag';
+
+  @override
+  String get recurringCostEndsLabel => 'Ende';
+
+  @override
+  String get recurringCostEndsNever => 'Wenn Sie es beenden';
+
+  @override
+  String recurringCostEndsOn(String day) {
+    return 'Endet am $day';
+  }
+
+  @override
+  String get recurringCostEndsTimes => 'Nach einer Anzahl von Malen';
+
+  @override
+  String get recurringCostFromRefused =>
+      'Ein Termin an oder nach diesem Tag ist schon einer Rechnung zugeordnet oder hat einen eigenen Preis. Wählen Sie einen späteren Tag.';
+
+  @override
+  String get recurringCostMatchFirst =>
+      'Dieser Lieferant hat schon einen laufenden Vertrag. Gehört das zu ihm?';
+
+  @override
+  String recurringCostMatchTo(String title, String amount) {
+    return '$title, $amount zuordnen';
+  }
+
+  @override
+  String get recurringCostNew => 'Neue wiederkehrende Kosten';
+
+  @override
+  String get recurringCostNewPrice => 'Neuer Preis';
+
+  @override
+  String recurringCostNewPriceCounts(String day) {
+    return 'Der neue Preis gilt ab dem Termin vom $day.';
+  }
+
+  @override
+  String get recurringCostNewPriceFrom => 'Gilt ab';
+
+  @override
+  String recurringCostNext(String day) {
+    return 'Nächster Termin am $day';
+  }
+
+  @override
+  String get recurringCostNoPeriodLeft =>
+      'Ab diesem Tag wird nichts mehr erwartet.';
+
+  @override
+  String get recurringCostNotSaved =>
+      'Das konnte nicht gespeichert werden. Ihre Eingaben sind noch da: Versuchen Sie es erneut.';
+
+  @override
+  String recurringCostPastPeriods(int count, String first, String last) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Nach dem Speichern werden $count vergangene Termine erwartet: $first bis $last.',
+      one: 'Nach dem Speichern wird ein vergangener Termin erwartet: $first.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurringCostPeriodsUnread =>
+      'Die Termine dieses Vertrags konnten nicht gelesen werden. Versuchen Sie es noch einmal.';
+
+  @override
+  String recurringCostPriceFrom(String amount, String day) {
+    return '$amount ab $day';
+  }
+
+  @override
+  String get recurringCostPriceSave => 'Neuen Preis speichern';
+
+  @override
+  String recurringCostPriceSaved(String day) {
+    return 'Der neue Preis gilt ab $day.';
+  }
+
+  @override
+  String get recurringCostPrices => 'Preise';
+
+  @override
+  String recurringCostReasonTooLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Höchstens $max Zeichen.',
+      one: 'Höchstens ein Zeichen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurringCostRefused =>
+      'Dieser Vertrag kann hier nicht geändert werden. Es wurde nichts geändert.';
+
+  @override
+  String get recurringCostRunning => 'Läuft';
+
+  @override
+  String get recurringCostRunningUnread =>
+      'Die laufenden Verträge konnten nicht gelesen werden. Versuchen Sie es noch einmal.';
+
+  @override
+  String get recurringCostSamePriceLive =>
+      'Ein anderer laufender Vertrag dieses Lieferanten hat schon diesen Betrag und Rhythmus.';
+
+  @override
+  String recurringCostSince(String day) {
+    return 'Seit $day';
+  }
+
+  @override
+  String get recurringCostTimesLabel => 'Anzahl';
+
+  @override
+  String get recurringCostsIntro =>
+      'Tragen Sie hier ein, was das Unternehmen seinen Lieferanten regelmäßig zahlt, etwa das Internet oder eine Versicherung, und sehen Sie, was jeweils erwartet wird.';
+
+  @override
+  String recurringCostsOff(String feature) {
+    return 'Um einzutragen, was das Unternehmen regelmäßig zahlt, schalten Sie „$feature“ ein.';
+  }
+
+  @override
+  String recurringCostsRentElsewhere(String lease) {
+    return 'Mieten stehen nicht hier. Sie finden sie unter „$lease“ und bei den gemieteten Räumen.';
+  }
+
+  @override
+  String get recurringCostsTitle => 'Wiederkehrende Kosten';
 
   @override
   String get refFacetPerson => 'Person';
@@ -48939,6 +49160,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'offerte, kostenvoranschlag, preisvorschlag';
 
   @override
+  String get searchWordsActionNewRecurringCost =>
+      'abo, internet, telefon, versicherung, vertrag';
+
+  @override
   String get searchWordsActionNewSupplier => 'kreditor, verkäufer, händler';
 
   @override
@@ -49037,6 +49262,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get searchWordsFunctionSalesOrders =>
       'auftragsbestätigung, bestellung, vorbestellung';
+
+  @override
+  String get searchWordsFunctionScheduledExpenses =>
+      'abo, internet, telefon, versicherung, wiederkehrende rechnung';
 
   @override
   String get searchWordsFunctionSessionAppointments =>
@@ -50264,6 +50493,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionFeeBasisSession => 'Je Termin';
 
   @override
+  String get sessionFeeBasisShare => 'Anteil am Wert';
+
+  @override
   String get sessionFeeBillAgain => 'Beleg neu erstellen';
 
   @override
@@ -50435,6 +50667,26 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get sessionFeeGapCurrency => 'Zahlungen in einer anderen Währung';
+
+  @override
+  String get sessionFeeGapMembership => 'Besuche mit Mitgliedschaft';
+
+  @override
+  String get sessionFeeGapNotInvoiced => 'noch nicht berechnete Plätze';
+
+  @override
+  String get sessionFeeGapOther =>
+      'etwas, das diese Version der App nicht benennen kann';
+
+  @override
+  String get sessionFeeGapToPay => 'noch zu bezahlende Plätze';
+
+  @override
+  String get sessionFeeGapUnreadable =>
+      'ein Verkauf, der sich nicht auf seine Stunden verteilen lässt';
+
+  @override
   String get sessionFeeLabel => 'Wofür';
 
   @override
@@ -50570,6 +50822,37 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionFeeSettleTitle => 'Zu klärende Stunden';
 
   @override
+  String sessionFeeSettleWorth(String what) {
+    return 'Der Wert steht noch nicht fest: $what.';
+  }
+
+  @override
+  String sessionFeeShare(String share) {
+    return '$share vom Wert der Stunde';
+  }
+
+  @override
+  String get sessionFeeShareField => 'Anteil';
+
+  @override
+  String sessionFeeShareHelper(String worth, String share, String fee) {
+    return 'Vom Wert der Stunde, inkl. MwSt. Eine Stunde im Wert von $worth ergibt bei $share ein Honorar von $fee.';
+  }
+
+  @override
+  String get sessionFeeShareMissing =>
+      'Geben Sie einen Prozentsatz von 0 bis 100 ein, mit höchstens zwei Nachkommastellen.';
+
+  @override
+  String sessionFeeShareOfWorth(String share, String worth) {
+    return '$share von $worth, inkl. MwSt.';
+  }
+
+  @override
+  String get sessionFeeShareRead =>
+      'Die Lehrkraft sieht auf ihrer Abrechnung, was jede dieser Stunden wert war.';
+
+  @override
   String get sessionFeeStandingApproved => 'Bestätigt, Beleg genehmigt';
 
   @override
@@ -50626,6 +50909,40 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionFeeUpdate => 'Aktualisieren';
+
+  @override
+  String get sessionFeeWorthHint =>
+      'Ihre Abrechnung ist bestätigt und bleibt, wie sie ist. Nichts wird korrigiert, bevor Sie eine Differenz übernehmen.';
+
+  @override
+  String sessionFeeWorthLabel(String then, String now) {
+    return 'Die Stunde war $now statt $then wert';
+  }
+
+  @override
+  String get sessionFeeWorthSettled =>
+      'Diese Stunde braucht keine Korrektur mehr.';
+
+  @override
+  String get sessionFeeWorthTake => 'Differenz übernehmen';
+
+  @override
+  String sessionFeeWorthThenNow(
+    String then,
+    String now,
+    String paid,
+    String fee,
+  ) {
+    return 'Wert damals $then, jetzt $now. Honorar damals $paid, jetzt $fee.';
+  }
+
+  @override
+  String get sessionFeeWorthTitle => 'Stunden mit geändertem Wert';
+
+  @override
+  String sessionFeeWorthWithout(String what) {
+    return 'Nicht enthalten: $what';
+  }
 
   @override
   String get sessionFeesEmpty =>
@@ -59336,6 +59653,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String stockMappingPriceOf(String price, String unit) {
     return '$price je $unit';
+  }
+
+  @override
+  String stockMappingPriceWithTax(String unit) {
+    return 'Preis inkl. Steuer je $unit';
   }
 
   @override

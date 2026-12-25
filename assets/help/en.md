@@ -2483,6 +2483,7 @@ In this chapter:
 - [Finance alerts](help:user.money.alerts), [reports](help:user.money.reports) and [your negotiated prices](help:user.money.negotiation)
 - [Open a document](help:user.money.documents.library) from the library
 - [Submit an expense](help:user.money.expense) and [approve or decline one](help:user.money.expense.approve)
+- [Recurring costs](help:user.money.purchases.recurring): what the business pays its suppliers regularly
 - [How amounts are shown](help:user.money.amounts) and [your finances across spaces](help:user.money.finances)
 - For billing administrators: [Invoicing at a glance](help:user.money.invoicing)
 
@@ -2746,7 +2747,7 @@ You paid something for the space and you want the workspace to reimburse you.
 - You see "Expense submitted — waiting for approval". The expense counts only once it is confirmed.
 - A confirmed supply goes on the shelf as a service: members who use it pay for it.
 - In a VAT-registered space with **Input VAT** switched on, choose the **VAT on this expense** and the **Deductible share (%)** — 100 % unless part of the expense is private or serves an exempt activity. Once the expense is approved, its deductible VAT is subtracted on the VAT return of the month it was approved. Turn on **A fixed asset** for equipment the space keeps and depreciates: its VAT is declared on its own line (CA3 line 19). A scheduled expense asks the same once, and every occurrence carries it.
-- Recurring costs have their own door, **Scheduled expenses**, next to this button.
+- What you advance regularly has its own door, **Scheduled expenses**, next to this button. What the business pays a supplier regularly is entered under [Recurring costs](help:user.money.purchases.recurring).
 
 **See also:** [Approve or decline an expense](help:user.money.expense.approve)
 
@@ -2866,7 +2867,7 @@ You bought something for the space, or a supplier sent a bill, and you want to r
 **Good to know**
 
 - Without the right to capture supplier bills, the question is skipped and the expense form opens.
-- The other buttons on the page open **Suppliers**, **Purchases** (the list of purchase documents), the lease, the equipment and the rented rooms, each when the space uses it.
+- The other buttons on the page open **Suppliers**, **Purchases** (the list of purchase documents), the [recurring costs](help:user.money.purchases.recurring), the lease, the equipment and the rented rooms, each when the space uses it.
 - **Purchases** lists supplier bills and the receipts members paid for the space, one document each. The tabs are **Documents** and **To pay**.
 
 **See also:** [Submit an expense](help:user.money.expense) · [A supplier bill, from capture to approval](help:user.money.purchases.bills)
@@ -2959,6 +2960,8 @@ You have the supplier's paper in front of you and want to record what it charges
 - **The order.** The amounts start at what the accepted goods leave to charge, earlier bills taken off; while nothing was accepted, at the order's total. Correct them to what the paper says. Lines you typed before stay beside those of the order: remove what would be charged twice. Under **Compared with the order**, a line that charges more than was accepted offers **Take the accepted quantity**.
 - **The due date** is worked out from the invoice date and the payment term of the supplier, or else the usual term of the business. A day you enter yourself stays.
 - A business without VAT sees no rate, no share and no VAT total.
+- **The days of a bill.** From a bank debit the form says when the bank paid, such as **Paid on 3 January 2027, by the bank**. That is not yet the date of the bill: enter the **Invoice date**, or tap **The bill has the same date**. Without its date the bill stays a draft; until then you can note the day it came under **Received on**.
+- **This comes back regularly** turns a bill into a recurring cost of its supplier: see [Recurring costs](help:user.money.purchases.recurring).
 
 **See also:** [The category of a supplier bill](help:user.money.purchases.category) · [Expense categories](help:user.money.expense.categories) · [Record a delivery](help:user.money.purchases.delivery)
 
@@ -3000,13 +3003,13 @@ The goods of an order have come and you want to say what arrived, and have it in
 
 - **Goods you bought and brought back yourself** need no order beforehand: under **New order** choose the supplier, the items and the quantities, then tap **Already here**. The order is saved and marked as sent, without a mail, and this form opens. Close it and the order waits for its delivery.
 - **An order you have placed yourself**, by phone or in the supplier's shop: end the form with **Save and mark as sent**. The order is saved and marked as sent in one step, without a mail, and its page opens. If marking it fails, the draft stays and the page says why: tap **Mark as sent** there.
-- A line of a new order starts with the unit, the price and the VAT the item is bought with; for a supplier abroad you choose the VAT. **Last paid** shows the price of the latest bill. When you change the price, **Remember for this supplier** keeps it for the next order once this one is sent.
+- A line of a new order starts with the unit, the price and the VAT the item is bought with; for a supplier abroad you choose the VAT. **Last paid** shows the price of the latest bill. When you change the price, **Remember for this supplier** keeps it for the next order once this one is sent. A business that is not registered for VAT is asked for no rate: the price of a line is what it pays, tax included.
 - What is accepted is what arrived less what was rejected. Rejected goods never enter the stock.
 - **Put the goods into stock** is on when the business keeps an item of the order in stock. The goods go to the home place of each item, at the price of the order. Turn it off to record the delivery only.
 - **Place for the whole delivery** sends every line to one place. With a single place it is not shown.
 - An order in another currency has no known cost: enter the total in your own currency, or leave it.
 - If the connection drops while you save, the form says that the delivery may be saved. Tap **Check**: it reads the order again.
-- The order's page shows each item once: what was ordered, received, rejected and is in stock, its price and its total before VAT. Tap the quantity in stock to see where the goods went.
+- The order's page shows each item once: what was ordered, received, rejected and is in stock, its price and its total before VAT, or including the tax in a business that is not registered for VAT. Tap the quantity in stock to see where the goods went.
 - A draft has no number yet. It reads the day it was started, its lines and its total, so you can tell two drafts apart.
 - Once goods were accepted and no bill names the order, **Record the supplier's bill** opens the bill with the supplier and the order chosen.
 - A bill recorded for the order stands on its page with its number, its state and its amount; so does a credit note. Tap it to open it, and **Back** returns to the order. A bill that was withdrawn is not named.
@@ -3082,6 +3085,72 @@ You want to see what the space still owes, and record what was paid.
 - Recording a payment needs **Record payments to members**; an offset needs **Issue invoices & match payments**.
 
 **See also:** [The Cash page](help:user.money.cash)
+
+### Recurring costs
+
+**Audience:** Owner · Administrator with the permission
+
+The business pays a supplier regularly, for the internet or an insurance, and you want to see what is expected each time.
+
+**Steps**
+
+1. Open [Purchases](app:/money/purchases) and tap [Recurring costs](app:/money/recurring-costs). The list shows each running contract with its supplier, its price and when it is next expected. **Ended** shows those that are over.
+2. Tap **New recurring cost**. You need no bill for it.
+3. Choose the **Supplier**, say what it is for, and enter the **Amount** and the day of the first payment.
+4. Set how often it comes back under **Every**. Under **Ends** say when it stops: **When you end it**, **After a number of times** or **On a day**.
+5. Tap **Schedule it**.
+
+**Good to know**
+
+- **From where you are.** **This comes back regularly** opens the same form with what is known there: on a supplier's page, in a supplier bill and on a movement of money out of the bank. An approved bill that a bank debit paid offers **This comes back every month**.
+- **A first day in the past.** The form says how many past periods will be expected once you save. You match their bills afterwards.
+- **A supplier with a running contract.** From a bill, a debit or the supplier, DesKilo first asks whether this is one of its bills. Tap the contract to match it, such as **Match to Internet, €24.99**, or **Another one** to enter a second contract.
+- Rents are not listed here: see [The premises lease](help:user.money.purchases.lease) and [Rented rooms](help:user.money.purchases.rented-rooms). What you advance yourself and get back is something else: see [Scheduled expenses](help:user.money.expenses.schedule).
+- It needs **Capture supplier bills**, and **Scheduled expenses** switched on in [Features](help:user.features.switch).
+
+**See also:** [Match the bills of a recurring cost](help:user.money.purchases.recurring-bills) · [Change the price of a recurring cost, or end it](help:user.money.purchases.recurring-change)
+
+### Match the bills of a recurring cost
+
+**Audience:** Owner · Administrator with the permission
+
+A bill or a bank debit has come, and you want it to take the place of what the contract expected.
+
+**Steps**
+
+1. Open [Recurring costs](app:/money/recurring-costs) and tap the contract. Under **Commitments** each period is **Expected**, **Partly matched** or **Matched**.
+2. Tap **Match a bill** on a period. Choose the **Bill** and the **Line of the bill**, and enter the **Amount covered**.
+3. If only the bank debit is there, open its movement in [Bank statements](app:/money/bank). Under **Expected by a contract** choose the period it pays, then tap **Record the supplier's bill**.
+4. The form names the period. Once saved, the bill goes to approval and is matched to that period.
+
+**Good to know**
+
+- A matched bill replaces what was expected; it never adds a second cost.
+- **Do not match to this period** in the form makes it a bill like any other.
+- If the bill was saved but not matched, DesKilo says so. Match it on the contract's page.
+- A bill that differs from the price, and a wrong match, are handled as for a rent: see [Rent commitments and the bills that meet them](help:user.money.purchases.commitments).
+
+**See also:** [Fill in a supplier bill](help:user.money.purchases.bill-form) · [Map the bank movements](help:user.money.bank.lines)
+
+### Change the price of a recurring cost, or end it
+
+**Audience:** Owner · Administrator with the permission
+
+The supplier charges a new price, or the contract is over.
+
+**Steps**
+
+1. Open [Recurring costs](app:/money/recurring-costs) and tap the contract.
+2. For another price, tap **New price**. Enter the **Amount** and, under **Counts from**, the first day. The form says from which period the price counts. Tap **Save the new price**.
+3. To stop the contract, tap **End**, choose the **Last day** and, if you like, a reason. Tap **End** again.
+
+**Good to know**
+
+- Earlier periods keep their price. The contract's page lists every price under **Prices**.
+- A period that is already matched to a bill, or has a price of its own, keeps it: choose a later day for the new price.
+- What is expected after the last day goes away. Periods matched to a bill stay.
+
+**See also:** [Recurring costs](help:user.money.purchases.recurring)
 
 ### The premises lease
 
@@ -5652,15 +5721,16 @@ A fee is what a freelance teacher earns for a session or an hour. One statement 
 
 **Steps**
 
-1. Open the teacher from **Practitioners**. Under an engagement that names a supplier, tap **Set a fee** and choose **Per session** or **Per hour**, the amount and the first day, for every service or for one. The fee in force on the day of a session counts.
+1. Open the teacher from **Practitioners**. Under an engagement that names a supplier, tap **Set a fee** and choose **Per session** or **Per hour**, the amount and the first day, for every service or for one. The fee in force on the day of a session counts. With **Share of the worth** you enter a percentage in place of the amount: at 60 % a class worth 149.00, VAT included, earns 89.40. The teacher sees on their statement what each of these classes was worth.
 2. Open **Fee statements** from the menu, choose the month and the supplier, and tap **Make the statement**. Each session is one line with its day, service, minutes, attendance, rate and fee; a session called off stands at 0. **Bring up to date** reads the sessions and the fees again.
-3. Look at **Sessions to settle**: a session without an engagement, without a fee or with its attendance still open is listed there, with the button that leads to what is missing. Settle it, or leave it for the next statement.
+3. Look at **Sessions to settle**: a session without an engagement, without a fee or with its attendance still open is listed there, with the button that leads to what is missing. With a share, a class that somebody has still to pay, or that is not invoiced yet, waits there too. Settle it, or leave it for the next statement.
 4. Tap **Add an adjustment** for an amount beside the sessions, such as travel. A minus sign takes it off.
 5. Once the month is over, tap **Confirm the statement**. The question says what will be owed. After that the lines no longer change, and each teacher reads their own.
 6. When the supplier's invoice comes, enter it under **Purchases**, then tap **Link the supplier’s invoice** on the statement. You can link it before or after confirming.
 
 **Good to know**
 
+- When a payment is refunded or an invoice corrected after the confirmation, the confirmed statement stays as it is. The next open one lists the class under **Classes whose worth changed**, with the worth and the fee then and now. **Take the difference over** opens the correction filled in; nothing is corrected before you save it.
 - What confirming does is set in **Teachers’ fees: when a statement is confirmed**: a bill is made at once, or none is made and the supplier's invoice is awaited. A bill made here is your own record, not the teacher's invoice; it states no tax, and is owed only once a second person approved it.
 - An invoice linked before the bill is approved takes its place. One linked after the approval is filed with it, and must be of the same amount and state no tax. Either way the fees are owed once.
 - **The amounts differ**: if the invoice is of another amount, you see both and the difference. Accept it, and the invoice is what is owed; go back, and nothing changes. If a linked invoice is changed later, the statement shows the difference: correct the bill while it is not approved, or bring the difference onto the next statement as an adjustment.
@@ -7066,7 +7136,7 @@ You pay for something that comes back, such as internet or electricity. You desc
 - A new schedule is **Awaiting validation** until the validators confirm it, then **Active**. It can also end **Rejected** or **Ended**.
 - Each due date is then presented to you before it counts: confirm it at the validated amount, or at another amount with an explanation, which is validated again.
 - Tap **End this schedule** to stop one. Finished ones are listed under **Ended and rejected**.
-- A bill the business paid by a bank debit, once approved, offers **This comes back every month** in its detail: it opens this form with **The business pays the supplier** chosen and the supplier, the amount and the day proposed, monthly from one month after the debit. The offer is not shown once that supplier has a contract of that amount.
+- If you may capture supplier bills, the form asks **Who pays**. **I advance it and am paid back** is the schedule described here. **The business pays the supplier** makes a contract of the business instead, which nobody validates and whose bills are approved: see [Recurring costs](help:user.money.purchases.recurring).
 - The feature must be on in [Features](help:user.features.switch).
 
 **See also:** [Validation rules](help:user.validation.overview)

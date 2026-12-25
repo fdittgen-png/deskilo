@@ -29995,7 +29995,7 @@
       }
     }
   },
-  "guideHostOpenRecord": "Open the {kind, select, absence{absence} bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} other{one}} you mean.",
+  "guideHostOpenRecord": "Open the {kind, select, absence{absence} bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} recurringCost{recurring cost} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} other{one}} you mean.",
   "@guideHostOpenRecord": {
     "description": "A guide step on the page of one record, while none is open; the kind comes from the page.",
     "placeholders": {
@@ -30146,7 +30146,7 @@
   "@guidePageUnnamed": {
     "description": "Said of a page whose own title is not known to a guide, as in: Open: another page"
   },
-  "guideRecordKind": "{kind, select, absence{Absence} bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}",
+  "guideRecordKind": "{kind, select, absence{Absence} bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} recurringCost{Recurring cost} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}",
   "@guideRecordKind": {
     "description": "The page of one record, named after the kind of record it shows.",
     "placeholders": {
@@ -54193,6 +54193,26 @@
       }
     }
   },
+  "purchaseBillForPeriod": "For {period}, expected on {day}",
+  "@purchaseBillForPeriod": {
+    "description": "In the form of a bill: the period of a contract it is for, as \"Rent of January\", and the day it was expected.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseBillForPeriodDrop": "Do not match to this period",
+  "@purchaseBillForPeriodDrop": {
+    "description": "Button beside the period: the bill is recorded without matching it."
+  },
+  "purchaseBillForPeriodHint": "Once saved, the bill goes to approval and is matched to this period.",
+  "@purchaseBillForPeriodHint": {
+    "description": "Under the period: what follows the save."
+  },
   "purchaseBillLinesKept": "The lines you typed were kept beside those of the order. Remove what would be charged twice.",
   "@purchaseBillLinesKept": {
     "description": "The form of a supplier's bill"
@@ -54217,6 +54237,10 @@
   "@purchaseBillNoOrder": {
     "description": "#3307 goods receipts"
   },
+  "purchaseBillNotMatched": "The bill is saved, but it was not matched to its period: only a bill with one line, from the supplier of the contract, is matched by itself. If the bill is still a draft, send it to approval. Then open the contract and choose the bill at its period.",
+  "@purchaseBillNotMatched": {
+    "description": "Said after the save when the bill could not be matched to the period by itself."
+  },
   "purchaseBillOptional": "{label} (optional)",
   "@purchaseBillOptional": {
     "description": "#4065 — a field's label, marked as one that may stay empty.",
@@ -54234,9 +54258,26 @@
   "@purchaseBillOrderHint": {
     "description": "#3307 goods receipts"
   },
+  "purchaseBillPaidByBank": "Paid on {day}, by the bank",
+  "@purchaseBillPaidByBank": {
+    "description": "In the form of a bill recorded from a debit: the day the bank paid it, as a fact.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseBillReadFailed": "The draft could not be read. Nothing was changed; try again.",
   "@purchaseBillReadFailed": {
     "description": "A saved draft bill could not be read to be edited or loaded again."
+  },
+  "purchaseBillReceivedOn": "Received on",
+  "@purchaseBillReceivedOn": {
+    "description": "Date field: the day the bill came to the business. Asked when the bill has no date."
+  },
+  "purchaseBillSameDate": "The bill has the same date",
+  "@purchaseBillSameDate": {
+    "description": "Button beside the empty invoice date: the bill carries the day the bank paid it."
   },
   "purchaseBillSectionAccounting": "Accounting",
   "@purchaseBillSectionAccounting": {
@@ -54269,6 +54310,10 @@
         "type": "String"
       }
     }
+  },
+  "purchaseBillUndatedHint": "Without its date the bill stays a draft. It needs the date before it is sent.",
+  "@purchaseBillUndatedHint": {
+    "description": "Under an empty invoice date, when the bill is kept as a draft."
   },
   "purchaseBillVatLine": "VAT {rate} · {tax} · deductible {deductible}",
   "@purchaseBillVatLine": {
@@ -54542,6 +54587,10 @@
   "purchaseOrderColumnPrice": "Price before VAT",
   "@purchaseOrderColumnPrice": {
     "description": "Column of an order's lines: the price of one unit before VAT"
+  },
+  "purchaseOrderColumnPriceWithTax": "Price including tax",
+  "@purchaseOrderColumnPriceWithTax": {
+    "description": "The price of one unit of an order in a business that is not registered for VAT: what it pays, tax included"
   },
   "purchaseOrderColumnReceived": "Received",
   "@purchaseOrderColumnReceived": {
@@ -57564,6 +57613,263 @@
   "recordsTryAgain": "Try again",
   "@recordsTryAgain": {
     "description": "#3606 records table"
+  },
+  "recurringCostAllMatched": "Every period of {title} so far already has its bill.",
+  "@recurringCostAllMatched": {
+    "description": "Said when the chosen contract has no period left without a bill.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringCostAmountRefused": "Enter an amount above zero that differs from the price it has.",
+  "@recurringCostAmountRefused": {
+    "description": "Refusal under the amount of a new price."
+  },
+  "recurringCostAnotherOne": "Another one",
+  "@recurringCostAnotherOne": {
+    "description": "Choice: none of the running contracts, go on to the form of a new one."
+  },
+  "recurringCostColNext": "Next expected",
+  "@recurringCostColNext": {
+    "description": "Column of the list: the day of the next expected period."
+  },
+  "recurringCostColWhat": "What for",
+  "@recurringCostColWhat": {
+    "description": "Column of the list: the title of the recurring cost."
+  },
+  "recurringCostComesBack": "This comes back regularly",
+  "@recurringCostComesBack": {
+    "description": "Button at a supplier, a bill and an open debit: opens the form of a recurring cost with the known facts filled in."
+  },
+  "recurringCostEnd": "End",
+  "@recurringCostEnd": {
+    "description": "Button: ends a recurring cost."
+  },
+  "recurringCostEndHint": "What is expected after the last day goes away. Periods matched to a bill stay.",
+  "@recurringCostEndHint": {
+    "description": "What ending does, said before it is confirmed."
+  },
+  "recurringCostEndReason": "Reason (optional)",
+  "@recurringCostEndReason": {
+    "description": "Field: why the recurring cost ends; may stay empty."
+  },
+  "recurringCostEndSaved": "The last day is saved.",
+  "@recurringCostEndSaved": {
+    "description": "Confirmation of an end."
+  },
+  "recurringCostEndTitle": "End this recurring cost",
+  "@recurringCostEndTitle": {
+    "description": "Title of the form that ends a recurring cost."
+  },
+  "recurringCostEndedChip": "Ended",
+  "@recurringCostEndedChip": {
+    "description": "State and filter: the recurring cost has ended."
+  },
+  "recurringCostEndedOn": "Ended on {day}",
+  "@recurringCostEndedOn": {
+    "description": "State: the recurring cost ended on that day.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringCostEndsDay": "On a day",
+  "@recurringCostEndsDay": {
+    "description": "Choice of the end: a last day."
+  },
+  "recurringCostEndsLabel": "Ends",
+  "@recurringCostEndsLabel": {
+    "description": "Choice in the form: how the recurring cost ends."
+  },
+  "recurringCostEndsNever": "When you end it",
+  "@recurringCostEndsNever": {
+    "description": "Choice of the end: it goes on until somebody ends it."
+  },
+  "recurringCostEndsOn": "Ends on {day}",
+  "@recurringCostEndsOn": {
+    "description": "State: the recurring cost still runs and its last day is known.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringCostEndsTimes": "After a number of times",
+  "@recurringCostEndsTimes": {
+    "description": "Choice of the end: a counted number of periods."
+  },
+  "recurringCostFromRefused": "A period on or after this day is already matched to a bill or has its own price. Choose a later day.",
+  "@recurringCostFromRefused": {
+    "description": "Refusal under the day of a new price."
+  },
+  "recurringCostMatchFirst": "This supplier already has a running contract. Is this one of its bills?",
+  "@recurringCostMatchFirst": {
+    "description": "Asked before the form of a new recurring cost opens for a supplier with a running contract."
+  },
+  "recurringCostMatchTo": "Match to {title}, {amount}",
+  "@recurringCostMatchTo": {
+    "description": "Choice: match to this running contract, named by its title; {amount} arrives formatted with its currency and rhythm.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringCostNew": "New recurring cost",
+  "@recurringCostNew": {
+    "description": "Button and form title: enters a cost the business pays regularly."
+  },
+  "recurringCostNewPrice": "New price",
+  "@recurringCostNewPrice": {
+    "description": "Button and form title: gives a recurring cost another price from a day on."
+  },
+  "recurringCostNewPriceCounts": "The new price counts from the period of {day}.",
+  "@recurringCostNewPriceCounts": {
+    "description": "Under the date: the first period that will have the new price.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringCostNewPriceFrom": "Counts from",
+  "@recurringCostNewPriceFrom": {
+    "description": "Date field: the first day the new price counts from."
+  },
+  "recurringCostNext": "Next expected on {day}",
+  "@recurringCostNext": {
+    "description": "The day of the next expected period.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringCostNoPeriodLeft": "Nothing is expected any more from this day on.",
+  "@recurringCostNoPeriodLeft": {
+    "description": "Under the date of a new price: the contract ends before."
+  },
+  "recurringCostNotSaved": "This could not be saved. What you typed is still here: try again.",
+  "@recurringCostNotSaved": {
+    "description": "Said when the server was not reached; the form stays open."
+  },
+  "recurringCostPastPeriods": "{count, plural, one{One past period will be expected once you save: {first}.} other{{count} past periods will be expected once you save: {first} to {last}.}}",
+  "@recurringCostPastPeriods": {
+    "description": "In the form before saving: how many periods up to today will be expected.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringCostPeriodsUnread": "The periods of this contract could not be read. Try again.",
+  "@recurringCostPeriodsUnread": {
+    "description": "Said when the periods of the chosen contract could not be read; nothing opened."
+  },
+  "recurringCostPriceFrom": "{amount} from {day}",
+  "@recurringCostPriceFrom": {
+    "description": "One price and the first day it counts from; {amount} arrives formatted with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringCostPriceSave": "Save the new price",
+  "@recurringCostPriceSave": {
+    "description": "Button that saves a new price."
+  },
+  "recurringCostPriceSaved": "The new price counts from {day}.",
+  "@recurringCostPriceSaved": {
+    "description": "Confirmation of a new price.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringCostPrices": "Prices",
+  "@recurringCostPrices": {
+    "description": "Heading over the prices a recurring cost had."
+  },
+  "recurringCostReasonTooLong": "{max, plural, one{At most one character.} other{At most {max} characters.}}",
+  "@recurringCostReasonTooLong": {
+    "description": "Refusal under the reason of an end.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "recurringCostRefused": "This contract cannot be changed here. Nothing was changed.",
+  "@recurringCostRefused": {
+    "description": "Refusal of a new price or an end that is about no single field."
+  },
+  "recurringCostRunning": "Running",
+  "@recurringCostRunning": {
+    "description": "State and filter: the recurring cost goes on."
+  },
+  "recurringCostRunningUnread": "The running contracts could not be read. Try again.",
+  "@recurringCostRunningUnread": {
+    "description": "Said when the running contracts of the supplier could not be read; nothing opened."
+  },
+  "recurringCostSamePriceLive": "Another running contract of this supplier already has this amount and rhythm.",
+  "@recurringCostSamePriceLive": {
+    "description": "Refusal under the amount of a new price: it would repeat another contract."
+  },
+  "recurringCostSince": "Since {day}",
+  "@recurringCostSince": {
+    "description": "The first day of the recurring cost.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringCostTimesLabel": "Number of times",
+  "@recurringCostTimesLabel": {
+    "description": "Field shown after the choice \"After a number of times\": how many times the cost comes back."
+  },
+  "recurringCostsIntro": "Enter here what the business pays its suppliers regularly, such as the internet or an insurance, and see what is expected each period.",
+  "@recurringCostsIntro": {
+    "description": "Said on the page while it lists nothing: what the page is for."
+  },
+  "recurringCostsOff": "To enter what the business pays regularly, switch on \"{feature}\".",
+  "@recurringCostsOff": {
+    "description": "Shown to an owner among the purchases while the function is off. {feature} is the name of the function.",
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringCostsRentElsewhere": "Rents are not listed here. You find them under \"{lease}\" and with the rented rooms.",
+  "@recurringCostsRentElsewhere": {
+    "description": "Under the list when the business rents: where the rents are. {lease} is the name of the lease page.",
+    "placeholders": {
+      "lease": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringCostsTitle": "Recurring costs",
+  "@recurringCostsTitle": {
+    "description": "Name of the page, of its menu entry and of its button: what the business pays its suppliers again and again."
   },
   "refFacetPerson": "Person",
   "@refFacetPerson": {
@@ -63920,6 +64226,10 @@
   "@searchWordsActionNewQuote": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New quote\"; words a person would type, not a translation"
   },
+  "searchWordsActionNewRecurringCost": "subscription, internet, phone, insurance, contract",
+  "@searchWordsActionNewRecurringCost": {
+    "description": "Everyday words that find the action that enters a recurring cost of the business."
+  },
   "searchWordsActionNewSupplier": "vendor, seller, creditor",
   "@searchWordsActionNewSupplier": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the action \"New supplier\"; words a person would type, not a translation"
@@ -64027,6 +64337,10 @@
   "searchWordsFunctionSalesOrders": "order confirmation",
   "@searchWordsFunctionSalesOrders": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Sales orders\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionScheduledExpenses": "subscription, internet, phone, insurance, recurring bill",
+  "@searchWordsFunctionScheduledExpenses": {
+    "description": "Everyday words that find the function of recurring costs."
   },
   "searchWordsFunctionSessionAppointments": "consultation, treatment",
   "@searchWordsFunctionSessionAppointments": {
@@ -65542,6 +65856,10 @@
   "@sessionFeeBasisSession": {
     "description": "a choice: the fee is counted per session"
   },
+  "sessionFeeBasisShare": "Share of the worth",
+  "@sessionFeeBasisShare": {
+    "description": "how a fee is counted, as a choice: a share of what the class was worth"
+  },
   "sessionFeeBillAgain": "Make the bill again",
   "@sessionFeeBillAgain": {
     "description": "button: makes the bill of a confirmed statement again after it was rejected"
@@ -65793,6 +66111,30 @@
       }
     }
   },
+  "sessionFeeGapCurrency": "payments in another currency",
+  "@sessionFeeGapCurrency": {
+    "description": "in a list: what the worth of a class leaves out"
+  },
+  "sessionFeeGapMembership": "visits by membership",
+  "@sessionFeeGapMembership": {
+    "description": "in a list: what the worth of a class leaves out"
+  },
+  "sessionFeeGapNotInvoiced": "places not invoiced yet",
+  "@sessionFeeGapNotInvoiced": {
+    "description": "in a list: what the worth of a class waits for"
+  },
+  "sessionFeeGapOther": "something this version of the app cannot name",
+  "@sessionFeeGapOther": {
+    "description": "in a list: a gap a newer server names"
+  },
+  "sessionFeeGapToPay": "places still to be paid",
+  "@sessionFeeGapToPay": {
+    "description": "in a list: what the worth of a class waits for"
+  },
+  "sessionFeeGapUnreadable": "a sale that cannot be shared out over its classes",
+  "@sessionFeeGapUnreadable": {
+    "description": "in a list: what the worth of a class leaves out"
+  },
   "sessionFeeLabel": "What for",
   "@sessionFeeLabel": {
     "description": "field: what an adjustment or a correction is for"
@@ -65978,6 +66320,63 @@
   "@sessionFeeSettleTitle": {
     "description": "heading of the sessions that are not on the statement yet"
   },
+  "sessionFeeSettleWorth": "What it was worth is not known yet: {what}.",
+  "@sessionFeeSettleWorth": {
+    "description": "why a class waits: its fee is a share and its worth is not known yet",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeShare": "{share} of what the class was worth",
+  "@sessionFeeShare": {
+    "description": "the rate of a fee by share; {share} is a percentage with its sign",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeShareField": "Share",
+  "@sessionFeeShareField": {
+    "description": "the field for the share, in percent"
+  },
+  "sessionFeeShareHelper": "Of what the class was worth, VAT included. A class worth {worth} at {share} earns {fee}.",
+  "@sessionFeeShareHelper": {
+    "description": "below the share field: one worked example",
+    "placeholders": {
+      "worth": {
+        "type": "String"
+      },
+      "share": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeShareMissing": "Enter a percentage from 0 to 100, with up to two decimals.",
+  "@sessionFeeShareMissing": {
+    "description": "the share typed is none"
+  },
+  "sessionFeeShareOfWorth": "{share} of {worth}, VAT included",
+  "@sessionFeeShareOfWorth": {
+    "description": "on a line of a statement: the share and the amount it was reckoned from",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "worth": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeShareRead": "The teacher sees on their statement what each of these classes was worth.",
+  "@sessionFeeShareRead": {
+    "description": "below the share field: what the teacher will read when a share is chosen"
+  },
   "sessionFeeStandingApproved": "Confirmed, bill approved",
   "@sessionFeeStandingApproved": {
     "description": "the state of a confirmed statement whose bill is approved"
@@ -66050,6 +66449,61 @@
   "sessionFeeUpdate": "Bring up to date",
   "@sessionFeeUpdate": {
     "description": "button: brings a proposed statement to what the sessions and fees say now"
+  },
+  "sessionFeeWorthHint": "Their statement is confirmed and stays as it is. Nothing is corrected until you take a difference over.",
+  "@sessionFeeWorthHint": {
+    "description": "below sessionFeeWorthTitle"
+  },
+  "sessionFeeWorthLabel": "The class was worth {now} instead of {then}",
+  "@sessionFeeWorthLabel": {
+    "description": "the wording filled in for the correction; at most 120 characters",
+    "placeholders": {
+      "then": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeWorthSettled": "This class no longer needs a correction.",
+  "@sessionFeeWorthSettled": {
+    "description": "on the correction sheet: the class was settled elsewhere meanwhile"
+  },
+  "sessionFeeWorthTake": "Take the difference over",
+  "@sessionFeeWorthTake": {
+    "description": "opens the correction, filled in"
+  },
+  "sessionFeeWorthThenNow": "Worth {then} then, {now} now. Fee {paid} then, {fee} now.",
+  "@sessionFeeWorthThenNow": {
+    "description": "one class whose worth changed: both worths and both fees",
+    "placeholders": {
+      "then": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      },
+      "paid": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeWorthTitle": "Classes whose worth changed",
+  "@sessionFeeWorthTitle": {
+    "description": "above the confirmed classes whose worth changed since"
+  },
+  "sessionFeeWorthWithout": "Not in it: {what}",
+  "@sessionFeeWorthWithout": {
+    "description": "on a line of a statement: what the worth leaves out; {what} is a list of the names below",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
   },
   "sessionFeesEmpty": "No teacher is engaged through a supplier yet. Say so in the teacher’s record, under how the person works for you.",
   "@sessionFeesEmpty": {
@@ -76900,6 +77354,15 @@
       "price": {
         "type": "String"
       },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMappingPriceWithTax": "Price including tax per {unit}",
+  "@stockMappingPriceWithTax": {
+    "description": "the price of a supplier article in a business that is not registered for VAT, tax included, for one of the unit it is bought in",
+    "placeholders": {
       "unit": {
         "type": "String"
       }

@@ -39,7 +39,7 @@ const _shardJobs = {
 const _timeouts = {
   gateShard: '30',
   gate2Shard: '30',
-  moneyShard: '30',
+  moneyShard: '45',
   reservationsShard: '30',
   money2Shard: '40',
   workspaceShard: '40',

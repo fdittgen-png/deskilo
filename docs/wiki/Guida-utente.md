@@ -2590,6 +2590,7 @@ In questo capitolo:
 - [Avvisi finanziari](#avvisi-finanziari), [report](#report-anteprima-download-condivisione) e [i Suoi prezzi negoziati](#i-suoi-prezzi-negoziati)
 - [Aprire un documento](#aprire-un-documento-della-biblioteca) della biblioteca
 - [Inviare una spesa](#inviare-una-spesa) e [approvarla o rifiutarla](#approvare-o-rifiutare-una-spesa)
+- [Costi ricorrenti](#costi-ricorrenti): ciò che l'azienda paga regolarmente ai suoi fornitori
 - [Come sono mostrati gli importi](#come-sono-mostrati-gli-importi) e [le Sue finanze in tutti gli spazi](#le-sue-finanze-in-tutti-gli-spazi)
 - Per gli amministratori di fatturazione: [La fatturazione in sintesi](#la-fatturazione-in-sintesi)
 
@@ -2864,7 +2865,7 @@ Ha pagato qualcosa per lo spazio e vuole che lo spazio Le rimborsi la somma.
 - Vede «Spesa inviata — in attesa di approvazione». La spesa conta solo dopo la conferma.
 - Una scorta confermata va a scaffale come servizio: i membri che la usano la pagano.
 - In uno spazio soggetto IVA con **IVA a credito** attivata, scelga l'**IVA su questa spesa** e la **Quota detraibile (%)** — 100 % salvo che una parte della spesa sia privata o serva un'attività esente. Una volta approvata la spesa, la sua IVA detraibile è sottratta nella dichiarazione IVA del mese dell'approvazione. Attivi **Un bene strumentale** per un'attrezzatura che lo spazio conserva e ammortizza: la sua IVA è dichiarata su una riga propria. Una spesa programmata chiede lo stesso una volta, e ogni scadenza lo riporta.
-- Le spese ricorrenti hanno una porta a parte, **Spese programmate**, accanto a questo pulsante.
+- Ciò che Lei anticipa regolarmente ha una porta a parte, **Spese programmate**, accanto a questo pulsante. Ciò che l'azienda paga regolarmente a un fornitore si inserisce in [Costi ricorrenti](#costi-ricorrenti).
 
 **Vedi anche:** [Approvare o rifiutare una spesa](#approvare-o-rifiutare-una-spesa)
 
@@ -2996,7 +2997,7 @@ Ha comprato qualcosa per lo spazio, o un fornitore ha mandato una fattura, e vuo
 **Da sapere**
 
 - Senza il diritto di registrare le fatture dei fornitori, la domanda viene saltata e si apre il modulo della spesa.
-- Gli altri pulsanti della pagina aprono **Fornitori**, **Acquisti** (l'elenco dei documenti di acquisto), la locazione, le attrezzature e le sale prese in affitto, ciascuno quando lo spazio lo usa.
+- Gli altri pulsanti della pagina aprono **Fornitori**, **Acquisti** (l'elenco dei documenti di acquisto), i [costi ricorrenti](#costi-ricorrenti), la locazione, le attrezzature e le sale prese in affitto, ciascuno quando lo spazio lo usa.
 - **Acquisti** elenca le fatture dei fornitori e le ricevute che i soci hanno pagato per lo spazio, un documento ciascuna. Le schede sono **Documenti** e **Da pagare**.
 
 **Vedi anche:** [Inviare una spesa](#inviare-una-spesa) · [Una fattura fornitore, dalla registrazione all'approvazione](#una-fattura-fornitore-dalla-registrazione-allapprovazione)
@@ -3092,6 +3093,8 @@ Ha davanti il documento del fornitore e vuole registrare ciò che addebita e l'I
 - **L'ordine.** Gli importi partono da ciò che la merce accettata lascia da fatturare, tolte le fatture precedenti; finché nulla è accettato, dal totale dell'ordine. Li corregga secondo il documento. Le righe che aveva già inserito restano accanto a quelle dell'ordine: rimuova ciò che sarebbe addebitato due volte. In **Confronto con l'ordine**, una riga che fattura più dell'accettato offre **Usa la quantità accettata**.
 - **La scadenza** si calcola dalla data della fattura e dal termine di pagamento del fornitore, altrimenti dal termine abituale dell'azienda. Un giorno inserito da Lei resta.
 - Un'azienda senza IVA non vede né aliquota, né quota, né totale IVA.
+- **I giorni di una fattura.** Da un addebito il modulo dice quando la banca ha pagato, per esempio **Pagata il 3 gennaio 2027, dalla banca**. Non è ancora la data della fattura: inserisca la **Data della fattura** o tocchi **La fattura ha la stessa data**. Senza la sua data la fattura resta una bozza; intanto può annotare quando è arrivata in **Ricevuta il**.
+- **Questo si ripete regolarmente** fa di una fattura un costo ricorrente del suo fornitore: veda [Costi ricorrenti](#costi-ricorrenti).
 
 **Vedi anche:** [La categoria di una fattura fornitore](#la-categoria-di-una-fattura-fornitore) · [Categorie di spesa](#categorie-di-spesa) · [Registrare una consegna](#registrare-una-consegna)
 
@@ -3135,13 +3138,13 @@ La merce di un ordine è arrivata e vuoi annotare ciò che è arrivato e averlo 
 
 - **La merce che hai comprato e portato tu** non ha bisogno di un ordine prima: in **Nuovo ordine** scegli il fornitore, gli articoli e le quantità, poi tocca **Già qui**. L’ordine è salvato e segnato come inviato, senza e-mail, e si apre questo modulo. Se lo chiudi, l’ordine aspetta la sua consegna.
 - **Un ordine che ha già fatto Lei**, per telefono o nel negozio del fornitore: concluda il modulo con **Salva e segna come inviato**. L’ordine viene salvato e segnato come inviato in un solo passo, senza e-mail, e si apre la sua pagina. Se non si riesce a segnarlo, la bozza resta e la pagina dice perché: tocchi lì **Segna come inviato**.
-- Una riga di un nuovo ordine parte con l’unità, il prezzo e l’IVA con cui si compra l’articolo; per un fornitore estero l’IVA la scegli tu. **Ultimo prezzo pagato** mostra il prezzo dell’ultima fattura. Se cambi il prezzo, **Ricorda per questo fornitore** lo conserva per il prossimo ordine, appena questo è inviato.
+- Una riga di un nuovo ordine parte con l’unità, il prezzo e l’IVA con cui si compra l’articolo; per un fornitore estero l’IVA la scegli tu. **Ultimo prezzo pagato** mostra il prezzo dell’ultima fattura. Se cambi il prezzo, **Ricorda per questo fornitore** lo conserva per il prossimo ordine, appena questo è inviato. A un’azienda non registrata ai fini IVA non viene chiesta alcuna aliquota: il prezzo di una riga è quanto paga, imposte incluse.
 - È accettato ciò che è arrivato meno ciò che è rifiutato. La merce rifiutata non entra mai a magazzino.
 - **Metti la merce a magazzino** è attivo quando l’attività tiene a magazzino un articolo dell’ordine. La merce va al posto abituale di ogni articolo, al prezzo dell’ordine. Disattivalo per registrare solo la consegna.
 - **Posto per tutta la consegna** manda ogni riga in un solo posto. Con un solo posto il campo non compare.
 - Un ordine in un’altra valuta non ha un costo noto: inserisci il totale nella tua valuta, o lascialo.
 - Se la connessione cade durante il salvataggio, il modulo dice che la consegna può essere salvata. Tocca **Controlla**: l’ordine viene riletto.
-- La pagina dell’ordine mostra ogni articolo una volta: quanto è ordinato, ricevuto, rifiutato e a magazzino, il prezzo e il totale senza IVA. Tocchi la quantità a magazzino per vedere dove è andata la merce.
+- La pagina dell’ordine mostra ogni articolo una volta: quanto è ordinato, ricevuto, rifiutato e a magazzino, il prezzo e il totale senza IVA, o imposte incluse se l’azienda non è registrata ai fini IVA. Tocchi la quantità a magazzino per vedere dove è andata la merce.
 - Una bozza non ha ancora un numero. Indica il giorno in cui è stata iniziata, le righe e il totale, per distinguere due bozze.
 - Quando della merce è stata accettata e nessuna fattura nomina l’ordine, **Registrare la fattura del fornitore** apre la fattura con il fornitore e l’ordine scelti.
 - Una fattura registrata per l’ordine sta nella sua pagina con numero, stato e importo, e così una nota di credito. La tocchi per aprirla; **Indietro** riporta all’ordine. Una fattura ritirata non viene nominata.
@@ -3220,6 +3223,75 @@ Vuole vedere ciò che lo spazio deve ancora e registrare ciò che è stato pagat
 - Registrare un pagamento richiede **Registrare i pagamenti ai soci**; una compensazione richiede **Emettere fatture e riconciliare pagamenti**.
 
 **Vedi anche:** [La pagina Cassa](#la-pagina-cassa)
+
+<!-- anchor: user.money.purchases.recurring -->
+### Costi ricorrenti
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+L'azienda paga regolarmente un fornitore, per internet o un'assicurazione, e Lei vuole vedere che cosa è atteso ogni volta.
+
+**Passaggi**
+
+1. Apra [Acquisti](https://fdittgen-png.github.io/deskilo/#/money/purchases) e tocchi [Costi ricorrenti](https://fdittgen-png.github.io/deskilo/#/money/recurring-costs). L'elenco mostra ogni contratto in corso con il fornitore, il prezzo e il prossimo giorno atteso. **Terminati** mostra quelli conclusi.
+2. Tocchi **Nuovo costo ricorrente**. Non serve alcuna fattura.
+3. Scelga il **Fornitore**, dica di che cosa si tratta e inserisca l'**Importo** e il giorno del primo pagamento.
+4. Indichi ogni quanto si ripete in **Ogni**. In **Fine** dica quando smette: **Quando lo termina**, **Dopo un numero di volte** o **In un giorno**.
+5. Tocchi **Programma**.
+
+**Da sapere**
+
+- **Da dove si trova.** **Questo si ripete regolarmente** apre lo stesso modulo con ciò che lì è noto: nella pagina di un fornitore, in una fattura fornitore e su un'uscita di denaro della banca. Una fattura approvata che un addebito bancario ha pagato offre **Questo torna ogni mese**.
+- **Un primo giorno nel passato.** Il modulo dice quante scadenze passate saranno attese dopo il salvataggio. Le loro fatture si abbinano in seguito.
+- **Un fornitore con un contratto in corso.** Da una fattura, da un addebito o dal fornitore, DesKilo chiede prima se è una delle sue fatture. Tocchi il contratto per abbinarla, per esempio **Abbina a Internet, 24,99 €**, oppure **Un altro** per inserire un secondo contratto.
+- Gli affitti non sono elencati qui: veda [Il contratto di locazione dei locali](#il-contratto-di-locazione-dei-locali) e [Sale in affitto](#sale-in-affitto). Ciò che Lei anticipa e Le viene rimborsato è un'altra cosa: veda [Spese programmate](#spese-programmate).
+- Servono **Registrare le fatture dei fornitori** e **Spese programmate** attivata in [Funzionalità](#un-interruttore-di-funzionalità).
+
+**Vedi anche:** [Abbinare le fatture di un costo ricorrente](#abbinare-le-fatture-di-un-costo-ricorrente) · [Cambiare il prezzo di un costo ricorrente o terminarlo](#cambiare-il-prezzo-di-un-costo-ricorrente-o-terminarlo)
+
+<!-- anchor: user.money.purchases.recurring-bills -->
+### Abbinare le fatture di un costo ricorrente
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+È arrivata una fattura o un addebito bancario e vuole che prenda il posto di ciò che il contratto attendeva.
+
+**Passaggi**
+
+1. Apra [Costi ricorrenti](https://fdittgen-png.github.io/deskilo/#/money/recurring-costs) e tocchi il contratto. Sotto **Scadenze** ogni scadenza è **Atteso**, **Parzialmente abbinato** o **Abbinato**.
+2. Tocchi **Abbina una fattura** su una scadenza. Scelga la **Fattura** e la **Riga della fattura**, e inserisca l'**Importo coperto**.
+3. Se c'è solo l'addebito, apra il suo movimento in [Estratti conto](https://fdittgen-png.github.io/deskilo/#/money/bank). Sotto **Previsto da un contratto** scelga la scadenza che paga, poi tocchi **Registrare la fattura del fornitore**.
+4. Il modulo nomina la scadenza. Una volta salvata, la fattura va in approvazione ed è abbinata a quella scadenza.
+
+**Da sapere**
+
+- Una fattura abbinata sostituisce ciò che era atteso; non aggiunge mai un secondo costo.
+- **Non abbinare a questa scadenza** nel modulo ne fa una fattura come le altre.
+- Se la fattura è stata salvata ma non abbinata, DesKilo lo dice. La abbini nella pagina del contratto.
+- Una fattura che differisce dal prezzo e un abbinamento errato si trattano come per un affitto: veda [Le scadenze del canone e le fatture che le coprono](#le-scadenze-del-canone-e-le-fatture-che-le-coprono).
+
+**Vedi anche:** [Compilare una fattura fornitore](#compilare-una-fattura-fornitore) · [Assegnare i movimenti bancari](#assegnare-i-movimenti-bancari)
+
+<!-- anchor: user.money.purchases.recurring-change -->
+### Cambiare il prezzo di un costo ricorrente o terminarlo
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+Il fornitore applica un nuovo prezzo, oppure il contratto è finito.
+
+**Passaggi**
+
+1. Apra [Costi ricorrenti](https://fdittgen-png.github.io/deskilo/#/money/recurring-costs) e tocchi il contratto.
+2. Per un altro prezzo tocchi **Nuovo prezzo**. Inserisca l'**Importo** e, sotto **Valido dal**, il primo giorno. Il modulo dice da quale scadenza conta il prezzo. Tocchi **Salva il nuovo prezzo**.
+3. Per chiudere il contratto tocchi **Termina**, scelga l'**Ultimo giorno** e, se vuole, un motivo. Tocchi di nuovo **Termina**.
+
+**Da sapere**
+
+- Le scadenze precedenti mantengono il loro prezzo. La pagina del contratto elenca tutti i prezzi sotto **Prezzi**.
+- Una scadenza già abbinata a una fattura, o con un prezzo proprio, lo mantiene: scelga un giorno successivo per il nuovo prezzo.
+- Ciò che è atteso dopo l'ultimo giorno scompare. Le scadenze abbinate a una fattura restano.
+
+**Vedi anche:** [Costi ricorrenti](#costi-ricorrenti)
 
 <!-- anchor: user.money.purchases.lease -->
 ### Il contratto di locazione dei locali
@@ -5928,15 +6000,16 @@ Un compenso è ciò che un professionista esterno guadagna per una sessione o pe
 
 **Passaggi**
 
-1. Apra la persona da **Professionisti**. Sotto un incarico che indica un fornitore, tocchi **Fissa un compenso** e scelga **Per sessione** o **All’ora**, l'importo e il primo giorno, per ogni servizio o per uno solo. Conta il compenso in vigore il giorno della sessione.
+1. Apra la persona da **Professionisti**. Sotto un incarico che indica un fornitore, tocchi **Fissa un compenso** e scelga **Per sessione** o **All’ora**, l'importo e il primo giorno, per ogni servizio o per uno solo. Conta il compenso in vigore il giorno della sessione. Con **Quota del valore** inserisce una percentuale al posto dell’importo: al 60 %, una sessione del valore di 149,00, IVA inclusa, dà un compenso di 89,40. L’insegnante vede sul proprio rendiconto il valore di ciascuna di queste sessioni.
 2. Apra **Rendiconti dei compensi** dal menu, scelga il mese e il fornitore, e tocchi **Prepara il rendiconto**. Ogni sessione è una riga con giorno, servizio, minuti, presenze, tariffa e compenso; una sessione annullata compare a 0. **Aggiorna** rilegge le sessioni e i compensi.
-3. Guardi **Sessioni da definire**: vi compare una sessione senza incarico, senza compenso o con le presenze ancora aperte, con il pulsante che porta a ciò che manca. La definisca, oppure la lasci al prossimo rendiconto.
+3. Guardi **Sessioni da definire**: vi compare una sessione senza incarico, senza compenso o con le presenze ancora aperte, con il pulsante che porta a ciò che manca. Con una quota, vi attende anche una sessione che qualcuno deve ancora pagare o che non è ancora fatturata. La definisca, oppure la lasci al prossimo rendiconto.
 4. Tocchi **Aggiungi una rettifica** per un importo a parte rispetto alle sessioni, come una trasferta. Con un segno meno viene detratto.
 5. Quando il mese è finito, tocchi **Conferma il rendiconto**. La domanda dice che cosa sarà dovuto. Dopo, le righe non cambiano più, e ogni professionista legge le proprie.
 6. Quando arriva la fattura del fornitore, la registri in **Acquisti**, poi tocchi **Collega la fattura del fornitore** sul rendiconto. Può collegarla prima o dopo la conferma.
 
 **Da sapere**
 
+- Se dopo la conferma un pagamento viene rimborsato o una fattura corretta, il rendiconto confermato resta com’è. Il successivo aperto indica la sessione sotto **Sessioni con valore cambiato**, con il valore e il compenso di allora e di ora. **Riporta la differenza** apre la rettifica già compilata; nulla viene corretto finché Lei non la salva.
 - L'effetto della conferma si sceglie in **Compensi: alla conferma di un rendiconto**: viene creato subito un documento, oppure non se ne crea nessuno e si attende la fattura del fornitore. Il documento creato qui è una Sua registrazione, non la fattura del professionista; non indica imposte ed è dovuto solo quando una seconda persona lo ha approvato.
 - Una fattura collegata prima dell'approvazione prende il posto del documento. Una collegata dopo vi viene allegata, e deve essere dello stesso importo e non indicare imposte. In entrambi i casi i compensi sono dovuti una volta sola.
 - **Gli importi differiscono**: se la fattura ha un altro importo, Lei vede entrambi e la differenza. Se la accetta, è dovuta la fattura; se torna indietro, non cambia nulla. Se una fattura collegata viene modificata in seguito, il rendiconto mostra la differenza: corregga il documento finché non è approvato, oppure riporti la differenza nel prossimo rendiconto come rettifica.
@@ -7419,7 +7492,7 @@ Paga qualcosa che si ripresenta, come internet o l'elettricità. La descrive una
 - Una nuova programmazione è **In attesa di validazione** finché i validatori non la confermano, poi **Attiva**. Può anche finire **Rifiutata** o **Terminata**.
 - Ogni scadenza Le viene poi presentata prima di essere conteggiata: la confermi all'importo convalidato, oppure a un altro importo con una spiegazione, che viene convalidata di nuovo.
 - Tocchi **Termina questa programmazione** per fermarne una. Quelle concluse sono elencate sotto **Terminate e rifiutate**.
-- Una fattura che l'azienda ha pagato con un addebito bancario, una volta approvata, offre **Questo torna ogni mese** nel suo dettaglio: apre questo modulo con **L'azienda paga il fornitore** scelto e il fornitore, l'importo e il giorno proposti, ogni mese da un mese dopo l'addebito. L'offerta non compare più non appena quel fornitore ha un contratto di quell'importo.
+- Se può registrare le fatture dei fornitori, il modulo chiede **Chi paga**. **Lo anticipo e mi viene rimborsato** è la programmazione descritta qui. **L'azienda paga il fornitore** crea invece un contratto dell'azienda, che nessuno convalida e le cui fatture vengono approvate: veda [Costi ricorrenti](#costi-ricorrenti).
 - La funzione deve essere attiva in [Funzionalità](#un-interruttore-di-funzionalità).
 
 **Vedi anche:** [Regole di convalida](#regole-di-convalida-ambito-per-ambito)

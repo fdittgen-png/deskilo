@@ -25,6 +25,7 @@
   "purchaseOrderColumnOrdered": "Commandé",
   "purchaseOrderColumnReceived": "Reçu",
   "purchaseOrderColumnInStock": "En stock",
+  "purchaseOrderColumnPriceWithTax": "Prix TTC",
   "purchaseOrderColumnPrice": "Prix hors TVA",
   "purchaseOrderColumnTotal": "Total hors TVA"
 }

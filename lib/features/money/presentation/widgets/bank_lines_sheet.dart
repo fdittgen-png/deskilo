@@ -45,6 +45,7 @@ import 'bank_reconciliation_button.dart';
 import 'bank_review_sending.dart';
 import 'bank_split_review.dart';
 import 'bank_supplier_refund_dialog.dart';
+import 'recurring_cost_form.dart';
 
 /// The share of the screen's height the work list sheet takes: room for a
 /// long list that scrolls within it.
@@ -218,6 +219,7 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
         canMatch: widget.canMatch,
         names: ref.read(memberNamesProvider).value ?? const {}, // empty-ok: names are labels, never a figure
         bills: (workspaceId: widget.workspaceId, canRecordBill: widget.canRecordBill),
+        recurring: RecurringCostFlow.allowed(ref),
       ),
     );
     if (action == null) return;

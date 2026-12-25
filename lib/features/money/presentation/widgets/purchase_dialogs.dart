@@ -27,20 +27,25 @@ import '../../application/saved_bill.dart';
 import '../../domain/bank/bank_records.dart' show BankBillProposal;
 import '../../domain/purchase.dart';
 import '../../domain/purchase_order.dart';
+import '../../domain/recurring_cost.dart';
 import '../../providers/credit_providers.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/purchase_providers.dart';
 import '../../providers/supplier_providers.dart';
 import 'purchase_bill_category_field.dart';
+import 'purchase_bill_days.dart';
 import 'purchase_bill_entry.dart';
 import 'purchase_bill_line_fields.dart';
 import 'purchase_bill_order_field.dart';
+import 'purchase_bill_period.dart';
 import 'purchase_bill_problems.dart';
 import 'purchase_bill_supplier_field.dart';
 import 'purchase_bill_totals.dart';
 import 'purchase_exchange_rate.dart';
 import 'purchase_labels.dart';
 import 'purchase_line_match_section.dart';
+import 'recurring_cost_form.dart';
+import 'supplier_order_defaults.dart';
 
 /// Captures a supplier bill as a draft and saves it. True once the server
 /// has it; a refusal keeps the dialog and every entry, and a retry of the
@@ -147,7 +152,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
     }
     _attempted = draft;
     final navigator = Navigator.of(context);
-    var (stale, sent) = (false, false);
+    var (stale, sent, matched) = (false, false, true);
     final ok = await runGuarded(
       context,
       domain: 'money',
@@ -173,15 +178,27 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
                 .linkBill(widget.workspaceId, id!, _entry.orderId),
           );
         }
-        if (id != null) await widget.proposal?.onSaved?.call(id); // #5203 -- sent and matched to what was expected
+        if (id != null) matched = await _entry.matchSaved(id);
       },
     );
     if (sent && mounted) return _closeSent();
-    if (ok && !stale && mounted) return navigator.pop(true);
+    if (ok && !stale && mounted) {
+      navigator.pop(true);
+      if (!matched) await tellBillNotMatched(navigator.context);
+      return;
+    }
     _show(() {
       _busy = false;
       _stale = stale;
     });
+  }
+
+  /// Records the bill for the open period of [cost] nearest its day. Nothing is saved by that: false.
+  Future<bool> _matchTo(BuildContext context, RecurringCost cost) async {
+    final day = widget.proposal?.day ?? _entry.invoiceDate.date ?? SupplierOrderDefaults.today(ref);
+    final period = await RecurringCostFlow(ref).openPeriod(context, cost, day);
+    if (period != null && mounted) _entry.takePeriods([period]);
+    return false;
   }
 
   /// Closes the form of a draft that was sent or decided meanwhile, and says why. Its page is read again.
@@ -341,17 +358,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
                 label: optional(l10n.purchasesReference),
                 maxLength: TextLimits.purchaseReference,
               ),
-              AppDateField(
-                key: const ValueKey('purchase-invoice-date'),
-                fieldKey: 'invoiceDate',
-                label: l10n.purchasesInvoiceDate,
-                isRequired: true,
-                value: _entry.invoiceDate.date,
-                pickerHelpText: l10n.purchasesPickDate,
-                showProblem: _invalid,
-                textInputAction: TextInputAction.next,
-                onChanged: _entry.pickDate,
-              ),
+              PurchaseBillDays(entry: _entry, showProblems: _invalid),
               PurchaseBillOrderField(
                 workspaceId: widget.workspaceId,
                 supplierId: _entry.supplierId,
@@ -359,6 +366,15 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
                 // recorder-key-exempt: a data callback; the dropdown is keyed.
                 onChanged: _entry.takeOrder,
               ),
+              // a bill recorded for an expected period has its contract already
+              if (_entry.periods.isNotEmpty)
+                PurchaseBillPeriod(periods: _entry.periods, onDrop: () => _entry.takePeriods(const []))
+              else if (_entry.supplierId != null)
+                RecurringCostStart(
+                  keyName: 'purchase-bill-recurring',
+                  facts: () => _entry.recurringFacts(format, suppliers),
+                  onMatch: _matchTo,
+                ),
               // #4964 -- the bill as entered, compared with the order's lines.
               if (_entry.orderId case final order?)
                 ListenableBuilder(

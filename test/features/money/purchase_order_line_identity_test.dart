@@ -26,7 +26,7 @@ import '../../helpers/screens/purchase_orders_app.dart';
 
 final _en = AppLocalizationsEn();
 
-const _workspace = Workspace(id: 'ws', name: 'Space', countryCode: 'FR', currencyCode: 'EUR', timezone: 'Europe/Paris', inviteCode: 'x');
+const _workspace = Workspace(id: 'ws', name: 'Space', countryCode: 'FR', currencyCode: 'EUR', timezone: 'Europe/Paris', inviteCode: 'x', vatRegime: 'vat_registered');
 
 const _items = [
   ServiceItem(id: 'beans', workspaceId: 'ws', name: 'Coffee beans', priceCents: 1890, active: true),

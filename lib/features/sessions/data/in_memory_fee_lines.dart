@@ -6,6 +6,7 @@ import '../domain/practitioner_engagements.dart';
 import '../domain/session_engagement_choice.dart' show engagementsInForce;
 import '../domain/session_fee_rules.dart';
 import '../domain/session_fee_statements.dart';
+import '../domain/session_fee_worth.dart';
 import 'in_memory_fee_books.dart';
 
 /// A statement as the memory keeps it.
@@ -70,7 +71,7 @@ class SessionFeeStore {
   }
 }
 
-typedef _Found = ({GivenSession session, SessionFeeRule? rule, FeeSettleReason? settle});
+typedef _Found = ({GivenSession session, SessionFeeRule? rule, FeeSettleReason? settle, FeeWorth? worth});
 
 /// The sessions [s] is about, by their start: a line, or what is missing.
 List<_Found> _sessionsOf(
@@ -116,18 +117,23 @@ _Found? _foundUnder(
   if (under == null || !under.kind.stated) {
     return off || !books.teachersOf(s.supplierId).contains(g.practitionerId)
         ? null
-        : (session: g, rule: null, settle: FeeSettleReason.noEngagement);
+        : (session: g, rule: null, settle: FeeSettleReason.noEngagement, worth: null);
   }
   if (!under.kind.namesSupplier || under.supplierId != s.supplierId) return null;
-  if (off) return (session: g, rule: null, settle: null);
+  if (off) return (session: g, rule: null, settle: null, worth: null);
   final rule = _ruleFor(rules, under.id, g);
+  // the worth is read for a class that is closed and paid by share alone
+  final worth = g.state == GivenSessionState.completed && rule?.basis == FeeBasis.share ? books.worthOf(g.id) : null;
   return (
     session: g,
     rule: rule,
+    worth: worth,
     settle: g.state == GivenSessionState.notClosed
         ? FeeSettleReason.notClosed
         : rule == null
         ? FeeSettleReason.noRule
+        : worth != null && worth.missing.any((m) => m.waits)
+        ? FeeSettleReason.worthOpen
         : null,
   );
 }
@@ -149,7 +155,7 @@ List<FeeSessionToSettle> feeSessionsToSettle(
   KeptFeeStatement s,
   List<KeptFeeStatement> all,
 ) => [
-  for (final (session: g, rule: _, :settle) in _sessionsOf(books, rules, s, all))
+  for (final (session: g, rule: _, :settle, :worth) in _sessionsOf(books, rules, s, all))
     if (settle != null)
       FeeSessionToSettle(
         sessionId: g.id,
@@ -163,6 +169,7 @@ List<FeeSessionToSettle> feeSessionsToSettle(
         startsAt: g.startsAt,
         minutes: g.minutes,
         reason: settle,
+        worthMissing: settle == FeeSettleReason.worthOpen ? worth!.missing : const [],
         choices: settle != FeeSettleReason.noEngagement
             ? const []
             : [
@@ -187,7 +194,7 @@ bool refreshFeeLines(
 }) {
   final fresh = <SessionFeeLine>[];
   final ruleOf = <String, String>{};
-  for (final (session: g, :rule, :settle) in _sessionsOf(books, rules, s, all)) {
+  for (final (session: g, :rule, :settle, :worth) in _sessionsOf(books, rules, s, all)) {
     if (settle != null) continue;
     final id = 'fee-line-${g.id}-${g.practitionerId}';
     if (rule != null) ruleOf[id] = rule.id;
@@ -210,9 +217,13 @@ bool refreshFeeLines(
         lateCancelled: g.lateCancelled,
         basis: rule?.basis,
         rateMinor: rule?.amountMinor,
+        sharePoints: rule?.sharePoints,
+        worthMinor: worth?.minor,
+        worthMissing: worth?.missing ?? const [],
         // an hour's rate is rounded once, on the line, half a unit up
         feeMinor: switch (rule) {
           null => 0,
+          SessionFeeRule(basis: FeeBasis.share, :final sharePoints) => feeShareOf(worth!.minor, sharePoints!),
           SessionFeeRule(basis: FeeBasis.hour, :final amountMinor) => (amountMinor * g.minutes + 30) ~/ 60,
           SessionFeeRule(:final amountMinor) => amountMinor,
         },
@@ -239,6 +250,7 @@ String _signed(List<SessionFeeLine> lines, Map<String, String> ruleOf) => [
   for (final l in lines)
     [
       l.id, l.serviceId, l.startsAt, l.minutes, l.calledOff, l.booked, l.attended, l.noShows, l.lateCancelled,
-      ruleOf[l.id], l.basis?.wire, l.rateMinor, l.feeMinor, //
+      ruleOf[l.id], l.basis?.wire, l.rateMinor, l.feeMinor,
+      l.sharePoints, l.worthMinor, l.worthMissing.map((m) => m.wire).join(','), //
     ].join('|'),
 ].join(';');

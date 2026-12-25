@@ -2,7 +2,7 @@
 //
 // The state of the purchase order form: the supplier, the expected delivery, a note, where it is e-mailed, and its lines (a
 // catalogue item or free text, the quantity, the unit, the unit price before VAT and the VAT rate, undecided until one is proposed
-// or picked). The draft is checked first (`PurchaseOrderDraft.problems`), each problem under its field; a retry of the same entries
+// or picked; in a business that charges no VAT the price is what it pays and there is no rate). The draft is checked first (`PurchaseOrderDraft.problems`), each problem under its field; a retry of the same entries
 // sends the same request id, so it never saves twice. Its fields are in purchase_order_fields.dart and purchase_order_lines_editor.dart,
 // its totals in purchase_order_totals.dart; both follow [PurchaseOrderForm.changes].
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate;
@@ -20,6 +20,7 @@ import '../../domain/purchase_order.dart';
 import '../../domain/purchase_order_proposals.dart';
 import '../../domain/service_item.dart';
 import '../../providers/agreed_articles_provider.dart';
+import '../../providers/credit_providers.dart' show businessChargesVatProvider;
 import '../../providers/line_unit_offer.dart';
 import '../../providers/money_providers.dart' show vatRatesProvider;
 import '../../providers/supplier_item_terms_provider.dart';
@@ -98,6 +99,9 @@ class PurchaseOrderForm {
   /// What each line offers as its unit (#4545), read where the form is built.
   List<LineUnitOffer> _unitOffers = const [];
   List<VatRate>? _ratesOffered;
+
+  /// Whether the business charges VAT; true while that is not known, so that nothing is decided for the person.
+  bool _chargesVat = true;
 
   /// The last check's problems, for the fields that are not text fields
   /// (the supplier picker reads its own here).
@@ -185,12 +189,18 @@ class PurchaseOrderForm {
                 allowNegative: false,
               ).minor ??
               -1,
-          vatRatePercent: vatPercents[i],
-          vatRateId: vatRateIds[i],
-          vatDecided: starts[i].vatDecided,
+          vatRatePercent: asksVat(i) ? vatPercents[i] : null,
+          vatRateId: asksVat(i) ? vatRateIds[i] : null,
+          vatDecided: !asksVat(i) || starts[i].vatDecided,
         ),
     ],
   );
+
+  /// Whether line [i] has a VAT rate to pick: in a business that charges VAT, and on a line that was stored with a rate.
+  bool asksVat(int i) => _chargesVat || starts[i].statedVat;
+
+  /// Whether any line has a VAT rate to pick: else the order says nothing of VAT.
+  bool get asksAnyVat => [for (var i = 0; i < lines; i++) asksVat(i)].contains(true);
 
   /// Same entries: same id (a lost answer is replayed, not doubled).
   String requestFor(PurchaseOrderDraft d) {
@@ -240,6 +250,7 @@ class PurchaseOrderForm {
   /// Reads what the pickers offer, for the checks and the fields; called where the form is built.
   void watch(WidgetRef ref) {
     _watchLines();
+    _chargesVat = ref.watch(businessChargesVatProvider);
     offersRemembering = ref.watch(agreedArticleSaverProvider) != null;
     _unitOffers = [
       for (final id in itemIds)
@@ -300,9 +311,10 @@ class PurchaseOrderForm {
   ServiceItem? _itemOf(String id) => items.where((s) => s.id == id).firstOrNull;
 
   /// Puts line [i] under the rate its item is proposed; a rate or "No VAT" the person picked is kept, one proposed before is not.
+  /// A line that asks for no rate is proposed none.
   Future<void> _proposeVat(ProviderContainer container, String homeCountry, int i, String itemId) async {
     final item = _itemOf(itemId);
-    if (item == null || _vatPicked(i)) return;
+    if (item == null || !asksVat(i) || _vatPicked(i)) return;
     final supplier = supplierId;
     final rate = await lineVatOf(container, workspaceId: workspaceId, homeCountry: homeCountry, supplierId: supplier, item: item);
     if (!_holds(i, itemId) || supplierId != supplier || _vatPicked(i)) return;
@@ -376,16 +388,18 @@ class PurchaseOrderForm {
     return starts[i].describes ?? fields['desc-$i'].text != (starts[i].description ?? _itemOf(itemIds[i]!)?.name);
   }
 
-  /// What line [i] comes to before VAT, as it is typed.
+  /// What line [i] comes to at its price, as it is typed: before VAT where it has a rate to pick, else what is paid.
   int netOf(int i, String locale) => draft(locale).lines[i].netCents;
 
   /// Whether the person may write supplier articles here.
   bool offersRemembering = false;
 
   /// What line [i] says that the supplier's article does not; null where there is nothing to remember, or nobody to remember it for.
+  /// Where the business charges no VAT an article holds what is paid: the price before VAT of an old line is not remembered.
   AgreedArticle? newTerms(int i, String locale) {
     final (itemId, supplier) = (itemIds[i], supplierId);
     if (!offersRemembering || itemId == null || supplier == null || !starts[i].articleRead) return null;
+    if (!_chargesVat && asksVat(i)) return null;
     final offer = i < _unitOffers.length ? _unitOffers[i] : null;
     // an item that is not kept in stock has no article
     if (offer == null || offer.loading || offer.inventoryUnit == null) return null;

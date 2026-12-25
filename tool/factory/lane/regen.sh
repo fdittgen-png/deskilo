@@ -5,13 +5,16 @@
 # Why (21 Dec 2026): of 44 red previews since 19 Dec, 20 were a generated file nobody had rebuilt (recorder vocabulary 7,
 # instance bundle 6, guides and help 5, dependency map 2) and 7 the code-health baseline. Each one cost a CI run, a fix and
 # a second CI run; this takes about a minute.
-# Exit: 0 nothing was stale; 1 files were rebuilt: review and commit them; 2 a generator failed; 3 a check refuses the tree.
+# Exit: 0 nothing was stale; 1 files were rebuilt: review and commit them; 2 a generator failed; 3 a check refuses the tree;
+# 75 or 99 no room on this Mac: no verdict, run it again.
 # A provider whose body alone changed gets its new hash here (provider_hash.dart); one that needs build_runner is named.
 # Left out on purpose: build_runner itself (3 GB; the codegen gate in CI checks it) and record_applied_migrations (it would
 # record a migration that was never applied).
 # EDIT RULE: never rewrite this file in place; write a copy, check it with bash -n, and mv it over this file.
 set -u
 [[ -f tool/preflight.dart ]] || { echo "regen: run it from a DesKilo worktree" >&2; exit 2; }
+# 25 Dec: the generators hold up to 819 MB for about a minute (measured over the whole tree) and asked nobody for it.
+if [[ -z "${REGEN_BOOKED:-}" ]]; then REGEN_BOOKED=1 exec python3 "$(dirname "$0")/ram.py" run regen 900 -- bash "$0" "$@"; fi
 base=${1:-origin/int/v3-r$(git ls-remote origin 'refs/heads/int/v3-r*' | sed 's/.*r//' | sort -n | tail -1)}
 mb=$(git merge-base HEAD "$base") || { echo "regen: no merge base with $base" >&2; exit 2; }
 start=$SECONDS
