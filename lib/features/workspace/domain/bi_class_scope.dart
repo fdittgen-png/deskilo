@@ -12,6 +12,9 @@ import 'bi_query.dart';
 import 'bi_report_definition.dart';
 import 'kpi_sessions.dart';
 
+/// How a page names the teacher [id] the server calls [name].
+typedef BiTeacherName = String Function(String id, String name);
+
 /// Whether a filter by [dimension] is one of the classes held.
 bool biIsClassDimension(String dimension) => SessionKpiDimension.values.asNameMap().containsKey(dimension);
 

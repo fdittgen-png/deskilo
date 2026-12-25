@@ -95,7 +95,7 @@ final class BiSessionSalesProvider
   }
 }
 
-String _$biSessionSalesHash() => r'1d61166833aefa8f578da743c7406903ce1c6c94';
+String _$biSessionSalesHash() => r'faf49e061f1416371f4402234a5a7593eab53415';
 
 /// The answers for [period] and, when there is one, [compared], cut by [cut] and narrowed to [filter]: one read for the
 /// three cards.

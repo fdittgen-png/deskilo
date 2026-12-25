@@ -2,15 +2,18 @@
 //
 // What opens the rows behind a figure of the classes: the figure itself, its button, and a row of its cut.
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../domain/bi_query.dart';
 import '../../domain/bi_result.dart';
 import '../../domain/kpi_classes.dart';
 import '../../domain/kpi_session_sales.dart';
+import '../../providers/bi_teacher_names.dart';
 import 'bi_module_section.dart' show biModuleViews;
 import 'bi_session_rows.dart';
 import 'bi_toolbar.dart' show biPeriodLabel;
@@ -40,13 +43,15 @@ VoidCallback? sessionRowsOpener(
   final filter = row.isTotal ? query.filter : _rowsFilterOf(query, row.key);
   if (!row.isTotal && filter == null) return null;
   final names = biModuleViews[moduleId]!.rowLabel;
+  final word = row.isTotal ? null : names(row, context.l10n, appFormatOf(context).locale);
   return () => _openSessionRows(
     context,
     workspaceId: workspaceId,
     moduleId: moduleId,
     result: result,
     filter: filter,
-    row: row.isTotal ? null : names(row, context.l10n, appFormatOf(context).locale) ?? row.label,
+    row: row.isTotal ? null : word ?? row.label,
+    named: word == null,
   );
 }
 
@@ -83,7 +88,39 @@ class BiSessionRowsButton extends StatelessWidget {
   }
 }
 
-/// Opens the rows of [result] beside the page: the whole's, or those of its group [row].
+/// The group the open rows are of, and their period. A teacher is named as the pages name them at this moment, also when
+/// filming begins while the rows stand open.
+class _RowsTitle extends ConsumerWidget {
+  const _RowsTitle({required this.workspaceId, required this.period, required this.row, required this.teacher});
+
+  final String workspaceId;
+  final BiPeriod period;
+
+  /// The name of the group; null for the whole.
+  final String? row;
+
+  /// The id of the teacher [row] names; null when it names none.
+  final String? teacher;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final name = row, id = teacher;
+    final shown = name == null || id == null
+        ? name
+        : switch (ref.watch(biTeacherNamesShownProvider(workspaceId)).settledRead) {
+            AsyncData(value: final invent) => invent == null ? name : invent(id, name),
+            _ => null,
+          };
+    return Text(
+      [?shown, biPeriodLabel(period, context.l10n, appFormatOf(context).locale)].join(' · '),
+      key: const ValueKey('bi-figure-rows-title'),
+      style: Theme.of(context).textTheme.titleMedium,
+    );
+  }
+}
+
+/// Opens the rows of [result] beside the page: the whole's, or those of its group [row], which is [named] by the
+/// business and not by a word of the app.
 Future<void> _openSessionRows(
   BuildContext context, {
   required String workspaceId,
@@ -91,6 +128,7 @@ Future<void> _openSessionRows(
   required BiResult result,
   required BiFigureFilter? filter,
   String? row,
+  bool named = false,
 }) => showTask<void>(
   context,
   size: TaskSize.standard,
@@ -100,9 +138,11 @@ Future<void> _openSessionRows(
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          [?row, biPeriodLabel(result.period, context.l10n, appFormatOf(context).locale)].join(' · '),
-          style: Theme.of(context).textTheme.titleMedium,
+        _RowsTitle(
+          workspaceId: workspaceId,
+          period: result.period,
+          row: row,
+          teacher: named && filter?.by == biTeacherDimension ? filter?.value : null,
         ),
         BiSessionRows(
           question: (

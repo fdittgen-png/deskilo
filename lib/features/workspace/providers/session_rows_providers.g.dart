@@ -109,7 +109,7 @@ final class SessionRowsProvider
   }
 }
 
-String _$sessionRowsHash() => r'a4973e148d16f2672d2c212aff5eac0299ab8568';
+String _$sessionRowsHash() => r'ca148a28361572f117399e312cafd4117bf52de8';
 
 /// Reads the rows of one question. Rows of another currency than the question's are of another figure and left out.
 

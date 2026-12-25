@@ -95,7 +95,7 @@ final class BiSessionsHeldProvider
   }
 }
 
-String _$biSessionsHeldHash() => r'ec53fa1a936c7878403518ce6011b40cd3d1829e';
+String _$biSessionsHeldHash() => r'192512a22d2c63efd09520be80d32156a7bef1d2';
 
 /// The answers for [period] and, when there is one, [compared], cut by [cut] and narrowed to [filter]: one read for
 /// the five cards. A cut by teacher and one teacher are refused before anything is asked when the reader may not see people; the server refuses it again.

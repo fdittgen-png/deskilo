@@ -117,7 +117,7 @@ class _SessionRowTile extends StatelessWidget {
     final (title, facts) = switch (row) {
       final SessionHeldRow r => (
         [r.service, when].where((s) => s.isNotEmpty).join(' · '),
-        [_part(r, l10n), r.room, ...r.teachers, if (r.teachersWithheld) l10n.biSessionsOthers],
+        [_part(r, l10n), r.room, for (final t in r.teachers) t.name, if (r.teachersWithheld) l10n.biSessionsOthers],
       ),
       final SessionSaleRow r => (
         biMoneyCell(r.amountMinor, format.locale, r.currency),

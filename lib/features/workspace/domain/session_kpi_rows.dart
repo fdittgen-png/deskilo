@@ -52,11 +52,28 @@ class SessionHeldRow extends SessionFigureRow {
   final int lateCancellations;
   final int waiting;
 
-  /// Their names; empty for a reader who may not see people.
-  final List<String> teachers;
+  /// Who gave it; empty for a reader who may not see people.
+  final List<({String id, String name})> teachers;
 
   /// Whether a teacher is left out because the group is too small.
   final bool teachersWithheld;
+
+  /// The same class with [teachers] in the place of its own.
+  SessionHeldRow withTeachers(List<({String id, String name})> teachers) => SessionHeldRow(
+    at: at,
+    service: service,
+    sessionId: sessionId,
+    room: room,
+    offered: offered,
+    taken: taken,
+    came: came,
+    notCome: notCome,
+    attendanceOpen: attendanceOpen,
+    lateCancellations: lateCancellations,
+    waiting: waiting,
+    teachers: teachers,
+    teachersWithheld: teachersWithheld,
+  );
 
   /// What the class adds to the figure [metricId]: above and below the line, 0 below for a count.
   ({int above, int below}) partOf(String metricId) => switch (metricId) {
@@ -147,7 +164,8 @@ SessionHeldRow _held(JsonReader r) => SessionHeldRow(
   lateCancellations: r.integer('late_cancellations'),
   waiting: r.integer('waiting'),
   teachers: [
-    for (final t in r.listOrAbsent('teachers')) JsonReader.of(t, context: 'session row teacher').stringOr('name'),
+    for (final t in r.listOrAbsent('teachers').map((t) => JsonReader.of(t, context: 'session row teacher')))
+      (id: t.stringOr('id'), name: t.stringOr('name')),
   ],
   teachersWithheld: r.boolOr('teachers_withheld', fallback: false),
 );

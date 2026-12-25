@@ -5,6 +5,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../data/supabase_kpi_repository.dart';
 import '../data/supabase_session_rows_repository.dart';
+import '../domain/bi_class_scope.dart' show BiTeacherName;
 import '../domain/bi_query.dart';
 import '../domain/kpi_contract.dart';
 import '../domain/kpi_not_here.dart';
@@ -12,6 +13,7 @@ import '../domain/kpi_session_sales.dart';
 import '../domain/session_kpi_rows.dart';
 import '../domain/workspace_permission.dart';
 import 'bi_providers.dart';
+import 'bi_teacher_names.dart';
 import 'kpi_providers.dart';
 import 'workspace_providers.dart';
 
@@ -82,8 +84,12 @@ class SessionRows extends _$SessionRows {
         (people && !rights.contains(WorkspacePermission.viewPersonalData))) {
       throw const KpiForbidden();
     }
+    _names = ref.watch(biTeacherNamesShownProvider(question.workspaceId).future);
     return _from(null, const []);
   }
+
+  /// How the rows name their teachers.
+  late Future<BiTeacherName?> _names;
 
   /// Reads the next page behind the rows already here; a failure keeps them.
   Future<void> more() async {
@@ -111,9 +117,11 @@ class SessionRows extends _$SessionRows {
         filter: question.filter,
         after: next,
       );
+      final name = await _names;
       final own = [
         for (final row in page.rows)
-          if (row is! SessionSaleRow || question.currency == null || row.currency == question.currency) row,
+          if (row is! SessionSaleRow || question.currency == null || row.currency == question.currency)
+            biRowAsShown(row, name),
       ];
       if (own.isNotEmpty || page.next == null) {
         return SessionRowsRead(rows: [...before, ...own], next: page.next, withheld: page.withheld);

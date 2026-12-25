@@ -170,7 +170,7 @@ final class BiModuleSeriesProvider
   }
 }
 
-String _$biModuleSeriesHash() => r'6ccc4a678f7484eff506e3a17363325fb4cb89ff';
+String _$biModuleSeriesHash() => r'e38269c1bd10224a8aeefd601e2cd35548ce0a07';
 
 /// The module's own figure for each of the [count] periods ending at
 /// [end], oldest first, in one read however many periods there are. A period

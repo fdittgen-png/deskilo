@@ -12,13 +12,17 @@ import '../features/money/providers/till_providers.dart' show tillBoardPlacesPro
 import '../features/reservations/data/supabase_place_class_spans.dart';
 import '../features/reservations/providers/reservation_providers.dart' show placeClassSpansReaderProvider;
 import '../features/sessions/domain/roster_outbox.dart';
+import '../features/sessions/providers/recorded_session_providers.dart' show shownWithPractitioners;
+import '../features/sessions/providers/recorded_sessions.dart' show recordingPractitionerName;
 import '../features/sessions/providers/session_providers.dart'
     show sessionPlanReaderProvider, sessionResourceRepositoryProvider, sessionRoomPlacesProvider, sessionRoomsProvider;
 import '../features/sessions/providers/session_resource_providers.dart' show sessionPractitionersProvider;
 import '../features/sessions/providers/session_room_reservation_providers.dart' show planClassInRoomProvider;
 import '../features/sessions/providers/session_roster_providers.dart' show rosterOutboxOwnerProvider;
+import '../features/workspace/domain/bi_class_scope.dart' show BiTeacherName;
 import '../features/workspace/domain/kpi_sessions.dart' show SessionKpiDimension;
 import '../features/workspace/providers/bi_class_names.dart';
+import '../features/workspace/providers/bi_teacher_names.dart' show biTeacherNamesShownProvider;
 import '../features/workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
 import '../features/workspace/providers/service_deposits_provider.dart' show serviceDepositsProvider;
 import '../features/workspace/providers/workspace_providers.dart' show currentAccountIdProvider;
@@ -71,6 +75,17 @@ final Override rosterOutboxOwnerFromApp = rosterOutboxOwnerProvider.overrideWith
       ? null
       : RosterOutboxOwner(installation: installation, account: account, workspaceId: workspaceId);
 });
+
+/// How the figures of the classes name a teacher while the app is being filmed: as the practitioners' own page does.
+final Override biTeacherNamesFromApp = biTeacherNamesShownProvider.overrideWith(
+  (ref, workspaceId) => shownWithPractitioners<BiTeacherName?>(
+    ref,
+    workspaceId,
+    Future.value(),
+    (_, keys) =>
+        (id, name) => recordingPractitionerName(keys, name, id: id),
+  ),
+);
 
 /// The names a filter on the figures of the classes chooses from: the services given as sessions, the rooms and the
 /// practitioners there are now. People come from their own page's read, which shows invented ones while it is filmed.

@@ -18,6 +18,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../core/codes/pg_code.dart';
 import 'bi_batch.dart';
+import 'bi_class_scope.dart' show BiTeacherName;
 import 'bi_export_question.dart';
 import 'bi_query.dart';
 import 'bi_report_definition.dart';
@@ -321,12 +322,14 @@ class BiReportSnapshot {
 /// an answer the plan did not ask is ignored, a request it does not answer
 /// is that figure's failure. A visual none of whose figures the server
 /// answers in an export (`0A000`) is left out as [BiLeftOutReason.notExportable],
-/// so the server's list of exportable figures is the only one.
+/// so the server's list of exportable figures is the only one. [teacherName] names a teacher the figures are narrowed to;
+/// without it they keep the name the server sent.
 BiReportSnapshot biReportSnapshotOf(
   BiSnapshotPlan plan,
   Object? answer, {
   required BiSnapshotSource source,
   required BiExportFormat format,
+  BiTeacherName? teacherName,
 }) {
   final reader = JsonReader.of(answer, context: 'bi export');
   final computedAt = DateTime.tryParse(reader.stringOr('computed_at'));
@@ -361,7 +364,7 @@ BiReportSnapshot biReportSnapshotOf(
         BiSnapshotVisual(
           item: item,
           figures: figures,
-          scopeName: _scopeName(item, entries),
+          scopeName: _scopeName(item, entries, teacherName),
         ),
       );
     }
@@ -392,8 +395,9 @@ BiReportSnapshot biReportSnapshotOf(
 }
 
 /// The name of what [item] is narrowed to: that of the part its answers were
-/// cut into, the newest first.
-String? _scopeName(BiSnapshotItem item, Map<String, BiBatchEntry> entries) {
+/// cut into, the newest first; a teacher as [teacherName] names them.
+String? _scopeName(BiSnapshotItem item, Map<String, BiBatchEntry> entries, BiTeacherName? teacherName) {
+  final teacher = item.filter?.dimension == biTeacherDimension;
   for (final key in item.keys.reversed) {
     final parts = switch (entries[key]!.figure) {
       final SessionsHeldKpi held => [for (final p in held.parts) (p.key, p.name)],
@@ -401,7 +405,9 @@ String? _scopeName(BiSnapshotItem item, Map<String, BiBatchEntry> entries) {
       _ => const <(String, String)>[],
     };
     for (final (key, name) in parts) {
-      if (key == item.filter?.value && name.isNotEmpty) return name;
+      if (key == item.filter?.value && name.isNotEmpty) {
+        return teacher && teacherName != null ? teacherName(key, name) : name;
+      }
     }
   }
   return null;

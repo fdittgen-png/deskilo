@@ -16,6 +16,7 @@ import '../domain/session_measure.dart';
 import '../domain/workspace_permission.dart';
 import 'bi_fresh_read.dart';
 import 'bi_providers.dart';
+import 'bi_teacher_names.dart';
 import 'kpi_providers.dart';
 import 'workspace_providers.dart';
 
@@ -41,6 +42,7 @@ Future<List<SessionsHeldKpi>> biSessionsHeld(
   watchReaderRights(ref);
   final batch = ref.watch(biBatchReaderProvider);
   requireTeacherRight(ref, cut, filter);
+  final names = ref.watch(biTeacherNamesShownProvider(workspaceId).future);
   final asked = [
     for (final (i, p) in [period, ?compared].indexed)
       BiBatchRequest.sessions(
@@ -51,10 +53,11 @@ Future<List<SessionsHeldKpi>> biSessionsHeld(
       ),
   ];
   final entries = await retryTransient('bi_query_batch_v1', () => batch.read(workspaceId, asked));
+  final name = await names;
   return [
     for (final e in entries)
       switch (e.figure) {
-        final SessionsHeldKpi k => k,
+        final SessionsHeldKpi k => biHeldAsShown(k, name),
         _ => throw e.toError(),
       },
   ];

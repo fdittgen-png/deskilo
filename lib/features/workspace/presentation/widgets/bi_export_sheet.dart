@@ -17,6 +17,7 @@ import '../../../../core/files/file_delivery.dart';
 import '../../../../core/files/file_delivery_notice.dart';
 import '../../../../core/files/file_names.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/settings/active_settings.dart';
 import '../../../../core/settings/setting_defaults.g.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -324,6 +325,10 @@ class _BiExportSheetState extends ConsumerState<_BiExportSheet> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final snapshot = _snapshot;
+    // a copy names its teachers as the pages did when it was taken: when filming begins or ends it is taken again
+    ref.listen(recordingPrivacyProvider, (before, now) {
+      if (_snapshot != null) _settle(null, null);
+    });
     // read while the format is chosen, so that the preview and the file name the level a figure stands on
     if (biNamesLevel(widget.target.report)) biLevelNames(ref, watched: true);
     return SheetShell(
