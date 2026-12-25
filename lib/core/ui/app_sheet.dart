@@ -16,6 +16,13 @@ import 'open_modal.dart';
 /// caller here changes nothing it shows; the body of a form sheet is a
 /// `SheetShell` (form_sheet.dart), which scrolls and clears the keyboard
 /// and the system bar. It opens once (#4722, open_modal.dart).
+///
+/// In Me a sheet opens where a date of the calendar does: in the panel at the
+/// side at the desk, and with its handle from below on a phone, over the whole
+/// page with the bar at its end.
+///
+/// Both ways are opened here and not in a helper: the list of surfaces leaves
+/// out what the kit's own openers call, and names whoever called them.
 Future<T?> showAppSheet<T>({
   required BuildContext context,
   required WidgetBuilder builder,
@@ -24,51 +31,21 @@ Future<T?> showAppSheet<T>({
   bool useSafeArea = false,
   BoxConstraints? constraints,
   AnimationStyle? sheetAnimationStyle,
-}) => _AppSheet(
-  builder: builder,
-  isScrollControlled: isScrollControlled,
-  showDragHandle: showDragHandle,
-  useSafeArea: useSafeArea,
-  constraints: constraints,
-  sheetAnimationStyle: sheetAnimationStyle,
-).open<T>(context);
-
-/// What was asked of a sheet, opened where sheets open on the page that asks.
-class _AppSheet {
-  const _AppSheet({
-    required this.builder,
-    required this.isScrollControlled,
-    required this.showDragHandle,
-    required this.useSafeArea,
-    required this.constraints,
-    required this.sheetAnimationStyle,
-  });
-
-  final WidgetBuilder builder;
-  final bool isScrollControlled;
-  final bool? showDragHandle;
-  final bool useSafeArea;
-  final BoxConstraints? constraints;
-  final AnimationStyle? sheetAnimationStyle;
-
-  /// In Me a sheet opens where a date of the calendar does: in the panel at the side at the desk, and with its handle from
-  /// below on a phone, over the whole page with the bar at its end.
-  Future<T?> open<T>(BuildContext context) {
-    final inMe = Theme.of(context).extension<MeTokens>() != null;
-    if (inMe && WindowClass.of(context).atLeast(WindowClass.expanded)) {
-      return showMeSidePanel<T>(context, builder: builder);
-    }
-    return openModal<T>(context, kind: ModalKind.sheet, () => showModalBottomSheet<T>(
-      context: context,
-      builder: builder,
-      isScrollControlled: isScrollControlled,
-      showDragHandle: showDragHandle ?? (inMe ? true : null),
-      useSafeArea: useSafeArea,
-      useRootNavigator: inMe,
-      constraints: constraints,
-      sheetAnimationStyle: sheetAnimationStyle,
-    ));
+}) {
+  final inMe = Theme.of(context).extension<MeTokens>() != null;
+  if (inMe && WindowClass.of(context).atLeast(WindowClass.expanded)) {
+    return showMeSidePanel<T>(context, builder: builder);
   }
+  return openModal<T>(context, kind: ModalKind.sheet, () => showModalBottomSheet<T>(
+    context: context,
+    builder: builder,
+    isScrollControlled: isScrollControlled,
+    showDragHandle: showDragHandle ?? (inMe ? true : null),
+    useSafeArea: useSafeArea,
+    useRootNavigator: inMe,
+    constraints: constraints,
+    sheetAnimationStyle: sheetAnimationStyle,
+  ));
 }
 
 /// The body of a sheet that is a choice between two or three things. In Me, where it opens in the panel, it says by its
