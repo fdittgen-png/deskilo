@@ -109,7 +109,6 @@ class _Card extends StatelessWidget {
     final l10n = context.l10n;
     final t = MeTokens.of(context);
     final text = Theme.of(context).textTheme;
-    final name = view.name;
     Widget line(String key, IconData icon, Widget child) => Padding(
       key: ValueKey(key),
       padding: const EdgeInsets.only(top: MeSpace.s3),
@@ -140,52 +139,13 @@ class _Card extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              if (name == null || name.isEmpty)
-                const MeFace.sign(Icons.lock_outline, size: MeSpace.s14)
-              else
-                MeFace.person(name, size: MeSpace.s14),
-              const SizedBox(width: MeSpace.s4),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (name != null)
-                      Text(
-                        name,
-                        key: const ValueKey('visibility-preview-name'),
-                        style: text.titleLarge?.meDisplay.copyWith(
-                          color: t.text,
-                        ),
-                      )
-                    else if (view.isEmpty)
-                      Text(
-                        l10n.visibilityPreviewNothing,
-                        key: const ValueKey('visibility-preview-nothing'),
-                        style: text.titleSmall?.copyWith(
-                          color: t.secondaryText,
-                        ),
-                      ),
-                    if (view.profession case final profession?)
-                      Text(
-                        profession,
-                        key: const ValueKey('visibility-preview-profession'),
-                        style: text.bodyMedium?.copyWith(
-                          color: t.secondaryText,
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ],
+          MeWhoIs(
+            keys: 'visibility-preview',
+            name: view.name,
+            nothing: view.isEmpty ? l10n.visibilityPreviewNothing : null,
+            profession: view.profession,
+            bio: view.bio,
           ),
-          if (view.bio case final bio?)
-            Padding(
-              key: const ValueKey('visibility-preview-bio'),
-              padding: const EdgeInsets.only(top: MeSpace.s4),
-              child: Text(bio, style: text.bodyMedium?.copyWith(color: t.text)),
-            ),
           if (view.whatsapp case final whatsapp?)
             contact(
               'visibility-preview-whatsapp',
@@ -217,6 +177,66 @@ class _Card extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Who somebody is, as others read it: their face, their name and what they do, then what they say of themselves.
+class MeWhoIs extends StatelessWidget {
+  const MeWhoIs({super.key, required this.keys, this.name, this.nothing, this.profession, this.bio});
+
+  /// What the keys of its parts begin with.
+  final String keys;
+
+  /// Null where it is not shown to who reads; [nothing] is said in its place.
+  final String? name;
+  final String? nothing;
+  final String? profession;
+  final String? bio;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = MeTokens.of(context), text = Theme.of(context).textTheme, name = this.name;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            if (name == null || name.isEmpty)
+              const MeFace.sign(Icons.lock_outline, size: MeSpace.s14)
+            else
+              MeFace.person(name, size: MeSpace.s14),
+            const SizedBox(width: MeSpace.s4),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (name != null)
+                    Text(name, key: ValueKey('$keys-name'), style: text.titleLarge?.meDisplay.copyWith(color: t.text))
+                  else if (nothing case final nothing?)
+                    Text(
+                      nothing,
+                      key: ValueKey('$keys-nothing'),
+                      style: text.titleSmall?.copyWith(color: t.secondaryText),
+                    ),
+                  if (profession case final profession?)
+                    Text(
+                      profession,
+                      key: ValueKey('$keys-profession'),
+                      style: text.bodyMedium?.copyWith(color: t.secondaryText),
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        if (bio case final bio?)
+          Padding(
+            key: ValueKey('$keys-bio'),
+            padding: const EdgeInsets.only(top: MeSpace.s4),
+            child: Text(bio, style: text.bodyMedium?.copyWith(color: t.text)),
+          ),
+      ],
     );
   }
 }

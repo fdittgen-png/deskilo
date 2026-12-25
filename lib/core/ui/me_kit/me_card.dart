@@ -7,34 +7,27 @@ import 'package:schedule_board/schedule_board.dart' show TileShape;
 import '../../l10n/context_l10n.dart';
 import 'me_tokens.dart';
 
-/// A block of Me on its own surface; [hero] fills it with Me's accent, for the one card a page leads with.
+/// A block of Me on its own surface.
 class MeCard extends StatelessWidget {
-  const MeCard({super.key, required this.child, this.hero = false});
+  const MeCard({super.key, required this.child});
 
   final Widget child;
-  final bool hero;
 
-  /// Draws the surface; words and glyphs in a hero take the colour that is read on the accent.
+  /// Draws the surface.
   @override
   Widget build(BuildContext context) {
     final t = MeTokens.of(context);
-    final inside = Material(
-      type: MaterialType.transparency,
-      child: Padding(padding: const EdgeInsets.all(MeSpace.s4), child: child),
-    );
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: hero ? t.accent : t.surface,
+        color: t.surface,
         borderRadius: MeRadius.cardAll,
-        border: hero ? null : Border.all(color: t.decorativeBorder),
+        border: Border.all(color: t.decorativeBorder),
         boxShadow: MeElevation.e1(t),
       ),
-      child: hero
-          ? DefaultTextStyle.merge(
-              style: TextStyle(color: t.onAccent),
-              child: IconTheme.merge(data: IconThemeData(color: t.onAccent), child: inside),
-            )
-          : inside,
+      child: Material(
+        type: MaterialType.transparency,
+        child: Padding(padding: const EdgeInsets.all(MeSpace.s4), child: child),
+      ),
     );
   }
 }

@@ -145,7 +145,7 @@ class MeHolds extends StatelessWidget {
             spacing: MeSpace.s1,
             children: [
               if (icon case final icon?) Icon(icon, size: MeSpace.s5, color: color),
-              Text(words, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: color)),
+              Flexible(child: Text(words, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: color))),
               Icon(Icons.expand_more_rounded, size: MeSpace.s5, color: color),
             ],
           ),

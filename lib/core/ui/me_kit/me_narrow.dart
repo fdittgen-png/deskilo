@@ -24,44 +24,61 @@ typedef MeView<T> = ({T value, String label, Key key});
 
 /// One view among a few: side by side where they have room, the chosen one with the others behind it where they have not.
 class MeChoice<T extends Object> extends StatelessWidget {
-  const MeChoice({super.key, required this.views, required this.chosen, required this.onChosen});
+  const MeChoice({super.key, required this.views, required this.chosen, required this.onChosen}) : _inOne = false;
+
+  MeChoice._inOneButton(MeChoice<T> choice)
+    : views = choice.views,
+      chosen = choice.chosen,
+      onChosen = choice.onChosen,
+      _inOne = true,
+      super(key: choice.key);
 
   final List<MeView<T>> views;
   final T chosen;
   final ValueChanged<T> onChosen;
 
+  /// Whether it is the one button at every width.
+  final bool _inOne;
+
+  /// The same choice as the one button, for a line that has other things to say too.
+  MeChoice<T> get inOneButton => MeChoice._inOneButton(this);
+
   @override
-  Widget build(BuildContext context) => FirstThatFits(
-    children: [
-      SegmentedButton<T>(
-        showSelectedIcon: false,
-        segments: [
-          for (final view in views) ButtonSegment(value: view.value, label: Text(view.label, key: view.key)),
-        ],
-        selected: {chosen},
-        // recorder-key-exempt: each view names itself in the key of its words
-        onSelectionChanged: (now) => onChosen(now.single),
-      ),
-      MeMenu<T>(
-        entries: [
-          for (final view in views)
-            MeMenuEntry(key: view.key, value: view.value, checked: view.value == chosen, child: Text(view.label)),
-        ],
-        onSelected: onChosen,
-        button: (context, act) => OutlinedButton.icon(
-          key: const ValueKey('me-choice-menu'),
-          onPressed: act,
-          iconAlignment: IconAlignment.end,
-          icon: const Icon(Icons.expand_more_rounded),
-          label: Text(
-            views.firstWhere((view) => view.value == chosen).label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
+  Widget build(BuildContext context) {
+    final button = MeMenu<T>(
+      entries: [
+        for (final view in views)
+          MeMenuEntry(key: view.key, value: view.value, checked: view.value == chosen, child: Text(view.label)),
+      ],
+      onSelected: onChosen,
+      button: (context, act) => OutlinedButton.icon(
+        key: const ValueKey('me-choice-menu'),
+        onPressed: act,
+        iconAlignment: IconAlignment.end,
+        icon: const Icon(Icons.expand_more_rounded),
+        label: Text(
+          views.firstWhere((view) => view.value == chosen).label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
         ),
       ),
-    ],
-  );
+    );
+    if (_inOne) return button;
+    return FirstThatFits(
+      children: [
+        SegmentedButton<T>(
+          showSelectedIcon: false,
+          segments: [
+            for (final view in views) ButtonSegment(value: view.value, label: Text(view.label, key: view.key)),
+          ],
+          selected: {chosen},
+          // recorder-key-exempt: each view names itself in the key of its words
+          onSelectionChanged: (now) => onChosen(now.single),
+        ),
+        button,
+      ],
+    );
+  }
 }
 
 /// What a page is narrowed by: its [choice] of views, then its [line] of chips; under one another in a window that has no
@@ -73,7 +90,7 @@ class MeNarrowing extends StatelessWidget {
   final Widget? line;
 
   /// What stands at the end of the line of the choice, from the way that says most to the one that takes least: the first
-  /// that fits is taken.
+  /// that fits is taken. Where even the last does not fit beside the choice in one button, it stands under the choice.
   final List<Widget> end;
 
   /// Whether the line stands under the choice at every width, and the choice in one place: where something may stand at its
@@ -83,14 +100,22 @@ class MeNarrowing extends StatelessWidget {
   /// The room from which on both stand on one line.
   static const double _together = 720;
 
+  static Widget _padded(Widget child) => Padding(
+    padding: const EdgeInsetsDirectional.only(start: MeSpace.s4, end: MeSpace.s2),
+    child: child,
+  );
+
+  static Widget _beside(Widget views, Widget end) => Row(
+    children: [
+      Expanded(child: Align(alignment: AlignmentDirectional.centerStart, child: views)),
+      Padding(padding: const EdgeInsetsDirectional.only(end: MeSpace.s2), child: end),
+    ],
+  );
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, room) {
-      final line = this.line;
-      final views = Padding(
-        padding: const EdgeInsetsDirectional.only(start: MeSpace.s4, end: MeSpace.s2),
-        child: choice,
-      );
+      final line = this.line, views = _padded(choice);
       final Widget first = end.isEmpty
           ? ConstrainedBox(
               constraints: BoxConstraints(minHeight: apart ? MeLayout.minTarget : 0),
@@ -98,13 +123,9 @@ class MeNarrowing extends StatelessWidget {
             )
           : FirstThatFits(
               children: [
-                for (final end in end)
-                  Row(
-                    children: [
-                      Expanded(child: Align(alignment: AlignmentDirectional.centerStart, child: views)),
-                      Padding(padding: const EdgeInsetsDirectional.only(end: MeSpace.s2), child: end),
-                    ],
-                  ),
+                for (final end in end) _beside(views, end),
+                if (choice case final MeChoice<Object> choice) _beside(_padded(choice.inOneButton), end.last),
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [views, _padded(end.last)]),
               ],
             );
       if (line == null) return first;

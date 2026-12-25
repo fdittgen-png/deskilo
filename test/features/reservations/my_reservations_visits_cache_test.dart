@@ -298,6 +298,9 @@ void main() {
         expect(_key('my-reservations-visit-v1'), findsOneWidget);
         expect(_key('my-reservation-a1'), findsOneWidget);
 
+        // the chips are one line that scrolls sideways
+        await tester.ensureVisible(_key('my-reservations-business-inst-b:ws-b'));
+        await _frames(tester);
         await tester.tap(_key('my-reservations-business-inst-b:ws-b'));
         await _frames(tester);
         expect(_key('my-reservations-visit-v1'), findsNothing);

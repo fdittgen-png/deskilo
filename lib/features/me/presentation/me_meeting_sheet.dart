@@ -8,6 +8,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/shortcuts/app_shortcuts.dart';
@@ -91,7 +92,8 @@ class _MeetingBody extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = personalFormatOf(context);
-    final day = format.date(m.startsAt), last = format.date(m.endsAt);
+    final days = format.dates(DateShape.weekdayDate);
+    final [day, last] = [for (final at in [m.startsAt, m.endsAt]) days.format(format.wall(at))];
     final sheet = MeSheet(
       key: const ValueKey('me-meeting'),
       title: m.title,

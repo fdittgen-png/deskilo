@@ -45,7 +45,7 @@ import 'me_needs_actions.dart';
 import 'me_needs_businesses.dart';
 import 'personal_overview_sections.dart';
 
-/// How many items Needs attention lists before it says how many more wait:
+/// How many items Needs attention lists before it offers the others:
 /// a composition choice of this page, not a limit on what is read.
 const int _attentionPreview = 5;
 
@@ -98,11 +98,19 @@ List<AttentionItem>? attentionItemsOf(
 
 /// My own unpaid documents, undecided requests and unread conversations,
 /// each read on its own; each record once.
-class NeedsAttentionSection extends ConsumerWidget {
+class NeedsAttentionSection extends ConsumerStatefulWidget {
   const NeedsAttentionSection({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<NeedsAttentionSection> createState() => _NeedsAttentionSectionState();
+}
+
+class _NeedsAttentionSectionState extends ConsumerState<NeedsAttentionSection> {
+  /// Whether the person asked for all of them.
+  bool _all = false;
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final documents = ref.watch(financeOverviewProvider);
     final refs = ref.watch(personalWorkspaceRefsProvider);
@@ -138,7 +146,8 @@ class NeedsAttentionSection extends ConsumerWidget {
     // #4414 kept: each source's failure is named below (SourceUnavailable)
     bool failed(AsyncValue<Object?> a) => a.hasError && !a.isLoading;
     final businesses = meNeedsBusinessesOf(context, ref);
-    final businessLines = businesses.lines(items.take(_attentionPreview).length);
+    final shown = items.take(_all ? items.length : _attentionPreview), more = items.length - shown.length;
+    final businessLines = businesses.lines(shown.length);
     final sources = [documents, refs, inbox, ?businesses.read];
     final (hostsReading, partialDocuments) = _hostsCoverage(ref);
     final reading =
@@ -185,13 +194,15 @@ class NeedsAttentionSection extends ConsumerWidget {
             text: l10n.meOverviewAttentionMessagesPartial,
           ),
         // #4921 S9 -- the rows arrive one after the other the first time
-        for (final (i, item) in items.take(_attentionPreview).indexed)
+        for (final (i, item) in shown.indexed)
           MeStagger(key: ValueKey('me-stagger-${item.key}'), index: i, child: _AttentionRow(item: item)),
-        if (items.length > _attentionPreview)
-          OverviewWords(
-            child: Text(
-              l10n.meOverviewAttentionMore(items.length - _attentionPreview),
+        if (more > 0)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton(
               key: const ValueKey('me-overview-attention-more'),
+              onPressed: () => setState(() => _all = true),
+              child: Text(l10n.meOverviewAttentionMore(more)),
             ),
           ),
         // the businesses in which something waits for me, after my own things and never cut from the list

@@ -308,24 +308,18 @@ abstract final class MeElevation {
 
 /// The motion tokens (§5.5). Each goes through [motionDuration], so reduced motion makes every one zero.
 abstract final class MeMotion {
-  static const Duration tap = Duration(milliseconds: 90);
-
   /// How a thing being carried is left behind: a ghost of itself.
   static const double draggedOpacity = 0.4;
   static const Duration quick = Duration(milliseconds: 150);
   static const Duration standard = Duration(milliseconds: 240);
-  static const Duration emphasis = Duration(milliseconds: 360);
   static const Duration staggerStep = Duration(milliseconds: 30);
   // not-mirrored: how many list items stagger in on entry; a look, never a bound the server holds
   static const int staggerMaxItems = 6;
-  static const Duration celebrate = Duration(milliseconds: 600);
 
   /// How long a place is held before it can be carried to a group: a gesture's threshold, not motion, so it is the
   /// same under reduced motion (zero would make every tap a hold).
   static const Duration holdToMove = Duration(seconds: 1);
 
-  static const Curve tapCurve = Curves.easeOut;
-  static const Curve quickCurve = Curves.easeOutCubic;
   static const Curve standardCurve = Curves.easeInOutCubicEmphasized;
 
   /// The pill gliding to a destination, a glyph popping: a small overshoot, the playful part of Me's motion.
@@ -334,11 +328,8 @@ abstract final class MeMotion {
   /// How much a glyph grows when hovered, focused or chosen.
   static const double liftScale = 1.12;
 
-  static Duration tapOf(BuildContext context) => motionDuration(context, tap);
   static Duration quickOf(BuildContext context) => motionDuration(context, quick);
   static Duration standardOf(BuildContext context) => motionDuration(context, standard);
-  static Duration emphasisOf(BuildContext context) => motionDuration(context, emphasis);
-  static Duration celebrateOf(BuildContext context) => motionDuration(context, celebrate);
 }
 
 /// #4921 -- Me's type weights: the display weight of a headline (bold and round, the young voice of Me), the label

@@ -53,6 +53,11 @@ void main() {
       final (:fixture, :saved) = await pumpStudioInMe(tester, size: size);
       final business = fixture.workspaces.workspaces.firstWhere((w) => w.id == demoFirstSpaceId);
 
+      // on the smallest phone the page's main act stands behind the dots with the others
+      if (_key('me-discover-classes').evaluate().isEmpty) {
+        await tester.tap(_key('directory-advanced'));
+        await tester.pumpAndSettle();
+      }
       await tester.tap(_key('me-discover-classes'));
       await tester.pumpAndSettle();
       for (final (id, why) in [(demoFullClass, 'it is full'), (demoWaitedClass, 'he waits for a place in it')]) {

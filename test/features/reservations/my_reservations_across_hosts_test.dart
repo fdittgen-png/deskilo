@@ -43,6 +43,14 @@ const _b = MyReservationsSource(
 );
 const _c = MyReservationsSource(installationId: 'inst-c', workspaceIds: ['ws-c']);
 
+/// The hosts that answer have answered. The page does not come to rest while another is still read: the thin line under
+/// its tools moves until then.
+Future<void> _untilRead(WidgetTester tester) async {
+  for (var frame = 0; frame < 3; frame++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
 MyReservationItem _item(String id, DateTime start, {String workspace = 'ws-a'}) =>
     MyReservationItem(
       id: id,
@@ -179,16 +187,18 @@ void main() {
       final slow = hosts.hold('inst-b');
       await pumpApp(tester, const Scaffold(body: MyReservationsBody()),
           overrides: _overrides(hosts, [_a, _b]), size: const Size(800, 1600));
-      await tester.pumpAndSettle();
+      await _untilRead(tester);
 
       expect(_card('a1'), findsOneWidget, reason: 'no barrier on the slowest host');
       expect(find.text(_l10n.myReservationsSourceReading('Leipzig')), findsOneWidget);
+      expect(find.byType(LinearProgressIndicator), findsOneWidget);
 
       slow.complete(_page('inst-b', [_item('b1', day2, workspace: 'ws-b')]));
       await tester.pump();
       await tester.pump();
       expect(_card('b1'), findsOneWidget);
       expect(find.text(_l10n.myReservationsSourceReading('Leipzig')), findsNothing);
+      expect(find.byType(LinearProgressIndicator), findsNothing);
     });
 
     testWidgets('a host that does not answer in time is said so; the other stays', (tester) async {
@@ -197,7 +207,7 @@ void main() {
         ..hold('inst-b'); // never answers
       await pumpApp(tester, const Scaffold(body: MyReservationsBody()),
           overrides: _overrides(hosts, [_a, _b]), size: const Size(800, 1600));
-      await tester.pumpAndSettle();
+      await _untilRead(tester);
       expect(find.text(_l10n.myReservationsSourceReading('Leipzig')), findsOneWidget);
       await tester.pump(const Duration(seconds: 6));
       await tester.pump();
@@ -358,6 +368,44 @@ void main() {
       ]);
       expect(composition.empty, isFalse);
       expect(composition.failed.single.installationId, 'inst-b');
+    });
+
+    test('the businesses are those of the rows and, where more is to come, all the host is named for', () {
+      const two = MyReservationsSource(
+        installationId: 'inst-a',
+        workspaceIds: ['ws-a', 'ws-a2'],
+        labels: ['Pézenas', 'Sète'],
+      );
+      final row = _item('a1', DateTime.utc(2031, 3, 2, 8));
+      Map<MyReservationsBusiness, String> businesses({MyReservationsCursor? next}) => myReservationsBusinesses(
+        MyReservationsComposition([
+          MyReservationsSlot.firstPage(two, _page('inst-a', [row], next: next)),
+          MyReservationsSlot.firstPage(_b, _page('inst-b', const [])),
+        ]),
+        nameOf: (row) => row.workspaceName,
+      );
+      expect(businesses(), {(source: 'inst-a', id: 'ws-a'): 'ws-a'}, reason: 'a chip that leads to nothing is none');
+      expect(businesses(next: MyReservationsCursor(afterStart: row.startsAt, afterId: 'a1')), {
+        (source: 'inst-a', id: 'ws-a'): 'ws-a',
+        (source: 'inst-a', id: 'ws-a2'): 'Sète',
+      });
+    });
+
+    test('one business shows its own rows alone, on its own server, whatever another one there has', () {
+      final at = DateTime.utc(2031, 3, 2, 8);
+      final composition = MyReservationsComposition([
+        MyReservationsSlot.firstPage(_a, _page('inst-a', [_item('mine', at), _item('other', at, workspace: 'ws-a2')])),
+        MyReservationsSlot.firstPage(_b, _page('inst-b', [_item('far', at, workspace: 'ws-a')])),
+      ]);
+      MyReservationsSelection of(MyReservationsBusiness? business) => MyReservationsSelection(
+        composition,
+        tab: MyReservationsTab.upcoming,
+        now: at.subtract(const Duration(days: 1)),
+        business: business,
+      );
+      expect(of((source: 'inst-a', id: 'ws-a')).entries.map((e) => e.item.id), ['mine']);
+      expect(of((source: 'inst-a', id: 'ws-a')).slots.map((s) => s.installationId), ['inst-a']);
+      expect(of(null).entries.length, 3);
     });
   });
 

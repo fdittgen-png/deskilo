@@ -55,11 +55,11 @@ List<Rect> _boards(WidgetTester tester) => [
     ];
 
 /// Every node of the semantics tree that can be tapped, with its size, its
-/// place on the screen and whether it is named.
-List<({Size size, Offset center, bool named, bool scrolled})> _tappable(WidgetTester tester) {
+/// place on the screen and its name, empty where it has none.
+List<({Size size, Offset center, String name, bool scrolled})> _tappable(WidgetTester tester) {
   // ignore: deprecated_member_use
   final root = tester.binding.pipelineOwner.semanticsOwner?.rootSemanticsNode;
-  final out = <({Size size, Offset center, bool named, bool scrolled})>[];
+  final out = <({Size size, Offset center, String name, bool scrolled})>[];
   void walk(SemanticsNode node, Offset Function(Offset) toParent, {bool scrolled = false}) {
     final data = node.getSemanticsData();
     Offset toScreen(Offset at) =>
@@ -69,8 +69,10 @@ List<({Size size, Offset center, bool named, bool scrolled})> _tappable(WidgetTe
     // tab. Its width is not measured; its height still is.
     final scrollsSideways = data.hasAction(SemanticsAction.scrollLeft) ||
         data.hasAction(SemanticsAction.scrollRight);
+    // A node merged into its parent is no target of its own: the parent has its words, its act and the whole target.
     final tappable = data.hasAction(SemanticsAction.tap) &&
         !data.flagsCollection.isHidden &&
+        !node.isMergedIntoParent &&
         !node.isInvisible;
     // A switch inside its list tile is the tile's own control: the tile (the
     // named parent with the same tap) is the target a person meets.
@@ -84,9 +86,9 @@ List<({Size size, Offset center, bool named, bool scrolled})> _tappable(WidgetTe
         size: node.rect.size,
         center: toScreen(node.rect.center),
         scrolled: scrolled,
-        named: data.label.trim().isNotEmpty ||
-            data.value.trim().isNotEmpty ||
-            data.tooltip.trim().isNotEmpty,
+        name: [data.label, data.value, data.tooltip]
+            .map((words) => words.trim())
+            .firstWhere((words) => words.isNotEmpty, orElse: () => ''),
       ));
     }
     node.visitChildren((child) {
@@ -110,7 +112,7 @@ void main() {
     for (final state in screen.states.entries) {
       testWidgets('${screen.id} · ${state.key}', (tester) async {
         final semantics = tester.ensureSemantics();
-        final problems = <String, Set<String>>{};
+        final problems = <String, Set<String>>{}, small = <String>{};
         void flag(String rule, String tag) =>
             problems.putIfAbsent(rule, () => {}).add(tag);
         final scenario = state.value();
@@ -163,8 +165,9 @@ void main() {
                 if ((!node.scrolled && node.size.width < 48 - 0.5) ||
                     node.size.height < least - 0.5) {
                   flag('target under 48 dp', tag);
+                  small.add('"${node.name}" ${node.size.width.toInt()} x ${node.size.height.toInt()}');
                 }
-                if (!node.named) flag('unnamed control', tag);
+                if (node.name.isEmpty) flag('unnamed control', tag);
               }
               if (state.key == 'empty') {
                 final actions = find
@@ -238,7 +241,8 @@ void main() {
           actual,
           _known['${screen.id}|${state.key}'] ?? const <String, int>{},
           reason:
-              "record in _known: '${screen.id}|${state.key}': $actual (it only falls; a fix lowers its count)",
+              "record in _known: '${screen.id}|${state.key}': $actual (it only falls; a fix lowers its count)\n"
+              '${[...small.take(12), for (final e in problems.entries) '${e.key}: ${e.value.first}'].join('\n')}',
         );
       });
     }

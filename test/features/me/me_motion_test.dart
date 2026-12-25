@@ -57,11 +57,8 @@ void main() {
       for (final reduced in [false, true]) {
         final at = await _pump(tester, reduced: reduced);
         for (final (of, token) in [
-          (MeMotion.tapOf, MeMotion.tap),
           (MeMotion.quickOf, MeMotion.quick),
           (MeMotion.standardOf, MeMotion.standard),
-          (MeMotion.emphasisOf, MeMotion.emphasis),
-          (MeMotion.celebrateOf, MeMotion.celebrate),
         ]) {
           expect(of(at), reduced ? Duration.zero : token);
         }

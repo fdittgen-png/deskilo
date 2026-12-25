@@ -266,19 +266,23 @@ void main() {
       expect(_card('a1'), findsOneWidget);
       expect(_card('b1'), findsOneWidget);
 
-      await tester.tap(find.byKey(const ValueKey('my-reservations-business-inst-b:ws-b')));
-      await _frames(tester);
+      // the chips are one line that scrolls sideways
+      Future<void> choose(String chip) async {
+        await tester.ensureVisible(find.byKey(ValueKey(chip)));
+        await _frames(tester);
+        await tester.tap(find.byKey(ValueKey(chip)));
+        await _frames(tester);
+      }
+
+      await choose('my-reservations-business-inst-b:ws-b');
       expect(_card('a1'), findsNothing);
       expect(_card('b1'), findsOneWidget);
 
-      await tester.tap(find.byKey(const ValueKey('my-reservations-tab-cancelled')));
-      await _frames(tester);
-      await tester.tap(find.byKey(const ValueKey('my-reservations-tab-upcoming')));
-      await _frames(tester);
+      await choose('my-reservations-tab-cancelled');
+      await choose('my-reservations-tab-upcoming');
       expect(_card('a1'), findsNothing, reason: 'the chosen business survives a tab change');
 
-      await tester.tap(find.byKey(const ValueKey('my-reservations-business-all')));
-      await _frames(tester);
+      await choose('my-reservations-business-all');
       expect(_card('a1'), findsOneWidget);
     });
 

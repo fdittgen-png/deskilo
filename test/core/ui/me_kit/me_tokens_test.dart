@@ -68,11 +68,8 @@ void main() {
   testWidgets('every motion token is zero under reduced motion', (tester) async {
     late List<Duration> on, off;
     List<Duration> read(BuildContext c) => [
-      MeMotion.tapOf(c),
       MeMotion.quickOf(c),
       MeMotion.standardOf(c),
-      MeMotion.emphasisOf(c),
-      MeMotion.celebrateOf(c),
     ];
     await tester.pumpWidget(Builder(builder: (c) {
       on = read(c);
