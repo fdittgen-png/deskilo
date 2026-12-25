@@ -68,7 +68,7 @@ void main() {
             (w.key! as ValueKey<String>).value.startsWith('bank-batch-line-'),
       ),
     );
-    expect(listed, findsNWidgets(2));
+    expect(listed, findsNWidgets(3));
     expect(
       find.descendant(
         of: dialog,
@@ -107,11 +107,11 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('bank-batch-confirm')));
     await _settle(tester);
 
-    expect(find.text('1 match was confirmed'), findsOneWidget);
+    expect(find.text('2 matches were confirmed'), findsOneWidget);
     final line = find.byKey(ValueKey('bank-batch-result-${refused.id}'));
     expect(find.descendant(of: line, matching: find.textContaining('not confirmed. ')), findsOneWidget);
     final done = await _matched(bank, statement);
-    expect(done, hasLength(1));
+    expect(done, hasLength(2));
 
     final sent = <String>[];
     bank.mayMatch = (id) {
@@ -122,7 +122,7 @@ void main() {
     await _settle(tester);
     expect(sent, [refused.id]);
     expect(find.byKey(const ValueKey('bank-batch-result')), findsNothing, reason: 'nothing is left to say');
-    expect(await _matched(bank, statement), hasLength(2));
+    expect(await _matched(bank, statement), hasLength(3));
   });
 
   testWidgets('a movement whose tick is taken off is not sent', (tester) async {
@@ -135,7 +135,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('bank-batch-confirm')));
     await _settle(tester);
     final done = await _matched(bank, statement);
-    expect(done, hasLength(1));
-    expect(done.single.id, isNot(kept.id));
+    expect(done, hasLength(2));
+    expect(done.map((l) => l.id), isNot(contains(kept.id)));
   });
 }

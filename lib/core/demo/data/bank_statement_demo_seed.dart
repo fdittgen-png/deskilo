@@ -44,7 +44,8 @@ const _demoRentAndChargesCents = 222000 + 15000;
 /// BK1 (#5213) -- made-up: a customer's one transfer for three invoices, declared in Me and accepted.
 const _demoDeclaredCents = 36000;
 
-/// The demo space's last statement: two open invoices paid with their printed references (QR, RF), one transfer whose
+/// The demo space's last statement: two open invoices paid with their printed references (QR, RF), a third with its number
+/// in the text, one transfer whose
 /// payer gave neither, a reimbursement and a supplier's bill going out and that transfer coming back (#5286), the card
 /// provider's payout arriving (L6), the bank's monthly fee to set aside (L8), a customer's transfer already declared
 /// for three invoices (#5213), and the refund of a credit note going out (#5204).
@@ -97,6 +98,8 @@ FakeBankStatementRepository seedDemoBankStatements(
   final byRf = open
       .where((i) => i != byQr && scorReferenceOf(i.number) != null)
       .firstOrNull;
+  // the third sure match: its payer gave no reference and wrote the number of the invoice in the text
+  final byNumber = open.where((i) => i != byQr && i != byRf && i.currency == currency && i.number.isNotEmpty).firstOrNull;
   final lines = <BankLine>[
     if (byQr != null)
       line(1, byQr.dueCents, reference: qrr(byQr)!, payer: byQr.memberName),
@@ -108,6 +111,8 @@ FakeBankStatementRepository seedDemoBankStatements(
         payer: byRf.memberName,
       ),
     line(3, 4200, text: 'Thanks for the coffee corner', payer: 'Studio Lumen'),
+    if (byNumber != null)
+      line(15, byNumber.dueCents, text: 'Invoice ${byNumber.number}', payer: byNumber.memberName),
     line(4, -1500, text: 'Reimbursement REIMB-1', payer: 'Studio Lumen'),
     // #5136 L5 -- a transfer to a supplier for what remains of an open bill: it pays the bill from the line. #5286 --
     // the bank brings it back the same day: once the return is confirmed, the bill is due again.
@@ -181,17 +186,23 @@ FakeBankStatementRepository seedDemoBankStatements(
       'demo-savings-camt054.xml',
     )
     ..accountNames.addAll({'name:$demoBankIban': 'Postfinance', 'name:$demoSavingsIban': 'Savings'});
-  // Synthetic report source; these balances are fixture facts.
-  final reportBytes = utf8.encode(demoReconciliationStatementXml);
-  final reportDigest = sha256.convert(reportBytes).toString();
-  final reportStatement = parseBankFile(
-    reportBytes,
+  _seedReportFile(repo, demoReconciliationStatementXml, 'demo-report-camt053.xml');
+  // the next one of that account opens with 50.00 less: a statement between the two was never imported
+  _seedReportFile(repo, demoLaterStatementXml, 'demo-report-2-camt053.xml');
+  return repo;
+}
+
+/// Imports the file [xml], whose balances are fixture facts, into [repo] and keeps its original.
+void _seedReportFile(FakeBankStatementRepository repo, String xml, String name) {
+  final bytes = utf8.encode(xml);
+  final digest = sha256.convert(bytes).toString();
+  final statement = parseBankFile(
+    bytes,
     format: BankFileFormat.camt053,
     limits: const BankFileLimits(maxBytes: 100000, maxLines: 100),
   );
-  repo.originals['ws-1/$reportDigest'] = Uint8List.fromList(reportBytes);
-  repo.seedStatement(reportStatement, reportDigest, 'demo-report-camt053.xml');
-  return repo;
+  repo.originals['ws-1/$digest'] = Uint8List.fromList(bytes);
+  repo.seedStatement(statement, digest, name);
 }
 
 /// #5285 -- the current account's 2,000.00 to the savings account, two days before it arrives there.
