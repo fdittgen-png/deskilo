@@ -70,7 +70,7 @@
       }
     }
   },
-  "settingLabelPurchaseVarianceTolerance": "Bill variance tolerance",
+  "settingLabelPurchaseVarianceTolerance": "A bill may differ from its order by",
   "@settingLabelPurchaseVarianceTolerance": {
     "description": "#4968 purchase controls"
   },

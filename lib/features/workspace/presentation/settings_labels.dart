@@ -448,7 +448,7 @@ String settingOriginLabel(AppLocalizations l10n, SettingOrigin o) => switch (o) 
 /// "Between 1 and 365 days", "At least 1 day"... for a numeric definition.
 String? settingRangeLabel(AppLocalizations l10n, SettingDefinition d) {
   if (d.type != SettingType.integer && d.type != SettingType.duration) return null;
-  final unit = settingUnitLabel(l10n, d.unit);
+  final unit = settingUnitLabel(l10n, d.shownUnit);
   final min = d.min, max = d.max;
   if (min != null && max != null) return l10n.settingRange('$min', '$max', unit);
   if (min != null) return l10n.settingMinOnly('$min', unit);

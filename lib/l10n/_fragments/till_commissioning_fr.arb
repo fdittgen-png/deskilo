@@ -1,5 +1,5 @@
 {
-  "settingLabelCounterTseOutageCutoffHours": "Délai de panne TSE (heures)",
+  "settingLabelCounterTseOutageCutoffHours": "La caisse continue sans sa TSE pendant",
   "settingHintCounterTseOutageCutoffHours": "Combien de temps une caisse en Allemagne continue de vendre quand sa TSE ne répond pas, compté depuis le début de la panne. Ensuite, les nouvelles ventes attendent la TSE ou la décision motivée du propriétaire. 48 heures est une valeur par défaut du produit, pas un seuil légal : faites-la confirmer par un conseiller fiscal.",
   "tillCommissioningTitle": "Mise en service",
   "tillCommissioningCommissioned": "Mise en service faite : les preuves demandées dans ce pays sont enregistrées.",

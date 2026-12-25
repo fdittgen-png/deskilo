@@ -4,7 +4,7 @@
   "@settingGroupMessaging": {
     "description": "#2487 settings: Settings group title."
   },
-  "settingLabelMessagingEditWindowMinutes": "Message edit window",
+  "settingLabelMessagingEditWindowMinutes": "A sent message can be changed for",
   "@settingLabelMessagingEditWindowMinutes": {
     "description": "#2487 settings: Setting label."
   },

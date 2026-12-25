@@ -1,6 +1,6 @@
 {
   "@@locale": "es",
-  "settingLabelStockTagRebindGraceDays": "Días antes de reutilizar una etiqueta retirada",
+  "settingLabelStockTagRebindGraceDays": "Una etiqueta retirada se puede reutilizar después de",
   "settingHintStockTagRebindGraceDays": "Cuántos días después de retirarla puede volver a vincularse un código de etiqueta. 0 significa de inmediato. Una etiqueta vigente nunca se vincula dos veces.",
   "settingLabelStockRepeatedScan": "Un código escaneado de nuevo",
   "settingHintStockRepeatedScan": "Qué hace una hoja de mercancías cuando se escanea otra vez el mismo código: añadir uno más a la línea o preguntar la cantidad.",

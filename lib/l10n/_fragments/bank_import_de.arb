@@ -80,7 +80,7 @@
   "settingHintBankImportMaxBytes": "Eine größere Datei wird vollständig abgelehnt, bevor sie gelesen wird.",
   "settingLabelBankImportMaxLines": "Bewegungen je Kontoauszug",
   "settingHintBankImportMaxLines": "Ein Auszug mit mehr wird vollständig abgelehnt; teilen Sie ihn bei der Bank nach Zeitraum auf.",
-  "settingLabelBankMatchWindowDays": "Rechnungsfenster für eine Zahlung ohne Referenz",
+  "settingLabelBankMatchWindowDays": "Zahlung ohne Referenz: Vergleich mit Rechnungen der letzten",
   "settingHintBankMatchWindowDays": "Wie viele Tage vor einer Zahlung ihre Rechnung ausgestellt sein darf, um allein nach Betrag und Zahler vorgeschlagen zu werden. Eine Auszahlung eines Anbieters wird vorgeschlagen, wenn ihr erwarteter Tag höchstens so viele Tage von der Zahlung entfernt ist. Bestätigt wird immer von einer Person.",
   "bankCsvColumn": "Spalte {n} ({first})",
   "bankCsvHeader": "Die erste Zeile benennt die Spalten",

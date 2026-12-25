@@ -206,7 +206,7 @@ Vous exploitez une installation et une nouvelle version de l'application arrive.
 
 1. Mettez d'abord le serveur à jour : appliquez ses nouvelles migrations, puis ses fonctions. Rien ne change pour les membres : une application déjà installée continue de fonctionner, car le serveur ne fait qu'ajouter.
 2. Publiez l'application. Avant tout envoi, le train de publication lit l'installation qu'il dessert et s'arrête, en nommant les migrations manquantes, quand l'installation est en retard, refuse la nouvelle application ou ne peut pas être lue. Une fois l'application publiée, la version du serveur y indique *À jour*, et une ancienne application indique *Le serveur est plus récent que cette app — mettez l'app à jour dès que possible*.
-3. Enregistrez le jour où la nouvelle application est disponible sur chaque canal : [Profils](app:/profiles) → **Tous les espaces (opérateur de la plateforme)** → **Disponibilité des applications** → **Ajouter un justificatif**, un justificatif par canal, avec sa preuve. Les canaux comptés sont ceux promis sous **Réglages de la plateforme (valeurs par défaut)** → **Versions de l'application**.
+3. Enregistrez le jour où la nouvelle application est disponible sur chaque canal : [Profils](app:/profiles) → **Tous les espaces (opérateur de la plateforme)** → **Disponibilité des applications** → **Ajouter un justificatif**, un justificatif par canal, avec sa preuve. Les canaux comptés sont ceux promis sous **Réglages de la plateforme (valeurs par défaut)** → **Technique**.
 4. Lisez le relèvement au plus tôt dans **Disponibilité des applications** : le jour où l'application est devenue disponible sur le dernier canal promis, plus le **Délai de prise en charge des anciennes applications**. Tant qu'un canal promis n'a pas de justificatif, le numéro indique *Pas encore dû* avec les canaux qui manquent.
 5. À partir de ce jour, relevez l'application la plus ancienne acceptée par l'installation, dans une migration à part qui appelle d'abord `public.app_floor_raise_check(<numéro>)`. Avant ce jour, ou tant qu'un canal promis n'a pas de justificatif, la migration est refusée (DKY01) et rien n'en est appliqué. Une application sous le nouveau plancher affiche **Cette application doit être mise à jour** avec la façon de la mettre à jour sur sa plateforme ; rien de ce que le membre a saisi n'est perdu.
 
@@ -240,7 +240,7 @@ Vous exploitez l'installation et enregistrez depuis quand chaque application est
 - Seul le propriétaire de la plateforme lit et enregistre les justificatifs.
 - Le relèvement au plus tôt est le jour où une application de ce numéro ou d'un plus récent est devenue disponible sur le dernier canal promis, plus le délai de prise en charge.
 - Un justificatif n'est jamais modifié ni supprimé. Parmi les justificatifs d'un même numéro et d'un même canal, le jour le plus tardif compte : une correction n'avance jamais le relèvement.
-- Les canaux promis sont les réglages **Versions de l'application** sous **Réglages de la plateforme (valeurs par défaut)**. Sans canal promis, aucun jour n'est calculé et une migration qui relève le plancher est toujours refusée.
+- Les canaux promis sont les réglages **Technique** sous **Réglages de la plateforme (valeurs par défaut)**. Sans canal promis, aucun jour n'est calculé et une migration qui relève le plancher est toujours refusée.
 
 **Voir aussi:** [Publier une nouvelle version : le serveur d'abord](help:user.advanced.releases)
 

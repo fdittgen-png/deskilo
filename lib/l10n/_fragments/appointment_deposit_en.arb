@@ -7,7 +7,7 @@
   "@settingHintSessionsAppointmentHoldMinutes": {
     "description": "#3637 the hint of the hold length"
   },
-  "settingLabelSessionsAppointmentDepositPercent": "Appointments: deposit (% of the price)",
+  "settingLabelSessionsAppointmentDepositPercent": "Appointments: deposit, as a share of the price",
   "@settingLabelSessionsAppointmentDepositPercent": {
     "description": "#3637 the setting: the share of the price asked as a deposit"
   },

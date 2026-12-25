@@ -23,7 +23,7 @@
   "@settingChoiceSessionsJoinModeRequest": {
     "description": "choice of sessions.join_mode: a request is sent and decided"
   },
-  "settingLabelSessionsRequestCloseHours": "Classes: requests close before the start",
+  "settingLabelSessionsRequestCloseHours": "Classes: requests close before the start by",
   "@settingLabelSessionsRequestCloseHours": {
     "description": "label of the setting sessions.request_close_hours"
   },

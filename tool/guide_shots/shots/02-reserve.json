@@ -2,15 +2,11 @@
  "shots": [
   {
    "id": "user-reserve-hub",
-   "persona": "owner",
+   "persona": "member",
    "view": "phone",
    "fresh": true,
    "full": false,
    "steps": [
-    {
-     "click": "@demoPersonaOwner",
-     "wait": 3500
-    },
     {
      "hash": "#/reserve"
     },
@@ -54,15 +50,11 @@
   },
   {
    "id": "user-reserve-plan-levels",
-   "persona": "owner",
+   "persona": "member",
    "view": "phone",
    "fresh": true,
    "full": false,
    "steps": [
-    {
-     "click": "@demoPersonaOwner",
-     "wait": 3500
-    },
     {
      "hash": "#/reserve"
     },
@@ -99,15 +91,11 @@
   },
   {
    "id": "user-reserve-list",
-   "persona": "owner",
+   "persona": "member",
    "view": "phone",
    "fresh": true,
    "full": false,
    "steps": [
-    {
-     "click": "@demoPersonaOwner",
-     "wait": 3500
-    },
     {
      "hash": "#/reserve"
     },
@@ -138,15 +126,11 @@
   },
   {
    "id": "user-reserve-when",
-   "persona": "owner",
+   "persona": "member",
    "view": "phone",
    "fresh": true,
    "full": false,
    "steps": [
-    {
-     "click": "@demoPersonaOwner",
-     "wait": 3500
-    },
     {
      "hash": "#/reserve"
     },
@@ -196,15 +180,11 @@
   },
   {
    "id": "user-reserve-day-view",
-   "persona": "owner",
+   "persona": "member",
    "view": "phone",
    "fresh": true,
    "full": false,
    "steps": [
-    {
-     "click": "@demoPersonaOwner",
-     "wait": 3500
-    },
     {
      "hash": "#/reserve"
     },
@@ -267,15 +247,11 @@
   },
   {
    "id": "user-reserve-week-view",
-   "persona": "owner",
+   "persona": "member",
    "view": "tablet",
    "fresh": true,
    "full": false,
    "steps": [
-    {
-     "click": "@demoPersonaOwner",
-     "wait": 3500
-    },
     {
      "hash": "#/reserve"
     },
@@ -321,15 +297,11 @@
   },
   {
    "id": "user-reserve-month-view",
-   "persona": "owner",
+   "persona": "member",
    "view": "phone",
    "fresh": true,
    "full": false,
    "steps": [
-    {
-     "click": "@demoPersonaOwner",
-     "wait": 3500
-    },
     {
      "hash": "#/reserve"
     },
@@ -375,15 +347,11 @@
   },
   {
    "id": "user-reservations-booking-sheet",
-   "persona": "owner",
+   "persona": "member",
    "view": "phone",
    "fresh": true,
    "full": false,
    "steps": [
-    {
-     "click": "@demoPersonaOwner",
-     "wait": 3500
-    },
     {
      "hash": "#/reserve"
     },
@@ -424,15 +392,11 @@
   },
   {
    "id": "user-reserve-walk-up",
-   "persona": "owner",
+   "persona": "member",
    "view": "phone",
    "fresh": true,
    "full": false,
    "steps": [
-    {
-     "click": "@demoPersonaOwner",
-     "wait": 3500
-    },
     {
      "hash": "#/reserve"
     },
@@ -453,15 +417,11 @@
   },
   {
    "id": "user-reserve-check-in",
-   "persona": "owner",
+   "persona": "member",
    "view": "phone",
    "fresh": true,
    "full": false,
    "steps": [
-    {
-     "click": "@demoPersonaOwner",
-     "wait": 3500
-    },
     {
      "hash": "#/reserve"
     },
@@ -505,15 +465,11 @@
   },
   {
    "id": "user-reserve-change",
-   "persona": "owner",
+   "persona": "member",
    "view": "phone",
    "fresh": true,
    "full": false,
    "steps": [
-    {
-     "click": "@demoPersonaOwner",
-     "wait": 3500
-    },
     {
      "hash": "#/reserve"
     },
@@ -573,15 +529,11 @@
   },
   {
    "id": "user-reserve-scan",
-   "persona": "owner",
+   "persona": "member",
    "view": "phone",
    "fresh": true,
    "full": false,
    "steps": [
-    {
-     "click": "@demoPersonaOwner",
-     "wait": 3500
-    },
     {
      "hash": "#/reserve"
     },
@@ -602,19 +554,11 @@
   },
   {
    "id": "user-reserve-whole-space",
-   "persona": "owner",
+   "persona": "admin",
    "view": "phone",
    "fresh": true,
    "full": false,
    "steps": [
-    {
-     "click": "@demoPersonaOwner",
-     "wait": 3500
-    },
-    {
-     "click": "@demoPersonaMember",
-     "wait": 3500
-    },
     {
      "hash": "#/reserve"
     },
@@ -645,19 +589,11 @@
   },
   {
    "id": "user-reserve-for-someone",
-   "persona": "owner",
+   "persona": "admin",
    "view": "phone",
    "fresh": true,
    "full": false,
    "steps": [
-    {
-     "click": "@demoPersonaOwner",
-     "wait": 3500
-    },
-    {
-     "click": "@demoPersonaMember",
-     "wait": 3500
-    },
     {
      "hash": "#/reserve"
     },
@@ -711,15 +647,11 @@
   },
   {
    "id": "user-reserve-series",
-   "persona": "owner",
+   "persona": "member",
    "view": "phone",
    "fresh": true,
    "full": true,
    "steps": [
-    {
-     "click": "@demoPersonaOwner",
-     "wait": 3500
-    },
     {
      "hash": "#/reserve"
     },
@@ -798,15 +730,11 @@
   },
   {
    "id": "user-reserve-closed-days",
-   "persona": "owner",
+   "persona": "member",
    "view": "phone",
    "fresh": true,
    "full": false,
    "steps": [
-    {
-     "click": "@demoPersonaOwner",
-     "wait": 3500
-    },
     {
      "hash": "#/reserve"
     },
@@ -851,20 +779,16 @@
   },
   {
    "id": "user-reserve-calendar",
-   "persona": "owner",
+   "persona": "member",
    "view": "phone",
    "fresh": true,
    "full": false,
    "steps": [
     {
-     "click": "@demoPersonaOwner",
-     "wait": 3500
-    },
-    {
-     "hash": "#/calendar?board=mine&view=day"
+     "hash": "#/calendar?board=mine&view=day&day=2026-05-14"
     }
    ],
-   "shows": "the Calendar tab: the person's own day, with the tabs, the views and the days of the week"
+   "shows": "the Calendar tab: a day of the person with a booking, the tabs, the views and the days of the week"
   },
   {
    "id": "user-reserve-calendar-decisions",
@@ -874,26 +798,18 @@
    "full": false,
    "steps": [
     {
-     "click": "@demoPersonaOwner",
-     "wait": 3500
-    },
-    {
      "hash": "#/calendar?view=alerts"
     }
    ],
-   "shows": "a decision waiting for the member, under the Calendar's Alerts"
+   "shows": "decisions that wait for the person, under the Calendar's Alerts"
   },
   {
    "id": "user-reserve-calendar-views",
-   "persona": "owner",
+   "persona": "member",
    "view": "phone",
    "fresh": true,
    "full": false,
    "steps": [
-    {
-     "click": "@demoPersonaOwner",
-     "wait": 3500
-    },
     {
      "hash": "#/calendar?board=mine&view=month"
     }
@@ -902,88 +818,41 @@
   },
   {
    "id": "user-reserve-calendar-filters",
-   "persona": "owner",
+   "persona": "member",
    "view": "phone",
    "fresh": true,
    "full": false,
    "steps": [
     {
-     "click": "@demoPersonaOwner",
-     "wait": 3500
-    },
-    {
      "hash": "#/calendar?board=mine&view=week&mode=list"
     },
     {
      "click": "@calendarFilters",
-     "wait": 1800
+     "wait": 1800,
+     "via": [
+      "More",
+      "Plus",
+      "Mehr",
+      "Más",
+      "Altro"
+     ]
     }
    ],
    "shows": "the kinds the person's calendar can be narrowed to"
   },
   {
    "id": "user-reserve-calendar-file",
-   "persona": "owner",
+   "persona": "member",
    "view": "phone",
    "fresh": true,
    "full": false,
    "steps": [
     {
-     "click": "@demoPersonaOwner",
-     "wait": 3500
+     "hash": "#/calendar?board=mine&view=week&day=2026-05-14&mode=list"
     },
     {
-     "hash": "#/reserve"
-    },
-    {
-     "click": [
-      "13 May",
-      "13 mai",
-      "13. Mai",
-      "13 may",
-      "13 mag"
-     ]
-    },
-    {
-     "click": "14",
-     "wait": 800
-    },
-    {
-     "click": [
-      "OK",
-      "ACEPTAR",
-      "Aceptar"
-     ]
-    },
-    {
-     "click": "@gettingStartedNotNow",
-     "wait": 900
-    },
-    {
-     "click": "@helpHintDismiss",
-     "wait": 700
-    },
-    {
-     "click": [
-      "Plan",
-      "Plano",
-      "Piantina"
-     ]
-    },
-    {
-     "click": [
-      "Day",
-      "Jour",
-      "Tag",
-      "Día",
-      "Giorno",
-      "Journée",
-      "Ganzer Tag",
-      "Giornata"
-     ]
-    },
-    {
-     "click": "Bruno"
+     "click": "A3",
+     "wait": 2000
     },
     {
      "click": "@reservationCalendarFileButton",

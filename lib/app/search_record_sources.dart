@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/l10n/context_l10n.dart';
 import '../core/navigation/routes.dart';
+import '../core/text/search_match.dart';
 import '../features/money/domain/billing_customer.dart';
 import '../features/money/presentation/orders/order_text.dart' show orderTypeLabel;
 import '../features/money/presentation/quotes/quote_text.dart' show quoteCustomerNames;
