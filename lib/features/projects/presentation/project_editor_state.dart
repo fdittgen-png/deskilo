@@ -124,6 +124,9 @@ class ProjectEditorState {
   /// Who does the entry, once somebody was chosen; before that the form starts as [ProjectWorkerOffer] says.
   ProjectDoer? doer;
 
+  /// The member the server refused as no longer active: not offered again.
+  String? gone;
+
   /// Whether a member joins the team (true) or a supplier, once that was chosen.
   bool? byMember;
 
@@ -327,9 +330,8 @@ class ProjectEditorState {
   /// The member or the supplier the entry still needs, as [worker] says which of the two joins the team; empty when it needs
   /// none.
   FieldErrors _nobodyChosen(AppLocalizations l10n, ProjectWorkerOffer? worker) {
-    if (worker != null && worker.byMember) {
-      return worker.doer == null ? {ProjectField.worker: l10n.projectsChooseMember} : const {};
-    }
+    if (worker != null && worker.needed) return {ProjectField.worker: l10n.projectsChooseMember};
+    if (worker != null && worker.byMember) return const {};
     // a cost is somebody's: the person's own work has none
     final needed = kind == ProjectKind.partner || costed && (!sold || _amount(ProjectField.cost) != null);
     return supplier == null && needed ? {ProjectField.supplier: l10n.projectsChooseSupplier} : const {};

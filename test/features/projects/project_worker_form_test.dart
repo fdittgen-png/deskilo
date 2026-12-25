@@ -233,12 +233,19 @@ void main() {
 
   testWidgets('a person who left meanwhile is said under the field; somebody else is then filed', (tester) async {
     final door = FakeProjectDoor()..failures['add'] = _refused('unknown');
-    await _pump(tester, door);
+    var members = _five;
+    await _pump(tester, door, members: () async => members);
     await _time(tester);
     await _pick(tester, 'worker', 'Noah');
+    members = [_member('m-1'), _member('m-4'), _member('m-6')];
     await _tap(tester, 'project-editor-save');
     const gone = 'This person is no longer active here. Choose someone else.';
     expect(find.descendant(of: _field('worker'), matching: find.text(gone)), findsOneWidget);
+    // the members were read again: who left is not offered a second time, who came is
+    expect(_offered(tester), ['Mia', 'Lea', en.customerWithoutName]);
+    expect(_list(tester).value, isNull);
+    await _tap(tester, 'project-editor-save');
+    expect(door.callsOf('add'), hasLength(1));
 
     door.failures.clear();
     await _pick(tester, 'worker', 'Lea');

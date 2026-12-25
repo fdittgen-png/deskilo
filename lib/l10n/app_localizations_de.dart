@@ -41776,6 +41776,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsAmounts => 'Beträge ohne MwSt.';
 
   @override
+  String get projectsAssign => 'Zuweisen';
+
+  @override
+  String projectsAssignTitle(String label) {
+    return 'Wer macht „$label“?';
+  }
+
+  @override
   String get projectsBudget => 'Budget';
 
   @override
@@ -41869,6 +41877,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Tag liegt außerhalb der Projektdaten';
 
   @override
+  String projectsDoneOn(String day) {
+    return 'erledigt am $day';
+  }
+
+  @override
   String get projectsDraftUnavailable =>
       'Dieser Entwurf lässt sich nicht mehr öffnen. Suchen Sie ihn bei Ihren Rechnungen.';
 
@@ -41925,6 +41938,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String projectsEntryTitle(String kind, String label) {
     return '$kind · $label';
   }
+
+  @override
+  String get projectsEventDone => 'Dieser Termin ist bereits erledigt.';
+
+  @override
+  String get projectsEventGone => 'Dieser Termin existiert nicht mehr.';
 
   @override
   String get projectsEventLogged =>
@@ -42081,6 +42100,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsNoPlannedHours => 'keine Stunden geplant';
+
+  @override
+  String get projectsNobodyYet => 'noch niemand';
 
   @override
   String projectsOfPlanned(String planned) {
@@ -42256,6 +42278,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsWholeNumber => 'Geben Sie eine positive ganze Zahl ein';
+
+  @override
+  String projectsWorkerChanged(String name) {
+    return 'Inzwischen geändert. Wer es jetzt macht: $name. Zum Ändern speichern Sie noch einmal.';
+  }
 
   @override
   String get projectsWorkerGone =>

@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
 import '../../../core/codes/dk_code.dart';
+import '../../../core/codes/pg_code.dart';
 import '../../../core/data/server_error.dart';
 import '../../../core/failure/app_failure.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -134,6 +135,25 @@ bool projectEventChanged(Object error) => _Overtaken.by(error) == _Overtaken.eve
 /// Whether [error] refused to give an event to somebody because it was done meanwhile.
 bool projectEventDone(Object error) => switch (projectRefusalOf(error)) {
   (field: RefusedField.id, reason: 'done', digits: _, entries: _) => true,
+  _ => false,
+};
+
+/// Whether [error] says that the entry is no longer an event: it was logged as time meanwhile.
+bool projectEventLogged(Object error) => switch (projectRefusalOf(error)) {
+  (field: RefusedField.id, reason: 'not_an_event', digits: _, entries: _) => true,
+  _ => false,
+};
+
+/// Whether [error] says that the entry an action is about was taken out.
+bool projectEntryGone(Object error) => serverErrorCode(error) == PgCode.noDataFound;
+
+/// Whether [error] refused an act on an event because somebody was faster: what the app shows of it is not so any more.
+bool projectEventOvertaken(Object error) =>
+    projectEventChanged(error) || projectEventDone(error) || projectEventLogged(error) || projectEntryGone(error);
+
+/// Whether [error] refused who was to do an entry, because they are no active member any more.
+bool projectWorkerGone(Object error) => switch (projectRefusalOf(error)) {
+  (field: RefusedField.worker, reason: 'unknown', digits: _, entries: _) => true,
   _ => false,
 };
 

@@ -10,6 +10,7 @@ import '../../../core/time/business_calendar.dart';
 import '../../../core/time/workspace_calendar.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../l10n/app_localizations.dart';
+import '../application/project_refusal.dart';
 import '../domain/project.dart';
 import '../domain/project_amount.dart';
 import '../domain/project_draft.dart' show ProjectPart;
@@ -67,6 +68,15 @@ String projectProblemText(AppLocalizations l10n, ProjectFieldProblem problem, {i
 String projectFailureText(AppLocalizations l10n, Object error) => writeMayBeSaved(error)
     ? l10n.projectsNoAnswer
     : guardedFailureText(l10n, error, otherwise: l10n.projectsChangeRefused);
+
+/// What to say of an act on an event that failed with [error] because somebody was faster: it was taken out, logged as
+/// time or done. Null for any other reason.
+String? projectEventFailureText(AppLocalizations l10n, Object error) => switch (error) {
+  _ when projectEntryGone(error) => l10n.projectsEventGone,
+  _ when projectEventLogged(error) => l10n.projectsEventLogged,
+  _ when projectEventDone(error) => l10n.projectsEventDone,
+  _ => null,
+};
 
 /// [amount] with the currency of [format]. One from before with more decimals than the currency has shows them all, with
 /// the currency's code.

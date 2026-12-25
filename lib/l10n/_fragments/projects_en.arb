@@ -495,6 +495,52 @@
   "@projectsSupplyUnknown": {
     "description": "Under the field \"Kind of service\" of a project: the server does not know the choice"
   },
+  "projectsAssign": "Assign",
+  "@projectsAssign": {
+    "description": "Button on an event of a project: opens the short form that says who does it."
+  },
+  "projectsAssignTitle": "Who does {label}?",
+  "@projectsAssignTitle": {
+    "description": "Title of the short form that gives an event of a project to somebody; label is what the event is called.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Review"
+      }
+    }
+  },
+  "projectsNobodyYet": "nobody yet",
+  "@projectsNobodyYet": {
+    "description": "In the line of an event of a project that nobody does yet, after its day and its length."
+  },
+  "projectsDoneOn": "done on {day}",
+  "@projectsDoneOn": {
+    "description": "In the line of an event of a project that was done; the day arrives formatted.",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "example": "26 Dec 2026"
+      }
+    }
+  },
+  "projectsWorkerChanged": "Changed meanwhile. Who does it now: {name}. Save again to change it.",
+  "@projectsWorkerChanged": {
+    "description": "In the form that gives an event of a project to somebody, when somebody else was faster; name is who does it now, or the word for nobody.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Noah"
+      }
+    }
+  },
+  "projectsEventDone": "This event is already done.",
+  "@projectsEventDone": {
+    "description": "Shown when an event of a project is to be given to somebody and was done meanwhile."
+  },
+  "projectsEventGone": "This event no longer exists.",
+  "@projectsEventGone": {
+    "description": "Shown when somebody took an event of a project out before a change of it arrived."
+  },
   "projectsRateGone": "This rate is no longer in use. Choose another one, or the usual rate.",
   "@projectsRateGone": {
     "description": "Under the field \"VAT rate\" of a project: the chosen rate was switched off meanwhile"

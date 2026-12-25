@@ -18,10 +18,6 @@ import '../../tool/dead_code/scan.dart';
 
 /// `path::name` → why it stays, naming the issue that resolves it.
 const Map<String, String> _allowed = {
-  // The form that gives an event to somebody says it when the event was done meanwhile; it comes with the team on the
-  // project's page, and this row goes with it.
-  'lib/features/projects/application/project_refusal.dart::projectEventDone':
-      '#5407 — asked by the form that assigns an event',
   // The registry as JSON and the keys a rows block writes: the generator's own checks read them (feature_registry_sql,
   // feature_countries, feature_registry tests) while the registry moves to rows; #4396 removes them with its last table.
   'lib/features/workspace/domain/feature_registry_sql.dart::featureRegistryJson':

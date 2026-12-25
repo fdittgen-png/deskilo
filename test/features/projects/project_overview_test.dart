@@ -7,7 +7,9 @@ import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_invoice_screen.dart';
 import 'package:deskilo/features/projects/providers/project_providers.dart';
-import 'package:deskilo/features/workspace/providers/workspace_providers.dart' show memberNamesProvider;
+import 'package:deskilo/features/workspace/domain/member.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart'
+    show memberNamesProvider, workspaceMembersProvider;
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -381,6 +383,43 @@ void main() {
     expect(_key('project-names-retry'), findsNothing);
     _says(tester, ['Led by Mia']);
   });
+
+  for (final (who, several, words) in [
+    ('m-2', true, ' · Noah'),
+    (null, true, ' · nobody yet'),
+    ('m-2', false, null),
+  ]) {
+    testWidgets('the next event says who does it: ${who ?? 'nobody'}, more than one member: $several', (tester) async {
+      final door = _door(
+        entries: [
+          {...entry('e-1', 'Event', sell: null), 'worker': who, 'done_on': null},
+        ],
+        answer: _answer({
+          'next': {'id': 'e-1', 'label': 'Review', 'day': '2026-12-26', 'minutes': 60, 'worker': ?who},
+        }),
+      );
+      Member member(String id) => Member(
+        id: id,
+        workspaceId: ws,
+        userId: 'u-$id',
+        isAdmin: false,
+        isOwner: false,
+        status: MemberStatus.active,
+      );
+      await pumpProjects(
+        tester,
+        door,
+        at: _page,
+        size: _sizes['phone']!,
+        clock: _clock,
+        more: [
+          workspaceMembersProvider.overrideWith((ref) async => [member('m-1'), if (several) member('m-2')]),
+          memberNamesProvider.overrideWith((ref) async => const {'m-1': 'Mia', 'm-2': 'Noah'}),
+        ],
+      );
+      _says(tester, ['Next: Review, Dec 26, 2026, 1 h${words ?? ''}']);
+    });
+  }
 
   testWidgets('the figures are read again after a write', (tester) async {
     final door = _door();

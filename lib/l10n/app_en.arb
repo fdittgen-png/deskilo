@@ -54878,6 +54878,20 @@
   "@projectsAmounts": {
     "description": "Heading of a project's amounts: its sales by how far they are, its cost and its margin."
   },
+  "projectsAssign": "Assign",
+  "@projectsAssign": {
+    "description": "Button on an event of a project: opens the short form that says who does it."
+  },
+  "projectsAssignTitle": "Who does {label}?",
+  "@projectsAssignTitle": {
+    "description": "Title of the short form that gives an event of a project to somebody; label is what the event is called.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Review"
+      }
+    }
+  },
   "projectsBudget": "Budget",
   "@projectsBudget": {
     "description": "A figure of a project: what was done, against its budget."
@@ -55014,6 +55028,16 @@
   "@projectsDayOutside": {
     "description": "Shown under the day of a new entry that lies before the start or after the end of its project."
   },
+  "projectsDoneOn": "done on {day}",
+  "@projectsDoneOn": {
+    "description": "In the line of an event of a project that was done; the day arrives formatted.",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "example": "26 Dec 2026"
+      }
+    }
+  },
   "projectsDraftUnavailable": "This draft can no longer be opened. Look for it among your invoices.",
   "@projectsDraftUnavailable": {
     "description": "Shown when the draft of a project entry could not be opened."
@@ -55108,6 +55132,14 @@
         "type": "String"
       }
     }
+  },
+  "projectsEventDone": "This event is already done.",
+  "@projectsEventDone": {
+    "description": "Shown when an event of a project is to be given to somebody and was done meanwhile."
+  },
+  "projectsEventGone": "This event no longer exists.",
+  "@projectsEventGone": {
+    "description": "Shown when somebody took an event of a project out before a change of it arrived."
   },
   "projectsEventLogged": "This event is already logged as time.",
   "@projectsEventLogged": {
@@ -55336,6 +55368,10 @@
   "projectsNoPlannedHours": "no planned hours",
   "@projectsNoPlannedHours": {
     "description": "Under the time recorded on a project without planned hours."
+  },
+  "projectsNobodyYet": "nobody yet",
+  "@projectsNobodyYet": {
+    "description": "In the line of an event of a project that nobody does yet, after its day and its length."
   },
   "projectsOfPlanned": "of {planned} planned",
   "@projectsOfPlanned": {
@@ -55570,6 +55606,16 @@
   "projectsWholeNumber": "Enter a positive whole number",
   "@projectsWholeNumber": {
     "description": "The problem under a number that must be whole"
+  },
+  "projectsWorkerChanged": "Changed meanwhile. Who does it now: {name}. Save again to change it.",
+  "@projectsWorkerChanged": {
+    "description": "In the form that gives an event of a project to somebody, when somebody else was faster; name is who does it now, or the word for nobody.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Noah"
+      }
+    }
   },
   "projectsWorkerGone": "This person is no longer active here. Choose someone else.",
   "@projectsWorkerGone": {

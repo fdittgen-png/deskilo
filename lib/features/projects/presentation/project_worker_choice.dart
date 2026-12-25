@@ -57,14 +57,23 @@ class ProjectWorkerOffer {
   /// to choose.
   bool get shown => switch (_editor.kind) {
     ProjectKind.partner => byMember,
-    ProjectKind.event => _choice,
+    // a form of this kind on an event that stands asks nothing else
+    ProjectKind.event => _choice || _editor.request.event != null,
     ProjectKind.time => _editor.supplier == null && (_choice || _somebodyElses),
     _ => false,
   };
 
   /// Who does it, as the form shows it: the one chosen, else who the event names, else the person who uses the app.
-  /// Null when the form does not ask or shows nobody chosen; the server's own rule holds then.
-  ProjectDoer? get doer => shown ? _editor.doer ?? _start : null;
+  /// Null when the form does not ask or shows nobody chosen; the server's own rule holds then. Null too for the one the
+  /// server said has left: somebody else is to be chosen.
+  ProjectDoer? get doer {
+    final doer = shown ? _editor.doer ?? _start : null;
+    return doer?.member != null && doer?.member == _editor.gone ? null : doer;
+  }
+
+  /// Whether the form cannot be filed before somebody is chosen: a member who joins the team, and somebody else in the
+  /// place of one who has left.
+  bool get needed => shown && doer == null && (byMember || _editor.gone != null);
 
   /// Who is chosen before anybody chose; nobody on the team.
   ProjectDoer? get _start => _editor.kind == ProjectKind.partner
@@ -75,7 +84,8 @@ class ProjectWorkerOffer {
         };
 
   /// Who is offered: the person who uses the app, then who is on the project already, then the others in their order. An
-  /// event may be nobody's. Who the event names, and who was chosen, stay offered after they left.
+  /// event may be nobody's. Who the event names, and who was chosen, stay offered after they left, until the server
+  /// refuses them.
   List<ProjectDoer> get offered {
     final active = {for (final m in projectWorkers(read.value)) m.id};
     return [
@@ -85,7 +95,7 @@ class ProjectWorkerOffer {
         ?_editor.request.event?.worker,
         ?_editor.doer?.member,
       })
-        (member: id),
+        if (id != _editor.gone) (member: id),
       if (_editor.kind == ProjectKind.event) (member: null),
     ];
   }
