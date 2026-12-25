@@ -8058,6 +8058,7 @@ const List<String> uiKeyPatterns = [
   'directory-view-{}',
   'directory-view-{}/{}',
   'directory-wa-{}',
+  'discovery-kind-{}',
   'document-audience-{}',
   'document-delivery-mode-{}',
   'document-language-option-{}',
