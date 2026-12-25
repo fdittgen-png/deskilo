@@ -1,0 +1,247 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Bringing a file through the server: what is sent, what is read, and each refusal as its typed form.
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:deskilo/features/take_on/data/supabase_take_on_repository.dart';
+import 'package:deskilo/features/take_on/domain/take_on_batch.dart';
+import 'package:deskilo/features/take_on/domain/take_on_failure.dart';
+import 'package:deskilo/features/take_on/domain/take_on_file.dart';
+import 'package:deskilo/features/take_on/domain/take_on_kind.dart';
+import 'package:deskilo/features/take_on/domain/take_on_repository.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../helpers/content_range.dart';
+
+const _file = TakeOnFile(
+  kind: TakeOnKind.items,
+  name: 'items.xlsx',
+  sha256: 'abc',
+  lines: [
+    TakeOnLine(3, {'key': 'A1', 'name': 'Chair'}),
+  ],
+);
+
+const _answer = {
+  'batch_id': 'b',
+  'kind': 'items',
+  'file_name': 'items.xlsx',
+  'state': 'applying',
+  'counts': {'rows': 9, 'accepted': 5, 'refused': 1, 'known': 1},
+  'left': 2,
+  'to_write': 3,
+  'written': 2,
+  'replayed': true,
+};
+
+/// The sources of every function of the server that takes a file on.
+final _sql = {
+  for (final file in Directory('supabase/schema/functions').listSync().whereType<File>())
+    if (file.uri.pathSegments.last.startsWith('take_on_')) file.uri.pathSegments.last: file.readAsStringSync(),
+};
+
+/// The parameters of the function [name], as the server declares them.
+Set<String> _parameters(String name) {
+  final head = RegExp(r'FUNCTION public\.\w+\((.*?)\)\n', dotAll: true).firstMatch(_sql['$name.sql']!)!.group(1)!;
+  return {for (final m in RegExp(r'(?:^|, )(p_\w+) ').allMatches(head)) m.group(1)!};
+}
+
+void main() {
+  late List<http.Request> sent;
+
+  /// The repository against a server that answers [body] with [status].
+  SupabaseTakeOnRepository answering(Object? body, {int status = 200, Map<String, String> headers = const {}}) {
+    sent = [];
+    final client = SupabaseClient(
+      'http://localhost:54321',
+      'anon',
+      httpClient: MockClient((request) async {
+        sent.add(request);
+        return http.Response(
+          jsonEncode(body),
+          status,
+          request: request,
+          headers: {'content-type': 'application/json', ...headers},
+        );
+      }),
+    );
+    addTearDown(client.dispose);
+    return SupabaseTakeOnRepository(client);
+  }
+
+  /// What a call meets when the server refuses it with [code] and [detail].
+  Future<Object> refusal(String code, [Object? detail]) async {
+    final body = {
+      'code': code,
+      'message': 'words',
+      'details': detail == null ? null : jsonEncode(detail),
+      'hint': null,
+    };
+    try {
+      await answering(body, status: 400).check('ws', 'b');
+    } on TakeOnFailure catch (failure) {
+      return failure;
+    }
+    return 'nothing';
+  }
+
+  test('each call sends exactly the parameters of its function', () async {
+    final repository = answering(_answer);
+    await repository.stage('ws', _file, requestId: 'r');
+    await repository.check('ws', 'b');
+    await repository.apply('ws', 'b');
+    expect(
+      [for (final request in sent) request.url.pathSegments.last],
+      ['take_on_stage_v1', 'take_on_check_v1', 'take_on_apply_v1'],
+    );
+    for (final request in sent) {
+      final body = (jsonDecode(request.body) as Map).cast<String, Object?>();
+      expect(body.keys.toSet(), _parameters(request.url.pathSegments.last), reason: request.url.path);
+    }
+    expect(jsonDecode(sent.first.body), {
+      'p_workspace': 'ws',
+      'p_request_id': 'r',
+      'p_kind': 'items',
+      'p_file_name': 'items.xlsx',
+      'p_sha256': 'abc',
+      'p_rows': [
+        {'line': '3', 'key': 'A1', 'name': 'Chair'},
+      ],
+    });
+  });
+
+  test('reads where the server stands', () async {
+    final now = await answering(_answer).check('ws', 'b');
+    expect(
+      (now.batchId, now.kind, now.fileName, now.state),
+      ('b', TakeOnKind.items, 'items.xlsx', TakeOnState.applying),
+    );
+    expect(now.counts, const TakeOnCounts(rows: 9, accepted: 5, refused: 1, known: 1));
+    expect((now.left, now.toWrite, now.written, now.replayed), (2, 3, 2, true));
+    final newer = await answering({..._answer, 'kind': 'machines', 'state': 'resting'}).check('ws', 'b');
+    expect((newer.kind, newer.state), (null, TakeOnState.unknown));
+  });
+
+  test('the states and the verdicts are the ones of the server', () {
+    final migrations = [
+      for (final name in ['1380_take_on', '1381_take_on_undo'])
+        File('supabase/migrations/$name.sql').readAsStringSync(),
+    ].join();
+    Set<String> of(String column) => {
+      for (final m in RegExp('$column in \\(([^)]*)\\)\\)').allMatches(migrations))
+        for (final word in RegExp("'(\\w+)'").allMatches(m.group(1)!)) word.group(1)!,
+    };
+    expect({for (final s in TakeOnState.values) s.name}, {...of('state'), 'unknown'});
+    expect({for (final v in TakeOnVerdict.values) v.name}, {...of('verdict'), 'unknown'});
+  });
+
+  test('every refusal of a whole call has its typed form', () async {
+    // what the functions behind stage, check and apply say about the call itself, never about a value of a line
+    final named = <(String, String)>{
+      for (final source in _sql.entries)
+        if (source.key != 'take_on_undo_v1.sql')
+          for (final m in RegExp(r'"field": "(\w+)", "reason": "(\w+)"').allMatches(source.value)) (m[1]!, m[2]!),
+      for (final source in _sql.values)
+        for (final m in RegExp(r"'field', '(\w+)', 'reason', '(\w+)'").allMatches(source)) (m[1]!, m[2]!),
+    }.where((r) => const {'kind', 'rows', 'sha256', 'file_name', 'batch'}.contains(r.$1)).toSet();
+    expect({for (final r in TakeOnRefusal.values) (r.field, r.reason)}, named);
+    for (final why in TakeOnRefusal.values) {
+      final failure = await refusal('DKG11', {'field': why.field, 'reason': why.reason});
+      expect(failure, isA<TakeOnRefused>().having((f) => f.why, 'why', why));
+    }
+  });
+
+  test('a refusal carries what the server named beside it', () async {
+    final columns = await refusal('DKG11', {
+      'field': 'rows',
+      'reason': 'unknown_columns',
+      'columns': ['colour', 'size'],
+    });
+    expect((columns as TakeOnRefused).columns, ['colour', 'size']);
+    final many = await refusal('DKG11', {'field': 'rows', 'reason': 'too_many', 'rows': 12000, 'max': 10000});
+    expect(((many as TakeOnRefused).rows, many.max), (12000, 10000));
+    final line = await refusal('DKG11', {'field': 'rows', 'reason': 'malformed', 'line': 4});
+    expect((line as TakeOnRefused).line, 4);
+  });
+
+  test('no right, no connection and anything else are told apart', () async {
+    expect(await refusal('DKN01'), isA<TakeOnNotAllowed>());
+    expect(await refusal('42501'), isA<TakeOnNotAllowed>());
+    expect(await refusal('57014'), isA<TakeOnNotReached>());
+    expect(await refusal('DKG30'), isA<TakeOnFailed>());
+    expect(await refusal('DKG11', {'field': 'moon', 'reason': 'full'}), isA<TakeOnFailed>());
+    expect(await refusal('DKG11'), isA<TakeOnFailed>());
+    final client = SupabaseClient(
+      'http://localhost:54321',
+      'anon',
+      httpClient: MockClient((_) async => throw const SocketException('gone')),
+    );
+    addTearDown(client.dispose);
+    await expectLater(SupabaseTakeOnRepository(client).check('ws', 'b'), throwsA(isA<TakeOnNotReached>()));
+    await expectLater(answering('no object').check('ws', 'b'), throwsA(isA<TakeOnFailed>()));
+  });
+
+  test('reads the files of a business, the newest first', () async {
+    final repository = answering([
+      {
+        'id': 'b',
+        'kind': 'stock',
+        'file_name': 's.csv',
+        'state': 'undone',
+        'counts': <String, Object?>{},
+        'brought_at': '2026-12-20T08:00:00Z',
+        'emptied_at': null,
+      },
+    ], headers: contentRange(1));
+    final batch = (await repository.batches('ws')).single;
+    expect(
+      (batch.kind, batch.state, batch.counts.rows, batch.emptiedAt),
+      (TakeOnKind.stock, TakeOnState.undone, 0, null),
+    );
+    final asked = sent.first.url.queryParameters;
+    expect((asked['workspace_id'], asked['order']), ('eq.ws', 'brought_at.desc.nullslast,id.asc.nullslast'));
+  });
+
+  test('reads the lines page by page and by filter', () async {
+    Map<String, Object?> row(int line) => {
+      'line': line,
+      'key': 'K$line',
+      'data': line == 2 ? null : {'key': 'K$line', 'name': 'Chair'},
+      'verdict': line == 4 ? null : 'refused',
+      'refusal': line == 4
+          ? null
+          : {'code': 'DKG11', 'field': 'key', 'reason': 'repeated', 'line': 1, 'message': 'words'},
+      'remarks': [
+        {'alike': 'name', 'record_id': 'r'},
+      ],
+      'record_id': null,
+      'applied_at': null,
+    };
+    final repository = answering([row(2), row(3), row(4)]);
+    final page = await repository.lines('ws', 'b', filter: TakeOnFilter.remarked, after: 1, limit: 2);
+    expect((page.rows.length, page.more), (2, true));
+    expect([for (final row in page.rows) row.values], [
+      null,
+      {'key': 'K3', 'name': 'Chair'},
+    ]);
+    expect((page.rows.first.refusal!.reason, page.rows.first.refusal!.otherLine), ('repeated', 1));
+    expect(page.rows.first.remarks.single, (alike: TakeOnAlike.name, recordId: 'r'));
+    final asked = sent.single.url.queryParameters;
+    expect(
+      (asked['workspace_id'], asked['batch_id'], asked['line'], asked['remarks'], asked['limit']),
+      ('eq.ws', 'eq.b', 'gt.1', 'neq.[]', '3'),
+    );
+
+    final all = answering([row(4)], headers: contentRange(1));
+    expect((await all.allLines('ws', 'b', filter: TakeOnFilter.known)).single.verdict, null);
+    expect(sent.first.url.queryParameters['verdict'], 'eq.known');
+  });
+
+  test('the key of a line of stock is written as the server writes it', () {
+    expect(_sql['take_on_rows_store.sql'], contains('jsonb_build_array(left(name, 100), left(place, 500))::text'));
+    expect(TakeOnRow.stockKey('A "1"', 'MAIN'), r'["A \"1\"", "MAIN"]');
+  });
+}
