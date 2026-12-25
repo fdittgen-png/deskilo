@@ -14,70 +14,22 @@ import 'purchase_commands.dart';
 /// settled, it is not over what is left of the movement or in another currency, or it is not the bill the person saw.
 enum BillPaidStop { waits, held, otherAmount, otherCurrency, changed }
 
-/// A supplier's bill as the person had it before them when they said that it is right.
+/// A supplier's bill as the person had it before them when they said that it is right. Every save of a draft is a revision
+/// of its own; the sending, the approval and the order it charges leave the revision as it is, so a bill our own steps
+/// moved on is still the same.
 @immutable
 class BillAsSeen {
-  const BillAsSeen._({
-    required this.purchaseId,
-    required this.revision,
-    required this.supplierId,
-    required this.grossCents,
-    required this.currency,
-    required this.reference,
-    required this.date,
-  });
-
   /// The bill as a page showed it.
-  factory BillAsSeen.read(PurchaseDetail bill) => BillAsSeen._(
-    purchaseId: bill.summary.id,
-    revision: bill.revision,
-    supplierId: bill.summary.supplierId,
-    grossCents: bill.summary.grossCents,
-    currency: bill.summary.currency,
-    reference: bill.summary.reference,
-    date: bill.summary.originalDate,
-  );
+  BillAsSeen.read(PurchaseDetail bill) : purchaseId = bill.summary.id, revision = bill.revision;
 
   /// The bill the person typed, just saved as [purchaseId].
-  factory BillAsSeen.entered(String purchaseId, PurchaseBillDraft draft) => BillAsSeen._(
-    purchaseId: purchaseId,
-    revision: null,
-    supplierId: draft.supplierId,
-    grossCents: draft.lines.fold(0, (sum, l) => sum + l.grossCents),
-    currency: draft.currency ?? '',
-    reference: draft.reference,
-    date: draft.originalDate,
-  );
+  BillAsSeen.entered(this.purchaseId, PurchaseBillDraft draft) : revision = draft.savedRevision;
 
   final String purchaseId;
+  final int revision;
 
-  /// Null for a bill just typed: its save answers with the id alone.
-  final int? revision;
-  final String? supplierId;
-  final int grossCents;
-
-  /// Empty for the business's own.
-  final String currency;
-  final String reference;
-  final DateTime? date;
-
-  /// Whether [bill] is still this one, in a business whose own currency is [ownCurrency]. Neither the sending nor the
-  /// approval of a bill changes its revision, so a bill our own steps moved on is still the same.
-  bool isStill(PurchaseDetail bill, {required String ownCurrency}) {
-    final now = BillAsSeen.read(bill);
-    return (revision == null || revision == now.revision) &&
-        supplierId == now.supplierId &&
-        grossCents == now.grossCents &&
-        currencyOr(ownCurrency) == now.currencyOr(ownCurrency) &&
-        reference.trim() == now.reference.trim() &&
-        _sameDay(date, now.date);
-  }
-
-  /// The currency of the bill, [own] when it names none.
-  String currencyOr(String own) => (currency.isEmpty ? own : currency).toUpperCase();
-
-  /// Whether [a] and [b] are the same day of the calendar, or both unknown.
-  static bool _sameDay(DateTime? a, DateTime? b) => a?.year == b?.year && a?.month == b?.month && a?.day == b?.day;
+  /// Whether [bill] is still this one: nobody saved another supplier, line, tax, category or day on it.
+  bool isStill(PurchaseDetail bill) => bill.summary.id == purchaseId && bill.revision == revision;
 }
 
 /// The three steps of one bill and one movement. Each step starts from what the server says now, so a repeat goes on where
@@ -108,6 +60,9 @@ class BankBillPaid {
   /// One id per step and revision: the same step sent again is done once.
   final _ids = <String, String>{};
 
+  /// The bill the person said is right; null before the first run and once it was changed.
+  BillAsSeen? _right;
+
   /// Whether the bill is approved, as far as an answer said so.
   bool approved = false;
 
@@ -122,21 +77,21 @@ class BankBillPaid {
 
   String _id(String step) => _ids.putIfAbsent(step, newRequestId);
 
-  /// Does what is left to do for the bill as the person saw it, [seen], and the movement [line], in a business whose own
-  /// currency is [ownCurrency]. Answers where the movement stands, or null when it was not matched: [stop] says why. A
-  /// refusal propagates.
-  Future<BankLineStatus?> run(BillAsSeen seen, {required StoredBankLine line, required String ownCurrency}) async {
+  /// Does what is left to do for the bill as the person has it before them, [shown], and the movement [line], in a business
+  /// whose own currency is [ownCurrency]. A repeat stays with the bill of the first run until that one was changed. Answers
+  /// where the movement stands, or null when it was not matched: [stop] says why. A refusal propagates.
+  Future<BankLineStatus?> run(BillAsSeen shown, {required StoredBankLine line, required String ownCurrency}) async {
     stop = null;
+    final right = _right ??= shown;
     var bill = await readBill();
-    if (!seen.isStill(bill, ownCurrency: ownCurrency)) return _stopped(BillPaidStop.changed);
-    // from here on the bill just typed is held to its revision too
-    final right = BillAsSeen.read(bill);
-    if (right.currencyOr(ownCurrency) != line.currency.toUpperCase()) return _stopped(BillPaidStop.otherCurrency);
-    if (bill.summary.state != PurchaseState.approved && right.grossCents != line.leftCents) return _stopped(BillPaidStop.otherAmount);
+    if (!right.isStill(bill)) return _changed();
+    final (:currency, :cents) = (currency: bill.summary.currency, cents: bill.summary.grossCents);
+    if ((currency.isEmpty ? ownCurrency : currency) != line.currency) return _stopped(BillPaidStop.otherCurrency);
+    if (bill.summary.state != PurchaseState.approved && cents != line.leftCents) return _stopped(BillPaidStop.otherAmount);
     if (bill.summary.state == PurchaseState.draft) {
       await purchases.submit(workspaceId, bill, _id('submit:${bill.revision}'));
       bill = await readBill();
-      if (!right.isStill(bill, ownCurrency: ownCurrency)) return _stopped(BillPaidStop.changed);
+      if (!right.isStill(bill)) return _changed();
     }
     if (bill.summary.state == PurchaseState.pending) {
       final may = await decisions.decision(workspaceId, purchaseId);
@@ -183,6 +138,12 @@ class BankBillPaid {
   BankLineStatus? _stopped(BillPaidStop why) {
     stop = why;
     return null;
+  }
+
+  /// Ends the run because the bill is not the one the person saw: the next run is about the bill shown then.
+  BankLineStatus? _changed() {
+    _right = null;
+    return _stopped(BillPaidStop.changed);
   }
 
   /// Ends the run because the bill waits for [people].

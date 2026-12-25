@@ -32,14 +32,53 @@ class PaidBillPurchases extends FakePurchaseRepository {
   /// Somebody else changes the bill right after it was sent for approval.
   bool changeOnceSent = false;
 
+  /// Somebody else changes the tax of the bill right after the form saved it.
+  bool changeOnceSaved = false;
+
+  /// The first sending for approval does not reach the server.
+  bool refuseSending = false;
+
+  @override
+  Future<String> saveDraft(String workspaceId, String requestId, PurchaseDraft draft) async {
+    final id = await super.saveDraft(workspaceId, requestId, draft);
+    if (changeOnceSaved) {
+      changeOnceSaved = false;
+      await changeTax();
+    }
+    return id;
+  }
+
   @override
   Future<PurchaseState> submitBill(String workspaceId, String purchaseId, int revision, String requestId) async {
+    if (refuseSending) {
+      refuseSending = false;
+      throw TimeoutException('not sent');
+    }
     final state = await super.submitBill(workspaceId, purchaseId, revision, requestId);
     if (changeOnceSent) {
       changeOnceSent = false;
       changeSupplier();
     }
     return state;
+  }
+
+  /// Somebody else saves the only bill with another tax on its line; the supplier, the total, the number and the date stay.
+  Future<void> changeTax() {
+    final d = held.single;
+    return super.saveDraft(
+      'ws',
+      'other-tax',
+      oneLineBill(
+        grossCents: d.summary.grossCents,
+        taxCents: 0,
+        purchaseId: d.summary.id,
+        expectedRevision: d.revision,
+        supplierId: d.summary.supplierId,
+        reference: d.summary.reference,
+        originalDate: d.summary.originalDate,
+        dueOn: d.dueOn,
+      ),
+    );
   }
 
   /// Somebody else puts another supplier on the only bill; its total, its number and its date stay.

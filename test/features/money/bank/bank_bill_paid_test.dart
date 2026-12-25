@@ -118,6 +118,32 @@ void main() {
     expect(business.purchases.approvals, 1);
   });
 
+  testWidgets('from the form: another tax on the bill just saved, with the same total, and nothing is approved', (tester) async {
+    final business = PaidBillBusiness()..purchases.changeOnceSaved = true;
+    await business.open(tester);
+    await _fill(tester, business);
+    await tapBill(tester, 'purchase-right-and-paid');
+    expect(find.text('The bill was changed meanwhile. Look at it again.'), findsOneWidget);
+    expect(business.purchases.documents.single.summary.state, PurchaseState.draft);
+    expect((await business.line()).status, BankLineStatus.open);
+  });
+
+  testWidgets('from the form: another tax between a first try that failed and the next, and nothing is approved', (tester) async {
+    final business = PaidBillBusiness()..purchases.refuseSending = true;
+    await business.open(tester);
+    await _fill(tester, business);
+    await tapBill(tester, 'purchase-right-and-paid');
+    expect(find.byKey(const ValueKey('bank-review-problem')), findsOneWidget);
+    await business.purchases.changeTax();
+    await tapBill(tester, 'bank-bill-paid');
+    expect(find.text('The bill was changed meanwhile. Look at it again.'), findsOneWidget);
+    expect(business.purchases.documents.single.summary.state, PurchaseState.draft);
+    // the next press is about the bill as it is now
+    await tapBill(tester, 'bank-bill-paid');
+    expect((await business.line()).status, BankLineStatus.reconciled);
+    expect(business.purchases.approvals, 1);
+  });
+
   testWidgets('a bill changed between its sending and its approval is not approved', (tester) async {
     final business = PaidBillBusiness()..purchases.changeOnceSent = true;
     await business.open(tester);
@@ -146,8 +172,7 @@ void main() {
       await tapBill(tester, 'purchase-right-and-paid');
       await tester.ensureVisible(billField('bank-bill-paid'));
       expect(tester.takeException(), isNull);
-      final press = tester.getRect(billField('bank-bill-paid'));
-      expect((press.left >= 0, press.right <= width), (true, true));
+      final press = tester.getRect(billField('bank-bill-paid'));      expect((press.left >= 0, press.right <= width), (true, true));
     });
   }
 }

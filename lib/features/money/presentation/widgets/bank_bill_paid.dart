@@ -63,8 +63,8 @@ class _BankBillPaidPressState extends ConsumerState<BankBillPaidPress> with Bank
     readLine: () async => (await page.readAgain()).items.where((i) => i.line.id == widget.line.id).firstOrNull?.line,
   );
 
-  /// The bill the person said is right; kept over a retry, and null until they press or once it was changed meanwhile.
-  late BillAsSeen? _seen = widget.entered;
+  /// The bill beside the button at the last press, or the one just typed; null before.
+  late BillAsSeen? _shown = widget.entered;
 
   @override
   BankReviewPage get page => widget.page;
@@ -75,22 +75,19 @@ class _BankBillPaidPressState extends ConsumerState<BankBillPaidPress> with Bank
     if (widget.entered != null) WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? unawaited(send()) : null);
   }
 
-  /// Sends the steps for [shown], the bill beside the button. A retry stays with the bill of the first press.
-  Future<void> _press(PurchaseDetail? shown) async {
-    if (shown != null) _seen ??= BillAsSeen.read(shown);
+  /// Sends the steps for [bill], the one beside the button.
+  Future<void> _press(PurchaseDetail? bill) async {
+    if (bill != null) _shown = BillAsSeen.read(bill);
     await send();
   }
 
   @override
   Future<BankLineStatus?> book() async {
-    final seen = _seen;
-    if (seen == null) return null;
+    final shown = _shown;
+    if (shown == null) return null;
     final saves = SavedTables(ref, const ['purchase_documents']);
     try {
-      final status = await _steps.run(seen, line: widget.line, ownCurrency: appFormatOf(context).currencyCode);
-      // the next press is about the bill as the page shows it then
-      if (_steps.stop == BillPaidStop.changed) _seen = null;
-      return status;
+      return await _steps.run(shown, line: widget.line, ownCurrency: appFormatOf(context).currencyCode);
     } finally {
       // the pages of the bill show what was done, also when the match is still missing
       unawaited(saves.readAgain());

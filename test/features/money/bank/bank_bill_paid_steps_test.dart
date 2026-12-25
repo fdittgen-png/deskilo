@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The steps of "The bill is right and paid" without a page: what stops them before anything is sent.
+import 'dart:async';
+
 import 'package:deskilo/features/money/application/bank_bill_paid.dart';
 import 'package:deskilo/features/money/application/bank_import_commands.dart';
 import 'package:deskilo/features/money/application/purchase_commands.dart';
@@ -76,5 +78,31 @@ void main() {
     final steps = _steps(business, id);
     await steps.run(shown, line: await business.line(), ownCurrency: 'EUR');
     expect((steps.stop, stateOf(business)), (BillPaidStop.changed, PurchaseState.draft));
+  });
+
+  test('a repeat stays with the bill of the first run: one changed in between is not sent, the run after it is', () async {
+    final business = PaidBillBusiness()..purchases.refuseSending = true;
+    await business.importMovement();
+    final (id, draft) = await typed(business);
+    final steps = _steps(business, id);
+    final line = await business.line();
+    await expectLater(steps.run(BillAsSeen.entered(id, draft), line: line, ownCurrency: 'EUR'), throwsA(isA<TimeoutException>()));
+    await business.purchases.changeTax();
+    final now = BillAsSeen.read(await business.purchases.fetchDetail('ws', id));
+    await steps.run(now, line: line, ownCurrency: 'EUR');
+    expect((steps.stop, stateOf(business)), (BillPaidStop.changed, PurchaseState.draft));
+    expect(await steps.run(now, line: line, ownCurrency: 'EUR'), BankLineStatus.reconciled);
+  });
+
+  test('a draft saved again is bound to its next revision', () async {
+    final business = PaidBillBusiness();
+    await business.importMovement();
+    final (id, _) = await typed(business);
+    final again = oneLineBill(
+      grossCents: 79343, supplierId: 's-1', reference: 'AN-8', originalDate: DateTime(2026, 11, 3), purchaseId: id, expectedRevision: 1,
+    );
+    await business.purchases.saveDraft('ws', 'save-2', again);
+    final status = await _steps(business, id).run(BillAsSeen.entered(id, again), line: await business.line(), ownCurrency: 'EUR');
+    expect(status, BankLineStatus.reconciled);
   });
 }
