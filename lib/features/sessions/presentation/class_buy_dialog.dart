@@ -24,9 +24,11 @@ import '../../money/domain/late_deposits.dart' show LateDepositState;
 import '../../money/domain/withdrawal_notices.dart' show WithdrawalTerms;
 import '../../money/presentation/widgets/withdrawal_words.dart';
 import '../../profile/domain/personal_info.dart';
+import '../domain/passes_by_activity.dart';
 import '../providers/class_directory_provider.dart';
 import 'class_booked_dialog.dart' show classBookedWords;
 import 'class_buyer_form.dart';
+import 'widgets/pass_group_heading.dart';
 
 /// The purchase of a place in [row], over [directory]. Pops a [ClassBuyOutcome] once the class is booked directly, and
 /// nothing otherwise: a held place is shown here until the person pays it ([onPay], which takes them to their invoices)
@@ -39,6 +41,7 @@ class ClassBuyDialog extends StatefulWidget {
     required this.format,
     required this.now,
     required this.onPay,
+    this.grouped,
   });
 
   final ClassDirectory directory;
@@ -50,6 +53,10 @@ class ClassBuyDialog extends StatefulWidget {
 
   /// Takes the person to the invoice of [purchase], to pay it through the payment path.
   final void Function(ClassPurchase purchase) onPay;
+
+  /// The passes on offer under the activity each is for; null where the activities of the business are not known, as in
+  /// the directory: the passes then stand in one list.
+  final List<PassGroup<ClassPassOption>> Function(List<ClassPassOption> passes)? grouped;
 
   @override
   State<ClassBuyDialog> createState() => _ClassBuyDialogState();
@@ -227,15 +234,7 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
       else ...[
         const SizedBox(height: AppSpacing.sm),
         Text(l.classBuyPass, style: Theme.of(context).textTheme.labelLarge),
-        Wrap(spacing: AppSpacing.sm, children: [
-          for (final p in offer.products)
-            ChoiceChip(
-              key: ValueKey('class-buy-pass-${p.id}'),
-              label: Text('${p.name} · ${format.money(p.priceMinor, currency: p.currency)}'),
-              selected: p.id == chosen?.id,
-              onSelected: busy || unanswered ? null : (_) => setState(() => this.chosen = p.id),
-            ),
-        ]),
+        ...passes(offer.products, chosen),
         if (chosen != null) spoken(l.classBuyTotal(format.money(chosen.priceMinor, currency: chosen.currency)), 'class-buy-total'),
         Text(l.classBuyCancelPolicy(offer.cancelHours)),
         ...withdrawal(chosen),
@@ -246,6 +245,25 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
             key: ValueKey('class-buy-late-${late.id}')),
     ];
   }
+
+  /// The passes [offered] to choose from, [chosen] marked, under the activity each is for where that is known.
+  List<Widget> passes(List<ClassPassOption> offered, ClassPassOption? chosen) => [
+    for (final group in widget.grouped?.call(offered) ?? [PassGroup(PassHeading.none, offered)]) ...[
+      if (passGroupTitle(context.l10n, group) case final title?) ...[
+        const SizedBox(height: AppSpacing.sm),
+        PassGroupHeading(title),
+      ],
+      Wrap(spacing: AppSpacing.sm, children: [
+        for (final p in group.passes)
+          ChoiceChip(
+            key: ValueKey('class-buy-pass-${p.id}'),
+            label: Text('${p.name} · ${widget.format.money(p.priceMinor, currency: p.currency)}'),
+            selected: p.id == chosen?.id,
+            onSelected: busy || unanswered ? null : (_) => setState(() => this.chosen = p.id),
+          ),
+      ]),
+    ],
+  ];
 
   /// Until when a withdrawal notice could be sent for [chosen], or that none can or no period is recorded; nothing where
   /// the server says nothing.

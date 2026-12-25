@@ -55,6 +55,49 @@ void main() {
     expect(find.text('Required'), findsNothing);
   });
 
+  testWidgets('a heading stands over its choices in the menu, cannot be chosen, and is not in the closed field', (
+    tester,
+  ) async {
+    String? chosen;
+    await tester.pumpWidget(
+      _host(
+        StatefulBuilder(
+          builder: (context, setState) => AppDropdownField<String>(
+            key: const ValueKey('pick'),
+            label: 'Pass',
+            value: chosen,
+            items: const [('a', 'Morning ten'), ('b', 'Evening ten'), ('c', 'French ten')],
+            headingBefore: (v) => switch (v) {
+              'a' => const Text('Yoga'),
+              'c' => const Text('Languages'),
+              _ => null,
+            },
+            onChanged: (v) => setState(() => chosen = v),
+          ),
+        ),
+      ),
+    );
+    // the menu opens and closes with a motion each time
+    Future<void> tap(Finder target) async {
+      await tester.tap(target);
+      await tester.pumpAndSettle();
+    }
+
+    final field = find.byKey(const ValueKey('pick'));
+    await tap(field);
+    expect(find.text('Yoga'), findsOneWidget);
+    await tap(find.text('Languages'));
+    expect(chosen, isNull);
+    await tap(find.text('French ten').last);
+    expect(chosen, 'c');
+    expect(find.text('French ten').hitTestable(), findsOneWidget, reason: 'the closed field names the choice made');
+    expect(find.text('Languages'), findsNothing);
+    await tap(field);
+    await tap(find.text('Evening ten').last);
+    expect(chosen, 'b');
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('the compact picker answers a new choice once and never the current one', (tester) async {
     final answers = <int>[];
     await tester.pumpWidget(

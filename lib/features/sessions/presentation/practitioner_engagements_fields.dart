@@ -25,16 +25,31 @@ import '../../money/domain/service_item.dart';
 import '../../money/providers/business_day_provider.dart';
 import '../../money/providers/money_providers.dart' show allServicesProvider;
 import '../domain/practitioner_engagements.dart';
+import '../domain/session_resources.dart' show WeeklyHours;
 import '../providers/session_providers.dart';
+import 'engagement_place_sheet.dart';
 import 'practitioner_engagement_dialog.dart';
 import 'practitioner_engagement_words.dart';
 import 'practitioner_fee_rules.dart';
+import 'practitioner_hours_fields.dart';
 
-/// What the sheet holds of the engagements while it is open: those it ends and those it adds. The sheet reads [changes]
-/// when it saves.
+/// What the sheet holds of the engagements while it is open: those it ends, those it gives other rooms or hours, and
+/// those it adds. The sheet reads [changes] when it saves.
 class PractitionerEngagementsDraft {
   final Map<String, DateTime> _ended = {};
+  final Map<String, EngagementPlace> _places = {};
+  final Map<String, EngagementPlaceChange> _placed = {};
   final List<EngagementDraft> _added = [];
+
+  /// The rooms and the hours of [e] as the sheet has them.
+  EngagementPlace _placeOf(PractitionerEngagement e) => _places[e.id] ?? (roomIds: e.roomIds, hours: e.hours);
+
+  /// Gives [e] the rooms and the hours of [place]; what comes back to what it has is no change.
+  void _place(PractitionerEngagement e, EngagementPlace place) {
+    _places[e.id] = place;
+    final change = EngagementPlaceChange.between(e, place);
+    change.isEmpty ? _placed.remove(e.id) : _placed[e.id] = change;
+  }
 
   /// Ends [e] today, or the day after its start when it has not begun yet.
   void _end(PractitionerEngagement e, DateTime today) {
@@ -45,7 +60,7 @@ class PractitionerEngagementsDraft {
   }
 
   EngagementChanges get changes =>
-      EngagementChanges(ended: {..._ended}, added: [..._added]);
+      EngagementChanges(ended: {..._ended}, placed: {..._placed}, added: [..._added]);
 }
 
 class PractitionerEngagementsFields extends ConsumerWidget {
@@ -55,10 +70,14 @@ class PractitionerEngagementsFields extends ConsumerWidget {
     required this.practitionerId,
     required this.draft,
     required this.refresh,
+    required this.hoursOf,
     this.given = const {},
   });
 
   final String workspaceId;
+
+  /// The editor of a week that holds the hours given, over the business's working day.
+  final PractitionerHoursDraft Function(List<WeeklyHours> hours) hoursOf;
 
   /// The services the sheet gives the practitioner, as the sheet holds them while it is open: an engagement added may
   /// name some of them.
@@ -130,6 +149,14 @@ class PractitionerEngagementsFields extends ConsumerWidget {
     final today = ref.read(businessDayProvider);
     final services = ref.watch(allServicesProvider).value ?? const <ServiceItem>[]; // empty-ok: a service not read yet is not offered to an engagement, which then covers them all
     final names = {for (final s in services) s.id: s.name};
+    final rooms = ref.watch(sessionRoomsProvider(workspaceId)).value ?? const []; // empty-ok: an engagement whose rooms have no name yet says that it has its own
+    final lines = _EngagementWords(context, services: names, rooms: {for (final r in rooms) r.id: r.name});
+    Future<void> place(EngagementPlace now, void Function(EngagementPlace next) keep) async {
+      final next = await showEngagementPlaceSheet(context, workspaceId: workspaceId, place: now, hours: hoursOf(now.hours));
+      if (next == null) return;
+      keep(next);
+      refresh();
+    }
     final stated = [
       for (final e in held)
         if (e.kind.stated) e,
@@ -146,10 +173,11 @@ class PractitionerEngagementsFields extends ConsumerWidget {
           _HeldEngagement(
             key: ValueKey('practitioner-engagement-${e.id}'),
             engagement: e,
-            serviceNames: names,
+            words: lines,
             draft: draft,
             today: today,
             refresh: refresh,
+            onPlace: () => place(draft._placeOf(e), (next) => draft._place(e, next)),
           ),
           PractitionerFeeRules(
             workspaceId: workspaceId,
@@ -164,12 +192,13 @@ class PractitionerEngagementsFields extends ConsumerWidget {
           _EngagementLine(
             key: ValueKey('practitioner-engagement-added-$i'),
             title: engagementKindWord(l10n, a.kind),
-            subtitle: _withServices(
-              _dates(context, a.validFrom, a.validUntil),
-              a.serviceIds,
-              names,
-            ),
-            chips: const [],
+            subtitle: lines.of(a.validFrom, a.validUntil, a.serviceIds, a.place),
+            chips: [
+              _PlaceChip(
+                chipKey: ValueKey('practitioner-engagement-added-$i-place'),
+                onPressed: () => place(a.place, (next) => draft._added[i] = a.at(next)),
+              ),
+            ],
             action: IconButton(
               key: ValueKey('practitioner-engagement-added-$i-remove'),
               tooltip: MaterialLocalizations.of(context).deleteButtonTooltip,
@@ -227,15 +256,47 @@ String _dates(BuildContext context, DateTime? from, DateTime? until) {
   };
 }
 
-/// [dates] followed by the names of the services an engagement covers, when it names some.
-String _withServices(String dates, Set<String> ids, Map<String, String> names) {
-  final named = [
-    for (final id in ids) ?names[id],
-  ]..sort(compareNames);
-  return [
-    if (dates.isNotEmpty) dates,
-    if (named.isNotEmpty) named.join(', '),
-  ].join(' · ');
+/// What the line of an engagement says of it, with the names of the [services] and the [rooms] by id.
+class _EngagementWords {
+  const _EngagementWords(this.context, {required this.services, required this.rooms});
+
+  final BuildContext context;
+  final Map<String, String> services;
+  final Map<String, String> rooms;
+
+  /// The names of [ids], in their order.
+  static String _names(Set<String> ids, Map<String, String> names) =>
+      ([for (final id in ids) ?names[id]]..sort(compareNames)).join(', ');
+
+  /// The dates, then the services it covers when it names some, then its rooms and whether it has hours of its own.
+  String of(DateTime? from, DateTime? until, Set<String> serviceIds, EngagementPlace place) {
+    final l10n = context.l10n;
+    final inRooms = _names(place.roomIds, rooms);
+    return [
+      _dates(context, from, until),
+      _names(serviceIds, services),
+      if (place.roomIds.isNotEmpty)
+        if (inRooms.isEmpty) l10n.sessionEngagementOwnRooms else inRooms,
+      if (place.hours.isNotEmpty) l10n.sessionEngagementOwnHours,
+    ].where((part) => part.isNotEmpty).join(' · ');
+  }
+}
+
+/// Opens the rooms and the hours of an engagement.
+class _PlaceChip extends StatelessWidget {
+  const _PlaceChip({required this.chipKey, required this.onPressed});
+
+  /// The key of the chip, by which a recording names it.
+  final Key chipKey;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => ActionChip(
+    key: chipKey,
+    avatar: const Icon(Icons.meeting_room_outlined, size: 18),
+    label: Text(context.l10n.sessionEngagementPlace),
+    onPressed: onPressed,
+  );
 }
 
 /// An engagement the practitioner keeps: its word and dates, the record it names (to whoever may read it), and its end.
@@ -243,17 +304,21 @@ class _HeldEngagement extends StatelessWidget {
   const _HeldEngagement({
     super.key,
     required this.engagement,
-    required this.serviceNames,
+    required this.words,
     required this.draft,
     required this.today,
     required this.refresh,
+    required this.onPlace,
   });
 
   final PractitionerEngagement engagement;
-  final Map<String, String> serviceNames;
+  final _EngagementWords words;
   final PractitionerEngagementsDraft draft;
   final DateTime today;
   final VoidCallback refresh;
+
+  /// Opens its rooms and hours.
+  final VoidCallback onPlace;
 
   @override
   Widget build(BuildContext context) {
@@ -267,12 +332,10 @@ class _HeldEngagement extends StatelessWidget {
       title: engagementKindWord(l10n, e.kind),
       subtitle: ending != null
           ? l10n.sessionEngagementEnds(appFormatOf(context).calendarDay(ending))
-          : _withServices(
-              _dates(context, e.validFrom, e.validUntil),
-              e.serviceIds,
-              serviceNames,
-            ),
+          : words.of(e.validFrom, e.validUntil, e.serviceIds, draft._placeOf(e)),
       chips: [
+        // one that has ended keeps what it was given under
+        if (!e.endedBy(today)) _PlaceChip(chipKey: ValueKey('practitioner-engagement-place-${e.id}'), onPressed: onPlace),
         if (member != null)
           ActionChip(
             key: ValueKey('practitioner-engagement-member-${e.id}'),

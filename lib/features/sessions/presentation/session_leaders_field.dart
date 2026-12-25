@@ -25,10 +25,14 @@ class SessionLeadersField extends StatelessWidget {
     required this.onChanged,
     required this.fieldKey,
     required this.keyPrefix,
+    this.teacherWord,
     super.key,
   });
 
   final List<SessionLeader> leaders;
+
+  /// What the activity of the class calls who teaches it; null: a teacher.
+  final String? teacherWord;
 
   /// The business's practitioners, those no longer active included: they still name a leader.
   final List<SessionPractitioner> practitioners;
@@ -78,6 +82,7 @@ class SessionLeadersField extends StatelessWidget {
             // the row, and the button that has the focus in it, follow the person when the order changes
             key: ValueKey('$keyPrefix-leader-${leader.practitionerId}'),
             keyPrefix: '$keyPrefix-leader-${leader.practitionerId}',
+            teacherWord: teacherWord,
             leader: leader,
             name: _name(leader),
             leads: i == 0 && leader.teaches,
@@ -149,9 +154,11 @@ class _LeaderRow extends StatelessWidget {
     required this.onUp,
     required this.onDown,
     required this.onOut,
+    this.teacherWord,
     super.key,
   });
 
+  final String? teacherWord;
   final String keyPrefix;
   final SessionLeader leader;
   final String name;
@@ -191,7 +198,7 @@ class _LeaderRow extends StatelessWidget {
                 choices: [
                   AppChoice(
                     value: LeaderRole.teacher,
-                    label: l10n.sessionLeadersTeacher,
+                    label: teacherWord ?? l10n.sessionLeadersTeacher,
                     key: ValueKey('$keyPrefix-teacher'),
                     enabled: roles.contains(LeaderRole.teacher),
                   ),

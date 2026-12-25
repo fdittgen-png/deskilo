@@ -11,11 +11,14 @@ enum TimetableFieldRefusal {
   teacherUnknown('practitioner_unknown', 'practitioner'),
   ownNameMissing('practitioner_name_missing', 'practitioner'),
   teacherService('practitioner_service', 'practitioner'),
+  teacherActivity('practitioner_activity', 'practitioner'),
   teacherTaken('practitioner_taken', 'practitioner'),
   teacherAway('practitioner_away', 'practitioner'),
   travelShort('travel_short', 'practitioner'),
   roomRequired('room_required', 'room'),
   roomTaken('room_taken', 'room'),
+  roomActivity('room_activity', 'room'),
+  roomEngagement('room_engagement', 'room'),
   roomTooSmall('room_too_small', 'entryCapacity');
 
   const TimetableFieldRefusal(this.wire, this.fieldKey);

@@ -231,6 +231,8 @@ const Set<WorkspaceFeature> defaultOffFeatures = {
   WorkspaceFeature.employees,
   // Project schedule: asked for.
   WorkspaceFeature.projectSchedule,
+  // Delivery charges: asked for.
+  WorkspaceFeature.deliveryCharges,
 };
 
 /// #2566 — what a key nobody has chosen resolves to: a core feature that
@@ -392,6 +394,7 @@ void main() {
       'memberAbsences': true,
       'employees': true,
       'projectSchedule': true,
+      'deliveryCharges': true,
     });
 
     expect(enabled.contains(WorkspaceFeature.adminSeatBlocking), isTrue);

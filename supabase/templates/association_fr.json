@@ -119,6 +119,7 @@
         "dataTakeOn": true,
         "decisionSurface": false,
         "deletionRequests": true,
+        "deliveryCharges": false,
         "demoMode": false,
         "deployments": false,
         "documents": true,

@@ -5,7 +5,7 @@
 # in Spanish (the standard has no Spanish text), and words the language shares with
 # English (Status, Name, Total, Description, Version, Server, Demo). A message leaves
 # this file when it is translated; the file only shrinks.
-# The words of the kinds of activity (lexiconWord...) are said the same there: Coach, Trainer, Workshop, Patient, Tutor.
+# The words of the kinds of activity (lexiconWord...) are said the same there: Coach, Trainer, Workshop, Patient, Tutor; so is the kind Coaching.
 de aboutAttribution
 de aboutVersion
 de accessoriesName
@@ -154,6 +154,7 @@ de roleEditorNameFor
 de roomRentFieldStatus
 de salesRevisionTotalPlain
 de servicesName
+de sessionVariantNameCoaching
 de settingsSectionGovernance
 de setupLevelNamePaymentsOnline
 de setupMilestoneNameLive
@@ -292,6 +293,7 @@ es reportDesignFileTypeLabel
 es reportDesignerZoom
 es reportEditorVisual
 es rolesTitle
+es sessionVariantNameCoaching
 es settingUnitBytes
 es standaloneInvoicePreviewTotal
 es supplierLookupProviderVies
@@ -496,6 +498,7 @@ fr searchKindPage
 fr servicesDescription
 fr servicesTitle
 fr sessionRosterParticipants
+fr sessionVariantNameCoaching
 fr settingChoiceCalendarDensityCompact
 fr settingUnitMinutes
 fr settingUnitPages
@@ -650,6 +653,7 @@ it reportDesignFileTypeLabel
 it reportDesignerZoom
 it reportEditorMarkup
 it reservationCalendarFileName
+it sessionVariantNameCoaching
 it settingsSectionGovernance
 it setupLevelNamePaymentsOnline
 it setupPresetNameStandard

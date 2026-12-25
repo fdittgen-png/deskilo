@@ -1720,6 +1720,12 @@
       ]
     },
     {
+      "key": "deliveryCharges",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "demoMode",
       "maturity": "beta",
       "lifecycle": "active",

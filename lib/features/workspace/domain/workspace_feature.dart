@@ -474,7 +474,8 @@ enum WorkspaceFeature {
   memberAbsences,
   employees,
   projectSchedule,
-  dataTakeOn;
+  dataTakeOn,
+  deliveryCharges;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;

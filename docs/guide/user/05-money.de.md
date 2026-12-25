@@ -1355,6 +1355,8 @@ Wählen Sie **Neues Angebot**, den Kunden, die Daten und fügen Sie die Position
 
 **Die Positionen sind eine Tabelle.** Am Computer oder Tablet ist jede Position eine Zeile: **Beschreibung**, **Menge**, **Einheit**, **Einzelpreis**, **Steuersatz** und **Gesamt**; **Gewünscht bis** ist nur dann eine Spalte, wenn die Positionen eigene Tage haben. Auf dem Telefon ist jede Position eine Karte. Eine Position, die Sie noch nicht begonnen haben, bietet Artikel und Leistung sofort an. Was eine Position sonst haben kann (Artikel, Leistung und Variante, wohin die Ware geht, **Der Preis enthält die Steuer**, für wie viele Einheiten der Preis gilt, woher der Preis kommt), öffnet die Schaltfläche **Mehr zu dieser Position** darunter; eine Markierung an der Schaltfläche zeigt, dass dort etwas angegeben ist, und eine Position, der davon etwas fehlt, öffnet sich von selbst. Unter einem Einzelpreis, der die Steuer enthält, steht **inkl. MwSt.** Die Tabulatortaste geht in Leserichtung durch die Zeile, und die Eingabetaste im Einzelpreis der letzten Position oder in ihrer Nummer beginnt die nächste. Ein Auftrag und eine Rechnung ohne Monat werden genauso geschrieben.
 
+<p><img src="images/user-money-quotes.de.jpg" width="560"></p>
+
 **Ein Entwurf darf unfertig warten.** **Entwurf speichern** behält auch ein Angebot, in dessen Positionen noch ein Text, ein Artikel, eine Variante, eine Menge, ein Preis oder eine Einheit fehlt. Nichts wird für Sie eingesetzt: Ein Preis, den Sie weglassen, bleibt leer, er ist nicht 0, und ein Artikel, dessen Varianten eigene Preise haben, hat keinen Preis, bis Sie die Variante wählen. Anstelle der Summe steht dann **Summe, sobald jede Position einen Preis hat**. Die Seite nennt die erste Position, in der etwas fehlt, und sagt, was dort zu tun ist; **Zum Feld** führt Sie hin. **Senden** sendet nichts, solange etwas fehlt, weder im Editor noch auf der eigenen Seite des Angebots; dort öffnet **Zum Feld** den Editor an diesem Feld.
 
 Möchte der Kunde die Ware bis zu einem bestimmten Tag, setzen Sie **Gewünscht bis**. Dieser Tag gilt dann für jede Position: Jede zeigt ihn gesperrt an, bis Sie ihn leeren und den Positionen eigene Tage geben. Er darf nicht vor dem Datum des Angebots liegen. Ein Auftrag aus dem Angebot übernimmt den Tag, sofern er nicht schon vorbei ist.
@@ -2121,12 +2123,14 @@ Sie möchten eine Zahl lesen, ohne sich zu fragen, was sie enthält.
 
 Sie gehören mehreren Spaces an und möchten alle Ihre Rechnungen, Zahlungen und Erinnerungen an einem Ort sehen.
 
+<p><img src="images/user-money-finances.de.jpg" width="280"></p>
+
 **Schritte**
 
 1. Öffnen Sie in Ich [Meine Finanzen](app:/me/data?view=finances); sie stehen in **Meine Daten**, hinter Ihrem Bild. Aus den Finanzen eines Spaces führt auch die Karte **Ihre Finanzen in allen Workspaces** dorthin.
 2. Wählen Sie **Ausstehend**, **Bezahlt**, **Zahlungen** oder **Erinnerungen**.
 3. Wenn Sie mehreren Betrieben angehören, tippen Sie in derselben Zeile auf einen, um nur seine Dokumente zu sehen. Der Zeitraum und die Art des Dokuments stehen darüber, am Ende der Zeile.
-4. Tippen Sie auf eine Rechnung, um sie in ihrem Betrieb zu öffnen. **Bezahlen** bezahlt sie online; mit **Ich habe bezahlt**, hinter ihren drei Punkten, sagen Sie, dass Sie sie anders bezahlt haben.
+4. Tippen Sie auf eine Rechnung, um sie in ihrem Betrieb zu öffnen. **Bezahlen** bezahlt sie online; mit **Ich habe bezahlt**, hinter ihren drei Punkten, sagen Sie, dass Sie sie anders bezahlt haben. Am Telefon steht auch **Bezahlen** hinter den drei Punkten.
 
 **Gut zu wissen**
 

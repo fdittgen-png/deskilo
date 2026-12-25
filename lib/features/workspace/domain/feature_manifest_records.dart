@@ -49,4 +49,14 @@ const Map<WorkspaceFeature, FeatureManifestEntry> recordsFeatureManifest = {
     tier: FeatureTier.core,
     since: 1393,
   ),
+  // Freight, packing and handling come onto quotes and orders with the right VAT: by themselves where you set it so, or
+  // typed by hand. A line, an order, a customer or a group can do without. Asked for.
+  WorkspaceFeature.deliveryCharges: FeatureManifestEntry(
+    feature: WorkspaceFeature.deliveryCharges,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.salesOrders,
+    defaultOn: false,
+    since: 1395,
+  ),
 };

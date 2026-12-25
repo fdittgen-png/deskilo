@@ -215,7 +215,7 @@ Non ricorda più la password. Riceve un codice monouso per e-mail e lo usa per i
 
 Vuole dare un'occhiata prima di impegnarsi. La demo è uno spazio inventato, Atelier du Marché: persone, prenotazioni e fatture sono fittizie, nulla di ciò che fa raggiunge uno spazio reale e non serve alcun account.
 
-<p><img src="images/user-start-demo.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-demo.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -225,7 +225,7 @@ Vuole dare un'occhiata prima di impegnarsi. La demo è uno spazio inventato, Ate
 4. Tocchi **Reimposta la demo** e confermi per rimettere tutto come all'inizio: quello che ha fatto lì va perso.
 5. Tocchi **Esci dalla demo** quando ha finito.
 
-<p><img src="images/user-start-demo--bar.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-demo--bar.it.bee5c9eb1.jpg" width="280"></p>
 
 **Da sapere**
 
@@ -349,7 +349,7 @@ Legga il nome, il luogo, l'attività, la Sua risposta sull'IVA, la pianta e gli 
 
 Non ha un codice ma vorrebbe trovare un posto vicino a Lei. Le attività che pubblicano una pagina compaiono in un elenco pubblico.
 
-<p><img src="images/user-start-find.it.b13625c10.jpg" width="280"></p>
+<p><img src="images/user-start-find.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -377,7 +377,7 @@ Di ogni posto vede l’immagine, la posizione e il tipo di attività. La sua pag
 
 Vuole vedere in un solo punto ciò che viene dopo, ciò che La aspetta e quanto deve, in tutte le attività a cui appartiene. **Io** è solo suo. Non prende mai l'aspetto di un'attività; ogni attività mantiene un solo colore in tutte le pagine di Io.
 
-<p><img src="images/user-me-home.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-me-home.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -386,7 +386,7 @@ Vuole vedere in un solo punto ciò che viene dopo, ciò che La aspetta e quanto 
 3. Apra [I miei posti](https://fdittgen-png.github.io/deskilo/#/me/spaces) per entrare in un'attività. Tocchi **Apri**, oppure **Apri l'attività di prova** per il lato su cui esercitarsi. Lo schermo si riempie del colore, del motivo e del logo dell'attività, poi l'attività si apre.
 4. Per aggiungere un posto, scelga **Entra con un codice** in alto, oppure **Crea un'attività** nel menu a tre puntini.
 
-<p><img src="images/user-me-home--card.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-me-home--card.it.bee5c9eb1.jpg" width="280"></p>
 
 In Io trova cinque pagine: **Oggi**, **Calendario**, **I miei posti**, **Messaggi** e **Scopri**. Ciò che La riguarda come persona si apre dalla sua foto, sotto **Il Suo account**: **I miei dati**, **Privacy e account** e **Aiuto e assistente**. Ogni pagina è fatta allo stesso modo: in alto il nome e i pulsanti, più sotto una o due righe che restringono ciò che vede, poi le voci. Tocchi una voce per leggerla. Su uno schermo largo si apre accanto alla pagina, su un telefono sopra di essa.
 
@@ -406,17 +406,17 @@ In Io trova cinque pagine: **Oggi**, **Calendario**, **I miei posti**, **Messagg
 
 Appartiene a più attività e vuole un ordine tutto suo. Cuori, gruppi, stelle e ordine sono solo suoi: nessuna attività li vede.
 
-<p><img src="images/user-me-organise.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-me-organise.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passaggi**
 
 1. Apra [I miei posti](https://fdittgen-png.github.io/deskilo/#/me/spaces) e tocchi i tre puntini accanto a un posto.
-2. Scelga **Aggiungi ai preferiti**: il posto passa in **Preferiti**, in cima all'elenco.
+2. Scelga **Aggiungi ai preferiti**: il posto passa in **Preferiti**.
 3. Scelga **Sposta in un gruppo…** per inserirlo in un altro gruppo. **Nuovo gruppo** si trova lì e anche nel menu a tre puntini in alto nella pagina.
 4. Scelga **La mia valutazione** e dia da una a cinque stelle, oppure **Nessuna valutazione** per cancellarle.
 5. Digiti qualche lettera in **Cerca nei miei posti** per trovarne uno. Il pulsante di ordinamento offre **Il mio ordine**, **Usati di recente**, **Meglio valutati** e **A–Z**; **Tutti**, **Attivi**, **Richieste e visite** e **Passati** scelgono quali posti vedere.
 
-<p><img src="images/user-me-organise--favourite.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-me-organise--favourite.it.bee5c9eb1.jpg" width="280"></p>
 
 **Da sapere**
 
@@ -435,6 +435,8 @@ Appartiene a più attività e vuole un ordine tutto suo. Cuori, gruppi, stelle e
 Un solo calendario riunisce le date di tutte le attività a cui è collegato: le sue prenotazioni e le lezioni che segue o tiene, le richieste in attesa e le decisioni prese, e le fatture e i solleciti che un'attività le ha inviato, anche se non ne è membro. È sempre presente. Se non lo usa, lo nasconda per sé in [Privacy e account](https://fdittgen-png.github.io/deskilo/#/me/account), sotto **Ciò che mostra Io**: nello stesso punto si nascondono **Riunioni condivise**, **Esportazione e abbonamento del calendario**, **Scopri** e **Messaggi**. Una funzione nascosta scompare dal menu e dalle pagine su tutti i Suoi dispositivi e torna com'era quando la mostra di nuovo. **Oggi**, **I miei posti** e **I miei dati**, dove sono le fatture ricevute, restano sempre.
 
 [Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-calendar) · Sam prenota una scrivania alle 9 e tiene una lezione di yoga alle 18. Confronta il calendario di Sam con la prenotazione visibile a North Desk.
+
+<p><img src="images/user-me-calendar.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passi**
 
@@ -455,6 +457,8 @@ Una lezione che lei conduce compare una volta, come **Lezione che tiene** o **Le
 **Lezioni.** In Io › **Scopri**, **Lezioni** mostra i corsi che può prenotare, una settimana alla volta, come **Elenco** o come **Calendario**. **Filtri** li restringe a un corso, un professionista o un livello, quando c’è una scelta. **Prenotare** prenota subito il Suo posto; la conferma nomina l’attività, l’orario nel fuso orario di quell’attività e fino a quando la cancellazione è gratuita, e **Aggiungi al mio calendario** salva il corso come file di calendario. Tocchi un corso per leggerne tutto e per salvarlo di nuovo. **Annullare la prenotazione** dice prima quale corso, in quale attività e quando.
 
 **Le sue lezioni nel suo elenco.** In [I miei dati](https://fdittgen-png.github.io/deskilo/#/me/data?view=reservations) › **Prenotazioni**, le sue lezioni stanno sotto le prenotazioni dei posti, in **Lezioni**. **In arrivo**, **Passate** e **Annullate**, il periodo e l’attività restringono entrambi gli elenchi. Ogni lezione mostra giorno e orario nel fuso orario della sua attività, chi la tiene, dove, e a che punto è lei: prenotata (con fino a quando la cancellazione è gratuita), il suo numero in lista d’attesa, un posto tenuto per lei fino a un’ora, **Frequentata** o **Persa**. Tocchi una lezione per leggerla e per usare **Annullare la prenotazione** o **Rinuncia**; **Prendi il posto** sta sulla lezione stessa. Tutti e tre agiscono nell’attività da cui la lezione è stata letta, dopo aver detto quale corso, in quale attività e quando; **Tenere il posto** non cambia nulla. Se l’attività rifiuta, la lezione dice perché con **Riprova**; se la risposta non è arrivata, **Invia di nuovo** invia la stessa richiesta, mai una seconda prenotazione. Un’attività le cui lezioni non sono state lette lo dice con **Riprova**. Con un lettore di schermo, ogni pulsante nomina la sua lezione, il giorno, l’orario e l’attività.
+
+<p><img src="images/user-me-reservations.it.bee5c9eb1.jpg" width="280"></p>
 
 **Buono a sapersi**
 
@@ -1681,7 +1685,7 @@ Vuole che gli amministratori eliminino le proprie prenotazioni senza attendere.
 
 Vuole tutte le sue conversazioni in un unico elenco, a qualunque attività o server appartengano.
 
-<p><img src="images/user-collaborate-messages.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-messages.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -1708,7 +1712,7 @@ Vuole tutte le sue conversazioni in un unico elenco, a qualunque attività o ser
 
 Vuole scrivere a qualcuno di nuovo, o a più persone insieme.
 
-<p><img src="images/user-collaborate-messages-new.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-messages-new.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -1717,11 +1721,11 @@ Vuole scrivere a qualcuno di nuovo, o a più persone insieme.
 3. Tocchi la persona; la conversazione si apre.
 4. Per un gruppo, scelga **Nuovo gruppo** nel menu a tre puntini in alto, gli dia un **Nome del gruppo**, **Aggiungi persone** e tocchi **Crea gruppo**.
 
-<p><img src="images/user-collaborate-messages-group.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-messages-group.it.bee5c9eb1.jpg" width="280"></p>
 
 **Da sapere**
 
-- Trova le persone che hanno scelto di essere raggiungibili: ciascuna decide sotto **Chi può iniziare una conversazione con me**.
+- Trova le persone che hanno scelto di essere raggiungibili: ciascuna decide sotto **Chi può scrivermi?**.
 - In un gruppo, tocchi il suo nome per vedere i membri; un amministratore può aggiungere o rimuovere persone, rinominarlo o consentire di scrivere solo agli amministratori (**Solo gli admin possono scrivere**). Chiunque può **Esci dal gruppo**.
 - Un messaggio lungo è limitato a 4000 caratteri.
 - Uno spazio compare una sola volta. Se Lei ne condivide solo il lato di prova, il suo nome porta il segno **DEV**, come ogni conversazione al suo interno.
@@ -1745,7 +1749,7 @@ Qualcuno da cui non aveva scelto di ricevere messaggi Le ha scritto, e Lei decid
 **Da sapere**
 
 - La pagina lo dice chiaramente: queste persone sono al di fuori di quelle da cui ha scelto di essere raggiungibile e non vengono informate di ciò che decide.
-- Chi può scriverle per primo si imposta in [Privacy e account](https://fdittgen-png.github.io/deskilo/#/me/account), sotto **Chi può iniziare una conversazione con me**.
+- Chi può scriverle per primo si imposta in [Privacy e account](https://fdittgen-png.github.io/deskilo/#/me/account), sotto **Chi può scrivermi?**.
 
 **Vedi anche:** [Bloccare qualcuno](#bloccare-qualcuno) · [Chi può vedere i miei dati](#privacy-chi-può-vedere-i-miei-dati)
 
@@ -1756,7 +1760,7 @@ Qualcuno da cui non aveva scelto di ricevere messaggi Le ha scritto, e Lei decid
 
 Vuole che una persona smetta di vederla e di scriverle.
 
-<p><img src="images/user-collaborate-me-privacy--blocked.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-me-privacy--blocked.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -1802,7 +1806,7 @@ Vuole sapere che cosa la avvisa e, se preferisce, disattivare gli avvisi su ques
 
 Vuole trovare le attività che si pubblicano e scrivere ai loro gestori.
 
-<p><img src="images/user-collaborate-discover.it.b52c27427.jpg" width="280"></p>
+<p><img src="images/user-collaborate-discover.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -1850,7 +1854,7 @@ Vuole sapere quali delle attività elencate in Scopri hanno una postazione, una 
 
 Vuole che le persone esterne ai suoi spazi possano leggere qualche parola su di Lei.
 
-<p><img src="images/user-collaborate-me-privacy--public-profile.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-me-privacy--public-profile.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -1861,7 +1865,7 @@ Vuole che le persone esterne ai suoi spazi possano leggere qualche parola su di 
 
 **Da sapere**
 
-- Chiunque abbia il link, connesso o no, legge il suo nome. La sua professione e la sua presentazione compaiono solo finché **Su di me** è mostrato a **Chiunque abbia effettuato l'accesso**. I recapiti, la presenza e gli spazi restano privati.
+- Chiunque abbia il link, connesso o no, legge il suo nome. La sua professione e la sua presentazione compaiono solo finché **Professione e biografia** è mostrato a **Chiunque abbia effettuato l'accesso**. I recapiti, la presenza e gli spazi restano privati.
 - Un link a un profilo ritirato o sconosciuto indica **Questo profilo non è pubblico.**
 - **Come mi vedono gli altri** mostra in anteprima ciò che vede ciascun pubblico.
 
@@ -1956,8 +1960,8 @@ Vuole l'italiano in uno spazio di lavoro e il francese negli altri, oppure un te
 
 Vuole che le persone la riconoscano nell'elenco dei membri, sulla piantina e nei messaggi.
 
-<p><img src="images/user-profile-settings-photo.it.b8fa17aa9.jpg" width="280"></p>
-<p><img src="images/user-profile-settings-photo-sheet.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-photo.it.bee5c9eb1.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-photo-sheet.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -2070,7 +2074,7 @@ Vuole sapere a quali condizioni le viene fatturato.
 
 Vuole che i colleghi possano raggiungerla su WhatsApp, oppure smettere di condividere il numero.
 
-<p><img src="images/user-profile-settings-whatsapp.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-whatsapp.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -2081,7 +2085,7 @@ Vuole che i colleghi possano raggiungerla su WhatsApp, oppure smettere di condiv
 **Da sapere**
 
 - Indica **Non condiviso** finché non lo imposta.
-- Chi vede il numero si decide sotto **WhatsApp ed e-mail** in [Chi mi vede](#scegliere-chi-mi-vede).
+- Chi vede il numero si decide sotto **Chi può vedere i miei recapiti?** in [Chi mi vede](#scegliere-chi-mi-vede).
 - La riga compare solo quando il suo spazio di lavoro usa WhatsApp.
 
 **Vedi anche:** [Chi mi vede](#scegliere-chi-mi-vede)
@@ -2183,7 +2187,7 @@ Vuole accedere scansionando il suo badge invece di digitare la sua e-mail.
 
 Vuole l'app nella sua lingua.
 
-<p><img src="images/user-profile-settings-language.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-language.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -2204,7 +2208,7 @@ Vuole l'app nella sua lingua.
 
 Vuole l'app più chiara o più scura.
 
-<p><img src="images/user-profile-settings-theme.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-theme.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -2244,7 +2248,7 @@ Preferisce la barra in basso, oppure il menu che conosce dal web.
 
 Vuole importi e date scritti come li legge Lei, qualunque sia la lingua dell'app.
 
-<p><img src="images/user-profile-settings-regional-formats.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-regional-formats.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -2267,7 +2271,7 @@ Vuole importi e date scritti come li legge Lei, qualunque sia la lingua dell'app
 
 Preferisce gli orari su 24 ore o su 12 ore.
 
-<p><img src="images/user-profile-settings-clock.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-clock.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -2289,7 +2293,7 @@ Preferisce gli orari su 24 ore o su 12 ore.
 
 È in viaggio e vuole gli orari come li mostra il suo orologio.
 
-<p><img src="images/user-profile-settings-device-zone.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-device-zone.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -2311,7 +2315,7 @@ Preferisce gli orari su 24 ore o su 12 ore.
 
 Ha nascosto i suggerimenti di aiuto e ora li vuole di nuovo.
 
-<p><img src="images/user-profile-settings-restore-hints.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-restore-hints.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -2353,7 +2357,7 @@ Scansiona i badge con un tablet a muro la cui fotocamera posteriore guarda la pa
 
 Vuole accedere anche con un'altra identità, come un account Google, oltre che con la sua e-mail.
 
-<p><img src="images/user-profile-settings-linked-accounts.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-linked-accounts.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -2374,8 +2378,8 @@ Vuole accedere anche con un'altra identità, come un account Google, oltre che c
 
 Vuole sapere chi può leggere che cosa su di Lei, e chi ha effettivamente guardato.
 
-<p><img src="images/user-privacy-overview.it.b8fa17aa9.jpg" width="280"></p>
-<p><img src="images/user-privacy-visibility.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-overview.it.bee5c9eb1.jpg" width="280"></p>
+<p><img src="images/user-privacy-visibility.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -2397,13 +2401,13 @@ Vuole sapere chi può leggere che cosa su di Lei, e chi ha effettivamente guarda
 
 Vuole decidere, voce per voce, chi vede il suo nome, la sua biografia, i suoi recapiti e la sua presenza.
 
-<p><img src="images/user-privacy-audiences--card.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-audiences--card.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passaggi**
 
 1. Apra [Privacy e account](https://fdittgen-png.github.io/deskilo/#/me/account) e vada a **Chi mi vede**.
-2. Tocchi una voce: **Su di me**, **Nome e foto**, **Professione e biografia**, **WhatsApp ed e-mail**, **Oggi sul posto** o **Chi può iniziare una conversazione con me**.
-3. Scelga un pubblico, per esempio **Nessuno**, **Membri dei miei posti** o **Membri di posti scelti**, selezioni i posti se ne ha scelti alcuni, e tocchi **Salva**.
+2. Sotto ogni voce ci sono i suoi pubblici: **Nome e foto**, **Professione e biografia**, **Chi può vedere i miei recapiti?**, **Oggi sul posto**, **Chi può scrivermi?** e **I miei orari occupati**.
+3. Tocchi un pubblico, per esempio **Nessuno** o **Membri dei miei posti**: vale subito. **Membri di posti scelti** apre l'elenco dei suoi posti; ne selezioni alcuni e tocchi **Salva**.
 4. Controlli **Come mi vedono gli altri**: mostra il suo profilo come lo legge ciascuno di loro.
 
 **Da sapere**
@@ -2411,7 +2415,7 @@ Vuole decidere, voce per voce, chi vede il suo nome, la sua biografia, i suoi re
 - Nulla è pubblico se non lo sceglie Lei.
 - Allargare un pubblico Le chiede prima una conferma.
 - **Persone bloccate**, più in basso, elenca chi ha bloccato; queste persone non possono vederla né raggiungerla e Lei non può raggiungerle. Tocchi **Sblocca** per annullare.
-- **Chiunque abbia effettuato l'accesso** è offerto solo per alcune voci, come **Nome e foto** e **Professione e biografia**. **WhatsApp ed e-mail** e **Oggi sul posto** non vanno mai oltre i suoi posti.
+- **Chiunque abbia effettuato l'accesso** è offerto solo per alcune voci, come **Nome e foto** e **Professione e biografia**. **Chi può vedere i miei recapiti?** e **Oggi sul posto** non vanno mai oltre i suoi posti.
 
 **Vedi anche:** [Profilo pubblico](#pubblicare-un-profilo-pubblico) · [Chi può vedere i miei dati](#privacy-chi-può-vedere-i-miei-dati)
 
@@ -2452,7 +2456,7 @@ Vuole sapere quali attività la conoscono, a quale titolo e da quando, e quali p
 
 Vuole una pagina con il suo nome e qualche parola che le persone possano leggere senza un account.
 
-<p><img src="images/user-privacy-public-profile.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-public-profile.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -2474,7 +2478,7 @@ Vuole una pagina con il suo nome e qualche parola che le persone possano leggere
 
 Vuole una copia di tutto ciò che DesKilo conserva su di Lei.
 
-<p><img src="images/user-privacy-export.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-export.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -2496,7 +2500,7 @@ Vuole una copia di tutto ciò che DesKilo conserva su di Lei.
 
 Vuole lasciare uno spazio di lavoro e far cancellare i suoi dati.
 
-<p><img src="images/user-privacy-erase.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-erase.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -2519,7 +2523,7 @@ Vuole lasciare uno spazio di lavoro e far cancellare i suoi dati.
 
 Vuole chiedere allo spazio di lavoro una copia, una correzione, una limitazione o la cancellazione, e conservarne una traccia.
 
-<p><img src="images/user-privacy-requests.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-requests.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -2541,7 +2545,7 @@ Vuole chiedere allo spazio di lavoro una copia, una correzione, una limitazione 
 
 Vuole che non vengano più inviate notifiche a questo dispositivo, oppure riattivarle.
 
-<p><img src="images/user-privacy-push.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-push.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -2586,7 +2590,7 @@ Vuole sapere che cosa invia l'app quando qualcosa va storto, oppure impedirlo.
 
 Vuole rileggere ciò che ha accettato riguardo ai suoi dati.
 
-<p><img src="images/user-privacy-consent.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-consent.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -4005,6 +4009,8 @@ Scegliere **Nuovo preventivo**, il cliente, le date e aggiungere le righe. **Sal
 
 **Le righe formano una tabella.** Su un computer o un tablet ogni riga sta su una linea: **Descrizione**, **Quantità**, **Unità**, **Prezzo unitario**, **Aliquota IVA** e **Totale**; **Desiderato entro il** è una colonna solo finché le righe hanno giorni propri. Su un telefono ogni riga è una scheda. Una riga non ancora iniziata offre subito il suo articolo e il suo servizio. Il resto che una riga può avere (l'articolo, il servizio e la variante, dove va la merce, **Il prezzo include l’imposta**, per quante unità vale il prezzo, da dove viene il prezzo) si apre sotto con il pulsante **Altro su questa riga**; un segno sul pulsante dice che lì è indicato qualcosa, e una riga a cui manca uno di questi dati si apre da sola. Sotto un prezzo unitario che include l’imposta si legge **IVA inclusa**. Il tasto Tab percorre la riga nell'ordine di lettura, e il tasto Invio nel prezzo unitario dell'ultima riga, o nel suo numero, inizia la successiva. Un ordine e una fattura senza mese si scrivono allo stesso modo.
 
+<p><img src="images/user-money-quotes.it.bee5c9eb1.jpg" width="560"></p>
+
 **Una bozza può attendere incompleta.** **Salva bozza** conserva anche un preventivo alle cui righe manca ancora un testo, un articolo, una variante, una quantità, un prezzo o un'unità. Nulla viene inserito al Suo posto: un prezzo tralasciato resta vuoto, non è 0, e un articolo le cui varianti hanno prezzi propri non ha prezzo finché non si sceglie la variante. Al posto del totale il preventivo indica allora **Totale appena ogni riga ha un prezzo**. La pagina nomina la prima riga a cui manca qualcosa e dice che cosa fare; **Vai al campo** porta fin lì. **Invia** non invia nulla finché manca una parte, né nell'editor né nella pagina del preventivo, dove **Vai al campo** apre l'editor su quel campo.
 
 Se il cliente vuole gli articoli entro un certo giorno, indicare **Desiderato entro il**. Quel giorno vale allora per ogni riga: ciascuna lo mostra, bloccato, finché non lo si cancella per dare alle righe i loro giorni. Non può precedere la data del preventivo. Un ordine fatto dal preventivo riprende quel giorno, a meno che sia già passato.
@@ -4771,12 +4777,14 @@ Vuole leggere una cifra senza dubitare di che cosa comprenda.
 
 Appartiene a più spazi e vuole tutte le Sue fatture, i Suoi pagamenti e i Suoi solleciti in un unico posto.
 
+<p><img src="images/user-money-finances.it.bee5c9eb1.jpg" width="280"></p>
+
 **Passaggi**
 
 1. Apra [Le mie finanze](https://fdittgen-png.github.io/deskilo/#/me/data?view=finances) in Io: si trovano nella pagina **I miei dati**, che si apre dalla Sua foto. Dalle finanze di uno spazio vi porta anche la scheda **Le sue finanze in tutti gli spazi**.
 2. Scelga **Da pagare**, **Pagate**, **Pagamenti** o **Solleciti**.
 3. Se appartiene a più attività, ne tocchi una sulla stessa riga per vedere solo i suoi documenti. Il periodo e il tipo di documento stanno sopra, in fondo alla riga.
-4. Tocchi una fattura per aprirla nella sua attività. **Paga** serve a pagarla online; nel suo menu a tre puntini, **Ho pagato** segnala che l'ha pagata in altro modo.
+4. Tocchi una fattura per aprirla nella sua attività. **Paga** serve a pagarla online; nel suo menu a tre puntini, **Ho pagato** segnala che l'ha pagata in altro modo. Su un telefono anche **Paga** si trova in quel menu.
 
 **Da sapere**
 
@@ -9537,7 +9545,7 @@ In questo capitolo:
 
 Vuole un posto dove provare senza toccare le prenotazioni e le fatture reali. Uno spazio può essere una coppia: un lato di prova e un lato reale, con lo stesso nome.
 
-<p><img src="images/user-advanced-environments.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-advanced-environments.it.bee5c9eb1.jpg" width="280"></p>
 
 **Passaggi**
 

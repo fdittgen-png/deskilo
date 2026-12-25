@@ -19,6 +19,7 @@ import '../domain/session_change_set.dart';
 import '../domain/session_date_statement.dart';
 import '../domain/session_leader_refusal.dart';
 import '../domain/session_leaders.dart';
+import '../domain/session_places.dart';
 import '../domain/session_resources.dart' show SessionPractitioner;
 import '../domain/session_timetable.dart';
 import '../domain/timetable_course.dart';
@@ -26,6 +27,9 @@ import 'in_memory_first_class.dart';
 import 'in_memory_timetable_clash.dart';
 import 'in_memory_timetable_course.dart';
 import 'in_memory_timetable_leaders.dart';
+
+/// Who gives a class and in which room.
+typedef _Stand = ({String practitionerId, String? roomId});
 
 class InMemorySessionTimetable implements SessionTimetableRepository {
   /// [today] is the business's day the sessions are made from; [location] its zone; [entries] those each business starts
@@ -54,6 +58,9 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
 
   /// The practitioners of a business, whom its classes may be led by; null asks nothing of them.
   Future<List<SessionPractitioner>> Function(String workspaceId)? practitioners;
+
+  /// The rooms and the teachers of an activity and the rooms of an engagement; null asks nothing of them.
+  SessionPlaces? places;
 
   /// The most people who may lead one class of a business.
   int Function(String workspaceId) maxLeaders = (_) => SettingDefaults.sessionsMaxLeaders;
@@ -146,6 +153,68 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
         max: maxLeaders(workspaceId),
         lead: draft.practitionerId,
       );
+
+  /// Refuses [draft] where its activity or the engagement of who gives it does not allow it; the teachers a class has
+  /// already are not asked again.
+  void _refuseElsewhere(String workspaceId, TimetableEntryDraft draft, TimetableEntry? before) {
+    if (draft.retired) return;
+    _refusePlace(
+      workspaceId,
+      serviceId: draft.serviceId,
+      day: draft.validFrom.isAfter(today()) ? draft.validFrom : today(),
+      to: (practitionerId: draft.practitionerId, roomId: draft.roomId),
+      from: before?.serviceId == draft.serviceId ? _standOf(before!, null) : null,
+      leaders: draft.leaders ?? const [],
+    );
+  }
+
+  /// Refuses what [kept] makes of the date [day] of [entry], where [before] stood; [leaders] are those named for it.
+  void _refuseDate(String workspaceId, TimetableEntry entry, DateTime day,
+      {required DateChange? kept, required DateChange? before, required List<SessionLeader>? leaders}) {
+    if (kept == null || kept is DateCancelled) return;
+    _refusePlace(
+      workspaceId,
+      serviceId: entry.serviceId,
+      day: kept is DateMoved ? kept.date : day,
+      to: _standOf(entry, kept),
+      from: _standOf(entry, before),
+      leaders: leaders ?? const [],
+    );
+  }
+
+  /// Who gives a date of [entry] and where, with the [change] it has.
+  static _Stand _standOf(TimetableEntry entry, DateChange? change) => switch (change) {
+    DateMoved(:final practitionerId, :final roomId) => (
+      practitionerId: practitionerId ?? entry.practitionerId,
+      roomId: roomId ?? entry.roomId,
+    ),
+    _ => (practitionerId: entry.practitionerId, roomId: entry.roomId),
+  };
+
+  /// Refuses a class of [serviceId] given as [to] says from [day] on: a teacher beside the lead first, then who gives it
+  /// and the room. What stands as [from] says already is not asked again.
+  void _refusePlace(
+    String workspaceId, {
+    required String serviceId,
+    required DateTime day,
+    required _Stand to,
+    required _Stand? from,
+    required List<SessionLeader> leaders,
+  }) {
+    final places = this.places;
+    if (places == null) return;
+    String? refusal(String practitionerId, String? roomId) =>
+        places.refusal(workspaceId, serviceId: serviceId, practitionerId: practitionerId, roomId: roomId, day: day);
+    for (final helper in leaders.where((l) => l.teaches && l.practitionerId != to.practitionerId)) {
+      if (refusal(helper.practitionerId, null) != null) {
+        throw leaderRefused(const SessionLeaderRefusal(SessionLeaderRefusalReason.activity));
+      }
+    }
+    if (to == from) return;
+    if (refusal(to.practitionerId, to.roomId) case final detail?) {
+      throw PostgrestException(message: 'not given there', code: DkCode.dko02, details: detail, hint: isoDay(day));
+    }
+  }
 
   @override
   Future<EntryLeaders?> leadersOf(String workspaceId, String entryId, {DateTime? on}) async {
@@ -261,6 +330,7 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
     );
     final entryId = before?.id ?? '$workspaceId-entry-${_next++}';
     final leaders = await _leadersOf(workspaceId, draft, before);
+    _refuseElsewhere(workspaceId, draft, before);
     final entry = _entryOf(draft, id: entryId, before: before, held: held, course: course, leaders: leaders);
     if (at >= 0) {
       all[at] = entry;
@@ -390,6 +460,8 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
     if (kept is! DateCancelled && (kept?.own?.capacity ?? entry.capacity) < taken) {
       throw leaderRefused(SessionLeaderRefusal(SessionLeaderRefusalReason.placesBooked, taken));
     }
+    _refuseDate(workspaceId, entry, recurrenceDate,
+        kept: kept, before: dates[recurrenceDate], leaders: change?.own?.leaders);
     if (kept == null) {
       dates.remove(recurrenceDate);
     } else {

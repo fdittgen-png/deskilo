@@ -191,6 +191,8 @@ const _switches = <WorkspaceFeature>{
   WorkspaceFeature.projectSchedule,
   // Bring data from a file: nothing to set up.
   WorkspaceFeature.dataTakeOn,
+  // Delivery charges: nothing to set up.
+  WorkspaceFeature.deliveryCharges,
 };
 
 Set<WorkspaceFeature> _levelled() => {

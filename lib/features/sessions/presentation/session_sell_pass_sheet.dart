@@ -21,10 +21,12 @@ import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../money/providers/service_category_providers.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, myPermissionsProvider;
 import '../application/session_refusal_reads.dart' show saleNeedsInvoices;
 import '../domain/class_price.dart';
+import '../domain/passes_by_activity.dart';
 import '../domain/session_desk_customers.dart';
 import '../domain/session_desk_tasks.dart';
 import '../providers/session_desk_customer_providers.dart';
@@ -35,6 +37,7 @@ import 'class_price_words.dart';
 import 'session_client_picker.dart';
 import 'session_product_sheet.dart';
 import 'session_product_words.dart';
+import 'widgets/pass_group_heading.dart';
 
 /// Opens the sale in [workspaceId], to [customer] when it was opened from one; true when a pass was sold.
 Future<bool> showSellPassSheet(BuildContext context, {required String workspaceId, DeskCustomer? customer}) async =>
@@ -150,18 +153,35 @@ class _SellPassSheetState extends ConsumerState<_SellPassSheet> {
     );
   }
 
-  /// The choice among [sold], each with its price and what it gives; said so when nothing is on sale.
+  /// The choice among [sold], each with its price and what it gives, under the activity it is for; said so when nothing is
+  /// on sale.
   Widget _productField(AppLocalizations l10n, List<SessionProduct> sold, VoidCallback refresh) {
     if (sold.isEmpty) return Text(l10n.sessionProductsEmpty, key: const ValueKey('sell-pass-no-product'));
     final format = appFormatOf(context);
     final vat = ref.watch(sessionProductVatProvider);
     final offers = {for (final p in sold) p.id: _productOffer(l10n, format, p, vat)};
+    final groups = passesByActivity(
+      sold,
+      ref.watch(serviceCategoriesProvider(widget.workspaceId)).settled,
+      (p) => p.categoryIds,
+    );
+    final headings = {
+      for (final group in groups)
+        group.passes.first.id: ?passGroupTitle(l10n, group),
+    };
     return AppDropdownField<String>(
       key: const ValueKey('desk-task-sell-choice'),
       fieldKey: 'choice',
       label: l10n.deskTaskProduct,
       value: _chosen,
-      items: [for (final p in sold) (p.id, p.name)],
+      items: [
+        for (final group in groups)
+          for (final p in group.passes) (p.id, p.name),
+      ],
+      headingBefore: (id) => switch (headings[id]) {
+        final title? => PassGroupHeading(title),
+        null => null,
+      },
       details: (id) => offers[id],
       // the closed field names the product alone, so what it costs stands under it
       helper: offers[_chosen],

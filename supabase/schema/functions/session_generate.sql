@@ -186,7 +186,9 @@ begin
               case when v_detail = 'room_reserved' then 'room_reserved' else 'room_place_booked' end);
           when sqlstate 'DKO02' then
             get stacked diagnostics v_detail = pg_exception_detail;
-            raise exception '% is already taken on %', case v_detail when 'room_taken' then 'the room' else 'the practitioner' end,
+            raise exception '% on %', case when v_detail = 'room_taken' then 'the room is already taken'
+                    when v_detail in ('room_activity', 'practitioner_activity', 'room_engagement') then sqlerrm
+                    else 'the practitioner is already taken' end,
                   v_on using errcode = 'DKO02', detail = v_detail, hint = v_on::text;
           end;
         end if;
