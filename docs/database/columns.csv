@@ -6038,6 +6038,21 @@ public,session_timetable_exceptions,table,14,created_by_user,uuid,false,,,,false
 public,session_timetable_exceptions,table,15,modified_by_user,uuid,false,,,,false,,
 public,session_timetable_exceptions,table,16,leaders,jsonb,false,,,,false,,
 public,session_timetable_exceptions,table,17,capacity,integer,false,,,,false,,
+public,session_variants,table,1,code,text,true,,,,true,,
+public,session_variants,table,2,family,text,true,,,,false,public.business_kinds.code,"The kind of business this kind of activity works like: studio, practice or salon"
+public,session_variants,table,3,usual_offer,text,true,,,,false,,What it proposes first: a class or an appointment
+public,session_variants,table,4,person_word,text,false,,,,false,,The key of the word for the person who gives a session; empty: the word of the product
+public,session_variants,table,5,session_word,text,false,,,,false,,The key of the word for a session; empty: the word of the product
+public,session_variants,table,6,client_word,text,false,,,,false,,The key of the word for a client; empty: the word of the product
+public,session_variants,table,7,starter_categories,text[],true,'{}'::text[],,,false,,"The keys of the categories of services it starts with, at most four"
+public,session_variants,table,8,sort_order,integer,true,,,,false,,
+public,session_variants,table,9,active,boolean,true,true,,,false,,
+public,session_variants,table,10,created_datetime,timestamp with time zone,true,now(),,,false,,
+public,session_variants,table,11,modified_datetime,timestamp with time zone,true,now(),,,false,,
+public,session_variants,table,12,company_id,uuid,false,,,,false,,
+public,session_variants,table,13,site_id,uuid,false,,,,false,,
+public,session_variants,table,14,created_by_user,uuid,false,,,,false,,
+public,session_variants,table,15,modified_by_user,uuid,false,,,,false,,
 public,session_withdrawal_notices,table,1,id,uuid,true,gen_random_uuid(),,,true,,
 public,session_withdrawal_notices,table,2,workspace_id,uuid,true,,,,false,public.session_entitlements.workspace_id; public.workspaces.id; public.invoices.workspace_id; public.session_place_purchases.workspace_id,
 public,session_withdrawal_notices,table,3,purchase_id,uuid,true,,,,false,public.session_place_purchases.id,

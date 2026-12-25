@@ -3017,6 +3017,63 @@
   "@attentionKindYours": {
     "description": "What needs you: the heading of the person's own work in this business (a class place offered, a booking without an answer, documents to pay, message requests)"
   },
+  "attentionLinkedCredit": "Credit note {number} from {seller} · {amount}",
+  "@attentionLinkedCredit": {
+    "description": "Line of What needs you: one delivered credit note (number: a reference; amount: arrives formatted)",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "seller": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionLinkedInvoice": "Invoice {number} from {seller} · {amount}",
+  "@attentionLinkedInvoice": {
+    "description": "Line of What needs you: one delivered invoice without a due day (number: a reference; amount: arrives formatted)",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "seller": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionLinkedInvoiceDue": "Invoice {number} from {seller} · {amount} · due {day}",
+  "@attentionLinkedInvoiceDue": {
+    "description": "Line of What needs you: one delivered invoice with its due day (number: a reference; amount: arrives formatted)",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "seller": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionLinkedInvoices": "{count, plural, one{Take over 1 invoice of a linked business} other{Take over {count} invoices of linked businesses}}",
+  "@attentionLinkedInvoices": {
+    "description": "Line of What needs you: several delivered invoices wait",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "attentionMakeStockCounts": "{count, plural, one{Make 1 cycle count that is due} other{Make {count} cycle counts that are due}}",
   "@attentionMakeStockCounts": {
     "description": "What needs you: the line for cycle counts whose due day has come",
@@ -3220,7 +3277,7 @@
       }
     }
   },
-  "attentionUnreadMoney": "{part, select, purchaseApprovals{The purchase documents to decide could not be read} settlementReviews{The settlement reports kept for review could not be read} eInvoiceInbox{The supplier e-invoices received could not be read} bankLines{The bank movements to match could not be read} vatReturns{The VAT returns could not be read} openClassPlaces{The class places still open could not be read} accountingConnections{The accounting connections could not be read} other{A part of this list could not be read}}",
+  "attentionUnreadMoney": "{part, select, linkedInvoices{The invoices of linked businesses could not be read} purchaseApprovals{The purchase documents to decide could not be read} settlementReviews{The settlement reports kept for review could not be read} eInvoiceInbox{The supplier e-invoices could not be read} bankLines{The bank movements to match could not be read} vatReturns{The VAT returns could not be read} openClassPlaces{The class places still open could not be read} accountingConnections{The accounting connections could not be read} other{A part of this list could not be read}}",
   "@attentionUnreadMoney": {
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed.",
     "placeholders": {
@@ -21544,6 +21601,22 @@
       }
     }
   },
+  "eInvoiceCheckOther": "Look at this invoice closely before you take it over.",
+  "@eInvoiceCheckOther": {
+    "description": "To check: a reason this version of the app does not know"
+  },
+  "eInvoiceCheckPayTo": "This invoice came twice, with different accounts to pay to.",
+  "@eInvoiceCheckPayTo": {
+    "description": "To check: the file and the delivered invoice name different accounts"
+  },
+  "eInvoiceCheckSameNumber": "Another invoice with this number is already here.",
+  "@eInvoiceCheckSameNumber": {
+    "description": "To check: an entry of the inbox has the same number"
+  },
+  "eInvoiceCheckTaxNumber": "The tax number on this invoice is not the one you have recorded for this supplier.",
+  "@eInvoiceCheckTaxNumber": {
+    "description": "To check: the tax number differs from the supplier record"
+  },
   "eInvoiceContactEmailField": "Invoicing contact e-mail",
   "@eInvoiceContactEmailField": {
     "description": "#2358 field: seller contact e-mail"
@@ -21883,6 +21956,18 @@
   "@eInvoiceMandateTitle": {
     "description": "#2358 e-invoice sheet: header above the mandate calendar"
   },
+  "eInvoiceOriginBoth": "From the linked business and as a file",
+  "@eInvoiceOriginBoth": {
+    "description": "Where a received invoice came from: both ways"
+  },
+  "eInvoiceOriginFile": "As a file",
+  "@eInvoiceOriginFile": {
+    "description": "Where a received invoice came from: a file"
+  },
+  "eInvoiceOriginLinked": "From the linked business",
+  "@eInvoiceOriginLinked": {
+    "description": "Where a received invoice came from: sent by the linked business"
+  },
   "eInvoiceProviderEsVerifactu": "Verifactu (AEAT)",
   "@eInvoiceProviderEsVerifactu": {
     "description": "#3932 connector name"
@@ -22065,6 +22150,10 @@
   "eInvoiceTestFieldsTitle": "Test environment (UAT)",
   "@eInvoiceTestFieldsTitle": {
     "description": "#3882 e-invoice config: the test-environment fields of the chosen connector"
+  },
+  "eInvoiceToCheck": "To check",
+  "@eInvoiceToCheck": {
+    "description": "Heading of what a person should look at on a received invoice"
   },
   "eInvoiceUploadFailed": "The PDF could not be added. Try again.",
   "@eInvoiceUploadFailed": {
@@ -41456,6 +41545,88 @@
   "@linkedDetailsYours": {
     "description": "Column: what this business has on the record."
   },
+  "linkedInvoiceCreditBillMissing": "It corrects invoice {number}, and no approved bill of this seller has that number. Choose the bill.",
+  "@linkedInvoiceCreditBillMissing": {
+    "description": "A delivered credit note whose bill was not found (number: a reference)",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedInvoiceCreditNoBill": "It names no invoice. Choose the bill it corrects.",
+  "@linkedInvoiceCreditNoBill": {
+    "description": "A delivered credit note that names no invoice"
+  },
+  "linkedInvoiceCreditTitle": "Credit note {number} from {seller}",
+  "@linkedInvoiceCreditTitle": {
+    "description": "Title of the page of a delivered credit note (number: a reference)",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedInvoiceNewAccount": "New account. Ask {seller} before you pay.",
+  "@linkedInvoiceNewAccount": {
+    "description": "Beside an invoice of a linked business that names an account its seller was never paid on",
+    "placeholders": {
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedInvoiceNotRead": "The invoice could not be opened. Try again.",
+  "@linkedInvoiceNotRead": {
+    "description": "A delivered invoice was not read"
+  },
+  "linkedInvoiceNotTaken": "The invoice was not taken over.",
+  "@linkedInvoiceNotTaken": {
+    "description": "A refusal without a sentence of its own"
+  },
+  "linkedInvoiceRateUnknown": "{line}: your business has no VAT rate of {rate}. The seller’s amounts stay as they are; check this line.",
+  "@linkedInvoiceRateUnknown": {
+    "description": "Marks a delivered line whose VAT rate this business lacks (line: the words of the line; its place, already formatted, where it has none)",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedInvoiceReadOnly": "You can read this invoice. A person who manages the purchases takes it over.",
+  "@linkedInvoiceReadOnly": {
+    "description": "For a person without the right to manage purchases"
+  },
+  "linkedInvoiceRefusedBusy": "This request was used for something else. Close the page and open the invoice again.",
+  "@linkedInvoiceRefusedBusy": {
+    "description": "Refusal: the request id conflicts"
+  },
+  "linkedInvoiceRefusedDecided": "Somebody has already decided on this invoice.",
+  "@linkedInvoiceRefusedDecided": {
+    "description": "Refusal: already decided"
+  },
+  "linkedInvoiceRefusedGone": "This invoice is not here any more, or you may not manage the purchases.",
+  "@linkedInvoiceRefusedGone": {
+    "description": "Refusal: unknown entry or missing right"
+  },
+  "linkedInvoiceRefusedPurchasesOff": "Purchases are switched off in this business. Switch them on to take the invoice over.",
+  "@linkedInvoiceRefusedPurchasesOff": {
+    "description": "Refusal: the purchases are off"
+  },
+  "linkedInvoiceRefusedRecorded": "A purchase of this supplier with this number is recorded already. Look for it in the purchases.",
+  "@linkedInvoiceRefusedRecorded": {
+    "description": "Refusal: the reference is recorded"
+  },
+  "linkedInvoiceRefusedSupplier": "This invoice belongs to another supplier.",
+  "@linkedInvoiceRefusedSupplier": {
+    "description": "Refusal: another supplier"
+  },
   "linkedInvoiceSendTo": "Send to {business}",
   "@linkedInvoiceSendTo": {
     "description": "Sends an invoice issued before the link to the linked business, under More.",
@@ -41464,6 +41635,51 @@
         "type": "String"
       }
     }
+  },
+  "linkedInvoiceTakeOver": "Take over",
+  "@linkedInvoiceTakeOver": {
+    "description": "Button: the delivered invoice becomes a draft purchase"
+  },
+  "linkedInvoiceTaken": "Invoice {number} is now a draft purchase.",
+  "@linkedInvoiceTaken": {
+    "description": "Said once a delivered invoice was taken over (number: a reference)",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedInvoiceTakenAlready": "Somebody has already taken this invoice over. This is the draft.",
+  "@linkedInvoiceTakenAlready": {
+    "description": "Said when another person was first"
+  },
+  "linkedInvoiceTaxWithoutRate": "{line}: the seller states {tax} of VAT without its rates. It is kept as it stands.",
+  "@linkedInvoiceTaxWithoutRate": {
+    "description": "A delivered line that states VAT without a rate (line: the words of the line; its place, already formatted, where it has none)",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "tax": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedInvoiceTitle": "Invoice {number} from {seller}",
+  "@linkedInvoiceTitle": {
+    "description": "Title of the page of a delivered invoice (number: a reference)",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedInvoicesTitle": "Invoices from linked businesses",
+  "@linkedInvoicesTitle": {
+    "description": "Heading of the delivered invoices on the page of purchases"
   },
   "linkedRentalsNoCharge": "no charge yet",
   "@linkedRentalsNoCharge": {
@@ -41493,6 +41709,10 @@
         "type": "String"
       }
     }
+  },
+  "linkedWriteConversation": "Open the conversation",
+  "@linkedWriteConversation": {
+    "description": "The button that leaves the invoice for the conversation the message went to."
   },
   "linkedWriteDoor": "Write",
   "@linkedWriteDoor": {
@@ -41529,6 +41749,10 @@
   "linkedWriteSend": "Send",
   "@linkedWriteSend": {
     "description": "Sends the message to the linked business."
+  },
+  "linkedWriteSent": "Your message was sent.",
+  "@linkedWriteSent": {
+    "description": "Said on an invoice of a linked business after a message about it was sent; the invoice stays open."
   },
   "linkedWriteTo": "Write to {business}",
   "@linkedWriteTo": {
@@ -54848,12 +55072,64 @@
       }
     }
   },
+  "projectsAddToTeam": "Add to team",
+  "@projectsAddToTeam": {
+    "description": "Button that adds a partner to a project."
+  },
+  "projectsAllWork": "All work",
+  "@projectsAllWork": {
+    "description": "Under the timeline of a project: opens its whole work."
+  },
+  "projectsAlsoChanged": "Meanwhile somebody else changed: {fields}. Nothing was saved; what you typed is still here.",
+  "@projectsAlsoChanged": {
+    "description": "Above the buttons of a project's form, when it was not saved: another person gave the same fields other values while the form was open. fields names them as the form does, one or several, separated by commas. Beside it stands the button \"Load the project again\"; pressing Save again files what was typed.",
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
   "projectsAmount": "{decimals, plural, =0{Enter a positive whole amount} one{Enter a positive amount with at most 1 decimal} other{Enter a positive amount with at most {decimals} decimals}}",
   "@projectsAmount": {
     "description": "Shown under a project amount field whose value is not a positive amount, or has more decimals than the currency; decimals is how many it may have.",
     "placeholders": {
       "decimals": {
         "type": "int"
+      }
+    }
+  },
+  "projectsAmounts": "Amounts before VAT",
+  "@projectsAmounts": {
+    "description": "Heading of a project's amounts: its sales by how far they are, its cost and its margin."
+  },
+  "projectsBudget": "Budget",
+  "@projectsBudget": {
+    "description": "A figure of a project: what was done, against its budget."
+  },
+  "projectsBudgetOf": "of {budget}",
+  "@projectsBudgetOf": {
+    "description": "Under a sum: the budget it counts against.",
+    "placeholders": {
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsBudgetOver": "of {budget}, over the budget",
+  "@projectsBudgetOver": {
+    "description": "Under a sum that is more than its budget.",
+    "placeholders": {
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsBudgetWithin": "of {budget}, within the budget",
+  "@projectsBudgetWithin": {
+    "description": "Under a sum that stays within its budget.",
+    "placeholders": {
+      "budget": {
+        "type": "String"
       }
     }
   },
@@ -54885,13 +55161,62 @@
   "@projectsColPeriod": {
     "description": "Column of the projects table: the project's start and end."
   },
-  "projectsContactsPartial": "Some names of customers or suppliers could not be loaded.",
+  "projectsContactsPartial": "Some names could not be loaded.",
   "@projectsContactsPartial": {
     "description": "Shown above the projects when the customers or suppliers could not be read."
   },
   "projectsCostHelper": "The supplier’s bill adds the VAT.",
   "@projectsCostHelper": {
     "description": "Under the cost before VAT"
+  },
+  "projectsCostOf": "cost {cost} of {budget}",
+  "@projectsCostOf": {
+    "description": "Under the margin: the costs and what the project may cost.",
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsCostOver": "cost {cost} of {budget}, over",
+  "@projectsCostOver": {
+    "description": "Under the margin: the costs, more than the project may cost.",
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsCostSoFar": "Cost so far",
+  "@projectsCostSoFar": {
+    "description": "The costs of a project up to today."
+  },
+  "projectsCostWithin": "cost {cost} of {budget}, within",
+  "@projectsCostWithin": {
+    "description": "Under the margin: the costs, within what the project may cost.",
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsCostsWithVat": "{count, plural, one{1 cost includes VAT} other{{count} costs include VAT}}",
+  "@projectsCostsWithVat": {
+    "description": "Why the margin of a project is not known.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "projectsCreateBothDrafts": "Create both drafts",
   "@projectsCreateBothDrafts": {
@@ -54924,6 +55249,15 @@
   "projectsEndBeforeStart": "The end is before the start",
   "@projectsEndBeforeStart": {
     "description": "Said under the end of a project when it lies before its start"
+  },
+  "projectsEndedOn": "Ended on {day}",
+  "@projectsEndedOn": {
+    "description": "State of a project whose last day is over.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   },
   "projectsEntriesOutside": "{count, plural, one{1 entry falls outside the new dates} other{{count} entries fall outside the new dates}}: move them first.",
   "@projectsEntriesOutside": {
@@ -55007,6 +55341,10 @@
   "@projectsFieldCost": {
     "description": "What a supplier asks for a sale or a purchase, before VAT"
   },
+  "projectsFieldCostBudget": "Cost budget",
+  "@projectsFieldCostBudget": {
+    "description": "What a project may cost, before VAT"
+  },
   "projectsFieldCostHourly": "Cost before VAT / h",
   "@projectsFieldCostHourly": {
     "description": "What a supplier asks for an hour, before VAT"
@@ -55022,6 +55360,10 @@
   "projectsFieldHours": "Planned hours",
   "@projectsFieldHours": {
     "description": "The hours planned for a project"
+  },
+  "projectsFieldLead": "Lead",
+  "@projectsFieldLead": {
+    "description": "The member who leads a project"
   },
   "projectsFieldName": "Name",
   "@projectsFieldName": {
@@ -55046,6 +55388,10 @@
   "projectsFieldSupplier": "Supplier · Deskilo or external",
   "@projectsFieldSupplier": {
     "description": "Label of the supplier picker of a project entry; the supplier is a Deskilo member or an external one."
+  },
+  "projectsFieldSupply": "Kind of service",
+  "@projectsFieldSupply": {
+    "description": "What a project supplies: general services, or work on a building or land"
   },
   "projectsFieldTime": "Time",
   "@projectsFieldTime": {
@@ -55080,6 +55426,10 @@
       }
     }
   },
+  "projectsHoursPositive": "Enter more than 0 hours, or leave it empty.",
+  "@projectsHoursPositive": {
+    "description": "Under the field \"Planned hours\" of a project when 0 was typed."
+  },
   "projectsInvoice": "Invoice time and sales",
   "@projectsInvoice": {
     "description": "Button of a project that puts its open recorded time and sales into one invoice draft and opens it."
@@ -55104,9 +55454,30 @@
   "@projectsKindTime": {
     "description": "Kind of project entry: billable working time."
   },
+  "projectsLeadGone": "This person is no longer active here. Choose someone else, or Nobody.",
+  "@projectsLeadGone": {
+    "description": "Under the field \"Lead\" of a project: the chosen member left meanwhile"
+  },
+  "projectsLedBy": "Led by {name}",
+  "@projectsLedBy": {
+    "description": "Who leads the project.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsLoadAgain": "Load the project again",
+  "@projectsLoadAgain": {
+    "description": "Button beside the message that somebody else changed the same fields of a project: the form then shows the project as it stands now, and what was typed is dropped."
+  },
   "projectsLogTime": "Log as billable time",
   "@projectsLogTime": {
     "description": "Button that turns a scheduled event into billable time."
+  },
+  "projectsMargin": "Margin",
+  "@projectsMargin": {
+    "description": "The sales of a project less its costs."
   },
   "projectsMenu": "Projects",
   "@projectsMenu": {
@@ -55133,13 +55504,57 @@
   "@projectsNewSupplier": {
     "description": "Last choice of the supplier list: makes a new supplier"
   },
+  "projectsNextEvent": "Next: {label}, {day}, {time}, {length}",
+  "@projectsNextEvent": {
+    "description": "The next event of a project; the day, the time and how long it takes arrive formatted.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
   "projectsNoAnswer": "No answer came, so we do not know whether this was saved. Try again: nothing is saved twice.",
   "@projectsNoAnswer": {
     "description": "Shown when the connection was lost while a project, an entry or an invoice draft was being saved. What was typed stays in the form."
   },
+  "projectsNoBudget": "no budget",
+  "@projectsNoBudget": {
+    "description": "Under a sum without a budget."
+  },
   "projectsNoCustomer": "No customer",
   "@projectsNoCustomer": {
     "description": "Stands where the customer of a project is named, when the project has none."
+  },
+  "projectsNoPlannedHours": "no planned hours",
+  "@projectsNoPlannedHours": {
+    "description": "Under the time recorded on a project without planned hours."
+  },
+  "projectsOfPlanned": "of {planned} planned",
+  "@projectsOfPlanned": {
+    "description": "Under the time recorded on a project: the planned hours.",
+    "placeholders": {
+      "planned": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsOnVoidInvoice": "{count, plural, one{1 entry is on an invoice that was voided or credited in full} other{{count} entries are on an invoice that was voided or credited in full}}",
+  "@projectsOnVoidInvoice": {
+    "description": "Under the figures of a project: entries that count in none of them.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "projectsOpenEnd": "{starts}, open end",
   "@projectsOpenEnd": {
@@ -55178,6 +55593,10 @@
       }
     }
   },
+  "projectsRateGone": "This rate is no longer in use. Choose another one, or the usual rate.",
+  "@projectsRateGone": {
+    "description": "Under the field \"VAT rate\" of a project: the chosen rate was switched off meanwhile"
+  },
   "projectsRefresh": "Refresh projects",
   "@projectsRefresh": {
     "description": "Tooltip of the button that reads the projects again."
@@ -55206,26 +55625,30 @@
   "@projectsReviewInvoice": {
     "description": "Button that opens the sales invoice made from a project entry."
   },
-  "projectsSalesNoBudget": "Sales before VAT: {sales}, no budget",
-  "@projectsSalesNoBudget": {
-    "description": "An open project with no budget: what its time and sales come to before VAT; the amount arrives formatted with its currency.",
+  "projectsRunsOpen": "Runs, open end",
+  "@projectsRunsOpen": {
+    "description": "State of a running project without a last day."
+  },
+  "projectsRunsUntil": "Runs until {day}",
+  "@projectsRunsUntil": {
+    "description": "State of a running project with a last day.",
     "placeholders": {
-      "sales": {
+      "day": {
         "type": "String"
       }
     }
   },
-  "projectsSalesOf": "Sales before VAT: {sales} of {budget}",
-  "@projectsSalesOf": {
-    "description": "An open project: what its time and sales come to before VAT, out of its budget; both amounts arrive formatted with their currency.",
-    "placeholders": {
-      "sales": {
-        "type": "String"
-      },
-      "budget": {
-        "type": "String"
-      }
-    }
+  "projectsSalesInvoiced": "Invoiced, not paid",
+  "@projectsSalesInvoiced": {
+    "description": "Sales of a project on an invoice that is not paid in full."
+  },
+  "projectsSalesOnDraft": "On a draft",
+  "@projectsSalesOnDraft": {
+    "description": "Sales of a project on an invoice draft."
+  },
+  "projectsSalesPlanned": "Planned for later",
+  "@projectsSalesPlanned": {
+    "description": "Sales of a project dated after today."
   },
   "projectsScheduleEvent": "New event",
   "@projectsScheduleEvent": {
@@ -55235,9 +55658,42 @@
   "@projectsShowOnCalendar": {
     "description": "Button choosing the optional start time that shows billable time on the calendar."
   },
+  "projectsStartsOn": "Starts on {day}",
+  "@projectsStartsOn": {
+    "description": "State of a project that has not begun.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
   "projectsSuppliersLoading": "Loading suppliers…",
   "@projectsSuppliersLoading": {
     "description": "Under the supplier list while it is read"
+  },
+  "projectsSupplyGeneral": "General services",
+  "@projectsSupplyGeneral": {
+    "description": "A kind of service of a project"
+  },
+  "projectsSupplyProperty": "Work on a building or land",
+  "@projectsSupplyProperty": {
+    "description": "A kind of service of a project"
+  },
+  "projectsSupplyUnknown": "Choose one of the two kinds of service.",
+  "@projectsSupplyUnknown": {
+    "description": "Under the field \"Kind of service\" of a project: the server does not know the choice"
+  },
+  "projectsSupplyWhy": "It decides which country’s VAT applies for customers abroad.",
+  "@projectsSupplyWhy": {
+    "description": "Under the field \"Kind of service\" of a project: what the choice is for"
+  },
+  "projectsTabTeam": "Team",
+  "@projectsTabTeam": {
+    "description": "The part of a project’s page with the people: customer, lead, partners."
+  },
+  "projectsTabWork": "Work",
+  "@projectsTabWork": {
+    "description": "The part of a project’s page with its work: time, sales, purchases and events."
   },
   "projectsTimeHint": "For example 2 d, 7.5 h, 1:30 or 90 min",
   "@projectsTimeHint": {
@@ -55246,27 +55702,6 @@
   "projectsTimeInvalid": "Choose a start time that exists on this day",
   "@projectsTimeInvalid": {
     "description": "Shown when no start time is chosen, or the clock skips the chosen one on that day."
-  },
-  "projectsTimeNoPlan": "Time: {time}, no planned hours",
-  "@projectsTimeNoPlan": {
-    "description": "An open project with no planned hours: the time recorded on it, as \"5 h 30 min\".",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "projectsTimeOf": "Time: {time} of {planned}",
-  "@projectsTimeOf": {
-    "description": "An open project: the time recorded on it out of the time planned; both arrive as \"5 h 30 min\".",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      },
-      "planned": {
-        "type": "String"
-      }
-    }
   },
   "projectsTimeRead": "= {time}",
   "@projectsTimeRead": {
@@ -55295,6 +55730,10 @@
   "projectsTimeUnread": "Write the time like 2 d, 7.5 h, 1:30 or 90 min",
   "@projectsTimeUnread": {
     "description": "The time field could not read what was typed"
+  },
+  "projectsTimelineEmpty": "Nothing recorded yet.",
+  "@projectsTimelineEmpty": {
+    "description": "In the timeline of a project without work."
   },
   "projectsTooLarge": "This number is too large",
   "@projectsTooLarge": {

@@ -138,6 +138,8 @@ de profileStatusFieldLabel
 de profileStatusTitle
 de profilesPairProd
 de projectScheduleFieldPhase
+de projectsBudget
+de projectsTabTeam
 de purchaseBillOptional
 de pushPendingTitle
 de quoteRevisionLine
@@ -472,6 +474,7 @@ fr portalDescription
 fr profilePhotoTitle
 fr profilesPairProd
 fr projectScheduleFieldPhase
+fr projectsBudget
 fr purchasesDescription
 fr purchasesTabDocuments
 fr purchasesTotal
@@ -639,6 +642,8 @@ it paymentMethodWise
 it paymentProviderMollie
 it portalChat
 it profilesPairProd
+it projectsBudget
+it projectsTabTeam
 it pushPendingTitle
 it regionalClockAuto
 it reportDesignFileTypeLabel

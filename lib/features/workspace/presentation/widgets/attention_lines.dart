@@ -289,6 +289,7 @@ String _attentionTitle(AppLocalizations l10n, Attention item, AppFormat format) 
         l10n.attentionReviewSettlements(item.count),
       AttentionAction.reviewEInvoices =>
         l10n.attentionReviewEInvoices(item.count),
+      AttentionAction.takeOverInvoices => _deliveredTitle(l10n, item, format),
       AttentionAction.matchBankLines => l10n.attentionMatchBankLines(item.count),
       AttentionAction.fileVatReturns => l10n.attentionFileVatReturns(item.count),
       AttentionAction.reconnectAccounting =>
@@ -330,6 +331,19 @@ String _unblockTitle(AppLocalizations l10n, Attention item) =>
             WorkspaceFeature.values.first,
       ),
     );
+
+/// The sentence of the delivered invoices: the one there is with its number, its seller, its amount and its due day; how many
+/// where there are several.
+String _deliveredTitle(AppLocalizations l10n, Attention item, AppFormat format) {
+  final d = item.document;
+  if (d == null) return l10n.attentionLinkedInvoices(item.count);
+  final amount = format.money(d.total.minor, currency: d.total.currency);
+  if (d.isCredit) return l10n.attentionLinkedCredit(d.number, d.sender, amount);
+  return switch (d.dueOn) {
+    final due? => l10n.attentionLinkedInvoiceDue(d.number, d.sender, amount, format.dates(DateShape.monthDay).format(due)),
+    null => l10n.attentionLinkedInvoice(d.number, d.sender, amount),
+  };
+}
 
 /// The sentence of the class places nobody paid for: how many, and what they
 /// owe together in their own currency.
@@ -428,6 +442,7 @@ String _usualRoute(AttentionAction action) => switch (action) {
       AttentionAction.settleClassPlaces => Routes.sessionRoster,
       AttentionAction.reviewSettlements => '/payment-config',
       AttentionAction.reviewEInvoices => '/einvoice-config',
+      AttentionAction.takeOverInvoices => Routes.moneyPurchases,
       AttentionAction.matchBankLines => '/money/bank',
       AttentionAction.fileVatReturns => '/vat-declarations',
       AttentionAction.reconnectAccounting => '/money/accounting',

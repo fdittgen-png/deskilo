@@ -136,6 +136,7 @@
   "user.money.purchases.bill-draft": "Modificare una fattura in bozza",
   "user.money.purchases.delivery": "Registrare una consegna",
   "user.money.purchases.credit-note": "Registrare la nota di credito di un fornitore",
+  "user.money.purchases.linked": "Una fattura di un’azienda collegata",
   "user.money.purchases.category": "La categoria di una fattura fornitore",
   "user.money.purchases.to-pay": "Ciò che lo spazio deve: Da pagare",
   "user.money.purchases.recurring": "Costi ricorrenti",

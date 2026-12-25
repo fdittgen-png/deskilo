@@ -26,12 +26,6 @@ int projectAmountDecimals(ExactDecimal amount) {
 BigInt projectAmountUnits(ExactDecimal amount, int scale) =>
     amount.units * BigInt.from(10).pow(scale) ~/ amount.denominator;
 
-/// The sum of [amounts], exactly.
-ExactDecimal projectAmountSum(Iterable<ExactDecimal> amounts) {
-  final scale = amounts.fold(0, (most, a) => math.max(most, projectAmountDecimals(a)));
-  return _decimal(amounts.fold(BigInt.zero, (sum, a) => sum + projectAmountUnits(a, scale)), scale);
-}
-
 /// What [minutes] cost at [hourly], rounded half up to [decimals], or to the decimals of [hourly] where it has more: the
 /// net amount the invoice will state for them.
 ExactDecimal projectTimeAmount(ExactDecimal hourly, int minutes, int decimals) {

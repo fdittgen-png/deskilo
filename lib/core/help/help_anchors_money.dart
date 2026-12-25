@@ -33,6 +33,9 @@ abstract final class MoneyHelpAnchor {
   /// #4168 — a billing customer linked to the business it is: the id a
   /// business gives a supplier, the supplier's request, and the answer.
   static const moneyBillingLink = 'user.money.customers.link';
+
+  /// An invoice of a linked business: where it waits, how it is taken over, and what its new account means.
+  static const moneyPurchasesLinked = 'user.money.purchases.linked';
   static const moneyBilledToYou = 'user.money.finances.billed';
 
   /// #4165 — a customer invoice without a month: issued by the business, paid by the customer apart from monthly invoices.

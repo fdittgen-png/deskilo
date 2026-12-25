@@ -90,4 +90,10 @@ extension FakeWorkspaceMembership on FakeWorkspaceRepository {
   /// [id]'s membership of this space, or null when they hold none.
   Member? memberOf(String id) =>
       [myMember, ...otherMembers].where((m) => m.id == id).firstOrNull;
+
+  /// Whether [id] is an active member and no kiosk: someone who may be put in charge of something.
+  bool isActivePerson(String id) => switch (memberOf(id)) {
+    final m? => m.status == MemberStatus.active && !m.isKiosk,
+    null => false,
+  };
 }

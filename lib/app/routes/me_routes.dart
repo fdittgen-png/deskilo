@@ -85,7 +85,7 @@ Future<void> _openMeRecord(BuildContext context, WidgetRef ref, MeCalendarItem i
   final location = switch (item.kind) {
     MeCalendarKind.booking => Routes.reservation(Uri.encodeComponent(item.id)),
     MeCalendarKind.teaching => Routes.sessionRosterOf(Uri.encodeComponent(item.id)),
-    MeCalendarKind.project => Routes.moneyProject(Uri.encodeComponent(item.id)),
+    MeCalendarKind.project => Routes.moneyProject(Uri.encodeComponent(item.id), tab: ProjectTab.work),
     MeCalendarKind.request || MeCalendarKind.decision => Routes.events,
     _ => null,
   };

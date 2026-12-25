@@ -3246,6 +3246,31 @@ Ein Lieferant nimmt einen Teil einer Rechnung zurück, zum Beispiel für abgeleh
 
 **Siehe auch:** [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](#eine-lieferantenrechnung-von-der-erfassung-bis-zur-genehmigung) · [Eine Lieferung erfassen](#eine-lieferung-erfassen)
 
+<!-- anchor: user.money.purchases.linked -->
+### Eine Rechnung eines verknüpften Unternehmens
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ein verknüpftes Unternehmen, das Sie beliefert, sendet Ihnen seine Rechnung direkt. Niemand tippt sie ab: Sie sehen sie an, übernehmen sie, und sie ist ein Entwurf in Ihren Einkäufen.
+
+**Schritte**
+
+1. Die Rechnung steht unter [Was auf Sie wartet](https://fdittgen-png.github.io/deskilo/#/attention), mit ihrer Nummer, dem Unternehmen und dem Betrag. Mehrere stehen dort als eine Zeile. In [Einkäufe](https://fdittgen-png.github.io/deskilo/#/money/purchases) warten sie unter **Rechnungen verbundener Betriebe**.
+2. Tippen Sie auf die Rechnung. Die Seite ist mit den Zeilen, der MwSt. und dem Fälligkeitstag ausgefüllt, wie der Verkäufer sie nennt, und der Lieferant ist Ihr eigener Datensatz dieses Unternehmens.
+3. Lesen Sie, was oben steht: **Zu prüfen** und **Neues Konto**, wo es etwas gibt.
+4. Wählen Sie **Übernehmen**. Die Rechnung ist jetzt ein Einkaufsentwurf, und seine Seite öffnet sich. Von dort wird sie wie jede andere Rechnung zur Genehmigung eingereicht und bezahlt.
+
+**Gut zu wissen**
+
+- **Zu prüfen** nennt, worauf Sie achten sollten: Eine andere Rechnung mit dieser Nummer ist da, die Steuernummer ist nicht die erfasste, oder die Rechnung kam zweimal mit verschiedenen Konten für die Zahlung. Übernehmen können Sie die Rechnung trotzdem.
+- **Neues Konto.** Die App sagt **Neues Konto. Fragen Sie …, bevor Sie zahlen** mit dem Namen des Unternehmens, wenn Sie noch über keine Rechnung dieses Unternehmens mit diesem Konto entschieden haben. Fragen Sie auf einem Weg, den Sie schon kennen, nicht mit den Angaben auf der Rechnung. **Schreiben** sendet dem Unternehmen eine Nachricht: Die Rechnung bleibt offen, wie Sie sie verlassen haben, und **Zur Unterhaltung** bringt Sie dorthin. Der Datensatz des Lieferanten wird nicht geändert. Der Hinweis steht auch auf der Seite des Einkaufs, bis er genehmigt oder abgelehnt ist.
+- **Eine Gutschrift** öffnet sich mit der Rechnung, die sie berichtigt. Findet die App keine genehmigte Rechnung bei Ihnen, wählen Sie sie unter **Welche Rechnung berichtigt sie?**. Speichern Sie sie dann wie in [Die Gutschrift eines Lieferanten erfassen](#die-gutschrift-eines-lieferanten-erfassen).
+- **Einmal übernommen.** War jemand schneller, sagt die App es und öffnet diesen Entwurf.
+- **Ohne das Recht, Einkäufe zu erfassen** (**Lieferantenrechnungen erfassen**), können Sie die Rechnung lesen, und wer die Einkäufe verwaltet, übernimmt sie. Um sie überhaupt zu sehen, brauchen Sie **Workspace-Finanzen einsehen**.
+- Nichts wird von selbst genehmigt, gebucht oder bezahlt, und der Verkäufer erfährt nicht, was Sie mit der Rechnung tun.
+
+**Siehe auch:** [Eine Rechnung direkt an ein verknüpftes Unternehmen senden](#eine-rechnung-direkt-an-ein-verknüpftes-unternehmen-senden) · [Mit einem verknüpften Unternehmen arbeiten](#mit-einem-verknüpften-unternehmen-arbeiten) · [Eine Lieferantenrechnung, von der Erfassung bis zur Genehmigung](#eine-lieferantenrechnung-von-der-erfassung-bis-zur-genehmigung)
+
 <!-- anchor: user.money.purchases.category -->
 ### Die Kategorie einer Lieferantenrechnung
 
@@ -3813,7 +3838,7 @@ Wenn ein Kunde, ein Lieferant oder eine Lehrkraft von Ihnen ein Unternehmen ist,
 - Ein vertippter, benutzter, abgelaufener oder widerrufener Code wird mit denselben Worten abgelehnt. Eine erneute Anfrage nach einer verlorenen Antwort fragt nur einmal; nach einer Ablehnung nehmen Sie einen neuen Code.
 - Jede Seite beendet die Verknüpfung mit **Verknüpfung beenden**. Deren Angaben, das Schreiben aus dem Datensatz und die Liste des Gemieteten enden dann. Ihre Datensätze und Dokumente bleiben.
 
-**Siehe auch:** [Rechnungskunden](#rechnungskunden) · [Kontozugang für einen Rechnungskunden](#kontozugang-für-einen-rechnungskunden)
+**Siehe auch:** [Rechnungskunden](#rechnungskunden) · [Kontozugang für einen Rechnungskunden](#kontozugang-für-einen-rechnungskunden) · [Eine Rechnung eines verknüpften Unternehmens](#eine-rechnung-eines-verknüpften-unternehmens)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Eine Rechnung direkt an ein verknüpftes Unternehmen senden
@@ -3838,7 +3863,7 @@ Ihr Kunde ist ein verknüpftes Unternehmen, und Ihre Rechnung soll dort ohne Umw
 - Sie sehen, dass die Rechnung zugestellt wurde, und sonst nichts: Ob das andere Unternehmen sie gelesen, genehmigt oder bezahlt hat, sagt es Ihnen selbst.
 - Die Zeile fehlt, solange die Verknüpfung auf ihre Antwort wartet, und bei einem Kunden, der mit mehr als einem Unternehmen verknüpft ist. Eine stornierte Rechnung kann nicht gesendet werden.
 
-**Siehe auch:** [Mit einem verknüpften Unternehmen arbeiten](#mit-einem-verknüpften-unternehmen-arbeiten) · [Eine Kundenrechnung ohne Monat](#eine-kundenrechnung-ohne-monat)
+**Siehe auch:** [Mit einem verknüpften Unternehmen arbeiten](#mit-einem-verknüpften-unternehmen-arbeiten) · [Eine Kundenrechnung ohne Monat](#eine-kundenrechnung-ohne-monat) · [Eine Rechnung eines verknüpften Unternehmens](#eine-rechnung-eines-verknüpften-unternehmens)
 
 <!-- anchor: user.money.invoices.standalone -->
 ### Eine Kundenrechnung ohne Monat
@@ -8788,6 +8813,8 @@ Sie stellen einem Mitglied einen Monat in Rechnung.
 
 Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen, was es einbringt und was es kostet.
 
+<p><img src="images/user-invoicing-project-desk.de.b74cb7135.jpg" width="560"></p>
+
 **Schritte**
 
 1. Öffnen Sie unter **Verkauf & Zahlungseingang** die [Projekte](https://fdittgen-png.github.io/deskilo/#/money/projects) und tippen Sie auf **Neues Projekt**.
@@ -8796,21 +8823,27 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 
 **Gut zu wissen**
 
-- Der **Beginn** ist heute, bis Sie ihn ändern. Geben Sie das **Ende** oder eine **Dauer** in Tagen, Wochen oder Monaten an: Es gilt, was Sie zuletzt eingegeben haben, und das andere wird daraus berechnet. Ein neuer Beginn lässt das Ende stehen; liegt das Ende vor dem Beginn, steht das unter dem Feld.
-- An **Geplante Stunden** und **Budget ohne MwSt.** wird das Projekt gemessen.
-- Die Kategorie steht unter **Mehr**. **Neue Kategorie** legt dort eine an, für alle, die die Einstellungen des Unternehmens ändern dürfen. Ohne Kategorie ist das Projekt einfach nicht zugeordnet.
-- Tippen Sie im geöffneten Projekt auf **+ Zeit**, **+ Verkauf**, **+ Einkauf**, **+ Person** oder **+ Termin**. Das Projekt ist schon gewählt.
+- **Die Seite eines Projekts hat drei Tabs.** **Übersicht**: wo das Projekt steht. **Arbeit**: alles Erfasste, mit den Schaltflächen zum Hinzufügen. **Team**: der Kunde, wer das Projekt leitet, und die Partner. Auf einem breiten Bildschirm öffnet sich die Seite neben der Liste.
+
+<p><img src="images/user-invoicing-project-overview.de.b74cb7135.jpg" width="280"></p>
+
+- **Was die fünf Zahlen bedeuten.** **Zeit**: bis heute gearbeitet, gemessen an **Geplante Stunden**. **Budget**: abrechenbar, auf einem Entwurf oder berechnet, gemessen an **Budget ohne MwSt.** **Zu berechnen**: was Sie jetzt abrechnen können. **Unbezahlt**: berechnet und nicht bezahlt, mit MwSt.; alle anderen sind ohne. **Marge**: der Umsatz abzüglich der Kosten.
+- Kosten und Marge sieht nur, wer das Recht **Lieferantenrechnungen erfassen** hat. Wurden Kosten mit MwSt. eingegeben, steht statt der Marge **Unbekannt**.
+- Ein Eintrag, dessen Rechnung storniert oder ganz gutgeschrieben wurde, zählt nicht als Verkauf. Die Seite sagt, wie viele es sind.
+- Der **Verlauf** zeigt, was als Nächstes kommt und was zuletzt getan wurde. **Alle Arbeiten** öffnet den Tab **Arbeit**.
+- Tippen Sie im Tab **Arbeit** auf **+ Zeit**, **+ Verkauf**, **+ Einkauf**, **+ Person** oder **+ Termin**. Das Projekt ist schon gewählt. Mitten am Tag tippen Sie im [Kalender](https://fdittgen-png.github.io/deskilo/#/calendar) auf eine Arbeit: Das Projekt dazu öffnet sich in diesem Tab, dort, wo diese Arbeit steht.
+- Um ein Projekt abzurechnen, tippen Sie oben in der Übersicht auf **Zeit und Verkäufe abrechnen**. Zeit und Verkäufe, die noch nicht abgerechnet sind, kommen in einen Entwurf, auch die nach heute datierten; ein geplanter Termin nicht. Prüfen Sie den Entwurf und stellen Sie ihn aus wie jede Rechnung. Nichts wird zweimal abgerechnet.
 - Geben Sie eine Zeit so ein, wie Sie sie sagen: „2 T“, „7,5 h“, „1:30“ oder „90 min“. Ein Tag hat acht Stunden, und das Feld zeigt, wie es gelesen wurde, zum Beispiel „2 Tage = 16 h“. Eine Zahl allein sind Stunden.
-- Macht eine freie Mitarbeiterin oder ein freier Mitarbeiter die Arbeit, wählen Sie den Lieferanten und geben Sie neben Ihrem Preis die **Kosten ohne MwSt. / h** ein. Vorgeschlagen wird, was dieser Lieferant zuletzt in diesem Projekt verlangt hat, sonst in einem anderen. Der Eintrag zeigt danach, wie beide Beträge entstehen: „16 h × 80,00 € = 1.280,00 € · Kosten 840,00 € (Atelier Plume)“.
-- Die Lieferantenrechnung, die aus einem Eintrag entsteht, rechnet die MwSt. hinzu, zum Satz der letzten Rechnung dieses Lieferanten, sonst zu Ihrem eigenen Regelsatz. Vergleichen Sie sie mit dem Beleg, bevor Sie sie einreichen. Ein früherer Eintrag mit „inkl. MwSt.“ behält seinen Betrag.
-- Die Liste ist Ihre eigene: Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Leistungskategorien**, um eine hinzuzufügen oder umzubenennen. Ein neuer Name erscheint bei jedem Projekt, das ihr zugeordnet ist.
-- Eine stillgelegte Kategorie wird für ein neues Projekt nicht angeboten.
-- Ein Projekt, das angelegt wurde, bevor Kategorien gewählt wurden, behält die Worte, die es erhalten hat. Sind diese Worte der Name einer Ihrer Kategorien, wird das Projekt ihr zugeordnet; sonst zeigt es seine eigenen Worte.
-- Um ein Projekt zu ändern, öffnen Sie es und tippen Sie auf **Projekt bearbeiten**: Das Formular, mit dem es angelegt wurde, öffnet sich mit Name, Kunde, Kategorie, Daten und Grenzen. Worte, die keine Ihrer Kategorien sind, stehen im Feld, darunter „Wählen Sie eine Kategorie“, bis Sie eine wählen; ohne Auswahl gespeichert, behält das Projekt seine Worte.
-- Wird die Änderung abgelehnt, etwa weil ein neuer Zeitraum erfasste Arbeit außerhalb ließe, bleibt das Formular mit Ihren Eingaben offen und sagt es.
-- Können die Kategorien, die Kunden oder die Lieferanten nicht gelesen werden, nennt das Formular den Grund und bietet **Erneut versuchen** an; Ihre Eingaben bleiben stehen.
-- Projekte stehen unter **Verkauf & Zahlungseingang**, neben den Angeboten und den Aufträgen. Auf einem breiten Bildschirm öffnet sich ein Projekt neben der Liste.
-- Um ein Projekt abzurechnen, öffnen Sie es und tippen Sie auf **Zeit und Verkäufe abrechnen**. Seine erfasste Zeit (die Stunden zum Stundensatz) und seine Verkäufe (je eines zu seinem Preis) kommen in einen Rechnungsentwurf, jede Zeile nach dem Projekt benannt, die Zeit zuerst. Der Entwurf öffnet sich, um wie jede Rechnung geprüft und ausgestellt zu werden. Jeder Eintrag nennt danach diesen Entwurf, sodass nichts zweimal abgerechnet wird; ein geplanter Termin wird nicht abgerechnet. Die Schaltfläche erscheint, solange das Projekt noch nicht abgerechnete Zeit oder Verkäufe hat.
+- Macht eine freie Mitarbeiterin oder ein freier Mitarbeiter die Arbeit, wählen Sie den Lieferanten und geben Sie neben Ihrem Preis die **Kosten ohne MwSt. / h** ein. Vorgeschlagen wird, was dieser Lieferant zuletzt in diesem Projekt verlangt hat, sonst in einem anderen.
+- Die Lieferantenrechnung, die aus einem Eintrag entsteht, rechnet die MwSt. hinzu, zum Satz der letzten Rechnung dieses Lieferanten, sonst zu Ihrem eigenen Regelsatz. Vergleichen Sie sie mit dem Beleg, bevor Sie sie einreichen.
+- Der **Beginn** ist heute, bis Sie ihn ändern. Geben Sie das **Ende** oder eine **Dauer** in Tagen, Wochen oder Monaten an: Es gilt, was Sie zuletzt eingegeben haben, und das andere wird daraus berechnet. Ein neuer Beginn lässt das Ende stehen.
+- **Mehr** im Formular enthält die Kategorie, die **Leitung** (ein aktives Mitglied, sobald es mehrere gibt) und, mit dem Recht **Lieferantenrechnungen erfassen**, das **Kostenbudget**. Berechnet das Unternehmen MwSt., stehen dort zwei weitere Felder: die **Art der Leistung**, von der abhängt, in welchem Land bei Kunden im Ausland die Mehrwertsteuer anfällt, und der **Steuersatz** der Rechnungsentwürfe.
+
+<p><img src="images/user-invoicing-project-more.de.b74cb7135.jpg" width="280"></p>
+
+- **Neue Kategorie** unter **Mehr** legt eine Kategorie an, für alle, die die Einstellungen des Unternehmens ändern dürfen. Um später eine hinzuzufügen oder umzubenennen, öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Leistungskategorien**. Ein früheres Projekt behält seine eigenen Worte, bis Sie eine Kategorie wählen.
+- Um ein Projekt zu ändern, tippen Sie in der Übersicht auf **Projekt bearbeiten**. Wird die Änderung abgelehnt, etwa weil ein neuer Zeitraum erfasste Arbeit außerhalb ließe, nennt das Formular den Grund und behält Ihre Eingaben.
+- **Wenn inzwischen jemand anderes das Projekt geändert hat.** Änderungen an verschiedenen Feldern gelten beide. Haben Sie beide dasselbe Feld geändert, nennt das Formular es und speichert nichts. Tippen Sie noch einmal auf **Speichern**, damit Ihre Eingaben gelten, oder auf **Projekt neu laden**, um den jetzigen Stand zu sehen; Ihre Eingaben sind dann weg.
 
 **Siehe auch:** [Eine Rechnung ausstellen](#eine-rechnung-ausstellen)
 

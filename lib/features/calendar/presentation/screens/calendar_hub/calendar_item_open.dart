@@ -53,8 +53,8 @@ mixin CalendarItemOpening<T extends ConsumerStatefulWidget> on ConsumerState<T> 
         context.go(Routes.calendarSessionsOn(businessDayOf(ref.read(businessCalendarProvider), item.at)));
       case SessionLink(:final id):
         unawaited(context.push('${Routes.sessionBooking}?session=$id'));
-      case ProjectLink(:final id): // #5012 the project's record
-        openRecordFrom(context, Routes.moneyProject(id));
+      case ProjectLink(:final id): // the project's page, where the piece of work stands
+        openRecordFrom(context, Routes.moneyProject(id, tab: ProjectTab.work));
       case LedgerLink(:final period):
         // #720 — a payment lands on the Payments face of that month.
         ref.read(moneyFaceControllerProvider.notifier).show(MoneyFace.payments);

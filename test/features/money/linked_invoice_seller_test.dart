@@ -7,8 +7,8 @@ import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
-import 'package:deskilo/core/demo/seed/demo_freelancer_seed.dart'
-    show demoBillingPartyLinks, demoLinkedInvoices;
+import 'package:deskilo/core/demo/seed/demo_freelancer_seed.dart' show demoBillingPartyLinks;
+import 'package:deskilo/core/demo/seed/demo_linked_invoice_seed.dart' show demoLinkedInvoices;
 import 'package:deskilo/features/money/domain/billing_party_link.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoice_month_flow.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoice_page.dart';

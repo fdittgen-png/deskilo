@@ -20,10 +20,10 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 <table><tbody>
 <tr><th>Source</th><td>PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay</td></tr>
 <tr><th>Application schema</th><td>public</td></tr>
-<tr><th>Schema marker (last migration)</th><td>1388</td></tr>
+<tr><th>Schema marker (last migration)</th><td>1389</td></tr>
 <tr><th>PostgreSQL major version</th><td>17</td></tr>
-<tr><th>Counts</th><td>0 enums, 0 views, 467 tables, 7549 columns, 0 domains, 0 partitions, 1290 foreignKeys</td></tr>
-<tr><th>Catalogue checksum (sha-256)</th><td>fce8a70c0a3d6deea4b96d14ecbd716df0c00d4d944c8136d2bc5928f36359b7</td></tr>
+<tr><th>Counts</th><td>0 enums, 0 views, 468 tables, 7564 columns, 0 domains, 0 partitions, 1291 foreignKeys</td></tr>
+<tr><th>Catalogue checksum (sha-256)</th><td>76a5b89384a2662620a6d22f840bdbcd2066c7a4c96ed9c6e415d9d40e8f457d</td></tr>
 <tr><th>Not in this document</th><td>pg_catalog; information_schema; pg_toast; objects owned by an extension; managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations; row values, function bodies, view definitions</td></tr>
 </tbody></table>
 <input id="q" type="search" placeholder="Search tables and columns" aria-label="Search tables and columns"></header><main>
@@ -404,6 +404,7 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 <li data-s="public.session_teacher_placements"><a href="#t-public__session_teacher_placements">public.session_teacher_placements</a></li>
 <li data-s="public.session_timetable_entries"><a href="#t-public__session_timetable_entries">public.session_timetable_entries</a></li>
 <li data-s="public.session_timetable_exceptions"><a href="#t-public__session_timetable_exceptions">public.session_timetable_exceptions</a></li>
+<li data-s="public.session_variants"><a href="#t-public__session_variants">public.session_variants</a></li>
 <li data-s="public.session_withdrawal_notices"><a href="#t-public__session_withdrawal_notices">public.session_withdrawal_notices</a></li>
 <li data-s="public.session_withdrawal_steps"><a href="#t-public__session_withdrawal_steps">public.session_withdrawal_steps</a></li>
 <li data-s="public.sessions"><a href="#t-public__sessions">public.sessions</a></li>
@@ -2818,6 +2819,10 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 <h3>Indexes</h3><table><tbody>
 <tr><td><code>business_kinds_pkey</code></td><td><code>CREATE UNIQUE INDEX business_kinds_pkey ON public.business_kinds USING btree (code)</code></td></tr>
 </tbody></table>
+<h3>Relationships</h3><table><thead><tr><th>Kind</th><th>From</th><th>To</th><th>On delete</th></tr></thead><tbody>
+<tr class="defined"><td>foreign key</td><td><a href="#t-public__session_variants">public.session_variants</a> (family)</td><td><a href="#t-public__business_kinds">public.business_kinds</a> (code)</td><td>NO ACTION</td></tr>
+</tbody></table>
+<p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="68" viewBox="0 0 720 68" aria-label="Relations of public.business_kinds"><rect x="245.0" y="22.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="39.0" font-size="12" fill="currentColor">public.business_kinds</text><a href="#t-public__session_variants"><rect x="5.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="37.0" font-size="12" fill="currentColor">public.session_variants</text></a><line x1="235.0" y1="32.0" x2="245.0" y2="34.0" stroke="currentColor" opacity="0.4"/></svg>
 </section>
 <section class="obj" id="t-public__capability_states" data-s="public.capability_states table  workspace_id uuid capability_key text state text reason text changed_by_member_id uuid changed_at timestamp with time zone created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid">
 <h2>public.capability_states <span class="kind">table</span></h2>
@@ -17865,6 +17870,49 @@ END)</code></td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__session_timetable_exceptions">public.session_timetable_exceptions</a> (workspace_id, room_id)</td><td><a href="#t-public__session_rooms">public.session_rooms</a> (workspace_id, id)</td><td>NO ACTION</td></tr>
 </tbody></table>
 <p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="152" viewBox="0 0 720 152" aria-label="Relations of public.session_timetable_exceptions"><rect x="245.0" y="64.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="81.0" font-size="12" fill="currentColor">public.session_timetable_exceptions</text><a href="#t-public__session_practitioners"><rect x="485.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="37.0" font-size="12" fill="currentColor">public.session_practitioners</text></a><line x1="485.0" y1="32.0" x2="475.0" y2="76.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__session_rooms"><rect x="485.0" y="48.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="65.0" font-size="12" fill="currentColor">public.session_rooms</text></a><line x1="485.0" y1="60.0" x2="475.0" y2="76.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__session_timetable_entries"><rect x="485.0" y="76.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="93.0" font-size="12" fill="currentColor">public.session_timetable_entries</text></a><line x1="485.0" y1="88.0" x2="475.0" y2="76.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__workspaces"><rect x="485.0" y="104.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="121.0" font-size="12" fill="currentColor">public.workspaces</text></a><line x1="485.0" y1="116.0" x2="475.0" y2="76.0" stroke="currentColor" opacity="0.4"/></svg>
+</section>
+<section class="obj" id="t-public__session_variants" data-s="public.session_variants table the kinds of activity a business that gives sessions can have: the kind of business each works like, what it offers first, its words by key and the categories it starts with. written by migrations only. code text family text usual_offer text person_word text session_word text client_word text starter_categories text[] sort_order integer active boolean created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid">
+<h2>public.session_variants <span class="kind">table</span></h2>
+<p>The kinds of activity a business that gives sessions can have: the kind of business each works like, what it offers first, its words by key and the categories it starts with. Written by migrations only.</p>
+<table><thead><tr><th>#</th><th>Column</th><th>Type</th><th>Null</th><th>Default / generated</th><th>Comment</th></tr></thead><tbody>
+<tr id="c-public__session_variants__code"><td>1</td><td><code>code</code></td><td>text</td><td>NOT NULL</td><td><code></code></td><td></td></tr>
+<tr id="c-public__session_variants__family"><td>2</td><td><code>family</code></td><td>text</td><td>NOT NULL</td><td><code></code></td><td>The kind of business this kind of activity works like: studio, practice or salon</td></tr>
+<tr id="c-public__session_variants__usual_offer"><td>3</td><td><code>usual_offer</code></td><td>text</td><td>NOT NULL</td><td><code></code></td><td>What it proposes first: a class or an appointment</td></tr>
+<tr id="c-public__session_variants__person_word"><td>4</td><td><code>person_word</code></td><td>text</td><td>null</td><td><code></code></td><td>The key of the word for the person who gives a session; empty: the word of the product</td></tr>
+<tr id="c-public__session_variants__session_word"><td>5</td><td><code>session_word</code></td><td>text</td><td>null</td><td><code></code></td><td>The key of the word for a session; empty: the word of the product</td></tr>
+<tr id="c-public__session_variants__client_word"><td>6</td><td><code>client_word</code></td><td>text</td><td>null</td><td><code></code></td><td>The key of the word for a client; empty: the word of the product</td></tr>
+<tr id="c-public__session_variants__starter_categories"><td>7</td><td><code>starter_categories</code></td><td>text[]</td><td>NOT NULL</td><td><code>'{}'::text[]</code></td><td>The keys of the categories of services it starts with, at most four</td></tr>
+<tr id="c-public__session_variants__sort_order"><td>8</td><td><code>sort_order</code></td><td>integer</td><td>NOT NULL</td><td><code></code></td><td></td></tr>
+<tr id="c-public__session_variants__active"><td>9</td><td><code>active</code></td><td>boolean</td><td>NOT NULL</td><td><code>true</code></td><td></td></tr>
+<tr id="c-public__session_variants__created_datetime"><td>10</td><td><code>created_datetime</code></td><td>timestamp with time zone</td><td>NOT NULL</td><td><code>now()</code></td><td></td></tr>
+<tr id="c-public__session_variants__modified_datetime"><td>11</td><td><code>modified_datetime</code></td><td>timestamp with time zone</td><td>NOT NULL</td><td><code>now()</code></td><td></td></tr>
+<tr id="c-public__session_variants__company_id"><td>12</td><td><code>company_id</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__session_variants__site_id"><td>13</td><td><code>site_id</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__session_variants__created_by_user"><td>14</td><td><code>created_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__session_variants__modified_by_user"><td>15</td><td><code>modified_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
+</tbody></table>
+<h3>Constraints</h3><table><tbody>
+<tr><td><code>session_variants_client_word_check</code></td><td>check</td><td><code>CHECK ((client_word ~ '^[a-z][a-z_]{1,31}$'::text))</code></td></tr>
+<tr><td><code>session_variants_code_check</code></td><td>check</td><td><code>CHECK ((code ~ '^[a-z][a-z_]{1,31}$'::text))</code></td></tr>
+<tr><td><code>session_variants_family_check</code></td><td>check</td><td><code>CHECK ((family = ANY (ARRAY['studio'::text, 'practice'::text, 'salon'::text])))</code></td></tr>
+<tr><td><code>session_variants_family_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (family) REFERENCES business_kinds(code)</code></td></tr>
+<tr><td><code>session_variants_person_word_check</code></td><td>check</td><td><code>CHECK ((person_word ~ '^[a-z][a-z_]{1,31}$'::text))</code></td></tr>
+<tr><td><code>session_variants_pkey</code></td><td>primary key</td><td><code>PRIMARY KEY (code)</code></td></tr>
+<tr><td><code>session_variants_session_word_check</code></td><td>check</td><td><code>CHECK ((session_word ~ '^[a-z][a-z_]{1,31}$'::text))</code></td></tr>
+<tr><td><code>session_variants_sort_order_key</code></td><td>unique</td><td><code>UNIQUE (sort_order)</code></td></tr>
+<tr><td><code>session_variants_starter_categories_check</code></td><td>check</td><td><code>CHECK (((cardinality(starter_categories) &lt;= 4) AND (array_position(starter_categories, NULL::text) IS NULL) AND (array_to_string(starter_categories, ','::text) ~ '^([a-z][a-z_]{1,31}(,[a-z][a-z_]{1,31})*)?$'::text)))</code></td></tr>
+<tr><td><code>session_variants_usual_offer_check</code></td><td>check</td><td><code>CHECK ((usual_offer = ANY (ARRAY['class'::text, 'appointment'::text])))</code></td></tr>
+<tr><td><code>system_columns_order</code></td><td>check</td><td><code>CHECK ((modified_datetime &gt;= created_datetime))</code></td></tr>
+</tbody></table>
+<h3>Indexes</h3><table><tbody>
+<tr><td><code>session_variants_family</code></td><td><code>CREATE INDEX session_variants_family ON public.session_variants USING btree (family)</code></td></tr>
+<tr><td><code>session_variants_pkey</code></td><td><code>CREATE UNIQUE INDEX session_variants_pkey ON public.session_variants USING btree (code)</code></td></tr>
+<tr><td><code>session_variants_sort_order_key</code></td><td><code>CREATE UNIQUE INDEX session_variants_sort_order_key ON public.session_variants USING btree (sort_order)</code></td></tr>
+</tbody></table>
+<h3>Relationships</h3><table><thead><tr><th>Kind</th><th>From</th><th>To</th><th>On delete</th></tr></thead><tbody>
+<tr class="defined"><td>foreign key</td><td><a href="#t-public__session_variants">public.session_variants</a> (family)</td><td><a href="#t-public__business_kinds">public.business_kinds</a> (code)</td><td>NO ACTION</td></tr>
+</tbody></table>
+<p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="68" viewBox="0 0 720 68" aria-label="Relations of public.session_variants"><rect x="245.0" y="22.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="39.0" font-size="12" fill="currentColor">public.session_variants</text><a href="#t-public__business_kinds"><rect x="485.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="37.0" font-size="12" fill="currentColor">public.business_kinds</text></a><line x1="485.0" y1="32.0" x2="475.0" y2="34.0" stroke="currentColor" opacity="0.4"/></svg>
 </section>
 <section class="obj" id="t-public__session_withdrawal_notices" data-s="public.session_withdrawal_notices table  id uuid workspace_id uuid purchase_id uuid entitlement_id uuid invoice_id uuid account_id uuid request_id uuid pass_name text statement text channel text received_at timestamp with time zone purchased_on date market text rule text rule_id uuid until_on date created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid">
 <h2>public.session_withdrawal_notices <span class="kind">table</span></h2>

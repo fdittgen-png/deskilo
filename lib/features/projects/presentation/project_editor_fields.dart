@@ -31,7 +31,12 @@ List<Widget> projectEditorFields(
 ) {
   final l10n = context.l10n;
   final kind = editor.kind;
-  if (kind == ProjectKind.project) return projectFormFields(context, editor, refresh);
+  if (kind == ProjectKind.project) {
+    return [
+      for (final (i, field) in projectFormFields(context, editor, refresh).indexed)
+        KeyedSubtree(key: ValueKey((editor.fills, i)), child: field),
+    ];
+  }
   return [
     projectTextField(editor, ProjectField.label, switch (kind) {
       ProjectKind.time => l10n.projectsFieldWorkType,
