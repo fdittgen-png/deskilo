@@ -101,12 +101,29 @@ bool entryOnDocument(Object error) => projectRefusalOf(error)?.field == RefusedF
 /// Whether [error] says that the invoice draft asked for is no longer there.
 bool projectDraftGone(Object error) => projectRefusalOf(error)?.field == RefusedField.draft;
 
+/// What somebody else changed before a save arrived, by the server's name of it.
+enum _Overtaken {
+  project('project_changed'),
+  event('event_changed');
+
+  const _Overtaken(this.wire);
+
+  final String wire;
+
+  /// What [error] says was changed: null when it is no such refusal. One that does not name it is the event's, the only
+  /// one an older server knows.
+  static _Overtaken? by(Object error) {
+    if (serverErrorCode(error) != DkCode.dk409) return null;
+    final reason = _detailOf(error)?.stringOrNull('reason');
+    return values.firstWhere((v) => v.wire == reason, orElse: () => event);
+  }
+}
+
 /// Whether [error] refused a change of a project because the project is at another revision than the change was made on.
-bool projectChanged(Object error) =>
-    serverErrorCode(error) == DkCode.dk409 && _detailOf(error)?.stringOrNull('reason') == 'project_changed';
+bool projectChanged(Object error) => _Overtaken.by(error) == _Overtaken.project;
 
 /// Whether [error] says that the event to be logged as time is one no more.
-bool projectEventGone(Object error) => serverErrorCode(error) == DkCode.dk409 && !projectChanged(error);
+bool projectEventGone(Object error) => _Overtaken.by(error) == _Overtaken.event;
 
 /// Whether [error] says that the project is no longer there.
 bool projectGone(Object error) => switch (projectRefusalOf(error)) {
