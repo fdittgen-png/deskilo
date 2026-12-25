@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// Above the inbox: the documents the platform handed over that are not in it. What waits is filed by itself while the
+// Above the inbox: the documents the platform handed over or a person uploaded as a PDF, as long as they are not in it. What waits is filed by itself while the
 // inbox is open; what is set aside waits for a person, and what cannot be read says why, each with its original.
 import 'dart:typed_data';
 
@@ -24,7 +24,6 @@ import '../../domain/einvoice_delivery.dart';
 import '../../providers/einvoice_arrival_providers.dart';
 
 /// The sentence of a [reason]: what is wrong with the document and, where a person can do something, what.
-@visibleForTesting
 String deliveryReasonText(AppLocalizations l10n, DeliveryReason reason) => switch (reason) {
   DeliveryReason.alreadyHere => l10n.eInvoiceArrivedAlreadyHere,
   DeliveryReason.otherCompany => l10n.eInvoiceArrivedOtherCompany,

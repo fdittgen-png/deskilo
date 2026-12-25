@@ -8494,13 +8494,15 @@ Trova le fatture elettroniche dei Suoi fornitori in un solo posto e decide su og
 
 1. Apra **Fatture elettroniche ricevute** da [Contabilità e IVA](https://fdittgen-png.github.io/deskilo/#/money/accounting), o tocchi la riga sulle fatture elettroniche dei fornitori in **Cosa la aspetta**. Se si occupa anche delle connessioni, la pagina si chiama **Piattaforma di fatturazione elettronica** e le fatture stanno sotto le impostazioni.
 2. Guardi sotto **Fatture dei fornitori**. Ciò che la Sua piattaforma ha consegnato viene letto all'apertura della pagina e sta lì come **Da decidere**. Con questo nulla viene approvato o pagato.
-3. Tocchi **Abbina a una spesa** se la spesa è già stata presentata, oppure **Respingi** e indichi un motivo.
-4. Guardi anche sotto **Arrivate dalla sua piattaforma**: ciò che sta lì non è ancora tra le Sue fatture, e dice perché. Tocchi **Salva il file** per guardarlo, e **Archivia comunque** se la fattura è davvero per Lei.
+3. Per aggiungere una fattura che ha ricevuto Lei, tocchi **Aggiungi una fattura fornitore (XML o PDF)** o trascini il file sulla pagina. DesKilo legge subito un file XML; in un PDF cerca i dati di fattura che contiene. Poi dice se la fattura è nella Sua casella, se c'era già o se è stata messa da parte.
+4. Tocchi **Abbina a una spesa** se la spesa è già stata presentata, oppure **Respingi** e indichi un motivo.
+5. Guardi anche sotto **Arrivate, non nella sua casella**: ciò che sta lì non è ancora tra le Sue fatture, e dice perché. Tocchi **Salva il file** per guardarlo, e **Archivia comunque** se la fattura è davvero per Lei.
 
 **Da sapere**
 
 - Una fattura indirizzata a un'altra azienda viene messa da parte, come una già presente: lo stesso fornitore, lo stesso numero. Aspetta lì finché una persona non decide.
 - Un file che non si può leggere resta lì con il suo motivo: un PDF senza dati di fattura, un file danneggiato, totali che non tornano. Salvi il file e inserisca la fattura a mano.
+- Un PDF può occupare al massimo 10 MB. Se aggiunge di nuovo lo stesso PDF, non viene salvato due volte.
 - Il Suo fornitore non viene a sapere da DesKilo che ha respinto una fattura. La rifiuti anche sulla Sua piattaforma.
 - Chi vede le finanze può leggere questa pagina senza occuparsi delle connessioni. Per archiviare, abbinare e respingere serve anche il permesso **Approvare le spese**: ciò che è arrivato aspetta finché qualcuno con entrambi non apre la pagina.
 

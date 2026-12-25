@@ -21057,9 +21057,9 @@
   "@eInvoiceArrivedRejectThere": {
     "description": "in the reject dialog, for an invoice that arrived through the platform"
   },
-  "eInvoiceArrivedTitle": "Arrived from your platform",
+  "eInvoiceArrivedTitle": "Arrived, not in your inbox",
   "@eInvoiceArrivedTitle": {
-    "description": "heading above the documents the platform handed over that are not in the inbox"
+    "description": "heading above the documents, handed over by the platform or uploaded, that are not in the inbox"
   },
   "eInvoiceArrivedTooLarge": "The file is too large to be read.",
   "@eInvoiceArrivedTooLarge": {
@@ -21310,7 +21310,7 @@
   "@eInvoiceIdentityTitle": {
     "description": "#2358 legal identity: the e-invoicing address section"
   },
-  "eInvoiceInboxAdd": "Add a supplier invoice (XML)",
+  "eInvoiceInboxAdd": "Add a supplier invoice (XML or PDF)",
   "@eInvoiceInboxAdd": {
     "description": "#2358 supplier e-invoice inbox"
   },
@@ -21330,7 +21330,7 @@
   "@eInvoiceInboxEmpty": {
     "description": "#2358 supplier e-invoice inbox"
   },
-  "eInvoiceInboxIntro": "E-invoices your suppliers send you. Add the XML file (UBL or CII), then match it to an expense that was filed, or reject it.",
+  "eInvoiceInboxIntro": "E-invoices your suppliers send you. Add the XML file (UBL or CII) or the PDF with the invoice in it, then match it to an expense that was filed, or reject it.",
   "@eInvoiceInboxIntro": {
     "description": "#2358 supplier e-invoice inbox"
   },
@@ -21659,6 +21659,55 @@
   "eInvoiceTestFieldsTitle": "Test environment (UAT)",
   "@eInvoiceTestFieldsTitle": {
     "description": "#3882 e-invoice config: the test-environment fields of the chosen connector"
+  },
+  "eInvoiceUploadFailed": "The PDF could not be added. Try again.",
+  "@eInvoiceUploadFailed": {
+    "description": "the server could not store an uploaded PDF"
+  },
+  "eInvoiceUploadFeatureOff": "E-invoicing is switched off here. Nothing was added.",
+  "@eInvoiceUploadFeatureOff": {
+    "description": "a PDF was uploaded while e-invoicing is off"
+  },
+  "eInvoiceUploadFileTypes": "E-invoice (XML or PDF)",
+  "@eInvoiceUploadFileTypes": {
+    "description": "the kinds of file the inbox takes, in the file dialog"
+  },
+  "eInvoiceUploadNotAPdf": "This file is not a PDF. Nothing was added.",
+  "@eInvoiceUploadNotAPdf": {
+    "description": "an uploaded file is no PDF"
+  },
+  "eInvoiceUploadNotAllowed": "You may not add supplier invoices here. Someone who approves expenses and sees the finances can.",
+  "@eInvoiceUploadNotAllowed": {
+    "description": "whoever uploads a PDF has not the rights"
+  },
+  "eInvoiceUploadNotProcessed": "Reading this PDF took too long. Nothing was added, and you can send it again.",
+  "@eInvoiceUploadNotProcessed": {
+    "description": "the server ran out of time while it read an uploaded PDF"
+  },
+  "eInvoiceUploadNotYet": "Adding a PDF is not yet possible here. Nothing was added; an XML file can be.",
+  "@eInvoiceUploadNotYet": {
+    "description": "the server does not know the upload of a PDF yet"
+  },
+  "eInvoiceUploadReading": "Reading the PDF…",
+  "@eInvoiceUploadReading": {
+    "description": "shown while an uploaded PDF is sent and read"
+  },
+  "eInvoiceUploadSendAgain": "Send again",
+  "@eInvoiceUploadSendAgain": {
+    "description": "button: sends the same PDF once more"
+  },
+  "eInvoiceUploadToDecide": "The invoice is in your inbox, to decide.",
+  "@eInvoiceUploadToDecide": {
+    "description": "said after an uploaded PDF was filed in the inbox"
+  },
+  "eInvoiceUploadTooLarge": "This PDF is larger than {megabytes} MB. Nothing was added.",
+  "@eInvoiceUploadTooLarge": {
+    "description": "an uploaded PDF is larger than the server takes [not a count: megabytes]",
+    "placeholders": {
+      "megabytes": {
+        "type": "int"
+      }
+    }
   },
   "editorAddLevel": "Add level",
   "@editorAddLevel": {

@@ -15872,7 +15872,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Su proveedor solo lo sabrá en su plataforma. Rechácela también allí.';
 
   @override
-  String get eInvoiceArrivedTitle => 'Llegadas de su plataforma';
+  String get eInvoiceArrivedTitle => 'Llegadas, fuera de su bandeja';
 
   @override
   String get eInvoiceArrivedTooLarge =>
@@ -16081,7 +16081,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get eInvoiceIdentityTitle => 'Dirección de facturación electrónica';
 
   @override
-  String get eInvoiceInboxAdd => 'Añadir una factura de proveedor (XML)';
+  String get eInvoiceInboxAdd => 'Añadir una factura de proveedor (XML o PDF)';
 
   @override
   String eInvoiceInboxAdded(String number, String supplier) {
@@ -16093,7 +16093,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eInvoiceInboxIntro =>
-      'Las facturas electrónicas que sus proveedores le envían. Añada el archivo XML (UBL o CII) y concílielo con un gasto registrado, o recházelo.';
+      'Las facturas electrónicas que sus proveedores le envían. Añada el archivo XML (UBL o CII) o el PDF que contiene la factura y concíliela con un gasto registrado, o rechácela.';
 
   @override
   String get eInvoiceInboxMatch => 'Conciliar con un gasto';
@@ -16348,6 +16348,48 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eInvoiceTestFieldsTitle => 'Entorno de prueba (UAT)';
+
+  @override
+  String get eInvoiceUploadFailed =>
+      'No se ha podido añadir el PDF. Inténtelo de nuevo.';
+
+  @override
+  String get eInvoiceUploadFeatureOff =>
+      'La facturación electrónica está desactivada aquí. No se ha añadido nada.';
+
+  @override
+  String get eInvoiceUploadFileTypes => 'Factura electrónica (XML o PDF)';
+
+  @override
+  String get eInvoiceUploadNotAPdf =>
+      'Este archivo no es un PDF. No se ha añadido nada.';
+
+  @override
+  String get eInvoiceUploadNotAllowed =>
+      'No puede añadir facturas de proveedores aquí. Puede hacerlo quien aprueba gastos y ve las finanzas.';
+
+  @override
+  String get eInvoiceUploadNotProcessed =>
+      'La lectura de este PDF ha tardado demasiado. No se ha añadido nada y puede enviarlo de nuevo.';
+
+  @override
+  String get eInvoiceUploadNotYet =>
+      'Aquí aún no se puede añadir un PDF. No se ha añadido nada; un archivo XML sí se puede añadir.';
+
+  @override
+  String get eInvoiceUploadReading => 'Leyendo el PDF…';
+
+  @override
+  String get eInvoiceUploadSendAgain => 'Enviar de nuevo';
+
+  @override
+  String get eInvoiceUploadToDecide =>
+      'La factura está en su bandeja, por decidir.';
+
+  @override
+  String eInvoiceUploadTooLarge(int megabytes) {
+    return 'Este PDF ocupa más de $megabytes MB. No se ha añadido nada.';
+  }
 
   @override
   String get editorAddLevel => 'Añadir planta';

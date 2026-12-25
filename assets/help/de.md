@@ -8085,13 +8085,15 @@ Sie finden die elektronischen Rechnungen Ihrer Lieferanten an einem Ort und ents
 
 1. Öffnen Sie **Empfangene E-Rechnungen** über [Buchhaltung & MwSt](app:/money/accounting) oder tippen Sie in **Was auf Sie wartet** auf die Zeile zu den E-Rechnungen der Lieferanten. Kümmern Sie sich auch um die Verbindungen, heißt die Seite **E-Rechnungs-Plattform** und die Rechnungen stehen unter den Einstellungen.
 2. Sehen Sie unter **Lieferantenrechnungen** nach. Was Ihre Plattform übergeben hat, wird beim Öffnen der Seite gelesen und steht dort als **Zu entscheiden**. Genehmigt oder bezahlt wird dadurch nichts.
-3. Tippen Sie auf **Einer Ausgabe zuordnen**, wenn die Ausgabe schon eingereicht ist, oder auf **Ablehnen** und nennen Sie einen Grund.
-4. Sehen Sie auch unter **Von Ihrer Plattform angekommen** nach: Was dort steht, ist noch nicht unter Ihren Rechnungen, und der Grund steht dabei. Tippen Sie auf **Datei speichern**, um es anzusehen, und auf **Trotzdem ablegen**, wenn die Rechnung doch für Sie ist.
+3. Haben Sie eine Rechnung selbst erhalten, tippen Sie auf **Lieferantenrechnung hinzufügen (XML oder PDF)** oder ziehen Sie die Datei auf die Seite. Eine XML-Datei liest DesKilo sofort; in einem PDF sucht es die mitgelieferten Rechnungsdaten. Danach steht da, ob die Rechnung in Ihrem Eingang ist, schon da war oder beiseitegelegt wurde.
+4. Tippen Sie auf **Einer Ausgabe zuordnen**, wenn die Ausgabe schon eingereicht ist, oder auf **Ablehnen** und nennen Sie einen Grund.
+5. Sehen Sie auch unter **Angekommen, nicht in Ihrem Eingang** nach: Was dort steht, ist noch nicht unter Ihren Rechnungen, und der Grund steht dabei. Tippen Sie auf **Datei speichern**, um es anzusehen, und auf **Trotzdem ablegen**, wenn die Rechnung doch für Sie ist.
 
 **Gut zu wissen**
 
 - Eine Rechnung an ein anderes Unternehmen wird beiseitegelegt, ebenso eine, die schon da ist: derselbe Lieferant, dieselbe Nummer. Sie wartet dort, bis jemand entscheidet.
 - Eine Datei, die sich nicht lesen lässt, bleibt mit ihrem Grund dort: ein PDF ohne Rechnungsdaten, eine beschädigte Datei, Summen, die nicht stimmen. Speichern Sie die Datei und geben Sie die Rechnung von Hand ein.
+- Ein PDF darf höchstens 10 MB groß sein. Fügen Sie dasselbe PDF noch einmal hinzu, wird es nicht zweimal abgelegt.
 - Ihr Lieferant erfährt nicht durch DesKilo, dass Sie eine Rechnung abgelehnt haben. Lehnen Sie sie auch auf Ihrer Plattform ab.
 - Wer die Finanzen sieht, kann diese Seite lesen, ohne sich um die Verbindungen zu kümmern. Zum Ablegen, Zuordnen und Ablehnen braucht es auch die Berechtigung **Ausgaben genehmigen**: Was angekommen ist, wartet, bis jemand mit beiden die Seite öffnet.
 

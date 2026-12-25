@@ -23934,10 +23934,10 @@ abstract class AppLocalizations {
   /// **'Your supplier learns this only on your platform. Refuse it there too.'**
   String get eInvoiceArrivedRejectThere;
 
-  /// heading above the documents the platform handed over that are not in the inbox
+  /// heading above the documents, handed over by the platform or uploaded, that are not in the inbox
   ///
   /// In en, this message translates to:
-  /// **'Arrived from your platform'**
+  /// **'Arrived, not in your inbox'**
   String get eInvoiceArrivedTitle;
 
   /// why a document cannot be read
@@ -24279,7 +24279,7 @@ abstract class AppLocalizations {
   /// #2358 supplier e-invoice inbox
   ///
   /// In en, this message translates to:
-  /// **'Add a supplier invoice (XML)'**
+  /// **'Add a supplier invoice (XML or PDF)'**
   String get eInvoiceInboxAdd;
 
   /// #2358 supplier e-invoice inbox
@@ -24297,7 +24297,7 @@ abstract class AppLocalizations {
   /// #2358 supplier e-invoice inbox
   ///
   /// In en, this message translates to:
-  /// **'E-invoices your suppliers send you. Add the XML file (UBL or CII), then match it to an expense that was filed, or reject it.'**
+  /// **'E-invoices your suppliers send you. Add the XML file (UBL or CII) or the PDF with the invoice in it, then match it to an expense that was filed, or reject it.'**
   String get eInvoiceInboxIntro;
 
   /// #2358 supplier e-invoice inbox
@@ -24719,6 +24719,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Test environment (UAT)'**
   String get eInvoiceTestFieldsTitle;
+
+  /// the server could not store an uploaded PDF
+  ///
+  /// In en, this message translates to:
+  /// **'The PDF could not be added. Try again.'**
+  String get eInvoiceUploadFailed;
+
+  /// a PDF was uploaded while e-invoicing is off
+  ///
+  /// In en, this message translates to:
+  /// **'E-invoicing is switched off here. Nothing was added.'**
+  String get eInvoiceUploadFeatureOff;
+
+  /// the kinds of file the inbox takes, in the file dialog
+  ///
+  /// In en, this message translates to:
+  /// **'E-invoice (XML or PDF)'**
+  String get eInvoiceUploadFileTypes;
+
+  /// an uploaded file is no PDF
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a PDF. Nothing was added.'**
+  String get eInvoiceUploadNotAPdf;
+
+  /// whoever uploads a PDF has not the rights
+  ///
+  /// In en, this message translates to:
+  /// **'You may not add supplier invoices here. Someone who approves expenses and sees the finances can.'**
+  String get eInvoiceUploadNotAllowed;
+
+  /// the server ran out of time while it read an uploaded PDF
+  ///
+  /// In en, this message translates to:
+  /// **'Reading this PDF took too long. Nothing was added, and you can send it again.'**
+  String get eInvoiceUploadNotProcessed;
+
+  /// the server does not know the upload of a PDF yet
+  ///
+  /// In en, this message translates to:
+  /// **'Adding a PDF is not yet possible here. Nothing was added; an XML file can be.'**
+  String get eInvoiceUploadNotYet;
+
+  /// shown while an uploaded PDF is sent and read
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the PDF…'**
+  String get eInvoiceUploadReading;
+
+  /// button: sends the same PDF once more
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get eInvoiceUploadSendAgain;
+
+  /// said after an uploaded PDF was filed in the inbox
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice is in your inbox, to decide.'**
+  String get eInvoiceUploadToDecide;
+
+  /// an uploaded PDF is larger than the server takes [not a count: megabytes]
+  ///
+  /// In en, this message translates to:
+  /// **'This PDF is larger than {megabytes} MB. Nothing was added.'**
+  String eInvoiceUploadTooLarge(int megabytes);
 
   /// FAB label / dialog title for creating a level (floor)
   ///

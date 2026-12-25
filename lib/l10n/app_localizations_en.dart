@@ -15775,7 +15775,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your supplier learns this only on your platform. Refuse it there too.';
 
   @override
-  String get eInvoiceArrivedTitle => 'Arrived from your platform';
+  String get eInvoiceArrivedTitle => 'Arrived, not in your inbox';
 
   @override
   String get eInvoiceArrivedTooLarge => 'The file is too large to be read.';
@@ -15982,7 +15982,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eInvoiceIdentityTitle => 'E-invoicing address';
 
   @override
-  String get eInvoiceInboxAdd => 'Add a supplier invoice (XML)';
+  String get eInvoiceInboxAdd => 'Add a supplier invoice (XML or PDF)';
 
   @override
   String eInvoiceInboxAdded(String number, String supplier) {
@@ -15994,7 +15994,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eInvoiceInboxIntro =>
-      'E-invoices your suppliers send you. Add the XML file (UBL or CII), then match it to an expense that was filed, or reject it.';
+      'E-invoices your suppliers send you. Add the XML file (UBL or CII) or the PDF with the invoice in it, then match it to an expense that was filed, or reject it.';
 
   @override
   String get eInvoiceInboxMatch => 'Match to an expense';
@@ -16245,6 +16245,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eInvoiceTestFieldsTitle => 'Test environment (UAT)';
+
+  @override
+  String get eInvoiceUploadFailed => 'The PDF could not be added. Try again.';
+
+  @override
+  String get eInvoiceUploadFeatureOff =>
+      'E-invoicing is switched off here. Nothing was added.';
+
+  @override
+  String get eInvoiceUploadFileTypes => 'E-invoice (XML or PDF)';
+
+  @override
+  String get eInvoiceUploadNotAPdf =>
+      'This file is not a PDF. Nothing was added.';
+
+  @override
+  String get eInvoiceUploadNotAllowed =>
+      'You may not add supplier invoices here. Someone who approves expenses and sees the finances can.';
+
+  @override
+  String get eInvoiceUploadNotProcessed =>
+      'Reading this PDF took too long. Nothing was added, and you can send it again.';
+
+  @override
+  String get eInvoiceUploadNotYet =>
+      'Adding a PDF is not yet possible here. Nothing was added; an XML file can be.';
+
+  @override
+  String get eInvoiceUploadReading => 'Reading the PDF…';
+
+  @override
+  String get eInvoiceUploadSendAgain => 'Send again';
+
+  @override
+  String get eInvoiceUploadToDecide =>
+      'The invoice is in your inbox, to decide.';
+
+  @override
+  String eInvoiceUploadTooLarge(int megabytes) {
+    return 'This PDF is larger than $megabytes MB. Nothing was added.';
+  }
 
   @override
   String get editorAddLevel => 'Add level';

@@ -8356,7 +8356,7 @@
   "eInvoiceArrivedPlatformSite": "Vai a {platform}",
   "eInvoiceArrivedReading": "Lettura delle fatture arrivate…",
   "eInvoiceArrivedRejectThere": "Il suo fornitore lo viene a sapere solo sulla sua piattaforma. La rifiuti anche lì.",
-  "eInvoiceArrivedTitle": "Arrivate dalla sua piattaforma",
+  "eInvoiceArrivedTitle": "Arrivate, non nella sua casella",
   "eInvoiceArrivedTooLarge": "Il file è troppo grande per essere letto.",
   "eInvoiceArrivedTooManyDecimals": "Un importo ha più decimali di quelli ammessi dalla sua valuta.",
   "eInvoiceArrivedTotalsDiffer": "I totali non tornano: netto più imposta non dà il totale.",
@@ -8526,7 +8526,7 @@
   "@eInvoiceIdentityTitle": {
     "description": "#2358 legal identity: the e-invoicing address section"
   },
-  "eInvoiceInboxAdd": "Aggiungi una fattura fornitore (XML)",
+  "eInvoiceInboxAdd": "Aggiungi una fattura fornitore (XML o PDF)",
   "@eInvoiceInboxAdd": {
     "description": "#2358 supplier e-invoice inbox"
   },
@@ -8546,7 +8546,7 @@
   "@eInvoiceInboxEmpty": {
     "description": "#2358 supplier e-invoice inbox"
   },
-  "eInvoiceInboxIntro": "Le fatture elettroniche che i fornitori le inviano. Aggiunga il file XML (UBL o CII), poi lo abbini a una spesa registrata oppure lo respinga.",
+  "eInvoiceInboxIntro": "Le fatture elettroniche che i fornitori le inviano. Aggiunga il file XML (UBL o CII) o il PDF che contiene la fattura, poi la abbini a una spesa registrata oppure la respinga.",
   "@eInvoiceInboxIntro": {
     "description": "#2358 supplier e-invoice inbox"
   },
@@ -8806,6 +8806,17 @@
   "@eInvoiceTestFieldsTitle": {
     "description": "#3882 e-invoice config: the test-environment fields of the chosen connector"
   },
+  "eInvoiceUploadFailed": "Non è stato possibile aggiungere il PDF. Riprovi.",
+  "eInvoiceUploadFeatureOff": "La fatturazione elettronica qui è disattivata. Non è stato aggiunto nulla.",
+  "eInvoiceUploadFileTypes": "Fattura elettronica (XML o PDF)",
+  "eInvoiceUploadNotAPdf": "Questo file non è un PDF. Non è stato aggiunto nulla.",
+  "eInvoiceUploadNotAllowed": "Qui non può aggiungere fatture dei fornitori. Può farlo chi approva le spese e vede le finanze.",
+  "eInvoiceUploadNotProcessed": "La lettura di questo PDF ha richiesto troppo tempo. Non è stato aggiunto nulla e può inviarlo di nuovo.",
+  "eInvoiceUploadNotYet": "Qui non è ancora possibile aggiungere un PDF. Non è stato aggiunto nulla; un file XML si può aggiungere.",
+  "eInvoiceUploadReading": "Lettura del PDF…",
+  "eInvoiceUploadSendAgain": "Invia di nuovo",
+  "eInvoiceUploadToDecide": "La fattura è nella sua casella, da decidere.",
+  "eInvoiceUploadTooLarge": "Questo PDF supera {megabytes} MB. Non è stato aggiunto nulla.",
   "editorAddLevel": "Aggiungi piano",
   "editorAmenitiesLabel": "Dotazioni",
   "editorAreaKindTitle": "Che tipo di area?",

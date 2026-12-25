@@ -15949,7 +15949,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Votre fournisseur ne l’apprend que sur votre plateforme. Refusez-la là-bas aussi.';
 
   @override
-  String get eInvoiceArrivedTitle => 'Arrivées de votre plateforme';
+  String get eInvoiceArrivedTitle => 'Arrivées, hors de votre boîte';
 
   @override
   String get eInvoiceArrivedTooLarge =>
@@ -16158,7 +16158,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get eInvoiceIdentityTitle => 'Adresse de facturation électronique';
 
   @override
-  String get eInvoiceInboxAdd => 'Ajouter une facture fournisseur (XML)';
+  String get eInvoiceInboxAdd => 'Ajouter une facture fournisseur (XML ou PDF)';
 
   @override
   String eInvoiceInboxAdded(String number, String supplier) {
@@ -16170,7 +16170,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get eInvoiceInboxIntro =>
-      'Les factures électroniques que vos fournisseurs vous envoient. Ajoutez le fichier XML (UBL ou CII), puis rapprochez-la d’une dépense saisie, ou rejetez-la.';
+      'Les factures électroniques que vos fournisseurs vous envoient. Ajoutez le fichier XML (UBL ou CII) ou le PDF qui contient la facture, puis rapprochez-la d’une dépense saisie, ou rejetez-la.';
 
   @override
   String get eInvoiceInboxMatch => 'Rapprocher d’une dépense';
@@ -16426,6 +16426,48 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get eInvoiceTestFieldsTitle => 'Environnement de test (UAT)';
+
+  @override
+  String get eInvoiceUploadFailed =>
+      'Le PDF n’a pas pu être ajouté. Réessayez.';
+
+  @override
+  String get eInvoiceUploadFeatureOff =>
+      'La facturation électronique est désactivée ici. Rien n’a été ajouté.';
+
+  @override
+  String get eInvoiceUploadFileTypes => 'Facture électronique (XML ou PDF)';
+
+  @override
+  String get eInvoiceUploadNotAPdf =>
+      'Ce fichier n’est pas un PDF. Rien n’a été ajouté.';
+
+  @override
+  String get eInvoiceUploadNotAllowed =>
+      'Vous ne pouvez pas ajouter de factures fournisseurs ici. Une personne qui approuve les dépenses et voit les finances le peut.';
+
+  @override
+  String get eInvoiceUploadNotProcessed =>
+      'La lecture de ce PDF a pris trop de temps. Rien n’a été ajouté et vous pouvez l’envoyer à nouveau.';
+
+  @override
+  String get eInvoiceUploadNotYet =>
+      'Il n’est pas encore possible d’ajouter un PDF ici. Rien n’a été ajouté ; un fichier XML peut l’être.';
+
+  @override
+  String get eInvoiceUploadReading => 'Lecture du PDF…';
+
+  @override
+  String get eInvoiceUploadSendAgain => 'Envoyer à nouveau';
+
+  @override
+  String get eInvoiceUploadToDecide =>
+      'La facture est dans votre boîte, à traiter.';
+
+  @override
+  String eInvoiceUploadTooLarge(int megabytes) {
+    return 'Ce PDF dépasse $megabytes Mo. Rien n’a été ajouté.';
+  }
 
   @override
   String get editorAddLevel => 'Ajouter un étage';

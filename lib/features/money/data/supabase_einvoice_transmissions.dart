@@ -11,6 +11,7 @@ import '../domain/einvoice_transmissions.dart';
 import '../domain/payment_provider.dart';
 import '../domain/renderer_declaration.dart';
 import 'einvoice_receiving_rows.dart';
+import 'send_e_invoice_call.dart';
 
 /// #2591 — e-invoice transmission and its channel credentials, with its own
 /// client. The bodies are the ones that lived in the money repository and its
@@ -276,7 +277,7 @@ class SupabaseEInvoiceTransmissions implements EInvoiceTransmissions {
   @override
   Future<EInvoiceConnection> checkEInvoiceConnection(String workspaceId) async {
     // a refusal is an answer too: what the person may not do, what is missing, or a function that does not know the check
-    final answer = await _askSend({'workspace_id': workspaceId, 'action': 'check_connection'});
+    final answer = await askSendEInvoice(_client, {'workspace_id': workspaceId, 'action': 'check_connection'});
     return eInvoiceConnectionFromAnswer(answer.status, answer.body);
   }
 
@@ -335,21 +336,10 @@ class SupabaseEInvoiceTransmissions implements EInvoiceTransmissions {
     );
   }
 
-  /// Asks the function and hands back its answer whatever its status; without a network it throws.
-  Future<({int status, Object? body, String? reason, StackTrace? trace})> _askSend(Map<String, Object?> body) async {
-    try {
-      final response = await _client.functions.invoke('send-e-invoice', body: body);
-      return (status: response.status, body: response.data as Object?, reason: null, trace: null);
-    } on FunctionException catch (e, st) {
-      // trace-exempt: an answer, which the caller words or throws on with its trace.
-      return (status: e.status, body: e.details as Object?, reason: e.reasonPhrase, trace: st);
-    }
-  }
-
   /// Same seam as the payment function: a 404 means "not deployed", which
   /// is a configuration answer, not an error.
   Future<Map<String, dynamic>?> _invokeSend(Map<String, dynamic> body) async {
-    final answer = await _askSend(body);
+    final answer = await askSendEInvoice(_client, body);
     final trace = answer.trace;
     if (trace != null && answer.status == 404) return null;
     // A 409/502 carries the platform's own words in the body — surface

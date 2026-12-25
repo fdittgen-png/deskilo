@@ -4,7 +4,7 @@
   "@eInvoiceInboxTitle": {
     "description": "#2358 supplier e-invoice inbox"
   },
-  "eInvoiceInboxIntro": "E-Rechnungen, die Ihre Lieferanten Ihnen schicken. Fügen Sie die XML-Datei (UBL oder CII) hinzu und ordnen Sie sie einer erfassten Ausgabe zu oder lehnen Sie sie ab.",
+  "eInvoiceInboxIntro": "E-Rechnungen, die Ihre Lieferanten Ihnen schicken. Fügen Sie die XML-Datei (UBL oder CII) oder das PDF mit der Rechnung darin hinzu und ordnen Sie die Rechnung einer erfassten Ausgabe zu oder lehnen Sie sie ab.",
   "@eInvoiceInboxIntro": {
     "description": "#2358 supplier e-invoice inbox"
   },
@@ -16,7 +16,7 @@
   "@eInvoiceInboxReadIntro": {
     "description": "above the received invoices, for somebody who reads them and does not decide on them"
   },
-  "eInvoiceInboxAdd": "Lieferantenrechnung hinzufügen (XML)",
+  "eInvoiceInboxAdd": "Lieferantenrechnung hinzufügen (XML oder PDF)",
   "@eInvoiceInboxAdd": {
     "description": "#2358 supplier e-invoice inbox"
   },

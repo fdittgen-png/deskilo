@@ -1,8 +1,8 @@
 {
   "@@locale": "en",
-  "eInvoiceArrivedTitle": "Arrived from your platform",
+  "eInvoiceArrivedTitle": "Arrived, not in your inbox",
   "@eInvoiceArrivedTitle": {
-    "description": "heading above the documents the platform handed over that are not in the inbox"
+    "description": "heading above the documents, handed over by the platform or uploaded, that are not in the inbox"
   },
   "eInvoiceArrivedReading": "Reading what arrived…",
   "@eInvoiceArrivedReading": {

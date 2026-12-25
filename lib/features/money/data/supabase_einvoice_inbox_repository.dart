@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../domain/einvoice_inbox.dart';
 import '../domain/inbound_einvoice.dart';
+import 'einvoice_upload_answer.dart';
+import 'send_e_invoice_call.dart';
 import 'supabase_purchase_repository.dart';
 
 /// #2358 — the inbox table and its three RPCs (0415).
@@ -88,11 +91,34 @@ class SupabaseEInvoiceInboxRepository implements EInvoiceInboxRepository {
     return [for (final r in rows) EInvoiceDelivery.fromRow(r)];
   }
 
+  /// Names the business, the action and the file, and never an invoice: a function that does not know the upload takes it
+  /// for the sending of an invoice, and without one it sends nothing to anybody.
+  @override
+  Future<EInvoiceUploadAnswer> uploadPdf(
+    String workspaceId, {
+    required String fileName,
+    required Uint8List bytes,
+  }) async {
+    final said = await askSendEInvoice(_client, {
+      'action': 'upload_pdf',
+      'workspace_id': workspaceId,
+      'file_name': fileName,
+      'content_base64': base64Encode(bytes),
+    });
+    final answer = eInvoiceUploadFromAnswer(said.status, said.body);
+    if (answer != null) return answer;
+    Error.throwWithStackTrace(
+      FunctionException(status: said.status, details: said.body, reasonPhrase: said.reason),
+      said.trace ?? StackTrace.current,
+    );
+  }
+
   @override
   Future<bool> arrivedByPlatform(String workspaceId, String documentId) async => (await _client
           .from('einvoice_deliveries')
           .select('id')
           .eq('workspace_id', workspaceId)
+          .neq('provider', 'upload')
           .eq('inbox_id', documentId)
           .limit(1))
       .isNotEmpty;

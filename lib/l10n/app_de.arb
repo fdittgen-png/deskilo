@@ -8356,7 +8356,7 @@
   "eInvoiceArrivedPlatformSite": "Zu {platform}",
   "eInvoiceArrivedReading": "Die angekommenen Rechnungen werden gelesen…",
   "eInvoiceArrivedRejectThere": "Ihr Lieferant erfährt das nur auf Ihrer Plattform. Lehnen Sie die Rechnung auch dort ab.",
-  "eInvoiceArrivedTitle": "Von Ihrer Plattform angekommen",
+  "eInvoiceArrivedTitle": "Angekommen, nicht in Ihrem Eingang",
   "eInvoiceArrivedTooLarge": "Die Datei ist zu groß, um gelesen zu werden.",
   "eInvoiceArrivedTooManyDecimals": "Ein Betrag hat mehr Nachkommastellen, als seine Währung erlaubt.",
   "eInvoiceArrivedTotalsDiffer": "Die Summen stimmen nicht: Netto plus Steuer ergibt nicht den Gesamtbetrag.",
@@ -8526,7 +8526,7 @@
   "@eInvoiceIdentityTitle": {
     "description": "#2358 legal identity: the e-invoicing address section"
   },
-  "eInvoiceInboxAdd": "Lieferantenrechnung hinzufügen (XML)",
+  "eInvoiceInboxAdd": "Lieferantenrechnung hinzufügen (XML oder PDF)",
   "@eInvoiceInboxAdd": {
     "description": "#2358 supplier e-invoice inbox"
   },
@@ -8546,7 +8546,7 @@
   "@eInvoiceInboxEmpty": {
     "description": "#2358 supplier e-invoice inbox"
   },
-  "eInvoiceInboxIntro": "E-Rechnungen, die Ihre Lieferanten Ihnen schicken. Fügen Sie die XML-Datei (UBL oder CII) hinzu und ordnen Sie sie einer erfassten Ausgabe zu oder lehnen Sie sie ab.",
+  "eInvoiceInboxIntro": "E-Rechnungen, die Ihre Lieferanten Ihnen schicken. Fügen Sie die XML-Datei (UBL oder CII) oder das PDF mit der Rechnung darin hinzu und ordnen Sie die Rechnung einer erfassten Ausgabe zu oder lehnen Sie sie ab.",
   "@eInvoiceInboxIntro": {
     "description": "#2358 supplier e-invoice inbox"
   },
@@ -8806,6 +8806,17 @@
   "@eInvoiceTestFieldsTitle": {
     "description": "#3882 e-invoice config: the test-environment fields of the chosen connector"
   },
+  "eInvoiceUploadFailed": "Das PDF konnte nicht hinzugefügt werden. Versuchen Sie es noch einmal.",
+  "eInvoiceUploadFeatureOff": "E-Rechnungen sind hier ausgeschaltet. Es wurde nichts hinzugefügt.",
+  "eInvoiceUploadFileTypes": "E-Rechnung (XML oder PDF)",
+  "eInvoiceUploadNotAPdf": "Diese Datei ist kein PDF. Es wurde nichts hinzugefügt.",
+  "eInvoiceUploadNotAllowed": "Sie dürfen hier keine Lieferantenrechnungen hinzufügen. Das kann, wer Ausgaben genehmigt und die Finanzen sieht.",
+  "eInvoiceUploadNotProcessed": "Das Lesen dieses PDFs hat zu lange gedauert. Es wurde nichts hinzugefügt, und Sie können es noch einmal senden.",
+  "eInvoiceUploadNotYet": "Ein PDF kann hier noch nicht hinzugefügt werden. Es wurde nichts hinzugefügt; eine XML-Datei geht.",
+  "eInvoiceUploadReading": "Das PDF wird gelesen…",
+  "eInvoiceUploadSendAgain": "Noch einmal senden",
+  "eInvoiceUploadToDecide": "Die Rechnung ist in Ihrem Eingang: zu entscheiden.",
+  "eInvoiceUploadTooLarge": "Dieses PDF ist größer als {megabytes} MB. Es wurde nichts hinzugefügt.",
   "editorAddLevel": "Etage hinzufügen",
   "editorAmenitiesLabel": "Ausstattung",
   "editorAreaKindTitle": "Welche Art von Bereich?",
