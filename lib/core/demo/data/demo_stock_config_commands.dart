@@ -103,6 +103,16 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
       itemId: 'demo-item-cable', revision: 1, stockable: true, purchasable: true, sellable: true,
       inventoryUnit: 'm', tracking: 'none', shelfLifeDays: null, units: [], codes: [],
     ),
+    // the shop uses the cloths up itself: they are bought and not sold
+    'demo-item-cloths': const StockItemConfig(
+      itemId: 'demo-item-cloths', revision: 1, stockable: true, purchasable: true, sellable: false,
+      inventoryUnit: 'piece', tracking: 'none', shelfLifeDays: null, units: [], codes: [],
+    ),
+    // handed out with a sale: sold, free of charge
+    'demo-item-postcards': const StockItemConfig(
+      itemId: 'demo-item-postcards', revision: 1, stockable: true, purchasable: true, sellable: true,
+      inventoryUnit: 'piece', tracking: 'none', shelfLifeDays: null, units: [], codes: [],
+    ),
   };
 
   /// #4819 -- named in the language the Demo was entered in.
@@ -182,7 +192,7 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
   };
 
   /// The items the Demo's movements name: their unit and tracking are fixed.
-  static const _withHistory = {'demo-item-beans', 'demo-item-milk', 'demo-item-mugs', 'demo-item-syrup', 'demo-item-cable'};
+  static const _withHistory = {'demo-item-beans', 'demo-item-milk', 'demo-item-mugs', 'demo-item-syrup', 'demo-item-cable', 'demo-item-cloths', 'demo-item-postcards'};
 
   int _next = 1;
 
@@ -431,6 +441,8 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
     'demo-item-beans': DemoStockPlace.eyeShelf,
     'demo-item-milk': DemoStockPlace.back,
     'demo-item-mugs': DemoStockPlace.shelf,
+    'demo-item-cloths': DemoStockPlace.depotBack,
+    'demo-item-postcards': DemoStockPlace.depotBack,
   };
 
   @override

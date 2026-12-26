@@ -21916,6 +21916,12 @@ abstract class AppLocalizations {
   /// **'Central depot'**
   String get demoNameCentralDepot;
 
+  /// An item the Demo's shop uses up and does not sell: cloths to clean with. In the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Cleaning cloths'**
+  String get demoNameCleaningCloths;
+
   /// #4819 an item the Demo sells or buys, in the language the Demo was entered in
   ///
   /// In en, this message translates to:
@@ -21999,6 +22005,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Parking'**
   String get demoNameParking;
+
+  /// An item the Demo's shop hands out free of charge: picture postcards. In the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Postcards'**
+  String get demoNamePostcards;
 
   /// #4819 a value of the Demo's colour dimension in the Demo's data, in the language the Demo was entered in
   ///
@@ -79564,6 +79576,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'timesheet, hours worked, record hours, my hours'**
   String get searchWordsMemberTime;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the page of the items, where an item is said to be sold, bought or free of charge; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'not for sale, not sold, only bought, I sell this, I buy this, free, free of charge, gift, giveaway, supplies'**
+  String get searchWordsPageItems;
 
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Check-in opens before the start"; words a person would type, not a translation
   ///

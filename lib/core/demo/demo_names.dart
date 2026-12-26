@@ -29,6 +29,8 @@ enum DemoName {
   syrup,
   bottleDeposit,
   installationCable,
+  cleaningCloths,
+  postcards,
   tenClassCard,
   trialClass,
   mainStore,
@@ -80,6 +82,8 @@ abstract final class DemoNames {
       DemoName.syrup => l.demoNameSyrup,
       DemoName.bottleDeposit => l.demoNameBottleDeposit,
       DemoName.installationCable => l.demoNameInstallationCable,
+      DemoName.cleaningCloths => l.demoNameCleaningCloths,
+      DemoName.postcards => l.demoNamePostcards,
       DemoName.tenClassCard => l.demoNameTenClassCard,
       DemoName.trialClass => l.demoNameTrialClass,
       DemoName.sessionNote => l.demoNameSessionNote, // #5253

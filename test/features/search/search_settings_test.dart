@@ -133,6 +133,7 @@ const _switched = {
   WorkspaceFeature.invoicing,
   WorkspaceFeature.invoiceCreditNotes,
   WorkspaceFeature.guestParticipation,
+  WorkspaceFeature.stockManagement,
 };
 
 /// The widget with the value key [key].
@@ -436,6 +437,26 @@ void main() {
         await tester.pump(searchDebounce);
         await tester.pumpAndSettle();
         expect(_k('search-result-function:bankImport'), findsOneWidget, reason: '"$word" leads nowhere');
+      }
+    });
+  }
+
+  // what a person types who looks for where an item is said to be sold, bought or free of charge
+  for (final (language, words) in [
+    ('en', ['not for sale', 'only bought', 'I sell this', 'I buy this', 'free of charge', 'free', 'gift']),
+    ('fr', ['pas à vendre', 'acheté seulement', 'je vends', "j'achète", 'gratuit', 'cadeau']),
+    ('de', ['nicht zu verkaufen', 'nur einkaufen', 'ich verkaufe das', 'ich kaufe das ein', 'kostenlos', 'geschenk']),
+    ('it', ['non in vendita', 'solo acquistato', 'vendo questo', 'acquisto questo', 'gratuito', 'omaggio']),
+    ('es', ['no está en venta', 'solo se compra', 'vendo este', 'compro este', 'gratis', 'regalo']),
+  ]) {
+    testWidgets('the words for what is sold, bought or free find the items on a screen in $language', (tester) async {
+      await _pump(tester, on: {WorkspaceFeature.stockManagement}, locale: Locale(language));
+      await _find(tester, words.first);
+      for (final word in words) {
+        await tester.enterText(_k('search-field'), word);
+        await tester.pump(searchDebounce);
+        await tester.pumpAndSettle();
+        expect(_k('search-result-page:items'), findsOneWidget, reason: '"$word" leads nowhere');
       }
     });
   }

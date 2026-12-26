@@ -7450,6 +7450,10 @@
   "@demoNameCentralDepot": {
     "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
   },
+  "demoNameCleaningCloths": "Panni per la pulizia",
+  "@demoNameCleaningCloths": {
+    "description": "An item the Demo's shop uses up and does not sell: cloths to clean with. In the language the Demo was entered in"
+  },
   "demoNameCoffeeBeans": "Caffè in grani",
   "@demoNameCoffeeBeans": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
@@ -7505,6 +7509,10 @@
   "demoNameParking": "Parcheggio",
   "@demoNameParking": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNamePostcards": "Cartoline",
+  "@demoNamePostcards": {
+    "description": "An item the Demo's shop hands out free of charge: picture postcards. In the language the Demo was entered in"
   },
   "demoNameRed": "Rosso",
   "@demoNameRed": {
@@ -27753,6 +27761,10 @@
   "searchWordsFunctionWorkingHours": "orari di apertura, aperto, chiuso",
   "searchWordsFunctionWorkspaceBranding": "logo, aspetto, grafica",
   "searchWordsMemberTime": "foglio ore, ore lavorate, registrare ore, le mie ore",
+  "searchWordsPageItems": "non in vendita, solo acquistato, vendo questo articolo, acquisto questo articolo, gratis, gratuito, omaggio, regalo, materiale di consumo",
+  "@searchWordsPageItems": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the page of the items, where an item is said to be sold, bought or free of charge; words a person would type, not a translation"
+  },
   "searchWordsSettingBookingCheckInLeewayMinutes": "arrivare prima, in anticipo, arrivo",
   "searchWordsSettingCalendarHours": "orari di apertura, orario, inizio giornata",
   "searchWordsSettingCalendarWeekdays": "fine settimana, weekend, sabato, domenica",

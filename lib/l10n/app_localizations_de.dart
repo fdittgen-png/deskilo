@@ -14616,6 +14616,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get demoNameCentralDepot => 'Zentrallager';
 
   @override
+  String get demoNameCleaningCloths => 'Putztücher';
+
+  @override
   String get demoNameCoffeeBeans => 'Kaffeebohnen';
 
   @override
@@ -14656,6 +14659,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get demoNameParking => 'Parkplätze';
+
+  @override
+  String get demoNamePostcards => 'Postkarten';
 
   @override
   String get demoNameRed => 'Rot';
@@ -52253,6 +52259,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get searchWordsMemberTime =>
       'Stundenzettel, Arbeitsstunden, Stunden erfassen, meine Stunden';
+
+  @override
+  String get searchWordsPageItems =>
+      'nicht zu verkaufen, unverkäuflich, nur einkaufen, ich verkaufe das, ich kaufe das ein, kostenlos, gratis, geschenk, zugabe, verbrauchsmaterial';
 
   @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>
