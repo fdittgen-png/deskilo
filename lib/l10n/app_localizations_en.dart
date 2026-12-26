@@ -28287,6 +28287,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoicePdfCreditNote => 'Credit note';
 
   @override
+  String get invoicePdfDeposit => 'Deposit invoice';
+
+  @override
+  String invoicePdfDepositNumber(String number) {
+    return 'Deposit invoice $number';
+  }
+
+  @override
   String get invoicePdfDescription => 'Description';
 
   @override
@@ -48626,6 +48634,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reportFieldMeaningDeclarationNote =>
       'The declaration\'s caution to verify before filing';
+
+  @override
+  String get reportFieldMeaningDepositInvoice =>
+      'True on an invoice that asks for a deposit';
 
   @override
   String get reportFieldMeaningDueDate => 'The settlement date';

@@ -722,6 +722,8 @@
       }
     }
   },
+  "invoicePdfDeposit": "Anzahlungsrechnung",
+  "invoicePdfDepositNumber": "Anzahlungsrechnung {number}",
   "invoicePdfCreditNote": "Gutschrift",
   "@invoicePdfCreditNote": {
     "description": "Negative invoices are credit notes the workspace refunds (#508)"

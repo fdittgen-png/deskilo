@@ -175,6 +175,8 @@ void main() {
       // what a month's bill lists
       'entitlement', 'services', 'services_total', 'packages', 'open_positions', 'payments_credits',
       'invoiced_separately', 'balance_state', 'balance_amount', 'balance_note',
+      // yes on an invoice that asks for a deposit
+      'deposit_invoice',
     ]);
     });
 

@@ -37444,6 +37444,19 @@
   "@invoicePdfCreditNote": {
     "description": "Negative invoices are credit notes the workspace refunds (#508)"
   },
+  "invoicePdfDeposit": "Deposit invoice",
+  "@invoicePdfDeposit": {
+    "description": "Title of the invoice that asks for a deposit on an accepted quote"
+  },
+  "invoicePdfDepositNumber": "Deposit invoice {number}",
+  "@invoicePdfDepositNumber": {
+    "description": "Title line of the plain deposit invoice; number is its invoice number",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "invoicePdfDescription": "Description",
   "@invoicePdfDescription": {
     "description": "PDF positions table column header"
@@ -64151,6 +64164,10 @@
   "reportFieldMeaningDeclarationNote": "The declaration's caution to verify before filing",
   "@reportFieldMeaningDeclarationNote": {
     "description": "#2388 report guide: meaning of declaration_note"
+  },
+  "reportFieldMeaningDepositInvoice": "True on an invoice that asks for a deposit",
+  "@reportFieldMeaningDepositInvoice": {
+    "description": "report guide: meaning of deposit_invoice"
   },
   "reportFieldMeaningDueDate": "The settlement date",
   "@reportFieldMeaningDueDate": {

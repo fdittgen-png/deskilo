@@ -722,6 +722,8 @@
       }
     }
   },
+  "invoicePdfDeposit": "Facture d'acompte",
+  "invoicePdfDepositNumber": "Facture d'acompte {number}",
   "invoicePdfCreditNote": "Avoir",
   "@invoicePdfCreditNote": {
     "description": "Negative invoices are credit notes the workspace refunds (#508)"

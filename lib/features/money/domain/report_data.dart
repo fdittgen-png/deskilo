@@ -332,7 +332,7 @@ Map<String, Object?> invoiceReportData(
     'proforma': proforma, 'invoice_reference': _invoiceReferenceOf(invoice, workspace, proforma: proforma),
     'copy': copy,
     // #508 — a negative document is a credit note the workspace pays.
-    'credit_note': invoice.totalCents < 0,
+    'credit_note': invoice.isCreditNote, 'deposit_invoice': invoice.isDepositInvoice,
     'refund_total': currency.formatMinor(-invoice.totalCents),
     'has_vat': invoice.vatTotals.any((t) => t.vatCents > 0),
     'lines': [
@@ -377,7 +377,7 @@ String _invoiceReferenceOf(Invoice invoice, Workspace? workspace, {required bool
   return invoicePayerReference(
     toQrIban: qr,
     invoiceNumber: invoice.number,
-    creditNote: invoice.totalCents < 0,
+    creditNote: invoice.isCreditNote,
     legalSnapshot: invoice.legalSnapshot,
   );
 }

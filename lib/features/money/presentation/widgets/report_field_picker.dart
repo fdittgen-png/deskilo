@@ -91,6 +91,7 @@ final _meanings = <ReportPlaceholder, String Function(AppLocalizations)>{
   ReportPlaceholder.netTotal: (l) => l.reportFieldMeaningNetTotal,
   ReportPlaceholder.vatTotal: (l) => l.reportFieldMeaningVatTotal,
   ReportPlaceholder.creditNote: (l) => l.reportFieldMeaningCreditNote,
+  ReportPlaceholder.depositInvoice: (l) => l.reportFieldMeaningDepositInvoice,
   ReportPlaceholder.refundTotal: (l) => l.reportFieldMeaningRefundTotal,
   ReportPlaceholder.paidSoFar: (l) => l.reportFieldMeaningPaidSoFar,
   ReportPlaceholder.credited: (l) => l.reportFieldMeaningCredited,

@@ -28614,6 +28614,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get invoicePdfCreditNote => 'Avoir';
 
   @override
+  String get invoicePdfDeposit => 'Facture d\'acompte';
+
+  @override
+  String invoicePdfDepositNumber(String number) {
+    return 'Facture d\'acompte $number';
+  }
+
+  @override
   String get invoicePdfDescription => 'Description';
 
   @override
@@ -49158,6 +49166,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reportFieldMeaningDeclarationNote =>
       'La mise en garde de la déclaration : vérifier avant de déposer';
+
+  @override
+  String get reportFieldMeaningDepositInvoice =>
+      'Vrai sur une facture d\'acompte';
 
   @override
   String get reportFieldMeaningDueDate => 'La date d\'échéance';

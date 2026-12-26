@@ -1464,6 +1464,19 @@
       }
     }
   },
+  "invoicePdfDeposit": "Deposit invoice",
+  "@invoicePdfDeposit": {
+    "description": "Title of the invoice that asks for a deposit on an accepted quote"
+  },
+  "invoicePdfDepositNumber": "Deposit invoice {number}",
+  "@invoicePdfDepositNumber": {
+    "description": "Title line of the plain deposit invoice; number is its invoice number",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "invoicePdfCreditNote": "Credit note",
   "@invoicePdfCreditNote": {
     "description": "Negative invoices are credit notes the workspace refunds (#508)"

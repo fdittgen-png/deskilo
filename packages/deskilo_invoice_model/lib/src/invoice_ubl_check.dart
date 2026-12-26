@@ -183,6 +183,11 @@ List<EInvoiceGap> _sellerIdentityGaps(
   ];
 }
 
+/// Whether [invoice] shows no VAT where it should. A credit note of a total of
+/// zero lacks none: it gives as much VAT back as it takes.
+bool _lacksVat(Invoice invoice) =>
+    invoice.vatCents == 0 && !(invoice.isCreditNote && invoice.totalCents == 0);
+
 EInvoiceReadiness checkEInvoiceReadiness({
   required Invoice invoice,
   required InvoiceParty seller,
@@ -198,10 +203,7 @@ EInvoiceReadiness checkEInvoiceReadiness({
   return EInvoiceReadiness([
     // A VAT-charging seller must show tax. With the breakdown present the
     // document is as valid as any other — that is the whole point of 0072.
-    // A credit note of a total of zero gives as much VAT back as it takes.
-    if (regime == VatRegime.vatRegistered &&
-        invoice.vatCents == 0 &&
-        !(invoice.isCreditNote && invoice.totalCents == 0))
+    if (regime == VatRegime.vatRegistered && _lacksVat(invoice))
       EInvoiceGap.vatNotSupported,
     ..._sellerIdentityGaps(seller, regime, account.national),
     if (seller.country.isEmpty) EInvoiceGap.missingSellerCountry,

@@ -138,7 +138,7 @@ String defaultLetterLayoutXml(String kindId, LetterStrings s,
 
   final body = switch (kindId) {
     'invoice' || 'proforma' => '''
-    <text style="heading">{% if credit_note %}${_esc(s.creditNote)}{% elsif proforma %}${_esc(s.proforma)}{% else %}$title{% endif %} {{ number }}</text>
+    <text style="heading">{% if credit_note %}${_esc(s.creditNote)}{% elsif proforma %}${_esc(s.proforma)}{% elsif deposit_invoice %}${_esc(s.depositInvoice)}{% else %}$title{% endif %} {{ number }}</text>
     <text style="small">$issuedOn {{ issued }}{% if issued_by != "" %} · {{ issued_by }}{% endif %}</text>
     {% if replaces != "" %}<text style="small">${_esc(s.replaces)} {{ replaces }}</text>{% endif %}
     {% if due_date != "" %}<text style="small">$dueOn {{ due_date }}</text>{% endif %}
