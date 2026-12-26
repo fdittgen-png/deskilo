@@ -13563,6 +13563,200 @@ class AppLocalizationsFr extends AppLocalizations {
       'La qualité du client n\'a pas été enregistrée.';
 
   @override
+  String get customerCodeAdd => 'Ajouter un code';
+
+  @override
+  String get customerCodeChange => 'Modifier le code client';
+
+  @override
+  String get customerCodeFieldCode => 'Code';
+
+  @override
+  String get customerCodeFieldInUse => 'Utilisé';
+
+  @override
+  String get customerCodeFieldItem => 'Article';
+
+  @override
+  String get customerCodeFieldKind => 'Type de code';
+
+  @override
+  String get customerCodeFieldPerUnit => 'Un code sur chaque unité';
+
+  @override
+  String get customerCodeFieldPreferred => 'Code préféré';
+
+  @override
+  String get customerCodeFieldUnit => 'Unité qui porte le code';
+
+  @override
+  String get customerCodeGone => 'Ce code n’existe plus.';
+
+  @override
+  String get customerCodeInUseHelp =>
+      'Un code qui n’est plus utilisé ne trouve rien et reste lisible.';
+
+  @override
+  String get customerCodeKindReference => 'Référence article';
+
+  @override
+  String get customerCodeKindRfid => 'Étiquette RFID';
+
+  @override
+  String get customerCodeKindUnknown => 'Autre type';
+
+  @override
+  String customerCodeMatchCustomer(String customer) {
+    return 'Code de $customer';
+  }
+
+  @override
+  String get customerCodeMatchCustomerUnnamed => 'Code de ce client';
+
+  @override
+  String get customerCodeMatchOwn => 'Notre propre code';
+
+  @override
+  String get customerCodeMatchTag => 'Étiquette';
+
+  @override
+  String get customerCodeNew => 'Nouveau code client';
+
+  @override
+  String get customerCodeNotSaved => 'Le code n’a pas été enregistré.';
+
+  @override
+  String get customerCodePerUnitHelp =>
+      'La livraison demande alors un code pour chaque unité. Seul le code préféré peut le demander.';
+
+  @override
+  String get customerCodePerUnitMark => 'un code sur chaque unité';
+
+  @override
+  String get customerCodePreferredHelp =>
+      'Les commandes de ce client le citent à côté de l’article.';
+
+  @override
+  String get customerCodePreferredMark => 'préféré';
+
+  @override
+  String get customerCodeReasonCustomer =>
+      'Ce client a été archivé ou supprimé et ne reçoit plus de nouveau code.';
+
+  @override
+  String get customerCodeReasonDuplicate =>
+      'Ce client a déjà ce code, peut-être parmi ceux qui ne sont plus utilisés.';
+
+  @override
+  String get customerCodeReasonItem =>
+      'Cet article ne fait plus partie de vos articles.';
+
+  @override
+  String get customerCodeReasonLength => 'Un code compte de 1 à 96 caractères.';
+
+  @override
+  String get customerCodeReasonNeedsPreferred =>
+      'Seul le code préféré peut demander un code sur chaque unité. Activez « Code préféré » ou désactivez cette option.';
+
+  @override
+  String get customerCodeReasonPreferredOther =>
+      'Un autre code est déjà le code préféré pour cet article et cette unité. Modifiez d’abord celui-là.';
+
+  @override
+  String customerCodeReasonPreferredTwice(String code) {
+    return '$code est déjà le code préféré pour cet article et cette unité. Modifiez d’abord celui-là.';
+  }
+
+  @override
+  String get customerCodeReasonRfid =>
+      'Un code RFID ne contient que les chiffres 0 à 9 et les lettres A à F, 96 au plus.';
+
+  @override
+  String get customerCodeReasonUnit => 'L’article n’a plus cette unité.';
+
+  @override
+  String get customerCodeReasonVariant => 'L’article n’a plus cette variante.';
+
+  @override
+  String get customerCodeRequiredCode => 'Saisissez le code.';
+
+  @override
+  String get customerCodeRequiredCustomer => 'Choisissez le client.';
+
+  @override
+  String get customerCodeRequiredItem => 'Choisissez l’article.';
+
+  @override
+  String customerCodeScanAlready(String article, String line) {
+    return '$article figure déjà à la ligne $line. Rien n’a été modifié.';
+  }
+
+  @override
+  String get customerCodeScanCustomerFirst => 'Choisissez d’abord le client.';
+
+  @override
+  String get customerCodeScanFailed =>
+      'Le code n’a pas pu être recherché. Réessayez.';
+
+  @override
+  String get customerCodeScanField => 'Scannez ou saisissez un code';
+
+  @override
+  String customerCodeScanNotSold(String article) {
+    return '$article n’est pas en vente.';
+  }
+
+  @override
+  String customerCodeScanTaken(String article, String match) {
+    return '$article · $match';
+  }
+
+  @override
+  String customerCodeScanTwo(String code) {
+    return '$code désigne plus d’un article. Choisissez :';
+  }
+
+  @override
+  String customerCodeScanUnknown(String code) {
+    return '$code n’est ni l’un de vos codes ni un code de ce client.';
+  }
+
+  @override
+  String get customerCodeSearch => 'Rechercher par nom ou par code du client';
+
+  @override
+  String get customerCodeSearchNone => 'Aucun article trouvé.';
+
+  @override
+  String get customerCodeStale =>
+      'Quelqu’un a modifié ce code entre-temps. Fermez ce formulaire et rouvrez le code.';
+
+  @override
+  String get customerCodesDenied =>
+      'Vous n’avez pas ce droit sur les codes des clients.';
+
+  @override
+  String get customerCodesNoneInUse => 'Aucun code n’est utilisé.';
+
+  @override
+  String get customerCodesOfItemNone =>
+      'Aucun client n’a encore de code propre pour cet article.';
+
+  @override
+  String get customerCodesOfItemTitle => 'Codes des clients';
+
+  @override
+  String get customerCodesOff =>
+      'Les codes des clients sont désactivés dans cette entreprise.';
+
+  @override
+  String get customerCodesOwnNone =>
+      'Ce client n’a pas encore de codes propres pour vos articles.';
+
+  @override
+  String get customerCodesOwnTitle => 'Codes propres';
+
+  @override
   String get customerContactEditTitle => 'Modifier le contact';
 
   @override
@@ -23362,6 +23556,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get goodsDeliverChange => 'Modifier le jour ou le lieu';
 
   @override
+  String get goodsDeliverChangeDay => 'Modifier le jour';
+
+  @override
   String get goodsDeliverDayField => 'Livré le';
 
   @override
@@ -23422,6 +23619,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String goodsDeliverOnFrom(String day, String place) {
     return '$day · depuis $place';
   }
+
+  @override
+  String get goodsDeliverOwnGoodsHeading => 'Nos propres lots et pièces';
 
   @override
   String goodsDeliverPickAt(String line, String why) {
@@ -23539,6 +23739,76 @@ class AppLocalizationsFr extends AppLocalizations {
   String goodsDeliverTodayFrom(String place) {
     return 'Aujourd’hui · depuis $place';
   }
+
+  @override
+  String goodsDeliverUnitCodeEmpty(String place) {
+    return 'Le code $place est vide.';
+  }
+
+  @override
+  String goodsDeliverUnitCodeLong(String place, String max) {
+    return 'Le code $place dépasse $max caractères.';
+  }
+
+  @override
+  String goodsDeliverUnitCodeTakeOut(String code) {
+    return 'Retirer $code';
+  }
+
+  @override
+  String goodsDeliverUnitCodeTwice(String code) {
+    return '$code figure déjà sur cette livraison : chaque unité porte son propre code.';
+  }
+
+  @override
+  String get goodsDeliverUnitCodes => 'Code de chaque unité';
+
+  @override
+  String get goodsDeliverUnitCodesHeading =>
+      'Le code du client pour chaque unité';
+
+  @override
+  String get goodsDeliverUnitCodesHint =>
+      'La touche Entrée prend un code. Une liste collée en donne plusieurs.';
+
+  @override
+  String goodsDeliverUnitCodesMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Il manque $count codes : chaque unité porte le sien.',
+      one: 'Il manque $count code : chaque unité porte le sien.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goodsDeliverUnitCodesNotAsked =>
+      'Le client ne veut plus de codes sur ces unités. Livrez à nouveau sans eux.';
+
+  @override
+  String goodsDeliverUnitCodesOf(String named, String needed) {
+    return '$named sur $needed';
+  }
+
+  @override
+  String get goodsDeliverUnitCodesPart =>
+      'Une partie d’unité ne porte pas de code. Saisissez une quantité d’unités entières.';
+
+  @override
+  String goodsDeliverUnitCodesTooMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count codes de trop. Retirez-les ou augmentez la quantité.',
+      one: '$count code de trop. Retirez-en un ou augmentez la quantité.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goodsDeliverUnitCodesUnread =>
+      'Les codes n’ont pas pu être lus. Saisissez-les à nouveau.';
 
   @override
   String goodsDeliverWhichLine(String code) {
@@ -23659,6 +23929,23 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get goodsToDeliverTitle => 'À livrer';
+
+  @override
+  String get goodsUnitCodesCopy => 'Tout copier';
+
+  @override
+  String goodsUnitCodesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count codes',
+      one: '$count code',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goodsUnitCodesTitle => 'Codes des unités';
 
   @override
   String get groupAnnounceOnly => 'Seuls les admins peuvent écrire';
@@ -37763,6 +38050,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Fixé par la date de la commande : effacez-la pour donner à chaque ligne la sienne';
 
   @override
+  String orderLineYourArticle(String code) {
+    return 'Votre article : $code';
+  }
+
+  @override
   String get orderMoreAbout => 'Plus sur cette commande';
 
   @override
@@ -50959,6 +51251,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get salesAtOnceRest => 'Une partie des articles reste à livrer.';
 
   @override
+  String get salesAtOnceUnitCodes =>
+      'Le client veut un code sur chaque unité : saisissez les codes sur la livraison.';
+
+  @override
   String salesAtOnceWithVat(String amount) {
     return '$amount TTC';
   }
@@ -51550,7 +51846,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomerItemCodes =>
-      'référence client, numéro d’article du client, code-barres du client, correspondance';
+      'référence client, numéro d’article du client, code-barres du client, correspondance, code du client sur chaque unité, étiquettes pour le client';
 
   @override
   String get searchWordsFunctionCustomerQuotes => 'estimation, proposition';
@@ -63405,7 +63701,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockReasonUnitInUse =>
-      'Un article fournisseur désigne cette unité : modifiez d’abord cet article.';
+      'Un article fournisseur ou un code client désigne cette unité : modifiez-le d’abord.';
 
   @override
   String get stockReasonUnitNotOfItem => 'L’article ne liste pas cette unité.';
@@ -71691,6 +71987,30 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get unitConversionsTitle => 'Conversions d\'unités';
+
+  @override
+  String unitLabelsAsText(int count, String codes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count codes ne tiennent dans aucun code-barres sur cette étiquette et s’impriment en texte : $codes',
+      one:
+          '$count code ne tient dans aucun code-barres sur cette étiquette et s’imprime en texte : $codes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitLabelsSent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count étiquettes envoyées à l’imprimante.',
+      one: '$count étiquette envoyée à l’imprimante.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get unknownWireInvoiceKind =>

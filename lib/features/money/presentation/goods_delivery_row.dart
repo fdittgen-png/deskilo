@@ -15,7 +15,7 @@ import 'widgets/document_handover_lines.dart' show handoverPrintWords, shownHand
 
 /// The row of [delivery].
 class GoodsDeliveryRow extends ConsumerWidget {
-  const GoodsDeliveryRow({super.key, required this.delivery, required this.onPrint, required this.onTrack, this.tracked = const [], this.focusNode});
+  const GoodsDeliveryRow({super.key, required this.delivery, required this.onPrint, required this.onTrack, this.tracked = const [], this.below = const [], this.focusNode});
 
   /// Takes the focus when something else on the page leads to this row, which is framed while it has it.
   final FocusNode? focusNode;
@@ -24,6 +24,9 @@ class GoodsDeliveryRow extends ConsumerWidget {
 
   /// The lots and pieces that left on it, a sentence per line that has any.
   final List<String> tracked;
+
+  /// What stands under the row: the customer's codes of its units, where some were recorded.
+  final List<Widget> below;
 
   /// Prints its note.
   final VoidCallback onPrint;
@@ -40,7 +43,7 @@ class GoodsDeliveryRow extends ConsumerWidget {
       if (delivery.carriage.trackingCode.isNotEmpty) l10n.deliveryTrackingLine(delivery.carriage.trackingCode),
       ...tracked,
     ].where((fact) => fact.isNotEmpty);
-    final row = ListTile(
+    final tile = ListTile(
       dense: true,
       contentPadding: EdgeInsets.zero,
       title: Text(
@@ -71,6 +74,7 @@ class GoodsDeliveryRow extends ConsumerWidget {
         ],
       ),
     );
+    final row = below.isEmpty ? tile : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [tile, ...below]);
     if (focusNode == null) return row;
     return Focus(
       focusNode: focusNode,

@@ -405,7 +405,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         DocumentComposer(
           key: const ValueKey('order-composer'),
-          workspaceId: workspaceId,
+          workspaceId: workspaceId, findsCustomerCodes: true,
           draft: doc,
           words: DocumentComposerWords(
             keyPrefix: 'order',

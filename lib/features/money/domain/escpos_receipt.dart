@@ -194,11 +194,14 @@ Uint8List encodeReceipt(ReceiptPrint receipt, EscposProfile profile) {
 /// #4523 -- a price tag of an item, as it prints on the roll: its name, its price large, the price per stock unit and
 /// its barcode; every word and amount already formatted by the caller.
 class TagPrint {
-  const TagPrint({required this.name, this.price = '', this.unitPrice = '', this.barcode = '', this.ean13 = false});
+  const TagPrint({required this.name, this.price = '', this.unitPrice = '', this.text = '', this.barcode = '', this.ean13 = false});
 
   final String name;
   final String price;
   final String unitPrice;
+
+  /// A code no barcode holds, printed as it is; empty for none.
+  final String text;
 
   /// What the barcode carries; empty for none.
   final String barcode;
@@ -218,6 +221,7 @@ Uint8List encodeTags(List<TagPrint> tags, EscposProfile profile) {
       ..line(t.name, bold: true);
     if (t.price.isNotEmpty) out.line(t.price, bold: true, double: true);
     if (t.unitPrice.isNotEmpty) out.line(t.unitPrice);
+    if (t.text.isNotEmpty) out.line(t.text);
     if (t.barcode.isNotEmpty) out.barcode(t.barcode, ean13: t.ean13);
     out.feed(profile.cutAfter ? 3 : 4);
     if (profile.cutAfter) out.raw([_gs, 0x56, 0x42, 0x03]);
@@ -319,7 +323,8 @@ class _Bytes {
       final body = text(data);
       raw([_gs, 0x6B, 0x43, body.length, ...body]);
     } else {
-      final body = [0x7B, 0x42, ...text(data)];
+      // a brace starts a command of the printer and is written twice to print itself
+      final body = [0x7B, 0x42, ...text(data.replaceAll('{', '{{'))];
       raw([_gs, 0x6B, 0x49, body.length, ...body]);
     }
     raw([_lf]);

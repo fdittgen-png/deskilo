@@ -11,6 +11,8 @@ import '../../../features/stock/domain/stock_page.dart';
 import '../../../features/stock/domain/stock_registry.dart';
 import '../../../features/stock/domain/stock_tags.dart';
 import '../../data/page_sizes.dart';
+import '../../scan/gs1.dart' show gtinValid;
+import '../../scan/sgtin.dart';
 import 'demo_stock_ledger.dart';
 import 'demo_stock_tags.dart';
 
@@ -35,6 +37,40 @@ class DemoStockCodeResolver implements StockCodeResolver {
         await _item(typed, held) ??
         _lot(typed) ??
         StockCodeResolution.unknown(typed);
+  }
+
+  /// What [code] means on a document: one of the business's own codes, the same trade number in another length, a tag of
+  /// an article, then a tag that carries the number of our barcode. Places are passed over; null for nothing.
+  Future<StockCodeResolution?> article(String code) async {
+    final typed = code.trim();
+    if (typed.isEmpty) return null;
+    if (await _item(typed, null) ?? await _sameNumber(typed) case final own?) return own;
+    final tag = DemoStockTags.normalise(typed);
+    if (_tags?.ownerOf(tag) case final held? when held.itemId != null) {
+      if (await _item(typed, held) case final tagged?) return tagged;
+    }
+    final carried = gtinOfSgtin96(tag);
+    final ours = carried == null ? null : await _sameNumber(carried);
+    return ours == null
+        ? null
+        : StockCodeResolution(
+            kind: ScannedKind.item,
+            code: typed,
+            matchedBy: 'sgtin',
+            item: ours.item,
+            unit: ours.unit,
+          );
+  }
+
+  /// The item whose trade number is [typed], whatever the length either is written in.
+  Future<StockCodeResolution?> _sameNumber(String typed) async {
+    if (!RegExp(r'^[0-9]{8,14}$').hasMatch(typed) || !gtinValid(typed)) return null;
+    final digits = typed.replaceFirst(RegExp('^0+'), '');
+    for (final length in const [8, 12, 13, 14]) {
+      if (digits.length > length) continue;
+      if (await _item(digits.padLeft(length, '0'), null) case final found?) return found;
+    }
+    return null;
   }
 
   /// A place by its tag, barcode or code.
