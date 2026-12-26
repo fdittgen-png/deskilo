@@ -1804,6 +1804,21 @@ public,customer_quote_decisions,table,14,company_id,uuid,false,,,,false,,
 public,customer_quote_decisions,table,15,site_id,uuid,false,,,,false,,
 public,customer_quote_decisions,table,16,created_by_user,uuid,false,,,,false,,
 public,customer_quote_decisions,table,17,modified_by_user,uuid,false,,,,false,,
+public,customer_quote_deposits,table,1,id,uuid,true,gen_random_uuid(),,,true,,
+public,customer_quote_deposits,table,2,workspace_id,uuid,true,,,,false,public.workspaces.id; public.invoices.workspace_id; public.customer_quotes.workspace_id,
+public,customer_quote_deposits,table,3,quote_id,uuid,true,,,,false,public.customer_quotes.id,
+public,customer_quote_deposits,table,4,invoice_id,uuid,true,,,,false,public.invoices.id,
+public,customer_quote_deposits,table,5,percent,"numeric(5,2)",false,,,,false,,The share that was asked; null when an amount was asked.
+public,customer_quote_deposits,table,6,amount_minor,bigint,true,,,,false,,
+public,customer_quote_deposits,table,7,currency,text,true,,,,false,,
+public,customer_quote_deposits,table,8,asked_by_member_id,uuid,true,,,,false,,
+public,customer_quote_deposits,table,9,asked_at,timestamp with time zone,true,now(),,,false,,
+public,customer_quote_deposits,table,10,created_datetime,timestamp with time zone,true,now(),,,false,,
+public,customer_quote_deposits,table,11,modified_datetime,timestamp with time zone,true,now(),,,false,,
+public,customer_quote_deposits,table,12,company_id,uuid,false,,,,false,,
+public,customer_quote_deposits,table,13,site_id,uuid,false,,,,false,,
+public,customer_quote_deposits,table,14,created_by_user,uuid,false,,,,false,,
+public,customer_quote_deposits,table,15,modified_by_user,uuid,false,,,,false,,
 public,customer_quote_revisions,table,1,id,uuid,true,gen_random_uuid(),,,true,,
 public,customer_quote_revisions,table,2,quote_id,uuid,true,,,,false,public.customer_quotes.id,
 public,customer_quote_revisions,table,3,workspace_id,uuid,true,,,,false,public.customer_quotes.workspace_id,
@@ -2111,6 +2126,7 @@ public,event_decisions,table,10,site_id,uuid,false,,,,false,,
 public,event_decisions,table,11,created_by_user,uuid,false,,,,false,,
 public,event_decisions,table,12,modified_by_user,uuid,false,,,,false,,
 public,event_decisions,table,13,workspace_id,uuid,true,,,,false,public.workspaces.id,
+public,event_decisions,table,14,reason,text,false,,,,false,,"Why somebody declined, in their own words; read by whoever reads the request."
 public,event_type_entries,table,1,event_type,text,true,,,,true,,
 public,event_type_entries,table,2,waits_for_decision,boolean,true,,,,false,,
 public,event_type_entries,table,3,view_permissions,text[],true,,,,false,,
@@ -4320,6 +4336,8 @@ public,project_entries,table,25,quantity,numeric,false,,,,false,,How many units 
 public,project_entries,table,26,unit,text,false,,,,false,,"The unit of the quantity of a sale; empty is the item's own, or a piece."
 public,project_entries,table,27,item,uuid,false,,,,false,public.item_variants.item_id; public.services.id,The item of the business that was sold; it leaves the stock with the invoice.
 public,project_entries,table,28,variant,uuid,false,,,,false,public.item_variants.id,The variant of the item that was sold.
+public,project_entries,table,29,review,text,false,,,,false,,"How far a member's own time is: empty is posted, awaiting a decision, or returned to the member."
+public,project_entries,table,30,event,uuid,false,,,,false,,The request of the last time the entry was sent for a decision.
 public,project_task_links,table,1,workspace_id,uuid,true,,,,false,public.project_tasks.workspace_id; public.project_tasks.workspace_id,
 public,project_task_links,table,2,project,uuid,true,,,,false,public.project_tasks.project; public.project_tasks.project,
 public,project_task_links,table,3,from_task,uuid,true,,,,true,public.project_tasks.id,
@@ -6384,6 +6402,7 @@ public,standalone_invoice_drafts,table,18,origin_quote_id,uuid,false,,,,false,pu
 public,standalone_invoice_drafts,table,19,payment_term_profile_id,uuid,false,,,,false,public.payment_term_profiles.id,
 public,standalone_invoice_drafts,table,20,origin_order_id,uuid,false,,,,false,public.customer_orders.id,
 public,standalone_invoice_drafts,table,21,payment_method,text,false,,,,false,,"How the order behind this draft will be paid: a word of payment_method_ids(), taken from the order. Null: none."
+public,standalone_invoice_drafts,table,22,deposit_quote_id,uuid,false,,,,false,public.customer_quotes.id,The quote this draft asks a deposit on. The quote's own invoice draft is the one with origin_quote_id.
 public,stock_balances,table,1,id,uuid,true,gen_random_uuid(),,,true,,
 public,stock_balances,table,2,workspace_id,uuid,true,,,,false,public.workspaces.id; public.services.workspace_id; public.stock_locations.workspace_id; public.stock_lots.workspace_id,
 public,stock_balances,table,3,item_id,uuid,true,,,,false,public.item_variants.item_id; public.services.id,

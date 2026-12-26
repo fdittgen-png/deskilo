@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 475,
-            "columns": 7676,
+            "tables": 476,
+            "columns": 7695,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1319
+            "foreignKeys": 1323
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "5a9663f9802bbab506c0a5d99decf26f31142877c723fc6c963c0629e5f403b8",
+        "checksum": "3b08d2a5ede70de71de3074a314c363564c52eca6e775f3295b8abba5c09428e",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1403,
+        "schemaMarker": 1407,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -32734,6 +32734,274 @@
         },
         {
             "kind": "table",
+            "name": "customer_quote_deposits",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "quote_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "invoice_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "percent",
+                    "type": "numeric(5,2)",
+                    "comment": "The share that was asked; null when an amount was asked.",
+                    "notNull": false,
+                    "position": 5
+                },
+                {
+                    "name": "amount_minor",
+                    "type": "bigint",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "currency",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "asked_by_member_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "asked_at",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                }
+            ],
+            "comment": "The deposits asked on accepted quotes, each with its invoice. One stands while its invoice is neither void nor credited in full.",
+            "indexes": [
+                {
+                    "name": "customer_quote_deposits_invoice_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX customer_quote_deposits_invoice_id_key ON public.customer_quote_deposits USING btree (invoice_id)"
+                },
+                {
+                    "name": "customer_quote_deposits_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX customer_quote_deposits_pkey ON public.customer_quote_deposits USING btree (id)"
+                },
+                {
+                    "name": "customer_quote_deposits_quote",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX customer_quote_deposits_quote ON public.customer_quote_deposits USING btree (workspace_id, quote_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "customer_quote_deposits_amount_minor_check",
+                    "type": "check",
+                    "columns": [
+                        "amount_minor"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((amount_minor > 0))"
+                },
+                {
+                    "name": "customer_quote_deposits_invoice_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "invoice_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (invoice_id)"
+                },
+                {
+                    "name": "customer_quote_deposits_percent_check",
+                    "type": "check",
+                    "columns": [
+                        "percent"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((percent > (0)::numeric) AND (percent < (100)::numeric)))"
+                },
+                {
+                    "name": "customer_quote_deposits_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "customer_quote_deposits_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "customer_quote_deposits_workspace_id_invoice_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "invoice_id"
+                    ],
+                    "onDelete": "RESTRICT",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, invoice_id) REFERENCES invoices(workspace_id, id) ON DELETE RESTRICT",
+                    "references": {
+                        "table": "invoices",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "customer_quote_deposits_workspace_id_quote_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "quote_id"
+                    ],
+                    "onDelete": "RESTRICT",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, quote_id) REFERENCES customer_quotes(workspace_id, id) ON DELETE RESTRICT",
+                    "references": {
+                        "table": "customer_quotes",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "customer_quote_revisions",
             "schema": "public",
             "columns": [
@@ -37738,6 +38006,13 @@
                     "type": "uuid",
                     "notNull": true,
                     "position": 13
+                },
+                {
+                    "name": "reason",
+                    "type": "text",
+                    "comment": "Why somebody declined, in their own words; read by whoever reads the request.",
+                    "notNull": false,
+                    "position": 14
                 }
             ],
             "indexes": [
@@ -37838,6 +38113,17 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "event_decisions_reason",
+                    "type": "check",
+                    "columns": [
+                        "reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((char_length(btrim(reason)) >= 1) AND (char_length(btrim(reason)) <= 500)))"
                 },
                 {
                     "name": "event_decisions_workspace_id_fkey",
@@ -38163,6 +38449,13 @@
                     "definition": "CREATE UNIQUE INDEX events_pkey ON public.events USING btree (id)"
                 },
                 {
+                    "name": "events_project_time_pending",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX events_project_time_pending ON public.events USING btree (((payload ->> 'entry_id'::text))) WHERE ((type = 'project_time'::text) AND (status = 'pending'::text))"
+                },
+                {
                     "name": "events_session_late_check_in_pending",
                     "valid": true,
                     "unique": true,
@@ -38374,7 +38667,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK (((type = 'session_teacher_account'::text) OR ((type = 'member_absence'::text) OR ((type = 'purchase_hold_ended'::text) OR ((type = 'purchase_tax_qualified'::text) OR ((type = 'sole_decision'::text) OR ((type = 'session_room_moved'::text) OR ((type = 'session_room_reserved'::text) OR ((type = 'session_room_reservation'::text) OR ((type = 'session_join_request'::text) OR ((type = 'session_request_declined'::text) OR ((type = 'session_request_accepted'::text) OR ((type = 'session_pass_ending'::text) OR ((type = 'session_below_minimum'::text) OR ((type = 'session_cancelled_late'::text) OR ((type = 'session_booked_late'::text) OR ((type = 'session_substitute'::text) OR ((type = 'session_late_check_in'::text) OR ((type = 'session_moved'::text) OR ((type = 'session_called_off'::text) OR ((type = 'session_place_offered'::text) OR ((type = 'session_reminder'::text) OR ((type = 'session_booked'::text) OR ((type = 'party_link_requested'::text) OR ((type = 'member_roles_left'::text) OR ((type = 'supplier_party_link'::text) OR ((type = 'billing_party_link_requested'::text) OR ((type = 'stock_count_overdue'::text) OR ((type = 'einvoice_outcome_unknown'::text) OR ((type = 'stock_low'::text) OR ((type = 'payment_attempt_unreadable'::text) OR ((type = 'credential_change'::text) OR ((type = 'kiosk_device'::text) OR ((type = 'invoice_issued'::text) OR ((type = 'settlement_review'::text) OR ((type = 'privacy_incident'::text) OR ((type = 'invoice_payment_reversed'::text) OR ((type = 'payment_instructions_change'::text) OR ((type = 'badge_security_alert'::text) OR (type = ANY (ARRAY['reservation'::text, 'payment'::text, 'expense'::text, 'adjustment'::text, 'service_charge'::text, 'quota'::text, 'role_change'::text, 'member_join'::text, 'space_reservation'::text, 'invoice_payment'::text, 'reservation_delete'::text, 'invoice_writeoff'::text, 'invoice_reminder'::text, 'price_negotiation'::text, 'expense_schedule'::text, 'expense_repartition'::text, 'usage_correction'::text, 'usage_record_delete'::text, 'payment_terms_change'::text, 'invoice_issue'::text, 'invoice_void'::text, 'refund'::text, 'member_status_change'::text, 'subscription_change'::text, 'matrix_change'::text, 'lease_change'::text, 'commitment_variance'::text])))))))))))))))))))))))))))))))))))))))))"
+                    "definition": "CHECK (((type = 'project_time'::text) OR ((type = 'session_teacher_account'::text) OR ((type = 'member_absence'::text) OR ((type = 'purchase_hold_ended'::text) OR ((type = 'purchase_tax_qualified'::text) OR ((type = 'sole_decision'::text) OR ((type = 'session_room_moved'::text) OR ((type = 'session_room_reserved'::text) OR ((type = 'session_room_reservation'::text) OR ((type = 'session_join_request'::text) OR ((type = 'session_request_declined'::text) OR ((type = 'session_request_accepted'::text) OR ((type = 'session_pass_ending'::text) OR ((type = 'session_below_minimum'::text) OR ((type = 'session_cancelled_late'::text) OR ((type = 'session_booked_late'::text) OR ((type = 'session_substitute'::text) OR ((type = 'session_late_check_in'::text) OR ((type = 'session_moved'::text) OR ((type = 'session_called_off'::text) OR ((type = 'session_place_offered'::text) OR ((type = 'session_reminder'::text) OR ((type = 'session_booked'::text) OR ((type = 'party_link_requested'::text) OR ((type = 'member_roles_left'::text) OR ((type = 'supplier_party_link'::text) OR ((type = 'billing_party_link_requested'::text) OR ((type = 'stock_count_overdue'::text) OR ((type = 'einvoice_outcome_unknown'::text) OR ((type = 'stock_low'::text) OR ((type = 'payment_attempt_unreadable'::text) OR ((type = 'credential_change'::text) OR ((type = 'kiosk_device'::text) OR ((type = 'invoice_issued'::text) OR ((type = 'settlement_review'::text) OR ((type = 'privacy_incident'::text) OR ((type = 'invoice_payment_reversed'::text) OR ((type = 'payment_instructions_change'::text) OR ((type = 'badge_security_alert'::text) OR (type = ANY (ARRAY['reservation'::text, 'payment'::text, 'expense'::text, 'adjustment'::text, 'service_charge'::text, 'quota'::text, 'role_change'::text, 'member_join'::text, 'space_reservation'::text, 'invoice_payment'::text, 'reservation_delete'::text, 'invoice_writeoff'::text, 'invoice_reminder'::text, 'price_negotiation'::text, 'expense_schedule'::text, 'expense_repartition'::text, 'usage_correction'::text, 'usage_record_delete'::text, 'payment_terms_change'::text, 'invoice_issue'::text, 'invoice_void'::text, 'refund'::text, 'member_status_change'::text, 'subscription_change'::text, 'matrix_change'::text, 'lease_change'::text, 'commitment_variance'::text]))))))))))))))))))))))))))))))))))))))))))"
                 },
                 {
                     "name": "events_workspace_id_fkey",
@@ -74300,6 +74593,20 @@
                     "comment": "The variant of the item that was sold.",
                     "notNull": false,
                     "position": 28
+                },
+                {
+                    "name": "review",
+                    "type": "text",
+                    "comment": "How far a member's own time is: empty is posted, awaiting a decision, or returned to the member.",
+                    "notNull": false,
+                    "position": 29
+                },
+                {
+                    "name": "event",
+                    "type": "uuid",
+                    "comment": "The request of the last time the entry was sent for a decision.",
+                    "notNull": false,
+                    "position": 30
                 }
             ],
             "indexes": [
@@ -74379,18 +74686,6 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((kind <> ALL (ARRAY['Time'::text, 'Sale'::text])) OR (sell IS NOT NULL)))"
-                },
-                {
-                    "name": "project_entries_check4",
-                    "type": "check",
-                    "columns": [
-                        "kind",
-                        "sell"
-                    ],
-                    "inherited": false,
-                    "validated": true,
-                    "deferrable": false,
-                    "definition": "CHECK (((kind = ANY (ARRAY['Time'::text, 'Sale'::text])) OR (sell IS NULL)))"
                 },
                 {
                     "name": "project_entries_check5",
@@ -74621,6 +74916,19 @@
                     "definition": "PRIMARY KEY (id)"
                 },
                 {
+                    "name": "project_entries_price",
+                    "type": "check",
+                    "columns": [
+                        "kind",
+                        "sell",
+                        "worker"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((kind = ANY (ARRAY['Time'::text, 'Sale'::text])) OR (sell IS NULL) OR ((kind = 'Partner'::text) AND (worker IS NOT NULL))))"
+                },
+                {
                     "name": "project_entries_purchase_supplier",
                     "type": "check",
                     "columns": [
@@ -74642,6 +74950,19 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((quantity > (0)::numeric) AND (quantity < ('1000000000000'::bigint)::numeric) AND (scale(trim_scale(quantity)) <= 6)))"
+                },
+                {
+                    "name": "project_entries_review",
+                    "type": "check",
+                    "columns": [
+                        "review",
+                        "kind",
+                        "worker"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((review IS NULL) OR ((review = ANY (ARRAY['awaiting'::text, 'returned'::text])) AND (kind = 'Time'::text) AND (worker IS NOT NULL))))"
                 },
                 {
                     "name": "project_entries_sell_check",
@@ -113627,6 +113948,13 @@
                     "comment": "How the order behind this draft will be paid: a word of payment_method_ids(), taken from the order. Null: none.",
                     "notNull": false,
                     "position": 21
+                },
+                {
+                    "name": "deposit_quote_id",
+                    "type": "uuid",
+                    "comment": "The quote this draft asks a deposit on. The quote's own invoice draft is the one with origin_quote_id.",
+                    "notNull": false,
+                    "position": 22
                 }
             ],
             "indexes": [
@@ -113636,6 +113964,13 @@
                     "unique": true,
                     "primary": false,
                     "definition": "CREATE UNIQUE INDEX standalone_invoice_drafts_one_invoice ON public.standalone_invoice_drafts USING btree (issued_invoice_id) WHERE (issued_invoice_id IS NOT NULL)"
+                },
+                {
+                    "name": "standalone_invoice_drafts_one_open_deposit",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX standalone_invoice_drafts_one_open_deposit ON public.standalone_invoice_drafts USING btree (deposit_quote_id) WHERE ((deposit_quote_id IS NOT NULL) AND (status = 'draft'::text))"
                 },
                 {
                     "name": "standalone_invoice_drafts_one_per_order",
@@ -113689,6 +114024,29 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((status = 'issued'::text) = (issued_invoice_id IS NOT NULL)))"
+                },
+                {
+                    "name": "standalone_invoice_drafts_deposit_quote_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "deposit_quote_id"
+                    ],
+                    "onDelete": "RESTRICT",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (deposit_quote_id) REFERENCES customer_quotes(id) ON DELETE RESTRICT",
+                    "references": {
+                        "table": "customer_quotes",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
                 },
                 {
                     "name": "standalone_invoice_drafts_lines_check",
@@ -128314,7 +128672,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK (((event_type = 'session_teacher_account'::text) OR ((event_type = 'member_absence'::text) OR ((event_type = 'purchase_hold_ended'::text) OR ((event_type = 'purchase_tax_qualified'::text) OR ((event_type = 'sole_decision'::text) OR ((event_type = 'session_room_moved'::text) OR ((event_type = 'session_room_reserved'::text) OR ((event_type = 'session_room_reservation'::text) OR ((event_type = 'session_join_request'::text) OR ((event_type = 'session_request_declined'::text) OR ((event_type = 'session_request_accepted'::text) OR ((event_type = 'session_pass_ending'::text) OR ((event_type = 'session_below_minimum'::text) OR ((event_type = 'session_cancelled_late'::text) OR ((event_type = 'session_booked_late'::text) OR ((event_type = 'session_substitute'::text) OR ((event_type = 'session_late_check_in'::text) OR ((event_type = 'session_moved'::text) OR ((event_type = 'session_called_off'::text) OR ((event_type = 'session_place_offered'::text) OR ((event_type = 'session_reminder'::text) OR ((event_type = 'session_booked'::text) OR ((event_type = 'party_link_requested'::text) OR ((event_type = 'member_roles_left'::text) OR ((event_type = 'supplier_party_link'::text) OR ((event_type = 'billing_party_link_requested'::text) OR ((event_type = 'stock_count_overdue'::text) OR ((event_type = 'einvoice_outcome_unknown'::text) OR ((event_type = 'stock_low'::text) OR ((event_type = 'payment_attempt_unreadable'::text) OR ((event_type = 'credential_change'::text) OR ((event_type = 'kiosk_device'::text) OR ((event_type = 'invoice_issued'::text) OR ((event_type = 'settlement_review'::text) OR ((event_type = 'privacy_incident'::text) OR ((event_type = 'payment_instructions_change'::text) OR ((event_type = 'badge_security_alert'::text) OR ((event_type IS NULL) OR (event_type = ANY (ARRAY['reservation'::text, 'payment'::text, 'expense'::text, 'adjustment'::text, 'service_charge'::text, 'quota'::text, 'role_change'::text, 'member_join'::text, 'space_reservation'::text, 'invoice_payment'::text, 'reservation_delete'::text, 'invoice_writeoff'::text, 'invoice_reminder'::text, 'price_negotiation'::text, 'expense_schedule'::text, 'expense_repartition'::text, 'usage_correction'::text, 'usage_record_delete'::text, 'payment_terms_change'::text, 'invoice_issue'::text, 'invoice_void'::text, 'refund'::text, 'member_status_change'::text, 'subscription_change'::text, 'matrix_change'::text, 'lease_change'::text, 'commitment_variance'::text])))))))))))))))))))))))))))))))))))))))))"
+                    "definition": "CHECK (((event_type = 'project_time'::text) OR ((event_type = 'session_teacher_account'::text) OR ((event_type = 'member_absence'::text) OR ((event_type = 'purchase_hold_ended'::text) OR ((event_type = 'purchase_tax_qualified'::text) OR ((event_type = 'sole_decision'::text) OR ((event_type = 'session_room_moved'::text) OR ((event_type = 'session_room_reserved'::text) OR ((event_type = 'session_room_reservation'::text) OR ((event_type = 'session_join_request'::text) OR ((event_type = 'session_request_declined'::text) OR ((event_type = 'session_request_accepted'::text) OR ((event_type = 'session_pass_ending'::text) OR ((event_type = 'session_below_minimum'::text) OR ((event_type = 'session_cancelled_late'::text) OR ((event_type = 'session_booked_late'::text) OR ((event_type = 'session_substitute'::text) OR ((event_type = 'session_late_check_in'::text) OR ((event_type = 'session_moved'::text) OR ((event_type = 'session_called_off'::text) OR ((event_type = 'session_place_offered'::text) OR ((event_type = 'session_reminder'::text) OR ((event_type = 'session_booked'::text) OR ((event_type = 'party_link_requested'::text) OR ((event_type = 'member_roles_left'::text) OR ((event_type = 'supplier_party_link'::text) OR ((event_type = 'billing_party_link_requested'::text) OR ((event_type = 'stock_count_overdue'::text) OR ((event_type = 'einvoice_outcome_unknown'::text) OR ((event_type = 'stock_low'::text) OR ((event_type = 'payment_attempt_unreadable'::text) OR ((event_type = 'credential_change'::text) OR ((event_type = 'kiosk_device'::text) OR ((event_type = 'invoice_issued'::text) OR ((event_type = 'settlement_review'::text) OR ((event_type = 'privacy_incident'::text) OR ((event_type = 'payment_instructions_change'::text) OR ((event_type = 'badge_security_alert'::text) OR ((event_type IS NULL) OR (event_type = ANY (ARRAY['reservation'::text, 'payment'::text, 'expense'::text, 'adjustment'::text, 'service_charge'::text, 'quota'::text, 'role_change'::text, 'member_join'::text, 'space_reservation'::text, 'invoice_payment'::text, 'reservation_delete'::text, 'invoice_writeoff'::text, 'invoice_reminder'::text, 'price_negotiation'::text, 'expense_schedule'::text, 'expense_repartition'::text, 'usage_correction'::text, 'usage_record_delete'::text, 'payment_terms_change'::text, 'invoice_issue'::text, 'invoice_void'::text, 'refund'::text, 'member_status_change'::text, 'subscription_change'::text, 'matrix_change'::text, 'lease_change'::text, 'commitment_variance'::text]))))))))))))))))))))))))))))))))))))))))))"
                 },
                 {
                     "name": "validation_policies_min_amount_check",
