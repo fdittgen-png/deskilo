@@ -52,10 +52,13 @@ const _projects = [
 ];
 const _both = {WorkspacePermission.managePurchases, WorkspacePermission.issueInvoices};
 
+/// The one item of the catalogue: a line that names another is refused.
+const _beans = ServiceItem(id: 'beans', workspaceId: 'ws-1', name: 'Beans', priceCents: 900, active: true);
+
 /// The orders of the Demo, which remember what was sent and may refuse the next save.
 class _Orders extends FakePurchaseOrderRepository {
   _Orders(FakeSupplierRepository suppliers)
-    : super(suppliers: () => suppliers.suppliers, services: () => const <ServiceItem>[], now: () => _today) {
+    : super(suppliers: () => suppliers.suppliers, services: () => const [_beans], now: () => _today) {
     projectClosed = (_, id) => _projects.where((p) => p.id == id).firstOrNull?.closed;
   }
 
