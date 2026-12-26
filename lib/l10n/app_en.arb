@@ -27502,6 +27502,10 @@
   "@featureDetailUsedBy": {
     "description": "#1328 the read-only capability detail"
   },
+  "featureDetailWhenOff": "When it is off",
+  "@featureDetailWhenOff": {
+    "description": "heading on the sheet of one feature: what follows says what happens when it is off"
+  },
   "featureDocuments": "Document library",
   "@featureDocuments": {
     "description": "Workspace document library (#500)"
@@ -27798,7 +27802,7 @@
   "@featureManagedProfileAccess": {
     "description": "#914 managed profile access: name"
   },
-  "featureManagedProfileAccessDesc": "Each managed profile says who may administer it — by role, by named people, or both. Off: every owner and admin may, as before. The identity itself is protected either way, and every read is written down for the person who takes the profile over.",
+  "featureManagedProfileAccessDesc": "Each managed profile says who may administer it — by role, by named people, or both. The identity itself is protected either way, and every read is written down for the person who takes the profile over.",
   "@featureManagedProfileAccessDesc": {
     "description": "#914 managed profile access: description"
   },
@@ -28014,7 +28018,7 @@
   "@featureMultiSite": {
     "description": "#945 sites: featureMultiSite"
   },
-  "featureMultiSiteDesc": "Several addresses: levels are grouped by site, each site has its own address and registration, each member a home site, and documents name the site they concern. Off: one address for the whole workspace.",
+  "featureMultiSiteDesc": "Several addresses: levels are grouped by site, each site has its own address and registration, each member a home site, and documents name the site they concern.",
   "@featureMultiSiteDesc": {
     "description": "#945 sites: featureMultiSiteDesc"
   },
@@ -28428,7 +28432,7 @@
   "@featureRoleManagement": {
     "description": "Feature name (#513)"
   },
-  "featureRoleManagementDesc": "The central role→permission matrix: the owner decides which role holds which permission; everyone else reads their own. Off, the defaults simply apply.",
+  "featureRoleManagementDesc": "The central role→permission matrix: the owner decides which role holds which permission; everyone else reads their own.",
   "@featureRoleManagementDesc": {
     "description": "Feature description (#513)"
   },
@@ -28918,7 +28922,7 @@
   "@featureUseCatalogueTitle": {
     "description": "#4718: the name of the feature that shows the one catalogue of passes and memberships."
   },
-  "featureValidationChainDesc": "A validation rule can ask for its validations one after another, each step requested once the previous passed, and can let the owner — never an admin — validate their own act. Off: every validation is asked at once and nobody validates their own event.",
+  "featureValidationChainDesc": "A validation rule can ask for its validations one after another, each step requested once the previous passed, and can let the owner — never an admin — validate their own act.",
   "@featureValidationChainDesc": {
     "description": "#840 - feature description"
   },
@@ -28926,7 +28930,7 @@
   "@featureValidationChainTitle": {
     "description": "#840 - feature title"
   },
-  "featureValidationScopesDesc": "Each validation rule names who validates: the admins, listed persons of any role, or every member — plus how many. Off: owner and admins as before.",
+  "featureValidationScopesDesc": "Each validation rule names who validates: the admins, listed persons of any role, or every member — plus how many.",
   "@featureValidationScopesDesc": {
     "description": "Shown as a text in feature copy (workspace)."
   },
@@ -28938,7 +28942,7 @@
   "@featureVatCounterparty": {
     "description": "#985 VAT versions and counterparty: featureVatCounterparty"
   },
-  "featureVatCounterpartyDesc": "Who the buyer is for VAT, set on each member: domestic VAT, reverse charge, outside the EU, or exempt with a printed reason. Off: the automatic rule only.",
+  "featureVatCounterpartyDesc": "Who the buyer is for VAT, set on each member: domestic VAT, reverse charge, outside the EU, or exempt with a printed reason.",
   "@featureVatCounterpartyDesc": {
     "description": "#985 VAT versions and counterparty: featureVatCounterpartyDesc"
   },
@@ -28962,7 +28966,7 @@
   "@featureVatGroups": {
     "description": "#947 VAT groups: featureVatGroups"
   },
-  "featureVatGroupsDesc": "Each VAT rate carries the fiscal group of what it taxes — standard, intermediate, reduced, super-reduced, zero, exempt, not subject, refundable deposit, excise-bearing — with the category and the exemption reason the group implies. Off: bare percentages.",
+  "featureVatGroupsDesc": "Each VAT rate carries the fiscal group of what it taxes — standard, intermediate, reduced, super-reduced, zero, exempt, not subject, refundable deposit, excise-bearing — with the category and the exemption reason the group implies.",
   "@featureVatGroupsDesc": {
     "description": "#947 VAT groups: featureVatGroupsDesc"
   },
@@ -28978,7 +28982,7 @@
   "@featureVatRateHistory": {
     "description": "#985 VAT versions and counterparty: featureVatRateHistory"
   },
-  "featureVatRateHistoryDesc": "A rate is a family of dated versions: a change by law adds the new value from its date, the old value stays on every supply before it, and nothing is re-pointed. Off: one value per rate.",
+  "featureVatRateHistoryDesc": "A rate is a family of dated versions: a change by law adds the new value from its date, the old value stays on every supply before it, and nothing is re-pointed.",
   "@featureVatRateHistoryDesc": {
     "description": "#985 VAT versions and counterparty: featureVatRateHistoryDesc"
   },
@@ -29014,11 +29018,115 @@
   "@featureWhatsappIntegrationDesc": {
     "description": "Subtitle of the WhatsApp feature toggle"
   },
+  "featureWhenOffAdminInvoicing": "Administrators may no longer issue invoices; the owner still can. What is stored is kept.",
+  "@featureWhenOffAdminInvoicing": {
+    "description": "what the feature adminInvoicing does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffAutoCheckInOut": "Nobody is checked in or out by itself any more. What is recorded is kept.",
+  "@featureWhenOffAutoCheckInOut": {
+    "description": "what the feature autoCheckInOut does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffBookingPolicies": "The rules you stored for past bookings, bookings by the minute and check-outs keep applying; only the page for them goes.",
+  "@featureWhenOffBookingPolicies": {
+    "description": "what the feature bookingPolicies does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffCaptureProtection": "Screenshots of a conversation are possible again, and nobody is told about them.",
+  "@featureWhenOffCaptureProtection": {
+    "description": "what the feature captureProtection does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffCoOwner": "A co-owner you appointed keeps the owner's rights; only the choice of co-owners goes.",
+  "@featureWhenOffCoOwner": {
+    "description": "what the feature coOwner does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffDeletionRequests": "A request that was already made still waits for its decision; only the button for new requests goes.",
+  "@featureWhenOffDeletionRequests": {
+    "description": "what the feature deletionRequests does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffManagedProfileAccess": "Whoever you named to administer a managed profile stays the only one who may; only the choice of them goes.",
+  "@featureWhenOffManagedProfileAccess": {
+    "description": "what the feature managedProfileAccess does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffMemberPaymentTerms": "The payment terms you stored for a member keep deciding when their invoices are due; only the pages for them go.",
+  "@featureWhenOffMemberPaymentTerms": {
+    "description": "what the feature memberPaymentTerms does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffMultiSite": "The sites you stored stay on levels, members and documents; only the pages for them go.",
+  "@featureWhenOffMultiSite": {
+    "description": "what the feature multiSite does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffNfcBadges": "A card you gave to a member still identifies them at a kiosk with a connected card reader. Only the page for cards, the registering of new cards and the tablet's own reading go. Revoke a card that must no longer work.",
+  "@featureWhenOffNfcBadges": {
+    "description": "what the feature nfcBadges does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffNumberSequences": "The number formats you stored keep applying, except that credit notes are numbered with the invoices; the page for them goes.",
+  "@featureWhenOffNumberSequences": {
+    "description": "what the feature numberSequences does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffPaymentReminders": "No reminder goes out by itself any more; you still send one by hand. What was sent is kept.",
+  "@featureWhenOffPaymentReminders": {
+    "description": "what the feature paymentReminders does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffPersonalInfo": "The names, addresses and legal ids that members stored keep being printed on invoices and letters; only the page for them goes.",
+  "@featureWhenOffPersonalInfo": {
+    "description": "what the feature personalInfo does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffPlanDecor": "The walls and furniture you drew stay on the plan; only the tool that draws them goes.",
+  "@featureWhenOffPlanDecor": {
+    "description": "what the feature planDecor does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffPublicHolidays": "The holidays you took over stay closed days; only the proposal of a year's holidays goes.",
+  "@featureWhenOffPublicHolidays": {
+    "description": "what the feature publicHolidays does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffRefuses": "Its pages and buttons go, and nothing new can be recorded. What is stored is kept.",
+  "@featureWhenOffRefuses": {
+    "description": "under \"When it is off\": a feature whose server also refuses anything new"
+  },
+  "featureWhenOffRoleManagement": "The permissions you stored for each role keep deciding who may do what; only the page for them goes.",
+  "@featureWhenOffRoleManagement": {
+    "description": "what the feature roleManagement does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffShown": "Its pages and buttons go. What is stored is kept.",
+  "@featureWhenOffShown": {
+    "description": "under \"When it is off\": a feature of which only the pages and buttons go"
+  },
+  "featureWhenOffSupplyClassification": "The place of supply you stored for a service keeps deciding where it is taxed; only the choice of it goes.",
+  "@featureWhenOffSupplyClassification": {
+    "description": "what the feature supplyClassification does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffValidationChain": "The order of validations you stored, and the owner's right to validate their own act, keep applying until you save that rule again; only the choice of them goes.",
+  "@featureWhenOffValidationChain": {
+    "description": "what the feature validationChain does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffValidationScopes": "The persons a rule names stay the ones who validate until you save that rule again; only the choice of them goes.",
+  "@featureWhenOffValidationScopes": {
+    "description": "what the feature validationScopes does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffVatCounterparty": "The VAT treatment you stored for a member keeps applying to their invoices; only the choice of it goes.",
+  "@featureWhenOffVatCounterparty": {
+    "description": "what the feature vatCounterparty does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffVatGroups": "The VAT group you stored on a rate keeps deciding how a sale is posted; only the choice of it goes.",
+  "@featureWhenOffVatGroups": {
+    "description": "what the feature vatGroups does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffVatManagement": "The VAT rates you stored keep applying to every invoice; only the pages for rates and returns go.",
+  "@featureWhenOffVatManagement": {
+    "description": "what the feature vatManagement does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffVatRateHistory": "A new value you stored for a rate still applies from its date; only the editor of these values goes.",
+  "@featureWhenOffVatRateHistory": {
+    "description": "what the feature vatRateHistory does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffWorkingHours": "The hours you stored keep applying to bookings; only the page for them goes.",
+  "@featureWhenOffWorkingHours": {
+    "description": "what the feature workingHours does when it is off, under \"When it is off\" and in the list of features"
+  },
   "featureWorkingHours": "Working hours",
   "@featureWorkingHours": {
     "description": "Shown as a text in feature names (workspace)."
   },
-  "featureWorkingHoursDesc": "Configure the working day and offer exact-hours booking; off keeps the 8:00–17:00 defaults.",
+  "featureWorkingHoursDesc": "Configure the working day and offer exact-hours booking.",
   "@featureWorkingHoursDesc": {
     "description": "Shown as a text in feature copy (workspace)."
   },
@@ -30722,6 +30830,10 @@
   "@goodsDeliveriesTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalDay": "The day of a delivery is not in the future, and not before the order was confirmed, the quote accepted or the invoice issued.",
+  "@goodsDeliveryRefusalDay": {
+    "description": "Refusal of a delivery: its day is in the future or before the document was binding"
+  },
   "goodsDeliveryRefusalLineWhole": "A line of this order may not be delivered in parts: deliver all that is left of it.",
   "@goodsDeliveryRefusalLineWhole": {
     "description": "the refusal of a part of a line that may not leave in parts"
@@ -30742,9 +30854,25 @@
   "@goodsDeliveryRefusalOrderWhole": {
     "description": "the refusal of a delivery that leaves a line of a stopped order behind"
   },
+  "goodsDeliveryRefusalPickCount": "Name exactly as many pieces or lots as this line delivers.",
+  "@goodsDeliveryRefusalPickCount": {
+    "description": "Refusal of a delivery: the pieces or lots named are not as many as the line delivers"
+  },
+  "goodsDeliveryRefusalPickNoPieces": "This item is not kept piece by piece, so no single piece can be named. Name its lot instead.",
+  "@goodsDeliveryRefusalPickNoPieces": {
+    "description": "Refusal of a delivery: a single piece was named for an item that is tracked by lot, not piece by piece"
+  },
+  "goodsDeliveryRefusalPickRefused": "A lot or piece named here cannot leave on this line. Check that it is of this item, in stock and in the place the goods leave from.",
+  "@goodsDeliveryRefusalPickRefused": {
+    "description": "Refusal of a delivery: a lot, piece or tag named for a line cannot leave on it"
+  },
   "goodsDeliveryRefusalPiecesWhole": "A line whose pieces are named is delivered whole.",
   "@goodsDeliveryRefusalPiecesWhole": {
     "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveryRefusalPlace": "Goods cannot be sold from this place. Choose one of your own stock places that is in use.",
+  "@goodsDeliveryRefusalPlace": {
+    "description": "Refusal of a delivery: goods are not sold from the place named"
   },
   "goodsDeliveryRefusalSeveralAddresses": "These lines go to different addresses, and one delivery goes to one address. Deliver the lines of each address on their own.",
   "@goodsDeliveryRefusalSeveralAddresses": {
@@ -45719,6 +45847,10 @@
   "@measureUnitsIntro": {
     "description": "#4442 what the screen is for"
   },
+  "measureUnitsIntroBuiltIn": "The units your items, quotes and invoices are measured in, and how they convert: 1 km = 1000 m. The built-in units are always there.",
+  "@measureUnitsIntroBuiltIn": {
+    "description": "What the screen is for while units of one's own are switched off"
+  },
   "measureUnitsSubtitle": "Your own units and how they convert",
   "@measureUnitsSubtitle": {
     "description": "#4442 the row in the workspace settings"
@@ -49349,6 +49481,10 @@
   "orderPaymentVoid": "Invoice cancelled",
   "@orderPaymentVoid": {
     "description": "the chip of an invoiced order whose invoice was cancelled: it counts for nothing and nothing is owed on it"
+  },
+  "orderProjectClosed": "This project is closed. The order keeps it.",
+  "@orderProjectClosed": {
+    "description": "Under the project of an order when that project was closed since."
   },
   "orderProjectLine": "Project: {title}",
   "@orderProjectLine": {
@@ -55415,6 +55551,10 @@
       }
     }
   },
+  "projectsBillable": "Billable",
+  "@projectsBillable": {
+    "description": "Button on a time or a sale that nobody is billed for: from now on it may go on an invoice."
+  },
   "projectsBudget": "Budget",
   "@projectsBudget": {
     "description": "A figure of a project: what was done, against its budget."
@@ -55450,6 +55590,107 @@
   "@projectsChangeRefused": {
     "description": "Shown when a change of a project or of an entry was refused for a reason that has no words of its own."
   },
+  "projectsChoiceAll": "Everything that is ready",
+  "@projectsChoiceAll": {
+    "description": "Tick above the work of a project that is chosen for an invoice: ticks all of it or none."
+  },
+  "projectsChoiceBill": "1 bill of {supplier}, {amount} before VAT, will be prepared",
+  "@projectsChoiceBill": {
+    "description": "Beside the tick that also makes the bills of the suppliers whose work is on the invoice; the amount arrives formatted.",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsChoiceBillWithVat": "1 bill of {supplier}, {amount}, will be prepared. {count, plural, one{1 cost includes VAT} other{{count} costs include VAT}}.",
+  "@projectsChoiceBillWithVat": {
+    "description": "As projectsChoiceBill, for a supplier with costs from before that hold their VAT: the amount arrives formatted and is then not one before VAT.",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projectsChoiceFull": "An invoice holds at most {count, plural, one{{count} line} other{{count} lines}}. Remove a tick first.",
+  "@projectsChoiceFull": {
+    "description": "Said when one more line is ticked than an invoice has room for.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projectsChoiceInvoiced": "{count, plural, one{1 entry is already invoiced} other{{count} entries are already invoiced}}",
+  "@projectsChoiceInvoiced": {
+    "description": "Under the choice of the work for an invoice: how many entries are on an issued invoice.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projectsChoiceNotReady": "{count, plural, one{1 entry can no longer be invoiced and lost its tick.} other{{count} entries can no longer be invoiced and lost their ticks.}} Check the lines.",
+  "@projectsChoiceNotReady": {
+    "description": "Said in the choice of the work for an invoice when ticked work changed meanwhile.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projectsChoiceNothing": "Tick at least one line.",
+  "@projectsChoiceNothing": {
+    "description": "Said when the draft is asked for and no work is ticked."
+  },
+  "projectsChoiceOnDraft": "{count, plural, one{Somebody put 1 entry on a draft meanwhile.} other{Somebody put {count} entries on a draft meanwhile.}} Nothing was created. Check the lines, then create the draft.",
+  "@projectsChoiceOnDraft": {
+    "description": "The server refused the draft because somebody else was faster; the lines show how they stand now.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projectsChoiceOrder": "Order {number} of this project is already invoiced. Do not invoice the same work twice.",
+  "@projectsChoiceOrder": {
+    "description": "Notice above the choice of the work for an invoice; the number is the reference of the order.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsChoiceOrdersUnread": "The orders of this project could not be loaded. One of them may already be invoiced.",
+  "@projectsChoiceOrdersUnread": {
+    "description": "Notice above the choice of the work for an invoice, with Try again; it stops nothing."
+  },
+  "projectsChoiceRates": "Another VAT rate counts from {day}. Make two invoices: one for the work before that day, one for the work from that day on.",
+  "@projectsChoiceRates": {
+    "description": "The server refused one invoice for days with two VAT rates.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsChoiceRest": "Not on this invoice",
+  "@projectsChoiceRest": {
+    "description": "Heading over the work of a project that cannot be chosen for the invoice; each line says why."
+  },
+  "projectsChoiceServedLater": "This day lies after today.",
+  "@projectsChoiceServedLater": {
+    "description": "Under the service date of the invoice that is being put together."
+  },
   "projectsChooseCategory": "Choose a category",
   "@projectsChooseCategory": {
     "description": "Under the category of a project that holds a name from before which is none of the categories of the business; the field shows that name."
@@ -55473,6 +55714,31 @@
   "projectsChooseSupplier": "Select a supplier",
   "@projectsChooseSupplier": {
     "description": "Shown under the supplier picker of a purchase or partner when none is chosen."
+  },
+  "projectsClose": "Close project",
+  "@projectsClose": {
+    "description": "Button in the head of a project: nothing new can be added or invoiced afterwards."
+  },
+  "projectsCloseBody": "No new entry can be added and nothing more can be invoiced. Everything stays readable, and you can reopen the project at any time.",
+  "@projectsCloseBody": {
+    "description": "What closing a project means, under the question."
+  },
+  "projectsCloseTitle": "Close this project?",
+  "@projectsCloseTitle": {
+    "description": "Title of the question before a project is closed."
+  },
+  "projectsClosedNow": "This project is closed. It takes no new work and no invoice until it is opened again.",
+  "@projectsClosedNow": {
+    "description": "Said when something was to be done on a project that somebody closed."
+  },
+  "projectsClosedOn": "Closed on {day}",
+  "@projectsClosedOn": {
+    "description": "State of a project that was closed, on its page and in the list.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   },
   "projectsColPeriod": "Period",
   "@projectsColPeriod": {
@@ -55896,6 +56162,10 @@
   "@projectsNobodyYet": {
     "description": "In the line of an event of a project that nobody does yet, after its day and its length."
   },
+  "projectsNotBillable": "Not billable",
+  "@projectsNotBillable": {
+    "description": "How far a time or a sale of a project is, and the button that says so: nobody is billed for it."
+  },
   "projectsOfPlanned": "of {planned} planned",
   "@projectsOfPlanned": {
     "description": "Under the time recorded on a project: the planned hours.",
@@ -55923,9 +56193,25 @@
       }
     }
   },
+  "projectsOpenWork": "{ready, plural, =0{} one{1 entry is still to be invoiced. } other{{ready} entries are still to be invoiced. }}{inReview, plural, =0{} one{1 entry is on a draft or in review. } other{{inReview} entries are on a draft or in review. }}Invoice this work or mark it as not billable, then close the project.",
+  "@projectsOpenWork": {
+    "description": "Why a project was not closed: how many entries are ready to invoice and how many are on a draft or in review. One of the two may be 0 and is then left out.",
+    "placeholders": {
+      "ready": {
+        "type": "int"
+      },
+      "inReview": {
+        "type": "int"
+      }
+    }
+  },
   "projectsOwnWork": "Own work",
   "@projectsOwnWork": {
     "description": "Choice of the supplier picker meaning no supplier: the person's own work."
+  },
+  "projectsPerUnit": "Price and cost are for one unit.",
+  "@projectsPerUnit": {
+    "description": "Under the price and the cost of a sale that has a quantity"
   },
   "projectsPeriod": "{starts} – {ends}",
   "@projectsPeriod": {
@@ -56032,6 +56318,10 @@
         "type": "String"
       }
     }
+  },
+  "projectsStaysOpen": "The project stays open",
+  "@projectsStaysOpen": {
+    "description": "Title of the notice that a project was not closed because work is left."
   },
   "projectsSuppliersLoading": "Loading suppliers…",
   "@projectsSuppliersLoading": {
@@ -75284,7 +75574,7 @@
   "@setupLevelOutcomeBookingsNone": {
     "description": "#3283 the setup review: what the level bookings_none lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomeBookingsResources": "You will be able to offer meeting rooms, parking and whole levels, run several sites, welcome guests and close on public holidays.",
+  "setupLevelOutcomeBookingsResources": "You will be able to offer meeting rooms, parking and whole levels, run several sites and close on public holidays.",
   "@setupLevelOutcomeBookingsResources": {
     "description": "#3283 the setup review: what the level bookings_resources lets the business do, one truthful sentence."
   },

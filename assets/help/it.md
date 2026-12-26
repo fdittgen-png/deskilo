@@ -8474,16 +8474,21 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 
 - **Che cosa dicono le cinque cifre.** **Tempo**: lavorato fino a oggi, sulle **Ore previste**. **Budget**: pronto da fatturare, in una bozza o fatturato, sul **Budget IVA esclusa**. **Da fatturare**: ciò che può fatturare ora. **Non pagato**: fatturato e non pagato, con IVA; tutte le altre sono senza. **Margine**: le vendite meno i costi.
 - Costo e margine sono visibili solo a chi ha il permesso **Registrare le fatture dei fornitori**. Se un costo è stato inserito con l'IVA, al posto del margine c'è **Non noto**.
-- Una voce la cui fattura è stata annullata o interamente stornata non conta come vendita. La pagina dice quante sono.
+- Una voce la cui fattura è stata annullata o interamente stornata non conta come vendita e non viene più proposta. La pagina dice quante sono.
 - La **Cronologia** mostra che cosa viene dopo e che cosa è stato fatto per ultimo. **Tutto il lavoro** apre la scheda **Lavoro**.
 - Nella scheda **Lavoro**, toccare **+ Tempo**, **+ Vendita**, **+ Acquisto**, **+ Persona** o **+ Evento**. Il progetto è già scelto. Nel mezzo della Sua giornata, toccare un lavoro nel [Calendario](app:/calendar): il suo progetto si apre in questa scheda, dove si trova quel lavoro.
 - **Chi fa che cosa.** Quando l'azienda ha più membri attivi, un evento e un tempo dicono chi se ne occupa. Un evento aperto di cui non si occupa nessuno riporta **ancora nessuno**. Nel modulo il campo si chiama **Chi se ne occupa**; con **Assegna** si affida un evento a un'altra persona.
 - **Fatto** conserva, su un evento, il giorno in cui è stato svolto; **Riapri** lo annulla.
 - Nella scheda **Team**, **Aggiungi al team** inserisce un membro o un fornitore, con ciò che fa. Un fornitore non riceve per questo un account. Chi può ordinare apre un **Nuovo ordine di acquisto** dalla voce di un fornitore del team; il fornitore è già scelto.
-- Per fatturare un progetto, toccare **Fatturare tempo e vendite** in alto nella panoramica. Il tempo e le vendite non ancora fatturati entrano in una sola bozza, anche con una data dopo oggi; un evento pianificato no. Verificare ed emettere la bozza come ogni fattura. Nulla viene fatturato due volte.
 - Scrivere un tempo come lo si dice: «2 g», «7,5 h», «1:30» o «90 min». Un giorno vale otto ore, e il campo mostra come lo ha letto, per esempio «2 giorni = 16 h». Un numero da solo indica le ore.
 - Quando il lavoro è svolto da un libero professionista, scegliere il fornitore e inserire il **Costo IVA esclusa / h** accanto al prezzo. Il campo parte da quanto quel fornitore ha chiesto l'ultima volta in questo progetto, altrimenti in un altro.
-- La fattura del fornitore creata da una voce aggiunge l'IVA, all'aliquota dell'ultima fattura di quel fornitore, altrimenti alla Sua aliquota ordinaria. Confrontarla con il documento prima di inviarla.
+- **Scegliere il lavoro per una fattura.** Toccare **Fatturare tempo e vendite** in alto nella panoramica. Tutto ciò che è pronto fino a oggi è spuntato, al massimo 100 righe; il lavoro di un giorno successivo sta sotto **Previsto per dopo**, senza spunta, e un evento pianificato non viene proposto. Sotto si trovano il **Totale senza IVA** di quanto è spuntato e la **Data della prestazione**, l'ultimo giorno spuntato. **Creare la bozza** apre la bozza; verificarla ed emetterla come ogni fattura.
+- **Ciò che non si spunta resta pronto** per la prossima fattura. Anche una riga tolta dalla bozza è di nuovo pronta. Nulla viene fatturato due volte.
+- **La fattura del fornitore viene preparata insieme.** Sotto il totale, una sola spunta crea una bozza di fattura per ogni fornitore il cui lavoro è spuntato, con una riga per voce. Senza questa spunta, la fattura si crea più tardi con **Creare la bozza** sulla voce.
+- Questa fattura aggiunge l'IVA, all'aliquota dell'ultima fattura di quel fornitore, altrimenti alla Sua aliquota ordinaria. Confrontarla con il documento prima di inviarla. Il progetto continua a contare il costo che Lei ha inserito, anche se la fattura riporta un altro importo. Il lavoro dei fornitori e le relative fatture si vedono solo con il permesso **Registrare le fatture dei fornitori**.
+- **Non fatturabile**, su un tempo o una vendita ancora da fatturare, li tiene fuori da ogni fattura; il loro costo conta comunque. **Fatturabile** annulla questa scelta. Quando il lavoro è in una bozza, nessuno dei due viene proposto.
+- **Articoli in una vendita.** Se si tengono scorte, **Venduto dalle scorte**, nel modulo di una vendita, compila il nome, l'unità e il prezzo senza IVA di un'unità. È il prezzo fissato per il giorno della vendita: con un altro giorno viene richiesto di nuovo, a meno che Lei non abbia inserito il Suo. Gli articoli escono dalle scorte con la fattura.
+- **Chiudi progetto**, in alto nella panoramica, conclude il lavoro: non si può più aggiungere né fatturare nulla, e tutto resta leggibile. Finché c'è lavoro da fatturare o in una bozza, il progetto resta aperto e dice quanto ne manca: fatturarlo o segnarlo come **Non fatturabile**, emettere le bozze, poi chiudere. **Riapri** annulla la chiusura.
 - L'**Inizio** è oggi finché non lo si cambia. Indicare la **Fine** o una **Durata** in giorni, settimane o mesi: vale l'ultima inserita e calcola l'altra. Un nuovo inizio lascia la fine dov'è.
 - **Altro**, nel modulo, contiene la categoria, il **Responsabile** (un membro attivo, quando sono più di uno) e, con il permesso **Registrare le fatture dei fornitori**, il **Budget dei costi**. Se l'azienda applica l'IVA, ci sono altri due campi: il **Tipo di prestazione**, che determina l'IVA di quale Paese si applica ai clienti all'estero, e l'**Aliquota IVA** delle bozze di fattura.
 
@@ -10408,6 +10413,8 @@ Vuole poter cambiare idea in seguito, quindi deve sapere che cosa un interruttor
 
 Disattivare una funzionalità blocca le nuove operazioni. Non cancella nemmeno un dato: fatture, prenotazioni, messaggi, ruoli e impostazioni restano dove sono, e riattivando la funzionalità tornano disponibili. Ciò che è già stato fatto resta fatto: una fattura emessa mentre la funzionalità era attiva conserva quanto riporta.
 
+Il dettaglio di una funzionalità dice sotto **Quando è disattivata** che cosa significa per essa: per la maggior parte spariscono le sue pagine e i suoi pulsanti, e per alcune il server rifiuta anche ogni novità. Dove un valore salvato continua a valere, come per **Orario di lavoro** o **Gestione IVA**, la sua riga nell’elenco lo dice finché l’interruttore è disattivato.
+
 Dietro le quinte, DesKilo suddivide le azioni di una funzionalità attivabile in tre tipi:
 
 | Tipo | Che cosa fa l’interruttore | Esempio |
@@ -10673,7 +10680,7 @@ Altre cose che una funzionalità può attendere non si trovano in questa scherma
 **Da sapere**
 
 - Se qualcun altro ha modificato le funzionalità mentre le guardava, l’app non scrive nulla e lo dice: «Le funzionalità sono cambiate nel frattempo, quindi non è stato salvato nulla.» Riguardi l’elenco e riprovi.
-- **Modificate** conta gli interruttori che differiscono dal valore predefinito del registro. In un nuovo spazio mostra già un numero (le funzionalità Piattaforma che partono disattivate), quindi non è un conteggio delle sue modifiche.
+- **Modificate** conta gli interruttori che differiscono da ciò con cui parte una nuova attività del suo tipo. In un nuovo spazio è 0.
 - Solo un proprietario o un comproprietario può scrivere le funzionalità. Il server ricontrolla nel momento della scrittura.
 
 **Vedi anche:** [Attivare o disattivare interi processi](help:user.features.processes) · [Un interruttore di funzionalità](help:user.features.switch)
@@ -10729,7 +10736,6 @@ Vuole un unico punto che dica, per le funzionalità principali, che cosa ricevon
 | **Dati personali** | Nome, indirizzo, telefono e identificativi che le lettere riportano. | | Membri |
 | **Profili gestiti** | Membri senza account, per i quali si prenota e si fattura. | **Elenco dei membri** | Amministratore |
 | **Scheda membro** | Una pagina per ogni membro. | **Elenco dei membri** | Nessuno |
-| **Visite degli ospiti** | Una persona che non è membro può chiedere di fare visita. | | Chi ammette le visite |
 | **Modalità chiosco** | Un tablet a muro bloccato sulla planimetria in tempo reale. | Un tablet e un membro chiosco | Proprietario |
 | **Badge RFID / NFC** | Registrare l’arrivo toccando una tessera. | **Modalità chiosco**, Android con NFC, badge emessi | Proprietario |
 | **Badge QR** | Tessere badge QR stampabili. | **Modalità chiosco** | Proprietario |

@@ -7,12 +7,18 @@
 // feature write (0245), so a concurrent change is refused, not overwritten.
 import 'setup_levels.dart';
 import 'workspace_feature.dart';
+import 'workspace_process.dart';
 
 /// #3300 — whether [country] offers [f]: a level never switches on (or
 /// off) a feature the space's country does not offer, and such a feature
 /// never holds a level back; its stored switch is kept as it is.
 bool _offered(WorkspaceFeature f, String? country) =>
     featureAvailableIn(featureManifest[f]?.availableIn, country);
+
+/// Whether a level can switch [f] on: the [country] offers it, and the owner finds it among the switches. Any other one
+/// is never written by a choice and never holds a level back.
+bool _switchable(WorkspaceFeature f, String? country) =>
+    !internalCapabilities.containsKey(f) && !notOfferedYet.containsKey(f) && _offered(f, country);
 
 /// Each process's level as the stored features say: the highest level
 /// whose features and those of every level below it are all on.
@@ -25,7 +31,7 @@ SetupLevelVector currentSetupLevels(
       var reached = levels.first.id;
       for (final level in levels) {
         if (!on.containsAll(
-          level.features.where((f) => _offered(f, country)),
+          level.features.where((f) => _switchable(f, country)),
         )) {
           break;
         }
@@ -38,14 +44,14 @@ SetupLevelVector currentSetupLevels(
 /// #3704 -- an addition as the stored features say: every feature on, none, or some (a custom choice, never collapsed).
 enum SetupAdditionState { on, off, partial }
 
-/// Each addition's state as the stored features [on] say; a feature the [country] does not offer does not count.
+/// Each addition's state as the stored features [on] say; a feature no choice can switch on in [country] does not count.
 Map<String, SetupAdditionState> currentSetupAdditions(
   Set<WorkspaceFeature> on, {
   String? country,
 }) => {
   for (final a in setupAdditions)
     a.id: () {
-      final offered = a.features.where((f) => _offered(f, country)).toList();
+      final offered = a.features.where((f) => _switchable(f, country)).toList();
       final have = offered.where(on.contains).length;
       return have == 0
           ? SetupAdditionState.off
@@ -124,7 +130,7 @@ List<WorkspaceFeature> _missingParents(
         parent,
     for (final level in asked)
       for (final f in level.features)
-        if (!after.contains(f) && !a.features.contains(f) && _offered(f, country)) f,
+        if (!after.contains(f) && !a.features.contains(f) && _switchable(f, country)) f,
   }.toList();
 }
 
@@ -194,7 +200,7 @@ SetupLevelChange planSetupLevels({
   );
   final on = [
     for (final f in WorkspaceFeature.values)
-      if (delta.on.contains(f) && !stored.contains(f) && _offered(f, country))
+      if (delta.on.contains(f) && !stored.contains(f) && _switchable(f, country))
         f,
   ];
   final off = [

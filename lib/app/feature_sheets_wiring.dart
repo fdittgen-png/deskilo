@@ -263,7 +263,14 @@ final List<Override> featureSheetsFromApp = [
     final book = await ref.watch(projectBookProvider(workspaceId).future);
     return [
       for (final p in book.projects)
-        OrderProjectChoice(id: p.id, title: p.title, customerId: p.customer, starts: p.starts, ends: p.ends),
+        OrderProjectChoice(
+          id: p.id,
+          title: p.title,
+          customerId: p.customer,
+          starts: p.starts,
+          ends: p.ends,
+          closed: p.closed,
+        ),
     ];
   }),
   orderProjectsReadAgainProvider.overrideWith((ref) => (workspaceId) => ref.invalidate(projectBookProvider(workspaceId))),

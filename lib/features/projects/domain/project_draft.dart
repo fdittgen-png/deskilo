@@ -205,6 +205,10 @@ class ProjectEntryDraft {
     this.sell,
     this.costNet,
     this.doer,
+    this.quantity,
+    this.unit,
+    this.item,
+    this.variant,
   });
 
   final String id, label;
@@ -221,6 +225,15 @@ class ProjectEntryDraft {
   /// Who does it; null when the form did not ask, so that the server's own rule holds.
   final ProjectDoer? doer;
 
+  /// How much a sale is of, as decimal text; [sell] and [costNet] are then for one [unit] of it.
+  final String? quantity;
+
+  /// The code of that unit; null for the one the item is kept in.
+  final String? unit;
+
+  /// The ids of the business's item that is sold, and of its variant.
+  final String? item, variant;
+
   /// The same entry filed under [id].
   ProjectEntryDraft under(String id) => ProjectEntryDraft(
     id: id,
@@ -234,9 +247,14 @@ class ProjectEntryDraft {
     sell: sell,
     costNet: costNet,
     doer: doer,
+    quantity: quantity,
+    unit: unit,
+    item: item,
+    variant: variant,
   );
 }
 
 /// The sales draft of an entry: [issued] is its invoice once it was issued;
-/// [draft] is the draft as the invoice editor opens it otherwise.
-typedef ProjectDraftOpening = ({String? issued, Map<String, Object?> draft});
+/// [draft] is the draft as the invoice editor opens it otherwise; [bills] are the ids of the supplier's bill drafts the
+/// work of the invoice went on.
+typedef ProjectDraftOpening = ({String? issued, Map<String, Object?> draft, List<String> bills});

@@ -82,6 +82,7 @@ class FeatureTile extends ConsumerWidget {
     required this.alsoEnables,
     required this.onChanged,
     this.assessment,
+    this.keptWhileOff,
     this.unavailableNote,
     this.roomyTargets = false,
   });
@@ -104,6 +105,9 @@ class FeatureTile extends ConsumerWidget {
 
   /// #1850 — the row's maturity and lifecycle; the registry's when null.
   final FeatureAssessment? assessment;
+
+  /// What keeps applying while the switch is off; null when it is on, and when nothing does.
+  final String? keptWhileOff;
 
   /// #2454 — why the feature is unavailable in the workspace's country
   /// ("Available in the European Union"); null when it is available. The
@@ -194,6 +198,15 @@ class FeatureTile extends ConsumerWidget {
                 key: ValueKey('feature-more-${entry.feature.name}'),
                 text: split.rest,
                 roomy: roomyTargets,
+              ),
+            if (keptWhileOff case final kept?)
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.xxs),
+                child: Text(
+                  kept,
+                  key: ValueKey('feature-kept-${entry.feature.name}'),
+                  style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                ),
               ),
             for (final note in notes)
               Padding(

@@ -50,6 +50,7 @@ class RecordsToolbar<T> extends StatelessWidget {
       c.rows,
       c.query.text,
       searchText: c.searchText,
+      rankOf: c.rankOf,
       chips: c.chips,
     );
     final field = RecordsFilterField(

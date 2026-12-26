@@ -13,10 +13,13 @@ import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/mouse_presence.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/feature_lifecycle.dart';
+import '../../domain/feature_switch_rows.dart';
 import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_process.dart';
 import '../feature_copy.dart';
 import '../feature_names.dart';
+import '../feature_row_text.dart';
+import '../feature_when_off_copy.dart';
 import 'feature_maturity_badge.dart';
 
 /// The features as a table; [onChanged] writes a switch.
@@ -26,6 +29,7 @@ class FeaturesTable extends StatelessWidget {
     required this.raw,
     required this.country,
     required this.onChanged,
+    this.start,
     this.schema,
     this.query = '',
     this.assessments = featureAssessments,
@@ -48,6 +52,10 @@ class FeaturesTable extends StatelessWidget {
 
   /// The stored set (a child's saved choice survives its parent's off).
   final Set<WorkspaceFeature> raw;
+
+  /// What the business started with: "Changed" is what differs from it. Null while its kind is not known: what every new
+  /// business starts with.
+  final Set<WorkspaceFeature>? start;
   final String country;
 
   /// #3729 — the schema of the installation hosting the workspace (null: not
@@ -68,8 +76,8 @@ class FeaturesTable extends StatelessWidget {
           if (!notSelectableIn(country, raw, asked: asked).containsKey(e.feature)) e,
       ],
       keyOf: (e) => e.feature.name,
-      searchText: (e) =>
-          '${featureName(l, e.feature)} ${featureDescription(l, e.feature)}',
+      searchText: (e) => featureName(l, e.feature),
+      rankOf: (e, typed) => featureRowRank(typed, featureRowText(l, e)),
       onOpen: (_) {},
       empty: Center(child: Text(l.featuresTitle)),
       initialQuery: RecordsQuery(sortColumn: 'feature', text: query),
@@ -88,7 +96,7 @@ class FeaturesTable extends StatelessWidget {
         RecordChip(
           id: 'changed',
           label: l.featuresFilterChanged,
-          keeps: (e) => raw.contains(e.feature) != e.defaultOn,
+          keeps: (e) => featureChanged(e, raw: raw, start: start ?? generalStartFeatures),
         ),
       ],
       columns: [
@@ -111,7 +119,7 @@ class FeaturesTable extends StatelessWidget {
           id: 'does',
           label: l.featuresColDoes,
           flex: 6,
-          cell: (_, e) => Text(featureDescription(l, e.feature)),
+          cell: (_, e) => _WhatItDoes(feature: e.feature, effective: effective),
         ),
         RecordColumn(
           id: 'state',
@@ -141,7 +149,7 @@ class FeaturesTable extends StatelessWidget {
       cardBuilder: (context, e) => ListTile(
         key: ValueKey('features-card-${e.feature.name}'),
         title: Text(featureName(l, e.feature)),
-        subtitle: Text(featureDescription(l, e.feature)),
+        subtitle: _WhatItDoes(feature: e.feature, effective: effective),
         trailing: Text(
           raw.contains(e.feature) ? l.processFeatureOn : l.processFeatureOff,
         ),
@@ -168,6 +176,37 @@ class FeaturesTable extends StatelessWidget {
           ? null
           : schemaNote ?? featureAvailableNote(l, e.availableIn!),
       onRun: (e) => onChanged(e.feature, value: !on),
+    );
+  }
+}
+
+/// What [feature] does, and under it what keeps applying while it is off.
+class _WhatItDoes extends StatelessWidget {
+  const _WhatItDoes({required this.feature, required this.effective});
+
+  final WorkspaceFeature feature;
+
+  /// What is on, a switch whose parent is off left out.
+  final Set<WorkspaceFeature> effective;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final does = Text(featureDescription(l10n, feature));
+    final kept = featureKeptWhileOff(l10n, feature, effective);
+    if (kept == null) return does;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        does,
+        Text(
+          kept,
+          key: ValueKey('features-table-kept-${feature.name}'),
+          style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+        ),
+      ],
     );
   }
 }

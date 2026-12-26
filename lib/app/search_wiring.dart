@@ -58,7 +58,7 @@ Future<void> openSearch(
 }) => showSearchPalette(
   context,
   offers: (context, ref) =>
-      _searchOffers(context, ref, router, later: later, appRef: appRef),
+      searchOffers(context, ref, router, later: later, appRef: appRef),
   openRoute: (route) {
     // #4936 — a place opens on Reserve's plan.
     if (!openFoundPlace(appRef, router, route)) {
@@ -81,8 +81,11 @@ void _openFound(BuildContext context, GoRouter router, String route) {
   }
 }
 
-/// What [ref]'s person may find now.
-SearchOffers _searchOffers(
+/// What [ref]'s person may find now: the lines the window holds itself and
+/// the sources it asks. [router] opens a page, [later] and [appRef] a sheet
+/// once the window has closed.
+@visibleForTesting
+SearchOffers searchOffers(
   BuildContext context,
   WidgetRef ref,
   GoRouter router, {

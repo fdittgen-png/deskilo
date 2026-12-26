@@ -40,7 +40,7 @@ typedef OrderProjects = ({
   // a sales order says that it is for no project where there is one it could be for, or the projects are not known
   // #4414 kept: only whether the field stands; it shows the failure itself
   final unread = read?.hasError ?? false;
-  final asksProject = !scope.typeFixed && (unread || (read?.value?.isNotEmpty ?? false));
+  final asksProject = !scope.typeFixed && (unread || (read?.value?.any((p) => !p.closed) ?? false));
   return (
     // recorder-key-exempt: hands the callback on to its keyed field
     type: _OrderTypePicker(header: header, onChanged: change, fixed: scope.typeFixed, offersProject: read != null),
@@ -142,7 +142,7 @@ class _ReturnedOrderPicker extends ConsumerWidget {
 }
 
 /// The project the order is for, or none: a project of the business's project book. Naming one makes the order a project
-/// order, and "Not for a project" a sales order. A book that could not be read is said, with the way to read it again.
+/// order, and "Not for a project" a sales order. A closed project is offered to no order; one that names it keeps it. A book that could not be read is said, with the way to read it again.
 class _ProjectPicker extends StatelessWidget {
   const _ProjectPicker({required this.header, required this.onChanged, required this.projects});
 
@@ -172,11 +172,13 @@ class _ProjectPicker extends StatelessWidget {
         (_none, l10n.orderProjectNotFor),
         // the project already named stays a choice, so the field shows it while the book is read or after it changed
         if (current != null && !known.any((p) => p.id == current)) (current, projects.savedTitle ?? current),
-        for (final p in known) (p.id, p.title),
+        for (final p in known)
+          if (!p.closed || p.id == current) (p.id, p.title),
       ],
       itemKey: (id) => ValueKey('order-project-${id == _none ? 'none' : id}'),
       helper: switch (current) {
         _ when failure != null => l10n.orderProjectUnread,
+        _ when known.any((p) => p.closed && p.id == current) => l10n.orderProjectClosed,
         final id? when id == projects.proposedId => l10n.orderProjectProposed,
         null when known.isEmpty => l10n.orderProjectNone,
         _ => null,

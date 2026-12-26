@@ -983,7 +983,8 @@ never does.
 
 Every functionality adds itself to the SAME lines, which
 `dart run tool/new_feature.dart` writes: the `WorkspaceFeature`
-enum and manifest, `feature_names.dart`, `feature_copy.dart`, the
+enum and manifest, `feature_names.dart`, `feature_copy.dart`,
+what it does when it is off (`--when-off`, `feature_when_off_*.dart`), the
 process catalogue, the file budgets, the
 placeholder list and its pin. Two branches cut from the same master
 that both add there CONFLICT on merge, and the merge-and-regenerate
