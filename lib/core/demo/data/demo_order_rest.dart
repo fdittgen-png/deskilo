@@ -42,6 +42,7 @@ int demoCloseRest(
     ..buyerReference = last.buyerReference
     ..notes = last.notes
     ..termsProfileId = last.termsProfileId
+    ..customerCodes = last.customerCodes
     ..header = {...last.header}
     ..origins = {...last.origins};
   freeze(rest);

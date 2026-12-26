@@ -44,6 +44,7 @@ class LetterStrings {
     this.listPrice = 'List price',
     this.orderDiscount = 'Order discount',
     this.fromQuote = 'Quote',
+    this.yourArticle = 'Your article:',
     this.deliveryNote = 'Delivery note',
     this.deliveredOn = 'Delivered on',
     this.deliveredFor = 'For',
@@ -65,6 +66,8 @@ class LetterStrings {
       purchaseOrder, expectedOn, quote, validUntil, deliveryNote, deliveredOn, deliveredFor, left,
       // #4623 — the order confirmation
       order, orderedOn, wantedBy, shipsOn, listPrice, orderDiscount, fromQuote,
+      // the label of the customer's own code, under a line of an order or a delivery note
+      yourArticle,
       // #4892 — what an invoice still owes once something was paid or credited
       invoiceTotal, paidSoFar, credited, remaining,
       // the status report's net figure, never a balance due

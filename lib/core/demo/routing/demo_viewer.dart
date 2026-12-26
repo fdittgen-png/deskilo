@@ -24,6 +24,16 @@ class DemoViewer {
   /// What the person looking may do in the open business.
   Set<WorkspacePermission> get permissions => _ref.mounted ? _ref.read(myPermissionsProvider) : const {};
 
+  /// Whether the open business uses its customers' own codes, which takes the stock too.
+  bool get usesCustomerCodes => _ref.mounted && _ref.read(customerItemCodesOnProvider);
+
+  /// Whether they may read the business's customers.
+  bool get readsCustomers => permissions.any(const {
+    WorkspacePermission.viewFinances,
+    WorkspacePermission.issueInvoices,
+    WorkspacePermission.manageBillingCustomers,
+  }.contains);
+
   /// Whether they see and change what the business buys, and what it may cost.
   bool get managesPurchases => permissions.contains(WorkspacePermission.managePurchases);
 

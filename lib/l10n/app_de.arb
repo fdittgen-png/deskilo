@@ -6912,6 +6912,61 @@
   "@customerCapacitySaveError": {
     "description": "#1916 invoice clauses: customerCapacitySaveError"
   },
+  "customerCodeAdd": "Code hinzufügen",
+  "customerCodeChange": "Kundencode ändern",
+  "customerCodeFieldCode": "Code",
+  "customerCodeFieldInUse": "Wird verwendet",
+  "customerCodeFieldItem": "Artikel",
+  "customerCodeFieldKind": "Art des Codes",
+  "customerCodeFieldPerUnit": "Ein Code auf jeder Einheit",
+  "customerCodeFieldPreferred": "Bevorzugter Code",
+  "customerCodeFieldUnit": "Einheit, auf der der Code steht",
+  "customerCodeGone": "Diesen Code gibt es nicht mehr.",
+  "customerCodeInUseHelp": "Ein nicht mehr verwendeter Code findet nichts und bleibt lesbar.",
+  "customerCodeKindReference": "Artikelnummer",
+  "customerCodeKindRfid": "RFID-Etikett",
+  "customerCodeKindUnknown": "Andere Art",
+  "customerCodeMatchCustomer": "Code von {customer}",
+  "customerCodeMatchCustomerUnnamed": "Code dieses Kunden",
+  "customerCodeMatchOwn": "Unser eigener Code",
+  "customerCodeMatchTag": "Etikett",
+  "customerCodeNew": "Neuer Kundencode",
+  "customerCodeNotSaved": "Der Code wurde nicht gespeichert.",
+  "customerCodePerUnitHelp": "Die Lieferung fragt dann nach einem Code für jede Einheit. Nur der bevorzugte Code kann das verlangen.",
+  "customerCodePerUnitMark": "ein Code auf jeder Einheit",
+  "customerCodePreferredHelp": "Aufträge dieses Kunden nennen ihn beim Artikel.",
+  "customerCodePreferredMark": "bevorzugt",
+  "customerCodeReasonCustomer": "Dieser Kunde wurde archiviert oder entfernt und bekommt keinen neuen Code.",
+  "customerCodeReasonDuplicate": "Dieser Kunde hat diesen Code schon, vielleicht als einen nicht mehr verwendeten.",
+  "customerCodeReasonItem": "Dieser Artikel gehört nicht mehr zu Ihren Artikeln.",
+  "customerCodeReasonLength": "Ein Code hat 1 bis 96 Zeichen.",
+  "customerCodeReasonNeedsPreferred": "Nur der bevorzugte Code kann einen Code auf jeder Einheit verlangen. Schalten Sie „Bevorzugter Code“ ein oder dies hier aus.",
+  "customerCodeReasonPreferredOther": "Ein anderer Code ist schon der bevorzugte für diesen Artikel und diese Einheit. Ändern Sie zuerst jenen.",
+  "customerCodeReasonPreferredTwice": "{code} ist schon der bevorzugte Code für diesen Artikel und diese Einheit. Ändern Sie zuerst jenen.",
+  "customerCodeReasonRfid": "Ein RFID-Code hat nur die Ziffern 0 bis 9 und die Buchstaben A bis F, höchstens 96.",
+  "customerCodeReasonUnit": "Der Artikel hat diese Einheit nicht mehr.",
+  "customerCodeReasonVariant": "Der Artikel hat diese Variante nicht mehr.",
+  "customerCodeRequiredCode": "Geben Sie den Code ein.",
+  "customerCodeRequiredCustomer": "Wählen Sie den Kunden.",
+  "customerCodeRequiredItem": "Wählen Sie den Artikel.",
+  "customerCodeScanAlready": "{article} steht schon in Zeile {line}. Nichts wurde geändert.",
+  "customerCodeScanCustomerFirst": "Wählen Sie zuerst den Kunden.",
+  "customerCodeScanFailed": "Der Code konnte nicht gesucht werden. Versuchen Sie es erneut.",
+  "customerCodeScanField": "Code scannen oder eingeben",
+  "customerCodeScanNotSold": "{article} wird nicht verkauft.",
+  "customerCodeScanTaken": "{article} · {match}",
+  "customerCodeScanTwo": "{code} steht für mehr als einen Artikel. Wählen Sie:",
+  "customerCodeScanUnknown": "{code} ist weder einer Ihrer Codes noch einer dieses Kunden.",
+  "customerCodeSearch": "Nach Name oder Code des Kunden suchen",
+  "customerCodeSearchNone": "Kein Artikel gefunden.",
+  "customerCodeStale": "Jemand hat diesen Code inzwischen geändert. Schließen Sie dieses Formular und öffnen Sie den Code erneut.",
+  "customerCodesDenied": "Sie haben dafür bei den Codes der Kunden kein Recht.",
+  "customerCodesNoneInUse": "Kein Code wird verwendet.",
+  "customerCodesOfItemNone": "Noch hat kein Kunde einen eigenen Code für diesen Artikel.",
+  "customerCodesOfItemTitle": "Codes der Kunden",
+  "customerCodesOff": "Die Codes der Kunden sind in diesem Betrieb ausgeschaltet.",
+  "customerCodesOwnNone": "Dieser Kunde hat noch keine eigenen Codes für Ihre Artikel.",
+  "customerCodesOwnTitle": "Eigene Codes",
   "customerContactEditTitle": "Kontakt bearbeiten",
   "customerContactEmailInvalid": "Geben Sie eine E-Mail-Adresse ein oder lassen Sie das Feld leer.",
   "customerContactEraseAsk": "{name} löschen? Name, E-Mail und Telefon werden bei diesem Kunden entfernt. Ein Auftrag, der die Person nennt, behält seine eigene Kopie.",
@@ -12474,6 +12529,10 @@
   "@goodsDeliverChange": {
     "description": "Button in the delivery sheet that opens the day and the place of the delivery"
   },
+  "goodsDeliverChangeDay": "Tag ändern",
+  "@goodsDeliverChangeDay": {
+    "description": "Button in the delivery sheet that opens the day of the delivery, where the goods lie in one place"
+  },
   "goodsDeliverDayField": "Geliefert am",
   "@goodsDeliverDayField": {
     "description": "Date field of the delivery sheet: the day the goods left"
@@ -12575,6 +12634,7 @@
       }
     }
   },
+  "goodsDeliverOwnGoodsHeading": "Unsere eigenen Chargen und Stücke",
   "goodsDeliverPickAt": "{line}: {why}",
   "@goodsDeliverPickAt": {
     "description": "Refusal of a delivery that names the line and what is wrong with it",
@@ -12756,6 +12816,19 @@
   },
   "goodsDeliverToday": "Heute",
   "goodsDeliverTodayFrom": "Heute · ab {place}",
+  "goodsDeliverUnitCodeEmpty": "Code {place} ist leer.",
+  "goodsDeliverUnitCodeLong": "Code {place} ist länger als {max} Zeichen.",
+  "goodsDeliverUnitCodeTakeOut": "{code} herausnehmen",
+  "goodsDeliverUnitCodeTwice": "{code} steht schon auf dieser Lieferung: Jede Einheit trägt einen eigenen Code.",
+  "goodsDeliverUnitCodes": "Code jeder Einheit",
+  "goodsDeliverUnitCodesHeading": "Der Code des Kunden für jede Einheit",
+  "goodsDeliverUnitCodesHint": "Die Eingabetaste übernimmt einen Code. Eine eingefügte Liste ergibt mehrere.",
+  "goodsDeliverUnitCodesMissing": "{count, plural, one{1 Code fehlt: Jede Einheit trägt einen eigenen.} other{{count} Codes fehlen: Jede Einheit trägt einen eigenen.}}",
+  "goodsDeliverUnitCodesNotAsked": "Der Kunde wünscht auf diesen Einheiten keine Codes mehr. Liefern Sie erneut ohne sie.",
+  "goodsDeliverUnitCodesOf": "{named} von {needed}",
+  "goodsDeliverUnitCodesPart": "Ein Teil einer Einheit trägt keinen Code. Geben Sie eine Menge ganzer Einheiten ein.",
+  "goodsDeliverUnitCodesTooMany": "{count, plural, one{1 Code zu viel. Nehmen Sie einen heraus oder erhöhen Sie die Menge.} other{{count} Codes zu viel. Nehmen Sie sie heraus oder erhöhen Sie die Menge.}}",
+  "goodsDeliverUnitCodesUnread": "Die Codes konnten nicht gelesen werden. Geben Sie sie noch einmal ein.",
   "goodsDeliverWhichLine": "{code} passt zu mehreren Zeilen. Für welche ist es?",
   "@goodsDeliverWhichLine": {
     "description": "Asked when a scanned code fits several lines of the delivery",
@@ -12852,6 +12925,9 @@
   "@goodsToDeliverTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsUnitCodesCopy": "Alle kopieren",
+  "goodsUnitCodesCount": "{count, plural, one{1 Code} other{{count} Codes}}",
+  "goodsUnitCodesTitle": "Codes der Einheiten",
   "groupAnnounceOnly": "Nur Admins dürfen schreiben",
   "@groupAnnounceOnly": {
     "description": "workspace groups: rename, description, admins, info"
@@ -20381,6 +20457,7 @@
   "@orderLineDateSetByOrder": {
     "description": "#5077 a line's date field of a sales order while the order's own date is set: the line takes the order's date and is locked; this says why"
   },
+  "orderLineYourArticle": "Ihr Artikel: {code}",
   "orderMoreAbout": "Mehr zu diesem Auftrag",
   "orderNoCustomers": "Legen Sie zuerst einen Rechnungskunden an: Ein Auftrag kommt von einem von ihnen.",
   "orderNoInvoiceYet": "Ein bestätigter Auftrag ist keine Rechnung: Nichts ist geschuldet oder gebucht, bevor er in Rechnung gestellt wird.",
@@ -27314,6 +27391,7 @@
   "salesAtOnceOrderMissing": "Der Auftrag wurde nicht angelegt. {why}",
   "salesAtOncePieces": "Einige Artikel werden Stück für Stück geführt: Nennen Sie die Stücke, die hinausgehen.",
   "salesAtOnceRest": "Ein Teil der Ware ist noch zu liefern.",
+  "salesAtOnceUnitCodes": "Der Kunde wünscht auf jeder Einheit einen Code: Geben Sie die Codes bei der Lieferung ein.",
   "salesAtOnceWithVat": "{amount} inkl. USt.",
   "salesContributionDelivered": "Geliefert: {quantity} zu je {each} = {total}",
   "salesContributionGaps": "{count, plural, one{Nicht vollständig: In {count} Zeile fehlen Kosten oder ein Preis.} other{Nicht vollständig: In {count} Zeilen fehlen Kosten oder ein Preis.}}",
@@ -27557,7 +27635,7 @@
   "searchWordsFunctionCounterReceipts": "registrierkasse, laden, verkaufen, kassenbon",
   "searchWordsFunctionCounterTillSessions": "kassensturz, feierabend",
   "searchWordsFunctionCustomRoles": "rechte, wer darf",
-  "searchWordsFunctionCustomerItemCodes": "kundenartikelnummer, artikelnummer des kunden, fremdnummer, barcode des kunden",
+  "searchWordsFunctionCustomerItemCodes": "kundenartikelnummer, artikelnummer des kunden, fremdnummer, barcode des kunden, kundencode je einheit, etiketten für den kunden",
   "searchWordsFunctionCustomerQuotes": "kostenvoranschlag, offerte, preisangebot",
   "searchWordsFunctionDataTakeOn": "Import, importieren, CSV, Excel, Tabelle, Umzug, Umstieg, Übernahme, Migration, Softwarewechsel",
   "@searchWordsFunctionDataTakeOn": {
@@ -33356,7 +33434,7 @@
   "@stockReasonUnitDuplicate": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
-  "stockReasonUnitInUse": "Ein Lieferantenartikel nennt diese Einheit: ändern Sie zuerst diesen Artikel.",
+  "stockReasonUnitInUse": "Ein Lieferantenartikel oder ein Code eines Kunden nennt diese Einheit: Ändern Sie zuerst diesen.",
   "@stockReasonUnitInUse": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
@@ -37232,6 +37310,8 @@
   "@unitConversionsTitle": {
     "description": "#4479 Settings > Units of measure: the general conversions"
   },
+  "unitLabelsAsText": "{count, plural, one{1 Code passt in keinen Barcode auf diesem Etikett und wird als Text gedruckt: {codes}} other{{count} Codes passen in keinen Barcode auf diesem Etikett und werden als Text gedruckt: {codes}}}",
+  "unitLabelsSent": "{count, plural, one{1 Etikett an den Drucker gesendet.} other{{count} Etiketten an den Drucker gesendet.}}",
   "unknownWireInvoiceKind": "Eine Art, die diese App-Version nicht kennt",
   "unknownWireKindFeatures": "Diese Art stellt außerdem {count, plural, one{eine Funktion} other{{count} Funktionen}} ein, die diese App-Version nicht kennt. Aktualisieren Sie die App, um sie zu wählen.",
   "unknownWireReadOnly": "Diese App-Version weiß nicht, was dieser Eintrag ist: Er kann gelesen, aber nicht geändert werden. Aktualisieren Sie die App, um damit zu arbeiten.",

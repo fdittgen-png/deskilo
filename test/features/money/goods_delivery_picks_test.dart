@@ -227,6 +227,18 @@ void main() {
         expect(port.sent.single.extras.placeId, 'p2');
       });
 
+      testWidgets('the button names the place only where there is another one to choose', (tester) async {
+        for (final (places, said) in [
+          (const [_main], _en.goodsDeliverChangeDay),
+          (const [_northAll], _en.goodsDeliverChangeDay),
+          (const [_main, _north], _en.goodsDeliverChange),
+        ]) {
+          await _open(tester, _Port(places: places), size);
+          expect(find.descendant(of: find.byKey(const ValueKey('goods-deliver-change')), matching: find.text(said)), findsOneWidget);
+          await tester.pumpWidget(const SizedBox());
+        }
+      });
+
       testWidgets('two other places and nothing in the usual one: the place is asked before anything is sent', (tester) async {
         final port = _Port(places: const [_northAll, _southAll], tracked: false);
         await _open(tester, port, size);

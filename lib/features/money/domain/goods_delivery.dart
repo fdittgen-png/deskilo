@@ -184,16 +184,19 @@ DeliveryDraftOutcome checkDelivery(
   return DeliveryDraftOutcome(lines: send, problems: problems);
 }
 
-/// The quantities of a delivery, with the lots and pieces named for each line, as deliver_goods_v1 reads them.
+/// The quantities of a delivery, with the lots and pieces named for each line and the customer's code of each of its units,
+/// as deliver_goods_v1 reads them.
 List<Map<String, Object?>> deliveryLinesJson(
   Map<String, ExactQuantity> lines, [
   Map<String, List<DeliveryPick>> picks = const {},
+  Map<String, List<String>> unitCodes = const {},
 ]) => [
   for (final MapEntry(:key, :value) in lines.entries)
     {
       'line_id': key,
       'quantity': value.text,
       if (picks[key] case final named? when named.isNotEmpty) 'picks': [for (final p in named) p.toJson()],
+      if (unitCodes[key] case final codes? when codes.isNotEmpty) 'unit_codes': codes,
     },
 ];
 
