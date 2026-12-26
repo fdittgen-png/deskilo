@@ -4255,6 +4255,7 @@ Su un telefono, tocchi la scheda di un articolo in **Magazzino → Articoli**: s
 - **Magazzino**: ciò che è disponibile e l’ubicazione abituale, dell’articolo o di ogni variante, e **Dove si trova**: le prime ubicazioni che lo contengono (**Tutte le ubicazioni** le mostra tutte). **Modifica l’ubicazione abituale** dice dove va l’articolo: la sua corsia, scaffale o cassetto. È un’indicazione per sistemare, contare e prelevare: la merce può stare altrove e cambiarla non sposta nulla. **Modifica unità, codici e tracciamento** apre le impostazioni di magazzino dell’articolo.
 - **Gruppo e tag**, dove l’attività li usa: il gruppo dell’articolo. **Modifica il gruppo** lo sposta e mostra da dove viene ogni impostazione; **Modifica i tag** associa o ritira i suoi tag.
 - **Varianti**: le varianti in vendita, con i loro prezzi. **Modifica le varianti** ne aggiunge o le cambia.
+- **Fatto di**, dove l’azienda lo usa: i componenti di un piatto o di un kit, e quanti se ne possono ancora fare. **Modifica i componenti** li cambia. Legga [Di cosa è fatto un articolo](help:user.money.stock.composition).
 - **Articoli del fornitore**: gli articoli dei fornitori che indicano questo articolo. **Modifica gli articoli del fornitore** ne associa un altro. Un articolo senza unità propria segue l'unità in cui il gruppo del suo articolo lo acquista; la prima scelta dell'elenco, **Dal gruppo dell'articolo**, riporta al gruppo. **Cosa ordinare** e l'ordine in bozza che ne nasce acquistano in quell'unità, in unità intere. Il prezzo è nella valuta degli ordini a quel fornitore, altrimenti in quella della Sua attività; **Altra valuta** la cambia. L'elenco dice che cosa chiede ciascun fornitore, per esempio **Atelier Plume · AP-204 · 215,00 € per pezzo · 5 giorni**. **Non usare più questo articolo** vale subito, e **Annulla** torna indietro: un articolo così sta sotto **Non più usati**, non propone né prezzo né ordine, e **Usare di nuovo questo articolo** lo riporta in uso.
 
 **Da sapere**
@@ -4265,6 +4266,34 @@ Su un telefono, tocchi la scheda di un articolo in **Magazzino → Articoli**: s
 - Dopo un salvataggio la pagina mostra subito il nuovo valore, e così la lista.
 
 **Vedi anche:** [Il registro degli articoli](help:user.money.stock.registry) · [Gruppi di articoli](help:user.money.stock.groups)
+
+### Di cosa è fatto un articolo
+
+**Destinatari:** Amministratore · Proprietario
+
+Vende qualcosa che prepara da sé, un piatto o una confezione regalo, e vuole sapere quanti ne può ancora fare con la giacenza.
+
+Apra l’articolo in **Magazzino → Articoli** (serve la funzione *Di cosa è fatto un articolo*). La scheda **Fatto di** elenca i suoi componenti.
+
+1. Scelga **Modifica i componenti** e il primo **Componente**. Indichi la **Quantità** che entra in una unità dell’articolo, la sua **Unità** e lo **Scarto (%)**.
+2. **Aggiungi un componente** aggiunge il successivo, **Rimuovi questo componente** ne toglie uno.
+3. Salvi. La scheda mostra i componenti e, per esempio, **Basta per 14**.
+
+- **Quantità e unità.** Può usare ogni unità da cui il componente si converte, per esempio i grammi di una farina tenuta in chili.
+- **Lo scarto** è ciò che si perde per strada. Si aggiunge alla quantità: 0,25 kg con il 2 % di scarto richiedono 0,255 kg.
+- **Basta per** è calcolato su ciò che si trova nelle sue posizioni, scarto compreso. Decide il componente che finisce per primo. Legge questo numero solo chi può vedere il magazzino. Quando un’unità non è più convertibile, la scheda lo dice invece di mostrare un numero.
+- **Varianti.** Una variante senza componenti propri è fatta **Come per tutto l’articolo**. **Modifica i componenti** sotto la variante le dà i suoi.
+- **Articoli fatti di articoli.** Un componente può essere a sua volta composto: gli articoli possono essere annidati fino a cinque livelli, e ogni componente sta una sola volta in una lista.
+- **Nessuna giacenza propria.** Un articolo composto non è tenuto in giacenza. Finché ce n’è, il modulo rifiuta i componenti e dice quanta ce n’è: la esaurisca o la scarichi prima. Tolto l’ultimo componente, torna a essere un articolo comune.
+
+**Da sapere**
+
+- La vendita di un articolo simile non toglie ancora i suoi componenti dalla giacenza.
+- I componenti salvati non vengono mai sovrascritti: ogni salvataggio è un nuovo elenco, che vale dal suo giorno.
+- Cambiare i componenti richiede il diritto di gestire i servizi o quello di gestire il magazzino. Chi può solo vedere il magazzino legge la scheda, senza il pulsante.
+- Se nel frattempo qualcun altro ha salvato i componenti, quanto ha scritto resta nel modulo. **Rileggi i componenti** mostra i suoi.
+
+**Vedi anche:** [La pagina di un articolo](help:user.money.stock.item) · [Il registro degli articoli](help:user.money.stock.registry)
 
 ### Nuovo articolo e Modifica l’articolo
 
@@ -10709,6 +10738,7 @@ Al momento in cui scriviamo, la maggior parte delle funzionalità risulta **Non 
 
 - Solo le funzionalità **Alfa** fanno domande. Le funzionalità **Beta** portano un piccolo segno accanto al nome e si attivano subito.
 - Per attivare più funzionalità in una volta, tocchi **Attiva insieme** nella pagina Funzioni, le spunti e tocchi **Attiva**. Ciò di cui hanno bisogno si attiva con loro. Se nel frattempo qualcuno ha cambiato le funzioni, non si attiva nulla e l’app lo dice.
+- Quando disattiva una funzione, l’app chiede una volta appena qualcosa si ferma con essa o qualcosa resta: **Si disattiva anche** nomina le altre funzioni che si fermano, **Resta memorizzato** dice quante registrazioni ha ciascuna. Non si cancella nulla: tutto torna disponibile quando riattiva la funzione. Per funzioni come i documenti o i messaggi, la domanda dice senza numero che ciò che è stato registrato resta memorizzato. Se i numeri non si possono leggere, la domanda lo dice e può disattivare comunque.
 - Al momento in cui scriviamo, tra le funzionalità Beta ci sono **Fatture**, **Pagamenti online**, **Gestione IVA**, **Carnet**, **Spese condivise**, **Rilevamenti di utilizzo**, **Regole di prenotazione**, **Prenotazione in serie**, **Controllo prenotazione**, **Richieste di eliminazione prenotazioni**, **Finanze in quattro viste**, **Scorte dalle spese**, **Convalidatori per ruolo o persona**, **Convalide concatenate**, **Check-in/out automatico a fine giornata**, **Esportazione dati (Excel)**, **Recapito delle fatture al cliente** e lo spazio dimostrativo. Legga i limiti di ciascuna funzionalità con **Altro** prima di farci affidamento per il denaro.
 - Molte di queste sono Essenziali e già attive in un nuovo spazio. Partono attive senza la domanda; la domanda compare solo quando ne riattiva una.
 - **Maturità** restringe l’elenco a uno stadio, un modo rapido per vedere tutto ciò che è sperimentale e che il suo spazio già usa.
