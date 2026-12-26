@@ -301,7 +301,6 @@ class ProjectRepository {
     );
   }
 
-  /// One entry as the door answers it. A kind this app does not know keeps the name the server gives it.
   /// Whether the time of a member was returned (true) or waits (false); null for an entry that counts.
   static bool? _reviewOf(JsonReader r) => switch (r.stringOrNull('state')) {
     'awaiting' => false,
@@ -309,6 +308,7 @@ class ProjectRepository {
     _ => null,
   };
 
+  /// One entry as the door answers it. A kind this app does not know keeps the name the server gives it.
   static ProjectEntry _entry(JsonReader r) {
     final wire = r.string('kind');
     return ProjectEntry(
