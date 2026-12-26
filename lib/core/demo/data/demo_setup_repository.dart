@@ -106,6 +106,7 @@ class DemoSetupRepository extends FakeLocalSetupRepository {
     this.spaces = const {},
     this.sourcesOf,
     this.kindOf,
+    this.workOf,
     Map<String, Set<String>> acknowledged = const {},
   }) : _acknowledged = {
          for (final e in acknowledged.entries) e.key: {...e.value},
@@ -123,6 +124,9 @@ class DemoSetupRepository extends FakeLocalSetupRepository {
 
   /// The code of a space's main kind; null for one that has not said it.
   final String? Function(String workspaceId)? kindOf;
+
+  /// What a space keeps of quotes and projects; null for a guide without either, which then has none.
+  final Future<DemoSetupWork> Function(String workspaceId)? workOf;
   final Map<String, Set<String>> _acknowledged;
 
   @override
@@ -131,25 +135,35 @@ class DemoSetupRepository extends FakeLocalSetupRepository {
     final sources = spaces[workspaceId] ?? sourcesOf?.call(workspaceId);
     if (row == null || sources == null) return const SetupStatus();
     final ready = await _demoSetupEvidence(row, sources);
+    final work = await workOf?.call(workspaceId) ?? (quoteSent: false, project: false, open: false, timed: false);
     final status = demoSetupStatus(
       row.featureFlags,
       country: row.countryCode,
       ready: ready,
       acknowledged: {...?_acknowledged[workspaceId]},
       kind: kindOf?.call(workspaceId),
-      reached: _reachedGoals(workspaceId, sources.money),
+      goals: (
+        reached: {
+          ..._reachedGoals(workspaceId, sources.money),
+          if (work.quoteSent) SetupGoal.quote,
+          if (work.timed) SetupGoal.time,
+        },
+        wish: firstGoals[workspaceId] ?? '',
+      ),
     );
     final first = status.firstGoal;
     if (first == null || first.reached) return status;
     return SetupStatus(
       steps: status.steps,
       milestones: status.milestones,
+      goalChoices: status.goalChoices,
       firstGoal: first.answered(
         _goalAnswer(first.goal, (
           id: workspaceId,
           money: sources.money,
           members: _activeMembers(workspaceId, sources),
           ready: ready,
+          work: work,
           asksVat: status.steps.any((s) => s.step == 'vat' && s.state != SetupStepState.notApplicable),
         )),
       ),
@@ -180,13 +194,28 @@ class DemoSetupRepository extends FakeLocalSetupRepository {
 
 // Whether the first goal can be done: the pieces the server names (`setup_goal_ready`), in its order.
 
+/// What a space keeps of quotes and projects: whether a quote was sent, whether it has a project, one that is open and has
+/// begun, and whether time was recorded.
+typedef DemoSetupWork = ({bool quoteSent, bool project, bool open, bool timed});
+
 /// What [_goalAnswer] reads of the space [id]: its [money], its active
-/// [members], and the steps of its guide that are [ready].
-typedef _GoalFacts = ({String id, DemoMoney money, List<Member> members, Set<String> ready, bool asksVat});
+/// [members], its [work], and the steps of its guide that are [ready].
+typedef _GoalFacts = ({
+  String id,
+  DemoMoney money,
+  List<Member> members,
+  Set<String> ready,
+  DemoSetupWork work,
+  bool asksVat,
+});
 
 /// Whether [goal] can be done in the space of [facts], or the piece it lacks.
 SetupGoalAnswer _goalAnswer(SetupGoal goal, _GoalFacts facts) {
   final lacks = switch (goal) {
+    SetupGoal.time => _firstOf([
+      (SetupGoalPiece.noProject, !facts.work.project),
+      (SetupGoalPiece.noOpenProject, !facts.work.open),
+    ]),
     SetupGoal.classBooking => _classLacks(facts),
     SetupGoal.appointment => _appointmentLacks(facts),
     SetupGoal.placeBooking => _firstOf([
@@ -195,7 +224,7 @@ SetupGoalAnswer _goalAnswer(SetupGoal goal, _GoalFacts facts) {
       (SetupGoalPiece.noPrice, !facts.ready.contains('pricing')),
     ]),
     SetupGoal.membershipFee => _feeLacks(facts),
-    SetupGoal.invoice => _firstOf([
+    SetupGoal.invoice || SetupGoal.quote => _firstOf([
       (SetupGoalPiece.noIdentity, !facts.ready.contains('legal_identity')),
       (SetupGoalPiece.noVat, facts.asksVat && !facts.ready.contains('vat')),
       (SetupGoalPiece.noCustomer, !facts.members.any((m) => !m.isOwner)),

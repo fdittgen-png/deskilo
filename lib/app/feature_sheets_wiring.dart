@@ -90,6 +90,7 @@ import 'member_time_deciders.dart';
 import 'needed_functions.dart';
 import 'project_places/project_places_wiring.dart';
 import 'received_invoices_wiring.dart';
+import 'setup_time_page.dart';
 import 'shell/start_page_menu.dart';
 import 'stock_expiry_print.dart';
 import 'stock_purchase_drafts.dart';
@@ -147,6 +148,8 @@ final List<Override> featureSheetsFromApp = [
   noteMoneyRecordsProvider.overrideWithValue(const MoneyNoteRecords()),
   // #4619 — the business's floors, read from the plan for the kind sheet (the workspace never imports it).
   placesInUseProvider.overrideWith((ref) async => (await ref.watch(levelsProvider.future)).length),
+  // Where the setup guide leads to record the first time, read from the projects (the workspace never imports them).
+  setupTimePageFromProjects,
   // #4171 — what the stock adds to the order pane (money never imports it).
   purchaseOrderStockSeamProvider.overrideWithValue(const StockPurchaseOrderSeam()),
   // A button whose work needs a second function says which one while it is off (money and the studio never import the switch).

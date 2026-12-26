@@ -12,12 +12,15 @@ declare
   v_refunds int;
   v_open jsonb;
   v_open_total int;
+  -- the month that runs in the member's business
+  v_month text;
 begin
   select * into v_member from public.members where id = p_member_id;
   if v_member.id is null then raise exception 'unknown member' using errcode = 'DKN01'; end if;
   if not public.may_view_member_finances(p_member_id) then
     raise exception 'not your account' using errcode = 'DKN01';
   end if;
+  v_month := to_char(public.workspace_today(v_member.workspace_id), 'YYYY-MM');
 
   -- Credit on account: unconsumed, not baked into an issued invoice,
   -- and genuinely SPARE — an avoir (adjustment) of any month, or a
@@ -29,7 +32,7 @@ begin
   where le.member_id = p_member_id
     and le.kind = 'credit' and le.category in ('payment', 'adjustment')
     and (le.category = 'adjustment' or le.allocation_mode = 'explicit'
-         or le.period < to_char(now(), 'YYYY-MM'))
+         or le.period < v_month)
     and le.amount_cents > public.payment_used_cents(le.id)
     and not exists (
       select 1 from public.invoices i

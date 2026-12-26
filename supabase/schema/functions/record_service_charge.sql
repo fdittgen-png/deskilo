@@ -13,6 +13,8 @@ declare
   v_period text;
   v_event_id uuid;
   v_vat numeric;
+  -- the business's day, read once: month and rate are of the same one
+  v_day date := public.workspace_today(p_workspace_id);
 begin
   select * into v_actor from public.members
     where workspace_id = p_workspace_id and user_id = auth.uid() and status = 'active';
@@ -44,15 +46,15 @@ begin
     perform public.refuse('DKG11', '{"field": "quantity", "reason": "out_of_range"}'::jsonb, 'quantity must be between 1 and 999');
   end if;
   v_unit := coalesce(public.negotiated_item_price(p_subject_member_id, 'services', v_service.id), v_service.price_cents);
-  v_period := coalesce(p_period, to_char(now(), 'YYYY-MM'));
+  v_period := coalesce(p_period, to_char(v_day, 'YYYY-MM'));
   if v_period !~ '^\d{4}-\d{2}$' then
     perform public.refuse('DKG11', '{"field": "period", "reason": "not_a_month"}'::jsonb, 'period must be YYYY-MM');
   end if;
 
   if public.workspace_charges_vat(p_workspace_id) then
     select coalesce(
-        public.vat_rate_percent_at(coalesce(v_service.vat_rate_id, public.item_rate_in_force(p_workspace_id, v_service.id, 'vat_rate_id')), public.workspace_today(p_workspace_id)),
-        public.workspace_default_vat_percent(p_workspace_id))
+        public.vat_rate_percent_at(coalesce(v_service.vat_rate_id, public.item_rate_in_force(p_workspace_id, v_service.id, 'vat_rate_id')), v_day),
+        public.workspace_default_vat_percent(p_workspace_id, v_day))
       into v_vat;
   else
     v_vat := 0;

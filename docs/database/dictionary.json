@@ -4,13 +4,13 @@
             "enums": 0,
             "views": 0,
             "tables": 479,
-            "columns": 7755,
+            "columns": 7756,
             "domains": 0,
             "partitions": 0,
             "foreignKeys": 1338
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "201eff3fe5c7ac3f5388a5654237252e1f796b6b7da8f50d00e90ddb9393ee42",
+        "checksum": "83dd36f81a5d3b16fe67f71b0cde08c2863e8a721929cfc6ffbd2c4cd0240fd7",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1420,
+        "schemaMarker": 1422,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -94045,6 +94045,14 @@
                     "type": "text",
                     "notNull": false,
                     "position": 81
+                },
+                {
+                    "name": "value_changes",
+                    "type": "jsonb",
+                    "comment": "For each value an item is saved with: when it was changed last (at) and by which account (by). Written by the database alone.",
+                    "default": "'{}'::jsonb",
+                    "notNull": true,
+                    "position": 82
                 }
             ],
             "indexes": [

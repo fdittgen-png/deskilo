@@ -265,9 +265,18 @@ class FakeLocalSetupRepository implements LocalSetupRepository {
     status = SetupStatus(
       steps: status.steps,
       milestones: before.milestones,
+      goalChoices: before.goalChoices,
       firstGoal: before.firstGoal?.withStepsOf(status.steps),
     );
   }
+
+  /// What each business wants to have done first, as the setting holds it:
+  /// the code of a goal, or 'none'.
+  final Map<String, String> firstGoals = {};
+
+  @override
+  Future<void> chooseFirstGoal(String workspaceId, SetupGoal? goal) async =>
+      firstGoals[workspaceId] = goal?.code ?? 'none';
 
   /// How often [setupStatus] was asked.
   int statusReads = 0;

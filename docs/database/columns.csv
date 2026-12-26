@@ -5428,6 +5428,7 @@ public,services,table,78,session_buffer_after_minutes,integer,false,,,,false,,
 public,services,table,79,session_step_minutes,integer,false,,,,false,,
 public,services,table,80,session_deposit_percent,integer,false,,,,false,,
 public,services,table,81,session_join,text,false,,,,false,,
+public,services,table,82,value_changes,jsonb,true,'{}'::jsonb,,,false,,For each value an item is saved with: when it was changed last (at) and by which account (by). Written by the database alone.
 public,session_bookings,table,1,id,uuid,true,gen_random_uuid(),,,true,,
 public,session_bookings,table,2,workspace_id,uuid,true,,,,false,public.members.workspace_id; public.members.workspace_id; public.session_enrolments.workspace_id; public.workspaces.id; public.members.workspace_id; public.sessions.workspace_id,
 public,session_bookings,table,3,session_id,uuid,true,,,,false,public.sessions.id,
