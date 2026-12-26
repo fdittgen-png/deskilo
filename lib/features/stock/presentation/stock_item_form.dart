@@ -12,10 +12,8 @@ import 'package:flutter/services.dart';
 
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
-import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/trace/guarded.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
@@ -23,10 +21,7 @@ import '../../../core/ui/kit/field_pair.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/stock_item_save.dart';
 import '../domain/stock_config.dart';
-import '../domain/stock_service_creator.dart';
-import '../domain/stock_sites.dart';
-import 'measure_unit_text.dart';
-import 'stock_config_text.dart';
+import 'stock_item_form_draft.dart';
 import 'stock_item_form_fields.dart';
 import 'stock_item_form_setup.dart';
 
@@ -47,7 +42,7 @@ abstract final class StockItemForm {
   }) async {
     final l10n = context.l10n;
     final format = appFormatOf(context);
-    final draft = _ItemFormDraft(save, setup, start, format, onOpenItem);
+    final draft = StockItemFormDraft(save, setup, start, format, onOpenItem);
     await showAppFormSheet(
       context,
       AppFormSheet(
@@ -65,203 +60,8 @@ abstract final class StockItemForm {
   }
 }
 
-// the fields of the form, as its controllers and its errors name them
-const _name = 'name';
-const _price = 'price';
-const _barcode = 'barcode';
-const _description = 'description';
-
-/// What is typed and chosen in one open form.
-class _ItemFormDraft {
-  _ItemFormDraft(this.save, this.setup, this.start, this.format, this.onOpenItem)
-    : unit = start?.values.unit ?? (setup.units.any((u) => u.code == setup.unit) ? setup.unit : setup.units.first.code),
-      home = start?.values.home,
-      saleUnit = start?.values.saleUnit ?? '',
-      settings = start?.config,
-      sold = start?.values.sellable ?? true,
-      bought = start?.values.purchasable ?? true,
-      _rate = start?.values.vatRateId,
-      fields = FormControllers({
-        _name: start?.values.name ?? '',
-        // the 0 of an item that is not sold is no price somebody named: it is asked for when the item goes on sale
-        _price: start == null || (!start.values.sellable && start.values.priceCents == 0) ? '' : amountInputText(start.values.priceCents, currency: setup.currency, locale: format.locale),
-        _barcode: start?.values.barcode ?? '',
-        _description: start?.values.description ?? '',
-      }) {
-    _presetHome();
-  }
-
-  /// A new item goes to the only place there is, unless a place was chosen.
-  void _presetHome() {
-    if (start == null && home == null && places.length == 1) home = places.single.id;
-  }
-
-  final StockItemSave save;
-  final StockItemFormSetup setup;
-  final StockItemFormStart? start;
-  final AppFormat format;
-  final FormControllers fields;
-
-  /// Opens another item over the form; null where there is no way to it.
-  final Future<void> Function(String itemId)? onOpenItem;
-
-  /// "I sell this": without it no price is shown or asked for; an item that has one keeps it for when it is sold again.
-  bool sold;
-
-  /// "I buy this".
-  bool bought;
-
-  /// What the last refusal says under a field, when it names one.
-  FieldErrors refused = const {};
-
-  /// The item that has the typed barcode already, and that barcode; null while no save was refused for it.
-  ({String code, StockCodeHolder item})? _taken;
-  String unit;
-  String? home;
-
-  /// The sale unit chosen; empty while it follows its group's or the unit.
-  String saleUnit;
-
-  /// The stock settings of the item as last read; null for a new item, and where the person cannot read them.
-  StockItemConfig? settings;
-
-  /// The rate chosen or stored; null while nothing was chosen, empty for the business's standard one.
-  String? _rate;
-  bool more = false;
-
-  List<StockVatChoice> get rates => setup.vat.value ?? const []; // empty-ok: the form says itself that the rates were not read
-
-  /// The places goods can be at, and the one the item has.
-  List<StockPlaceConfig> get places {
-    final read = setup.places.value ?? const <StockPlaceConfig>[]; // empty-ok: the form says itself that the places were not read
-    final real = stockRealPlaces(read);
-    return [...real, for (final p in read) if (p.id == start?.values.home && !real.contains(p)) p];
-  }
-
-  /// The rate the item is taxed at as the form stands: the one chosen, else that of the item made last, else the
-  /// standard one.
-  StockVatChoice? get rate {
-    StockVatChoice? of(String? id) => rates.where((v) => v.id == id).firstOrNull;
-    final chosen = _rate;
-    if (chosen != null && chosen.isNotEmpty) return of(chosen);
-    return (chosen == null ? of(setup.lastRate) : null) ?? rates.firstOrNull;
-  }
-
-  /// Whether the price field is empty: a question, never a price of nothing.
-  bool get _unpriced => fields.text(_price).trim().isEmpty;
-
-  /// The price in minor units; null while nothing, or no amount, is typed.
-  int? get price {
-    final text = fields.text(_price);
-    if (_unpriced) return null;
-    // read in the currency the field was filled in, so that what is stored comes back as the same number
-    return format.readAmount(text, currency: setup.currency, allowNegative: false).minor;
-  }
-
-  /// The mistakes the form can see, each under its field.
-  FieldErrors validate(AppLocalizations l10n) => {
-    if (fields.text(_name).trim().isEmpty) _name: l10n.stockItemNewNameRequired,
-    if (sold && setup.mayServices && price == null) _price: _unpriced ? l10n.stockItemPriceAsk : l10n.stockItemNewPriceInvalid,
-  };
-
-  /// The price a save stores: the one typed while the item is sold. While it is not, and for whoever may not change
-  /// prices, the one that is stored stays; a new item that is not sold has none, which is 0 here.
-  int get _priceToSave => sold && setup.mayServices ? price ?? 0 : start?.values.priceCents ?? 0;
-
-  /// What a save sends. A rate left alone is sent as it is stored, the standard one of the business unnamed.
-  StockItemValues get values => StockItemValues(
-    name: fields.text(_name).trim(),
-    priceCents: _priceToSave,
-    sellable: sold,
-    purchasable: bought,
-    vatRateId: start != null ? _rate : (setup.chargesVat ? rate?.id : null),
-    unit: unit,
-    barcode: fields.text(_barcode).trim(),
-    home: home,
-    description: fields.text(_description).trim(),
-    saleUnit: saleUnit,
-  );
-
-  /// Saves; null when all of it is stored, else what is not and why.
-  Future<String?> submit(AppLocalizations l10n) async {
-    refused = const {};
-    _taken = null;
-    // a new item is not made at a rate nobody could see
-    if (start == null && sold && setup.chargesVat && setup.vat.value == null) return l10n.stockReadFailed;
-    return guardSave(
-      domain: 'stock',
-      message: 'an item was not saved',
-      action: () => save.save(values),
-      problem: (e) {
-        final partly = save.saved.isNotEmpty;
-        final moved = save.moved;
-        final reason = moved != null
-            ? _takeOver(l10n, moved)
-            : e is StockServiceMoved
-            ? l10n.refusalChangedMeanwhile
-            : stockProblemText(l10n, e, notDone: partly ? '' : null);
-        final field = _refusedField(e);
-        final open = save.open(values);
-        if (!partly || open.isEmpty) {
-          // said under its field where the form shows it; after a part was saved the whole sentence stands above the buttons
-          if (field != null) refused = {field: reason};
-          return reason;
-        }
-        return l10n.stockItemFormPartly(_parts(l10n, save.saved), _parts(l10n, open), reason).trim();
-      },
-    );
-  }
-
-  /// The field the refusal [e] is about, where the form has one; remembers the item that holds the code.
-  String? _refusedField(Object e) {
-    if (e is! StockConfigRefused) return null;
-    if (e.reason == StockRefusal.priceMissing) return _price;
-    if (e.reason != StockRefusal.codeDuplicate) return null;
-    if (e.holder case final item?) _taken = (code: fields.text(_barcode).trim(), item: item);
-    return _barcode;
-  }
-
-  /// Somebody else changed the item's settings: a field nobody touched here takes what is stored now, one that was
-  /// changed here stays, and the answer says what is stored now, so that nothing is written over unseen.
-  String _takeOver(AppLocalizations l10n, StockItemMoved moved) {
-    final (:before, :now) = moved.settings;
-    if (unit == before.unit) unit = now.unit;
-    if (saleUnit == before.saleUnit) saleUnit = now.saleUnit;
-    if (fields.text(_barcode).trim() == before.barcode) fields[_barcode].text = now.barcode;
-    if (sold == before.sellable) sold = now.sellable;
-    if (bought == before.purchasable) bought = now.purchasable;
-    settings = moved.config;
-    String yesNo({required bool on}) => on ? l10n.itemGroupYes : l10n.itemGroupNo;
-    String named(String code) => _unitChoices(l10n, code).firstWhere((u) => u.$1 == code).$2;
-    return l10n.stockItemFormMoved(
-      [
-        l10n.labelWithValue(l10n.stockItemNewUnit, named(now.unit)),
-        l10n.labelWithValue(l10n.stockItemNewBarcode, now.barcode.isEmpty ? '–' : now.barcode),
-        l10n.labelWithValue(l10n.stockEditSaleUnit, named(now.saleUnit.isEmpty ? setup.groupSaleUnit ?? now.unit : now.saleUnit)),
-        if (now.sellable != before.sellable) l10n.labelWithValue(l10n.stockEditSellable, yesNo(on: now.sellable)),
-        if (now.purchasable != before.purchasable) l10n.labelWithValue(l10n.stockEditPurchasable, yesNo(on: now.purchasable)),
-      ].join(', '),
-    );
-  }
-
-  /// The units to choose from; [held] is one of them even when it came to the item after the form was opened.
-  List<(String, String)> _unitChoices(AppLocalizations l10n, String held) => [
-    for (final u in setup.units) (u.code, measureUnitName(l10n, u)),
-    if (!setup.units.any((u) => u.code == held)) (held, held),
-  ];
-
-  /// The names of [parts], as one list.
-  String _parts(AppLocalizations l10n, List<StockItemPart> parts) => [
-    for (final p in parts)
-      switch (p) {
-        StockItemPart.item => l10n.stockItemPartItem,
-        StockItemPart.service => l10n.stockItemPartService,
-        StockItemPart.settings => l10n.stockItemPartSettings,
-        StockItemPart.saleUnit => l10n.stockItemPartSaleUnit,
-        StockItemPart.home => l10n.stockItemPartHome,
-      },
-  ].join(', ');
-
+/// The fields that show what the form holds.
+extension _ItemFormFields on StockItemFormDraft {
   /// The fields, side by side where there is room for two.
   List<Widget> build(BuildContext context, VoidCallback refresh, Future<void> Function()? onServiceSettings) {
     final l10n = context.l10n;
@@ -278,8 +78,8 @@ class _ItemFormDraft {
       ],
       AppTextField(
         key: const ValueKey('stock-new-item-name'),
-        controller: fields[_name],
-        fieldKey: _name,
+        controller: fields[StockItemFormField.name],
+        fieldKey: StockItemFormField.name,
         label: l10n.stockItemNewName,
         autofocus: start == null,
         enabled: setup.mayServices,
@@ -332,8 +132,8 @@ class _ItemFormDraft {
     final label = setup.chargesVat ? l10n.stockItemFormPriceVat : l10n.servicesPrice;
     final price = AppTextField(
       key: const ValueKey('stock-new-item-price'),
-      controller: fields[_price],
-      fieldKey: _price,
+      controller: fields[StockItemFormField.price],
+      fieldKey: StockItemFormField.price,
       label: label,
       suffixText: setup.currency,
       helper: _beforeVat(l10n),
@@ -361,7 +161,7 @@ class _ItemFormDraft {
         onChanged: !setup.mayServices
             ? null
             : (v) {
-                _rate = v;
+                chosenRate = v;
                 refresh();
               },
       ),
@@ -383,7 +183,7 @@ class _ItemFormDraft {
     error: error,
     onRetry: () async {
       await read();
-      _presetHome();
+      presetHome();
       refresh();
     },
   );
@@ -396,7 +196,7 @@ class _ItemFormDraft {
       label: l10n.stockItemNewUnit,
       value: unit,
       helper: stockUnitFixedText(l10n, format, moved),
-      items: _unitChoices(l10n, unit),
+      items: unitChoices(l10n, unit),
       onChanged: moved != null || !setup.mayStock
           ? null
           : (v) {
@@ -408,13 +208,13 @@ class _ItemFormDraft {
 
   /// The barcode, with the way to the item that has it while the refused code still stands there.
   Widget _barcodeField(VoidCallback refresh) {
-    final taken = _taken;
+    final taken = this.taken;
     return StockItemBarcodeField(
-      controller: fields[_barcode],
-      fieldKey: _barcode,
+      controller: fields[StockItemFormField.barcode],
+      fieldKey: StockItemFormField.barcode,
       enabled: setup.mayStock,
       onChanged: refresh,
-      holder: taken != null && taken.code == fields.text(_barcode).trim() ? taken.item : null,
+      holder: taken != null && taken.code == fields.text(StockItemFormField.barcode).trim() ? taken.item : null,
       onOpenHolder: onOpenItem,
     );
   }
@@ -453,7 +253,7 @@ class _ItemFormDraft {
       const FormGap.small(),
       AppTextField(
         key: const ValueKey('stock-item-form-description'),
-        controller: fields[_description],
+        controller: fields[StockItemFormField.description],
         label: l10n.servicesDescription,
         maxLines: 3,
         enabled: setup.mayServices,
@@ -464,7 +264,7 @@ class _ItemFormDraft {
           key: const ValueKey('stock-item-form-sale-unit'),
           label: l10n.stockEditSaleUnit,
           value: saleUnit.isEmpty ? follows : saleUnit,
-          items: _unitChoices(l10n, saleUnit.isEmpty ? follows : saleUnit),
+          items: unitChoices(l10n, saleUnit.isEmpty ? follows : saleUnit),
           onChanged: !setup.mayStock
               ? null
               : (v) {
