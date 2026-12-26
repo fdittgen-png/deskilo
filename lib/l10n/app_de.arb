@@ -18116,6 +18116,23 @@
   "localSlotPaymentProvider": "Ein Online-Zahlungsanbieter",
   "localSlotRecommended": "Empfohlen",
   "localSlotSite": "Mindestens ein Standort",
+  "mailAddressEnter": "E-Mail-Adresse eintragen",
+  "@mailAddressEnter": {
+    "description": "Invoice page: opens the customer's record, where the missing e-mail address is entered"
+  },
+  "mailAddressIncomplete": "Die Adresse {address} ist nicht vollständig",
+  "@mailAddressIncomplete": {
+    "description": "Invoices and reminders by e-mail: what is typed as the customer's address cannot be one",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "mailAddressOwnAccount": "Der Kunde pflegt seine E-Mail-Adresse selbst, in seinem eigenen Konto",
+  "@mailAddressOwnAccount": {
+    "description": "Invoice page: the customer signs in, so nobody else enters their e-mail address"
+  },
   "mailRefusalInvalid": "eine Adresse oder der angehängte Brief war ungültig",
   "@mailRefusalInvalid": {
     "description": "#3774 e-mail refusals: mailRefusalInvalid"
@@ -19976,6 +19993,18 @@
   "moneyUsage": "{used} von {included, plural, one{1 halben Tag} other{{included} halben Tagen}} genutzt",
   "moneyUsageUnlimited": "{used, plural, one{{used} halber Tag genutzt} other{{used} halbe Tage genutzt}}",
   "monthFreeCount": "{free}/{total}",
+  "movedValueActive": "{on, select, yes{aktiv} other{nicht aktiv}}",
+  "movedValueBy": "Geändert von {name} am {date}.",
+  "movedValueKeep": "Meine Angabe behalten",
+  "movedValueNone": "leer",
+  "movedValueSentence": "{what} ist jetzt {now}, Sie haben {seen} gesehen.",
+  "movedValueStandardRate": "der Standardsatz",
+  "movedValueSwitch": "{on, select, yes{ein} other{aus}}",
+  "movedValueTake": "{value} übernehmen",
+  "movedValueTakeText": "Den gespeicherten Text übernehmen",
+  "movedValueWhat": "{field, select, name{Der Name} price_cents{Der Preis} active{Der Artikel} vat_rate_id{Der MwSt.-Satz} description{Die Beschreibung} duration_minutes{Die Dauer in Minuten} category_id{Die Kategorie} other{„{label}“}}",
+  "movedValueWhen": "Geändert am {date}.",
+  "movedValuesTitle": "Das hat inzwischen jemand anders geändert",
   "myBadgeTitle": "Mein Badge",
   "myBusinessAwaiting": "Wartet auf Freigabe",
   "myBusinessDeclared": "Gemeldet, wartet auf Bestätigung",
@@ -25183,7 +25212,7 @@
   "@reminderEmailRetry": {
     "description": "#3673 reminders by e-mail: reminderEmailRetry"
   },
-  "reminderEmailTo": "An {recipient}, die Kontakt-E-Mail aus dem Profil des Kunden",
+  "reminderEmailTo": "An {recipient}, die E-Mail-Adresse des Kunden",
   "@reminderEmailTo": {
     "description": "#3673 reminders by e-mail: reminderEmailTo",
     "placeholders": {

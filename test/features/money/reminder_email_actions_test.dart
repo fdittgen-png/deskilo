@@ -259,17 +259,18 @@ void main() {
     expect(find.textContaining('@example.test'), findsOneWidget);
   });
 
-  for (final (reason, words) in [
-    (ReminderMailUnavailable.noAddress, l10n.reminderEmailNoAddress),
-    (ReminderMailUnavailable.senderNotConfigured, l10n.reminderEmailNoSender),
+  for (final (reason, typed, words) in [
+    (ReminderMailUnavailable.noAddress, '', l10n.reminderEmailNoAddress),
+    (ReminderMailUnavailable.noAddress, 'anna@', l10n.mailAddressIncomplete('anna@')),
+    (ReminderMailUnavailable.senderNotConfigured, '', l10n.reminderEmailNoSender),
   ]) {
-    testWidgets('a customer the e-mail cannot reach says why: ${reason.wire}', (
+    testWidgets('a customer the e-mail cannot reach says why: ${reason.wire} $typed', (
       tester,
     ) async {
       ReminderChannel? chosen;
       await _pump(
         tester,
-        _Mail(reach: ReminderMailTarget(available: false, reason: reason)),
+        _Mail(reach: ReminderMailTarget(available: false, reason: reason, addressProblem: typed)),
         onTap: (c, r) async =>
             chosen = await ReminderEmailFlow(c, r).choose(_invoice),
       );

@@ -8,6 +8,7 @@ CREATE OR REPLACE FUNCTION public.invoice_email_state_v1(p_workspace_id uuid, p_
 AS $function$
 declare
   v_invoice public.invoices;
+  v_customer jsonb;
   v_recipient text;
   v_on boolean;
   v_sender boolean;
@@ -22,7 +23,8 @@ begin
   v_on := public.feature_effective(p_workspace_id, 'invoiceEmail');
   v_sender := exists (select 1 from public.purchase_order_mail_settings m
                        where m.workspace_id = p_workspace_id and m.has_api_key);
-  v_recipient := public.invoice_customer_email(p_invoice_id);
+  v_customer := public.invoice_customer_address(p_invoice_id);
+  v_recipient := v_customer ->> 'address';
   return jsonb_build_object(
     'available', v_on and v_sender and v_recipient is not null and v_invoice.voided_at is null,
     'recipient', coalesce(v_recipient, ''),
@@ -32,6 +34,7 @@ begin
       when v_recipient is null then 'no_address'
       when not v_sender then 'sender_not_configured'
       else '' end,
+    'address_problem', coalesce(v_customer ->> 'problem', ''),
     'sends', coalesce((select jsonb_agg(public.invoice_email_send_json(s.id)
                                         order by s.created_datetime desc, s.id)
                          from public.invoice_email_sends s

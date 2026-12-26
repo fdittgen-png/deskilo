@@ -102,12 +102,15 @@ class SaveService {
   final CommercialTermsRepository _terms;
 
   /// Creates [draft] in [workspaceId]'s catalogue (under [requestId], one per sheet: a retry answers the first
-  /// service, #4376), or updates [serviceId].
+  /// service, #4376), or saves what it makes different of [seen], the item the form was opened with. [told] and [left] are
+  /// what the person was told somebody else had changed ([ServiceChange.told], [ServiceChange.left]).
   /// Throws [ArgumentError] for a draft with problems: nothing is sent.
   Future<ServiceItem> save(
     String workspaceId,
     ServiceDraft draft, {
-    String? serviceId,
+    ServiceItem? seen,
+    Map<String, Object?> told = const {},
+    Set<String> left = const {},
     String? requestId,
   }) {
     if (serviceProblems(draft).isNotEmpty) {
@@ -117,12 +120,12 @@ class SaveService {
     // #4441 — a class this app does not know is never sent: a new service is
     // not made with it, and an edited one keeps the class the server has.
     final known = draft.supplyClass == SupplyClass.unknown ? null : draft.supplyClass;
-    if (serviceId == null && known == null) {
+    if (seen == null && known == null) {
       throw ArgumentError('a service is not created with an unknown supply class');
     }
-    if (serviceId != null) {
+    if (seen != null) {
       return _terms.updateService(
-        serviceId,
+        seen,
         ServiceChange(
           name: draft.name.trim(),
           priceCents: draft.priceCents,
@@ -132,17 +135,18 @@ class SaveService {
           details: draft.details,
           session: draft.session,
           promotion: draft.promotion,
+          told: told,
+          left: left,
         ),
       );
     }
     return _create(workspaceId, draft, vat: vat, supplyClass: known!, requestId: requestId);
   }
 
-  /// Changes what the form for goods shows of [service] and nothing else: a null field is not sent, so the duration, the
-  /// place of supply, the promotion and all the rest stay as they are stored. The server takes a service's own words
-  /// together, so a new [description] is sent with the stored ones beside it.
+  /// Changes what the form for goods shows of [seen] and nothing else: a null field is not sent, so the duration, the
+  /// place of supply, the promotion and all the rest stay as they are stored.
   Future<ServiceItem> changeGoods(
-    ServiceItem service, {
+    ServiceItem seen, {
     String? name,
     int? priceCents,
     String? vatRateId,
@@ -151,9 +155,9 @@ class SaveService {
     if ((name != null && name.trim().isEmpty) || (priceCents != null && priceCents < 0)) {
       throw ArgumentError('goods have a name and a price of nothing or more');
     }
-    final held = ServiceDetails.of(service);
+    final held = ServiceDetails.of(seen);
     return _terms.updateService(
-      service.id,
+      seen,
       ServiceChange(
         name: name?.trim(),
         priceCents: priceCents,
@@ -172,15 +176,20 @@ class SaveService {
     );
   }
 
-  /// Changes of [service], whose stock is kept, what the form for goods does not hold: its category, the public page with
-  /// its terms, its promotion and whether it is active. All the rest stays as [service] has it.
-  Future<ServiceItem> changeBesideGoods(ServiceItem service, ServiceDraft draft) {
+  /// Changes of [seen], whose stock is kept, what the form for goods does not hold: its category, the public page with
+  /// its terms, its promotion and whether it is active. All the rest stays as it is stored. [told] and [left] as in [save].
+  Future<ServiceItem> changeBesideGoods(
+    ServiceItem seen,
+    ServiceDraft draft, {
+    Map<String, Object?> told = const {},
+    Set<String> left = const {},
+  }) {
     if (serviceProblems(draft).isNotEmpty) {
       throw ArgumentError('the service draft has problems');
     }
-    final held = ServiceDetails.of(service);
+    final held = ServiceDetails.of(seen);
     return _terms.updateService(
-      service.id,
+      seen,
       ServiceChange(
         active: draft.active,
         promotion: draft.promotion,
@@ -192,6 +201,8 @@ class SaveService {
           isPublic: draft.details.isPublic,
           offerTerms: draft.details.offerTerms,
         ),
+        told: told,
+        left: left,
       ),
     );
   }
@@ -216,7 +227,7 @@ class SaveService {
     final promoted = promotion != null && promotion.isSet;
     if (!offered && !promoted) return made;
     return _terms.updateService(
-      made.id,
+      made,
       ServiceChange(session: offered ? session : null, promotion: promoted ? promotion : null),
     );
   }

@@ -501,6 +501,7 @@ Vous vendez autre chose qu'une place : un casier, de l'impression, du café. Vou
 **Bon à savoir**
 
 - Un service n'est jamais supprimé, seulement désactivé, car des factures s'y réfèrent.
+- Si quelqu'un d'autre a modifié le même champ d'un service pendant que vous l'aviez ouvert, rien n'est écrasé : le formulaire indique sous le champ ce qui est enregistré maintenant et ce que vous avez vu, et vous prenez cette valeur ou gardez la vôtre.
 - Un service issu d'un stock indique combien il en reste, ou **Épuisé**.
 - Pour en enregistrer un pour un membre, utilisez **Ajouter un service** sur sa page. Choisissez le service et la quantité ; le bouton nomme le montant. Le mois est celui en cours ; **Un autre mois** permet de revenir en arrière.
 - **Afficher sur notre page publique** : la page publique, sa fiche dans Découvrir et la recherche par service reprennent les 12 premiers services publics, dans l'ordre de la liste des services (catégorie, puis nom). La liste indique combien de services sont publics et signale ceux que la page n'affiche pas.

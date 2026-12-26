@@ -81,7 +81,7 @@ Future<(InMemorySessionTimetable, List<String>)> _pump(
       details: const ServiceDetails(durationMinutes: 45),
     );
     await money.commercialTerms.updateService(
-      made.id,
+      made,
       const ServiceChange(session: ServiceSessionFacts(offeredAs: ServiceOffer.klass, usualCapacity: 12)),
     );
     ids.add(made.id);

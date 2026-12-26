@@ -32982,6 +32982,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get localSlotSite => 'At least one site';
 
   @override
+  String get mailAddressEnter => 'Enter the e-mail address';
+
+  @override
+  String mailAddressIncomplete(String address) {
+    return 'The address $address is not complete';
+  }
+
+  @override
+  String get mailAddressOwnAccount =>
+      'The customer keeps their e-mail address themselves, in their own account';
+
+  @override
   String get mailRefusalInvalid =>
       'an address or the attached letter was not valid';
 
@@ -37052,6 +37064,71 @@ class AppLocalizationsEn extends AppLocalizations {
   String monthFreeCount(int free, int total) {
     return '$free/$total';
   }
+
+  @override
+  String movedValueActive(String on) {
+    String _temp0 = intl.Intl.selectLogic(on, {
+      'yes': 'active',
+      'other': 'not active',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String movedValueBy(String name, String date) {
+    return 'Changed by $name on $date.';
+  }
+
+  @override
+  String get movedValueKeep => 'Keep mine';
+
+  @override
+  String get movedValueNone => 'empty';
+
+  @override
+  String movedValueSentence(String what, String now, String seen) {
+    return '$what is $now now, you saw $seen.';
+  }
+
+  @override
+  String get movedValueStandardRate => 'the standard rate';
+
+  @override
+  String movedValueSwitch(String on) {
+    String _temp0 = intl.Intl.selectLogic(on, {'yes': 'on', 'other': 'off'});
+    return '$_temp0';
+  }
+
+  @override
+  String movedValueTake(String value) {
+    return 'Take $value';
+  }
+
+  @override
+  String get movedValueTakeText => 'Take the text stored now';
+
+  @override
+  String movedValueWhat(String field, String label) {
+    String _temp0 = intl.Intl.selectLogic(field, {
+      'name': 'The name',
+      'price_cents': 'The price',
+      'active': 'The item',
+      'vat_rate_id': 'The VAT rate',
+      'description': 'The description',
+      'duration_minutes': 'The duration in minutes',
+      'category_id': 'The category',
+      'other': '“$label”',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String movedValueWhen(String date) {
+    return 'Changed on $date.';
+  }
+
+  @override
+  String get movedValuesTitle => 'Somebody else changed this in the meantime';
 
   @override
   String get myBadgeTitle => 'My badge';
@@ -48811,7 +48888,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String reminderEmailTo(String recipient) {
-    return 'To $recipient, the contact e-mail of the customer\'s profile';
+    return 'To $recipient, the customer\'s e-mail address';
   }
 
   @override

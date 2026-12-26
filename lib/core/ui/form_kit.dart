@@ -99,8 +99,8 @@ double floatingLabelRoom(BuildContext context) {
 
 /// #5228 -- [fields] with a [FormGap] between two neighbours that have no
 /// space of their own between them, so a floating label never lands on the
-/// helper, counter, error or border of the field above it.
-@visibleForTesting
+/// helper, counter, error or border of the field above it. For a form that
+/// puts its fields into a column of its own.
 List<Widget> spacedFields(List<Widget> fields) {
   bool spacing(Widget w) => w is FormGap || w is SizedBox || w is Divider || w is Spacer || w is FormSection;
   return [
@@ -208,6 +208,8 @@ class AppFormSheet extends StatefulWidget {
 
   /// The primary button stands but waits: what it would do is still being read.
   final bool submitWaits;
+
+  /// Saves: null when it did, else why not; an empty sentence where the fields say it themselves.
   final Future<String?> Function() onSubmit;
 
   /// The other ways to submit, before the primary button; none: there is only that one.
@@ -323,7 +325,7 @@ class _AppFormSheetState extends State<AppFormSheet> {
   /// The form can be used again and shows [problem], or nothing.
   void _ended(String? problem) => setState(() {
     _saving = false;
-    _problem = problem;
+    _problem = problem == '' ? null : problem;
   });
 
   /// Shows [errors] under their fields, focuses the first and announces it.

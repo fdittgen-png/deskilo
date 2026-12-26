@@ -4322,7 +4322,8 @@ Vous voulez dire ce qu’est un article, combien il coûte, et si vous le vendez
 
 - **Plus** affiche la **Description** et l’**Unité de vente**, qui suit l’unité tant que vous n’en choisissez pas une autre. Pour un article existant, **Catégorie, promotion et page publique** ouvre le reste par-dessus le formulaire : ce que vous avez saisi reste en place et est enregistré avec le formulaire.
 - **Si une partie seulement a été enregistrée**, le formulaire reste ouvert et indique ce qui est enregistré, ce qui ne l’est pas et pourquoi. Enregistrez à nouveau : seul le reste est envoyé.
-- **Si quelqu’un d’autre a modifié l’article entre-temps**, le formulaire indique ce qui est enregistré maintenant. Un champ que vous n’avez pas touché prend la nouvelle valeur. Vérifiez les champs et enregistrez à nouveau.
+- **Si quelqu’un d’autre a modifié entre-temps l’unité, le code-barres ou un interrupteur**, le formulaire indique ce qui est enregistré maintenant. Un champ que vous n’avez pas touché prend la nouvelle valeur. Vérifiez les champs et enregistrez à nouveau.
+- **Si quelqu’un d’autre a modifié entre-temps le nom, le prix, le taux de TVA ou la description**, rien n’est écrasé. Le formulaire reste ouvert et indique sous le champ ce qui est enregistré maintenant et ce que vous avez vu. **Prendre 4,80 €** met la valeur enregistrée dans le champ, et vous enregistrez comme d’habitude. **Garder ma saisie** enregistre ce que vous avez saisi ; le formulaire s’enregistre de lui-même dès qu’aucune question de ce genre n’est ouverte. D’ici là, rien d’autre du formulaire n’est enregistré ; seul un article que vous retirez de la vente l’est tout de suite.
 - **Si les taux de TVA ou les emplacements ne peuvent pas être lus**, le formulaire le dit et propose **Réessayer**.
 - **Qui peut modifier quoi.** Le nom, le prix, le taux et la description demandent le droit de gérer les services, le reste celui de gérer le stock. Ce que vous ne pouvez pas modifier est grisé, avec le droit nécessaire.
 
@@ -7421,6 +7422,7 @@ Vous vendez autre chose qu'une place : un casier, de l'impression, du café. Vou
 **Bon à savoir**
 
 - Un service n'est jamais supprimé, seulement désactivé, car des factures s'y réfèrent.
+- Si quelqu'un d'autre a modifié le même champ d'un service pendant que vous l'aviez ouvert, rien n'est écrasé : le formulaire indique sous le champ ce qui est enregistré maintenant et ce que vous avez vu, et vous prenez cette valeur ou gardez la vôtre.
 - Un service issu d'un stock indique combien il en reste, ou **Épuisé**.
 - Pour en enregistrer un pour un membre, utilisez **Ajouter un service** sur sa page. Choisissez le service et la quantité ; le bouton nomme le montant. Le mois est celui en cours ; **Un autre mois** permet de revenir en arrière.
 - **Afficher sur notre page publique** : la page publique, sa fiche dans Découvrir et la recherche par service reprennent les 12 premiers services publics, dans l'ordre de la liste des services (catégorie, puis nom). La liste indique combien de services sont publics et signale ceux que la page n'affiche pas.
@@ -8809,7 +8811,8 @@ Vous ouvrez une facture et voyez où elle en est, ce qui s'est passé et la seul
 
 **Bon à savoir**
 
-- **Par e-mail** envoie la facture à l'e-mail de contact du client, et **Renvoyer** l'envoie une fois de plus. Un e-mail accepté par le fournisseur ne prouve pas qu'il a été lu.
+- **Par e-mail** envoie la facture à l'adresse de la fiche de facturation du client. Si elle n'en porte aucune, la facture part à l'adresse du compte du client ou, pour un membre sans compte, à celle du profil que vous tenez pour lui. **Renvoyer** l'envoie une fois de plus, à l'adresse qui y figure alors. Les relances partent à la même adresse. Un e-mail accepté par le fournisseur ne prouve pas qu'il a été lu.
+- Quand la page dit que le client n'a pas d'adresse, ou qu'une adresse n'est pas complète, **Saisir l'adresse e-mail** ouvre la fiche où elle se saisit. Un client qui a un compte tient lui-même son adresse à jour.
 - Depuis le côté test, la facture vous parvient à vous, pas au client, et la page le dit avant l'envoi : voir [À quoi sert un espace de test](help:user.advanced.test-space).
 - Suspendue, aucune relance ne part tant que vous ne la levez pas.
 - Le remplacement ou l'annulation sont proposés tant que rien n'est rapproché de la facture, **Passer le reste en perte** dès qu'une partie a été payée. Une facture ne se modifie jamais.

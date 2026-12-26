@@ -17,10 +17,12 @@ import 'package:deskilo/features/money/application/receivables.dart';
 import 'package:deskilo/features/money/application/reminder_queue.dart';
 import 'package:deskilo/features/money/domain/invoice_report.dart';
 import 'package:deskilo/features/money/domain/reminder_mail.dart';
+import 'package:deskilo/features/money/presentation/invoicing/reminder_queue_mail.dart';
 import 'package:deskilo/features/money/presentation/invoicing/reminder_queue_screen.dart';
 import 'package:deskilo/features/money/providers/reminder_mail_providers.dart';
 import 'package:deskilo/features/workspace/providers/test_side_mail_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_schema_providers.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -41,6 +43,9 @@ class _Server implements ReminderMail {
   /// invoice id -> recipient, or null for no address on file.
   final Map<String, String?> reach;
 
+  /// invoice id -> what is typed instead of an address.
+  final Map<String, String> typed = {};
+
   /// invoice id -> its latest e-mail as recorded.
   final Map<String, ReminderMailSend> recorded = {};
 
@@ -58,9 +63,10 @@ class _Server implements ReminderMail {
     for (final id in invoiceIds)
       id: ReminderMailLine(
         target: reach[id] == null
-            ? const ReminderMailTarget(
+            ? ReminderMailTarget(
                 available: false,
                 reason: ReminderMailUnavailable.noAddress,
+                addressProblem: typed[id] ?? '',
               )
             : ReminderMailTarget(available: true, recipient: reach[id]!),
         lastSend: recorded[id],
@@ -166,7 +172,7 @@ void main() {
     ReminderMode.byHand,
   );
 
-  Future<void> pump(WidgetTester tester, {bool testSide = false}) async {
+  Future<void> pump(WidgetTester tester, {bool testSide = false, bool filming = false}) async {
     await pumpApp(
       tester,
       Consumer(
@@ -201,7 +207,8 @@ void main() {
           money: repo,
           auth: FakeAuthRepository.signedIn(),
           workspace: FakeWorkspaceRepository.withWorkspace(
-            featureFlags: const {
+            featureFlags: {
+              if (filming) 'recordingPrivacy': true,
               'invoicing': true,
               'dunning': true,
               'paymentReminders': true,
@@ -267,6 +274,30 @@ void main() {
     });
     await tester.pumpAndSettle();
   }
+
+  testWidgets('filmed: neither the lines nor the question before all e-mails show an address of a customer', (tester) async {
+    server.typed[ids[2]] = 'cleo@';
+    server.recorded[ids[1]] = ReminderMailSend(
+      id: 'sent-1',
+      invoiceId: ids[1],
+      level: 1,
+      state: ReminderMailState.accepted,
+      recipient: 'ben@customer.test',
+    );
+    await pump(tester, filming: true);
+    final said = <String>{};
+    // the lines are built as they come into sight: what each of them says is kept
+    for (final id in ids) {
+      await show(tester, _key('reminder-queue-preview-$id'));
+      said.addAll([for (final t in tester.widgetList<Text>(find.byType(Text))) t.data ?? '']);
+    }
+    await tapReal(tester, _key('reminder-queue-email-all'));
+    said.addAll([for (final t in tester.widgetList<Text>(find.byType(Text))) t.data ?? '']);
+    expect(_key('reminder-queue-email-all-confirm'), findsOneWidget);
+    expect(said.where((t) => t.contains('@customer.test') || t.contains('cleo@')), isEmpty);
+    expect(said.where((t) => t.contains('@example.test')), isNotEmpty, reason: 'an invented address stands there');
+    expect(said, contains(AppLocalizationsEn().reminderEmailNoAddress));
+  });
 
   testWidgets('a reachable line names the address and offers the e-mail; one '
       'without an address says so', (tester) async {
@@ -387,6 +418,20 @@ void main() {
     expect(server.decided, [true]);
     await show(tester, _key('reminder-queue-emailed-${ids[0]}'));
     expect(_key('reminder-queue-emailed-${ids[0]}'), findsOneWidget);
+  });
+
+  test('a line names what is typed instead of an address, as the reminder itself does', () {
+    final row = ReminderMailLine.fromJson({
+      'invoice_id': 'i',
+      'available': false,
+      'recipient': '',
+      'reason': 'no_address',
+      'address_problem': 'anna@',
+    });
+    expect(
+      queueMailText(AppLocalizationsEn(), QueuedReminder(_receivable, 1), row, null, filming: false),
+      'The address anna@ is not complete',
+    );
   });
 
   test('the line\'s e-mail is the server\'s row at its own level', () {

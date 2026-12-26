@@ -33198,6 +33198,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get localSlotSite => 'Al menos una sede';
 
   @override
+  String get mailAddressEnter => 'Introducir la dirección de correo';
+
+  @override
+  String mailAddressIncomplete(String address) {
+    return 'La dirección $address no está completa';
+  }
+
+  @override
+  String get mailAddressOwnAccount =>
+      'El propio cliente mantiene su dirección de correo, en su cuenta';
+
+  @override
   String get mailRefusalInvalid =>
       'una dirección o la carta adjunta no era válida';
 
@@ -37294,6 +37306,74 @@ class AppLocalizationsEs extends AppLocalizations {
   String monthFreeCount(int free, int total) {
     return '$free/$total';
   }
+
+  @override
+  String movedValueActive(String on) {
+    String _temp0 = intl.Intl.selectLogic(on, {
+      'yes': 'activo',
+      'other': 'inactivo',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String movedValueBy(String name, String date) {
+    return 'Modificado por $name el $date.';
+  }
+
+  @override
+  String get movedValueKeep => 'Conservar lo mío';
+
+  @override
+  String get movedValueNone => 'vacío';
+
+  @override
+  String movedValueSentence(String what, String now, String seen) {
+    return '$what ahora es $now; usted vio $seen.';
+  }
+
+  @override
+  String get movedValueStandardRate => 'el tipo general';
+
+  @override
+  String movedValueSwitch(String on) {
+    String _temp0 = intl.Intl.selectLogic(on, {
+      'yes': 'activado',
+      'other': 'desactivado',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String movedValueTake(String value) {
+    return 'Tomar $value';
+  }
+
+  @override
+  String get movedValueTakeText => 'Tomar el texto guardado';
+
+  @override
+  String movedValueWhat(String field, String label) {
+    String _temp0 = intl.Intl.selectLogic(field, {
+      'name': 'El nombre',
+      'price_cents': 'El precio',
+      'active': 'El artículo',
+      'vat_rate_id': 'El tipo de IVA',
+      'description': 'La descripción',
+      'duration_minutes': 'La duración en minutos',
+      'category_id': 'La categoría',
+      'other': '«$label»',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String movedValueWhen(String date) {
+    return 'Modificado el $date.';
+  }
+
+  @override
+  String get movedValuesTitle => 'Otra persona ha cambiado esto mientras tanto';
 
   @override
   String get myBadgeTitle => 'Mi credencial';
@@ -49125,7 +49205,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String reminderEmailTo(String recipient) {
-    return 'A $recipient, el correo de contacto del perfil del cliente';
+    return 'A $recipient, la dirección de correo del cliente';
   }
 
   @override

@@ -167,7 +167,7 @@ void main() {
       final money = await _pump(tester, sessions: true, kind: 'studio', width: width, extra: [_rooms()], open: false);
       final made = await money.commercialTerms.createService('ws-1', name: 'Aqua', priceCents: 1500,
           details: const ServiceDetails(durationMinutes: 60));
-      await money.commercialTerms.updateService(made.id,
+      await money.commercialTerms.updateService(made,
           const ServiceChange(session: ServiceSessionFacts(offeredAs: ServiceOffer.course, roomKind: 'Pool', level: 'open')));
       ProviderScope.containerOf(tester.element(find.byType(Scaffold).first)).invalidate(allServicesProvider);
       await _settle(tester);
