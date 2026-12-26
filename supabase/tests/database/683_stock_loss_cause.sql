@@ -67,7 +67,7 @@ insert into auth.users (id, instance_id, aud, role, email, encrypted_password, e
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'loss-' || n || '@deskilo.test', '', now(), now(), now() from generate_series(1, 2) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, vat_regime, feature_flags, role_permissions) values
   (pg_temp.u(101), 'Loss causes', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'vat_registered',
-   '{"services": true, "stockManagement": true, "stockLots": true, "stockReceiving": true, "stockTakeOut": true}', '{"member": []}');
+   '{"services": true, "stockManagement": true, "stockLots": true, "stockReceiving": true, "purchaseOrders": true, "purchases": true, "stockTakeOut": true}', '{"member": []}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active'),
   (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), false, false, 'active');

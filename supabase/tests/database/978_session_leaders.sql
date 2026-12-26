@@ -89,7 +89,7 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, role_permissions, feature_flags) values
   (pg_temp.u(101), 'Studio 978', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
    '{"admin": ["managePurchases", "viewFinances"], "member": ["viewRoster", "checkInSessions", "readClientRecords"]}',
-   '{"services": true, "sessions": true, "sessionNotices": true, "sessionPasses": true, "clientRecords": true, "moneyTab": true, "purchases": true, "sessionFreelanceFees": true}'),
+   '{"services": true, "sessions": true, "sessionNotices": true, "sessionPasses": true, "invoiceCreditNotes": true, "standaloneInvoicing": true, "clientRecords": true, "moneyTab": true, "purchases": true, "sessionFreelanceFees": true}'),
   (pg_temp.u(102), 'Elsewhere 978', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(4), '{}', '{"services": true, "sessions": true}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
 select pg_temp.u(200 + n), pg_temp.u(case when n = 4 then 102 else 101 end), pg_temp.u(n), n in (1, 4), n in (1, 4), 'active', '2026-01-01'

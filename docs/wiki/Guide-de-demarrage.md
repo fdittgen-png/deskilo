@@ -220,7 +220,7 @@ Vous voulez une vue d’ensemble avant de choisir quoi que ce soit. DesKilo regr
 **Bon à savoir**
 
 - Un nouvel espace démarre avec un ensemble raisonnable de fonctionnalités activées ; vous n’avez pas à les décider une par une. Désactiver une fonctionnalité arrête seulement les nouvelles opérations et ne supprime rien.
-- Une fonctionnalité qui en nécessite une autre l’active avec elle, et l’écran nomme ce qui s’est activé. Voir [Un interrupteur de fonctionnalité](Guide-utilisateur#un-interrupteur-de-fonctionnalité).
+- Une fonctionnalité qui en nécessite une autre l’active avec elle, après une question qui nomme tout ce qui s’active. Voir [Un interrupteur de fonctionnalité](Guide-utilisateur#un-interrupteur-de-fonctionnalité).
 - Les fonctionnalités marquées alpha demandent votre consentement quand vous les activez. Celles en bêta portent une petite marque et ne demandent rien.
 
 **Voir aussi :** [Activer et désactiver des fonctionnalités](Guide-utilisateur#activer-ou-désactiver-des-processus-entiers)
@@ -635,7 +635,7 @@ Tout le reste est de niveau Plateforme et désactivé : borne et badges, plusieu
 
 Vous voulez activer quelque chose en étant sûr que cela fonctionne, ou désactiver quelque chose sans casser ce qui en dépend.
 
-Beaucoup de fonctionnalités dépendent d’une autre. **Paiements en ligne** nécessite **Onglet Finances** ; **Relances de paiement** nécessite **Factures** ; **Relances de paiement automatiques** nécessite **Relances de paiement** ; **Déclarations de TVA** nécessite **Gestion de la TVA**, qui nécessite **Factures**. Dans la liste **Interrupteurs**, une fonctionnalité qui en nécessite une autre affiche **Nécessite** suivi du nom de son parent.
+Beaucoup de fonctionnalités dépendent d’une autre. **Paiements en ligne** nécessite **Onglet Finances** ; **Relances de paiement** nécessite **Factures** ; **Relances de paiement automatiques** nécessite **Relances de paiement** ; **Déclarations de TVA** nécessite **Gestion de la TVA**, qui nécessite **Factures**. Dans la liste **Interrupteurs**, une fonctionnalité qui en nécessite une autre affiche **Nécessite** suivi des noms de ce dont elle a besoin.
 
 *Ce que fait l’application*
 
@@ -871,6 +871,7 @@ Recevez ensuite une livraison, déplacez des marchandises vers une étagère et 
 - Une entreprise qui a activé le stock mais n’a encore ni emplacement ni article voit **Ajouter votre premier emplacement** et **Ajouter votre premier article** sur la page Stock.
 - Désactiver une fonction ne supprime rien : ce qui a été enregistré reste et peut être relu.
 - Essayez d’abord dans la démo, où la boutique tient déjà un stock. Voir [Désactiver ne supprime rien](#désactiver-ne-supprime-rien).
+- **Commandes avec des entreprises liées.** Quand un de vos clients ou fournisseurs est une entreprise liée, devis et commandes vont et viennent sans être saisis deux fois. Les deux entreprises activent **Commandes avec des entreprises liées**. Il faut en plus au vendeur **Commandes clients**, et **Devis clients** pour les devis ; à l’acheteur **Achats** et **Commander auprès des fournisseurs**. Peut répondre qui peut écrire la commande. Voir [Commandes avec des entreprises liées](Guide-utilisateur#commandes-avec-des-entreprises-liées).
 
 **Voir aussi :** [L’ordre pour activer les fonctions](#lordre-dactivation) · [Des fonctions qui en demandent d’autres](#les-fonctionnalités-qui-en-nécessitent-dautres)
 
@@ -1085,6 +1086,7 @@ Vous voulez un seul endroit qui dise, pour les principales fonctionnalités, ce 
 | **Gestion de la TVA** | Les taux de TVA et leurs sélecteurs (Bêta). | **Factures**, régime de TVA | Administrateur·rice facturation |
 | **Déclarations de TVA** | La déclaration périodique. | **Gestion de la TVA** | Administrateur·rice facturation |
 | **Groupes de TVA**, **Versions des taux de TVA**, **TVA selon le client** | Un traitement plus fin de la TVA. | **Gestion de la TVA** | Administrateur·rice facturation |
+| **Commandes avec des entreprises liées** | Un devis ou une commande va à une entreprise liée, qui l’accepte et a sa propre commande (Bêta). | **Commandes clients** chez le vendeur, **Commander auprès des fournisseurs** chez l’acheteur, un lien entre les deux | Propriétaire |
 
 *Documents et informations, Exploitation, Intégrations*
 
@@ -2370,7 +2372,7 @@ Vous voulez savoir lesquelles de vos erreurs l'app vous signalera, et où, pour 
 
 | Garde-fou | Ce qu'il repère | Où vous le voyez |
 |---|---|---|
-| Une fonction qui en demande une autre | Une fonction ne peut pas marcher sans celle dont elle dépend. Activer une fonction active sa fonction parente et nomme ce qui s'est activé. Désactiver une fonction parente retient ses enfants et conserve leur propre choix. | **Fonctionnalités** : le parcours d'activation avec son aperçu, **Nécessite** et **En attente de la fonction au-dessus** |
+| Une fonction qui en demande une autre | Une fonction ne peut pas marcher sans celle dont elle dépend. Activer une fonction active ce dont elle a besoin, après une question qui nomme le tout. Désactiver une fonction parente retient ses enfants et conserve leur propre choix. | **Fonctionnalités** : le parcours d'activation avec son aperçu, **Nécessite** et **En attente de la fonction au-dessus** |
 | Un processus retenu | Une fonction activée qui attend quelque chose de désactivé. | **Fonctionnalités**, vue **Processus** : l'état **À examiner** et sa pastille de filtre |
 | La liste de préparation | Une ligne par domaine de l'espace, avec son état, qui agit et où le régler. Domaines : **Jours d’ouverture, fuseau horaire et devise**, **Places réservables sur le plan**, **Formules d’adhésion et tarifs**, **Inviter les premiers membres**, **Comment les membres paient**, **Rôles et validation des demandes**, **Export et restauration**, **Ce que les membres peuvent faire**, **Informations requises par vos fonctionnalités (identité, banque, plateformes)**, **Une première réservation** et, le cas échéant, **L'identité légale et l'adresse de l'espace** (seulement quand **Factures** est activé), **Serveur et version de la base** et **Accès des assistants (facultatif)** (ce dernier seulement quand l'interface MCP est activée). | **Mise en place de cet espace**, en haut d'[Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business) |
 | La ligne qui empêche une première réservation | Les domaines que la liste marque **Nécessaire pour une première réservation** : un fuseau horaire, une devise, un jour d'ouverture, une place, des membres qui détiennent **Réserver et utiliser les réservations** (un nouvel espace ne leur accorde rien) et, quand une règle de validation, de quelque nature qu'elle soit, demande plus de validateurs qu'il n'en existe, ces validateurs. Le reste est facultatif et peut être mis de côté avec **Plus tard**. | **Avant que quiconque puisse réserver ici**, sur la carte de démarrage de [Réserver](https://fdittgen-png.github.io/deskilo/#/reserve) |

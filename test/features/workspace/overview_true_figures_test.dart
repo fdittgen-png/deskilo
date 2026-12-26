@@ -130,6 +130,8 @@ class _Bank implements BankKpiRepository {
 }
 
 const _features = {
+  WorkspaceFeature.standaloneInvoicing,
+  WorkspaceFeature.invoiceCreditNotes,
   WorkspaceFeature.workspaceOverview,
   WorkspaceFeature.sessions,
   WorkspaceFeature.sessionPasses,

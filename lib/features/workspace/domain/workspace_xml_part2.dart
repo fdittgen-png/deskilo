@@ -35,7 +35,7 @@ String buildWorkspaceXml({
   // Deterministic output: map-backed collections are emitted key-sorted,
   // the catalog in its display order (sort_order, then name — the order
   // the repository serves, re-established here for raw inputs).
-  final flagKeys = workspace.featureFlags.keys.toList()..sort();
+  final flagKeys = switchKeysForFile(workspace.featureFlags)..sort();
   final paymentKeys = workspace.paymentInstructions.keys.toList()..sort();
   final sortedAccessories = List.of(accessories)
     ..sort((a, b) {

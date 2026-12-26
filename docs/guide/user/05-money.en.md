@@ -1159,6 +1159,8 @@ Choose **Add a customer** and give a company or a name, the postal address, the 
 
 A customer added by mistake is never deleted: open it and choose **Archive**. After a question, it is marked **Archived** and is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it, and **Take back** offers it again. A member who chose a billing identity appears in the same list, marked **Member**; their billing identity is changed with the member, not archived here. Whoever may only read the customers opens each one and reads every field.
 
+**A customer becomes a member.** Open the customer and choose **Make a member** (you need the right to manage customers and the right to manage members): they appear among the members, and their number, invoices, passes and bookings stay. If somebody has access to their invoices, the page asks whether that access stays or ends; the step cannot be taken back there.
+
 **Customer groups.** Sort your customers into groups of your own: open **Settings**, then **Master data**, then **Customer groups**, tap **New group** and give a **Code** (at most 20 characters, no two alike) and a **Name**. Once there is a group, the form of a customer offers **Customer group**, and the list has a chip per group that keeps only its customers. A group that is no longer needed is archived: it stays on the customers that have it and is given to no other, until **Take back** offers it again. Creating and changing groups needs the right to manage billing customers.
 
 **Other addresses.** A customer's record lists, under **Other addresses**, the places you keep beside the address it is billed at, such as a warehouse or a second shop. Choose **New address** and give the **Name of the address**, the **Recipient**, the postal address, the country and, if useful, a phone and a note. Turn on **Default for delivery** on the one goods usually go to: a customer has one default at most, and a new one replaces it. **Archive** keeps an address in the record, marked **Archived**; an archived default leaves the customer without one, and **Take back** brings the address back without making it the default again. These addresses never change an invoice: it names the address the customer is billed at. Adding and changing them needs the right to manage billing customers.
@@ -1205,7 +1207,7 @@ When a customer, a supplier or a teacher of yours is a business that also uses D
 - A code that is mistyped, used, expired or revoked is refused with the same words. Asking again after a lost answer asks once; after a refusal, use a new code.
 - Either side ends the link with **End the link**. Their details, writing from the record and the list of what is rented then stop. Your records and documents stay.
 
-**See also:** [Billing customers](help:user.money.customers.billing) · [Account access for a billing customer](help:user.money.customers.access) · [An invoice of a linked business](help:user.money.purchases.linked)
+**See also:** [Billing customers](help:user.money.customers.billing) · [Account access for a billing customer](help:user.money.customers.access) · [An invoice of a linked business](help:user.money.purchases.linked) · [Orders with linked businesses](help:user.money.orders.linked)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Send an invoice straight to a linked business
@@ -1532,6 +1534,58 @@ Your customer orders by the numbers they use themselves. You want to find your a
 - Whoever may see the billing customers sees the codes. Adding and changing them also takes **Move goods in and out of stock**. A code you no longer want is not deleted: switch off **In use**, and it finds nothing any more.
 
 **See also:** [Quotes](help:user.money.quotes) · [Sales orders](help:user.money.orders) · [Deliver goods apart from the invoice](help:user.money.goods-delivery)
+
+<!-- anchor: user.money.orders.linked -->
+### Orders with linked businesses
+
+**Audience:** Administrator · Owner
+
+Your customer or your supplier also uses DesKilo, and your quote or order should arrive there without being typed a second time.
+
+The two businesses are linked both ways: one is the customer, the other the supplier (see [Work with a linked business](help:user.money.customers.link)). Both have switched on **Orders with linked businesses** in [Features](app:/features). For a quote or a sales order you need the right **Issue invoices & match payments**, for a purchase order the right **Capture supplier bills**.
+
+<!-- image: user-money-orders-linked -->
+
+**Steps**
+
+1. Send the quote, confirm the sales order or send the purchase order as ever. Its page then has a card with the name of the linked business.
+2. Choose **Send to … in DesKilo**. If the customer or supplier is linked with several businesses, there is one button for each. The other business reads the terms: the number, the lines with their quantities and net prices, and the days. It reads nothing else of the document.
+3. The card says where the document stands: since when it waits and in which version, that it was accepted, that it was sent back and why, or that the link has ended.
+4. When the document has a new revision, choose **Send the new version**. Until then the other business has the version before.
+
+**Good to know**
+
+- **When it is accepted.** The other business then has its own order. From an accepted quote you make your sales order with **Create the order**, as ever.
+- **When it is sent back.** Change a quote and send its new revision first. An order can also go again as it is, with **Send again**.
+- **Net amounts.** All amounts are net; your own VAT is in your own document. A line whose total does not come from a price in whole cents cannot be sent: the app names the line, and nothing is sent.
+- **When the link ends,** the documents of both businesses stay as they are. What was still waiting can no longer be accepted.
+
+**See also:** [Sent by linked businesses](help:user.money.orders.received) · [Work with a linked business](help:user.money.customers.link) · [Quotes](help:user.money.quotes)
+
+<!-- anchor: user.money.orders.received -->
+### Sent by linked businesses
+
+**Audience:** Administrator · Owner
+
+A linked supplier sent you a quote or an order, or a linked customer ordered from you. You read it, answer it, and your own order is made from it.
+
+<!-- image: user-money-orders-received -->
+
+**Steps**
+
+1. Open [Purchase orders](app:/money/purchase-orders) for what a supplier sent, or [Sales orders](app:/money/orders) for what a customer sent. It stands above the list, under **Sent by linked businesses**, with its net total. If you belong to several businesses, **Needs you** in Me counts it among what is to decide in this one.
+2. Tap it to read the lines, the net total and the days. If it was sent more than once, **Versions** says what each version changed.
+3. Choose **Accept**. Your own document is made: from a quote your purchase order, which already reads **Sent**; from a sales order the draft of a purchase order; from a purchase order the draft of a sales order.
+4. Or choose **Ask for a change** on a quote, **Send back** on an order, and write the reason under **What should change**. The other business reads it and can send a new version.
+
+**Good to know**
+
+- **Who may answer.** Whoever may write the order: with the right **Capture supplier bills** what suppliers sent, with **Issue invoices & match payments** what customers sent. Others do not see it.
+- **Add to my items.** A line of a supplier that is not one of your items yet becomes one with **Add to my items**. The item is not for sale: give it a sales price and switch on **Can be sold** when you want to sell it. If the supplier gives an article code, the next order finds the item by itself. The button is there while **Stock: items, places, deliveries, moves** is on, for whoever may also manage the services and the stock, and not on a line for a service.
+- **A new version while you read.** The page shows it and says so. Nothing is answered until you answer that version.
+- **In the demo,** looking through **The owner**, a quote of Kessler Conseil that was sent twice waits in the purchase orders of Atelier du Marché.
+
+**See also:** [Orders with linked businesses](help:user.money.orders.linked) · [Record a delivery](help:user.money.purchases.delivery) · [An invoice of a linked business](help:user.money.purchases.linked)
 
 <!-- anchor: user.money.lines.service -->
 ### Picking a line from your services

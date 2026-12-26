@@ -3649,6 +3649,8 @@ Wählen Sie **Kunden hinzufügen** und geben Sie eine Firma oder einen Namen, di
 
 Ein versehentlich angelegter Kunde wird nie gelöscht: Öffnen Sie ihn und wählen Sie **Archivieren**. Nach einer Rückfrage ist er als **Archiviert** markiert und wird für kein neues Angebot, keinen neuen Auftrag und keine neue Rechnung mehr angeboten; bereits erstellte Dokumente nennen ihn weiter, und **Zurückholen** bietet ihn wieder an. Ein Mitglied, das eine Rechnungsidentität gewählt hat, steht in derselben Liste, markiert als **Mitglied**; seine Rechnungsidentität wird beim Mitglied geändert, nicht hier archiviert. Wer die Kunden nur lesen darf, öffnet jeden und liest alle Felder.
 
+**Ein Kunde wird Mitglied.** Öffnen Sie den Kunden und wählen Sie **Zum Mitglied machen** (dafür brauchen Sie das Recht, Kunden zu verwalten, und das Recht, Mitglieder zu verwalten): Er erscheint unter den Mitgliedern, und Nummer, Rechnungen, Karten und Buchungen bleiben. Hat jemand Zugang zu seinen Rechnungen, fragt die Seite, ob dieser Zugang bleibt oder endet; der Schritt lässt sich dort nicht zurücknehmen.
+
 **Kundengruppen.** Teilen Sie Ihre Kunden in eigene Gruppen ein: Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Kundengruppen**, tippen Sie auf **Neue Gruppe** und geben Sie einen **Code** (höchstens 20 Zeichen, keiner doppelt) und einen **Namen** an. Sobald es eine Gruppe gibt, bietet das Formular eines Kunden **Kundengruppe** an, und die Liste hat je Gruppe einen Filter, der nur deren Kunden zeigt. Eine nicht mehr benötigte Gruppe wird archiviert: Sie bleibt bei den Kunden, die sie haben, und wird keinem weiteren gegeben, bis **Zurückholen** sie wieder anbietet. Gruppen anlegen und ändern darf, wer Rechnungskunden verwalten darf.
 
 **Weitere Adressen.** Der Datensatz eines Kunden nennt unter **Weitere Adressen** die Orte, die Sie neben seiner Rechnungsanschrift führen, etwa ein Lager oder ein zweites Geschäft. Wählen Sie **Neue Adresse** und geben Sie den **Namen der Adresse**, den **Empfänger**, die Anschrift, das Land und bei Bedarf ein Telefon und eine Notiz an. Schalten Sie **Standard für Lieferungen** bei der Adresse ein, an die Waren gewöhnlich gehen: Ein Kunde hat höchstens einen Standard, und ein neuer ersetzt ihn. **Archivieren** behält eine Adresse im Datensatz, als **Archiviert** markiert; ein archivierter Standard lässt den Kunden ohne Standard, und **Zurückholen** bringt die Adresse zurück, ohne sie wieder zum Standard zu machen. Diese Adressen ändern nie eine Rechnung: Sie nennt die Rechnungsanschrift des Kunden. Anlegen und ändern darf sie, wer Rechnungskunden verwalten darf.
@@ -3693,7 +3695,7 @@ Wenn ein Kunde, ein Lieferant oder eine Lehrkraft von Ihnen ein Unternehmen ist,
 - Ein vertippter, benutzter, abgelaufener oder widerrufener Code wird mit denselben Worten abgelehnt. Eine erneute Anfrage nach einer verlorenen Antwort fragt nur einmal; nach einer Ablehnung nehmen Sie einen neuen Code.
 - Jede Seite beendet die Verknüpfung mit **Verknüpfung beenden**. Deren Angaben, das Schreiben aus dem Datensatz und die Liste des Gemieteten enden dann. Ihre Datensätze und Dokumente bleiben.
 
-**Siehe auch:** [Rechnungskunden](help:user.money.customers.billing) · [Kontozugang für einen Rechnungskunden](help:user.money.customers.access) · [Eine Rechnung eines verknüpften Unternehmens](help:user.money.purchases.linked)
+**Siehe auch:** [Rechnungskunden](help:user.money.customers.billing) · [Kontozugang für einen Rechnungskunden](help:user.money.customers.access) · [Eine Rechnung eines verknüpften Unternehmens](help:user.money.purchases.linked) · [Bestellungen mit verbundenen Betrieben](help:user.money.orders.linked)
 
 ### Eine Rechnung direkt an ein verknüpftes Unternehmen senden
 
@@ -4009,6 +4011,56 @@ Ihr Kunde bestellt mit den Nummern, die er selbst verwendet. Sie möchten Ihren 
 - Wer die Rechnungskunden sehen darf, sieht die Codes. Zum Hinzufügen und Ändern braucht es auch **Waren ein- und auslagern**. Ein Code, den Sie nicht mehr wollen, wird nicht gelöscht: Schalten Sie **Wird verwendet** aus, und er findet nichts mehr.
 
 **Siehe auch:** [Angebote](help:user.money.quotes) · [Kundenaufträge](help:user.money.orders) · [Waren getrennt von der Rechnung liefern](help:user.money.goods-delivery)
+
+### Bestellungen mit verbundenen Betrieben
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ihr Kunde oder Ihr Lieferant nutzt ebenfalls DesKilo, und Ihr Angebot, Ihr Auftrag oder Ihre Bestellung soll dort ankommen, ohne noch einmal eingegeben zu werden.
+
+Die beiden Betriebe sind gegenseitig verknüpft: Einer ist der Kunde, der andere der Lieferant (siehe [Mit einem verknüpften Unternehmen arbeiten](help:user.money.customers.link)). Beide haben **Bestellungen mit verbundenen Betrieben** unter [Funktionen](app:/features) eingeschaltet. Für ein Angebot oder einen Auftrag brauchen Sie das Recht **Rechnungen ausstellen & Zahlungen zuordnen**, für eine Bestellung das Recht **Lieferantenrechnungen erfassen**.
+
+<!-- image: user-money-orders-linked -->
+
+**Schritte**
+
+1. Senden Sie das Angebot, bestätigen Sie den Auftrag oder senden Sie die Bestellung wie immer. Die Seite hat dann eine Karte mit dem Namen des verbundenen Betriebs.
+2. Wählen Sie **An … in DesKilo senden**. Ist der Kunde oder Lieferant mit mehreren Betrieben verknüpft, gibt es für jeden eine Schaltfläche. Der andere Betrieb liest die Bedingungen: die Nummer, die Positionen mit Mengen und Nettopreisen und die Tage. Sonst liest er nichts von dem Dokument.
+3. Die Karte sagt, wo das Dokument steht: seit wann es wartet und in welcher Fassung, dass es angenommen wurde, dass es zurückgesendet wurde und warum, oder dass die Verknüpfung beendet ist.
+4. Hat das Dokument eine neue Fassung, wählen Sie **Neue Fassung senden**. Bis dahin hat der andere Betrieb die vorige.
+
+**Gut zu wissen**
+
+- **Wenn es angenommen ist.** Der andere Betrieb hat dann seinen eigenen Beleg. Aus einem angenommenen Angebot machen Sie Ihren Auftrag wie immer mit **Auftrag anlegen**.
+- **Wenn es zurückkommt.** Ein Angebot ändern Sie und senden zuerst seine neue Fassung. Ein Auftrag oder eine Bestellung kann mit **Erneut senden** auch unverändert noch einmal gehen.
+- **Nettobeträge.** Alle Beträge sind netto; Ihre eigene Umsatzsteuer steht in Ihrem eigenen Dokument. Eine Position, deren Summe sich nicht aus einem Preis in ganzen Cent ergibt, lässt sich nicht senden: Die App nennt die Position, und nichts wird gesendet.
+- **Endet die Verknüpfung,** bleiben die Dokumente beider Betriebe, wie sie sind. Was noch wartete, kann nicht mehr angenommen werden.
+
+**Siehe auch:** [Von verbundenen Betrieben gesendet](help:user.money.orders.received) · [Mit einem verknüpften Unternehmen arbeiten](help:user.money.customers.link) · [Angebote](help:user.money.quotes)
+
+### Von verbundenen Betrieben gesendet
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ein verbundener Lieferant hat Ihnen ein Angebot oder einen Auftrag gesendet, oder ein verbundener Kunde hat bei Ihnen bestellt. Sie lesen es, antworten, und Ihr eigener Beleg entsteht daraus.
+
+<!-- image: user-money-orders-received -->
+
+**Schritte**
+
+1. Öffnen Sie [Bestellungen](app:/money/purchase-orders) für das, was ein Lieferant gesendet hat, oder [Kundenaufträge](app:/money/orders) für das, was ein Kunde gesendet hat. Es steht über der Liste unter **Von verbundenen Betrieben gesendet**, mit der Nettosumme. Gehören Sie zu mehreren Betrieben, zählt **Wartet auf Sie** in Ich es zu dem, was in diesem Betrieb zu entscheiden ist.
+2. Tippen Sie darauf, um die Positionen, die Nettosumme und die Tage zu lesen. Wurde es mehr als einmal gesendet, sagt **Fassungen**, was jede Fassung geändert hat.
+3. Wählen Sie **Annehmen**. Ihr eigenes Dokument entsteht: aus einem Angebot Ihre Bestellung, die schon als **Gesendet** geführt wird; aus einem Auftrag der Entwurf einer Bestellung; aus einer Bestellung der Entwurf eines Auftrags.
+4. Oder wählen Sie bei einem Angebot **Um Änderung bitten**, sonst **Zurücksenden**, und schreiben Sie den Grund unter **Was sich ändern soll**. Der andere Betrieb liest ihn und kann eine neue Fassung senden.
+
+**Gut zu wissen**
+
+- **Wer antworten darf.** Wer den Beleg schreiben darf: mit dem Recht **Lieferantenrechnungen erfassen** auf das, was Lieferanten senden, mit **Rechnungen ausstellen & Zahlungen zuordnen** auf das, was Kunden senden. Andere sehen es nicht.
+- **Zu meinen Artikeln hinzufügen.** Eine Position eines Lieferanten, die noch keiner Ihrer Artikel ist, wird es mit **Zu meinen Artikeln hinzufügen**. Der Artikel steht nicht zum Verkauf: Geben Sie ihm einen Verkaufspreis und schalten Sie **Kann verkauft werden** ein, wenn Sie ihn verkaufen möchten. Nennt der Lieferant eine Artikelnummer, findet die nächste Bestellung den Artikel von selbst. Die Schaltfläche gibt es, solange **Lager: Artikel, Orte, Lieferungen, Bewegungen** eingeschaltet ist, für alle, die auch die Leistungen und das Lager verwalten dürfen, und nicht bei einer Leistung.
+- **Eine neue Fassung, während Sie lesen.** Die Seite zeigt sie und sagt es. Nichts ist beantwortet, bis Sie diese Fassung beantworten.
+- **In der Demo** wartet, mit dem Blick von **Inhaber**, ein zweimal gesendetes Angebot von Kessler Conseil bei den Bestellungen des Atelier du Marché.
+
+**Siehe auch:** [Bestellungen mit verbundenen Betrieben](help:user.money.orders.linked) · [Eine Lieferung erfassen](help:user.money.purchases.delivery) · [Eine Rechnung eines verknüpften Unternehmens](help:user.money.purchases.linked)
 
 ### Eine Zeile aus Ihren Leistungen wählen
 
@@ -5249,7 +5301,8 @@ Sie möchten eine einzelne Funktion ein- oder ausschalten.
 
 - Schalten Sie eine Funktion ein, erscheint jeder Teil von ihr: der Tab, die Schaltfläche, der Link. Schalten Sie sie aus, bleibt nichts davon übrig, nicht einmal ein gespeicherter Link.
 - Eine Funktion, die eine andere braucht, steht darunter mit **Benötigt** und sagt „Wartet auf die Funktion darüber“, solange die übergeordnete aus ist. Ihre eigene Wahl bleibt erhalten.
-- Eine Funktion einzuschalten kann auch einschalten, was sie braucht. Die App sagt es Ihnen.
+- Eine Funktion einzuschalten kann auch einschalten, was sie braucht, selbst wenn das an anderer Stelle der Liste steht. Eine einzige Frage nennt vorher alles, und ein Ja schaltet es ein.
+- Braucht eine Funktion, mit der Sie arbeiten, eine andere, die ausgeschaltet wurde, bietet eine Zeile auf dieser Seite an, diese einzuschalten oder auch die Funktion auszuschalten. Bis Sie wählen, arbeitet alles wie bisher.
 - Eine Funktion in **Alpha** fragt zuerst nach Ihrer Bestätigung: Sie kann sich ändern und hat bekannte Grenzen. Eine Funktion in **Beta** trägt ein kleines Zeichen und geht sofort an.
 - Um mehrere auf einmal einzuschalten, tippen Sie auf **Zusammen einschalten**, kreuzen sie an und tippen auf **Einschalten**. Alle gehen in einem Schritt an, mit dem, was sie brauchen, oder keine.
 - Was bereits geschehen ist, bleibt geschehen. Eine Rechnung, die bei eingeschalteter Funktion ausgestellt wurde, behält ihren Inhalt.
@@ -7867,7 +7920,33 @@ Die Umsatzsteuer jeder Rechnung entsteht an dem Tag, den das Gesetz Ihres Landes
 - Welche Option für Sie gilt, ist eine steuerliche Frage für Ihre Buchhaltung.
 - Eine Rechnung behält die Regel, die sie aufgedruckt hat: auf Zahlungseingänge ausgestellt, wartet sie auf das Geld; mit der Option für die Sollbesteuerung entsteht die Steuer bei Ausstellung, gleich was der Bereich später wählt.
 
-**Siehe auch:** [Die Umsatzsteuer-Voranmeldung vorbereiten](help:user.money.vat.declaration)
+**Siehe auch:** [Die Umsatzsteuer-Voranmeldung vorbereiten](help:user.money.vat.declaration) · [Waren und Dienstleistungen in Frankreich](help:user.money.vat.due-goods)
+
+### Waren und Dienstleistungen in Frankreich
+
+**Zielgruppe:** Inhaber
+
+Sie verkaufen in Frankreich Waren und Dienstleistungen und möchten wissen, in welchem Monat die Umsatzsteuer jeweils entsteht. Es sind zwei verschiedene Tage, auch wenn eine Rechnung beides enthält:
+
+- Waren: mit der Lieferung, auch wenn die Rechnung noch nicht bezahlt ist.
+- Dienstleistungen: mit der Zahlung. Ist ein Teil der Rechnung bezahlt, zählt er für die Dienstleistungen nach ihrem Anteil daran.
+- Eine Anzahlung: mit ihrer Zahlung, auch bei Waren.
+
+**Schritte**
+
+1. Öffnen Sie [Rechtliche Identität & E-Rechnung](app:/legal-identity). Behalten Sie bei **Entstehung der Umsatzsteuer** die Wahl **Dienstleistungen bei Zahlung, Waren bei Lieferung**. Wenn Sie zu den débits optiert haben, wählen Sie **Nach vereinbarten Entgelten (Soll)**: Waren und Dienstleistungen haben dann einen Tag, den der Rechnung.
+2. Berechnen Sie Waren und Dienstleistungen, wie Sie möchten, getrennt oder zusammen.
+3. Öffnen Sie die [Umsatzsteuer-Voranmeldung](app:/vat-declarations) und erstellen Sie die des Monats: Sie enthält die im Monat gelieferten Waren und das für Dienstleistungen erhaltene Geld.
+
+Ein Beispiel: Eine Rechnung vom Dezember enthält Waren für 600,00 € und Dienstleistungen für 600,00 €, jeweils mit 20 % Umsatzsteuer, und die Hälfte wird im Januar bezahlt. Im Dezember entstehen 100,00 € Umsatzsteuer für die Waren, im Januar 50,00 € für die Hälfte der Dienstleistungen. Die letzten 50,00 € folgen mit dem übrigen Geld.
+
+**Gut zu wissen**
+
+- Die Rechnung sagt es auf Französisch. Nur mit Dienstleistungen: „TVA acquittée sur les encaissements.“ Mit Waren und Dienstleistungen: „TVA sur les prestations de services acquittée sur les encaissements.“ Nur mit Waren sagt sie nichts über den Tag.
+- Eine Rechnung, die vor dieser Regel ausgestellt wurde, behält die Regel, die sie aufgedruckt hat. Eine Gutschrift folgt der Rechnung, die sie gutschreibt.
+- Die Regel folgt den amtlichen französischen Texten (CGI, Art. 269, 2). Eine Fachperson hat sie noch nicht bestätigt: Lassen Sie sie für Ihr Unternehmen von Ihrer Buchhaltung bestätigen.
+
+**Siehe auch:** [Wann die Umsatzsteuer entsteht](help:user.money.vat.due) · [Die Umsatzsteuer-Voranmeldung vorbereiten](help:user.money.vat.declaration)
 
 ### Steuerkonto
 
@@ -10129,7 +10208,7 @@ Sie möchten das Ganze überblicken, bevor Sie etwas auswählen. DesKilo glieder
 **Gut zu wissen**
 
 - Ein neuer Space startet mit einer sinnvollen Auswahl eingeschalteter Funktionen; Sie müssen nicht über jede einzeln entscheiden. Eine Funktion auszuschalten stoppt nur neue Vorgänge und löscht nichts.
-- Braucht eine Funktion eine andere, schaltet sie diese mit ein, und der Bildschirm nennt, was dazugekommen ist. Siehe [Ein Funktionsschalter](help:user.features.switch).
+- Braucht eine Funktion eine andere, schaltet sie diese mit ein, nach einer Frage, die alles nennt, was angeht. Siehe [Ein Funktionsschalter](help:user.features.switch).
 - Funktionen mit dem Vermerk Alpha fragen beim Einschalten nach Ihrer Zustimmung. Funktionen in der Beta tragen ein kleines Zeichen und fragen nicht.
 
 **Siehe auch:** [Funktionen ein- und ausschalten](help:user.features.processes)
@@ -10528,7 +10607,7 @@ Alles andere gehört zur Plattform und ist aus: Kiosk und Badges, mehrere Stando
 
 Sie möchten etwas einschalten und sicher sein, dass es funktioniert, oder etwas ausschalten, ohne zu zerstören, was daran hängt.
 
-Viele Funktionen hängen unter einer anderen. **Online-Zahlungen** braucht **Finanzen-Tab**; **Mahnwesen** braucht **Rechnungen**; **Automatische Zahlungserinnerungen** braucht **Mahnwesen**; **USt-Voranmeldungen** braucht **USt-Verwaltung**, die wiederum **Rechnungen** braucht. In der Liste **Schalter** zeigt eine Funktion, die eine andere braucht, **Benötigt** gefolgt vom Namen ihrer übergeordneten Funktion.
+Viele Funktionen hängen unter einer anderen. **Online-Zahlungen** braucht **Finanzen-Tab**; **Mahnwesen** braucht **Rechnungen**; **Automatische Zahlungserinnerungen** braucht **Mahnwesen**; **USt-Voranmeldungen** braucht **USt-Verwaltung**, die wiederum **Rechnungen** braucht. In der Liste **Schalter** zeigt eine Funktion, die eine andere braucht, **Benötigt** gefolgt von den Namen dessen, was sie braucht.
 
 *Was die App tut*
 
@@ -10756,6 +10835,7 @@ Nehmen Sie dann eine Lieferung an, bewegen Sie Ware auf ein Regal und entnehmen 
 - Ein Unternehmen, das das Lager eingeschaltet hat, aber noch keinen Ort und keinen Artikel besitzt, sieht auf der Lagerseite **Ersten Ort hinzufügen** und **Ersten Artikel hinzufügen**.
 - Das Ausschalten einer Funktion löscht nichts: Was erfasst wurde, bleibt und ist wieder lesbar.
 - Probieren Sie es zuerst in der Demo aus, wo der Laden schon ein Lager führt. Siehe [Ausschalten löscht nichts](help:setup.features.off).
+- **Bestellungen mit verbundenen Betrieben.** Ist ein Kunde oder Lieferant ein verbundener Betrieb, gehen Angebote und Bestellungen hin und her, ohne zweimal eingegeben zu werden. Beide Betriebe schalten **Bestellungen mit verbundenen Betrieben** ein. Der Verkäufer braucht außerdem **Kundenaufträge**, für Angebote auch **Kundenangebote**; der Käufer **Einkäufe** und **Bei Lieferanten bestellen**. Antworten darf, wer den Beleg schreiben darf. Siehe [Bestellungen mit verbundenen Betrieben](help:user.money.orders.linked).
 
 **Siehe auch:** [Die Reihenfolge beim Einschalten](help:setup.features.order) · [Funktionen, die andere brauchen](help:setup.features.dependencies)
 
@@ -10966,6 +11046,7 @@ Sie möchten einen Ort, der für die wichtigsten Funktionen sagt, was Mitglieder
 | **USt-Verwaltung** | Umsatzsteuersätze und Auswahllisten (Beta). | **Rechnungen**, Umsatzsteuerregelung | Abrechnungsadministrator:in |
 | **USt-Voranmeldungen** | Die periodische Erklärung. | **USt-Verwaltung** | Abrechnungsadministrator:in |
 | **USt-Gruppen**, **USt-Satzversionen**, **USt nach Kunde** | Feinere Umsatzsteuerbehandlung. | **USt-Verwaltung** | Abrechnungsadministrator:in |
+| **Bestellungen mit verbundenen Betrieben** | Ein Angebot oder eine Bestellung geht an einen verbundenen Betrieb, der annimmt und seinen eigenen Beleg hat (Beta). | **Kundenaufträge** beim Verkäufer, **Bei Lieferanten bestellen** beim Käufer, eine Verknüpfung der beiden | Inhaber |
 
 *Dokumente und Informationen, Betrieb, Integrationen*
 
@@ -12207,7 +12288,7 @@ Sie möchten wissen, auf welche Ihrer Fehler die App hinweist und wo sie es tut,
 
 | Schutz | Was er erkennt | Wo Sie es sehen |
 |---|---|---|
-| Eine Funktion, die eine andere braucht | Eine Funktion kann ohne die, die sie braucht, nicht arbeiten. Wer eine Funktion einschaltet, schaltet ihre übergeordnete ein und erfährt, was dazugekommen ist. Wer eine übergeordnete ausschaltet, hält die untergeordneten zurück und behält deren eigene Wahl. | **Funktionen**: der Schaltablauf mit Vorschau, **Benötigt** und **Wartet auf die Funktion darüber** |
+| Eine Funktion, die eine andere braucht | Eine Funktion kann ohne die, die sie braucht, nicht arbeiten. Wer eine Funktion einschaltet, schaltet ein, was sie braucht, nach einer Frage, die alles nennt. Wer eine übergeordnete ausschaltet, hält die untergeordneten zurück und behält deren eigene Wahl. | **Funktionen**: der Schaltablauf mit Vorschau, **Benötigt** und **Wartet auf die Funktion darüber** |
 | Ein zurückgehaltener Prozess | Eine Funktion, die an ist, aber auf etwas wartet, das aus ist. | **Funktionen**, Ansicht **Prozesse**: der Zustand **Braucht Aufmerksamkeit** und sein Filter-Chip |
 | Die Bereitschaftsliste | Eine Zeile pro Bereich des Space, mit Zustand, Verantwortlichem und Ort der Einstellung. Bereiche: **Öffnungstage, Zeitzone und Währung**, **Buchbare Plätze im Grundriss**, **Mitgliedschaftsmodelle und Tarife**, **Die ersten Mitglieder einladen**, **Wie Mitglieder bezahlen**, **Rollen und wer Anfragen bestätigt**, **Export und Wiederherstellung**, **Was Mitglieder dürfen**, **Angaben, die Ihre Funktionen brauchen (Identität, Bank, Plattformen)**, **Eine erste Buchung** und, wenn es zutrifft, **Rechtliche Identität und Adresse des Space** (nur bei eingeschalteten **Rechnungen**), **Server und Datenbankversion** sowie **Assistentenzugang (optional)** (Letzterer nur bei eingeschalteter MCP-Schnittstelle). | **Einrichtung dieses Workspace**, oben in [Workspace](app:/workspace-settings?section=business) |
 | Die Zeile, die eine erste Buchung verhindert | Die Bereiche, die die Liste als **Nötig für eine erste Buchung** markiert: eine Zeitzone, eine Währung, einen Öffnungstag, einen Platz, Mitglieder mit **Buchen und Reservierungen nutzen** (ein neuer Space gewährt ihnen nichts) und, wenn eine Validierungsregel gleich welcher Art mehr Validierer verlangt, als es gibt, diese Validierer. Der Rest ist optional und lässt sich mit **Später** beiseitelegen. | **Bevor hier jemand buchen kann**, auf der Karte „Erste Schritte“ in [Reservieren](app:/reserve) |

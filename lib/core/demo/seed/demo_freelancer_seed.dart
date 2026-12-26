@@ -5,7 +5,8 @@
 // places: the features of a new space with the kind's reviewed profile applied
 // on top, as the kind sheet applies it. It sells to four customers who need no
 // account (a business with no VAT number, a person, a business that is also a
-// practice of the Demo, and the Demo's reference business), keeps one quote the customer accepted, two invoices
+// practice of the Demo, and the Demo's reference business), keeps one quote the customer accepted and one for the
+// reference business that waits for an answer (3,500.00 net, then 3,114.00), two invoices
 // beside the one the journey issues from that quote, and owes a printer. Its project, a website, was ordered at a fixed
 // price that is invoiced and paid (A4, EUR 1,800.00), and the printer's bill follows a purchase order of that project.
 //
@@ -161,6 +162,8 @@ Map<String, bool> _flags() {
     // its project is sold and supplied by orders
     WorkspaceFeature.salesOrders.dbKey: true,
     WorkspaceFeature.purchaseOrders.dbKey: true,
+    // what it sells to a linked business goes straight there
+    WorkspaceFeature.interWorkspaceOrders.dbKey: true,
   };
 }
 
@@ -235,6 +238,26 @@ const _lesson = StandaloneLine(
   unEceCode: 'HUR',
   unitPrice: '90',
 );
+
+/// The mats Kessler Conseil offers the Atelier, at [price] each: the same line in both revisions of the quote.
+StandaloneLine _mats(String price) => StandaloneLine(
+  lineId: 'kessler-line-mats',
+  description: 'Yoga mat',
+  quantity: '100',
+  unitCode: 'piece',
+  unitLabel: 'pc',
+  unEceCode: 'C62',
+  unitPrice: price,
+);
+const _straps = StandaloneLine(
+  lineId: 'kessler-line-straps',
+  description: 'Carrying strap',
+  quantity: '48',
+  unitCode: 'piece',
+  unitLabel: 'pc',
+  unEceCode: 'C62',
+  unitPrice: '5.50',
+);
 const _training = StandaloneLine(
   description: 'Training day',
   quantity: '1',
@@ -275,6 +298,15 @@ FakeCustomerQuoteRepository seedFreelancerQuotes(
       demoFreelancerSpaceId,
       0,
       decidedOn: addCalendarDays(today, -4),
+    )
+    // the mats for the Atelier, sent a second time with fewer euros and the straps
+    ..seedSent(
+      demoFreelancerSpaceId,
+      subjectId: _atelierCustomerId,
+      lines: [_mats('35')],
+      extras: (notes: '', amendments: [[_mats('28.50'), _straps]]),
+      issuedOn: addCalendarDays(today, -3),
+      validUntil: addCalendarDays(today, 27),
     );
 }
 
@@ -486,7 +518,7 @@ Future<void> seedFreelancerEngagement(
   FakeServiceFulfilmentRepository engagements,
   FakeCustomerQuoteRepository quotes,
 ) async {
-  final quote = (await quotes.quotes(demoFreelancerSpaceId)).single;
+  final quote = await quotes.quote(demoFreelancerSpaceId, quotes.seededId(demoFreelancerSpaceId, 0));
   final training = quote.revisions.last.lines.firstWhere((l) => l.description == _training.description);
   final opened = await engagements.openFromLine(
     demoFreelancerSpaceId,

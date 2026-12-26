@@ -3814,6 +3814,8 @@ Choisissez **Ajouter un client** et indiquez une société ou un nom, l'adresse 
 
 Un client ajouté par erreur n'est jamais supprimé : ouvrez-le et choisissez **Archiver**. Après une question, il est marqué **Archivé** et n'est plus proposé pour un nouveau devis, une nouvelle prestation ou une nouvelle facture ; les documents déjà faits le nomment toujours, et **Reprendre** le propose de nouveau. Un membre qui a choisi une identité de facturation apparaît dans la même liste, marqué **Membre** ; son identité de facturation se modifie avec le membre, elle ne s'archive pas ici. Qui peut seulement lire les clients ouvre chacun et en lit tous les champs.
 
+**Un client devient membre.** Ouvrez le client et choisissez **En faire un membre** (il vous faut le droit de gérer les clients et celui de gérer les membres) : il apparaît parmi les membres, et son numéro, ses factures, ses cartes et ses réservations restent. Si quelqu’un a accès à ses factures, la page demande si cet accès reste ou prend fin ; il n’est pas possible d’y revenir en arrière.
+
 **Groupes de clients.** Classez vos clients dans vos propres groupes : ouvrez **Paramètres**, puis **Données de référence**, puis **Groupes de clients**, touchez **Nouveau groupe** et donnez un **Code** (20 caractères au plus, jamais deux fois le même) et un **Nom**. Dès qu’un groupe existe, la fiche d’un client propose **Groupe de clients**, et la liste a une pastille par groupe qui ne garde que ses clients. Un groupe devenu inutile s’archive : il reste sur les clients qui l’ont et n’est donné à aucun autre, jusqu’à ce que **Reprendre** le propose de nouveau. Créer et modifier des groupes demande le droit de gérer les clients facturés.
 
 **Autres adresses.** La fiche d’un client présente, sous **Autres adresses**, les lieux que vous gardez en plus de son adresse de facturation, comme un entrepôt ou une seconde boutique. Choisissez **Nouvelle adresse** et indiquez le **Nom de l’adresse**, le **Destinataire**, l’adresse postale, le pays et, si besoin, un téléphone et une note. Activez **Par défaut pour la livraison** sur celle où vont d’ordinaire les marchandises : un client a au plus une adresse par défaut, et une nouvelle la remplace. **Archiver** garde l’adresse dans la fiche, marquée **Archivé** ; une adresse par défaut archivée laisse le client sans aucune, et **Reprendre** la ramène sans la remettre par défaut. Ces adresses ne changent jamais une facture : elle nomme l’adresse de facturation du client. Les ajouter et les modifier demande le droit de gérer les clients facturés.
@@ -3860,7 +3862,7 @@ Lorsqu’un client, un fournisseur ou un enseignant est une entreprise qui utili
 - Un code mal saisi, utilisé, expiré ou révoqué est refusé avec les mêmes mots. Redemander après une réponse perdue ne demande qu’une fois ; après un refus, utilisez un nouveau code.
 - Chaque partie met fin au lien avec **Mettre fin au lien**. Ses données, les messages depuis la fiche et la liste de ce qui est loué s’arrêtent alors. Vos fiches et vos documents restent.
 
-**Voir aussi:** [Clients facturés](#clients-facturés) · [Accès par compte d'un client facturé](#accès-par-compte-dun-client-facturé) · [Une facture d’une entreprise liée](#une-facture-dune-entreprise-liée)
+**Voir aussi:** [Clients facturés](#clients-facturés) · [Accès par compte d'un client facturé](#accès-par-compte-dun-client-facturé) · [Une facture d’une entreprise liée](#une-facture-dune-entreprise-liée) · [Commandes avec des entreprises liées](#commandes-avec-des-entreprises-liées)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Envoyer une facture directement à une entreprise liée
@@ -4187,6 +4189,58 @@ Votre client commande avec les numéros qu’il utilise lui-même. Vous voulez r
 - Qui peut voir les clients facturés voit les codes. Pour en ajouter ou en modifier, il faut aussi **Entrer et sortir des marchandises du stock**. Un code dont vous ne voulez plus n’est pas supprimé : désactivez **Utilisé**, et il ne trouve plus rien.
 
 **Voir aussi:** [Devis](#devis) · [Commandes clients](#commandes-clients) · [Livrer les marchandises à part de la facture](#livrer-les-marchandises-à-part-de-la-facture)
+
+<!-- anchor: user.money.orders.linked -->
+### Commandes avec des entreprises liées
+
+**Public:** Administrateur·rice · Propriétaire
+
+Votre client ou votre fournisseur utilise aussi DesKilo, et votre devis ou votre commande doit y arriver sans être saisi une deuxième fois.
+
+Les deux entreprises sont liées dans les deux sens : l’une est le client, l’autre le fournisseur (voir [Travailler avec une entreprise liée](#travailler-avec-une-entreprise-liée)). Toutes deux ont activé **Commandes avec des entreprises liées** dans [Fonctionnalités](https://fdittgen-png.github.io/deskilo/#/features). Pour un devis ou une commande client, il vous faut le droit **Émettre les factures et rapprocher les paiements** ; pour un bon de commande, le droit **Saisir les factures fournisseur**.
+
+<!-- image: user-money-orders-linked -->
+
+**Étapes**
+
+1. Envoyez le devis, confirmez la commande client ou envoyez le bon de commande comme toujours. Sa page porte alors une carte au nom de l’entreprise liée.
+2. Choisissez **Envoyer à … dans DesKilo**. Si le client ou le fournisseur est lié à plusieurs entreprises, il y a un bouton pour chacune. L’autre entreprise lit les conditions : le numéro, les lignes avec leurs quantités et leurs prix hors taxes, et les dates. Elle ne lit rien d’autre du document.
+3. La carte dit où en est le document : depuis quand il attend et dans quelle version, qu’il a été accepté, qu’il a été renvoyé et pourquoi, ou que le lien a pris fin.
+4. Quand le document a une nouvelle version, choisissez **Envoyer la nouvelle version**. Jusque-là, l’autre entreprise a la version précédente.
+
+**Bon à savoir**
+
+- **Une fois accepté.** L’autre entreprise a alors sa propre commande. À partir d’un devis accepté, vous créez votre commande client avec **Créer la commande**, comme toujours.
+- **S’il est renvoyé.** Modifiez d’abord le devis et envoyez sa nouvelle version. Une commande peut aussi repartir telle quelle, avec **Envoyer à nouveau**.
+- **Montants hors taxes.** Tous les montants sont hors taxes ; votre propre TVA figure dans votre propre document. Une ligne dont le total ne vient pas d’un prix en centimes entiers ne peut pas être envoyée : l’app nomme la ligne, et rien n’est envoyé.
+- **Quand le lien prend fin,** les documents des deux entreprises restent tels quels. Ce qui attendait encore ne peut plus être accepté.
+
+**Voir aussi:** [Envoyé par des entreprises liées](#envoyé-par-des-entreprises-liées) · [Travailler avec une entreprise liée](#travailler-avec-une-entreprise-liée) · [Devis](#devis)
+
+<!-- anchor: user.money.orders.received -->
+### Envoyé par des entreprises liées
+
+**Public:** Administrateur·rice · Propriétaire
+
+Un fournisseur lié vous a envoyé un devis ou une commande, ou un client lié a commandé chez vous. Vous lisez, vous répondez, et votre propre commande est créée à partir de là.
+
+<!-- image: user-money-orders-received -->
+
+**Étapes**
+
+1. Ouvrez [Bons de commande](https://fdittgen-png.github.io/deskilo/#/money/purchase-orders) pour ce qu’un fournisseur a envoyé, ou [Commandes clients](https://fdittgen-png.github.io/deskilo/#/money/orders) pour ce qu’un client a envoyé. Cela figure au-dessus de la liste, sous **Envoyé par des entreprises liées**, avec le total hors taxes. Si vous faites partie de plusieurs entreprises, **Vous attend** dans Moi le compte parmi ce qui est à décider dans celle-ci.
+2. Touchez-le pour lire les lignes, le total hors taxes et les dates. S’il a été envoyé plus d’une fois, **Versions envoyées** dit ce que chaque version a changé.
+3. Choisissez **Accepter**. Votre propre document est créé : à partir d’un devis, votre bon de commande, déjà marqué **Envoyée** ; à partir d’une commande client, le brouillon d’un bon de commande ; à partir d’un bon de commande, le brouillon d’une commande client.
+4. Ou choisissez **Demander une modification** pour un devis, **Renvoyer** pour une commande, et écrivez le motif sous **Ce qui doit changer**. L’autre entreprise le lit et peut envoyer une nouvelle version.
+
+**Bon à savoir**
+
+- **Qui peut répondre.** Qui peut écrire la commande : avec le droit **Saisir les factures fournisseur**, à ce que les fournisseurs envoient ; avec **Émettre les factures et rapprocher les paiements**, à ce que les clients envoient. Les autres ne le voient pas.
+- **Ajouter à mes articles.** Une ligne d’un fournisseur qui n’est pas encore un de vos articles le devient avec **Ajouter à mes articles**. L’article n’est pas en vente : donnez-lui un prix de vente et activez **Peut être vendu** quand vous voulez le vendre. Si le fournisseur donne un code article, la prochaine commande trouve l’article d’elle-même. Le bouton est là tant que **Stock : articles, emplacements, livraisons, mouvements** est activé, pour qui peut aussi gérer les services et le stock, et pas sur la ligne d’une prestation.
+- **Une nouvelle version pendant votre lecture.** La page l’affiche et le dit. Rien n’est répondu tant que vous n’avez pas répondu à cette version.
+- **Dans la démo,** avec le regard **Le propriétaire**, un devis de Kessler Conseil envoyé deux fois attend dans les bons de commande de l’Atelier du Marché.
+
+**Voir aussi:** [Commandes avec des entreprises liées](#commandes-avec-des-entreprises-liées) · [Enregistrer une livraison](#enregistrer-une-livraison) · [Une facture d’une entreprise liée](#une-facture-dune-entreprise-liée)
 
 <!-- anchor: user.money.lines.service -->
 ### Choisir une ligne parmi vos services
@@ -5504,7 +5558,8 @@ Vous voulez activer ou désactiver une seule fonctionnalité.
 
 - Activez une fonctionnalité et toutes ses parties apparaissent : l'onglet, le bouton, le lien. Désactivez-la et il n'en reste rien, pas même un lien enregistré.
 - Une fonctionnalité qui en nécessite une autre se place sous elle avec **Nécessite** et indique **En attente de la fonction au-dessus** tant que la fonctionnalité parente est désactivée. Son propre choix est conservé.
-- Activer une fonctionnalité peut aussi activer ce dont elle a besoin. L'application vous le dit.
+- Activer une fonctionnalité peut aussi activer ce dont elle a besoin, même ailleurs dans la liste. Une seule question nomme d'abord le tout, et un oui l'active.
+- Si une fonctionnalité que vous utilisez en nécessite une autre qui a été désactivée, une ligne de cette page propose de l'activer ou de désactiver aussi la fonctionnalité. Tant que vous n'avez pas choisi, tout fonctionne comme avant.
 - Une fonctionnalité en **Alpha** vous demande d’abord de confirmer : elle peut changer et a des limites connues. Une fonctionnalité **Bêta** porte une petite marque et s’active aussitôt.
 - Pour en activer plusieurs d’un coup, touchez **Activer ensemble**, cochez-les et touchez **Activer**. Toutes s’activent en une étape, avec ce dont elles ont besoin, ou aucune.
 - Ce qui est déjà fait reste fait. Une facture émise pendant qu'une fonctionnalité était activée garde son contenu.
@@ -8259,11 +8314,38 @@ La TVA de chaque facture devient exigible le jour que fixe la loi de votre pays 
 
 - La règle légale pour les prestations de services : les encaissements en France ; le mois où la prestation est exécutée en Allemagne et en Espagne, les acomptes à leur encaissement ; la facture ou le paiement, au premier des deux, en Italie, au Royaume-Uni et au Canada ; la facture en Suisse.
 - Sur les encaissements, une facture payée en plusieurs fois tombe dans autant de périodes que de paiements. Un avoir compte à son émission (sur les encaissements, à son remboursement), jamais dans la période de la facture qu'il corrige.
-- Le choix est imprimé sur chaque facture — l'option pour les débits avec la mention légale — et pilote à l'identique la [déclaration de TVA](#préparer-la-déclaration-de-tva), le rapport de TVA et les exports FEC et DATEV. Un espace français qui n'avait jamais choisi suit les encaissements, et son propriétaire en est averti une fois.
+- Le choix est imprimé sur chaque facture — l'option pour les débits avec la mention légale — et pilote à l'identique la [déclaration de TVA](#préparer-la-déclaration-de-tva), le rapport de TVA et les exports FEC et DATEV. Un espace français qui n'avait jamais choisi suit les encaissements pour les services et les livraisons pour les biens, et son propriétaire en est averti une fois.
 - L'option qui vous concerne est une question fiscale pour votre comptable.
 - Une facture garde la règle qu'elle a imprimée : émise sur les encaissements, elle attend le paiement ; portant l'option pour les débits, elle est exigible dès son émission, quel que soit le choix ultérieur de l'espace.
 
-**Voir aussi:** [Préparer la déclaration de TVA](#préparer-la-déclaration-de-tva)
+**Voir aussi:** [Préparer la déclaration de TVA](#préparer-la-déclaration-de-tva) · [Biens et services en France](#biens-et-services-en-france)
+
+<!-- anchor: user.money.vat.due-goods -->
+### Biens et services en France
+
+**Public:** Propriétaire
+
+Vous vendez des biens et des services en France et vous voulez savoir quel mois la TVA de chacun devient exigible. Ils suivent deux jours différents, même quand une facture contient les deux :
+
+- Les biens : à leur livraison, même si la facture n'est pas payée.
+- Les services : à leur encaissement. Le paiement d'une partie de la facture compte pour les services selon leur part dans celle-ci.
+- Un acompte : à son encaissement, même pour des biens.
+
+**Étapes**
+
+1. Ouvrez [Identité légale et facturation électronique](https://fdittgen-png.github.io/deskilo/#/legal-identity). Dans **Exigibilité de la TVA**, gardez **Services à l'encaissement, biens à la livraison**. Si vous avez opté pour les débits, choisissez **Sur les débits (à la facture)** : biens et services ont alors un seul jour, celui de la facture.
+2. Facturez les biens et les services comme vous le souhaitez, séparément ou ensemble.
+3. Ouvrez [Déclaration de TVA](https://fdittgen-png.github.io/deskilo/#/vat-declarations) et préparez celle du mois : elle contient les biens livrés dans le mois et l'argent reçu pour les services.
+
+Par exemple, une facture de décembre contient 600,00 € de biens et 600,00 € de services, TVA de 20 % comprise, et la moitié est payée en janvier. La TVA due est de 100,00 € en décembre, pour les biens, et de 50,00 € en janvier, pour la moitié des services. Les derniers 50,00 € suivent avec le reste de l'argent.
+
+**Bon à savoir**
+
+- La facture le dit. Avec des services seulement : « TVA acquittée sur les encaissements. » Avec des biens et des services : « TVA sur les prestations de services acquittée sur les encaissements. » Avec des biens seulement, elle ne dit rien du jour.
+- Une facture émise avant cette règle garde celle qu'elle a imprimée. Un avoir suit la facture qu'il crédite.
+- La règle suit les textes officiels (CGI, art. 269, 2). Aucun professionnel ne l'a encore confirmée : faites-la confirmer par votre comptable pour votre entreprise.
+
+**Voir aussi:** [Exigibilité de la TVA](#exigibilité-de-la-tva) · [Préparer la déclaration de TVA](#préparer-la-déclaration-de-tva)
 
 <!-- anchor: user.money.vat.account -->
 ### Compte de TVA

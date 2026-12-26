@@ -9,6 +9,7 @@ import '../../plan/domain/level.dart';
 import '../../plan/domain/seat.dart';
 import 'workspace.dart';
 import 'workspace_branding.dart';
+import 'workspace_feature.dart';
 import 'workspace_xml_configuration.dart';
 import 'workspace_xml_model.dart';
 

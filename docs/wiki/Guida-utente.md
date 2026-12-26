@@ -3814,6 +3814,8 @@ Scegliere **Aggiungere un cliente** e indicare un'azienda o un nome, l'indirizzo
 
 Un cliente aggiunto per errore non viene mai cancellato: aprirlo e scegliere **Archivia**. Dopo una domanda è segnato come **Archiviato** e non viene più proposto per un nuovo preventivo, servizio o fattura; i documenti già fatti continuano a nominarlo, e **Ripristina** lo propone di nuovo. Un membro che ha scelto un'identità di fatturazione compare nello stesso elenco, segnato come **Membro**; la sua identità di fatturazione si modifica con il membro, non si archivia qui. Chi può solo leggere i clienti apre ognuno e ne legge tutti i campi.
 
+**Un cliente diventa membro.** Apra il cliente e scelga **Rendi membro** (servono il diritto di gestire i clienti e quello di gestire i membri): compare tra i membri, e numero, fatture, carnet e prenotazioni restano. Se qualcuno ha accesso alle sue fatture, la pagina chiede se questo accesso resta o termina; il passo non si può annullare lì.
+
 **Gruppi di clienti.** Si possono ordinare i clienti in gruppi propri: aprire **Impostazioni**, poi **Dati anagrafici**, poi **Gruppi di clienti**, toccare **Nuovo gruppo** e indicare un **Codice** (al massimo 20 caratteri, mai due uguali) e un **Nome**. Appena esiste un gruppo, la scheda di un cliente propone **Gruppo di clienti**, e l’elenco ha un filtro per gruppo che mostra solo i suoi clienti. Un gruppo che non serve più si archivia: resta sui clienti che lo hanno e non viene dato a nessun altro, finché **Ripristina** non lo propone di nuovo. Creare e modificare i gruppi richiede il diritto di gestire i clienti fatturati.
 
 **Altri indirizzi.** La scheda di un cliente elenca, sotto **Altri indirizzi**, i luoghi tenuti oltre all’indirizzo di fatturazione, come un magazzino o un secondo negozio. Scegliere **Nuovo indirizzo** e indicare il **Nome dell’indirizzo**, il **Destinatario**, l’indirizzo postale, il paese e, se serve, un telefono e una nota. Attivare **Predefinito per la consegna** su quello dove vanno di solito le merci: un cliente ha al massimo un indirizzo predefinito, e uno nuovo lo sostituisce. **Archivia** tiene l’indirizzo nella scheda, segnato come **Archiviato**; un predefinito archiviato lascia il cliente senza alcuno, e **Ripristina** lo riporta senza renderlo di nuovo predefinito. Questi indirizzi non cambiano mai una fattura: essa nomina l’indirizzo di fatturazione del cliente. Aggiungerli e modificarli richiede il diritto di gestire i clienti fatturati.
@@ -3860,7 +3862,7 @@ Quando un Suo cliente, fornitore o insegnante è un’azienda che usa anch’ess
 - Un codice errato, usato, scaduto o revocato è rifiutato con le stesse parole. Chiedere di nuovo dopo una risposta persa chiede una volta sola; dopo un rifiuto usi un codice nuovo.
 - Ciascuna parte termina il collegamento con **Termina il collegamento**. Cessano allora i suoi dati, i messaggi dalla scheda e l’elenco di ciò che si noleggia. Le Sue schede e i Suoi documenti restano.
 
-**Vedere anche:** [Clienti fatturati](#clienti-fatturati) · [Accesso con account per un cliente fatturato](#accesso-con-account-per-un-cliente-fatturato) · [Una fattura di un’azienda collegata](#una-fattura-di-unazienda-collegata)
+**Vedere anche:** [Clienti fatturati](#clienti-fatturati) · [Accesso con account per un cliente fatturato](#accesso-con-account-per-un-cliente-fatturato) · [Una fattura di un’azienda collegata](#una-fattura-di-unazienda-collegata) · [Ordini con aziende collegate](#ordini-con-aziende-collegate)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Inviare una fattura direttamente a un’azienda collegata
@@ -4187,6 +4189,58 @@ Il Suo cliente ordina con i numeri che usa lui stesso. Lei vuole trovare il Suo 
 - Chi può vedere i clienti fatturati vede i codici. Per aggiungerli e modificarli serve anche **Movimentare la merce in entrata e in uscita**. Un codice che non vuole più non viene eliminato: disattivi **In uso**, e non trova più nulla.
 
 **Vedi anche:** [Preventivi](#preventivi) · [Ordini clienti](#ordini-clienti) · [Consegnare le merci a parte dalla fattura](#consegnare-le-merci-a-parte-dalla-fattura)
+
+<!-- anchor: user.money.orders.linked -->
+### Ordini con aziende collegate
+
+**Destinatari:** Amministratore · Proprietario
+
+Anche il Suo cliente o il Suo fornitore usa DesKilo, e il Suo preventivo o il Suo ordine deve arrivare lì senza essere scritto una seconda volta.
+
+Le due aziende sono collegate in entrambe le direzioni: una è il cliente, l’altra il fornitore (veda [Lavorare con un’azienda collegata](#lavorare-con-unazienda-collegata)). Entrambe hanno attivato **Ordini con aziende collegate** in [Funzionalità](https://fdittgen-png.github.io/deskilo/#/features). Per un preventivo o un ordine di vendita Le serve il diritto **Emettere fatture e riconciliare pagamenti**, per un ordine di acquisto il diritto **Registrare le fatture dei fornitori**.
+
+<!-- image: user-money-orders-linked -->
+
+**Passaggi**
+
+1. Invii il preventivo, confermi l’ordine di vendita o invii l’ordine di acquisto come sempre. La sua pagina ha allora una scheda con il nome dell’azienda collegata.
+2. Scelga **Invia a … in DesKilo**. Se il cliente o il fornitore è collegato a più aziende, c’è un pulsante per ciascuna. L’altra azienda legge le condizioni: il numero, le righe con quantità e prezzi netti, e le date. Non legge altro del documento.
+3. La scheda dice a che punto è il documento: da quando attende e in quale versione, che è stato accettato, che è stato rimandato indietro e perché, oppure che il collegamento è terminato.
+4. Quando il documento ha una nuova versione, scelga **Invia la nuova versione**. Fino ad allora l’altra azienda ha la versione precedente.
+
+**Da sapere**
+
+- **Quando è accettato.** L’altra azienda ha allora il proprio ordine. Da un preventivo accettato Lei crea il Suo ordine di vendita con **Creare l'ordine**, come sempre.
+- **Quando torna indietro.** Modifichi prima il preventivo e invii la nuova versione. Un ordine può anche ripartire così com’è, con **Invia di nuovo**.
+- **Importi netti.** Tutti gli importi sono netti; la Sua IVA compare nel Suo documento. Una riga il cui totale non deriva da un prezzo in centesimi interi non si può inviare: l’app indica la riga e non viene inviato nulla.
+- **Quando il collegamento termina,** i documenti delle due aziende restano come sono. Ciò che era ancora in attesa non si può più accettare.
+
+**Vedi anche:** [Inviato da aziende collegate](#inviato-da-aziende-collegate) · [Lavorare con un’azienda collegata](#lavorare-con-unazienda-collegata) · [Preventivi](#preventivi)
+
+<!-- anchor: user.money.orders.received -->
+### Inviato da aziende collegate
+
+**Destinatari:** Amministratore · Proprietario
+
+Un fornitore collegato Le ha inviato un preventivo o un ordine, oppure un cliente collegato ha ordinato da Lei. Lei legge, risponde, e da lì nasce il Suo ordine.
+
+<!-- image: user-money-orders-received -->
+
+**Passaggi**
+
+1. Apra [Ordini di acquisto](https://fdittgen-png.github.io/deskilo/#/money/purchase-orders) per ciò che ha inviato un fornitore, oppure [Ordini clienti](https://fdittgen-png.github.io/deskilo/#/money/orders) per ciò che ha inviato un cliente. Si trova sopra l’elenco, sotto **Inviato da aziende collegate**, con il totale netto. Se fa parte di più aziende, **La aspetta** in Io lo conta tra ciò che c’è da decidere in questa.
+2. Lo tocchi per leggere le righe, il totale netto e le date. Se è stato inviato più di una volta, **Versioni** dice che cosa ha cambiato ogni versione.
+3. Scelga **Accetta**. Nasce il Suo documento: da un preventivo il Suo ordine di acquisto, che risulta già **Inviato**; da un ordine di vendita la bozza di un ordine di acquisto; da un ordine di acquisto la bozza di un ordine di vendita.
+4. Oppure scelga **Chiedi una modifica** per un preventivo, **Rimanda indietro** per un ordine, e scriva il motivo sotto **Che cosa deve cambiare**. L’altra azienda lo legge e può inviare una nuova versione.
+
+**Da sapere**
+
+- **Chi può rispondere.** Chi può scrivere l’ordine: con il diritto **Registrare le fatture dei fornitori** a ciò che inviano i fornitori, con **Emettere fatture e riconciliare pagamenti** a ciò che inviano i clienti. Gli altri non lo vedono.
+- **Aggiungi ai miei articoli.** Una riga di un fornitore che non è ancora un Suo articolo lo diventa con **Aggiungi ai miei articoli**. L’articolo non è in vendita: gli dia un prezzo di vendita e attivi **Può essere venduto** quando vuole venderlo. Se il fornitore indica un codice articolo, il prossimo ordine trova l’articolo da solo. Il pulsante c’è finché **Magazzino: articoli, posizioni, consegne, movimenti** è attivo, per chi può anche gestire i servizi e il magazzino, e non sulla riga di un servizio.
+- **Una nuova versione mentre legge.** La pagina la mostra e lo dice. Nulla è risposto finché non risponde a quella versione.
+- **Nella demo,** con lo sguardo di **Proprietario**, un preventivo di Kessler Conseil inviato due volte attende tra gli ordini di acquisto dell’Atelier du Marché.
+
+**Vedi anche:** [Ordini con aziende collegate](#ordini-con-aziende-collegate) · [Registrare una consegna](#registrare-una-consegna) · [Una fattura di un’azienda collegata](#una-fattura-di-unazienda-collegata)
 
 <!-- anchor: user.money.lines.service -->
 ### Scegliere una riga tra i propri servizi
@@ -5504,7 +5558,8 @@ Vuole attivare o disattivare una singola funzionalità.
 
 - Attivi una funzionalità e ne compare ogni parte: la scheda, il pulsante, il link. La disattivi e non ne resta nulla, nemmeno un link salvato.
 - Una funzionalità che ne richiede un'altra sta sotto di essa con **Richiede** e indica *In attesa della funzione qui sopra* finché quella principale è disattivata. La sua scelta viene conservata.
-- Attivare una funzionalità può attivare anche ciò che le serve. L'app la avvisa.
+- Attivare una funzionalità può attivare anche ciò che le serve, anche se sta altrove nell'elenco. Una sola domanda nomina prima tutto, e un sì lo attiva.
+- Se una funzionalità con cui lavora ne richiede un'altra che è stata disattivata, una riga di questa pagina propone di attivarla o di disattivare anche la funzionalità. Finché non sceglie, tutto funziona come prima.
 - Una funzionalità in **Alfa** chiede prima una conferma: può cambiare e ha limiti noti. Una funzionalità **Beta** porta un piccolo segno e si attiva subito.
 - Per attivarne più di una in una volta, tocchi **Attiva insieme**, le spunti e tocchi **Attiva**. Si attivano tutte in un passo, con ciò di cui hanno bisogno, oppure nessuna.
 - Ciò che è già stato fatto resta com'è. Una fattura emessa mentre una funzionalità era attiva conserva ciò che riporta.
@@ -8263,7 +8318,34 @@ L'IVA di ogni fattura diventa esigibile il giorno che fissa la legge del suo Pae
 - Quale opzione si applichi a Lei è una questione fiscale per il Suo commercialista.
 - Una fattura conserva la regola che ha stampato: emessa per cassa, attende il pagamento; con l'opzione per l'emissione è esigibile all'emissione, qualunque cosa lo spazio scelga in seguito.
 
-**Vedi anche:** [Preparare la dichiarazione IVA](#preparare-la-dichiarazione-iva)
+**Vedi anche:** [Preparare la dichiarazione IVA](#preparare-la-dichiarazione-iva) · [Beni e servizi in Francia](#beni-e-servizi-in-francia)
+
+<!-- anchor: user.money.vat.due-goods -->
+### Beni e servizi in Francia
+
+**Destinatari:** Proprietario
+
+Lei vende beni e servizi in Francia e vuole sapere in quale mese diventa esigibile l'IVA di ciascuno. Seguono due giorni diversi, anche quando una fattura contiene entrambi:
+
+- I beni: alla loro consegna, anche se la fattura non è pagata.
+- I servizi: al loro incasso. Il pagamento di una parte della fattura conta per i servizi secondo la loro quota.
+- Un acconto: al suo incasso, anche per i beni.
+
+**Passaggi**
+
+1. Apra [Identità legale e fatturazione elettronica](https://fdittgen-png.github.io/deskilo/#/legal-identity). In **Esigibilità dell’IVA**, mantenga **Servizi all'incasso, beni alla consegna**. Se Lei ha optato per i débits, scelga **Alla fattura (criterio ordinario)**: beni e servizi hanno allora un solo giorno, quello della fattura.
+2. Fatturi beni e servizi come preferisce, separati o insieme.
+3. Apra [Dichiarazione IVA](https://fdittgen-png.github.io/deskilo/#/vat-declarations) e prepari quella del mese: contiene i beni consegnati nel mese e il denaro ricevuto per i servizi.
+
+Per esempio, una fattura di dicembre contiene 600,00 € di beni e 600,00 € di servizi, IVA del 20 % compresa, e la metà è pagata in gennaio. L'IVA dovuta è di 100,00 € in dicembre, per i beni, e di 50,00 € in gennaio, per la metà dei servizi. Gli ultimi 50,00 € seguono con il resto del denaro.
+
+**Da sapere**
+
+- La fattura lo dice in francese. Con soli servizi: «TVA acquittée sur les encaissements.» Con beni e servizi: «TVA sur les prestations de services acquittée sur les encaissements.» Con soli beni, non dice nulla del giorno.
+- Una fattura emessa prima di questa regola conserva quella che ha stampato. Una nota di credito segue la fattura che accredita.
+- La regola segue i testi ufficiali francesi (CGI, art. 269, 2). Nessun professionista l'ha ancora confermata: la faccia confermare dal Suo commercialista per la Sua impresa.
+
+**Vedi anche:** [Quando l'IVA diventa esigibile](#quando-liva-diventa-esigibile) · [Preparare la dichiarazione IVA](#preparare-la-dichiarazione-iva)
 
 <!-- anchor: user.money.vat.account -->
 ### Conto IVA

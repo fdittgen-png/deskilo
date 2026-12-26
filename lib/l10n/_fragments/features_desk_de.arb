@@ -9,5 +9,9 @@
   "featuresTogetherTitle": "Zusammen einschalten",
   "featuresTogetherIntro": "Kreuzen Sie die Funktionen an, die Sie möchten. Was sie brauchen, kommt mit.",
   "featuresTogetherNone": "Alle Funktionen, die dieser Betrieb nutzen kann, sind an.",
-  "featuresTogetherFind": "Funktion suchen"
+  "featuresTogetherFind": "Funktion suchen",
+  "featureSwitchOnTitle": "{feature} einschalten?",
+  "featureSwitchOnNeeds": "Gebraucht für {features}: {needs}. {count, plural, one{{count} Funktion wird eingeschaltet.} other{{count} Funktionen werden eingeschaltet.}}",
+  "featureNeedSwitchedOff": "Ausgeschaltet, aber gebraucht für {feature}: {needs}. Bis Sie wählen, arbeitet „{feature}“ wie bisher.",
+  "featureComesOnWith": "{feature}: geht mit {needs} an"
 }

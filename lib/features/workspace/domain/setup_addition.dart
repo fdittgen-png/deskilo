@@ -155,6 +155,7 @@ final List<SetupAddition> setupAdditions = [
       WorkspaceFeature.oneTimeCustomers,
       WorkspaceFeature.deliveryCharges,
       WorkspaceFeature.customerItemCodes,
+      WorkspaceFeature.interWorkspaceOrders,
     },
   ),
   const SetupAddition(

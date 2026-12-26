@@ -272,6 +272,29 @@ void main() {
     );
   });
 
+  testWidgets('an order made by accepting what the linked supplier proposed says so', (tester) async {
+    final (orders, app) = await _app({WorkspacePermission.managePurchases});
+    final seeded = orders.orders.single;
+    orders.orders[0] = PurchaseOrder.fromJson({
+      'id': seeded.id,
+      'reference': seeded.reference,
+      'supplier_id': seeded.supplierId,
+      'supplier_name': seeded.supplierName,
+      'state': 'sent',
+      'sent_via': 'linked',
+      'currency': 'EUR',
+      'revision': 2,
+      'lines': [
+        {'line_no': 1, 'description': 'Paper towels', 'quantity': 12, 'unit_price_cents': 150},
+      ],
+    });
+    await tester.pumpWidget(app);
+    await _settle(tester);
+    await openOrder(tester, '2026-0001');
+
+    expect(find.text('Ordered through the link with this supplier'), findsOneWidget);
+  });
+
   testWidgets('#3730 — an order in a state a newer server sent is read with '
       'its text and allows nothing, even to a buyer', (tester) async {
     final (orders, app) = await _app({WorkspacePermission.managePurchases});

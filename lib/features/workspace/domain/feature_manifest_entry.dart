@@ -58,7 +58,8 @@ enum FeatureTier {
 
 /// Registry entry of one toggleable feature (mirrors tankstellen's
 /// manifest). [requires] expresses the feature HIERARCHY: a feature is
-/// only EFFECTIVE while its whole prerequisite chain is enabled — the
+/// only EFFECTIVE while its whole prerequisite chain is enabled, the needs
+/// of [alsoNeeds] with it — the
 /// Features screen renders children indented under their parent and
 /// [effectiveFeatures] drops orphans, so switching a parent off takes
 /// its whole subtree out of the app without erasing the owner's stored
@@ -70,6 +71,7 @@ class FeatureManifestEntry {
     required this.surface,
     this.defaultOn = true,
     this.requires,
+    this.alsoNeeds = const {},
     this.availableIn,
     this.since,
   });
@@ -92,6 +94,10 @@ class FeatureManifestEntry {
 
   /// The parent feature this one needs, or null for a root feature.
   final WorkspaceFeature? requires;
+
+  /// What this function needs beside [requires]: while one of them is off it is off too, though its own switch stays on.
+  /// The lists draw a function under its parent only; the registry of the server carries both.
+  final Set<WorkspaceFeature> alsoNeeds;
 
   /// #2454 — the countries (ISO 3166-1 alpha-2, or [featureCountriesEu])
   /// the feature is available in; null means every country. Derived, never
