@@ -84,6 +84,9 @@ class DemoMoneyFunctions {
         ownerOnly: ownerOnly && !_state.myMember.actsAsOwner);
   }
 
+  /// The name of the person of the Demo, as a refusal says who changed something.
+  String? get callerName => _state.memberNames[_state.myMember.id];
+
   /// Refuses a consumption while the services are off: one's own takes no right, somebody else's does.
   void requireConsumption(String workspaceId, String subjectMemberId) => require(WorkspaceFeature.services, workspaceId,
       oneOf: [if (subjectMemberId != _state.myMember.id) WorkspacePermission.manageServices]);

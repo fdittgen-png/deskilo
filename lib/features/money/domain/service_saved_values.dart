@@ -72,6 +72,16 @@ ServiceValues changedServiceValues(ServiceItem seen, ServiceChange change) {
   );
 }
 
+/// The columns of [values] in which [stored] is no longer what was seen, as the server compares them: a value that is
+/// already what it is to be is not one of them.
+List<String> movedServiceValues(ServiceItem stored, ServiceValues values) {
+  final now = serviceSavedValues(stored);
+  return [
+    for (final MapEntry(key: column, value: seen) in values.seen.entries)
+      if (now[column] != seen && now[column] != values.changed[column]) column,
+  ];
+}
+
 /// [service] with [values] stored in their columns, for a store kept in memory.
 ServiceItem serviceWithValues(ServiceItem service, Map<String, Object?> values) {
   final row = {...serviceSavedValues(service), ...values};

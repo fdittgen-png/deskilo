@@ -8,6 +8,7 @@ import 'package:deskilo/features/money/domain/service_saved_values.dart';
 import 'package:deskilo/features/money/domain/subscription_levels.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
+import '../../../data/moved_value.dart';
 import '../../../text/collation.dart';
 import '../../dataset/demo_dataset_domain.dart' show EventAction, EventStatus, EventType, WorkspaceEvent;
 import '../demo_money.dart';
@@ -22,6 +23,9 @@ class DemoCommercialTerms implements CommercialTermsRepository {
   DemoCommercialTerms(this._m);
 
   final DemoMoney _m;
+
+  /// When each value of an item was changed last and by whom, by item and column.
+  final Map<String, Map<String, ({DateTime at, String? by})>> _changes = {};
 
   @override
   Future<List<FeeBand>> fetchFeeBands(String workspaceId) async =>
@@ -147,10 +151,36 @@ class DemoCommercialTerms implements CommercialTermsRepository {
   Future<ServiceItem> updateService(ServiceItem seen, ServiceChange change) async {
     final i = _at(seen.id);
     final values = changedServiceValues(seen, change);
+    final moved = movedServiceValues(_m.services[i], values);
+    if (moved.isNotEmpty) throw ServiceChangedMeanwhile([for (final column in moved) _moved(_m.services[i], column, values)]);
     final label = change.details?.category;
     // the label is the category's own on the server; this store keeps it beside the id
     final stored = label == null || label == seen.category ? _m.services[i] : _m.services[i].copyWith(category: label);
-    return _m.services[i] = values.changed.isEmpty ? stored : serviceWithValues(stored, values.changed);
+    if (values.changed.isEmpty) return _m.services[i] = stored;
+    final by = _m.functions?.callerName;
+    final now = serviceSavedValues(stored);
+    (_changes[seen.id] ??= {}).addAll({
+      for (final MapEntry(:key, :value) in values.changed.entries)
+        if (now[key] != value) key: (at: DateTime.now(), by: by),
+    });
+    return _m.services[i] = serviceWithValues(stored, values.changed);
+  }
+
+  /// What the refusal says of the [column] of [stored] that is not what [values] was seen with.
+  MovedValue _moved(ServiceItem stored, String column, ServiceValues values) {
+    final last = _changes[stored.id]?[column];
+    return MovedValue(
+      column: column,
+      seen: values.seen[column],
+      now: serviceSavedValues(stored)[column],
+      label: switch (column) {
+        'vat_rate_id' => _m.vatRates.where((r) => r.id == stored.vatRateId).firstOrNull?.label,
+        'category_id' when stored.category.isNotEmpty => stored.category,
+        _ => null,
+      },
+      changedAt: last?.at,
+      changedBy: last?.by,
+    );
   }
 
   @override
