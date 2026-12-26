@@ -203,7 +203,7 @@
   "@searchWordsFunctionCounterTillSessions": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Till sessions and day close\"; words a person would type, not a translation"
   },
-  "searchWordsFunctionBillingCustomers": "client, address book",
+  "searchWordsFunctionBillingCustomers": "client, address book, make a member",
   "@searchWordsFunctionBillingCustomers": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Billing customers\"; words a person would type, not a translation"
   },

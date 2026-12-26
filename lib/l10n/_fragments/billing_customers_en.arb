@@ -201,5 +201,83 @@
   "billingCustomersEmptyReader": "No billing customers yet.",
   "@billingCustomersEmptyReader": {
     "description": "#4642 the empty list said to someone who reads the customers but may not add one."
+  },
+  "billingCustomerMakeMember": "Make a member",
+  "@billingCustomerMakeMember": {
+    "description": "on the record of a billing customer: the button that makes the customer a member, and the button that confirms it"
+  },
+  "billingCustomerMakeMemberTitle": "Make {name} a member",
+  "@billingCustomerMakeMemberTitle": {
+    "description": "the title of the question before a billing customer becomes a member",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Test entry SARL"
+      }
+    }
+  },
+  "billingCustomerMakeMemberGets": "They appear among the members as every member does. You can give them a plan and invite them.",
+  "@billingCustomerMakeMemberGets": {
+    "description": "what happens when a billing customer becomes a member"
+  },
+  "billingCustomerMakeMemberStays": "Their number, invoices, passes and bookings stay. The invoices keep the address of this customer record.",
+  "@billingCustomerMakeMemberStays": {
+    "description": "what stays when a billing customer becomes a member"
+  },
+  "billingCustomerMakeMemberFinal": "This cannot be taken back here.",
+  "@billingCustomerMakeMemberFinal": {
+    "description": "said before a billing customer becomes a member: there is no way back on this page"
+  },
+  "billingCustomerMemberAccessWho": "Access to the invoices today",
+  "@billingCustomerMemberAccessWho": {
+    "description": "the heading over the accounts that read the invoices of a billing customer today"
+  },
+  "billingCustomerMemberAccessWaiting": "An invitation that is still open",
+  "@billingCustomerMemberAccessWaiting": {
+    "description": "stands in place of a name for an access to the invoices that nobody has accepted yet"
+  },
+  "billingCustomerMemberAccessAsk": "Does this access stay once they are a member?",
+  "@billingCustomerMemberAccessAsk": {
+    "description": "the question about every access to the invoices of a billing customer who becomes a member"
+  },
+  "billingCustomerMemberAccessKeep": "Keep the access",
+  "@billingCustomerMemberAccessKeep": {
+    "description": "the answer that leaves the access to the invoices in place"
+  },
+  "billingCustomerMemberAccessKeepNote": "They go on seeing the invoices and payments of this record, never what the member uses.",
+  "@billingCustomerMemberAccessKeepNote": {
+    "description": "what keeping the access to the invoices means"
+  },
+  "billingCustomerMemberAccessEnd": "End the access",
+  "@billingCustomerMemberAccessEnd": {
+    "description": "the answer that ends every access to the invoices of the customer who becomes a member"
+  },
+  "billingCustomerMemberAccessEndNote": "They see no invoice of this record any more. What they buy online from then on stands on a record of their own.",
+  "@billingCustomerMemberAccessEndNote": {
+    "description": "what ending the access to the invoices means"
+  },
+  "billingCustomerMemberAccessMissing": "First say whether the access stays or ends.",
+  "@billingCustomerMemberAccessMissing": {
+    "description": "under the button that makes a member, while the question about the access is not answered"
+  },
+  "billingCustomerMemberReadAgain": "This customer changed since you opened the record. It was read again: check it, then confirm once more.",
+  "@billingCustomerMemberReadAgain": {
+    "description": "somebody else changed the customer while the question before the membership was open"
+  },
+  "billingCustomerMemberAlready": "This customer is a member already, or is no longer one of yours. The record was read again.",
+  "@billingCustomerMemberAlready": {
+    "description": "the customer could not become a member because they are one, or are gone"
+  },
+  "billingCustomerMemberIs": "This customer is a member. Their invoices keep the address of this record.",
+  "@billingCustomerMemberIs": {
+    "description": "on the billing record of somebody who is a member"
+  },
+  "billingCustomerMemberPage": "Open the member page",
+  "@billingCustomerMemberPage": {
+    "description": "on the billing record of a member: opens their page"
+  },
+  "billingCustomerMemberPageFailed": "The customer is a member now, but their page could not be opened. Open it from this record.",
+  "@billingCustomerMemberPageFailed": {
+    "description": "the customer became a member, and the page of the member did not open"
   }
 }

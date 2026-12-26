@@ -89,6 +89,27 @@ class SupabaseBillingCustomerRepository implements BillingCustomerRepository {
     ),
   );
 
+  /// Makes the customer a member (1410), once per [requestId].
+  @override
+  Future<void> becomeMember(
+    String workspaceId,
+    String subjectId, {
+    required int expectedRevision,
+    required String requestId,
+    bool? keepAccess,
+  }) => _asRefusal(
+    () => _client.rpc<Object?>(
+      'billing_customer_becomes_member_v1',
+      params: {
+        'p_workspace': workspaceId,
+        'p_subject': subjectId,
+        'p_expected_revision': expectedRevision,
+        'p_request_id': requestId,
+        'p_keep_access': ?keepAccess,
+      },
+    ),
+  );
+
   @override
   Future<BillingParty> save(
     String workspaceId,
@@ -122,8 +143,8 @@ class SupabaseBillingCustomerRepository implements BillingCustomerRepository {
 
   /// The server's refusals of 0821, by code: the permission refusal DKN01, the
   /// assistant's DKU02, the name DKU03, the unknown subject DKU04 and the stale
-  /// revision DKU05, and of 1410 the archived customer DKU17 the one met once DKU18 and the
-  /// open question about the access to the invoices DKU19. A link's refusals of 1048 (#4168), DKU06 and DKU07, are
+  /// revision DKU05, and of 1410 the archived customer DKU17 the one met once DKU18, the
+  /// open question about the access to the invoices DKU19 and the member's missing name DKN02. A link's refusals of 1048 (#4168), DKU06 and DKU07, are
   /// read with the link itself, by `BillingPartyLinkRefusal`.
   Future<T> _asRefusal<T>(Future<T> Function() body) async {
     try {
@@ -136,6 +157,8 @@ class SupabaseBillingCustomerRepository implements BillingCustomerRepository {
         DkCode.dku05 => BillingCustomerRefusalKind.stale,
         DkCode.dku04 => BillingCustomerRefusalKind.unknownCustomer,
         DkCode.dku03 => BillingCustomerRefusalKind.nameNeeded,
+        // a member needs a name too; the same code with another detail is a failure of another kind
+        DkCode.dkn02 when e.details == 'name' => BillingCustomerRefusalKind.nameNeeded,
         DkCode.dku17 => BillingCustomerRefusalKind.archived,
         DkCode.dku18 => BillingCustomerRefusalKind.metOnce,
         DkCode.dku19 => BillingCustomerRefusalKind.accessUnanswered,

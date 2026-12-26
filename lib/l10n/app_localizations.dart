@@ -11923,11 +11923,77 @@ abstract class AppLocalizations {
   /// **'This code opens no request: it may be mistyped, used, expired or revoked, or your own business\'s. Ask the business for a new code. Nothing was saved.'**
   String get billingCustomerLinkTarget;
 
+  /// on the record of a billing customer: the button that makes the customer a member, and the button that confirms it
+  ///
+  /// In en, this message translates to:
+  /// **'Make a member'**
+  String get billingCustomerMakeMember;
+
+  /// said before a billing customer becomes a member: there is no way back on this page
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be taken back here.'**
+  String get billingCustomerMakeMemberFinal;
+
+  /// what happens when a billing customer becomes a member
+  ///
+  /// In en, this message translates to:
+  /// **'They appear among the members as every member does. You can give them a plan and invite them.'**
+  String get billingCustomerMakeMemberGets;
+
+  /// what stays when a billing customer becomes a member
+  ///
+  /// In en, this message translates to:
+  /// **'Their number, invoices, passes and bookings stay. The invoices keep the address of this customer record.'**
+  String get billingCustomerMakeMemberStays;
+
+  /// the title of the question before a billing customer becomes a member
+  ///
+  /// In en, this message translates to:
+  /// **'Make {name} a member'**
+  String billingCustomerMakeMemberTitle(String name);
+
   /// the billing customer record (#4625): the button of the Business link and Account access groups; it opens the task where the link or the access is asked for, read and ended
   ///
   /// In en, this message translates to:
   /// **'Manage'**
   String get billingCustomerManage;
+
+  /// the question about every access to the invoices of a billing customer who becomes a member
+  ///
+  /// In en, this message translates to:
+  /// **'Does this access stay once they are a member?'**
+  String get billingCustomerMemberAccessAsk;
+
+  /// the answer that ends every access to the invoices of the customer who becomes a member
+  ///
+  /// In en, this message translates to:
+  /// **'End the access'**
+  String get billingCustomerMemberAccessEnd;
+
+  /// what ending the access to the invoices means
+  ///
+  /// In en, this message translates to:
+  /// **'They see no invoice of this record any more. What they buy online from then on stands on a record of their own.'**
+  String get billingCustomerMemberAccessEndNote;
+
+  /// the answer that leaves the access to the invoices in place
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the access'**
+  String get billingCustomerMemberAccessKeep;
+
+  /// what keeping the access to the invoices means
+  ///
+  /// In en, this message translates to:
+  /// **'They go on seeing the invoices and payments of this record, never what the member uses.'**
+  String get billingCustomerMemberAccessKeepNote;
+
+  /// under the button that makes a member, while the question about the access is not answered
+  ///
+  /// In en, this message translates to:
+  /// **'First say whether the access stays or ends.'**
+  String get billingCustomerMemberAccessMissing;
 
   /// Why a customer was not made a member yet: other accounts can read their invoices, and nobody said whether that stays. Shown on the record, beside the button.
   ///
@@ -11935,11 +12001,35 @@ abstract class AppLocalizations {
   /// **'Somebody has access to this customer\'s invoices. Say first whether that access stays or ends.'**
   String get billingCustomerMemberAccessOpen;
 
+  /// stands in place of a name for an access to the invoices that nobody has accepted yet
+  ///
+  /// In en, this message translates to:
+  /// **'An invitation that is still open'**
+  String get billingCustomerMemberAccessWaiting;
+
+  /// the heading over the accounts that read the invoices of a billing customer today
+  ///
+  /// In en, this message translates to:
+  /// **'Access to the invoices today'**
+  String get billingCustomerMemberAccessWho;
+
+  /// the customer could not become a member because they are one, or are gone
+  ///
+  /// In en, this message translates to:
+  /// **'This customer is a member already, or is no longer one of yours. The record was read again.'**
+  String get billingCustomerMemberAlready;
+
   /// Why a customer was not made a member: the record is archived. Shown on the record, beside the button.
   ///
   /// In en, this message translates to:
   /// **'This customer is archived. Bring them back first, then make them a member.'**
   String get billingCustomerMemberArchived;
+
+  /// on the billing record of somebody who is a member
+  ///
+  /// In en, this message translates to:
+  /// **'This customer is a member. Their invoices keep the address of this record.'**
+  String get billingCustomerMemberIs;
 
   /// #4642 marks a member who chose a billing identity, in the list of billing customers.
   ///
@@ -11952,6 +12042,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This customer was added for one order only. Keep them as a customer first, then make them a member.'**
   String get billingCustomerMemberMetOnce;
+
+  /// on the billing record of a member: opens their page
+  ///
+  /// In en, this message translates to:
+  /// **'Open the member page'**
+  String get billingCustomerMemberPage;
+
+  /// the customer became a member, and the page of the member did not open
+  ///
+  /// In en, this message translates to:
+  /// **'The customer is a member now, but their page could not be opened. Open it from this record.'**
+  String get billingCustomerMemberPageFailed;
+
+  /// somebody else changed the customer while the question before the membership was open
+  ///
+  /// In en, this message translates to:
+  /// **'This customer changed since you opened the record. It was read again: check it, then confirm once more.'**
+  String get billingCustomerMemberReadAgain;
 
   /// the billing customers screen and editor (#4164)
   ///
@@ -79142,7 +79250,7 @@ abstract class AppLocalizations {
   /// never shown: everyday words, separated by commas, that lead the search to the function "Billing customers"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
-  /// **'client, address book'**
+  /// **'client, address book, make a member'**
   String get searchWordsFunctionBillingCustomers;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Calendar file of a booking"; words a person would type, not a translation

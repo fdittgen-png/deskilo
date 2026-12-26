@@ -12,7 +12,7 @@ import '../domain/billing_customer.dart';
 import 'customer_group_commands.dart';
 import 'sales_policy_commands.dart';
 
-/// What one open editor keeps across its saves: a request id per content it
+/// What one open editor, or the page that makes a customer a member, keeps across its saves: a request id per content it
 /// asked to create. The same content keeps its id, so a create sent again
 /// after a lost answer is answered with the customer the first one made
 /// (1099), also after other content was tried in between; other content is
@@ -100,6 +100,31 @@ class BillingCustomerCommands {
     );
     return saved.subjectId;
   });
+
+  /// Makes [customer] a member at the revision it was read. [keepAccess] answers whether the access to the invoices stays;
+  /// null where nobody has it. [attempt] is the page's memory: the same answer sent again after one that never came goes
+  /// with the same request, so the server makes one member; another answer, or the record read again, is another request.
+  Future<CommandOutcome<void>> becomeMember(
+    String workspaceId,
+    BillingParty customer, {
+    required BillingCustomerCreateAttempt attempt,
+    bool? keepAccess,
+  }) => runCommand(
+    () => _repository.becomeMember(
+      workspaceId,
+      customer.subjectId,
+      expectedRevision: customer.revision,
+      requestId: attempt._idFor([customer.subjectId, customer.revision, keepAccess].join('|')),
+      keepAccess: keepAccess,
+    ),
+    what: 'customer not made a member',
+  );
+
+  /// Reads the customer [subjectId] again, after somebody else changed the record; null when they are no longer listed.
+  Future<CommandOutcome<BillingParty?>> readAgain(String workspaceId, String subjectId) => runCommand(
+    () async => (await _repository.fetch(workspaceId)).where((c) => c.subjectId == subjectId).firstOrNull,
+    what: 'changed customer not read again',
+  );
 
   /// Sets how [subjectId] usually pays to [method] (null: none): done, refused with its [BillingCustomerRefusal], or
   /// not reached. Sent on its own after the customer's identity was saved, since the identity and the method are two

@@ -166,7 +166,7 @@ class _BillingCustomerForm {
   String? _keptContent;
 
   /// Whether the party may be in a group: a member that chose a billing identity is no customer of one.
-  bool get _hasGroup => existing?.isCustomerOnly ?? true;
+  bool get _hasGroup => existing?.keepsRecord ?? true;
   final _attempt = BillingCustomerCreateAttempt();
 
   BillingPartyDraft read() => party.read();

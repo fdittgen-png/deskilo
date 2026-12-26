@@ -26,6 +26,43 @@ mixin FakeManagedIdentity on FakeWorkspaceState, FakeMemberTerms
         workspaceId: workspaceId, right: WorkspacePermission.manageMembers);
     if (access.narrowed) demoRequireFeature(this, WorkspaceFeature.managedProfileAccess, workspaceId: workspaceId);
     final id = 'managed-${nextManagedId++}';
+    addManagedMember(id, workspaceId, identity, access: access);
+    // a plan picked is asked for as any later change of plan
+    if (share > 0) await requestMemberShare(id, share);
+    return id;
+  }
+
+  /// Puts the customer [id] among the members under the fields of the billing record, [wire], named as the server names
+  /// them; the courtesy, a free text there, is left out.
+  void takeCustomerIn(String id, String workspaceId, Map<String, String> wire) {
+    String of(String field) => wire[field] ?? '';
+    addManagedMember(
+      id,
+      workspaceId,
+      PersonalInfo(
+        firstName: of('first_name'),
+        lastName: of('last_name'),
+        company: of('company'),
+        street: of('street'),
+        postalCode: of('postal_code'),
+        city: of('city'),
+        subdivision: of('subdivision'),
+        countryCode: of('country_code'),
+        phone: of('phone'),
+        email: of('email'),
+        vatId: of('vat_id'),
+        legalId: of('legal_id'),
+      ),
+    );
+  }
+
+  /// Puts a person without an account among the members as [id]: a new one, or a customer who becomes a member.
+  void addManagedMember(
+    String id,
+    String workspaceId,
+    PersonalInfo identity, {
+    ManagedAccess access = ManagedAccess.unnarrowed,
+  }) {
     otherMembers.add(
       Member(
         id: id,
@@ -48,9 +85,6 @@ mixin FakeManagedIdentity on FakeWorkspaceState, FakeMemberTerms
       ),
     );
     managedIdentities[id] = identity.normalized();
-    // a plan picked is asked for as any later change of plan
-    if (share > 0) await requestMemberShare(id, share);
-    return id;
   }
 
   @override

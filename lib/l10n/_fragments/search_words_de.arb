@@ -50,7 +50,7 @@
   "searchWordsFunctionStockReorder": "nachbestellen, ausverkauft",
   "searchWordsFunctionCounterReceipts": "registrierkasse, laden, verkaufen, kassenbon",
   "searchWordsFunctionCounterTillSessions": "kassensturz, feierabend",
-  "searchWordsFunctionBillingCustomers": "adressbuch, kundenkartei, debitoren",
+  "searchWordsFunctionBillingCustomers": "adressbuch, kundenkartei, debitoren, zum mitglied machen",
   "searchWordsFunctionBankImport": "bankabgleich, zahlungseingang, umsätze, bankspesen, bankgebühr, kontoführung, kartengebühr, kartenterminal, zinsen, zu klären, unklare zahlung",
   "searchWordsFunctionAccountingBook": "steuerberater, hauptbuch",
   "searchWordsFunctionAccountingExportProfiles": "buchhalter, fec",

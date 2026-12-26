@@ -200,11 +200,11 @@ void main() {
     expect(repo.groups.groupOf(_ws, 'c-nord'), isNull);
   });
 
-  testWidgets('no choice for a member with a billing identity, nor where the business has no group', (tester) async {
+  testWidgets('a member who has a billing record is put in a group too, and a business without groups has no choice', (tester) async {
     await _pump(tester, const BillingCustomersScreen(), _seeded());
     await _edit(tester, 'm-1');
     expect(find.byKey(const ValueKey('billing-customer-save')), findsOneWidget);
-    expect(find.byKey(_picker), findsNothing);
+    expect(find.byKey(_picker), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
 
     final bare = FakeBillingCustomerRepository()..seed(_ws, _party('c-1', 'Alone'));
@@ -256,7 +256,7 @@ void main() {
     expect(await commands.setArchived(_ws, _resale, archived: true), CustomerGroupProblem.stale);
     expect(await commands.give(_ws, 'c-nord', 'nowhere'), CustomerGroupProblem.unknown);
     expect(await commands.give(_ws, 'c-nord', 'g-old'), CustomerGroupProblem.archived);
-    expect(await commands.give(_ws, 'm-1', 'g-resale'), CustomerGroupProblem.failed);
+    expect(await commands.give(_ws, 'gone', 'g-resale'), CustomerGroupProblem.failed);
     repo.mayManage = () => false;
     expect(await commands.give(_ws, 'c-nord', 'g-resale'), CustomerGroupProblem.notAllowed);
   });

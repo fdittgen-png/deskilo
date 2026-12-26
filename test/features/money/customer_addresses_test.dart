@@ -198,11 +198,11 @@ void main() {
     expect(find.byKey(const ValueKey('customer-address-save')), findsNothing);
   });
 
-  testWidgets('the record of a member with a billing identity has no other addresses', (tester) async {
+  testWidgets('the record of a member who has a billing record keeps its other addresses', (tester) async {
     await _pump(tester, const BillingCustomersScreen(), _seeded());
     await _tap(tester, 'billing-customer-row-m-1');
     expect(find.byKey(const ValueKey('billing-customer-record-m-1')), findsOneWidget);
-    expect(find.byType(CustomerAddressesSection), findsNothing);
+    expect(find.byType(CustomerAddressesSection), findsOneWidget);
   });
 
   test('each refusal of the server is told by its reason', () async {
@@ -239,7 +239,7 @@ void main() {
       CustomerAddressProblem.placeMissing,
     );
     expect(
-      await commands.save(_ws, 'm-1', const CustomerAddressDraft(label: 'L', city: 'Sete'), requestId: 'r-2'),
+      await commands.save(_ws, 'gone', const CustomerAddressDraft(label: 'L', city: 'Sete'), requestId: 'r-2'),
       CustomerAddressProblem.customerGone,
     );
     expect(await _labels(repo), ['Warehouse*']);

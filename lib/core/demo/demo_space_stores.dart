@@ -18,6 +18,7 @@ import 'data/bank_statement_repository.dart';
 import 'data/book_period_repository.dart';
 import 'data/book_profile_repository.dart';
 import 'data/demo_cost_allocation_repository.dart';
+import 'data/demo_customer_to_member.dart';
 import 'data/demo_feature_gate.dart';
 import 'data/demo_money.dart';
 import 'data/demo_workspace_domain.dart';
@@ -140,7 +141,10 @@ class DemoSpaceStores {
     DemoSpaceKey.freelancer => seedFreelancerBillingCustomers(),
     DemoSpaceKey.shop => seedShopBillingCustomers(),
     _ => FakeBillingCustomerRepository(),
-  }..requireCustomers = (id) => DemoMoneyFunctions(fixture.space(key).workspaces)
+  }
+    // a customer who becomes a member stands among the members of the same business
+    ..members = DemoCustomerToMember(fixture.space(key).workspaces)
+    ..requireCustomers = (id) => DemoMoneyFunctions(fixture.space(key).workspaces)
       .require(WorkspaceFeature.billingCustomers, id, oneOf: const [WorkspacePermission.manageBillingCustomers]);
 
   /// #4164 B2 — the account's billing-access grants, kept for the session.

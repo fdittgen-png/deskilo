@@ -8031,15 +8031,72 @@ class AppLocalizationsEn extends AppLocalizations {
       'This code opens no request: it may be mistyped, used, expired or revoked, or your own business\'s. Ask the business for a new code. Nothing was saved.';
 
   @override
+  String get billingCustomerMakeMember => 'Make a member';
+
+  @override
+  String get billingCustomerMakeMemberFinal =>
+      'This cannot be taken back here.';
+
+  @override
+  String get billingCustomerMakeMemberGets =>
+      'They appear among the members as every member does. You can give them a plan and invite them.';
+
+  @override
+  String get billingCustomerMakeMemberStays =>
+      'Their number, invoices, passes and bookings stay. The invoices keep the address of this customer record.';
+
+  @override
+  String billingCustomerMakeMemberTitle(String name) {
+    return 'Make $name a member';
+  }
+
+  @override
   String get billingCustomerManage => 'Manage';
+
+  @override
+  String get billingCustomerMemberAccessAsk =>
+      'Does this access stay once they are a member?';
+
+  @override
+  String get billingCustomerMemberAccessEnd => 'End the access';
+
+  @override
+  String get billingCustomerMemberAccessEndNote =>
+      'They see no invoice of this record any more. What they buy online from then on stands on a record of their own.';
+
+  @override
+  String get billingCustomerMemberAccessKeep => 'Keep the access';
+
+  @override
+  String get billingCustomerMemberAccessKeepNote =>
+      'They go on seeing the invoices and payments of this record, never what the member uses.';
+
+  @override
+  String get billingCustomerMemberAccessMissing =>
+      'First say whether the access stays or ends.';
 
   @override
   String get billingCustomerMemberAccessOpen =>
       'Somebody has access to this customer\'s invoices. Say first whether that access stays or ends.';
 
   @override
+  String get billingCustomerMemberAccessWaiting =>
+      'An invitation that is still open';
+
+  @override
+  String get billingCustomerMemberAccessWho => 'Access to the invoices today';
+
+  @override
+  String get billingCustomerMemberAlready =>
+      'This customer is a member already, or is no longer one of yours. The record was read again.';
+
+  @override
   String get billingCustomerMemberArchived =>
       'This customer is archived. Bring them back first, then make them a member.';
+
+  @override
+  String get billingCustomerMemberIs =>
+      'This customer is a member. Their invoices keep the address of this record.';
 
   @override
   String get billingCustomerMemberMark => 'Member';
@@ -8047,6 +8104,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get billingCustomerMemberMetOnce =>
       'This customer was added for one order only. Keep them as a customer first, then make them a member.';
+
+  @override
+  String get billingCustomerMemberPage => 'Open the member page';
+
+  @override
+  String get billingCustomerMemberPageFailed =>
+      'The customer is a member now, but their page could not be opened. Open it from this record.';
+
+  @override
+  String get billingCustomerMemberReadAgain =>
+      'This customer changed since you opened the record. It was read again: check it, then confirm once more.';
 
   @override
   String get billingCustomerNameNeeded => 'Enter a company or a name.';
@@ -51453,7 +51521,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'reconciliation, incoming payments, bank charges, bank fee, account fee, card fee, card terminal, interest, to clarify, unclear payment';
 
   @override
-  String get searchWordsFunctionBillingCustomers => 'client, address book';
+  String get searchWordsFunctionBillingCustomers =>
+      'client, address book, make a member';
 
   @override
   String get searchWordsFunctionCalendarFileExport => 'ical, outlook';

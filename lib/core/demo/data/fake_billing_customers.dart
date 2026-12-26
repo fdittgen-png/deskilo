@@ -7,7 +7,9 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
 import '../../text/collation.dart';
+import 'demo_customer_to_member.dart';
 import 'demo_orders_domain.dart';
+import 'fake_billing_access.dart';
 import 'fake_customer_order_seams.dart' show DemoOneTimeCustomers;
 import 'fake_sales_policies.dart';
 
@@ -22,6 +24,18 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
   /// Refuses while the customers are off in the business named; the Demo wires it, a test that wires none has them on.
   void Function(String workspaceId)? requireCustomers;
 
+  /// The members of this business; a test that wires none has a business where a customer may become one.
+  DemoCustomerToMember? members;
+
+  /// Who has access to the invoices of these customers; unset, nobody has.
+  FakeBillingAccessRepository? access;
+
+  /// What each request that made a member said about the access, for tests.
+  final List<bool?> keepAnswers = [];
+
+  /// The id of each request to make a member, in the order they came, for tests.
+  final List<String> memberRequests = [];
+
   final Map<String, List<BillingParty>> _byWorkspace = {};
 
   /// The groups of these customers: a customer is listed with the group it is in now.
@@ -29,7 +43,7 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
   late final FakeCustomerGroupRepository groups = FakeCustomerGroupRepository(
     mayManage: () => mayManage(),
     isCustomer: (workspaceId, subjectId) =>
-        of(workspaceId).any((p) => p.subjectId == subjectId && p.isCustomerOnly),
+        of(workspaceId).any((p) => p.subjectId == subjectId && p.keepsRecord),
     requireCustomers: (workspaceId) => requireCustomers?.call(workspaceId),
   );
 
@@ -279,6 +293,7 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
       subjectId: subjectId,
       revision: current.revision + 1,
       draft: _normalised(draft),
+      status: current.status,
       capacity: capacity ?? current.capacity,
       archived: current.archived,
       paymentMethod: current.paymentMethod,
@@ -313,6 +328,58 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
       paymentMethod: current.paymentMethod,
       oneTime: current.oneTime,
     );
+  }
+
+  /// Makes a customer a member as the server does: the rights and the function first, then an answered request, then the
+  /// record, and an access to the invoices that nobody answered for is refused.
+  @override
+  Future<void> becomeMember(
+    String workspaceId,
+    String subjectId, {
+    required int expectedRevision,
+    required String requestId,
+    bool? keepAccess,
+  }) async {
+    calls.add('becomeMember');
+    memberRequests.add(requestId);
+    _check();
+    if (!mayManage()) _refuse(BillingCustomerRefusalKind.notAllowed);
+    requireCustomers?.call(workspaceId);
+    members?.require(workspaceId);
+    final content = [workspaceId, subjectId, expectedRevision, keepAccess].join('|');
+    if (_requests[requestId] case final done?) {
+      if (done.content != content) _refuse(BillingCustomerRefusalKind.other);
+      return;
+    }
+    final rows = of(workspaceId);
+    final at = _at(rows, subjectId, expectedRevision, customerOnly: true);
+    final current = rows[at];
+    if (current.archived) _refuse(BillingCustomerRefusalKind.archived);
+    if (current.oneTime) _refuse(BillingCustomerRefusalKind.metOnce);
+    final open = access?.openGrantIds(workspaceId, subjectId) ?? const <String>[];
+    if (open.isNotEmpty && keepAccess == null) _refuse(BillingCustomerRefusalKind.accessUnanswered);
+    if (current.displayName.isEmpty) _refuse(BillingCustomerRefusalKind.nameNeeded);
+    keepAnswers.add(keepAccess);
+    if (keepAccess == false) {
+      for (final id in open) {
+        await access?.revoke(id);
+      }
+    }
+    members?.takeIn(workspaceId, current);
+    rows[at] = BillingParty(
+      subjectId: current.subjectId,
+      revision: current.revision,
+      draft: current.draft,
+      status: 'active',
+      capacity: current.capacity,
+      paymentMethod: current.paymentMethod,
+    );
+    _requests[requestId] = (content: content, id: subjectId);
+    final lost = loseNextAnswer;
+    if (lost != null) {
+      loseNextAnswer = null;
+      Error.throwWithStackTrace(lost, StackTrace.current);
+    }
   }
 
   /// How a customer usually pays, set as the server sets it: the right first, then a customer of the business; the

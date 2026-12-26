@@ -8115,15 +8115,72 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Code öffnet keine Anfrage: Er ist vielleicht falsch eingegeben, verwendet, abgelaufen oder widerrufen oder gehört Ihrem eigenen Unternehmen. Bitten Sie das Unternehmen um einen neuen Code. Es wurde nichts gespeichert.';
 
   @override
+  String get billingCustomerMakeMember => 'Zum Mitglied machen';
+
+  @override
+  String get billingCustomerMakeMemberFinal =>
+      'Das lässt sich hier nicht zurücknehmen.';
+
+  @override
+  String get billingCustomerMakeMemberGets =>
+      'Die Person oder Firma erscheint unter den Mitgliedern wie jedes Mitglied. Sie können ihr einen Tarif geben und sie einladen.';
+
+  @override
+  String get billingCustomerMakeMemberStays =>
+      'Nummer, Rechnungen, Karten und Buchungen bleiben. Die Rechnungen behalten die Adresse dieses Kundeneintrags.';
+
+  @override
+  String billingCustomerMakeMemberTitle(String name) {
+    return '$name zum Mitglied machen';
+  }
+
+  @override
   String get billingCustomerManage => 'Verwalten';
+
+  @override
+  String get billingCustomerMemberAccessAsk =>
+      'Bleibt dieser Zugang, wenn der Kunde Mitglied ist?';
+
+  @override
+  String get billingCustomerMemberAccessEnd => 'Zugang beenden';
+
+  @override
+  String get billingCustomerMemberAccessEndNote =>
+      'Wer Zugang hatte, sieht keine Rechnung dieses Eintrags mehr. Was diese Person danach online kauft, steht auf einem eigenen Eintrag.';
+
+  @override
+  String get billingCustomerMemberAccessKeep => 'Zugang behalten';
+
+  @override
+  String get billingCustomerMemberAccessKeepNote =>
+      'Wer Zugang hat, sieht weiter die Rechnungen und Zahlungen dieses Eintrags, nie, was das Mitglied nutzt.';
+
+  @override
+  String get billingCustomerMemberAccessMissing =>
+      'Sagen Sie zuerst, ob der Zugang bleibt oder endet.';
 
   @override
   String get billingCustomerMemberAccessOpen =>
       'Jemand hat Zugang zu den Rechnungen dieses Kunden. Geben Sie zuerst an, ob dieser Zugang bleibt oder endet.';
 
   @override
+  String get billingCustomerMemberAccessWaiting =>
+      'Eine Einladung, die noch offen ist';
+
+  @override
+  String get billingCustomerMemberAccessWho => 'Zugang zu den Rechnungen heute';
+
+  @override
+  String get billingCustomerMemberAlready =>
+      'Dieser Kunde ist schon Mitglied oder gehört nicht mehr zu Ihren Kunden. Der Eintrag wurde neu gelesen.';
+
+  @override
   String get billingCustomerMemberArchived =>
       'Dieser Kunde ist archiviert. Holen Sie ihn zuerst zurück und machen Sie ihn dann zum Mitglied.';
+
+  @override
+  String get billingCustomerMemberIs =>
+      'Dieser Kunde ist Mitglied. Seine Rechnungen behalten die Adresse dieses Eintrags.';
 
   @override
   String get billingCustomerMemberMark => 'Mitglied';
@@ -8131,6 +8188,17 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get billingCustomerMemberMetOnce =>
       'Dieser Kunde wurde nur für einen Auftrag angelegt. Behalten Sie ihn zuerst als Kunden und machen Sie ihn dann zum Mitglied.';
+
+  @override
+  String get billingCustomerMemberPage => 'Mitgliedsseite öffnen';
+
+  @override
+  String get billingCustomerMemberPageFailed =>
+      'Der Kunde ist jetzt Mitglied, aber seine Seite ließ sich nicht öffnen. Öffnen Sie sie von diesem Eintrag aus.';
+
+  @override
+  String get billingCustomerMemberReadAgain =>
+      'Dieser Kunde wurde geändert, seit Sie den Eintrag geöffnet haben. Er wurde neu gelesen: Prüfen Sie ihn und bestätigen Sie noch einmal.';
 
   @override
   String get billingCustomerNameNeeded =>
@@ -51972,7 +52040,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionBillingCustomers =>
-      'adressbuch, kundenkartei, debitoren';
+      'adressbuch, kundenkartei, debitoren, zum mitglied machen';
 
   @override
   String get searchWordsFunctionCalendarFileExport =>

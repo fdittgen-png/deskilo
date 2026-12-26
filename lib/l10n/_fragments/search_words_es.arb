@@ -50,7 +50,7 @@
   "searchWordsFunctionStockReorder": "stock mínimo, agotado, reponer",
   "searchWordsFunctionCounterReceipts": "tienda, vender, caja registradora",
   "searchWordsFunctionCounterTillSessions": "cuadrar la caja, arqueo, cerrar la caja",
-  "searchWordsFunctionBillingCustomers": "agenda, libreta, fichero de clientes",
+  "searchWordsFunctionBillingCustomers": "agenda, libreta, fichero de clientes, convertir en miembro",
   "searchWordsFunctionBankImport": "cuenta bancaria, transferencia, comisión bancaria, gastos bancarios, comisión de la tarjeta, datáfono, intereses, por aclarar, pago sin identificar",
   "searchWordsFunctionAccountingBook": "gestoría, libro mayor",
   "searchWordsFunctionAccountingExportProfiles": "gestoría, asesor fiscal, contabilidad",

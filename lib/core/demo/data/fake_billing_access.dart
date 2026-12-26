@@ -134,6 +134,16 @@ class FakeBillingAccessRepository implements BillingAccessRepository {
       if (r.principal == userId && r.acceptedAt != null) (workspaceId: r.workspaceId, grant: r.toGrant()),
   ];
 
+  /// The ids of the grants that open the invoices of [subjectId] today: accepted ones, and invitations still open.
+  List<String> openGrantIds(String workspaceId, String subjectId) => [
+    for (final r in _rows)
+      if (r.workspaceId == workspaceId &&
+          r.subjectId == subjectId &&
+          r.revokedAt == null &&
+          (r.principal != null || r.expiresAt.isAfter(clock())))
+        r.id,
+  ];
+
   @override
   Future<List<BillingAccessGrant>> grantsOf(
     String workspaceId,
