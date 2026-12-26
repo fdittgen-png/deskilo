@@ -64489,6 +64489,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get stockReasonCompositionNotStocked =>
+      'Este artículo se compone de otros y no se guarda en existencias. Elija sus componentes: son ellos los que están en el estante.';
+
+  @override
   String get stockReasonCompositionQuantity =>
       'La cantidad debe ser superior a cero.';
 

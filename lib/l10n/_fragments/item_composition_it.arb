@@ -30,5 +30,6 @@
   "stockReasonCompositionLevels": "Gli articoli possono essere annidati fino a {levels} livelli, e questo componente andrebbe oltre. Indichi qui invece i suoi componenti.",
   "itemCompositionStale": "I componenti sono stati salvati nel frattempo. Quanto ha scritto è ancora qui; se li rilegge, viene sostituito da ciò che è stato salvato.",
   "stockReasonCompositionVariant": "Questo componente ha varianti: ne scelga una.",
-  "stockReasonCompositionChoose": "Scelga un componente."
+  "stockReasonCompositionChoose": "Scelga un componente.",
+  "stockReasonCompositionNotStocked": "Questo articolo è composto da altri e non è in giacenza. Scelga i suoi componenti: sono quelli sullo scaffale."
 }

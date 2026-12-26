@@ -146,6 +146,9 @@ begin
     if v_reason is null then
       begin
         perform set_config('deskilo.counter_offline_sync', 'on', true);
+        -- the composition of a sale is the one of its day, in the time of the business
+        perform set_config('deskilo.counter_offline_day', (v_at at time zone coalesce(
+          (select nullif(w.timezone, '') from public.workspaces w where w.id = p_workspace_id), 'UTC'))::date::text, true);
         v_draft := public.counter_receipt_draft_v1(p_workspace_id, v_req, null, null,
           v_body || jsonb_build_object('till_id', v_sess.till_id, 'source_kind', 'offline_till', 'source_ref', case when v_dev = '00000000-0000-0000-0000-000000000000'::uuid
                                           then p_session_id::text || ':' || v_seq::text
