@@ -126,5 +126,10 @@
   "counterpartWishKeep": "Conservar la línea",
   "counterpartWishNothing": "Cambie primero una cantidad, una línea o el día.",
   "counterpartWishNoLines": "Queda al menos una línea. Para renunciar a todo el pedido, cancélelo.",
-  "counterpartReasonShown": "{business} lee el motivo que escriba aquí."
+  "counterpartReasonShown": "{business} lee el motivo que escriba aquí.",
+  "linkAutoAccept": "Incorporar automáticamente lo que {business} envía sobre pedidos",
+  "linkAutoAcceptHint": "Desactivado al principio. Cuando está activado, un pedido de {business} o un cambio en él se acepta sin que nadie pulse un botón. Un presupuesto siempre espera a una persona. Nada se confirma automáticamente. Lo que no se puede incorporar le espera a usted.",
+  "linkAutoAcceptResting": "Los pedidos vinculados están desactivados aquí, así que ahora no se incorpora nada. Aun así puede desactivar este ajuste.",
+  "linkAutoAcceptSince": "Activado desde el {date}.",
+  "linkAutoAcceptSinceBy": "Activado desde el {date} por {person}."
 }

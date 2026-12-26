@@ -50157,6 +50157,36 @@ abstract class AppLocalizations {
   /// **'Which unit?'**
   String get lineUnitAddConversionTitle;
 
+  /// the switch at a link: what the linked business sends about orders is taken over by itself
+  ///
+  /// In en, this message translates to:
+  /// **'Take over by itself what {business} sends about orders'**
+  String linkAutoAccept(String business);
+
+  /// the switch at a link: what the linked business sends about orders is taken over by itself
+  ///
+  /// In en, this message translates to:
+  /// **'Off at first. When it is on, an order from {business} or a change to one is accepted without anyone pressing a button. A quote always waits for a person. Nothing is confirmed by itself. What cannot be taken over waits for you.'**
+  String linkAutoAcceptHint(String business);
+
+  /// the switch at a link: what the linked business sends about orders is taken over by itself
+  ///
+  /// In en, this message translates to:
+  /// **'Linked orders are switched off here, so nothing is taken over now. You can still switch this off.'**
+  String get linkAutoAcceptResting;
+
+  /// the switch at a link: what the linked business sends about orders is taken over by itself
+  ///
+  /// In en, this message translates to:
+  /// **'On since {date}.'**
+  String linkAutoAcceptSince(String date);
+
+  /// the switch at a link: what the linked business sends about orders is taken over by itself
+  ///
+  /// In en, this message translates to:
+  /// **'On since {date}, switched on by {person}.'**
+  String linkAutoAcceptSinceBy(String date, String person);
+
   /// Shown as the text in linked accounts screen (auth).
   ///
   /// In en, this message translates to:

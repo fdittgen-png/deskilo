@@ -10865,6 +10865,7 @@ Map<String, _Getter> _part16() => {
   'libraryNothingToApply': (l) => l.libraryNothingToApply,
   'libraryYours': (l) => l.libraryYours,
   'lineMoreParts': (l) => l.lineMoreParts,
+  'linkAutoAcceptResting': (l) => l.linkAutoAcceptResting,
   'linkedBusinessNone': (l) => l.linkedBusinessNone,
   'linkedBusinessOtherCustomer': (l) => l.linkedBusinessOtherCustomer,
   'linkedRentalsNoCharge': (l) => l.linkedRentalsNoCharge,

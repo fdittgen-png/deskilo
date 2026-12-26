@@ -32993,6 +32993,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get lineUnitAddConversionTitle => 'Welche Einheit?';
 
   @override
+  String linkAutoAccept(String business) {
+    return 'Von selbst übernehmen, was $business zu Bestellungen sendet';
+  }
+
+  @override
+  String linkAutoAcceptHint(String business) {
+    return 'Anfangs ausgeschaltet. Ist es eingeschaltet, wird eine Bestellung von $business oder eine Änderung daran angenommen, ohne dass jemand eine Taste drückt. Ein Angebot wartet immer auf einen Menschen. Nichts wird von selbst bestätigt. Was nicht übernommen werden kann, wartet auf Sie.';
+  }
+
+  @override
+  String get linkAutoAcceptResting =>
+      'Verknüpfte Bestellungen sind hier ausgeschaltet, daher wird jetzt nichts übernommen. Ausschalten können Sie dies trotzdem.';
+
+  @override
+  String linkAutoAcceptSince(String date) {
+    return 'Eingeschaltet seit $date.';
+  }
+
+  @override
+  String linkAutoAcceptSinceBy(String date, String person) {
+    return 'Eingeschaltet seit $date von $person.';
+  }
+
+  @override
   String get linkedAccountsIntro =>
       'Melden Sie sich mit einer verknüpften Identität bei diesem Konto an. Die verfügbaren Anbieter hängen von Ihrem Server ab.';
 

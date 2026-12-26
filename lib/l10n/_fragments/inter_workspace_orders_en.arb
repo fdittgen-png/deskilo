@@ -850,5 +850,48 @@
         "type": "String"
       }
     }
+  },
+  "linkAutoAccept": "Take over by itself what {business} sends about orders",
+  "@linkAutoAccept": {
+    "description": "the switch at a link: what the linked business sends about orders is taken over by itself",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkAutoAcceptHint": "Off at first. When it is on, an order from {business} or a change to one is accepted without anyone pressing a button. A quote always waits for a person. Nothing is confirmed by itself. What cannot be taken over waits for you.",
+  "@linkAutoAcceptHint": {
+    "description": "the switch at a link: what the linked business sends about orders is taken over by itself",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkAutoAcceptResting": "Linked orders are switched off here, so nothing is taken over now. You can still switch this off.",
+  "@linkAutoAcceptResting": {
+    "description": "the switch at a link: what the linked business sends about orders is taken over by itself"
+  },
+  "linkAutoAcceptSince": "On since {date}.",
+  "@linkAutoAcceptSince": {
+    "description": "the switch at a link: what the linked business sends about orders is taken over by itself",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "linkAutoAcceptSinceBy": "On since {date}, switched on by {person}.",
+  "@linkAutoAcceptSinceBy": {
+    "description": "the switch at a link: what the linked business sends about orders is taken over by itself",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "person": {
+        "type": "String"
+      }
+    }
   }
 }

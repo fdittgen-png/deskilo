@@ -18022,6 +18022,11 @@
   "@lineUnitAddConversionTitle": {
     "description": "#4545 the title of the choice of the unit to add a conversion for"
   },
+  "linkAutoAccept": "Von selbst übernehmen, was {business} zu Bestellungen sendet",
+  "linkAutoAcceptHint": "Anfangs ausgeschaltet. Ist es eingeschaltet, wird eine Bestellung von {business} oder eine Änderung daran angenommen, ohne dass jemand eine Taste drückt. Ein Angebot wartet immer auf einen Menschen. Nichts wird von selbst bestätigt. Was nicht übernommen werden kann, wartet auf Sie.",
+  "linkAutoAcceptResting": "Verknüpfte Bestellungen sind hier ausgeschaltet, daher wird jetzt nichts übernommen. Ausschalten können Sie dies trotzdem.",
+  "linkAutoAcceptSince": "Eingeschaltet seit {date}.",
+  "linkAutoAcceptSinceBy": "Eingeschaltet seit {date} von {person}.",
   "linkedAccountsIntro": "Melden Sie sich mit einer verknüpften Identität bei diesem Konto an. Die verfügbaren Anbieter hängen von Ihrem Server ab.",
   "linkedAccountsLink": "Verknüpfen",
   "linkedAccountsLinkStarted": "Fahre im Browser fort, um die Verknüpfung abzuschließen.",

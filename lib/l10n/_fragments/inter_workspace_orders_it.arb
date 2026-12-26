@@ -126,5 +126,10 @@
   "counterpartWishKeep": "Mantieni la riga",
   "counterpartWishNothing": "Modifichi prima una quantità, una riga o il giorno.",
   "counterpartWishNoLines": "Resta almeno una riga. Per rinunciare a tutto l’ordine, lo annulli.",
-  "counterpartReasonShown": "{business} legge il motivo che scrive qui."
+  "counterpartReasonShown": "{business} legge il motivo che scrive qui.",
+  "linkAutoAccept": "Riprendere automaticamente ciò che {business} invia sugli ordini",
+  "linkAutoAcceptHint": "All’inizio è disattivato. Quando è attivo, un ordine di {business} o una sua modifica viene accettato senza che nessuno prema un pulsante. Un preventivo aspetta sempre una persona. Nulla viene confermato automaticamente. Ciò che non si può riprendere aspetta Lei.",
+  "linkAutoAcceptResting": "Gli ordini collegati sono disattivati qui, quindi ora non viene ripreso nulla. Può comunque disattivare questa impostazione.",
+  "linkAutoAcceptSince": "Attivo dal {date}.",
+  "linkAutoAcceptSinceBy": "Attivo dal {date}, attivato da {person}."
 }

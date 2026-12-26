@@ -32924,6 +32924,30 @@ class AppLocalizationsIt extends AppLocalizations {
   String get lineUnitAddConversionTitle => 'Quale unità?';
 
   @override
+  String linkAutoAccept(String business) {
+    return 'Riprendere automaticamente ciò che $business invia sugli ordini';
+  }
+
+  @override
+  String linkAutoAcceptHint(String business) {
+    return 'All’inizio è disattivato. Quando è attivo, un ordine di $business o una sua modifica viene accettato senza che nessuno prema un pulsante. Un preventivo aspetta sempre una persona. Nulla viene confermato automaticamente. Ciò che non si può riprendere aspetta Lei.';
+  }
+
+  @override
+  String get linkAutoAcceptResting =>
+      'Gli ordini collegati sono disattivati qui, quindi ora non viene ripreso nulla. Può comunque disattivare questa impostazione.';
+
+  @override
+  String linkAutoAcceptSince(String date) {
+    return 'Attivo dal $date.';
+  }
+
+  @override
+  String linkAutoAcceptSinceBy(String date, String person) {
+    return 'Attivo dal $date, attivato da $person.';
+  }
+
+  @override
   String get linkedAccountsIntro =>
       'Acceda a questo account con un’identità collegata. I provider disponibili dipendono dal suo server.';
 

@@ -32871,6 +32871,30 @@ class AppLocalizationsEs extends AppLocalizations {
   String get lineUnitAddConversionTitle => '¿Qué unidad?';
 
   @override
+  String linkAutoAccept(String business) {
+    return 'Incorporar automáticamente lo que $business envía sobre pedidos';
+  }
+
+  @override
+  String linkAutoAcceptHint(String business) {
+    return 'Desactivado al principio. Cuando está activado, un pedido de $business o un cambio en él se acepta sin que nadie pulse un botón. Un presupuesto siempre espera a una persona. Nada se confirma automáticamente. Lo que no se puede incorporar le espera a usted.';
+  }
+
+  @override
+  String get linkAutoAcceptResting =>
+      'Los pedidos vinculados están desactivados aquí, así que ahora no se incorpora nada. Aun así puede desactivar este ajuste.';
+
+  @override
+  String linkAutoAcceptSince(String date) {
+    return 'Activado desde el $date.';
+  }
+
+  @override
+  String linkAutoAcceptSinceBy(String date, String person) {
+    return 'Activado desde el $date por $person.';
+  }
+
+  @override
   String get linkedAccountsIntro =>
       'Inicie sesión en esta cuenta con una identidad vinculada. Los proveedores disponibles dependen de su servidor.';
 

@@ -329,8 +329,13 @@ void main() {
     expect([for (final l in server.wishes.last.lines) (l.id, l.quantity)], [('mats', 10), ('lamps', 2)]);
   });
 
-  testWidgets('the question that cancels a shared sales order says who reads the reason', (tester) async {
-    for (final stands in [true, false]) {
+  testWidgets('the forms that cancel a shared sales order or close its rest say who reads the reason', (tester) async {
+    for (final (stands, action, confirm, delivered) in [
+      (true, 'order-cancel', 'order-cancel-confirm', null),
+      (false, 'order-cancel', 'order-cancel-confirm', null),
+      (true, 'order-close-rest', 'close-rest-confirm', '4'),
+      (false, 'order-close-rest', 'close-rest-confirm', '4'),
+    ]) {
       await tester.pumpWidget(const SizedBox.shrink());
       final orders = FakeCustomerOrderRepository(clock: () => kTestNow);
       await pumpApp(
@@ -367,16 +372,22 @@ void main() {
             unitLabel: 'Piece',
             unEceCode: 'C62',
             unitPrice: '10',
+            supply: 'goods',
+            itemId: 'item-mats',
           ),
         ],
         orderedOn: kTestNow,
       );
+      if (delivered != null) {
+        final line = orders.linesInForce(workspaceId, 'order-1').single.lineId!;
+        orders.deliveredOf = (_, _) => {line: ExactQuantity.parse(delivered)};
+      }
       container.invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: 'order-1')));
       await _settle(tester);
       await _press(tester, _key('order-more'));
-      await _press(tester, _key('order-cancel'));
-      expect(_key('order-cancel-confirm'), findsOneWidget);
-      expect(_key('counterpart-reason-shown'), stands ? findsOneWidget : findsNothing);
+      await _press(tester, _key(action));
+      expect(_key(confirm), findsOneWidget, reason: action);
+      expect(_key('counterpart-reason-shown'), stands ? findsOneWidget : findsNothing, reason: '$action, $stands');
     }
   });
 

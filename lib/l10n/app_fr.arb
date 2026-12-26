@@ -18022,6 +18022,11 @@
   "@lineUnitAddConversionTitle": {
     "description": "#4545 the title of the choice of the unit to add a conversion for"
   },
+  "linkAutoAccept": "Reprendre automatiquement ce que {business} envoie sur les commandes",
+  "linkAutoAcceptHint": "Désactivé au départ. Une fois activé, une commande de {business} ou une modification est acceptée sans que personne n’appuie sur un bouton. Un devis attend toujours une personne. Rien n’est confirmé automatiquement. Ce qui ne peut pas être repris vous attend.",
+  "linkAutoAcceptResting": "Les commandes liées sont désactivées ici, donc rien n’est repris pour le moment. Vous pouvez tout de même désactiver ce réglage.",
+  "linkAutoAcceptSince": "Activé depuis le {date}.",
+  "linkAutoAcceptSinceBy": "Activé depuis le {date} par {person}.",
   "linkedAccountsIntro": "Connectez-vous à ce compte avec une identité associée. Les fournisseurs disponibles dépendent de votre serveur.",
   "linkedAccountsLink": "Lier",
   "linkedAccountsLinkStarted": "Continuez dans le navigateur pour terminer la liaison.",

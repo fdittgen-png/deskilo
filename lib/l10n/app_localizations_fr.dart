@@ -33011,6 +33011,30 @@ class AppLocalizationsFr extends AppLocalizations {
   String get lineUnitAddConversionTitle => 'Quelle unité ?';
 
   @override
+  String linkAutoAccept(String business) {
+    return 'Reprendre automatiquement ce que $business envoie sur les commandes';
+  }
+
+  @override
+  String linkAutoAcceptHint(String business) {
+    return 'Désactivé au départ. Une fois activé, une commande de $business ou une modification est acceptée sans que personne n’appuie sur un bouton. Un devis attend toujours une personne. Rien n’est confirmé automatiquement. Ce qui ne peut pas être repris vous attend.';
+  }
+
+  @override
+  String get linkAutoAcceptResting =>
+      'Les commandes liées sont désactivées ici, donc rien n’est repris pour le moment. Vous pouvez tout de même désactiver ce réglage.';
+
+  @override
+  String linkAutoAcceptSince(String date) {
+    return 'Activé depuis le $date.';
+  }
+
+  @override
+  String linkAutoAcceptSinceBy(String date, String person) {
+    return 'Activé depuis le $date par $person.';
+  }
+
+  @override
   String get linkedAccountsIntro =>
       'Connectez-vous à ce compte avec une identité associée. Les fournisseurs disponibles dépendent de votre serveur.';
 

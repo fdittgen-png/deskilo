@@ -32658,6 +32658,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lineUnitAddConversionTitle => 'Which unit?';
 
   @override
+  String linkAutoAccept(String business) {
+    return 'Take over by itself what $business sends about orders';
+  }
+
+  @override
+  String linkAutoAcceptHint(String business) {
+    return 'Off at first. When it is on, an order from $business or a change to one is accepted without anyone pressing a button. A quote always waits for a person. Nothing is confirmed by itself. What cannot be taken over waits for you.';
+  }
+
+  @override
+  String get linkAutoAcceptResting =>
+      'Linked orders are switched off here, so nothing is taken over now. You can still switch this off.';
+
+  @override
+  String linkAutoAcceptSince(String date) {
+    return 'On since $date.';
+  }
+
+  @override
+  String linkAutoAcceptSinceBy(String date, String person) {
+    return 'On since $date, switched on by $person.';
+  }
+
+  @override
   String get linkedAccountsIntro =>
       'Sign into this account with any linked identity. The available providers depend on your server.';
 
