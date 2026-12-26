@@ -37,7 +37,7 @@ AS $function$
     'decision', (select jsonb_build_object(
         'decision', d.decision, 'revision', r.revision, 'decided_on', d.decided_on,
         'source', d.source, 'evidence', d.evidence, 'recorded_at', d.recorded_at,
-        'recorded_by_issuer', true)
+        'recorded_by_issuer', d.recorded_by_issuer)
       from public.customer_quote_decisions d
       join public.customer_quote_revisions r on r.id = d.revision_id where d.quote_id = q.id),
     'order', (select jsonb_build_object('order_id', o.id, 'reference', o.reference, 'status', o.status)

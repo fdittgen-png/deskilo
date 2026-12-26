@@ -11,6 +11,7 @@ declare
   v_joins jsonb;
   v_links jsonb;
   v_invoices jsonb;
+  v_orders jsonb;
 begin
   -- a personal read across businesses: no one, or an assistant acting for someone, reads nothing
   if auth.uid() is null then
@@ -91,22 +92,38 @@ begin
     v_invoices := null;
   end;
 
+  begin
+    select coalesce(jsonb_object_agg(x.ws, x.said), '{}'::jsonb) into v_orders
+      from (select me.workspace_id as ws, jsonb_build_object('count', count(*), 'since', min(o.proposed_at)) as said
+              from public.members me
+              cross join lateral public.interworkspace_rights(me.workspace_id) r
+              join public.interworkspace_orders o on o.state = 'proposed'
+                   and (r.sells and o.workspace_id = me.workspace_id and o.origin = 'purchase_order'
+                        or r.buys and o.buyer_workspace_id = me.workspace_id and o.origin <> 'purchase_order')
+                   and public.interworkspace_stands(o) and public.interworkspace_current(o)
+             where me.user_id = auth.uid() and me.status = 'active'
+             group by 1) x;
+  exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' then
+    v_orders := null;
+  end;
+
   -- the rights decide here, once per business, what of the above leaves the server
   return coalesce((
     with b as materialized (
       select me.workspace_id as id,
              (me.is_admin or me.is_owner) and public.has_permission(me.workspace_id, 'manageMembers') as links,
-             (select r.files or r.linked from public.einvoice_inbox_rights(me.workspace_id) r) as invoices
+             (select r.files or r.linked from public.einvoice_inbox_rights(me.workspace_id) r) as invoices,
+             (select r.sells or r.buys from public.interworkspace_rights(me.workspace_id) r) as orders
         from public.members me
        where me.user_id = auth.uid() and me.status = 'active')
     select jsonb_agg(jsonb_build_object('workspace_id', b.id, 'failed', (
                select coalesce(jsonb_agg(k.kind order by k.at), '[]'::jsonb)
                  from (values (1, 'requests', true, v_requests), (2, 'joins', true, v_joins),
-                              (3, 'links', b.links, v_links), (4, 'invoices', b.invoices, v_invoices)) k(at, kind, mine, read)
+                              (3, 'links', b.links, v_links), (4, 'invoices', b.invoices, v_invoices), (5, 'orders', b.orders, v_orders)) k(at, kind, mine, read)
                 where k.mine and k.read is null))
              || (select coalesce(jsonb_object_agg(k.kind, coalesce(k.read -> b.id::text, '{"count": 0}'::jsonb)), '{}'::jsonb)
                    from (values ('requests', true, v_requests), ('joins', true, v_joins),
-                                ('links', b.links, v_links), ('invoices', b.invoices, v_invoices)) k(kind, mine, read)
+                                ('links', b.links, v_links), ('invoices', b.invoices, v_invoices), ('orders', b.orders, v_orders)) k(kind, mine, read)
                   where k.mine and k.read is not null)
              order by b.id)
       from b), '[]'::jsonb);

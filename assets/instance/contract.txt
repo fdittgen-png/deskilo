@@ -1187,8 +1187,8 @@ constraint customer_quote_decisions.customer_quote_decisions_decision_check CHEC
 constraint customer_quote_decisions.customer_quote_decisions_evidence_check CHECK ((char_length(evidence) <= 1000))
 constraint customer_quote_decisions.customer_quote_decisions_pkey PRIMARY KEY (id)
 constraint customer_quote_decisions.customer_quote_decisions_quote_id_key UNIQUE (quote_id)
-constraint customer_quote_decisions.customer_quote_decisions_recorded_by_issuer_check CHECK (recorded_by_issuer)
-constraint customer_quote_decisions.customer_quote_decisions_source_check CHECK ((source = ANY (ARRAY['received_outside_app'::text, 'verbal'::text, 'email'::text, 'other'::text])))
+constraint customer_quote_decisions.customer_quote_decisions_recorder_check CHECK (((recorded_by_issuer = (source <> 'linked_business'::text)) AND (recorded_by_issuer = (recorded_by_member_id IS NOT NULL))))
+constraint customer_quote_decisions.customer_quote_decisions_source_check CHECK ((source = ANY (ARRAY['received_outside_app'::text, 'verbal'::text, 'email'::text, 'other'::text, 'linked_business'::text])))
 constraint customer_quote_decisions.customer_quote_decisions_workspace_id_quote_id_fkey FOREIGN KEY (workspace_id, quote_id) REFERENCES customer_quotes(workspace_id, id) ON DELETE CASCADE
 constraint customer_quote_decisions.customer_quote_decisions_workspace_id_revision_id_fkey FOREIGN KEY (workspace_id, revision_id) REFERENCES customer_quote_revisions(workspace_id, id) ON DELETE CASCADE
 constraint customer_quote_decisions.system_columns_order CHECK ((modified_datetime >= created_datetime))
@@ -1646,6 +1646,30 @@ constraint instance_notices.system_columns_order CHECK ((modified_datetime >= cr
 constraint instance_owner_claims.instance_owner_claims_email_check CHECK (((email = lower(email)) AND (email ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$'::text)))
 constraint instance_owner_claims.instance_owner_claims_pkey PRIMARY KEY (email)
 constraint instance_owner_claims.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint interworkspace_orders.interworkspace_orders_answered_by_fkey FOREIGN KEY (answered_by) REFERENCES members(id) ON DELETE SET NULL
+constraint interworkspace_orders.interworkspace_orders_buyer_workspace_id_fkey FOREIGN KEY (buyer_workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint interworkspace_orders.interworkspace_orders_check CHECK ((buyer_workspace_id <> workspace_id))
+constraint interworkspace_orders.interworkspace_orders_check1 CHECK (((state = 'refused'::text) = (reason <> ''::text)))
+constraint interworkspace_orders.interworkspace_orders_check2 CHECK (((state = 'ended'::text) OR ((state = 'proposed'::text) = (answered_at IS NULL))))
+constraint interworkspace_orders.interworkspace_orders_document_revision_check CHECK ((document_revision >= 1))
+constraint interworkspace_orders.interworkspace_orders_history_check CHECK ((jsonb_typeof(history) = 'array'::text))
+constraint interworkspace_orders.interworkspace_orders_origin_check CHECK ((origin = ANY (ARRAY['quote'::text, 'sales_order'::text, 'purchase_order'::text])))
+constraint interworkspace_orders.interworkspace_orders_payload_check CHECK ((jsonb_typeof(payload) = 'object'::text))
+constraint interworkspace_orders.interworkspace_orders_pkey PRIMARY KEY (id)
+constraint interworkspace_orders.interworkspace_orders_proposed_by_fkey FOREIGN KEY (proposed_by) REFERENCES members(id) ON DELETE SET NULL
+constraint interworkspace_orders.interworkspace_orders_purchase_order_id_fkey FOREIGN KEY (purchase_order_id) REFERENCES purchase_orders(id) ON DELETE SET NULL
+constraint interworkspace_orders.interworkspace_orders_purchase_order_id_key UNIQUE (purchase_order_id)
+constraint interworkspace_orders.interworkspace_orders_quote_id_key UNIQUE (quote_id)
+constraint interworkspace_orders.interworkspace_orders_reason_check CHECK ((char_length(reason) <= 500))
+constraint interworkspace_orders.interworkspace_orders_sales_order_id_key UNIQUE (sales_order_id)
+constraint interworkspace_orders.interworkspace_orders_state_check CHECK ((state = ANY (ARRAY['proposed'::text, 'linked'::text, 'refused'::text, 'ended'::text])))
+constraint interworkspace_orders.interworkspace_orders_sync_state_check CHECK ((sync_state = 'in_sync'::text))
+constraint interworkspace_orders.interworkspace_orders_version_check CHECK ((version >= 1))
+constraint interworkspace_orders.interworkspace_orders_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint interworkspace_orders.interworkspace_orders_workspace_id_quote_id_fkey FOREIGN KEY (workspace_id, quote_id) REFERENCES customer_quotes(workspace_id, id) ON DELETE SET NULL (quote_id)
+constraint interworkspace_orders.interworkspace_orders_workspace_id_sales_order_id_fkey FOREIGN KEY (workspace_id, sales_order_id) REFERENCES customer_orders(workspace_id, id) ON DELETE SET NULL (sales_order_id)
+constraint interworkspace_orders.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint interworkspace_orders.system_company_present CHECK ((company_id IS NOT NULL))
 constraint invitations.invitations_code_key UNIQUE (code)
 constraint invitations.invitations_invited_first_name_check CHECK ((char_length(invited_first_name) <= 120))
 constraint invitations.invitations_invited_last_name_check CHECK ((char_length(invited_last_name) <= 120))
@@ -2907,7 +2931,7 @@ constraint purchase_orders.purchase_orders_number_check CHECK ((number >= 1))
 constraint purchase_orders.purchase_orders_pkey PRIMARY KEY (id)
 constraint purchase_orders.purchase_orders_recipient_email_check CHECK ((char_length(recipient_email) <= 254))
 constraint purchase_orders.purchase_orders_revision_check CHECK ((revision >= 1))
-constraint purchase_orders.purchase_orders_sent_via_check CHECK ((sent_via = ANY (ARRAY['print'::text, 'email'::text])))
+constraint purchase_orders.purchase_orders_sent_via_check CHECK ((sent_via = ANY (ARRAY['print'::text, 'email'::text, 'linked'::text])))
 constraint purchase_orders.purchase_orders_state_check CHECK ((state = ANY (ARRAY['draft'::text, 'sent'::text, 'partly_received'::text, 'received'::text, 'cancelled'::text])))
 constraint purchase_orders.purchase_orders_supplier_id_fkey FOREIGN KEY (supplier_id) REFERENCES suppliers(id)
 constraint purchase_orders.purchase_orders_workspace_id_created_by_member_id_fkey FOREIGN KEY (workspace_id, created_by_member_id) REFERENCES members(workspace_id, id)
@@ -5042,6 +5066,7 @@ routine public.absence_unask(p_absence_id uuid, p_me uuid) -> void | function | 
 routine public.absence_withdraw_v1(p_workspace_id uuid, p_request_id uuid, p_absence_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:adc8f7fbc9c4
 routine public.absences_v1(p_workspace_id uuid, p_from date, p_to date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:1e9c932681c4
 routine public.accept_commitment_variance_v1(p_workspace_id uuid, p_occurrence_id uuid, p_purchase_id uuid, p_line_no integer, p_amount_cents bigint, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8526b99f940a
+routine public.accept_counterpart_v1(p_workspace_id uuid, p_id uuid, p_version integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2ae70cf3e81a
 routine public.accept_privacy_policy(p_version text) -> void | function | definer | volatile | exec:authenticated,service_role | body:f66d5b7a2f31
 routine public.account_audience_of(p_user uuid, p_field text) -> text | function | definer | stable | exec:service_role | body:f3ecc8c826e6
 routine public.account_auth_locale(p_user uuid) -> text | function | definer | stable | exec:service_role | body:0fb98fd8f84f
@@ -5586,6 +5611,7 @@ routine public.counter_tse_tx_brief(p_tx counter_tse_transactions) -> jsonb | fu
 routine public.counter_tse_units(p_workspace_id uuid, p_before timestamp with time zone) -> jsonb | function | invoker | stable | exec:service_role | body:c4a81f4e68ac
 routine public.counter_tse_vat_amounts(p_workspace_id uuid, p_receipt_id uuid) -> jsonb | function | invoker | stable | exec:service_role | body:57369b56f4fe
 routine public.counter_tse_vat_rate(p_percent numeric) -> text | function | invoker | immutable | exec:service_role | body:0308d449eb90
+routine public.counterparts_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:570525da1344
 routine public.country_code_normalised() -> trigger | function | invoker | volatile | exec:service_role | body:10bfd5bc91e2
 routine public.country_code_ok(p_code text, p_allow_empty boolean) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:79a78296b7cd
 routine public.country_codes_ok(p_codes text[]) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:0350c732d705
@@ -5670,10 +5696,11 @@ routine public.customer_order_v1(p_workspace_id uuid, p_order_id uuid) -> jsonb 
 routine public.customer_orders_readable(p_workspace uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:4fca48999865
 routine public.customer_orders_v1(p_workspace_id uuid, p_status text, p_counts boolean, p_type text, p_late boolean) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:274a3afd198e
 routine public.customer_quote_actor(p_workspace uuid) -> members | function | definer | stable | exec:service_role | body:960642c8bb9a
+routine public.customer_quote_decide(p_workspace_id uuid, p_quote_id uuid, p_revision integer, p_decision text, p_decided_on date, p_source text, p_evidence text, p_recorder uuid) -> jsonb | function | definer | volatile | exec:service_role | body:2d2bf96c5a5e
 routine public.customer_quote_dry_run(p_workspace uuid, p_actor members, p_subject uuid, p_lines jsonb, p_on date) -> jsonb | function | definer | volatile | exec:service_role | body:3af87de5f3cd
 routine public.customer_quote_frozen() -> trigger | function | invoker | volatile | exec:service_role | body:a7af5988fd9e
 routine public.customer_quote_header_clean(p_workspace_id uuid, p_header jsonb) -> jsonb | function | invoker | stable | exec:service_role | body:d0b54d39c66d
-routine public.customer_quote_json(q customer_quotes) -> jsonb | function | definer | stable | exec:service_role | body:f1a4bc4e984d
+routine public.customer_quote_json(q customer_quotes) -> jsonb | function | definer | stable | exec:service_role | body:9fae93392c25
 routine public.customer_quote_line_clean(p_line jsonb, p_index integer) -> jsonb | function | invoker | stable | exec:service_role | body:bbb96ff14447
 routine public.customer_quote_lines_clean(p_lines jsonb) -> jsonb | function | invoker | stable | exec:service_role | body:07ce631a5a1c
 routine public.customer_quote_v1(p_workspace_id uuid, p_quote_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:20334cce7f88
@@ -6025,6 +6052,20 @@ routine public.instance_set_mcp_loopback_clients(p_enabled boolean) -> jsonb | f
 routine public.instance_set_mcp_runtime(p_enabled boolean, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:00484ee8582c
 routine public.instance_trace_reports_v1(p_limit integer, p_before timestamp with time zone) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:afb607629efa
 routine public.instance_trace_timings_v1(p_from timestamp with time zone, p_to timestamp with time zone, p_route text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:dedc2ec9777b
+routine public.interworkspace_buyer_item(p_workspace_id uuid, p_supplier uuid, p_code text) -> TABLE(item_id uuid, variant_id uuid) | function | definer | stable | exec:service_role | body:4fc727c0f6cd
+routine public.interworkspace_current(p_order interworkspace_orders) -> boolean | function | definer | stable | exec:service_role | body:65d15565f987
+routine public.interworkspace_make_purchase_order(p_workspace_id uuid, p_supplier uuid, p_terms jsonb, p_request_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:fa50bd0c92da
+routine public.interworkspace_make_sales_order(p_workspace_id uuid, p_customer uuid, p_terms jsonb, p_request_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:3119162215ee
+routine public.interworkspace_pair(p_seller uuid, p_buyer uuid, p_quote boolean, p_member uuid, p_supplier uuid, OUT billing_link_id uuid, OUT member_id uuid, OUT party_link_id uuid, OUT supplier_id uuid) -> record | function | definer | volatile | exec:service_role | body:504e1838e98f
+routine public.interworkspace_purchase_terms(p_order purchase_orders) -> jsonb | function | definer | stable | exec:service_role | body:59144fa48d3d
+routine public.interworkspace_received(p_workspace_id uuid, p_id uuid, OUT me uuid, OUT found_order interworkspace_orders) -> record | function | definer | volatile | exec:service_role | body:ef26db19e9f4
+routine public.interworkspace_rights(p_workspace_id uuid, OUT sells boolean, OUT buys boolean) -> record | function | definer | stable | exec:service_role | body:ae713cf6786d
+routine public.interworkspace_sales_terms(p_workspace_id uuid, p_reference text, p_lines jsonb, p_frozen jsonb, p_issued_on date, p_valid_until date, p_wanted_on date) -> jsonb | function | definer | stable | exec:service_role | body:5ab3035fb79e
+routine public.interworkspace_seller_code(p_workspace_id uuid, p_item uuid, p_variant uuid) -> text | function | definer | stable | exec:service_role | body:c178a2a0532e
+routine public.interworkspace_seller_item(p_workspace_id uuid, p_code text) -> TABLE(item_id uuid, variant_id uuid) | function | definer | stable | exec:service_role | body:4e76ed6b73db
+routine public.interworkspace_stands(p_order interworkspace_orders) -> boolean | function | definer | stable | exec:service_role | body:b44393232f7a
+routine public.interworkspace_take_sales_order() -> trigger | function | definer | volatile | exec:service_role | body:7c1c26d2c182
+routine public.interworkspace_terms_change(p_old jsonb, p_new jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:0194542f6d54
 routine public.invitation_preview(p_code text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0fc4c09e55ef
 routine public.invitation_state(p_code text) -> jsonb | function | definer | stable | exec:service_role | body:acc7d077ddfe
 routine public.invoice_credit_goods_return(p_workspace_id uuid, p_actor uuid, p_invoice_id uuid, p_credit_id uuid) -> integer | function | definer | volatile | exec:service_role | body:acd96d25fcc4
@@ -6607,7 +6648,7 @@ routine public.my_settings(p_workspace uuid) -> jsonb | function | definer | sta
 routine public.my_starred_messages() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6910f2684291
 routine public.my_visibility() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c2c7385c78e7
 routine public.my_visibility_network_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:780dba879d48
-routine public.my_waiting_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:8456d456dff9
+routine public.my_waiting_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:cd56aee3fbf7
 routine public.my_workspace_applications(p_before_at timestamp with time zone, p_before_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:dce9aefcef2b
 routine public.my_workspace_hosts_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:fd101ad4aefc
 routine public.my_workspace_inbox_v1(p_before_at timestamp with time zone, p_before_key text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c3dd6d3ba4e1
@@ -6839,6 +6880,7 @@ routine public.project_invoice_entries(w uuid, op text, data jsonb, p freelance_
 routine public.project_overview(w uuid, project uuid) -> jsonb | function | invoker | stable | exec:service_role | body:e0c4d15b2221
 routine public.project_schedule_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:44957ec638fa
 routine public.project_work_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ce8d543c1891
+routine public.propose_counterpart_v1(p_workspace_id uuid, p_kind text, p_document_id uuid, p_revision integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a8593546f2d1
 routine public.propose_price_negotiation(p_member_id uuid, p_fee_cents integer, p_overage_fee_cents integer, p_discount_percent numeric, p_note text, p_valid_from date, p_subscription_pct integer, p_items jsonb) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:629fe93a2903
 routine public.protect_enrolled_installation() -> trigger | function | invoker | volatile | exec: | body:1bfa66ade934
 routine public.protect_federation_history() -> trigger | function | invoker | volatile | exec: | body:c94e1c8518c3
@@ -6965,7 +7007,7 @@ routine public.record_applied_event(p_workspace_id uuid, p_type text, p_actor uu
 routine public.record_badge_auth_failure(p_hash text, p_workspace uuid, p_kiosk uuid, p_tried_for uuid) -> void | function | definer | volatile | exec:service_role | body:f63b543ea96c
 routine public.record_book_export_v1(p_workspace_id uuid, p_format_id text, p_from date, p_to date, p_sha256 text, p_bytes bigint, p_rows integer, p_documents integer, p_declared jsonb, p_profile_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f7a3f4577119
 routine public.record_credential_change(p_workspace_id uuid, p_area text, p_provider text, p_keys text[], p_change text) -> void | function | definer | volatile | exec:service_role | body:8068bcf92db6
-routine public.record_customer_quote_decision_v1(p_workspace_id uuid, p_quote_id uuid, p_revision integer, p_decision text, p_decided_on date, p_source text, p_evidence text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:33127ce126ca
+routine public.record_customer_quote_decision_v1(p_workspace_id uuid, p_quote_id uuid, p_revision integer, p_decision text, p_decided_on date, p_source text, p_evidence text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b669a5e489a2
 routine public.record_einvoice_lookup_v1(p_id uuid, p_phase text, p_external_id text, p_receipt jsonb, p_verdict jsonb, p_query_error text) -> jsonb | function | definer | volatile | exec:service_role | body:430c178ab1df
 routine public.record_einvoice_outcome_v1(p_id uuid, p_generation integer, p_owner uuid, p_phase text, p_external_id text, p_detail text, p_receipt jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:1b0b05630686
 routine public.record_file_deliveries_v1(p_workspace_id uuid, p_target_id text, p_issuer_site_id uuid, p_book_export_id uuid, p_documents jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d5763f79374d
@@ -7000,6 +7042,7 @@ routine public.refresh_public_person_card(p_user uuid) -> void | function | defi
 routine public.refresh_public_profile_cards() -> trigger | function | definer | volatile | exec:service_role | body:7f06cc08be01
 routine public.refresh_public_workspace_card(p_workspace uuid) -> void | function | definer | volatile | exec:service_role | body:892cbaf73476
 routine public.refuse(p_code text, p_detail jsonb, p_message text) -> void | function | invoker | immutable | exec:authenticated,service_role | body:de85b1ee3ba6
+routine public.refuse_counterpart_v1(p_workspace_id uuid, p_id uuid, p_version integer, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8e5f4c432e2b
 routine public.refuse_match_of_moved_credit() -> trigger | function | definer | volatile | exec:service_role | body:2089991bdfec
 routine public.refuse_move_of_taken_back_credit() -> trigger | function | definer | volatile | exec:service_role | body:9ae225a383e6
 routine public.refuse_own_decision(p_workspace_id uuid, p_permission text, p_member_id uuid, p_message text, p_also text, p_limit_counts boolean) -> void | function | definer | stable | exec:service_role | body:df5bf2611071
@@ -8521,6 +8564,7 @@ trigger customer_order_revisions.customer_order_revisions_line_numbers CREATE TR
 trigger customer_order_revisions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.customer_order_revisions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger customer_order_ship_dates.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.customer_order_ship_dates FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger customer_orders.customer_orders_frozen CREATE TRIGGER customer_orders_frozen BEFORE DELETE ON public.customer_orders FOR EACH ROW EXECUTE FUNCTION customer_order_frozen()
+trigger customer_orders.customer_orders_interworkspace CREATE TRIGGER customer_orders_interworkspace AFTER INSERT ON public.customer_orders FOR EACH ROW WHEN ((new.origin_quote_id IS NOT NULL)) EXECUTE FUNCTION interworkspace_take_sales_order()
 trigger customer_orders.customer_orders_number CREATE TRIGGER customer_orders_number BEFORE INSERT ON public.customer_orders FOR EACH ROW EXECUTE FUNCTION customer_document_number_at_creation('order')
 trigger customer_orders.customer_orders_origin_kept CREATE TRIGGER customer_orders_origin_kept BEFORE UPDATE OF origin_quote_id ON public.customer_orders FOR EACH ROW EXECUTE FUNCTION customer_order_origin_kept()
 trigger customer_orders.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.customer_orders FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -8645,6 +8689,7 @@ trigger installation_identity.zz_system_columns_stamp CREATE TRIGGER zz_system_c
 trigger instance_delegates.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.instance_delegates FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger instance_notices.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.instance_notices FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger instance_owner_claims.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.instance_owner_claims FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger interworkspace_orders.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.interworkspace_orders FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger invitations.customer_subject_refused CREATE TRIGGER customer_subject_refused BEFORE INSERT OR UPDATE OF member_id ON public.invitations FOR EACH ROW EXECUTE FUNCTION reject_customer_subject('member_id')
 trigger invitations.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.invitations FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger invoice_dunning_holds.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.invoice_dunning_holds FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()

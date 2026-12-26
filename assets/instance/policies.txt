@@ -350,6 +350,8 @@ public.instance_notices.mcp_delegated_deny
 public.instance_notices.personal_native_session
 public.instance_owner_claims.mcp_delegated_deny
 public.instance_owner_claims.personal_native_session
+public.interworkspace_orders.interworkspace_orders_select
+public.interworkspace_orders.mcp_delegated_deny
 public.invitations.invitations_select
 public.invitations.mcp_delegated_deny
 public.invoice_dunning_holds.invoice_dunning_holds_select
