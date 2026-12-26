@@ -11,6 +11,7 @@ begin
   if not public.has_permission(p_workspace_id, 'manageBilling') then
     raise exception 'only owners may configure number sequences' using errcode = 'DKN01';
   end if;
+  perform public.require_feature(p_workspace_id, 'numberSequences');
   insert into public.number_sequences (workspace_id, journal)
   values (p_workspace_id, p_journal) on conflict (workspace_id, journal) do nothing;
   select * into v_seq from public.number_sequences

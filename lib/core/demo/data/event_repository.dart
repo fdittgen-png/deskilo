@@ -622,6 +622,8 @@ class FakeEventRepository implements EventRepository {
     required PaymentTerms terms,
     String reason = '',
   }) async {
+    // going back to the usual terms goes on
+    if (!terms.isEmpty) requireFunction?.call(WorkspaceFeature.memberPaymentTerms);
     paymentTermsRequests.add((memberId: memberId, terms: terms, reason: reason));
     for (var i = 0; i < events.length; i++) {
       final e = events[i];

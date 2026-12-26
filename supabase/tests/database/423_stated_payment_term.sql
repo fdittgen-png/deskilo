@@ -12,8 +12,8 @@ $$;
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 values (pg_temp.u(1), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
         'term@example.test', '', now(), now(), now());
-insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by)
-values (pg_temp.u(101), 'Terms', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1));
+insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags)
+values (pg_temp.u(101), 'Terms', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"invoicing": true, "dunning": true}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status)
 values (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active');
 -- The rules as an import or a template leaves them: the term mirrors the

@@ -61,7 +61,9 @@ begin
     if p_tax is not null then
       update public.workspaces w set vat_regime = v_regime, vat_regime_confirmed_at = now() where w.id = v_ws;
       if v_regime = 'vat_registered' then
+        perform set_config('deskilo.first_vat_rates', v_ws::text, true);
         perform public.set_vat_rates(v_ws, p_tax -> 'rates');
+        perform set_config('deskilo.first_vat_rates', '', true);
       end if;
     end if;
   end loop;

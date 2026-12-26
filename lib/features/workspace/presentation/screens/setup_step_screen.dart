@@ -44,6 +44,7 @@ import '../widgets/setup_new_members_step.dart';
 import '../widgets/setup_notifications_step.dart';
 import '../widgets/setup_return_bar.dart' show openStepScreen;
 import '../widgets/setup_run_pages.dart';
+import '../widgets/switched_off_notice.dart';
 
 /// The page of one step, with one title: the step's own.
 class SetupStepScreen extends ConsumerWidget {
@@ -136,7 +137,33 @@ class SetupStepScreen extends ConsumerWidget {
   bool _moneyRecorded(WidgetRef ref, String workspaceId) =>
       moneyRecorded?.call(ref, workspaceId) ?? false;
 
-  Widget _page(WidgetRef ref, Workspace workspace) =>
+  /// The functions whose step has nothing to do while they are off: the server takes nothing of what it writes. The
+  /// other steps still store what they ask for, ready for the day their function is switched on.
+  static const _refusedWhileOff = {
+    WorkspaceFeature.services, WorkspaceFeature.onlinePayments, WorkspaceFeature.vatManagement,
+    WorkspaceFeature.numberSequences, WorkspaceFeature.invoicePdfTemplate, WorkspaceFeature.dunning,
+  };
+
+  /// The function this step sets up, while it is switched off and nothing the step writes would be taken.
+  WorkspaceFeature? _switchedOff(WidgetRef ref) {
+    final feature = setupSteps.where((s) => s.id == stepId).firstOrNull?.feature;
+    return !_refusedWhileOff.contains(feature) || ref.watch(enabledFeaturesSyncProvider).contains(feature)
+        ? null
+        : feature;
+  }
+
+  /// The step's own page, or that its function is switched off.
+  Widget _page(WidgetRef ref, Workspace workspace) => switch (_switchedOff(ref)) {
+    final off? => ListView(
+      key: const ValueKey('setup-step-switched-off'),
+      padding: AppSpacing.lgAll,
+      children: [SwitchedOffNotice(feature: off)],
+    ),
+    null => _open(ref, workspace),
+  };
+
+  /// The page of a step whose function is on.
+  Widget _open(WidgetRef ref, Workspace workspace) =>
       switch (SetupStepId.fromWire(stepId)) {
         SetupStepId.basics => SetupBasicsStep(
           workspace: workspace,

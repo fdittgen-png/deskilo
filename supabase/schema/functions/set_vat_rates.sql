@@ -25,6 +25,11 @@ begin
       v_defaults := v_defaults + 1;
     end if;
   end loop;
+  if jsonb_array_length(p_rates) > 0
+     and p_workspace_id::text is distinct from current_setting('deskilo.first_vat_rates', true)
+     and exists (select 1 from public.vat_rates r where r.workspace_id = p_workspace_id) then
+    perform public.require_feature(p_workspace_id, 'vatManagement');
+  end if;
   if jsonb_array_length(p_rates) > 0 and v_defaults <> 1 then
     raise exception 'exactly one rate must be the default';
   end if;

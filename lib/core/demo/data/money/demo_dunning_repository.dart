@@ -3,6 +3,7 @@ import 'package:deskilo/features/money/domain/dunning.dart';
 import 'package:deskilo/features/money/domain/dunning_repository.dart';
 
 import '../demo_money.dart';
+import '../demo_workspace_domain.dart';
 
 /// #2591 — the demo's dunning policy, its sweep and the holds, answered
 /// from one space's in-memory money store ([DemoMoney]); every other
@@ -22,6 +23,8 @@ class DemoDunning implements DunningRepository {
 
   @override
   Future<void> setDunningRules(String workspaceId, DunningRules rules) async {
+    _m.functions?.require(WorkspaceFeature.dunning, workspaceId,
+        oneOf: const [WorkspacePermission.workspaceSettings, WorkspacePermission.manageBilling]);
     _m.dunningRules = rules;
   }
 

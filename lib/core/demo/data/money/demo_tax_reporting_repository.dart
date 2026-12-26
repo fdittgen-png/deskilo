@@ -6,6 +6,7 @@ import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 
 import '../book_profile_repository.dart' show demoDayOf, demoTaxReference;
 import '../demo_money.dart';
+import '../demo_workspace_domain.dart';
 import 'demo_book_matches.dart';
 
 /// #2591 — the demo's VAT rates and returns, answered from one space's
@@ -48,6 +49,7 @@ class DemoTaxReporting implements TaxReportingRepository {
     required DateTime periodStart,
     required DateTime periodEnd,
   }) async {
+    _m.functions?.require(WorkspaceFeature.vatDeclarations, workspaceId, ownerOnly: true);
     final existing = _m.vatDeclarations.indexWhere(
       (d) => d.periodStart == periodStart && d.periodEnd == periodEnd,
     );
@@ -171,6 +173,11 @@ class DemoTaxReporting implements TaxReportingRepository {
 
   @override
   Future<void> setVatRates(String workspaceId, List<VatRate> rates) async {
+    // the first rates of a business, and the end of every rate, go on whatever is off
+    if (rates.isNotEmpty && (_m.vatRatesOfCreated[workspaceId] ?? _m.vatRates).isNotEmpty) {
+      _m.functions?.require(WorkspaceFeature.vatManagement, workspaceId,
+          oneOf: const [WorkspacePermission.manageBilling]);
+    }
     // Mirror set_vat_rates' precondition rather than accepting a set the
     // server would reject. An EMPTY set is allowed: that is how VAT is
     // turned back off.
