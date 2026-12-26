@@ -122,7 +122,7 @@ class ProjectEntryCard extends ConsumerWidget {
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
                 child: ProjectBookingLine(booking: booking),
               ),
             ),

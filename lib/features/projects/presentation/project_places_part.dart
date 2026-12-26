@@ -156,7 +156,8 @@ class _ProjectPlacesPartState extends ConsumerState<ProjectPlacesPart> {
             if (fitting.isEmpty) return const SizedBox.shrink();
             // many bookings would push the work of the project off the page: they open on demand
             return ExpansionTile(
-              key: const ValueKey('project-place-offers'),
+              // a key of its own in the page's storage: without it the tile reads the scroll offset of the page
+              key: const PageStorageKey<String>('project-place-offers'),
               initiallyExpanded: fitting.length <= _shownAtOnce,
               tilePadding: EdgeInsets.zero,
               shape: const Border(),
