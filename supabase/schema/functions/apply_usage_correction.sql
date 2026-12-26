@@ -30,7 +30,8 @@ begin
     update public.reservations
        set ends_at = v_rec.checked_out_at
      where id = v_rec.reservation_id
-       and ends_at > v_rec.checked_out_at;
+       and ends_at > v_rec.checked_out_at
+       and not rented;
   end if;
 end;
 $function$

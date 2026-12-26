@@ -3,7 +3,7 @@
   "@featureSpaceRentalTitle": {
     "description": "#4690 renting out a space"
   },
-  "featureSpaceRentalDesc": "Rent a level, an office, a table or a seat of your business to a billing customer, for a length in hours, half days, days, weeks, months or years, or for any time. The booking holds the place, and its price, from the place’s rate card, is charged to the customer.",
+  "featureSpaceRentalDesc": "Rent a level, an office, a table or a seat of your business to a customer or a member, for a length in hours, half days, days, weeks, months or years, or for any time. The booking holds the place, and its price, from the place’s rate card, is charged to them.",
   "@featureSpaceRentalDesc": {
     "description": "#4690 renting out a space"
   },
@@ -53,7 +53,7 @@
   "@spaceRentalNoFee": {
     "description": "#4690 renting out a space"
   },
-  "spaceRentalCustomerGone": "This customer is archived or no longer a billing customer.",
+  "spaceRentalCustomerGone": "This person is archived or no longer on record here.",
   "@spaceRentalCustomerGone": {
     "description": "#4690 renting out a space"
   },
@@ -319,7 +319,7 @@
       }
     }
   },
-  "spaceRentalPageHint": "Rent a place, a floor or a whole site to a customer, and see the price before you confirm.",
+  "spaceRentalPageHint": "Rent a place, a floor or a whole site to a customer or a member, and see the price before you confirm.",
   "@spaceRentalPageHint": {
     "description": "Page of renting out: what its Rent out button does"
   },

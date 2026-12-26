@@ -159,6 +159,19 @@ mixin FakeWorkspaceMembers on FakeWorkspaceState
         ...extraMyMemberships,
       ].where((m) => m.workspaceId == workspaceId).firstOrNull ??
       myMember.copyWith(workspaceId: workspaceId);
+
+  /// Whether [memberId] is a person the business has on record, active or paused; a kiosk is none.
+  bool isOnRecord(String memberId) => [myMember, ...otherMembers].any(
+    (m) =>
+        m.id == memberId && !m.isKiosk && (m.status == MemberStatus.active || m.status == MemberStatus.paused),
+  );
+
+  /// The name [memberId] goes by: their account's, or the one the business keeps for them; empty when it knows none.
+  String nameOf(String memberId) =>
+      memberNames[memberId] ??
+      otherMembers.where((m) => m.id == memberId).firstOrNull?.managedIdentity.fullName ??
+      '';
+
   @override
   Future<Map<String, String>> fetchMemberNames(String workspaceId) async => {
     ...memberNames,

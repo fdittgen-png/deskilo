@@ -122,7 +122,7 @@ begin
         if (
           select count(*) from public.reservations r2
           where r2.member_id = v_subject.id and r2.id <> v_res.id
-            and r2.status = 'checked_in' and r2.ends_at > now()
+            and r2.status = 'checked_in' and r2.ends_at > now() and not r2.rented and not v_res.rented
         ) >= public.member_simultaneous_allowance(v_subject.id) then
           raise exception 'already checked in elsewhere' using errcode = 'DKK20';
         end if;
@@ -212,7 +212,7 @@ begin
       if (
         select count(*) from public.reservations r2
         where r2.member_id = v_subject.id and r2.id <> v_res.id
-          and r2.status = 'checked_in' and r2.ends_at > now()
+          and r2.status = 'checked_in' and r2.ends_at > now() and not r2.rented and not v_res.rented
       ) >= public.member_simultaneous_allowance(v_subject.id) then
         raise exception 'already checked in elsewhere' using errcode = 'DKK20';
       end if;

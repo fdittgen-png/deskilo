@@ -26,101 +26,22 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/issue_attempt.dart';
+import '../../domain/customer_order.dart' show OrderRefusal;
+import '../../domain/customer_quote.dart' show QuoteRefusal;
 import '../../domain/payment_term_profile.dart';
-import '../../domain/previewed_document.dart';
 import '../../domain/quote_conversion.dart';
+import '../../domain/quote_deposit.dart';
 import '../../providers/business_day_provider.dart';
 import '../../providers/money_providers.dart' show invoicesProvider;
 import '../../providers/payment_term_profile_providers.dart';
 import '../../providers/standalone_invoice_providers.dart';
+import '../quotes/quote_deposit_hold.dart';
 import '../widgets/linked_delivery.dart';
+import 'invoice_from_document.dart';
 import 'previewed_document_card.dart';
 import 'standalone_missing_text.dart';
 
-/// What the agreed document says on the sheet, in its own words.
-@immutable
-class InvoiceFromDocumentWords {
-  const InvoiceFromDocumentWords({
-    required this.title,
-    required this.intro,
-    required this.agreed,
-    required this.differs,
-    required this.unreached,
-  });
-
-  final String title;
-  final String intro;
-
-  /// The total that was agreed, given the formatted amount.
-  final String Function(String amount) agreed;
-  final String differs;
-
-  /// The word for a check whose answer did not come.
-  final String unreached;
-}
-
-/// The agreed document the sheet invoices: its commands, its words and the keys of its controls.
-@immutable
-class InvoiceFromDocument {
-  const InvoiceFromDocument({
-    required this.keys,
-    required this.documentId,
-    required this.words,
-    required this.prepare,
-    required this.issue,
-    required this.look,
-    required this.documentOf,
-    required this.refusalText,
-    required this.settled,
-    required this.terms,
-    this.suppliedOn,
-  });
-
-  /// Reads the day the goods left, proposed as the service date; null, or an answer of null, proposes today.
-  final Future<DateTime?> Function(WidgetRef ref)? suppliedOn;
-
-  /// #4862 -- the payment terms the invoice falls due under: the document's named profile and its customer.
-  final InvoiceTermsKey terms;
-
-  /// The prefix of every control's key (`quote-convert`, `order-invoice`).
-  final String keys;
-
-  /// The quote or the order that is invoiced.
-  final String documentId;
-  final InvoiceFromDocumentWords Function(AppLocalizations l10n) words;
-
-  /// The invoice draft for the dates, and the real issuer's preview of it.
-  final Future<CommandOutcome<QuoteConversionPrep>> Function(
-    WidgetRef ref,
-    DateTime serviceDate,
-    DateTime dueOn,
-  )
-  prepare;
-
-  /// Issues the checked invoice once under [requestId].
-  final Future<CommandOutcome<QuoteConverted>> Function(
-    WidgetRef ref,
-    QuoteConversionPrep prep,
-    String requestId,
-  )
-  issue;
-
-  /// Reads the document's own record of its invoice: the invoice when there is one, otherwise [unknown] again.
-  final Future<CommandOutcome<QuoteConverted>> Function(
-    WidgetRef ref,
-    CommandOutcome<QuoteConverted> unknown,
-  )
-  look;
-
-  /// The invoice as one previewed document: the agreed lines, set against the preview.
-  final PreviewedDocument Function(QuoteConversionPrep prep) documentOf;
-
-  /// The document's own words for a refusal it knows; null for any other.
-  final String? Function(AppLocalizations l10n, Object? cause) refusalText;
-
-  /// Called after every settled answer: the document is read again.
-  final void Function(WidgetRef ref) settled;
-}
+export 'invoice_from_document.dart';
 
 /// Opens the form over [source], as every form opens: a sheet on a phone, a dialog on a tablet, a side panel at the desk.
 /// True when the document was invoiced and its invoice opened from here.
@@ -244,6 +165,7 @@ class _InvoiceFromDocumentState
 
   @override
   void dispose() {
+    _source.front?.dispose();
     _state.dispose();
     super.dispose();
   }
@@ -258,6 +180,7 @@ class _InvoiceFromDocumentState
 
   /// The invoice this document would make, as the attempt keeps it: the real issuer's own preview, set against what was agreed.
   Future<void> _check() async {
+    if (!(_source.front?.complete() ?? true)) return;
     final s = _state.value;
     await _attempt.check(() async {
       final outcome = await _source.prepare(ref, s.serviceDate, s.dueOn);
@@ -329,6 +252,26 @@ class _InvoiceFromDocumentState
       (_attempt.stopped ? l10n.failureServerTooSlow : null) ??
       (_attempt.checkUnreached ? words.unreached : null);
 
+  /// The facts the last check, or the refusal of an issue, named as missing.
+  List<String> get _missing => switch (_attempt.refusal?.cause) {
+    QuoteRefusal(:final missing) || OrderRefusal(:final missing) => missing,
+    _ => _attempt.document?.missing ?? const [],
+  };
+
+  /// The deposit that holds this invoice up, and why; null when it does not, or when it is not read yet.
+  ({DepositHold hold, QuoteDeposit deposit})? _held() {
+    final hold = DepositHold.of(_missing);
+    if (hold == null) return null;
+    // what the check read stands beside what it found; after a refused issue the document is read again
+    final deposit = _attempt.basis?.deposit ?? _source.deposit?.call(ref);
+    return deposit == null ? null : (hold: hold, deposit: deposit);
+  }
+
+  /// The invoice is checked again when the person comes back from the payment or the credit note of the deposit.
+  Future<void> _checkAgain() async {
+    if (mounted && !_attempt.busy && !_attempt.isUnknown) await _check();
+  }
+
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<_Invoicing>(
     valueListenable: _state,
@@ -343,12 +286,21 @@ class _InvoiceFromDocumentState
   List<Widget> _steps(BuildContext context, _Invoicing s) {
     final l10n = context.l10n;
     final words = _source.words(l10n);
-    final said = _said(l10n, words);
+    final held = _held();
+    // the deposit's own words say it all when nothing else is missing
+    final saysAll = held != null && DepositHold.isAllOf(_missing);
+    final said = saysAll ? null : _said(l10n, words);
     final prep = _attempt.basis;
     return [
       const FormGap(),
       Text(words.intro),
       const FormGap(),
+      if (_source.front case final front?) ...[
+        // recorder-key-exempt: the fields of the front name themselves; this only says that one changed
+        front.build(context, enabled: !_attempt.busy, onChanged: () => _edit(_state.value.withDates())),
+        const FormGap(),
+      ],
+      if (_source.serviceDated) ...[
       AppDateField(
         key: _key('service-date'),
         label: l10n.standaloneInvoiceServiceDate,
@@ -360,6 +312,7 @@ class _InvoiceFromDocumentState
         },
       ),
       const FormGap(),
+      ],
       AppDateField(
         key: _key('due-date'),
         label: l10n.standaloneInvoiceDueDate,
@@ -377,6 +330,16 @@ class _InvoiceFromDocumentState
         child: Text(l10n.quoteConvertCheck),
       ),
       if (said != null) ...[const FormGap(), Text(said, key: _key('said'))],
+      if (held case (:final hold, :final deposit)?) ...[
+        const FormGap(),
+        QuoteDepositHold(
+          hold: hold,
+          deposit: deposit,
+          keys: _source.keys,
+          enabled: !_attempt.busy && !_attempt.isUnknown,
+          onReturned: _checkAgain,
+        ),
+      ],
       if (_attempt.isUnknown) ...[
         const FormGap(),
         Text(words.unreached, key: _key('unknown')),
@@ -386,7 +349,7 @@ class _InvoiceFromDocumentState
           child: Text(l10n.standaloneInvoiceLookAgain),
         ),
       ],
-      if (prep != null) ..._preview(context, s, prep, words),
+      if (prep != null) ..._preview(context, s, prep, words, missingSaid: saysAll),
     ];
   }
 
@@ -394,8 +357,9 @@ class _InvoiceFromDocumentState
     BuildContext context,
     _Invoicing s,
     QuoteConversionPrep prep,
-    InvoiceFromDocumentWords words,
-  ) {
+    InvoiceFromDocumentWords words, {
+    required bool missingSaid,
+  }) {
     final l10n = context.l10n;
     final money = personalFormatOf(context).moneyNamed(prep.currency);
     final document = _attempt.document;
@@ -410,7 +374,7 @@ class _InvoiceFromDocumentState
           l10n.quoteConvertWouldBe(money.formatMinor(would)),
           key: _key('would-be'),
         ),
-      if (document != null && document.missing.isNotEmpty) ...[
+      if (document != null && document.missing.isNotEmpty && !missingSaid) ...[
         const FormGap(),
         Text(
           l10n.quoteConvertMissing(

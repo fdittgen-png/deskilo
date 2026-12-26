@@ -12,24 +12,14 @@ declare
   v_amount int;
 begin
   -- who may, before the request is looked up
-  if auth.uid() is null or not public.has_permission(p_workspace_id, 'manageBilling') then
-    raise exception 'only someone who manages billing rents a place out' using errcode = 'DKN01';
-  end if;
-  if not public.feature_effective(p_workspace_id, 'spaceRental')
-     or not public.feature_effective(p_workspace_id, 'billingCustomers') then
-    raise exception 'renting out spaces is not switched on' using errcode = 'DKK40';
-  end if;
+  perform public.space_rental_gate(p_workspace_id, null);
   if num_nonnulls(p_office_id, p_level_id) <> 1 or p_ends_at <= p_starts_at then
     raise exception 'one office or one level, and an end after the start' using errcode = 'DKK41';
   end if;
   v_done := public.command_request_begin(p_workspace_id, p_request_id, 'space_rental_book',
     md5(jsonb_build_array(p_customer_id, p_office_id, p_level_id, p_starts_at, p_ends_at)::text));
   if v_done is not null then return v_done; end if;
-  if not exists (select 1 from public.billing_parties b
-                  where b.workspace_id = p_workspace_id and b.member_id = p_customer_id and b.archived_at is null) then
-    raise exception 'the customer is archived or not a billing customer here' using errcode = 'DKK39',
-      detail = 'space_rental_customer_unknown';
-  end if;
+  perform public.space_rental_customer_check(p_workspace_id, p_customer_id);
   if not exists (select 1 from public.offices o where o.id = p_office_id and o.workspace_id = p_workspace_id)
      and not exists (select 1 from public.levels l where l.id = p_level_id and l.workspace_id = p_workspace_id) then
     raise exception 'the place is not of this business' using errcode = 'DKK41';

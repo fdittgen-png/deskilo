@@ -46,5 +46,7 @@
   "refusalSessionGiveBackDone": "Cette séance a déjà été rendue.",
   "refusalSessionGiveBackRevoked": "Cette carte a été retirée : aucune séance ne peut y être rendue.",
   "refusalSessionGiveBackUpcoming": "Cette réservation est à venir : veuillez plutôt l'annuler, ce qui rend sa séance.",
-  "refusalSessionGiveBackRefused": "La séance n'a pas pu être rendue."
+  "refusalSessionGiveBackRefused": "La séance n'a pas pu être rendue.",
+  "deskCustomerDetails": "Adresse et informations fiscales",
+  "deskCustomerDetailsOwn": "Cette personne a un compte et tient son adresse et son numéro fiscal dans son propre profil."
 }

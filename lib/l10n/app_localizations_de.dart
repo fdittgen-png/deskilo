@@ -9696,6 +9696,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get bookingRentedByBusiness =>
+      'Diese Buchung ist ein gemieteter Raum. Das vermietende Unternehmen ändert oder beendet sie.';
+
+  @override
   String get bookingRentedFloorClosed =>
       'Dieser Platz liegt auf einer Etage, die das Unternehmen mietet, und ist für diese Buchung nicht freigegeben. Wählen Sie einen anderen Platz oder eine andere Zeit.';
 
@@ -13410,6 +13414,15 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Tag der Rückzahlung darf nicht in der Zukunft liegen.';
 
   @override
+  String creditRefusedDepositDeducted(String number) {
+    return 'Die Rechnung $number zieht diese Anzahlung ab. Schreiben Sie zuerst die Rechnung $number gut, dann diese.';
+  }
+
+  @override
+  String get creditRefusedDepositLine =>
+      'Diese Rechnung zieht eine Anzahlung ab. Schreiben Sie alles, was zurückkam, in einer Gutschrift gut, zusammen mit der Zeile, die die Anzahlung abzieht. Hat eine frühere Gutschrift die Rechnung schon aufgebraucht, stornieren Sie diese zuerst und stellen Sie sie mit dieser Zeile neu aus.';
+
+  @override
   String get creditRefusedGoods => 'Wählen Sie, wohin die Ware geht.';
 
   @override
@@ -14993,6 +15006,34 @@ class AppLocalizationsDe extends AppLocalizations {
   String get deploymentToProd => 'In die PROD ausrollen…';
 
   @override
+  String depositHoldAwaiting(String number) {
+    return 'Eine Zahlung der Anzahlungsrechnung $number wartet auf Freigabe. Der Rest kann abgerechnet werden, sobald sie freigegeben ist.';
+  }
+
+  @override
+  String get depositHoldCancel => 'Anzahlungsrechnung stornieren';
+
+  @override
+  String depositHoldCheckAgain(String number) {
+    return 'Die Anzahlungsrechnung $number muss bezahlt sein, bevor der Rest abgerechnet wird. Prüfen Sie die Rechnung noch einmal, um zu sehen, ob sie es ist.';
+  }
+
+  @override
+  String depositHoldExceeds(String number) {
+    return 'Die Anzahlungsrechnung $number zieht mehr ab, als abzurechnen ist: Der Rest läge unter null. Stornieren Sie die Anzahlungsrechnung mit einer Gutschrift und rechnen Sie dann das Ganze ab.';
+  }
+
+  @override
+  String depositHoldPartly(String number, String amount) {
+    return 'Die Anzahlungsrechnung $number ist erst zum Teil bezahlt: $amount sind noch fällig. Der Rest kann abgerechnet werden, sobald sie ganz bezahlt oder mit einer Gutschrift storniert ist.';
+  }
+
+  @override
+  String depositHoldUnpaid(String number, String amount) {
+    return 'Die Anzahlungsrechnung $number ist noch nicht bezahlt: $amount sind fällig. Der Rest kann abgerechnet werden, sobald sie bezahlt oder mit einer Gutschrift storniert ist.';
+  }
+
+  @override
   String get deskCustomerBookingCancelled => 'Storniert';
 
   @override
@@ -15003,6 +15044,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deskCustomerBookingsNone => 'Noch keine Buchungen von Terminen.';
+
+  @override
+  String get deskCustomerDetails => 'Adresse und Steuerangaben';
+
+  @override
+  String get deskCustomerDetailsOwn =>
+      'Diese Person hat ein Konto und pflegt Adresse und Steuernummer im eigenen Profil.';
 
   @override
   String get deskCustomerTabHolds => 'Bestand';
@@ -21892,7 +21940,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureSpaceRentalDesc =>
-      'Vermieten Sie eine Etage, ein Büro, einen Tisch oder einen Platz Ihres Unternehmens an einen Rechnungskunden, für eine Dauer in Stunden, Halbtagen, Tagen, Wochen, Monaten oder Jahren oder für eine freie Zeit. Die Buchung hält den Platz, und sein Preis aus der Preisliste des Platzes wird dem Kunden berechnet.';
+      'Vermieten Sie eine Etage, ein Büro, einen Tisch oder einen Platz Ihres Unternehmens an einen Kunden oder ein Mitglied, für eine Dauer in Stunden, Halbtagen, Tagen, Wochen, Monaten oder Jahren oder für eine freie Zeit. Die Buchung hält den Platz, und sein Preis aus der Preisliste des Platzes wird dieser Person berechnet.';
 
   @override
   String get featureSpaceRentalTitle => 'Vermietung von Räumen';
@@ -29053,8 +29101,18 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String invoiceVoidCreditKept(String number) {
+    return '$number rechnet mit dieser Gutschrift, daher kann sie nicht als fehlerhaft markiert werden.';
+  }
+
+  @override
   String get invoiceVoidCredited =>
       'Diese Rechnung hat eine Gutschrift: Ihre Gutschriften korrigieren sie, daher kann sie nicht zusätzlich als fehlerhaft markiert werden.';
+
+  @override
+  String invoiceVoidDepositDeducted(String number) {
+    return 'Die Rechnung $number zieht diese Anzahlung ab, daher kann diese nicht als fehlerhaft markiert werden. Schreiben Sie zuerst die Rechnung $number gut.';
+  }
 
   @override
   String get invoiceVoided => 'Rechnung als fehlerhaft markiert.';
@@ -45373,6 +45431,87 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get quoteDepositAmount => 'Betrag inkl. MwSt.';
+
+  @override
+  String quoteDepositAmountBelow(String amount) {
+    return 'Eine Anzahlung liegt über null und unter dem Gesamtbetrag von $amount.';
+  }
+
+  @override
+  String get quoteDepositAmountRefused =>
+      'Geben Sie einen Betrag über null und unter dem Gesamtbetrag ein.';
+
+  @override
+  String get quoteDepositAsk => 'Anzahlung verlangen';
+
+  @override
+  String quoteDepositAsked(String amount) {
+    return 'Sie verlangen $amount';
+  }
+
+  @override
+  String get quoteDepositAwaiting => 'Eine Zahlung wartet auf Freigabe.';
+
+  @override
+  String get quoteDepositByAmount => 'Ein Betrag';
+
+  @override
+  String get quoteDepositByShare => 'Ein Anteil';
+
+  @override
+  String quoteDepositCredited(String amount) {
+    return 'Davon wurden $amount gutgeschrieben.';
+  }
+
+  @override
+  String get quoteDepositDiffers =>
+      'Die MwSt.-Sätze haben sich seit der Annahme des Angebots geändert, daher wird diese Anzahlung anders aufgeteilt. Prüfen Sie sie, bevor Sie sie ausstellen.';
+
+  @override
+  String get quoteDepositIntro =>
+      'Die Anzahlung erhält eine eigene Rechnung mit ihrer MwSt. Sobald sie bezahlt ist, zieht die Schlussrechnung sie ab. Nichts wird ausgestellt, bevor Sie bestätigen.';
+
+  @override
+  String get quoteDepositInvoiceRest => 'Den Rest berechnen';
+
+  @override
+  String get quoteDepositPaid => 'Bezahlt.';
+
+  @override
+  String quoteDepositPaidOn(String date) {
+    return 'Bezahlt am $date.';
+  }
+
+  @override
+  String quoteDepositPartly(String amount) {
+    return 'Teilweise bezahlt: $amount sind noch offen.';
+  }
+
+  @override
+  String get quoteDepositShare => 'Anteil am Gesamtbetrag';
+
+  @override
+  String quoteDepositShareOf(String amount, String percent) {
+    return '$amount ($percent)';
+  }
+
+  @override
+  String get quoteDepositShareRefused =>
+      'Geben Sie einen Anteil über 0 und unter 100 mit höchstens zwei Nachkommastellen ein.';
+
+  @override
+  String get quoteDepositTitle => 'Anzahlung';
+
+  @override
+  String get quoteDepositUnpaid => 'Noch nicht bezahlt.';
+
+  @override
+  String quoteDepositUnpaidDue(String date) {
+    return 'Noch nicht bezahlt. Fällig am $date.';
+  }
+
+  @override
   String get quoteDiscardDraft => 'Entwurf verwerfen';
 
   @override
@@ -51972,7 +52111,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomerQuotes =>
-      'kostenvoranschlag, offerte, preisangebot';
+      'kostenvoranschlag, offerte, preisangebot, anzahlung, vorauszahlung';
 
   @override
   String get searchWordsFunctionDataTakeOn =>
@@ -60832,7 +60971,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get spaceRentalCustomerGone =>
-      'Dieser Kunde ist archiviert oder kein Rechnungskunde mehr.';
+      'Diese Person ist archiviert oder hier nicht mehr erfasst.';
 
   @override
   String spaceRentalDates(int count) {
@@ -60990,7 +61129,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get spaceRentalPageHint =>
-      'Vermieten Sie einen Raum, eine Etage oder einen ganzen Standort an einen Kunden und sehen Sie den Preis, bevor Sie bestätigen.';
+      'Vermieten Sie einen Raum, eine Etage oder einen ganzen Standort an einen Kunden oder ein Mitglied und sehen Sie den Preis, bevor Sie bestätigen.';
 
   @override
   String get spaceRentalPageTitle => 'Räume und Vermietung';
@@ -61219,6 +61358,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get standaloneFactCurrency => 'die Währung des Betriebs';
+
+  @override
+  String get standaloneFactDepositExceeds =>
+      'die Anzahlung ist höher als das, was abzurechnen ist';
+
+  @override
+  String get standaloneFactDepositUnpaid =>
+      'die Anzahlungsrechnung ist nicht ganz bezahlt';
 
   @override
   String get standaloneFactDueDate => 'das Fälligkeitsdatum';

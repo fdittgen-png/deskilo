@@ -51,6 +51,7 @@ MyReservationItem _item(
   String workspace = 'ws-a',
   ReservationStatus status = ReservationStatus.reserved,
   Duration length = const Duration(hours: 2),
+  bool rented = false,
 }) =>
     MyReservationItem(
       id: id,
@@ -64,6 +65,7 @@ MyReservationItem _item(
       status: status,
       checkedInAt: status == ReservationStatus.checkedIn ? start.toUtc() : null,
       checkedOutAt: null,
+      rented: rented,
     );
 
 MyReservationsPage _page(
@@ -367,6 +369,62 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('my-reservation-sheet-close')));
         await _frames(tester);
       }
+    });
+
+    testWidgets('a place rented out says that the business ends it and offers no Cancel; a booking beside it does',
+        (tester) async {
+      final hosts = _Hosts()
+        ..first['inst-a'] = _page('inst-a', [
+          _item('hall', today9, rented: true),
+          _item('later', tomorrow9, rented: true),
+          _item('own', tomorrow9.add(const Duration(hours: 5))),
+        ]);
+      await _show(tester, _overrides(hosts, sources: const [_a]));
+      final sheet = find.byKey(const ValueKey('my-reservation-sheet'));
+      final sentence = find.text(_l10n.bookingRentedByBusiness);
+      Finder checkIn(Finder within) =>
+          find.descendant(of: within, matching: find.text(_l10n.myReservationsCheckIn));
+
+      for (final id in ['hall', 'later']) {
+        expect(find.descendant(of: _card(id), matching: sentence), findsOneWidget, reason: 'said before any tap');
+        await _open(tester, id);
+        expect(find.descendant(of: sheet, matching: sentence), findsOneWidget);
+        expect(find.byKey(ValueKey('my-reservation-cancel-$id')), findsNothing);
+        expect(checkIn(sheet), id == 'hall' ? findsOneWidget : findsNothing, reason: 'coming to it stays theirs');
+        await tester.tap(find.byKey(const ValueKey('my-reservation-sheet-close')));
+        await _frames(tester);
+      }
+      expect(find.descendant(of: _card('own'), matching: sentence), findsNothing);
+      await _open(tester, 'own');
+      expect(find.byKey(const ValueKey('my-reservation-cancel-own')), findsOneWidget);
+      expect(find.descendant(of: sheet, matching: sentence), findsNothing);
+    });
+
+    testWidgets('a host that does not say what is rented refuses the Cancel in the same sentence', (tester) async {
+      final hosts = _Hosts()..first['inst-a'] = _page('inst-a', [_item('a1', tomorrow9)]);
+      final actions = _Actions(hosts)
+        ..refusals.add(
+          ReservationRefused(
+            ReservationRefusal.fromServer(
+              code: DkCode.dkk46,
+              message: 'host words',
+              details: '{"reason": "business_changes"}',
+            ),
+          ),
+        );
+      await _show(tester, _overrides(hosts, actions: actions, sources: const [_a]));
+      await _open(tester, 'a1');
+      await tester.tap(find.byKey(const ValueKey('my-reservation-cancel-a1')));
+      await _frames(tester);
+      await tester.tap(find.byKey(const ValueKey('my-reservation-cancel-confirm')));
+      await _frames(tester);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('my-reservation-failed-a1')),
+          matching: find.text(_l10n.bookingRentedByBusiness),
+        ),
+        findsOneWidget,
+      );
     });
 
     testWidgets('a refused Cancel says the host\'s reason where it was asked; Try again cancels it',

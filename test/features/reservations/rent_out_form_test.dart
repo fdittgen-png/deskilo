@@ -174,6 +174,7 @@ Future<_Page> _pump(WidgetTester tester, {
         spaceRentalRepositoryProvider.overrideWithValue(rentals),
         billingCustomerRepositoryProvider.overrideWithValue(customers),
         enabledFeaturesSyncProvider.overrideWithValue(const {
+          WorkspaceFeature.moneyTab,
           WorkspaceFeature.placeBooking,
           WorkspaceFeature.spaceRental,
           WorkspaceFeature.billingCustomers,
@@ -416,7 +417,8 @@ void main() {
   testWidgets('a new customer is added from the form and chosen', (tester) async {
     final page = await _pump(tester);
     await _tap(tester, 'business-rental-start');
-    await _tap(tester, 'space-rent-out-new-customer');
+    await _tap(tester, 'space-rent-out-customer');
+    await _tap(tester, 'customer-pick-new');
     await tester.enterText(
       find.descendant(of: _key('billing-customer-company'), matching: find.byType(EditableText)),
       'Nordlicht GmbH',
@@ -424,7 +426,7 @@ void main() {
     await _tap(tester, 'billing-customer-save');
     expect(page.customers.calls, contains('create'));
     expect(_key('billing-customer-save'), findsNothing);
-    expect(find.text('Nordlicht GmbH'), findsOneWidget);
+    expect(find.descendant(of: _key('space-rent-out-customer'), matching: find.text('Nordlicht GmbH')), findsOneWidget);
     await _choose(tester, 'rent-out-place-o-studio');
     await _tap(tester, 'space-rent-out-confirm');
     final added = page.customers.of('ws-1').singleWhere((c) => c.displayName == 'Nordlicht GmbH');

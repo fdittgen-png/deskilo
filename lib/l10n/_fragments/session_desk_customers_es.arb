@@ -46,5 +46,7 @@
   "refusalSessionGiveBackDone": "Esta sesión ya se ha devuelto.",
   "refusalSessionGiveBackRevoked": "Este bono se ha retirado: no se puede devolver ninguna sesión en él.",
   "refusalSessionGiveBackUpcoming": "Esta reserva aún no ha tenido lugar: cancélela en su lugar, lo que devuelve su sesión.",
-  "refusalSessionGiveBackRefused": "No se ha podido devolver la sesión."
+  "refusalSessionGiveBackRefused": "No se ha podido devolver la sesión.",
+  "deskCustomerDetails": "Dirección y datos fiscales",
+  "deskCustomerDetailsOwn": "Esta persona tiene una cuenta y mantiene su dirección y su número fiscal en su propio perfil."
 }

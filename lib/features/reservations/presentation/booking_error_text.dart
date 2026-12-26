@@ -65,6 +65,10 @@ String? _refusalWords(
   ReservationRefusalKind.coded
       when refusal.code == DkCode.dkk26 && refusal.parentTaken =>
     l10n.bookingSpaceChainTaken,
+  // cancelling a rental, or making it a repeat, is refused for another reason than moving it: nothing here is about its place
+  ReservationRefusalKind.coded
+      when refusal.code == DkCode.dkk46 && refusal.businessChanges =>
+    l10n.bookingRentedByBusiness,
   ReservationRefusalKind.coded => _words[refusal.code]?.call(
     l10n,
     refusal.minutes,

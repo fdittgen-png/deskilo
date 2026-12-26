@@ -9661,6 +9661,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get bookingRentedByBusiness =>
+      'Esta reserva es un espacio alquilado. La empresa que lo alquila la modifica o le pone fin.';
+
+  @override
   String get bookingRentedFloorClosed =>
       'Este lugar está en una planta que la empresa alquila y no está abierto a esta reserva. Elija otro lugar u otro momento.';
 
@@ -13358,6 +13362,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'El día de la devolución no puede estar en el futuro.';
 
   @override
+  String creditRefusedDepositDeducted(String number) {
+    return 'La factura $number descuenta este anticipo. Abone primero la factura $number y después esta.';
+  }
+
+  @override
+  String get creditRefusedDepositLine =>
+      'Esta factura descuenta un anticipo. Abone todo lo que se devolvió en una sola rectificativa, junto con la línea que descuenta el anticipo. Si una rectificativa anterior ya agotó la factura, anule primero esa y hágala de nuevo con esta línea.';
+
+  @override
   String get creditRefusedGoods => 'Elija adónde van los productos.';
 
   @override
@@ -14935,6 +14948,34 @@ class AppLocalizationsEs extends AppLocalizations {
   String get deploymentToProd => 'Desplegar en PROD…';
 
   @override
+  String depositHoldAwaiting(String number) {
+    return 'Un pago de la factura de anticipo $number espera aprobación. El resto se puede facturar en cuanto esté aprobado.';
+  }
+
+  @override
+  String get depositHoldCancel => 'Anular la factura de anticipo';
+
+  @override
+  String depositHoldCheckAgain(String number) {
+    return 'La factura de anticipo $number tiene que estar pagada antes de facturar el resto. Compruebe la factura otra vez para ver si lo está.';
+  }
+
+  @override
+  String depositHoldExceeds(String number) {
+    return 'La factura de anticipo $number descuenta más de lo que hay que facturar: el resto quedaría por debajo de cero. Anule la factura de anticipo con una rectificativa y facture después el total.';
+  }
+
+  @override
+  String depositHoldPartly(String number, String amount) {
+    return 'La factura de anticipo $number solo está pagada en parte: aún quedan por pagar $amount. El resto se puede facturar en cuanto esté pagada por completo, o anulada con una rectificativa.';
+  }
+
+  @override
+  String depositHoldUnpaid(String number, String amount) {
+    return 'La factura de anticipo $number aún no está pagada: quedan por pagar $amount. El resto se puede facturar en cuanto esté pagada, o anulada con una rectificativa.';
+  }
+
+  @override
   String get deskCustomerBookingCancelled => 'Cancelada';
 
   @override
@@ -14945,6 +14986,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get deskCustomerBookingsNone => 'Todavía no hay reservas de sesiones.';
+
+  @override
+  String get deskCustomerDetails => 'Dirección y datos fiscales';
+
+  @override
+  String get deskCustomerDetailsOwn =>
+      'Esta persona tiene una cuenta y mantiene su dirección y su número fiscal en su propio perfil.';
 
   @override
   String get deskCustomerTabHolds => 'Lo que tiene';
@@ -21817,7 +21865,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get featureSpaceRentalDesc =>
-      'Alquila una planta, una oficina, una mesa o un puesto de su empresa a un cliente facturado, por una duración en horas, medias jornadas, días, semanas, meses o años, o por un tiempo libre. La reserva ocupa el espacio y su precio, según la tarifa del espacio, se cobra al cliente.';
+      'Alquila una planta, una oficina, una mesa o un puesto de su empresa a un cliente o a un miembro, por una duración en horas, medias jornadas, días, semanas, meses o años, o por un tiempo libre. La reserva ocupa el espacio y su precio, según la tarifa del espacio, se le cobra.';
 
   @override
   String get featureSpaceRentalTitle => 'Alquiler de espacios';
@@ -28942,8 +28990,18 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String invoiceVoidCreditKept(String number) {
+    return '$number cuenta con esta rectificativa, así que no puede marcarse como errónea.';
+  }
+
+  @override
   String get invoiceVoidCredited =>
       'Esta factura tiene una rectificativa: sus rectificativas la corrigen, así que no puede marcarse también como errónea.';
+
+  @override
+  String invoiceVoidDepositDeducted(String number) {
+    return 'La factura $number descuenta este anticipo, así que esta no puede marcarse como errónea. Abone primero la factura $number.';
+  }
 
   @override
   String get invoiceVoided => 'Factura marcada como errónea.';
@@ -45216,6 +45274,87 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get quoteDepositAmount => 'Importe con IVA';
+
+  @override
+  String quoteDepositAmountBelow(String amount) {
+    return 'Un anticipo es superior a cero e inferior al total de $amount.';
+  }
+
+  @override
+  String get quoteDepositAmountRefused =>
+      'Introduzca un importe superior a cero e inferior al total.';
+
+  @override
+  String get quoteDepositAsk => 'Pedir un anticipo';
+
+  @override
+  String quoteDepositAsked(String amount) {
+    return 'Usted pide $amount';
+  }
+
+  @override
+  String get quoteDepositAwaiting => 'Hay un pago a la espera de aprobación.';
+
+  @override
+  String get quoteDepositByAmount => 'Un importe';
+
+  @override
+  String get quoteDepositByShare => 'Un porcentaje';
+
+  @override
+  String quoteDepositCredited(String amount) {
+    return 'Se han abonado $amount de este importe.';
+  }
+
+  @override
+  String get quoteDepositDiffers =>
+      'Los tipos de IVA han cambiado desde que se aceptó el presupuesto, por lo que este anticipo se reparte de otro modo. Revíselo antes de emitirlo.';
+
+  @override
+  String get quoteDepositIntro =>
+      'El anticipo tiene su propia factura, con su IVA. Una vez pagado, la factura final lo descuenta. No se emite nada hasta que usted confirme.';
+
+  @override
+  String get quoteDepositInvoiceRest => 'Facturar el resto';
+
+  @override
+  String get quoteDepositPaid => 'Pagado.';
+
+  @override
+  String quoteDepositPaidOn(String date) {
+    return 'Pagado el $date.';
+  }
+
+  @override
+  String quoteDepositPartly(String amount) {
+    return 'Pagado en parte: quedan $amount por pagar.';
+  }
+
+  @override
+  String get quoteDepositShare => 'Parte del total';
+
+  @override
+  String quoteDepositShareOf(String amount, String percent) {
+    return '$amount ($percent)';
+  }
+
+  @override
+  String get quoteDepositShareRefused =>
+      'Introduzca un porcentaje superior a 0 e inferior a 100, con dos decimales como máximo.';
+
+  @override
+  String get quoteDepositTitle => 'Anticipo';
+
+  @override
+  String get quoteDepositUnpaid => 'Aún sin pagar.';
+
+  @override
+  String quoteDepositUnpaidDue(String date) {
+    return 'Aún sin pagar. Vence el $date.';
+  }
+
+  @override
   String get quoteDiscardDraft => 'Descartar el borrador';
 
   @override
@@ -51794,7 +51933,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'referencia del cliente, número de artículo del cliente, código de barras del cliente, código del cliente en cada unidad, etiquetas para el cliente';
 
   @override
-  String get searchWordsFunctionCustomerQuotes => 'cotización, estimación';
+  String get searchWordsFunctionCustomerQuotes =>
+      'cotización, estimación, anticipo, señal, arras, pago a cuenta';
 
   @override
   String get searchWordsFunctionDataTakeOn =>
@@ -60652,7 +60792,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get spaceRentalCustomerGone =>
-      'Este cliente está archivado o ya no es un cliente de facturación.';
+      'Esta persona está archivada o ya no está registrada aquí.';
 
   @override
   String spaceRentalDates(int count) {
@@ -60810,7 +60950,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get spaceRentalPageHint =>
-      'Alquile un espacio, una planta o una sede completa a un cliente y vea el precio antes de confirmar.';
+      'Alquile un espacio, una planta o una sede completa a un cliente o a un miembro y vea el precio antes de confirmar.';
 
   @override
   String get spaceRentalPageTitle => 'Espacios y alquileres';
@@ -61040,6 +61180,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get standaloneFactCurrency => 'la moneda de la empresa';
+
+  @override
+  String get standaloneFactDepositExceeds =>
+      'el anticipo es mayor que lo que hay que facturar';
+
+  @override
+  String get standaloneFactDepositUnpaid =>
+      'la factura de anticipo no está pagada por completo';
 
   @override
   String get standaloneFactDueDate => 'la fecha de vencimiento';
