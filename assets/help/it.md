@@ -3649,6 +3649,8 @@ Scegliere **Aggiungere un cliente** e indicare un'azienda o un nome, l'indirizzo
 
 Un cliente aggiunto per errore non viene mai cancellato: aprirlo e scegliere **Archivia**. Dopo una domanda è segnato come **Archiviato** e non viene più proposto per un nuovo preventivo, servizio o fattura; i documenti già fatti continuano a nominarlo, e **Ripristina** lo propone di nuovo. Un membro che ha scelto un'identità di fatturazione compare nello stesso elenco, segnato come **Membro**; la sua identità di fatturazione si modifica con il membro, non si archivia qui. Chi può solo leggere i clienti apre ognuno e ne legge tutti i campi.
 
+**Un cliente diventa membro.** Apra il cliente e scelga **Rendi membro** (servono il diritto di gestire i clienti e quello di gestire i membri): compare tra i membri, e numero, fatture, carnet e prenotazioni restano. Se qualcuno ha accesso alle sue fatture, la pagina chiede se questo accesso resta o termina; il passo non si può annullare lì.
+
 **Gruppi di clienti.** Si possono ordinare i clienti in gruppi propri: aprire **Impostazioni**, poi **Dati anagrafici**, poi **Gruppi di clienti**, toccare **Nuovo gruppo** e indicare un **Codice** (al massimo 20 caratteri, mai due uguali) e un **Nome**. Appena esiste un gruppo, la scheda di un cliente propone **Gruppo di clienti**, e l’elenco ha un filtro per gruppo che mostra solo i suoi clienti. Un gruppo che non serve più si archivia: resta sui clienti che lo hanno e non viene dato a nessun altro, finché **Ripristina** non lo propone di nuovo. Creare e modificare i gruppi richiede il diritto di gestire i clienti fatturati.
 
 **Altri indirizzi.** La scheda di un cliente elenca, sotto **Altri indirizzi**, i luoghi tenuti oltre all’indirizzo di fatturazione, come un magazzino o un secondo negozio. Scegliere **Nuovo indirizzo** e indicare il **Nome dell’indirizzo**, il **Destinatario**, l’indirizzo postale, il paese e, se serve, un telefono e una nota. Attivare **Predefinito per la consegna** su quello dove vanno di solito le merci: un cliente ha al massimo un indirizzo predefinito, e uno nuovo lo sostituisce. **Archivia** tiene l’indirizzo nella scheda, segnato come **Archiviato**; un predefinito archiviato lascia il cliente senza alcuno, e **Ripristina** lo riporta senza renderlo di nuovo predefinito. Questi indirizzi non cambiano mai una fattura: essa nomina l’indirizzo di fatturazione del cliente. Aggiungerli e modificarli richiede il diritto di gestire i clienti fatturati.
@@ -8593,19 +8595,26 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
-Ha lavorato a un progetto e le Sue ore devono contare per esso. Le registra Lei e vede se sono state accettate. La pagina non Le mostra né tariffe né clienti.
+Ha lavorato a un progetto e le Sue ore devono contare per esso. Le misura con il cronometro o le inserisce Lei, e vede se sono state accettate. La pagina non Le mostra né tariffe né clienti.
 
-![](assets/help/images/user-invoicing-project-time.it.b2f8d7b70.jpg)
+![](assets/help/images/user-invoicing-project-time.it.b13c41ead.jpg)
 
 **Passaggi**
 
-1. Apra [Tempo](app:/time) nel menu e tocchi **Registra tempo**.
-2. Scelga il **Progetto**. Se è in un solo team, è già scelto.
-3. Inserisca il **Giorno** e la **Durata**, per esempio «2 h» o «1:30». **Ora di inizio (facoltativa)** conserva l'ora in cui ha cominciato.
-4. Dica in **Che cosa ha fatto?** qual era il lavoro, poi tocchi **Salva**.
+1. Apra [Tempo](app:/time) nel menu e tocchi **Avvia**.
+2. Tocchi **Interrompi** quando ha finito. Il Suo tempo dice ora **Non ancora salvato**.
+3. Tocchi **Completi** su quel tempo. Controlli il **Progetto**, il **Giorno** e la **Durata**, e dica in **Che cosa ha fatto?** qual era il lavoro.
+4. Tocchi **Salva**.
+
+Senza cronometro, tocchi **Registra tempo** accanto a **Il mio tempo** e compili lo stesso modulo. Inserisca la **Durata**, per esempio «2 h» o «1:30»; **Ora di inizio (facoltativa)** conserva l'ora in cui ha cominciato. Se è nel team di un solo progetto, è già scelto.
 
 **Da sapere**
 
+- **Mentre il cronometro va.** Tocchi **Indichi progetto e lavoro** per dire che cosa misura, o lo faccia più tardi con **Completi**.
+- **Di nuovo lo stesso lavoro.** **Continui** su un tempo, o su un evento in **I miei incarichi**, avvia un nuovo cronometro per quel lavoro. Quello in corso termina in quel momento e attende come **Non ancora salvato**.
+- **Solo su questo dispositivo.** Il cronometro resta sul dispositivo su cui l'ha avviato e continua anche con l'app chiusa. **Avvia** e **Interrompi** non richiedono la connessione; **Salva** sì.
+- **Scarti** rimuove per sempre un tempo che non ha salvato.
+- **Prima di salvare.** Nessun altro vede quel tempo, e non conta.
 - **Chi può registrare.** **Tempo** è nel menu finché **Tempo dei membri** è attivo in [Funzionalità](app:/features), per chi ha il diritto **Registrare il proprio tempo sui progetti**. Il modulo offre i progetti aperti il cui team La nomina. Se dice che manca la Sua tariffa, chieda a chi segue il progetto.
 - **Che cosa rifiuta il modulo.** Un giorno che deve ancora venire, un giorno fuori dalle date del progetto e più di 24 ore in una voce. Lo dice al campo, prima di inviare qualcosa.
 - **Finché non è accettato.** In **Il mio tempo** dice **In attesa di una decisione**; **Ritira** lo restituisce a Lei. Anche un tempo rifiutato, o a cui nessuno risponde per sette giorni, torna a Lei: dice **Non conta ancora: lo corregga o lo rimuova**, con il motivo se è stato dato. Tocchi **Correggi e invia di nuovo** o **Rimuovere**: fino ad allora non conta.

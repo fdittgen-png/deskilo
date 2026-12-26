@@ -3814,6 +3814,8 @@ Wählen Sie **Kunden hinzufügen** und geben Sie eine Firma oder einen Namen, di
 
 Ein versehentlich angelegter Kunde wird nie gelöscht: Öffnen Sie ihn und wählen Sie **Archivieren**. Nach einer Rückfrage ist er als **Archiviert** markiert und wird für kein neues Angebot, keinen neuen Auftrag und keine neue Rechnung mehr angeboten; bereits erstellte Dokumente nennen ihn weiter, und **Zurückholen** bietet ihn wieder an. Ein Mitglied, das eine Rechnungsidentität gewählt hat, steht in derselben Liste, markiert als **Mitglied**; seine Rechnungsidentität wird beim Mitglied geändert, nicht hier archiviert. Wer die Kunden nur lesen darf, öffnet jeden und liest alle Felder.
 
+**Ein Kunde wird Mitglied.** Öffnen Sie den Kunden und wählen Sie **Zum Mitglied machen** (dafür brauchen Sie das Recht, Kunden zu verwalten, und das Recht, Mitglieder zu verwalten): Er erscheint unter den Mitgliedern, und Nummer, Rechnungen, Karten und Buchungen bleiben. Hat jemand Zugang zu seinen Rechnungen, fragt die Seite, ob dieser Zugang bleibt oder endet; der Schritt lässt sich dort nicht zurücknehmen.
+
 **Kundengruppen.** Teilen Sie Ihre Kunden in eigene Gruppen ein: Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Kundengruppen**, tippen Sie auf **Neue Gruppe** und geben Sie einen **Code** (höchstens 20 Zeichen, keiner doppelt) und einen **Namen** an. Sobald es eine Gruppe gibt, bietet das Formular eines Kunden **Kundengruppe** an, und die Liste hat je Gruppe einen Filter, der nur deren Kunden zeigt. Eine nicht mehr benötigte Gruppe wird archiviert: Sie bleibt bei den Kunden, die sie haben, und wird keinem weiteren gegeben, bis **Zurückholen** sie wieder anbietet. Gruppen anlegen und ändern darf, wer Rechnungskunden verwalten darf.
 
 **Weitere Adressen.** Der Datensatz eines Kunden nennt unter **Weitere Adressen** die Orte, die Sie neben seiner Rechnungsanschrift führen, etwa ein Lager oder ein zweites Geschäft. Wählen Sie **Neue Adresse** und geben Sie den **Namen der Adresse**, den **Empfänger**, die Anschrift, das Land und bei Bedarf ein Telefon und eine Notiz an. Schalten Sie **Standard für Lieferungen** bei der Adresse ein, an die Waren gewöhnlich gehen: Ein Kunde hat höchstens einen Standard, und ein neuer ersetzt ihn. **Archivieren** behält eine Adresse im Datensatz, als **Archiviert** markiert; ein archivierter Standard lässt den Kunden ohne Standard, und **Zurückholen** bringt die Adresse zurück, ohne sie wieder zum Standard zu machen. Diese Adressen ändern nie eine Rechnung: Sie nennt die Rechnungsanschrift des Kunden. Anlegen und ändern darf sie, wer Rechnungskunden verwalten darf.
@@ -9034,19 +9036,26 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
-Sie haben an einem Projekt gearbeitet, und Ihre Stunden sollen dafür zählen. Sie erfassen sie selbst und sehen, ob sie angenommen wurden. Die Seite zeigt Ihnen keinen Satz und keinen Kunden.
+Sie haben an einem Projekt gearbeitet, und Ihre Stunden sollen dafür zählen. Sie messen sie mit dem Timer oder geben sie selbst ein und sehen, ob sie angenommen wurden. Die Seite zeigt Ihnen keinen Satz und keinen Kunden.
 
-<p><img src="images/user-invoicing-project-time.de.b2f8d7b70.jpg" width="280"></p>
+<p><img src="images/user-invoicing-project-time.de.b13c41ead.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie im Menü [Zeit](https://fdittgen-png.github.io/deskilo/#/time) und tippen Sie auf **Zeit erfassen**.
-2. Wählen Sie das **Projekt**. Sind Sie nur in einem Team, ist es schon gewählt.
-3. Geben Sie den **Tag** und die **Dauer** ein, zum Beispiel „2 h“ oder „1:30“. **Startzeit (optional)** hält fest, wann Sie begonnen haben.
-4. Schreiben Sie unter **Was haben Sie getan?**, was die Arbeit war, und tippen Sie auf **Speichern**.
+1. Öffnen Sie im Menü [Zeit](https://fdittgen-png.github.io/deskilo/#/time) und tippen Sie auf **Starten**.
+2. Tippen Sie auf **Beenden**, wenn Sie fertig sind. Bei Ihrer Zeit steht nun **Noch nicht gespeichert**.
+3. Tippen Sie bei dieser Zeit auf **Fertigstellen**. Prüfen Sie **Projekt**, **Tag** und **Dauer** und schreiben Sie unter **Was haben Sie getan?**, was die Arbeit war.
+4. Tippen Sie auf **Speichern**.
+
+Ohne Timer tippen Sie neben **Meine Zeit** auf **Zeit erfassen** und füllen dasselbe Formular aus. Geben Sie die **Dauer** ein, zum Beispiel „2 h“ oder „1:30“; **Startzeit (optional)** hält fest, wann Sie begonnen haben. Sind Sie nur im Team eines Projekts, ist es schon gewählt.
 
 **Gut zu wissen**
 
+- **Während der Timer läuft.** Tippen Sie auf **Projekt und Arbeit angeben**, um zu sagen, wofür er läuft, oder tun Sie es später bei **Fertigstellen**.
+- **Dieselbe Arbeit noch einmal.** **Fortsetzen** bei einer Zeit oder bei einem Termin unter **Meine Aufgaben** startet einen neuen Timer für diese Arbeit. Ein laufender Timer endet in diesem Moment und wartet als **Noch nicht gespeichert**.
+- **Nur auf diesem Gerät.** Der Timer bleibt auf dem Gerät, auf dem Sie ihn gestartet haben, und läuft weiter, während die App geschlossen ist. **Starten** und **Beenden** brauchen keine Verbindung, **Speichern** schon.
+- **Verwerfen** entfernt eine Zeit, die Sie nicht gespeichert haben, endgültig.
+- **Bevor Sie speichern.** Niemand sonst sieht die Zeit, und sie zählt nicht.
 - **Wer erfassen kann.** **Zeit** steht im Menü, solange **Zeit der Mitglieder** unter [Funktionen](https://fdittgen-png.github.io/deskilo/#/features) eingeschaltet ist, für alle mit dem Recht **Eigene Zeit auf Projekten erfassen**. Das Formular bietet die offenen Projekte an, deren Team Sie nennt. Sagt es, dass Ihr Satz fehlt, fragen Sie die Person, die das Projekt betreut.
 - **Was das Formular ablehnt.** Einen Tag, der erst kommt, einen Tag außerhalb der Projektdaten und mehr als 24 Stunden in einem Eintrag. Es sagt das am Feld, bevor etwas gesendet wird.
 - **Bis sie angenommen ist.** Unter **Meine Zeit** steht **Wartet auf eine Entscheidung**; mit **Zurücknehmen** holen Sie sie zurück. Auch eine abgelehnte Zeit und eine, auf die sieben Tage lang niemand antwortet, kommt zu Ihnen zurück: Dort steht **Zählt noch nicht: berichtigen oder entfernen**, mit dem Grund, wenn einer angegeben wurde. Tippen Sie auf **Berichtigen und erneut senden** oder auf **Entfernen**: Bis dahin zählt sie nicht.

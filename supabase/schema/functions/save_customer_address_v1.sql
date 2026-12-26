@@ -29,7 +29,7 @@ begin
   end if;
   -- the customer is held until the end, so two saves of its addresses follow each other and the later default wins
   select m.id into v_subject from public.members m
-   where m.id = p_subject and m.workspace_id = p_workspace_id and m.status = 'customer'
+   where m.id = p_subject and m.workspace_id = p_workspace_id and public.customer_record_kept(m)
    for update;
   if v_subject is null then raise exception 'unknown billing subject' using errcode = 'DKU04'; end if;
   v_id := nullif(p_address ->> 'id', '');

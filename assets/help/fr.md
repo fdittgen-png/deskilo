@@ -3649,6 +3649,8 @@ Choisissez **Ajouter un client** et indiquez une société ou un nom, l'adresse 
 
 Un client ajouté par erreur n'est jamais supprimé : ouvrez-le et choisissez **Archiver**. Après une question, il est marqué **Archivé** et n'est plus proposé pour un nouveau devis, une nouvelle prestation ou une nouvelle facture ; les documents déjà faits le nomment toujours, et **Reprendre** le propose de nouveau. Un membre qui a choisi une identité de facturation apparaît dans la même liste, marqué **Membre** ; son identité de facturation se modifie avec le membre, elle ne s'archive pas ici. Qui peut seulement lire les clients ouvre chacun et en lit tous les champs.
 
+**Un client devient membre.** Ouvrez le client et choisissez **En faire un membre** (il vous faut le droit de gérer les clients et celui de gérer les membres) : il apparaît parmi les membres, et son numéro, ses factures, ses cartes et ses réservations restent. Si quelqu’un a accès à ses factures, la page demande si cet accès reste ou prend fin ; il n’est pas possible d’y revenir en arrière.
+
 **Groupes de clients.** Classez vos clients dans vos propres groupes : ouvrez **Paramètres**, puis **Données de référence**, puis **Groupes de clients**, touchez **Nouveau groupe** et donnez un **Code** (20 caractères au plus, jamais deux fois le même) et un **Nom**. Dès qu’un groupe existe, la fiche d’un client propose **Groupe de clients**, et la liste a une pastille par groupe qui ne garde que ses clients. Un groupe devenu inutile s’archive : il reste sur les clients qui l’ont et n’est donné à aucun autre, jusqu’à ce que **Reprendre** le propose de nouveau. Créer et modifier des groupes demande le droit de gérer les clients facturés.
 
 **Autres adresses.** La fiche d’un client présente, sous **Autres adresses**, les lieux que vous gardez en plus de son adresse de facturation, comme un entrepôt ou une seconde boutique. Choisissez **Nouvelle adresse** et indiquez le **Nom de l’adresse**, le **Destinataire**, l’adresse postale, le pays et, si besoin, un téléphone et une note. Activez **Par défaut pour la livraison** sur celle où vont d’ordinaire les marchandises : un client a au plus une adresse par défaut, et une nouvelle la remplace. **Archiver** garde l’adresse dans la fiche, marquée **Archivé** ; une adresse par défaut archivée laisse le client sans aucune, et **Reprendre** la ramène sans la remettre par défaut. Ces adresses ne changent jamais une facture : elle nomme l’adresse de facturation du client. Les ajouter et les modifier demande le droit de gérer les clients facturés.
@@ -8593,19 +8595,26 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 
 **Public:** Membre · Administrateur·rice · Propriétaire
 
-Vous avez travaillé sur un projet et vos heures doivent compter pour lui. Vous les saisissez vous-même et voyez si elles ont été acceptées. La page ne vous montre ni tarif ni client.
+Vous avez travaillé sur un projet et vos heures doivent compter pour lui. Vous les mesurez au chronomètre ou les saisissez vous-même, et vous voyez si elles ont été acceptées. La page ne vous montre ni tarif ni client.
 
-![](assets/help/images/user-invoicing-project-time.fr.b2f8d7b70.jpg)
+![](assets/help/images/user-invoicing-project-time.fr.b13c41ead.jpg)
 
 **Étapes**
 
-1. Ouvrez [Temps](app:/time) dans le menu et touchez **Saisir du temps**.
-2. Choisissez le **Projet**. Si vous n'êtes que dans une équipe, il est déjà choisi.
-3. Indiquez le **Jour** et la **Durée**, par exemple « 2 h » ou « 1:30 ». **Heure de début (facultatif)** garde l'heure à laquelle vous avez commencé.
-4. Dites sous **Qu’avez-vous fait ?** quel était le travail, puis touchez **Enregistrer**.
+1. Ouvrez [Temps](app:/time) dans le menu et touchez **Démarrer**.
+2. Touchez **Arrêter** quand vous avez fini. Votre temps indique alors **Pas encore enregistré**.
+3. Touchez **Compléter** sur ce temps. Vérifiez le **Projet**, le **Jour** et la **Durée**, et dites sous **Qu’avez-vous fait ?** quel était le travail.
+4. Touchez **Enregistrer**.
+
+Sans chronomètre, touchez **Saisir du temps** à côté de **Mon temps** et remplissez le même formulaire. Indiquez la **Durée**, par exemple « 2 h » ou « 1:30 » ; **Heure de début (facultatif)** garde l'heure à laquelle vous avez commencé. Si vous n'êtes que dans l'équipe d'un seul projet, il est déjà choisi.
 
 **Bon à savoir**
 
+- **Pendant que le chronomètre tourne.** Touchez **Indiquer le projet et le travail** pour dire ce qu'il mesure, ou faites-le plus tard avec **Compléter**.
+- **Le même travail, encore.** **Reprendre** sur un temps, ou sur un événement sous **Mes tâches**, démarre un nouveau chronomètre pour ce travail. Celui qui tourne s'arrête à ce moment et attend comme **Pas encore enregistré**.
+- **Sur cet appareil seulement.** Le chronomètre reste sur l'appareil où vous l'avez démarré et continue quand l'application est fermée. **Démarrer** et **Arrêter** n'ont pas besoin de connexion ; **Enregistrer**, si.
+- **Abandonner** retire définitivement un temps que vous n'avez pas enregistré.
+- **Avant d'enregistrer.** Personne d'autre ne voit ce temps, et il ne compte pas.
 - **Qui peut saisir.** **Temps** figure dans le menu tant que **Temps des membres** est activé sous [Fonctionnalités](app:/features), pour qui a le droit **Saisir son temps sur les projets**. Le formulaire propose les projets ouverts dont l'équipe vous nomme. S'il dit que votre tarif manque, demandez à la personne qui suit le projet.
 - **Ce que le formulaire refuse.** Un jour à venir, un jour en dehors des dates du projet et plus de 24 heures dans une saisie. Il le dit au champ, avant tout envoi.
 - **Tant qu'il n'est pas accepté.** Sous **Mon temps**, il indique **En attente d'une décision** ; **Retirer** vous le rend. Un temps refusé, ou resté sept jours sans réponse, vous revient aussi : il indique **Pas encore compté : corrigez-le ou retirez-le**, avec le motif s'il y en a un. Touchez **Corriger et renvoyer** ou **Retirer** : d'ici là, il ne compte pas.

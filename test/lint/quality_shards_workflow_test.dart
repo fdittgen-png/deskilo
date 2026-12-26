@@ -226,6 +226,7 @@ void main() {
     final jobs = _jobs();
     for (final id in [
       ..._shardJobs.values,
+      'secrets',
       'static',
       'packages',
       'scope',
@@ -254,13 +255,13 @@ void main() {
     // #3670 -- evaluated even after a failed shard, skipped only when the
     // tree was already tested.
     expect(code['if'], "always() && needs.tested.outputs.skip != 'true'");
-    // #3475 -- the static gates job is a job of the run, not a test shard
+    // the secret scan and the static gates are jobs of the run, not test shards
     expect(
       (code['needs'] as YamlList).toSet(),
-      {..._shardJobs.values, 'static', 'packages', 'tested', 'scope'},
+      {..._shardJobs.values, 'secrets', 'static', 'packages', 'tested', 'scope'},
     );
     final gate = _run(code).split('scripts/job_gate.sh').last;
-    for (final id in [..._shardJobs.values, 'static', 'packages']) {
+    for (final id in [..._shardJobs.values, 'secrets', 'static', 'packages']) {
       expect(gate, contains('needs.$id.result'));
     }
     for (final step in const ['plan', 'rows', 'lcov', 'coverage', 'countrycov']) {
@@ -278,10 +279,10 @@ void main() {
     final report = _jobs()['report'] as YamlMap;
     expect(
       report['needs'] as YamlList,
-      containsAll([..._shardJobs.values, 'static', 'packages']),
+      containsAll([..._shardJobs.values, 'secrets', 'static', 'packages']),
     );
     final gate = _run(report);
-    for (final id in [..._shardJobs.values, 'static', 'packages']) {
+    for (final id in [..._shardJobs.values, 'secrets', 'static', 'packages']) {
       expect(gate, contains('needs.$id.result'));
     }
   });

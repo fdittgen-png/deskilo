@@ -7,11 +7,16 @@
 // (with the period it recorded) and what is still open elsewhere instead of
 // reading as "all gone". Erasing names the one space it erases, and its
 // confirmation does not claim more than that space.
+import 'dart:async';
+
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
+import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/privacy/privacy_policy.dart';
 import 'package:deskilo/features/profile/domain/profile.dart';
 import 'package:deskilo/features/profile/domain/rights_request.dart';
+import 'package:deskilo/features/projects/providers/time_draft_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -38,6 +43,7 @@ _pump(
   List<RightsRequest> requests = const [],
   bool owner = true,
   bool exportOn = true,
+  FakeCalendarRepository? server,
 }) async {
   final profile = FakeProfileRepository(
     profiles: [
@@ -61,7 +67,7 @@ _pump(
       status: MemberStatus.active,
     );
   }
-  final calendar = FakeCalendarRepository();
+  final calendar = server ?? FakeCalendarRepository();
   tester.view.physicalSize = const Size(800, 2400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -78,6 +84,17 @@ _pump(
   );
   await tester.pumpAndSettle();
   return (profile: profile, calendar: calendar);
+}
+
+/// A server that erases, or refuses to, once it is let to.
+class _SlowServer extends FakeCalendarRepository {
+  final answers = Completer<void>();
+
+  @override
+  Future<void> eraseMyMembership(String workspaceId) async {
+    await answers.future;
+    await super.eraseMyMembership(workspaceId);
+  }
 }
 
 Future<void> _openRequests(WidgetTester tester) async {
@@ -219,6 +236,11 @@ void main() {
     testWidgets('erasing names the one space it erases, and its confirmation '
         'keeps retention and other installations honest', (tester) async {
       final fakes = await _pump(tester, owner: false);
+      // what the person timed on this device and did not save yet
+      final app = ProviderScope.containerOf(tester.element(find.byType(DeskiloApp)));
+      final timer = app.read(timeDraftStoreProvider('ws-1')), elsewhere = app.read(timeDraftStoreProvider('ws-2'));
+      await timer.write('timed here');
+      await elsewhere.write('timed there');
       await openMyPrivacy(tester);
       final erase = find.byKey(const ValueKey('privacy-erase'));
       await tester.ensureVisible(erase);
@@ -254,9 +276,48 @@ void main() {
         reason: 'never a claim that every copy everywhere is gone',
       );
       await tester.pumpAndSettle();
+      expect(await timer.read(), isNull, reason: 'the work on this device goes with the data of that business');
+      expect(await elsewhere.read(), 'timed there');
     });
 
     // #4661 -- erasure does not hang on the export feature; one tap asks once; a wrong phrase sends nothing.
+    for (final refused in [false, true]) {
+      testWidgets('the page is closed while the server ${refused ? 'refuses to erase' : 'erases'}: the work on this device '
+          '${refused ? 'stays' : 'goes, that of another business stays'}', (tester) async {
+        Future<void> frames() async {
+          for (var i = 0; i < 4; i++) {
+            await tester.pump(const Duration(milliseconds: 400));
+          }
+        }
+
+        final server = _SlowServer();
+        if (refused) server.eraseFailure = const PostgrestException(message: 'no', code: PgCode.insufficientPrivilege);
+        await _pump(tester, owner: false, server: server);
+        final app = ProviderScope.containerOf(tester.element(find.byType(DeskiloApp)));
+        final timer = app.read(timeDraftStoreProvider('ws-1')), elsewhere = app.read(timeDraftStoreProvider('ws-2'));
+        await timer.write('timed here');
+        await elsewhere.write('timed there');
+        await openMyPrivacy(tester);
+        await tester.ensureVisible(find.byKey(const ValueKey('privacy-erase')));
+        await tester.tap(find.byKey(const ValueKey('privacy-erase')));
+        await frames();
+        await tester.enterText(find.byKey(const ValueKey('privacy-erase-phrase')), 'ERASE');
+        await tester.pump();
+        await tester.tap(find.byKey(const ValueKey('privacy-erase-confirm')));
+        await tester.pump(const Duration(seconds: 1));
+        expect(await timer.read(), 'timed here', reason: 'the server has not answered yet');
+
+        app.read(routerProvider).go(Routes.settings);
+        await frames();
+        expect(find.byKey(const ValueKey('privacy-erase'), skipOffstage: false), findsNothing);
+        server.answers.complete();
+        await frames();
+        expect(server.erased, !refused);
+        expect(await timer.read(), refused ? 'timed here' : null);
+        expect(await elsewhere.read(), 'timed there');
+      });
+    }
+
     testWidgets('with the export off a member still finds the erase row; two taps ask once; a wrong phrase '
         'keeps the question open and erases nothing', (tester) async {
       Future<void> frames() async {

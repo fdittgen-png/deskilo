@@ -3814,6 +3814,8 @@ Elija **Añadir un cliente** e indique una empresa o un nombre, la dirección po
 
 Un cliente añadido por error nunca se borra: ábralo y elija **Archivar**. Tras una pregunta, queda marcado como **Archivado** y ya no se ofrece para un nuevo presupuesto, servicio o factura; los documentos ya hechos lo siguen nombrando, y **Recuperar** lo ofrece de nuevo. Un miembro que eligió una identidad de facturación aparece en la misma lista, marcado como **Miembro**; su identidad de facturación se cambia con el miembro, no se archiva aquí. Quien solo puede leer los clientes abre cada uno y lee todos sus campos.
 
+**Un cliente pasa a ser miembro.** Abra el cliente y elija **Convertir en miembro** (necesita el derecho de gestionar clientes y el de gestionar miembros): aparece entre los miembros, y su número, sus facturas, sus bonos y sus reservas se quedan. Si alguien tiene acceso a sus facturas, la página pregunta si ese acceso se mantiene o termina; el paso no se puede deshacer allí.
+
 **Grupos de clientes.** Clasifique a sus clientes en grupos propios: abra **Ajustes**, luego **Datos maestros**, luego **Grupos de clientes**, toque **Nuevo grupo** e indique un **Código** (20 caracteres como máximo, nunca dos iguales) y un **Nombre**. En cuanto hay un grupo, el formulario de un cliente ofrece **Grupo de clientes**, y la lista tiene un filtro por grupo que muestra solo sus clientes. Un grupo que ya no hace falta se archiva: permanece en los clientes que lo tienen y no se asigna a ningún otro, hasta que **Recuperar** lo ofrece de nuevo. Crear y cambiar grupos requiere el derecho de gestionar clientes facturados.
 
 **Otras direcciones.** La ficha de un cliente muestra, en **Otras direcciones**, los lugares que guarda además de la dirección de facturación, como un almacén o una segunda tienda. Elija **Nueva dirección** e indique el **Nombre de la dirección**, el **Destinatario**, la dirección postal, el país y, si hace falta, un teléfono y una nota. Active **Predeterminada para entregas** en aquella a la que suelen ir las mercancías: un cliente tiene como máximo una predeterminada, y una nueva la sustituye. **Archivar** conserva la dirección en la ficha, marcada como **Archivado**; una predeterminada archivada deja al cliente sin ninguna, y **Recuperar** devuelve la dirección sin hacerla de nuevo la predeterminada. Estas direcciones nunca cambian una factura: esta nombra la dirección de facturación del cliente. Añadirlas y cambiarlas requiere el derecho de gestionar clientes facturados.
@@ -9034,19 +9036,26 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 
 **Público:** Miembro · Administrador/a · Propietario
 
-Ha trabajado en un proyecto y sus horas deben contar para él. Las registra usted mismo y ve si se aceptaron. La página no le muestra ninguna tarifa ni ningún cliente.
+Ha trabajado en un proyecto y sus horas deben contar para él. Las mide con el cronómetro o las introduce usted mismo, y ve si se aceptaron. La página no le muestra ninguna tarifa ni ningún cliente.
 
-<p><img src="images/user-invoicing-project-time.es.b2f8d7b70.jpg" width="280"></p>
+<p><img src="images/user-invoicing-project-time.es.b13c41ead.jpg" width="280"></p>
 
 **Pasos**
 
-1. Abra [Tiempo](https://fdittgen-png.github.io/deskilo/#/time) en el menú y toque **Registrar tiempo**.
-2. Elija el **Proyecto**. Si solo está en un equipo, ya está elegido.
-3. Indique el **Día** y la **Duración**, por ejemplo «2 h» o «1:30». **Hora de inicio (opcional)** guarda la hora a la que empezó.
-4. Diga en **¿Qué ha hecho?** cuál fue el trabajo y toque **Guardar**.
+1. Abra [Tiempo](https://fdittgen-png.github.io/deskilo/#/time) en el menú y toque **Empezar**.
+2. Toque **Detener** cuando termine. Su tiempo dice ahora **Aún sin guardar**.
+3. Toque **Completar** en ese tiempo. Compruebe el **Proyecto**, el **Día** y la **Duración**, y diga en **¿Qué ha hecho?** cuál fue el trabajo.
+4. Toque **Guardar**.
+
+Sin cronómetro, toque **Registrar tiempo** junto a **Mi tiempo** y rellene el mismo formulario. Indique la **Duración**, por ejemplo «2 h» o «1:30»; **Hora de inicio (opcional)** guarda la hora a la que empezó. Si solo está en el equipo de un proyecto, ya está elegido.
 
 **Conviene saber**
 
+- **Mientras el cronómetro está en marcha.** Toque **Indicar proyecto y trabajo** para decir qué mide, o hágalo después con **Completar**.
+- **El mismo trabajo otra vez.** **Continuar** en un tiempo, o en un evento de **Mis tareas**, empieza un cronómetro nuevo para ese trabajo. El que está en marcha termina en ese momento y espera como **Aún sin guardar**.
+- **Solo en este dispositivo.** El cronómetro se queda en el dispositivo en el que lo empezó y sigue con la aplicación cerrada. **Empezar** y **Detener** no necesitan conexión; **Guardar**, sí.
+- **Descartar** elimina para siempre un tiempo que no ha guardado.
+- **Antes de guardar.** Nadie más ve ese tiempo, y no cuenta.
 - **Quién puede registrar.** **Tiempo** está en el menú mientras **Tiempo de los miembros** esté activado en [Funciones](https://fdittgen-png.github.io/deskilo/#/features), para quien tiene el derecho **Anotar el propio tiempo en proyectos**. El formulario ofrece los proyectos abiertos cuyo equipo le nombra. Si dice que falta su tarifa, pregunte a quien lleva el proyecto.
 - **Lo que el formulario rechaza.** Un día que aún no ha llegado, un día fuera de las fechas del proyecto y más de 24 horas en una entrada. Lo dice en el campo, antes de enviar nada.
 - **Hasta que se acepta.** En **Mi tiempo** dice **A la espera de una decisión**; **Retirar** se lo devuelve. Un tiempo rechazado, o que nadie responde en siete días, también vuelve a usted: dice **Aún no cuenta: corríjalo o quítelo**, con el motivo si se dio alguno. Toque **Corregir y volver a enviar** o **Quitar**: hasta entonces no cuenta.

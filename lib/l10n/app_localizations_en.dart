@@ -8031,10 +8031,90 @@ class AppLocalizationsEn extends AppLocalizations {
       'This code opens no request: it may be mistyped, used, expired or revoked, or your own business\'s. Ask the business for a new code. Nothing was saved.';
 
   @override
+  String get billingCustomerMakeMember => 'Make a member';
+
+  @override
+  String get billingCustomerMakeMemberFinal =>
+      'This cannot be taken back here.';
+
+  @override
+  String get billingCustomerMakeMemberGets =>
+      'They appear among the members as every member does. You can give them a plan and invite them.';
+
+  @override
+  String get billingCustomerMakeMemberStays =>
+      'Their number, invoices, passes and bookings stay. The invoices keep the address of this customer record.';
+
+  @override
+  String billingCustomerMakeMemberTitle(String name) {
+    return 'Make $name a member';
+  }
+
+  @override
   String get billingCustomerManage => 'Manage';
 
   @override
+  String get billingCustomerMemberAccessAsk =>
+      'Does this access stay once they are a member?';
+
+  @override
+  String get billingCustomerMemberAccessEnd => 'End the access';
+
+  @override
+  String get billingCustomerMemberAccessEndNote =>
+      'They see no invoice of this record any more. What they buy online from then on stands on a record of their own.';
+
+  @override
+  String get billingCustomerMemberAccessKeep => 'Keep the access';
+
+  @override
+  String get billingCustomerMemberAccessKeepNote =>
+      'They go on seeing the invoices and payments of this record, never what the member uses.';
+
+  @override
+  String get billingCustomerMemberAccessMissing =>
+      'First say whether the access stays or ends.';
+
+  @override
+  String get billingCustomerMemberAccessOpen =>
+      'Somebody has access to this customer\'s invoices. Say first whether that access stays or ends.';
+
+  @override
+  String get billingCustomerMemberAccessWaiting =>
+      'An invitation that is still open';
+
+  @override
+  String get billingCustomerMemberAccessWho => 'Access to the invoices today';
+
+  @override
+  String get billingCustomerMemberAlready =>
+      'This customer is a member already, or is no longer one of yours. The record was read again.';
+
+  @override
+  String get billingCustomerMemberArchived =>
+      'This customer is archived. Bring them back first, then make them a member.';
+
+  @override
+  String get billingCustomerMemberIs =>
+      'This customer is a member. Their invoices keep the address of this record.';
+
+  @override
   String get billingCustomerMemberMark => 'Member';
+
+  @override
+  String get billingCustomerMemberMetOnce =>
+      'This customer was added for one order only. Keep them as a customer first, then make them a member.';
+
+  @override
+  String get billingCustomerMemberPage => 'Open the member page';
+
+  @override
+  String get billingCustomerMemberPageFailed =>
+      'The customer is a member now, but their page could not be opened. Open it from this record.';
+
+  @override
+  String get billingCustomerMemberReadAgain =>
+      'This customer changed since you opened the record. It was read again: check it, then confirm once more.';
 
   @override
   String get billingCustomerNameNeeded => 'Enter a company or a name.';
@@ -35705,6 +35785,68 @@ class AppLocalizationsEn extends AppLocalizations {
   String get memberTimeWork => 'What did you do?';
 
   @override
+  String get memberTimerAgain => 'Begin with an empty timer';
+
+  @override
+  String get memberTimerAgainWhy =>
+      'Times on this device that were not saved are then lost.';
+
+  @override
+  String get memberTimerClockBack =>
+      'The clock of this device was set back. Enter how long it took.';
+
+  @override
+  String get memberTimerContinue => 'Continue';
+
+  @override
+  String get memberTimerDescribe => 'Enter project and work';
+
+  @override
+  String get memberTimerDiscardAsk => 'Discard this time?';
+
+  @override
+  String get memberTimerDiscardWhy =>
+      'It was not saved and cannot be brought back.';
+
+  @override
+  String get memberTimerElsewhere =>
+      'The timer was changed in another window. This is how it stands now.';
+
+  @override
+  String get memberTimerFinish => 'Finish';
+
+  @override
+  String get memberTimerHere =>
+      'The timer runs on this device only. It goes on while the app is closed.';
+
+  @override
+  String get memberTimerNotKept =>
+      'This device could not keep the timer. Nothing was changed. Free some space, then try again.';
+
+  @override
+  String memberTimerRuns(String time) {
+    return 'The timer runs: $time';
+  }
+
+  @override
+  String get memberTimerSilent =>
+      'The storage of this device does not answer. The timer is not lost.';
+
+  @override
+  String get memberTimerTitle => 'Timer';
+
+  @override
+  String get memberTimerUnreadable =>
+      'The timer on this device cannot be read. A newer version of the app may have kept it.';
+
+  @override
+  String get memberTimerUnsaved => 'Not saved yet';
+
+  @override
+  String get memberTimerWaits =>
+      'Saving needs the connection. Until then your times stay on this device.';
+
+  @override
   String get memberUnmakeKiosk => 'Revert kiosk to member';
 
   @override
@@ -51617,7 +51759,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'reconciliation, incoming payments, bank charges, bank fee, account fee, card fee, card terminal, interest, to clarify, unclear payment';
 
   @override
-  String get searchWordsFunctionBillingCustomers => 'client, address book';
+  String get searchWordsFunctionBillingCustomers =>
+      'client, address book, make a member';
 
   @override
   String get searchWordsFunctionCalendarFileExport => 'ical, outlook';
@@ -51755,7 +51898,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsMemberTime =>
-      'timesheet, hours worked, record hours, my hours';
+      'timesheet, hours worked, record hours, my hours, timer, stopwatch, start and stop';
 
   @override
   String get searchWordsSettingBookingCheckInLeewayMinutes => 'arrive early';

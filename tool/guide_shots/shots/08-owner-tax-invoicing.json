@@ -1357,7 +1357,7 @@
    "fresh": true,
    "persona": "member",
    "view": "phone",
-   "shows": "a member's page Time: one time that waits for a decision, one that came back with the reason, one that was accepted, and their event",
+   "shows": "a member's page Time: Start, a time from the timer that is not saved yet, and under My time one that waits for a decision and one that came back with the reason",
    "full": false,
    "steps": [
     {

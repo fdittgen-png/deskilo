@@ -58,7 +58,8 @@ begin
     insert into public.members (workspace_id, user_id, status, origin, subscription_pct, overage_policy, managed_name)
     values (p_workspace, null, 'exited', 'guest', 0, 'blocked', 'Guest ' || left(gen_random_uuid()::text, 8))
     returning * into v_who;
-    insert into public.class_guest_keys (workspace_id, account_id, member_id) values (p_workspace, actor, v_who.id);
+    insert into public.class_guest_keys (workspace_id, account_id, member_id) values (p_workspace, actor, v_who.id)
+    on conflict (workspace_id, account_id) do update set member_id = excluded.member_id;
   end if;
   -- the person's lock, then the session's, taken here as the booking core takes them, so they stay held for the whole
   -- purchase: the attempt below that is rolled back to its savepoint does not let them go between two judgements

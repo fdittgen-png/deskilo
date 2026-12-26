@@ -180,7 +180,9 @@ void main() {
     container.invalidate(memberTimeProvider);
     await _settle(tester);
     expect(inRow('Accepted'), findsOneWidget);
-    expect(find.descendant(of: _k('member-time-$row'), matching: find.byType(TextButton)), findsNothing);
+    // nothing about it changes any more; only the timer goes on with the same work
+    expect(find.descendant(of: _k('member-time-$row'), matching: find.byType(TextButton)), findsOneWidget);
+    expect(_k('member-time-continue-$row'), findsOneWidget);
   });
 
   testWidgets('the example shows one of each; what waits is taken back, what came back is removed once asked', (
@@ -266,8 +268,7 @@ void main() {
         context,
         workspaceId: 'ws-1',
         book: book,
-        today: DateTime(2026, 2, 10),
-        calendar: null,
+        clock: (today: DateTime(2026, 2, 10), calendar: null),
         again: back,
       ),
     );
@@ -294,7 +295,8 @@ void main() {
     );
     expect(find.text('No project names you yet'), findsOneWidget);
     expect(find.textContaining('add you to its team'), findsOneWidget);
-    await tester.tap(_k('member-time-add'), warnIfMissed: false);
+    expect(_k('member-time-add'), findsNothing);
+    expect(_k('member-timer-start'), findsNothing);
     await _settle(tester);
     expect(_k('member-time-save'), findsNothing);
   });

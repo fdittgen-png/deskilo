@@ -15,7 +15,7 @@ begin
     perform public.require_feature(p_workspace_id, 'billingCustomers');
   end if;
   select * into v_member from public.members m
-   where m.id = p_subject and m.workspace_id = p_workspace_id and m.status = 'customer'
+   where m.id = p_subject and m.workspace_id = p_workspace_id and public.customer_record_kept(m)
    for update;
   if v_member.id is null then raise exception 'unknown billing subject' using errcode = 'DKU04'; end if;
   if p_group_id is not null then
