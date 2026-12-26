@@ -42,6 +42,8 @@ begin
                      then case when m.writeoff_at is null then 'partially_paid' else 'closed' end
                 else 'paid' end as state,
            public.invoice_still_due_cents(i.id) as still_due_cents,
+           case when i.total_cents < 0 or (i.total_cents = 0 and i.credit_of_invoice_id is not null)
+                then public.credit_note_refund_due_cents(i.id) end as refund_due_cents,
            -- #3556 — the invoice is in a payment being processed (an online
            -- payment or a declared one that names it): not for another.
            exists (select 1 from claimed c where c.invoice_id = i.id) as in_payment,
@@ -114,10 +116,10 @@ begin
        and i.voided_at is null and i.settled_by_invoice_id is null
   ),
   owed as (
-    select * from mine where state in ('open', 'awaiting_validation', 'partially_paid')
+    select * from mine where state in ('open', 'awaiting_validation', 'partially_paid') or refund_due_cents > 0
   ),
   settled as (
-    select * from mine where state not in ('open', 'awaiting_validation', 'partially_paid')
+    select * from mine where state not in ('open', 'awaiting_validation', 'partially_paid') and coalesce(refund_due_cents, 0) = 0
      order by issued_at desc, id desc
      limit 301
   ),
@@ -132,7 +134,7 @@ begin
            'workspace_timezone', a.workspace_timezone, 'number', a.number,
            'issued_at', a.issued_at, 'period', a.period, 'due_on', a.due_on, 'total_cents', a.total_cents,
            'currency', a.currency, 'paid_cents', a.paid_cents, 'state', a.state,
-           'still_due_cents', a.still_due_cents, 'awaiting_cents', a.awaiting_cents,
+           'still_due_cents', a.still_due_cents, 'refund_due_cents', a.refund_due_cents, 'awaiting_cents', a.awaiting_cents,
            'in_payment', a.in_payment, 'claim_payment_id', a.claim_payment_id,
            'claim_can_continue', a.claim_can_continue, 'claim_payment_state', a.claim_payment_state,
            'claim_event_id', a.claim_event_id,
