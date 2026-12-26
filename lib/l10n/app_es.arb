@@ -6858,6 +6858,8 @@
   "creditRefusedClosed": "Este día está en un periodo cerrado de los libros. Elija un día del periodo abierto.",
   "creditRefusedDayBefore": "El día de la devolución no puede ser anterior a la rectificativa.",
   "creditRefusedDayFuture": "El día de la devolución no puede estar en el futuro.",
+  "creditRefusedDepositDeducted": "La factura {number} descuenta este anticipo. Abone primero la factura {number} y después esta.",
+  "creditRefusedDepositLine": "Esta factura descuenta un anticipo. Abone todo lo que se devolvió en una sola rectificativa, junto con la línea que descuenta el anticipo. Si una rectificativa anterior ya agotó la factura, anule primero esa y hágala de nuevo con esta línea.",
   "creditRefusedGoods": "Elija adónde van los productos.",
   "creditRefusedPlace": "Esta ubicación no admite productos. Elija otra ubicación activa de su almacén.",
   "creditRefusedReasonLong": "El motivo es demasiado largo. Use como máximo {max} caracteres.",
@@ -7894,6 +7896,12 @@
   "@deploymentToProd": {
     "description": "#988/#990 deployments: deploymentToProd"
   },
+  "depositHoldAwaiting": "Un pago de la factura de anticipo {number} espera aprobación. El resto se puede facturar en cuanto esté aprobado.",
+  "depositHoldCancel": "Anular la factura de anticipo",
+  "depositHoldCheckAgain": "La factura de anticipo {number} tiene que estar pagada antes de facturar el resto. Compruebe la factura otra vez para ver si lo está.",
+  "depositHoldExceeds": "La factura de anticipo {number} descuenta más de lo que hay que facturar: el resto quedaría por debajo de cero. Anule la factura de anticipo con una rectificativa y facture después el total.",
+  "depositHoldPartly": "La factura de anticipo {number} solo está pagada en parte: aún quedan por pagar {amount}. El resto se puede facturar en cuanto esté pagada por completo, o anulada con una rectificativa.",
+  "depositHoldUnpaid": "La factura de anticipo {number} aún no está pagada: quedan por pagar {amount}. El resto se puede facturar en cuanto esté pagada, o anulada con una rectificativa.",
   "deskCustomerBookingCancelled": "Cancelada",
   "deskCustomerBookingCancelledLate": "Cancelada tarde",
   "deskCustomerBookingUnnamed": "Sesión",
@@ -15558,10 +15566,12 @@
       }
     }
   },
+  "invoiceVoidCreditKept": "{number} cuenta con esta rectificativa, así que no puede marcarse como errónea.",
   "invoiceVoidCredited": "Esta factura tiene una rectificativa: sus rectificativas la corrigen, así que no puede marcarse también como errónea.",
   "@invoiceVoidCredited": {
     "description": "#4558 the credit note of an issued invoice"
   },
+  "invoiceVoidDepositDeducted": "La factura {number} descuenta este anticipo, así que esta no puede marcarse como errónea. Abone primero la factura {number}.",
   "invoiceVoided": "Factura marcada como errónea.",
   "invoiceVoidedChip": "Errónea",
   "invoiceWizardAction": "Asistente de cierre mensual",
@@ -31649,6 +31659,8 @@
   "@standaloneFactCurrency": {
     "description": "#4165 standalone invoice composer: standaloneFactCurrency"
   },
+  "standaloneFactDepositExceeds": "el anticipo es mayor que lo que hay que facturar",
+  "standaloneFactDepositUnpaid": "la factura de anticipo no está pagada por completo",
   "standaloneFactDueDate": "la fecha de vencimiento",
   "@standaloneFactDueDate": {
     "description": "#4165 standalone invoice composer: standaloneFactDueDate"

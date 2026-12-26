@@ -13419,6 +13419,15 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le jour du remboursement ne peut pas être dans le futur.';
 
   @override
+  String creditRefusedDepositDeducted(String number) {
+    return 'La facture $number déduit cet acompte. Créditez d’abord la facture $number, puis celle-ci.';
+  }
+
+  @override
+  String get creditRefusedDepositLine =>
+      'Cette facture déduit un acompte. Créditez tout ce qui est revenu dans un seul avoir, avec la ligne qui déduit l’acompte. Si un avoir précédent a déjà épuisé la facture, annulez-le d’abord et refaites-le avec cette ligne.';
+
+  @override
   String get creditRefusedGoods => 'Choisissez où vont les marchandises.';
 
   @override
@@ -14993,6 +15002,34 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deploymentToProd => 'Déployer en PROD…';
+
+  @override
+  String depositHoldAwaiting(String number) {
+    return 'Un paiement de la facture d’acompte $number attend une approbation. Le solde peut être facturé dès qu’il est approuvé.';
+  }
+
+  @override
+  String get depositHoldCancel => 'Annuler la facture d’acompte';
+
+  @override
+  String depositHoldCheckAgain(String number) {
+    return 'La facture d’acompte $number doit être payée avant que le solde soit facturé. Vérifiez à nouveau la facture pour voir si elle l’est.';
+  }
+
+  @override
+  String depositHoldExceeds(String number) {
+    return 'La facture d’acompte $number déduit plus que ce qu’il y a à facturer : le solde serait inférieur à zéro. Annulez la facture d’acompte par un avoir, puis facturez le tout.';
+  }
+
+  @override
+  String depositHoldPartly(String number, String amount) {
+    return 'La facture d’acompte $number n’est payée qu’en partie : $amount restent dus. Le solde peut être facturé dès qu’elle est entièrement payée, ou annulée par un avoir.';
+  }
+
+  @override
+  String depositHoldUnpaid(String number, String amount) {
+    return 'La facture d’acompte $number n’est pas encore payée : $amount restent dus. Le solde peut être facturé dès qu’elle est payée, ou annulée par un avoir.';
+  }
 
   @override
   String get deskCustomerBookingCancelled => 'Annulée';
@@ -29045,8 +29082,18 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String invoiceVoidCreditKept(String number) {
+    return '$number tient compte de cet avoir, il ne peut donc pas être marqué comme erroné.';
+  }
+
+  @override
   String get invoiceVoidCredited =>
       'Cette facture a un avoir : ses avoirs la corrigent, elle ne peut donc pas aussi être marquée comme erronée.';
+
+  @override
+  String invoiceVoidDepositDeducted(String number) {
+    return 'La facture $number déduit cet acompte, celle-ci ne peut donc pas être marquée comme erronée. Créditez d’abord la facture $number.';
+  }
 
   @override
   String get invoiceVoided => 'Facture marquée comme erronée.';
@@ -61221,6 +61268,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get standaloneFactCurrency => 'la devise de l’entreprise';
+
+  @override
+  String get standaloneFactDepositExceeds =>
+      'l’acompte dépasse ce qu’il y a à facturer';
+
+  @override
+  String get standaloneFactDepositUnpaid =>
+      'la facture d’acompte n’est pas entièrement payée';
 
   @override
   String get standaloneFactDueDate => 'la date d’échéance';

@@ -13410,6 +13410,15 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Tag der Rückzahlung darf nicht in der Zukunft liegen.';
 
   @override
+  String creditRefusedDepositDeducted(String number) {
+    return 'Die Rechnung $number zieht diese Anzahlung ab. Schreiben Sie zuerst die Rechnung $number gut, dann diese.';
+  }
+
+  @override
+  String get creditRefusedDepositLine =>
+      'Diese Rechnung zieht eine Anzahlung ab. Schreiben Sie alles, was zurückkam, in einer Gutschrift gut, zusammen mit der Zeile, die die Anzahlung abzieht. Hat eine frühere Gutschrift die Rechnung schon aufgebraucht, stornieren Sie diese zuerst und stellen Sie sie mit dieser Zeile neu aus.';
+
+  @override
   String get creditRefusedGoods => 'Wählen Sie, wohin die Ware geht.';
 
   @override
@@ -14984,6 +14993,34 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deploymentToProd => 'In die PROD ausrollen…';
+
+  @override
+  String depositHoldAwaiting(String number) {
+    return 'Eine Zahlung der Anzahlungsrechnung $number wartet auf Genehmigung. Der Rest kann abgerechnet werden, sobald sie genehmigt ist.';
+  }
+
+  @override
+  String get depositHoldCancel => 'Anzahlungsrechnung stornieren';
+
+  @override
+  String depositHoldCheckAgain(String number) {
+    return 'Die Anzahlungsrechnung $number muss bezahlt sein, bevor der Rest abgerechnet wird. Prüfen Sie die Rechnung noch einmal, um zu sehen, ob sie es ist.';
+  }
+
+  @override
+  String depositHoldExceeds(String number) {
+    return 'Die Anzahlungsrechnung $number zieht mehr ab, als abzurechnen ist: Der Rest läge unter null. Stornieren Sie die Anzahlungsrechnung mit einer Gutschrift und rechnen Sie dann das Ganze ab.';
+  }
+
+  @override
+  String depositHoldPartly(String number, String amount) {
+    return 'Die Anzahlungsrechnung $number ist erst zum Teil bezahlt: $amount sind noch fällig. Der Rest kann abgerechnet werden, sobald sie ganz bezahlt oder mit einer Gutschrift storniert ist.';
+  }
+
+  @override
+  String depositHoldUnpaid(String number, String amount) {
+    return 'Die Anzahlungsrechnung $number ist noch nicht bezahlt: $amount sind fällig. Der Rest kann abgerechnet werden, sobald sie bezahlt oder mit einer Gutschrift storniert ist.';
+  }
 
   @override
   String get deskCustomerBookingCancelled => 'Storniert';
@@ -29025,8 +29062,18 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String invoiceVoidCreditKept(String number) {
+    return '$number rechnet mit dieser Gutschrift, daher kann sie nicht als fehlerhaft markiert werden.';
+  }
+
+  @override
   String get invoiceVoidCredited =>
       'Diese Rechnung hat eine Gutschrift: Ihre Gutschriften korrigieren sie, daher kann sie nicht zusätzlich als fehlerhaft markiert werden.';
+
+  @override
+  String invoiceVoidDepositDeducted(String number) {
+    return 'Die Rechnung $number zieht diese Anzahlung ab, daher kann diese nicht als fehlerhaft markiert werden. Schreiben Sie zuerst die Rechnung $number gut.';
+  }
 
   @override
   String get invoiceVoided => 'Rechnung als fehlerhaft markiert.';
@@ -61118,6 +61165,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get standaloneFactCurrency => 'die Währung des Betriebs';
+
+  @override
+  String get standaloneFactDepositExceeds =>
+      'die Anzahlung ist höher als das, was abzurechnen ist';
+
+  @override
+  String get standaloneFactDepositUnpaid =>
+      'die Anzahlungsrechnung ist nicht ganz bezahlt';
 
   @override
   String get standaloneFactDueDate => 'das Fälligkeitsdatum';

@@ -6858,6 +6858,8 @@
   "creditRefusedClosed": "Dieser Tag liegt in einem abgeschlossenen Zeitraum der Bücher. Wählen Sie einen Tag im offenen Zeitraum.",
   "creditRefusedDayBefore": "Der Tag der Rückzahlung darf nicht vor der Gutschrift liegen.",
   "creditRefusedDayFuture": "Der Tag der Rückzahlung darf nicht in der Zukunft liegen.",
+  "creditRefusedDepositDeducted": "Die Rechnung {number} zieht diese Anzahlung ab. Schreiben Sie zuerst die Rechnung {number} gut, dann diese.",
+  "creditRefusedDepositLine": "Diese Rechnung zieht eine Anzahlung ab. Schreiben Sie alles, was zurückkam, in einer Gutschrift gut, zusammen mit der Zeile, die die Anzahlung abzieht. Hat eine frühere Gutschrift die Rechnung schon aufgebraucht, stornieren Sie diese zuerst und stellen Sie sie mit dieser Zeile neu aus.",
   "creditRefusedGoods": "Wählen Sie, wohin die Ware geht.",
   "creditRefusedPlace": "Dieser Lagerort nimmt keine Ware auf. Wählen Sie einen anderen aktiven Lagerort.",
   "creditRefusedReasonLong": "Der Grund ist zu lang. Verwenden Sie höchstens {max} Zeichen.",
@@ -7894,6 +7896,12 @@
   "@deploymentToProd": {
     "description": "#988/#990 deployments: deploymentToProd"
   },
+  "depositHoldAwaiting": "Eine Zahlung der Anzahlungsrechnung {number} wartet auf Genehmigung. Der Rest kann abgerechnet werden, sobald sie genehmigt ist.",
+  "depositHoldCancel": "Anzahlungsrechnung stornieren",
+  "depositHoldCheckAgain": "Die Anzahlungsrechnung {number} muss bezahlt sein, bevor der Rest abgerechnet wird. Prüfen Sie die Rechnung noch einmal, um zu sehen, ob sie es ist.",
+  "depositHoldExceeds": "Die Anzahlungsrechnung {number} zieht mehr ab, als abzurechnen ist: Der Rest läge unter null. Stornieren Sie die Anzahlungsrechnung mit einer Gutschrift und rechnen Sie dann das Ganze ab.",
+  "depositHoldPartly": "Die Anzahlungsrechnung {number} ist erst zum Teil bezahlt: {amount} sind noch fällig. Der Rest kann abgerechnet werden, sobald sie ganz bezahlt oder mit einer Gutschrift storniert ist.",
+  "depositHoldUnpaid": "Die Anzahlungsrechnung {number} ist noch nicht bezahlt: {amount} sind fällig. Der Rest kann abgerechnet werden, sobald sie bezahlt oder mit einer Gutschrift storniert ist.",
   "deskCustomerBookingCancelled": "Storniert",
   "deskCustomerBookingCancelledLate": "Verspätet storniert",
   "deskCustomerBookingUnnamed": "Termin",
@@ -15558,10 +15566,12 @@
       }
     }
   },
+  "invoiceVoidCreditKept": "{number} rechnet mit dieser Gutschrift, daher kann sie nicht als fehlerhaft markiert werden.",
   "invoiceVoidCredited": "Diese Rechnung hat eine Gutschrift: Ihre Gutschriften korrigieren sie, daher kann sie nicht zusätzlich als fehlerhaft markiert werden.",
   "@invoiceVoidCredited": {
     "description": "#4558 the credit note of an issued invoice"
   },
+  "invoiceVoidDepositDeducted": "Die Rechnung {number} zieht diese Anzahlung ab, daher kann diese nicht als fehlerhaft markiert werden. Schreiben Sie zuerst die Rechnung {number} gut.",
   "invoiceVoided": "Rechnung als fehlerhaft markiert.",
   "invoiceVoidedChip": "Fehlerhaft",
   "invoiceWizardAction": "Monatsabschluss-Assistent",
@@ -31649,6 +31659,8 @@
   "@standaloneFactCurrency": {
     "description": "#4165 standalone invoice composer: standaloneFactCurrency"
   },
+  "standaloneFactDepositExceeds": "die Anzahlung ist höher als das, was abzurechnen ist",
+  "standaloneFactDepositUnpaid": "die Anzahlungsrechnung ist nicht ganz bezahlt",
   "standaloneFactDueDate": "das Fälligkeitsdatum",
   "@standaloneFactDueDate": {
     "description": "#4165 standalone invoice composer: standaloneFactDueDate"

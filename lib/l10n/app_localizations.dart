@@ -19978,6 +19978,18 @@ abstract class AppLocalizations {
   /// **'The day of the payout cannot be in the future.'**
   String get creditRefusedDayFuture;
 
+  /// a credit note of a deposit invoice was refused; number is the final invoice that takes the deposit off
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice {number} takes this deposit off. Credit invoice {number} first, then this one.'**
+  String creditRefusedDepositDeducted(String number);
+
+  /// a credit note was refused: it lacks the line that takes the deposit off, or an earlier one left no room for it
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice takes a deposit off. Credit everything that came back in one credit note, together with the line that takes the deposit off. If an earlier credit note already used up the invoice, cancel that one first and make it again with this line.'**
+  String get creditRefusedDepositLine;
+
   /// Credit note: refusal: where the goods go is not one of the choices
   ///
   /// In en, this message translates to:
@@ -22555,6 +22567,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Deploy to PROD…'**
   String get deploymentToProd;
+
+  /// as depositHoldUnpaid, while a recorded payment waits for a second person
+  ///
+  /// In en, this message translates to:
+  /// **'A payment of the deposit invoice {number} waits for approval. The rest can be invoiced once it is approved.'**
+  String depositHoldAwaiting(String number);
+
+  /// button beside a depositHold sentence: opens the credit note of the deposit invoice, filled with everything
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the deposit invoice'**
+  String get depositHoldCancel;
+
+  /// as depositHoldUnpaid, when it is not known how the payment stands now
+  ///
+  /// In en, this message translates to:
+  /// **'The deposit invoice {number} has to be paid before the rest is invoiced. Check the invoice again to see whether it is.'**
+  String depositHoldCheckAgain(String number);
+
+  /// the deposit is higher than what is left to invoice; number is the deposit invoice
+  ///
+  /// In en, this message translates to:
+  /// **'The deposit invoice {number} takes off more than there is to invoice: the rest would be below zero. Cancel the deposit invoice with a credit note, then invoice the whole.'**
+  String depositHoldExceeds(String number);
+
+  /// as depositHoldUnpaid, when a part was paid; amount is what is left and arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The deposit invoice {number} is only partly paid: {amount} is still due. The rest can be invoiced once it is paid in full, or once it is cancelled with a credit note.'**
+  String depositHoldPartly(String number, String amount);
+
+  /// the rest of a quote is not invoiced yet; number is the deposit invoice, amount is what is due and arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The deposit invoice {number} is not paid yet: {amount} is due. The rest can be invoiced once it is paid, or once it is cancelled with a credit note.'**
+  String depositHoldUnpaid(String number, String amount);
 
   /// the customer's pane: a booking that was cancelled in time
   ///
@@ -44215,11 +44263,23 @@ abstract class AppLocalizations {
   /// **'Mark invoice {number} as erroneous? This cannot be undone.'**
   String invoiceVoidConfirm(String number);
 
+  /// marking a credit note erroneous was refused; number is the document that reckons with it
+  ///
+  /// In en, this message translates to:
+  /// **'{number} reckons with this credit note, so it cannot be marked erroneous.'**
+  String invoiceVoidCreditKept(String number);
+
   /// #4558 the credit note of an issued invoice
   ///
   /// In en, this message translates to:
   /// **'This invoice has a credit note: its credit notes correct it, so it cannot also be marked erroneous.'**
   String get invoiceVoidCredited;
+
+  /// marking a deposit invoice erroneous was refused; number is the final invoice that takes the deposit off
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice {number} takes this deposit off, so this one cannot be marked erroneous. Credit invoice {number} first.'**
+  String invoiceVoidDepositDeducted(String number);
 
   /// Snackbar after an invoice was tagged erroneous
   ///
@@ -93242,6 +93302,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'the business’s currency'**
   String get standaloneFactCurrency;
+
+  /// one item in the list of what an invoice still lacks: its deposit is higher than what is left to invoice
+  ///
+  /// In en, this message translates to:
+  /// **'the deposit is higher than what there is to invoice'**
+  String get standaloneFactDepositExceeds;
+
+  /// one item in the list of what an invoice still lacks: its deposit is not paid
+  ///
+  /// In en, this message translates to:
+  /// **'the deposit invoice is not paid in full'**
+  String get standaloneFactDepositUnpaid;
 
   /// #4165 standalone invoice composer: standaloneFactDueDate
   ///

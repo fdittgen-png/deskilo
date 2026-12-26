@@ -13380,6 +13380,15 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il giorno del rimborso non può essere nel futuro.';
 
   @override
+  String creditRefusedDepositDeducted(String number) {
+    return 'La fattura $number detrae questo acconto. Accrediti prima la fattura $number, poi questa.';
+  }
+
+  @override
+  String get creditRefusedDepositLine =>
+      'Questa fattura detrae un acconto. Accrediti tutto ciò che è tornato in una sola nota di credito, insieme alla riga che detrae l’acconto. Se una nota di credito precedente ha già esaurito la fattura, annulli prima quella e la rifaccia con questa riga.';
+
+  @override
   String get creditRefusedGoods => 'Scelga dove va la merce.';
 
   @override
@@ -14950,6 +14959,34 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get deploymentToProd => 'Distribuisci in PROD…';
+
+  @override
+  String depositHoldAwaiting(String number) {
+    return 'Un pagamento della fattura di acconto $number attende l’approvazione. Il resto si può fatturare appena è approvato.';
+  }
+
+  @override
+  String get depositHoldCancel => 'Annulla la fattura di acconto';
+
+  @override
+  String depositHoldCheckAgain(String number) {
+    return 'La fattura di acconto $number deve essere pagata prima di fatturare il resto. Controlli di nuovo la fattura per vedere se lo è.';
+  }
+
+  @override
+  String depositHoldExceeds(String number) {
+    return 'La fattura di acconto $number detrae più di quanto c’è da fatturare: il resto sarebbe sotto zero. Annulli la fattura di acconto con una nota di credito, poi fatturi il totale.';
+  }
+
+  @override
+  String depositHoldPartly(String number, String amount) {
+    return 'La fattura di acconto $number è pagata solo in parte: restano da pagare $amount. Il resto si può fatturare appena è pagata per intero, o annullata con una nota di credito.';
+  }
+
+  @override
+  String depositHoldUnpaid(String number, String amount) {
+    return 'La fattura di acconto $number non è ancora pagata: restano da pagare $amount. Il resto si può fatturare appena è pagata, o annullata con una nota di credito.';
+  }
 
   @override
   String get deskCustomerBookingCancelled => 'Annullata';
@@ -28962,8 +28999,18 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String invoiceVoidCreditKept(String number) {
+    return '$number tiene conto di questa nota di credito, quindi non può essere segnata come errata.';
+  }
+
+  @override
   String get invoiceVoidCredited =>
       'Questa fattura ha una nota di credito: le sue note di credito la correggono, quindi non può essere anche segnata come errata.';
+
+  @override
+  String invoiceVoidDepositDeducted(String number) {
+    return 'La fattura $number detrae questo acconto, quindi questa non può essere segnata come errata. Accrediti prima la fattura $number.';
+  }
 
   @override
   String get invoiceVoided => 'Fattura contrassegnata come errata.';
@@ -61032,6 +61079,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get standaloneFactCurrency => 'la valuta dell’attività';
+
+  @override
+  String get standaloneFactDepositExceeds =>
+      'l’acconto supera quanto c’è da fatturare';
+
+  @override
+  String get standaloneFactDepositUnpaid =>
+      'la fattura di acconto non è pagata per intero';
 
   @override
   String get standaloneFactDueDate => 'la data di scadenza';

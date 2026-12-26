@@ -7,6 +7,7 @@ import 'package:meta/meta.dart';
 
 import '../../../core/failure/app_failure.dart';
 import 'quote_conversion.dart';
+import 'standalone_missing.dart';
 
 /// Whether the deposit invoice was paid, as the server reads it from confirmed money.
 enum QuoteDepositState {
@@ -93,6 +94,33 @@ class QuoteDeposit {
 
   /// The day of the last confirmed payment; null until it is paid.
   final DateTime? paidOn;
+}
+
+/// Why the deposit that stands on a quote holds up the invoice of the rest.
+enum DepositHold {
+  /// Confirmed money does not cover the deposit invoice.
+  unpaid,
+
+  /// The deposit is higher than what is left to invoice.
+  exceeds;
+
+  /// The hold among the facts the server named as [missing]; null when the deposit is not what stands in the way.
+  static DepositHold? of(Iterable<String> missing) {
+    for (final key in missing) {
+      final hold = _of(key);
+      if (hold != null) return hold;
+    }
+    return null;
+  }
+
+  /// Whether the deposit is all that stands in the way, so that its own words say everything.
+  static bool isAllOf(Iterable<String> missing) => missing.isNotEmpty && missing.every((key) => _of(key) != null);
+
+  static DepositHold? _of(String key) => switch (StandaloneDraftFact.fromWire(key)) {
+    StandaloneDraftFact.depositUnpaid => unpaid,
+    StandaloneDraftFact.depositExceeds => exceeds,
+    _ => null,
+  };
 }
 
 /// How much is asked: a share of the total, or an amount.

@@ -13358,6 +13358,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'El día de la devolución no puede estar en el futuro.';
 
   @override
+  String creditRefusedDepositDeducted(String number) {
+    return 'La factura $number descuenta este anticipo. Abone primero la factura $number y después esta.';
+  }
+
+  @override
+  String get creditRefusedDepositLine =>
+      'Esta factura descuenta un anticipo. Abone todo lo que se devolvió en una sola rectificativa, junto con la línea que descuenta el anticipo. Si una rectificativa anterior ya agotó la factura, anule primero esa y hágala de nuevo con esta línea.';
+
+  @override
   String get creditRefusedGoods => 'Elija adónde van los productos.';
 
   @override
@@ -14926,6 +14935,34 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get deploymentToProd => 'Desplegar en PROD…';
+
+  @override
+  String depositHoldAwaiting(String number) {
+    return 'Un pago de la factura de anticipo $number espera aprobación. El resto se puede facturar en cuanto esté aprobado.';
+  }
+
+  @override
+  String get depositHoldCancel => 'Anular la factura de anticipo';
+
+  @override
+  String depositHoldCheckAgain(String number) {
+    return 'La factura de anticipo $number tiene que estar pagada antes de facturar el resto. Compruebe la factura otra vez para ver si lo está.';
+  }
+
+  @override
+  String depositHoldExceeds(String number) {
+    return 'La factura de anticipo $number descuenta más de lo que hay que facturar: el resto quedaría por debajo de cero. Anule la factura de anticipo con una rectificativa y facture después el total.';
+  }
+
+  @override
+  String depositHoldPartly(String number, String amount) {
+    return 'La factura de anticipo $number solo está pagada en parte: aún quedan por pagar $amount. El resto se puede facturar en cuanto esté pagada por completo, o anulada con una rectificativa.';
+  }
+
+  @override
+  String depositHoldUnpaid(String number, String amount) {
+    return 'La factura de anticipo $number aún no está pagada: quedan por pagar $amount. El resto se puede facturar en cuanto esté pagada, o anulada con una rectificativa.';
+  }
 
   @override
   String get deskCustomerBookingCancelled => 'Cancelada';
@@ -28914,8 +28951,18 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String invoiceVoidCreditKept(String number) {
+    return '$number cuenta con esta rectificativa, así que no puede marcarse como errónea.';
+  }
+
+  @override
   String get invoiceVoidCredited =>
       'Esta factura tiene una rectificativa: sus rectificativas la corrigen, así que no puede marcarse también como errónea.';
+
+  @override
+  String invoiceVoidDepositDeducted(String number) {
+    return 'La factura $number descuenta este anticipo, así que esta no puede marcarse como errónea. Abone primero la factura $number.';
+  }
 
   @override
   String get invoiceVoided => 'Factura marcada como errónea.';
@@ -60940,6 +60987,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get standaloneFactCurrency => 'la moneda de la empresa';
+
+  @override
+  String get standaloneFactDepositExceeds =>
+      'el anticipo es mayor que lo que hay que facturar';
+
+  @override
+  String get standaloneFactDepositUnpaid =>
+      'la factura de anticipo no está pagada por completo';
 
   @override
   String get standaloneFactDueDate => 'la fecha de vencimiento';

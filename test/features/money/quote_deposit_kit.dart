@@ -11,6 +11,7 @@ import 'package:deskilo/core/time/business_day_providers.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
+import 'package:deskilo/features/money/providers/money_workspace_seam.dart' show WorkspacePermission, myPermissionsProvider;
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
@@ -66,13 +67,18 @@ class DepositBusiness {
   /// The Demo's quotes, whose deposits are asked as the server does.
   FakeCustomerQuoteRepository get quotes => container.read(customerQuoteRepositoryProvider) as FakeCustomerQuoteRepository;
 
-  /// Reads the business in the time of the test, before a page is pumped.
-  static Future<DepositBusiness> open(WidgetTester tester) async {
+  /// Reads the business in the time of the test, before a page is pumped; the person has [permissions], by default the
+  /// owner's.
+  static Future<DepositBusiness> open(WidgetTester tester, {Set<WorkspacePermission>? permissions}) async {
     late final DepositBusiness business;
     await tester.runAsync(() async {
       final fixture = DemoFixture.build();
       final container = ProviderContainer(
-        overrides: [...demoOverrides(fixture), dayBoundarySchedulerProvider.overrideWithValue(const PinnedDayBoundaries())],
+        overrides: [
+          ...demoOverrides(fixture),
+          dayBoundarySchedulerProvider.overrideWithValue(const PinnedDayBoundaries()),
+          if (permissions != null) myPermissionsProvider.overrideWithValue(permissions),
+        ],
       )..listen(currentWorkspaceProvider, (_, _) {});
       await container.read(currentWorkspaceProvider.future);
       final quotes = await container.read(customerQuoteRepositoryProvider).quotes(depositHome);
@@ -115,6 +121,26 @@ class DepositBusiness {
       note: 'Paid by transfer',
     );
   });
+
+  /// The invoice of the quote's deposit as it stands now.
+  Invoice get depositInvoice => money.invoices.firstWhere((i) => i.id == quote.deposit!.invoiceId);
+
+  /// Invoices the rest of the quote: the final invoice, which takes the deposit off.
+  Future<Invoice> invoiceRest(WidgetTester tester) async {
+    late final Invoice rest;
+    await tester.runAsync(() async {
+      final day = DateTime(2030);
+      final prepared = await quotes.prepareConversion(depositHome, quote.id, serviceDate: day, dueOn: day);
+      final made = await quotes.convert(
+        depositHome,
+        quote.id,
+        draftRevision: prepared.draftRevision,
+        requestId: 'the-rest',
+      );
+      rest = money.invoices.firstWhere((i) => i.id == made.invoiceId);
+    });
+    return rest;
+  }
 
   /// The confirmed order made from the quote.
   Future<String> orderOfQuote(WidgetTester tester) async {

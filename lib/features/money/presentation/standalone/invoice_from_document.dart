@@ -9,6 +9,7 @@ import '../../../../core/failure/app_failure.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/previewed_document.dart';
 import '../../domain/quote_conversion.dart';
+import '../../domain/quote_deposit.dart';
 import '../../providers/payment_term_profile_providers.dart';
 
 /// What the agreed document says on the sheet, in its own words.
@@ -61,7 +62,11 @@ class InvoiceFromDocument {
     this.suppliedOn,
     this.front,
     this.serviceDated = true,
+    this.deposit,
   });
+
+  /// Reads the deposit that stands on the document, watched while it holds the invoice up; null where none can.
+  final QuoteDeposit? Function(WidgetRef ref)? deposit;
 
   /// What the document asks before its dates; null asks nothing.
   final InvoiceFront? front;

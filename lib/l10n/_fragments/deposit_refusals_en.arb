@@ -1,0 +1,97 @@
+{
+  "@@locale": "en",
+  "depositHoldUnpaid": "The deposit invoice {number} is not paid yet: {amount} is due. The rest can be invoiced once it is paid, or once it is cancelled with a credit note.",
+  "@depositHoldUnpaid": {
+    "description": "the rest of a quote is not invoiced yet; number is the deposit invoice, amount is what is due and arrives formatted",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "depositHoldPartly": "The deposit invoice {number} is only partly paid: {amount} is still due. The rest can be invoiced once it is paid in full, or once it is cancelled with a credit note.",
+  "@depositHoldPartly": {
+    "description": "as depositHoldUnpaid, when a part was paid; amount is what is left and arrives formatted",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "depositHoldAwaiting": "A payment of the deposit invoice {number} waits for approval. The rest can be invoiced once it is approved.",
+  "@depositHoldAwaiting": {
+    "description": "as depositHoldUnpaid, while a recorded payment waits for a second person",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "depositHoldCheckAgain": "The deposit invoice {number} has to be paid before the rest is invoiced. Check the invoice again to see whether it is.",
+  "@depositHoldCheckAgain": {
+    "description": "as depositHoldUnpaid, when it is not known how the payment stands now",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "depositHoldExceeds": "The deposit invoice {number} takes off more than there is to invoice: the rest would be below zero. Cancel the deposit invoice with a credit note, then invoice the whole.",
+  "@depositHoldExceeds": {
+    "description": "the deposit is higher than what is left to invoice; number is the deposit invoice",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "depositHoldCancel": "Cancel the deposit invoice",
+  "@depositHoldCancel": {
+    "description": "button beside a depositHold sentence: opens the credit note of the deposit invoice, filled with everything"
+  },
+  "standaloneFactDepositUnpaid": "the deposit invoice is not paid in full",
+  "@standaloneFactDepositUnpaid": {
+    "description": "one item in the list of what an invoice still lacks: its deposit is not paid"
+  },
+  "standaloneFactDepositExceeds": "the deposit is higher than what there is to invoice",
+  "@standaloneFactDepositExceeds": {
+    "description": "one item in the list of what an invoice still lacks: its deposit is higher than what is left to invoice"
+  },
+  "creditRefusedDepositLine": "This invoice takes a deposit off. Credit everything that came back in one credit note, together with the line that takes the deposit off. If an earlier credit note already used up the invoice, cancel that one first and make it again with this line.",
+  "@creditRefusedDepositLine": {
+    "description": "a credit note was refused: it lacks the line that takes the deposit off, or an earlier one left no room for it"
+  },
+  "creditRefusedDepositDeducted": "Invoice {number} takes this deposit off. Credit invoice {number} first, then this one.",
+  "@creditRefusedDepositDeducted": {
+    "description": "a credit note of a deposit invoice was refused; number is the final invoice that takes the deposit off",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceVoidDepositDeducted": "Invoice {number} takes this deposit off, so this one cannot be marked erroneous. Credit invoice {number} first.",
+  "@invoiceVoidDepositDeducted": {
+    "description": "marking a deposit invoice erroneous was refused; number is the final invoice that takes the deposit off",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceVoidCreditKept": "{number} reckons with this credit note, so it cannot be marked erroneous.",
+  "@invoiceVoidCreditKept": {
+    "description": "marking a credit note erroneous was refused; number is the document that reckons with it",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  }
+}

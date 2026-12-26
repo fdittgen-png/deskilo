@@ -26,12 +26,16 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/issue_attempt.dart';
+import '../../domain/customer_order.dart' show OrderRefusal;
+import '../../domain/customer_quote.dart' show QuoteRefusal;
 import '../../domain/payment_term_profile.dart';
 import '../../domain/quote_conversion.dart';
+import '../../domain/quote_deposit.dart';
 import '../../providers/business_day_provider.dart';
 import '../../providers/money_providers.dart' show invoicesProvider;
 import '../../providers/payment_term_profile_providers.dart';
 import '../../providers/standalone_invoice_providers.dart';
+import '../quotes/quote_deposit_hold.dart';
 import '../widgets/linked_delivery.dart';
 import 'invoice_from_document.dart';
 import 'previewed_document_card.dart';
@@ -248,6 +252,26 @@ class _InvoiceFromDocumentState
       (_attempt.stopped ? l10n.failureServerTooSlow : null) ??
       (_attempt.checkUnreached ? words.unreached : null);
 
+  /// The facts the last check, or the refusal of an issue, named as missing.
+  List<String> get _missing => switch (_attempt.refusal?.cause) {
+    QuoteRefusal(:final missing) || OrderRefusal(:final missing) => missing,
+    _ => _attempt.document?.missing ?? const [],
+  };
+
+  /// The deposit that holds this invoice up, and why; null when it does not, or when it is not read yet.
+  ({DepositHold hold, QuoteDeposit deposit})? _held() {
+    final hold = DepositHold.of(_missing);
+    if (hold == null) return null;
+    // what the check read stands beside what it found; after a refused issue the document is read again
+    final deposit = _attempt.basis?.deposit ?? _source.deposit?.call(ref);
+    return deposit == null ? null : (hold: hold, deposit: deposit);
+  }
+
+  /// The invoice is checked again when the person comes back from the payment or the credit note of the deposit.
+  Future<void> _checkAgain() async {
+    if (mounted && !_attempt.busy && !_attempt.isUnknown) await _check();
+  }
+
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<_Invoicing>(
     valueListenable: _state,
@@ -262,7 +286,10 @@ class _InvoiceFromDocumentState
   List<Widget> _steps(BuildContext context, _Invoicing s) {
     final l10n = context.l10n;
     final words = _source.words(l10n);
-    final said = _said(l10n, words);
+    final held = _held();
+    // the deposit's own words say it all when nothing else is missing
+    final saysAll = held != null && DepositHold.isAllOf(_missing);
+    final said = saysAll ? null : _said(l10n, words);
     final prep = _attempt.basis;
     return [
       const FormGap(),
@@ -303,6 +330,16 @@ class _InvoiceFromDocumentState
         child: Text(l10n.quoteConvertCheck),
       ),
       if (said != null) ...[const FormGap(), Text(said, key: _key('said'))],
+      if (held case (:final hold, :final deposit)?) ...[
+        const FormGap(),
+        QuoteDepositHold(
+          hold: hold,
+          deposit: deposit,
+          keys: _source.keys,
+          enabled: !_attempt.busy && !_attempt.isUnknown,
+          onReturned: _checkAgain,
+        ),
+      ],
       if (_attempt.isUnknown) ...[
         const FormGap(),
         Text(words.unreached, key: _key('unknown')),
@@ -312,7 +349,7 @@ class _InvoiceFromDocumentState
           child: Text(l10n.standaloneInvoiceLookAgain),
         ),
       ],
-      if (prep != null) ..._preview(context, s, prep, words),
+      if (prep != null) ..._preview(context, s, prep, words, missingSaid: saysAll),
     ];
   }
 
@@ -320,8 +357,9 @@ class _InvoiceFromDocumentState
     BuildContext context,
     _Invoicing s,
     QuoteConversionPrep prep,
-    InvoiceFromDocumentWords words,
-  ) {
+    InvoiceFromDocumentWords words, {
+    required bool missingSaid,
+  }) {
     final l10n = context.l10n;
     final money = personalFormatOf(context).moneyNamed(prep.currency);
     final document = _attempt.document;
@@ -336,7 +374,7 @@ class _InvoiceFromDocumentState
           l10n.quoteConvertWouldBe(money.formatMinor(would)),
           key: _key('would-be'),
         ),
-      if (document != null && document.missing.isNotEmpty) ...[
+      if (document != null && document.missing.isNotEmpty && !missingSaid) ...[
         const FormGap(),
         Text(
           l10n.quoteConvertMissing(
