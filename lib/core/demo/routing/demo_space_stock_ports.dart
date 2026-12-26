@@ -134,7 +134,7 @@ List<Override> demoStockPortOverrides(DemoStocks stocks) => [
   stockLabelsProvider.overrideWith((ref) => ref.watch(portStockLabelsProvider)),
   // #4434 — and answers where an item is, now and on a past day, from that same ledger.
   stockWhereIsProvider.overrideWith(
-    (ref) => DemoStockWhereIs(stocks.of(ref).ledger, stocks.of(ref).tags),
+    (ref) => DemoStockWhereIs(stocks.of(ref).ledger, stocks.of(ref).tags, stocks.of(ref).expiry),
   ),
   // #4295 — and keeps a cycle count plan for its high-value shelf, whose task counts into those same counts.
   stockCycleCountsProvider.overrideWith((ref) => stocks.of(ref).cycleCounts),

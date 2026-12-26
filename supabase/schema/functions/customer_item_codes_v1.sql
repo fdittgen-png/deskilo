@@ -22,7 +22,7 @@ begin
              'item', jsonb_build_object('id', s.id, 'name', s.name, 'unit', s.inventory_unit, 'active', s.active),
              'variant', case when x.id is not null then
                jsonb_build_object('id', x.id, 'label', x.canonical, 'active', x.active) end,
-             'unit', c.unit, 'code', c.code, 'kind', c.kind, 'preferred', c.preferred, 'active', c.active,
+             'unit', c.unit, 'code', c.code, 'kind', c.kind, 'preferred', c.preferred, 'per_unit', c.per_unit, 'active', c.active,
              'revision', c.revision)
            order by lower(n.name), c.customer_id, not c.active, not c.preferred, c.code collate "C", c.kind)
       from public.customer_item_codes c

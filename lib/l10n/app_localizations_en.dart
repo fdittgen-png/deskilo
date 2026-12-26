@@ -7962,6 +7962,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingCustomerCourtesy => 'Title';
 
   @override
+  String get billingCustomerDeliveryChargesNotSaved =>
+      'The customer was saved, but not its delivery charges. Save again.';
+
+  @override
   String get billingCustomerEditTitle => 'Edit billing customer';
 
   @override
@@ -9824,6 +9828,26 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get businessActivitiesHint =>
+      'Tick every one the business gives. Each becomes a category of services with words of its own. Its rooms, teachers and booking rules are set later under Service categories.';
+
+  @override
+  String businessActivitiesNotSaved(String names) {
+    return 'Not saved: $names. The reason stands beside each one.';
+  }
+
+  @override
+  String get businessActivitiesTitle => 'Which activities do you give?';
+
+  @override
+  String businessActivityNameWithKind(String starter, String kind) {
+    return '$starter ($kind)';
+  }
+
+  @override
+  String get businessActivityThere => 'Already there';
+
+  @override
   String get businessContractCommitmentsIntro =>
       'What the contract expects at each due date and the supplier\'s bills matched to it. A matched bill replaces its expectation: it never adds a second cost.';
 
@@ -9997,6 +10021,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String businessKindInvoicesWait(String country) {
     return 'Invoices wait until this app can use the national channel of $country.';
   }
+
+  @override
+  String get businessKindIsSaved => 'The kind of business is saved.';
 
   @override
   String businessKindKeepPlaces(int floors) {
@@ -10964,6 +10991,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chOptionToTaxDate => 'Option effective from (YYYY-MM-DD)';
+
+  @override
+  String get chargeCodeActive => 'In use';
+
+  @override
+  String get chargeCodeActiveHint =>
+      'Switched off, no document gets it any more; those that carry it keep it.';
+
+  @override
+  String get chargeCodeAdd => 'Add a delivery charge';
+
+  @override
+  String get chargeCodeAmountInvalid =>
+      'This amount cannot be used. Give one above zero.';
+
+  @override
+  String get chargeCodeAuto => 'Comes by itself';
+
+  @override
+  String get chargeCodeAutoHint =>
+      'Every quote and order that is delivered gets it when it is saved.';
+
+  @override
+  String get chargeCodeCode => 'Code';
+
+  @override
+  String get chargeCodeCodeHint =>
+      'Up to 20 characters. It cannot be changed later.';
+
+  @override
+  String get chargeCodeCodeInvalid => 'Give a code of up to 20 characters.';
+
+  @override
+  String get chargeCodeCodeTaken => 'Another delivery charge has this code.';
+
+  @override
+  String get chargeCodeFreeFrom => 'Free from this value of goods before VAT';
+
+  @override
+  String get chargeCodeFreeFromHint => 'Leave it empty to charge it always.';
+
+  @override
+  String get chargeCodeName => 'Name on the document';
+
+  @override
+  String get chargeCodeNameInvalid => 'Give a name of up to 80 characters.';
+
+  @override
+  String get chargeCodeNewTitle => 'New delivery charge';
+
+  @override
+  String get chargeCodeNotSaved =>
+      'The delivery charge was not saved. Try again.';
+
+  @override
+  String get chargeCodeOff => 'Switched off';
+
+  @override
+  String get chargeCodeRate => 'VAT rate';
+
+  @override
+  String get chargeCodeRateMissing => 'Choose a VAT rate that is in use.';
+
+  @override
+  String get chargeCodeStale =>
+      'This delivery charge changed since you opened it. Close it and open it again; nothing was saved.';
+
+  @override
+  String get chargeCodeVat => 'VAT';
+
+  @override
+  String get chargeCodeVatOwn => 'A rate of its own';
+
+  @override
+  String get chargeCodesEmpty => 'No delivery charges yet.';
+
+  @override
+  String get chargeCodesSubtitle =>
+      'The freight, packing and handling your quotes and orders can carry';
 
   @override
   String chromeChipWithHint(String label, String hint) {
@@ -13393,6 +13499,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Another customer group already has this code.';
 
   @override
+  String get customerGroupDeliveryChargesNotSaved =>
+      'The group was saved, but not its delivery charges. Save again.';
+
+  @override
   String get customerGroupEditTitle => 'Edit customer group';
 
   @override
@@ -13984,6 +14094,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String deliveryCarrierLine(String carrier) {
     return 'Carrier: $carrier';
   }
+
+  @override
+  String get deliveryChargesPolicyAllow => 'Charged';
+
+  @override
+  String deliveryChargesPolicyInheritedAllowed(String source) {
+    return 'Inherited: charged ($source)';
+  }
+
+  @override
+  String deliveryChargesPolicyInheritedStopped(String source) {
+    return 'Inherited: not charged ($source)';
+  }
+
+  @override
+  String get deliveryChargesPolicyStop => 'Not charged';
 
   @override
   String deliveryNoteDeliveredOn(String date) {
@@ -15776,14 +15902,69 @@ class AppLocalizationsEn extends AppLocalizations {
   String get documentBuyerNoAddress => 'No address yet';
 
   @override
+  String get documentChargeAdd => 'Add a charge';
+
+  @override
+  String get documentChargeAmount => 'Amount before VAT';
+
+  @override
+  String get documentChargeAutomatic =>
+      'Comes by itself; worked out when the document is saved.';
+
+  @override
+  String documentChargeIncomplete(String label) {
+    return 'the delivery charge “$label” is not complete';
+  }
+
+  @override
+  String documentChargeNextSave(String label) {
+    return '“$label” comes with the next save.';
+  }
+
+  @override
+  String documentChargePart(String amount, String rate) {
+    return '$amount at $rate';
+  }
+
+  @override
+  String documentChargeRefused(String label, String source) {
+    return '“$label” was not saved: delivery charges are stopped ($source).';
+  }
+
+  @override
+  String documentChargeRemove(String label) {
+    return 'Remove “$label”';
+  }
+
+  @override
   String documentChargeStopped(String number, String source) {
     return 'line $number: delivery charges are stopped ($source)';
+  }
+
+  @override
+  String get documentChargeVatFollows => 'VAT as on the goods';
+
+  @override
+  String documentChargeVatOwn(String rate) {
+    return 'VAT $rate';
   }
 
   @override
   String documentChargesOff(String number) {
     return 'line $number: delivery charges are switched off';
   }
+
+  @override
+  String documentChargesStoppedBy(String source) {
+    return 'No delivery charges here: stopped by the $source.';
+  }
+
+  @override
+  String get documentChargesSwitchedOff =>
+      'Delivery charges are switched off here. Remove the charge to save the document.';
+
+  @override
+  String get documentChargesTitle => 'Delivery charges';
 
   @override
   String get documentCustomerNew => 'New customer';
@@ -22910,11 +23091,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goodsDeliverAction => 'Deliver';
 
   @override
+  String get goodsDeliverChange => 'Change day or place';
+
+  @override
+  String get goodsDeliverDayField => 'Delivered on';
+
+  @override
   String get goodsDeliverDone => 'Delivered.';
+
+  @override
+  String get goodsDeliverLineNamed => 'The document already names what leaves.';
 
   @override
   String goodsDeliverLineNow(String line) {
     return 'Deliver now: $line';
+  }
+
+  @override
+  String goodsDeliverLot(String lot) {
+    return 'Lot $lot';
+  }
+
+  @override
+  String goodsDeliverLotExpiry(String goods, String day) {
+    return '$goods, expires $day';
+  }
+
+  @override
+  String goodsDeliverLotQuantity(String goods) {
+    return '$goods · quantity';
+  }
+
+  @override
+  String get goodsDeliverLotsByExpiry =>
+      'Without a scan, the lot that expires first leaves.';
+
+  @override
+  String goodsDeliverLotsDiffer(String named, String quantity) {
+    return 'The lots come to $named, the line delivers $quantity.';
   }
 
   @override
@@ -22935,7 +23149,100 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goodsDeliverNothing => 'Type a quantity on at least one line.';
 
   @override
+  String goodsDeliverOnFrom(String day, String place) {
+    return '$day · from $place';
+  }
+
+  @override
+  String goodsDeliverPickAt(String line, String why) {
+    return '$line: $why';
+  }
+
+  @override
+  String goodsDeliverPickComplete(String code) {
+    return '$code is one too many: all pieces of the line are scanned.';
+  }
+
+  @override
+  String goodsDeliverPickElsewhere(String code) {
+    return '$code lies in another place.';
+  }
+
+  @override
+  String goodsDeliverPickExpired(String code) {
+    return '$code has expired.';
+  }
+
+  @override
+  String goodsDeliverPickGone(String code) {
+    return '$code is no longer in stock.';
+  }
+
+  @override
+  String goodsDeliverPickItemOnly(String code) {
+    return '$code names the item, not a lot or a piece.';
+  }
+
+  @override
+  String goodsDeliverPickLiesIn(String code, String place) {
+    return '$code lies in $place, not where this delivery leaves from.';
+  }
+
+  @override
+  String goodsDeliverPickNeedsPiece(String code) {
+    return '$code is a lot. This item leaves piece by piece: scan each piece.';
+  }
+
+  @override
+  String goodsDeliverPickOther(String code) {
+    return '$code belongs to an item that is not delivered here.';
+  }
+
+  @override
+  String goodsDeliverPickTwice(String code) {
+    return '$code is already on the list.';
+  }
+
+  @override
+  String goodsDeliverPickUnknown(String code) {
+    return '$code is not known here.';
+  }
+
+  @override
+  String goodsDeliverPieces(String named, String needed) {
+    return '$named of $needed pieces scanned';
+  }
+
+  @override
+  String goodsDeliverPiecesMissing(String missing) {
+    return 'Pieces still missing: $missing. Scan every piece that leaves.';
+  }
+
+  @override
+  String get goodsDeliverPiecesNeedStock =>
+      'Some goods here are kept piece by piece. To name the pieces, a person needs the right to see the stock: ask someone who has it to enter this delivery.';
+
+  @override
+  String goodsDeliverPiecesTooMany(String extra) {
+    return 'More pieces are scanned than leave. Take back: $extra.';
+  }
+
+  @override
+  String get goodsDeliverPiecesWhole =>
+      'This quantity is no whole number of pieces.';
+
+  @override
+  String get goodsDeliverPlaceField => 'From';
+
+  @override
+  String get goodsDeliverPlaceMissing =>
+      'Choose where the goods leave from: none of them lie in the usual place.';
+
+  @override
   String get goodsDeliverQuantity => 'Quantity delivered now';
+
+  @override
+  String get goodsDeliverScanField => 'Scan or type a lot or a piece';
 
   @override
   String get goodsDeliverSeveralAddresses =>
@@ -22945,11 +23252,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goodsDeliverSheetTitle => 'Deliver goods';
 
   @override
+  String goodsDeliverTakeBack(String goods) {
+    return 'Take back $goods';
+  }
+
+  @override
+  String goodsDeliverTakenBack(String place, String goods) {
+    return 'Not in $place, so taken back: $goods';
+  }
+
+  @override
   String get goodsDeliverToday => 'Today';
 
   @override
   String goodsDeliverTodayFrom(String place) {
     return 'Today · from $place';
+  }
+
+  @override
+  String goodsDeliverWhichLine(String code) {
+    return '$code fits several lines. Which one is it for?';
+  }
+
+  @override
+  String goodsDeliveredOfLot(String lot, String goods) {
+    return '$lot: $goods';
+  }
+
+  @override
+  String goodsDeliveredPieces(int count, String codes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pieces $codes',
+      one: 'Piece $codes',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -22985,6 +23323,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get goodsDeliveryRefusalPickCount =>
       'Name exactly as many pieces or lots as this line delivers.';
+
+  @override
+  String goodsDeliveryRefusalPickElsewhere(String place) {
+    return 'A piece named here lies in $place, not where this delivery leaves from. Deliver from $place, or scan a piece that lies here.';
+  }
+
+  @override
+  String get goodsDeliveryRefusalPickExpired =>
+      'A lot or piece named here has expired and cannot be delivered. Take it back and scan another one.';
 
   @override
   String get goodsDeliveryRefusalPickNoPieces =>
@@ -50042,6 +50389,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get salesAtOncePieces =>
+      'Some goods are kept piece by piece: name the pieces that leave.';
+
+  @override
+  String get salesAtOnceRest => 'Part of the goods is still to be delivered.';
+
+  @override
   String salesAtOnceWithVat(String amount) {
     return '$amount incl. VAT';
   }
@@ -50646,6 +51000,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get searchWordsFunctionEmployees =>
       'staff, salary, wages, payroll, work contract';
+
+  @override
+  String get searchWordsFunctionGoodsDelivery =>
+      'serial number, batch, hand over goods, dispatch';
 
   @override
   String get searchWordsFunctionInvoiceCreditNotes =>
@@ -53995,6 +54353,168 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionSaveFailed => 'It could not be saved.';
+
+  @override
+  String get sessionStarterAdults => 'Adults';
+
+  @override
+  String get sessionStarterAdvanced => 'Advanced';
+
+  @override
+  String get sessionStarterBaking => 'Baking';
+
+  @override
+  String get sessionStarterBallet => 'Ballet';
+
+  @override
+  String get sessionStarterBallroom => 'Ballroom dancing';
+
+  @override
+  String get sessionStarterBasics => 'Basics';
+
+  @override
+  String get sessionStarterBeard => 'Beard';
+
+  @override
+  String get sessionStarterBeginners => 'Beginners';
+
+  @override
+  String get sessionStarterCareer => 'Career';
+
+  @override
+  String get sessionStarterCatchingUp => 'Catching up';
+
+  @override
+  String get sessionStarterChildren => 'Children';
+
+  @override
+  String get sessionStarterClassic => 'Classic massage';
+
+  @override
+  String get sessionStarterColour => 'Colour';
+
+  @override
+  String get sessionStarterConversation => 'Conversation';
+
+  @override
+  String get sessionStarterCouples => 'Couples';
+
+  @override
+  String get sessionStarterDrawing => 'Drawing';
+
+  @override
+  String get sessionStarterEndurance => 'Endurance';
+
+  @override
+  String get sessionStarterExamPreparation => 'Exam preparation';
+
+  @override
+  String get sessionStarterExerciseTherapy => 'Exercise therapy';
+
+  @override
+  String get sessionStarterFaceCare => 'Face care';
+
+  @override
+  String get sessionStarterFirstAssessment => 'First assessment';
+
+  @override
+  String get sessionStarterFirstConsultation => 'First consultation';
+
+  @override
+  String get sessionStarterFollowUp => 'Follow-up';
+
+  @override
+  String get sessionStarterGroups => 'Groups';
+
+  @override
+  String get sessionStarterGuitar => 'Guitar';
+
+  @override
+  String get sessionStarterHairCare => 'Hair care';
+
+  @override
+  String get sessionStarterHairRemoval => 'Hair removal';
+
+  @override
+  String get sessionStarterHaircut => 'Haircut';
+
+  @override
+  String get sessionStarterHomeworkHelp => 'Homework help';
+
+  @override
+  String get sessionStarterIndividual => 'Individual sessions';
+
+  @override
+  String get sessionStarterIntermediate => 'Intermediate';
+
+  @override
+  String get sessionStarterMakeUp => 'Make-up';
+
+  @override
+  String get sessionStarterManicure => 'Manicure';
+
+  @override
+  String get sessionStarterManualTherapy => 'Manual therapy';
+
+  @override
+  String get sessionStarterMobility => 'Mobility';
+
+  @override
+  String get sessionStarterModern => 'Modern dance';
+
+  @override
+  String get sessionStarterNailArt => 'Nail art';
+
+  @override
+  String get sessionStarterPainting => 'Painting';
+
+  @override
+  String get sessionStarterPedicure => 'Pedicure';
+
+  @override
+  String get sessionStarterPersonal => 'Personal growth';
+
+  @override
+  String get sessionStarterPiano => 'Piano';
+
+  @override
+  String get sessionStarterPottery => 'Pottery';
+
+  @override
+  String get sessionStarterRelaxation => 'Relaxation';
+
+  @override
+  String get sessionStarterRoadSigns => 'Road signs';
+
+  @override
+  String get sessionStarterSelfDefence => 'Self-defence';
+
+  @override
+  String get sessionStarterSewing => 'Sewing';
+
+  @override
+  String get sessionStarterShave => 'Shave';
+
+  @override
+  String get sessionStarterSinging => 'Singing';
+
+  @override
+  String get sessionStarterSports => 'Sports';
+
+  @override
+  String get sessionStarterStrength => 'Strength';
+
+  @override
+  String get sessionStarterStyling => 'Styling';
+
+  @override
+  String get sessionStarterTeams => 'Teams';
+
+  @override
+  String get sessionStarterWeight => 'Weight';
+
+  @override
+  String get sessionStarterWorldCuisine => 'World cuisine';
 
   @override
   String sessionSubscriptionCancelledFrom(String date) {
@@ -61969,6 +62489,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockReasonNameMalformed => 'A name has 1 to 60 characters.';
+
+  @override
+  String get stockReasonNeedsPreferred =>
+      'Only the preferred code can be asked for on each unit. Make this code the preferred one, or stop asking for it on each unit.';
 
   @override
   String get stockReasonNotAMultiple =>

@@ -80,6 +80,9 @@ enum StockRefusal {
   pointFixed('point_fixed'),
   pointTwice('point_twice'),
   preferredTwice('preferred_twice'),
+
+  /// Only a customer's preferred code can be asked for on each unit.
+  needsPreferred('needs_preferred'),
   priceNeedsCurrency('price_needs_currency'),
   priceInvalid('price_invalid'),
   quantityAndTarget('quantity_and_target'),

@@ -7,8 +7,8 @@ import '../domain/roster_payment.dart';
 
 /// What people hold, where a store beside the rosters keeps it: a place paid by a pass is a use of that pass there.
 abstract interface class HeldPasses {
-  /// How many classes [memberId] can still take from what they hold now.
-  int classesLeftOf(String memberId);
+  /// How many classes [memberId] can still take from what they hold now; with [sessionId] only from what covers that class.
+  int classesLeftOf(String memberId, {String? sessionId});
 
   /// Takes a class in [sessionId] from what [memberId] holds; null when nothing they hold pays for one.
   PlacePaidBy? takeClass(String memberId, {String? sessionId});
@@ -65,14 +65,14 @@ class InMemoryPlacePayments {
   /// What a place in [sessionId] costs; 0 for a free class.
   int priceOf(String sessionId) => _prices[sessionId] ?? 0;
 
-  /// How many classes [memberId] has left on what they hold.
-  int leftOf(String? memberId) => switch (held) {
-    final store? => memberId == null ? 0 : store.classesLeftOf(memberId),
+  /// How many classes [memberId] has left on what they hold; with [sessionId] on what covers that class.
+  int leftOf(String? memberId, {String? sessionId}) => switch (held) {
+    final store? => memberId == null ? 0 : store.classesLeftOf(memberId, sessionId: sessionId),
     null => _passes[memberId] ?? 0,
   };
 
-  /// Whether [memberId] holds a class that would pay a place.
-  bool holds(String memberId) => leftOf(memberId) > 0;
+  /// Whether [memberId] holds a class that would pay a place, in [sessionId] where the class is given.
+  bool holds(String memberId, {String? sessionId}) => leftOf(memberId, sessionId: sessionId) > 0;
 
   /// What pays an open place of [memberId], in [sessionId], by [how]; null when they hold nothing to take.
   PlacePaidBy? pay(String memberId, SettleHow how, {String? sessionId}) => switch (how) {

@@ -6,8 +6,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart' show AsyncData, AsyncValueExtensions, Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../features/money/application/service_category_commands.dart' show ServiceCategoryProblem;
+import '../features/money/presentation/widgets/service_category_sheet.dart' show serviceCategoryProblemText;
 import '../features/money/providers/money_providers.dart' show allServicesProvider;
 import '../features/money/providers/service_activity_provider.dart';
+import '../features/money/providers/service_category_providers.dart' show serviceCategoriesProvider, serviceCategoryCommandsProvider;
 import '../features/money/providers/service_room_kinds_provider.dart' show serviceRoomKindsProvider;
 import '../features/money/providers/till_providers.dart' show tillBoardPlacesProvider;
 import '../features/reservations/data/supabase_place_class_spans.dart';
@@ -32,6 +35,7 @@ import '../features/workspace/providers/bi_class_names.dart';
 import '../features/workspace/providers/bi_teacher_names.dart' show biTeacherNamesShownProvider;
 import '../features/workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
 import '../features/workspace/providers/service_deposits_provider.dart' show serviceDepositsProvider;
+import '../features/workspace/providers/session_activity_start.dart';
 import '../features/workspace/providers/settings_providers.dart' show settingsSetProvider;
 import '../features/workspace/providers/workspace_providers.dart' show currentAccountIdProvider, enabledFeaturesSyncProvider;
 import 'calendar/class_rooms.dart' show planClassInHeldRoom;
@@ -74,6 +78,27 @@ final Override serviceActivityBusinessFromApp = serviceActivityBusinessProvider.
     settingName: settingLabel,
     settingValue: settingValueText,
     settingProblem: settingProblemLabel,
+  );
+});
+
+/// The categories of services for the kinds of activity ticked with the kind of business: which are in use, and one made of
+/// a kind, with the money feature's own words for a refusal.
+final Override sessionActivityStartFromApp = sessionActivityStartProvider.overrideWith((ref, workspaceId) {
+  final categories = serviceCategoriesProvider(workspaceId);
+  final commands = ref.watch(serviceCategoryCommandsProvider);
+  return SessionActivityStart(
+    held: ref.watch(categories).whenData((all) => [
+      for (final c in all)
+        if (!c.retired) (name: c.label, variant: c.activity.variant),
+    ]),
+    readAgain: () => ref.invalidate(categories),
+    save: (l10n, {required variant, required name, required requestId}) async {
+      final problem = await commands.save(workspaceId, label: name, activity: {'variant': variant}, requestId: requestId);
+      if (problem == null) return null;
+      // these are about the one kind; anything else (no connection, no sessions) would stop the next one as well
+      const itsOwn = {ServiceCategoryProblem.nameTaken, ServiceCategoryProblem.variantUnknown};
+      return (text: serviceCategoryProblemText(l10n, problem), goOn: itsOwn.contains(problem));
+    },
   );
 });
 

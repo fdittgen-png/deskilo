@@ -10,7 +10,9 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
+import 'package:deskilo/features/money/domain/service_category.dart';
 import 'package:deskilo/features/money/presentation/widgets/held_uses_tile.dart';
+import 'package:deskilo/features/money/providers/service_category_providers.dart';
 import 'package:deskilo/features/money/providers/use_catalogue_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -33,6 +35,7 @@ Map<String, Object?> _row(
   int? share,
   String fee = 'price',
   int? months,
+  List<String>? categories,
 }) => {
   'id': id,
   'kind': kind,
@@ -50,6 +53,7 @@ Map<String, Object?> _row(
   'quota': null,
   'quota_period': share == null ? null : 'month',
   'fee_rule': fee,
+  'category_ids': ?categories,
 };
 
 final _entries = [
@@ -110,7 +114,61 @@ final _entries = [
   )!,
 ];
 
-Future<void> _open(WidgetTester tester, Size size) async {
+/// A pass of ten the studio sells, limited to [categories].
+CatalogueEntry _studioPass(String name, List<String> categories, {bool active = true}) => CatalogueEntry.fromRow(
+  _row(name, 'session_pass', 'session', sessions: 10, categories: categories, active: active),
+)!;
+
+/// What a studio with yoga and languages sells beside a carnet, by name as the server lists it.
+final _studioEntries = [
+  _studioPass('Both ten', ['c-yoga', 'c-lang']),
+  _entries[1],
+  _studioPass('Every ten', []),
+  _studioPass('French ten', ['c-lang']),
+  CatalogueEntry.fromRow(_row('Lesson pass', 'membership', 'session', categories: ['c-lang']))!,
+  _studioPass('Morning ten', ['c-yoga']),
+  _studioPass('Older French', ['c-lang'], active: false),
+  _entries[4],
+  _studioPass('Older yoga', ['c-yoga'], active: false),
+];
+
+/// The studio's categories, yoga before languages: activities, or categories that are none.
+List<ServiceCategory> _categories({required bool activities}) => [
+  for (final (id, label, variant) in const [('c-yoga', 'Yoga', 'studio'), ('c-lang', 'Languages', 'languages')])
+    ServiceCategory(
+      id: id,
+      code: id,
+      label: label,
+      sortOrder: 0,
+      retired: false,
+      activity: ServiceActivity(variant: activities ? variant : null),
+    ),
+];
+
+/// The texts of [section] that are one of [texts], from its top to its end.
+List<String> _inOrder(WidgetTester tester, String section, Set<String> texts) {
+  final found = find.descendant(
+    of: find.byKey(ValueKey('use-catalogue-section-$section')),
+    matching: find.byWidgetPredicate((w) => w is Text && texts.contains(w.data)),
+  );
+  final lines = [
+    for (final e in found.evaluate())
+      ((e.widget as Text).data!, tester.getTopLeft(find.byElementPredicate((other) => other == e)).dy),
+  ]..sort((a, b) => a.$2.compareTo(b.$2));
+  return [for (final (text, _) in lines) text];
+}
+
+/// The headings of the activities.
+const _headings = {'Yoga', 'Languages', 'Several activities', 'All activities'};
+
+/// The page at [route], [size] large, with [entries] and the categories as [categories] reads them.
+Future<void> _open(
+  WidgetTester tester,
+  Size size, {
+  List<CatalogueEntry>? entries,
+  Future<List<ServiceCategory>> Function()? categories,
+  String route = '/money/catalogue',
+}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -122,7 +180,8 @@ Future<void> _open(WidgetTester tester, Size size) async {
         enabledFeaturesSyncProvider.overrideWithValue(
           WorkspaceFeature.values.toSet(),
         ),
-        useCatalogueProvider.overrideWith((ref, ws) async => _entries),
+        useCatalogueProvider.overrideWith((ref, ws) async => entries ?? _entries),
+        if (categories != null) serviceCategoriesProvider.overrideWith((ref, _) => categories()),
       ],
       child: const DeskiloApp(),
     ),
@@ -130,7 +189,7 @@ Future<void> _open(WidgetTester tester, Size size) async {
   await tester.pumpAndSettle();
   unawaited(
     GoRouter.of(tester.element(find.byType(Scaffold).first))
-        .push('/money/catalogue'),
+        .push(route),
   );
   await tester.pumpAndSettle();
 }
@@ -182,6 +241,20 @@ void main() {
       expect(CatalogueEntry.fromRow(_row('x', 'voucher', 'day')), isNull);
     });
 
+    test('says the categories it is limited to: some, none, or that it is not known; a till item changes nothing of it', () {
+      final [both, everything, unknown] = [
+        _studioPass('Both ten', ['c-yoga', 'c-lang']),
+        _studioPass('Every ten', []),
+        _entries[2],
+      ];
+      expect(
+        [both.categoryIds, everything.categoryIds, unknown.categoryIds],
+        [{'c-yoga', 'c-lang'}, isEmpty, isNull],
+      );
+      expect(both.withTillItem('item').categoryIds, both.categoryIds);
+      expect(both.withTillItem('item').catalogueItemId, 'item');
+    });
+
     test('the sections: offered by kind, then the rest; a month extension is a holding, never an entry', () {
       final s = catalogueSections(_entries);
       expect([for (final k in UseKind.values) s.offered[k]!.length], [1, 2, 1]);
@@ -230,6 +303,52 @@ void main() {
         );
       },
     );
+  }
+
+  for (final width in const [390.0, 1440.0]) {
+    final size = Size(width, 900);
+    final names = {for (final e in _studioEntries) e.name, ..._headings};
+
+    testWidgets('at ${width.round()} the passes of the studio stand under their activity, the coworking\'s before them', (tester) async {
+      await _open(tester, size, entries: _studioEntries, categories: () async => _categories(activities: true));
+      expect(_inOrder(tester, 'pass', names), [
+        'Carnet 10',
+        'Yoga', 'Morning ten',
+        'Languages', 'French ten',
+        'Several activities', 'Both ten',
+        'All activities', 'Every ten',
+      ]);
+      expect(_inOrder(tester, 'retired', names), ['Old pack', 'Yoga', 'Older yoga', 'Languages', 'Older French']);
+      expect(_inOrder(tester, 'membership', names), ['Lesson pass'], reason: 'one group alone needs no heading');
+      expect(tester.getSemantics(find.text('Several activities')).flagsCollection.isHeader, isTrue);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('at ${width.round()} the products page of the studio groups them the same way', (tester) async {
+      await _open(tester, size,
+          entries: _studioEntries, categories: () async => _categories(activities: true), route: '/sessions/products');
+      expect(_inOrder(tester, 'pass', names), [
+        'Yoga', 'Morning ten',
+        'Languages', 'French ten',
+        'Several activities', 'Both ten',
+        'All activities', 'Every ten',
+      ]);
+      expect(tester.takeException(), isNull);
+    });
+
+    for (final (without, read) in [
+      ('without activities', () async => _categories(activities: false)),
+      ('with categories that cannot be read', () async => throw StateError('not read')),
+      ('while the categories load', () => Completer<List<ServiceCategory>>().future),
+    ]) {
+      testWidgets('at ${width.round()}, $without, the page stands as it was', (tester) async {
+        await _open(tester, size, entries: _studioEntries, categories: read);
+        expect(_inOrder(tester, 'pass', names), ['Both ten', 'Carnet 10', 'Every ten', 'French ten', 'Morning ten']);
+        expect(_inOrder(tester, 'retired', names), ['Older French', 'Old pack', 'Older yoga']);
+        expect(find.text('Retry'), findsNothing, reason: 'headings are nothing to say an error about');
+        expect(tester.takeException(), isNull);
+      });
+    }
   }
 
   testWidgets('an entry opens the page that edits it', (tester) async {

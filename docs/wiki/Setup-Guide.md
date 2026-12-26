@@ -52,6 +52,7 @@ The first question of the setup is not about floors or tariffs: it is **What kin
 
 In this chapter:
 - [What kind of business is it?](#what-kind-of-business-is-it)
+- [Which activities do you give?](#which-activities-do-you-give)
 - [What a business without places does not get](#what-a-business-without-places-does-not-get)
 - [A worked example: a practice without places](#a-worked-example-a-practice-without-places)
 
@@ -81,7 +82,7 @@ You want the app to match your business before you set anything up. The app asks
 
 1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), or the step **Name, country and time zone** of the setup guide.
 2. Tap **What kind of business is it?** and choose a kind. If the business is several things, tick further kinds under **It is also… (optional)**.
-3. Read the two lists, **Comes on** and **Goes off**. Every line is ticked: untick what you do not want. What a line needs, or what falls with it, is named under it. A **Shop** also chooses its type here. Then tap **Use this**.
+3. Read the two lists, **Comes on** and **Goes off**. Every line is ticked: untick what you do not want. What a line needs, or what falls with it, is named under it. A **Shop** also chooses its type here. Where the business gives classes or appointments, [Which activities do you give?](#which-activities-do-you-give) stands below the lists. Then tap **Use this**.
 
 **Lists from another program?** The setup guide asks this at its foot when you may bring something. It leads to [Bring data from a file](https://fdittgen-png.github.io/deskilo/#/settings/master-data/files): your customers, suppliers and goods come from tables, and every line is checked before anything is written ([how it works](User-Guide#bring-data-from-a-file)). Invoices your customers have not paid yet are not brought. Collect them in the old system until they are paid; in DesKilo you start with an empty list of invoices.
 
@@ -98,6 +99,29 @@ You want the app to match your business before you set anything up. The app asks
 - An **Association** also proposes messages, the **Members directory**, the **Member page**, the **Document library** and the **Events tab**, and no payment provider, public page or quotes.
 
 **See also:** [What kind of business is it? (User Guide)](User-Guide#what-kind-of-business-is-it) · [Switch features on and off](User-Guide#switch-whole-processes-on-or-off)
+
+<!-- anchor: setup.kind.activities -->
+### Which activities do you give?
+
+**Audience:** Owner · Co-owner
+
+You want the app to speak the words of what you teach or treat. Where **Classes and appointments** and **Service categories** are on or come on, the sheet of **What kind of business is it?** also asks which activities you give. Each one you tick becomes a category of your services, with words of its own.
+
+**Steps**
+
+1. Go to **Which activities do you give?** below the two lists. The kinds of activity stand under **Studio**, **Practice** and **Salon**; those of the kind you chose are open already.
+2. Tick every one you give, for instance **Language school** and **Music school**.
+3. Under a ticked kind, tick the categories to start with, such as **Beginners** and **Conversation** (optional).
+4. Tap **Use this**.
+
+**Good to know**
+
+- What the business has is ticked and reads **Already there**. Nothing is taken away here, and nothing is made twice.
+- Where the name of a starter category is in use for another kind, the new one gets its kind behind it, such as *Beginners (Martial arts school)*. Its box says so before you save.
+- If one cannot be saved, the reason stands at its box. What was saved stays saved, and you can try again.
+- Rooms, people and booking rules come later, in [the category itself](User-Guide#a-category-that-is-an-activity). An activity without a box here is added there with **New category**.
+
+**See also:** [Service categories](User-Guide#service-categories) · [Offered as a session](User-Guide#offered-as-a-session)
 
 <!-- anchor: setup.kind.without-places -->
 ### What a business without places does not get

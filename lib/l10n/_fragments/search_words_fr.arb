@@ -85,5 +85,6 @@
   "searchWordsActionNewItem": "produit, marchandise, référence",
   "searchWordsActionNewProject": "mission, chantier, affaire",
   "searchWordsActionInvite": "nouvelle personne, collègue, équipe",
-  "searchWordsFunctionEinvoiceCustomerDelivery": "recevoir factures, facture fournisseur, facture reçue, facture électronique, plateforme agréée"
+  "searchWordsFunctionEinvoiceCustomerDelivery": "recevoir factures, facture fournisseur, facture reçue, facture électronique, plateforme agréée",
+  "searchWordsFunctionGoodsDelivery": "numéro de série, expédier, remettre la marchandise"
 }

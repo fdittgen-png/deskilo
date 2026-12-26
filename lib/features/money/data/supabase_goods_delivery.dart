@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart'
-    show ExactQuantity, JsonReader;
+    show ExactQuantity, JsonReader, isoDay;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
+import '../domain/delivery_facts.dart';
+import '../domain/delivery_picks.dart' show DeliveryExtras;
 import '../domain/document_handover.dart';
 import '../domain/goods_delivery.dart';
 
@@ -43,7 +45,7 @@ class SupabaseGoodsDelivery implements GoodsDeliveryPort {
       table: 'goods_deliveries',
       build: () => _client
           .from('goods_deliveries')
-          .select('id, delivered_at, delivery_mode, ship_to, carrier_name, tracking_code')
+          .select('id, delivered_at, delivered_on, delivery_mode, ship_to, carrier_name, tracking_code')
           .eq('workspace_id', workspaceId)
           .inFilter('source_id', sources)
           .order('delivered_at', ascending: true)
@@ -76,6 +78,7 @@ class SupabaseGoodsDelivery implements GoodsDeliveryPort {
           GoodsDelivery(
             id: r.string('id'),
             deliveredAt: r.dateTime('delivered_at'),
+            deliveredOn: switch (r.stringOrNull('delivered_on')) { final d? => DateTime.parse(d), null => null },
             lines: byDelivery[r.string('id')] ?? const {},
             handover: _handoverOf(r),
             carriage: DeliveryCarriage(
@@ -142,6 +145,7 @@ class SupabaseGoodsDelivery implements GoodsDeliveryPort {
     String sourceId, {
     required Map<String, ExactQuantity> lines,
     required String requestId,
+    DeliveryExtras extras = const DeliveryExtras(),
   }) async {
     // a refusal goes to the caller as the server sent it: the sheet words it and traces it
     return DeliveryMade.fromAnswer(
@@ -151,12 +155,23 @@ class SupabaseGoodsDelivery implements GoodsDeliveryPort {
           'p_workspace_id': workspaceId,
           'p_source_kind': source.wire,
           'p_source_id': sourceId,
-          'p_lines': deliveryLinesJson(lines),
+          'p_lines': deliveryLinesJson(lines, extras.picks),
           'p_request_id': requestId,
+          // unsaid, the call is the one an earlier server takes too
+          if (extras.day case final day?) 'p_day': isoDay(day),
+          'p_place_id': ?extras.placeId,
         },
       ),
     );
   }
+
+  @override
+  Future<DeliveryFacts> facts(String workspaceId, GoodsDeliverySource source, String sourceId) async => DeliveryFacts.fromJson(
+    await _client.rpc<Object?>(
+      'goods_delivery_facts_v1',
+      params: {'p_workspace_id': workspaceId, 'p_source_kind': source.wire, 'p_source_id': sourceId},
+    ),
+  );
 
   @override
   Future<void> track(String workspaceId, String deliveryId, DeliveryCarriage carriage) async {

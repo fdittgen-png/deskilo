@@ -3478,6 +3478,7 @@ Everything a customer buys to use the business is listed on one page: the member
 - A day package is valid to the end of the month it was bought; a carnet for its months, or without end.
 - With the catalogue on, a place booking beyond the month's share spends the member's passes counted in half days, those that expire soonest first; cancelling or moving the booking gives the half days back.
 - The page is for reading and finding: an entry is still changed on the page that keeps it.
+- In each list, the studio's passes and memberships stand together under the [activity](help:user.money.service.categories.activity) they are for, after the coworking's entries. They stand the same way when a pass is sold, or a place in a class is bought with one.
 
 ### Expense categories
 
@@ -3523,6 +3524,19 @@ The categories the services are listed under, on the services page and on the pu
 - In the sheet of a service already kept, **Sale unit** is the unit a line sells it in. Left empty it follows the service's group; the empty choice gives it back to the group.
 - Two active categories cannot share a name. A category is never deleted, only retired.
 - The service sheet offers only the categories on this list.
+
+#### A category that is an activity
+
+With **Classes and appointments** on, a category can be an activity: something you teach or treat, such as yoga, French or massage. Tap the category, or **New category**. Under the name its sheet has four parts. Each may stay empty, and what is empty stays as the business has it.
+
+- **Kind of activity** is one of the kinds on offer, for instance **Language school** or **Physiotherapy practice**, and brings the words of that kind. With **None: a category like any other**, the category stays a name.
+- **Own words** are what this activity calls its classes, who gives them and who comes, in the language the app is in while you type. An empty field keeps the word shown in it.
+- **Rooms and teachers** says where the activity takes place and who gives it. With nothing chosen it is **All rooms** and **Everybody who gives its services**.
+- **Booking rules** says when booking opens and closes, the deadline for cancelling, what a late cancellation or an absence costs, the fewest participants, the places one person may book and the waiting list. The rule of the business stands under each field; fill in only what is different here.
+
+Every service of the category then speaks the words of its activity: on the card of a class, on the booking page, on the roster and in the notices. In a business that gives yoga and tutoring, the tutoring has a tutor and students while the yoga has a teacher and participants. A class or an appointment stands only in the rooms of its activity and with its people: another choice is not saved, and the reason stands at the room or the person. Passes stand together under the activity they are for.
+
+**See also:** [Passes and memberships](help:user.sessions.products) · [Session rooms](help:user.sessions.rooms) · [Which activities do you give?](help:setup.kind.activities)
 
 ### Accounting export profiles
 
@@ -3837,7 +3851,7 @@ Choose **New quote**, pick the customer, set the dates and add the lines. **Save
 
 **The lines are a table.** On a computer or a tablet each line is one row: **Description**, **Quantity**, **Unit**, **Unit price**, **VAT rate** and **Total**; **Wanted by** is a column only while the lines have days of their own. On a phone each line is a card. A line you have not begun offers its item and its service at once. What else a line can have (its item, service and variant, where the goods go, **The price includes tax**, how many units the price is for, where the price comes from) opens under it with the button **More about this line**; a mark on the button says that something is set there, and a line that lacks one of these opens by itself. A unit price that has the VAT in it says **incl. VAT** under it. Tab goes through a row as you read it, and Enter in the unit price of the last line, or in its number, begins the next line. An order and an invoice without a month are written the same way.
 
-![](assets/help/images/user-money-quotes.en.bee5c9eb1.jpg)
+![](assets/help/images/user-money-quotes.en.ba30ca6c4.jpg)
 
 **A draft may wait unfinished.** **Save draft** also keeps a quote whose lines still lack a text, an item, a variant, a quantity, a price or a unit. Nothing is filled in for you: a price you leave out stays empty, it is not 0, and an item whose variants have prices of their own has no price until you choose the variant. In place of the total the quote then reads **Total once every line has a price**. The page names the first line with something missing and says what to do there; **Go to the field** takes you to it. **Send** sends nothing while a part is missing, neither in the editor nor on the quote's own page, where **Go to the field** opens the editor at that field.
 
@@ -3877,11 +3891,15 @@ A confirmed order never changes. Under **Corrections**, **Amend** opens another 
 
 **Deliver, then invoice.** The delivery sheet starts with the day and the place the goods leave from, for example **Today · from MAIN**: a delivery is made today, from the place your business sells from (a workspace setting). Once everything has left, the goods stand under **Delivered** instead of **To deliver**. You may invoice first: **Check the invoice** then says under the agreed total what has not left yet, for example **126 of 126 still to deliver**. It does not stop you.
 
+**Another day, another place, lots and pieces.** Tap **Change day or place** to enter a delivery of an earlier day under **Delivered on**, never before the order was confirmed, or to choose another place under **From**. When the goods lie in one other place only, the sheet proposes it; when several places hold them and the usual one does not, it asks. For goods followed by lot or piece by piece, use **Scan or type a lot or a piece**: each code goes to its line. A lot may stay unnamed, the one that expires first then leaves first; every piece has to be named. If a code is refused, the sheet says why and keeps what you scanned. Naming goods needs the right to see the stock. **Deliver all and invoice** stops at such pieces, opens this sheet and goes on to the invoice after it. Once everything is delivered, the invoice proposes the day of the last delivery as its **Service date**; you may change it.
+
 **Everything in one press.** When all goods of an accepted quote or a confirmed order lie at the place you sell from, the filled button is **Deliver all and invoice**, with the single steps beside it or under **More**. Its sheet says what will be made, for example **Order, delivery of 3 lines today from MAIN, invoice €3,736.80 incl. VAT**; press the button there, or choose **Something is different** to go back to the single steps. Order, delivery and invoice each keep their own number and their place in the history, and sending the invoice stays a step of its own. When a step does not go through, the ones before it stand: the sheet says what is missing and why, and its button makes the rest, never anything twice. When the invoice would come to another amount than the one said, nothing is invoiced and its check opens. The button is not offered when too little is in stock, when goods are wanted on a later day or go to several addresses, when the order has a payment in advance, on a return order, when a goods line names no item or is in another unit than your stock counts in, or when you may not see the stock.
 
 **Amend what was sent or confirmed.** Under **More**, **Amend** opens the editor on the next revision, a copy of the last. Until that revision goes out, the page says that it is a draft and which revision the customer has or is in force, and keeps the total of that one, for example **Revision 1: €240.00 incl. VAT** (without the last words when there is no VAT in it). The filled button is **Go on editing**; beside it stand **Send revision 2** on a quote and **Confirm revision 2** on an order. The list reads **Revision 2 in draft**.
 
 **What kind it is.** An order is a **Sales order**, a **Return order**, a **Project order** or a **Retail order**; choose it under **Order type** in the editor. An order made from a quote, and every order taken before the kinds existed, is a sales order. The kind can change until the order is confirmed for the first time, then it is fixed, also when you amend the order. A **return order** names, under **Order returned**, a confirmed or invoiced order of the same customer, and takes back only lines of that order, no more than was delivered and not returned yet by another return order; a cancelled return order frees what it held. For now a return order is a document: you confirm, print and cancel it, but no goods are delivered on it and it is not invoiced. A **project order** names one of your projects and is offered only while the project book is available (standalone invoicing on). A **retail order** is taken at the counter for later. All kinds share the order numbers. The list filters by kind with the picker above it, and the order and its printed title name the kind ("Return order" and its number).
+
+**Delivery charges.** Freight and packing come onto the order as lines of their own, by themselves or by hand: see [Delivery charges](help:user.money.delivery-charges).
 
 **Its currency.** An order is in your business's currency: every price of it is in that currency, shown under **Currency** in the editor and on the order. Once the order is confirmed its currency is fixed, also when you amend it. A line has no currency of its own. The list shows each order's amount in its own currency and adds up amounts of one currency only, so orders confirmed in two currencies give two totals, never one.
 
@@ -3915,6 +3933,28 @@ An order is no invoice: nothing is owed, booked or paid by it, and it takes no i
 
 **The order confirmation.** A confirmed order has its document: under **Order confirmation** choose **View** to see it, save it or share it, as with a quote. It carries the order's number, the day it was taken and the day it is wanted by, your customer's own reference, the quote it came from, the lines with what they come to as they were confirmed, the VAT per rate and the payment terms the order names. It is no invoice and carries no invoice number. When the letter standard is on, your customer's address sits in the envelope window. Where a price is below the list price, the list price stands beside it, with the percentage taken off when there is one. When there is a discount on the order, it is printed under the order's dates.
 
+### Delivery charges
+
+**Audience:** Administrator · Owner
+
+You want freight, packing or handling on your quotes and orders, with the right VAT and without thinking of it each time. The function is off until you switch on **Delivery charges** in **Features**; it needs the sales orders.
+
+**Steps**
+
+1. Open **Settings**, then **Master data**, then [Delivery charges](app:/money/delivery-charges), and tap **Add a delivery charge**. Give it a **Code**, the **Name on the document** and its **VAT**.
+2. Switch on **Comes by itself** if every quote and order that is delivered should get it, and enter the **Amount before VAT**. Under **Free from this value of goods before VAT** you say when it falls away.
+3. In a quote or an order the charges stand under the lines, as **Delivery charges**. One that comes by itself is worked out when you save. **Add a charge** adds one by hand, with the amount you type.
+4. To do without one, remove it there: it stays away from this document until you add it again. To do without them always, choose **Not charged** under **Delivery charges** of a customer or a customer group. A single order or a single line can be left out the same way.
+
+**Good to know**
+
+- **VAT as on the goods** means that the charge has the rate of the goods it goes with. When these have several rates, the charge is shared among them by their value and stands on one line per rate. A charge with **A rate of its own** is never shared.
+- A charge is a line like any other: it is printed, confirmed and invoiced with the rest. It is never delivered, and no price list and no discount changes it.
+- Where charges are stopped, the document says who stopped them, and one added by hand is refused when you save. For the whole business the setting **Charge for delivery** decides.
+- When you change or switch off a charge that comes by itself, a draft takes that over the next time it is saved. One added by hand keeps its amount. A confirmed order keeps what it was confirmed with until you amend it.
+
+**See also:** [Quotes](help:user.money.quotes) · [Sales orders](help:user.money.orders)
+
 ### Picking a line from your services
 
 **Audience:** Administrator · Owner
@@ -3938,7 +3978,7 @@ You invoice goods now and hand them over later, all at once or in parts, or you 
 
 With **Goods deliveries** on (under the goods ledger), issuing an invoice takes nothing out of the store: each goods line keeps its quantity **To deliver**. The issued invoice and the accepted quote list their goods lines with what is left of each, and someone who issues invoices presses **Deliver**, types what leaves now on each line and confirms. A line takes no more than is left; a quantity of zero is simply not delivered. The goods leave the store with the delivery, the same way the invoice used to take them, and the deliveries are listed under the lines. Goods delivered on a quote count when the quote becomes its invoice, which then takes nothing out again. Voiding the invoice or crediting a line brings back only what was delivered.
 
-Each delivery prints its **Delivery note**: the customer in the window, the day the goods left, the invoice or quote they were sold on, each line with what this delivery took and what is left of it, and no price. In the Demo, the reference business invoiced twenty mugs and delivered twelve: eight are left to deliver.
+Each delivery prints its **Delivery note**: the customer in the window, the day the goods left, the invoice or quote they were sold on, each line with what this delivery took and what is left of it, and no price. A lot is printed under its line with its day of expiry, a piece with its code; the list of **Deliveries** shows the same. In the Demo, the reference business invoiced twenty mugs and delivered twelve: eight are left to deliver.
 
 ### Service engagements
 
@@ -5170,7 +5210,7 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 1. Open [Workspace](app:/workspace-settings?section=business), section **Business**.
 2. Tap **What kind of business is it?**, choose a kind and, if the business is several things, tick further kinds below (optional).
-3. Read the lists **Comes on** and **Goes off**, untick what you do not want, then tap **Use this**.
+3. Read the lists **Comes on** and **Goes off**, untick what you do not want, then tap **Use this**. Where the business gives classes or appointments, the sheet also asks [Which activities do you give?](help:setup.kind.activities)
 
 **Good to know**
 
@@ -5373,6 +5413,8 @@ You keep who gives your sessions, the services each one gives, and when they wor
 
 How the person works for the business, each with its dates; several can run at once. Tap **Add an engagement**, choose **How they work here** — **Owner**, **Employee** (linked to a member of the business), **Independent contractor** or **Supplied by another business** (each linked to one of your suppliers) — and the day it starts **From**; **End** ends one today. Two engagements of one kind never overlap, while one ending on a day and the next starting that day do. A contractor or a supplied practitioner needs **Purchases**: while it is off, those two are shown greyed with the reason. **Also an employee** opens the member and **Also a supplier** opens the supplier, for whoever may read them: the member with the pay right, the supplier with the purchases right. A practitioner from before, or one with no engagement, reads **Not stated**. Nothing here bills or pays anyone. Under **Services under this engagement** an engagement may name the services the person gives under it — employed for the classes, contracted for the private lessons; none chosen covers every service they give. To change them, end the engagement and add another that day.
 
+An engagement may also name rooms and hours, when you add it or later: tap **Rooms and hours** on it. With **Rooms** chosen, the person gives sessions under this engagement in those rooms only; with none, in **All rooms**. With **Weekly hours** of its own, those hours count for the sessions under it; without them, the practitioner's hours count. The line of the engagement then names its rooms and says **own hours**.
+
 **See also:** [Session rooms](help:user.sessions.rooms) · [Offered as a session](help:user.money.services.session)
 
 #### Sessions waiting for an engagement
@@ -5492,6 +5534,7 @@ You keep what your business sells to pay for its sessions: a pass of a number of
 
 - The card shows when the **Session passes** feature is on and you may manage the services.
 - With the **Passes and memberships catalogue** on, this page is the catalogue showing only what is counted in sessions, and the studio's passes and memberships are changed there.
+- With an [activity](help:user.money.service.categories.activity) among your service categories, the passes stand together under the activity they are for: when one is sold, when a place in a class is bought, and on this page, with the catalogue on or off. A pass for more than one stands under **Several activities**, a pass for everything under **All activities**.
 - A change applies to the next sale. What a person already holds keeps the terms it was sold with.
 - Two active products are never sold as the same till item.
 - If someone changed the product since you opened it, your change is refused and the list is read again.
@@ -9827,6 +9870,7 @@ The first question of the setup is not about floors or tariffs: it is **What kin
 
 In this chapter:
 - [What kind of business is it?](help:setup.kind.choose)
+- [Which activities do you give?](help:setup.kind.activities)
 - [What a business without places does not get](help:setup.kind.without-places)
 - [A worked example: a practice without places](help:setup.kind.example)
 
@@ -9855,7 +9899,7 @@ You want the app to match your business before you set anything up. The app asks
 
 1. Open [Workspace](app:/workspace-settings?section=business), or the step **Name, country and time zone** of the setup guide.
 2. Tap **What kind of business is it?** and choose a kind. If the business is several things, tick further kinds under **It is also… (optional)**.
-3. Read the two lists, **Comes on** and **Goes off**. Every line is ticked: untick what you do not want. What a line needs, or what falls with it, is named under it. A **Shop** also chooses its type here. Then tap **Use this**.
+3. Read the two lists, **Comes on** and **Goes off**. Every line is ticked: untick what you do not want. What a line needs, or what falls with it, is named under it. A **Shop** also chooses its type here. Where the business gives classes or appointments, [Which activities do you give?](help:setup.kind.activities) stands below the lists. Then tap **Use this**.
 
 **Lists from another program?** The setup guide asks this at its foot when you may bring something. It leads to [Bring data from a file](app:/settings/master-data/files): your customers, suppliers and goods come from tables, and every line is checked before anything is written ([how it works](help:user.money.from-file)). Invoices your customers have not paid yet are not brought. Collect them in the old system until they are paid; in DesKilo you start with an empty list of invoices.
 
@@ -9872,6 +9916,28 @@ You want the app to match your business before you set anything up. The app asks
 - An **Association** also proposes messages, the **Members directory**, the **Member page**, the **Document library** and the **Events tab**, and no payment provider, public page or quotes.
 
 **See also:** [What kind of business is it? (User Guide)](help:user.workspace.settings.business-kind) · [Switch features on and off](help:user.features.processes)
+
+### Which activities do you give?
+
+**Audience:** Owner · Co-owner
+
+You want the app to speak the words of what you teach or treat. Where **Classes and appointments** and **Service categories** are on or come on, the sheet of **What kind of business is it?** also asks which activities you give. Each one you tick becomes a category of your services, with words of its own.
+
+**Steps**
+
+1. Go to **Which activities do you give?** below the two lists. The kinds of activity stand under **Studio**, **Practice** and **Salon**; those of the kind you chose are open already.
+2. Tick every one you give, for instance **Language school** and **Music school**.
+3. Under a ticked kind, tick the categories to start with, such as **Beginners** and **Conversation** (optional).
+4. Tap **Use this**.
+
+**Good to know**
+
+- What the business has is ticked and reads **Already there**. Nothing is taken away here, and nothing is made twice.
+- Where the name of a starter category is in use for another kind, the new one gets its kind behind it, such as *Beginners (Martial arts school)*. Its box says so before you save.
+- If one cannot be saved, the reason stands at its box. What was saved stays saved, and you can try again.
+- Rooms, people and booking rules come later, in [the category itself](help:user.money.service.categories.activity). An activity without a box here is added there with **New category**.
+
+**See also:** [Service categories](help:user.money.service.categories) · [Offered as a session](help:user.money.services.session)
 
 ### What a business without places does not get
 

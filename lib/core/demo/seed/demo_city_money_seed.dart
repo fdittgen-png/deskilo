@@ -6,12 +6,12 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../core/country/country_catalog.dart';
 import '../../../features/money/domain/invoice_pdf_template.dart';
-import '../../../features/money/domain/service_item.dart';
 import '../../../features/reservations/domain/reservation.dart';
 import '../../../features/workspace/domain/member.dart';
 import '../../time/calendar_days.dart';
 import '../data/demo_money.dart';
 import '../data/workspace_repository.dart';
+import 'demo_offer_domain.dart';
 
 typedef CityMoneySpec = ({
   String workspaceId,

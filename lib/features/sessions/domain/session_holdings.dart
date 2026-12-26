@@ -79,6 +79,7 @@ class HeldEntitlement {
     this.sessionsLeft,
     this.quotaPeriod,
     this.quota,
+    this.categoryIds = const {},
     this.freezes = const [],
     this.usedOn = const [],
     this.uses = const [],
@@ -108,6 +109,10 @@ class HeldEntitlement {
       sessionsLeft: r.intOrNull('sessions_left'),
       quotaPeriod: _period(product.stringOrNull('quota_period')),
       quota: product.intOrNull('quota'),
+      categoryIds: {
+        for (final c in product.listOrAbsent('category_ids'))
+          if (c is String) c,
+      },
       freezes: freezes,
       usedOn: usedOn,
       uses: uses,
@@ -133,6 +138,9 @@ class HeldEntitlement {
   final SessionQuotaPeriod? quotaPeriod;
   final int? quota;
 
+  /// The categories of services it was sold for; empty: it covers every class.
+  final Set<String> categoryIds;
+
   /// Its freezes, earliest first.
   final List<HeldFreeze> freezes;
 
@@ -155,6 +163,13 @@ class HeldEntitlement {
     final used = usedInPeriodOf(day);
     return currentOn(day) && !validFrom.isAfter(day) && frozenOn(day) == null && (used == null || used < quota!);
   }
+
+  /// Whether it covers a class whose service is in the category [categoryId] (null or empty: in none), as the server
+  /// decides it: one sold for every class covers it, one sold for some categories only what is in one of them.
+  bool covers(String? categoryId) => categoryIds.isEmpty || categoryIds.contains(categoryId);
+
+  /// Whether it can pay for a class of [day] in the category [categoryId]: [paysOn] that day, and it [covers] the class.
+  bool paysFor(DateTime day, {required String? categoryId}) => covers(categoryId) && paysOn(day);
 
   /// Whether it is still to come or in use: [currentOn], or sold and waiting for its payment.
   bool heldOn(DateTime today) => currentOn(today) || (state == HeldState.pending && !endedOn(today));

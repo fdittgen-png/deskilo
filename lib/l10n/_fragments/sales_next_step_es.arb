@@ -32,5 +32,7 @@
   "salesAtOnceConfirmMissing": "El pedido está creado, pero no confirmado. {why}",
   "salesAtOnceDeliveryMissing": "El pedido está confirmado, falta la entrega. {why}",
   "salesAtOnceInvoiceMissing": "El pedido y la entrega están hechos, falta la factura. {why}",
-  "salesAtOnceLater": "Hay artículos solicitados para un día posterior: confirme y entregue el pedido desde su página."
+  "salesAtOnceLater": "Hay artículos solicitados para un día posterior: confirme y entregue el pedido desde su página.",
+  "salesAtOncePieces": "Algunos artículos se llevan pieza por pieza: indique las piezas que salen.",
+  "salesAtOnceRest": "Queda una parte de los artículos por entregar."
 }

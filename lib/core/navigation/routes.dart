@@ -99,6 +99,9 @@ abstract final class Routes {
   static const moneyCash = '/money/cash';
   static const moneyCustomers = '/money/customers';
   static const moneyCustomerGroups = '/money/customer-groups';
+
+  /// The kinds of delivery charge a quote or an order can carry.
+  static const moneyChargeCodes = '/money/delivery-charges';
   static const moneyOrders = '/money/orders';
   static const moneyOrderNew = '/money/orders/$newOrderId/edit';
   static const moneyProjects = '/money/projects'; // #5012

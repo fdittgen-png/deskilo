@@ -51,7 +51,7 @@ class BillingCustomerFlow {
         capacity: canSetCapacity,
         vatLookup: gates.customerLookupOn,
         paymentMethod: gates.salesOrdersOn,
-        partialDelivery: gates.salesOrdersOn && gates.goodsDeliveryOn,
+        policies: gates.salesPolicies,
         groups: groups,
       ),
       heard: (
@@ -62,9 +62,8 @@ class BillingCustomerFlow {
       ),
     );
     if (saved != null && context.mounted) {
-      _ref
-        ..invalidate(billingCustomersProvider(workspaceId))
-        ..invalidate(partialDeliveryProvider);
+      _ref.invalidate(billingCustomersProvider(workspaceId));
+      salesPoliciesChanged(_ref.invalidate);
       if (linked case final record?) {
         _byCode.tell(context, record);
         onLinked?.call(record.recordId);

@@ -31,6 +31,23 @@ enum SalesPolicySource {
       : values.where((s) => s != unknown && s.wire == wire).firstOrNull ?? unknown;
 }
 
+/// What a business, a customer group, a customer, an order and a line of it can each allow or stop.
+enum SalesPolicy {
+  /// Whether an order may be delivered in parts.
+  partialDelivery(SalesPolicies.partialDeliveryKey, 'partial-delivery'),
+
+  /// Whether an order gets delivery charges.
+  deliveryCharges(SalesPolicies.deliveryChargesKey, 'delivery-charges');
+
+  const SalesPolicy(this.wire, this.slug);
+
+  /// The server's word.
+  final String wire;
+
+  /// The word the keys of its controls hold.
+  final String slug;
+}
+
 /// What holds at one level: whether partial delivery is [allowed], which level says so, and what the level itself says
 /// ([own]; null when it inherits).
 @immutable
@@ -51,6 +68,11 @@ class PartialDelivery {
   /// Reads the partial delivery of `sales_policies_v1`'s answer.
   factory PartialDelivery.fromPolicies(Object? raw) => PartialDelivery.fromJson(
     JsonReader.of(raw, context: 'sales policies').objectOrNull(SalesPolicies.partialDeliveryKey),
+  );
+
+  /// Reads the delivery charges of `sales_policies_v1`'s answer, which says them in the same shape.
+  factory PartialDelivery.chargesFromPolicies(Object? raw) => PartialDelivery.fromJson(
+    JsonReader.of(raw, context: 'sales policies').objectOrNull(SalesPolicies.deliveryChargesKey),
   );
 
   /// What holds before any level says something.
@@ -89,17 +111,29 @@ class SalesPolicies {
   /// The server's word for partial delivery.
   static const partialDeliveryKey = 'partial_delivery';
 
+  /// The server's word for delivery charges.
+  static const deliveryChargesKey = 'delivery_charges';
+
   final Map<String, bool> _said;
 
   /// Whether partial delivery is allowed or stopped here; null: the level above says.
   bool? get partialDelivery => _said[partialDeliveryKey];
 
-  /// These policies with partial delivery [allowed], stopped, or left to the level above (null).
-  SalesPolicies withPartialDelivery({required bool? allowed}) => SalesPolicies({
+  /// Whether delivery charges are allowed or stopped here; null: the level above says.
+  bool? get deliveryCharges => _said[deliveryChargesKey];
+
+  /// Whether [policy] is allowed or stopped here; null: the level above says.
+  bool? said(SalesPolicy policy) => _said[policy.wire];
+
+  /// These policies with [policy] [allowed], stopped, or left to the level above (null).
+  SalesPolicies withPolicy(SalesPolicy policy, {required bool? allowed}) => SalesPolicies({
     for (final MapEntry(:key, :value) in _said.entries)
-      if (key != partialDeliveryKey) key: value,
-    partialDeliveryKey: ?allowed,
+      if (key != policy.wire) key: value,
+    policy.wire: ?allowed,
   });
+
+  /// These policies with partial delivery [allowed], stopped, or left to the level above (null).
+  SalesPolicies withPartialDelivery({required bool? allowed}) => withPolicy(SalesPolicy.partialDelivery, allowed: allowed);
 
   /// The policies as a save sends them; null, which removes them, when nothing is said.
   Map<String, bool>? toWire() => _said.isEmpty ? null : {..._said};
@@ -121,6 +155,15 @@ abstract interface class SalesPolicyRepository {
   /// What holds for partial delivery at [scope], for the group or the customer [id].
   Future<PartialDelivery> partialDelivery(String workspaceId, SalesPolicyScope scope, String? id);
 
-  /// Allows or stops partial delivery for the group or the customer [id], or leaves it to the level above (null).
-  Future<void> setPartialDelivery(String workspaceId, SalesPolicyScope scope, String id, {required bool? allowed});
+  /// What holds for the delivery charges at [scope], in the same shape as the partial delivery.
+  Future<PartialDelivery> deliveryCharges(String workspaceId, SalesPolicyScope scope, String? id);
+
+  /// Allows or stops [policy] for the group or the customer [id], or leaves it to the level above (null).
+  Future<void> setPolicy(
+    String workspaceId,
+    SalesPolicy policy,
+    SalesPolicyScope scope,
+    String id, {
+    required bool? allowed,
+  });
 }

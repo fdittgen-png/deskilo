@@ -9,6 +9,7 @@ import '../../../core/failure/app_failure.dart';
 import '../../../core/ids/request_id.dart';
 import '../domain/all_at_once.dart' show wantedLater;
 import '../domain/customer_order.dart';
+import '../domain/delivery_facts.dart';
 import '../domain/goods_delivery.dart';
 import '../domain/previewed_document.dart';
 import 'customer_order_commands.dart';
@@ -29,8 +30,8 @@ final class AtOnceDone extends AtOnceAnswer {
 }
 
 /// The run stopped before [missing]; what comes before it stands.
-final class AtOnceStopped extends AtOnceAnswer {
-  const AtOnceStopped(super.orderId, this.missing, {this.outcome, this.facts = const [], this.changed = false, this.later = false});
+base class AtOnceStopped extends AtOnceAnswer {
+  const AtOnceStopped(super.orderId, this.missing, {this.outcome, this.facts = const [], this.changed = false, this.later = false, this.rest = false});
 
   final AtOnceStep missing;
 
@@ -45,6 +46,16 @@ final class AtOnceStopped extends AtOnceAnswer {
 
   /// Whether goods are wanted on a later day, which only the order says: they are not delivered today.
   final bool later;
+
+  /// Whether a delivery entered by hand left goods out, which the run does not deliver unasked.
+  final bool rest;
+}
+
+/// The run stopped before the delivery of [order]: a line left is kept piece by piece, and a person names its pieces in the
+/// delivery sheet. Nothing was sent.
+final class AtOnceNamesPieces extends AtOnceStopped {
+  AtOnceNamesPieces(this.order) : super(order.id, AtOnceStep.deliver);
+  final CustomerOrder order;
 }
 
 /// The order and the delivery stand, and the invoice would not be the one that was said: it is checked by a person first.
@@ -96,11 +107,13 @@ class DeliverAndInvoice {
   /// The first step that is still missing, as far as the run knows.
   AtOnceStep get next => _next;
 
-  /// Makes what is missing. Asked again while it works, it answers the same run.
-  Future<AtOnceAnswer> go() => _running ??= _go().whenComplete(() => _running = null);
+  /// Makes what is missing. Asked again while it works, it answers the same run. After a delivery entered by hand it is
+  /// asked not to deliver ([delivers] false): what that delivery left out stays until the next press.
+  Future<AtOnceAnswer> go({bool delivers = true}) =>
+      _running ??= _go(delivers: delivers).whenComplete(() => _running = null);
 
   /// The run's steps, from the first one that does not stand yet.
-  Future<AtOnceAnswer> _go() async {
+  Future<AtOnceAnswer> _go({required bool delivers}) async {
     if (_orderId == null) {
       // asked again, the server answers the order the quote already has
       switch (await orders.fromQuote(workspaceId, quoteId!)) {
@@ -129,17 +142,25 @@ class DeliverAndInvoice {
     }
     if (order.invoice case final made?) return _done(QuoteConverted(invoiceId: made.id, number: made.number, replayed: true));
     if (order.status != OrderStatus.confirmed) return AtOnceStopped(_orderId, _next, changed: true);
-    return await _deliver(order) ?? await _invoice(order);
+    return await _deliver(order, delivers: delivers) ?? await _invoice(order);
   }
 
-  /// Delivers what is left of [order]; null when nothing is left any more.
-  Future<AtOnceAnswer?> _deliver(CustomerOrder order) async {
+  /// Delivers what is left of [order]; null when nothing is left any more. It stops where a person names pieces first, where
+  /// that cannot be read, and, unless it [delivers], where anything is left.
+  Future<AtOnceAnswer?> _deliver(CustomerOrder order, {required bool delivers}) async {
     _next = AtOnceStep.deliver;
     final delivery = order.delivery;
     // what the server does not say of the goods is not taken for delivered
     if (delivery == null || delivery.state == OrderDeliveryState.unknown) return _stopped(null);
     final left = {for (final line in delivery.lines) if (!line.left.isZero) line.lineId: line.left};
     if (left.isNotEmpty) {
+      if (!delivers) return AtOnceStopped(_orderId, _next, rest: true);
+      final read = await runCommand(
+        () => deliveries.facts(workspaceId, GoodsDeliverySource.order, order.id),
+        what: 'how the goods of an order are tracked was not read',
+      );
+      if (read is! CommandDone<DeliveryFacts>) return _stopped(read);
+      if (read.value.needsPieces(left.keys)) return AtOnceNamesPieces(order);
       final made = await runCommand(
         () => sentRequests.send(
           _deliveryRequest,
@@ -159,9 +180,16 @@ class DeliverAndInvoice {
     return null;
   }
 
-  /// Prepares the invoice of [order] and issues it when it is the one that was said.
+  /// Prepares the invoice of [order] and issues it when it is the one that was said. Its service date is the last day the
+  /// goods left, which a delivery entered by hand may have said as an earlier one.
   Future<AtOnceAnswer> _invoice(CustomerOrder order) async {
-    final prepared = await orders.prepareInvoice(workspaceId, order.id, serviceDate: today(), dueOn: dueOn());
+    final made = await runCommand(
+      () => deliveries.deliveries(workspaceId, GoodsDeliverySource.order, order.id),
+      what: 'the deliveries of an order were not read',
+    );
+    if (made is! CommandDone<List<GoodsDelivery>>) return _stopped(made);
+    final day = lastDeliveryDay(made.value) ?? today();
+    final prepared = await orders.prepareInvoice(workspaceId, order.id, serviceDate: day, dueOn: dueOn());
     if (prepared is! CommandDone<QuoteConversionPrep>) return _stopped(prepared);
     final prep = prepared.value;
     if (!prep.issuable) {

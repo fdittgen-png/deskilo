@@ -26,6 +26,7 @@ import 'demo_class_bookings.dart';
 import 'demo_course_features.dart';
 import 'demo_session_facts.dart';
 import 'demo_space_seed.dart' show DemoSpace;
+import 'demo_studio_activities.dart';
 import 'demo_studio_course.dart';
 import 'demo_studio_history_seed.dart';
 import 'demo_studio_leaders.dart';
@@ -50,6 +51,7 @@ const demoSessionRooms = <String, List<SessionRoom>>{
     SessionRoom(id: demoStudioARoomId, name: 'Studio A', kind: 'Studio', capacity: 12),
     // #5348 -- where Emil gives his massages
     SessionRoom(id: demoTreatmentRoomId, name: 'Treatment room', kind: 'Treatment'),
+    demoStudioLanguageRoom,
   ],
 };
 
@@ -140,6 +142,7 @@ const demoSessionPractitioners = <String, List<SessionPractitioner>>{
       ],
     ),
     demoStudioOrganiser,
+    demoStudioTutor,
   ],
 };
 
@@ -197,6 +200,7 @@ final demoPractitionerEngagements = <String, List<PractitionerEngagement>>{
       supplierId: demoStudioEmilSupplier.id,
       supplierName: demoStudioEmilSupplier.name,
     ),
+    demoStudioTutorEngagement(),
   ],
 };
 
@@ -277,6 +281,7 @@ Map<String, List<TimetableEntry>> demoSessionTimetable(DateTime today, {DateTime
       _studioClass(demoInversionsServiceId, DateTime.saturday, (startMinute: 11 * 60 + 30, minutes: 60, places: 6),
           DateTime(today.year, today.month - 1)),
       demoStudioCourseEntry(today),
+      demoStudioFrenchEntry(today),
     ],
   };
 }
@@ -382,6 +387,7 @@ Map<String, List<SessionProduct>> get demoSessionProducts => <String, List<Sessi
       priceMinor: 1500,
       currency: 'GBP',
     ),
+    ...demoStudioActivityPasses,
   ],
 };
 
@@ -1040,7 +1046,7 @@ List<KeptRoomReservation> demoStudioHiredRooms(DateTime now) {
 }
 
 /// The prices kept with the studio's reservations and what is charged for those that are over, on the day of [now]; Emil
-/// is invoiced as the member he is there.
+/// and Priya are each invoiced as the member they are there, and she has hired no room yet.
 RoomHireStore demoStudioHire(DateTime now) {
   final days = _hiredDays(now);
   final saturday = demoStudioMovedSaturday(DateTime(now.year, now.month, now.day));
@@ -1061,7 +1067,9 @@ RoomHireStore demoStudioHire(DateTime now) {
     );
   }
 
-  final store = RoomHireStore(customers: {_emilsId: demoStudioEmilMemberId})
+  final store = RoomHireStore(
+    customers: {_emilsId: demoStudioEmilMemberId, demoStudioTutorId: demoStudioTutorMemberId},
+  )
     ..prices.addAll({
       _treatmentHired: [hourly(3, demoTreatmentRoomId, _hiredAt(days.first, 9))],
       _studioHired: [hourly(2, demoStudioARoomId, _hiredAt(days.second, 10), byStudio: true)],

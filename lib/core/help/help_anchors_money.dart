@@ -14,6 +14,9 @@ abstract final class MoneyHelpAnchor {
   static const moneyExpenseCategories = 'user.money.expense.categories';
   static const moneyPaymentTermProfiles = 'user.money.payment.term.profiles';
   static const moneyServiceCategories = 'user.money.service.categories';
+
+  /// The part of the service categories about one that is an activity: its kind, words, rooms, people and booking rules.
+  static const moneyServiceCategoryActivity = 'user.money.service.categories.activity';
   static const moneyAccountingExportProfiles =
       'user.money.accounting.export.profiles';
   static const moneyVatFilingProfiles = 'user.money.vat.filing.profiles';
@@ -51,6 +54,9 @@ abstract final class MoneyHelpAnchor {
   /// #4166 — the customer quotes: an offer to a billing customer, sent and amended as revisions.
   static const moneyQuotes = 'user.money.quotes';
   static const moneyOrders = 'user.money.orders'; // #4623 — the sales orders: taken, confirmed, amended, never an invoice
+
+  /// The freight, packing and handling of quotes and orders: their list, and how they come onto a document.
+  static const moneyDeliveryCharges = 'user.money.delivery-charges';
 
   /// #4510 — a line of a quote or an invoice picked from the service catalogue.
   static const moneyLineService = 'user.money.lines.service';

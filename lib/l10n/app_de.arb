@@ -4257,6 +4257,7 @@
   "billingCustomerConsumer": "Privatperson",
   "billingCustomerCountryInvalid": "Verwenden Sie zwei Buchstaben, zum Beispiel DE.",
   "billingCustomerCourtesy": "Anrede",
+  "billingCustomerDeliveryChargesNotSaved": "Der Kunde wurde gespeichert, seine Lieferkosten nicht. Speichern Sie noch einmal.",
   "billingCustomerEditTitle": "Rechnungskunden bearbeiten",
   "billingCustomerEmail": "E-Mail für Rechnungen",
   "billingCustomerEmailInvalid": "Das sieht nicht wie eine E-Mail-Adresse aus.",
@@ -5052,6 +5053,11 @@
       }
     }
   },
+  "businessActivitiesHint": "Kreuzen Sie alles an, was Ihr Unternehmen gibt. Jede Aktivität wird eine Leistungskategorie mit eigenen Wörtern. Räume, Lehrkräfte und Buchungsregeln legen Sie später unter Leistungskategorien fest.",
+  "businessActivitiesNotSaved": "Nicht gespeichert: {names}. Der Grund steht jeweils daneben.",
+  "businessActivitiesTitle": "Welche Aktivitäten bieten Sie an?",
+  "businessActivityNameWithKind": "{starter} ({kind})",
+  "businessActivityThere": "Schon vorhanden",
   "businessContractCommitmentsIntro": "Was der Vertrag zu jedem Termin erwartet und die ihm zugeordneten Rechnungen des Lieferanten. Eine zugeordnete Rechnung ersetzt ihre Erwartung: sie fügt nie einen zweiten Betrag hinzu.",
   "businessEntriesTitle": "Ihr Geschäft",
   "@businessEntriesTitle": {
@@ -5105,6 +5111,7 @@
   "businessKindGoesWith": "Fällt zusammen mit {feature} weg: {features}",
   "businessKindHidesNeverDeletes": "Eine Funktion auszuschalten blendet sie aus; nichts wird gelöscht, und wieder eingeschaltet zeigt sie alles wie zuvor.",
   "businessKindInvoicesWait": "Rechnungen warten, bis diese App den nationalen Kanal nutzen kann ({country}).",
+  "businessKindIsSaved": "Die Art des Geschäfts ist gespeichert.",
   "businessKindKeepPlaces": "{floors, plural, one{Platzbuchung behalten: die Etage und ihre Buchungen bleiben, wie sie sind} other{Platzbuchung behalten: die {floors} Etagen und ihre Buchungen bleiben, wie sie sind}}",
   "businessKindListAnd": "{list} und {last}",
   "businessKindMoreTitle": "Es ist auch … (optional)",
@@ -5735,6 +5742,30 @@
   "@chOptionToTaxDate": {
     "description": "#2360: chOptionToTaxDate"
   },
+  "chargeCodeActive": "In Verwendung",
+  "chargeCodeActiveHint": "Ausgeschaltet erhält sie kein Beleg mehr; Belege, auf denen sie steht, behalten sie.",
+  "chargeCodeAdd": "Lieferkosten anlegen",
+  "chargeCodeAmountInvalid": "Dieser Betrag ist nicht möglich. Geben Sie einen über null an.",
+  "chargeCodeAuto": "Kommt von selbst",
+  "chargeCodeAutoHint": "Jedes Angebot und jeder Auftrag mit Lieferung erhält sie beim Speichern.",
+  "chargeCodeCode": "Kürzel",
+  "chargeCodeCodeHint": "Bis zu 20 Zeichen. Später nicht mehr änderbar.",
+  "chargeCodeCodeInvalid": "Geben Sie ein Kürzel mit bis zu 20 Zeichen an.",
+  "chargeCodeCodeTaken": "Andere Lieferkosten haben dieses Kürzel.",
+  "chargeCodeFreeFrom": "Frei ab diesem Warenwert ohne MwSt.",
+  "chargeCodeFreeFromHint": "Leer lassen, um sie immer zu berechnen.",
+  "chargeCodeName": "Name auf dem Beleg",
+  "chargeCodeNameInvalid": "Geben Sie einen Namen mit bis zu 80 Zeichen an.",
+  "chargeCodeNewTitle": "Neue Lieferkosten",
+  "chargeCodeNotSaved": "Die Lieferkosten wurden nicht gespeichert. Versuchen Sie es noch einmal.",
+  "chargeCodeOff": "Ausgeschaltet",
+  "chargeCodeRate": "MwSt.-Satz",
+  "chargeCodeRateMissing": "Wählen Sie einen MwSt.-Satz, der in Verwendung ist.",
+  "chargeCodeStale": "Diese Lieferkosten wurden seit dem Öffnen geändert. Schließen und öffnen Sie sie erneut; es wurde nichts gespeichert.",
+  "chargeCodeVat": "MwSt.",
+  "chargeCodeVatOwn": "Ein eigener Satz",
+  "chargeCodesEmpty": "Noch keine Lieferkosten.",
+  "chargeCodesSubtitle": "Fracht, Verpackung und Handling, die auf Ihren Angeboten und Aufträgen stehen können",
   "chromeChipWithHint": "{label}, {hint}",
   "chromeRoleAs": "als {role}",
   "claimRefusedAlreadyInPayment": "Eine dieser Rechnungen ist bereits in einer anderen Zahlung. Es wurde nichts belastet.",
@@ -6902,6 +6933,7 @@
   "customerGroupCodeHint": "Ein eigener kurzer Code, zum Beispiel HANDEL",
   "customerGroupCodeInvalid": "{max, plural, one{Geben Sie der Gruppe einen Code mit höchstens {max} Zeichen.} other{Geben Sie der Gruppe einen Code mit höchstens {max} Zeichen.}}",
   "customerGroupCodeTaken": "Eine andere Kundengruppe hat diesen Code bereits.",
+  "customerGroupDeliveryChargesNotSaved": "Die Gruppe wurde gespeichert, ihre Lieferkosten nicht. Speichern Sie noch einmal.",
   "customerGroupEditTitle": "Kundengruppe bearbeiten",
   "customerGroupName": "Gruppenname",
   "customerGroupNameInvalid": "{max, plural, one{Geben Sie der Gruppe einen Namen mit höchstens {max} Zeichen.} other{Geben Sie der Gruppe einen Namen mit höchstens {max} Zeichen.}}",
@@ -7223,6 +7255,10 @@
   "defaultPeriodTitle": "Standard-Buchungszeitraum",
   "deliveryCarrierField": "Transporteur",
   "deliveryCarrierLine": "Transporteur: {carrier}",
+  "deliveryChargesPolicyAllow": "Wird berechnet",
+  "deliveryChargesPolicyInheritedAllowed": "Übernommen: wird berechnet ({source})",
+  "deliveryChargesPolicyInheritedStopped": "Übernommen: wird nicht berechnet ({source})",
+  "deliveryChargesPolicyStop": "Wird nicht berechnet",
   "deliveryNoteDeliveredOn": "Geliefert am {date}",
   "@deliveryNoteDeliveredOn": {
     "description": "#4561 the delivery note",
@@ -8132,8 +8168,21 @@
   "discoveryView": "Ansehen",
   "documentBuyerChange": "Ändern",
   "documentBuyerNoAddress": "Noch keine Adresse",
+  "documentChargeAdd": "Kosten hinzufügen",
+  "documentChargeAmount": "Betrag ohne MwSt.",
+  "documentChargeAutomatic": "Kommt von selbst; wird beim Speichern berechnet.",
+  "documentChargeIncomplete": "die Lieferkosten „{label}“ sind nicht vollständig",
+  "documentChargeNextSave": "„{label}“ kommt beim nächsten Speichern dazu.",
+  "documentChargePart": "{amount} zu {rate}",
+  "documentChargeRefused": "„{label}“ wurde nicht gespeichert: Lieferkosten sind gestoppt ({source}).",
+  "documentChargeRemove": "„{label}“ entfernen",
   "documentChargeStopped": "Zeile {number}: Lieferzuschläge sind gesperrt ({source})",
+  "documentChargeVatFollows": "MwSt. wie bei der Ware",
+  "documentChargeVatOwn": "MwSt. {rate}",
   "documentChargesOff": "Zeile {number}: Lieferzuschläge sind ausgeschaltet",
+  "documentChargesStoppedBy": "Hier keine Lieferkosten, gestoppt durch: {source}.",
+  "documentChargesSwitchedOff": "Lieferkosten sind hier ausgeschaltet. Entfernen Sie die Kosten, um den Beleg zu speichern.",
+  "documentChargesTitle": "Lieferkosten",
   "documentCustomerNew": "Neuer Kunde",
   "documentCustomersNoneFound": "Niemand gefunden.",
   "documentLanguageFollows": "Folgt der Sprache der App",
@@ -12421,15 +12470,73 @@
   "@goodsDeliverAction": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverChange": "Tag oder Ort ändern",
+  "@goodsDeliverChange": {
+    "description": "Button in the delivery sheet that opens the day and the place of the delivery"
+  },
+  "goodsDeliverDayField": "Geliefert am",
+  "@goodsDeliverDayField": {
+    "description": "Date field of the delivery sheet: the day the goods left"
+  },
   "goodsDeliverDone": "Geliefert.",
   "@goodsDeliverDone": {
     "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverLineNamed": "Das Dokument nennt bereits, was hinausgeht.",
+  "@goodsDeliverLineNamed": {
+    "description": "Under a line whose document already names its lot or pieces"
   },
   "goodsDeliverLineNow": "Jetzt liefern: {line}",
   "@goodsDeliverLineNow": {
     "description": "the box that takes a line delivered whole into this delivery or leaves it for a later one",
     "placeholders": {
       "line": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverLot": "Charge {lot}",
+  "@goodsDeliverLot": {
+    "description": "The code of a lot",
+    "placeholders": {
+      "lot": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverLotExpiry": "{goods}, läuft ab am {day}",
+  "@goodsDeliverLotExpiry": {
+    "description": "A scanned lot or piece with the day it expires",
+    "placeholders": {
+      "goods": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverLotQuantity": "{goods} · Menge",
+  "@goodsDeliverLotQuantity": {
+    "description": "Quantity field of a scanned lot",
+    "placeholders": {
+      "goods": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverLotsByExpiry": "Ohne Scan geht die Charge hinaus, die zuerst abläuft.",
+  "@goodsDeliverLotsByExpiry": {
+    "description": "Under a line kept by lots when no lot was scanned"
+  },
+  "goodsDeliverLotsDiffer": "Die Chargen ergeben {named}, die Zeile liefert {quantity}.",
+  "@goodsDeliverLotsDiffer": {
+    "description": "Problem of a line whose scanned lots are not as much as it delivers; both quantities arrive formatted",
+    "placeholders": {
+      "named": {
+        "type": "String"
+      },
+      "quantity": {
         "type": "String"
       }
     }
@@ -12456,17 +12563,210 @@
   "@goodsDeliverNothing": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverOnFrom": "{day} · ab {place}",
+  "@goodsDeliverOnFrom": {
+    "description": "First line of the delivery sheet once another day was chosen: the day and the place",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickAt": "{line}: {why}",
+  "@goodsDeliverPickAt": {
+    "description": "Refusal of a delivery that names the line and what is wrong with it",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickComplete": "{code} ist eines zu viel: Alle Stücke der Zeile sind gescannt.",
+  "@goodsDeliverPickComplete": {
+    "description": "Problem at the scan field: the line has all its pieces",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickElsewhere": "{code} liegt an einem anderen Ort.",
+  "@goodsDeliverPickElsewhere": {
+    "description": "Problem at the scan field: the goods lie in another place than the delivery leaves from",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickExpired": "{code} ist abgelaufen.",
+  "@goodsDeliverPickExpired": {
+    "description": "The server refused a scanned lot that has expired",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickGone": "{code} ist nicht mehr auf Lager.",
+  "@goodsDeliverPickGone": {
+    "description": "Problem at the scan field: the goods are no longer in stock",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickItemOnly": "{code} nennt den Artikel, keine Charge und kein Stück.",
+  "@goodsDeliverPickItemOnly": {
+    "description": "Problem at the scan field: the code names an item, no lot and no piece",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickLiesIn": "{code} liegt in {place}, nicht dort, wo diese Lieferung hinausgeht.",
+  "@goodsDeliverPickLiesIn": {
+    "description": "Problem of scanned goods that lie in another place than the delivery leaves from, with that place",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickNeedsPiece": "{code} ist eine Charge. Dieser Artikel geht Stück für Stück hinaus: Scannen Sie jedes Stück.",
+  "@goodsDeliverPickNeedsPiece": {
+    "description": "Problem at the scan field: a lot was scanned for an item kept piece by piece",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickOther": "{code} gehört zu einem Artikel, der hier nicht geliefert wird.",
+  "@goodsDeliverPickOther": {
+    "description": "Problem at the scan field: the code belongs to an item that is on no line",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickTwice": "{code} steht schon auf der Liste.",
+  "@goodsDeliverPickTwice": {
+    "description": "Problem at the scan field: the code was scanned before",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickUnknown": "{code} ist hier nicht bekannt.",
+  "@goodsDeliverPickUnknown": {
+    "description": "Problem at the scan field of a delivery",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPieces": "{named} von {needed} Stück gescannt",
+  "@goodsDeliverPieces": {
+    "description": "Under a line kept piece by piece: how many of its pieces were scanned",
+    "placeholders": {
+      "named": {
+        "type": "String"
+      },
+      "needed": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPiecesMissing": "Noch fehlende Stücke: {missing}. Scannen Sie jedes Stück, das hinausgeht.",
+  "@goodsDeliverPiecesMissing": {
+    "description": "Problem of a line kept piece by piece whose pieces are not all scanned",
+    "placeholders": {
+      "missing": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPiecesNeedStock": "Einige Artikel werden Stück für Stück geführt. Um die Stücke zu nennen, braucht man das Recht, den Bestand zu sehen: Bitten Sie jemanden mit diesem Recht, die Lieferung einzutragen.",
+  "goodsDeliverPiecesTooMany": "Es sind mehr Stücke gescannt, als hinausgehen. Nehmen Sie zurück: {extra}.",
+  "@goodsDeliverPiecesTooMany": {
+    "description": "Problem of a line with more scanned pieces than it delivers",
+    "placeholders": {
+      "extra": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPiecesWhole": "Diese Menge ist keine ganze Zahl von Stücken.",
+  "@goodsDeliverPiecesWhole": {
+    "description": "Problem of a quantity that is no whole number of pieces"
+  },
+  "goodsDeliverPlaceField": "Ab Lagerort",
+  "@goodsDeliverPlaceField": {
+    "description": "Choice of the delivery sheet: the stock place the goods leave from"
+  },
+  "goodsDeliverPlaceMissing": "Wählen Sie, ab welchem Lagerort geliefert wird: Am üblichen Ort liegt nichts davon.",
   "goodsDeliverQuantity": "Jetzt gelieferte Menge",
   "@goodsDeliverQuantity": {
     "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverScanField": "Charge oder Stück scannen oder eintippen",
+  "@goodsDeliverScanField": {
+    "description": "Field of the delivery sheet for the code of a lot or a piece, typed or scanned"
   },
   "goodsDeliverSeveralAddresses": "Die Zeilen gehen an verschiedene Adressen. Jede Adresse bekommt eine eigene Lieferung.",
   "goodsDeliverSheetTitle": "Waren liefern",
   "@goodsDeliverSheetTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverTakeBack": "{goods} zurücknehmen",
+  "@goodsDeliverTakeBack": {
+    "description": "Tooltip of the button that takes a scanned lot or piece off the list",
+    "placeholders": {
+      "goods": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverTakenBack": "Nicht in {place}, daher zurückgenommen: {goods}",
+  "@goodsDeliverTakenBack": {
+    "description": "Said after the place of a delivery was changed: the scanned goods that do not lie there were taken off the list",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "goods": {
+        "type": "String"
+      }
+    }
+  },
   "goodsDeliverToday": "Heute",
   "goodsDeliverTodayFrom": "Heute · ab {place}",
+  "goodsDeliverWhichLine": "{code} passt zu mehreren Zeilen. Für welche ist es?",
+  "@goodsDeliverWhichLine": {
+    "description": "Asked when a scanned code fits several lines of the delivery",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliveredOfLot": "{lot}: {goods}",
+  "goodsDeliveredPieces": "{count, plural, one{Stück {codes}} other{Stücke {codes}}}",
   "goodsDeliveredTitle": "Geliefert",
   "goodsDeliveriesTitle": "Lieferungen",
   "@goodsDeliveriesTitle": {
@@ -12488,6 +12788,19 @@
   },
   "goodsDeliveryRefusalOrderWhole": "Dieser Auftrag wird in einer Lieferung geliefert: Eine offene Zeile fehlt.",
   "goodsDeliveryRefusalPickCount": "Nennen Sie genau so viele Stücke oder Chargen, wie diese Position ausliefert.",
+  "goodsDeliveryRefusalPickElsewhere": "Ein hier genanntes Stück liegt in {place}, nicht dort, wo diese Lieferung hinausgeht. Liefern Sie ab {place}, oder scannen Sie ein Stück, das hier liegt.",
+  "@goodsDeliveryRefusalPickElsewhere": {
+    "description": "Refusal of a delivery: a piece named for a line lies in another place, whose code is shown",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliveryRefusalPickExpired": "Eine hier genannte Charge oder ein Stück ist abgelaufen und kann nicht geliefert werden. Nehmen Sie es zurück und scannen Sie ein anderes.",
+  "@goodsDeliveryRefusalPickExpired": {
+    "description": "Refusal of a delivery: a lot or a piece named for a line is past its day"
+  },
   "goodsDeliveryRefusalPickNoPieces": "Dieser Artikel wird nicht stückweise geführt, deshalb kann kein einzelnes Stück genannt werden. Nennen Sie stattdessen die Charge.",
   "goodsDeliveryRefusalPickRefused": "Eine hier genannte Charge oder ein Stück kann auf dieser Position nicht ausgeliefert werden. Prüfen Sie, ob es zu diesem Artikel gehört, vorrätig ist und an dem Ort liegt, von dem die Ware abgeht.",
   "goodsDeliveryRefusalPiecesWhole": "Eine Zeile mit benannten Stücken wird vollständig geliefert.",
@@ -26995,6 +27308,8 @@
   "salesAtOnceOfOrder": "Lieferung von {lines, plural, one{{lines} Position} other{{lines} Positionen}} heute ab {place}, Rechnung {total}",
   "salesAtOnceOfQuote": "Auftrag, Lieferung von {lines, plural, one{{lines} Position} other{{lines} Positionen}} heute ab {place}, Rechnung {total}",
   "salesAtOnceOrderMissing": "Der Auftrag wurde nicht angelegt. {why}",
+  "salesAtOncePieces": "Einige Artikel werden Stück für Stück geführt: Nennen Sie die Stücke, die hinausgehen.",
+  "salesAtOnceRest": "Ein Teil der Ware ist noch zu liefern.",
   "salesAtOnceWithVat": "{amount} inkl. USt.",
   "salesContributionDelivered": "Geliefert: {quantity} zu je {each} = {total}",
   "salesContributionGaps": "{count, plural, one{Nicht vollständig: In {count} Zeile fehlen Kosten oder ein Preis.} other{Nicht vollständig: In {count} Zeilen fehlen Kosten oder ein Preis.}}",
@@ -27249,6 +27564,7 @@
   "searchWordsFunctionDunning": "überfällig, unbezahlt, zahlungsverzug",
   "searchWordsFunctionEinvoiceCustomerDelivery": "rechnungen empfangen, lieferantenrechnung, eingangsrechnung, elektronische rechnung, plattform",
   "searchWordsFunctionEmployees": "mitarbeiter, personal, gehalt, arbeitsvertrag",
+  "searchWordsFunctionGoodsDelivery": "seriennummer, los, warenausgang, ware übergeben",
   "searchWordsFunctionInvoiceCreditNotes": "rückerstattung, geld zurück, rechnung stornieren",
   "searchWordsFunctionMemberDataExport": "daten löschen, konto löschen",
   "searchWordsFunctionMultiSite": "filiale, zweigstelle, zweites geschäft",
@@ -28737,6 +29053,60 @@
     "description": "Name of a figure: what the classes held were worth, from the sales that paid for the places. Never a word for revenue or turnover"
   },
   "sessionSaveFailed": "Es konnte nicht gespeichert werden.",
+  "sessionStarterAdults": "Erwachsene",
+  "sessionStarterAdvanced": "Fortgeschrittene",
+  "sessionStarterBaking": "Backen",
+  "sessionStarterBallet": "Ballett",
+  "sessionStarterBallroom": "Gesellschaftstanz",
+  "sessionStarterBasics": "Grundlagen",
+  "sessionStarterBeard": "Bart",
+  "sessionStarterBeginners": "Anfänger",
+  "sessionStarterCareer": "Beruf",
+  "sessionStarterCatchingUp": "Lernstoff aufholen",
+  "sessionStarterChildren": "Kinder",
+  "sessionStarterClassic": "Klassische Massage",
+  "sessionStarterColour": "Farbe",
+  "sessionStarterConversation": "Konversation",
+  "sessionStarterCouples": "Paare",
+  "sessionStarterDrawing": "Zeichnen",
+  "sessionStarterEndurance": "Ausdauer",
+  "sessionStarterExamPreparation": "Prüfungsvorbereitung",
+  "sessionStarterExerciseTherapy": "Bewegungstherapie",
+  "sessionStarterFaceCare": "Gesichtspflege",
+  "sessionStarterFirstAssessment": "Erstbefund",
+  "sessionStarterFirstConsultation": "Erstgespräch",
+  "sessionStarterFollowUp": "Folgetermine",
+  "sessionStarterGroups": "Gruppen",
+  "sessionStarterGuitar": "Gitarre",
+  "sessionStarterHairCare": "Haarpflege",
+  "sessionStarterHairRemoval": "Haarentfernung",
+  "sessionStarterHaircut": "Haarschnitt",
+  "sessionStarterHomeworkHelp": "Hausaufgabenhilfe",
+  "sessionStarterIndividual": "Einzelsitzungen",
+  "sessionStarterIntermediate": "Fortgeschrittene Anfänger",
+  "sessionStarterMakeUp": "Schminken",
+  "sessionStarterManicure": "Maniküre",
+  "sessionStarterManualTherapy": "Manuelle Therapie",
+  "sessionStarterMobility": "Beweglichkeit",
+  "sessionStarterModern": "Moderner Tanz",
+  "sessionStarterNailArt": "Nageldesign",
+  "sessionStarterPainting": "Malen",
+  "sessionStarterPedicure": "Pediküre",
+  "sessionStarterPersonal": "Persönliche Entwicklung",
+  "sessionStarterPiano": "Klavier",
+  "sessionStarterPottery": "Töpfern",
+  "sessionStarterRelaxation": "Entspannung",
+  "sessionStarterRoadSigns": "Verkehrszeichen",
+  "sessionStarterSelfDefence": "Selbstverteidigung",
+  "sessionStarterSewing": "Nähen",
+  "sessionStarterShave": "Rasur",
+  "sessionStarterSinging": "Gesang",
+  "sessionStarterSports": "Sport",
+  "sessionStarterStrength": "Kraft",
+  "sessionStarterStyling": "Frisuren",
+  "sessionStarterTeams": "Teams",
+  "sessionStarterWeight": "Gewicht",
+  "sessionStarterWorldCuisine": "Küchen der Welt",
   "sessionSubscriptionCancelledFrom": "Gekündigt ab {date}",
   "@sessionSubscriptionCancelledFrom": {
     "description": "#3633 what I hold",
@@ -32858,6 +33228,10 @@
   "stockReasonNameMalformed": "Ein Name hat 1 bis 60 Zeichen.",
   "@stockReasonNameMalformed": {
     "description": "#4169 the stock editors: a text under a field the server refused"
+  },
+  "stockReasonNeedsPreferred": "Nur der bevorzugte Code kann auf jeder Einheit verlangt werden. Machen Sie diesen Code zum bevorzugten, oder verlangen Sie ihn nicht auf jeder Einheit.",
+  "@stockReasonNeedsPreferred": {
+    "description": "Refusal: a customer's code can only be asked for on each unit delivered while it is the preferred code for that article."
   },
   "stockReasonNotAMultiple": "Die Mindestmenge muss ein Vielfaches des Bestellvielfachen sein.",
   "@stockReasonNotAMultiple": {
