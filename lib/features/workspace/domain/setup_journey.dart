@@ -49,6 +49,9 @@ enum SetupLevelSource {
   owner('owner'),
   kind('kind'),
   recommendation('recommendation'),
+
+  /// Chosen by an assistant: assumed, never said by the owner.
+  inferred('inferred'),
   earlier('earlier');
 
   const SetupLevelSource(this.wire);

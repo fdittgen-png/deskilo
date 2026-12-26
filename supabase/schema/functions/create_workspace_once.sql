@@ -56,9 +56,8 @@ begin
   end if;
   -- 0284: created as a pair, it is shown as one.
   if p_with_twin then
-    update public.workspaces w
-       set feature_flags = coalesce(w.feature_flags, '{}'::jsonb) || '{"environmentPairs": true}'::jsonb
-      from public.workspaces s
+    perform public.feature_flags_write(w.id, '{"environmentPairs": true}'::jsonb, null, '{"source": "creation"}'::jsonb)
+      from public.workspaces w cross join public.workspaces s
      where s.id = v_id and s.pair_id is not null and w.pair_id = s.pair_id;
   end if;
 
