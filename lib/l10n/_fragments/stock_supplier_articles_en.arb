@@ -90,5 +90,9 @@
   "stockReasonPreferredTwice": "Another supplier article of this item is the preferred one. Stop using that one first.",
   "@stockReasonPreferredTwice": {
     "description": "the server refused a supplier article because another one of the item is the preferred one"
+  },
+  "stockReasonNeedsPreferred": "Only the preferred code can be asked for on each unit. Make this code the preferred one, or stop asking for it on each unit.",
+  "@stockReasonNeedsPreferred": {
+    "description": "Refusal: a customer's code can only be asked for on each unit delivered while it is the preferred code for that article."
   }
 }

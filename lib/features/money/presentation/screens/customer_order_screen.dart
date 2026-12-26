@@ -43,12 +43,12 @@ import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_order_providers.dart';
 import '../goods_delivery_row.dart' show DeliveryRows;
 import '../goods_delivery_section.dart';
-import '../goods_delivery_sheet.dart';
 import '../order_print.dart' show orderDocumentRevision;
 import '../orders/all_at_once_sheet.dart';
 import '../orders/close_rest_sheet.dart';
 import '../orders/order_advance_card.dart';
 import '../orders/order_dates_parts.dart';
+import '../orders/order_delivery_sheet.dart';
 import '../orders/order_history_card.dart';
 import '../orders/order_invoice_sheet.dart';
 import '../orders/order_one_time_customer.dart';
@@ -246,28 +246,6 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
     setState(() => _said = answer is AtOnceStopped ? atOnceSaid(context, answer) : null);
   }
 
-  /// Opens the delivery over what is left of [order], as the section of its goods does.
-  Future<void> _deliver(String workspaceId, CustomerOrder order) {
-    final inForce = order.current!;
-    final labels = {for (final line in inForce.lines) line.lineId: line.description};
-    return showGoodsDeliverySheet(
-      context,
-      document: (workspaceId: workspaceId, source: GoodsDeliverySource.order, sourceId: order.id),
-      open: [
-        for (final line in order.delivery!.lines)
-          if (!line.left.isZero)
-            DeliverableLine(
-              lineId: line.lineId,
-              label: labels[line.lineId] ?? '',
-              ordered: line.ordered,
-              delivered: line.delivered,
-            ),
-      ],
-      delivery: order.delivery,
-      destinations: lineDestinations(inForce.header.handover, inForce.lines),
-    );
-  }
-
   /// What the issuer does now, the main action last and the other one beside it, as [orderSteps] says. While [rests],
   /// nothing that writes can be pressed: an action is on its way, or the order is being read again.
   List<RecordPageAction> _actions(String workspaceId, CustomerOrder order, {required bool rests}) {
@@ -290,7 +268,7 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
             'order-all-at-once',
             () => unawaited(_allAtOnce(workspaceId, order, offer!)),
           ),
-          SalesStep.deliver => act(step, 'order-deliver', () => unawaited(_deliver(workspaceId, order))),
+          SalesStep.deliver => act(step, 'order-deliver', () => unawaited(showOrderDeliverySheet(context, workspaceId: workspaceId, order: order))),
           SalesStep.openInvoice => act(
             step,
             'order-open-invoice',

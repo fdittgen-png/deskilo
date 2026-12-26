@@ -36,8 +36,8 @@ typedef _Standing = ({HeldState state, DateTime from, DateTime? until});
 class InMemorySessionDeskTasks implements DeskTasksPort, HeldPasses {
   /// [products] reads a business's products, [invoicesOn] whether it writes invoices to customers, [invoice] writes the
   /// one of a sale and [paid] says whether it is paid; [today] is the business's day. [seed] is what a member holds
-  /// when they are first read, [rights] what the caller may do (null: everything), and [upcoming] whether a member's
-  /// place in a session is still to come.
+  /// when they are first read, [rights] what the caller may do (null: everything), [upcoming] whether a member's
+  /// place in a session is still to come, and [categoryOf] the category of the service a session gives.
   InMemorySessionDeskTasks({
     required this.products,
     required this.invoicesOn,
@@ -47,6 +47,7 @@ class InMemorySessionDeskTasks implements DeskTasksPort, HeldPasses {
     this.seed,
     this.rights,
     this.upcoming,
+    this.categoryOf,
   });
 
   // The ports of whoever looks: the store outlives them, so they are set again when the person changes.
@@ -58,6 +59,7 @@ class InMemorySessionDeskTasks implements DeskTasksPort, HeldPasses {
   List<HeldEntitlement> Function(String memberId, DateTime today)? seed;
   Future<DeskTaskRights> Function()? rights;
   bool Function(String sessionId, String memberId)? upcoming;
+  String? Function(String sessionId)? categoryOf;
 
   /// What each member holds, by member id, and the sale behind each pass sold.
   final Map<String, List<HeldEntitlement>> _held = {};
@@ -221,14 +223,14 @@ class InMemorySessionDeskTasks implements DeskTasksPort, HeldPasses {
   }
 
   @override
-  int classesLeftOf(String memberId) => [
-    for (final e in _paying(memberId))
+  int classesLeftOf(String memberId, {String? sessionId}) => [
+    for (final e in _paying(memberId, sessionId))
       if (e.kind.counted) e.sessionsLeft ?? 0,
   ].fold(0, (sum, left) => sum + left);
 
   @override
   PlacePaidBy? takeClass(String memberId, {String? sessionId}) {
-    final e = _paying(memberId).firstOrNull;
+    final e = _paying(memberId, sessionId).firstOrNull;
     if (e == null) return null;
     final id = 'demo-use-${++_taken}';
     if (sessionId != null) _sessionOf[id] = sessionId;
@@ -257,9 +259,16 @@ class InMemorySessionDeskTasks implements DeskTasksPort, HeldPasses {
   /// Says that the use [useId] a member started with paid for [sessionId].
   void placed(String useId, String sessionId) => _sessionOf[useId] = sessionId;
 
-  /// What [memberId] holds that pays for a class today, the one that ends first first.
-  List<HeldEntitlement> _paying(String memberId) =>
-      [for (final e in heldBy(memberId)) if (e.paysOn(today())) e]..sort(_byEnd);
+  /// What [memberId] holds that pays for a class today, the one that ends first first: with [sessionId] only what covers
+  /// that class.
+  List<HeldEntitlement> _paying(String memberId, String? sessionId) {
+    final day = today();
+    final category = sessionId == null ? null : categoryOf?.call(sessionId);
+    return [
+      for (final e in heldBy(memberId))
+        if (sessionId == null ? e.paysOn(day) : e.paysFor(day, categoryId: category)) e,
+    ]..sort(_byEnd);
+  }
 
   /// Whether the session the use [useId] of [memberId] paid for is still to come.
   bool _isUpcoming(String useId, String memberId) => switch (_sessionOf[useId]) {
@@ -314,6 +323,7 @@ class InMemorySessionDeskTasks implements DeskTasksPort, HeldPasses {
         sessionsLeft: product.sessions,
         quotaPeriod: product.quotaPeriod,
         quota: product.quota,
+        categoryIds: product.categoryIds,
       ),
     );
   }
@@ -344,6 +354,7 @@ class InMemorySessionDeskTasks implements DeskTasksPort, HeldPasses {
       sessionsLeft: sessionsLeft ?? e.sessionsLeft,
       quotaPeriod: e.quotaPeriod,
       quota: e.quota,
+      categoryIds: e.categoryIds,
       freezes: freezes ?? e.freezes,
       usedOn: [for (final u in used) u.day],
       uses: used,

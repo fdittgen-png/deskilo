@@ -3478,6 +3478,7 @@ Todo lo que un cliente compra para usar la empresa aparece en una sola página: 
 - Un paquete de días es válido hasta el final del mes en que se compró; un bono durante sus meses, o sin caducidad.
 - Con el catálogo activado, una reserva de puesto más allá de la parte del mes usa los bonos del miembro contados en medias jornadas, primero los que caducan antes; anular o mover la reserva devuelve las medias jornadas.
 - La página sirve para leer y encontrar: una entrada se sigue cambiando en la página que la gestiona.
+- En cada lista, los bonos y abonos del estudio están juntos bajo la [actividad](help:user.money.service.categories.activity) para la que sirven, después de las entradas del coworking. Lo mismo ocurre cuando se vende un bono, o se compra con uno una plaza en una clase.
 
 ### Categorías de gastos
 
@@ -3523,6 +3524,19 @@ Las categorías bajo las que se presentan los servicios, en la página de servic
 - En la ficha de un servicio ya registrado, **Unidad de venta** es la unidad en la que una línea lo vende. Vacía, sigue al grupo del servicio; la opción vacía la devuelve al grupo.
 - Dos categorías activas no pueden tener el mismo nombre. Una categoría nunca se borra, solo se retira.
 - La ficha de un servicio ofrece solo las categorías de esta lista.
+
+#### Una categoría que es una actividad
+
+Con **Clases y citas** activado, una categoría puede ser una actividad: algo que usted enseña o trata, como yoga, francés o masaje. Toque la categoría, o **Nueva categoría**. Debajo del nombre, su ficha tiene cuatro partes. Cada una puede quedar vacía, y lo vacío queda como en el negocio.
+
+- **Tipo de actividad** es uno de los tipos ofrecidos, por ejemplo **Escuela de idiomas** o **Consulta de fisioterapia**, y trae las palabras de ese tipo. Con **Ninguno: una categoría como las demás**, la categoría es solo un nombre.
+- **Palabras propias** dice cómo llama esta actividad a sus clases, a quien las da y a quien viene, en el idioma en que está la aplicación mientras escribe. Un campo vacío conserva la palabra que se lee en él.
+- **Salas y profesores** dice dónde tiene lugar la actividad y quién la da. Sin nada elegido, son **Todas las salas** y **Todas las personas que dan sus servicios**.
+- **Reglas de reserva** dice cuándo se abre y se cierra la reserva, el plazo para anular, lo que cuesta una anulación tardía o una ausencia, el mínimo de participantes, las plazas que puede reservar una persona y la lista de espera. La regla del negocio se lee debajo de cada campo; rellene solo lo que aquí es distinto.
+
+Cada servicio de la categoría habla entonces con las palabras de su actividad: en la tarjeta de una clase, en la página de reserva, en la lista de asistencia y en los avisos. En un negocio que da yoga y clases particulares, las clases particulares tienen un profesor particular y estudiantes, y el yoga un profesor y participantes. Una clase o una cita solo tiene lugar en las salas de su actividad y con sus personas: otra elección no se guarda, y el motivo se lee junto a la sala o la persona. Los bonos están juntos bajo la actividad para la que sirven.
+
+**Véase también:** [Bonos y membresías](help:user.sessions.products) · [Salas de sesiones](help:user.sessions.rooms) · [¿Qué actividades ofrece?](help:setup.kind.activities)
 
 ### Perfiles de exportación contable
 
@@ -3837,7 +3851,7 @@ Elija **Nuevo presupuesto**, el cliente, las fechas y añada las líneas. **Guar
 
 **Las líneas forman una tabla.** En un ordenador o una tableta cada línea es una fila: **Descripción**, **Cantidad**, **Unidad**, **Precio unitario**, **Tipo de IVA** y **Total**; **Deseado para el** es una columna solo mientras las líneas tienen días propios. En un teléfono cada línea es una tarjeta. Una línea que aún no ha empezado ofrece enseguida su artículo y su servicio. Lo demás que puede tener una línea (su artículo, su servicio y su variante, adónde va la mercancía, **El precio incluye el impuesto**, para cuántas unidades es el precio, de dónde viene el precio) se abre debajo con el botón **Más sobre esta línea**; una marca en el botón dice que ahí hay algo indicado, y una línea a la que le falta algo de esto se abre sola. Debajo de un precio unitario que incluye el impuesto pone **IVA incluido**. El tabulador recorre la fila en el orden de lectura, y la tecla Intro en el precio unitario de la última línea, o en su número, empieza la siguiente. Un pedido y una factura sin mes se escriben igual.
 
-![](assets/help/images/user-money-quotes.es.bee5c9eb1.jpg)
+![](assets/help/images/user-money-quotes.es.ba30ca6c4.jpg)
 
 **Un borrador puede esperar sin terminar.** **Guardar borrador** conserva también un presupuesto a cuyas líneas aún les falta un texto, un artículo, una variante, una cantidad, un precio o una unidad. Nada se rellena por usted: un precio que deja sin indicar queda vacío, no es 0, y un artículo cuyas variantes tienen precios propios no tiene precio hasta que elija la variante. En lugar del total, el presupuesto dice entonces **Total cuando cada línea tenga un precio**. La página nombra la primera línea en la que falta algo y dice qué hacer allí; **Ir al campo** le lleva hasta él. **Enviar** no envía nada mientras falte una parte, ni en el editor ni en la página del presupuesto, donde **Ir al campo** abre el editor en ese campo.
 
@@ -3877,11 +3891,15 @@ Un pedido confirmado nunca cambia. En **Correcciones**, **Modificar** abre otra 
 
 **Entregar y luego facturar.** El formulario de entrega empieza con el día y el lugar de donde salen los bienes, por ejemplo **Hoy · desde MAIN**: una entrega se hace hoy, desde el lugar desde el que vende su negocio (un ajuste del espacio). Cuando todo ha salido, los bienes figuran bajo **Entregado** en lugar de **Por entregar**. Puede facturar primero: **Comprobar la factura** dice entonces bajo el total acordado lo que aún no ha salido, por ejemplo **126 de 126 aún por entregar**. No se lo impide.
 
+**Otro día, otro lugar, lotes y piezas.** Toque **Cambiar el día o el lugar** para registrar en **Entregado el** una entrega de un día anterior, nunca antes de confirmarse el pedido, o para elegir otro lugar en **Desde**. Si los bienes están en un solo lugar distinto, el formulario lo propone; si están en varios y no en el habitual, se lo pregunta. Para los bienes que se llevan por lote o pieza por pieza, use **Escanee o escriba un lote o una pieza**: cada código va a su línea. Un lote puede quedar sin indicar, entonces sale primero el que caduca antes; cada pieza debe indicarse. Si se rechaza un código, el formulario dice por qué y conserva lo que usted escaneó. Para indicarlos hace falta el derecho a ver las existencias. **Entregar todo y facturar** se detiene en esas piezas, abre este formulario y sigue después con la factura. Cuando todo está entregado, la factura propone el día de la última entrega como **Fecha de la prestación**; puede cambiarlo.
+
 **Todo de una vez.** Cuando todos los artículos de un presupuesto aceptado o de un pedido confirmado están en el lugar desde el que usted vende, el botón relleno es **Entregar todo y facturar**, con los pasos sueltos al lado o en **Más**. Su hoja dice lo que se hará, por ejemplo **Pedido, entrega de 3 líneas hoy desde MAIN, factura 3.736,80 € IVA incl.**; pulse allí el botón, o elija **Algo es distinto** para volver a los pasos sueltos. El pedido, la entrega y la factura conservan cada uno su número y su lugar en el historial, y enviar la factura sigue siendo un paso aparte. Si un paso no sale adelante, los anteriores se mantienen: la hoja dice qué falta y por qué, y su botón hace el resto, nunca nada dos veces. Si la factura diera otro importe que el indicado, no se factura nada y se abre su revisión. El botón no se ofrece cuando hay poca existencia, cuando hay artículos solicitados para un día posterior o van a varias direcciones, cuando el pedido tiene un anticipo, en un pedido de devolución, cuando una línea de artículos no nombra ninguno o está en otra unidad que la de su almacén, ni cuando usted no puede ver las existencias.
 
 **Modificar lo enviado o confirmado.** En **Más**, **Modificar** abre el editor en la revisión siguiente, una copia de la última. Hasta que esa revisión salga, la página dice que es un borrador y qué revisión tiene el cliente o está vigente, y conserva el total de esta, por ejemplo **Revisión 1: 240,00 € IVA incluido** (sin las últimas palabras cuando no lleva IVA). El botón relleno es **Seguir editando**; al lado están **Enviar la revisión 2** en un presupuesto y **Confirmar la revisión 2** en un pedido. La lista muestra **Revisión 2 en borrador**.
 
 **De qué tipo es.** Un pedido es un **Pedido de venta**, un **Pedido de devolución**, un **Pedido de proyecto** o un **Pedido de mostrador**; elíjalo en **Tipo de pedido** en el editor. Un pedido hecho a partir de un presupuesto, y todo pedido tomado antes de que existieran los tipos, es un pedido de venta. El tipo puede cambiar hasta que el pedido se confirma por primera vez; después queda fijado, también al modificar el pedido. Un **pedido de devolución** indica, en **Pedido devuelto**, un pedido confirmado o facturado del mismo cliente, y solo recoge líneas de ese pedido, no más de lo entregado y aún no recogido por otro pedido de devolución; un pedido de devolución anulado libera lo que tenía. Por ahora un pedido de devolución es un documento: lo confirma, lo imprime y lo anula, pero no se entrega mercancía con él y no se factura. Un **pedido de proyecto** indica uno de sus proyectos y solo se ofrece mientras el libro de proyectos está disponible (facturas sueltas activadas). Un **pedido de mostrador** se toma en el mostrador para más tarde. Todos los tipos comparten los números de pedido. La lista se filtra por tipo con el selector de encima, y el pedido y su título impreso nombran el tipo («Pedido de devolución» y su número).
+
+**Gastos de entrega.** El transporte y el embalaje llegan al pedido como líneas propias, solos o a mano: véase [Gastos de entrega](help:user.money.delivery-charges).
 
 **Su moneda.** Un pedido está en la moneda de su empresa: todos sus precios están en esa moneda, que se muestra en **Moneda** en el editor y en el pedido. Una vez confirmado el pedido, su moneda queda fijada, también al modificarlo. Una línea no tiene moneda propia. La lista muestra el importe de cada pedido en su propia moneda y solo suma importes de una misma moneda: pedidos confirmados en dos monedas dan dos totales, nunca uno.
 
@@ -3915,6 +3933,28 @@ Un pedido no es una factura: no se debe, contabiliza ni paga nada por él, y no 
 
 **La confirmación de pedido.** Un pedido confirmado tiene su documento: en **Confirmación de pedido**, elija **Ver** para mostrarlo, guardarlo o compartirlo, como con un presupuesto. Lleva el número del pedido, el día en que se tomó y el día deseado, la referencia propia de su cliente, el presupuesto del que viene, las líneas con su importe tal como se confirmaron, el IVA por tipo y las condiciones de pago que nombra el pedido. No es una factura y no lleva número de factura. Cuando la norma de carta está activada, la dirección de su cliente queda en la ventana del sobre. Cuando un precio es inferior al de lista, el precio de lista figura al lado, con el porcentaje descontado si lo hay. Si hay un descuento en el pedido, se imprime debajo de las fechas del pedido.
 
+### Gastos de entrega
+
+**Público:** Administrador/a · Propietario
+
+Usted quiere el transporte, el embalaje o la manipulación en sus presupuestos y pedidos, con el IVA correcto y sin pensar en ello cada vez. La función está desactivada hasta que active **Gastos de entrega** en **Funciones**; necesita los pedidos de clientes.
+
+**Pasos**
+
+1. Abra **Ajustes**, luego **Datos maestros**, luego [Gastos de entrega](app:/money/delivery-charges), y toque **Añadir un gasto de entrega**. Indique el **Código**, el **Nombre en el documento** y el **IVA**.
+2. Active **Se añade solo** si cada presupuesto y cada pedido con entrega debe recibirlo, e introduzca el **Importe sin IVA**. En **Gratis desde este valor de mercancía sin IVA** indica cuándo deja de cobrarse.
+3. En un presupuesto o un pedido, los gastos están bajo las líneas, en **Gastos de entrega**. El que se añade solo se calcula al guardar. **Añadir un gasto** añade uno a mano, con el importe que usted escriba.
+4. Para prescindir de uno, quítelo allí: no vuelve a ese documento hasta que lo añada de nuevo. Para prescindir siempre de ellos, elija **No se cobran** en **Gastos de entrega** de un cliente o de un grupo de clientes. Un solo pedido o una sola línea se excluyen de la misma manera.
+
+**Conviene saber**
+
+- **IVA como la mercancía** significa que el gasto lleva el tipo de la mercancía a la que acompaña. Si esta tiene varios tipos, el gasto se reparte según su valor y ocupa una línea por tipo. Un gasto con **Un tipo propio** nunca se reparte.
+- Un gasto es una línea como las demás: se imprime, se confirma y se factura con el resto. Nunca se entrega, y ni una lista de precios ni un descuento lo cambia.
+- Donde los gastos están detenidos, el documento dice por qué, y el que se añade a mano se rechaza al guardar. Para todo el negocio decide el ajuste **Cobrar la entrega**.
+- Cuando cambia o desactiva un gasto que se añade solo, un borrador lo recoge la próxima vez que se guarda. El añadido a mano conserva su importe. Un pedido confirmado conserva los gastos con los que se confirmó hasta que lo modifique.
+
+**Véase también:** [Presupuestos](help:user.money.quotes) · [Pedidos de clientes](help:user.money.orders)
+
 ### Elegir una línea entre sus servicios
 
 **Público:** Administrador/a · Propietario
@@ -3938,7 +3978,7 @@ Factura mercancías ahora y las entrega más tarde, de una vez o por partes, o l
 
 Con **Entregas de mercancías** activadas (bajo el inventario), emitir una factura no saca nada del almacén: cada línea de mercancía conserva su cantidad **Por entregar**. La factura emitida y el presupuesto aceptado listan sus líneas de mercancía con lo que queda de cada una, y quien emite facturas pulsa **Entregar**, escribe lo que sale ahora en cada línea y confirma. Una línea no toma más de lo que queda; una cantidad de cero simplemente no se entrega. Las mercancías salen del almacén con la entrega, como antes las sacaba la factura, y las entregas se listan bajo las líneas. Las mercancías entregadas sobre un presupuesto cuentan cuando el presupuesto se convierte en su factura, que ya no saca nada. Anular la factura o abonar una línea solo devuelve lo entregado.
 
-Cada entrega imprime su **Albarán**: el cliente en la ventanilla, el día en que salieron las mercancías, la factura o el presupuesto sobre el que se vendieron, cada línea con lo que tomó esta entrega y lo que queda de ella, y ningún precio. En la demo, la empresa de referencia facturó veinte tazas y entregó doce: quedan ocho por entregar.
+Cada entrega imprime su **Albarán**: el cliente en la ventanilla, el día en que salieron las mercancías, la factura o el presupuesto sobre el que se vendieron, cada línea con lo que tomó esta entrega y lo que queda de ella, y ningún precio. Bajo la línea figuran un lote con su día de caducidad y una pieza con su código; la lista de **Entregas** muestra lo mismo. En la demo, la empresa de referencia facturó veinte tazas y entregó doce: quedan ocho por entregar.
 
 ### Servicios en curso
 
@@ -5170,7 +5210,7 @@ Lleva un estudio, una consulta o un salón en lugar de un espacio de coworking y
 
 1. Abra [Espacio](app:/workspace-settings?section=business), sección **Negocio**.
 2. Toque **¿Qué tipo de negocio es?**, elija un tipo y, si el negocio es varias cosas, marque otros tipos debajo (opcional).
-3. Lea las listas **Se activa** y **Se desactiva**, desmarque lo que no quiera y pulse **Usar esto**.
+3. Lea las listas **Se activa** y **Se desactiva**, desmarque lo que no quiera y pulse **Usar esto**. Si el negocio da clases o citas, la ficha pregunta también [¿Qué actividades ofrece?](help:setup.kind.activities)
 
 **Conviene saber**
 
@@ -5373,6 +5413,8 @@ Lleva quién da sus sesiones, los servicios de cada uno y cuándo trabaja.
 
 Cómo trabaja la persona para el negocio, cada vínculo con sus fechas; pueden correr varios a la vez. Toque **Añadir un vínculo**, elija **Cómo trabaja aquí** — **Propietario**, **Empleado** (vinculado a un miembro del negocio), **Autónomo** o **Cedido por otro negocio** (cada uno vinculado a uno de sus proveedores) — y el día en que empieza en **Desde**; **Terminar** termina uno hoy. Dos vínculos del mismo tipo nunca se solapan, pero uno que termina un día y el siguiente que empieza ese día, sí. Un autónomo o una persona cedida necesita **Compras**: mientras esté desactivado, esas dos opciones aparecen en gris con el motivo. **También empleado** abre el miembro y **También proveedor** el proveedor, para quien puede leerlos: el miembro con el derecho sobre las nóminas, el proveedor con el derecho sobre las compras. Una persona de antes, o sin vínculo, se lee **Sin indicar**. Nada aquí factura ni paga a nadie. En **Servicios de este vínculo**, un vínculo puede nombrar los servicios que la persona imparte con él — empleada para las clases, autónoma para las clases particulares; ninguno elegido los cubre todos. Para cambiarlos, termine el vínculo y añada otro ese día.
 
+Un vínculo también puede nombrar salas y horario, al añadirlo o más tarde: toque **Salas y horario** en él. Con **Salas** elegidas, la persona da sesiones con este vínculo solo en ellas; sin elegir ninguna, en **Todas las salas**. Con un **Horario semanal** propio, ese horario vale para las sesiones de este vínculo; sin él, vale el del profesional. La línea del vínculo nombra entonces sus salas e indica **horario propio**.
+
 **Véase también:** [Salas de sesiones](help:user.sessions.rooms) · [Ofrecido como sesión](help:user.money.services.session)
 
 #### Sesiones a la espera de un vínculo
@@ -5492,6 +5534,7 @@ Lleva lo que su negocio vende para pagar sus sesiones: un bono de varias sesione
 
 - La tarjeta aparece cuando la función **Bonos de sesiones** está activa y puede gestionar los servicios.
 - Con el **Catálogo de abonos y bonos** activado, esta página es el catálogo limitado a lo que se cuenta en sesiones, y los bonos y abonos del estudio se cambian allí.
+- Si una de sus categorías de servicios es una [actividad](help:user.money.service.categories.activity), los bonos están juntos bajo la actividad para la que sirven: al vender uno, al comprar una plaza en una clase y en esta página, con el catálogo activado o desactivado. Un bono para más de una está en **Varias actividades**, y uno para todo en **Todas las actividades**.
 - Un cambio vale para la próxima venta. Lo que una persona ya tiene conserva las condiciones con que se vendió.
 - Dos productos activos nunca se venden como el mismo artículo de caja.
 - Si alguien cambió el producto desde que lo abrió, su cambio se rechaza y la lista se vuelve a leer.
@@ -9827,6 +9870,7 @@ La primera pregunta de la configuración no trata de plantas ni de tarifas: es *
 
 En este capítulo:
 - [¿Qué tipo de negocio es?](help:setup.kind.choose)
+- [¿Qué actividades ofrece?](help:setup.kind.activities)
 - [Lo que un negocio sin plazas no recibe](help:setup.kind.without-places)
 - [Un ejemplo completo: una consulta sin plazas](help:setup.kind.example)
 
@@ -9855,7 +9899,7 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. La ap
 
 1. Abra [Espacio](app:/workspace-settings?section=business) o el paso **Nombre, país y zona horaria** de la guía de configuración.
 2. Pulse **¿Qué tipo de negocio es?** y elija un tipo. Si el negocio es varias cosas, marque otros tipos en **También es… (opcional)**.
-3. Lea las dos listas, **Se activa** y **Se desactiva**. Todas las líneas están marcadas: desmarque lo que no quiera. Lo que una línea necesita, o lo que cae con ella, se indica debajo. Una **Tienda** elige aquí también su tipo. Después pulse **Usar esto**.
+3. Lea las dos listas, **Se activa** y **Se desactiva**. Todas las líneas están marcadas: desmarque lo que no quiera. Lo que una línea necesita, o lo que cae con ella, se indica debajo. Una **Tienda** elige aquí también su tipo. Si el negocio da clases o citas, debajo de las listas está [¿Qué actividades ofrece?](help:setup.kind.activities) Después pulse **Usar esto**.
 
 **¿Listas de otro programa?** La guía de configuración lo pregunta al final cuando usted puede importar algo. Desde ahí se llega a [Importar datos de un archivo](app:/settings/master-data/files): sus clientes, sus proveedores y sus mercancías vienen de tablas, y cada línea se comprueba antes de que se escriba nada ([cómo funciona](help:user.money.from-file)). Las facturas que sus clientes aún no han pagado no se importan. Cóbrelas en el sistema anterior hasta que estén pagadas; en DesKilo empieza con una lista de facturas vacía.
 
@@ -9872,6 +9916,28 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. La ap
 - Una **Asociación** propone además los mensajes, el **Directorio de miembros**, la **Ficha de socio**, la **Biblioteca de documentos** y la **Pestaña Eventos**, sin proveedor de pagos, página pública ni presupuestos.
 
 **Véase también:** [¿Qué tipo de negocio es? (Guía de usuario)](help:user.workspace.settings.business-kind) · [Activar o desactivar procesos enteros](help:user.features.processes)
+
+### ¿Qué actividades ofrece?
+
+**Público:** Propietario · Copropietario
+
+Quiere que la aplicación hable con las palabras de lo que usted enseña o trata. Donde **Clases y citas** y **Categorías de servicios** están activadas o se activan, la ficha **¿Qué tipo de negocio es?** pregunta también qué actividades ofrece. Cada una que marca se convierte en una categoría de sus servicios, con palabras propias.
+
+**Pasos**
+
+1. Debajo de las dos listas, vaya a **¿Qué actividades ofrece?** Los tipos de actividad están en **Estudio**, **Consulta** y **Salón**; los del tipo de negocio elegido ya están abiertos.
+2. Marque todas las que ofrece, por ejemplo **Escuela de idiomas** y **Escuela de música**.
+3. Debajo de un tipo marcado, marque las categorías con las que quiere empezar, como **Principiantes** y **Conversación** (opcional).
+4. Pulse **Usar esto**.
+
+**Conviene saber**
+
+- Lo que el negocio ya tiene está marcado e indica **Ya existe**. Aquí no se quita nada ni se crea nada dos veces.
+- Si el nombre de una categoría inicial ya se usa para otro tipo, la nueva lleva su tipo detrás, como *Principiantes (Escuela de artes marciales)*. Su casilla lo indica antes de guardar.
+- Si una no se puede guardar, el motivo está en su casilla. Lo que se guardó queda guardado, y puede intentarlo de nuevo.
+- Las salas, las personas y las reglas de reserva vienen después, en [la propia categoría](help:user.money.service.categories.activity). Una actividad sin casilla se añade allí con **Nueva categoría**.
+
+**Véase también:** [Categorías de servicios](help:user.money.service.categories) · [Ofrecido como sesión](help:user.money.services.session)
 
 ### Lo que un negocio sin plazas no recibe
 

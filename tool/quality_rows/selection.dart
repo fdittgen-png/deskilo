@@ -39,9 +39,13 @@
 // (run 42715962952: 16.1 of its 46 file-minutes, the shard 16 min against
 // 9-13 for the others). Its files are split by name, which a new file
 // falls on by rule: names before "demo_h" stay in core, "demo_h" up to
-// "demo_m" run in gate, and "demo_m" on run in workspace. Measured sums
-// after the move: core 33.5, rest 34.9, workspace 34.6, gate 28.3, money
-// 31.0, money2 27.5 file-minutes.
+// "demo_m" run in gate, "demo_m" up to "demo_s" in workspace, and "demo_s"
+// on in core again. The last step is of 26 Dec 2026: the runner of workspace
+// was down to 900 MB of free memory, that of core kept about 4 GB. In that
+// run (51882544595) workspace carried 1,629 test-seconds, 833 of them demo
+// files, and core 1,389; the 449 seconds from "demo_s" on give workspace
+// 1,180 and core 1,838. The limit for the tests of core is 14 minutes; they
+// took 8.1 to 12.3 in the four batches up to that run.
 //
 // #3166 — six shards, split by measured file times (run 41369658767: about
 // 10,300 file-seconds; the shard wall clock is about that divided by 2.8):

@@ -372,12 +372,16 @@ Widget _drawerHead(
             onHouse: (house) => unawaited(enterSpace(context, ref, house)),
             onBackToMe: onBackToMe,
           ),
-          ListTile(
-            key: const ValueKey('drawer-back-to-me'),
-            leading: const PersonalAvatar(),
-            title: Text(l10n.spaceBackToMe),
-            subtitle: Text(l10n.meMySpaces),
-            onTap: onBackToMe,
+          // A node of its own: it is the only line of the head, and without
+          // one its tap would be that of everything around the sidebar.
+          MergeSemantics(
+            child: ListTile(
+              key: const ValueKey('drawer-back-to-me'),
+              leading: const PersonalAvatar(),
+              title: Text(l10n.spaceBackToMe),
+              subtitle: Text(l10n.meMySpaces),
+              onTap: onBackToMe,
+            ),
           ),
           const Divider(),
         ],
@@ -414,7 +418,8 @@ Widget _drawerHeading(
         else
           // #4795 slice 7 — the houses' menu under this button at the desk.
           Builder(
-            builder: (button) => Tooltip(
+            // The hint is read with the button's name, as one node.
+            builder: (button) => MergeSemantics(child: Tooltip(
               message: l10n.spaceOtherHouses,
               child: TextButton.icon(
                 key: const ValueKey('drawer-houses'),
@@ -438,7 +443,7 @@ Widget _drawerHeading(
                   if (picked != null) onHouse(picked);
                 },
               ),
-            ),
+            )),
           ),
         const WorkspaceEmblem(key: ValueKey('drawer-emblem')),
       ],

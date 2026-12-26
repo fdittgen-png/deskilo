@@ -23,5 +23,8 @@ const lineUnitMonth = 'month';
 const lineUnitYear = 'year';
 const lineUnitFlatRate = 'flat';
 
+/// The UN/ECE code of the flat rate: a lump sum.
+const lineUnitFlatRateUnEce = 'LS';
+
 /// Half a day of a rental; no UN/ECE code names it.
 const lineUnitHalfDay = 'half_day';

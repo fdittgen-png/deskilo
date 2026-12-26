@@ -44,6 +44,7 @@ moneyTab:
   page closes: /money/catalogue -> /workspace-overview
   page closes: /money/customer-groups -> /workspace-overview
   page closes: /money/customers -> /workspace-overview
+  page closes: /money/delivery-charges -> /workspace-overview
   page closes: /money/engagements -> /workspace-overview
   page closes: /money/engagements/:id -> /workspace-overview
   page closes: /money/fee-statements -> /workspace-overview
@@ -201,6 +202,7 @@ moneyTab:
   settings goes: master-data-carnets
   settings goes: master-data-feeBands
   settings goes: master-data-useCatalogue
+  settings goes: master-data-deliveryCharges
   settings goes: master-data-places
   settings goes: master-data-tills
   settings goes: master-data-cashReasons
@@ -274,6 +276,7 @@ moneyTab:
   search goes: page:drawer-vat
   search goes: page:drawer-book-chart
   search goes: page:drawer-legal-identity
+  search goes: page:deliveryCharges
   search goes: page:take-on
   search goes: action:new-invoice
   search goes: action:new-quote
@@ -460,6 +463,7 @@ invoicing:
   page closes: /money/cash -> /money/purchases
   page closes: /money/customer-groups -> /money
   page closes: /money/customers -> /money
+  page closes: /money/delivery-charges -> /money
   page closes: /money/engagements -> /money
   page closes: /money/engagements/:id -> /money
   page closes: /money/guest-passes -> /money
@@ -518,6 +522,7 @@ invoicing:
   settings goes: settings-number-sequences
   settings goes: master-data-vatRates
   settings goes: master-data-carnets
+  settings goes: master-data-deliveryCharges
   settings goes: master-data-tills
   settings goes: master-data-cashReasons
   settings goes: master-data-tillCategories
@@ -548,6 +553,7 @@ invoicing:
   search goes: page:drawer-vat
   search goes: page:drawer-book-chart
   search goes: page:drawer-legal-identity
+  search goes: page:deliveryCharges
   search goes: action:new-invoice
   search goes: action:new-quote
   search goes: action:new-order
@@ -1071,6 +1077,7 @@ standaloneInvoicing:
 billingCustomers:
   page closes: /money/customer-groups -> /money
   page closes: /money/customers -> /money
+  page closes: /money/delivery-charges -> /money
   page closes: /money/engagements -> /money
   page closes: /money/engagements/:id -> /money
   page closes: /money/orders -> /money
@@ -1079,11 +1086,13 @@ billingCustomers:
   menu goes: drawer-orders
   menu goes: drawer-engagements
   menu goes: drawer-billing-customers
+  settings goes: master-data-deliveryCharges
   settings goes: master-data-customers
   settings goes: master-data-customerGroups
   search goes: page:drawer-orders
   search goes: page:drawer-engagements
   search goes: page:drawer-billing-customers
+  search goes: page:deliveryCharges
   search goes: action:new-order
   search goes: action:new-customer
   search goes: the records of order
@@ -1288,11 +1297,14 @@ promotions:
 spaceRental:
   (nothing seen)
 salesOrders:
+  page closes: /money/delivery-charges -> /money
   page closes: /money/orders -> /money
   page closes: /money/orders/:id -> /money
   page closes: /money/orders/:id/edit -> /money
   menu goes: drawer-orders
+  settings goes: master-data-deliveryCharges
   search goes: page:drawer-orders
+  search goes: page:deliveryCharges
   search goes: action:new-order
   search goes: the records of order
 useCatalogue:
@@ -1339,6 +1351,8 @@ dataTakeOn:
   page closes: /settings/master-data/files/:id -> /settings/master-data
   search goes: page:take-on
 deliveryCharges:
-  (nothing seen)
+  page closes: /money/delivery-charges -> /money
+  settings goes: master-data-deliveryCharges
+  search goes: page:deliveryCharges
 customerItemCodes:
   (nothing seen)

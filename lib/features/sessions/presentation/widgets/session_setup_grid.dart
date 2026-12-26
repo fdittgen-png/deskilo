@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/dashboard_grid.dart';
-import 'pass_group_heading.dart';
+import '../../../money/presentation/widgets/pass_group_heading.dart';
 
 /// Cards that stand together, under a heading or, with null, under none.
 typedef SetupGroup = ({String? heading, List<Widget> cards});

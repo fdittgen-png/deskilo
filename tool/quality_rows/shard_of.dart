@@ -42,10 +42,12 @@ const _uxToReservations = [
   'test/ux/desk_guard_settings_pages',
 ];
 
-/// #3475 — the demo folder of the core shard, split by file name.
+/// #3475 — the demo folder of the core shard, split by file name: the names
+/// before [_demoToGate] and from [_demoBackToCore] on stay in core.
 const _demoRoot = 'test/core/demo/';
 const _demoToGate = 'demo_h';
 const _demoToWorkspace = 'demo_m';
+const _demoBackToCore = 'demo_s';
 
 /// The heaviest folders of core, moved by measured weight (the 28 full runs
 /// up to 11 Dec 2026; one run's streams: core 4,809 file-seconds, 28.7 min of
@@ -74,6 +76,7 @@ String shardOf(String path) {
   bool under(List<String> roots) => roots.any(path.startsWith);
   if (path.startsWith(_demoRoot)) {
     final name = path.substring(_demoRoot.length);
+    if (name.compareTo(_demoBackToCore) >= 0) return coreShard;
     if (name.compareTo(_demoToWorkspace) >= 0) return workspaceShard;
     if (name.compareTo(_demoToGate) >= 0) return gateShard;
     return coreShard;

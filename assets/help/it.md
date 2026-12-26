@@ -3478,6 +3478,7 @@ Tutto ciò che un cliente acquista per usare l'azienda è su una sola pagina: gl
 - Un pacchetto di giorni è valido fino alla fine del mese in cui è stato acquistato; un carnet per i suoi mesi, o senza scadenza.
 - Con il catalogo attivo, una prenotazione di posto oltre la quota del mese usa i carnet del membro contati in mezze giornate, prima quelli che scadono prima; annullare o spostare la prenotazione restituisce le mezze giornate.
 - La pagina serve a leggere e a trovare: una voce si modifica sempre nella pagina che la gestisce.
+- In ogni elenco, i carnet e gli abbonamenti dello studio stanno insieme sotto l'[attività](help:user.money.service.categories.activity) per cui valgono, dopo le voci del coworking. Lo stesso accade quando si vende un carnet, o con un carnet si acquista un posto in una lezione.
 
 ### Categorie di spesa
 
@@ -3523,6 +3524,19 @@ Le categorie sotto cui sono presentati i servizi, nella pagina dei servizi e nel
 - Nella scheda di un servizio già registrato, **Unità di vendita** è l’unità in cui una riga lo vende. Se vuota, segue il gruppo del servizio; la scelta vuota la restituisce al gruppo.
 - Due categorie attive non possono avere lo stesso nome. Una categoria non viene mai eliminata, solo ritirata.
 - La scheda di un servizio propone solo le categorie di questo elenco.
+
+#### Una categoria che è un’attività
+
+Con **Lezioni e appuntamenti** attivo, una categoria può essere un’attività: qualcosa che si insegna o si cura, come lo yoga, il francese o il massaggio. Toccare la categoria, oppure **Nuova categoria**. Sotto il nome la sua scheda ha quattro parti. Ognuna può restare vuota, e ciò che è vuoto resta come nell’azienda.
+
+- **Tipo di attività** è uno dei tipi offerti, per esempio **Scuola di lingue** o **Studio di fisioterapia**, e porta le parole di quel tipo. Con **Nessuno: una categoria come le altre**, la categoria resta un nome.
+- **Parole proprie** dice come questa attività chiama le sue lezioni, chi le dà e chi viene, nella lingua in cui è l’app mentre si scrive. Un campo vuoto conserva la parola che vi si legge.
+- **Sale e insegnanti** dice dove si svolge l’attività e chi la dà. Senza alcuna scelta sono **Tutte le sale** e **Tutte le persone che danno i suoi servizi**.
+- **Regole di prenotazione** dice quando la prenotazione apre e chiude, il termine per annullare, quanto costa un annullamento tardivo o un’assenza, il minimo di partecipanti, i posti che una persona può prenotare e la lista d’attesa. La regola dell’azienda si legge sotto ogni campo; compilare solo ciò che qui è diverso.
+
+Ogni servizio della categoria parla allora con le parole della sua attività: sulla scheda di una lezione, nella pagina di prenotazione, nell’elenco presenze e negli avvisi. In un’azienda che dà yoga e ripetizioni, le ripetizioni hanno un tutor e degli allievi, lo yoga un insegnante e dei partecipanti. Una lezione o un appuntamento si svolge solo nelle sale della sua attività e con le sue persone: un’altra scelta non viene salvata, e il motivo si legge accanto alla sala o alla persona. I carnet stanno insieme sotto l’attività per cui valgono.
+
+**Vedi anche:** [Carnet e abbonamenti](help:user.sessions.products) · [Sale delle sessioni](help:user.sessions.rooms) · [Quali corsi e sedute offre?](help:setup.kind.activities)
 
 ### Profili di esportazione contabile
 
@@ -3837,7 +3851,7 @@ Scegliere **Nuovo preventivo**, il cliente, le date e aggiungere le righe. **Sal
 
 **Le righe formano una tabella.** Su un computer o un tablet ogni riga sta su una linea: **Descrizione**, **Quantità**, **Unità**, **Prezzo unitario**, **Aliquota IVA** e **Totale**; **Desiderato entro il** è una colonna solo finché le righe hanno giorni propri. Su un telefono ogni riga è una scheda. Una riga non ancora iniziata offre subito il suo articolo e il suo servizio. Il resto che una riga può avere (l'articolo, il servizio e la variante, dove va la merce, **Il prezzo include l’imposta**, per quante unità vale il prezzo, da dove viene il prezzo) si apre sotto con il pulsante **Altro su questa riga**; un segno sul pulsante dice che lì è indicato qualcosa, e una riga a cui manca uno di questi dati si apre da sola. Sotto un prezzo unitario che include l’imposta si legge **IVA inclusa**. Il tasto Tab percorre la riga nell'ordine di lettura, e il tasto Invio nel prezzo unitario dell'ultima riga, o nel suo numero, inizia la successiva. Un ordine e una fattura senza mese si scrivono allo stesso modo.
 
-![](assets/help/images/user-money-quotes.it.bee5c9eb1.jpg)
+![](assets/help/images/user-money-quotes.it.ba30ca6c4.jpg)
 
 **Una bozza può attendere incompleta.** **Salva bozza** conserva anche un preventivo alle cui righe manca ancora un testo, un articolo, una variante, una quantità, un prezzo o un'unità. Nulla viene inserito al Suo posto: un prezzo tralasciato resta vuoto, non è 0, e un articolo le cui varianti hanno prezzi propri non ha prezzo finché non si sceglie la variante. Al posto del totale il preventivo indica allora **Totale appena ogni riga ha un prezzo**. La pagina nomina la prima riga a cui manca qualcosa e dice che cosa fare; **Vai al campo** porta fin lì. **Invia** non invia nulla finché manca una parte, né nell'editor né nella pagina del preventivo, dove **Vai al campo** apre l'editor su quel campo.
 
@@ -3877,11 +3891,15 @@ Un ordine confermato non cambia mai. In **Correzioni**, **Modifica** apre un'alt
 
 **Consegnare, poi fatturare.** Il modulo della consegna comincia con il giorno e il luogo da cui partono i beni, per esempio **Oggi · da MAIN**: una consegna si fa oggi, dal luogo da cui vende la Sua attività (un'impostazione dello spazio). Quando tutto è partito, i beni stanno sotto **Consegnato** invece che sotto **Da consegnare**. Può fatturare prima: **Controllare la fattura** dice allora sotto il totale concordato che cosa non è ancora partito, per esempio **126 di 126 ancora da consegnare**. Non La ferma.
 
+**Un altro giorno, un altro luogo, lotti e pezzi.** Tocchi **Cambia giorno o luogo** per registrare in **Consegnato il** una consegna di un giorno passato, mai prima della conferma dell’ordine, o per scegliere un altro luogo in **Da**. Se i beni sono in un solo altro luogo, il modulo lo propone; se sono in più luoghi e non in quello abituale, lo chiede. Per i beni gestiti per lotto o pezzo per pezzo, usi **Scansioni o digiti un lotto o un pezzo**: ogni codice va alla sua riga. Un lotto può restare senza nome, allora esce per primo quello che scade prima; ogni pezzo va indicato. Se un codice è rifiutato, il modulo dice perché e conserva ciò che ha scansionato. Per indicarli serve il diritto di vedere le giacenze. **Consegnare tutto e fatturare** si ferma a questi pezzi, apre questo modulo e poi prosegue con la fattura. Quando tutto è consegnato, la fattura propone il giorno dell’ultima consegna come **Data della prestazione**; può cambiarlo.
+
 **Tutto in una volta.** Quando tutta la merce di un preventivo accettato o di un ordine confermato si trova nel luogo da cui Lei vende, il pulsante pieno è **Consegnare tutto e fatturare**, con i singoli passi accanto o in **Altro**. La sua scheda dice che cosa verrà fatto, per esempio **Ordine, consegna di 3 righe oggi da MAIN, fattura 3.736,80 € IVA incl.**; prema lì il pulsante, oppure scelga **Qualcosa è diverso** per tornare ai singoli passi. Ordine, consegna e fattura mantengono ciascuno il proprio numero e il proprio posto nella cronologia, e l'invio della fattura resta un passo a sé. Se un passo non riesce, quelli precedenti restano validi: la scheda dice che cosa manca e perché, e il suo pulsante fa il resto, mai qualcosa due volte. Se la fattura desse un importo diverso da quello detto, non viene fatturato nulla e si apre il suo controllo. Il pulsante non è offerto quando la giacenza è insufficiente, quando della merce è richiesta per un giorno successivo o va a più indirizzi, quando l'ordine ha un acconto, per un ordine di reso, quando una riga di merce non nomina un articolo o è in un'unità diversa da quella del Suo magazzino, o quando Lei non può vedere le giacenze.
 
 **Modificare ciò che è inviato o confermato.** In **Altro**, **Modifica** apre l'editor sulla revisione successiva, una copia dell'ultima. Finché quella revisione non esce, la pagina dice che è una bozza e quale revisione ha il cliente o è in vigore, e conserva il totale di questa, per esempio **Revisione 1: 240,00 € IVA inclusa** (senza le ultime parole quando non c'è IVA). Il pulsante pieno è **Continua a modificare**; accanto ci sono **Invia la revisione 2** per un preventivo e **Conferma la revisione 2** per un ordine. L'elenco mostra **Revisione 2 in bozza**.
 
 **Di che tipo è.** Un ordine è un **Ordine di vendita**, un **Ordine di reso**, un **Ordine di progetto** o un **Ordine al banco**; sceglietelo in **Tipo di ordine** nell'editor. Un ordine creato da un preventivo, e ogni ordine preso prima che esistessero i tipi, è un ordine di vendita. Il tipo può cambiare finché l'ordine non è confermato la prima volta; poi è fissato, anche quando modificate l'ordine. Un **ordine di reso** indica, in **Ordine reso**, un ordine confermato o fatturato dello stesso cliente, e riprende solo righe di quell'ordine, non più di quanto consegnato e non ancora ripreso da un altro ordine di reso; un ordine di reso annullato libera ciò che teneva. Per ora un ordine di reso è un documento: lo confermate, lo stampate e lo annullate, ma non si consegna merce su di esso e non viene fatturato. Un **ordine di progetto** indica uno dei vostri progetti ed è proposto solo finché il registro dei progetti è disponibile (fatture singole attive). Un **ordine al banco** è preso al banco per dopo. Tutti i tipi condividono i numeri d'ordine. L'elenco si filtra per tipo con il selettore sopra, e l'ordine e il suo titolo stampato nominano il tipo («Ordine di reso» e il suo numero).
+
+**Spese di consegna.** Il trasporto e l’imballaggio arrivano sull’ordine come righe proprie, da soli o a mano: vedi [Spese di consegna](help:user.money.delivery-charges).
 
 **La sua valuta.** Un ordine è nella valuta della vostra azienda: tutti i suoi prezzi sono in quella valuta, mostrata in **Valuta** nell'editor e sull'ordine. Una volta confermato l'ordine, la sua valuta è fissata, anche quando lo modificate. Una riga non ha una valuta propria. L'elenco mostra l'importo di ogni ordine nella sua valuta e somma solo importi di una stessa valuta: ordini confermati in due valute danno due totali, mai uno.
 
@@ -3915,6 +3933,28 @@ Un ordine non è una fattura: nulla è dovuto, registrato o pagato per esso, e n
 
 **La conferma d'ordine.** Un ordine confermato ha il suo documento: sotto **Conferma d'ordine** scelga **Vedi** per mostrarlo, salvarlo o condividerlo, come per un preventivo. Riporta il numero dell'ordine, il giorno in cui è stato preso e il giorno desiderato, il riferimento del Suo cliente, il preventivo da cui proviene, le righe con il loro importo come sono state confermate, l'IVA per aliquota e le condizioni di pagamento che l'ordine indica. Non è una fattura e non riporta alcun numero di fattura. Quando lo standard di lettera è attivo, l'indirizzo del Suo cliente si trova nella finestra della busta. Quando un prezzo è inferiore a quello di listino, il prezzo di listino sta accanto, con la percentuale tolta se c'è. Se c'è uno sconto sull'ordine, è stampato sotto le date dell'ordine.
 
+### Spese di consegna
+
+**Destinatari:** Amministratore · Proprietario
+
+Lei vuole il trasporto, l’imballaggio o la movimentazione sui Suoi preventivi e ordini, con l’IVA giusta e senza pensarci ogni volta. La funzione è disattivata finché non attiva **Spese di consegna** in **Funzionalità**; richiede gli ordini clienti.
+
+**Passaggi**
+
+1. Apra **Impostazioni**, poi **Dati anagrafici**, poi [Spese di consegna](app:/money/delivery-charges), e tocchi **Aggiungi una spesa di consegna**. Indichi il **Codice**, il **Nome sul documento** e l’**IVA**.
+2. Attivi **Si aggiunge da sola** se ogni preventivo e ogni ordine con consegna deve riceverla, e inserisca l’**Importo senza IVA**. In **Gratis da questo valore di merce senza IVA** indica quando non si addebita più.
+3. In un preventivo o in un ordine le spese stanno sotto le righe, in **Spese di consegna**. Quella che si aggiunge da sola viene calcolata al salvataggio. **Aggiungi una spesa** ne aggiunge una a mano, con l’importo che Lei scrive.
+4. Per farne a meno, la tolga lì: non torna su quel documento finché non la aggiunge di nuovo. Per farne sempre a meno, scelga **Non addebitate** in **Spese di consegna** di un cliente o di un gruppo di clienti. Un singolo ordine o una singola riga si esclude allo stesso modo.
+
+**Da sapere**
+
+- **IVA come la merce** significa che la spesa ha l’aliquota della merce che accompagna. Se questa ha più aliquote, la spesa si ripartisce secondo il valore e occupa una riga per aliquota. Una spesa con **Un’aliquota propria** non si ripartisce mai.
+- Una spesa è una riga come le altre: si stampa, si conferma e si fattura con il resto. Non si consegna mai, e né un listino né uno sconto la cambia.
+- Dove le spese sono bloccate, il documento dice da che cosa, e quella aggiunta a mano viene rifiutata al salvataggio. Per tutta l’attività decide l’impostazione **Addebitare la consegna**.
+- Quando cambia o disattiva una spesa che si aggiunge da sola, una bozza ne tiene conto al prossimo salvataggio. Quella aggiunta a mano conserva il suo importo. Un ordine confermato conserva le spese con cui è stato confermato finché non lo modifica.
+
+**Vedi anche:** [Preventivi](help:user.money.quotes) · [Ordini clienti](help:user.money.orders)
+
 ### Scegliere una riga tra i propri servizi
 
 **Destinatari:** Amministratore · Proprietario
@@ -3938,7 +3978,7 @@ Fatturate le merci ora e le consegnate più tardi, in una volta o in parti, oppu
 
 Con **Consegne di merci** attive (sotto il magazzino), emettere una fattura non scarica nulla dal magazzino: ogni riga di merce mantiene la sua quantità **Da consegnare**. La fattura emessa e il preventivo accettato elencano le loro righe di merce con ciò che resta di ciascuna, e chi emette fatture preme **Consegnare**, inserisce ciò che parte ora su ogni riga e conferma. Una riga non prende più di quanto resta; una quantità zero semplicemente non viene consegnata. Le merci escono dal magazzino con la consegna, come prima le scaricava la fattura, e le consegne sono elencate sotto le righe. Le merci consegnate su un preventivo contano quando il preventivo diventa la sua fattura, che allora non scarica più nulla. Annullare la fattura o stornare una riga riporta solo ciò che è stato consegnato.
 
-Ogni consegna stampa il suo **Documento di trasporto**: il cliente nella finestra, il giorno in cui le merci sono partite, la fattura o il preventivo su cui sono state vendute, ogni riga con ciò che questa consegna ha preso e ciò che ne resta, e nessun prezzo. Nella demo, l'attività di riferimento ha fatturato venti tazze e ne ha consegnate dodici: otto restano da consegnare.
+Ogni consegna stampa il suo **Documento di trasporto**: il cliente nella finestra, il giorno in cui le merci sono partite, la fattura o il preventivo su cui sono state vendute, ogni riga con ciò che questa consegna ha preso e ciò che ne resta, e nessun prezzo. Sotto la riga stanno un lotto con il suo giorno di scadenza e un pezzo con il suo codice; l’elenco delle **Consegne** mostra lo stesso. Nella demo, l'attività di riferimento ha fatturato venti tazze e ne ha consegnate dodici: otto restano da consegnare.
 
 ### Servizi in corso
 
@@ -5170,7 +5210,7 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 
 1. Apra [Spazio di lavoro](app:/workspace-settings?section=business), sezione **Attività**.
 2. Tocchi **Che tipo di attività è?**, scelga un tipo e, se l’attività è più cose, spunti altri tipi sotto (facoltativo).
-3. Legga gli elenchi **Si attiva** e **Si disattiva**, tolga la spunta a ciò che non vuole e tocchi **Usa questo**.
+3. Legga gli elenchi **Si attiva** e **Si disattiva**, tolga la spunta a ciò che non vuole e tocchi **Usa questo**. Se l’azienda dà lezioni o appuntamenti, la scheda chiede anche [Quali corsi e sedute offre?](help:setup.kind.activities)
 
 **Da sapere**
 
@@ -5373,6 +5413,8 @@ Tiene chi svolge le sessioni, i servizi di ciascuno e quando lavora.
 
 Come la persona lavora per l'attività, ciascun rapporto con le sue date; possono valerne diversi insieme. Tocca **Aggiungi un rapporto**, scegli **Come lavora qui** — **Titolare**, **Dipendente** (collegato a un membro dell'attività), **Libero professionista** o **Messo a disposizione da un'altra attività** (ciascuno collegato a uno dei tuoi fornitori) — e il giorno in cui inizia in **Dal**; **Termina** ne chiude uno oggi. Due rapporti dello stesso tipo non si sovrappongono mai, ma uno che termina un giorno e il successivo che inizia quel giorno sì. Un libero professionista o una persona messa a disposizione richiede gli **Acquisti**: finché sono disattivati, quelle due scelte sono in grigio con il motivo. **Anche dipendente** apre il membro e **Anche fornitore** il fornitore, per chi può leggerli: il membro con il diritto sulle paghe, il fornitore con il diritto sugli acquisti. Una persona di prima, o senza rapporto, si legge **Non indicato**. Nulla qui fattura o paga qualcuno. In **Servizi di questo rapporto** un rapporto può nominare i servizi che la persona offre con esso — dipendente per i corsi, libero professionista per le lezioni private; nessuno scelto li copre tutti. Per cambiarli, termina il rapporto e aggiungine un altro quel giorno.
 
+Un rapporto può anche nominare sale e orari, quando lo aggiungi o più tardi: tocca **Sale e orari** sul rapporto. Con delle **Sale** scelte, la persona dà sessioni con questo rapporto solo in quelle; senza alcuna scelta, in **Tutte le sale**. Con **Orari settimanali** propri, valgono questi per le sessioni date con il rapporto; altrimenti valgono quelli del professionista. La riga del rapporto nomina allora le sue sale e indica **orari propri**.
+
 **Vedi anche:** [Sale delle sessioni](help:user.sessions.rooms) · [Offerto come sessione](help:user.money.services.session)
 
 #### Sessioni in attesa di un rapporto
@@ -5492,6 +5534,7 @@ Tiene ciò che l'attività vende per pagare le sue sessioni: un carnet di più s
 
 - La scheda compare quando la funzione **Carnet di sessioni** è attiva e può gestire i servizi.
 - Con il **Catalogo di abbonamenti e carnet** attivo, questa pagina è il catalogo limitato a ciò che si conta in sessioni, e i carnet e gli abbonamenti dello studio si modificano lì.
+- Se una delle Sue categorie di servizi è un'[attività](help:user.money.service.categories.activity), i carnet stanno insieme sotto l'attività per cui valgono: alla vendita, all'acquisto di un posto in una lezione e in questa pagina, con il catalogo attivo o disattivato. Un carnet per più di un'attività sta sotto **Più attività**, uno per tutto sotto **Tutte le attività**.
 - Una modifica vale per la prossima vendita. Ciò che una persona possiede già conserva le condizioni con cui è stato venduto.
 - Due prodotti attivi non sono mai venduti come lo stesso articolo di cassa.
 - Se qualcuno ha modificato il prodotto da quando lo ha aperto, la modifica viene rifiutata e l'elenco viene riletto.
@@ -9827,6 +9870,7 @@ La prima domanda della configurazione non riguarda né i piani né le tariffe: �
 
 In questo capitolo:
 - [Che tipo di attività è?](help:setup.kind.choose)
+- [Quali corsi e sedute offre?](help:setup.kind.activities)
 - [Ciò che un’attività senza posti non riceve](help:setup.kind.without-places)
 - [Un esempio completo: un ambulatorio senza posti](help:setup.kind.example)
 
@@ -9855,7 +9899,7 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 
 1. Apra [Spazio di lavoro](app:/workspace-settings?section=business) oppure il passo **Nome, paese e fuso orario** della guida alla configurazione.
 2. Tocchi **Che tipo di attività è?** e scelga un tipo. Se l’attività è più cose insieme, spunti altri tipi sotto **È anche… (facoltativo)**.
-3. Legga i due elenchi, **Si attiva** e **Si disattiva**. Ogni riga è spuntata: tolga la spunta a ciò che non vuole. Ciò di cui una riga ha bisogno, o ciò che cade con essa, è indicato sotto. Un **Negozio** sceglie qui anche il suo tipo. Poi tocchi **Usa questo**.
+3. Legga i due elenchi, **Si attiva** e **Si disattiva**. Ogni riga è spuntata: tolga la spunta a ciò che non vuole. Ciò di cui una riga ha bisogno, o ciò che cade con essa, è indicato sotto. Un **Negozio** sceglie qui anche il suo tipo. Se l’azienda dà lezioni o appuntamenti, sotto gli elenchi si trova [Quali corsi e sedute offre?](help:setup.kind.activities) Poi tocchi **Usa questo**.
 
 **Elenchi da un altro programma?** La guida alla configurazione lo chiede alla fine, quando Lei può importare qualcosa. Da lì si arriva a [Importare dati da un file](app:/settings/master-data/files): i Suoi clienti, i Suoi fornitori e le Sue merci vengono da tabelle, e ogni riga viene controllata prima che sia scritto qualcosa ([come funziona](help:user.money.from-file)). Le fatture che i Suoi clienti non hanno ancora pagato non si importano. Le incassi nel vecchio sistema finché non sono pagate; in DesKilo comincia con un elenco di fatture vuoto.
 
@@ -9872,6 +9916,28 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 - Un’**Associazione** propone anche i messaggi, l’**Elenco dei membri**, la **Scheda membro**, la **Biblioteca documenti** e la **Scheda Eventi**, senza fornitore di pagamenti, pagina pubblica né preventivi.
 
 **Vedi anche:** [Che tipo di attività è? (Guida utente)](help:user.workspace.settings.business-kind) · [Attivare o disattivare interi processi](help:user.features.processes)
+
+### Quali corsi e sedute offre?
+
+**Destinatari:** Proprietario · Comproprietario
+
+Vuole che l’app parli con le parole di ciò che insegna o cura. Dove **Lezioni e appuntamenti** e **Categorie di servizi** sono attivi o si attivano, la scheda **Che tipo di attività è?** chiede anche quali corsi e sedute offre. Ogni tipo spuntato diventa una categoria dei Suoi servizi, con parole proprie.
+
+**Passaggi**
+
+1. Sotto i due elenchi, vada a **Quali corsi e sedute offre?** I tipi stanno sotto **Studio**, **Ambulatorio** e **Salone**; quelli del tipo scelto sono già aperti.
+2. Spunti tutto ciò che offre, per esempio **Scuola di lingue** e **Scuola di musica**.
+3. Sotto un tipo spuntato, spunti le categorie con cui iniziare, come **Principianti** e **Conversazione** (facoltativo).
+4. Tocchi **Usa questo**.
+
+**Da sapere**
+
+- Ciò che l’azienda ha già è spuntato e indica **Già presente**. Qui non si toglie nulla e nulla viene creato due volte.
+- Se il nome di una categoria iniziale serve già a un altro tipo, la nuova porta il suo tipo dietro il nome, come *Principianti (Scuola di arti marziali)*. La sua casella lo indica prima di salvare.
+- Se una non può essere salvata, il motivo si legge alla sua casella. Ciò che è stato salvato resta salvato, e può riprovare.
+- Sale, persone e regole di prenotazione vengono dopo, nella [categoria stessa](help:user.money.service.categories.activity). Un’attività senza casella si aggiunge lì con **Nuova categoria**.
+
+**Vedi anche:** [Categorie di servizi](help:user.money.service.categories) · [Offerto come sessione](help:user.money.services.session)
 
 ### Ciò che un’attività senza posti non riceve
 

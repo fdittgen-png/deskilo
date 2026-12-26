@@ -53,7 +53,7 @@ const List<_OrderHeaderField> _fields = [
   _OrderPaymentMethodField(),
   _OrderDiscountField(),
   _OrderHandoverField(),
-  _OrderPartialDeliveryField(),
+  _OrderPoliciesField(),
   _OrderContactField(),
 ];
 
@@ -203,10 +203,11 @@ class _OrderDiscountField implements _OrderHeaderField {
       OrderDiscountInput(header: header, onChanged: onChanged, locked: locked, confirmedBefore: scope.typeFixed);
 }
 
-/// Whether the order may be delivered in parts, where goods leave on deliveries; a return order delivers none. A draft may
-/// change it whenever it is edited; a confirmed revision keeps what it was confirmed with.
-class _OrderPartialDeliveryField implements _OrderHeaderField {
-  const _OrderPartialDeliveryField();
+/// What the order says of each policy whose function is on: whether it may be delivered in parts, whether it gets delivery
+/// charges. A return order has neither. A draft may change it whenever it is edited; a confirmed revision keeps what it was
+/// confirmed with.
+class _OrderPoliciesField implements _OrderHeaderField {
+  const _OrderPoliciesField();
 
   @override
   Widget build(
@@ -216,17 +217,23 @@ class _OrderPartialDeliveryField implements _OrderHeaderField {
     required bool locked,
     required OrderHeaderScope scope,
   }) => Consumer(
-    builder: (context, ref, _) => header.type == OrderType.returnOrder || !MoneyViewData.gates(ref).goodsDeliveryOn
-        ? const SizedBox.shrink()
-        : OrderPartialDeliveryField(
-            key: const ValueKey('order-partial-delivery-field'),
-            workspaceId: scope.workspaceId,
-            subjectId: scope.subjectId,
-            own: header.policies.partialDelivery,
-            onChanged: locked
-                ? null
-                : (allowed) => onChanged(header.withPolicies(header.policies.withPartialDelivery(allowed: allowed))),
-          ),
+    builder: (context, ref, _) => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (header.type != OrderType.returnOrder)
+          for (final policy in MoneyViewData.gates(ref).salesPolicies)
+            OrderPolicyField(
+              key: ValueKey('order-${policy.slug}-field'),
+              policy: policy,
+              workspaceId: scope.workspaceId,
+              subjectId: scope.subjectId,
+              own: header.policies.said(policy),
+              onChanged: locked
+                  ? null
+                  : (allowed) => onChanged(header.withPolicies(header.policies.withPolicy(policy, allowed: allowed))),
+            ),
+      ],
+    ),
   );
 }
 

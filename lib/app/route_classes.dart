@@ -364,6 +364,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/money/bank', RouteClass.workspace, namesRole: true, place: 'drawer-bank-statements', measure: PageMeasure.work), // #5136 load a file, map its movements
   RouteRule('/money/expense-categories', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4512; #4795 a records page
   RouteRule('/money/customer-groups', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // a master-data list
+  RouteRule('/money/delivery-charges', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // a master-data list
   RouteRule('/money/service-categories', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4529; #4795 a records page
   RouteRule('/money/accounting-export-profiles', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4532; #4795 a records page
   RouteRule('/money/vat-filing-profiles', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4533; #4795 a records page

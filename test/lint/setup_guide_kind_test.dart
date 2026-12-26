@@ -21,6 +21,7 @@ const _guides = {
 const _anchors = [
   'setup.kind.overview',
   'setup.kind.choose',
+  'setup.kind.activities',
   'setup.kind.without-places',
   'setup.kind.example',
 ];

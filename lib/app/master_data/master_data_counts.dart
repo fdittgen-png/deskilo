@@ -12,6 +12,7 @@ import '../../features/money/providers/accounting_export_profile_providers.dart'
 import '../../features/money/providers/bank_statement_providers.dart';
 import '../../features/money/providers/billing_customer_providers.dart';
 import '../../features/money/providers/book_profile_providers.dart' show bookAccountsProvider;
+import '../../features/money/providers/charge_code_providers.dart' show chargeCodesProvider;
 import '../../features/money/providers/credit_providers.dart' show creditProductsProvider;
 import '../../features/money/providers/customer_group_providers.dart' show customerGroupsProvider;
 import '../../features/money/providers/expense_category_providers.dart';
@@ -51,6 +52,7 @@ ProviderBase<AsyncValue<List<Object?>>> masterDataSource(
   MasterDataKind.supplierContactRoles => supplierContactRolesProvider(workspaceId),
   MasterDataKind.customers => billingCustomersProvider(workspaceId),
   MasterDataKind.customerGroups => customerGroupsProvider(workspaceId),
+  MasterDataKind.deliveryCharges => chargeCodesProvider(workspaceId),
   MasterDataKind.bankAccounts => bankAccountsProvider(workspaceId),
   MasterDataKind.chartOfAccounts => bookAccountsProvider, // #4645 every site's accounts
   MasterDataKind.spaceRentalFees => spaceRentalLinesProvider(workspaceId), // #4690, #4720 the rate-card lines
