@@ -68,6 +68,6 @@ const Map<WorkspaceFeature, FeatureManifestEntry> recordsFeatureManifest = {
     tier: FeatureTier.platform,
     requires: WorkspaceFeature.billingCustomers,
     defaultOn: false,
-    since: 1400,
+    since: 1399,
   ),
 };
