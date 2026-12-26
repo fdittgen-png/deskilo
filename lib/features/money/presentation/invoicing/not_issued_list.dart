@@ -36,10 +36,12 @@ import 'invoicing_home.dart';
 import 'invoicing_home_parts.dart';
 
 /// The one step a row offers.
+@visibleForTesting
 enum NotIssuedStep { openCustomer, openBusiness, issue, askApproval, openPlannedExpenses, runAgain }
 
 /// The step that puts [row] right. Who may not change the business ([mayFixBusiness]) issues by hand once its owner has
 /// entered what is missing.
+@visibleForTesting
 NotIssuedStep notIssuedStepOf(NotIssued row, {required bool mayFixBusiness}) {
   if (row.memberId == null) return NotIssuedStep.runAgain;
   if (row.kind == NotIssuedKind.expenseSchedule) return NotIssuedStep.openPlannedExpenses;
@@ -112,6 +114,7 @@ Future<void> showNotIssued(BuildContext context) => showAppDialog<void>(
 );
 
 /// The list: the invoices, then the planned expenses and the failed runs apart.
+@visibleForTesting
 class NotIssuedList extends ConsumerStatefulWidget {
   const NotIssuedList({super.key});
 
