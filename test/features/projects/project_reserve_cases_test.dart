@@ -109,6 +109,17 @@ void main() {
     expect(find.byKey(const PageStorageKey<String>('project-place-offers')), findsOneWidget);
   });
 
+  testWidgets('a repeat files no event by itself and says where its bookings are linked', (tester) async {
+    await pumpDemo(tester, openHub: false);
+    await goTo(tester, openHouseWork);
+    await pressKey(tester, 'project-reserve');
+    containerOf(tester).read(bookingsMadeProvider.notifier).tell(null);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Several bookings were made'), findsOneWidget);
+    await pressKey(tester, 'project-reserve-back');
+    expect(pathOf(tester), '/money/projects/$demoOpenHouseId');
+  });
+
   testWidgets('booking without the project files nothing', (tester) async {
     final journey = await pumpDemo(tester, openHub: false);
     await goTo(tester, openHouseWork);
