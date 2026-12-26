@@ -24,6 +24,11 @@ anchored=$(echo "$files" | grep '^supabase/migrations/')
 if [ -n "$anchored" ]; then
   python3 -I "$HOME/.claude/lane-tools/anchor_check.py" $anchored && echo "sql_check: no patch depends on the line breaks of an old function" || status=1
 fi
+# A pgTAP file that leaves a guard of posted documents switched off makes a check red that only the merge run knows (25 Dec).
+tests=$(echo "$files" | grep '^supabase/tests/database/')
+if [ -n "$tests" ]; then
+  python3 -I "$HOME/.claude/lane-tools/posted_guard_check.py" $tests || status=1
+fi
 # Snapshots, contract digests and migrations must agree before a READY and after every renumbering (21 Dec). Before the
 # first db-preview the snapshots do not exist yet, so a finding is shown and does not change this script's exit code.
 snap=$(python3 -I "$HOME/.claude/lane-tools/snapshot_check.py" $(echo "$files" | grep '^supabase/migrations/') 2>&1) \
