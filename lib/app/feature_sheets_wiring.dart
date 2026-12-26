@@ -62,9 +62,11 @@ import '../features/stock/domain/unit_conversions.dart';
 import '../features/stock/domain/workspace_units.dart';
 import '../features/stock/presentation/credit_goods_places_impl.dart';
 import '../features/stock/presentation/delivery_scan_field.dart' show deliveryCodesFromStock, deliveryScannerFromStock;
+import '../features/stock/presentation/document_code_scanner.dart' show documentCodesFromStock;
 import '../features/stock/presentation/purchase_order_stock_seam_impl.dart';
 import '../features/stock/presentation/stock_event_names.dart';
 import '../features/stock/presentation/stock_item_form_open.dart' show StockItemForms;
+import '../features/stock/presentation/unit_labels_sheet.dart' show unitLabelsFromStock;
 import '../features/stock/providers/stock_providers.dart';
 import '../features/stock/providers/workspace_units_providers.dart' as stock_units;
 import '../features/workspace/domain/setting_place.dart';
@@ -82,6 +84,7 @@ import '../features/workspace/providers/workspace_schema_providers.dart';
 import 'billing_place_tariffs.dart';
 import 'credit_note_switch_on.dart';
 import 'goods_leave_from.dart';
+import 'item_customer_codes.dart';
 import 'received_invoices_wiring.dart';
 import 'shell/start_page_menu.dart';
 import 'stock_expiry_print.dart';
@@ -95,8 +98,11 @@ final List<Override> featureSheetsFromApp = [
   startPageMenuFromApp,
   goodsLeaveFromApp,
   goodsInStockApp,
+  itemCustomerCodesFromApp,
+  documentCodesFromStock,
   deliveryScannerFromStock,
   deliveryCodesFromStock,
+  unitLabelsFromStock,
   storedPlanPictureFromApp,
   receivedInvoicesFromApp, // the originals of the received invoices, for the export of a business
   featureSheetsProvider.overrideWithValue({
@@ -198,7 +204,7 @@ final List<Override> featureSheetsFromApp = [
     final start = [supplied, own, config.inventoryUnit].firstWhere((c) => c != null && codes.contains(c), orElse: () => null);
     final sold = group.saleStart(config.ownSale);
     final sale = [sold, config.inventoryUnit].firstWhere((c) => c != null && codes.contains(c), orElse: () => null);
-    return ItemOrderUnits(units: offered, defaultUnit: start, saleUnit: sale, inventoryUnit: config.inventoryUnit);
+    return ItemOrderUnits(units: offered, defaultUnit: start, saleUnit: sale, inventoryUnit: config.inventoryUnit, packageUnits: [for (final u in config.units) u.unit]);
   }),
   // #4546 — the unit a service is sold in is its own value, kept by the stock's units command (money never imports the stock).
   serviceSaleUnitProvider.overrideWith((ref, key) async => (await ref.watch(stockConfigCommandsProvider).item(key.workspaceId, key.serviceId))?.ownSale?.unit ?? ''),

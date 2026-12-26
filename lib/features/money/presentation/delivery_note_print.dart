@@ -39,12 +39,12 @@ class DeliveryNotePrint {
   /// The answer for goods of which nothing is tracked.
   static Future<DeliveryFacts> _noFacts() async => const DeliveryFacts();
 
-  /// Opens [delivery]'s note: quick view, save or share. [source] is the document's number or reference, [customer]
+  /// Opens [delivery]'s note: quick view, save or share. [goods] are the document's lines, [source] is its number or reference, [customer]
   /// whom the goods went to, [facts] reads which lots and pieces left: a note is not printed without them when they cannot
   /// be read.
   Future<void> show({
     required GoodsDelivery delivery,
-    required List<GoodsLine> goods,
+    required DeliveryNoteLines goods,
     required List<GoodsDelivery> deliveries,
     required String source,
     required ({String name, String address}) customer,
@@ -70,7 +70,7 @@ class DeliveryNotePrint {
     final wordFormats = (date: formats.date, quantity: (ExactQuantity left) => formats.quantity(left.text));
     final data = deliveryNoteReportData(
       delivery,
-      goods: (lines: goods, tracked: deliveredGoodsWords(l10n, wordFormats, left, delivery.id)),
+      goods: (document: goods, tracked: deliveredGoodsWords(l10n, wordFormats, left, delivery.id)),
       deliveries: deliveries,
       heading: (
         source: source,

@@ -17,6 +17,9 @@ begin
       and status = 'active' and (is_admin or is_owner
           or public.member_has_permission(members.id, 'manageReservations'));
   if v_actor.id is null then raise exception 'not an admin of this workspace' using errcode = 'DKN01'; end if;
+  if p_allowed then
+    perform public.require_feature(v_subject.workspace_id, 'levelBooking');
+  end if;
   if v_actor.id = v_subject.id then
     raise exception 'cannot change your own level permission';
   end if;

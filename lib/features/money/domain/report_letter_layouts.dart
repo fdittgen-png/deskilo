@@ -117,7 +117,7 @@ String defaultLetterLayoutXml(String kindId, LetterStrings s,
       <col w="18%" align="right"/>
       <row bold="true"><cell>$description</cell><cell>$colQty</cell><cell>$colUnit</cell><cell>$colTotal</cell></row>
       {% for line in lines %}
-      <row><cell>{% if line.no != nil and line.no != "" %}{{ line.no }} {% endif %}{{ line.label }}{% if line.track_ids != nil and line.track_ids != "" %} ({{ line.track_ids }}){% endif %}${_lineDays(kindId, s)}</cell><cell>{{ line.qty }}</cell><cell>{{ line.unit_price }}${_listPriceBeside(kindId, s)}</cell><cell>{{ line.amount }}</cell></row>
+      <row><cell>{% if line.no != nil and line.no != "" %}{{ line.no }} {% endif %}{{ line.label }}{% if line.track_ids != nil and line.track_ids != "" %} ({{ line.track_ids }}){% endif %}${_lineDays(kindId, s)}</cell><cell>{{ line.qty }}</cell><cell>{{ line.unit_price }}${_listPriceBeside(kindId, s)}</cell><cell>{{ line.amount }}</cell></row>${_orderArticleRow(kindId, s)}
       {% endfor %}
     </table>''';
   const simpleLines = '''
@@ -332,6 +332,15 @@ String _lineDays(String kindId, LetterStrings s) => kindId != 'order'
     : '{% if line.wanted != nil and line.wanted != "" %} · ${_esc(s.wantedBy)} {{ line.wanted }}{% endif %}'
     '{% if line.shipped != nil and line.shipped != "" %} · ${_esc(s.shipsOn)} {{ line.shipped }}{% endif %}';
 
+/// Under the line of an order or a note, in a table of [columns]: the customer's own code for the article. Nothing where it
+/// has none.
+String _yourArticleRow(LetterStrings s, {required int columns}) =>
+    '{% if line.your_article != nil and line.your_article != "" %}'
+    '<row><cell>${_esc(s.yourArticle)} {{ line.your_article }}</cell>${'<cell></cell>' * (columns - 1)}</row>{% endif %}';
+
+/// The customer's own code under a line of an order. Nothing in any other kind that shares the table of lines.
+String _orderArticleRow(String kindId, LetterStrings s) => kindId == 'order' ? _yourArticleRow(s, columns: 4) : '';
+
 /// The two columns of a totals table: the label and its amount.
 const _valueColumns = '''
       <col w="70%"/><col w="30%" align="right"/>''';
@@ -409,7 +418,7 @@ String _deliveryNoteBody(LetterStrings s, String title) =>
     <table>
       <col w="102mm"/><col w="34mm" align="right"/><col w="34mm" align="right"/>
       <row bold="true"><cell>${_esc(s.description)}</cell><cell>${_esc(s.qty)}</cell><cell>${_esc(s.left)}</cell></row>
-      {% for line in lines %}<row><cell>{{ line.label }}</cell><cell>{{ line.qty }}</cell><cell>{{ line.left }}</cell></row>{% if line.tracked != nil and line.tracked != "" %}<row><cell>{{ line.tracked }}</cell><cell></cell><cell></cell></row>{% endif %}{% endfor %}
+      {% for line in lines %}<row><cell>{{ line.label }}</cell><cell>{{ line.qty }}</cell><cell>{{ line.left }}</cell></row>${_yourArticleRow(s, columns: 3)}{% if line.tracked != nil and line.tracked != "" %}<row><cell>{{ line.tracked }}</cell><cell></cell><cell></cell></row>{% endif %}{% endfor %}
     </table>
     <spacer size="6mm"/>
     <text>${_esc(s.regards)}</text>

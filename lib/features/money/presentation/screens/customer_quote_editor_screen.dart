@@ -365,6 +365,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         DocumentComposer(
           key: const ValueKey('quote-composer'),
+          findsCustomerCodes: true,
           workspaceId: workspaceId,
           draft: doc,
           words: DocumentComposerWords(

@@ -15,13 +15,17 @@ typedef _ItemUnitsKey = ({String workspaceId, String itemId, String? supplierId}
 /// #4479 -- what an order line of a stocked item offers: the units it converts from, and the one a new line starts in (the supplier's own
 /// purchase unit for the item, else the item's default purchase unit, else its inventory unit).
 class ItemOrderUnits {
-  const ItemOrderUnits({required this.units, this.defaultUnit, this.saleUnit, this.inventoryUnit});
+  const ItemOrderUnits({required this.units, this.defaultUnit, this.saleUnit, this.inventoryUnit, this.packageUnits = const []});
 
   final List<LineUnit> units;
 
   /// #4516 -- the unit the item is counted in: what a conversion to another unit is stated in.
   final String? inventoryUnit;
   final String? defaultUnit;
+
+  /// The units the item itself is packed in (a box of six): a code can stand on one of these, and on no unit that only the
+  /// business's general conversions reach.
+  final List<String> packageUnits;
 
   /// #4479 -- the unit a line that SELLS the item starts in: its default sale unit, else its inventory unit.
   final String? saleUnit;

@@ -23,6 +23,7 @@ import '../../providers/money_workspace_seam.dart';
 import '../customer_name_text.dart';
 import '../widgets/billing_customer_opener.dart';
 import 'document_buyer.dart';
+import 'list_field_face.dart';
 
 /// The number of entries from which the list is searched rather than read.
 const _searchFrom = 8;
@@ -110,7 +111,7 @@ class DocumentCustomerField extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _FieldFace(
+        ListFieldFace(
           key: ValueKey('$keyPrefix-customer'),
           label: l10n.invoicingColCustomer,
           hint: hint,
@@ -143,36 +144,6 @@ class DocumentCustomerField extends ConsumerWidget {
       ],
     );
   }
-}
-
-/// The closed field: a labelled box that opens the list, by tap or by keyboard.
-class _FieldFace extends StatelessWidget {
-  const _FieldFace({super.key, required this.label, required this.hint, required this.text, required this.onTap});
-
-  final String label;
-  final String hint;
-  final String? text;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    enabled: onTap != null,
-    child: InkWell(
-      // recorder-key-exempt: the field around it carries the key
-      onTap: onTap,
-      child: InputDecorator(
-        isEmpty: text == null,
-        decoration: InputDecoration(
-          labelText: label,
-          hintText: hint,
-          enabled: onTap != null,
-          suffixIcon: const Icon(Icons.arrow_drop_down),
-        ),
-        child: text == null ? null : Text(text!, maxLines: 2, overflow: TextOverflow.ellipsis),
-      ),
-    ),
-  );
 }
 
 /// The answer of the list: an entry, or null for "New customer".

@@ -6912,6 +6912,61 @@
   "@customerCapacitySaveError": {
     "description": "#1916 invoice clauses: customerCapacitySaveError"
   },
+  "customerCodeAdd": "Añadir un código",
+  "customerCodeChange": "Cambiar el código de cliente",
+  "customerCodeFieldCode": "Código",
+  "customerCodeFieldInUse": "En uso",
+  "customerCodeFieldItem": "Artículo",
+  "customerCodeFieldKind": "Tipo de código",
+  "customerCodeFieldPerUnit": "Un código en cada unidad",
+  "customerCodeFieldPreferred": "Código preferido",
+  "customerCodeFieldUnit": "Unidad que lleva el código",
+  "customerCodeGone": "Este código ya no existe.",
+  "customerCodeInUseHelp": "Un código que ya no se usa no encuentra nada y sigue legible.",
+  "customerCodeKindReference": "Número de artículo",
+  "customerCodeKindRfid": "Etiqueta RFID",
+  "customerCodeKindUnknown": "Otro tipo",
+  "customerCodeMatchCustomer": "Código de {customer}",
+  "customerCodeMatchCustomerUnnamed": "Código de este cliente",
+  "customerCodeMatchOwn": "Nuestro propio código",
+  "customerCodeMatchTag": "Etiqueta",
+  "customerCodeNew": "Nuevo código de cliente",
+  "customerCodeNotSaved": "El código no se guardó.",
+  "customerCodePerUnitHelp": "La entrega pide entonces un código por cada unidad. Solo el código preferido puede pedirlo.",
+  "customerCodePerUnitMark": "un código en cada unidad",
+  "customerCodePreferredHelp": "Los pedidos de este cliente lo nombran junto al artículo.",
+  "customerCodePreferredMark": "preferido",
+  "customerCodeReasonCustomer": "Este cliente se archivó o se eliminó y no recibe códigos nuevos.",
+  "customerCodeReasonDuplicate": "Este cliente ya tiene este código, quizá como uno que ya no se usa.",
+  "customerCodeReasonItem": "Este artículo ya no es uno de sus artículos.",
+  "customerCodeReasonLength": "Un código tiene de 1 a 96 caracteres.",
+  "customerCodeReasonNeedsPreferred": "Solo el código preferido puede pedir un código en cada unidad. Active «Código preferido» o desactive esta opción.",
+  "customerCodeReasonPreferredOther": "Otro código ya es el preferido para este artículo y esta unidad. Cambie primero ese.",
+  "customerCodeReasonPreferredTwice": "{code} ya es el código preferido para este artículo y esta unidad. Cambie primero ese.",
+  "customerCodeReasonRfid": "Un código RFID solo tiene las cifras 0 a 9 y las letras A a F, 96 como máximo.",
+  "customerCodeReasonUnit": "El artículo ya no tiene esta unidad.",
+  "customerCodeReasonVariant": "El artículo ya no tiene esta variante.",
+  "customerCodeRequiredCode": "Introduzca el código.",
+  "customerCodeRequiredCustomer": "Elija el cliente.",
+  "customerCodeRequiredItem": "Elija el artículo.",
+  "customerCodeScanAlready": "{article} ya está en la línea {line}. No se cambió nada.",
+  "customerCodeScanCustomerFirst": "Elija primero el cliente.",
+  "customerCodeScanFailed": "No se pudo buscar el código. Inténtelo de nuevo.",
+  "customerCodeScanField": "Escanee o escriba un código",
+  "customerCodeScanNotSold": "{article} no está a la venta.",
+  "customerCodeScanTaken": "{article} · {match}",
+  "customerCodeScanTwo": "{code} corresponde a más de un artículo. Elija cuál:",
+  "customerCodeScanUnknown": "{code} no es un código suyo ni de este cliente.",
+  "customerCodeSearch": "Buscar por nombre o por código del cliente",
+  "customerCodeSearchNone": "No se encontró ningún artículo.",
+  "customerCodeStale": "Alguien cambió este código entretanto. Cierre este formulario y vuelva a abrir el código.",
+  "customerCodesDenied": "Usted no tiene ese derecho sobre los códigos de los clientes.",
+  "customerCodesNoneInUse": "No hay ningún código en uso.",
+  "customerCodesOfItemNone": "Ningún cliente tiene todavía un código propio para este artículo.",
+  "customerCodesOfItemTitle": "Códigos de los clientes",
+  "customerCodesOff": "Los códigos de los clientes están desactivados en esta empresa.",
+  "customerCodesOwnNone": "Este cliente no tiene todavía códigos propios para sus artículos.",
+  "customerCodesOwnTitle": "Códigos propios",
   "customerContactEditTitle": "Editar el contacto",
   "customerContactEmailInvalid": "Introduzca una dirección de correo o déjelo vacío.",
   "customerContactEraseAsk": "¿Borrar a {name}? Su nombre, su correo y su teléfono se quitan de este cliente. Un pedido que lo nombraba conserva su propia copia.",
@@ -12474,6 +12529,10 @@
   "@goodsDeliverChange": {
     "description": "Button in the delivery sheet that opens the day and the place of the delivery"
   },
+  "goodsDeliverChangeDay": "Cambiar el día",
+  "@goodsDeliverChangeDay": {
+    "description": "Button in the delivery sheet that opens the day of the delivery, where the goods lie in one place"
+  },
   "goodsDeliverDayField": "Entregado el",
   "@goodsDeliverDayField": {
     "description": "Date field of the delivery sheet: the day the goods left"
@@ -12575,6 +12634,7 @@
       }
     }
   },
+  "goodsDeliverOwnGoodsHeading": "Nuestros propios lotes y piezas",
   "goodsDeliverPickAt": "{line}: {why}",
   "@goodsDeliverPickAt": {
     "description": "Refusal of a delivery that names the line and what is wrong with it",
@@ -12756,6 +12816,19 @@
   },
   "goodsDeliverToday": "Hoy",
   "goodsDeliverTodayFrom": "Hoy · desde {place}",
+  "goodsDeliverUnitCodeEmpty": "El código {place} está vacío.",
+  "goodsDeliverUnitCodeLong": "El código {place} supera los {max} caracteres.",
+  "goodsDeliverUnitCodeTakeOut": "Quitar {code}",
+  "goodsDeliverUnitCodeTwice": "{code} ya está en esta entrega: cada unidad lleva su propio código.",
+  "goodsDeliverUnitCodes": "Código de cada unidad",
+  "goodsDeliverUnitCodesHeading": "El código del cliente para cada unidad",
+  "goodsDeliverUnitCodesHint": "La tecla Intro toma un código. Una lista pegada da varios.",
+  "goodsDeliverUnitCodesMissing": "{count, plural, one{Falta 1 código: cada unidad lleva el suyo.} other{Faltan {count} códigos: cada unidad lleva el suyo.}}",
+  "goodsDeliverUnitCodesNotAsked": "El cliente ya no quiere códigos en estas unidades. Entregue de nuevo sin ellos.",
+  "goodsDeliverUnitCodesOf": "{named} de {needed}",
+  "goodsDeliverUnitCodesPart": "Una parte de una unidad no lleva código. Introduzca una cantidad de unidades enteras.",
+  "goodsDeliverUnitCodesTooMany": "{count, plural, one{Sobra 1 código. Quite uno o aumente la cantidad.} other{Sobran {count} códigos. Quítelos o aumente la cantidad.}}",
+  "goodsDeliverUnitCodesUnread": "No se pudieron leer los códigos. Introdúzcalos de nuevo.",
   "goodsDeliverWhichLine": "{code} sirve para varias líneas. ¿Para cuál es?",
   "@goodsDeliverWhichLine": {
     "description": "Asked when a scanned code fits several lines of the delivery",
@@ -12852,6 +12925,9 @@
   "@goodsToDeliverTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsUnitCodesCopy": "Copiar todo",
+  "goodsUnitCodesCount": "{count, plural, one{1 código} other{{count} códigos}}",
+  "goodsUnitCodesTitle": "Códigos de las unidades",
   "groupAnnounceOnly": "Solo los admins pueden escribir",
   "@groupAnnounceOnly": {
     "description": "workspace groups: rename, description, admins, info"
@@ -20381,6 +20457,7 @@
   "@orderLineDateSetByOrder": {
     "description": "#5077 a line's date field of a sales order while the order's own date is set: the line takes the order's date and is locked; this says why"
   },
+  "orderLineYourArticle": "Su artículo: {code}",
   "orderMoreAbout": "Más sobre este pedido",
   "orderNoCustomers": "Añada primero un cliente facturado: un pedido se toma de uno de ellos.",
   "orderNoInvoiceYet": "Un pedido confirmado no es una factura: no se debe ni se contabiliza nada hasta facturarlo.",
@@ -27310,6 +27387,7 @@
   "salesAtOnceOrderMissing": "El pedido no se ha creado. {why}",
   "salesAtOncePieces": "Algunos artículos se llevan pieza por pieza: indique las piezas que salen.",
   "salesAtOnceRest": "Queda una parte de los artículos por entregar.",
+  "salesAtOnceUnitCodes": "El cliente quiere un código en cada unidad: introduzca los códigos en la entrega.",
   "salesAtOnceWithVat": "{amount} IVA incl.",
   "salesContributionDelivered": "Entregado: {quantity} a {each} = {total}",
   "salesContributionGaps": "{count, plural, one{Incompleto: falta un coste o un precio en {count} línea.} other{Incompleto: falta un coste o un precio en {count} líneas.}}",
@@ -27553,7 +27631,7 @@
   "searchWordsFunctionCounterReceipts": "tienda, vender, caja registradora",
   "searchWordsFunctionCounterTillSessions": "cuadrar la caja, arqueo, cerrar la caja",
   "searchWordsFunctionCustomRoles": "derechos, quién puede",
-  "searchWordsFunctionCustomerItemCodes": "referencia del cliente, número de artículo del cliente, código de barras del cliente",
+  "searchWordsFunctionCustomerItemCodes": "referencia del cliente, número de artículo del cliente, código de barras del cliente, código del cliente en cada unidad, etiquetas para el cliente",
   "searchWordsFunctionCustomerQuotes": "cotización, estimación",
   "searchWordsFunctionDataTakeOn": "importar, importación, csv, excel, hoja de cálculo, traspaso, migración, cambiar de programa",
   "@searchWordsFunctionDataTakeOn": {
@@ -33352,7 +33430,7 @@
   "@stockReasonUnitDuplicate": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
-  "stockReasonUnitInUse": "Un artículo del proveedor nombra esta unidad: cambie primero ese artículo.",
+  "stockReasonUnitInUse": "Un artículo del proveedor o un código de cliente nombra esta unidad: cámbielo primero.",
   "@stockReasonUnitInUse": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
@@ -37228,6 +37306,8 @@
   "@unitConversionsTitle": {
     "description": "#4479 Settings > Units of measure: the general conversions"
   },
+  "unitLabelsAsText": "{count, plural, one{1 código no cabe en ningún código de barras de esta etiqueta y se imprime como texto: {codes}} other{{count} códigos no caben en ningún código de barras de esta etiqueta y se imprimen como texto: {codes}}}",
+  "unitLabelsSent": "{count, plural, one{1 etiqueta enviada a la impresora.} other{{count} etiquetas enviadas a la impresora.}}",
   "unknownWireInvoiceKind": "Un tipo que esta versión de la aplicación no conoce",
   "unknownWireKindFeatures": "Este tipo también ajusta {count, plural, one{una función} other{{count} funciones}} que esta versión de la aplicación no conoce. Actualice la aplicación para elegirlo.",
   "unknownWireReadOnly": "Esta versión de la aplicación no sabe qué es este registro: puede leerse, no modificarse. Actualice la aplicación para trabajar con él.",

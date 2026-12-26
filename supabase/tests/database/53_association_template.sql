@@ -132,6 +132,9 @@ select is(
   (select count(*) from generate_series(0, 1) y
      cross join lateral public.public_holidays('FR', extract(year from now() at time zone 'Europe/Paris')::int + y) h),
   'the template brings the public holidays of this year and of the next');
+reset role;
+update public.workspaces set feature_flags = coalesce(feature_flags, '{}') || '{"publicHolidays": true}' where id = pg_temp.ws();
+select pg_temp.act_as('owner');
 do $years$ begin perform public.generate_closure_days(pg_temp.ws(), 'FR', y, true) from generate_series(2026, 2027) y; end $years$;
 
 -- ── what the template configures ─────────────────────────────────────

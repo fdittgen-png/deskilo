@@ -28,7 +28,7 @@ void main() {
 
   Map<String, Object?> note(GoodsDelivery d) => deliveryNoteReportData(
     d,
-    goods: (lines: goods, tracked: const {}),
+    goods: (document: (lines: goods, customerCodes: const {}), tracked: const {}),
     deliveries: [first, second],
     heading: (
       source: 'F-2026-0042',

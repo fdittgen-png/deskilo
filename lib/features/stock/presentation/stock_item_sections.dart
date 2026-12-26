@@ -5,6 +5,7 @@
 // spacing tokens only, so the page reads the same in light and dark and at every width.
 import 'package:flutter/material.dart';
 
+import '../../../core/help/help_dot.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/kit_card.dart';
@@ -16,6 +17,7 @@ class StockItemSection extends StatelessWidget {
     required this.title,
     required this.lines,
     this.actions = const [],
+    this.helpAnchor,
   });
 
   final String title;
@@ -24,6 +26,9 @@ class StockItemSection extends StatelessWidget {
   final List<Widget> lines;
   final List<Widget> actions;
 
+  /// The section of the guide the help symbol beside the title opens; null: no symbol.
+  final String? helpAnchor;
+
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: AppSpacing.md),
@@ -31,7 +36,10 @@ class StockItemSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          KitLabel(title),
+          if (helpAnchor case final anchor?)
+            Row(children: [Expanded(child: KitLabel(title)), HelpDot(title, anchor: anchor)])
+          else
+            KitLabel(title),
           const FormGap.small(),
           ...lines,
           if (actions.isNotEmpty) ...[

@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4561 — why a delivery of goods was refused, read by the code the server raises (deliver_goods_v1, 1068).
+import 'dart:convert' show jsonDecode;
+
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+
 import '../../../core/codes/dk_code.dart';
 import 'delivery_picks.dart' show PickProblem, pickProblemsOfServer;
 
@@ -80,6 +84,49 @@ final _reason = RegExp(r'"reason":\s*"([a-z_]+)"');
   final line = _line.firstMatch(details ?? '')?.group(1);
   if (line == null) return null;
   return (lineId: line, pick: int.parse(_pick.firstMatch(details!)?.group(1) ?? '1'), problem: pickProblemsOfServer[pickRefusalReason(details)]);
+}
+
+/// Why the server refused a code of a unit.
+enum UnitCodeRefusal {
+  /// The line asks for no codes.
+  notAsked('unit_codes_not_asked'),
+
+  /// What was sent is no list of texts.
+  malformed('unit_codes_malformed'),
+
+  /// The quantity ends within a unit.
+  notWhole('unit_codes_not_whole'),
+
+  /// Not as many codes as units.
+  count('unit_codes_count'),
+  empty('unit_code_empty'),
+  tooLong('unit_code_too_long'),
+  twice('unit_code_twice');
+
+  const UnitCodeRefusal(this.wire);
+
+  /// The server's word.
+  final String wire;
+}
+
+/// A refused code of a unit: its line, its [place] in the list counted from one, and what the server says of it.
+typedef RefusedUnitCode = ({UnitCodeRefusal reason, String lineId, int place, String code, int named, int needed});
+
+/// The code of a unit that [details] of a refused pick are about; null when they are about something else.
+RefusedUnitCode? refusedUnitCode(String? details) {
+  final reason = UnitCodeRefusal.values.where((r) => r.wire == pickRefusalReason(details)).firstOrNull;
+  if (reason == null) return null;
+  // a code is any text, quotes and backslashes too, so the facts are read as what they are
+  final facts = JsonReader.of(jsonDecode(details!), context: 'refused code of a unit');
+  int number(String text) => num.tryParse(text)?.toInt() ?? 0;
+  return (
+    reason: reason,
+    lineId: facts.stringOr('line_id'),
+    place: facts.intOrNull('pick') ?? 1,
+    code: facts.stringOr('code'),
+    named: number(facts.stringOr('named')),
+    needed: number(facts.stringOr('needed')),
+  );
 }
 
 final _line = RegExp(r'"line_id":\s*"([^"]+)"');

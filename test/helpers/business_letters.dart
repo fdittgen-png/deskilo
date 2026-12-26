@@ -84,7 +84,10 @@ final businessLetters = <String, BusinessLetter>{
           id: 'd1', deliveredAt: DateTime(2026, 11, 20), lines: {'l1': ExactQuantity.parse('12')});
       return DeliveryNotePrint(context, ref).show(
         delivery: delivery,
-        goods: [(lineId: 'l1', label: 'Tablier en lin', quantity: ExactQuantity.parse('20'))],
+        goods: (
+          lines: [(lineId: 'l1', label: 'Tablier en lin', quantity: ExactQuantity.parse('20'))],
+          customerCodes: const {},
+        ),
         deliveries: [delivery],
         source: 'BC-0001',
         customer: (name: 'Atelier Lumi', address: '3 rue des Arts'),

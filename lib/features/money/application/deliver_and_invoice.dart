@@ -51,11 +51,12 @@ base class AtOnceStopped extends AtOnceAnswer {
   final bool rest;
 }
 
-/// The run stopped before the delivery of [order]: a line left is kept piece by piece, and a person names its pieces in the
-/// delivery sheet. Nothing was sent.
+/// The run stopped before the delivery of [order]: a line left is kept piece by piece, or the customer wants a code of its own
+/// on each unit ([unitCodes]), and a person names them in the delivery sheet. Nothing was sent.
 final class AtOnceNamesPieces extends AtOnceStopped {
-  AtOnceNamesPieces(this.order) : super(order.id, AtOnceStep.deliver);
+  AtOnceNamesPieces(this.order, {this.unitCodes = false}) : super(order.id, AtOnceStep.deliver);
   final CustomerOrder order;
+  final bool unitCodes;
 }
 
 /// The order and the delivery stand, and the invoice would not be the one that was said: it is checked by a person first.
@@ -161,6 +162,7 @@ class DeliverAndInvoice {
       );
       if (read is! CommandDone<DeliveryFacts>) return _stopped(read);
       if (read.value.needsPieces(left.keys)) return AtOnceNamesPieces(order);
+      if (read.value.needsUnitCodes(left.keys)) return AtOnceNamesPieces(order, unitCodes: true);
       final made = await runCommand(
         () => sentRequests.send(
           _deliveryRequest,

@@ -366,6 +366,11 @@ String? _featureText(AppLocalizations l10n, Object error, {required bool filming
       : FeatureRefusals.wordsFor(l10n, code, serverErrorDetails(error), filming: filming);
 }
 
+/// The sentence for [error] when it was refused because a function is switched off, else null: for a page that words its
+/// other refusals itself.
+String? functionOffText(AppLocalizations l10n, Object error) =>
+    serverErrorCode(error) == DkCode.dkg01 ? knownRefusalText(l10n, error) : null;
+
 /// The way out of a refusal, worded by the feature that owns its code, or null.
 RefusalAction? refusalLinkOf(AppLocalizations l10n, Object error) {
   final code = serverErrorCode(error);

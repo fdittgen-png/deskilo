@@ -18,12 +18,13 @@ import '../../demo_table.dart';
 import '../demo_document_handover.dart' show demoAddressJson;
 import '../demo_money.dart';
 import '../demo_order_delivery.dart';
-import '../demo_orders_domain.dart' show DocumentHandover, HandoverAddress, OrderDelivery;
+import '../demo_orders_domain.dart' show CustomerItemCode, DocumentHandover, HandoverAddress, OrderDelivery;
 import '../demo_stock_ledger.dart' show DemoPromisedLine;
 import '../fake_customer_orders.dart' show DemoOrderLines, DemoOrderedLines;
 import 'demo_deliveries_domain.dart';
 import 'demo_delivery_store.dart';
 import 'demo_frozen_terms.dart' show DemoNamedTerms;
+import 'demo_unit_codes.dart';
 
 class DemoGoodsDelivery implements GoodsDeliveryPort {
   DemoGoodsDelivery(this._money, this._goods, this._now);
@@ -36,6 +37,15 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
 
   /// What left on each line of a document, by the document.
   final Map<String, Map<String, List<DeliveredGoods>>> _left = {};
+
+  /// The customer's codes on the units delivered.
+  final _unitCodes = DemoUnitCodes();
+
+  /// Whom an order is for; null for an order this Demo does not hold.
+  String? Function(String workspaceId, String orderId) orderCustomer = (_, _) => null;
+
+  /// The code a customer has for the article of a line; it says whether each unit bears one too. Unset, nobody has any.
+  CustomerItemCode? Function(String customerId, DemoDeliveryLine line) customerCode = (_, _) => null;
 
   /// The stock the deliveries take from; unset, nothing is followed and goods leave the main store.
   DemoDeliveryStore? store;
@@ -141,16 +151,19 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
         if (quantities.isEmpty || quantities.containsKey(l.label))
           l.lineId: switch (quantities[l.label]) { final part? => ExactQuantity.parse(part), null => l.quantity },
     };
+    // what the seed delivers left before the customer asked for a code on each unit
     return _deliverOrder(workspaceId, orderId, sent, requestId: requestId, at: at);
   }
 
+  /// Delivers [lines] of an order, as [extras] names them; without extras it is the seed that delivers, before the customer
+  /// asked for a code on each unit.
   Future<DeliveryMade> _deliverOrder(
     String workspaceId,
     String orderId,
     Map<String, ExactQuantity> lines, {
     required String requestId,
     required DateTime at,
-    DeliveryExtras extras = const DeliveryExtras(),
+    DeliveryExtras? extras,
   }) async {
     // a request said again delivers nothing twice: a switch of persona seeds the same business a second time
     if (_requests[requestId] case final made?) return DeliveryMade(deliveryId: made.deliveryId, replayed: true);
@@ -169,13 +182,18 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
         sold.add((itemId: item, quantity: out));
       }
     }
+    final asked = extras == null
+        ? const <String, UnitCodesAsked>{}
+        : _unitCodesAsked(workspaceId, GoodsDeliverySource.order, orderId);
+    final named = extras ?? const DeliveryExtras();
+    final codes = DemoUnitCodes.check(lines, named.unitCodes, asked);
     final id = 'demo-delivery-${_made.length + 1}';
     if (sold.isNotEmpty) {
       await _take(
         workspaceId,
         (id: id, source: GoodsDeliverySource.order, sourceId: orderId),
         lines,
-        extras,
+        named,
         causes: {'goods_delivery': id},
         otherwise: (goods) => goods.sellOnDelivery(id, sold),
       );
@@ -185,11 +203,12 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
       delivery: GoodsDelivery(
         id: id,
         deliveredAt: at,
-        deliveredOn: extras.day ?? DateTime(at.year, at.month, at.day),
+        deliveredOn: named.day ?? DateTime(at.year, at.month, at.day),
         lines: Map.of(lines),
         handover: _went(workspaceId, orderId, lines.keys),
       ),
     ));
+    _unitCodes.keep(orderId, id, named.day ?? DateTime(at.year, at.month, at.day), codes);
     onDelivered(orderId, id, at);
     return _requests[requestId] = DeliveryMade(deliveryId: id, replayed: false);
   }
@@ -230,6 +249,7 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
         sold.add((n: _lineNumber(invoice, key), itemId: item.itemId, quantity: out));
       }
     }
+    final codes = DemoUnitCodes.check(lines, extras.unitCodes, _unitCodesAsked(workspaceId, source, sourceId));
     final id = 'demo-delivery-${_made.length + 1}';
     if (sold.isNotEmpty) {
       await _take(
@@ -251,6 +271,7 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
         handover: _went(workspaceId, sourceId, lines.keys),
       ),
     ));
+    _unitCodes.keep(sourceId, id, extras.day ?? _today, codes);
     return _requests[requestId] = DeliveryMade(deliveryId: id, replayed: false);
   }
 
@@ -296,6 +317,24 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     ];
   }
 
+  /// The lines of a document whose units bear the customer's codes, as the customer's code for the line says it today:
+  /// counted in the unit that code is on, else in the item's own.
+  Map<String, UnitCodesAsked> _unitCodesAsked(String workspaceId, GoodsDeliverySource source, String sourceId) {
+    final customer = source == GoodsDeliverySource.order
+        ? orderCustomer(workspaceId, sourceId)
+        : _money.invoices.where((i) => i.id == sourceId).firstOrNull?.memberId;
+    if (customer == null) return const {};
+    final one = ExactQuantity.parse('1');
+    return {
+      for (final l in _stockLines(workspaceId, source, sourceId))
+        if (customerCode(customer, l) case CustomerItemCode(perUnit: true, :final unit, :final article))
+          l.lineId: UnitCodesAsked(
+            codesPerUnit: unit != null ? one : _goods()?.inInventoryUnit(l.itemId, l.unit, one) ?? one,
+            unit: unit ?? article.unit ?? '',
+          ),
+    };
+  }
+
   /// Lets the goods of [lines] leave on the delivery [made] from its document and keeps what left; [otherwise] sells them
   /// where no stock follows them.
   Future<void> _take(
@@ -327,8 +366,17 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     final (today, since) = (_today, _sinceOf(workspaceId, source, sourceId));
     final delivered = _left[sourceId] ?? const <String, List<DeliveredGoods>>{};
     final lines = _stockLines(workspaceId, source, sourceId);
-    return await store?.facts(lines, today: today, since: since, delivered: delivered) ??
-        DeliveryFacts(today: today, since: since);
+    final read = await store?.facts(lines, today: today, since: since, delivered: delivered);
+    return DeliveryFacts(
+      today: today,
+      since: since,
+      salePlace: read?.salePlace,
+      places: read?.places ?? const [],
+      lines: read?.lines ?? const {},
+      delivered: read?.delivered ?? const {},
+      unitCodes: _unitCodesAsked(workspaceId, source, sourceId),
+      deliveredUnitCodes: _unitCodes.of(sourceId),
+    );
   }
 
   @override

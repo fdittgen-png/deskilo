@@ -152,7 +152,12 @@ String? ean13Of(String gtin) {
 
 /// One label as it prints: every word and amount already in the reader's language and the business's currency.
 class PrintedLabel {
-  const PrintedLabel({required this.name, this.price = '', this.unitPrice = '', this.barcode});
+  const PrintedLabel({required this.name, this.price = '', this.unitPrice = '', this.text = '', this.barcode});
+
+  /// The label of one unit of a delivery: the item's [name] and the customer's [code], as a barcode where [format] holds it,
+  /// else as text. It bears no price.
+  factory PrintedLabel.ofUnit(LabelFormat format, {required String name, required String code}) =>
+      holdsCode128(format, code) ? PrintedLabel(name: name, barcode: LabelBarcode.code128(code)) : PrintedLabel(name: name, text: code);
 
   final String name;
 
@@ -161,8 +166,33 @@ class PrintedLabel {
 
   /// The price per stock unit, for instance `3,32 € / l`; empty when the format or the item has none.
   final String unitPrice;
+
+  /// A code no barcode on this label holds; empty when there is none.
+  final String text;
   final LabelBarcode? barcode;
 }
+
+/// Whether a label of [format] holds [code] as a readable Code 128: printable ASCII alone, and short enough that the bars
+/// keep a width a scanner reads (0.19 mm on a sheet). A roll of either width prints 192 modules, and its printer prints
+/// nothing at all for a longer one.
+@visibleForTesting
+bool holdsCode128(LabelFormat format, String code) {
+  if (!RegExp(r'^[\x20-\x7e]+$').hasMatch(code)) return false;
+  final modules = 11 * code.length + 35;
+  if (format.medium == LabelMedium.thermalRoll) return modules <= 192;
+  return modules * 0.19 <= _barcodeWidthOf(format, format.widthMm * PdfPageFormat.mm) / PdfPageFormat.mm;
+}
+
+/// The width of a sheet label's barcode, in points, on a label [w] points wide.
+double _barcodeWidthOf(LabelFormat format, double w) => w - 10 - (_isSmall(format) ? 20 : 30);
+
+/// Whether a sheet label is low, so that its words are set smaller.
+bool _isSmall(LabelFormat format) => format.heightMm < 36;
+
+/// [text] in lines short enough for a sheet label: a code without spaces would not wrap by itself.
+String _wrapped(String text) => [
+  for (var at = 0; at < text.length; at += 30) text.substring(at, at + 30 < text.length ? at + 30 : text.length),
+].join('\n');
 
 /// The labels of [labels] on A4 pages in [format]'s grid: [LabelFormat.perPage] to a page, as many pages as needed.
 Future<Uint8List> buildShelfLabelsPdf({
@@ -202,7 +232,7 @@ Future<Uint8List> buildShelfLabelsPdf({
 
 /// One label of a sheet, [w] by [h] points, in its hairline frame (the cut line).
 pw.Widget _shelfLabel(LabelFormat format, PrintedLabel l, double w, double h) {
-  final small = format.heightMm < 36;
+  final small = _isSmall(format);
   return pw.Container(
     width: w,
     height: h,
@@ -234,11 +264,12 @@ pw.Widget _shelfLabel(LabelFormat format, PrintedLabel l, double w, double h) {
               ),
           ],
         ),
+        if (l.text.isNotEmpty) PdfText(_wrapped(l.text), style: pw.TextStyle(fontSize: small ? 8 : 9)),
         if (format.prints(LabelField.barcode) && l.barcode != null)
           pw.BarcodeWidget(
             barcode: l.barcode!.symbology == LabelSymbology.ean13 ? pw.Barcode.ean13() : pw.Barcode.code128(),
             data: l.barcode!.data,
-            width: w - 10 - (small ? 20 : 30),
+            width: _barcodeWidthOf(format, w),
             height: (small ? 8 : 10) * PdfPageFormat.mm,
             textStyle: const pw.TextStyle(fontSize: 6),
           ),

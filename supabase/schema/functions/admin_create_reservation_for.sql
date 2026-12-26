@@ -23,6 +23,10 @@ begin
     select 1 from public.members
     where id = p_subject_member_id and workspace_id = p_workspace_id and status = 'active'
   ) then raise exception 'unknown subject member' using errcode = 'DKN04'; end if;
+  if p_level_id is null and p_subject_member_id <> v_actor.id
+     and p_subject_member_id::text is distinct from current_setting('deskilo.guest_pass_booking', true) then
+    perform public.require_feature(p_workspace_id, 'bookForOthers');
+  end if;
   if (p_seat_id is null) = (p_level_id is null) then
     raise exception 'exactly one of seat or level required' using errcode = 'DKK41';
   end if;
