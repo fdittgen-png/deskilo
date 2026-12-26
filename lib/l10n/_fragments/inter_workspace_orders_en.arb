@@ -1,0 +1,52 @@
+{
+  "@@locale": "en",
+  "featureInterWorkspaceOrdersTitle": "Orders with linked businesses",
+  "@featureInterWorkspaceOrdersTitle": {
+    "description": "the name of the feature switch interWorkspaceOrders"
+  },
+  "featureInterWorkspaceOrdersDesc": "Send a quote or an order to a business you are linked with. It accepts, and its own order is made from yours: nothing is typed twice. Both businesses switch this on.",
+  "@featureInterWorkspaceOrdersDesc": {
+    "description": "what the feature switch interWorkspaceOrders does, on the features page"
+  },
+  "searchWordsFunctionInterWorkspaceOrders": "linked business, partner order, supplier, customer, quote accepted, shared order",
+  "@searchWordsFunctionInterWorkspaceOrders": {
+    "description": "the words the search finds the function interWorkspaceOrders by"
+  },
+  "linkedOrderRefusedNoLink": "The two businesses are no longer linked both ways. Link them again, then send the proposal once more.",
+  "@linkedOrderRefusedNoLink": {
+    "description": "why a proposal to a linked business, or the answer to one, was refused"
+  },
+  "linkedOrderRefusedCopy": "A copy of a business exchanges no orders with a live one.",
+  "@linkedOrderRefusedCopy": {
+    "description": "why a proposal to a linked business, or the answer to one, was refused"
+  },
+  "linkedOrderRefusedFeature": "Orders with linked businesses are not switched on at both businesses, with the orders they need.",
+  "@linkedOrderRefusedFeature": {
+    "description": "why a proposal to a linked business, or the answer to one, was refused"
+  },
+  "linkedOrderRefusedLinePrice": "Line {line} has no price in whole cents that gives its total. Change its price or quantity, then propose it again.",
+  "@linkedOrderRefusedLinePrice": {
+    "description": "why a proposal to a linked business, or the answer to one, was refused",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedOrderRefusedCurrency": "The two businesses do not use the same currency.",
+  "@linkedOrderRefusedCurrency": {
+    "description": "why a proposal to a linked business, or the answer to one, was refused"
+  },
+  "linkedOrderRefusedDocument": "The lines of this document cannot be handed over as they are.",
+  "@linkedOrderRefusedDocument": {
+    "description": "why a proposal to a linked business, or the answer to one, was refused"
+  },
+  "linkedOrderRefusedStale": "This was changed since you opened it. Open it again and look at the current version.",
+  "@linkedOrderRefusedStale": {
+    "description": "why a proposal to a linked business, or the answer to one, was refused"
+  },
+  "linkedOrderRefusedAnswered": "This proposal was already answered.",
+  "@linkedOrderRefusedAnswered": {
+    "description": "why a proposal to a linked business, or the answer to one, was refused"
+  }
+}

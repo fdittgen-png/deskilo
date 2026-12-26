@@ -20679,6 +20679,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Aus: nichts Neues beginnt. Dieser Server konnte nicht bestätigen, dass Offenes weiter bearbeitet werden kann; verlassen Sie sich nicht darauf.';
 
   @override
+  String get featureInterWorkspaceOrdersDesc =>
+      'Senden Sie ein Angebot oder eine Bestellung an einen verbundenen Betrieb. Er nimmt an, und seine eigene Bestellung entsteht aus Ihrer: nichts wird zweimal eingegeben. Beide Betriebe schalten das ein.';
+
+  @override
+  String get featureInterWorkspaceOrdersTitle =>
+      'Bestellungen mit verbundenen Betrieben';
+
+  @override
   String get featureInvoiceAddressWindow => 'Adressfenster';
 
   @override
@@ -31796,6 +31804,39 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get linkedInvoicesTitle => 'Rechnungen verbundener Betriebe';
+
+  @override
+  String get linkedOrderRefusedAnswered =>
+      'Dieser Vorschlag wurde bereits beantwortet.';
+
+  @override
+  String get linkedOrderRefusedCopy =>
+      'Die Kopie eines Betriebs tauscht keine Bestellungen mit einem echten Betrieb aus.';
+
+  @override
+  String get linkedOrderRefusedCurrency =>
+      'Die beiden Betriebe verwenden nicht dieselbe Währung.';
+
+  @override
+  String get linkedOrderRefusedDocument =>
+      'Die Positionen dieses Dokuments lassen sich so nicht übergeben.';
+
+  @override
+  String get linkedOrderRefusedFeature =>
+      'Bestellungen mit verbundenen Betrieben sind nicht in beiden Betrieben samt den nötigen Bestellungen eingeschaltet.';
+
+  @override
+  String linkedOrderRefusedLinePrice(String line) {
+    return 'Position $line hat keinen Preis in ganzen Cent, der ihre Summe ergibt. Ändern Sie Preis oder Menge und schlagen Sie sie erneut vor.';
+  }
+
+  @override
+  String get linkedOrderRefusedNoLink =>
+      'Die beiden Betriebe sind nicht mehr gegenseitig verbunden. Verbinden Sie sie wieder und senden Sie den Vorschlag erneut.';
+
+  @override
+  String get linkedOrderRefusedStale =>
+      'Das wurde geändert, seit Sie es geöffnet haben. Öffnen Sie es erneut und sehen Sie die aktuelle Fassung an.';
 
   @override
   String get linkedRentalsNoCharge => 'noch keine Kosten';
@@ -51087,6 +51128,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get searchWordsFunctionEmployees =>
       'mitarbeiter, personal, gehalt, arbeitsvertrag';
+
+  @override
+  String get searchWordsFunctionInterWorkspaceOrders =>
+      'verbundener Betrieb, Partnerbestellung, Lieferant, Kunde, Angebot angenommen, gemeinsame Bestellung';
 
   @override
   String get searchWordsFunctionInvoiceCreditNotes =>

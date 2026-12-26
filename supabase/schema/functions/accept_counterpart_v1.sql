@@ -13,6 +13,10 @@ declare
   v_made uuid;
   v_kind text;
 begin
+  if auth.uid() is null then raise exception 'a proposal is answered by whoever writes such orders' using errcode = 'DKN01'; end if;
+  if public.mcp_is_delegated() then
+    raise exception 'a proposal is answered in the app by whoever writes such orders' using errcode = 'DKN01';
+  end if;
   v_got := public.interworkspace_received(p_workspace_id, p_id);
   v_row := v_got.found_order;
   v_kind := case when v_row.origin = 'purchase_order' then 'sales_order' else 'purchase_order' end;
@@ -26,7 +30,7 @@ begin
     raise exception 'the link of the proposal has ended' using errcode = 'DKQ18', detail = 'no_link';
   end if;
   -- the customer and the supplier are those of the row's own two links, never of another link of the same businesses
-  v_pair := public.interworkspace_pair(v_row.workspace_id, v_row.buyer_workspace_id, v_row.origin = 'quote',
+  select * into v_pair from public.interworkspace_pair(v_row.workspace_id, v_row.buyer_workspace_id, v_row.origin = 'quote',
     (select l.member_id from public.billing_party_links l where l.id = v_row.billing_link_id),
     (select l.supplier_id from public.party_links l where l.id = v_row.party_link_id));
   if v_pair.billing_link_id <> v_row.billing_link_id or v_pair.party_link_id <> v_row.party_link_id then

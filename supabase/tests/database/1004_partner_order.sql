@@ -153,11 +153,11 @@ select is(pg_temp.as_user(5, format('select public.counterparts_v1(%L)::text', p
 select is(pg_temp.as_user(2, format('select public.counterparts_v1(%L)::text', pg_temp.u(102)), true), 'ERR DKN01', 'an assistant reads none');
 select is(pg_temp.as_user(2, 'select count(*)::text from public.interworkspace_orders'), 'ERR 42501', 'the table itself is not read');
 select is(pg_temp.accept(3, 102, (select id from t where k = 'q'), 1), 'ERR 42501', 'a person without the right to purchase accepts nothing');
-select is(pg_temp.accept(2, 102, (select id from t where k = 'q'), 1, true), 'ERR 42501', 'nor does an assistant');
+select is(pg_temp.accept(2, 102, (select id from t where k = 'q'), 1, true), 'ERR DKN01', 'nor does an assistant');
 select is(pg_temp.accept(5, 103, (select id from t where k = 'q'), 1), 'ERR DKQ01', 'a third business does not find the proposal');
 select is(pg_temp.accept(1, 101, (select id from t where k = 'q'), 1), 'ERR DKQ01', 'and the seller does not accept its own');
 select is(pg_temp.refuse(2, 102, (select id from t where k = 'q'), 1, '  '), 'ERR DKQ06 reason', 'asking for a change needs a reason');
-select is(pg_temp.refuse(2, 102, (select id from t where k = 'q'), 1, 'A bit less, please', true), 'ERR 42501', 'an assistant asks for none');
+select is(pg_temp.refuse(2, 102, (select id from t where k = 'q'), 1, 'A bit less, please', true), 'ERR DKN01', 'an assistant asks for none');
 select is(pg_temp.refuse(2, 102, (select id from t where k = 'q'), 1, 'A bit less, please')::jsonb ->> 'state', 'refused', 'the buyer asks for a change');
 select is(pg_temp.reads(1, 101, (select id from t where k = 'q')) ->> 'reason', 'A bit less, please', 'the seller reads the note');
 select is((select q.status || (select count(*) from public.customer_quote_decisions d where d.quote_id = q.id) from public.customer_quotes q where q.id = (select id from t where k = 'q')),

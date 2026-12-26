@@ -44,7 +44,7 @@ begin
      where l.workspace_id = p_workspace_id and l.supplier_id = v_purchase.supplier_id and l.state = 'confirmed'
      order by exists (select 1 from public.billing_party_links b where b.workspace_id = l.target_workspace_id and b.target_workspace_id = l.workspace_id
                          and b.state = 'confirmed') desc, l.id limit 1;
-    v_pair := public.interworkspace_pair(v_partner, p_workspace_id, false, null, v_purchase.supplier_id);
+    select * into v_pair from public.interworkspace_pair(v_partner, p_workspace_id, false, null, v_purchase.supplier_id);
     perform 1 from public.interworkspace_orders o where o.purchase_order_id = p_document_id order by o.id for update;
     select * into v_purchase from public.purchase_orders o where o.id = p_document_id for update;
     if v_purchase.state <> 'sent' or v_purchase.revision is distinct from p_revision then
@@ -56,7 +56,7 @@ begin
      where l.workspace_id = p_workspace_id and l.member_id = v_customer and l.state = 'confirmed'
      order by exists (select 1 from public.party_links b where b.workspace_id = l.target_workspace_id and b.target_workspace_id = l.workspace_id
                          and b.subject_kind = 'supplier' and b.state = 'confirmed') desc, l.id limit 1;
-    v_pair := public.interworkspace_pair(p_workspace_id, v_partner, p_kind = 'quote', v_customer);
+    select * into v_pair from public.interworkspace_pair(p_workspace_id, v_partner, p_kind = 'quote', v_customer);
     perform 1 from public.interworkspace_orders o where p_document_id = case p_kind when 'quote' then o.quote_id else o.sales_order_id end
      order by o.id for update;
     if p_kind = 'quote' then

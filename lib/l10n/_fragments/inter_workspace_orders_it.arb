@@ -1,0 +1,14 @@
+{
+  "@@locale": "it",
+  "featureInterWorkspaceOrdersTitle": "Ordini con aziende collegate",
+  "featureInterWorkspaceOrdersDesc": "Si invia un preventivo o un ordine a un’azienda collegata. L’azienda accetta e il suo ordine nasce da quello ricevuto: nulla si scrive due volte. Entrambe le aziende attivano questa funzione.",
+  "searchWordsFunctionInterWorkspaceOrders": "azienda collegata, ordine partner, fornitore, cliente, preventivo accettato, ordine condiviso",
+  "linkedOrderRefusedNoLink": "Le due aziende non sono più collegate in entrambe le direzioni. Occorre collegarle di nuovo e inviare ancora la proposta.",
+  "linkedOrderRefusedCopy": "La copia di un’azienda non scambia ordini con un’azienda reale.",
+  "linkedOrderRefusedFeature": "Gli ordini con aziende collegate non sono attivi in entrambe le aziende con gli ordini necessari.",
+  "linkedOrderRefusedLinePrice": "La riga {line} non ha un prezzo in centesimi interi che dia il suo totale. Occorre cambiare il prezzo o la quantità e proporla di nuovo.",
+  "linkedOrderRefusedCurrency": "Le due aziende non usano la stessa valuta.",
+  "linkedOrderRefusedDocument": "Le righe di questo documento non si possono trasmettere così come sono.",
+  "linkedOrderRefusedStale": "Il documento è cambiato da quando è stato aperto. Occorre riaprirlo e guardare la versione attuale.",
+  "linkedOrderRefusedAnswered": "Questa proposta ha già ricevuto una risposta."
+}

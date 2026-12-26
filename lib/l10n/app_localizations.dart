@@ -31726,6 +31726,18 @@ abstract class AppLocalizations {
   /// **'Off: nothing new starts. This server could not confirm that what is already open stays answerable, so do not count on it.'**
   String get featureIntakeUnconfirmedNote;
 
+  /// what the feature switch interWorkspaceOrders does, on the features page
+  ///
+  /// In en, this message translates to:
+  /// **'Send a quote or an order to a business you are linked with. It accepts, and its own order is made from yours: nothing is typed twice. Both businesses switch this on.'**
+  String get featureInterWorkspaceOrdersDesc;
+
+  /// the name of the feature switch interWorkspaceOrders
+  ///
+  /// In en, this message translates to:
+  /// **'Orders with linked businesses'**
+  String get featureInterWorkspaceOrdersTitle;
+
   /// Features screen name for the #869 window-envelope address placement flag
   ///
   /// In en, this message translates to:
@@ -48507,6 +48519,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invoices from linked businesses'**
   String get linkedInvoicesTitle;
+
+  /// why a proposal to a linked business, or the answer to one, was refused
+  ///
+  /// In en, this message translates to:
+  /// **'This proposal was already answered.'**
+  String get linkedOrderRefusedAnswered;
+
+  /// why a proposal to a linked business, or the answer to one, was refused
+  ///
+  /// In en, this message translates to:
+  /// **'A copy of a business exchanges no orders with a live one.'**
+  String get linkedOrderRefusedCopy;
+
+  /// why a proposal to a linked business, or the answer to one, was refused
+  ///
+  /// In en, this message translates to:
+  /// **'The two businesses do not use the same currency.'**
+  String get linkedOrderRefusedCurrency;
+
+  /// why a proposal to a linked business, or the answer to one, was refused
+  ///
+  /// In en, this message translates to:
+  /// **'The lines of this document cannot be handed over as they are.'**
+  String get linkedOrderRefusedDocument;
+
+  /// why a proposal to a linked business, or the answer to one, was refused
+  ///
+  /// In en, this message translates to:
+  /// **'Orders with linked businesses are not switched on at both businesses, with the orders they need.'**
+  String get linkedOrderRefusedFeature;
+
+  /// why a proposal to a linked business, or the answer to one, was refused
+  ///
+  /// In en, this message translates to:
+  /// **'Line {line} has no price in whole cents that gives its total. Change its price or quantity, then propose it again.'**
+  String linkedOrderRefusedLinePrice(String line);
+
+  /// why a proposal to a linked business, or the answer to one, was refused
+  ///
+  /// In en, this message translates to:
+  /// **'The two businesses are no longer linked both ways. Link them again, then send the proposal once more.'**
+  String get linkedOrderRefusedNoLink;
+
+  /// why a proposal to a linked business, or the answer to one, was refused
+  ///
+  /// In en, this message translates to:
+  /// **'This was changed since you opened it. Open it again and look at the current version.'**
+  String get linkedOrderRefusedStale;
 
   /// Stands where the charge of a rental would be while there is none.
   ///
@@ -77890,6 +77950,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'staff, salary, wages, payroll, work contract'**
   String get searchWordsFunctionEmployees;
+
+  /// the words the search finds the function interWorkspaceOrders by
+  ///
+  /// In en, this message translates to:
+  /// **'linked business, partner order, supplier, customer, quote accepted, shared order'**
+  String get searchWordsFunctionInterWorkspaceOrders;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Credit notes for invoices"; words a person would type, not a translation
   ///

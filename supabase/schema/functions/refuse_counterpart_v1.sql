@@ -11,6 +11,10 @@ declare
   v_row public.interworkspace_orders;
   v_reason text := btrim(coalesce(p_reason, ''));
 begin
+  if auth.uid() is null then raise exception 'a proposal is answered by whoever writes such orders' using errcode = 'DKN01'; end if;
+  if public.mcp_is_delegated() then
+    raise exception 'a proposal is answered in the app by whoever writes such orders' using errcode = 'DKN01';
+  end if;
   v_got := public.interworkspace_received(p_workspace_id, p_id);
   v_row := v_got.found_order;
   if p_request_id is null then raise exception 'a request id is required' using errcode = 'DKQ06', detail = 'request'; end if;

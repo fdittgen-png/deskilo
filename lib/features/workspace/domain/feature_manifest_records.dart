@@ -59,4 +59,14 @@ const Map<WorkspaceFeature, FeatureManifestEntry> recordsFeatureManifest = {
     defaultOn: false,
     since: 1395,
   ),
+  // A quote, a sales order or a purchase order is proposed to the business linked at its other end, and accepting makes
+  // the document there. Asked for, at both. It has no parent: the seller needs its sales orders, the buyer its purchase
+  // orders, and no business needs both.
+  WorkspaceFeature.interWorkspaceOrders: FeatureManifestEntry(
+    feature: WorkspaceFeature.interWorkspaceOrders,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    defaultOn: false,
+    since: 1401,
+  ),
 };

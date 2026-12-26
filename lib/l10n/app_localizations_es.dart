@@ -20603,6 +20603,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Desactivado: no empieza nada nuevo. Este servidor no pudo confirmar que lo que ya está abierto siga pudiendo atenderse; no cuente con ello.';
 
   @override
+  String get featureInterWorkspaceOrdersDesc =>
+      'Envíe un presupuesto o un pedido a una empresa vinculada. Lo acepta y su propio pedido se crea a partir del suyo: nada se escribe dos veces. Ambas empresas activan esta función.';
+
+  @override
+  String get featureInterWorkspaceOrdersTitle =>
+      'Pedidos con empresas vinculadas';
+
+  @override
   String get featureInvoiceAddressWindow => 'Ventanilla de dirección';
 
   @override
@@ -31685,6 +31693,38 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get linkedInvoicesTitle => 'Facturas de empresas vinculadas';
+
+  @override
+  String get linkedOrderRefusedAnswered => 'Esta propuesta ya tiene respuesta.';
+
+  @override
+  String get linkedOrderRefusedCopy =>
+      'La copia de una empresa no intercambia pedidos con una empresa real.';
+
+  @override
+  String get linkedOrderRefusedCurrency =>
+      'Las dos empresas no usan la misma moneda.';
+
+  @override
+  String get linkedOrderRefusedDocument =>
+      'Las líneas de este documento no se pueden transmitir tal como están.';
+
+  @override
+  String get linkedOrderRefusedFeature =>
+      'Los pedidos con empresas vinculadas no están activados en ambas empresas con los pedidos necesarios.';
+
+  @override
+  String linkedOrderRefusedLinePrice(String line) {
+    return 'La línea $line no tiene un precio en céntimos enteros que dé su total. Cambie el precio o la cantidad y propóngalo de nuevo.';
+  }
+
+  @override
+  String get linkedOrderRefusedNoLink =>
+      'Las dos empresas ya no están vinculadas en ambos sentidos. Vincúlelas de nuevo y vuelva a enviar la propuesta.';
+
+  @override
+  String get linkedOrderRefusedStale =>
+      'Esto ha cambiado desde que lo abrió. Ábralo de nuevo y mire la versión actual.';
 
   @override
   String get linkedRentalsNoCharge => 'aún sin cargo';
@@ -50915,6 +50955,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get searchWordsFunctionEmployees =>
       'trabajador, nómina, salario, contrato de trabajo';
+
+  @override
+  String get searchWordsFunctionInterWorkspaceOrders =>
+      'empresa vinculada, pedido de socio, proveedor, cliente, presupuesto aceptado, pedido compartido';
 
   @override
   String get searchWordsFunctionInvoiceCreditNotes =>

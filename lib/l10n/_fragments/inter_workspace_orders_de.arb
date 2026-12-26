@@ -1,0 +1,14 @@
+{
+  "@@locale": "de",
+  "featureInterWorkspaceOrdersTitle": "Bestellungen mit verbundenen Betrieben",
+  "featureInterWorkspaceOrdersDesc": "Senden Sie ein Angebot oder eine Bestellung an einen verbundenen Betrieb. Er nimmt an, und seine eigene Bestellung entsteht aus Ihrer: nichts wird zweimal eingegeben. Beide Betriebe schalten das ein.",
+  "searchWordsFunctionInterWorkspaceOrders": "verbundener Betrieb, Partnerbestellung, Lieferant, Kunde, Angebot angenommen, gemeinsame Bestellung",
+  "linkedOrderRefusedNoLink": "Die beiden Betriebe sind nicht mehr gegenseitig verbunden. Verbinden Sie sie wieder und senden Sie den Vorschlag erneut.",
+  "linkedOrderRefusedCopy": "Die Kopie eines Betriebs tauscht keine Bestellungen mit einem echten Betrieb aus.",
+  "linkedOrderRefusedFeature": "Bestellungen mit verbundenen Betrieben sind nicht in beiden Betrieben samt den nötigen Bestellungen eingeschaltet.",
+  "linkedOrderRefusedLinePrice": "Position {line} hat keinen Preis in ganzen Cent, der ihre Summe ergibt. Ändern Sie Preis oder Menge und schlagen Sie sie erneut vor.",
+  "linkedOrderRefusedCurrency": "Die beiden Betriebe verwenden nicht dieselbe Währung.",
+  "linkedOrderRefusedDocument": "Die Positionen dieses Dokuments lassen sich so nicht übergeben.",
+  "linkedOrderRefusedStale": "Das wurde geändert, seit Sie es geöffnet haben. Öffnen Sie es erneut und sehen Sie die aktuelle Fassung an.",
+  "linkedOrderRefusedAnswered": "Dieser Vorschlag wurde bereits beantwortet."
+}

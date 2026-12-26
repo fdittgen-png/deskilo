@@ -16,6 +16,10 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
     ['save_charge_code_v1'],
     'freight and packing that come onto a quote or an order by themselves',
   ),
+  WorkspaceFeature.interWorkspaceOrders: Refuses(
+    ['propose_counterpart_v1', 'accept_counterpart_v1'],
+    'an order proposed to a linked business and accepted there',
+  ),
   WorkspaceFeature.invoicingWizard: ShownNoMore('the guided close of the month and its reminder among the tasks'),
   WorkspaceFeature.expenseRepartition: Refuses(
     ['distribute_expense', 'set_repartition_rule'],

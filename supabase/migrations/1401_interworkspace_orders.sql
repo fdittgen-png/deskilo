@@ -96,8 +96,8 @@ create trigger interworkspace_orders_pair_kept before update on public.interwork
 -- The two links that join a seller and a buyer, held to the end of the transaction: the seller has the buyer as a customer and
 -- the buyer the seller as a supplier, both confirmed. A customer or a supplier that is named has to be the linked one. Refuses
 -- without them (no_link), between a copy and a live business (copy), and with the feature or the documents off (feature).
-create or replace function public.interworkspace_pair(p_seller uuid, p_buyer uuid, p_quote boolean, p_member uuid default null, p_supplier uuid default null,
-  out billing_link_id uuid, out member_id uuid, out party_link_id uuid, out supplier_id uuid)
+create or replace function public.interworkspace_pair(p_seller uuid, p_buyer uuid, p_quote boolean, p_member uuid default null, p_supplier uuid default null)
+returns table (billing_link_id uuid, member_id uuid, party_link_id uuid, supplier_id uuid)
 language plpgsql security definer set search_path = '' as $fn$
 begin
   if p_seller is not null and p_buyer is not null then
@@ -123,6 +123,7 @@ begin
       and public.feature_effective(p_buyer, 'purchaseOrders')) is not true then
     raise exception 'orders with linked businesses are not switched on at both' using errcode = 'DKQ18', detail = 'feature';
   end if;
+  return next;
 end;
 $fn$;
 revoke execute on function public.interworkspace_pair(uuid, uuid, boolean, uuid, uuid) from public, anon, authenticated;
@@ -298,7 +299,7 @@ begin
      where l.workspace_id = p_workspace_id and l.supplier_id = v_purchase.supplier_id and l.state = 'confirmed'
      order by exists (select 1 from public.billing_party_links b where b.workspace_id = l.target_workspace_id and b.target_workspace_id = l.workspace_id
                          and b.state = 'confirmed') desc, l.id limit 1;
-    v_pair := public.interworkspace_pair(v_partner, p_workspace_id, false, null, v_purchase.supplier_id);
+    select * into v_pair from public.interworkspace_pair(v_partner, p_workspace_id, false, null, v_purchase.supplier_id);
     perform 1 from public.interworkspace_orders o where o.purchase_order_id = p_document_id order by o.id for update;
     select * into v_purchase from public.purchase_orders o where o.id = p_document_id for update;
     if v_purchase.state <> 'sent' or v_purchase.revision is distinct from p_revision then
@@ -310,7 +311,7 @@ begin
      where l.workspace_id = p_workspace_id and l.member_id = v_customer and l.state = 'confirmed'
      order by exists (select 1 from public.party_links b where b.workspace_id = l.target_workspace_id and b.target_workspace_id = l.workspace_id
                          and b.subject_kind = 'supplier' and b.state = 'confirmed') desc, l.id limit 1;
-    v_pair := public.interworkspace_pair(p_workspace_id, v_partner, p_kind = 'quote', v_customer);
+    select * into v_pair from public.interworkspace_pair(p_workspace_id, v_partner, p_kind = 'quote', v_customer);
     perform 1 from public.interworkspace_orders o where p_document_id = case p_kind when 'quote' then o.quote_id else o.sales_order_id end
      order by o.id for update;
     if p_kind = 'quote' then
@@ -396,9 +397,8 @@ returns jsonb language plpgsql stable security definer set search_path = '' as $
 declare
   v_may record;
 begin
-  if auth.uid() is null or public.mcp_is_delegated() then
-    raise exception 'linked orders are read in the app by whoever writes them' using errcode = 'DKN01';
-  end if;
+  if auth.uid() is null then raise exception 'linked orders are read by whoever writes them' using errcode = 'DKN01'; end if;
+  if public.mcp_is_delegated() then raise exception 'linked orders are read in the app, not by an assistant' using errcode = 'DKN01'; end if;
   v_may := public.interworkspace_rights(p_workspace_id);
   return coalesce((
     select jsonb_agg(jsonb_build_object(
@@ -498,6 +498,7 @@ $fn$;
 revoke execute on function public.customer_quote_decide(uuid, uuid, integer, text, date, text, text, uuid) from public, anon, authenticated;
 
 -- The issuer records what the customer answered to a quote.
+-- restates 0828
 create or replace function public.record_customer_quote_decision_v1(p_workspace_id uuid, p_quote_id uuid, p_revision integer, p_decision text,
   p_decided_on date, p_source text, p_evidence text)
 returns jsonb language plpgsql security definer set search_path = 'public' as $fn$
@@ -508,20 +509,60 @@ begin
   return public.customer_quote_decide(p_workspace_id, p_quote_id, p_revision, p_decision, p_decided_on, p_source, p_evidence, v_actor.id);
 end
 $fn$;
+revoke execute on function public.record_customer_quote_decision_v1(uuid, uuid, integer, text, date, text, text) from public, anon;
 
 -- a definition with one passage replaced; null when the passage is not there exactly once
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text) returns text language sql as $fn$
   select case when (length(p_def) - length(replace(p_def, p_old, ''))) = length(p_old) then replace(p_def, p_old, p_new) end
 $fn$;
--- a quote says who recorded its answer as it is
-do $do$
-declare v_def text;
-begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.customer_quote_json(public.customer_quotes)'::regprocedure),
-    '''recorded_by_issuer'', true)', '''recorded_by_issuer'', d.recorded_by_issuer)');
-  if v_def is null then raise exception 'customer_quote_json has changed'; end if;
-  execute v_def;
-end $do$;
+-- A quote with its revisions, its answer and what was made of it: who recorded the answer is said as it is.
+-- restates 1291: 1 of 46 lines change
+create or replace function public.customer_quote_json(q customer_quotes)
+ RETURNS jsonb
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $fn$
+  select jsonb_build_object(
+    'quote_id', q.id, 'subject_id', q.subject_member_id, 'reference', q.reference, 'status', q.status,
+    -- derived, never stored: an unaccepted offer past its validity on the business clock
+    'expired', q.status = 'sent' and not exists (
+      select 1 from public.customer_quote_revisions r
+       where r.quote_id = q.id and r.status = 'sent' and r.superseded_at is null
+         and r.valid_until >= public.workspace_today(q.workspace_id)),
+    'revisions', coalesce((select jsonb_agg(jsonb_build_object(
+        'revision', r.revision, 'status', r.status, 'draft_version', r.draft_version,
+        'issued_on', r.issued_on, 'valid_until', r.valid_until,
+        'buyer_reference', r.buyer_reference, 'purchase_order', r.purchase_order, 'notes', r.notes,
+        'payment_term_profile_id', r.payment_term_profile_id,
+        'header', r.header,
+        -- the goods go to another country than the customer's, while the VAT stays the customer's
+        'tax_place_warning', public.document_tax_place_warning(r.header, r.lines),
+        'lines', case when r.status = 'sent' then r.frozen -> 'lines' else r.lines end,
+        -- #4996: each line's number by its identity (a sent revision's lines are the frozen ones, which carry none)
+        'line_numbers', public.document_line_numbers(r.lines),
+        -- where each line's price comes from, its list price and the percentage taken off it
+        'line_prices', public.document_line_prices(r.lines),
+        -- the address of each line that says its own
+        'line_addresses', public.document_line_addresses(r.lines),
+        -- what a draft still misses, by the names a refusal uses
+        'missing', case when r.status = 'draft' then to_jsonb(public.document_lines_missing(r.workspace_id, r.lines)) else '[]'::jsonb end,
+        'totals', case when r.status = 'sent' then r.frozen -> 'totals' else null end,
+        'content_digest', r.content_digest, 'sent_at', r.sent_at, 'superseded', r.superseded_at is not null)
+        order by r.revision)
+      from public.customer_quote_revisions r where r.quote_id = q.id), '[]'::jsonb),
+    'decision', (select jsonb_build_object(
+        'decision', d.decision, 'revision', r.revision, 'decided_on', d.decided_on,
+        'source', d.source, 'evidence', d.evidence, 'recorded_at', d.recorded_at,
+        'recorded_by_issuer', d.recorded_by_issuer)
+      from public.customer_quote_decisions d
+      join public.customer_quote_revisions r on r.id = d.revision_id where d.quote_id = q.id),
+    'order', (select jsonb_build_object('order_id', o.id, 'reference', o.reference, 'status', o.status)
+      from public.customer_orders o where o.origin_quote_id = q.id),
+    'conversion', (select jsonb_build_object('invoice_id', c.invoice_id, 'converted_at', c.converted_at)
+      from public.customer_quote_conversions c where c.quote_id = q.id));
+$fn$;
+revoke execute on function public.customer_quote_json(public.customer_quotes) from public, anon, authenticated;
 
 -- an order placed at a linked business was sent by neither print nor e-mail
 alter table public.purchase_orders
@@ -604,6 +645,10 @@ declare
   v_made uuid;
   v_kind text;
 begin
+  if auth.uid() is null then raise exception 'a proposal is answered by whoever writes such orders' using errcode = 'DKN01'; end if;
+  if public.mcp_is_delegated() then
+    raise exception 'a proposal is answered in the app by whoever writes such orders' using errcode = 'DKN01';
+  end if;
   v_got := public.interworkspace_received(p_workspace_id, p_id);
   v_row := v_got.found_order;
   v_kind := case when v_row.origin = 'purchase_order' then 'sales_order' else 'purchase_order' end;
@@ -617,7 +662,7 @@ begin
     raise exception 'the link of the proposal has ended' using errcode = 'DKQ18', detail = 'no_link';
   end if;
   -- the customer and the supplier are those of the row's own two links, never of another link of the same businesses
-  v_pair := public.interworkspace_pair(v_row.workspace_id, v_row.buyer_workspace_id, v_row.origin = 'quote',
+  select * into v_pair from public.interworkspace_pair(v_row.workspace_id, v_row.buyer_workspace_id, v_row.origin = 'quote',
     (select l.member_id from public.billing_party_links l where l.id = v_row.billing_link_id),
     (select l.supplier_id from public.party_links l where l.id = v_row.party_link_id));
   if v_pair.billing_link_id <> v_row.billing_link_id or v_pair.party_link_id <> v_row.party_link_id then
@@ -669,6 +714,10 @@ declare
   v_row public.interworkspace_orders;
   v_reason text := btrim(coalesce(p_reason, ''));
 begin
+  if auth.uid() is null then raise exception 'a proposal is answered by whoever writes such orders' using errcode = 'DKN01'; end if;
+  if public.mcp_is_delegated() then
+    raise exception 'a proposal is answered in the app by whoever writes such orders' using errcode = 'DKN01';
+  end if;
   v_got := public.interworkspace_received(p_workspace_id, p_id);
   v_row := v_got.found_order;
   if p_request_id is null then raise exception 'a request id is required' using errcode = 'DKQ06', detail = 'request'; end if;
@@ -733,7 +782,7 @@ begin
     E'einvoice_inbox_rights(me.workspace_id) r) as invoices,\n             (select r.sells or r.buys from public.interworkspace_rights(me.workspace_id) r) as orders');
   v_def := pg_temp.anchor_replace(v_def, '(4, ''invoices'', b.invoices, v_invoices)', '(4, ''invoices'', b.invoices, v_invoices), (5, ''orders'', b.orders, v_orders)');
   v_def := pg_temp.anchor_replace(v_def, '(''invoices'', b.invoices, v_invoices)) k(kind', '(''invoices'', b.invoices, v_invoices), (''orders'', b.orders, v_orders)) k(kind');
-  if v_def is null then raise exception 'my_waiting_v1 has changed'; end if;
+  if v_def is null then raise exception 'my_waiting_v1 is not as expected' using errcode = 'DKQ05'; end if;
   execute v_def;
 end $do$;
 

@@ -8,6 +8,7 @@ import '../features/mcp/presentation/national_channel_refusal_words.dart';
 import '../features/members/presentation/employment_words.dart' show registerEmploymentRefusals;
 import '../features/money/presentation/goods_delivery_refusal_words.dart';
 import '../features/money/presentation/money_refusal_words.dart';
+import '../features/money/presentation/orders/linked_order_refusal_words.dart';
 import '../features/money/presentation/till_commissioning_refusal_words.dart';
 import '../features/money/presentation/till_journal_refusal_words.dart';
 import '../features/profile/presentation/app_availability_refusal_words.dart';
@@ -25,5 +26,6 @@ void registerFeatureRefusals() {
   // before the sessions, whose words cover the whole code the two share
   registerEmploymentRefusals();
   registerSessionRefusals();
+  registerLinkedOrderRefusals();
   registerNationalChannelRefusals();
 }

@@ -1,0 +1,14 @@
+{
+  "@@locale": "fr",
+  "featureInterWorkspaceOrdersTitle": "Commandes avec des entreprises liées",
+  "featureInterWorkspaceOrdersDesc": "Envoyez un devis ou une commande à une entreprise liée. Elle accepte, et sa propre commande est créée à partir de la vôtre : rien n’est saisi deux fois. Les deux entreprises activent cette fonction.",
+  "searchWordsFunctionInterWorkspaceOrders": "entreprise liée, commande partenaire, fournisseur, client, devis accepté, commande partagée",
+  "linkedOrderRefusedNoLink": "Les deux entreprises ne sont plus liées dans les deux sens. Liez-les à nouveau, puis renvoyez la proposition.",
+  "linkedOrderRefusedCopy": "La copie d’une entreprise n’échange pas de commandes avec une entreprise réelle.",
+  "linkedOrderRefusedFeature": "Les commandes avec des entreprises liées ne sont pas activées dans les deux entreprises avec les commandes nécessaires.",
+  "linkedOrderRefusedLinePrice": "La ligne {line} n’a pas de prix en centimes entiers qui donne son total. Modifiez son prix ou sa quantité, puis proposez à nouveau.",
+  "linkedOrderRefusedCurrency": "Les deux entreprises n’utilisent pas la même devise.",
+  "linkedOrderRefusedDocument": "Les lignes de ce document ne peuvent pas être transmises telles quelles.",
+  "linkedOrderRefusedStale": "Ce document a changé depuis que vous l’avez ouvert. Ouvrez-le à nouveau et regardez la version actuelle.",
+  "linkedOrderRefusedAnswered": "Cette proposition a déjà reçu une réponse."
+}

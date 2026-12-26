@@ -141,6 +141,7 @@
         "holidayImport": false,
         "inputVat": false,
         "instanceWizard": false,
+        "interWorkspaceOrders": false,
         "invoiceAddressWindow": false,
         "invoiceCreditNotes": false,
         "invoiceEmail": false,

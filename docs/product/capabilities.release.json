@@ -1864,6 +1864,12 @@
       "capabilities": []
     },
     {
+      "key": "interWorkspaceOrders",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "invoiceAddressWindow",
       "maturity": "beta",
       "lifecycle": "active",

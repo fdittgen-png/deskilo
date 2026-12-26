@@ -9,9 +9,8 @@ AS $function$
 declare
   v_may record;
 begin
-  if auth.uid() is null or public.mcp_is_delegated() then
-    raise exception 'linked orders are read in the app by whoever writes them' using errcode = 'DKN01';
-  end if;
+  if auth.uid() is null then raise exception 'linked orders are read by whoever writes them' using errcode = 'DKN01'; end if;
+  if public.mcp_is_delegated() then raise exception 'linked orders are read in the app, not by an assistant' using errcode = 'DKN01'; end if;
   v_may := public.interworkspace_rights(p_workspace_id);
   return coalesce((
     select jsonb_agg(jsonb_build_object(

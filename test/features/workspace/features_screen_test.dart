@@ -141,7 +141,8 @@ void main() {
     // employees: asked for.
     // projectSchedule: asked for.
     // deliveryCharges: asked for.
-    expect(onCount, featureManifest.length - 114);
+    // interWorkspaceOrders: asked for, at both businesses.
+    expect(onCount, featureManifest.length - 115);
   });
 
   testWidgets(

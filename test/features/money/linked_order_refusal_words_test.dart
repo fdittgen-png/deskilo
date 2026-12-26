@@ -1,0 +1,31 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Every reason the server gives for refusing a proposal to a linked business, or the answer to one, has words of its own.
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/trace/feature_refusals.dart';
+import 'package:deskilo/features/money/presentation/orders/linked_order_refusal_words.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  final l10n = AppLocalizationsEn();
+  setUp(registerLinkedOrderRefusals);
+
+  test('each refusal of a proposal has words of its own, and a line is named', () {
+    final said = [
+      for (final (code, detail) in const [
+        (DkCode.dkq18, 'no_link'),
+        (DkCode.dkq18, 'copy'),
+        (DkCode.dkq18, 'feature'),
+        (DkCode.dkq19, 'line_3_price'),
+        (DkCode.dkq19, 'currency'),
+        (DkCode.dkq19, 'document'),
+        (DkCode.dkq20, 'stale'),
+        (DkCode.dkq20, 'answered'),
+      ])
+        FeatureRefusals.wordsFor(l10n, code, detail),
+    ];
+    expect(said, everyElement(isNotNull));
+    expect(said.toSet(), hasLength(8));
+    expect(said[3], contains('Line 3'));
+  });
+}

@@ -20462,6 +20462,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Off: nothing new starts. This server could not confirm that what is already open stays answerable, so do not count on it.';
 
   @override
+  String get featureInterWorkspaceOrdersDesc =>
+      'Send a quote or an order to a business you are linked with. It accepts, and its own order is made from yours: nothing is typed twice. Both businesses switch this on.';
+
+  @override
+  String get featureInterWorkspaceOrdersTitle =>
+      'Orders with linked businesses';
+
+  @override
   String get featureInvoiceAddressWindow => 'Envelope address window';
 
   @override
@@ -31475,6 +31483,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get linkedInvoicesTitle => 'Invoices from linked businesses';
+
+  @override
+  String get linkedOrderRefusedAnswered =>
+      'This proposal was already answered.';
+
+  @override
+  String get linkedOrderRefusedCopy =>
+      'A copy of a business exchanges no orders with a live one.';
+
+  @override
+  String get linkedOrderRefusedCurrency =>
+      'The two businesses do not use the same currency.';
+
+  @override
+  String get linkedOrderRefusedDocument =>
+      'The lines of this document cannot be handed over as they are.';
+
+  @override
+  String get linkedOrderRefusedFeature =>
+      'Orders with linked businesses are not switched on at both businesses, with the orders they need.';
+
+  @override
+  String linkedOrderRefusedLinePrice(String line) {
+    return 'Line $line has no price in whole cents that gives its total. Change its price or quantity, then propose it again.';
+  }
+
+  @override
+  String get linkedOrderRefusedNoLink =>
+      'The two businesses are no longer linked both ways. Link them again, then send the proposal once more.';
+
+  @override
+  String get linkedOrderRefusedStale =>
+      'This was changed since you opened it. Open it again and look at the current version.';
 
   @override
   String get linkedRentalsNoCharge => 'no charge yet';
@@ -50576,6 +50617,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get searchWordsFunctionEmployees =>
       'staff, salary, wages, payroll, work contract';
+
+  @override
+  String get searchWordsFunctionInterWorkspaceOrders =>
+      'linked business, partner order, supplier, customer, quote accepted, shared order';
 
   @override
   String get searchWordsFunctionInvoiceCreditNotes =>

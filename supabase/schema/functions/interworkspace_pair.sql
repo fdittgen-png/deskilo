@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.interworkspace_pair(p_seller uuid, p_buyer uuid, p_quote boolean, p_member uuid DEFAULT NULL::uuid, p_supplier uuid DEFAULT NULL::uuid, OUT billing_link_id uuid, OUT member_id uuid, OUT party_link_id uuid, OUT supplier_id uuid)
- RETURNS record
+CREATE OR REPLACE FUNCTION public.interworkspace_pair(p_seller uuid, p_buyer uuid, p_quote boolean, p_member uuid DEFAULT NULL::uuid, p_supplier uuid DEFAULT NULL::uuid)
+ RETURNS TABLE(billing_link_id uuid, member_id uuid, party_link_id uuid, supplier_id uuid)
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO ''
@@ -30,5 +30,6 @@ begin
       and public.feature_effective(p_buyer, 'purchaseOrders')) is not true then
     raise exception 'orders with linked businesses are not switched on at both' using errcode = 'DKQ18', detail = 'feature';
   end if;
+  return next;
 end;
 $function$

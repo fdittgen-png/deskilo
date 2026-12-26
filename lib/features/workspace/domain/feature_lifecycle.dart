@@ -304,6 +304,7 @@ const Map<WorkspaceFeature, FeatureAssessment> featureAssessments = {
   WorkspaceFeature.projectSchedule: _ownerBeta,
   WorkspaceFeature.dataTakeOn: _ownerBeta,
   WorkspaceFeature.deliveryCharges: _ownerBeta,
+  WorkspaceFeature.interWorkspaceOrders: _ownerBeta,
 };
 
 /// Keys that were registered once and are gone. They stay here so a
