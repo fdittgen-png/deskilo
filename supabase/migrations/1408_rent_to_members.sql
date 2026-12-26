@@ -79,7 +79,7 @@ begin
     $p$if\s+not\s+exists\s*\(\s*select\s+1\s+from\s+public\.billing_parties[^;]*;\s*end\s+if\s*;$p$,
     $n$perform public.space_rental_customer_check(p_workspace_id, p_customer_id);$n$);
   if v_def is null then
-    raise exception '1407: a space_rental_book_v1 place is not found exactly once' using errcode = 'P0001';
+    raise exception '1408: a space_rental_book_v1 place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -93,7 +93,7 @@ begin
   v_def := pg_temp.place_replace(pg_get_functiondef('public.site_rental_book_v1(uuid, uuid, uuid, uuid, timestamptz, timestamptz, jsonb)'::regprocedure),
     $p$if\s+not\s+public\.feature_effective\(p_workspace_id,\s*'billingCustomers'\)\s+or\s+not$p$, $n$if not$n$);
   if v_def is null then
-    raise exception '1407: the site_rental_book_v1 place is not found exactly once' using errcode = 'P0001';
+    raise exception '1408: the site_rental_book_v1 place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -127,7 +127,7 @@ begin
     $n$coalesce(nullif(public.billing_party_display_name(c.member_id), ''),
                                   (select public.session_person_name(m) from public.members m where m.id = c.member_id))$n$);
   if v_def is null then
-    raise exception '1407: the rental_charges_open_v1 place is not found exactly once' using errcode = 'P0001';
+    raise exception '1408: the rental_charges_open_v1 place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -217,7 +217,7 @@ begin
   v_def := pg_temp.place_replace(pg_get_functiondef('public.update_reservation(uuid, timestamptz, timestamptz)'::regprocedure),
     $p$if\s+v_desk\s+is\s+not\s+null\s+and\s+v_res\.rented\s+then$p$, $n$if v_res.rented then$n$);
   if v_def is null then
-    raise exception '1407: the update_reservation place is not found exactly once' using errcode = 'P0001';
+    raise exception '1408: the update_reservation place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -256,7 +256,7 @@ begin
     $p$if\s+v_res\.status\s+not\s+in\s*\(\s*'reserved'\s*,\s*'checked_in'\s*\)\s*then$p$,
     $n$if public.rental_kept_from_caller(v_res) then perform public.rental_kept_refuse(); end if; \&$n$);
   if v_def is null then
-    raise exception '1407: the cancel_reservation place is not found exactly once' using errcode = 'P0001';
+    raise exception '1408: the cancel_reservation place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -272,7 +272,7 @@ begin
     $n$\&
       and not public.rental_kept_from_caller(r)$n$);
   if v_def is null then
-    raise exception '1407: the cancel_series place is not found exactly once' using errcode = 'P0001';
+    raise exception '1408: the cancel_series place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -292,7 +292,7 @@ begin
     perform public.rental_kept_refuse();
   end if; \&$n$);
   if v_def is null then
-    raise exception '1407: the cancel_series place is not found exactly once' using errcode = 'P0001';
+    raise exception '1408: the cancel_series place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -307,7 +307,7 @@ begin
     $p$if\s+v_res\.status\s*<>\s*'reserved'\s*then$p$,
     $n$if v_res.rented then perform public.rental_kept_refuse(); end if; \&$n$);
   if v_def is null then
-    raise exception '1407: the convert_to_series place is not found exactly once' using errcode = 'P0001';
+    raise exception '1408: the convert_to_series place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -322,7 +322,7 @@ begin
     $p$v_start\s*:=\s*(least\([^;]*\))\s*;$p$,
     $n$v_start := case when v_res.rented then v_res.starts_at else \1 end;$n$);
   if v_def is null then
-    raise exception '1407: the complete_check_out place is not found exactly once' using errcode = 'P0001';
+    raise exception '1408: the complete_check_out place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -338,7 +338,7 @@ begin
     $n$\&
        and not rented$n$);
   if v_def is null then
-    raise exception '1407: the apply_usage_correction place is not found exactly once' using errcode = 'P0001';
+    raise exception '1408: the apply_usage_correction place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -353,7 +353,7 @@ begin
     $p$update\s+public\.events\s+set\s+status\s*=\s*'expired'$p$,
     $n$v_auto := v_auto and not public.rental_kept_from_caller(v_res); \&$n$);
   if v_def is null then
-    raise exception '1407: the request_reservation_deletion place is not found exactly once' using errcode = 'P0001';
+    raise exception '1408: the request_reservation_deletion place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -375,7 +375,7 @@ begin
   loop
     v_def := pg_get_functiondef(v_place.fn);
     if (select count(*) from regexp_matches(v_def, v_place.pattern, 'gi')) is distinct from v_place.times then
-      raise exception '1407: the check-in elsewhere is not found as often as expected in %', v_place.fn using errcode = 'P0001';
+      raise exception '1408: the check-in elsewhere is not found as often as expected in %', v_place.fn using errcode = 'P0001';
     end if;
     execute regexp_replace(v_def, v_place.pattern, format('\& and not %s.rented and not v_res.rented', v_place.alias), 'gi');
   end loop;
@@ -391,7 +391,7 @@ declare
   v_pattern constant text := $p$r\.checked_in_at,\s*r\.checked_out_at(?=\s+from\s+public\.reservations\s+r\M)$p$;
 begin
   if (select count(*) from regexp_matches(v_def, v_pattern, 'gi')) is distinct from 2 then
-    raise exception '1407: the rows of my_reservations_page_v1 are not found exactly twice' using errcode = 'P0001';
+    raise exception '1408: the rows of my_reservations_page_v1 are not found exactly twice' using errcode = 'P0001';
   end if;
   execute regexp_replace(v_def, v_pattern, '\&, r.rented', 'gi');
 end
@@ -444,4 +444,4 @@ revoke execute on function public.mcp_op_cancel_reservation(public.mcp_call_cont
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1407);
+select public.set_deskilo_schema_version(1408);

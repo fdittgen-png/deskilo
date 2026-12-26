@@ -5,7 +5,7 @@
 -- customer's statement at 0.00, one that a month's invoice took keeps its credit. An invoiced rental is cancelled without a
 -- credit, is not moved, reads as on its invoice until its line is credited, and is not offered again after a void. The month
 -- of a customer who became a member leaves out a rental that is on its own invoice; voided later, the rental is offered again.
--- A member's rental that no month took is offered like a customer's (1407).
+-- A member's rental that no month took is offered like a customer's (1408).
 begin;
 select plan(56);
 

@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- A place is rented to whomever the business has on record (1407): a member with an account, a paused one, a client made at
+-- A place is rented to whomever the business has on record (1408): a member with an account, a paused one, a client made at
 -- the desk and a billing customer, each with the one record they have. An archived customer, a kiosk and a record of another
 -- business are refused. The rent is on an invoice of its own, with the member's name and address, or on their month's invoice,
 -- never on both. A rental uses up none of the member's plan or open bookings.
