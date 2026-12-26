@@ -42607,6 +42607,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectsAddToTeam => 'Añadir al equipo';
 
   @override
+  String projectsAllDocuments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Todos los documentos ($count)',
+      one: 'Todos los documentos ($count)',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get projectsAllWork => 'Todo el trabajo';
 
   @override
@@ -42840,6 +42851,17 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este día queda fuera de las fechas del proyecto';
 
   @override
+  String projectsDocumentsRest(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count documentos anteriores no aparecen aquí',
+      one: '1 documento anterior no aparece aquí',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String projectsDoneOn(String day) {
     return 'hecho el $day';
   }
@@ -42984,6 +43006,17 @@ class AppLocalizationsEs extends AppLocalizations {
       'Introduzca más de 0 horas o deje el campo vacío.';
 
   @override
+  String projectsInOtherCurrency(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count documentos en otra moneda no están en estas cifras',
+      one: '1 documento en otra moneda no está en estas cifras',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get projectsInvoice => 'Facturar tiempo y ventas';
 
   @override
@@ -43112,6 +43145,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String projectsOrdersInvoiced(String amount) {
+    return 'pedido, $amount facturado';
+  }
+
+  @override
   String get projectsOwnWork => 'Trabajo propio';
 
   @override
@@ -43165,6 +43203,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get projectsSalesOnDraft => 'En un borrador';
+
+  @override
+  String get projectsSalesOrdersInvoiced => 'Pedidos de clientes, facturado';
 
   @override
   String get projectsSalesPlanned => 'Previsto para más tarde';
@@ -43939,6 +43980,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get purchaseOrderPrint => 'Imprimir';
+
+  @override
+  String get purchaseOrderProjectClosed =>
+      'Este proyecto está cerrado. El pedido lo conserva hasta que elija otro.';
+
+  @override
+  String get purchaseOrderProjectHidden =>
+      'Este pedido es para un proyecto que usted no puede abrir.';
 
   @override
   String get purchaseOrderQuantityDecimals => 'Seis decimales como máximo';

@@ -10,10 +10,14 @@ import 'project_schedule_providers.dart';
 /// The reads of the projects feature that show each table.
 final projectsInvalidations = [
   InvalidationContribution(const ['freelance_projects', 'project_entries'], [projectBookProvider]),
-  // an invoice issued, voided, credited or paid moves the sales on and changes what is unpaid
+  // an invoice issued, voided, credited or paid moves the sales on and changes what is unpaid; an order, a purchase order
+  // or a bill of the project changes the figures and is one of its documents
   InvalidationContribution(
-    const ['freelance_projects', 'project_entries', 'invoices', 'invoice_matches'],
-    [projectOverviewProvider],
+    const [
+      ...['freelance_projects', 'project_entries', 'invoices', 'invoice_matches'],
+      ...['customer_orders', 'purchase_orders', 'purchase_documents'],
+    ],
+    [projectOverviewProvider, projectDocumentsProvider],
   ),
   InvalidationContribution(const ['customer_orders', 'invoices'], [projectOrdersInvoicedProvider]),
   InvalidationContribution(const ['project_tasks', 'project_task_links'], [projectScheduleProvider]),

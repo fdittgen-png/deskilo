@@ -27,6 +27,7 @@ import '../../providers/supplier_item_terms_provider.dart';
 import '../screens/money_view_data.dart';
 import 'line_unit_picker.dart' show unitIsListed;
 import 'master_data_pickers.dart';
+import 'purchase_order_project.dart';
 import 'purchase_order_starts.dart';
 
 /// The form's state: its controllers, the chosen supplier, date and items,
@@ -85,6 +86,9 @@ class PurchaseOrderForm {
 
   /// #4521 -- what each line and the expected day were started from (see `startFromSupplier`).
   late final PurchaseOrderStarts starts = PurchaseOrderStarts.of(order, lines);
+
+  /// The project the order is for, as it was stored and as it is chosen now.
+  late final PurchaseOrderProject project = PurchaseOrderProject(order?.projectId);
   DateTime? expectedOn;
   DateInputProblem? expectedProblem;
   int lines;
@@ -174,6 +178,7 @@ class PurchaseOrderForm {
     expectedOn: expectedOn,
     note: fields.values['note'] ?? '',
     recipientEmail: starts.recipientOf(typedAddress),
+    project: project.said,
     lines: [
       for (var i = 0; i < lines; i++)
         PurchaseOrderLineDraft(

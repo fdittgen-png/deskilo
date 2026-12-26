@@ -377,7 +377,8 @@ class _AppFormSheetState extends State<AppFormSheet> {
         children: [
           Flexible(
             fit: fills ? FlexFit.tight : FlexFit.loose,
-            child: SingleChildScrollView(
+            // Tab walks the fields to the last one, also those below the edge, and only then the buttons
+            child: FocusTraversalGroup(child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(
                 AppSpacing.xl,
                 AppSpacing.xl,
@@ -415,7 +416,7 @@ class _AppFormSheetState extends State<AppFormSheet> {
                     ...[const FormGap.large(), s],
                 ],
               ),
-            ),
+            )),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(

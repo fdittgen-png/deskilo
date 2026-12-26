@@ -34,6 +34,15 @@ class DemoVisit {
     return _open(more);
   }
 
+  /// Goes to the business [id] in the look that is open, as the switch at the top of the app does.
+  Future<void> openSpace(String id) async {
+    final look = _container!..listen(enabledFeaturesSyncProvider, (_, _) {});
+    await look.read(activeWorkspaceIdProvider.notifier).select(id);
+    await look.read(currentWorkspaceProvider.future);
+    await look.read(myMemberProvider.future);
+    await look.read(currentSettingsProvider.future);
+  }
+
   /// Starts the Demo over: a new session with data of its own.
   Future<ProviderContainer> startOver() {
     _journey.root.read(demoSessionControllerProvider.notifier).reset();

@@ -224,23 +224,30 @@ void main() {
   test('the freelancer\'s own project has something to say in every figure, and no cost for who does not buy', () async {
     const w = demoFreelancerSpaceId, website = {'project': 'kessler-project-website'};
     final visit = DemoVisit();
-    final owner = await visit.lookAs(DemoPersona.owner);
+    final owner = await visit.lookAs(DemoPersona.member);
+    await visit.openSpace(demoFreelancerSpaceId);
     final door = owner.read(projectCommandProvider);
     final seen = await door(w, 'overview', website);
     expect(
       [for (final k in ['hours_planned', 'minutes_posted', 'sales_budget', 'budget_state', 'sales', 'unpaid']) seen[k]],
       [20, 120, 200000, 'within', _sales(planned: 27000, ready: 30000), 0],
     );
-    expect([seen['cost'], seen['costs_with_vat'], seen['margin']], [4500, 0, 25500]);
+    expect(seen['orders'], {'ordered': 150000, 'invoiced': 150000, 'paid': 150000});
+    expect(
+      [seen['cost'], seen['costs_with_vat'], seen['margin']],
+      [14500, 0, 165500],
+      reason: 'the proofs and the bill of the purchase order; the work and the order, less both',
+    );
     expect((seen['next']! as Map)['label'], 'Review');
 
     final entries = ((await door(w, 'list', const {}))['entries']! as List).cast<ProjectRow>();
     expect(entries.singleWhere((e) => e['kind'] == 'Purchase')['supplier'], demoKesslerPrinter.id);
 
     final seller = await visit.lookAs(
-      DemoPersona.owner,
+      DemoPersona.member,
       more: [myPermissionsProvider.overrideWithValue(const {WorkspacePermission.issueInvoices})],
     );
+    await visit.openSpace(demoFreelancerSpaceId);
     final narrow = seller.read(projectCommandProvider);
     final less = await narrow(w, 'overview', website);
     expect(less.keys.where((k) => k.contains('cost') || k == 'margin'), isEmpty);

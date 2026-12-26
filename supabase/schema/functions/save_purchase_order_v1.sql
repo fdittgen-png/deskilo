@@ -26,10 +26,12 @@ declare
   v_price bigint;
   v_rate numeric;
   v_rate_id uuid;
+  v_project uuid := nullif(p_payload ->> 'project_id', '')::uuid;
+  v_closed date;
 begin
   v_me := public.purchase_order_actor(p_workspace_id);
   if p_request_id is null or p_payload is null or jsonb_typeof(p_payload) <> 'object' then
-    raise exception 'an order and a request id are required' using errcode = '22023';
+    perform public.refuse('DKG11', '{"field": "request_id", "reason": "missing"}'::jsonb, 'an order and a request id are required');
   end if;
   v_digest := md5(p_payload::text || coalesce(p_expected_revision, 0)::text);
   v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'order_save', v_digest);
@@ -38,20 +40,20 @@ begin
   if v_supplier is null or not exists (
        select 1 from public.suppliers s
         where s.id = v_supplier and s.workspace_id = p_workspace_id and s.status = 'active') then
-    raise exception 'an order goes to an active supplier of the space' using errcode = '22023';
+    perform public.refuse('DKG11', '{"field": "supplier_id", "reason": "unknown"}'::jsonb, 'an order goes to an active supplier of the space');
   end if;
   select upper(w.currency_code), coalesce(nullif(w.timezone, ''), 'UTC') into v_currency, v_tz
     from public.workspaces w where w.id = p_workspace_id;
   v_currency := upper(coalesce(nullif(btrim(p_payload ->> 'currency'), ''), v_currency));
   if v_currency !~ '^[A-Z]{3}$' then
-    raise exception 'unknown currency' using errcode = '22023';
+    perform public.refuse('DKG11', '{"field": "currency", "reason": "unknown"}'::jsonb, 'unknown currency');
   end if;
   if v_email <> '' and (v_email !~ '^[^\s@<>",;()\[\]\\]+@[^\s@<>",;()\[\]\\]+\.[^\s@<>",;()\[\]\\]+$' or v_email ~ '[\r\n]') then
-    raise exception 'the address the order is e-mailed to is not an e-mail address' using errcode = '22023';
+    perform public.refuse('DKG11', '{"field": "recipient_email", "reason": "invalid"}'::jsonb, 'the address the order is e-mailed to is not an e-mail address');
   end if;
   if coalesce(jsonb_typeof(p_payload -> 'lines'), '') <> 'array'
      or jsonb_array_length(p_payload -> 'lines') not between 1 and 200 then
-    raise exception 'an order has between 1 and 200 lines' using errcode = '22023';
+    perform public.refuse('DKG11', '{"field": "lines", "reason": "count"}'::jsonb, 'an order has between 1 and 200 lines');
   end if;
 
   if v_id is null then
@@ -74,9 +76,9 @@ begin
   else
     select * into v_order from public.purchase_orders
      where id = v_id and workspace_id = p_workspace_id for update;
-    if v_order.id is null then raise exception 'unknown purchase order' using errcode = '22023'; end if;
+    if v_order.id is null then perform public.refuse('DKG11', '{"field": "order_id", "reason": "unknown"}'::jsonb, 'unknown purchase order'); end if;
     if v_order.state <> 'draft' then
-      raise exception 'only a draft purchase order is edited' using errcode = '22023';
+      perform public.refuse('DKG32', jsonb_build_object('reason', 'not_draft', 'state', v_order.state), 'only a draft purchase order is edited');
     end if;
     if v_order.revision <> coalesce(p_expected_revision, -1) then
       raise exception 'stale revision' using errcode = '40001';
@@ -91,27 +93,40 @@ begin
     delete from public.purchase_order_lines where order_id = v_order.id;
   end if;
 
+  -- an app of before does not send the key: the order keeps its project
+  if p_payload ? 'project_id' and v_project is distinct from v_order.project_id then
+    if not public.project_book_readable_by(v_me) then
+      perform public.refuse('DKN01', '{"field": "project_id", "reason": "project_book"}'::jsonb, 'the project book is required');
+    end if;
+    if v_project is not null then
+      select p.closed_on into v_closed from public.freelance_projects p where p.workspace_id = p_workspace_id and p.id = v_project;
+      if not found then perform public.refuse('DKG11', '{"field": "project_id", "reason": "unknown"}'::jsonb, 'unknown project'); end if;
+      if v_closed is not null then perform public.refuse('DKG11', '{"field": "project_id", "reason": "closed"}'::jsonb, 'the project is closed'); end if;
+    end if;
+    update public.purchase_orders set project_id = v_project where id = v_order.id;
+  end if;
+
   for e in select value from jsonb_array_elements(p_payload -> 'lines') loop
     n := n + 1;
     v_item := nullif(e ->> 'service_id', '')::uuid;
     if v_item is not null and not exists (
          select 1 from public.services s where s.id = v_item and s.workspace_id = p_workspace_id) then
-      raise exception 'unknown item' using errcode = '22023';
+      perform public.refuse('DKG11', jsonb_build_object('field', format('lines[%s].service_id', n - 1), 'reason', 'unknown'), 'unknown item');
     end if;
     v_desc := btrim(coalesce(e ->> 'description', ''));
     if v_desc = '' and v_item is not null then
       select s.name into v_desc from public.services s where s.id = v_item;
     end if;
     if v_desc = '' then
-      raise exception 'a line names an item or describes what is ordered' using errcode = '22023';
+      perform public.refuse('DKG11', jsonb_build_object('field', format('lines[%s].description', n - 1), 'reason', 'missing'), 'a line names an item or describes what is ordered');
     end if;
     v_qty := nullif(e ->> 'quantity', '')::numeric;
     if v_qty is null or v_qty <= 0 then
-      raise exception 'a line is ordered in a quantity above zero' using errcode = '22023';
+      perform public.refuse('DKG11', jsonb_build_object('field', format('lines[%s].quantity', n - 1), 'reason', 'invalid'), 'a line is ordered in a quantity above zero');
     end if;
     v_price := nullif(e ->> 'unit_price_cents', '')::bigint;
     if v_price is null or v_price < 0 then
-      raise exception 'a line has a unit price' using errcode = '22023';
+      perform public.refuse('DKG11', jsonb_build_object('field', format('lines[%s].unit_price_cents', n - 1), 'reason', 'missing'), 'a line has a unit price');
     end if;
     v_rate := nullif(e ->> 'vat_rate_percent', '')::numeric;
     v_rate_id := nullif(e ->> 'vat_rate_id', '')::uuid;

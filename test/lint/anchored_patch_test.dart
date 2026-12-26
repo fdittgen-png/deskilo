@@ -676,8 +676,6 @@ const _overPatchCeiling = <String, int>{
   'item_group_params': 3,
   'item_group_save_core': 3,
   'join_by_invitation': 3,
-  // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.
-  'save_purchase_order_v1': 3,
   'set_role_permissions': 3,
   'settle_invoices': 3,
   'sweep_billing_invoices': 3,

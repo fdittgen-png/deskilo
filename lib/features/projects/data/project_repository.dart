@@ -9,6 +9,7 @@ import '../../../core/data/retry.dart';
 import '../domain/project.dart';
 import '../domain/project_amount.dart';
 import '../domain/project_dates.dart';
+import '../domain/project_document.dart';
 import '../domain/project_draft.dart';
 import '../domain/project_overview.dart';
 import 'project_command.dart';
@@ -45,6 +46,12 @@ class ProjectRepository {
   /// Where [project] stands: its hours, its sales by how far they are, what is unpaid, and its costs for who may see them.
   Future<ProjectOverview> overview(String workspace, String project) async =>
       _overview(JsonReader.of(await _run(workspace, 'overview', {'project': project}), context: _context));
+
+  /// The orders, invoices, credit notes, purchase orders and bills of [project].
+  Future<ProjectDocuments> documents(String workspace, String project) async {
+    final r = JsonReader.of(await _run(workspace, 'documents', {'project': project}), context: _context);
+    return ProjectDocuments(listed: r.objects('documents', _document), rest: r.intOrNull('rest') ?? 0);
+  }
 
   /// Files a new project.
   Future<void> create(String workspace, ProjectDraft d) =>
@@ -232,6 +239,26 @@ class ProjectRepository {
               margin: r.intOrNull('margin'),
               budgetState: ProjectBudgetState.of(r.stringOrNull('cost_state')),
             ),
+      orders: switch (r.objectOrNull('orders')) {
+        final o? => ProjectOrders(ordered: o.integer('ordered'), invoiced: o.integer('invoiced')),
+        null => null,
+      },
+      inOtherCurrency: r.intOrNull('in_other_currency') ?? 0,
+    );
+  }
+
+  /// One document as the door answers it.
+  static ProjectDocument _document(JsonReader r) {
+    final wire = r.string('kind');
+    return ProjectDocument(
+      kind: ProjectDocumentKind.of(wire),
+      kindWire: wire,
+      id: r.string('id'),
+      number: r.stringOrNull('number'),
+      day: r.string('day'),
+      netMinor: r.intOrNull('net'),
+      currency: r.string('currency'),
+      state: r.stringOrNull('state'),
     );
   }
 

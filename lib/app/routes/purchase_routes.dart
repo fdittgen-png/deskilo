@@ -188,7 +188,10 @@ List<RouteBase> purchaseRoutes(RouteEnv env) {
         GoRoute(
           path: 'new',
           redirect: env.guard(_orderWriteAccess),
-          builder: (context, state) => PurchaseOrderPage(supplierId: state.uri.queryParameters[supplierQuery]),
+          builder: (context, state) => PurchaseOrderPage(
+            supplierId: state.uri.queryParameters[supplierQuery],
+            projectId: state.uri.queryParameters[projectQuery],
+          ),
         ),
         // #3842 — an order's address: beside the orders table on a large
         // window, a page of its own otherwise. The segment before the id
