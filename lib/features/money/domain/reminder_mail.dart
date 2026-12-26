@@ -31,6 +31,7 @@ class ReminderMailTarget {
     required this.available,
     this.recipient = '',
     this.reason = ReminderMailUnavailable.none,
+    this.addressProblem = '',
   });
 
   factory ReminderMailTarget.fromJson(Object? raw) {
@@ -39,12 +40,16 @@ class ReminderMailTarget {
       available: r.boolOr('available', fallback: false),
       recipient: r.stringOr('recipient'),
       reason: ReminderMailUnavailable.of(r.stringOr('reason')),
+      addressProblem: r.stringOr('address_problem'),
     );
   }
 
   final bool available;
   final String recipient;
   final ReminderMailUnavailable reason;
+
+  /// What is typed as the customer's address and cannot be one; empty when there is an address, or nothing at all.
+  final String addressProblem;
 }
 
 /// Where one e-mail of a reminder stands. `unconfirmed` is nobody knowing

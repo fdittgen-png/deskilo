@@ -17,10 +17,12 @@ import 'package:deskilo/features/money/application/receivables.dart';
 import 'package:deskilo/features/money/application/reminder_queue.dart';
 import 'package:deskilo/features/money/domain/invoice_report.dart';
 import 'package:deskilo/features/money/domain/reminder_mail.dart';
+import 'package:deskilo/features/money/presentation/invoicing/reminder_queue_mail.dart';
 import 'package:deskilo/features/money/presentation/invoicing/reminder_queue_screen.dart';
 import 'package:deskilo/features/money/providers/reminder_mail_providers.dart';
 import 'package:deskilo/features/workspace/providers/test_side_mail_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_schema_providers.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -387,6 +389,20 @@ void main() {
     expect(server.decided, [true]);
     await show(tester, _key('reminder-queue-emailed-${ids[0]}'));
     expect(_key('reminder-queue-emailed-${ids[0]}'), findsOneWidget);
+  });
+
+  test('a line names what is typed instead of an address, as the reminder itself does', () {
+    final row = ReminderMailLine.fromJson({
+      'invoice_id': 'i',
+      'available': false,
+      'recipient': '',
+      'reason': 'no_address',
+      'address_problem': 'anna@',
+    });
+    expect(
+      queueMailText(AppLocalizationsEn(), QueuedReminder(_receivable, 1), row, null),
+      'The address anna@ is not complete',
+    );
   });
 
   test('the line\'s e-mail is the server\'s row at its own level', () {

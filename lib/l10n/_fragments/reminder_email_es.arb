@@ -4,7 +4,7 @@
   "@reminderChannelShare": {
     "description": "#3673 reminders by e-mail: reminderChannelShare"
   },
-  "reminderEmailTo": "A {recipient}, el correo de contacto del perfil del cliente",
+  "reminderEmailTo": "A {recipient}, la dirección de correo del cliente",
   "@reminderEmailTo": {
     "description": "#3673 reminders by e-mail: reminderEmailTo",
     "placeholders": {
@@ -16,6 +16,23 @@
   "reminderEmailNoAddress": "Este cliente no tiene ninguna dirección de correo registrada",
   "@reminderEmailNoAddress": {
     "description": "#3673 reminders by e-mail: reminderEmailNoAddress"
+  },
+  "mailAddressIncomplete": "La dirección {address} no está completa",
+  "@mailAddressIncomplete": {
+    "description": "Invoices and reminders by e-mail: what is typed as the customer's address cannot be one",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "mailAddressEnter": "Introducir la dirección de correo",
+  "@mailAddressEnter": {
+    "description": "Invoice page: opens the customer's record, where the missing e-mail address is entered"
+  },
+  "mailAddressOwnAccount": "El propio cliente mantiene su dirección de correo, en su cuenta",
+  "@mailAddressOwnAccount": {
+    "description": "Invoice page: the customer signs in, so nobody else enters their e-mail address"
   },
   "reminderEmailNoSender": "El remitente de correo de la empresa aún no está configurado",
   "@reminderEmailNoSender": {

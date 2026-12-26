@@ -252,8 +252,8 @@ String? queueMailText(
     null => switch (row?.target) {
       ReminderMailTarget(available: true, :final recipient) =>
         l10n.reminderEmailTo(recipient),
-      ReminderMailTarget(reason: ReminderMailUnavailable.noAddress) =>
-        l10n.reminderEmailNoAddress,
+      ReminderMailTarget(reason: ReminderMailUnavailable.noAddress, :final addressProblem) =>
+        mailNoAddressText(l10n, addressProblem),
       ReminderMailTarget(reason: ReminderMailUnavailable.senderNotConfigured) =>
         l10n.reminderEmailNoSender,
       _ => null,

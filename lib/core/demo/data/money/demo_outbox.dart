@@ -16,9 +16,11 @@ import 'package:deskilo/features/money/domain/invoice_balance.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../../../features/money/domain/invoice_mail.dart';
+import '../../../../features/money/domain/purchase_order_mail_settings.dart' show isOrderEmail;
 import '../../../../features/money/domain/reminder_mail.dart';
 import '../../demo_fixture.dart';
 import '../../demo_space_ids.dart';
+import '../../demo_spaces.dart';
 
 /// #3960 — the member of the main space the Demo holds no e-mail address
 /// for: the refusal "no address on file" is reachable on their bills.
@@ -84,10 +86,26 @@ class DemoOutbox {
 
   DateTime get _now => _fixture.seededAt;
 
-  String _addressOf(String invoiceId) {
-    final invoice = _invoice(invoiceId);
-    if (invoice == null) return '';
-    return _fixture.workspaces.memberEmails[invoice.memberId] ?? '';
+  /// The address of an invoice's customer, or what is typed instead of one, in the server's order
+  /// (`invoice_customer_address`): the billing record, the account, and for a member without one the profile the
+  /// business keeps.
+  ({String address, String problem}) _addressOf(String invoiceId) {
+    final id = _invoice(invoiceId)?.memberId;
+    if (id == null) return (address: '', problem: '');
+    final spaces = _fixture.workspaces;
+    final billed = _fixture.stores
+        .at(DemoSpaceKey.home)
+        .billingCustomers
+        .of(demoFirstSpaceId)
+        .where((p) => p.subjectId == id)
+        .firstOrNull
+        ?.draft
+        .email
+        .trim();
+    final typed = billed != null && billed.isNotEmpty
+        ? billed
+        : (spaces.memberEmails[id] ?? spaces.managedIdentities[id]?.email ?? '').trim();
+    return isOrderEmail(typed) ? (address: typed, problem: '') : (address: '', problem: typed);
   }
 
   /// Where a mail to [address] goes now: from the test side to the signed-in person.
@@ -112,7 +130,7 @@ class DemoOutbox {
   void _seed() {
     const sentInvoice = 'demo-invoice-bruno';
     final invoice = _invoice(sentInvoice);
-    final address = _addressOf(sentInvoice);
+    final address = _addressOf(sentInvoice).address;
     if (invoice != null && address.isNotEmpty) {
       _records.add(
         DemoMailRecord(
@@ -156,11 +174,12 @@ class DemoOutbox {
         reason: ReminderMailUnavailable.featureOff,
       );
     }
-    final address = _addressOf(invoiceId);
+    final (:address, :problem) = _addressOf(invoiceId);
     return address.isEmpty
-        ? const ReminderMailTarget(
+        ? ReminderMailTarget(
             available: false,
             reason: ReminderMailUnavailable.noAddress,
+            addressProblem: problem,
           )
         : ReminderMailTarget(available: true, recipient: address);
   }
@@ -291,6 +310,7 @@ class DemoOutbox {
           InvoiceMailUnavailable.senderNotConfigured,
         ReminderMailUnavailable.none => InvoiceMailUnavailable.none,
       },
+      addressProblem: target.addressProblem,
       sends: [
         for (final r in _of(DemoMailKind.invoice).toList().reversed)
           if (r.invoiceId == invoiceId) _invoiceSend(r),

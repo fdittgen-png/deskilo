@@ -108,7 +108,7 @@ class ReminderEmailFlow {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [Text(l10n.reminderEmailTo(recipient)), TestSideMailNote(name: customer)],
                         )
-                      : Text(_unavailable(l10n, target.reason)),
+                      : Text(_unavailable(l10n, target, filming: ref.read(recordingPrivacyProvider))),
                   onTap: () => Navigator.of(sheet).pop(ReminderChannel.email),
                 ),
                 ListTile(
@@ -123,11 +123,14 @@ class ReminderEmailFlow {
         },
       );
 
+  /// Why the reminder cannot leave by e-mail. What is typed instead of an address is the customer's own and is not named
+  /// while the app is being filmed.
   static String _unavailable(
     AppLocalizations l10n,
-    ReminderMailUnavailable reason,
-  ) => switch (reason) {
-    ReminderMailUnavailable.noAddress => l10n.reminderEmailNoAddress,
+    ReminderMailTarget target, {
+    required bool filming,
+  }) => switch (target.reason) {
+    ReminderMailUnavailable.noAddress => mailNoAddressText(l10n, filming ? '' : target.addressProblem),
     ReminderMailUnavailable.senderNotConfigured => l10n.reminderEmailNoSender,
     ReminderMailUnavailable.featureOff ||
     ReminderMailUnavailable.none => l10n.reminderEmailOff,
