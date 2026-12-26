@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- 1425: a business that lets the app issue its invoices gets every one of them on the day it chose.
+-- 1428: a business that lets the app issue its invoices gets every one of them on the day it chose.
 --  * the months due, for every day of 36 months with 0, 1, 3 and 28 days before the month: each comes up on its day, and with
 --    five nights left out around that day it still does; nothing of the past, nothing for a day looked through already;
 --  * a customer without an address between two others stops nobody, stands in the list with the reason, and is issued once in
