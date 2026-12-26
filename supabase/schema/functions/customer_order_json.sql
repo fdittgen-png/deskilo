@@ -78,5 +78,7 @@ AS $function$
     -- the lots and pieces that left, by line, read from the movements
     || case when public.feature_effective(o.workspace_id, 'goodsDelivery') is true and o.order_type <> 'return'
             then jsonb_build_object('delivered_tracking', public.goods_delivery_tracking(o.workspace_id, 'order', o.id))
+              -- the customer's codes of the units: how many a line needs today, and which ones left
+              || public.goods_delivery_unit_codes_json(o.workspace_id, 'order', o.id)
             else '{}'::jsonb end;
 $function$

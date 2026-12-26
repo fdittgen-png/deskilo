@@ -738,7 +738,11 @@ begin
   if coalesce(public.deposit_deducted_by(p_invoice_id), public.credit_note_kept_by(v_invoice)) is not null then
     raise exception 'an invoice takes this deposit off' using errcode = 'DKI04', detail = jsonb_build_object('reason', 'deposit_deducted',
       'number', coalesce(public.deposit_deducted_by(p_invoice_id), public.credit_note_kept_by(v_invoice)))::text;
-  end if;$n$)) x (n, fn, old, new) order by n loop
+  end if;$n$),
+    -- a credit note that comes to exactly zero is posted as what it is
+    (18, 'public.compute_postings(uuid, uuid, date, date)',
+     $o$      case when i.total_cents < 0 then 'credit_note' else 'invoice' end, v_day,$o$,
+     $n$      case when i.total_cents < 0 or i.credit_of_invoice_id is not null then 'credit_note' else 'invoice' end, v_day,$n$)) x (n, fn, old, new) order by n loop
     v_def := pg_temp.anchor_replace(pg_get_functiondef(p.fn::regprocedure), p.old, p.new);
     if v_def is null then
       raise exception '1404: anchor % of % is not found exactly once', p.n, p.fn using errcode = 'P0001';

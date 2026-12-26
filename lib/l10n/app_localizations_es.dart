@@ -62922,6 +62922,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un nombre tiene de 1 a 60 caracteres.';
 
   @override
+  String get stockReasonNeedsPreferred =>
+      'Solo el código preferido puede pedirse en cada unidad. Haga de este código el preferido o deje de pedirlo en cada unidad.';
+
+  @override
   String get stockReasonNotAMultiple =>
       'El mínimo debe ser múltiplo del múltiplo de pedido.';
 
