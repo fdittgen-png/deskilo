@@ -80,6 +80,26 @@ void main() {
     }
   });
 
+  test('a start runs again for the runner and for an outage of the registry, never for the code', () {
+    final start = _steps(_yaml(_actionFile)['runs'] as YamlMap).firstWhere((s) => _run(s).contains('supabase start'));
+    final again = RegExp(RegExp(r"grep -qE '([^']+)'").firstMatch(_run(start))![1]!);
+    for (final line in const [
+      'failed to set up container networking: driver failed',
+      'failed to bind host port 0.0.0.0:54322/tcp: address already in use',
+      'failed to fetch oauth token: unexpected status from POST request to https://ghcr.io/token: 503 Service Unavailable',
+      'unexpected status from HEAD request to https://ghcr.io/v2/supabase/kong/manifests/2.8.1: 502 Bad Gateway',
+    ]) {
+      expect(again.hasMatch(line), isTrue, reason: line);
+    }
+    for (final line in const [
+      'ERROR: relation "public.desks" does not exist (SQLSTATE 42P01)',
+      'unexpected status from HEAD request to https://ghcr.io/v2/supabase/kong/manifests/2.8.1: 403 Forbidden',
+      'unexpected status from GET request to https://ghcr.io/token: 429 Too Many Requests',
+    ]) {
+      expect(again.hasMatch(line), isFalse, reason: line);
+    }
+  });
+
   for (final id in _databaseJobs) {
   test('$id: the job starts it once, as the replay, and every consumer '
       'takes the address from that step', () {

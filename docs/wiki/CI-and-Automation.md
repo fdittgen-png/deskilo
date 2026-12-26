@@ -271,6 +271,7 @@ No change may drop a test. A new layout is proven by a full run on its own branc
 | 25 December 2026 | The shard with the money tests from `a` to `m` had 2.4 GB or more left at its lowest until new tests of the bank reconciliation came; in the nine batches after them it had 0.6 to 1.4 GB, with four test processes | It runs three processes, like the other shards whose tests need much memory. The job takes some minutes longer |
 | 26 December 2026 | The secret scan reads every commit of a pull request, and a batch holds thousands: 10 to 14 of the 20 to 25 minutes of the static gates, which so ended after the longest test shard in three batches running | The scan is unchanged and has a job of its own beside them |
 | 26 December 2026 | The rule that every test file has a runner listed the whole working copy, and was red when a test run beside it removed its folder of results in that moment | It no longer enters the folders it does not count |
+| 26 December 2026 | The registry of the server images answered 503 for a quarter of a minute, and a journey of the browser walk was red because its local server did not start | An answer of that kind starts the server again, up to three times, as a fault of the network of the runner does |
 
 ## Scheduled health and maintenance
 
