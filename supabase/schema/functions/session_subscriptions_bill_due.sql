@@ -13,6 +13,8 @@ declare
   s public.session_subscriptions;
   v_period date;
   v_count int := 0;
+  v_state text;
+  v_detail text;
 begin
   if auth.uid() is not null and not public.has_permission(p_workspace_id, 'issueInvoices') then
     perform public.refuse('DKN01', null, 'the subscriptions are billed by whoever issues invoices');
@@ -20,6 +22,11 @@ begin
   if not public.feature_effective(p_workspace_id, 'sessionPasses') then
     return 0;
   end if;
+  -- nothing can be issued while the business has closed issuing: that is a choice, not a refusal to keep
+  if not public.invoice_issuing_enabled(p_workspace_id, 'full') then
+    return 0;
+  end if;
+  perform pg_advisory_xact_lock(hashtext(p_workspace_id::text));
   v_today := public.workspace_today(p_workspace_id);
   v_next := date_trunc('month', v_today + make_interval(months => 1))::date;
   v_advance := least(greatest(coalesce((select (w.billing_rules ->> 'subscription_advance_days')::int
@@ -31,11 +38,20 @@ begin
       continue when (v_period + make_interval(months => 1))::date - 1 < s.start_date;
       continue when s.end_date is not null and v_period > s.end_date;
       continue when s.state <> 'active' and s.state_from <= v_period;
-      if public.session_subscription_bill(s, to_char(v_period, 'YYYY-MM')) then
-        v_count := v_count + 1;
-      end if;
+      -- each month of each subscription on its own: one that cannot be billed stops no other
+      begin
+        if public.session_subscription_bill(s, to_char(v_period, 'YYYY-MM')) then
+          v_count := v_count + 1;
+        end if;
+      exception when others then
+        if public.billing_run_collided(sqlstate) then raise; end if;
+        get stacked diagnostics v_state = returned_sqlstate, v_detail = pg_exception_detail;
+        perform public.billing_refusal_keep(p_workspace_id, s.member_id, 'studio_subscription', s.id,
+                                            to_char(v_period, 'YYYY-MM'), v_state, v_detail);
+      end;
     end loop;
   end loop;
+  perform public.billing_refusals_clear(p_workspace_id, 'studio_subscription');
   return v_count;
 end;
 $function$

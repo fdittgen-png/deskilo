@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/backend/backend_settings.dart';
 import '../../../core/backend/connected_installations.dart';
+import '../../../core/backend/personal_home.dart';
 import '../../../core/public_network/data/public_network_client.dart';
 import '../../../core/public_network/public_network_codec.dart';
 import '../../../core/public_network/public_network_operations.dart';
@@ -78,10 +79,38 @@ class SupabasePublicDiscoveryRepository implements PublicDiscoveryRepository {
     PublicOperationSpec op,
   ) => query.timeout(Duration(seconds: op.timeoutSeconds ?? 12));
 
+  /// The directory this installation names; null when it refuses to say so
+  /// and [local] is there to be asked alone. Every other failure is thrown.
+  Future<BackendEndpoint?> _directory() async {
+    try {
+      return await directoryHome();
+    } on Object catch (e, st) {
+      if (local == null || !isDeclarationRefused(e)) rethrow;
+      TraceLogger.instance.warn(
+        'directory',
+        'the declaration of the personal home is refused: only the own '
+            'installation is listed',
+        error: e.runtimeType,
+        stackTrace: st,
+      );
+      return null;
+    }
+  }
+
+  /// One page of the sources to ask for places. Refused the declaration, it
+  /// is this device's own installation alone: its public places are no guess,
+  /// and which other server would be the directory is not known.
   @override
   Future<DirectorySourcesPage> sources({int page = 0}) async {
     final size = _sources.pageSize!;
-    final directory = await directoryHome();
+    final directory = await _directory();
+    if (directory == null) {
+      return DirectorySourcesPage(
+        [if (page == 0) DirectorySource(local!.url, local!.key)],
+        ownOnly: true,
+        more: false,
+      );
+    }
     final home = _anonymous(directory.url, directory.key);
     final PostgrestList rows;
     try {

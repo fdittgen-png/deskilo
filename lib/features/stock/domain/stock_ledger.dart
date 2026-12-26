@@ -112,6 +112,14 @@ class StockLedger {
   /// holds and shows a negative quantity until goods arrive (0847). A lot never goes below zero. Off unless set.
   bool Function() allowNegative = () => false;
 
+  /// Whether an item is made of others: it has no stock of its own, so no door takes it (a return does).
+  bool Function(String itemId) isComposed = (_) => false;
+
+  /// Refuses the item [itemId] at a door of the stock when it is made of others.
+  void refuseComposed(String itemId) {
+    if (isComposed(itemId)) throw const StockConfigRefused('item_id', StockRefusal.compositionNotStocked);
+  }
+
   final Map<String, ExactQuantity> _balances = {};
   final Map<String, _Key> _keys = {};
   final List<StockMovementRow> _movements = [];
@@ -329,6 +337,7 @@ class StockLedger {
     if (mode == _Mode.transfer && stockSiteOf(from.id, places.values) != stockSiteOf(to.id, places.values)) {
       throw StockConfigRefused('lines[$i]', StockRefusal.transferNeedsTransit);
     }
+    refuseComposed(item.id);
     final entered = quantityOf(l.quantity, 'lines[$i].quantity');
     return (item: item, quantity: toInventory(item, entered, l.unit, i), from: from.id, to: to.id);
   }

@@ -22116,6 +22116,10 @@
   "@discoveryNoSaved": {
     "description": "Shown as a text in discovery list view (directory)."
   },
+  "discoveryOwnOnly": "Places of other installations are missing at the moment.",
+  "@discoveryOwnOnly": {
+    "description": "Discover: one line above the places of this installation when the list of the other installations could not be read."
+  },
   "discoveryRemoveBookmark": "Remove bookmark",
   "@discoveryRemoveBookmark": {
     "description": "Shown as a tooltip in saved place button (directory)."
@@ -35330,6 +35334,61 @@
   "@instanceDoctorFactBacklogTitle": {
     "description": "#4327 Doctor finding: membership facts wait longer than a refresh period."
   },
+  "instanceDoctorGrantsAdditionalDetail": "{names}\n        No other installation has it. Write the migration that gives it, or take it back.",
+  "@instanceDoctorGrantsAdditionalDetail": {
+    "description": "Detail: {names} lists the rights as table.column role right.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceDoctorGrantsAdditionalTitle": "A read or write right no migration gives",
+  "@instanceDoctorGrantsAdditionalTitle": {
+    "description": "Alarm: the server has a right no migration gives."
+  },
+  "instanceDoctorGrantsMatchDetail": "{count, plural, one{1 right, exactly the one the migrations give} other{{count} rights, exactly those the migrations give}}",
+  "@instanceDoctorGrantsMatchDetail": {
+    "description": "Detail: number of rights.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceDoctorGrantsMatchTitle": "Read and write rights match the migrations",
+  "@instanceDoctorGrantsMatchTitle": {
+    "description": "The read and write rights equal the migrations."
+  },
+  "instanceDoctorGrantsMissingDetail": "{names}\n        The migrations give it and this server lacks it: a page that needs it is refused. A new migration gives it again.",
+  "@instanceDoctorGrantsMissingDetail": {
+    "description": "Detail: {names} lists the rights as table.column role right.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceDoctorGrantsMissingTitle": "A read or write right is missing",
+  "@instanceDoctorGrantsMissingTitle": {
+    "description": "Alarm: the server lacks a right the migrations give."
+  },
+  "instanceDoctorGrantsSkippedDetail": "the expected list is empty — assets/instance/grants.txt was not read, so the rights cannot be compared",
+  "@instanceDoctorGrantsSkippedDetail": {
+    "description": "Detail: the expected list of rights is empty."
+  },
+  "instanceDoctorGrantsSkippedTitle": "Read and write rights not checked",
+  "@instanceDoctorGrantsSkippedTitle": {
+    "description": "The read and write rights could not be compared."
+  },
+  "instanceDoctorGrantsUnansweredDetail": "the server named no right at all, so nothing is known about them",
+  "@instanceDoctorGrantsUnansweredDetail": {
+    "description": "Detail: no right was named."
+  },
+  "instanceDoctorGrantsUnansweredTitle": "The read and write rights were not answered",
+  "@instanceDoctorGrantsUnansweredTitle": {
+    "description": "The server answered the question about the rights with nothing."
+  },
   "instanceDoctorGuardAnonViewDetail": "{names}\n        Without security_invoker the view reads with the owner rights and bypasses the policies of the tables under it.",
   "@instanceDoctorGuardAnonViewDetail": {
     "description": "#3489 Detail of the alarm: a view readable by anon runs as its owner; {names} lists the objects.",
@@ -35482,6 +35541,10 @@
         "type": "String"
       }
     }
+  },
+  "instanceDoctorProbeGrants": "Read and write rights",
+  "@instanceDoctorProbeGrants": {
+    "description": "Doctor probe name: who may read or write a table or a column."
   },
   "instanceDoctorProbeHardening": "Hardening",
   "@instanceDoctorProbeHardening": {
@@ -58980,6 +59043,10 @@
   "@publicProfileTitle": {
     "description": "Shown as the title in public profile tile (me), and 1 other place."
   },
+  "publicReadRefused": "This installation does not answer this question at the moment.",
+  "@publicReadRefused": {
+    "description": "A public page whose read the installation refused; beside it stands Try again. No administrator of a workspace can change it."
+  },
   "purchaseApprovalApplied": "Approved",
   "@purchaseApprovalApplied": {
     "description": "#3615 outcome: the document was approved"
@@ -63220,6 +63287,57 @@
   "refusalClassWeekdays": "Choose each day of the week once.",
   "@refusalClassWeekdays": {
     "description": "The server refused the days of a class"
+  },
+  "refusalComponentExpired": "Too little {component} is still within its date, and expired goods are never sold. Nothing was sold or taken out of stock.",
+  "@refusalComponentExpired": {
+    "description": "A sale of an item made of others was refused because what is missing of a component is there but past its date",
+    "placeholders": {
+      "component": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalComponentPieces": "{component} is tracked piece by piece, and its pieces cannot be named inside an item made of others. Sell {component} on a line of its own. Nothing was sold or taken out of stock.",
+  "@refusalComponentPieces": {
+    "description": "A sale of an item made of others was refused because a component is tracked piece by piece and nobody can name its pieces there",
+    "placeholders": {
+      "component": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalComponentShort": "There is not enough {component} for this sale. Nothing was sold or taken out of stock.",
+  "@refusalComponentShort": {
+    "description": "A sale of an item made of others was refused because a component is short, when the quantities are not told",
+    "placeholders": {
+      "component": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalComponentShortBy": "Not enough {component}: {held} there, {asked} needed. Nothing was sold or taken out of stock.",
+  "@refusalComponentShortBy": {
+    "description": "A sale of an item made of others was refused: the component that is short, how much of it there is, how much the sale needs",
+    "placeholders": {
+      "component": {
+        "type": "String"
+      },
+      "held": {
+        "type": "String"
+      },
+      "asked": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalComponentUnit": "The quantity of {component} can no longer be converted into the unit it is stocked in. Add the conversion on the page of {component}, then sell again.",
+  "@refusalComponentUnit": {
+    "description": "A sale of an item made of others was refused because the unit a component is counted in has lost its conversion",
+    "placeholders": {
+      "component": {
+        "type": "String"
+      }
+    }
   },
   "refusalCounterCashEntry": "This cash entry is not accepted: the reason is not on the list, the amount is above the limit for you, or the counts do not add up.",
   "@refusalCounterCashEntry": {
@@ -81358,6 +81476,18 @@
   "standaloneFieldLot": "a lot of this item",
   "@standaloneFieldLot": {
     "description": "#4433 goods sold on an invoice: standaloneFieldLot"
+  },
+  "standaloneFieldOfComponent": "{component} (a component): {fact}",
+  "@standaloneFieldOfComponent": {
+    "description": "What a line of an invoice lacks, when a component of the item it sells is the cause: the component and the missing fact, as in Milk: enough on hand",
+    "placeholders": {
+      "component": {
+        "type": "String"
+      },
+      "fact": {
+        "type": "String"
+      }
+    }
   },
   "standaloneFieldPieces": "the tags of the pieces, as tag codes",
   "@standaloneFieldPieces": {

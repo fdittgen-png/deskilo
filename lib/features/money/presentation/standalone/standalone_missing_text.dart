@@ -14,7 +14,10 @@ String _text(AppLocalizations l, String key) {
   final line = standaloneLineMissing(key);
   if (line == null) return _draftText(l, key);
   final fact = _lineFact(l, line.fact) ?? _goodsFact(l, line.fact) ?? line.raw;
-  return l.standaloneInvoiceMissingLine(line.position, fact);
+  return l.standaloneInvoiceMissingLine(line.position, switch (line.component) {
+    final component? => l.standaloneFieldOfComponent(component, fact),
+    null => fact,
+  });
 }
 
 String? _lineFact(AppLocalizations l, StandaloneLineFact fact) => switch (fact) {

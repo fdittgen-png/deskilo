@@ -4482,7 +4482,10 @@ Sie verkaufen etwas, das Sie selbst zusammenstellen, ein Gericht oder ein Gesche
 
 **Gut zu wissen**
 
-- Der Verkauf eines solchen Artikels nimmt seine Bestandteile noch nicht aus dem Bestand.
+- Verkaufen Sie einen solchen Artikel, gehen seine Bestandteile aus dem Bestand: an der Kasse, auf einer Rechnung, bei einer Lieferung oder wenn eine Buchung bestätigt wird. Es gelten die Bestandteile vom Tag des Verkaufs. Was zuerst abläuft, geht zuerst.
+- Reicht ein Bestandteil nicht, wird nichts verkauft und nichts entnommen. Die Meldung nennt den Bestandteil.
+- Eine Rückgabe bringt zurück, was beim Verkauf entnommen wurde, auch wenn Sie die Bestandteile inzwischen geändert haben.
+- Der Artikel selbst wird nie angenommen, gezählt oder umgelagert. Das tun Sie mit seinen Bestandteilen.
 - Gespeicherte Bestandteile werden nie überschrieben: Jedes Speichern ergibt eine neue Liste, die ab ihrem Tag gilt.
 - Die Bestandteile zu ändern braucht das Recht, Leistungen zu verwalten, oder das Recht, das Lager zu verwalten. Wer das Lager nur sehen darf, liest die Karte ohne die Schaltfläche.
 - Hat jemand anderes die Bestandteile inzwischen gespeichert, bleiben Ihre Eingaben im Formular stehen. **Bestandteile neu lesen** zeigt die gespeicherten.

@@ -4482,7 +4482,10 @@ Ouvrez l’article dans **Stock → Articles** (il faut la fonction *De quoi un 
 
 **Bon à savoir**
 
-- La vente d’un tel article ne sort pas encore ses composants du stock.
+- Quand vous vendez un tel article, ses composants sortent du stock : à la caisse, sur une facture, avec une livraison ou à la confirmation d’une consommation. Ce sont les composants du jour de la vente qui comptent. Ce qui périme en premier sort en premier.
+- S’il manque un composant, rien n’est vendu et rien ne sort du stock. Le message nomme ce composant.
+- Un retour remet en stock ce qui est sorti à la vente, même si vous avez changé les composants depuis.
+- L’article lui-même n’est jamais reçu, compté ni déplacé. Faites-le avec ses composants.
 - Des composants enregistrés ne sont jamais écrasés : chaque enregistrement est une nouvelle liste, qui vaut à partir de son jour.
 - Changer les composants demande le droit de gérer les prestations ou celui de gérer le stock. Qui peut seulement voir le stock lit la carte, sans le bouton.
 - Quand quelqu’un d’autre a enregistré les composants entre-temps, votre saisie reste dans le formulaire. **Relire les composants** montre les siens.

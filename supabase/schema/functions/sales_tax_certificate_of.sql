@@ -11,8 +11,8 @@ AS $function$
     from public.tax_exemption_certificates c
    where c.workspace_id = p_workspace_id and c.member_id = p_member_id
      and (c.state = p_state or c.state = '*')
-     and c.valid_from <= coalesce(p_on, current_date)
-     and (c.valid_to is null or c.valid_to >= coalesce(p_on, current_date))
+     and c.valid_from <= coalesce(p_on, public.workspace_today(p_workspace_id))
+     and (c.valid_to is null or c.valid_to >= coalesce(p_on, public.workspace_today(p_workspace_id)))
    order by (c.state = '*'), c.valid_from desc
    limit 1;
 $function$

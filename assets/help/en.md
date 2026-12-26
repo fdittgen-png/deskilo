@@ -4292,7 +4292,10 @@ Open the item in **Stock → Items** (this needs the *What an item is made of* f
 
 **Good to know**
 
-- Selling such an item does not take its components out of stock yet.
+- Selling such an item takes its components out of stock: at the till, on an invoice, with a delivery, or when a charge is confirmed. What the day of the sale says it is made of counts. Expiring first leaves first.
+- If one component runs short, nothing is sold and nothing leaves the stock. The message names the component.
+- A return brings back what left at the sale. If you changed the components since, that makes no difference: the old ones come back.
+- The item itself is never received, counted or moved. Do that with its components.
 - Saved components are never overwritten: each save is a new list that counts from its day.
 - Changing the components needs the right to manage services or the right to manage the stock. Whoever may only see the stock reads the card, without the button.
 - When somebody else saved the components meanwhile, what you typed stays in the form. **Read the components anew** shows theirs.

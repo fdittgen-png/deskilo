@@ -13,6 +13,10 @@ that looks for a line in 'lib/features/money/domain/invoice_pdf.dart' is red whe
 may stand in any folder. Tests that only import it have the picks by area; those under test/tool name such files as
 examples and are left out.
 
+The data of the Demo is the exception: tests of every area count with it, so a test that imports a changed file under
+lib/core/demo/data runs wherever it stands (26 Dec 2026: with one item more in the Demo's shop a walk at the till no
+longer found its key, and only the merge run said so; about 30 files more for an item that changes the Demo).
+
 Usage: tool_picks.py <file with the changed paths, one per line>     (inside the worktree)
 """
 import collections, os, re, subprocess, sys
@@ -32,10 +36,15 @@ imports = re.compile(r"""^\s*(?:import|export|part)\s+['"]([^'":]+\.dart)['"]"""
 named = re.compile(r'(?<![\w./-])((?:' + ROOTS + '|' + SOURCES + r')/[\w./-]+\.\w+)')
 folder = re.compile(r"""['"](""" + ROOTS + r"""(?:/[\w.-]+)*)(?:/?['"]|/\$)""")
 users = collections.defaultdict(set)  # path or folder -> the files that import or name it
+demo_data = {'package:deskilo/' + s[len('lib/'):] for s in sources if s.startswith('lib/core/demo/data/')}
+packaged = re.compile(r"""^\s*import\s+['"](package:deskilo/core/demo/data/[^'"]+)['"]""", re.M)
+demo_tests = set()
 for f in files:
     if not f.endswith(('.dart', '.sh', '.py')):
         continue
     text = open(f, encoding='utf-8', errors='replace').read()
+    if demo_data and f.startswith('test/') and demo_data & set(packaged.findall(text)):
+        demo_tests.add(f)
     if f.endswith('.dart'):
         for target in imports.findall(text):
             users[os.path.normpath(os.path.join(os.path.dirname(f), target))].add(f)
@@ -62,6 +71,6 @@ def reached(start, along=('tool/', 'scripts/', 'test/')):
 
 tests = reached(changed | {os.path.dirname(c) + '/' for c in changed})
 tests |= {f for f in reached(sources, along='test/') if not f.startswith('test/tool/')}
-for f in sorted(tests):
+for f in sorted(tests | demo_tests):
     if f.startswith('test/') and f.endswith('_test.dart') and not f.startswith(('test/lint/', 'test/i18n/')):
         print(f)

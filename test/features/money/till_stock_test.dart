@@ -4,6 +4,7 @@
 // item's unit; a key of an item that does not show it says nothing more; the Demo reads the stock as the server does.
 import 'dart:async';
 
+import 'package:deskilo/core/demo/data/demo_item_compositions.dart';
 import 'package:deskilo/core/demo/data/demo_item_groups.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
@@ -102,9 +103,11 @@ void main() {
     const ws = 'ws-1';
     final config = DemoStockConfigCommands(ws);
     final ledger = DemoStockLedger(ws, config);
+    final made = DemoItemCompositions(ledger, config, () => const [], permissions: () => const {}, isOn: () => true);
     final stock = await DemoTillStock(
       ledger,
       DemoItemGroups(ws, config, () => DateTime(2026, 11, 28)),
+      enoughFor: made.enoughFor,
     ).stockOnKeys(ws);
     // #4812 -- what can be sold: the shelves, not the road between sites nor a place of the server's
     final places = await ledger.placeConfigs();
@@ -116,7 +119,8 @@ void main() {
       if (place.virtual || place.inTransit) continue;
       mugs = mugs + row.quantity;
     }
-    expect(stock, {'demo-item-mugs': mugs.text});
+    // the set has no stock of its own: its key says how many can be packed, two mugs each
+    expect(stock, {'demo-item-mugs': mugs.text, 'demo-item-coffee-set': '${mugs.micro ~/ ExactQuantity.parse('2').micro}'});
     expect(onTheRoad.isZero, isFalse, reason: 'the Demo has mugs on the road, which the key does not count');
   });
 
