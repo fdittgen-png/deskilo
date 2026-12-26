@@ -27663,7 +27663,7 @@
   "searchWordsFunctionCounterTillSessions": "chiudere la cassa, contare la cassa, fine giornata",
   "searchWordsFunctionCustomRoles": "diritti, chi può",
   "searchWordsFunctionCustomerItemCodes": "codice articolo del cliente, riferimento cliente, codice a barre del cliente, codice del cliente su ogni unità, etichette per il cliente",
-  "searchWordsFunctionCustomerQuotes": "stima, proposta",
+  "searchWordsFunctionCustomerQuotes": "stima, proposta, acconto, caparra, anticipo",
   "searchWordsFunctionDataTakeOn": "importare, importazione, csv, excel, foglio di calcolo, passaggio, migrazione, cambiare programma",
   "@searchWordsFunctionDataTakeOn": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bring data from a file\"; words a person would type, not a translation"

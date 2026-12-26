@@ -27663,7 +27663,7 @@
   "searchWordsFunctionCounterTillSessions": "cuadrar la caja, arqueo, cerrar la caja",
   "searchWordsFunctionCustomRoles": "derechos, quién puede",
   "searchWordsFunctionCustomerItemCodes": "referencia del cliente, número de artículo del cliente, código de barras del cliente, código del cliente en cada unidad, etiquetas para el cliente",
-  "searchWordsFunctionCustomerQuotes": "cotización, estimación",
+  "searchWordsFunctionCustomerQuotes": "cotización, estimación, anticipo, señal, arras, pago a cuenta",
   "searchWordsFunctionDataTakeOn": "importar, importación, csv, excel, hoja de cálculo, traspaso, migración, cambiar de programa",
   "@searchWordsFunctionDataTakeOn": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bring data from a file\"; words a person would type, not a translation"

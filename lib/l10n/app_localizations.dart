@@ -79040,7 +79040,7 @@ abstract class AppLocalizations {
   /// never shown: everyday words, separated by commas, that lead the search to the function "Customer quotes"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
-  /// **'estimate'**
+  /// **'estimate, deposit, down payment, prepayment'**
   String get searchWordsFunctionCustomerQuotes;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Bring data from a file"; words a person would type, not a translation

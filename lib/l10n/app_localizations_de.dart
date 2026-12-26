@@ -51891,7 +51891,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomerQuotes =>
-      'kostenvoranschlag, offerte, preisangebot';
+      'kostenvoranschlag, offerte, preisangebot, anzahlung, vorauszahlung';
 
   @override
   String get searchWordsFunctionDataTakeOn =>

@@ -51370,7 +51370,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'customer part number, customer sku, article number, their barcode, cross reference, their own serial numbers on every unit, unit labels for a customer';
 
   @override
-  String get searchWordsFunctionCustomerQuotes => 'estimate';
+  String get searchWordsFunctionCustomerQuotes =>
+      'estimate, deposit, down payment, prepayment';
 
   @override
   String get searchWordsFunctionDataTakeOn =>
