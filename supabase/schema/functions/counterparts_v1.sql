@@ -14,7 +14,7 @@ begin
   v_may := public.interworkspace_rights(p_workspace_id);
   return coalesce((
     select jsonb_agg(jsonb_build_object(
-        'id', (x.o).id, 'side', x.side, 'partner_name', w.name, 'origin', (x.o).origin, 'received', x.received,
+        'id', (x.o).id, 'side', x.side, 'partner_id', case when not x.received then x.partner end, 'partner_name', w.name, 'origin', (x.o).origin, 'received', x.received,
         'state', case when (x.o).state <> 'refused' and not s.stands then 'ended' else (x.o).state end,
         'can_answer', x.received and (x.o).state = 'proposed' and s.stands and public.interworkspace_current(x.o),
         'can_add_items', x.side = 'buyer' and x.received and v_may.adds and (x.o).state in ('proposed', 'linked') and s.stands,

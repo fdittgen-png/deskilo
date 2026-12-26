@@ -293,7 +293,7 @@ its own document. Both switch on `interWorkspaceOrders`.
 | Rule | Where |
 |---|---|
 | The payload is the only thing shared. Its keys: `reference`, `issued_on`, `valid_until`, `wanted_on`, `currency`, `net_cents` and `lines`, each with `id`, `description`, `quantity`, `unit`, `unit_price_cents` (net, after every discount), `article_code` (the seller's) and `service` where the seller sells the line as one. The server builds it from this list; nothing is taken over from a document by leaving something out | `interworkspace_sales_terms`, `interworkspace_purchase_terms` |
-| The seller proposes a sent quote or a confirmed sales order, the buyer a sent purchase order, each with the right to write such a document. A quote sent again is the next version; both read what each version changed | `propose_counterpart_v1` |
+| The seller proposes a sent quote or a confirmed sales order, the buyer a sent purchase order, each with the right to write such a document, to the business it names: a customer or supplier can be linked to several. A quote sent again is the next version; both read what each version changed | `propose_counterpart_v1` |
 | Accepting makes the receiver's own document with its own save, rights, VAT and number. Of a quote: a purchase order that stands as ordered, and the quote is accepted, answered by the linked business. Of a purchase order: a draft sales order, never confirmed by itself. Of a sales order: a draft purchase order | `accept_counterpart_v1` |
 | Only the version that was read and is still current is accepted. The same acceptance sent twice makes one document | `accept_counterpart_v1` (DKQ20) |
 | A proposal is sent back with a reason. The proposer's document stays as it is | `refuse_counterpart_v1` |

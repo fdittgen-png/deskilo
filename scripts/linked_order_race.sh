@@ -74,7 +74,7 @@ send() { # QUOTE
 }
 # proposes a revision of the quote to the buyer; prints the id of the linked order
 propose() { # QUOTE REVISION
-  as_person "$owner" "select public.propose_counterpart_v1('$seller', 'quote', '$1', $2, gen_random_uuid()) ->> 'id'"
+  as_person "$owner" "select public.propose_counterpart_v1('$seller', 'quote', '$1', '$buyer', $2, gen_random_uuid()) ->> 'id'"
 }
 # what the seller does to a quote it changes, each step a request of its own as in the app; the first refusal ends it
 revise() { # QUOTE

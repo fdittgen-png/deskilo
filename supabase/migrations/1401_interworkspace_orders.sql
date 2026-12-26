@@ -285,11 +285,11 @@ revoke execute on function public.interworkspace_terms_change(jsonb, jsonb) from
 -- Proposes a document to the linked business at its other end: a quote's current sent revision, a confirmed sales order or a sent
 -- purchase order, by whoever writes such a document. The same one again answers the row it has; a newer revision, or one that was
 -- sent back, is its next version, and the earlier ones stay readable.
-create or replace function public.propose_counterpart_v1(p_workspace_id uuid, p_kind text, p_document_id uuid, p_revision integer, p_request_id uuid)
+create or replace function public.propose_counterpart_v1(p_workspace_id uuid, p_kind text, p_document_id uuid, p_partner_id uuid, p_revision integer,
+  p_request_id uuid)
 returns jsonb language plpgsql security definer set search_path = '' as $fn$
 declare
   v_me uuid;
-  v_partner uuid;
   v_customer uuid;
   v_quote public.customer_quotes;
   v_quote_rev public.customer_quote_revisions;
@@ -321,14 +321,10 @@ begin
   if p_kind = 'quote' then perform public.require_feature(p_workspace_id, 'salesOrders'); end if;
   if p_request_id is null then raise exception 'a request id is required' using errcode = 'DKQ06', detail = 'request'; end if;
 
-  -- the pair first, then the document's rows, then the document: accepting takes them in the same order. Of several businesses
-  -- one customer or supplier is linked to, the one that is linked back.
+  -- the pair first, then the document's rows, then the document: accepting takes them in the same order. The pair is this customer
+  -- or supplier and the business the caller named: one of them can be linked to several, and only the caller knows which is meant.
   if p_kind = 'purchase_order' then
-    select l.target_workspace_id into v_partner from public.party_links l
-     where l.workspace_id = p_workspace_id and l.supplier_id = v_purchase.supplier_id and l.state = 'confirmed'
-     order by exists (select 1 from public.billing_party_links b where b.workspace_id = l.target_workspace_id and b.target_workspace_id = l.workspace_id
-                         and b.state = 'confirmed') desc, l.id limit 1;
-    select * into v_pair from public.interworkspace_pair(v_partner, p_workspace_id, false, null, v_purchase.supplier_id);
+    select * into v_pair from public.interworkspace_pair(p_partner_id, p_workspace_id, false, null, v_purchase.supplier_id);
     perform 1 from public.interworkspace_orders o where o.purchase_order_id = p_document_id order by o.id for update;
     select * into v_purchase from public.purchase_orders o where o.id = p_document_id for update;
     if v_purchase.state <> 'sent' or v_purchase.revision is distinct from p_revision then
@@ -336,11 +332,7 @@ begin
     end if;
     v_terms := public.interworkspace_purchase_terms(v_purchase);
   else
-    select l.target_workspace_id into v_partner from public.billing_party_links l
-     where l.workspace_id = p_workspace_id and l.member_id = v_customer and l.state = 'confirmed'
-     order by exists (select 1 from public.party_links b where b.workspace_id = l.target_workspace_id and b.target_workspace_id = l.workspace_id
-                         and b.subject_kind = 'supplier' and b.state = 'confirmed') desc, l.id limit 1;
-    select * into v_pair from public.interworkspace_pair(p_workspace_id, v_partner, p_kind = 'quote', v_customer);
+    select * into v_pair from public.interworkspace_pair(p_workspace_id, p_partner_id, p_kind = 'quote', v_customer);
     perform 1 from public.interworkspace_orders o where p_document_id = case p_kind when 'quote' then o.quote_id else o.sales_order_id end
      order by o.id for update;
     if p_kind = 'quote' then
@@ -363,13 +355,13 @@ begin
         null, v_sale_rev.requested_on);
     end if;
   end if;
-  if exists (select 1 from public.workspaces w where w.id = v_partner and w.currency_code is distinct from v_terms ->> 'currency') then
+  if exists (select 1 from public.workspaces w where w.id = p_partner_id and w.currency_code is distinct from v_terms ->> 'currency') then
     raise exception 'the two businesses do not use the same currency' using errcode = 'DKQ19', detail = 'currency';
   end if;
 
   v_digest := encode(sha256(convert_to(v_terms::text, 'UTF8')), 'hex');
-  v_seller := case when p_kind = 'purchase_order' then v_partner else p_workspace_id end;
-  v_buyer := case when p_kind = 'purchase_order' then p_workspace_id else v_partner end;
+  v_seller := case when p_kind = 'purchase_order' then p_partner_id else p_workspace_id end;
+  v_buyer := case when p_kind = 'purchase_order' then p_workspace_id else p_partner_id end;
   if exists (select 1 from public.interworkspace_orders o where o.state = 'linked'
                 and p_document_id = case p_kind when 'quote' then o.quote_id when 'sales_order' then o.sales_order_id else o.purchase_order_id end) then
     raise exception 'the document already has its counterpart' using errcode = 'DKQ20', detail = 'answered';
@@ -400,8 +392,8 @@ begin
   return jsonb_build_object('id', v_row.id, 'state', v_row.state, 'version', v_row.version);
 end;
 $fn$;
-revoke execute on function public.propose_counterpart_v1(uuid, text, uuid, integer, uuid) from public, anon;
-grant execute on function public.propose_counterpart_v1(uuid, text, uuid, integer, uuid) to authenticated;
+revoke execute on function public.propose_counterpart_v1(uuid, text, uuid, uuid, integer, uuid) from public, anon;
+grant execute on function public.propose_counterpart_v1(uuid, text, uuid, uuid, integer, uuid) to authenticated;
 
 -- The buyer's item behind an article code of a supplier; no row without one.
 create or replace function public.interworkspace_buyer_item(p_workspace_id uuid, p_supplier uuid, p_code text)
@@ -463,7 +455,7 @@ revoke execute on function public.interworkspace_seller_item(uuid, uuid, text) f
 -- The linked orders of a business for whoever may write its side of them: the terms, the versions with what each changed, the
 -- answer, its own documents, and for a side that receives, whether each line's item was found (mapped or unmapped) or the line is
 -- a service, which needs none; can_add_items says whether the reader may make items of the unmapped ones. The other business's
--- documents are not named. An order whose link ended reads as ended and keeps its documents.
+-- documents are not named; its id is read by the side that proposed, which names it when it proposes again. An order whose link ended reads as ended and keeps its documents.
 create or replace function public.counterparts_v1(p_workspace_id uuid)
 returns jsonb language plpgsql stable security definer set search_path = '' as $fn$
 declare
@@ -474,7 +466,7 @@ begin
   v_may := public.interworkspace_rights(p_workspace_id);
   return coalesce((
     select jsonb_agg(jsonb_build_object(
-        'id', (x.o).id, 'side', x.side, 'partner_name', w.name, 'origin', (x.o).origin, 'received', x.received,
+        'id', (x.o).id, 'side', x.side, 'partner_id', case when not x.received then x.partner end, 'partner_name', w.name, 'origin', (x.o).origin, 'received', x.received,
         'state', case when (x.o).state <> 'refused' and not s.stands then 'ended' else (x.o).state end,
         'can_answer', x.received and (x.o).state = 'proposed' and s.stands and public.interworkspace_current(x.o),
         'can_add_items', x.side = 'buyer' and x.received and v_may.adds and (x.o).state in ('proposed', 'linked') and s.stands,

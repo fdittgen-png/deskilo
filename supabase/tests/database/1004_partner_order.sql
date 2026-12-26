@@ -3,7 +3,7 @@
 -- side with its terms alone, and accepting makes the other side's own document, once. Sessions of the seller, the buyer, a person
 -- of the buyer without the right to purchase, an assistant and a third business. Rolled back.
 begin;
-select plan(130);
+select plan(136);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8001-%s', lpad((n + 509400000)::text, 12, '0'))::uuid
@@ -56,8 +56,9 @@ begin
   perform pg_temp.as_user(2, format('select public.mark_purchase_order_sent_v1(%L, %L, 1, %L)::text', pg_temp.u(102), v, gen_random_uuid()));
   return v;
 end $f$;
-create or replace function pg_temp.propose(n int, p_ws int, p_kind text, p_doc uuid, p_rev int, p_client boolean default false) returns text language sql as $f$
-  select pg_temp.as_user(n, format('select public.propose_counterpart_v1(%L, %L, %L, %s, gen_random_uuid())::text', pg_temp.u(p_ws), p_kind, p_doc, p_rev), p_client)
+create or replace function pg_temp.propose(n int, p_ws int, p_kind text, p_doc uuid, p_rev int, p_client boolean default false, p_partner int default null) returns text language sql as $f$
+  select pg_temp.as_user(n, format('select public.propose_counterpart_v1(%L, %L, %L, %L, %s, gen_random_uuid())::text', pg_temp.u(p_ws), p_kind, p_doc,
+    pg_temp.u(coalesce(p_partner, case p_ws when 101 then 102 else 101 end)), p_rev), p_client)
 $f$;
 create or replace function pg_temp.accept(n int, p_ws int, p_doc uuid, p_version int, p_client boolean default false) returns text language sql as $f$
   select pg_temp.as_user(n, format('select public.accept_counterpart_v1(%L, %L, %s, gen_random_uuid())::text', pg_temp.u(p_ws),
@@ -249,16 +250,16 @@ $f$;
 create temp table refs as select (select reference from public.customer_quotes where id = (select id from t where k = 'r')) as r,
   (select coalesce(document_number, reference) from public.purchase_orders where id = (select id from t where k = 'x')) as x;
 do $do$ begin perform pg_temp.join_up(601, 101, 301, 104, 404); end $do$;
-select is(pg_temp.propose(1, 101, 'quote', (select id from t where k = 'r'), 1)::jsonb - 'id', '{"state": "proposed", "version": 1}', 'the customer is another business now: its proposal is a first version');
+select is(pg_temp.propose(1, 101, 'quote', (select id from t where k = 'r'), 1, p_partner => 104)::jsonb - 'id', '{"state": "proposed", "version": 1}', 'the customer is another business now: its proposal is a first version');
 select is(pg_temp.reads_ref(4, 104, (select r from refs)), 'proposed 1 1 true', 'that business reads one version and no history');
 select is(pg_temp.reads_ref(2, 102, (select r from refs)), 'ended 1 1 false', 'the earlier one reads its own version as ended and nothing of the new one');
 select is(pg_temp.answers(2, 102, (select id from t where k = 'r'), 101, 102), 'ERR DKQ18 no_link / ERR DKQ18 no_link', 'and neither accepts it nor sends it back');
 select is(pg_temp.answers(2, 102, (select id from t where k = 'r'), 101, 104), 'ERR DKQ01 / ERR DKQ01', 'nor finds the new one');
 do $do$ begin perform pg_temp.join_up(611, 104, 304, 102, 401); end $do$;
-select is(pg_temp.propose(2, 102, 'purchase_order', (select id from t where k = 'x'), 2)::jsonb - 'id', '{"state": "proposed", "version": 1}', 'the supplier is another business now: its proposal is a first version');
+select is(pg_temp.propose(2, 102, 'purchase_order', (select id from t where k = 'x'), 2, p_partner => 104)::jsonb - 'id', '{"state": "proposed", "version": 1}', 'the supplier is another business now: its proposal is a first version');
 select is(pg_temp.reads_ref(4, 104, (select x from refs)), 'proposed 1 1 true', 'that business reads one version and no history');
 select is(pg_temp.reads_ref(1, 101, (select x from refs)), 'ended 1 1 false', 'the earlier one reads its own version as ended');
-select is(pg_temp.propose(2, 102, 'purchase_order', (select id from t where k = 'p'), 2), 'ERR DKQ20 answered', 'an order the earlier one accepted is not offered to another business');
+select is(pg_temp.propose(2, 102, 'purchase_order', (select id from t where k = 'p'), 2, p_partner => 104), 'ERR DKQ20 answered', 'an order the earlier one accepted is not offered to another business');
 select is(pg_temp.answers(1, 101, (select id from t where k = 'x'), 101, 102), 'ERR DKQ18 no_link / ERR DKQ18 no_link', 'and neither accepts it nor sends it back');
 do $do$ begin perform pg_temp.join_up(621, 101, 301, 102, 401); end $do$;
 select is(pg_temp.propose(1, 101, 'quote', (select id from t where k = 'r'), 1)::jsonb - 'id', '{"state": "proposed", "version": 2}', 'the first two linked again: their proposal goes on');
@@ -266,6 +267,21 @@ select is(pg_temp.reads_ref(2, 102, (select r from refs)), 'proposed 2 2 true', 
 select is(pg_temp.reads_ref(4, 104, (select r from refs)), 'ended 1 1 false', 'and the other business''s has ended');
 select is(pg_temp.propose(2, 102, 'purchase_order', (select id from t where k = 'x'), 2)::jsonb - 'id', '{"state": "proposed", "version": 2}', 'the same from the purchase order');
 select is(pg_temp.reads_ref(1, 101, (select x from refs)), 'proposed 2 2 true', 'with its history too');
+-- one customer linked to two businesses at once: the proposal goes to the one that is named, and to no other
+insert into public.billing_party_links (id, workspace_id, member_id, target_workspace_id, state, request_id, decided_at)
+  values (pg_temp.u(631), pg_temp.u(101), pg_temp.u(301), pg_temp.u(104), 'confirmed', pg_temp.u(681), now());
+insert into public.party_links (id, workspace_id, subject_kind, supplier_id, target_workspace_id, state, request_id, decided_at)
+  values (pg_temp.u(632), pg_temp.u(104), 'supplier', pg_temp.u(404), pg_temp.u(101), 'confirmed', pg_temp.u(682), now());
+select is(pg_temp.propose(1, 101, 'quote', (select id from t where k = 'r'), 1, p_partner => 103), 'ERR DKQ18 no_link', 'a business the customer is not linked to gets nothing');
+select is(pg_temp.as_user(1, format('select public.propose_counterpart_v1(%L, ''quote'', %L, null, 1, gen_random_uuid())::text', pg_temp.u(101), (select id from t where k = 'r'))),
+  'ERR DKQ18 no_link', 'and with no business named nobody does');
+select is(pg_temp.reads_ref(2, 102, (select r from refs)), 'proposed 2 2 true', 'the standing proposal is as it was');
+select is(pg_temp.propose(1, 101, 'quote', (select id from t where k = 'r'), 1, p_partner => 104)::jsonb ->> 'state', 'proposed', 'the second business is named');
+select is(pg_temp.reads_ref(4, 104, (select r from refs)) || ' / ' || pg_temp.reads_ref(2, 102, (select r from refs)), 'proposed 2 2 true / ended 2 2 false', 'it goes there, and the first one''s has ended');
+select is((select string_agg(e ->> 'partner_id', ',') from jsonb_array_elements(pg_temp.as_user(1, format('select public.counterparts_v1(%L)::text', pg_temp.u(101)))::jsonb) e
+  where e #>> '{payload,reference}' = (select r from refs) and e ->> 'state' = 'proposed'), pg_temp.u(104)::text, 'the seller reads which business it stands with');
+do $do$ begin update public.billing_party_links set state = 'revoked', revoked_at = now() where id = pg_temp.u(631);
+  update public.party_links set state = 'revoked', revoked_at = now() where id = pg_temp.u(632); end $do$;
 select throws_ok(format('update public.interworkspace_orders set state = ''proposed'', answered_at = null, reason = '''' where quote_id = %L', (select id from t where k = 'r')), '23505', null,
   'a document has one order that is not ended');
 
