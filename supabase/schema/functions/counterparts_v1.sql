@@ -17,6 +17,7 @@ begin
         'id', (x.o).id, 'side', x.side, 'partner_name', w.name, 'origin', (x.o).origin, 'received', x.received,
         'state', case when (x.o).state <> 'refused' and not s.stands then 'ended' else (x.o).state end,
         'can_answer', x.received and (x.o).state = 'proposed' and s.stands and public.interworkspace_current(x.o),
+        'can_add_items', x.side = 'buyer' and x.received and v_may.adds and (x.o).state in ('proposed', 'linked') and s.stands,
         'sync_state', (x.o).sync_state, 'version', (x.o).version, 'revision', (x.o).document_revision, 'payload', (x.o).payload,
         'reason', (x.o).reason, 'proposed_at', (x.o).proposed_at, 'answered_at', (x.o).answered_at,
         'documents', case x.side when 'seller' then jsonb_strip_nulls(jsonb_build_object('quote', (x.o).quote_id, 'sales_order', (x.o).sales_order_id))
@@ -26,10 +27,10 @@ begin
                    from jsonb_array_elements((x.o).history || jsonb_build_array(jsonb_build_object('version', (x.o).version, 'revision', (x.o).document_revision,
                      'payload', (x.o).payload, 'proposed_at', (x.o).proposed_at, 'reason', (x.o).reason))) with ordinality h(e, i)) v),
         'lines', case when x.received then (select jsonb_agg(jsonb_build_object('id', l.e -> 'id', 'item_id', f.item_id,
-             'item', case when f.item_id is null then 'unmapped' else 'mapped' end) order by l.i)
+             'item', case when f.item_id is not null then 'mapped' when (l.e ->> 'service')::boolean then 'service' else 'unmapped' end) order by l.i)
            from jsonb_array_elements((x.o).payload -> 'lines') with ordinality l(e, i)
-           left join lateral (select b.item_id from public.interworkspace_buyer_item(p_workspace_id, pl.supplier_id, l.e ->> 'article_code') b where x.side = 'buyer'
-                              union all select c.item_id from public.interworkspace_seller_item(p_workspace_id, l.e ->> 'article_code') c where x.side = 'seller') f on true) end)
+           left join lateral (select b.item_id from public.interworkspace_line_item(p_workspace_id, pl.supplier_id, (x.o).items, l.e) b where x.side = 'buyer'
+                              union all select c.item_id from public.interworkspace_seller_item(p_workspace_id, bl.member_id, l.e ->> 'article_code') c where x.side = 'seller') f on true) end)
       order by (x.o).proposed_at desc, (x.o).id)
       from (select o, 'seller' as side, o.origin = 'purchase_order' as received, o.buyer_workspace_id as partner from public.interworkspace_orders o
              where o.workspace_id = p_workspace_id and v_may.sells
@@ -38,6 +39,7 @@ begin
              where o.buyer_workspace_id = p_workspace_id and v_may.buys) x
       join public.workspaces w on w.id = x.partner
       left join public.party_links pl on pl.id = (x.o).party_link_id and pl.workspace_id = (x.o).buyer_workspace_id
+      left join public.billing_party_links bl on bl.id = (x.o).billing_link_id and bl.workspace_id = (x.o).workspace_id
      cross join lateral (select public.interworkspace_stands(x.o) as stands) s), '[]'::jsonb);
 end;
 $function$

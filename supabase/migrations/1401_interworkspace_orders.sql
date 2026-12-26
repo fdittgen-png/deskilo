@@ -15,10 +15,12 @@
 --     ordered purchase order and the answer on the quote; of a purchase order a draft sales order; of a sales order a draft
 --     purchase order. The same answer comes back however often it is asked.
 --   * refuse_counterpart_v1 sends it back with a reason. counterparts_v1 reads a side's rows; my_waiting_v1 counts those to answer.
+--   * add_counterpart_item_v1 makes an item of the buyer, and the supplier's article, from a line that named none of its own.
 --
--- Refusals: DKQ18 the two are not joined for this (no_link, copy, feature); DKQ19 the terms cannot be handed over (currency,
+-- Refusals: DKG01 the caller's own business has switched this off: nothing new is proposed, accepted or added, while sending
+-- back and reading go on; DKQ18 the two are not joined for this (no_link, copy, feature); DKQ19 the terms cannot be handed over (currency,
 -- document, line_N_price: the line has no price in whole cents that gives its total); DKQ20 the proposal is not the current one or
--- was answered (stale, answered).
+-- was answered (stale, answered); DKQ21 the line needs no item (service).
 --
 -- No bill, invoice, posting or payment is made here.
 
@@ -48,6 +50,7 @@ create table public.interworkspace_orders (
   answered_at timestamptz,
   answered_request_id uuid,
   reason text not null default '' check (char_length(reason) <= 500),
+  items jsonb not null default '{}' check (jsonb_typeof(items) = 'object'),
   check (buyer_workspace_id <> workspace_id),
   check (state = 'ended' or (state = 'refused') = (reason <> '')),
   check (state = 'ended' or (state = 'proposed') = (answered_at is null)),
@@ -74,7 +77,9 @@ comment on column public.interworkspace_orders.billing_link_id is 'The seller''s
 comment on column public.interworkspace_orders.party_link_id is 'The buyer''s link to its supplier (party_links) at the proposal; the order reads as ended once it is no longer confirmed.';
 comment on column public.interworkspace_orders.document_revision is 'The revision of the proposed document that the payload states.';
 comment on column public.interworkspace_orders.payload is
-  'The terms and all the other side reads: reference, issued_on, valid_until, wanted_on, currency, net_cents and lines (id, description, quantity, unit, unit_price_cents, article_code).';
+  'The terms and all the other side reads: reference, issued_on, valid_until, wanted_on, currency, net_cents and lines (id, description, quantity, unit, unit_price_cents, article_code, service).';
+comment on column public.interworkspace_orders.items is
+  'The items the buyer made from lines, by the line''s id: item_id and what the line named then. Read by the buyer''s side alone.';
 comment on column public.interworkspace_orders.history is 'The earlier versions, oldest first: version, revision, payload, digest, proposed_at and the reason they were sent back for.';
 
 -- the two businesses of an order stay the ones it was made between
@@ -154,12 +159,16 @@ returns boolean language sql stable security definer set search_path = '' as $fn
 $fn$;
 revoke execute on function public.interworkspace_current(public.interworkspace_orders) from public, anon, authenticated;
 
--- What the caller may do with linked orders in a business: sells with the right to issue, buys with the right to purchase.
-create or replace function public.interworkspace_rights(p_workspace_id uuid, out sells boolean, out buys boolean)
+-- What the caller may do with linked orders in a business: sells with the right to issue, buys with the right to purchase, and
+-- adds the items of what it buys with the two rights and the stock that create_stock_item_v1 asks for.
+create or replace function public.interworkspace_rights(p_workspace_id uuid, out sells boolean, out buys boolean, out adds boolean)
 language sql stable security definer set search_path = '' as $fn$
   select f.yes and public.feature_effective(p_workspace_id, 'salesOrders') and public.has_permission(p_workspace_id, 'issueInvoices'),
          f.yes and public.feature_effective(p_workspace_id, 'purchases') and public.feature_effective(p_workspace_id, 'purchaseOrders')
-           and public.has_permission(p_workspace_id, 'managePurchases')
+           and public.has_permission(p_workspace_id, 'managePurchases'),
+         f.yes and public.feature_effective(p_workspace_id, 'purchases') and public.feature_effective(p_workspace_id, 'purchaseOrders')
+           and public.has_permission(p_workspace_id, 'managePurchases') and public.feature_effective(p_workspace_id, 'stockManagement')
+           and public.has_permission(p_workspace_id, 'manageServices') and public.has_permission(p_workspace_id, 'manageStock')
     from (select auth.uid() is not null and not public.mcp_is_delegated()
                  and public.feature_effective(p_workspace_id, 'interWorkspaceOrders') as yes) f;
 $fn$;
@@ -178,7 +187,8 @@ revoke execute on function public.interworkspace_seller_code(uuid, uuid, uuid) f
 
 -- The terms of a quote's or a sales order's frozen revision. Each line states a net price in whole cents after every discount:
 -- the line's own where it is one, else its net total divided by the quantity. A line for which neither gives its total exactly
--- is refused by its number, so nothing is rounded unseen.
+-- is refused by its number, so nothing is rounded unseen. A line the document knows as a service or a charge says so: one of the
+-- catalogue, one tied to the premises, or one in a unit of time. A line typed as text says nothing, it may be either.
 create or replace function public.interworkspace_sales_terms(p_workspace_id uuid, p_reference text, p_lines jsonb, p_frozen jsonb,
   p_issued_on date, p_valid_until date, p_wanted_on date)
 returns jsonb language plpgsql stable security definer set search_path = '' as $fn$
@@ -210,7 +220,10 @@ begin
       'id', v_in ->> 'line_id', 'description', v_in ->> 'description', 'quantity', v_in ->> 'quantity',
       'unit', case when v_in ? 'unit' then jsonb_build_object('code', v_in #>> '{unit,code}', 'label', v_in #>> '{unit,label}') end,
       'unit_price_cents', v_cents::bigint,
-      'article_code', public.interworkspace_seller_code(p_workspace_id, (v_in ->> 'item_id')::uuid, (v_in ->> 'variant_id')::uuid))));
+      'article_code', public.interworkspace_seller_code(p_workspace_id, (v_in ->> 'item_id')::uuid, (v_in ->> 'variant_id')::uuid),
+      'service', case when v_in ->> 'service_id' is not null or v_in ->> 'supply' = 'property' or jsonb_typeof(v_in -> 'charge') = 'object'
+        or v_in ->> 'supply' <> 'goods' and exists (select 1 from public.workspace_units u
+             where u.workspace_id = p_workspace_id and u.code = v_in #>> '{unit,code}' and u.dimension = 'time') then true end)));
   end loop;
   if v_total is distinct from (select sum((t ->> 'net_cents')::bigint) from jsonb_array_elements(p_frozen #> '{totals,vat_totals}') t) then
     raise exception 'the lines do not give the total of the document' using errcode = 'DKQ19', detail = 'document';
@@ -290,6 +303,8 @@ begin
     raise exception 'unknown kind of document' using errcode = 'DKQ06', detail = 'kind';
   end if;
   if v_customer is null and v_purchase.id is null then raise exception 'unknown document' using errcode = 'DKQ01'; end if;
+  perform public.require_feature(p_workspace_id, 'interWorkspaceOrders');
+  if p_kind = 'quote' then perform public.require_feature(p_workspace_id, 'salesOrders'); end if;
   if p_request_id is null then raise exception 'a request id is required' using errcode = 'DKQ06', detail = 'request'; end if;
 
   -- the pair first, then the document's rows, then the document: accepting takes them in the same order. Of several businesses
@@ -382,16 +397,59 @@ returns table (item_id uuid, variant_id uuid) language sql stable security defin
 $fn$;
 revoke execute on function public.interworkspace_buyer_item(uuid, uuid, text) from public, anon, authenticated;
 
--- The seller's item behind one of its own codes; no row without one. The one place where the seller looks up a line's item.
-create or replace function public.interworkspace_seller_item(p_workspace_id uuid, p_code text)
-returns table (item_id uuid, variant_id uuid) language sql stable security definer set search_path = '' as $fn$
-  select c.item_id, c.variant_id from public.item_codes c where c.workspace_id = p_workspace_id and c.code = btrim(p_code) limit 1;
+-- What a line names: its text, its unit and its article code. An item the buyer made from a line is the line's for as long as a
+-- newer version names the same, whatever its price and quantity.
+create or replace function public.interworkspace_line_names(p_line jsonb)
+returns jsonb language sql immutable set search_path = '' as $fn$
+  select jsonb_strip_nulls(jsonb_build_object('description', p_line -> 'description', 'unit', p_line -> 'unit', 'article_code', p_line -> 'article_code'));
 $fn$;
-revoke execute on function public.interworkspace_seller_item(uuid, text) from public, anon, authenticated;
+revoke execute on function public.interworkspace_line_names(jsonb) from public, anon, authenticated;
+
+-- The text of a line at the receiver: a unit that business does not know, or cannot convert for the item, stands in it.
+create or replace function public.interworkspace_line_text(p_line jsonb, p_unit_known boolean)
+returns text language sql immutable set search_path = '' as $fn$
+  select btrim(case when p_unit_known then p_line ->> 'description' else concat_ws(' · ', p_line ->> 'description', p_line #>> '{unit,label}') end);
+$fn$;
+revoke execute on function public.interworkspace_line_text(jsonb, boolean) from public, anon, authenticated;
+
+-- The buyer's item of a line: the one behind the supplier's article code, else the one made from this line of this order
+-- (p_items, the order's own items). No row without either.
+create or replace function public.interworkspace_line_item(p_workspace_id uuid, p_supplier uuid, p_items jsonb, p_line jsonb)
+returns table (item_id uuid, variant_id uuid) language sql stable security definer set search_path = '' as $fn$
+  select f.item_id, f.variant_id from (
+    select b.item_id, b.variant_id, 1 as step from public.interworkspace_buyer_item(p_workspace_id, p_supplier, p_line ->> 'article_code') b
+    union all
+    select s.id, null::uuid, 2 from public.services s
+     where s.workspace_id = p_workspace_id and s.id = (p_items #>> array[p_line ->> 'id', 'item_id'])::uuid
+       and p_items #> array[p_line ->> 'id', 'names'] = public.interworkspace_line_names(p_line)) f
+   order by f.step limit 1;
+$fn$;
+revoke execute on function public.interworkspace_line_item(uuid, uuid, jsonb, jsonb) from public, anon, authenticated;
+
+-- The seller's item behind an article code: by a code of its own, else by a reference or a barcode of this customer while the
+-- business keeps its customers' codes. A code the customer uses for two articles finds neither: nobody is there to choose. No
+-- row without one. The one place where the seller looks up a line's item.
+create or replace function public.interworkspace_seller_item(p_workspace_id uuid, p_customer uuid, p_code text)
+returns table (item_id uuid, variant_id uuid) language sql stable security definer set search_path = '' as $fn$
+  with own as (
+    select c.item_id, c.variant_id from public.item_codes c where c.workspace_id = p_workspace_id and c.code = btrim(p_code) limit 1
+  ), theirs as (
+    select distinct c.item_id, c.variant_id from public.customer_item_codes c
+      join public.services s on s.id = c.item_id and s.active
+      left join public.item_variants x on x.id = c.variant_id
+     where c.workspace_id = p_workspace_id and c.customer_id = p_customer and c.active and c.kind in ('reference', 'barcode')
+       and c.code = btrim(p_code) and (c.variant_id is null or x.active) and public.customer_item_codes_on(p_workspace_id)
+  )
+  select o.item_id, o.variant_id from own o
+  union all
+  select t.item_id, t.variant_id from theirs t where not exists (select 1 from own) and (select count(*) from theirs) = 1;
+$fn$;
+revoke execute on function public.interworkspace_seller_item(uuid, uuid, text) from public, anon, authenticated;
 
 -- The linked orders of a business for whoever may write its side of them: the terms, the versions with what each changed, the
--- answer, its own documents, and for a side that receives, whether each line's item was found (mapped or unmapped). The other
--- business's documents are not named. An order whose link ended reads as ended and keeps its documents.
+-- answer, its own documents, and for a side that receives, whether each line's item was found (mapped or unmapped) or the line is
+-- a service, which needs none; can_add_items says whether the reader may make items of the unmapped ones. The other business's
+-- documents are not named. An order whose link ended reads as ended and keeps its documents.
 create or replace function public.counterparts_v1(p_workspace_id uuid)
 returns jsonb language plpgsql stable security definer set search_path = '' as $fn$
 declare
@@ -405,6 +463,7 @@ begin
         'id', (x.o).id, 'side', x.side, 'partner_name', w.name, 'origin', (x.o).origin, 'received', x.received,
         'state', case when (x.o).state <> 'refused' and not s.stands then 'ended' else (x.o).state end,
         'can_answer', x.received and (x.o).state = 'proposed' and s.stands and public.interworkspace_current(x.o),
+        'can_add_items', x.side = 'buyer' and x.received and v_may.adds and (x.o).state in ('proposed', 'linked') and s.stands,
         'sync_state', (x.o).sync_state, 'version', (x.o).version, 'revision', (x.o).document_revision, 'payload', (x.o).payload,
         'reason', (x.o).reason, 'proposed_at', (x.o).proposed_at, 'answered_at', (x.o).answered_at,
         'documents', case x.side when 'seller' then jsonb_strip_nulls(jsonb_build_object('quote', (x.o).quote_id, 'sales_order', (x.o).sales_order_id))
@@ -414,10 +473,10 @@ begin
                    from jsonb_array_elements((x.o).history || jsonb_build_array(jsonb_build_object('version', (x.o).version, 'revision', (x.o).document_revision,
                      'payload', (x.o).payload, 'proposed_at', (x.o).proposed_at, 'reason', (x.o).reason))) with ordinality h(e, i)) v),
         'lines', case when x.received then (select jsonb_agg(jsonb_build_object('id', l.e -> 'id', 'item_id', f.item_id,
-             'item', case when f.item_id is null then 'unmapped' else 'mapped' end) order by l.i)
+             'item', case when f.item_id is not null then 'mapped' when (l.e ->> 'service')::boolean then 'service' else 'unmapped' end) order by l.i)
            from jsonb_array_elements((x.o).payload -> 'lines') with ordinality l(e, i)
-           left join lateral (select b.item_id from public.interworkspace_buyer_item(p_workspace_id, pl.supplier_id, l.e ->> 'article_code') b where x.side = 'buyer'
-                              union all select c.item_id from public.interworkspace_seller_item(p_workspace_id, l.e ->> 'article_code') c where x.side = 'seller') f on true) end)
+           left join lateral (select b.item_id from public.interworkspace_line_item(p_workspace_id, pl.supplier_id, (x.o).items, l.e) b where x.side = 'buyer'
+                              union all select c.item_id from public.interworkspace_seller_item(p_workspace_id, bl.member_id, l.e ->> 'article_code') c where x.side = 'seller') f on true) end)
       order by (x.o).proposed_at desc, (x.o).id)
       from (select o, 'seller' as side, o.origin = 'purchase_order' as received, o.buyer_workspace_id as partner from public.interworkspace_orders o
              where o.workspace_id = p_workspace_id and v_may.sells
@@ -426,6 +485,7 @@ begin
              where o.buyer_workspace_id = p_workspace_id and v_may.buys) x
       join public.workspaces w on w.id = x.partner
       left join public.party_links pl on pl.id = (x.o).party_link_id and pl.workspace_id = (x.o).buyer_workspace_id
+      left join public.billing_party_links bl on bl.id = (x.o).billing_link_id and bl.workspace_id = (x.o).workspace_id
      cross join lateral (select public.interworkspace_stands(x.o) as stands) s), '[]'::jsonb);
 end;
 $fn$;
@@ -571,27 +631,27 @@ alter table public.purchase_orders
 
 -- ── accept and refuse ───────────────────────────────────────────────────────────────────────────────────
 
--- A draft purchase order of the terms, made by the caller through the buyer's own save. An item found by its article code
--- brings its own VAT rate; a unit the business does not know, or cannot convert for the item, stands in the description.
-create or replace function public.interworkspace_make_purchase_order(p_workspace_id uuid, p_supplier uuid, p_terms jsonb, p_request_id uuid)
+-- A draft purchase order of the terms, made by the caller through the buyer's own save. An item found for a line, by its article
+-- code or made from it (p_items), brings its own VAT rate.
+create or replace function public.interworkspace_make_purchase_order(p_workspace_id uuid, p_supplier uuid, p_terms jsonb, p_items jsonb, p_request_id uuid)
 returns jsonb language plpgsql security definer set search_path = '' as $fn$
 begin
   return public.save_purchase_order_v1(p_workspace_id, p_request_id, 0, jsonb_build_object('supplier_id', p_supplier,
     'currency', p_terms ->> 'currency', 'expected_on', p_terms ->> 'wanted_on',
     'lines', (select jsonb_agg(jsonb_strip_nulls(jsonb_build_object('service_id', f.item_id,
-        'description', case when k.known then l.e ->> 'description' else concat_ws(' · ', l.e ->> 'description', l.e #>> '{unit,label}') end,
+        'description', public.interworkspace_line_text(l.e, k.known),
         'quantity', l.e -> 'quantity', 'unit', case when k.known then l.e #>> '{unit,code}' end, 'unit_price_cents', l.e -> 'unit_price_cents',
         'vat_rate_id', (select r.id from public.services s join public.vat_rates r on r.id = s.vat_rate_id and r.active where s.id = f.item_id))) order by l.i)
       from jsonb_array_elements(p_terms -> 'lines') with ordinality l(e, i)
-      left join lateral public.interworkspace_buyer_item(p_workspace_id, p_supplier, l.e ->> 'article_code') f on true
+      left join lateral public.interworkspace_line_item(p_workspace_id, p_supplier, p_items, l.e) f on true
      cross join lateral (select public.unit_is_pickable(p_workspace_id, l.e #>> '{unit,code}', f.item_id)
                             and public.unit_is_convertible(p_workspace_id, f.item_id, l.e #>> '{unit,code}') as known) k)));
 end;
 $fn$;
-revoke execute on function public.interworkspace_make_purchase_order(uuid, uuid, jsonb, uuid) from public, anon, authenticated;
+revoke execute on function public.interworkspace_make_purchase_order(uuid, uuid, jsonb, jsonb, uuid) from public, anon, authenticated;
 
 -- A draft sales order of the terms, made by the caller through the seller's own save and never confirmed. The price is the one
--- the buyer ordered at; a day already past is left out.
+-- the buyer ordered at; a day already past is left out. An item kept in stock is sold as goods, any other as a service.
 create or replace function public.interworkspace_make_sales_order(p_workspace_id uuid, p_customer uuid, p_terms jsonb, p_request_id uuid)
 returns jsonb language plpgsql security definer set search_path = '' as $fn$
 declare
@@ -601,15 +661,15 @@ begin
   return public.save_customer_order_draft_v1(p_workspace_id, null, null, p_customer, v_today,
     case when v_wanted between v_today and v_today + 366 then v_wanted end, left(p_terms ->> 'reference', 120), '',
     (select jsonb_agg(jsonb_strip_nulls(jsonb_build_object('line_id', l.e -> 'id',
-        'description', left(case when k.known then l.e ->> 'description' else concat_ws(' · ', l.e ->> 'description', l.e #>> '{unit,label}') end, 300),
+        'description', left(public.interworkspace_line_text(l.e, k.known), 300),
         'quantity', l.e -> 'quantity', 'unit', case when k.known then l.e -> 'unit' end,
         'unit_price', trim_scale((l.e ->> 'unit_price_cents')::numeric / 100)::text, 'basis', 'net', 'base_quantity', '1',
-        'supply', case when s.supply_class in ('general', 'property', 'goods') then s.supply_class else 'general' end,
-        'item_id', case when s.supply_class = 'goods' then s.id end, 'variant_id', case when s.supply_class = 'goods' then f.variant_id end,
-        'service_id', case when s.supply_class <> 'goods' then s.id end,
+        'supply', case when s.stockable then 'goods' else coalesce(s.supply_class, 'general') end,
+        'item_id', case when s.stockable then s.id end, 'variant_id', case when s.stockable then f.variant_id end,
+        'service_id', case when not s.stockable then s.id end,
         'vat_rate_id', (select r.id from public.vat_rates r where r.id = s.vat_rate_id and r.active), 'price_source', 'manual')) order by l.i)
       from jsonb_array_elements(p_terms -> 'lines') with ordinality l(e, i)
-      left join lateral public.interworkspace_seller_item(p_workspace_id, l.e ->> 'article_code') f on true
+      left join lateral public.interworkspace_seller_item(p_workspace_id, p_customer, l.e ->> 'article_code') f on true
       left join public.services s on s.id = f.item_id
      cross join lateral (select public.unit_is_pickable(p_workspace_id, l.e #>> '{unit,code}', f.item_id) as known) k),
     null, null, p_request_id);
@@ -657,6 +717,7 @@ begin
     return jsonb_build_object('id', v_row.id, 'state', 'linked', 'version', v_row.version, 'kind', v_kind,
       'document_id', case v_kind when 'sales_order' then v_row.sales_order_id else v_row.purchase_order_id end);
   end if;
+  perform public.require_feature(p_workspace_id, 'interWorkspaceOrders');
   if v_row.state in ('linked', 'refused') then raise exception 'the proposal was answered' using errcode = 'DKQ20', detail = 'answered'; end if;
   if not public.interworkspace_stands(v_row) then
     raise exception 'the link of the proposal has ended' using errcode = 'DKQ18', detail = 'no_link';
@@ -686,7 +747,7 @@ begin
       perform public.customer_quote_decide(v_row.workspace_id, v_row.quote_id, v_row.document_revision, 'accepted',
         public.workspace_today(v_row.workspace_id), 'linked_business', '', null);
     end if;
-    v_made := (public.interworkspace_make_purchase_order(p_workspace_id, v_pair.supplier_id, v_row.payload, p_request_id) ->> 'id')::uuid;
+    v_made := (public.interworkspace_make_purchase_order(p_workspace_id, v_pair.supplier_id, v_row.payload, v_row.items, p_request_id) ->> 'id')::uuid;
     if v_row.origin = 'quote' then
       update public.purchase_orders set state = 'sent', sent_at = now(), sent_via = 'linked', revision = revision + 1 where id = v_made;
     end if;
@@ -741,6 +802,92 @@ end;
 $fn$;
 revoke execute on function public.refuse_counterpart_v1(uuid, uuid, integer, text, uuid) from public, anon;
 grant execute on function public.refuse_counterpart_v1(uuid, uuid, integer, text, uuid) to authenticated;
+
+-- Makes an item of the buyer from a line of a proposal it received that names none: the item with its name and unit, not for sale
+-- until it has a sales price, and with an article code the supplier's article at the net price. The existing save functions
+-- write both, each with its own right. Asked again it answers the item that is there: the order's row is the lock.
+--   order_line: named, the buyer's draft names the item now; changed, that draft has no such line any more; as_sent, the order is
+--               sent and keeps its line; none, there is no order yet and accepting names the item.
+--   next_order: mapped, the article code finds the item from now on; unmapped, the line has no code to find it by.
+create or replace function public.add_counterpart_item_v1(p_workspace_id uuid, p_id uuid, p_version integer, p_line_id uuid, p_request_id uuid)
+returns jsonb language plpgsql security definer set search_path = '' as $fn$
+declare
+  v_row public.interworkspace_orders;
+  v_supplier uuid;
+  v_line jsonb;
+  v_no int;
+  v_code text;
+  v_unit text;
+  v_known boolean;
+  v_text text;
+  v_item uuid;
+  v_made jsonb;
+  v_order public.purchase_orders;
+  v_said text := 'none';
+  v_line_id uuid;
+begin
+  if auth.uid() is null then raise exception 'items are added by whoever purchases' using errcode = 'DKN01'; end if;
+  if public.mcp_is_delegated() then raise exception 'items are added in the app by whoever purchases' using errcode = 'DKN01'; end if;
+  v_row := (public.interworkspace_received(p_workspace_id, p_id)).found_order;
+  if v_row.origin = 'purchase_order' then raise exception 'unknown proposal' using errcode = 'DKQ01'; end if;
+  if p_request_id is null then raise exception 'a request id is required' using errcode = 'DKQ06', detail = 'request'; end if;
+  perform public.require_feature(p_workspace_id, 'interWorkspaceOrders');
+  if v_row.version is distinct from p_version then
+    raise exception 'the proposal changed since it was read' using errcode = 'DKQ20', detail = 'stale';
+  end if;
+  if v_row.state = 'refused' then raise exception 'the proposal was answered' using errcode = 'DKQ20', detail = 'answered'; end if;
+  if not public.interworkspace_stands(v_row) then
+    raise exception 'the link of the proposal has ended' using errcode = 'DKQ18', detail = 'no_link';
+  end if;
+  select l.e, l.i into v_line, v_no from jsonb_array_elements(v_row.payload -> 'lines') with ordinality l(e, i) where l.e ->> 'id' = p_line_id::text;
+  if v_line is null then raise exception 'unknown line' using errcode = 'DKQ01'; end if;
+  select l.supplier_id into v_supplier from public.party_links l where l.id = v_row.party_link_id;
+  v_code := nullif(btrim(v_line ->> 'article_code'), '');
+  v_unit := nullif(btrim(v_line #>> '{unit,code}'), '');
+  v_known := public.unit_is_pickable(p_workspace_id, v_unit);
+  v_text := public.interworkspace_line_text(v_line, v_known);
+
+  select f.item_id into v_item from public.interworkspace_line_item(p_workspace_id, v_supplier, v_row.items, v_line) f;
+  if v_item is null then
+    if (v_line ->> 'service')::boolean then raise exception 'a service needs no item' using errcode = 'DKQ21', detail = 'service'; end if;
+    v_made := public.create_stock_item_v1(p_workspace_id, md5(p_request_id::text || ':item')::uuid,
+      jsonb_build_object('name', v_text, 'inventory_unit', case when v_known and v_unit is not null then v_unit else 'piece' end));
+    v_item := (v_made ->> 'item_id')::uuid;
+    perform public.save_stock_item_v1(p_workspace_id, v_item, (v_made ->> 'revision')::int, md5(p_request_id::text || ':offer')::uuid, '{"sellable": false}');
+    if v_code is not null then
+      perform public.save_supplier_item_mapping_v1(p_workspace_id, null, null, md5(p_request_id::text || ':article')::uuid,
+        jsonb_build_object('supplier_id', v_supplier, 'item_id', v_item, 'article_ref', v_code, 'net_price_cents', v_line -> 'unit_price_cents',
+          'price_currency', v_row.payload -> 'currency'));
+    end if;
+    update public.interworkspace_orders o set items = o.items || jsonb_build_object(p_line_id::text,
+      jsonb_build_object('item_id', v_item, 'names', public.interworkspace_line_names(v_line))) where o.id = v_row.id;
+  end if;
+
+  if v_row.purchase_order_id is not null then
+    select * into v_order from public.purchase_orders o where o.id = v_row.purchase_order_id for update;
+    v_said := case when v_order.state <> 'draft' then 'as_sent'
+                   when exists (select 1 from public.purchase_order_lines l where l.order_id = v_order.id and l.service_id = v_item) then 'named'
+                   else 'changed' end;
+    if v_said = 'changed' then
+      -- the line as it was made and not written anew since, at its own place first
+      select l.id into v_line_id from public.purchase_order_lines l
+       where l.order_id = v_order.id and l.service_id is null and l.description = left(v_text, 500)
+         and public.unit_is_convertible(p_workspace_id, v_item, l.unit) order by (l.line_no = v_no) desc, l.line_no limit 1;
+      if v_line_id is not null then
+        perform public.purchase_order_no_send_in_flight(v_order.id);
+        update public.purchase_order_lines set service_id = v_item where id = v_line_id;
+        -- a form that is open on the draft hears that it changed, rather than saving its line without the item
+        update public.purchase_orders set revision = revision + 1 where id = v_order.id;
+        v_said := 'named';
+      end if;
+    end if;
+  end if;
+  return jsonb_build_object('id', v_row.id, 'version', v_row.version, 'item_id', v_item, 'created', v_made is not null,
+    'order_line', v_said, 'next_order', case when v_code is null then 'unmapped' else 'mapped' end);
+end;
+$fn$;
+revoke execute on function public.add_counterpart_item_v1(uuid, uuid, integer, uuid, uuid) from public, anon;
+grant execute on function public.add_counterpart_item_v1(uuid, uuid, integer, uuid, uuid) to authenticated;
 
 -- The sales order made from an accepted quote becomes the seller's document of its linked order.
 create or replace function public.interworkspace_take_sales_order()

@@ -44,6 +44,7 @@ String? _linkedOrderRefusalWords(AppLocalizations l10n, String code, String? det
       _ => reason == _Reason.currency ? l10n.linkedOrderRefusedCurrency : l10n.linkedOrderRefusedDocument,
     },
     DkCode.dkq20 => reason == _Reason.answered ? l10n.linkedOrderRefusedAnswered : l10n.linkedOrderRefusedStale,
+    DkCode.dkq21 => l10n.linkedOrderRefusedService,
     _ => null,
   };
 }

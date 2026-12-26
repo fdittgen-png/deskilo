@@ -3,7 +3,7 @@
 -- side with its terms alone, and accepting makes the other side's own document, once. Sessions of the seller, the buyer, a person
 -- of the buyer without the right to purchase, an assistant and a third business. Rolled back.
 begin;
-select plan(81);
+select plan(129);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8001-%s', lpad((n + 509400000)::text, 12, '0'))::uuid
@@ -129,7 +129,7 @@ insert into public.party_links (id, workspace_id, subject_kind, supplier_id, tar
 do $do$ begin perform pg_temp.flag(102, 'interWorkspaceOrders', false); end $do$;
 select is(pg_temp.propose(1, 101, 'quote', (select id from t where k = 'q'), 1), 'ERR DKQ18 feature', 'with the feature off at the buyer nothing is proposed');
 do $do$ begin perform pg_temp.flag(102, 'interWorkspaceOrders', true); perform pg_temp.flag(101, 'interWorkspaceOrders', false); end $do$;
-select is(pg_temp.propose(1, 101, 'quote', (select id from t where k = 'q'), 1), 'ERR DKQ18 feature', 'nor with it off at the seller');
+select is(pg_temp.propose(1, 101, 'quote', (select id from t where k = 'q'), 1), 'ERR DKG01 {"feature": "interWorkspaceOrders"}', 'nor with it off at the seller, which hears that it is its own switch');
 select is(pg_temp.waits(1, 101), 'none', 'and what waits there is as before');
 do $do$ begin perform pg_temp.flag(101, 'interWorkspaceOrders', true); end $do$;
 select is(pg_temp.propose(1, 101, 'quote', (select id from t where k = 'q'), 1, true), 'ERR DKQ07', 'an assistant proposes nothing');
@@ -267,6 +267,140 @@ select is(pg_temp.propose(2, 102, 'purchase_order', (select id from t where k = 
 select is(pg_temp.reads_ref(1, 101, (select x from refs)), 'proposed 2 2 true', 'with its history too');
 select throws_ok(format('update public.interworkspace_orders set state = ''proposed'', answered_at = null, reason = '''' where quote_id = %L', (select id from t where k = 'r')), '23505', null,
   'a document has one order that is not ended');
+
+-- ── the switch of each side when a proposal is answered ──
+create or replace function pg_temp.offered(p_lines jsonb) returns uuid language plpgsql as $f$
+declare v uuid := pg_temp.quote(p_lines);
+begin perform pg_temp.propose(1, 101, 'quote', v, 1); return v; end $f$;
+insert into t values ('w', pg_temp.offered(jsonb_build_array(pg_temp.line(35, 'Stool', '1', '40'))));
+do $do$ begin perform pg_temp.flag(102, 'interWorkspaceOrders', false); end $do$;
+select is(pg_temp.accept(2, 102, (select id from t where k = 'w'), 1), 'ERR DKG01 {"feature": "interWorkspaceOrders"}', 'with its own switch off the buyer accepts nothing');
+select is(pg_temp.refuse(2, 102, (select id from t where k = 'w'), 1, 'Not now')::jsonb ->> 'state', 'refused', 'but still sends back what waits');
+do $do$ begin perform pg_temp.flag(102, 'interWorkspaceOrders', true); perform pg_temp.propose(1, 101, 'quote', (select id from t where k = 'w'), 1);
+  perform pg_temp.flag(101, 'interWorkspaceOrders', false); end $do$;
+select is(pg_temp.accept(2, 102, (select id from t where k = 'w'), 2), 'ERR DKQ18 feature', 'the switch of the other business is said as such');
+do $do$ begin perform pg_temp.flag(101, 'interWorkspaceOrders', true); end $do$;
+
+-- ── add to my items ──
+insert into public.services (id, workspace_id, name, price_cents, supply_class, stockable) values
+  (pg_temp.u(801), pg_temp.u(101), 'Oak desk', 30000, 'property', true), (pg_temp.u(802), pg_temp.u(101), 'Steel desk', 20000, 'property', true),
+  (pg_temp.u(803), pg_temp.u(101), 'Assembly', 5000, 'general', false), (pg_temp.u(804), pg_temp.u(101), 'Pine desk', 10000, 'property', true);
+insert into public.item_codes (workspace_id, item_id, code, kind) values (pg_temp.u(101), pg_temp.u(801), 'OAK-1', 'own'), (pg_temp.u(101), pg_temp.u(802), 'STEEL-1', 'own'),
+  (pg_temp.u(101), pg_temp.u(804), 'PINE-1', 'own');
+-- user n adds a line of the order with this document to the items of p_ws
+create or replace function pg_temp.adds(n int, p_ws int, p_doc uuid, p_version int, p_line int, p_client boolean default false, p_request uuid default gen_random_uuid())
+returns text language sql as $f$
+  select pg_temp.as_user(n, format('select public.add_counterpart_item_v1(%L, %L, %s, %L, %L)::text', pg_temp.u(p_ws), (pg_temp.row_of(p_doc)).id, p_version, pg_temp.u(p_line), p_request), p_client)
+$f$;
+create or replace function pg_temp.item(p_name text) returns uuid language sql as $f$ select id from public.services where workspace_id = pg_temp.u(102) and name = p_name $f$;
+create or replace function pg_temp.items() returns int language sql as $f$ select count(*)::int from public.services where workspace_id = pg_temp.u(102) $f$;
+-- what the buyer reads of each line's item, in the order of the lines
+create or replace function pg_temp.lines_of(n int, p_doc uuid) returns text language sql as $f$
+  select string_agg(l.e ->> 'item', ' ' order by l.i) from jsonb_array_elements(pg_temp.reads(n, 102, p_doc) -> 'lines') with ordinality l(e, i)
+$f$;
+insert into t values ('i', pg_temp.offered(jsonb_build_array(pg_temp.line(41, 'Oak desk', '2', '300', 'piece', jsonb_build_object('supply', 'goods', 'item_id', pg_temp.u(801))),
+  pg_temp.line(42, 'Shelf', '1', '50', 'crate'), pg_temp.line(43, 'Assembly', '1', '50', 'piece', jsonb_build_object('service_id', pg_temp.u(803))), pg_temp.line(44, 'Lamp', '2', '20'),
+  pg_temp.line(45, 'Fitting', '3', '30', 'h'))));
+create temp table items as select pg_temp.items() as before;
+select is(pg_temp.lines_of(2, (select id from t where k = 'i')), 'unmapped unmapped service unmapped service', 'the buyer reads which lines name no item of its own and which are services');
+select is(pg_temp.reads(2, 102, (select id from t where k = 'i')) #>> '{payload,lines,0,article_code}', 'OAK-1', 'with the article code of the seller');
+select is(pg_temp.reads(2, 102, (select id from t where k = 'i')) ->> 'can_add_items', 'true', 'and that it may add them');
+select is(pg_temp.reads(1, 101, (select id from t where k = 'i')) ->> 'can_add_items', 'false', 'the seller adds none of its own proposal');
+do $do$ begin update public.workspaces set role_permissions = '{"admin": ["issueInvoices"], "member": ["managePurchases"]}' where id = pg_temp.u(102); end $do$;
+select is(pg_temp.reads(3, 102, (select id from t where k = 'i')) ->> 'can_add_items', 'false', 'who purchases and does not write the items is offered nothing');
+select is(pg_temp.adds(3, 102, (select id from t where k = 'i'), 1, 41), 'ERR DKN01', 'and adds nothing: no right is lent');
+do $do$ begin update public.workspaces set role_permissions = '{"admin": ["issueInvoices"], "member": []}' where id = pg_temp.u(102); end $do$;
+select is(pg_temp.adds(3, 102, (select id from t where k = 'i'), 1, 41), 'ERR 42501', 'nor does a person who may not purchase');
+select is(pg_temp.adds(2, 102, (select id from t where k = 'i'), 1, 41, true), 'ERR DKN01', 'nor an assistant');
+select is(pg_temp.adds(1, 101, (select id from t where k = 'i'), 1, 41), 'ERR DKQ01', 'nor the seller');
+select is(pg_temp.adds(5, 103, (select id from t where k = 'i'), 1, 41), 'ERR DKQ01', 'nor a third business');
+select is(pg_temp.adds(2, 102, (select id from t where k = 'i'), 2, 41), 'ERR DKQ20 stale', 'another version than the one read is refused');
+select is(pg_temp.adds(2, 102, (select id from t where k = 'i'), 1, 49), 'ERR DKQ01', 'a line it does not have is not found');
+select is(pg_temp.adds(2, 102, (select id from t where k = 'i'), 1, 43), 'ERR DKQ21 service', 'a service needs no item');
+do $do$ begin perform pg_temp.flag(102, 'interWorkspaceOrders', false); end $do$;
+select is(pg_temp.adds(2, 102, (select id from t where k = 'i'), 1, 41), 'ERR DKG01 {"feature": "interWorkspaceOrders"}', 'with the switch off nothing is added');
+do $do$ begin perform pg_temp.flag(102, 'interWorkspaceOrders', true); end $do$;
+select is(pg_temp.items(), (select before from items), 'and none of it left an item');
+
+create temp table added as select pg_temp.adds(2, 102, (select id from t where k = 'i'), 1, 41, false, pg_temp.u(901))::jsonb as j;
+select is((select j - 'id' - 'item_id' from added), '{"version": 1, "created": true, "order_line": "none", "next_order": "mapped"}', 'a line becomes an item of the buyer');
+select is((select concat_ws('/', s.name, s.inventory_unit, s.stockable, s.purchasable, s.sellable, s.price_cents, m.article_ref, m.net_price_cents, m.price_currency, m.active)
+  from public.services s join public.supplier_item_mappings m on m.item_id = s.id and m.supplier_id = pg_temp.u(401) where s.id = (select (j ->> 'item_id')::uuid from added)),
+  'Oak desk/piece/t/t/f/0/OAK-1/30000/EUR/t', 'with its name and unit, the article code and net price at the supplier, and not for sale without a price of its own');
+select is(pg_temp.adds(2, 102, (select id from t where k = 'i'), 1, 41, false, pg_temp.u(901))::jsonb - 'created', (select j - 'created' from added), 'sent twice after a lost answer: the same item');
+select is(pg_temp.adds(2, 102, (select id from t where k = 'i'), 1, 41)::jsonb, (select j || '{"created": false}' from added), 'asked again by another request: the item that is there');
+select is(pg_temp.adds(2, 102, (select id from t where k = 'i'), 1, 44)::jsonb ->> 'next_order', 'unmapped', 'a line without an article code makes an item that the next order does not find by itself');
+select is(pg_temp.adds(2, 102, (select id from t where k = 'i'), 1, 44)::jsonb ->> 'created', 'false', 'yet twice makes one here too');
+do $do$ begin perform pg_temp.adds(2, 102, (select id from t where k = 'i'), 1, 42); end $do$;
+select is((select inventory_unit from public.services where id = pg_temp.item('Shelf · crate')), 'piece', 'a unit the buyer does not know stands in the name');
+select is(pg_temp.items() - (select before from items), 3, 'three lines made three items');
+select is((select count(*)::int from public.supplier_item_mappings where workspace_id = pg_temp.u(102)), 1, 'and the one with a code an article of the supplier');
+select is(pg_temp.lines_of(2, (select id from t where k = 'i')), 'mapped mapped service mapped service', 'the lines read as found');
+do $do$ begin perform pg_temp.accept(2, 102, (select id from t where k = 'i'), 1); end $do$;
+select is((select string_agg(coalesce(s.name, '-'), ', ' order by l.line_no) from public.purchase_order_lines l left join public.services s on s.id = l.service_id
+  where l.order_id = (pg_temp.row_of((select id from t where k = 'i'))).purchase_order_id), 'Oak desk, Shelf · crate, -, Lamp, -', 'and the order made of them names the items');
+
+-- the next order finds the article by its code; the order of a quote stands as sent
+insert into t values ('n', pg_temp.offered(jsonb_build_array(pg_temp.line(51, 'Oak desk', '1', '310', 'piece', jsonb_build_object('supply', 'goods', 'item_id', pg_temp.u(801))),
+  pg_temp.line(44, 'Lamp', '1', '20'), pg_temp.line(53, 'Steel desk', '1', '200', 'piece', jsonb_build_object('supply', 'goods', 'item_id', pg_temp.u(802))))));
+select is(pg_temp.lines_of(2, (select id from t where k = 'n')), 'mapped unmapped unmapped', 'the next order finds the item by the article code alone');
+do $do$ begin perform pg_temp.accept(2, 102, (select id from t where k = 'n'), 1); end $do$;
+select is(pg_temp.adds(2, 102, (select id from t where k = 'n'), 1, 53)::jsonb - 'id' - 'item_id', '{"version": 1, "created": true, "order_line": "as_sent", "next_order": "mapped"}',
+  'added after the quote was accepted, the item serves the next order');
+select is((select concat_ws('/', o.state, o.revision, l.service_id is null) from public.purchase_orders o join public.purchase_order_lines l on l.order_id = o.id and l.line_no = 3
+  where o.id = (pg_temp.row_of((select id from t where k = 'n'))).purchase_order_id), 'sent/2/t', 'and the order stands as it was sent');
+
+-- a draft takes the item
+insert into t select 'v', (pg_temp.as_user(1, format('select public.save_customer_order_draft_v1(%L, null, null, %L, %L, %L, '''', '''', %L)::text', pg_temp.u(101), pg_temp.u(301),
+  pg_temp.today(), pg_temp.today() + 9, jsonb_build_array(pg_temp.line(61, 'Bench', '2', '80'), pg_temp.line(62, 'Rack', '1', '30'))))::jsonb ->> 'order_id')::uuid;
+do $do$ begin perform pg_temp.as_user(1, format('select public.confirm_customer_order_v1(%L, %L, 1, 1)::text', pg_temp.u(101), (select id from t where k = 'v')));
+  perform pg_temp.propose(1, 101, 'sales_order', (select id from t where k = 'v'), 1); perform pg_temp.accept(2, 102, (select id from t where k = 'v'), 1); end $do$;
+create or replace function pg_temp.draft() returns text language sql as $f$
+  select concat_ws('/', o.state, o.revision, string_agg(concat_ws(' ', l.line_no, l.description, trim_scale(l.quantity), l.unit, l.unit_price_cents, l.service_id is not null), ', ' order by l.line_no))
+    from public.purchase_orders o join public.purchase_order_lines l on l.order_id = o.id where o.id = (pg_temp.row_of((select id from t where k = 'v'))).purchase_order_id group by o.id
+$f$;
+select is(pg_temp.adds(2, 102, (select id from t where k = 'v'), 1, 61)::jsonb ->> 'order_line', 'named', 'the draft of the buyer takes the item');
+select is(pg_temp.draft(), 'draft/2/1 Bench 2 piece 8000 t, 2 Rack 1 piece 3000 f', 'on its own line, and is a revision newer');
+select is(pg_temp.adds(2, 102, (select id from t where k = 'v'), 1, 61)::jsonb ->> 'order_line', 'named', 'asked again it says the same');
+select is(pg_temp.draft(), 'draft/2/1 Bench 2 piece 8000 t, 2 Rack 1 piece 3000 f', 'and changes nothing');
+do $do$ begin update public.purchase_order_lines set description = 'Another rack' where description = 'Rack' and workspace_id = pg_temp.u(102); end $do$;
+select is(pg_temp.adds(2, 102, (select id from t where k = 'v'), 1, 62)::jsonb ->> 'order_line', 'changed', 'a line the buyer wrote anew is left as it is');
+
+-- what the line names decides, not its id alone; what was sent back or ended takes no item
+insert into t values ('y', pg_temp.offered(jsonb_build_array(pg_temp.line(71, 'Mat', '1', '15'))));
+do $do$ begin perform pg_temp.adds(2, 102, (select id from t where k = 'y'), 1, 71);
+  perform pg_temp.quote(jsonb_build_array(pg_temp.line(71, 'Mat', '2', '14')), (select id from t where k = 'y')); perform pg_temp.propose(1, 101, 'quote', (select id from t where k = 'y'), 2); end $do$;
+select is(pg_temp.lines_of(2, (select id from t where k = 'y')), 'mapped', 'another price or quantity in a revision keeps the item');
+do $do$ begin perform pg_temp.quote(jsonb_build_array(pg_temp.line(71, 'Curtain', '2', '14')), (select id from t where k = 'y')); perform pg_temp.propose(1, 101, 'quote', (select id from t where k = 'y'), 3); end $do$;
+select is(pg_temp.lines_of(2, (select id from t where k = 'y')), 'unmapped', 'another thing on the same line does not');
+do $do$ begin perform pg_temp.refuse(2, 102, (select id from t where k = 'y'), 3, 'No'); end $do$;
+select is(pg_temp.adds(2, 102, (select id from t where k = 'y'), 3, 71), 'ERR DKQ20 answered', 'nothing is added from what was sent back');
+
+-- ── the seller finds its item by its own code, then by the customer's ──
+insert into public.customer_item_codes (workspace_id, customer_id, item_id, code, kind) values
+  (pg_temp.u(101), pg_temp.u(301), pg_temp.u(802), 'C-7', 'reference'), (pg_temp.u(101), pg_temp.u(301), pg_temp.u(804), 'OAK-1', 'reference'),
+  (pg_temp.u(101), pg_temp.u(301), pg_temp.u(802), '4006381333931', 'barcode'), (pg_temp.u(101), pg_temp.u(301), pg_temp.u(804), 'AB12', 'rfid'),
+  (pg_temp.u(101), pg_temp.u(301), pg_temp.u(802), 'C-8', 'reference'), (pg_temp.u(101), pg_temp.u(301), pg_temp.u(804), 'C-8', 'barcode');
+create or replace function pg_temp.sells(p_code text) returns text language sql as $f$
+  select coalesce((select s.name from public.interworkspace_seller_item(pg_temp.u(101), pg_temp.u(301), p_code) f join public.services s on s.id = f.item_id), 'none')
+$f$;
+do $do$ begin perform pg_temp.flag(101, 'customerItemCodes', true); end $do$;
+select is(pg_temp.sells('PINE-1'), 'Pine desk', 'a code of the seller finds its item');
+select is(pg_temp.sells('C-7') || ', ' || pg_temp.sells('4006381333931'), 'Steel desk, Steel desk', 'so does the reference or the barcode of the customer');
+select is(pg_temp.sells('OAK-1'), 'Oak desk', 'where both have the code, the seller''s own comes first');
+select is(pg_temp.sells('AB12') || ', ' || pg_temp.sells('C-8'), 'none, none', 'a tag is no article code, and one code for two articles finds neither');
+insert into public.supplier_item_mappings (workspace_id, supplier_id, item_id, article_ref) select pg_temp.u(102), pg_temp.u(401), pg_temp.item('Lamp'), 'C-7';
+insert into t values ('z', pg_temp.purchase(jsonb_build_array(jsonb_build_object('service_id', pg_temp.item('Lamp'), 'description', 'Desk', 'quantity', '1', 'unit', 'piece', 'unit_price_cents', 900)), 704));
+do $do$ begin perform pg_temp.propose(2, 102, 'purchase_order', (select id from t where k = 'z'), 2); end $do$;
+select is(pg_temp.reads(1, 101, (select id from t where k = 'z')) #>> '{lines,0,item}', 'mapped', 'a purchase order with the code of the customer reads as found');
+do $do$ begin perform pg_temp.accept(1, 101, (select id from t where k = 'z'), 1); end $do$;
+select is((select r.lines #>> '{0,item_id}' from public.customer_order_revisions r where r.order_id = (pg_temp.row_of((select id from t where k = 'z'))).sales_order_id), pg_temp.u(802)::text,
+  'and the draft of the seller names its own item');
+do $do$ begin perform pg_temp.flag(101, 'customerItemCodes', false); end $do$;
+select is(pg_temp.sells('C-7'), 'none', 'with the codes of customers off only its own count');
+
+do $do$ begin perform pg_temp.as_user(1, format('select public.revoke_party_link_v1(%L)::text', pg_temp.u(622))); end $do$;
+select is(pg_temp.adds(2, 102, (select id from t where k = 'n'), 1, 44), 'ERR DKQ18 no_link', 'once the link has ended nothing is added');
 
 select is(pg_temp.books(), (select before from money), 'no bill, invoice, posting, request or received invoice came of any of it');
 

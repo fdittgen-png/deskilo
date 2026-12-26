@@ -34,7 +34,10 @@ begin
       'id', v_in ->> 'line_id', 'description', v_in ->> 'description', 'quantity', v_in ->> 'quantity',
       'unit', case when v_in ? 'unit' then jsonb_build_object('code', v_in #>> '{unit,code}', 'label', v_in #>> '{unit,label}') end,
       'unit_price_cents', v_cents::bigint,
-      'article_code', public.interworkspace_seller_code(p_workspace_id, (v_in ->> 'item_id')::uuid, (v_in ->> 'variant_id')::uuid))));
+      'article_code', public.interworkspace_seller_code(p_workspace_id, (v_in ->> 'item_id')::uuid, (v_in ->> 'variant_id')::uuid),
+      'service', case when v_in ->> 'service_id' is not null or v_in ->> 'supply' = 'property' or jsonb_typeof(v_in -> 'charge') = 'object'
+        or v_in ->> 'supply' <> 'goods' and exists (select 1 from public.workspace_units u
+             where u.workspace_id = p_workspace_id and u.code = v_in #>> '{unit,code}' and u.dimension = 'time') then true end)));
   end loop;
   if v_total is distinct from (select sum((t ->> 'net_cents')::bigint) from jsonb_array_elements(p_frozen #> '{totals,vat_totals}') t) then
     raise exception 'the lines do not give the total of the document' using errcode = 'DKQ19', detail = 'document';

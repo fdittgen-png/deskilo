@@ -10,5 +10,8 @@
   "linkedOrderRefusedCurrency": "Die beiden Betriebe verwenden nicht dieselbe Währung.",
   "linkedOrderRefusedDocument": "Die Positionen dieses Dokuments lassen sich so nicht übergeben.",
   "linkedOrderRefusedStale": "Das wurde geändert, seit Sie es geöffnet haben. Öffnen Sie es erneut und sehen Sie die aktuelle Fassung an.",
-  "linkedOrderRefusedAnswered": "Dieser Vorschlag wurde bereits beantwortet."
+  "linkedOrderRefusedAnswered": "Dieser Vorschlag wurde bereits beantwortet.",
+  "linkedOrderRefusedService": "Diese Position ist eine Leistung. Sie braucht keinen Artikel in Ihrem Lager.",
+  "quoteDecisionByLinkedBusiness": "Vom verknüpften Unternehmen in seinem eigenen DesKilo angenommen, am {date}.",
+  "purchaseOrderSentLinked": "Über die Verknüpfung mit diesem Lieferanten bestellt"
 }

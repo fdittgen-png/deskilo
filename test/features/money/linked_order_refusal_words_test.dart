@@ -21,11 +21,12 @@ void main() {
         (DkCode.dkq19, 'document'),
         (DkCode.dkq20, 'stale'),
         (DkCode.dkq20, 'answered'),
+        (DkCode.dkq21, 'service'),
       ])
         FeatureRefusals.wordsFor(l10n, code, detail),
     ];
     expect(said, everyElement(isNotNull));
-    expect(said.toSet(), hasLength(8));
+    expect(said.toSet(), hasLength(9));
     expect(said[3], contains('Line 3'));
   });
 }

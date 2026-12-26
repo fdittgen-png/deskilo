@@ -48,5 +48,22 @@
   "linkedOrderRefusedAnswered": "This proposal was already answered.",
   "@linkedOrderRefusedAnswered": {
     "description": "why a proposal to a linked business, or the answer to one, was refused"
+  },
+  "linkedOrderRefusedService": "This line is a service. It needs no item in your stock.",
+  "@linkedOrderRefusedService": {
+    "description": "why a line of a linked order is not added to the items"
+  },
+  "quoteDecisionByLinkedBusiness": "Accepted by the linked business in its own DesKilo, on {date}.",
+  "@quoteDecisionByLinkedBusiness": {
+    "description": "the answer to a quote that the linked customer gave in its own business; date is the day of the answer",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderSentLinked": "Ordered through the link with this supplier",
+  "@purchaseOrderSentLinked": {
+    "description": "how a purchase order reached its supplier: by accepting what the linked business proposed"
   }
 }

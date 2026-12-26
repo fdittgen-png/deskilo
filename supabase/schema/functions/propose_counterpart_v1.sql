@@ -35,6 +35,8 @@ begin
     raise exception 'unknown kind of document' using errcode = 'DKQ06', detail = 'kind';
   end if;
   if v_customer is null and v_purchase.id is null then raise exception 'unknown document' using errcode = 'DKQ01'; end if;
+  perform public.require_feature(p_workspace_id, 'interWorkspaceOrders');
+  if p_kind = 'quote' then perform public.require_feature(p_workspace_id, 'salesOrders'); end if;
   if p_request_id is null then raise exception 'a request id is required' using errcode = 'DKQ06', detail = 'request'; end if;
 
   -- the pair first, then the document's rows, then the document: accepting takes them in the same order. Of several businesses

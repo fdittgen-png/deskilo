@@ -25,6 +25,7 @@ begin
     return jsonb_build_object('id', v_row.id, 'state', 'linked', 'version', v_row.version, 'kind', v_kind,
       'document_id', case v_kind when 'sales_order' then v_row.sales_order_id else v_row.purchase_order_id end);
   end if;
+  perform public.require_feature(p_workspace_id, 'interWorkspaceOrders');
   if v_row.state in ('linked', 'refused') then raise exception 'the proposal was answered' using errcode = 'DKQ20', detail = 'answered'; end if;
   if not public.interworkspace_stands(v_row) then
     raise exception 'the link of the proposal has ended' using errcode = 'DKQ18', detail = 'no_link';
@@ -54,7 +55,7 @@ begin
       perform public.customer_quote_decide(v_row.workspace_id, v_row.quote_id, v_row.document_revision, 'accepted',
         public.workspace_today(v_row.workspace_id), 'linked_business', '', null);
     end if;
-    v_made := (public.interworkspace_make_purchase_order(p_workspace_id, v_pair.supplier_id, v_row.payload, p_request_id) ->> 'id')::uuid;
+    v_made := (public.interworkspace_make_purchase_order(p_workspace_id, v_pair.supplier_id, v_row.payload, v_row.items, p_request_id) ->> 'id')::uuid;
     if v_row.origin = 'quote' then
       update public.purchase_orders set state = 'sent', sent_at = now(), sent_via = 'linked', revision = revision + 1 where id = v_made;
     end if;

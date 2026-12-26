@@ -10,5 +10,8 @@
   "linkedOrderRefusedCurrency": "Les deux entreprises n’utilisent pas la même devise.",
   "linkedOrderRefusedDocument": "Les lignes de ce document ne peuvent pas être transmises telles quelles.",
   "linkedOrderRefusedStale": "Ce document a changé depuis que vous l’avez ouvert. Ouvrez-le à nouveau et regardez la version actuelle.",
-  "linkedOrderRefusedAnswered": "Cette proposition a déjà reçu une réponse."
+  "linkedOrderRefusedAnswered": "Cette proposition a déjà reçu une réponse.",
+  "linkedOrderRefusedService": "Cette ligne est une prestation. Elle n’a pas besoin d’article dans votre stock.",
+  "quoteDecisionByLinkedBusiness": "Accepté par l’entreprise liée dans son propre DesKilo, le {date}.",
+  "purchaseOrderSentLinked": "Commandé par le lien avec ce fournisseur"
 }
