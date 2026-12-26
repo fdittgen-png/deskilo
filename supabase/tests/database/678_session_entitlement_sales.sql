@@ -5,7 +5,7 @@
 -- paid it stays pending, a match that reaches the total activates it once. Sold on credit it is active at once, with who
 -- decided and why, the invoice open. A grant is active with no invoice. A member sells and grants nothing. Rolled back.
 begin;
-select plan(25);
+select plan(26);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00003634' || lpad(n::text, 4, '0'))::uuid;
@@ -82,6 +82,8 @@ select is(pg_temp.f(current_setting('t.s1'), 'state'), 'pending', 'sold, the pas
 select is((select (i.total_cents::text || ' ' || jsonb_array_length(i.lines)::text || ' ' || (i.lines -> 0 -> 'commercial' ->> 'quantity'))
              from public.invoices i where i.id = pg_temp.f(current_setting('t.s1'), 'invoice_id')::uuid),
           '12000 1 1', 'one invoice of one line: one pass at its price, its ten sessions are not the quantity');
+select is((select i.lines #>> '{0,commercial,sells}' from public.invoices i where i.id = pg_temp.f(current_setting('t.s1'), 'invoice_id')::uuid),
+          'service', 'a pass for classes is a service');
 select is((select (e.source_line_id::text = (i.lines -> 0 -> 'commercial' ->> 'line_id'))::text
              from public.session_entitlements e join public.invoices i on i.id = e.source_invoice_id
             where e.id = pg_temp.f(current_setting('t.s1'), 'entitlement_id')::uuid), 'true',

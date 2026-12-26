@@ -11,12 +11,16 @@ AS $function$
            -- the kind postings and the VAT return read a line by: goods, and everything else is a service
            case when x.l #>> '{commercial,supply}' = 'goods' then 'goods' else 'service' end as kind,
            x.l #>> '{commercial,supply}' = 'property' as property,
+           x.l #> '{commercial,sells}' is not null as answered,
+           case x.l #>> '{commercial,supply}' when 'goods' then 'goods' when 'property' then 'service'
+                else x.l #>> '{commercial,sells}' end as sells,
            (x.l #>> '{commercial,amounts,gross_minor}')::numeric as gross,
            (select d ->> 'vat_rate_id' from jsonb_array_elements(p_draft_lines) d
              where d ->> 'line_id' = x.l #>> '{commercial,line_id}' limit 1) as rate_id
       from jsonb_array_elements(p_frozen_lines) with ordinality x (l, o)),
   part as (
-    select min(o) as first, percent, category, kind, bool_and(property) as property, sum(gross) as gross,
+    select min(o) as first, percent, category, kind, bool_and(property) as property,
+           case when bool_or(answered) and count(sells) = count(*) and min(sells) = max(sells) then min(sells) end as sells, sum(gross) as gross,
            (array_agg(rate_id order by o))[1] as rate_id, sum(sum(gross)) over () as whole
       from line group by percent, category, kind),
   share as (
@@ -26,7 +30,7 @@ AS $function$
   final as (
     select s.*, s.units + case when s.rank <= p_amount - sum(s.units) over () then 1 else 0 end as cents from share s)
   select coalesce(jsonb_agg(jsonb_strip_nulls(jsonb_build_object(
-           'percent', percent, 'category', category, 'for', kind,
+           'percent', percent, 'category', category, 'for', kind, 'sells', sells,
            'supply', case when property then 'property' else 'general' end,
            'vat_rate_id', rate_id, 'gross_minor', cents::bigint)) order by first), '[]'::jsonb)
     from final where cents > 0

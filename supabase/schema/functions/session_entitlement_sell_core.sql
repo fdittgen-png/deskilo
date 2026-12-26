@@ -48,7 +48,7 @@ begin
   v_line := jsonb_strip_nulls(jsonb_build_object(
     'description', v_p.name, 'quantity', '1',
     'unit_price', trim_scale(v_p.price_minor::numeric / power(10::numeric, v_digits))::text,
-    'basis', 'gross', 'supply', 'general', 'base_quantity', '1',
+    'basis', 'gross', 'supply', 'general', 'sells', 'service', 'base_quantity', '1',
     'unit', jsonb_build_object('code', 'piece', 'label', 'pc', 'un_ece_code', 'H87'),
     'service_id', v_p.catalogue_item_id,
     'vat_rate_id', (select s.vat_rate_id from public.services s

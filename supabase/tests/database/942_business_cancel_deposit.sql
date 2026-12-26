@@ -8,7 +8,7 @@
 -- cancel. Where the country names no arrhes, the business's cancellation returns the deposit and offers nothing more.
 -- The deposit line is named Arrhes in France and keeps each language's ordinary word elsewhere. Rolled back.
 begin;
-select plan(29);
+select plan(30);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00053380' || lpad(n::text, 4, '0'))::uuid;
@@ -158,6 +158,10 @@ select is((select format('%s|%s|%s|%s|%s|%s', d.outcome, c.total_cents, i.total_
              join public.invoices i on i.id = d.compensation_invoice_id where d.id = (pg_temp.dep('12:00', 4)).id),
           'returned|-1500|-1200|t|Indemnité d''annulation par le prestataire (arrhes) : Massage|O',
           'her arrhes are returned and the compensation is credited apart, outside the scope of VAT');
+select is((select concat_ws(' ', a.lines #>> '{0,commercial,sells}', coalesce(i.lines #>> '{0,commercial,sells}', '-'))
+             from public.session_deposits d join public.invoices a on a.id = d.invoice_id
+             join public.invoices i on i.id = d.compensation_invoice_id where d.id = (pg_temp.dep('12:00', 4)).id),
+          'service -', 'the deposit was for a service, the compensation sells nothing');
 select is(pg_temp.biz_cancel(1, 907, (pg_temp.dep('12:00', 4)).booking_id, 1500), 'ERR DKO10',
           'the same request with another amount is another request: refused');
 select is(pg_temp.f(pg_temp.biz_cancel(1, 907, (pg_temp.dep('12:00', 4)).booking_id, 1200), 'compensation_invoice_id')

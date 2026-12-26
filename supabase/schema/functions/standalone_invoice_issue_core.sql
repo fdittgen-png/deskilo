@@ -136,7 +136,7 @@ begin
               else '' end;
     if v_cat <> '' then v_pct := 0; end if;
     v_out := public.standalone_invoice_line_v1(
-      case when v_supply = 'goods' then v_in || jsonb_build_object('supply', 'general') else v_in end, v_idx, v_ws.currency_code, v_pct,
+      case when v_supply = 'goods' then (v_in - 'sells') || jsonb_build_object('supply', 'general') else v_in end, v_idx, v_ws.currency_code, v_pct,
       case when v_cat <> '' then v_cat when v_pct > 0 then 'S' else v_zero end, v_tp);
     if jsonb_array_length(v_out -> 'missing') > 0 then
       v_missing := v_missing || array(select jsonb_array_elements_text(v_out -> 'missing'));
