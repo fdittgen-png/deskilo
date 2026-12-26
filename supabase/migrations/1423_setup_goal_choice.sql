@@ -24,6 +24,7 @@ on conflict (key) do nothing;
 -- END GENERATED SEED
 
 -- the goals, their steps and functions, and their order for each kind of business
+-- restates 1383
 create or replace function public.setup_goal_table()
 returns jsonb language sql immutable set search_path = public as $fn$
   select $json${"steps":{"invoice":["legal_identity","payment_methods"],"class_booking":["session_services","session_timetable"],"appointment":["session_services","session_practitioners"],"place_booking":["places","pricing"],"membership_fee":["pricing","invite"],"quote":["legal_identity"],"time":[]},"needs":{"invoice":"invoicing","class_booking":"sessions","appointment":"sessionAppointments","place_booking":"placeBooking","membership_fee":"subscriptionInvoices","quote":"customerQuotes","time":"projectTime"},"order":{"coworking":["place_booking","membership_fee","invoice"],"studio":["class_booking","appointment","invoice"],"practice":["appointment","class_booking","invoice"],"salon":["appointment","class_booking","invoice"],"freelancer":["invoice","quote","time"],"shop":["invoice"],"service":["invoice","quote","time"],"association":["membership_fee","invoice","place_booking"]},"usual_order":["place_booking","class_booking","appointment","invoice","membership_fee"],"all":["invoice","class_booking","appointment","place_booking","membership_fee","quote","time"]}$json$::jsonb;
@@ -31,6 +32,7 @@ $fn$;
 revoke execute on function public.setup_goal_table() from public, anon, authenticated;
 
 -- every piece that can be missing, with the step of the setup that repairs it
+-- restates 1421
 create or replace function public.setup_goal_missing_steps()
 returns jsonb language sql immutable set search_path = public as $$
   select '{
@@ -69,6 +71,7 @@ $$;
 revoke execute on function public.setup_goal_time_missing(uuid) from public, anon, authenticated;
 
 -- whether [p_goal] can be done now, or the one piece that is missing
+-- restates 1421
 create or replace function public.setup_goal_ready(p_workspace_id uuid, p_goal text)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -104,6 +107,7 @@ $fn$;
 revoke execute on function public.setup_goal_ready(uuid, text) from public, anon, authenticated;
 
 -- whether [p_goal] has happened; a sample record is no first time
+-- restates 1383
 create or replace function public.setup_goal_reached(p_workspace_id uuid, p_goal text, p_steps jsonb)
  RETURNS boolean
  LANGUAGE sql
@@ -140,6 +144,7 @@ revoke execute on function public.setup_goal_reached(uuid, text, jsonb) from pub
 
 -- The first goal of the business: the owner's choice while its function is on, otherwise the first of its kind that is on
 -- and has a step that applies. Null when there is nothing to choose from either.
+-- restates 1421
 create or replace function public.setup_first_goal(p_workspace_id uuid, p_steps jsonb)
 returns jsonb language sql stable security definer set search_path = public as $$
   with facts as materialized (
@@ -177,6 +182,7 @@ $$;
 revoke execute on function public.setup_first_goal(uuid, jsonb) from public, anon, authenticated;
 
 -- the assistants' get_setup_status names the two new keys
+-- restates 1421
 create or replace function public.mcp_operation_catalogue()
 returns jsonb
 language sql
