@@ -12,8 +12,8 @@
 --   * save_customer_item_code_v1 makes or edits one, customer_item_codes_v1 lists those of a customer or of an item.
 --   * customer_item_code_resolve_v1 says what a scanned or typed code means on an order for a customer.
 --   * An order names the customer's preferred code of each goods line, frozen when it is confirmed.
--- Who may: a code, whoever configures the stock (manageStock), as a supplier's article number; reading them, whoever may read
--- the customers or the stock; asking what a code means, whoever may write an order.
+-- Who may: reading them, whoever may read the customers, by item too; saving one, whoever configures the stock (manageStock, as
+-- for a supplier's article number) and may read the customers; asking what a code means, whoever may write an order.
 -- Refusals: DKN01 not allowed; DKG01 the function or the stock is switched off; DKG04 no such code; DKG10 the code changed
 -- since it was read; DKG07 the request id was used for something else; DKG11 with the field and the reason; for a code that fits
 -- two articles also articles, both of them with their names.
@@ -43,7 +43,7 @@ create table public.customer_item_codes (
 );
 select public.ensure_system_columns('customer_item_codes');
 select public.ensure_table_guards('public.customer_item_codes',
-  array['viewStock', 'manageStock', 'manageBillingCustomers', 'issueInvoices', 'viewFinances']);
+  array['manageBillingCustomers', 'issueInvoices', 'viewFinances']); -- the rights of billing_customers_readable
 create unique index customer_item_codes_preferred on public.customer_item_codes (customer_id, item_id, variant_id, unit)
   nulls not distinct where preferred and active;
 create index customer_item_codes_item on public.customer_item_codes (workspace_id, item_id);
@@ -103,6 +103,9 @@ declare
   v_result jsonb;
 begin
   perform public.stock_config_actor(p_workspace_id);
+  if not public.billing_customers_readable(p_workspace_id) then
+    raise exception 'a customer''s code is saved by whoever may read the customers too' using errcode = 'DKN01';
+  end if;
   if not public.customer_item_codes_on(p_workspace_id) then
     raise exception 'the codes of customers are off in this business' using errcode = 'DKG01';
   end if;
@@ -180,13 +183,11 @@ revoke execute on function public.save_customer_item_code_v1(uuid, uuid, integer
 grant execute on function public.save_customer_item_code_v1(uuid, uuid, integer, uuid, jsonb) to authenticated, service_role;
 
 -- The codes of one customer or of one item, also those no longer used, with the names a card shows. For whoever may read the
--- customers (billing_customers_readable) or the stock.
+-- customers, by item too: the answer names them, so the right to see the stock does not open it.
 create function public.customer_item_codes_v1(p_workspace_id uuid, p_customer_id uuid default null, p_item_id uuid default null)
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
 begin
-  if auth.uid() is null or public.mcp_is_delegated()
-     or not (public.billing_customers_readable(p_workspace_id) or public.has_permission(p_workspace_id, 'viewStock')
-             or public.has_permission(p_workspace_id, 'manageStock')) then
+  if not public.billing_customers_readable(p_workspace_id) then
     raise exception 'not allowed to read the codes of customers' using errcode = 'DKN01';
   end if;
   if not public.customer_item_codes_on(p_workspace_id) then
@@ -333,6 +334,70 @@ end;
 $fn$;
 revoke execute on function public.customer_item_code_resolve_v1(uuid, uuid, text) from public, anon;
 grant execute on function public.customer_item_code_resolve_v1(uuid, uuid, text) to authenticated, service_role;
+
+-- ── the code on an order ────────────────────────────────────────────────────────────────────────────────────────────
+-- the customer's preferred code of each goods line of [p_lines], by line: the one of the line's unit, else the one without a
+-- unit; a line without any has no entry
+create function public.document_lines_customer_code(p_workspace_id uuid, p_customer_id uuid, p_lines jsonb)
+returns jsonb language sql stable security definer set search_path = public as $fn$
+  select coalesce(jsonb_object_agg(e ->> 'line_id', x.code), '{}'::jsonb)
+    from jsonb_array_elements(case when jsonb_typeof(p_lines) = 'array' then p_lines else '[]'::jsonb end) e
+   cross join lateral (
+      select jsonb_build_object('code', c.code, 'kind', c.kind) as code
+        from public.customer_item_codes c
+       where c.workspace_id = p_workspace_id and c.customer_id = p_customer_id and c.preferred and c.active
+         and c.item_id::text = e ->> 'item_id' and c.variant_id::text is not distinct from nullif(e ->> 'variant_id', '')
+         and (c.unit is null or c.unit = e #>> '{unit,code}')
+       order by c.unit nulls last limit 1) x
+   where e ->> 'supply' = 'goods' and coalesce(e ->> 'line_id', '') <> ''
+$fn$;
+revoke execute on function public.document_lines_customer_code(uuid, uuid, jsonb) from public, anon, authenticated;
+
+-- The keys line_customer_code and line_customer_code_frozen of a revision: what its confirmation froze, and on a draft what
+-- the codes say today. Switched off there are no such keys, and a revision confirmed without them never gets any: the
+-- customer's confirmation did not carry a code either.
+create function public.customer_order_line_customer_code(o public.customer_orders, r public.customer_order_revisions)
+returns jsonb language sql stable security definer set search_path = public as $fn$
+  select case when not public.customer_item_codes_on(o.workspace_id) then '{}'::jsonb
+              when r.frozen ? 'line_customer_code' then
+                jsonb_build_object('line_customer_code', r.frozen -> 'line_customer_code', 'line_customer_code_frozen', true)
+              when r.status <> 'draft' then '{}'::jsonb
+              else jsonb_build_object('line_customer_code',
+                                      public.document_lines_customer_code(o.workspace_id, o.subject_member_id, r.lines),
+                                      'line_customer_code_frozen', false) end
+$fn$;
+revoke execute on function public.customer_order_line_customer_code(public.customer_orders, public.customer_order_revisions)
+  from public, anon, authenticated;
+
+-- customer_order_json: the customer's code of each line, on its revision; confirm_customer_order_v1: the codes become part
+-- of what is frozen
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.customer_order_json(public.customer_orders)'::regprocedure),
+    $o$        || public.customer_order_line_tracking(o, r)$o$,
+    $n$        || public.customer_order_line_tracking(o, r)
+        -- what the customer calls each goods line, frozen at confirmation
+        || public.customer_order_line_customer_code(o, r)$n$);
+  if v_def is null then
+    raise exception '1400: the customer_order_json anchor is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+  v_def := pg_temp.anchor_replace(
+    pg_get_functiondef('public.confirm_customer_order_v1(uuid, uuid, integer, integer)'::regprocedure),
+    $o$    || case when public.feature_effective(p_workspace_id, 'goodsDelivery') is true and v_o.order_type <> 'return'$o$,
+    $n$    || case when public.customer_item_codes_on(p_workspace_id)
+            then jsonb_build_object('line_customer_code',
+                                    public.document_lines_customer_code(p_workspace_id, v_o.subject_member_id, v_rev.lines))
+            else '{}'::jsonb end
+    || case when public.feature_effective(p_workspace_id, 'goodsDelivery') is true and v_o.order_type <> 'return'$n$);
+  if v_def is null then
+    raise exception '1400: the confirm_customer_order_v1 anchor is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
 
 -- BEGIN FEATURE REGISTRY ROWS (dart run tool/build_feature_registry_sql.dart)
 insert into public.feature_registry_entries (feature_key, parent, default_on, core, countries) values

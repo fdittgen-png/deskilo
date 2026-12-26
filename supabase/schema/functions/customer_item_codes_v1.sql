@@ -7,9 +7,7 @@ CREATE OR REPLACE FUNCTION public.customer_item_codes_v1(p_workspace_id uuid, p_
  SET search_path TO 'public'
 AS $function$
 begin
-  if auth.uid() is null or public.mcp_is_delegated()
-     or not (public.billing_customers_readable(p_workspace_id) or public.has_permission(p_workspace_id, 'viewStock')
-             or public.has_permission(p_workspace_id, 'manageStock')) then
+  if not public.billing_customers_readable(p_workspace_id) then
     raise exception 'not allowed to read the codes of customers' using errcode = 'DKN01';
   end if;
   if not public.customer_item_codes_on(p_workspace_id) then

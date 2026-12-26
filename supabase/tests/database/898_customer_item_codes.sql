@@ -3,7 +3,7 @@
 -- lines of an order when it is confirmed. Before the first call of each function the session forgets its plans, so that
 -- the call runs as on a new connection. Rolled back.
 begin;
-select plan(68);
+select plan(75);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00008982' || lpad(n::text, 4, '0'))::uuid;
@@ -62,6 +62,8 @@ insert into public.services (id, workspace_id, name, price_cents, active, invent
   (pg_temp.u(404), pg_temp.u(101), 'Old lamps', 1000, false, 'piece', 'none', true),
   (pg_temp.u(405), pg_temp.u(102), 'Their mugs', 1000, true, 'piece', 'none', true),
   (pg_temp.u(406), pg_temp.u(101), 'Bowls', 1000, true, 'piece', 'none', true);
+insert into public.workspace_units (workspace_id, code, label, dimension, factor_num, factor_den) values
+  (pg_temp.u(101), 'box', 'Box', 'count', 1, 1), (pg_temp.u(101), 'carton', 'Carton', 'count', 1, 1) on conflict do nothing;
 insert into public.item_units (workspace_id, item_id, unit, factor_num, factor_den) values
   (pg_temp.u(101), pg_temp.u(401), 'box', 12, 1), (pg_temp.u(101), pg_temp.u(401), 'carton', 48, 1);
 insert into public.item_variants (id, workspace_id, item_id, canonical) values
@@ -71,6 +73,7 @@ insert into public.item_codes (workspace_id, item_id, unit, variant_id, code, ki
   (pg_temp.u(101), pg_temp.u(401), 'box', null, 'OWN-MUG-BOX', 'own'),
   (pg_temp.u(101), pg_temp.u(403), null, pg_temp.u(501), 'OWN-SHIRT-M', 'own'),
   (pg_temp.u(101), pg_temp.u(402), null, null, '4006381333931', 'gtin'),
+  (pg_temp.u(101), pg_temp.u(406), null, null, '80614141123458', 'gtin'),
   (pg_temp.u(101), pg_temp.u(404), null, null, 'OWN-LAMP', 'own');
 insert into public.stock_tags (workspace_id, code, tag_kind, owner_kind, item_id) values
   (pg_temp.u(101), 'E280689400008982', 'uid', 'item', pg_temp.u(402));
@@ -183,6 +186,7 @@ select is(pg_temp.means('c.a', x.code), x.answer, x.says) from (values
   ('4006381333931', 'item gtin Cups', 'our barcode'),
   ('04006381333931', 'item gtin Cups', 'and the same number in its longer form'),
   ('e2 80 68 94 00 00 89 82', 'item tag Cups', 'a tag in force comes before the customer''s code'),
+  ('3074257BF7194E4000001A85', 'item sgtin Bowls', 'a tag that carries the number of our barcode'),
   ('E280689400008983', 'item customer_code Mugs', 'a retired tag does not'),
   ('E280689400008984', 'item customer_code Bowls', 'the tag of a place is no article'),
   ('e280689400008985', 'item customer_code Bowls', 'an RFID code of the customer is read as our tags are'),
@@ -197,6 +201,10 @@ select is(pg_temp.means('c.a', x.code), x.answer, x.says) from (values
 select is((select pg_temp.told(a) || ' ' || (select string_agg(e ->> 'name', ', ') from jsonb_array_elements(substr(a, strpos(a, '{'))::jsonb -> 'articles') e)
              from pg_temp.resolve('c.a', 'TWO') a),
   'DKG11 code code_duplicate Cups, Mugs', 'a code of two articles is refused with both named');
+
+do $f$ begin perform pg_temp.switch('stockTags', false); end $f$;
+select is(pg_temp.means('c.a', 'E280689400008982'), 'item customer_code Mugs', 'without tags of our own the customer''s RFID code is found');
+do $f$ begin perform pg_temp.switch('stockTags', true); end $f$;
 
 -- ── who may ──
 select is(pg_temp.told(pg_temp.save_code(51, 'c.a', pg_temp.its(401, 'X-2'), 2)), 'DKN01', 'a coworker without rights saves none');
@@ -221,7 +229,24 @@ select is(pg_temp.told(pg_temp.list(2, current_setting('c.a'), null)) || ' ' || 
   'DKN01 DKN01', 'a coworker without rights and another business read no list');
 select is(pg_temp.list(4, current_setting('c.a'), null, 102), '[]', 'another business finds none under its own name');
 select is((select string_agg(pg_temp.run_as(n, 'select count(*)::text from public.customer_item_codes'), ' ' order by n) from generate_series(1, 4) n),
-  '16 0 16 0', 'the table itself shows the codes to whoever may read customers or stock, and to nobody else');
+  '16 0 16 0', 'the table itself shows the codes to whoever may read the customers, and to nobody else');
+-- the administrator with the rights over the stock alone, and then with a right over the customers alone
+create function pg_temp.admin_may(p_rights jsonb) returns void language sql as $$
+  update public.workspaces set role_permissions = jsonb_build_object('admin', p_rights) where id = pg_temp.u(101)
+$$;
+create function pg_temp.admin_reads() returns text language sql as $$
+  select concat_ws(' ', pg_temp.run_as(3, 'select count(*)::text from public.customer_item_codes'),
+    pg_temp.told(pg_temp.list(3, current_setting('c.a'), null)), pg_temp.told(pg_temp.list(3, null, pg_temp.u(402)::text)))
+$$;
+do $f$ begin perform pg_temp.admin_may('["viewStock", "manageStock"]'); end $f$;
+select is(pg_temp.admin_reads() || ' ' || pg_temp.told(pg_temp.save_code(53, 'c.a', pg_temp.its(401, 'X-2'), 3)), '0 DKN01 DKN01 DKN01',
+  'who may only see and manage the stock reads no row and no list, and saves none');
+do $f$ begin perform pg_temp.admin_may('["manageBillingCustomers"]'); end $f$;
+select is(pg_temp.admin_reads() || ' ' || pg_temp.told(pg_temp.save_code(54, 'c.a', pg_temp.its(401, 'X-2'), 3)), '16 ok ok DKN01',
+  'who may only read the customers reads them by customer and by item, and saves none');
+do $f$ begin perform pg_temp.admin_may('["manageBillingCustomers", "manageStock"]'); end $f$;
+select is(pg_temp.told(pg_temp.save_code(55, 'c.a', pg_temp.its(401, 'X-2'), 3)), 'ok', 'saving takes both rights');
+do $f$ begin perform pg_temp.admin_may('["issueInvoices"]'); end $f$;
 select is(pg_temp.told(pg_temp.run_as(1, format('update public.customer_item_codes set code = ''Y'' where customer_id = %L', current_setting('c.a')))),
   '42501', 'nobody writes the table');
 
@@ -273,12 +298,15 @@ select is(pg_temp.told(pg_temp.run_as(1, format('select public.save_customer_ite
   'DKG04', 'a code that is none of the business is refused');
 
 -- ── a unit a code names stays with its item ──
+-- our own code of the box goes first: it would keep the unit by itself
+delete from public.item_codes where workspace_id = pg_temp.u(101) and code = 'OWN-MUG-BOX';
 create function pg_temp.units(p_units jsonb) returns text language sql as $$
   select pg_temp.run_as(1, format('select public.save_stock_item_v1(%L, %L, %s, gen_random_uuid(), %L::jsonb)::text', pg_temp.u(101), pg_temp.u(401),
-    (select revision from public.services where id = pg_temp.u(401)), jsonb_build_object('units', p_units)))
+    (select stock_revision from public.services where id = pg_temp.u(401)), jsonb_build_object('units', p_units)))
 $$;
 select is(pg_temp.told(pg_temp.units('[{"unit": "carton", "factor_num": 48, "factor_den": 1}]')), 'DKG11 units unit_in_use',
   'the box cannot be taken from the item while a customer''s code names it');
+select is(pg_temp.told(pg_temp.units('[{"unit": "box", "factor_num": 12, "factor_den": 1}]')), 'ok', 'the carton, which none names, can');
 
 -- ── switched off ──
 do $f$ begin

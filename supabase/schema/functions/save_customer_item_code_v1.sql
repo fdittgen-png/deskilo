@@ -23,6 +23,9 @@ declare
   v_result jsonb;
 begin
   perform public.stock_config_actor(p_workspace_id);
+  if not public.billing_customers_readable(p_workspace_id) then
+    raise exception 'a customer''s code is saved by whoever may read the customers too' using errcode = 'DKN01';
+  end if;
   if not public.customer_item_codes_on(p_workspace_id) then
     raise exception 'the codes of customers are off in this business' using errcode = 'DKG01';
   end if;
