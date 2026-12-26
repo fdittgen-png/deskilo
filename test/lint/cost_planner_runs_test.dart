@@ -96,4 +96,14 @@ void main() {
     final passed = RegExp(r'browser walk: (\d+) cases passed').firstMatch(out)?.group(1);
     expect(int.parse(passed ?? '0'), greaterThanOrEqualTo(43), reason: out);
   });
+
+  test('the Obscura tools take only the pinned release and serve only the build', () {
+    final node = Process.runSync('node', ['--version']);
+    if (node.exitCode != 0) {
+      markTestSkipped('node is not on PATH');
+      return;
+    }
+    final r = Process.runSync('node', ['tool/web/obscura/obscura_test.mjs']);
+    expect(r.exitCode, 0, reason: '${r.stdout}${r.stderr}'.trim());
+  });
 }

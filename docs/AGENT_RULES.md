@@ -523,6 +523,11 @@ The `--exclude-tool dart_format --exclude-tool dart_fix` flags in that file are 
 both tools were removed upstream and are absent from 1.1.1's fourteen. They are kept as a
 statement of intent should a future build reinstate them; they enforce nothing today.
 
+**Obscura** (`obscura`) is a small headless browser with an MCP server, for looking at the web app without Chrome or
+Edge: read, press, type, take a picture. It fetches its pinned release at the first start and needs `node` only. The app
+runs in it through `tool/web/obscura/serve.mjs`, not from a deployed address; how, and what stays on Playwright's
+Chromium, is in `tool/web/obscura/README.md`. A picture from it is never evidence for a gate.
+
 **Supabase.** The tracked allow-list holds read-only tools only (`list_migrations`,
 `list_tables`, `get_advisors`, …). `execute_sql`, `apply_migration` and
 `deploy_edge_function` reach the hosted project, so each developer opts in for themselves
