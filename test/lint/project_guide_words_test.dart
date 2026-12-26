@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The user guide tells how the work of a project is chosen, invoiced and closed. It names the buttons and fields a person
-// presses for it; this holds these names to the app's own texts in every language, so that a renamed button fails here.
+// The user guide tells how the work of a project is chosen, invoiced and closed, which documents the project has and how an
+// order names it. It names the buttons and fields a person presses for it; this holds these names to the app's own texts
+// in every language, so that a renamed button fails here.
 import 'dart:io';
 import 'dart:ui';
 
@@ -17,6 +18,12 @@ String _section(String language) {
   expect(from, isNonNegative, reason: 'the section on projects moved');
   return chapter.substring(from + _anchor.length).split('<!-- anchor: ').first;
 }
+
+/// Which of [names] the text [section] does not name in bold, as the guide writes what is pressed.
+List<String> _missing(List<String> names, String section) => [
+  for (final name in names)
+    if (!section.contains('**$name**')) name,
+];
 
 void main() {
   for (final locale in AppLocalizations.supportedLocales) {
@@ -37,10 +44,29 @@ void main() {
         l10n.projectsClose,
         l10n.bankReopenConfirm,
       ];
-      expect([
-        for (final name in names)
-          if (!section.contains('**$name**')) name,
-      ], isEmpty);
+      expect(_missing(names, section), isEmpty);
+    });
+
+    test('the guide names the documents of a project and the way an order names it ($language)', () {
+      final l10n = lookupAppLocalizations(locale);
+      final names = [
+        l10n.ordersTitle,
+        l10n.moneySectionDocuments,
+        l10n.projectsAllDocuments(6).split(' (').first, // the guide says it without a number
+        l10n.stockEmptyOrder,
+        l10n.projectsKindProject,
+        l10n.purchaseBillOrder,
+      ];
+      expect(_missing(names, _section(language)), isEmpty);
+      final purchasing = File('docs/guide/user/05-money.$language.md').readAsLinesSync();
+      expect(
+        purchasing.where(
+          (line) =>
+              line.contains('**${l10n.projectsKindProject}**') && line.contains('(help:user.invoicing.projects)'),
+        ),
+        isNotEmpty,
+        reason: 'the guide on purchase orders names the field and leads to the project',
+      );
     });
   }
 
