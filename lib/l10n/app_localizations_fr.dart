@@ -29625,7 +29625,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String itemCompositionWasteOnTop(String quantity, String percent) {
-    return '$quantity, plus $percent % de perte';
+    return '$quantity, plus $percent de perte';
   }
 
   @override

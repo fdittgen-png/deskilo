@@ -45031,10 +45031,10 @@ abstract class AppLocalizations {
   /// **'Waste (%)'**
   String get itemCompositionWaste;
 
-  /// beside the quantity of a component: quantity with its unit, then what is lost on top
+  /// beside the quantity of a component: the formatted quantity with its unit, then the formatted percentage lost on top
   ///
   /// In en, this message translates to:
-  /// **'{quantity}, plus {percent} % waste'**
+  /// **'{quantity}, plus {percent} waste'**
   String itemCompositionWasteOnTop(String quantity, String percent);
 
   /// heading over the components that count for every variant without its own
@@ -96855,7 +96855,7 @@ abstract class AppLocalizations {
   /// **'This item has stock of its own, and an item made of others is never stocked. Use up or count out its stock first, then name the components.'**
   String get stockReasonCompositionHasStock;
 
-  /// why components were refused: how much of the item is in stock (quantity with its unit) and what to do
+  /// why components were refused: how much of the item is in stock (the formatted quantity with its unit) and what to do
   ///
   /// In en, this message translates to:
   /// **'{quantity} of this item are in stock, and an item made of others is never stocked. Use up or count out this stock first, then name the components.'**

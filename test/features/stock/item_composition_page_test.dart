@@ -4,9 +4,13 @@
 // what the server refuses is said in words at its line, and nothing typed is lost to another save or a lost answer.
 import 'package:deskilo/core/help/help_anchors.dart';
 import 'package:deskilo/core/help/help_dot.dart';
+import 'package:deskilo/core/realtime/saved_to.dart';
+import 'package:deskilo/features/stock/presentation/item_composition_section.dart';
+import 'package:deskilo/features/stock/presentation/item_composition_sheet.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/screens/stock_items_app.dart';
@@ -50,7 +54,7 @@ void main() {
           {'item_id': 'i-Yeast', 'variant_id': null, 'quantity': '3', 'unit': 'g', 'waste_percent': '0'},
         ]);
         expect(onCard('Sugar'), findsOneWidget);
-        expect(onCard(_en.itemCompositionWasteOnTop('0.2 kg', '5')), findsOneWidget);
+        expect(onCard(_en.itemCompositionWasteOnTop('0.2 kg', '5%')), findsOneWidget);
         expect(onCard('Yeast'), findsOneWidget);
         expect(onCard('3 g'), findsOneWidget);
         expect(onCard(_en.itemCompositionEnough('14')), findsOneWidget);
@@ -223,7 +227,7 @@ void main() {
         await saveComposition(tester);
         expect(_save, findsNothing);
         expect({for (final s in server.sent) s.request}, hasLength(1));
-        expect(onCard(_en.itemCompositionWasteOnTop('7 kg', '5')), findsOneWidget);
+        expect(onCard(_en.itemCompositionWasteOnTop('7 kg', '5%')), findsOneWidget);
       });
 
       testWidgets('a lost answer, then other content: a request of its own, and the first save can be read', (tester) async {
@@ -244,7 +248,38 @@ void main() {
         await typeInto(tester, 'parts[0].quantity', '8');
         await saveComposition(tester);
         expect(_save, findsNothing);
-        expect(onCard(_en.itemCompositionWasteOnTop('8 kg', '5')), findsOneWidget);
+        expect(onCard(_en.itemCompositionWasteOnTop('8 kg', '5%')), findsOneWidget);
+      });
+
+      testWidgets('the form answers whether anything was saved', (tester) async {
+        final server = ServerCompositions();
+        await openWine(tester, width, server);
+        final section = tester.widget<ItemCompositionSection>(find.byType(ItemCompositionSection));
+        final page = tester.element(find.byType(ItemCompositionSection));
+
+        /// Opens the form of the whole item, as the page does.
+        Future<bool> open() => showItemCompositionSheet(
+          page,
+          workspaceId: section.workspaceId,
+          item: section.row,
+          target: (variant: null, read: null, fallsBack: false),
+          saves: SavedTables(page as WidgetRef, const ['item_compositions']),
+        );
+
+        final left = open();
+        await settleStock(tester);
+        Navigator.of(tester.element(_save)).pop();
+        await settleStock(tester);
+        expect(await left, isFalse);
+        expect(server.sent, isEmpty);
+
+        final saved = open();
+        await settleStock(tester);
+        await choose(tester, 'parts[0].item_id', 'Sugar');
+        await typeInto(tester, 'parts[0].quantity', '1');
+        await saveComposition(tester);
+        expect(await saved, isTrue);
+        expect(server.sent, hasLength(1));
       });
 
       testWidgets('the read fails: said, and asked again', (tester) async {

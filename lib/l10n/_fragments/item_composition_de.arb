@@ -9,7 +9,7 @@
   "itemCompositionWhole": "Der ganze Artikel",
   "itemCompositionEnough": "Reicht für {count}",
   "itemCompositionEnoughUnknown": "Wie viele sich machen lassen, kann nicht gesagt werden: Die Einheit eines Bestandteils lässt sich nicht mehr umrechnen. Bearbeiten Sie die Bestandteile.",
-  "itemCompositionWasteOnTop": "{quantity}, dazu {percent} % Verlust",
+  "itemCompositionWasteOnTop": "{quantity}, dazu {percent} Verlust",
   "itemCompositionEdit": "Bestandteile bearbeiten",
   "itemCompositionPer": "Mengen für 1 {unit}",
   "itemCompositionPart": "Bestandteil",

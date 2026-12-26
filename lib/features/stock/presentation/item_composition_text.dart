@@ -2,7 +2,9 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
+import '../../../core/i18n/stock_quantity_text.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/item_composition.dart';
@@ -18,16 +20,16 @@ String compositionPartAmount(BuildContext context, CompositionPart part) {
   final quantity = stockQuantityShown(context, part.quantity, part.unit);
   return part.wastePercent == ExactQuantity.zero
       ? quantity
-      : context.l10n.itemCompositionWasteOnTop(quantity, appFormatOf(context).shownQuantity(part.wastePercent));
+      : context.l10n.itemCompositionWasteOnTop(quantity, appFormatOf(context).ratePercent(part.wastePercent.micro / BigInt.from(10).pow(exactQuantityScale)));
 }
 
 /// Why a composition was refused, with the stock or the number of levels the server told.
-String compositionRefusalText(BuildContext context, StockConfigRefused refused) => switch (refused) {
+String compositionRefusalText(AppLocalizations l10n, AppFormat format, StockConfigRefused refused) => switch (refused) {
   StockConfigRefused(reason: StockRefusal.compositionHasStock, :final quantity?, :final unit?) =>
-    context.l10n.stockReasonCompositionHeld(stockQuantityShown(context, quantity, unit)),
+    l10n.stockReasonCompositionHeld(stockQuantityText(l10n, quantity, format.shownQuantity(quantity), unit, word: stockUnitWord(l10n, unit))),
   StockConfigRefused(reason: StockRefusal.compositionDepth, :final levels?) =>
-    context.l10n.stockReasonCompositionLevels(appFormatOf(context).shownQuantity(ExactQuantity.parse('$levels'))),
-  _ => compositionReasonText(context.l10n, refused.reason),
+    l10n.stockReasonCompositionLevels(format.shownQuantity(ExactQuantity.parse('$levels'))),
+  _ => compositionReasonText(l10n, refused.reason),
 };
 
 /// The sentence of [reason] at a component.

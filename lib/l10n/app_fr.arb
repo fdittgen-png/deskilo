@@ -16069,7 +16069,7 @@
   "itemCompositionStale": "Les composants ont été enregistrés entre-temps. Votre saisie est toujours là ; si vous relisez, elle est remplacée par ce qui a été enregistré.",
   "itemCompositionTitle": "Composé de",
   "itemCompositionWaste": "Perte (%)",
-  "itemCompositionWasteOnTop": "{quantity}, plus {percent} % de perte",
+  "itemCompositionWasteOnTop": "{quantity}, plus {percent} de perte",
   "itemCompositionWhole": "Tout l'article",
   "itemGroupAssignNone": "Aucun groupe",
   "itemGroupAssignTitle": "Groupe de {item}",

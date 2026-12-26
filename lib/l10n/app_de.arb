@@ -16069,7 +16069,7 @@
   "itemCompositionStale": "Die Bestandteile wurden inzwischen gespeichert. Ihre Eingaben stehen noch hier; wenn Sie neu lesen, tritt das Gespeicherte an ihre Stelle.",
   "itemCompositionTitle": "Besteht aus",
   "itemCompositionWaste": "Verlust (%)",
-  "itemCompositionWasteOnTop": "{quantity}, dazu {percent} % Verlust",
+  "itemCompositionWasteOnTop": "{quantity}, dazu {percent} Verlust",
   "itemCompositionWhole": "Der ganze Artikel",
   "itemGroupAssignNone": "Keine Gruppe",
   "itemGroupAssignTitle": "Gruppe von {item}",

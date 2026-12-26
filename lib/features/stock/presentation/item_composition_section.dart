@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/help/help_anchors.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/realtime/saved_to.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/kit/kit_action_button.dart';
@@ -35,7 +36,7 @@ class ItemCompositionSection extends ConsumerWidget {
 
   /// Opens the form of what [target] names.
   void _edit(BuildContext context, WidgetRef ref, CompositionTarget target) =>
-      unawaited(showItemCompositionSheet(context, ref, workspaceId: workspaceId, item: row, target: target));
+      unawaited(showItemCompositionSheet(context, workspaceId: workspaceId, item: row, target: target, saves: SavedTables(ref, const ['item_compositions'])));
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

@@ -5,12 +5,11 @@
 // ledger holds. A home place is advice kept here: naming one moves nothing in the ledger. The
 // rules are the server's: only a real, active place of the business is a home, the filters keep
 // what is homed in a place or below it, and a page is bounded and continues from its cursor.
-import 'package:deskilo/features/stock/domain/stock_config.dart';
-import 'package:deskilo/features/stock/domain/stock_page.dart';
 import 'package:deskilo/features/stock/domain/stock_registry.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'demo_stock_config_commands.dart';
+import 'demo_stock_domain.dart';
 import 'demo_stock_ledger.dart';
 
 class DemoStockRegistry implements StockRegistry {

@@ -9,7 +9,7 @@
   "itemCompositionWhole": "Todo el artículo",
   "itemCompositionEnough": "Alcanza para {count}",
   "itemCompositionEnoughUnknown": "No se puede decir cuántos se pueden hacer: la unidad de un componente ya no se puede convertir. Edite los componentes.",
-  "itemCompositionWasteOnTop": "{quantity}, más {percent} % de merma",
+  "itemCompositionWasteOnTop": "{quantity}, más {percent} de merma",
   "itemCompositionEdit": "Editar los componentes",
   "itemCompositionPer": "Cantidades para 1 {unit}",
   "itemCompositionPart": "Componente",

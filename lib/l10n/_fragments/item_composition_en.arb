@@ -41,9 +41,9 @@
   "@itemCompositionEnoughUnknown": {
     "description": "said instead of 'enough for' when the unit of a component lost its conversion"
   },
-  "itemCompositionWasteOnTop": "{quantity}, plus {percent} % waste",
+  "itemCompositionWasteOnTop": "{quantity}, plus {percent} waste",
   "@itemCompositionWasteOnTop": {
-    "description": "beside the quantity of a component: quantity with its unit, then what is lost on top",
+    "description": "beside the quantity of a component: the formatted quantity with its unit, then the formatted percentage lost on top",
     "placeholders": {
       "quantity": {
         "type": "String"
@@ -108,7 +108,7 @@
   },
   "stockReasonCompositionHeld": "{quantity} of this item are in stock, and an item made of others is never stocked. Use up or count out this stock first, then name the components.",
   "@stockReasonCompositionHeld": {
-    "description": "why components were refused: how much of the item is in stock (quantity with its unit) and what to do",
+    "description": "why components were refused: how much of the item is in stock (the formatted quantity with its unit) and what to do",
     "placeholders": {
       "quantity": {
         "type": "String"

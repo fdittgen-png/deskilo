@@ -6,6 +6,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:deskilo/app/theme.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/demo_unit_conversions.dart';
 import 'package:deskilo/core/demo/data/demo_workspace_units.dart';
@@ -106,10 +107,10 @@ class ServerCompositions implements ItemCompositions {
     final sentParts = [for (final p in parts) p.toJson()];
     sent.add((variant: variantId, expected: expectedRevision, request: requestId, parts: sentParts));
     try {
-      if (refusal case final detail?) throw _error('DKG11', detail);
+      if (refusal case final detail?) throw _error(DkCode.dkg11, detail);
       final content = jsonEncode([itemId, variantId, expectedRevision, sentParts]);
-      if (_answers[requestId] case (final first, final revision)?) return first == content ? revision : throw _error('DKG07');
-      if ((_kept[variantId]?['revision'] ?? 0) != expectedRevision) throw _error('DKG10');
+      if (_answers[requestId] case (final first, final revision)?) return first == content ? revision : throw _error(DkCode.dkg07);
+      if ((_kept[variantId]?['revision'] ?? 0) != expectedRevision) throw _error(DkCode.dkg10);
       write([for (final p in sentParts) {...p, 'item_name': _names[p['item_id']]}], variant: variantId);
       _answers[requestId] = (content, expectedRevision + 1);
     } on PostgrestException catch (e, stack) {

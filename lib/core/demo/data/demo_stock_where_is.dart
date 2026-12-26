@@ -3,12 +3,11 @@
 // #4434 (G19) -- the Demo's "where is it", read through the same port as the server's. Not its own figures: the places
 // are the ONE Demo ledger's movements replayed (now, or up to a date), the goods on the road are its open transfers, the
 // pieces are the tags of its gift basket. Another Demo business keeps none.
-import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_ledger_rules.dart';
-import 'package:deskilo/features/stock/domain/stock_page.dart';
 import 'package:deskilo/features/stock/domain/stock_where_is.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'demo_stock_domain.dart';
 import 'demo_stock_expiry.dart';
 import 'demo_stock_ids.dart';
 import 'demo_stock_ledger.dart';

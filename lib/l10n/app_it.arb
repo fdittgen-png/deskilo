@@ -16069,7 +16069,7 @@
   "itemCompositionStale": "I componenti sono stati salvati nel frattempo. Quanto ha scritto è ancora qui; se li rilegge, viene sostituito da ciò che è stato salvato.",
   "itemCompositionTitle": "Fatto di",
   "itemCompositionWaste": "Scarto (%)",
-  "itemCompositionWasteOnTop": "{quantity}, più {percent} % di scarto",
+  "itemCompositionWasteOnTop": "{quantity}, più {percent} di scarto",
   "itemCompositionWhole": "Tutto l'articolo",
   "itemGroupAssignNone": "Nessun gruppo",
   "itemGroupAssignTitle": "Gruppo di {item}",

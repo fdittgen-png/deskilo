@@ -23,6 +23,7 @@ import 'package:deskilo/core/demo/data/asset_valuation_repository.dart';
 import 'package:deskilo/core/demo/data/bank_statement_demo_seed.dart';
 import 'package:deskilo/core/demo/data/book_period_repository.dart';
 import 'package:deskilo/core/demo/data/demo_availability.dart';
+import 'package:deskilo/core/demo/data/demo_item_compositions.dart';
 import 'package:deskilo/core/demo/data/demo_item_groups.dart';
 import 'package:deskilo/core/demo/data/demo_kiosk_devices.dart';
 import 'package:deskilo/core/demo/data/demo_me_calendar.dart';
@@ -137,6 +138,7 @@ import 'package:deskilo/features/sessions/providers/session_notice_providers.dar
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/stock/application/port_stock_labels.dart';
 import 'package:deskilo/features/stock/domain/handling_units.dart';
+import 'package:deskilo/features/stock/domain/item_composition.dart';
 import 'package:deskilo/features/stock/domain/item_groups.dart';
 import 'package:deskilo/features/stock/domain/item_labels.dart';
 import 'package:deskilo/features/stock/domain/label_formats.dart';
@@ -1534,6 +1536,36 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
         return false;
       } on StockNotEnough {
         return ledger.balance('demo-item-mugs', main).text == '35' && ledger.movements.first.reason == 'loss';
+      }
+    },
+  ),
+  // A gift set is packed from mugs and beans: how many can be packed follows the stock, and no set goes into itself.
+  WorkspaceFeature.stockRecipes: _action(
+    _owner,
+    'Ada reads how many gift sets the mugs and beans are enough for, puts one more mug into each, '
+    'and is told a set cannot be a component of itself',
+    (w) async {
+      final config = DemoStockConfigCommands(demoFirstSpaceId);
+      final ledger = DemoStockLedger(demoFirstSpaceId, config);
+      final sets = DemoItemCompositions(ledger, config, () => const [], permissions: () => WorkspacePermission.values.toSet(), isOn: () => true);
+      const set = DemoStockLedger.coffeeSetId;
+      Future<ItemComposition> now() async => (await sets.compositions(demoFirstSpaceId, set)).single;
+      CompositionPartDraft part(String item, String quantity, String unit) =>
+          CompositionPartDraft(itemId: item, quantity: ExactQuantity.parse(quantity), unit: unit, wastePercent: ExactQuantity.zero);
+      final two = await now();
+      await sets.save(demoFirstSpaceId, itemId: set, variantId: null, expectedRevision: two.revision, requestId: 'req-three-mugs', parts: [
+        part('demo-item-mugs', '3', 'piece'),
+        part('demo-item-beans', '0.25', 'kg'),
+      ]);
+      final three = await now();
+      try {
+        await sets.save(demoFirstSpaceId, itemId: set, variantId: null, expectedRevision: three.revision, requestId: 'req-itself', parts: [
+          part(set, '1', 'piece'),
+        ]);
+        return false;
+      } on StockConfigRefused catch (e) {
+        // the ledger holds 46 mugs, and beans for more sets than that
+        return e.reason == StockRefusal.compositionInsideItself && two.enoughFor == 23 && three.enoughFor == 15;
       }
     },
   ),

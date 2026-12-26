@@ -9,16 +9,19 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../features/stock/domain/item_composition.dart';
-import '../../../features/stock/domain/stock_config.dart';
 import '../../../features/stock/domain/stock_variants.dart';
 import '../../../features/stock/domain/unit_conversions.dart';
-import '../../../features/workspace/domain/workspace_permission.dart';
 import '../../codes/dk_code.dart';
 import 'demo_stock_config_commands.dart';
+import 'demo_stock_domain.dart';
 import 'demo_stock_ledger.dart';
+import 'demo_workspace_domain.dart';
 
 /// An exact fraction: quantities are taken apart over several levels and only then compared with the stock.
 typedef _Fraction = (BigInt num, BigInt den);
+
+/// The millionths of a whole, in which a quantity counts.
+final BigInt _million = BigInt.from(10).pow(exactQuantityScale);
 
 /// An item, or one of its variants.
 typedef _Goods = (String itemId, String? variantId);
@@ -31,7 +34,10 @@ class DemoItemCompositions implements ItemCompositions {
         variantId: null,
         revision: 1,
         parts: [
-          for (final (id, quantity, unit, waste) in const [('demo-item-mugs', '2', 'piece', '0'), ('demo-item-beans', '0.25', 'kg', '2')])
+          for (final (id, quantity, unit, waste) in const [
+            ('demo-item-mugs', '2', 'piece', '0'),
+            ('demo-item-beans', '0.25', 'kg', '2'),
+          ])
             CompositionPart(
               itemId: id,
               itemName: '',
@@ -100,7 +106,10 @@ class DemoItemCompositions implements ItemCompositions {
     final digest = jsonEncode([itemId, variantId, expectedRevision, [for (final p in parts) p.toJson()]]);
     if (_answers[requestId] case (final first, final revision)?) {
       if (first == digest) return revision;
-      throw const PostgrestException(message: 'this request id was already used for a different request', code: DkCode.dkg07);
+      throw const PostgrestException(
+        message: 'this request id was already used for a different request',
+        code: DkCode.dkg07,
+      );
     }
     final item = await _config.item(workspaceId, itemId);
     if (item == null) throw const PostgrestException(message: 'not an item of this business', code: DkCode.dkg04);
@@ -117,12 +126,19 @@ class DemoItemCompositions implements ItemCompositions {
       final seen = <_Goods>{};
       for (final (n, p) in parts.indexed) {
         await _check(workspaceId, itemId, n, p);
-        if (!seen.add((p.itemId!, p.variantId))) throw StockConfigRefused('parts[$n].item_id', StockRefusal.compositionTwice);
+        if (!seen.add((p.itemId!, p.variantId))) {
+          throw StockConfigRefused('parts[$n].item_id', StockRefusal.compositionTwice);
+        }
       }
       final held = await _heldOf(workspaceId, itemId, variantId, everyVariant: variantId == null);
       if (held != ExactQuantity.zero) {
         final sees = permissions().any(const {WorkspacePermission.viewStock, WorkspacePermission.manageStock}.contains);
-        throw StockConfigRefused('item_id', StockRefusal.compositionHasStock, quantity: sees ? held : null, unit: item.inventoryUnit);
+        throw StockConfigRefused(
+          'item_id',
+          StockRefusal.compositionHasStock,
+          quantity: sees ? held : null,
+          unit: item.inventoryUnit,
+        );
       }
     }
     final revision = expectedRevision + 1;
@@ -164,7 +180,9 @@ class DemoItemCompositions implements ItemCompositions {
     final quantity = p.quantity;
     if (quantity == null || quantity <= ExactQuantity.zero) refuse('quantity', StockRefusal.compositionQuantity);
     final waste = p.wastePercent ?? ExactQuantity.zero;
-    if (waste < ExactQuantity.zero || waste >= ExactQuantity.parse('100')) refuse('waste_percent', StockRefusal.compositionWaste);
+    if (waste < ExactQuantity.zero || waste >= ExactQuantity.parse('100')) {
+      refuse('waste_percent', StockRefusal.compositionWaste);
+    }
     if (_factor(part, p.unit) == null) refuse('unit', StockRefusal.compositionUnitFactor);
   }
 
@@ -172,7 +190,9 @@ class DemoItemCompositions implements ItemCompositions {
   bool _reaches(String component, String itemId, Set<String> seen) {
     if (component == itemId) return true;
     if (!seen.add(component)) return false;
-    return _saved.entries.any((e) => e.key.$1 == component && e.value.last.parts.any((p) => _reaches(p.itemId, itemId, seen)));
+    return _saved.entries.any(
+      (e) => e.key.$1 == component && e.value.last.parts.any((p) => _reaches(p.itemId, itemId, seen)),
+    );
   }
 
   /// What one [unit] of [item] is in its inventory unit; null without a conversion.
@@ -199,7 +219,12 @@ class DemoItemCompositions implements ItemCompositions {
   }
 
   /// What is in the real places of an item: of [variantId], or of [everyVariant].
-  Future<ExactQuantity> _heldOf(String workspaceId, String itemId, String? variantId, {bool everyVariant = false}) async {
+  Future<ExactQuantity> _heldOf(
+    String workspaceId,
+    String itemId,
+    String? variantId, {
+    bool everyVariant = false,
+  }) async {
     final places = await _ledger.placeConfigs();
     var held = ExactQuantity.zero;
     for (final row in await _ledger.onHand(itemId: itemId)) {
@@ -223,14 +248,13 @@ class DemoItemCompositions implements ItemCompositions {
       out[goods] = (n * quantity.$2 + quantity.$1 * d, d * quantity.$2);
       return true;
     }
-    final million = BigInt.from(1000000);
     for (final p in parts) {
       final item = await _config.item(workspaceId, p.itemId);
       final factor = item == null ? null : _factor(item, p.unit);
       if (factor == null) return false;
       final each = (
-        quantity.$1 * p.quantity.micro * BigInt.from(factor.num) * (BigInt.from(100) * million + p.wastePercent.micro),
-        quantity.$2 * million * BigInt.from(factor.den) * BigInt.from(100) * million,
+        quantity.$1 * p.quantity.micro * BigInt.from(factor.num) * (BigInt.from(100) * _million + p.wastePercent.micro),
+        quantity.$2 * _million * BigInt.from(factor.den) * BigInt.from(100) * _million,
       );
       if (!await _takeApart(workspaceId, (p.itemId, p.variantId), each, out)) return false;
     }
@@ -241,12 +265,11 @@ class DemoItemCompositions implements ItemCompositions {
   Future<int?> _enoughFor(String workspaceId, _Goods goods) async {
     final needs = <_Goods, _Fraction>{};
     if (!await _takeApart(workspaceId, goods, (BigInt.one, BigInt.one), needs)) return null;
-    final million = BigInt.from(1000000);
     BigInt? enough;
     for (final MapEntry(key: (item, variant), value: (num, den)) in needs.entries) {
       final held = (await _heldOf(workspaceId, item, variant)).micro;
-      final whole = held.isNegative ? BigInt.zero : held * den ~/ (num * million);
-      final next = ((whole + BigInt.one) * num * million * BigInt.two + den) ~/ (den * BigInt.two);
+      final whole = held.isNegative ? BigInt.zero : held * den ~/ (num * _million);
+      final next = ((whole + BigInt.one) * num * _million * BigInt.two + den) ~/ (den * BigInt.two);
       final possible = next <= held ? whole + BigInt.one : whole;
       if (enough == null || possible < enough) enough = possible;
     }

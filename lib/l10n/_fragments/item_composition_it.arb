@@ -9,7 +9,7 @@
   "itemCompositionWhole": "Tutto l'articolo",
   "itemCompositionEnough": "Basta per {count}",
   "itemCompositionEnoughUnknown": "Non si può dire quanti se ne possono fare: l'unità di un componente non è più convertibile. Modifichi i componenti.",
-  "itemCompositionWasteOnTop": "{quantity}, più {percent} % di scarto",
+  "itemCompositionWasteOnTop": "{quantity}, più {percent} di scarto",
   "itemCompositionEdit": "Modifica i componenti",
   "itemCompositionPer": "Quantità per 1 {unit}",
   "itemCompositionPart": "Componente",

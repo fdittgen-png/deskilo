@@ -53,7 +53,7 @@ void main() {
       await tester.ensureVisible(compositionCard);
       expect(onCard('Mugs'), findsOneWidget);
       expect(onCard('Coffee beans'), findsOneWidget);
-      expect(onCard(_en.itemCompositionWasteOnTop('0.25 kg', '2')), findsOneWidget);
+      expect(onCard(_en.itemCompositionWasteOnTop('0.25 kg', '2%')), findsOneWidget);
       final mugs = await _held(container, 'demo-item-mugs');
       final beans = await _held(container, 'demo-item-beans');
       // a set takes a quarter of a kilo of beans and two percent on top of it

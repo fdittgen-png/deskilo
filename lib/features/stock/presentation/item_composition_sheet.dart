@@ -8,20 +8,17 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/backend/sent_requests.dart';
-import '../../../core/format/decimal_input.dart';
+import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/realtime/saved_to.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
-import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../money/domain/line_unit.dart';
-import '../../money/providers/pickable_units_provider.dart';
+import '../../money/providers/line_unit_offer.dart';
 import '../application/stock_reads.dart';
 import '../domain/item_composition.dart';
 import '../domain/stock_config.dart';
@@ -42,16 +39,17 @@ typedef CompositionTarget = ({StockVariant? variant, ItemComposition? read, bool
 
 /// Opens the components of [item] that [target] names; true when they were saved.
 Future<bool> showItemCompositionSheet(
-  BuildContext context,
-  WidgetRef ref, {
+  BuildContext context, {
   required String workspaceId,
   required StockRegistryRow item,
   required CompositionTarget target,
+  required SavedTables saves,
 }) async {
+  final container = ProviderScope.containerOf(context, listen: false);
   final items = await guardRead<List<StockItem>?>(
     domain: 'stock',
     message: 'the items could not be read for the components',
-    read: () => ref.read(stockItemsProvider(workspaceId).future),
+    read: () => container.read(stockItemsProvider(workspaceId).future),
     fallback: (_) => null,
   );
   if (!context.mounted) return false;
@@ -59,7 +57,7 @@ Future<bool> showItemCompositionSheet(
     AppSnack.error(context, context.l10n.stockReadFailed);
     return false;
   }
-  final draft = _CompositionDraft(ref, workspaceId, item, target, items, appFormatOf(context).locale);
+  final draft = _CompositionDraft(container, saves, workspaceId, item, target, items, appFormatOf(context));
   await draft.start(target.read);
   if (!context.mounted) {
     draft.dispose();
@@ -74,7 +72,7 @@ Future<bool> showItemCompositionSheet(
       submitKey: const ValueKey('item-composition-save'),
       onDispose: draft.dispose,
       validate: () => draft.validate(l10n),
-      onSubmit: () => draft.save(context),
+      onSubmit: () => draft.save(l10n),
       refusedFields: () => draft.refused,
       remedy: () => !draft.stale
           ? null
@@ -88,7 +86,7 @@ Future<bool> showItemCompositionSheet(
 class _PartRow {
   _PartRow(this.id, {this.itemId, this.itemName, this.variantId, this.variantLabel, this.unit = '', String quantity = '', String waste = '0'})
     : savedVariantId = variantId,
-      quantity = TextEditingController(text: quantity),
+      amount = TextEditingController(text: quantity),
       waste = TextEditingController(text: waste);
 
   /// Names the row while others come and go.
@@ -103,7 +101,9 @@ class _PartRow {
   final String? savedVariantId;
   final String? variantLabel;
   String unit;
-  final TextEditingController quantity;
+
+  /// How much goes in, as it is typed.
+  final TextEditingController amount;
   final TextEditingController waste;
   List<StockVariant> variants = const [];
   List<String> units = const [];
@@ -116,21 +116,24 @@ class _PartRow {
 
   /// Lets the typed amounts go.
   void dispose() {
-    quantity.dispose();
+    amount.dispose();
     waste.dispose();
   }
 }
 
 /// The components while they are typed, and their saving.
 class _CompositionDraft {
-  _CompositionDraft(this.ref, this.workspaceId, this.item, this.target, this.items, this.locale);
+  _CompositionDraft(this._container, this.saves, this.workspaceId, this.item, this.target, this.items, this.format);
 
-  final WidgetRef ref;
+  final ProviderContainer _container;
+
+  /// The reads of the page that show what is saved.
+  final SavedTables saves;
   final String workspaceId;
   final StockRegistryRow item;
   final CompositionTarget target;
   final List<StockItem> items;
-  final String locale;
+  final AppFormat format;
 
   final List<_PartRow> rows = [];
   final List<_PartRow> _gone = [];
@@ -162,7 +165,7 @@ class _CompositionDraft {
     _revision = read?.revision ?? 0;
     final parts = read?.parts ?? const <CompositionPart>[];
     _hadParts = parts.isNotEmpty;
-    String typed(ExactQuantity q) => q.text.replaceAll('.', decimalSeparatorOf(locale));
+    String typed(ExactQuantity q) => format.quantity(q, grouped: false);
     for (final p in parts) {
       final row = _PartRow(_next++, itemId: p.itemId, itemName: p.itemName, variantId: p.variantId, variantLabel: p.variantLabel, unit: p.unit, quantity: typed(p.quantity), waste: typed(p.wastePercent));
       rows.add(row);
@@ -176,19 +179,19 @@ class _CompositionDraft {
   Future<void> _offer(_PartRow row) async {
     final id = row.itemId!;
     final own = items.where((i) => i.id == id).firstOrNull?.unit;
-    final units = ref.read(itemOrderUnitsProvider((workspaceId: workspaceId, itemId: id, supplierId: null)).future);
+    final units = readLineUnitOffer(_container, workspaceId: workspaceId, itemId: id, use: LineUnitUse.receive);
     final (offered, variants) = await (
       guardRead(
         domain: 'stock',
         message: 'the units of a component could not be read',
-        read: () async => [for (final u in (await units)?.units ?? const <LineUnit>[]) u.code], // empty-ok: its own unit is offered
-        fallback: (_) => const <String>[],
+        read: () async => [for (final u in (await units).units) u.code],
+        fallback: (_) => const <String>[], // empty-ok: its own unit is offered, and the server knows the others
       ),
       guardRead(
         domain: 'stock',
         message: 'the variants of a component could not be read',
-        read: () => StockReads(ref.read(stockConfigCommandsProvider)).activeVariants(workspaceId, id),
-        fallback: (_) => const <StockVariant>[],
+        read: () => StockReads(_container.read(stockConfigCommandsProvider)).activeVariants(workspaceId, id),
+        fallback: (_) => const <StockVariant>[], // empty-ok: the server refuses a missing variant, and then they are read again
       ),
     ).wait;
     if (row.itemId != id) return; // another item was chosen meanwhile
@@ -202,9 +205,9 @@ class _CompositionDraft {
       CompositionPartDraft(
         itemId: r.itemId,
         variantId: r.variantId,
-        quantity: stockQuantityOrNull(r.quantity.text, locale: locale),
+        quantity: stockQuantityOrNull(r.amount.text, locale: format.locale),
         unit: r.unit,
-        wastePercent: r.waste.text.trim().isEmpty ? ExactQuantity.zero : stockQuantityOrNull(r.waste.text, locale: locale),
+        wastePercent: r.waste.text.trim().isEmpty ? ExactQuantity.zero : stockQuantityOrNull(r.waste.text, locale: format.locale),
       ),
   ];
 
@@ -228,38 +231,36 @@ class _CompositionDraft {
   }
 
   /// Saves the next revision; null when it is done, else why not.
-  Future<String?> save(BuildContext context) async {
+  Future<String?> save(AppLocalizations l10n) async {
     refused = const {};
     stale = false;
     final parts = _parts;
     final id = _requestIds.putIfAbsent(jsonEncode([_revision, for (final p in parts) p.toJson()]), newRequestId);
-    try {
-      await sentRequests.send(
-        id,
-        () => ref.read(itemCompositionsProvider).save(
-          workspaceId,
-          itemId: item.itemId,
-          variantId: target.variant?.id,
-          expectedRevision: _revision,
-          requestId: id,
-          parts: parts,
-        ),
-      );
-      if (context.mounted) await savedTo(ref, const ['item_compositions']);
-      return null;
-    } on StockConfigRefused catch (e, stack) {
-      TraceLogger.instance.warn('stock', 'a composition was refused: ${e.field}: ${e.reason}', error: e, stackTrace: stack);
-      final at = await _fieldOf(e.field);
-      if (!context.mounted) return e.field;
-      final words = compositionRefusalText(context, e);
-      if (at != null) refused = {at: words};
-      return words;
-    } on Object catch (e, stack) {
-      TraceLogger.instance.warn('stock', 'a composition was not saved', error: e, stackTrace: stack);
-      stale = e is StockConfigStale;
-      if (!context.mounted) return '$e';
-      return stale ? context.l10n.itemCompositionStale : stockProblemText(context.l10n, e);
+    StockConfigRefused? refusal;
+    final words = await guardSave(
+      domain: 'stock',
+      message: 'save what an item is made of',
+      requestId: id,
+      saves: saves,
+      action: () => _container.read(itemCompositionsProvider).save(
+        workspaceId,
+        itemId: item.itemId,
+        variantId: target.variant?.id,
+        expectedRevision: _revision,
+        requestId: id,
+        parts: parts,
+      ),
+      problem: (e) {
+        stale = e is StockConfigStale;
+        if (e is! StockConfigRefused) return stale ? l10n.itemCompositionStale : stockProblemText(l10n, e);
+        refusal = e;
+        return compositionRefusalText(l10n, format, e);
+      },
+    );
+    if ((words, refusal) case (final said?, final e?)) {
+      if (await _fieldOf(e.field) case final at?) refused = {at: said};
     }
+    return words;
   }
 
   /// Shows what somebody else saved instead of what was typed; answers why not when it cannot be read.
@@ -267,7 +268,7 @@ class _CompositionDraft {
     final read = await guardRead<List<ItemComposition>?>(
       domain: 'stock',
       message: 'the components could not be read again',
-      read: () => ref.read(itemCompositionsProvider).compositions(workspaceId, item.itemId),
+      read: () => _container.read(itemCompositionsProvider).compositions(workspaceId, item.itemId),
       fallback: (_) => null,
     );
     if (read == null) return l10n.stockReadFailed;
@@ -344,7 +345,7 @@ class _CompositionDraft {
             ),
           ],
           const FormGap(),
-          StockQuantityField(controller: r.quantity, label: l10n.standaloneInvoiceLineQuantity, fieldKey: '$at.quantity'),
+          StockQuantityField(controller: r.amount, label: l10n.standaloneInvoiceLineQuantity, fieldKey: '$at.quantity'),
           const FormGap(),
           StockPickField(
             keyName: '$at.unit',

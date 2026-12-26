@@ -16069,7 +16069,7 @@
   "itemCompositionStale": "Los componentes se han guardado mientras tanto. Lo que ha escrito sigue aquí; si vuelve a leerlos, se sustituye por lo guardado.",
   "itemCompositionTitle": "Se compone de",
   "itemCompositionWaste": "Merma (%)",
-  "itemCompositionWasteOnTop": "{quantity}, más {percent} % de merma",
+  "itemCompositionWasteOnTop": "{quantity}, más {percent} de merma",
   "itemCompositionWhole": "Todo el artículo",
   "itemGroupAssignNone": "Sin grupo",
   "itemGroupAssignTitle": "Grupo de {item}",
