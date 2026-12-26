@@ -148,10 +148,18 @@ begin
         v_out := jsonb_set(jsonb_set(v_out, '{line,commercial,reservation_charge_id}', v_in -> 'reservation_charge_id'),
                            '{line,text}', v_in -> 'text');
       end if;
+      if p_draft.deposit_quote_id is not null then
+        v_out := jsonb_set(v_out, '{line,commercial,deposit}', jsonb_build_object('role', 'asked', 'for', v_in #>> '{deposit,for}'));
+      end if;
       v_lines := v_lines || jsonb_build_array(v_out -> 'line');
       v_total := v_total + (v_out #>> '{line,amount_cents}')::bigint;
     end if;
   end loop;
+  -- the paid deposit of the quote behind this invoice, below zero after the draft's own lines
+  v_out := public.standalone_invoice_deposit_lines(p_draft, case when cardinality(v_missing) = 0 then v_lines end, v_ws.currency_code);
+  v_missing := v_missing || array(select jsonb_array_elements_text(v_out -> 'missing'));
+  v_lines := v_lines || (v_out -> 'lines');
+  v_total := v_total + coalesce((select sum((l ->> 'amount_cents')::bigint) from jsonb_array_elements(v_out -> 'lines') l), 0)::bigint;
   if v_total > 2000000000 then v_missing := v_missing || 'total_amount'::text; end if;
   if v_total <= 0 and cardinality(v_missing) = 0 then v_missing := v_missing || 'total_not_positive'::text; end if;
   if cardinality(v_missing) > 0 then
