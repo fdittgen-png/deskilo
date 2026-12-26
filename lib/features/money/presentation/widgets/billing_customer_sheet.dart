@@ -166,7 +166,7 @@ class _BillingCustomerForm {
   String? _keptContent;
 
   /// Whether the party may be in a group: a member that chose a billing identity is no customer of one.
-  bool get _hasGroup => existing?.isCustomerOnly ?? true;
+  bool get _hasGroup => existing?.keepsRecord ?? true;
   final _attempt = BillingCustomerCreateAttempt();
 
   BillingPartyDraft read() => party.read();
@@ -385,6 +385,9 @@ String? billingCustomerProblemText<T>(AppLocalizations l10n, CommandOutcome<T> o
 String _refusalText(AppLocalizations l10n, BillingCustomerRefusalKind kind) =>
     switch (kind) {
       BillingCustomerRefusalKind.stale => l10n.billingCustomerStale,
+      BillingCustomerRefusalKind.archived => l10n.billingCustomerMemberArchived,
+      BillingCustomerRefusalKind.metOnce => l10n.billingCustomerMemberMetOnce,
+      BillingCustomerRefusalKind.accessUnanswered => l10n.billingCustomerMemberAccessOpen,
       BillingCustomerRefusalKind.notAllowed => l10n.billingCustomerNotAllowed,
       BillingCustomerRefusalKind.unknownCustomer => l10n.billingCustomerGone,
       BillingCustomerRefusalKind.nameNeeded => l10n.billingCustomerNameNeeded,
