@@ -199,9 +199,9 @@ void main() {
   });
 
   test(
-    'the required gate scans the complete PR range before package setup',
+    'the required gate scans the complete PR range in a job of its own',
     () {
-      final steps = _steps('quality', 'static');
+      final steps = _steps('quality', 'secrets');
       final checkout = steps.first;
       expect(_mapAt(checkout, 'with')['fetch-depth'], 0);
       final scan = steps.singleWhere(
@@ -223,12 +223,11 @@ void main() {
           contains('scripts/secret_scan.sh'),
         ),
       );
-      final setup = steps.indexWhere(
-        (step) => (step['uses'] as String? ?? '').startsWith(
-          'subosito/flutter-action@',
-        ),
+      // no package of the change is set up or run in the job that scans it
+      expect(
+        steps.map((step) => '${step['uses'] ?? ''}'),
+        everyElement(anyOf(isEmpty, startsWith('actions/checkout@'), startsWith('actions/cache@'))),
       );
-      expect(steps.indexOf(scan), lessThan(setup));
     },
   );
 

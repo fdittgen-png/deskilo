@@ -202,20 +202,12 @@ jobs:
         with:
           artifact: quality-classification-attempt-${{ github.run_attempt }}
 
-  # #3753 -- the job above, the static gates and the test shards stop when the run
-  # is cancelled (`!cancelled()`, as the database job since #3318): with
-  # `always()` the jobs of a superseded head ran to their end and the new head
-  # waited behind them. The two required aggregates keep `always()`.
-  #
-  # #3475 -- the static gates run beside the tests, not before them: the gate
-  # job used to run its preconditions (secret scan, l10n, codegen, the package
-  # suites, analyze, the browser startup proof) and THEN its 7 minutes of tests,
-  # which made it the critical path of the whole run (15.6 min against about
-  # 8 for each half). The checks, their order and every failure gate are the
-  # same; they now run in parallel with the tests and the required aggregates
-  # wait for both.
-  static:
-    name: quality · static gates
+  # The secret scan reads the files and every commit of the pull request. A batch
+  # carries thousands of commits and the scan of them took 10 to 14 of the 24
+  # minutes of the static gates on 26 December 2026, longer than any test shard
+  # ran. It needs nothing of them, so it runs beside them, unchanged.
+  secrets:
+    name: quality · secret scan
     runs-on: ubuntu-latest
     needs: [tested]
     if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
@@ -240,6 +232,30 @@ jobs:
         run: |
           bash scripts/secret_scan_check.sh
           bash scripts/secret_scan.sh "$SCAN_BASE" "$SCAN_HEAD"
+
+  # #3753 -- the job above, the static gates and the test shards stop when the run
+  # is cancelled (`!cancelled()`, as the database job since #3318): with
+  # `always()` the jobs of a superseded head ran to their end and the new head
+  # waited behind them. The two required aggregates keep `always()`.
+  #
+  # #3475 -- the static gates run beside the tests, not before them: the gate
+  # job used to run its preconditions (secret scan, l10n, codegen, the package
+  # suites, analyze, the browser startup proof) and THEN its 7 minutes of tests,
+  # which made it the critical path of the whole run (15.6 min against about
+  # 8 for each half). The checks, their order and every failure gate are the
+  # same; they now run in parallel with the tests and the required aggregates
+  # wait for both.
+  static:
+    name: quality · static gates
+    runs-on: ubuntu-latest
+    needs: [tested]
+    if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none # every commit, file contents only when read
       # #3677 -- no tool or AI mention in the range's commit messages, nor in
       # the pull request's title and text; a master push reads the pushed
       # commits, so a merge that carried one is seen at once.
@@ -1243,7 +1259,7 @@ jobs:
     name: analyze · l10n gate · test · coverage
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    needs: [tested, scope, gate, gate2, static, packages, money, reservations, money2, workspace, rest, core]
+    needs: [tested, scope, gate, gate2, secrets, static, packages, money, reservations, money2, workspace, rest, core]
     if: always() && needs.tested.outputs.skip != 'true'
     env:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
@@ -1526,6 +1542,7 @@ jobs:
           bash scripts/job_gate.sh \
             "Fast gate and its tests=${{ needs.gate.result }}" \
             "UX tests=${{ needs.gate2.result }}" \
+            "Secret scan=${{ needs.secrets.result }}" \
             "Static gates=${{ needs.static.result }}" \
             "Packages=${{ needs.packages.result }}" \
             "Money a-m tests=${{ needs.money.result }}" \
@@ -2402,7 +2419,7 @@ jobs:
   report:
     name: quality · report
     runs-on: ubuntu-latest
-    needs: [tested, scope, gate, gate2, static, packages, money, reservations, money2, workspace, rest, core, code, database, database_races, database_lifecycle, database_archive, database_topology]
+    needs: [tested, scope, gate, gate2, secrets, static, packages, money, reservations, money2, workspace, rest, core, code, database, database_races, database_lifecycle, database_archive, database_topology]
     if: always() && needs.tested.outputs.skip != 'true'
     env:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
@@ -2505,6 +2522,7 @@ jobs:
             "classify the change=${{ needs.scope.result }}" \
             "quality · test · gates=${{ needs.gate.result }}" \
             "quality · test · UX=${{ needs.gate2.result }}" \
+            "quality · secret scan=${{ needs.secrets.result }}" \
             "quality · static gates=${{ needs.static.result }}" \
             "quality · packages=${{ needs.packages.result }}" \
             "quality · test · money a-m=${{ needs.money.result }}" \

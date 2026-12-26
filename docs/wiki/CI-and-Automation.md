@@ -88,7 +88,8 @@ The assignment comes from [`tool/quality_rows/shard_of.dart`](https://github.com
 
 | Shard ID | Job name | Selection | Job timeout |
 | --- | --- | --- | --- |
-| `static` (not a test shard) | `quality · static gates` | The preconditions that used to run before the gate shard's tests: the secret scan, the l10n and codegen drift gates, `dart analyze --fatal-infos` and the browser startup proof (#3475); the aggregate waits for it | 30 min |
+| `secrets` (not a test shard) | `quality · secret scan` | The files and, on a pull request, every commit of its range, read by the pinned scanner; beside the static gates since 26 December 2026, because the range of a batch holds thousands of commits; the aggregate waits for it | 30 min |
+| `static` (not a test shard) | `quality · static gates` | The preconditions that used to run before the gate shard's tests: the l10n and codegen drift gates, `dart analyze --fatal-infos` and the browser startup proof (#3475); the aggregate waits for it | 30 min |
 | `packages` (not a test shard) | `quality · packages` | Every package of `packages/` that has tests: resolved, analyzed and tested on its own; the aggregate waits for it | 20 min |
 | `gate` | `quality · test · gates` | All `test/**/*_test.dart` outside `test/features/`, except `test/core/`, `test/app/`, `test/a11y/` and `test/ux/`; includes lint, tool, i18n and perf tests, the demo files from `demo_h` to `demo_l`, and `test/ux/nested_*`, `invoic*` and `billing_*` | 30 min |
 | `gate2` | `quality · test · UX` | `test/ux/` and `test/app/desk_measures_test.dart`, except the files of `test/ux/` that another shard names | 30 min |
@@ -268,6 +269,8 @@ No change may drop a test. A new layout is proven by a full run on its own branc
 | 24 December 2026 | The core shard ran out of memory three times within an hour: a new calendar board had brought 15 test files that need much of it, and 145 to 180 MB were left | It runs three processes too, and the tests of that board run with the other features, whose runner has more than 4 GB free |
 | 25 December 2026 | A database test books "for tomorrow". When tomorrow was a Saturday it was red for everybody, from midnight on. Run on other days, six more had a day in them on which they would have gone red: the first of January, the end of January, the change to summer time | Those tests take their days from the day they run on. The nightly run believes it is two weeks later, so the next one is named while nobody waits for it; `-f day="2027-01-01 08:30"` asks a database preview, a lint preview or a Quality run for any day |
 | 25 December 2026 | The shard with the money tests from `a` to `m` had 2.4 GB or more left at its lowest until new tests of the bank reconciliation came; in the nine batches after them it had 0.6 to 1.4 GB, with four test processes | It runs three processes, like the other shards whose tests need much memory. The job takes some minutes longer |
+| 26 December 2026 | The secret scan reads every commit of a pull request, and a batch holds thousands: 10 to 14 of the 20 to 25 minutes of the static gates, which so ended after the longest test shard in three batches running | The scan is unchanged and has a job of its own beside them |
+| 26 December 2026 | The rule that every test file has a runner listed the whole working copy, and was red when a test run beside it removed its folder of results in that moment | It no longer enters the folders it does not count |
 
 ## Scheduled health and maintenance
 
