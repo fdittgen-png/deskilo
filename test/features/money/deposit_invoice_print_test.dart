@@ -67,7 +67,6 @@ Future<String> _print(
               reference: ActiveTaxReference.current,
               workspace: workspace,
               template: way.$1,
-              copy: false,
             ),
           );
           bytes = Uint8List.fromList(pdf.bytes);

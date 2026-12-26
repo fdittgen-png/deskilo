@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The deposit invoice a final invoice names, found in the archive by its id: found, not there, archive not read.
-import 'package:deskilo/features/money/application/channel_einvoice_xml.dart';
 import 'package:deskilo/core/trace/referenced_invoice_unknown.dart';
+import 'package:deskilo/features/money/application/channel_einvoice_xml.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -16,7 +16,7 @@ void main() {
   List<(String, DateTime)> named(List<PrecedingInvoice> cited) => [for (final p in cited) (p.number, p.issuedAt)];
 
   test('the final invoice names its deposit invoice with number and date', () async {
-    final expected = [('INV-2026-0001', DateTime(2026, 12, 1))];
+    final expected = [('INV-2026-0001', DateTime(2026, 12))];
     expect(named(depositInvoicesOf(last, [last, deposit])), expected);
     expect(named(await depositInvoicesForSend(last, () async => [last, deposit])), expected);
   });

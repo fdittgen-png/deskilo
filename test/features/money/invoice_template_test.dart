@@ -256,6 +256,10 @@ void main() {
   testWidgets('the $presetId gallery choice fills the bands with a ready-made '
       'report (#474)', (tester) async {
     await pumpInvoices(tester, money: await seededMoney());
+    // the list of fields above the button grows with every field
+    tester.view.physicalSize = Size(tester.view.physicalSize.width, tester.view.physicalSize.height * 1.3);
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpAndSettle();
 
     await tapInvoicingTool(tester, 'invoice-template-button');
     await tester.tap(find.byKey(const ValueKey('invoice-template-presets')));

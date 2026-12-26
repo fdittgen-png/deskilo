@@ -4,7 +4,6 @@
 // invoice asks for it, the final invoice takes it off again, and a credit note keeps the member of the line it credits.
 import 'commercial_line_snapshot.dart';
 import 'invoice.dart';
-import 'invoice_line_commercial.dart';
 
 /// The two things a line can do with a deposit.
 enum DepositRole {

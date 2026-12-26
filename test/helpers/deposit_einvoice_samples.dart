@@ -18,7 +18,8 @@ Map<String, EInvoiceInput> depositEinvoiceSamples({required InvoiceParty seller,
       ('deposit-credit-note-zero', creditNoteOf(even)),
     ])
       name: () {
-        final cited = [deposit, invoice.creditOfInvoiceId == null ? last : name.endsWith('zero') ? even : last];
+        // both final invoices have one id: the credit note of the even one cites that one
+        final cited = [deposit, if (name.endsWith('zero')) even else last];
         final input = depositInput(
           invoice,
           preceding: precedingInvoiceOf(invoice, cited),
