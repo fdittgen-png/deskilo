@@ -2,7 +2,8 @@
 -- risk: additive
 -- apps: additive
 -- (one new table, new functions; an app of the last release shows a purchase order ordered at a linked business like any
--- other ordered one, and a quote accepted there as accepted)
+-- other ordered one. A quote accepted there it shows as accepted, with the source "Other" and, not knowing better, as recorded
+-- by the issuer: no page breaks, and the next release says who answered)
 --
 -- One order kept by two linked businesses of this installation, each with its own document.
 --

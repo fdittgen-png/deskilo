@@ -31710,6 +31710,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The two businesses are no longer linked both ways. Link them again, then send the proposal once more.';
 
   @override
+  String get linkedOrderRefusedService =>
+      'This line is a service. It needs no item in your stock.';
+
+  @override
   String get linkedOrderRefusedStale =>
       'This was changed since you opened it. Open it again and look at the current version.';
 
@@ -43370,6 +43374,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'No confirmed answer came back. Check with the supplier before sending again.';
 
   @override
+  String get purchaseOrderSentLinked =>
+      'Ordered through the link with this supplier';
+
+  @override
   String purchaseOrderSentTo(String recipient) {
     return 'Sent to $recipient';
   }
@@ -44304,6 +44312,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String quoteDecisionByIssuer(String date, String source) {
     return 'Recorded by you, as the issuer: $source, on $date. It is your record of the answer, not the customer\'s signature.';
+  }
+
+  @override
+  String quoteDecisionByLinkedBusiness(String date) {
+    return 'Accepted by the linked business in its own DesKilo, on $date.';
   }
 
   @override

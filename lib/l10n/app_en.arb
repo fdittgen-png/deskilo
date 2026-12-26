@@ -42263,6 +42263,10 @@
   "@linkedOrderRefusedNoLink": {
     "description": "why a proposal to a linked business, or the answer to one, was refused"
   },
+  "linkedOrderRefusedService": "This line is a service. It needs no item in your stock.",
+  "@linkedOrderRefusedService": {
+    "description": "why a line of a linked order is not added to the items"
+  },
   "linkedOrderRefusedStale": "This was changed since you opened it. Open it again and look at the current version.",
   "@linkedOrderRefusedStale": {
     "description": "why a proposal to a linked business, or the answer to one, was refused"
@@ -57674,6 +57678,10 @@
   "@purchaseOrderSendUnconfirmed": {
     "description": "#3307 purchase order e-mail"
   },
+  "purchaseOrderSentLinked": "Ordered through the link with this supplier",
+  "@purchaseOrderSentLinked": {
+    "description": "how a purchase order reached its supplier: by accepting what the linked business proposed"
+  },
   "purchaseOrderSentTo": "Sent to {recipient}",
   "@purchaseOrderSentTo": {
     "description": "#3307 purchase order e-mail",
@@ -58938,6 +58946,15 @@
         "type": "String"
       },
       "source": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteDecisionByLinkedBusiness": "Accepted by the linked business in its own DesKilo, on {date}.",
+  "@quoteDecisionByLinkedBusiness": {
+    "description": "the answer to a quote that the linked customer gave in its own business; date is the day of the answer",
+    "placeholders": {
+      "date": {
         "type": "String"
       }
     }

@@ -214,8 +214,11 @@ class PurchaseOrder {
   final String recipientEmail;
   final DateTime? sentAt;
 
-  /// `print` or `email` once sent.
+  /// `print`, `email` or `linked` once sent.
   final String? sentVia;
+
+  /// Whether the order was placed by accepting what a linked supplier proposed, so that it was neither printed nor e-mailed.
+  bool get orderedThroughLink => sentVia == 'linked';
   final DateTime? cancelledAt;
   final String cancelReason;
 

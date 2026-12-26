@@ -725,6 +725,34 @@ void main() {
     expect(tester.widget<AppDateField>(find.byKey(const ValueKey('quote-issued-on'))).value, _businessDay);
   });
 
+  testWidgets('the answer a linked customer gave itself is not said to be the issuer\'s record', (tester) async {
+    final json = {
+      'quote_id': 'quote-1',
+      'subject_id': 'subject-1',
+      'reference': 'QUO-0001',
+      'status': 'accepted',
+      'expired': false,
+      'revisions': <Object?>[],
+      'decision': {
+        'decision': 'accepted',
+        'revision': 1,
+        'decided_on': '2026-12-01',
+        'source': 'linked_business',
+        'evidence': '',
+        'recorded_by_issuer': false,
+      },
+    };
+    await _open(
+      tester,
+      const CustomerQuoteScreen(quoteId: 'quote-1'),
+      extra: [customerQuoteProvider.overrideWith((ref, key) async => CustomerQuote.fromJson(json))],
+    );
+    final said = tester.widget<Text>(find.byKey(const ValueKey('quote-decision'))).data!;
+    expect(said, startsWith('Accepted by the linked business in its own DesKilo, on '));
+    expect(find.textContaining(_en.quoteSourceOther), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('the answer sheet offers the business\'s day as the decision date', (tester) async {
     await _open(tester, const CustomerQuoteScreen(quoteId: 'quote-1'), extra: _dayOverrides);
     await tester.tap(find.byKey(const ValueKey('quote-record-answer')));

@@ -31973,6 +31973,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Le due aziende non sono più collegate in entrambe le direzioni. Occorre collegarle di nuovo e inviare ancora la proposta.';
 
   @override
+  String get linkedOrderRefusedService =>
+      'Questa riga è un servizio. Non ha bisogno di un articolo in magazzino.';
+
+  @override
   String get linkedOrderRefusedStale =>
       'Il documento è cambiato da quando è stato aperto. Occorre riaprirlo e guardare la versione attuale.';
 
@@ -43734,6 +43738,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Nessuna risposta confermata. Verifica con il fornitore prima di inviare di nuovo.';
 
   @override
+  String get purchaseOrderSentLinked =>
+      'Ordinato tramite il collegamento con questo fornitore';
+
+  @override
   String purchaseOrderSentTo(String recipient) {
     return 'Inviato a $recipient';
   }
@@ -44676,6 +44684,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String quoteDecisionByIssuer(String date, String source) {
     return 'Registrato da lei, come emittente: $source, il $date. È l\'annotazione della risposta, non la firma del cliente.';
+  }
+
+  @override
+  String quoteDecisionByLinkedBusiness(String date) {
+    return 'Accettato dall’impresa collegata nel suo DesKilo, il $date.';
   }
 
   @override

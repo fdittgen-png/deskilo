@@ -13,11 +13,13 @@ import '../../../core/failure/app_failure.dart';
 import 'customer_quote_header.dart';
 import 'customer_quote_lines.dart';
 import 'quote_conversion.dart';
+import 'quote_decision.dart';
 import 'standalone_invoice.dart';
 
 export 'customer_quote_header.dart';
 export 'document_handover.dart';
 export 'quote_conversion.dart';
+export 'quote_decision.dart';
 
 /// Where a quote stands. A quote with anything sent is never deleted.
 enum QuoteStatus {
@@ -160,34 +162,6 @@ class QuoteRevision {
 
   /// The goods go to another country than the customer's, so the VAT, which stays the customer's, has to be checked.
   final bool taxPlaceWarning;
-}
-
-/// What the issuer recorded: never a customer's signature.
-@immutable
-class QuoteDecision {
-  const QuoteDecision({
-    required this.accepted,
-    required this.revision,
-    required this.decidedOn,
-    required this.source,
-    required this.evidence,
-  });
-
-  factory QuoteDecision.fromJson(JsonReader r) => QuoteDecision(
-    accepted: r.string('decision') == 'accepted',
-    revision: r.integer('revision'),
-    decidedOn: DateTime.parse(r.string('decided_on')),
-    source: r.stringOr('source'),
-    evidence: r.stringOr('evidence'),
-  );
-
-  final bool accepted;
-  final int revision;
-  final DateTime decidedOn;
-
-  /// `received_outside_app`, `verbal`, `email` or `other`.
-  final String source;
-  final String evidence;
 }
 
 /// #4623 SO2 -- the order made from a quote: its number once confirmed, and whether it was cancelled.

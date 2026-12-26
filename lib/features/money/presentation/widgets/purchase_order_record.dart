@@ -322,6 +322,8 @@ class PurchaseOrderDetails extends ConsumerWidget {
           ),
           key: ValueKey('purchase-order-expected-${order.reference}'),
         ),
+        if (order.orderedThroughLink)
+          Text(l10n.purchaseOrderSentLinked, key: ValueKey('purchase-order-linked-${order.reference}')),
         if (order.note.trim().isNotEmpty)
           Text(
             l10n.labelWithValue(l10n.purchaseOrderNote, order.note.trim()),

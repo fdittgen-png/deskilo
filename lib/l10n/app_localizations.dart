@@ -48820,6 +48820,12 @@ abstract class AppLocalizations {
   /// **'The two businesses are no longer linked both ways. Link them again, then send the proposal once more.'**
   String get linkedOrderRefusedNoLink;
 
+  /// why a line of a linked order is not added to the items
+  ///
+  /// In en, this message translates to:
+  /// **'This line is a service. It needs no item in your stock.'**
+  String get linkedOrderRefusedService;
+
   /// why a proposal to a linked business, or the answer to one, was refused
   ///
   /// In en, this message translates to:
@@ -66907,6 +66913,12 @@ abstract class AppLocalizations {
   /// **'No confirmed answer came back. Check with the supplier before sending again.'**
   String get purchaseOrderSendUnconfirmed;
 
+  /// how a purchase order reached its supplier: by accepting what the linked business proposed
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered through the link with this supplier'**
+  String get purchaseOrderSentLinked;
+
   /// #3307 purchase order e-mail
   ///
   /// In en, this message translates to:
@@ -68550,6 +68562,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recorded by you, as the issuer: {source}, on {date}. It is your record of the answer, not the customer\'s signature.'**
   String quoteDecisionByIssuer(String date, String source);
+
+  /// the answer to a quote that the linked customer gave in its own business; date is the day of the answer
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted by the linked business in its own DesKilo, on {date}.'**
+  String quoteDecisionByLinkedBusiness(String date);
 
   /// under the customer's answer to a quote: the reference or note typed with it
   ///
