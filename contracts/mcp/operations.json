@@ -803,7 +803,7 @@
   },
   "next": {
    "class": "operational",
-   "purpose": "the next free times of an appointment refused as taken (#3637)"
+   "purpose": "the next free times of an appointment refused as taken (#3637); the setup goal after the one that has happened"
   },
   "services": {
    "class": "operational",
@@ -3091,6 +3091,7 @@
     "can",
     "choices",
     "chosen",
+    "next",
     "missing",
     "next_milestone",
     "next_step",

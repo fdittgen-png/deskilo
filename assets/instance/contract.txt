@@ -6531,7 +6531,7 @@ routine public.mcp_op_set_payment_instructions(c mcp_call_context, p_args jsonb)
 routine public.mcp_op_set_workspace_basics(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:4eec85af0fed
 routine public.mcp_op_update_reservation(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:bff39598b3aa
 routine public.mcp_op_withdraw_join_request(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:fe5f07b0325b
-routine public.mcp_operation_catalogue() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:da480d6bc02f
+routine public.mcp_operation_catalogue() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:bdafe537c74e
 routine public.mcp_operator_decider() -> jsonb | function | definer | stable | exec:service_role | body:711177ce7de3
 routine public.mcp_optional_field_names() -> text[] | function | invoker | immutable | exec:service_role | body:223bd5dd519c
 routine public.mcp_outcome(p_status text, p_data jsonb, p_code text) -> jsonb | function | invoker | immutable | exec:service_role | body:94cac01e58f4
@@ -7919,7 +7919,7 @@ routine public.setup_basics_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | f
 routine public.setup_closure_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:29a10771479f
 routine public.setup_current_additions(p_flags jsonb, p_country text) -> jsonb | function | invoker | stable | exec:service_role | body:a3c7c251c7ed
 routine public.setup_current_levels(p_flags jsonb, p_country text) -> jsonb | function | invoker | stable | exec:service_role | body:d35de9383c8c
-routine public.setup_first_goal(p_workspace_id uuid, p_steps jsonb) -> jsonb | function | definer | stable | exec:service_role | body:a5f31fb69653
+routine public.setup_first_goal(p_workspace_id uuid, p_steps jsonb) -> jsonb | function | definer | stable | exec:service_role | body:8418aeeaab3b
 routine public.setup_goal_appointment_missing(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:02bbc3983b1c
 routine public.setup_goal_choose_v1(p_workspace uuid, p_goal text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d0359bbbbeab
 routine public.setup_goal_class_missing(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:bb90ec1368cc

@@ -2,7 +2,7 @@
 -- The owner says what the business does first: the choice counts while its function is on, the kind only suggests, and a
 -- quote and an hour of work are goals like the others. After each "ready" the action itself is done. Rolled back.
 begin;
-select plan(55);
+select plan(61);
 
 create temp table held (name text primary key, value text);
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
@@ -99,6 +99,7 @@ select is(pg_temp.goal(), 'quote true', 'its function is on again: the choice co
 select is(pg_temp.chooses(1, 'none'), 'saved', 'the owner wants no goal');
 select is(pg_temp.goal(), 'no goal true', 'the guide names none');
 select is(pg_temp.first() -> 'can', 'null'::jsonb, 'nothing is checked');
+select is(pg_temp.first() -> 'next', 'null'::jsonb, 'and none comes next');
 select ok(jsonb_array_length(pg_temp.first() -> 'choices') >= 3, 'and there is still something to choose from');
 select matches(pg_temp.chooses(1, 'fly'), 'refused', 'a code that does not exist is not stored');
 update public.setting_values set value = '"fly"' where workspace_id = pg_temp.g('work')::uuid and key = 'business.first_goal' and valid_to is null;
@@ -148,10 +149,27 @@ select b.id, pg_temp.g('work')::uuid, 'members', pg_temp.g('buyer')::uuid from b
 select is(pg_temp.first() -> 'reached', 'false'::jsonb, 'a quote to a sample customer is none');
 delete from public.sample_data_records where record_id = pg_temp.g('buyer')::uuid;
 
+-- ── the goal after the one that has happened ────────────────────────────────────────────────────────────
+do $d$ begin perform pg_temp.chooses(1, 'quote'); end $d$;
+select is(pg_temp.first() ->> 'next', 'invoice', 'the quote is sent: the first goal of the kind comes next');
+do $d$ declare d jsonb; begin
+  d := pg_temp.says(1, format('select public.save_standalone_invoice_draft_v1(%L, null, null, %L, %L, %L, '''', '''', %L)::text', pg_temp.g('work'), pg_temp.g('buyer'),
+    pg_temp.today(), pg_temp.today() + 30, jsonb_build_array(jsonb_build_object('description', 'Work', 'quantity', '1',
+      'unit_price', '60', 'basis', 'gross', 'supply', 'general', 'base_quantity', '1', 'unit', '{"code": "piece", "label": "pc", "un_ece_code": "H87"}'::jsonb))))::jsonb;
+  perform pg_temp.keep('invoice', pg_temp.says(1, format('select public.issue_standalone_invoice_v1(%L, %L, %L, %L) ->> ''invoice_id''',
+    pg_temp.g('work'), d ->> 'draft_id', d ->> 'revision', gen_random_uuid())));
+end $d$;
+select ok(exists (select 1 from public.invoices i where i.id::text = pg_temp.g('invoice')), 'an invoice is issued: ' || pg_temp.g('invoice'));
+select is(pg_temp.first() ->> 'next', 'time', 'a goal that has happened is passed over');
+do $d$ begin perform pg_temp.turns('projectTime', false); end $d$;
+select ok(coalesce(pg_temp.first() ->> 'next', '') <> 'time', 'and so is one whose function is off');
+do $d$ begin perform pg_temp.turns('projectTime', true); end $d$;
+
 -- ── an hour of work ─────────────────────────────────────────────────────────────────────────────────────
 do $d$ begin perform pg_temp.chooses(1, 'time'); end $d$;
 select is(pg_temp.goal() || ' ' || (pg_temp.first() -> 'steps'), 'time true []', 'time has no step of the guide');
 select is(pg_temp.can('work', 'time'), 'missing no_project', 'no project yet');
+select is(pg_temp.first() -> 'next', 'null'::jsonb, 'before it has happened nothing comes next');
 select matches(pg_temp.project('create', jsonb_build_object('id', pg_temp.u(41), 'title', 'Website', 'category', 'Web', 'customer', pg_temp.g('buyer'),
   'starts', pg_temp.today() + 7)), '^\{', 'a project that begins next week');
 select is(pg_temp.can('work', 'time'), 'missing no_open_project', 'no project is open today');

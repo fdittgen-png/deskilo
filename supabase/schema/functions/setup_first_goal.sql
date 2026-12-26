@@ -32,7 +32,11 @@ AS $function$
            'reached', r.reached,
            'can', case when g.goal is not null and not r.reached then public.setup_goal_ready(p_workspace_id, g.goal) - 'goal' end,
            'choices', a.codes,
-           'chosen', coalesce(g.chosen, a.wish = 'none'))
+           'chosen', coalesce(g.chosen, a.wish = 'none'),
+           -- in order, so that no goal after the one found is asked for
+           'next', case when r.reached then (
+             select c.goal from (select o.goal from choices o order by o.rank offset 0) c
+              where not public.setup_goal_reached(p_workspace_id, c.goal, p_steps) limit 1) end)
     from (select jsonb_agg(c.goal order by c.rank) as codes, max(c.wish) as wish from choices c) a
     left join first g on true
    cross join lateral (select public.setup_goal_reached(p_workspace_id, g.goal, p_steps) as reached offset 0) r
