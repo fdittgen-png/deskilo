@@ -1,9 +1,9 @@
-# 1427 restates three functions from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema),
+# 1428 restates three functions from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema),
 # which carry every earlier patch; against them only the day changes, the server's for the business's.
 #   premises_lease_json (0474, patched by 0482 and 0744): the day a lease is ended on, 1 line; 225 and 408 keep their answers.
 #   member_account (1299, patched before by 0901): the month that runs, 4 lines.
 #   record_service_charge (1404, patched before by 1015): one day for month and rate, 5 lines; 1404 keeps its answers.
-# pgTAP 1427 runs the three on both sides of midnight.
-premises_lease_json@1427
-member_account@1427
-record_service_charge@1427
+# pgTAP 1428 runs the three on both sides of midnight.
+premises_lease_json@1428
+member_account@1428
+record_service_charge@1428

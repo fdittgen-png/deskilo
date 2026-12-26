@@ -432,13 +432,13 @@ begin
   -- the rate of a day nobody names is the one of the business's day
   v_def := pg_get_functiondef('public.workspace_default_vat_percent(uuid)'::regprocedure);
   v_def := pg_temp.anchor_replace(v_def, $o$p_workspace_id, current_date$o$, $n$p_workspace_id, public.workspace_today(p_workspace_id)$n$);
-  if v_def is null then raise exception '1427: an anchor of workspace_default_vat_percent is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1428: an anchor of workspace_default_vat_percent is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- and the rate of the tariff
   v_def := pg_get_functiondef('public.workspace_tariff_vat_percent(uuid)'::regprocedure);
   v_def := pg_temp.anchor_replace(v_def, $o$p_workspace_id, current_date$o$, $n$p_workspace_id, public.workspace_today(p_workspace_id)$n$);
-  if v_def is null then raise exception '1427: an anchor of workspace_tariff_vat_percent is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1428: an anchor of workspace_tariff_vat_percent is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- a day package: month and rate of one day
@@ -448,7 +448,7 @@ begin
   v_def := pg_temp.anchor_replace(v_def, $o$to_char(now() at time zone v_tz, 'YYYY-MM')$o$, $n$to_char(v_day, 'YYYY-MM')$n$);
   v_def := pg_temp.anchor_replace(v_def, $o$v_pkg.vat_rate_id, current_date$o$, $n$v_pkg.vat_rate_id, v_day$n$);
   v_def := pg_temp.anchor_replace(v_def, $o$workspace_default_vat_percent(p_workspace_id)$o$, $n$workspace_default_vat_percent(p_workspace_id, v_day)$n$);
-  if v_def is null then raise exception '1427: an anchor of buy_package is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1428: an anchor of buy_package is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- a carnet: month and rate of one day
@@ -458,44 +458,44 @@ begin
   v_def := pg_temp.anchor_replace(v_def, $o$to_char(now() at time zone v_tz, 'YYYY-MM')$o$, $n$to_char(v_day, 'YYYY-MM')$n$);
   v_def := pg_temp.anchor_replace(v_def, $o$v_product.vat_rate_id, current_date$o$, $n$v_product.vat_rate_id, v_day$n$);
   v_def := pg_temp.anchor_replace(v_def, $o$workspace_default_vat_percent(p_workspace_id)$o$, $n$workspace_default_vat_percent(p_workspace_id, v_day)$n$);
-  if v_def is null then raise exception '1427: an anchor of sell_credit is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1428: an anchor of sell_credit is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- the payment an offset registers is of the business's month
   v_def := pg_get_functiondef('public.offset_member_claim_v1(uuid, uuid, uuid, bigint, integer, uuid, text)'::regprocedure);
   v_def := pg_temp.anchor_replace(v_def, $o$to_char(now(), 'YYYY-MM')$o$, $n$to_char(public.workspace_today(o.workspace_id), 'YYYY-MM')$n$);
-  if v_def is null then raise exception '1427: an anchor of offset_member_claim_v1 is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1428: an anchor of offset_member_claim_v1 is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- a deal without a first day begins with the business's month
   v_def := pg_get_functiondef('public.propose_price_negotiation(uuid, integer, integer, numeric, text, date, integer, jsonb)'::regprocedure);
   v_def := pg_temp.anchor_replace(v_def, $o$date_trunc('month', now())$o$, $n$date_trunc('month', public.workspace_today(v_member.workspace_id))$n$);
-  if v_def is null then raise exception '1427: an anchor of propose_price_negotiation is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1428: an anchor of propose_price_negotiation is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- the tax category of a settlement. The day inside its signature stays the server's: nothing computes that signature again
   -- (verify_invoice_signature reads other facts and answers unverifiable for a settlement), so it is a mark, not a date
   v_def := pg_get_functiondef('public.settle_invoices(uuid, uuid, uuid[], text)'::regprocedure);
   v_def := pg_temp.anchor_replace(v_def, $o$'not_subject'), current_date);$o$, $n$'not_subject'), public.workspace_today(p_workspace_id));$n$);
-  if v_def is null then raise exception '1427: an anchor of settle_invoices is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1428: an anchor of settle_invoices is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- a rate is in force from the business's day on
   v_def := pg_get_functiondef('public.set_vat_rates(uuid, jsonb)'::regprocedure);
   v_def := pg_temp.anchor_replace(v_def, $o$v_old.valid_from <= current_date$o$, $n$v_old.valid_from <= public.workspace_today(p_workspace_id)$n$);
-  if v_def is null then raise exception '1427: an anchor of set_vat_rates is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1428: an anchor of set_vat_rates is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- a period of a lease is over on the business's day
   v_def := pg_get_functiondef('public.settle_lease_charges_v1(uuid, uuid, integer, date, date, bigint, date, uuid)'::regprocedure);
   v_def := pg_temp.anchor_replace(v_def, $o$p_period_end > current_date$o$, $n$p_period_end > public.workspace_today(p_workspace_id)$n$);
-  if v_def is null then raise exception '1427: an anchor of settle_lease_charges_v1 is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1428: an anchor of settle_lease_charges_v1 is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- a lease whose last day is there is ended at once
   v_def := pg_get_functiondef('public.give_lease_notice_v1(uuid, uuid, integer, date, date, text, uuid)'::regprocedure);
   v_def := pg_temp.anchor_replace(v_def, $o$p_effective_end <= current_date$o$, $n$p_effective_end <= public.workspace_today(p_workspace_id)$n$);
-  if v_def is null then raise exception '1427: an anchor of give_lease_notice_v1 is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1428: an anchor of give_lease_notice_v1 is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- the rent of a room changes on the business's day
@@ -504,26 +504,26 @@ begin
   v_today date := public.workspace_today(new.workspace_id);$n$);
   v_def := pg_temp.anchor_replace(v_def, $o$least(coalesce(ends_on, current_date - 1), current_date - 1)$o$, $n$least(coalesce(ends_on, v_today - 1), v_today - 1)$n$);
   v_def := pg_temp.anchor_replace(v_def, $o$new.available_from, current_date$o$, $n$new.available_from, v_today$n$);
-  if v_def is null then raise exception '1427: an anchor of room_rental_commitment_sync is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1428: an anchor of room_rental_commitment_sync is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- a certificate begins on the business's day
   v_def := pg_get_functiondef('public.set_tax_exemption_certificate(uuid, uuid, text, text, text, date, date, text)'::regprocedure);
   v_def := pg_temp.anchor_replace(v_def, $o$coalesce(p_valid_from, current_date)$o$, $n$coalesce(p_valid_from, public.workspace_today(p_workspace_id))$n$);
-  if v_def is null then raise exception '1427: an anchor of set_tax_exemption_certificate is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1428: an anchor of set_tax_exemption_certificate is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- and ends on it
   v_def := pg_get_functiondef('public.end_tax_exemption_certificate(uuid, date)'::regprocedure);
   v_def := pg_temp.anchor_replace(v_def, $o$coalesce(p_on, current_date)$o$, $n$coalesce(p_on, public.workspace_today(c.workspace_id))$n$);
-  if v_def is null then raise exception '1427: an anchor of end_tax_exemption_certificate is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1428: an anchor of end_tax_exemption_certificate is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- and counts on it
   v_def := pg_get_functiondef('public.sales_tax_certificate_of(uuid, uuid, text, date)'::regprocedure);
   v_def := pg_temp.anchor_replace(v_def, $o$c.valid_from <= coalesce(p_on, current_date)$o$, $n$c.valid_from <= coalesce(p_on, public.workspace_today(p_workspace_id))$n$);
   v_def := pg_temp.anchor_replace(v_def, $o$c.valid_to >= coalesce(p_on, current_date)$o$, $n$c.valid_to >= coalesce(p_on, public.workspace_today(p_workspace_id))$n$);
-  if v_def is null then raise exception '1427: an anchor of sales_tax_certificate_of is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1428: an anchor of sales_tax_certificate_of is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- the licence is read on the business's day; the day an app names counts as before
@@ -533,9 +533,9 @@ begin
   v_on date := coalesce(p_on, public.workspace_today(p_workspace));$n$);
   v_def := pg_temp.anchor_replace(v_def, $o$p_on <= lp.free_until$o$, $n$v_on <= lp.free_until$n$);
   v_def := pg_temp.anchor_replace(v_def, $o$'evaluated_on', p_on$o$, $n$'evaluated_on', v_on$n$);
-  if v_def is null then raise exception '1427: an anchor of workspace_licence_status is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1428: an anchor of workspace_licence_status is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end;
 $do$;
 
-select public.set_deskilo_schema_version(1427);
+select public.set_deskilo_schema_version(1428);
