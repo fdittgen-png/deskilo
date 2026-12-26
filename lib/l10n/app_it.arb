@@ -36397,6 +36397,7 @@
   "@tillConfirmSale": {
     "description": "#4366 the till: the sale was sent and its answer was lost; send it again under the same request"
   },
+  "tillCorrectionsLeftOut": "{count, plural, one{{count} correzione alla cassa, che ha tolto {amount}, non è compresa qui.} other{{count} correzioni alla cassa, che hanno tolto {amount} in totale, non sono comprese qui.}}",
   "tillCustomerAdd": "Indica il cliente",
   "tillCustomerNone": "Nessun cliente",
   "tillCustomerRequired": "Questa attività indica un cliente in ogni vendita",
@@ -37345,6 +37346,10 @@
   "tillReturnedLabel": "Vuoto reso: {item}",
   "tillReturnedLine": "Vuoto reso",
   "tillRingUpFirst": "Registri prima un articolo.",
+  "tillSalesLeftOut": "{count, plural, one{{count} vendita alla cassa, {amount} in totale, non è compresa qui.} other{{count} vendite alla cassa, {amount} in totale, non sono comprese qui.}}",
+  "tillSalesLeftOutOpen": "Aprire i rapporti di giornata",
+  "tillSalesLeftOutReading": "Conteggio delle vendite alla cassa…",
+  "tillSalesLeftOutUnread": "Non è stato possibile leggere le vendite alla cassa, quindi non si sa quante mancano qui.",
   "tillScanLabel": "Scansiona un codice",
   "@tillScanLabel": {
     "description": "#4366 the till"

@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../domain/counter_book.dart';
 
+export 'till_sales_left_out_providers.dart';
+
 /// #4185 -- the counter's book on the server: its receipts and the commands that correct them. The app wires the live
 /// one (`counterBookPortFromApp`); the Demo and the tests replace it.
 final counterBookPortProvider = Provider<CounterBookPort>((ref) => throw UnimplementedError('the counter book port is wired by the app'));

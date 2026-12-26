@@ -17,6 +17,7 @@ import '../data/demo_tse_counter.dart';
 import '../data/demo_tse_signer.dart';
 import '../data/event_repository.dart' show FakeEventRepository;
 import '../data/till/demo_till_commissioning.dart';
+import '../data/till/demo_till_sales_left_out.dart';
 import '../demo_fixture.dart';
 import '../demo_space_pick.dart';
 import 'demo_decision_facts.dart' show demoDecisionFacts;
@@ -131,6 +132,15 @@ List<Override> demoTillOverrides(DemoTills tills, DemoStocks stocks) => [
     return tills.of(ref)..goods = (() => ledger);
   }),
   counterBookPortProvider.overrideWith((ref) => tills.of(ref)),
+  tillSalesLeftOutReaderProvider.overrideWith((ref) {
+    final till = tills.of(ref);
+    return DemoTillSalesLeftOut(
+      receipts: (ws) async => (await till.book(ws)).receipts,
+      siteOfTill: (ws, id) async => (await till.drawer!.tills(ws)).where((t) => t.id == id).firstOrNull?.siteId,
+      defaultSite: () async => (await ref.read(sitesProvider.future)).where((s) => s.isDefault).firstOrNull?.id,
+      dayOf: ref.read(invoicingBusinessProvider).dayOf,
+    );
+  }),
   tillDrawerPortProvider.overrideWith((ref) => tills.of(ref).drawer!),
   tillSecondPersonPortProvider.overrideWith((ref) => tills.of(ref).drawer!.second),
   tillOfflinePortProvider.overrideWith((ref) => tills.of(ref)),
