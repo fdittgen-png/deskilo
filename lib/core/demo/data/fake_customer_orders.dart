@@ -292,6 +292,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   /// The customers of the orders of [workspaceId], one for each order.
   Iterable<String> customersOf(String workspaceId) => _of(workspaceId).map((order) => order.subjectId);
 
+  /// Whom the order [id] of [workspaceId] is for; null for an order it does not hold.
+  String? customerOf(String workspaceId, String id) => _of(workspaceId).byId(id)?.subjectId;
+
   DemoTable<DemoOrderRow> _of(String workspaceId) =>
       _byWorkspace.putIfAbsent(workspaceId, () => DemoTable<DemoOrderRow>((o) => o.id));
 

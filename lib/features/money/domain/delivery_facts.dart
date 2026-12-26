@@ -5,6 +5,10 @@
 // server's: the clock of the device decides nothing here.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity, JsonReader;
 
+import 'delivery_unit_codes.dart';
+
+export 'delivery_unit_codes.dart';
+
 /// A place that holds goods still to deliver, with the lines it could serve.
 class DeliveryPlace {
   const DeliveryPlace({required this.id, required this.code, required this.name, this.lineIds = const {}});
@@ -59,7 +63,16 @@ class DeliveredGoods {
 
 /// The answer of the server for one document.
 class DeliveryFacts {
-  const DeliveryFacts({this.today, this.since, this.salePlace, this.places = const [], this.lines = const {}, this.delivered = const {}});
+  const DeliveryFacts({
+    this.today,
+    this.since,
+    this.salePlace,
+    this.places = const [],
+    this.lines = const {},
+    this.delivered = const {},
+    this.unitCodes = const {},
+    this.deliveredUnitCodes = const {},
+  });
 
   /// Reads goods_delivery_facts_v1; an answer of the wrong shape throws.
   factory DeliveryFacts.fromJson(Object? json) {
@@ -104,6 +117,26 @@ class DeliveryFacts {
                 },
           ],
       },
+      unitCodes: {
+        for (final MapEntry(:key, :value) in _object(r.raw('unit_codes')))
+          key: switch (JsonReader.of(value, context: 'goods_delivery_facts.unit_codes')) {
+            final u => UnitCodesAsked(codesPerUnit: ExactQuantity.parse(u.string('codes_per_unit')), unit: u.stringOr('unit')),
+          },
+      },
+      deliveredUnitCodes: {
+        for (final MapEntry(:key, :value) in _object(r.raw('delivered_unit_codes')))
+          key: [
+            if (value is List)
+              for (final e in value)
+                switch (JsonReader.of(e, context: 'goods_delivery_facts.delivered_unit_codes')) {
+                  final d => DeliveredUnitCodes(
+                    deliveryId: d.string('delivery_id'),
+                    deliveredOn: _day(d, 'delivered_on'),
+                    codes: [for (final code in d.listOrAbsent('codes')) '$code'],
+                  ),
+                },
+          ],
+      },
     );
   }
 
@@ -121,6 +154,21 @@ class DeliveryFacts {
 
   /// What left of each line, by line id.
   final Map<String, List<DeliveredGoods>> delivered;
+
+  /// The lines whose units bear a code of the customer each, by line id.
+  final Map<String, UnitCodesAsked> unitCodes;
+
+  /// The codes that left on each line, by line id.
+  final Map<String, List<DeliveredUnitCodes>> deliveredUnitCodes;
+
+  /// The codes the units of [lineId] bear on the delivery [deliveryId]; none when it recorded none.
+  List<String> codesOn(String deliveryId, String lineId) => [
+    for (final entry in deliveredUnitCodes[lineId] ?? const <DeliveredUnitCodes>[])
+      if (entry.deliveryId == deliveryId) ...entry.codes,
+  ];
+
+  /// Whether a person has to enter codes of the customer before [lineIds] can leave.
+  bool needsUnitCodes(Iterable<String> lineIds) => lineIds.any(unitCodes.containsKey);
 
   /// The places to ask about for [lineIds]: every one that holds some of them, none when they lie in the usual place alone.
   List<DeliveryPlace> choicesFor(Iterable<String> lineIds) {
