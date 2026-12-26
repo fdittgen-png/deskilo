@@ -63205,6 +63205,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockReasonNameMalformed => 'Un nom compte de 1 à 60 caractères.';
 
   @override
+  String get stockReasonNeedsPreferred =>
+      'Seul le code préféré peut être demandé sur chaque unité. Faites de ce code le préféré, ou ne le demandez plus sur chaque unité.';
+
+  @override
   String get stockReasonNotAMultiple =>
       'Le minimum doit être un multiple du multiple de commande.';
 

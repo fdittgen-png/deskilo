@@ -63103,6 +63103,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockReasonNameMalformed => 'Ein Name hat 1 bis 60 Zeichen.';
 
   @override
+  String get stockReasonNeedsPreferred =>
+      'Nur der bevorzugte Code kann auf jeder Einheit verlangt werden. Machen Sie diesen Code zum bevorzugten, oder verlangen Sie ihn nicht auf jeder Einheit.';
+
+  @override
   String get stockReasonNotAMultiple =>
       'Die Mindestmenge muss ein Vielfaches des Bestellvielfachen sein.';
 

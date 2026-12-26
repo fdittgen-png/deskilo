@@ -81857,6 +81857,10 @@
   "@stockReasonNameMalformed": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
+  "stockReasonNeedsPreferred": "Only the preferred code can be asked for on each unit. Make this code the preferred one, or stop asking for it on each unit.",
+  "@stockReasonNeedsPreferred": {
+    "description": "Refusal: a customer's code can only be asked for on each unit delivered while it is the preferred code for that article."
+  },
   "stockReasonNotAMultiple": "The minimum must be a multiple of the order multiple.",
   "@stockReasonNotAMultiple": {
     "description": "#4521 supplier item purchasing terms: stockReasonNotAMultiple"

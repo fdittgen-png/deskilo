@@ -218,7 +218,7 @@ discard plans;
 select is((select jsonb_agg(e - 'id') from jsonb_array_elements(pg_temp.list(3, current_setting('c.b'), null)::jsonb) e),
   jsonb_build_array(jsonb_build_object('customer', jsonb_build_object('id', current_setting('c.b'), 'name', 'Birch SARL'),
     'item', jsonb_build_object('id', pg_temp.u(402), 'name', 'Cups', 'unit', 'piece', 'active', true), 'variant', null, 'unit', null,
-    'code', 'ART-7', 'kind', 'barcode', 'preferred', false, 'active', true, 'revision', 1)),
+    'code', 'ART-7', 'kind', 'barcode', 'preferred', false, 'per_unit', false, 'active', true, 'revision', 1)),
   'the codes of one customer, with the names a card shows');
 select is((select string_agg(e #>> '{customer,name}' || ' ' || (e ->> 'code'), ', ')
              from jsonb_array_elements(pg_temp.list(1, null, pg_temp.u(402)::text)::jsonb) e where length(e ->> 'code') < 96),

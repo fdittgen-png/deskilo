@@ -24024,6 +24024,7 @@ const Set<String> uiLabelKeys = {
   'stockReasonMappingUnknown',
   'stockReasonNameDuplicate',
   'stockReasonNameMalformed',
+  'stockReasonNeedsPreferred',
   'stockReasonNotAMultiple',
   'stockReasonOneSource',
   'stockReasonOther',

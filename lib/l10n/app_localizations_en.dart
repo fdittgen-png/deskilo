@@ -62442,6 +62442,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockReasonNameMalformed => 'A name has 1 to 60 characters.';
 
   @override
+  String get stockReasonNeedsPreferred =>
+      'Only the preferred code can be asked for on each unit. Make this code the preferred one, or stop asking for it on each unit.';
+
+  @override
   String get stockReasonNotAMultiple =>
       'The minimum must be a multiple of the order multiple.';
 
