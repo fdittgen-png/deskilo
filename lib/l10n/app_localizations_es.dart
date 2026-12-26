@@ -23108,6 +23108,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get goodsDeliveriesTitle => 'Entregas';
 
   @override
+  String get goodsDeliveryRefusalDay =>
+      'El día de una entrega no está en el futuro ni es anterior a la confirmación del pedido, la aceptación del presupuesto o la emisión de la factura.';
+
+  @override
   String get goodsDeliveryRefusalLineWhole =>
       'Una línea de este pedido no se puede entregar por partes: entregue todo lo que queda.';
 
@@ -23128,8 +23132,24 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este pedido se entrega de una sola vez: falta una línea por entregar.';
 
   @override
+  String get goodsDeliveryRefusalPickCount =>
+      'Indique exactamente tantas piezas o lotes como entrega esta línea.';
+
+  @override
+  String get goodsDeliveryRefusalPickNoPieces =>
+      'Este artículo no se lleva pieza por pieza, así que no se puede indicar una pieza concreta. Indique su lote.';
+
+  @override
+  String get goodsDeliveryRefusalPickRefused =>
+      'Un lote o una pieza indicados aquí no pueden salir en esta línea. Compruebe que son de este artículo, que están en existencias y en el lugar del que sale la mercancía.';
+
+  @override
   String get goodsDeliveryRefusalPiecesWhole =>
       'Una línea cuyas piezas están nombradas se entrega entera.';
+
+  @override
+  String get goodsDeliveryRefusalPlace =>
+      'No se puede vender mercancía desde este lugar. Elija uno de sus propios lugares de almacén en uso.';
 
   @override
   String get goodsDeliveryRefusalSeveralAddresses =>

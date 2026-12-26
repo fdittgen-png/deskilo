@@ -12470,6 +12470,7 @@
   "@goodsDeliveriesTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalDay": "Le jour d’une livraison n’est ni dans le futur, ni avant la confirmation de la commande, l’acceptation du devis ou l’émission de la facture.",
   "goodsDeliveryRefusalLineWhole": "Une ligne de cette commande ne se livre pas en partie : livrez tout ce qu’il en reste.",
   "goodsDeliveryRefusalMoreThanLeft": "Plus que ce qui reste à livrer sur une ligne, peut-être livré entre-temps : relisez les lignes.",
   "@goodsDeliveryRefusalMoreThanLeft": {
@@ -12484,10 +12485,14 @@
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
   "goodsDeliveryRefusalOrderWhole": "Cette commande se livre en une fois : il manque une ligne encore à livrer.",
+  "goodsDeliveryRefusalPickCount": "Indiquez exactement autant de pièces ou de lots que cette ligne en livre.",
+  "goodsDeliveryRefusalPickNoPieces": "Cet article n’est pas suivi pièce par pièce : aucune pièce ne peut être indiquée. Indiquez plutôt son lot.",
+  "goodsDeliveryRefusalPickRefused": "Un lot ou une pièce indiqué ici ne peut pas partir sur cette ligne. Vérifiez qu’il s’agit bien de cet article, qu’il est en stock et à l’endroit d’où part la marchandise.",
   "goodsDeliveryRefusalPiecesWhole": "Une ligne dont les pièces sont nommées se livre en entier.",
   "@goodsDeliveryRefusalPiecesWhole": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalPlace": "La marchandise ne peut pas être vendue depuis cet endroit. Choisissez l’un de vos propres emplacements de stock en service.",
   "goodsDeliveryRefusalSeveralAddresses": "Ces lignes vont à des adresses différentes, et une livraison va à une seule adresse. Livrez séparément les lignes de chaque adresse.",
   "goodsDeliveryRefusalTracking": "Le nom du transporteur ou le numéro de suivi est trop long, ou contient un retour à la ligne.",
   "goodsDeliveryRefusalUnknownDelivery": "Cette livraison n’existe plus. Ouvrez de nouveau la page.",

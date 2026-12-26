@@ -1,0 +1,7 @@
+{
+  "goodsDeliveryRefusalPickRefused": "Eine hier genannte Charge oder ein Stück kann auf dieser Position nicht ausgeliefert werden. Prüfen Sie, ob es zu diesem Artikel gehört, vorrätig ist und an dem Ort liegt, von dem die Ware abgeht.",
+  "goodsDeliveryRefusalPickCount": "Nennen Sie genau so viele Stücke oder Chargen, wie diese Position ausliefert.",
+  "goodsDeliveryRefusalDay": "Der Tag einer Lieferung liegt nicht in der Zukunft und nicht vor der Bestätigung des Auftrags, der Annahme des Angebots oder der Ausstellung der Rechnung.",
+  "goodsDeliveryRefusalPlace": "Von diesem Ort kann keine Ware verkauft werden. Wählen Sie einen Ihrer eigenen Lagerorte, der in Gebrauch ist.",
+  "goodsDeliveryRefusalPickNoPieces": "Dieser Artikel wird nicht stückweise geführt, deshalb kann kein einzelnes Stück genannt werden. Nennen Sie stattdessen die Charge."
+}

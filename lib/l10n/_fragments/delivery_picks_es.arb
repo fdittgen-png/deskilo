@@ -1,0 +1,7 @@
+{
+  "goodsDeliveryRefusalPickRefused": "Un lote o una pieza indicados aquí no pueden salir en esta línea. Compruebe que son de este artículo, que están en existencias y en el lugar del que sale la mercancía.",
+  "goodsDeliveryRefusalPickCount": "Indique exactamente tantas piezas o lotes como entrega esta línea.",
+  "goodsDeliveryRefusalDay": "El día de una entrega no está en el futuro ni es anterior a la confirmación del pedido, la aceptación del presupuesto o la emisión de la factura.",
+  "goodsDeliveryRefusalPlace": "No se puede vender mercancía desde este lugar. Elija uno de sus propios lugares de almacén en uso.",
+  "goodsDeliveryRefusalPickNoPieces": "Este artículo no se lleva pieza por pieza, así que no se puede indicar una pieza concreta. Indique su lote."
+}

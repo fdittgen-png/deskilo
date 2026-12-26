@@ -22952,6 +22952,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goodsDeliveriesTitle => 'Deliveries';
 
   @override
+  String get goodsDeliveryRefusalDay =>
+      'The day of a delivery is not in the future, and not before the order was confirmed, the quote accepted or the invoice issued.';
+
+  @override
   String get goodsDeliveryRefusalLineWhole =>
       'A line of this order may not be delivered in parts: deliver all that is left of it.';
 
@@ -22972,8 +22976,24 @@ class AppLocalizationsEn extends AppLocalizations {
       'This order leaves in one delivery: a line still to deliver is missing.';
 
   @override
+  String get goodsDeliveryRefusalPickCount =>
+      'Name exactly as many pieces or lots as this line delivers.';
+
+  @override
+  String get goodsDeliveryRefusalPickNoPieces =>
+      'This item is not kept piece by piece, so no single piece can be named. Name its lot instead.';
+
+  @override
+  String get goodsDeliveryRefusalPickRefused =>
+      'A lot or piece named here cannot leave on this line. Check that it is of this item, in stock and in the place the goods leave from.';
+
+  @override
   String get goodsDeliveryRefusalPiecesWhole =>
       'A line whose pieces are named is delivered whole.';
+
+  @override
+  String get goodsDeliveryRefusalPlace =>
+      'Goods cannot be sold from this place. Choose one of your own stock places that is in use.';
 
   @override
   String get goodsDeliveryRefusalSeveralAddresses =>

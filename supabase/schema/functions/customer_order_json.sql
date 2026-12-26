@@ -54,6 +54,8 @@ AS $function$
         'missing', case when r.status = 'draft' then to_jsonb(public.document_lines_missing(r.workspace_id, r.lines)) else '[]'::jsonb end,
         'totals', case when r.status = 'confirmed' then r.frozen -> 'totals' else null end,
         'content_digest', r.content_digest, 'confirmed_at', r.confirmed_at, 'superseded', r.superseded_at is not null)
+        -- how each goods line is tracked, frozen at confirmation
+        || public.customer_order_line_tracking(o, r)
         order by r.revision)
       from public.customer_order_revisions r where r.order_id = o.id), '[]'::jsonb),
     'invoicing', (select jsonb_build_object('invoice_id', i.invoice_id, 'number', v.number, 'invoiced_at', i.invoiced_at)
@@ -68,5 +70,9 @@ AS $function$
     -- what is delivered and left, per line, and whether a part of it may leave
     'delivery', public.customer_order_delivery(o),
     'goods_to_deliver', o.order_type <> 'return' and o.status in ('confirmed', 'invoiced') and exists (
-      select 1 from public.order_goods_left(o.id) g where g.quantity_left > 0));
+      select 1 from public.order_goods_left(o.id) g where g.quantity_left > 0))
+    -- the lots and pieces that left, by line, read from the movements
+    || case when public.feature_effective(o.workspace_id, 'goodsDelivery') is true and o.order_type <> 'return'
+            then jsonb_build_object('delivered_tracking', public.goods_delivery_tracking(o.workspace_id, 'order', o.id))
+            else '{}'::jsonb end;
 $function$

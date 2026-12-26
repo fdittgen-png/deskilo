@@ -30607,6 +30607,10 @@
   "@goodsDeliveriesTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalDay": "The day of a delivery is not in the future, and not before the order was confirmed, the quote accepted or the invoice issued.",
+  "@goodsDeliveryRefusalDay": {
+    "description": "Refusal of a delivery: its day is in the future or before the document was binding"
+  },
   "goodsDeliveryRefusalLineWhole": "A line of this order may not be delivered in parts: deliver all that is left of it.",
   "@goodsDeliveryRefusalLineWhole": {
     "description": "the refusal of a part of a line that may not leave in parts"
@@ -30627,9 +30631,25 @@
   "@goodsDeliveryRefusalOrderWhole": {
     "description": "the refusal of a delivery that leaves a line of a stopped order behind"
   },
+  "goodsDeliveryRefusalPickCount": "Name exactly as many pieces or lots as this line delivers.",
+  "@goodsDeliveryRefusalPickCount": {
+    "description": "Refusal of a delivery: the pieces or lots named are not as many as the line delivers"
+  },
+  "goodsDeliveryRefusalPickNoPieces": "This item is not kept piece by piece, so no single piece can be named. Name its lot instead.",
+  "@goodsDeliveryRefusalPickNoPieces": {
+    "description": "Refusal of a delivery: a single piece was named for an item that is tracked by lot, not piece by piece"
+  },
+  "goodsDeliveryRefusalPickRefused": "A lot or piece named here cannot leave on this line. Check that it is of this item, in stock and in the place the goods leave from.",
+  "@goodsDeliveryRefusalPickRefused": {
+    "description": "Refusal of a delivery: a lot, piece or tag named for a line cannot leave on it"
+  },
   "goodsDeliveryRefusalPiecesWhole": "A line whose pieces are named is delivered whole.",
   "@goodsDeliveryRefusalPiecesWhole": {
     "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliveryRefusalPlace": "Goods cannot be sold from this place. Choose one of your own stock places that is in use.",
+  "@goodsDeliveryRefusalPlace": {
+    "description": "Refusal of a delivery: goods are not sold from the place named"
   },
   "goodsDeliveryRefusalSeveralAddresses": "These lines go to different addresses, and one delivery goes to one address. Deliver the lines of each address on their own.",
   "@goodsDeliveryRefusalSeveralAddresses": {
