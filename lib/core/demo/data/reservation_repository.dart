@@ -32,6 +32,10 @@ class FakeReservationRepository extends DemoReservationBook with ReadsLeaveNothi
   /// rental that is on an invoice.
   void Function(String reservationId)? refuseMove;
 
+  /// Asked before a booking is cancelled, alone or in a series: throws when the person may not end it, as a rental of
+  /// theirs that the business alone ends.
+  void Function(Reservation booking)? refuseCancel;
+
   /// Asked before a booking gets another place or the times [startsAt] to [endsAt]: throws when a decision about it forbids
   /// that, one that waits or one that more time would need.
   void Function(Reservation booking, {DateTime? startsAt, DateTime? endsAt})? refuseUndecided;
@@ -111,6 +115,7 @@ class FakeReservationRepository extends DemoReservationBook with ReadsLeaveNothi
 
   @override
   Future<void> cancel(String reservationId) async {
+    if (reservations.where((r) => r.id == reservationId).firstOrNull case final booking?) refuseCancel?.call(booking);
     _presence.cancel(reservationId);
     onCancelled?.call(reservationId);
   }
@@ -189,8 +194,14 @@ class FakeReservationRepository extends DemoReservationBook with ReadsLeaveNothi
     required DateTime end,
     required SeriesPattern pattern,
     required DateTime until,
-  }) => _series.convert(reservationId, start: start, end: end, pattern: pattern, until: until);
+  }) {
+    refuseMove?.call(reservationId);
+    return _series.convert(reservationId, start: start, end: end, pattern: pattern, until: until);
+  }
 
   @override
-  Future<int> cancelSeries(String seriesId, {DateTime? from}) async => _series.cancel(seriesId, from: from);
+  Future<int> cancelSeries(String seriesId, {DateTime? from}) async {
+    if (reservations.where((r) => r.seriesId == seriesId).firstOrNull case final booking?) refuseCancel?.call(booking);
+    return _series.cancel(seriesId, from: from);
+  }
 }

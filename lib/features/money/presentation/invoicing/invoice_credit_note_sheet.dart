@@ -72,19 +72,21 @@ String? _quantityError(
 /// The credit note of [invoice], against the [invoices] already read: what was
 /// entered, the figures of the check, and the attempt whose answer did not come,
 /// sent again as it was. The line [wholeLineId], when named, starts with
-/// everything left of it; the others start empty.
+/// everything left of it; the others start empty. With [whole] every line starts
+/// with everything left of it.
 class InvoiceCreditNoteSheet {
   InvoiceCreditNoteSheet(
     BuildContext context,
     this.invoice,
     Iterable<Invoice> invoices, {
     String? wholeLineId,
+    bool whole = false,
   }) : l10n = context.l10n,
        lines = creditableLines(invoice, invoices),
        _navigator = Navigator.of(context, rootNavigator: true),
        // not through a widget's own ref: the opener may be gone by now, as the sheet of a booking just cancelled is
        _outstanding = ProviderScope.containerOf(context, listen: false).read(outstandingCreditNotesProvider) {
-    _typed = {for (final l in lines) l.lineId: l.lineId == wholeLineId ? l.left.text : ''};
+    _typed = {for (final l in lines) l.lineId: whole || l.lineId == wholeLineId ? l.left.text : ''};
   }
 
   /// Opens both steps. The page that asked for the credit note may be built

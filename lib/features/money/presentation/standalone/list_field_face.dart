@@ -5,7 +5,15 @@ import 'package:flutter/material.dart';
 
 /// The closed field: a labelled box that opens the list, by tap or by keyboard.
 class ListFieldFace extends StatelessWidget {
-  const ListFieldFace({super.key, required this.label, required this.hint, required this.text, required this.onTap, this.error});
+  const ListFieldFace({
+    super.key,
+    required this.label,
+    required this.hint,
+    required this.text,
+    required this.onTap,
+    this.error,
+    this.focusNode,
+  });
 
   final String label;
   final String hint;
@@ -15,6 +23,9 @@ class ListFieldFace extends StatelessWidget {
   /// What is wrong with the choice; null when nothing is.
   final String? error;
 
+  /// The node a form moves the focus to when this field holds its first problem.
+  final FocusNode? focusNode;
+
   @override
   Widget build(BuildContext context) => Semantics(
     button: true,
@@ -22,6 +33,7 @@ class ListFieldFace extends StatelessWidget {
     child: InkWell(
       // recorder-key-exempt: the field around it carries the key
       onTap: onTap,
+      focusNode: focusNode,
       child: InputDecorator(
         isEmpty: text == null,
         decoration: InputDecoration(

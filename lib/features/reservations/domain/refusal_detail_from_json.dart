@@ -14,6 +14,7 @@ typedef RefusalDetail = ({
   int? days,
   int? limit,
   bool parentTaken,
+  bool businessChanges,
 });
 
 /// The values of [details] (an already decoded map, or a JSON string).
@@ -24,6 +25,7 @@ RefusalDetail refusalDetailFromJson(Object? details) {
     days: wholeDetailValue(values['days']),
     limit: wholeDetailValue(values['limit']),
     parentTaken: values['taken'] == 'parent',
+    businessChanges: values['reason'] == 'business_changes',
   );
 }
 

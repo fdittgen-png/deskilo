@@ -35,6 +35,8 @@ const _refusals = [
   Refusal(code: DkCode.dki01, details: 'reason_too_long'),
   Refusal(code: DkCode.dki01, details: 'invoice_feature_disabled'),
   Refusal(code: DkCode.dki01, details: 'line_1_quantity_over'),
+  Refusal(code: DkCode.dki01, details: 'deposit_line'),
+  Refusal(code: DkCode.dki01, details: 'deposit_deducted:F-0044'),
   Refusal(code: DkCode.dkb08, message: 'this payment is dated inside a closed period of the books'),
 ];
 

@@ -68,6 +68,8 @@ class PreviewedDocumentCard extends StatelessWidget {
       final strings = reportStringsOf(context.l10n, formatLocale: appFormatOf(context).locale);
       return '${rentalLineText(strings, line.text) ?? line.label} · ${lineQuantityText(strings, line)}';
     }
+    // what a deposit takes off names its invoice; a quantity says nothing of it
+    if (line.deductsDeposit) return line.label;
     return '${line.label} · ${withoutEmptyDecimals(line.quantityText ?? '')} ${line.exactFacts?.unit.label ?? ''}';
   }
 

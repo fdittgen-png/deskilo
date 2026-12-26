@@ -22,6 +22,7 @@ import '../../core/ui/kit/records_in_section.dart';
 import '../../core/ui/kit/records_table.dart';
 import '../../features/money/domain/billing_customer.dart';
 import '../../features/money/domain/rental_charges.dart';
+import '../../features/money/presentation/standalone/document_buyer.dart' show documentCustomerShownName;
 import '../../features/money/providers/billing_customer_providers.dart';
 import '../../features/money/providers/rental_charge_providers.dart';
 import '../../features/reservations/domain/reservation.dart';
@@ -146,8 +147,9 @@ class RentalsToCome extends ConsumerWidget {
     final places = {
       for (final p in ref.watch(rentablePlacesProvider).value ?? const <RentablePlace>[]) p.place.id: p.path, // empty-ok: names only
     };
+    final reading = ref.watch(billingCustomersProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider));
     final customers = {
-      for (final c in ref.watch(billingCustomersProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value ?? const <BillingParty>[]) c.subjectId: c.displayName, // empty-ok: names only
+      for (final c in reading.value ?? const <BillingParty>[]) c.subjectId: c.displayName, // empty-ok: names only
     };
     String whenOf(_Row r) => switch ((r.startsAt, r.endsAt)) {
       (final start?, final end?) => bookingDayAndRangeText(
@@ -160,7 +162,10 @@ class RentalsToCome extends ConsumerWidget {
       ),
       _ => '',
     };
-    String whoOf(_Row r) => customers[r.customerId] ?? '';
+    // a member rents without a billing record: their name is the one the business knows them by
+    String whoOf(_Row r) =>
+        customers[r.customerId] ??
+        (reading.isLoading && !reading.hasValue ? '' : documentCustomerShownName(ref, workspaceId, r.customerId));
     // what is said of a cancelled rental; a rental to come needs no word
     String? stateOf(_Row r) => switch (r.invoiced) {
       final on? => l10n.rentalCancelledOnInvoice(on.invoiceNumber),

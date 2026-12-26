@@ -82,7 +82,7 @@ InvoiceLifecycle invoiceLifecycleOf(
     }
     if (match.writeoffAt != null) return InvoiceLifecycle.remainderCancelled;
   }
-  if (invoice.totalCents < 0) {
+  if (invoice.isCreditNote) {
     return creditNoteRefundDueCents(invoice, all: all, matches: matches) > 0
         ? InvoiceLifecycle.open
         : InvoiceLifecycle.takenOffInvoice;
@@ -101,7 +101,7 @@ InvoiceLifecycle invoiceLifecycleOf(
 Iterable<Invoice> liveCreditNotesOf(Invoice invoice, Iterable<Invoice> all) => all.where(
   (c) =>
       c.creditOfInvoiceId == invoice.id &&
-      c.totalCents < 0 &&
+      c.isCreditNote &&
       c.currency == invoice.currency &&
       !c.isVoided &&
       c.settledByInvoiceId == null,
@@ -236,7 +236,7 @@ InvoiceBalance invoiceBalanceOf(
   Map<String, InvoiceMatch> matches = const {},
 }) {
   final lifecycle = invoiceLifecycleOf(invoice, match, all: all, matches: matches);
-  final isCredit = invoice.totalCents < 0;
+  final isCredit = invoice.isCreditNote;
   final owed = switch (lifecycle) {
     // A payout that awaits its approval keeps the amount in sight until it is decided.
     InvoiceLifecycle.awaitingValidation when isCredit => -match!.paidCents.abs(),

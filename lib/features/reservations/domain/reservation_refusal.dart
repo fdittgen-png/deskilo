@@ -56,6 +56,7 @@ class ReservationRefusal {
     this.limit,
     this.blockedByOther = false,
     this.parentTaken = false,
+    this.businessChanges = false,
   });
 
   /// The meaning of a refusal the server issued under [code], with the values
@@ -66,6 +67,7 @@ class ReservationRefusal {
     this.days,
     this.limit,
     this.parentTaken = false,
+    this.businessChanges = false,
   }) : kind = ReservationRefusalKind.coded,
        blockedByOther = code == DkCode.dkk26;
 
@@ -99,6 +101,9 @@ class ReservationRefusal {
   /// seat's desk, office or level reserved as a whole), as its DETAIL said.
   final bool parentTaken;
 
+  /// Whether a rental was refused because only the business that rents it out changes or ends it, as its DETAIL said.
+  final bool businessChanges;
+
   /// Reads what a server answered: its errcode [code], its message and its
   /// DETAIL [details] (an already decoded map, or a JSON string). Never
   /// throws, whatever the shapes: a value that is not a whole non-negative
@@ -125,6 +130,7 @@ class ReservationRefusal {
         limit: values.limit ?? _limitInWords(code, words),
         blockedByOther: other,
         parentTaken: values.parentTaken,
+        businessChanges: values.businessChanges,
       );
     }
     // What is read by its words: the hierarchy guard keeps Postgres's exclusion
