@@ -110,6 +110,22 @@ begin
        and (coalesce(current_setting('deskilo.invoice_links', true), '') <> 'on' or not (v_links ? 'invoice_id')) then
       perform public.stock_config_refuse(format('lines[%s]', v_no - 1), 'malformed');
     end if;
+    -- a composition is named by the sales commands only: each switches its own link on, a charge comes over the bridge
+    if nullif(e ->> 'composition_id', '') is not null then
+      v_links := v_links || jsonb_build_object('composition_id', e ->> 'composition_id');
+    end if;
+    if v_links ? 'composition_id'
+       and not (p_reason = 'sale'
+                and ('on' in (coalesce(current_setting('deskilo.invoice_links', true), ''), coalesce(current_setting('deskilo.counter_links', true), ''),
+                              coalesce(current_setting('deskilo.delivery_links', true), ''))
+                     or (p_mode = 'bridge' and p_links ? 'event_id'))) then
+      perform public.stock_config_refuse(format('lines[%s]', v_no - 1), 'malformed');
+    end if;
+    -- an item made of others is never stocked, by whichever door; a return brings back what was sold as itself
+    if p_mode <> 'return' and exists (select 1 from public.item_composition_in_use(v_item.id,
+         case when e ->> 'variant_id' ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then (e ->> 'variant_id')::uuid end)) then
+      perform public.stock_config_refuse('item_id', 'composition_not_stocked');
+    end if;
     -- a counter link is the counter commands' own: the generic door never names one
     if (v_links ? 'counter_receipt_id' or v_links ? 'counter_line_id') and coalesce(current_setting('deskilo.counter_links', true), '') <> 'on' then
       perform public.stock_config_refuse(format('lines[%s]', v_no - 1), 'malformed');
@@ -247,6 +263,15 @@ begin
           get stacked diagnostics v_s = returned_sqlstate, v_m = message_text, v_d = pg_exception_detail;
           raise exception '%', v_m using errcode = v_s,
             detail = (coalesce(nullif(v_d, '')::jsonb, '{}'::jsonb) || jsonb_build_object('line', v_no))::text;
+        end;
+      end if;
+      -- a component that is short is named beside the facts
+      if v_links ? 'composition_id' then
+        declare
+          v_facts text;
+        begin
+          get stacked diagnostics v_facts = pg_exception_detail;
+          raise exception '%', sqlerrm using errcode = 'DKG03', detail = v_facts, hint = public.item_part_name(v_item.id, v_var);
         end;
       end if;
       raise;

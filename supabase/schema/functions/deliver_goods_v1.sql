@@ -43,6 +43,10 @@ declare
   v_named boolean;
   v_lots uuid[];
   v_unit_codes jsonb;
+  v_today date := public.workspace_today(p_workspace_id);
+  v_composed boolean;
+  v_other record;
+  v_hint text;
 begin
   v_actor := public.issuing_member(p_workspace_id);
   if public.feature_effective(p_workspace_id, 'goodsDelivery') is not true then
@@ -98,11 +102,10 @@ begin
   if v_from is null or v_to is null then
     raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'stock_sale_place';
   end if;
-  -- the items locked in id order, as the stock path does
-  perform 1 from public.services s
-   where s.workspace_id = p_workspace_id
-     and s.id in (select (x #>> '{stock,item_id}')::uuid from jsonb_array_elements(v_src) x where x ->> 'supply' = 'goods')
-   order by s.id for update;
+  -- the items and what they are made of locked in id order, as every sale does
+  perform public.sold_items_lock(p_workspace_id, (
+    select jsonb_agg(jsonb_build_object('item_id', x #>> '{stock,item_id}', 'variant_id', x #>> '{stock,variant_id}'))
+      from jsonb_array_elements(v_src) x where x ->> 'supply' = 'goods'), v_today);
   -- a stopped line leaves whole, and a stopped order in one delivery
   if p_source_kind = 'order' then
     perform public.order_delivery_policy_check(p_source_id, p_lines);
@@ -151,7 +154,12 @@ begin
     end if;
     v_named := v_lot is not null or coalesce(jsonb_typeof(v_units), '') = 'array';
     v_picked := null;
-    if coalesce(jsonb_typeof(r -> 'picks'), 'null') <> 'null' and r -> 'picks' <> '[]'::jsonb then
+    v_composed := exists (select 1 from public.item_composition_in_use(v_item.id, v_var, v_today));
+    if v_composed and coalesce(jsonb_typeof(r -> 'picks'), 'null') <> 'null' and r -> 'picks' <> '[]'::jsonb then
+      -- a pick names lots or pieces of the item sold, and a composed one has none
+      perform public.refuse('DKJ10', jsonb_build_object('line_id', v_line_id, 'pick', 1, 'reason', 'malformed'),
+        'a composed item names no lots or pieces');
+    elsif coalesce(jsonb_typeof(r -> 'picks'), 'null') <> 'null' and r -> 'picks' <> '[]'::jsonb then
       v_picked := public.goods_delivery_pick_parts(p_workspace_id, v_item, v_var, v_from, v_unit, v_qty, r -> 'picks', v_line_id);
       -- what was named never turns into the choice by expiry
       if coalesce(jsonb_array_length(v_picked), 0) = 0 then
@@ -167,7 +175,7 @@ begin
         perform public.refuse('DKJ10', jsonb_build_object('line_id', v_line_id, 'pick', 1, 'reason', 'names_its_own'),
           'the document names what leaves on this line');
       end if;
-    elsif coalesce(jsonb_typeof(v_units), '') <> 'array' and public.goods_delivery_by_piece(p_workspace_id, v_item) then
+    elsif not v_composed and coalesce(jsonb_typeof(v_units), '') <> 'array' and public.goods_delivery_by_piece(p_workspace_id, v_item) then
       perform public.refuse('DKJ11', jsonb_build_object('line_id', v_line_id, 'named', '0',
         'needed', trim_scale(public.stock_to_inventory(v_item.id, v_unit, v_qty))::text), 'name each piece that leaves');
     end if;
@@ -177,7 +185,10 @@ begin
                 'invoice_line_id', case when v_invoice is not null then v_line_id end));
     v_parts := '[]'::jsonb;
     begin -- the stock part of the line: a shortage is told for all this delivery asks of the item (handler below)
-    if v_picked is not null and not v_named then
+    if v_composed then
+      select coalesce(jsonb_agg(v_base - 'variant_id' || c.value order by c.ordinality), '[]'::jsonb) into v_parts
+        from jsonb_array_elements(public.sold_line_parts(p_workspace_id, v_item.id, v_var, v_from, v_unit, v_qty, v_today)) with ordinality c;
+    elsif v_picked is not null and not v_named then
       select jsonb_agg(v_base || x order by o) into v_parts from jsonb_array_elements(v_picked) with ordinality p (x, o);
     elsif v_item.tracking = 'none' or v_lot is not null then
       v_parts := jsonb_build_array(v_base || jsonb_strip_nulls(jsonb_build_object(
@@ -229,7 +240,7 @@ begin
       case when v_invoice is not null then jsonb_build_object('invoice_id', v_invoice)
            else jsonb_build_object('goods_delivery_id', v_delivery) end, 'generic');
     exception when sqlstate 'DKG03' then
-      get stacked diagnostics v_detail = pg_exception_detail;
+      get stacked diagnostics v_detail = pg_exception_detail, v_hint = pg_exception_hint;
       -- a shortage of another kind (goods packed in a unit) names no place: it passes as it is
       if coalesce(v_detail, '') not like '{%"place"%' then
         raise;
@@ -240,11 +251,16 @@ begin
         from public.goods_delivery_lines dl
         join public.goods_delivery_movements gm on gm.delivery_line_id = dl.id
         join public.stock_movements m on m.id = gm.movement_id
-       where dl.delivery_id = v_delivery and m.item_id = v_item.id and m.variant_id is not distinct from v_var
+       where dl.delivery_id = v_delivery and m.item_id = case when v_composed then (v_short ->> 'item_id')::uuid else v_item.id end
+         and (v_composed or m.variant_id is not distinct from v_var)
          and m.from_location_id = v_from and (v_lots is null or m.lot_id = any (v_lots));
-      perform public.refuse('DKG03', v_short || jsonb_build_object(
+      v_short := v_short || jsonb_build_object(
         'have', trim_scale((v_short ->> 'have')::numeric + v_taken)::text,
-        'asked', trim_scale((v_short ->> 'asked')::numeric + v_taken)::text), 'not enough in stock');
+        'asked', trim_scale((v_short ->> 'asked')::numeric + v_taken)::text);
+      if v_hint <> '' then
+        raise exception 'not enough in stock' using errcode = 'DKG03', detail = v_short::text, hint = v_hint;
+      end if;
+      perform public.refuse('DKG03', v_short, 'not enough in stock');
     end;
     perform set_config('deskilo.invoice_links', 'off', true);
     perform set_config('deskilo.delivery_links', 'off', true);
@@ -253,7 +269,21 @@ begin
     -- What moved is what the line says, however its parts were made; else nothing of the delivery stays. Six decimals, the
     -- finest a quantity is written in: a unit of three pieces does not divide exactly.
     select coalesce(sum((mv ->> 'quantity')::numeric), 0) into v_taken from jsonb_array_elements(v_moved) mv;
-    if round(v_taken, 6) <> round(public.stock_to_inventory(v_item.id, v_unit, v_qty), 6) then
+    if v_composed then
+      -- each component against what the line takes of it
+      select w.item_id, coalesce(g.quantity, 0) as named, w.quantity as needed into v_other
+        from public.item_parts_of(v_item.id, v_var, public.stock_to_inventory(v_item.id, v_unit, v_qty), v_today) w
+        left join (select (mv ->> 'item_id')::uuid as item_id, nullif(mv ->> 'variant_id', '')::uuid as variant_id,
+                          sum((mv ->> 'quantity')::numeric) as quantity
+                     from jsonb_array_elements(v_moved) mv group by 1, 2) g
+          on g.item_id = w.item_id and g.variant_id is not distinct from w.variant_id
+       where coalesce(g.quantity, 0) <> w.quantity
+       limit 1;
+      if found then
+        perform public.refuse('DKJ11', jsonb_build_object('line_id', v_line_id, 'named', trim_scale(v_other.named)::text,
+          'needed', trim_scale(v_other.needed)::text), 'another quantity would leave than the line delivers');
+      end if;
+    elsif round(v_taken, 6) <> round(public.stock_to_inventory(v_item.id, v_unit, v_qty), 6) then
       perform public.refuse('DKJ11', jsonb_build_object('line_id', v_line_id, 'named', trim_scale(round(v_taken, 6))::text,
         'needed', trim_scale(round(public.stock_to_inventory(v_item.id, v_unit, v_qty), 6))::text),
         'another quantity would leave than the line delivers');

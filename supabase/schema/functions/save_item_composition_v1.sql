@@ -82,6 +82,11 @@ begin
          coalesce(nullif(btrim(e.part ->> 'unit'), ''), s.inventory_unit), coalesce(nullif(e.part ->> 'waste_percent', '')::numeric, 0)
     from jsonb_array_elements(p_parts) with ordinality as e(part, no)
     join public.services s on s.id = (e.part ->> 'item_id')::uuid;
+  -- its count: none while it is made of others, and nothing on hand when it is an ordinary item again
+  perform set_config('deskilo.stock_count_edit', 'on', true);
+  update public.services s set stock = case when public.item_is_composed(s.id) then null else 0 end
+   where s.id = p_item_id and (public.item_is_composed(s.id) or s.stock is null and exists (select 1 from public.stock_movements m where m.item_id = s.id));
+  perform set_config('deskilo.stock_count_edit', '', true);
   v_result := jsonb_build_object('item_id', p_item_id, 'variant_id', p_variant_id, 'revision', v_revision + 1,
                                  'valid_from', v_today, 'replayed', false);
   perform public.request_finish(p_workspace_id, p_request_id, 'item_composition_save', v_digest, v_result);

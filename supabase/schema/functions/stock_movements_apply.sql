@@ -38,11 +38,11 @@ begin
     -- the mirror is not an edit of the count
     perform set_config('deskilo.stock_count_edit', 'on', true);
     update public.services s
-       set stock = greatest(0, floor(coalesce((
+       set stock = case when public.item_is_composed(new.item_id) then null else greatest(0, floor(coalesce((
              select sum(b.quantity) from public.stock_balances b
                join public.stock_locations l on l.id = b.location_id
                join public.stock_location_kinds k on k.key = l.kind
-              where b.item_id = new.item_id and not k.virtual), 0)))::int
+              where b.item_id = new.item_id and not k.virtual), 0)))::int end
      where s.id = new.item_id;
     perform set_config('deskilo.stock_count_edit', '', true);
   end if;
