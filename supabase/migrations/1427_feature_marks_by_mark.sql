@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
--- apps: none
+-- apps: additive
 --
 -- Saving the switches looks only at the marks that are stored.
 --
