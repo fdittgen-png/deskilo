@@ -31,7 +31,7 @@ void main() {
 
   test('the database test asks it too', () {
     final test = File(
-      'supabase/tests/database/1429_public_read_rights.sql',
+      'supabase/tests/database/1431_public_read_rights.sql',
     ).readAsStringSync();
     final asked = test
         .split('-- BEGIN QUESTION\n')

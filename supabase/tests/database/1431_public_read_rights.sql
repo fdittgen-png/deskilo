@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- 1429: the read right of the declaration of the personal home is given again
+-- 1431: the read right of the declaration of the personal home is given again
 -- on a server that lacks it, nothing else is opened, and the question of the
 -- daily check (scripts/public_grants.sql, word for word) sees a right that is
 -- missing and one that no migration gives.
@@ -8,7 +8,7 @@ create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 select plan(15);
 
-select is((select version >= 1429 from public.deskilo_schema_version), true, 'the schema is at 1429 or later');
+select is((select version >= 1431 from public.deskilo_schema_version), true, 'the schema is at 1431 or later');
 
 -- The question of the daily check, as a view of this transaction.
 create view pg_temp.rights as
@@ -74,7 +74,7 @@ select is((select count(*)::int from (select line from before_loss except select
   'the question names each right that is missing');
 
 -- ── the statement of the migration ───────────────────────────────────────────
--- BEGIN UPGRADE 1429_public_read_rights.sql
+-- BEGIN UPGRADE 1431_public_read_rights.sql
 grant select (personal_home_kind, personal_home_url, personal_home_key)
   on public.installation_identity to anon, authenticated;
 -- END UPGRADE

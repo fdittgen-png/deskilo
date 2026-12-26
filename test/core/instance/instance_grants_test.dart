@@ -2,7 +2,7 @@
 //
 // The doctor names a right that is missing and one that no migration gives.
 // The database half -- a column right taken from a replayed database and
-// another one added -- is supabase/tests/database/1429_public_read_rights.sql,
+// another one added -- is supabase/tests/database/1431_public_read_rights.sql,
 // which asks the same question word for word (grants_manifest_test).
 import 'dart:io';
 
