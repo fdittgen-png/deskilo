@@ -31,6 +31,10 @@ begin
   -- #4558: a credited invoice is corrected by its credit notes, never marked erroneous beside them. The invoice's row
   -- is taken first, as issuing a credit note takes it: a credit note issued meanwhile is seen once it is committed.
   perform 1 from public.invoices where id = p_invoice_id for update;
+  if public.deposit_deducted_by(p_invoice_id) is not null then
+    raise exception 'an invoice takes this deposit off' using errcode = 'DKI04',
+      detail = jsonb_build_object('reason', 'deposit_deducted', 'number', public.deposit_deducted_by(p_invoice_id))::text;
+  end if;
   if exists (select 1 from public.invoices c
               where c.workspace_id = v_invoice.workspace_id and c.credit_of_invoice_id = p_invoice_id
                 and c.voided_at is null) then

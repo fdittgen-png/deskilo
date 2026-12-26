@@ -5,7 +5,7 @@
 -- quote invoiced through its order, also amended below the deposit; an unpaid, a void and a credited deposit; the same
 -- request twice; another country, another business and a member without the right; the VAT return. Rolled back.
 begin;
-select plan(62);
+select plan(80);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00005451' || lpad(n::text, 4, '0'))::uuid;
@@ -286,6 +286,91 @@ select throws_ok(format('update public.standalone_invoice_drafts set due_on = du
                  'DKQ09', null, 'the deposit''s draft changes only through the quote');
 select is(pg_temp.issue(current_setting('q.h'), '99', 561) like 'ERR DKQ02%', true, 'a draft changed since its preview is not issued');
 select is((select count(*)::int from public.stock_movements where workspace_id = pg_temp.u(101)), 0, 'a deposit moves no stock');
+
+-- ── a payment that awaits its approval pays nothing yet ──
+-- business 101's quote of ten pieces at 100.00, VAT included, with a deposit of 300.00
+create function pg_temp.ten(p_id int) returns text language sql as $$
+  select pg_temp.quote(1, 101, jsonb_build_array(pg_temp.line('100', 301, p_id) || '{"quantity": "10", "basis": "gross"}'))
+$$;
+-- [p_pieces] of an invoice's goods line given back, and its deduction line too when asked
+create function pg_temp.give_back(p_invoice text, p_pieces int, p_deposit boolean, p_request int) returns text language sql as $$
+  select pg_temp.as_user(1, format($s$select public.issue_invoice_credit_note_v1(%L, %L, %L, %L::jsonb)::text$s$, pg_temp.u(101), i.id, pg_temp.u(p_request),
+    (select jsonb_agg(jsonb_build_object('line_id', l #>> '{commercial,line_id}', 'quantity', case when l #> '{commercial,deposit}' is null then p_pieces else 1 end::text))
+       from jsonb_array_elements(i.lines) l
+      where case when l #> '{commercial,deposit}' is null then p_pieces > 0 else p_deposit end)))
+    from public.invoices i where i.id = p_invoice::uuid
+$$;
+-- one command as the server itself: ok, or ERR with the state and the detail
+create function pg_temp.as_server(p_sql text) returns text language plpgsql as $f$
+declare d text;
+begin
+  execute p_sql;
+  return 'ok';
+exception when others then
+  get stacked diagnostics d = pg_exception_detail;
+  return 'ERR ' || sqlstate || ' ' || coalesce(d, '');
+end $f$;
+create function pg_temp.credited(p_invoices text[]) returns bigint language sql as $$
+  select -sum(total_cents) from public.invoices where credit_of_invoice_id = any (p_invoices::uuid[]) and voided_at is null
+$$;
+do $t$ begin
+  perform set_config('q.t', pg_temp.ten(481), false);
+  perform set_config('d.t', pg_temp.deposit(current_setting('q.t'), null, 30000, 581), false);
+  insert into public.invoice_matches (workspace_id, invoice_id, paid_cents, resolution, status)
+  values (pg_temp.u(101), current_setting('d.t')::uuid, 30000, 'exact', 'pending');
+end $t$;
+select is(pg_temp.prepare(current_setting('q.t')) #> '{preview,missing}', '["deposit_unpaid"]', 'a payment that awaits its approval takes nothing off');
+select is(pg_temp.quote_deposit(current_setting('q.t')) - array['invoice_id', 'number', 'asked_on', 'due_on', 'percent', 'net_minor', 'vat_minor', 'currency'],
+          '{"state": "awaiting_approval", "due_minor": 30000, "amount_minor": 30000, "credited_minor": 0, "paid_on": null}', 'and the quote says it is awaited');
+update public.invoice_matches set status = 'confirmed' where invoice_id = current_setting('d.t')::uuid;
+select is(pg_temp.prepare(current_setting('q.t')) #>> '{preview,preview,total_cents}', '70000', 'approved, it is taken off');
+do $k$ begin
+  perform set_config('q.k', pg_temp.ten(491), false);
+  perform set_config('d.k', pg_temp.deposit(current_setting('q.k'), null, 30000, 591), false);
+  perform pg_temp.as_user(1, format($s$select public.record_standalone_payment_v1(%L, %L, 30000, '', 'bank_transfer', pg_temp.today(), array[%L]::uuid[], %L)::text$s$,
+    pg_temp.u(101), (select member_id from public.invoices where id = current_setting('d.k')::uuid), current_setting('d.k'), pg_temp.u(592)));
+end $k$;
+select is(pg_temp.quote_deposit(current_setting('q.k')) ->> 'state', 'awaiting_approval', 'a payment recorded for it and not decided is awaited too');
+
+-- ── everything given back in two parts: 1,000.00 and not a cent more ──
+do $t$ begin
+  perform set_config('f.t', pg_temp.convert(current_setting('q.t'), 582)::jsonb ->> 'invoice_id', false);
+  perform pg_temp.pay(current_setting('f.t'));
+  perform set_config('n.t', (select number from public.invoices where id = current_setting('f.t')::uuid), false);
+end $t$;
+select is(pg_temp.credit(current_setting('d.t'), '1', 583), 'ERR DKI01 deposit_deducted:' || current_setting('n.t'),
+          'a deposit an invoice took off is not credited beside it');
+select is(pg_temp.as_server(format('select public.invoice_credit_note_whole_core(%L, %L, m, %L) from public.members m where m.id = %L',
+            pg_temp.u(101), current_setting('d.t'), pg_temp.u(584), pg_temp.u(201))), 'ERR DKI01 deposit_deducted:' || current_setting('n.t'), 'nor whole by the server');
+do $t$ begin
+  set local session_replication_role = replica;
+  delete from public.invoice_matches where invoice_id = current_setting('d.t')::uuid;
+  set local session_replication_role = origin;
+end $t$;
+select is(replace(pg_temp.as_user(1, format('select public.void_invoice(%L)', current_setting('d.t'))), 'ERR DKI04 ', '')::jsonb,
+          jsonb_build_object('reason', 'deposit_deducted', 'number', current_setting('n.t')), 'nor marked void');
+do $t$ begin perform pg_temp.pay(current_setting('d.t')); end $t$;
+select is(pg_temp.give_back(current_setting('f.t'), 10, false, 585), 'ERR DKI01 deposit_line', 'the goods alone are more than the invoice');
+select is(pg_temp.give_back(current_setting('f.t'), 0, true, 586), 'ERR DKI01 deposit_line', 'the deduction alone is no credit');
+select is(pg_temp.give_back(current_setting('f.t'), 7, false, 587) not like 'ERR%', true, 'seven pieces come back: the amount of the final invoice');
+select is(pg_temp.credit(current_setting('d.t'), '1', 588) like 'ERR DKI01 deposit_deducted:%', true, 'its deduction line stands, so the deposit does');
+do $t$ begin perform set_config('z.t', pg_temp.give_back(current_setting('f.t'), 3, true, 589), false); end $t$;
+select is((select total_cents || ' ' || pg_temp.vat(vat_totals) from public.invoices where id = (current_setting('z.t')::jsonb ->> 'invoice_id')::uuid),
+          '0 0+0=0', 'the last three with the deduction line come to nothing');
+select is(pg_temp.as_user(1, format('select public.verify_invoice_signature(%L)', current_setting('z.t')::jsonb ->> 'invoice_id')), 'verified', 'and are signed as any');
+select is(pg_temp.credit(current_setting('d.t'), '1', 590) not like 'ERR%', true, 'then the deposit is given back');
+select is(pg_temp.credited(array[current_setting('f.t'), current_setting('d.t')]), 100000::bigint, 'in all exactly what was paid');
+
+-- ── the customer keeps three pieces, which the deposit paid ──
+do $k$ begin
+  perform pg_temp.pay(current_setting('d.k'));
+  perform set_config('f.k', pg_temp.convert(current_setting('q.k'), 593)::jsonb ->> 'invoice_id', false);
+  perform pg_temp.pay(current_setting('f.k'));
+  perform pg_temp.give_back(current_setting('f.k'), 7, false, 594);
+end $k$;
+select is(pg_temp.credited(array[current_setting('f.k'), current_setting('d.k')]), 70000::bigint, 'seven pieces of ten are given back');
+select is(pg_temp.give_back(current_setting('f.k'), 1, false, 595), 'ERR DKI01 deposit_line', 'an eighth comes back only with the deduction line');
+select is(pg_temp.credit(current_setting('d.k'), '1', 596) like 'ERR DKI01 deposit_deducted:%', true, 'and the deposit that paid the other three stays');
 
 -- ── how it is shared: goods and services apart, a tie to the first line, the same each time ──
 create function pg_temp.frozen(p_id int, p_gross int, p_supply text) returns jsonb language sql as $$

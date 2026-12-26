@@ -3,7 +3,7 @@
 CREATE OR REPLACE FUNCTION public.standalone_invoice_deposit_lines(p_draft standalone_invoice_drafts, p_lines jsonb, p_currency text)
  RETURNS jsonb
  LANGUAGE plpgsql
- STABLE SECURITY DEFINER
+ SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
 declare
@@ -19,7 +19,13 @@ begin
   end if;
   if v_quote is not null then v_d := public.quote_deposit_standing(v_quote); end if;
   if v_d.id is null then return '{"lines": [], "missing": []}'::jsonb; end if;
-  if public.invoice_still_due_cents(v_d.invoice_id) > 0 then
+  -- its invoice and its payment are held until this invoice stands, then read again: a payment taken back, a credit note
+  -- or a void at the same moment is either seen here or waits. A preview gives them free with the block it rolls back.
+  perform 1 from public.invoices i where i.id = v_d.invoice_id for update;
+  perform 1 from public.invoice_matches x where x.invoice_id = v_d.invoice_id for update;
+  v_d := public.quote_deposit_standing(v_quote);
+  if v_d.id is null then return '{"lines": [], "missing": []}'::jsonb; end if;
+  if public.invoice_settled_cents(v_d.invoice_id) < (select i.total_cents from public.invoices i where i.id = v_d.invoice_id) then
     return '{"lines": [], "missing": ["deposit_unpaid"]}'::jsonb;
   end if;
   if v_d.currency is distinct from p_currency then return '{"lines": [], "missing": ["currency"]}'::jsonb; end if;

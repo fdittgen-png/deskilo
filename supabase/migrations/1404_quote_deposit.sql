@@ -17,10 +17,16 @@
 --     zero per line of the deposit invoice, with exactly what is left of its net, tax and gross after credit notes. The
 --     draft is not touched, so it still holds the accepted lines.
 --   * The previews compare with the accepted totals less the deposit.
+--   * Only confirmed money pays a deposit. The issuer locks its invoice and its payment while it takes it off.
+--   * A deposit invoice that a live invoice takes off is neither credited nor marked void until the line that takes it off
+--     was itself given back by a credit note. Such an invoice is credited with that line: a credit note never comes above
+--     zero, and the credit notes never exceed what the invoice has per VAT rate. One that comes to exactly zero is allowed.
 -- Refusals: DKQ18 no deposit invoice in the country of the business (detail reason and country); DKQ06 a share or an
 -- amount that may not be; DKQ03 a deposit that stands, a quote or an order that is invoiced; DKQ02 a draft that no longer
 -- matches; DKQ08 an invoice that differs from what was asked and was not reviewed; DKI01 deposit_unpaid and
--- deposit_exceeds on the final invoice.
+-- deposit_exceeds on the final invoice; DKI01 deposit_line on a credit note that lacks the line that takes the deposit off;
+-- DKI01 deposit_deducted:<number> on crediting, and DKI04 reason deposit_deducted with the number on marking void, a
+-- deposit invoice that invoice <number> takes off.
 
 -- ── 1. the table, and the draft a deposit is asked with ──
 create table public.customer_quote_deposits (
@@ -130,14 +136,16 @@ returns public.customer_quote_deposits language sql stable security definer set 
 $fn$;
 
 -- What a quote and an order say about the deposit that stands: its invoice, what was asked, what is still due and the
--- day it was paid. Null without one.
+-- day it was paid, all from confirmed money. State: unpaid, partly, awaiting_approval (payments that nobody has decided
+-- yet cover the rest) or paid. Null without a deposit.
 create function public.quote_deposit_json(p_quote_id uuid)
 returns jsonb language sql stable security definer set search_path = public as $fn$
   select jsonb_build_object(
            'invoice_id', i.id, 'number', i.number, 'percent', d.percent, 'amount_minor', d.amount_minor,
            'net_minor', a.net, 'vat_minor', d.amount_minor - a.net, 'currency', d.currency,
            'credited_minor', c.credited, 'due_minor', s.due,
-           'state', case when s.due <= 0 then 'paid' when s.due < d.amount_minor - c.credited then 'partly' else 'unpaid' end,
+           'state', case when s.due <= 0 then 'paid' when q.awaiting then 'awaiting_approval'
+                         when s.due < d.amount_minor - c.credited then 'partly' else 'unpaid' end,
            'asked_on', (d.asked_at at time zone w.timezone)::date, 'due_on', i.due_on,
            'paid_on', case when s.due <= 0 then (p.paid_at at time zone w.timezone)::date end)
     from public.quote_deposit_standing(p_quote_id) d
@@ -146,11 +154,17 @@ returns jsonb language sql stable security definer set search_path = public as $
     cross join lateral (select sum(public.invoice_line_net_cents(l))::bigint as net from jsonb_array_elements(i.lines) l) a
     cross join lateral (select coalesce(-sum(n.total_cents), 0)::bigint as credited from public.invoices n
                          where n.workspace_id = i.workspace_id and n.credit_of_invoice_id = i.id and n.voided_at is null) c
-    cross join lateral (select public.invoice_still_due_cents(i.id) as due) s
-    -- the last payment: one made in parts is paid with its last part
+    cross join lateral (select greatest(i.total_cents - public.invoice_settled_cents(i.id), 0)::bigint as due) s
+    -- a match that awaits its approval, or a payment recorded for this invoice that nobody has decided yet
+    cross join lateral (select public.invoice_still_due_cents(i.id) <= 0 or exists (
+        select 1 from public.events e
+         where e.workspace_id = i.workspace_id and e.type = 'payment' and e.status = 'pending'
+           and e.payload -> 'claim' @> jsonb_build_array(jsonb_build_object('invoice_id', i.id))) as awaiting) q
+    -- the last confirmed payment: one made in parts is paid with its last part
     cross join lateral (select max(x.matched_at) as paid_at from (
-        select m.matched_at from public.invoice_matches m where m.invoice_id = i.id
-        union all select y.matched_at from public.invoice_match_payments y where y.invoice_id = i.id) x) p
+        select m.matched_at from public.invoice_matches m where m.invoice_id = i.id and m.status = 'confirmed'
+        union all select y.matched_at from public.invoice_match_payments y left join public.events e on e.id = y.event_id
+         where y.invoice_id = i.id and e.status is distinct from 'pending') x) p
 $fn$;
 
 -- [p_amount] shared over the frozen lines [p_frozen_lines] of a document, one part per VAT rate, category and kind, in
@@ -408,10 +422,10 @@ $fn$;
 
 -- ── 6. what the final invoice takes off ──
 -- The lines that take the standing deposit off the final invoice of draft [p_draft], and what stops it (missing). The
--- draft's own lines, computed, are [p_lines]; null while one of them is incomplete. A deposit that is not fully paid is
--- never taken off, and neither is one that is larger than what a VAT rate still has.
+-- draft's own lines, computed, are [p_lines]; null while one of them is incomplete. A deposit that is not fully paid with
+-- confirmed money is never taken off, and neither is one that is larger than what a VAT rate still has.
 create function public.standalone_invoice_deposit_lines(p_draft public.standalone_invoice_drafts, p_lines jsonb, p_currency text)
-returns jsonb language plpgsql stable security definer set search_path = public as $fn$
+returns jsonb language plpgsql volatile security definer set search_path = public as $fn$
 declare
   v_quote uuid := p_draft.origin_quote_id;
   v_d public.customer_quote_deposits;
@@ -425,7 +439,13 @@ begin
   end if;
   if v_quote is not null then v_d := public.quote_deposit_standing(v_quote); end if;
   if v_d.id is null then return '{"lines": [], "missing": []}'::jsonb; end if;
-  if public.invoice_still_due_cents(v_d.invoice_id) > 0 then
+  -- its invoice and its payment are held until this invoice stands, then read again: a payment taken back, a credit note
+  -- or a void at the same moment is either seen here or waits. A preview gives them free with the block it rolls back.
+  perform 1 from public.invoices i where i.id = v_d.invoice_id for update;
+  perform 1 from public.invoice_matches x where x.invoice_id = v_d.invoice_id for update;
+  v_d := public.quote_deposit_standing(v_quote);
+  if v_d.id is null then return '{"lines": [], "missing": []}'::jsonb; end if;
+  if public.invoice_settled_cents(v_d.invoice_id) < (select i.total_cents from public.invoices i where i.id = v_d.invoice_id) then
     return '{"lines": [], "missing": ["deposit_unpaid"]}'::jsonb;
   end if;
   if v_d.currency is distinct from p_currency then return '{"lines": [], "missing": ["currency"]}'::jsonb; end if;
@@ -465,6 +485,46 @@ begin
 end
 $fn$;
 
+-- The number of the live invoice that takes the deposit invoice [p_invoice_id] off, null when none does. What counts is
+-- the line that takes it off: once credit notes gave that line back whole, the deposit is free again, whatever else of
+-- the invoice was credited.
+create function public.deposit_deducted_by(p_invoice_id uuid)
+returns text language sql stable security definer set search_path = public as $fn$
+  select f.number
+    from public.customer_quote_deposits d
+    join public.invoices f on f.workspace_id = d.workspace_id and f.voided_at is null and f.credit_of_invoice_id is null
+     and f.lines @> jsonb_build_array(jsonb_build_object('commercial', jsonb_build_object('deposit',
+           jsonb_build_object('role', 'deducted', 'invoice_id', d.invoice_id))))
+    cross join lateral jsonb_array_elements(f.lines) l
+   where d.invoice_id = p_invoice_id
+     and l #>> '{commercial,deposit,role}' = 'deducted' and l #>> '{commercial,deposit,invoice_id}' = p_invoice_id::text
+     -- below zero, and a credit note's line gives it back above zero
+     and (l #>> '{commercial,amounts,gross_minor}')::bigint + coalesce((
+           select sum((c #>> '{commercial,amounts,gross_minor}')::bigint)
+             from public.invoices n cross join lateral jsonb_array_elements(n.lines) c
+            where n.workspace_id = f.workspace_id and n.credit_of_invoice_id = f.id and n.voided_at is null
+              and c #>> '{commercial,credits_line_id}' = l #>> '{commercial,line_id}'), 0) < 0
+   order by f.issued_at limit 1
+$fn$;
+
+-- Whether a credit note of [p_invoice] with the lines [p_lines] needs the line that takes the deposit off as well: it
+-- would come above zero, or all live credit notes together would exceed the invoice's gross or net in a VAT rate and
+-- category. Never for an invoice without such a line.
+create function public.credit_note_lacks_deposit_line(p_invoice public.invoices, p_lines jsonb)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  select exists (select 1 from jsonb_array_elements(p_invoice.lines) l where l #>> '{commercial,deposit,role}' = 'deducted')
+     and ((select sum((l #>> '{commercial,amounts,gross_minor}')::bigint) from jsonb_array_elements(p_lines) l) > 0
+          or exists (
+            select 1 from (
+              select l from jsonb_array_elements(p_invoice.lines || p_lines) l
+              union all
+              select l from public.invoices n cross join lateral jsonb_array_elements(n.lines) l
+               where n.workspace_id = p_invoice.workspace_id and n.credit_of_invoice_id = p_invoice.id and n.voided_at is null) x
+             group by (x.l ->> 'vat_percent')::numeric, x.l ->> 'vat_category'
+            having sum((x.l #>> '{commercial,amounts,gross_minor}')::bigint) < 0
+                or sum((x.l #>> '{commercial,amounts,net_minor}')::bigint) < 0))
+$fn$;
+
 -- The accepted totals [p_totals] less the deposit lines of a previewed invoice [p_lines]: what the final invoice should
 -- come to. Without such a line they are the accepted totals, untouched.
 create function public.document_totals_less_deposit(p_totals jsonb, p_lines jsonb)
@@ -491,7 +551,8 @@ revoke execute on function public.quote_deposit_supported(uuid), public.quote_de
   public.quote_deposit_quote(uuid, uuid), public.prepare_quote_deposit_v1(uuid, uuid, numeric, bigint, date),
   public.issue_quote_deposit_v1(uuid, uuid, integer, uuid, text),
   public.standalone_invoice_deposit_lines(public.standalone_invoice_drafts, jsonb, text),
-  public.document_totals_less_deposit(jsonb, jsonb) from public, anon, authenticated;
+  public.document_totals_less_deposit(jsonb, jsonb), public.deposit_deducted_by(uuid),
+  public.credit_note_lacks_deposit_line(public.invoices, jsonb) from public, anon, authenticated;
 grant execute on function public.prepare_quote_deposit_v1(uuid, uuid, numeric, bigint, date),
   public.issue_quote_deposit_v1(uuid, uuid, integer, uuid, text) to authenticated;
 
@@ -525,7 +586,8 @@ end;
 $f$;
 
 -- Each patch is one line of the function's own code: the issuer marks the deposit's lines and takes a deposit off, the
--- previews and the issuing compare with the accepted totals less it, the quote and the order say it.
+-- previews and the issuing compare with the accepted totals less it, the quote and the order say it, and crediting or
+-- marking void keeps a deposit that an invoice takes off.
 do $patch$
 declare
   p record;
@@ -581,7 +643,32 @@ begin
      $o$    'origin_quote_id', o.origin_quote_id,$o$,
      $n$    'origin_quote_id', o.origin_quote_id,
     -- the deposit that stands on the quote it was made from, null without one
-    'deposit', public.quote_deposit_json(o.origin_quote_id),$n$)) x (n, fn, old, new) order by n loop
+    'deposit', public.quote_deposit_json(o.origin_quote_id),$n$),
+    (13, 'public.invoice_credit_note_lines_core(uuid, uuid, uuid, jsonb, public.members, text, jsonb)',
+     $o$  if p_goods is not null then$o$,
+     $n$  if public.deposit_deducted_by(p_invoice_id) is not null then
+    raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'deposit_deducted:' || public.deposit_deducted_by(p_invoice_id);
+  end if;
+  if p_goods is not null then$n$),
+    (14, 'public.invoice_credit_note_lines_core(uuid, uuid, uuid, jsonb, public.members, text, jsonb)',
+     $o$  select coalesce(display_name, '') into v_issuer_name from public.profiles where id = p_actor.user_id;$o$,
+     $n$  if public.credit_note_lacks_deposit_line(v_inv, v_lines) then
+    raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'deposit_line';
+  end if;
+  select coalesce(display_name, '') into v_issuer_name from public.profiles where id = p_actor.user_id;$n$),
+    (15, 'public.invoice_credit_note_whole_core(uuid, uuid, public.members, uuid)',
+     $o$  select coalesce(sum((l #>> '{commercial,amounts,gross_minor}')::bigint), 0) into v_total from jsonb_array_elements(v_inv.lines) l;$o$,
+     $n$  if public.deposit_deducted_by(p_invoice_id) is not null then
+    raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'deposit_deducted:' || public.deposit_deducted_by(p_invoice_id);
+  end if;
+  select coalesce(sum((l #>> '{commercial,amounts,gross_minor}')::bigint), 0) into v_total from jsonb_array_elements(v_inv.lines) l;$n$),
+    (16, 'public.void_invoice(uuid)',
+     $o$  perform 1 from public.invoices where id = p_invoice_id for update;$o$,
+     $n$  perform 1 from public.invoices where id = p_invoice_id for update;
+  if public.deposit_deducted_by(p_invoice_id) is not null then
+    raise exception 'an invoice takes this deposit off' using errcode = 'DKI04',
+      detail = jsonb_build_object('reason', 'deposit_deducted', 'number', public.deposit_deducted_by(p_invoice_id))::text;
+  end if;$n$)) x (n, fn, old, new) order by n loop
     v_def := pg_temp.anchor_replace(pg_get_functiondef(p.fn::regprocedure), p.old, p.new);
     if v_def is null then
       raise exception '1404: anchor % of % is not found exactly once', p.n, p.fn using errcode = 'P0001';
