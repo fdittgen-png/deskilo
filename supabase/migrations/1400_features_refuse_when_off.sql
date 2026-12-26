@@ -38,6 +38,18 @@ begin
 end;
 $f$;
 
+-- The definition p_def with the one place that matches p_pattern written as p_new; null unless there is exactly one.
+-- Installations hold older functions with other line breaks and comments than these files, so a place is named by the
+-- words of its code.
+create or replace function pg_temp.place_replace(p_def text, p_pattern text, p_new text)
+returns text language plpgsql as $f$
+begin
+  if (select count(*) from regexp_matches(p_def, p_pattern, 'gi')) is distinct from 1 then return null; end if;
+  return regexp_replace(p_def, p_pattern, p_new, 'i');
+end;
+$f$;
+revoke execute on function pg_temp.place_replace(text, text, text) from public, anon;
+
 -- create_managed_member: a new managed profile, and whom it names to look after it
 do $patch$
 declare
@@ -114,12 +126,12 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.register_my_nfc_badge(uuid, text, text)'::regprocedure),
-    $o$  -- Normalization contract (0046): lowercase hex, no separators.$o$,
-    $n$  perform public.require_feature(p_workspace_id, 'nfcBadges');
-  -- Normalization contract (0046): lowercase hex, no separators.$n$);
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.register_my_nfc_badge(uuid, text, text)'::regprocedure),
+    $p$raise\s+exception\s+'not an active member'[^;]*;\s*end\s+if\s*;$p$,
+    $n$\&
+  perform public.require_feature(p_workspace_id, 'nfcBadges');$n$);
   if v_def is null then
-    raise exception '1400: the register_my_nfc_badge anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1400: the register_my_nfc_badge place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -130,12 +142,12 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.issue_member_badge(uuid, uuid, text)'::regprocedure),
-    $o$  if not exists (select 1 from public.members$o$,
-    $n$  perform public.require_feature(p_workspace_id, 'qrBadges');
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.issue_member_badge(uuid, uuid, text)'::regprocedure),
+    $p$if\s+not\s+exists\s*\(\s*select\s+1\s+from\s+public\.members\M$p$,
+    $n$perform public.require_feature(p_workspace_id, 'qrBadges');
   if not exists (select 1 from public.members$n$);
   if v_def is null then
-    raise exception '1400: the issue_member_badge anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1400: the issue_member_badge place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -146,12 +158,12 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.issue_my_badge(uuid, text)'::regprocedure),
-    $o$  v_token := encode(extensions.gen_random_bytes(32), 'hex');$o$,
-    $n$  perform public.require_feature(p_workspace_id, 'qrBadges');
-  v_token := encode(extensions.gen_random_bytes(32), 'hex');$n$);
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.issue_my_badge(uuid, text)'::regprocedure),
+    $p$v_token\s*:=\s*encode\s*\($p$,
+    $n$perform public.require_feature(p_workspace_id, 'qrBadges');
+  v_token := encode($n$);
   if v_def is null then
-    raise exception '1400: the issue_my_badge anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1400: the issue_my_badge place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -162,14 +174,14 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.set_badge_auth_enabled(uuid, boolean)'::regprocedure),
-    $o$  -- Arming a badge without a PIN would be exactly the "UID is the$o$,
-    $n$  if p_enabled then
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.set_badge_auth_enabled(uuid, boolean)'::regprocedure),
+    $p$raise\s+exception\s+'not your badge'[^;]*;\s*end\s+if\s*;$p$,
+    $n$\&
+  if p_enabled then
     perform public.require_feature((select b.workspace_id from public.member_badges b where b.id = p_badge_id), 'badgeSignIn');
-  end if;
-  -- Arming a badge without a PIN would be exactly the "UID is the$n$);
+  end if;$n$);
   if v_def is null then
-    raise exception '1400: the set_badge_auth_enabled anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1400: the set_badge_auth_enabled place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -180,14 +192,14 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.set_member_kiosk(uuid, boolean)'::regprocedure),
-    $o$  if v_member.co_owner <> 'none' then$o$,
-    $n$  if p_is_kiosk then
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.set_member_kiosk(uuid, boolean)'::regprocedure),
+    $p$if\s+v_member\.co_owner\s*<>\s*'none'\s+then$p$,
+    $n$if p_is_kiosk then
     perform public.require_feature(v_member.workspace_id, 'kioskMode');
   end if;
   if v_member.co_owner <> 'none' then$n$);
   if v_def is null then
-    raise exception '1400: the set_member_kiosk anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1400: the set_member_kiosk place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -198,12 +210,12 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.request_matrix_change(uuid, text, text[])'::regprocedure),
-    $o$  if not public.has_permission(p_workspace_id, 'manageRoles') then raise exception 'only role managers may edit permissions' using errcode = 'DKN01'; end if;$o$,
-    $n$  if not public.has_permission(p_workspace_id, 'manageRoles') then raise exception 'only role managers may edit permissions' using errcode = 'DKN01'; end if;
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.request_matrix_change(uuid, text, text[])'::regprocedure),
+    $p$raise\s+exception\s+'only role managers may edit permissions'[^;]*;\s*end\s+if\s*;$p$,
+    $n$\&
   perform public.require_feature(p_workspace_id, 'roleManagement');$n$);
   if v_def is null then
-    raise exception '1400: the request_matrix_change anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1400: the request_matrix_change place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -214,12 +226,12 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.request_matrix_permission(uuid, text, text, boolean)'::regprocedure),
-    $o$  if p_role not in ('co_owner','admin','member') then$o$,
-    $n$  perform public.require_feature(p_workspace_id, 'roleManagement');
-  if p_role not in ('co_owner','admin','member') then$n$);
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.request_matrix_permission(uuid, text, text, boolean)'::regprocedure),
+    $p$if\s+p_role\s+not\s+in\s*\($p$,
+    $n$perform public.require_feature(p_workspace_id, 'roleManagement');
+  if p_role not in ($n$);
   if v_def is null then
-    raise exception '1400: the request_matrix_permission anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1400: the request_matrix_permission place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -235,12 +247,12 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.create_group_conversation(uuid, text, uuid[])'::regprocedure),
-    $o$  v_me := public.my_active_member(p_workspace_id);$o$,
-    $n$  v_me := public.my_active_member(p_workspace_id);
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.create_group_conversation(uuid, text, uuid[])'::regprocedure),
+    $p$v_me\s*:=\s*public\.my_active_member\s*\(\s*p_workspace_id\s*\)\s*;$p$,
+    $n$\&
   perform public.require_feature(p_workspace_id, 'memberNotifications');$n$);
   if v_def is null then
-    raise exception '1400: the create_group_conversation anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1400: the create_group_conversation place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -251,12 +263,12 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.direct_conversation(uuid, uuid)'::regprocedure),
-    $o$  insert into public.conversations (workspace_id, kind, created_by)$o$,
-    $n$  perform public.require_feature(p_workspace_id, 'memberNotifications');
-  insert into public.conversations (workspace_id, kind, created_by)$n$);
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.direct_conversation(uuid, uuid)'::regprocedure),
+    $p$insert\s+into\s+public\.conversations\M$p$,
+    $n$perform public.require_feature(p_workspace_id, 'memberNotifications');
+  insert into public.conversations$n$);
   if v_def is null then
-    raise exception '1400: the direct_conversation anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1400: the direct_conversation place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -267,12 +279,12 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.send_conversation_message(uuid, text)'::regprocedure),
-    $o$  -- A DIRECT message keeps its `to_member_id`, so every path that has$o$,
-    $n$  perform public.require_feature(v_conversation.workspace_id, 'memberNotifications');
-  -- A DIRECT message keeps its `to_member_id`, so every path that has$n$);
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.send_conversation_message(uuid, text)'::regprocedure),
+    $p$raise\s+exception\s+'not in this conversation'[^;]*;\s*end\s+if\s*;\s+$p$,
+    $n$\&perform public.require_feature(v_conversation.workspace_id, 'memberNotifications');
+  $n$);
   if v_def is null then
-    raise exception '1400: the send_conversation_message anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1400: the send_conversation_message place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -299,12 +311,12 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.add_conversation_participant(uuid, uuid)'::regprocedure),
-    $o$  if v_conversation.kind <> 'group' then$o$,
-    $n$  perform public.require_feature(v_conversation.workspace_id, 'memberNotifications');
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.add_conversation_participant(uuid, uuid)'::regprocedure),
+    $p$if\s+v_conversation\.kind\s*<>\s*'group'\s+then$p$,
+    $n$perform public.require_feature(v_conversation.workspace_id, 'memberNotifications');
   if v_conversation.kind <> 'group' then$n$);
   if v_def is null then
-    raise exception '1400: the add_conversation_participant anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1400: the add_conversation_participant place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -315,12 +327,12 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.send_member_note(uuid, uuid, text)'::regprocedure),
-    $o$  insert into public.member_notes$o$,
-    $n$  perform public.require_feature(p_workspace_id, 'memberNotifications');
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.send_member_note(uuid, uuid, text)'::regprocedure),
+    $p$insert\s+into\s+public\.member_notes\M$p$,
+    $n$perform public.require_feature(p_workspace_id, 'memberNotifications');
   insert into public.member_notes$n$);
   if v_def is null then
-    raise exception '1400: the send_member_note anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1400: the send_member_note place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -331,12 +343,12 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.forward_message(text, uuid, text, uuid, uuid)'::regprocedure),
-    $o$    if length(v_src->>'body') > 500 then$o$,
-    $n$    perform public.require_feature(v_conv.workspace_id, 'memberNotifications');
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.forward_message(text, uuid, text, uuid, uuid)'::regprocedure),
+    $p$if\s+length\s*\(\s*v_src\s*->>\s*'body'\s*\)\s*>\s*500\s+then$p$,
+    $n$perform public.require_feature(v_conv.workspace_id, 'memberNotifications');
     if length(v_src->>'body') > 500 then$n$);
   if v_def is null then
-    raise exception '1400: the forward_message anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1400: the forward_message place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
