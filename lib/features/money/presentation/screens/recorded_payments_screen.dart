@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
@@ -269,7 +270,7 @@ class _PaymentRow extends ConsumerWidget {
 /// #3925 — the payments a provider reversed that nobody who sees the
 /// finances has looked at yet: each with its reference and what the provider
 /// reported, and the way to say it was looked at once the books are
-/// corrected. Nothing shows when none waits.
+/// corrected. Nothing shows when none waits; a read that failed says so.
 class _Reversals extends ConsumerWidget {
   const _Reversals({required this.workspaceId, required this.currencyCode});
 
@@ -287,8 +288,15 @@ class _Reversals extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final waiting = ref.watch(paymentReversalsProvider(workspaceId)).value ?? const <PaymentIntent>[];
-    if (waiting.isEmpty) return const SizedBox.shrink();
+    final read = ref.watch(paymentReversalsProvider(workspaceId));
+    if (read case AsyncError(:final error)) {
+      return ReadFailureBanner(
+        error: error,
+        onRetry: () => ref.invalidate(paymentReversalsProvider(workspaceId)),
+      );
+    }
+    final waiting = read.settled;
+    if (waiting == null || waiting.isEmpty) return const SizedBox.shrink();
     final l10n = context.l10n;
     final money = ref.watch(appFormatProvider).moneyIn(currencyCode);
     return Card(

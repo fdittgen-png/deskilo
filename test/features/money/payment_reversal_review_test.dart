@@ -41,6 +41,28 @@ PaymentIntent _reversed({
   reversalReviewedAt: reviewedAt,
 );
 
+/// Money whose reversed payments cannot be read until [answers].
+class _Unread extends DemoMoney {
+  bool answers = false;
+
+  @override
+  DemoPaymentGateway get paymentGateway => _gateway;
+  late final _gateway = _UnreadGateway(this);
+}
+
+/// The payments of [_Unread].
+class _UnreadGateway extends DemoPaymentGateway {
+  _UnreadGateway(this._money) : super(_money);
+
+  final _Unread _money;
+
+  @override
+  Future<List<PaymentIntent>> fetchReversalsAwaitingReview(String workspaceId) async {
+    if (!_money.answers) throw StateError('no answer');
+    return super.fetchReversalsAwaitingReview(workspaceId);
+  }
+}
+
 Future<List<Attention>> _lines(
   DemoMoney money,
   Set<WorkspacePermission> permissions,
@@ -140,6 +162,28 @@ void main() {
     await tester.pumpAndSettle();
     expect(money.paymentIntents.single.reversalReviewedAt, isNotNull);
     expect(find.byKey(const ValueKey('payment-reversals')), findsNothing);
+  });
+
+  testWidgets('reversed payments that cannot be read are no empty list: the '
+      'screen says so and reads again when asked', (tester) async {
+    final money = _Unread()..paymentIntents.add(_reversed());
+    await pumpApp(
+      tester,
+      const RecordedPaymentsScreen(),
+      overrides: standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+        money: money,
+      ),
+      size: const Size(800, 1400),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('read-failure')), findsOneWidget);
+
+    money.answers = true;
+    await tester.tap(find.byKey(const ValueKey('inline-banner-action')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('read-failure')), findsNothing);
+    expect(find.byKey(const ValueKey('payment-reversal-pi-1')), findsOneWidget);
   });
 
   testWidgets('the member\'s own history labels a reversed payment', (

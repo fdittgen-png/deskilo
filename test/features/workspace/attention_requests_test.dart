@@ -6,6 +6,7 @@
 // times as there are answers. Runs over every source the app registers, with
 // the app's own repositories and a server whose answers arrive one after the
 // other.
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:deskilo/app/attention_wiring.dart';
@@ -31,11 +32,20 @@ import '../../helpers/test_workspace_context.dart';
 /// own documents are at home, and on which one those of the open business are.
 const _askedByTwoParts = {'GET /rest/v1/installation_identity?select=installation_id ': 2};
 
-/// A server that has nothing waiting and notes every request. Each answer
-/// takes a little longer than the one before, so no two arrive together.
+/// A server that has nothing waiting and notes every request. It holds its
+/// answers until [answerNext] hands them out, so no two arrive together.
 class _Server {
   /// The requests so far: what was asked, with its filters and its body.
   final asked = <String>[];
+
+  /// The requests that wait for their answer, oldest first.
+  final _held = <Completer<void>>[];
+
+  /// Whether a request still waits.
+  bool get holds => _held.isNotEmpty;
+
+  /// Answers the request that has waited longest.
+  void answerNext() => _held.removeAt(0).complete();
 
   late final client = SupabaseClient(
     'https://attention.example',
@@ -43,7 +53,9 @@ class _Server {
     authOptions: const AuthClientOptions(autoRefreshToken: false),
     httpClient: MockClient((request) async {
       asked.add('${request.method} ${request.url.path}?${request.url.query} ${request.body}');
-      await Future<void>.delayed(Duration(milliseconds: 2 * asked.length));
+      final turn = Completer<void>();
+      _held.add(turn);
+      await turn.future;
       final identity = request.url.path.endsWith('/installation_identity');
       return http.Response(
         jsonEncode(identity ? {'installation_id': 'inst-1'} : const <Object?>[]),
@@ -96,11 +108,12 @@ void main() {
     addTearDown(container.dispose);
     container.listen(attentionProvider, (_, _) {});
 
-    // Until nothing is asked any more: a repeated request keeps this going.
-    var before = -1;
-    while (server.asked.length != before && server.asked.length < 500) {
-      before = server.asked.length;
-      await Future<void>.delayed(const Duration(milliseconds: 400));
+    await pumpEventQueue();
+    // Until nothing is asked any more; a list that never comes to rest fails
+    // below instead of running on.
+    while (server.holds && server.asked.length < 500) {
+      server.answerNext();
+      await pumpEventQueue();
     }
 
     final times = <String, int>{};
