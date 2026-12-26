@@ -14,7 +14,7 @@ void main() {
         country: 'FR',
         currency: 'EUR',
         vatPercent: 20,
-        drawer: DemoTillDrawer(currency: 'EUR'),
+        drawer: DemoTillDrawer(),
         clock: () => DateTime.utc(2026, 6, 17, 10),
       ),
     );
