@@ -198,4 +198,13 @@ void main() {
       throwsA(isA<QuoteDepositRefusal>().having((r) => r.kind, 'kind', QuoteDepositRefusalKind.country)),
     );
   });
+
+  group('quotes shared by several widget tests, each with a clock of its own, answer', () {
+    final shared = FakeCustomerQuoteRepository(clock: () => service)..onFirstRead = () async {};
+    for (final which in ['the first', 'the next']) {
+      testWidgets(which, timeout: const Timeout(Duration(seconds: 20)), (tester) async {
+        expect(await shared.quotes(home), isEmpty);
+      });
+    }
+  });
 }

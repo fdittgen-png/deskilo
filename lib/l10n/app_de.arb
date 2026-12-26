@@ -7896,7 +7896,7 @@
   "@deploymentToProd": {
     "description": "#988/#990 deployments: deploymentToProd"
   },
-  "depositHoldAwaiting": "Eine Zahlung der Anzahlungsrechnung {number} wartet auf Genehmigung. Der Rest kann abgerechnet werden, sobald sie genehmigt ist.",
+  "depositHoldAwaiting": "Eine Zahlung der Anzahlungsrechnung {number} wartet auf Freigabe. Der Rest kann abgerechnet werden, sobald sie freigegeben ist.",
   "depositHoldCancel": "Anzahlungsrechnung stornieren",
   "depositHoldCheckAgain": "Die Anzahlungsrechnung {number} muss bezahlt sein, bevor der Rest abgerechnet wird. Prüfen Sie die Rechnung noch einmal, um zu sehen, ob sie es ist.",
   "depositHoldExceeds": "Die Anzahlungsrechnung {number} zieht mehr ab, als abzurechnen ist: Der Rest läge unter null. Stornieren Sie die Anzahlungsrechnung mit einer Gutschrift und rechnen Sie dann das Ganze ab.",

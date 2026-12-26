@@ -115,10 +115,18 @@ class DemoQuoteBook {
 
   /// What the space's quotes start with that takes a moment (a deposit invoice issued and paid); unset, nothing.
   Future<void> Function()? onFirstRead;
-  Future<void>? _started;
+  Future<void>? _starting;
+  bool _started = false;
 
-  /// Waits until what the quotes start with is there. It runs once, at the first read.
-  Future<void> started() => _started ??= onFirstRead?.call() ?? Future.value();
+  /// Waits until what the quotes start with is there. It runs once, at the first read; reads that come meanwhile wait for
+  /// the same start. Afterwards nothing is waited for: a store shared by several widget tests outlives the clock of the
+  /// test that started it, and a future kept from there would never answer the next one.
+  Future<void> started() async {
+    if (_started) return;
+    await (_starting ??= onFirstRead?.call() ?? Future.value());
+    _started = true;
+    _starting = null;
+  }
 
   /// Whether the quote has an order that stands: it is invoiced from its order, never beside it (1120).
   bool hasOrder(String workspaceId, String quoteId) =>

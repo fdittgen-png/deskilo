@@ -2,7 +2,7 @@
   "@@locale": "de",
   "depositHoldUnpaid": "Die Anzahlungsrechnung {number} ist noch nicht bezahlt: {amount} sind fällig. Der Rest kann abgerechnet werden, sobald sie bezahlt oder mit einer Gutschrift storniert ist.",
   "depositHoldPartly": "Die Anzahlungsrechnung {number} ist erst zum Teil bezahlt: {amount} sind noch fällig. Der Rest kann abgerechnet werden, sobald sie ganz bezahlt oder mit einer Gutschrift storniert ist.",
-  "depositHoldAwaiting": "Eine Zahlung der Anzahlungsrechnung {number} wartet auf Genehmigung. Der Rest kann abgerechnet werden, sobald sie genehmigt ist.",
+  "depositHoldAwaiting": "Eine Zahlung der Anzahlungsrechnung {number} wartet auf Freigabe. Der Rest kann abgerechnet werden, sobald sie freigegeben ist.",
   "depositHoldCheckAgain": "Die Anzahlungsrechnung {number} muss bezahlt sein, bevor der Rest abgerechnet wird. Prüfen Sie die Rechnung noch einmal, um zu sehen, ob sie es ist.",
   "depositHoldExceeds": "Die Anzahlungsrechnung {number} zieht mehr ab, als abzurechnen ist: Der Rest läge unter null. Stornieren Sie die Anzahlungsrechnung mit einer Gutschrift und rechnen Sie dann das Ganze ab.",
   "depositHoldCancel": "Anzahlungsrechnung stornieren",

@@ -14996,7 +14996,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String depositHoldAwaiting(String number) {
-    return 'Eine Zahlung der Anzahlungsrechnung $number wartet auf Genehmigung. Der Rest kann abgerechnet werden, sobald sie genehmigt ist.';
+    return 'Eine Zahlung der Anzahlungsrechnung $number wartet auf Freigabe. Der Rest kann abgerechnet werden, sobald sie freigegeben ist.';
   }
 
   @override

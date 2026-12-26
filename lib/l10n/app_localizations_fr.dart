@@ -15005,7 +15005,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String depositHoldAwaiting(String number) {
-    return 'Un paiement de la facture d’acompte $number attend une approbation. Le solde peut être facturé dès qu’il est approuvé.';
+    return 'Un paiement de la facture d’acompte $number attend une validation. Le solde peut être facturé dès qu’il est validé.';
   }
 
   @override
