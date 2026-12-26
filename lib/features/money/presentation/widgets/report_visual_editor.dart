@@ -229,6 +229,13 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
     );
   }
 
+  /// [child] at its [place] in the Tab order of the band, with all that stands in it: a selected line keeps its field and
+  /// its toolbar together, also when they appear later than the lines around them.
+  Widget _placed(num place, Widget child) => FocusTraversalOrder(
+        order: NumericFocusOrder(place.toDouble()),
+        child: FocusTraversalGroup(child: child),
+      );
+
   /// A line is lifted by a long press and is a place to drop: the line dropped on it lands before it.
   Widget _draggable(int index, Widget child) => ReportLineDropPlace(
         key: ValueKey('${widget.bandKey}-drop-$index'),
@@ -345,7 +352,7 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
     // Tab walks the lines in the order of the document, one column to its end before the next. Led by the places on the
     // screen it passes a line over, or comes back to one, where the lines of two columns stand at almost the same height.
     return FocusTraversalGroup(
-      policy: WidgetOrderTraversalPolicy(),
+      policy: OrderedTraversalPolicy(),
       child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -368,7 +375,7 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
         if (visualEditing != null &&
             visualLines[visualEditing!].hasContent &&
             visualLines[visualEditing!].kind != ReportLineKind.image)
-          SizedBox(
+          _placed(-1, SizedBox(
             height: 34,
             child: EdgeFadeScroll.around(
               builder: (context, controller) => ListView(
@@ -391,10 +398,10 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
               ],
             ),
             ),
-          ),
+          )),
         for (final segment in segments)
           switch (segment) {
-            ReportLineSegment(:final index) => _lineWidget(index),
+            ReportLineSegment(:final index) => _placed(index, _lineWidget(index)),
             ReportGroupSegment(
               :final openIndex,
               :final columns,
@@ -403,18 +410,19 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
               Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _boundary(openIndex, split: false),
+                  _placed(openIndex, _boundary(openIndex, split: false)),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       for (var c = 0; c < columns.length; c++) ...[
-                        if (c > 0) _splitHandle(columns, c),
+                        // before the first line of its column, after the last one of the column before
+                        if (c > 0) _placed((columns[c].firstOrNull ?? closeIndex ?? visualLines.length) - .5, _splitHandle(columns, c)),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               for (final index in columns[c])
-                                _lineWidget(index),
+                                _placed(index, _lineWidget(index)),
                             ],
                           ),
                         ),
@@ -422,11 +430,11 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
                     ],
                   ),
                   if (closeIndex != null)
-                    _boundary(closeIndex, split: false),
+                    _placed(closeIndex, _boundary(closeIndex, split: false)),
                 ],
               ),
           },
-        _bandEnd(l10n),
+        _placed(visualLines.length, _bandEnd(l10n)),
       ],
       ),
     );
