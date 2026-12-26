@@ -20,10 +20,10 @@ declare
 begin
   v_me := public.purchase_order_actor(p_workspace_id);
   if p_request_id is null or p_received_on is null then
-    raise exception 'a delivery has its day and a request id' using errcode = '22023';
+    perform public.refuse('DKG32', '{"reason": "no_request"}', 'a delivery has its day and a request id');
   end if;
   if coalesce(jsonb_typeof(p_lines), '') <> 'array' or jsonb_array_length(p_lines) not between 1 and 200 then
-    raise exception 'a delivery brings at least one line' using errcode = '22023';
+    perform public.refuse('DKG32', '{"reason": "no_lines"}', 'a delivery brings at least one line');
   end if;
   v_digest := md5(p_order_id::text || coalesce(p_revision, 0)::text || p_received_on::text
                   || p_lines::text || coalesce(p_note, ''));
@@ -31,16 +31,16 @@ begin
   if v_done is not null then return v_done; end if;
   select * into v_order from public.purchase_orders
    where id = p_order_id and workspace_id = p_workspace_id for update;
-  if v_order.id is null then raise exception 'unknown purchase order' using errcode = '22023'; end if;
+  if v_order.id is null then perform public.refuse('DKG32', '{"reason": "unknown"}', 'unknown purchase order'); end if;
   if v_order.state not in ('sent', 'partly_received') then
-    raise exception 'only a sent order receives its goods' using errcode = '22023';
+    perform public.refuse('DKG32', jsonb_build_object('state', v_order.state, 'reason', 'not_sent'), 'only a sent order receives its goods');
   end if;
   if v_order.revision <> coalesce(p_revision, -1) then
     raise exception 'stale revision' using errcode = '40001';
   end if;
   if p_received_on > (now() at time zone coalesce(
        (select nullif(w.timezone, '') from public.workspaces w where w.id = p_workspace_id), 'UTC'))::date then
-    raise exception 'a delivery is not dated in the future' using errcode = '22023';
+    perform public.refuse('DKG32', '{"reason": "future"}', 'a delivery is not dated in the future');
   end if;
   -- #4973: each order line once, each quantity at most six decimals: refused before anything is written
   for e in select jsonb_build_object('line_no', (x.value ->> 'line_no')::int)
@@ -64,7 +64,7 @@ begin
   for e in select value from jsonb_array_elements(p_lines) loop
     select * into v_line from public.purchase_order_lines
      where order_id = v_order.id and line_no = (e ->> 'line_no')::int for update;
-    if v_line.id is null then raise exception 'unknown order line' using errcode = '22023'; end if;
+    if v_line.id is null then perform public.refuse('DKX12', jsonb_build_object('line_no', (e ->> 'line_no')::int, 'problem', 'unknown'), 'unknown order line'); end if;
     -- #4968: what was accepted, and what was rejected with its reason; only the accepted goods are received
     v_qty := coalesce(nullif(e ->> 'quantity', '')::numeric, 0);
     v_rejected := coalesce(nullif(e ->> 'rejected_quantity', '')::numeric, 0);

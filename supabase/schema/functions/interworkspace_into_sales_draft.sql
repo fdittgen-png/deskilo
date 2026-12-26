@@ -23,6 +23,10 @@ begin
   if v_sale.status <> 'confirmed' or v_sale.closed_at is not null then
     raise exception 'the order takes no change any more' using errcode = 'DKQ20', detail = 'not_open';
   end if;
+  if p_terms ->> 'currency' is distinct from (select public.customer_order_revision_currency(r) from public.customer_order_revisions r
+       where r.order_id = v_sale.id and r.status = 'confirmed' order by r.revision desc limit 1) then
+    raise exception 'the two orders are not in the same currency' using errcode = 'DKQ19', detail = 'currency';
+  end if;
   v_now := (select f.terms from public.interworkspace_firm(p_order, 'seller') f);
   perform public.amend_customer_order_v1(v_sale.workspace_id, v_sale.id);
   select * into v_rev from public.customer_order_revisions r where r.order_id = v_sale.id and r.status = 'draft';

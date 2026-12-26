@@ -4,7 +4,7 @@
 -- Sessions of the seller, the buyer, a person of the buyer without the right to purchase, an assistant and a third business.
 -- Rolled back.
 begin;
-select plan(139);
+select plan(160);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8001-%s', lpad((n + 509400000)::text, 12, '0'))::uuid
@@ -312,6 +312,7 @@ do $do$ begin perform pg_temp.must(pg_temp.sets('d', 32, null)); perform pg_temp
 select is(pg_temp.bought('d') || ' ' || pg_temp.stands('d'), 'received 6: 1 Shelf 3 5000 3 in_sync', 'lowered to what arrived, the order is received by the usual way');
 do $do$ begin perform pg_temp.must(pg_temp.sets('d', 31, '{"unit_price": "60"}')); end $do$;
 select is(pg_temp.answer(2, 102, 'd', 'seller')::jsonb ->> 'refusal', 'received', 'an order that is complete takes no change');
+select is(pg_temp.receive('d', 1, '1'), 'ERR DKG32 {"state": "received", "reason": "not_sent"}', 'nor another delivery');
 
 do $do$ begin perform pg_temp.joined('e', jsonb_build_array(pg_temp.line(41, 'Paper', '10', '4'), pg_temp.line(42, 'Ink', '2', '9'))); perform pg_temp.bill('e', 941, 'F-77'); perform pg_temp.must(pg_temp.sets('e', 41, '{"unit_price": "5"}')); end $do$;
 select is(pg_temp.answer(2, 102, 'e', 'seller')::jsonb ->> 'refusal', 'billed', 'a price on a billed line is kept, while the bill waits');
@@ -427,6 +428,42 @@ do $do$ begin perform pg_temp.joined('r', jsonb_build_array(pg_temp.line(71, 'Po
   update public.interworkspace_orders o set line_matches = public.interworkspace_match_places(o.payload, o.purchase_order_id) where o.id = (select id from t where k = 'r'); perform pg_temp.must(pg_temp.sets('r', 72, '{"quantity": "4"}')); perform pg_temp.must(pg_temp.answer(2, 102, 'r', 'seller')); end $do$;
 select is(pg_temp.bought('r') || ' ' || pg_temp.stands('r'), 'sent 3: 1 Post 2 1000, 2 Post 4 1200 in_sync', 'filled in by place, two lines of one text stay apart');
 
+-- ── while the exchange rests, nobody reads how the other's document moves ──
+create temp table snap (k text primary key, told jsonb);
+-- keeps what a side reads now, and then says whether it still reads the same word for word
+create or replace function pg_temp.keep(p_k text, n int, p_ws int) returns void language sql as $f$ insert into snap values (p_k, pg_temp.reads(n, p_ws, p_k)) $f$;
+create or replace function pg_temp.kept(p_k text, n int, p_ws int) returns text language sql as $f$
+  select case when s.told::text = pg_temp.reads(n, p_ws, p_k)::text then 'the same' else 'changed' end || case when s.told ? 'theirs' then ' with theirs' else '' end || ' ' || (s.told ->> 'sync_state') from snap s where s.k = p_k
+$f$;
+do $do$ declare v_k text; v_n int := 90; begin
+  foreach v_k in array array['off1', 'off2', 'off3', 'end1', 'end2', 'end3'] loop v_n := v_n + 1; perform pg_temp.joined(v_k, jsonb_build_array(pg_temp.line(v_n, 'Vase ' || v_k, '2', '10'))); end loop;
+  perform pg_temp.receive('off2', 1, '1'); perform pg_temp.receive('end2', 1, '1');
+  perform pg_temp.flag(101, 'interWorkspaceOrders', false); perform pg_temp.keep('off1', 2, 102); perform pg_temp.must(pg_temp.sets('off1', 91, '{"unit_price": "12"}')); end $do$;
+select is(pg_temp.kept('off1', 2, 102), 'the same in_sync', 'the function off at the seller: the buyer reads the same after a new revision');
+do $do$ begin perform pg_temp.flag(101, 'interWorkspaceOrders', true); perform pg_temp.flag(102, 'interWorkspaceOrders', false); perform pg_temp.keep('off2', 1, 101); perform pg_temp.keep('off3', 1, 101);
+  perform pg_temp.must(pg_temp.buyer_does('off2', 'close_purchase_order_rest_v1', 'One will do')); perform pg_temp.must(pg_temp.buyer_does('off3', 'cancel_purchase_order_v1', 'Not needed')); end $do$;
+select is(pg_temp.kept('off2', 1, 101), 'the same in_sync', 'off at the buyer: the seller reads the same after the rest was closed');
+select is(pg_temp.kept('off3', 1, 101), 'the same in_sync', 'and after the order was cancelled');
+do $do$ begin perform pg_temp.flag(102, 'interWorkspaceOrders', true); end $do$;
+select is((select string_agg(concat_ws(' ', r ->> 'sync_state', r ->> 'sync_reason', r #>> '{theirs,state}'), ', ' order by k) from (values ('off1', pg_temp.reads(2, 102, 'off1')), ('off2', pg_temp.reads(1, 101, 'off2')), ('off3', pg_temp.reads(1, 101, 'off3'))) v(k, r)),
+  'diverged terms stands, diverged terms stands, diverged cancelled cancelled', 'on at both again, the two are compared and what differs shows');
+
+-- ── one currency ──
+do $do$ begin perform pg_temp.joined('cur1', jsonb_build_array(pg_temp.line(97, 'Lens', '2', '10')), p_confirm => false); perform pg_temp.joined('cur2', jsonb_build_array(pg_temp.line(98, 'Lens', '3', '10')), p_confirm => false);
+  perform pg_temp.must(pg_temp.wish('cur2', jsonb_build_array(pg_temp.want('cur2', 1, '2'))));
+  update public.workspaces set currency_code = 'CHF' where id = pg_temp.u(101); end $do$;
+select ok(pg_temp.sets('cur1', 97, '{}') not like 'ERR%', 'a seller whose currency changed confirms its order');
+select is(pg_temp.said('cur1') || ' ' || pg_temp.stands('cur1'), 'seller 1 revise pending pending_buyer', 'the same figures in another currency are other terms');
+select is(pg_temp.answer(2, 102, 'cur1', 'seller')::jsonb ->> 'refusal', 'currency', 'which the purchase order does not take');
+select is(pg_temp.stands('cur1') || ' ' || pg_temp.bought('cur1'), 'diverged currency sent 2: 1 Lens 2 1000', 'it stays as it is, and both read why');
+select ok(pg_temp.sets('cur1', 97, '{"unit_price": "11"}') not like 'ERR%', 'a new revision goes through as well');
+do $do$ begin perform pg_temp.must(pg_temp.answer(2, 102, 'cur1', 'seller', 'Not in this currency')); end $do$;
+select is(pg_temp.stands('cur1'), 'diverged currency', 'refused by the buyer, the reason is the same');
+select is(pg_temp.settles(1, 101, 'cur1', true) || ' ' || pg_temp.sold('cur1'), 'ERR DKQ19 currency confirmed: confirmed Lens 2 11', 'nor does the seller take terms of another currency: no draft is opened');
+select ok(pg_temp.sets('cur2', 98, '{"quantity": "2"}') not like 'ERR%' and pg_temp.said('cur2') = 'buyer 1 revise pending, seller 1 revise pending' and pg_temp.bought('cur2') = 'sent 2: 1 Lens 3 1000',
+  'the figures of a wish confirmed in another currency are not agreed');
+do $do$ begin update public.workspaces set currency_code = 'EUR' where id = pg_temp.u(101); end $do$;
+
 -- ── switched off, and a link that ended ──
 do $do$ begin perform pg_temp.joined('s', jsonb_build_array(pg_temp.line(81, 'Vase', '2', '10'))); perform pg_temp.flag(102, 'interWorkspaceOrders', false); perform pg_temp.must(pg_temp.sets('s', 81, '{"quantity": "3"}')); end $do$;
 select is(pg_temp.said('s'), 'nothing', 'with the function off at the buyer a confirmation tells nothing');
@@ -435,8 +472,12 @@ select is(pg_temp.reads(1, 101, 's') ->> 'sync_state', 'diverged', 'switched on 
 select is(pg_temp.settles(1, 101, 's', false)::jsonb ->> 'sync_state', 'pending_buyer', 'and the seller sends its terms');
 do $do$ begin perform pg_temp.flag(101, 'interWorkspaceOrders', false); end $do$;
 select is(pg_temp.answer(2, 102, 's', 'seller'), 'ERR DKQ22 feature', 'accepting needs the other side''s switch too');
-select is(pg_temp.answer(2, 102, 's', 'seller', 'Not now')::jsonb ->> 'state', 'refused', 'refusing does not');
+select is(pg_temp.answer(2, 102, 's', 'seller', 'Not now'), 'ERR DKQ22 feature', 'and so does refusing');
+select is(concat_ws(' ', pg_temp.reads(2, 102, 's') #>> '{changes,0,can_answer}', pg_temp.reads(2, 102, 's') #>> '{changes,0,terms,lines,0,quantity}', pg_temp.waits(2, 102)), 'false 3 0', 'what was sent stays readable, and is not asked');
+select is(pg_temp.settles(2, 102, 's', false), 'ERR DKQ22 feature', 'nor are terms sent');
+select is(pg_temp.wish('s', jsonb_build_array(pg_temp.want('s', 1, '1'))), 'ERR DKQ22 feature', 'or a wish');
 do $do$ begin perform pg_temp.flag(101, 'interWorkspaceOrders', true); end $do$;
+select is(pg_temp.answer(2, 102, 's', 'seller', 'Not now')::jsonb ->> 'state', 'refused', 'with both switched on it is refused');
 do $do$ begin perform pg_temp.must(pg_temp.settles(1, 101, 's', true)); end $do$;
 select ok(pg_temp.sold('s') like '%/ draft Vase 2 10' and pg_temp.stands('s') = 'pending_seller', 'the seller takes the buyer''s terms: an amended draft');
 do $do$ begin perform pg_temp.must(pg_temp.confirm('s')); end $do$;
@@ -444,6 +485,13 @@ select is(pg_temp.stands('s') || ' ' || pg_temp.bought('s'), 'in_sync sent 2: 1 
 do $do$ begin perform pg_temp.must(pg_temp.wish('s', jsonb_build_array(pg_temp.want('s', 1, '1')))); update public.party_links set state = 'revoked', revoked_at = now() where id = pg_temp.u(502); perform pg_temp.must(pg_temp.sets('s', 81, '{"quantity": "9"}')); end $do$;
 select ok(pg_temp.said('s') like '%buyer 1 revise pending%' = false and pg_temp.said('s') not like '%seller 3%', 'a link that ended sends nothing');
 select is(pg_temp.answer(1, 101, 's', 'buyer'), 'ERR DKQ22 no_link', 'and nothing is answered');
+select is(pg_temp.answer(1, 101, 's', 'buyer', 'No'), 'ERR DKQ22 no_link', 'nor refused');
+select is(pg_temp.settles(1, 101, 's', true), 'ERR DKQ22 no_link', 'nor taken');
+do $do$ begin perform pg_temp.keep('end1', 2, 102); perform pg_temp.keep('end2', 1, 101); perform pg_temp.keep('end3', 1, 101); perform pg_temp.must(pg_temp.sets('end1', 94, '{"unit_price": "12"}'));
+  perform pg_temp.must(pg_temp.buyer_does('end2', 'close_purchase_order_rest_v1', 'One will do')); perform pg_temp.must(pg_temp.buyer_does('end3', 'cancel_purchase_order_v1', 'Not needed')); end $do$;
+select is(concat_ws(', ', pg_temp.kept('end1', 2, 102), pg_temp.kept('end2', 1, 101), pg_temp.kept('end3', 1, 101)), 'the same in_sync, the same in_sync, the same in_sync',
+  'after the link ended each reads the same, whatever the other confirms, closes or cancels');
+select is(concat_ws(' ', pg_temp.reads(1, 101, 'end1') ? 'mine', pg_temp.reads(1, 101, 'end1') ? 'payload'), 't t', 'its own terms and what was exchanged stay readable');
 select is(pg_temp.bought('s') || ' / ' || pg_temp.sold('s'), 'sent 2: 1 Vase 2 1000 / confirmed: confirmed Vase 9 10', 'both documents stay');
 
 select is(pg_temp.books(), (select before from money), 'no invoice, posting, payable or request came of any of it');

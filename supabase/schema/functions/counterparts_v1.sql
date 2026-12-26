@@ -13,7 +13,7 @@ begin
   if public.mcp_is_delegated() then raise exception 'linked orders are read in the app, not by an assistant' using errcode = 'DKN01'; end if;
   v_may := public.interworkspace_rights(p_workspace_id);
   return coalesce((
-    select jsonb_agg(public.interworkspace_side(x.o, x.side, s.stands) || jsonb_build_object(
+    select jsonb_agg(public.interworkspace_side(x.o, x.side) || jsonb_build_object(
         'id', (x.o).id, 'side', x.side, 'partner_id', case when not x.received then x.partner end, 'partner_name', w.name, 'origin', (x.o).origin, 'received', x.received,
         'state', case when (x.o).state <> 'refused' and not s.stands then 'ended' else (x.o).state end,
         'can_answer', x.received and (x.o).state = 'proposed' and s.stands and public.interworkspace_current(x.o),

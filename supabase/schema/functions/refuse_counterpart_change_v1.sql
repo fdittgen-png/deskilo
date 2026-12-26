@@ -11,7 +11,8 @@ declare
   c public.interworkspace_changes;
   v_reason text := btrim(coalesce(p_reason, ''));
 begin
-  perform public.interworkspace_person(p_request_id);
+  perform public.interworkspace_request(p_request_id);
+  perform public.interworkspace_writer(p_workspace_id);
   select * into v_got from public.interworkspace_asked(p_workspace_id, p_change_id, p_number);
   c := v_got.found_change;
   if char_length(v_reason) not between 1 and 500 then
@@ -21,9 +22,7 @@ begin
     return public.interworkspace_told(p_workspace_id, (v_got.found_order).id, c.id);
   end if;
   if c.state <> 'pending' then raise exception 'the change was answered' using errcode = 'DKQ20', detail = 'answered'; end if;
-  if not public.interworkspace_stands(v_got.found_order) then
-    raise exception 'the link of the order has ended' using errcode = 'DKQ22', detail = 'no_link';
-  end if;
+  perform public.interworkspace_open(p_workspace_id, v_got.found_order);
   update public.interworkspace_changes x set state = 'refused', answer_reason = v_reason, answered_by = v_got.me, answered_at = now(),
     answered_request_id = p_request_id where x.id = c.id;
   perform public.interworkspace_settle(c.order_id);

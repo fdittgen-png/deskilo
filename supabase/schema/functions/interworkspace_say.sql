@@ -15,7 +15,7 @@ begin
   insert into public.interworkspace_changes (workspace_id, order_id, side, number, kind, payload, digest, reason, made_by, request_id)
   values (case p_side when 'seller' then p_order.workspace_id else p_order.buyer_workspace_id end, p_order.id, p_side,
     (select coalesce(max(c.number), 0) + 1 from public.interworkspace_changes c where c.order_id = p_order.id and c.side = p_side),
-    p_kind, v_payload, encode(sha256(convert_to(v_payload::text, 'UTF8')), 'hex'), left(btrim(coalesce(p_reason, '')), 500), p_by, p_request_id)
+    p_kind, v_payload, encode(sha256(convert_to(v_payload::text, 'UTF8')), 'hex'), btrim(coalesce(p_reason, '')), p_by, p_request_id)
   returning * into v_change;
   return v_change;
 end;

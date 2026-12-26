@@ -29,6 +29,9 @@ begin
   elsif s.state = 'unstated' then
     state := 'diverged';
     reason := 'price';
+  elsif s.state <> 'draft' and s.terms ->> 'currency' is distinct from b.terms ->> 'currency' then
+    state := 'diverged';
+    reason := 'currency';
   elsif s.state <> 'draft' and not public.interworkspace_agree(p_order, s.terms, b.terms) then
     state := 'diverged';
     reason := 'terms';

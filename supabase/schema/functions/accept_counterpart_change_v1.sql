@@ -10,7 +10,8 @@ declare
   v_got record;
   c public.interworkspace_changes;
 begin
-  perform public.interworkspace_person(p_request_id);
+  perform public.interworkspace_request(p_request_id);
+  perform public.interworkspace_writer(p_workspace_id);
   select * into v_got from public.interworkspace_asked(p_workspace_id, p_change_id, p_number);
   c := v_got.found_change;
   if c.state = 'applied' or c.answered_request_id = p_request_id

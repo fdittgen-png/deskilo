@@ -109,7 +109,7 @@ begin
                  where c.state = 'pending' and c.agreed_at is null and o.state = 'linked'
                    and (r.sells and o.workspace_id = me.workspace_id and c.side = 'buyer'
                         or r.buys and o.buyer_workspace_id = me.workspace_id and c.side = 'seller')
-                   and public.interworkspace_stands(o)) w
+                   and public.interworkspace_tells(o)) w
              where me.user_id = auth.uid() and me.status = 'active'
              group by 1) x;
   exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' then

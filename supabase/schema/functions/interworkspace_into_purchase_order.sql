@@ -21,7 +21,7 @@ begin
   detail := '{}';
   select * into v_order from public.purchase_orders o where o.id = p_order.purchase_order_id for update;
   refusal := case when v_order.id is null or v_order.state = 'cancelled' then 'cancelled' when v_order.state = 'received' then 'received'
-                  when v_order.closed_at is not null then 'closed' end;
+                  when v_order.closed_at is not null then 'closed' when v_order.currency is distinct from p_terms ->> 'currency' then 'currency' end;
   if refusal is not null then return; end if;
   begin
     perform public.purchase_order_no_send_in_flight(v_order.id);

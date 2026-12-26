@@ -21,8 +21,7 @@ begin
   end if;
   if old.state <> 'draft' and (
        new.supplier_id is distinct from old.supplier_id or new.currency is distinct from old.currency
-    or new.note is distinct from old.note
-    or new.expected_on is distinct from old.expected_on and not public.interworkspace_door(old.id)) then
+    or new.expected_on is distinct from old.expected_on and not public.interworkspace_door(old.id) or new.note is distinct from old.note) then
     raise exception 'only a draft purchase order is edited';
   end if;
   return new;

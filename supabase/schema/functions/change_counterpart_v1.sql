@@ -20,7 +20,8 @@ declare
   e jsonb;
   n int := 0;
 begin
-  perform public.interworkspace_person(p_request_id);
+  perform public.interworkspace_request(p_request_id);
+  perform public.interworkspace_writer(p_workspace_id);
   select * into v_own from public.interworkspace_own(p_workspace_id, p_id);
   o := v_own.found_order;
   if v_own.side <> 'buyer' then raise exception 'unknown order' using errcode = 'DKQ01'; end if;

@@ -29,6 +29,21 @@ enum _Reason {
   static _Reason of(String? detail) => values.firstWhere((r) => r.wire == detail, orElse: () => unknown);
 }
 
+/// What stands against a line, as the detail that names the line ends.
+enum _LineReason {
+  received('received'),
+  billed('billed'),
+  price('price');
+
+  const _LineReason(this.wire);
+
+  /// The reason in the server's word.
+  final String wire;
+
+  /// The reason a detail ends with, or [price].
+  static _LineReason of(String? word) => values.firstWhere((r) => r.wire == word, orElse: () => price);
+}
+
 /// The line named by the details `line_3_price`, `line_3_received` and `line_3_billed:F-77`, with the bill of the last.
 final _line = RegExp(r'^line_(\d+)_(price|received|billed)(?::(.*))?$', dotAll: true);
 
@@ -37,10 +52,10 @@ String? _lineWords(AppLocalizations l10n, String? details) {
   final match = _line.firstMatch(details ?? '');
   final line = match?.group(1);
   if (match == null || line == null) return null;
-  return switch (match.group(2)) {
-    'received' => l10n.linkedOrderRefusedLineReceived(line),
-    'billed' => l10n.linkedOrderRefusedLineBilled(line, match.group(3) ?? ''),
-    _ => l10n.linkedOrderRefusedLinePrice(line),
+  return switch (_LineReason.of(match.group(2))) {
+    _LineReason.received => l10n.linkedOrderRefusedLineReceived(line),
+    _LineReason.billed => l10n.linkedOrderRefusedLineBilled(line, match.group(3) ?? ''),
+    _LineReason.price => l10n.linkedOrderRefusedLinePrice(line),
   };
 }
 
