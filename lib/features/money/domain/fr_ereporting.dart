@@ -224,7 +224,7 @@ class FrEReport {
 }
 
 /// The e-reporting of [start]..[end] (both inclusive days) for a French
-/// seller, from the accounting view's [issued] invoices, [matches] and
+/// seller, from the accounting view's [invoices], [matches] and
 /// [instalments] — the arguments of [vatTaxPointLedger].
 ///
 /// [basis].onReceipts is whether the seller's VAT on services falls due on
@@ -234,7 +234,7 @@ class FrEReport {
 /// Every invoice is read by its one rule, without the day it froze for its
 /// goods ([_byOneRule]).
 FrEReport frEReport(
-  Iterable<Invoice> issued, {
+  Iterable<Invoice> invoices, {
   required DateTime start,
   required DateTime end,
   required TaxReferenceSet reference,
@@ -244,10 +244,10 @@ FrEReport frEReport(
   required EReportingBasis basis,
   String currency = 'EUR',
 }) {
-  final invoices = [for (final i in issued) _byOneRule(i)];
-  final byId = {for (final i in invoices) i.id: i};
+  final issued = invoices.map(_byOneRule).toList();
+  final byId = {for (final i in issued) i.id: i};
   final sorted = sortFrInvoices(
-    invoices,
+    issued,
     basis.homeCountry,
     _PeriodReach(
       start: start,
@@ -260,19 +260,11 @@ FrEReport frEReport(
     onReceipts: basis.onReceipts,
   );
   FrBuyerKind? kindOf(String id) => sorted.classes[id];
-  final unresolved = sorted.unresolved;
   // #4163 -- goods-bearing documents report their frozen lines; the others
   // keep the tax-point ledger (and, on receipts, are the only ones owed
   // payment data: goods fall due on delivery).
   final plain = sorted.plain;
-  final sales = frSales(
-    sorted,
-    byId,
-    reference: reference,
-    dayOf: dayOf,
-    start: start,
-    end: end,
-  );
+  final sales = frSales(sorted, byId, reference: reference, dayOf: dayOf, start: start, end: end);
   final b2cSales = <(DateTime, String, double), FrTransaction>{};
   final intlSales = <FrTransaction>[];
   for (final a in sales) {
@@ -321,7 +313,7 @@ FrEReport frEReport(
       : (b2c: <FrPayment>[], international: <FrPayment>[]);
 
   return FrEReport(
-    unresolved: unresolved,
+    unresolved: sorted.unresolved,
     start: start,
     end: end,
     currency: currency,
