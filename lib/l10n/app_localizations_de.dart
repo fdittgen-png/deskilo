@@ -8297,7 +8297,7 @@ class AppLocalizationsDe extends AppLocalizations {
       issued,
       locale: localeName,
       other: '$issued Rechnungen ausgestellt',
-      one: '1 Rechnung ausgestellt',
+      one: '$issued Rechnung ausgestellt',
       zero: 'keine Rechnung ausgestellt',
     );
     return 'Letzter Lauf am $day: $_temp0';
@@ -8309,7 +8309,7 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count nicht ausgestellt',
-      one: '1 nicht ausgestellt',
+      one: '$count nicht ausgestellt',
     );
     return '$_temp0';
   }
@@ -30125,7 +30125,7 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count Rechnungen wurden nicht von selbst ausgestellt',
-      one: '1 Rechnung wurde nicht von selbst ausgestellt',
+      one: '$count Rechnung wurde nicht von selbst ausgestellt',
     );
     return '$_temp0';
   }

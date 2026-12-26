@@ -62,7 +62,7 @@ class NotIssued {
   });
 
   /// Reads one row of the server's answer.
-  factory NotIssued.fromJson(Map<String, dynamic> json) {
+  factory NotIssued.fromJson(Map<String, Object?> json) {
     final r = JsonReader(json, context: 'billing_run_overview.row');
     return NotIssued(
       memberId: r.stringOrNull('member_id'),
@@ -107,10 +107,10 @@ class BillingRunOverview {
   });
 
   /// Reads the server's answer.
-  factory BillingRunOverview.fromJson(Map<String, dynamic> json) {
+  factory BillingRunOverview.fromJson(Map<String, Object?> json) {
     final r = JsonReader(json, context: 'billing_run_overview');
     List<NotIssued> rows(String key) => [
-      for (final row in r.listOrAbsent(key)) NotIssued.fromJson((row! as Map).cast<String, dynamic>()),
+      for (final row in r.listOrAbsent(key)) NotIssued.fromJson((row! as Map).cast<String, Object?>()),
     ];
     final run = r.objectOrNull('last_run');
     return BillingRunOverview(

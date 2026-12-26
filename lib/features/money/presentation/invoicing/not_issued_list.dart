@@ -23,13 +23,12 @@ import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../core/ui/scoped_messenger.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/issue_invoice.dart';
 import '../../domain/billing_rules.dart';
-import '../../domain/billing_run_overview.dart';
 import '../../providers/billing_invoice_sweep.dart';
 import '../../providers/billing_run_overview_providers.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/money_workspace_seam.dart';
 import '../issue_judgement.dart';
 import '../widgets/invoice_issue_runner.dart';
 import 'invoice_month_parts.dart';
@@ -58,7 +57,7 @@ NotIssuedStep notIssuedStepOf(NotIssued row, {required bool mayFixBusiness}) {
 }
 
 /// Why [row] was not made, in words: the missing details named as the issue form names them.
-String notIssuedReasonWords(AppLocalizations l, NotIssued row) => switch (row.reason) {
+String _reasonWords(AppLocalizations l, NotIssued row) => switch (row.reason) {
   NotIssuedReason.approvalRequired => l.notIssuedApproval,
   NotIssuedReason.issuingClosed => l.notIssuedClosed,
   NotIssuedReason.vatNumberUnverified => l.notIssuedVat,
@@ -71,7 +70,7 @@ String notIssuedReasonWords(AppLocalizations l, NotIssued row) => switch (row.re
 };
 
 /// What [row] is, in words.
-String notIssuedKindWords(AppLocalizations l, NotIssued row) => switch (row.kind) {
+String _kindWords(AppLocalizations l, NotIssued row) => switch (row.kind) {
   NotIssuedKind.subscription => l.notIssuedKindSubscription,
   NotIssuedKind.usage => l.notIssuedKindUsage,
   NotIssuedKind.studioSubscription => l.notIssuedKindStudio,
@@ -80,6 +79,31 @@ String notIssuedKindWords(AppLocalizations l, NotIssued row) => switch (row.kind
   NotIssuedKind.invoiceRun => l.notIssuedKindRun,
   NotIssuedKind.unknown => l.notIssuedKindOther,
 };
+
+/// The question before one invoice is issued by hand: true when the person says yes.
+@visibleForTesting
+class NotIssuedConfirm extends StatelessWidget {
+  const NotIssuedConfirm({super.key, required this.question});
+
+  final String question;
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    content: Text(question),
+    actions: [
+      TextButton(
+        key: const ValueKey('not-issued-cancel'),
+        onPressed: () => Navigator.of(context).pop(false),
+        child: Text(context.l10n.commonCancel),
+      ),
+      FilledButton(
+        key: const ValueKey('not-issued-confirm'),
+        onPressed: () => Navigator.of(context).pop(true),
+        child: Text(context.l10n.notIssuedIssue),
+      ),
+    ],
+  );
+}
 
 /// Opens the list over the page, with its own messenger so that what it says is said there.
 Future<void> showNotIssued(BuildContext context) => showAppDialog<void>(
@@ -135,7 +159,7 @@ class _NotIssuedListState extends ConsumerState<NotIssuedList> {
       }
     } on Object catch (e, st) {
       TraceLogger.instance.error('money', 'step of a not issued invoice failed', error: e, stackTrace: st);
-      if (mounted) AppSnack.error(context, context.l10n.workspaceGenericError);
+      if (mounted) AppSnack.error(context, context.l10n.invoiceMonthNotIssued);
     } finally {
       if (mounted) {
         readRunsAgain(ref);
@@ -172,28 +196,15 @@ class _NotIssuedListState extends ConsumerState<NotIssuedList> {
   /// Asks once, then issues [row] as by hand: held for approval where the business asks for one.
   Future<void> _issue(NotIssued row) async {
     final l = context.l10n;
-    final workspace = ref.read(currentWorkspaceProvider).settled;
     final kind = _invoiceKind(row);
-    if (workspace == null || kind == null) return;
+    if (kind == null) return;
     final yes = await showAppDialog<bool>(
       context: context,
-      builder: (dialog) => AlertDialog(
-        content: Text(l.notIssuedConfirm(_month(row), row.name)),
-        actions: [
-          TextButton(
-            key: const ValueKey('not-issued-cancel'),
-            onPressed: () => Navigator.of(dialog).pop(false),
-            child: Text(l.commonCancel),
-          ),
-          FilledButton(
-            key: const ValueKey('not-issued-confirm'),
-            onPressed: () => Navigator.of(dialog).pop(true),
-            child: Text(l.notIssuedIssue),
-          ),
-        ],
-      ),
+      builder: (_) => NotIssuedConfirm(question: l.notIssuedConfirm(_month(row), row.name)),
     );
     if (yes != true || !mounted) return;
+    final workspace = ref.read(currentWorkspaceProvider).settled;
+    if (workspace == null) return;
     await runInvoiceIssue(
       context,
       InvoiceIssuance(
@@ -260,7 +271,7 @@ class _NotIssuedListState extends ConsumerState<NotIssuedList> {
   Widget _row(AppLocalizations l, NotIssued row) {
     final mayFix = ref.watch(mayChangeLegalIdentityProvider);
     final step = _ready.contains(row.id) ? NotIssuedStep.issue : notIssuedStepOf(row, mayFixBusiness: mayFix);
-    final what = l.dotPair(notIssuedKindWords(l, row), _month(row));
+    final what = l.dotPair(_kindWords(l, row), _month(row));
     final askOwner = row.reason == NotIssuedReason.businessDetailsMissing && !mayFix;
     return Padding(
       key: ValueKey('not-issued-${row.id}'),
@@ -270,7 +281,7 @@ class _NotIssuedListState extends ConsumerState<NotIssuedList> {
         children: [
           Text(row.name.isEmpty ? what : row.name, style: Theme.of(context).textTheme.titleSmall),
           if (row.name.isNotEmpty) Text(what),
-          Text(notIssuedReasonWords(l, row)),
+          Text(_reasonWords(l, row)),
           if (askOwner) Text(l.sellerFactsOwner),
           FilledButton.tonal(
             key: ValueKey('not-issued-step-${row.id}'),

@@ -8212,7 +8212,7 @@ class AppLocalizationsEn extends AppLocalizations {
       issued,
       locale: localeName,
       other: '$issued invoices issued',
-      one: '1 invoice issued',
+      one: '$issued invoice issued',
       zero: 'no invoice issued',
     );
     return 'Last run on $day: $_temp0';
@@ -8224,7 +8224,7 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count not issued',
-      one: '1 not issued',
+      one: '$count not issued',
     );
     return '$_temp0';
   }
@@ -29809,7 +29809,7 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count invoices were not issued by themselves',
-      one: '1 invoice was not issued by itself',
+      one: '$count invoice was not issued by itself',
     );
     return '$_temp0';
   }

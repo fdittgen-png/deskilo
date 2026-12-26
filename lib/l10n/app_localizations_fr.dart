@@ -8304,7 +8304,7 @@ class AppLocalizationsFr extends AppLocalizations {
       issued,
       locale: localeName,
       other: '$issued factures émises',
-      one: '1 facture émise',
+      one: '$issued facture émise',
       zero: 'aucune facture émise',
     );
     return 'Dernier passage le $day : $_temp0';
@@ -8316,7 +8316,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count non émises',
-      one: '1 non émise',
+      one: '$count non émise',
     );
     return '$_temp0';
   }
@@ -30138,7 +30138,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count factures n’ont pas été émises d’elles-mêmes',
-      one: '1 facture n’a pas été émise d’elle-même',
+      one: '$count facture n’a pas été émise d’elle-même',
     );
     return '$_temp0';
   }

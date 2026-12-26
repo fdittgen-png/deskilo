@@ -9,7 +9,6 @@ import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
 import 'package:deskilo/features/money/application/receivables_answers.dart';
 import 'package:deskilo/features/money/domain/billing_rules.dart';
-import 'package:deskilo/features/money/domain/billing_run_overview.dart';
 import 'package:deskilo/features/money/presentation/invoicing/not_issued_list.dart';
 import 'package:deskilo/features/money/providers/billing_run_overview_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
@@ -123,6 +122,19 @@ void main() {
     expect(find.textContaining("The customer's postal address"), findsOneWidget);
     expect(find.text('Open customer'), findsOneWidget);
     expect(find.byType(FilledButton), findsOneWidget);
+  });
+
+  testWidgets('issuing asks first; leaving the question issues nothing and keeps the row', (tester) async {
+    final row = NotIssued.fromJson(_json('usage', 'server_fault', detail: ['fault']));
+    await _show(tester, (_) => BillingRunOverview(notIssued: [row]));
+    await tester.pump();
+    await tester.tap(find.byKey(ValueKey('not-issued-step-${row.id}')));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byType(NotIssuedConfirm), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('not-issued-cancel')));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byKey(const ValueKey('not-issued-confirm')), findsNothing);
+    expect(find.text('Ada'), findsOneWidget);
   });
 
   testWidgets('a failed read is said and read again on request; empty says so', (tester) async {

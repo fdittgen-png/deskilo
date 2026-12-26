@@ -1,5 +1,5 @@
 {
-  "invoicingTodoNotIssued": "{count, plural, one{1 Rechnung wurde nicht von selbst ausgestellt} other{{count} Rechnungen wurden nicht von selbst ausgestellt}}",
+  "invoicingTodoNotIssued": "{count, plural, one{{count} Rechnung wurde nicht von selbst ausgestellt} other{{count} Rechnungen wurden nicht von selbst ausgestellt}}",
   "notIssuedShow": "Gründe anzeigen",
   "notIssuedTitle": "Nicht von selbst ausgestellt",
   "notIssuedExpenses": "Nicht eingetragene geplante Ausgaben",
@@ -27,8 +27,8 @@
   "notIssuedPlanned": "Geplante Ausgaben öffnen",
   "notIssuedAgain": "Erneut starten",
   "notIssuedConfirm": "Rechnung für {name}, {month}, ausstellen?",
-  "billingLastRun": "Letzter Lauf am {day}: {issued, plural, =0{keine Rechnung ausgestellt} one{1 Rechnung ausgestellt} other{{issued} Rechnungen ausgestellt}}",
-  "billingLastRunMissed": "{count, plural, one{1 nicht ausgestellt} other{{count} nicht ausgestellt}}",
+  "billingLastRun": "Letzter Lauf am {day}: {issued, plural, =0{keine Rechnung ausgestellt} one{{issued} Rechnung ausgestellt} other{{issued} Rechnungen ausgestellt}}",
+  "billingLastRunMissed": "{count, plural, one{{count} nicht ausgestellt} other{{count} nicht ausgestellt}}",
   "billingNoRunYet": "Der Lauf hat noch nicht stattgefunden.",
   "billingFirstOfMonth": "Am Ersten des Monats"
 }

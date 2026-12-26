@@ -4326,8 +4326,8 @@
   "billingCustomersUnavailable": "Les clients facturés ne sont pas encore disponibles sur cette installation. Rien n'a été modifié.",
   "billingFeeBands": "Paliers tarifaires",
   "billingFirstOfMonth": "Le premier du mois",
-  "billingLastRun": "Dernier passage le {day} : {issued, plural, =0{aucune facture émise} one{1 facture émise} other{{issued} factures émises}}",
-  "billingLastRunMissed": "{count, plural, one{1 non émise} other{{count} non émises}}",
+  "billingLastRun": "Dernier passage le {day} : {issued, plural, =0{aucune facture émise} one{{issued} facture émise} other{{issued} factures émises}}",
+  "billingLastRunMissed": "{count, plural, one{{count} non émise} other{{count} non émises}}",
   "billingLevelKind": "Type",
   "billingLevelListed": "Ce niveau figure déjà dans la liste.",
   "billingLevelNotOffered": "Non proposé",
@@ -16153,7 +16153,7 @@
       }
     }
   },
-  "invoicingTodoNotIssued": "{count, plural, one{1 facture n’a pas été émise d’elle-même} other{{count} factures n’ont pas été émises d’elles-mêmes}}",
+  "invoicingTodoNotIssued": "{count, plural, one{{count} facture n’a pas été émise d’elle-même} other{{count} factures n’ont pas été émises d’elles-mêmes}}",
   "invoicingTodoRefunds": "Rembourser les avoirs",
   "@invoicingTodoRefunds": {
     "description": "#3587 To do: credit notes owed"

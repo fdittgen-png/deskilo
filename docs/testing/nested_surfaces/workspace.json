@@ -38,7 +38,6 @@
     "lib/features/workspace/presentation/widgets/cost_allocation_rule_form.dart::showAppDatePicker>inline": 1,
     "lib/features/workspace/presentation/widgets/environment_tile.dart::showAppDialog>inline": 1,
     "lib/features/workspace/presentation/widgets/feature_opt_in_dialog.dart::showAppDialog>inline": 1,
-    "lib/features/workspace/presentation/widgets/feature_switch_flow.dart::showAppDialog>inline": 1,
     "lib/features/workspace/presentation/widgets/group_info_sheet.dart::showAppDialog>inline": 2,
     "lib/features/workspace/presentation/widgets/holiday_import_sheet.dart::showAppSheet>_HolidayImportSheet": 1,
     "lib/features/workspace/presentation/widgets/instance_owner_tile.dart::showAppDialog>inline": 1,
