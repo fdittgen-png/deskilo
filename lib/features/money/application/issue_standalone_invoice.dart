@@ -111,6 +111,6 @@ List<String> standaloneRefusalKeys(Object error) {
   final component = namedComponentOf(error);
   return [
     for (final key in details.split(','))
-      component != null && standaloneLineMissing(key) != null ? '$key:$component' : key,
+      if (component != null && standaloneLineMissing(key) != null) '$key:$component' else key,
   ];
 }

@@ -10,7 +10,6 @@ import 'package:deskilo/features/money/application/issue_standalone_invoice.dart
 import 'package:deskilo/features/money/presentation/standalone/standalone_missing_text.dart';
 import 'package:deskilo/features/money/presentation/till_text.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
-import 'package:deskilo/features/stock/domain/stock_refusal.dart';
 import 'package:deskilo/features/stock/presentation/stock_config_text.dart';
 import 'package:deskilo/features/stock/presentation/stock_refusal_words.dart';
 import 'package:deskilo/l10n/app_localizations_de.dart';
