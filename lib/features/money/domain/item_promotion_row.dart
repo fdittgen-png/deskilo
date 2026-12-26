@@ -2,15 +2,21 @@
 //
 // #4681 -- an item's promotion as its row holds it (`services.promo_price_cents`, `promo_from`, `promo_until`, 1096): the
 // dates are business dates, written as days; a promotion without a price writes none.
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader, isoDay;
 
-import '../domain/item_promotion.dart';
+import '../../../core/failure/item_column.dart';
+import 'item_promotion.dart';
 
 /// The promotion [row] holds; [ItemPromotion.none] when it has no price.
 ItemPromotion itemPromotionFromRow(Map<String, Object?> row) {
-  final price = row['promo_price_cents'];
-  if (price is! num) return ItemPromotion.none;
-  return ItemPromotion(priceCents: price.toInt(), from: _day(row['promo_from']), until: _day(row['promo_until']));
+  final r = JsonReader.of(row, context: 'services');
+  final price = r.intOrNull('promo_price_cents');
+  if (price == null) return ItemPromotion.none;
+  return ItemPromotion(
+    priceCents: price,
+    from: _day(r.stringOrNull(ItemColumn.promoFrom)),
+    until: _day(r.stringOrNull(ItemColumn.promoUntil)),
+  );
 }
 
 /// The columns [promotion] is written as.

@@ -98,7 +98,7 @@ Future<_Page> _pump(
       details: const ServiceDetails(durationMinutes: 60),
     );
     await money.commercialTerms.updateService(
-      made.id,
+      made,
       const ServiceChange(session: ServiceSessionFacts(offeredAs: ServiceOffer.klass, usualCapacity: 12)),
     );
     return made.id;

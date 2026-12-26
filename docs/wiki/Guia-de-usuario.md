@@ -646,7 +646,9 @@ La guía de configuración lleva su empresa a su primer objetivo: la primera fac
 3. El siguiente paso está en una tarjeta. Toque **Continuar**, rellene la página y guarde.
 4. Donde la tarjeta muestra **Valores habituales**, la aplicación ha elegido lo que toma la mayoría de las empresas de su tipo. Toque **Conservar** para aceptar o **Cambiar** para poner los suyos.
 5. Haga el otro paso del objetivo. La línea dice ahora «1 de 2 hechos».
-6. Cuando la tarjeta diga **Todo está listo**, toque su botón: abre una factura nueva, el calendario, el plano o las cuotas.
+6. Cuando la tarjeta diga **Ya puede recibir su primera reserva.** o lo mismo sobre su factura o su cuota, toque su botón: abre una factura nueva, el calendario, el plano o las cuotas.
+
+La guía dice también si esa primera reserva o factura es realmente posible. Una frase como **Ya puede recibir su primera reserva.** significa que DesKilo acaba de comprobarlo. Si no, la guía nombra lo único que falta, por ejemplo **Todas las clases están completas.**, con el botón a la página donde lo resuelve. **No se pudo comprobar** significa que nadie lo sabe por ahora, así que no es un sí: toque **Reintentar**. La misma frase está en el resumen y en **Revisar y abrir**.
 
 *El primer objetivo de cada tipo de negocio*
 
@@ -4511,7 +4513,8 @@ Quiere decir qué es un artículo, cuánto cuesta y si lo vende, lo compra o amb
 
 - **Más** muestra la **Descripción** y la **Unidad de venta**, que sigue a la unidad hasta que usted elija otra. En un artículo existente, **Categoría, promoción y página pública** abre el resto encima del formulario: lo que ha escrito se queda y se guarda con el formulario.
 - **Si solo se guardó una parte**, el formulario sigue abierto e indica qué está guardado, qué no y por qué. Guarde de nuevo: solo se envía el resto.
-- **Si otra persona cambió el artículo mientras tanto**, el formulario indica lo que está guardado ahora. Un campo que usted no ha tocado toma el valor nuevo. Compruebe los campos y guarde de nuevo.
+- **Si otra persona cambió mientras tanto la unidad, el código de barras o un interruptor**, el formulario indica lo que está guardado ahora. Un campo que usted no ha tocado toma el valor nuevo. Compruebe los campos y guarde de nuevo.
+- **Si otra persona cambió mientras tanto el nombre, el precio, el tipo de IVA o la descripción**, no se sobrescribe nada. El formulario sigue abierto e indica debajo del campo lo que está guardado ahora y lo que usted vio. **Tomar 4,80 €** pone el valor guardado en el campo, y usted guarda como siempre. **Conservar lo mío** guarda lo que ha escrito; el formulario se guarda solo en cuanto no queda abierta ninguna pregunta de este tipo. Hasta entonces no se guarda nada más del formulario; solo un artículo que retira de la venta queda retirado enseguida.
 - **Si no se pueden leer los tipos de IVA o las ubicaciones**, el formulario lo dice y ofrece **Reintentar**.
 - **Quién puede cambiar qué.** El nombre, el precio, el tipo y la descripción requieren el derecho a gestionar los servicios; lo demás, el derecho a gestionar las existencias. Lo que usted no puede cambiar aparece en gris, con el derecho que hace falta.
 
@@ -7783,6 +7786,7 @@ Vende algo que no es un puesto: una taquilla, impresión, café. Lo da de alta u
 **Conviene saber**
 
 - Un servicio nunca se elimina, solo se desactiva, porque hay facturas que lo mencionan.
+- Si otra persona cambió el mismo campo de un servicio mientras usted lo tenía abierto, no se sobrescribe nada: el formulario indica debajo del campo lo que está guardado ahora y lo que usted vio, y usted toma ese valor o conserva el suyo.
 - Un servicio que procede de un stock muestra cuántas unidades quedan, o **Agotado**.
 - Para registrar uno a un miembro, use **Añadir un servicio** en su ficha. Elija el servicio y la cantidad; el botón nombra el importe. El mes es el actual; **Otro mes** permite volver atrás.
 - **Mostrar en nuestra página pública**: la página pública, su ficha en Descubrir y la búsqueda por servicio recogen los 12 primeros servicios públicos, en el orden de la lista de servicios (categoría y luego nombre). La lista indica cuántos servicios son públicos y señala los que la página no muestra.

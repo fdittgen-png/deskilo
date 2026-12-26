@@ -164,6 +164,8 @@ class ServiceChange {
     this.details,
     this.session,
     this.promotion,
+    this.told = const {},
+    this.left = const {},
   });
 
   final String? name;
@@ -180,6 +182,13 @@ class ServiceChange {
 
   /// #4681 -- its promotion; [ItemPromotion.none] removes it, null leaves it as it is.
   final ItemPromotion? promotion;
+
+  /// By column, the values somebody else stored since the form was opened and the person was told of: these count as
+  /// what they saw.
+  final Map<String, Object?> told;
+
+  /// The columns that stay as they are stored whatever the rest of this says: the person took somebody else's value.
+  final Set<String> left;
 }
 
 /// #3552 — services grouped by their category, categories in alphabetical

@@ -6531,7 +6531,7 @@ routine public.mcp_op_set_payment_instructions(c mcp_call_context, p_args jsonb)
 routine public.mcp_op_set_workspace_basics(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:4eec85af0fed
 routine public.mcp_op_update_reservation(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:bff39598b3aa
 routine public.mcp_op_withdraw_join_request(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:fe5f07b0325b
-routine public.mcp_operation_catalogue() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:8177a0fa7359
+routine public.mcp_operation_catalogue() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:d0507d979a64
 routine public.mcp_operator_decider() -> jsonb | function | definer | stable | exec:service_role | body:711177ce7de3
 routine public.mcp_optional_field_names() -> text[] | function | invoker | immutable | exec:service_role | body:223bd5dd519c
 routine public.mcp_outcome(p_status text, p_data jsonb, p_code text) -> jsonb | function | invoker | immutable | exec:service_role | body:94cac01e58f4
@@ -7387,6 +7387,7 @@ routine public.save_purchase_draft_v1(p_workspace_id uuid, p_request_id uuid, p_
 routine public.save_purchase_order_mail_settings_v1(p_workspace_id uuid, p_sender_email text, p_sender_name text, p_api_key text, p_revision integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:db57f3672cba
 routine public.save_purchase_order_v1(p_workspace_id uuid, p_request_id uuid, p_expected_revision integer, p_payload jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:29969fb1ef43
 routine public.save_room_rental_v1(p_workspace_id uuid, p_office_id uuid, p_supplier_id uuid, p_available_from date, p_available_until date, p_cost_kind text, p_cost_cents bigint, p_period text, p_status text, p_document_id uuid, p_revision integer, p_audience_all boolean, p_open_to_customers boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d91f677f42df
+routine public.save_service_v1(p_workspace_id uuid, p_service_id uuid, p_request_id uuid, p_seen jsonb, p_changes jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:62d8c925e515
 routine public.save_setup_journey(p_workspace_id uuid, p_answers jsonb, p_levels jsonb, p_expected_version integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a1d7a4b075f0
 routine public.save_setup_journey_v2(p_workspace_id uuid, p_answers jsonb, p_levels jsonb, p_expected_version integer, p_request_id uuid, p_answer_sources jsonb, p_level_sources jsonb, p_undecided text[], p_catalogue_version integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6d81c9ef3d8b
 routine public.save_setup_step_draft(p_workspace_id uuid, p_step text, p_payload jsonb, p_expected_version integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:fdb127d50874
@@ -7445,6 +7446,7 @@ routine public.service_fulfilment_source(p_workspace uuid, p_kind text, p_id uui
 routine public.service_fulfilment_v1(p_workspace_id uuid, p_fulfilment_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:aeee36fa6c8f
 routine public.service_fulfilments_readable(p_workspace uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:5bd6602ab4ad
 routine public.service_fulfilments_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e46019f2545e
+routine public.service_saved_columns() -> text[] | function | invoker | immutable | exec:service_role | body:64258ce10559
 routine public.services_category_rules() -> trigger | function | definer | volatile | exec:service_role | body:cc7190b133aa
 routine public.services_group_overrides() -> trigger | function | invoker | volatile | exec:service_role | body:b413ec22ffa6
 routine public.services_keep_stock_history() -> trigger | function | invoker | volatile | exec:service_role | body:3fff17b7b78e
@@ -7452,6 +7454,7 @@ routine public.services_stock_ledger_after() -> trigger | function | definer | v
 routine public.services_stock_ledger_before() -> trigger | function | definer | volatile | exec:service_role | body:e64d5a57f1b8
 routine public.services_tax_guard() -> trigger | function | definer | volatile | exec:service_role | body:893d3579e57c
 routine public.services_units_known() -> trigger | function | definer | volatile | exec:service_role | body:1562e2ce330e
+routine public.services_value_changes() -> trigger | function | definer | volatile | exec:service_role | body:40570ec0481e
 routine public.session_appointment_times(p_workspace_id uuid, p_service_id uuid) -> TABLE(duration_minutes integer, buffer_before integer, buffer_after integer, step integer) | function | definer | stable | exec:service_role | body:bc92762fa9d8
 routine public.session_attendance_close_tick() -> integer | function | definer | volatile | exec:service_role | body:d347fae5ff20
 routine public.session_book_core(p_workspace_id uuid, p_session_id uuid, p_member_id uuid, p_may_wait boolean, p_at_door boolean, p_hold_until timestamp with time zone, p_may_owe boolean) -> session_bookings | function | definer | volatile | exec:service_role | body:53c279be80c8
@@ -7919,9 +7922,19 @@ routine public.setup_basics_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | f
 routine public.setup_closure_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:29a10771479f
 routine public.setup_current_additions(p_flags jsonb, p_country text) -> jsonb | function | invoker | stable | exec:service_role | body:a3c7c251c7ed
 routine public.setup_current_levels(p_flags jsonb, p_country text) -> jsonb | function | invoker | stable | exec:service_role | body:d35de9383c8c
-routine public.setup_first_goal(p_workspace_id uuid, p_steps jsonb) -> jsonb | function | definer | stable | exec:service_role | body:339c6c9bbbfb
-routine public.setup_goal_next_step(p_status jsonb) -> text | function | invoker | stable | exec:service_role | body:484924221b2b
+routine public.setup_first_goal(p_workspace_id uuid, p_steps jsonb) -> jsonb | function | definer | stable | exec:service_role | body:66ba0b74a70a
+routine public.setup_goal_appointment_missing(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:02bbc3983b1c
+routine public.setup_goal_class_missing(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:bb90ec1368cc
+routine public.setup_goal_customer_missing(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:6c8d366d5716
+routine public.setup_goal_fee_missing(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:da3a8b82f462
+routine public.setup_goal_invoice_missing(p_workspace_id uuid, p_member_id uuid) -> text | function | definer | stable | exec:service_role | body:8defcb64d1f2
+routine public.setup_goal_missing_steps() -> jsonb | function | invoker | immutable | exec:service_role | body:eef13fc067af
+routine public.setup_goal_next_step(p_status jsonb) -> text | function | invoker | stable | exec:service_role | body:ee47df0728d5
+routine public.setup_goal_place_free(p_workspace_id uuid, p_slot integer, p_from timestamp with time zone, p_to timestamp with time zone) -> boolean | function | definer | stable | exec:service_role | body:29c2f03a6d77
+routine public.setup_goal_place_missing(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:14c1cf403c7d
 routine public.setup_goal_reached(p_workspace_id uuid, p_goal text, p_steps jsonb) -> boolean | function | definer | stable | exec:service_role | body:5a41e1ca830b
+routine public.setup_goal_ready(p_workspace_id uuid, p_goal text) -> jsonb | function | definer | stable | exec:service_role | body:d662a742bcd7
+routine public.setup_goal_ready_v1(p_workspace_id uuid, p_goal text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:8f42b9528c9c
 routine public.setup_goal_table() -> jsonb | function | invoker | immutable | exec:service_role | body:1574d6b982ac
 routine public.setup_hours_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:4f359045c81a
 routine public.setup_invitation_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:5852379a5e56
@@ -9215,6 +9228,7 @@ trigger services.services_stock_ledger_before CREATE TRIGGER services_stock_ledg
 trigger services.services_tax_guard CREATE TRIGGER services_tax_guard BEFORE INSERT OR UPDATE ON public.services FOR EACH ROW EXECUTE FUNCTION services_tax_guard()
 trigger services.services_till_category_known CREATE TRIGGER services_till_category_known BEFORE INSERT OR UPDATE OF till_category ON public.services FOR EACH ROW EXECUTE FUNCTION till_category_known()
 trigger services.services_units_known CREATE TRIGGER services_units_known BEFORE INSERT OR UPDATE OF inventory_unit, default_sale_unit, default_purchase_unit, default_receive_unit, workspace_id ON public.services FOR EACH ROW EXECUTE FUNCTION services_units_known()
+trigger services.services_value_changes CREATE TRIGGER services_value_changes BEFORE INSERT OR UPDATE ON public.services FOR EACH ROW EXECUTE FUNCTION services_value_changes()
 trigger services.sessions_follow_service_price CREATE TRIGGER sessions_follow_service_price AFTER UPDATE ON public.services FOR EACH ROW WHEN ((old.price_cents IS DISTINCT FROM new.price_cents)) EXECUTE FUNCTION sessions_follow_service_price()
 trigger services.stock_home_check CREATE TRIGGER stock_home_check BEFORE INSERT OR UPDATE OF home_location_id ON public.services FOR EACH ROW EXECUTE FUNCTION stock_home_check()
 trigger services.vat_rate_in_business CREATE TRIGGER vat_rate_in_business BEFORE INSERT OR UPDATE OF vat_rate_id, workspace_id ON public.services FOR EACH ROW EXECUTE FUNCTION vat_rate_in_business('vat_rate_id', 'workspace_id')

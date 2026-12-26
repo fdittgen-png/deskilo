@@ -79,7 +79,7 @@ Future<(_Refusing, ({String course, String yoga}))> _pump(
       details: const ServiceDetails(durationMinutes: 60),
     );
     await money.commercialTerms.updateService(
-      made.id,
+      made,
       ServiceChange(
         session: ServiceSessionFacts(offeredAs: offer, usualCapacity: 8),
       ),

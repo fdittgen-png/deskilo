@@ -123,21 +123,22 @@ String _path(WidgetTester tester) => _container(
   tester,
 ).read(routerProvider).routeInformationProvider.value.uri.path;
 
-/// Starts the app afresh over [space] and opens the setup guide the way an
-/// owner does: from the resume banner the Reserve screen shows, or once the
-/// first goal is [reached], which ends the banner, from the guide's address.
-Future<void> _reloadIntoGuide(WidgetTester tester, _Space space, {bool reached = false}) async {
+/// Starts the app afresh over [space] and opens the setup guide. Before that,
+/// the banner of the Reserve screen leads to the step [lacks], the piece the
+/// first goal still needs; without one the goal is reached and the banner gone.
+Future<void> _reloadIntoGuide(WidgetTester tester, _Space space, {String? lacks}) async {
   await tester.pumpWidget(const SizedBox());
   await tester.pumpWidget(space.app());
   await tester.pumpAndSettle();
   expect(_path(tester), '/reserve', reason: 'the space opens on a restart');
-  final open = find.byKey(const ValueKey('setup-resume-open'));
-  if (reached) {
-    expect(open, findsNothing);
-    _container(tester).read(routerProvider).go('/setup');
+  if (lacks == null) {
+    expect(find.byKey(const ValueKey('setup-resume-banner')), findsNothing);
   } else {
-    await tester.tap(open);
+    await tester.tap(find.byKey(const ValueKey('setup-goal-repair')));
+    await tester.pump();
+    expect(_path(tester), '/setup/step/$lacks');
   }
+  _container(tester).read(routerProvider).go('/setup');
   await tester.pumpAndSettle();
   expect(find.byKey(const ValueKey('setup-guide-list')), findsOneWidget);
 }
@@ -180,7 +181,7 @@ void main() {
     // The account's default space, which every later start opens (#89).
     await space.workspace.setDefaultWorkspaceId(id);
 
-    await _reloadIntoGuide(tester, space);
+    await _reloadIntoGuide(tester, space, lacks: 'places');
     _expectGoal(ahead: true);
     expect(await space.step('places'), SetupStepState.needsConfiguration);
     expect(
@@ -203,7 +204,7 @@ void main() {
 
     // 3. The resource is created; the app starts afresh over the same data.
     space.plan.seedSmallPlan(workspaceId: id);
-    await _reloadIntoGuide(tester, space);
+    await _reloadIntoGuide(tester, space, lacks: 'pricing');
     _expectGoal(ahead: true);
     expect(await space.step('places'), SetupStepState.ready);
     expect(await space.step('hours'), SetupStepState.ready);
@@ -242,7 +243,7 @@ void main() {
       contains('makeReservations'),
       reason: 'the screen persisted the right',
     );
-    await _reloadIntoGuide(tester, space);
+    await _reloadIntoGuide(tester, space, lacks: 'pricing');
     expect(await space.reached('bookable'), isTrue);
     expect(await space.step('member_rights'), SetupStepState.ready);
     expect(
@@ -286,7 +287,7 @@ void main() {
       day,
       reason: 'the slot the member picked',
     );
-    await _reloadIntoGuide(tester, space, reached: true);
+    await _reloadIntoGuide(tester, space);
     expect(await space.step('first_booking'), SetupStepState.ready);
     expect(await space.reached('bookable'), isTrue);
 

@@ -41,7 +41,8 @@ enum SetupGoal {
 
 /// The first goal of a business and how far it is from it.
 class SetupFirstGoal {
-  const SetupFirstGoal({required this.goal, required this.steps, required this.reached});
+  const SetupFirstGoal({required this.goal, required this.steps, required this.reached, SetupGoalAnswer? can})
+    : can = reached ? null : can;
 
   final SetupGoal goal;
 
@@ -51,8 +52,16 @@ class SetupFirstGoal {
   /// Whether it has happened: the invoice is issued, the class is booked.
   final bool reached;
 
+  /// Whether it can be done now; null once it has happened, and where nobody
+  /// says it: an older server, or the app's own table.
+  final SetupGoalAnswer? can;
+
   /// How many of [steps] a person has set.
   int get done => steps.where((s) => s.settled).length;
+
+  /// This goal with the [answer] to whether it can be done now.
+  SetupFirstGoal answered(SetupGoalAnswer answer) =>
+      SetupFirstGoal(goal: goal, steps: steps, reached: reached, can: answer);
 
   /// This goal with its steps as [among] has them; null when none is there.
   SetupFirstGoal? withStepsOf(List<SetupStepStatus> among) {
@@ -62,7 +71,7 @@ class SetupFirstGoal {
         for (final s in among)
           if (s.step == id) s,
     ];
-    return kept.isEmpty ? null : SetupFirstGoal(goal: goal, steps: kept, reached: reached);
+    return kept.isEmpty ? null : SetupFirstGoal(goal: goal, steps: kept, reached: reached, can: can);
   }
 }
 

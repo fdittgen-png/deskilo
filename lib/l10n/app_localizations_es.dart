@@ -37296,6 +37296,74 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String movedValueActive(String on) {
+    String _temp0 = intl.Intl.selectLogic(on, {
+      'yes': 'activo',
+      'other': 'inactivo',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String movedValueBy(String name, String date) {
+    return 'Modificado por $name el $date.';
+  }
+
+  @override
+  String get movedValueKeep => 'Conservar lo mío';
+
+  @override
+  String get movedValueNone => 'vacío';
+
+  @override
+  String movedValueSentence(String what, String now, String seen) {
+    return '$what ahora es $now; usted vio $seen.';
+  }
+
+  @override
+  String get movedValueStandardRate => 'el tipo general';
+
+  @override
+  String movedValueSwitch(String on) {
+    String _temp0 = intl.Intl.selectLogic(on, {
+      'yes': 'activado',
+      'other': 'desactivado',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String movedValueTake(String value) {
+    return 'Tomar $value';
+  }
+
+  @override
+  String get movedValueTakeText => 'Tomar el texto guardado';
+
+  @override
+  String movedValueWhat(String field, String label) {
+    String _temp0 = intl.Intl.selectLogic(field, {
+      'name': 'El nombre',
+      'price_cents': 'El precio',
+      'active': 'El artículo',
+      'vat_rate_id': 'El tipo de IVA',
+      'description': 'La descripción',
+      'duration_minutes': 'La duración en minutos',
+      'category_id': 'La categoría',
+      'other': '«$label»',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String movedValueWhen(String date) {
+    return 'Modificado el $date.';
+  }
+
+  @override
+  String get movedValuesTitle => 'Otra persona ha cambiado esto mientras tanto';
+
+  @override
   String get myBadgeTitle => 'Mi credencial';
 
   @override
@@ -59418,6 +59486,22 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get setupGoalCanAppointment => 'Ya puede recibir su primera cita.';
+
+  @override
+  String get setupGoalCanClass =>
+      'Ya puede recibir la primera reserva de una clase.';
+
+  @override
+  String get setupGoalCanFee => 'Ya puede cobrar la primera cuota de socio.';
+
+  @override
+  String get setupGoalCanInvoice => 'Ya puede hacer su primera factura.';
+
+  @override
+  String get setupGoalCanPlace => 'Ya puede recibir su primera reserva.';
+
+  @override
   String get setupGoalChange => 'Cambiar';
 
   @override
@@ -59431,6 +59515,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get setupGoalReady => 'Todo está listo';
+
+  @override
+  String get setupGoalUnchecked => 'No se pudo comprobar';
 
   @override
   String get setupGrowBooksAccrual => 'Los ingresos cuentan al facturarse.';
@@ -59794,6 +59881,58 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get setupKioskSaveFailed =>
       'No se ha podido configurar el quiosco. Inténtelo de nuevo.';
+
+  @override
+  String get setupLacksClass =>
+      'Todavía no hay ninguna clase que se pueda reservar.';
+
+  @override
+  String get setupLacksCustomer => 'Todavía no hay ningún cliente.';
+
+  @override
+  String get setupLacksFee => 'Ninguna membresía tiene cuota todavía.';
+
+  @override
+  String get setupLacksFreeTime =>
+      'No hay ningún hueco libre que se pueda reservar.';
+
+  @override
+  String get setupLacksHours => 'Todavía nadie tiene horario de trabajo.';
+
+  @override
+  String get setupLacksIdentity => 'Falta su dirección o su número de empresa.';
+
+  @override
+  String get setupLacksOpenDay =>
+      'No se puede reservar ningún día de apertura.';
+
+  @override
+  String get setupLacksPayingMember =>
+      'Todavía nadie tiene una membresía con cuota.';
+
+  @override
+  String get setupLacksPlace => 'No se puede reservar ningún puesto.';
+
+  @override
+  String get setupLacksPlaceInClass => 'Todas las clases están completas.';
+
+  @override
+  String get setupLacksPrice => 'Falta un precio.';
+
+  @override
+  String get setupLacksRoom => 'Falta una sala.';
+
+  @override
+  String get setupLacksService => 'Ningún servicio se ofrece con cita.';
+
+  @override
+  String get setupLacksTeacher => 'La próxima clase no tiene profesor.';
+
+  @override
+  String get setupLacksVat => 'La pregunta sobre el IVA sigue abierta.';
+
+  @override
+  String get setupLacksWhoOffers => 'Todavía nadie ofrece este servicio.';
 
   @override
   String get setupLaunchAnswers => 'Sus respuestas';

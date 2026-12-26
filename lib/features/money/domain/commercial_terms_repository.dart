@@ -7,6 +7,8 @@ import 'price_negotiation.dart';
 import 'service_item.dart';
 import 'subscription_levels.dart';
 
+export 'service_saved_values.dart';
+
 /// #2591 C4 — what the space sells and at which price: fee bands,
 /// subscription levels, the service catalogue, packages and a member's
 /// negotiated deal. The PURCHASE price a member pays for a package or a
@@ -50,10 +52,10 @@ abstract interface class CommercialTermsRepository {
     String? requestId,
   });
 
-  /// Owner-only: partial update of name, price, VAT rate and active flag.
-  /// Deactivate = `updateService(active: false)` — services are never
-  /// deleted (bill lines reference them).
-  Future<ServiceItem> updateService(String serviceId, ServiceChange change);
+  /// Saves what [change] makes different of [seen], the item as the person saw it, value by value; the rest stays as it is
+  /// stored, and with nothing different nothing is sent. A value somebody else changed in between is not overwritten: then
+  /// nothing is saved and [ServiceChangedMeanwhile] names it. An item is switched off, never deleted (bill lines name it).
+  Future<ServiceItem> updateService(ServiceItem seen, ServiceChange change);
 
   /// Owner-defined day packages (migration 0042). Members read the active
   /// ones (the buy sheet); owners pass [includeInactive] for the editor.

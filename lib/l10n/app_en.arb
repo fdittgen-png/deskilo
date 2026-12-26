@@ -49500,6 +49500,101 @@
       }
     }
   },
+  "movedValueActive": "{on, select, yes{active} other{not active}}",
+  "@movedValueActive": {
+    "description": "In movedValueSentence: whether the item is active.",
+    "placeholders": {
+      "on": {
+        "type": "String"
+      }
+    }
+  },
+  "movedValueBy": "Changed by {name} on {date}.",
+  "@movedValueBy": {
+    "description": "After movedValueSentence: who changed the value and when.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "movedValueKeep": "Keep mine",
+  "@movedValueKeep": {
+    "description": "Button: save what the person typed over the value stored now."
+  },
+  "movedValueNone": "empty",
+  "@movedValueNone": {
+    "description": "In movedValueSentence: no value."
+  },
+  "movedValueSentence": "{what} is {now} now, you saw {seen}.",
+  "@movedValueSentence": {
+    "description": "Note under a field: the value stored now and the one the form showed.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      },
+      "seen": {
+        "type": "String"
+      }
+    }
+  },
+  "movedValueStandardRate": "the standard rate",
+  "@movedValueStandardRate": {
+    "description": "In movedValueSentence: the business's standard VAT rate."
+  },
+  "movedValueSwitch": "{on, select, yes{on} other{off}}",
+  "@movedValueSwitch": {
+    "description": "In movedValueSentence: how a switch stands.",
+    "placeholders": {
+      "on": {
+        "type": "String"
+      }
+    }
+  },
+  "movedValueTake": "Take {value}",
+  "@movedValueTake": {
+    "description": "Button: put the value stored now into the field.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "movedValueTakeText": "Take the text stored now",
+  "@movedValueTakeText": {
+    "description": "Button: put the longer text stored now into the field."
+  },
+  "movedValueWhat": "{field, select, name{The name} price_cents{The price} active{The item} vat_rate_id{The VAT rate} description{The description} duration_minutes{The duration in minutes} category_id{The category} other{“{label}”}}",
+  "@movedValueWhat": {
+    "description": "What of an item somebody else changed, as the first words of movedValueSentence.",
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "movedValueWhen": "Changed on {date}.",
+  "@movedValueWhen": {
+    "description": "After movedValueSentence, when it is not known who changed it.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "movedValuesTitle": "Somebody else changed this in the meantime",
+  "@movedValuesTitle": {
+    "description": "Above the changed values that have no field in this form."
+  },
   "myBadgeTitle": "My badge",
   "@myBadgeTitle": {
     "description": "Shown as a title in my badge tile (workspace)."
@@ -77575,6 +77670,26 @@
       }
     }
   },
+  "setupGoalCanAppointment": "You can take your first appointment.",
+  "@setupGoalCanAppointment": {
+    "description": "Setup: the first appointment can be taken now."
+  },
+  "setupGoalCanClass": "You can take your first class booking.",
+  "@setupGoalCanClass": {
+    "description": "Setup: the first booking of a class can be taken now."
+  },
+  "setupGoalCanFee": "You can charge your first membership fee.",
+  "@setupGoalCanFee": {
+    "description": "Setup: the first membership fee can be charged now."
+  },
+  "setupGoalCanInvoice": "You can write your first invoice.",
+  "@setupGoalCanInvoice": {
+    "description": "Setup: the first invoice can be written now."
+  },
+  "setupGoalCanPlace": "You can take your first booking.",
+  "@setupGoalCanPlace": {
+    "description": "Setup: the first booking of a place can be taken now."
+  },
   "setupGoalChange": "Change",
   "@setupGoalChange": {
     "description": "#3076 — opens the screen where the space's levels, and so its goal, are chosen."
@@ -77594,6 +77709,10 @@
   "setupGoalReady": "Everything is ready",
   "@setupGoalReady": {
     "description": "Card of the setup guide once the steps before the first goal are done."
+  },
+  "setupGoalUnchecked": "Could not be checked",
+  "@setupGoalUnchecked": {
+    "description": "Setup: whether the first booking or invoice is possible is not known. Beside it stands Try again."
   },
   "setupGrowBooksAccrual": "Income counts when it is invoiced.",
   "@setupGrowBooksAccrual": {
@@ -78064,6 +78183,70 @@
   "setupKioskSaveFailed": "The kiosk could not be set up. Try again.",
   "@setupKioskSaveFailed": {
     "description": "#2871 setup run steps: setupKioskSaveFailed"
+  },
+  "setupLacksClass": "No coming class can be booked yet.",
+  "@setupLacksClass": {
+    "description": "Setup: what is missing before the first booking of a class."
+  },
+  "setupLacksCustomer": "There is no customer yet.",
+  "@setupLacksCustomer": {
+    "description": "Setup: what is missing before the first invoice."
+  },
+  "setupLacksFee": "No membership has a fee yet.",
+  "@setupLacksFee": {
+    "description": "Setup: what is missing before the first membership fee."
+  },
+  "setupLacksFreeTime": "No free time can be booked.",
+  "@setupLacksFreeTime": {
+    "description": "Setup: what is missing before the first appointment."
+  },
+  "setupLacksHours": "Nobody has working hours yet.",
+  "@setupLacksHours": {
+    "description": "Setup: what is missing before the first appointment."
+  },
+  "setupLacksIdentity": "Your address or your number is missing.",
+  "@setupLacksIdentity": {
+    "description": "Setup: what is missing before the first invoice: the seller's address or company number."
+  },
+  "setupLacksOpenDay": "No open day can be booked.",
+  "@setupLacksOpenDay": {
+    "description": "Setup: what is missing before the first booking of a place."
+  },
+  "setupLacksPayingMember": "Nobody has a membership with a fee yet.",
+  "@setupLacksPayingMember": {
+    "description": "Setup: what is missing before the first membership fee."
+  },
+  "setupLacksPlace": "No place can be booked.",
+  "@setupLacksPlace": {
+    "description": "Setup: what is missing before the first booking of a place."
+  },
+  "setupLacksPlaceInClass": "Every class is full.",
+  "@setupLacksPlaceInClass": {
+    "description": "Setup: what is missing before the first booking of a class."
+  },
+  "setupLacksPrice": "A price is missing.",
+  "@setupLacksPrice": {
+    "description": "Setup: what is missing before the first booking of a place."
+  },
+  "setupLacksRoom": "A room is missing.",
+  "@setupLacksRoom": {
+    "description": "Setup: what is missing before the first booking of a class or an appointment."
+  },
+  "setupLacksService": "No service is offered as an appointment.",
+  "@setupLacksService": {
+    "description": "Setup: what is missing before the first appointment."
+  },
+  "setupLacksTeacher": "The next class has no teacher.",
+  "@setupLacksTeacher": {
+    "description": "Setup: what is missing before the first booking of a class."
+  },
+  "setupLacksVat": "The question about VAT is open.",
+  "@setupLacksVat": {
+    "description": "Setup: what is missing before the first invoice: whether the business charges VAT is not answered."
+  },
+  "setupLacksWhoOffers": "Nobody offers this service yet.",
+  "@setupLacksWhoOffers": {
+    "description": "Setup: what is missing before the first appointment."
   },
   "setupLaunchAnswers": "Your answers",
   "@setupLaunchAnswers": {

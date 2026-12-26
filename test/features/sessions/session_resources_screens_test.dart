@@ -78,7 +78,7 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
 Future<String> _offeredService(DemoMoney money, String name) async {
   final made = await money.commercialTerms.createService('ws-1', name: name, priceCents: 1500,
       details: const ServiceDetails(durationMinutes: 60));
-  await money.commercialTerms.updateService(made.id,
+  await money.commercialTerms.updateService(made,
       const ServiceChange(session: ServiceSessionFacts(offeredAs: ServiceOffer.klass, usualCapacity: 12)));
   return made.id;
 }
