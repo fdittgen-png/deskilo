@@ -54,6 +54,11 @@ List<PageMoreEntry> orderDepositEntries(BuildContext context, WidgetRef ref, Str
     ? _askEntry(context, ref, 'order', () => showAskDeposit(context, workspaceId: workspaceId, quoteId: order.originQuoteId!, subjectId: order.subjectId))
     : const [];
 
+/// Whether a person who may issue invoices can ask a deposit from [order] now: its quote takes one, and standalone
+/// invoices are on.
+bool orderOffersDeposit(WidgetRef ref, CustomerOrder order) =>
+    _orderTakesDeposit(order) && MoneyViewData.gates(ref).itemisedInvoicesOn;
+
 /// The entry that asks for a deposit; none where standalone invoices are off. A country without a deposit invoice is
 /// told by the server when the deposit is checked.
 List<PageMoreEntry> _askEntry(BuildContext context, WidgetRef ref, String page, Future<bool> Function() ask) => [

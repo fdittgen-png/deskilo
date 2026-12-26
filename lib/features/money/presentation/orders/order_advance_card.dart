@@ -21,6 +21,7 @@ import '../../domain/payment_claims.dart';
 import '../../providers/customer_order_providers.dart';
 import '../claim_refusal_text.dart';
 import '../invoicing/assign_payment_sheet.dart';
+import '../quotes/quote_deposit_sheet.dart';
 import '../widgets/register_payment_sheet.dart';
 import 'order_text.dart';
 
@@ -44,7 +45,14 @@ class OrderAdvanceCard extends ConsumerWidget {
   /// The order and the list are read again: their payment changed.
   void _readAgain(WidgetRef ref) => unawaited(savedTo(ref, const ['customer_orders']));
 
-  Future<void> _record(BuildContext context, WidgetRef ref) async {
+  /// Opens the deposit with an invoice of its own, on the quote the order was made from.
+  void _askDeposit(BuildContext context) {
+    if (!context.mounted) return;
+    unawaited(showAskDeposit(context, workspaceId: workspaceId, quoteId: order.originQuoteId!, subjectId: order.subjectId));
+  }
+
+  /// Records what came in. Where a deposit with an invoice of its own [mayAsk] be asked, the form's hint leads to it.
+  Future<void> _record(BuildContext context, WidgetRef ref, {required bool mayAsk}) async {
     final l10n = context.l10n;
     final format = appFormatOf(context);
     final commands = ref.read(customerOrderCommandProvider);
@@ -60,6 +68,7 @@ class OrderAdvanceCard extends ConsumerWidget {
         method: order.shown?.header.paymentMethod,
         amountMinor: left > 0 ? left : null,
         advice: l10n.orderAdvanceHint,
+        instead: mayAsk ? (label: l10n.quoteDepositAsk, open: () => _askDeposit(context)) : null,
         record: (entry, requestId) => commands.recordPayment(
           workspaceId,
           order.id,
@@ -107,6 +116,7 @@ class OrderAdvanceCard extends ConsumerWidget {
     final records =
         canIssue && inOurCurrency && order.status == OrderStatus.confirmed && order.invoice == null && order.movesGoods;
     final proposed = canIssue && order.invoice != null && payment.openMinor > 0 ? payment.advances : const <OrderAdvance>[];
+    final mayAsk = records && orderOffersDeposit(ref, order);
     if (!records && payment.advanceMinor <= 0 && payment.advancePendingMinor <= 0) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.md),
@@ -132,7 +142,7 @@ class OrderAdvanceCard extends ConsumerWidget {
             if (records)
               OutlinedButton(
                 key: const ValueKey('order-record-payment'),
-                onPressed: () => unawaited(_record(context, ref)),
+                onPressed: () => unawaited(_record(context, ref, mayAsk: mayAsk)),
                 child: Text(l10n.moneyRecordPayment),
               ),
           ],
