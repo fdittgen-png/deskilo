@@ -232,6 +232,18 @@ Future<void> _readAgain(WidgetTester tester, ProviderContainer container, String
   await tester.pumpAndSettle();
 }
 
+/// Taps [what] and lets the page answer.
+Future<void> _tap(WidgetTester tester, Finder what) async {
+  await tester.tap(what);
+  await tester.pumpAndSettle();
+}
+
+/// The back of the device, once.
+Future<void> _back(WidgetTester tester) async {
+  await tester.binding.handlePopRoute();
+  await tester.pumpAndSettle();
+}
+
 /// The movements of the statement [id], open on the page.
 Finder _movementsOf(String id) => find.byKey(ValueKey('bank-page-lines-$id'));
 
@@ -269,8 +281,7 @@ void main() {
       expect(shown, hasLength(23), reason: 'and every settled one after them');
       expect(find.text('Done (6)'), findsOneWidget);
 
-      await tester.binding.handlePopRoute();
-      await tester.pumpAndSettle();
+      await _back(tester);
       expect(find.text('The queue'), findsOneWidget, reason: 'one back');
       expect(bank.writes, isEmpty);
     });
@@ -296,17 +307,14 @@ void main() {
       expect(top(_statement('s4')), greaterThan(top(completed)));
       await tester.scrollUntilVisible(_statement('s3'), -100, scrollable: find.byType(Scrollable).first);
 
-      await tester.tap(_statement('s3'));
-      await tester.pumpAndSettle();
+      await _tap(tester, _statement('s3'));
       expect(_movementsOf('s3').hitTestable(), findsOneWidget);
       if (size == _phone) {
         // chosen by a tap: back is the list it was chosen from
-        await tester.binding.handlePopRoute();
-        await tester.pumpAndSettle();
+        await _back(tester);
         expect(total.hitTestable(), findsOneWidget);
       }
-      await tester.binding.handlePopRoute();
-      await tester.pumpAndSettle();
+      await _back(tester);
       expect(find.text('The queue'), findsOneWidget);
       expect(bank.writes, isEmpty);
     });
@@ -319,8 +327,7 @@ void main() {
       expect(find.byKey(const ValueKey('bank-page-map')), findsNothing);
       expect(find.byKey(const ValueKey('bank-import')).hitTestable(), findsOneWidget);
       expect(_statement('s2'), findsOneWidget);
-      await tester.tap(find.byType(BackButton));
-      await tester.pumpAndSettle();
+      await _tap(tester, find.byType(BackButton));
       expect(find.text('The queue'), findsOneWidget);
       expect(bank.writes, isEmpty);
     });
@@ -338,16 +345,14 @@ void main() {
     expect(find.byKey(const ValueKey('read-failure')).hitTestable(), findsOneWidget);
     expect(find.text(_none), findsNothing);
     bank.fails = false;
-    await tester.tap(find.byKey(const ValueKey('inline-banner-action')));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(const ValueKey('inline-banner-action')));
     expect(_movementsOf('s5').hitTestable(), findsOneWidget, reason: 'the choice is made when the list was read');
   });
 
   testWidgets('after the last movement the page offers the next statement and does not jump to it', (tester) async {
     final bank = _RecordingBank({'s1': _lines('s1', 3, 1), 's2': _lines('s2', 5, 3)});
     final container = await _open(tester, bank);
-    await tester.tap(_statement('s1'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _statement('s1'));
     final next = find.byKey(const ValueKey('bank-work-next'));
     expect(next, findsNothing, reason: 'one is still to do');
     bank.settle(bank.lines['s1']!.singleWhere((l) => l.isToDo).id);
@@ -355,8 +360,7 @@ void main() {
     expect(_movementsOf('s1').hitTestable(), findsOneWidget, reason: 'what the person has open stays');
     expect(find.text('Nothing is left to match in this statement.'), findsOneWidget);
     expect(find.descendant(of: next, matching: find.textContaining('Account s2')), findsOneWidget);
-    await tester.tap(next);
-    await tester.pumpAndSettle();
+    await _tap(tester, next);
     expect(_movementsOf('s2').hitTestable(), findsOneWidget);
     expect(next, findsNothing);
   });
@@ -375,8 +379,7 @@ void main() {
     final bank = _oneWithWork();
     final container = await _open(tester, bank);
     await tester.scrollUntilVisible(_statement('s1'), 100, scrollable: find.byType(Scrollable).first);
-    await tester.tap(_statement('s1'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _statement('s1'));
     await _readAgain(tester, container, 's1');
     expect(_movementsOf('s1'), findsOneWidget);
     expect(_movementsOf('s5'), findsNothing);
@@ -396,8 +399,7 @@ void main() {
 
   testWidgets('on a phone the movements opened by the work can be left for all the statements', (tester) async {
     await _open(tester, _oneWithWork(), size: _phone);
-    await tester.tap(find.byKey(const ValueKey('bank-lines-close')));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(const ValueKey('bank-lines-close')));
     expect(find.text('Match 17 bank movements').hitTestable(), findsOneWidget);
     expect(_statement('s5').hitTestable(), findsOneWidget);
   });
@@ -408,8 +410,7 @@ void main() {
     expect(find.byKey(const ValueKey('bank-page-map')), findsNothing);
     await tester.ensureVisible(_statement('s5'));
     await tester.pumpAndSettle();
-    await tester.tap(_statement('s5'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _statement('s5'));
     double top(String line) => tester.getTopLeft(find.byKey(ValueKey('bank-line-$line'))).dy;
     expect([top('s5-0'), top('s5-1'), top('s5-2')], orderedEquals([top('s5-0'), top('s5-1'), top('s5-2')]..sort()));
     expect(find.byKey(const ValueKey('bank-lines-done')), findsNothing);
@@ -418,13 +419,10 @@ void main() {
   testWidgets('the tile of the accounting status opens the same work and is returned to', (tester) async {
     final bank = _oneWithWork();
     await _open(tester, bank);
-    await tester.binding.handlePopRoute();
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Open the tile'));
-    await tester.pumpAndSettle();
+    await _back(tester);
+    await _tap(tester, find.text('Open the tile'));
     expect(_movementsOf('s5').hitTestable(), findsOneWidget);
-    await tester.binding.handlePopRoute();
-    await tester.pumpAndSettle();
+    await _back(tester);
     expect(find.text('The queue'), findsOneWidget);
     expect(bank.writes, isEmpty);
   });
@@ -435,16 +433,12 @@ void main() {
     final sure = await _import(bank, 'a', reference: 'RF18539007547034');
     final other = await _import(bank, 'b');
     await _open(tester, bank, invoices: money.invoices);
-    await tester.tap(_statement(sure));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('bank-confirm-references')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('bank-batch-confirm')));
-    await tester.pumpAndSettle();
+    await _tap(tester, _statement(sure));
+    await _tap(tester, find.byKey(const ValueKey('bank-confirm-references')));
+    await _tap(tester, find.byKey(const ValueKey('bank-batch-confirm')));
     expect((await bank.fetchLines(sure)).single.isToDo, isFalse);
     expect(_movementsOf(sure), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('bank-work-next')));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(const ValueKey('bank-work-next')));
     expect(_movementsOf(other), findsOneWidget);
   });
 }
