@@ -32,6 +32,8 @@ void main() {
     'conversationsProvider',
     'conversationMessagesProvider',
     'conversationParticipantsProvider',
+    // what waits for a person, in every business of theirs
+    'myWaitingProvider',
   };
 
   test('every table the channel binds is contributed by some feature', () {
