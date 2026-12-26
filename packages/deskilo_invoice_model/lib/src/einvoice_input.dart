@@ -23,6 +23,7 @@ class EInvoiceInput {
     required this.paymentReferenceRules,
     required this.nationalRules,
     this.preceding,
+    this.deposits = const [],
     this.creditedLineNote,
   });
 
@@ -57,6 +58,11 @@ class EInvoiceInput {
   /// and issue date (BT-26). A credit note of an issued invoice
   /// (`creditOfInvoiceId`) is never built without it.
   final PrecedingInvoice? preceding;
+
+  /// BG-3 of a final invoice: the deposit invoices its lines take off
+  /// ([InvoiceDeposit.deductedInvoiceIds]). Kept apart from [preceding], which
+  /// makes a document a correction in the national forms.
+  final List<PrecedingInvoice> deposits;
 
   /// #4162 -- the localized BT-127 note a credit-note line carries, naming the
   /// line of [preceding] it credits by its position there ("Credits line 2 of

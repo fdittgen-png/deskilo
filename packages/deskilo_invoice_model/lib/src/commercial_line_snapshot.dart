@@ -16,6 +16,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'commercial_line_facts.dart';
 import 'commercial_decimal.dart';
+import 'commercial_deposit.dart';
 import 'commercial_source_kind.dart';
 
 /// The only version this decoder interprets.
@@ -61,6 +62,7 @@ final class CommercialLineV1 extends CommercialLine {
     this.discount,
     this.creditsLineId = '',
     this.reservationChargeId = '',
+    this.deposit,
   });
 
   /// The line's own identity in its document, scoped to the seller.
@@ -71,6 +73,9 @@ final class CommercialLineV1 extends CommercialLine {
 
   /// The rental this line bills, by the id of its charge; empty on any other line.
   final String reservationChargeId;
+
+  /// What the line has to do with a deposit; null on a line without one.
+  final CommercialDeposit? deposit;
   final CommercialDecimal quantity;
   final CommercialUnit unit;
   final CommercialUnitPrice unitPrice;
@@ -120,6 +125,7 @@ final class CommercialLineV1 extends CommercialLine {
     'supply': supply.wire,
     'tax_facts': taxFacts,
     'amounts': amounts.toJson(),
+    if (deposit != null) 'deposit': deposit!.raw,
   };
 }
 
@@ -192,7 +198,12 @@ CommercialLine? commercialLineFromSnapshot(Object? member) {
   if (quantity == null) return bad('quantity');
   final unit = _unitOf(raw['unit']);
   if (unit == null) return bad('unit');
-  final price = _priceOf(raw['unit_price'], correction);
+  final deposit = switch (raw['deposit']) {
+    final Object member => CommercialDeposit(member),
+    null => null,
+  };
+  // the line that takes a deposit off keeps the quantity of the deposit's line and has the price below zero
+  final price = _priceOf(raw['unit_price'], correction || deposit?.role == DepositRole.deducted);
   if (price == null) return bad('unit_price');
   final amounts = _amountsOf(raw['amounts']);
   if (amounts == null) return bad('amounts');
@@ -214,6 +225,7 @@ CommercialLine? commercialLineFromSnapshot(Object? member) {
     discount: _map(raw['discount']),
     creditsLineId: _text(raw['credits_line_id']),
     reservationChargeId: _text(raw['reservation_charge_id']),
+    deposit: deposit,
   );
 }
 
@@ -246,7 +258,8 @@ CommercialUnit? _unitOf(Object? raw) {
   );
 }
 
-CommercialUnitPrice? _priceOf(Object? raw, bool correction) {
+/// The entered price; one below zero is read only where [negative] allows it.
+CommercialUnitPrice? _priceOf(Object? raw, bool negative) {
   final p = _map(raw);
   if (p == null) return null;
   final currency = _text(p['currency']).toUpperCase();
@@ -258,7 +271,7 @@ CommercialUnitPrice? _priceOf(Object? raw, bool correction) {
   final amount = parseCommercialDecimal(
     _text(p['amount']),
     positive: false,
-    allowNegative: correction,
+    allowNegative: negative,
   ).value;
   final base = parseCommercialDecimal(_text(p['base_quantity'])).value;
   if (amount == null || base == null) return null;
