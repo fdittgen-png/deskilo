@@ -20,6 +20,7 @@ import '../../application/payment_reversals.dart';
 import '../../domain/payment_intent.dart';
 import '../../domain/recorded_payments.dart';
 import '../../domain/register_period.dart';
+import '../../providers/payment_reversals_provider.dart';
 import '../../providers/recorded_payments_providers.dart';
 import '../widgets/recorded_payments_table.dart';
 import 'money_view_data.dart';
@@ -269,72 +270,54 @@ class _PaymentRow extends ConsumerWidget {
 /// finances has looked at yet: each with its reference and what the provider
 /// reported, and the way to say it was looked at once the books are
 /// corrected. Nothing shows when none waits.
-class _Reversals extends ConsumerStatefulWidget {
+class _Reversals extends ConsumerWidget {
   const _Reversals({required this.workspaceId, required this.currencyCode});
 
   final String workspaceId;
   final String currencyCode;
 
-  @override
-  ConsumerState<_Reversals> createState() => _ReversalsState();
-}
-
-class _ReversalsState extends ConsumerState<_Reversals> {
-  late Future<List<PaymentIntent>> _waiting = _read();
-
-  Future<List<PaymentIntent>> _read() =>
-      reversalsAwaitingReview(ref, widget.workspaceId);
-
-  Future<void> _review(PaymentIntent intent) async {
-    await runGuarded(
-      context,
-      domain: 'money',
-      message: 'payment reversal review failed',
-      errorText: context.l10n.recordedPaymentsReversalReviewFailed,
-      action: () => markReversalReviewed(ref, intent.id),
-    );
-    if (!mounted) return;
-    setState(() {
-      _waiting = _read();
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) => FutureBuilder<List<PaymentIntent>>(
-    future: _waiting,
-    builder: (context, snapshot) {
-      final waiting = snapshot.data ?? const <PaymentIntent>[];
-      if (waiting.isEmpty) return const SizedBox.shrink();
-      final l10n = context.l10n;
-      final money = ref.watch(appFormatProvider).moneyIn(widget.currencyCode);
-      return Card(
-        key: const ValueKey('payment-reversals'),
-        margin: AppSpacing.mdAll,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            ListTile(
-              title: Text(l10n.recordedPaymentsReversalsTitle),
-              subtitle: Text(l10n.recordedPaymentsReversalsHint),
-            ),
-            for (final intent in waiting)
-              ListTile(
-                key: ValueKey('payment-reversal-${intent.id}'),
-                leading: const Icon(Icons.undo_outlined),
-                title: Text(
-                  '${intent.reference} · '
-                  '${money.formatMinor(intent.reversedMinor(widget.currencyCode) ?? intent.amountCents)}',
-                ),
-                subtitle: Text(intent.reversalReason),
-                trailing: TextButton(
-                  key: ValueKey('payment-reversal-reviewed-${intent.id}'),
-                  onPressed: () => _review(intent),
-                  child: Text(l10n.recordedPaymentsReversalReviewed),
-                ),
-              ),
-          ],
-        ),
-      );
-    },
+  /// Marks [intent] as looked at; the list is then read again.
+  Future<void> _review(BuildContext context, WidgetRef ref, PaymentIntent intent) => runGuarded(
+    context,
+    domain: 'money',
+    message: 'payment reversal review failed',
+    errorText: context.l10n.recordedPaymentsReversalReviewFailed,
+    action: () => markReversalReviewed(ref, intent.id),
   );
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final waiting = ref.watch(paymentReversalsProvider(workspaceId)).value ?? const <PaymentIntent>[];
+    if (waiting.isEmpty) return const SizedBox.shrink();
+    final l10n = context.l10n;
+    final money = ref.watch(appFormatProvider).moneyIn(currencyCode);
+    return Card(
+      key: const ValueKey('payment-reversals'),
+      margin: AppSpacing.mdAll,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ListTile(
+            title: Text(l10n.recordedPaymentsReversalsTitle),
+            subtitle: Text(l10n.recordedPaymentsReversalsHint),
+          ),
+          for (final intent in waiting)
+            ListTile(
+              key: ValueKey('payment-reversal-${intent.id}'),
+              leading: const Icon(Icons.undo_outlined),
+              title: Text(
+                '${intent.reference} · '
+                '${money.formatMinor(intent.reversedMinor(currencyCode) ?? intent.amountCents)}',
+              ),
+              subtitle: Text(intent.reversalReason),
+              trailing: TextButton(
+                key: ValueKey('payment-reversal-reviewed-${intent.id}'),
+                onPressed: () => _review(context, ref, intent),
+                child: Text(l10n.recordedPaymentsReversalReviewed),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
 }
