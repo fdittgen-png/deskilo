@@ -20,7 +20,7 @@ begin
   return coalesce((
     select jsonb_agg(jsonb_build_object(
              'id', r.id, 'session_id', r.session_id, 'course_series_id', r.course_series_id, 'member_id', r.member_id,
-             'person', coalesce(nullif(public.account_display_name(m.user_id), ''), m.managed_name, ''),
+             'person', public.session_person_name(m),
              'state', r.state, 'message', r.message, 'lapses_at', r.lapses_at, 'sent_at', r.created_datetime,
              'decided_at', r.decided_at, 'reason', r.decline_reason, 'outcome', r.outcome,
              'service', (select v.name from public.services v where v.workspace_id = s.workspace_id and v.id = s.service_id),
