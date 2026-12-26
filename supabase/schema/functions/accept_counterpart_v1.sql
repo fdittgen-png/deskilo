@@ -21,14 +21,16 @@ begin
     return jsonb_build_object('id', v_row.id, 'state', 'linked', 'version', v_row.version, 'kind', v_kind,
       'document_id', case v_kind when 'sales_order' then v_row.sales_order_id else v_row.purchase_order_id end);
   end if;
-  if v_row.state <> 'proposed' then raise exception 'the proposal was answered' using errcode = 'DKQ20', detail = 'answered'; end if;
-  v_pair := public.interworkspace_pair(v_row.workspace_id, v_row.buyer_workspace_id, v_row.origin = 'quote');
+  if v_row.state in ('linked', 'refused') then raise exception 'the proposal was answered' using errcode = 'DKQ20', detail = 'answered'; end if;
+  if not public.interworkspace_stands(v_row) then
+    raise exception 'the link of the proposal has ended' using errcode = 'DKQ18', detail = 'no_link';
+  end if;
+  -- the customer and the supplier are those of the row's own two links, never of another link of the same businesses
+  v_pair := public.interworkspace_pair(v_row.workspace_id, v_row.buyer_workspace_id, v_row.origin = 'quote',
+    (select l.member_id from public.billing_party_links l where l.id = v_row.billing_link_id),
+    (select l.supplier_id from public.party_links l where l.id = v_row.party_link_id));
   if v_pair.billing_link_id <> v_row.billing_link_id or v_pair.party_link_id <> v_row.party_link_id then
-    if not public.interworkspace_stands(v_row) then
-      raise exception 'the link of the proposal has ended' using errcode = 'DKQ18', detail = 'no_link';
-    end if;
-    select l.member_id into v_pair.member_id from public.billing_party_links l where l.id = v_row.billing_link_id for share;
-    select l.supplier_id into v_pair.supplier_id from public.party_links l where l.id = v_row.party_link_id for share;
+    raise exception 'the link of the proposal has ended' using errcode = 'DKQ18', detail = 'no_link';
   end if;
   -- the document itself is held before it is judged, so that a revision or a cancellation comes before this or after it
   if v_row.origin = 'quote' then perform 1 from public.customer_quotes q where q.id = v_row.quote_id for update;

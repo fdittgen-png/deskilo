@@ -38,7 +38,7 @@ begin
             select o, 'buyer', o.origin <> 'purchase_order', o.workspace_id from public.interworkspace_orders o
              where o.buyer_workspace_id = p_workspace_id and v_may.buys) x
       join public.workspaces w on w.id = x.partner
-      left join public.party_links pl on pl.id = (x.o).party_link_id
+      left join public.party_links pl on pl.id = (x.o).party_link_id and pl.workspace_id = (x.o).buyer_workspace_id
      cross join lateral (select public.interworkspace_stands(x.o) as stands) s), '[]'::jsonb);
 end;
 $function$

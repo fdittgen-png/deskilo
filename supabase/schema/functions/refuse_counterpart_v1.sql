@@ -23,7 +23,7 @@ begin
   if v_row.state = 'refused' and v_row.answered_request_id = p_request_id then
     return jsonb_build_object('id', v_row.id, 'state', 'refused', 'version', v_row.version);
   end if;
-  if v_row.state <> 'proposed' then raise exception 'the proposal was answered' using errcode = 'DKQ20', detail = 'answered'; end if;
+  if v_row.state in ('linked', 'refused') then raise exception 'the proposal was answered' using errcode = 'DKQ20', detail = 'answered'; end if;
   if not public.interworkspace_stands(v_row) then
     raise exception 'the link of the proposal has ended' using errcode = 'DKQ18', detail = 'no_link';
   end if;

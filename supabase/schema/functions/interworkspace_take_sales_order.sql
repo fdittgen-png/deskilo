@@ -8,7 +8,7 @@ CREATE OR REPLACE FUNCTION public.interworkspace_take_sales_order()
 AS $function$
 begin
   update public.interworkspace_orders set sales_order_id = new.id
-   where quote_id = new.origin_quote_id and state = 'linked' and sales_order_id is null;
+   where workspace_id = new.workspace_id and quote_id = new.origin_quote_id and state = 'linked' and sales_order_id is null;
   return null;
 end;
 $function$
