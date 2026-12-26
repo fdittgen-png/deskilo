@@ -6212,7 +6212,7 @@ routine public.issuing_gate_on(p_country text, p_on date) -> jsonb | function | 
 routine public.issuing_member(p_workspace_id uuid) -> members | function | definer | stable | exec:authenticated,service_role | body:817af7b50436
 routine public.item_apply_stored(p_item_id uuid, p_param text, p_value jsonb) -> text | function | definer | volatile | exec:service_role | body:51dda1ee4a50
 routine public.item_chain_pick(p_levels jsonb[], p_param text) -> jsonb | function | invoker | immutable | exec:service_role | body:9637696a9507
-routine public.item_composition_actor(p_workspace_id uuid, p_write boolean) -> void | function | definer | stable | exec:service_role | body:10734ec83548
+routine public.item_composition_actor(p_workspace_id uuid, p_write boolean) -> void | function | definer | stable | exec:service_role | body:4b2e20eeffed
 routine public.item_composition_in_use(p_item_id uuid, p_variant_id uuid) -> SETOF item_compositions | function | definer | stable | exec:service_role | body:25c37151c3dc
 routine public.item_composition_levels(p_item_id uuid, p_up boolean) -> integer | function | definer | stable | exec:service_role | body:e700e004601a
 routine public.item_composition_levels_max() -> integer | function | invoker | immutable | exec:service_role | body:1611caf7f459
@@ -7857,7 +7857,7 @@ routine public.setup_hours_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | fu
 routine public.setup_invitation_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:5852379a5e56
 routine public.setup_journey_write(p_workspace_id uuid, p_answers jsonb, p_levels jsonb, p_expected_version integer, p_request_id uuid, p_answer_sources jsonb, p_level_sources jsonb, p_undecided text[], p_catalogue_version integer) -> jsonb | function | definer | volatile | exec:service_role | body:50376451aa13
 routine public.setup_level_arguments() -> text[] | function | invoker | immutable | exec:service_role | body:ee404aa15ad6
-routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:9ff844d66f3c
+routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:5c150c947069
 routine public.setup_level_rank(p_process text, p_level text) -> integer | function | invoker | immutable | exec:service_role | body:a54edb860b1c
 routine public.setup_levels_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:a21be35a1fdf
 routine public.setup_main_kind(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:78f2d7f6fe65
