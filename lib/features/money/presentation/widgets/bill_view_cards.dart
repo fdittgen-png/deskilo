@@ -41,7 +41,7 @@ class BillInvoiceCard extends StatelessWidget {
     if (settlement.documents.length > 1) return _monthDocuments(context);
     final l10n = context.l10n;
     final invoice = settlement.invoice;
-    final isCreditNote = invoice.totalCents < 0;
+    final isCreditNote = invoice.isCreditNote;
     final title = isCreditNote
         ? (l10n.billCreditNoteCard(invoice.number))
         : (l10n.billInvoiceCard(invoice.number));
@@ -113,7 +113,7 @@ class BillInvoiceCard extends StatelessWidget {
                   child: Row(
                     children: [
                       Expanded(
-                        child: Text(d.invoice.totalCents < 0
+                        child: Text(d.invoice.isCreditNote
                             ? l10n.billCreditNoteCard(d.invoice.number)
                             : l10n.billInvoiceCard(d.invoice.number)),
                       ),

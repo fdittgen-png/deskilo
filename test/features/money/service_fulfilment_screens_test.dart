@@ -606,7 +606,7 @@ void main() {
       overrides: [
         ...standardTestOverrides(),
         currentWorkspaceProvider.overrideWith((ref) async => throw StateError('no business')),
-        enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.serviceFulfilment}),
+        enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.standaloneInvoicing, WorkspaceFeature.serviceFulfilment}),
       ],
     );
     await _settle(tester);

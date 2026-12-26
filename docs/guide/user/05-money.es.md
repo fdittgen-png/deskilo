@@ -1159,6 +1159,8 @@ Elija **Añadir un cliente** e indique una empresa o un nombre, la dirección po
 
 Un cliente añadido por error nunca se borra: ábralo y elija **Archivar**. Tras una pregunta, queda marcado como **Archivado** y ya no se ofrece para un nuevo presupuesto, servicio o factura; los documentos ya hechos lo siguen nombrando, y **Recuperar** lo ofrece de nuevo. Un miembro que eligió una identidad de facturación aparece en la misma lista, marcado como **Miembro**; su identidad de facturación se cambia con el miembro, no se archiva aquí. Quien solo puede leer los clientes abre cada uno y lee todos sus campos.
 
+**Un cliente pasa a ser miembro.** Abra el cliente y elija **Convertir en miembro** (necesita el derecho de gestionar clientes y el de gestionar miembros): aparece entre los miembros, y su número, sus facturas, sus bonos y sus reservas se quedan. Si alguien tiene acceso a sus facturas, la página pregunta si ese acceso se mantiene o termina; el paso no se puede deshacer allí.
+
 **Grupos de clientes.** Clasifique a sus clientes en grupos propios: abra **Ajustes**, luego **Datos maestros**, luego **Grupos de clientes**, toque **Nuevo grupo** e indique un **Código** (20 caracteres como máximo, nunca dos iguales) y un **Nombre**. En cuanto hay un grupo, el formulario de un cliente ofrece **Grupo de clientes**, y la lista tiene un filtro por grupo que muestra solo sus clientes. Un grupo que ya no hace falta se archiva: permanece en los clientes que lo tienen y no se asigna a ningún otro, hasta que **Recuperar** lo ofrece de nuevo. Crear y cambiar grupos requiere el derecho de gestionar clientes facturados.
 
 **Otras direcciones.** La ficha de un cliente muestra, en **Otras direcciones**, los lugares que guarda además de la dirección de facturación, como un almacén o una segunda tienda. Elija **Nueva dirección** e indique el **Nombre de la dirección**, el **Destinatario**, la dirección postal, el país y, si hace falta, un teléfono y una nota. Active **Predeterminada para entregas** en aquella a la que suelen ir las mercancías: un cliente tiene como máximo una predeterminada, y una nueva la sustituye. **Archivar** conserva la dirección en la ficha, marcada como **Archivado**; una predeterminada archivada deja al cliente sin ninguna, y **Recuperar** devuelve la dirección sin hacerla de nuevo la predeterminada. Estas direcciones nunca cambian una factura: esta nombra la dirección de facturación del cliente. Añadirlas y cambiarlas requiere el derecho de gestionar clientes facturados.
@@ -1205,7 +1207,7 @@ Cuando un cliente, un proveedor o un profesor suyo es una empresa que también u
 - Un código mal escrito, usado, caducado o revocado se rechaza con las mismas palabras. Repetir la solicitud tras una respuesta perdida pregunta una sola vez; después de un rechazo, use un código nuevo.
 - Cualquiera de las partes termina el vínculo con **Terminar el vínculo**. Entonces dejan de estar disponibles sus datos, los mensajes desde la ficha y la lista de lo alquilado. Sus fichas y documentos se conservan.
 
-**Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Acceso por cuenta de un cliente facturado](help:user.money.customers.access) · [Una factura de una empresa vinculada](help:user.money.purchases.linked)
+**Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Acceso por cuenta de un cliente facturado](help:user.money.customers.access) · [Una factura de una empresa vinculada](help:user.money.purchases.linked) · [Pedidos con empresas vinculadas](help:user.money.orders.linked)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Enviar una factura directamente a una empresa vinculada
@@ -1379,7 +1381,7 @@ Si el cliente quiere los artículos para un día concreto, indique **Deseado par
 
 **De dónde viene el precio de una línea.** Una línea que vende un artículo o un servicio de su catálogo toma su precio configurado, para el cliente y la fecha del documento, e indica debajo de la línea de dónde viene. Un precio acordado con ese cliente para el artículo va primero (**Precio negociado**). Si no lo hay, es el más bajo entre la promoción del día (**Precio de promoción**), o el **Precio de lista** sin promoción, y el precio de lista menos el porcentaje acordado con el cliente (**Descuento negociado**). El precio de lista, y el porcentaje si lo hay, figuran al lado. Toque el origen del precio para ver el precio aplicado, el precio de lista que sustituye y el primer día del acuerdo con el cliente. Escriba otro precio y la línea muestra **Precio introducido a mano**: se mantiene, también al cambiar la cantidad, hasta que elija **Usar el precio configurado**. Con **Negociaciones de precios** o **Promociones** desactivadas, esa parte no cuenta. Si un precio configurado cambió desde que guardó el borrador, el envío del presupuesto se rechaza con ambos precios: abra el borrador y guárdelo para tomar los nuevos, compruébelos y envíelo.
 
-Cuando el cliente haya respondido, elija **Registrar la respuesta** en un presupuesto enviado: usted registra su respuesta como emisor (aceptado o rechazado, la fecha, cómo le llegó); es su registro, no la firma del cliente, y una oferta pasada de fecha ya no puede aceptarse. En un presupuesto aceptado elija **Facturar este presupuesto**, fije las fechas y **Comprobar la factura**: la factura se previsualiza a partir de la revisión aceptada y se compara con lo aceptado. Si difiere (cambió la fecha, los datos del cliente o los hechos fiscales), confirma que la ha revisado; lo que aún no puede emitirse se nombra. Después **Emitir la factura**: un presupuesto da una sola factura, pase lo que pase después con ella.
+Cuando el cliente haya respondido, elija **Registrar la respuesta** en un presupuesto enviado: usted registra su respuesta como emisor (aceptado o rechazado, la fecha, cómo le llegó); es su registro, no la firma del cliente, y una oferta pasada de fecha ya no puede aceptarse. En un presupuesto aceptado elija **Facturar este presupuesto**, fije las fechas y **Comprobar la factura**: la factura se previsualiza a partir de la revisión aceptada y se compara con lo aceptado. Si difiere (cambió la fecha, los datos del cliente o los hechos fiscales), confirma que la ha revisado; lo que aún no puede emitirse se nombra. Después **Emitir la factura**: un presupuesto da una sola factura, aparte de la de su anticipo, pase lo que pase después con ella. Para cobrar una parte antes de facturar, vea [Un anticipo sobre un presupuesto](help:user.money.quotes.deposit).
 
 El tiempo que un presupuesto nuevo permanece válido cuando no indica fecha de fin, y la validez máxima que acepta, son sus propios ajustes: **Un presupuesto nuevo es válido durante** (30 días al principio) y **Un presupuesto puede ser válido como máximo** (365 días al principio), en los ajustes del espacio. Una validez mayor se rechaza al guardar el presupuesto.
 
@@ -1388,6 +1390,37 @@ El tiempo que un presupuesto nuevo permanece válido cuando no indica fecha de f
 Cuando su cliente pide con sus propios números, estos le llevan al artículo: véase [Códigos de los clientes](help:user.money.customer-codes).
 
 En un presupuesto enviado, **Compartir el PDF** abre la oferta como documento: un presupuesto, con su propia referencia y su plazo de validez, el cliente, las líneas y lo que suman tal como se fijaron al enviarlo (el neto, el IVA por tipo y el total). Nunca es una factura y no lleva número de factura. Puede verlo, guardarlo o compartirlo.
+
+<!-- anchor: user.money.quotes.deposit -->
+### Un anticipo sobre un presupuesto
+
+**Público:** Administrador/a · Propietario
+
+Su cliente aceptó un presupuesto y paga una parte antes de que usted empiece. Esa parte tiene su propia factura, con su IVA, y la factura final la descuenta.
+
+**Pasos**
+
+1. Abra el presupuesto aceptado, o el pedido confirmado hecho a partir de él, y elija **Pedir un anticipo** en **Más**. En el pedido también lo ofrece el formulario **Registrar un pago**, debajo de su indicación.
+2. Elija **Un porcentaje** (se propone el 30 %) o **Un importe**, que incluye el IVA. Fije la **Fecha de vencimiento** y toque **Comprobar la factura**: lee la base, el IVA y el total, repartidos entre los tipos del presupuesto. Todavía no se emite nada.
+3. Toque **Emitir la factura** y después **Abrir la factura** para enviarla como cualquier otra.
+4. Cuando el anticipo esté pagado, toque **Facturar el resto**, que aparece donde estaba **Facturar este presupuesto**. La comprobación muestra las líneas acordadas, debajo el anticipo que se descuenta y lo que queda.
+
+**Qué recibe el cliente.** Una factura con su propio número que nombra el presupuesto y, si pidió un porcentaje, ese porcentaje. En Francia el anticipo de un cliente particular se llama *arrhes*. La factura final nombra el número de la factura de anticipo.
+
+**Qué dice el presupuesto.** El presupuesto y su pedido muestran **Anticipo** con su importe y su factura, que se abre desde ahí. Debajo se lee cómo está pagado: aún sin pagar y el día en que vence, pagado en parte y lo que queda por pagar, **Hay un pago a la espera de aprobación.** o el día en que se pagó.
+
+**Si no está pagado.** El resto solo se puede facturar cuando el anticipo está pagado por completo. Hasta entonces **Comprobar la factura** dice lo que falta y ofrece dos caminos: **Registrar un pago**, o **Anular la factura de anticipo** con una factura rectificativa. Después factura el conjunto o pide otro anticipo. Si un pago espera aprobación, primero hay que aprobarlo.
+
+**Devolverlo.** Mientras el resto no esté facturado, emita una factura rectificativa de la factura de anticipo y devuelva el dinero. Después se abona primero la factura final: todo lo que se devolvió en una sola rectificativa, junto con la línea que descuenta el anticipo. Entonces se puede abonar la factura de anticipo.
+
+**Conviene saber**
+
+- Un presupuesto tiene un solo anticipo a la vez, superior a cero e inferior a su total. Cuando se ha abonado por completo, puede pedir otro.
+- Si el pedido quedó por debajo de su anticipo, el resto no se puede facturar: anule la factura de anticipo y facture el conjunto.
+- El anticipo sobre un presupuesto es posible donde el país de su empresa lo factura: hoy Francia y el Reino Unido. En los demás, la comprobación lo dice y usted factura el presupuesto completo.
+- Necesita el derecho a emitir facturas y tener activados los **Presupuestos de clientes**. Si están desactivados, el pedido sigue mostrando un anticipo ya pedido, y el resto se factura desde ahí.
+
+**Véase también:** [Seguir una factura](help:user.invoicing.open) · [Facturas rectificativas](help:user.money.invoices.credit-note) · [Devolver el importe de una rectificativa](help:user.money.invoices.pay-back)
 
 <!-- anchor: user.money.orders -->
 ### Pedidos de clientes
@@ -1428,7 +1461,7 @@ Un pedido confirmado nunca cambia. En **Correcciones**, **Modificar** abre otra 
 
 **Cómo se paga.** Un cliente puede tener una forma de pago habitual: elíjala en **Forma de pago habitual** en el editor del cliente (se muestra mientras los pedidos de clientes están activados). Un pedido nuevo de ese cliente la muestra en **Forma de pago** y la toma, salvo que elija otra forma o **Ninguna**. El pedido conserva su forma cuando la del cliente cambia después, y una vez confirmado el pedido su forma queda fijada con él; una modificación la conserva. El pedido y su confirmación impresa indican **Forma de pago:** junto a las condiciones de pago. Una vez facturado el pedido, el pedido y la lista dicen si su factura está **Sin pagar**, **Pagada en parte** con lo que queda pendiente, o **Pagada**: se lee en la factura y sus pagos, así que un pago anulado la vuelve a abrir. Una factura que anuló muestra **Factura anulada** y no debe nada; el pedido sigue facturado. Un abono reduce lo pendiente, y una factura abonada por completo muestra **Abonada**. Antes de la factura no se muestra nada. La factura del pedido toma la forma de pago: imprime la misma indicación **Forma de pago:** junto a sus condiciones de pago, y su formato electrónico también la indica, con su cuenta solo para una transferencia. Una factura sin pedido, o emitida antes, no indica ninguna forma. La forma de pago es una información: no añade gastos ni inicia ningún pago.
 
-**Pagado por adelantado.** Cuando llega dinero antes de la factura, abra el pedido confirmado y elija **Registrar un pago**: el cliente es el del pedido, la forma de pago la acordada en él y el importe lo que queda de su total; cambie lo que sea distinto. Los pagos de un pedido nunca superan su total. Como todo pago que registra para otra persona, espera su confirmación, y hasta entonces el pedido dice que el importe la espera. Un cliente sin cuenta no puede confirmarlo, lo hacen sus validadores: alguien que no sea usted, o usted como propietario si la regla de validación de los pagos dice **La propiedad puede validar lo propio**. Después el pedido dice cuánto se recibió por adelantado, y el dinero es un saldo a favor en la cuenta del cliente. No es una factura y no se calcula IVA sobre él: según la legislación aplicable a su empresa, un anticipo puede necesitar su propia factura. Una vez facturado, el pedido propone **Asignar … a esta factura**, que abre el pago con las facturas abiertas del cliente; nada se asigna solo. Si cancela el pedido, el saldo sigue en la cuenta del cliente. Una vez facturado el pedido, un pago se registra en su factura, como en cualquier otra: ábrala y pulse **Pago recibido**; la misma forma de pago y lo que queda pendiente ya están rellenados, véase [Seguir una factura](help:user.invoicing.open).
+**Pagado por adelantado.** Cuando llega dinero antes de la factura, abra el pedido confirmado y elija **Registrar un pago**: el cliente es el del pedido, la forma de pago la acordada en él y el importe lo que queda de su total; cambie lo que sea distinto. Los pagos de un pedido nunca superan su total. Como todo pago que registra para otra persona, espera su confirmación, y hasta entonces el pedido dice que el importe la espera. Un cliente sin cuenta no puede confirmarlo, lo hacen sus validadores: alguien que no sea usted, o usted como propietario si la regla de validación de los pagos dice **La propiedad puede validar lo propio**. Después el pedido dice cuánto se recibió por adelantado, y el dinero es un saldo a favor en la cuenta del cliente. No es una factura y no se calcula IVA sobre él: según la legislación aplicable a su empresa, un anticipo puede necesitar su propia factura. Si el pedido viene de un presupuesto y se puede pedir un anticipo, el formulario ofrece **Pedir un anticipo** debajo de esa frase: vea [Un anticipo sobre un presupuesto](help:user.money.quotes.deposit). Una vez facturado, el pedido propone **Asignar … a esta factura**, que abre el pago con las facturas abiertas del cliente; nada se asigna solo. Si cancela el pedido, el saldo sigue en la cuenta del cliente. Una vez facturado el pedido, un pago se registra en su factura, como en cualquier otra: ábrala y pulse **Pago recibido**; la misma forma de pago y lo que queda pendiente ya están rellenados, véase [Seguir una factura](help:user.invoicing.open).
 
 **Un descuento en el pedido.** En **Descuento del pedido**, en el editor, indique un porcentaje de 0 a 100 para todo el pedido. Cada línea que vende algo de su catálogo cuesta entonces su precio de lista menos ese porcentaje, y muestra **Descuento del pedido** con el precio de lista y el porcentaje al lado. Sustituye lo acordado con el cliente y una promoción, también cuando son más bajos: junto a la línea sigue leyendo cuál **sería el precio negociado**. Los precios introducidos a mano se mantienen, igual que las líneas que no venden nada del catálogo, por ejemplo unos gastos de envío, y los artículos sin precio de lista. El descuento se resta siempre del precio de lista, así que cuenta una sola vez por muchas veces que guarde. Vacíe el campo y guarde, y las líneas vuelven a sus precios configurados. Una modificación conserva el descuento y los precios confirmados; si cambia ahí el descuento, sus líneas se calculan de nuevo. El mayor descuento permitido es el ajuste **Descuento máximo de un pedido**. Un presupuesto no tiene este descuento.
 
@@ -1501,6 +1534,58 @@ Su cliente pide con los números que usa él mismo. Usted quiere encontrar su ar
 - Quien puede ver los clientes facturados ve los códigos. Para añadirlos y cambiarlos hace falta también **Entrar y sacar mercancías del almacén**. Un código que ya no quiere no se borra: desactive **En uso**, y ya no encuentra nada.
 
 **Véase también:** [Presupuestos](help:user.money.quotes) · [Pedidos de clientes](help:user.money.orders) · [Entregar mercancías aparte de la factura](help:user.money.goods-delivery)
+
+<!-- anchor: user.money.orders.linked -->
+### Pedidos con empresas vinculadas
+
+**Público:** Administrador/a · Propietario
+
+Su cliente o su proveedor también usa DesKilo, y su presupuesto o su pedido debe llegar allí sin escribirse por segunda vez.
+
+Las dos empresas están vinculadas en ambos sentidos: una es el cliente, la otra el proveedor (vea [Trabajar con una empresa vinculada](help:user.money.customers.link)). Las dos han activado **Pedidos con empresas vinculadas** en [Funciones](app:/features). Para un presupuesto o un pedido de venta necesita el derecho **Emitir facturas y conciliar pagos**; para un pedido de compra, el derecho **Registrar facturas de proveedor**.
+
+<!-- image: user-money-orders-linked -->
+
+**Pasos**
+
+1. Envíe el presupuesto, confirme el pedido de venta o envíe el pedido de compra como siempre. Su página tiene entonces una tarjeta con el nombre de la empresa vinculada.
+2. Elija **Enviar a … en DesKilo**. Si el cliente o el proveedor está vinculado con varias empresas, hay un botón para cada una. La otra empresa lee las condiciones: el número, las líneas con sus cantidades y precios netos, y las fechas. No lee nada más del documento.
+3. La tarjeta dice cómo está el documento: desde cuándo espera y en qué versión, que se ha aceptado, que se ha devuelto y por qué, o que el vínculo ha terminado.
+4. Cuando el documento tenga una nueva versión, elija **Enviar la nueva versión**. Hasta entonces la otra empresa tiene la anterior.
+
+**Conviene saber**
+
+- **Cuando se acepta.** La otra empresa tiene entonces su propio pedido. De un presupuesto aceptado usted hace su pedido de venta con **Crear el pedido**, como siempre.
+- **Cuando se devuelve.** Cambie primero el presupuesto y envíe su nueva versión. Un pedido también puede volver a salir tal como está, con **Enviar de nuevo**.
+- **Importes netos.** Todos los importes son netos; su propio IVA figura en su propio documento. Una línea cuyo total no sale de un precio en céntimos enteros no se puede enviar: la aplicación nombra la línea y no se envía nada.
+- **Cuando termina el vínculo,** los documentos de las dos empresas quedan como están. Lo que aún esperaba ya no se puede aceptar.
+
+**Véase también:** [Enviado por empresas vinculadas](help:user.money.orders.received) · [Trabajar con una empresa vinculada](help:user.money.customers.link) · [Presupuestos](help:user.money.quotes)
+
+<!-- anchor: user.money.orders.received -->
+### Enviado por empresas vinculadas
+
+**Público:** Administrador/a · Propietario
+
+Un proveedor vinculado le ha enviado un presupuesto o un pedido, o un cliente vinculado le ha hecho un pedido. Usted lo lee, contesta, y su propio pedido se crea a partir de él.
+
+<!-- image: user-money-orders-received -->
+
+**Pasos**
+
+1. Abra [Pedidos de compra](app:/money/purchase-orders) para lo que ha enviado un proveedor, o [Pedidos de clientes](app:/money/orders) para lo que ha enviado un cliente. Está encima de la lista, en **Enviado por empresas vinculadas**, con su total neto. Si pertenece a varias empresas, **Le espera** en Yo lo cuenta entre lo que hay por decidir en esta.
+2. Púlselo para leer las líneas, el total neto y las fechas. Si se ha enviado más de una vez, **Versiones** dice qué cambió cada versión.
+3. Elija **Aceptar**. Se crea su propio documento: de un presupuesto, su pedido de compra, que ya figura como **Enviado**; de un pedido de venta, el borrador de un pedido de compra; de un pedido de compra, el borrador de un pedido de venta.
+4. O elija **Pedir un cambio** en un presupuesto, **Devolver** en un pedido, y escriba el motivo en **Qué debe cambiar**. La otra empresa lo lee y puede enviar una nueva versión.
+
+**Conviene saber**
+
+- **Quién puede contestar.** Quien puede escribir el pedido: con el derecho **Registrar facturas de proveedor**, a lo que envían los proveedores; con **Emitir facturas y conciliar pagos**, a lo que envían los clientes. Los demás no lo ven.
+- **Añadir a mis artículos.** Una línea de un proveedor que todavía no es uno de sus artículos lo es con **Añadir a mis artículos**. El artículo no está a la venta: dele un precio de venta y active **Se puede vender** cuando quiera venderlo. Si el proveedor indica un código de artículo, el próximo pedido encuentra el artículo por sí solo. El botón está mientras **Existencias: artículos, ubicaciones, entregas, movimientos** esté activado, para quien también puede gestionar los servicios y las existencias, y no en la línea de un servicio.
+- **Una nueva versión mientras lee.** La página la muestra y lo dice. Nada queda contestado hasta que conteste a esa versión.
+- **En la demo,** con la mirada de **Propietario**, un presupuesto de Kessler Conseil enviado dos veces espera en los pedidos de compra del Atelier du Marché.
+
+**Véase también:** [Pedidos con empresas vinculadas](help:user.money.orders.linked) · [Registrar una entrega](help:user.money.purchases.delivery) · [Una factura de una empresa vinculada](help:user.money.purchases.linked)
 
 <!-- anchor: user.money.lines.service -->
 ### Elegir una línea entre sus servicios

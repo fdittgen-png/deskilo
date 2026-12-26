@@ -6,11 +6,12 @@
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 
-/// What renting out a place needs switched on.
+/// What renting out a place needs switched on: a rent is money, so the pages of money too. The customers for invoices are
+/// not among it, since a member rents as well.
 const placeRentalFeatures = [
+  WorkspaceFeature.moneyTab,
   WorkspaceFeature.placeBooking,
   WorkspaceFeature.spaceRental,
-  WorkspaceFeature.billingCustomers,
 ];
 
 /// Whether someone holding [held] prices the places rented out, where [on] answers the business's features.

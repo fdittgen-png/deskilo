@@ -1,51 +1,88 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4715 -- what the server freezes on an invoice whose draft names a payment-term profile (invoice_legal_snapshot, 1114): the
-// business's legal facts and the named profile's numbers. The Demo's invoice then prints the named terms, as a real one does;
-// a draft that names none freezes nothing here, and prints the customer's terms as before.
+// What the server freezes on an invoice at its issue (invoice_legal_snapshot), for an invoice issued in the Demo: the
+// business's legal facts, when its tax falls due, and the numbers of the payment-term profile its draft names. The Demo's
+// invoice then prints and counts as a real one does.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
 import '../../demo_workspace_context.dart' show demoTaxReference;
 import '../workspace_repository.dart';
+import 'standalone/demo_line_tax.dart' show DemoBuyerTax;
 
 /// The payment-term profile [profileId] of [workspaceId] as the snapshot's `terms` hold it, in [currency]; null when the
 /// business keeps no such profile.
 typedef DemoNamedTerms = Future<Map<String, Object?>?> Function(String workspaceId, String profileId, String currency);
 
-/// The legal snapshot of an invoice [workspaceId] issues from a draft naming [profileId], or null when it names none.
-Future<Map<String, Object?>?> demoFrozenTerms(
+/// What the request of an invoice the seed issues begins with: it stands for one issued before the visit, and freezes
+/// only the terms it names.
+const demoSeedRequest = 'demo-seed-';
+
+/// The [terms] of the profile [profileId] that a draft of [workspaceId] names; null when it names none.
+Future<Map<String, Object?>?> demoNamedTermsOf(
   FakeWorkspaceRepository? business,
   String workspaceId,
-  String? profileId,
-  DemoNamedTerms? namedTerms,
-) async {
-  if (profileId == null || namedTerms == null) return null;
+  String profileId,
+  DemoNamedTerms? terms,
+) async => switch (business?.workspaces.where((w) => w.id == workspaceId).firstOrNull) {
+  final workspace? => await terms?.call(workspaceId, profileId, workspace.currencyCode),
+  null => null,
+};
+
+/// The legal snapshot of an invoice [workspaceId] issues to [memberId], a [customer] of its register or a member. [today]
+/// is the day of issue, whose tax reference says when goods fall due.
+///
+/// Without named [terms] only a business in a country that dates goods apart from services, now or in another version of
+/// its rule, freezes them: elsewhere the day of the tax is what the settings say, and the Demo's paper stays as it was.
+Map<String, Object?>? demoFrozenFacts(
+  FakeWorkspaceRepository? business,
+  String workspaceId, {
+  required String memberId,
+  required DateTime today,
+  DemoBuyerTax? customer,
+  Map<String, Object?>? terms,
+}) {
   final workspace = business?.workspaces.where((w) => w.id == workspaceId).firstOrNull;
-  if (workspace == null) return null;
-  final terms = await namedTerms(workspaceId, profileId, workspace.currencyCode);
-  if (terms == null) return null;
-  final legal = InvoiceLegal.fromJson(workspace.invoiceLegal);
+  if (business == null || workspace == null) return null;
   final country = workspace.countryCode.trim().toUpperCase();
-  final clauses = <String, Object?>{
-    if (legal.paymentTerms.trim().isNotEmpty) PaymentTerms.keyPaymentTerms: legal.paymentTerms,
-    if (legal.latePenalty.trim().isNotEmpty) PaymentTerms.keyLatePenalty: legal.latePenalty,
-    if (legal.recoveryIndemnity.trim().isNotEmpty) PaymentTerms.keyRecoveryIndemnity: legal.recoveryIndemnity,
-    if (legal.escompte.trim().isNotEmpty) PaymentTerms.keyEscompte: legal.escompte,
-  };
+  if (terms == null && !_datesGoodsApart(country)) return null;
+  final legal = InvoiceLegal.fromJson(workspace.invoiceLegal);
+  final member = business.memberOf(memberId);
+  final capacity = _capacityOf(customer?.capacity ?? member?.customerCapacity, legal.customerCapacity);
+  final exigibility = exigibilityOf(legal, country, reference: demoTaxReference());
   return {
     'schema': 1,
     'seller_kind': legal.sellerKind,
     'seller_country': country,
-    'buyer_country': country,
-    'buyer_capacity': 'consumer',
-    'capacity_source': 'none',
-    'terms_source': 'workspace',
-    'clauses': clauses,
+    'buyer_country': (customer?.country.trim() ?? '').isEmpty ? country : customer!.country.trim().toUpperCase(),
+    'buyer_capacity': capacity.of,
+    'capacity_source': capacity.source,
+    'terms_source': PaymentTerms.sourceOf(member?.paymentTerms),
+    'clauses': PaymentTerms.ofLegal(legal).mergedWith(member?.paymentTerms).toJson(),
     'legal_form': legal.legalForm,
     'registration': legal.registration,
     'insurance': legal.insurance,
     'special_mentions': legal.specialMentions,
-    'vat_exigibility': exigibilityOf(legal, country, reference: demoTaxReference()),
-    'terms': terms,
+    'vat_exigibility': exigibility,
+    // the day of the goods apart, where the country's policy in force has one
+    goodsExigibilityKey: ?goodsExigibilityOf(exigibility, country, asOf: isoDay(today), reference: demoTaxReference()),
+    'terms': ?terms,
   };
+}
+
+/// Whether any version of the rule of [country] gives goods a day of their own.
+bool _datesGoodsApart(String country) => demoTaxReference()
+    .history(TaxDomain.taxPoint, country, 'policy')
+    .any((row) => (row.value as TaxPointValue).goods.isNotEmpty);
+
+/// How the invoice sorts its buyer, and who said so: what the customer [stated], else the [usual] customer of the business,
+/// else a consumer, as every private customer of the Demo is.
+({String of, String source}) _capacityOf(String? stated, String? usual) {
+  bool says(String? capacity) => CustomerCapacity.fromWire(capacity) != CustomerCapacity.unknown;
+  return says(stated)
+      ? (of: stated!, source: 'member')
+      : says(usual)
+      ? (of: usual!, source: 'workspace')
+      : (of: CustomerCapacity.consumer.wire, source: 'none');
 }

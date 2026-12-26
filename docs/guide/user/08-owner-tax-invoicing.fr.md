@@ -397,11 +397,38 @@ La TVA de chaque facture devient exigible le jour que fixe la loi de votre pays 
 
 - La règle légale pour les prestations de services : les encaissements en France ; le mois où la prestation est exécutée en Allemagne et en Espagne, les acomptes à leur encaissement ; la facture ou le paiement, au premier des deux, en Italie, au Royaume-Uni et au Canada ; la facture en Suisse.
 - Sur les encaissements, une facture payée en plusieurs fois tombe dans autant de périodes que de paiements. Un avoir compte à son émission (sur les encaissements, à son remboursement), jamais dans la période de la facture qu'il corrige.
-- Le choix est imprimé sur chaque facture — l'option pour les débits avec la mention légale — et pilote à l'identique la [déclaration de TVA](help:user.money.vat.declaration), le rapport de TVA et les exports FEC et DATEV. Un espace français qui n'avait jamais choisi suit les encaissements, et son propriétaire en est averti une fois.
+- Le choix est imprimé sur chaque facture — l'option pour les débits avec la mention légale — et pilote à l'identique la [déclaration de TVA](help:user.money.vat.declaration), le rapport de TVA et les exports FEC et DATEV. Un espace français qui n'avait jamais choisi suit les encaissements pour les services et les livraisons pour les biens, et son propriétaire en est averti une fois.
 - L'option qui vous concerne est une question fiscale pour votre comptable.
 - Une facture garde la règle qu'elle a imprimée : émise sur les encaissements, elle attend le paiement ; portant l'option pour les débits, elle est exigible dès son émission, quel que soit le choix ultérieur de l'espace.
 
-**Voir aussi:** [Préparer la déclaration de TVA](help:user.money.vat.declaration)
+**Voir aussi:** [Préparer la déclaration de TVA](help:user.money.vat.declaration) · [Biens et services en France](help:user.money.vat.due-goods)
+
+<!-- anchor: user.money.vat.due-goods -->
+### Biens et services en France
+
+**Public:** Propriétaire
+
+Vous vendez des biens et des services en France et vous voulez savoir quel mois la TVA de chacun devient exigible. Ils suivent deux jours différents, même quand une facture contient les deux :
+
+- Les biens : à leur livraison, même si la facture n'est pas payée.
+- Les services : à leur encaissement. Le paiement d'une partie de la facture compte pour les services selon leur part dans celle-ci.
+- Un acompte : à son encaissement, même pour des biens.
+
+**Étapes**
+
+1. Ouvrez [Identité légale et facturation électronique](app:/legal-identity). Dans **Exigibilité de la TVA**, gardez **Services à l'encaissement, biens à la livraison**. Si vous avez opté pour les débits, choisissez **Sur les débits (à la facture)** : biens et services ont alors un seul jour, celui de la facture.
+2. Facturez les biens et les services comme vous le souhaitez, séparément ou ensemble.
+3. Ouvrez [Déclaration de TVA](app:/vat-declarations) et préparez celle du mois : elle contient les biens livrés dans le mois et l'argent reçu pour les services.
+
+Par exemple, une facture de décembre contient 600,00 € de biens et 600,00 € de services, TVA de 20 % comprise, et la moitié est payée en janvier. La TVA due est de 100,00 € en décembre, pour les biens, et de 50,00 € en janvier, pour la moitié des services. Les derniers 50,00 € suivent avec le reste de l'argent.
+
+**Bon à savoir**
+
+- La facture le dit. Avec des services seulement : « TVA acquittée sur les encaissements. » Avec des biens et des services : « TVA sur les prestations de services acquittée sur les encaissements. » Avec des biens seulement, elle ne dit rien du jour.
+- Une facture émise avant cette règle garde celle qu'elle a imprimée. Un avoir suit la facture qu'il crédite.
+- La règle suit les textes officiels (CGI, art. 269, 2). Aucun professionnel ne l'a encore confirmée : faites-la confirmer par votre comptable pour votre entreprise.
+
+**Voir aussi:** [Exigibilité de la TVA](help:user.money.vat.due) · [Préparer la déclaration de TVA](help:user.money.vat.declaration)
 
 <!-- anchor: user.money.vat.account -->
 ### Compte de TVA
@@ -1171,19 +1198,26 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 
 **Public:** Membre · Administrateur·rice · Propriétaire
 
-Vous avez travaillé sur un projet et vos heures doivent compter pour lui. Vous les saisissez vous-même et voyez si elles ont été acceptées. La page ne vous montre ni tarif ni client.
+Vous avez travaillé sur un projet et vos heures doivent compter pour lui. Vous les mesurez au chronomètre ou les saisissez vous-même, et vous voyez si elles ont été acceptées. La page ne vous montre ni tarif ni client.
 
 <p><img src="images/user-invoicing-project-time.fr.jpg" width="280"></p>
 
 **Étapes**
 
-1. Ouvrez [Temps](app:/time) dans le menu et touchez **Saisir du temps**.
-2. Choisissez le **Projet**. Si vous n'êtes que dans une équipe, il est déjà choisi.
-3. Indiquez le **Jour** et la **Durée**, par exemple « 2 h » ou « 1:30 ». **Heure de début (facultatif)** garde l'heure à laquelle vous avez commencé.
-4. Dites sous **Qu’avez-vous fait ?** quel était le travail, puis touchez **Enregistrer**.
+1. Ouvrez [Temps](app:/time) dans le menu et touchez **Démarrer**.
+2. Touchez **Arrêter** quand vous avez fini. Votre temps indique alors **Pas encore enregistré**.
+3. Touchez **Compléter** sur ce temps. Vérifiez le **Projet**, le **Jour** et la **Durée**, et dites sous **Qu’avez-vous fait ?** quel était le travail.
+4. Touchez **Enregistrer**.
+
+Sans chronomètre, touchez **Saisir du temps** à côté de **Mon temps** et remplissez le même formulaire. Indiquez la **Durée**, par exemple « 2 h » ou « 1:30 » ; **Heure de début (facultatif)** garde l'heure à laquelle vous avez commencé. Si vous n'êtes que dans l'équipe d'un seul projet, il est déjà choisi.
 
 **Bon à savoir**
 
+- **Pendant que le chronomètre tourne.** Touchez **Indiquer le projet et le travail** pour dire ce qu'il mesure, ou faites-le plus tard avec **Compléter**.
+- **Le même travail, encore.** **Reprendre** sur un temps, ou sur un événement sous **Mes tâches**, démarre un nouveau chronomètre pour ce travail. Celui qui tourne s'arrête à ce moment et attend comme **Pas encore enregistré**.
+- **Sur cet appareil seulement.** Le chronomètre reste sur l'appareil où vous l'avez démarré et continue quand l'application est fermée. **Démarrer** et **Arrêter** n'ont pas besoin de connexion ; **Enregistrer**, si.
+- **Abandonner** retire définitivement un temps que vous n'avez pas enregistré.
+- **Avant d'enregistrer.** Personne d'autre ne voit ce temps, et il ne compte pas.
 - **Qui peut saisir.** **Temps** figure dans le menu tant que **Temps des membres** est activé sous [Fonctionnalités](app:/features), pour qui a le droit **Saisir son temps sur les projets**. Le formulaire propose les projets ouverts dont l'équipe vous nomme. S'il dit que votre tarif manque, demandez à la personne qui suit le projet.
 - **Ce que le formulaire refuse.** Un jour à venir, un jour en dehors des dates du projet et plus de 24 heures dans une saisie. Il le dit au champ, avant tout envoi.
 - **Tant qu'il n'est pas accepté.** Sous **Mon temps**, il indique **En attente d'une décision** ; **Retirer** vous le rend. Un temps refusé, ou resté sept jours sans réponse, vous revient aussi : il indique **Pas encore compté : corrigez-le ou retirez-le**, avec le motif s'il y en a un. Touchez **Corriger et renvoyer** ou **Retirer** : d'ici là, il ne compte pas.

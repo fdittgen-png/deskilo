@@ -11,6 +11,9 @@
 //     pasted into the script, so a crafted value is a command.
 //
 // Lower the number when you fix one; never raise it.
+//
+// And one rule without a count: a run of tests whose log is searched for their
+// names takes one file at a time.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -30,7 +33,11 @@ List<File> _workflowFiles() => filesWithExtension('.github/workflows', '.yml');
 
 List<File> _allActionFiles() => [
   ..._workflowFiles(),
-  for (final f in filesWithExtension('.github/actions', '.yml', recursive: true))
+  for (final f in filesWithExtension(
+    '.github/actions',
+    '.yml',
+    recursive: true,
+  ))
     if (f.path.endsWith('action.yml')) f,
 ];
 
@@ -48,7 +55,8 @@ void main() {
     expect(
       unpinned,
       lessThanOrEqualTo(_unpinnedThirdPartyActions),
-      reason: 'a new third-party action must be pinned by its full commit '
+      reason:
+          'a new third-party action must be pinned by its full commit '
           'SHA; $unpinned unpinned > $_unpinnedThirdPartyActions',
     );
   });
@@ -56,14 +64,17 @@ void main() {
   test('workflows without top-level permissions only fall', () {
     final without = [
       for (final f in _workflowFiles())
-        if (!RegExp(r'^permissions:', multiLine: true)
-            .hasMatch(f.readAsStringSync()))
+        if (!RegExp(
+          r'^permissions:',
+          multiLine: true,
+        ).hasMatch(f.readAsStringSync()))
           f.path,
     ];
     expect(
       without.length,
       lessThanOrEqualTo(_workflowsWithoutPermissions),
-      reason: 'add a top-level `permissions:` (contents: read at least): '
+      reason:
+          'add a top-level `permissions:` (contents: read at least): '
           '$without',
     );
   });
@@ -98,8 +109,31 @@ void main() {
     expect(
       hits,
       lessThanOrEqualTo(_untrustedInsideRun),
-      reason: 'pass inputs and branch refs through `env:` as "\$NAME": '
+      reason:
+          'pass inputs and branch refs through `env:` as "\$NAME": '
           '$hits > $_untrustedInsideRun',
     );
+  });
+
+  test('a run whose log is searched for the names of its tests takes one file at a time', () {
+    // a test that starts while one of another file still runs is counted in the log, and not always named
+    final kept = RegExp(
+      r'^\s*flutter test .*--reporter expanded .*\|\s*tee ',
+      multiLine: true,
+    );
+    final runs = [
+      for (final f in _workflowFiles())
+        for (final m in kept.allMatches(f.readAsStringSync()))
+          f.readAsStringSync().substring(m.start).split('\n').first.trim(),
+    ];
+    expect(
+      runs,
+      isNotEmpty,
+      reason: 'no such run is left: this rule goes with it',
+    );
+    expect([
+      for (final r in runs)
+        if (!r.contains(' --concurrency=1 ')) r,
+    ], isEmpty);
   });
 }

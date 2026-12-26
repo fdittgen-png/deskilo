@@ -3649,6 +3649,8 @@ Choose **Add a customer** and give a company or a name, the postal address, the 
 
 A customer added by mistake is never deleted: open it and choose **Archive**. After a question, it is marked **Archived** and is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it, and **Take back** offers it again. A member who chose a billing identity appears in the same list, marked **Member**; their billing identity is changed with the member, not archived here. Whoever may only read the customers opens each one and reads every field.
 
+**A customer becomes a member.** Open the customer and choose **Make a member** (you need the right to manage customers and the right to manage members): they appear among the members, and their number, invoices, passes and bookings stay. If somebody has access to their invoices, the page asks whether that access stays or ends; the step cannot be taken back there.
+
 **Customer groups.** Sort your customers into groups of your own: open **Settings**, then **Master data**, then **Customer groups**, tap **New group** and give a **Code** (at most 20 characters, no two alike) and a **Name**. Once there is a group, the form of a customer offers **Customer group**, and the list has a chip per group that keeps only its customers. A group that is no longer needed is archived: it stays on the customers that have it and is given to no other, until **Take back** offers it again. Creating and changing groups needs the right to manage billing customers.
 
 **Other addresses.** A customer's record lists, under **Other addresses**, the places you keep beside the address it is billed at, such as a warehouse or a second shop. Choose **New address** and give the **Name of the address**, the **Recipient**, the postal address, the country and, if useful, a phone and a note. Turn on **Default for delivery** on the one goods usually go to: a customer has one default at most, and a new one replaces it. **Archive** keeps an address in the record, marked **Archived**; an archived default leaves the customer without one, and **Take back** brings the address back without making it the default again. These addresses never change an invoice: it names the address the customer is billed at. Adding and changing them needs the right to manage billing customers.
@@ -3693,7 +3695,7 @@ When a customer, a supplier or a teacher of yours is a business that also uses D
 - A code that is mistyped, used, expired or revoked is refused with the same words. Asking again after a lost answer asks once; after a refusal, use a new code.
 - Either side ends the link with **End the link**. Their details, writing from the record and the list of what is rented then stop. Your records and documents stay.
 
-**See also:** [Billing customers](help:user.money.customers.billing) · [Account access for a billing customer](help:user.money.customers.access) · [An invoice of a linked business](help:user.money.purchases.linked)
+**See also:** [Billing customers](help:user.money.customers.billing) · [Account access for a billing customer](help:user.money.customers.access) · [An invoice of a linked business](help:user.money.purchases.linked) · [Orders with linked businesses](help:user.money.orders.linked)
 
 ### Send an invoice straight to a linked business
 
@@ -3860,7 +3862,7 @@ When the customer wants the goods by a certain day, set **Wanted by**. That day 
 
 **Where a line's price comes from.** A line that sells an item or a service of your catalogue takes its configured price, for the document's customer and date, and says under the line where it comes from. A price agreed with this customer for the item comes first (**Negotiated price**). Otherwise it is the lower of today's promotion (**Promotion price**), or the **List price** without one, and the list price less the percentage agreed with the customer (**Negotiated discount**). The list price, and the percentage when there is one, stand beside it. Tap where the price comes from to see the price used, the list price it replaced and the day the agreement with the customer started. Type another price and the line reads **Price entered by hand**: it stays, also when you change the quantity, until you choose **Use the configured price**. With **Price negotiations** or **Promotions** switched off, that part does not count. If a configured price changed since you saved the draft, sending the quote is refused with both prices: open the draft and save it to take the new ones, look at them, then send it.
 
-Once the customer has answered, choose **Record the answer** on a sent quote: you record their answer as the issuer (accepted or declined, the date, how it reached you); it is your record, not their signature, and an offer past its date can no longer be accepted. For an accepted quote choose **Invoice this quote**, set the dates and **Check the invoice**: the invoice is previewed from the accepted revision and set against what was accepted. If it differs (the date, the customer's details or the tax facts changed) you confirm that you reviewed it; what cannot be issued yet is named. Then **Issue the invoice**: one quote makes one invoice, whatever happens next to that invoice.
+Once the customer has answered, choose **Record the answer** on a sent quote: you record their answer as the issuer (accepted or declined, the date, how it reached you); it is your record, not their signature, and an offer past its date can no longer be accepted. For an accepted quote choose **Invoice this quote**, set the dates and **Check the invoice**: the invoice is previewed from the accepted revision and set against what was accepted. If it differs (the date, the customer's details or the tax facts changed) you confirm that you reviewed it; what cannot be issued yet is named. Then **Issue the invoice**: one quote makes one invoice, beside the one of its deposit, whatever happens next to that invoice. To be paid a part before you invoice, see [A deposit on a quote](help:user.money.quotes.deposit).
 
 How long a new quote stays valid when you state no end date, and the longest validity you accept, are your own settings: **A new quote is valid for** (30 days to begin with) and **A quote may be valid for at most** (365 days to begin with), in the workspace settings. A longer validity is refused when the quote is saved.
 
@@ -3869,6 +3871,36 @@ How long a new quote stays valid when you state no end date, and the longest val
 When your customer orders by their own numbers, you find the article by them: see [Customers' own codes](help:user.money.customer-codes).
 
 On a sent quote, **Share the PDF** opens the offer as a document: a quote, with its own reference and how long it is valid, the customer, the lines and what they come to as they were frozen when it was sent (the net, the VAT per rate and the total). It is never an invoice and carries no invoice number. You can view it, save it or share it.
+
+### A deposit on a quote
+
+**Audience:** Administrator · Owner
+
+Your customer accepted a quote and pays a part before you begin. That part gets an invoice of its own, with its VAT, and the final invoice takes it off.
+
+**Steps**
+
+1. Open the accepted quote, or the confirmed order made from it, and choose **Ask for a deposit** under **More**. On the order, the form **Record a payment** offers it too, below its hint.
+2. Choose **A share** (30 % is proposed) or **An amount**, which includes the VAT. Set the **Due date** and tap **Check the invoice**: you read the net, the VAT and the total, shared over the rates of the quote. Nothing is issued yet.
+3. Tap **Issue the invoice**, then **Open the invoice** to send it like any other.
+4. Once the deposit is paid, tap **Invoice the rest**, which stands where **Invoice this quote** stood. The check shows the agreed lines, below them the deposit that is taken off, and what remains.
+
+**What the customer gets.** An invoice with its own number that names the quote and, where you asked a share, that share. In France the deposit of a private customer is called *arrhes*. The final invoice names the number of the deposit invoice.
+
+**What the quote says.** The quote and its order show **Deposit** with its amount and its invoice, which opens from there. Below it stands how it is paid: not paid yet and the day it is due, partly paid and what is still due, **A payment waits for approval.**, or the day it was paid.
+
+**When it is not paid.** The rest can be invoiced only once the deposit is paid in full. Until then **Check the invoice** says what is due and offers two ways: **Record a payment**, or **Cancel the deposit invoice** with a credit note. After that you invoice the whole, or ask for another deposit. While a payment waits for approval, it has to be approved first.
+
+**Give it back.** Before the rest is invoiced, issue a credit note on the deposit invoice and pay the money back. Afterwards the final invoice is credited first: everything that came back in one credit note, together with the line that takes the deposit off. Then the deposit invoice can be credited.
+
+**Good to know**
+
+- A quote has one deposit at a time, above zero and below its total. Once it was credited in full, you can ask for another.
+- If the order became smaller than its deposit, the rest cannot be invoiced: cancel the deposit invoice and invoice the whole.
+- A deposit on a quote is possible where the country of your business invoices one: France and the United Kingdom today. Elsewhere the check says so, and you invoice the quote as a whole.
+- You need the right to issue invoices, and **Customer quotes** switched on. While it is off, the order still shows a deposit that was asked, and the rest is invoiced from there.
+
+**See also:** [Follow one invoice](help:user.invoicing.open) · [Credit notes](help:user.money.invoices.credit-note) · [Pay back a credit note](help:user.money.invoices.pay-back)
 
 ### Sales orders
 
@@ -3908,7 +3940,7 @@ A confirmed order never changes. Under **Corrections**, **Amend** opens another 
 
 **How it is paid.** A customer can have a usual payment method: choose it under **Usual payment method** in the customer's editor (shown while sales orders are on). A new order of that customer shows it under **Payment method** and takes it, unless you choose another method or **None**. The order keeps its method when the customer's changes later, and once the order is confirmed its method is fixed with it; an amendment keeps it. The order and its printed confirmation say **Payment method:** beside the payment terms. Once the order is invoiced, the order and the list say whether its invoice is **Unpaid**, **Partly paid** with what is still open, or **Paid**: this is read from the invoice and its payments, so a payment taken back makes it open again. An invoice you cancelled reads **Invoice cancelled** and owes nothing; the order stays invoiced. A credit note lowers what is open, and an invoice credited in full reads **Credited**. Before the invoice nothing is shown. The invoice of the order takes the method with it: it prints the same **Payment method:** beside its payment terms, and its electronic form states it too, with your account for a bank transfer only. An invoice without an order, or one issued before this existed, states no method. The method is information: it charges no fee and starts no payment.
 
-**Paid in advance.** When money comes in before the invoice, open the confirmed order and choose **Record a payment**: the customer is the order's, the method the one agreed on it, and the amount what is left of its total; change what differs. The payments of one order never pass its total. Like every payment you record for somebody else, it waits for its confirmation, and until then the order says that the amount awaits it. A customer without an account cannot confirm it, so your validators do: somebody other than you, or you as the owner where the validation rule for payments says **The owner may validate their own**. Then the order says how much was received in advance, and the money is a credit on the customer's account. It is no invoice and no VAT is worked out on it: depending on the law your business is under, an advance may need an invoice of its own. Once the order is invoiced, it proposes **Assign … to this invoice**, which opens the payment with the customer's open invoices; nothing is assigned by itself. If you cancel the order, the credit stays on the customer's account. Once the order is invoiced, a payment is recorded on its invoice, like on any other: open it and tap **Payment received**, with the same method and what is still due already filled in; see [Follow one invoice](help:user.invoicing.open).
+**Paid in advance.** When money comes in before the invoice, open the confirmed order and choose **Record a payment**: the customer is the order's, the method the one agreed on it, and the amount what is left of its total; change what differs. The payments of one order never pass its total. Like every payment you record for somebody else, it waits for its confirmation, and until then the order says that the amount awaits it. A customer without an account cannot confirm it, so your validators do: somebody other than you, or you as the owner where the validation rule for payments says **The owner may validate their own**. Then the order says how much was received in advance, and the money is a credit on the customer's account. It is no invoice and no VAT is worked out on it: depending on the law your business is under, an advance may need an invoice of its own. Where the order was made from a quote and a deposit can be asked, the form offers **Ask for a deposit** below that sentence: see [A deposit on a quote](help:user.money.quotes.deposit). Once the order is invoiced, it proposes **Assign … to this invoice**, which opens the payment with the customer's open invoices; nothing is assigned by itself. If you cancel the order, the credit stays on the customer's account. Once the order is invoiced, a payment is recorded on its invoice, like on any other: open it and tap **Payment received**, with the same method and what is still due already filled in; see [Follow one invoice](help:user.invoicing.open).
 
 **A discount on the order.** Under **Order discount** in the editor, give a percentage from 0 to 100 on the whole order. Each line that sells something of your catalogue then costs its list price less that percentage, and reads **Order discount** with the list price and the percentage beside it. It stands in place of what was agreed with the customer and of a promotion, also when those are lower: beside the line you still read what the **negotiated price would be**. Prices entered by hand stay, and so do lines that sell nothing of the catalogue, a delivery charge for example, and items without a list price. The discount is always taken from the list price, so it counts once however often you save. Empty the field and save, and the lines take their configured prices again. An amendment keeps the discount and the confirmed prices; change the discount there and its lines are priced again. The largest discount allowed is the setting **Largest discount on an order**. A quotation has no such discount.
 
@@ -3979,6 +4011,56 @@ Your customer orders by the numbers they use themselves. You want to find your a
 - Whoever may see the billing customers sees the codes. Adding and changing them also takes **Move goods in and out of stock**. A code you no longer want is not deleted: switch off **In use**, and it finds nothing any more.
 
 **See also:** [Quotes](help:user.money.quotes) · [Sales orders](help:user.money.orders) · [Deliver goods apart from the invoice](help:user.money.goods-delivery)
+
+### Orders with linked businesses
+
+**Audience:** Administrator · Owner
+
+Your customer or your supplier also uses DesKilo, and your quote or order should arrive there without being typed a second time.
+
+The two businesses are linked both ways: one is the customer, the other the supplier (see [Work with a linked business](help:user.money.customers.link)). Both have switched on **Orders with linked businesses** in [Features](app:/features). For a quote or a sales order you need the right **Issue invoices & match payments**, for a purchase order the right **Capture supplier bills**.
+
+<!-- image: user-money-orders-linked -->
+
+**Steps**
+
+1. Send the quote, confirm the sales order or send the purchase order as ever. Its page then has a card with the name of the linked business.
+2. Choose **Send to … in DesKilo**. If the customer or supplier is linked with several businesses, there is one button for each. The other business reads the terms: the number, the lines with their quantities and net prices, and the days. It reads nothing else of the document.
+3. The card says where the document stands: since when it waits and in which version, that it was accepted, that it was sent back and why, or that the link has ended.
+4. When the document has a new revision, choose **Send the new version**. Until then the other business has the version before.
+
+**Good to know**
+
+- **When it is accepted.** The other business then has its own order. From an accepted quote you make your sales order with **Create the order**, as ever.
+- **When it is sent back.** Change a quote and send its new revision first. An order can also go again as it is, with **Send again**.
+- **Net amounts.** All amounts are net; your own VAT is in your own document. A line whose total does not come from a price in whole cents cannot be sent: the app names the line, and nothing is sent.
+- **When the link ends,** the documents of both businesses stay as they are. What was still waiting can no longer be accepted.
+
+**See also:** [Sent by linked businesses](help:user.money.orders.received) · [Work with a linked business](help:user.money.customers.link) · [Quotes](help:user.money.quotes)
+
+### Sent by linked businesses
+
+**Audience:** Administrator · Owner
+
+A linked supplier sent you a quote or an order, or a linked customer ordered from you. You read it, answer it, and your own order is made from it.
+
+<!-- image: user-money-orders-received -->
+
+**Steps**
+
+1. Open [Purchase orders](app:/money/purchase-orders) for what a supplier sent, or [Sales orders](app:/money/orders) for what a customer sent. It stands above the list, under **Sent by linked businesses**, with its net total. If you belong to several businesses, **Needs you** in Me counts it among what is to decide in this one.
+2. Tap it to read the lines, the net total and the days. If it was sent more than once, **Versions** says what each version changed.
+3. Choose **Accept**. Your own document is made: from a quote your purchase order, which already reads **Sent**; from a sales order the draft of a purchase order; from a purchase order the draft of a sales order.
+4. Or choose **Ask for a change** on a quote, **Send back** on an order, and write the reason under **What should change**. The other business reads it and can send a new version.
+
+**Good to know**
+
+- **Who may answer.** Whoever may write the order: with the right **Capture supplier bills** what suppliers sent, with **Issue invoices & match payments** what customers sent. Others do not see it.
+- **Add to my items.** A line of a supplier that is not one of your items yet becomes one with **Add to my items**. The item is not for sale: give it a sales price and switch on **Can be sold** when you want to sell it. If the supplier gives an article code, the next order finds the item by itself. The button is there while **Stock: items, places, deliveries, moves** is on, for whoever may also manage the services and the stock, and not on a line for a service.
+- **A new version while you read.** The page shows it and says so. Nothing is answered until you answer that version.
+- **In the demo,** looking through **The owner**, a quote of Kessler Conseil that was sent twice waits in the purchase orders of Atelier du Marché.
+
+**See also:** [Orders with linked businesses](help:user.money.orders.linked) · [Record a delivery](help:user.money.purchases.delivery) · [An invoice of a linked business](help:user.money.purchases.linked)
 
 ### Picking a line from your services
 
@@ -4900,6 +4982,7 @@ You rent a level, an office, a table or a seat of your business to a company tha
 - The bands of one unit must not overlap; the rate card says so before it is saved.
 - The rental is a booking of the place for the customer: nobody else books it then (a rented level holds everything in it), and a class held in it refuses the time.
 - The customer is charged on their account; cancelling the booking takes the charge back. When the rental is already on an invoice, that invoice stays as it is: the question before cancelling names it, and **Credit the invoice** opens a credit note for this rental alone. A place without a price for that length cannot be rented out: the task says so, and **Set the price** opens its rental prices.
+- A member can rent too: choose them in **Customer**, where the members stand under the customers, and nobody is entered a second time. Whoever rents sees the booking, and only you change or cancel it.
 - A place on a floor you rent from someone else is rented to a customer only when its lease says so, with **Rent out to customers**. If it does not, the task says so, and whoever may manage the rented rooms goes on with **Open the rented rooms**. When no active lease is recorded, the task says so; whoever may manage the rented rooms goes on with **Record the lease**, or with **It is our own floor** to mark the floor as yours, which makes the place rentable.
 - A repeated rental holds at most 60 dates. Each keeps its time of day and is a booking with its own charge: cancelling one leaves the others. A month without that day takes its last day.
 - Only dates that are taken are left out. When a date is refused for another reason, such as a missing price, no date is booked and the form names it. A whole site does not repeat.
@@ -5247,7 +5330,8 @@ You want to turn one single feature on or off.
 
 - Switch a feature on and every part of it appears: the tab, the button, the link. Switch it off and none remains, even a saved link.
 - A feature that needs another sits under it with **Requires…** and says **Waiting on the feature above** while the parent is off. Its own choice is kept.
-- Switching a feature on can also switch on what it needs. The app tells you.
+- Switching a feature on can also switch on what it needs, even where that stands elsewhere in the list. One question names all of it first, and one yes switches it on.
+- If a feature you work with needs one that was switched off, a line on this page offers to switch it on or to switch the feature off as well. Until you choose, everything works as before.
 - A feature in **Alpha** asks you to confirm first: it may change and has known limits. A **Beta** feature carries a small mark and comes on at once.
 - To switch several on in one go, tap **Switch on together**, tick them and tap **Switch on**. All of them come on in one step with what they need, or none does.
 - Something already done stays done. An invoice issued while a feature was on keeps what it says.
@@ -6008,6 +6092,7 @@ Somebody you have only invoiced so far is found too when you book or sell and ma
 3. Tap a column's header to sort by it: **Until** puts what ends first at the top.
 4. To sell before any booking, tap **Sell a pass**. Type the client's name and pick them, choose the product (each shows its price with VAT and what it gives), and tap **Sell a pass**. The invoice is written, and the pass counts once it is paid.
 5. For someone new, tap **New client** (on a phone, under the ⋮) and book their first class or appointment. They are then in the list, and you can sell them a pass.
+6. For their invoice, open the client and tap **Address and tax details**: it opens the form of the record they already have. Somebody with an account keeps both in their own profile, and the page says so.
 
 **Good to know**
 
@@ -7860,11 +7945,37 @@ Each invoice's VAT falls due on the day the law of your country sets — when yo
 
 - The legal rule for services: on receipts in France; the month the service is performed in Germany and Spain, advance payments when received; the invoice or the payment, whichever comes first, in Italy, the United Kingdom and Canada; the invoice in Switzerland.
 - On receipts, an invoice paid in instalments falls into as many periods as it had payments. A credit note counts when it is issued (on receipts, when refunded), never in the period of the invoice it corrects.
-- The choice is printed on every invoice and drives the [VAT declaration](help:user.money.vat.declaration), the VAT report and the FEC and DATEV exports alike. A French space that never chose follows receipts, and its owner is told once.
+- The choice is printed on every invoice and drives the [VAT declaration](help:user.money.vat.declaration), the VAT report and the FEC and DATEV exports alike. A French space that never chose follows payments for services and deliveries for goods, and its owner is told once.
 - Which option applies to you is a tax question for your accountant.
 - An invoice keeps the rule it printed: one issued on receipts waits for the money, one that printed the option for the debits is due when issued, whatever the space chooses later.
 
-**See also:** [Preparing the VAT return](help:user.money.vat.declaration)
+**See also:** [Preparing the VAT return](help:user.money.vat.declaration) · [Goods and services in France](help:user.money.vat.due-goods)
+
+### Goods and services in France
+
+**Audience:** Owner
+
+You sell goods and services in France and want to know in which month the VAT of each falls due. They follow two different days, also when one invoice holds both:
+
+- Goods: with their delivery, even while the invoice is unpaid.
+- Services: when they are paid. A payment of part of the invoice counts for the services by their share of it.
+- A deposit: when it is paid, also for goods.
+
+**Steps**
+
+1. Open [Legal identity & e-invoicing](app:/legal-identity). In **VAT falls due**, keep **Services when paid, goods on delivery**. If you opted for the debits, choose **On invoices (accrual)**: goods and services then have one day, that of the invoice.
+2. Invoice goods and services as you like, apart or together.
+3. Open [VAT declaration](app:/vat-declarations) and prepare the month: it holds the goods delivered in it and the money received for services.
+
+For example, an invoice of December holds €600.00 of goods and €600.00 of services, VAT of 20 % included, and half of it is paid in January. The VAT due is €100.00 in December, for the goods, and €50.00 in January, for half of the services. The last €50.00 follow with the rest of the money.
+
+**Good to know**
+
+- The invoice says it in French. With services only: "TVA acquittée sur les encaissements." With goods and services: "TVA sur les prestations de services acquittée sur les encaissements." With goods only, it says nothing about the day.
+- An invoice issued before this rule keeps the one it printed. A credit note follows the invoice it credits.
+- The rule follows the official French texts (CGI, art. 269, 2). No professional has confirmed it yet: have your accountant confirm it for your business.
+
+**See also:** [When VAT falls due](help:user.money.vat.due) · [Preparing the VAT return](help:user.money.vat.declaration)
 
 ### VAT account
 
@@ -8589,19 +8700,26 @@ You make a project for a customer, record the work done on it, and see what it s
 
 **Audience:** Member · Administrator · Owner
 
-You worked on a project and want your hours to count for it. You record them yourself and see whether they were accepted. The page shows you no rate and no customer.
+You worked on a project and want your hours to count for it. You time them or enter them yourself, and you see whether they were accepted. The page shows you no rate and no customer.
 
-![](assets/help/images/user-invoicing-project-time.en.b2f8d7b70.jpg)
+![](assets/help/images/user-invoicing-project-time.en.b13c41ead.jpg)
 
 **Steps**
 
-1. Open [Time](app:/time) in the menu and tap **Record time**.
-2. Choose the **Project**. If you are on the team of one only, it is chosen already.
-3. Enter the **Day** and the **Duration**, for example "2 h" or "1:30". **Start time (optional)** keeps the hour you began.
-4. Say under **What did you do?** what the work was, then tap **Save**.
+1. Open [Time](app:/time) in the menu and tap **Start**.
+2. Tap **Stop** when you are done. Your time now says **Not saved yet**.
+3. Tap **Finish** on that time. Check the **Project**, the **Day** and the **Duration**, and say under **What did you do?** what the work was.
+4. Tap **Save**.
+
+Without a timer, tap **Record time** beside **My time** and fill in the same form. Enter the **Duration**, for example "2 h" or "1:30"; **Start time (optional)** keeps the hour you began. If you are on the team of one project only, it is chosen already.
 
 **Good to know**
 
+- **While the timer runs.** Tap **Enter project and work** to say what it is for, or do it later at **Finish**.
+- **The same work again.** **Continue** on a time, or on an event under **My assignments**, starts a new timer for that work. A timer that runs ends at that moment and waits as **Not saved yet**.
+- **On this device only.** The timer is kept on the device you started it on, and goes on while the app is closed. **Start** and **Stop** need no connection; **Save** does.
+- **Discard** removes a time you have not saved, for good.
+- **Before you save.** Nobody else sees the time, and it counts for nothing.
 - **Who can record.** **Time** stands in the menu while **Members' time** is on under [Features](app:/features), for whoever has the right **Record own time on projects**. The form offers the open projects whose team names you. If it says that your rate is missing, ask the person who looks after the project.
 - **What the form refuses.** A day still to come, a day outside the dates of the project, and more than 24 hours in one entry. It says so at the field, before anything is sent.
 - **Until it is accepted.** Under **My time** it says **Waiting for a decision**; **Take back** returns it to you. A time that is declined, or that nobody answers for seven days, comes back too: it says **Not counted yet: correct it or remove it**, with the reason if one was given. Tap **Correct and send again** or **Remove**: until then it counts for nothing.
@@ -10119,7 +10237,7 @@ You want a picture of the whole before you choose anything. DesKilo groups its f
 **Good to know**
 
 - A new space starts with a sensible set of features on; you do not have to decide on them one by one. Switching a feature off stops new business only and deletes nothing.
-- A feature that needs another one switches it on with it, and the screen names what came on. See [A feature switch](help:user.features.switch).
+- A feature that needs another one switches it on with it, after one question that names all that comes on. See [A feature switch](help:user.features.switch).
 - Features marked alpha ask for your consent when you switch them on. Beta features carry a small mark and ask nothing.
 
 **See also:** [Switch features on and off](help:user.features.processes)
@@ -10518,7 +10636,7 @@ Everything else is Platform and off: kiosk and badges, several sites, accessory 
 
 You want to switch something on and be sure it works, or switch something off without breaking what hangs from it.
 
-Many features sit under another one. **Online payments** needs **Money tab**; **Payment reminders** needs **Invoices**; **Automatic payment reminders** needs **Payment reminders**; **VAT declarations** needs **VAT management**, which needs **Invoices**. In the **Switches** list a feature that needs another one shows **Requires** followed by the name of its parent.
+Many features sit under another one. **Online payments** needs **Money tab**; **Payment reminders** needs **Invoices**; **Automatic payment reminders** needs **Payment reminders**; **VAT declarations** needs **VAT management**, which needs **Invoices**. In the **Switches** list a feature that needs another one shows **Requires** followed by the names of what it needs.
 
 **What the app does**
 
@@ -10746,6 +10864,7 @@ Then receive a delivery, move goods to a shelf, and take one out: the Stock page
 - A business that has switched the goods ledger on but has no place or item yet is shown **Add your first place** and **Add your first item** on the Stock page.
 - Switching a function off deletes nothing: what was recorded stays and can be read again.
 - Try it first in the Demo, where the shop keeps stock already. See [Switching off deletes nothing](help:setup.features.off).
+- **Orders with linked businesses.** When a customer or a supplier of yours is a linked business, its quotes and orders can come and go without being typed twice. Both businesses switch on **Orders with linked businesses**. The seller also needs **Sales orders**, and **Customer quotes** for quotes; the buyer **Purchases** and **Order from suppliers**. Whoever may write the order may answer. See [Orders with linked businesses](help:user.money.orders.linked).
 
 **See also:** [The order to switch things on](help:setup.features.order) · [Features that need other features](help:setup.features.dependencies)
 
@@ -10956,6 +11075,7 @@ You want one place that says, for the main features, what members get, what it n
 | **VAT management** | VAT rates and pickers (Beta). | **Invoices**, VAT regime | Billing administrator |
 | **VAT declarations** | The periodic return. | **VAT management** | Billing administrator |
 | **VAT groups**, **VAT rate versions**, **VAT by counterparty** | Finer VAT handling. | **VAT management** | Billing administrator |
+| **Orders with linked businesses** | A quote or an order goes to a linked business, which accepts it and has its own order (Beta). | **Sales orders** at the seller, **Order from suppliers** at the buyer, a link between the two | Owner |
 
 *Documents & information, Operations, Integrations*
 
@@ -12197,7 +12317,7 @@ You want to know which of your mistakes the app will point out, and where it wil
 
 | Guard | What it catches | Where you see it |
 |---|---|---|
-| A feature that needs another | A feature cannot work without the one it needs. Switching a feature on switches its parent on and names what came on. Switching a parent off holds its children back and keeps their own choice. | **Features**: the switch flow with its preview, **Requires…** and **Waiting on the feature above** |
+| A feature that needs another | A feature cannot work without the one it needs. Switching a feature on switches on what it needs, after one question that names all of it. Switching a parent off holds its children back and keeps their own choice. | **Features**: the switch flow with its preview, **Requires…** and **Waiting on the feature above** |
 | A process held back | A feature that is on but waits for something that is off. | **Features**, **Processes** view: the state **Needs attention** and its filter chip |
 | The readiness list | One line per area of the space, with its state, who acts and where to set it. Areas: **Opening days, time zone and currency**, **Bookable places on the floor plan**, **Membership plans and tariffs**, **Invite the first members**, **How members pay**, **Roles and who validates requests**, **Export and recovery**, **What members may do**, **Details your features need (identity, bank, platforms)**, **A first booking** and, when relevant, **The space's legal identity and address** (only with **Invoices** on), **Server and database version** and **Assistant access (optional)** (the latter only with the MCP interface on). | **Setting up this space**, at the top of [Workspace](app:/workspace-settings?section=business) |
 | The line that stops a first booking | The areas the list marks **Needed for a first booking**: a time zone, a currency, an open weekday, one seat, members who hold **Book and use reservations** (a new space grants them nothing), and, when a validation rule of any kind asks for more validators than exist, those validators. The rest is optional and can be set aside with **Later**. | **Before anyone can book here**, on the Get started card of [Reserve](app:/reserve) |

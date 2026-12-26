@@ -11,7 +11,7 @@ AS $function$
            case when jsonb_typeof(p_flags -> f.key) = 'boolean' then (p_flags -> f.key)::boolean
                 else coalesce((f.value ->> 'default')::boolean and (f.value ->> 'core')::boolean, false) end), '{}'::jsonb)
          || coalesce((select jsonb_object_agg(e.key, e.value)
-                        from registry r cross join jsonb_each(coalesce(p_flags, '{}'::jsonb)) e
+                        from registry r cross join jsonb_each(coalesce(public.feature_flags_without_marks(p_flags), '{}'::jsonb)) e
                        where not r.features ? e.key
                          and jsonb_typeof(e.value) = 'boolean'), '{}'::jsonb)
     from registry r cross join lateral jsonb_each(r.features) f;

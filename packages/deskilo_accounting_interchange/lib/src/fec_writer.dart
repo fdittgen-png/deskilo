@@ -109,20 +109,44 @@ class FecWriter {
     final points? => VatTaxPointIndex(points),
     null => null,
   };
-  bool deferred(Invoice invoice, int booked) {
-    final tax = index;
-    return tax != null &&
-        booked != 0 &&
-        tax.vatAwayFrom(invoice.id, dayOf(invoice.issuedAt), booked);
+  /// Which part of the [booked] VAT of [invoice] waits for its tax point.
+  TaxWaiting waitingOf(Invoice invoice, int booked) =>
+      index?.waitingOf(invoice.id, dayOf(invoice.issuedAt), booked) ?? noTaxWaits;
+
+  /// The VAT of [total] on the sales entry [number]: what is due at once on the collected account, what waits for its
+  /// tax point on the pending one.
+  void writeTax(
+    Invoice invoice,
+    InvoiceVatTotal total,
+    TaxWaiting waiting, {
+    required String number,
+    required String label,
+    required String letter,
+  }) {
+    for (final (:cents, :waits) in taxByWaiting(invoice, waiting,
+        percent: total.percent, category: total.category, vatCents: total.vatCents)) {
+      write(
+        journal: journals.sales.code, journalLabel: journals.sales.label,
+        number: number, date: invoice.issuedAt,
+        account: waits ? accounts.vatPending : accounts.vat,
+        accountLabel: waits ? vatPendingLabel : vatLabel,
+        auxNumber: '', auxLabel: '',
+        pieceRef: invoice.number, pieceDate: invoice.issuedAt,
+        label: label, debitCents: cents < 0 ? -cents : 0, creditCents: cents > 0 ? cents : 0,
+        letter: letter, validDate: invoice.issuedAt,
+      );
+    }
   }
 
   /// One OD entry per tax point day: the VAT due that day leaves the
   /// pending account for the collected one (the reverse for a credit
-  /// note).
-  void releaseVat(Invoice invoice, String label) {
+  /// note). Only the part that waits is released: goods and services wait
+  /// each on their own.
+  void releaseVat(Invoice invoice, String label, TaxWaiting waiting) {
     var ordinal = 0;
     for (final MapEntry(key: day, value: vat)
-        in index!.byDay(invoice.id, (a) => a.vatCents).entries) {
+        in index!.byDay(invoice.id, (a) => a.vatCents,
+            where: (a) => a.atDelivery ? waiting.goods : waiting.rest).entries) {
       if (vat == 0) continue;
       final number = '${journals.misc.code}-${invoice.number}-T${++ordinal}';
       for (final (account, accountLabel, debit) in [
@@ -181,7 +205,7 @@ class FecWriter {
     final slices = _breakdown(invoice, zeroCategory)
         .where((s) => s.netCents != 0 || s.vatCents != 0)
         .toList();
-    final pending = deferred(invoice, [
+    final waiting = waitingOf(invoice, [
       for (final s in slices)
         if (s.vatCents < 0) s.vatCents,
     ].fold(0, (a, b) => a + b));
@@ -207,16 +231,7 @@ class FecWriter {
         letter: letter, validDate: invoice.issuedAt,
       );
       if (slice.vatCents < 0) {
-        write(
-          journal: journals.sales.code, journalLabel: journals.sales.label,
-          number: entry, date: invoice.issuedAt,
-          account: pending ? accounts.vatPending : accounts.vat,
-          accountLabel: pending ? vatPendingLabel : vatLabel,
-          auxNumber: '', auxLabel: '',
-          pieceRef: invoice.number, pieceDate: invoice.issuedAt,
-          label: label, debitCents: -slice.vatCents, creditCents: 0,
-          letter: letter, validDate: invoice.issuedAt,
-        );
+        writeTax(invoice, slice, waiting, number: entry, label: label, letter: letter);
       }
     }
     write(
@@ -228,7 +243,7 @@ class FecWriter {
       label: label, debitCents: 0, creditCents: total,
       letter: letter, validDate: invoice.issuedAt,
     );
-    if (pending) releaseVat(invoice, label);
+    if (waiting.goods || waiting.rest) releaseVat(invoice, label, waiting);
     bookFecRefund(write, invoice, matches[invoice.id], accounts, customersLabel, bankLabel);
   }
 
@@ -267,7 +282,7 @@ class FecWriter {
             .taxCategoryCode;
     final breakdown = _breakdown(invoice, zeroCategory);
     final manyRates = breakdown.length > 1;
-    final pending = deferred(invoice, [
+    final waiting = waitingOf(invoice, [
       for (final total in breakdown)
         if (total.vatCents > 0) total.vatCents,
     ].fold(0, (a, b) => a + b));
@@ -296,27 +311,11 @@ class FecWriter {
         validDate: invoice.issuedAt,
       );
       if (total.vatCents > 0) {
-        write(
-          journal: journals.sales.code,
-          journalLabel: journals.sales.label,
-          number: entry,
-          date: invoice.issuedAt,
-          account: pending ? accounts.vatPending : accounts.vat,
-          accountLabel: pending ? vatPendingLabel : vatLabel,
-          auxNumber: '',
-          auxLabel: '',
-          pieceRef: invoice.number,
-          pieceDate: invoice.issuedAt,
-          label: rateLabel,
-          debitCents: 0,
-          creditCents: total.vatCents,
-          letter: invoice.number,
-          validDate: invoice.issuedAt,
-        );
+        writeTax(invoice, total, waiting, number: entry, label: rateLabel, letter: invoice.number);
       }
     }
 
-    if (pending) releaseVat(invoice, label);
+    if (waiting.goods || waiting.rest) releaseVat(invoice, label, waiting);
 
     bookCredits(invoice);
     final match = matches[invoice.id];

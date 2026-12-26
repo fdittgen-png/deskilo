@@ -49,8 +49,20 @@
   "@vatDeclarationBasisEarlierOf": {
     "description": "#2355 vat tax point: vatDeclarationBasisEarlierOf"
   },
-  "vatTaxPointNoticeFr": "In Frankreich werden Dienstleistungen nach Zahlungseingang besteuert, sofern das Unternehmen nicht zur Besteuerung nach Rechnungsstellung (débits) optiert hat. Dieser Bereich hat nie gewählt; seine Erklärungen folgen jetzt den Zahlungseingängen. Wenn Sie optiert haben, wählen Sie dies unter Rechtliche Identität & E-Rechnung.",
+  "vatTaxPointNoticeFr": "In Frankreich entsteht die Umsatzsteuer auf Dienstleistungen mit dem Zahlungseingang, sofern das Unternehmen nicht zur Besteuerung nach Rechnungsstellung (débits) optiert hat; die auf verkaufte Waren entsteht mit der Lieferung. Dieser Bereich hat nie gewählt; seine Erklärungen folgen bei Dienstleistungen den Zahlungseingängen und bei Waren den Lieferungen. Wenn Sie optiert haben, wählen Sie dies unter Rechtliche Identität & E-Rechnung.",
   "@vatTaxPointNoticeFr": {
     "description": "#2355 vat tax point: vatTaxPointNoticeFr"
+  },
+  "vatExigibilityPaymentGoodsApart": "Dienstleistungen bei Zahlung, Waren bei Lieferung",
+  "@vatExigibilityPaymentGoodsApart": {
+    "description": "The choice on the legal identity page of a French seller: the VAT on services falls due when they are paid, the VAT on goods sold when they are delivered. Stands in the place of vatExigibilityPayment."
+  },
+  "vatExigibilitySubtitleGoodsApart": "In Frankreich entsteht die Umsatzsteuer auf Dienstleistungen mit dem Zahlungseingang oder mit der Rechnung, wenn Sie dazu optiert haben (débits). Die Steuer auf Waren, die Sie verkaufen, entsteht mit der Lieferung, auch wenn die Rechnung noch nicht bezahlt ist. Ihre Wahl betrifft die Dienstleistungen; sie gilt für neue Rechnungen und steht darauf.",
+  "@vatExigibilitySubtitleGoodsApart": {
+    "description": "Help under that choice for a French seller. \"Debits\" is the French option for paying the tax with the invoice; it covers services only."
+  },
+  "vatDeclarationBasisPaymentGoodsApart": "Grundlage: Dienstleistungen bei Zahlung (Steuer auf im Zeitraum erhaltene Zahlungen), Waren bei Lieferung.",
+  "@vatDeclarationBasisPaymentGoodsApart": {
+    "description": "One sentence under a VAT declaration and in the VAT report of a French seller: which payments and deliveries the period holds."
   }
 }

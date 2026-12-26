@@ -8122,10 +8122,90 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce code n’ouvre aucune demande : il est peut-être mal saisi, utilisé, expiré ou révoqué, ou celui de votre propre entreprise. Demandez un nouveau code à l’entreprise. Rien n’a été enregistré.';
 
   @override
+  String get billingCustomerMakeMember => 'En faire un membre';
+
+  @override
+  String get billingCustomerMakeMemberFinal =>
+      'Il n’est pas possible de revenir en arrière ici.';
+
+  @override
+  String get billingCustomerMakeMemberGets =>
+      'Ce client apparaît parmi les membres comme tout membre. Vous pouvez lui donner une formule et l’inviter.';
+
+  @override
+  String get billingCustomerMakeMemberStays =>
+      'Son numéro, ses factures, ses cartes et ses réservations restent. Les factures gardent l’adresse de cette fiche client.';
+
+  @override
+  String billingCustomerMakeMemberTitle(String name) {
+    return 'Faire de $name un membre';
+  }
+
+  @override
   String get billingCustomerManage => 'Gérer';
 
   @override
+  String get billingCustomerMemberAccessAsk =>
+      'Cet accès reste-t-il une fois le client devenu membre ?';
+
+  @override
+  String get billingCustomerMemberAccessEnd => 'Mettre fin à l’accès';
+
+  @override
+  String get billingCustomerMemberAccessEndNote =>
+      'Qui avait l’accès ne voit plus aucune facture de cette fiche. Ce que cette personne achète ensuite en ligne figure sur une fiche à elle.';
+
+  @override
+  String get billingCustomerMemberAccessKeep => 'Garder l’accès';
+
+  @override
+  String get billingCustomerMemberAccessKeepNote =>
+      'Qui a l’accès continue de voir les factures et les paiements de cette fiche, jamais ce que le membre utilise.';
+
+  @override
+  String get billingCustomerMemberAccessMissing =>
+      'Dites d’abord si l’accès reste ou prend fin.';
+
+  @override
+  String get billingCustomerMemberAccessOpen =>
+      'Quelqu\'un a accès aux factures de ce client. Indiquez d\'abord si cet accès reste ou prend fin.';
+
+  @override
+  String get billingCustomerMemberAccessWaiting =>
+      'Une invitation encore ouverte';
+
+  @override
+  String get billingCustomerMemberAccessWho => 'Accès aux factures aujourd’hui';
+
+  @override
+  String get billingCustomerMemberAlready =>
+      'Ce client est déjà membre, ou ne fait plus partie des vôtres. La fiche a été relue.';
+
+  @override
+  String get billingCustomerMemberArchived =>
+      'Ce client est archivé. Rétablissez-le d\'abord, puis faites-en un membre.';
+
+  @override
+  String get billingCustomerMemberIs =>
+      'Ce client est membre. Ses factures gardent l’adresse de cette fiche.';
+
+  @override
   String get billingCustomerMemberMark => 'Membre';
+
+  @override
+  String get billingCustomerMemberMetOnce =>
+      'Ce client n\'a été ajouté que pour une commande. Gardez-le d\'abord comme client, puis faites-en un membre.';
+
+  @override
+  String get billingCustomerMemberPage => 'Ouvrir la page du membre';
+
+  @override
+  String get billingCustomerMemberPageFailed =>
+      'Le client est maintenant membre, mais sa page n’a pas pu s’ouvrir. Ouvrez-la depuis cette fiche.';
+
+  @override
+  String get billingCustomerMemberReadAgain =>
+      'Ce client a changé depuis que vous avez ouvert la fiche. Elle a été relue : vérifiez-la, puis confirmez encore une fois.';
 
   @override
   String get billingCustomerNameNeeded => 'Saisissez une société ou un nom.';
@@ -9697,6 +9777,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String bookingRecoveryWindow(String space, String from, String to) {
     return '$space · $from – $to';
   }
+
+  @override
+  String get bookingRentedByBusiness =>
+      'Cette réservation est un espace loué. L\'entreprise qui le loue la modifie ou y met fin.';
 
   @override
   String get bookingRentedFloorClosed =>
@@ -12761,6 +12845,261 @@ class AppLocalizationsFr extends AppLocalizations {
   String get counterSaleWaitingTitle => 'En attente d\'une réponse de carte';
 
   @override
+  String get counterpartAccept => 'Accepter';
+
+  @override
+  String counterpartAcceptBuys(String amount, String business) {
+    return 'Crée votre commande fournisseur de $amount HT et prévient $business.';
+  }
+
+  @override
+  String counterpartAcceptSells(String business) {
+    return 'Crée un brouillon de commande client et prévient $business.';
+  }
+
+  @override
+  String counterpartAccepted(String business) {
+    return '$business a accepté.';
+  }
+
+  @override
+  String counterpartAcceptedQuote(String business) {
+    return '$business a accepté ce devis. Créez-en votre commande client quand vous êtes prêt.';
+  }
+
+  @override
+  String get counterpartAddItem => 'Ajouter à mes articles';
+
+  @override
+  String get counterpartAskChange => 'Demander une modification';
+
+  @override
+  String counterpartBeingChanged(String business) {
+    return '$business est en train de modifier ceci. Une nouvelle version arrivera.';
+  }
+
+  @override
+  String counterpartChangeOrder(String business) {
+    return 'Réglez ce point avec $business, puis envoyez à nouveau.';
+  }
+
+  @override
+  String counterpartChangeQuote(String business) {
+    return 'Modifiez le devis et envoyez la nouvelle version. Envoyez-le ensuite à nouveau à $business.';
+  }
+
+  @override
+  String counterpartEnded(String business) {
+    return 'Le lien avec $business a pris fin. Ce document reste tel quel.';
+  }
+
+  @override
+  String get counterpartInItems => 'Dans vos articles';
+
+  @override
+  String counterpartIsItem(String item) {
+    return 'Votre article : $item';
+  }
+
+  @override
+  String get counterpartItemAsSent =>
+      'La commande envoyée garde sa ligne telle quelle. L’article existe désormais.';
+
+  @override
+  String get counterpartItemLineChanged =>
+      'Votre brouillon de commande a été modifié depuis. Ajoutez-y vous-même l’article à sa ligne.';
+
+  @override
+  String counterpartLineAdded(String line) {
+    return 'Ligne ajoutée : $line';
+  }
+
+  @override
+  String counterpartLineChanged(String line) {
+    return '$line : détails modifiés';
+  }
+
+  @override
+  String counterpartLineRemoved(String line) {
+    return 'Ligne supprimée : $line';
+  }
+
+  @override
+  String counterpartLineTimes(String quantity, String price) {
+    return '$quantity × $price';
+  }
+
+  @override
+  String counterpartMadeFrom(String reference, String business) {
+    return 'Créé à partir de $reference de $business.';
+  }
+
+  @override
+  String counterpartNet(String amount) {
+    return '$amount HT';
+  }
+
+  @override
+  String counterpartNetTotal(String amount) {
+    return 'Total HT : $amount';
+  }
+
+  @override
+  String counterpartNewVersion(String business) {
+    return '$business a envoyé une nouvelle version pendant que ceci était ouvert. Elle est maintenant affichée. Rien n’a encore été répondu.';
+  }
+
+  @override
+  String counterpartNewer(String business) {
+    return '$business a encore la version précédente.';
+  }
+
+  @override
+  String get counterpartNoCode =>
+      'Le fournisseur ne donne aucun code article : la prochaine commande ne trouvera pas cet article d’elle-même.';
+
+  @override
+  String get counterpartNoDay => '(aucun jour)';
+
+  @override
+  String get counterpartOpenOrder => 'Ouvrir ma commande';
+
+  @override
+  String get counterpartOpenSalesOrder => 'Ouvrir ma commande client';
+
+  @override
+  String get counterpartOrderMade => 'Accepté. Votre commande est créée.';
+
+  @override
+  String get counterpartOwnVat =>
+      'Tous les montants sont hors taxes. Votre propre TVA figure dans votre propre document.';
+
+  @override
+  String counterpartPriceChanged(String line, String now, String before) {
+    return '$line : prix $now, avant $before';
+  }
+
+  @override
+  String get counterpartProposalsTitle => 'Envoyé par des entreprises liées';
+
+  @override
+  String counterpartQuantityChanged(String line, String now, String before) {
+    return '$line : quantité $now, avant $before';
+  }
+
+  @override
+  String get counterpartReason => 'Ce qui doit changer';
+
+  @override
+  String counterpartReasonHint(String business) {
+    return '$business lit votre motif et peut envoyer une nouvelle version.';
+  }
+
+  @override
+  String get counterpartReasonMissing => 'Écrivez ce qui doit changer.';
+
+  @override
+  String get counterpartRefused => 'Cela n’a pas été fait. Rien n’a changé.';
+
+  @override
+  String counterpartReturned(String business) {
+    return 'Renvoyé à $business.';
+  }
+
+  @override
+  String get counterpartSalesOrderMade =>
+      'Accepté. Le brouillon de votre commande client est créé.';
+
+  @override
+  String get counterpartSameTerms => 'Les mêmes conditions qu’avant';
+
+  @override
+  String get counterpartSeeTerms => 'Voir ce qui a été convenu';
+
+  @override
+  String counterpartSend(String business) {
+    return 'Envoyer à $business dans DesKilo';
+  }
+
+  @override
+  String get counterpartSendAgain => 'Envoyer à nouveau';
+
+  @override
+  String get counterpartSendBack => 'Renvoyer';
+
+  @override
+  String counterpartSendHint(String business) {
+    return '$business lit les conditions et répond dans son propre DesKilo. Rien n’est saisi deux fois.';
+  }
+
+  @override
+  String get counterpartSendHintSeveral =>
+      'Choisissez l’entreprise à qui l’envoyer. Elle lit les conditions et répond dans son propre DesKilo. Rien n’est saisi deux fois.';
+
+  @override
+  String get counterpartSendNew => 'Envoyer la nouvelle version';
+
+  @override
+  String counterpartSentBack(String business, String reason) {
+    return '$business a renvoyé ce document : $reason';
+  }
+
+  @override
+  String counterpartSentBackByUs(String reason) {
+    return 'Renvoyé : $reason';
+  }
+
+  @override
+  String counterpartTitle(String business) {
+    return 'Avec $business';
+  }
+
+  @override
+  String get counterpartTitleSeveral => 'Avec une entreprise liée';
+
+  @override
+  String counterpartTotalChanged(String now, String before) {
+    return 'Total HT $now, avant $before';
+  }
+
+  @override
+  String get counterpartUnreached =>
+      'Aucune réponse n’est arrivée. Appuyez à nouveau : rien n’est fait deux fois.';
+
+  @override
+  String counterpartValidChanged(String now, String before) {
+    return 'Valable jusqu’au $now, avant $before';
+  }
+
+  @override
+  String counterpartValidUntil(String date) {
+    return 'Valable jusqu’au $date';
+  }
+
+  @override
+  String counterpartVersionOf(String version, String date, String amount) {
+    return 'Version $version, $date : $amount HT';
+  }
+
+  @override
+  String get counterpartVersions => 'Versions envoyées';
+
+  @override
+  String counterpartWaits(String business, String date, String version) {
+    return 'En attente de $business depuis le $date, version $version.';
+  }
+
+  @override
+  String counterpartWantedChanged(String now, String before) {
+    return 'Souhaité le $now, avant $before';
+  }
+
+  @override
+  String counterpartWordsChanged(String now, String before) {
+    return 'Ligne désormais intitulée $now, avant $before';
+  }
+
+  @override
   String countryChangeBody(String country, String features) {
     return 'En $country, ces fonctionnalités ne sont pas disponibles et cessent de fonctionner : $features. Leurs interrupteurs sont conservés : elles reviennent si vous remettez le pays d\'origine.';
   }
@@ -13417,6 +13756,15 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get creditRefusedDayFuture =>
       'Le jour du remboursement ne peut pas être dans le futur.';
+
+  @override
+  String creditRefusedDepositDeducted(String number) {
+    return 'La facture $number déduit cet acompte. Créditez d’abord la facture $number, puis celle-ci.';
+  }
+
+  @override
+  String get creditRefusedDepositLine =>
+      'Cette facture déduit un acompte. Créditez tout ce qui est revenu dans un seul avoir, avec la ligne qui déduit l’acompte. Si un avoir précédent a déjà épuisé la facture, annulez-le d’abord et refaites-le avec cette ligne.';
 
   @override
   String get creditRefusedGoods => 'Choisissez où vont les marchandises.';
@@ -15006,6 +15354,34 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deploymentToProd => 'Déployer en PROD…';
 
   @override
+  String depositHoldAwaiting(String number) {
+    return 'Un paiement de la facture d’acompte $number attend une validation. Le solde peut être facturé dès qu’il est validé.';
+  }
+
+  @override
+  String get depositHoldCancel => 'Annuler la facture d’acompte';
+
+  @override
+  String depositHoldCheckAgain(String number) {
+    return 'La facture d’acompte $number doit être payée avant que le solde soit facturé. Vérifiez à nouveau la facture pour voir si elle l’est.';
+  }
+
+  @override
+  String depositHoldExceeds(String number) {
+    return 'La facture d’acompte $number déduit plus que ce qu’il y a à facturer : le solde serait inférieur à zéro. Annulez la facture d’acompte par un avoir, puis facturez le tout.';
+  }
+
+  @override
+  String depositHoldPartly(String number, String amount) {
+    return 'La facture d’acompte $number n’est payée qu’en partie : $amount restent dus. Le solde peut être facturé dès qu’elle est entièrement payée, ou annulée par un avoir.';
+  }
+
+  @override
+  String depositHoldUnpaid(String number, String amount) {
+    return 'La facture d’acompte $number n’est pas encore payée : $amount restent dus. Le solde peut être facturé dès qu’elle est payée, ou annulée par un avoir.';
+  }
+
+  @override
   String get deskCustomerBookingCancelled => 'Annulée';
 
   @override
@@ -15017,6 +15393,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get deskCustomerBookingsNone =>
       'Aucune réservation de séance pour l\'instant.';
+
+  @override
+  String get deskCustomerDetails => 'Adresse et informations fiscales';
+
+  @override
+  String get deskCustomerDetailsOwn =>
+      'Cette personne a un compte et tient son adresse et son numéro fiscal dans son propre profil.';
 
   @override
   String get deskCustomerTabHolds => 'Détient';
@@ -20555,11 +20938,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les admins marquent des places comme non réservables pour maintenance. Le propriétaire le peut toujours.';
 
   @override
-  String featureAlsoEnabled(String features) {
-    return 'Également activé : $features';
-  }
-
-  @override
   String featureAlsoEnables(String features) {
     return 'Activer ceci active aussi $features';
   }
@@ -20727,6 +21105,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get featureCoOwnerDesc =>
       'Nommer des copropriétaires : permissions de propriétaire immédiates (actif) ou succession en attente (passif).';
+
+  @override
+  String featureComesOnWith(String feature, String needs) {
+    return '$feature : s’active avec $needs';
+  }
 
   @override
   String get featureConfigurableSettingsDesc =>
@@ -21112,6 +21495,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Désactivé : rien de nouveau ne commence. Ce serveur n\'a pas pu confirmer que ce qui est déjà ouvert reste traitable ; n\'y comptez pas.';
 
   @override
+  String get featureInterWorkspaceOrdersDesc =>
+      'Envoyez un devis ou une commande à une entreprise liée. Elle accepte, et sa propre commande est créée à partir de la vôtre : rien n’est saisi deux fois. Les deux entreprises activent cette fonction.';
+
+  @override
+  String get featureInterWorkspaceOrdersTitle =>
+      'Commandes avec des entreprises liées';
+
+  @override
   String get featureInvoiceAddressWindow => 'Fenêtre d\'adresse';
 
   @override
@@ -21416,6 +21807,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get featureNavigationStyleDesc =>
       'Chaque membre choisit dans ses réglages comment l\'application navigue : la barre classique avec le bouton rond Réserver, ou le menu comme sur le web. Désactivé : chaque appareil garde le défaut de sa plateforme.';
+
+  @override
+  String featureNeedSwitchedOff(String feature, String needs) {
+    return 'Désactivé, mais nécessaire pour $feature : $needs. Tant que vous n’avez pas choisi, « $feature » fonctionne comme avant.';
+  }
 
   @override
   String featureNeedsNewerInstallation(String feature, String since) {
@@ -21922,7 +22318,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featureSpaceRentalDesc =>
-      'Louez un niveau, un bureau, une table ou une place de votre entreprise à un client facturé, pour une durée en heures, demi-journées, jours, semaines, mois ou années, ou pour un temps libre. La réservation bloque l’espace, et son prix, tiré de la grille tarifaire de l’espace, est facturé au client.';
+      'Louez un niveau, un bureau, une table ou une place de votre entreprise à un client ou à un membre, pour une durée en heures, demi-journées, jours, semaines, mois ou années, ou pour un temps libre. La réservation bloque l’espace, et son prix, tiré de la grille tarifaire de l’espace, lui est facturé.';
 
   @override
   String get featureSpaceRentalTitle => 'Location d’espaces';
@@ -22138,6 +22534,22 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String featureSwitchOffWaits(String features) {
     return 'Ces fonctionnalités restent activées mais attendent son retour : $features.';
+  }
+
+  @override
+  String featureSwitchOnNeeds(String features, String needs, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fonctions seront activées.',
+      one: '$count fonction sera activée.',
+    );
+    return 'Nécessaire pour $features : $needs. $_temp0';
+  }
+
+  @override
+  String featureSwitchOnTitle(String feature) {
+    return 'Activer $feature ?';
   }
 
   @override
@@ -29084,8 +29496,18 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String invoiceVoidCreditKept(String number) {
+    return '$number tient compte de cet avoir, il ne peut donc pas être marqué comme erroné.';
+  }
+
+  @override
   String get invoiceVoidCredited =>
       'Cette facture a un avoir : ses avoirs la corrigent, elle ne peut donc pas aussi être marquée comme erronée.';
+
+  @override
+  String invoiceVoidDepositDeducted(String number) {
+    return 'La facture $number déduit cet acompte, celle-ci ne peut donc pas être marquée comme erronée. Créditez d’abord la facture $number.';
+  }
 
   @override
   String get invoiceVoided => 'Facture marquée comme erronée.';
@@ -32575,6 +32997,43 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get linkedInvoicesTitle => 'Factures d’entreprises liées';
+
+  @override
+  String get linkedOrderRefusedAnswered =>
+      'Cette proposition a déjà reçu une réponse.';
+
+  @override
+  String get linkedOrderRefusedCopy =>
+      'La copie d’une entreprise n’échange pas de commandes avec une entreprise réelle.';
+
+  @override
+  String get linkedOrderRefusedCurrency =>
+      'Les deux entreprises n’utilisent pas la même devise.';
+
+  @override
+  String get linkedOrderRefusedDocument =>
+      'Les lignes de ce document ne peuvent pas être transmises telles quelles.';
+
+  @override
+  String get linkedOrderRefusedFeature =>
+      'Les commandes avec des entreprises liées ne sont pas activées dans les deux entreprises avec les commandes nécessaires.';
+
+  @override
+  String linkedOrderRefusedLinePrice(String line) {
+    return 'La ligne $line n’a pas de prix en centimes entiers qui donne son total. Modifiez son prix ou sa quantité, puis proposez à nouveau.';
+  }
+
+  @override
+  String get linkedOrderRefusedNoLink =>
+      'Les deux entreprises ne sont plus liées dans les deux sens. Liez-les à nouveau, puis renvoyez la proposition.';
+
+  @override
+  String get linkedOrderRefusedService =>
+      'Cette ligne est une prestation. Elle n’a pas besoin d’article dans votre stock.';
+
+  @override
+  String get linkedOrderRefusedStale =>
+      'Ce document a changé depuis que vous l’avez ouvert. Ouvrez-le à nouveau et regardez la version actuelle.';
 
   @override
   String get linkedRentalsNoCharge => 'pas encore de frais';
@@ -36071,6 +36530,68 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get memberTimeWork => 'Qu’avez-vous fait ?';
+
+  @override
+  String get memberTimerAgain => 'Repartir d’un chronomètre vide';
+
+  @override
+  String get memberTimerAgainWhy =>
+      'Les temps de cet appareil qui n’ont pas été enregistrés seront perdus.';
+
+  @override
+  String get memberTimerClockBack =>
+      'L’horloge de cet appareil a été retardée. Indiquez la durée.';
+
+  @override
+  String get memberTimerContinue => 'Reprendre';
+
+  @override
+  String get memberTimerDescribe => 'Indiquer le projet et le travail';
+
+  @override
+  String get memberTimerDiscardAsk => 'Abandonner ce temps ?';
+
+  @override
+  String get memberTimerDiscardWhy =>
+      'Il n’a pas été enregistré et ne pourra pas être récupéré.';
+
+  @override
+  String get memberTimerElsewhere =>
+      'Le chronomètre a été modifié dans une autre fenêtre. Voici où il en est.';
+
+  @override
+  String get memberTimerFinish => 'Compléter';
+
+  @override
+  String get memberTimerHere =>
+      'Le chronomètre fonctionne sur cet appareil seulement. Il continue quand l’application est fermée.';
+
+  @override
+  String get memberTimerNotKept =>
+      'Cet appareil n’a pas pu conserver le chronomètre. Rien n’a été modifié. Libérez de l’espace, puis réessayez.';
+
+  @override
+  String memberTimerRuns(String time) {
+    return 'Le chronomètre tourne : $time';
+  }
+
+  @override
+  String get memberTimerSilent =>
+      'La mémoire de cet appareil ne répond pas. Le chronomètre n’est pas perdu.';
+
+  @override
+  String get memberTimerTitle => 'Chronomètre';
+
+  @override
+  String get memberTimerUnreadable =>
+      'Le chronomètre de cet appareil est illisible. Une version plus récente de l’application l’a peut-être enregistré.';
+
+  @override
+  String get memberTimerUnsaved => 'Pas encore enregistré';
+
+  @override
+  String get memberTimerWaits =>
+      'L’enregistrement nécessite la connexion. D’ici là, vos temps restent sur cet appareil.';
 
   @override
   String get memberUnmakeKiosk => 'Rétablir comme membre';
@@ -44539,6 +45060,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucune réponse confirmée. Vérifiez auprès du fournisseur avant de renvoyer.';
 
   @override
+  String get purchaseOrderSentLinked =>
+      'Commandé par le lien avec ce fournisseur';
+
+  @override
   String purchaseOrderSentTo(String recipient) {
     return 'Envoyée à $recipient';
   }
@@ -45486,8 +46011,94 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String quoteDecisionByLinkedBusiness(String date) {
+    return 'Accepté par l’entreprise liée dans son propre DesKilo, le $date.';
+  }
+
+  @override
   String quoteDecisionNote(String note) {
     return 'Note : $note';
+  }
+
+  @override
+  String get quoteDepositAmount => 'Montant TTC';
+
+  @override
+  String quoteDepositAmountBelow(String amount) {
+    return 'Un acompte est supérieur à zéro et inférieur au total de $amount.';
+  }
+
+  @override
+  String get quoteDepositAmountRefused =>
+      'Saisissez un montant supérieur à zéro et inférieur au total.';
+
+  @override
+  String get quoteDepositAsk => 'Demander un acompte';
+
+  @override
+  String quoteDepositAsked(String amount) {
+    return 'Vous demandez $amount';
+  }
+
+  @override
+  String get quoteDepositAwaiting => 'Un paiement attend une validation.';
+
+  @override
+  String get quoteDepositByAmount => 'Un montant';
+
+  @override
+  String get quoteDepositByShare => 'Un pourcentage';
+
+  @override
+  String quoteDepositCredited(String amount) {
+    return '$amount ont fait l\'objet d\'un avoir.';
+  }
+
+  @override
+  String get quoteDepositDiffers =>
+      'Les taux de TVA ont changé depuis l\'acceptation du devis : cet acompte se répartit autrement. Vérifiez-le avant de l\'émettre.';
+
+  @override
+  String get quoteDepositIntro =>
+      'L\'acompte fait l\'objet de sa propre facture, avec sa TVA. Une fois payé, il est déduit de la facture finale. Rien n\'est émis avant votre confirmation.';
+
+  @override
+  String get quoteDepositInvoiceRest => 'Facturer le reste';
+
+  @override
+  String get quoteDepositPaid => 'Payé.';
+
+  @override
+  String quoteDepositPaidOn(String date) {
+    return 'Payé le $date.';
+  }
+
+  @override
+  String quoteDepositPartly(String amount) {
+    return 'Payé en partie : $amount restent dus.';
+  }
+
+  @override
+  String get quoteDepositShare => 'Part du total';
+
+  @override
+  String quoteDepositShareOf(String amount, String percent) {
+    return '$amount ($percent)';
+  }
+
+  @override
+  String get quoteDepositShareRefused =>
+      'Saisissez un pourcentage supérieur à 0 et inférieur à 100, avec deux décimales au plus.';
+
+  @override
+  String get quoteDepositTitle => 'Acompte';
+
+  @override
+  String get quoteDepositUnpaid => 'Pas encore payé.';
+
+  @override
+  String quoteDepositUnpaidDue(String date) {
+    return 'Pas encore payé. À régler avant le $date.';
   }
 
   @override
@@ -52073,7 +52684,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionBillingCustomers =>
-      'carnet, répertoire, fichier client';
+      'carnet, répertoire, fichier client, faire un membre';
 
   @override
   String get searchWordsFunctionCalendarFileExport =>
@@ -52095,7 +52706,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'référence client, numéro d’article du client, code-barres du client, correspondance, code du client sur chaque unité, étiquettes pour le client';
 
   @override
-  String get searchWordsFunctionCustomerQuotes => 'estimation, proposition';
+  String get searchWordsFunctionCustomerQuotes =>
+      'estimation, proposition, acompte, arrhes, avance';
 
   @override
   String get searchWordsFunctionDataTakeOn =>
@@ -52122,6 +52734,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get searchWordsFunctionGoodsDelivery =>
       'numéro de série, expédier, remettre la marchandise';
+
+  @override
+  String get searchWordsFunctionInterWorkspaceOrders =>
+      'entreprise liée, commande partenaire, fournisseur, client, devis accepté, commande partagée';
 
   @override
   String get searchWordsFunctionInvoiceCreditNotes =>
@@ -52226,7 +52842,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsMemberTime =>
-      'feuille de temps, heures travaillées, saisir des heures, mes heures';
+      'feuille de temps, heures travaillées, saisir des heures, mes heures, chronomètre, minuteur, démarrer et arrêter';
 
   @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>
@@ -61008,7 +61624,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get spaceRentalCustomerGone =>
-      'Ce client est archivé ou n’est plus un client facturé.';
+      'Cette personne est archivée ou n’est plus enregistrée ici.';
 
   @override
   String spaceRentalDates(int count) {
@@ -61166,7 +61782,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get spaceRentalPageHint =>
-      'Louez un espace, un étage ou un site entier à un client et voyez le prix avant de confirmer.';
+      'Louez un espace, un étage ou un site entier à un client ou à un membre et voyez le prix avant de confirmer.';
 
   @override
   String get spaceRentalPageTitle => 'Espaces et locations';
@@ -61394,6 +62010,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get standaloneFactCurrency => 'la devise de l’entreprise';
+
+  @override
+  String get standaloneFactDepositExceeds =>
+      'l’acompte dépasse ce qu’il y a à facturer';
+
+  @override
+  String get standaloneFactDepositUnpaid =>
+      'la facture d’acompte n’est pas entièrement payée';
 
   @override
   String get standaloneFactDueDate => 'la date d’échéance';
@@ -73593,6 +74217,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Base : encaissements (TVA sur les paiements reçus pendant la période).';
 
   @override
+  String get vatDeclarationBasisPaymentGoodsApart =>
+      'Base : services à l\'encaissement (TVA sur les paiements reçus pendant la période), biens à la livraison.';
+
+  @override
   String get vatDeclarationBasisServicePeriod =>
       'Base : période de la prestation (TVA du mois où la prestation est exécutée ; acomptes au mois de leur encaissement).';
 
@@ -73617,8 +74245,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get vatExigibilityPayment => 'Sur les encaissements (au paiement)';
 
   @override
+  String get vatExigibilityPaymentGoodsApart =>
+      'Services à l\'encaissement, biens à la livraison';
+
+  @override
   String get vatExigibilitySubtitle =>
       'La règle légale dépend du pays : les encaissements en France, le mois de la prestation en Allemagne et en Espagne, la facture ou le paiement au premier des deux en Italie, au Royaume-Uni et au Canada, la facture en Suisse. Elle décide de ce qu\'une période déclare et figure sur chaque facture.';
+
+  @override
+  String get vatExigibilitySubtitleGoodsApart =>
+      'En France, la TVA des prestations de services est due à leur encaissement, ou à la facture si vous avez opté pour les débits. La TVA des biens que vous vendez est due à la livraison, même si la facture n\'est pas payée. Votre choix porte sur les services ; il vaut pour les nouvelles factures et y est imprimé.';
 
   @override
   String get vatExigibilityTitle => 'Exigibilité de la TVA';
@@ -73938,7 +74574,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get vatTaxPointNoticeFr =>
-      'En France, les prestations de services sont taxées sur les encaissements, sauf option pour les débits. Cet espace n\'avait jamais choisi : ses déclarations suivent désormais les encaissements. Si vous avez opté pour les débits, choisissez-le dans Identité légale et facturation électronique.';
+      'En France, la TVA des prestations de services est due à leur encaissement, sauf option pour les débits ; celle des biens vendus est due à leur livraison. Cet espace n\'avait jamais choisi : ses déclarations suivent les encaissements pour les services et les livraisons pour les biens. Si vous avez opté pour les débits, choisissez-le dans Identité légale et facturation électronique.';
 
   @override
   String get vatTaxPointServicePeriod =>

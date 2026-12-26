@@ -269,6 +269,7 @@ InvoiceLine demoCreditLine(
         rule: c.amounts.rule,
       ),
       itemId: c.itemId,
+      deposit: c.deposit,
     ),
   );
 }

@@ -1159,6 +1159,8 @@ Choisissez **Ajouter un client** et indiquez une société ou un nom, l'adresse 
 
 Un client ajouté par erreur n'est jamais supprimé : ouvrez-le et choisissez **Archiver**. Après une question, il est marqué **Archivé** et n'est plus proposé pour un nouveau devis, une nouvelle prestation ou une nouvelle facture ; les documents déjà faits le nomment toujours, et **Reprendre** le propose de nouveau. Un membre qui a choisi une identité de facturation apparaît dans la même liste, marqué **Membre** ; son identité de facturation se modifie avec le membre, elle ne s'archive pas ici. Qui peut seulement lire les clients ouvre chacun et en lit tous les champs.
 
+**Un client devient membre.** Ouvrez le client et choisissez **En faire un membre** (il vous faut le droit de gérer les clients et celui de gérer les membres) : il apparaît parmi les membres, et son numéro, ses factures, ses cartes et ses réservations restent. Si quelqu’un a accès à ses factures, la page demande si cet accès reste ou prend fin ; il n’est pas possible d’y revenir en arrière.
+
 **Groupes de clients.** Classez vos clients dans vos propres groupes : ouvrez **Paramètres**, puis **Données de référence**, puis **Groupes de clients**, touchez **Nouveau groupe** et donnez un **Code** (20 caractères au plus, jamais deux fois le même) et un **Nom**. Dès qu’un groupe existe, la fiche d’un client propose **Groupe de clients**, et la liste a une pastille par groupe qui ne garde que ses clients. Un groupe devenu inutile s’archive : il reste sur les clients qui l’ont et n’est donné à aucun autre, jusqu’à ce que **Reprendre** le propose de nouveau. Créer et modifier des groupes demande le droit de gérer les clients facturés.
 
 **Autres adresses.** La fiche d’un client présente, sous **Autres adresses**, les lieux que vous gardez en plus de son adresse de facturation, comme un entrepôt ou une seconde boutique. Choisissez **Nouvelle adresse** et indiquez le **Nom de l’adresse**, le **Destinataire**, l’adresse postale, le pays et, si besoin, un téléphone et une note. Activez **Par défaut pour la livraison** sur celle où vont d’ordinaire les marchandises : un client a au plus une adresse par défaut, et une nouvelle la remplace. **Archiver** garde l’adresse dans la fiche, marquée **Archivé** ; une adresse par défaut archivée laisse le client sans aucune, et **Reprendre** la ramène sans la remettre par défaut. Ces adresses ne changent jamais une facture : elle nomme l’adresse de facturation du client. Les ajouter et les modifier demande le droit de gérer les clients facturés.
@@ -1205,7 +1207,7 @@ Lorsqu’un client, un fournisseur ou un enseignant est une entreprise qui utili
 - Un code mal saisi, utilisé, expiré ou révoqué est refusé avec les mêmes mots. Redemander après une réponse perdue ne demande qu’une fois ; après un refus, utilisez un nouveau code.
 - Chaque partie met fin au lien avec **Mettre fin au lien**. Ses données, les messages depuis la fiche et la liste de ce qui est loué s’arrêtent alors. Vos fiches et vos documents restent.
 
-**Voir aussi:** [Clients facturés](help:user.money.customers.billing) · [Accès par compte d'un client facturé](help:user.money.customers.access) · [Une facture d’une entreprise liée](help:user.money.purchases.linked)
+**Voir aussi:** [Clients facturés](help:user.money.customers.billing) · [Accès par compte d'un client facturé](help:user.money.customers.access) · [Une facture d’une entreprise liée](help:user.money.purchases.linked) · [Commandes avec des entreprises liées](help:user.money.orders.linked)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Envoyer une facture directement à une entreprise liée
@@ -1379,7 +1381,7 @@ Si le client veut les articles pour un jour précis, indiquez **Souhaitée pour 
 
 **D'où vient le prix d'une ligne.** Une ligne qui vend un article ou une prestation de votre catalogue prend son prix configuré, pour le client et la date du document, et indique sous la ligne d'où il vient. Un prix convenu avec ce client pour l'article passe en premier (**Prix négocié**). Sinon, c'est le plus bas entre la promotion du jour (**Prix promotionnel**), ou le **Prix catalogue** sans promotion, et le prix catalogue moins le pourcentage convenu avec le client (**Remise négociée**). Le prix catalogue, et le pourcentage s'il y en a un, figurent à côté. Touchez l'origine du prix pour voir le prix appliqué, le prix catalogue qu'il remplace et le premier jour de l'accord avec le client. Saisissez un autre prix et la ligne affiche **Prix saisi à la main** : il reste, même quand vous changez la quantité, jusqu'à ce que vous choisissiez **Reprendre le prix configuré**. Quand **Négociations tarifaires** ou **Promotions** est désactivé, cette partie ne compte pas. Si un prix configuré a changé depuis l'enregistrement du brouillon, l'envoi du devis est refusé avec les deux prix : ouvrez le brouillon et enregistrez-le pour reprendre les nouveaux, vérifiez-les, puis envoyez-le.
 
-Quand le client a répondu, choisissez **Enregistrer la réponse** sur un devis envoyé : vous enregistrez sa réponse comme émetteur (accepté ou refusé, la date, comment elle vous est parvenue) ; c'est votre trace, pas sa signature, et une offre dont la date est passée ne peut plus être acceptée. Pour un devis accepté, choisissez **Facturer ce devis**, fixez les dates et **Vérifier la facture** : la facture est prévisualisée d'après la révision acceptée et comparée à ce qui a été accepté. Si elle diffère (la date, les données du client ou les faits fiscaux ont changé), vous confirmez que vous l'avez revue ; ce qui ne peut pas encore être émis est nommé. Puis **Émettre la facture** : un devis donne une seule facture, quoi qu'il arrive ensuite à cette facture.
+Quand le client a répondu, choisissez **Enregistrer la réponse** sur un devis envoyé : vous enregistrez sa réponse comme émetteur (accepté ou refusé, la date, comment elle vous est parvenue) ; c'est votre trace, pas sa signature, et une offre dont la date est passée ne peut plus être acceptée. Pour un devis accepté, choisissez **Facturer ce devis**, fixez les dates et **Vérifier la facture** : la facture est prévisualisée d'après la révision acceptée et comparée à ce qui a été accepté. Si elle diffère (la date, les données du client ou les faits fiscaux ont changé), vous confirmez que vous l'avez revue ; ce qui ne peut pas encore être émis est nommé. Puis **Émettre la facture** : un devis donne une seule facture, en plus de celle de son acompte, quoi qu'il arrive ensuite à cette facture. Pour être payé d'une partie avant de facturer, voyez [Un acompte sur un devis](help:user.money.quotes.deposit).
 
 La durée pendant laquelle un nouveau devis reste valable quand vous n’indiquez pas de date de fin, et la validité la plus longue que vous acceptez, sont vos propres réglages : **Un nouveau devis est valable pendant** (30 jours au départ) et **Un devis peut être valable au maximum** (365 jours au départ), dans les paramètres de l’espace. Une validité plus longue est refusée à l’enregistrement du devis.
 
@@ -1388,6 +1390,37 @@ La durée pendant laquelle un nouveau devis reste valable quand vous n’indique
 Quand votre client commande avec ses propres numéros, ils vous mènent à l’article : voir [Codes des clients](help:user.money.customer-codes).
 
 Sur un devis envoyé, **Partager le PDF** ouvre l’offre comme un document : un devis, avec sa propre référence et sa durée de validité, le client, les lignes et ce qu’elles représentent telles qu’elles ont été figées à l’envoi (le net, la TVA par taux et le total). Ce n’est jamais une facture et il ne porte aucun numéro de facture. Vous pouvez le consulter, l’enregistrer ou le partager.
+
+<!-- anchor: user.money.quotes.deposit -->
+### Un acompte sur un devis
+
+**Public:** Administrateur·rice · Propriétaire
+
+Votre client a accepté un devis et règle une partie avant que vous commenciez. Cette partie a sa propre facture, avec sa TVA, et la facture finale la déduit.
+
+**Étapes**
+
+1. Ouvrez le devis accepté, ou la commande confirmée qui en est issue, et choisissez **Demander un acompte** sous **Plus**. Sur la commande, le formulaire **Enregistrer un paiement** le propose aussi, sous son indication.
+2. Choisissez **Un pourcentage** (30 % est proposé) ou **Un montant**, TVA comprise. Fixez la **Date d’échéance** et touchez **Vérifier la facture** : vous lisez le HT, la TVA et le total, répartis entre les taux du devis. Rien n'est encore émis.
+3. Touchez **Émettre la facture**, puis **Ouvrir la facture** pour l'envoyer comme toute autre.
+4. Une fois l'acompte payé, touchez **Facturer le reste**, à la place de **Facturer ce devis**. La vérification montre les lignes convenues, en dessous l'acompte déduit, puis ce qui reste.
+
+**Ce que reçoit le client.** Une facture avec son propre numéro, qui cite le devis et, si vous avez demandé un pourcentage, ce pourcentage. En France, l'acompte d'un client particulier s'appelle *arrhes*. La facture finale cite le numéro de la facture d'acompte.
+
+**Ce que dit le devis.** Le devis et sa commande montrent **Acompte** avec son montant et sa facture, qui s'ouvre de là. En dessous figure l'état du paiement : pas encore payé et le jour de l'échéance, payé en partie et ce qui reste dû, **Un paiement attend une validation.** ou le jour du paiement.
+
+**S'il n'est pas payé.** Le reste ne peut être facturé qu'une fois l'acompte entièrement payé. D'ici là, **Vérifier la facture** dit ce qui reste dû et propose deux issues : **Enregistrer un paiement**, ou **Annuler la facture d’acompte** par un avoir. Ensuite vous facturez le tout, ou vous demandez un nouvel acompte. Si un paiement attend une validation, il doit d'abord être validé.
+
+**Le rendre.** Tant que le reste n'est pas facturé, émettez un avoir sur la facture d'acompte et remboursez l'argent. Ensuite, la facture finale est créditée d'abord : tout ce qui est revenu dans un seul avoir, avec la ligne qui déduit l'acompte. La facture d'acompte peut alors être créditée.
+
+**Bon à savoir**
+
+- Un devis a un seul acompte à la fois, supérieur à zéro et inférieur à son total. Une fois qu'il a été entièrement crédité, vous pouvez en demander un autre.
+- Si la commande est devenue plus petite que son acompte, le reste ne peut pas être facturé : annulez la facture d'acompte et facturez le tout.
+- L'acompte sur un devis est possible là où le pays de votre entreprise le facture : aujourd'hui la France et le Royaume-Uni. Ailleurs, la vérification le dit et vous facturez le devis en entier.
+- Il vous faut le droit d'émettre des factures, et les **Devis clients** activés. Quand ils sont désactivés, la commande montre encore un acompte déjà demandé, et le reste se facture de là.
+
+**Voir aussi:** [Suivre une facture](help:user.invoicing.open) · [Avoirs](help:user.money.invoices.credit-note) · [Rembourser un avoir au client](help:user.money.invoices.pay-back)
 
 <!-- anchor: user.money.orders -->
 ### Commandes clients
@@ -1428,7 +1461,7 @@ Une commande confirmée ne change jamais. Sous **Corrections**, **Modifier** ouv
 
 **Comment elle est payée.** Un client peut avoir un moyen de paiement habituel : choisissez-le sous **Moyen de paiement habituel** dans l'éditeur du client (affiché tant que les commandes clients sont activées). Une nouvelle commande de ce client l'affiche sous **Moyen de paiement** et le prend, sauf si vous choisissez un autre moyen ou **Aucun**. La commande garde son moyen quand celui du client change ensuite, et une fois la commande confirmée son moyen est fixé avec elle ; une modification le garde. La commande et sa confirmation imprimée indiquent **Moyen de paiement :** à côté des conditions de paiement. Une fois la commande facturée, la commande et la liste disent si sa facture est **Non payée**, **Payée en partie** avec ce qui reste, ou **Payée** : c'est lu sur la facture et ses paiements, si bien qu'un paiement repris la rouvre. Une facture que vous avez annulée affiche **Facture annulée** et ne doit plus rien ; la commande reste facturée. Un avoir réduit ce qui reste à payer, et une facture entièrement créditée affiche **Créditée**. Avant la facture rien n'est affiché. La facture de la commande reprend le moyen : elle imprime la même mention **Moyen de paiement :** à côté de ses conditions de paiement, et sa forme électronique l'indique aussi, avec votre compte pour un virement seulement. Une facture sans commande, ou émise auparavant, n'indique aucun moyen. Le moyen est une information : il n'ajoute aucuns frais et ne déclenche aucun paiement.
 
-**Payée d'avance.** Quand de l'argent arrive avant la facture, ouvrez la commande confirmée et choisissez **Enregistrer un paiement** : le client est celui de la commande, le moyen de paiement celui qui y est convenu, et le montant ce qui reste de son total ; changez ce qui diffère. Les paiements d'une commande ne dépassent jamais son total. Comme tout paiement que vous enregistrez pour quelqu'un d'autre, il attend sa confirmation, et d'ici là la commande dit que le montant l'attend. Un client sans compte ne peut pas le confirmer, vos valideurs le font : quelqu'un d'autre que vous, ou vous en tant que propriétaire si la règle de validation des paiements dit **Le propriétaire peut valider le sien**. Ensuite la commande dit combien a été reçu d'avance, et l'argent est un crédit sur le compte du client. Ce n'est pas une facture et aucune TVA n'y est calculée : selon le droit applicable à votre entreprise, un acompte peut nécessiter sa propre facture. Une fois la commande facturée, elle propose **Affecter … à cette facture**, qui ouvre le paiement avec les factures ouvertes du client ; rien n'est affecté tout seul. Si vous annulez la commande, le crédit reste sur le compte du client. Une fois la commande facturée, un paiement s'enregistre sur sa facture, comme sur toute autre : ouvrez-la et touchez **Paiement reçu** ; le même moyen de paiement et ce qui reste dû sont déjà remplis, voir [Suivre une facture](help:user.invoicing.open).
+**Payée d'avance.** Quand de l'argent arrive avant la facture, ouvrez la commande confirmée et choisissez **Enregistrer un paiement** : le client est celui de la commande, le moyen de paiement celui qui y est convenu, et le montant ce qui reste de son total ; changez ce qui diffère. Les paiements d'une commande ne dépassent jamais son total. Comme tout paiement que vous enregistrez pour quelqu'un d'autre, il attend sa confirmation, et d'ici là la commande dit que le montant l'attend. Un client sans compte ne peut pas le confirmer, vos valideurs le font : quelqu'un d'autre que vous, ou vous en tant que propriétaire si la règle de validation des paiements dit **Le propriétaire peut valider le sien**. Ensuite la commande dit combien a été reçu d'avance, et l'argent est un crédit sur le compte du client. Ce n'est pas une facture et aucune TVA n'y est calculée : selon le droit applicable à votre entreprise, un acompte peut nécessiter sa propre facture. Si la commande est issue d'un devis et qu'un acompte peut être demandé, le formulaire propose **Demander un acompte** sous cette phrase : voyez [Un acompte sur un devis](help:user.money.quotes.deposit). Une fois la commande facturée, elle propose **Affecter … à cette facture**, qui ouvre le paiement avec les factures ouvertes du client ; rien n'est affecté tout seul. Si vous annulez la commande, le crédit reste sur le compte du client. Une fois la commande facturée, un paiement s'enregistre sur sa facture, comme sur toute autre : ouvrez-la et touchez **Paiement reçu** ; le même moyen de paiement et ce qui reste dû sont déjà remplis, voir [Suivre une facture](help:user.invoicing.open).
 
 **Une remise sur la commande.** Sous **Remise sur la commande** dans l'éditeur, donnez un pourcentage de 0 à 100 sur toute la commande. Chaque ligne qui vend un élément de votre catalogue coûte alors son prix catalogue moins ce pourcentage, et affiche **Remise sur la commande** avec le prix catalogue et le pourcentage à côté. Elle remplace ce qui est convenu avec le client et une promotion, même quand ceux-ci sont plus bas : à côté de la ligne, vous lisez toujours ce que **le prix négocié serait**. Les prix saisis à la main restent, tout comme les lignes qui ne vendent rien du catalogue, des frais de livraison par exemple, et les articles sans prix catalogue. La remise est toujours déduite du prix catalogue : elle compte une seule fois, quel que soit le nombre d'enregistrements. Videz le champ et enregistrez : les lignes reprennent leurs prix configurés. Une modification garde la remise et les prix confirmés ; changez-y la remise et ses lignes sont recalculées. La remise maximale autorisée est le réglage **Remise maximale sur une commande**. Un devis n'a pas de telle remise.
 
@@ -1501,6 +1534,58 @@ Votre client commande avec les numéros qu’il utilise lui-même. Vous voulez r
 - Qui peut voir les clients facturés voit les codes. Pour en ajouter ou en modifier, il faut aussi **Entrer et sortir des marchandises du stock**. Un code dont vous ne voulez plus n’est pas supprimé : désactivez **Utilisé**, et il ne trouve plus rien.
 
 **Voir aussi:** [Devis](help:user.money.quotes) · [Commandes clients](help:user.money.orders) · [Livrer les marchandises à part de la facture](help:user.money.goods-delivery)
+
+<!-- anchor: user.money.orders.linked -->
+### Commandes avec des entreprises liées
+
+**Public:** Administrateur·rice · Propriétaire
+
+Votre client ou votre fournisseur utilise aussi DesKilo, et votre devis ou votre commande doit y arriver sans être saisi une deuxième fois.
+
+Les deux entreprises sont liées dans les deux sens : l’une est le client, l’autre le fournisseur (voir [Travailler avec une entreprise liée](help:user.money.customers.link)). Toutes deux ont activé **Commandes avec des entreprises liées** dans [Fonctionnalités](app:/features). Pour un devis ou une commande client, il vous faut le droit **Émettre les factures et rapprocher les paiements** ; pour un bon de commande, le droit **Saisir les factures fournisseur**.
+
+<!-- image: user-money-orders-linked -->
+
+**Étapes**
+
+1. Envoyez le devis, confirmez la commande client ou envoyez le bon de commande comme toujours. Sa page porte alors une carte au nom de l’entreprise liée.
+2. Choisissez **Envoyer à … dans DesKilo**. Si le client ou le fournisseur est lié à plusieurs entreprises, il y a un bouton pour chacune. L’autre entreprise lit les conditions : le numéro, les lignes avec leurs quantités et leurs prix hors taxes, et les dates. Elle ne lit rien d’autre du document.
+3. La carte dit où en est le document : depuis quand il attend et dans quelle version, qu’il a été accepté, qu’il a été renvoyé et pourquoi, ou que le lien a pris fin.
+4. Quand le document a une nouvelle version, choisissez **Envoyer la nouvelle version**. Jusque-là, l’autre entreprise a la version précédente.
+
+**Bon à savoir**
+
+- **Une fois accepté.** L’autre entreprise a alors sa propre commande. À partir d’un devis accepté, vous créez votre commande client avec **Créer la commande**, comme toujours.
+- **S’il est renvoyé.** Modifiez d’abord le devis et envoyez sa nouvelle version. Une commande peut aussi repartir telle quelle, avec **Envoyer à nouveau**.
+- **Montants hors taxes.** Tous les montants sont hors taxes ; votre propre TVA figure dans votre propre document. Une ligne dont le total ne vient pas d’un prix en centimes entiers ne peut pas être envoyée : l’app nomme la ligne, et rien n’est envoyé.
+- **Quand le lien prend fin,** les documents des deux entreprises restent tels quels. Ce qui attendait encore ne peut plus être accepté.
+
+**Voir aussi:** [Envoyé par des entreprises liées](help:user.money.orders.received) · [Travailler avec une entreprise liée](help:user.money.customers.link) · [Devis](help:user.money.quotes)
+
+<!-- anchor: user.money.orders.received -->
+### Envoyé par des entreprises liées
+
+**Public:** Administrateur·rice · Propriétaire
+
+Un fournisseur lié vous a envoyé un devis ou une commande, ou un client lié a commandé chez vous. Vous lisez, vous répondez, et votre propre commande est créée à partir de là.
+
+<!-- image: user-money-orders-received -->
+
+**Étapes**
+
+1. Ouvrez [Bons de commande](app:/money/purchase-orders) pour ce qu’un fournisseur a envoyé, ou [Commandes clients](app:/money/orders) pour ce qu’un client a envoyé. Cela figure au-dessus de la liste, sous **Envoyé par des entreprises liées**, avec le total hors taxes. Si vous faites partie de plusieurs entreprises, **Vous attend** dans Moi le compte parmi ce qui est à décider dans celle-ci.
+2. Touchez-le pour lire les lignes, le total hors taxes et les dates. S’il a été envoyé plus d’une fois, **Versions envoyées** dit ce que chaque version a changé.
+3. Choisissez **Accepter**. Votre propre document est créé : à partir d’un devis, votre bon de commande, déjà marqué **Envoyée** ; à partir d’une commande client, le brouillon d’un bon de commande ; à partir d’un bon de commande, le brouillon d’une commande client.
+4. Ou choisissez **Demander une modification** pour un devis, **Renvoyer** pour une commande, et écrivez le motif sous **Ce qui doit changer**. L’autre entreprise le lit et peut envoyer une nouvelle version.
+
+**Bon à savoir**
+
+- **Qui peut répondre.** Qui peut écrire la commande : avec le droit **Saisir les factures fournisseur**, à ce que les fournisseurs envoient ; avec **Émettre les factures et rapprocher les paiements**, à ce que les clients envoient. Les autres ne le voient pas.
+- **Ajouter à mes articles.** Une ligne d’un fournisseur qui n’est pas encore un de vos articles le devient avec **Ajouter à mes articles**. L’article n’est pas en vente : donnez-lui un prix de vente et activez **Peut être vendu** quand vous voulez le vendre. Si le fournisseur donne un code article, la prochaine commande trouve l’article d’elle-même. Le bouton est là tant que **Stock : articles, emplacements, livraisons, mouvements** est activé, pour qui peut aussi gérer les services et le stock, et pas sur la ligne d’une prestation.
+- **Une nouvelle version pendant votre lecture.** La page l’affiche et le dit. Rien n’est répondu tant que vous n’avez pas répondu à cette version.
+- **Dans la démo,** avec le regard **Le propriétaire**, un devis de Kessler Conseil envoyé deux fois attend dans les bons de commande de l’Atelier du Marché.
+
+**Voir aussi:** [Commandes avec des entreprises liées](help:user.money.orders.linked) · [Enregistrer une livraison](help:user.money.purchases.delivery) · [Une facture d’une entreprise liée](help:user.money.purchases.linked)
 
 <!-- anchor: user.money.lines.service -->
 ### Choisir une ligne parmi vos services

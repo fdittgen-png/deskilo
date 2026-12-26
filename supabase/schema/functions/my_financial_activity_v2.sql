@@ -45,7 +45,7 @@ begin
         u.counted_minutes,u.basis,u.member_id
       from public.usage_records u join public.members m on m.id=u.member_id
         join public.workspaces w on w.id=u.workspace_id
-      where p_kind='usage' and m.id in (select public.my_finance_subjects())
+      where p_kind='usage' and m.user_id=auth.uid()
     ) activity
     where p_before_at is null or (activity.occurred_at,activity.id)<(p_before_at,p_before_id)
     order by activity.occurred_at desc,activity.id desc limit 50

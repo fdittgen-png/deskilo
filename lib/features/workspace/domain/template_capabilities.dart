@@ -108,8 +108,8 @@ class TemplateFacts {
 @visibleForTesting
 String featureFieldId(WorkspaceFeature f) => 'workspace.feature_flags.${f.name}';
 
-/// A feature flag's state in a template: the explicit value, its parent
-/// chain (a child on under a parent off is conditional), and absence
+/// A feature flag's state in a template: the explicit value, what it
+/// stands on (a feature on without its parent or a need is conditional), and absence
 /// meaning "the target's own value", never false.
 CapabilityEvidence _featureState(TemplateFacts facts, WorkspaceFeature feature) {
   if (facts.unusable) return const CapabilityEvidence(CapabilityState.incompatible);
@@ -125,13 +125,13 @@ CapabilityEvidence _featureState(TemplateFacts facts, WorkspaceFeature feature) 
   if (record.value == false) {
     return CapabilityEvidence(CapabilityState.disabled, path: record.path, value: false);
   }
-  final parent = featureManifest[feature]?.requires;
-  if (parent != null) {
-    final up = _featureState(facts, parent);
+  final entry = featureManifest[feature];
+  for (final above in [?entry?.requires, ...?entry?.alsoNeeds]) {
+    final up = _featureState(facts, above);
     if (up.state == CapabilityState.disabled ||
         up.state == CapabilityState.conditional) {
       return CapabilityEvidence(CapabilityState.conditional,
-          path: up.path ?? featureFieldId(parent), value: false);
+          path: up.path ?? featureFieldId(above), value: false);
     }
   }
   return CapabilityEvidence(CapabilityState.enabled, path: record.path, value: true);

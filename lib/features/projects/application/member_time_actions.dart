@@ -16,6 +16,9 @@ class MemberTimeFiling {
   /// The filing of new time, under an id of its own.
   MemberTimeFiling.fresh() : id = newRequestId(), _stands = false;
 
+  /// The filing of time that was timed, under the [id] it has had since it began: however often it is sent, there is one.
+  MemberTimeFiling.timed(this.id) : _stands = false;
+
   /// The filing of [time], which came back and is sent again.
   MemberTimeFiling.of(MemberTime time) : id = time.id, _stands = true;
 

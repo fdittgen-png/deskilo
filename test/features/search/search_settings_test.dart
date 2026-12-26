@@ -368,6 +368,7 @@ void main() {
     await _tap(tester, 'search-result-$id');
     expect(_k('feature-invoiceCreditNotes'), findsOneWidget);
     await _tap(tester, 'feature-invoiceCreditNotes');
+    await _tap(tester, 'feature-switch-on-confirm');
     if (_k('feature-opt-in-confirm').evaluate().isNotEmpty) {
       await _tap(tester, 'feature-opt-in-confirm');
     }
@@ -396,6 +397,26 @@ void main() {
       // the word leads there and is not shown
       expect(_said(tester, 'setting:$_reminder').join(' ').toLowerCase(), isNot(contains(word)));
       expect(_said(tester, 'function:paymentReminders').join(' ').toLowerCase(), isNot(contains(word)));
+    });
+  }
+
+  // money asked before the goods or the work, which a quote does: the shop floor says it in many ways
+  for (final (language, words) in [
+    ('en', ['deposit', 'down payment', 'prepayment']),
+    ('fr', ['acompte', 'arrhes', 'avance']),
+    ('de', ['anzahlung', 'vorauszahlung']),
+    ('it', ['acconto', 'caparra', 'anticipo']),
+    ('es', ['anticipo', 'señal', 'pago a cuenta']),
+  ]) {
+    testWidgets('the words for a deposit find the quotes on a screen in $language', (tester) async {
+      await _pump(tester, locale: Locale(language));
+      await _find(tester, words.first);
+      for (final word in words) {
+        await tester.enterText(_k('search-field'), word);
+        await tester.pump(searchDebounce);
+        await tester.pumpAndSettle();
+        expect(_k('search-result-function:customerQuotes'), findsOneWidget, reason: '"$word" leads nowhere');
+      }
     });
   }
 

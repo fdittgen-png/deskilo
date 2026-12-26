@@ -220,7 +220,7 @@ Vuole avere un quadro d’insieme prima di scegliere qualsiasi cosa. DesKilo rag
 **Da sapere**
 
 - Un nuovo spazio parte con un insieme ragionevole di funzionalità attive: non deve deciderle una per una. Disattivare una funzionalità blocca solo le nuove operazioni e non cancella nulla.
-- Una funzionalità che ne richiede un’altra attiva anche quella, e la schermata indica che cosa si è attivato. Veda [Un interruttore di funzionalità](Guida-utente#un-interruttore-di-funzionalità).
+- Una funzionalità che ne richiede un’altra attiva anche quella, dopo una domanda che nomina tutto ciò che si attiva. Veda [Un interruttore di funzionalità](Guida-utente#un-interruttore-di-funzionalità).
 - Le funzionalità contrassegnate come alpha chiedono il suo consenso quando le attiva. Quelle in beta portano un piccolo segno e non chiedono nulla.
 
 **Vedi anche:** [Attivare e disattivare le funzionalità](Guida-utente#attivare-o-disattivare-interi-processi)
@@ -635,7 +635,7 @@ Tutto il resto è Piattaforma e disattivato: chiosco e badge, più sedi, supplem
 
 Vuole attivare qualcosa ed essere sicuro che funzioni, oppure disattivare qualcosa senza rompere ciò che ne dipende.
 
-Molte funzionalità dipendono da un’altra. **Pagamenti online** richiede **Scheda Finanze**; **Solleciti di pagamento** richiede **Fatture**; **Solleciti di pagamento automatici** richiede **Solleciti di pagamento**; **Dichiarazioni IVA** richiede **Gestione IVA**, che richiede **Fatture**. Nell’elenco **Interruttori**, una funzionalità che ne richiede un’altra mostra **Richiede** seguito dal nome della funzionalità da cui dipende.
+Molte funzionalità dipendono da un’altra. **Pagamenti online** richiede **Scheda Finanze**; **Solleciti di pagamento** richiede **Fatture**; **Solleciti di pagamento automatici** richiede **Solleciti di pagamento**; **Dichiarazioni IVA** richiede **Gestione IVA**, che richiede **Fatture**. Nell’elenco **Interruttori**, una funzionalità che ne richiede un’altra mostra **Richiede** seguito dai nomi di ciò di cui ha bisogno.
 
 *Che cosa fa l’app*
 
@@ -871,6 +871,7 @@ Poi riceva una consegna, sposti merce su uno scaffale e ne faccia uscire una: la
 - Un’azienda che ha attivato il magazzino ma non ha ancora né posizione né articolo vede **Aggiungi la sua prima posizione** e **Aggiungi il suo primo articolo** nella pagina Magazzino.
 - Disattivare una funzione non cancella nulla: ciò che è stato registrato resta e si può rileggere.
 - Provi prima nella demo, dove il negozio tiene già un magazzino. Veda [Disattivare non cancella nulla](#disattivare-non-cancella-nulla).
+- **Ordini con aziende collegate.** Quando un Suo cliente o fornitore è un’azienda collegata, preventivi e ordini vanno e vengono senza essere scritti due volte. Entrambe le aziende attivano **Ordini con aziende collegate**. Al venditore serve anche **Ordini clienti**, e **Preventivi ai clienti** per i preventivi; all’acquirente **Acquisti** e **Ordinare ai fornitori**. Può rispondere chi può scrivere l’ordine. Veda [Ordini con aziende collegate](Guida-utente#ordini-con-aziende-collegate).
 
 **Vedi anche:** [L’ordine in cui attivare le funzioni](#lordine-in-cui-attivare-le-cose) · [Funzioni che ne richiedono altre](#funzionalità-che-ne-richiedono-altre)
 
@@ -1085,6 +1086,7 @@ Vuole un unico punto che dica, per le funzionalità principali, che cosa ricevon
 | **Gestione IVA** | Aliquote IVA e selettori (Beta). | **Fatture**, regime IVA | Amministratore fatturazione |
 | **Dichiarazioni IVA** | La dichiarazione periodica. | **Gestione IVA** | Amministratore fatturazione |
 | **Gruppi IVA**, **Versioni delle aliquote IVA**, **IVA secondo il cliente** | Una gestione dell’IVA più fine. | **Gestione IVA** | Amministratore fatturazione |
+| **Ordini con aziende collegate** | Un preventivo o un ordine va a un’azienda collegata, che lo accetta e ha il proprio ordine (Beta). | **Ordini clienti** presso il venditore, **Ordinare ai fornitori** presso l’acquirente, un collegamento tra i due | Proprietario |
 
 *Documenti e informazioni, Operazioni, Integrazioni*
 
@@ -2370,7 +2372,7 @@ Vuole sapere quali Suoi errori l'app Le segnalerà e dove lo farà, così da gua
 
 | Protezione | Che cosa intercetta | Dove la vede |
 |---|---|---|
-| Una funzione che ne richiede un'altra | Una funzione non può funzionare senza quella di cui ha bisogno. Attivare una funzione attiva la sua funzione madre e indica che cosa si è attivato. Spegnere una funzione madre trattiene le sue figlie e conserva la loro scelta. | **Funzionalità**: il flusso di attivazione con la sua anteprima, **Richiede** e **In attesa della funzione qui sopra** |
+| Una funzione che ne richiede un'altra | Una funzione non può funzionare senza quella di cui ha bisogno. Attivare una funzione attiva ciò di cui ha bisogno, dopo una domanda che nomina tutto. Spegnere una funzione madre trattiene le sue figlie e conserva la loro scelta. | **Funzionalità**: il flusso di attivazione con la sua anteprima, **Richiede** e **In attesa della funzione qui sopra** |
 | Un processo trattenuto | Una funzione attiva che attende qualcosa che è spento. | **Funzionalità**, vista **Processi**: lo stato **Richiede attenzione** e il suo filtro |
 | L'elenco di prontezza | Una riga per ogni area dello spazio, con il suo stato, chi agisce e dove impostarla. Aree: **Giorni di apertura, fuso orario e valuta**, **Posti prenotabili sulla planimetria**, **Piani di iscrizione e tariffe**, **Invitare i primi membri**, **Come pagano i membri**, **Ruoli e chi convalida le richieste**, **Esportazione e ripristino**, **Cosa possono fare i membri**, **Dati richiesti dalle funzioni (identità, banca, piattaforme)**, **Una prima prenotazione** e, quando serve, **L'identità legale e l'indirizzo dello spazio** (solo con **Fatture** attiva), **Server e versione del database** e **Accesso degli assistenti (facoltativo)** (quest'ultima solo con l'interfaccia MCP attiva). | **Configurazione di questo spazio**, in cima a [Spazio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business) |
 | La riga che blocca una prima prenotazione | Le aree che l'elenco segna **Necessario per una prima prenotazione**: un fuso orario, una valuta, un giorno della settimana aperto, un posto, membri che possiedono **Prenotare e usare le prenotazioni** (un nuovo spazio non concede loro nulla) e, quando una regola di convalida di qualsiasi tipo chiede più convalidatori di quanti ce ne siano, quei convalidatori. Il resto è facoltativo e si può mettere da parte con **Più avanti**. | **Prima che qualcuno possa prenotare qui**, nella scheda Primi passi di [Prenota](https://fdittgen-png.github.io/deskilo/#/reserve) |

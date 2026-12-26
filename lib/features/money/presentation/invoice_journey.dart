@@ -351,7 +351,7 @@ class InvoiceJourney {
       InvoiceLifecycle.awaitingValidation || InvoiceLifecycle.unverified => InvoiceMove.validatorsDecideMatch, // #4959
       // #508 — a credit note is the WORKSPACE's debt: no member payment
       // is ever expected on it.
-      InvoiceLifecycle.open when invoice.totalCents < 0 =>
+      InvoiceLifecycle.open when invoice.isCreditNote =>
         InvoiceMove.issuerRefunds,
       InvoiceLifecycle.open || InvoiceLifecycle.partiallyPaid =>
         _openMove(lifecycle, facts),

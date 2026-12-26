@@ -453,7 +453,8 @@ void main() {
 
     testWidgets('at ${size.width.toInt()} the link and the access open as '
         'tasks, never as dialogs of their own', (tester) async {
-      await _open(tester, size, record: 'c-3');
+      // high enough that the whole record is built: its list builds only what is near the window
+      await _open(tester, Size(size.width, size.height + 400), record: 'c-3');
       for (final (door, task, close) in const [
         ('link-c-3', 'billing-link-dialog', 'billing-link-close'),
         ('access-c-3', 'billing-access-dialog', 'billing-access-close'),

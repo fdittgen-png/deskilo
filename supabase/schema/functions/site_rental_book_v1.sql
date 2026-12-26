@@ -15,8 +15,7 @@ declare
   total bigint := 0;
 begin
   perform public.command_actor(p_workspace_id,'manageBilling','spaceRental','rental denied','rental denied');
-  if not public.feature_effective(p_workspace_id,'billingCustomers')
-    or not public.feature_effective(p_workspace_id,'placeBooking') then
+  if not public.feature_effective(p_workspace_id,'placeBooking') then
     raise exception 'rental denied' using errcode='DKN01';
   end if;
   if jsonb_typeof(p_levels) is distinct from 'object' or p_levels='{}'::jsonb or p_starts_at is null

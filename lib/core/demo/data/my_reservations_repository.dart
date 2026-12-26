@@ -129,6 +129,7 @@ class DemoMyReservationsRepository implements MyReservationsRepository {
         status: r.status,
         checkedInAt: r.checkedInAt,
         checkedOutAt: r.checkedOutAt,
+        rented: r.rented,
       );
 }
 

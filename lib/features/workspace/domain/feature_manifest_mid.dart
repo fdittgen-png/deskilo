@@ -345,6 +345,8 @@ const Map<WorkspaceFeature, FeatureManifestEntry> midFeatureManifest = {
     surface: FeatureSurface.money,
     tier: FeatureTier.platform,
     requires: WorkspaceFeature.sessions,
+    // a pass is sold on an invoice, and paid back with a credit note
+    alsoNeeds: {WorkspaceFeature.standaloneInvoicing, WorkspaceFeature.invoiceCreditNotes},
     defaultOn: false,
     since: 1073,
   ),

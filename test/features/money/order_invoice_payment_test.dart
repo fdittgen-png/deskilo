@@ -126,7 +126,7 @@ Future<void> openInvoice(
       customerOrderRepositoryProvider.overrideWithValue(orders),
       billingCustomersReadableProvider.overrideWithValue(true),
       myPermissionsProvider.overrideWithValue(rights),
-      enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.salesOrders}),
+      enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.standaloneInvoicing, WorkspaceFeature.salesOrders}),
     ],
   );
   await _settle(tester);

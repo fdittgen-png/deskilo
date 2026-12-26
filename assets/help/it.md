@@ -3649,6 +3649,8 @@ Scegliere **Aggiungere un cliente** e indicare un'azienda o un nome, l'indirizzo
 
 Un cliente aggiunto per errore non viene mai cancellato: aprirlo e scegliere **Archivia**. Dopo una domanda è segnato come **Archiviato** e non viene più proposto per un nuovo preventivo, servizio o fattura; i documenti già fatti continuano a nominarlo, e **Ripristina** lo propone di nuovo. Un membro che ha scelto un'identità di fatturazione compare nello stesso elenco, segnato come **Membro**; la sua identità di fatturazione si modifica con il membro, non si archivia qui. Chi può solo leggere i clienti apre ognuno e ne legge tutti i campi.
 
+**Un cliente diventa membro.** Apra il cliente e scelga **Rendi membro** (servono il diritto di gestire i clienti e quello di gestire i membri): compare tra i membri, e numero, fatture, carnet e prenotazioni restano. Se qualcuno ha accesso alle sue fatture, la pagina chiede se questo accesso resta o termina; il passo non si può annullare lì.
+
 **Gruppi di clienti.** Si possono ordinare i clienti in gruppi propri: aprire **Impostazioni**, poi **Dati anagrafici**, poi **Gruppi di clienti**, toccare **Nuovo gruppo** e indicare un **Codice** (al massimo 20 caratteri, mai due uguali) e un **Nome**. Appena esiste un gruppo, la scheda di un cliente propone **Gruppo di clienti**, e l’elenco ha un filtro per gruppo che mostra solo i suoi clienti. Un gruppo che non serve più si archivia: resta sui clienti che lo hanno e non viene dato a nessun altro, finché **Ripristina** non lo propone di nuovo. Creare e modificare i gruppi richiede il diritto di gestire i clienti fatturati.
 
 **Altri indirizzi.** La scheda di un cliente elenca, sotto **Altri indirizzi**, i luoghi tenuti oltre all’indirizzo di fatturazione, come un magazzino o un secondo negozio. Scegliere **Nuovo indirizzo** e indicare il **Nome dell’indirizzo**, il **Destinatario**, l’indirizzo postale, il paese e, se serve, un telefono e una nota. Attivare **Predefinito per la consegna** su quello dove vanno di solito le merci: un cliente ha al massimo un indirizzo predefinito, e uno nuovo lo sostituisce. **Archivia** tiene l’indirizzo nella scheda, segnato come **Archiviato**; un predefinito archiviato lascia il cliente senza alcuno, e **Ripristina** lo riporta senza renderlo di nuovo predefinito. Questi indirizzi non cambiano mai una fattura: essa nomina l’indirizzo di fatturazione del cliente. Aggiungerli e modificarli richiede il diritto di gestire i clienti fatturati.
@@ -3693,7 +3695,7 @@ Quando un Suo cliente, fornitore o insegnante è un’azienda che usa anch’ess
 - Un codice errato, usato, scaduto o revocato è rifiutato con le stesse parole. Chiedere di nuovo dopo una risposta persa chiede una volta sola; dopo un rifiuto usi un codice nuovo.
 - Ciascuna parte termina il collegamento con **Termina il collegamento**. Cessano allora i suoi dati, i messaggi dalla scheda e l’elenco di ciò che si noleggia. Le Sue schede e i Suoi documenti restano.
 
-**Vedere anche:** [Clienti fatturati](help:user.money.customers.billing) · [Accesso con account per un cliente fatturato](help:user.money.customers.access) · [Una fattura di un’azienda collegata](help:user.money.purchases.linked)
+**Vedere anche:** [Clienti fatturati](help:user.money.customers.billing) · [Accesso con account per un cliente fatturato](help:user.money.customers.access) · [Una fattura di un’azienda collegata](help:user.money.purchases.linked) · [Ordini con aziende collegate](help:user.money.orders.linked)
 
 ### Inviare una fattura direttamente a un’azienda collegata
 
@@ -3860,7 +3862,7 @@ Se il cliente vuole gli articoli entro un certo giorno, indicare **Desiderato en
 
 **Da dove viene il prezzo di una riga.** Una riga che vende un articolo o un servizio del catalogo prende il suo prezzo configurato, per il cliente e la data del documento, e indica sotto la riga da dove viene. Un prezzo concordato con quel cliente per l'articolo viene per primo (**Prezzo negoziato**). Altrimenti è il più basso tra la promozione del giorno (**Prezzo promozionale**), o il **Prezzo di listino** senza promozione, e il prezzo di listino meno la percentuale concordata con il cliente (**Sconto negoziato**). Il prezzo di listino, e la percentuale se c'è, stanno accanto. Toccare l'origine del prezzo per vedere il prezzo applicato, il prezzo di listino che sostituisce e il primo giorno dell'accordo con il cliente. Inserendo un altro prezzo la riga mostra **Prezzo inserito a mano**: resta, anche cambiando la quantità, finché non si sceglie **Usa il prezzo configurato**. Con **Negoziazioni di prezzo** o **Promozioni** disattivate, quella parte non conta. Se un prezzo configurato è cambiato da quando la bozza è stata salvata, l'invio del preventivo è rifiutato con entrambi i prezzi: aprire la bozza e salvarla per riprendere i nuovi, controllarli e poi inviarla.
 
-Quando il cliente ha risposto, scegliere **Registrare la risposta** su un preventivo inviato: si registra la sua risposta come emittente (accettato o rifiutato, la data, come è arrivata); è l'annotazione dell'emittente, non la firma del cliente, e un'offerta oltre la sua data non può più essere accettata. Per un preventivo accettato scegliere **Fatturare questo preventivo**, fissare le date e **Controllare la fattura**: la fattura viene mostrata in anteprima dalla revisione accettata e confrontata con quanto accettato. Se differisce (sono cambiati la data, i dati del cliente o i fatti fiscali), si conferma di averla rivista; ciò che non può ancora essere emesso viene indicato. Poi **Emettere la fattura**: un preventivo dà una sola fattura, qualunque cosa succeda poi a quella fattura.
+Quando il cliente ha risposto, scegliere **Registrare la risposta** su un preventivo inviato: si registra la sua risposta come emittente (accettato o rifiutato, la data, come è arrivata); è l'annotazione dell'emittente, non la firma del cliente, e un'offerta oltre la sua data non può più essere accettata. Per un preventivo accettato scegliere **Fatturare questo preventivo**, fissare le date e **Controllare la fattura**: la fattura viene mostrata in anteprima dalla revisione accettata e confrontata con quanto accettato. Se differisce (sono cambiati la data, i dati del cliente o i fatti fiscali), si conferma di averla rivista; ciò che non può ancora essere emesso viene indicato. Poi **Emettere la fattura**: un preventivo dà una sola fattura, oltre a quella del suo acconto, qualunque cosa succeda poi a quella fattura. Per farsi pagare una parte prima di fatturare, veda [Un acconto su un preventivo](help:user.money.quotes.deposit).
 
 Per quanto tempo un nuovo preventivo resta valido quando non indica una data di fine, e la validità massima che accetta, sono impostazioni proprie: **Un nuovo preventivo è valido per** (all’inizio 30 giorni) e **Un preventivo può essere valido al massimo** (all’inizio 365 giorni), nelle impostazioni dello spazio. Una validità maggiore viene rifiutata al salvataggio del preventivo.
 
@@ -3869,6 +3871,36 @@ Per quanto tempo un nuovo preventivo resta valido quando non indica una data di 
 Quando il Suo cliente ordina con i propri numeri, questi La portano all’articolo: veda [Codici dei clienti](help:user.money.customer-codes).
 
 Su un preventivo inviato, **Condividi il PDF** apre l’offerta come documento: un preventivo, con un riferimento proprio e la durata di validità, il cliente, le righe e quanto risultano, così come sono state fissate all’invio (il netto, l’IVA per aliquota e il totale). Non è mai una fattura e non reca alcun numero di fattura. Può visualizzarlo, salvarlo o condividerlo.
+
+### Un acconto su un preventivo
+
+**Destinatari:** Amministratore · Proprietario
+
+Il suo cliente ha accettato un preventivo e paga una parte prima che Lei cominci. Quella parte ha una fattura propria, con la sua IVA, e la fattura finale la detrae.
+
+**Passaggi**
+
+1. Apra il preventivo accettato, o l'ordine confermato che ne deriva, e scelga **Chiedere un acconto** sotto **Altro**. Nell'ordine lo propone anche il modulo **Registra un pagamento**, sotto la sua indicazione.
+2. Scelga **Una percentuale** (è proposto il 30 %) o **Un importo**, IVA inclusa. Fissi la **Data di scadenza** e tocchi **Controllare la fattura**: legge l'imponibile, l'IVA e il totale, ripartiti tra le aliquote del preventivo. Nulla è ancora emesso.
+3. Tocchi **Emettere la fattura**, poi **Aprire la fattura** per inviarla come ogni altra.
+4. Quando l'acconto è pagato, tocchi **Fatturare il resto**, che sta al posto di **Fatturare questo preventivo**. Il controllo mostra le righe concordate, sotto l'acconto detratto e ciò che resta.
+
+**Che cosa riceve il cliente.** Una fattura con un numero proprio, che cita il preventivo e, se ha chiesto una percentuale, quella percentuale. In Francia l'acconto di un cliente privato si chiama *arrhes*. La fattura finale cita il numero della fattura di acconto.
+
+**Che cosa dice il preventivo.** Il preventivo e il suo ordine mostrano **Acconto** con il suo importo e la sua fattura, che si apre da lì. Sotto si legge come è pagato: non ancora pagato e il giorno di scadenza, pagato in parte e ciò che resta da pagare, **Un pagamento è in attesa di approvazione.** oppure il giorno del pagamento.
+
+**Se non è pagato.** Il resto si può fatturare solo quando l'acconto è pagato per intero. Fino ad allora **Controllare la fattura** dice che cosa manca e offre due vie: **Registra un pagamento**, oppure **Annulla la fattura di acconto** con una nota di credito. Poi fattura il tutto o chiede un altro acconto. Se un pagamento è in attesa di approvazione, prima va approvato.
+
+**Restituirlo.** Finché il resto non è fatturato, emetta una nota di credito sulla fattura di acconto e rimborsi il denaro. Dopo si accredita prima la fattura finale: tutto ciò che è tornato in una sola nota di credito, insieme alla riga che detrae l'acconto. Poi si può accreditare la fattura di acconto.
+
+**Da sapere**
+
+- Un preventivo ha un solo acconto alla volta, superiore a zero e inferiore al suo totale. Quando è stato accreditato per intero, può chiederne un altro.
+- Se l'ordine è diventato più piccolo del suo acconto, il resto non si può fatturare: annulli la fattura di acconto e fatturi il tutto.
+- L'acconto su un preventivo è possibile dove il paese della sua azienda lo fattura: oggi la Francia e il Regno Unito. Altrove il controllo lo dice, e Lei fattura il preventivo per intero.
+- Le serve il diritto di emettere fatture, con i **Preventivi ai clienti** attivati. Se sono disattivati, l'ordine mostra ancora un acconto già chiesto, e il resto si fattura da lì.
+
+**Vedi anche:** [Seguire una fattura](help:user.invoicing.open) · [Note di credito](help:user.money.invoices.credit-note) · [Rimborsare una nota di credito](help:user.money.invoices.pay-back)
 
 ### Ordini clienti
 
@@ -3908,7 +3940,7 @@ Un ordine confermato non cambia mai. In **Correzioni**, **Modifica** apre un'alt
 
 **Come viene pagato.** Un cliente può avere un metodo di pagamento abituale: sceglietelo in **Metodo di pagamento abituale** nell'editor del cliente (mostrato finché gli ordini dei clienti sono attivi). Un nuovo ordine di quel cliente lo mostra in **Metodo di pagamento** e lo prende, salvo che scegliate un altro metodo o **Nessuno**. L'ordine tiene il suo metodo quando quello del cliente cambia dopo, e una volta confermato l'ordine il suo metodo è fissato con esso; una modifica lo tiene. L'ordine e la sua conferma stampata indicano **Metodo di pagamento:** accanto alle condizioni di pagamento. Una volta fatturato l'ordine, l'ordine e l'elenco dicono se la sua fattura è **Non pagata**, **Pagata in parte** con ciò che resta da pagare, o **Pagata**: si legge dalla fattura e dai suoi pagamenti, così un pagamento annullato la riapre. Una fattura che avete annullato mostra **Fattura annullata** e non deve più nulla; l'ordine resta fatturato. Una nota di credito riduce ciò che resta da pagare, e una fattura accreditata per intero mostra **Accreditata**. Prima della fattura non si mostra nulla. La fattura dell'ordine riprende il metodo: stampa la stessa indicazione **Metodo di pagamento:** accanto alle sue condizioni di pagamento, e anche la sua forma elettronica lo indica, con il vostro conto solo per un bonifico. Una fattura senza ordine, o emessa prima, non indica alcun metodo. Il metodo è un'informazione: non aggiunge spese e non avvia alcun pagamento.
 
-**Pagato in anticipo.** Quando il denaro arriva prima della fattura, apra l'ordine confermato e scelga **Registra un pagamento**: il cliente è quello dell'ordine, il metodo quello concordato e l'importo ciò che resta del suo totale; cambi ciò che è diverso. I pagamenti di un ordine non superano mai il suo totale. Come ogni pagamento che registra per qualcun altro, attende la sua conferma, e fino ad allora l'ordine dice che l'importo la attende. Un cliente senza account non può confermarlo, lo fanno i suoi validatori: qualcuno diverso da Lei, oppure Lei come proprietario se la regola di convalida dei pagamenti dice **La proprietà può convalidare il proprio**. Poi l'ordine dice quanto è stato ricevuto in anticipo, e il denaro è un credito sul conto del cliente. Non è una fattura e non vi si calcola IVA: a seconda della legge a cui è soggetta la sua azienda, un anticipo può richiedere una fattura propria. Una volta fatturato, l'ordine propone **Assegna … a questa fattura**, che apre il pagamento con le fatture aperte del cliente; nulla viene assegnato da solo. Se annulla l'ordine, il credito resta sul conto del cliente. Quando l'ordine è fatturato, un pagamento si registra sulla sua fattura, come su ogni altra: la apra e tocchi **Pagamento ricevuto**; lo stesso metodo e ciò che resta da pagare sono già compilati, vedere [Seguire una fattura](help:user.invoicing.open).
+**Pagato in anticipo.** Quando il denaro arriva prima della fattura, apra l'ordine confermato e scelga **Registra un pagamento**: il cliente è quello dell'ordine, il metodo quello concordato e l'importo ciò che resta del suo totale; cambi ciò che è diverso. I pagamenti di un ordine non superano mai il suo totale. Come ogni pagamento che registra per qualcun altro, attende la sua conferma, e fino ad allora l'ordine dice che l'importo la attende. Un cliente senza account non può confermarlo, lo fanno i suoi validatori: qualcuno diverso da Lei, oppure Lei come proprietario se la regola di convalida dei pagamenti dice **La proprietà può convalidare il proprio**. Poi l'ordine dice quanto è stato ricevuto in anticipo, e il denaro è un credito sul conto del cliente. Non è una fattura e non vi si calcola IVA: a seconda della legge a cui è soggetta la sua azienda, un anticipo può richiedere una fattura propria. Se l'ordine deriva da un preventivo e si può chiedere un acconto, il modulo propone **Chiedere un acconto** sotto quella frase: veda [Un acconto su un preventivo](help:user.money.quotes.deposit). Una volta fatturato, l'ordine propone **Assegna … a questa fattura**, che apre il pagamento con le fatture aperte del cliente; nulla viene assegnato da solo. Se annulla l'ordine, il credito resta sul conto del cliente. Quando l'ordine è fatturato, un pagamento si registra sulla sua fattura, come su ogni altra: la apra e tocchi **Pagamento ricevuto**; lo stesso metodo e ciò che resta da pagare sono già compilati, vedere [Seguire una fattura](help:user.invoicing.open).
 
 **Uno sconto sull'ordine.** In **Sconto sull'ordine**, nell'editor, indicare una percentuale da 0 a 100 sull'intero ordine. Ogni riga che vende qualcosa del catalogo costa allora il suo prezzo di listino meno quella percentuale, e mostra **Sconto sull'ordine** con il prezzo di listino e la percentuale accanto. Prende il posto di quanto concordato con il cliente e di una promozione, anche quando sono più bassi: accanto alla riga si legge comunque quale **sarebbe il prezzo negoziato**. I prezzi inseriti a mano restano, come le righe che non vendono nulla del catalogo, per esempio le spese di consegna, e gli articoli senza prezzo di listino. Lo sconto è sempre tolto dal prezzo di listino, quindi conta una volta sola, per quante volte si salvi. Svuotando il campo e salvando, le righe riprendono i prezzi configurati. Una modifica mantiene lo sconto e i prezzi confermati; cambiando lì lo sconto, le sue righe sono ricalcolate. Lo sconto massimo consentito è l'impostazione **Sconto massimo su un ordine**. Un preventivo non ha questo sconto.
 
@@ -3979,6 +4011,56 @@ Il Suo cliente ordina con i numeri che usa lui stesso. Lei vuole trovare il Suo 
 - Chi può vedere i clienti fatturati vede i codici. Per aggiungerli e modificarli serve anche **Movimentare la merce in entrata e in uscita**. Un codice che non vuole più non viene eliminato: disattivi **In uso**, e non trova più nulla.
 
 **Vedi anche:** [Preventivi](help:user.money.quotes) · [Ordini clienti](help:user.money.orders) · [Consegnare le merci a parte dalla fattura](help:user.money.goods-delivery)
+
+### Ordini con aziende collegate
+
+**Destinatari:** Amministratore · Proprietario
+
+Anche il Suo cliente o il Suo fornitore usa DesKilo, e il Suo preventivo o il Suo ordine deve arrivare lì senza essere scritto una seconda volta.
+
+Le due aziende sono collegate in entrambe le direzioni: una è il cliente, l’altra il fornitore (veda [Lavorare con un’azienda collegata](help:user.money.customers.link)). Entrambe hanno attivato **Ordini con aziende collegate** in [Funzionalità](app:/features). Per un preventivo o un ordine di vendita Le serve il diritto **Emettere fatture e riconciliare pagamenti**, per un ordine di acquisto il diritto **Registrare le fatture dei fornitori**.
+
+<!-- image: user-money-orders-linked -->
+
+**Passaggi**
+
+1. Invii il preventivo, confermi l’ordine di vendita o invii l’ordine di acquisto come sempre. La sua pagina ha allora una scheda con il nome dell’azienda collegata.
+2. Scelga **Invia a … in DesKilo**. Se il cliente o il fornitore è collegato a più aziende, c’è un pulsante per ciascuna. L’altra azienda legge le condizioni: il numero, le righe con quantità e prezzi netti, e le date. Non legge altro del documento.
+3. La scheda dice a che punto è il documento: da quando attende e in quale versione, che è stato accettato, che è stato rimandato indietro e perché, oppure che il collegamento è terminato.
+4. Quando il documento ha una nuova versione, scelga **Invia la nuova versione**. Fino ad allora l’altra azienda ha la versione precedente.
+
+**Da sapere**
+
+- **Quando è accettato.** L’altra azienda ha allora il proprio ordine. Da un preventivo accettato Lei crea il Suo ordine di vendita con **Creare l'ordine**, come sempre.
+- **Quando torna indietro.** Modifichi prima il preventivo e invii la nuova versione. Un ordine può anche ripartire così com’è, con **Invia di nuovo**.
+- **Importi netti.** Tutti gli importi sono netti; la Sua IVA compare nel Suo documento. Una riga il cui totale non deriva da un prezzo in centesimi interi non si può inviare: l’app indica la riga e non viene inviato nulla.
+- **Quando il collegamento termina,** i documenti delle due aziende restano come sono. Ciò che era ancora in attesa non si può più accettare.
+
+**Vedi anche:** [Inviato da aziende collegate](help:user.money.orders.received) · [Lavorare con un’azienda collegata](help:user.money.customers.link) · [Preventivi](help:user.money.quotes)
+
+### Inviato da aziende collegate
+
+**Destinatari:** Amministratore · Proprietario
+
+Un fornitore collegato Le ha inviato un preventivo o un ordine, oppure un cliente collegato ha ordinato da Lei. Lei legge, risponde, e da lì nasce il Suo ordine.
+
+<!-- image: user-money-orders-received -->
+
+**Passaggi**
+
+1. Apra [Ordini di acquisto](app:/money/purchase-orders) per ciò che ha inviato un fornitore, oppure [Ordini clienti](app:/money/orders) per ciò che ha inviato un cliente. Si trova sopra l’elenco, sotto **Inviato da aziende collegate**, con il totale netto. Se fa parte di più aziende, **La aspetta** in Io lo conta tra ciò che c’è da decidere in questa.
+2. Lo tocchi per leggere le righe, il totale netto e le date. Se è stato inviato più di una volta, **Versioni** dice che cosa ha cambiato ogni versione.
+3. Scelga **Accetta**. Nasce il Suo documento: da un preventivo il Suo ordine di acquisto, che risulta già **Inviato**; da un ordine di vendita la bozza di un ordine di acquisto; da un ordine di acquisto la bozza di un ordine di vendita.
+4. Oppure scelga **Chiedi una modifica** per un preventivo, **Rimanda indietro** per un ordine, e scriva il motivo sotto **Che cosa deve cambiare**. L’altra azienda lo legge e può inviare una nuova versione.
+
+**Da sapere**
+
+- **Chi può rispondere.** Chi può scrivere l’ordine: con il diritto **Registrare le fatture dei fornitori** a ciò che inviano i fornitori, con **Emettere fatture e riconciliare pagamenti** a ciò che inviano i clienti. Gli altri non lo vedono.
+- **Aggiungi ai miei articoli.** Una riga di un fornitore che non è ancora un Suo articolo lo diventa con **Aggiungi ai miei articoli**. L’articolo non è in vendita: gli dia un prezzo di vendita e attivi **Può essere venduto** quando vuole venderlo. Se il fornitore indica un codice articolo, il prossimo ordine trova l’articolo da solo. Il pulsante c’è finché **Magazzino: articoli, posizioni, consegne, movimenti** è attivo, per chi può anche gestire i servizi e il magazzino, e non sulla riga di un servizio.
+- **Una nuova versione mentre legge.** La pagina la mostra e lo dice. Nulla è risposto finché non risponde a quella versione.
+- **Nella demo,** con lo sguardo di **Proprietario**, un preventivo di Kessler Conseil inviato due volte attende tra gli ordini di acquisto dell’Atelier du Marché.
+
+**Vedi anche:** [Ordini con aziende collegate](help:user.money.orders.linked) · [Registrare una consegna](help:user.money.purchases.delivery) · [Una fattura di un’azienda collegata](help:user.money.purchases.linked)
 
 ### Scegliere una riga tra i propri servizi
 
@@ -4900,6 +4982,7 @@ Affitta un piano, un ufficio, un tavolo o un posto della sua attività a una soc
 - Le fasce di una stessa unità non si sovrappongono; il listino lo dice prima di salvare.
 - L’affitto è una prenotazione dello spazio per il cliente: nessun altro lo prenota in quel momento (un piano affittato occupa tutto ciò che contiene), e un corso che vi si tiene rifiuta quell’orario.
 - L’importo è addebitato sul conto del cliente; annullare la prenotazione lo riprende. Se l’affitto è già su una fattura, quella fattura resta com’è: la domanda prima dell’annullamento la nomina, e **Stornare la fattura** apre una nota di credito solo per questo affitto. Uno spazio senza tariffa per quella durata non può essere affittato: l’attività lo dice, e **Fissare la tariffa** apre le sue tariffe d’affitto.
+- Anche un membro può affittare: lo scelga in **Cliente**, dove i membri vengono dopo i clienti, e nessuno viene registrato due volte. Chi affitta vede la prenotazione, e solo Lei la modifica o la annulla.
 - Uno spazio su un piano che Lei prende in affitto da altri è affittato a un cliente solo quando il suo contratto lo dice, con **Affittare ai clienti**. Altrimenti l’attività lo dice, e chi può gestire le sale in affitto prosegue con **Aprire le sale in affitto**. Quando non è registrato alcun contratto attivo, l’attività lo dice; chi può gestire i locali affittati prosegue con **Registrare il contratto**, o con **Il piano è nostro** per indicare che il piano è Suo, il che rende lo spazio affittabile.
 - Un affitto ripetuto ha al massimo 60 date. Ognuna mantiene il suo orario ed è una prenotazione con il proprio addebito: annullarne una lascia le altre. Un mese senza quel giorno prende il suo ultimo giorno.
 - Sono escluse solo le date occupate. Se una data è rifiutata per un altro motivo, per esempio una tariffa mancante, non viene prenotata alcuna data e il modulo la nomina. Una sede intera non si ripete.
@@ -5247,7 +5330,8 @@ Vuole attivare o disattivare una singola funzionalità.
 
 - Attivi una funzionalità e ne compare ogni parte: la scheda, il pulsante, il link. La disattivi e non ne resta nulla, nemmeno un link salvato.
 - Una funzionalità che ne richiede un'altra sta sotto di essa con **Richiede** e indica *In attesa della funzione qui sopra* finché quella principale è disattivata. La sua scelta viene conservata.
-- Attivare una funzionalità può attivare anche ciò che le serve. L'app la avvisa.
+- Attivare una funzionalità può attivare anche ciò che le serve, anche se sta altrove nell'elenco. Una sola domanda nomina prima tutto, e un sì lo attiva.
+- Se una funzionalità con cui lavora ne richiede un'altra che è stata disattivata, una riga di questa pagina propone di attivarla o di disattivare anche la funzionalità. Finché non sceglie, tutto funziona come prima.
 - Una funzionalità in **Alfa** chiede prima una conferma: può cambiare e ha limiti noti. Una funzionalità **Beta** porta un piccolo segno e si attiva subito.
 - Per attivarne più di una in una volta, tocchi **Attiva insieme**, le spunti e tocchi **Attiva**. Si attivano tutte in un passo, con ciò di cui hanno bisogno, oppure nessuna.
 - Ciò che è già stato fatto resta com'è. Una fattura emessa mentre una funzionalità era attiva conserva ciò che riporta.
@@ -6008,6 +6092,7 @@ Anche chi finora ha ricevuto solo una fattura viene trovato quando Lei prenota o
 3. Tocchi l'intestazione di una colonna per ordinare: **Fino al** mette in alto ciò che finisce per primo.
 4. Per vendere prima di qualsiasi prenotazione, tocchi **Vendere una tessera**. Scriva il nome del cliente e lo scelga, scelga il prodotto (ognuno mostra il prezzo con IVA e ciò che offre) e tocchi **Vendere una tessera**. La fattura viene emessa, e la tessera vale appena è pagata.
 5. Per una persona nuova, tocchi **Nuovo cliente** (su un telefono, sotto ⋮) e prenoti la sua prima lezione o il suo primo appuntamento. Poi è nell'elenco, e può venderle una tessera.
+6. Per la fattura, apra la persona e tocchi **Indirizzo e dati fiscali**: si apre il modulo della scheda che ha già. Chi ha un account tiene entrambi nel proprio profilo, e la pagina lo dice.
 
 **Da sapere**
 
@@ -7864,7 +7949,33 @@ L'IVA di ogni fattura diventa esigibile il giorno che fissa la legge del suo Pae
 - Quale opzione si applichi a Lei è una questione fiscale per il Suo commercialista.
 - Una fattura conserva la regola che ha stampato: emessa per cassa, attende il pagamento; con l'opzione per l'emissione è esigibile all'emissione, qualunque cosa lo spazio scelga in seguito.
 
-**Vedi anche:** [Preparare la dichiarazione IVA](help:user.money.vat.declaration)
+**Vedi anche:** [Preparare la dichiarazione IVA](help:user.money.vat.declaration) · [Beni e servizi in Francia](help:user.money.vat.due-goods)
+
+### Beni e servizi in Francia
+
+**Destinatari:** Proprietario
+
+Lei vende beni e servizi in Francia e vuole sapere in quale mese diventa esigibile l'IVA di ciascuno. Seguono due giorni diversi, anche quando una fattura contiene entrambi:
+
+- I beni: alla loro consegna, anche se la fattura non è pagata.
+- I servizi: al loro incasso. Il pagamento di una parte della fattura conta per i servizi secondo la loro quota.
+- Un acconto: al suo incasso, anche per i beni.
+
+**Passaggi**
+
+1. Apra [Identità legale e fatturazione elettronica](app:/legal-identity). In **Esigibilità dell’IVA**, mantenga **Servizi all'incasso, beni alla consegna**. Se Lei ha optato per i débits, scelga **Alla fattura (criterio ordinario)**: beni e servizi hanno allora un solo giorno, quello della fattura.
+2. Fatturi beni e servizi come preferisce, separati o insieme.
+3. Apra [Dichiarazione IVA](app:/vat-declarations) e prepari quella del mese: contiene i beni consegnati nel mese e il denaro ricevuto per i servizi.
+
+Per esempio, una fattura di dicembre contiene 600,00 € di beni e 600,00 € di servizi, IVA del 20 % compresa, e la metà è pagata in gennaio. L'IVA dovuta è di 100,00 € in dicembre, per i beni, e di 50,00 € in gennaio, per la metà dei servizi. Gli ultimi 50,00 € seguono con il resto del denaro.
+
+**Da sapere**
+
+- La fattura lo dice in francese. Con soli servizi: «TVA acquittée sur les encaissements.» Con beni e servizi: «TVA sur les prestations de services acquittée sur les encaissements.» Con soli beni, non dice nulla del giorno.
+- Una fattura emessa prima di questa regola conserva quella che ha stampato. Una nota di credito segue la fattura che accredita.
+- La regola segue i testi ufficiali francesi (CGI, art. 269, 2). Nessun professionista l'ha ancora confermata: la faccia confermare dal Suo commercialista per la Sua impresa.
+
+**Vedi anche:** [Quando l'IVA diventa esigibile](help:user.money.vat.due) · [Preparare la dichiarazione IVA](help:user.money.vat.declaration)
 
 ### Conto IVA
 
@@ -8589,19 +8700,26 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
-Ha lavorato a un progetto e le Sue ore devono contare per esso. Le registra Lei e vede se sono state accettate. La pagina non Le mostra né tariffe né clienti.
+Ha lavorato a un progetto e le Sue ore devono contare per esso. Le misura con il cronometro o le inserisce Lei, e vede se sono state accettate. La pagina non Le mostra né tariffe né clienti.
 
-![](assets/help/images/user-invoicing-project-time.it.b2f8d7b70.jpg)
+![](assets/help/images/user-invoicing-project-time.it.b13c41ead.jpg)
 
 **Passaggi**
 
-1. Apra [Tempo](app:/time) nel menu e tocchi **Registra tempo**.
-2. Scelga il **Progetto**. Se è in un solo team, è già scelto.
-3. Inserisca il **Giorno** e la **Durata**, per esempio «2 h» o «1:30». **Ora di inizio (facoltativa)** conserva l'ora in cui ha cominciato.
-4. Dica in **Che cosa ha fatto?** qual era il lavoro, poi tocchi **Salva**.
+1. Apra [Tempo](app:/time) nel menu e tocchi **Avvia**.
+2. Tocchi **Interrompi** quando ha finito. Il Suo tempo dice ora **Non ancora salvato**.
+3. Tocchi **Completi** su quel tempo. Controlli il **Progetto**, il **Giorno** e la **Durata**, e dica in **Che cosa ha fatto?** qual era il lavoro.
+4. Tocchi **Salva**.
+
+Senza cronometro, tocchi **Registra tempo** accanto a **Il mio tempo** e compili lo stesso modulo. Inserisca la **Durata**, per esempio «2 h» o «1:30»; **Ora di inizio (facoltativa)** conserva l'ora in cui ha cominciato. Se è nel team di un solo progetto, è già scelto.
 
 **Da sapere**
 
+- **Mentre il cronometro va.** Tocchi **Indichi progetto e lavoro** per dire che cosa misura, o lo faccia più tardi con **Completi**.
+- **Di nuovo lo stesso lavoro.** **Continui** su un tempo, o su un evento in **I miei incarichi**, avvia un nuovo cronometro per quel lavoro. Quello in corso termina in quel momento e attende come **Non ancora salvato**.
+- **Solo su questo dispositivo.** Il cronometro resta sul dispositivo su cui l'ha avviato e continua anche con l'app chiusa. **Avvia** e **Interrompi** non richiedono la connessione; **Salva** sì.
+- **Scarti** rimuove per sempre un tempo che non ha salvato.
+- **Prima di salvare.** Nessun altro vede quel tempo, e non conta.
 - **Chi può registrare.** **Tempo** è nel menu finché **Tempo dei membri** è attivo in [Funzionalità](app:/features), per chi ha il diritto **Registrare il proprio tempo sui progetti**. Il modulo offre i progetti aperti il cui team La nomina. Se dice che manca la Sua tariffa, chieda a chi segue il progetto.
 - **Che cosa rifiuta il modulo.** Un giorno che deve ancora venire, un giorno fuori dalle date del progetto e più di 24 ore in una voce. Lo dice al campo, prima di inviare qualcosa.
 - **Finché non è accettato.** In **Il mio tempo** dice **In attesa di una decisione**; **Ritira** lo restituisce a Lei. Anche un tempo rifiutato, o a cui nessuno risponde per sette giorni, torna a Lei: dice **Non conta ancora: lo corregga o lo rimuova**, con il motivo se è stato dato. Tocchi **Correggi e invia di nuovo** o **Rimuovere**: fino ad allora non conta.
@@ -10119,7 +10237,7 @@ Vuole avere un quadro d’insieme prima di scegliere qualsiasi cosa. DesKilo rag
 **Da sapere**
 
 - Un nuovo spazio parte con un insieme ragionevole di funzionalità attive: non deve deciderle una per una. Disattivare una funzionalità blocca solo le nuove operazioni e non cancella nulla.
-- Una funzionalità che ne richiede un’altra attiva anche quella, e la schermata indica che cosa si è attivato. Veda [Un interruttore di funzionalità](help:user.features.switch).
+- Una funzionalità che ne richiede un’altra attiva anche quella, dopo una domanda che nomina tutto ciò che si attiva. Veda [Un interruttore di funzionalità](help:user.features.switch).
 - Le funzionalità contrassegnate come alpha chiedono il suo consenso quando le attiva. Quelle in beta portano un piccolo segno e non chiedono nulla.
 
 **Vedi anche:** [Attivare e disattivare le funzionalità](help:user.features.processes)
@@ -10518,7 +10636,7 @@ Tutto il resto è Piattaforma e disattivato: chiosco e badge, più sedi, supplem
 
 Vuole attivare qualcosa ed essere sicuro che funzioni, oppure disattivare qualcosa senza rompere ciò che ne dipende.
 
-Molte funzionalità dipendono da un’altra. **Pagamenti online** richiede **Scheda Finanze**; **Solleciti di pagamento** richiede **Fatture**; **Solleciti di pagamento automatici** richiede **Solleciti di pagamento**; **Dichiarazioni IVA** richiede **Gestione IVA**, che richiede **Fatture**. Nell’elenco **Interruttori**, una funzionalità che ne richiede un’altra mostra **Richiede** seguito dal nome della funzionalità da cui dipende.
+Molte funzionalità dipendono da un’altra. **Pagamenti online** richiede **Scheda Finanze**; **Solleciti di pagamento** richiede **Fatture**; **Solleciti di pagamento automatici** richiede **Solleciti di pagamento**; **Dichiarazioni IVA** richiede **Gestione IVA**, che richiede **Fatture**. Nell’elenco **Interruttori**, una funzionalità che ne richiede un’altra mostra **Richiede** seguito dai nomi di ciò di cui ha bisogno.
 
 *Che cosa fa l’app*
 
@@ -10746,6 +10864,7 @@ Poi riceva una consegna, sposti merce su uno scaffale e ne faccia uscire una: la
 - Un’azienda che ha attivato il magazzino ma non ha ancora né posizione né articolo vede **Aggiungi la sua prima posizione** e **Aggiungi il suo primo articolo** nella pagina Magazzino.
 - Disattivare una funzione non cancella nulla: ciò che è stato registrato resta e si può rileggere.
 - Provi prima nella demo, dove il negozio tiene già un magazzino. Veda [Disattivare non cancella nulla](help:setup.features.off).
+- **Ordini con aziende collegate.** Quando un Suo cliente o fornitore è un’azienda collegata, preventivi e ordini vanno e vengono senza essere scritti due volte. Entrambe le aziende attivano **Ordini con aziende collegate**. Al venditore serve anche **Ordini clienti**, e **Preventivi ai clienti** per i preventivi; all’acquirente **Acquisti** e **Ordinare ai fornitori**. Può rispondere chi può scrivere l’ordine. Veda [Ordini con aziende collegate](help:user.money.orders.linked).
 
 **Vedi anche:** [L’ordine in cui attivare le funzioni](help:setup.features.order) · [Funzioni che ne richiedono altre](help:setup.features.dependencies)
 
@@ -10956,6 +11075,7 @@ Vuole un unico punto che dica, per le funzionalità principali, che cosa ricevon
 | **Gestione IVA** | Aliquote IVA e selettori (Beta). | **Fatture**, regime IVA | Amministratore fatturazione |
 | **Dichiarazioni IVA** | La dichiarazione periodica. | **Gestione IVA** | Amministratore fatturazione |
 | **Gruppi IVA**, **Versioni delle aliquote IVA**, **IVA secondo il cliente** | Una gestione dell’IVA più fine. | **Gestione IVA** | Amministratore fatturazione |
+| **Ordini con aziende collegate** | Un preventivo o un ordine va a un’azienda collegata, che lo accetta e ha il proprio ordine (Beta). | **Ordini clienti** presso il venditore, **Ordinare ai fornitori** presso l’acquirente, un collegamento tra i due | Proprietario |
 
 *Documenti e informazioni, Operazioni, Integrazioni*
 
@@ -12197,7 +12317,7 @@ Vuole sapere quali Suoi errori l'app Le segnalerà e dove lo farà, così da gua
 
 | Protezione | Che cosa intercetta | Dove la vede |
 |---|---|---|
-| Una funzione che ne richiede un'altra | Una funzione non può funzionare senza quella di cui ha bisogno. Attivare una funzione attiva la sua funzione madre e indica che cosa si è attivato. Spegnere una funzione madre trattiene le sue figlie e conserva la loro scelta. | **Funzionalità**: il flusso di attivazione con la sua anteprima, **Richiede** e **In attesa della funzione qui sopra** |
+| Una funzione che ne richiede un'altra | Una funzione non può funzionare senza quella di cui ha bisogno. Attivare una funzione attiva ciò di cui ha bisogno, dopo una domanda che nomina tutto. Spegnere una funzione madre trattiene le sue figlie e conserva la loro scelta. | **Funzionalità**: il flusso di attivazione con la sua anteprima, **Richiede** e **In attesa della funzione qui sopra** |
 | Un processo trattenuto | Una funzione attiva che attende qualcosa che è spento. | **Funzionalità**, vista **Processi**: lo stato **Richiede attenzione** e il suo filtro |
 | L'elenco di prontezza | Una riga per ogni area dello spazio, con il suo stato, chi agisce e dove impostarla. Aree: **Giorni di apertura, fuso orario e valuta**, **Posti prenotabili sulla planimetria**, **Piani di iscrizione e tariffe**, **Invitare i primi membri**, **Come pagano i membri**, **Ruoli e chi convalida le richieste**, **Esportazione e ripristino**, **Cosa possono fare i membri**, **Dati richiesti dalle funzioni (identità, banca, piattaforme)**, **Una prima prenotazione** e, quando serve, **L'identità legale e l'indirizzo dello spazio** (solo con **Fatture** attiva), **Server e versione del database** e **Accesso degli assistenti (facoltativo)** (quest'ultima solo con l'interfaccia MCP attiva). | **Configurazione di questo spazio**, in cima a [Spazio](app:/workspace-settings?section=business) |
 | La riga che blocca una prima prenotazione | Le aree che l'elenco segna **Necessario per una prima prenotazione**: un fuso orario, una valuta, un giorno della settimana aperto, un posto, membri che possiedono **Prenotare e usare le prenotazioni** (un nuovo spazio non concede loro nulla) e, quando una regola di convalida di qualsiasi tipo chiede più convalidatori di quanti ce ne siano, quei convalidatori. Il resto è facoltativo e si può mettere da parte con **Più avanti**. | **Prima che qualcuno possa prenotare qui**, nella scheda Primi passi di [Prenota](app:/reserve) |

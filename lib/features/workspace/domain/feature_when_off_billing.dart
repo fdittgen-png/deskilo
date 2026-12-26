@@ -24,6 +24,10 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
     ['customer_item_code_resolve_v1', 'customer_item_codes_v1', 'save_customer_item_code_v1'],
     'the numbers a customer uses for your articles; a confirmed order keeps those it was given',
   ),
+  WorkspaceFeature.interWorkspaceOrders: Refuses(
+    ['propose_counterpart_v1', 'accept_counterpart_v1', 'add_counterpart_item_v1'],
+    'an order proposed to a linked business and accepted there; what waits is still sent back',
+  ),
   WorkspaceFeature.invoicingWizard: ShownNoMore('the guided close of the month and its reminder among the tasks'),
   WorkspaceFeature.expenseRepartition: Refuses(
     ['distribute_expense', 'set_repartition_rule'],
@@ -82,7 +86,7 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
     "a member's own prices; the tariff applies again",
   ),
   WorkspaceFeature.moneyTab: Refuses(
-    ['replace_fee_bands'],
+    ['replace_fee_bands', 'site_rental_book_v1', 'space_rental_book_series_v1', 'space_rental_book_v2'],
     'every page of money, for the business and for its members',
   ),
   WorkspaceFeature.accessorySupplements: ShownNoMore(
@@ -148,7 +152,8 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
       'prepare_quote_deposit_v1', 'record_customer_quote_decision_v1',
       'save_customer_quote_draft_v1', 'send_customer_quote_v1',
     ],
-    'the quotes with their pages, search and menu entry',
+    'the quotes with their pages, search and menu entry, and asking for a deposit; a deposit asked before stays on its '
+    'order and is deducted from the invoice of that order',
   ),
   WorkspaceFeature.serviceFulfilment: Refuses(
     ['link_service_fulfilment_invoice_v1', 'open_service_fulfilment_v1', 'transition_service_fulfilment_v1'],
@@ -241,7 +246,8 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
       'prepare_quote_deposit_v1', 'preview_standalone_invoice_v1', 'project_work_v1',
       'save_standalone_invoice_draft_v1', 'session_room_hire_invoice_v1',
     ],
-    'the invoice without a month, with the quotes, projects and tills that build on it',
+    'the invoice without a month, with the quotes, projects and tills that build on it, and asking for a deposit; a '
+    'deposit asked before stays an open invoice that is paid like any other, and the rest is invoiced once this is on',
   ),
   WorkspaceFeature.accountingExportProfiles: Refuses(
     ['accounting_export_profile_retire_v1', 'accounting_export_profile_save_v1'],

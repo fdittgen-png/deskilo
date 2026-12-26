@@ -45,12 +45,18 @@ Future<void> openMySeat(
     leeway: leeway,
   );
   final removal = ownBookingRemovalOf(ref, mine); // #2328
+  final kept = rentalKeptByBusiness(
+    rented: mine.rented,
+    manages: ref.read(actsForReservationsProvider),
+    // the right by its name: the bookings read it without the enum of the rights
+    managesBilling: ref.read(myPermissionsProvider).any((p) => p.name == 'manageBilling'),
+  );
   final action = await showMySeatSheet(
     context,
     seat: seat,
     mine: mine,
     now: now,
-    cancellable: removal == OwnBookingRemoval.cancel,
+    cancellable: removal == OwnBookingRemoval.cancel && !kept,
     deletionRequestable: removal == OwnBookingRemoval.requestDeletion,
     granularity: granularity,
   );

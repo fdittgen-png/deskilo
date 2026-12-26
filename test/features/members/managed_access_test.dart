@@ -5,6 +5,7 @@
 import 'dart:io';
 
 import 'package:deskilo/features/workspace/domain/managed_access.dart';
+import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -56,6 +57,64 @@ void main() {
       expect(ManagedAccess.fromJson(rule.toJson()), rule);
       expect(rule.toJson()['roles'], ['admin']);
       expect(rule.toJson()['members'], ['m1', 'm2']);
+    });
+  });
+
+  group('who sees the profile offered', () {
+    /// An active person of the business, with the role the test names.
+    Member person(String id, {bool owner = false, bool admin = false}) => Member(
+      id: id,
+      workspaceId: 'ws-1',
+      userId: 'u-$id',
+      isOwner: owner,
+      isAdmin: admin,
+      status: MemberStatus.active,
+    );
+    final owner = person('owner', owner: true);
+    final coOwner = person('co-owner').copyWith(coOwner: CoOwnerStatus.active);
+    final admin = person('admin', admin: true);
+    final named = person('named');
+    final other = person('other');
+
+    /// Those of the five the rule stored as [json] allows.
+    Set<String> allowed(Map<String, dynamic> json) => {
+      for (final m in [owner, coOwner, admin, named, other])
+        if (ManagedAccess.fromJson(json).allows(m)) m.id,
+    };
+
+    test('a rule nobody narrowed: every owner, co-owner and administrator', () {
+      expect(allowed({}), {'owner', 'co-owner', 'admin'});
+      expect(allowed({'roles': null}), {'owner', 'co-owner', 'admin'});
+    });
+
+    test('the owners only', () {
+      expect(allowed({'roles': ['owner'], 'members': <String>[]}), {'owner', 'co-owner'});
+    });
+
+    test('the administrators only', () {
+      expect(allowed({'roles': ['admin'], 'members': <String>[]}), {'admin'});
+    });
+
+    test('a person named beside a role', () {
+      expect(allowed({'roles': ['owner'], 'members': ['named']}), {'owner', 'co-owner', 'named'});
+    });
+
+    test('no role and one person: that person alone', () {
+      expect(allowed({'roles': <String>[], 'members': ['named']}), {'named'});
+    });
+
+    test('people named and no word about roles: the roles stay, as the server reads it', () {
+      expect(allowed({'members': ['named']}), {'owner', 'co-owner', 'admin', 'named'});
+    });
+
+    test('nobody who is paused, whatever the rule says', () {
+      final paused = [owner, coOwner, admin, named].map((m) => m.copyWith(status: MemberStatus.paused));
+      for (final json in [
+        <String, dynamic>{},
+        {'roles': ['owner', 'admin'], 'members': ['named']},
+      ]) {
+        expect(paused.where(ManagedAccess.fromJson(json).allows), isEmpty);
+      }
     });
   });
 

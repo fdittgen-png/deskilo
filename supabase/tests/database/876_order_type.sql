@@ -169,7 +169,7 @@ select is((pg_temp.read(current_setting('o.p')::uuid) ->> 'project_id') || '|'
           pg_temp.u(601)::text || '|Shop fitting', 'its JSON names the project and its title');
 update public.workspaces set feature_flags = feature_flags || '{"standaloneInvoicing": false}' where id = pg_temp.u(101);
 select is(pg_temp.refusal(pg_temp.save(null, null, jsonb_build_object('order_type', 'project', 'project_id', pg_temp.u(601)))),
-  'DKQ06 order_type', 'without the project book (standalone invoicing off) a project order: refused');
+  'DKQ10', 'without invoices to customers there are no orders at all, of a project or not');
 update public.workspaces set feature_flags = feature_flags || '{"standaloneInvoicing": true}' where id = pg_temp.u(101);
 
 -- ── T6: an order made from a quote is a sales order ──

@@ -480,6 +480,7 @@ enum WorkspaceFeature {
 
   /// A member on a project's team records their own time, and somebody entitled accepts it.
   projectTime,
+  interWorkspaceOrders,
 
   /// An item says what it is made of, and its page how many can still be made.
   stockRecipes;

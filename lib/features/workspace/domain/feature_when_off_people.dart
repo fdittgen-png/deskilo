@@ -30,8 +30,8 @@ const Map<WorkspaceFeature, WhenOff> whenOffPeople = {
     'the name, address and legal ids a member stored go on being printed; only the page that edits them goes',
   ),
   WorkspaceFeature.managedProfiles: Refuses(
-    ['create_managed_member'],
-    'the page that creates members without an account and hands them over',
+    ['create_managed_member', 'billing_customer_becomes_member_v1'],
+    'the page that creates members without an account and hands them over, and the way from a customer to a member',
   ),
   WorkspaceFeature.managedProfileAccess: KeepsApplying(
     'who was named to administer a managed profile stays the only one who may; only the editor of the names goes',

@@ -151,6 +151,10 @@ class BillingParty {
   /// identity.
   bool get isCustomerOnly => status == customerOnly;
 
+  /// Whether the business keeps a billing record of its own for them, as the server judges it (`customer_record_kept`):
+  /// a customer, and an active or paused member who has one. Other addresses, a group and article codes hang on it.
+  bool get keepsRecord => isCustomerOnly || status == 'active' || status == 'paused';
+
   /// `business`, `consumer`, or null while nobody stated it.
   final String? capacity;
 
@@ -224,6 +228,15 @@ enum BillingCustomerRefusalKind {
   /// The server asked for a name or a company.
   nameNeeded,
 
+  /// An archived customer is brought back before they become a member.
+  archived,
+
+  /// A customer met once is kept before they become a member.
+  metOnce,
+
+  /// Somebody has access to the customer's invoices, and nobody said whether it stays once they are a member.
+  accessUnanswered,
+
   /// Anything else: shown with the screen's own sentence.
   other,
 }
@@ -290,6 +303,18 @@ abstract class BillingCustomerRepository {
     String subjectId, {
     required bool archived,
     required int expectedRevision,
+  });
+
+  /// Makes the customer [subjectId] a member of the business, when the stored revision is still [expectedRevision]: their
+  /// number, invoices, passes and bookings stay on them, and so does the billing record. [keepAccess] says whether whoever
+  /// has access to the invoices keeps it; null where nobody was asked, and the server refuses with
+  /// [BillingCustomerRefusalKind.accessUnanswered] when somebody has it. The same [requestId] again answers the first time.
+  Future<void> becomeMember(
+    String workspaceId,
+    String subjectId, {
+    required int expectedRevision,
+    required String requestId,
+    bool? keepAccess,
   });
 
   /// Edits the fields of [draft] on [subjectId], when the stored revision is

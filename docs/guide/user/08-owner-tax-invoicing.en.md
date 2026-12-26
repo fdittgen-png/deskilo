@@ -397,11 +397,38 @@ Each invoice's VAT falls due on the day the law of your country sets — when yo
 
 - The legal rule for services: on receipts in France; the month the service is performed in Germany and Spain, advance payments when received; the invoice or the payment, whichever comes first, in Italy, the United Kingdom and Canada; the invoice in Switzerland.
 - On receipts, an invoice paid in instalments falls into as many periods as it had payments. A credit note counts when it is issued (on receipts, when refunded), never in the period of the invoice it corrects.
-- The choice is printed on every invoice and drives the [VAT declaration](help:user.money.vat.declaration), the VAT report and the FEC and DATEV exports alike. A French space that never chose follows receipts, and its owner is told once.
+- The choice is printed on every invoice and drives the [VAT declaration](help:user.money.vat.declaration), the VAT report and the FEC and DATEV exports alike. A French space that never chose follows payments for services and deliveries for goods, and its owner is told once.
 - Which option applies to you is a tax question for your accountant.
 - An invoice keeps the rule it printed: one issued on receipts waits for the money, one that printed the option for the debits is due when issued, whatever the space chooses later.
 
-**See also:** [Preparing the VAT return](help:user.money.vat.declaration)
+**See also:** [Preparing the VAT return](help:user.money.vat.declaration) · [Goods and services in France](help:user.money.vat.due-goods)
+
+<!-- anchor: user.money.vat.due-goods -->
+### Goods and services in France
+
+**Audience:** Owner
+
+You sell goods and services in France and want to know in which month the VAT of each falls due. They follow two different days, also when one invoice holds both:
+
+- Goods: with their delivery, even while the invoice is unpaid.
+- Services: when they are paid. A payment of part of the invoice counts for the services by their share of it.
+- A deposit: when it is paid, also for goods.
+
+**Steps**
+
+1. Open [Legal identity & e-invoicing](app:/legal-identity). In **VAT falls due**, keep **Services when paid, goods on delivery**. If you opted for the debits, choose **On invoices (accrual)**: goods and services then have one day, that of the invoice.
+2. Invoice goods and services as you like, apart or together.
+3. Open [VAT declaration](app:/vat-declarations) and prepare the month: it holds the goods delivered in it and the money received for services.
+
+For example, an invoice of December holds €600.00 of goods and €600.00 of services, VAT of 20 % included, and half of it is paid in January. The VAT due is €100.00 in December, for the goods, and €50.00 in January, for half of the services. The last €50.00 follow with the rest of the money.
+
+**Good to know**
+
+- The invoice says it in French. With services only: "TVA acquittée sur les encaissements." With goods and services: "TVA sur les prestations de services acquittée sur les encaissements." With goods only, it says nothing about the day.
+- An invoice issued before this rule keeps the one it printed. A credit note follows the invoice it credits.
+- The rule follows the official French texts (CGI, art. 269, 2). No professional has confirmed it yet: have your accountant confirm it for your business.
+
+**See also:** [When VAT falls due](help:user.money.vat.due) · [Preparing the VAT return](help:user.money.vat.declaration)
 
 <!-- anchor: user.money.vat.account -->
 ### VAT account
@@ -1171,19 +1198,26 @@ You make a project for a customer, record the work done on it, and see what it s
 
 **Audience:** Member · Administrator · Owner
 
-You worked on a project and want your hours to count for it. You record them yourself and see whether they were accepted. The page shows you no rate and no customer.
+You worked on a project and want your hours to count for it. You time them or enter them yourself, and you see whether they were accepted. The page shows you no rate and no customer.
 
 <p><img src="images/user-invoicing-project-time.en.jpg" width="280"></p>
 
 **Steps**
 
-1. Open [Time](app:/time) in the menu and tap **Record time**.
-2. Choose the **Project**. If you are on the team of one only, it is chosen already.
-3. Enter the **Day** and the **Duration**, for example "2 h" or "1:30". **Start time (optional)** keeps the hour you began.
-4. Say under **What did you do?** what the work was, then tap **Save**.
+1. Open [Time](app:/time) in the menu and tap **Start**.
+2. Tap **Stop** when you are done. Your time now says **Not saved yet**.
+3. Tap **Finish** on that time. Check the **Project**, the **Day** and the **Duration**, and say under **What did you do?** what the work was.
+4. Tap **Save**.
+
+Without a timer, tap **Record time** beside **My time** and fill in the same form. Enter the **Duration**, for example "2 h" or "1:30"; **Start time (optional)** keeps the hour you began. If you are on the team of one project only, it is chosen already.
 
 **Good to know**
 
+- **While the timer runs.** Tap **Enter project and work** to say what it is for, or do it later at **Finish**.
+- **The same work again.** **Continue** on a time, or on an event under **My assignments**, starts a new timer for that work. A timer that runs ends at that moment and waits as **Not saved yet**.
+- **On this device only.** The timer is kept on the device you started it on, and goes on while the app is closed. **Start** and **Stop** need no connection; **Save** does.
+- **Discard** removes a time you have not saved, for good.
+- **Before you save.** Nobody else sees the time, and it counts for nothing.
 - **Who can record.** **Time** stands in the menu while **Members' time** is on under [Features](app:/features), for whoever has the right **Record own time on projects**. The form offers the open projects whose team names you. If it says that your rate is missing, ask the person who looks after the project.
 - **What the form refuses.** A day still to come, a day outside the dates of the project, and more than 24 hours in one entry. It says so at the field, before anything is sent.
 - **Until it is accepted.** Under **My time** it says **Waiting for a decision**; **Take back** returns it to you. A time that is declined, or that nobody answers for seven days, comes back too: it says **Not counted yet: correct it or remove it**, with the reason if one was given. Tap **Correct and send again** or **Remove**: until then it counts for nothing.

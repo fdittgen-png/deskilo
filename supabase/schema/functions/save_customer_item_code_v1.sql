@@ -61,7 +61,7 @@ begin
   -- a customer put away since keeps the codes it has, and they can still be corrected; it gets no new one
   perform 1 from public.members m
    where m.id = v_customer and m.workspace_id = p_workspace_id
-     and (m.status = 'customer' or m.id is not distinct from v_old.customer_id) for no key update;
+     and (public.customer_record_kept(m) or m.id is not distinct from v_old.customer_id) for no key update;
   if not found then perform public.stock_config_refuse('customer_id', 'unknown_reference'); end if;
   if v_item is null or not exists (select 1 from public.services s where s.id = v_item and s.workspace_id = p_workspace_id) then
     perform public.stock_config_refuse('item_id', 'item_foreign');

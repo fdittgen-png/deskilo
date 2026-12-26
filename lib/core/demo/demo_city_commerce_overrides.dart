@@ -9,6 +9,7 @@ import '../../features/money/providers/book_period_providers.dart';
 import '../../features/money/providers/book_profile_providers.dart';
 import '../../features/money/providers/business_receivables_providers.dart';
 import '../../features/money/providers/charge_code_providers.dart';
+import '../../features/money/providers/counterpart_providers.dart';
 import '../../features/money/providers/customer_order_providers.dart';
 import '../../features/money/providers/customer_quote_providers.dart';
 import '../../features/money/providers/einvoice_inbox_providers.dart';
@@ -71,6 +72,7 @@ import 'routing/demo_routing_features.dart'
         personalBillingAccessRepositoryProvider;
 import 'routing/demo_space_stock_ports.dart' show demoContributionOf, demoStockSeeded, demoSupplyOf;
 import 'seed/demo_business_link_seed.dart';
+import 'seed/demo_counterpart_seed.dart' show demoCounterparts;
 import 'seed/demo_freelancer_seed.dart' show demoBillingPartyLinks, demoTellWaitingLink;
 import 'seed/demo_linked_invoice_seed.dart' show demoLinkedInvoices;
 import 'seed/demo_party_link_seed.dart' show demoPartyLinks;
@@ -140,6 +142,8 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     // #4164 — each space reads its own billing customers.
     billingCustomerRepositoryProvider.overrideWith(
       (ref) => demoPickSpace<FakeBillingCustomerRepository>(ref, demoMapSpaces(stores, (s) => s.billingCustomers))
+        // the grants are one set for all businesses: asked and ended when a customer becomes a member
+        ..access = stores.home.billingAccess
         // whether orders may be delivered in parts, as the space's settings say
         ..policies.business = (() => partialDeliveryOfBusiness(ref.read(activeSettingsProvider)))
         // whether they bear delivery charges
@@ -166,12 +170,18 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
         now: () => ref.read(clockProvider).now(),
       ),
     ),
+    // a quote or an order of a linked business is proposed and answered between the two
+    counterpartRepositoryProvider.overrideWith((ref) => demoCounterparts(fixture)),
     businessLinkRepositoryProvider.overrideWith((ref) => demoBusinessLinks(fixture)),
     // #4690 -- the teachers' and suppliers' links, the same way: one set.
     partyLinkRepositoryProvider.overrideWith((ref) {
       demoBusinessLinks(fixture);
       return demoPartyLinks(fixture, buying.home.suppliers);
     }),
+    // the deposits of those quotes, through the same space's money
+    quoteDepositPortProvider.overrideWith(
+      (ref) => (ref.watch(customerQuoteRepositoryProvider) as FakeCustomerQuoteRepository).deposits,
+    ),
     // #4166 — each space reads its own customer quotes.
     customerQuoteRepositoryProvider.overrideWith((ref) {
       // #4623 SO2 — the space's orders are made with it: the quote names its order.
