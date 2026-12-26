@@ -70949,6 +70949,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillConfirmSale => 'Confirmer la vente';
 
   @override
+  String tillCorrectionsLeftOut(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count corrections à la caisse, qui ont repris $amount au total, ne sont pas comprises ici.',
+      one:
+          '$count correction à la caisse, qui a repris $amount, n’est pas comprise ici.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get tillCustomerAdd => 'Nommer le client';
 
   @override
@@ -72814,6 +72827,29 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tillRingUpFirst => 'Enregistrez d\'abord un article.';
+
+  @override
+  String tillSalesLeftOut(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count ventes à la caisse, $amount au total, ne sont pas comprises ici.',
+      one:
+          '$count vente à la caisse, $amount au total, n’est pas comprise ici.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tillSalesLeftOutOpen => 'Ouvrir les rapports de journée';
+
+  @override
+  String get tillSalesLeftOutReading => 'Comptage des ventes à la caisse…';
+
+  @override
+  String get tillSalesLeftOutUnread =>
+      'Les ventes à la caisse n’ont pas pu être lues. On ne sait donc pas combien il en manque ici.';
 
   @override
   String get tillScanLabel => 'Scanner un code';

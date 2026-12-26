@@ -36424,6 +36424,7 @@
   "@tillConfirmSale": {
     "description": "#4366 the till: the sale was sent and its answer was lost; send it again under the same request"
   },
+  "tillCorrectionsLeftOut": "{count, plural, one{{count} corrección en caja, que devolvió {amount}, no está incluida aquí.} other{{count} correcciones en caja, que devolvieron {amount} en total, no están incluidas aquí.}}",
   "tillCustomerAdd": "Indicar el cliente",
   "tillCustomerNone": "Sin cliente",
   "tillCustomerRequired": "Esta empresa indica un cliente en cada venta",
@@ -37372,6 +37373,10 @@
   "tillReturnedLabel": "Envase devuelto: {item}",
   "tillReturnedLine": "Envase devuelto",
   "tillRingUpFirst": "Registre primero un artículo.",
+  "tillSalesLeftOut": "{count, plural, one{{count} venta en caja, {amount} en total, no está incluida aquí.} other{{count} ventas en caja, {amount} en total, no están incluidas aquí.}}",
+  "tillSalesLeftOutOpen": "Abrir los informes del día",
+  "tillSalesLeftOutReading": "Contando las ventas en caja…",
+  "tillSalesLeftOutUnread": "No se han podido leer las ventas en caja, así que no se sabe cuántas faltan aquí.",
   "tillScanLabel": "Escanear un código",
   "@tillScanLabel": {
     "description": "#4366 the till"
