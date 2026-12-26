@@ -8434,7 +8434,7 @@ Fattura un mese a un membro.
 
 Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto rende e quanto costa.
 
-![](assets/help/images/user-invoicing-project-desk.it.b74cb7135.jpg)
+![](assets/help/images/user-invoicing-project-desk.it.b6547715b.jpg)
 
 **Passaggi**
 
@@ -8446,7 +8446,7 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 
 - **La pagina di un progetto ha tre schede.** **Panoramica**: a che punto è il progetto. **Lavoro**: tutto ciò che è stato registrato, con i pulsanti per aggiungere. **Team**: il cliente, chi guida il progetto, i membri e i fornitori. Su uno schermo ampio la pagina si apre accanto all'elenco.
 
-![](assets/help/images/user-invoicing-project-overview.it.b74cb7135.jpg)
+![](assets/help/images/user-invoicing-project-overview.it.b6547715b.jpg)
 
 - **Che cosa dicono le cifre.** **Tempo**: lavorato fino a oggi, sulle **Ore previste**. **Budget**: pronto da fatturare, in una bozza o fatturato, sul **Budget IVA esclusa**. **Da fatturare**: ciò che può fatturare ora. **Non pagato**: fatturato e non pagato, con IVA; tutte le altre sono senza. **Ordini clienti**: a quanto ammontano gli ordini confermati di questo progetto e quanto ne è fatturato; la cifra compare appena esiste un ordine di questo tipo. **Margine**: le vendite e gli ordini clienti fatturati, meno i costi.
 - Costo e margine sono visibili solo a chi ha il permesso **Registrare le fatture dei fornitori**. Se un costo è stato inserito con l'IVA, al posto del margine c'è **Non noto**.

@@ -8869,7 +8869,7 @@ Factura un mes a un miembro.
 
 Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que aporta y lo que cuesta.
 
-<p><img src="images/user-invoicing-project-desk.es.b74cb7135.jpg" width="560"></p>
+<p><img src="images/user-invoicing-project-desk.es.b6547715b.jpg" width="560"></p>
 
 **Pasos**
 
@@ -8881,7 +8881,7 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 
 - **La página de un proyecto tiene tres pestañas.** **Resumen**: cómo va el proyecto. **Trabajo**: todo lo registrado, con los botones para añadir. **Equipo**: el cliente, quién dirige el proyecto, los miembros y los proveedores. En una pantalla ancha, la página se abre junto a la lista.
 
-<p><img src="images/user-invoicing-project-overview.es.b74cb7135.jpg" width="280"></p>
+<p><img src="images/user-invoicing-project-overview.es.b6547715b.jpg" width="280"></p>
 
 - **Qué significan las cifras.** **Tiempo**: lo trabajado hasta hoy, de las **Horas previstas**. **Presupuesto**: listo para facturar, en un borrador o facturado, del **Presupuesto sin IVA**. **Por facturar**: lo que puede facturar ahora. **Sin pagar**: facturado y no pagado, con IVA; todas las demás van sin IVA. **Pedidos de clientes**: a cuánto ascienden los pedidos confirmados de este proyecto y cuánto de ello está facturado; la cifra aparece en cuanto hay un pedido así. **Margen**: las ventas y los pedidos de clientes facturados, menos los costes.
 - El coste y el margen solo los ve quien tiene el permiso **Registrar facturas de proveedor**. Si un coste se escribió con IVA, en lugar del margen pone **Desconocido**.

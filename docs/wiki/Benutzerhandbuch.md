@@ -8869,7 +8869,7 @@ Sie stellen einem Mitglied einen Monat in Rechnung.
 
 Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen, was es einbringt und was es kostet.
 
-<p><img src="images/user-invoicing-project-desk.de.b74cb7135.jpg" width="560"></p>
+<p><img src="images/user-invoicing-project-desk.de.b6547715b.jpg" width="560"></p>
 
 **Schritte**
 
@@ -8881,7 +8881,7 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 
 - **Die Seite eines Projekts hat drei Tabs.** **Übersicht**: wo das Projekt steht. **Arbeit**: alles Erfasste, mit den Schaltflächen zum Hinzufügen. **Team**: der Kunde, wer das Projekt leitet, die Mitglieder und die Lieferanten. Auf einem breiten Bildschirm öffnet sich die Seite neben der Liste.
 
-<p><img src="images/user-invoicing-project-overview.de.b74cb7135.jpg" width="280"></p>
+<p><img src="images/user-invoicing-project-overview.de.b6547715b.jpg" width="280"></p>
 
 - **Was die Zahlen bedeuten.** **Zeit**: bis heute gearbeitet, gemessen an **Geplante Stunden**. **Budget**: abrechenbar, auf einem Entwurf oder berechnet, gemessen an **Budget ohne MwSt.** **Zu berechnen**: was Sie jetzt abrechnen können. **Unbezahlt**: berechnet und nicht bezahlt, mit MwSt.; alle anderen sind ohne. **Kundenaufträge**: was die bestätigten Aufträge zu diesem Projekt ausmachen und wie viel davon berechnet ist; die Zahl erscheint, sobald es einen solchen Auftrag gibt. **Marge**: der Umsatz und die berechneten Kundenaufträge, abzüglich der Kosten.
 - Kosten und Marge sieht nur, wer das Recht **Lieferantenrechnungen erfassen** hat. Wurden Kosten mit MwSt. eingegeben, steht statt der Marge **Unbekannt**.

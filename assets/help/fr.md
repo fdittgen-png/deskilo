@@ -8434,7 +8434,7 @@ Vous facturez un membre pour un mois.
 
 Vous créez un projet pour un client, vous saisissez le travail effectué et vous voyez ce qu'il rapporte et ce qu'il coûte.
 
-![](assets/help/images/user-invoicing-project-desk.fr.b74cb7135.jpg)
+![](assets/help/images/user-invoicing-project-desk.fr.b6547715b.jpg)
 
 **Étapes**
 
@@ -8446,7 +8446,7 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 
 - **La page d'un projet a trois onglets.** **Aperçu** : où en est le projet. **Travail** : tout ce qui a été saisi, avec les boutons pour en ajouter. **Équipe** : le client, qui dirige le projet, les membres et les fournisseurs. Sur un grand écran, la page s'ouvre à côté de la liste.
 
-![](assets/help/images/user-invoicing-project-overview.fr.b74cb7135.jpg)
+![](assets/help/images/user-invoicing-project-overview.fr.b6547715b.jpg)
 
 - **Ce que disent les chiffres.** **Temps** : travaillé jusqu'à aujourd'hui, sur les **Heures prévues**. **Budget** : prêt à facturer, sur un brouillon ou facturé, sur le **Budget HT**. **À facturer** : ce que vous pouvez facturer maintenant. **Non réglé** : facturé et non payé, TVA comprise ; tous les autres sont hors TVA. **Commandes clients** : ce que représentent les commandes confirmées de ce projet, et la part déjà facturée ; ce chiffre apparaît dès qu'il existe une telle commande. **Marge** : les ventes et les commandes clients facturées, moins les coûts.
 - Le coût et la marge ne sont visibles qu'avec le droit **Saisir les factures fournisseur**. Quand un coût a été saisi avec la TVA, **Inconnu** remplace la marge.

@@ -8869,7 +8869,7 @@ You invoice a member for a month.
 
 You make a project for a customer, record the work done on it, and see what it sells for and what it costs.
 
-<p><img src="images/user-invoicing-project-desk.en.b74cb7135.jpg" width="560"></p>
+<p><img src="images/user-invoicing-project-desk.en.b6547715b.jpg" width="560"></p>
 
 **Steps**
 
@@ -8881,7 +8881,7 @@ You make a project for a customer, record the work done on it, and see what it s
 
 - **The page of a project has three tabs.** **Overview**: where the project stands. **Work**: everything recorded, with the buttons to add. **Team**: the customer, who leads the project, the members and the suppliers. On a wide screen the page opens beside the list.
 
-<p><img src="images/user-invoicing-project-overview.en.b74cb7135.jpg" width="280"></p>
+<p><img src="images/user-invoicing-project-overview.en.b6547715b.jpg" width="280"></p>
 
 - **What the figures mean.** **Time**: worked up to today, of the **Planned hours**. **Budget**: ready to invoice, on a draft or invoiced, of the **Budget before VAT**. **To invoice**: what can be invoiced now. **Unpaid**: invoiced and not paid, with VAT; all others are without. **Sales orders**: what the confirmed orders of this project come to, and how much of it is invoiced; it stands there once there is such an order. **Margin**: the sales and the invoiced sales orders, less the costs.
 - Cost and margin are seen only with the right **Capture supplier bills**. When a cost was typed with VAT, **Not known** stands instead of the margin.
