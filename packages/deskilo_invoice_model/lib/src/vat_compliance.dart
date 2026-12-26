@@ -8,8 +8,10 @@
 // 289 CGI for France, § 19 UStG for Germany) and EN 16931 BR-E-10.
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
+import 'invoice.dart';
 import 'national_invoice_rules.dart';
 import 'place_of_supply.dart' show uncl5305ReverseCharge;
+import 'vat_goods_tax_point.dart';
 import 'vat_regime.dart';
 
 // #3333: the Canadian registration numbers live in the standards package, one
@@ -144,16 +146,29 @@ String exemptionMentionFor({
 /// statutory too. [onPaymentBasis] is whether the tax waits for the
 /// money (`VatTaxPointBasis.onReceipts`). Empty for a seller that
 /// charges no VAT — there is no tax to be due.
+///
+/// Where the document dates its goods apart ([goodsApart]), the sentence is
+/// about its services: of [lines] with goods and services it says so in the
+/// words of `exigibility_receipts_services`, of goods alone nothing. A deposit
+/// that is asked counts as a service here, because its tax waits for the money.
 String exigibilityMention({
   required VatRegime regime,
   required String sellerCountry,
   required bool onPaymentBasis,
+  bool goodsApart = false,
+  Iterable<InvoiceLine> lines = const [],
   String? asOf,
   required TaxReferenceSet reference,
 }) {
   if (regime != VatRegime.vatRegistered) return '';
+  final apart = onPaymentBasis && goodsApart;
+  final goods = apart && lines.any((l) => l.dueAtDelivery);
+  // money netted on the invoice is no supply, so it asks for no sentence
+  if (goods && lines.every((l) => l.dueAtDelivery || l.kind == 'payment' || l.kind == 'expense')) return '';
   return reference.mentionFor(
-        onPaymentBasis ? 'exigibility_receipts' : 'exigibility_invoices',
+        goods
+            ? 'exigibility_receipts_services'
+            : onPaymentBasis ? 'exigibility_receipts' : 'exigibility_invoices',
         sellerCountry,
         asOf: asOf,
       ) ??

@@ -212,7 +212,7 @@ class AccountingExportRun {
   // #2355 — when each invoice's VAT falls due, on the basis the
   // declaration uses: the FEC's collected VAT and DATEV's tax periods
   // then agree with the return and the VAT report.
-  taxPoints = vatTaxPointLedger(
+  taxPoints = vatTaxPointParts(
     exported,
     matches: matches,
     instalments: books.instalments,

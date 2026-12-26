@@ -1,0 +1,105 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The goods of an invoice whose tax falls due with their delivery, apart from its services, whose tax waits for the
+// money. The twin of `invoice_line_due_at_delivery`, `vat_goods_due`, `posting_delivery_vat` and
+// `vat_goods_tax_point` on the server. The return, the books, the exports and the printed sentence all ask here, so they
+// cannot part.
+import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
+
+import 'commercial_deposit.dart';
+import 'commercial_line_snapshot.dart';
+import 'invoice.dart';
+import 'invoice_line_commercial.dart';
+
+/// The key of the legal snapshot that says when the tax on goods falls due, and its one value.
+const goodsExigibilityKey = 'vat_exigibility_goods';
+const goodsAtDelivery = 'delivery';
+
+/// When the tax on goods sold in [country] falls due by the policy in force on [asOf]: [goodsAtDelivery], or null where
+/// goods and services have one rule.
+String? vatGoodsTaxPoint(String country, {String? asOf, required TaxReferenceSet reference}) {
+  final row = reference.resolved(asOf).lookup(TaxDomain.taxPoint, country, 'policy');
+  final goods = (row?.value as TaxPointValue?)?.goods ?? '';
+  return goods.isEmpty ? null : goods;
+}
+
+/// What an invoice of a seller in [country] freezes under [goodsExigibilityKey], given its `vat_exigibility`
+/// [exigibility]. Goods fall due apart only where services wait for the money: a seller who chose invoices has one day
+/// for both, and the answer is null.
+String? goodsExigibilityOf(String exigibility, String country, {String? asOf, required TaxReferenceSet reference}) =>
+    exigibility == 'payment' ? vatGoodsTaxPoint(country, asOf: asOf, reference: reference) : null;
+
+/// The goods of one day and rate of an invoice.
+typedef GoodsDue = ({DateTime on, double percent, int grossCents, int netCents});
+
+/// How a line stands to the day of its goods.
+extension InvoiceLineGoodsTaxPoint on InvoiceLine {
+  /// Whether the line falls due with the delivery of goods. A deposit that is asked is due when it is paid, whatever it
+  /// is for; one that is taken off again follows what it was for.
+  bool get dueAtDelivery => switch (deposit?.role) {
+    DepositRole.asked => false,
+    DepositRole.deducted => deposit!.asksFor == 'goods',
+    null => switch (commercial) {
+      final CommercialLineV1 v1 => v1.supply == CommercialSupply.goods,
+      final CommercialLineUnsupported u => u.raw['supply'] == 'goods',
+      null => false,
+    },
+  };
+
+  /// The day the line froze for its goods; null where it says none, and on a line of a deposit, which copies the day of
+  /// the deposit and not that of the goods.
+  DateTime? get _deliveryDay {
+    if (deposit?.role != null) return null;
+    final facts = switch (commercial) {
+      final CommercialLineV1 v1 => v1.taxFacts,
+      final CommercialLineUnsupported u => u.raw['tax_facts'],
+      null => null,
+    };
+    final day = facts is Map ? DateTime.tryParse('${facts['tax_point'] ?? ''}') : null;
+    return day == null ? null : DateTime(day.year, day.month, day.day);
+  }
+}
+
+/// What an invoice says about the day of its goods.
+extension InvoiceGoodsTaxPoint on Invoice {
+  /// Whether the invoice froze a day of their own for its goods. One without the key keeps the rule it printed.
+  bool get datesGoodsApart => legalSnapshot?[goodsExigibilityKey] == goodsAtDelivery;
+
+  /// The goods of the invoice per day and rate, by day and then the higher rate first; none where it has one rule for
+  /// everything. A line without a day takes the last day of the goods beside it, and [issued] stands in when no goods
+  /// have one. A credit note is due when it is issued.
+  List<GoodsDue> goodsDue(DateTime issued) {
+    if (!datesGoodsApart) return const [];
+    final goods = lines.where((l) => l.dueAtDelivery).toList();
+    DateTime? last;
+    for (final line in goods) {
+      final day = line._deliveryDay;
+      if (day != null && (last == null || day.isAfter(last))) last = day;
+    }
+    final credit = totalCents < 0 || creditOfInvoiceId != null;
+    final due = <(DateTime, double), GoodsDue>{};
+    for (final line in goods) {
+      final on = credit ? issued : line._deliveryDay ?? last ?? issued;
+      final before = due[(on, line.vatPercent)];
+      due[(on, line.vatPercent)] = (
+        on: on,
+        percent: line.vatPercent,
+        grossCents: (before?.grossCents ?? 0) + line.amountCents,
+        netCents: (before?.netCents ?? 0) + line.authoritativeNetCents,
+      );
+    }
+    return due.values.toList()..sort((a, b) {
+      final byDay = a.on.compareTo(b.on);
+      return byDay != 0 ? byDay : b.percent.compareTo(a.percent);
+    });
+  }
+
+  /// The tax of the goods at [percent] and [category] that falls due with their delivery: the part of a VAT total that
+  /// does not wait for the money. Asked only where the invoice dates its goods apart.
+  int deliveryVatOf(double percent, String category) => lines
+      .where((l) => l.dueAtDelivery && l.vatPercent == percent && _sold(l.vatCategory) == _sold(category))
+      .fold(0, (s, l) => s + l.amountCents - l.authoritativeNetCents);
+}
+
+/// The category of a sale; one issued before categories were frozen is a standard sale.
+String _sold(String category) => category.isEmpty ? 'S' : category;

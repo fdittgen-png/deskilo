@@ -45,6 +45,7 @@ import 'invoice_legal.dart';
 import 'payment_terms.dart';
 import 'report_strings.dart';
 import 'vat_compliance.dart';
+import 'vat_goods_tax_point.dart';
 
 /// Whether the customer acts as a business or as a consumer. Stated by
 /// the seller (`members.customer_capacity`, the workspace default in
@@ -196,6 +197,7 @@ class LegalClauseSnapshot {
     this.insurance = '',
     this.specialMentions = '',
     this.vatExigibility = 'invoice',
+    this.goodsExigibility = '',
     this.fingerprint = '',
     this.terms,
   });
@@ -219,6 +221,10 @@ class LegalClauseSnapshot {
   final String insurance;
   final String specialMentions;
   final String vatExigibility;
+
+  /// When the tax on goods falls due (`vat_exigibility_goods`): `delivery`, or empty where the document has one rule for
+  /// goods and services.
+  final String goodsExigibility;
   final String fingerprint;
 
   /// #4522 -- the payment-term profile in force at issue; null where the invoice was issued under none, and then the clauses
@@ -244,6 +250,7 @@ class LegalClauseSnapshot {
       insurance: r.stringOr('insurance'),
       specialMentions: r.stringOr('special_mentions'),
       vatExigibility: r.stringOr('vat_exigibility', 'invoice'),
+      goodsExigibility: r.stringOr(goodsExigibilityKey),
       fingerprint: r.stringOr('fingerprint'),
       terms: ClauseTerms.fromJson(r.objectOrEmpty('terms')),
     );
@@ -263,6 +270,7 @@ class LegalClauseSnapshot {
     final member = CustomerCapacity.fromWire(memberCapacity);
     final fallback = CustomerCapacity.fromWire(legal.customerCapacity);
     final capacity = member != CustomerCapacity.unknown ? member : fallback;
+    final exigibility = exigibilityOf(legal, sellerCountry, reference: reference);
     return LegalClauseSnapshot(
       sellerKind: legal.sellerKind,
       sellerCountry: sellerCountry.trim().toUpperCase(),
@@ -279,7 +287,8 @@ class LegalClauseSnapshot {
       registration: legal.registration,
       insurance: legal.insurance,
       specialMentions: legal.specialMentions,
-      vatExigibility: exigibilityOf(legal, sellerCountry, reference: reference),
+      vatExigibility: exigibility,
+      goodsExigibility: goodsExigibilityOf(exigibility, sellerCountry, reference: reference) ?? '',
       terms: memberTerms?.profile,
     );
   }

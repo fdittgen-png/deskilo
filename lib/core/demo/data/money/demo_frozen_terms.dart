@@ -32,6 +32,7 @@ Future<Map<String, Object?>?> demoFrozenTerms(
     if (legal.recoveryIndemnity.trim().isNotEmpty) PaymentTerms.keyRecoveryIndemnity: legal.recoveryIndemnity,
     if (legal.escompte.trim().isNotEmpty) PaymentTerms.keyEscompte: legal.escompte,
   };
+  final exigibility = exigibilityOf(legal, country, reference: demoTaxReference());
   return {
     'schema': 1,
     'seller_kind': legal.sellerKind,
@@ -45,7 +46,9 @@ Future<Map<String, Object?>?> demoFrozenTerms(
     'registration': legal.registration,
     'insurance': legal.insurance,
     'special_mentions': legal.specialMentions,
-    'vat_exigibility': exigibilityOf(legal, country, reference: demoTaxReference()),
+    'vat_exigibility': exigibility,
+    // the day of the goods apart, where the country's policy in force has one
+    goodsExigibilityKey: ?goodsExigibilityOf(exigibility, country, reference: demoTaxReference()),
     'terms': terms,
   };
 }

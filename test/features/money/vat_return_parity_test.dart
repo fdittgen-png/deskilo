@@ -34,6 +34,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'goods_due_fixture.dart';
 import 'supplier_bill_vat_fixture.dart';
 
 const _receipts = {'seller_country': 'FR', 'vat_exigibility': 'payment'};
@@ -611,6 +612,56 @@ void main() {
       final legacy = withLine('FN-L', 11, null).lines.single;
       expect(legacy.frozenNetMinor, isNull);
       expect(legacy.authoritativeNetCents, 10001);
+    });
+  });
+
+  group('goods at delivery, services when paid — the 903_goods_due_at_delivery.sql fixture', () {
+    List<VatTaxPointAmount> ledger(List<Invoice> invoices, {VatTaxPointBasis basis = VatTaxPointBasis.receipt}) => vatTaxPointLedger(
+      invoices,
+      matches: dueMatches,
+      basis: basis,
+      reference: ActiveTaxReference.current,
+      dayOf: dueDay,
+    );
+
+    test('INV-2026-0001, 3,736.80 of chairs and desks unpaid: 622.80 in December', () {
+      final amounts = ledger([
+        dueInvoice('INV-2026-0001', DateTime(2026, 12, 11), [dueLine('goods', 373680, 20, '2026-12-11')]),
+      ]);
+      expect(vatDeclarationLinesOf(amounts, DateTime(2026, 12), DateTime(2026, 12, 31)).map((l) => l.vatCents), [62280]);
+    });
+
+    for (final MapEntry(key: number, value: server) in dueOnServer.entries) {
+      test('$number: $server', () {
+        final amounts = ledger([dueInvoices.singleWhere((i) => i.number == number)]);
+        expect(byMonth([for (final a in amounts) (a.on, a.vatCents)]), server);
+      });
+    }
+
+    test('a German seller has one rule for both', () {
+      final amounts = ledger([
+        dueInvoice('GERMAN', DateTime(2026, 12, 5), legal: _german, [
+          dueLine('goods', 60000, 20, '2026-12-05'),
+          dueLine('general', 60000, 20, '2026-12-05'),
+        ]),
+      ], basis: const VatTaxPointBasis(VatTaxPointRule.servicePeriod));
+      expect(byMonth([for (final a in amounts) (a.on, a.vatCents)]), '2026-12 20000');
+    });
+
+    test('goods without a day take the last day of the goods beside them, else the day of issue', () {
+      String due(List<InvoiceLine> lines) => ledger([
+        dueInvoice('X', DateTime(2027, 1, 5), lines),
+      ]).map((a) => '${a.on.month}-${a.on.day} ${a.vatCents}').join(', ');
+      expect(due([dueLine('goods', 12000, 20, null)]), '1-5 2000');
+      expect(due([dueLine('goods', 12000, 20, null), dueLine('goods', 6000, 20, '2026-12-20'), dueLine('goods', 6000, 20, '2026-12-10')]),
+          '12-10 1000, 12-20 3000');
+    });
+
+    test('one row per document, day and rate, also where goods and the money for a service meet', () {
+      final amounts = ledger([
+        dueInvoice('MIXED', DateTime(2027, 1, 10), [dueLine('goods', 60000, 20, '2027-01-10'), dueLine('general', 60000, 20, '2027-01-10')]),
+      ]);
+      expect(amounts.map((a) => (a.on, a.grossCents, a.vatCents)), [(DateTime(2027, 1, 10), 90000, 15000)]);
     });
   });
 
