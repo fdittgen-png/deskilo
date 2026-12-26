@@ -10,12 +10,9 @@ declare
   v_row public.business_kinds;
   v_source jsonb;
   v_kind jsonb;
-  v_flags_before jsonb;
   v_flags_after jsonb;
   v_kind_outcome text;
   v_flags_outcome text := 'none';
-  v_changed jsonb := '{}'::jsonb;
-  v_key text;
   v_before text;
   v_after text;
   v_prior jsonb;
@@ -65,7 +62,6 @@ begin
     p_flags := p_flags - v_left_off;
   end if;
   v_before := public.setting_value(p_workspace, 'business.kind') #>> '{}';
-  select coalesce(feature_flags, '{}'::jsonb) into v_flags_before from public.workspaces where id = p_workspace;
   -- #3713 -- the kind and the features together: a refused feature write rolls the kind back with it
   begin
     v_kind := public.set_business_kind(p_workspace, p_kind, p_more_kinds);
@@ -80,7 +76,7 @@ begin
       end if;
     end if;
     if p_flags is not null and p_flags <> '{}'::jsonb then
-      perform public.set_feature_flags(p_workspace, p_flags, p_expected);
+      perform public.feature_flags_write(p_workspace, p_flags, p_expected, v_source, p_request_id);
     end if;
   exception when sqlstate 'DK409' then
     -- read again under the writer's own lock: the features that moved since they were read
@@ -113,19 +109,13 @@ begin
     md5(v_kind::text));
   if p_flags is not null and p_flags <> '{}'::jsonb then
     select coalesce(feature_flags, '{}'::jsonb) into v_flags_after from public.workspaces where id = p_workspace;
-    for v_key in select jsonb_object_keys(p_flags) loop
-      if public.feature_raw(v_flags_before, v_key) is distinct from public.feature_raw(v_flags_after, v_key)
-         or (v_flags_before -> v_key) is distinct from (v_flags_after -> v_key) then
-        v_changed := v_changed || jsonb_build_object(v_key, jsonb_build_object(
-          'before', v_flags_before -> v_key, 'before_present', v_flags_before ? v_key,
-          'after', v_flags_after -> v_key, 'after_present', v_flags_after ? v_key));
-      end if;
-    end loop;
-    v_flags_outcome := case when v_changed = '{}'::jsonb then 'no_change' else 'applied' end;
-    insert into public.configuration_choice_events
-      (workspace_id, request_id, stage, outcome, actor_user_id, source, changed, target_fingerprint)
-    values (p_workspace, p_request_id, 'flags', v_flags_outcome, auth.uid(), v_source, v_changed,
-            md5(v_flags_after::text));
+    v_flags_outcome := case when exists (select 1 from public.configuration_choice_events e
+      where e.workspace_id = p_workspace and e.request_id = p_request_id and e.stage = 'flags') then 'applied' else 'no_change' end;
+    if v_flags_outcome = 'no_change' then
+      insert into public.configuration_choice_events
+        (workspace_id, request_id, stage, outcome, actor_user_id, source, target_fingerprint)
+      values (p_workspace, p_request_id, 'flags', 'no_change', auth.uid(), v_source, md5(v_flags_after::text));
+    end if;
   end if;
   return jsonb_build_object('request_id', p_request_id, 'replayed', false,
     'kind_stage', v_kind_outcome, 'flags_stage', v_flags_outcome, 'left_off', to_jsonb(v_left_off));

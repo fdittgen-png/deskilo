@@ -33,9 +33,14 @@ Every answer and every level carries where it came from:
 | **owner** | said by the owner (or a person who may configure) |
 | **record** | established by a confirmed current record of the business (the VAT regime, the legal form) |
 | **kind** | the default of a business kind's profile or a recipe (#3705) |
-| **inferred** | assumed from evidence (a feature on, a connection, a device, history); shown as assumed, never stored as said |
+| **inferred** | assumed from evidence (a feature on, a connection, a device, history), or concluded by an assistant; shown as assumed, never stored as said |
 | **undecided** | "not sure yet": asked, not answered |
 | **earlier** | a configuration choice stored before sources existed, or an imported preference offered for review |
+
+A **switch** has a source of its own, stored with the change (part 8): **by hand** (on Features, on the page of the public
+profile or on that of the assistants), a **kind** with its version, the **setup in the app**, the **setup through an
+assistant**, a **saved configuration** with its name and version, a **file**, the **creation** of the business, and a
+**deployment** from the business's other side.
 
 - An *earlier* choice is preserved and offered for confirmation. It is not certified as a business fact.
 - An enabled feature is never a business fact.
@@ -103,6 +108,14 @@ device) are never part of it.
 - The *earlier* baseline keeps the stored on/off and parameter choices, dormant child choices included. Attaching or
   removing a recipe never silently reclassifies them as belonging to that recipe.
 - The flags and parameter values stay the authoritative applied configuration (C4, #3705).
+
+**The row of stage `flags`.** One inner function, `feature_flags_write` (1417), writes the switches of a business. In the same
+transaction it leaves one row in `configuration_choice_events`: who, when, the source, and only the switches that changed, as
+resolved. Where nothing changes there is no row (a kind says "no change" itself), and a refused change leaves neither a switch
+nor a row that says "applied". The rows are a record: what is on is read from the switches, never worked out from the rows, and
+a row that no longer matches its switch is not shown. An older app that writes the switches out of its setup calls
+`set_feature_flags` and is recorded as "by hand": the server cannot know better. What was stored before has no row, and its source
+stays unknown. An assistant's setup stores its levels as *inferred* and leaves the answers and their sources as they were.
 
 ### Five identities, kept apart
 The catalogue or profile definition revision; the target's expected values and revisions (the read-set); the journey's

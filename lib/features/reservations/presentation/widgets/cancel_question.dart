@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The one question before a booking is cancelled: whose it is when it is somebody else's, its day, its times and its place.
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/app_format.dart';
@@ -9,6 +9,8 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/state/keeps_shown_people.dart';
 import '../../../../core/state/settled_value.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../application/change_reservation.dart';
 import '../../domain/reservation.dart';
 import '../seat_tap/seat_tap_features.dart';
 
@@ -26,4 +28,43 @@ String cancelQuestion(BuildContext context, WidgetRef ref, Reservation r) {
     '${format.time(r.startsAt)}–${format.time(r.endsAt)}',
     if (place != null && place.isNotEmpty) place,
   ].join(', '));
+}
+
+/// Asks what to cancel: this booking, or when it repeats also those after it. It answers with the [CancelScope].
+class CancelScopeQuestion extends StatelessWidget {
+  /// Asks [question].
+  const CancelScopeQuestion({super.key, required this.question, required this.repeats});
+
+  /// The words that name the booking.
+  final String question;
+
+  /// Whether the dates after this one can be cancelled with it.
+  final bool repeats;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return SafeArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ListTile(title: Text(question, key: const ValueKey('reservation-cancel-question'))),
+          ListTile(
+            key: const ValueKey('reservation-detail-sheet-plan-cancel-reservation-button'),
+            leading: const Icon(Icons.event_busy_outlined),
+            title: Text(repeats ? l10n.calendarCancelOccurrence : l10n.planCancelReservationButton),
+            onTap: () => Navigator.of(context).pop(CancelScope.thisOne),
+          ),
+          if (repeats)
+            ListTile(
+              key: const ValueKey('reservation-detail-sheet-calendar-cancel-following'),
+              leading: const Icon(Icons.fast_forward_outlined),
+              title: Text(l10n.calendarCancelFollowing),
+              onTap: () => Navigator.of(context).pop(CancelScope.thisAndFollowing),
+            ),
+          const SizedBox(height: AppSpacing.sm),
+        ],
+      ),
+    );
+  }
 }

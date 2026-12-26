@@ -21036,6 +21036,111 @@ class AppLocalizationsIt extends AppLocalizations {
       'Le funzionalità sono cambiate nel frattempo, quindi non è stato salvato nulla. Controlli l\'elenco e riprovi.';
 
   @override
+  String featureChoiceAssistantAccess(String state, String date) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on':
+          'Attivata a mano nella pagina dell’accesso degli assistenti il $date',
+      'other':
+          'Disattivata a mano nella pagina dell’accesso degli assistenti il $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String featureChoiceByHand(String state, String date) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on': 'Attivata a mano il $date',
+      'other': 'Disattivata a mano il $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String featureChoiceConfiguration(
+    String state,
+    String name,
+    String version,
+    String date,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on': 'Arrivata con la configurazione $name, versione $version, il $date',
+      'other':
+          'Disattivata con la configurazione $name, versione $version, il $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String featureChoiceCreation(String state, String date) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on': 'Attivata alla creazione dell’attività il $date',
+      'other': 'Disattivata alla creazione dell’attività il $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String featureChoiceDeployment(String state, String date) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on': 'Arrivata con l’installazione il $date',
+      'other': 'Disattivata con l’installazione il $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String featureChoiceFile(String state, String date) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on': 'Attivata con un file di configurazione il $date',
+      'other': 'Disattivata con un file di configurazione il $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String featureChoiceKind(String state, String kind, String date) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on': 'Arrivata con il tipo di attività $kind il $date',
+      'other': 'Disattivata con il tipo di attività $kind il $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String featureChoiceNamed(String line, String person) {
+    return '$line, da $person';
+  }
+
+  @override
+  String featureChoicePublicPage(String state, String date) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on': 'Attivata a mano nella pagina «Profilo pubblico» il $date',
+      'other': 'Disattivata a mano nella pagina «Profilo pubblico» il $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String featureChoiceSetup(String state, String date) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on': 'Attivata con la configurazione iniziale il $date',
+      'other': 'Disattivata con la configurazione iniziale il $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String featureChoiceSetupAssistant(String state, String date) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on':
+          'Attivata con la configurazione iniziale tramite un assistente il $date',
+      'other':
+          'Disattivata con la configurazione iniziale tramite un assistente il $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get featureClientRecordsDesc =>
       'La scheda di un cliente: note conservate in versioni mai sovrascritte, e i consensi che il cliente ha dato. Un professionista legge la scheda di un cliente intorno ai suoi appuntamenti con quel cliente, o quando l’amministratore delle schede glielo assegna; le note segnate come sensibili sono lette solo dal loro autore, da un professionista assegnato e dall’amministratore. Ogni lettura viene registrata.';
 

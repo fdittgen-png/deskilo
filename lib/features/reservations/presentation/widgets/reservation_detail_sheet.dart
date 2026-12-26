@@ -6,6 +6,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/l10n/lexicon.dart';
+import '../../../../core/navigation/needed_function.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
@@ -311,22 +312,28 @@ class _ReservationDetailSheetState
               // never by cancel + rebook: the booking moves in one step, its id kept
               if (offered.movable) ...[
                 const SizedBox(height: AppSpacing.sm),
-                OutlinedButton.icon(
-                  key: const ValueKey('reservation-change-place'),
-                  icon: const Icon(Icons.edit_location_alt_outlined),
-                  onPressed: () => actions.changePlace(context, ref),
-                  label: Text(l10n.reservationChangePlace),
+                NeedsFunction(
+                  function: NeededFunction.placeBooking,
+                  align: CrossAxisAlignment.stretch,
+                  button: (_, {required ready}) => OutlinedButton.icon(
+                    key: const ValueKey('reservation-change-place'),
+                    icon: const Icon(Icons.edit_location_alt_outlined),
+                    onPressed: ready ? () => actions.changePlace(context, ref) : null,
+                    label: Text(l10n.reservationChangePlace),
+                  ),
                 ),
               ],
             ],
             if (offered.extendable) ...[
               const SizedBox(height: AppSpacing.sm),
-              OutlinedButton.icon(
-                key: const ValueKey('reservation-extend'),
-                icon: const Icon(Icons.more_time_outlined),
-                onPressed: () => actions.extendEnd(context, ref),
-                label: Text(
-                  l10n.reservationExtendButton,
+              NeedsFunction(
+                function: NeededFunction.placeBooking,
+                align: CrossAxisAlignment.stretch,
+                button: (_, {required ready}) => OutlinedButton.icon(
+                  key: const ValueKey('reservation-extend'),
+                  icon: const Icon(Icons.more_time_outlined),
+                  onPressed: ready ? () => actions.extendEnd(context, ref) : null,
+                  label: Text(l10n.reservationExtendButton),
                 ),
               ),
             ],

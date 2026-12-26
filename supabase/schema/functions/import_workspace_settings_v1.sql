@@ -25,13 +25,16 @@ begin
     perform public.refuse('DKN01', '{"field": "payment_instructions"}'::jsonb,
       'only the owner or someone who manages integrations changes the payment instructions');
   end if;
+  if p_flags is not null and p_flags <> '{}'::jsonb and not public.has_permission(p_workspace_id, 'manageConfiguration') then
+    perform public.refuse('DKN01', '{"field": "feature_flags"}'::jsonb, 'only an owner changes the features');
+  end if;
   update public.workspaces
      set country_code = upper(p_country),
          currency_code = upper(p_currency),
          timezone = p_timezone
    where id = p_workspace_id;
   if p_flags is not null and p_flags <> '{}'::jsonb then
-    perform public.set_feature_flags(p_workspace_id, p_flags, null);
+    perform public.feature_flags_write(p_workspace_id, p_flags, null, '{"source": "file"}'::jsonb, p_request_id);
   end if;
   -- the money gate of the direct path (0640, workspaces_money_feature_guard) holds a client's update only: applied
   -- here, after the features, so a file that switches money on brings its payment instructions in the same change

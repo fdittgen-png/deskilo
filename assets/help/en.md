@@ -10677,7 +10677,7 @@ Many features sit under another one. **Online payments** needs **Money tab**; **
 | Switch the parent on again | The children that were on work again at once. |
 | Switch a whole process or subprocess off while something still needs it | Refuses and names who needs it ("… is still needed by: …"), unless you choose **Switch off anyway, keep their settings** or to switch the dependants off too. |
 
-Some buttons need a second feature besides the one their page belongs to: **Invoice now** in the reservation of a hired room needs **Standalone invoices**, and **Add a lease** needs **Supplies from expenses**. While the second one is off, the button stays where it is, inactive, and under it the app says "Needs Standalone invoices, which is switched off." Whoever may switch features finds **Switch it on** beside the sentence: the app asks first where the list of switches would ask too, and then the button works at once, on the same page and with what you had typed. Everybody else reads who can switch it on.
+Some buttons need a second feature besides the one their page belongs to: **Invoice now** in the reservation of a hired room needs **Standalone invoices**, and **Add a lease** needs **Supplies from expenses**. While the second one is off, the button stays where it is, inactive, and under it the app says "Needs Standalone invoices, which is switched off." Whoever may switch features finds **Switch it on** beside the sentence: the app asks first where the list of switches would ask too, and then the button works at once, on the same page and with what you had typed. Everybody else reads who can switch it on. The same goes for a booking made before **Places to book** was switched off: **Change place** and **Stay longer** wait with the sentence, and a longer time picked under **Edit times** is saved once the feature is on. A shorter time and a cancellation work without it.
 
 **Good to know**
 
@@ -10696,6 +10696,8 @@ You want to change your mind later, so you need to know what a switch does not t
 Switching a feature off stops new business. It does not delete a single record: invoices, bookings, messages, roles and settings stay where they are, and switching the feature on again brings them back. Something already done stays done: an invoice issued while the feature was on keeps what it says.
 
 The details of a feature say under **When it is off** what that means for it: for most, its pages and buttons go, and for some the server also refuses anything new. Where a value you stored keeps applying, as with **Working hours** or **VAT management**, its row in the list says so for as long as the switch is off.
+
+Under **Switched on.** or **Switched off.** the details also say who chose that and when: “Switched on with the setup on Dec 3, 2026”, “Came with the configuration Yoga studio, version 2, on Dec 3, 2026” or “Switched off by hand on Dec 5, 2026, by Ana Costa”. Other ways have their own words: the kind of business, the setup through an assistant, a configuration file, the creation of the business and the installation. The name stands there only for a change by hand, while that person is a member, and only if you may see the members. The line is missing for a switch nobody has changed since the server keeps this record.
 
 Behind this, DesKilo sorts the actions of a switchable feature into three kinds:
 

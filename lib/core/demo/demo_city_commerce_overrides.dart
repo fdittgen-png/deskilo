@@ -19,7 +19,6 @@ import '../../features/money/providers/rental_charge_providers.dart';
 import '../../features/money/providers/room_rental_providers.dart';
 import '../../features/money/providers/sales_contribution_providers.dart';
 import '../../features/money/providers/service_fulfilment_providers.dart';
-import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/providers/customer_kpi_providers.dart';
 import '../../features/workspace/providers/item_kpi_providers.dart';
 import '../../features/workspace/providers/kpi_providers.dart';
@@ -37,6 +36,7 @@ import 'data/demo_orders_domain.dart'
         deliveryChargesOfBusiness,
         orderDiscountMost,
         partialDeliveryOfBusiness;
+import 'data/demo_workspace_domain.dart';
 import 'data/fake_billing_customers.dart' show FakeBillingCustomerRepository;
 import 'data/fake_business_payables.dart';
 import 'data/fake_business_receivables.dart';
@@ -48,6 +48,7 @@ import 'data/quotes/demo_quotes_domain.dart' show QuoteValidity;
 import 'data/sales_kpi_repository.dart';
 import 'data/vendor_kpi_repository.dart';
 import 'demo_analysis_overrides.dart';
+import 'demo_clock.dart' show demoSeedNow;
 import 'demo_fixture.dart';
 import 'demo_line_price_sources.dart';
 import 'demo_purchase_order_overrides.dart';
@@ -74,6 +75,7 @@ import 'routing/demo_routing_features.dart'
 import 'routing/demo_space_stock_ports.dart' show demoContributionOf, demoStockSeeded, demoSupplyOf;
 import 'seed/demo_business_link_seed.dart';
 import 'seed/demo_counterpart_seed.dart' show demoCounterparts;
+import 'seed/demo_feature_choice_seed.dart';
 import 'seed/demo_freelancer_seed.dart' show demoBillingPartyLinks, demoTellWaitingLink;
 import 'seed/demo_linked_invoice_seed.dart' show demoLinkedInvoices;
 import 'seed/demo_party_link_seed.dart' show demoPartyLinks;
@@ -241,6 +243,7 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     ),
     ..._contractOverrides(fixture, contracts),
     featureRecordsReaderProvider.overrideWith((ref) => _DemoFeatureRecords(ref, fixture)),
+    featureChoicesReaderProvider.overrideWith((ref) => DemoFeatureChoices((id) => _demoEnabled(ref, id), demoSeedNow)),
     ..._kpiOverrides(fixture, buying, orderSpaces),
     ...demoBookFigureOverrides(fixture, buying, figures),
   ];
@@ -378,6 +381,12 @@ Future<int> demoOpenQuotes(Ref ref, String workspaceId) async {
   final all = await ref.read(customerQuoteRepositoryProvider).quotes(workspaceId);
   return all.where((q) => q.status == .sent && !q.expired).length;
 }
+
+/// The functions the business [workspaceId] of the Demo has switched on now.
+Future<Set<WorkspaceFeature>> _demoEnabled(Ref ref, String workspaceId) async => {
+  for (final workspace in await ref.read(myWorkspacesProvider.future))
+    if (workspace.id == workspaceId) ...resolveEnabledFeatures(workspace.featureFlags),
+};
 
 /// Counts the records of a function from the Demo's own stores, by the same rules as the server: a rental is no booking of
 /// a member, a customer met once no customer on file.
