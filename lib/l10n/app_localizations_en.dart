@@ -64106,6 +64106,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get stockReasonCompositionNotStocked =>
+      'This item is made of others and is not stocked itself. Choose its components instead: they are what lies on the shelf.';
+
+  @override
   String get stockReasonCompositionQuantity =>
       'The quantity must be above zero.';
 

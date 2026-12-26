@@ -84200,6 +84200,10 @@
       }
     }
   },
+  "stockReasonCompositionNotStocked": "This item is made of others and is not stocked itself. Choose its components instead: they are what lies on the shelf.",
+  "@stockReasonCompositionNotStocked": {
+    "description": "Why an item made of others was refused where stock is received, counted, moved or taken out"
+  },
   "stockReasonCompositionQuantity": "The quantity must be above zero.",
   "@stockReasonCompositionQuantity": {
     "description": "why the quantity of a component was refused"

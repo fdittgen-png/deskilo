@@ -3893,6 +3893,7 @@ Map<String, _Getter> _part5() => {
   'stockPutAwayVariant': (l) => l.stockPutAwayVariant,
   'stockReasonCodeMalformed': (l) => l.stockReasonCodeMalformed,
   'stockReasonCombinationDuplicate': (l) => l.stockReasonCombinationDuplicate,
+  'stockReasonCompositionNotStocked': (l) => l.stockReasonCompositionNotStocked,
   'stockReasonConversionSameUnit': (l) => l.stockReasonConversionSameUnit,
   'stockReasonGtinLength': (l) => l.stockReasonGtinLength,
   'stockReasonLocationHasChildren': (l) => l.stockReasonLocationHasChildren,

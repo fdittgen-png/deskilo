@@ -98575,6 +98575,12 @@ abstract class AppLocalizations {
   /// **'Items may be nested up to {levels} levels, and this component would go deeper. Name its own components here instead.'**
   String stockReasonCompositionLevels(String levels);
 
+  /// Why an item made of others was refused where stock is received, counted, moved or taken out
+  ///
+  /// In en, this message translates to:
+  /// **'This item is made of others and is not stocked itself. Choose its components instead: they are what lies on the shelf.'**
+  String get stockReasonCompositionNotStocked;
+
   /// why the quantity of a component was refused
   ///
   /// In en, this message translates to:

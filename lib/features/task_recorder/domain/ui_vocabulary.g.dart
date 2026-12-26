@@ -24543,6 +24543,7 @@ const Set<String> uiLabelKeys = {
   'stockReasonCompositionDepth',
   'stockReasonCompositionHasStock',
   'stockReasonCompositionInsideItself',
+  'stockReasonCompositionNotStocked',
   'stockReasonCompositionQuantity',
   'stockReasonCompositionService',
   'stockReasonCompositionTwice',

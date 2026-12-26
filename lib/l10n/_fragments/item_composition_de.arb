@@ -30,5 +30,6 @@
   "stockReasonCompositionLevels": "Artikel dürfen bis zu {levels} Ebenen tief verschachtelt sein, und dieser Bestandteil ginge tiefer. Nennen Sie hier stattdessen dessen eigene Bestandteile.",
   "itemCompositionStale": "Die Bestandteile wurden inzwischen gespeichert. Ihre Eingaben stehen noch hier; wenn Sie neu lesen, tritt das Gespeicherte an ihre Stelle.",
   "stockReasonCompositionVariant": "Dieser Bestandteil hat Varianten: Wählen Sie eine aus.",
-  "stockReasonCompositionChoose": "Wählen Sie einen Bestandteil aus."
+  "stockReasonCompositionChoose": "Wählen Sie einen Bestandteil aus.",
+  "stockReasonCompositionNotStocked": "Dieser Artikel besteht aus anderen und wird nicht selbst geführt. Wählen Sie stattdessen seine Bestandteile: Sie liegen im Regal."
 }
