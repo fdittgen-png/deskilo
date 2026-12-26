@@ -6107,10 +6107,11 @@ routine public.invoice_issuing_site(p_workspace_id uuid, p_parties jsonb) -> uui
 routine public.invoice_issuing_site_stamp() -> trigger | function | definer | volatile | exec:service_role | body:dcede61f9c59
 routine public.invoice_keeps_original_stamp() -> trigger | function | invoker | volatile | exec:service_role | body:082fadb3bfc3
 routine public.invoice_legacy_line_labels(p_lines jsonb, p_format_locale text) -> jsonb | function | invoker | stable | exec:service_role | body:f1f1846b0907
-routine public.invoice_legal_freeze() -> trigger | function | definer | volatile | exec:service_role | body:ba913efdc6b3
+routine public.invoice_legal_freeze() -> trigger | function | definer | volatile | exec:service_role | body:67311434d5a5
 routine public.invoice_legal_language_freeze() -> trigger | function | definer | volatile | exec:service_role | body:976f3fd583ac
 routine public.invoice_legal_paper_freeze() -> trigger | function | definer | volatile | exec:service_role | body:c90f7f5e0358
-routine public.invoice_legal_snapshot(p_workspace_id uuid, p_member_id uuid, p_parties jsonb) -> jsonb | function | definer | stable | exec:service_role | body:b0e0ef1464c3
+routine public.invoice_legal_snapshot(p_workspace_id uuid, p_member_id uuid, p_parties jsonb) -> jsonb | function | definer | stable | exec:service_role | body:814ac0747b30
+routine public.invoice_legal_snapshot_credited(p_invoice invoices) -> jsonb | function | definer | stable | exec:service_role | body:95924bf097c6
 routine public.invoice_legal_snapshot_ruled(p_invoice invoices) -> jsonb | function | definer | stable | exec:service_role | body:15d849abca77
 routine public.invoice_line_description(p_line jsonb) -> text | function | invoker | immutable | exec:service_role | body:d7cbcac20db2
 routine public.invoice_line_due_at_delivery(p_line jsonb) -> boolean | function | invoker | immutable | exec:service_role | body:166a48cf6896
@@ -8285,7 +8286,7 @@ routine public.vat_filing_profile_retire_v1(p_workspace_id uuid, p_request_id uu
 routine public.vat_filing_profile_save_v1(p_workspace_id uuid, p_request_id uuid, p_profile jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e742e80b280c
 routine public.vat_filing_profiles_guard() -> trigger | function | invoker | volatile | exec:service_role | body:520f1f82a905
 routine public.vat_goods_due(p_lines jsonb, p_issued date, p_credit boolean) -> TABLE(due_on date, percent numeric, gross_cents bigint, net_cents bigint) | function | invoker | immutable | exec:service_role | body:8955ed8c9078
-routine public.vat_goods_tax_point(p_country text) -> text | function | definer | stable | exec:service_role | body:ae355c6914fb
+routine public.vat_goods_tax_point(p_country text, p_on date) -> text | function | definer | stable | exec:service_role | body:49da0c513859
 routine public.vat_input_amounts(p_workspace_id uuid, p_start date, p_end date) -> TABLE(expense_id uuid, tax_point date, percent numeric, category text, gross_cents bigint, net_cents bigint) | function | definer | stable | exec:service_role | body:236579142bcf
 routine public.vat_input_left_out_v1(p_workspace_id uuid, p_start date, p_end date) -> TABLE(purchase_id uuid, reason text, kind text, number text, supplier text, day date, tax_cents bigint, currency text) | function | definer | stable | exec:authenticated,service_role | body:1059d47f29b6
 routine public.vat_input_split(p_gross bigint, p_percent numeric, p_share numeric) -> TABLE(net_cents bigint, deductible_cents bigint) | function | invoker | immutable | exec:service_role | body:95597107b5ee

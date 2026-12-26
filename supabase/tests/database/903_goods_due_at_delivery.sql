@@ -179,9 +179,9 @@ select is(current_setting('t.books')::jsonb -> 'blockers', '[]'::jsonb, 'nothing
 do $f$
 begin
   update public.tax_reference set valid_to = '2026-12-01' where domain = 'tax_point' and country = 'FR' and valid_to is not null;
-  update public.tax_reference set valid_from = '2026-12-01', valid_to = current_date where domain = 'tax_point' and country = 'FR' and valid_to is null;
+  update public.tax_reference set valid_from = '2026-12-01', valid_to = public.workspace_today(pg_temp.u(10)) where domain = 'tax_point' and country = 'FR' and valid_to is null;
   insert into public.tax_reference (domain, country, key, valid_from, value, source, confirmed)
-  select 'tax_point', 'FR', 'policy', current_date, t.value - 'goods', 'a test', false from public.tax_reference t
+  select 'tax_point', 'FR', 'policy', public.workspace_today(pg_temp.u(10)), t.value - 'goods', 'a test', false from public.tax_reference t
    where t.domain = 'tax_point' and t.country = 'FR' and t.value ? 'goods';
   perform pg_temp.invoice(10, 'AFTER', '2026-12-05', jsonb_build_array(pg_temp.line('goods', 60000, 20, '2026-12-05'), pg_temp.line('general', 60000, 20, '2026-12-05')));
   perform pg_temp.pay('AFTER', 60000, '2027-01-10');
@@ -193,8 +193,8 @@ select is(pg_temp.due('MIXED'), '2026-12 10000, 2027-01 5000', 'and an earlier i
 -- ── what stays inside the server, and the shape of the row ──
 select ok(not public.tax_reference_valid('tax_point', '{"standard":"receipt","invoice_option":true,"cash_option":false,"cash_backstop":"none","goods":"payment"}'), 'goods has one value: delivery');
 select is((select count(*)::int from pg_proc p where p.pronamespace = 'public'::regnamespace
-             and p.proname in ('vat_goods_tax_point', 'invoice_line_due_at_delivery', 'vat_goods_due', 'vat_return_parts', 'posting_delivery_vat', 'posting_sale_by_tax_point')
-             and not has_function_privilege('authenticated', p.oid, 'execute') and not has_function_privilege('anon', p.oid, 'execute')), 6, 'the new functions are closed to people');
+             and p.proname in ('vat_goods_tax_point', 'invoice_legal_snapshot_credited', 'invoice_line_due_at_delivery', 'vat_goods_due', 'vat_return_parts', 'posting_delivery_vat', 'posting_sale_by_tax_point')
+             and not has_function_privilege('authenticated', p.oid, 'execute') and not has_function_privilege('anon', p.oid, 'execute')), 7, 'the new functions are closed to people');
 select is((select count(*)::int from public.tax_reference t where t.domain = 'exemption_text' and t.country = 'FR' and t.key = 'exigibility_receipts_services'), 1,
           'France has the words for an invoice that also holds goods');
 select * from finish();

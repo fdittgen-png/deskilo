@@ -113,8 +113,8 @@ begin
     end if;
   end if;
   -- goods fall due apart only where services wait for the money: a seller who chose invoices has one day for both
-  if v_body ->> 'vat_exigibility' = 'payment' and public.vat_goods_tax_point(v_body ->> 'seller_country') is not null then
-    v_body := v_body || jsonb_build_object('vat_exigibility_goods', public.vat_goods_tax_point(v_body ->> 'seller_country'));
+  if v_body ->> 'vat_exigibility' = 'payment' and public.vat_goods_tax_point(v_body ->> 'seller_country', public.workspace_today(p_workspace_id)) is not null then
+    v_body := v_body || jsonb_build_object('vat_exigibility_goods', public.vat_goods_tax_point(v_body ->> 'seller_country', public.workspace_today(p_workspace_id)));
   end if;
   return v_body || jsonb_build_object('fingerprint',
     encode(extensions.digest(convert_to(v_body::text, 'UTF8'), 'sha256'), 'hex'));

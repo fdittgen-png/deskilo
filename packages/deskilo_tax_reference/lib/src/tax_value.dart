@@ -258,8 +258,7 @@ class ThresholdValue extends TaxValue {
 /// `tax_point`: {standard, invoice_option, cash_option, cash_backstop} --
 /// [standard] is `invoice`, `receipt`, `service_period` or `earlier_of`;
 /// [cashBackstop] `none`, `end_of_following_year` or `one_year_after_issue`.
-/// `goods: "delivery"` is there only where goods sold are dated apart from
-/// services; a country without it has one rule for both.
+/// `goods: "delivery"` only where goods sold are dated apart from services.
 class TaxPointValue extends TaxValue {
   const TaxPointValue({
     required this.standard,
