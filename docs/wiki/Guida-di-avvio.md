@@ -639,6 +639,8 @@ Vuole poter cambiare idea in seguito, quindi deve sapere che cosa un interruttor
 
 Disattivare una funzionalità blocca le nuove operazioni. Non cancella nemmeno un dato: fatture, prenotazioni, messaggi, ruoli e impostazioni restano dove sono, e riattivando la funzionalità tornano disponibili. Ciò che è già stato fatto resta fatto: una fattura emessa mentre la funzionalità era attiva conserva quanto riporta.
 
+Il dettaglio di una funzionalità dice sotto **Quando è disattivata** che cosa significa per essa: per la maggior parte spariscono le sue pagine e i suoi pulsanti, e per alcune il server rifiuta anche ogni novità. Dove un valore salvato continua a valere, come per **Orario di lavoro** o **Gestione IVA**, la sua riga nell’elenco lo dice finché l’interruttore è disattivato.
+
 Dietro le quinte, DesKilo suddivide le azioni di una funzionalità attivabile in tre tipi:
 
 | Tipo | Che cosa fa l’interruttore | Esempio |
@@ -913,7 +915,7 @@ Altre cose che una funzionalità può attendere non si trovano in questa scherma
 **Da sapere**
 
 - Se qualcun altro ha modificato le funzionalità mentre le guardava, l’app non scrive nulla e lo dice: «Le funzionalità sono cambiate nel frattempo, quindi non è stato salvato nulla.» Riguardi l’elenco e riprovi.
-- **Modificate** conta gli interruttori che differiscono dal valore predefinito del registro. In un nuovo spazio mostra già un numero (le funzionalità Piattaforma che partono disattivate), quindi non è un conteggio delle sue modifiche.
+- **Modificate** conta gli interruttori che differiscono da ciò con cui parte una nuova attività del suo tipo. In un nuovo spazio è 0.
 - Solo un proprietario o un comproprietario può scrivere le funzionalità. Il server ricontrolla nel momento della scrittura.
 
 **Vedi anche:** [Attivare o disattivare interi processi](Guida-utente#attivare-o-disattivare-interi-processi) · [Un interruttore di funzionalità](Guida-utente#un-interruttore-di-funzionalità)
@@ -971,7 +973,6 @@ Vuole un unico punto che dica, per le funzionalità principali, che cosa ricevon
 | **Dati personali** | Nome, indirizzo, telefono e identificativi che le lettere riportano. | | Membri |
 | **Profili gestiti** | Membri senza account, per i quali si prenota e si fattura. | **Elenco dei membri** | Amministratore |
 | **Scheda membro** | Una pagina per ogni membro. | **Elenco dei membri** | Nessuno |
-| **Visite degli ospiti** | Una persona che non è membro può chiedere di fare visita. | | Chi ammette le visite |
 | **Modalità chiosco** | Un tablet a muro bloccato sulla planimetria in tempo reale. | Un tablet e un membro chiosco | Proprietario |
 | **Badge RFID / NFC** | Registrare l’arrivo toccando una tessera. | **Modalità chiosco**, Android con NFC, badge emessi | Proprietario |
 | **Badge QR** | Tessere badge QR stampabili. | **Modalità chiosco** | Proprietario |

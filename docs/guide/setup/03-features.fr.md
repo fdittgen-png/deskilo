@@ -125,6 +125,8 @@ Vous voulez pouvoir changer d’avis plus tard : il faut donc savoir ce qu’un 
 
 Désactiver une fonctionnalité arrête les nouvelles opérations. Elle ne supprime pas un seul enregistrement : factures, réservations, messages, rôles et réglages restent où ils sont, et réactiver la fonctionnalité les ramène. Ce qui est fait reste fait : une facture émise pendant que la fonctionnalité était activée garde ce qu’elle dit.
 
+Le détail d’une fonctionnalité dit sous **Quand elle est désactivée** ce que cela signifie pour elle : pour la plupart, ses pages et ses boutons disparaissent, et pour certaines le serveur refuse aussi tout nouvel enregistrement. Quand une valeur enregistrée continue de s’appliquer, comme pour **Horaires de travail** ou **Gestion de la TVA**, sa ligne dans la liste le dit tant que l’interrupteur est désactivé.
+
 Derrière cela, DesKilo range les actions d’une fonctionnalité activable en trois catégories :
 
 | Catégorie | Ce que fait l’interrupteur | Exemple |
@@ -399,7 +401,7 @@ D’autres choses qu’une fonctionnalité peut attendre ne figurent pas sur cet
 **Bon à savoir**
 
 - Si quelqu’un d’autre a modifié les fonctionnalités pendant que vous regardiez, l’application n’écrit rien et le dit : « Les fonctionnalités ont changé entre-temps, rien n’a donc été enregistré. » Regardez de nouveau la liste et recommencez.
-- **Modifiées** compte les interrupteurs qui diffèrent de la valeur par défaut du registre. Sur un nouvel espace, il affiche déjà un nombre (les fonctionnalités Plateforme qui démarrent désactivées) : ce n’est donc pas le compte de vos propres changements.
+- **Modifiées** compte les interrupteurs qui diffèrent de ce qu’une nouvelle entreprise de votre type a au départ. Dans un nouvel espace, il affiche 0.
 - Seul un propriétaire ou un copropriétaire peut modifier les fonctionnalités. Le serveur le vérifie de nouveau au moment d’écrire.
 
 **Voir aussi :** [Activer ou désactiver des processus entiers](help:user.features.processes) · [Un interrupteur de fonctionnalité](help:user.features.switch)
@@ -457,7 +459,6 @@ Vous voulez un seul endroit qui dise, pour les principales fonctionnalités, ce 
 | **Informations personnelles** | Nom, adresse, téléphone et identifiants que les courriers impriment. | | Les membres |
 | **Profils gérés** | Des membres sans compte, pour qui l’on réserve et facture. | **Annuaire des membres** | Administrateur |
 | **Fiche membre** | Une page par membre. | **Annuaire des membres** | Personne |
-| **Visites d'invités** | Une personne qui n’est pas membre peut demander à venir. | | La personne qui admet les visites |
 | **Mode borne** | Une tablette murale verrouillée sur le plan en direct. | Une tablette et un membre borne | Propriétaire |
 | **Badges RFID / NFC** | S’enregistrer en passant une carte. | **Mode borne**, Android avec NFC, badges émis | Propriétaire |
 | **Badges QR** | Cartes-badges QR imprimables. | **Mode borne** | Propriétaire |

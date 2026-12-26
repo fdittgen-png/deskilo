@@ -4,7 +4,7 @@
   "@featureMultiSite": {
     "description": "#945 sites: featureMultiSite"
   },
-  "featureMultiSiteDesc": "Plusieurs adresses : les étages sont regroupés par site, chaque site a son adresse et son SIRET, chaque adhérent un site de rattachement, et les documents nomment le site concerné. Désactivé : une seule adresse pour l'espace.",
+  "featureMultiSiteDesc": "Plusieurs adresses : les étages sont regroupés par site, chaque site a son adresse et son SIRET, chaque adhérent un site de rattachement, et les documents nomment le site concerné.",
   "@featureMultiSiteDesc": {
     "description": "#945 sites: featureMultiSiteDesc"
   },

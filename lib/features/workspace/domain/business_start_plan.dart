@@ -18,6 +18,7 @@ import 'setup_levels.dart';
 import 'setup_opening.dart';
 import 'workspace.dart';
 import 'workspace_feature.dart';
+import 'workspace_process.dart';
 
 /// What will be created from a draft.
 @immutable
@@ -111,6 +112,19 @@ BusinessStartPlan planBusinessStart(
   );
 }
 
+/// The functions a business of [draft] has on its first day when nobody answers its questions otherwise: what every new
+/// business starts with, and what the creation adds for its kinds. [withTwin]: it was created with its test side.
+Set<WorkspaceFeature> startFeaturesOf(
+  BusinessStartDraft draft, {
+  required StartPlace place,
+  required List<BusinessKind> kinds,
+  bool withTwin = false,
+}) => resolveEnabledFeatures({
+  ...defaultFeatureFlagsForNewWorkspace(withTwin: withTwin),
+  // the rates only say what the business charges, never which function is on
+  ...planBusinessStart(draft, place: place, kinds: kinds, rates: const []).start.flags,
+});
+
 /// The place in VAT of a business of [kind] that said whether it [charges] VAT, with the [rates] it then charges. Nobody
 /// is asked for the reason here: without VAT the usual one of its kind stands until the step for the legal details.
 BusinessStartTax _taxOf(KnownBusinessKind kind, List<VatRate> rates, {required bool charges}) => switch (kind) {
@@ -155,7 +169,8 @@ List<WorkspaceFeature> _comesOn(
         if (k.profile[key] ?? false) ?byKey[key],
     ...featureManifest.keys.where((f) => !_usual.contains(f)),
   ];
-  return named.where(works.contains).toSet().toList();
+  final hidden = hiddenCapabilities(works);
+  return named.where((f) => works.contains(f) && !hidden.containsKey(f)).toSet().toList();
 }
 
 /// The functions that are not in [works] although a business usually has them or was asked about them: the [answered] ones
@@ -167,5 +182,6 @@ List<WorkspaceFeature> _staysOff(Set<WorkspaceFeature> works, {required Set<Work
     ...without.where((f) => !requirementChain(f).any(without.contains)),
     ...without,
   ];
-  return named.where((f) => !works.contains(f)).toSet().toList();
+  final hidden = hiddenCapabilities(works);
+  return named.where((f) => !works.contains(f) && !hidden.containsKey(f)).toSet().toList();
 }

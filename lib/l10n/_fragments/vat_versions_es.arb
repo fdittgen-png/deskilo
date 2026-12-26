@@ -4,7 +4,7 @@
   "@featureVatRateHistory": {
     "description": "#985 VAT versions and counterparty: featureVatRateHistory"
   },
-  "featureVatRateHistoryDesc": "Un tipo es una familia de versiones fechadas: un cambio por ley añade el nuevo valor desde su fecha, el antiguo permanece en toda prestación anterior y nada se reasigna. Desactivado: un valor por tipo.",
+  "featureVatRateHistoryDesc": "Un tipo es una familia de versiones fechadas: un cambio por ley añade el nuevo valor desde su fecha, el antiguo permanece en toda prestación anterior y nada se reasigna.",
   "@featureVatRateHistoryDesc": {
     "description": "#985 VAT versions and counterparty: featureVatRateHistoryDesc"
   },
@@ -12,7 +12,7 @@
   "@featureVatCounterparty": {
     "description": "#985 VAT versions and counterparty: featureVatCounterparty"
   },
-  "featureVatCounterpartyDesc": "Quién es el comprador a efectos de IVA, fijado en cada miembro: IVA nacional, inversión del sujeto pasivo, fuera de la UE o exento con el motivo impreso. Desactivado: solo la regla automática.",
+  "featureVatCounterpartyDesc": "Quién es el comprador a efectos de IVA, fijado en cada miembro: IVA nacional, inversión del sujeto pasivo, fuera de la UE o exento con el motivo impreso.",
   "@featureVatCounterpartyDesc": {
     "description": "#985 VAT versions and counterparty: featureVatCounterpartyDesc"
   },

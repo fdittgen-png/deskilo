@@ -92,8 +92,8 @@ Future<void> walkKessler(WidgetTester tester, Size size) async {
   expect(_text('€60.00'), isTrue);
   expect(_text('€108.00'), isTrue);
 
-  // #5012 -- the project in Sales; its dated work on the calendar, in its own section; Invoice puts the recorded time and
-  // the hosting sold into one draft, the invoice editor open over it
+  // #5012 -- the project in Sales; its dated work on the calendar, in its own section; Invoice offers the recorded time
+  // and the hosting sold, both ticked, and Create draft opens the invoice editor over the draft
   router.go('/money/projects');
   await _settle(tester);
   expect(_text('Vineyard website'), isTrue, reason: 'the project stands in Sales');
@@ -107,6 +107,12 @@ Future<void> walkKessler(WidgetTester tester, Size size) async {
   final invoice = find.byKey(const ValueKey('project-invoice'));
   await tester.ensureVisible(invoice);
   await tester.tap(invoice);
+  await _settle(tester);
+  final create = find.byKey(const ValueKey('project-choice-create'));
+  expect(create, findsOneWidget, reason: 'the work is chosen before anything is written');
+  expect(find.byType(StandaloneInvoiceScreen), findsNothing);
+  await tester.ensureVisible(create);
+  await tester.tap(create);
   await _settle(tester);
   await _settle(tester);
   expect(find.byType(StandaloneInvoiceScreen), findsOneWidget, reason: 'the invoice editor opens over the draft');

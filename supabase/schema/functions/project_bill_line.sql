@@ -7,9 +7,9 @@ CREATE OR REPLACE FUNCTION public.project_bill_line(title text, e project_entrie
  SET search_path TO 'public'
 AS $function$
 declare
- qty numeric := case when e.kind='Time' then round(e.minutes/60.0,6) else 1 end;
+ qty numeric := case when e.kind='Time' then round(e.minutes/60.0,6) else coalesce(e.quantity,1) end;
  minor numeric := power(10, public.currency_minor_digits((select x.currency_code from public.workspaces x where x.id=e.workspace_id)));
- line jsonb := jsonb_build_object('description',title||' · '||e.label,'quantity',qty,'unit',case when e.kind='Time' then 'hour' else 'piece' end);
+ line jsonb := jsonb_build_object('description',title||' · '||e.label,'quantity',qty,'unit',case when e.kind='Time' then 'hour' else coalesce(e.unit,'piece') end);
  net bigint;
  gross bigint;
  rate numeric;

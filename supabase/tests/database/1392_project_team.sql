@@ -135,8 +135,8 @@ create function pg_temp.listed(n int) returns jsonb language sql volatile as $f$
 $f$;
 select ok(pg_temp.listed(511) @> pg_temp.work(511, 'Time'), 'an entry filed the old way reads as it was sent');
 select is((select string_agg(k, ' ' order by k collate "C") from jsonb_object_keys(pg_temp.listed(511)) k),
-  'at_time company_id created_by_user created_datetime day done_on id invoice kind label minutes modified_by_user modified_datetime project sell site_id worker workspace_id',
-  'and carries what it carried, with the worker and the day done');
+  'at_time billable company_id created_by_user created_datetime day done_on id invoice item kind label minutes modified_by_user modified_datetime project quantity sell site_id state unit variant worker workspace_id',
+  'and carries what it carried, with the worker and the day done, how far it is and what was sold');
 
 -- ── what names nobody of the business, or the wrong thing, is refused by its name ──
 do $$ begin perform pg_temp.act_as(1); end $$;

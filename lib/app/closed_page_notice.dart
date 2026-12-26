@@ -16,8 +16,8 @@ import '../core/navigation/routes.dart';
 import '../core/trace/refusal_action.dart';
 import '../core/ui/app_snack.dart';
 import '../features/workspace/domain/workspace_feature.dart';
-import '../features/workspace/presentation/feature_names.dart';
 import '../features/workspace/presentation/screens/features_screen.dart';
+import '../features/workspace/presentation/widgets/switched_off_notice.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 import '../features/workspace/providers/workspace_roles_providers.dart';
 import '../l10n/app_localizations.dart';
@@ -41,13 +41,7 @@ String closedPageText(
   if (closed.reason == RouteRefusal.notOpen || feature == null) {
     return l10n.closedPageNotOpen;
   }
-  final name = featureName(l10n, feature);
-  return switch (business) {
-    null when askOwner => l10n.closedPageFunctionOffAskOwner(name),
-    null => l10n.closedPageFunctionOff(name),
-    _ when askOwner => l10n.closedPageFunctionOffInAskOwner(name, business),
-    _ => l10n.closedPageFunctionOffIn(name, business),
-  };
+  return functionOffText(l10n, feature, business: business, askOwner: askOwner);
 }
 
 /// The reason a redirect refused the last page asked for, until it is said.
@@ -154,9 +148,10 @@ class _ClosedPageNoticeHostState extends ConsumerState<ClosedPageNoticeHost> {
 
   /// Whether the person's rights are known: until then nobody holds any, and
   /// an owner would be told to ask the owner.
-  bool get _rightsRead =>
-      ref.read(myMemberProvider).value != null &&
-      !ref.read(workspaceRoleAssignmentsProvider).isLoading;
+  bool get _rightsRead => rightsRead(
+    memberRead: ref.read(myMemberProvider).value != null,
+    rolesLoading: ref.read(workspaceRoleAssignmentsProvider).isLoading,
+  );
 
   @override
   Widget build(BuildContext context) => widget.child;

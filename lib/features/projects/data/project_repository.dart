@@ -92,6 +92,11 @@ class ProjectRepository {
     'cost_net': d.costNet,
     // a key that is not there leaves it to the server who does it; null says nobody
     if (d.doer case final doer?) 'worker': doer.member,
+    // a server of before knows none of these: a sale without them is filed as it always was
+    'quantity': ?d.quantity,
+    'unit': ?d.unit,
+    'item': ?d.item,
+    'variant': ?d.variant,
   });
 
   /// Makes the sales draft (and the supplier bill) of [entry].
@@ -123,15 +128,41 @@ class ProjectRepository {
     return (
       issued: JsonReader.of(row, context: _context).stringOrNull('issued'),
       draft: row,
+      bills: const <String>[],
     );
   }
 
-  /// Makes one sales draft of the open time and sales of [project] (each a line, named after the project) and
-  /// answers it, for the invoice editor. The same [requestId] again answers the draft it made.
-  Future<ProjectDraftOpening> invoice(String workspace, String project, {required String requestId}) async {
-    final row = await _send(workspace, 'invoice', {'project': project, 'request_id': requestId});
-    return (issued: JsonReader.of(row, context: _context).stringOrNull('issued'), draft: row);
+  /// Makes one sales draft of the time and sales [entries] of [project] (each a line, named after the project) and
+  /// answers it, for the invoice editor, with the bills their suppliers' work went on. Without [entries] it holds what is
+  /// ready; with [bills] false no bill is made. The same [requestId] again answers the draft it made.
+  Future<ProjectDraftOpening> invoice(
+    String workspace,
+    String project, {
+    required String requestId,
+    List<String>? entries,
+    bool? bills,
+  }) async {
+    final row = await _send(workspace, 'invoice', {
+      'project': project,
+      'request_id': requestId,
+      'entries': ?entries,
+      'bills': ?bills,
+    });
+    final r = JsonReader.of(row, context: _context);
+    return (issued: r.stringOrNull('issued'), draft: row, bills: r.strings('bills'));
   }
+
+  /// Says that the time or the sale [entry] is [billable], or that nobody is billed for it. The server refuses it once the
+  /// entry is on a draft.
+  Future<void> setBillable(String workspace, ProjectEntry entry, {required bool billable}) =>
+      _send(workspace, 'set_billable', {..._key(entry), 'billable': billable});
+
+  /// Closes [project] today, by the business's calendar. The server refuses it while work is still to be invoiced.
+  Future<void> close(String workspace, String project) => _send(workspace, 'close_project', {'project': project});
+
+  /// Opens the closed [project] again.
+  Future<void> reopenProject(String workspace, String project) =>
+      _send(workspace, 'reopen_project', {'project': project});
 
   static ProjectRow _key(ProjectEntry e) => {'id': e.id, 'project': e.project};
 
@@ -157,6 +188,9 @@ class ProjectRepository {
     vatRateId: r.stringOrNull(ProjectFact.vatRate.wire),
     costBudget: _amount(r, ProjectFact.costBudget.wire),
     revision: r.intOrNull('revision'),
+    closedOn: r.stringOrNull('closed_on'),
+    // the server names the day of an open project too, as empty
+    knowsClosing: r.json.containsKey('closed_on'),
   );
 
   /// The figures as the door answers them. A figure every server gives has to be there: without it the read fails, so that
@@ -223,6 +257,11 @@ class ProjectRepository {
       // a server of before sends no such key; one that knows says null for nobody
       doer: r.json.containsKey('worker') ? (member: r.stringOrNull('worker')) : null,
       doneOn: r.stringOrNull('done_on'),
+      state: ProjectEntryState.of(r.stringOrNull('state')),
+      quantity: _amount(r, 'quantity'),
+      unit: r.stringOrNull('unit'),
+      item: r.stringOrNull('item'),
+      variant: r.stringOrNull('variant'),
     );
   }
 }

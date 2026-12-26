@@ -127,8 +127,8 @@ check booking_commit       samples    5    9999
 #  * a route shown that is not a stop of the recipe, a field the app
 #    made the person type again, the same unchanged confirmation twice:
 #    zero, always;
-#  * at most one loading episode on the way in; a second is a duplicate
-#    loading screen;
+#  * at most one loading episode on each page of the way in; a second on
+#    the same page is a duplicate loading screen;
 #  * tap → acknowledgement within 5 frames and → completion within 10,
 #    with providers that answer at once: more is a dwell the app added.
 #    Frames are 16 ms pumps of FAKE time, a count, not a frame rate.

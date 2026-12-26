@@ -8452,16 +8452,21 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 
 - **Qué significan las cinco cifras.** **Tiempo**: lo trabajado hasta hoy, de las **Horas previstas**. **Presupuesto**: listo para facturar, en un borrador o facturado, del **Presupuesto sin IVA**. **Por facturar**: lo que puede facturar ahora. **Sin pagar**: facturado y no pagado, con IVA; todas las demás van sin IVA. **Margen**: las ventas menos los costes.
 - El coste y el margen solo los ve quien tiene el permiso **Registrar facturas de proveedor**. Si un coste se escribió con IVA, en lugar del margen pone **Desconocido**.
-- Una entrada cuya factura se anuló o se abonó por completo no cuenta como venta. La página dice cuántas hay.
+- Una entrada cuya factura se anuló o se abonó por completo no cuenta como venta y no se vuelve a ofrecer. La página dice cuántas hay.
 - La **Cronología** muestra lo que viene después y lo último que se hizo. **Todo el trabajo** abre la pestaña **Trabajo**.
 - En la pestaña **Trabajo**, toque **+ Tiempo**, **+ Venta**, **+ Compra**, **+ Persona** o **+ Evento**. El proyecto ya está elegido. En mitad de su jornada, toque un trabajo en el [Calendario](app:/calendar): su proyecto se abre en esta pestaña, donde está ese trabajo.
 - **Quién hace qué.** En cuanto la empresa tiene varios miembros activos, un evento y un tiempo dicen quién lo hace. Un evento abierto que no hace nadie dice **nadie todavía**. En el formulario, el campo se llama **Quién lo hace**; con **Asignar** usted da un evento a otra persona.
 - **Hecho** guarda en un evento el día en que se hizo; **Reabrir** lo deshace.
 - En la pestaña **Equipo**, **Añadir al equipo** incorpora a un miembro o a un proveedor, con lo que hace. Un proveedor no recibe una cuenta por ello. Quien puede hacer pedidos abre un **Nuevo pedido de compra** desde la ficha de un proveedor del equipo; el proveedor ya está elegido.
-- Para facturar un proyecto, toque **Facturar tiempo y ventas** en la parte superior del resumen. El tiempo y las ventas aún sin facturar van a un solo borrador, también los de fecha posterior a hoy; un evento programado no. Revise y emita el borrador como cualquier factura. Nada se factura dos veces.
 - Escriba un tiempo como lo dice: «2 d», «7,5 h», «1:30» o «90 min». Un día son ocho horas, y el campo muestra cómo lo leyó, por ejemplo «2 días = 16 h». Un número solo son horas.
 - Cuando el trabajo lo hace un autónomo, elija el proveedor y escriba el **Coste sin IVA / h** junto a su precio. Empieza con lo último que pidió ese proveedor en este proyecto o, si no, en otro.
-- La factura del proveedor hecha a partir de una entrada añade el IVA, al tipo de la última factura de ese proveedor o, si no, a su propio tipo general. Compárela con el documento antes de enviarla.
+- **Elegir el trabajo de una factura.** Toque **Facturar tiempo y ventas** en la parte superior del resumen. Todo lo que está listo hasta hoy aparece marcado, 100 líneas como máximo; el trabajo de un día posterior está en **Previsto para más tarde**, sin marca, y un evento programado no se ofrece. Debajo figuran el **Total sin IVA** de lo marcado y la **Fecha de la prestación**, el último día marcado. **Crear borrador** abre el borrador; revíselo y emítalo como cualquier factura.
+- **Lo que no marca sigue listo** para la próxima factura. Una línea que quita del borrador también vuelve a estar lista. Nada se factura dos veces.
+- **La factura del proveedor se prepara a la vez.** Debajo del total, una sola marca crea un borrador de factura para cada proveedor cuyo trabajo está marcado, con una línea por entrada. Sin esa marca, crea la factura más tarde con **Crear borrador** en la entrada.
+- Esa factura añade el IVA, al tipo de la última factura de ese proveedor o, si no, a su propio tipo general. Compárela con el documento antes de enviarla. El proyecto sigue contando el coste que usted introdujo, aunque la factura indique otro importe. El trabajo de los proveedores y sus facturas solo se ven con el permiso **Registrar facturas de proveedor**.
+- **No facturable**, en un tiempo o una venta aún por facturar, lo deja fuera de toda factura; su coste cuenta igualmente. **Facturable** lo deshace. Cuando el trabajo está en un borrador, no se ofrece ninguno de los dos.
+- **Artículos en una venta.** Si lleva existencias, **Vendido de las existencias**, en el formulario de una venta, rellena el nombre, la unidad y el precio sin IVA de una unidad. Es el precio fijado para el día de la venta: con otro día se vuelve a pedir, salvo que haya escrito el suyo. Los artículos salen de las existencias con la factura.
+- **Cerrar proyecto**, en la parte superior del resumen, pone fin al trabajo: ya no se puede añadir ni facturar nada, y todo sigue siendo legible. Mientras quede trabajo por facturar o en un borrador, el proyecto sigue abierto y dice cuánto falta: factúrelo o márquelo como **No facturable**, emita los borradores y ciérrelo después. **Reabrir** deshace el cierre.
 - El **Inicio** es hoy hasta que lo cambie. Indique el **Fin** o una **Duración** en días, semanas o meses: cuenta lo último que escribió y calcula lo otro. Un nuevo inicio deja el fin donde está.
 - **Más**, en el formulario, contiene la categoría, el **Responsable** (un miembro activo, cuando hay varios) y, con el permiso **Registrar facturas de proveedor**, el **Presupuesto de costes**. Si la empresa cobra IVA, hay dos campos más: el **Tipo de servicio**, que determina el IVA de qué país se aplica a los clientes en el extranjero, y el **Tipo de IVA** de los borradores de factura.
 
@@ -10386,6 +10391,8 @@ Usted quiere poder cambiar de idea más adelante, así que necesita saber qué n
 
 Desactivar una función detiene lo nuevo. No borra ni un solo registro: facturas, reservas, mensajes, roles y ajustes se quedan donde están, y volver a activar la función los recupera. Lo ya hecho, hecho está: una factura emitida mientras la función estaba activada conserva lo que dice.
 
+El detalle de una función dice en **Cuando está desactivada** qué significa para ella: en la mayoría desaparecen sus páginas y botones, y en algunas el servidor rechaza además todo lo nuevo. Cuando un valor guardado se sigue aplicando, como en **Horario laboral** o **Gestión del IVA**, su fila en la lista lo dice mientras el interruptor esté desactivado.
+
 Detrás de esto, DesKilo clasifica las acciones de una función conmutable en tres tipos:
 
 | Tipo | Qué le hace el interruptor | Ejemplo |
@@ -10651,7 +10658,7 @@ Otras cosas que una función puede esperar no están en esta pantalla. Una funci
 **Conviene saber**
 
 - Si otra persona cambió las funciones mientras usted miraba, la aplicación no escribe nada y lo dice: «Las funciones cambiaron mientras tanto, así que no se guardó nada.» Vuelva a mirar la lista y accione de nuevo.
-- **Modificadas** cuenta los interruptores que difieren del valor por defecto del registro. En un espacio nuevo ya muestra un número (las funciones de Plataforma que arrancan desactivadas), así que no es un recuento de sus propios cambios.
+- **Modificadas** cuenta los interruptores que difieren de aquello con lo que empieza un negocio nuevo de su tipo. En un espacio nuevo es 0.
 - Solo un propietario o un copropietario puede escribir las funciones. El servidor lo vuelve a comprobar en el momento de escribir.
 
 **Véase también:** [Activar y desactivar procesos enteros](help:user.features.processes) · [Un interruptor de función](help:user.features.switch)
@@ -10707,7 +10714,6 @@ Usted quiere un lugar que diga, para las funciones principales, qué obtienen lo
 | **Datos personales** | Nombre, dirección, teléfono e identificadores que imprimen las cartas. | | Los miembros |
 | **Perfiles gestionados** | Miembros sin cuenta, a quienes se reserva y se factura. | **Directorio de miembros** | Administrador/a |
 | **Ficha de socio** | Una página por miembro. | **Directorio de miembros** | Nadie |
-| **Visitas de invitados** | Una persona que no es miembro puede pedir visitar. | | Quien admite las visitas |
 | **Modo quiosco** | Una tableta de pared fijada al plano en vivo. | Una tableta y un miembro de quiosco | Propietario |
 | **Credenciales RFID / NFC** | Entrar acercando una tarjeta. | **Modo quiosco**, Android con NFC, credenciales emitidas | Propietario |
 | **Credenciales QR** | Tarjetas de credencial QR imprimibles. | **Modo quiosco** | Propietario |
