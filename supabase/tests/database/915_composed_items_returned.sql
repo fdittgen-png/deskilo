@@ -2,7 +2,7 @@
 -- An item made of others comes back as what was sold: the components of the sale, never those of today, and part returns
 -- together equal the sale. Rolled back.
 begin;
-select plan(14);
+select plan(16);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -182,6 +182,17 @@ select is(pg_temp.credit_and_return(1421, pg_temp.rec('r.d'), '2'), 'credited, r
   'two menus need more milk than is out: what is left of the line is told');
 select is(pg_temp.take_back(1431, pg_temp.rec('r.correction'), '1.333333') like '{%', true, 'and exactly that much is taken back');
 select is(pg_temp.on_hand(302) || ' ' || pg_temp.on_hand(304), '20 8.333333', 'all the milk is back but what no six decimals hold, and the cups by the same share');
+
+-- a variant made of other things than its item
+insert into public.item_variants (id, workspace_id, item_id, canonical) values (pg_temp.u(601), pg_temp.u(101), pg_temp.u(307), 'size:l');
+do $d$ begin
+  perform pg_temp.made_of(709, 307, 1, public.workspace_today(pg_temp.u(101)) - 20, '[[306, 1, "piece", 0]]', 601);
+  perform set_config('r.before', pg_temp.shelf(), false);
+  perform set_config('r.v', pg_temp.sale(1501, 307, '1', format(', "variant_id": "%s"', pg_temp.u(601))), false);
+end $d$;
+select is((select string_agg((m.item_id = pg_temp.u(306)) || ' ' || trim_scale(m.quantity), ',') from public.stock_movements m where m.counter_receipt_id = pg_temp.rec('r.v')
+             and m.composition_id = pg_temp.u(709)) || ' ' || pg_temp.on_hand(306), 'true 1 1', 'the large menu takes the bottle of its own composition: ' || current_setting('r.v'));
+select is(pg_temp.credit_and_return(1511, pg_temp.rec('r.v'), '1') || ' ' || (pg_temp.shelf() = current_setting('r.before')), 'credited, returned 1 true', 'and brings back that bottle, nothing else');
 
 select * from finish();
 rollback;
