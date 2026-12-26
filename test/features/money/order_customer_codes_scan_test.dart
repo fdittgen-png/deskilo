@@ -32,11 +32,14 @@ final _en = AppLocalizationsEn();
 
 /// An order being written, as its editor holds it.
 class _Order extends StatefulWidget {
-  const _Order({required this.draft, this.finds = true, this.customerOverride});
+  const _Order({required this.draft, this.finds = true, this.customerOverride, this.beforePrice});
 
   final CommercialDocumentDraft draft;
   final bool finds;
   final Widget? customerOverride;
+
+  /// Called whenever the prices ask what the document says; what it throws stops the line being started.
+  final VoidCallback? beforePrice;
 
   @override
   State<_Order> createState() => _OrderState();
@@ -49,7 +52,10 @@ class _OrderState extends State<_Order> {
       final price = question.unit == 'box' ? '40' : '4';
       return ConfiguredLinePrice(unitPrice: price, price: LinePrice(LinePriceSource.list, listUnitPrice: price));
     },
-    document: () => (memberId: widget.draft.subject, onDate: null, currency: 'EUR', discount: null),
+    document: () {
+      widget.beforePrice?.call();
+      return (memberId: widget.draft.subject, onDate: null, currency: 'EUR', discount: null);
+    },
     format: () => appFormatOf(context),
     currency: 'EUR',
     changed: redraw,
@@ -95,11 +101,12 @@ Future<void> _open(
   Set<WorkspaceFeature> on = const {WorkspaceFeature.customerItemCodes, WorkspaceFeature.stockManagement, WorkspaceFeature.billingCustomers},
   Size size = const Size(1280, 1800),
   double? textScale,
+  VoidCallback? beforePrice,
 }) async {
   addTearDown(draft.dispose);
   await pumpApp(
     tester,
-    _Order(draft: draft, finds: finds, customerOverride: customerOverride),
+    _Order(draft: draft, finds: finds, customerOverride: customerOverride, beforePrice: beforePrice),
     size: size,
     textScale: textScale,
     overrides: replacingOverrides(standardTestOverrides(), [
@@ -272,6 +279,29 @@ void main() {
         expect(_typed(tester), code);
       }
       expect(draft.lines.single.isUntouched, isTrue);
+    });
+
+    testWidgets('that fails while its line is started says so, and the next one still lands', (tester) async {
+      final codes = _codes()
+        ..meanings.addAll({
+          'BAD': const CodeMeaning(code: 'BAD', matchedBy: CodeMatch.ownCode, article: beans),
+          'ART-1': const CodeMeaning(code: 'ART-1', matchedBy: CodeMatch.customerCode, article: mugs),
+        });
+      final draft = _forLumi();
+      var fails = true;
+      await _open(tester, draft, codes, beforePrice: () {
+        // the first question about a price once the article stands on its line
+        if (!fails || !draft.lines.any((l) => l.itemId == 'i-beans')) return;
+        fails = false;
+        throw StateError('the line could not be started');
+      });
+      await _scan(tester, 'BAD');
+      expect(fails, isFalse);
+      expect(find.text(_en.customerCodeScanFailed), findsOneWidget);
+      await _scan(tester, 'ART-1');
+      expect(codes.asked.map((a) => a.code), ['BAD', 'ART-1']);
+      expect(_lines(draft).last, ('i-mugs', null, 'piece', '1'));
+      expect(find.text(_en.customerCodeScanTaken('Mugs', _en.customerCodeMatchCustomer('Atelier Lumi'))), findsOneWidget);
     });
 
     testWidgets('that fits two articles names both and takes the one the person chooses', (tester) async {
