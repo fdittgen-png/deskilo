@@ -3,6 +3,7 @@
 // The form in which a business asks its linked supplier to change an order that was sent. The order stays as it is until
 // the supplier confirms.
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/i18n/format_controller.dart';
@@ -47,7 +48,7 @@ Future<CommandOutcome<void>?> showCounterpartWish(
     context,
     (ref) => AppFormSheet(
       title: l10n.counterpartWish,
-      submitLabel: l10n.counterpartWishSend(name),
+      submitLabel: l10n.linkedInvoiceSendTo(name),
       submitKey: const ValueKey('counterpart-wish-send'),
       onDispose: form.dispose,
       validate: () => form.errors(l10n),
@@ -156,6 +157,7 @@ class _WishLine extends StatelessWidget {
           fieldKey: CounterpartWishForm.quantityField(line),
           label: context.l10n.purchasesQuantity,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
         ),
       ),
       if (line.own == null)

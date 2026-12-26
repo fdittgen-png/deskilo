@@ -342,6 +342,7 @@ class _CancelDialogState extends State<_CancelDialog> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return AlertDialog(
+      scrollable: true,
       title: Text(l10n.orderCancelAction),
       content: Column(
         mainAxisSize: MainAxisSize.min,

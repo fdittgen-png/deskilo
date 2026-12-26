@@ -779,15 +779,6 @@
   "@counterpartWish": {
     "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation"
   },
-  "counterpartWishSend": "Send to {business}",
-  "@counterpartWishSend": {
-    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation",
-    "placeholders": {
-      "business": {
-        "type": "String"
-      }
-    }
-  },
   "counterpartWishHint": "Your order stays as it is until {business} confirms the change. The prices come from {business}.",
   "@counterpartWishHint": {
     "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation",
@@ -807,7 +798,7 @@
   },
   "counterpartWishOrdered": "Ordered: {quantity}",
   "@counterpartWishOrdered": {
-    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation",
+    "description": "what was ordered of a line, in the form that asks a linked supplier for a change; quantity arrives formatted with its unit",
     "placeholders": {
       "quantity": {
         "type": "String"
@@ -816,7 +807,7 @@
   },
   "counterpartWishOrderedArrived": "Ordered: {quantity} · Arrived: {arrived}",
   "@counterpartWishOrderedArrived": {
-    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation",
+    "description": "what was ordered of a line and what of it arrived, in the form that asks a linked supplier for a change; quantity and arrived arrive formatted with their unit",
     "placeholders": {
       "quantity": {
         "type": "String"
@@ -828,7 +819,7 @@
   },
   "counterpartWishArrivedMore": "Not less than what has arrived: {arrived}.",
   "@counterpartWishArrivedMore": {
-    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation",
+    "description": "why a quantity cannot be asked for; arrived is what came of the line, formatted with its unit",
     "placeholders": {
       "arrived": {
         "type": "String"

@@ -8282,6 +8282,7 @@ const List<String> uiKeyPatterns = [
   'counter-reverse-{}',
   'counter-share-{}',
   'counterpart-add-item-{}',
+  'counterpart-change-{}',
   'counterpart-line-{}',
   'counterpart-proposal-{}',
   'counterpart-send-{}',

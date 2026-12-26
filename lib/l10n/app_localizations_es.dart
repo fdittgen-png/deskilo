@@ -13231,11 +13231,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Su cambio anterior aún espera una respuesta. Lo que envíe ahora ocupa su lugar.';
 
   @override
-  String counterpartWishSend(String business) {
-    return 'Enviar a $business';
-  }
-
-  @override
   String get counterpartWishTakenOut => 'Pide quitar esta línea.';
 
   @override

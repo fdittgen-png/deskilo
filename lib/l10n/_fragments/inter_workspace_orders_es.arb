@@ -116,7 +116,6 @@
   "counterpartEmailUnderWay": "Un correo de este pedido aún se está enviando. Espere a que llegue o falle y pulse de nuevo.",
   "counterpartPriceOpen": "Precio aún sin indicar",
   "counterpartWish": "Pedir un cambio",
-  "counterpartWishSend": "Enviar a {business}",
   "counterpartWishHint": "Su pedido queda como está hasta que {business} confirme el cambio. Los precios vienen de {business}.",
   "counterpartWishReplaces": "Su cambio anterior aún espera una respuesta. Lo que envíe ahora ocupa su lugar.",
   "counterpartWishDay": "Deseado para el",

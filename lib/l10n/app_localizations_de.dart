@@ -13280,11 +13280,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ihre frühere Änderung wartet noch auf eine Antwort. Was Sie jetzt senden, tritt an ihre Stelle.';
 
   @override
-  String counterpartWishSend(String business) {
-    return 'An $business senden';
-  }
-
-  @override
   String get counterpartWishTakenOut =>
       'Sie bitten, diese Position zu streichen.';
 

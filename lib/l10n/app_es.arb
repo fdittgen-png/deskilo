@@ -6467,7 +6467,6 @@
   "counterpartWishOrdered": "Pedido: {quantity}",
   "counterpartWishOrderedArrived": "Pedido: {quantity} · Llegado: {arrived}",
   "counterpartWishReplaces": "Su cambio anterior aún espera una respuesta. Lo que envíe ahora ocupa su lugar.",
-  "counterpartWishSend": "Enviar a {business}",
   "counterpartWishTakenOut": "Pide quitar esta línea.",
   "counterpartWordsChanged": "La línea se llama ahora {now}, antes {before}",
   "countryChangeBody": "En {country} estas funciones no están disponibles y dejan de funcionar: {features}. Sus interruptores se conservan: vuelven si restablece el país.",

@@ -19624,7 +19624,7 @@ abstract class AppLocalizations {
   /// **'Ask for a change'**
   String get counterpartWish;
 
-  /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
+  /// why a quantity cannot be asked for; arrived is what came of the line, formatted with its unit
   ///
   /// In en, this message translates to:
   /// **'Not less than what has arrived: {arrived}.'**
@@ -19660,13 +19660,13 @@ abstract class AppLocalizations {
   /// **'Change a quantity, a line or the day first.'**
   String get counterpartWishNothing;
 
-  /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
+  /// what was ordered of a line, in the form that asks a linked supplier for a change; quantity arrives formatted with its unit
   ///
   /// In en, this message translates to:
   /// **'Ordered: {quantity}'**
   String counterpartWishOrdered(String quantity);
 
-  /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
+  /// what was ordered of a line and what of it arrived, in the form that asks a linked supplier for a change; quantity and arrived arrive formatted with their unit
   ///
   /// In en, this message translates to:
   /// **'Ordered: {quantity} · Arrived: {arrived}'**
@@ -19677,12 +19677,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your earlier change still waits for an answer. What you send now takes its place.'**
   String get counterpartWishReplaces;
-
-  /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
-  ///
-  /// In en, this message translates to:
-  /// **'Send to {business}'**
-  String counterpartWishSend(String business);
 
   /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
   ///

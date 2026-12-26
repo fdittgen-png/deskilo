@@ -116,7 +116,6 @@
   "counterpartEmailUnderWay": "Un e-mail de cette commande est encore en cours d’envoi. Attendez qu’il soit arrivé ou ait échoué, puis appuyez à nouveau.",
   "counterpartPriceOpen": "Prix pas encore indiqué",
   "counterpartWish": "Demander une modification",
-  "counterpartWishSend": "Envoyer à {business}",
   "counterpartWishHint": "Votre commande reste telle quelle jusqu’à ce que {business} confirme la modification. Les prix viennent de {business}.",
   "counterpartWishReplaces": "Votre modification précédente attend encore une réponse. Ce que vous envoyez maintenant la remplace.",
   "counterpartWishDay": "Souhaité pour le",

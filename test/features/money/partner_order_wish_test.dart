@@ -9,6 +9,7 @@ import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/features/money/domain/counterpart.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/standalone_line.dart';
+import 'package:deskilo/features/money/presentation/orders/counterpart_wish_sheet.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_order_record.dart';
 import 'package:deskilo/features/money/providers/billing_customer_names.dart';
@@ -254,6 +255,27 @@ void main() {
     await _press(tester, _submit);
     expect(_submit, findsNothing);
     expect(server.wishes.last.lines, hasLength(2));
+  });
+
+  testWidgets('a form that is left without sending asks nothing', (tester) async {
+    final server = _Server();
+    await _open(tester, server);
+    final order = (await server.of('ws'))!.single;
+    var ended = false;
+    final asked = showCounterpartWish(
+      tester.element(_key('counterpart-card')),
+      workspaceId: 'ws',
+      order: order,
+      purchase: _order(),
+      name: 'Boismont',
+    ).whenComplete(() => ended = true);
+    await _settle(tester);
+    expect(_submit, findsOneWidget);
+    await tester.state<NavigatorState>(find.byType(Navigator).last).maybePop();
+    await _settle(tester);
+    expect(ended, isTrue);
+    expect(await asked, isNull);
+    expect(server.wishes, isEmpty);
   });
 
   testWidgets('after a lost answer the same wish goes under the same request', (tester) async {
