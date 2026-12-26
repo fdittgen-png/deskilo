@@ -53,6 +53,9 @@ begin
   select * into v_item from public.services
    where id = (p_scope ->> 'item_id')::uuid and workspace_id = p_workspace_id and stockable for update;
   if v_item.id is null then raise exception 'not a stock item of this business' using errcode = 'DKG04'; end if;
+  if exists (select 1 from public.item_composition_in_use(v_item.id, v_var)) then
+    perform public.stock_config_refuse('item_id', 'composition_not_stocked');
+  end if;
   select * into v_loc from public.stock_locations
    where id = (p_scope ->> 'location_id')::uuid and workspace_id = p_workspace_id and active;
   if v_loc.id is null or public.stock_place_is_virtual(v_loc.id) or v_loc.id = public.stock_transit_place(p_workspace_id) then

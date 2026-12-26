@@ -151,5 +151,9 @@
   "stockReasonCompositionChoose": "Choose a component.",
   "@stockReasonCompositionChoose": {
     "description": "At a line of the components whose item was not chosen"
+  },
+  "stockReasonCompositionNotStocked": "This item is made of others and is not stocked itself. Choose its components instead: they are what lies on the shelf.",
+  "@stockReasonCompositionNotStocked": {
+    "description": "Why an item made of others was refused where stock is received, counted, moved or taken out"
   }
 }

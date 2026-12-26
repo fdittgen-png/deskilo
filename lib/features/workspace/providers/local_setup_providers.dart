@@ -70,10 +70,13 @@ Future<SetupStatus> workspaceSetupStatus(Ref ref, String workspaceId) async {
 void readSetupAgain(ProviderContainer container, String workspaceId) =>
     container.invalidate(workspaceSetupStatusProvider(workspaceId));
 
-/// The table a row is added to when [goal] is reached.
+/// The table a row is added to when [goal] is reached. The live updates carry no sign of the last two yet: the guide reads
+/// them when it is opened, pulled, or come back to.
 String _tableOf(SetupGoal goal) => switch (goal) {
   SetupGoal.invoice || SetupGoal.membershipFee => 'invoices',
   SetupGoal.placeBooking || SetupGoal.classBooking || SetupGoal.appointment => 'reservations',
+  SetupGoal.quote => 'customer_quotes',
+  SetupGoal.time => 'project_entries',
 };
 
 /// Whether the open business's setup is known to be finished, so What needs

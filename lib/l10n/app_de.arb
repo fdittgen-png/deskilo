@@ -18116,6 +18116,23 @@
   "localSlotPaymentProvider": "Ein Online-Zahlungsanbieter",
   "localSlotRecommended": "Empfohlen",
   "localSlotSite": "Mindestens ein Standort",
+  "mailAddressEnterAction": "E-Mail-Adresse eintragen",
+  "@mailAddressEnterAction": {
+    "description": "Invoice page: opens the customer's record, where the missing e-mail address is entered"
+  },
+  "mailAddressIncomplete": "Die Adresse {address} ist nicht vollständig",
+  "@mailAddressIncomplete": {
+    "description": "Invoices and reminders by e-mail: what is typed as the customer's address cannot be one",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "mailAddressOwnAccount": "Der Kunde pflegt seine E-Mail-Adresse selbst, in seinem eigenen Konto",
+  "@mailAddressOwnAccount": {
+    "description": "Invoice page: the customer signs in, so nobody else enters their e-mail address"
+  },
   "mailRefusalInvalid": "eine Adresse oder der angehängte Brief war ungültig",
   "@mailRefusalInvalid": {
     "description": "#3774 e-mail refusals: mailRefusalInvalid"
@@ -25195,7 +25212,7 @@
   "@reminderEmailRetry": {
     "description": "#3673 reminders by e-mail: reminderEmailRetry"
   },
-  "reminderEmailTo": "An {recipient}, die Kontakt-E-Mail aus dem Profil des Kunden",
+  "reminderEmailTo": "An {recipient}, die E-Mail-Adresse des Kunden",
   "@reminderEmailTo": {
     "description": "#3673 reminders by e-mail: reminderEmailTo",
     "placeholders": {
@@ -27981,6 +27998,7 @@
     "description": "never shown: everyday words, separated by commas, that lead the search to the page of the items, where an item is said to be sold, bought or free of charge; words a person would type, not a translation"
   },
   "searchWordsSettingBookingCheckInLeewayMinutes": "früher kommen, zu früh, ankommen",
+  "searchWordsSettingBusinessFirstGoal": "erstes ziel, einrichtung, loslegen, womit anfangen",
   "searchWordsSettingCalendarHours": "öffnungszeiten, tagesbeginn, uhrzeit",
   "searchWordsSettingCalendarWeekdays": "wochenende, samstag, sonntag",
   "searchWordsSettingClientRecordsAccessWindowMonths": "notizen, gesundheit, patient, kartei",
@@ -29658,6 +29676,8 @@
   "sessionVariantNameTutoring": "Nachhilfe",
   "sessionWalkInDone": "{name} ist hinzugefügt und erfasst.",
   "sessionWalkInSubmit": "Hinzufügen und erfassen",
+  "settingChoiceBusinessFirstGoalNone": "Kein Ziel mehr",
+  "settingChoiceBusinessFirstGoalSuggested": "Was zur Art des Betriebs passt",
   "settingChoiceCalendarAskBeforeAlways": "Immer",
   "settingChoiceCalendarAskBeforeNever": "Nie",
   "settingChoiceCalendarAskBeforeOthers": "Wenn es andere betrifft",
@@ -29850,6 +29870,7 @@
   "@settingHintBookingWalkUpWindowMinutes": {
     "description": "#2486 settings: Setting hint."
   },
+  "settingHintBusinessFirstGoal": "Womit die Einrichtung Sie führt, zum Beispiel zur ersten Rechnung oder zum ersten Angebot. Ein Ziel, dessen Funktion aus ist, wartet; bis dahin gilt der Vorschlag.",
   "settingHintBusinessKind": "Was das Geschäft ist: ein Coworking-Space, ein Studio, eine Praxis, ein Salon oder ein anderes Dienstleistungsgeschäft. Sie schlägt die Funktionen und Begriffe vor, die es braucht; ein Coworking-Space bleibt, wie er war.",
   "settingHintBusinessMoreKinds": "Weitere Arten, die das Geschäft neben der Hauptart ist, falls zutreffend.",
   "settingHintBusinessShopType": "Lebensmittelgeschäft, Bäckerei, Metzgerei, Blumenladen, Späti, Großhandel oder ein anderer Laden. Es ändert die Wörter und Beispiele der App, nie ihr Verhalten.",
@@ -30258,6 +30279,7 @@
   "@settingLabelBookingWalkUpWindowMinutes": {
     "description": "#2486 settings: Setting label."
   },
+  "settingLabelBusinessFirstGoal": "Was zuerst geschehen soll",
   "settingLabelBusinessKind": "Art des Geschäfts",
   "settingLabelBusinessMoreKinds": "Auch eine Art des Geschäfts",
   "settingLabelBusinessShopType": "Art des Ladens",
@@ -31044,6 +31066,8 @@
   "setupFirstGoalCount": "{done} von {total} erledigt",
   "setupFirstGoalFee": "Berechnen Sie den ersten Mitgliedsbeitrag",
   "setupFirstGoalInvoice": "Verschicken Sie Ihre erste Rechnung",
+  "setupFirstGoalQuote": "Verschicken Sie Ihr erstes Angebot",
+  "setupFirstGoalTime": "Erfassen Sie Ihre erste Arbeitszeit",
   "setupGoalBannerLine": "{goal}: {progress}",
   "setupGoalBannerNext": "{done} von {total} erledigt · Als Nächstes: {step}",
   "setupGoalBecause": "Weil Ihr Ziel lautet: {milestone}.",
@@ -31060,14 +31084,34 @@
   "setupGoalCanFee": "Sie können den ersten Mitgliedsbeitrag berechnen.",
   "setupGoalCanInvoice": "Sie können Ihre erste Rechnung schreiben.",
   "setupGoalCanPlace": "Sie können die erste Buchung annehmen.",
+  "setupGoalCanQuote": "Sie können Ihr erstes Angebot verschicken.",
+  "setupGoalCanTime": "Sie können Ihre erste Arbeitszeit erfassen.",
   "setupGoalChange": "Ändern",
   "@setupGoalChange": {
     "description": "#3076 — opens the screen where the space's levels, and so its goal, are chosen."
   },
   "setupGoalChargeFees": "Beiträge berechnen",
+  "setupGoalChoiceFailed": "Ihre Auswahl wurde nicht gespeichert. Es gilt weiter, was vorher galt.",
+  "setupGoalChoiceOff": "Diese Funktion ist inzwischen aus, deshalb hat sich nichts geändert. Wählen Sie etwas anderes.",
+  "setupGoalChoose": "Auswählen",
+  "setupGoalHappenedAppointment": "Ihr erster Termin ist gebucht.",
+  "setupGoalHappenedClass": "Ihre erste Kursbuchung ist da.",
+  "setupGoalHappenedFee": "Der erste Mitgliedsbeitrag ist berechnet.",
+  "setupGoalHappenedInvoice": "Ihre erste Rechnung ist geschrieben.",
+  "setupGoalHappenedPlace": "Ihre erste Platzbuchung ist da.",
+  "setupGoalHappenedQuote": "Ihr erstes Angebot ist verschickt.",
+  "setupGoalHappenedTime": "Ihre erste Arbeitszeit ist erfasst.",
+  "setupGoalNameAppointment": "Nehmen Sie den ersten Termin an",
+  "setupGoalNameClass": "Nehmen Sie die erste Kursbuchung an",
+  "setupGoalNamePlace": "Nehmen Sie die erste Platzbuchung an",
+  "setupGoalNext": "Als Nächstes: {goal}",
+  "setupGoalNothingMore": "Nichts weiter",
   "setupGoalOpenCalendar": "Kalender öffnen",
   "setupGoalOpenPlan": "Plan öffnen",
+  "setupGoalQuestion": "Was möchten Sie zuerst tun?",
   "setupGoalReady": "Alles ist bereit",
+  "setupGoalSuggested": "Vorgeschlagen",
+  "setupGoalTake": "Damit beginnen",
   "setupGoalUnchecked": "Konnte nicht geprüft werden",
   "setupGrowBooksAccrual": "Erträge zählen bei der Rechnungsstellung.",
   "setupGrowBooksCash": "Erträge zählen bei Zahlungseingang.",
@@ -31170,10 +31214,12 @@
   "setupLacksHours": "Noch niemand hat Arbeitszeiten.",
   "setupLacksIdentity": "Ihre Anschrift oder Ihre Unternehmensnummer fehlt.",
   "setupLacksOpenDay": "Es ist kein geöffneter Tag buchbar.",
+  "setupLacksOpenProject": "Kein Projekt ist offen: Alle sind abgeschlossen oder haben noch nicht begonnen.",
   "setupLacksPayingMember": "Noch niemand hat eine Mitgliedschaft mit Beitrag.",
   "setupLacksPlace": "Es ist kein Platz buchbar.",
   "setupLacksPlaceInClass": "Alle Kurstermine sind ausgebucht.",
   "setupLacksPrice": "Es fehlt ein Preis.",
+  "setupLacksProject": "Es gibt noch kein Projekt.",
   "setupLacksRoom": "Es fehlt ein Raum.",
   "setupLacksService": "Es wird noch keine Leistung als Termin angeboten.",
   "setupLacksTeacher": "Für den nächsten Kurs fehlt die Lehrkraft.",
@@ -33517,6 +33563,7 @@
   "stockReasonCompositionHeld": "{quantity} dieses Artikels sind im Bestand, und ein Artikel aus Bestandteilen wird nie selbst geführt. Brauchen Sie diesen Bestand zuerst auf oder buchen Sie ihn aus, dann nennen Sie die Bestandteile.",
   "stockReasonCompositionInsideItself": "Ein Artikel kann nicht aus sich selbst bestehen, und dieser Bestandteil ist oder enthält den Artikel. Wählen Sie einen anderen.",
   "stockReasonCompositionLevels": "Artikel dürfen bis zu {levels} Ebenen tief verschachtelt sein, und dieser Bestandteil ginge tiefer. Nennen Sie hier stattdessen dessen eigene Bestandteile.",
+  "stockReasonCompositionNotStocked": "Dieser Artikel besteht aus anderen und wird nicht selbst geführt. Wählen Sie stattdessen seine Bestandteile: Sie liegen im Regal.",
   "stockReasonCompositionQuantity": "Die Menge muss über null liegen.",
   "stockReasonCompositionService": "Eine Leistung hat keinen Bestand und kann kein Bestandteil sein. Wählen Sie eine Ware.",
   "stockReasonCompositionTwice": "Dieser Bestandteil steht zweimal in der Liste. Fassen Sie beide Mengen in einer Zeile zusammen.",

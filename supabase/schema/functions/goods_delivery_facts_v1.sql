@@ -37,7 +37,9 @@ begin
         'named', case when x #>> '{stock,lot_id}' is not null or jsonb_typeof(x #> '{stock,units}') = 'array' then true end)))
       from jsonb_array_elements(v_lines) x
       join public.services s on s.workspace_id = p_workspace_id and s.id::text = x #>> '{stock,item_id}'
-     where s.tracking <> 'none'), '{}'::jsonb),
+     where s.tracking <> 'none'
+       -- a composed item has no lots or pieces to name
+       and not exists (select 1 from public.item_composition_in_use(s.id, nullif(x #>> '{stock,variant_id}', '')::uuid))), '{}'::jsonb),
     'delivered', public.goods_delivery_tracking(p_workspace_id, p_source_kind, p_source_id))
     || public.goods_delivery_unit_codes_json(p_workspace_id, p_source_kind, p_source_id);
 end

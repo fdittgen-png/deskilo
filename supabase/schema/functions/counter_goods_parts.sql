@@ -57,7 +57,7 @@ begin
                           where s.workspace_id = p_workspace_id and s.item_id = p_item_id
                             and s.variant_id is not distinct from p_variant_id and s.location_id = pl.id and s.quantity > 0
                             and (v_lot is null or s.lot_id = v_lot)), 0)
-               - coalesce((p_taken ->> (pl.id::text || ':' || coalesce(v_lot::text, '-')))::numeric, 0) as quantity
+               - coalesce((p_taken ->> (pl.id::text || ':' || coalesce(v_lot::text, '-' || p_item_id::text || coalesce(p_variant_id::text, ''))))::numeric, 0) as quantity
           from unnest(v_places) with ordinality pl (id, ord)
          order by pl.ord
       loop

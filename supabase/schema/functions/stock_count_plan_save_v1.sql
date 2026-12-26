@@ -56,6 +56,9 @@ begin
                 where x.id = i and x.workspace_id = p_workspace_id and x.stockable)) then
     raise exception 'the scope names a place or an item of another business or none' using errcode = 'DKG04';
   end if;
+  if exists (select 1 from unnest(v_items) i (id) where public.item_is_composed(i.id)) then
+    perform public.stock_config_refuse('item_id', 'composition_not_stocked');
+  end if;
   insert into public.stock_count_plans (id, workspace_id, name, scope_kind, location_ids, item_ids, high_value_minor, interval_days, next_due_on, active)
   values (p_plan_id, p_workspace_id, trim(p_body ->> 'name'), v_kind, v_locs, v_items, v_value, v_interval, v_due, v_active)
   on conflict (id) do update

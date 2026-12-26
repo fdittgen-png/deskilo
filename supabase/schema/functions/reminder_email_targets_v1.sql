@@ -29,6 +29,7 @@ begin
                when x.email is null then 'no_address'
                when not v_sender then 'sender_not_configured'
                else '' end,
+             'address_problem', coalesce(x.problem, ''),
              'last_send', (select public.reminder_email_send_json(s.id)
                              from public.reminder_email_sends s
                             where s.invoice_id = i.id
@@ -36,7 +37,8 @@ begin
                             limit 1))
            order by i.id)
       from public.invoices i
-      cross join lateral (select public.invoice_customer_email(i.id) as email) x
+      cross join lateral (select a.found ->> 'address' as email, a.found ->> 'problem' as problem
+                            from (select public.invoice_customer_address(i.id) as found) a) x
      where i.workspace_id = p_workspace_id
        and i.id = any(coalesce(p_invoice_ids, '{}'::uuid[]))), '[]'::jsonb);
 end;

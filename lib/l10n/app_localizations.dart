@@ -50649,6 +50649,24 @@ abstract class AppLocalizations {
   /// **'At least one site'**
   String get localSlotSite;
 
+  /// Invoice page: opens the customer's record, where the missing e-mail address is entered
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the e-mail address'**
+  String get mailAddressEnterAction;
+
+  /// Invoices and reminders by e-mail: what is typed as the customer's address cannot be one
+  ///
+  /// In en, this message translates to:
+  /// **'The address {address} is not complete'**
+  String mailAddressIncomplete(String address);
+
+  /// Invoice page: the customer signs in, so nobody else enters their e-mail address
+  ///
+  /// In en, this message translates to:
+  /// **'The customer keeps their e-mail address themselves, in their own account'**
+  String get mailAddressOwnAccount;
+
   /// #3774 e-mail refusals: mailRefusalInvalid
   ///
   /// In en, this message translates to:
@@ -75020,7 +75038,7 @@ abstract class AppLocalizations {
   /// #3673 reminders by e-mail: reminderEmailTo
   ///
   /// In en, this message translates to:
-  /// **'To {recipient}, the contact e-mail of the customer\'s profile'**
+  /// **'To {recipient}, the customer\'s e-mail address'**
   String reminderEmailTo(String recipient);
 
   /// #3673 reminders by e-mail: reminderEmailUnconfirmed
@@ -80799,6 +80817,12 @@ abstract class AppLocalizations {
   /// **'arrive early'**
   String get searchWordsSettingBookingCheckInLeewayMinutes;
 
+  /// words a person types who looks for the setting business.first_goal, separated by commas
+  ///
+  /// In en, this message translates to:
+  /// **'first goal, setup, get started, where to begin'**
+  String get searchWordsSettingBusinessFirstGoal;
+
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Hours shown"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -86534,6 +86558,18 @@ abstract class AppLocalizations {
   /// **'Add and check in'**
   String get sessionWalkInSubmit;
 
+  /// the choice none of the setting business.first_goal: the setup guide names no goal
+  ///
+  /// In en, this message translates to:
+  /// **'No goal any more'**
+  String get settingChoiceBusinessFirstGoalNone;
+
+  /// the empty choice of the setting business.first_goal: the goal the kind of the business suggests
+  ///
+  /// In en, this message translates to:
+  /// **'What suits the kind of business'**
+  String get settingChoiceBusinessFirstGoalSuggested;
+
   /// calendar: calendar.ask_before
   ///
   /// In en, this message translates to:
@@ -87085,6 +87121,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Length of the stay booked on the spot with a badge or a space code on a minute grid.'**
   String get settingHintBookingWalkUpWindowMinutes;
+
+  /// what the setting business.first_goal does
+  ///
+  /// In en, this message translates to:
+  /// **'Where the setup leads you, for example to the first invoice or the first quote. A goal whose function is off waits; until then the suggestion counts.'**
+  String get settingHintBusinessFirstGoal;
 
   /// Settings editor: the hint under the business kind setting (#3549).
   ///
@@ -88363,6 +88405,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A stay taken on the spot lasts'**
   String get settingLabelBookingWalkUpWindowMinutes;
+
+  /// the name of the setting business.first_goal
+  ///
+  /// In en, this message translates to:
+  /// **'What to do first'**
+  String get settingLabelBusinessFirstGoal;
 
   /// Settings editor: the label of the setting that says what kind of business the workspace is (#3549).
   ///
@@ -90626,6 +90674,18 @@ abstract class AppLocalizations {
   /// **'Send your first invoice'**
   String get setupFirstGoalInvoice;
 
+  /// Setup: the first goal, sending a quote.
+  ///
+  /// In en, this message translates to:
+  /// **'Send your first quote'**
+  String get setupFirstGoalQuote;
+
+  /// Setup: the first goal, recording time on a project.
+  ///
+  /// In en, this message translates to:
+  /// **'Record your first time'**
+  String get setupFirstGoalTime;
+
   /// The setup banner as one text, where it has no title: the first goal, such as Send your first invoice, then how far the business is, such as 1 of 2 done and the next step.
   ///
   /// In en, this message translates to:
@@ -90674,6 +90734,18 @@ abstract class AppLocalizations {
   /// **'You can take your first booking.'**
   String get setupGoalCanPlace;
 
+  /// Setup: the first quote can be sent now.
+  ///
+  /// In en, this message translates to:
+  /// **'You can send your first quote.'**
+  String get setupGoalCanQuote;
+
+  /// Setup: the first time can be recorded now.
+  ///
+  /// In en, this message translates to:
+  /// **'You can record your first time.'**
+  String get setupGoalCanTime;
+
   /// #3076 — opens the screen where the space's levels, and so its goal, are chosen.
   ///
   /// In en, this message translates to:
@@ -90685,6 +90757,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Charge the fees'**
   String get setupGoalChargeFees;
+
+  /// Setup guide: choosing the first goal failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your choice was not saved. What counted before still counts.'**
+  String get setupGoalChoiceFailed;
+
+  /// Setup guide: the chosen first goal was refused because its function is off.
+  ///
+  /// In en, this message translates to:
+  /// **'This function is off by now, so nothing has changed. Choose something else.'**
+  String get setupGoalChoiceOff;
+
+  /// Setup guide: the button that opens the list of goals while no goal counts.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get setupGoalChoose;
+
+  /// Setup guide: the first appointment has been booked, said once above what comes next.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first appointment is booked.'**
+  String get setupGoalHappenedAppointment;
+
+  /// Setup guide: the first class has been booked, said once above what comes next.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first class booking is in.'**
+  String get setupGoalHappenedClass;
+
+  /// Setup guide: the first membership fee has been invoiced, said once above what comes next.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first membership fee is invoiced.'**
+  String get setupGoalHappenedFee;
+
+  /// Setup guide: the first invoice has been issued, said once above what comes next.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first invoice is written.'**
+  String get setupGoalHappenedInvoice;
+
+  /// Setup guide: the first place has been booked, said once above what comes next.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first booking of a place is in.'**
+  String get setupGoalHappenedPlace;
+
+  /// Setup guide: the first quote has been sent, said once above what comes next.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first quote is sent.'**
+  String get setupGoalHappenedQuote;
+
+  /// Setup guide: the first time has been recorded, said once above what comes next.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first time is recorded.'**
+  String get setupGoalHappenedTime;
+
+  /// Setup: a goal in the list of goals, beside the other kinds of booking
+  ///
+  /// In en, this message translates to:
+  /// **'Take your first appointment'**
+  String get setupGoalNameAppointment;
+
+  /// Setup: a goal in the list of goals, beside the other kinds of booking
+  ///
+  /// In en, this message translates to:
+  /// **'Take your first class booking'**
+  String get setupGoalNameClass;
+
+  /// Setup: a goal in the list of goals, beside the other kinds of booking
+  ///
+  /// In en, this message translates to:
+  /// **'Take your first booking of a place'**
+  String get setupGoalNamePlace;
+
+  /// Setup guide: the button that goes on with the next goal; {goal} is its name, such as Send your first quote.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {goal}'**
+  String setupGoalNext(String goal);
+
+  /// Setup guide: the button beside it, for an owner who wants no goal in the guide any more.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing more'**
+  String get setupGoalNothingMore;
 
   /// Button of the ready card: opens the calendar, where a class or an appointment is booked.
   ///
@@ -90698,11 +90860,29 @@ abstract class AppLocalizations {
   /// **'Open the plan'**
   String get setupGoalOpenPlan;
 
+  /// Setup guide: the question above the first goal, and the title of the list of goals.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you want to do first?'**
+  String get setupGoalQuestion;
+
   /// Card of the setup guide once the steps before the first goal are done.
   ///
   /// In en, this message translates to:
   /// **'Everything is ready'**
   String get setupGoalReady;
+
+  /// Setup guide: marks the goal in the list that is usual for the kind of business.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested'**
+  String get setupGoalSuggested;
+
+  /// Setup guide: the button under the list of goals that takes the marked one.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with this'**
+  String get setupGoalTake;
 
   /// Setup: whether the first booking or invoice is possible is not known. Beside it stands Try again.
   ///
@@ -91316,6 +91496,12 @@ abstract class AppLocalizations {
   /// **'No open day can be booked.'**
   String get setupLacksOpenDay;
 
+  /// Setup: what is missing before the first time is recorded, while projects exist.
+  ///
+  /// In en, this message translates to:
+  /// **'No project is open: each one is closed or has not begun yet.'**
+  String get setupLacksOpenProject;
+
   /// Setup: what is missing before the first membership fee.
   ///
   /// In en, this message translates to:
@@ -91339,6 +91525,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A price is missing.'**
   String get setupLacksPrice;
+
+  /// Setup: what is missing before the first time is recorded.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no project yet.'**
+  String get setupLacksProject;
 
   /// Setup: what is missing before the first booking of a class or an appointment.
   ///
@@ -98382,6 +98574,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Items may be nested up to {levels} levels, and this component would go deeper. Name its own components here instead.'**
   String stockReasonCompositionLevels(String levels);
+
+  /// Why an item made of others was refused where stock is received, counted, moved or taken out
+  ///
+  /// In en, this message translates to:
+  /// **'This item is made of others and is not stocked itself. Choose its components instead: they are what lies on the shelf.'**
+  String get stockReasonCompositionNotStocked;
 
   /// why the quantity of a component was refused
   ///
