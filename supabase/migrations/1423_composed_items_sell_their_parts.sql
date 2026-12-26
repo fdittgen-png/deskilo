@@ -1,5 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: transforming
+-- apps: additive
 -- Selling an item that is made of others takes its components out of stock, all or none, and a return brings back exactly
 -- what the sale took.
 --   * The composition that counts is the newest one valid on the day of the sale; a till that sold offline sends its day.
