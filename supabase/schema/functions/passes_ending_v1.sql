@@ -14,10 +14,10 @@ begin
   perform public.require_class_figure(p_workspace_id, 'sessions.passes_ending');
   return jsonb_build_object('max_sessions', v_limits -> 'pass_sessions', 'max_days', v_limits -> 'pass_days', 'passes', (
     select coalesce(jsonb_agg(jsonb_build_object('entitlement_id', p.entitlement_id, 'member_id', p.member_id,
-             'name', coalesce(nullif(public.account_display_name(m.user_id), ''), m.managed_name, ''),
+             'name', public.session_person_name(m),
              'pass', p.pass, 'sessions_left', p.sessions_left, 'valid_until', p.valid_until)
              order by p.valid_until nulls last, p.sessions_left, p.entitlement_id), '[]'::jsonb)
       from public.passes_ending_on(p_workspace_id, public.workspace_today(p_workspace_id)) p
-      join public.members m on m.id = p.member_id and m.status = 'active'));
+      join public.members m on m.id = p.member_id and public.session_bookable(p_workspace_id, m.id)));
 end
 $function$

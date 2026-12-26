@@ -39,7 +39,10 @@ Future<void> _pump(WidgetTester tester, DemoMoney money) async {
     tester,
     const SetupStepScreen(stepId: 'numbering', growPages: setupGrowPages),
     size: _phone,
-    overrides: standardTestOverrides(money: money),
+    overrides: standardTestOverrides(
+      money: money,
+      workspace: FakeWorkspaceRepository.withWorkspace(featureFlags: const {'numberSequences': true}),
+    ),
   );
   await tester.pumpAndSettle();
 }

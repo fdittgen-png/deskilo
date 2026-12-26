@@ -13,7 +13,7 @@ AS $function$
               from public.session_bookings b
               join public.session_enrolments e on e.workspace_id = b.workspace_id and e.id = b.enrolment_id
               join public.members m on m.id = b.member_id,
-                   lateral (select coalesce(nullif(public.account_display_name(m.user_id), ''), m.managed_name, '') as person) p
+                   lateral (select public.session_person_name(m) as person) p
              where b.workspace_id = p_workspace_id and b.session_id = p_session_id and b.state = 'cancelled'
                and e.state = 'cancelled' and public.session_enrolment_open_minor(e.id) is not null
                and public.session_enrolment_session(e.id) = b.session_id) o

@@ -8,8 +8,7 @@ CREATE OR REPLACE FUNCTION public.session_client_of(p_workspace_id uuid, p_membe
 AS $function$
 begin
   if p_member_id is not null then
-    if not exists (select 1 from public.members m where m.workspace_id = p_workspace_id and m.id = p_member_id
-                                                    and m.status = 'active')
+    if not public.session_bookable(p_workspace_id, p_member_id)
        or not (public.session_books_for_anyone(p_workspace_id)
                or public.session_may_act_for(p_workspace_id, p_member_id)
                or public.session_client_is_mine(p_workspace_id, p_member_id)) then

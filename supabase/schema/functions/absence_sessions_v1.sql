@@ -37,7 +37,7 @@ begin
       join public.services v on v.id = s.service_id
       cross join lateral (
         select count(*) as count, coalesce(jsonb_agg(jsonb_build_object('booking_id', k.id, 'member_id', k.member_id, 'person',
-                 coalesce(nullif(public.account_display_name(m.user_id), ''), m.managed_name, '')) order by k.id), '[]'::jsonb) as people
+                 public.session_person_name(m)) order by k.id), '[]'::jsonb) as people
           from public.session_bookings k join public.members m on m.id = k.member_id
          where k.session_id = s.id and k.state in ('booked', 'held')) b
      where a.state in ('requested', 'approved', 'in_force')));

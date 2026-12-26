@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../../codes/dk_code.dart';
 import '../../../instance/national_channels.dart';
 import '../demo_money.dart';
+import '../demo_workspace_domain.dart';
 
 /// #2591 — the demo's e-invoice transmission and its channel credentials,
 /// answered from one space's in-memory money store ([DemoMoney]);
@@ -172,6 +173,12 @@ class DemoEInvoiceTransmissions implements EInvoiceTransmissions {
     Map<String, String> config,
   ) async {
     if (credentialsRefusal case final refusal?) throw refusal;
+    // the page sends the customer's own service back as it is stored: only a change of it is refused
+    if (config.entries.any((e) =>
+        e.key.startsWith('customer_') && e.value.trim().isNotEmpty && e.value.trim() != _m.einvoiceConfig[e.key])) {
+      _m.functions?.require(WorkspaceFeature.einvoiceCustomerDelivery, workspaceId,
+          oneOf: const [WorkspacePermission.manageIntegrations]);
+    }
     // Mirrors the RPC: a stored secret stays only while the connection stays at its addresses.
     final moved = _addressKeys.any((k) {
       final next = (config[k] ?? '').trim();

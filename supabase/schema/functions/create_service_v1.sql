@@ -42,6 +42,9 @@ begin
   if v_done is not null then
     return v_done;
   end if;
+  if not public.feature_effective(p_workspace_id, 'purchaseOrders') then
+    perform public.require_feature(p_workspace_id, 'services');
+  end if;
   insert into public.services (workspace_id, name, price_cents, vat_rate_id, supply_class, description,
                                duration_minutes, category, category_id, is_public)
   values (p_workspace_id, v_name, coalesce((p_service ->> 'price_cents')::int, 0),

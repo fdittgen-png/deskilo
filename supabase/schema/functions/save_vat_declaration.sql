@@ -20,6 +20,7 @@ begin
   if v_actor.id is null or not (v_actor.is_owner or coalesce(v_actor.co_owner, 'none') = 'active') then
     perform public.refuse('DKN01', '{"reason": "owner_only"}'::jsonb, 'only the owner files VAT declarations');
   end if;
+  perform public.require_feature(p_workspace_id, 'vatDeclarations');
   if not public.workspace_charges_vat(p_workspace_id) then
     perform public.refuse('DKV04', '{"reason": "not_vat_registered"}'::jsonb, 'the workspace is not VAT registered');
   end if;

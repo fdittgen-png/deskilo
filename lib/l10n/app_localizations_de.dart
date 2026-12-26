@@ -47058,6 +47058,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get refusalQuoteDepositCountry =>
+      'Eine Anzahlungsrechnung zu einem Angebot ist im Land Ihres Unternehmens nicht verfügbar. Stellen Sie das Angebot im Ganzen in Rechnung.';
+
+  @override
   String refusalReceiptLineTwice(String line) {
     return 'Zeile $line steht zweimal in dieser Lieferung: Erfassen Sie sie nur einmal.';
   }

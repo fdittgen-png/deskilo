@@ -601,8 +601,8 @@ SessionProductKind? demoStudioKindOf(DemoStudioSaleKind kind) => switch (kind) {
 };
 
 /// What [memberId] holds on [today] when the Demo starts. The clients on the rosters hold what the desk's table says of
-/// them and what paid their places there; the studio's other customers, those made at the desk ([made]) among them, hold
-/// nothing yet; everybody else holds what the Demo's person does ([demoSessionHoldings]).
+/// them and what paid their places there; the studio's other customers, those made at the desk and those of the invoices
+/// ([made]) among them, hold nothing yet; everybody else holds what the Demo's person does ([demoSessionHoldings]).
 List<HeldEntitlement> demoHeldBy(String memberId, DateTime today, {bool made = false}) {
   if (made || memberId.startsWith('brighton-customer-')) return const [];
   if (!memberId.startsWith(_rosterMember)) return demoSessionHoldings(today).entitlements;
@@ -927,17 +927,19 @@ class DemoAppointments implements AppointmentPort, AppointmentReassignPort {
 
 /// The desk's customers of the reference studio on the Demo's day [now]: in the desk's scope, or the people [own] names
 /// for a practitioner, without a figure.
-/// [made] are the clients made at the desk since, [rosters] the classes they are checked in to, and [sold] what each holds.
+/// [made] are the clients made at the desk since, [rosters] the classes they are checked in to, [sold] what each holds, and
+/// [invoiced] the customers of the invoices the business may book.
 DeskCustomersPort demoDeskCustomersPort(DateTime now, {
   List<SessionClient> Function()? made,
   Iterable<SessionRoster> Function()? rosters,
   List<DeskHolding> Function(String memberId)? sold,
   Future<({Map<String, String> people, bool Function(String sessionId) teaches})?> Function(String workspaceId)? own,
+  List<SessionClient> Function(String workspaceId)? invoiced,
 }) => InMemoryDeskCustomers(DeskCustomers(scope: DeskCustomerScope.all, customers: demoDeskCustomers(now, ({
       required memberId, required name, lastVisit, lateCancellations, noShows,
     }) => DeskCustomer(memberId: memberId, name: name, lastVisit: lastVisit, holdings: const [],
         lateCancellations: lateCancellations, noShows: noShows))),
-    made: made, rosters: rosters, sold: sold, own: own);
+    made: made, rosters: rosters, sold: sold, own: own, invoiced: invoiced);
 
 // What the classes on the Demo's rosters of today cost and what paid their places, so the desk has something to settle:
 // in the class under way Camille's pass paid and Jade owes the class; the no-show is covered by a membership. In Barre

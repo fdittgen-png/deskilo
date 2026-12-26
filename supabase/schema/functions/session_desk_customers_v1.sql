@@ -66,9 +66,9 @@ begin
                                      and e.state in ('pending', 'active')
                                      and (e.valid_until is null or e.valid_until >= v_today))) as row
               from public.members m
-              cross join lateral (select coalesce(nullif(public.account_display_name(m.user_id), ''), m.managed_name, '')
+              cross join lateral (select public.session_person_name(m)
                                            as name) n
-             where m.workspace_id = p_workspace_id and m.status = 'active'
+             where m.workspace_id = p_workspace_id and public.session_bookable(p_workspace_id, m.id)
                -- a client made at the desk is one from the start, before any booking or pass
                and ((m.origin = 'guest' and m.managed_by is not null)
                     or exists (select 1 from public.session_bookings b
@@ -95,9 +95,9 @@ begin
                                        and p.member_id = v_me
                                        and b.state = 'attended')) as row
               from public.members m
-              cross join lateral (select coalesce(nullif(public.account_display_name(m.user_id), ''), m.managed_name, '')
+              cross join lateral (select public.session_person_name(m)
                                            as name) n
-             where m.workspace_id = p_workspace_id and m.status = 'active'
+             where m.workspace_id = p_workspace_id and public.session_bookable(p_workspace_id, m.id)
                and public.session_client_is_mine(p_workspace_id, m.id)
              order by lower(n.name), m.id
              limit v_limit + 1) c;
