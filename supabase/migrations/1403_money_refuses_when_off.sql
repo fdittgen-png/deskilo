@@ -18,22 +18,34 @@ begin
 end;
 $f$;
 
+-- The definition p_def with the one place that matches p_pattern written as p_new; null unless there is exactly one.
+-- Installations hold older functions with other line breaks and comments than these files, so a place is named by the
+-- words of its code.
+create or replace function pg_temp.place_replace(p_def text, p_pattern text, p_new text)
+returns text language plpgsql as $f$
+begin
+  if (select count(*) from regexp_matches(p_def, p_pattern, 'gi')) is distinct from 1 then return null; end if;
+  return regexp_replace(p_def, p_pattern, p_new, 'i');
+end;
+$f$;
+revoke execute on function pg_temp.place_replace(text, text, text) from public, anon;
+
 -- set_vat_rates: the rates of a business that has some; the first ones go on, because the setup and the page of the legal
 -- identity write them whatever is off, and so does an empty list, which ends every rate
 do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.set_vat_rates(uuid, jsonb)'::regprocedure),
-    $o$  if jsonb_array_length(p_rates) > 0 and v_defaults <> 1 then$o$,
-    $n$  if jsonb_array_length(p_rates) > 0
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.set_vat_rates(uuid, jsonb)'::regprocedure),
+    $p$if\s+jsonb_array_length\(\s*p_rates\s*\)\s+>\s+0\s+and\s+v_defaults\s+<>\s+1\s+then\M$p$,
+    $n$if jsonb_array_length(p_rates) > 0
      and p_workspace_id::text is distinct from current_setting('deskilo.first_vat_rates', true)
      and exists (select 1 from public.vat_rates r where r.workspace_id = p_workspace_id) then
     perform public.require_feature(p_workspace_id, 'vatManagement');
   end if;
   if jsonb_array_length(p_rates) > 0 and v_defaults <> 1 then$n$);
   if v_def is null then
-    raise exception '1403: the set_vat_rates anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the set_vat_rates place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -61,14 +73,14 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.set_member_vat_treatment(uuid, text, text)'::regprocedure),
-    $o$  if p_treatment not in ('auto', 'domestic', 'reverse_charge', 'export', 'exempt') then$o$,
-    $n$  if p_treatment is distinct from 'auto' then
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.set_member_vat_treatment(uuid, text, text)'::regprocedure),
+    $p$if\s+p_treatment\s+not\s+in\s+\(\s*'auto',\s*'domestic',\s*'reverse_charge',\s*'export',\s*'exempt'\s*\)\s+then\M$p$,
+    $n$if p_treatment is distinct from 'auto' then
     perform public.require_feature(v_target.workspace_id, 'vatCounterparty');
   end if;
   if p_treatment not in ('auto', 'domestic', 'reverse_charge', 'export', 'exempt') then$n$);
   if v_def is null then
-    raise exception '1403: the set_member_vat_treatment anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the set_member_vat_treatment place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -79,12 +91,12 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.set_tax_exemption_certificate(uuid, uuid, text, text, text, date, date, text)'::regprocedure),
-    $o$  if not exists (select 1 from public.members m$o$,
-    $n$  perform public.require_feature(p_workspace_id, 'salesTax');
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.set_tax_exemption_certificate(uuid, uuid, text, text, text, date, date, text)'::regprocedure),
+    $p$if\s+not\s+exists\s+\(\s*select\s+1\s+from\s+public\.members\s+m\M$p$,
+    $n$perform public.require_feature(p_workspace_id, 'salesTax');
   if not exists (select 1 from public.members m$n$);
   if v_def is null then
-    raise exception '1403: the set_tax_exemption_certificate anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the set_tax_exemption_certificate place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -96,12 +108,12 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.set_number_sequence(uuid, text, text, text, text, integer, text, bigint)'::regprocedure),
-    $o$  insert into public.number_sequences (workspace_id, journal)$o$,
-    $n$  perform public.require_feature(p_workspace_id, 'numberSequences');
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.set_number_sequence(uuid, text, text, text, text, integer, text, bigint)'::regprocedure),
+    $p$insert\s+into\s+public\.number_sequences\s+\(\s*workspace_id,\s*journal\s*\)$p$,
+    $n$perform public.require_feature(p_workspace_id, 'numberSequences');
   insert into public.number_sequences (workspace_id, journal)$n$);
   if v_def is null then
-    raise exception '1403: the set_number_sequence anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the set_number_sequence place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -235,14 +247,14 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.set_dunning_rules(uuid, jsonb)'::regprocedure),
-    $o$  update public.workspaces set dunning_rules = coalesce(p_rules, '{}'::jsonb)$o$,
-    $n$  if coalesce(p_rules, '{}'::jsonb) <> '{}'::jsonb then
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.set_dunning_rules(uuid, jsonb)'::regprocedure),
+    $p$update\s+public\.workspaces\s+set\s+dunning_rules\s+=\s+coalesce\(\s*p_rules,\s*'\{\}'::jsonb\s*\)$p$,
+    $n$if coalesce(p_rules, '{}'::jsonb) <> '{}'::jsonb then
     perform public.require_feature(p_workspace_id, 'dunning');
   end if;
   update public.workspaces set dunning_rules = coalesce(p_rules, '{}'::jsonb)$n$);
   if v_def is null then
-    raise exception '1403: the set_dunning_rules anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the set_dunning_rules place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -254,16 +266,16 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.set_invoice_pdf_template(uuid, jsonb)'::regprocedure),
-    $o$  update public.workspaces set invoice_pdf_template = p_template where id = p_workspace_id;$o$,
-    $n$  if not jsonb_path_query_array(p_template - 'address_window', 'strict $.** ? (@.type() == "string" && @ != "")')
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.set_invoice_pdf_template(uuid, jsonb)'::regprocedure),
+    $p$update\s+public\.workspaces\s+set\s+invoice_pdf_template\s+=\s+p_template\s+where\s+id\s+=\s+p_workspace_id;$p$,
+    $n$if not jsonb_path_query_array(p_template - 'address_window', 'strict $.** ? (@.type() == "string" && @ != "")')
          <@ (select jsonb_path_query_array(coalesce(w.invoice_pdf_template, '{}'::jsonb), 'strict $.** ? (@.type() == "string" && @ != "")')
                from public.workspaces w where w.id = p_workspace_id) then
     perform public.require_feature(p_workspace_id, 'invoicePdfTemplate');
   end if;
   update public.workspaces set invoice_pdf_template = p_template where id = p_workspace_id;$n$);
   if v_def is null then
-    raise exception '1403: the set_invoice_pdf_template anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the set_invoice_pdf_template place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -274,14 +286,14 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.request_payment_terms_change(uuid, jsonb, text)'::regprocedure),
-    $o$  v_before := public.effective_payment_terms(p_member_id) - 'source';$o$,
-    $n$  if v_after <> '{}'::jsonb then
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.request_payment_terms_change(uuid, jsonb, text)'::regprocedure),
+    $p$v_before\s+:=\s+public\.effective_payment_terms\(\s*p_member_id\s*\)\s+-\s+'source';$p$,
+    $n$if v_after <> '{}'::jsonb then
     perform public.require_feature(v_member.workspace_id, 'memberPaymentTerms');
   end if;
   v_before := public.effective_payment_terms(p_member_id) - 'source';$n$);
   if v_def is null then
-    raise exception '1403: the request_payment_terms_change anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the request_payment_terms_change place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
