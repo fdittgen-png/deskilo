@@ -779,6 +779,25 @@ void main() {
     });
   });
 
+  for (final on in const [true, false]) {
+    testWidgets('the colour of the file is ${on ? 'stored where the business uses one of its own' : 'left out where it uses '
+        'none, and the rest of the file is taken in'}', (tester) async {
+      final space = FakeWorkspaceRepository.withWorkspace(featureFlags: {'workspaceBranding': on});
+      final plan = RecordingImportRepository();
+      final file = importableXml().replaceFirst(' timezone=', ' brand-color="#1F3A5F" timezone=');
+      expect(file, contains('brand-color'));
+      await pumpWorkspaceSettings(tester,
+          picker: (_) async => xmlFile(file), importRepository: plan, workspaceRepository: space,
+          floorPlan: CountingFloorPlanRepository()..seedSmallPlan());
+      await tapImportTile(tester);
+      await confirmImport(tester);
+      expect(space.brandings, on ? {'ws-1': {'seed_color': '#1F3A5F'}} : isEmpty);
+      expect(plan.calls, hasLength(1), reason: 'the plan is taken in');
+      expect(space.workspaces.first.countryCode, 'FR', reason: 'the settings are taken in');
+      expect(space.workspaces.first.featureFlags['adminSeatBlocking'], isTrue);
+    });
+  }
+
   testWidgets('#5145 — a picked file that is not UTF-8 is refused with the '
       'same sentence, nothing restored', (tester) async {
     final importRepository = RecordingImportRepository();

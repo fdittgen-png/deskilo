@@ -16,9 +16,12 @@ const Map<WorkspaceFeature, WhenOff> whenOffPlaces = {
     "the level's name in place of its only room; the room is named again",
   ),
   WorkspaceFeature.calendarTab: ShownNoMore('the calendar and the planner of the sessions, in the menu and in the bar'),
-  WorkspaceFeature.seriesBooking: ShownNoMore('the choice to repeat a reservation by day or by week'),
+  WorkspaceFeature.seriesBooking: Refuses(
+    ['convert_to_series', 'create_series', 'preview_series'],
+    'the choice to repeat a reservation by day or by week',
+  ),
   WorkspaceFeature.bookForOthers: Refuses(
-    ['check_in_reservation'],
+    ['admin_create_reservation_for', 'check_in_reservation'],
     'the choice of another member when a place is booked',
   ),
   WorkspaceFeature.adminSeatBlocking: Refuses(
@@ -26,7 +29,7 @@ const Map<WorkspaceFeature, WhenOff> whenOffPlaces = {
     'the action of an administrator that blocks a seat; the owner keeps it',
   ),
   WorkspaceFeature.levelBooking: Refuses(
-    ['admin_create_reservation_for', 'create_reservation', 'create_series'],
+    ['admin_create_reservation_for', 'create_reservation', 'create_series', 'set_member_level_permission'],
     'the booking of a whole desk, office or level, and the right to it',
   ),
   WorkspaceFeature.adminLevelAssign: Refuses(
@@ -49,9 +52,11 @@ const Map<WorkspaceFeature, WhenOff> whenOffPlaces = {
   ),
   WorkspaceFeature.workingHours: KeepsApplying(
     'the stored hours go on applying to bookings and reports; only the page that edits them goes',
+    functions: ['set_booking_rule'],
   ),
   WorkspaceFeature.deletionRequests: KeepsApplying(
     'a request that was already made still waits for its decision; only the button that asks for a new one goes',
+    functions: ['request_reservation_deletion'],
   ),
   WorkspaceFeature.planObjectDelete: Refuses(
     ['delete_plan_object'],
@@ -59,6 +64,7 @@ const Map<WorkspaceFeature, WhenOff> whenOffPlaces = {
   ),
   WorkspaceFeature.bookingPolicies: KeepsApplying(
     'the stored limits on past bookings, minutes and check-outs go on applying; only the page that edits them goes',
+    functions: ['set_booking_rule'],
   ),
   WorkspaceFeature.bookingGate: ShownNoMore('the closed days and hours marked before a person chooses a time'),
   WorkspaceFeature.nfcSeatTags: ShownNoMore("the tag field of a seat and the reading of a chair's tag"),

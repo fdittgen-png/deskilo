@@ -312,6 +312,10 @@ mixin FakeWorkspaceMembers on FakeWorkspaceState
     String memberId, {
     required bool allowed,
   }) async {
+    // the permission is taken back whatever is off
+    if (allowed) {
+      demoRequireFeature(this, WorkspaceFeature.levelBooking, right: WorkspacePermission.manageReservations);
+    }
     levelPermissions[memberId] = allowed;
     final i = otherMembers.indexWhere((m) => m.id == memberId);
     if (i != -1) {

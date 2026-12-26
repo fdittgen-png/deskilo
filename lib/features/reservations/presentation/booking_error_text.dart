@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import '../../../core/codes/dk_code.dart';
+import '../../../core/trace/refusal_action.dart';
+import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/server_answer_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../l10n/app_localizations.dart';
@@ -31,8 +33,19 @@ String bookingErrorText(
     return l10n.errorOffline;
   }
   if (error is! ReservationRefused) return fallback;
-  return _refusalWords(l10n, error.refusal, stepMinutes) ?? fallback;
+  final words = _refusalWords(l10n, error.refusal, stepMinutes);
+  if (words != null) return words;
+  // a function that was switched off while the sheet was open is named, as on every other page
+  final cause = error.cause;
+  return (cause == null ? null : functionOffText(l10n, cause)) ?? fallback;
 }
+
+/// The way out offered beside [bookingErrorText]: to the functions of the business where one that is off refused the
+/// booking and the person may change them, else null.
+RefusalAction? bookingWayOut(AppLocalizations l10n, Object error) => switch (error) {
+  ReservationRefused(:final cause?) => refusalLinkOf(l10n, cause),
+  _ => null,
+};
 
 /// The words of a server refusal, or null for one the app does not read.
 /// [stepMinutes] is the grid the screen knows, when the server named none.
