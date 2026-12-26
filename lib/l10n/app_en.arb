@@ -17761,7 +17761,7 @@
   },
   "creditRefusedDepositDeducted": "Invoice {number} takes this deposit off. Credit invoice {number} first, then this one.",
   "@creditRefusedDepositDeducted": {
-    "description": "a credit note of a deposit invoice was refused; number is the final invoice that takes the deposit off",
+    "description": "a credit note of a deposit invoice was refused; number is the final invoice that takes the deposit off, a reference",
     "placeholders": {
       "number": {
         "type": "String"
@@ -19925,7 +19925,7 @@
   },
   "depositHoldAwaiting": "A payment of the deposit invoice {number} waits for approval. The rest can be invoiced once it is approved.",
   "@depositHoldAwaiting": {
-    "description": "as depositHoldUnpaid, while a recorded payment waits for a second person",
+    "description": "as depositHoldUnpaid, while a recorded payment waits for a second person; number is the reference of the deposit invoice",
     "placeholders": {
       "number": {
         "type": "String"
@@ -19938,7 +19938,7 @@
   },
   "depositHoldCheckAgain": "The deposit invoice {number} has to be paid before the rest is invoiced. Check the invoice again to see whether it is.",
   "@depositHoldCheckAgain": {
-    "description": "as depositHoldUnpaid, when it is not known how the payment stands now",
+    "description": "as depositHoldUnpaid, when it is not known how the payment stands now; number is the reference of the deposit invoice",
     "placeholders": {
       "number": {
         "type": "String"
@@ -19947,7 +19947,7 @@
   },
   "depositHoldExceeds": "The deposit invoice {number} takes off more than there is to invoice: the rest would be below zero. Cancel the deposit invoice with a credit note, then invoice the whole.",
   "@depositHoldExceeds": {
-    "description": "the deposit is higher than what is left to invoice; number is the deposit invoice",
+    "description": "the deposit is higher than what is left to invoice; number is the deposit invoice, a reference",
     "placeholders": {
       "number": {
         "type": "String"
@@ -38155,7 +38155,7 @@
   },
   "invoiceVoidCreditKept": "{number} reckons with this credit note, so it cannot be marked erroneous.",
   "@invoiceVoidCreditKept": {
-    "description": "marking a credit note erroneous was refused; number is the document that reckons with it",
+    "description": "marking a credit note erroneous was refused; number is the document that reckons with it, a reference",
     "placeholders": {
       "number": {
         "type": "String"
@@ -38168,7 +38168,7 @@
   },
   "invoiceVoidDepositDeducted": "Invoice {number} takes this deposit off, so this one cannot be marked erroneous. Credit invoice {number} first.",
   "@invoiceVoidDepositDeducted": {
-    "description": "marking a deposit invoice erroneous was refused; number is the final invoice that takes the deposit off",
+    "description": "marking a deposit invoice erroneous was refused; number is the final invoice that takes the deposit off, a reference",
     "placeholders": {
       "number": {
         "type": "String"

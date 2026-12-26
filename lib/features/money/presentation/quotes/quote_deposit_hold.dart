@@ -47,7 +47,7 @@ class QuoteDepositHold extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final invoices = ref.watch(invoicesProvider).settled;
+    final invoices = ref.watch(shownInvoicesProvider).settled;
     final invoice = invoices?.where((i) => i.id == deposit.invoiceId).firstOrNull;
     final mayIssue = ref.watch(myPermissionsProvider).contains(WorkspacePermission.issueInvoices);
     // Read here, so that the form can propose what is due and the way of paying used last when it opens.

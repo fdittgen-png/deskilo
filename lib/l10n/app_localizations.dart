@@ -19978,7 +19978,7 @@ abstract class AppLocalizations {
   /// **'The day of the payout cannot be in the future.'**
   String get creditRefusedDayFuture;
 
-  /// a credit note of a deposit invoice was refused; number is the final invoice that takes the deposit off
+  /// a credit note of a deposit invoice was refused; number is the final invoice that takes the deposit off, a reference
   ///
   /// In en, this message translates to:
   /// **'Invoice {number} takes this deposit off. Credit invoice {number} first, then this one.'**
@@ -22568,7 +22568,7 @@ abstract class AppLocalizations {
   /// **'Deploy to PROD…'**
   String get deploymentToProd;
 
-  /// as depositHoldUnpaid, while a recorded payment waits for a second person
+  /// as depositHoldUnpaid, while a recorded payment waits for a second person; number is the reference of the deposit invoice
   ///
   /// In en, this message translates to:
   /// **'A payment of the deposit invoice {number} waits for approval. The rest can be invoiced once it is approved.'**
@@ -22580,13 +22580,13 @@ abstract class AppLocalizations {
   /// **'Cancel the deposit invoice'**
   String get depositHoldCancel;
 
-  /// as depositHoldUnpaid, when it is not known how the payment stands now
+  /// as depositHoldUnpaid, when it is not known how the payment stands now; number is the reference of the deposit invoice
   ///
   /// In en, this message translates to:
   /// **'The deposit invoice {number} has to be paid before the rest is invoiced. Check the invoice again to see whether it is.'**
   String depositHoldCheckAgain(String number);
 
-  /// the deposit is higher than what is left to invoice; number is the deposit invoice
+  /// the deposit is higher than what is left to invoice; number is the deposit invoice, a reference
   ///
   /// In en, this message translates to:
   /// **'The deposit invoice {number} takes off more than there is to invoice: the rest would be below zero. Cancel the deposit invoice with a credit note, then invoice the whole.'**
@@ -44263,7 +44263,7 @@ abstract class AppLocalizations {
   /// **'Mark invoice {number} as erroneous? This cannot be undone.'**
   String invoiceVoidConfirm(String number);
 
-  /// marking a credit note erroneous was refused; number is the document that reckons with it
+  /// marking a credit note erroneous was refused; number is the document that reckons with it, a reference
   ///
   /// In en, this message translates to:
   /// **'{number} reckons with this credit note, so it cannot be marked erroneous.'**
@@ -44275,7 +44275,7 @@ abstract class AppLocalizations {
   /// **'This invoice has a credit note: its credit notes correct it, so it cannot also be marked erroneous.'**
   String get invoiceVoidCredited;
 
-  /// marking a deposit invoice erroneous was refused; number is the final invoice that takes the deposit off
+  /// marking a deposit invoice erroneous was refused; number is the final invoice that takes the deposit off, a reference
   ///
   /// In en, this message translates to:
   /// **'Invoice {number} takes this deposit off, so this one cannot be marked erroneous. Credit invoice {number} first.'**
