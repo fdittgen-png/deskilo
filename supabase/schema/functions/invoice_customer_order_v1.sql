@@ -55,6 +55,7 @@ begin
   end if;
   perform set_config('deskilo.order_invoicing', v_draft.id::text, true);
   v_prep := public.preview_standalone_invoice_v1(p_workspace_id, v_draft.id, v_draft.revision);
+  v_rev.frozen := jsonb_set(v_rev.frozen, '{totals}', public.document_totals_less_deposit(v_rev.frozen -> 'totals', v_prep #> '{preview,lines}'));
   perform set_config('deskilo.order_invoicing', '', true);
   v_digest := encode(sha256(convert_to(coalesce((v_prep -> 'preview')::text, ''), 'UTF8')), 'hex');
   if jsonb_array_length(v_prep -> 'missing') = 0

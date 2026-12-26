@@ -32,6 +32,9 @@ begin
                                                   and c.voided_at is null) then
     raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'not_creditable';
   end if;
+  if public.deposit_deducted_by(p_invoice_id) is not null then
+    raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'deposit_deducted:' || public.deposit_deducted_by(p_invoice_id);
+  end if;
   select coalesce(sum((l #>> '{commercial,amounts,gross_minor}')::bigint), 0) into v_total from jsonb_array_elements(v_inv.lines) l;
   -- each line whole, negated, naming the line it credits
   select jsonb_agg(l

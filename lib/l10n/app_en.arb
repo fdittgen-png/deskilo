@@ -61806,6 +61806,10 @@
       }
     }
   },
+  "refusalQuoteDepositCountry": "A deposit invoice on a quote is not available in the country of your business. Invoice the quote as a whole.",
+  "@refusalQuoteDepositCountry": {
+    "description": "Refusal DKQ18: a deposit was asked on an accepted quote, and no deposit invoice on a quote is known for the country of the business"
+  },
   "refusalReceiptLineTwice": "Line {line} is named twice in this delivery: enter it once.",
   "@refusalReceiptLineTwice": {
     "description": "#4973 refusal: one delivery names the same order line twice",

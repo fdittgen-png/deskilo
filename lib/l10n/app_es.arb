@@ -24467,6 +24467,10 @@
     "description": "#4534 privacy records: refusalPrivacyRecord"
   },
   "refusalQuantityDecimals": "Línea {line}: una cantidad tiene seis decimales como máximo.",
+  "refusalQuoteDepositCountry": "La factura de anticipo sobre un presupuesto no está disponible en el país de su empresa. Facture el presupuesto completo.",
+  "@refusalQuoteDepositCountry": {
+    "description": "Refusal DKQ18: a deposit was asked on an accepted quote, and no deposit invoice on a quote is known for the country of the business"
+  },
   "refusalReceiptLineTwice": "La línea {line} aparece dos veces en esta entrega: introdúzcala una sola vez.",
   "refusalReceiptQuantities": "Línea {line}: aceptados y rechazados juntos no superan lo que queda por recibir, y algo debe llegar.",
   "refusalReceiptRejectionReason": "Indique por qué se rechazan las mercancías de la línea {line}.",
