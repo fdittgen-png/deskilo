@@ -43366,6 +43366,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseOrderPrint => 'Drucken';
 
   @override
+  String get purchaseOrderProjectClosed =>
+      'Dieses Projekt ist abgeschlossen. Die Bestellung behält es, bis Sie ein anderes wählen.';
+
+  @override
+  String get purchaseOrderProjectHidden =>
+      'Diese Bestellung ist für ein Projekt, das Sie nicht öffnen können.';
+
+  @override
   String get purchaseOrderQuantityDecimals =>
       'Höchstens sechs Nachkommastellen';
 

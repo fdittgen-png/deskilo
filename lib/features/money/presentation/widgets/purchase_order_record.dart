@@ -42,6 +42,7 @@ import '../purchase_order_print.dart';
 import '../screens/money_view_data.dart';
 import 'linked_business_write.dart';
 import 'purchase_labels.dart';
+import 'purchase_order_project.dart';
 import 'purchase_order_receipt_actions.dart';
 import 'purchase_order_send_actions.dart';
 import 'purchase_order_sheet.dart';
@@ -322,6 +323,7 @@ class PurchaseOrderDetails extends ConsumerWidget {
             l10n.labelWithValue(l10n.purchaseOrderNote, order.note.trim()),
             key: ValueKey('purchase-order-note-${order.reference}'),
           ),
+        PurchaseOrderProjectLine(order: order, workspaceId: workspaceId),
         if (order.state == PurchaseOrderState.closed)
           Text(l10n.orderRestClosedBecause(order.closeReason), key: ValueKey('purchase-order-closed-${order.reference}')),
         const FormGap.small(),

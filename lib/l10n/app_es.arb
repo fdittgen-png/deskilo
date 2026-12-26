@@ -22583,6 +22583,8 @@
     }
   },
   "purchaseOrderPrint": "Imprimir",
+  "purchaseOrderProjectClosed": "Este proyecto está cerrado. El pedido lo conserva hasta que elija otro.",
+  "purchaseOrderProjectHidden": "Este pedido es para un proyecto que usted no puede abrir.",
   "purchaseOrderQuantityDecimals": "Seis decimales como máximo",
   "purchaseOrderQuantityInUnit": "{quantity} {unit}",
   "purchaseOrderReceive": "Registrar una entrega",

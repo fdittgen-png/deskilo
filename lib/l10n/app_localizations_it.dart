@@ -43301,6 +43301,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get purchaseOrderPrint => 'Stampa';
 
   @override
+  String get purchaseOrderProjectClosed =>
+      'Questo progetto è chiuso. L\'ordine lo mantiene finché Lei non ne sceglie un altro.';
+
+  @override
+  String get purchaseOrderProjectHidden =>
+      'Questo ordine è per un progetto che Lei non può aprire.';
+
+  @override
   String get purchaseOrderQuantityDecimals => 'Al massimo sei decimali';
 
   @override

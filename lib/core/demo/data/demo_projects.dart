@@ -39,6 +39,18 @@ const _Row _replayed = {'replayed': true};
 /// the fixture and not in it: the fixture knows no projects.
 final _booksOf = Expando<Map<String, _Book>>('demo projects');
 
+/// The book of the business [w] among [books], opened at its first use.
+_Book _bookOf(Map<String, _Book> books, String w) => books.putIfAbsent(
+  w,
+  () => w == demoFreelancerSpaceId ? _kesslerBook() : (projects: <_Row>[], entries: <_Row>[], asked: {}),
+);
+
+/// Whether the project [id] of the business [w] of [visit] is closed; null for a project the business does not have.
+bool? demoProjectClosed(DemoFixture visit, String w, String id) {
+  final row = _bookOf(_booksOf[visit] ??= {}, w).projects.where((p) => p['id'] == id).firstOrNull;
+  return row == null ? null : row['closed_on'] != null;
+}
+
 /// The Demo's projects door, in memory for the [visit], whichever person looks; without one, for this door alone. Its
 /// drafts go through Money's own [sales] and [purchases], as the server's do. [vatPercent] is the business's own rate,
 /// which the bill of a cost before VAT states. Only a [viewer] who manages purchases sees and changes a cost budget;
@@ -56,10 +68,7 @@ demoProjects(
   final books = visit == null ? <String, _Book>{} : _booksOf[visit] ??= {};
   return (w, op, data) async {
     final buys = viewer?.managesPurchases ?? true;
-    final book = books.putIfAbsent(
-      w,
-      () => w == demoFreelancerSpaceId ? _kesslerBook() : (projects: <_Row>[], entries: <_Row>[], asked: {}),
-    );
+    final book = _bookOf(books, w);
     if (op == 'list') {
       return _listed(book, sales, buys: buys);
     }

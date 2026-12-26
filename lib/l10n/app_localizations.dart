@@ -66247,6 +66247,18 @@ abstract class AppLocalizations {
   /// **'Print'**
   String get purchaseOrderPrint;
 
+  /// Under the project of a purchase order when that project was closed since.
+  ///
+  /// In en, this message translates to:
+  /// **'This project is closed. The order keeps it until you choose another one.'**
+  String get purchaseOrderProjectClosed;
+
+  /// On the page of a purchase order whose project the person may not read, instead of its link.
+  ///
+  /// In en, this message translates to:
+  /// **'This order is for a project you cannot open.'**
+  String get purchaseOrderProjectHidden;
+
   /// #4973 purchase order form: the error under a line's quantity typed with more than six decimals
   ///
   /// In en, this message translates to:

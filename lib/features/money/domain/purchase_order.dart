@@ -341,6 +341,7 @@ class PurchaseOrderDraft {
     this.expectedOn,
     this.note = '',
     this.recipientEmail = '',
+    this.project,
   });
 
   final String? orderId;
@@ -350,6 +351,9 @@ class PurchaseOrderDraft {
   final DateTime? expectedOn;
   final String note;
   final String recipientEmail;
+
+  /// The project the person chose, its id null for none; null where nothing is said of it: the order keeps its own.
+  final ({String? id})? project;
 
   /// What the lines come to before VAT, its VAT and both together: the
   /// summary beside the form, which the server recomputes on save.
@@ -390,6 +394,7 @@ class PurchaseOrderDraft {
     },
     'note': note.trim(),
     'recipient_email': recipientEmail.trim(),
+    if (project case (:final id)) 'project_id': id,
     'lines': [for (final l in lines) l.toJson()],
   };
 }

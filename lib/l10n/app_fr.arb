@@ -22583,6 +22583,8 @@
     }
   },
   "purchaseOrderPrint": "Imprimer",
+  "purchaseOrderProjectClosed": "Ce projet est clôturé. La commande le conserve tant que vous n’en choisissez pas un autre.",
+  "purchaseOrderProjectHidden": "Cette commande est pour un projet que vous ne pouvez pas ouvrir.",
   "purchaseOrderQuantityDecimals": "Six décimales au plus",
   "purchaseOrderQuantityInUnit": "{quantity} {unit}",
   "purchaseOrderReceive": "Enregistrer une réception",

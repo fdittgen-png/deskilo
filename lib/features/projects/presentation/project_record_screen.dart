@@ -41,7 +41,6 @@ import '../../../l10n/app_localizations.dart';
 import '../../money/presentation/screens/purchases_desk.dart' show purchaseDocPath;
 import '../../money/presentation/widgets/purchase_order_sheet.dart';
 import '../../workspace/domain/workspace_feature.dart';
-import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/project_actions.dart';
 import '../application/project_refusal.dart';
@@ -60,6 +59,7 @@ import 'project_editor.dart';
 import 'project_entry_card.dart' show confirmEntryRemoval;
 import 'project_figures.dart';
 import 'project_invoice_task.dart';
+import 'project_orders.dart';
 import 'project_overview_head.dart';
 import 'project_parts.dart';
 import 'project_people_shown.dart';
@@ -224,6 +224,13 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
     if (recordBesideList(context)) return openRecordFrom(context, address);
     await visitRecordOver(context, address);
     await _backFromInvoice(w);
+  }
+
+  /// Opens a new purchase order for [project] and reads the project again on the way back.
+  Future<void> _order(String w, Project project) async {
+    if (_busy) return;
+    await PurchaseOrderSheet(context, ref).open(workspaceId: w, projectId: project.id);
+    if (mounted && _space == w) await savedTo(ref, const ['project_entries', 'purchase_orders']);
   }
 
   /// Reads the project of workspace [w] again when the person comes back from an invoice opened here: it may be issued,
@@ -461,11 +468,6 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
     final scope = ProjectEditorScope(book: book, active: project.id);
     void add(ProjectKind kind, {ProjectEntry? event}) => _edit(w, kind, scope, project, event: event);
     final features = ref.watch(enabledFeaturesSyncProvider);
-    // who may order from the menu of new records may order from here
-    final orders =
-        features.contains(WorkspaceFeature.purchases) &&
-        features.contains(WorkspaceFeature.purchaseOrders) &&
-        ref.watch(myPermissionsProvider).contains(WorkspacePermission.managePurchases);
     return ProjectPageActions(
       add: add,
       invoice: () => book.knowsStates ? _choose(w, book, project, contacts) : _invoice(w, project),
@@ -474,6 +476,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
           : null,
       edit: current && !_busy ? () => _edit(w, ProjectKind.project, scope, project, change: true) : null,
       openWork: () => _tabs.animateTo(ProjectTab.work.index),
+      order: mayOrderForProject(ref, project) ? () => _order(w, project) : null,
       entry: ProjectEntryActions(
         logTime: project.closed ? null : (e) => add(ProjectKind.time, event: e),
         bill: project.closed ? null : (e) => _bill(w, e),
@@ -488,7 +491,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
         setBillable: project.closed
             ? null
             : (e, {required billable}) => _onEvent(w, 'billable', (acts) => acts.setBillable(w, e, billable: billable)),
-        order: orders ? (e) => PurchaseOrderSheet(context, ref).open(workspaceId: w, supplierId: e.supplier) : null,
+        order: mayOrderFromProject(ref) ? (e) => PurchaseOrderSheet(context, ref).open(workspaceId: w, supplierId: e.supplier) : null,
       ),
     );
   }

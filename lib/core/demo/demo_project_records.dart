@@ -7,6 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import '../../features/workspace/domain/workspace_feature.dart';
 import 'data/demo_orders_domain.dart' show CustomerOrder;
 import 'data/demo_project_documents.dart';
+import 'data/demo_projects.dart' show demoProjectClosed;
+import 'data/purchase_order_repository.dart';
 import 'demo_fixture.dart';
 import 'demo_space_orders.dart';
 import 'demo_space_pick.dart';
@@ -41,4 +43,13 @@ Future<DemoProjectRecords> demoProjectRecords(DemoFixture fixture, Ref ref, Stri
     billOrders: stores.orders.billOrders,
     namesOrders: billed && on.contains(WorkspaceFeature.purchaseOrders),
   );
+}
+
+/// Lets [orders] name the projects of the book of [fixture], for the person who looks through [ref] and may read it.
+FakePurchaseOrderRepository demoNameProjects(DemoFixture fixture, Ref ref, FakePurchaseOrderRepository orders) {
+  final viewer = DemoViewer.of(ref);
+  final bookOn = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.standaloneInvoicing);
+  return orders
+    ..projectClosed = ((workspace, id) => demoProjectClosed(fixture, workspace, id))
+    ..readsProjects = () => bookOn && viewer.permissions.contains(WorkspacePermission.issueInvoices);
 }

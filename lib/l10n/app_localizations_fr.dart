@@ -43419,6 +43419,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get purchaseOrderPrint => 'Imprimer';
 
   @override
+  String get purchaseOrderProjectClosed =>
+      'Ce projet est clôturé. La commande le conserve tant que vous n’en choisissez pas un autre.';
+
+  @override
+  String get purchaseOrderProjectHidden =>
+      'Cette commande est pour un projet que vous ne pouvez pas ouvrir.';
+
+  @override
   String get purchaseOrderQuantityDecimals => 'Six décimales au plus';
 
   @override
