@@ -770,6 +770,18 @@ abstract class AppLocalizations {
   /// **'Credit on account'**
   String get accountCredit;
 
+  /// The state of a credit note in a person's own activity: it was issued
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note issued'**
+  String get accountCreditNoteIssued;
+
+  /// The state of a credit note in a person's own activity: it was voided
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note voided'**
+  String get accountCreditNoteVoided;
+
   /// Account card hint shown when credit and open invoices coexist (#512)
   ///
   /// In en, this message translates to:

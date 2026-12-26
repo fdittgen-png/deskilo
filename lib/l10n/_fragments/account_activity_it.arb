@@ -6,6 +6,8 @@
   "accountPaymentAwaitingMatch": "Ricevuto, in attesa di abbinamento",
   "accountInvoiceVoided": "Fattura annullata",
   "accountInvoiceRegrouped": "Incluso in una fattura di conguaglio",
+  "accountCreditNoteVoided": "Nota di credito annullata",
+  "accountCreditNoteIssued": "Nota di credito emessa",
   "accountInvoiceIssued": "Fattura emessa",
   "accountUsageCorrected": "Consumo fatturabile corretto",
   "accountUsageMinutes": "{minutes, plural, one{{minutes} minuto} other{{minutes} minuti}}",

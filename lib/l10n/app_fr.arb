@@ -197,6 +197,8 @@
   "@accountCredit": {
     "description": "Account card: unconsumed credit spendable on open invoices"
   },
+  "accountCreditNoteIssued": "Avoir émis",
+  "accountCreditNoteVoided": "Avoir annulé",
   "accountImputationHint": "Votre avoir peut solder les factures ouvertes — l'espace l'impute lors du rapprochement des paiements.",
   "@accountImputationHint": {
     "description": "Account card hint shown when credit and open invoices coexist (#512)"

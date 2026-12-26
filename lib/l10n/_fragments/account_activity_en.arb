@@ -27,6 +27,14 @@
   "@accountInvoiceRegrouped": {
     "description": "Shown as a text in account activity screen (money), and 1 other place."
   },
+  "accountCreditNoteVoided": "Credit note voided",
+  "@accountCreditNoteVoided": {
+    "description": "The state of a credit note in a person's own activity: it was voided"
+  },
+  "accountCreditNoteIssued": "Credit note issued",
+  "@accountCreditNoteIssued": {
+    "description": "The state of a credit note in a person's own activity: it was issued"
+  },
   "accountInvoiceIssued": "Invoice issued",
   "@accountInvoiceIssued": {
     "description": "Shown as a text in account activity screen (money)."

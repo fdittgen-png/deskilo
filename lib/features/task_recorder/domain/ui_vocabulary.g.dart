@@ -11196,6 +11196,8 @@ const Set<String> uiLabelKeys = {
   'accountCardTitle',
   'accountCardTitleTheirs',
   'accountCredit',
+  'accountCreditNoteIssued',
+  'accountCreditNoteVoided',
   'accountImputationHint',
   'accountImputationHintTheirs',
   'accountInvoiceIssued',

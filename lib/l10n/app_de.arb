@@ -197,6 +197,8 @@
   "@accountCredit": {
     "description": "Account card: unconsumed credit spendable on open invoices"
   },
+  "accountCreditNoteIssued": "Gutschrift ausgestellt",
+  "accountCreditNoteVoided": "Gutschrift storniert",
   "accountImputationHint": "Ihr Guthaben kann offene Rechnungen begleichen — der Space rechnet es beim Zuordnen der Zahlungen an.",
   "@accountImputationHint": {
     "description": "Account card hint shown when credit and open invoices coexist (#512)"

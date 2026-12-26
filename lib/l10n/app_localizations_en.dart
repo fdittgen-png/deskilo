@@ -394,6 +394,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountCredit => 'Credit on account';
 
   @override
+  String get accountCreditNoteIssued => 'Credit note issued';
+
+  @override
+  String get accountCreditNoteVoided => 'Credit note voided';
+
+  @override
   String get accountImputationHint =>
       'Your credit can settle open invoices — the workspace applies it when matching payments.';
 

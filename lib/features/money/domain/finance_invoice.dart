@@ -95,6 +95,7 @@ class FinanceInvoice {
     this.billingOnly = false,
     this.paymentReference,
     this.billedAs,
+    this.creditsInvoice = false,
   });
 
   final String id, workspaceId, workspaceName, number, currency;
@@ -136,6 +137,7 @@ class FinanceInvoice {
     billingOnly: billingOnly,
     paymentReference: paymentReference,
     billedAs: billedAs,
+    creditsInvoice: creditsInvoice,
   );
 
   /// #4164 B2 (0911) — the financial subject this invoice is owed by: the
@@ -246,9 +248,14 @@ class FinanceInvoice {
   /// counted as paid; a host without the figures says it by the state.
   bool get toPay => stillDueCents == null ? state.toPay : state.owed && stillDueCents! > 0;
 
-  /// A credit note gives money back: its face value is negative, the same
-  /// rule the workspace's own documents follow (`Invoice.isCreditNote`).
-  bool get isCreditNote => totalCents < 0;
+  /// Whether it names an invoice it credits (1414), which tells a credit
+  /// note of zero from an invoice of zero. False from a host that does not
+  /// answer it: then the amount alone decides.
+  final bool creditsInvoice;
+
+  /// Whether it is a credit note, by the one rule the documents of a
+  /// business follow too (`Invoice.isCreditNote`).
+  bool get isCreditNote => isCreditNoteTotal(totalCents, creditsInvoice: creditsInvoice);
 
   factory FinanceInvoice.fromJson(Map<String, dynamic> j) {
     final r = JsonReader(j, context: 'finance_invoice');
@@ -284,6 +291,7 @@ class FinanceInvoice {
       billingOnly: r.stringOrNull('access') == 'billing_grant',
       paymentReference: r.stringOrNull('payment_reference'),
       billedAs: r.stringOrNull('billed_as'),
+      creditsInvoice: r.boolOr('credits_invoice', fallback: false),
     );
   }
 }

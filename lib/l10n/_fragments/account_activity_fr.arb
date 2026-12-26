@@ -6,6 +6,8 @@
   "accountPaymentAwaitingMatch": "Reçu, en attente de rapprochement",
   "accountInvoiceVoided": "Facture annulée",
   "accountInvoiceRegrouped": "Inclus dans une facture de regroupement",
+  "accountCreditNoteVoided": "Avoir annulé",
+  "accountCreditNoteIssued": "Avoir émis",
   "accountInvoiceIssued": "Facture émise",
   "accountUsageCorrected": "Consommation facturable corrigée",
   "accountUsageMinutes": "{minutes, plural, one{{minutes} minute} other{{minutes} minutes}}",
