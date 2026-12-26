@@ -71,9 +71,7 @@ const Map<String, String> _asksForBoth = {
   'sell_credit': 'half-days already bought stay on the account while places are not booked',
   'session_room_hire_on':
       'the price a teacher pays for a room is agreed without an invoice, only its billing needs one',
-  'site_rental_book_v1': 'the prices of a rental are kept without customers on file, only the booking needs one',
-  'space_rental_book_v1': 'the prices of a rental are kept without customers on file, only the booking needs one',
-  'space_rental_gate': 'the prices of a rental are kept without customers on file, only the booking needs one',
+  'space_rental_gate': 'the bookings and prices of rentals are kept while the pages of money are off, only a new one is refused',
 };
 
 final _comment = RegExp(r'--[^\n]*');
