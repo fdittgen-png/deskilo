@@ -7,18 +7,19 @@ CREATE OR REPLACE FUNCTION public.period_check_receivables(p_workspace_id uuid, 
  SET search_path TO 'public'
 AS $function$
 declare
-  v_unassigned boolean := public.period_check_takes_unassigned(p_workspace_id, p_issuer_site_id);
-begin
-  return (with customers as (
+  -- everybody who was billed, or whose money was received, before p_b; read first, so that their statements are one reading
+  v_customers uuid[] := array(
     select i.member_id from public.invoices i where i.workspace_id = p_workspace_id and i.issued_at < p_b
     union
-    select le.member_id from public.ledger_entries le where le.workspace_id = p_workspace_id and le.kind = 'credit' and le.created_at < p_b
-  ), rows as (
-    select c.member_id, x.currency, x.kind, x.item_id, 'opening' as what, case x.kind when 'credit' then -x.amount_cents else x.amount_cents end as cents
-      from customers c cross join lateral public.customer_statement_items(p_workspace_id, c.member_id, p_a) x
+    select le.member_id from public.ledger_entries le where le.workspace_id = p_workspace_id and le.kind = 'credit' and le.created_at < p_b);
+  v_unassigned boolean := public.period_check_takes_unassigned(p_workspace_id, p_issuer_site_id);
+begin
+  return (with rows as (
+    select x.member_id, x.currency, x.kind, x.item_id, 'opening' as what, case x.kind when 'credit' then -x.amount_cents else x.amount_cents end as cents
+      from public.customer_statement_items_of(p_workspace_id, v_customers, p_a) x
     union all
-    select c.member_id, x.currency, x.kind, x.item_id, 'closing', case x.kind when 'credit' then -x.amount_cents else x.amount_cents end
-      from customers c cross join lateral public.customer_statement_items(p_workspace_id, c.member_id, p_b) x
+    select x.member_id, x.currency, x.kind, x.item_id, 'closing', case x.kind when 'credit' then -x.amount_cents else x.amount_cents end
+      from public.customer_statement_items_of(p_workspace_id, v_customers, p_b) x
     union all
     select m.member_id, m.currency, m.kind, m.item_id, m.what, m.amount_cents from public.period_check_moves(p_workspace_id, p_a, p_b) m
   ), r as materialized (
