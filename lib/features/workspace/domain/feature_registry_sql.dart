@@ -140,7 +140,10 @@ String? featureRegistryRowsSql(Map<String, FeatureRegistryEntry> stored) {
   final rows = <String>[];
   for (final MapEntry(:key, :value) in expected.entries) {
     if (stored.containsKey(key) && jsonEncode(stored[key]) == jsonEncode(value)) continue;
-    final parent = value['parent'] == null ? 'null' : "'${value['parent']}'";
+    final parent = switch (value['parent']) {
+      null => 'null',
+      final key => "'$key'",
+    };
     rows.add(
       "('$key', $parent, ${value['default']}, ${value['core']}, "
       '${_arraySql(value['countries'])}, ${_arraySql(value['also_needs'])})',

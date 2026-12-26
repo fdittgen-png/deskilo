@@ -6,6 +6,7 @@
 -- in the app. A business that works with such a function today loses nothing: a need nobody ever chose is switched on, and a
 -- need the owner switched off stays off with a mark beside the switches, until the owner has answered.
 
+-- audience: all row readers
 alter table public.feature_registry_entries add column also_needs text[];
 -- null or named: an empty list would read as "asked and nothing found"; a function that needs itself is never on
 alter table public.feature_registry_entries add constraint feature_registry_entries_also_needs
@@ -34,7 +35,7 @@ begin
     from public.feature_registry_entries e cross join lateral unnest(e.also_needs) n(key)
    where not exists (select 1 from public.feature_registry_entries k where k.feature_key = n.key);
   if v_found is not null then
-    raise exception 'needs that are no function of the registry: %', v_found;
+    raise exception 'needs that are no function of the registry: %', v_found using errcode = 'XX000';
   end if;
   with recursive edge(low, high) as (
     select e.feature_key, n.key
@@ -47,11 +48,12 @@ begin
   )
   select string_agg(low, ', ') into v_found from above where low = high;
   if v_found is not null then
-    raise exception 'functions that wait for themselves: %', v_found;
+    raise exception 'functions that wait for themselves: %', v_found using errcode = 'XX000';
   end if;
 end $check$;
 
 -- The registry as the app's tests and the setup read it, now with the needs of a function that has some.
+-- restates 0949
 create or replace function public.feature_registry()
 returns jsonb language sql stable set search_path to 'public' as $$
   select coalesce(jsonb_object_agg(e.feature_key,
@@ -61,11 +63,14 @@ returns jsonb language sql stable set search_path to 'public' as $$
          '{}'::jsonb)
     from public.feature_registry_entries e
 $$;
+revoke execute on function public.feature_registry() from public, anon;
+grant execute on function public.feature_registry() to authenticated;
 
 -- Whether a function is on under these switches: its own, its parent's and each need's, and the same for each of those up to
 -- the roots. Rights are checked through this for every row a person reads, so it walks up one row at a time and looks at the
 -- needs only where there are some. The mark (feature_flags_without_marks) leaves out the needs of its one function, never its
 -- parent. A circle is refused: over parents by the length of the one way up, over a need by the number of steps in all.
+-- restates 1277
 create or replace function public.feature_effective_in(p_flags jsonb, p_key text)
 returns boolean language plpgsql stable set search_path to 'public' as $$
 declare
@@ -114,6 +119,8 @@ begin
   return true;
 end;
 $$;
+revoke execute on function public.feature_effective_in(jsonb, text) from public, anon;
+grant execute on function public.feature_effective_in(jsonb, text) to authenticated;
 
 -- The switches without the marks. "sessionPassesWithoutNeeds" says of one business that passes go on working although a
 -- function they need is off, because the owner switched that one off before the need was known and has not answered yet. It is
@@ -128,6 +135,7 @@ revoke execute on function public.feature_flags_without_marks(jsonb) from public
 grant execute on function public.feature_flags_without_marks(jsonb) to authenticated, service_role;
 
 -- Every switch of the registry with its value of today, for a file or a saved configuration: without the marks.
+-- restates 1277
 create or replace function public.resolved_feature_flags(p_flags jsonb)
 returns jsonb language sql stable set search_path to 'public' as $$
   with registry as materialized (select public.feature_registry() as features)
@@ -140,38 +148,33 @@ returns jsonb language sql stable set search_path to 'public' as $$
                          and jsonb_typeof(e.value) = 'boolean'), '{}'::jsonb)
     from registry r cross join lateral jsonb_each(r.features) f;
 $$;
+revoke execute on function public.resolved_feature_flags(jsonb) from public, anon;
+grant execute on function public.resolved_feature_flags(jsonb) to authenticated;
 
--- The switches a file or a saved configuration brings, checked, with a value for every function: a mark in it is left out.
-create or replace function public.imported_feature_flags(p_flags jsonb)
-returns jsonb language plpgsql stable set search_path to 'public' as $$
-declare
-  v_registry jsonb := public.feature_registry();
-  v_out jsonb := '{}'::jsonb;
-  v_key text;
-  v_value jsonb;
+-- The definition p_def with the one place that matches p_pattern written as p_new; null unless there is exactly one.
+-- Installations hold older functions with other line breaks and comments than these files, so a place is named by the
+-- words of its code.
+create or replace function pg_temp.place_replace(p_def text, p_pattern text, p_new text)
+returns text language plpgsql as $f$
 begin
-  if p_flags is null or jsonb_typeof(p_flags) <> 'object' then
-    raise exception 'feature flags must be an object';
-  end if;
-  for v_key, v_value in select * from jsonb_each(public.feature_flags_without_marks(p_flags)) loop
-    if v_key !~ '^[A-Za-z][A-Za-z0-9]{0,63}$' then
-      raise exception 'invalid feature key %', v_key;
-    end if;
-    if jsonb_typeof(v_value) <> 'boolean' then
-      raise exception 'feature % must be true or false', v_key;
-    end if;
-    v_out := v_out || jsonb_build_object(v_key, v_value);
-  end loop;
-  for v_key in select jsonb_object_keys(v_registry) loop
-    if not v_out ? v_key then
-      v_out := v_out || jsonb_build_object(v_key,
-        coalesce((v_registry -> v_key ->> 'core')::boolean, false)
-          and coalesce((v_registry -> v_key ->> 'default')::boolean, false));
-    end if;
-  end loop;
-  return v_out;
+  if (select count(*) from regexp_matches(p_def, p_pattern, 'gi')) is distinct from 1 then return null; end if;
+  return regexp_replace(p_def, p_pattern, p_new, 'i');
 end;
-$$;
+$f$;
+revoke execute on function pg_temp.place_replace(text, text, text) from public, anon;
+
+-- imported_feature_flags: a mark in the switches a file or a saved configuration brings is left out.
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.imported_feature_flags(jsonb)'::regprocedure),
+    'jsonb_each\s*\(\s*p_flags\s*\)', 'jsonb_each(public.feature_flags_without_marks(p_flags))');
+  if v_def is null then
+    raise exception 'imported_feature_flags does not read the switches where this file expects it' using errcode = 'XX000';
+  end if;
+  execute v_def;
+end $patch$;
 
 -- Keeps the marks of a business through every way its switches are written, so that no way needs to know them: a mark that
 -- comes in is dropped, one that was there stays while it is unanswered. Answered means: the function is switched off, or
