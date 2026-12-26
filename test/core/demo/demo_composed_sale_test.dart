@@ -8,22 +8,36 @@ import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_item_compositions.dart';
 import 'package:deskilo/core/demo/data/demo_item_groups.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
+import 'package:deskilo/core/demo/data/demo_stock_expiry.dart';
+import 'package:deskilo/core/demo/data/demo_stock_ids.dart';
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
+import 'package:deskilo/core/demo/data/demo_stock_operations.dart';
+import 'package:deskilo/core/demo/data/demo_stock_receiving_commands.dart';
+import 'package:deskilo/core/demo/data/demo_stock_tags.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/core/demo/data/demo_till_lots.dart';
 import 'package:deskilo/core/demo/data/demo_unit_conversions.dart';
+import 'package:deskilo/core/demo/data/money/demo_delivery_store.dart';
+import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
+import 'package:deskilo/core/demo/data/supplier_repository.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/trace/named_component.dart';
 import 'package:deskilo/features/money/domain/counter_book.dart';
 import 'package:deskilo/features/money/domain/counter_till.dart';
+import 'package:deskilo/features/money/domain/delivery_facts.dart';
+import 'package:deskilo/features/money/domain/delivery_picks.dart';
+import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/presentation/till_keys.dart';
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
 import 'package:deskilo/features/stock/domain/item_composition.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_operations.dart';
+import 'package:deskilo/features/stock/domain/stock_receiving.dart';
+import 'package:deskilo/features/stock/domain/stock_reversal_book.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show SupplierDraft;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -162,8 +176,61 @@ void main() {
     expect(() => core.transferInSite([line(_set)]), _notStocked);
     expect(() => core.load('demo-place-branch', [line(_set)]), _notStocked);
     expect(() => core.takeOut(StockTakeOutReason.consumption, [line(_set)]), _notStocked);
+    expect(
+      () => StockReversalBook(core).recordCount(
+          (countId: 'n', itemId: _set, locationId: _main, observed: '1', requestId: 'n', variantId: null, lotId: null, reason: 'counted', reasonCode: null), author: 'owner'),
+      _notStocked,
+    );
     core.transferInSite([line(_mugs)]);
     expect(shop.held(_mugs), '35');
+  });
+
+  test('the opening stock and a delivery taken in refuse the set', () async {
+    final shop = _Shop();
+    final operations = DemoStockOperations(shop.ledger, config: shop.config, tags: DemoStockTags(), mayOpen: () => true);
+    await expectLater(
+      operations.openStock(demoFirstSpaceId, [const StockOpeningLine(itemId: _set, quantity: '1', toLocationId: _main)], 'open',
+          openingPlaceId: DemoStockPlace.opening),
+      _notStocked,
+    );
+    final suppliers = FakeSupplierRepository();
+    final sup = await suppliers.save(demoFirstSpaceId, const SupplierDraft(name: 'Alpha'));
+    final repo = FakePurchaseOrderRepository(suppliers: () => suppliers.suppliers, services: () => const [], now: () => shop.today);
+    final order = await repo.save(demoFirstSpaceId, 'seed', PurchaseOrderDraft(supplierId: sup, lines: const [
+      PurchaseOrderLineDraft(serviceId: _mugs, description: 'Mugs', quantity: 1, unit: 'piece', unitPriceCents: 300),
+      PurchaseOrderLineDraft(serviceId: _set, description: 'Coffee set', quantity: 1, unit: 'piece', unitPriceCents: 300),
+    ]));
+    final sent = await repo.markSent(demoFirstSpaceId, order.id, order.revision, 'sent');
+    final mugs = shop.held(_mugs);
+    await expectLater(
+      DemoStockReceivingCommands(demoFirstSpaceId, repo, shop.config, shop.ledger).recordAndPutAway(
+        demoFirstSpaceId,
+        DeliveryDraft(orderId: order.id, orderRevision: sent.revision, receivedOn: '2026-11-01',
+            lines: const [(lineNo: 1, quantity: '1'), (lineNo: 2, quantity: '1')]),
+        const [
+          PutAwayAllocation(lineNo: 1, quantity: '1', locationId: _main),
+          PutAwayAllocation(lineNo: 2, quantity: '1', locationId: _main),
+        ],
+        'take-in',
+      ),
+      _notStocked,
+    );
+    expect(shop.held(_mugs), mugs, reason: 'both lines or neither');
+  });
+
+  test('a delivery takes the components from its place, and says the set was handed over', () async {
+    final shop = _Shop();
+    final tags = DemoStockTags();
+    final store = DemoDeliveryStore(shop.ledger, tags, DemoStockExpiry(() => shop.today, tags), (_) async => null);
+    final mugs = shop.held(_mugs);
+    const lines = [(lineId: 'l1', itemId: _set, unit: 'piece', variantId: null, named: <String>[])];
+    Future<Map<String, List<DeliveredGoods>>> take(String quantity) => store.take('d-$quantity', lines, {'l1': _q(quantity)},
+        extras: const DeliveryExtras(), today: shop.today, causes: {'goods_delivery': 'd-$quantity'});
+    await expectLater(take('20'), throwsA(isA<PostgrestException>().having(namedComponentOf, 'component', shop.ledger.nameOf(_mugs))));
+    expect(shop.held(_mugs), mugs);
+    final left = await take('2');
+    expect([for (final g in left['l1']!) (g.quantity.text, g.unit)], [('2', 'piece')]);
+    expect(shop.held(_mugs), (_q(mugs) - _q('4')).text);
   });
 
   test('a plain item sells and comes back as before', () async {
