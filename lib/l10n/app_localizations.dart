@@ -90572,6 +90572,36 @@ abstract class AppLocalizations {
   /// **'Because your goal is {milestone}.'**
   String setupGoalBecause(String milestone);
 
+  /// Setup: the first appointment can be taken now.
+  ///
+  /// In en, this message translates to:
+  /// **'You can take your first appointment.'**
+  String get setupGoalCanAppointment;
+
+  /// Setup: the first booking of a class can be taken now.
+  ///
+  /// In en, this message translates to:
+  /// **'You can take your first class booking.'**
+  String get setupGoalCanClass;
+
+  /// Setup: the first membership fee can be charged now.
+  ///
+  /// In en, this message translates to:
+  /// **'You can charge your first membership fee.'**
+  String get setupGoalCanFee;
+
+  /// Setup: the first invoice can be written now.
+  ///
+  /// In en, this message translates to:
+  /// **'You can write your first invoice.'**
+  String get setupGoalCanInvoice;
+
+  /// Setup: the first booking of a place can be taken now.
+  ///
+  /// In en, this message translates to:
+  /// **'You can take your first booking.'**
+  String get setupGoalCanPlace;
+
   /// #3076 — opens the screen where the space's levels, and so its goal, are chosen.
   ///
   /// In en, this message translates to:
@@ -90601,6 +90631,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Everything is ready'**
   String get setupGoalReady;
+
+  /// Setup: whether the first booking or invoice is possible is not known. Beside it stands Try again.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not be checked'**
+  String get setupGoalUnchecked;
 
   /// #2875 setup grow steps: setupGrowBooksAccrual
   ///
@@ -91165,6 +91201,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The kiosk could not be set up. Try again.'**
   String get setupKioskSaveFailed;
+
+  /// Setup: what is missing before the first booking of a class.
+  ///
+  /// In en, this message translates to:
+  /// **'No coming class can be booked yet.'**
+  String get setupLacksClass;
+
+  /// Setup: what is missing before the first invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no customer yet.'**
+  String get setupLacksCustomer;
+
+  /// Setup: what is missing before the first membership fee.
+  ///
+  /// In en, this message translates to:
+  /// **'No membership has a fee yet.'**
+  String get setupLacksFee;
+
+  /// Setup: what is missing before the first appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'No free time can be booked.'**
+  String get setupLacksFreeTime;
+
+  /// Setup: what is missing before the first appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has working hours yet.'**
+  String get setupLacksHours;
+
+  /// Setup: what is missing before the first invoice: the seller's address or company number.
+  ///
+  /// In en, this message translates to:
+  /// **'Your address or your number is missing.'**
+  String get setupLacksIdentity;
+
+  /// Setup: what is missing before the first booking of a place.
+  ///
+  /// In en, this message translates to:
+  /// **'No open day can be booked.'**
+  String get setupLacksOpenDay;
+
+  /// Setup: what is missing before the first membership fee.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has a membership with a fee yet.'**
+  String get setupLacksPayingMember;
+
+  /// Setup: what is missing before the first booking of a place.
+  ///
+  /// In en, this message translates to:
+  /// **'No place can be booked.'**
+  String get setupLacksPlace;
+
+  /// Setup: what is missing before the first booking of a class.
+  ///
+  /// In en, this message translates to:
+  /// **'Every class is full.'**
+  String get setupLacksPlaceInClass;
+
+  /// Setup: what is missing before the first booking of a place.
+  ///
+  /// In en, this message translates to:
+  /// **'A price is missing.'**
+  String get setupLacksPrice;
+
+  /// Setup: what is missing before the first booking of a class or an appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'A room is missing.'**
+  String get setupLacksRoom;
+
+  /// Setup: what is missing before the first appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'No service is offered as an appointment.'**
+  String get setupLacksService;
+
+  /// Setup: what is missing before the first booking of a class.
+  ///
+  /// In en, this message translates to:
+  /// **'The next class has no teacher.'**
+  String get setupLacksTeacher;
+
+  /// Setup: what is missing before the first invoice: whether the business charges VAT is not answered.
+  ///
+  /// In en, this message translates to:
+  /// **'The question about VAT is open.'**
+  String get setupLacksVat;
+
+  /// Setup: what is missing before the first appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody offers this service yet.'**
+  String get setupLacksWhoOffers;
 
   /// #2876 setup launch: setupLaunchAnswers
   ///

@@ -646,7 +646,9 @@ Le guide de mise en place mène votre entreprise à son premier objectif : la pr
 3. La prochaine étape figure sur une carte. Touchez **Continuer**, remplissez la page et enregistrez.
 4. Quand la carte affiche **Valeurs habituelles**, l’application a choisi ce que prennent la plupart des entreprises de votre genre. Touchez **Garder** pour accepter, ou **Modifier** pour indiquer les vôtres.
 5. Faites l’autre étape de l’objectif. La ligne dit maintenant « 1 sur 2 fait ».
-6. Quand la carte affiche **Tout est prêt**, touchez son bouton : il ouvre une nouvelle facture, le calendrier, le plan ou les cotisations.
+6. Quand la carte affiche **Vous pouvez prendre votre première réservation.** ou la même chose pour votre facture ou votre cotisation, touchez son bouton : il ouvre une nouvelle facture, le calendrier, le plan ou les cotisations.
+
+Le guide dit aussi si cette première réservation ou facture est vraiment possible. Une phrase comme **Vous pouvez prendre votre première réservation.** signifie que DesKilo vient de le vérifier. Sinon, le guide nomme la seule chose qui manque, par exemple **Tous les cours sont complets.**, avec le bouton vers la page où vous y remédiez. **Impossible de vérifier** signifie que personne ne le sait pour le moment ; ce n’est donc pas un oui : touchez **Réessayer**. La même phrase se trouve dans l’aperçu et sous **Vérifier et ouvrir**.
 
 *Le premier objectif de chaque genre d’activité*
 

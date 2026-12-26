@@ -124,6 +124,10 @@
    "class": "operational",
    "purpose": "a reference, state, time, count or authorised amount the tool needs (#1644)"
   },
+  "can": {
+   "class": "operational",
+   "purpose": "whether the first goal can be done now: ready, missing with the piece and its step, or unknown; null once it has happened: configuration the person reads, never a secret"
+  },
   "can_respond": {
    "class": "operational",
    "purpose": "a reference, state, time, count or authorised amount the tool needs (#1644)"
@@ -427,6 +431,10 @@
   "mine": {
    "class": "operational",
    "purpose": "a reference, state, time, count or authorised amount the tool needs (#1644)"
+  },
+  "missing": {
+   "class": "operational",
+   "purpose": "a setup step, milestone, process, level or feature key and its state: configuration the person reads, never a secret"
   },
   "morning": {
    "class": "operational",
@@ -3072,6 +3080,8 @@
     "first_goal",
     "goal",
     "done",
+    "can",
+    "missing",
     "next_milestone",
     "next_step",
     "levels",

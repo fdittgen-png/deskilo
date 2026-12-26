@@ -13,6 +13,39 @@ String setupGoalTitle(AppLocalizations l10n, SetupGoal goal) => switch (goal) {
   SetupGoal.membershipFee => l10n.setupFirstGoalFee,
 };
 
+/// Whether [goal] can be done, in one sentence: that it can, the one piece that is missing, or that nobody could check.
+String setupGoalAnswerWords(AppLocalizations l10n, SetupGoal goal, SetupGoalAnswer answer) => switch (answer) {
+  SetupGoalCan() => switch (goal) {
+    SetupGoal.invoice => l10n.setupGoalCanInvoice,
+    SetupGoal.classBooking => l10n.setupGoalCanClass,
+    SetupGoal.appointment => l10n.setupGoalCanAppointment,
+    SetupGoal.placeBooking => l10n.setupGoalCanPlace,
+    SetupGoal.membershipFee => l10n.setupGoalCanFee,
+  },
+  SetupGoalLacks(:final piece) => _missingPiece(l10n, piece),
+  SetupGoalUnchecked() => l10n.setupGoalUnchecked,
+};
+
+/// What is missing when [piece] is, as the owner would say it.
+String _missingPiece(AppLocalizations l10n, SetupGoalPiece piece) => switch (piece) {
+  SetupGoalPiece.noClass => l10n.setupLacksClass,
+  SetupGoalPiece.classFull => l10n.setupLacksPlaceInClass,
+  SetupGoalPiece.noTeacher => l10n.setupLacksTeacher,
+  SetupGoalPiece.noRoom => l10n.setupLacksRoom,
+  SetupGoalPiece.noService => l10n.setupLacksService,
+  SetupGoalPiece.nobodyOffers => l10n.setupLacksWhoOffers,
+  SetupGoalPiece.noHours => l10n.setupLacksHours,
+  SetupGoalPiece.nothingFree => l10n.setupLacksFreeTime,
+  SetupGoalPiece.noPlace => l10n.setupLacksPlace,
+  SetupGoalPiece.noOpenDay => l10n.setupLacksOpenDay,
+  SetupGoalPiece.noPrice => l10n.setupLacksPrice,
+  SetupGoalPiece.noFee => l10n.setupLacksFee,
+  SetupGoalPiece.nobodyOnFee => l10n.setupLacksPayingMember,
+  SetupGoalPiece.noIdentity => l10n.setupLacksIdentity,
+  SetupGoalPiece.noVat => l10n.setupLacksVat,
+  SetupGoalPiece.noCustomer => l10n.setupLacksCustomer,
+};
+
 /// How far a business is from [goal], and its [next] step; without one, that all is ready for the goal itself.
 String setupGoalProgressLine(AppLocalizations l10n, SetupFirstGoal goal, SetupStepStatus? next) => next == null
     ? l10n.setupGoalReady
