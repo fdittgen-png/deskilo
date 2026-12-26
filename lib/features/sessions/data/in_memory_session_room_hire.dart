@@ -62,6 +62,7 @@ class InMemorySessionRoomHire implements SessionRoomReservationPort, SessionRoom
     required this._now,
     this._issue,
     this._bills,
+    this.employed,
   });
 
   final InMemorySessionRoomReservations reservations;
@@ -83,6 +84,10 @@ class InMemorySessionRoomHire implements SessionRoomReservationPort, SessionRoom
 
   /// Whether the caller issues the business's invoices; nobody does when not given.
   final bool Function(String workspaceId)? _bills;
+
+  /// Whether a practitioner is an employee of the business at a time: they are paid by it, and hire nothing. Nobody is when
+  /// not given.
+  bool Function(String workspaceId, String practitionerId, DateTime at)? employed;
 
   static PostgrestException _refused(String reason) =>
       PostgrestException(message: 'refused', code: DkCode.dko17, details: '{"reason": "$reason"}');
@@ -115,6 +120,7 @@ class InMemorySessionRoomHire implements SessionRoomReservationPort, SessionRoom
   Future<RoomHireTerms?> _terms(RoomHireAsk ask, RoomPurpose purpose, String? practitionerId) async {
     final rules = _rules(ask.workspaceId);
     if (rules == null || purpose != RoomPurpose.ownWork || practitionerId == null) return null;
+    if (employed?.call(ask.workspaceId, practitionerId, ask.from) ?? false) return null;
     final byPractitioner = _caller(ask.workspaceId).practitionerId == practitionerId;
     final held = _held(ask.reservationId)?.details;
     final before = store.prices[ask.reservationId]?.lastOrNull;

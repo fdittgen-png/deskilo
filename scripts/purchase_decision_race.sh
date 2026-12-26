@@ -214,8 +214,8 @@ FEATURE_OFF="$OWNER_CLAIMS select public.set_feature_flags('$WS','{\"purchases\"
 FEATURE_ON="$OWNER_CLAIMS select public.set_feature_flags('$WS','{\"purchases\":true}'::jsonb);"
 PARENT_OFF="$OWNER_CLAIMS select public.set_feature_flags('$WS','{\"moneyTab\":false}'::jsonb);"
 PARENT_ON="$OWNER_CLAIMS select public.set_feature_flags('$WS','{\"moneyTab\":true}'::jsonb);"
-PERMISSION_OFF="$OWNER_CLAIMS select public.set_role_permission('$WS','member','approveExpenses',false);"
-PERMISSION_ON="$OWNER_CLAIMS select public.set_role_permission('$WS','member','approveExpenses',true);"
+PERMISSION_OFF="$OWNER_CLAIMS select public.request_matrix_permission('$WS','member','approveExpenses',false);"
+PERMISSION_ON="$OWNER_CLAIMS select public.request_matrix_permission('$WS','member','approveExpenses',true);"
 MEMBER_OFF="$CLAIMS select public.leave_workspace('$WS');"
 # #4008: a member who left comes back as a new member, then is let in. A new
 # member holds no role, so the reviewer role the next cases revoke is given

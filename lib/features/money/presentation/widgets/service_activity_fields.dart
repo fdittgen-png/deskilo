@@ -165,7 +165,7 @@ class _VariantField extends StatelessWidget {
       key: const ValueKey('service-activity-variant'),
       fieldKey: ActivityField.variant,
       label: l10n.serviceActivityKind,
-      help: HelpDot(l10n.serviceActivityKind, anchor: MoneyHelpAnchor.moneyServiceCategories),
+      help: HelpDot(l10n.serviceActivityKind, anchor: MoneyHelpAnchor.moneyServiceCategoryActivity),
       value: draft.variant,
       items: [
         (null, l10n.serviceActivityKindNone),

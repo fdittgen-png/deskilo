@@ -14,11 +14,16 @@ import 'service_activity_row.dart';
 class InMemoryServiceCategories implements ServiceCategoryRepository {
   InMemoryServiceCategories();
 
-  /// The Demo's: [workspaceId] already lists [labels], in that order.
-  InMemoryServiceCategories.starter(String workspaceId, List<String> labels) {
+  /// The Demo's: [workspaceId] already lists [labels], in that order, and [activities] behind them.
+  InMemoryServiceCategories.starter(
+    String workspaceId,
+    List<String> labels, {
+    List<ServiceCategory> activities = const [],
+  }) {
     _byWorkspace[workspaceId] = [
       for (final (i, label) in labels.indexed)
         ServiceCategory(id: '$workspaceId-cat-s$i', code: 'c_s$i', label: label, sortOrder: (i + 1) * 10, retired: false),
+      ...activities,
     ];
   }
 

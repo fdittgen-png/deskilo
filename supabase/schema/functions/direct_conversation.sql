@@ -36,6 +36,7 @@ begin
    limit 1;
   if v_id is not null then return v_id; end if;
 
+  perform public.require_feature(p_workspace_id, 'memberNotifications');
   insert into public.conversations (workspace_id, kind, created_by)
     values (p_workspace_id, 'direct', v_me.id)
     returning id into v_id;

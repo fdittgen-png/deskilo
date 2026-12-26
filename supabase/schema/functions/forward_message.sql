@@ -51,6 +51,7 @@ begin
      where p.conversation_id = p_target_id and p.left_at is null
        and m.user_id = auth.uid() and m.status = 'active';
     if v_conv.id is null or v_me is null then raise exception 'not in this conversation'; end if;
+    perform public.require_feature(v_conv.workspace_id, 'memberNotifications');
     if length(v_src->>'body') > 500 then
       raise exception 'message too long for this conversation';
     end if;

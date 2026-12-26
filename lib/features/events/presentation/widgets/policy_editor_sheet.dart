@@ -21,6 +21,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/validation_policy.dart';
 import '../../domain/validator_scope.dart';
 import '../../domain/workspace_event.dart';
+import 'policy_kept_choices.dart';
 import 'validation_scope_picker.dart';
 
 /// One pickable validator: the id the policy stores, and the name shown.
@@ -82,18 +83,27 @@ class PolicyEditorSheetState extends State<PolicyEditorSheet> {
       ? ''
       : amountInputText(widget.initial.minAmountCents,
           currency: widget.currency, locale: _amountLocale);
-  late final TextEditingController _minAmount =
-      TextEditingController(text: _shownAmount);
+  TextEditingController? _amountText;
+
+  /// The text of the amount, made when it is first read: a rule whose amount
+  /// is not shown is left without it.
+  TextEditingController get _minAmount =>
+      _amountText ??= TextEditingController(text: _shownAmount);
   final GlobalKey _amountPlace = GlobalKey();
   bool _amountRefused = false;
   late bool _adminsMayValidate = widget.initial.adminsMayValidate;
   late bool _ownerRequired = widget.initial.ownerRequired;
 
-  /// #732 — 'admins' | 'listed' | 'members'; without the feature the
-  /// rule reads as 'admins' whatever is stored.
-  late ValidatorScope _scope = widget.scopesOn
-      ? ValidatorScope.fromWire(widget.initial.validatorScope)
-      : ValidatorScope.admins;
+  /// Who validates, as the rule stores it: the stored choice keeps applying
+  /// while the choice of it is switched off.
+  late ValidatorScope _scope =
+      ValidatorScope.fromWire(widget.initial.validatorScope);
+
+  /// Whether who validates is saved as it was stored: a scope this version
+  /// does not know, or one the editor cannot offer while the choice is off.
+  bool get _keepsScope =>
+      _scope == ValidatorScope.unknown ||
+      (!widget.scopesOn && _scope != ValidatorScope.admins);
   late final Set<String> _selectedPeople = {
     for (final id in widget.initial.eligibleAdminIds)
       if (widget.people.any((a) => a.id == id)) id,
@@ -103,11 +113,10 @@ class PolicyEditorSheetState extends State<PolicyEditorSheet> {
   late bool _autoValidateAdmin = widget.initial.autoValidateAdmin;
   late bool _autoValidateOwner = widget.initial.autoValidateOwner;
 
-  /// #840 — off unless the workspace turned the feature on AND said so
-  /// on this rule: a stored true with the feature off never applies.
-  late bool _ownerMaySelfValidate =
-      widget.chainOn && widget.initial.ownerMaySelfValidate;
-  late bool _sequential = widget.chainOn && widget.initial.sequential;
+  /// The owner's exception and the order, as stored; without the function
+  /// they are shown as text and saved as they were.
+  late bool _ownerMaySelfValidate = widget.initial.ownerMaySelfValidate;
+  late bool _sequential = widget.initial.sequential;
 
   /// The DELIBERATE exception to "nobody validates their own event"
   /// (0086) is scoped to booking deletions; every other card hides it.
@@ -149,7 +158,7 @@ class PolicyEditorSheetState extends State<PolicyEditorSheet> {
 
   @override
   void dispose() {
-    _minAmount.dispose();
+    _amountText?.dispose();
     super.dispose();
   }
 
@@ -176,20 +185,20 @@ class PolicyEditorSheetState extends State<PolicyEditorSheet> {
         minAmountCents: amount,
         adminsMayValidate: _adminsMayValidate,
         eligibleAdminIds: switch (_scope) {
+          _ when _keepsScope => widget.initial.eligibleAdminIds,
           ValidatorScope.listed => _selectedPeople.toList()..sort(),
           ValidatorScope.members => const [],
           _ => _adminsMayValidate
               ? (_selectedAdminIds.toList()..sort())
               : const [],
         },
-        validatorScope: _scope == ValidatorScope.unknown
-            ? widget.initial.validatorScope
-            : _scope.wire,
+        validatorScope:
+            _keepsScope ? widget.initial.validatorScope : _scope.wire,
         ownerRequired: _ownerRequired,
         autoValidateAdmin: _offersAutoValidation && _autoValidateAdmin,
         autoValidateOwner: _offersAutoValidation && _autoValidateOwner,
-        ownerMaySelfValidate: widget.chainOn && _ownerMaySelfValidate,
-        sequential: widget.chainOn && _sequential,
+        ownerMaySelfValidate: _ownerMaySelfValidate,
+        sequential: _sequential,
       ),
     );
   }
@@ -237,6 +246,46 @@ class PolicyEditorSheetState extends State<PolicyEditorSheet> {
           _notEnough = false;
         }),
       );
+
+  /// What the rule keeps while its function is off, and who validates where that can be chosen.
+  List<Widget> _whoValidates(AppLocalizations l10n) => [
+        PolicyKeptChoices(
+          policy: widget.initial,
+          names: [
+            for (final p in widget.people)
+              if (_selectedPeople.contains(p.id)) p.name,
+          ],
+          currency: widget.currency,
+          scopesOn: widget.scopesOn,
+          chainOn: widget.chainOn,
+        ),
+        // #732 — who validates: the scope, then the persons.
+        if (widget.scopesOn)
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(
+              child: ValidationScopePicker(
+                scope: _scope,
+                people: [
+                  for (final p in widget.people) (id: p.id, name: p.name)
+                ],
+                selected: _selectedPeople,
+                onScope: (v) => setState(() {
+                  _scope = v;
+                  _notEnough = false;
+                }),
+                onToggle: (id, {required selected}) => setState(() {
+                  selected
+                      ? _selectedPeople.add(id)
+                      : _selectedPeople.remove(id);
+                  _notEnough = false;
+                }),
+              ),
+            ),
+            HelpDot(l10n.helpHintMembersTip4Topic,
+              anchor: HelpAnchor.validationWhoMay,
+            ),
+          ]),
+      ];
 
   @override
   Widget build(BuildContext context) {
@@ -297,32 +346,7 @@ class PolicyEditorSheetState extends State<PolicyEditorSheet> {
                   ],
                 ),
               ),
-              // #732 — who validates: the scope, then the persons.
-              if (widget.scopesOn)
-                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Expanded(
-                    child: ValidationScopePicker(
-                      scope: _scope,
-                      people: [
-                        for (final p in widget.people) (id: p.id, name: p.name)
-                      ],
-                      selected: _selectedPeople,
-                      onScope: (v) => setState(() {
-                        _scope = v;
-                        _notEnough = false;
-                      }),
-                      onToggle: (id, {required selected}) => setState(() {
-                        selected
-                            ? _selectedPeople.add(id)
-                            : _selectedPeople.remove(id);
-                        _notEnough = false;
-                      }),
-                    ),
-                  ),
-                  HelpDot(l10n.helpHintMembersTip4Topic,
-                    anchor: HelpAnchor.validationWhoMay,
-                  ),
-                ]),
+              ..._whoValidates(l10n),
               if (_scope == ValidatorScope.admins)
                 HelpRow.toggle(
                   key: const ValueKey('policy-editor-sheet-validation-admins-may'),

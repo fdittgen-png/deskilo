@@ -8,7 +8,7 @@
 -- preset the members role already holds and any credential are refused
 -- before anyone is asked; a member is refused.
 begin;
-select plan(13);
+select plan(15);
 
 create function pg_temp.act_as(p_user uuid, p_client text default null) returns void language plpgsql as $$
 begin
@@ -122,6 +122,19 @@ select set_config('t.pending_holds', pg_temp.holds()::text, true);
 select pg_temp.act_as('00000000-0000-4000-8000-0000003134d2', 'claude-test');
 select set_config('t.m1', pg_temp.call('set_member_permissions_preset', '{"preset": "members_can_book"}',
   '00000000-0000-4000-8000-0000003134ec')::text, true);
+
+-- ── the owner again, where the roles are switched off ──────────────────
+reset role;
+update public.workspaces set feature_flags = feature_flags || '{"roleManagement": false}'
+ where id = '00000000-0000-4000-8000-0000003134c1';
+select pg_temp.act_as('00000000-0000-4000-8000-0000003134d1', 'claude-test');
+select set_config('t.o1', pg_temp.call('set_member_permissions_preset', '{"preset": "members_can_book"}',
+  '00000000-0000-4000-8000-0000003134ed')::text, true);
+select pg_temp.act_as('00000000-0000-4000-8000-0000003134d1');
+select set_config('t.oc', pg_temp.confirm('t.o1')::text, true);
+select pg_temp.act_as('00000000-0000-4000-8000-0000003134d1', 'claude-test');
+select set_config('t.o2', pg_temp.call('set_member_permissions_preset', '{"preset": "members_can_book"}',
+  '00000000-0000-4000-8000-0000003134ed')::text, true);
 select set_config('request.jwt.claims', '', true);
 
 select is(current_setting('t.r1')::jsonb->>'status', 'requires_confirmation', 'the preset waits for the person');
@@ -148,6 +161,8 @@ select is(current_setting('t.pending_holds')::jsonb,
 select is((select count(*)::int from public.events where workspace_id = '00000000-0000-4000-8000-0000003134c1'
             and type = 'matrix_change' and status = 'pending'), 4, 'four requests wait, never approved by the assistant');
 select is(current_setting('t.m1')::jsonb->'error'->>'code', 'forbidden', 'a member is refused');
+select is(current_setting('t.o2')::jsonb->>'status', 'conflict', 'where the roles are off the assistant gets a refusal, not a failure');
+select is(current_setting('t.o2')::jsonb->'data'->>'reason', 'this function is off in this business', 'and can say why');
 
 select * from finish();
 rollback;

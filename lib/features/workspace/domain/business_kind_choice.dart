@@ -275,6 +275,11 @@ class BusinessKindChoice {
   /// Whether the business will write invoices.
   bool get writesInvoices => _effectiveWith(flags).contains(WorkspaceFeature.invoicing);
 
+  /// Whether the business will give sessions and keep categories: what the kinds of activity ticked beside the kind need.
+  /// Asked of what the save leaves on, since the kind of business is saved before the activities.
+  bool get givesActivities =>
+      _effectiveWith(flags).containsAll(const {WorkspaceFeature.sessions, WorkspaceFeature.serviceCategories});
+
   /// The functions of the kind that work without an invoice, in the order they are named.
   List<WorkspaceFeature> get worksWithoutInvoices {
     final after = _effectiveWith(flags);
