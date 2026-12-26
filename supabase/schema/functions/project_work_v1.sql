@@ -43,6 +43,8 @@ begin
      from public.project_entries b left join public.project_entry_state(w) s on s.entry=b.id where workspace_id=w and (b.supplier is null or buys)));
  elsif op='overview' then
   return public.project_overview(w,(data->>'project')::uuid);
+ elsif op='documents' then -- not for an assistant, who reads none of these documents elsewhere: command_actor refused them above
+  return public.project_documents(w,(data->>'project')::uuid);
  elsif op='create' then
   if public.command_request_begin(w,asked,'project_create',content) is not null then return '{"replayed": true}'; end if;
   perform public.standalone_invoice_subject(w,(data->>'customer')::uuid);

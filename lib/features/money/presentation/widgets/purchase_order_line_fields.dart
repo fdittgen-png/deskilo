@@ -39,6 +39,7 @@ class PurchaseOrderLineFields {
       return DropdownWithNew(
         dropdownKey: ValueKey('purchase-order-item-$index'),
         newKey: ValueKey('purchase-order-item-new-$index'),
+        fieldKey: 'item-$index',
         label: l10n.purchaseOrderItem,
         value: form.itemIds[index] ?? _freeText,
         items: [(_freeText, l10n.purchaseOrderFreeText), for (final item in form.items) (item.id, item.name)],

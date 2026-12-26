@@ -38,6 +38,24 @@ read -r -a tester <<< "${FLUTTER_TEST:-flutter test}"
 # A runner that runs out of memory dies with "The runner has received a
 # shutdown signal" and names no test. The lowest free memory seen so far is
 # printed whenever it falls below 4 GB, so the log says it before the end.
+#
+# Under 2 GB it also names what holds the memory: the bundle that was loaded
+# last (a load starts with its compile) and the five largest processes, each
+# with its size and the files it was started with.
+largest_processes() {
+  local loaded
+  loaded=$(cat shard/*.jsonl 2>/dev/null | grep -o '"name":"loading [^"]*' | tail -1)
+  echo "memory:   loaded last: ${loaded##*/}"
+  ps -eo rss=,args= | sort -rn | head -5 | awk '{
+    names = ""
+    for (i = 2; i <= NF; i++) {
+      if ($i ~ /^-/) continue
+      n = split($i, part, "/")
+      names = names " " part[n]
+    }
+    printf "memory:   %d MB%s\n", $1 / 1024, substr(names, 1, 160)
+  }'
+}
 if [ -r /proc/meminfo ]; then
   (
     low=4096
@@ -46,6 +64,7 @@ if [ -r /proc/meminfo ]; then
       if [ "$free" -lt "$low" ]; then
         low=$free
         echo "memory: $free MB free, the lowest of this shard so far"
+        [ "$free" -ge 2048 ] || largest_processes
       fi
     done
   ) &

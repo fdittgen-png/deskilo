@@ -3,6 +3,7 @@
 // Where a project stands, as the server answers it: read whole, and with each part it may leave out missing. What is not
 // answered is not known, never a zero.
 import 'package:deskilo/features/projects/data/project_repository.dart';
+import 'package:deskilo/features/projects/domain/project_document.dart';
 import 'package:deskilo/features/projects/domain/project_overview.dart';
 import 'package:deskilo/features/projects/providers/project_providers.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonShapeException;
@@ -73,6 +74,34 @@ void main() {
       expect((less.minutesPosted, less.unpaid, less.sales.ready), (960, 9600, 128000), reason: key);
     }
     expect((await _read(_without('on_void_invoice'))).onVoidInvoice, 0, reason: 'named only when there is one');
+  });
+
+  test('the orders and the documents in another currency are read where the server names them', () async {
+    final before = await _read(_whole);
+    expect((before.orders, before.inOtherCurrency), (null, 0));
+    final o = await _read({
+      ..._whole,
+      'orders': {'ordered': 952000, 'invoiced': 400000, 'paid': 100},
+      'in_other_currency': 2,
+    });
+    expect((o.orders!.ordered, o.orders!.invoiced, o.inOtherCurrency), (952000, 400000, 2));
+  });
+
+  test('a document says what it has, and how many are left out is read', () async {
+    final asked = <Object?>[];
+    final read = await ProjectRepository((w, op, data) async {
+      asked.add((op, data));
+      return {
+        'documents': [
+          {'kind': 'bill', 'id': 'b-1', 'day': '2026-12-26', 'currency': 'EUR', 'state': 'pending'},
+        ],
+        'rest': 4,
+      };
+    }).documents('ws-1', 'p-1');
+    expect(asked.single, isA<(String, ProjectRow)>().having((a) => (a.$1, a.$2['project']), 'asked', ('documents', 'p-1')));
+    final bill = read.listed.single;
+    expect((bill.kind, bill.number, bill.netMinor, bill.state), (ProjectDocumentKind.bill, null, null, 'pending'));
+    expect(read.count, 5);
   });
 
   test('the next event says who does it, and one of the whole day has no hour', () async {
