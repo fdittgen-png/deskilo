@@ -13,9 +13,13 @@ AS $function$
       from (select public.setup_goal_table() as v) t
      cross join lateral jsonb_array_elements_text(coalesce(t.v -> 'order' -> public.setup_main_kind(p_workspace_id), t.v -> 'usual_order'))
        with ordinality g(goal, rank)
+  ), first as materialized (
+    select g.goal, g.steps from goals g
+     where g.steps is not null and public.feature_effective(p_workspace_id, g.needs) order by g.rank limit 1
   )
   select jsonb_build_object('goal', g.goal, 'steps', g.steps,
            'done', (select count(*) from jsonb_array_elements(p_steps) s where g.steps ? (s ->> 'step') and s ->> 'value' = 'set'),
-           'reached', public.setup_goal_reached(p_workspace_id, g.goal, p_steps))
-    from goals g where g.steps is not null and public.feature_effective(p_workspace_id, g.needs) order by g.rank limit 1
+           'reached', public.setup_goal_reached(p_workspace_id, g.goal, p_steps),
+           'can', public.setup_goal_ready(p_workspace_id, g.goal) - 'goal')
+    from first g
 $function$
