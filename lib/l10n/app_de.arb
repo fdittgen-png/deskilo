@@ -4326,8 +4326,8 @@
   "billingCustomersUnavailable": "Rechnungskunden sind auf dieser Installation noch nicht verfügbar. Es wurde nichts geändert.",
   "billingFeeBands": "Gebührenbänder",
   "billingFirstOfMonth": "Am Ersten des Monats",
-  "billingLastRun": "Letzter Lauf am {day}: {issued, plural, =0{keine Rechnung ausgestellt} =1{1 Rechnung ausgestellt} other{{issued} Rechnungen ausgestellt}}",
-  "billingLastRunMissed": "{count, plural, =1{1 nicht ausgestellt} other{{count} nicht ausgestellt}}",
+  "billingLastRun": "Letzter Lauf am {day}: {issued, plural, =0{keine Rechnung ausgestellt} one{1 Rechnung ausgestellt} other{{issued} Rechnungen ausgestellt}}",
+  "billingLastRunMissed": "{count, plural, one{1 nicht ausgestellt} other{{count} nicht ausgestellt}}",
   "billingLevelKind": "Art",
   "billingLevelListed": "Diese Stufe ist bereits aufgeführt.",
   "billingLevelNotOffered": "Nicht angeboten",
@@ -16153,7 +16153,7 @@
       }
     }
   },
-  "invoicingTodoNotIssued": "{count, plural, =1{1 Rechnung wurde nicht von selbst ausgestellt} other{{count} Rechnungen wurden nicht von selbst ausgestellt}}",
+  "invoicingTodoNotIssued": "{count, plural, one{1 Rechnung wurde nicht von selbst ausgestellt} other{{count} Rechnungen wurden nicht von selbst ausgestellt}}",
   "invoicingTodoRefunds": "Erstattungen auszahlen",
   "@invoicingTodoRefunds": {
     "description": "#3587 To do: credit notes owed"

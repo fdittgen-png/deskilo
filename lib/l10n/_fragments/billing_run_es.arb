@@ -1,5 +1,5 @@
 {
-  "invoicingTodoNotIssued": "{count, plural, =1{1 factura no se emitió por sí sola} other{{count} facturas no se emitieron por sí solas}}",
+  "invoicingTodoNotIssued": "{count, plural, one{1 factura no se emitió por sí sola} other{{count} facturas no se emitieron por sí solas}}",
   "notIssuedShow": "Ver los motivos",
   "notIssuedTitle": "No emitidas por sí solas",
   "notIssuedExpenses": "Gastos previstos no registrados",
@@ -27,8 +27,8 @@
   "notIssuedPlanned": "Abrir gastos previstos",
   "notIssuedAgain": "Ejecutar de nuevo",
   "notIssuedConfirm": "¿Emitir la factura de {name}, {month}?",
-  "billingLastRun": "Última ejecución el {day}: {issued, plural, =0{ninguna factura emitida} =1{1 factura emitida} other{{issued} facturas emitidas}}",
-  "billingLastRunMissed": "{count, plural, =1{1 no emitida} other{{count} no emitidas}}",
+  "billingLastRun": "Última ejecución el {day}: {issued, plural, =0{ninguna factura emitida} one{1 factura emitida} other{{issued} facturas emitidas}}",
+  "billingLastRunMissed": "{count, plural, one{1 no emitida} other{{count} no emitidas}}",
   "billingNoRunYet": "La ejecución aún no ha tenido lugar.",
   "billingFirstOfMonth": "El primer día del mes"
 }

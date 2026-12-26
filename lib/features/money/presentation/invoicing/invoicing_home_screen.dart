@@ -355,8 +355,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
   static Set<InvoicingSource> _failedEntries(AsyncValue<Object?> rentals, AsyncValue<Object?> runs) => {
     // #4414 kept: the failed source the banner names
     if (rentals.hasError) InvoicingSource.rentals,
-    // #4414 kept: same
-    if (runs.hasError) InvoicingSource.notIssued,
+    if (runs.hasError) InvoicingSource.notIssued, // #4414 kept: the failed source the banner names
   };
 
   /// How many invoices the runs could not issue, without those the month to invoice already counts.

@@ -12226,13 +12226,13 @@ abstract class AppLocalizations {
   /// Invoice schedule: day of the last run and what it issued
   ///
   /// In en, this message translates to:
-  /// **'Last run on {day}: {issued, plural, =0{no invoice issued} =1{1 invoice issued} other{{issued} invoices issued}}'**
+  /// **'Last run on {day}: {issued, plural, =0{no invoice issued} one{1 invoice issued} other{{issued} invoices issued}}'**
   String billingLastRun(String day, int issued);
 
   /// Invoice schedule: how many the last run could not issue; opens the list
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 not issued} other{{count} not issued}}'**
+  /// **'{count, plural, one{1 not issued} other{{count} not issued}}'**
   String billingLastRunMissed(int count);
 
   /// #4689 the pricing page at the desk
@@ -45645,7 +45645,7 @@ abstract class AppLocalizations {
   /// To do on Invoicing: invoices the night run could not issue
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 invoice was not issued by itself} other{{count} invoices were not issued by themselves}}'**
+  /// **'{count, plural, one{1 invoice was not issued by itself} other{{count} invoices were not issued by themselves}}'**
   String invoicingTodoNotIssued(int count);
 
   /// #3587 To do: credit notes owed

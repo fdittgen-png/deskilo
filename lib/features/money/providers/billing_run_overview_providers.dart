@@ -7,6 +7,9 @@ import '../domain/billing_run_overview.dart';
 import 'money_providers.dart';
 import 'money_workspace_seam.dart';
 
+/// Reads the last run and what is missing once more: after a step of the list and on Try again.
+void readRunsAgain(WidgetRef ref) => ref.invalidate(billingRunOverviewProvider);
+
 /// The last run and what is missing, read again after each run and each invoice. Nothing is read for a person who may not
 /// issue invoices or while the business does not invoice.
 final billingRunOverviewProvider = FutureProvider.autoDispose<BillingRunOverview>((ref) async {

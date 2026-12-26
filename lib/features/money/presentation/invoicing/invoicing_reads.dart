@@ -149,7 +149,7 @@ void retryInvoicingSource(WidgetRef ref, InvoicingSource source) =>
       InvoicingSource.declarations => ref.invalidate(eventsProvider),
       InvoicingSource.rules => ref.invalidate(dunningRulesProvider),
       InvoicingSource.rentals => ref.invalidate(rentalsToInvoiceProvider),
-      InvoicingSource.notIssued => ref.invalidate(billingRunOverviewProvider),
+      InvoicingSource.notIssued => readRunsAgain(ref),
       InvoicingSource.payments || InvoicingSource.toInvoice => null,
     };
 

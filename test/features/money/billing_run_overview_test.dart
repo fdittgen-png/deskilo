@@ -4,6 +4,7 @@
 // and one button, and gone once the invoice is there.
 import 'dart:async';
 
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
 import 'package:deskilo/features/money/application/receivables_answers.dart';
@@ -31,12 +32,11 @@ Map<String, dynamic> _json(String kind, String code, {List<String> detail = cons
   'last_at': '2026-10-30T02:00:00Z',
 };
 
-/// The list alone over [read].
-Widget _list(FutureOr<BillingRunOverview> Function(Ref) read) => ProviderScope(
+/// Shows the list alone over [read].
+Future<void> _show(WidgetTester tester, FutureOr<BillingRunOverview> Function(Ref) read) => tester.pumpWidget(ProviderScope(
   overrides: [
     billingRunOverviewProvider.overrideWith(read),
     invoicingOverviewProvider.overrideWith((ref) => Completer<InvoicingOverview>().future),
-    // ignore: scoped_providers_should_specify_dependencies -- the root scope of the test
     mayChangeLegalIdentityProvider.overrideWithValue(true),
   ],
   child: const MaterialApp(
@@ -44,15 +44,15 @@ Widget _list(FutureOr<BillingRunOverview> Function(Ref) read) => ProviderScope(
     supportedLocales: AppLocalizations.supportedLocales,
     home: NotIssuedList(),
   ),
-);
+));
 
 void main() {
   test('the answer is read whole; a word a newer server sends keeps its row', () {
     final read = BillingRunOverview.fromJson({
       'last_run': {'looked_through': '2026-10-30', 'ran_at': '2026-10-30T02:00:00Z', 'issued': 2, 'not_issued': 1},
       'not_issued': [_json('subscription', 'customer_details_missing', detail: ['buyer_address']), _json('new', 'new')],
-      'expenses': [_json('expense_schedule', 'refused', detail: ['DKN01'])],
-      'failed_runs': [_json('invoice_run', 'server_fault', detail: ['22012'], member: null)],
+      'expenses': [_json('expense_schedule', 'refused', detail: [DkCode.dkn01])],
+      'failed_runs': [_json('invoice_run', 'server_fault', detail: ['fault'], member: null)],
     });
     expect(read.lastRun?.issued, 2);
     expect(read.notIssued.first.detail, ['buyer_address']);
@@ -110,14 +110,13 @@ void main() {
   });
 
   testWidgets('the list names the missing detail and offers one button per row', (tester) async {
-    await tester.pumpWidget(
-      _list(
+    await _show(
+      tester,
         (_) => BillingRunOverview(
           notIssued: [
             NotIssued.fromJson(_json('subscription', 'customer_details_missing', detail: ['buyer_address'])),
           ],
         ),
-      ),
     );
     await tester.pump();
     expect(find.text('Ada'), findsOneWidget);
@@ -128,7 +127,7 @@ void main() {
 
   testWidgets('a failed read is said and read again on request; empty says so', (tester) async {
     var fails = true;
-    await tester.pumpWidget(_list((_) async => fails ? throw StateError('down') : BillingRunOverview.none));
+    await _show(tester, (_) async => fails ? throw StateError('down') : BillingRunOverview.none);
     await tester.pump();
     expect(find.text('Nothing is left to issue here.'), findsNothing);
     fails = false;

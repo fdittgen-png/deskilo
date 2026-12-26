@@ -10933,7 +10933,7 @@
   "@billingFirstOfMonth": {
     "description": "Invoice schedule: zero days before the month"
   },
-  "billingLastRun": "Last run on {day}: {issued, plural, =0{no invoice issued} =1{1 invoice issued} other{{issued} invoices issued}}",
+  "billingLastRun": "Last run on {day}: {issued, plural, =0{no invoice issued} one{1 invoice issued} other{{issued} invoices issued}}",
   "@billingLastRun": {
     "description": "Invoice schedule: day of the last run and what it issued",
     "placeholders": {
@@ -10945,7 +10945,7 @@
       }
     }
   },
-  "billingLastRunMissed": "{count, plural, =1{1 not issued} other{{count} not issued}}",
+  "billingLastRunMissed": "{count, plural, one{1 not issued} other{{count} not issued}}",
   "@billingLastRunMissed": {
     "description": "Invoice schedule: how many the last run could not issue; opens the list",
     "placeholders": {
@@ -39628,7 +39628,7 @@
       }
     }
   },
-  "invoicingTodoNotIssued": "{count, plural, =1{1 invoice was not issued by itself} other{{count} invoices were not issued by themselves}}",
+  "invoicingTodoNotIssued": "{count, plural, one{1 invoice was not issued by itself} other{{count} invoices were not issued by themselves}}",
   "@invoicingTodoNotIssued": {
     "description": "To do on Invoicing: invoices the night run could not issue",
     "placeholders": {

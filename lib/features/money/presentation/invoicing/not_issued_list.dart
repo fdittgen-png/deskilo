@@ -12,6 +12,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -130,15 +131,14 @@ class _NotIssuedListState extends ConsumerState<NotIssuedList> {
         case NotIssuedStep.runAgain:
           final workspace = ref.read(currentWorkspaceProvider).settled;
           if (workspace == null) return;
-          ref.invalidate(billingInvoiceSweepProvider(workspace.id));
-          await ref.read(billingInvoiceSweepProvider(workspace.id).future);
+          await startBillingRunAgain(ref, workspace.id);
       }
     } on Object catch (e, st) {
       TraceLogger.instance.error('money', 'step of a not issued invoice failed', error: e, stackTrace: st);
       if (mounted) AppSnack.error(context, context.l10n.workspaceGenericError);
     } finally {
       if (mounted) {
-        ref.invalidate(billingRunOverviewProvider);
+        readRunsAgain(ref);
         setState(() => _busy = false);
       }
     }
@@ -209,7 +209,7 @@ class _NotIssuedListState extends ConsumerState<NotIssuedList> {
         requestId: newRequestId(),
       ),
     );
-    ref.invalidate(invoicesProvider);
+    if (mounted) unawaited(savedTo(ref, const ['invoices']));
   }
 
   @override
@@ -218,11 +218,11 @@ class _NotIssuedListState extends ConsumerState<NotIssuedList> {
     return Scaffold(
       appBar: pageBar(context, title: l.notIssuedTitle),
       body: switch (ref.watch(billingRunOverviewProvider)) {
-        AsyncError() => Padding(
+        AsyncError() => Padding( // #4414 kept: the named source with its Try again
           padding: AppSpacing.mdAll,
           child: InvoicingFailedSource(
             source: InvoicingSource.notIssued,
-            onRetry: () => ref.invalidate(billingRunOverviewProvider),
+            onRetry: () => readRunsAgain(ref),
           ),
         ),
         AsyncData(:final value) when value.isEmpty => Center(child: Text(l.notIssuedEmpty)),

@@ -95,7 +95,7 @@ class _BillingDialogState extends ConsumerState<_BillingDialog> {
     final today = ref.read(businessDateOfProvider)(ref.read(clockProvider).now());
     var nextMonth = DateTime(today.year, today.month + 1);
     // the day for the coming month is over: the next one is for the month after
-    if (subscriptionIssueDay(nextMonth, _rules).isBefore(DateTime(today.year, today.month, today.day))) {
+    if (subscriptionIssueDay(nextMonth, _rules).isBefore(today)) {
       nextMonth = DateTime(today.year, today.month + 2);
     }
     final issue = subscriptionIssueDay(nextMonth, _rules);
@@ -109,9 +109,9 @@ class _BillingDialogState extends ConsumerState<_BillingDialog> {
   /// When the last run was, how many it issued and how many not, which opens the list. A failed read is said, with Try
   /// again, and nothing is said while it is read.
   Widget _lastRun(AppLocalizations l10n) => switch (ref.watch(billingRunOverviewProvider)) {
-    AsyncError() => InvoicingFailedSource(
+    AsyncError() => InvoicingFailedSource( // #4414 kept: the named source with its Try again
       source: InvoicingSource.notIssued,
-      onRetry: () => ref.invalidate(billingRunOverviewProvider),
+      onRetry: () => readRunsAgain(ref),
     ),
     AsyncData(value: BillingRunOverview(lastRun: null)) => Text(
       l10n.billingNoRunYet,
