@@ -135,7 +135,7 @@ Future<void> _reloadIntoGuide(WidgetTester tester, _Space space, {String? lacks}
     expect(find.byKey(const ValueKey('setup-resume-banner')), findsNothing);
   } else {
     await tester.tap(find.byKey(const ValueKey('setup-goal-repair')));
-    await tester.pumpAndSettle();
+    await tester.pump();
     expect(_path(tester), '/setup/step/$lacks');
   }
   _container(tester).read(routerProvider).go('/setup');
