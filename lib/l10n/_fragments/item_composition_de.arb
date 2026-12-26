@@ -16,6 +16,7 @@
   "itemCompositionWaste": "Verlust (%)",
   "itemCompositionAdd": "Bestandteil hinzufügen",
   "itemCompositionRemove": "Diesen Bestandteil entfernen",
+  "itemCompositionReadAgain": "Bestandteile neu lesen",
   "itemCompositionEmptied": "Ohne Bestandteile gespeichert, ist dies wieder ein gewöhnlicher Artikel mit eigenem Bestand.",
   "stockReasonCompositionInsideItself": "Ein Artikel kann nicht aus sich selbst bestehen, und dieser Bestandteil ist oder enthält den Artikel. Wählen Sie einen anderen.",
   "stockReasonCompositionUnitFactor": "Diese Einheit lässt sich nicht in die Einheit umrechnen, in der der Bestandteil geführt wird. Wählen Sie eine andere Einheit oder ergänzen Sie die Umrechnung beim Bestandteil.",

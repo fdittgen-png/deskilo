@@ -14610,6 +14610,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get demoNameCoffeeBeans => 'Kaffeebohnen';
 
   @override
+  String get demoNameCoffeeSet => 'Kaffee-Geschenkset';
+
+  @override
   String get demoNameDepotReserve => 'Depotreserve';
 
   @override
@@ -29583,6 +29586,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String itemCompositionPer(String unit) {
     return 'Mengen für 1 $unit';
   }
+
+  @override
+  String get itemCompositionReadAgain => 'Bestandteile neu lesen';
 
   @override
   String get itemCompositionRemove => 'Diesen Bestandteil entfernen';

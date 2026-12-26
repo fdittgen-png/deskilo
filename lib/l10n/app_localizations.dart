@@ -21910,6 +21910,12 @@ abstract class AppLocalizations {
   /// **'Coffee beans'**
   String get demoNameCoffeeBeans;
 
+  /// an item the Demo sells, two mugs packed with coffee beans, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee gift set'**
+  String get demoNameCoffeeSet;
+
   /// #4819 a stock place in the Demo's data, in the language the Demo was entered in
   ///
   /// In en, this message translates to:
@@ -44994,6 +45000,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Quantities for 1 {unit}'**
   String itemCompositionPer(String unit);
+
+  /// button in the form after somebody else changed the components: shows theirs instead of what was typed
+  ///
+  /// In en, this message translates to:
+  /// **'Read the components anew'**
+  String get itemCompositionReadAgain;
 
   /// button in the form that takes one component out
   ///

@@ -19424,6 +19424,10 @@
   "@demoNameCoffeeBeans": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
   },
+  "demoNameCoffeeSet": "Coffee gift set",
+  "@demoNameCoffeeSet": {
+    "description": "an item the Demo sells, two mugs packed with coffee beans, in the language the Demo was entered in"
+  },
   "demoNameDepotReserve": "Depot reserve",
   "@demoNameDepotReserve": {
     "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
@@ -38795,6 +38799,10 @@
         "type": "String"
       }
     }
+  },
+  "itemCompositionReadAgain": "Read the components anew",
+  "@itemCompositionReadAgain": {
+    "description": "button in the form after somebody else changed the components: shows theirs instead of what was typed"
   },
   "itemCompositionRemove": "Remove this component",
   "@itemCompositionRemove": {

@@ -17,6 +17,7 @@ import '../data/demo_stock_candidates.dart';
 import '../data/demo_stock_code_resolver.dart';
 import '../data/demo_stock_config_commands.dart';
 import '../data/demo_stock_cycle_counts.dart';
+import '../data/demo_item_compositions.dart';
 import '../data/demo_stock_domain.dart' show StockUnitDraft;
 import '../data/demo_stock_expiry.dart';
 import '../data/demo_stock_handling_units.dart';
@@ -112,6 +113,13 @@ class DemoStock {
     );
     // #4871 -- the ledger follows the business's own setting: stock may go below zero when it says so
     ledger.core.allowNegative = () => viewer.settings?.read<bool>('stock.allow_negative') ?? false;
+    compositions = DemoItemCompositions(
+      ledger,
+      config,
+      () => conversions.rows(id),
+      permissions: () => viewer.permissions,
+      isOn: () => viewer.namesComponents,
+    );
     registry = DemoStockRegistry(id, ledger, config)
       ..prices = () async => {
         for (final s in await money.commercialTerms.fetchServices(id, includeInactive: true)) s.id: s.priceCents,
@@ -225,6 +233,7 @@ class DemoStock {
 
   /// What the business's seed still writes into the ledger; the reads wait for it.
   late final Future<void> seeded;
+  late final DemoItemCompositions compositions;
   late final DemoStockRegistry registry;
   late final DemoStockReorder reorder;
 

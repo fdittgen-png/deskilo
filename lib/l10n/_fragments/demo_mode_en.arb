@@ -108,6 +108,10 @@
   "@demoNameBranchShop": {
     "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
   },
+  "demoNameCoffeeSet": "Coffee gift set",
+  "@demoNameCoffeeSet": {
+    "description": "an item the Demo sells, two mugs packed with coffee beans, in the language the Demo was entered in"
+  },
   "demoNameGiftBasket": "Gift basket",
   "@demoNameGiftBasket": {
     "description": "#4819 an item the Demo sells in the Demo's data, in the language the Demo was entered in"

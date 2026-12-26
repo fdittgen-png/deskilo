@@ -14553,6 +14553,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get demoNameCoffeeBeans => 'Café en grano';
 
   @override
+  String get demoNameCoffeeSet => 'Set de regalo de café';
+
+  @override
   String get demoNameDepotReserve => 'Reserva del depósito';
 
   @override
@@ -29471,6 +29474,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String itemCompositionPer(String unit) {
     return 'Cantidades para 1 $unit';
   }
+
+  @override
+  String get itemCompositionReadAgain => 'Volver a leer los componentes';
 
   @override
   String get itemCompositionRemove => 'Quitar este componente';

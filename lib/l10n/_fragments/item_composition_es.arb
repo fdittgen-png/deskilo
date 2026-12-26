@@ -16,6 +16,7 @@
   "itemCompositionWaste": "Merma (%)",
   "itemCompositionAdd": "Añadir un componente",
   "itemCompositionRemove": "Quitar este componente",
+  "itemCompositionReadAgain": "Volver a leer los componentes",
   "itemCompositionEmptied": "Si se guarda sin componentes, vuelve a ser un artículo corriente, con existencias propias.",
   "stockReasonCompositionInsideItself": "Un artículo no puede componerse de sí mismo, y este componente es o contiene el artículo. Elija otro.",
   "stockReasonCompositionUnitFactor": "Esta unidad no se puede convertir a la unidad en que se guarda el componente. Elija otra unidad o añada la conversión al componente.",

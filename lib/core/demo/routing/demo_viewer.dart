@@ -31,6 +31,9 @@ class DemoViewer {
           .read(enabledFeaturesSyncProvider)
           .containsAll({WorkspaceFeature.standaloneInvoicing, WorkspaceFeature.projectTime});
 
+  /// Whether the open business says what its items are made of.
+  bool get namesComponents => _ref.mounted && _ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockRecipes);
+
   /// Whether they may record their own time on projects.
   bool get recordsTime => permissions.contains(WorkspacePermission.recordProjectTime);
 

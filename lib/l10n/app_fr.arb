@@ -7452,6 +7452,10 @@
   "@demoNameCoffeeBeans": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
   },
+  "demoNameCoffeeSet": "Coffret café",
+  "@demoNameCoffeeSet": {
+    "description": "an item the Demo sells, two mugs packed with coffee beans, in the language the Demo was entered in"
+  },
   "demoNameDepotReserve": "Réserve du dépôt",
   "@demoNameDepotReserve": {
     "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
@@ -16060,6 +16064,7 @@
   "itemCompositionNone": "Aucun composant : cet article est lui-même tenu en stock.",
   "itemCompositionPart": "Composant",
   "itemCompositionPer": "Quantités pour 1 {unit}",
+  "itemCompositionReadAgain": "Relire les composants",
   "itemCompositionRemove": "Retirer ce composant",
   "itemCompositionTitle": "Composé de",
   "itemCompositionWaste": "Perte (%)",

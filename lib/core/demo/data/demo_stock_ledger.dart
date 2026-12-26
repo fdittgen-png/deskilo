@@ -59,6 +59,8 @@ StockItem get _bottle =>
 const _shirt = StockItem(id: 'demo-item-shirt', name: 'T-shirt', unit: 'piece');
 // #4362 -- a gift basket, each piece tagged one by one, and a crate of apples, one tag per crate.
 StockItem get _basket => StockItem(id: 'demo-item-basket', name: DemoNames.of(DemoName.giftBasket), unit: 'piece');
+// A set the shop packs from its mugs and beans: it has no stock of its own.
+StockItem get _coffeeSet => StockItem(id: DemoStockLedger.coffeeSetId, name: DemoNames.of(DemoName.coffeeSet), unit: 'piece');
 StockItem get _apples => StockItem(id: 'demo-item-apples', name: DemoNames.of(DemoName.applesCrate), unit: 'piece');
 // #4442 -- installation cable: bought by the km, counted and sold by the metre through the business's km-to-m conversion.
 StockItem get _cable => StockItem(id: 'demo-item-cable', name: DemoNames.of(DemoName.installationCable), unit: 'm');
@@ -200,7 +202,10 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
   };
 
   /// #4819 -- named in the language the Demo was entered in.
-  static List<StockItem> get items => [_beans, _milk, _mugs, _syrup, _shirt, _basket, _apples, _bottle, _cable];
+  static List<StockItem> get items => [_beans, _milk, _mugs, _syrup, _shirt, _basket, _apples, _bottle, _cable, _coffeeSet];
+
+  /// The item the Demo makes of others.
+  static const coffeeSetId = 'demo-item-coffee-set';
 
   /// #4350 -- the services turned into items in this session.
   final DemoStockCandidates? candidates;

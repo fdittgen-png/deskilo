@@ -82,6 +82,10 @@
   "@itemCompositionRemove": {
     "description": "button in the form that takes one component out"
   },
+  "itemCompositionReadAgain": "Read the components anew",
+  "@itemCompositionReadAgain": {
+    "description": "button in the form after somebody else changed the components: shows theirs instead of what was typed"
+  },
   "itemCompositionEmptied": "Saved without components, this is an ordinary item again, with stock of its own.",
   "@itemCompositionEmptied": {
     "description": "in the form after the last component was taken out: what saving does"

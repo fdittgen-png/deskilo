@@ -16,6 +16,7 @@
   "itemCompositionWaste": "Scarto (%)",
   "itemCompositionAdd": "Aggiungi un componente",
   "itemCompositionRemove": "Rimuovi questo componente",
+  "itemCompositionReadAgain": "Rileggi i componenti",
   "itemCompositionEmptied": "Salvato senza componenti, torna a essere un articolo ordinario, con una giacenza propria.",
   "stockReasonCompositionInsideItself": "Un articolo non può essere fatto di sé stesso, e questo componente è o contiene l'articolo. Ne scelga un altro.",
   "stockReasonCompositionUnitFactor": "Questa unità non si converte nell'unità in cui è tenuto il componente. Scelga un'altra unità o aggiunga la conversione al componente.",

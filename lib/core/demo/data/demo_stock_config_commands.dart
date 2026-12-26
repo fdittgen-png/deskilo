@@ -83,6 +83,10 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
       itemId: 'demo-item-basket', revision: 1, stockable: true, purchasable: true, sellable: true,
       inventoryUnit: 'piece', tracking: 'serial', shelfLifeDays: null, units: [], codes: [],
     ),
+    'demo-item-coffee-set': const StockItemConfig(
+      itemId: 'demo-item-coffee-set', revision: 1, stockable: true, purchasable: false, sellable: true,
+      inventoryUnit: 'piece', tracking: 'none', shelfLifeDays: null, units: [], codes: [],
+    ),
     'demo-item-apples': const StockItemConfig(
       itemId: 'demo-item-apples', revision: 1, stockable: true, purchasable: true, sellable: true,
       inventoryUnit: 'piece', tracking: 'lot', shelfLifeDays: 21, units: [], codes: [],
