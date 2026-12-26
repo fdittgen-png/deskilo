@@ -9,7 +9,7 @@
 --  * the day is that of the business, in Auckland and in New York;
 --  * what was not issued is read by whoever issues invoices, and goes with the person it is about. Rolled back.
 begin;
-select plan(66);
+select plan(70);
 
 -- ── the months due, without a clock ──
 -- The months of 36 that never came up when a run looked every night but the nights left out: p_out nights around the day of
@@ -266,6 +266,17 @@ select is(public.sweep_expense_schedules() || ' ' || pg_temp.refusals(101) || pg
   'a planned expense that cannot be written stops no other, of the business or of another one');
 select is(jsonb_path_query_array(pg_temp.overview(1)::jsonb, '$.expenses[*].kind')::text || jsonb_array_length(pg_temp.overview(1)::jsonb -> 'not_issued'),
   '["expense_schedule"]0', 'it is told apart from the invoices');
+-- somebody who issues invoices and sees no expenses
+update public.workspaces set role_permissions = coalesce(role_permissions, '{}'::jsonb) || '{"member": ["issueInvoices"]}' where id = pg_temp.u(101);
+select is(jsonb_path_query_array(pg_temp.overview(2)::jsonb, '$.expenses[*].kind')::text || (pg_temp.overview(2)::jsonb -> 'last_run' ->> 'looked_through'),
+  '[]' || public.workspace_today(pg_temp.u(101)), 'who issues invoices alone reads the last run, and no planned expense');
+select is(pg_temp.run_as(2, format('select count(*)::text from public.billing_refusals where workspace_id = %L', pg_temp.u(101))), 'ERR 42501',
+  'the list is read through the function alone, not in its table');
+select is(pg_temp.run_as(2, format('select count(*)::text from public.billing_runs where workspace_id = %L', pg_temp.u(101))), 'ERR 42501',
+  'and so is the last run');
+update public.workspaces set role_permissions = role_permissions - 'member' where id = pg_temp.u(101);
+select is(pg_temp.run_as(3, format('select (public.export_my_data(%L) #>> ''{invoices_not_issued,0,code}'')', pg_temp.u(101))), 'server_fault',
+  'a person exports what could not be made for them');
 drop trigger synthetic_failure on public.expense_occurrences;
 drop trigger synthetic_collision on public.expense_occurrences;
 select is(public.sweep_expense_schedules() || pg_temp.refusals(101), '2', 'the next run writes both, and nothing is left');

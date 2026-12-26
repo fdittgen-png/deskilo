@@ -30,6 +30,8 @@ create table public.billing_runs (
 );
 select public.ensure_system_columns('billing_runs');
 select public.ensure_table_guards('public.billing_runs', array['issueInvoices']);
+-- read through billing_run_overview_v1 alone
+revoke all on table public.billing_runs from public, anon, authenticated;
 comment on table public.billing_runs is
   'One row per business: the day through which the run that issues invoices by itself has looked, when it ran last, and how many invoices it issued and could not issue that day.';
 
@@ -52,6 +54,8 @@ create table public.billing_refusals (
 create index billing_refusals_member on public.billing_refusals (member_id);
 select public.ensure_system_columns('billing_refusals');
 select public.ensure_table_guards('public.billing_refusals', array['issueInvoices']);
+-- read through billing_run_overview_v1 alone: it leaves the planned expenses out for who may not see them
+revoke all on table public.billing_refusals from public, anon, authenticated;
 comment on table public.billing_refusals is
   'What a run could not make by itself, one row per customer, month and kind, with the code of the reason and the first and last time it was tried. The row goes when it is made, when its time is over, and with the person it is about.';
 
@@ -714,6 +718,12 @@ revoke execute on function public.billing_run_overview_v1(uuid) from public, ano
 grant execute on function public.billing_run_overview_v1(uuid) to authenticated;
 comment on function public.billing_run_overview_v1(uuid) is
   'The last run of a business and what its runs could not make, with the reason, for whoever issues its invoices.';
+
+-- ── 7. a person's own export carries what could not be issued to them ─────────────────────────────────────────────────
+-- BEGIN PERSONAL EXPORT ROWS (one row per table the personal export reads whole; a new table is appended)
+insert into public.personal_export_tables (export_key, table_name, person_column, scope) values
+('invoices_not_issued', 'billing_refusals', 'member_id', 'member');
+-- END PERSONAL EXPORT ROWS
 
 notify pgrst, 'reload schema';
 
