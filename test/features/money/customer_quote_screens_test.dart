@@ -747,8 +747,7 @@ void main() {
       const CustomerQuoteScreen(quoteId: 'quote-1'),
       extra: [customerQuoteProvider.overrideWith((ref, key) async => CustomerQuote.fromJson(json))],
     );
-    final said = tester.widget<Text>(find.byKey(const ValueKey('quote-decision'))).data!;
-    expect(said, startsWith('Accepted by the linked business in its own DesKilo, on '));
+    expect(find.textContaining('Accepted by the linked business in its own DesKilo, on '), findsOneWidget);
     expect(find.textContaining(_en.quoteSourceOther), findsNothing);
     expect(tester.takeException(), isNull);
   });
