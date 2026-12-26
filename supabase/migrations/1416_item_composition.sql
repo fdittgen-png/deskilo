@@ -483,13 +483,13 @@ begin
     $p$\('stockReceiving',\s*'stock_receipt_allocations',\s*null(::text)?\),$p$,
     $n$\&
     ('stockRecipes', 'item_compositions', 'first_revision'),$n$);
-  if v_def is null then raise exception 'feature_record_sources: the line of stockReceiving is not there once'; end if;
+  if v_def is null then raise exception 'feature_record_sources: the line of stockReceiving is not there once' using errcode = 'P0001'; end if;
   execute v_def;
   v_def := pg_temp.place_replace(pg_get_functiondef('public.feature_records_v1(uuid, text[])'::regprocedure),
     $p$when 'named_lot' then [^\n]*$p$,
     $n$\&
         when 'first_revision' then $r$r.revision = 1$r$$n$);
-  if v_def is null then raise exception 'feature_records_v1: the rows of a named lot are not there once'; end if;
+  if v_def is null then raise exception 'feature_records_v1: the rows of a named lot are not there once' using errcode = 'P0001'; end if;
   execute v_def;
 end $patch$;
 
