@@ -11407,6 +11407,8 @@
     "description": "#969 navigation style: featureNavigationStyleDesc"
   },
   "featureNeedSwitchedOff": "Ausgeschaltet, aber gebraucht für {feature}: {needs}. Bis Sie wählen, arbeitet „{feature}“ wie bisher.",
+  "featureNeededHere": "Braucht die Funktion „{function}“, die ausgeschaltet ist.",
+  "featureNeededWho": "Einschalten kann sie der Inhaber des Unternehmens oder eine Person mit dem Recht „{right}“.",
   "featureNeedsNewerInstallation": "Diese Installation ist für diese Funktion zu alt. Sie braucht {feature} ab Schema {since}; bitten Sie die Person, die den Server betreibt, ihn zu aktualisieren.",
   "@featureNeedsNewerInstallation": {
     "description": "#3729 Note under a feature's switch, for an administrator: the installation hosting the workspace is older than the feature needs",

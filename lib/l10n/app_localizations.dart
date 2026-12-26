@@ -33490,6 +33490,18 @@ abstract class AppLocalizations {
   /// **'Switched off, but needed for {feature}: {needs}. Until you choose, “{feature}” works as before.'**
   String featureNeedSwitchedOff(String feature, String needs);
 
+  /// Under a button that is not active because a second function it needs is off; the button Switch it on may follow
+  ///
+  /// In en, this message translates to:
+  /// **'Needs {function}, which is switched off.'**
+  String featureNeededHere(String function);
+
+  /// Follows featureNeededHere for a person who may not switch functions; right is the name of that right
+  ///
+  /// In en, this message translates to:
+  /// **'The owner of the business can switch it on, or a person with the right “{right}”.'**
+  String featureNeededWho(String right);
+
   /// #3729 Note under a feature's switch, for an administrator: the installation hosting the workspace is older than the feature needs
   ///
   /// In en, this message translates to:

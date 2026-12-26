@@ -646,6 +646,8 @@ Molte funzionalità dipendono da un’altra. **Pagamenti online** richiede **Sch
 | Riattiva la funzionalità madre | Le figlie che erano attive tornano subito a funzionare. |
 | Disattiva un intero processo o sottoprocesso mentre qualcosa ne ha ancora bisogno | Rifiuta e indica chi ne ha bisogno («… è ancora necessaria per: …»), a meno che non scelga **Disattiva comunque, conserva le impostazioni** o di disattivare anche le dipendenti. |
 
+Alcuni pulsanti richiedono una seconda funzionalità oltre a quella della loro pagina: **Fattura ora**, nella prenotazione di una sala noleggiata, richiede **Fatture singole**, e **Aggiungi un contratto** richiede **Scorte dalle spese**. Finché la seconda è disattivata, il pulsante resta al suo posto, inattivo, e sotto l’app dice: «Richiede la funzione «Fatture singole», che è disattivata.» Chi può attivare le funzionalità trova **Attivare** accanto alla frase: l’app chiede prima conferma dove la chiede anche l’elenco degli interruttori, poi il pulsante funziona subito, sulla stessa pagina e con ciò che aveva già scritto. Gli altri leggono chi può attivarla.
+
 **Da sapere**
 
 - Una figlia attiva che attende la funzionalità madre fa comparire nel suo processo la dicitura **Richiede attenzione**. È l’unico stato in cui un interruttore e l’app non concordano, quindi vale la pena dargli un’occhiata. Veda [Attivare una funzionalità in sicurezza](#attivare-una-funzionalità-in-sicurezza).

@@ -9,6 +9,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/needed_function.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -198,9 +199,9 @@ class _LeaseDialogState extends ConsumerState<_LeaseDialog> {
       message: 'lease save failed',
       requestId: _requestId,
       errorText: context.l10n.leaseRefused,
-      action: () async {
+      action: () => writeNeeding(ref, NeededFunction.expenses, () async {
         await ref.read(leaseCommandProvider).save(widget.workspaceId, sent);
-      },
+      }),
     );
     if (ok && mounted) navigator.pop(true);
   }
@@ -346,10 +347,14 @@ class _LeaseDialogState extends ConsumerState<_LeaseDialog> {
         ),
       actions: [
         cancel,
-        FilledButton(
-          key: const ValueKey('lease-save'),
-          onPressed: _save,
-          child: Text(l10n.commonSave),
+        NeedsFunction(
+          function: NeededFunction.expenses,
+          align: CrossAxisAlignment.end,
+          button: (context, {required ready}) => FilledButton(
+            key: const ValueKey('lease-save'),
+            onPressed: ready ? _save : null,
+            child: Text(l10n.commonSave),
+          ),
         ),
       ],
     );

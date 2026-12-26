@@ -10618,6 +10618,8 @@ Muchas funciones cuelgan de otra. **Pagos en línea** necesita **Pestaña Finanz
 | Vuelve a activar la función de origen | Las dependientes que estaban activadas vuelven a funcionar al instante. |
 | Desactiva un proceso o subproceso entero mientras algo aún lo necesita | Se niega y nombra quién lo necesita («… sigue siendo necesaria para: …»), salvo que elija **Desactivar igualmente, conservar sus ajustes** o desactivar también a los dependientes. |
 
+Algunos botones necesitan una segunda función además de la de su página: **Facturar ahora**, en la reserva de una sala alquilada, necesita **Facturas independientes**, y **Añadir un contrato** necesita **Suministros desde gastos**. Mientras la segunda está desactivada, el botón sigue en su sitio, inactivo, y debajo la aplicación dice: «Necesita la función «Facturas independientes», que está desactivada.» Quien puede activar funciones encuentra **Activar** junto a la frase: la aplicación pregunta antes donde también lo hace la lista de interruptores, y después el botón funciona al instante, en la misma página y con lo que usted ya había escrito. Los demás leen quién puede activarla.
+
 **Conviene saber**
 
 - Una función dependiente que está activada pero espera a su función de origen hace que su proceso muestre **Requiere atención**. Es el único estado en que un interruptor y la aplicación no coinciden, así que merece una mirada. Véase [Active una función con seguridad](help:setup.features.safely).

@@ -18,5 +18,7 @@
   "featureSwitchOnTitle": "{feature} einschalten?",
   "featureSwitchOnNeeds": "Gebraucht für {features}: {needs}. {count, plural, one{{count} Funktion wird eingeschaltet.} other{{count} Funktionen werden eingeschaltet.}}",
   "featureNeedSwitchedOff": "Ausgeschaltet, aber gebraucht für {feature}: {needs}. Bis Sie wählen, arbeitet „{feature}“ wie bisher.",
-  "featureComesOnWith": "{feature}: geht mit {needs} an"
+  "featureComesOnWith": "{feature}: geht mit {needs} an",
+  "featureNeededHere": "Braucht die Funktion „{function}“, die ausgeschaltet ist.",
+  "featureNeededWho": "Einschalten kann sie der Inhaber des Unternehmens oder eine Person mit dem Recht „{right}“."
 }

@@ -29029,6 +29029,24 @@
       }
     }
   },
+  "featureNeededHere": "Needs {function}, which is switched off.",
+  "@featureNeededHere": {
+    "description": "Under a button that is not active because a second function it needs is off; the button Switch it on may follow",
+    "placeholders": {
+      "function": {
+        "type": "String"
+      }
+    }
+  },
+  "featureNeededWho": "The owner of the business can switch it on, or a person with the right “{right}”.",
+  "@featureNeededWho": {
+    "description": "Follows featureNeededHere for a person who may not switch functions; right is the name of that right",
+    "placeholders": {
+      "right": {
+        "type": "String"
+      }
+    }
+  },
   "featureNeedsNewerInstallation": "This installation is too old for this feature. It needs {feature} from schema {since}; ask whoever runs the server to update it.",
   "@featureNeedsNewerInstallation": {
     "description": "#3729 Note under a feature's switch, for an administrator: the installation hosting the workspace is older than the feature needs",
