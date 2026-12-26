@@ -100,6 +100,7 @@ language sql stable security definer set search_path to 'public' as $function$
   select * from public.item_parts_on_day(p_item_id, p_variant_id, p_quantity, null)
 $function$;
 revoke execute on function public.item_parts_on_day(uuid, uuid, numeric, date) from public, anon, authenticated;
+revoke execute on function public.item_parts_of(uuid, uuid, numeric) from public, anon, authenticated;
 
 -- Whether an item as a whole is made of others: by its own composition, or because each of its variants has one.
 create or replace function public.item_is_composed(p_item_id uuid)
