@@ -180,7 +180,7 @@ Map<String, Object?> _invoiceLegalMentionData(
     counterpartyCategory: invoice.counterpartyCategory,
     rateExemptionReasons: rateReasons,
     frozen: invoice.legalClauses,
-  ), lines: invoice.lines, asOf: isoDay(invoice.issuedAt));
+  ), lines: isLegacyInvoice(invoice) ? const [] : invoice.lines, asOf: isoDay(invoice.issuedAt));
   // The stamp duty is due because no VAT is: it is said under the reason.
   final stamp = stampDutyMention(invoice);
   return {
@@ -419,7 +419,10 @@ typedef StatutoryMentionInput = ({
 });
 
 /// `vat_exigibility_mention` and `exemption_reason` of a document. Its
-/// [lines] decide whether the first speaks of services alone.
+/// [lines] decide whether the first speaks of services alone: where an issued
+/// invoice froze a day of its own for goods, and on a preview where the
+/// invoice would freeze one on [asOf]. A document without [lines] has one
+/// sentence for everything.
 @visibleForTesting
 Map<String, Object?> statutoryMentionData(
   StatutoryMentionInput c, {
@@ -454,14 +457,18 @@ Map<String, Object?> statutoryMentionData(
                           asOf: asOf,
                           reference: reference,
                         );
+  final onReceipts = c.frozen?.onPaymentBasis ?? taxPointBasisOf(legal, country, reference: reference).onReceipts;
+  // The rule of the goods is not confirmed yet, so a reference without a day answers with the one before it. The day is
+  // handed to this question alone: the choice of the seller above is read as it always was.
+  final goods = c.frozen?.goodsExigibility ??
+      goodsExigibilityOf(onReceipts ? 'payment' : 'invoice', country, asOf: asOf, reference: reference);
   return {
     // #896 — WHEN the tax falls due, said on the document.
     'vat_exigibility_mention': exigibilityMention(
       regime: regime,
       sellerCountry: country,
-      onPaymentBasis:
-          c.frozen?.onPaymentBasis ?? taxPointBasisOf(legal, country, reference: reference).onReceipts,
-      apart: c.frozen?.goodsExigibility == goodsAtDelivery ? lines : const [],
+      onPaymentBasis: onReceipts,
+      apart: goods == goodsAtDelivery ? lines : const [],
       asOf: asOf,
       reference: reference,
     ),
