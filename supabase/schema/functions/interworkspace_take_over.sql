@@ -41,9 +41,10 @@ begin
         raise exception 'the change is not taken over: %', v_told ->> 'refusal' using errcode = 'DKQ19';
       end if;
     end if;
-  exception when others then
-    -- two transactions that meet are for the server to settle: the sender's command is tried again as a whole
-    if sqlstate like '40%' then raise; end if;
+  -- each code that ends in 000 stands for its whole class: a refusal of the business rules, a value or a state that does not fit,
+  -- a missing right. Two transactions that meet (class 40) are not among them: the server settles those with the whole command.
+  exception when sqlstate 'DK000' or plpgsql_error or data_exception or integrity_constraint_violation or object_not_in_prerequisite_state
+      or insufficient_privilege then
     raise log 'linked order % waits for a person: % %', p_id, sqlstate, sqlerrm;
   end;
   select * into v_row from public.interworkspace_orders o where o.id = p_id;

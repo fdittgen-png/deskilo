@@ -7,6 +7,8 @@ import 'package:meta/meta.dart';
 
 import 'link_auto_accept.dart';
 
+export 'link_auto_accept.dart';
+
 /// The side of the open business in a shared order.
 enum CounterpartSide { seller, buyer }
 

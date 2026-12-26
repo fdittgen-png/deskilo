@@ -13,6 +13,7 @@ declare
 begin
   select * into d from public.setting_definitions where key = p_key;
   if not found then raise exception 'unknown setting %', p_key; end if;
+  
   if p_workspace is not null and 'workspace' = any (d.scopes) then
     select s.value into v from public.setting_values s
      where s.scope = 'workspace' and s.workspace_id = p_workspace and s.key = p_key and s.valid_to is null;

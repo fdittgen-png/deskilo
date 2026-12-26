@@ -584,6 +584,7 @@ begin
   return public.amend_customer_order_core(p_workspace_id, (public.customer_order_actor(p_workspace_id)).id, p_order_id);
 end;
 $fn$;
+revoke execute on function public.amend_customer_order_v1(uuid, uuid) from public, anon;
 
 -- Drops the open draft of an order, and the order with it when it was never confirmed.
 -- restates 1253
@@ -593,6 +594,7 @@ begin
   return public.discard_customer_order_draft_core(p_workspace_id, (public.customer_order_actor(p_workspace_id)).id, p_order_id);
 end;
 $fn$;
+revoke execute on function public.discard_customer_order_draft_v1(uuid, uuid) from public, anon;
 
 -- Cancels a confirmed order nothing was delivered of or invoiced from.
 -- restates 1278
@@ -602,6 +604,7 @@ begin
   return public.cancel_customer_order_core(p_workspace_id, (public.customer_order_actor(p_workspace_id)).id, p_order_id, p_reason);
 end;
 $fn$;
+revoke execute on function public.cancel_customer_order_v1(uuid, uuid, text) from public, anon;
 
 -- Saves the draft of an order, a new one or the one that was read.
 -- restates 1395
@@ -613,6 +616,7 @@ begin
     p_ordered_on, p_requested_on, p_buyer_reference, p_notes, p_lines, p_header, p_one_time_party, p_request_id);
 end;
 $fn$;
+revoke execute on function public.save_customer_order_draft_v1(uuid, uuid, integer, uuid, date, date, text, text, jsonb, jsonb, jsonb, uuid) from public, anon;
 
 -- Saves a draft purchase order, a new one or the one that was read.
 -- restates 1402
@@ -622,6 +626,7 @@ begin
   return public.save_purchase_order_core(p_workspace_id, public.purchase_order_actor(p_workspace_id), p_request_id, p_expected_revision, p_payload);
 end;
 $fn$;
+revoke execute on function public.save_purchase_order_v1(uuid, uuid, integer, jsonb) from public, anon;
 
 -- Cancels a purchase order that is not received whole.
 -- restates 0681
@@ -631,56 +636,21 @@ begin
   return public.cancel_purchase_order_core(p_workspace_id, public.purchase_order_actor(p_workspace_id), p_order_id, p_revision, p_reason, p_request_id);
 end;
 $fn$;
+revoke execute on function public.cancel_purchase_order_v1(uuid, uuid, integer, text, uuid) from public, anon;
 
 -- The value of a setting for a business or the platform, whoever asks: a sales order that is made by itself takes the seller's way
--- of handing goods over while a person of the buyer is signed in.
-CREATE OR REPLACE FUNCTION public.setting_value_core(p_workspace uuid, p_key text)
- RETURNS jsonb
- LANGUAGE plpgsql
- STABLE SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
+-- of handing goods over while a person of the buyer is signed in. Made from setting_value as it stands, without its question
+-- whether the person signed in belongs to the business; setting_value goes on asking it.
+do $do$
 declare
-  d public.setting_definitions;
-  v jsonb;
-  v_n numeric;
+  -- an old function: a server may hold it with other line breaks, so the passage is found by its words
+  v_core text := regexp_replace(replace(pg_get_functiondef('public.setting_value(uuid,text)'::regprocedure), 'public.setting_value(', 'public.setting_value_core('),
+    'if\s+auth\.uid\(\)\s+is\s+not\s+null\s+and\s+p_workspace\s+is\s+not\s+null.*?end\s+if;\s*', '');
 begin
-  select * into d from public.setting_definitions where key = p_key;
-  if not found then raise exception 'unknown setting %', p_key; end if;
-  if p_workspace is not null and 'workspace' = any (d.scopes) then
-    select s.value into v from public.setting_values s
-     where s.scope = 'workspace' and s.workspace_id = p_workspace and s.key = p_key and s.valid_to is null;
-  end if;
-  if v is null and 'platform' = any (d.scopes) then
-    select s.value into v from public.setting_values s
-     where s.scope = 'platform' and s.key = p_key and s.valid_to is null;
-  end if;
-  v := coalesce(v, d.default_value);
-  if d.type in ('int', 'duration') then
-    v_n := (v #>> '{}')::numeric;
-    v_n := greatest(v_n, coalesce(d.floor_value, v_n), coalesce(d.min_value, v_n));
-    v_n := least(v_n, coalesce(d.max_value, v_n));
-    v := to_jsonb(v_n::bigint);
-  end if;
-  return v;
-end;
-$function$;
+  if position('auth.uid()' in v_core) > 0 or position('public.setting_value_core(' in v_core) = 0 or position('d.default_value' in v_core) = 0 then raise exception 'setting_value is not as expected' using errcode = 'DKQ05'; end if;
+  execute v_core;
+end $do$;
 revoke execute on function public.setting_value_core(uuid, text) from public, anon, authenticated;
-
--- The value of a setting, for a member of the business or the platform's owner.
--- restates 0428
-create or replace function public.setting_value(p_workspace uuid, p_key text)
-returns jsonb language plpgsql stable security definer set search_path to 'public' as $fn$
-declare
-  v jsonb := public.setting_value_core(p_workspace, p_key);
-begin
-  if auth.uid() is not null and p_workspace is not null
-     and not public.is_member_of(p_workspace) and not public.is_platform_owner() then
-    raise exception 'not a member of the workspace';
-  end if;
-  return v;
-end;
-$fn$;
 
 -- The steps of a draft that read a setting of the business. None of them is called by an app, and every command that runs them
 -- has asked for the right of the member it acts for.
@@ -1567,9 +1537,10 @@ begin
         raise exception 'the change is not taken over: %', v_told ->> 'refusal' using errcode = 'DKQ19';
       end if;
     end if;
-  exception when others then
-    -- two transactions that meet are for the server to settle: the sender's command is tried again as a whole
-    if sqlstate like '40%' then raise; end if;
+  -- each code that ends in 000 stands for its whole class: a refusal of the business rules, a value or a state that does not fit,
+  -- a missing right. Two transactions that meet (class 40) are not among them: the server settles those with the whole command.
+  exception when sqlstate 'DK000' or plpgsql_error or data_exception or integrity_constraint_violation or object_not_in_prerequisite_state
+      or insufficient_privilege then
     raise log 'linked order % waits for a person: % %', p_id, sqlstate, sqlerrm;
   end;
   select * into v_row from public.interworkspace_orders o where o.id = p_id;

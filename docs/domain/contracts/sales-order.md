@@ -343,8 +343,8 @@ customer's link with the right to invoice, the buyer at its supplier's link with
 | Rule | What the server does |
 |---|---|
 | The switch | A person in the app, never an assistant; on asks for the function and a confirmed link, off is always possible. Its own side alone reads whether it is on, since when and who switched it on. |
-| At the buyer | A proposed sales order becomes a draft purchase order; the seller's change is written within the limits above; its cancellation is followed while nothing arrived and no bill waits or is approved. |
-| At the seller | A proposed purchase order becomes a draft sales order; the buyer's change becomes an amended draft; its cancellation is followed while nothing was delivered or invoiced. Nothing is confirmed by itself. |
+| At the buyer | A sales order that comes in becomes a draft purchase order; the seller's change is written within the limits above; its cancellation is followed while nothing arrived and no bill waits or is approved. |
+| At the seller | A purchase order that comes in becomes a draft sales order; the buyer's change becomes an amended draft; its cancellation is followed while nothing was delivered or invoiced. Nothing is confirmed by itself. |
 | What waits for a person | A quote, for accepting it places an order; everything a person's acceptance would be refused; and all of it while whoever switched it on is not active or has lost the right. What waited before stays waiting. |
 | The sender | Its own command goes through either way and nothing is half written. It reads that the order or the change was accepted, not how. |
 | Who answered | The member who switched it on, with a mark that only the own side reads. |

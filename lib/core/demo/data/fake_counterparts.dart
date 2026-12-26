@@ -7,6 +7,7 @@ import 'dart:async' show FutureOr;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
+import '../../trace/trace_logger.dart';
 import 'demo_orders_domain.dart';
 
 export 'demo_orders_domain.dart';
@@ -213,8 +214,8 @@ class FakeCounterpartRepository implements CounterpartRepository {
     try {
       await accept(mine, row.id, version: row.versions.last.version, requestId: '${row.id}:auto');
       row.automatic = true;
-    } on PostgrestException {
-      return;
+    } on Exception catch (e, st) {
+      TraceLogger.instance.log(TraceLevel.debug, 'demo', 'linked order waits for a person', error: e, stackTrace: st);
     }
   }
 

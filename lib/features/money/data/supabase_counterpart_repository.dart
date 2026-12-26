@@ -4,7 +4,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/released_call.dart';
 import '../domain/counterpart.dart';
-import '../domain/link_auto_accept.dart';
 
 /// The shared orders of linked businesses, asked of the server. A refusal reaches the caller as the server gave it.
 class SupabaseCounterpartRepository implements CounterpartRepository {

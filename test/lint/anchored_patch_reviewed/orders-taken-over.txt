@@ -7,7 +7,6 @@ cancel_customer_order_v1@1423
 save_customer_order_draft_v1@1423
 save_purchase_order_v1@1423
 cancel_purchase_order_v1@1423
-setting_value@1423
 accept_counterpart_v1@1423
 interworkspace_make_sales_order@1423
 interworkspace_make_purchase_order@1423

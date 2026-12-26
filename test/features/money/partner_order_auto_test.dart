@@ -2,6 +2,7 @@
 //
 // What a linked business sends is taken over by itself where that is switched on: how the app reads the setting, and the
 // rules of the Demo, which are the server's.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/fake_counterparts.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -29,7 +30,7 @@ FakeCounterpartRepository _shared({bool refuses = false, bool confirmed = true})
   },
   documentOf: (_, _, _) => (partners: {'seller', 'buyer'}, revision: 1, terms: _terms, services: const <String>{}),
   make: (_, proposal, _) async {
-    if (refuses) throw const PostgrestException(message: 'refused', code: 'DKQ19');
+    if (refuses) throw const PostgrestException(message: 'refused', code: DkCode.dkq19);
     final kind = proposal.origin == CounterpartKind.purchaseOrder ? CounterpartKind.salesOrder : CounterpartKind.purchaseOrder;
     return (kind: kind, documentId: 'made');
   },
@@ -54,7 +55,8 @@ void main() {
     await shared.setAutoAccept('seller', 'customer', on: true, requestId: 'a');
     await shared.setAutoAccept('buyer', 'supplier', on: true, requestId: 'b');
     final sold = await _send(shared, 'buyer', 'seller', CounterpartKind.purchaseOrder);
-    expect((sold.state, sold.automatic, sold.documents), (CounterpartState.linked, true, {CounterpartKind.salesOrder: 'made'}));
+    expect((sold.state, sold.automatic), (CounterpartState.linked, true));
+    expect(sold.documents, {CounterpartKind.salesOrder: 'made'});
     expect((await shared.of('buyer'))!.first.automatic, isFalse);
     final bought = await _send(shared, 'seller', 'buyer', CounterpartKind.salesOrder);
     expect((bought.state, bought.automatic), (CounterpartState.linked, true));
@@ -73,8 +75,8 @@ void main() {
   test('it is switched on at a confirmed link of one\'s own only, and off again', () async {
     final asked = _shared(confirmed: false);
     Matcher refused(String code) => throwsA(isA<PostgrestException>().having((e) => e.code, 'code', code));
-    await expectLater(asked.setAutoAccept('seller', 'customer', on: true, requestId: 'a'), refused('DKQ22'));
-    await expectLater(asked.setAutoAccept('buyer', 'customer', on: true, requestId: 'a'), refused('DKQ01'));
+    await expectLater(asked.setAutoAccept('seller', 'customer', on: true, requestId: 'a'), refused(DkCode.dkq22));
+    await expectLater(asked.setAutoAccept('buyer', 'customer', on: true, requestId: 'a'), refused(DkCode.dkq01));
     expect(await asked.setAutoAccept('seller', 'customer', on: false, requestId: 'a'), isNull);
     final shared = _shared();
     final on = await shared.setAutoAccept('seller', 'customer', on: true, requestId: 'a');
