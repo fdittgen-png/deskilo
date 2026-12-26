@@ -10,6 +10,7 @@ import '../../../features/workspace/domain/workspace_permission.dart';
 import '../../codes/dk_code.dart';
 import '../../failure/app_failure.dart';
 import '../demo_fixture.dart';
+import '../demo_spaces.dart';
 import '../routing/demo_viewer.dart';
 import 'demo_project_invoice.dart' show DemoProjectRow;
 import 'demo_project_team.dart';
@@ -29,7 +30,7 @@ class DemoProjectBookings {
   bool get _manages => viewer?.permissions.contains(WorkspacePermission.manageReservations) ?? true;
 
   /// The booking [id] of the business; null for one it does not have.
-  Reservation? _find(Object? id) => visit?.reservations.reservations
+  Reservation? _find(Object? id) => visit?.space(DemoSpaceKey.of(workspaceId)).reservations.reservations
       .where((r) => r.workspaceId == workspaceId && r.id == id)
       .firstOrNull;
 
@@ -47,7 +48,7 @@ class DemoProjectBookings {
     if (r.status == ReservationStatus.cancelled || r.status == ReservationStatus.released) {
       throw demoProjectRefused('reservation', 'cancelled');
     }
-    if (visit!.events.events.any(
+    if (visit!.space(DemoSpaceKey.of(workspaceId)).events.events.any(
       (e) => e.reservationId == r.id && e.action == EventAction.created && e.status == EventStatus.pending,
     )) {
       throw demoProjectRefused('reservation', 'undecided');
