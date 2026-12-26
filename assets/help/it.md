@@ -4290,7 +4290,8 @@ Lei vuole dire che cos’è un articolo, quanto costa e se lo vende, lo acquista
 
 - **Altro** mostra la **Descrizione** e l’**Unità di vendita**, che segue l’unità finché Lei non ne sceglie un’altra. Per un articolo esistente, **Categoria, promozione e pagina pubblica** apre il resto sopra il modulo: ciò che ha scritto rimane e viene salvato con il modulo.
 - **Se è stata salvata solo una parte**, il modulo resta aperto e indica che cosa è salvato, che cosa no e perché. Salvi di nuovo: viene inviato solo il resto.
-- **Se nel frattempo qualcun altro ha modificato l’articolo**, il modulo indica che cosa è salvato ora. Un campo che Lei non ha toccato prende il nuovo valore. Controlli i campi e salvi di nuovo.
+- **Se nel frattempo qualcun altro ha modificato l’unità, il codice a barre o un interruttore**, il modulo indica che cosa è salvato ora. Un campo che Lei non ha toccato prende il nuovo valore. Controlli i campi e salvi di nuovo.
+- **Se nel frattempo qualcun altro ha modificato il nome, il prezzo, l’aliquota IVA o la descrizione**, nulla viene sovrascritto. Il modulo resta aperto e indica sotto il campo che cosa è salvato ora e che cosa Lei ha visto. **Prendi 4,80 €** mette nel campo il valore salvato, e Lei salva come sempre. **Tieni il mio** salva ciò che ha scritto; il modulo si salva da solo appena nessuna domanda di questo tipo è aperta. Fino ad allora non viene salvato altro del modulo; solo un articolo che toglie dalla vendita ne è tolto subito.
 - **Se le aliquote IVA o le posizioni non si possono leggere**, il modulo lo dice e propone **Riprova**.
 - **Chi può modificare che cosa.** Nome, prezzo, aliquota e descrizione richiedono il diritto di gestire i servizi, il resto quello di gestire le scorte. Ciò che Lei non può modificare è in grigio, con il diritto necessario.
 
@@ -7388,6 +7389,7 @@ Vende qualcosa che non è un posto: un armadietto, la stampa, il caffè. Lo elen
 **Da sapere**
 
 - Un servizio non viene mai eliminato, solo disattivato, perché le fatture vi fanno riferimento.
+- Se qualcun altro ha modificato lo stesso campo di un servizio mentre Lei lo aveva aperto, nulla viene sovrascritto: il modulo indica sotto il campo che cosa è salvato ora e che cosa Lei ha visto, e Lei prende quel valore o tiene il Suo.
 - Un servizio che proviene da una scorta mostra quanti ne restano, oppure **Esaurito**.
 - Per registrarne uno per un membro, usi **Aggiungi un servizio** sulla sua pagina. Scelga il servizio e la quantità; il pulsante indica l'importo. Il mese è quello in corso; **Un altro mese** permette di tornare indietro.
 - **Mostra sulla nostra pagina pubblica**: la pagina pubblica, la sua scheda in Scopri e la ricerca per servizio riportano i primi 12 servizi pubblici, nell'ordine dell'elenco dei servizi (categoria, poi nome). L'elenco indica quanti servizi sono pubblici e segnala quelli che la pagina non mostra.

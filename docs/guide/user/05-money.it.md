@@ -1825,7 +1825,8 @@ Lei vuole dire che cos’è un articolo, quanto costa e se lo vende, lo acquista
 
 - **Altro** mostra la **Descrizione** e l’**Unità di vendita**, che segue l’unità finché Lei non ne sceglie un’altra. Per un articolo esistente, **Categoria, promozione e pagina pubblica** apre il resto sopra il modulo: ciò che ha scritto rimane e viene salvato con il modulo.
 - **Se è stata salvata solo una parte**, il modulo resta aperto e indica che cosa è salvato, che cosa no e perché. Salvi di nuovo: viene inviato solo il resto.
-- **Se nel frattempo qualcun altro ha modificato l’articolo**, il modulo indica che cosa è salvato ora. Un campo che Lei non ha toccato prende il nuovo valore. Controlli i campi e salvi di nuovo.
+- **Se nel frattempo qualcun altro ha modificato l’unità, il codice a barre o un interruttore**, il modulo indica che cosa è salvato ora. Un campo che Lei non ha toccato prende il nuovo valore. Controlli i campi e salvi di nuovo.
+- **Se nel frattempo qualcun altro ha modificato il nome, il prezzo, l’aliquota IVA o la descrizione**, nulla viene sovrascritto. Il modulo resta aperto e indica sotto il campo che cosa è salvato ora e che cosa Lei ha visto. **Prendi 4,80 €** mette nel campo il valore salvato, e Lei salva come sempre. **Tieni il mio** salva ciò che ha scritto; il modulo si salva da solo appena nessuna domanda di questo tipo è aperta. Fino ad allora non viene salvato altro del modulo; solo un articolo che toglie dalla vendita ne è tolto subito.
 - **Se le aliquote IVA o le posizioni non si possono leggere**, il modulo lo dice e propone **Riprova**.
 - **Chi può modificare che cosa.** Nome, prezzo, aliquota e descrizione richiedono il diritto di gestire i servizi, il resto quello di gestire le scorte. Ciò che Lei non può modificare è in grigio, con il diritto necessario.
 
