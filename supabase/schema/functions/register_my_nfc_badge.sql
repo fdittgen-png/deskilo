@@ -15,6 +15,7 @@ begin
     where workspace_id = p_workspace_id and user_id = auth.uid()
       and status = 'active' and not is_kiosk;
   if v_member.id is null then raise exception 'not an active member'; end if;
+  perform public.require_feature(p_workspace_id, 'nfcBadges');
   -- Normalization contract (0046): lowercase hex, no separators.
   v_uid := lower(regexp_replace(coalesce(p_uid, ''), '[^0-9a-fA-F]', '', 'g'));
   if v_uid !~ '^[0-9a-f]{8,20}$' then

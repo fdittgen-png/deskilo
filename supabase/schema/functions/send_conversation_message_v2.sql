@@ -29,6 +29,7 @@ begin
      and m.status = 'active'
      and p.left_at is null;
   if v_me is null then raise exception 'not in this conversation' using errcode = 'DKN01', detail = 'conversation'; end if;
+  perform public.require_feature(v_conversation.workspace_id, 'memberNotifications');
 
   -- The same request from the same sender, twice at once or once again later: one message, the same answer.
   perform pg_advisory_xact_lock(hashtextextended('conversation_message:' || v_me::text || p_request_id::text, 0));

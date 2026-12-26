@@ -116,7 +116,7 @@ select pg_temp.act_as('00000000-0000-4000-8000-0000001631a5'); select public.fin
 select pg_temp.act_as('00000000-0000-4000-8000-0000001631a6'); select public.finalize_identity_binding();
 select pg_temp.act_as('00000000-0000-4000-8000-0000001631a7'); select public.finalize_identity_binding();
 reset role;
-update public.workspaces set feature_flags = coalesce(feature_flags, '{}'::jsonb) || '{"mcpAccess": true}',
+update public.workspaces set feature_flags = coalesce(feature_flags, '{}'::jsonb) || '{"mcpAccess": true, "coOwner": true}',
   booking_rules = booking_rules || '{"open_weekdays":[1,2,3,4,5,6,7],"granularity":"half_day","work_start_minutes":480,"half_boundary_minutes":720,"work_end_minutes":1080}'
  where id in (current_setting('t.a')::uuid, current_setting('t.b')::uuid);
 insert into public.members (workspace_id, user_id, status) values

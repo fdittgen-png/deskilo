@@ -44,7 +44,7 @@ const _helpers = <({String reason, Set<String> names})>[
 /// The ways a function of the server asks for a switch by its key.
 const _asksBy =
     'feature_effective|feature_effective_in|feature_operation_allowed|capability_admits|command_actor|'
-    'require_overview_functions';
+    'require_overview_functions|require_feature';
 
 /// The files that list, name or propose the switches: a mention there is no gate.
 final _registry = RegExp(
@@ -196,12 +196,15 @@ void main() {
       'asks_itself': "if not public.feature_effective(w, 'alpha') then raise",
       'asks_by_helper': 'perform public.alpha_actor(w);',
       'alpha_actor': "if not feature_effective(p_workspace_id, 'alpha') then raise",
+      'refuses_itself': "perform public.require_feature(v_member.workspace_id, 'alpha');",
       'asks_nothing': "select 'alpha'",
     };
 
     test('a function that asks for another switch, or through no named helper, is found', () {
       expect(_asksFor('asks_itself', 'alpha', sql, const {}), isTrue);
       expect(_asksFor('asks_itself', 'beta', sql, const {}), isFalse);
+      expect(_asksFor('refuses_itself', 'alpha', sql, const {}), isTrue);
+      expect(_asksFor('refuses_itself', 'beta', sql, const {}), isFalse);
       expect(_asksFor('asks_by_helper', 'alpha', sql, const {'alpha_actor'}), isTrue);
       expect(_asksFor('asks_by_helper', 'alpha', sql, const {}), isFalse);
       expect(_asksFor('asks_nothing', 'alpha', sql, const {'alpha_actor'}), isFalse);

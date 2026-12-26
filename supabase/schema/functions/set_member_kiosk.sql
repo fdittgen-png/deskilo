@@ -13,6 +13,9 @@ begin
   if not public.has_permission(v_member.workspace_id, 'operateKiosk') then
     raise exception 'not the owner of this workspace' using errcode = 'DKN01';
   end if;
+  if p_is_kiosk then
+    perform public.require_feature(v_member.workspace_id, 'kioskMode');
+  end if;
   if v_member.is_owner then raise exception 'the owner cannot be a kiosk'; end if;
   if v_member.co_owner <> 'none' then
     raise exception 'a co-owner cannot be a kiosk';
