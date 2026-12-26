@@ -61,8 +61,8 @@ const Set<WorkspaceFeature> featuresWithRecords = {
 };
 
 /// The functions whose records are left out of the export of the business, each for a reason of its own (they are private,
-/// or the bank has them). Nobody counts them for a switch either, but they stay stored like all others: the question names
-/// the function without a number.
+/// the bank has them, or two businesses share them). Nobody counts them for a switch either, but they stay stored like all
+/// others: the question names the function without a number.
 const Set<WorkspaceFeature> featuresWithUncountedRecords = {
   WorkspaceFeature.documents,
   WorkspaceFeature.messagesHub,
@@ -74,6 +74,7 @@ const Set<WorkspaceFeature> featuresWithUncountedRecords = {
   WorkspaceFeature.memberAbsences,
   WorkspaceFeature.managedProfiles,
   WorkspaceFeature.managedProfileAccess,
+  WorkspaceFeature.interWorkspaceOrders,
 };
 
 /// Reads how many records of a function a business has stored.
