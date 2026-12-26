@@ -564,4 +564,4 @@ revoke execute on function public.project_work_v1(uuid, text, jsonb) from public
 comment on function public.project_work_v1(uuid, text, jsonb) is
  'The one door of the project book: reads it, says where a project stands and which documents belong to it, and files, changes, invoices, bills and removes projects and entries; an event is assigned to a member, done and opened again; a time or a sale is billable or not; a project is closed when none of its work is open, takes no new work then, and is opened again. The list says of each time and sale how far it is. A request sent again after a lost answer is answered as replayed and changes nothing; a save on an older state of the project or of an event''s worker is refused. A draft states the project''s kind of service and rate on each line. Whom an entry names gets no right by it.';
 
-select public.set_deskilo_schema_version(1401);
+select public.set_deskilo_schema_version(1402);
