@@ -35,7 +35,7 @@ AS $function$
                'session_buffer_before_minutes', 'session_buffer_after_minutes', 'session_step_minutes', 'session_deposit_percent',
                'promo_price_cents', 'promo_from', 'promo_until'];
 $function$;
-revoke execute on function public.service_saved_columns() from public, anon;
+revoke execute on function public.service_saved_columns() from public, anon, authenticated;
 comment on function public.service_saved_columns() is 'The values of an item that save_service_v1 saves, under the names of their columns.';
 
 -- Notes who changed which value of an item, whatever writes it; what a caller sends for the note itself is not taken.
@@ -63,7 +63,7 @@ begin
   return new;
 end;
 $function$;
-revoke execute on function public.services_value_changes() from public, anon;
+revoke execute on function public.services_value_changes() from public, anon, authenticated;
 comment on function public.services_value_changes() is 'Notes on an item when each of its values was changed last and by whom.';
 
 -- after the rules that settle a value (category, unit, room kind) in the order of the names
