@@ -25,7 +25,6 @@ import 'package:deskilo/core/backend/personal_home.dart';
 import 'package:deskilo/core/backend/personal_home_providers.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/public_directory_repository.dart';
-import 'package:deskilo/features/directory/data/supabase_public_discovery_repository.dart';
 import 'package:deskilo/features/directory/domain/discovery_paging.dart';
 import 'package:deskilo/features/directory/domain/public_workspace.dart';
 import 'package:deskilo/features/directory/presentation/directory_screen.dart';

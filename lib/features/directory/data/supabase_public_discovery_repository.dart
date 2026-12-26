@@ -84,13 +84,13 @@ class SupabasePublicDiscoveryRepository implements PublicDiscoveryRepository {
   Future<BackendEndpoint?> _directory() async {
     try {
       return await directoryHome();
-    } on PostgrestException catch (e, st) {
+    } on Object catch (e, st) {
       if (local == null || !isDeclarationRefused(e)) rethrow;
       TraceLogger.instance.warn(
         'directory',
         'the declaration of the personal home is refused: only the own '
             'installation is listed',
-        error: e.code,
+        error: e.runtimeType,
         stackTrace: st,
       );
       return null;

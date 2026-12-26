@@ -10,6 +10,7 @@
 // repeats another's cards. The directory's own list of sources pages the
 // same way: more directories append new sources and keep every source
 // already listed as it stands.
+import '../../../core/failure/app_failure.dart' show TypedRefusal;
 import 'public_workspace.dart';
 
 /// #3554 — what one discovery listing asks of every source: the words typed,
@@ -91,7 +92,7 @@ class DirectorySource {
 /// Which other installations there are could not be read
 /// ([DirectorySourcesPage.ownOnly]), so whether one of them still shows
 /// something is not known. Never the same as "no longer listed".
-class OtherSourcesUnread implements Exception {
+class OtherSourcesUnread implements TypedRefusal {
   const OtherSourcesUnread();
   @override
   String toString() => 'OtherSourcesUnread()';

@@ -77,10 +77,11 @@ List<DoctorFinding> checkGrantDrift(
       ),
     ];
   }
+  // the question has one column: the right itself
   final live = {
     for (final row in rows)
-      if ('${row['line'] ?? ''}'.trim() case final line when line.isNotEmpty)
-        line,
+      for (final right in row.values)
+        if ('${right ?? ''}'.trim() case final line when line.isNotEmpty) line,
   };
   // An installation always gives some right: without one the question was not
   // answered, and "everything is missing" would be the wrong thing to say.
