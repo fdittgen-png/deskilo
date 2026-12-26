@@ -165,7 +165,10 @@ class MoneyViewData {
   static bool mayMakeMembers(WidgetRef ref) =>
       ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.managedProfiles) &&
       mayManageBillingCustomers(ref) &&
-      purchasePermissionNames(ref).contains('manageMembers');
+      mayManageMembers(ref);
+
+  /// Whether the person keeps the members of the business, with the details of those who have no account.
+  static bool mayManageMembers(WidgetRef ref) => purchasePermissionNames(ref).contains('manageMembers');
 
   /// Whether the person may open the page of a member: who reads the list of the members or manages them.
   static bool mayOpenMembers(WidgetRef ref) =>

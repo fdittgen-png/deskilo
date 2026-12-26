@@ -18116,6 +18116,23 @@
   "localSlotPaymentProvider": "Un prestataire de paiement en ligne",
   "localSlotRecommended": "Recommandé",
   "localSlotSite": "Au moins un site",
+  "mailAddressEnterAction": "Saisir l'adresse e-mail",
+  "@mailAddressEnterAction": {
+    "description": "Invoice page: opens the customer's record, where the missing e-mail address is entered"
+  },
+  "mailAddressIncomplete": "L'adresse {address} n'est pas complète",
+  "@mailAddressIncomplete": {
+    "description": "Invoices and reminders by e-mail: what is typed as the customer's address cannot be one",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "mailAddressOwnAccount": "Le client tient lui-même son adresse e-mail à jour, dans son propre compte",
+  "@mailAddressOwnAccount": {
+    "description": "Invoice page: the customer signs in, so nobody else enters their e-mail address"
+  },
   "mailRefusalInvalid": "une adresse ou la lettre jointe n'était pas valide",
   "@mailRefusalInvalid": {
     "description": "#3774 e-mail refusals: mailRefusalInvalid"
@@ -25195,7 +25212,7 @@
   "@reminderEmailRetry": {
     "description": "#3673 reminders by e-mail: reminderEmailRetry"
   },
-  "reminderEmailTo": "À {recipient}, l'adresse de contact du profil du client",
+  "reminderEmailTo": "À {recipient}, l'adresse e-mail du client",
   "@reminderEmailTo": {
     "description": "#3673 reminders by e-mail: reminderEmailTo",
     "placeholders": {

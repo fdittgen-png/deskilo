@@ -9,9 +9,11 @@
 -- decides. A replay is the issuer's only, and an old pending one is never
 -- sent again. One level served is one reminder: a share or the sweep that
 -- served the level while the e-mail had no outcome is not counted twice.
--- Rolled back.
+-- The reminder, the list of reminders and the invoice page name the same
+-- address: the one of the billing record, then of the account, then of the
+-- managed identity. Rolled back.
 begin;
-select plan(27);
+select plan(38);
 
 do $seed$
 declare ws uuid := '00000000-0000-4000-8000-0000003673b1';
@@ -219,6 +221,97 @@ do $s$ begin
 end $s$;
 select ok(current_setting('t.swept') = '1' and pg_temp.sent('f6') = 1,
           'the sweep served the level while the e-mail had no outcome: resolved delivered, still one reminder');
+
+-- ── which address of the customer ───────────────────────────────────
+-- c4 only a billing record, c5 an account and a billing record, c6 a billing record without an address, c7 a managed
+-- identity, c8 a billing record with half an address beside a good account, c9 one with a line break; invoice 9x
+-- belongs to customer cx, and 99 is of customer c9. d9 is an invoice of another business.
+do $s$
+declare
+  ws constant uuid := '00000000-0000-4000-8000-0000003673b1';
+  other constant uuid := '00000000-0000-4000-8000-0000003673b2';
+  base constant text := '00000000-0000-4000-8000-0000003673';
+begin
+  -- the seed is nobody's session: the last caller above is no member of the other business
+  perform set_config('request.jwt.claims', '', true);
+  insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
+  select (base || s)::uuid, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', s || '@login.test', '',
+         now(), now(), now() from unnest(array['a5', 'a6', 'a8']) s;
+  insert into public.profiles (id, email) select (base || s)::uuid, s || '@remind.test' from unnest(array['a5', 'a6', 'a8']) s
+  on conflict (id) do update set email = excluded.email;
+  insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment)
+  values (other, 'Other', 'FR', 'EUR', 'Europe/Paris', (base || 'a1')::uuid, 'prod');
+  insert into public.members (id, workspace_id, user_id, status, origin, subscription_pct, overage_policy, managed_name, joined_at)
+  select (base || c.id)::uuid, c.ws, (base || c.account)::uuid, c.status, c.origin, 0, 'blocked', 'Customer ' || c.id, now()
+    from (values ('c4', ws, null, 'customer', 'delegated'), ('c5', ws, 'a5', 'active', 'invited'),
+                 ('c6', ws, 'a6', 'active', 'invited'), ('c7', ws, null, 'active', 'delegated'),
+                 ('c8', ws, 'a8', 'active', 'invited'), ('c9', ws, null, 'customer', 'delegated'),
+                 ('d4', other, 'a5', 'active', 'invited'))
+         c(id, ws, account, status, origin);
+  insert into public.billing_parties (member_id, workspace_id, company, email)
+  select (base || b.id)::uuid, b.ws, 'Company ' || b.id, b.email
+    from (values ('c4', ws, 'billing@company.test'), ('c5', ws, 'office@company.test'), ('c6', ws, ''), ('c8', ws, 'anna@'),
+                 ('c9', ws, 'x@company.test' || chr(10) || 'Bcc: y@company.test'), ('d4', other, 'office@other.test'))
+         b(id, ws, email);
+  insert into public.managed_identities (member_id, workspace_id, identity) values
+    ((base || 'c7')::uuid, ws, '{"last_name": "Managed", "email": "managed@remind.test"}');
+  insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents,
+                               currency, member_name, workspace_name, issuer_name, signature, issued_at)
+  select (base || i.id)::uuid, i.ws, (base || i.customer)::uuid, (base || i.issuer)::uuid, 'RM-' || i.id, 'T', '[]'::jsonb,
+         12000, 'EUR', 'A', 'Remind', 'Owner', 'sig', now() - interval '40 days'
+    from (values ('94', ws, 'c4', 'c1'), ('95', ws, 'c5', 'c1'), ('96', ws, 'c6', 'c1'), ('97', ws, 'c7', 'c1'),
+                 ('98', ws, 'c8', 'c1'), ('99', ws, 'c9', 'c1'), ('9b', ws, 'c4', 'c1'), ('d9', other, 'd4', 'd4'))
+         i(id, ws, customer, issuer);
+end $s$;
+-- the answers of one read, as text: may it leave, to whom, why not, and what is typed instead of an address
+create or replace function pg_temp.say(s jsonb) returns text language sql as $f$
+  select concat_ws('|', s ->> 'available', s ->> 'recipient', s ->> 'reason', coalesce(s ->> 'address_problem', 'no key'))
+$f$;
+-- the list of reminders for invoices 94 to 99 and the one of another business, by the end of their id
+create or replace function pg_temp.list_() returns jsonb language sql as $f$
+  select jsonb_object_agg(right(e ->> 'invoice_id', 2), e)
+    from jsonb_array_elements(pg_temp.as_user('a1', $q$select public.reminder_email_targets_v1('00000000-0000-4000-8000-0000003673b1',
+      array(select ('00000000-0000-4000-8000-0000003673' || k)::uuid
+              from unnest(array['94', '95', '96', '97', '98', '99', 'd9', 'f3', 'f7']) k))::text$q$)::jsonb) e
+$f$;
+-- the address on the page of the invoice itself
+create or replace function pg_temp.page(p_invoice text) returns jsonb language sql as $f$
+  select pg_temp.j(pg_temp.as_user('a1', format(
+    'select public.invoice_email_state_v1(''00000000-0000-4000-8000-0000003673b1'', %L)::text',
+    '00000000-0000-4000-8000-0000003673' || p_invoice)))
+$f$;
+create or replace function pg_temp.goes(p text) returns text language sql as $f$
+  select coalesce(pg_temp.j(p) ->> 'error', concat_ws(' ', pg_temp.j(p) ->> 'recipient', pg_temp.j(p) ->> 'recipient_replaced'))
+$f$;
+select is(pg_temp.say(pg_temp.target('94')) || ', ' || pg_temp.goes(pg_temp.begin_('a1', '94', 1, 'a')),
+          'true|billing@company.test||, billing@company.test false',
+          'a reminder to a customer without an account goes to the address of the billing record');
+select is(pg_temp.say(pg_temp.target('f7')), 'true|a2@remind.test||', 'only an account: the address of the account');
+select is(pg_temp.say(pg_temp.target('95')), 'true|office@company.test||',
+          'an account and a billing record: the address entered for invoices');
+select is(pg_temp.say(pg_temp.target('96')), 'true|a6@remind.test||', 'a billing record without an address: the one of the account');
+select is(pg_temp.say(pg_temp.target('97')), 'true|managed@remind.test||', 'no account: the address the business keeps for the member');
+select is(pg_temp.say(pg_temp.target('98')) || ', ' || pg_temp.begin_('a1', '98', 1, 'b'),
+          'false||no_address|anna@, ERROR: the customer has no e-mail address on file',
+          'half an address is named and nothing leaves, least of all to the account behind it');
+select is(pg_temp.say(pg_temp.target('99')) || ', ' || pg_temp.begin_('a1', '99', 1, 'b'),
+          'false||no_address|x@company.test' || chr(10) || 'Bcc: y@company.test, ERROR: the customer has no e-mail address on file',
+          'an address with a line break is none');
+select is((select string_agg(k || ' ' || pg_temp.say(pg_temp.list_() -> k), ', ' order by k)
+             from unnest(array['94', '95', '96', '97', '98', '99', 'f3', 'f7']) k),
+          (select string_agg(k || ' ' || pg_temp.say(pg_temp.target(k)), ', ' order by k)
+             from unnest(array['94', '95', '96', '97', '98', '99', 'f3', 'f7']) k),
+          'the list of reminders says of every customer what the reminder itself says');
+select is((select string_agg(k || ' ' || concat_ws('|', s ->> 'recipient', s ->> 'address_problem'), ', ' order by k)
+             from unnest(array['94', '95', '96', '97', '98', '99', 'f3', 'f7']) k, pg_temp.page(k) s),
+          (select string_agg(k || ' ' || concat_ws('|', s ->> 'recipient', s ->> 'address_problem'), ', ' order by k)
+             from unnest(array['94', '95', '96', '97', '98', '99', 'f3', 'f7']) k, pg_temp.target(k) s),
+          'and the page of the invoice names the same address');
+select is((pg_temp.list_() ? 'd9')::text || ', ' || (pg_temp.target('d9') ->> 'error'), 'false, ERROR: unknown invoice',
+          'an invoice of another business is neither in the list nor told');
+update public.workspaces set environment = 'dev' where id = '00000000-0000-4000-8000-0000003673b1';
+select is(pg_temp.goes(pg_temp.begin_('a1', '9b', 1, 'c')), 'a1@remind.test true',
+          'from the test side the reminder goes to whoever sends it, also for a customer without an account');
 
 select * from finish();
 rollback;

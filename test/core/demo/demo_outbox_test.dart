@@ -8,6 +8,8 @@
 import 'package:deskilo/core/demo/data/demo_class_week.dart';
 import 'package:deskilo/core/demo/data/money/demo_outbox.dart';
 import 'package:deskilo/core/demo/demo_clock.dart';
+import 'package:deskilo/core/demo/demo_space_ids.dart';
+import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_flags.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/core/navigation/routes.dart';
@@ -15,10 +17,12 @@ import 'package:deskilo/core/settings/setting_defaults.g.dart';
 import 'package:deskilo/features/events/domain/session_notice_from_json.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/presentation/event_destination.dart';
+import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/invoice_mail.dart';
 import 'package:deskilo/features/money/domain/reminder_mail.dart';
 import 'package:deskilo/features/money/providers/invoice_mail_providers.dart';
 import 'package:deskilo/features/money/providers/reminder_mail_providers.dart';
+import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/sessions/domain/session_booking.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -123,6 +127,59 @@ void main() {
       });
     },
   );
+
+  test('a customer without an account gets the invoice at the address of their billing record', () async {
+    await withDemoSession((f, outbox, c) async {
+      // the first read of the quotes asks the deposit of Atelier Lumi, a customer who has no account
+      await f.stores.at(DemoSpaceKey.home).customerQuotes.quotes(demoFirstSpaceId);
+      final deposit = f.money.invoices.firstWhere((i) => i.memberId == 'demo-customer-lumi');
+      final mail = c.read(invoiceMailProvider);
+      expect((await mail.state(demoFirstSpaceId, deposit.id)).recipient, 'compta@lumi.example');
+      final sent = await mail.send(
+        workspaceId: demoFirstSpaceId,
+        invoiceId: deposit.id,
+        kind: InvoiceMailKind.first,
+        attemptId: 'lumi-1',
+        letter: _letter,
+      );
+      expect((sent.recipient, outbox.sent.last.recipient), ('compta@lumi.example', 'compta@lumi.example'));
+    });
+  });
+
+  test('the address follows the server\'s order, and half an address is named, never passed over', () async {
+    await withDemoSession((f, outbox, c) async {
+      final customers = f.stores.at(DemoSpaceKey.home).billingCustomers.of(demoFirstSpaceId);
+      final ada = f.money.invoices.firstWhere((i) => i.id == dueReminderInvoice);
+      final account = f.workspaces.memberEmails[ada.memberId]!;
+      // the invoice, the reminder and the list of reminders, for one invoice
+      Future<Set<(String, String)>> says(String invoiceId) async {
+        final page = await c.read(invoiceMailProvider).state(demoFirstSpaceId, invoiceId);
+        final reminder = await c.read(reminderMailProvider).target(demoFirstSpaceId, invoiceId);
+        final line = (await c.read(reminderMailProvider).lines(demoFirstSpaceId, [invoiceId]))[invoiceId]!.target;
+        return {
+          (page.recipient, page.addressProblem),
+          (reminder.recipient, reminder.addressProblem),
+          (line.recipient, line.addressProblem),
+        };
+      }
+
+      void bill(String email) => customers
+        ..removeWhere((p) => p.subjectId == ada.memberId)
+        ..add(BillingParty(subjectId: ada.memberId, revision: 1, draft: BillingPartyDraft(company: 'Ada SARL', email: email)));
+
+      expect(await says(dueReminderInvoice), {(account, '')}, reason: 'only an account');
+      bill('office@ada.example');
+      expect(await says(dueReminderInvoice), {('office@ada.example', '')}, reason: 'entered for invoices, it goes first');
+      bill(' ');
+      expect(await says(dueReminderInvoice), {(account, '')}, reason: 'an empty field asks the account');
+      bill('ada@');
+      expect(await says(dueReminderInvoice), {('', 'ada@')});
+
+      expect(await says(noAddressInvoice), {('', '')});
+      f.workspaces.managedIdentities[demoMemberWithoutAddress] = const PersonalInfo(email: 'kept@business.example');
+      expect(await says(noAddressInvoice), {('kept@business.example', '')}, reason: 'the profile the business keeps');
+    });
+  });
 
   test('a send is once per level, and its attempt id replays it', () async {
     await withDemoSession((f, outbox, c) async {

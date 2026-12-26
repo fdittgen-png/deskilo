@@ -50649,6 +50649,24 @@ abstract class AppLocalizations {
   /// **'At least one site'**
   String get localSlotSite;
 
+  /// Invoice page: opens the customer's record, where the missing e-mail address is entered
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the e-mail address'**
+  String get mailAddressEnterAction;
+
+  /// Invoices and reminders by e-mail: what is typed as the customer's address cannot be one
+  ///
+  /// In en, this message translates to:
+  /// **'The address {address} is not complete'**
+  String mailAddressIncomplete(String address);
+
+  /// Invoice page: the customer signs in, so nobody else enters their e-mail address
+  ///
+  /// In en, this message translates to:
+  /// **'The customer keeps their e-mail address themselves, in their own account'**
+  String get mailAddressOwnAccount;
+
   /// #3774 e-mail refusals: mailRefusalInvalid
   ///
   /// In en, this message translates to:
@@ -75020,7 +75038,7 @@ abstract class AppLocalizations {
   /// #3673 reminders by e-mail: reminderEmailTo
   ///
   /// In en, this message translates to:
-  /// **'To {recipient}, the contact e-mail of the customer\'s profile'**
+  /// **'To {recipient}, the customer\'s e-mail address'**
   String reminderEmailTo(String recipient);
 
   /// #3673 reminders by e-mail: reminderEmailUnconfirmed

@@ -33321,6 +33321,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get localSlotSite => 'Mindestens ein Standort';
 
   @override
+  String get mailAddressEnterAction => 'E-Mail-Adresse eintragen';
+
+  @override
+  String mailAddressIncomplete(String address) {
+    return 'Die Adresse $address ist nicht vollständig';
+  }
+
+  @override
+  String get mailAddressOwnAccount =>
+      'Der Kunde pflegt seine E-Mail-Adresse selbst, in seinem eigenen Konto';
+
+  @override
   String get mailRefusalInvalid =>
       'eine Adresse oder der angehängte Brief war ungültig';
 
@@ -49363,7 +49375,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String reminderEmailTo(String recipient) {
-    return 'An $recipient, die Kontakt-E-Mail aus dem Profil des Kunden';
+    return 'An $recipient, die E-Mail-Adresse des Kunden';
   }
 
   @override

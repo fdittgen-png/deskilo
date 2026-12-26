@@ -9266,7 +9266,8 @@ Sie öffnen eine Rechnung und sehen, wo sie steht, was geschah und das eine, was
 
 **Gut zu wissen**
 
-- **Per E-Mail** sendet die Rechnung an die Kontakt-E-Mail des Kunden, und **Erneut senden** sendet sie noch einmal. Eine vom Anbieter angenommene E-Mail beweist nicht, dass sie gelesen wurde.
+- **Per E-Mail** sendet die Rechnung an die Adresse in den Rechnungsdaten des Kunden. Steht dort keine, geht sie an die Adresse seines Kontos oder, bei einem Mitglied ohne Konto, an die im Profil, das Sie für es führen. **Erneut senden** sendet sie noch einmal, an die Adresse, die dann dort steht. Mahnungen gehen an dieselbe Adresse. Eine vom Anbieter angenommene E-Mail beweist nicht, dass sie gelesen wurde.
+- Sagt die Seite, dass der Kunde keine Adresse hat oder dass eine Adresse nicht vollständig ist, öffnet **E-Mail-Adresse eintragen** die Stelle, an der sie steht. Ein Kunde mit einem Konto pflegt seine Adresse selbst.
 - Von der Testseite geht die Rechnung an Sie, nicht an den Kunden, und die Seite sagt es vor dem Senden: siehe [Wofür ein Testspace da ist](#wofür-ein-testspace-da-ist).
 - Ist sie angehalten, geht keine Mahnung hinaus, bis Sie sie freigeben.
 - Ersetzen oder Stornieren wird angeboten, solange der Rechnung nichts zugeordnet ist, **Den Rest abschreiben**, sobald ein Teil bezahlt wurde. Eine Rechnung wird nie bearbeitet.

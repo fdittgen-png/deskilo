@@ -16,6 +16,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/share/file_sharer.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -314,6 +315,8 @@ class _ReminderQueueScreenState extends ConsumerState<ReminderQueueScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    // watched here, so that the lines are drawn again when recording is switched
+    final filming = ref.watch(recordingPrivacyProvider);
     return Scaffold(
       appBar: pageBar(context, title: l10n.reminderQueueTitle),
       body: ListenableBuilder(
@@ -321,13 +324,14 @@ class _ReminderQueueScreenState extends ConsumerState<ReminderQueueScreen> {
           [_queue, _working, _mail.lines, _mail.notes],
         ),
         builder: (context, _) => _q.isDone
-            ? _result(l10n, _q)
-            : _list(context, l10n, _q),
+            ? _result(l10n, _q, filming: filming)
+            : _list(context, l10n, _q, filming: filming),
       ),
     );
   }
 
-  Widget _list(BuildContext context, AppLocalizations l10n, ReminderQueue q) {
+  /// The lines still to do; [filming] hides the addresses of the customers.
+  Widget _list(BuildContext context, AppLocalizations l10n, ReminderQueue q, {required bool filming}) {
     final next = q.next;
     return Column(
       children: [
@@ -353,7 +357,7 @@ class _ReminderQueueScreenState extends ConsumerState<ReminderQueueScreen> {
                 KitLabel(l10n.reminderQueueLevel(level)),
                 const SizedBox(height: AppSpacing.sm),
                 RowList(
-                  rows: [for (final l in q.ofLevel(level)) _line(l10n, q, l)],
+                  rows: [for (final l in q.ofLevel(level)) _line(l10n, q, l, filming: filming)],
                 ),
               ],
             ],
@@ -388,7 +392,8 @@ class _ReminderQueueScreenState extends ConsumerState<ReminderQueueScreen> {
     );
   }
 
-  Widget _line(AppLocalizations l10n, ReminderQueue q, QueuedReminder line) =>
+  /// One [line] of the queue with what can be done about it; [filming] hides the address of the customer.
+  Widget _line(AppLocalizations l10n, ReminderQueue q, QueuedReminder line, {required bool filming}) =>
       ReminderQueueLineView(
         line: line,
         queue: q,
@@ -397,7 +402,7 @@ class _ReminderQueueScreenState extends ConsumerState<ReminderQueueScreen> {
         row: _mail.lines.value[line.invoiceId],
         mailText: _mail.on
             ? queueMailText(l10n, line, _mail.lines.value[line.invoiceId],
-                _mail.notes.value[line.invoiceId])
+                _mail.notes.value[line.invoiceId], filming: filming)
             : null,
         actions: (
           onPreview: () => _preview(line),
@@ -409,10 +414,11 @@ class _ReminderQueueScreenState extends ConsumerState<ReminderQueueScreen> {
         ),
       );
 
-  Widget _result(AppLocalizations l10n, ReminderQueue q) => ReminderQueueResult(
+  /// What became of the queue; [filming] hides the addresses of the customers.
+  Widget _result(AppLocalizations l10n, ReminderQueue q, {required bool filming}) => ReminderQueueResult(
         queue: q,
         // #3673 — e-mailed and to decide are the server's rows, read again.
-        mailText: (l) => queueMailText(l10n, l, _mail.lines.value[l.invoiceId], null) ?? '',
+        mailText: (l) => queueMailText(l10n, l, _mail.lines.value[l.invoiceId], null, filming: filming) ?? '',
         busy: _working.value != null,
         actions: (
           record: _record,
