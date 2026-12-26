@@ -25,6 +25,7 @@ import '../domain/session_clients.dart';
 import '../providers/client_booking_providers.dart';
 import '../providers/open_places_providers.dart' show openPlacesProvider;
 import '../providers/session_course_providers.dart';
+import '../providers/session_desk_customer_providers.dart' show deskCustomersProvider;
 import '../providers/session_roster_providers.dart';
 import 'appointment_book_button.dart' show mayBookClassForClient;
 import 'client_place_lines.dart';
@@ -226,6 +227,8 @@ class _AddClientSheetState extends ConsumerState<_AddClientSheet> {
     ..invalidate(rosterDayProvider)
     ..invalidate(openPlacesProvider)
     ..invalidate(clientPlaceProvider)
+    // somebody's first booking puts them on the page of the clients, which may stay open behind this one
+    ..invalidate(deskCustomersProvider)
     ..invalidate(clientBookingOptionsProvider);
 
   /// The notice of [answer]; when the check-in opened while the sheet stood open, it offers to check [name] in.

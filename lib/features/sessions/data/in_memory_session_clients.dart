@@ -11,9 +11,11 @@ import '../domain/session_clients.dart';
 /// The most clients one search answers, as the server does.
 const int _found = 20;
 
+/// The clients of a business in memory: found by name, and booked an appointment through the port given.
 class InMemorySessionClients implements SessionClientsPort {
-  /// [appointments] books the appointment; [returning] the clients already known.
-  InMemorySessionClients(this._appointments, {List<SessionClient> returning = const []}) {
+  /// [appointments] books the appointment; [returning] the clients already known; [customers] whom a business has on
+  /// record for its invoices and may book, asked at each search.
+  InMemorySessionClients(this._appointments, {List<SessionClient> returning = const [], this.customers}) {
     _clients.addAll(returning);
   }
 
@@ -21,8 +23,15 @@ class InMemorySessionClients implements SessionClientsPort {
   final List<SessionClient> _clients = [];
   final Map<String, ClientAppointmentAnswer> _answers = {};
 
+  /// The customers of the invoices whom the person who looks may find in a business. They are found beside the clients
+  /// and never among [made]: a booking takes the record they have.
+  final Future<List<SessionClient>> Function(String workspaceId)? customers;
+
   /// The clients made here, by an appointment or by [add], in the order they came.
   final List<SessionClient> made = [];
+
+  /// Whether [memberId] was booked an appointment here.
+  bool appointed(String memberId) => _answers.values.any((a) => a.memberId == memberId);
 
   /// Keeps [client], made by a booking or a walk-in into a class, so that the search finds them.
   void add(SessionClient client) {
@@ -30,12 +39,13 @@ class InMemorySessionClients implements SessionClientsPort {
     _clients.add(client);
   }
 
+  /// The clients and the customers of the invoices whose name holds [query], by name.
   @override
   Future<List<SessionClient>> find(String workspaceId, String query) async {
     final q = foldForSearch(query.trim());
     if (q.length < clientSearchMinLength) return const [];
     return ([
-      for (final c in _clients)
+      for (final c in [..._clients, ...?await customers?.call(workspaceId)])
         if (foldForSearch(c.name).contains(q)) c,
     ]..sort((a, b) => compareNames(a.name, b.name)))
         .take(_found)

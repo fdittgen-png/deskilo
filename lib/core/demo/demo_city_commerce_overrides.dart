@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../features/money/providers/accounting_connection_providers.dart';
 import '../../features/money/providers/asset_providers.dart';
-import '../../features/money/providers/billing_customer_providers.dart';
 import '../../features/money/providers/book_period_providers.dart';
 import '../../features/money/providers/book_profile_providers.dart';
 import '../../features/money/providers/business_receivables_providers.dart';
@@ -58,7 +57,18 @@ import 'demo_space_orders.dart';
 import 'demo_space_pick.dart';
 import 'demo_space_rentals.dart';
 import 'demo_space_routing.dart' show kDemoInstallationId;
-import 'routing/demo_routing_features.dart' show goodsOnDeliveryProvider;
+import 'routing/demo_routing_features.dart'
+    show
+        InMemoryCustomerContacts,
+        billingAccessRepositoryProvider,
+        billingCustomerRepositoryProvider,
+        billingPartyLinkRepositoryProvider,
+        businessLinkRepositoryProvider,
+        customerContactRepositoryProvider,
+        goodsOnDeliveryProvider,
+        linkedInvoiceRepositoryProvider,
+        partyLinkRepositoryProvider,
+        personalBillingAccessRepositoryProvider;
 import 'routing/demo_space_stock_ports.dart' show demoContributionOf, demoStockSeeded, demoSupplyOf;
 import 'seed/demo_business_link_seed.dart';
 import 'seed/demo_freelancer_seed.dart' show demoBillingPartyLinks, demoTellWaitingLink;

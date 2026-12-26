@@ -154,6 +154,14 @@ class BillingParty {
   /// `business`, `consumer`, or null while nobody stated it.
   final String? capacity;
 
+  /// The person whom the business may book into a class or an appointment, by their own name, as the server judges it
+  /// (`session_bookable`): a customer who is kept and not archived. Null for anybody else, and for a company alone, which
+  /// attends nothing.
+  String? get bookablePerson {
+    final person = '${draft.firstName.trim()} ${draft.lastName.trim()}'.trim();
+    return isCustomerOnly && !archived && !oneTime && person.isNotEmpty ? person : null;
+  }
+
   /// The company, else the person: what a list and an invoice call them.
   String get displayName {
     final company = draft.company.trim();

@@ -5943,6 +5943,8 @@ L'équipe inscrit n'importe quel client à un cours à venir, ou réserve un ren
 
 Les personnes qui viennent à vos séances, en tableau : ce que chacune détient et jusqu'à quand, sa dernière visite, ses annulations tardives et ses absences.
 
+Une personne que vous avez seulement facturée jusqu'ici est trouvée aussi quand vous réservez ou vendez et que vous pouvez réserver pour tout le monde : saisissez son prénom ou son nom. Elle n'a pas besoin de compte pour cela, et rejoint ce tableau avec sa première carte ou sa première réservation.
+
 **Étapes**
 
 1. Ouvrez **Clientèle** depuis le menu, dans le groupe du studio.
