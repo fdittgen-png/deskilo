@@ -45,7 +45,12 @@ class ProjectRepository {
 
   /// The entries of all projects with an hour from [from] on and before [to].
   Future<ProjectBook> dated(String workspace, DateTime from, DateTime to) =>
-      _whole(workspace, 'dated', {'from': from.toUtc().toIso8601String(), 'to': to.toUtc().toIso8601String()});
+      // a server of before does not know the last word, and leaves the events without an hour out
+      _whole(workspace, 'dated', {
+        'from': from.toUtc().toIso8601String(),
+        'to': to.toUtc().toIso8601String(),
+        'whole_days': true,
+      });
 
   /// All entries the question [op] with [data] has: the server answers them in parts, and says with each how many there are.
   /// An entry that moved while the parts were read stands once, as it was told last. When the number says that one is

@@ -98,7 +98,9 @@ demoProjects(
     final buys = viewer?.managesPurchases ?? true;
     final book = _bookOf(books, w);
     if (demoAsksAsMember(op, data, viewer)) return _memberTimeOf(book, visit, w, viewer).run(op, data, viewer);
-    if (op == 'list' || demoProjectParts.contains(op)) return _read(book, sales, op, data, buys: buys);
+    if (op == 'list' || demoProjectParts.contains(op)) {
+      return _read(book, sales, op, data, buys: buys, zone: visit?.workspaces.target(w)?.timezone);
+    }
     if (op == 'overview' || op == 'documents') {
       final kept = _booksOn(book, visit, w, data['project'], sales, await records?.call(w) ?? demoNoProjectRecords);
       return op == 'documents' ? kept.documents() : _overview(kept, visit, w, buys: buys);
@@ -156,11 +158,12 @@ const _Row _noTeam = {'worker': null, 'done_on': null};
 /// What an entry says of its goods and whether it is billed, for one of which nothing was said.
 const _Row _noGoods = {'billable': true, 'quantity': null, 'unit': null, 'item': null, 'variant': null};
 
-/// What the [book] answers the question [op] with [data]: all of it, as apps of before ask, or one of its parts.
-_Row _read(_Book book, StandaloneInvoiceCommands Function() sales, String op, _Row data, {required bool buys}) {
+/// What the [book] answers the question [op] with [data]: all of it, as apps of before ask, or one of its parts,
+/// whose days are those of [zone].
+_Row _read(_Book book, StandaloneInvoiceCommands Function() sales, String op, _Row data, {required bool buys, String? zone}) {
   final whole = op == 'list';
   final listed = _listed(book, sales, buys: buys, states: !whole || data['states'] == true);
-  return whole ? listed : demoProjectPart(listed, op, data, buys: buys);
+  return whole ? listed : demoProjectPart(listed, op, data, buys: buys, zone: zone);
 }
 
 /// What the [book] answers a person: how far each entry is by the drafts of [sales], and the cost budgets and what
