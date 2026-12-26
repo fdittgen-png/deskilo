@@ -388,7 +388,7 @@ class WorkspaceParameterTiles {
                     onTap: () => context.push(Routes.reports)),
                   if (ref
                       .watch(enabledFeaturesSyncProvider)
-                      .contains(WorkspaceFeature.invoicing))
+                      .containsAll(const [WorkspaceFeature.invoicing, WorkspaceFeature.dunning]))
                   HelpRow(
                     key: const Key('workspaceSettingsDunning'),
                     contentPadding: EdgeInsets.zero,

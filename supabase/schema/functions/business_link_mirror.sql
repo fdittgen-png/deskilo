@@ -81,7 +81,7 @@ begin
       v_record := public.save_supplier(p_mine, null, v_card ->> 'legal_name', v_card ->> 'vat_id', 'vat',
         v_card ->> 'street', v_card ->> 'postal_code', v_card ->> 'city', v_card ->> 'country_code', '', '');
     elsif v_new then
-      v_record := public.billing_customer_create_v1(p_mine, jsonb_build_object(
+      v_record := public.billing_customer_make(p_mine, jsonb_build_object(
         'company', v_card ->> 'legal_name', 'street', v_card ->> 'street', 'postal_code', v_card ->> 'postal_code',
         'city', v_card ->> 'city', 'country_code', v_card ->> 'country_code', 'vat_id', v_card ->> 'vat_id',
         'legal_id', v_card ->> 'legal_id'));

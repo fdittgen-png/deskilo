@@ -46597,6 +46597,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get refusalQuoteDepositCountry =>
+      'A deposit invoice on a quote is not available in the country of your business. Invoice the quote as a whole.';
+
+  @override
   String refusalReceiptLineTwice(String line) {
     return 'Line $line is named twice in this delivery: enter it once.';
   }

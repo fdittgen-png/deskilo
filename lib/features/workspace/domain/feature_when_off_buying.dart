@@ -26,7 +26,10 @@ const Map<WorkspaceFeature, WhenOff> whenOffBuying = {
     ['change_business_contract_v1', 'create_expense_schedule', 'save_business_contract_v1'],
     'the page of the recurring costs and the expenses that come from them',
   ),
-  WorkspaceFeature.services: ShownNoMore('the catalogue of the services and the record of what a member consumed'),
+  WorkspaceFeature.services: Refuses(
+    ['create_service_v1', 'record_service_charge', 'record_service_charge_v1'],
+    'the catalogue of the services and the record of what a member consumed',
+  ),
   WorkspaceFeature.purchases: Refuses(
     [
       'accept_commitment_variance_v1', 'apply_supplier_credit_note_v1', 'change_business_contract_v1',

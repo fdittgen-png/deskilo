@@ -41,8 +41,8 @@ begin
           'authenticated', 'counter-owner@deskilo.test', '', now(), now(), now()),
          (u_other, '00000000-0000-0000-0000-000000000000', 'authenticated',
           'authenticated', 'counter-member@deskilo.test', '', now(), now(), now());
-  insert into public.workspaces (name, country_code, currency_code, timezone, created_by)
-  values ('Counters', 'FR', 'EUR', 'Europe/Paris', u_owner) returning id into ws;
+  insert into public.workspaces (name, country_code, currency_code, timezone, created_by, feature_flags)
+  values ('Counters', 'FR', 'EUR', 'Europe/Paris', u_owner, '{"invoicing": true, "numberSequences": true}') returning id into ws;
   insert into public.workspaces (name, country_code, currency_code, timezone, created_by)
   values ('Elsewhere', 'FR', 'EUR', 'Europe/Paris', u_owner) returning id into ws2;
   insert into public.members (workspace_id, user_id, is_owner, is_admin, member_number)

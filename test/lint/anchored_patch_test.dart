@@ -584,7 +584,6 @@ const _foundWhenWidened = {
   'member_profile_purposes@0713',
   'preview_my_member_profile@0712',
   'save_book_mapping@0517',
-  'set_payment_credentials@0796',
   'set_personal_preferences@0578',
   'set_personal_preferences@0715',
   'set_personal_preferences@0737',

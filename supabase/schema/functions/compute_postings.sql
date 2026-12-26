@@ -154,7 +154,7 @@ begin
         public.posting_goods_part(i.lines, null, null));
     end if;
     v_postings := array_append(v_postings, public.posting_entry('sales',
-      case when i.total_cents < 0 then 'credit_note' else 'invoice' end, v_day, i.id, i.number, i.currency, v_lines) -> 0);
+      case when i.total_cents < 0 or i.credit_of_invoice_id is not null then 'credit_note' else 'invoice' end, v_day, i.id, i.number, i.currency, v_lines) -> 0);
     if v_paid <> 0 then
       v_postings := array_append(v_postings, public.posting_entry('bank', 'receipt', v_day, i.id, i.number, i.currency,
         public.posting_line(p_issuer_site_id, 'bank', null, v_day, v_paid, true)

@@ -19,11 +19,11 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags,
                                vat_regime, vat_id, legal_id, street, city, postal_code, address, role_permissions)
 values (pg_temp.u(101), 'Terms 4712', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
-        '{"invoicing": true, "standaloneInvoicing": true, "customerQuotes": true, "paymentTermProfiles": true}',
+        '{"invoicing": true, "standaloneInvoicing": true, "billingCustomers": true, "customerQuotes": true, "paymentTermProfiles": true}',
         'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120',
         '4 avenue de Castelnau, 34120 Pézenas', '{"member": ["makeReservations"]}'),
        (pg_temp.u(102), 'Terms off 4712', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(4),
-        '{"invoicing": true, "standaloneInvoicing": true, "customerQuotes": true, "paymentTermProfiles": false}',
+        '{"invoicing": true, "standaloneInvoicing": true, "billingCustomers": true, "customerQuotes": true, "paymentTermProfiles": false}',
         'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120',
         '4 avenue de Castelnau, 34120 Pézenas', '{}');
 -- its first invoice waits for no answer about VAT
