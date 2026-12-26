@@ -3,15 +3,26 @@
 // The switches of a business are written by one function of the server, feature_flags_write: it leaves the row that says who
 // chose them and from where. A function that writes workspaces.feature_flags beside it changes switches and leaves nothing, so
 // this rule fails on it.
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
+
+import 'lint_sources.dart';
 
 /// The functions that may write the switches, each with its reason.
 const _writers = <String, String>{
   'feature_flags_write': 'the one writer: it leaves the row that names the source',
   'workspaces_feature_marks': 'the trigger that keeps the marks of a waiting function; it changes no switch',
 };
+
+/// The callers of the one writer that ask for no right of the business themselves, each with its reason.
+const _askElsewhere = <String, String>{
+  'create_workspace': 'the creation: there is no business yet, whoever is signed in creates their own',
+  'create_workspace_once': 'the creation, for the business it has just created for its caller',
+  'create_organisation_house_once': 'the creation of a house: it asks for the owner of the organisation (organisation_owner_check)',
+};
+
+/// Whether the function [sql] asks for a right of the person who calls it.
+bool asksForARight(String sql) => RegExp(r'\b(has_permission|command_actor|is_owner_of)\s*\(')
+    .hasMatch(sql.replaceAll(RegExp(r'--[^\n]*'), ''));
 
 /// Every way a function writes the switches itself: an update of the column, a business inserted with it, or a trigger that sets it.
 final _writes = [
@@ -28,10 +39,7 @@ bool writesFeatureFlags(String sql) {
 
 void main() {
   test('only the inner function writes the switches of a business', () {
-    final functions = [
-      for (final f in Directory('supabase/schema/functions').listSync())
-        if (f is File && f.path.endsWith('.sql')) f,
-    ];
+    final functions = sqlFiles('supabase/schema/functions');
     expect(functions, isNotEmpty);
     final found = {
       for (final f in functions)
@@ -39,6 +47,18 @@ void main() {
     };
     expect(found, _writers.keys.toSet(),
         reason: 'call feature_flags_write with the source of the choice instead of writing feature_flags');
+  });
+
+  test('who calls the one writer asks for a right, because the writer asks for none', () {
+    final silent = {
+      for (final f in sqlFiles('supabase/schema/functions'))
+        if (f.readAsStringSync() case final sql
+            when sql.contains('perform public.feature_flags_write(') || sql.contains('return public.feature_flags_write('))
+          if (!asksForARight(sql)) f.uri.pathSegments.last.replaceAll('.sql', ''),
+    };
+    expect(silent, _askElsewhere.keys.toSet(), reason: 'ask for the right before the switches are written');
+    expect(asksForARight('begin perform public.feature_flags_write(a, b, null, c); end'), isFalse);
+    expect(asksForARight("begin perform public.command_actor(a, 'manageConfiguration'); end"), isTrue);
   });
 
   test('a function made for it is found, a reading one is not', () {

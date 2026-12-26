@@ -6080,7 +6080,7 @@ routine public.import_floor_plan_v2(p_workspace_id uuid, p_plan jsonb, p_accesso
 routine public.import_floor_plan_v3(p_workspace_id uuid, p_plan jsonb, p_accessories jsonb) -> void | function | definer | volatile | exec:authenticated,service_role | body:0d1d17272fcd
 routine public.import_vat_rate_id(p_workspace_id uuid, p_label text, p_held uuid) -> uuid | function | invoker | stable | exec:service_role | body:74a087af5f11
 routine public.import_workspace_configuration(p_workspace_id uuid, p_configuration jsonb, p_mode text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:60701c52aef0
-routine public.import_workspace_settings_v1(p_workspace_id uuid, p_request_id uuid, p_country text, p_currency text, p_timezone text, p_payment_instructions jsonb, p_flags jsonb, p_answers jsonb, p_levels jsonb, p_expected_version integer, p_answer_sources jsonb, p_level_sources jsonb, p_undecided text[], p_catalogue_version integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:85f4c3f67023
+routine public.import_workspace_settings_v1(p_workspace_id uuid, p_request_id uuid, p_country text, p_currency text, p_timezone text, p_payment_instructions jsonb, p_flags jsonb, p_answers jsonb, p_levels jsonb, p_expected_version integer, p_answer_sources jsonb, p_level_sources jsonb, p_undecided text[], p_catalogue_version integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d67cef4ece4d
 routine public.imported_branding(p_current jsonb, p_incoming jsonb, p_mode text) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:fa95d80a7677
 routine public.imported_feature_flags(p_flags jsonb) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:20dca9eeaf8b
 routine public.imported_lexicon(p_current jsonb, p_incoming jsonb, p_mode text) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:8b21e6a016db
@@ -6440,7 +6440,7 @@ routine public.mcp_my_action_confirmations(p_answered_since timestamp with time 
 routine public.mcp_my_operations(p_installation_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e17d1e163398
 routine public.mcp_op_add_closure_days(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:ae1061a4785e
 routine public.mcp_op_add_walk_in(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:bfc12ee51a13
-routine public.mcp_op_apply_setup_levels(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:cb328bffcb8a
+routine public.mcp_op_apply_setup_levels(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:031888797b85
 routine public.mcp_op_book_appointment(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:9dbc27e44ea3
 routine public.mcp_op_book_appointment_for_client(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:044bcd24877c
 routine public.mcp_op_book_session(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:31c8927bff6b

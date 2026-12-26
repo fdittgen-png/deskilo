@@ -179,7 +179,36 @@ select is((select count(*)::int from public.configuration_choice_events e join p
 select ok(public.feature_raw(w.feature_flags, 'environmentPairs') and public.feature_raw(w.feature_flags, 'stockManagement'),
   'the switches are stored as before') from public.workspaces w where w.id = current_setting('t.new')::uuid;
 
+-- a file that changes switches needs the right to configure; one without switches needs the right to its settings only
+insert into public.workspaces(id,name,country_code,currency_code,timezone,created_by,environment,feature_flags,role_permissions)
+values(pg_temp.ws('b5'),'Settings only','DE','EUR','Europe/Berlin','00000000-0000-4000-8000-0000005471a1','dev','{}','{"admin": ["workspaceSettings"]}');
+insert into public.members(workspace_id,user_id,is_owner,is_admin,status) values
+ (pg_temp.ws('b5'),'00000000-0000-4000-8000-0000005471a1',true,true,'active'),
+ (pg_temp.ws('b5'),'00000000-0000-4000-8000-0000005471a2',false,true,'active');
+create function pg_temp.place(p_suffix text) returns text language sql as $$
+  select concat_ws('|', country_code, currency_code, timezone, public.feature_raw(feature_flags, 'stockManagement')::text, pg_temp.rows(p_suffix)::text)
+    from public.workspaces where id = pg_temp.ws(p_suffix)
+$$;
+select pg_temp.as_user('a2');
+select is(array[public.has_permission(pg_temp.ws('b5'), 'workspaceSettings'), public.has_permission(pg_temp.ws('b5'), 'manageConfiguration')],
+  array[true, false], 'a member who may change the settings and not the features');
+select is(pg_temp.err($$select public.import_workspace_settings_v1(pg_temp.ws('b5'), '00000000-0000-4000-8000-000000547110', 'CH', 'CHF',
+  'Europe/Zurich', null, '{"stockManagement": true}')$$), 'DKN01', 'a file that changes switches needs the right to configure');
+select is(pg_temp.place('b5'), 'DE|EUR|Europe/Berlin|false|0', 'and a refused file leaves the switches, the country, the currency and the time zone');
+select is(pg_temp.err($$select public.import_workspace_settings_v1(pg_temp.ws('b5'), '00000000-0000-4000-8000-000000547111', 'CH', 'CHF',
+  'Europe/Zurich', null, '{}')$$), null, 'the same file without switches goes through');
+select is(pg_temp.place('b5'), 'CH|CHF|Europe/Zurich|false|0', 'with its settings, and no row about switches');
+select pg_temp.as_user('a2', 'assistant');
+select is(pg_temp.err($$select pg_temp.assistant('b5', '{"presentation": "public"}', '00000000-0000-4000-8000-000000547112')$$), 'DKN01',
+  'the setup through an assistant needs the right of the person to configure');
+select is(array[(select count(*)::int from public.workspace_setup_journeys where workspace_id = pg_temp.ws('b5')), pg_temp.rows('b5')],
+  array[0, 0], 'and a refused one leaves no level and no row');
+select pg_temp.as_user('a1', 'assistant');
+select is(pg_temp.assistant('b5', '{"presentation": "public"}', '00000000-0000-4000-8000-000000547113') ->> 'status', 'completed',
+  'the same through the assistant of the owner is applied');
+
 -- who may read, and whose rows
+select pg_temp.as_user('a1');
 select is((select count(*)::int from jsonb_array_elements(public.feature_choices_v1(pg_temp.ws('b3')) -> 'choices') c
             where c ->> 'key' = 'stockManagement'), 0, 'a business reads only its own rows');
 select pg_temp.as_user('a2');

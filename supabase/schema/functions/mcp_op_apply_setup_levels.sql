@@ -25,6 +25,9 @@ begin
     from jsonb_array_elements(v->'current') e;
   select v_levels || coalesce(jsonb_object_agg(e->>'process', e->>'to'), '{}'::jsonb) into v_levels
     from jsonb_array_elements(v->'changes') e;
+  if auth.uid() is null or not public.has_permission(c.workspace_id, 'manageConfiguration') then
+    perform public.refuse('DKN01', null, 'only an owner changes the features');
+  end if;
   begin
     perform public.feature_flags_write(c.workspace_id, v->'flags', v->'expected', '{"source": "setup_assistant"}'::jsonb,
                                        c.request_id);

@@ -28,8 +28,8 @@ comment on column public.configuration_choice_events.place is
   'The order the rows were written in, for rows of the same transaction.';
 
 -- Writes the switches of a business: p_flags over the stored ones, or in their place with p_replace, as long as the stored ones
--- still are what p_expected says. Leaves one row with p_source and the switches that really change; none when none does. Who may
--- is asked by the caller.
+-- still are what p_expected says. Leaves one row with p_source and the switches that really change; none when none does. It asks
+-- for no right: its caller does.
 create or replace function public.feature_flags_write(
   p_workspace uuid, p_flags jsonb, p_expected jsonb, p_source jsonb, p_request uuid default null, p_replace boolean default false)
 returns jsonb language plpgsql security definer set search_path to 'public' as $$
@@ -119,8 +119,8 @@ end $$;
 revoke execute on function public.set_feature_flags(uuid, jsonb, jsonb) from public, anon;
 grant execute on function public.set_feature_flags(uuid, jsonb, jsonb) to authenticated;
 
--- setup_journey_store: the write of setup_journey_write, for a caller that has settled which kind of session may. A level may
--- also be assumed: chosen by an assistant.
+-- setup_journey_store: the write of setup_journey_write, with its question for the right to configure. Whether an assistant's
+-- session may write is not asked here: its caller does. A level may also be assumed: chosen by an assistant.
 do $patch$
 declare
   v_def text := pg_get_functiondef(
@@ -155,8 +155,9 @@ revoke execute on function public.setup_journey_write(uuid, jsonb, jsonb, intege
   from public, anon, authenticated;
 
 -- The setup through an assistant, once the person said yes: the switches and the levels together, as the setup in the app. The
--- answers stay as they are, with their sources; a level that changes was chosen by the assistant, so it is assumed.
--- restates 0762
+-- answers stay as they are, with their sources; a level that changes was chosen by the assistant, so it is assumed. The person the
+-- assistant acts for needs the right to configure, beside what the operation asks.
+-- restates 0761
 create or replace function public.mcp_op_apply_setup_levels(c public.mcp_call_context, p_args jsonb)
 returns jsonb language plpgsql security definer set search_path to 'public' as $$
 declare
@@ -178,6 +179,9 @@ begin
     from jsonb_array_elements(v->'current') e;
   select v_levels || coalesce(jsonb_object_agg(e->>'process', e->>'to'), '{}'::jsonb) into v_levels
     from jsonb_array_elements(v->'changes') e;
+  if auth.uid() is null or not public.has_permission(c.workspace_id, 'manageConfiguration') then
+    perform public.refuse('DKN01', null, 'only an owner changes the features');
+  end if;
   begin
     perform public.feature_flags_write(c.workspace_id, v->'flags', v->'expected', '{"source": "setup_assistant"}'::jsonb,
                                        c.request_id);
@@ -213,15 +217,22 @@ begin
       (1, 'public.apply_setup_levels_v1(uuid, jsonb, jsonb, jsonb, jsonb, integer, uuid, jsonb, jsonb, text[], integer)',
        'public\.set_feature_flags\(p_workspace_id, p_flags, p_expected\)',
        'public.feature_flags_write(p_workspace_id, p_flags, p_expected, ''{"source": "setup"}''::jsonb, p_request_id)'),
-      -- the settings of a file
+      -- the settings of a file: one that changes switches needs the right to configure, asked before anything is written
       (2, 'public.import_workspace_settings_v1(uuid, uuid, text, text, text, jsonb, jsonb, jsonb, jsonb, integer, jsonb, jsonb, text[], integer)',
+       'update public\.workspaces\s+set country_code = upper\(p_country\),',
+       'if p_flags is not null and p_flags <> ''{}''::jsonb and not public.has_permission(p_workspace_id, ''manageConfiguration'') then
+    perform public.refuse(''DKN01'', ''{"field": "feature_flags"}''::jsonb, ''only an owner changes the features'');
+  end if;
+  update public.workspaces
+     set country_code = upper(p_country),'),
+      (3, 'public.import_workspace_settings_v1(uuid, uuid, text, text, text, jsonb, jsonb, jsonb, jsonb, integer, jsonb, jsonb, text[], integer)',
        'public\.set_feature_flags\(p_workspace_id, p_flags, null\)',
        'public.feature_flags_write(p_workspace_id, p_flags, null, ''{"source": "file"}''::jsonb, p_request_id)'),
       -- the kind: the inner function leaves the row about the switches; a kind that changes none says so itself
-      (3, 'public.apply_business_kind_v1(uuid, uuid, text, text, integer, text, jsonb, jsonb, text)',
+      (4, 'public.apply_business_kind_v1(uuid, uuid, text, text, integer, text, jsonb, jsonb, text)',
        'public\.set_feature_flags\(p_workspace, p_flags, p_expected\)',
        'public.feature_flags_write(p_workspace, p_flags, p_expected, v_source, p_request_id)'),
-      (4, 'public.apply_business_kind_v1(uuid, uuid, text, text, integer, text, jsonb, jsonb, text)',
+      (5, 'public.apply_business_kind_v1(uuid, uuid, text, text, integer, text, jsonb, jsonb, text)',
        'for v_key in select jsonb_object_keys\(p_flags\) loop.*v_changed,\s*md5\(v_flags_after::text\)\);',
        'v_flags_outcome := case when exists (select 1 from public.configuration_choice_events e
       where e.workspace_id = p_workspace and e.request_id = p_request_id and e.stage = ''flags'') then ''applied'' else ''no_change'' end;
@@ -230,16 +241,16 @@ begin
         (workspace_id, request_id, stage, outcome, actor_user_id, source, target_fingerprint)
       values (p_workspace, p_request_id, ''flags'', ''no_change'', auth.uid(), v_source, md5(v_flags_after::text));
     end if;'),
-      (5, 'public.apply_business_kind_v1(uuid, uuid, text, text, integer, text, jsonb, jsonb, text)',
-       'select coalesce\(feature_flags, ''\{\}''::jsonb\) into v_flags_before from public\.workspaces where id = p_workspace;\s*', ''),
       (6, 'public.apply_business_kind_v1(uuid, uuid, text, text, integer, text, jsonb, jsonb, text)',
-       'v_flags_before jsonb;\s*', ''),
+       'select coalesce\(feature_flags, ''\{\}''::jsonb\) into v_flags_before from public\.workspaces where id = p_workspace;\s*', ''),
       (7, 'public.apply_business_kind_v1(uuid, uuid, text, text, integer, text, jsonb, jsonb, text)',
+       'v_flags_before jsonb;\s*', ''),
+      (8, 'public.apply_business_kind_v1(uuid, uuid, text, text, integer, text, jsonb, jsonb, text)',
        'v_changed jsonb := ''\{\}''::jsonb;\s*v_key text;\s*', ''),
       -- a file, a deployment, or what the caller says it is; the switches of a file take the place of the stored ones
-      (8, 'public.import_workspace_configuration(uuid, jsonb, text)',
-       'feature_flags = case when v_ws \? ''feature_flags'' then public\.imported_feature_flags\(v_ws->''feature_flags''\) else w\.feature_flags end,\s*', ''),
       (9, 'public.import_workspace_configuration(uuid, jsonb, text)',
+       'feature_flags = case when v_ws \? ''feature_flags'' then public\.imported_feature_flags\(v_ws->''feature_flags''\) else w\.feature_flags end,\s*', ''),
+      (10, 'public.import_workspace_configuration(uuid, jsonb, text)',
        'update public\.workspaces w set\s',
        'if v_ws ? ''feature_flags'' then
     perform public.feature_flags_write(p_workspace_id, public.imported_feature_flags(v_ws->''feature_flags''), null,
@@ -251,49 +262,49 @@ begin
   update public.workspaces w set
 '),
       -- a saved configuration, with its name and version
-      (10, 'public.apply_workspace_template(uuid, uuid, text[])',
+      (11, 'public.apply_workspace_template(uuid, uuid, text[])',
        'v_imported := public\.import_workspace_configuration\(',
        'perform set_config(''deskilo.choice_source'', jsonb_build_object(''source'', ''saved_configuration'', ''key'', v_tpl.key,
       ''name'', v_tpl.name, ''version'', v_tpl.template_version)::text, true);
     v_imported := public.import_workspace_configuration('),
-      (11, 'public.apply_workspace_template(uuid, uuid, text[])',
+      (12, 'public.apply_workspace_template(uuid, uuid, text[])',
        '(''tables'', v_tables\), ''merge''\);)',
        '\1
     perform set_config(''deskilo.choice_source'', '''', true);'),
       -- the creation of a business, of its twin, and of a house of an organisation
-      (12, 'public.create_workspace(text, text, text, text, text, boolean, jsonb)',
+      (13, 'public.create_workspace(text, text, text, text, text, boolean, jsonb)',
        'pair_id,\s*feature_flags\)(\s*values \([^;]*coalesce\(p_environment, ''dev''\), v_pair), v_flags\)\s*returning id into ws_id;',
        'pair_id)\1)
   returning id into ws_id;
   if v_flags <> ''{}''::jsonb then
     perform public.feature_flags_write(ws_id, v_flags, null, ''{"source": "creation"}''::jsonb);
   end if;'),
-      (13, 'public.create_workspace(text, text, text, text, text, boolean, jsonb)',
+      (14, 'public.create_workspace(text, text, text, text, text, boolean, jsonb)',
        'pair_id,\s*feature_flags\)(\s*values \([^;]*v_other, v_pair), v_flags\)\s*returning id into twin_id;',
        'pair_id)\1)
     returning id into twin_id;
     if v_flags <> ''{}''::jsonb then
       perform public.feature_flags_write(twin_id, v_flags, null, ''{"source": "creation"}''::jsonb);
     end if;'),
-      (14, 'public.create_workspace_once(uuid, text, text, text, text, text, boolean, jsonb, uuid)',
+      (15, 'public.create_workspace_once(uuid, text, text, text, text, text, boolean, jsonb, uuid)',
        'update public\.workspaces w\s+set feature_flags = coalesce\(w\.feature_flags, ''\{\}''::jsonb\) \|\| ''\{"environmentPairs": true\}''::jsonb\s+from public\.workspaces s\s+where',
        'perform public.feature_flags_write(w.id, ''{"environmentPairs": true}''::jsonb, null, ''{"source": "creation"}''::jsonb)
       from public.workspaces w cross join public.workspaces s
      where'),
-      (15, 'public.create_workspace_twin(uuid)',
+      (16, 'public.create_workspace_twin(uuid)',
        'perform public\.import_workspace_configuration\(twin_id, public\.export_workspace_configuration\(p_workspace_id\), ''mirror''\);',
        'perform set_config(''deskilo.choice_source'', ''{"source": "creation"}'', true);
   perform public.import_workspace_configuration(twin_id, public.export_workspace_configuration(p_workspace_id), ''mirror'');
   perform set_config(''deskilo.choice_source'', '''', true);'),
-      (16, 'public.create_organisation_house_once(uuid, text, text, text, text, text, uuid)',
+      (17, 'public.create_organisation_house_once(uuid, text, text, text, text, text, uuid)',
        'update public\.workspaces set feature_flags = coalesce\(feature_flags, ''\{\}''::jsonb\) \|\| v_flags\s+where id = v_house;',
        'perform public.feature_flags_write(v_house, public.feature_flags_without_marks(v_flags), null, ''{"source": "creation"}''::jsonb);'),
       -- by hand, on the page of the public profile and on the one of the assistants
-      (17, 'public.save_workspace_public_page(uuid, jsonb, boolean, text)',
+      (18, 'public.save_workspace_public_page(uuid, jsonb, boolean, text)',
        'update public\.workspaces set feature_flags=feature_flags \|\| jsonb_build_object\(''publicListings'',p_published\) where id=p_workspace;',
        'perform public.feature_flags_write(p_workspace, jsonb_build_object(''publicListings'', p_published), null,
   ''{"source": "by_hand", "place": "public_page"}''::jsonb);'),
-      (18, 'public.set_workspace_mcp_access(uuid, boolean, boolean)',
+      (19, 'public.set_workspace_mcp_access(uuid, boolean, boolean)',
        'update public\.workspaces set feature_flags = v_current \|\| jsonb_build_object\(''mcpAccess'', p_enabled\)\s+where id = p_workspace_id;',
        'perform public.feature_flags_write(p_workspace_id, jsonb_build_object(''mcpAccess'', p_enabled), null,
       ''{"source": "by_hand", "place": "assistant_access"}''::jsonb);')

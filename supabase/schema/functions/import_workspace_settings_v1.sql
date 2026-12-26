@@ -25,6 +25,9 @@ begin
     perform public.refuse('DKN01', '{"field": "payment_instructions"}'::jsonb,
       'only the owner or someone who manages integrations changes the payment instructions');
   end if;
+  if p_flags is not null and p_flags <> '{}'::jsonb and not public.has_permission(p_workspace_id, 'manageConfiguration') then
+    perform public.refuse('DKN01', '{"field": "feature_flags"}'::jsonb, 'only an owner changes the features');
+  end if;
   update public.workspaces
      set country_code = upper(p_country),
          currency_code = upper(p_currency),
