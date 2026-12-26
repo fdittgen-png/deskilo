@@ -18,6 +18,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_choice_controls.dart';
@@ -72,7 +73,11 @@ class InvoiceFromDocument {
     required this.refusalText,
     required this.settled,
     required this.terms,
+    this.suppliedOn,
   });
+
+  /// Reads the day the goods left, proposed as the service date; null, or an answer of null, proposes today.
+  final Future<DateTime?> Function(WidgetRef ref)? suppliedOn;
 
   /// #4862 -- the payment terms the invoice falls due under: the document's named profile and its customer.
   final InvoiceTermsKey terms;
@@ -194,9 +199,14 @@ class _InvoiceFromDocumentState
     // them, one the person set is never overwritten.
     void follow() {
       final c = _state.value;
-      final service = _serviceTouched ? c.serviceDate : ref.read(businessDayProvider);
-      _state.value = c.withDates(serviceDate: service, dueOn: _dueTouched ? c.dueOn : _offeredDue(service));
+      final today = ref.read(businessDayProvider);
+      final service = _serviceTouched ? c.serviceDate : _suppliedOn ?? today;
+      // goods that left earlier do not shorten the time to pay: the due date counts from today as before
+      final due = _offeredDue(_serviceTouched ? service : today);
+      _state.value = c.withDates(serviceDate: service, dueOn: _dueTouched ? c.dueOn : due);
     }
+
+    if (_source.suppliedOn case final read?) unawaited(_proposeSupplied(read, follow));
 
     ref
       ..listenManual<DateTime>(businessDayProvider, (_, _) => follow())
@@ -210,6 +220,23 @@ class _InvoiceFromDocumentState
         ref.read(invoiceTermsInForceProvider(_source.terms)),
         days: ref.read(invoiceDueDaysProvider),
       );
+
+  /// The day the goods left, once it is read.
+  DateTime? _suppliedOn;
+
+  /// Proposes the day [read] answers through [follow]. A day that cannot be read leaves today, which the person sees and may
+  /// change; an invoice that was checked meanwhile keeps the day it was checked with.
+  Future<void> _proposeSupplied(Future<DateTime?> Function(WidgetRef ref) read, void Function() follow) async {
+    final day = await guardRead<DateTime?>(
+      domain: 'money',
+      message: 'the day of the delivery was not read for the invoice',
+      read: () => read(ref),
+      fallback: (_) => null,
+    );
+    if (day == null || !mounted || _attempt.busy || _attempt.basis != null) return;
+    _suppliedOn = day;
+    follow();
+  }
 
   /// Whether the person has chosen a date: a chosen date is theirs, whatever arrives later.
   bool _serviceTouched = false;

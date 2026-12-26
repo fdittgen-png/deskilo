@@ -22,7 +22,7 @@ class SupabaseUseCatalogueRepository implements UseCatalogueRepository {
           .from(_table)
           .select(
             'id, kind, unit, name, price_minor, currency, active, legacy, sessions, validity_rule, validity_days, '
-            'validity_months, share_pct, quota, quota_period, fee_rule, catalogue_item_id',
+            'validity_months, share_pct, quota, quota_period, fee_rule, catalogue_item_id, category_ids',
           )
           .eq('workspace_id', workspaceId)
           .order('name', ascending: true),

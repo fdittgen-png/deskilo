@@ -11809,6 +11809,12 @@ abstract class AppLocalizations {
   /// **'Title'**
   String get billingCustomerCourtesy;
 
+  /// The customer was saved, its word on the delivery charges was not
+  ///
+  /// In en, this message translates to:
+  /// **'The customer was saved, but not its delivery charges. Save again.'**
+  String get billingCustomerDeliveryChargesNotSaved;
+
   /// the billing customers screen and editor (#4164)
   ///
   /// In en, this message translates to:
@@ -14611,6 +14617,36 @@ abstract class AppLocalizations {
   /// **'The colour {color} was not applied: {pair} would be unreadable.'**
   String brandColorRefused(String color, String pair);
 
+  /// the kinds of activity ticked beside the kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'Tick every one the business gives. Each becomes a category of services with words of its own. Its rooms, teachers and booking rules are set later under Service categories.'**
+  String get businessActivitiesHint;
+
+  /// the kinds of activity ticked beside the kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved: {names}. The reason stands beside each one.'**
+  String businessActivitiesNotSaved(String names);
+
+  /// the kinds of activity ticked beside the kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'Which activities do you give?'**
+  String get businessActivitiesTitle;
+
+  /// the name of a category a kind of activity starts with, with its kind behind it, where another kind has the same name
+  ///
+  /// In en, this message translates to:
+  /// **'{starter} ({kind})'**
+  String businessActivityNameWithKind(String starter, String kind);
+
+  /// the kinds of activity ticked beside the kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'Already there'**
+  String get businessActivityThere;
+
   /// #5203 Intro of the commitments of a contract the business pays itself (telephone, internet, insurance).
   ///
   /// In en, this message translates to:
@@ -14874,6 +14910,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invoices wait until this app can use the national channel of {country}.'**
   String businessKindInvoicesWait(String country);
+
+  /// the kinds of activity ticked beside the kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'The kind of business is saved.'**
+  String get businessKindIsSaved;
 
   /// #4619 the kind sheet: places in use are kept unless unticked
   ///
@@ -16330,6 +16372,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Option effective from (YYYY-MM-DD)'**
   String get chOptionToTaxDate;
+
+  /// Switch: the kind of delivery charge can be used
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get chargeCodeActive;
+
+  /// Under the switch that a delivery charge is in use
+  ///
+  /// In en, this message translates to:
+  /// **'Switched off, no document gets it any more; those that carry it keep it.'**
+  String get chargeCodeActiveHint;
+
+  /// Button that makes a new kind of delivery charge
+  ///
+  /// In en, this message translates to:
+  /// **'Add a delivery charge'**
+  String get chargeCodeAdd;
+
+  /// An amount of a delivery charge is missing, zero or too large
+  ///
+  /// In en, this message translates to:
+  /// **'This amount cannot be used. Give one above zero.'**
+  String get chargeCodeAmountInvalid;
+
+  /// Switch and column: the delivery charge is put on documents without anybody adding it
+  ///
+  /// In en, this message translates to:
+  /// **'Comes by itself'**
+  String get chargeCodeAuto;
+
+  /// Under the switch that a delivery charge comes by itself
+  ///
+  /// In en, this message translates to:
+  /// **'Every quote and order that is delivered gets it when it is saved.'**
+  String get chargeCodeAutoHint;
+
+  /// Field and column: the short word of a kind of delivery charge
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get chargeCodeCode;
+
+  /// Under the field of the code of a delivery charge
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 20 characters. It cannot be changed later.'**
+  String get chargeCodeCodeHint;
+
+  /// The code of a delivery charge is missing or too long
+  ///
+  /// In en, this message translates to:
+  /// **'Give a code of up to 20 characters.'**
+  String get chargeCodeCodeInvalid;
+
+  /// Another delivery charge has the code
+  ///
+  /// In en, this message translates to:
+  /// **'Another delivery charge has this code.'**
+  String get chargeCodeCodeTaken;
+
+  /// Field: the net value of the goods from which the delivery charge is not made
+  ///
+  /// In en, this message translates to:
+  /// **'Free from this value of goods before VAT'**
+  String get chargeCodeFreeFrom;
+
+  /// Under the field of the value from which a delivery charge is free
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it empty to charge it always.'**
+  String get chargeCodeFreeFromHint;
+
+  /// Field and column: the name of a delivery charge as a document prints it
+  ///
+  /// In en, this message translates to:
+  /// **'Name on the document'**
+  String get chargeCodeName;
+
+  /// The name of a delivery charge is missing or too long
+  ///
+  /// In en, this message translates to:
+  /// **'Give a name of up to 80 characters.'**
+  String get chargeCodeNameInvalid;
+
+  /// Title of the form of a new kind of delivery charge
+  ///
+  /// In en, this message translates to:
+  /// **'New delivery charge'**
+  String get chargeCodeNewTitle;
+
+  /// A delivery charge could not be saved
+  ///
+  /// In en, this message translates to:
+  /// **'The delivery charge was not saved. Try again.'**
+  String get chargeCodeNotSaved;
+
+  /// State of a kind of delivery charge that is no longer used
+  ///
+  /// In en, this message translates to:
+  /// **'Switched off'**
+  String get chargeCodeOff;
+
+  /// Field: the VAT rate a delivery charge has of its own
+  ///
+  /// In en, this message translates to:
+  /// **'VAT rate'**
+  String get chargeCodeRate;
+
+  /// A delivery charge with a rate of its own names none that is in use
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a VAT rate that is in use.'**
+  String get chargeCodeRateMissing;
+
+  /// A delivery charge was changed by somebody else since it was opened
+  ///
+  /// In en, this message translates to:
+  /// **'This delivery charge changed since you opened it. Close it and open it again; nothing was saved.'**
+  String get chargeCodeStale;
+
+  /// Field and column: how a delivery charge is taxed
+  ///
+  /// In en, this message translates to:
+  /// **'VAT'**
+  String get chargeCodeVat;
+
+  /// Choice: the delivery charge has a VAT rate of its own instead of that of the goods
+  ///
+  /// In en, this message translates to:
+  /// **'A rate of its own'**
+  String get chargeCodeVatOwn;
+
+  /// The list of the kinds of delivery charge is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No delivery charges yet.'**
+  String get chargeCodesEmpty;
+
+  /// Under the title of the page of the kinds of delivery charge
+  ///
+  /// In en, this message translates to:
+  /// **'The freight, packing and handling your quotes and orders can carry'**
+  String get chargeCodesSubtitle;
 
   /// #4019 — the chip's announcement where it switches houses: the label, then the tooltip's words.
   ///
@@ -20134,6 +20320,12 @@ abstract class AppLocalizations {
   /// **'Another customer group already has this code.'**
   String get customerGroupCodeTaken;
 
+  /// The customer group was saved, its word on the delivery charges was not
+  ///
+  /// In en, this message translates to:
+  /// **'The group was saved, but not its delivery charges. Save again.'**
+  String get customerGroupDeliveryChargesNotSaved;
+
   /// the page of the customer groups: a label, a hint or a refusal
   ///
   /// In en, this message translates to:
@@ -21075,6 +21267,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Carrier: {carrier}'**
   String deliveryCarrierLine(String carrier);
+
+  /// Choice of an order, a customer or a customer group: its orders get delivery charges
+  ///
+  /// In en, this message translates to:
+  /// **'Charged'**
+  String get deliveryChargesPolicyAllow;
+
+  /// First choice of the delivery charges of a line, an order, a customer or a customer group: the level above charges them; source is that level
+  ///
+  /// In en, this message translates to:
+  /// **'Inherited: charged ({source})'**
+  String deliveryChargesPolicyInheritedAllowed(String source);
+
+  /// First choice of the delivery charges of a line, an order, a customer or a customer group: the level above stops them; source is that level
+  ///
+  /// In en, this message translates to:
+  /// **'Inherited: not charged ({source})'**
+  String deliveryChargesPolicyInheritedStopped(String source);
+
+  /// Choice of a line, an order, a customer or a customer group: no delivery charges
+  ///
+  /// In en, this message translates to:
+  /// **'Not charged'**
+  String get deliveryChargesPolicyStop;
 
   /// #4561 the delivery note
   ///
@@ -23859,17 +24075,95 @@ abstract class AppLocalizations {
   /// **'No address yet'**
   String get documentBuyerNoAddress;
 
+  /// button that opens the list of the delivery charges of the business
+  ///
+  /// In en, this message translates to:
+  /// **'Add a charge'**
+  String get documentChargeAdd;
+
+  /// field: the amount of a delivery charge a person typed, without VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Amount before VAT'**
+  String get documentChargeAmount;
+
+  /// under a delivery charge the server added: why it has no field for its amount
+  ///
+  /// In en, this message translates to:
+  /// **'Comes by itself; worked out when the document is saved.'**
+  String get documentChargeAutomatic;
+
+  /// a save is refused because a delivery charge lacks something; label is its name
+  ///
+  /// In en, this message translates to:
+  /// **'the delivery charge “{label}” is not complete'**
+  String documentChargeIncomplete(String label);
+
+  /// a delivery charge that comes by itself was asked for again; label is its name
+  ///
+  /// In en, this message translates to:
+  /// **'“{label}” comes with the next save.'**
+  String documentChargeNextSave(String label);
+
+  /// one part of a delivery charge shared over several VAT rates; both arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} at {rate}'**
+  String documentChargePart(String amount, String rate);
+
+  /// a save is refused because of a delivery charge; label is its name, source the level that stops it
+  ///
+  /// In en, this message translates to:
+  /// **'“{label}” was not saved: delivery charges are stopped ({source}).'**
+  String documentChargeRefused(String label, String source);
+
+  /// tooltip of the button that takes a delivery charge off the document; label is its name
+  ///
+  /// In en, this message translates to:
+  /// **'Remove “{label}”'**
+  String documentChargeRemove(String label);
+
   /// a quote or order is not saved: a delivery charge a person typed stands where a level stops delivery charges; number is the position of the line and arrives formatted, source names the level
   ///
   /// In en, this message translates to:
   /// **'line {number}: delivery charges are stopped ({source})'**
   String documentChargeStopped(String number, String source);
 
+  /// how a delivery charge is taxed: at the rates of the goods it goes with
+  ///
+  /// In en, this message translates to:
+  /// **'VAT as on the goods'**
+  String get documentChargeVatFollows;
+
+  /// how a delivery charge is taxed: at one rate; rate arrives formatted with its percent sign
+  ///
+  /// In en, this message translates to:
+  /// **'VAT {rate}'**
+  String documentChargeVatOwn(String rate);
+
   /// a quote or order is not saved: it has a delivery charge a person typed and the feature is off; number is the position of the line and arrives formatted
   ///
   /// In en, this message translates to:
   /// **'line {number}: delivery charges are switched off'**
   String documentChargesOff(String number);
+
+  /// the block of the delivery charges when they are stopped; source names the level, for example customer or customer group
+  ///
+  /// In en, this message translates to:
+  /// **'No delivery charges here: stopped by the {source}.'**
+  String documentChargesStoppedBy(String source);
+
+  /// On a quote or an order with a typed delivery charge while the business has the function switched off, and as the refusal of its save
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery charges are switched off here. Remove the charge to save the document.'**
+  String get documentChargesSwitchedOff;
+
+  /// title of the block under the lines of a quote or an order with its freight, packing and handling
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery charges'**
+  String get documentChargesTitle;
 
   /// Last row of the list of the customer field: opens the form of a new billing customer, who is then chosen.
   ///
@@ -35611,17 +35905,65 @@ abstract class AppLocalizations {
   /// **'Deliver'**
   String get goodsDeliverAction;
 
+  /// Button in the delivery sheet that opens the day and the place of the delivery
+  ///
+  /// In en, this message translates to:
+  /// **'Change day or place'**
+  String get goodsDeliverChange;
+
+  /// Date field of the delivery sheet: the day the goods left
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered on'**
+  String get goodsDeliverDayField;
+
   /// #4561 the goods delivery of an invoice or a quote
   ///
   /// In en, this message translates to:
   /// **'Delivered.'**
   String get goodsDeliverDone;
 
+  /// Under a line whose document already names its lot or pieces
+  ///
+  /// In en, this message translates to:
+  /// **'The document already names what leaves.'**
+  String get goodsDeliverLineNamed;
+
   /// the box that takes a line delivered whole into this delivery or leaves it for a later one
   ///
   /// In en, this message translates to:
   /// **'Deliver now: {line}'**
   String goodsDeliverLineNow(String line);
+
+  /// The code of a lot
+  ///
+  /// In en, this message translates to:
+  /// **'Lot {lot}'**
+  String goodsDeliverLot(String lot);
+
+  /// A scanned lot or piece with the day it expires
+  ///
+  /// In en, this message translates to:
+  /// **'{goods}, expires {day}'**
+  String goodsDeliverLotExpiry(String goods, String day);
+
+  /// Quantity field of a scanned lot
+  ///
+  /// In en, this message translates to:
+  /// **'{goods} · quantity'**
+  String goodsDeliverLotQuantity(String goods);
+
+  /// Under a line kept by lots when no lot was scanned
+  ///
+  /// In en, this message translates to:
+  /// **'Without a scan, the lot that expires first leaves.'**
+  String get goodsDeliverLotsByExpiry;
+
+  /// Problem of a line whose scanned lots are not as much as it delivers; both quantities arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The lots come to {named}, the line delivers {quantity}.'**
+  String goodsDeliverLotsDiffer(String named, String quantity);
 
   /// #4561 the goods delivery of an invoice or a quote
   ///
@@ -35653,11 +35995,131 @@ abstract class AppLocalizations {
   /// **'Type a quantity on at least one line.'**
   String get goodsDeliverNothing;
 
+  /// First line of the delivery sheet once another day was chosen: the day and the place
+  ///
+  /// In en, this message translates to:
+  /// **'{day} · from {place}'**
+  String goodsDeliverOnFrom(String day, String place);
+
+  /// Refusal of a delivery that names the line and what is wrong with it
+  ///
+  /// In en, this message translates to:
+  /// **'{line}: {why}'**
+  String goodsDeliverPickAt(String line, String why);
+
+  /// Problem at the scan field: the line has all its pieces
+  ///
+  /// In en, this message translates to:
+  /// **'{code} is one too many: all pieces of the line are scanned.'**
+  String goodsDeliverPickComplete(String code);
+
+  /// Problem at the scan field: the goods lie in another place than the delivery leaves from
+  ///
+  /// In en, this message translates to:
+  /// **'{code} lies in another place.'**
+  String goodsDeliverPickElsewhere(String code);
+
+  /// The server refused a scanned lot that has expired
+  ///
+  /// In en, this message translates to:
+  /// **'{code} has expired.'**
+  String goodsDeliverPickExpired(String code);
+
+  /// Problem at the scan field: the goods are no longer in stock
+  ///
+  /// In en, this message translates to:
+  /// **'{code} is no longer in stock.'**
+  String goodsDeliverPickGone(String code);
+
+  /// Problem at the scan field: the code names an item, no lot and no piece
+  ///
+  /// In en, this message translates to:
+  /// **'{code} names the item, not a lot or a piece.'**
+  String goodsDeliverPickItemOnly(String code);
+
+  /// Problem of scanned goods that lie in another place than the delivery leaves from, with that place
+  ///
+  /// In en, this message translates to:
+  /// **'{code} lies in {place}, not where this delivery leaves from.'**
+  String goodsDeliverPickLiesIn(String code, String place);
+
+  /// Problem at the scan field: a lot was scanned for an item kept piece by piece
+  ///
+  /// In en, this message translates to:
+  /// **'{code} is a lot. This item leaves piece by piece: scan each piece.'**
+  String goodsDeliverPickNeedsPiece(String code);
+
+  /// Problem at the scan field: the code belongs to an item that is on no line
+  ///
+  /// In en, this message translates to:
+  /// **'{code} belongs to an item that is not delivered here.'**
+  String goodsDeliverPickOther(String code);
+
+  /// Problem at the scan field: the code was scanned before
+  ///
+  /// In en, this message translates to:
+  /// **'{code} is already on the list.'**
+  String goodsDeliverPickTwice(String code);
+
+  /// Problem at the scan field of a delivery
+  ///
+  /// In en, this message translates to:
+  /// **'{code} is not known here.'**
+  String goodsDeliverPickUnknown(String code);
+
+  /// Under a line kept piece by piece: how many of its pieces were scanned
+  ///
+  /// In en, this message translates to:
+  /// **'{named} of {needed} pieces scanned'**
+  String goodsDeliverPieces(String named, String needed);
+
+  /// Problem of a line kept piece by piece whose pieces are not all scanned
+  ///
+  /// In en, this message translates to:
+  /// **'Pieces still missing: {missing}. Scan every piece that leaves.'**
+  String goodsDeliverPiecesMissing(String missing);
+
+  /// Sentence of the delivery sheet in place of the scan field, for a person without the right to see the stock
+  ///
+  /// In en, this message translates to:
+  /// **'Some goods here are kept piece by piece. To name the pieces, a person needs the right to see the stock: ask someone who has it to enter this delivery.'**
+  String get goodsDeliverPiecesNeedStock;
+
+  /// Problem of a line with more scanned pieces than it delivers
+  ///
+  /// In en, this message translates to:
+  /// **'More pieces are scanned than leave. Take back: {extra}.'**
+  String goodsDeliverPiecesTooMany(String extra);
+
+  /// Problem of a quantity that is no whole number of pieces
+  ///
+  /// In en, this message translates to:
+  /// **'This quantity is no whole number of pieces.'**
+  String get goodsDeliverPiecesWhole;
+
+  /// Choice of the delivery sheet: the stock place the goods leave from
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get goodsDeliverPlaceField;
+
+  /// Problem of the place of a delivery: its goods lie in several places and none of them is the usual one
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where the goods leave from: none of them lie in the usual place.'**
+  String get goodsDeliverPlaceMissing;
+
   /// #4561 the goods delivery of an invoice or a quote
   ///
   /// In en, this message translates to:
   /// **'Quantity delivered now'**
   String get goodsDeliverQuantity;
+
+  /// Field of the delivery sheet for the code of a lot or a piece, typed or scanned
+  ///
+  /// In en, this message translates to:
+  /// **'Scan or type a lot or a piece'**
+  String get goodsDeliverScanField;
 
   /// In the delivery sheet, above the lines grouped by address.
   ///
@@ -35671,6 +36133,18 @@ abstract class AppLocalizations {
   /// **'Deliver goods'**
   String get goodsDeliverSheetTitle;
 
+  /// Tooltip of the button that takes a scanned lot or piece off the list
+  ///
+  /// In en, this message translates to:
+  /// **'Take back {goods}'**
+  String goodsDeliverTakeBack(String goods);
+
+  /// Said after the place of a delivery was changed: the scanned goods that do not lie there were taken off the list
+  ///
+  /// In en, this message translates to:
+  /// **'Not in {place}, so taken back: {goods}'**
+  String goodsDeliverTakenBack(String place, String goods);
+
   /// the first line of the delivery sheet: the delivery is made today; the place the goods leave from is not known
   ///
   /// In en, this message translates to:
@@ -35682,6 +36156,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today · from {place}'**
   String goodsDeliverTodayFrom(String place);
+
+  /// Asked when a scanned code fits several lines of the delivery
+  ///
+  /// In en, this message translates to:
+  /// **'{code} fits several lines. Which one is it for?'**
+  String goodsDeliverWhichLine(String code);
+
+  /// What left of one lot on a delivery: the lot with its day of expiry, then its quantity or its pieces
+  ///
+  /// In en, this message translates to:
+  /// **'{lot}: {goods}'**
+  String goodsDeliveredOfLot(String lot, String goods);
+
+  /// The pieces that left on a delivery, by the code of each
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Piece {codes}} other{Pieces {codes}}}'**
+  String goodsDeliveredPieces(int count, String codes);
 
   /// the title of a document's goods once nothing of them is left to deliver
   ///
@@ -35736,6 +36228,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name exactly as many pieces or lots as this line delivers.'**
   String get goodsDeliveryRefusalPickCount;
+
+  /// Refusal of a delivery: a piece named for a line lies in another place, whose code is shown
+  ///
+  /// In en, this message translates to:
+  /// **'A piece named here lies in {place}, not where this delivery leaves from. Deliver from {place}, or scan a piece that lies here.'**
+  String goodsDeliveryRefusalPickElsewhere(String place);
+
+  /// Refusal of a delivery: a lot or a piece named for a line is past its day
+  ///
+  /// In en, this message translates to:
+  /// **'A lot or piece named here has expired and cannot be delivered. Take it back and scan another one.'**
+  String get goodsDeliveryRefusalPickExpired;
 
   /// Refusal of a delivery: a single piece was named for an item that is tracked by lot, not piece by piece
   ///
@@ -77117,6 +77621,18 @@ abstract class AppLocalizations {
   /// **'The order was not made. {why}'**
   String salesAtOnceOrderMissing(String why);
 
+  /// Why the one press stopped before the delivery: a line is kept piece by piece and its pieces are not named
+  ///
+  /// In en, this message translates to:
+  /// **'Some goods are kept piece by piece: name the pieces that leave.'**
+  String get salesAtOncePieces;
+
+  /// Why the one press stopped after a delivery entered by hand: part of the goods was left out of it
+  ///
+  /// In en, this message translates to:
+  /// **'Part of the goods is still to be delivered.'**
+  String get salesAtOnceRest;
+
   /// an invoice total that holds VAT; the amount arrives formatted with its currency
   ///
   /// In en, this message translates to:
@@ -77992,6 +78508,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'staff, salary, wages, payroll, work contract'**
   String get searchWordsFunctionEmployees;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Goods deliveries"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'serial number, batch, hand over goods, dispatch'**
+  String get searchWordsFunctionGoodsDelivery;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Credit notes for invoices"; words a person would type, not a translation
   ///
@@ -83013,6 +83535,330 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It could not be saved.'**
   String get sessionSaveFailed;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Adults'**
+  String get sessionStarterAdults;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get sessionStarterAdvanced;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Baking'**
+  String get sessionStarterBaking;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Ballet'**
+  String get sessionStarterBallet;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Ballroom dancing'**
+  String get sessionStarterBallroom;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Basics'**
+  String get sessionStarterBasics;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Beard'**
+  String get sessionStarterBeard;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Beginners'**
+  String get sessionStarterBeginners;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Career'**
+  String get sessionStarterCareer;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Catching up'**
+  String get sessionStarterCatchingUp;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Children'**
+  String get sessionStarterChildren;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Classic massage'**
+  String get sessionStarterClassic;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get sessionStarterColour;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Conversation'**
+  String get sessionStarterConversation;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Couples'**
+  String get sessionStarterCouples;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Drawing'**
+  String get sessionStarterDrawing;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Endurance'**
+  String get sessionStarterEndurance;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Exam preparation'**
+  String get sessionStarterExamPreparation;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise therapy'**
+  String get sessionStarterExerciseTherapy;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Face care'**
+  String get sessionStarterFaceCare;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'First assessment'**
+  String get sessionStarterFirstAssessment;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'First consultation'**
+  String get sessionStarterFirstConsultation;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-up'**
+  String get sessionStarterFollowUp;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Groups'**
+  String get sessionStarterGroups;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Guitar'**
+  String get sessionStarterGuitar;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Hair care'**
+  String get sessionStarterHairCare;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Hair removal'**
+  String get sessionStarterHairRemoval;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Haircut'**
+  String get sessionStarterHaircut;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Homework help'**
+  String get sessionStarterHomeworkHelp;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Individual sessions'**
+  String get sessionStarterIndividual;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Intermediate'**
+  String get sessionStarterIntermediate;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Make-up'**
+  String get sessionStarterMakeUp;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Manicure'**
+  String get sessionStarterManicure;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Manual therapy'**
+  String get sessionStarterManualTherapy;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Mobility'**
+  String get sessionStarterMobility;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Modern dance'**
+  String get sessionStarterModern;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Nail art'**
+  String get sessionStarterNailArt;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Painting'**
+  String get sessionStarterPainting;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Pedicure'**
+  String get sessionStarterPedicure;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Personal growth'**
+  String get sessionStarterPersonal;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Piano'**
+  String get sessionStarterPiano;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Pottery'**
+  String get sessionStarterPottery;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Relaxation'**
+  String get sessionStarterRelaxation;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Road signs'**
+  String get sessionStarterRoadSigns;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Self-defence'**
+  String get sessionStarterSelfDefence;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Sewing'**
+  String get sessionStarterSewing;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Shave'**
+  String get sessionStarterShave;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Singing'**
+  String get sessionStarterSinging;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Sports'**
+  String get sessionStarterSports;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Strength'**
+  String get sessionStarterStrength;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Styling'**
+  String get sessionStarterStyling;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Teams'**
+  String get sessionStarterTeams;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get sessionStarterWeight;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'World cuisine'**
+  String get sessionStarterWorldCuisine;
 
   /// #3633 what I hold
   ///
@@ -95468,6 +96314,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A name has 1 to 60 characters.'**
   String get stockReasonNameMalformed;
+
+  /// Refusal: a customer's code can only be asked for on each unit delivered while it is the preferred code for that article.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the preferred code can be asked for on each unit. Make this code the preferred one, or stop asking for it on each unit.'**
+  String get stockReasonNeedsPreferred;
 
   /// #4521 supplier item purchasing terms: stockReasonNotAMultiple
   ///

@@ -285,6 +285,17 @@ The order of our own codes and tags is written twice: in `customer_item_code_res
 
 pgTAP 898 runs these rules.
 
+A preferred code may ask that every unit delivered bears a code of its own (`customer_item_codes.per_unit`; DKG11 at that
+field, `needs_preferred`). A delivered line then takes `unit_codes`, one per unit in the unit that code names, else in the
+item's inventory unit, also from a quote and an invoice. What counts is what the customer asks on the day of the delivery,
+not what the order froze. Too few or too many, a part of a unit, an empty code, one over 96 characters, one twice in the
+delivery, and codes on a line that asks for none are refused before anything moves (DKJ10 with the line and the reason,
+`goods_delivery_unit_codes`). The codes are the customer's own numbering: they stand on the delivery alone
+(`goods_delivery_line_codes`), never become codes or tags of the business, and nothing looks one up. An order and
+`goods_delivery_facts_v1` say what is asked (`unit_codes`) and what left (`delivered_unit_codes`); with
+`customerItemCodes` switched off nothing is asked, and recorded codes stay readable. pgTAP 895 (`delivery_unit_codes`) runs
+this.
+
 ## What is still needed
 
 An order says per goods line what it still needs, before and after it is confirmed. Asking reserves nothing and writes

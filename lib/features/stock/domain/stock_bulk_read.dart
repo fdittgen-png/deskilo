@@ -109,7 +109,7 @@ class BulkPiece {
   final String? lotId;
   final BulkPlace place;
 
-  bool get inStock => state == 'in_stock';
+  bool get inStock => pieceInStock(state);
 
   factory BulkPiece.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'bulk_piece');
@@ -305,3 +305,6 @@ List<BulkCompareRow> compareDelivery(List<ExpectedLine> expected, BulkTally tall
       ),
   ];
 }
+
+/// Whether a piece in the server's [state] lies in one of the business's places.
+bool pieceInStock(String state) => state == 'in_stock';

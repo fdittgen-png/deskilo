@@ -3478,6 +3478,7 @@ Tout ce qu'un client achète pour utiliser l'entreprise figure sur une seule pag
 - Un forfait de jours est valable jusqu'à la fin du mois de son achat ; un carnet pendant ses mois, ou sans limite.
 - Catalogue activé, une réservation de place au-delà de la part du mois utilise les carnets du membre comptés en demi-journées, ceux qui expirent le plus tôt d'abord ; annuler ou déplacer la réservation rend les demi-journées.
 - La page sert à lire et à retrouver : une entrée se modifie toujours sur la page qui la tient.
+- Dans chaque liste, les carnets et les abonnements du studio sont réunis sous l'[activité](help:user.money.service.categories.activity) à laquelle ils servent, après les entrées du coworking. Il en va de même quand un carnet est vendu, ou qu'une place dans un cours est achetée avec un carnet.
 
 ### Catégories de dépenses
 
@@ -3523,6 +3524,19 @@ Les catégories sous lesquelles les services sont présentés, sur la page des s
 - Dans la fiche d’un service déjà enregistré, **Unité de vente** est l’unité dans laquelle une ligne le vend. Laissée vide, elle suit le groupe du service ; le choix vide la rend au groupe.
 - Deux catégories actives ne peuvent pas porter le même nom. Une catégorie n’est jamais supprimée, seulement retirée.
 - La fiche d’un service ne propose que les catégories de cette liste.
+
+#### Une catégorie qui est une activité
+
+Quand **Cours et rendez-vous** est activé, une catégorie peut être une activité : ce que vous enseignez ou soignez, comme le yoga, le français ou le massage. Touchez la catégorie, ou **Nouvelle catégorie**. Sous le nom, sa fiche a quatre parties. Chacune peut rester vide, et ce qui est vide reste comme dans l’entreprise.
+
+- **Type d’activité** est l’un des types proposés, par exemple **École de langues** ou **Cabinet de kinésithérapie**, et apporte les mots de ce type. Avec **Aucun : une catégorie comme les autres**, la catégorie reste un nom.
+- **Mots propres** dit comment cette activité appelle ses cours, qui les donne et qui vient, dans la langue où est l’application pendant que vous écrivez. Un champ vide garde le mot qui s’y lit.
+- **Salles et enseignants** dit où l’activité a lieu et qui la donne. Sans choix, ce sont **Toutes les salles** et **Toutes les personnes qui donnent ses prestations**.
+- **Règles de réservation** dit quand la réservation ouvre et ferme, le délai pour annuler, ce que coûte une annulation tardive ou une absence, le nombre minimum de participants, les places qu’une personne peut réserver et la liste d’attente. La règle de l’entreprise se lit sous chaque champ ; ne remplissez que ce qui diffère ici.
+
+Chaque service de la catégorie parle alors avec les mots de son activité : sur la carte d’un cours, sur la page de réservation, sur la liste d’appel et dans les avis. Dans une entreprise qui donne du yoga et du soutien scolaire, le soutien a un professeur particulier et des élèves, le yoga un professeur et des participants. Un cours ou un rendez-vous n’a lieu que dans les salles de son activité et avec ses personnes : un autre choix n’est pas enregistré, et la raison se lit à la salle ou à la personne. Les cartes sont réunies sous l’activité à laquelle elles servent.
+
+**Voir aussi:** [Cartes et abonnements](help:user.sessions.products) · [Salles des séances](help:user.sessions.rooms) · [Quelles séances proposez-vous ?](help:setup.kind.activities)
 
 ### Profils d’export comptable
 
@@ -3837,7 +3851,7 @@ Choisissez **Nouveau devis**, le client, les dates et ajoutez les lignes. **Enre
 
 **Les lignes forment un tableau.** Sur un ordinateur ou une tablette, chaque ligne est une rangée : **Description**, **Quantité**, **Unité**, **Prix unitaire**, **Taux de TVA** et **Total** ; **Souhaitée pour le** n'est une colonne que si les lignes ont leurs propres jours. Sur un téléphone, chaque ligne est une carte. Une ligne que vous n'avez pas commencée propose tout de suite son article et son service. Ce qu'une ligne peut avoir d'autre (son article, son service et sa variante, où va la marchandise, **Le prix est TTC**, pour combien d'unités vaut le prix, d'où vient le prix) s'ouvre dessous avec le bouton **Plus sur cette ligne** ; une marque sur le bouton dit que quelque chose y est renseigné, et une ligne à laquelle il en manque un élément s'ouvre d'elle-même. Sous un prix unitaire TTC, il est écrit **TVA comprise**. La touche Tab parcourt la rangée dans l'ordre de lecture, et la touche Entrée dans le prix unitaire de la dernière ligne, ou dans son numéro, commence la suivante. Une commande et une facture sans mois s'écrivent de la même façon.
 
-![](assets/help/images/user-money-quotes.fr.bee5c9eb1.jpg)
+![](assets/help/images/user-money-quotes.fr.ba30ca6c4.jpg)
 
 **Un brouillon peut attendre inachevé.** **Enregistrer le brouillon** garde aussi un devis dont les lignes n'ont pas encore de texte, d'article, de variante, de quantité, de prix ou d'unité. Rien n'est rempli à votre place : un prix que vous laissez de côté reste vide, il n'est pas de 0, et un article dont les variantes ont leurs propres prix n'a pas de prix tant que vous n'avez pas choisi la variante. À la place du total, le devis indique alors **Total dès que chaque ligne a un prix**. La page nomme la première ligne à laquelle il manque quelque chose et dit quoi y faire ; **Aller au champ** vous y conduit. **Envoyer** n'envoie rien tant qu'il manque une partie, ni dans l'éditeur ni sur la page du devis, où **Aller au champ** ouvre l'éditeur sur ce champ.
 
@@ -3877,11 +3891,15 @@ Une commande confirmée ne change jamais. Sous **Corrections**, **Modifier** ouv
 
 **Livrer, puis facturer.** Le formulaire de livraison commence par le jour et le lieu d'où partent les biens, par exemple **Aujourd’hui · depuis MAIN** : une livraison se fait aujourd'hui, depuis le lieu d'où votre entreprise vend (un paramètre de l'espace). Quand tout est parti, les biens figurent sous **Livré** au lieu de **À livrer**. Vous pouvez facturer d'abord : **Vérifier la facture** indique alors sous le total convenu ce qui n'est pas encore parti, par exemple **126 sur 126 encore à livrer**. Cela ne vous arrête pas.
 
+**Un autre jour, un autre lieu, des lots et des pièces.** Touchez **Modifier le jour ou le lieu** pour saisir sous **Livré le** une livraison d’un jour passé, jamais avant la confirmation de la commande, ou pour choisir un autre lieu sous **Depuis**. Si les biens se trouvent dans un seul autre lieu, le formulaire le propose ; s’ils sont dans plusieurs lieux et pas dans le lieu habituel, il vous le demande. Pour les biens suivis par lot ou pièce par pièce, utilisez **Scannez ou saisissez un lot ou une pièce** : chaque code va à sa ligne. Un lot peut rester sans nom, celui qui expire le premier part alors le premier ; chaque pièce doit être nommée. Si un code est refusé, le formulaire dit pourquoi et garde ce que vous avez scanné. Nommer des biens demande le droit de voir le stock. **Tout livrer et facturer** s’arrête à ces pièces, ouvre ce formulaire et continue ensuite vers la facture. Quand tout est livré, la facture propose le jour de la dernière livraison comme **Date de la prestation** ; vous pouvez le modifier.
+
 **Tout en une fois.** Quand toutes les marchandises d'un devis accepté ou d'une commande confirmée se trouvent au lieu d'où vous vendez, le bouton plein est **Tout livrer et facturer**, avec les étapes séparées à côté ou sous **Plus**. Sa fiche dit ce qui sera fait, par exemple **Commande, livraison de 3 lignes aujourd'hui depuis MAIN, facture 3 736,80 € TTC** ; appuyez sur son bouton, ou choisissez **Quelque chose est différent** pour revenir aux étapes séparées. La commande, la livraison et la facture gardent chacune leur numéro et leur place dans l'historique, et l'envoi de la facture reste une étape à part. Si une étape n'aboutit pas, les précédentes restent acquises : la fiche dit ce qui manque et pourquoi, et son bouton fait le reste, jamais rien deux fois. Si la facture s'élevait à un autre montant que celui annoncé, rien n'est facturé et sa vérification s'ouvre. Le bouton n'est pas proposé quand le stock est insuffisant, quand des articles sont souhaités pour un jour ultérieur ou vont à plusieurs adresses, quand la commande a un acompte, pour une commande de retour, quand une ligne de marchandises ne nomme aucun article ou est dans une autre unité que celle de votre stock, ou quand vous n'avez pas le droit de voir le stock.
 
 **Modifier ce qui est envoyé ou confirmé.** Sous **Plus**, **Modifier** ouvre l'éditeur sur la révision suivante, une copie de la dernière. Tant que cette révision n'est pas partie, la page dit qu'elle est un brouillon et quelle révision le client a ou est en vigueur, et garde le total de celle-ci, par exemple **Révision 1 : 240,00 € TTC** (sans le dernier mot quand il n'y a pas de TVA). Le bouton plein est **Continuer la modification** ; à côté se trouvent **Envoyer la révision 2** sur un devis et **Confirmer la révision 2** sur une commande. La liste affiche **Révision 2 en brouillon**.
 
 **De quel type elle est.** Une commande est une **Commande de vente**, une **Commande de retour**, une **Commande de projet** ou une **Commande comptoir** ; choisissez-le sous **Type de commande** dans l'éditeur. Une commande issue d'un devis, et toute commande prise avant l'existence des types, est une commande de vente. Le type peut changer jusqu'à la première confirmation de la commande, puis il est fixé, même quand vous la modifiez. Une **commande de retour** désigne, sous **Commande retournée**, une commande confirmée ou facturée du même client, et ne reprend que des lignes de cette commande, pas plus que ce qui a été livré et pas encore repris par une autre commande de retour ; une commande de retour annulée libère ce qu'elle tenait. Pour l'instant une commande de retour est un document : vous la confirmez, l'imprimez et l'annulez, mais aucune marchandise n'est livrée sur elle et elle n'est pas facturée. Une **commande de projet** désigne l'un de vos projets et n'est proposée que si le carnet de projets est disponible (factures hors mois activées). Une **commande comptoir** est prise au comptoir pour plus tard. Tous les types partagent les numéros de commande. La liste se filtre par type avec le sélecteur au-dessus, et la commande comme son titre imprimé nomment le type (« Commande de retour » et son numéro).
+
+**Frais de livraison.** Le port et l’emballage arrivent sur la commande comme des lignes à part, automatiquement ou à la main : voir [Frais de livraison](help:user.money.delivery-charges).
 
 **Sa devise.** Une commande est dans la devise de votre entreprise : tous ses prix sont dans cette devise, affichée sous **Devise** dans l'éditeur et sur la commande. Une fois la commande confirmée, sa devise est fixée, même quand vous la modifiez. Une ligne n'a pas de devise propre. La liste montre le montant de chaque commande dans sa propre devise et n'additionne que des montants d'une même devise : des commandes confirmées dans deux devises donnent deux totaux, jamais un seul.
 
@@ -3915,6 +3933,28 @@ Une commande n'est pas une facture : rien n'est dû, comptabilisé ni payé par 
 
 **La confirmation de commande.** Une commande confirmée a son document : sous **Confirmation de commande**, choisissez **Voir** pour l'afficher, l'enregistrer ou la partager, comme pour un devis. Elle porte le numéro de la commande, le jour où elle a été prise et le jour souhaité, la référence propre de votre client, le devis dont elle est issue, les lignes avec leur montant tel qu'il a été confirmé, la TVA par taux et les conditions de paiement que nomme la commande. Ce n'est pas une facture et elle ne porte aucun numéro de facture. Quand la norme de lettre est activée, l'adresse de votre client se place dans la fenêtre de l'enveloppe. Quand un prix est inférieur au prix catalogue, celui-ci figure à côté, avec le pourcentage déduit s'il y en a un. S'il y a une remise sur la commande, elle est imprimée sous les dates de la commande.
 
+### Frais de livraison
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous voulez le port, l’emballage ou la manutention sur vos devis et vos commandes, avec la bonne TVA et sans y penser à chaque fois. La fonction est désactivée tant que vous n’activez pas **Frais de livraison** dans **Fonctionnalités** ; elle a besoin des commandes clients.
+
+**Étapes**
+
+1. Ouvrez **Réglages**, puis **Données de base**, puis [Frais de livraison](app:/money/delivery-charges), et touchez **Ajouter des frais de livraison**. Indiquez le **Code des frais**, le **Nom sur le document** et la **TVA**.
+2. Activez **S’ajoute tout seul** si chaque devis et chaque commande avec livraison doit recevoir ces frais, et saisissez le **Montant hors TVA**. Sous **Offert à partir de cette valeur de marchandises hors TVA**, vous dites quand ils disparaissent.
+3. Dans un devis ou une commande, les frais se trouvent sous les lignes, dans **Frais de livraison**. Ceux qui s’ajoutent tout seuls sont calculés à l’enregistrement. **Ajouter des frais** en ajoute à la main, avec le montant que vous saisissez.
+4. Pour vous en passer, retirez-les à cet endroit : ils ne reviennent pas sur ce document tant que vous ne les ajoutez pas à nouveau. Pour vous en passer toujours, choisissez **Non facturés** sous **Frais de livraison** d’un client ou d’un groupe de clients. Une seule commande ou une seule ligne s’exclut de la même façon.
+
+**Bon à savoir**
+
+- **TVA comme les marchandises** signifie que les frais ont le taux des marchandises qu’ils accompagnent. Si celles-ci ont plusieurs taux, les frais sont répartis selon leur valeur et occupent une ligne par taux. Des frais avec **Un taux propre** ne sont jamais répartis.
+- Les frais sont une ligne comme les autres : ils sont imprimés, confirmés et facturés avec le reste. Ils ne sont jamais livrés, et ni une liste de prix ni une remise ne les change.
+- Là où les frais sont bloqués, le document dit par quoi, et ceux ajoutés à la main sont refusés à l’enregistrement. Pour toute l’entreprise, c’est le réglage **Facturer la livraison** qui décide.
+- Quand vous modifiez ou désactivez des frais qui s’ajoutent tout seuls, un brouillon en tient compte au prochain enregistrement. Ceux ajoutés à la main gardent leur montant. Une commande confirmée garde ceux avec lesquels elle a été confirmée jusqu’à ce que vous la modifiiez.
+
+**Voir aussi:** [Devis](help:user.money.quotes) · [Commandes clients](help:user.money.orders)
+
 ### Choisir une ligne parmi vos services
 
 **Public:** Administrateur·rice · Propriétaire
@@ -3938,7 +3978,7 @@ Vous facturez des marchandises maintenant et les remettez plus tard, en une fois
 
 Avec **Livraisons de marchandises** activé (avec le stock), émettre une facture ne sort rien du stock : chaque ligne de marchandise garde sa quantité **À livrer**. La facture émise et le devis accepté listent leurs lignes de marchandise avec ce qui reste de chacune, et une personne qui émet des factures appuie sur **Livrer**, saisit ce qui part maintenant sur chaque ligne et confirme. Une ligne ne prend pas plus que ce qui reste ; une quantité nulle n'est simplement pas livrée. Les marchandises sortent du stock avec la livraison, comme la facture les sortait, et les livraisons sont listées sous les lignes. Les marchandises livrées sur un devis comptent quand le devis devient sa facture, qui ne sort alors plus rien. Annuler la facture ou avoir une ligne ne fait revenir que ce qui a été livré.
 
-Chaque livraison imprime son **Bon de livraison** : le client dans la fenêtre, le jour où les marchandises sont parties, la facture ou le devis sur lequel elles ont été vendues, chaque ligne avec ce que cette livraison a pris et ce qui en reste, et aucun prix. Dans la démo, l'entreprise de référence a facturé vingt tasses et en a livré douze : huit restent à livrer.
+Chaque livraison imprime son **Bon de livraison** : le client dans la fenêtre, le jour où les marchandises sont parties, la facture ou le devis sur lequel elles ont été vendues, chaque ligne avec ce que cette livraison a pris et ce qui en reste, et aucun prix. Sous la ligne figurent un lot avec son jour d’expiration, une pièce avec son code ; la liste des **Livraisons** montre la même chose. Dans la démo, l'entreprise de référence a facturé vingt tasses et en a livré douze : huit restent à livrer.
 
 ### Prestations suivies
 
@@ -5170,7 +5210,7 @@ Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking
 
 1. Ouvrez [Espace](app:/workspace-settings?section=business), rubrique **Activité**.
 2. Touchez **Quel genre d’activité est-ce ?**, choisissez un genre et, si l’activité est plusieurs choses, cochez d’autres genres en dessous (facultatif).
-3. Lisez les listes **S’active** et **Se désactive**, décochez ce que vous ne voulez pas, puis touchez **Utiliser cela**.
+3. Lisez les listes **S’active** et **Se désactive**, décochez ce que vous ne voulez pas, puis touchez **Utiliser cela**. Si l’entreprise donne des cours ou des rendez-vous, la fiche demande aussi [Quelles séances proposez-vous ?](help:setup.kind.activities)
 
 **Bon à savoir**
 
@@ -5373,6 +5413,8 @@ Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
 
 Comment la personne travaille pour l'entreprise, chacun avec ses dates ; plusieurs peuvent courir en même temps. Touchez **Ajouter un engagement**, choisissez **Comment la personne travaille ici** — **Propriétaire**, **Salarié** (lié à un membre de l'entreprise), **Indépendant** ou **Mis à disposition par une autre entreprise** (chacun lié à l'un de vos fournisseurs) — et le jour où il commence **À partir du** ; **Terminer** en termine un aujourd'hui. Deux engagements d'un même type ne se chevauchent jamais, mais l'un qui se termine un jour et le suivant qui commence ce jour-là, si. Un indépendant ou une personne mise à disposition demande les **Achats** : tant qu'ils sont désactivés, ces deux choix sont grisés avec la raison. **Aussi salarié** ouvre le membre et **Aussi fournisseur** le fournisseur, pour qui peut les lire : le membre avec le droit sur la paie, le fournisseur avec le droit sur les achats. Une personne d'avant, ou sans engagement, se lit **Non indiqué**. Rien ici ne facture ni ne paie personne. Sous **Prestations de cet engagement**, un engagement peut nommer les prestations que la personne assure à ce titre — salariée pour les cours, indépendante pour les leçons particulières ; aucune choisie les couvre toutes. Pour les changer, terminez l'engagement et ajoutez-en un autre ce jour-là.
 
+Un engagement peut aussi nommer des salles et des horaires, à l'ajout ou plus tard : touchez **Salles et horaires** sur l'engagement. Avec des **Salles** choisies, la personne ne donne de séances à ce titre que dans ces salles ; sans choix, dans **Toutes les salles**. Avec ses propres **Horaires de la semaine**, ce sont eux qui comptent pour les séances données à ce titre ; sinon, ceux de l'intervenant. La ligne de l'engagement nomme alors ses salles et indique **horaires propres**.
+
 **Voir aussi:** [Salles des séances](help:user.sessions.rooms) · [Proposée en séance](help:user.money.services.session)
 
 #### Séances en attente d’un engagement
@@ -5492,6 +5534,7 @@ Vous tenez ce que votre entreprise vend pour payer ses séances : une carte de p
 
 - La carte apparaît quand la fonction **Cartes de séances** est active et que vous pouvez gérer les prestations.
 - Avec le **Catalogue des abonnements et carnets** activé, cette page est le catalogue limité à ce qui se compte en séances, et les carnets et abonnements du studio s'y modifient.
+- Quand l'une de vos catégories de services est une [activité](help:user.money.service.categories.activity), les cartes sont réunies sous l'activité à laquelle elles servent : à la vente, à l'achat d'une place dans un cours, et sur cette page, que le catalogue soit activé ou non. Une carte pour plus d'une activité figure sous **Plusieurs activités**, une carte pour tout sous **Toutes les activités**.
 - Une modification vaut pour la prochaine vente. Ce qu'une personne détient déjà garde les conditions de sa vente.
 - Deux produits actifs ne sont jamais vendus comme le même article de caisse.
 - Si quelqu'un a modifié le produit depuis que vous l'avez ouvert, votre modification est refusée et la liste est relue.
@@ -9827,6 +9870,7 @@ La première question de la configuration ne porte ni sur les étages ni sur les
 
 Dans ce chapitre :
 - [Quel genre d’activité est-ce ?](help:setup.kind.choose)
+- [Quelles séances proposez-vous ?](help:setup.kind.activities)
 - [Ce qu’une activité sans places ne reçoit pas](help:setup.kind.without-places)
 - [Un exemple suivi : un cabinet sans places](help:setup.kind.example)
 
@@ -9855,7 +9899,7 @@ Vous voulez que l’application corresponde à votre activité avant de configur
 
 1. Ouvrez [Espace](app:/workspace-settings?section=business), ou l’étape **Nom, pays et fuseau horaire** du guide de mise en place.
 2. Touchez **Quel genre d’activité est-ce ?** et choisissez un genre. Si l’activité est plusieurs choses à la fois, cochez d’autres genres sous **C’est aussi… (facultatif)**.
-3. Lisez les deux listes, **S’active** et **Se désactive**. Chaque ligne est cochée : décochez ce que vous ne voulez pas. Ce dont une ligne a besoin, ou ce qui part avec elle, est indiqué dessous. Un **Commerce** choisit aussi son type ici. Touchez ensuite **Utiliser cela**.
+3. Lisez les deux listes, **S’active** et **Se désactive**. Chaque ligne est cochée : décochez ce que vous ne voulez pas. Ce dont une ligne a besoin, ou ce qui part avec elle, est indiqué dessous. Un **Commerce** choisit aussi son type ici. Si l’entreprise donne des cours ou des rendez-vous, [Quelles séances proposez-vous ?](help:setup.kind.activities) se trouve sous les listes. Touchez ensuite **Utiliser cela**.
 
 **Des listes d’un autre logiciel ?** Le guide de mise en place le demande à la fin, quand vous avez le droit d’importer quelque chose. De là, vous arrivez à [Importer des données d’un fichier](app:/settings/master-data/files) : vos clients, vos fournisseurs et vos marchandises viennent de tableaux, et chaque ligne est vérifiée avant que rien ne soit écrit ([comment faire](help:user.money.from-file)). Les factures que vos clients n’ont pas encore payées ne s’importent pas. Encaissez-les dans l’ancien système jusqu’à ce qu’elles soient payées ; dans DesKilo, vous commencez avec une liste de factures vide.
 
@@ -9872,6 +9916,28 @@ Vous voulez que l’application corresponde à votre activité avant de configur
 - Une **Association** propose aussi les messages, l’**Annuaire des membres**, la **Fiche membre**, la **Bibliothèque de documents** et l’**Onglet Événements**, sans prestataire de paiement, page publique ni devis.
 
 **Voir aussi :** [Quel genre d’activité est-ce ? (Guide utilisateur)](help:user.workspace.settings.business-kind) · [Activer et désactiver des fonctions](help:user.features.processes)
+
+### Quelles séances proposez-vous ?
+
+**Public:** Propriétaire · Copropriétaire
+
+Vous voulez que l’application parle avec les mots de ce que vous enseignez ou soignez. Quand **Cours et rendez-vous** et **Catégories de services** sont activés ou vont l’être, la fiche **Quel genre d’activité est-ce ?** demande aussi quelles séances vous proposez. Chaque type coché devient une catégorie de vos services, avec ses propres mots.
+
+**Étapes**
+
+1. Sous les deux listes, allez à **Quelles séances proposez-vous ?** Les types sont rangés sous **Studio**, **Cabinet** et **Salon** ; ceux du genre choisi sont déjà ouverts.
+2. Cochez tout ce que vous proposez, par exemple **École de langues** et **École de musique**.
+3. Sous un type coché, cochez les catégories de départ, comme **Débutants** et **Conversation** (facultatif).
+4. Touchez **Utiliser cela**.
+
+**Bon à savoir**
+
+- Ce que l’entreprise a déjà est coché et indique **Déjà présent**. Rien n’est retiré ici, et rien n’est créé deux fois.
+- Quand le nom d’une catégorie de départ sert déjà à un autre type, la nouvelle porte son type derrière son nom, comme *Débutants (École d’arts martiaux)*. Sa case l’indique avant l’enregistrement.
+- Si l’une ne peut pas être enregistrée, la raison se lit à sa case. Ce qui a été enregistré le reste, et vous pouvez réessayer.
+- Les salles, les personnes et les règles de réservation viennent plus tard, dans [la catégorie elle-même](help:user.money.service.categories.activity). Une activité sans case ici s’y ajoute avec **Nouvelle catégorie**.
+
+**Voir aussi :** [Catégories de services](help:user.money.service.categories) · [Proposée en séance](help:user.money.services.session)
 
 ### Ce qu’une activité sans places ne reçoit pas
 

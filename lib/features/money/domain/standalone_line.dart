@@ -3,9 +3,12 @@
 // One line of a commercial document as a person enters it, as a save sends it and as the server answers it.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'document_charge.dart';
 import 'document_handover.dart';
 import 'line_price.dart';
 import 'sales_policy.dart';
+
+export 'document_charge.dart';
 
 /// One itemised line as entered. Quantities and prices stay decimal TEXT:
 /// the server reads them exactly and refuses what it cannot keep.
@@ -32,6 +35,7 @@ class StandaloneLine {
     this.policies = const SalesPolicies(),
     this.deliveryAddress,
     this.reservationChargeId,
+    this.charge,
     this.textFacts,
   });
 
@@ -89,6 +93,9 @@ class StandaloneLine {
   /// The charge of the rental the line bills; null for any other line. The server writes such a line from its charge, and
   /// ignores whatever else is sent for it.
   final String? reservationChargeId;
+
+  /// What makes the line a delivery charge of a quotation or an order; null for any other line.
+  final DocumentCharge? charge;
 
   /// What the line says as facts (its kind, version and values), so that it reads in any language; null when it has none.
   final Map<String, Object?>? textFacts;
@@ -168,6 +175,8 @@ class StandaloneLine {
     if (serviceId != null) 'service_id': serviceId,
     if (pieceTags.isNotEmpty) 'units': [for (final t in pieceTags) {'tag': t}],
     if (lineNo != null) 'line_no': lineNo,
+    // without its key the server would read a charge as what it had stored
+    if (charge case final c?) DocumentCharge.key: c.toWire(),
   };
 
   /// The line as a quotation's or an order's save sends it: with the day it is wanted by, said as none when it has
@@ -215,6 +224,7 @@ class StandaloneLine {
     return StandaloneLine(
       lineId: r.stringOrNull('line_id'),
       reservationChargeId: r.stringOrNull('reservation_charge_id'),
+      charge: DocumentCharge.of(r.raw(DocumentCharge.key)),
       textFacts: r.objectOrNull('text')?.json,
       description: r.stringOr('description'),
       quantity: r.stringOr('quantity'),
@@ -308,6 +318,7 @@ class _LineCopy {
     policies: policies,
     deliveryAddress: deliveryAddress,
     reservationChargeId: _from.reservationChargeId,
+    charge: _from.charge,
     textFacts: _from.textFacts,
   );
 }

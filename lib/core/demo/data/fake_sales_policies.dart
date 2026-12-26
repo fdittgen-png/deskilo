@@ -61,9 +61,35 @@ class FakeSalesPolicyRepository implements SalesPolicyRepository {
     return holds(workspaceId, scope, id);
   }
 
+  /// What the customers and groups say of the delivery charges, as a seed or a test sets it; the others inherit.
+  final Map<(SalesPolicyScope, String), bool> charges = {};
+
+  /// What the business itself says of the delivery charges; null: they are allowed.
+  bool? Function() businessCharges = () => null;
+
   @override
-  Future<void> setPartialDelivery(
+  Future<PartialDelivery> deliveryCharges(String workspaceId, SalesPolicyScope scope, String? id) async {
+    _check();
+    return holdsCharges(workspaceId, scope, id);
+  }
+
+  /// What holds for the delivery charges of the group or the customer [id] of [workspaceId], or for the business.
+  PartialDelivery holdsCharges(String workspaceId, SalesPolicyScope scope, String? id) {
+    final group = scope == SalesPolicyScope.customer && id != null ? groupIdOf(workspaceId, id) : id;
+    // each level reads what holds above it, never that level's own word as if it were its own
+    PartialDelivery below(PartialDelivery held, SalesPolicySource source, {required bool? own}) =>
+        PartialDelivery(allowed: held.allowed, source: held.source).under(source, own: own);
+    final business = PartialDelivery.standard.under(SalesPolicySource.workspace, own: businessCharges());
+    final ofGroup = below(business, SalesPolicySource.group, own: charges[(SalesPolicyScope.group, group ?? '')]);
+    return scope == SalesPolicyScope.customer
+        ? below(ofGroup, SalesPolicySource.customer, own: charges[(scope, id ?? '')])
+        : ofGroup;
+  }
+
+  @override
+  Future<void> setPolicy(
     String workspaceId,
+    SalesPolicy policy,
     SalesPolicyScope scope,
     String id, {
     required bool? allowed,
@@ -73,6 +99,13 @@ class FakeSalesPolicyRepository implements SalesPolicyRepository {
     if (scope == SalesPolicyScope.customer && !isCustomer(workspaceId, id)) {
       throw const PostgrestException(message: 'refused', code: DkCode.dku04);
     }
-    say(scope, id, allowed: allowed);
+    switch (policy) {
+      case SalesPolicy.partialDelivery:
+        say(scope, id, allowed: allowed);
+      case SalesPolicy.deliveryCharges when allowed == null:
+        charges.remove((scope, id));
+      case SalesPolicy.deliveryCharges:
+        charges[(scope, id)] = allowed!;
+    }
   }
 }

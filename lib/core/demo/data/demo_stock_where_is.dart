@@ -9,15 +9,36 @@ import 'package:deskilo/features/stock/domain/stock_page.dart';
 import 'package:deskilo/features/stock/domain/stock_where_is.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'demo_stock_expiry.dart';
 import 'demo_stock_ids.dart';
 import 'demo_stock_ledger.dart';
 import 'demo_stock_tags.dart';
 
 class DemoStockWhereIs implements StockWhereIs {
-  DemoStockWhereIs(this._ledger, this._tags);
+  DemoStockWhereIs(this._ledger, this._tags, [this._expiry]);
 
   final DemoStockLedger _ledger;
   final DemoStockTags _tags;
+
+  /// Says when the Demo's lots expire; without it no place names a day.
+  final DemoStockExpiry? _expiry;
+
+  /// [place] of the item [itemId] with the day its lot expires.
+  WhereIsPlace _dated(String itemId, WhereIsPlace place) {
+    final day = _expiry?.lots().where((l) => l.itemId == itemId && l.lotCode == place.lotCode).firstOrNull?.expiresOn;
+    if (day == null) return place;
+    return WhereIsPlace(
+      locationId: place.locationId,
+      locationCode: place.locationCode,
+      locationName: place.locationName,
+      locationKind: place.locationKind,
+      isVirtual: place.isVirtual,
+      quantity: place.quantity,
+      lotId: place.lotId,
+      lotCode: place.lotCode,
+      expiresOn: day.toIso8601String().substring(0, 10),
+    );
+  }
 
   @override
   Future<WhereIsAnswer> whereIs(String workspaceId, String itemId, {String? lotId, DateTime? at}) async {
@@ -37,7 +58,7 @@ class DemoStockWhereIs implements StockWhereIs {
       lotId: lotId,
       asOf: at,
       onHand: onHand,
-      places: rows,
+      places: [for (final p in rows) _dated(itemId, p)],
       documents: _documents(moves, places),
       transit: at == null ? _transit(itemId, lotId) : null,
       pieces: at == null ? _pieces(itemId, places) : null,
@@ -70,6 +91,12 @@ class DemoStockWhereIs implements StockWhereIs {
 
   List<WhereIsPiece> _pieces(String itemId, Map<String, StockPlaceConfig> places) => [
     for (final p in _tags.pieceTags(itemId))
-      WhereIsPiece(pieceId: p.pieceId, state: 'in_stock', locationId: DemoStockPlace.main, locationCode: places[DemoStockPlace.main]?.code ?? 'MAIN', tags: [p.code]),
+      WhereIsPiece(
+        pieceId: p.pieceId,
+        state: _tags.hasLeft(p.pieceId) ? 'delivered' : 'in_stock',
+        locationId: DemoStockPlace.main,
+        locationCode: places[DemoStockPlace.main]?.code ?? 'MAIN',
+        tags: [p.code],
+      ),
   ];
 }

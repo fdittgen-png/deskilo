@@ -35,6 +35,67 @@ final Map<String, String Function(AppLocalizations l)> _names = {
 String? sessionVariantName(AppLocalizations l10n, String code) =>
     _names[code]?.call(l10n) ?? (sessionVariants[code]?.family == code ? businessKindLabel(l10n, code) : null);
 
+/// The names of the categories a kind of activity starts with, by their key in the registry.
+final Map<String, String Function(AppLocalizations l)> _starters = {
+  'beginners': (l) => l.sessionStarterBeginners,
+  'intermediate': (l) => l.sessionStarterIntermediate,
+  'conversation': (l) => l.sessionStarterConversation,
+  'exam_preparation': (l) => l.sessionStarterExamPreparation,
+  'homework_help': (l) => l.sessionStarterHomeworkHelp,
+  'catching_up': (l) => l.sessionStarterCatchingUp,
+  'piano': (l) => l.sessionStarterPiano,
+  'guitar': (l) => l.sessionStarterGuitar,
+  'singing': (l) => l.sessionStarterSinging,
+  'ballet': (l) => l.sessionStarterBallet,
+  'modern': (l) => l.sessionStarterModern,
+  'ballroom': (l) => l.sessionStarterBallroom,
+  'children': (l) => l.sessionStarterChildren,
+  'strength': (l) => l.sessionStarterStrength,
+  'endurance': (l) => l.sessionStarterEndurance,
+  'mobility': (l) => l.sessionStarterMobility,
+  'advanced': (l) => l.sessionStarterAdvanced,
+  'self_defence': (l) => l.sessionStarterSelfDefence,
+  'drawing': (l) => l.sessionStarterDrawing,
+  'painting': (l) => l.sessionStarterPainting,
+  'pottery': (l) => l.sessionStarterPottery,
+  'sewing': (l) => l.sessionStarterSewing,
+  'basics': (l) => l.sessionStarterBasics,
+  'baking': (l) => l.sessionStarterBaking,
+  'world_cuisine': (l) => l.sessionStarterWorldCuisine,
+  'road_signs': (l) => l.sessionStarterRoadSigns,
+  'first_consultation': (l) => l.sessionStarterFirstConsultation,
+  'individual': (l) => l.sessionStarterIndividual,
+  'couples': (l) => l.sessionStarterCouples,
+  'groups': (l) => l.sessionStarterGroups,
+  'first_assessment': (l) => l.sessionStarterFirstAssessment,
+  'manual_therapy': (l) => l.sessionStarterManualTherapy,
+  'exercise_therapy': (l) => l.sessionStarterExerciseTherapy,
+  'adults': (l) => l.sessionStarterAdults,
+  'career': (l) => l.sessionStarterCareer,
+  'personal': (l) => l.sessionStarterPersonal,
+  'teams': (l) => l.sessionStarterTeams,
+  'weight': (l) => l.sessionStarterWeight,
+  'sports': (l) => l.sessionStarterSports,
+  'follow_up': (l) => l.sessionStarterFollowUp,
+  'haircut': (l) => l.sessionStarterHaircut,
+  'colour': (l) => l.sessionStarterColour,
+  'styling': (l) => l.sessionStarterStyling,
+  'hair_care': (l) => l.sessionStarterHairCare,
+  'face_care': (l) => l.sessionStarterFaceCare,
+  'hair_removal': (l) => l.sessionStarterHairRemoval,
+  'make_up': (l) => l.sessionStarterMakeUp,
+  'manicure': (l) => l.sessionStarterManicure,
+  'pedicure': (l) => l.sessionStarterPedicure,
+  'nail_art': (l) => l.sessionStarterNailArt,
+  'beard': (l) => l.sessionStarterBeard,
+  'shave': (l) => l.sessionStarterShave,
+  'classic': (l) => l.sessionStarterClassic,
+  'relaxation': (l) => l.sessionStarterRelaxation,
+};
+
+/// The name of the starter category [key]; null for one this app has no name for.
+String? starterCategoryName(AppLocalizations l10n, String key) => _starters[key]?.call(l10n);
+
 /// The kinds of activity a business chooses from, with their names: studio, practice and salon each followed by the kinds
 /// that work like it, by name.
 List<({String code, String name, String family})> sessionVariantChoices(AppLocalizations l10n) {

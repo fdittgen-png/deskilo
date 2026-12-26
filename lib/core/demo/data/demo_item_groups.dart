@@ -215,6 +215,14 @@ class DemoItemGroups implements ItemGroups {
     _groups.remove(groupId);
   }
 
+  /// How [itemId] is followed, its groups counted: its tracking and its tag mode; null for an item configured nowhere.
+  Future<({String tracking, String tagMode})?> trackingOf(String itemId) async {
+    if (await _config.item(_workspaceId, itemId) == null) return null;
+    final params = (await effective(_workspaceId, itemId)).params;
+    String said(String key) => params[key]?.value as String? ?? 'none';
+    return (tracking: said('tracking'), tagMode: said('tag_mode'));
+  }
+
   @override
   Future<ItemEffective> effective(String workspaceId, String itemId) async {
     final config = await _config.item(workspaceId, itemId);

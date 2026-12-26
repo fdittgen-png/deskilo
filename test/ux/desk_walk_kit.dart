@@ -41,6 +41,7 @@ import 'package:deskilo/features/money/application/receivables.dart';
 import 'package:deskilo/features/money/application/receivables_answers.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/book_chart.dart';
+import 'package:deskilo/features/money/domain/charge_code.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/domain/expense_schedule.dart';
@@ -521,6 +522,8 @@ Future<void> openWalkPage(
       tseConnectionPortProvider.overrideWithValue(DemoTseConnection()),
       tillBoardPortProvider.overrideWithValue(DemoTillBoards()..seed()),
       billingCustomerRepositoryProvider.overrideWithValue(billed),
+      // the freight and the packing a business starts with
+      chargeCodeRepositoryProvider.overrideWithValue(InMemoryChargeCodes.starter()),
       sessionFeePortProvider.overrideWithValue(walkedFees()),
       serviceFulfilmentRepositoryProvider.overrideWithValue(engagements),
       if (records)
@@ -637,6 +640,7 @@ const List<Type> walkRowTypes = [
               RecordsHeader<BillingParty>,
               RecordRow<CustomerGroup>,
               RecordsHeader<CustomerGroup>,
+              RecordsHeader<ChargeCode>,
               RecordRow<Member>,
               RecordsHeader<Member>,
               RecordRow<CustomerQuote>, // #4795
@@ -692,6 +696,7 @@ const List<Type> walkTableTypes = [
               RecordsHeader<ServiceFulfilment>,
               RecordsHeader<BillingParty>,
               RecordsHeader<CustomerGroup>,
+              RecordsHeader<ChargeCode>,
               RecordsHeader<BookAccount>, // #4645
               RecordsHeader<RentablePlace>, // #4690
               RecordsHeader<CustomerQuote>, // #4795

@@ -115,8 +115,13 @@ import 'package:deskilo/features/money/domain/use_catalogue.dart' show Catalogue
 import 'package:deskilo/features/money/domain/vat_filing_profile.dart' show VatFilerProfile, VatFilingFactKeys, vatFilingProfileAt;
 import 'package:deskilo/features/money/domain/workspace_asset.dart';
 import 'package:deskilo/features/money/presentation/expense_category_names.dart' show activeExpenseCategories;
+import 'package:deskilo/features/money/presentation/standalone/document_charges.dart';
 import 'package:deskilo/features/money/providers/accounting_export_profile_providers.dart' show InMemoryAccountingExportProfiles;
+import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
+import 'package:deskilo/features/money/providers/charge_code_providers.dart';
+import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/expense_category_providers.dart' show InMemoryExpenseCategories;
+import 'package:deskilo/features/money/providers/line_unit_offer.dart';
 import 'package:deskilo/features/money/providers/payment_term_profile_providers.dart' show InMemoryPaymentTermProfiles;
 import 'package:deskilo/features/money/providers/service_category_providers.dart' show InMemoryServiceCategories;
 import 'package:deskilo/features/money/providers/supplier_contact_providers.dart' show InMemorySupplierContacts;
@@ -153,7 +158,7 @@ import 'package:deskilo/features/workspace/domain/member_badge.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/domain/workspace_process.dart';
-import 'package:deskilo/features/workspace/providers/settings_providers.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -1987,12 +1992,12 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
   // Freelance fees: who can earn one. A fee is stated for the business behind a freelance teacher, never for an employee.
   WorkspaceFeature.sessionFreelanceFees: _state(
     _owner,
-    'Dalia gives the private lessons and Emil his massages as freelancers, each through a supplier a monthly statement '
-        'is owed to; the classes Dalia gives as an employee name no supplier, so they earn no fee',
+    'Dalia gives the private lessons, Emil his massages and Priya the French as freelancers, each through a supplier a '
+        'monthly statement is owed to; the classes Dalia gives as an employee name no supplier, so they earn no fee',
     (_) {
       final engagements = demoPractitionerEngagements[demoStudioSpaceId]!;
       final freelance = engagements.where((e) => e.kind == EngagementKind.contractor);
-      return freelance.length == 2 && freelance.every((e) => e.supplierId != null) &&
+      return freelance.length == 3 && freelance.every((e) => e.supplierId != null) &&
           engagements.where((e) => e.kind == EngagementKind.employee).every((e) => e.supplierId == null);
     },
   ),
@@ -2762,16 +2767,25 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
   ),
   WorkspaceFeature.deliveryCharges: _action(
     _owner,
-    'Ada decides that her orders bear no charge for their delivery, and the business keeps it',
+    'Ada adds the packing of the business to an order, and the order keeps it as a charge',
     (w) async {
-      final container = ProviderContainer(overrides: demoOverrides(w.f));
+      final container = ProviderContainer(overrides: demoOverrides(w.f))..listen(currentWorkspaceProvider, (_, _) {});
       try {
-        const key = 'sales.delivery_charges';
-        final settings = container.read(settingsRepositoryProvider);
-        Future<Object?> charged() async => (await settings.load(demoFirstSpaceId)).effective[key];
-        final before = await charged();
-        await settings.setValue(workspaceId: demoFirstSpaceId, key: key, value: false);
-        return before == true && await charged() == false;
+        // the space first: what it has switched on decides whether a charge may stand
+        await container.read(currentWorkspaceProvider.future);
+        final codes = await container.read(chargeCodesProvider(demoFirstSpaceId).future);
+        final packing = codes.singleWhere((c) => !c.auto);
+        final customer = (await container.read(billingCustomerRepositoryProvider).fetch(demoFirstSpaceId)).first;
+        final charges = DocumentCharges()
+          ..add(packing, amountText: '5', unit: flatRateLineUnit, unitName: 'flat rate');
+        final orders = container.read(customerOrderRepositoryProvider);
+        final saved = await orders.saveDraft(
+          demoFirstSpaceId,
+          input: OrderDraftInput(subjectId: customer.subjectId, orderedOn: demoDateOf(w.f.money.clock()), lines: charges.toLines('en', const {})),
+        );
+        charges.dispose();
+        final line = (await orders.orderById(demoFirstSpaceId, saved.orderId)).draft!.lines.single;
+        return line.charge?.code == packing.code && line.charge?.auto == false && line.unitPrice == '5';
       } finally {
         container.dispose();
       }

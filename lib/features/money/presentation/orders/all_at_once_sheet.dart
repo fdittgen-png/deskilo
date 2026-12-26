@@ -29,6 +29,7 @@ import '../../providers/standalone_invoice_providers.dart';
 import '../quotes/quote_text.dart' show quoteAmount;
 import '../standalone/standalone_missing_text.dart';
 import '../widgets/linked_delivery.dart';
+import 'order_delivery_sheet.dart';
 import 'order_invoice_sheet.dart';
 import 'order_text.dart';
 
@@ -85,6 +86,8 @@ String atOnceSaid(BuildContext context, AtOnceStopped stopped) {
     AtOnceStep.invoice => l10n.salesAtOnceInvoiceMissing(why),
   }.trim();
   final why = switch (stopped) {
+    AtOnceNamesPieces() => l10n.salesAtOncePieces,
+    AtOnceStopped(rest: true) => l10n.salesAtOnceRest,
     AtOnceStopped(later: true) => l10n.salesAtOnceLater,
     AtOnceStopped(changed: true) => l10n.refusalChangedMeanwhile,
     AtOnceStopped(:final facts) when facts.isNotEmpty => l10n.quoteConvertMissing(standaloneMissingList(l10n, facts)),
@@ -143,12 +146,21 @@ class _AllAtOnceSheetState extends ConsumerState<_AllAtOnceSheet> {
     orderId: widget.orderId,
   );
 
+  /// Goes on with the run. Where it stops for pieces a person has to name, the delivery sheet of the order opens; once that
+  /// delivery is made, the same run goes on to the invoice.
+  Future<AtOnceAnswer> _go() async {
+    final answer = await _run.go();
+    if (answer is! AtOnceNamesPieces || !mounted) return answer;
+    final delivered = await showOrderDeliverySheet(context, workspaceId: widget.terms.workspaceId, order: answer.order);
+    return delivered ? _run.go(delivers: false) : answer;
+  }
+
   /// Makes what is missing and reads everything it touched again; the sentence to show when something still is.
   Future<String?> _press() async {
     final saves = SavedTables(ref, const ['customer_quotes', 'customer_orders', 'goods_deliveries', 'invoices']);
     final memberId = widget.terms.memberId;
     final delivery = LinkedDeliveryRun(ref, context, _straight, widget.terms.workspaceId, customer: memberId);
-    final answer = await _run.go();
+    final answer = await _go();
     if (memberId != null) {
       // what is still missing may be invoiced from the order's own page: a tick taken away here is away there too
       if (_run.orderId case final order?) _straight.sent(memberId, document: order);

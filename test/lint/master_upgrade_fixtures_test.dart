@@ -41,6 +41,7 @@ const Map<String, List<String>> _masterTables = {
   'supplierContactRoles': ['supplier_contact_roles'],
   'customers': ['members'],
   'customerGroups': ['customer_groups'],
+  'deliveryCharges': ['charge_codes'],
   'expenseCategories': ['expense_categories'],
   'serviceCategories': ['service_categories'],
   'sessionRooms': ['session_rooms', 'session_room_kinds'], // #3630
@@ -94,6 +95,9 @@ final class _Owed extends _Proof {
 
 /// Every migration from [_floor] on that changes a master's shape and writes its rows, and what proves it.
 const Map<String, _Proof> _shapeChanges = {
+  '1395_delivery_charges.sql': _NoOwnerRows(
+    'the table of the delivery charges is new, so no business has a row in it; its writes are the save of a charge',
+  ),
   '1394_session_activities.sql': _NoOwnerRows(
     'new columns on the categories of services, empty for every row that exists; their write is the save of a category',
   ),
