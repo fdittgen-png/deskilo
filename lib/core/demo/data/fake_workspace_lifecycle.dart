@@ -17,6 +17,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../codes/dk_code.dart';
 import '../../country/till_countries.g.dart';
 import '../../trace/trace_logger.dart';
+import 'demo_feature_gate.dart';
 import 'demo_workspace_domain.dart';
 import 'fake_workspace_state.dart';
 
@@ -152,6 +153,7 @@ mixin FakeWorkspaceLifecycle on FakeWorkspaceState
   Future<String> createWorkspaceTwin(String workspaceId) async {
     final index = workspaces.indexWhere((w) => w.id == workspaceId);
     if (index < 0) throw StateError('unknown workspace');
+    demoRequireFeature(this, WorkspaceFeature.environmentPairs, workspaceId: workspaceId, ownerOnly: true);
     final source = workspaces[index];
     if (source.pairId.isNotEmpty) {
       throw StateError('this workspace already has its twin');

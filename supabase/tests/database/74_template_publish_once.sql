@@ -10,6 +10,9 @@ insert into auth.users (id, instance_id, aud, role, email, encrypted_password, e
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-4000-8000-0000000286a1","role":"authenticated"}', true);
 set local role authenticated;
 select set_config('t.ws', public.create_workspace_once('00000000-0000-4000-8000-00000000c286', 'Publish test', 'FR', 'EUR', 'Europe/Paris', 'dev', false, null, null)::text, true);
+reset role;
+update public.workspaces set feature_flags = coalesce(feature_flags, '{}') || '{"workspaceLibrary": true}' where id = current_setting('t.ws')::uuid;
+set local role authenticated;
 select set_config('t.r1', public.save_workspace_as_template_once(current_setting('t.ws')::uuid, 'once_test', 'Once', '', 'private', '{}', null, '00000000-0000-4000-8000-0000000286f1')::text, true);
 select set_config('t.r2', public.save_workspace_as_template_once(current_setting('t.ws')::uuid, 'once_test', 'Once', '', 'private', '{}', null, '00000000-0000-4000-8000-0000000286f1')::text, true);
 select set_config('t.r3', public.save_workspace_as_template_once(current_setting('t.ws')::uuid, 'once_test', 'Once again', '', 'private', '{}', null, '00000000-0000-4000-8000-0000000286f1')::text, true);

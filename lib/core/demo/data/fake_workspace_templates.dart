@@ -11,6 +11,8 @@ import 'package:deskilo/features/workspace/domain/template_publication.dart';
 import 'package:deskilo/features/workspace/domain/template_repository.dart';
 import 'package:deskilo/features/workspace/domain/workspace_template.dart';
 
+import 'demo_feature_gate.dart';
+import 'demo_workspace_domain.dart';
 import 'fake_workspace_state.dart';
 
 mixin FakeWorkspaceTemplates on FakeWorkspaceState
@@ -132,13 +134,11 @@ mixin FakeWorkspaceTemplates on FakeWorkspaceState
   }) async {
     // #1658 — the same request again is a retry, not a second publication.
     final args = '$key|$name|$description|${visibility.name}|$tags|$groups';
-    if (requestId != null) {
-      final prior = publishRequests[requestId];
-      if (prior != null) {
-        if (prior.args != args) throw const TemplatePublishConflict();
-        return prior.id;
-      }
+    if (publishRequests[requestId] case final prior?) {
+      if (prior.args != args) throw const TemplatePublishConflict();
+      return prior.id;
     }
+    demoRequireFeature(this, WorkspaceFeature.workspaceLibrary, workspaceId: workspaceId, ownerOnly: true);
     savedTemplateGroups.add(groups);
     if (visibility == TemplateVisibility.builtin) {
       throw Exception('a workspace cannot publish a builtin template');
@@ -177,6 +177,10 @@ mixin FakeWorkspaceTemplates on FakeWorkspaceState
     final i = templates.indexWhere((t) => t.id == templateId);
     if (i < 0) throw Exception('unknown template');
     final t = templates[i];
+    // showing it to fewer people always works
+    if (visibility.index > t.visibility.index) {
+      demoRequireFeature(this, WorkspaceFeature.workspaceLibrary, workspaceId: t.ownerWorkspaceId, ownerOnly: true);
+    }
     templates[i] = WorkspaceTemplate(
       id: t.id,
       key: t.key,
@@ -196,6 +200,8 @@ mixin FakeWorkspaceTemplates on FakeWorkspaceState
 
   @override
   Future<void> grantWorkspaceTemplate(String templateId, String email) async {
+    demoRequireFeature(this, WorkspaceFeature.workspaceLibrary,
+        workspaceId: templates.where((t) => t.id == templateId).firstOrNull?.ownerWorkspaceId, ownerOnly: true);
     final list = templateGrants.putIfAbsent(templateId, () => []);
     final e = email.trim().toLowerCase();
     if (!list.contains(e)) list.add(e);

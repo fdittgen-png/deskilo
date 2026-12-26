@@ -21,6 +21,7 @@ import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
 import '../../text/collation.dart';
 import '../demo_clock.dart';
+import 'booking_right_reservations.dart';
 import 'demo_money.dart';
 import 'reservation_repository.dart';
 import 'workspace_repository.dart';
@@ -164,6 +165,8 @@ class FakeGuestPassRepository implements GuestPassRepository {
       ),
     );
     final bookings = <String>[];
+    // the sale is its own right: its days are booked although booking for others is off
+    if (reservations case final RightsCheckedReservationRepository desk) desk.passGuest = memberId;
     for (var d = 0; d < draft.days; d++) {
       final day = draft.day;
       await reservations.createFor(
@@ -175,6 +178,7 @@ class FakeGuestPassRepository implements GuestPassRepository {
       );
       bookings.add(reservations.reservations.last.id);
     }
+    if (reservations case final RightsCheckedReservationRepository desk) desk.passGuest = null;
     final units = guestPassUnits(GuestPassDraft(
       offer: offer,
       seatId: draft.seatId,

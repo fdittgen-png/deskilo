@@ -15,6 +15,7 @@ begin
   if auth.uid() is null or not public.is_owner_of(p_workspace_id) then
     raise exception 'only an owner publishes a template from a workspace';
   end if;
+  perform public.require_feature(p_workspace_id, 'workspaceLibrary');
   if p_visibility not in ('private', 'shared', 'public') then
     raise exception 'a workspace cannot publish a % template', p_visibility;
   end if;

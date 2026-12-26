@@ -342,7 +342,11 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
     // provides: no paper of its own, no theme colors. The strip above
     // it is the banded-designer idiom (DevExpress/Crystal): a labeled
     // chrome separator marking where the band begins.
-    return Column(
+    // Tab walks the lines in the order of the document, one column to its end before the next. Led by the places on the
+    // screen it passes a line over, or comes back to one, where the lines of two columns stand at almost the same height.
+    return FocusTraversalGroup(
+      policy: WidgetOrderTraversalPolicy(),
+      child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Container(
@@ -406,16 +410,12 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
                       for (var c = 0; c < columns.length; c++) ...[
                         if (c > 0) _splitHandle(columns, c),
                         Expanded(
-                          // Tab walks one column to its end before the next: led by the places alone it passes a line
-                          // over where the lines of two columns stand at almost the same height.
-                          child: FocusTraversalGroup(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                for (final index in columns[c])
-                                  _lineWidget(index),
-                              ],
-                            ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              for (final index in columns[c])
+                                _lineWidget(index),
+                            ],
                           ),
                         ),
                       ],
@@ -428,6 +428,7 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
           },
         _bandEnd(l10n),
       ],
+      ),
     );
   }
 

@@ -28,8 +28,8 @@ begin
          (u_plain, '00000000-0000-0000-0000-000000000000', 'authenticated',
           'authenticated', 'lexicon-plain@deskilo.test', '', now(), now(), now());
 
-  insert into public.workspaces (name, country_code, currency_code, timezone, created_by)
-  values ('Lexicon', 'FR', 'EUR', 'Europe/Paris', u_owner) returning id into ws;
+  insert into public.workspaces (name, country_code, currency_code, timezone, created_by, feature_flags)
+  values ('Lexicon', 'FR', 'EUR', 'Europe/Paris', u_owner, '{"workspaceVocabulary": true}') returning id into ws;
   insert into public.members (workspace_id, user_id, is_owner, is_admin)
   values (ws, u_owner, true, true);
   insert into public.members (workspace_id, user_id, is_owner, is_admin)

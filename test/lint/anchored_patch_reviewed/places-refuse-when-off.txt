@@ -1,0 +1,5 @@
+# restates deploy_entities (0188) from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed
+# schema), which carries what 0189 and 0219 changed since; against it the change is the question whether deployments are
+# on in the business that is written, and a code for each of its two refusals. pgTAP 1400 runs each changed line, 216 and
+# 435 deploy as before.
+deploy_entities@1403

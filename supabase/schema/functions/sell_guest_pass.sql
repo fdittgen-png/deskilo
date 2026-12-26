@@ -107,6 +107,7 @@ begin
 
   -- the place, under the seller's own booking rights and the space's rules
   -- one booking per day, the same local window each day
+  perform set_config('deskilo.guest_pass_booking', v_member::text, true);
   for v_day in 0 .. p_days - 1 loop
     v_event := public.admin_create_reservation_for(p_workspace_id, v_member, p_seat_id,
       ((p_starts_at at time zone v_tz) + make_interval(days => v_day)) at time zone v_tz,
@@ -118,6 +119,8 @@ begin
     -- the yes, so the booking stands as made.
     update public.events set status = 'applied' where id = v_event and status = 'pending';
   end loop;
+
+  perform set_config('deskilo.guest_pass_booking', '', true);
 
   -- the charge and its invoice
   v_vat := case when v_offer.vat_rate_id is null

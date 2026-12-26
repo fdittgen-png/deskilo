@@ -153,6 +153,8 @@ void main() {
       File('tool/test_bundles.dart').readAsStringSync(),
       contains('BUNDLE LEAK'),
     );
+    // A runner short of memory says what holds it before it is stopped.
+    expect(script, contains('[ "\$free" -ge 2048 ] || largest_processes'));
   });
 
   test('coverage is off only on a dispatched train or check run, bundles '
