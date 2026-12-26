@@ -19978,6 +19978,18 @@ abstract class AppLocalizations {
   /// **'The day of the payout cannot be in the future.'**
   String get creditRefusedDayFuture;
 
+  /// a credit note of a deposit invoice was refused; number is the final invoice that takes the deposit off, a reference
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice {number} takes this deposit off. Credit invoice {number} first, then this one.'**
+  String creditRefusedDepositDeducted(String number);
+
+  /// a credit note was refused: it lacks the line that takes the deposit off, or an earlier one left no room for it
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice takes a deposit off. Credit everything that came back in one credit note, together with the line that takes the deposit off. If an earlier credit note already used up the invoice, cancel that one first and make it again with this line.'**
+  String get creditRefusedDepositLine;
+
   /// Credit note: refusal: where the goods go is not one of the choices
   ///
   /// In en, this message translates to:
@@ -22567,6 +22579,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Deploy to PROD…'**
   String get deploymentToProd;
+
+  /// as depositHoldUnpaid, while a recorded payment waits for a second person; number is the reference of the deposit invoice
+  ///
+  /// In en, this message translates to:
+  /// **'A payment of the deposit invoice {number} waits for approval. The rest can be invoiced once it is approved.'**
+  String depositHoldAwaiting(String number);
+
+  /// button beside a depositHold sentence: opens the credit note of the deposit invoice, filled with everything
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the deposit invoice'**
+  String get depositHoldCancel;
+
+  /// as depositHoldUnpaid, when it is not known how the payment stands now; number is the reference of the deposit invoice
+  ///
+  /// In en, this message translates to:
+  /// **'The deposit invoice {number} has to be paid before the rest is invoiced. Check the invoice again to see whether it is.'**
+  String depositHoldCheckAgain(String number);
+
+  /// the deposit is higher than what is left to invoice; number is the deposit invoice, a reference
+  ///
+  /// In en, this message translates to:
+  /// **'The deposit invoice {number} takes off more than there is to invoice: the rest would be below zero. Cancel the deposit invoice with a credit note, then invoice the whole.'**
+  String depositHoldExceeds(String number);
+
+  /// as depositHoldUnpaid, when a part was paid; amount is what is left and arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The deposit invoice {number} is only partly paid: {amount} is still due. The rest can be invoiced once it is paid in full, or once it is cancelled with a credit note.'**
+  String depositHoldPartly(String number, String amount);
+
+  /// the rest of a quote is not invoiced yet; number is the deposit invoice, amount is what is due and arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The deposit invoice {number} is not paid yet: {amount} is due. The rest can be invoiced once it is paid, or once it is cancelled with a credit note.'**
+  String depositHoldUnpaid(String number, String amount);
 
   /// the customer's pane: a booking that was cancelled in time
   ///
@@ -44257,11 +44305,23 @@ abstract class AppLocalizations {
   /// **'Mark invoice {number} as erroneous? This cannot be undone.'**
   String invoiceVoidConfirm(String number);
 
+  /// marking a credit note erroneous was refused; number is the document that reckons with it, a reference
+  ///
+  /// In en, this message translates to:
+  /// **'{number} reckons with this credit note, so it cannot be marked erroneous.'**
+  String invoiceVoidCreditKept(String number);
+
   /// #4558 the credit note of an issued invoice
   ///
   /// In en, this message translates to:
   /// **'This invoice has a credit note: its credit notes correct it, so it cannot also be marked erroneous.'**
   String get invoiceVoidCredited;
+
+  /// marking a deposit invoice erroneous was refused; number is the final invoice that takes the deposit off, a reference
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice {number} takes this deposit off, so this one cannot be marked erroneous. Credit invoice {number} first.'**
+  String invoiceVoidDepositDeducted(String number);
 
   /// Snackbar after an invoice was tagged erroneous
   ///
@@ -69475,6 +69535,132 @@ abstract class AppLocalizations {
   /// **'Note: {note}'**
   String quoteDecisionNote(String note);
 
+  /// deposit on a quote: the field for the amount that is asked as a deposit
+  ///
+  /// In en, this message translates to:
+  /// **'Amount including VAT'**
+  String get quoteDepositAmount;
+
+  /// deposit on a quote: the refusal of an amount that is not below the total; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'A deposit is above zero and below the total of {amount}.'**
+  String quoteDepositAmountBelow(String amount);
+
+  /// deposit on a quote: under the field for the amount of a deposit
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount above zero and below the total.'**
+  String get quoteDepositAmountRefused;
+
+  /// deposit on a quote: the action under More on an accepted quote or a confirmed order, and the title of its form: a deposit invoice is issued
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a deposit'**
+  String get quoteDepositAsk;
+
+  /// deposit on a quote: the deposit that is asked, VAT included; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'You ask for {amount}'**
+  String quoteDepositAsked(String amount);
+
+  /// deposit on a quote: a payment that covers it is recorded and not approved yet
+  ///
+  /// In en, this message translates to:
+  /// **'A payment waits for approval.'**
+  String get quoteDepositAwaiting;
+
+  /// deposit on a quote: choice: the deposit is an amount of money
+  ///
+  /// In en, this message translates to:
+  /// **'An amount'**
+  String get quoteDepositByAmount;
+
+  /// deposit on a quote: choice: the deposit is a percentage of the total
+  ///
+  /// In en, this message translates to:
+  /// **'A share'**
+  String get quoteDepositByShare;
+
+  /// deposit on a quote: what credit notes gave back of it; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} of it was credited.'**
+  String quoteDepositCredited(String amount);
+
+  /// deposit on a quote: shown when the deposit invoice has other VAT than the accepted quote
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT rates changed since the quote was accepted, so this deposit is split differently. Review it before you issue it.'**
+  String get quoteDepositDiffers;
+
+  /// deposit on a quote: what the form of a deposit says first
+  ///
+  /// In en, this message translates to:
+  /// **'The deposit gets an invoice of its own, with its VAT. Once it is paid, the final invoice takes it off. Nothing is issued until you confirm.'**
+  String get quoteDepositIntro;
+
+  /// the action that makes the final invoice of a quote or an order whose deposit stands
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice the rest'**
+  String get quoteDepositInvoiceRest;
+
+  /// deposit on a quote: paid in full, the day is not known
+  ///
+  /// In en, this message translates to:
+  /// **'Paid.'**
+  String get quoteDepositPaid;
+
+  /// deposit on a quote: paid in full; date is the day of the last payment and arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on {date}.'**
+  String quoteDepositPaidOn(String date);
+
+  /// deposit on a quote: a part was paid; amount is what is left and arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Partly paid: {amount} is still due.'**
+  String quoteDepositPartly(String amount);
+
+  /// deposit on a quote: the field for the percentage of the total that is asked as a deposit
+  ///
+  /// In en, this message translates to:
+  /// **'Share of the total'**
+  String get quoteDepositShare;
+
+  /// deposit on a quote: how much and which share of the total; both arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} ({percent})'**
+  String quoteDepositShareOf(String amount, String percent);
+
+  /// deposit on a quote: under the field for the share of a deposit
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a share above 0 and below 100, with at most two decimals.'**
+  String get quoteDepositShareRefused;
+
+  /// deposit on a quote: the heading of the card on the page of the quote and of its order
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit'**
+  String get quoteDepositTitle;
+
+  /// deposit on a quote: nobody has paid it, no due date
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid yet.'**
+  String get quoteDepositUnpaid;
+
+  /// deposit on a quote: nobody has paid it; date arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid yet. Due on {date}.'**
+  String quoteDepositUnpaidDue(String date);
+
   /// customer quotes: the quotes list, editor and detail (#4166)
   ///
   /// In en, this message translates to:
@@ -79142,7 +79328,7 @@ abstract class AppLocalizations {
   /// never shown: everyday words, separated by commas, that lead the search to the function "Customer quotes"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
-  /// **'estimate'**
+  /// **'estimate, deposit, down payment, prepayment'**
   String get searchWordsFunctionCustomerQuotes;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Bring data from a file"; words a person would type, not a translation
@@ -93374,6 +93560,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'the business’s currency'**
   String get standaloneFactCurrency;
+
+  /// one item in the list of what an invoice still lacks: its deposit is higher than what is left to invoice
+  ///
+  /// In en, this message translates to:
+  /// **'the deposit is higher than what there is to invoice'**
+  String get standaloneFactDepositExceeds;
+
+  /// one item in the list of what an invoice still lacks: its deposit is not paid
+  ///
+  /// In en, this message translates to:
+  /// **'the deposit invoice is not paid in full'**
+  String get standaloneFactDepositUnpaid;
 
   /// #4165 standalone invoice composer: standaloneFactDueDate
   ///

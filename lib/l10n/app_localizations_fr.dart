@@ -13419,6 +13419,15 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le jour du remboursement ne peut pas être dans le futur.';
 
   @override
+  String creditRefusedDepositDeducted(String number) {
+    return 'La facture $number déduit cet acompte. Créditez d’abord la facture $number, puis celle-ci.';
+  }
+
+  @override
+  String get creditRefusedDepositLine =>
+      'Cette facture déduit un acompte. Créditez tout ce qui est revenu dans un seul avoir, avec la ligne qui déduit l’acompte. Si un avoir précédent a déjà épuisé la facture, annulez-le d’abord et refaites-le avec cette ligne.';
+
+  @override
   String get creditRefusedGoods => 'Choisissez où vont les marchandises.';
 
   @override
@@ -15001,6 +15010,34 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deploymentToProd => 'Déployer en PROD…';
+
+  @override
+  String depositHoldAwaiting(String number) {
+    return 'Un paiement de la facture d’acompte $number attend une validation. Le solde peut être facturé dès qu’il est validé.';
+  }
+
+  @override
+  String get depositHoldCancel => 'Annuler la facture d’acompte';
+
+  @override
+  String depositHoldCheckAgain(String number) {
+    return 'La facture d’acompte $number doit être payée avant que le solde soit facturé. Vérifiez à nouveau la facture pour voir si elle l’est.';
+  }
+
+  @override
+  String depositHoldExceeds(String number) {
+    return 'La facture d’acompte $number déduit plus que ce qu’il y a à facturer : le solde serait inférieur à zéro. Annulez la facture d’acompte par un avoir, puis facturez le tout.';
+  }
+
+  @override
+  String depositHoldPartly(String number, String amount) {
+    return 'La facture d’acompte $number n’est payée qu’en partie : $amount restent dus. Le solde peut être facturé dès qu’elle est entièrement payée, ou annulée par un avoir.';
+  }
+
+  @override
+  String depositHoldUnpaid(String number, String amount) {
+    return 'La facture d’acompte $number n’est pas encore payée : $amount restent dus. Le solde peut être facturé dès qu’elle est payée, ou annulée par un avoir.';
+  }
 
   @override
   String get deskCustomerBookingCancelled => 'Annulée';
@@ -29074,8 +29111,18 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String invoiceVoidCreditKept(String number) {
+    return '$number tient compte de cet avoir, il ne peut donc pas être marqué comme erroné.';
+  }
+
+  @override
   String get invoiceVoidCredited =>
       'Cette facture a un avoir : ses avoirs la corrigent, elle ne peut donc pas aussi être marquée comme erronée.';
+
+  @override
+  String invoiceVoidDepositDeducted(String number) {
+    return 'La facture $number déduit cet acompte, celle-ci ne peut donc pas être marquée comme erronée. Créditez d’abord la facture $number.';
+  }
 
   @override
   String get invoiceVoided => 'Facture marquée comme erronée.';
@@ -45423,6 +45470,87 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get quoteDepositAmount => 'Montant TTC';
+
+  @override
+  String quoteDepositAmountBelow(String amount) {
+    return 'Un acompte est supérieur à zéro et inférieur au total de $amount.';
+  }
+
+  @override
+  String get quoteDepositAmountRefused =>
+      'Saisissez un montant supérieur à zéro et inférieur au total.';
+
+  @override
+  String get quoteDepositAsk => 'Demander un acompte';
+
+  @override
+  String quoteDepositAsked(String amount) {
+    return 'Vous demandez $amount';
+  }
+
+  @override
+  String get quoteDepositAwaiting => 'Un paiement attend une validation.';
+
+  @override
+  String get quoteDepositByAmount => 'Un montant';
+
+  @override
+  String get quoteDepositByShare => 'Un pourcentage';
+
+  @override
+  String quoteDepositCredited(String amount) {
+    return '$amount ont fait l\'objet d\'un avoir.';
+  }
+
+  @override
+  String get quoteDepositDiffers =>
+      'Les taux de TVA ont changé depuis l\'acceptation du devis : cet acompte se répartit autrement. Vérifiez-le avant de l\'émettre.';
+
+  @override
+  String get quoteDepositIntro =>
+      'L\'acompte fait l\'objet de sa propre facture, avec sa TVA. Une fois payé, il est déduit de la facture finale. Rien n\'est émis avant votre confirmation.';
+
+  @override
+  String get quoteDepositInvoiceRest => 'Facturer le reste';
+
+  @override
+  String get quoteDepositPaid => 'Payé.';
+
+  @override
+  String quoteDepositPaidOn(String date) {
+    return 'Payé le $date.';
+  }
+
+  @override
+  String quoteDepositPartly(String amount) {
+    return 'Payé en partie : $amount restent dus.';
+  }
+
+  @override
+  String get quoteDepositShare => 'Part du total';
+
+  @override
+  String quoteDepositShareOf(String amount, String percent) {
+    return '$amount ($percent)';
+  }
+
+  @override
+  String get quoteDepositShareRefused =>
+      'Saisissez un pourcentage supérieur à 0 et inférieur à 100, avec deux décimales au plus.';
+
+  @override
+  String get quoteDepositTitle => 'Acompte';
+
+  @override
+  String get quoteDepositUnpaid => 'Pas encore payé.';
+
+  @override
+  String quoteDepositUnpaidDue(String date) {
+    return 'Pas encore payé. À régler avant le $date.';
+  }
+
+  @override
   String get quoteDiscardDraft => 'Supprimer le brouillon';
 
   @override
@@ -52027,7 +52155,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'référence client, numéro d’article du client, code-barres du client, correspondance, code du client sur chaque unité, étiquettes pour le client';
 
   @override
-  String get searchWordsFunctionCustomerQuotes => 'estimation, proposition';
+  String get searchWordsFunctionCustomerQuotes =>
+      'estimation, proposition, acompte, arrhes, avance';
 
   @override
   String get searchWordsFunctionDataTakeOn =>
@@ -61322,6 +61451,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get standaloneFactCurrency => 'la devise de l’entreprise';
+
+  @override
+  String get standaloneFactDepositExceeds =>
+      'l’acompte dépasse ce qu’il y a à facturer';
+
+  @override
+  String get standaloneFactDepositUnpaid =>
+      'la facture d’acompte n’est pas entièrement payée';
 
   @override
   String get standaloneFactDueDate => 'la date d’échéance';

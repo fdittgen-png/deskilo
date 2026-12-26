@@ -82,6 +82,7 @@ class Receivable {
     this.amountUnknown = false,
     this.paidMinor = 0,
     this.creditedMinor = 0,
+    this.creditsInvoice = false,
   });
 
   /// This invoice with [open] as what is still due on it: the server's
@@ -113,6 +114,7 @@ class Receivable {
     amountUnknown: amountUnknown,
     paidMinor: paidMinor,
     creditedMinor: creditedMinor,
+    creditsInvoice: creditsInvoice,
     openMinor: open,
   );
 
@@ -197,8 +199,11 @@ class Receivable {
   /// What its credit notes took off it, less what was paid back on them.
   final int creditedMinor;
 
-  /// Whether it is a credit note: a document below zero.
-  bool get isCreditNote => totalMinor < 0;
+  /// Whether it names an invoice it credits, which tells a credit note of zero from an invoice of zero.
+  final bool creditsInvoice;
+
+  /// Whether it is a credit note, by the rule the documents follow (`Invoice.isCreditNote`).
+  bool get isCreditNote => totalMinor < 0 || (totalMinor == 0 && creditsInvoice);
 
   /// What is still owed with its sign: below zero, the business owes it.
   int get signedOpenMinor => isCreditNote ? -openMinor : openMinor;

@@ -63,7 +63,8 @@ String quoteStepLabel(AppLocalizations l10n, CustomerQuote quote, SalesStep step
   (SalesStep.createOrder, _) => l10n.quoteMakeOrder,
   (SalesStep.openOrder, _) => l10n.quoteOpenOrder,
   (SalesStep.openInvoice, _) => l10n.quoteConvertOpenInvoice,
-  (SalesStep.invoice, _) => l10n.quoteConvert,
+  // a deposit that stands is taken off the final invoice: what is left is invoiced
+  (SalesStep.invoice, _) => quote.deposit == null ? l10n.quoteConvert : l10n.quoteDepositInvoiceRest,
   _ => l10n.quoteSend,
 };
 

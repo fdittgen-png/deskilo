@@ -13276,6 +13276,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'The day of the payout cannot be in the future.';
 
   @override
+  String creditRefusedDepositDeducted(String number) {
+    return 'Invoice $number takes this deposit off. Credit invoice $number first, then this one.';
+  }
+
+  @override
+  String get creditRefusedDepositLine =>
+      'This invoice takes a deposit off. Credit everything that came back in one credit note, together with the line that takes the deposit off. If an earlier credit note already used up the invoice, cancel that one first and make it again with this line.';
+
+  @override
   String get creditRefusedGoods => 'Choose where the goods go.';
 
   @override
@@ -14846,6 +14855,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deploymentToProd => 'Deploy to PROD…';
+
+  @override
+  String depositHoldAwaiting(String number) {
+    return 'A payment of the deposit invoice $number waits for approval. The rest can be invoiced once it is approved.';
+  }
+
+  @override
+  String get depositHoldCancel => 'Cancel the deposit invoice';
+
+  @override
+  String depositHoldCheckAgain(String number) {
+    return 'The deposit invoice $number has to be paid before the rest is invoiced. Check the invoice again to see whether it is.';
+  }
+
+  @override
+  String depositHoldExceeds(String number) {
+    return 'The deposit invoice $number takes off more than there is to invoice: the rest would be below zero. Cancel the deposit invoice with a credit note, then invoice the whole.';
+  }
+
+  @override
+  String depositHoldPartly(String number, String amount) {
+    return 'The deposit invoice $number is only partly paid: $amount is still due. The rest can be invoiced once it is paid in full, or once it is cancelled with a credit note.';
+  }
+
+  @override
+  String depositHoldUnpaid(String number, String amount) {
+    return 'The deposit invoice $number is not paid yet: $amount is due. The rest can be invoiced once it is paid, or once it is cancelled with a credit note.';
+  }
 
   @override
   String get deskCustomerBookingCancelled => 'Cancelled';
@@ -28745,8 +28782,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String invoiceVoidCreditKept(String number) {
+    return '$number reckons with this credit note, so it cannot be marked erroneous.';
+  }
+
+  @override
   String get invoiceVoidCredited =>
       'This invoice has a credit note: its credit notes correct it, so it cannot also be marked erroneous.';
+
+  @override
+  String invoiceVoidDepositDeducted(String number) {
+    return 'Invoice $number takes this deposit off, so this one cannot be marked erroneous. Credit invoice $number first.';
+  }
 
   @override
   String get invoiceVoided => 'Invoice marked as erroneous.';
@@ -44920,6 +44967,87 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get quoteDepositAmount => 'Amount including VAT';
+
+  @override
+  String quoteDepositAmountBelow(String amount) {
+    return 'A deposit is above zero and below the total of $amount.';
+  }
+
+  @override
+  String get quoteDepositAmountRefused =>
+      'Enter an amount above zero and below the total.';
+
+  @override
+  String get quoteDepositAsk => 'Ask for a deposit';
+
+  @override
+  String quoteDepositAsked(String amount) {
+    return 'You ask for $amount';
+  }
+
+  @override
+  String get quoteDepositAwaiting => 'A payment waits for approval.';
+
+  @override
+  String get quoteDepositByAmount => 'An amount';
+
+  @override
+  String get quoteDepositByShare => 'A share';
+
+  @override
+  String quoteDepositCredited(String amount) {
+    return '$amount of it was credited.';
+  }
+
+  @override
+  String get quoteDepositDiffers =>
+      'The VAT rates changed since the quote was accepted, so this deposit is split differently. Review it before you issue it.';
+
+  @override
+  String get quoteDepositIntro =>
+      'The deposit gets an invoice of its own, with its VAT. Once it is paid, the final invoice takes it off. Nothing is issued until you confirm.';
+
+  @override
+  String get quoteDepositInvoiceRest => 'Invoice the rest';
+
+  @override
+  String get quoteDepositPaid => 'Paid.';
+
+  @override
+  String quoteDepositPaidOn(String date) {
+    return 'Paid on $date.';
+  }
+
+  @override
+  String quoteDepositPartly(String amount) {
+    return 'Partly paid: $amount is still due.';
+  }
+
+  @override
+  String get quoteDepositShare => 'Share of the total';
+
+  @override
+  String quoteDepositShareOf(String amount, String percent) {
+    return '$amount ($percent)';
+  }
+
+  @override
+  String get quoteDepositShareRefused =>
+      'Enter a share above 0 and below 100, with at most two decimals.';
+
+  @override
+  String get quoteDepositTitle => 'Deposit';
+
+  @override
+  String get quoteDepositUnpaid => 'Not paid yet.';
+
+  @override
+  String quoteDepositUnpaidDue(String date) {
+    return 'Not paid yet. Due on $date.';
+  }
+
+  @override
   String get quoteDiscardDraft => 'Discard the draft';
 
   @override
@@ -51449,7 +51577,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'customer part number, customer sku, article number, their barcode, cross reference, their own serial numbers on every unit, unit labels for a customer';
 
   @override
-  String get searchWordsFunctionCustomerQuotes => 'estimate';
+  String get searchWordsFunctionCustomerQuotes =>
+      'estimate, deposit, down payment, prepayment';
 
   @override
   String get searchWordsFunctionDataTakeOn =>
@@ -60587,6 +60716,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get standaloneFactCurrency => 'the business’s currency';
+
+  @override
+  String get standaloneFactDepositExceeds =>
+      'the deposit is higher than what there is to invoice';
+
+  @override
+  String get standaloneFactDepositUnpaid =>
+      'the deposit invoice is not paid in full';
 
   @override
   String get standaloneFactDueDate => 'the due date';

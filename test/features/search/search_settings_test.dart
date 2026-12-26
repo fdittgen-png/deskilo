@@ -399,6 +399,26 @@ void main() {
     });
   }
 
+  // money asked before the goods or the work, which a quote does: the shop floor says it in many ways
+  for (final (language, words) in [
+    ('en', ['deposit', 'down payment', 'prepayment']),
+    ('fr', ['acompte', 'arrhes', 'avance']),
+    ('de', ['anzahlung', 'vorauszahlung']),
+    ('it', ['acconto', 'caparra', 'anticipo']),
+    ('es', ['anticipo', 'señal', 'pago a cuenta']),
+  ]) {
+    testWidgets('the words for a deposit find the quotes on a screen in $language', (tester) async {
+      await _pump(tester, locale: Locale(language));
+      await _find(tester, words.first);
+      for (final word in words) {
+        await tester.enterText(_k('search-field'), word);
+        await tester.pump(searchDebounce);
+        await tester.pumpAndSettle();
+        expect(_k('search-result-function:customerQuotes'), findsOneWidget, reason: '"$word" leads nowhere');
+      }
+    });
+  }
+
   // what a person types who looks at a movement of the bank that is no invoice: a charge, interest, the fee of a card
   // payout, and one nobody can explain yet
   for (final (language, words) in [

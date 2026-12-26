@@ -6858,6 +6858,8 @@
   "creditRefusedClosed": "Este día está en un periodo cerrado de los libros. Elija un día del periodo abierto.",
   "creditRefusedDayBefore": "El día de la devolución no puede ser anterior a la rectificativa.",
   "creditRefusedDayFuture": "El día de la devolución no puede estar en el futuro.",
+  "creditRefusedDepositDeducted": "La factura {number} descuenta este anticipo. Abone primero la factura {number} y después esta.",
+  "creditRefusedDepositLine": "Esta factura descuenta un anticipo. Abone todo lo que se devolvió en una sola rectificativa, junto con la línea que descuenta el anticipo. Si una rectificativa anterior ya agotó la factura, anule primero esa y hágala de nuevo con esta línea.",
   "creditRefusedGoods": "Elija adónde van los productos.",
   "creditRefusedPlace": "Esta ubicación no admite productos. Elija otra ubicación activa de su almacén.",
   "creditRefusedReasonLong": "El motivo es demasiado largo. Use como máximo {max} caracteres.",
@@ -7896,6 +7898,12 @@
   "@deploymentToProd": {
     "description": "#988/#990 deployments: deploymentToProd"
   },
+  "depositHoldAwaiting": "Un pago de la factura de anticipo {number} espera aprobación. El resto se puede facturar en cuanto esté aprobado.",
+  "depositHoldCancel": "Anular la factura de anticipo",
+  "depositHoldCheckAgain": "La factura de anticipo {number} tiene que estar pagada antes de facturar el resto. Compruebe la factura otra vez para ver si lo está.",
+  "depositHoldExceeds": "La factura de anticipo {number} descuenta más de lo que hay que facturar: el resto quedaría por debajo de cero. Anule la factura de anticipo con una rectificativa y facture después el total.",
+  "depositHoldPartly": "La factura de anticipo {number} solo está pagada en parte: aún quedan por pagar {amount}. El resto se puede facturar en cuanto esté pagada por completo, o anulada con una rectificativa.",
+  "depositHoldUnpaid": "La factura de anticipo {number} aún no está pagada: quedan por pagar {amount}. El resto se puede facturar en cuanto esté pagada, o anulada con una rectificativa.",
   "deskCustomerBookingCancelled": "Cancelada",
   "deskCustomerBookingCancelledLate": "Cancelada tarde",
   "deskCustomerBookingUnnamed": "Sesión",
@@ -15564,10 +15572,12 @@
       }
     }
   },
+  "invoiceVoidCreditKept": "{number} cuenta con esta rectificativa, así que no puede marcarse como errónea.",
   "invoiceVoidCredited": "Esta factura tiene una rectificativa: sus rectificativas la corrigen, así que no puede marcarse también como errónea.",
   "@invoiceVoidCredited": {
     "description": "#4558 the credit note of an issued invoice"
   },
+  "invoiceVoidDepositDeducted": "La factura {number} descuenta este anticipo, así que esta no puede marcarse como errónea. Abone primero la factura {number}.",
   "invoiceVoided": "Factura marcada como errónea.",
   "invoiceVoidedChip": "Errónea",
   "invoiceWizardAction": "Asistente de cierre mensual",
@@ -23901,6 +23911,27 @@
   "quoteConvertWouldBe": "La factura sería de {amount}",
   "quoteDecisionByIssuer": "Registrado por usted, como emisor: {source}, el {date}. Es su registro de la respuesta, no la firma del cliente.",
   "quoteDecisionNote": "Nota: {note}",
+  "quoteDepositAmount": "Importe con IVA",
+  "quoteDepositAmountBelow": "Un anticipo es superior a cero e inferior al total de {amount}.",
+  "quoteDepositAmountRefused": "Introduzca un importe superior a cero e inferior al total.",
+  "quoteDepositAsk": "Pedir un anticipo",
+  "quoteDepositAsked": "Usted pide {amount}",
+  "quoteDepositAwaiting": "Hay un pago a la espera de aprobación.",
+  "quoteDepositByAmount": "Un importe",
+  "quoteDepositByShare": "Un porcentaje",
+  "quoteDepositCredited": "Se han abonado {amount} de este importe.",
+  "quoteDepositDiffers": "Los tipos de IVA han cambiado desde que se aceptó el presupuesto, por lo que este anticipo se reparte de otro modo. Revíselo antes de emitirlo.",
+  "quoteDepositIntro": "El anticipo tiene su propia factura, con su IVA. Una vez pagado, la factura final lo descuenta. No se emite nada hasta que usted confirme.",
+  "quoteDepositInvoiceRest": "Facturar el resto",
+  "quoteDepositPaid": "Pagado.",
+  "quoteDepositPaidOn": "Pagado el {date}.",
+  "quoteDepositPartly": "Pagado en parte: quedan {amount} por pagar.",
+  "quoteDepositShare": "Parte del total",
+  "quoteDepositShareOf": "{amount} ({percent})",
+  "quoteDepositShareRefused": "Introduzca un porcentaje superior a 0 e inferior a 100, con dos decimales como máximo.",
+  "quoteDepositTitle": "Anticipo",
+  "quoteDepositUnpaid": "Aún sin pagar.",
+  "quoteDepositUnpaidDue": "Aún sin pagar. Vence el {date}.",
   "quoteDiscardDraft": "Descartar el borrador",
   "quoteDraftSaved": "Borrador guardado.",
   "quoteEditDraft": "Editar el borrador",
@@ -27679,7 +27710,7 @@
   "searchWordsFunctionCounterTillSessions": "cuadrar la caja, arqueo, cerrar la caja",
   "searchWordsFunctionCustomRoles": "derechos, quién puede",
   "searchWordsFunctionCustomerItemCodes": "referencia del cliente, número de artículo del cliente, código de barras del cliente, código del cliente en cada unidad, etiquetas para el cliente",
-  "searchWordsFunctionCustomerQuotes": "cotización, estimación",
+  "searchWordsFunctionCustomerQuotes": "cotización, estimación, anticipo, señal, arras, pago a cuenta",
   "searchWordsFunctionDataTakeOn": "importar, importación, csv, excel, hoja de cálculo, traspaso, migración, cambiar de programa",
   "@searchWordsFunctionDataTakeOn": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bring data from a file\"; words a person would type, not a translation"
@@ -31670,6 +31701,8 @@
   "@standaloneFactCurrency": {
     "description": "#4165 standalone invoice composer: standaloneFactCurrency"
   },
+  "standaloneFactDepositExceeds": "el anticipo es mayor que lo que hay que facturar",
+  "standaloneFactDepositUnpaid": "la factura de anticipo no está pagada por completo",
   "standaloneFactDueDate": "la fecha de vencimiento",
   "@standaloneFactDueDate": {
     "description": "#4165 standalone invoice composer: standaloneFactDueDate"

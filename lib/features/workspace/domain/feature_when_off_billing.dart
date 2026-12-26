@@ -148,7 +148,8 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
       'prepare_quote_deposit_v1', 'record_customer_quote_decision_v1',
       'save_customer_quote_draft_v1', 'send_customer_quote_v1',
     ],
-    'the quotes with their pages, search and menu entry',
+    'the quotes with their pages, search and menu entry, and asking for a deposit; a deposit asked before stays on its '
+    'order and is deducted from the invoice of that order',
   ),
   WorkspaceFeature.serviceFulfilment: Refuses(
     ['link_service_fulfilment_invoice_v1', 'open_service_fulfilment_v1', 'transition_service_fulfilment_v1'],
@@ -241,7 +242,8 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
       'prepare_quote_deposit_v1', 'preview_standalone_invoice_v1', 'project_work_v1',
       'save_standalone_invoice_draft_v1', 'session_room_hire_invoice_v1',
     ],
-    'the invoice without a month, with the quotes, projects and tills that build on it',
+    'the invoice without a month, with the quotes, projects and tills that build on it, and asking for a deposit; a '
+    'deposit asked before stays an open invoice that is paid like any other, and the rest is invoiced once this is on',
   ),
   WorkspaceFeature.accountingExportProfiles: Refuses(
     ['accounting_export_profile_retire_v1', 'accounting_export_profile_save_v1'],

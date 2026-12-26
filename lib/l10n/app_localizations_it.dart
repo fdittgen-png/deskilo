@@ -13380,6 +13380,15 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il giorno del rimborso non può essere nel futuro.';
 
   @override
+  String creditRefusedDepositDeducted(String number) {
+    return 'La fattura $number detrae questo acconto. Accrediti prima la fattura $number, poi questa.';
+  }
+
+  @override
+  String get creditRefusedDepositLine =>
+      'Questa fattura detrae un acconto. Accrediti tutto ciò che è tornato in una sola nota di credito, insieme alla riga che detrae l’acconto. Se una nota di credito precedente ha già esaurito la fattura, annulli prima quella e la rifaccia con questa riga.';
+
+  @override
   String get creditRefusedGoods => 'Scelga dove va la merce.';
 
   @override
@@ -14958,6 +14967,34 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get deploymentToProd => 'Distribuisci in PROD…';
+
+  @override
+  String depositHoldAwaiting(String number) {
+    return 'Un pagamento della fattura di acconto $number attende l’approvazione. Il resto si può fatturare appena è approvato.';
+  }
+
+  @override
+  String get depositHoldCancel => 'Annulla la fattura di acconto';
+
+  @override
+  String depositHoldCheckAgain(String number) {
+    return 'La fattura di acconto $number deve essere pagata prima di fatturare il resto. Controlli di nuovo la fattura per vedere se lo è.';
+  }
+
+  @override
+  String depositHoldExceeds(String number) {
+    return 'La fattura di acconto $number detrae più di quanto c’è da fatturare: il resto sarebbe sotto zero. Annulli la fattura di acconto con una nota di credito, poi fatturi il totale.';
+  }
+
+  @override
+  String depositHoldPartly(String number, String amount) {
+    return 'La fattura di acconto $number è pagata solo in parte: restano da pagare $amount. Il resto si può fatturare appena è pagata per intero, o annullata con una nota di credito.';
+  }
+
+  @override
+  String depositHoldUnpaid(String number, String amount) {
+    return 'La fattura di acconto $number non è ancora pagata: restano da pagare $amount. Il resto si può fatturare appena è pagata, o annullata con una nota di credito.';
+  }
 
   @override
   String get deskCustomerBookingCancelled => 'Annullata';
@@ -28991,8 +29028,18 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String invoiceVoidCreditKept(String number) {
+    return '$number tiene conto di questa nota di credito, quindi non può essere segnata come errata.';
+  }
+
+  @override
   String get invoiceVoidCredited =>
       'Questa fattura ha una nota di credito: le sue note di credito la correggono, quindi non può essere anche segnata come errata.';
+
+  @override
+  String invoiceVoidDepositDeducted(String number) {
+    return 'La fattura $number detrae questo acconto, quindi questa non può essere segnata come errata. Accrediti prima la fattura $number.';
+  }
 
   @override
   String get invoiceVoided => 'Fattura contrassegnata come errata.';
@@ -45300,6 +45347,88 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get quoteDepositAmount => 'Importo IVA inclusa';
+
+  @override
+  String quoteDepositAmountBelow(String amount) {
+    return 'Un acconto è maggiore di zero e minore del totale di $amount.';
+  }
+
+  @override
+  String get quoteDepositAmountRefused =>
+      'Inserisca un importo maggiore di zero e minore del totale.';
+
+  @override
+  String get quoteDepositAsk => 'Chiedere un acconto';
+
+  @override
+  String quoteDepositAsked(String amount) {
+    return 'Lei chiede $amount';
+  }
+
+  @override
+  String get quoteDepositAwaiting =>
+      'Un pagamento è in attesa di approvazione.';
+
+  @override
+  String get quoteDepositByAmount => 'Un importo';
+
+  @override
+  String get quoteDepositByShare => 'Una percentuale';
+
+  @override
+  String quoteDepositCredited(String amount) {
+    return '$amount sono stati accreditati.';
+  }
+
+  @override
+  String get quoteDepositDiffers =>
+      'Le aliquote IVA sono cambiate da quando il preventivo è stato accettato: questo acconto si ripartisce diversamente. Lo verifichi prima di emetterlo.';
+
+  @override
+  String get quoteDepositIntro =>
+      'L\'acconto ha una fattura propria, con la sua IVA. Una volta pagato, la fattura finale lo detrae. Nulla viene emesso finché Lei non conferma.';
+
+  @override
+  String get quoteDepositInvoiceRest => 'Fatturare il resto';
+
+  @override
+  String get quoteDepositPaid => 'Pagato.';
+
+  @override
+  String quoteDepositPaidOn(String date) {
+    return 'Pagato il $date.';
+  }
+
+  @override
+  String quoteDepositPartly(String amount) {
+    return 'Pagato in parte: restano da pagare $amount.';
+  }
+
+  @override
+  String get quoteDepositShare => 'Quota del totale';
+
+  @override
+  String quoteDepositShareOf(String amount, String percent) {
+    return '$amount ($percent)';
+  }
+
+  @override
+  String get quoteDepositShareRefused =>
+      'Inserisca una percentuale maggiore di 0 e minore di 100, con al massimo due decimali.';
+
+  @override
+  String get quoteDepositTitle => 'Acconto';
+
+  @override
+  String get quoteDepositUnpaid => 'Non ancora pagato.';
+
+  @override
+  String quoteDepositUnpaidDue(String date) {
+    return 'Non ancora pagato. Scade il $date.';
+  }
+
+  @override
   String get quoteDiscardDraft => 'Scarta la bozza';
 
   @override
@@ -51886,7 +52015,8 @@ class AppLocalizationsIt extends AppLocalizations {
       'codice articolo del cliente, riferimento cliente, codice a barre del cliente, codice del cliente su ogni unità, etichette per il cliente';
 
   @override
-  String get searchWordsFunctionCustomerQuotes => 'stima, proposta';
+  String get searchWordsFunctionCustomerQuotes =>
+      'stima, proposta, acconto, caparra, anticipo';
 
   @override
   String get searchWordsFunctionDataTakeOn =>
@@ -61132,6 +61262,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get standaloneFactCurrency => 'la valuta dell’attività';
+
+  @override
+  String get standaloneFactDepositExceeds =>
+      'l’acconto supera quanto c’è da fatturare';
+
+  @override
+  String get standaloneFactDepositUnpaid =>
+      'la fattura di acconto non è pagata per intero';
 
   @override
   String get standaloneFactDueDate => 'la data di scadenza';
