@@ -199,7 +199,7 @@ class _DepositFront implements InvoiceFront {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(child: _how(l10n, enabled: enabled, onChanged: changed)),
+              Expanded(child: _how(l10n, enabled: enabled, chosen: changed)),
               HelpDot(l10n.quoteDepositTitle, anchor: MoneyHelpAnchor.moneyQuoteDeposit),
             ],
           ),
@@ -232,8 +232,8 @@ class _DepositFront implements InvoiceFront {
     );
   }
 
-  /// The choice between a share of the total and an amount.
-  Widget _how(AppLocalizations l10n, {required bool enabled, required VoidCallback onChanged}) => AppChoiceChips<bool>(
+  /// The choice between a share of the total and an amount; [chosen] runs after each choice.
+  Widget _how(AppLocalizations l10n, {required bool enabled, required VoidCallback chosen}) => AppChoiceChips<bool>(
     key: const ValueKey('quote-deposit-how'),
     choices: [
       AppChoice(
@@ -252,7 +252,7 @@ class _DepositFront implements InvoiceFront {
     selected: _byShare.value,
     onSelected: (byShare) {
       _byShare.value = byShare;
-      onChanged();
+      chosen();
     },
   );
 }
