@@ -6,7 +6,7 @@ Every string in `lib/` that reaches a member's eyes and does NOT come from `AppL
 
 Positions read: label, field label, field hint, field helper, field error, field counter, field prefix, field suffix, tooltip, accessibility label, title, subtitle, dismiss label, document lines, bullet list, paragraphs, the text of Text/SelectableText/TextSpan, a tooltip's message, the four snack helpers and a semantics label. Keys, paths, wire values, formats, trace text and literals made only of interpolations are not user-facing and are not listed.
 
-105 literal(s) in 26 file(s) — each a written decision below. Anything outside them fails `test/lint/l10n_audit_test.dart`.
+110 literal(s) in 26 file(s) — each a written decision below. Anything outside them fails `test/lint/l10n_audit_test.dart`.
 
 | file | symbol/widget | literal | surface | action |
 |---|---|---|---|---|
@@ -59,28 +59,33 @@ Positions read: label, field label, field hint, field helper, field error, field
 | `lib/core/demo/seed/demo_second_space_money_seed.dart:150` | label | Halbtage | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_second_space_seed.dart:330` | title | Hausordnung | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_second_space_seed.dart:337` | title | WLAN und Drucker | core/demo | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:60` | title | ${_probeEnglish(f[0] as DoctorProbe)} query failed | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:66` | title | Nobody has confirmed in seven days | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:73` | title | Schema has no version | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:83` | title | Policy drift not checked | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:89` | title | Policies match the migrations | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:94` | title | Storage reads are scoped | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:99` | title | A realtime-published table is unprotected | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:105` | title | A SECURITY DEFINER function has no fixed search_path | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:111` | title | A view readable by anon runs as its owner | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:117` | title | A table holding secrets grants to an API role | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:123` | title | A storage bucket is public | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:129` | title | Installation roles not declared | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:136` | title | Installation roles are not a known set | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:142` | title | Membership facts wait longer than a refresh period | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:150` | title | Push configuration | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:154` | title | Push and settlement calls go to another project | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:160` | title | The functions that link back to the app have no app address | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:164` | title | The app address of the functions is not this instance's web base | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:168` | title | Sign-in baseline | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:174` | title | Sign-in codes last longer than an hour | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:178` | title | Passwords may be shorter than ${n(2)} characters | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:182` | title | A password change does not ask to sign in again | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:61` | title | ${_probeEnglish(f[0] as DoctorProbe)} query failed | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:67` | title | Nobody has confirmed in seven days | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:74` | title | Schema has no version | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:84` | title | Policy drift not checked | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:90` | title | Policies match the migrations | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:95` | title | Read and write rights not checked | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:101` | title | The read and write rights were not answered | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:105` | title | Read and write rights match the migrations | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:109` | title | A read or write right is missing | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:115` | title | A read or write right no migration gives | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:121` | title | Storage reads are scoped | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:126` | title | A realtime-published table is unprotected | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:132` | title | A SECURITY DEFINER function has no fixed search_path | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:138` | title | A view readable by anon runs as its owner | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:144` | title | A table holding secrets grants to an API role | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:150` | title | A storage bucket is public | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:156` | title | Installation roles not declared | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:163` | title | Installation roles are not a known set | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:169` | title | Membership facts wait longer than a refresh period | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:177` | title | Push configuration | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:181` | title | Push and settlement calls go to another project | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:187` | title | The functions that link back to the app have no app address | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:191` | title | The app address of the functions is not this instance's web base | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:195` | title | Sign-in baseline | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:201` | title | Sign-in codes last longer than an hour | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:205` | title | Passwords may be shorter than ${n(2)} characters | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:209` | title | A password change does not ask to sign in again | core/diagnostics | KEEP_NON_UI_LITERAL |
 | `lib/core/instance/instance_builder.dart:15` | label | Paris (eu-west-3) | core/instance | KEEP_NON_UI_LITERAL |
 | `lib/core/instance/instance_builder.dart:16` | label | Frankfurt (eu-central-1) | core/instance | KEEP_NON_UI_LITERAL |
 | `lib/core/instance/instance_builder.dart:17` | label | Zurich (eu-central-2) | core/instance | KEEP_NON_UI_LITERAL |

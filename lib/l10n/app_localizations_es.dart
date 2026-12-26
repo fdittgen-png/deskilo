@@ -26646,6 +26646,55 @@ class AppLocalizationsEs extends AppLocalizations {
       'Hay hechos de pertenencia que esperan más de un periodo de actualización';
 
   @override
+  String instanceDoctorGrantsAdditionalDetail(String names) {
+    return '$names\n        Ninguna otra instalación lo tiene. Hay que escribir la migración que lo da, o retirarlo.';
+  }
+
+  @override
+  String get instanceDoctorGrantsAdditionalTitle =>
+      'Un permiso de lectura o escritura que ninguna migración da';
+
+  @override
+  String instanceDoctorGrantsMatchDetail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count permisos, exactamente los que dan las migraciones',
+      one: '1 permiso, exactamente el que dan las migraciones',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get instanceDoctorGrantsMatchTitle =>
+      'Los permisos de lectura y escritura coinciden con las migraciones';
+
+  @override
+  String instanceDoctorGrantsMissingDetail(String names) {
+    return '$names\n        Las migraciones lo dan y este servidor no lo tiene: se rechaza una página que lo necesita. Una nueva migración lo vuelve a dar.';
+  }
+
+  @override
+  String get instanceDoctorGrantsMissingTitle =>
+      'Falta un permiso de lectura o escritura';
+
+  @override
+  String get instanceDoctorGrantsSkippedDetail =>
+      'la lista esperada está vacía: no se leyó assets/instance/grants.txt, así que no se pueden comparar los permisos';
+
+  @override
+  String get instanceDoctorGrantsSkippedTitle =>
+      'Permisos de lectura y escritura no comprobados';
+
+  @override
+  String get instanceDoctorGrantsUnansweredDetail =>
+      'el servidor no ha nombrado ningún permiso, así que no se sabe nada de ellos';
+
+  @override
+  String get instanceDoctorGrantsUnansweredTitle =>
+      'Sin respuesta sobre los permisos de lectura y escritura';
+
+  @override
   String instanceDoctorGuardAnonViewDetail(String names) {
     return '$names\n        Sin security_invoker, la vista lee con los derechos del propietario y esquiva las políticas de las tablas que hay debajo.';
   }
@@ -26777,6 +26826,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String instanceDoctorProbeFailedTitle(String probe) {
     return 'Falló la consulta «$probe»';
   }
+
+  @override
+  String get instanceDoctorProbeGrants => 'Permisos de lectura y escritura';
 
   @override
   String get instanceDoctorProbeHardening => 'Endurecimiento';

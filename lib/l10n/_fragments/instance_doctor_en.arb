@@ -53,6 +53,10 @@
   "@instanceDoctorProbePolicies": {
     "description": "#3489 Doctor probe name: policies."
   },
+  "instanceDoctorProbeGrants": "Read and write rights",
+  "@instanceDoctorProbeGrants": {
+    "description": "Doctor probe name: who may read or write a table or a column."
+  },
   "instanceDoctorProbeStorage": "Storage scoping",
   "@instanceDoctorProbeStorage": {
     "description": "#3489 Doctor probe name: storage scoping."
@@ -133,6 +137,61 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "instanceDoctorGrantsSkippedTitle": "Read and write rights not checked",
+  "@instanceDoctorGrantsSkippedTitle": {
+    "description": "The read and write rights could not be compared."
+  },
+  "instanceDoctorGrantsSkippedDetail": "the expected list is empty — assets/instance/grants.txt was not read, so the rights cannot be compared",
+  "@instanceDoctorGrantsSkippedDetail": {
+    "description": "Detail: the expected list of rights is empty."
+  },
+  "instanceDoctorGrantsUnansweredTitle": "The read and write rights were not answered",
+  "@instanceDoctorGrantsUnansweredTitle": {
+    "description": "The server answered the question about the rights with nothing."
+  },
+  "instanceDoctorGrantsUnansweredDetail": "the server named no right at all, so nothing is known about them",
+  "@instanceDoctorGrantsUnansweredDetail": {
+    "description": "Detail: no right was named."
+  },
+  "instanceDoctorGrantsMatchTitle": "Read and write rights match the migrations",
+  "@instanceDoctorGrantsMatchTitle": {
+    "description": "The read and write rights equal the migrations."
+  },
+  "instanceDoctorGrantsMatchDetail": "{count, plural, one{1 right, exactly the one the migrations give} other{{count} rights, exactly those the migrations give}}",
+  "@instanceDoctorGrantsMatchDetail": {
+    "description": "Detail: number of rights.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceDoctorGrantsMissingTitle": "A read or write right is missing",
+  "@instanceDoctorGrantsMissingTitle": {
+    "description": "Alarm: the server lacks a right the migrations give."
+  },
+  "instanceDoctorGrantsMissingDetail": "{names}\n        The migrations give it and this server lacks it: a page that needs it is refused. A new migration gives it again.",
+  "@instanceDoctorGrantsMissingDetail": {
+    "description": "Detail: {names} lists the rights as table.column role right.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceDoctorGrantsAdditionalTitle": "A read or write right no migration gives",
+  "@instanceDoctorGrantsAdditionalTitle": {
+    "description": "Alarm: the server has a right no migration gives."
+  },
+  "instanceDoctorGrantsAdditionalDetail": "{names}\n        No other installation has it. Write the migration that gives it, or take it back.",
+  "@instanceDoctorGrantsAdditionalDetail": {
+    "description": "Detail: {names} lists the rights as table.column role right.",
+    "placeholders": {
+      "names": {
+        "type": "String"
       }
     }
   },

@@ -35330,6 +35330,61 @@
   "@instanceDoctorFactBacklogTitle": {
     "description": "#4327 Doctor finding: membership facts wait longer than a refresh period."
   },
+  "instanceDoctorGrantsAdditionalDetail": "{names}\n        No other installation has it. Write the migration that gives it, or take it back.",
+  "@instanceDoctorGrantsAdditionalDetail": {
+    "description": "Detail: {names} lists the rights as table.column role right.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceDoctorGrantsAdditionalTitle": "A read or write right no migration gives",
+  "@instanceDoctorGrantsAdditionalTitle": {
+    "description": "Alarm: the server has a right no migration gives."
+  },
+  "instanceDoctorGrantsMatchDetail": "{count, plural, one{1 right, exactly the one the migrations give} other{{count} rights, exactly those the migrations give}}",
+  "@instanceDoctorGrantsMatchDetail": {
+    "description": "Detail: number of rights.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceDoctorGrantsMatchTitle": "Read and write rights match the migrations",
+  "@instanceDoctorGrantsMatchTitle": {
+    "description": "The read and write rights equal the migrations."
+  },
+  "instanceDoctorGrantsMissingDetail": "{names}\n        The migrations give it and this server lacks it: a page that needs it is refused. A new migration gives it again.",
+  "@instanceDoctorGrantsMissingDetail": {
+    "description": "Detail: {names} lists the rights as table.column role right.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceDoctorGrantsMissingTitle": "A read or write right is missing",
+  "@instanceDoctorGrantsMissingTitle": {
+    "description": "Alarm: the server lacks a right the migrations give."
+  },
+  "instanceDoctorGrantsSkippedDetail": "the expected list is empty — assets/instance/grants.txt was not read, so the rights cannot be compared",
+  "@instanceDoctorGrantsSkippedDetail": {
+    "description": "Detail: the expected list of rights is empty."
+  },
+  "instanceDoctorGrantsSkippedTitle": "Read and write rights not checked",
+  "@instanceDoctorGrantsSkippedTitle": {
+    "description": "The read and write rights could not be compared."
+  },
+  "instanceDoctorGrantsUnansweredDetail": "the server named no right at all, so nothing is known about them",
+  "@instanceDoctorGrantsUnansweredDetail": {
+    "description": "Detail: no right was named."
+  },
+  "instanceDoctorGrantsUnansweredTitle": "The read and write rights were not answered",
+  "@instanceDoctorGrantsUnansweredTitle": {
+    "description": "The server answered the question about the rights with nothing."
+  },
   "instanceDoctorGuardAnonViewDetail": "{names}\n        Without security_invoker the view reads with the owner rights and bypasses the policies of the tables under it.",
   "@instanceDoctorGuardAnonViewDetail": {
     "description": "#3489 Detail of the alarm: a view readable by anon runs as its owner; {names} lists the objects.",
@@ -35482,6 +35537,10 @@
         "type": "String"
       }
     }
+  },
+  "instanceDoctorProbeGrants": "Read and write rights",
+  "@instanceDoctorProbeGrants": {
+    "description": "Doctor probe name: who may read or write a table or a column."
   },
   "instanceDoctorProbeHardening": "Hardening",
   "@instanceDoctorProbeHardening": {
