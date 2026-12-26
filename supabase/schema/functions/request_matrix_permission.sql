@@ -12,6 +12,7 @@ begin
   if not public.has_permission(p_workspace_id, 'manageRoles') then
     raise exception 'only role managers may edit permissions' using errcode = 'DKN01';
   end if;
+  perform public.require_feature(p_workspace_id, 'roleManagement');
   if p_role not in ('co_owner','admin','member') then
     raise exception 'unknown role';
   end if;

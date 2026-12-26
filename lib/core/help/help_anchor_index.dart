@@ -137,6 +137,7 @@ const helpAnchorIndex = <String>{
   MoneyHelpAnchor.moneySupplierContacts,
   MoneyHelpAnchor.moneyPaymentTermProfiles,
   MoneyHelpAnchor.moneyServiceCategories,
+  MoneyHelpAnchor.moneyServiceCategoryActivity,
   MoneyHelpAnchor.moneyAccountingExportProfiles,
   HelpAnchor.settingsPrivacyRecords,
   MoneyHelpAnchor.moneyVatFilingProfiles,

@@ -193,6 +193,8 @@ const _switches = <WorkspaceFeature>{
   WorkspaceFeature.dataTakeOn,
   // Delivery charges: nothing to set up.
   WorkspaceFeature.deliveryCharges,
+  // Customers' own codes: nothing to set up.
+  WorkspaceFeature.customerItemCodes,
 };
 
 Set<WorkspaceFeature> _levelled() => {

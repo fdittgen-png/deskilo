@@ -542,10 +542,14 @@ class _Deliveries implements GoodsDeliveryPort {
     String sourceId, {
     required Map<String, ExactQuantity> lines,
     required String requestId,
+    DeliveryExtras extras = const DeliveryExtras(),
   }) async {
     asked.add((source, sourceId));
     return const DeliveryMade(deliveryId: 'd1', replayed: false);
   }
+
+  @override
+  Future<DeliveryFacts> facts(String workspaceId, GoodsDeliverySource source, String sourceId) async => const DeliveryFacts();
 
   @override
   Future<void> track(String workspaceId, String deliveryId, DeliveryCarriage carriage) async {}
@@ -569,9 +573,10 @@ class _DeliversAll extends _Deliveries {
     String sourceId, {
     required Map<String, ExactQuantity> lines,
     required String requestId,
+    DeliveryExtras extras = const DeliveryExtras(),
   }) {
     orders.markDelivered(sourceId);
-    return super.deliver(workspaceId, source, sourceId, lines: lines, requestId: requestId);
+    return super.deliver(workspaceId, source, sourceId, lines: lines, requestId: requestId, extras: extras);
   }
 }
 

@@ -12,9 +12,12 @@ import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/backend/sent_requests.dart';
+import '../../../core/i18n/app_format.dart';
+import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart' show SameIntent;
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/realtime/saved_to.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
@@ -25,12 +28,14 @@ import '../domain/delivery_destination.dart';
 import '../domain/document_handover.dart' show HandoverAddress;
 import '../domain/order_delivery.dart';
 import '../providers/goods_delivery_providers.dart';
+import 'goods_delivery_picks.dart';
+import 'goods_delivery_when_where.dart';
 import 'orders/partial_delivery_field.dart' show partialDeliverySourceText;
 import 'widgets/document_handover_lines.dart' show handoverAddressText, shownHandoverAddress;
 
 /// Opens the sheet over the lines [open] of [document]; [delivery] is what the server says of an order's lines (null for an
-/// invoice and a quote); [destinations] is the address each line goes to.
-Future<void> showGoodsDeliverySheet(
+/// invoice and a quote); [destinations] is the address each line goes to. True when the delivery was made.
+Future<bool> showGoodsDeliverySheet(
   BuildContext context, {
   required ({String workspaceId, GoodsDeliverySource source, String sourceId}) document,
   required List<DeliverableLine> open,
@@ -38,47 +43,36 @@ Future<void> showGoodsDeliverySheet(
   Map<String, HandoverAddress> destinations = const {},
 }) async {
   final l10n = context.l10n;
-  final form = _DeliveryForm(open, delivery, deliveryGroups(open, destinations));
+  final format = appFormatOf(context);
+  final form = _DeliveryForm(document, open, delivery, deliveryGroups(open, destinations));
   final done = await showScopedFormSheet(
     context,
     (ref) => AppFormSheet(
       title: l10n.goodsDeliverSheetTitle,
       submitLabel: l10n.goodsDeliverAction,
       submitKey: const ValueKey('goods-deliver-submit'),
-      onDispose: form.fields.dispose,
-      validate: () => _deliveryFieldErrors(l10n, open, form.outcome),
-      onSubmit: () => form.submit(ref, l10n, document),
+      onDispose: form.dispose,
+      validate: () => {..._deliveryFieldErrors(l10n, open, form.outcome), ...form.goodsErrors(ref, l10n, format)},
+      onSubmit: () => form.submit(ref, l10n),
       builder: (context, refresh) => [
-        const _WhenAndWhere(),
-        const FormGap(),
-        ...form.allFields(context, l10n, refresh),
+        // the days, the places and the tracked lines are read while the sheet is open already
+        Consumer(
+          builder: (context, ref, _) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: form.allFields(context, ref, l10n, refresh),
+          ),
+        ),
       ],
     ),
   );
   if (done && context.mounted) AppSnack.success(context, l10n.goodsDeliverDone);
-}
-
-/// The first line of the sheet: the delivery is made today, and the place its goods leave from once that is known.
-class _WhenAndWhere extends ConsumerWidget {
-  const _WhenAndWhere();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    return Text(
-      switch (ref.watch(goodsLeaveFromProvider)) {
-        final place? => l10n.goodsDeliverTodayFrom(place),
-        null => l10n.goodsDeliverToday,
-      },
-      key: const ValueKey('goods-deliver-when-where'),
-    );
-  }
+  return done;
 }
 
 /// The state of one open sheet: a quantity per line, the stopped lines left for a later delivery, and the addresses whose
 /// delivery is made already, when the one to another address was refused after it.
 class _DeliveryForm {
-  _DeliveryForm(this.open, this.delivery, this.groups) {
+  _DeliveryForm(this.document, this.open, this.delivery, this.groups) {
     // each field starts with what is left, selected so that typing replaces it; a line that stays is cleared
     for (final r in open) {
       fields[r.lineId].text = r.left.text;
@@ -86,12 +80,15 @@ class _DeliveryForm {
     }
   }
 
+  final ({String workspaceId, GoodsDeliverySource source, String sourceId}) document;
   final List<DeliverableLine> open;
   final OrderDelivery? delivery;
 
   /// The lines by the address they go to.
   final List<DeliveryGroup> groups;
   final fields = FormControllers();
+  final _when = DeliveryWhenWhere();
+  final _goods = DeliveryPickFields();
   final _reached = <String>{};
   final _later = <String>{};
   final _made = <int>{};
@@ -106,22 +103,72 @@ class _DeliveryForm {
         for (final r in group.lines) r.lineId: _later.contains(r.lineId) ? '' : fields[r.lineId].text,
   });
 
+  /// Lets go of every field.
+  void dispose() {
+    fields.dispose();
+    _goods.dispose();
+  }
+
+  /// The tracked lines that are delivered now, as [facts] say them.
+  Map<String, LineTracking> _tracked(DeliveryFacts facts) => {
+    for (final (i, group) in groups.indexed)
+      if (!_made.contains(i))
+        for (final r in group.lines)
+          if (!_later.contains(r.lineId)) r.lineId: ?facts.lines[r.lineId],
+  };
+
+  /// What the document's facts say, nothing while they are not read.
+  DeliveryFacts _facts(WidgetRef ref) => ref.read(goodsDeliveryFactsProvider(document)).settled ?? const DeliveryFacts(); // empty-ok: the server decides without them
+
+  /// The lines this delivery takes out; all that are open while nothing is typed, so that the place stays said meanwhile.
+  Iterable<String> get _leaving {
+    final sent = outcome.lines.keys;
+    return sent.isEmpty ? open.map((r) => r.lineId) : sent;
+  }
+
+  /// The problems of the day, of the place and of the scanned goods, under their fields.
+  Map<String, String> goodsErrors(WidgetRef ref, AppLocalizations l10n, AppFormat format) {
+    final sent = outcome.lines;
+    return {
+      deliveryDayField: ?_when.problem(l10n),
+      deliveryPlaceField: ?_when.placeProblem(l10n, _facts(ref), _leaving),
+      if (ref.read(deliveryScannerProvider) != null)
+        for (final MapEntry(:key, :value) in _tracked(_facts(ref)).entries)
+          if (sent[key] case final quantity?) key: ?_goods.problem(l10n, format, key, value, quantity),
+    };
+  }
+
+  /// What the delivery of [lines] says beyond its quantities, with the place [placeId] when it is not the usual one.
+  DeliveryExtras _extras(Iterable<String> lines, String? placeId) => DeliveryExtras(
+    day: _when.day,
+    placeId: placeId,
+    picks: {
+      for (final line in lines)
+        if (_goods.toSend(line) case final named when named.isNotEmpty) line: named,
+    },
+  );
+
+  /// The name of the line [lineId].
+  String _labelOf(String lineId) => open.where((r) => r.lineId == lineId).firstOrNull?.label ?? '';
+
   /// Sends a delivery per address; null when all were made, else the sentence to show.
   Future<String?> submit(
     WidgetRef ref,
     AppLocalizations l10n,
-    ({String workspaceId, GoodsDeliverySource source, String sourceId}) document,
   ) async {
     final typed = outcome;
     if (typed.empty) return l10n.goodsDeliverNothing;
     if (!typed.ok) return null; // the fields say it
     // the deliveries, the order, the list of orders and its counts change together
     final saves = SavedTables(ref, const ['goods_deliveries']);
+    // one place for every address: what was said in the sheet, however many of the deliveries are made already
+    final placeId = _when.placeFor(_facts(ref), _leaving)?.id;
     try {
       for (final (i, group) in groups.indexed) {
         final lines = {for (final r in group.lines) r.lineId: ?typed.lines[r.lineId]};
         if (lines.isEmpty) continue;
-        final requestId = _intents[i].idFor(deliveryLinesJson(lines).toString());
+        final extras = _extras(lines.keys, placeId);
+        final requestId = _intents[i].idFor('${deliveryLinesJson(lines, extras.picks)}${extras.day ?? ''}${extras.placeId ?? ''}');
         Future<void> deliver() => sentRequests.send(
           requestId,
           () => ref
@@ -132,6 +179,7 @@ class _DeliveryForm {
                 document.sourceId,
                 lines: lines,
                 requestId: requestId,
+                extras: extras,
               ),
         );
         await (_made.isEmpty ? deliver() : afterFirstWrite(deliver));
@@ -143,12 +191,53 @@ class _DeliveryForm {
       // a delivery to another address may be made already, or somebody else delivered meanwhile
       unawaited(saves.refresh());
       TraceLogger.instance.warn('money', 'a delivery was not made', error: e, stackTrace: st);
-      return knownRefusalText(l10n, e) ?? l10n.goodsDeliveryRefusalNotDeliverable;
+      final (:code, :details) = refusalCodeOf(e);
+      return _goods.refusal(l10n, code, details, _labelOf) ??
+          knownRefusalText(l10n, e) ?? l10n.goodsDeliveryRefusalNotDeliverable;
     }
   }
 
-  /// Every line's fields; under the address they go to when there are several.
-  List<Widget> allFields(BuildContext context, AppLocalizations l10n, VoidCallback refresh) => [
+  /// The day and the place, the scan field when a line is tracked, then every line's fields; under the address they go to
+  /// when there are several.
+  List<Widget> allFields(BuildContext context, WidgetRef ref, AppLocalizations l10n, VoidCallback refresh) {
+    final facts = ref.watch(goodsDeliveryFactsProvider(document)).settled ?? const DeliveryFacts(); // empty-ok: the sheet of an untracked delivery
+    final scanner = ref.watch(deliveryScannerProvider);
+    final tracked = scanner == null ? const <String, LineTracking>{} : _tracked(facts);
+    final sent = outcome.lines;
+    return [
+      ..._when.fields(
+        context,
+        facts: facts,
+        lineIds: _leaving,
+        usual: ref.watch(goodsLeaveFromProvider),
+        refresh: refresh,
+        onPlace: (place) {
+          _goods.moveTo(place);
+          refresh();
+        },
+      ),
+      const FormGap(),
+      if (!ref.watch(deliveryCodesReadableProvider)) ...[
+        if (facts.needsPieces(tracked.keys.where(_leaving.contains))) ...[
+          Text(l10n.goodsDeliverPiecesNeedStock, key: const ValueKey('goods-deliver-need-stock')),
+          const FormGap(),
+        ],
+      ] else if (scanner != null && tracked.values.any((t) => !t.named))
+        ..._goods.scanFields(
+          l10n,
+          scanner,
+          tracked,
+          about: (quantityOf: (line) => sent[line], labelOf: _labelOf),
+          // while the place is still to be said, no piece is refused for lying elsewhere
+          placeId: _when.placeFor(facts, _leaving)?.id ?? (facts.mustChoose(_leaving) ? null : facts.salePlace?.id),
+          refresh: refresh,
+        ),
+      ..._lines(context, l10n, tracked, refresh),
+    ];
+  }
+
+  /// The lines, each with what was scanned for it.
+  List<Widget> _lines(BuildContext context, AppLocalizations l10n, Map<String, LineTracking> tracked, VoidCallback refresh) => [
     if (groups.length > 1) ...[
       Text(l10n.goodsDeliverSeveralAddresses, key: const ValueKey('goods-deliver-several')),
       const FormGap(),
@@ -167,7 +256,11 @@ class _DeliveryForm {
       if (_made.contains(i))
         Text(l10n.goodsDeliverDone, key: ValueKey('goods-deliver-made-$i'))
       else
-        for (final line in group.lines) ...lineFields(l10n, line, refresh),
+        for (final line in group.lines) ...[
+          ...lineFields(l10n, line, refresh),
+          if (tracked[line.lineId] case final how?)
+            ..._goods.underLine(context, l10n, line.lineId, how, outcome.lines[line.lineId], refresh),
+        ],
     ],
   ];
 
@@ -209,6 +302,8 @@ class _DeliveryForm {
           onTap: () {
             if (_reached.add(r.lineId)) _selectAll(fields[r.lineId]);
           },
+          // the pieces a line needs follow its quantity
+          onChanged: (_) => refresh(),
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           inputFormatters: [FilteringTextInputFormatter.allow(RegExp('[0-9.,]'))],
         ),

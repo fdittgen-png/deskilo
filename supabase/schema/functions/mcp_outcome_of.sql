@@ -19,6 +19,6 @@ AS $function$
         when 'DKP06' then 'qr_iban_range' when 'DKP07' then 'bank_code_shape' else 'paypal_space' end)
     else public.mcp_outcome('conflict',
            jsonb_build_object('reason', case when p_sqlstate = 'P0001' or p_sqlstate like 'DKK%'
-      or p_sqlstate in ('DKI01', 'DKI03', 'DKI04', 'DKI05', 'DKI06', 'DKI07', 'DKI11', 'DKB02', 'DK409', 'DKD01', 'DKN01') then left(p_message, 200) end), 'refused')
+      or p_sqlstate in ('DKI01', 'DKI03', 'DKI04', 'DKI05', 'DKI06', 'DKI07', 'DKI11', 'DKB02', 'DK409', 'DKD01', 'DKN01', 'DKG01') then left(p_message, 200) end), 'refused')
   end;
 $function$

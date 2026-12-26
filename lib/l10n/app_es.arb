@@ -5052,6 +5052,11 @@
       }
     }
   },
+  "businessActivitiesHint": "Marque todo lo que ofrece. Cada actividad se convierte en una categoría de servicios con palabras propias. Las salas, los profesores y las reglas de reserva se ajustan después en Categorías de servicios.",
+  "businessActivitiesNotSaved": "No guardado: {names}. El motivo aparece junto a cada uno.",
+  "businessActivitiesTitle": "¿Qué actividades ofrece?",
+  "businessActivityNameWithKind": "{starter} ({kind})",
+  "businessActivityThere": "Ya existe",
   "businessContractCommitmentsIntro": "Lo que el contrato espera en cada vencimiento y las facturas del proveedor conciliadas con él. Una factura conciliada sustituye su previsión: nunca añade un segundo coste.",
   "businessEntriesTitle": "Su negocio",
   "@businessEntriesTitle": {
@@ -5105,6 +5110,7 @@
   "businessKindGoesWith": "Se desactiva junto con {feature}: {features}",
   "businessKindHidesNeverDeletes": "Desactivar una función la oculta; no se borra nada, y al volver a activarla aparece como estaba.",
   "businessKindInvoicesWait": "Las facturas esperan hasta que esta aplicación pueda usar el canal nacional ({country}).",
+  "businessKindIsSaved": "El tipo de negocio está guardado.",
   "businessKindKeepPlaces": "{floors, plural, one{Mantener la reserva de puestos: la planta y sus reservas quedan como están} other{Mantener la reserva de puestos: las {floors} plantas y sus reservas quedan como están}}",
   "businessKindListAnd": "{list} y {last}",
   "businessKindMoreTitle": "También es… (opcional)",
@@ -10842,6 +10848,8 @@
   "@featureCustomRolesTitle": {
     "description": "#1287 custom roles: the feature switch title"
   },
+  "featureCustomerItemCodesDesc": "Los códigos propios de un cliente encuentran sus artículos en un presupuesto o un pedido y figuran en lo que el cliente recibe. Los códigos y las etiquetas de su empresa van primero. Los artículos deben llevarse en existencias.",
+  "featureCustomerItemCodesTitle": "Códigos de los clientes",
   "featureCustomerQuotesDesc": "Ofrezca un precio a un cliente facturado antes de facturarle: las líneas, cuánto tiempo vale la oferta y la respuesta que usted registra. Un presupuesto aceptado se convierte, una sola vez, en la primera factura de ese cliente. No se factura nada hasta que lo convierta. Se activa a petición, dentro de facturación.",
   "featureCustomerQuotesTitle": "Presupuestos de clientes",
   "featureDataAccessLogDesc": "Cada miembro ve quién consultó sus finanzas y cuándo (lo escribe el servidor, nunca se omite). Desactivado: la fila se oculta, el registro se conserva.",
@@ -11750,8 +11758,8 @@
   "featureWhenOffRoleManagement": "Los permisos guardados para cada rol siguen decidiendo quién puede hacer qué; solo desaparece su página.",
   "featureWhenOffShown": "Sus páginas y botones desaparecen. Lo guardado se conserva.",
   "featureWhenOffSupplyClassification": "El lugar de prestación guardado en un servicio sigue decidiendo dónde tributa; solo desaparece su elección.",
-  "featureWhenOffValidationChain": "El orden de validaciones guardado y el derecho del propietario a validar su propio acto se siguen aplicando hasta que vuelva a guardar esa regla; solo desaparece su elección.",
-  "featureWhenOffValidationScopes": "Las personas nombradas en una regla siguen siendo quienes validan hasta que vuelva a guardar esa regla; solo desaparece su elección.",
+  "featureWhenOffValidationChain": "El orden de validaciones guardado y el derecho del propietario a validar su propio acto se siguen aplicando; solo desaparece su elección.",
+  "featureWhenOffValidationScopes": "Las personas nombradas en una regla siguen siendo quienes validan; solo desaparece su elección.",
   "featureWhenOffVatCounterparty": "El tratamiento de IVA guardado para un miembro se sigue aplicando a sus facturas; solo desaparece su elección.",
   "featureWhenOffVatGroups": "El grupo de IVA guardado en un tipo sigue decidiendo cómo se contabiliza una venta; solo desaparece su elección.",
   "featureWhenOffVatManagement": "Los tipos de IVA guardados se siguen aplicando a cada factura; solo desaparecen las páginas de tipos y declaraciones.",
@@ -12419,15 +12427,73 @@
   "@goodsDeliverAction": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverChange": "Cambiar el día o el lugar",
+  "@goodsDeliverChange": {
+    "description": "Button in the delivery sheet that opens the day and the place of the delivery"
+  },
+  "goodsDeliverDayField": "Entregado el",
+  "@goodsDeliverDayField": {
+    "description": "Date field of the delivery sheet: the day the goods left"
+  },
   "goodsDeliverDone": "Entregado.",
   "@goodsDeliverDone": {
     "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverLineNamed": "El documento ya indica lo que sale.",
+  "@goodsDeliverLineNamed": {
+    "description": "Under a line whose document already names its lot or pieces"
   },
   "goodsDeliverLineNow": "Entregar ahora: {line}",
   "@goodsDeliverLineNow": {
     "description": "the box that takes a line delivered whole into this delivery or leaves it for a later one",
     "placeholders": {
       "line": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverLot": "Lote {lot}",
+  "@goodsDeliverLot": {
+    "description": "The code of a lot",
+    "placeholders": {
+      "lot": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverLotExpiry": "{goods}, caduca el {day}",
+  "@goodsDeliverLotExpiry": {
+    "description": "A scanned lot or piece with the day it expires",
+    "placeholders": {
+      "goods": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverLotQuantity": "{goods} · cantidad",
+  "@goodsDeliverLotQuantity": {
+    "description": "Quantity field of a scanned lot",
+    "placeholders": {
+      "goods": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverLotsByExpiry": "Sin escanear, sale el lote que caduca primero.",
+  "@goodsDeliverLotsByExpiry": {
+    "description": "Under a line kept by lots when no lot was scanned"
+  },
+  "goodsDeliverLotsDiffer": "Los lotes suman {named}, la línea entrega {quantity}.",
+  "@goodsDeliverLotsDiffer": {
+    "description": "Problem of a line whose scanned lots are not as much as it delivers; both quantities arrive formatted",
+    "placeholders": {
+      "named": {
+        "type": "String"
+      },
+      "quantity": {
         "type": "String"
       }
     }
@@ -12454,17 +12520,210 @@
   "@goodsDeliverNothing": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverOnFrom": "{day} · desde {place}",
+  "@goodsDeliverOnFrom": {
+    "description": "First line of the delivery sheet once another day was chosen: the day and the place",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickAt": "{line}: {why}",
+  "@goodsDeliverPickAt": {
+    "description": "Refusal of a delivery that names the line and what is wrong with it",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickComplete": "{code} sobra: todas las piezas de la línea están escaneadas.",
+  "@goodsDeliverPickComplete": {
+    "description": "Problem at the scan field: the line has all its pieces",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickElsewhere": "{code} está en otro lugar.",
+  "@goodsDeliverPickElsewhere": {
+    "description": "Problem at the scan field: the goods lie in another place than the delivery leaves from",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickExpired": "{code} ha caducado.",
+  "@goodsDeliverPickExpired": {
+    "description": "The server refused a scanned lot that has expired",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickGone": "{code} ya no está en existencias.",
+  "@goodsDeliverPickGone": {
+    "description": "Problem at the scan field: the goods are no longer in stock",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickItemOnly": "{code} indica el artículo, no un lote ni una pieza.",
+  "@goodsDeliverPickItemOnly": {
+    "description": "Problem at the scan field: the code names an item, no lot and no piece",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickLiesIn": "{code} está en {place}, no en el lugar del que sale esta entrega.",
+  "@goodsDeliverPickLiesIn": {
+    "description": "Problem of scanned goods that lie in another place than the delivery leaves from, with that place",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickNeedsPiece": "{code} es un lote. Este artículo sale pieza a pieza: escanee cada pieza.",
+  "@goodsDeliverPickNeedsPiece": {
+    "description": "Problem at the scan field: a lot was scanned for an item kept piece by piece",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickOther": "{code} es de un artículo que no se entrega aquí.",
+  "@goodsDeliverPickOther": {
+    "description": "Problem at the scan field: the code belongs to an item that is on no line",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickTwice": "{code} ya está en la lista.",
+  "@goodsDeliverPickTwice": {
+    "description": "Problem at the scan field: the code was scanned before",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickUnknown": "{code} no se conoce aquí.",
+  "@goodsDeliverPickUnknown": {
+    "description": "Problem at the scan field of a delivery",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPieces": "{named} de {needed} piezas escaneadas",
+  "@goodsDeliverPieces": {
+    "description": "Under a line kept piece by piece: how many of its pieces were scanned",
+    "placeholders": {
+      "named": {
+        "type": "String"
+      },
+      "needed": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPiecesMissing": "Piezas que faltan: {missing}. Escanee cada pieza que sale.",
+  "@goodsDeliverPiecesMissing": {
+    "description": "Problem of a line kept piece by piece whose pieces are not all scanned",
+    "placeholders": {
+      "missing": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPiecesNeedStock": "Algunos artículos se llevan pieza por pieza. Para indicar las piezas hace falta el derecho a ver las existencias: pida a alguien que lo tenga que registre esta entrega.",
+  "goodsDeliverPiecesTooMany": "Hay más piezas escaneadas de las que salen. Retire: {extra}.",
+  "@goodsDeliverPiecesTooMany": {
+    "description": "Problem of a line with more scanned pieces than it delivers",
+    "placeholders": {
+      "extra": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPiecesWhole": "Esta cantidad no es un número entero de piezas.",
+  "@goodsDeliverPiecesWhole": {
+    "description": "Problem of a quantity that is no whole number of pieces"
+  },
+  "goodsDeliverPlaceField": "Desde",
+  "@goodsDeliverPlaceField": {
+    "description": "Choice of the delivery sheet: the stock place the goods leave from"
+  },
+  "goodsDeliverPlaceMissing": "Elija desde dónde salen los artículos: en el lugar habitual no hay ninguno.",
   "goodsDeliverQuantity": "Cantidad entregada ahora",
   "@goodsDeliverQuantity": {
     "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverScanField": "Escanee o escriba un lote o una pieza",
+  "@goodsDeliverScanField": {
+    "description": "Field of the delivery sheet for the code of a lot or a piece, typed or scanned"
   },
   "goodsDeliverSeveralAddresses": "Las líneas van a direcciones distintas. Cada dirección recibe su propia entrega.",
   "goodsDeliverSheetTitle": "Entregar mercancías",
   "@goodsDeliverSheetTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverTakeBack": "Retirar {goods}",
+  "@goodsDeliverTakeBack": {
+    "description": "Tooltip of the button that takes a scanned lot or piece off the list",
+    "placeholders": {
+      "goods": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverTakenBack": "No está en {place}, por eso se ha retirado: {goods}",
+  "@goodsDeliverTakenBack": {
+    "description": "Said after the place of a delivery was changed: the scanned goods that do not lie there were taken off the list",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "goods": {
+        "type": "String"
+      }
+    }
+  },
   "goodsDeliverToday": "Hoy",
   "goodsDeliverTodayFrom": "Hoy · desde {place}",
+  "goodsDeliverWhichLine": "{code} sirve para varias líneas. ¿Para cuál es?",
+  "@goodsDeliverWhichLine": {
+    "description": "Asked when a scanned code fits several lines of the delivery",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliveredOfLot": "{lot}: {goods}",
+  "goodsDeliveredPieces": "{count, plural, one{Pieza {codes}} other{Piezas {codes}}}",
   "goodsDeliveredTitle": "Entregado",
   "goodsDeliveriesTitle": "Entregas",
   "@goodsDeliveriesTitle": {
@@ -12486,6 +12745,19 @@
   },
   "goodsDeliveryRefusalOrderWhole": "Este pedido se entrega de una sola vez: falta una línea por entregar.",
   "goodsDeliveryRefusalPickCount": "Indique exactamente tantas piezas o lotes como entrega esta línea.",
+  "goodsDeliveryRefusalPickElsewhere": "Una pieza indicada aquí está en {place}, no en el lugar del que sale esta entrega. Entregue desde {place} o escanee una pieza que esté aquí.",
+  "@goodsDeliveryRefusalPickElsewhere": {
+    "description": "Refusal of a delivery: a piece named for a line lies in another place, whose code is shown",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliveryRefusalPickExpired": "Un lote o una pieza indicados aquí han caducado y no se pueden entregar. Retírelos y escanee otros.",
+  "@goodsDeliveryRefusalPickExpired": {
+    "description": "Refusal of a delivery: a lot or a piece named for a line is past its day"
+  },
   "goodsDeliveryRefusalPickNoPieces": "Este artículo no se lleva pieza por pieza, así que no se puede indicar una pieza concreta. Indique su lote.",
   "goodsDeliveryRefusalPickRefused": "Un lote o una pieza indicados aquí no pueden salir en esta línea. Compruebe que son de este artículo, que están en existencias y en el lugar del que sale la mercancía.",
   "goodsDeliveryRefusalPiecesWhole": "Una línea cuyas piezas están nombradas se entrega entera.",
@@ -24011,6 +24283,8 @@
   "@refusalExpenseVat": {
     "description": "#4479 (0994) DKV02: the VAT treatment of an expense is refused"
   },
+  "refusalFunctionOff": "La función «{function}» está desactivada en este negocio.",
+  "refusalFunctionOffAskOwner": "La función «{function}» está desactivada en este negocio. Pregunte al propietario.",
   "refusalInboxAlreadyHere": "Esta factura ya está en la bandeja.",
   "refusalMainStoreExpired": "El almacén principal solo tiene {held} de los {asked} que pide esta venta aptos para vender: el resto ha caducado. No se retiró nada y la venta no se confirmó.",
   "@refusalMainStoreExpired": {
@@ -26984,6 +27258,8 @@
   "salesAtOnceOfOrder": "Entrega de {lines, plural, one{{lines} línea} other{{lines} líneas}} hoy desde {place}, factura {total}",
   "salesAtOnceOfQuote": "Pedido, entrega de {lines, plural, one{{lines} línea} other{{lines} líneas}} hoy desde {place}, factura {total}",
   "salesAtOnceOrderMissing": "El pedido no se ha creado. {why}",
+  "salesAtOncePieces": "Algunos artículos se llevan pieza por pieza: indique las piezas que salen.",
+  "salesAtOnceRest": "Queda una parte de los artículos por entregar.",
   "salesAtOnceWithVat": "{amount} IVA incl.",
   "salesContributionDelivered": "Entregado: {quantity} a {each} = {total}",
   "salesContributionGaps": "{count, plural, one{Incompleto: falta un coste o un precio en {count} línea.} other{Incompleto: falta un coste o un precio en {count} líneas.}}",
@@ -27227,6 +27503,7 @@
   "searchWordsFunctionCounterReceipts": "tienda, vender, caja registradora",
   "searchWordsFunctionCounterTillSessions": "cuadrar la caja, arqueo, cerrar la caja",
   "searchWordsFunctionCustomRoles": "derechos, quién puede",
+  "searchWordsFunctionCustomerItemCodes": "referencia del cliente, número de artículo del cliente, código de barras del cliente",
   "searchWordsFunctionCustomerQuotes": "cotización, estimación",
   "searchWordsFunctionDataTakeOn": "importar, importación, csv, excel, hoja de cálculo, traspaso, migración, cambiar de programa",
   "@searchWordsFunctionDataTakeOn": {
@@ -27237,6 +27514,7 @@
   "searchWordsFunctionDunning": "vencido, impagado, moroso",
   "searchWordsFunctionEinvoiceCustomerDelivery": "recibir facturas, factura de proveedor, factura recibida, factura electrónica, plataforma",
   "searchWordsFunctionEmployees": "trabajador, nómina, salario, contrato de trabajo",
+  "searchWordsFunctionGoodsDelivery": "número de serie, partida, despachar, entregar mercancía",
   "searchWordsFunctionInvoiceCreditNotes": "devolución, reembolso, anular una factura, abono",
   "searchWordsFunctionMemberDataExport": "borrar mis datos, eliminar mi cuenta",
   "searchWordsFunctionMultiSite": "sucursal, filial, segunda tienda",
@@ -28725,6 +29003,60 @@
     "description": "Name of a figure: what the classes held were worth, from the sales that paid for the places. Never a word for revenue or turnover"
   },
   "sessionSaveFailed": "No se pudo guardar.",
+  "sessionStarterAdults": "Adultos",
+  "sessionStarterAdvanced": "Avanzados",
+  "sessionStarterBaking": "Repostería y pan",
+  "sessionStarterBallet": "Ballet",
+  "sessionStarterBallroom": "Bailes de salón",
+  "sessionStarterBasics": "Fundamentos",
+  "sessionStarterBeard": "Barba",
+  "sessionStarterBeginners": "Principiantes",
+  "sessionStarterCareer": "Carrera profesional",
+  "sessionStarterCatchingUp": "Refuerzo",
+  "sessionStarterChildren": "Niños",
+  "sessionStarterClassic": "Masaje clásico",
+  "sessionStarterColour": "Color",
+  "sessionStarterConversation": "Conversación",
+  "sessionStarterCouples": "Parejas",
+  "sessionStarterDrawing": "Dibujo",
+  "sessionStarterEndurance": "Resistencia",
+  "sessionStarterExamPreparation": "Preparación de exámenes",
+  "sessionStarterExerciseTherapy": "Ejercicio terapéutico",
+  "sessionStarterFaceCare": "Cuidado facial",
+  "sessionStarterFirstAssessment": "Primera valoración",
+  "sessionStarterFirstConsultation": "Primera consulta",
+  "sessionStarterFollowUp": "Seguimiento",
+  "sessionStarterGroups": "Grupos",
+  "sessionStarterGuitar": "Guitarra",
+  "sessionStarterHairCare": "Cuidado del cabello",
+  "sessionStarterHairRemoval": "Depilación",
+  "sessionStarterHaircut": "Corte",
+  "sessionStarterHomeworkHelp": "Ayuda con los deberes",
+  "sessionStarterIndividual": "Sesiones individuales",
+  "sessionStarterIntermediate": "Nivel intermedio",
+  "sessionStarterMakeUp": "Maquillaje",
+  "sessionStarterManicure": "Manicura",
+  "sessionStarterManualTherapy": "Terapia manual",
+  "sessionStarterMobility": "Movilidad",
+  "sessionStarterModern": "Danza moderna",
+  "sessionStarterNailArt": "Decoración de uñas",
+  "sessionStarterPainting": "Pintura",
+  "sessionStarterPedicure": "Pedicura",
+  "sessionStarterPersonal": "Desarrollo personal",
+  "sessionStarterPiano": "Piano",
+  "sessionStarterPottery": "Cerámica",
+  "sessionStarterRelaxation": "Relajación",
+  "sessionStarterRoadSigns": "Señales de tráfico",
+  "sessionStarterSelfDefence": "Defensa personal",
+  "sessionStarterSewing": "Costura",
+  "sessionStarterShave": "Afeitado",
+  "sessionStarterSinging": "Canto",
+  "sessionStarterSports": "Deporte",
+  "sessionStarterStrength": "Fuerza",
+  "sessionStarterStyling": "Peinado",
+  "sessionStarterTeams": "Equipos",
+  "sessionStarterWeight": "Peso",
+  "sessionStarterWorldCuisine": "Cocinas del mundo",
   "sessionSubscriptionCancelledFrom": "Cancelado desde el {date}",
   "@sessionSubscriptionCancelledFrom": {
     "description": "#3633 what I hold",

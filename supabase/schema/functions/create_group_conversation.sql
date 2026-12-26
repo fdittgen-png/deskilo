@@ -12,6 +12,7 @@ declare
   v_member uuid;
 begin
   v_me := public.my_active_member(p_workspace_id);
+  perform public.require_feature(p_workspace_id, 'memberNotifications');
   if length(btrim(coalesce(p_title, ''))) = 0 then
     raise exception 'a group needs a name';
   end if;

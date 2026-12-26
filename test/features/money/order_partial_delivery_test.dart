@@ -151,10 +151,14 @@ class _Port implements GoodsDeliveryPort {
     String sourceId, {
     required Map<String, ExactQuantity> lines,
     required String requestId,
+    DeliveryExtras extras = const DeliveryExtras(),
   }) async {
     sent.add({for (final e in lines.entries) e.key: e.value.text});
     return const DeliveryMade(deliveryId: 'd1', replayed: false);
   }
+
+  @override
+  Future<DeliveryFacts> facts(String workspaceId, GoodsDeliverySource source, String sourceId) async => const DeliveryFacts();
 
   @override
   Future<void> track(String workspaceId, String deliveryId, DeliveryCarriage carriage) async {}

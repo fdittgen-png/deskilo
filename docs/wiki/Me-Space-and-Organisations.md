@@ -21,7 +21,7 @@ The Demo has the same shape as a real installation. Every name in the picture is
 | **Atelier du Marché**, Pézenas (France, EUR) | The head of an organisation, and the business a visitor lands in. |
 | **Leipzig** (EUR), **London** (GBP), **New York** (USD), **Zurich** (CHF), **Milan** (EUR) | Houses of the organisation. Each is a business of its own, in its own country and currency. |
 | **Kraków** (PLN) | The house abroad a visitor adds in one guided task. It stays dormant until it is added. |
-| **Berlin practice** (EUR), **Studio Brighton** (GBP) | Businesses Ada owns outside the organisation: a practice without places, and a studio that runs classes. |
+| **Berlin practice** (EUR), **Studio Brighton** (GBP) | Businesses Ada owns outside the organisation: a practice without places, and a studio that gives yoga and Pilates, and French with a tutor. |
 | **Kessler Conseil** (freelancer), **Épicerie du Marché** (shop) | Businesses Bruno owns. Bruno is also a member of the Atelier's houses. |
 | **Le Quai Numérique**, **La Fabrique des Halles** | Other places in the public directory, found through **Discover**. |
 | The **development twin** of Pézenas | A test copy of a business. What is tried there reaches production only through a deployment. |

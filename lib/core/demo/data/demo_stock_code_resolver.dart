@@ -11,15 +11,19 @@ import '../../../features/stock/domain/stock_page.dart';
 import '../../../features/stock/domain/stock_registry.dart';
 import '../../../features/stock/domain/stock_tags.dart';
 import '../../data/page_sizes.dart';
+import 'demo_stock_ledger.dart';
 import 'demo_stock_tags.dart';
 
 class DemoStockCodeResolver implements StockCodeResolver {
-  DemoStockCodeResolver(this._workspaceId, this._config, this._registry, [this._tags]);
+  DemoStockCodeResolver(this._workspaceId, this._config, this._registry, [this._tags, this._ledger]);
 
   final String _workspaceId;
   final StockConfigCommands _config;
   final StockRegistry _registry;
   final DemoStockTags? _tags;
+
+  /// The ledger whose lots a code may name; without it none does.
+  final DemoStockLedger? _ledger;
 
   @override
   Future<StockCodeResolution> resolve(String workspaceId, String code) async {
@@ -27,7 +31,10 @@ class DemoStockCodeResolver implements StockCodeResolver {
     if (workspaceId != _workspaceId || typed.isEmpty) return StockCodeResolution.unknown(typed);
     final held = _tags?.ownerOf(DemoStockTags.normalise(typed));
     final places = await _config.places(_workspaceId);
-    return await _place(places, typed, held) ?? await _item(typed, held) ?? StockCodeResolution.unknown(typed);
+    return await _place(places, typed, held) ??
+        await _item(typed, held) ??
+        _lot(typed) ??
+        StockCodeResolution.unknown(typed);
   }
 
   /// A place by its tag, barcode or code.
@@ -59,6 +66,21 @@ class DemoStockCodeResolver implements StockCodeResolver {
       );
     }
     return null;
+  }
+
+  /// A lot by the code on its label, with the item it is of.
+  StockCodeResolution? _lot(String typed) {
+    final lot = _ledger?.lots.where((l) => l.lotCode == typed).firstOrNull;
+    final item = lot == null ? null : _ledger?.itemOf(lot.itemId);
+    if (lot == null || item == null) return null;
+    return StockCodeResolution(
+      kind: ScannedKind.lot,
+      code: typed,
+      matchedBy: 'lot_label',
+      item: ScannedItem(id: item.id, name: item.name, unit: item.unit),
+      lotId: lot.lotId,
+      lotCode: lot.lotCode,
+    );
   }
 
   /// An item by its tag, barcode or one of its own codes (a package-unit code carries its factor).

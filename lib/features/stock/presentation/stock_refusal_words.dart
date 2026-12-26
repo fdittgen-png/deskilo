@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
 import '../../../core/codes/dk_code.dart';
+import '../../../core/trace/feature_off_detail.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../core/trace/refusal_action.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -20,8 +21,10 @@ void registerStockRefusals() =>
     FeatureRefusals.register(_stockWords, link: _stockLink);
 
 /// The words of a refusal of the goods ledger: those that say where and how much when the server told it, else the code's own.
-String? _stockWords(AppLocalizations l10n, String code, String? details) =>
-    _shortWords(l10n, code, details) ?? _codeWords(l10n, code);
+/// A function named as off that this version does not know is not the stock's to word.
+String? _stockWords(AppLocalizations l10n, String code, String? details) => featureOffKeyOf(code, details) != null
+    ? null
+    : _shortWords(l10n, code, details) ?? _codeWords(l10n, code);
 
 /// The words of a shortage whose place and quantities the server told; null for any other refusal.
 String? _shortWords(AppLocalizations l10n, String code, String? details) {

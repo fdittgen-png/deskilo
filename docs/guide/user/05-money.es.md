@@ -980,6 +980,7 @@ Todo lo que un cliente compra para usar la empresa aparece en una sola página: 
 - Un paquete de días es válido hasta el final del mes en que se compró; un bono durante sus meses, o sin caducidad.
 - Con el catálogo activado, una reserva de puesto más allá de la parte del mes usa los bonos del miembro contados en medias jornadas, primero los que caducan antes; anular o mover la reserva devuelve las medias jornadas.
 - La página sirve para leer y encontrar: una entrada se sigue cambiando en la página que la gestiona.
+- En cada lista, los bonos y abonos del estudio están juntos bajo la [actividad](help:user.money.service.categories.activity) para la que sirven, después de las entradas del coworking. Lo mismo ocurre cuando se vende un bono, o se compra con uno una plaza en una clase.
 
 <!-- anchor: user.money.expense.categories -->
 ### Categorías de gastos
@@ -1027,6 +1028,21 @@ Las categorías bajo las que se presentan los servicios, en la página de servic
 - En la ficha de un servicio ya registrado, **Unidad de venta** es la unidad en la que una línea lo vende. Vacía, sigue al grupo del servicio; la opción vacía la devuelve al grupo.
 - Dos categorías activas no pueden tener el mismo nombre. Una categoría nunca se borra, solo se retira.
 - La ficha de un servicio ofrece solo las categorías de esta lista.
+
+<!-- anchor: user.money.service.categories.activity -->
+#### Una categoría que es una actividad
+
+Con **Clases y citas** activado, una categoría puede ser una actividad: algo que usted enseña o trata, como yoga, francés o masaje. Toque la categoría, o **Nueva categoría**. Debajo del nombre, su ficha tiene cuatro partes. Cada una puede quedar vacía, y lo vacío queda como en el negocio.
+
+- **Tipo de actividad** es uno de los tipos ofrecidos, por ejemplo **Escuela de idiomas** o **Consulta de fisioterapia**, y trae las palabras de ese tipo. Con **Ninguno: una categoría como las demás**, la categoría es solo un nombre.
+- **Palabras propias** dice cómo llama esta actividad a sus clases, a quien las da y a quien viene, en el idioma en que está la aplicación mientras escribe. Un campo vacío conserva la palabra que se lee en él.
+- **Salas y profesores** dice dónde tiene lugar la actividad y quién la da. Sin nada elegido, son **Todas las salas** y **Todas las personas que dan sus servicios**.
+- **Reglas de reserva** dice cuándo se abre y se cierra la reserva, el plazo para anular, lo que cuesta una anulación tardía o una ausencia, el mínimo de participantes, las plazas que puede reservar una persona y la lista de espera. La regla del negocio se lee debajo de cada campo; rellene solo lo que aquí es distinto.
+
+Cada servicio de la categoría habla entonces con las palabras de su actividad: en la tarjeta de una clase, en la página de reserva, en la lista de asistencia y en los avisos. En un negocio que da yoga y clases particulares, las clases particulares tienen un profesor particular y estudiantes, y el yoga un profesor y participantes. Una clase o una cita solo tiene lugar en las salas de su actividad y con sus personas: otra elección no se guarda, y el motivo se lee junto a la sala o la persona. Los bonos están juntos bajo la actividad para la que sirven.
+
+**Véase también:** [Bonos y membresías](help:user.sessions.products) · [Salas de sesiones](help:user.sessions.rooms) · [¿Qué actividades ofrece?](help:setup.kind.activities)
+
 <!-- anchor: user.money.accounting.export.profiles -->
 ### Perfiles de exportación contable
 
@@ -1396,6 +1412,8 @@ Un pedido confirmado nunca cambia. En **Correcciones**, **Modificar** abre otra 
 
 **Entregar y luego facturar.** El formulario de entrega empieza con el día y el lugar de donde salen los bienes, por ejemplo **Hoy · desde MAIN**: una entrega se hace hoy, desde el lugar desde el que vende su negocio (un ajuste del espacio). Cuando todo ha salido, los bienes figuran bajo **Entregado** en lugar de **Por entregar**. Puede facturar primero: **Comprobar la factura** dice entonces bajo el total acordado lo que aún no ha salido, por ejemplo **126 de 126 aún por entregar**. No se lo impide.
 
+**Otro día, otro lugar, lotes y piezas.** Toque **Cambiar el día o el lugar** para registrar en **Entregado el** una entrega de un día anterior, nunca antes de confirmarse el pedido, o para elegir otro lugar en **Desde**. Si los bienes están en un solo lugar distinto, el formulario lo propone; si están en varios y no en el habitual, se lo pregunta. Para los bienes que se llevan por lote o pieza por pieza, use **Escanee o escriba un lote o una pieza**: cada código va a su línea. Un lote puede quedar sin indicar, entonces sale primero el que caduca antes; cada pieza debe indicarse. Si se rechaza un código, el formulario dice por qué y conserva lo que usted escaneó. Para indicarlos hace falta el derecho a ver las existencias. **Entregar todo y facturar** se detiene en esas piezas, abre este formulario y sigue después con la factura. Cuando todo está entregado, la factura propone el día de la última entrega como **Fecha de la prestación**; puede cambiarlo.
+
 **Todo de una vez.** Cuando todos los artículos de un presupuesto aceptado o de un pedido confirmado están en el lugar desde el que usted vende, el botón relleno es **Entregar todo y facturar**, con los pasos sueltos al lado o en **Más**. Su hoja dice lo que se hará, por ejemplo **Pedido, entrega de 3 líneas hoy desde MAIN, factura 3.736,80 € IVA incl.**; pulse allí el botón, o elija **Algo es distinto** para volver a los pasos sueltos. El pedido, la entrega y la factura conservan cada uno su número y su lugar en el historial, y enviar la factura sigue siendo un paso aparte. Si un paso no sale adelante, los anteriores se mantienen: la hoja dice qué falta y por qué, y su botón hace el resto, nunca nada dos veces. Si la factura diera otro importe que el indicado, no se factura nada y se abre su revisión. El botón no se ofrece cuando hay poca existencia, cuando hay artículos solicitados para un día posterior o van a varias direcciones, cuando el pedido tiene un anticipo, en un pedido de devolución, cuando una línea de artículos no nombra ninguno o está en otra unidad que la de su almacén, ni cuando usted no puede ver las existencias.
 
 **Modificar lo enviado o confirmado.** En **Más**, **Modificar** abre el editor en la revisión siguiente, una copia de la última. Hasta que esa revisión salga, la página dice que es un borrador y qué revisión tiene el cliente o está vigente, y conserva el total de esta, por ejemplo **Revisión 1: 240,00 € IVA incluido** (sin las últimas palabras cuando no lleva IVA). El botón relleno es **Seguir editando**; al lado están **Enviar la revisión 2** en un presupuesto y **Confirmar la revisión 2** en un pedido. La lista muestra **Revisión 2 en borrador**.
@@ -1459,7 +1477,7 @@ Factura mercancías ahora y las entrega más tarde, de una vez o por partes, o l
 
 Con **Entregas de mercancías** activadas (bajo el inventario), emitir una factura no saca nada del almacén: cada línea de mercancía conserva su cantidad **Por entregar**. La factura emitida y el presupuesto aceptado listan sus líneas de mercancía con lo que queda de cada una, y quien emite facturas pulsa **Entregar**, escribe lo que sale ahora en cada línea y confirma. Una línea no toma más de lo que queda; una cantidad de cero simplemente no se entrega. Las mercancías salen del almacén con la entrega, como antes las sacaba la factura, y las entregas se listan bajo las líneas. Las mercancías entregadas sobre un presupuesto cuentan cuando el presupuesto se convierte en su factura, que ya no saca nada. Anular la factura o abonar una línea solo devuelve lo entregado.
 
-Cada entrega imprime su **Albarán**: el cliente en la ventanilla, el día en que salieron las mercancías, la factura o el presupuesto sobre el que se vendieron, cada línea con lo que tomó esta entrega y lo que queda de ella, y ningún precio. En la demo, la empresa de referencia facturó veinte tazas y entregó doce: quedan ocho por entregar.
+Cada entrega imprime su **Albarán**: el cliente en la ventanilla, el día en que salieron las mercancías, la factura o el presupuesto sobre el que se vendieron, cada línea con lo que tomó esta entrega y lo que queda de ella, y ningún precio. Bajo la línea figuran un lote con su día de caducidad y una pieza con su código; la lista de **Entregas** muestra lo mismo. En la demo, la empresa de referencia facturó veinte tazas y entregó doce: quedan ocho por entregar.
 
 <!-- anchor: user.money.engagements -->
 ### Servicios en curso

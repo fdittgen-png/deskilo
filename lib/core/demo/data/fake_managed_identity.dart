@@ -8,6 +8,8 @@ import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/workspace/domain/managed_identity_repository.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 
+import 'demo_feature_gate.dart';
+import 'demo_workspace_domain.dart';
 import 'fake_member_terms.dart';
 import 'fake_workspace_state.dart';
 
@@ -20,6 +22,9 @@ mixin FakeManagedIdentity on FakeWorkspaceState, FakeMemberTerms
     ManagedAccess access = ManagedAccess.unnarrowed,
     int share = 0,
   }) async {
+    demoRequireFeature(this, WorkspaceFeature.managedProfiles,
+        workspaceId: workspaceId, right: WorkspacePermission.manageMembers);
+    if (access.narrowed) demoRequireFeature(this, WorkspaceFeature.managedProfileAccess, workspaceId: workspaceId);
     final id = 'managed-${nextManagedId++}';
     otherMembers.add(
       Member(
@@ -53,8 +58,14 @@ mixin FakeManagedIdentity on FakeWorkspaceState, FakeMemberTerms
       managedIdentities[memberId] ?? PersonalInfo.empty;
   @override
   Future<void> setManagedAccess(String memberId, ManagedAccess access) async {
-    lastManagedAccess = access;
     final i = otherMembers.indexWhere((m) => m.id == memberId);
+    // taking every name away always works
+    if (access.narrowed) {
+      final named = i >= 0 && ManagedAccess.fromJson(otherMembers[i].managedAccess).memberIds.contains(myMember.id);
+      demoRequireFeature(this, WorkspaceFeature.managedProfileAccess,
+          right: named ? null : WorkspacePermission.manageMembers);
+    }
+    lastManagedAccess = access;
     if (i >= 0) {
       otherMembers[i] = otherMembers[i].copyWith(
         managedAccess: access.toJson(),

@@ -20,9 +20,12 @@ import 'stock_nfc_button.dart';
 import 'stock_scan_feed.dart';
 
 class StockScanBar extends ConsumerWidget {
-  const StockScanBar({required this.feed, required this.onOpenItems, super.key});
+  const StockScanBar({required this.feed, required this.onOpenItems, this.saysOutcome = true, super.key});
 
   final StockScanFeed feed;
+
+  /// Whether the bar says what the last code did; off where the sheet says it at its own field.
+  final bool saysOutcome;
 
   /// Opens the items (the way to give an unknown code to an item).
   final VoidCallback onOpenItems;
@@ -35,7 +38,7 @@ class StockScanBar extends ConsumerWidget {
       listenable: feed,
       builder: (context, _) {
         final place = feed.session.current;
-        final last = feed.last;
+        final last = saysOutcome ? feed.last : null;
         final style = Theme.of(context).textTheme;
         return ScanScope(
           onScan: feed.scan,

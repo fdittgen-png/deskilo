@@ -31,5 +31,23 @@
   "refusalRequestOfAnother": "This request was sent by someone else. Nothing was changed; start it again yourself.",
   "@refusalRequestOfAnother": {
     "description": "#4456 DKG31: a request id sent again by a person other than the one who sent it first; nothing happened"
+  },
+  "refusalFunctionOff": "{function} is switched off in this business.",
+  "@refusalFunctionOff": {
+    "description": "the server refused because this function is switched off",
+    "placeholders": {
+      "function": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalFunctionOffAskOwner": "{function} is switched off in this business. Ask the owner.",
+  "@refusalFunctionOffAskOwner": {
+    "description": "the same, for who may not change functions",
+    "placeholders": {
+      "function": {
+        "type": "String"
+      }
+    }
   }
 }

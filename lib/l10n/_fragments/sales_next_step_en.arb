@@ -299,5 +299,13 @@
   "salesAtOnceLater": "Goods are wanted on a later day: confirm and deliver the order from its page.",
   "@salesAtOnceLater": {
     "description": "the sheet that makes order, delivery and invoice in one go stopped: goods of the order just made are wanted later than today"
+  },
+  "salesAtOncePieces": "Some goods are kept piece by piece: name the pieces that leave.",
+  "@salesAtOncePieces": {
+    "description": "Why the one press stopped before the delivery: a line is kept piece by piece and its pieces are not named"
+  },
+  "salesAtOnceRest": "Part of the goods is still to be delivered.",
+  "@salesAtOnceRest": {
+    "description": "Why the one press stopped after a delivery entered by hand: part of the goods was left out of it"
   }
 }

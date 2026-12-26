@@ -151,7 +151,7 @@ select lives_ok(format($t$ select public.admin_create_reservation_for(%L, %L, %L
 -- 4. The owner grants the right: the member books, singly and as a series.
 reset role;
 select pg_temp.act_as(pg_temp.u('a1'));
-select lives_ok($$ select public.set_role_permission(pg_temp.ws(), 'member', 'makeReservations', true) $$,
+select lives_ok($$ select public.request_matrix_permission(pg_temp.ws(), 'member', 'makeReservations', true) $$,
                 'the owner grants the members the right');
 reset role;
 select pg_temp.act_as(pg_temp.u('a2'));
@@ -162,7 +162,7 @@ select lives_ok($$ select pg_temp.series(15) $$, 'and as a series');
 -- 5. Taken back: refused again.
 reset role;
 select pg_temp.act_as(pg_temp.u('a1'));
-select public.set_role_permission(pg_temp.ws(), 'member', 'makeReservations', false);
+select public.request_matrix_permission(pg_temp.ws(), 'member', 'makeReservations', false);
 reset role;
 select pg_temp.act_as(pg_temp.u('a2'));
 select throws_ok($$ select pg_temp.book(18) $$, 'DKN01', 'not allowed to make reservations',

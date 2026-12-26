@@ -267,6 +267,24 @@ VAT in it; a line still without a price counts as nothing.
 
 pgTAP 859 runs these rules.
 
+## What the customer calls the goods
+
+| Rule | Where |
+|---|---|
+| A customer has codes of its own for an item, a variant or a unit: a barcode, an RFID code or a reference. They are the function `customerItemCodes`, which needs the customers and the stock, and never become codes or tags of the business | `customer_item_codes`, `customer_item_codes_on` |
+| A code stands once per customer and kind, also when it is no longer used. Barcodes and references are compared exactly, an RFID code is kept as the tags are | `save_customer_item_code_v1` (DKG11, `code_duplicate`) |
+| Of the codes in use at most one is preferred per customer, item, variant and unit | `save_customer_item_code_v1` (`preferred_twice`) |
+| Whoever may read the customers reads the codes, by item too. Saving one also takes the right to configure the stock | `customer_item_codes_v1`, `save_customer_item_code_v1` |
+| A scanned or typed code means our own code first (as typed, then the same trade number in another length), then a tag in force, then a tag that carries the number of our barcode, then the customer's code; `matched_by` says which. What is no longer used is passed over, and so is the tag of a place. Nothing is said about places, lots or quantities | `customer_item_code_resolve_v1` |
+| A code of the customer that fits two articles, or two units of one, is refused with both named (`articles`) | `customer_item_code_resolve_v1` (DKG11, `code_duplicate`) |
+| Each goods line of a draft names the preferred code of its unit, else the one without a unit. Confirming freezes them; a later change leaves the order as it was | `document_lines_customer_code`, keys `line_customer_code` and `line_customer_code_frozen` |
+| A line without a code has no entry. Switched off there are no such keys, and an order confirmed without them gets none afterwards | `customer_order_line_customer_code` |
+
+The order of our own codes and tags is written twice: in `customer_item_code_resolve_v1` for the order, and in
+`stock_resolve_code_v1`, which also answers places and lots, for the stock. Whoever changes one reads the other.
+
+pgTAP 898 runs these rules.
+
 ## What is still needed
 
 An order says per goods line what it still needs, before and after it is confirmed. Asking reserves nothing and writes

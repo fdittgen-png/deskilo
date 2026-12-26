@@ -523,7 +523,7 @@ Lleva un estudio, una consulta o un salón en lugar de un espacio de coworking y
 
 1. Abra [Espacio](app:/workspace-settings?section=business), sección **Negocio**.
 2. Toque **¿Qué tipo de negocio es?**, elija un tipo y, si el negocio es varias cosas, marque otros tipos debajo (opcional).
-3. Lea las listas **Se activa** y **Se desactiva**, desmarque lo que no quiera y pulse **Usar esto**.
+3. Lea las listas **Se activa** y **Se desactiva**, desmarque lo que no quiera y pulse **Usar esto**. Si el negocio da clases o citas, la ficha pregunta también [¿Qué actividades ofrece?](help:setup.kind.activities)
 
 **Conviene saber**
 
@@ -740,6 +740,8 @@ Lleva quién da sus sesiones, los servicios de cada uno y cuándo trabaja.
 
 Cómo trabaja la persona para el negocio, cada vínculo con sus fechas; pueden correr varios a la vez. Toque **Añadir un vínculo**, elija **Cómo trabaja aquí** — **Propietario**, **Empleado** (vinculado a un miembro del negocio), **Autónomo** o **Cedido por otro negocio** (cada uno vinculado a uno de sus proveedores) — y el día en que empieza en **Desde**; **Terminar** termina uno hoy. Dos vínculos del mismo tipo nunca se solapan, pero uno que termina un día y el siguiente que empieza ese día, sí. Un autónomo o una persona cedida necesita **Compras**: mientras esté desactivado, esas dos opciones aparecen en gris con el motivo. **También empleado** abre el miembro y **También proveedor** el proveedor, para quien puede leerlos: el miembro con el derecho sobre las nóminas, el proveedor con el derecho sobre las compras. Una persona de antes, o sin vínculo, se lee **Sin indicar**. Nada aquí factura ni paga a nadie. En **Servicios de este vínculo**, un vínculo puede nombrar los servicios que la persona imparte con él — empleada para las clases, autónoma para las clases particulares; ninguno elegido los cubre todos. Para cambiarlos, termine el vínculo y añada otro ese día.
 
+Un vínculo también puede nombrar salas y horario, al añadirlo o más tarde: toque **Salas y horario** en él. Con **Salas** elegidas, la persona da sesiones con este vínculo solo en ellas; sin elegir ninguna, en **Todas las salas**. Con un **Horario semanal** propio, ese horario vale para las sesiones de este vínculo; sin él, vale el del profesional. La línea del vínculo nombra entonces sus salas e indica **horario propio**.
+
 **Véase también:** [Salas de sesiones](help:user.sessions.rooms) · [Ofrecido como sesión](help:user.money.services.session)
 
 <!-- anchor: user.sessions.practitioners.waiting -->
@@ -866,6 +868,7 @@ Lleva lo que su negocio vende para pagar sus sesiones: un bono de varias sesione
 
 - La tarjeta aparece cuando la función **Bonos de sesiones** está activa y puede gestionar los servicios.
 - Con el **Catálogo de abonos y bonos** activado, esta página es el catálogo limitado a lo que se cuenta en sesiones, y los bonos y abonos del estudio se cambian allí.
+- Si una de sus categorías de servicios es una [actividad](help:user.money.service.categories.activity), los bonos están juntos bajo la actividad para la que sirven: al vender uno, al comprar una plaza en una clase y en esta página, con el catálogo activado o desactivado. Un bono para más de una está en **Varias actividades**, y uno para todo en **Todas las actividades**.
 - Un cambio vale para la próxima venta. Lo que una persona ya tiene conserva las condiciones con que se vendió.
 - Dos productos activos nunca se venden como el mismo artículo de caja.
 - Si alguien cambió el producto desde que lo abrió, su cambio se rechaza y la lista se vuelve a leer.
