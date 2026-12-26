@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../time/clock.dart';
 import '../data/demo_customer_item_codes.dart';
+import '../data/demo_item_compositions.dart';
 import '../data/demo_item_groups.dart';
 import '../data/demo_order_supply.dart';
 import '../data/demo_orders_domain.dart' show CodeArticle, CodeMatch, CodeMeaning;
@@ -17,7 +18,6 @@ import '../data/demo_stock_candidates.dart';
 import '../data/demo_stock_code_resolver.dart';
 import '../data/demo_stock_config_commands.dart';
 import '../data/demo_stock_cycle_counts.dart';
-import '../data/demo_item_compositions.dart';
 import '../data/demo_stock_domain.dart' show StockUnitDraft;
 import '../data/demo_stock_expiry.dart';
 import '../data/demo_stock_handling_units.dart';
