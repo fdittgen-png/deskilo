@@ -12,6 +12,7 @@ set local role authenticated;
 select set_config('t.src', public.create_workspace('Val src', 'FR', 'EUR', 'Europe/Paris', 'dev', false, null)::text, true);
 select set_config('t.dst', public.create_workspace('Val dst', 'FR', 'EUR', 'Europe/Paris', 'dev', false, null)::text, true);
 reset role;
+update public.workspaces set feature_flags = coalesce(feature_flags, '{}') || '{"workspaceLibrary": true}' where id = current_setting('t.src')::uuid;
 insert into public.validation_policies (workspace_id, event_type, required_count, validator_scope, eligible_admin_ids, min_amount_cents)
 values (current_setting('t.src')::uuid, 'expense', 1, 'listed',
         array[(select id from public.members where workspace_id = current_setting('t.src')::uuid limit 1)], 5000),

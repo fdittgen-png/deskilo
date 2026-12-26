@@ -34,11 +34,14 @@ const Map<WorkspaceFeature, WhenOff> whenOffSpace = {
   ),
   WorkspaceFeature.multiSite: KeepsApplying(
     'the stored sites go on naming the levels, home sites and documents; only the pages that edit them go',
+    functions: ['set_level_site', 'set_member_home_site', 'upsert_site'],
   ),
-  WorkspaceFeature.environmentPairs: ShownNoMore(
+  WorkspaceFeature.environmentPairs: Refuses(
+    ['create_workspace_twin'],
     'the card of the test and the live business, and the creation of a twin',
   ),
-  WorkspaceFeature.deployments: ShownNoMore(
+  WorkspaceFeature.deployments: Refuses(
+    ['deploy_entities'],
     'the page that carries the configuration from one side of a pair to the other',
   ),
   WorkspaceFeature.reportTexts: ShownNoMore("the business's own texts by language, in the editor of the reports"),
@@ -50,11 +53,13 @@ const Map<WorkspaceFeature, WhenOff> whenOffSpace = {
   WorkspaceFeature.memberEnvironments: ShownNoMore(
     'the choice on an invitation whether the person also reaches the live business',
   ),
-  WorkspaceFeature.workspaceLibrary: ShownNoMore(
+  WorkspaceFeature.workspaceLibrary: Refuses(
+    ['grant_workspace_template', 'save_workspace_as_template', 'set_workspace_template_visibility'],
     'the page that saves this space as a template and starts from what others offer',
   ),
   WorkspaceFeature.publicHolidays: KeepsApplying(
     "the closed days that were taken over stay closed; only the proposal of a year's holidays goes",
+    functions: ['generate_closure_days'],
   ),
   WorkspaceFeature.mainActivitiesOrder: ShownNoMore(
     'the choice of the activity that opens the menu; each role has its built-in order again',
@@ -67,7 +72,10 @@ const Map<WorkspaceFeature, WhenOff> whenOffSpace = {
     ['bi_export_snapshot_v1'],
     'the workbook of all data and the analyses as a table',
   ),
-  WorkspaceFeature.invoicePdfTemplate: ShownNoMore("the owner's words before and after the lines of an invoice"),
+  WorkspaceFeature.invoicePdfTemplate: Refuses(
+    ['set_invoice_pdf_template'],
+    "the owner's words before and after the lines of an invoice",
+  ),
   WorkspaceFeature.invoiceAddressWindow: ShownNoMore('the place of the recipient where a window envelope shows it'),
   WorkspaceFeature.documents: ShownNoMore('the library of documents and its entry in the menu and in the settings'),
   WorkspaceFeature.regionalFormats: ShownNoMore("the member's own choice of numbers, dates, clock and time zone"),
@@ -84,7 +92,8 @@ const Map<WorkspaceFeature, WhenOff> whenOffSpace = {
   WorkspaceFeature.availabilitySearch: ShownNoMore(
     'the question to the published businesses whether they have a free place',
   ),
-  WorkspaceFeature.workspaceVocabulary: ShownNoMore(
+  WorkspaceFeature.workspaceVocabulary: Refuses(
+    ['set_workspace_lexicon_term'],
     "the business's own words in place of the product's, and the page that sets them",
   ),
   WorkspaceFeature.publicListings: ShownNoMore('the card of this business in the public directory'),

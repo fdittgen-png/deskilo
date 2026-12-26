@@ -12,6 +12,7 @@ begin
   if auth.uid() is null or not public.has_permission(p_workspace_id, 'manageBilling') then
     raise exception 'not allowed';
   end if;
+  perform public.require_feature(p_workspace_id, 'salesTax');
   if not exists (select 1 from public.members m
                   where m.id = p_member_id and m.workspace_id = p_workspace_id) then
     raise exception 'unknown member';

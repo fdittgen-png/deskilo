@@ -20,7 +20,7 @@ const _helpers = <({String reason, Set<String> names})>[
     'absence_caller', 'accounting_connector_actor', 'asset_actor', 'bank_import_actor', 'book_actor',
     'book_write_gate', 'counter_actor', 'counter_dsfinvk_exporter', 'counter_finance_actor', 'counter_offline_actor',
     'counter_till_actor', 'counter_till_or_finance_actor', 'customer_contacts_write_guard', 'customer_order_actor',
-    'customer_quote_actor', 'einvoice_delivery_open_to_file', 'einvoice_inbox_take', 'employment_writer',
+    'customer_quote_actor', 'einvoice_delivery_open_to_file', 'einvoice_inbox_take', 'einvoice_require_own_account', 'employment_writer',
     'expense_vat_payload', 'hmrc_actor', 'item_group_actor', 'kpi_overview_scope', 'lease_actor',
     'organisation_feature_check', 'place_feedback_member', 'purchase_order_actor', 'require_session_figures',
     'require_session_sales', 'retention_hold_writer', 'room_actor', 'service_fulfilment_actor', 'session_fee_actor',

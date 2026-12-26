@@ -7,6 +7,8 @@ import 'dart:async';
 import 'package:deskilo/features/workspace/domain/site.dart';
 import 'package:deskilo/features/workspace/domain/site_repository.dart';
 
+import 'demo_feature_gate.dart';
+import 'demo_workspace_domain.dart';
 import 'fake_workspace_state.dart';
 
 mixin FakeSites on FakeWorkspaceState implements SiteRepository {
@@ -21,6 +23,10 @@ mixin FakeSites on FakeWorkspaceState implements SiteRepository {
     Site site, {
     bool isNew = false,
   }) async {
+    if (isNew) {
+      demoRequireFeature(this, WorkspaceFeature.multiSite,
+          workspaceId: workspaceId, right: WorkspacePermission.manageSites);
+    }
     final id = isNew ? 'site-${sites.length + 1}' : site.id;
     sites.removeWhere((s) => s.id == id);
     sites.add(
@@ -51,6 +57,11 @@ mixin FakeSites on FakeWorkspaceState implements SiteRepository {
 
   @override
   Future<void> setMemberHomeSite(String memberId, String? siteId) async {
+    // one's own site takes no right; taking a site away always works
+    if (siteId != null) {
+      demoRequireFeature(this, WorkspaceFeature.multiSite,
+          right: memberId == myMember.id ? null : WorkspacePermission.manageSites);
+    }
     homeSites[memberId] = siteId;
   }
 }

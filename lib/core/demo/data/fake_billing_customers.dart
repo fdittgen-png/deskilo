@@ -19,6 +19,9 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
   /// Whether the signed-in person holds `manageBillingCustomers`.
   bool Function() mayManage;
 
+  /// Refuses while the customers are off in the business named; the Demo wires it, a test that wires none has them on.
+  void Function(String workspaceId)? requireCustomers;
+
   final Map<String, List<BillingParty>> _byWorkspace = {};
 
   /// The groups of these customers: a customer is listed with the group it is in now.
@@ -27,6 +30,7 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
     mayManage: () => mayManage(),
     isCustomer: (workspaceId, subjectId) =>
         of(workspaceId).any((p) => p.subjectId == subjectId && p.isCustomerOnly),
+    requireCustomers: (workspaceId) => requireCustomers?.call(workspaceId),
   );
 
   /// The way the space's settings hand over the goods of a new quote or order; unset, the default holds.
@@ -37,6 +41,7 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
   late final FakeCustomerAddressRepository addresses = FakeCustomerAddressRepository(
     mayManage: () => mayManage(),
     isCustomer: groups.isCustomer,
+    requireCustomers: groups.requireCustomers,
   );
 
   /// Whether these customers and their groups allow partial deliveries.
@@ -208,6 +213,23 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
     BillingPartyDraft draft, {
     required String requestId,
     String? capacity,
+  }) => _make(workspaceId, draft, requestId: requestId, capacity: capacity);
+
+  /// Makes the customer of one line of a file: the take-over of files has a switch of its own, so the customers may be off.
+  Future<String> createFromFile(
+    String workspaceId,
+    BillingPartyDraft draft, {
+    required String requestId,
+    String? capacity,
+  }) => _make(workspaceId, draft, requestId: requestId, capacity: capacity, fromFile: true);
+
+  /// Makes a customer once per [requestId]; one that is not [fromFile] is refused while the customers are off.
+  Future<String> _make(
+    String workspaceId,
+    BillingPartyDraft draft, {
+    required String requestId,
+    String? capacity,
+    bool fromFile = false,
   }) async {
     calls.add('create');
     _check();
@@ -220,6 +242,7 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
       if (done.content != content) _refuse(BillingCustomerRefusalKind.other);
       return done.id;
     }
+    if (!fromFile) requireCustomers?.call(workspaceId);
     final id = 'billing-customer-${_next++}';
     _requests[requestId] = (content: content, id: id);
     of(workspaceId).add(
@@ -347,10 +370,13 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
 /// the revision, a billing customer only, an archived group given to no other. A refusal carries the server's code, so
 /// the commands word it as they word the server's.
 class FakeCustomerGroupRepository implements CustomerGroupRepository {
-  FakeCustomerGroupRepository({required this.mayManage, required this.isCustomer});
+  FakeCustomerGroupRepository({required this.mayManage, required this.isCustomer, this.requireCustomers});
 
   /// Whether the signed-in person manages the billing customers.
   final bool Function() mayManage;
+
+  /// Refuses while the customers are off in the business named.
+  final void Function(String workspaceId)? requireCustomers;
 
   /// Whether a subject is a billing customer of a business.
   final bool Function(String workspaceId, String subjectId) isCustomer;
@@ -413,6 +439,7 @@ class FakeCustomerGroupRepository implements CustomerGroupRepository {
   }) async {
     _check();
     if (_done[requestId] case final done?) return done;
+    if (existing == null) requireCustomers?.call(workspaceId);
     final broken = validateCustomerGroup(code: code, name: name).keys;
     if (broken.isNotEmpty) _refuse(DkCode.dku10, broken.first);
     final held = existing == null ? null : _at(workspaceId, existing.id, existing.revision);
@@ -451,6 +478,7 @@ class FakeCustomerGroupRepository implements CustomerGroupRepository {
   @override
   Future<void> give(String workspaceId, String subjectId, String? groupId) async {
     _check();
+    if (groupId != null) requireCustomers?.call(workspaceId);
     if (!isCustomer(workspaceId, subjectId)) _refuse(DkCode.dku04);
     if (groupId == null) {
       _groupOf.remove(subjectId);
@@ -466,10 +494,13 @@ class FakeCustomerGroupRepository implements CustomerGroupRepository {
 /// revision, one default per customer, an archived address never the default. A refusal carries the server's code, so
 /// the commands word it as they word the server's.
 class FakeCustomerAddressRepository implements CustomerAddressRepository {
-  FakeCustomerAddressRepository({required this.mayManage, required this.isCustomer});
+  FakeCustomerAddressRepository({required this.mayManage, required this.isCustomer, this.requireCustomers});
 
   /// Whether the signed-in person manages the billing customers.
   final bool Function() mayManage;
+
+  /// Refuses while the customers are off in the business named.
+  final void Function(String workspaceId)? requireCustomers;
 
   /// Whether a subject is a billing customer of a business.
   final bool Function(String workspaceId, String subjectId) isCustomer;
@@ -546,6 +577,7 @@ class FakeCustomerAddressRepository implements CustomerAddressRepository {
   }) async {
     if (!mayManage()) _refuse(DkCode.dkn01);
     if (_done[requestId] case final done?) return done;
+    if (existing == null) requireCustomers?.call(workspaceId);
     if (!isCustomer(workspaceId, subjectId)) _refuse(DkCode.dku04);
     final all = _of(workspaceId);
     final held = existing == null ? null : _held(workspaceId, existing);

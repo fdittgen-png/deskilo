@@ -584,12 +584,10 @@ const _foundWhenWidened = {
   'member_profile_purposes@0713',
   'preview_my_member_profile@0712',
   'save_book_mapping@0517',
-  'set_payment_credentials@0796',
   'set_personal_preferences@0578',
   'set_personal_preferences@0715',
   'set_personal_preferences@0737',
   'set_seat_block@0809',
-  'upsert_site@0789',
   // #4397: found when a re-creation is matched in any case (a body restated from pg_get_functiondef reads
   // `CREATE OR REPLACE FUNCTION`), recorded on the same terms
   'mcp_execute_v1@0739',

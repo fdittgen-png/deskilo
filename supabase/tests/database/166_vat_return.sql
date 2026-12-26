@@ -34,12 +34,12 @@ begin
   select u, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
          'vatreturn-' || u || '@deskilo.test', '', now(), now(), now()
     from unnest(array[u_fr, u_de, u_m, u_x]) u;
-  insert into public.workspaces (name, country_code, currency_code, timezone, created_by, vat_regime)
-  values ('Return FR', 'FR', 'EUR', 'Europe/Paris', u_fr, 'vat_registered') returning id into fr;
-  insert into public.workspaces (name, country_code, currency_code, timezone, created_by, vat_regime)
-  values ('Return DE', 'DE', 'EUR', 'Europe/Berlin', u_de, 'vat_registered') returning id into de;
-  insert into public.workspaces (name, country_code, currency_code, timezone, created_by, vat_regime)
-  values ('Elsewhere', 'FR', 'EUR', 'Europe/Paris', u_x, 'vat_registered') returning id into other;
+  insert into public.workspaces (name, country_code, currency_code, timezone, created_by, vat_regime, feature_flags)
+  values ('Return FR', 'FR', 'EUR', 'Europe/Paris', u_fr, 'vat_registered', '{"invoicing": true, "vatManagement": true, "vatDeclarations": true}') returning id into fr;
+  insert into public.workspaces (name, country_code, currency_code, timezone, created_by, vat_regime, feature_flags)
+  values ('Return DE', 'DE', 'EUR', 'Europe/Berlin', u_de, 'vat_registered', '{"invoicing": true, "vatManagement": true, "vatDeclarations": true}') returning id into de;
+  insert into public.workspaces (name, country_code, currency_code, timezone, created_by, vat_regime, feature_flags)
+  values ('Elsewhere', 'FR', 'EUR', 'Europe/Paris', u_x, 'vat_registered', '{"invoicing": true, "vatManagement": true, "vatDeclarations": true}') returning id into other;
   insert into public.members (workspace_id, user_id, is_owner, is_admin)
   values (fr, u_fr, true, true) returning id into mf;
   insert into public.members (workspace_id, user_id, is_owner, is_admin)

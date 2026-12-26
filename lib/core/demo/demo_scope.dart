@@ -144,6 +144,7 @@ import '../storage/space_prefs_store.dart';
 import '../theme/theme_controller.dart';
 import '../time/clock.dart';
 import '../webmcp/webmcp_device_switch.dart';
+import 'data/demo_feature_gate.dart';
 import 'data/demo_me_calendar.dart';
 import 'data/demo_me_calendar_feed.dart';
 import 'data/demo_me_functions.dart';
@@ -153,6 +154,7 @@ import 'data/demo_project_schedule.dart';
 import 'data/demo_projects.dart';
 import 'data/demo_setup_repository.dart';
 import 'data/demo_till_journal.dart' show demoTillJournalOverrides;
+import 'data/demo_workspace_domain.dart';
 import 'data/device_prefs.dart' show DemoDevicePrefs;
 import 'data/fake_organisation_repository.dart';
 import 'data/instance_repository.dart';
@@ -223,7 +225,8 @@ FakeSalesTaxRepository _demoSalesTax(DemoFixture fixture) => FakeSalesTaxReposit
   statedFor: (workspaceId, start, end) => workspaceId == DemoSpaceKey.newYork.id
       ? salesTaxReturnOf(fixture.newYork.money.invoices, start: start, end: end)
       : null,
-);
+)..requireSalesTax = (id) => DemoMoneyFunctions(fixture.space(DemoSpaceKey.of(id)).workspaces)
+    .require(WorkspaceFeature.salesTax, id, oneOf: const [WorkspacePermission.manageBilling]);
 
 DemoSetupBooks _mainSetupBooks(DemoFixture fixture) {
   final main = fixture.stores.home;

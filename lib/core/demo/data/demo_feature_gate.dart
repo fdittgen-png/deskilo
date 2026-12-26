@@ -20,17 +20,78 @@ void demoRequireFeature(
   WorkspacePermission? right,
   bool ownerOnly = false,
 }) {
+  final refusal = demoFeatureRefusal(state, feature, workspaceId: workspaceId, right: right, ownerOnly: ownerOnly);
+  if (refusal != null) throw refusal;
+}
+
+/// What [demoRequireFeature] throws, as a value, or null while [feature] is on: for the bookings of the Demo, whose
+/// refusals have a shape of their own.
+PostgrestException? demoFeatureRefusal(
+  FakeWorkspaceState state,
+  WorkspaceFeature feature, {
+  String? workspaceId,
+  WorkspacePermission? right,
+  bool ownerOnly = false,
+}) {
   final me = state.myMember;
   final space = state.target(workspaceId ?? me.workspaceId);
-  if (space == null || effectiveFeatures(resolveEnabledFeatures(space.featureFlags)).contains(feature)) return;
+  if (space == null || effectiveFeatures(resolveEnabledFeatures(space.featureFlags)).contains(feature)) return null;
   final may = (!ownerOnly || me.isOwner) && (right == null || effectivePermissions(me, space).contains(right));
-  if (!may) throw const PostgrestException(message: 'you may not do this', code: DkCode.dkn01);
-  throw PostgrestException(
+  if (!may) return const PostgrestException(message: 'you may not do this', code: DkCode.dkn01);
+  return PostgrestException(
     message: 'this function is off in this business',
     code: DkCode.dkg01,
     details: jsonEncode({'feature': feature.dbKey}),
   );
 }
+
+/// The question whether a function is on in the business of [state], for its plan and its requests, which do not know the
+/// business themselves. The right to edit sites and to change the terms of a member is asked here, as they do not know the
+/// person either.
+void Function(WorkspaceFeature feature) demoFunctionsGate(FakeWorkspaceState state) =>
+    (feature) => demoRequireFeature(state, feature,
+        right: switch (feature) {
+          WorkspaceFeature.multiSite => WorkspacePermission.manageSites,
+          WorkspaceFeature.memberPaymentTerms => WorkspacePermission.paymentTermsEdit,
+          _ => null,
+        });
+
+/// The functions of a business as its money and its customers ask for them in the Demo; those know neither the business
+/// nor the person.
+class DemoMoneyFunctions {
+  /// Answers for the businesses of [_state].
+  const DemoMoneyFunctions(this._state);
+
+  final FakeWorkspaceState _state;
+
+  /// Whether [feature] is on in [workspaceId].
+  bool isOn(WorkspaceFeature feature, String workspaceId) =>
+      demoFeatureRefusal(_state, feature, workspaceId: workspaceId) == null;
+
+  /// Refuses while [feature] is off in [workspaceId]; whoever holds none of [oneOf] hears that first.
+  void require(
+    WorkspaceFeature feature,
+    String workspaceId, {
+    List<WorkspacePermission> oneOf = const [],
+    bool ownerOnly = false,
+  }) {
+    final space = _state.target(workspaceId);
+    final held = space == null ? const <WorkspacePermission>{} : effectivePermissions(_state.myMember, space);
+    demoRequireFeature(_state, feature,
+        workspaceId: workspaceId,
+        right: oneOf.where(held.contains).firstOrNull ?? oneOf.firstOrNull,
+        // an active co-owner stands beside the owner
+        ownerOnly: ownerOnly && !_state.myMember.actsAsOwner);
+  }
+
+  /// Refuses a consumption while the services are off: one's own takes no right, somebody else's does.
+  void requireConsumption(String workspaceId, String subjectMemberId) => require(WorkspaceFeature.services, workspaceId,
+      oneOf: [if (subjectMemberId != _state.myMember.id) WorkspacePermission.manageServices]);
+}
+
+/// The question whether deployments are on in the business a deployment writes.
+void Function(String toWorkspaceId) demoDeploymentsGate(FakeWorkspaceState state) =>
+    (to) => demoRequireFeature(state, WorkspaceFeature.deployments, workspaceId: to);
 
 /// The question whether [feature] is on in the business that is open in [state], for a repository of the Demo that does
 /// not know the business itself.

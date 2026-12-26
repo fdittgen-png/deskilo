@@ -284,6 +284,10 @@ mixin FakeWorkspaceMembers on FakeWorkspaceState
     String treatment,
     String reason,
   ) async {
+    // the usual treatment comes back whatever is off
+    if (treatment != 'auto') {
+      demoRequireFeature(this, WorkspaceFeature.vatCounterparty, right: WorkspacePermission.issueInvoices);
+    }
     final i = otherMembers.indexWhere((m) => m.id == memberId);
     if (i >= 0) {
       otherMembers[i] = otherMembers[i].copyWith(
@@ -312,6 +316,10 @@ mixin FakeWorkspaceMembers on FakeWorkspaceState
     String memberId, {
     required bool allowed,
   }) async {
+    // the permission is taken back whatever is off
+    if (allowed) {
+      demoRequireFeature(this, WorkspaceFeature.levelBooking, right: WorkspacePermission.manageReservations);
+    }
     levelPermissions[memberId] = allowed;
     final i = otherMembers.indexWhere((m) => m.id == memberId);
     if (i != -1) {

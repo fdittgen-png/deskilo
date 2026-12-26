@@ -7,7 +7,7 @@
 -- customer or supplier with its link asked, in one step: only the name is known then, and a refusal leaves nothing.
 -- Rolled back.
 begin;
-select plan(117);
+select plan(119);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -242,8 +242,11 @@ select is(pg_temp.j(pg_temp.decide_customer(2, current_setting('t.l2'), true, 'n
 
 -- ── the buyer's side: a supplier's link makes a customer ──
 select set_config('t.l3', pg_temp.ask_party(1, 'supplier', 401, pg_temp.code(2, 102, 903), 803), false);
+-- the request came from the other business and is still answered in full while the customers are off here
+update public.workspaces set feature_flags = feature_flags || '{"billingCustomers": false}' where id = pg_temp.u(102);
 select set_config('t.a3', pg_temp.decide_party(2, current_setting('t.l3'), true, 'new'), false);
-select is(pg_temp.j(current_setting('t.a3')) #>> '{mirror,state}', 'made', 'the supplier''s link makes a billing customer');
+update public.workspaces set feature_flags = feature_flags || '{"billingCustomers": true}' where id = pg_temp.u(102);
+select is(pg_temp.j(current_setting('t.a3')) #>> '{mirror,state}', 'made', 'the supplier''s link makes a billing customer, also while the customers are off');
 select is((select concat_ws('|', b.company, b.city, b.vat_id, b.legal_id, l.state, d.decided_by) from public.billing_party_links l
              join public.billing_parties b on b.member_id = l.member_id join public.billing_party_link_decisions d on d.link_id = l.id
             where l.id::text = pg_temp.j(current_setting('t.a3')) #>> '{mirror,link_id}'),
@@ -377,6 +380,14 @@ select is(pg_temp.as_user(5, format('select public.link_new_record_by_code_v1(%L
   current_setting('t.c1'))), 'ERR DKU07', 'a request names its id');
 select is(pg_temp.held(), '1|0|0|0', 'a refusal leaves neither a record nor a link');
 select ok(pg_temp.unused(current_setting('t.c1')) and pg_temp.unused(current_setting('t.own')), 'nor a used code');
+-- the page of the customers has this way, so it goes with them
+create or replace function pg_temp.customers_on(p_ws int, p_on boolean) returns void language sql as $f$
+  update public.workspaces set feature_flags = feature_flags || jsonb_build_object('billingCustomers', p_on) where id = pg_temp.u(p_ws)
+$f$;
+select pg_temp.customers_on(103, false);
+select is(pg_temp.fresh(5, 103, 'customer', current_setting('t.c2'), 822), 'ERR DKG01', 'while the customers are off a code makes none');
+select is(pg_temp.held() || pg_temp.unused(current_setting('t.c2')), '1|0|0|0true', 'nothing is written, and the code can be used later');
+select pg_temp.customers_on(103, true);
 
 select set_config('t.n1', pg_temp.fresh(5, 103, 'supplier', current_setting('t.c1'), 821), false);
 select is(pg_temp.j(current_setting('t.n1')) - 'record_id' - 'link_id', '{"state": "requested", "name": "Atelier Plume", "replayed": false}'::jsonb,

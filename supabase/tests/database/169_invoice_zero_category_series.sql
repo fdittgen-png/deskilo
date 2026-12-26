@@ -21,7 +21,7 @@ begin
   insert into public.workspaces(name,country_code,currency_code,timezone,created_by,street,city,postal_code,
                                 vat_regime,vat_id,feature_flags)
    values ('Content 2356','FR','EUR','Europe/Paris',uo,'1 rue du Pilote','Pézenas','34120',
-           'vat_registered','FR12345678901','{"invoicing":true,"numberSequences":true}')
+           'vat_registered','FR12345678901','{"invoicing":true,"numberSequences":true,"vatManagement":true}')
    returning id into ws;
   -- its first invoice waits for no answer about VAT
   update public.workspaces set vat_regime_confirmed_at = now()

@@ -16,6 +16,9 @@ begin
       using errcode = '42501';
   end if;
 
+  if p_apply then
+    perform public.require_feature(p_workspace_id, 'publicHolidays');
+  end if;
   select coalesce(array_agg(distinct i.period), '{}')
     into v_locked
     from public.invoices i

@@ -274,7 +274,7 @@ select is((select count(*) from public.take_on_rows r where r.batch_id in (pg_te
 select is((select data ->> 'company' from public.take_on_rows where batch_id = pg_temp.batch('customers', 'a', 102)), 'Elsewhere', 'a business that keeps them longer still has them');
 select is((select count(*) from public.take_on_rows where batch_id = pg_temp.batch('customers', 'b') and data is null), 0::bigint, 'so has a file brought later');
 select is((select string_agg(concat_ws(' ', key, verdict, refusal ->> 'code', refusal ->> 'field', refusal ->> 'reason', record_id is not null, applied_at is not null), ', ' order by line)
-  from public.take_on_rows where batch_id = pg_temp.batch('customers', 'c')), 'D-1 accepted t t, D-2 refused 22023 f f,  refused DKG11 key missing f f', 'key, verdict and record stay');
+  from public.take_on_rows where batch_id = pg_temp.batch('customers', 'c')), 'D-1 accepted t t, D-2 refused DKG11 capacity unknown f f,  refused DKG11 key missing f f', 'key, verdict and record stay');
 select is(public.take_on_values_purge(), 0, 'the next day finds nothing left to empty');
 select is(pg_temp.told(pg_temp.applies(1, pg_temp.batch('customers', 'c'))), '3 1 2 0 0 0 applied', 'a file that was written answers as before');
 select is(pg_temp.told(pg_temp.applies(1, pg_temp.batch('customers', 'd'))) || ', ' || pg_temp.checks(1, pg_temp.batch('customers', 'e')), 'ERR DKG11 batch/values_gone, ERR DKG11 batch/values_gone',

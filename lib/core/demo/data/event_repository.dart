@@ -6,13 +6,13 @@ import 'package:deskilo/features/events/domain/event_repository.dart';
 import 'package:deskilo/features/events/domain/validation_policy.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
-import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
 import '../../codes/sole_decision_kind.dart';
+import 'demo_workspace_domain.dart';
 import 'event_visibility.dart';
 import 'fixture_clock.dart';
 
@@ -64,6 +64,9 @@ class FakeEventRepository implements EventRepository {
 
   /// Whether the business deducts the VAT of its purchases; null (a test that wires none) reads as yes.
   bool Function()? inputVatOn;
+
+  /// Refuses while a function of the business is off; the Demo wires it, a test that wires none has every function.
+  void Function(WorkspaceFeature feature)? requireFunction;
 
   final events = <WorkspaceEvent>[];
   final decisions = <EventDecision>[];
@@ -619,6 +622,8 @@ class FakeEventRepository implements EventRepository {
     required PaymentTerms terms,
     String reason = '',
   }) async {
+    // going back to the usual terms goes on
+    if (!terms.isEmpty) requireFunction?.call(WorkspaceFeature.memberPaymentTerms);
     paymentTermsRequests.add((memberId: memberId, terms: terms, reason: reason));
     for (var i = 0; i < events.length; i++) {
       final e = events[i];
@@ -653,6 +658,7 @@ class FakeEventRepository implements EventRepository {
     String reservationId, {
     String reason = '',
   }) async {
+    requireFunction?.call(WorkspaceFeature.deletionRequests);
     // Mirrors request_reservation_deletion (0097, supersede 0111): a
     // pending self-initiated 'reservation_delete' event that validators
     // decide; a re-request EXPIRES the previous pending one.
