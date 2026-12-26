@@ -358,6 +358,19 @@ void main() {
     expect(later.bytes, stored.bytes);
   });
 
+  testWidgets('an original stored with the older sentence of the category is printed again as it was stored', (tester) async {
+    final (money, invoice) = await _issued();
+    final store = _store();
+    // the bytes stand for the paper of an earlier version of the app: nothing of it is made again
+    final before = Uint8List.fromList("Catégorie de l'opération : prestation de services.".codeUnits);
+    await store.store(workspaceId: invoice.workspaceId, invoiceId: invoice.id, pdf: before, xml: '');
+    final business = _business();
+    business.workspaces[0] = business.workspaces[0].copyWith(countryCode: 'FR', vatRegime: 'vat_registered');
+    final again = await _open(tester, invoice: invoice, money: money, store: store, workspace: business);
+    expect(again.source, InvoiceDocumentSource.original);
+    expect(again.bytes, before);
+  });
+
   testWidgets('an invoice issued before originals were kept is a copy, and '
       'none is stored', (tester) async {
     final (money, invoice) = await _issued(keeps: false);

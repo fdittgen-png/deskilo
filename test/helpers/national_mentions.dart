@@ -20,6 +20,7 @@ List<String> nationalInvoiceMentions({
   String sellerVatId = '',
   String sellerLegalId = '',
   bool qstCharged = false,
+  OperationCategory category = OperationCategory.unknown,
   required TaxReferenceSet reference,
 }) {
   final resolution = resolveInvoiceMentions(
@@ -40,6 +41,7 @@ List<String> nationalInvoiceMentions({
         sellerVatId: sellerVatId,
         sellerLegalId: sellerLegalId,
         qstCharged: qstCharged,
+        operationCategory: category,
       ),
     ),
     NoMentions() => const [],

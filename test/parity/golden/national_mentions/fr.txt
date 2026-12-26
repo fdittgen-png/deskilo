@@ -1,4 +1,7 @@
-registered => Catégorie de l'opération : prestation de services.
+registered, goods => Catégorie de l'opération : livraison de biens.
+registered, services => Catégorie de l'opération : prestation de services.
+registered, both => Catégorie de l'opération : livraison de biens et prestation de services.
+registered, unknown => 
 exempt => 
 not subject => 
 lowercase country => Catégorie de l'opération : prestation de services.

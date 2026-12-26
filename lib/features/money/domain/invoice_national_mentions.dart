@@ -5,7 +5,7 @@
 // with no add-on adds none; an ambiguous composition is a programming error.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart'
-    show InvoiceMentionContext;
+    show InvoiceMentionContext, OperationCategory;
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
 import '../../../core/jurisdiction/installed_invoice_mentions.dart';
@@ -57,6 +57,7 @@ List<String> nationalMentionsOf(
         qstCharged: invoice.vatTotals.any(
           (t) => t.components.any((c) => c.scheme == 'QST' && c.taxCents != 0),
         ),
+        operationCategory: _operationCategoryOf(invoice),
       ),
     ),
     NoMentions() => const [],
@@ -65,6 +66,14 @@ List<String> nationalMentionsOf(
     ),
   };
 }
+
+/// What [invoice] bills, in the words the add-ons know.
+OperationCategory _operationCategoryOf(Invoice invoice) => switch (invoice.supplies) {
+  InvoiceSupplies.goods => OperationCategory.goods,
+  InvoiceSupplies.services => OperationCategory.services,
+  InvoiceSupplies.both => OperationCategory.both,
+  InvoiceSupplies.unknown => OperationCategory.unknown,
+};
 
 /// Why credit note [invoice] was issued, as its document says it; empty for a
 /// document that credits no invoice or has no recorded reason.
