@@ -40,10 +40,13 @@ Future<String> _printed(Map<String, String> tracked) async {
   final data = deliveryNoteReportData(
     delivery,
     goods: (
-      lines: [
-        (lineId: 'milk', label: 'Milk 1 l', quantity: ExactQuantity.parse('5')),
-        (lineId: 'drills', label: 'Drill', quantity: ExactQuantity.parse('2')),
-      ],
+      document: (
+        lines: [
+          (lineId: 'milk', label: 'Milk 1 l', quantity: ExactQuantity.parse('5')),
+          (lineId: 'drills', label: 'Drill', quantity: ExactQuantity.parse('2')),
+        ],
+        customerCodes: const {},
+      ),
       tracked: tracked,
     ),
     deliveries: [delivery],

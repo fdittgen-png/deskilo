@@ -12529,6 +12529,10 @@
   "@goodsDeliverChange": {
     "description": "Button in the delivery sheet that opens the day and the place of the delivery"
   },
+  "goodsDeliverChangeDay": "Cambiar el día",
+  "@goodsDeliverChangeDay": {
+    "description": "Button in the delivery sheet that opens the day of the delivery, where the goods lie in one place"
+  },
   "goodsDeliverDayField": "Entregado el",
   "@goodsDeliverDayField": {
     "description": "Date field of the delivery sheet: the day the goods left"
@@ -20453,6 +20457,7 @@
   "@orderLineDateSetByOrder": {
     "description": "#5077 a line's date field of a sales order while the order's own date is set: the line takes the order's date and is locked; this says why"
   },
+  "orderLineYourArticle": "Su artículo: {code}",
   "orderMoreAbout": "Más sobre este pedido",
   "orderNoCustomers": "Añada primero un cliente facturado: un pedido se toma de uno de ellos.",
   "orderNoInvoiceYet": "Un pedido confirmado no es una factura: no se debe ni se contabiliza nada hasta facturarlo.",

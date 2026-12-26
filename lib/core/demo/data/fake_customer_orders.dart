@@ -383,7 +383,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..requestedOn = extras.requestedOn
       ..buyerReference = extras.buyerReference
       ..notes = extras.notes;
-    _freeze(rev);
+    // confirmed as the server confirms: with what the customer calls the articles
+    _freeze(rev..customerCodes = customerCodes?.call(subjectId, rev.lines));
     final o = DemoOrderRow('order-${_next++}', subjectId)
       ..revisions.add(rev)
       ..reference = _newReference(orderedOn)

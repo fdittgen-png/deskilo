@@ -265,5 +265,15 @@
   "customerCodeSearchNone": "No article found.",
   "@customerCodeSearchNone": {
     "description": "said when the search finds no article"
+  },
+  "orderLineYourArticle": "Your article: {code}",
+  "@orderLineYourArticle": {
+    "description": "under a line of an order, on its printed confirmation and on the delivery note, said to the customer: the customer's own code for the article",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "LUMI-MUG"
+      }
+    }
   }
 }

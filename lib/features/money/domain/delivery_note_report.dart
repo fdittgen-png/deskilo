@@ -31,10 +31,13 @@ typedef DeliveryNoteHeading = ({
 /// them by; each empty when it is not known.
 typedef DeliveryNoteCarriage = ({String shipTo, String carrier, String trackingCode});
 
-/// The goods lines of the document, and the lots and pieces that left on the delivery, in words by line id.
-typedef DeliveryNoteGoods = ({List<GoodsLine> lines, Map<String, String> tracked});
+/// The goods lines of the document, and what the customer calls their articles, by line id; no entry where it has no code.
+typedef DeliveryNoteLines = ({List<GoodsLine> lines, Map<String, String> customerCodes});
 
-/// The data of [delivery] for the `delivery_note` kind. [goods] are the document's goods lines, [deliveries] all its
+/// The goods of a note: the [document]'s lines, and the lots and pieces that left on the delivery, in words by line id.
+typedef DeliveryNoteGoods = ({DeliveryNoteLines document, Map<String, String> tracked});
+
+/// The data of [delivery] for the `delivery_note` kind. [goods] are the document's goods, [deliveries] all its
 /// deliveries oldest first (this one among them), [carriage] the words on their way.
 Map<String, Object?> deliveryNoteReportData(
   GoodsDelivery delivery, {
@@ -47,7 +50,7 @@ Map<String, Object?> deliveryNoteReportData(
   // what was left of each line once this delivery and the ones before it were made
   final upTo = [...deliveries.takeWhile((d) => d.id != delivery.id), delivery];
   final left = {
-    for (final l in deliverableLines(goods.lines, upTo)) l.lineId: l.left,
+    for (final l in deliverableLines(goods.document.lines, upTo)) l.lineId: l.left,
   };
   return {
     ...heading.letterhead,
@@ -61,7 +64,7 @@ Map<String, Object?> deliveryNoteReportData(
     'carrier': carriage.carrier,
     'tracking_code': carriage.trackingCode,
     'lines': [
-      for (final g in goods.lines)
+      for (final g in goods.document.lines)
         if (delivery.lines[g.lineId] case final ExactQuantity qty)
           {
             'label': g.label,
@@ -69,6 +72,8 @@ Map<String, Object?> deliveryNoteReportData(
             'left': format.quantity(
               (left[g.lineId] ?? ExactQuantity.zero).text,
             ),
+            // only a line whose article the customer has a code for carries it
+            'your_article': ?goods.document.customerCodes[g.lineId],
             // only a line of tracked goods carries it: any other prints as it always did
             'tracked': ?goods.tracked[g.lineId],
           },

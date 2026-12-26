@@ -11,6 +11,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/help/help_anchors.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -132,6 +133,7 @@ class StockItemView extends ConsumerWidget {
             StockItemSection(
               key: const ValueKey('stock-item-section-customer-codes'),
               title: l10n.customerCodesOfItemTitle,
+              helpAnchor: MoneyHelpAnchor.moneyCustomerCodes,
               lines: [codes(workspaceId: workspaceId, itemId: itemId)],
             ),
         ],

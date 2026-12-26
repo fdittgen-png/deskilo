@@ -36223,6 +36223,12 @@ abstract class AppLocalizations {
   /// **'Change day or place'**
   String get goodsDeliverChange;
 
+  /// Button in the delivery sheet that opens the day of the delivery, where the goods lie in one place
+  ///
+  /// In en, this message translates to:
+  /// **'Change day'**
+  String get goodsDeliverChangeDay;
+
   /// Date field of the delivery sheet: the day the goods left
   ///
   /// In en, this message translates to:
@@ -58293,6 +58299,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set by the order\'s day: clear that day to give each line its own'**
   String get orderLineDateSetByOrder;
+
+  /// under a line of an order, on its printed confirmation and on the delivery note, said to the customer: the customer's own code for the article
+  ///
+  /// In en, this message translates to:
+  /// **'Your article: {code}'**
+  String orderLineYourArticle(String code);
 
   /// the heading over what an order says beside its first card: currency, payment method, discount, delivery, contact
   ///

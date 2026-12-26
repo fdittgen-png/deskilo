@@ -4039,6 +4039,8 @@ How long a new quote stays valid when you state no end date, and the longest val
 
 **Line numbers.** Each line of a quote or a sales order has a number of up to four digits, and the lines stand in the order of their numbers. A new document numbers its lines 0010, 0020, 0030; a line added at the end takes the last number plus 10. The arrows beside a line's number move it up or down: it takes a number between its new neighbours (half the first one at the top) and the other lines keep theirs. Only when no number is free there do the following lines move up by one, as far as the next gap, and a note names the lines that changed. You may type a number yourself, as you want it written (007 stays 007): digits only, from 1 to 9999, and not one another line already has (007 and 0007 are the same number). **Renumber lines** sets every line back to 0010, 0020, …. An order made from a quote keeps the quote's numbers, and the printed quote and order confirmation show them. The gap of 10 is your setting **Lines of quotes and orders are numbered in steps of**, in the workspace settings.
 
+When your customer orders by their own numbers, you find the article by them: see [Customers' own codes](#customers-own-codes).
+
 On a sent quote, **Share the PDF** opens the offer as a document: a quote, with its own reference and how long it is valid, the customer, the lines and what they come to as they were frozen when it was sent (the net, the VAT per rate and the total). It is never an invoice and carries no invoice number. You can view it, save it or share it.
 
 <!-- anchor: user.money.orders -->
@@ -4066,7 +4068,7 @@ A confirmed order never changes. Under **Corrections**, **Amend** opens another 
 
 **Deliver, then invoice.** The delivery sheet starts with the day and the place the goods leave from, for example **Today · from MAIN**: a delivery is made today, from the place your business sells from (a workspace setting). Once everything has left, the goods stand under **Delivered** instead of **To deliver**. You may invoice first: **Check the invoice** then says under the agreed total what has not left yet, for example **126 of 126 still to deliver**. It does not stop you.
 
-**Another day, another place, lots and pieces.** Tap **Change day or place** to enter a delivery of an earlier day under **Delivered on**, never before the order was confirmed, or to choose another place under **From**. When the goods lie in one other place only, the sheet proposes it; when several places hold them and the usual one does not, it asks. For goods followed by lot or piece by piece, use **Scan or type a lot or a piece**: each code goes to its line. A lot may stay unnamed, the one that expires first then leaves first; every piece has to be named. If a code is refused, the sheet says why and keeps what you scanned. Naming goods needs the right to see the stock. **Deliver all and invoice** stops at such pieces, opens this sheet and goes on to the invoice after it. Once everything is delivered, the invoice proposes the day of the last delivery as its **Service date**; you may change it.
+**Another day, another place, lots and pieces.** Tap **Change day or place** to enter a delivery of an earlier day under **Delivered on**, never before the order was confirmed, or to choose another place under **From**. When everything lies in one place, the button says **Change day**. When the goods lie in one other place only, the sheet proposes it; when several places hold them and the usual one does not, it asks. For goods followed by lot or piece by piece, use **Scan or type a lot or a piece**: each code goes to its line. A lot may stay unnamed, the one that expires first then leaves first; every piece has to be named. If a code is refused, the sheet says why and keeps what you scanned. Naming goods needs the right to see the stock. **Deliver all and invoice** stops at such pieces, opens this sheet and goes on to the invoice after it. Once everything is delivered, the invoice proposes the day of the last delivery as its **Service date**; you may change it.
 
 **Everything in one press.** When all goods of an accepted quote or a confirmed order lie at the place you sell from, the filled button is **Deliver all and invoice**, with the single steps beside it or under **More**. Its sheet says what will be made, for example **Order, delivery of 3 lines today from MAIN, invoice €3,736.80 incl. VAT**; press the button there, or choose **Something is different** to go back to the single steps. Order, delivery and invoice each keep their own number and their place in the history, and sending the invoice stays a step of its own. When a step does not go through, the ones before it stand: the sheet says what is missing and why, and its button makes the rest, never anything twice. When the invoice would come to another amount than the one said, nothing is invoiced and its check opens. The button is not offered when too little is in stock, when goods are wanted on a later day or go to several addresses, when the order has a payment in advance, on a return order, when a goods line names no item or is in another unit than your stock counts in, or when you may not see the stock.
 
@@ -4106,7 +4108,7 @@ An order is no invoice: nothing is owed, booked or paid by it, and it takes no i
 
 **When the rest never comes.** A confirmed order of which a part was delivered can be closed: open it and choose **Close the rest** under **More**, with the reason. The order then reads **Closed · 6 of 8 delivered**, leaves **Remaining to deliver**, and its invoice takes what was delivered. An order that already has an invoice keeps its rest. When the customer paid more in advance than the delivered goods come to, the app names the difference: pay it back first.
 
-**The order confirmation.** A confirmed order has its document: under **Order confirmation** choose **View** to see it, save it or share it, as with a quote. It carries the order's number, the day it was taken and the day it is wanted by, your customer's own reference, the quote it came from, the lines with what they come to as they were confirmed, the VAT per rate and the payment terms the order names. It is no invoice and carries no invoice number. When the letter standard is on, your customer's address sits in the envelope window. Where a price is below the list price, the list price stands beside it, with the percentage taken off when there is one. When there is a discount on the order, it is printed under the order's dates.
+**The order confirmation.** A confirmed order has its document: under **Order confirmation** choose **View** to see it, save it or share it, as with a quote. It carries the order's number, the day it was taken and the day it is wanted by, your customer's own reference, the quote it came from, the lines with what they come to as they were confirmed, the VAT per rate and the payment terms the order names. It is no invoice and carries no invoice number. When the letter standard is on, your customer's address sits in the envelope window. Where a price is below the list price, the list price stands beside it, with the percentage taken off when there is one. When there is a discount on the order, it is printed under the order's dates. The confirmation also names what your customer calls an article: see [Customers' own codes](#customers-own-codes).
 
 <!-- anchor: user.money.delivery-charges -->
 ### Delivery charges
@@ -4130,6 +4132,29 @@ You want freight, packing or handling on your quotes and orders, with the right 
 - When you change or switch off a charge that comes by itself, a draft takes that over the next time it is saved. One added by hand keeps its amount. A confirmed order keeps what it was confirmed with until you amend it.
 
 **See also:** [Quotes](#quotes) · [Sales orders](#sales-orders)
+
+<!-- anchor: user.money.customer-codes -->
+### Customers' own codes
+
+**Audience:** Administrator · Owner
+
+Your customer orders by the numbers they use themselves. You want to find your article by such a number, and your customer to read it on what they receive.
+
+**Steps**
+
+1. Switch on **Customers' own codes** in **Features**. It needs the billing customers and the stock.
+2. Open a customer in [Billing customers](https://fdittgen-png.github.io/deskilo/#/money/customers) and tap **Add a code** under **Own codes**. Or open an article in [Items](https://fdittgen-png.github.io/deskilo/#/stock/items): the same codes stand there under **Customers' codes**.
+3. Choose the **Article** and the **Kind of code**, enter the **Code** and, when it stands on a box and not on the piece, the **Unit the code is on**. Switch on **Preferred code** for the one your customer should read.
+4. In a quote or an order, choose the customer and use **Scan or type a code** above the lines. The article comes onto a line, and under the field stands whose code it was. The list of articles finds it by the customer's code too.
+
+**Good to know**
+
+- Your own codes and tags come first. When a code stands for more than one article, you choose which. An article that is on a line already is shown to you, and nothing is changed.
+- The order, its confirmation and the delivery note name the preferred code under the line, for example **Your article: LUMI-MUG**. A code for the unit of the line goes before one without a unit. A line without a preferred code says nothing, and an invoice never names one.
+- A confirmed order keeps the codes it was confirmed with, also when you change them afterwards. While the function is off no document names a code; the codes are kept.
+- Whoever may see the billing customers sees the codes. Adding and changing them also takes **Move goods in and out of stock**. A code you no longer want is not deleted: switch off **In use**, and it finds nothing any more.
+
+**See also:** [Quotes](#quotes) · [Sales orders](#sales-orders) · [Deliver goods apart from the invoice](#deliver-goods-apart-from-the-invoice)
 
 <!-- anchor: user.money.lines.service -->
 ### Picking a line from your services
@@ -4158,7 +4183,7 @@ With **Goods deliveries** on (under the goods ledger), issuing an invoice takes 
 
 Some customers want a code of their own on every unit they receive. You switch that on at the customer’s own code for the article: on the article’s page under **Customers' codes** or in the customer’s record under **Own codes**, open the code, switch on **Preferred code** and then **A code on each unit**. Under such a line the delivery sheet then shows **Code of each unit** and how many are there, for instance 2 of 3: scan or type one code and press Enter, then the next, or paste a whole list. The codes are the customer’s numbering, so they are not looked up among yours; each may stand once in a delivery, and as many are needed as units leave. Afterwards the line in the list of **Deliveries** says, for instance, 3 codes; open them to copy them together or choose **Print labels**: one label for each unit with the item’s name and the code as a barcode, on the label sizes you already use, without a price. A code that fits no barcode is printed as text, and the window says so first. In the Demo, Atelier Lumi wants a code on each mug.
 
-Each delivery prints its **Delivery note**: the customer in the window, the day the goods left, the invoice or quote they were sold on, each line with what this delivery took and what is left of it, and no price. A lot is printed under its line with its day of expiry, a piece with its code; the list of **Deliveries** shows the same. In the Demo, the reference business invoiced twenty mugs and delivered twelve: eight are left to deliver.
+Each delivery prints its **Delivery note**: the customer in the window, the day the goods left, the invoice or quote they were sold on, each line with what this delivery took and what is left of it, and no price. A lot is printed under its line with its day of expiry, a piece with its code; the list of **Deliveries** shows the same. In the Demo, the reference business invoiced twenty mugs and delivered twelve: eight are left to deliver. The delivery note of a sales order also names what your customer calls an article: see [Customers' own codes](#customers-own-codes).
 
 <!-- anchor: user.money.engagements -->
 ### Service engagements

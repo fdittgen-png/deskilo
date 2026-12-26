@@ -4,6 +4,8 @@
 // says, tells each refusal at its field, and is there only for whoever keeps the stock and may read the customers.
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/failure/problem_report.dart';
+import 'package:deskilo/core/help/help_anchors.dart';
+import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_item_code.dart';
 import 'package:deskilo/features/money/domain/invoice_goods.dart';
@@ -165,6 +167,8 @@ void main() {
         FakeCustomerCodes([customerCode('LUMI-WINE', article: const CodeArticle(id: 'i-Wine', name: 'Wine'))]),
       );
       expect(find.descendant(of: _key('stock-item-section-customer-codes'), matching: find.text('LUMI-WINE')), findsOneWidget);
+      final help = find.descendant(of: _key('stock-item-section-customer-codes'), matching: find.byType(HelpDot));
+      expect(tester.widget<HelpDot>(help).anchor, MoneyHelpAnchor.moneyCustomerCodes);
     });
 
     testWidgets('the record of a customer holds its codes with the article', (tester) async {
@@ -177,6 +181,13 @@ void main() {
       expect(find.text(_en.customerCodesOwnTitle), findsOneWidget);
       expect(find.text('Beans · Article number'), findsOneWidget);
       expect(find.text('N-7'), findsNothing);
+    });
+
+    testWidgets('the card of a customer opens the guide at the customers\' own codes', (tester) async {
+      await _pump(tester, _card(_ofLumi), FakeCustomerCodes([customerCode('LUMI-MUG')]));
+      final help = tester.widget<HelpDot>(find.byType(HelpDot));
+      expect(help.anchor, MoneyHelpAnchor.moneyCustomerCodes);
+      expect(help.topic, 'Own codes');
     });
 
     testWidgets('a list that cannot be read says so and is asked again', (tester) async {

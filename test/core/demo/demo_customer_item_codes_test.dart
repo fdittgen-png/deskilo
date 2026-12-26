@@ -9,9 +9,15 @@ import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/demo_stock_registry.dart';
 import 'package:deskilo/core/demo/data/demo_stock_tags.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
+import 'package:deskilo/core/demo/demo_fixture.dart';
+import 'package:deskilo/core/demo/demo_scope.dart';
+import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/scan/sgtin.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
+import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/stock/domain/stock_tags.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _ws = 'ws-1';
@@ -165,6 +171,23 @@ void main() {
     final port = _port(DemoCustomerCodeStore()..on = () => false);
     await expectLater(port.codes(_ws, customerId: _lumi), throwsA(isA<CustomerCodesOff>()));
     await expectLater(port.resolve(_ws, _lumi, 'A-1'), throwsA(isA<CustomerCodesOff>()));
+  });
+
+  test('the Demo\'s own confirmed orders name the codes of Atelier Lumi, frozen, and only for its goods', () async {
+    final container = ProviderContainer(overrides: demoOverrides(DemoFixture.build()))..listen(currentWorkspaceProvider, (_, _) {});
+    addTearDown(container.dispose);
+    await container.read(currentWorkspaceProvider.future);
+    final orders = container.read(customerOrderRepositoryProvider);
+    final named = <String>{};
+    for (final order in (await orders.orders(demoFirstSpaceId)).orders) {
+      final read = await orders.orderById(demoFirstSpaceId, order.id);
+      final inForce = read.current;
+      if (inForce == null) continue;
+      if (read.subjectId != 'demo-customer-lumi') expect(inForce.lineCustomerCodes, isEmpty);
+      named.addAll(inForce.lineCustomerCodes.values.map((c) => c.code));
+      if (inForce.lineCustomerCodes.isNotEmpty) expect(inForce.customerCodesFrozen, isTrue);
+    }
+    expect(named, containsAll(['LUMI-CAFE-01', 'LUMI-MUG']));
   });
 
   test('confirming an order freezes its code: a later change leaves it', () async {

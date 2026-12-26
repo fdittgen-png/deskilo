@@ -23556,6 +23556,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get goodsDeliverChange => 'Modifier le jour ou le lieu';
 
   @override
+  String get goodsDeliverChangeDay => 'Modifier le jour';
+
+  @override
   String get goodsDeliverDayField => 'Livré le';
 
   @override
@@ -38045,6 +38048,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get orderLineDateSetByOrder =>
       'Fixé par la date de la commande : effacez-la pour donner à chaque ligne la sienne';
+
+  @override
+  String orderLineYourArticle(String code) {
+    return 'Votre article : $code';
+  }
 
   @override
   String get orderMoreAbout => 'Plus sur cette commande';

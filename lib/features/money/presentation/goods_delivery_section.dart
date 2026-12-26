@@ -42,6 +42,7 @@ class GoodsDeliverySection extends ConsumerWidget {
     this.customer = _nobody,
     this.delivery,
     this.destinations = const {},
+    this.customerCodes = const {},
     this.canTrack = false,
     this.rows,
   });
@@ -72,6 +73,10 @@ class GoodsDeliverySection extends ConsumerWidget {
 
   /// The address each line goes to (`lineDestinations`); empty where the document says none or does not know them.
   final Map<String, HandoverAddress> destinations;
+
+  /// What the customer calls the articles of the lines, by line id, for the printed note; empty where the document names no
+  /// such codes.
+  final Map<String, String> customerCodes;
 
   /// Whether the person may say who carries a delivery: the order's right.
   final bool canTrack;
@@ -182,7 +187,7 @@ class GoodsDeliverySection extends ConsumerWidget {
             if (to == null || !context.mounted) return;
             await DeliveryNotePrint(context, ref).show(
               delivery: d,
-              goods: lines,
+              goods: (lines: lines, customerCodes: customerCodes),
               deliveries: made,
               source: sourceNumber,
               customer: to,

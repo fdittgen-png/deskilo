@@ -23289,6 +23289,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goodsDeliverChange => 'Change day or place';
 
   @override
+  String get goodsDeliverChangeDay => 'Change day';
+
+  @override
   String get goodsDeliverDayField => 'Delivered on';
 
   @override
@@ -37626,6 +37629,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get orderLineDateSetByOrder =>
       'Set by the order\'s day: clear that day to give each line its own';
+
+  @override
+  String orderLineYourArticle(String code) {
+    return 'Your article: $code';
+  }
 
   @override
   String get orderMoreAbout => 'More about this order';

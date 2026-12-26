@@ -5,6 +5,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -42,7 +44,12 @@ class CustomerCodesSection extends ConsumerWidget {
       children: [
         if (titled) ...[
           const FormGap(),
-          Text(l10n.customerCodesOwnTitle, style: Theme.of(context).textTheme.titleSmall),
+          Row(
+            children: [
+              Expanded(child: Text(l10n.customerCodesOwnTitle, style: Theme.of(context).textTheme.titleSmall)),
+              HelpDot(l10n.customerCodesOwnTitle, anchor: MoneyHelpAnchor.moneyCustomerCodes),
+            ],
+          ),
           const FormGap.small(),
         ],
         AsyncReadBody<List<CustomerItemCode>>.part(

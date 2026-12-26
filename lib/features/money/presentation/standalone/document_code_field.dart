@@ -96,8 +96,24 @@ class _DocumentCodeFieldState extends ConsumerState<DocumentCodeField> {
   void _submit(String code) {
     final typed = code.trim();
     if (typed.isEmpty) return;
-    _turn = _turn.then((_) => _ask(typed));
+    _inTurn(() => _ask(typed));
   }
+
+  /// Does [work] once the codes before it are done. Work that fails says so and ends there: the codes behind it still have
+  /// their turn.
+  void _inTurn(Future<void> Function() work) => _turn = _turn.then(
+    (_) => guardRead<void>(
+      domain: 'money',
+      message: 'a code on a document could not be taken',
+      read: work,
+      fallback: (_) {
+        if (!mounted) return;
+        setState(() => _said = null);
+        // said over the page: the next code clears what the field says before anybody could read it
+        AppSnack.error(context, context.l10n.customerCodeScanFailed);
+      },
+    ),
+  );
 
   /// Asks what [typed] means for the customer the document has now, and does it.
   Future<void> _ask(String typed) async {
@@ -263,7 +279,7 @@ class _DocumentCodeFieldState extends ConsumerState<DocumentCodeField> {
               onPressed: () {
                 setState(() => _choice = null);
                 final chosen = CodeMeaning(code: fits.code, article: fit.article, variant: fit.variant, unit: fit.unit);
-                _turn = _turn.then((_) async {
+                _inTurn(() async {
                   if (mounted) await _take(l10n, chosen, fits.code);
                 });
               },

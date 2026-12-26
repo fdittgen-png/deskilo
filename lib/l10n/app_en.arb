@@ -31078,6 +31078,10 @@
   "@goodsDeliverChange": {
     "description": "Button in the delivery sheet that opens the day and the place of the delivery"
   },
+  "goodsDeliverChangeDay": "Change day",
+  "@goodsDeliverChangeDay": {
+    "description": "Button in the delivery sheet that opens the day of the delivery, where the goods lie in one place"
+  },
   "goodsDeliverDayField": "Delivered on",
   "@goodsDeliverDayField": {
     "description": "Date field of the delivery sheet: the day the goods left"
@@ -50094,6 +50098,16 @@
   "orderLineDateSetByOrder": "Set by the order's day: clear that day to give each line its own",
   "@orderLineDateSetByOrder": {
     "description": "#5077 a line's date field of a sales order while the order's own date is set: the line takes the order's date and is locked; this says why"
+  },
+  "orderLineYourArticle": "Your article: {code}",
+  "@orderLineYourArticle": {
+    "description": "under a line of an order, on its printed confirmation and on the delivery note, said to the customer: the customer's own code for the article",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "LUMI-MUG"
+      }
+    }
   },
   "orderMoreAbout": "More about this order",
   "@orderMoreAbout": {
