@@ -45,7 +45,7 @@ values (pg_temp.u(1), '00000000-0000-0000-0000-000000000000', 'authenticated', '
 -- B: the business whose own country is written.
 insert into public.workspaces (id, name, country_code, currency_code, timezone, default_locale, created_by, environment, vat_regime, feature_flags) values
   (pg_temp.u(101), 'Country 5096 A', 'FR', 'EUR', 'Europe/Paris', 'fr', pg_temp.u(1), 'prod', 'vat_registered',
-   '{"supplyExpenses": true, "moneyTab": true, "invoicing": true, "vatManagement": true, "vatDeclarations": true, "vatFilingProfiles": true}'),
+   '{"supplyExpenses": true, "moneyTab": true, "invoicing": true, "vatManagement": true, "vatDeclarations": true, "vatFilingProfiles": true, "multiSite": true}'),
   (pg_temp.u(102), 'Country 5096 B', 'DE', 'EUR', 'Europe/Berlin', 'de', pg_temp.u(1), 'dev', 'vat_registered', '{}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '2026-01-01'),

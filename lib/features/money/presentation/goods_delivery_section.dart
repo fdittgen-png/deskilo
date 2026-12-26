@@ -21,6 +21,7 @@ import '../domain/document_handover.dart' show HandoverAddress;
 import '../domain/order_delivery.dart';
 import '../providers/goods_delivery_providers.dart';
 import 'delivered_goods_words.dart';
+import 'delivered_unit_codes.dart';
 import 'delivery_note_print.dart';
 import 'delivery_tracking_sheet.dart';
 import 'goods_delivery_row.dart';
@@ -41,6 +42,7 @@ class GoodsDeliverySection extends ConsumerWidget {
     this.customer = _nobody,
     this.delivery,
     this.destinations = const {},
+    this.customerCodes = const {},
     this.canTrack = false,
     this.rows,
   });
@@ -71,6 +73,10 @@ class GoodsDeliverySection extends ConsumerWidget {
 
   /// The address each line goes to (`lineDestinations`); empty where the document says none or does not know them.
   final Map<String, HandoverAddress> destinations;
+
+  /// What the customer calls the articles of the lines, by line id, for the printed note; empty where the document names no
+  /// such codes.
+  final Map<String, String> customerCodes;
 
   /// Whether the person may say who carries a delivery: the order's right.
   final bool canTrack;
@@ -172,6 +178,7 @@ class GoodsDeliverySection extends ConsumerWidget {
           key: ValueKey('goods-delivery-${d.id}'),
           delivery: d,
           tracked: _trackedOf(context, l10n, facts.value, d.id),
+          below: deliveredUnitCodes(facts.value, d.id, lines),
           focusNode: rows?.nodeOf(d.id),
           onTrack: canTrack ? () => _track(context, d) : null,
           // #4561 C3 — the note that goes with these goods
@@ -180,7 +187,7 @@ class GoodsDeliverySection extends ConsumerWidget {
             if (to == null || !context.mounted) return;
             await DeliveryNotePrint(context, ref).show(
               delivery: d,
-              goods: lines,
+              goods: (lines: lines, customerCodes: customerCodes),
               deliveries: made,
               source: sourceNumber,
               customer: to,

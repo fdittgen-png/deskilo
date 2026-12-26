@@ -63,6 +63,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   final String currency;
   final DateTime Function() _clock;
 
+  /// What a customer calls the articles of its lines (`DemoCustomerCodeStore.ofLines`); null while the codes are off.
+  Map<String, Object?>? Function(String customerId, List<StandaloneLine> lines)? customerCodes;
+
   /// Who is signed in, named by a cancellation as the server names the member who cancels; unset, it names nobody.
   DemoOrderActor? Function()? actor;
 
@@ -310,6 +313,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   /// The customers of the orders of [workspaceId], one for each order.
   Iterable<String> customersOf(String workspaceId) => _of(workspaceId).map((order) => order.subjectId);
 
+  /// Whom the order [id] of [workspaceId] is for; null for an order it does not hold.
+  String? customerOf(String workspaceId, String id) => _of(workspaceId).byId(id)?.subjectId;
+
   DemoTable<DemoOrderRow> _of(String workspaceId) =>
       _byWorkspace.putIfAbsent(workspaceId, () => DemoTable<DemoOrderRow>((o) => o.id));
 
@@ -377,7 +383,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..requestedOn = extras.requestedOn
       ..buyerReference = extras.buyerReference
       ..notes = extras.notes;
-    _freeze(rev);
+    // confirmed as the server confirms: with what the customer calls the articles
+    _freeze(rev..customerCodes = customerCodes?.call(subjectId, rev.lines));
     final o = DemoOrderRow('order-${_next++}', subjectId)
       ..revisions.add(rev)
       ..reference = _newReference(orderedOn)
@@ -487,6 +494,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       r.lines,
       _priced(_spaceOf(o), o, r, discount: CustomerOrderHeader(r.header).discountPercent),
     ),
+    customerCodes: customerCodes,
   );
 
   @override
@@ -698,7 +706,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     for (final earlier in o.revisions.where((r) => r.confirmed)) {
       earlier.superseded = true;
     }
-    _freeze(rev..confirmedAt = _clock());
+    _freeze(rev
+      ..confirmedAt = _clock()
+      ..customerCodes = customerCodes?.call(o.subjectId, rev.lines));
     // as the server: the ship days of lines the confirmed revision no longer has are gone
     demoDropRemovedShipDates(o, rev);
     o
@@ -986,7 +996,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   /// Seeds the order of the accepted quote [quoteId], taken and confirmed on [on].
   void seedConfirmedFromQuote(String workspaceId, String quoteId, {required DateTime on}) {
     final o = _makeFromQuote(workspaceId, quoteId, on);
-    _freeze(o.revisions.single);
+    _freeze(o.revisions.single..customerCodes = customerCodes?.call(o.subjectId, o.revisions.single.lines));
     o.status = OrderStatus.confirmed;
     _story.note(o.id, OrderEventKind.confirmed, revision: 1);
   }

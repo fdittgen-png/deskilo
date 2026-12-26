@@ -29,7 +29,7 @@ begin
     insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, vat_id, legal_id, role_permissions, feature_flags)
     values (pg_temp.u(n), 'Filing ' || n, 'FR', 'EUR', 'Europe/Paris', pg_temp.u(case n when 12 then 3 else 1 end),
             case n when 11 then 'FR40 303 265 045' else '' end, case n when 11 then '303 265 045 00014' else '' end,
-            '{"member": []}', '{"standaloneInvoicing": true, "invoicing": true, "purchases": true, "einvoiceCustomerDelivery": true}');
+            '{"member": []}', '{"standaloneInvoicing": true, "invoicing": true, "purchases": true, "einvoiceCustomerDelivery": true, "environmentPairs": true}');
   end loop;
   insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
     (pg_temp.u(21), pg_temp.u(11), pg_temp.u(1), true, true, 'active'),

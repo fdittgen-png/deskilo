@@ -6912,6 +6912,61 @@
   "@customerCapacitySaveError": {
     "description": "#1916 invoice clauses: customerCapacitySaveError"
   },
+  "customerCodeAdd": "Aggiungere un codice",
+  "customerCodeChange": "Modificare il codice cliente",
+  "customerCodeFieldCode": "Codice",
+  "customerCodeFieldInUse": "In uso",
+  "customerCodeFieldItem": "Articolo",
+  "customerCodeFieldKind": "Tipo di codice",
+  "customerCodeFieldPerUnit": "Un codice su ogni unità",
+  "customerCodeFieldPreferred": "Codice preferito",
+  "customerCodeFieldUnit": "Unità che porta il codice",
+  "customerCodeGone": "Questo codice non esiste più.",
+  "customerCodeInUseHelp": "Un codice non più usato non trova nulla e resta leggibile.",
+  "customerCodeKindReference": "Numero di articolo",
+  "customerCodeKindRfid": "Etichetta RFID",
+  "customerCodeKindUnknown": "Altro tipo",
+  "customerCodeMatchCustomer": "Codice di {customer}",
+  "customerCodeMatchCustomerUnnamed": "Codice di questo cliente",
+  "customerCodeMatchOwn": "Il nostro codice",
+  "customerCodeMatchTag": "Etichetta",
+  "customerCodeNew": "Nuovo codice cliente",
+  "customerCodeNotSaved": "Il codice non è stato salvato.",
+  "customerCodePerUnitHelp": "La consegna chiede allora un codice per ogni unità. Solo il codice preferito può chiederlo.",
+  "customerCodePerUnitMark": "un codice su ogni unità",
+  "customerCodePreferredHelp": "Gli ordini di questo cliente lo riportano accanto all’articolo.",
+  "customerCodePreferredMark": "preferito",
+  "customerCodeReasonCustomer": "Questo cliente è stato archiviato o rimosso e non riceve nuovi codici.",
+  "customerCodeReasonDuplicate": "Questo cliente ha già questo codice, forse tra quelli non più usati.",
+  "customerCodeReasonItem": "Questo articolo non è più uno dei Suoi articoli.",
+  "customerCodeReasonLength": "Un codice ha da 1 a 96 caratteri.",
+  "customerCodeReasonNeedsPreferred": "Solo il codice preferito può chiedere un codice su ogni unità. Attivi «Codice preferito» o disattivi questa opzione.",
+  "customerCodeReasonPreferredOther": "Un altro codice è già quello preferito per questo articolo e questa unità. Modifichi prima quello.",
+  "customerCodeReasonPreferredTwice": "{code} è già il codice preferito per questo articolo e questa unità. Modifichi prima quello.",
+  "customerCodeReasonRfid": "Un codice RFID ha solo le cifre da 0 a 9 e le lettere da A a F, al massimo 96.",
+  "customerCodeReasonUnit": "L’articolo non ha più questa unità.",
+  "customerCodeReasonVariant": "L’articolo non ha più questa variante.",
+  "customerCodeRequiredCode": "Inserisca il codice.",
+  "customerCodeRequiredCustomer": "Scelga il cliente.",
+  "customerCodeRequiredItem": "Scelga l’articolo.",
+  "customerCodeScanAlready": "{article} è già alla riga {line}. Nulla è stato modificato.",
+  "customerCodeScanCustomerFirst": "Scelga prima il cliente.",
+  "customerCodeScanFailed": "Non è stato possibile cercare il codice. Riprovi.",
+  "customerCodeScanField": "Scansioni o digiti un codice",
+  "customerCodeScanNotSold": "{article} non è in vendita.",
+  "customerCodeScanTaken": "{article} · {match}",
+  "customerCodeScanTwo": "{code} indica più di un articolo. Scelga quale:",
+  "customerCodeScanUnknown": "{code} non è un codice Suo né di questo cliente.",
+  "customerCodeSearch": "Cercare per nome o per codice del cliente",
+  "customerCodeSearchNone": "Nessun articolo trovato.",
+  "customerCodeStale": "Qualcuno ha modificato questo codice nel frattempo. Chiuda questo modulo e riapra il codice.",
+  "customerCodesDenied": "Lei non ha questo diritto sui codici dei clienti.",
+  "customerCodesNoneInUse": "Nessun codice è in uso.",
+  "customerCodesOfItemNone": "Nessun cliente ha ancora un codice proprio per questo articolo.",
+  "customerCodesOfItemTitle": "Codici dei clienti",
+  "customerCodesOff": "I codici dei clienti sono disattivati in questa attività.",
+  "customerCodesOwnNone": "Questo cliente non ha ancora codici propri per i Suoi articoli.",
+  "customerCodesOwnTitle": "Codici propri",
   "customerContactEditTitle": "Modifica il contatto",
   "customerContactEmailInvalid": "Inserisci un indirizzo e-mail o lascia il campo vuoto.",
   "customerContactEraseAsk": "Cancellare {name}? Nome, e-mail e telefono vengono rimossi da questo cliente. Un ordine che lo nominava conserva la propria copia.",
@@ -12474,6 +12529,10 @@
   "@goodsDeliverChange": {
     "description": "Button in the delivery sheet that opens the day and the place of the delivery"
   },
+  "goodsDeliverChangeDay": "Cambia giorno",
+  "@goodsDeliverChangeDay": {
+    "description": "Button in the delivery sheet that opens the day of the delivery, where the goods lie in one place"
+  },
   "goodsDeliverDayField": "Consegnato il",
   "@goodsDeliverDayField": {
     "description": "Date field of the delivery sheet: the day the goods left"
@@ -12575,6 +12634,7 @@
       }
     }
   },
+  "goodsDeliverOwnGoodsHeading": "I nostri lotti e pezzi",
   "goodsDeliverPickAt": "{line}: {why}",
   "@goodsDeliverPickAt": {
     "description": "Refusal of a delivery that names the line and what is wrong with it",
@@ -12756,6 +12816,19 @@
   },
   "goodsDeliverToday": "Oggi",
   "goodsDeliverTodayFrom": "Oggi · da {place}",
+  "goodsDeliverUnitCodeEmpty": "Il codice {place} è vuoto.",
+  "goodsDeliverUnitCodeLong": "Il codice {place} supera i {max} caratteri.",
+  "goodsDeliverUnitCodeTakeOut": "Togliere {code}",
+  "goodsDeliverUnitCodeTwice": "{code} è già in questa consegna: ogni unità porta un codice proprio.",
+  "goodsDeliverUnitCodes": "Codice di ogni unità",
+  "goodsDeliverUnitCodesHeading": "Il codice del cliente per ogni unità",
+  "goodsDeliverUnitCodesHint": "Il tasto Invio prende un codice. Un elenco incollato ne dà diversi.",
+  "goodsDeliverUnitCodesMissing": "{count, plural, one{Manca 1 codice: ogni unità porta il proprio.} other{Mancano {count} codici: ogni unità porta il proprio.}}",
+  "goodsDeliverUnitCodesNotAsked": "Il cliente non vuole più codici su queste unità. Consegni di nuovo senza.",
+  "goodsDeliverUnitCodesOf": "{named} di {needed}",
+  "goodsDeliverUnitCodesPart": "Una parte di unità non porta alcun codice. Inserisca una quantità di unità intere.",
+  "goodsDeliverUnitCodesTooMany": "{count, plural, one{1 codice di troppo. Ne tolga uno o aumenti la quantità.} other{{count} codici di troppo. Li tolga o aumenti la quantità.}}",
+  "goodsDeliverUnitCodesUnread": "Non è stato possibile leggere i codici. Li inserisca di nuovo.",
   "goodsDeliverWhichLine": "{code} va bene per più righe. Per quale?",
   "@goodsDeliverWhichLine": {
     "description": "Asked when a scanned code fits several lines of the delivery",
@@ -12852,6 +12925,9 @@
   "@goodsToDeliverTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsUnitCodesCopy": "Copia tutto",
+  "goodsUnitCodesCount": "{count, plural, one{1 codice} other{{count} codici}}",
+  "goodsUnitCodesTitle": "Codici delle unità",
   "groupAnnounceOnly": "Solo gli admin possono scrivere",
   "@groupAnnounceOnly": {
     "description": "workspace groups: rename, description, admins, info"
@@ -20381,6 +20457,7 @@
   "@orderLineDateSetByOrder": {
     "description": "#5077 a line's date field of a sales order while the order's own date is set: the line takes the order's date and is locked; this says why"
   },
+  "orderLineYourArticle": "Suo articolo: {code}",
   "orderMoreAbout": "Altro su questo ordine",
   "orderNoCustomers": "Aggiunga prima un cliente fatturato: un ordine si prende da uno di loro.",
   "orderNoInvoiceYet": "Un ordine confermato non è una fattura: nulla è dovuto né registrato finché non viene fatturato.",
@@ -22469,6 +22546,7 @@
   "projectScheduleTitle": "Pianificazione",
   "projectsAddKind": "+ {kind}",
   "projectsAddToTeam": "Aggiungi al team",
+  "projectsAllDocuments": "{count, plural, one{Tutti i documenti ({count})} other{Tutti i documenti ({count})}}",
   "projectsAllWork": "Tutto il lavoro",
   "projectsAlsoChanged": "Nel frattempo qualcun altro ha modificato: {fields}. Non è stato salvato nulla; ciò che Lei ha inserito è ancora qui.",
   "projectsAmount": "{decimals, plural, =0{Inserisca un importo intero positivo} one{Inserisca un importo positivo con al massimo 1 decimale} other{Inserisca un importo positivo con al massimo {decimals} decimali}}",
@@ -22517,6 +22595,7 @@
   "projectsCreateDraft": "Creare la bozza",
   "projectsCustomersLoading": "Caricamento dei clienti…",
   "projectsDayOutside": "Questo giorno è fuori dalle date del progetto",
+  "projectsDocumentsRest": "{count, plural, one{1 documento meno recente non è elencato qui} other{{count} documenti meno recenti non sono elencati qui}}",
   "projectsDoneOn": "fatto il {day}",
   "projectsDraftUnavailable": "Questa bozza non si può più aprire. La cerchi tra le Sue fatture.",
   "projectsEditProject": "Modificare il progetto",
@@ -22555,6 +22634,7 @@
   "projectsHours": "{hours} h",
   "projectsHoursMinutes": "{hours} h {minutes} min",
   "projectsHoursPositive": "Inserisca più di 0 ore oppure lasci vuoto il campo.",
+  "projectsInOtherCurrency": "{count, plural, one{1 documento in un’altra valuta non è compreso in queste cifre} other{{count} documenti in un’altra valuta non sono compresi in queste cifre}}",
   "projectsInvoice": "Fatturare tempo e vendite",
   "projectsKindEvent": "Evento",
   "projectsKindProject": "Progetto",
@@ -22583,6 +22663,7 @@
   "projectsOnVoidInvoice": "{count, plural, one{1 voce è su una fattura annullata o interamente stornata} other{{count} voci sono su una fattura annullata o interamente stornata}}",
   "projectsOpenEnd": "{starts}, senza data di fine",
   "projectsOpenWork": "{ready, plural, =0{} one{1 voce è ancora da fatturare. } other{{ready} voci sono ancora da fatturare. }}{inReview, plural, =0{} one{1 voce è su una bozza o in verifica. } other{{inReview} voci sono su una bozza o in verifica. }}Fatturi questo lavoro o lo segni come non fatturabile, poi chiuda il progetto.",
+  "projectsOrdersInvoiced": "ordinato, {amount} fatturato",
   "projectsOwnWork": "Lavoro proprio",
   "projectsPerUnit": "Il prezzo e il costo valgono per una unità.",
   "projectsPeriod": "{starts} – {ends}",
@@ -22599,6 +22680,7 @@
   "projectsRunsUntil": "In corso fino al {day}",
   "projectsSalesInvoiced": "Fatturato, non pagato",
   "projectsSalesOnDraft": "In una bozza",
+  "projectsSalesOrdersInvoiced": "Ordini clienti, fatturato",
   "projectsSalesPlanned": "Previsto per dopo",
   "projectsScheduleEvent": "Nuovo evento",
   "projectsShowOnCalendar": "Mostrare nel calendario (facoltativo)",
@@ -22924,6 +23006,8 @@
     }
   },
   "purchaseOrderPrint": "Stampa",
+  "purchaseOrderProjectClosed": "Questo progetto è chiuso. L'ordine lo mantiene finché Lei non ne sceglie un altro.",
+  "purchaseOrderProjectHidden": "Questo ordine è per un progetto che Lei non può aprire.",
   "purchaseOrderQuantityDecimals": "Al massimo sei decimali",
   "purchaseOrderQuantityInUnit": "{quantity} {unit}",
   "purchaseOrderReceive": "Registra una consegna",
@@ -27303,6 +27387,7 @@
   "salesAtOnceOrderMissing": "L'ordine non è stato creato. {why}",
   "salesAtOncePieces": "Alcuni articoli sono gestiti pezzo per pezzo: indichi i pezzi che escono.",
   "salesAtOnceRest": "Una parte degli articoli è ancora da consegnare.",
+  "salesAtOnceUnitCodes": "Il cliente vuole un codice su ogni unità: inserisca i codici nella consegna.",
   "salesAtOnceWithVat": "{amount} IVA incl.",
   "salesContributionDelivered": "Consegnato: {quantity} a {each} = {total}",
   "salesContributionGaps": "{count, plural, one{Incompleto: manca un costo o un prezzo in {count} riga.} other{Incompleto: manca un costo o un prezzo in {count} righe.}}",
@@ -27546,7 +27631,7 @@
   "searchWordsFunctionCounterReceipts": "negozio, vendere, registratore di cassa",
   "searchWordsFunctionCounterTillSessions": "chiudere la cassa, contare la cassa, fine giornata",
   "searchWordsFunctionCustomRoles": "diritti, chi può",
-  "searchWordsFunctionCustomerItemCodes": "codice articolo del cliente, riferimento cliente, codice a barre del cliente",
+  "searchWordsFunctionCustomerItemCodes": "codice articolo del cliente, riferimento cliente, codice a barre del cliente, codice del cliente su ogni unità, etichette per il cliente",
   "searchWordsFunctionCustomerQuotes": "stima, proposta",
   "searchWordsFunctionDataTakeOn": "importare, importazione, csv, excel, foglio di calcolo, passaggio, migrazione, cambiare programma",
   "@searchWordsFunctionDataTakeOn": {
@@ -33345,7 +33430,7 @@
   "@stockReasonUnitDuplicate": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
-  "stockReasonUnitInUse": "Un articolo del fornitore nomina questa unità: modificare prima quell’articolo.",
+  "stockReasonUnitInUse": "Un articolo del fornitore o un codice di un cliente nomina questa unità: lo modifichi prima.",
   "@stockReasonUnitInUse": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
@@ -37221,6 +37306,8 @@
   "@unitConversionsTitle": {
     "description": "#4479 Settings > Units of measure: the general conversions"
   },
+  "unitLabelsAsText": "{count, plural, one{1 codice non entra in alcun codice a barre su questa etichetta e viene stampato come testo: {codes}} other{{count} codici non entrano in alcun codice a barre su questa etichetta e vengono stampati come testo: {codes}}}",
+  "unitLabelsSent": "{count, plural, one{1 etichetta inviata alla stampante.} other{{count} etichette inviate alla stampante.}}",
   "unknownWireInvoiceKind": "Un tipo che questa versione dell'app non conosce",
   "unknownWireKindFeatures": "Questo tipo imposta anche {count, plural, one{una funzione} other{{count} funzioni}} che questa versione dell'app non conosce. Aggiorni l'app per sceglierlo.",
   "unknownWireReadOnly": "Questa versione dell'app non sa che cosa sia questo record: si può leggere, non modificare. Aggiorni l'app per lavorarci.",

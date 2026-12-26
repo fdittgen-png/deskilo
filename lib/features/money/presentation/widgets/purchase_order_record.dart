@@ -42,6 +42,7 @@ import '../purchase_order_print.dart';
 import '../screens/money_view_data.dart';
 import 'linked_business_write.dart';
 import 'purchase_labels.dart';
+import 'purchase_order_project.dart';
 import 'purchase_order_receipt_actions.dart';
 import 'purchase_order_send_actions.dart';
 import 'purchase_order_sheet.dart';
@@ -50,13 +51,8 @@ import 'remember_agreed_articles.dart';
 /// The words of an order's [state]; a state this app does not know is
 /// shown as the server's [wire] text (#3730).
 String _stateLabel(AppLocalizations l10n, AppFormat format, PurchaseOrder order) => switch (order.state) {
-  PurchaseOrderState.unknown => l10n.unknownWireValue(order.stateWire),
-  PurchaseOrderState.draft => l10n.purchasesStateDraft,
-  PurchaseOrderState.sent => l10n.purchaseOrderStateSent,
-  PurchaseOrderState.partlyReceived => l10n.purchaseOrderStatePartlyReceived,
-  PurchaseOrderState.received => l10n.purchaseOrderStateReceived,
-  PurchaseOrderState.cancelled => l10n.purchaseOrderStateCancelled,
   PurchaseOrderState.closed => purchaseRestClosedText(l10n, format, order.receivedCount),
+  final state => purchaseOrderStateLabel(l10n, state, wire: order.stateWire),
 };
 
 /// The tone of an order's [state]: the invoice's tone for the same meaning
@@ -327,6 +323,7 @@ class PurchaseOrderDetails extends ConsumerWidget {
             l10n.labelWithValue(l10n.purchaseOrderNote, order.note.trim()),
             key: ValueKey('purchase-order-note-${order.reference}'),
           ),
+        PurchaseOrderProjectLine(order: order, workspaceId: workspaceId),
         if (order.state == PurchaseOrderState.closed)
           Text(l10n.orderRestClosedBecause(order.closeReason), key: ValueKey('purchase-order-closed-${order.reference}')),
         const FormGap.small(),

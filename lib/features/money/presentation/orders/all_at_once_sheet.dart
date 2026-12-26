@@ -86,6 +86,7 @@ String atOnceSaid(BuildContext context, AtOnceStopped stopped) {
     AtOnceStep.invoice => l10n.salesAtOnceInvoiceMissing(why),
   }.trim();
   final why = switch (stopped) {
+    AtOnceNamesPieces(unitCodes: true) => l10n.salesAtOnceUnitCodes,
     AtOnceNamesPieces() => l10n.salesAtOncePieces,
     AtOnceStopped(rest: true) => l10n.salesAtOnceRest,
     AtOnceStopped(later: true) => l10n.salesAtOnceLater,

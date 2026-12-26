@@ -17960,6 +17960,276 @@
   "@customerCapacitySaveError": {
     "description": "#1916 invoice clauses: customerCapacitySaveError"
   },
+  "customerCodeAdd": "Add a code",
+  "@customerCodeAdd": {
+    "description": "button that opens the form of a new customer's code"
+  },
+  "customerCodeChange": "Change customer code",
+  "@customerCodeChange": {
+    "description": "title of the form of a customer's code that exists"
+  },
+  "customerCodeFieldCode": "Code",
+  "@customerCodeFieldCode": {
+    "description": "field of a customer's code: the code itself"
+  },
+  "customerCodeFieldInUse": "In use",
+  "@customerCodeFieldInUse": {
+    "description": "switch of a customer's code: off when it is no longer used"
+  },
+  "customerCodeFieldItem": "Article",
+  "@customerCodeFieldItem": {
+    "description": "field of a customer's code: our article it stands for"
+  },
+  "customerCodeFieldKind": "Kind of code",
+  "@customerCodeFieldKind": {
+    "description": "field of a customer's code: barcode, RFID tag or article number"
+  },
+  "customerCodeFieldPerUnit": "A code on each unit",
+  "@customerCodeFieldPerUnit": {
+    "description": "switch in the form of a customer's code: every unit delivered bears a code of the customer"
+  },
+  "customerCodeFieldPreferred": "Preferred code",
+  "@customerCodeFieldPreferred": {
+    "description": "switch of a customer's code: documents name this one"
+  },
+  "customerCodeFieldUnit": "Unit the code is on",
+  "@customerCodeFieldUnit": {
+    "description": "field of a customer's code: the unit of the article (piece, box) it stands for"
+  },
+  "customerCodeGone": "This code no longer exists.",
+  "@customerCodeGone": {
+    "description": "refusal of a save: the code is gone"
+  },
+  "customerCodeInUseHelp": "A code no longer used finds nothing and stays readable.",
+  "@customerCodeInUseHelp": {
+    "description": "what the switch In use decides"
+  },
+  "customerCodeKindReference": "Article number",
+  "@customerCodeKindReference": {
+    "description": "a kind of customer's code: a number that is typed or read out"
+  },
+  "customerCodeKindRfid": "RFID tag",
+  "@customerCodeKindRfid": {
+    "description": "a kind of customer's code"
+  },
+  "customerCodeKindUnknown": "Another kind",
+  "@customerCodeKindUnknown": {
+    "description": "a kind of customer's code this version of the app does not know"
+  },
+  "customerCodeMatchCustomer": "Code of {customer}",
+  "@customerCodeMatchCustomer": {
+    "description": "what matched a scanned code: a code of the customer",
+    "placeholders": {
+      "customer": {
+        "type": "String",
+        "example": "Atelier Lumi"
+      }
+    }
+  },
+  "customerCodeMatchCustomerUnnamed": "Code of this customer",
+  "@customerCodeMatchCustomerUnnamed": {
+    "description": "what matched a scanned code when the customer's name is not known"
+  },
+  "customerCodeMatchOwn": "Our own code",
+  "@customerCodeMatchOwn": {
+    "description": "what matched a scanned code"
+  },
+  "customerCodeMatchTag": "Tag",
+  "@customerCodeMatchTag": {
+    "description": "what matched a scanned code: a radio tag"
+  },
+  "customerCodeNew": "New customer code",
+  "@customerCodeNew": {
+    "description": "title of the form of a new customer's code"
+  },
+  "customerCodeNotSaved": "The code was not saved.",
+  "@customerCodeNotSaved": {
+    "description": "a save of a customer's code failed for no known reason"
+  },
+  "customerCodePerUnitHelp": "The delivery then asks for one code for each unit. Only the preferred code can ask for it.",
+  "@customerCodePerUnitHelp": {
+    "description": "what the switch A code on each unit decides"
+  },
+  "customerCodePerUnitMark": "a code on each unit",
+  "@customerCodePerUnitMark": {
+    "description": "after a customer's code on its card: a delivery asks for a code on each unit"
+  },
+  "customerCodePreferredHelp": "Orders for this customer name it beside the article.",
+  "@customerCodePreferredHelp": {
+    "description": "what the switch Preferred code decides"
+  },
+  "customerCodePreferredMark": "preferred",
+  "@customerCodePreferredMark": {
+    "description": "mark in the line of a customer's code that documents name"
+  },
+  "customerCodeReasonCustomer": "This customer was archived or removed and gets no new code.",
+  "@customerCodeReasonCustomer": {
+    "description": "refusal at the customer field of a customer's code"
+  },
+  "customerCodeReasonDuplicate": "This customer has this code already, perhaps as one no longer used.",
+  "@customerCodeReasonDuplicate": {
+    "description": "refusal at the code field: the customer has the same code"
+  },
+  "customerCodeReasonItem": "This article is no longer one of your articles.",
+  "@customerCodeReasonItem": {
+    "description": "refusal at the article field of a customer's code"
+  },
+  "customerCodeReasonLength": "A code has 1 to 96 characters.",
+  "@customerCodeReasonLength": {
+    "description": "refusal at the code field: empty or too long"
+  },
+  "customerCodeReasonNeedsPreferred": "Only the preferred code can ask for a code on each unit. Switch “Preferred code” on, or switch this off.",
+  "@customerCodeReasonNeedsPreferred": {
+    "description": "refusal at the switch A code on each unit while the code is not the preferred one; names the switch Preferred code"
+  },
+  "customerCodeReasonPreferredOther": "Another code is already the preferred one for this article and unit. Change that one first.",
+  "@customerCodeReasonPreferredOther": {
+    "description": "refusal at the switch Preferred code when the other code could not be read"
+  },
+  "customerCodeReasonPreferredTwice": "{code} is already the preferred code for this article and unit. Change that one first.",
+  "@customerCodeReasonPreferredTwice": {
+    "description": "refusal at the switch Preferred code, naming the code that is preferred",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "LUMI-MUG"
+      }
+    }
+  },
+  "customerCodeReasonRfid": "An RFID code has only the digits 0 to 9 and the letters A to F, 96 at most.",
+  "@customerCodeReasonRfid": {
+    "description": "refusal at the code field: no RFID code"
+  },
+  "customerCodeReasonUnit": "The article has no such unit any more.",
+  "@customerCodeReasonUnit": {
+    "description": "refusal at the unit field of a customer's code"
+  },
+  "customerCodeReasonVariant": "The article no longer has this variant.",
+  "@customerCodeReasonVariant": {
+    "description": "refusal at the variant field of a customer's code"
+  },
+  "customerCodeRequiredCode": "Enter the code.",
+  "@customerCodeRequiredCode": {
+    "description": "refusal at the empty code field of a customer's code"
+  },
+  "customerCodeRequiredCustomer": "Choose the customer.",
+  "@customerCodeRequiredCustomer": {
+    "description": "refusal at the customer field of a customer's code"
+  },
+  "customerCodeRequiredItem": "Choose the article.",
+  "@customerCodeRequiredItem": {
+    "description": "refusal at the article field of a customer's code"
+  },
+  "customerCodeScanAlready": "{article} is already on line {line}. Nothing was changed.",
+  "@customerCodeScanAlready": {
+    "description": "said after a code of an article the document has already",
+    "placeholders": {
+      "article": {
+        "type": "String",
+        "example": "Mugs"
+      },
+      "line": {
+        "type": "String",
+        "example": "20"
+      }
+    }
+  },
+  "customerCodeScanCustomerFirst": "Choose the customer first.",
+  "@customerCodeScanCustomerFirst": {
+    "description": "said at the field for codes while the document has no customer"
+  },
+  "customerCodeScanFailed": "The code could not be looked up. Try again.",
+  "@customerCodeScanFailed": {
+    "description": "said when the question about a code failed"
+  },
+  "customerCodeScanField": "Scan or type a code",
+  "@customerCodeScanField": {
+    "description": "field above the lines of a quote or an order"
+  },
+  "customerCodeScanNotSold": "{article} is not on sale.",
+  "@customerCodeScanNotSold": {
+    "description": "said when a code means an article that no line can sell",
+    "placeholders": {
+      "article": {
+        "type": "String",
+        "example": "Mugs"
+      }
+    }
+  },
+  "customerCodeScanTaken": "{article} · {match}",
+  "@customerCodeScanTaken": {
+    "description": "said after a code put an article on the document: the article and what matched",
+    "placeholders": {
+      "article": {
+        "type": "String",
+        "example": "Mugs"
+      },
+      "match": {
+        "type": "String",
+        "example": "Tag"
+      }
+    }
+  },
+  "customerCodeScanTwo": "{code} stands for more than one article. Choose which:",
+  "@customerCodeScanTwo": {
+    "description": "said over the articles a code fits, each a button",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "LUMI-GIFT"
+      }
+    }
+  },
+  "customerCodeScanUnknown": "{code} is neither one of your codes nor one of this customer's.",
+  "@customerCodeScanUnknown": {
+    "description": "said at the field when a code means nothing",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "X-1"
+      }
+    }
+  },
+  "customerCodeSearch": "Search by name or by the customer's code",
+  "@customerCodeSearch": {
+    "description": "search field over the articles a line can sell"
+  },
+  "customerCodeSearchNone": "No article found.",
+  "@customerCodeSearchNone": {
+    "description": "said when the search finds no article"
+  },
+  "customerCodeStale": "Somebody changed this code in the meantime. Close this form and open the code again.",
+  "@customerCodeStale": {
+    "description": "refusal of a save: the code changed since it was read"
+  },
+  "customerCodesDenied": "You do not have the right to do this with customers' codes.",
+  "@customerCodesDenied": {
+    "description": "refusal: the person lacks the right"
+  },
+  "customerCodesNoneInUse": "No code is in use.",
+  "@customerCodesNoneInUse": {
+    "description": "said over the codes no longer used when there are only those"
+  },
+  "customerCodesOfItemNone": "No customer has a code of its own for this article yet.",
+  "@customerCodesOfItemNone": {
+    "description": "said on an article's card while no customer's code is kept"
+  },
+  "customerCodesOfItemTitle": "Customers' codes",
+  "@customerCodesOfItemTitle": {
+    "description": "heading of the card on an article that lists what customers call it"
+  },
+  "customerCodesOff": "Customers' own codes are switched off in this business.",
+  "@customerCodesOff": {
+    "description": "refusal: the function was switched off"
+  },
+  "customerCodesOwnNone": "This customer has no codes of its own for your articles yet.",
+  "@customerCodesOwnNone": {
+    "description": "said in a customer's record while none of its codes is kept"
+  },
+  "customerCodesOwnTitle": "Own codes",
+  "@customerCodesOwnTitle": {
+    "description": "heading in a customer's record over the codes the customer has for our articles"
+  },
   "customerContactEditTitle": "Edit the contact",
   "@customerContactEditTitle": {
     "description": "the title of the sheet that changes a contact of a customer"
@@ -30808,6 +31078,10 @@
   "@goodsDeliverChange": {
     "description": "Button in the delivery sheet that opens the day and the place of the delivery"
   },
+  "goodsDeliverChangeDay": "Change day",
+  "@goodsDeliverChangeDay": {
+    "description": "Button in the delivery sheet that opens the day of the delivery, where the goods lie in one place"
+  },
   "goodsDeliverDayField": "Delivered on",
   "@goodsDeliverDayField": {
     "description": "Date field of the delivery sheet: the day the goods left"
@@ -30911,6 +31185,10 @@
         "type": "String"
       }
     }
+  },
+  "goodsDeliverOwnGoodsHeading": "Our own lots and pieces",
+  "@goodsDeliverOwnGoodsHeading": {
+    "description": "heading above the scan field for our own lots and pieces, when a line also asks for the customer's codes"
   },
   "goodsDeliverPickAt": "{line}: {why}",
   "@goodsDeliverPickAt": {
@@ -31113,6 +31391,99 @@
       }
     }
   },
+  "goodsDeliverUnitCodeEmpty": "Code {place} is empty.",
+  "@goodsDeliverUnitCodeEmpty": {
+    "description": "a code is blank; place is its number in the list",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverUnitCodeLong": "Code {place} is longer than {max} characters.",
+  "@goodsDeliverUnitCodeLong": {
+    "description": "a code is longer than may be; place is its number in the list",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverUnitCodeTakeOut": "Take out {code}",
+  "@goodsDeliverUnitCodeTakeOut": {
+    "description": "takes an entered code out again",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverUnitCodeTwice": "{code} is already on this delivery: each unit bears a code of its own.",
+  "@goodsDeliverUnitCodeTwice": {
+    "description": "a code is entered a second time in one delivery",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverUnitCodes": "Code of each unit",
+  "@goodsDeliverUnitCodes": {
+    "description": "the field of the delivery sheet that reads the customer's own code of each unit"
+  },
+  "goodsDeliverUnitCodesHeading": "The customer’s code of each unit",
+  "@goodsDeliverUnitCodesHeading": {
+    "description": "heading above the field for the customer's codes, on a line that also names our own pieces"
+  },
+  "goodsDeliverUnitCodesHint": "Enter takes a code. A pasted list is taken as several.",
+  "@goodsDeliverUnitCodesHint": {
+    "description": "under the field for the customer's codes"
+  },
+  "goodsDeliverUnitCodesMissing": "{count, plural, one{1 code is missing: each unit bears its own.} other{{count} codes are missing: each unit bears its own.}}",
+  "@goodsDeliverUnitCodesMissing": {
+    "description": "fewer codes are entered than units leave",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goodsDeliverUnitCodesNotAsked": "The customer no longer wants codes on these units. Deliver again without them.",
+  "@goodsDeliverUnitCodesNotAsked": {
+    "description": "the server refuses codes on a line whose customer no longer wants any"
+  },
+  "goodsDeliverUnitCodesOf": "{named} of {needed}",
+  "@goodsDeliverUnitCodesOf": {
+    "description": "how many of the codes a line needs are entered",
+    "placeholders": {
+      "named": {
+        "type": "String"
+      },
+      "needed": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverUnitCodesPart": "A part of a unit bears no code. Enter a quantity of whole units.",
+  "@goodsDeliverUnitCodesPart": {
+    "description": "the quantity ends within a unit, on a line whose units bear a code each"
+  },
+  "goodsDeliverUnitCodesTooMany": "{count, plural, one{1 code too many. Take one out or raise the quantity.} other{{count} codes too many. Take them out or raise the quantity.}}",
+  "@goodsDeliverUnitCodesTooMany": {
+    "description": "more codes are entered than units leave",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goodsDeliverUnitCodesUnread": "The codes could not be read. Enter them again.",
+  "@goodsDeliverUnitCodesUnread": {
+    "description": "the server could not read the list of codes"
+  },
   "goodsDeliverWhichLine": "{code} fits several lines. Which one is it for?",
   "@goodsDeliverWhichLine": {
     "description": "Asked when a scanned code fits several lines of the delivery",
@@ -31263,6 +31634,23 @@
   "goodsToDeliverTitle": "To deliver",
   "@goodsToDeliverTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsUnitCodesCopy": "Copy all",
+  "@goodsUnitCodesCopy": {
+    "description": "copies all codes of the window together"
+  },
+  "goodsUnitCodesCount": "{count, plural, one{1 code} other{{count} codes}}",
+  "@goodsUnitCodesCount": {
+    "description": "how many of the customer's codes a delivered line bears",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goodsUnitCodesTitle": "Codes of the units",
+  "@goodsUnitCodesTitle": {
+    "description": "title of the window with the customer's codes of one delivered line"
   },
   "groupAnnounceOnly": "Only admins can post",
   "@groupAnnounceOnly": {
@@ -49711,6 +50099,16 @@
   "@orderLineDateSetByOrder": {
     "description": "#5077 a line's date field of a sales order while the order's own date is set: the line takes the order's date and is locked; this says why"
   },
+  "orderLineYourArticle": "Your article: {code}",
+  "@orderLineYourArticle": {
+    "description": "under a line of an order, on its printed confirmation and on the delivery note, said to the customer: the customer's own code for the article",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "LUMI-MUG"
+      }
+    }
+  },
   "orderMoreAbout": "More about this order",
   "@orderMoreAbout": {
     "description": "the heading over what an order says beside its first card: currency, payment method, discount, delivery, contact"
@@ -55848,6 +56246,15 @@
   "@projectsAddToTeam": {
     "description": "Button that adds a partner to a project."
   },
+  "projectsAllDocuments": "{count, plural, one{All documents ({count})} other{All documents ({count})}}",
+  "@projectsAllDocuments": {
+    "description": "Under the newest documents of a project: shows all of them; count is how many there are.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "projectsAllWork": "All work",
   "@projectsAllWork": {
     "description": "Under the timeline of a project: opens its whole work."
@@ -56154,6 +56561,15 @@
   "@projectsDayOutside": {
     "description": "Shown under the day of a new entry that lies before the start or after the end of its project."
   },
+  "projectsDocumentsRest": "{count, plural, one{1 older document is not listed here} other{{count} older documents are not listed here}}",
+  "@projectsDocumentsRest": {
+    "description": "Under the full list of a project's documents: the oldest ones that the list leaves out.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "projectsDoneOn": "done on {day}",
   "@projectsDoneOn": {
     "description": "In the line of an event of a project that was done; the day arrives formatted.",
@@ -56372,6 +56788,15 @@
   "@projectsHoursPositive": {
     "description": "Under the field \"Planned hours\" of a project when 0 was typed."
   },
+  "projectsInOtherCurrency": "{count, plural, one{1 document in another currency is not in these figures} other{{count} documents in another currency are not in these figures}}",
+  "@projectsInOtherCurrency": {
+    "description": "Under the figures of a project: documents that stand in none of them because no exchange rate is known.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "projectsInvoice": "Invoice time and sales",
   "@projectsInvoice": {
     "description": "Button of a project that puts its open recorded time and sales into one invoice draft and opens it."
@@ -56542,6 +56967,16 @@
       }
     }
   },
+  "projectsOrdersInvoiced": "ordered, {amount} invoiced",
+  "@projectsOrdersInvoiced": {
+    "description": "Under what the customers of a project ordered, before VAT: that it is ordered, and how much of it stands on invoices; amount arrives formatted, with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€4,000.00"
+      }
+    }
+  },
   "projectsOwnWork": "Own work",
   "@projectsOwnWork": {
     "description": "Choice of the supplier picker meaning no supplier: the person's own work."
@@ -56626,6 +57061,10 @@
   "projectsSalesOnDraft": "On a draft",
   "@projectsSalesOnDraft": {
     "description": "Sales of a project on an invoice draft."
+  },
+  "projectsSalesOrdersInvoiced": "Sales orders, invoiced",
+  "@projectsSalesOrdersInvoiced": {
+    "description": "Among the amounts of a project: what of its sales orders stands on invoices, paid or not."
   },
   "projectsSalesPlanned": "Planned for later",
   "@projectsSalesPlanned": {
@@ -57664,6 +58103,14 @@
   "purchaseOrderPrint": "Print",
   "@purchaseOrderPrint": {
     "description": "#3307 purchase orders"
+  },
+  "purchaseOrderProjectClosed": "This project is closed. The order keeps it until you choose another one.",
+  "@purchaseOrderProjectClosed": {
+    "description": "Under the project of a purchase order when that project was closed since."
+  },
+  "purchaseOrderProjectHidden": "This order is for a project you cannot open.",
+  "@purchaseOrderProjectHidden": {
+    "description": "On the page of a purchase order whose project the person may not read, instead of its link."
   },
   "purchaseOrderQuantityDecimals": "At most six decimals",
   "@purchaseOrderQuantityDecimals": {
@@ -66430,6 +66877,10 @@
   "@salesAtOnceRest": {
     "description": "Why the one press stopped after a delivery entered by hand: part of the goods was left out of it"
   },
+  "salesAtOnceUnitCodes": "The customer wants a code on each unit: enter the codes on the delivery.",
+  "@salesAtOnceUnitCodes": {
+    "description": "the one press stops before a delivery whose units bear a code of the customer each"
+  },
   "salesAtOnceWithVat": "{amount} incl. VAT",
   "@salesAtOnceWithVat": {
     "description": "an invoice total that holds VAT; the amount arrives formatted with its currency",
@@ -67240,7 +67691,7 @@
   "@searchWordsFunctionCustomRoles": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Roles this space defines\"; words a person would type, not a translation"
   },
-  "searchWordsFunctionCustomerItemCodes": "customer part number, customer sku, article number, their barcode, cross reference",
+  "searchWordsFunctionCustomerItemCodes": "customer part number, customer sku, article number, their barcode, cross reference, their own serial numbers on every unit, unit labels for a customer",
   "@searchWordsFunctionCustomerItemCodes": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Customers' own codes\"; words a person would type, not a translation"
   },
@@ -82013,7 +82464,7 @@
   "@stockReasonUnitDuplicate": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
-  "stockReasonUnitInUse": "A supplier article names this unit: change that article first.",
+  "stockReasonUnitInUse": "A supplier article or a customer's code names this unit: change that one first.",
   "@stockReasonUnitInUse": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
@@ -92310,6 +92761,27 @@
   "unitConversionsTitle": "Conversions",
   "@unitConversionsTitle": {
     "description": "#4479 Settings > Units of measure: the general conversions"
+  },
+  "unitLabelsAsText": "{count, plural, one{1 code fits no barcode on this label and is printed as text: {codes}} other{{count} codes fit no barcode on this label and are printed as text: {codes}}}",
+  "@unitLabelsAsText": {
+    "description": "before printing: codes that fit no barcode on the chosen label size",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "codes": {
+        "type": "String"
+      }
+    }
+  },
+  "unitLabelsSent": "{count, plural, one{1 label sent to the printer.} other{{count} labels sent to the printer.}}",
+  "@unitLabelsSent": {
+    "description": "the labels of a delivery's units went to the till printer",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "unknownWireInvoiceKind": "A kind this version of the app does not know",
   "@unknownWireInvoiceKind": {

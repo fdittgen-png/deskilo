@@ -5,9 +5,11 @@ import '../../money/domain/customer_order.dart';
 import '../../money/providers/customer_order_providers.dart';
 import '../../workspace/providers/operation_context_providers.dart';
 import '../application/project_actions.dart';
+import '../application/project_refusal.dart' show projectDocumentsClosed;
 import '../data/project_command.dart';
 import '../data/project_repository.dart';
 import '../domain/project.dart';
+import '../domain/project_document.dart';
 import '../domain/project_overview.dart';
 
 export '../data/project_command.dart' show ProjectCommand, ProjectRow;
@@ -39,6 +41,18 @@ final projectOverviewProvider = FutureProvider.autoDispose.family<ProjectOvervie
   (ref, key) => ref.watch(_projectRepositoryProvider).overview(key.workspaceId, key.project),
   name: 'projectOverviewProvider',
 );
+
+/// The documents of one project: a read of its own, so that it can fail and be asked for again beside the figures. None for
+/// a person who may not see them and on a server that does not know them, which is no fault to speak of.
+final projectDocumentsProvider = FutureProvider.autoDispose
+    .family<ProjectDocuments, ({String workspaceId, String project})>((ref, key) async {
+      try {
+        return await ref.watch(_projectRepositoryProvider).documents(key.workspaceId, key.project);
+      } on Object catch (error, stack) {
+        if (!projectDocumentsClosed(error)) Error.throwWithStackTrace(error, stack);
+        return ProjectDocuments.none;
+      }
+    }, name: 'projectDocumentsProvider');
 
 /// The orders of one project that are invoiced already. A read of its own and not the list of the orders page: a person
 /// who narrowed that list to another kind of order would hear of none here.

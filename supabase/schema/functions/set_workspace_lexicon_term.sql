@@ -12,6 +12,9 @@ begin
      or not public.has_permission(p_workspace_id, 'workspaceSettings') then
     raise exception 'only workspace settings managers may change the wording' using errcode = 'DKN01';
   end if;
+  if p_text is not null then
+    perform public.require_feature(p_workspace_id, 'workspaceVocabulary');
+  end if;
   if p_locale not in ('en','fr','de','es','it') then
     raise exception 'unsupported locale %', p_locale;
   end if;

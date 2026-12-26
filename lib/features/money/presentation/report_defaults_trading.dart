@@ -95,7 +95,8 @@ ReportBands _orderBands(AppLocalizations l10n) {
         '{% for line in lines %}{% if line.no != "" %}{{ line.no }} {% endif %}{{ line.label }} · {{ line.qty }} × '
         '{{ line.unit_price }}{% if line.list_price != nil and line.list_price != "" %} (${l10n.linePriceList} {{ line.list_price }}'
         '{% if line.discount != "" %}, −{{ line.discount }}{% endif %}){% endif %}{% if line.wanted != "" %} · ${l10n.orderWantedBy('{{ line.wanted }}')}{% endif %}'
-        '{% if line.shipped != "" %} · ${l10n.orderShipsOn('{{ line.shipped }}')}{% endif %} | {{ line.amount }}\n{% endfor %}'
+        '{% if line.shipped != "" %} · ${l10n.orderShipsOn('{{ line.shipped }}')}{% endif %} | {{ line.amount }}\n'
+        '${_yourArticle(l10n)}{% endfor %}'
         '---\n${l10n.vatPdfNet} | {{ net_total }}\n'
         '{% if has_vat %}{% for v in vat %}${l10n.vatPdfVat} {{ v.rate }} | '
         '{{ v.amount }}\n{% endfor %}{% endif %}'
@@ -125,11 +126,16 @@ ReportBands _deliveryNoteBands(AppLocalizations l10n) {
     body:
         '{% for line in lines %}{{ line.label }} | {{ line.qty }} · '
         "${l10n.deliveryNoteLeft('{{ line.left }}')}\n"
+        '${_yourArticle(l10n)}'
         // the lots and pieces that left, under the line they are of
         '{% if line.tracked != nil and line.tracked != "" %}> {{ line.tracked }}\n{% endif %}{% endfor %}',
     footer: _signedFooter,
   );
 }
+
+/// Under a line of an order or a note: the customer's own code for its article. Nothing where it has none.
+String _yourArticle(AppLocalizations l10n) =>
+    '{% if line.your_article != nil and line.your_article != "" %}> ${l10n.orderLineYourArticle('{{ line.your_article }}')}\n{% endif %}';
 
 /// The bands of the trading document [docId].
 ReportBands tradingDocumentBands(String docId, AppLocalizations l10n) =>

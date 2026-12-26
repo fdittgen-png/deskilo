@@ -4,7 +4,8 @@
 // read and kept for the session. Atelier du Marché (the reference space) took a
 // telephone order from Atelier Lumi on Monday, confirmed as ORD-2026-0001, and
 // holds two drafts, one with the freight its goods bear and one for Hanna
-// Weiss; every other space starts with none. The orders are synthetic and belong to the Demo alone.
+// Weiss; Kessler Conseil took the order of its project; every other space starts with none. The orders are synthetic and
+// belong to the Demo alone.
 // #4623 SO2 -- each space's orders and quotes know each other: an order is made
 // from an accepted quote, and the quote names its order. Atelier Lumi's quote
 // for twenty aprons, accepted last week, became the order confirmed that day.
@@ -14,6 +15,7 @@
 // Atelier Lumi ordered more coffee today than the store has and expects: that order says what it still needs.
 import '../../features/money/providers/charge_code_providers.dart' show InMemoryChargeCodes;
 import '../time/calendar_days.dart';
+import 'data/demo_customer_item_codes.dart' show DemoCustomerCodeStore;
 import 'data/demo_document_charges.dart' show demoChargeLine;
 import 'data/demo_document_handover.dart' show DemoDocumentHandover;
 import 'data/demo_money.dart';
@@ -27,9 +29,19 @@ import 'dataset/demo_cast.dart';
 import 'demo_fixture.dart';
 import 'demo_names.dart';
 import 'demo_spaces.dart';
+import 'seed/demo_customer_code_seed.dart';
 import 'seed/demo_customer_quote_seed.dart' show demoQuoteWithOrder;
+import 'seed/demo_freelancer_seed.dart' show seedFreelancerOrder;
 
 final _made = Expando<Map<DemoSpaceKey, FakeCustomerOrderRepository>>('demo sales orders');
+
+final _codes = Expando<Map<DemoSpaceKey, DemoCustomerCodeStore>>('demo customers own codes');
+
+/// The codes the customers of [key]'s space have for its goods: its orders name them, its cards change them.
+DemoCustomerCodeStore demoCustomerCodes(DemoFixture fixture, DemoSpaceKey key) => (_codes[fixture] ??= {}).putIfAbsent(
+  key,
+  () => DemoCustomerCodeStore(key == DemoSpaceKey.home ? seedDemoCustomerCodes() : const []),
+);
 
 /// The sales orders of [key]'s space in [fixture]'s session, linked with the space's quotes.
 FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey key) =>
@@ -42,6 +54,7 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
         // #4880 -- invoiced through the space's own money, from its one invoice series
         ..invoicing = fixture.space(key).money.standaloneInvoiceCommands
         ..quoteOf = quotes.forOrder
+        ..customerCodes = demoCustomerCodes(fixture, key).ofLines
         ..actor = (() => _actorOf(fixture))
         ..quoteInvoiced = quotes.convertedByOrder
         // with deliveries switched off, an invoice takes the goods out itself
@@ -73,6 +86,7 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
       );
       quotes.handover = handover;
       orders.handoverOfQuote = quotes.handoverOf;
+      if (key == DemoSpaceKey.freelancer) seedFreelancerOrder(orders, now);
       if (key != DemoSpaceKey.home) return orders..handover = handover;
       final today = DateTime(now.year, now.month, now.day);
       // Monday of this week: the day the telephone order came in.
@@ -133,6 +147,9 @@ Future<void> seedDemoOrderDelivery(
   final port = demoGoodsDeliveryOf(money, () => goods, money.clock)
     ..orderLines = orders.linesInForce
     ..orderSince = orders.confirmedSince
+    ..orderCustomer = orders.customerOf
+    ..customerCode = ((customerId, line) => demoCustomerCodes(fixture, key)
+        .forLine(customerId, itemId: line.itemId, variantId: line.variantId, unit: line.unit))
     ..orderDelivery = orders.deliveryOf
     ..destinations = orders.destinationsOf
     ..onDelivered = orders.noteDelivered

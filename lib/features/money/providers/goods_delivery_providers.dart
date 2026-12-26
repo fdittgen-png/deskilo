@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4561 -- the deliveries of an invoice or a quote, and the delivery command.
-import 'package:flutter/widgets.dart' show ValueChanged, Widget;
+import 'package:flutter/widgets.dart' show BuildContext, ValueChanged, Widget;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/supabase_goods_delivery.dart';
@@ -47,6 +47,11 @@ final goodsDeliveryFactsProvider = FutureProvider.autoDispose
 /// business keeps no stock.
 typedef DeliveryScanner = Widget Function(ValueChanged<ScannedGoods> onGoods, {String? error});
 final deliveryScannerProvider = Provider.autoDispose<DeliveryScanner?>((ref) => null);
+
+/// Prints a label for each unit of a delivery: the item's name with the customer's code. The composition root (lib/app)
+/// wires the shop's own label sizes and printers behind it; no right to see the stock is needed for it.
+typedef UnitLabelPrinter = Future<void> Function(BuildContext context, List<({String name, String code})> units);
+final unitLabelPrinterProvider = Provider<UnitLabelPrinter?>((ref) => null);
 
 /// Whether the person may read what a scanned code names, which takes the right to see the stock. The composition root
 /// (lib/app) wires that right behind it.

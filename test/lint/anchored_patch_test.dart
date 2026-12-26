@@ -589,7 +589,6 @@ const _foundWhenWidened = {
   'set_personal_preferences@0715',
   'set_personal_preferences@0737',
   'set_seat_block@0809',
-  'upsert_site@0789',
   // #4397: found when a re-creation is matched in any case (a body restated from pg_get_functiondef reads
   // `CREATE OR REPLACE FUNCTION`), recorded on the same terms
   'mcp_execute_v1@0739',
@@ -676,8 +675,6 @@ const _overPatchCeiling = <String, int>{
   'item_group_params': 3,
   'item_group_save_core': 3,
   'join_by_invitation': 3,
-  // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.
-  'save_purchase_order_v1': 3,
   'set_role_permissions': 3,
   'settle_invoices': 3,
   'sweep_billing_invoices': 3,

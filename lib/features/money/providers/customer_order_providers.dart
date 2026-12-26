@@ -84,6 +84,16 @@ final orderProjectChoicesProvider = FutureProvider.autoDispose.family<List<Order
   name: 'orderProjectChoicesProvider',
 );
 
+/// Whether the person may read the project book, as the server asks: the book is on, and they may issue invoices.
+final mayReadOrderProjectsProvider = Provider.autoDispose<bool>(
+  (ref) =>
+      ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.standaloneInvoicing) &&
+      ref.watch(myPermissionsProvider).contains(WorkspacePermission.issueInvoices),
+);
+
+/// The schema number of the server the workspace is on; null while it is not known. The composition root wires it.
+final orderServerSchemaProvider = Provider<int?>((ref) => null);
+
 /// Reads the projects of one workspace again after a failure. The composition root wires it to the project book.
 final orderProjectsReadAgainProvider = Provider<void Function(String workspaceId)>(
   (ref) => (workspaceId) => ref.invalidate(orderProjectChoicesProvider(workspaceId)),

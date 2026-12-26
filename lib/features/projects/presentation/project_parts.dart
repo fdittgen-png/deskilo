@@ -46,6 +46,7 @@ class ProjectPageActions {
     required this.edit,
     required this.schedule,
     required this.openWork,
+    required this.order,
     required this.entry,
   });
 
@@ -63,6 +64,10 @@ class ProjectPageActions {
 
   /// Opens the part with the whole work.
   final VoidCallback openWork;
+
+  /// Opens a new purchase order for the project; null for who may not order, on a closed project, and where the server
+  /// keeps no project of an order.
+  final VoidCallback? order;
   final ProjectEntryActions entry;
 }
 

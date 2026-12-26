@@ -20,7 +20,13 @@ AS $function$
                'quantity', l.quantity, 'unit', l.unit, 'unit_price_cents', l.unit_price_cents,
                'vat_rate_percent', l.vat_rate_percent, 'received_quantity', l.received_quantity,
                'rejected_quantity', l.rejected_quantity)
-             order by l.line_no) from public.purchase_order_lines l where l.order_id = o.id), '[]'::jsonb))
+             order by l.line_no) from public.purchase_order_lines l where l.order_id = o.id), '[]'::jsonb),
+    'project_id', o.project_id)
+    -- the name of the project only for who reads the project book
+    || coalesce((select jsonb_build_object('project_title', (select p.title from public.freelance_projects p
+                                                              where p.workspace_id = o.workspace_id and p.id = o.project_id))
+                   from public.members m
+                  where m.workspace_id = o.workspace_id and m.user_id = auth.uid() and public.project_book_readable_by(m.id)), '{}'::jsonb)
     from public.purchase_orders o join public.suppliers s on s.id = o.supplier_id
    where o.id = p_order;
 $function$

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The figures of a project as the server reckons them: five of them, then its sales by how far they are, its cost and its
-// margin. What the server did not answer is neither shown nor named.
+// The figures of a project as the server reckons them: its hours, sales, orders and margin, then its sales by how far they
+// are, its cost and its margin. What the server did not answer is neither shown nor named.
 import 'package:flutter/material.dart';
 
 import '../../../core/i18n/app_format.dart';
@@ -48,6 +48,12 @@ class ProjectFigures extends StatelessWidget {
               figure: format.money(o.unpaid),
               lines: [l10n.standaloneInvoiceLineGrossMark],
             ),
+            if (o.orders case final orders?)
+              KpiTile(
+                label: l10n.ordersTitle,
+                figure: format.money(orders.ordered),
+                lines: [l10n.projectsOrdersInvoiced(format.money(orders.invoiced))],
+              ),
             if (costs != null)
               KpiTile(
                 label: l10n.projectsMargin,
@@ -66,6 +72,11 @@ class ProjectFigures extends StatelessWidget {
             padding: const EdgeInsets.only(top: AppSpacing.sm),
             child: Text(l10n.projectsOnVoidInvoice(o.onVoidInvoice)),
           ),
+        if (o.inOtherCurrency > 0)
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.sm),
+            child: Text(l10n.projectsInOtherCurrency(o.inOtherCurrency)),
+          ),
         const SizedBox(height: AppSpacing.md),
         Text(l10n.projectsAmounts, style: Theme.of(context).textTheme.titleSmall),
         _Amounts([
@@ -74,6 +85,8 @@ class ProjectFigures extends StatelessWidget {
           (l10n.projectsSalesOnDraft, o.sales.inReview),
           (l10n.projectsSalesInvoiced, o.sales.invoiced),
           (l10n.dataReportColumnPaid, o.sales.paid),
+          // the margin counts them beside the work
+          if (o.orders case final orders?) (l10n.projectsSalesOrdersInvoiced, orders.invoiced),
           if (costs != null) (l10n.projectsCostSoFar, costs.cost),
           if (costs?.margin case final margin?) (l10n.projectsMargin, margin),
         ]),

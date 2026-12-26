@@ -76,6 +76,7 @@ select set_config('deskilo.insp.ws',
 reset role;
 update public.workspaces set booking_rules = '{"granularity":"half_day","simultaneous_reservations":2}'
  where id = current_setting('deskilo.insp.ws')::uuid;
+update public.workspaces set feature_flags = coalesce(feature_flags, '{}') || '{"workspaceLibrary": true}' where id = current_setting('deskilo.insp.ws')::uuid;
 insert into public.members (workspace_id, user_id, is_owner, is_admin)
 values (current_setting('deskilo.insp.ws')::uuid, '00000000-0000-4000-8000-0000000016a3', false, false);
 select pg_temp.act_as('00000000-0000-4000-8000-0000000016a1');
