@@ -19,7 +19,7 @@ import 'credit_note_words.dart';
 /// invoice a credit note credits, or the live credit notes of an invoice,
 /// the first issued first.
 List<Invoice> _documentsOf(Invoice invoice, Iterable<Invoice> all) =>
-    invoice.totalCents < 0
+    invoice.isCreditNote
     ? [
         for (final i in all)
           if (i.id == invoice.creditOfInvoiceId) i,
@@ -54,7 +54,7 @@ class InvoiceCreditStory extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isCredit = invoice.totalCents < 0;
+    final isCredit = invoice.isCreditNote;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -74,7 +74,7 @@ class InvoiceCreditStory extends ConsumerWidget {
     final l = context.l10n;
     final format = appFormatOf(context);
     final theme = Theme.of(context);
-    final credit = other.totalCents < 0;
+    final credit = other.isCreditNote;
     return InkWell(
       key: ValueKey('invoice-story-${credit ? 'credit' : 'invoice'}-${other.id}'),
       onTap: () => onOpen(other.id),

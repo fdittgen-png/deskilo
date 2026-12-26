@@ -9,15 +9,17 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
-import '../../../core/failure/app_failure.dart';
 import 'customer_quote_header.dart';
 import 'customer_quote_lines.dart';
 import 'quote_conversion.dart';
+import 'quote_deposit.dart';
 import 'standalone_invoice.dart';
 
 export 'customer_quote_header.dart';
 export 'document_handover.dart';
 export 'quote_conversion.dart';
+export 'quote_deposit.dart';
+export 'quote_refusal.dart';
 
 /// Where a quote stands. A quote with anything sent is never deleted.
 enum QuoteStatus {
@@ -215,6 +217,7 @@ class CustomerQuote {
     required this.decision,
     required this.invoiceId,
     this.order,
+    this.deposit,
   });
 
   factory CustomerQuote.fromJson(Object? raw) {
@@ -242,6 +245,7 @@ class CustomerQuote {
         ),
         null => null,
       },
+      deposit: QuoteDeposit.maybeFromJson(r.objectOrNull('deposit')),
     );
   }
 
@@ -264,6 +268,9 @@ class CustomerQuote {
 
   /// #4623 SO2 -- the order made from this quote, when one was.
   final QuoteOrder? order;
+
+  /// The deposit that stands on it: its invoice is neither void nor credited in full.
+  final QuoteDeposit? deposit;
 
   /// Whether the quote is invoiced from its order: it has one that was not cancelled.
   bool get invoicedFromOrder => order != null && !order!.cancelled;
@@ -369,53 +376,6 @@ class QuoteSent {
   final String reference;
   final int revision;
   final bool replayed;
-}
-
-/// What the server refused, by its own code (DKQ01-DKQ10, DKN01, DKI01...).
-enum QuoteRefusalKind {
-  /// DKQ02: the draft changed since it was read.
-  stale,
-
-  /// DKQ03: the quote is in a state that does not allow this.
-  state,
-
-  /// DKQ04: the offer is past its validity, so an acceptance is refused.
-  expired,
-
-  /// DKQ08: the invoice would differ from what was accepted; the reviewed
-  /// digest of exactly what would be issued is needed ([QuoteRefusal.detail]).
-  needsReview,
-
-  /// DKQ06 (or DKI01): the quote is not complete; [QuoteRefusal.missing] names what.
-  incomplete,
-
-  /// DKQ13: a configured price moved since the draft was saved; [QuoteRefusal.missing] says which ([LinePriceChange]).
-  pricesChanged,
-
-  /// DKQ10: quotes are switched off in this business.
-  featureOff,
-
-  /// DKN01 / DKQ07: not allowed (right, or an assistant session).
-  notAllowed,
-
-  /// Anything else the server said no to.
-  other,
-}
-
-class QuoteRefusal implements TypedRefusal {
-  const QuoteRefusal(this.kind, {this.missing = const [], this.detail = ''});
-
-  final QuoteRefusalKind kind;
-
-  /// What the server attached: for [QuoteRefusalKind.needsReview] the digest of
-  /// the invoice that would be issued now.
-  final String detail;
-
-  /// The facts the server named (`valid_until`, `line_1_quantity`...), if any.
-  final List<String> missing;
-
-  @override
-  String toString() => 'QuoteRefusal($kind, $missing)';
 }
 
 /// What the issuer enters when recording the customer's answer: never the

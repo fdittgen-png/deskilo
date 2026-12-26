@@ -131,6 +131,7 @@ class InvoiceEmailFlow {
       amounts: (
         currency: invoice.currency,
         totalCents: invoice.totalCents,
+        credit: invoice.isCreditNote,
         owedCents: invoiceRemainingCents(
           invoice,
           ref.read(invoiceMatchesProvider).settled?[invoice.id],

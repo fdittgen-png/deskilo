@@ -1,0 +1,125 @@
+{
+  "@@locale": "en",
+  "quoteDepositAsk": "Ask for a deposit",
+  "@quoteDepositAsk": {
+    "description": "deposit on a quote: the action under More on an accepted quote or a confirmed order, and the title of its form: a deposit invoice is issued"
+  },
+  "quoteDepositIntro": "The deposit gets an invoice of its own, with its VAT. Once it is paid, the final invoice takes it off. Nothing is issued until you confirm.",
+  "@quoteDepositIntro": {
+    "description": "deposit on a quote: what the form of a deposit says first"
+  },
+  "quoteDepositAsked": "You ask for {amount}",
+  "@quoteDepositAsked": {
+    "description": "deposit on a quote: the deposit that is asked, VAT included; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteDepositDiffers": "The VAT rates changed since the quote was accepted, so this deposit is split differently. Review it before you issue it.",
+  "@quoteDepositDiffers": {
+    "description": "deposit on a quote: shown when the deposit invoice has other VAT than the accepted quote"
+  },
+  "quoteDepositByShare": "A share",
+  "@quoteDepositByShare": {
+    "description": "deposit on a quote: choice: the deposit is a percentage of the total"
+  },
+  "quoteDepositByAmount": "An amount",
+  "@quoteDepositByAmount": {
+    "description": "deposit on a quote: choice: the deposit is an amount of money"
+  },
+  "quoteDepositShare": "Share of the total",
+  "@quoteDepositShare": {
+    "description": "deposit on a quote: the field for the percentage of the total that is asked as a deposit"
+  },
+  "quoteDepositAmount": "Amount including VAT",
+  "@quoteDepositAmount": {
+    "description": "deposit on a quote: the field for the amount that is asked as a deposit"
+  },
+  "quoteDepositShareRefused": "Enter a share above 0 and below 100, with at most two decimals.",
+  "@quoteDepositShareRefused": {
+    "description": "deposit on a quote: under the field for the share of a deposit"
+  },
+  "quoteDepositAmountRefused": "Enter an amount above zero and below the total.",
+  "@quoteDepositAmountRefused": {
+    "description": "deposit on a quote: under the field for the amount of a deposit"
+  },
+  "quoteDepositAmountBelow": "A deposit is above zero and below the total of {amount}.",
+  "@quoteDepositAmountBelow": {
+    "description": "deposit on a quote: the refusal of an amount that is not below the total; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteDepositTitle": "Deposit",
+  "@quoteDepositTitle": {
+    "description": "deposit on a quote: the heading of the card on the page of the quote and of its order"
+  },
+  "quoteDepositShareOf": "{amount} ({percent})",
+  "@quoteDepositShareOf": {
+    "description": "deposit on a quote: how much and which share of the total; both arrive formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteDepositUnpaid": "Not paid yet.",
+  "@quoteDepositUnpaid": {
+    "description": "deposit on a quote: nobody has paid it, no due date"
+  },
+  "quoteDepositUnpaidDue": "Not paid yet. Due on {date}.",
+  "@quoteDepositUnpaidDue": {
+    "description": "deposit on a quote: nobody has paid it; date arrives formatted",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteDepositPartly": "Partly paid: {amount} is still due.",
+  "@quoteDepositPartly": {
+    "description": "deposit on a quote: a part was paid; amount is what is left and arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteDepositAwaiting": "A payment waits for approval.",
+  "@quoteDepositAwaiting": {
+    "description": "deposit on a quote: a payment that covers it is recorded and not approved yet"
+  },
+  "quoteDepositPaidOn": "Paid on {date}.",
+  "@quoteDepositPaidOn": {
+    "description": "deposit on a quote: paid in full; date is the day of the last payment and arrives formatted",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteDepositPaid": "Paid.",
+  "@quoteDepositPaid": {
+    "description": "deposit on a quote: paid in full, the day is not known"
+  },
+  "quoteDepositCredited": "{amount} of it was credited.",
+  "@quoteDepositCredited": {
+    "description": "deposit on a quote: what credit notes gave back of it; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteDepositInvoiceRest": "Invoice the rest",
+  "@quoteDepositInvoiceRest": {
+    "description": "the action that makes the final invoice of a quote or an order whose deposit stands"
+  }
+}

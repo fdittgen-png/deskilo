@@ -6,9 +6,8 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../core/codes/dk_code.dart';
-import '../../../core/codes/pg_code.dart';
 import '../domain/customer_quote.dart';
+import 'quote_refusals.dart';
 import 'supabase_standalone_invoice_commands.dart' show setDocumentPaymentTermsRpc;
 
 class SupabaseCustomerQuoteRepository implements CustomerQuoteRepository {
@@ -18,7 +17,7 @@ class SupabaseCustomerQuoteRepository implements CustomerQuoteRepository {
 
   @override
   Future<List<CustomerQuote>> quotes(String workspaceId) async {
-    final rows = await _asRefusal(
+    final rows = await asQuoteRefusal(
       () => _client.rpc<Object?>(
         'customer_quotes_v1',
         params: {'p_workspace_id': workspaceId},
@@ -31,7 +30,7 @@ class SupabaseCustomerQuoteRepository implements CustomerQuoteRepository {
   @override
   Future<CustomerQuote> quote(String workspaceId, String quoteId) async =>
       CustomerQuote.fromJson(
-        await _asRefusal(
+        await asQuoteRefusal(
           () => _client.rpc<Object?>(
             'customer_quote_v1',
             params: {'p_workspace_id': workspaceId, 'p_quote_id': quoteId},
@@ -47,7 +46,7 @@ class SupabaseCustomerQuoteRepository implements CustomerQuoteRepository {
     int? expectedVersion,
   }) async {
     final saved = QuoteSaved.fromJson(
-      await _asRefusal(
+      await asQuoteRefusal(
         () => _client.rpc<Object?>(
           'save_customer_quote_draft_v1',
           params: {
@@ -70,7 +69,7 @@ class SupabaseCustomerQuoteRepository implements CustomerQuoteRepository {
     // #4712 -- the terms the quote names, on the draft just saved (1114)
     final terms = input.terms;
     if (terms != null) {
-      await _asRefusal(
+      await asQuoteRefusal(
         () => _client.rpc<Object?>(
           setDocumentPaymentTermsRpc,
           params: {
@@ -88,7 +87,7 @@ class SupabaseCustomerQuoteRepository implements CustomerQuoteRepository {
   @override
   Future<QuoteSaved> amend(String workspaceId, String quoteId) async =>
       QuoteSaved.fromJson(
-        await _asRefusal(
+        await asQuoteRefusal(
           () => _client.rpc<Object?>(
             'amend_customer_quote_v1',
             params: {'p_workspace_id': workspaceId, 'p_quote_id': quoteId},
@@ -103,7 +102,7 @@ class SupabaseCustomerQuoteRepository implements CustomerQuoteRepository {
     required int revision,
     required int version,
   }) async => QuoteSent.fromJson(
-    await _asRefusal(
+    await asQuoteRefusal(
       () => _client.rpc<Object?>(
         'send_customer_quote_v1',
         params: {
@@ -122,7 +121,7 @@ class SupabaseCustomerQuoteRepository implements CustomerQuoteRepository {
     String quoteId,
     QuoteDecisionInput decision,
   ) async {
-    await _asRefusal(
+    await asQuoteRefusal(
       () => _client.rpc<Object?>(
         'record_customer_quote_decision_v1',
         params: {
@@ -145,7 +144,7 @@ class SupabaseCustomerQuoteRepository implements CustomerQuoteRepository {
     required DateTime serviceDate,
     required DateTime dueOn,
   }) async => QuoteConversionPrep.fromJson(
-    await _asRefusal(
+    await asQuoteRefusal(
       () => _client.rpc<Object?>(
         'prepare_quote_conversion_v1',
         params: {
@@ -166,7 +165,7 @@ class SupabaseCustomerQuoteRepository implements CustomerQuoteRepository {
     required String requestId,
     String? reviewedDigest,
   }) async => QuoteConverted.fromJson(
-    await _asRefusal(
+    await asQuoteRefusal(
       () => _client.rpc<Object?>(
         'convert_customer_quote_v1',
         params: {
@@ -182,7 +181,7 @@ class SupabaseCustomerQuoteRepository implements CustomerQuoteRepository {
 
   @override
   Future<void> cancel(String workspaceId, String quoteId) async {
-    await _asRefusal(
+    await asQuoteRefusal(
       () => _client.rpc<Object?>(
         'cancel_customer_quote_v1',
         params: {'p_workspace_id': workspaceId, 'p_quote_id': quoteId},
@@ -192,47 +191,11 @@ class SupabaseCustomerQuoteRepository implements CustomerQuoteRepository {
 
   @override
   Future<void> discardDraft(String workspaceId, String quoteId) async {
-    await _asRefusal(
+    await asQuoteRefusal(
       () => _client.rpc<Object?>(
         'discard_customer_quote_draft_v1',
         params: {'p_workspace_id': workspaceId, 'p_quote_id': quoteId},
       ),
     );
-  }
-
-  /// The server's refusals of 0828 by code: DKQ02 stale, DKQ03 state, DKQ06 and
-  /// DKI01 an incomplete quote (the detail names the facts), DKQ10 switched off,
-  /// DKQ13 a configured price that moved since the save, with both prices, DKN01 and DKQ07 not allowed,
-  /// DKQ17 a delivery charge where the charges are stopped (the detail names the line and the level).
-  Future<T> _asRefusal<T>(Future<T> Function() body) async {
-    try {
-      return await body();
-    } on PostgrestException catch (e, st) {
-      // trace-exempt: a refusal is rethrown typed with its cause and stack; a
-      // failure that is not one passes through untouched.
-      final kind = switch (e.code) {
-        DkCode.dkq02 => QuoteRefusalKind.stale,
-        DkCode.dkq03 || DkCode.dkq05 => QuoteRefusalKind.state,
-        DkCode.dkq04 => QuoteRefusalKind.expired,
-        DkCode.dkq08 => QuoteRefusalKind.needsReview,
-        DkCode.dkq06 || DkCode.dki01 || DkCode.dkq17 => QuoteRefusalKind.incomplete,
-        DkCode.dkq10 => QuoteRefusalKind.featureOff,
-        DkCode.dkq13 => QuoteRefusalKind.pricesChanged,
-        DkCode.dkn01 || DkCode.dkq07 || PgCode.invalidAuthorization => QuoteRefusalKind.notAllowed,
-        _ => null,
-      };
-      if (kind == null) rethrow;
-      final detail = e.details?.toString() ?? '';
-      Error.throwWithStackTrace(
-        QuoteRefusal(
-          kind,
-          missing: detail.isEmpty || kind == QuoteRefusalKind.needsReview
-              ? const []
-              : detail.split(','),
-          detail: kind == QuoteRefusalKind.needsReview ? detail : '',
-        ),
-        st,
-      );
-    }
   }
 }

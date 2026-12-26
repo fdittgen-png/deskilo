@@ -35,16 +35,7 @@ class PreviewedDocument {
       lines: p.objects('lines', (row) => invoiceLineFromSnapshot(row.json)),
       totalCents: p.integer('total_cents'),
       currency: p.stringOr('currency'),
-      vatTotals: p.objects(
-        'vat_totals',
-        (v) => InvoiceVatTotal(
-          percent: v.number('percent'),
-          category: v.stringOr('category'),
-          grossCents: v.integer('gross_cents'),
-          netCents: v.integer('net_cents'),
-          vatCents: v.integer('vat_cents'),
-        ),
-      ),
+      vatTotals: vatTotalsOfPreview(p),
     );
   }
 
@@ -99,7 +90,8 @@ extension QuoteConversionDocument on QuoteConversionPrep {
   /// the total the issuer would now freeze. No new RPC: the lines are the
   /// accepted revision's own. The frozen lines must add up to the total that
   /// was accepted; if they do not, the document is refused with
-  /// [StandaloneDraftFact.totalMismatch], never shown with one of the two.
+  /// [StandaloneDraftFact.totalMismatch], never shown with one of the two. A paid
+  /// deposit stands below them, as the issuer takes it off.
   PreviewedDocument documentOf(QuoteRevision accepted) => documentOfLines(accepted.frozen);
 
   /// The same, from the frozen [lines] of the agreed revision (a quote's accepted one, an order's confirmed one, #4623).
@@ -113,10 +105,11 @@ extension QuoteConversionDocument on QuoteConversionPrep {
     if (totalMoved) return PreviewedDocument(missing: const [], totalCents: wouldBeTotalCents!, currency: currency);
     return PreviewedDocument(
       missing: const [],
-      lines: lines,
+      lines: [...lines, ...deducted],
       totalCents: wouldBeTotalCents ?? acceptedTotalCents,
       currency: currency,
-      vatTotals: vatTotalsOfLines(lines),
+      // once a deposit is taken off, the issuer's own sums: the lines no longer hold all of it
+      vatTotals: deducted.isEmpty ? vatTotalsOfLines(lines) : vatTotals,
     );
   }
 }

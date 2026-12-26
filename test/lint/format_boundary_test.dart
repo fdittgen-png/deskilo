@@ -65,6 +65,10 @@ const _allowed = <String, Map<String, Allowed>>{
     ),
   },
   'a rate built with a literal %': {
+    'lib/core/documents/deposit_wording.dart': (
+      1,
+      'the share on the Demo\'s deposit line, in the words the server writes on the document (quote_deposit_subject)',
+    ),
     'lib/features/money/domain/accountant_csv.dart': (2, _machineMoney),
     'lib/features/money/domain/report_letter_layouts.dart': (
       29,

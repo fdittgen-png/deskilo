@@ -168,6 +168,7 @@
   "user.money.invoices.pay-back": "Rimborsare una nota di credito",
   "user.money.invoices.keep-credit": "Tenere l'importo come credito",
   "user.money.quotes": "Preventivi",
+  "user.money.quotes.deposit": "Un acconto su un preventivo",
   "user.money.orders": "Ordini clienti",
   "user.money.delivery-charges": "Spese di consegna",
   "user.money.customer-codes": "Codici dei clienti",
