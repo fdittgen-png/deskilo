@@ -26,11 +26,13 @@ class StockItemValues {
     this.home,
     this.description = '',
     this.saleUnit = '',
+    this.sellable = true,
+    this.purchasable = true,
   });
 
   final String name;
 
-  /// With its VAT, in minor units.
+  /// With its VAT, in minor units. An item that is not sold keeps the one it had, unseen; 0 for one that never had any.
   final int priceCents;
 
   /// Null while no rate is asked for: the item then takes the business's standard rate.
@@ -47,21 +49,39 @@ class StockItemValues {
   /// The unit it is sold in by its own choice; empty while it follows its group's or the unit it is counted in.
   final String saleUnit;
 
+  /// Whether it is offered where something is sold.
+  final bool sellable;
+
+  /// Whether it is offered where something is bought.
+  final bool purchasable;
+
   /// What one command makes of a new item: everything but the description and the sale unit.
   NewStockItemDraft get draft => NewStockItemDraft(
     name: name,
-    priceCents: priceCents,
+    priceCents: sellable ? priceCents : null,
     vatRateId: vatRateId,
     inventoryUnit: unit,
     barcode: barcode.isEmpty ? null : barcode,
     homeLocationId: home,
+    sellable: sellable,
+    purchasable: purchasable,
   );
 
-  /// The parts in which this differs from [stored].
+  /// Whether the service of the item (its name, price, rate or description) differs from [stored].
+  bool _otherService(StockItemValues stored) =>
+      name != stored.name || priceCents != stored.priceCents || vatRateId != stored.vatRateId || description != stored.description;
+
+  /// Whether the stock settings of the item differ from [stored].
+  bool _otherSettings(StockItemValues stored) =>
+      unit != stored.unit || barcode != stored.barcode || sellable != stored.sellable || purchasable != stored.purchasable;
+
+  /// The parts in which this differs from [stored], in the order they are sent. The price goes before the settings, so
+  /// that an item put on sale has its price first; one taken off sale is taken off first, whatever else changed with it.
+  /// A save that stops half way so never leaves an item on sale at a price nobody meant.
   List<StockItemPart> changedFrom(StockItemValues stored) => [
-    if (name != stored.name || priceCents != stored.priceCents || vatRateId != stored.vatRateId || description != stored.description)
-      StockItemPart.service,
-    if (unit != stored.unit || barcode != stored.barcode) StockItemPart.settings,
+    if (stored.sellable && !sellable) StockItemPart.settings,
+    if (_otherService(stored)) StockItemPart.service,
+    if (_otherSettings(stored) && (sellable || !stored.sellable)) StockItemPart.settings,
     if (saleUnit != stored.saleUnit) StockItemPart.saleUnit,
     if (home != stored.home) StockItemPart.home,
   ];
@@ -77,6 +97,8 @@ class StockItemValues {
       description: service.description,
       unit: settings.unit,
       barcode: settings.barcode,
+      sellable: settings.sellable,
+      purchasable: settings.purchasable,
       saleUnit: part == StockItemPart.saleUnit ? other.saleUnit : saleUnit,
       home: part == StockItemPart.home ? other.home : home,
     );
@@ -88,7 +110,7 @@ class StockItemValues {
 class StockItemMoved {
   const StockItemMoved(this.settings, this.config);
 
-  /// The item as the form had read it, and with the unit, the barcode and the sale unit stored now.
+  /// The item as the form had read it, and with the settings stored now.
   final ({StockItemValues before, StockItemValues now}) settings;
   final StockItemConfig config;
 }
@@ -177,7 +199,7 @@ class StockItemSave {
     return StockItemMoved((before: before, now: now), config);
   }
 
-  /// [values] with the unit, the barcode and the sale unit [config] has.
+  /// [values] with the unit, the barcode, the sale unit and whether it is sold and bought as [config] has them.
   static StockItemValues _withSettings(StockItemValues values, StockItemConfig config) => StockItemValues(
     name: values.name,
     priceCents: values.priceCents,
@@ -187,6 +209,8 @@ class StockItemSave {
     home: values.home,
     description: values.description,
     saleUnit: config.ownSale?.unit ?? '',
+    sellable: config.sellable,
+    purchasable: config.purchasable,
   );
 
   /// Makes the item. After an answer that got lost the first words are sent again under their own request, so nothing
@@ -213,6 +237,8 @@ class StockItemSave {
       unit: made.unit,
       barcode: made.barcode,
       home: made.home,
+      sellable: made.sellable,
+      purchasable: made.purchasable,
     );
     saved.add(StockItemPart.item);
   }
@@ -248,7 +274,7 @@ class StockItemSave {
         );
       case StockItemPart.settings:
         final config = await _settings(item);
-        await commands.saveItem(workspaceId, _changed(config, values), _request(part, (values.unit, values.barcode)));
+        await commands.saveItem(workspaceId, _changed(config, values), _request(part, (values.unit, values.barcode, values.sellable, values.purchasable)));
         _config = null; // its revision has moved: read again before the next command that names it
       case StockItemPart.saleUnit:
         final config = await _settings(item);
@@ -270,15 +296,15 @@ class StockItemSave {
   Future<StockItemConfig> _settings(String item) async =>
       _config ??= await commands.item(workspaceId, item) ?? (throw StateError('the settings of the item are not there'));
 
-  /// [config] with the unit and the barcode of [values]; every other setting, unit and code as it is stored.
+  /// [config] with the unit, the barcode and the two switches of [values]; every other setting, unit and code as it is stored.
   StockItemConfig _changed(StockItemConfig config, StockItemValues values) {
     final held = itemBarcode(config);
     return StockItemConfig(
       itemId: config.itemId,
       revision: config.revision,
       stockable: config.stockable,
-      purchasable: config.purchasable,
-      sellable: config.sellable,
+      purchasable: values.purchasable,
+      sellable: values.sellable,
       inventoryUnit: values.unit,
       tracking: config.tracking,
       shelfLifeDays: config.shelfLifeDays,

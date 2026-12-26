@@ -152,6 +152,14 @@ class ProjectLink extends CalendarLink {
   final String id;
 }
 
+/// A member's own work on a project: their page Time, where they record it.
+class MemberTimeLink extends CalendarLink {
+  const MemberTimeLink(this.project);
+
+  /// The project's id, by which the work of one project stands together.
+  final String project;
+}
+
 /// #4418 -- the verb of an event or a decision row's `type.action` title:
 /// what happened to it. A verb a newer server writes is [unknown] and shown
 /// as written.
@@ -218,6 +226,7 @@ class CalendarItem implements SystemStamped {
     this.category = '',
     this.link,
     this.role,
+    this.allDay = false,
     this.system = SystemColumns.none,
   });
 
@@ -227,8 +236,13 @@ class CalendarItem implements SystemStamped {
 
   final CalendarKind kind;
   final String id;
+
+  /// When it is or begins; for an [allDay] item the begin of the business's day.
   final DateTime at;
   final DateTime? until;
+
+  /// It belongs to its day and has no hour to show.
+  final bool allDay;
   final String memberId;
   final String title;
   final String body;

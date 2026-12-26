@@ -183,7 +183,7 @@ class _StockItemsGridState extends ConsumerState<StockItemsGrid> {
         numeric: true,
         staysBeside: false,
         sortKey: (r) => r.priceCents ?? -1,
-        cell: (context, r) => Text(prices.price(context, r), style: r.priceCents == null ? quiet : null),
+        cell: (context, r) => Text(prices.price(context, r), textAlign: TextAlign.end, style: r.priceCents == null || !prices.sold(r) ? quiet : null),
       ),
       if (prices.chargesVat)
         RecordColumn(

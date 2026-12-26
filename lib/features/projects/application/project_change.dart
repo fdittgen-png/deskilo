@@ -58,7 +58,7 @@ class ProjectChange {
   /// Files [draft] with a server that counts no revisions: the project is read once more first, so what the person left
   /// alone is filed as it stands now. When it cannot be read, nothing is filed.
   Future<void> _fileUncounted(ProjectRepository repository, String workspace, ProjectDraft draft) async {
-    final now = (await repository.book(workspace)).project(opened.id);
+    final now = (await repository.projects(workspace)).project(opened.id);
     await repository.update(workspace, draft.over(now == null ? _shown : ProjectDraft.of(now), draft.changes(_shown)));
   }
 
@@ -119,7 +119,7 @@ class ProjectChange {
     ProjectDraft draft,
     Set<ProjectPart> own,
   ) async {
-    final project = (await repository.book(workspace)).project(opened.id);
+    final project = (await repository.projects(workspace)).project(opened.id);
     if (project == null) throw unknownProject;
     final now = ProjectDraft.of(project);
     final others = {

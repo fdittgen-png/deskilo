@@ -28,7 +28,7 @@
       }
     }
   },
-  "stockItemFormStockBy": "Unit, barcode, home place and sale unit are changed by someone with the permission “{permission}”.",
+  "stockItemFormStockBy": "Unit, barcode, home place, sale unit, and whether you sell or buy it, are changed by someone with the permission “{permission}”.",
   "@stockItemFormStockBy": {
     "description": "Who changes the fields of an item the reader may not change",
     "placeholders": {
@@ -65,7 +65,7 @@
   "@stockItemPartService": {
     "description": "A part of an item, in the list of what was saved"
   },
-  "stockItemPartSettings": "unit and barcode",
+  "stockItemPartSettings": "unit, barcode, and whether you sell or buy it",
   "@stockItemPartSettings": {
     "description": "A part of an item, in the list of what was saved"
   },
@@ -76,5 +76,32 @@
   "stockItemPartHome": "home place",
   "@stockItemPartHome": {
     "description": "A part of an item, in the list of what was saved"
+  },
+  "stockItemFixedOnceMoved": "Cannot be changed once stock has moved.",
+  "@stockItemFixedOnceMoved": {
+    "description": "Under the unit and the tracking of an item whose stock has never moved: the first movement fixes them"
+  },
+  "stockItemUnitStays": "Stock has moved since {date}, so the unit stays.",
+  "@stockItemUnitStays": {
+    "description": "Under the unit of an item that can no longer be changed; {date} is the day of the first movement of its stock",
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "stockItemTrackingStays": "Stock has moved since {date}, so the tracking stays.",
+  "@stockItemTrackingStays": {
+    "description": "Under how the goods of an item are told apart (lots, expiry), which can no longer be changed; {date} is the day of the first movement of its stock",
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "stockItemCodeTakenBy": "“{name}” already has this code.",
+  "@stockItemCodeTakenBy": {
+    "description": "A barcode was refused because another item, {name}, has it",
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "stockItemCodeCheckHint": "The last digit does not fit the others. Check the code, or save it as it is.",
+  "@stockItemCodeCheckHint": {
+    "description": "A hint under a barcode of 8, 12, 13 or 14 digits whose check digit is wrong; it can be saved"
+  },
+  "stockItemSellInDetails": "Switch it on in the details of the item, where its price is asked for.",
+  "@stockItemSellInDetails": {
+    "description": "Under the switch \"I sell this\" in the stock settings of an item that is not sold: it is switched on in the form that asks for the price"
   }
 }

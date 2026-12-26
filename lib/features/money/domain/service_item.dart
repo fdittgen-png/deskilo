@@ -49,6 +49,8 @@ sealed class ServiceItem with _$ServiceItem implements SystemStamped {
     @Default(false) bool stockable,
     /// #4455 — sold at the till and its boards (`services.sellable`): an item off sale stays in the catalogue.
     @Default(true) bool sellable,
+    /// Whether the business buys it ([ServiceItem.stockable] goods only): what is not bought is not offered on an order to a supplier.
+    @Default(true) bool purchasable,
     /// #3630 -- how it is offered as a session; [ServiceSessionFacts.none] when it is not.
     @Default(ServiceSessionFacts.none) ServiceSessionFacts session,
     /// #4681 -- its promotional price and dates; [ItemPromotion.none] when it has none.

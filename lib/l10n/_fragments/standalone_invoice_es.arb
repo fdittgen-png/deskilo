@@ -347,5 +347,26 @@
   "invoiceNewMemberMonth": "Factura del mes de un miembro",
   "@invoiceNewMemberMonth": {
     "description": "Second choice of New invoice: the bill of one month of a member"
-  }
+  },
+  "lineSellsQuestion": "¿Bien o servicio?",
+  "@lineSellsQuestion": {
+    "description": "Question on a line typed freely of a quote, an order or an invoice: what the line sells"
+  },
+  "lineSellsGoods": "Bien",
+  "@lineSellsGoods": {
+    "description": "Answer to lineSellsQuestion: the line sells goods"
+  },
+  "lineSellsService": "Servicio",
+  "@lineSellsService": {
+    "description": "Answer to lineSellsQuestion: the line sells a service"
+  },
+  "lineSellsHelp": "Sin respuesta, la factura no indica ni bienes ni servicios.",
+  "@lineSellsHelp": {
+    "description": "Help under lineSellsQuestion"
+  },
+  "standaloneFieldSells": "si es un bien o un servicio",
+  "@standaloneFieldSells": {
+    "description": "A part of a line that is missing or wrong, in the list of what an invoice still needs"
+  },
+  "lineItemNotSold": "Ya no se vende"
 }

@@ -10,6 +10,7 @@
   "takeOnRefusedLines": "{count, plural, one{{shown} Zeile ist abgelehnt} other{{shown} Zeilen sind abgelehnt}}",
   "takeOnAlreadyThere": "{kind, select, customers{{count, plural, one{{shown} Kunde ist schon da} other{{shown} Kunden sind schon da}}} suppliers{{count, plural, one{{shown} Lieferant ist schon da} other{{shown} Lieferanten sind schon da}}} items{{count, plural, one{{shown} Artikel ist schon da} other{{shown} Artikel sind schon da}}} stock{{count, plural, one{{shown} Artikel ist schon im Bestand} other{{shown} Artikel sind schon im Bestand}}} other{{count, plural, one{{shown} Zeile ist schon da} other{{shown} Zeilen sind schon da}}}}",
   "takeOnNotYetAfter": "{parts}. Es ist noch nichts übernommen.",
+  "takeOnNotForSale": "{count, plural, one{{shown} Zeile hat keinen Preis: Der Artikel wird als nicht verkäuflich übernommen ({names}).} other{{shown} Zeilen haben keinen Preis: Die Artikel werden als nicht verkäuflich übernommen ({names}).}}",
   "takeOnNotYet": "Es ist noch nichts übernommen.",
   "takeOnNothingLost": "Die Verbindung wurde unterbrochen, verloren ist nichts. Fahren Sie fort: Es geht dort weiter, wo es aufgehört hat, und nichts wird doppelt übernommen.",
   "takeOnChooseAgain": "Datei noch einmal wählen",

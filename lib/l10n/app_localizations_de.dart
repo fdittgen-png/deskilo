@@ -397,6 +397,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get accountCredit => 'Guthaben auf dem Konto';
 
   @override
+  String get accountCreditNoteIssued => 'Gutschrift ausgestellt';
+
+  @override
+  String get accountCreditNoteVoided => 'Gutschrift storniert';
+
+  @override
   String get accountImputationHint =>
       'Ihr Guthaben kann offene Rechnungen begleichen — der Space rechnet es beim Zuordnen der Zahlungen an.';
 
@@ -14957,7 +14963,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get demoNameCentralDepot => 'Zentrallager';
 
   @override
+  String get demoNameCleaningCloths => 'Putztücher';
+
+  @override
   String get demoNameCoffeeBeans => 'Kaffeebohnen';
+
+  @override
+  String get demoNameCoffeeSet => 'Kaffee-Geschenkset';
 
   @override
   String get demoNameDepotReserve => 'Depotreserve';
@@ -14997,6 +15009,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get demoNameParking => 'Parkplätze';
+
+  @override
+  String get demoNamePostcards => 'Postkarten';
 
   @override
   String get demoNameRed => 'Rot';
@@ -22489,6 +22504,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureStockReceivingTitle => 'Wareneingang ins Lager';
+
+  @override
+  String get featureStockRecipesDesc =>
+      'Ein Gericht oder ein Set nennt seine Bestandteile mit Menge und Verlust, und die Seite des Artikels sagt, wie viele sich aus dem Bestand noch machen lassen.';
+
+  @override
+  String get featureStockRecipesTitle => 'Woraus ein Artikel besteht';
 
   @override
   String get featureStockReorderDesc =>
@@ -30112,6 +30134,64 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get itemCompositionAdd => 'Bestandteil hinzufügen';
+
+  @override
+  String get itemCompositionAsItem => 'Wie beim ganzen Artikel';
+
+  @override
+  String get itemCompositionEdit => 'Bestandteile bearbeiten';
+
+  @override
+  String get itemCompositionEmptied =>
+      'Ohne Bestandteile gespeichert, ist dies wieder ein gewöhnlicher Artikel mit eigenem Bestand.';
+
+  @override
+  String itemCompositionEnough(String quantity) {
+    return 'Reicht für $quantity';
+  }
+
+  @override
+  String get itemCompositionEnoughUnknown =>
+      'Wie viele sich machen lassen, kann nicht gesagt werden: Die Einheit eines Bestandteils lässt sich nicht mehr umrechnen. Bearbeiten Sie die Bestandteile.';
+
+  @override
+  String get itemCompositionNone =>
+      'Keine Bestandteile: Dieser Artikel wird selbst im Bestand geführt.';
+
+  @override
+  String get itemCompositionPart => 'Bestandteil';
+
+  @override
+  String itemCompositionPer(String unit) {
+    return 'Mengen für 1 $unit';
+  }
+
+  @override
+  String get itemCompositionReadAgain => 'Bestandteile neu lesen';
+
+  @override
+  String get itemCompositionRemove => 'Diesen Bestandteil entfernen';
+
+  @override
+  String get itemCompositionStale =>
+      'Die Bestandteile wurden inzwischen gespeichert. Ihre Eingaben stehen noch hier; wenn Sie neu lesen, tritt das Gespeicherte an ihre Stelle.';
+
+  @override
+  String get itemCompositionTitle => 'Besteht aus';
+
+  @override
+  String get itemCompositionWaste => 'Verlust (%)';
+
+  @override
+  String itemCompositionWasteOnTop(String quantity, String percent) {
+    return '$quantity, dazu $percent Verlust';
+  }
+
+  @override
+  String get itemCompositionWhole => 'Der ganze Artikel';
+
+  @override
   String get itemGroupAssignNone => 'Keine Gruppe';
 
   @override
@@ -30414,6 +30494,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get itemKindService => 'Eine Leistung: kein Bestand wird geführt';
+
+  @override
+  String get itemPriceFree => 'Kostenlos';
+
+  @override
+  String get itemPriceNotSold => 'Nicht verkauft';
 
   @override
   String journalBlocked(String roles) {
@@ -32557,6 +32643,12 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get lineItemNotBought => 'Wird nicht mehr eingekauft';
+
+  @override
+  String get lineItemNotSold => 'Wird nicht mehr verkauft';
+
+  @override
   String get lineLess => 'Einzelheiten dieser Position schließen';
 
   @override
@@ -32694,6 +32786,19 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get linePricesUnchecked =>
       'Entwurf gespeichert, aber seine Preise konnten nicht zurückgelesen werden. Speichern Sie ihn erneut, bevor Sie fortfahren.';
+
+  @override
+  String get lineSellsGoods => 'Ware';
+
+  @override
+  String get lineSellsHelp =>
+      'Ohne Antwort nennt die Rechnung weder Waren noch Dienstleistungen.';
+
+  @override
+  String get lineSellsQuestion => 'Ware oder Dienstleistung?';
+
+  @override
+  String get lineSellsService => 'Dienstleistung';
 
   @override
   String lineServiceUnitNotOffered(String unit) {
@@ -43590,6 +43695,27 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String projectsAlsoPlanned(String work, String from, String until) {
+    return 'Auch geplant: $work, $from bis $until';
+  }
+
+  @override
+  String projectsAlsoPlannedMore(
+    String work,
+    String from,
+    String until,
+    int more,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: 'Auch geplant: $work, $from bis $until, und $more weitere',
+      one: 'Auch geplant: $work, $from bis $until, und $more weiteres',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String projectsAmount(int decimals) {
     String _temp0 = intl.Intl.pluralLogic(
       decimals,
@@ -43615,6 +43741,72 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsBillable => 'Berechenbar';
+
+  @override
+  String get projectsBookingCancelled =>
+      'Die Buchung des Platzes wurde storniert';
+
+  @override
+  String get projectsBookingCheckedIn => 'Am reservierten Platz eingecheckt';
+
+  @override
+  String get projectsBookingCompleted => 'Der reservierte Platz wurde genutzt';
+
+  @override
+  String get projectsBookingGone =>
+      'Die Buchung wurde storniert oder ist nicht mehr da.';
+
+  @override
+  String get projectsBookingLink =>
+      'Diese Buchung mit einem Projekt verknüpfen';
+
+  @override
+  String get projectsBookingLinkHere =>
+      'Diese Buchung mit dem Projekt verknüpfen';
+
+  @override
+  String projectsBookingMoved(String state) {
+    return '$state. Die Buchung hat jetzt andere Zeiten.';
+  }
+
+  @override
+  String get projectsBookingNotAllowed =>
+      'Sie dürfen in diesem Betrieb keine Plätze buchen.';
+
+  @override
+  String get projectsBookingNotOnTeam =>
+      'Sie gehören nicht zum Team dieses Projekts.';
+
+  @override
+  String get projectsBookingNotYours => 'Die Buchung gehört jemand anderem.';
+
+  @override
+  String get projectsBookingOffers => 'Buchungen ohne Projekt';
+
+  @override
+  String get projectsBookingOpen => 'Buchung öffnen';
+
+  @override
+  String get projectsBookingOutside =>
+      'Die Buchung liegt außerhalb der Projektdaten.';
+
+  @override
+  String get projectsBookingPlace => 'Reservierter Platz';
+
+  @override
+  String get projectsBookingReserved => 'Ein Platz ist reserviert';
+
+  @override
+  String get projectsBookingStays =>
+      'Die Buchung des Platzes bleibt. Storniert wird sie nur an der Buchung selbst.';
+
+  @override
+  String get projectsBookingTimes =>
+      'Tag und Zeiten kommen aus der Buchung. Ändern Sie sie dort.';
+
+  @override
+  String get projectsBookingUndecided =>
+      'Die Buchung wartet noch auf eine Entscheidung.';
 
   @override
   String get projectsBudget => 'Budget';
@@ -44149,6 +44341,30 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsRequired => 'Erforderlich';
+
+  @override
+  String get projectsReserve => 'Platz reservieren';
+
+  @override
+  String projectsReserveFor(String project) {
+    return 'Für $project: Ihre Buchung wird dort ein Termin.';
+  }
+
+  @override
+  String projectsReserveKept(String reason) {
+    return 'Ihre Buchung gilt, steht aber noch nicht im Projekt. $reason';
+  }
+
+  @override
+  String get projectsReserveLeave => 'Ohne das Projekt buchen';
+
+  @override
+  String get projectsReserveSeries =>
+      'Es wurden mehrere Buchungen gemacht. Verknüpfen Sie die passenden im Projekt oder auf der Seite Zeit.';
+
+  @override
+  String get projectsReserveWaits =>
+      'Die Buchung wartet auf eine Entscheidung. Sobald sie gilt, können Sie sie im Projekt oder auf der Seite Zeit verknüpfen.';
 
   @override
   String get projectsReviewBill => 'Lieferantenrechnung prüfen';
@@ -44860,6 +45076,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchaseOrderItem => 'Katalogartikel';
+
+  @override
+  String purchaseOrderItemsNotBought(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel werden nicht eingekauft',
+      one: '$count Artikel wird nicht eingekauft',
+    );
+    return '$_temp0';
+  }
 
   @override
   String purchaseOrderLastPaid(String amount, String date) {
@@ -52843,6 +53070,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'inventar, inventur, produkte';
 
   @override
+  String get searchWordsFunctionStockRecipes =>
+      'Rezept, Rezeptur, Zutaten, Stückliste, Set, Bündel, Gericht, Menü, Bestandteile, Portionen';
+
+  @override
   String get searchWordsFunctionStockReorder => 'nachbestellen, ausverkauft';
 
   @override
@@ -52862,7 +53093,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsMemberTime =>
-      'Stundenzettel, Arbeitsstunden, Stunden erfassen, meine Stunden, Timer, Stoppuhr, Start und Stopp';
+      'Stundenzettel, Arbeitsstunden, Stunden erfassen, meine Stunden, Timer, Stoppuhr, Start und Stopp, Raum für ein Projekt reservieren, Buchung verknüpfen';
+
+  @override
+  String get searchWordsPageItems =>
+      'nicht zu verkaufen, unverkäuflich, nur einkaufen, ich verkaufe das, ich kaufe das ein, kostenlos, gratis, geschenk, zugabe, verbrauchsmaterial';
 
   @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>
@@ -62159,6 +62394,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'diese Vermietung steht auch in einer anderen Zeile. Entfernen Sie eine der beiden';
 
   @override
+  String get standaloneFieldSells => 'ob es Ware oder eine Dienstleistung ist';
+
+  @override
   String get standaloneFieldService =>
       'eine Leistung des Katalogs, die angeboten wird';
 
@@ -63266,10 +63504,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockEditInventoryUnitChoice => 'Lagereinheit';
 
   @override
-  String get stockEditInventoryUnitFixed =>
-      'Festgelegt: der Bestand hat sich in dieser Einheit bereits bewegt.';
-
-  @override
   String stockEditItemTitle(String item) {
     return 'Lagereinstellungen von $item';
   }
@@ -63279,7 +63513,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ihre Rolle darf den Bestand ansehen, aber nicht ändern.';
 
   @override
-  String get stockEditPurchasable => 'Kann eingekauft werden';
+  String get stockEditPurchasable => 'Ich kaufe das ein';
 
   @override
   String get stockEditPurchaseUnit => 'Einkaufseinheit';
@@ -63294,7 +63528,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockEditSave => 'Speichern';
 
   @override
-  String get stockEditSellable => 'Kann verkauft werden';
+  String get stockEditSellable => 'Ich verkaufe das';
 
   @override
   String get stockEditShelfLife => 'Haltbarkeit (Tage)';
@@ -63484,6 +63718,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockItemAttentionNoPrice => 'Kein Preis';
 
   @override
+  String get stockItemCodeCheckHint =>
+      'Die letzte Ziffer passt nicht zu den anderen. Prüfen Sie den Code oder speichern Sie ihn so.';
+
+  @override
+  String stockItemCodeTakenBy(String name) {
+    return '„$name“ hat diesen Code bereits.';
+  }
+
+  @override
   String get stockItemEditDetails => 'Artikel bearbeiten';
 
   @override
@@ -63521,6 +63764,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockItemFilterNoHome => 'Ohne festen Lagerort';
 
   @override
+  String get stockItemFixedOnceMoved =>
+      'Kann nicht mehr geändert werden, sobald sich der Bestand bewegt hat.';
+
+  @override
   String stockItemFormBeforeVat(String net, String rate) {
     return '$net ohne MwSt. · MwSt. $rate';
   }
@@ -63549,7 +63796,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String stockItemFormStockBy(String permission) {
-    return 'Einheit, Barcode, Heimatort und Verkaufseinheit ändert, wer die Berechtigung „$permission“ hat.';
+    return 'Einheit, Barcode, Heimatort, Verkaufseinheit und ob Sie ihn verkaufen oder einkaufen, ändert, wer die Berechtigung „$permission“ hat.';
   }
 
   @override
@@ -63572,7 +63819,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockItemNewPriceInvalid =>
-      'Geben Sie einen Preis ein oder lassen Sie das Feld leer.';
+      'Das ist kein Preis. Geben Sie einen wie 4,50 ein, oder 0, wenn der Artikel kostenlos ist.';
 
   @override
   String get stockItemNewTitle => 'Neuer Artikel';
@@ -63606,10 +63853,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockItemPartService => 'Name, Preis, Steuersatz und Beschreibung';
 
   @override
-  String get stockItemPartSettings => 'Einheit und Barcode';
+  String get stockItemPartSettings =>
+      'Einheit, Barcode und ob Sie ihn verkaufen oder einkaufen';
 
   @override
   String get stockItemPlacesTitle => 'Wo er liegt';
+
+  @override
+  String get stockItemPriceAsk =>
+      'Was kostet er? Geben Sie 0 ein, wenn er kostenlos ist.';
 
   @override
   String get stockItemSectionGroupTags => 'Gruppe und Tags';
@@ -63628,6 +63880,20 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockItemSeeWhere => 'Alle Orte ansehen';
+
+  @override
+  String get stockItemSellInDetails =>
+      'Schalten Sie es in den Details des Artikels ein; dort wird nach dem Preis gefragt.';
+
+  @override
+  String stockItemTrackingStays(String date) {
+    return 'Der Bestand bewegt sich seit dem $date, deshalb bleibt die Verfolgung.';
+  }
+
+  @override
+  String stockItemUnitStays(String date) {
+    return 'Der Bestand bewegt sich seit dem $date, deshalb bleibt die Einheit.';
+  }
 
   @override
   String get stockItemsEmpty =>
@@ -64312,6 +64578,56 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get stockReasonCombinationDuplicate =>
       'Zwei Varianten haben dieselbe Kombination.';
+
+  @override
+  String get stockReasonCompositionChoose =>
+      'Wählen Sie einen Bestandteil aus.';
+
+  @override
+  String get stockReasonCompositionDepth =>
+      'Mit diesem Bestandteil wären die Artikel zu tief verschachtelt. Nennen Sie hier stattdessen dessen eigene Bestandteile.';
+
+  @override
+  String get stockReasonCompositionHasStock =>
+      'Dieser Artikel hat eigenen Bestand, und ein Artikel aus Bestandteilen wird nie selbst geführt. Brauchen Sie seinen Bestand zuerst auf oder buchen Sie ihn aus, dann nennen Sie die Bestandteile.';
+
+  @override
+  String stockReasonCompositionHeld(String quantity) {
+    return '$quantity dieses Artikels sind im Bestand, und ein Artikel aus Bestandteilen wird nie selbst geführt. Brauchen Sie diesen Bestand zuerst auf oder buchen Sie ihn aus, dann nennen Sie die Bestandteile.';
+  }
+
+  @override
+  String get stockReasonCompositionInsideItself =>
+      'Ein Artikel kann nicht aus sich selbst bestehen, und dieser Bestandteil ist oder enthält den Artikel. Wählen Sie einen anderen.';
+
+  @override
+  String stockReasonCompositionLevels(String levels) {
+    return 'Artikel dürfen bis zu $levels Ebenen tief verschachtelt sein, und dieser Bestandteil ginge tiefer. Nennen Sie hier stattdessen dessen eigene Bestandteile.';
+  }
+
+  @override
+  String get stockReasonCompositionQuantity =>
+      'Die Menge muss über null liegen.';
+
+  @override
+  String get stockReasonCompositionService =>
+      'Eine Leistung hat keinen Bestand und kann kein Bestandteil sein. Wählen Sie eine Ware.';
+
+  @override
+  String get stockReasonCompositionTwice =>
+      'Dieser Bestandteil steht zweimal in der Liste. Fassen Sie beide Mengen in einer Zeile zusammen.';
+
+  @override
+  String get stockReasonCompositionUnitFactor =>
+      'Diese Einheit lässt sich nicht in die Einheit umrechnen, in der der Bestandteil geführt wird. Wählen Sie eine andere Einheit oder ergänzen Sie die Umrechnung beim Bestandteil.';
+
+  @override
+  String get stockReasonCompositionVariant =>
+      'Dieser Bestandteil hat Varianten: Wählen Sie eine aus.';
+
+  @override
+  String get stockReasonCompositionWaste =>
+      'Der Verlust ist ein Prozentsatz von 0 bis unter 100.';
 
   @override
   String get stockReasonConversionSameUnit =>
@@ -67384,6 +67700,19 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get takeOnNoTable =>
       'Diese Datei ist keine Tabelle. Speichern Sie Ihre Tabelle als Excel-Datei (.xlsx) oder als CSV und wählen Sie diese Datei.';
+
+  @override
+  String takeOnNotForSale(int count, String shown, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$shown Zeilen haben keinen Preis: Die Artikel werden als nicht verkäuflich übernommen ($names).',
+      one:
+          '$shown Zeile hat keinen Preis: Der Artikel wird als nicht verkäuflich übernommen ($names).',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get takeOnNotReached =>

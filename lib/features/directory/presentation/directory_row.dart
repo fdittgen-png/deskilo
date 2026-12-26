@@ -58,7 +58,7 @@ class DirectoryRow extends StatelessWidget {
         if (description.isNotEmpty) Text(description, maxLines: 2, overflow: TextOverflow.ellipsis),
         for (final service in place.services.take(_servicesShown))
           Text(
-            publicServiceLine(l10n, service, format.moneyNamed(service.currency).formatMinor(service.priceMinor)),
+            publicServiceLine(l10n, service, publicServicePrice(l10n, service, format.moneyNamed(service.currency).formatMinor)),
           ),
         PublicProfileSigns(workspace: place),
       ],

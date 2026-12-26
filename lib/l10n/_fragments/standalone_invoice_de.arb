@@ -347,5 +347,26 @@
   "invoiceNewMemberMonth": "Monatsrechnung eines Mitglieds",
   "@invoiceNewMemberMonth": {
     "description": "Second choice of New invoice: the bill of one month of a member"
-  }
+  },
+  "lineSellsQuestion": "Ware oder Dienstleistung?",
+  "@lineSellsQuestion": {
+    "description": "Question on a line typed freely of a quote, an order or an invoice: what the line sells"
+  },
+  "lineSellsGoods": "Ware",
+  "@lineSellsGoods": {
+    "description": "Answer to lineSellsQuestion: the line sells goods"
+  },
+  "lineSellsService": "Dienstleistung",
+  "@lineSellsService": {
+    "description": "Answer to lineSellsQuestion: the line sells a service"
+  },
+  "lineSellsHelp": "Ohne Antwort nennt die Rechnung weder Waren noch Dienstleistungen.",
+  "@lineSellsHelp": {
+    "description": "Help under lineSellsQuestion"
+  },
+  "standaloneFieldSells": "ob es Ware oder eine Dienstleistung ist",
+  "@standaloneFieldSells": {
+    "description": "A part of a line that is missing or wrong, in the list of what an invoice still needs"
+  },
+  "lineItemNotSold": "Wird nicht mehr verkauft"
 }

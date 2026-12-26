@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/jurisdiction/installed_invoice_rules.dart';
 import '../../../core/time/business_day_providers.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/guarded.dart';
@@ -110,6 +111,13 @@ final businessNoVatProvider = Provider.autoDispose<({bool exempt, String wording
   final regime = vatRegimeFromWire(workspace.vatRegime);
   if (regime == VatRegime.vatRegistered) return null;
   return (exempt: regime == VatRegime.exempt, wording: workspace.taxExemptionReason.trim());
+});
+
+/// Whether a line typed freely is asked if it sells goods or a service: the open business charges VAT, and the invoices of
+/// its country state it. False while the business is not read yet.
+final asksGoodsOrServiceProvider = Provider.autoDispose<bool>((ref) {
+  final workspace = ref.watch(currentWorkspaceProvider).value;
+  return workspace != null && ref.watch(businessChargesVatProvider) && statesGoodsOrServices(workspace.countryCode);
 });
 
 /// The business that is open, as far as it is known now; a provider that asks does not run again when it changes.

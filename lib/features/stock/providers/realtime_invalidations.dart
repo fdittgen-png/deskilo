@@ -5,6 +5,7 @@
 // the change feed: the other entries serve this app's own writes (savedTo).
 import '../../../core/realtime/invalidation_registry.dart';
 import '../application/stock_opening_read.dart';
+import 'item_composition_providers.dart';
 import 'stock_item_providers.dart';
 import 'stock_providers.dart' show stockItemsProvider, stockLedgerReads, stockRegistryWalkProvider, stockReplenishmentProvider;
 
@@ -16,7 +17,9 @@ final stockInvalidations = [
     stockRegistryWalkProvider,
     stockOpeningProvider,
     stockOpeningOfferProvider,
+    itemCompositionListProvider, // how many can still be made
   ]),
+  InvalidationContribution(const ['item_compositions'], [itemCompositionListProvider]),
   // An item is a service that is kept in stock: a new one has never moved, so its opening stock can be entered.
   InvalidationContribution(const ['services'], [stockItemsProvider, stockOpeningOfferProvider]),
   // The list of items shows the barcodes. It starts again at its first page, so not with every change of a service that

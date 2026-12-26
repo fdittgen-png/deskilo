@@ -6,6 +6,8 @@
   "accountPaymentAwaitingMatch": "Recibido, pendiente de conciliar",
   "accountInvoiceVoided": "Factura anulada",
   "accountInvoiceRegrouped": "Incluido en una factura de liquidación",
+  "accountCreditNoteVoided": "Nota de crédito anulada",
+  "accountCreditNoteIssued": "Nota de crédito emitida",
   "accountInvoiceIssued": "Factura emitida",
   "accountUsageCorrected": "Consumo facturable corregido",
   "accountUsageMinutes": "{minutes, plural, one{{minutes} minuto} other{{minutes} minutos}}",

@@ -6,6 +6,8 @@
   "accountPaymentAwaitingMatch": "Eingegangen, wartet auf Zuordnung",
   "accountInvoiceVoided": "Rechnung storniert",
   "accountInvoiceRegrouped": "In einer Sammelrechnung enthalten",
+  "accountCreditNoteVoided": "Gutschrift storniert",
+  "accountCreditNoteIssued": "Gutschrift ausgestellt",
   "accountInvoiceIssued": "Rechnung ausgestellt",
   "accountUsageCorrected": "Korrigierter abrechenbarer Verbrauch",
   "accountUsageMinutes": "{minutes, plural, one{{minutes} Minute} other{{minutes} Minuten}}",

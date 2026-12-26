@@ -13,7 +13,7 @@ import '../../features/money/domain/billing_rules.dart';
 import '../../features/money/domain/finance_overview.dart';
 import 'data/account_activity_repository.dart';
 import 'data/demo_money.dart';
-import 'data/money/demo_payment_apply.dart' show demoStillDue;
+import 'data/money/demo_payment_apply.dart' show demoRefundDue, demoStillDue;
 import 'demo_fixture.dart';
 import 'demo_space_ids.dart';
 import 'demo_space_routing.dart' show kDemoInstallationId;
@@ -109,6 +109,8 @@ List<FinanceInvoice> _billedOf(
       billingOnly: true,
       paymentReference: i.paymentReference,
       billedAs: billedAs,
+      creditsInvoice: i.creditsInvoice,
+      refundDueCents: i.refundDueCents,
     ),
 ];
 
@@ -122,8 +124,7 @@ FinanceOverview _overviewOf(
     for (final i in money.invoices)
       if (i.memberId == me &&
           i.voidedAt == null &&
-          i.kind != InvoiceKind.settlement &&
-          i.totalCents > 0)
+          i.kind != InvoiceKind.settlement)
         i,
   ];
   FinanceInvoice row(Invoice i) {
@@ -154,17 +155,13 @@ FinanceOverview _overviewOf(
       totalCents: i.totalCents,
       paidCents: paid,
       currency: i.currency,
-      state: i.settledByInvoiceId != null
-          ? FinanceState.closed
-          : paid <= 0
-          ? FinanceState.open
-          : paid >= i.totalCents
-          ? FinanceState.paid
-          : FinanceState.partiallyPaid,
+      state: _stateOf(i, money.invoiceMatchesStore[i.id]),
       reminderCount: reminders.length,
       lastReminderAt: reminders.isEmpty ? null : reminders.last,
       timezone: zones[i.workspaceId],
       paymentReference: _referenceOf(i, open: open),
+      creditsInvoice: i.creditOfInvoiceId != null,
+      refundDueCents: i.isCreditNote ? demoRefundDue(money, i) : null,
     );
   }
 
@@ -185,6 +182,16 @@ FinanceOverview _overviewOf(
           ),
     ],
   );
+}
+
+/// Where [invoice] stands by what was paid on it, [match]. On a credit note that is what was paid back, as the server says
+/// it: open until then, waiting while a second person has yet to approve it.
+FinanceState _stateOf(Invoice invoice, InvoiceMatch? match) {
+  if (invoice.settledByInvoiceId != null) return FinanceState.closed;
+  if (match == null) return FinanceState.open;
+  if (invoice.isCreditNote) return match.pending ? FinanceState.awaitingValidation : FinanceState.refunded;
+  if (match.paidCents <= 0) return FinanceState.open;
+  return match.paidCents >= invoice.totalCents ? FinanceState.paid : FinanceState.partiallyPaid;
 }
 
 /// #5212 — the reference a Demo invoice asks its payer to quote: the one the
@@ -259,6 +266,7 @@ List<AccountActivity> _invoiceRows(_Space s, String me) => [
             ? 'regrouped'
             : 'issued',
         amountCents: i.totalCents,
+        creditsInvoice: i.creditOfInvoiceId != null,
       ),
 ];
 

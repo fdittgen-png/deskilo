@@ -196,17 +196,30 @@ class ClassEntries {
     null => const [],
   };
 
-  /// The dated work of the projects, each in the row of its own.
-  static List<BoardItem<ClassEntry>> work(List<CalendarItem> items) => [
+  /// The dated work of the projects, each in the row of its own; what has no hour is a whole day of [zone].
+  static List<BoardItem<ClassEntry>> work(List<CalendarItem> items, BoardZone zone) => [
     for (final item in items)
       BoardItem(
         id: item.id,
         title: item.title,
-        placement: Placement(start: item.at, end: item.until ?? item.at, resourceId: _projectOf(item)),
+        placement: item.allDay
+            ? _wholeDay(item, zone)
+            : Placement(start: item.at, end: item.until ?? item.at, resourceId: _projectOf(item)),
         data: ProjectWork(item),
         tone: _projectOf(item),
       ),
   ];
+
+  /// The day of [zone] the [item] without an hour belongs to, in the row of its project.
+  static Placement _wholeDay(CalendarItem item, BoardZone zone) {
+    final day = zone.wallOf(item.at).day;
+    return Placement(
+      start: zone.instantOf(day, 0),
+      end: zone.instantOf(day + 1, 0),
+      resourceId: _projectOf(item),
+      allDay: true,
+    );
+  }
 
   static List<BoardResource> projects(List<CalendarItem> items) => [
     for (final MapEntry(:key, :value) in {
@@ -217,7 +230,7 @@ class ClassEntries {
   ];
 
   static String? _projectOf(CalendarItem item) => switch (item.link) {
-    ProjectLink(:final id) => id,
+    ProjectLink(:final id) || MemberTimeLink(project: final id) => id,
     _ => null,
   };
 }

@@ -33,21 +33,22 @@ class SupabaseStockConfigCommands implements StockConfigCommands {
             'default_receive_unit, default_receive_factor_num, default_receive_factor_den, '
             'item_units!item_units_workspace_id_item_id_fkey(unit, factor_num, factor_den, default_purchase, default_sale, price_cents), '
             'item_codes!item_codes_workspace_id_item_id_fkey(code, kind, unit, variant_id), '
-            'stock_movements!stock_movements_workspace_id_item_id_fkey(id)',
+            'stock_movements!stock_movements_workspace_id_item_id_fkey(occurred_at)',
           )
           .eq('workspace_id', workspaceId)
           .eq('id', itemId)
           .order('unit', referencedTable: 'item_units', ascending: true)
           .order('code', referencedTable: 'item_codes', ascending: true)
+          .order('occurred_at', referencedTable: 'stock_movements', ascending: true)
           .limit(1, referencedTable: 'stock_movements')
           .maybeSingle(),
     );
     if (row == null) return null;
     final r = JsonReader.of(row, context: 'services');
-    // #4546 -- whether the stock has moved (the inventory unit is then fixed on the item): the one movement the read embeds
-    final moved = r.objects('stock_movements', (m) => m.json);
+    // the oldest movement, which the read embeds: from then on the unit and the tracking are fixed
+    final moved = r.objects('stock_movements', (m) => m.dateTime('occurred_at'));
     return StockItemConfig(
-      hasMovements: moved.isNotEmpty,
+      movedSince: moved.firstOrNull,
       ownSale: OwnUnit.read(r, 'default_sale'),
       ownPurchase: OwnUnit.read(r, 'default_purchase'),
       ownReceive: OwnUnit.read(r, 'default_receive'),

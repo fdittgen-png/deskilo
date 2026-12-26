@@ -80,8 +80,7 @@ void main() {
           (i) =>
               i.memberId == journey.fixture.actor.memberId &&
               i.voidedAt == null &&
-              i.kind != InvoiceKind.settlement &&
-              i.totalCents > 0,
+              i.kind != InvoiceKind.settlement,
         );
     expect(
       overview.invoices.map((i) => i.id).toSet(),

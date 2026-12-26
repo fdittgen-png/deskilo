@@ -15,6 +15,9 @@ enum StandaloneLineFact {
   basis('basis'),
   supply('supply'),
   vatRate('vat_rate'),
+
+  /// What the line sells: another word than goods or service.
+  sells('sells'),
   amount('amount'),
   lineId('line_id'),
 

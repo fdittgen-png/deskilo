@@ -5,6 +5,8 @@
 // page opens over the form, which keeps what is typed, and asks only what the form does not hold; and nothing of the
 // service changes that was not changed by hand.
 import 'package:deskilo/core/demo/data/demo_money.dart';
+import 'package:deskilo/core/help/help_anchors.dart';
+import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/presentation/widgets/service_sheet.dart';
@@ -125,6 +127,12 @@ void main() {
     await _open(tester);
     expect(_key('stock-new-item-price'), findsOneWidget);
     expect(_key('services-duration'), findsNothing);
+  });
+
+  testWidgets('the help symbol of the form opens the section of the guide about it', (tester) async {
+    await _open(tester);
+    final symbols = tester.widgetList<HelpDot>(find.byType(HelpDot));
+    expect(symbols.map((s) => s.anchor), [MoneyHelpAnchor.moneyStockItemForm]);
   });
 
   testWidgets('from Services, a service opens its own sheet', (tester) async {

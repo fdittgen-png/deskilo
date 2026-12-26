@@ -194,7 +194,7 @@ void main() {
   testWidgets('a failed read says so, and Try again reads again', (
     tester,
   ) async {
-    final door = FakeProjectDoor()..refused.add('list');
+    final door = FakeProjectDoor()..refused.add('projects');
     await pumpProjects(tester, door);
 
     expect(find.byType(ReadFailureBanner), findsOneWidget);
@@ -220,7 +220,8 @@ void main() {
     await tester.tap(draft);
     await settle(tester);
     expect(door.callsOf('bill').single.$2, {'id': 't-1', 'project': 'p-1'});
-    expect(door.callsOf('list'), hasLength(2), reason: 'read again after it');
+    expect(door.callsOf('entries'), hasLength(2), reason: 'read again after it');
+    expect(door.callsOf('projects'), hasLength(1), reason: 'the projects did not change');
 
     door.refused.add('bill');
     await tester.tap(draft);

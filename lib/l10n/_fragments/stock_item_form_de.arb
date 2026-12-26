@@ -3,12 +3,18 @@
   "stockItemFormBeforeVat": "{net} ohne MwSt. · MwSt. {rate}",
   "stockItemFormServiceSettings": "Kategorie, Aktion und öffentliche Seite",
   "stockItemFormServicesBy": "Name, Preis, Steuersatz und Beschreibung ändert, wer die Berechtigung „{permission}“ hat.",
-  "stockItemFormStockBy": "Einheit, Barcode, Heimatort und Verkaufseinheit ändert, wer die Berechtigung „{permission}“ hat.",
+  "stockItemFormStockBy": "Einheit, Barcode, Heimatort, Verkaufseinheit und ob Sie ihn verkaufen oder einkaufen, ändert, wer die Berechtigung „{permission}“ hat.",
   "stockItemFormMoved": "Jemand anderes hat diesen Artikel inzwischen geändert. Gespeichert ist jetzt: {stored}. Prüfen Sie die Felder und speichern Sie noch einmal.",
   "stockItemFormPartly": "Gespeichert: {saved}. Nicht gespeichert: {open}. {reason}",
   "stockItemPartItem": "der neue Artikel",
   "stockItemPartService": "Name, Preis, Steuersatz und Beschreibung",
-  "stockItemPartSettings": "Einheit und Barcode",
+  "stockItemPartSettings": "Einheit, Barcode und ob Sie ihn verkaufen oder einkaufen",
   "stockItemPartSaleUnit": "Verkaufseinheit",
-  "stockItemPartHome": "Heimatort"
+  "stockItemPartHome": "Heimatort",
+  "stockItemFixedOnceMoved": "Kann nicht mehr geändert werden, sobald sich der Bestand bewegt hat.",
+  "stockItemUnitStays": "Der Bestand bewegt sich seit dem {date}, deshalb bleibt die Einheit.",
+  "stockItemTrackingStays": "Der Bestand bewegt sich seit dem {date}, deshalb bleibt die Verfolgung.",
+  "stockItemCodeTakenBy": "„{name}“ hat diesen Code bereits.",
+  "stockItemCodeCheckHint": "Die letzte Ziffer passt nicht zu den anderen. Prüfen Sie den Code oder speichern Sie ihn so.",
+  "stockItemSellInDetails": "Schalten Sie es in den Details des Artikels ein; dort wird nach dem Preis gefragt."
 }

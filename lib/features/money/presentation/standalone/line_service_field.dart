@@ -14,6 +14,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/dropdown_new_item.dart';
 import '../../domain/invoice_services.dart';
+import '../../domain/item_offer.dart';
 import '../../providers/money_providers.dart' show invoicingBusinessProvider;
 import '../../providers/standalone_invoice_providers.dart' show invoiceServicesProvider;
 import '../widgets/service_sheet.dart' show ServiceEditor;
@@ -104,6 +105,8 @@ class LineServiceField extends ConsumerWidget {
         if (held != null && !known) (held, form.pickedName ?? form.description.text),
         for (final s in services) (s.id, s.name),
       ],
+      // said once the services were read, and only while the line can be changed
+      helper: enabled && ItemOffer.leftServices(services, held) ? l.lineItemNotSold : null,
       newLabel: l.servicesNew,
       onNew: make == null || !enabled
           ? null

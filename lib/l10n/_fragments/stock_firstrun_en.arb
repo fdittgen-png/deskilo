@@ -71,7 +71,11 @@
   "@stockItemNewNameRequired": {
     "description": "#4350 a new item from the Stock page"
   },
-  "stockItemNewPriceInvalid": "Enter a price, or leave it empty.",
+  "stockItemPriceAsk": "What does it cost? Enter 0 if it is free.",
+  "@stockItemPriceAsk": {
+    "description": "An item that is sold was sent without a price: nothing typed is a question, a typed 0 is free of charge"
+  },
+  "stockItemNewPriceInvalid": "This is not a price. Enter one like 4.50, or 0 if it is free.",
   "@stockItemNewPriceInvalid": {
     "description": "#4350 a new item from the Stock page"
   }

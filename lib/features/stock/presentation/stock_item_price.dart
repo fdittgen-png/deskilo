@@ -7,8 +7,10 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/i18n/format_controller.dart';
+import '../../../core/i18n/item_price.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../money/domain/item_offer.dart';
 import '../../money/domain/service_item.dart';
 import '../../money/presentation/vat_price_label.dart';
 import '../../money/providers/money_providers.dart';
@@ -46,16 +48,30 @@ class StockItemPrices {
     return rate == null ? null : appFormatOf(context).ratePercent(rate.percent);
   }
 
-  /// The price of [row] alone; that there is none in words, never a zero nobody entered.
-  String price(BuildContext context, StockRegistryRow row) => switch (row.priceCents) {
-    final cents? => appFormatOf(context).money(cents),
-    null => context.l10n.stockItemAttentionNoPrice,
+  /// Whether the item of [row] is sold; one whose service could not be read is taken as sold.
+  bool sold(StockRegistryRow row) => switch (services[row.itemId]) {
+    final service? => ItemOffer.isSold(service),
+    null => true,
   };
 
-  /// The price of [row] with its VAT in one line, for a card; null without a price.
+  /// Whether [row] is offered for nothing: active, sold, and somebody entered 0 as its price.
+  bool free(StockRegistryRow row) => switch (services[row.itemId]) {
+    final service? => ItemOffer.sells(service) && row.priceCents == 0,
+    null => false,
+  };
+
+  /// The price of [row] alone, or [cents] where the page knows a newer one; that there is none in words, never a zero
+  /// nobody entered.
+  String price(BuildContext context, StockRegistryRow row, {int? cents}) => switch (cents ?? row.priceCents) {
+    final cents? => ItemPrice.cell(context.l10n, cents, appFormatOf(context).money, sold: sold(row)),
+    null => sold(row) ? context.l10n.stockItemAttentionNoPrice : context.l10n.itemPriceNotSold,
+  };
+
+  /// The price of [row] with its VAT in one line, for a card; null without a price and for an item that is not sold.
   String? sentence(BuildContext context, StockRegistryRow row) {
     final cents = row.priceCents;
-    if (cents == null) return null;
+    if (cents == null || !sold(row)) return null;
+    if (cents == 0) return context.l10n.itemPriceFree;
     final format = appFormatOf(context);
     final service = services[row.itemId];
     return grossPriceText(

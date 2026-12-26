@@ -13,11 +13,11 @@
   "@stockEditStockable": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditPurchasable": "Can be bought",
+  "stockEditPurchasable": "I buy this",
   "@stockEditPurchasable": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditSellable": "Can be sold",
+  "stockEditSellable": "I sell this",
   "@stockEditSellable": {
     "description": "#4169 the stock editors: a label or message"
   },

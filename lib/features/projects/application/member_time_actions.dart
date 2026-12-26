@@ -71,4 +71,8 @@ class MemberTimeActions {
   /// Takes [time], which came back, out for good.
   Future<void> remove(String workspace, MemberTime time) =>
       _repository.remove(workspace, id: time.id, project: time.project);
+
+  /// Takes the event [task], which the member made of their own booking, off its project; the booking stays.
+  Future<void> removeTask(String workspace, MemberTask task) =>
+      _repository.remove(workspace, id: task.id, project: task.project);
 }

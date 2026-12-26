@@ -89,8 +89,8 @@ void main() {
         'id': id, 'project': 'p-1', 'kind': 'Time', 'label': id, 'day': '2026-11-10', 'minutes': minutes, 'sell': sell,
       });
     }
-    container.listen(projectBookProvider(w), (_, _) {});
-    final entries = (await container.read(projectBookProvider(w).future)).entriesOf('p-1');
+    container.listen(projectWorkProvider((workspaceId: w, project: 'p-1')), (_, _) {});
+    final entries = (await container.read(projectWorkProvider((workspaceId: w, project: 'p-1')).future)).entriesOf('p-1');
     final draft = await door(w, 'invoice', {'project': 'p-1', 'request_id': 'r-1'});
     final commands = container.read(standaloneInvoiceCommandsProvider);
     final preview = await commands.preview(

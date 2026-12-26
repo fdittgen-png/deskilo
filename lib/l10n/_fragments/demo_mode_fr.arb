@@ -68,6 +68,14 @@
   "@demoNameInstallationCable": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
   },
+  "demoNameCleaningCloths": "Chiffons de nettoyage",
+  "@demoNameCleaningCloths": {
+    "description": "An item the Demo's shop uses up and does not sell: cloths to clean with. In the language the Demo was entered in"
+  },
+  "demoNamePostcards": "Cartes postales",
+  "@demoNamePostcards": {
+    "description": "An item the Demo's shop hands out free of charge: picture postcards. In the language the Demo was entered in"
+  },
   "demoNameTenClassCard": "Carte 10 cours",
   "@demoNameTenClassCard": {
     "description": "#4819 a studio pass the Demo sells, in the language the Demo was entered in"
@@ -107,6 +115,10 @@
   "demoNameBranchShop": "Boutique annexe",
   "@demoNameBranchShop": {
     "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameCoffeeSet": "Coffret café",
+  "@demoNameCoffeeSet": {
+    "description": "an item the Demo sells, two mugs packed with coffee beans, in the language the Demo was entered in"
   },
   "demoNameGiftBasket": "Panier garni",
   "@demoNameGiftBasket": {

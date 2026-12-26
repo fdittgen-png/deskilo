@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/i18n/item_price.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
@@ -19,6 +20,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/setup_step_layout.dart';
 import '../../../../l10n/dictionary_labels.dart';
+import '../../domain/item_offer.dart';
 import '../../domain/service_item.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/service_catalogue_providers.dart';
@@ -104,7 +106,7 @@ class _SetupServicesStepState extends ConsumerState<SetupServicesStep> {
             title: Text(s.name),
             subtitle: Text(
               [
-                money.formatMinor(s.priceCents),
+                ItemPrice.cell(l10n, s.priceCents, money.formatMinor, sold: ItemOffer.isSold(s)),
                 if (!s.active) l10n.servicesInactive,
               ].join(' · '),
             ),
@@ -163,7 +165,7 @@ class _Preview extends StatelessWidget {
             key: ValueKey('setup-services-preview-${s.id}'),
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.local_cafe_outlined),
-            title: Text('${s.name} — ${money.formatMinor(s.priceCents)}'),
+            title: Text('${s.name} — ${ItemPrice.cell(l10n, s.priceCents, money.formatMinor)}'),
           ),
       ],
     );

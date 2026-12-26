@@ -404,5 +404,29 @@
   "invoiceNewMemberMonth": "Bill of a member’s month",
   "@invoiceNewMemberMonth": {
     "description": "Second choice of New invoice: the bill of one month of a member"
+  },
+  "lineSellsQuestion": "Goods or service?",
+  "@lineSellsQuestion": {
+    "description": "Question on a line typed freely of a quote, an order or an invoice: what the line sells"
+  },
+  "lineSellsGoods": "Goods",
+  "@lineSellsGoods": {
+    "description": "Answer to lineSellsQuestion: the line sells goods"
+  },
+  "lineSellsService": "Service",
+  "@lineSellsService": {
+    "description": "Answer to lineSellsQuestion: the line sells a service"
+  },
+  "lineSellsHelp": "Without an answer the invoice states neither goods nor services.",
+  "@lineSellsHelp": {
+    "description": "Help under lineSellsQuestion"
+  },
+  "standaloneFieldSells": "whether it is goods or a service",
+  "@standaloneFieldSells": {
+    "description": "A part of a line that is missing or wrong, in the list of what an invoice still needs"
+  },
+  "lineItemNotSold": "No longer sold",
+  "@lineItemNotSold": {
+    "description": "Under the item or service of a line of a draft invoice, quote or order, or of a project sale: the line keeps it, new lines are not offered it"
   }
 }

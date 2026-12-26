@@ -1255,6 +1255,7 @@ Vous avez rendu un service à un client désigné aujourd'hui (une consultation,
 
 - Un autre client ou une autre date de prestation apporte le prix qui vaut pour eux. Un prix que vous avez saisi reste, tout comme le prix d’un brouillon enregistré. Un prix qui n’a pas pu être lu est signalé sous le prix.
 - Le taux de TVA montre toujours son chiffre et son origine : l’article, le service ou le taux habituel de l’entreprise. Une entreprise qui ne facture pas de TVA ne voit aucun taux, seulement le motif en vigueur.
+- Une entreprise française qui facture la TVA voit **Bien ou service ?** sur une ligne écrite en toutes lettres. Sa facture indique alors si elle porte sur des biens, des services ou les deux ; tant qu’une ligne reste sans réponse, elle n’indique rien. Un article ou un service du catalogue et une location le disent d’eux-mêmes.
 - La liste **Unité** contient les unités de votre entreprise et, avec elles, heure, jour, semaine, mois, année et forfait. Une nouvelle ligne commence à la pièce.
 - Le prix convenu avec un client vaut aussi sur une facture, même si l’entreprise n’utilise ni devis ni commandes. Si le prix ne peut pas être lu, un prix que vous avez saisi reste, et la ligne indique **Le prix configuré n'a pas pu être lu. Réessayez.** ; aucun autre prix ne prend sa place.
 - Le même champ client figure sur un devis et sur une commande. Un **Client sans nom** n'a pas encore de nom : choisissez-le, et sa fiche s'ouvre pour que vous puissiez le saisir.
@@ -1306,7 +1307,7 @@ Un avoir corrige une facture sans mois émise à bon droit : le client rend deux
 - Jamais plus que ce qui a été facturé. Une ligne peut être créditée en plusieurs avoirs, mais jamais au-delà de sa quantité facturée ; l'avoir qui prend le reste d'une ligne prend exactement ce qui reste de son montant.
 - Il réduit la facture une seule fois. Ce que l'avoir déduit n'est plus demandé : ni sur la facture, ni dans une relance, ni au rapprochement d'un paiement. Une facture soldée par les deux indique par exemple **Soldée : 3 559,20 € payés, 177,60 € crédités**, et son avoir **Déduit de la facture**.
 - Seul ce que le client a payé en trop est remboursé. **Rembourser les avoirs** sous **À faire** ne cite un avoir que tant qu'il reste quelque chose à rembourser, et le client porte alors **Vous devez** avec le montant.
-- Où le trouver. Le filtre **Avoirs** au-dessus de la liste des factures les montre tous, chacun nommé et avec un montant négatif ; ils réduisent le chiffre **Facturé** de leur mois. Sous **Ce qui s’est passé**, la facture nomme ses avoirs et l'avoir sa facture : touchez l'un pour l'ouvrir. Dessous figurent le motif, s'il a été enregistré, et ce qui a été remboursé et quand.
+- Où le trouver. Le filtre **Avoirs** au-dessus de la liste des factures les montre tous, chacun nommé et avec un montant négatif, ou de 0,00 quand la marchandise rendue et sa consigne s'annulent ; ils réduisent le chiffre **Facturé** de leur mois. Sous **Ce qui s’est passé**, la facture nomme ses avoirs et l'avoir sa facture : touchez l'un pour l'ouvrir. Dessous figurent le motif, s'il a été enregistré, et ce qui a été remboursé et quand.
 - Les marchandises vont où vous le choisissez. Pour des marchandises endommagées, **Le client les garde** est proposé, sinon **Retour à leur emplacement**. Celles qui reviennent sont enregistrées comme un retour client de l'avoir, jamais plus que ce qui est encore chez le client : les biens déjà rendus par le stock comptent.
 - Ce qui est imprimé. Le client lit la facture corrigée, les lignes créditées avec leur TVA et le motif.
 - Avoirs désactivés. **Plus** montre alors **Émettre un avoir (désactivé)**. Touchez-le et choisissez **Activer et continuer**. Il faut pour cela le droit **Modifier les réglages de l'espace** ; sans lui, vous lisez qui peut le faire.
@@ -1660,6 +1661,8 @@ Vous venez d’un autre logiciel et voulez retrouver ici vos clients, vos fourni
 
 **Les lignes refusées.** Chacune dit pourquoi, par exemple parce qu’un nom manque ou qu’un numéro figure deux fois. Les autres lignes peuvent être importées sans elle. **Enregistrer les lignes refusées** vous donne un tableau de ces seules lignes, chacune avec sa ligne dans votre fichier et la raison. Corrigez-les dans ce tableau et importez-le comme tout autre.
 
+**Les articles sans prix.** Une ligne dont le prix est vide est importée comme article non vendu. Le résultat dit combien il y en a et nomme les premiers. Écrivez 0 pour ce qui est gratuit. Pour vendre un tel article plus tard, ouvrez-le, choisissez **Modifier l’article** et activez **Je vends cet article** : le formulaire demande le prix.
+
 **Anciens et nouveaux numéros.** Quand des clients, des fournisseurs ou des articles sont importés, **Enregistrer les anciens et nouveaux numéros** vous donne un tableau avec le numéro dans l’ancien système à côté du numéro actuel. Pour un article, c’est le code-barres.
 
 **Annuler l’import d’un fichier.** Ouvrez le fichier sous **Fichiers déjà importés**, puis choisissez **Plus** → **Annuler l’import de ce fichier**. L’application demande **Annuler l’import de ce fichier ?** et dit ce qui se passe. Choisissez **Annuler l’import** ou **Laisser tel quel**. Les clients et les fournisseurs passent aux archives, les articles sont désactivés, et les quantités quittent de nouveau le stock par un mouvement distinct. Rien n’est supprimé, et le même fichier peut être importé de nouveau. Tant qu’une des fiches est utilisée, par exemple un client qui a une facture, l’import n’est pas annulé, et la page liste ce qui l’empêche.
@@ -1749,6 +1752,7 @@ Vous voulez une seule liste qui dise, pour chaque article et chaque variante, ce
 Ouvrez **Stock → Articles**. Chaque article montre son nom, son prix, ce qui est en stock et son emplacement de rangement, et un badge quand l’article attend quelque chose : *Stock bas* ou *Sans prix*. Sur un téléphone, chaque article est une carte ; sur une tablette tenue à l’horizontale ou un ordinateur, les articles forment un tableau aux colonnes **Nom**, **Prix TTC**, **TVA**, **En stock**, **Emplacement de rangement**, **Groupe** et **Statut**, trié d’un clic sur **Nom**, **Prix TTC** ou **En stock**. Une entreprise qui ne facture pas de TVA voit **Prix** et aucune colonne **TVA**. Un seul clic sur un article l’ouvre, pour tout voir et tout modifier ([La page d’un article](help:user.money.stock.item)) ; vous pouvez aussi agir depuis la liste ([Agir sur un article depuis la liste](help:user.money.stock.actions)).
 
 - **Filtrez** par un emplacement pour voir ce qui y est rangé et dans les emplacements en dessous, ou choisissez la puce *Sans emplacement de rangement* pour voir ce qui n’en a pas. La puce n’apparaît que tant que vous avez plus d’un emplacement, tout comme le *Pas d’emplacement de rangement* en gris sur un article : ce n’est pas un avertissement.
+- **Non vendu et gratuit.** Un article que vous ne vendez pas affiche **Non vendu** à la place d’un prix. La puce *Gratuit* garde les articles actifs que vous vendez au prix de 0 ; *Tous les articles* ramène les autres.
 - **Recherchez** par nom, code-barres ou adresse. Saisir ou scanner un code-barres dans la recherche et valider ouvre cet article.
 - Les longues listes se chargent par pages : choisissez *Afficher plus*.
 - Tant qu’il n’y a aucun article, la page dit *Aucun article pour l’instant. Ajoutez ce que vous vendez ou tenez en stock.* et propose **Ajouter un article**.
@@ -1782,19 +1786,12 @@ Vous voulez tout ce qui concerne un article au même endroit, et modifier chaque
 
 Sur un téléphone, touchez la carte d’un article dans **Stock → Articles** : il s’ouvre comme une page à part. Sur une tablette tenue à l’horizontale ou un ordinateur, cliquez sur sa ligne ou appuyez sur Entrée : il s’ouvre à côté de la liste, qui garde sa recherche, ses filtres et la coche. L’adresse nomme l’article ouvert : un lien ou un rechargement ouvre le même, et revenir en arrière le ferme. Chaque partie de la page a sa propre action, nommée d’après ce qu’elle modifie :
 
-- **Aperçu** : le prix, la TVA, l’unité, le code-barres et le dernier coût connu. **Modifier l’article** ouvre le formulaire du même nom.
+- **Aperçu** : le prix, la TVA, l’unité, le code-barres et le dernier coût connu. **Modifier l’article** ouvre [le formulaire du même nom](help:user.money.stock.item-form).
 - **Stock** : ce qui est en stock et l’emplacement de rangement, de l’article ou de chaque variante, et **Où il se trouve** : les premiers emplacements qui le contiennent (**Voir tous les emplacements** les montre tous). **Changer l’emplacement de rangement** dit où l’article est rangé : son allée, son étagère ou son bac. C’est un conseil pour le rangement, l’inventaire et le prélèvement : le stock peut être ailleurs, et le changer ne déplace rien. **Modifier les unités, les codes et le suivi** ouvre les réglages du stock de l’article.
 - **Groupe et puces**, là où l’entreprise les utilise : le groupe de l’article. **Changer de groupe** le déplace et montre d’où vient chaque réglage ; **Modifier les puces** lie ou retire ses puces.
 - **Variantes** : les variantes en vente, avec leurs propres prix. **Modifier les variantes** en ajoute ou les change.
+- **Composé de**, là où l’entreprise s’en sert : les composants d’un plat ou d’un lot, et combien on peut encore en faire. **Modifier les composants** les change. Lisez [De quoi un article est fait](help:user.money.stock.composition).
 - **Articles fournisseur** : les articles de fournisseurs qui désignent cet article. **Modifier les articles fournisseur** en associe un autre. Un article qui ne nomme pas d'unité propre suit l'unité dans laquelle le groupe de son article l'achète ; le premier choix de la liste, **Du groupe de l'article**, ramène au groupe. **Que commander** et la commande brouillon qui en est tirée achètent dans cette unité, en unités entières. Le prix est dans la devise des commandes à ce fournisseur, sinon dans celle de votre entreprise ; **Autre devise** la change. La liste dit ce que demande chaque fournisseur, par exemple **Atelier Plume · AP-204 · 215,00 € par pièce · 5 jours**. **Ne plus utiliser cet article** prend effet aussitôt, et **Annuler** revient en arrière : un article arrêté figure sous **Plus utilisés**, ne propose ni prix ni commande, et **Utiliser de nouveau cet article** le remet en usage.
-
-**Nouvel article** et **Modifier l’article** sont un seul formulaire. Il demande le nom, le **Prix TTC** avec le **Taux de TVA** à côté, l’unité dans laquelle l’article est **compté**, son code-barres et son emplacement d’origine. Sous le prix figure ce qui reste hors TVA, calculé pendant la saisie ; une entreprise qui ne facture pas de TVA voit un prix et aucun taux. Un nouvel article commence avec le taux du dernier article créé et, s’il n’y a qu’un emplacement, avec celui-ci.
-
-- **Plus** affiche la **Description** et l’**Unité de vente**, qui suit l’unité tant que vous n’en choisissez pas une autre. Pour un article existant, **Catégorie, promotion et page publique** ouvre le reste par-dessus le formulaire : ce que vous avez saisi reste en place et est enregistré avec le formulaire.
-- **Si une partie seulement a été enregistrée**, le formulaire reste ouvert et indique ce qui est enregistré, ce qui ne l’est pas et pourquoi. Enregistrez à nouveau : seul le reste est envoyé.
-- **Si quelqu’un d’autre a modifié l’article entre-temps**, le formulaire indique ce qui est enregistré maintenant. Un champ que vous n’avez pas touché prend la nouvelle valeur. Vérifiez les champs et enregistrez à nouveau.
-- **Si les taux de TVA ou les emplacements ne peuvent pas être lus**, le formulaire le dit et propose **Réessayer**.
-- **Qui peut modifier quoi.** Le nom, le prix, le taux et la description demandent le droit de gérer les services, le reste celui de gérer le stock. Ce que vous ne pouvez pas modifier est grisé, avec le droit nécessaire.
 
 **Bon à savoir**
 
@@ -1804,6 +1801,66 @@ Sur un téléphone, touchez la carte d’un article dans **Stock → Articles** 
 - Après un enregistrement, la page montre aussitôt la nouvelle valeur, la liste aussi.
 
 **Voir aussi:** [Le registre des articles](help:user.money.stock.registry) · [Groupes d’articles](help:user.money.stock.groups)
+
+<!-- anchor: user.money.stock.composition -->
+### De quoi un article est fait
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous vendez quelque chose que vous assemblez vous-même, un plat ou un coffret cadeau, et vous voulez savoir combien vous pouvez encore en faire avec le stock.
+
+Ouvrez l’article dans **Stock → Articles** (il faut la fonction *De quoi un article est fait*). La carte **Composé de** énumère ses composants.
+
+1. Choisissez **Modifier les composants**, puis le premier **Composant**. Saisissez la **Quantité** qui entre dans une unité de l’article, son **Unité** et la **Perte (%)**.
+2. **Ajouter un composant** ajoute le suivant, **Retirer ce composant** en enlève un.
+3. Enregistrez. La carte montre les composants et, par exemple, **Suffit pour 14**.
+
+- **Quantité et unité.** Vous pouvez employer toute unité à partir de laquelle le composant se convertit, par exemple des grammes d’une farine tenue en kilos.
+- **La perte** est ce qui se perd en route. Elle s’ajoute à la quantité : 0,25 kg avec 2 % de perte demandent 0,255 kg.
+- **Suffit pour** est calculé sur ce qui se trouve dans vos propres emplacements, perte comprise. Le composant qui s’épuise le premier décide. Seules les personnes qui peuvent voir le stock lisent ce nombre. Quand une unité n’est plus convertible, la carte le dit au lieu d’afficher un nombre.
+- **Variantes.** Une variante sans composants propres est faite **Comme pour tout l’article**. **Modifier les composants** sous la variante lui en donne.
+- **Des articles faits d’articles.** Un composant peut lui-même être composé : les articles peuvent être imbriqués sur cinq niveaux au plus, et chaque composant figure une seule fois dans une liste.
+- **Pas de stock propre.** Un article composé n’est pas tenu en stock. Tant qu’il en reste, le formulaire refuse les composants et dit combien il y en a : écoulez-le ou sortez-le d’abord. Une fois le dernier composant retiré, c’est de nouveau un article ordinaire.
+
+**Bon à savoir**
+
+- La vente d’un tel article ne sort pas encore ses composants du stock.
+- Des composants enregistrés ne sont jamais écrasés : chaque enregistrement est une nouvelle liste, qui vaut à partir de son jour.
+- Changer les composants demande le droit de gérer les prestations ou celui de gérer le stock. Qui peut seulement voir le stock lit la carte, sans le bouton.
+- Quand quelqu’un d’autre a enregistré les composants entre-temps, votre saisie reste dans le formulaire. **Relire les composants** montre les siens.
+
+**Voir aussi:** [La page d’un article](help:user.money.stock.item) · [Le registre des articles](help:user.money.stock.registry)
+
+<!-- anchor: user.money.stock.item-form -->
+### Nouvel article et Modifier l’article
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous voulez dire ce qu’est un article, combien il coûte, et si vous le vendez, l’achetez ou les deux.
+
+**Nouvel article** et **Modifier l’article** sont un seul formulaire. Il demande le nom, si vous vendez et achetez l’article, le **Prix TTC** avec le **Taux de TVA** à côté, l’unité dans laquelle l’article est **compté**, son code-barres et son emplacement d’origine. Sous le prix figure ce qui reste hors TVA, calculé pendant la saisie ; une entreprise qui ne facture pas de TVA voit un prix et aucun taux. Un nouvel article commence avec le taux du dernier article créé et, s’il n’y a qu’un emplacement, avec celui-ci.
+
+**À quoi sert l’article.** Deux interrupteurs le disent ; pour un nouvel article, les deux sont activés.
+
+- **Je vends cet article** le propose sur une facture, un devis et une commande client, et à la caisse. Désactivez-le pour ce que vous consommez vous-même : le formulaire ne demande alors aucun prix, et la liste indique **Non vendu**. Un prix déjà saisi est conservé et réapparaît quand vous le réactivez.
+- **J’achète cet article** le propose sur un bon de commande et sur une facture fournisseur.
+- Une ligne qui contient déjà l’article le garde et indique **N’est plus vendu** ou **N’est plus acheté**. Rien de ce que vous avez écrit ne change.
+
+**Le prix.** Un article que vous vendez en a besoin. Si vous le laissez vide, le formulaire demande : *Combien coûte-t-il ? Saisissez 0 s’il est gratuit.* Avec 0, l’article est gratuit : la liste, la page de l’article, la caisse et votre page publique indiquent **Gratuit**. Une facture, un devis et un ticket affichent le montant.
+
+**Ce qui ne change plus.** Dès que le stock a bougé, vous ne pouvez plus changer l’unité dans laquelle l’article est compté, ni son suivi. Le formulaire et **Modifier les unités, les codes et le suivi** disent depuis quand.
+
+**Un code déjà utilisé.** Si un autre article a déjà ce code, le formulaire nomme cet article. **L’ouvrir** l’affiche par-dessus votre formulaire, qui garde ce que vous avez saisi.
+
+**Depuis un bon de commande.** La liste **Article du catalogue** d’une ligne se termine par **Nouvel article**, qui ouvre ce formulaire, et **Nouveau service**, pour ce que vous ne gardez pas en stock. Votre rôle décide de ce que vous voyez. Ce que vous créez figure aussitôt sur la ligne. S’il manque un article dans la liste, son interrupteur **J’achète cet article** est désactivé : le bon indique sous ses lignes combien d’articles ne sont pas achetés, et **Articles** vous y mène.
+
+- **Plus** affiche la **Description** et l’**Unité de vente**, qui suit l’unité tant que vous n’en choisissez pas une autre. Pour un article existant, **Catégorie, promotion et page publique** ouvre le reste par-dessus le formulaire : ce que vous avez saisi reste en place et est enregistré avec le formulaire.
+- **Si une partie seulement a été enregistrée**, le formulaire reste ouvert et indique ce qui est enregistré, ce qui ne l’est pas et pourquoi. Enregistrez à nouveau : seul le reste est envoyé.
+- **Si quelqu’un d’autre a modifié l’article entre-temps**, le formulaire indique ce qui est enregistré maintenant. Un champ que vous n’avez pas touché prend la nouvelle valeur. Vérifiez les champs et enregistrez à nouveau.
+- **Si les taux de TVA ou les emplacements ne peuvent pas être lus**, le formulaire le dit et propose **Réessayer**.
+- **Qui peut modifier quoi.** Le nom, le prix, le taux et la description demandent le droit de gérer les services, le reste celui de gérer le stock. Ce que vous ne pouvez pas modifier est grisé, avec le droit nécessaire.
+
+**Voir aussi:** [La page d’un article](help:user.money.stock.item) · [Le registre des articles](help:user.money.stock.registry)
 
 <!-- anchor: user.money.stock.groups -->
 ### Groupes d’articles
@@ -2288,6 +2345,7 @@ Vous appartenez à plusieurs espaces et vous voulez toutes vos factures, vos pai
 **Bon à savoir**
 
 - **À payer** met en premier ce qui est en retard, puis ce qui reste à payer. « Rien à payer — vous êtes à jour » s'affiche quand vous ne devez rien.
+- **Votre avoir** y vient en dernier : les avoirs qu'une entreprise doit encore vous rembourser, chacun avec ce qu'il en reste, et leur somme au-dessus de la liste. Un avoir qui a seulement réduit une facture que vous n'aviez pas payée se trouve sous **Payées** et indique **Déduit de la facture**.
 - **Rappels** liste les rappels que vous avez reçus, avec leur niveau.
 - L'historique complet, l'usage et les autres serveurs sont accessibles depuis le même écran.
 - Une facture encore à payer affiche **Référence à indiquer** : la référence imprimée sur la facture, fixée à son émission. Copiez-la avec le bouton de copie et indiquez-la dans votre virement, pour que l'entreprise retrouve votre paiement sur son relevé. Une facture plus ancienne, ou venant d'un serveur qui ne la donne pas, n'en affiche aucune.

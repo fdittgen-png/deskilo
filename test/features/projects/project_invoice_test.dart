@@ -76,8 +76,8 @@ void main() {
       await door(w, 'add', {
         'id': 't-1', 'project': 'p-1', 'kind': 'Time', 'label': 'Draft', 'day': '2026-11-10', 'minutes': 90, 'sell': '80',
       });
-      container.listen(projectBookProvider(w), (_, _) {});
-      await container.read(projectBookProvider(w).future);
+      container.listen(projectWorkProvider((workspaceId: w, project: 'p-1')), (_, _) {});
+      await container.read(projectWorkProvider((workspaceId: w, project: 'p-1')).future);
     });
     addTearDown(container.dispose);
     final router = GoRouter(
@@ -133,7 +133,7 @@ void main() {
     expect(num.parse(field('standalone-line-1-price')), 120);
     expect(find.byKey(const ValueKey('standalone-line-2-description')), findsNothing);
 
-    final book = await tester.runAsync(() => container.read(projectBookProvider(w).future));
+    final book = await tester.runAsync(() => container.read(projectWorkProvider((workspaceId: w, project: 'p-1')).future));
     final own = book!.entriesOf('p-1'); // the Demo has a project of its own
     expect(own.map((e) => e.invoice).toSet(), hasLength(1), reason: 'both entries name the one draft');
     expect(own.first.invoice, isNotNull);

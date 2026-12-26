@@ -103,6 +103,7 @@ StandaloneLine frozenQuoteLine(
     // #4544 -- and the variant it sells
     variantId: facts.variantId.isEmpty ? stock.variantId : facts.variantId,
     lineNo: numbers[facts.lineId],
+    sells: facts.sells.isEmpty ? null : facts.sells,
   );
 }
 

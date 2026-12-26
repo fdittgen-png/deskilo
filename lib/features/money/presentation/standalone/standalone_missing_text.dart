@@ -43,8 +43,9 @@ String? _lineFact(AppLocalizations l, StandaloneLineFact fact) => switch (fact) 
   _ => null,
 };
 
-/// #4433 -- a goods line: what it sells, and what the stock says when it would leave.
+/// What a line sells, and on a goods line what the stock says when it would leave.
 String? _goodsFact(AppLocalizations l, StandaloneLineFact fact) => switch (fact) {
+  StandaloneLineFact.sells => l.standaloneFieldSells,
   StandaloneLineFact.item => l.standaloneFieldItem,
   StandaloneLineFact.variant => l.standaloneFieldVariant,
   StandaloneLineFact.lot => l.standaloneFieldLot,

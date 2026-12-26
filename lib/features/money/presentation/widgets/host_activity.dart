@@ -143,16 +143,25 @@ String activityLine(
 ) => [
   entry.reference,
   entry.description,
-  activityStatusText(l10n, entry.state),
+  activityStateText(l10n, entry),
   personalFormatOf(context).dates(DateShape.date).format(personalFormatOf(context).wall(entry.occurredAt)),
   if (entry.amountCents case final amount?)
     personalFormatOf(context).moneyNamed(entry.currency).formatMinor(amount),
   if (entry.minutes case final minutes?) l10n.accountUsageMinutes(minutes),
 ].where((s) => s.isNotEmpty).join(' · ');
 
-/// #4418 -- the words of an activity row's status, the one mapping the
-/// account screen and a provider's rows share. An unknown status has no
-/// words: the row is shown without one.
+/// Where the row [entry] stands, as the account screen and a provider's rows
+/// say it: its status, in the words of a credit note where it is one.
+String activityStateText(AppLocalizations l10n, AccountActivity entry) => switch (entry.state) {
+  final status when !entry.isCreditNote => activityStatusText(l10n, status),
+  ActivityStatus.issued => l10n.accountCreditNoteIssued,
+  ActivityStatus.voided => l10n.accountCreditNoteVoided,
+  final status => l10n.dotPair(l10n.financesTypeCreditNote, activityStatusText(l10n, status)),
+};
+
+/// #4418 -- the words of an activity row's status, whatever the row is. An
+/// unknown status has no words: the row is shown without one.
+@visibleForTesting
 String activityStatusText(AppLocalizations l10n, ActivityStatus status) =>
     switch (status) {
       ActivityStatus.created => l10n.payOnlinePendingTitle,

@@ -15,6 +15,8 @@ import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/presentation/screens/inbox_screen.dart';
 import '../../features/workspace/presentation/screens/workspace_overview_screen.dart';
 import '../calendar/business_calendar_page.dart';
+import '../project_places/project_reserve_ask.dart';
+import '../project_places/reserve_for_project.dart';
 import '../resource_agenda/resource_agenda.dart';
 import '../route_access.dart';
 import '../route_env.dart';
@@ -111,12 +113,16 @@ StatefulShellRoute shellRoute(RouteEnv env) => StatefulShellRoute.indexedStack(
           redirect: (context, state) => env.mounted && !env.featureEnabled(WorkspaceFeature.placeBooking)
               ? env.withoutPlaces()
               : env.guard(const RouteAccess(features: [WorkspaceFeature.placeBooking]))(context, state),
-          builder: (context, state) => ReserveScreen(
-            key: ValueKey(state.uri.query),
-            resource: state.uri.queryParameters[_resourceParam],
-            initialDay: DateTime.tryParse(state.uri.queryParameters[_dayParam] ?? ''),
-            agenda: (day, resource) => ResourceAgenda(day, resource: resource),
-          ),
+          builder: (context, state) {
+            final page = ReserveScreen(
+              key: ValueKey(state.uri.query),
+              resource: state.uri.queryParameters[_resourceParam],
+              initialDay: DateTime.tryParse(state.uri.queryParameters[_dayParam] ?? ''),
+              agenda: (day, resource) => ResourceAgenda(day, resource: resource),
+            );
+            final ask = ProjectReserveAsk.of(state.uri);
+            return ask == null ? page : ReserveForProject(key: ValueKey(state.uri.query), ask: ask, child: page);
+          },
         ),
       ],
     ),

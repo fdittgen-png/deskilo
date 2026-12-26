@@ -718,5 +718,9 @@ select cmp_ok(current_setting('deskilo.scale.period_ms')::int, '<', 8000,
   format('the whole check of 2 000 customers ends within the time a statement of a signed-in person has (%s ms, %s ms of it without the postings)',
          current_setting('deskilo.scale.period_ms'), current_setting('deskilo.scale.own_ms')));
 
+-- the names of tests that pass are not in the log of CI, a remark is
+select diag('the check of a month with 2 000 customers took ' || current_setting('deskilo.scale.period_ms') || ' ms, '
+            || current_setting('deskilo.scale.own_ms') || ' ms of it without the postings');
+
 select * from finish();
 rollback;
