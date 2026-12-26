@@ -35,12 +35,14 @@ class BilledSubject {
   /// Newest first.
   final List<FinanceInvoice> invoices;
 
-  /// What stays open, per currency: this subject's invoices to pay less its
-  /// own credit notes, never another subject's and never across currencies.
+  /// What stays open, per currency: this subject's invoices to pay less what
+  /// is to be paid back on its own credit notes, never another subject's and
+  /// never across currencies. A credit note with nothing to be paid back, or
+  /// nothing known of it, opens no currency.
   Map<String, int> get openByCurrency {
     final out = <String, int>{};
     for (final i in invoices) {
-      if (!i.state.owed) continue;
+      if (!i.isOpen || (i.isCreditNote && i.remainingCents == 0)) continue;
       out[i.currency] = (out[i.currency] ?? 0) + i.remainingCents;
     }
     return {for (final code in out.keys.toList()..sort()) code: out[code]!};

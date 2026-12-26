@@ -397,6 +397,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get accountCredit => 'Avoir disponible';
 
   @override
+  String get accountCreditNoteIssued => 'Avoir émis';
+
+  @override
+  String get accountCreditNoteVoided => 'Avoir annulé';
+
+  @override
   String get accountImputationHint =>
       'Votre avoir peut solder les factures ouvertes — l\'espace l\'impute lors du rapprochement des paiements.';
 

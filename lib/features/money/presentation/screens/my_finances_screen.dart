@@ -111,7 +111,7 @@ class _MyFinancesState extends ConsumerState<MyFinancesScreen> with FinancePayin
           onShown: (to) => setState(() => _shown = to),
           counts: {
             FinancesShown.outstanding: mine.payable.length,
-            FinancesShown.reminders: mine.invoices.where((i) => i.state.owed && i.reminderCount > 0).length,
+            FinancesShown.reminders: mine.invoices.where((i) => i.isOpen && i.reminderCount > 0).length,
           },
           years: financeYears(all),
           filter: _filter,

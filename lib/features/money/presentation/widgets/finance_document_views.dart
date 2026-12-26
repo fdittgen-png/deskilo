@@ -28,12 +28,14 @@ import 'finance_claim_state.dart';
 import 'finance_reference_row.dart';
 import 'invoice_group_sheet.dart';
 
-/// The payment state, as the server derived it. A credit note nothing was
-/// matched to is not an unpaid debt of mine: it is a credit not used yet.
-String financePaymentStateText(AppLocalizations l10n, FinanceInvoice invoice) =>
+/// The payment state, as the server derived it. A credit note is never an unpaid debt of mine: it is a credit not used yet
+/// while something is to be paid back, whatever was paid back already, and else it was taken off its invoice. Null where the
+/// host does not say what is to be paid back: then no word is said about it.
+String? financePaymentStateText(AppLocalizations l10n, FinanceInvoice invoice) =>
     switch (invoice.state) {
-      FinanceState.open when invoice.isCreditNote =>
-        l10n.financesStateCreditOpen,
+      FinanceState.awaitingValidation when invoice.isOpen => l10n.financesAwaitingValidation,
+      _ when invoice.isCreditNote && invoice.isOpen => invoice.openCents == null ? null : l10n.financesStateCreditOpen,
+      final state when invoice.isCreditNote && state.owed => l10n.invoicingStatusTakenOff,
       FinanceState.open => l10n.financesStateUnpaid,
       FinanceState.awaitingValidation => l10n.financesAwaitingValidation,
       FinanceState.partiallyPaid => l10n.financesPartlyPaid,
@@ -148,28 +150,43 @@ class FinanceDocumentEntry extends ConsumerWidget {
                     ? _tick(ref, held: held, joins: held || selection.accepts(invoice), l10n: l10n)
                     : Center(child: MeFace.sign(_sign(waits), hue: hue)),
               ),
-        // what remains while it is owed, else its face
         corner: FinanceAmount(
-          invoice.state.owed ? invoice.remainingCents : invoice.totalCents,
+          invoice.shownCents,
           currency: invoice.currency,
           id: invoice.id,
           hides: !roomy,
         ),
         lines: [
           _whereAndWhen(context),
-          Text(
-            [
-              if (invoice.isCreditNote) l10n.financesTypeCreditNote else l10n.invoicePdfTitle,
-              financePaymentStateText(l10n, invoice),
-              if (invoice.reminderCount > 0 && invoice.state.owed) l10n.financesRemindedTimes(invoice.reminderCount),
-            ].join(' · '),
-          ),
+          _whatItIs(context),
           FinanceClaimState(invoice),
           FinanceReferenceRow(invoice),
         ],
         button: _acts(context, ref, selectable: selectable),
         onTap: invoice.target == null ? null : () => acts.open(invoice),
       ),
+    );
+  }
+
+  /// What it is and where it stands. Under its month its day takes the place of its face: a credit note then has its sign
+  /// before these words.
+  Widget _whatItIs(BuildContext context) {
+    final l10n = context.l10n;
+    final words = Text(
+      [
+        if (invoice.isCreditNote) l10n.financesTypeCreditNote else l10n.invoicePdfTitle,
+        ?financePaymentStateText(l10n, invoice),
+        if (invoice.reminderCount > 0 && invoice.isOpen) l10n.financesRemindedTimes(invoice.reminderCount),
+      ].join(' · '),
+    );
+    if (!dated || !invoice.isCreditNote) return words;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: MeSpace.s1,
+      children: [
+        Icon(_sign(false), size: MeSpace.s4, color: MeTokens.of(context).secondaryText),
+        Flexible(child: words),
+      ],
     );
   }
 
@@ -198,11 +215,11 @@ class FinanceDocumentEntry extends ConsumerWidget {
       ? MeStanding.waiting.sign!
       : Icons.receipt_long_outlined;
 
-  /// Its business, then when it is due, or how late it is, while it is owed; the day it was issued where it has no other.
+  /// Its business, then when it is due, or how late it is, while it is open; the day it was issued where it has no other.
   Widget _whereAndWhen(BuildContext context) {
     final states = MeTokens.of(context).states, format = personalFormatOf(context);
     final date = format.dates(DateShape.date), due = invoice.dueOn;
-    final when = invoice.state.owed && due != null
+    final when = invoice.isOpen && due != null
         ? TextSpan(
             text: financeDueText(context.l10n, invoice, date.format(due), now),
             style: invoice.overdueAt(now)

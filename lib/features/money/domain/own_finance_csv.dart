@@ -112,7 +112,8 @@ Uint8List ownFinanceCsv(FinanceOverview overview, {OwnPayments? payments}) {
         csvCell(i.currency),
         csvAmount(i.totalCents, i.currency),
         csvAmount(i.paidCents, i.currency),
-        csvAmount(i.remainingCents, i.currency),
+        // a figure the host does not say stays empty: a zero would say that nothing is left
+        if (i.openCents case final open?) csvAmount(open, i.currency) else '',
         '${i.reminderCount}',
         csvCell(i.id),
         'invoice',

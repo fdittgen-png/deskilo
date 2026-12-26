@@ -396,6 +396,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get accountCredit => 'Crédito a favor';
 
   @override
+  String get accountCreditNoteIssued => 'Nota de crédito emitida';
+
+  @override
+  String get accountCreditNoteVoided => 'Nota de crédito anulada';
+
+  @override
   String get accountImputationHint =>
       'Su crédito puede saldar facturas abiertas: el espacio lo imputa al conciliar los pagos.';
 
