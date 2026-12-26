@@ -11,5 +11,263 @@
   "searchWordsFunctionCustomerItemCodes": "customer part number, customer sku, article number, their barcode, cross reference",
   "@searchWordsFunctionCustomerItemCodes": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Customers' own codes\"; words a person would type, not a translation"
+  },
+  "customerCodesOfItemTitle": "Customers' codes",
+  "@customerCodesOfItemTitle": {
+    "description": "heading of the card on an article that lists what customers call it"
+  },
+  "customerCodesOwnTitle": "Own codes",
+  "@customerCodesOwnTitle": {
+    "description": "heading in a customer's record over the codes the customer has for our articles"
+  },
+  "customerCodesOfItemNone": "No customer has a code of its own for this article yet.",
+  "@customerCodesOfItemNone": {
+    "description": "said on an article's card while no customer's code is kept"
+  },
+  "customerCodesOwnNone": "This customer has no codes of its own for your articles yet.",
+  "@customerCodesOwnNone": {
+    "description": "said in a customer's record while none of its codes is kept"
+  },
+  "customerCodesNoneInUse": "No code is in use.",
+  "@customerCodesNoneInUse": {
+    "description": "said over the codes no longer used when there are only those"
+  },
+  "customerCodeAdd": "Add a code",
+  "@customerCodeAdd": {
+    "description": "button that opens the form of a new customer's code"
+  },
+  "customerCodeNew": "New customer code",
+  "@customerCodeNew": {
+    "description": "title of the form of a new customer's code"
+  },
+  "customerCodeChange": "Change customer code",
+  "@customerCodeChange": {
+    "description": "title of the form of a customer's code that exists"
+  },
+  "customerCodeFieldItem": "Article",
+  "@customerCodeFieldItem": {
+    "description": "field of a customer's code: our article it stands for"
+  },
+  "customerCodeFieldUnit": "Unit the code is on",
+  "@customerCodeFieldUnit": {
+    "description": "field of a customer's code: the unit of the article (piece, box) it stands for"
+  },
+  "customerCodeFieldKind": "Kind of code",
+  "@customerCodeFieldKind": {
+    "description": "field of a customer's code: barcode, RFID tag or article number"
+  },
+  "customerCodeKindBarcode": "Barcode",
+  "@customerCodeKindBarcode": {
+    "description": "a kind of customer's code"
+  },
+  "customerCodeKindRfid": "RFID tag",
+  "@customerCodeKindRfid": {
+    "description": "a kind of customer's code"
+  },
+  "customerCodeKindReference": "Article number",
+  "@customerCodeKindReference": {
+    "description": "a kind of customer's code: a number that is typed or read out"
+  },
+  "customerCodeKindUnknown": "Another kind",
+  "@customerCodeKindUnknown": {
+    "description": "a kind of customer's code this version of the app does not know"
+  },
+  "customerCodeFieldCode": "Code",
+  "@customerCodeFieldCode": {
+    "description": "field of a customer's code: the code itself"
+  },
+  "customerCodeFieldPreferred": "Preferred code",
+  "@customerCodeFieldPreferred": {
+    "description": "switch of a customer's code: documents name this one"
+  },
+  "customerCodePreferredHelp": "Orders for this customer name it beside the article.",
+  "@customerCodePreferredHelp": {
+    "description": "what the switch Preferred code decides"
+  },
+  "customerCodeFieldInUse": "In use",
+  "@customerCodeFieldInUse": {
+    "description": "switch of a customer's code: off when it is no longer used"
+  },
+  "customerCodeInUseHelp": "A code no longer used finds nothing and stays readable.",
+  "@customerCodeInUseHelp": {
+    "description": "what the switch In use decides"
+  },
+  "customerCodePreferredMark": "preferred",
+  "@customerCodePreferredMark": {
+    "description": "mark in the line of a customer's code that documents name"
+  },
+  "customerCodeRequiredCustomer": "Choose the customer.",
+  "@customerCodeRequiredCustomer": {
+    "description": "refusal at the customer field of a customer's code"
+  },
+  "customerCodeRequiredItem": "Choose the article.",
+  "@customerCodeRequiredItem": {
+    "description": "refusal at the article field of a customer's code"
+  },
+  "customerCodeRequiredCode": "Enter the code.",
+  "@customerCodeRequiredCode": {
+    "description": "refusal at the empty code field of a customer's code"
+  },
+  "customerCodeReasonDuplicate": "This customer has this code already, perhaps as one no longer used.",
+  "@customerCodeReasonDuplicate": {
+    "description": "refusal at the code field: the customer has the same code"
+  },
+  "customerCodeReasonPreferredTwice": "{code} is already the preferred code for this article and unit. Change that one first.",
+  "@customerCodeReasonPreferredTwice": {
+    "description": "refusal at the switch Preferred code, naming the code that is preferred",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "LUMI-MUG"
+      }
+    }
+  },
+  "customerCodeReasonPreferredOther": "Another code is already the preferred one for this article and unit. Change that one first.",
+  "@customerCodeReasonPreferredOther": {
+    "description": "refusal at the switch Preferred code when the other code could not be read"
+  },
+  "customerCodeReasonCustomer": "This customer was archived or removed and gets no new code.",
+  "@customerCodeReasonCustomer": {
+    "description": "refusal at the customer field of a customer's code"
+  },
+  "customerCodeReasonItem": "This article is no longer one of your articles.",
+  "@customerCodeReasonItem": {
+    "description": "refusal at the article field of a customer's code"
+  },
+  "customerCodeReasonVariant": "The article no longer has this variant.",
+  "@customerCodeReasonVariant": {
+    "description": "refusal at the variant field of a customer's code"
+  },
+  "customerCodeReasonUnit": "The article has no such unit any more.",
+  "@customerCodeReasonUnit": {
+    "description": "refusal at the unit field of a customer's code"
+  },
+  "customerCodeReasonLength": "A code has 1 to 96 characters.",
+  "@customerCodeReasonLength": {
+    "description": "refusal at the code field: empty or too long"
+  },
+  "customerCodeReasonRfid": "An RFID code has only the digits 0 to 9 and the letters A to F, 96 at most.",
+  "@customerCodeReasonRfid": {
+    "description": "refusal at the code field: no RFID code"
+  },
+  "customerCodeStale": "Somebody changed this code in the meantime. Close this form and open the code again.",
+  "@customerCodeStale": {
+    "description": "refusal of a save: the code changed since it was read"
+  },
+  "customerCodeGone": "This code no longer exists.",
+  "@customerCodeGone": {
+    "description": "refusal of a save: the code is gone"
+  },
+  "customerCodesOff": "Customers' own codes are switched off in this business.",
+  "@customerCodesOff": {
+    "description": "refusal: the function was switched off"
+  },
+  "customerCodesDenied": "You do not have the right to do this with customers' codes.",
+  "@customerCodesDenied": {
+    "description": "refusal: the person lacks the right"
+  },
+  "customerCodeNotSaved": "The code was not saved. Try again.",
+  "@customerCodeNotSaved": {
+    "description": "a save of a customer's code failed for no known reason"
+  },
+  "customerCodeScanField": "Scan or type a code",
+  "@customerCodeScanField": {
+    "description": "field above the lines of a quote or an order"
+  },
+  "customerCodeScanCustomerFirst": "Choose the customer first.",
+  "@customerCodeScanCustomerFirst": {
+    "description": "said at the field for codes while the document has no customer"
+  },
+  "customerCodeScanTaken": "{article} · {match}",
+  "@customerCodeScanTaken": {
+    "description": "said after a code put an article on the document: the article and what matched",
+    "placeholders": {
+      "article": {
+        "type": "String",
+        "example": "Mugs"
+      },
+      "match": {
+        "type": "String",
+        "example": "Tag"
+      }
+    }
+  },
+  "customerCodeMatchOwn": "Our own code",
+  "@customerCodeMatchOwn": {
+    "description": "what matched a scanned code"
+  },
+  "customerCodeMatchTag": "Tag",
+  "@customerCodeMatchTag": {
+    "description": "what matched a scanned code: a radio tag"
+  },
+  "customerCodeMatchCustomer": "Code of {customer}",
+  "@customerCodeMatchCustomer": {
+    "description": "what matched a scanned code: a code of the customer",
+    "placeholders": {
+      "customer": {
+        "type": "String",
+        "example": "Atelier Lumi"
+      }
+    }
+  },
+  "customerCodeMatchCustomerUnnamed": "Code of this customer",
+  "@customerCodeMatchCustomerUnnamed": {
+    "description": "what matched a scanned code when the customer's name is not known"
+  },
+  "customerCodeScanAlready": "{article} is already on line {line}. Nothing was changed.",
+  "@customerCodeScanAlready": {
+    "description": "said after a code of an article the document has already",
+    "placeholders": {
+      "article": {
+        "type": "String",
+        "example": "Mugs"
+      },
+      "line": {
+        "type": "String",
+        "example": "20"
+      }
+    }
+  },
+  "customerCodeScanUnknown": "{code} is neither one of your codes nor one of this customer's.",
+  "@customerCodeScanUnknown": {
+    "description": "said at the field when a code means nothing",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "X-1"
+      }
+    }
+  },
+  "customerCodeScanTwo": "{code} stands for more than one article. Choose which:",
+  "@customerCodeScanTwo": {
+    "description": "said over the articles a code fits, each a button",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "LUMI-GIFT"
+      }
+    }
+  },
+  "customerCodeScanNotSold": "{article} is not on sale.",
+  "@customerCodeScanNotSold": {
+    "description": "said when a code means an article that no line can sell",
+    "placeholders": {
+      "article": {
+        "type": "String",
+        "example": "Mugs"
+      }
+    }
+  },
+  "customerCodeScanFailed": "The code could not be looked up. Try again.",
+  "@customerCodeScanFailed": {
+    "description": "said when the question about a code failed"
+  },
+  "customerCodeSearch": "Search by name or by the customer's code",
+  "@customerCodeSearch": {
+    "description": "search field over the articles a line can sell"
+  },
+  "customerCodeSearchNone": "No article found.",
+  "@customerCodeSearchNone": {
+    "description": "said when the search finds no article"
   }
 }

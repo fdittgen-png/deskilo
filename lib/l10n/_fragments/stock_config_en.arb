@@ -403,7 +403,7 @@
   "@stockReasonUnitNotOfItem": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
-  "stockReasonUnitInUse": "A supplier article names this unit: change that article first.",
+  "stockReasonUnitInUse": "A supplier article or a customer's code names this unit: change that one first.",
   "@stockReasonUnitInUse": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },

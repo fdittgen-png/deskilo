@@ -80,6 +80,7 @@ import '../features/workspace/providers/workspace_providers.dart';
 import 'billing_place_tariffs.dart';
 import 'credit_note_switch_on.dart';
 import 'goods_leave_from.dart';
+import 'item_customer_codes.dart';
 import 'received_invoices_wiring.dart';
 import 'shell/start_page_menu.dart';
 import 'stock_expiry_print.dart';
@@ -93,6 +94,7 @@ final List<Override> featureSheetsFromApp = [
   startPageMenuFromApp,
   goodsLeaveFromApp,
   goodsInStockApp,
+  itemCustomerCodesFromApp,
   deliveryScannerFromStock,
   deliveryCodesFromStock,
   storedPlanPictureFromApp,
@@ -196,7 +198,7 @@ final List<Override> featureSheetsFromApp = [
     final start = [supplied, own, config.inventoryUnit].firstWhere((c) => c != null && codes.contains(c), orElse: () => null);
     final sold = group.saleStart(config.ownSale);
     final sale = [sold, config.inventoryUnit].firstWhere((c) => c != null && codes.contains(c), orElse: () => null);
-    return ItemOrderUnits(units: offered, defaultUnit: start, saleUnit: sale, inventoryUnit: config.inventoryUnit);
+    return ItemOrderUnits(units: offered, defaultUnit: start, saleUnit: sale, inventoryUnit: config.inventoryUnit, packageUnits: [for (final u in config.units) u.unit]);
   }),
   // #4546 — the unit a service is sold in is its own value, kept by the stock's units command (money never imports the stock).
   serviceSaleUnitProvider.overrideWith((ref, key) async => (await ref.watch(stockConfigCommandsProvider).item(key.workspaceId, key.serviceId))?.ownSale?.unit ?? ''),

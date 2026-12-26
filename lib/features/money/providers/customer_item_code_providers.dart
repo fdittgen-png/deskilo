@@ -4,8 +4,10 @@
 // function needs the stock beside the customers.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/privacy/recording_providers.dart';
 import '../data/supabase_customer_item_codes.dart';
 import '../domain/customer_item_code.dart';
+import 'billing_customer_names.dart' show billingCustomersReadableProvider;
 import 'credit_providers.dart' show moneyClientProvider;
 import 'money_workspace_seam.dart';
 
@@ -21,11 +23,25 @@ final customerItemCodesPortProvider = Provider<CustomerItemCodesPort>(
   (ref) => SupabaseCustomerItemCodes(ref.watch(moneyClientProvider)),
 );
 
+/// Whether the person sees the customers' codes: the business uses them and the person may read the customers.
+final customerCodesReadableProvider = Provider<bool>(
+  (ref) => ref.watch(customerItemCodesOnProvider) && ref.watch(billingCustomersReadableProvider),
+);
+
+/// Whether the person makes and changes them: that takes the stock too. While the app is filmed they are only read, as
+/// everything kept under a customer is.
+final customerCodesEditableProvider = Provider<bool>(
+  (ref) =>
+      ref.watch(customerCodesReadableProvider) &&
+      ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageStock) &&
+      !ref.watch(recordingPrivacyProvider),
+);
+
 /// Whose codes are read: those of one customer or of one item.
-typedef _CodesKey = ({String workspaceId, String? customerId, String? itemId});
+typedef CustomerCodesKey = ({String workspaceId, String? customerId, String? itemId});
 
 /// The codes of a customer or of an item, those no longer used too. No silent retry: the card offers its own.
-final customerItemCodesProvider = FutureProvider.autoDispose.family<List<CustomerItemCode>, _CodesKey>(
+final customerItemCodesProvider = FutureProvider.autoDispose.family<List<CustomerItemCode>, CustomerCodesKey>(
   (ref, key) => ref.watch(customerItemCodesPortProvider).codes(key.workspaceId, customerId: key.customerId, itemId: key.itemId),
   retry: (_, _) => null,
   name: 'customerItemCodesProvider',

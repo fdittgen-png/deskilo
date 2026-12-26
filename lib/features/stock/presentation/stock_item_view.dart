@@ -24,6 +24,7 @@ import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/stock_item_attention.dart';
 import '../domain/stock_registry.dart';
+import '../providers/item_customer_codes_provider.dart';
 import '../providers/stock_item_providers.dart';
 import '../providers/stock_providers.dart';
 import 'stock_item_actions.dart';
@@ -126,6 +127,12 @@ class StockItemView extends ConsumerWidget {
               workspaceId: workspaceId,
               row: _main,
               services: services,
+            ),
+          if (ref.watch(itemCustomerCodesProvider) case final codes?)
+            StockItemSection(
+              key: const ValueKey('stock-item-section-customer-codes'),
+              title: l10n.customerCodesOfItemTitle,
+              lines: [codes(workspaceId: workspaceId, itemId: itemId)],
             ),
         ],
       ),

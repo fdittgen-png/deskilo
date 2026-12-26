@@ -13478,6 +13478,192 @@ class AppLocalizationsEs extends AppLocalizations {
       'La condición del cliente no se ha guardado.';
 
   @override
+  String get customerCodeAdd => 'Añadir un código';
+
+  @override
+  String get customerCodeChange => 'Cambiar el código de cliente';
+
+  @override
+  String get customerCodeFieldCode => 'Código';
+
+  @override
+  String get customerCodeFieldInUse => 'En uso';
+
+  @override
+  String get customerCodeFieldItem => 'Artículo';
+
+  @override
+  String get customerCodeFieldKind => 'Tipo de código';
+
+  @override
+  String get customerCodeFieldPreferred => 'Código preferido';
+
+  @override
+  String get customerCodeFieldUnit => 'Unidad que lleva el código';
+
+  @override
+  String get customerCodeGone => 'Este código ya no existe.';
+
+  @override
+  String get customerCodeInUseHelp =>
+      'Un código que ya no se usa no encuentra nada y sigue legible.';
+
+  @override
+  String get customerCodeKindBarcode => 'Código de barras';
+
+  @override
+  String get customerCodeKindReference => 'Número de artículo';
+
+  @override
+  String get customerCodeKindRfid => 'Etiqueta RFID';
+
+  @override
+  String get customerCodeKindUnknown => 'Otro tipo';
+
+  @override
+  String customerCodeMatchCustomer(String customer) {
+    return 'Código de $customer';
+  }
+
+  @override
+  String get customerCodeMatchCustomerUnnamed => 'Código de este cliente';
+
+  @override
+  String get customerCodeMatchOwn => 'Nuestro propio código';
+
+  @override
+  String get customerCodeMatchTag => 'Etiqueta';
+
+  @override
+  String get customerCodeNew => 'Nuevo código de cliente';
+
+  @override
+  String get customerCodeNotSaved =>
+      'El código no se guardó. Inténtelo de nuevo.';
+
+  @override
+  String get customerCodePreferredHelp =>
+      'Los pedidos de este cliente lo nombran junto al artículo.';
+
+  @override
+  String get customerCodePreferredMark => 'preferido';
+
+  @override
+  String get customerCodeReasonCustomer =>
+      'Este cliente se archivó o se eliminó y no recibe códigos nuevos.';
+
+  @override
+  String get customerCodeReasonDuplicate =>
+      'Este cliente ya tiene este código, quizá como uno que ya no se usa.';
+
+  @override
+  String get customerCodeReasonItem =>
+      'Este artículo ya no es uno de sus artículos.';
+
+  @override
+  String get customerCodeReasonLength =>
+      'Un código tiene de 1 a 96 caracteres.';
+
+  @override
+  String get customerCodeReasonPreferredOther =>
+      'Otro código ya es el preferido para este artículo y esta unidad. Cambie primero ese.';
+
+  @override
+  String customerCodeReasonPreferredTwice(String code) {
+    return '$code ya es el código preferido para este artículo y esta unidad. Cambie primero ese.';
+  }
+
+  @override
+  String get customerCodeReasonRfid =>
+      'Un código RFID solo tiene las cifras 0 a 9 y las letras A a F, 96 como máximo.';
+
+  @override
+  String get customerCodeReasonUnit => 'El artículo ya no tiene esta unidad.';
+
+  @override
+  String get customerCodeReasonVariant =>
+      'El artículo ya no tiene esta variante.';
+
+  @override
+  String get customerCodeRequiredCode => 'Introduzca el código.';
+
+  @override
+  String get customerCodeRequiredCustomer => 'Elija el cliente.';
+
+  @override
+  String get customerCodeRequiredItem => 'Elija el artículo.';
+
+  @override
+  String customerCodeScanAlready(String article, String line) {
+    return '$article ya está en la línea $line. No se cambió nada.';
+  }
+
+  @override
+  String get customerCodeScanCustomerFirst => 'Elija primero el cliente.';
+
+  @override
+  String get customerCodeScanFailed =>
+      'No se pudo buscar el código. Inténtelo de nuevo.';
+
+  @override
+  String get customerCodeScanField => 'Escanee o escriba un código';
+
+  @override
+  String customerCodeScanNotSold(String article) {
+    return '$article no está a la venta.';
+  }
+
+  @override
+  String customerCodeScanTaken(String article, String match) {
+    return '$article · $match';
+  }
+
+  @override
+  String customerCodeScanTwo(String code) {
+    return '$code corresponde a más de un artículo. Elija cuál:';
+  }
+
+  @override
+  String customerCodeScanUnknown(String code) {
+    return '$code no es un código suyo ni de este cliente.';
+  }
+
+  @override
+  String get customerCodeSearch => 'Buscar por nombre o por código del cliente';
+
+  @override
+  String get customerCodeSearchNone => 'No se encontró ningún artículo.';
+
+  @override
+  String get customerCodeStale =>
+      'Alguien cambió este código entretanto. Cierre este formulario y vuelva a abrir el código.';
+
+  @override
+  String get customerCodesDenied =>
+      'Usted no tiene ese derecho sobre los códigos de los clientes.';
+
+  @override
+  String get customerCodesNoneInUse => 'No hay ningún código en uso.';
+
+  @override
+  String get customerCodesOfItemNone =>
+      'Ningún cliente tiene todavía un código propio para este artículo.';
+
+  @override
+  String get customerCodesOfItemTitle => 'Códigos de los clientes';
+
+  @override
+  String get customerCodesOff =>
+      'Los códigos de los clientes están desactivados en esta empresa.';
+
+  @override
+  String get customerCodesOwnNone =>
+      'Este cliente no tiene todavía códigos propios para sus artículos.';
+
+  @override
+  String get customerCodesOwnTitle => 'Códigos propios';
+
+  @override
   String get customerContactEditTitle => 'Editar el contacto';
 
   @override
@@ -62866,7 +63052,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockReasonUnitInUse =>
-      'Un artículo del proveedor nombra esta unidad: cambie primero ese artículo.';
+      'Un artículo del proveedor o un código de cliente nombra esta unidad: cámbielo primero.';
 
   @override
   String get stockReasonUnitNotOfItem => 'El artículo no lista esta unidad.';

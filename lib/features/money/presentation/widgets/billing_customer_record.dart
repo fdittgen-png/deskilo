@@ -22,6 +22,8 @@ import '../../domain/billing_customer.dart';
 import '../../domain/billing_party_link.dart';
 import '../../domain/linked_details.dart';
 import '../../providers/billing_customer_providers.dart';
+import '../../providers/customer_item_code_providers.dart' show customerCodesReadableProvider;
+import '../customer_codes/customer_codes_section.dart';
 import '../customer_name_text.dart';
 import '../screens/money_view_data.dart';
 import 'billing_access_dialog.dart';
@@ -164,6 +166,11 @@ class BillingCustomerRecord extends ConsumerWidget {
         // a member's own identity has none: the server keeps other addresses for a customer alone
         if (customer.isCustomerOnly)
           CustomerAddressesSection(customer: (workspaceId: workspaceId, subjectId: id), canManage: mayChange),
+        if (customer.isCustomerOnly && ref.watch(customerCodesReadableProvider))
+          CustomerCodesSection(
+            owner: (workspaceId: workspaceId, customerId: id, itemId: null),
+            takesNew: !customer.archived,
+          ),
         _Section(
           title: l10n.suppliersSectionTax,
           fields: [
