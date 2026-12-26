@@ -98,8 +98,8 @@ returns text language sql immutable set search_path = '' as $fn$
   select coalesce('{"fr": "devis ", "de": "Angebot ", "es": "presupuesto ", "it": "preventivo "}'::jsonb ->> l.lang, 'quote ')
          || p_reference
          || case when p_percent is null then ''
-                 else ' (' || case when l.lang in ('fr', 'de', 'es', 'it') then replace(trim_scale(p_percent)::text, '.', ',')
-                                   else trim_scale(p_percent)::text end || ' %)' end
+                 else ' (' || replace(trim_scale(p_percent)::text, '.',
+                                      coalesce('{"fr": ",", "de": ",", "es": ",", "it": ","}'::jsonb ->> l.lang, '.')) || ' %)' end
     from (select lower(left(coalesce(btrim(p_lang), 'en'), 2)) as lang) l
 $fn$;
 
