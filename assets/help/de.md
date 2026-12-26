@@ -3478,6 +3478,7 @@ Alles, was ein Kunde kauft, um das Unternehmen zu nutzen, steht auf einer Seite:
 - Ein Tagespaket gilt bis zum Ende des Monats, in dem es gekauft wurde; eine Karte für ihre Monate oder ohne Ablauf.
 - Mit eingeschaltetem Katalog nutzt eine Platzbuchung über den Monatsanteil hinaus die in Halbtagen gezählten Karten des Mitglieds, die zuerst ablaufenden zuerst; eine stornierte oder verschobene Buchung gibt die Halbtage zurück.
 - Die Seite dient zum Lesen und Finden: Ein Eintrag wird weiterhin auf der Seite geändert, die ihn führt.
+- Wird eine Karte verkauft oder ein Platz in einem Kurs mit einer Karte gekauft, stehen die Karten zusammen unter der [Aktivität](help:user.money.service.categories.activity), für die sie gelten.
 
 ### Ausgabenkategorien
 
@@ -3523,6 +3524,19 @@ Die Kategorien, unter denen die Leistungen auf der Leistungsseite und auf der ö
 - Im Blatt einer bereits geführten Leistung ist **Verkaufseinheit** die Einheit, in der eine Zeile sie verkauft. Leer folgt sie der Gruppe der Leistung; die leere Auswahl gibt sie an die Gruppe zurück.
 - Zwei aktive Kategorien können nicht denselben Namen tragen. Eine Kategorie wird nie gelöscht, nur stillgelegt.
 - Das Blatt einer Leistung bietet nur die Kategorien dieser Liste an.
+
+#### Eine Kategorie, die eine Aktivität ist
+
+Ist **Kurse und Termine** eingeschaltet, kann eine Kategorie eine Aktivität sein: etwas, das Sie unterrichten oder behandeln, etwa Yoga, Französisch oder Massage. Tippen Sie auf die Kategorie oder auf **Neue Kategorie**. Unter dem Namen hat ihr Blatt vier Teile. Jeder darf leer bleiben, und was leer ist, bleibt so, wie es im Unternehmen gilt.
+
+- **Art der Aktivität** ist eine der angebotenen Arten, zum Beispiel **Sprachschule** oder **Praxis für Physiotherapie**, und bringt die Wörter dieser Art mit. Mit **Keine: eine Kategorie wie jede andere** bleibt die Kategorie ein Name.
+- **Eigene Wörter** sagen, wie diese Aktivität ihre Kurse nennt, wer sie gibt und wer kommt, in der Sprache, in der die App beim Tippen steht. Ein leeres Feld behält das Wort, das darin steht.
+- **Räume und Lehrkräfte** sagt, wo die Aktivität stattfindet und wer sie gibt. Ist nichts gewählt, sind es **Alle Räume** und **Alle, die ihre Leistungen geben**.
+- **Buchungsregeln** sagt, wann die Buchung öffnet und schließt, bis wann abgesagt wird, was eine späte Absage oder ein Fehlen kostet, wie viele mindestens teilnehmen, wie viele Plätze eine Person bucht und ob es eine Warteliste gibt. Unter jedem Feld steht die Regel des Unternehmens; füllen Sie nur aus, was hier anders ist.
+
+Jede Leistung der Kategorie spricht dann die Wörter ihrer Aktivität: auf der Karte eines Kurses, auf der Buchungsseite, auf der Teilnehmerliste und in den Hinweisen. In einem Unternehmen, das Yoga und Nachhilfe gibt, hat die Nachhilfe eine Nachhilfekraft und Lernende, das Yoga eine Lehrkraft und Teilnehmende. Ein Kurs oder Termin steht nur in den Räumen seiner Aktivität und bei ihren Personen: Eine andere Wahl wird nicht gespeichert, und der Grund steht beim Raum oder bei der Person. Karten stehen zusammen unter der Aktivität, für die sie gelten.
+
+**Siehe auch:** [Karten und Mitgliedschaften](help:user.sessions.products) · [Kursräume](help:user.sessions.rooms) · [Welche Aktivitäten bieten Sie an?](help:setup.kind.activities)
 
 ### Exportprofile der Buchhaltung
 
@@ -5170,7 +5184,7 @@ Sie führen ein Studio, eine Praxis oder einen Salon statt eines Coworking-Space
 
 1. Öffnen Sie [Workspace](app:/workspace-settings?section=business), Abschnitt **Betrieb**.
 2. Tippen Sie auf **Was für ein Unternehmen ist es?**, wählen Sie eine Art und kreuzen Sie darunter weitere Arten an, wenn das Unternehmen mehreres ist (optional).
-3. Lesen Sie die Listen **Kommt dazu** und **Fällt weg**, nehmen Sie das Kreuz weg, wo Sie etwas nicht möchten, und tippen Sie auf **Das nehmen**.
+3. Lesen Sie die Listen **Kommt dazu** und **Fällt weg**, nehmen Sie das Kreuz weg, wo Sie etwas nicht möchten, und tippen Sie auf **Das nehmen**. Gibt das Unternehmen Kurse oder Termine, fragt das Blatt auch [Welche Aktivitäten bieten Sie an?](help:setup.kind.activities)
 
 **Gut zu wissen**
 
@@ -5373,6 +5387,8 @@ Sie führen, wer Ihre Sitzungen gibt, welche Leistungen jede Person gibt und wan
 
 Wie die Person für den Betrieb arbeitet, jedes mit seinen Daten; mehrere können gleichzeitig laufen. Tippen Sie auf **Tätigkeitsverhältnis hinzufügen**, wählen Sie **Wie die Person hier arbeitet** — **Inhaber**, **Angestellt** (mit einem Mitglied des Betriebs verknüpft), **Freiberuflich** oder **Von einem anderen Betrieb gestellt** (jeweils mit einem Ihrer Lieferanten verknüpft) — und den ersten Tag unter **Ab**; **Beenden** beendet eines heute. Zwei derselben Art überschneiden sich nie, eines, das an einem Tag endet, und das nächste, das an diesem Tag beginnt, aber schon. Freiberufliche und Gestellte brauchen den **Einkauf**: solange er aus ist, sind diese beiden ausgegraut, mit dem Grund. **Auch angestellt** öffnet das Mitglied und **Auch Lieferant** den Lieferanten, für wer sie lesen darf: das Mitglied mit dem Recht auf die Löhne, den Lieferanten mit dem Recht auf den Einkauf. Eine Person von vorher oder ohne Tätigkeitsverhältnis zeigt **Nicht angegeben**. Nichts hier stellt jemandem etwas in Rechnung oder zahlt jemanden. Unter **Leistungen in diesem Tätigkeitsverhältnis** kann ein Tätigkeitsverhältnis die Leistungen nennen, die die Person darin gibt — angestellt für die Kurse, freiberuflich für die Einzelstunden; keine gewählt umfasst alle ihre Leistungen. Um sie zu ändern, beenden Sie das Tätigkeitsverhältnis und fügen an diesem Tag ein neues hinzu.
 
+Ein Tätigkeitsverhältnis kann auch Räume und Zeiten nennen, beim Hinzufügen oder später: Tippen Sie daran auf **Räume und Zeiten**. Sind **Räume** gewählt, gibt die Person ihre Termine in diesem Tätigkeitsverhältnis nur dort; ist keiner gewählt, gelten **Alle Räume**. Hat es eigene **Wochenzeiten**, gelten diese für die Termine darin; ohne sie gelten die Zeiten der Fachkraft. Die Zeile des Tätigkeitsverhältnisses nennt dann seine Räume und zeigt **eigene Zeiten**.
+
 **Siehe auch:** [Kursräume](help:user.sessions.rooms) · [Als Sitzung angeboten](help:user.money.services.session)
 
 #### Termine ohne Tätigkeitsverhältnis
@@ -5492,6 +5508,7 @@ Sie führen, was Ihr Unternehmen verkauft, um seine Termine zu bezahlen: eine Me
 
 - Die Karte erscheint, wenn die Funktion **Sitzungskarten** eingeschaltet ist und Sie die Leistungen verwalten dürfen.
 - Mit eingeschaltetem **Katalog der Mitgliedschaften und Karten** ist diese Seite der Katalog, beschränkt auf das, was in Sitzungen gezählt wird, und die Karten und Mitgliedschaften des Studios werden dort geändert.
+- Ist eine Ihrer Leistungskategorien eine [Aktivität](help:user.money.service.categories.activity), stehen die Karten zusammen unter der Aktivität, für die sie gelten: beim Verkauf, beim Kauf eines Platzes in einem Kurs und auf dieser Seite, solange der Katalog aus ist. Eine Karte für mehr als eine steht unter **Mehrere Aktivitäten**, eine Karte für alles unter **Alle Aktivitäten**.
 - Eine Änderung gilt ab dem nächsten Verkauf. Was jemand bereits besitzt, behält die Bedingungen, zu denen es verkauft wurde.
 - Zwei aktive Produkte werden nie als derselbe Kassenartikel verkauft.
 - Hat jemand das Produkt geändert, seit Sie es geöffnet haben, wird Ihre Änderung abgelehnt und die Liste neu geladen.
@@ -9819,6 +9836,7 @@ Die erste Frage der Einrichtung betrifft weder Etagen noch Tarife: Sie lautet **
 
 In diesem Kapitel:
 - [Was für ein Unternehmen ist es?](help:setup.kind.choose)
+- [Welche Aktivitäten bieten Sie an?](help:setup.kind.activities)
 - [Was ein Unternehmen ohne Plätze nicht bekommt](help:setup.kind.without-places)
 - [Ein durchgespieltes Beispiel: eine Praxis ohne Plätze](help:setup.kind.example)
 
@@ -9847,7 +9865,7 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 
 1. Öffnen Sie [Workspace](app:/workspace-settings?section=business) oder den Schritt **Name, Land und Zeitzone** des Einrichtungsassistenten.
 2. Tippen Sie auf **Was für ein Unternehmen ist es?** und wählen Sie eine Art. Ist das Unternehmen mehreres, kreuzen Sie unter **Es ist auch … (optional)** weitere Arten an.
-3. Lesen Sie die beiden Listen **Kommt dazu** und **Fällt weg**. Jede Zeile ist angekreuzt: Nehmen Sie das Kreuz weg, wo Sie etwas nicht möchten. Was eine Zeile braucht oder was mit ihr wegfällt, steht darunter. Ein **Laden** wählt hier auch seine Art. Tippen Sie dann auf **Das nehmen**.
+3. Lesen Sie die beiden Listen **Kommt dazu** und **Fällt weg**. Jede Zeile ist angekreuzt: Nehmen Sie das Kreuz weg, wo Sie etwas nicht möchten. Was eine Zeile braucht oder was mit ihr wegfällt, steht darunter. Ein **Laden** wählt hier auch seine Art. Gibt das Unternehmen Kurse oder Termine, steht unter den Listen [Welche Aktivitäten bieten Sie an?](help:setup.kind.activities) Tippen Sie dann auf **Das nehmen**.
 
 **Listen aus einem anderen Programm?** Das fragt der Einrichtungsassistent an seinem Ende, wenn Sie etwas übernehmen dürfen. Von dort geht es zu [Daten aus einer Datei übernehmen](app:/settings/master-data/files): Ihre Kunden, Lieferanten und Waren kommen aus Tabellen, und jede Zeile wird geprüft, bevor etwas geschrieben wird ([so geht es](help:user.money.from-file)). Rechnungen, die Ihre Kunden noch nicht bezahlt haben, werden nicht übernommen. Ziehen Sie sie im alten System ein, bis sie bezahlt sind; in DesKilo beginnen Sie mit einer leeren Liste der Rechnungen.
 
@@ -9864,6 +9882,28 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 - Ein **Verein** schlägt außerdem Nachrichten, das **Mitgliederverzeichnis**, die **Mitgliedsseite**, die **Dokumentbibliothek** und den **Ereignis-Tab** vor, aber keinen Zahlungsanbieter, keine öffentliche Seite und keine Angebote.
 
 **Siehe auch:** [Was für ein Unternehmen ist es? (Benutzerhandbuch)](help:user.workspace.settings.business-kind) · [Ganze Prozesse ein- oder ausschalten](help:user.features.processes)
+
+### Welche Aktivitäten bieten Sie an?
+
+**Zielgruppe:** Inhaber · Mitinhaber
+
+Sie möchten, dass die App die Wörter dessen spricht, was Sie unterrichten oder behandeln. Wo **Kurse und Termine** und **Leistungskategorien** eingeschaltet sind oder dazukommen, fragt das Blatt **Was für ein Unternehmen ist es?** auch nach Ihren Aktivitäten. Jede angekreuzte wird eine Kategorie Ihrer Leistungen mit eigenen Wörtern.
+
+**Schritte**
+
+1. Gehen Sie unter den beiden Listen zu **Welche Aktivitäten bieten Sie an?** Die Arten der Aktivität stehen unter **Studio**, **Praxis** und **Salon**; die zu Ihrer gewählten Art sind schon aufgeklappt.
+2. Kreuzen Sie jede an, die Sie anbieten, zum Beispiel **Sprachschule** und **Musikschule**.
+3. Kreuzen Sie unter einer angekreuzten Art die Kategorien an, mit denen Sie beginnen möchten, etwa **Anfänger** und **Konversation** (optional).
+4. Tippen Sie auf **Das nehmen**.
+
+**Gut zu wissen**
+
+- Was das Unternehmen hat, ist angekreuzt und zeigt **Schon vorhanden**. Hier wird nichts weggenommen und nichts doppelt angelegt.
+- Ist der Name einer Anfangskategorie schon für eine andere Art in Gebrauch, bekommt die neue ihre Art dahinter, etwa *Anfänger (Kampfsportschule)*. Ihr Kästchen zeigt es, bevor Sie speichern.
+- Lässt sich eine nicht speichern, steht der Grund an ihrem Kästchen. Was gespeichert wurde, bleibt gespeichert, und Sie können es noch einmal versuchen.
+- Räume, Personen und Buchungsregeln kommen später, in [der Kategorie selbst](help:user.money.service.categories.activity). Eine Aktivität ohne Kästchen legen Sie dort mit **Neue Kategorie** an.
+
+**Siehe auch:** [Leistungskategorien](help:user.money.service.categories) · [Als Sitzung angeboten](help:user.money.services.session)
 
 ### Was ein Unternehmen ohne Plätze nicht bekommt
 

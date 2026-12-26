@@ -3634,6 +3634,7 @@ Everything a customer buys to use the business is listed on one page: the member
 - A day package is valid to the end of the month it was bought; a carnet for its months, or without end.
 - With the catalogue on, a place booking beyond the month's share spends the member's passes counted in half days, those that expire soonest first; cancelling or moving the booking gives the half days back.
 - The page is for reading and finding: an entry is still changed on the page that keeps it.
+- When a pass is sold, or a place in a class is bought with one, the passes stand together under the [activity](#a-category-that-is-an-activity) they are for.
 
 <!-- anchor: user.money.expense.categories -->
 ### Expense categories
@@ -3681,6 +3682,21 @@ The categories the services are listed under, on the services page and on the pu
 - In the sheet of a service already kept, **Sale unit** is the unit a line sells it in. Left empty it follows the service's group; the empty choice gives it back to the group.
 - Two active categories cannot share a name. A category is never deleted, only retired.
 - The service sheet offers only the categories on this list.
+
+<!-- anchor: user.money.service.categories.activity -->
+#### A category that is an activity
+
+With **Classes and appointments** on, a category can be an activity: something you teach or treat, such as yoga, French or massage. Tap the category, or **New category**. Under the name its sheet has four parts. Each may stay empty, and what is empty stays as the business has it.
+
+- **Kind of activity** is one of the kinds on offer, for instance **Language school** or **Physiotherapy practice**, and brings the words of that kind. With **None: a category like any other**, the category stays a name.
+- **Own words** are what this activity calls its classes, who gives them and who comes, in the language the app is in while you type. An empty field keeps the word shown in it.
+- **Rooms and teachers** says where the activity takes place and who gives it. With nothing chosen it is **All rooms** and **Everybody who gives its services**.
+- **Booking rules** says when booking opens and closes, the deadline for cancelling, what a late cancellation or an absence costs, the fewest participants, the places one person may book and the waiting list. The rule of the business stands under each field; fill in only what is different here.
+
+Every service of the category then speaks the words of its activity: on the card of a class, on the booking page, on the roster and in the notices. In a business that gives yoga and tutoring, the tutoring has a tutor and students while the yoga has a teacher and participants. A class or an appointment stands only in the rooms of its activity and with its people: another choice is not saved, and the reason stands at the room or the person. Passes stand together under the activity they are for.
+
+**See also:** [Passes and memberships](#passes-and-memberships) · [Session rooms](#session-rooms) · [Which activities do you give?](Setup-Guide#which-activities-do-you-give)
+
 <!-- anchor: user.money.accounting.export.profiles -->
 ### Accounting export profiles
 
@@ -5421,7 +5437,7 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), section **Business**.
 2. Tap **What kind of business is it?**, choose a kind and, if the business is several things, tick further kinds below (optional).
-3. Read the lists **Comes on** and **Goes off**, untick what you do not want, then tap **Use this**.
+3. Read the lists **Comes on** and **Goes off**, untick what you do not want, then tap **Use this**. Where the business gives classes or appointments, the sheet also asks [Which activities do you give?](Setup-Guide#which-activities-do-you-give)
 
 **Good to know**
 
@@ -5638,6 +5654,8 @@ You keep who gives your sessions, the services each one gives, and when they wor
 
 How the person works for the business, each with its dates; several can run at once. Tap **Add an engagement**, choose **How they work here** — **Owner**, **Employee** (linked to a member of the business), **Independent contractor** or **Supplied by another business** (each linked to one of your suppliers) — and the day it starts **From**; **End** ends one today. Two engagements of one kind never overlap, while one ending on a day and the next starting that day do. A contractor or a supplied practitioner needs **Purchases**: while it is off, those two are shown greyed with the reason. **Also an employee** opens the member and **Also a supplier** opens the supplier, for whoever may read them: the member with the pay right, the supplier with the purchases right. A practitioner from before, or one with no engagement, reads **Not stated**. Nothing here bills or pays anyone. Under **Services under this engagement** an engagement may name the services the person gives under it — employed for the classes, contracted for the private lessons; none chosen covers every service they give. To change them, end the engagement and add another that day.
 
+An engagement may also name rooms and hours, when you add it or later: tap **Rooms and hours** on it. With **Rooms** chosen, the person gives sessions under this engagement in those rooms only; with none, in **All rooms**. With **Weekly hours** of its own, those hours count for the sessions under it; without them, the practitioner's hours count. The line of the engagement then names its rooms and says **own hours**.
+
 **See also:** [Session rooms](#session-rooms) · [Offered as a session](#offered-as-a-session)
 
 <!-- anchor: user.sessions.practitioners.waiting -->
@@ -5764,6 +5782,7 @@ You keep what your business sells to pay for its sessions: a pass of a number of
 
 - The card shows when the **Session passes** feature is on and you may manage the services.
 - With the **Passes and memberships catalogue** on, this page is the catalogue showing only what is counted in sessions, and the studio's passes and memberships are changed there.
+- With an [activity](#a-category-that-is-an-activity) among your service categories, the passes stand together under the activity they are for: when one is sold, when a place in a class is bought, and on this page while the catalogue is off. A pass for more than one stands under **Several activities**, a pass for everything under **All activities**.
 - A change applies to the next sale. What a person already holds keeps the terms it was sold with.
 - Two active products are never sold as the same till item.
 - If someone changed the product since you opened it, your change is refused and the list is read again.

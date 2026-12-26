@@ -3478,6 +3478,7 @@ Todo lo que un cliente compra para usar la empresa aparece en una sola página: 
 - Un paquete de días es válido hasta el final del mes en que se compró; un bono durante sus meses, o sin caducidad.
 - Con el catálogo activado, una reserva de puesto más allá de la parte del mes usa los bonos del miembro contados en medias jornadas, primero los que caducan antes; anular o mover la reserva devuelve las medias jornadas.
 - La página sirve para leer y encontrar: una entrada se sigue cambiando en la página que la gestiona.
+- Cuando se vende un bono, o se compra con uno una plaza en una clase, los bonos están juntos bajo la [actividad](help:user.money.service.categories.activity) para la que sirven.
 
 ### Categorías de gastos
 
@@ -3523,6 +3524,19 @@ Las categorías bajo las que se presentan los servicios, en la página de servic
 - En la ficha de un servicio ya registrado, **Unidad de venta** es la unidad en la que una línea lo vende. Vacía, sigue al grupo del servicio; la opción vacía la devuelve al grupo.
 - Dos categorías activas no pueden tener el mismo nombre. Una categoría nunca se borra, solo se retira.
 - La ficha de un servicio ofrece solo las categorías de esta lista.
+
+#### Una categoría que es una actividad
+
+Con **Clases y citas** activado, una categoría puede ser una actividad: algo que usted enseña o trata, como yoga, francés o masaje. Toque la categoría, o **Nueva categoría**. Debajo del nombre, su ficha tiene cuatro partes. Cada una puede quedar vacía, y lo vacío queda como en el negocio.
+
+- **Tipo de actividad** es uno de los tipos ofrecidos, por ejemplo **Escuela de idiomas** o **Consulta de fisioterapia**, y trae las palabras de ese tipo. Con **Ninguno: una categoría como las demás**, la categoría es solo un nombre.
+- **Palabras propias** dice cómo llama esta actividad a sus clases, a quien las da y a quien viene, en el idioma en que está la aplicación mientras escribe. Un campo vacío conserva la palabra que se lee en él.
+- **Salas y profesores** dice dónde tiene lugar la actividad y quién la da. Sin nada elegido, son **Todas las salas** y **Todas las personas que dan sus servicios**.
+- **Reglas de reserva** dice cuándo se abre y se cierra la reserva, el plazo para anular, lo que cuesta una anulación tardía o una ausencia, el mínimo de participantes, las plazas que puede reservar una persona y la lista de espera. La regla del negocio se lee debajo de cada campo; rellene solo lo que aquí es distinto.
+
+Cada servicio de la categoría habla entonces con las palabras de su actividad: en la tarjeta de una clase, en la página de reserva, en la lista de asistencia y en los avisos. En un negocio que da yoga y clases particulares, las clases particulares tienen un profesor particular y estudiantes, y el yoga un profesor y participantes. Una clase o una cita solo tiene lugar en las salas de su actividad y con sus personas: otra elección no se guarda, y el motivo se lee junto a la sala o la persona. Los bonos están juntos bajo la actividad para la que sirven.
+
+**Véase también:** [Bonos y membresías](help:user.sessions.products) · [Salas de sesiones](help:user.sessions.rooms) · [¿Qué actividades ofreces?](help:setup.kind.activities)
 
 ### Perfiles de exportación contable
 
@@ -5170,7 +5184,7 @@ Lleva un estudio, una consulta o un salón en lugar de un espacio de coworking y
 
 1. Abra [Espacio](app:/workspace-settings?section=business), sección **Negocio**.
 2. Toque **¿Qué tipo de negocio es?**, elija un tipo y, si el negocio es varias cosas, marque otros tipos debajo (opcional).
-3. Lea las listas **Se activa** y **Se desactiva**, desmarque lo que no quiera y pulse **Usar esto**.
+3. Lea las listas **Se activa** y **Se desactiva**, desmarque lo que no quiera y pulse **Usar esto**. Si el negocio da clases o citas, la ficha pregunta también [¿Qué actividades ofreces?](help:setup.kind.activities)
 
 **Conviene saber**
 
@@ -5373,6 +5387,8 @@ Lleva quién da sus sesiones, los servicios de cada uno y cuándo trabaja.
 
 Cómo trabaja la persona para el negocio, cada vínculo con sus fechas; pueden correr varios a la vez. Toque **Añadir un vínculo**, elija **Cómo trabaja aquí** — **Propietario**, **Empleado** (vinculado a un miembro del negocio), **Autónomo** o **Cedido por otro negocio** (cada uno vinculado a uno de sus proveedores) — y el día en que empieza en **Desde**; **Terminar** termina uno hoy. Dos vínculos del mismo tipo nunca se solapan, pero uno que termina un día y el siguiente que empieza ese día, sí. Un autónomo o una persona cedida necesita **Compras**: mientras esté desactivado, esas dos opciones aparecen en gris con el motivo. **También empleado** abre el miembro y **También proveedor** el proveedor, para quien puede leerlos: el miembro con el derecho sobre las nóminas, el proveedor con el derecho sobre las compras. Una persona de antes, o sin vínculo, se lee **Sin indicar**. Nada aquí factura ni paga a nadie. En **Servicios de este vínculo**, un vínculo puede nombrar los servicios que la persona imparte con él — empleada para las clases, autónoma para las clases particulares; ninguno elegido los cubre todos. Para cambiarlos, termine el vínculo y añada otro ese día.
 
+Un vínculo también puede nombrar salas y horario, al añadirlo o más tarde: toque **Salas y horario** en él. Con **Salas** elegidas, la persona da sesiones con este vínculo solo en ellas; sin elegir ninguna, en **Todas las salas**. Con un **Horario semanal** propio, ese horario vale para las sesiones de este vínculo; sin él, vale el del profesional. La línea del vínculo nombra entonces sus salas e indica **horario propio**.
+
 **Véase también:** [Salas de sesiones](help:user.sessions.rooms) · [Ofrecido como sesión](help:user.money.services.session)
 
 #### Sesiones a la espera de un vínculo
@@ -5492,6 +5508,7 @@ Lleva lo que su negocio vende para pagar sus sesiones: un bono de varias sesione
 
 - La tarjeta aparece cuando la función **Bonos de sesiones** está activa y puede gestionar los servicios.
 - Con el **Catálogo de abonos y bonos** activado, esta página es el catálogo limitado a lo que se cuenta en sesiones, y los bonos y abonos del estudio se cambian allí.
+- Si una de sus categorías de servicios es una [actividad](help:user.money.service.categories.activity), los bonos están juntos bajo la actividad para la que sirven: al vender uno, al comprar una plaza en una clase y en esta página mientras el catálogo está desactivado. Un bono para más de una está en **Varias actividades**, y uno para todo en **Todas las actividades**.
 - Un cambio vale para la próxima venta. Lo que una persona ya tiene conserva las condiciones con que se vendió.
 - Dos productos activos nunca se venden como el mismo artículo de caja.
 - Si alguien cambió el producto desde que lo abrió, su cambio se rechaza y la lista se vuelve a leer.
@@ -9819,6 +9836,7 @@ La primera pregunta de la configuración no trata de plantas ni de tarifas: es *
 
 En este capítulo:
 - [¿Qué tipo de negocio es?](help:setup.kind.choose)
+- [¿Qué actividades ofreces?](help:setup.kind.activities)
 - [Lo que un negocio sin plazas no recibe](help:setup.kind.without-places)
 - [Un ejemplo completo: una consulta sin plazas](help:setup.kind.example)
 
@@ -9847,7 +9865,7 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. La ap
 
 1. Abra [Espacio](app:/workspace-settings?section=business) o el paso **Nombre, país y zona horaria** de la guía de configuración.
 2. Pulse **¿Qué tipo de negocio es?** y elija un tipo. Si el negocio es varias cosas, marque otros tipos en **También es… (opcional)**.
-3. Lea las dos listas, **Se activa** y **Se desactiva**. Todas las líneas están marcadas: desmarque lo que no quiera. Lo que una línea necesita, o lo que cae con ella, se indica debajo. Una **Tienda** elige aquí también su tipo. Después pulse **Usar esto**.
+3. Lea las dos listas, **Se activa** y **Se desactiva**. Todas las líneas están marcadas: desmarque lo que no quiera. Lo que una línea necesita, o lo que cae con ella, se indica debajo. Una **Tienda** elige aquí también su tipo. Si el negocio da clases o citas, debajo de las listas está [¿Qué actividades ofreces?](help:setup.kind.activities) Después pulse **Usar esto**.
 
 **¿Listas de otro programa?** La guía de configuración lo pregunta al final cuando usted puede importar algo. Desde ahí se llega a [Importar datos de un archivo](app:/settings/master-data/files): sus clientes, sus proveedores y sus mercancías vienen de tablas, y cada línea se comprueba antes de que se escriba nada ([cómo funciona](help:user.money.from-file)). Las facturas que sus clientes aún no han pagado no se importan. Cóbrelas en el sistema anterior hasta que estén pagadas; en DesKilo empieza con una lista de facturas vacía.
 
@@ -9864,6 +9882,28 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. La ap
 - Una **Asociación** propone además los mensajes, el **Directorio de miembros**, la **Ficha de socio**, la **Biblioteca de documentos** y la **Pestaña Eventos**, sin proveedor de pagos, página pública ni presupuestos.
 
 **Véase también:** [¿Qué tipo de negocio es? (Guía de usuario)](help:user.workspace.settings.business-kind) · [Activar o desactivar procesos enteros](help:user.features.processes)
+
+### ¿Qué actividades ofreces?
+
+**Público:** Propietario · Copropietario
+
+Quiere que la aplicación hable con las palabras de lo que usted enseña o trata. Donde **Clases y citas** y **Categorías de servicios** están activadas o se activan, la ficha **¿Qué tipo de negocio es?** pregunta también qué actividades ofrece. Cada una que marca se convierte en una categoría de sus servicios, con palabras propias.
+
+**Pasos**
+
+1. Debajo de las dos listas, vaya a **¿Qué actividades ofreces?** Los tipos de actividad están en **Estudio**, **Consulta** y **Salón**; los del tipo de negocio elegido ya están abiertos.
+2. Marque todas las que ofrece, por ejemplo **Escuela de idiomas** y **Escuela de música**.
+3. Debajo de un tipo marcado, marque las categorías con las que quiere empezar, como **Principiantes** y **Conversación** (opcional).
+4. Pulse **Usar esto**.
+
+**Conviene saber**
+
+- Lo que el negocio ya tiene está marcado e indica **Ya existe**. Aquí no se quita nada ni se crea nada dos veces.
+- Si el nombre de una categoría inicial ya se usa para otro tipo, la nueva lleva su tipo detrás, como *Principiantes (Escuela de artes marciales)*. Su casilla lo indica antes de guardar.
+- Si una no se puede guardar, el motivo está en su casilla. Lo que se guardó queda guardado, y puede intentarlo de nuevo.
+- Las salas, las personas y las reglas de reserva vienen después, en [la propia categoría](help:user.money.service.categories.activity). Una actividad sin casilla se añade allí con **Nueva categoría**.
+
+**Véase también:** [Categorías de servicios](help:user.money.service.categories) · [Ofrecido como sesión](help:user.money.services.session)
 
 ### Lo que un negocio sin plazas no recibe
 

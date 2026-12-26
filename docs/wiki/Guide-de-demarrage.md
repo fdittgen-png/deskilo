@@ -52,6 +52,7 @@ La première question de la configuration ne porte ni sur les étages ni sur les
 
 Dans ce chapitre :
 - [Quel genre d’activité est-ce ?](#quel-genre-dactivité-est-ce)
+- [Quelles séances proposez-vous ?](#quelles-séances-proposez-vous)
 - [Ce qu’une activité sans places ne reçoit pas](#ce-quune-activité-sans-places-ne-reçoit-pas)
 - [Un exemple suivi : un cabinet sans places](#un-exemple-suivi--un-cabinet-sans-places)
 
@@ -81,7 +82,7 @@ Vous voulez que l’application corresponde à votre activité avant de configur
 
 1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), ou l’étape **Nom, pays et fuseau horaire** du guide de mise en place.
 2. Touchez **Quel genre d’activité est-ce ?** et choisissez un genre. Si l’activité est plusieurs choses à la fois, cochez d’autres genres sous **C’est aussi… (facultatif)**.
-3. Lisez les deux listes, **S’active** et **Se désactive**. Chaque ligne est cochée : décochez ce que vous ne voulez pas. Ce dont une ligne a besoin, ou ce qui part avec elle, est indiqué dessous. Un **Commerce** choisit aussi son type ici. Touchez ensuite **Utiliser cela**.
+3. Lisez les deux listes, **S’active** et **Se désactive**. Chaque ligne est cochée : décochez ce que vous ne voulez pas. Ce dont une ligne a besoin, ou ce qui part avec elle, est indiqué dessous. Un **Commerce** choisit aussi son type ici. Si l’entreprise donne des cours ou des rendez-vous, [Quelles séances proposez-vous ?](#quelles-séances-proposez-vous) se trouve sous les listes. Touchez ensuite **Utiliser cela**.
 
 **Des listes d’un autre logiciel ?** Le guide de mise en place le demande à la fin, quand vous avez le droit d’importer quelque chose. De là, vous arrivez à [Importer des données d’un fichier](https://fdittgen-png.github.io/deskilo/#/settings/master-data/files) : vos clients, vos fournisseurs et vos marchandises viennent de tableaux, et chaque ligne est vérifiée avant que rien ne soit écrit ([comment faire](Guide-utilisateur#importer-des-données-dun-fichier)). Les factures que vos clients n’ont pas encore payées ne s’importent pas. Encaissez-les dans l’ancien système jusqu’à ce qu’elles soient payées ; dans DesKilo, vous commencez avec une liste de factures vide.
 
@@ -98,6 +99,29 @@ Vous voulez que l’application corresponde à votre activité avant de configur
 - Une **Association** propose aussi les messages, l’**Annuaire des membres**, la **Fiche membre**, la **Bibliothèque de documents** et l’**Onglet Événements**, sans prestataire de paiement, page publique ni devis.
 
 **Voir aussi :** [Quel genre d’activité est-ce ? (Guide utilisateur)](Guide-utilisateur#quel-genre-dactivité-est-ce) · [Activer et désactiver des fonctions](Guide-utilisateur#activer-ou-désactiver-des-processus-entiers)
+
+<!-- anchor: setup.kind.activities -->
+### Quelles séances proposez-vous ?
+
+**Public:** Propriétaire · Copropriétaire
+
+Vous voulez que l’application parle avec les mots de ce que vous enseignez ou soignez. Quand **Cours et rendez-vous** et **Catégories de services** sont activés ou vont l’être, la fiche **Quel genre d’activité est-ce ?** demande aussi quelles séances vous proposez. Chaque type coché devient une catégorie de vos services, avec ses propres mots.
+
+**Étapes**
+
+1. Sous les deux listes, allez à **Quelles séances proposez-vous ?** Les types sont rangés sous **Studio**, **Cabinet** et **Salon** ; ceux du genre choisi sont déjà ouverts.
+2. Cochez tout ce que vous proposez, par exemple **École de langues** et **École de musique**.
+3. Sous un type coché, cochez les catégories de départ, comme **Débutants** et **Conversation** (facultatif).
+4. Touchez **Utiliser cela**.
+
+**Bon à savoir**
+
+- Ce que l’entreprise a déjà est coché et indique **Déjà présent**. Rien n’est retiré ici, et rien n’est créé deux fois.
+- Quand le nom d’une catégorie de départ sert déjà à un autre type, la nouvelle porte son type derrière son nom, comme *Débutants (École d’arts martiaux)*. Sa case l’indique avant l’enregistrement.
+- Si l’une ne peut pas être enregistrée, la raison se lit à sa case. Ce qui a été enregistré le reste, et vous pouvez réessayer.
+- Les salles, les personnes et les règles de réservation viennent plus tard, dans [la catégorie elle-même](Guide-utilisateur#une-catégorie-qui-est-une-activité). Une activité sans case ici s’y ajoute avec **Nouvelle catégorie**.
+
+**Voir aussi :** [Catégories de services](Guide-utilisateur#catégories-de-services) · [Proposée en séance](Guide-utilisateur#proposée-en-séance)
 
 <!-- anchor: setup.kind.without-places -->
 ### Ce qu’une activité sans places ne reçoit pas
