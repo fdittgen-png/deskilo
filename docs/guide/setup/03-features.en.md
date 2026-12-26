@@ -108,6 +108,8 @@ Many features sit under another one. **Online payments** needs **Money tab**; **
 | Switch the parent on again | The children that were on work again at once. |
 | Switch a whole process or subprocess off while something still needs it | Refuses and names who needs it ("… is still needed by: …"), unless you choose **Switch off anyway, keep their settings** or to switch the dependants off too. |
 
+Some buttons need a second feature besides the one their page belongs to: **Invoice now** in the reservation of a hired room needs **Standalone invoices**, and **Add a lease** needs **Supplies from expenses**. While the second one is off, the button stays where it is, inactive, and under it the app says "Needs Standalone invoices, which is switched off." Whoever may switch features finds **Switch it on** beside the sentence: the app asks first where the list of switches would ask too, and then the button works at once, on the same page and with what you had typed. Everybody else reads who can switch it on.
+
 **Good to know**
 
 - A child that is on but waits for its parent makes its process show **Needs attention**. That is the one state in which a switch and the app disagree, so it is worth a look. See [Switch a feature on safely](help:setup.features.safely).
