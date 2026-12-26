@@ -105,6 +105,33 @@ void main() {
     expect(form.values.left, {'level'});
   });
 
+  testWidgets('a note moves with its field: above the form while the field is folded away, under it again after', (tester) async {
+    final values = MovedValues(put: (_) {}, again: () {});
+    addTearDown(values.dispose);
+    late StateSetter set;
+    var folded = false;
+    await tester.pumpWidget(MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: Scaffold(body: Builder(builder: (context) => MovedValuesScope(
+        values: values,
+        words: (v) => _words(context, v),
+        child: StatefulBuilder(builder: (context, setState) {
+          set = setState;
+          return folded ? const SizedBox() : const MovedValuePlace(columns: {'name'}, child: TextField());
+        }),
+      ))),
+    ));
+    values.refused([_name]);
+    await tester.pumpAndSettle();
+    for (final fold in [true, false]) {
+      set(() => folded = fold);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('moved-name')), findsOneWidget, reason: 'folded: $fold');
+      expect(find.text('Somebody else changed this in the meantime'), fold ? findsOneWidget : findsNothing);
+    }
+  });
+
   for (final locale in ['en', 'de', 'fr', 'es', 'it']) {
     testWidgets('in $locale nothing overflows at 390 px with larger text, nor at 768 and 1440 px', (tester) async {
       for (final width in [390.0, 768.0, 1440.0]) {

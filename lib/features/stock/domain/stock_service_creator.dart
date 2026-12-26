@@ -58,8 +58,8 @@ abstract interface class StockServiceCreator {
   /// What the service of [itemId] holds; null when it cannot be seen.
   Future<StockServiceFacts?> facts(String itemId);
 
-  /// Changes the service of [itemId]: only what [change] names is sent. [seen] is what the form showed of it: where
-  /// somebody else has changed one of the named values since, nothing is saved and [StockServiceMoved] says which.
+  /// Changes the service of [itemId]: only what [change] names is sent. [seen] is what the person saw of it, in the
+  /// form or in a note about a value somebody else had stored: where somebody else has changed one of the named values since, nothing is saved and [StockServiceMoved] says which.
   Future<void> change(String itemId, StockServiceChange change, {required StockServiceFacts seen});
 }
 

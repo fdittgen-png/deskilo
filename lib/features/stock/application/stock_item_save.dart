@@ -4,6 +4,7 @@
 // business already has (its service, its stock settings, its sale unit, its home place), each only when its part
 // changed. When one is refused after another went through, what is saved is remembered and only the rest is sent next.
 import '../../../core/backend/write_may_be_saved.dart';
+import '../../../core/failure/item_column.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/guarded.dart';
 import '../domain/stock_config.dart';
@@ -67,6 +68,20 @@ class StockItemValues {
     purchasable: purchasable,
   );
 
+  /// These values with what is stored of the item's service by now, as far as [told] says it, by column.
+  StockItemValues _told(Map<String, Object?> told) => StockItemValues(
+    name: told[ItemColumn.name] as String? ?? name,
+    priceCents: told[ItemColumn.price] as int? ?? priceCents,
+    vatRateId: told.containsKey(ItemColumn.vatRate) ? told[ItemColumn.vatRate] as String? ?? '' : vatRateId,
+    description: told.containsKey(ItemColumn.description) ? told[ItemColumn.description] as String? ?? '' : description,
+    unit: unit,
+    barcode: barcode,
+    sellable: sellable,
+    purchasable: purchasable,
+    saleUnit: saleUnit,
+    home: home,
+  );
+
   /// Whether the service of the item (its name, price, rate or description) differs from [stored].
   bool _otherService(StockItemValues stored) =>
       name != stored.name || priceCents != stored.priceCents || vatRateId != stored.vatRateId || description != stored.description;
@@ -120,6 +135,12 @@ StockCodeDraft? itemBarcode(StockItemConfig config) =>
     config.codes.where((c) => c.unit == null && c.variantId == null).firstOrNull;
 
 /// One form's saves: it keeps what is stored, so that a second press sends only what is not.
+///
+/// The service of the item (name, price, rate, description) goes before its stock settings: where somebody else changed
+/// one of these meanwhile, the press ends there and nothing of the settings is stored either. One change goes the other
+/// way round: an item taken off sale is taken off first. Its settings are then stored although the name may be refused
+/// after them, because an item that stays on sale by a refusal is sold, while a name that is asked about again costs
+/// nothing.
 class StockItemSave {
   /// For a new item leave [itemId] and [stored] out.
   StockItemSave({
@@ -160,10 +181,15 @@ class StockItemSave {
     null => const [StockItemPart.item],
   };
 
+  /// The price stored, as far as the form knows; 0 for an item that has none.
+  int get storedPrice => _stored?.priceCents ?? 0;
+
   /// Saves [values]. Ends when everything is stored; a refusal is thrown as it came, and [saved] and [open] then say
-  /// what went through before it and what did not.
-  Future<void> save(StockItemValues values) async {
+  /// what went through before it and what did not. [told] is what the person was told somebody else had stored of the
+  /// item's service, by column: from now on the item is changed from that, so that it counts as what they saw.
+  Future<void> save(StockItemValues values, {Map<String, Object?> told = const {}}) async {
     moved = null;
+    _stored = _stored?._told(told);
     if (itemId == null) await _make(values);
     for (final part in values.changedFrom(_stored!)) {
       try {

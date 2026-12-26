@@ -39,6 +39,13 @@ class MovedValues extends ChangeNotifier {
   /// The columns whose stored value was taken and that have no field on the screen: the next save leaves them alone.
   Set<String> get left => {for (final column in _taken) if (!_places.containsKey(column)) column};
 
+  /// The values the person was told of, for a save that remembers itself what they saw: they are handed over once.
+  Map<String, Object?> handOver() {
+    final now = Map.of(told);
+    told.clear();
+    return now;
+  }
+
   /// The open values the form shows no field for.
   List<MovedValue> get _elsewhere => [for (final v in _open) if (!_places.containsKey(v.column)) v];
 
@@ -99,6 +106,15 @@ class _MovedValuesScopeState extends State<MovedValuesScope> {
   void dispose() {
     widget.values.removeListener(_changed);
     super.dispose();
+  }
+
+  /// A field for [columns] came to the screen or left it: a note about one of them moves under it, or above the form.
+  void _placed(Set<String> columns) {
+    if (!widget.values.open.any((v) => columns.contains(v.column))) return;
+    // the fields come and go while the form is built or taken down, so the notes follow in the next frame
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() {});
+    });
   }
 
   /// Shows the change; values that were not open before are read out.
@@ -164,17 +180,21 @@ class MovedValuePlace extends StatefulWidget {
 class _MovedValuePlaceState extends State<MovedValuePlace> {
   final _focus = FocusNode(debugLabel: 'moved value', canRequestFocus: false, skipTraversal: true);
   MovedValues? _values;
+  _MovedValuesScopeState? _scope;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final values = context.dependOnInheritedWidgetOfExactType<_MovedValuesInherited>()?.scope.widget.values;
+    final scope = context.dependOnInheritedWidgetOfExactType<_MovedValuesInherited>()?.scope;
+    final values = scope?.widget.values;
     if (values == _values) return;
     _leave();
     _values = values;
+    _scope = scope;
     for (final column in widget.columns) {
       values?._places[column] = this;
     }
+    scope?._placed(widget.columns);
   }
 
   @override
@@ -185,7 +205,10 @@ class _MovedValuePlaceState extends State<MovedValuePlace> {
   }
 
   /// Takes these columns out of the values that have a field.
-  void _leave() => _values?._places.removeWhere((_, place) => identical(place, this));
+  void _leave() {
+    _values?._places.removeWhere((_, place) => identical(place, this));
+    _scope?._placed(widget.columns);
+  }
 
   /// Moves the focus to the field and brings it into view.
   void _enter() {

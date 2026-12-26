@@ -10,6 +10,7 @@ import 'dart:async' show unawaited;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../core/failure/item_column.dart';
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
@@ -18,6 +19,7 @@ import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/field_pair.dart';
+import '../../../core/ui/moved_values.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/stock_item_save.dart';
 import '../domain/stock_config.dart';
@@ -49,7 +51,7 @@ abstract final class StockItemForm {
         title: start == null ? l10n.stockItemNewTitle : l10n.stockItemEditDetails,
         submitLabel: l10n.stockEditSave,
         submitKey: const ValueKey('stock-new-item-save'),
-        onDispose: draft.fields.dispose,
+        onDispose: draft.dispose,
         validate: () => draft.validate(l10n),
         onSubmit: () => draft.submit(l10n),
         refusedFields: () => draft.refused,
@@ -62,8 +64,25 @@ abstract final class StockItemForm {
 
 /// The fields that show what the form holds.
 extension _ItemFormFields on StockItemFormDraft {
-  /// The fields, side by side where there is room for two.
+  /// The fields, with the notes about what somebody else changed meanwhile.
   List<Widget> build(BuildContext context, VoidCallback refresh, Future<void> Function()? onServiceSettings) {
+    this.refresh = refresh;
+    return [
+      MovedValuesScope(
+        key: scope,
+        values: movedValues,
+        words: (value) => movedWords(context.l10n, value),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: spacedFields(_fields(context, refresh, onServiceSettings)),
+        ),
+      ),
+    ];
+  }
+
+  /// The fields, side by side where there is room for two.
+  List<Widget> _fields(BuildContext context, VoidCallback refresh, Future<void> Function()? onServiceSettings) {
     final l10n = context.l10n;
     final small = Theme.of(context).textTheme.bodySmall;
     final showStock = start == null || start!.config != null;
@@ -76,17 +95,24 @@ extension _ItemFormFields on StockItemFormDraft {
         Text(l10n.stockItemFormStockBy(l10n.permManageStock), key: const ValueKey('stock-item-form-stock-by'), style: small),
         const FormGap(),
       ],
-      AppTextField(
-        key: const ValueKey('stock-new-item-name'),
-        controller: fields[StockItemFormField.name],
-        fieldKey: StockItemFormField.name,
-        label: l10n.stockItemNewName,
-        autofocus: start == null,
-        enabled: setup.mayServices,
-        help: HelpDot(l10n.stockItemsTitle, anchor: MoneyHelpAnchor.moneyStockItemForm),
+      MovedValuePlace(
+        columns: const {ItemColumn.name},
+        child: AppTextField(
+          key: const ValueKey('stock-new-item-name'),
+          controller: fields[StockItemFormField.name],
+          fieldKey: StockItemFormField.name,
+          label: l10n.stockItemNewName,
+          autofocus: start == null,
+          enabled: setup.mayServices,
+          help: HelpDot(l10n.stockItemsTitle, anchor: MoneyHelpAnchor.moneyStockItemForm),
+        ),
       ),
       if (showStock) ...[const FormGap.small(), _uses(refresh)],
-      if (sold) ...[const FormGap(), _priceAndRate(context, l10n, refresh)],
+      if (sold) ...[
+        const FormGap(),
+        // one place for both: beside each other they leave a sentence with two buttons no room on a phone
+        MovedValuePlace(columns: const {ItemColumn.price, ItemColumn.vatRate}, child: _priceAndRate(context, l10n, refresh)),
+      ],
       if (showStock) ...[
         const FormGap(),
         FieldPair(first: _unit(l10n, refresh), second: _barcodeField(refresh)),
@@ -251,12 +277,15 @@ extension _ItemFormFields on StockItemFormDraft {
     final follows = setup.groupSaleUnit ?? unit;
     return [
       const FormGap.small(),
-      AppTextField(
-        key: const ValueKey('stock-item-form-description'),
-        controller: fields[StockItemFormField.description],
-        label: l10n.servicesDescription,
-        maxLines: 3,
-        enabled: setup.mayServices,
+      MovedValuePlace(
+        columns: const {ItemColumn.description},
+        child: AppTextField(
+          key: const ValueKey('stock-item-form-description'),
+          controller: fields[StockItemFormField.description],
+          label: l10n.servicesDescription,
+          maxLines: 3,
+          enabled: setup.mayServices,
+        ),
       ),
       if (showStock) ...[
         const FormGap(),

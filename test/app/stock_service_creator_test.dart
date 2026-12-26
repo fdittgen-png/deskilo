@@ -101,7 +101,11 @@ void main() {
     );
     final money = DemoMoney()..services.add(before);
     final services = await _services(money);
-    await services.change('i-1', const StockServiceChange(name: 'Red wine', priceCents: 1300, vatRateId: 'vat-red', description: 'Dry'));
+    await services.change(
+      'i-1',
+      const StockServiceChange(name: 'Red wine', priceCents: 1300, vatRateId: 'vat-red', description: 'Dry'),
+      seen: (name: 'Wine', priceCents: 1250, vatRateId: 'vat-std', description: 'Red'),
+    );
     expect(
       money.services.singleWhere((s) => s.id == 'i-1'),
       before.copyWith(name: 'Red wine', priceCents: 1300, vatRateId: 'vat-red', description: 'Dry'),

@@ -19,6 +19,9 @@ class _Server implements StockServiceCreator, StockConfigCommands, StockRegistry
   final answered = <String>{};
   StockItemConfig? saved;
 
+  /// What the last change of the service named as seen.
+  StockServiceFacts? seen;
+
   /// The settings as they are stored now.
   StockItemConfig held = _config;
 
@@ -28,8 +31,10 @@ class _Server implements StockServiceCreator, StockConfigCommands, StockRegistry
   }
 
   @override
-  Future<void> change(String itemId, StockServiceChange c, {required StockServiceFacts seen}) async =>
-      _call('service ${c.name} ${c.priceCents} ${c.vatRateId} ${c.description}');
+  Future<void> change(String itemId, StockServiceChange c, {required StockServiceFacts seen}) async {
+    this.seen = seen;
+    _call('service ${c.name} ${c.priceCents} ${c.vatRateId} ${c.description}');
+  }
 
   @override
   Future<StockItemConfig?> item(String workspaceId, String itemId) async => held;
@@ -111,6 +116,18 @@ void main() {
     await expectLater(save.save(_values(price: 600, barcode: 'A-2', home: 'p-1')), throwsA(isA<StockServiceMoved>()));
     expect([for (final l in s.log) l.split(' ').first], ['service']);
     expect(save.saved, isEmpty);
+  });
+
+  test('a value the person was told of counts as seen: taken it is not sent, kept it is sent as a change of it', () async {
+    final s = _Server()..fails['service'] = const StockServiceMoved([MovedValue(column: 'price_cents', seen: 500, now: 550)]);
+    final save = _save(s);
+    await expectLater(save.save(_values(price: 600)), throwsA(isA<StockServiceMoved>()));
+    s.log.clear();
+    await save.save(_values(price: 550), told: const {'price_cents': 550});
+    expect(s.log, isEmpty);
+    expect(save.storedPrice, 550);
+    await save.save(_values(price: 600));
+    expect((s.log.single, s.seen!.priceCents), ('service null 600 null null', 550));
   });
 
   test('off sale alone sends the settings and leaves the stored price', () async {

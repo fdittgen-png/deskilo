@@ -2,9 +2,18 @@
 //
 // What one open form for goods holds: what is typed and chosen, the mistakes it can see, the values a save sends, and
 // what a refused save says. The fields that show it are in stock_item_form.dart.
+import 'dart:async' show unawaited;
+
+import 'package:flutter/widgets.dart';
+
+import '../../../core/failure/item_column.dart';
+import '../../../core/failure/moved_value.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/form_submit_keys.dart';
+import '../../../core/ui/moved_value_words.dart';
+import '../../../core/ui/moved_values.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/stock_item_save.dart';
 import '../domain/stock_config.dart';
@@ -65,6 +74,15 @@ class StockItemFormDraft {
   /// What the last refusal says under a field, when it names one.
   FieldErrors refused = const {};
 
+  /// What somebody else changed of the item's name, price, rate and description, found when it was saved.
+  late final movedValues = MovedValues(put: _put, again: _again);
+
+  /// The form around the fields: where a decision about the last of these values saves it again.
+  final scope = GlobalKey(debugLabel: 'the fields of the form for goods');
+
+  /// Draws the fields again; set by the form that shows them.
+  VoidCallback refresh = () {};
+
   /// The item that has the typed barcode already, and that barcode; null while no save was refused for it.
   ({String code, StockCodeHolder item})? taken;
   String unit;
@@ -117,7 +135,7 @@ class StockItemFormDraft {
 
   /// The price a save stores: the one typed while the item is sold. While it is not, and for whoever may not change
   /// prices, the one that is stored stays; a new item that is not sold has none, which is 0 here.
-  int get _priceToSave => sold && setup.mayServices ? price ?? 0 : start?.values.priceCents ?? 0;
+  int get _priceToSave => sold && setup.mayServices ? price ?? 0 : save.storedPrice;
 
   /// What a save sends. A rate left alone is sent as it is stored, the standard one of the business unnamed.
   StockItemValues get values => StockItemValues(
@@ -142,9 +160,18 @@ class StockItemFormDraft {
     return guardSave(
       domain: 'stock',
       message: 'an item was not saved',
-      action: () => save.save(values),
+      action: () {
+        final told = movedValues.handOver();
+        return save.save(values, told: told);
+      },
       problem: (e) {
         final partly = save.saved.isNotEmpty;
+        if (e case StockServiceMoved(values: final now) when now.isNotEmpty) {
+          // a note stands under its field, so the field has to be there
+          if (now.any((v) => v.column == ItemColumn.description)) more = true;
+          movedValues.refused(now);
+          return partly ? l10n.stockItemFormPartly(_parts(l10n, save.saved), _parts(l10n, save.open(values)), l10n.movedValuesTitle) : '';
+        }
         final moved = save.moved;
         final reason = moved != null
             ? _takeOver(l10n, moved)
@@ -161,6 +188,56 @@ class StockItemFormDraft {
         return l10n.stockItemFormPartly(_parts(l10n, save.saved), _parts(l10n, open), reason).trim();
       },
     );
+  }
+
+  /// Puts what somebody else stored into its field.
+  void _put(MovedValue value) {
+    final now = value.now;
+    switch (value.column) {
+      case ItemColumn.name:
+        fields[StockItemFormField.name].text = now as String? ?? '';
+      case ItemColumn.price:
+        fields[StockItemFormField.price].text = amountInputText(now as int? ?? 0, currency: setup.currency, locale: format.locale);
+      case ItemColumn.description:
+        fields[StockItemFormField.description].text = now as String? ?? '';
+      case ItemColumn.vatRate:
+        chosenRate = now as String? ?? '';
+        // a rate that was not there when the form was opened is read, to be shown with its name
+        if (rate == null) unawaited(_readRates());
+    }
+    refresh();
+  }
+
+  /// Reads the rates again and shows them while the form is still open.
+  Future<void> _readRates() async {
+    await setup.vat.read();
+    if (scope.currentContext != null) refresh();
+  }
+
+  /// Saves the form again as its button does.
+  void _again() {
+    if (scope.currentContext case final form?) unawaited(FormSubmitKeys.submit(form));
+  }
+
+  /// The words of the note about [value].
+  MovedValueWords movedWords(AppLocalizations l10n, MovedValue value) {
+    String? rateName(Object? id) =>
+        value.column == ItemColumn.vatRate ? rates.where((r) => r.id == id).firstOrNull?.label : null;
+    // the 0 of an item that is not sold was never shown as a price
+    final noPrice = value.column == ItemColumn.price && value.seen == 0 && !(start?.values.sellable ?? true);
+    return itemMovedValueWords(
+      l10n,
+      format,
+      value,
+      currency: setup.currency,
+      labels: (field: '', seen: noPrice ? l10n.movedValueNone : rateName(value.seen), now: value.label ?? rateName(value.now)),
+    );
+  }
+
+  /// Lets go of the controllers and of the values.
+  void dispose() {
+    fields.dispose();
+    movedValues.dispose();
   }
 
   /// The field the refusal [e] is about, where the form has one; remembers the item that holds the code.
