@@ -1,0 +1,101 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The line that says how many sales at the till a return, an export or a check leaves out, with the way to the day reports.
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../core/features/enabled_feature_keys.dart';
+import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/i18n/money_format.dart';
+import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/async_read_body.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../providers/money_workspace_seam.dart';
+import '../../providers/till_sales_left_out_providers.dart';
+
+/// The function and the right the page of the day reports asks for, by their names on the server.
+const String _tillSessions = 'counterTillSessions';
+const String _seesFinances = 'viewFinances';
+
+/// What [left] says in the words of [l10n]: one line for each currency, never a sum over two, the corrections after the
+/// sales. [moneyIn] writes the amounts of a currency.
+List<String> tillSalesLeftOutSentences(
+  AppLocalizations l10n,
+  List<TillSalesLeftOut> left,
+  MoneyFormat Function(String currency) moneyIn,
+) => [
+  for (final c in left)
+    [
+      if (c.sales > 0) l10n.tillSalesLeftOut(c.sales, moneyIn(c.currency).formatMinor(c.salesMinor)),
+      if (c.corrections > 0) l10n.tillCorrectionsLeftOut(c.corrections, moneyIn(c.currency).formatMinor(c.correctionsMinor)),
+    ].join(' '),
+];
+
+/// The sales at the till that [period] leaves out. Nothing where there are none; while they are read, and when they cannot
+/// be read, it says that instead of standing empty.
+class TillSalesLeftOutSection extends ConsumerWidget {
+  const TillSalesLeftOutSection({required this.period, this.heading, super.key});
+
+  final TillSalesPeriod period;
+
+  /// Which period the line is about, where the page around it does not say it.
+  final String? heading;
+
+  /// The way to the day reports; null where the person or the business has no such page.
+  VoidCallback? _dayReports(BuildContext context, WidgetRef ref) {
+    final on = featureOn(ref.watch(enabledFeatureKeysProvider), _tillSessions, byDefault: false);
+    final sees = ref.watch(myPermissionsProvider).any((p) => p.wireName == _seesFinances);
+    return on && sees ? () => GoRouter.maybeOf(context)?.push('/till/day') : null;
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final read = ref.watch(tillSalesLeftOutProvider(period));
+    if (read.hasError) {
+      return _framed(context, const ValueKey('till-sales-left-out-unread'), [
+        Text(l10n.tillSalesLeftOutUnread),
+        ReadFailureBanner(
+          error: read.error!,
+          retryKey: const ValueKey('till-sales-left-out-retry'),
+          onRetry: () => ref.invalidate(tillSalesLeftOutProvider(period)),
+        ),
+      ]);
+    }
+    final left = read.settled;
+    if (left == null) {
+      return _framed(context, const ValueKey('till-sales-left-out-reading'), [Text(l10n.tillSalesLeftOutReading)]);
+    }
+    if (left.isEmpty) return const SizedBox.shrink();
+    final open = _dayReports(context, ref);
+    return _framed(context, const ValueKey('till-sales-left-out'), [
+      for (final sentence in tillSalesLeftOutSentences(l10n, left, appFormatOf(context).moneyIn)) Text(sentence),
+      if (open != null)
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton(
+            key: const ValueKey('till-sales-left-out-days'),
+            onPressed: open,
+            child: Text(l10n.tillSalesLeftOutOpen),
+          ),
+        ),
+    ]);
+  }
+
+  /// [children] under the heading, with room to what follows.
+  Widget _framed(BuildContext context, Key key, List<Widget> children) => Padding(
+    padding: const EdgeInsets.only(bottom: AppSpacing.md),
+    child: Column(
+      key: key,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (heading case final heading?) Text(heading, style: Theme.of(context).textTheme.titleSmall),
+        ...children,
+      ],
+    ),
+  );
+}

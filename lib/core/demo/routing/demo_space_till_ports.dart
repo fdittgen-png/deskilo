@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../../settings/settings.dart' show SettingScope, SettingVersion;
+import '../../../features/money/providers/till_sales_left_out_providers.dart';
 import '../data/demo_till.dart';
 import '../data/demo_till_drawer.dart';
 import '../data/demo_till_saturday.dart' show seedDemoSaturday;
@@ -17,6 +18,7 @@ import '../data/demo_tse_counter.dart';
 import '../data/demo_tse_signer.dart';
 import '../data/event_repository.dart' show FakeEventRepository;
 import '../data/till/demo_till_commissioning.dart';
+import '../data/till/demo_till_sales_left_out.dart';
 import '../demo_fixture.dart';
 import '../demo_space_pick.dart';
 import 'demo_decision_facts.dart' show demoDecisionFacts;
@@ -131,6 +133,14 @@ List<Override> demoTillOverrides(DemoTills tills, DemoStocks stocks) => [
     return tills.of(ref)..goods = (() => ledger);
   }),
   counterBookPortProvider.overrideWith((ref) => tills.of(ref)),
+  tillSalesLeftOutReaderProvider.overrideWith((ref) {
+    final till = tills.of(ref);
+    return DemoTillSalesLeftOut(
+      receipts: (ws) async => (await till.book(ws)).receipts,
+      siteOfTill: (ws, id) async => (await till.drawer!.tills(ws)).where((t) => t.id == id).firstOrNull?.siteId,
+      defaultSite: () async => (await ref.read(sitesProvider.future)).where((s) => s.isDefault).firstOrNull?.id,
+    );
+  }),
   tillDrawerPortProvider.overrideWith((ref) => tills.of(ref).drawer!),
   tillSecondPersonPortProvider.overrideWith((ref) => tills.of(ref).drawer!.second),
   tillOfflinePortProvider.overrideWith((ref) => tills.of(ref)),

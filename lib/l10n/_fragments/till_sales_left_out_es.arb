@@ -1,0 +1,8 @@
+{
+  "@@locale": "es",
+  "tillSalesLeftOut": "{count, plural, one{{count} venta en caja, {amount} en total, no está incluida aquí.} other{{count} ventas en caja, {amount} en total, no están incluidas aquí.}}",
+  "tillCorrectionsLeftOut": "{count, plural, one{{count} corrección en caja, que devolvió {amount}, no está incluida aquí.} other{{count} correcciones en caja, que devolvieron {amount} en total, no están incluidas aquí.}}",
+  "tillSalesLeftOutReading": "Contando las ventas en caja…",
+  "tillSalesLeftOutUnread": "No se han podido leer las ventas en caja, así que no se sabe cuántas faltan aquí.",
+  "tillSalesLeftOutOpen": "Abrir los informes del día"
+}
