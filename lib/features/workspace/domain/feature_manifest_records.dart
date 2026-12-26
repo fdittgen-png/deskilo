@@ -69,7 +69,7 @@ const Map<WorkspaceFeature, FeatureManifestEntry> recordsFeatureManifest = {
     requires: WorkspaceFeature.billingCustomers,
     defaultOn: false,
     since: 1399,
-    ),
+  ),
   // A quote, a sales order or a purchase order is proposed to the business linked at its other end, and accepting makes
   // the document there. Asked for, at both. It has no parent: the seller needs its sales orders, the buyer its purchase
   // orders, and no business needs both.
