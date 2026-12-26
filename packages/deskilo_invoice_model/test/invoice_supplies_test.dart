@@ -44,6 +44,22 @@ void main() {
     expect(_facts({'supply': 'general', 'reservation_charge_id': 'r1'}).supplies, InvoiceSupplies.services);
   });
 
+  test('what a line says it sells comes first, on a line of the month and on a commercial one', () {
+    for (final (word, said) in [('goods', InvoiceSupplies.goods), ('service', InvoiceSupplies.services), ('a newer word', InvoiceSupplies.unknown)]) {
+      expect(_plain('service').copyWith(sells: word).supplies, said, reason: word);
+      expect(_facts({'supply': 'general', 'sells': word}).supplies, said, reason: word);
+      expect(_facts({'version': 99, 'sells': word}).supplies, said, reason: 'not interpreted, $word');
+    }
+    expect(_of([_facts({'supply': 'general', 'sells': 'goods'}), service]), InvoiceSupplies.both);
+    expect(_plain('payment', cents: -500).copyWith(sells: 'goods').supplies, isNull, reason: 'money sells nothing');
+  });
+
+  test('the word is kept by the snapshot of a line and absent where nobody said it', () {
+    Map<String, Object?> kept(Map<String, Object?> facts) => (_facts(facts).commercial! as CommercialLineV1).toJson();
+    expect(kept({'sells': 'goods'})['sells'], 'goods');
+    expect([for (final facts in [<String, Object?>{}, {'sells': null}]) kept(facts).containsKey('sells')], [false, false]);
+  });
+
   test('a commercial line this app cannot interpret is read from its raw facts', () {
     InvoiceLine unread(Map<String, Object?> facts) => _facts({...facts, 'version': 2});
     expect(unread({}).unsupportedFacts, isNotNull);

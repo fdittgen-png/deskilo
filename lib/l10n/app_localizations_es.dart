@@ -32661,6 +32661,19 @@ class AppLocalizationsEs extends AppLocalizations {
       'Borrador guardado, pero no se pudieron volver a leer sus precios. Guárdelo de nuevo antes de continuar.';
 
   @override
+  String get lineSellsGoods => 'Bien';
+
+  @override
+  String get lineSellsHelp =>
+      'Sin respuesta, la factura no indica ni bienes ni servicios.';
+
+  @override
+  String get lineSellsQuestion => '¿Bien o servicio?';
+
+  @override
+  String get lineSellsService => 'Servicio';
+
+  @override
   String lineServiceUnitNotOffered(String unit) {
     return 'El servicio se vende en «$unit», una unidad que su empresa no ofrece. La línea cuenta piezas.';
   }
@@ -62111,6 +62124,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get standaloneFieldRentalTwice =>
       'este alquiler está también en otra línea. Quite una de las dos';
+
+  @override
+  String get standaloneFieldSells => 'si es un bien o un servicio';
 
   @override
   String get standaloneFieldService =>

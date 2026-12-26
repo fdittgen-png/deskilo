@@ -17956,6 +17956,22 @@
   "@linePricesUnchecked": {
     "description": "#5077 quotations and orders: the draft was saved but could not be read back, so the prices shown may not be the saved ones"
   },
+  "lineSellsGoods": "Bien",
+  "@lineSellsGoods": {
+    "description": "Answer to lineSellsQuestion: the line sells goods"
+  },
+  "lineSellsHelp": "Sin respuesta, la factura no indica ni bienes ni servicios.",
+  "@lineSellsHelp": {
+    "description": "Help under lineSellsQuestion"
+  },
+  "lineSellsQuestion": "¿Bien o servicio?",
+  "@lineSellsQuestion": {
+    "description": "Question on a line typed freely of a quote, an order or an invoice: what the line sells"
+  },
+  "lineSellsService": "Servicio",
+  "@lineSellsService": {
+    "description": "Answer to lineSellsQuestion: the line sells a service"
+  },
   "lineServiceUnitNotOffered": "El servicio se vende en «{unit}», una unidad que su empresa no ofrece. La línea cuenta piezas.",
   "@lineServiceUnitNotOffered": {
     "description": "Under the unit of a line whose service is sold in a unit the business does not offer",
@@ -32004,6 +32020,10 @@
   "standaloneFieldRental": "este alquiler no es de este cliente. Quite la línea",
   "standaloneFieldRentalCancelled": "este alquiler se canceló. Quite la línea",
   "standaloneFieldRentalTwice": "este alquiler está también en otra línea. Quite una de las dos",
+  "standaloneFieldSells": "si es un bien o un servicio",
+  "@standaloneFieldSells": {
+    "description": "A part of a line that is missing or wrong, in the list of what an invoice still needs"
+  },
   "standaloneFieldService": "un servicio del catálogo que está en oferta",
   "@standaloneFieldService": {
     "description": "#4510 FIN-05 service catalogue as a line source: standaloneFieldService"

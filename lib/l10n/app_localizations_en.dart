@@ -32449,6 +32449,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Draft saved, but its prices could not be read back. Save it again before you go on.';
 
   @override
+  String get lineSellsGoods => 'Goods';
+
+  @override
+  String get lineSellsHelp =>
+      'Without an answer the invoice states neither goods nor services.';
+
+  @override
+  String get lineSellsQuestion => 'Goods or service?';
+
+  @override
+  String get lineSellsService => 'Service';
+
+  @override
   String lineServiceUnitNotOffered(String unit) {
     return 'The service is sold in “$unit”, a unit your business does not offer. The line counts pieces.';
   }
@@ -61657,6 +61670,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get standaloneFieldRentalTwice =>
       'this rental is on another line too. Remove one of the two';
+
+  @override
+  String get standaloneFieldSells => 'whether it is goods or a service';
 
   @override
   String get standaloneFieldService =>

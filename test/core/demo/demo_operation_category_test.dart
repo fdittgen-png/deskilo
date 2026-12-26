@@ -14,6 +14,7 @@ import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/real_async.dart';
 
@@ -66,12 +67,28 @@ void main() {
     expect(said(await issue(const [_room])), "Catégorie de l'opération : prestation de services.");
     expect(said(await issue(const [_goods, _room])), "Catégorie de l'opération : livraison de biens et prestation de services.");
     expect(said(await issue(const [_goods, _typed])), isEmpty);
+    expect(said(await issue([_room, _typed.withSells('goods')])), "Catégorie de l'opération : livraison de biens et prestation de services.");
+    expect(said(await issue([_typed.withService('demo-service')])), "Catégorie de l'opération : prestation de services.");
+    await expectLater(
+      issue([_typed.withSells('something else')]),
+      throwsA(isA<PostgrestException>().having((e) => e.details, 'the missing part', contains('line_1_sells'))),
+      reason: 'another word is refused as the server refuses it',
+    );
 
     final credit = await commands.issueCreditNote(
       workspaceId: demoFirstSpaceId, invoiceId: sold.id, requestId: 'credit-1',
       lines: [(lineId: creditableLines(sold, money.invoices).first.lineId, quantity: '1')],
     );
     expect(said(byId(credit.invoiceId)), "Catégorie de l'opération : livraison de biens.");
+
+    LedgerEntry charge(String id, LedgerCategory category) => LedgerEntry(
+      id: id, memberId: 'member-3', kind: LedgerKind.charge, category: category, amountCents: 1000,
+      description: id, period: '2026-12', createdAt: day,
+    );
+    money.ledger.addAll([charge('Ten coffees', LedgerCategory.package), charge('Something of the list', LedgerCategory.service)]);
+    final lines = {for (final l in money.derivedLines('member-3', '2026-12')) l.label: l.sells};
+    expect([lines['Ten coffees'], lines['Something of the list']], ['service', ''],
+        reason: 'a package is a service; the ledger does not name the article of the other charge');
 
     final month = byId(await money.invoiceCommands.createInvoice(workspaceId: demoFirstSpaceId, memberId: 'member-2', period: '2026-12'));
     expect(said(month), "Catégorie de l'opération : prestation de services.");

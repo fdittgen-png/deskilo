@@ -222,6 +222,7 @@ class FakeGuestPassRepository implements GuestPassRepository {
               kind: 'service',
               label: '${offer.name} × $units',
               amountCents: amount,
+              sells: 'service',
             ),
           ],
           totalCents: amount,

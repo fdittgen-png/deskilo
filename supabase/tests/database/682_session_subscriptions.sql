@@ -4,7 +4,7 @@
 -- invoice to be settled, then active with the month's own dates; a pause or a cancel is dated, refused at a revision that
 -- moved, and answered again the same; a pass is never a monthly subscription; a member opens none. Rolled back.
 begin;
-select plan(17);
+select plan(18);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00003635' || lpad(n::text, 4, '0'))::uuid;
@@ -109,6 +109,8 @@ select is((select e.state || ' ' || (e.valid_from = date_trunc('month', public.w
                   || ' ' || (e.valid_until = (date_trunc('month', public.workspace_today(pg_temp.u(101))) + interval '1 month - 1 day')::date)::text
              from public.session_entitlements e where e.id = split_part(current_setting('t.p'), ',', 2)::uuid),
   'pending true true', 'its month waits for the invoice, from the first to the last day');
+select is((select i.lines #>> '{0,commercial,sells}' from public.invoices i where i.id = split_part(current_setting('t.p'), ',', 1)::uuid),
+  'service', 'a subscription to classes is a service');
 select pg_temp.match(split_part(current_setting('t.p'), ',', 1), 5900);
 select is((select e.state || ' ' || (e.valid_from = date_trunc('month', public.workspace_today(pg_temp.u(101)))::date)::text
              from public.session_entitlements e where e.id = split_part(current_setting('t.p'), ',', 2)::uuid),

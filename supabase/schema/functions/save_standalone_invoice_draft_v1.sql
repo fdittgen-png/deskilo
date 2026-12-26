@@ -31,7 +31,8 @@ begin
                 when e ? 'line_id' and (e ->> 'line_id') ~ '^[0-9a-fA-F-]{36}$' then e
                 else e || jsonb_build_object('line_id', gen_random_uuid()) end
            order by o), '[]'::jsonb)
-    into v_lines from jsonb_array_elements(p_lines) with ordinality t(e, o);
+    into v_lines from (select case when l ->> 'supply' = 'goods' then l - 'sells' else l end, n
+                         from jsonb_array_elements(p_lines) with ordinality s(l, n)) t(e, o);
   perform pg_advisory_xact_lock(hashtext(p_workspace_id::text));
   -- a line of a rental says what its charge says, whatever the caller sent
   v_rentals := public.rental_charge_lines(p_workspace_id, p_subject, v_lines);

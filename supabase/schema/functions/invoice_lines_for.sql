@@ -87,7 +87,17 @@ begin
                      - case when le.kind = 'credit'
                             then public.payment_used_cents(le.id) else 0 end)::int
              as amount_cents,
-           vat_percent, supply_class
+           vat_percent, supply_class,
+           -- what the charge sells: by the service it names, as that service is now; null where nothing says it
+           case when le.kind <> 'charge' then null
+                when le.category = 'package' then 'service'
+                when le.category = 'service' and le.event_id is null and le.occurred_on is not null then 'service'
+                when le.category = 'service' then
+                  (select case when s.stockable then 'goods' else 'service' end
+                     from public.events e
+                     join public.services s on s.id::text = e.payload ->> 'service_id' and s.workspace_id = e.workspace_id
+                    where e.id = le.event_id)
+           end as sells
       from public.ledger_entries le
      where le.member_id = p_member_id
        and le.period = p_period
@@ -122,7 +132,8 @@ begin
       || case when v_row.text_facts is null then '{}'::jsonb
               else jsonb_build_object('text', v_row.text_facts) end
       || case when v_row.rental_charge is null then '{}'::jsonb
-              else jsonb_build_object('reservation_charge_id', v_row.rental_charge) end);
+              else jsonb_build_object('reservation_charge_id', v_row.rental_charge) end
+      || case when v_row.sells is null then '{}'::jsonb else jsonb_build_object('sells', v_row.sells) end);
   end loop;
 
   return v_lines;
