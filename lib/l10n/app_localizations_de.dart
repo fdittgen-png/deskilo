@@ -12836,6 +12836,263 @@ class AppLocalizationsDe extends AppLocalizations {
   String get counterSaleWaitingTitle => 'Warten auf eine Kartenantwort';
 
   @override
+  String get counterpartAccept => 'Annehmen';
+
+  @override
+  String counterpartAcceptBuys(String amount, String business) {
+    return 'Erstellt Ihre Bestellung über $amount netto und sagt es $business.';
+  }
+
+  @override
+  String counterpartAcceptSells(String business) {
+    return 'Erstellt den Entwurf eines Auftrags und sagt es $business.';
+  }
+
+  @override
+  String counterpartAccepted(String business) {
+    return '$business hat das angenommen.';
+  }
+
+  @override
+  String counterpartAcceptedQuote(String business) {
+    return '$business hat dieses Angebot angenommen. Erstellen Sie daraus Ihren Auftrag, sobald Sie bereit sind.';
+  }
+
+  @override
+  String get counterpartAddItem => 'Zu meinen Artikeln hinzufügen';
+
+  @override
+  String get counterpartAskChange => 'Um Änderung bitten';
+
+  @override
+  String counterpartBeingChanged(String business) {
+    return '$business ändert das gerade. Es kommt als neue Fassung wieder.';
+  }
+
+  @override
+  String counterpartChangeOrder(String business) {
+    return 'Klären Sie das mit $business und senden Sie es dann erneut.';
+  }
+
+  @override
+  String counterpartChangeQuote(String business) {
+    return 'Ändern Sie das Angebot und senden Sie die neue Fassung. Senden Sie es danach erneut an $business.';
+  }
+
+  @override
+  String counterpartEnded(String business) {
+    return 'Die Verknüpfung mit $business ist beendet. Dieses Dokument bleibt, wie es ist.';
+  }
+
+  @override
+  String get counterpartInItems => 'In Ihren Artikeln';
+
+  @override
+  String counterpartIsItem(String item) {
+    return 'Ihr Artikel: $item';
+  }
+
+  @override
+  String get counterpartItemAsSent =>
+      'Die gesendete Bestellung behält ihre Position, wie sie ist. Den Artikel gibt es ab jetzt.';
+
+  @override
+  String get counterpartItemLineChanged =>
+      'Ihr Bestellentwurf wurde seitdem geändert. Tragen Sie den Artikel dort selbst in der Position ein.';
+
+  @override
+  String counterpartLineAdded(String line) {
+    return 'Position hinzugefügt: $line';
+  }
+
+  @override
+  String counterpartLineChanged(String line) {
+    return '$line: Angaben geändert';
+  }
+
+  @override
+  String counterpartLineRemoved(String line) {
+    return 'Position entfernt: $line';
+  }
+
+  @override
+  String counterpartLineTimes(String quantity, String price) {
+    return '$quantity × $price';
+  }
+
+  @override
+  String counterpartMadeFrom(String reference, String business) {
+    return 'Erstellt aus $reference von $business.';
+  }
+
+  @override
+  String counterpartNet(String amount) {
+    return '$amount netto';
+  }
+
+  @override
+  String counterpartNetTotal(String amount) {
+    return 'Nettosumme: $amount';
+  }
+
+  @override
+  String counterpartNewVersion(String business) {
+    return '$business hat eine neue Fassung gesendet, während das hier offen war. Sie steht jetzt hier. Noch wurde nichts beantwortet.';
+  }
+
+  @override
+  String counterpartNewer(String business) {
+    return '$business hat noch die vorige Fassung.';
+  }
+
+  @override
+  String get counterpartNoCode =>
+      'Der Lieferant nennt keine Artikelnummer: Die nächste Bestellung findet diesen Artikel nicht von selbst.';
+
+  @override
+  String get counterpartNoDay => '(kein Tag)';
+
+  @override
+  String get counterpartOpenOrder => 'Meine Bestellung öffnen';
+
+  @override
+  String get counterpartOpenSalesOrder => 'Meinen Auftrag öffnen';
+
+  @override
+  String get counterpartOrderMade =>
+      'Angenommen. Ihre Bestellung ist erstellt.';
+
+  @override
+  String get counterpartOwnVat =>
+      'Alle Beträge sind netto. Ihre eigene Umsatzsteuer steht in Ihrem eigenen Dokument.';
+
+  @override
+  String counterpartPriceChanged(String line, String now, String before) {
+    return '$line: Preis $now, vorher $before';
+  }
+
+  @override
+  String get counterpartProposalsTitle => 'Von verbundenen Betrieben gesendet';
+
+  @override
+  String counterpartQuantityChanged(String line, String now, String before) {
+    return '$line: Menge $now, vorher $before';
+  }
+
+  @override
+  String get counterpartReason => 'Was sich ändern soll';
+
+  @override
+  String counterpartReasonHint(String business) {
+    return '$business liest Ihren Grund und kann eine neue Fassung senden.';
+  }
+
+  @override
+  String get counterpartReasonMissing => 'Schreiben Sie, was sich ändern soll.';
+
+  @override
+  String get counterpartRefused =>
+      'Das wurde nicht ausgeführt. Nichts hat sich geändert.';
+
+  @override
+  String counterpartReturned(String business) {
+    return 'An $business zurückgesendet.';
+  }
+
+  @override
+  String get counterpartSalesOrderMade =>
+      'Angenommen. Der Entwurf Ihres Auftrags ist erstellt.';
+
+  @override
+  String get counterpartSameTerms => 'Dieselben Bedingungen wie vorher';
+
+  @override
+  String get counterpartSeeTerms => 'Vereinbartes ansehen';
+
+  @override
+  String counterpartSend(String business) {
+    return 'An $business in DesKilo senden';
+  }
+
+  @override
+  String get counterpartSendAgain => 'Erneut senden';
+
+  @override
+  String get counterpartSendBack => 'Zurücksenden';
+
+  @override
+  String counterpartSendHint(String business) {
+    return '$business liest die Bedingungen und antwortet im eigenen DesKilo. Nichts wird doppelt erfasst.';
+  }
+
+  @override
+  String get counterpartSendHintSeveral =>
+      'Wählen Sie den Betrieb, an den das geht. Er liest die Bedingungen und antwortet im eigenen DesKilo. Nichts wird doppelt erfasst.';
+
+  @override
+  String get counterpartSendNew => 'Neue Fassung senden';
+
+  @override
+  String counterpartSentBack(String business, String reason) {
+    return '$business hat das zurückgesendet: $reason';
+  }
+
+  @override
+  String counterpartSentBackByUs(String reason) {
+    return 'Zurückgesendet: $reason';
+  }
+
+  @override
+  String counterpartTitle(String business) {
+    return 'Mit $business';
+  }
+
+  @override
+  String get counterpartTitleSeveral => 'Mit einem verbundenen Betrieb';
+
+  @override
+  String counterpartTotalChanged(String now, String before) {
+    return 'Nettosumme $now, vorher $before';
+  }
+
+  @override
+  String get counterpartUnreached =>
+      'Es kam keine Antwort. Drücken Sie noch einmal: Nichts wird doppelt ausgeführt.';
+
+  @override
+  String counterpartValidChanged(String now, String before) {
+    return 'Gültig bis $now, vorher $before';
+  }
+
+  @override
+  String counterpartValidUntil(String date) {
+    return 'Gültig bis $date';
+  }
+
+  @override
+  String counterpartVersionOf(String version, String date, String amount) {
+    return 'Fassung $version, $date: $amount netto';
+  }
+
+  @override
+  String get counterpartVersions => 'Fassungen';
+
+  @override
+  String counterpartWaits(String business, String date, String version) {
+    return 'Wartet seit $date auf $business, Fassung $version.';
+  }
+
+  @override
+  String counterpartWantedChanged(String now, String before) {
+    return 'Gewünscht am $now, vorher $before';
+  }
+
+  @override
+  String counterpartWordsChanged(String now, String before) {
+    return 'Position heißt jetzt $now, vorher $before';
+  }
+
+  @override
   String countryChangeBody(String country, String features) {
     return 'In $country sind diese Funktionen nicht verfügbar und funktionieren nicht mehr: $features. Ihre Schalter bleiben erhalten: Sie kehren zurück, wenn Sie das Land zurückändern.';
   }
@@ -21214,6 +21471,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get featureIntakeUnconfirmedNote =>
       'Aus: nichts Neues beginnt. Dieser Server konnte nicht bestätigen, dass Offenes weiter bearbeitet werden kann; verlassen Sie sich nicht darauf.';
+
+  @override
+  String get featureInterWorkspaceOrdersDesc =>
+      'Senden Sie ein Angebot oder eine Bestellung an einen verbundenen Betrieb. Er nimmt an, und seine eigene Bestellung entsteht aus Ihrer: nichts wird zweimal eingegeben. Beide Betriebe schalten das ein.';
+
+  @override
+  String get featureInterWorkspaceOrdersTitle =>
+      'Bestellungen mit verbundenen Betrieben';
 
   @override
   String get featureInvoiceAddressWindow => 'Adressfenster';
@@ -32642,6 +32907,43 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get linkedInvoicesTitle => 'Rechnungen verbundener Betriebe';
+
+  @override
+  String get linkedOrderRefusedAnswered =>
+      'Dieser Vorschlag wurde bereits beantwortet.';
+
+  @override
+  String get linkedOrderRefusedCopy =>
+      'Die Kopie eines Betriebs tauscht keine Bestellungen mit einem echten Betrieb aus.';
+
+  @override
+  String get linkedOrderRefusedCurrency =>
+      'Die beiden Betriebe verwenden nicht dieselbe Währung.';
+
+  @override
+  String get linkedOrderRefusedDocument =>
+      'Die Positionen dieses Dokuments lassen sich so nicht übergeben.';
+
+  @override
+  String get linkedOrderRefusedFeature =>
+      'Bestellungen mit verbundenen Betrieben sind nicht in beiden Betrieben samt den nötigen Bestellungen eingeschaltet.';
+
+  @override
+  String linkedOrderRefusedLinePrice(String line) {
+    return 'Position $line hat keinen Preis in ganzen Cent, der ihre Summe ergibt. Ändern Sie Preis oder Menge und schlagen Sie sie erneut vor.';
+  }
+
+  @override
+  String get linkedOrderRefusedNoLink =>
+      'Die beiden Betriebe sind nicht mehr gegenseitig verbunden. Verbinden Sie sie wieder und senden Sie den Vorschlag erneut.';
+
+  @override
+  String get linkedOrderRefusedService =>
+      'Diese Position ist eine Leistung. Sie braucht keinen Artikel in Ihrem Lager.';
+
+  @override
+  String get linkedOrderRefusedStale =>
+      'Das wurde geändert, seit Sie es geöffnet haben. Öffnen Sie es erneut und sehen Sie die aktuelle Fassung an.';
 
   @override
   String get linkedRentalsNoCharge => 'noch keine Kosten';
@@ -44643,6 +44945,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Es kam keine bestätigte Antwort. Fragen Sie beim Lieferanten nach, bevor Sie erneut senden.';
 
   @override
+  String get purchaseOrderSentLinked =>
+      'Über die Verknüpfung mit diesem Lieferanten bestellt';
+
+  @override
   String purchaseOrderSentTo(String recipient) {
     return 'Gesendet an $recipient';
   }
@@ -45586,6 +45892,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String quoteDecisionByIssuer(String date, String source) {
     return 'Von Ihnen als Aussteller festgehalten: $source, am $date. Es ist Ihr Vermerk der Antwort, nicht die Unterschrift des Kunden.';
+  }
+
+  @override
+  String quoteDecisionByLinkedBusiness(String date) {
+    return 'Vom verknüpften Unternehmen in seinem eigenen DesKilo angenommen, am $date.';
   }
 
   @override
@@ -52302,6 +52613,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get searchWordsFunctionGoodsDelivery =>
       'seriennummer, los, warenausgang, ware übergeben';
+
+  @override
+  String get searchWordsFunctionInterWorkspaceOrders =>
+      'verbundener Betrieb, Partnerbestellung, Lieferant, Kunde, Angebot angenommen, gemeinsame Bestellung';
 
   @override
   String get searchWordsFunctionInvoiceCreditNotes =>

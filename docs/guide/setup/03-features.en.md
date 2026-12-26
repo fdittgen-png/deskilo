@@ -333,6 +333,7 @@ Then receive a delivery, move goods to a shelf, and take one out: the Stock page
 - A business that has switched the goods ledger on but has no place or item yet is shown **Add your first place** and **Add your first item** on the Stock page.
 - Switching a function off deletes nothing: what was recorded stays and can be read again.
 - Try it first in the Demo, where the shop keeps stock already. See [Switching off deletes nothing](help:setup.features.off).
+- **Orders with linked businesses.** When a customer or a supplier of yours is a linked business, its quotes and orders can come and go without being typed twice. Both businesses switch on **Orders with linked businesses**. The seller also needs **Sales orders**, and **Customer quotes** for quotes; the buyer **Purchases** and **Order from suppliers**. Whoever may write the order may answer. See [Orders with linked businesses](help:user.money.orders.linked).
 
 **See also:** [The order to switch things on](help:setup.features.order) · [Features that need other features](help:setup.features.dependencies)
 
@@ -547,6 +548,7 @@ You want one place that says, for the main features, what members get, what it n
 | **VAT management** | VAT rates and pickers (Beta). | **Invoices**, VAT regime | Billing administrator |
 | **VAT declarations** | The periodic return. | **VAT management** | Billing administrator |
 | **VAT groups**, **VAT rate versions**, **VAT by counterparty** | Finer VAT handling. | **VAT management** | Billing administrator |
+| **Orders with linked businesses** | A quote or an order goes to a linked business, which accepts it and has its own order (Beta). | **Sales orders** at the seller, **Order from suppliers** at the buyer, a link between the two | Owner |
 
 *Documents & information, Operations, Integrations*
 
