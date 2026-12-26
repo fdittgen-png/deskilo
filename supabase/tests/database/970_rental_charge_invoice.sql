@@ -5,6 +5,7 @@
 -- customer's statement at 0.00, one that a month's invoice took keeps its credit. An invoiced rental is cancelled without a
 -- credit, is not moved, reads as on its invoice until its line is credited, and is not offered again after a void. The month
 -- of a customer who became a member leaves out a rental that is on its own invoice; voided later, the rental is offered again.
+-- A member's rental that no month took is offered like a customer's (1407).
 begin;
 select plan(56);
 
@@ -235,8 +236,8 @@ insert into public.fee_bands (workspace_id, from_pct, to_pct, fee_cents, overage
 on conflict do nothing;
 insert into public.billing_parties (member_id, workspace_id, company) values (pg_temp.u(203), pg_temp.u(101), 'Martin SAS');
 select pg_temp.rent(406, 101, 203, 311, '2027-06-15 10:00+02', '2027-06-15 12:00+02');
-select is(pg_temp.save(203, jsonb_build_array(pg_temp.line(pg_temp.charge(406)))), 'ERR DKI01 line_1_rental',
-  'the rental of a member is on the month''s invoice, not on one of its own');
+select isnt(left(pg_temp.save(203, jsonb_build_array(pg_temp.line(pg_temp.charge(406)))), 3), 'ERR',
+  'the rental of a member may be on an invoice of its own; this one stays a draft, and the month takes it');
 create temp table m as select pg_temp.q(1, format('select public.create_invoice(%L, %L, %L)::text', pg_temp.u(101), pg_temp.u(203), '2027-06')) as id,
   null::bigint as due;
 update m set due = pg_temp.due(203);
@@ -282,12 +283,12 @@ select pg_temp.q(1, format('select public.void_invoice(%L)::text', (select month
 select is(pg_temp.month_rent(), 0::bigint, 'a new month would still leave it out');
 select pg_temp.q(1, format('select public.void_invoice(%L)::text', (select id from x)));
 select is(pg_temp.month_rent(), 7200::bigint, 'with both voided the month bills the rent');
-select is(array[pg_temp.month_ledger(), pg_temp.open_count(212)], array[-7200, 0], 'counts it in the balance, and it is not offered beside the month');
+select is(array[pg_temp.month_ledger(), pg_temp.open_count(212)], array[-7200, 1], 'counts it in the balance, and until then it is offered on its own');
 update w set month = pg_temp.q(1, format('select public.create_invoice(%L, %L, %L)::text', pg_temp.u(101), pg_temp.u(212), '2027-07'));
 select is((select count(*)::int from public.invoices i, w, jsonb_array_elements(i.lines) l
             where i.id = w.month::uuid and l ->> 'reservation_charge_id' = pg_temp.charge(407)::text), 1, 'the new month''s line names the rental it bills');
 select is(array[pg_temp.open_count(212)::text, left(pg_temp.save(212, jsonb_build_array(pg_temp.line(pg_temp.charge(407)))), 9)],
-  array['0', 'ERR DKI01'], 'so the rental is neither offered nor taken onto an invoice of its own');
+  array['0', 'ERR DKI04'], 'so the rental is neither offered nor taken onto an invoice of its own');
 
 select * from finish();
 rollback;

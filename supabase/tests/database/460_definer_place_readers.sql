@@ -144,6 +144,8 @@ insert into listed (sig, tables, reason) values
    'callable by no client: reads the person''s own booking alone, for the invoice its rent stands on'),
   ('rental_charges_open_v1(uuid,uuid)', 'reservations',
    'the customers'' billing under the billing right: a rental to be invoiced names its place and its time'),
+  ('reservation_charge_by_itself(reservation_charges)', 'reservations',
+   'callable by no client: whether the booking of a charge is a place rented out, yes or no'),
   ('reservation_charge_counts(reservation_charges)', 'reservations',
    'callable by the service role only: whether the booking of a charge still counts, yes or no'),
   ('space_rental_place_held(uuid,text,uuid,tstzrange)', 'reservations',
@@ -219,7 +221,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
-select ok((select count(*) from listed) = 80, 'the list holds 80 reasoned exceptions');
+select ok((select count(*) from listed) = 81, 'the list holds 81 reasoned exceptions');
 
 select * from finish();
 rollback;

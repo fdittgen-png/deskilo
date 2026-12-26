@@ -1,0 +1,4 @@
+# restates enforce_reservation_limit (0044, its refusal code patched in by 0739) from its snapshot (supabase/schema/functions,
+# pg_get_functiondef of the replayed schema), which carries the code DKK03; against it the change is that a place rented out
+# is neither held to the limit nor counted in it. pgTAP 1407 runs both, and a second booking of the member is still refused.
+enforce_reservation_limit@1407
