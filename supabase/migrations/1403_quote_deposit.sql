@@ -745,11 +745,11 @@ begin
      $n$      case when i.total_cents < 0 or i.credit_of_invoice_id is not null then 'credit_note' else 'invoice' end, v_day,$n$)) x (n, fn, old, new) order by n loop
     v_def := pg_temp.anchor_replace(pg_get_functiondef(p.fn::regprocedure), p.old, p.new);
     if v_def is null then
-      raise exception '1404: anchor % of % is not found exactly once', p.n, p.fn using errcode = 'P0001';
+      raise exception '1403: anchor % of % is not found exactly once', p.n, p.fn using errcode = 'P0001';
     end if;
     execute v_def;
   end loop;
 end
 $patch$;
 
-select public.set_deskilo_schema_version(1404);
+select public.set_deskilo_schema_version(1403);

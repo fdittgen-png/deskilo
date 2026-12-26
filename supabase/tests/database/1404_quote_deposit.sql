@@ -1,11 +1,11 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- A deposit invoice from an accepted quote (1404), as the real roles. The deposit is a share or an amount of what was
+-- A deposit invoice from an accepted quote (1403), as the real roles. The deposit is a share or an amount of what was
 -- accepted, with its VAT per rate, to the cent; the final invoice takes the paid deposit off by itself, line by line and
 -- rate by rate, and names it. Covered: the three examples; a deposit credited in part; an amount instead of a share; a
 -- quote invoiced through its order, also amended below the deposit; an unpaid, a void and a credited deposit; the same
 -- request twice; another country, another business and a member without the right; the VAT return. Rolled back.
 begin;
-select plan(84);
+select plan(85);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00005451' || lpad(n::text, 4, '0'))::uuid;
@@ -362,6 +362,10 @@ do $t$ begin perform set_config('z.t', pg_temp.give_back(current_setting('f.t'),
 select is((select total_cents || ' ' || pg_temp.vat(vat_totals) from public.invoices where id = (current_setting('z.t')::jsonb ->> 'invoice_id')::uuid),
           '0 0+0=0', 'the last three with the deduction line come to nothing');
 select is(pg_temp.as_user(1, format('select public.verify_invoice_signature(%L)', current_setting('z.t')::jsonb ->> 'invoice_id')), 'verified', 'and are signed as any');
+insert into public.sites (id, workspace_id, name, country_code, is_default) values (pg_temp.u(901), pg_temp.u(101), 'Main', 'FR', true);
+select is((select p ->> 'kind' from jsonb_array_elements(pg_temp.as_user(1, format('select public.compute_postings(%L, %L, %L, %L)::text', pg_temp.u(101),
+              pg_temp.u(901), pg_temp.today(), pg_temp.today()))::jsonb -> 'postings') p
+            where p ->> 'document_id' = current_setting('z.t')::jsonb ->> 'invoice_id' and p ->> 'journal' = 'sales'), 'credit_note', 'and are posted as a credit note');
 select is(pg_temp.credit(current_setting('d.t'), '1', 590) not like 'ERR%', true, 'then the deposit is given back');
 select is(pg_temp.credited(array[current_setting('f.t'), current_setting('d.t')]), 100000::bigint, 'in all exactly what was paid');
 
