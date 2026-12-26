@@ -9,6 +9,7 @@ import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/demo_link.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
+import 'package:deskilo/features/stock/providers/stock_item_providers.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -52,6 +53,10 @@ void main() {
       await settleStock(tester);
       await tester.ensureVisible(compositionCard);
       expect(onCard('Mugs'), findsOneWidget);
+      // the set never had stock, so its opening stock could be entered, were it not packed from others
+      final offered = await container.read(stockOpeningOfferProvider(demoFirstSpaceId).future);
+      expect(offered, contains(DemoStockLedger.coffeeSetId));
+      expect(find.text(_en.stockMoveReasonOpening), findsNothing);
       expect(onCard('Coffee beans'), findsOneWidget);
       expect(onCard(_en.itemCompositionWasteOnTop('0.25 kg', '2%')), findsOneWidget);
       final mugs = await _held(container, 'demo-item-mugs');
