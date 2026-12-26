@@ -198,8 +198,8 @@ class _HousePricesPageState extends ConsumerState<HousePricesPage> {
       );
 
   /// Saves the price and the rate named for [row] and offers it for sale, or
-  /// says under the row what is missing or why it could not be saved. With no [rates] to choose from, no rate is sent:
-  /// the one stored on the row stays.
+  /// says under the row what is missing or why it could not be saved. With no
+  /// [rates] to choose from, no rate is sent: the one stored on the row stays.
   Future<void> _activate(HouseRow row, List<VatRate> rates) async {
     final l10n = context.l10n;
     final read = readAmountInput(
