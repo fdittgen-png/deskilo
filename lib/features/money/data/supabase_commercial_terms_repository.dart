@@ -12,6 +12,7 @@ import '../../../core/data/released_call.dart';
 import '../../../core/data/retry.dart' show newRequestId;
 import '../../../core/data/server_error.dart';
 import '../../../core/data/server_names.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../domain/commercial_terms_repository.dart';
 import '../domain/fee_band.dart';
 import '../domain/item_promotion_row.dart';
@@ -193,8 +194,8 @@ class SupabaseCommercialTermsRepository implements CommercialTermsRepository {
     if (text == null) return null;
     try {
       return jsonDecode(text);
-    } on FormatException {
-      // trace-exempt: the refusal itself is passed on and traced where the save is caught
+    } on FormatException catch (e, st) {
+      TraceLogger.instance.log(TraceLevel.warn, 'money', 'the detail of a refused save could not be read', error: e, stackTrace: st);
       return null;
     }
   }
