@@ -9002,7 +9002,7 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 
 Ha lavorato a un progetto e le Sue ore devono contare per esso. Le misura con il cronometro o le inserisce Lei, e vede se sono state accettate. La pagina non Le mostra né tariffe né clienti.
 
-<p><img src="images/user-invoicing-project-time.it.bf8f7c9a0.jpg" width="280"></p>
+<p><img src="images/user-invoicing-project-time.it.b13c41ead.jpg" width="280"></p>
 
 **Passaggi**
 

@@ -435,6 +435,22 @@ void main() {
     semantics.dispose();
   });
 
+  testWidgets('on a phone the cards of the timer are as wide as those under My time', (tester) async {
+    server.entries.add({
+      'id': 't-1', 'project': 'p-1', 'day': '2026-12-01', 'at_time': null, 'minutes': 60, 'label': 'Drew the plan', //
+      'state': 'posted', 'reason': null,
+    });
+    // a letter of the test font is twice as wide as a real one: at full size its lines fill every card
+    await open(tester, size: const Size(390, 1800), text: 0.5);
+    final id = await work(tester, 45);
+    await tap(tester, 'member-timer-start');
+    final time = tester.getRect(_k('member-time-t-1'));
+    for (final card in ['member-timer-draft-$id', 'member-timer-running']) {
+      final rect = tester.getRect(_k(card));
+      expect((rect.left, rect.width), (time.left, time.width), reason: card);
+    }
+  });
+
   for (final width in [390.0, 768.0, 1440.0]) {
     testWidgets('it stands $width wide with larger text, in English and in German', (tester) async {
       await tester.runAsync(() => AppLocalizations.delegate.load(const Locale('de')));

@@ -9002,7 +9002,7 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 
 Sie haben an einem Projekt gearbeitet, und Ihre Stunden sollen dafür zählen. Sie messen sie mit dem Timer oder geben sie selbst ein und sehen, ob sie angenommen wurden. Die Seite zeigt Ihnen keinen Satz und keinen Kunden.
 
-<p><img src="images/user-invoicing-project-time.de.bf8f7c9a0.jpg" width="280"></p>
+<p><img src="images/user-invoicing-project-time.de.b13c41ead.jpg" width="280"></p>
 
 **Schritte**
 

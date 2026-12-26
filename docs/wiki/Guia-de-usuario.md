@@ -9002,7 +9002,7 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 
 Ha trabajado en un proyecto y sus horas deben contar para él. Las mide con el cronómetro o las introduce usted mismo, y ve si se aceptaron. La página no le muestra ninguna tarifa ni ningún cliente.
 
-<p><img src="images/user-invoicing-project-time.es.bf8f7c9a0.jpg" width="280"></p>
+<p><img src="images/user-invoicing-project-time.es.b13c41ead.jpg" width="280"></p>
 
 **Pasos**
 

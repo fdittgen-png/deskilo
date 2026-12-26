@@ -66,7 +66,7 @@ class _MemberTimerPartState extends ConsumerState<MemberTimerPart> {
     if (drafts == null || drafts.running == null && drafts.unsaved.isEmpty) return const SizedBox.shrink();
     return Column(
       key: const ValueKey('member-timer'),
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),

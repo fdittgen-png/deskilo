@@ -9002,7 +9002,7 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 
 Vous avez travaillé sur un projet et vos heures doivent compter pour lui. Vous les mesurez au chronomètre ou les saisissez vous-même, et vous voyez si elles ont été acceptées. La page ne vous montre ni tarif ni client.
 
-<p><img src="images/user-invoicing-project-time.fr.bf8f7c9a0.jpg" width="280"></p>
+<p><img src="images/user-invoicing-project-time.fr.b13c41ead.jpg" width="280"></p>
 
 **Étapes**
 

@@ -904,11 +904,11 @@
   {
    "id": "user-invoicing-project-time",
    "lang": "es",
-   "file": "user-invoicing-project-time.es.bf8f7c9a0.jpg",
+   "file": "user-invoicing-project-time.es.b13c41ead.jpg",
    "parts": [],
    "persona": "member",
    "view": "phone",
-   "build": "f8f7c9a0",
+   "build": "13c41ead",
    "version": "1.0.3+4",
    "taken": "2026-12-26",
    "shows": "a member's page Time: Start, a time from the timer that is not saved yet, and under My time one that waits for a decision and one that came back with the reason"

@@ -9002,7 +9002,7 @@ You make a project for a customer, record the work done on it, and see what it s
 
 You worked on a project and want your hours to count for it. You time them or enter them yourself, and you see whether they were accepted. The page shows you no rate and no customer.
 
-<p><img src="images/user-invoicing-project-time.en.bf8f7c9a0.jpg" width="280"></p>
+<p><img src="images/user-invoicing-project-time.en.b13c41ead.jpg" width="280"></p>
 
 **Steps**
 
