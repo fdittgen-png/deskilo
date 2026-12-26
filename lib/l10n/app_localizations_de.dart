@@ -20578,6 +20578,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureCustomRolesTitle => 'Rollen, die dieser Bereich festlegt';
 
   @override
+  String get featureCustomerItemCodesDesc =>
+      'Die eigenen Codes eines Kunden finden Ihre Artikel in einem Angebot oder einem Auftrag und stehen auf dem, was der Kunde erhält. Ihre eigenen Codes und Etiketten gehen vor. Die Artikel müssen im Lager geführt werden.';
+
+  @override
+  String get featureCustomerItemCodesTitle => 'Codes der Kunden';
+
+  @override
   String get featureCustomerQuotesDesc =>
       'Machen Sie einem Rechnungskunden ein Angebot, bevor Sie ihm eine Rechnung stellen: die Positionen, wie lange das Angebot gilt und die Antwort, die Sie festhalten. Ein angenommenes Angebot wird einmalig zur ersten Rechnung dieses Kunden. Bis Sie es umwandeln, wird nichts berechnet. Auf Anfrage, unter Rechnungen.';
 
@@ -51222,6 +51229,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomRoles => 'rechte, wer darf';
+
+  @override
+  String get searchWordsFunctionCustomerItemCodes =>
+      'kundenartikelnummer, artikelnummer des kunden, fremdnummer, barcode des kunden';
 
   @override
   String get searchWordsFunctionCustomerQuotes =>

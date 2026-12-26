@@ -10885,6 +10885,8 @@
   "@featureCustomRolesTitle": {
     "description": "#1287 custom roles: the feature switch title"
   },
+  "featureCustomerItemCodesDesc": "Los códigos propios de un cliente encuentran sus artículos en un presupuesto o un pedido y figuran en lo que el cliente recibe. Los códigos y las etiquetas de su empresa van primero. Los artículos deben llevarse en existencias.",
+  "featureCustomerItemCodesTitle": "Códigos de los clientes",
   "featureCustomerQuotesDesc": "Ofrezca un precio a un cliente facturado antes de facturarle: las líneas, cuánto tiempo vale la oferta y la respuesta que usted registra. Un presupuesto aceptado se convierte, una sola vez, en la primera factura de ese cliente. No se factura nada hasta que lo convierta. Se activa a petición, dentro de facturación.",
   "featureCustomerQuotesTitle": "Presupuestos de clientes",
   "featureDataAccessLogDesc": "Cada miembro ve quién consultó sus finanzas y cuándo (lo escribe el servidor, nunca se omite). Desactivado: la fila se oculta, el registro se conserva.",
@@ -27270,6 +27272,7 @@
   "searchWordsFunctionCounterReceipts": "tienda, vender, caja registradora",
   "searchWordsFunctionCounterTillSessions": "cuadrar la caja, arqueo, cerrar la caja",
   "searchWordsFunctionCustomRoles": "derechos, quién puede",
+  "searchWordsFunctionCustomerItemCodes": "referencia del cliente, número de artículo del cliente, código de barras del cliente",
   "searchWordsFunctionCustomerQuotes": "cotización, estimación",
   "searchWordsFunctionDataTakeOn": "importar, importación, csv, excel, hoja de cálculo, traspaso, migración, cambiar de programa",
   "@searchWordsFunctionDataTakeOn": {

@@ -222,3 +222,4 @@ employees | everywhere | y y y y y y y y y y
 projectSchedule | everywhere | y y y y y y y y y y
 dataTakeOn | everywhere | y y y y y y y y y y
 deliveryCharges | everywhere | y y y y y y y y y y
+customerItemCodes | everywhere | y y y y y y y y y y

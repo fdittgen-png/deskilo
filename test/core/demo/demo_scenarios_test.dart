@@ -2791,6 +2791,25 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       }
     },
   ),
+  WorkspaceFeature.customerItemCodes: _action(
+    _owner,
+    'Ada stops using her customers\' own codes: the function is off, her customers and her stock stay',
+    (w) async {
+      Set<WorkspaceFeature> inForce() {
+        final space = w.f.workspaces.workspaces.firstWhere((s) => s.id == demoFirstSpaceId);
+        return effectiveFeatures(resolveEnabledFeatures(space.featureFlags), country: space.countryCode);
+      }
+
+      const needs = {WorkspaceFeature.billingCustomers, WorkspaceFeature.stockManagement};
+      final before = inForce();
+      final flags = w.f.workspaces.workspaces.firstWhere((s) => s.id == demoFirstSpaceId).featureFlags;
+      await w.f.workspaces.setFeatureFlags(demoFirstSpaceId, {...Map<String, bool>.from(flags), 'customerItemCodes': false});
+      final after = inForce();
+      return before.containsAll({WorkspaceFeature.customerItemCodes, ...needs}) &&
+          !after.contains(WorkspaceFeature.customerItemCodes) &&
+          after.containsAll(needs);
+    },
+  ),
 };
 
 bool _open(_World w, String member) => w.f.money.invoices.any(
