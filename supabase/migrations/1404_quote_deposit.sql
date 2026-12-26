@@ -597,17 +597,25 @@ returns jsonb language sql immutable set search_path = public as $fn$
                      left join off f on f.percent = (x.t ->> 'percent')::numeric and f.category = x.t ->> 'category')) end
 $fn$;
 
-revoke execute on function public.quote_deposit_supported(uuid), public.quote_deposit_subject(text, numeric, text),
-  public.deposit_deduction_label(text, text, boolean), public.quote_deposit_is_arrhes(uuid, uuid),
-  public.quote_deposit_standing(uuid), public.quote_deposit_json(uuid), public.quote_deposit_split(jsonb, jsonb, bigint),
-  public.quote_deposit_draft_lines(public.customer_quotes, uuid, numeric, bigint), public.quote_deposit_as_asked(jsonb, jsonb),
-  public.quote_deposit_quote(uuid, uuid), public.prepare_quote_deposit_v1(uuid, uuid, numeric, bigint, date),
-  public.issue_quote_deposit_v1(uuid, uuid, integer, uuid, text),
-  public.standalone_invoice_deposit_lines(public.standalone_invoice_drafts, jsonb, text),
-  public.document_totals_less_deposit(jsonb, jsonb), public.deposit_deducted_by(uuid, uuid),
-  public.credit_note_kept_by(public.invoices), public.credit_note_lacks_deposit_line(public.invoices, jsonb) from public, anon, authenticated;
-grant execute on function public.prepare_quote_deposit_v1(uuid, uuid, numeric, bigint, date),
-  public.issue_quote_deposit_v1(uuid, uuid, integer, uuid, text) to authenticated;
+revoke execute on function public.quote_deposit_supported(uuid) from public, anon, authenticated;
+revoke execute on function public.quote_deposit_subject(text, numeric, text) from public, anon, authenticated;
+revoke execute on function public.deposit_deduction_label(text, text, boolean) from public, anon, authenticated;
+revoke execute on function public.quote_deposit_is_arrhes(uuid, uuid) from public, anon, authenticated;
+revoke execute on function public.quote_deposit_standing(uuid) from public, anon, authenticated;
+revoke execute on function public.quote_deposit_json(uuid) from public, anon, authenticated;
+revoke execute on function public.quote_deposit_split(jsonb, jsonb, bigint) from public, anon, authenticated;
+revoke execute on function public.quote_deposit_draft_lines(public.customer_quotes, uuid, numeric, bigint) from public, anon, authenticated;
+revoke execute on function public.quote_deposit_as_asked(jsonb, jsonb) from public, anon, authenticated;
+revoke execute on function public.quote_deposit_quote(uuid, uuid) from public, anon, authenticated;
+revoke execute on function public.standalone_invoice_deposit_lines(public.standalone_invoice_drafts, jsonb, text) from public, anon, authenticated;
+revoke execute on function public.document_totals_less_deposit(jsonb, jsonb) from public, anon, authenticated;
+revoke execute on function public.deposit_deducted_by(uuid, uuid) from public, anon, authenticated;
+revoke execute on function public.credit_note_kept_by(public.invoices) from public, anon, authenticated;
+revoke execute on function public.credit_note_lacks_deposit_line(public.invoices, jsonb) from public, anon, authenticated;
+revoke execute on function public.prepare_quote_deposit_v1(uuid, uuid, numeric, bigint, date) from public, anon;
+grant execute on function public.prepare_quote_deposit_v1(uuid, uuid, numeric, bigint, date) to authenticated;
+revoke execute on function public.issue_quote_deposit_v1(uuid, uuid, integer, uuid, text) from public, anon;
+grant execute on function public.issue_quote_deposit_v1(uuid, uuid, integer, uuid, text) to authenticated;
 
 -- ── 7. the functions that exist ──
 -- The deposit's draft changes only through the quote too, and never moves to another quote.
@@ -629,6 +637,7 @@ begin
   return case tg_op when 'DELETE' then old else new end;
 end
 $fn$;
+revoke execute on function public.quote_draft_guard() from public, anon, authenticated;
 
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
 returns text language plpgsql as $f$
