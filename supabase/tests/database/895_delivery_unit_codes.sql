@@ -4,7 +4,7 @@
 -- are never codes or tags of the business, and are read with the order. Before the first call of each function the session
 -- forgets its plans, so that the call runs as on a new connection. Rolled back.
 begin;
-select plan(10);
+select plan(14);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00008953' || lpad(n::text, 4, '0'))::uuid;
@@ -128,5 +128,19 @@ do $f$ begin
 end $f$;
 select is((select string_agg(code || ':' || per_unit, ' ' order by code collate "C") from public.customer_item_codes where workspace_id = pg_temp.u(101)),
   'A-BASKET:true A-MUG:true B-BOX:true B-MUG:false', 'fixture: what the two customers ask for');
+
+-- ── where the codes of the units stand ──
+select is((select string_agg(c.column_name::text, ' ' order by c.ordinal_position) from information_schema.columns c
+            where c.table_schema = 'public' and c.table_name = 'goods_delivery_line_codes'
+              and not (c.column_name = any (public.system_column_names()))),
+  'workspace_id delivery_id delivery_line_id position code', 'a code stands on its delivery and its line, at its place');
+select is((select string_agg(p.policyname || ':' || p.cmd, ' ' order by p.policyname collate "C") from pg_policies p
+            where p.schemaname = 'public' and p.tablename = 'goods_delivery_line_codes'),
+  'goods_delivery_line_codes_select:SELECT mcp_delegated_deny:ALL', 'it is read by its own policy and written by none');
+select is((select regexp_replace(a.qual, 'goods_delivery_line_codes', 't', 'g') from pg_policies a where a.policyname = 'goods_delivery_line_codes_select'),
+  (select regexp_replace(b.qual, 'goods_delivery_lines', 't', 'g') from pg_policies b where b.policyname = 'goods_delivery_lines_select'),
+  'the same one as the delivered lines have');
+select is((select count(*)::int from public.export_tables where table_name = 'goods_delivery_line_codes' and required_permission is null), 1,
+  'the data export of the business holds it');
 select * from finish();
 rollback;

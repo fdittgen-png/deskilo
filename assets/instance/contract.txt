@@ -1540,6 +1540,16 @@ constraint goods_deliveries.goods_deliveries_workspace_id_id_key UNIQUE (workspa
 constraint goods_deliveries.goods_deliveries_workspace_id_request_id_key UNIQUE (workspace_id, request_id)
 constraint goods_deliveries.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint goods_deliveries.system_company_present CHECK ((company_id IS NOT NULL))
+constraint goods_delivery_line_codes.goods_delivery_line_codes_code_check CHECK (((code = btrim(code)) AND ((char_length(code) >= 1) AND (char_length(code) <= 96))))
+constraint goods_delivery_line_codes.goods_delivery_line_codes_delivery_id_delivery_line_id_fkey FOREIGN KEY (delivery_id, delivery_line_id) REFERENCES goods_delivery_lines(delivery_id, id) ON DELETE CASCADE
+constraint goods_delivery_line_codes.goods_delivery_line_codes_once UNIQUE (delivery_id, code)
+constraint goods_delivery_line_codes.goods_delivery_line_codes_pkey PRIMARY KEY (delivery_line_id, "position")
+constraint goods_delivery_line_codes.goods_delivery_line_codes_position_check CHECK (("position" >= 1))
+constraint goods_delivery_line_codes.goods_delivery_line_codes_workspace_id_delivery_id_fkey FOREIGN KEY (workspace_id, delivery_id) REFERENCES goods_deliveries(workspace_id, id) ON DELETE CASCADE
+constraint goods_delivery_line_codes.goods_delivery_line_codes_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint goods_delivery_line_codes.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint goods_delivery_line_codes.system_company_present CHECK ((company_id IS NOT NULL))
+constraint goods_delivery_lines.goods_delivery_lines_delivery_id_id_key UNIQUE (delivery_id, id)
 constraint goods_delivery_lines.goods_delivery_lines_delivery_id_line_id_key UNIQUE (delivery_id, line_id)
 constraint goods_delivery_lines.goods_delivery_lines_pkey PRIMARY KEY (id)
 constraint goods_delivery_lines.goods_delivery_lines_quantity_check CHECK ((quantity > (0)::numeric))
@@ -8636,6 +8646,7 @@ trigger freelance_projects.freelance_projects_category_rules CREATE TRIGGER free
 trigger freelance_projects.vat_rate_in_business CREATE TRIGGER vat_rate_in_business BEFORE INSERT OR UPDATE OF vat_rate_id, workspace_id ON public.freelance_projects FOR EACH ROW EXECUTE FUNCTION vat_rate_in_business('vat_rate_id', 'workspace_id')
 trigger freelance_projects.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.freelance_projects FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger goods_deliveries.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.goods_deliveries FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger goods_delivery_line_codes.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.goods_delivery_line_codes FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger goods_delivery_lines.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.goods_delivery_lines FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger goods_delivery_movements.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.goods_delivery_movements FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger guest_participation_audit.guest_participation_audit_append_only CREATE TRIGGER guest_participation_audit_append_only BEFORE DELETE OR UPDATE ON public.guest_participation_audit FOR EACH ROW EXECUTE FUNCTION guest_participation_audit_append_only()

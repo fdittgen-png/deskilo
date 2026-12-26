@@ -73,6 +73,33 @@ begin
 end
 $patch$;
 
+-- ── the codes of the units delivered ────────────────────────────────────────────────────────────────────────────────
+-- what the table below refers to: a code stands on a line of its own delivery, never of another one
+alter table public.goods_delivery_lines add constraint goods_delivery_lines_delivery_id_id_key unique (delivery_id, id);
+
+create table public.goods_delivery_line_codes (
+  workspace_id uuid not null references public.workspaces (id) on delete cascade,
+  delivery_id uuid not null,
+  delivery_line_id uuid not null,
+  -- 1, 2, 3 ... as they were read
+  position integer not null check (position >= 1),
+  code text not null check (code = btrim(code) and char_length(code) between 1 and 96),
+  primary key (delivery_line_id, position),
+  constraint goods_delivery_line_codes_once unique (delivery_id, code),
+  foreign key (workspace_id, delivery_id) references public.goods_deliveries (workspace_id, id) on delete cascade,
+  foreign key (delivery_id, delivery_line_id) references public.goods_delivery_lines (delivery_id, id) on delete cascade
+);
+select public.ensure_system_columns('goods_delivery_line_codes');
+-- read as the delivered lines are (goods_delivery_lines_select: issueInvoices or viewFinances); only the delivery writes
+select public.ensure_table_guards('public.goods_delivery_line_codes', array['issueInvoices', 'viewFinances'], null);
+comment on table public.goods_delivery_line_codes is
+  'The customer''s own code of each unit a delivered line took. A record of the delivery: no code or tag of the business, and nothing looks one up.';
+
+-- BEGIN EXPORT TABLE ROWS (one row per table the export writes whole; a new table is appended)
+insert into public.export_tables (table_name, required_permission) values
+('goods_delivery_line_codes', null);
+-- END EXPORT TABLE ROWS
+
 notify pgrst, 'reload schema';
 
 select public.set_deskilo_schema_version(1401);
