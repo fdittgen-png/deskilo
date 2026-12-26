@@ -131,7 +131,8 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
   WorkspaceFeature.invoiceJourney: ShownNoMore('the steps on an invoice that say whose move it is'),
   WorkspaceFeature.billingCustomers: Refuses(
     [
-      'billing_customer_create_once', 'save_customer_address_v1', 'save_customer_group_v1', 'set_customer_group_v1',
+      'billing_customer_create_once', 'billing_customer_create_v1', 'save_customer_address_v1',
+      'save_customer_group_v1', 'set_customer_group_v1',
       'site_rental_book_v1', 'space_rental_book_series_v1', 'space_rental_book_v2',
     ],
     'the pages of the customers with their groups, orders and engagements',

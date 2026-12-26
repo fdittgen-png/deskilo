@@ -135,6 +135,91 @@ begin
 end
 $patch$;
 
+-- billing_customer_make: the writing of a new customer, for the functions of the server only. It asks for the right and
+-- not for the switch: a file and the counterpart of a link that another business asked for go on while the customers are
+-- off, so that what waits can be finished.
+create or replace function public.billing_customer_make(p_workspace uuid, p_party jsonb, p_capacity text default null)
+returns uuid
+language plpgsql
+security definer
+set search_path to 'public'
+as $function$
+declare
+  v_party jsonb;
+  v_id uuid;
+begin
+  perform public.billing_manage_guard(p_workspace);
+  if p_capacity is not null and p_capacity not in ('business', 'consumer') then
+    perform public.refuse('DKG11', '{"field": "capacity", "reason": "unknown"}'::jsonb, 'unknown customer capacity');
+  end if;
+  -- The capacity decides the tax treatment of what is billed: it stays with the right that already sets it
+  -- (set_member_customer_capacity).
+  if p_capacity is not null and not public.has_permission(p_workspace, 'issueInvoices') then
+    raise exception 'setting the customer capacity needs the right to issue invoices' using errcode = 'DKN01';
+  end if;
+  v_party := public.billing_party_clean(p_party);
+  if coalesce(v_party ->> 'company', '') = '' and coalesce(v_party ->> 'first_name', '') = ''
+     and coalesce(v_party ->> 'last_name', '') = '' then
+    raise exception 'a billing customer needs a name or a company' using errcode = 'DKU03';
+  end if;
+  insert into public.members (workspace_id, user_id, is_admin, status, origin, subscription_pct,
+                              overage_policy, customer_capacity)
+  values (p_workspace, null, false, 'customer', 'delegated', 0, 'blocked', p_capacity)
+  returning id into v_id;
+  update public.members set member_number = public.next_document_number(p_workspace, 'member')
+   where id = v_id and member_number = '';
+  insert into public.billing_parties (member_id, workspace_id, courtesy, first_name, last_name, company,
+                                      street, postal_code, city, subdivision, country_code, vat_id,
+                                      legal_id, email, phone)
+  select v_id, p_workspace, coalesce(v_party ->> 'courtesy', ''), coalesce(v_party ->> 'first_name', ''),
+         coalesce(v_party ->> 'last_name', ''), coalesce(v_party ->> 'company', ''),
+         coalesce(v_party ->> 'street', ''), coalesce(v_party ->> 'postal_code', ''),
+         coalesce(v_party ->> 'city', ''), coalesce(v_party ->> 'subdivision', ''),
+         upper(coalesce(v_party ->> 'country_code', '')), coalesce(v_party ->> 'vat_id', ''),
+         coalesce(v_party ->> 'legal_id', ''), coalesce(v_party ->> 'email', ''),
+         coalesce(v_party ->> 'phone', '');
+  return v_id;
+end
+$function$;
+revoke execute on function public.billing_customer_make(uuid, jsonb, text) from public, anon, authenticated;
+
+-- billing_customer_create_v1: the way of the apps before 6 December 2026, and of a new customer from the code of another
+-- business (link_new_record_by_code_v1). It asks for the switch like the newer one.
+-- restates 0821
+create or replace function public.billing_customer_create_v1(p_workspace uuid, p_party jsonb, p_capacity text default null)
+returns uuid
+language plpgsql
+security definer
+set search_path to 'public'
+as $function$
+begin
+  perform public.billing_manage_guard(p_workspace);
+  perform public.require_feature(p_workspace, 'billingCustomers');
+  return public.billing_customer_make(p_workspace, p_party, p_capacity);
+end
+$function$;
+revoke execute on function public.billing_customer_create_v1(uuid, jsonb, text) from public, anon;
+
+-- The newer way, which has asked by then, and the counterpart of a link take the inner one.
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.billing_customer_create_once(uuid, jsonb, uuid, text)'::regprocedure),
+    'public\.billing_customer_create_v1\(', 'public.billing_customer_make(');
+  if v_def is null then
+    raise exception '1404: billing_customer_create_once does not make its customer at exactly one place' using errcode = 'P0001';
+  end if;
+  execute v_def;
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.business_link_mirror(text, uuid, uuid, uuid, uuid, uuid, timestamptz, text, boolean)'::regprocedure),
+    'public\.billing_customer_create_v1\(', 'public.billing_customer_make(');
+  if v_def is null then
+    raise exception '1404: business_link_mirror does not make its customer at exactly one place' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
 -- billing_customer_create_once: a new customer, once the request is known not to be a repeated one. An order writes one only where the orders
 -- are on, which rest on this switch; a file has a switch of its own (dataTakeOn) and names the request of its line
 do $patch$

@@ -5270,8 +5270,9 @@ routine public.billing_access_invite_v1(p_workspace uuid, p_subject uuid, p_requ
 routine public.billing_access_preview_v1(p_code text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:bbee23010629
 routine public.billing_access_revoke_v1(p_grant_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:424033b9b914
 routine public.billing_customer_archive_v1(p_workspace uuid, p_subject uuid, p_archived boolean, p_expected_revision integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c185f55070ab
-routine public.billing_customer_create_once(p_workspace uuid, p_party jsonb, p_request_id uuid, p_capacity text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e9e57273f886
-routine public.billing_customer_create_v1(p_workspace uuid, p_party jsonb, p_capacity text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:ee7740d9b980
+routine public.billing_customer_create_once(p_workspace uuid, p_party jsonb, p_request_id uuid, p_capacity text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:17230f9d7cd3
+routine public.billing_customer_create_v1(p_workspace uuid, p_party jsonb, p_capacity text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:07d88e552ac1
+routine public.billing_customer_make(p_workspace uuid, p_party jsonb, p_capacity text) -> uuid | function | definer | volatile | exec:service_role | body:8b24a296346c
 routine public.billing_customer_ok(p_workspace uuid, p_subject uuid) -> boolean | function | definer | stable | exec:service_role | body:9612fb05f753
 routine public.billing_customers_readable(p_workspace uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:bb0b3783b008
 routine public.billing_customers_v1(p_workspace uuid, p_include_one_time boolean) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:578aea6769bf
@@ -5324,7 +5325,7 @@ routine public.business_kinds_profile_version() -> trigger | function | invoker 
 routine public.business_link_asker_agrees(p_asked_by uuid, p_business uuid) -> boolean | function | definer | stable | exec:service_role | body:2d997c2080cf
 routine public.business_link_in_use(p_link_id uuid) -> TABLE(workspace_id uuid, target_workspace_id uuid, decided_by uuid) | function | definer | stable | exec:service_role | body:524b3744d398
 routine public.business_link_match(p_kind text, p_mine uuid, p_other uuid) -> jsonb | function | definer | stable | exec:service_role | body:88a1b56e8859
-routine public.business_link_mirror(p_kind text, p_link_id uuid, p_mine uuid, p_other uuid, p_me uuid, p_asked_by uuid, p_asked_at timestamp with time zone, p_mirror text, p_again boolean) -> jsonb | function | definer | volatile | exec:service_role | body:4cd7a5d56197
+routine public.business_link_mirror(p_kind text, p_link_id uuid, p_mine uuid, p_other uuid, p_me uuid, p_asked_by uuid, p_asked_at timestamp with time zone, p_mirror text, p_again boolean) -> jsonb | function | definer | volatile | exec:service_role | body:44101654dfa9
 routine public.business_link_mirror_asked(p_accept boolean, p_mirror text) -> text | function | invoker | immutable | exec:service_role | body:70f7af051317
 routine public.business_link_mirror_put(p_kind text, p_mine uuid, p_other uuid, p_record uuid, p_me uuid, p_asked_by uuid, p_request uuid, p_confirm boolean) -> uuid | function | definer | volatile | exec:service_role | body:02bb9267e9a2
 routine public.business_link_pair_lock(p_a uuid, p_b uuid) -> void | function | definer | volatile | exec:service_role | body:769047082ccc

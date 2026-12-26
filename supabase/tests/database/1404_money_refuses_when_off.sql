@@ -5,7 +5,7 @@
 -- goes through; with it off a refusing one answers DKG01 with the key of the switch, a working one still goes through,
 -- and somebody without the right hears that first and learns nothing about the switch. u:xx stands for one id. Rolled back.
 begin;
-select plan(114);
+select plan(118);
 
 create function pg_temp.u(p text) returns uuid language sql immutable as $$ select ('00000000-0000-4000-8000-0000005472' || p)::uuid $$;
 create temp table door (n int primary key, feature text, name text, who text, call text, works text);
@@ -135,7 +135,10 @@ insert into door (n, feature, name, who, call, works) values
   'it takes the connection away'),
  (42, 'invoicing', 'match_invoice', 'a1',
   $c$select public.match_invoice('u:81', 'u:83', 'exact', '')$c$,
-  'it closes an invoice that is open');
+  'it closes an invoice that is open'),
+ (43, 'billingCustomers', 'billing_customer_create_v1', 'a1',
+  $c$select public.billing_customer_create_v1('u:b1', '{"company": "New"}')$c$,
+  null);
 grant select on door to authenticated;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
@@ -300,6 +303,8 @@ $$;
 select is(pg_temp.from_file(), '1 closed', 'billingCustomers off: a customer from a file is still written');
 select is(pg_temp.answer((select call from door where n = 11), 'a1'), 'DKG01 {"feature": "billingCustomers"}',
   'billingCustomers off: once the file is written, a customer by hand still refuses');
+select ok(not has_function_privilege('authenticated', 'public.billing_customer_make(uuid, jsonb, text)', 'execute'),
+  'the inner function that writes a customer is called by the server only');
 select pg_temp.switch('billingCustomers', true);
 
 -- an order to a supplier makes its item where it is written, with or without the catalogue of the services

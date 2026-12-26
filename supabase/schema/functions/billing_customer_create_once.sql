@@ -20,6 +20,6 @@ begin
     perform public.require_feature(p_workspace, 'billingCustomers');
   end if;
   return public.command_request_end(p_workspace, p_request_id,
-    jsonb_build_object('id', public.billing_customer_create_v1(p_workspace, p_party, p_capacity)));
+    jsonb_build_object('id', public.billing_customer_make(p_workspace, p_party, p_capacity)));
 end;
 $function$
