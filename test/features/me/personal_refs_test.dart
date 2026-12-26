@@ -100,10 +100,14 @@ void main() {
 
     test('#3884: a future status reads as none and a future freshness as '
         'unavailable, both traced; the other references stay', () {
+      // Words of this test alone: a kind is traced once per process, and another test that
+      // ran before in the same one would have used up the entry counted here.
+      const status = 'a_status_of_later';
+      const freshness = 'a_freshness_of_later';
       final before = TraceLogger.instance.entries.length;
       final refs = _refs([
         _ref(_home, freshness: 'local', status: 'active', label: 'One'),
-        {..._ref(_away), 'status': 'future_status', 'freshness': 'future_word'},
+        {..._ref(_away), 'status': status, 'freshness': freshness},
       ]);
       expect(refs.refs, hasLength(2));
       expect(refs.refs.last.status, isNull);
@@ -115,7 +119,7 @@ void main() {
       expect(TraceLogger.instance.entries.length - before, 2);
       // The same kinds decoded again (every refresh) are not traced again.
       _refs([
-        {..._ref(_away), 'status': 'future_status', 'freshness': 'future_word'},
+        {..._ref(_away), 'status': status, 'freshness': freshness},
       ]);
       expect(TraceLogger.instance.entries.length - before, 2,
           reason: 'one entry per kind, not per row on every decode');
