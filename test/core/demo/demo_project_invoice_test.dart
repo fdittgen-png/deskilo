@@ -300,7 +300,7 @@ void main() {
   test('a project closes when none of its work is left, and takes nothing more until it is opened again', () async {
     await desk.work('build');
     expect(await _refused(desk.ask('close_project')), {
-      'field': 'project', 'reason': 'open_work', 'ready': 1, 'in_review': 0, //
+      'field': 'project', 'reason': 'open_work', 'ready': 1, 'in_review': 0, 'awaiting': 0, //
     });
     final draft = await desk.ask('invoice', {'request_id': 'r-1'});
     expect(await _refused(desk.ask('close_project')), containsPair('in_review', 1));

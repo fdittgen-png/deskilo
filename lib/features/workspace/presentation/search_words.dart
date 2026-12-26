@@ -54,6 +54,7 @@ String? _settingWordsFromS(AppLocalizations l10n, String key) => switch (key) {
   'sessions.waiting_list' => l10n.searchWordsSettingSessionsWaitingList,
   'stock.allow_negative' => l10n.searchWordsSettingStockAllowNegative,
   'stock.price_rounding' => l10n.searchWordsSettingStockPriceRounding,
+  'project.member_time_review' => l10n.searchWordsSettingProjectMemberTimeReview,
   'stock.weighed_goods' => l10n.searchWordsSettingStockWeighedGoods,
   _ => takeOnSettingWords(l10n, key),
 };
@@ -96,6 +97,7 @@ String? _featureWordsFromP(AppLocalizations l10n, WorkspaceFeature f) => switch 
   WorkspaceFeature.parking => l10n.searchWordsFunctionParking,
   WorkspaceFeature.paymentReminders => l10n.searchWordsFunctionPaymentReminders,
   WorkspaceFeature.projectSchedule => l10n.searchWordsFunctionProjectSchedule,
+  WorkspaceFeature.projectTime => l10n.searchWordsFunctionProjectTime,
   WorkspaceFeature.promotions => l10n.searchWordsFunctionPromotions,
   WorkspaceFeature.publicHolidays => l10n.searchWordsFunctionPublicHolidays,
   WorkspaceFeature.purchaseOrders => l10n.searchWordsFunctionPurchaseOrders,

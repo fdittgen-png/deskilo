@@ -182,7 +182,9 @@ void main() {
     final rates = _refusal('{"field": "entries", "reason": "mixed_rates", "days": ["2026-12-30", "2027-01-01"]}');
     expect(projectRateDays(rates), ['2026-12-30', '2027-01-01']);
     final open = _refusal('{"field": "project", "reason": "open_work", "ready": 3, "in_review": 1}');
-    expect(projectOpenWork(open), (ready: 3, inReview: 1));
+    expect(projectOpenWork(open), (ready: 3, inReview: 1, awaiting: 0), reason: 'an older server counts no waiting time');
+    final waits = _refusal('{"field": "project", "reason": "open_work", "ready": 0, "in_review": 0, "awaiting": 2}');
+    expect(projectOpenWork(waits), (ready: 0, inReview: 0, awaiting: 2));
     final closed = _refusal('{"field": "project", "reason": "closed"}');
     expect(projectClosed(closed), isTrue);
     expect([...projectEntriesNotReady(closed), ...projectRateDays(open)], isEmpty);

@@ -72,3 +72,20 @@ ExactDecimal _decimal(BigInt units, int scale) {
   final whole = digits.substring(0, digits.length - scale);
   return ExactDecimal.parse(scale == 0 ? whole : '$whole.${digits.substring(digits.length - scale)}');
 }
+
+/// Why the server refuses an amount; [unknown] is a reason this app does not know.
+enum ProjectAmountRefusal {
+  notPositive('not_positive'),
+  tooLarge('too_large'),
+  precision('precision'),
+  unknown('');
+
+  const ProjectAmountRefusal(this.wire);
+
+  /// The name the server gives it.
+  final String wire;
+
+  /// The reason the server calls [wire].
+  static ProjectAmountRefusal of(String wire) =>
+      values.firstWhere((r) => r.wire == wire, orElse: () => ProjectAmountRefusal.unknown);
+}

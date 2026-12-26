@@ -106,12 +106,13 @@ class _WaitingRequestState extends ConsumerState<WaitingRequest> {
   /// The owner decides the request nobody else can decide, or their own on the test side: a yes or a no, or neither.
   Future<void> _decide(String? proposal, String? live) async {
     final l10n = context.l10n;
-    final accept = await showAppDialog<bool>(
+    final answer = await showAppDialog<OwnAnswer>(
       context: context,
       id: ('decide-own', _event.id),
       builder: (_) => DecideOwnRequestDialog(line: widget.line, proposal: proposal, live: live),
     );
-    if (accept == null || !mounted) return;
+    if (answer == null || !mounted) return;
+    final (:accept, :reason) = answer;
     setState(() => _busy = true);
     var now = true;
     final done = await runGuarded(
@@ -119,7 +120,7 @@ class _WaitingRequestState extends ConsumerState<WaitingRequest> {
       domain: 'events',
       message: 'decide own request failed',
       errorText: l10n.requestDecideFailed,
-      action: () async => now = await answerEvent(ref, _event.id, accept: accept),
+      action: () async => now = await answerEvent(ref, _event.id, accept: accept, reason: reason),
     );
     if (!mounted) return;
     if (done && !now) {

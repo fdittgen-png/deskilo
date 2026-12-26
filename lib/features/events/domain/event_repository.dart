@@ -20,6 +20,10 @@ abstract class EventRepository implements StuckDecisionsRepository {
   /// have applied (e.g. the tentative reservation).
   Future<void> respond(String eventId, {required bool accept});
 
+  /// Declines [eventId] and says why: [reason], 1 to 500 characters, is read
+  /// by whoever may read the request. A decline without words is [respond].
+  Future<void> decline(String eventId, String reason);
+
   /// Takes back the request [eventId] of the signed-in member while nobody
   /// decided it. The same [requestId] answers its first answer, so a lost
   /// answer is asked again without doing anything twice.

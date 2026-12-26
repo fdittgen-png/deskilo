@@ -159,6 +159,9 @@ class DrawerEntries {
           lexiconText(context, key: 'tabEvents', fallback: l10n.tabEvents),
           () => go('/events', push: false),
         ),
+      // a member's own time on projects: theirs like the calendar, never a page of Sales
+      if (features.containsAll({WorkspaceFeature.standaloneInvoicing, WorkspaceFeature.projectTime}) && may(WorkspacePermission.recordProjectTime))
+        DrawerEntry('drawer-time', Icons.timer_outlined, l10n.projectsKindTime, () => go(Routes.memberTime), route: Routes.memberTime),
     ];
   }
 

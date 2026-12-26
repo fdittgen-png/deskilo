@@ -134,8 +134,14 @@ class LossyDoor extends FakeProjectDoor {
   );
   final lost = <String, int>{};
 
-  /// What the book holds under [list] ('projects' or 'entries').
-  Future<List<ProjectRow>> held(String list) async => (await server(ws, 'list', {}))[list]! as List<ProjectRow>;
+  /// What the test filed under [list] ('projects' or 'entries'): without the example project the Demo starts with.
+  Future<List<ProjectRow>> held(String list) async => [
+    for (final row in (await server(ws, 'list', {}))[list]! as List<ProjectRow>)
+      if ((list == 'projects' ? row['id'] : row['project']) != _demoExample) row,
+  ];
+
+  /// The example project of the Demo.
+  static const _demoExample = 'studio-project-open-house';
 
   @override
   Future<ProjectRow> call(String w, String op, ProjectRow data) async {

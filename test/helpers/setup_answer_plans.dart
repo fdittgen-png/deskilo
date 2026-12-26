@@ -95,7 +95,7 @@ const Map<KnownBusinessKind, Set<String>> usualSetupFeatures = {
   KnownBusinessKind.studio: {..._everyKind, ..._vat, ..._members, ..._page, 'purchaseOrders'},
   KnownBusinessKind.practice: {..._everyKind, ..._page, 'purchaseOrders', 'clientRecords', 'sessionRequests'},
   KnownBusinessKind.salon: {..._everyKind, ..._vat, ..._page, 'purchaseOrders', 'sessionRequests'},
-  KnownBusinessKind.freelancer: {..._everyKind, 'purchaseOrders', 'projectSchedule'},
+  KnownBusinessKind.freelancer: {..._everyKind, 'purchaseOrders', 'projectSchedule', 'projectTime'},
   KnownBusinessKind.shop: {
     ..._everyKind,
     ..._vat,
@@ -105,6 +105,6 @@ const Map<KnownBusinessKind, Set<String>> usualSetupFeatures = {
     'tillCategories', 'stockCountReasons', 'counterTagSales', 'goodsDelivery',
     'counterIscaFr',
   },
-  KnownBusinessKind.service: {..._everyKind, ..._vat, ..._page, 'purchaseOrders', 'projectSchedule'},
+  KnownBusinessKind.service: {..._everyKind, ..._vat, ..._page, 'purchaseOrders', 'projectSchedule', 'projectTime'},
   KnownBusinessKind.association: {..._everyKind, ..._members, 'purchaseOrders'},
 };

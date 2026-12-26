@@ -48,6 +48,9 @@ class ProjectActions {
   /// Opens the event [entry] again.
   Future<void> reopen(String workspace, ProjectEntry entry) => _repository.reopen(workspace, entry);
 
+  /// Says what an hour of the member [entry] puts on the team is invoiced at; null takes the rate away.
+  Future<void> rate(String workspace, ProjectEntry entry, String? sell) => _repository.rate(workspace, entry, sell);
+
   /// Removes [entry], which no document was made from yet.
   Future<void> remove(String workspace, ProjectEntry entry) =>
       _repository.remove(workspace, id: entry.id, project: entry.project);

@@ -237,7 +237,7 @@ Usted quiere decidir, acto por acto, si una segunda persona debe estar de acuerd
 
 | Grupo | Dominios, en palabras sencillas | Mientras espera |
 |---|---|---|
-| **Finanzas** | Un pago, un gasto, un servicio, una factura conciliada con su pago, una factura emitida o anulada, un reembolso, una condonación, un acuerdo de precios, un gasto compartido, un gasto programado, un cambio de condiciones de pago, una salida anticipada, un registro de uso eliminado | El importe no cuenta en el estado de cuenta de nadie. |
+| **Finanzas** | Un pago, un gasto, un servicio, una factura conciliada con su pago, una factura emitida o anulada, un reembolso, una condonación, un acuerdo de precios, un gasto compartido, un gasto programado, un cambio de condiciones de pago, una salida anticipada, un registro de uso eliminado, el **Tiempo en un proyecto** que registró un miembro | El importe no cuenta en el estado de cuenta de nadie. |
 | **Reservas** | **Medias jornadas extra** que pide un miembro, **Reservas de espacios enteros**, una reserva hecha para un miembro por un administrador, una **Eliminación de reserva**, un **Registro tardío en una clase** tras el cierre de la asistencia, un **Sustituto para una sesión** que pide quien imparte | El puesto se queda como estaba. |
 | **Personas y roles** | **Nuevo miembro**, un cambio de rol, un cambio de estado, un cambio de suscripción, un cambio de la matriz de permisos | La persona conserva el acceso que tiene ahora. |
 
@@ -269,6 +269,7 @@ Todo dominio empieza con **Hereda la predeterminada**: una validación de cualqu
 - Nadie valida su propio acto. Espera a otra persona, salvo que esté activada la excepción del propietario o que el propietario sea la única persona que puede decidir. Entonces decide él, y queda registrado.
 - Cada decisión queda registrada: quién, cuándo, sobre qué.
 - Una solicitud a la que nadie responde caduca a los siete días, al barrerla la próxima vez que alguien abre Eventos. Un acto que un administrador hizo por un miembro se confirma automáticamente.
+- El **Tiempo en un proyecto** espera el sí de un propietario o de un administrador mientras usted no cambie su regla; mientras espera, no cuenta en ningún total del proyecto. Para que cuente de inmediato, abra [Espacio](app:/workspace-settings), toque **Negocio** → **Valores de los ajustes** y desactive **El tiempo de los miembros espera un sí**.
 
 **Véase también:** [Reglas de validación, dominio por dominio](help:user.validation.overview) · [Quién puede validar](help:user.validation.who-may) · [Validación automática](help:user.validation.auto-validate-admin)
 
@@ -328,6 +329,7 @@ Usted quiere estar seguro de que toda solicitud para la que crea una regla puede
 
 **Conviene saber**
 
+- Quien pide no se cuenta. Con un propietario y un administrador, una regla que pide dos se queda corta: cuando pide el administrador, solo queda el propietario.
 - El propio editor dice **No hay suficientes validadores elegibles.** cuando un recuento supera claramente a las personas disponibles. No detecta todos los casos.
 - Un propietario solo decide su propia solicitud cuando la regla pide una persona: ofrece **Decidirlo usted mismo**. Una regla que pide dos se queda como está y espera: añada un administrador, o reduzca el número.
 - Poner en pausa o retirar a un administrador puede dejar corta una regla. Vuelva a contar tras cada cambio de equipo.

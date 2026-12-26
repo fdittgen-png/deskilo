@@ -902,6 +902,30 @@
    "shows": "the overview of a freelancer's project on a phone: customer, next event, the buttons New purchase order and Close project, the figures with the sales orders, the amounts, and the documents down to the oldest, its sales order"
   },
   {
+   "id": "user-invoicing-project-time",
+   "lang": "fr",
+   "file": "user-invoicing-project-time.fr.b2f8d7b70.jpg",
+   "parts": [],
+   "persona": "member",
+   "view": "phone",
+   "build": "2f8d7b70",
+   "version": "1.0.3+4",
+   "taken": "2026-12-26",
+   "shows": "a member's page Time: one time that waits for a decision, one that came back with the reason, one that was accepted, and their event"
+  },
+  {
+   "id": "user-invoicing-project-waiting",
+   "lang": "fr",
+   "file": "user-invoicing-project-waiting.fr.b2f8d7b70.jpg",
+   "parts": [],
+   "persona": "owner",
+   "view": "phone",
+   "build": "2f8d7b70",
+   "version": "1.0.3+4",
+   "taken": "2026-12-26",
+   "shows": "the tab Work of a project: the time of a member that waits for a decision, and the one returned to them"
+  },
+  {
    "id": "user-invoicing-register",
    "lang": "fr",
    "file": "user-invoicing-register.fr.b8fa17aa9.jpg",

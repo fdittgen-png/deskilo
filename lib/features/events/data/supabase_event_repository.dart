@@ -89,6 +89,10 @@ class SupabaseEventRepository with SupabaseStuckDecisions implements EventReposi
   }
 
   @override
+  Future<void> decline(String eventId, String reason) =>
+      _client.rpc<Object?>('decline_event_v1', params: {'p_event_id': eventId, 'p_reason': reason});
+
+  @override
   Future<void> withdraw(
     String workspaceId,
     String eventId, {
@@ -261,6 +265,8 @@ class SupabaseEventRepository with SupabaseStuckDecisions implements EventReposi
         accept: row['decision'] as String == 'accept',
         decidedBySystem: row['decided_by_system'] as bool,
         decidedAt: DateTime.parse(row['decided_at'] as String),
+        // a server from before the words has no such column
+        reason: row['reason'] as String?,
       );
 
   ValidationPolicy _policyFromRow(Map<String, dynamic> row) =>

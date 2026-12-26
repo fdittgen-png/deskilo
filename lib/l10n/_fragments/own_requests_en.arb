@@ -146,5 +146,25 @@
         "type": "String"
       }
     }
+  },
+  "declineReasonHelp": "Whoever asked reads it with their request.",
+  "@declineReasonHelp": {
+    "description": "Help under the words of a decline"
+  },
+  "declineReasonUnknown": "This server cannot keep a reason yet. Decline without a reason.",
+  "@declineReasonUnknown": {
+    "description": "A decline with words on a server that cannot keep them"
+  },
+  "ruleShortForDecider": "{required, plural, one{1 approval} other{{required} approvals}}, but {people, plural, =0{nobody else can approve} one{only 1 person can approve} other{only {people} people can approve}} when one of them asks",
+  "@ruleShortForDecider": {
+    "description": "An approval rule that has enough people until one of them asks: nobody decides their own request",
+    "placeholders": {
+      "required": {
+        "type": "int"
+      },
+      "people": {
+        "type": "int"
+      }
+    }
   }
 }

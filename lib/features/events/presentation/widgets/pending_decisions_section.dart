@@ -22,6 +22,7 @@ import '../../providers/event_providers.dart';
 import '../event_destination.dart';
 import '../event_lines.dart';
 import '../event_when.dart';
+import 'decline_reason_form.dart';
 import 'validation_trail.dart';
 import 'waiting_request.dart';
 
@@ -54,9 +55,12 @@ class _PendingDecisionsSectionState extends ConsumerState<PendingDecisionsSectio
   /// The requests whose decision is on its way: their buttons wait for the answer, so one tap is one decision.
   final _sent = <String>{};
 
+  /// The request that is being declined: its row asks why before it sends the answer.
+  String? _declining;
+
   /// Sends the decision on [event] and says what became of it. The row is gone by then when the server took it, so the
-  /// page says it.
-  Future<void> _decide(WorkspaceEvent event, String line, {required bool accept}) async {
+  /// page says it. A decline carries its [reason], if any.
+  Future<void> _decide(WorkspaceEvent event, String line, {required bool accept, String reason = ''}) async {
     if (!_sent.add(event.id)) return;
     setState(() {});
     final l10n = context.l10n;
@@ -68,16 +72,20 @@ class _PendingDecisionsSectionState extends ConsumerState<PendingDecisionsSectio
     // A refusal the app knows is said in its own sentence, such as the invoice that already uses a payment's credit.
     String? sentence;
     var before = false;
-    final reason = await decideEvent(
+    final refusal = await decideEvent(
       ref,
       event.id,
       accept: accept,
-      onRefused: (e) => sentence = guardedFailureText(l10n, e, otherwise: ''),
+      reason: reason,
+      onRefused: (e) =>
+          sentence = declineWordsUnknown(e) ? l10n.declineReasonUnknown : guardedFailureText(l10n, e, otherwise: ''),
       onDecidedBefore: () => before = true,
     );
     _sent.remove(event.id);
+    // after a refusal the words stay where they were written
+    if (refusal == null && _declining == event.id) _declining = null;
     if (mounted) setState(() {});
-    attempt?.resolve(reason == null
+    attempt?.resolve(refusal == null
         ? EventOutcomes.decided
         : EventOutcomes.notConfirmed);
     if (!page.mounted) return;
@@ -86,14 +94,14 @@ class _PendingDecisionsSectionState extends ConsumerState<PendingDecisionsSectio
       AppSnack.info(page, l10n.refusalAlreadyDecided);
       return;
     }
-    if (reason == null) {
+    if (refusal == null) {
       // a decision says what it did, naming the request
       AppSnack.success(page, accept ? l10n.eventDecidedAccepted(line) : l10n.eventDecidedDeclined(line));
       return;
     }
     final base = l10n.workspaceGenericError;
     final known = sentence ?? '';
-    AppSnack.error(page, known.isNotEmpty ? known : (reason.isEmpty ? base : '$base\n$reason'));
+    AppSnack.error(page, known.isNotEmpty ? known : (refusal.isEmpty ? base : '$base\n$refusal'));
   }
 
   /// #2573 — the record the request was filed as (an expense's purchase
@@ -119,7 +127,7 @@ class _PendingDecisionsSectionState extends ConsumerState<PendingDecisionsSectio
         color: Theme.of(context).colorScheme.error,
         onPressed: sent
             ? null
-            : () => _decide(event, line, accept: false),
+            : () => setState(() => _declining = event.id),
         icon: const Icon(Icons.close),
       ),
       FilledButton.icon(
@@ -193,7 +201,9 @@ class _PendingDecisionsSectionState extends ConsumerState<PendingDecisionsSectio
       // one metadata line (time · quorum), actions inline on
       // the trailing edge. The old layout spent ~300px per
       // card on a full-width button row of dead space.
-      for (final event in widget.pending)
+      for (final (event, line) in [
+        for (final e in widget.pending) (e, eventLine(l10n, e, names, targets, currency, format: format)),
+      ])
         Card(
           margin: const EdgeInsets.symmetric(
             horizontal: AppSpacing.md,
@@ -210,7 +220,7 @@ class _PendingDecisionsSectionState extends ConsumerState<PendingDecisionsSectio
                         CrossAxisAlignment.start,
                     children: [
                       // #4055 — the whole sentence, wrapped, never cut.
-                      Text(eventLine(l10n, event, names, targets, currency, format: format)),
+                      Text(line),
                       Text(
                         switch (eventQuorumProgress(
                           l10n,
@@ -252,7 +262,7 @@ class _PendingDecisionsSectionState extends ConsumerState<PendingDecisionsSectio
                           ),
                       WaitingRequest(
                         event: event,
-                        line: eventLine(l10n, event, names, targets, currency),
+                        line: line,
                         decidedHere: true,
                       ),
                     ],
@@ -270,8 +280,15 @@ class _PendingDecisionsSectionState extends ConsumerState<PendingDecisionsSectio
                     onPressed: () => _openSource(context, opener, ws, event),
                     icon: const Icon(Icons.receipt_long_outlined),
                   ),
-                ..._answers(context, event, eventLine(l10n, event, names, targets, currency)),
+                ..._answers(context, event, line),
               ],
+              below: _declining != event.id
+                  ? null
+                  : DeclineReasonForm(
+                      busy: _sent.contains(event.id),
+                      onDecline: (reason) => _decide(event, line, accept: false, reason: reason),
+                      onCancel: () => setState(() => _declining = null),
+                    ),
             ),
           ),
         ),
@@ -283,14 +300,29 @@ class _PendingDecisionsSectionState extends ConsumerState<PendingDecisionsSectio
 /// One request and its buttons: at the end of the row where the row is wide enough, under the text on a phone, so the
 /// sentence keeps the whole width. The room of the row decides, not the window: the calendar shows it in a column.
 class _DecisionRow extends StatelessWidget {
-  const _DecisionRow({required this.text, required this.buttons});
+  const _DecisionRow({required this.text, required this.buttons, this.below});
 
   final Widget text;
   final List<Widget> buttons;
 
+  /// Stands under the text in place of the buttons, while the request is being declined.
+  final Widget? below;
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, box) => WindowClass.ofWidth(box.maxWidth) == WindowClass.compact
+    builder: (context, box) => below != null
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              text,
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.sm, right: AppSpacing.sm),
+                child: below,
+              ),
+            ],
+          )
+        : WindowClass.ofWidth(box.maxWidth) == WindowClass.compact
         ? Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,

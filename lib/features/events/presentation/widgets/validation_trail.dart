@@ -178,7 +178,16 @@ class _TrailEntry extends StatelessWidget {
           color: color,
         ),
         const SizedBox(width: AppSpacing.xs),
-        Flexible(child: Text(what, style: theme.textTheme.bodySmall)),
+        Flexible(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(what, style: theme.textTheme.bodySmall),
+              if (decision.reason case final reason?)
+                Text(l10n.tillDaySessionReason(reason), style: theme.textTheme.bodyMedium),
+            ],
+          ),
+        ),
       ],
     );
   }

@@ -1455,17 +1455,18 @@ Alguien le ha pedido que confirme algo, y usted quiere responder.
 
 1. Abra [Eventos](https://fdittgen-png.github.io/deskilo/#/events).
 2. Busque la solicitud bajo **Por decidir**.
-3. Toque **Aceptar**, o la cruz roja para **Rechazar**.
+3. Toque **Aceptar**. O toque la cruz roja, escriba un **Motivo (opcional)** y toque **Rechazar**.
 
 **Conviene saber**
 
+- **El motivo de un rechazo** se puede dar en cualquier tipo de solicitud, y puede quedar vacío. Quien lo pidió lo lee junto a su solicitud, igual que todas las demás personas que pueden ver esa solicitud.
 - Cuando un administrador hace algo por usted (reserva una plaza, registra su pago), queda pendiente hasta que usted lo confirme. Lo que hace usted por sí mismo nunca necesita su propia confirmación.
 - Nadie confirma su propia solicitud: espera a otra persona, o a la excepción de la regla. La única otra excepción: un propietario que es la única persona que puede decidir la decide ([reglas de validación](#reglas-de-validación-dominio-por-dominio)).
 - Su propia solicitud en espera dice qué se propuso y **A la espera de:** con los nombres. Si muestra **Retirar**, puede recuperarla mientras no esté decidida: nada cambia y ya no se pregunta a nadie. Una reserva o un gasto se recupera donde usted lo hizo; al cancelar una reserva se retira también su solicitud.
 - Si usted es el propietario y nadie más puede decidir, la solicitud ofrece **Decidirlo usted mismo**, y la lista de lo que le espera la muestra. La decisión queda registrada como tomada a solas. Una persona invitada que aún no se ha unido, un miembro en pausa y un miembro sin acceso no cuentan. En cuanto una segunda persona puede decidir, su próxima solicitud la espera.
 - En un lado de prueba que nunca fue real, el propietario decide su propia solicitud aunque otra persona pudiera hacerlo: véase [Para qué sirve un espacio de prueba](#para-qué-sirve-un-espacio-de-prueba).
 - Una reserva, un pago, un servicio o la eliminación de un registro de uso que usted introduce para una persona con cuenta espera a esa persona, también si está en pausa o se ha ido. La solicitud lo dice, y usted puede recuperarla.
-- Tras siete días sin respuesta, un acto que crea o modifica algo (un administrador que reserva por usted, por ejemplo) se confirma automáticamente; una eliminación o un cargo caduca en su lugar.
+- Tras siete días sin respuesta, un acto que crea o modifica algo (un administrador que reserva por usted, por ejemplo) se confirma automáticamente; una eliminación, un cargo o el tiempo de un miembro en un proyecto caduca en su lugar.
 - Una fila puede mostrar un avance como «1/2 validaciones» cuando la regla pide varias.
 
 **Véase también:** [Eventos y confirmaciones](#eventos-y-confirmaciones) · [Validaciones requeridas](#validaciones-requeridas)
@@ -8969,6 +8970,11 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 - **Quién hace qué.** En cuanto la empresa tiene varios miembros activos, un evento y un tiempo dicen quién lo hace. Un evento abierto que no hace nadie dice **nadie todavía**. En el formulario, el campo se llama **Quién lo hace**; con **Asignar** usted da un evento a otra persona.
 - **Hecho** guarda en un evento el día en que se hizo; **Reabrir** lo deshace.
 - En la pestaña **Equipo**, **Añadir al equipo** incorpora a un miembro o a un proveedor, con lo que hace. Un proveedor no recibe una cuenta por ello. Quien puede hacer pedidos abre un **Nuevo pedido de compra** desde la ficha de un proveedor del equipo; el proveedor y el proyecto ya están elegidos.
+- **La tarifa de un miembro.** Mientras **Tiempo de los miembros** esté activado, los miembros del equipo [registran su propio tiempo](#registrar-su-tiempo-en-un-proyecto). En la pestaña **Equipo**, **Fijar tarifa** dice a qué precio se factura una hora suya. Sin tarifa, un miembro no puede registrar tiempo; una tarifa nueva vale solo para el tiempo que se registre después.
+- **El tiempo que espera.** En la pestaña **Trabajo**, **A la espera de una decisión** muestra el tiempo de los miembros que nadie ha aceptado todavía o que se les devolvió. No cuenta en ningún total ni llega a ninguna factura. Mientras haya tiempo en espera, el proyecto no se puede cerrar: quien puede decidir lo acepta o lo rechaza en [Eventos](https://fdittgen-png.github.io/deskilo/#/events).
+
+<p><img src="images/user-invoicing-project-waiting.es.b2f8d7b70.jpg" width="280"></p>
+
 - Escriba un tiempo como lo dice: «2 d», «7,5 h», «1:30» o «90 min». Un día son ocho horas, y el campo muestra cómo lo leyó, por ejemplo «2 días = 16 h». Un número solo son horas.
 - Cuando el trabajo lo hace un autónomo, elija el proveedor y escriba el **Coste sin IVA / h** junto a su precio. Empieza con lo último que pidió ese proveedor en este proyecto o, si no, en otro.
 - **Elegir el trabajo de una factura.** Toque **Facturar tiempo y ventas** en la parte superior del resumen. Todo lo que está listo hasta hoy aparece marcado, 100 líneas como máximo; el trabajo de un día posterior está en **Previsto para más tarde**, sin marca, y un evento programado no se ofrece. Debajo figuran el **Total sin IVA** de lo marcado y la **Fecha de la prestación**, el último día marcado. **Crear borrador** abre el borrador; revíselo y emítalo como cualquier factura.
@@ -8988,6 +8994,31 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 - **Cuando otra persona ha cambiado el proyecto entretanto.** Los cambios en campos distintos se conservan ambos. Si los dos cambiaron el mismo campo, el formulario lo nombra y no guarda nada. Toque otra vez **Guardar** para que valga lo que escribió, o **Volver a cargar el proyecto** para ver cómo está ahora; lo que escribió se pierde entonces.
 
 **Véase también:** [Emitir una factura](#emitir-una-factura)
+
+<!-- anchor: user.invoicing.project-time -->
+### Registrar su tiempo en un proyecto
+
+**Público:** Miembro · Administrador/a · Propietario
+
+Ha trabajado en un proyecto y sus horas deben contar para él. Las registra usted mismo y ve si se aceptaron. La página no le muestra ninguna tarifa ni ningún cliente.
+
+<p><img src="images/user-invoicing-project-time.es.b2f8d7b70.jpg" width="280"></p>
+
+**Pasos**
+
+1. Abra [Tiempo](https://fdittgen-png.github.io/deskilo/#/time) en el menú y toque **Registrar tiempo**.
+2. Elija el **Proyecto**. Si solo está en un equipo, ya está elegido.
+3. Indique el **Día** y la **Duración**, por ejemplo «2 h» o «1:30». **Hora de inicio (opcional)** guarda la hora a la que empezó.
+4. Diga en **¿Qué ha hecho?** cuál fue el trabajo y toque **Guardar**.
+
+**Conviene saber**
+
+- **Quién puede registrar.** **Tiempo** está en el menú mientras **Tiempo de los miembros** esté activado en [Funciones](https://fdittgen-png.github.io/deskilo/#/features), para quien tiene el derecho **Anotar el propio tiempo en proyectos**. El formulario ofrece los proyectos abiertos cuyo equipo le nombra. Si dice que falta su tarifa, pregunte a quien lleva el proyecto.
+- **Lo que el formulario rechaza.** Un día que aún no ha llegado, un día fuera de las fechas del proyecto y más de 24 horas en una entrada. Lo dice en el campo, antes de enviar nada.
+- **Hasta que se acepta.** En **Mi tiempo** dice **A la espera de una decisión**; **Retirar** se lo devuelve. Un tiempo rechazado, o que nadie responde en siete días, también vuelve a usted: dice **Aún no cuenta: corríjalo o quítelo**, con el motivo si se dio alguno. Toque **Corregir y volver a enviar** o **Quitar**: hasta entonces no cuenta.
+- **Aceptado**, el tiempo cuenta para el proyecto y usted ya no puede cambiarlo. Si su negocio no pide ninguna decisión, su tiempo queda aceptado en cuanto lo guarda.
+
+**Véase también:** [Aceptar o rechazar una solicitud](#aceptar-o-rechazar-una-solicitud) · [Llevar un proyecto de cliente](#llevar-un-proyecto-de-cliente)
 
 <!-- anchor: user.invoicing.project-schedule -->
 ### Planificar un proyecto

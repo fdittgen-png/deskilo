@@ -361,7 +361,7 @@ class _ExcelExport {
 
 /// One decision on an event, as the Decisions tab writes it.
 typedef ExportedDecision =
-    ({String? memberId, bool accept, bool bySystem, DateTime at});
+    ({String? memberId, bool accept, bool bySystem, DateTime at, String? reason});
 
 // #2860 — the sheets the first workbook (#395) left out: every office,
 // every ledger row, every event with its decisions, every invoice line.
@@ -467,12 +467,12 @@ List<XlsxSheet> buildWorkspaceExcelDetailSheets(WorkspaceExportDetails d) {
     ]),
     XlsxSheet(name: 'Decisions', rows: [
       ['event_id', 'event_type', 'decided_by', 'decision', 'by_system',
-          'decided_at'],
+          'decided_at', 'reason'],
       for (final e in d.events)
         for (final x in d.decisions[e.id] ?? const <ExportedDecision>[])
           [
             e.id, e.type.dbName, name(x.memberId),
-            if (x.accept) 'accepted' else 'declined', x.bySystem, _at(x.at),
+            if (x.accept) 'accepted' else 'declined', x.bySystem, _at(x.at), x.reason,
           ],
     ]),
     XlsxSheet(name: 'Invoice lines', totals: 'total', rows: [
