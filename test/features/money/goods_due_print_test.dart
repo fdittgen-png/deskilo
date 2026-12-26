@@ -3,12 +3,23 @@
 // What the paper of a French seller says about the day its tax falls due: the
 // preview says what the issued invoice will say, for goods, for services and
 // for both on one invoice.
-import 'package:deskilo/core/vat/tax_reference_active.dart';
-import 'package:deskilo/features/money/domain/report_data.dart';
-import 'package:deskilo/features/workspace/domain/workspace.dart';
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
-import 'package:flutter_test/flutter_test.dart';
+import 'dart:typed_data';
 
+import 'package:deskilo/core/vat/tax_reference_active.dart';
+import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
+import 'package:deskilo/features/money/domain/report_data.dart';
+import 'package:deskilo/features/money/domain/report_letter_layouts.dart';
+import 'package:deskilo/features/money/presentation/invoice_documents.dart';
+import 'package:deskilo/features/money/presentation/report_defaults.dart';
+import 'package:deskilo/features/workspace/domain/workspace.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+
+import '../../helpers/pdf_text.dart';
+import '../../helpers/real_async.dart';
 import 'goods_due_fixture.dart';
 
 const _services = 'TVA sur les prestations de services acquittée sur les encaissements.';
@@ -50,7 +61,58 @@ Map<String, Object?> _data(Invoice invoice, {Workspace? business}) => invoiceRep
 /// The sentence about the day of the tax.
 Object? _sentence(Invoice invoice, {Workspace? business}) => _data(invoice, business: business)['vat_exigibility_mention'];
 
+/// The text of the PDF the app builds of [invoice] with [template], its line breaks taken out.
+Future<String> _print(WidgetTester tester, Invoice invoice, InvoicePdfTemplate template) async {
+  Uint8List? bytes;
+  final business = _business().copyWith(featureFlags: {
+    'invoicePdfTemplate': true, 'reportDesigner': true, 'invoicing': true,
+    'reportLayouts': template.layouts.isNotEmpty, 'letterStandard': false,
+  });
+  await tester.pumpWidget(MaterialApp(
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    home: Builder(
+      builder: (context) => TextButton(
+        key: const ValueKey('go'),
+        onPressed: () async {
+          final options = InvoicePdfFileOptions(
+            reference: ActiveTaxReference.current, workspace: business, template: template,
+          );
+          final pdf = await buildInvoicePdfFile(context, invoice, options);
+          bytes = Uint8List.fromList(pdf.bytes);
+        },
+        child: const Text('go'),
+      ),
+    ),
+  ));
+  await tester.runAsync(() async {
+    await tester.tap(find.byKey(const ValueKey('go')));
+    await untilReal(() => bytes != null, what: 'the invoice PDF build');
+  });
+  return pdfPageLines(bytes!).join(' ').replaceAll(RegExp(r'\s+'), ' ');
+}
+
 void main() {
+  setUpAll(initializeDateFormatting);
+
+  group('the printed invoice', () {
+    final designs = {
+      'the shipped bands': defaultInvoiceTemplate(lookupAppLocalizations(const Locale('fr'))),
+      'the letter': InvoicePdfTemplate(layouts: {'invoice': defaultLetterLayoutXml('invoice', const LetterStrings())}),
+    };
+    const said = {'goods': null, 'services': _everything, 'both': _services};
+    for (final MapEntry(key: design, value: template) in designs.entries) {
+      for (final MapEntry(key: kind, value: lines) in _kinds.entries) {
+        testWidgets('$kind on $design', (tester) async {
+          final text = await _print(tester, _issued(lines), template);
+          expect(text, contains('F-1'));
+          final sentence = said[kind];
+          sentence == null ? expect(text, isNot(contains('encaissements'))) : expect(text, contains(sentence));
+        });
+      }
+    }
+  });
+
   group('the preview says what the issued invoice says', () {
     const said = {'goods': '', 'services': _everything, 'both': _services};
     for (final MapEntry(key: kind, value: lines) in _kinds.entries) {
