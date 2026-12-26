@@ -15,6 +15,7 @@ import 'address_window.dart';
 import 'credit_transfer_code_pdf.dart';
 import 'invoice_pdf.dart';
 import 'invoice_pdf_body.dart';
+import 'invoice_pdf_mentions.dart';
 import 'invoice_pdf_style.dart';
 import 'invoice_report.dart';
 import 'invoice_sales_tax.dart';
@@ -33,6 +34,7 @@ class InvoiceSheet {
     required this.dateLabel,
     required this.periodLabel,
     this.watermarkOverride,
+    this.mentions = const [],
     // #869 — only the sheet that goes in the envelope carries the
     // address window; an annex is documentation behind it.
     this.primary = false,
@@ -48,6 +50,7 @@ class InvoiceSheet {
         dateLabel = request.dateLabel,
         periodLabel = request.periodLabel,
         watermarkOverride = null,
+        mentions = request.mentions,
         primary = true;
 
   final InvoicePdfRequest request;
@@ -59,6 +62,9 @@ class InvoiceSheet {
   final String dateLabel;
   final String periodLabel;
   final String? watermarkOverride;
+
+  /// The lines required by law this sheet prints when no [report] does.
+  final List<String> mentions;
   final bool primary;
 
   InvoicePdfStrings get strings => request.strings;
@@ -370,6 +376,7 @@ class InvoiceSheet {
               _sections.positions(),
               pw.SizedBox(height: 10),
               if (code == null) _sections.totals() else besidePaymentCode([_sections.totals()], code),
+              ...sheetMentions(mentions),
             ]
           : bodyWithPaymentCode(report.body, code, images: reportImages)),
       ...legalAfter,
