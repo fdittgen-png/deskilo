@@ -66030,6 +66030,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'This file is not a table. Save your table as an Excel workbook (.xlsx) or as CSV and choose that file.';
 
   @override
+  String takeOnNotForSale(int count, String shown, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$shown lines have no price: they come in as not for sale ($names).',
+      one: '$shown line has no price: it comes in as not for sale ($names).',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get takeOnNotReached =>
       'The connection was lost. Try again: it goes on where it stopped, and nothing is added twice.';
 

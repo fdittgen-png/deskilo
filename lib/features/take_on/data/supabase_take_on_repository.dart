@@ -174,7 +174,14 @@ class SupabaseTakeOnRepository implements TakeOnRepository {
     toWrite: answer.integer('to_write'),
     written: answer.integer('written'),
     replayed: answer.isTrue('replayed'),
+    notForSale: _notForSale(answer),
   );
+
+  /// The lines without a price in [answer]; none for another kind of file and from an older server.
+  static TakeOnNotForSale _notForSale(JsonReader answer) {
+    final said = answer.objectOrAbsent('not_for_sale');
+    return (count: said.intOrAbsent('count') ?? 0, names: [for (final name in said.listOrAbsent('names')) '$name']);
+  }
 
   /// Runs [work]; whatever it meets is logged once and thrown as its typed failure. A refusal and a lost connection
   /// are answers and only warned of.

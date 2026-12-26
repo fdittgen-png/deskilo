@@ -66617,6 +66617,19 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo file non è una tabella. Salvi la Sua tabella come cartella di Excel (.xlsx) o come CSV e scelga quel file.';
 
   @override
+  String takeOnNotForSale(int count, String shown, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$shown righe non hanno un prezzo: gli articoli vengono importati come non in vendita ($names).',
+      one:
+          '$shown riga non ha un prezzo: l’articolo viene importato come non in vendita ($names).',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get takeOnNotReached =>
       'La connessione si è interrotta. Riprovi: si riprende da dove si era fermato e nulla viene importato due volte.';
 

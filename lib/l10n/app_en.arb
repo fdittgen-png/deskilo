@@ -86367,6 +86367,21 @@
   "@takeOnNoTable": {
     "description": "a chosen file is a picture, a PDF, a web page or a document"
   },
+  "takeOnNotForSale": "{count, plural, one{{shown} line has no price: it comes in as not for sale ({names}).} other{{shown} lines have no price: they come in as not for sale ({names}).}}",
+  "@takeOnNotForSale": {
+    "description": "The check before a file of items is added: accepted lines without a price; names holds up to three of them, with an ellipsis when there are more",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "takeOnNotReached": "The connection was lost. Try again: it goes on where it stopped, and nothing is added twice.",
   "@takeOnNotReached": {
     "description": "the server was not reached or its answer was lost while a file was handed over, checked or added"

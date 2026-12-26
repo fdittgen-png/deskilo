@@ -66863,6 +66863,19 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce fichier n’est pas un tableau. Enregistrez votre tableau en classeur Excel (.xlsx) ou en CSV et choisissez ce fichier.';
 
   @override
+  String takeOnNotForSale(int count, String shown, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$shown lignes n’ont pas de prix : les articles sont importés comme non vendus ($names).',
+      one:
+          '$shown ligne n’a pas de prix : l’article est importé comme non vendu ($names).',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get takeOnNotReached =>
       'La connexion a été perdue. Réessayez : tout reprend là où cela s’est arrêté, et rien n’est importé deux fois.';
 

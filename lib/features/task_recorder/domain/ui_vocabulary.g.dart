@@ -6979,6 +6979,7 @@ const Set<String> uiKeys = {
   'take-on-lines-more',
   'take-on-lines-retry',
   'take-on-more',
+  'take-on-not-for-sale',
   'take-on-page',
   'take-on-save-numbers',
   'take-on-save-refused',

@@ -34869,6 +34869,7 @@
   "takeOnNoLines": "Sotto i titoli delle colonne non c’è nessuna riga. Scriva una riga per ogni scheda, salvi il file e lo scelga di nuovo.",
   "takeOnNoLinesSheets": "Il primo foglio non ha righe sotto i titoli, e viene letto solo il primo. Sposti il foglio giusto all’inizio, salvi il file e lo scelga di nuovo. Questi fogli contengono dati:",
   "takeOnNoTable": "Questo file non è una tabella. Salvi la Sua tabella come cartella di Excel (.xlsx) o come CSV e scelga quel file.",
+  "takeOnNotForSale": "{count, plural, one{{shown} riga non ha un prezzo: l’articolo viene importato come non in vendita ({names}).} other{{shown} righe non hanno un prezzo: gli articoli vengono importati come non in vendita ({names}).}}",
   "takeOnNotReached": "La connessione si è interrotta. Riprovi: si riprende da dove si era fermato e nulla viene importato due volte.",
   "takeOnNotYet": "Non è stato ancora importato nulla.",
   "takeOnNotYetAfter": "{parts}. Non è stato ancora importato nulla.",

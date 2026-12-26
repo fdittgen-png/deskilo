@@ -150,6 +150,21 @@
       }
     }
   },
+  "takeOnNotForSale": "{count, plural, one{{shown} line has no price: it comes in as not for sale ({names}).} other{{shown} lines have no price: they come in as not for sale ({names}).}}",
+  "@takeOnNotForSale": {
+    "description": "The check before a file of items is added: accepted lines without a price; names holds up to three of them, with an ellipsis when there are more",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "takeOnNotYet": "Nothing has been written yet.",
   "@takeOnNotYet": {
     "description": "a file is checked and nothing is written"

@@ -101232,6 +101232,12 @@ abstract class AppLocalizations {
   /// **'This file is not a table. Save your table as an Excel workbook (.xlsx) or as CSV and choose that file.'**
   String get takeOnNoTable;
 
+  /// The check before a file of items is added: accepted lines without a price; names holds up to three of them, with an ellipsis when there are more
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{shown} line has no price: it comes in as not for sale ({names}).} other{{shown} lines have no price: they come in as not for sale ({names}).}}'**
+  String takeOnNotForSale(int count, String shown, String names);
+
   /// the server was not reached or its answer was lost while a file was handed over, checked or added
   ///
   /// In en, this message translates to:

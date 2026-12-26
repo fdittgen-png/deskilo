@@ -66732,6 +66732,19 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Datei ist keine Tabelle. Speichern Sie Ihre Tabelle als Excel-Datei (.xlsx) oder als CSV und wählen Sie diese Datei.';
 
   @override
+  String takeOnNotForSale(int count, String shown, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$shown Zeilen haben keinen Preis: Die Artikel werden als nicht verkäuflich übernommen ($names).',
+      one:
+          '$shown Zeile hat keinen Preis: Der Artikel wird als nicht verkäuflich übernommen ($names).',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get takeOnNotReached =>
       'Die Verbindung ist abgebrochen. Versuchen Sie es noch einmal: Es geht dort weiter, wo es aufgehört hat, und nichts wird doppelt übernommen.';
 

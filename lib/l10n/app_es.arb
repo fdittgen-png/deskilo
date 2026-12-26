@@ -34869,6 +34869,7 @@
   "takeOnNoLines": "No hay ninguna línea debajo de los títulos de las columnas. Escriba una línea por ficha, guarde el archivo y elíjalo de nuevo.",
   "takeOnNoLinesSheets": "La primera hoja no tiene ninguna línea debajo de los títulos, y solo se lee la primera. Ponga la hoja correcta en primer lugar, guarde el archivo y elíjalo de nuevo. Estas hojas contienen datos:",
   "takeOnNoTable": "Este archivo no es una tabla. Guarde su tabla como libro de Excel (.xlsx) o como CSV y elija ese archivo.",
+  "takeOnNotForSale": "{count, plural, one{{shown} línea no tiene precio: el artículo se importa como no destinado a la venta ({names}).} other{{shown} líneas no tienen precio: los artículos se importan como no destinados a la venta ({names}).}}",
   "takeOnNotReached": "Se perdió la conexión. Inténtelo de nuevo: continúa donde se detuvo y nada se importa dos veces.",
   "takeOnNotYet": "Todavía no se ha importado nada.",
   "takeOnNotYetAfter": "{parts}. Todavía no se ha importado nada.",
