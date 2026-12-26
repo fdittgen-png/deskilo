@@ -65,7 +65,19 @@
       }
     }
   },
-  "overviewAttentionAll": "{count, plural, one{All ({count})} other{All ({count})}}",
+  "overviewAttentionShown": "Showing {shown, plural, one{{shown}} other{{shown}}} of {count, plural, one{{count} task} other{{count} tasks}}",
+  "@overviewAttentionShown": {
+    "description": "Overview, above the first lines of what needs the person, while some are left out: how many tasks are shown of how many",
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overviewAttentionAll": "{count, plural, one{View the list} other{View all {count}}}",
   "@overviewAttentionAll": {
     "description": "Overview, under the first lines of what needs the person: the button that opens the whole list, with its number of lines",
     "placeholders": {

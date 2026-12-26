@@ -8344,6 +8344,7 @@ Map<String, _Getter> _part12() => {
   'overviewClassPlacesTitle': (l) => l.overviewClassPlacesTitle,
   'overviewCurrentState': (l) => l.overviewCurrentState,
   'overviewOverdueTitle': (l) => l.overviewOverdueTitle,
+  'overviewTodayOngoing': (l) => l.overviewTodayOngoing,
   'passesEndingEmpty': (l) => l.passesEndingEmpty,
   'payOnlineDiagHint': (l) => l.payOnlineDiagHint,
   'paymentMatchTitle': (l) => l.paymentMatchTitle,

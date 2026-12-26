@@ -4,13 +4,13 @@
             "enums": 0,
             "views": 0,
             "tables": 479,
-            "columns": 7754,
+            "columns": 7755,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1337
+            "foreignKeys": 1338
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "4e984eeff41f428edfed2a4d51e2af14bab6f5da3c52abfcc3fa0d914c19b79c",
+        "checksum": "201eff3fe5c7ac3f5388a5654237252e1f796b6b7da8f50d00e90ddb9393ee42",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1417,
+        "schemaMarker": 1420,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -75806,6 +75806,13 @@
                     "comment": "The request of the last time the entry was sent for a decision.",
                     "notNull": false,
                     "position": 30
+                },
+                {
+                    "name": "reservation",
+                    "type": "uuid",
+                    "comment": "The booking of a place this event was made of, or the time made of that event; the booking lives on without it.",
+                    "notNull": false,
+                    "position": 31
                 }
             ],
             "indexes": [
@@ -75843,6 +75850,13 @@
                     "unique": true,
                     "primary": true,
                     "definition": "CREATE UNIQUE INDEX project_entries_pkey ON public.project_entries USING btree (id)"
+                },
+                {
+                    "name": "project_entries_reservation_once",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX project_entries_reservation_once ON public.project_entries USING btree (reservation, project) WHERE (reservation IS NOT NULL)"
                 }
             ],
             "constraints": [
@@ -76156,6 +76170,41 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((quantity > (0)::numeric) AND (quantity < ('1000000000000'::bigint)::numeric) AND (scale(trim_scale(quantity)) <= 6)))"
+                },
+                {
+                    "name": "project_entries_reservation",
+                    "type": "check",
+                    "columns": [
+                        "reservation",
+                        "kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((reservation IS NULL) OR (kind = ANY (ARRAY['Event'::text, 'Time'::text]))))"
+                },
+                {
+                    "name": "project_entries_reservation_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "reservation"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (reservation) REFERENCES reservations(id) ON DELETE SET NULL",
+                    "references": {
+                        "table": "reservations",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
                 },
                 {
                     "name": "project_entries_review",

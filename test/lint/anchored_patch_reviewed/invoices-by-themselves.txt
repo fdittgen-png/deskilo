@@ -1,0 +1,8 @@
+# writes sweep_billing_invoices anew and restates sweep_expense_schedules from its snapshot (supabase/schema/functions,
+# pg_get_functiondef of the replayed schema), which carries the patches of both. The run of invoices is now one function per
+# business (billing_business_run) that keeps every rule of the patched body: the changes due first, the order of the ids, no
+# kiosk, the business's own day, a member back from a pause on the first, the use of the month that is over, zero only for an
+# active member. The planned expenses run in the order of the businesses, each schedule on its own. pgTAP 918, 425, 682, 954
+# and 1365 run them.
+sweep_billing_invoices@1430
+sweep_expense_schedules@1430
