@@ -166,14 +166,14 @@ class ProjectEntryCard extends ConsumerWidget {
       ProjectEntryState.ready => [
         TextButton(
           key: ValueKey('project-entry-not-billable-${entry.id}'),
-          onPressed: () => set(entry, false),
+          onPressed: () => set(entry, billable: false),
           child: Text(l10n.projectsNotBillable),
         ),
       ],
       ProjectEntryState.notBillable => [
         TextButton(
           key: ValueKey('project-entry-billable-${entry.id}'),
-          onPressed: () => set(entry, true),
+          onPressed: () => set(entry, billable: true),
           child: Text(l10n.projectsBillable),
         ),
       ],
