@@ -12,6 +12,7 @@ import 'package:deskilo/features/money/providers/charge_code_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart' show vatRatesProvider;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../ux/experience_guards.dart' show loadRealFonts, writeSheet;
 import 'support/document_page.dart' show documentRates;
@@ -31,6 +32,8 @@ StandaloneLine _part(String label, String price, {required String group, require
 
 void main() {
   setUpAll(loadRealFonts);
+  // the first page keeps which columns it shows on the device
+  setUp(() => SharedPreferences.setMockInitialValues({}));
 
   final lines = [
     const StandaloneLine(description: 'Mug', quantity: '2', unitCode: 'piece', unitLabel: 'pc', unEceCode: 'C62', unitPrice: '8'),

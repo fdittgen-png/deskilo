@@ -9,11 +9,14 @@ import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/domain/document_charge.dart';
+import 'package:deskilo/features/money/domain/order_report.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
@@ -24,7 +27,7 @@ const _lumi = 'demo-customer-lumi';
 const _space = demoFirstSpaceId;
 
 /// Goods to deliver, [quantity] at 10.00 each.
-StandaloneLine _mugs({String quantity = '2'}) => StandaloneLine(
+StandaloneLine _mugs({String quantity = '2', String? itemId}) => StandaloneLine(
   description: 'Mug',
   quantity: quantity,
   unitCode: 'piece',
@@ -32,6 +35,7 @@ StandaloneLine _mugs({String quantity = '2'}) => StandaloneLine(
   unEceCode: 'C62',
   unitPrice: '10',
   supply: 'goods',
+  itemId: itemId,
 );
 
 /// Packing somebody typed.
@@ -164,6 +168,43 @@ void main() {
       throwsA(isA<QuoteRefusal>().having((r) => r.missing, 'missing', ['line_2_charge:customer'])),
     );
     expect((await quotes.quotes(_space)).length, before + 1);
+  });
+
+  test('confirmed, printed and invoiced the charge is the line it is, and nothing is left to deliver of it', () async {
+    await open();
+    // an order is confirmed only with goods the stock knows
+    final draft = await save([_mugs(itemId: 'demo-item-mugs')]);
+    final order = await last();
+    final orders = container.read(customerOrderRepositoryProvider);
+    await orders.confirm(_space, order.id, revision: draft.revision, version: draft.draftVersion);
+    final confirmed = await orders.orderById(_space, order.id);
+    // 20.00 of mugs and 15.00 of freight, at 20 %
+    expect(confirmed.current!.lines.map((l) => l.description), ['Mug', 'Freight']);
+    expect(confirmed.current!.totals!.totalCents, 4200);
+    expect([for (final line in confirmed.delivery!.lines) line.lineId], [draft.lines.first.lineId]);
+    final printed = orderReportData(
+      confirmed,
+      confirmed.current!,
+      customer: (name: 'Atelier Lumi', address: ''),
+      format: (
+        money: (minor) => (minor / 100).toStringAsFixed(2),
+        date: isoDay,
+        quantity: (text) => text,
+        price: (text) => text,
+        percent: (p) => '$p',
+        unitQuantity: (_, _) => null,
+      ),
+      head: (kind: 'Order confirmation', issuedBy: 'Atelier du Marché'),
+    );
+    expect('${(printed['lines']! as List).last}', allOf(contains('Freight'), contains('15.00')));
+    expect((printed['net_total'], printed['total']), ('35.00', '42.00'));
+    final day = confirmed.current!.orderedOn;
+    final prepared = await orders.prepareInvoice(_space, order.id, serviceDate: day, dueOn: day);
+    expect(prepared.missing, isEmpty);
+    final issued = await orders.invoice(_space, order.id, draftRevision: prepared.draftRevision, requestId: 'charged');
+    final invoice = (await container.read(invoiceQueriesProvider).fetchInvoices(_space)).singleWhere((i) => i.id == issued.invoiceId);
+    expect(invoice.lines.map((l) => l.label), ['Mug', 'Freight']);
+    expect(invoice.totalCents, 4200);
   });
 
   test('one order of the Demo shows its freight', () async {

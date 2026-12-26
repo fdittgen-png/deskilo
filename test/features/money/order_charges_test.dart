@@ -12,11 +12,14 @@ import 'package:deskilo/features/money/domain/sales_policy.dart';
 import 'package:deskilo/features/money/domain/standalone_line.dart';
 import 'package:deskilo/features/money/presentation/standalone/document_charges.dart';
 import 'package:deskilo/features/money/providers/charge_code_providers.dart';
+import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart' show vatRatesProvider;
 import 'package:deskilo/features/money/providers/sales_policy_providers.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import 'support/document_page.dart' show documentRates;
 import 'unfinished_draft_bench.dart';
@@ -230,6 +233,19 @@ void main() {
       expect(find.byKey(const ValueKey('order-charge-asked-FREIGHT')), findsOneWidget);
       await tapDraft(tester, 'order-save-draft');
       expect(await declined(), isEmpty);
+    });
+
+    testWidgets('on the page of the confirmed order the charge is one of its lines', (tester) async {
+      final bench = await open(tester, charges: [_line('c1', '10', no: '20')]);
+      final draft = (await bench.orders.orderById(bench.workspaceId, 'order-1')).draft!;
+      await bench.orders.confirm(bench.workspaceId, 'order-1', revision: draft.revision, version: draft.draftVersion);
+      final page = tester.element(find.byType(Scaffold).first);
+      ProviderScope.containerOf(page).invalidate(customerOrderProvider);
+      GoRouter.of(page).go(Routes.moneyOrder('order-1'));
+      await settleDraft(tester);
+      expect(find.descendant(of: find.byKey(const ValueKey('order-line-1')), matching: find.textContaining('Freight')), findsOneWidget);
+      expect(find.textContaining('10.00'), findsWidgets);
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('stopped by the customer it says so and offers nothing', (tester) async {
