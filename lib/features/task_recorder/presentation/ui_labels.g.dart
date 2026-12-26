@@ -10365,6 +10365,7 @@ Map<String, _Getter> _part15() => {
   'stockReasonGroupItemUnknown': (l) => l.stockReasonGroupItemUnknown,
   'stockReasonGroupUnknownReference': (l) => l.stockReasonGroupUnknownReference,
   'stockReasonLocationDefault': (l) => l.stockReasonLocationDefault,
+  'stockReasonNeedsPreferred': (l) => l.stockReasonNeedsPreferred,
   'stockReasonQuantityInvalid': (l) => l.stockReasonQuantityInvalid,
   'stockReasonReceiptUnknown': (l) => l.stockReasonReceiptUnknown,
   'stockReorderCreateDraft': (l) => l.stockReorderCreateDraft,
