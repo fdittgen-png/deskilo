@@ -80,13 +80,14 @@ class ProjectEntryActions {
     required this.reopen,
     required this.assign,
     this.order,
+    this.setBillable,
   });
 
-  /// Turns a scheduled event into billable time.
-  final ValueChanged<ProjectEntry> logTime;
+  /// Turns a scheduled event into billable time; null on a closed project, which takes no new work.
+  final ValueChanged<ProjectEntry>? logTime;
 
-  /// Makes the entry's draft documents.
-  final ValueChanged<ProjectEntry> bill;
+  /// Makes the entry's draft documents; null on a closed project, which takes no invoice and no bill.
+  final ValueChanged<ProjectEntry>? bill;
 
   /// Removes the entry, after asking.
   final ValueChanged<ProjectEntry> remove;
@@ -105,4 +106,7 @@ class ProjectEntryActions {
 
   /// Opens a new purchase order to the supplier on the team; null for a person who may not order.
   final ValueChanged<ProjectEntry>? order;
+
+  /// Says whether anybody is billed for a time or a sale; null on a closed project, which takes no change.
+  final void Function(ProjectEntry entry, {required bool billable})? setBillable;
 }

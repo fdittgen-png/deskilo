@@ -20436,6 +20436,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get featureCustomRolesTitle => 'Rôles définis par cet espace';
 
   @override
+  String get featureCustomerItemCodesDesc =>
+      'Les codes propres à un client trouvent vos articles dans un devis ou une commande, et figurent sur ce que le client reçoit. Vos propres codes et étiquettes passent d’abord. Les articles doivent être tenus en stock.';
+
+  @override
+  String get featureCustomerItemCodesTitle => 'Codes des clients';
+
+  @override
   String get featureCustomerQuotesDesc =>
       'Proposez un prix à un client facturé avant de le facturer : les lignes, la durée de validité de l\'offre et la réponse que vous enregistrez. Un devis accepté devient la première facture de ce client, une seule fois. Rien n\'est facturé avant que vous le convertissiez. À activer, sous la facturation.';
 
@@ -37481,6 +37488,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get orderPaymentVoid => 'Facture annulée';
 
   @override
+  String get orderProjectClosed =>
+      'Ce projet est clôturé. La commande le conserve.';
+
+  @override
   String orderProjectLine(String title) {
     return 'Projet : $title';
   }
@@ -42177,6 +42188,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get projectsBillable => 'Facturable';
+
+  @override
   String get projectsBudget => 'Budget';
 
   @override
@@ -42199,6 +42213,93 @@ class AppLocalizationsFr extends AppLocalizations {
       'Votre modification n’est pas enregistrée. Vérifiez les dates et les prix, puis réessayez.';
 
   @override
+  String get projectsChoiceAll => 'Tout ce qui est prêt';
+
+  @override
+  String projectsChoiceBill(String supplier, String amount) {
+    return '1 facture de $supplier, $amount hors TVA, sera préparée';
+  }
+
+  @override
+  String projectsChoiceBillWithVat(String supplier, String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count coûts comprennent la TVA',
+      one: '$count coût comprend la TVA',
+    );
+    return '1 facture de $supplier, $amount, sera préparée. $_temp0.';
+  }
+
+  @override
+  String projectsChoiceFull(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes',
+      one: '$count ligne',
+    );
+    return 'Une facture compte au plus $_temp0. Décochez d’abord une ligne.';
+  }
+
+  @override
+  String projectsChoiceInvoiced(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count éléments sont déjà facturés',
+      one: '$count élément est déjà facturé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectsChoiceNotReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count éléments ne peuvent plus être facturés et ne sont plus cochés.',
+      one: '$count élément ne peut plus être facturé et n’est plus coché.',
+    );
+    return '$_temp0 Vérifiez les lignes.';
+  }
+
+  @override
+  String get projectsChoiceNothing => 'Cochez au moins une ligne.';
+
+  @override
+  String projectsChoiceOnDraft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Entre-temps, quelqu’un a mis $count éléments sur un brouillon.',
+      one: 'Entre-temps, quelqu’un a mis $count élément sur un brouillon.',
+    );
+    return '$_temp0 Rien n’a été créé. Vérifiez les lignes, puis créez le brouillon.';
+  }
+
+  @override
+  String projectsChoiceOrder(String number) {
+    return 'La commande $number de ce projet est déjà facturée. Ne facturez pas deux fois le même travail.';
+  }
+
+  @override
+  String get projectsChoiceOrdersUnread =>
+      'Les commandes de ce projet n’ont pas pu être chargées. L’une d’elles est peut-être déjà facturée.';
+
+  @override
+  String projectsChoiceRates(String day) {
+    return 'Un autre taux de TVA s’applique à partir du $day. Faites deux factures : une pour le travail avant ce jour, une pour le travail à partir de ce jour.';
+  }
+
+  @override
+  String get projectsChoiceRest => 'Pas sur cette facture';
+
+  @override
+  String get projectsChoiceServedLater => 'Ce jour est après aujourd’hui.';
+
+  @override
   String get projectsChooseCategory => 'Choisissez une catégorie';
 
   @override
@@ -42215,6 +42316,25 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projectsChooseSupplier => 'Sélectionnez un fournisseur';
+
+  @override
+  String get projectsClose => 'Clôturer le projet';
+
+  @override
+  String get projectsCloseBody =>
+      'Plus aucune entrée ne pourra être ajoutée et plus rien ne pourra être facturé. Tout reste lisible, et vous pouvez rouvrir le projet à tout moment.';
+
+  @override
+  String get projectsCloseTitle => 'Clôturer ce projet ?';
+
+  @override
+  String get projectsClosedNow =>
+      'Ce projet est clôturé. Il n’accepte ni nouveau travail ni facture tant qu’il n’est pas rouvert.';
+
+  @override
+  String projectsClosedOn(String day) {
+    return 'Clôturé le $day';
+  }
 
   @override
   String get projectsColPeriod => 'Période';
@@ -42496,6 +42616,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectsNobodyYet => 'encore personne';
 
   @override
+  String get projectsNotBillable => 'Non facturable';
+
+  @override
   String projectsOfPlanned(String planned) {
     return 'sur $planned prévues';
   }
@@ -42519,7 +42642,30 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String projectsOpenWork(int ready, int inReview) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ready,
+      locale: localeName,
+      other: '$ready entrées sont encore à facturer. ',
+      one: '1 entrée est encore à facturer. ',
+      zero: '',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      inReview,
+      locale: localeName,
+      other:
+          '$inReview entrées sont sur un brouillon ou en cours de vérification. ',
+      one: '1 entrée est sur un brouillon ou en cours de vérification. ',
+      zero: '',
+    );
+    return '$_temp0${_temp1}Facturez ce travail ou marquez-le comme non facturable, puis clôturez le projet.';
+  }
+
+  @override
   String get projectsOwnWork => 'Travail personnel';
+
+  @override
+  String get projectsPerUnit => 'Le prix et le coût valent pour une unité.';
 
   @override
   String projectsPeriod(String starts, String ends) {
@@ -42590,6 +42736,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String projectsStartsOn(String day) {
     return 'Commence le $day';
   }
+
+  @override
+  String get projectsStaysOpen => 'Le projet reste ouvert';
 
   @override
   String get projectsSuppliersLoading => 'Chargement des fournisseurs…';
@@ -50986,6 +51135,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomRoles => 'droits, autorisations';
+
+  @override
+  String get searchWordsFunctionCustomerItemCodes =>
+      'référence client, numéro d’article du client, code-barres du client, correspondance';
 
   @override
   String get searchWordsFunctionCustomerQuotes => 'estimation, proposition';

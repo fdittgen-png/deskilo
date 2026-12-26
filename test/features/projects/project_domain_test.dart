@@ -93,7 +93,7 @@ void main() {
       expect(book.projects.single.budget, projectAmount(1000));
       final time = book.entries.single;
       expect(time.kind, ProjectKind.time);
-      expect(time.billable, isTrue);
+      expect(time.draftable, isTrue);
       expect(book.timedBetween(DateTime.utc(2026, 12, 12), DateTime.utc(2026, 12, 13)), [time]);
       expect(book.timedBetween(DateTime.utc(2026, 12, 12, 10), DateTime.utc(2026, 12, 13)), isEmpty, reason: 'half-open range');
 
@@ -101,7 +101,7 @@ void main() {
       final entries = (await ProjectRepository(door.call).book(ws)).entries;
       final x = entries.last;
       expect((x.kind, x.kindName, x.label), (ProjectKind.unknown, 'Mystery', 'Design'));
-      expect([x.billable, x.loggable, x.removable, x.timed], everyElement(isFalse));
+      expect([x.draftable, x.loggable, x.removable, x.timed], everyElement(isFalse));
       expect(projectInvoiceable(entries), [entries.first]);
       expect(projectWork(entries), contains(x), reason: 'it is shown among the work');
     },

@@ -20416,6 +20416,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureCustomRolesTitle => 'Rollen, die dieser Bereich festlegt';
 
   @override
+  String get featureCustomerItemCodesDesc =>
+      'Die eigenen Codes eines Kunden finden Ihre Artikel in einem Angebot oder einem Auftrag und stehen auf dem, was der Kunde erhält. Ihre eigenen Codes und Etiketten gehen vor. Die Artikel müssen im Lager geführt werden.';
+
+  @override
+  String get featureCustomerItemCodesTitle => 'Codes der Kunden';
+
+  @override
   String get featureCustomerQuotesDesc =>
       'Machen Sie einem Rechnungskunden ein Angebot, bevor Sie ihm eine Rechnung stellen: die Positionen, wie lange das Angebot gilt und die Antwort, die Sie festhalten. Ein angenommenes Angebot wird einmalig zur ersten Rechnung dieses Kunden. Bis Sie es umwandeln, wird nichts berechnet. Auf Anfrage, unter Rechnungen.';
 
@@ -37438,6 +37445,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderPaymentVoid => 'Rechnung storniert';
 
   @override
+  String get orderProjectClosed =>
+      'Dieses Projekt ist abgeschlossen. Der Auftrag behält es.';
+
+  @override
   String orderProjectLine(String title) {
     return 'Projekt: $title';
   }
@@ -42124,6 +42135,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get projectsBillable => 'Berechenbar';
+
+  @override
   String get projectsBudget => 'Budget';
 
   @override
@@ -42146,6 +42160,93 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ihre Änderung wurde nicht gespeichert. Prüfen Sie die Daten und die Preise und versuchen Sie es erneut.';
 
   @override
+  String get projectsChoiceAll => 'Alles, was bereit ist';
+
+  @override
+  String projectsChoiceBill(String supplier, String amount) {
+    return '1 Rechnung von $supplier über $amount ohne MwSt. wird vorbereitet';
+  }
+
+  @override
+  String projectsChoiceBillWithVat(String supplier, String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Kostenbeträge enthalten MwSt.',
+      one: '1 Kostenbetrag enthält MwSt.',
+    );
+    return '1 Rechnung von $supplier über $amount wird vorbereitet. $_temp0';
+  }
+
+  @override
+  String projectsChoiceFull(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Zeilen',
+      one: '$count Zeile',
+    );
+    return 'Eine Rechnung hat höchstens $_temp0. Nehmen Sie zuerst ein Häkchen weg.';
+  }
+
+  @override
+  String projectsChoiceInvoiced(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Einträge sind schon berechnet',
+      one: '1 Eintrag ist schon berechnet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectsChoiceNotReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Einträge können nicht mehr berechnet werden und haben kein Häkchen mehr.',
+      one: '1 Eintrag kann nicht mehr berechnet werden und hat kein Häkchen mehr.',
+    );
+    return '$_temp0 Prüfen Sie die Zeilen.';
+  }
+
+  @override
+  String get projectsChoiceNothing => 'Haken Sie mindestens eine Zeile an.';
+
+  @override
+  String projectsChoiceOnDraft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Inzwischen hat jemand $count Einträge auf einen Entwurf gesetzt.',
+      one: 'Inzwischen hat jemand 1 Eintrag auf einen Entwurf gesetzt.',
+    );
+    return '$_temp0 Es wurde nichts angelegt. Prüfen Sie die Zeilen und legen Sie dann den Entwurf an.';
+  }
+
+  @override
+  String projectsChoiceOrder(String number) {
+    return 'Der Auftrag $number dieses Projekts ist schon berechnet. Berechnen Sie dieselbe Arbeit nicht zweimal.';
+  }
+
+  @override
+  String get projectsChoiceOrdersUnread =>
+      'Die Aufträge dieses Projekts konnten nicht geladen werden. Einer davon kann schon berechnet sein.';
+
+  @override
+  String projectsChoiceRates(String day) {
+    return 'Ab dem $day gilt ein anderer MwSt.-Satz. Machen Sie zwei Rechnungen: eine für die Arbeit vor diesem Tag, eine für die Arbeit ab diesem Tag.';
+  }
+
+  @override
+  String get projectsChoiceRest => 'Nicht auf dieser Rechnung';
+
+  @override
+  String get projectsChoiceServedLater => 'Dieser Tag liegt nach heute.';
+
+  @override
   String get projectsChooseCategory => 'Wählen Sie eine Kategorie';
 
   @override
@@ -42162,6 +42263,25 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsChooseSupplier => 'Wählen Sie einen Lieferanten';
+
+  @override
+  String get projectsClose => 'Projekt abschließen';
+
+  @override
+  String get projectsCloseBody =>
+      'Danach kann nichts Neues erfasst und nichts mehr abgerechnet werden. Alles bleibt lesbar, und Sie können das Projekt jederzeit wieder öffnen.';
+
+  @override
+  String get projectsCloseTitle => 'Dieses Projekt abschließen?';
+
+  @override
+  String get projectsClosedNow =>
+      'Dieses Projekt ist abgeschlossen. Es nimmt keine neue Arbeit und keine Rechnung an, bis es wieder geöffnet wird.';
+
+  @override
+  String projectsClosedOn(String day) {
+    return 'Abgeschlossen am $day';
+  }
 
   @override
   String get projectsColPeriod => 'Zeitraum';
@@ -42445,6 +42565,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsNobodyYet => 'noch niemand';
 
   @override
+  String get projectsNotBillable => 'Nicht berechenbar';
+
+  @override
   String projectsOfPlanned(String planned) {
     return 'von $planned geplant';
   }
@@ -42467,7 +42590,29 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String projectsOpenWork(int ready, int inReview) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ready,
+      locale: localeName,
+      other: '$ready Einträge sind noch zu berechnen. ',
+      one: '1 Eintrag ist noch zu berechnen. ',
+      zero: '',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      inReview,
+      locale: localeName,
+      other: '$inReview Einträge stehen auf einem Entwurf oder in Prüfung. ',
+      one: '1 Eintrag steht auf einem Entwurf oder in Prüfung. ',
+      zero: '',
+    );
+    return '$_temp0${_temp1}Rechnen Sie diese Arbeit ab oder markieren Sie sie als nicht berechenbar, und schließen Sie dann das Projekt ab.';
+  }
+
+  @override
   String get projectsOwnWork => 'Eigene Arbeit';
+
+  @override
+  String get projectsPerUnit => 'Preis und Kosten gelten für eine Einheit.';
 
   @override
   String projectsPeriod(String starts, String ends) {
@@ -42537,6 +42682,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String projectsStartsOn(String day) {
     return 'Beginnt am $day';
   }
+
+  @override
+  String get projectsStaysOpen => 'Das Projekt bleibt offen';
 
   @override
   String get projectsSuppliersLoading => 'Lieferanten werden geladen…';
@@ -50929,6 +51077,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomRoles => 'rechte, wer darf';
+
+  @override
+  String get searchWordsFunctionCustomerItemCodes =>
+      'kundenartikelnummer, artikelnummer des kunden, fremdnummer, barcode des kunden';
 
   @override
   String get searchWordsFunctionCustomerQuotes =>

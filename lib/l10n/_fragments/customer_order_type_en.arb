@@ -105,5 +105,9 @@
   "orderMoreAbout": "More about this order",
   "@orderMoreAbout": {
     "description": "the heading over what an order says beside its first card: currency, payment method, discount, delivery, contact"
+  },
+  "orderProjectClosed": "This project is closed. The order keeps it.",
+  "@orderProjectClosed": {
+    "description": "Under the project of an order when that project was closed since."
   }
 }

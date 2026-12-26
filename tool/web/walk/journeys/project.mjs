@@ -163,6 +163,8 @@ async function invoiceProject(owner, t) {
   await owner.step('puts the time and the workshop on an invoice', async (app) => {
     await app.tap(t('stockItemSectionOverview'));
     await app.tap(t('projectsInvoice'));
+    // everything ready up to today is ticked, and so is the bill of the freelancer
+    await app.tap(t('projectsCreateDraft'));
     await app.see(t('standaloneInvoiceServiceDate')); // at the top of the page; its buttons are at the foot
   });
   await owner.step('checks the invoice and is told what it lacks', async (app) => {
