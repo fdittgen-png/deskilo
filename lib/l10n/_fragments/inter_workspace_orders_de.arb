@@ -114,5 +114,18 @@
   "counterpartReasonWhyMissing": "Schreiben Sie einen Grund.",
   "counterpartReasonWhyHint": "{business} liest Ihren Grund. Ihr Dokument bleibt, wie es ist.",
   "counterpartEmailUnderWay": "Eine E-Mail dieser Bestellung ist noch unterwegs. Warten Sie, bis sie angekommen oder gescheitert ist, und drücken Sie dann noch einmal.",
-  "counterpartPriceOpen": "Preis noch offen"
+  "counterpartPriceOpen": "Preis noch offen",
+  "counterpartWish": "Änderung anfragen",
+  "counterpartWishSend": "An {business} senden",
+  "counterpartWishHint": "Ihre Bestellung bleibt, wie sie ist, bis {business} die Änderung bestätigt. Die Preise kommen von {business}.",
+  "counterpartWishReplaces": "Ihre frühere Änderung wartet noch auf eine Antwort. Was Sie jetzt senden, tritt an ihre Stelle.",
+  "counterpartWishDay": "Gewünscht bis",
+  "counterpartWishOrdered": "Bestellt: {quantity}",
+  "counterpartWishOrderedArrived": "Bestellt: {quantity} · Angekommen: {arrived}",
+  "counterpartWishArrivedMore": "Nicht weniger, als angekommen ist: {arrived}.",
+  "counterpartWishTakenOut": "Sie bitten, diese Position zu streichen.",
+  "counterpartWishKeep": "Position behalten",
+  "counterpartWishNothing": "Ändern Sie zuerst eine Menge, eine Position oder den Tag.",
+  "counterpartWishNoLines": "Mindestens eine Position bleibt. Wenn Sie die ganze Bestellung nicht mehr wollen, stornieren Sie sie.",
+  "counterpartReasonShown": "{business} liest den Grund, den Sie hier eingeben."
 }

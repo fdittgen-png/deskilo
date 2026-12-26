@@ -117,6 +117,7 @@ CounterpartTerms counterpartOnOwnLines(CounterpartTerms terms) => CounterpartTer
         quantity: l.quantity,
         unitPriceCents: l.unitPriceCents,
         unit: l.unit,
+        unitCode: l.unitCode,
         articleCode: l.articleCode,
         priced: l.priced,
       ),

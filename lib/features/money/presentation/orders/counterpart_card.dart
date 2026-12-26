@@ -19,6 +19,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/billing_party_link.dart';
 import '../../domain/counterpart.dart';
 import '../../domain/party_link.dart';
+import '../../domain/purchase_order.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/counterpart_providers.dart';
 import '../screens/money_view_data.dart';
@@ -38,6 +39,7 @@ class CounterpartCard extends ConsumerStatefulWidget {
     required this.partyId,
     required this.revision,
     this.draftOpen = false,
+    this.purchase,
     super.key,
   });
 
@@ -51,6 +53,9 @@ class CounterpartCard extends ConsumerStatefulWidget {
 
   /// Whether a draft of the document waits to be confirmed: a change that was accepted stands in it.
   final bool draftOpen;
+
+  /// The purchase order the card stands on, which the buyer can ask to change; null on a document of the seller.
+  final PurchaseOrder? purchase;
 
   @override
   ConsumerState<CounterpartCard> createState() => _CounterpartCardState();
@@ -162,6 +167,7 @@ class _CounterpartCardState extends ConsumerState<CounterpartCard> {
                 order: row,
                 name: name,
                 draftOpen: widget.draftOpen,
+                purchase: widget.purchase,
               ),
             if (_said case final words?) ...[
               const SizedBox(height: AppSpacing.sm),

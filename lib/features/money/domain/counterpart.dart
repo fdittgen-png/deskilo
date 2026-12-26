@@ -72,6 +72,7 @@ class CounterpartLine {
     required this.quantity,
     required this.unitPriceCents,
     this.unit = '',
+    this.unitCode = '',
     this.articleCode = '',
     this.priced = true,
     this.match,
@@ -87,6 +88,7 @@ class CounterpartLine {
       unitPriceCents: r.intOrNull('unit_price_cents') ?? 0,
       priced: r.intOrNull('unit_price_cents') != null,
       unit: r.objectOrNull('unit')?.stringOrNull('label') ?? '',
+      unitCode: r.objectOrNull('unit')?.stringOrNull('code') ?? '',
       articleCode: r.stringOrNull('article_code')?.trim() ?? '',
       match: r.stringOrNull('match'),
     );
@@ -99,6 +101,9 @@ class CounterpartLine {
 
   /// The unit as the sender names it; empty for none.
   final String unit;
+
+  /// The unit in the code of the business that wrote the line; empty for none.
+  final String unitCode;
 
   /// The supplier's article code; empty when the line names none.
   final String articleCode;

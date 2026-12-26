@@ -16,12 +16,14 @@ import '../../domain/order_closed_rest.dart';
 /// The one field of the form.
 const _reason = 'reason';
 
-/// Asks why the rest is closed under [hint], which says what closing does, and sends it through [close]. What [close]
+/// Asks why the rest is closed under [hint], which says what closing does, with [reader], who else reads the reason, and
+/// sends it through [close]. What [close]
 /// answers is the refusal in words, shown in the form; null closes the form. One form sends one request identity.
 Future<void> showCloseRestSheet(
   BuildContext context, {
   required String hint,
   required int maxLength,
+  Widget? reader,
   required Future<String?> Function(WidgetRef ref, String reason, String requestId) close,
 }) async {
   final l10n = context.l10n;
@@ -38,6 +40,7 @@ Future<void> showCloseRestSheet(
       onSubmit: () => close(ref, reason.values[_reason]!, requestId),
       builder: (context, refresh) => [
         Text(hint, key: const ValueKey('close-rest-hint')),
+        ?reader,
         AppTextField(
           key: const ValueKey('close-rest-reason'),
           controller: reason[_reason],

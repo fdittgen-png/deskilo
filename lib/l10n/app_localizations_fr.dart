@@ -13099,6 +13099,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get counterpartReasonMissing => 'Écrivez ce qui doit changer.';
 
   @override
+  String counterpartReasonShown(String business) {
+    return '$business lit la raison que vous saisissez ici.';
+  }
+
+  @override
   String get counterpartReasonWhy => 'Votre motif';
 
   @override
@@ -13240,6 +13245,55 @@ class AppLocalizationsFr extends AppLocalizations {
   String counterpartWantedChanged(String now, String before) {
     return 'Souhaité le $now, avant $before';
   }
+
+  @override
+  String get counterpartWish => 'Demander une modification';
+
+  @override
+  String counterpartWishArrivedMore(String arrived) {
+    return 'Pas moins que ce qui est arrivé : $arrived.';
+  }
+
+  @override
+  String get counterpartWishDay => 'Souhaité pour le';
+
+  @override
+  String counterpartWishHint(String business) {
+    return 'Votre commande reste telle quelle jusqu’à ce que $business confirme la modification. Les prix viennent de $business.';
+  }
+
+  @override
+  String get counterpartWishKeep => 'Garder la ligne';
+
+  @override
+  String get counterpartWishNoLines =>
+      'Il reste au moins une ligne. Pour renoncer à toute la commande, annulez-la.';
+
+  @override
+  String get counterpartWishNothing =>
+      'Modifiez d’abord une quantité, une ligne ou le jour.';
+
+  @override
+  String counterpartWishOrdered(String quantity) {
+    return 'Commandé : $quantity';
+  }
+
+  @override
+  String counterpartWishOrderedArrived(String quantity, String arrived) {
+    return 'Commandé : $quantity · Arrivé : $arrived';
+  }
+
+  @override
+  String get counterpartWishReplaces =>
+      'Votre modification précédente attend encore une réponse. Ce que vous envoyez maintenant la remplace.';
+
+  @override
+  String counterpartWishSend(String business) {
+    return 'Envoyer à $business';
+  }
+
+  @override
+  String get counterpartWishTakenOut => 'Vous demandez de retirer cette ligne.';
 
   @override
   String counterpartWordsChanged(String now, String before) {

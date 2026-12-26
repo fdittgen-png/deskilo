@@ -114,5 +114,18 @@
   "counterpartReasonWhyMissing": "Scriva un motivo.",
   "counterpartReasonWhyHint": "{business} legge il Suo motivo. Il Suo ordine resta com’è.",
   "counterpartEmailUnderWay": "Un’e-mail di questo ordine è ancora in corso di invio. Attenda che arrivi o fallisca, poi prema di nuovo.",
-  "counterpartPriceOpen": "Prezzo non ancora indicato"
+  "counterpartPriceOpen": "Prezzo non ancora indicato",
+  "counterpartWish": "Chiedi una modifica",
+  "counterpartWishSend": "Invia a {business}",
+  "counterpartWishHint": "Il Suo ordine resta com’è finché {business} non conferma la modifica. I prezzi vengono da {business}.",
+  "counterpartWishReplaces": "La Sua modifica precedente attende ancora una risposta. Ciò che invia ora ne prende il posto.",
+  "counterpartWishDay": "Desiderato entro il",
+  "counterpartWishOrdered": "Ordinato: {quantity}",
+  "counterpartWishOrderedArrived": "Ordinato: {quantity} · Arrivato: {arrived}",
+  "counterpartWishArrivedMore": "Non meno di quanto è arrivato: {arrived}.",
+  "counterpartWishTakenOut": "Chiede di togliere questa riga.",
+  "counterpartWishKeep": "Mantieni la riga",
+  "counterpartWishNothing": "Modifichi prima una quantità, una riga o il giorno.",
+  "counterpartWishNoLines": "Resta almeno una riga. Per rinunciare a tutto l’ordine, lo annulli.",
+  "counterpartReasonShown": "{business} legge il motivo che scrive qui."
 }

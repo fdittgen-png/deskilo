@@ -40,6 +40,7 @@ import '../../providers/purchase_order_providers.dart';
 import '../invoicing/invoicing_words.dart' show statusToneOf;
 import '../orders/close_rest_sheet.dart';
 import '../orders/counterpart_card.dart';
+import '../orders/counterpart_reason_shown.dart';
 import '../purchase_order_print.dart';
 import '../screens/money_view_data.dart';
 import 'linked_business_write.dart';
@@ -152,6 +153,7 @@ class PurchaseOrderRecord extends ConsumerWidget {
               documentId: o.id,
               partyId: o.supplierId,
               revision: o.state == PurchaseOrderState.sent ? o.revision : null,
+              purchase: o,
             ),
           ],
         ),
@@ -191,6 +193,11 @@ class PurchaseOrderDetails extends ConsumerWidget {
   final bool canWrite;
   final OrderLetterhead letterhead;
 
+  /// Who else reads the reason that is typed for the order, where it is shared.
+  Widget get _reasonShown =>
+      CounterpartReasonShown(workspaceId: workspaceId, kind: CounterpartKind.purchaseOrder, documentId: order.id);
+
+  /// Asks why the order is cancelled and cancels it; a refusal is told in the form.
   Future<void> _cancel(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
     final reason = FormControllers();
@@ -226,6 +233,7 @@ class PurchaseOrderDetails extends ConsumerWidget {
           return ok ? null : l10n.purchaseOrderRefused;
         },
         builder: (context, refresh) => [
+          _reasonShown,
           AppTextField(
             key: const ValueKey('purchase-order-cancel-reason'),
             controller: reason['reason'],
@@ -244,6 +252,7 @@ class PurchaseOrderDetails extends ConsumerWidget {
     return showCloseRestSheet(
       context,
       hint: l10n.orderRestHintPurchase,
+      reader: _reasonShown,
       maxLength: TextLimits.orderCancelReason,
       close: (ref, reason, requestId) async {
         String? refusal;

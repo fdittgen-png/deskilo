@@ -13092,6 +13092,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get counterpartReasonMissing => 'Schreiben Sie, was sich ändern soll.';
 
   @override
+  String counterpartReasonShown(String business) {
+    return '$business liest den Grund, den Sie hier eingeben.';
+  }
+
+  @override
   String get counterpartReasonWhy => 'Ihr Grund';
 
   @override
@@ -13232,6 +13237,56 @@ class AppLocalizationsDe extends AppLocalizations {
   String counterpartWantedChanged(String now, String before) {
     return 'Gewünscht am $now, vorher $before';
   }
+
+  @override
+  String get counterpartWish => 'Änderung anfragen';
+
+  @override
+  String counterpartWishArrivedMore(String arrived) {
+    return 'Nicht weniger, als angekommen ist: $arrived.';
+  }
+
+  @override
+  String get counterpartWishDay => 'Gewünscht bis';
+
+  @override
+  String counterpartWishHint(String business) {
+    return 'Ihre Bestellung bleibt, wie sie ist, bis $business die Änderung bestätigt. Die Preise kommen von $business.';
+  }
+
+  @override
+  String get counterpartWishKeep => 'Position behalten';
+
+  @override
+  String get counterpartWishNoLines =>
+      'Mindestens eine Position bleibt. Wenn Sie die ganze Bestellung nicht mehr wollen, stornieren Sie sie.';
+
+  @override
+  String get counterpartWishNothing =>
+      'Ändern Sie zuerst eine Menge, eine Position oder den Tag.';
+
+  @override
+  String counterpartWishOrdered(String quantity) {
+    return 'Bestellt: $quantity';
+  }
+
+  @override
+  String counterpartWishOrderedArrived(String quantity, String arrived) {
+    return 'Bestellt: $quantity · Angekommen: $arrived';
+  }
+
+  @override
+  String get counterpartWishReplaces =>
+      'Ihre frühere Änderung wartet noch auf eine Antwort. Was Sie jetzt senden, tritt an ihre Stelle.';
+
+  @override
+  String counterpartWishSend(String business) {
+    return 'An $business senden';
+  }
+
+  @override
+  String get counterpartWishTakenOut =>
+      'Sie bitten, diese Position zu streichen.';
 
   @override
   String counterpartWordsChanged(String now, String before) {

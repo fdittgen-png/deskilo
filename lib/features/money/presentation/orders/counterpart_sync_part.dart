@@ -11,12 +11,14 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../application/counterpart_commands.dart';
 import '../../domain/counterpart.dart';
+import '../../domain/purchase_order.dart';
 import '../../providers/counterpart_providers.dart';
 import 'counterpart_answer.dart';
 import 'counterpart_change_words.dart';
 import 'counterpart_send_back.dart';
 import 'counterpart_sync_words.dart';
 import 'counterpart_terms_view.dart';
+import 'counterpart_wish_sheet.dart';
 
 /// The narrowest width at which the two documents stand side by side.
 // content-fit: two columns of a line's words, quantity and price
@@ -25,12 +27,13 @@ const double _sideBySide = 600;
 /// How the shared [order] stands and what can be answered. Nothing where the server does not compare the two documents.
 class CounterpartSyncPart extends ConsumerStatefulWidget {
   /// The part for [order], shared with the business called [name]. [draftOpen]: a draft of the own document waits to be
-  /// confirmed.
+  /// confirmed. [purchase]: the own purchase order, of which a change can be asked.
   const CounterpartSyncPart({
     required this.workspaceId,
     required this.order,
     required this.name,
     required this.draftOpen,
+    this.purchase,
     super.key,
   });
 
@@ -38,6 +41,7 @@ class CounterpartSyncPart extends ConsumerStatefulWidget {
   final Counterpart order;
   final String name;
   final bool draftOpen;
+  final PurchaseOrder? purchase;
 
   @override
   ConsumerState<CounterpartSyncPart> createState() => _CounterpartSyncPartState();
@@ -84,6 +88,12 @@ class _CounterpartSyncPartState extends ConsumerState<CounterpartSyncPart> {
         if (refused != null && sync.asks.isEmpty) Text(l10n.counterpartRefusedOurs(widget.name, refused.reason)),
         for (final ask in sync.asks) ..._asked(sync, ask),
         if (sync.state == CounterpartSyncState.diverged) ..._differs(sync),
+        if (widget.purchase case final purchase? when takesCounterpartWish(order, purchase))
+          OutlinedButton(
+            key: const ValueKey('counterpart-wish'),
+            onPressed: _busy ? null : () => _run((_) => _ask(purchase)),
+            child: Text(l10n.counterpartWish),
+          ),
         if (_said case final said?)
           Semantics(
             liveRegion: true,
@@ -96,6 +106,15 @@ class _CounterpartSyncPartState extends ConsumerState<CounterpartSyncPart> {
       ],
     );
   }
+
+  /// Opens the form that asks for a change of [purchase].
+  Future<CommandOutcome<void>?> _ask(PurchaseOrder purchase) => showCounterpartWish(
+    context,
+    workspaceId: widget.workspaceId,
+    order: widget.order,
+    purchase: purchase,
+    name: widget.name,
+  );
 
   /// What the change [ask] is about, why, and its two answers where the open business is asked.
   List<Widget> _asked(CounterpartSync sync, CounterpartAsk ask) {

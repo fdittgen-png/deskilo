@@ -19402,6 +19402,12 @@ abstract class AppLocalizations {
   /// **'Write what should change.'**
   String get counterpartReasonMissing;
 
+  /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
+  ///
+  /// In en, this message translates to:
+  /// **'{business} reads the reason you type here.'**
+  String counterpartReasonShown(String business);
+
   /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
   ///
   /// In en, this message translates to:
@@ -19611,6 +19617,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wanted on {now}, was {before}'**
   String counterpartWantedChanged(String now, String before);
+
+  /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a change'**
+  String get counterpartWish;
+
+  /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
+  ///
+  /// In en, this message translates to:
+  /// **'Not less than what has arrived: {arrived}.'**
+  String counterpartWishArrivedMore(String arrived);
+
+  /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
+  ///
+  /// In en, this message translates to:
+  /// **'Wanted by'**
+  String get counterpartWishDay;
+
+  /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
+  ///
+  /// In en, this message translates to:
+  /// **'Your order stays as it is until {business} confirms the change. The prices come from {business}.'**
+  String counterpartWishHint(String business);
+
+  /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the line'**
+  String get counterpartWishKeep;
+
+  /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
+  ///
+  /// In en, this message translates to:
+  /// **'At least one line stays. To give up the whole order, cancel it.'**
+  String get counterpartWishNoLines;
+
+  /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
+  ///
+  /// In en, this message translates to:
+  /// **'Change a quantity, a line or the day first.'**
+  String get counterpartWishNothing;
+
+  /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered: {quantity}'**
+  String counterpartWishOrdered(String quantity);
+
+  /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered: {quantity} · Arrived: {arrived}'**
+  String counterpartWishOrderedArrived(String quantity, String arrived);
+
+  /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
+  ///
+  /// In en, this message translates to:
+  /// **'Your earlier change still waits for an answer. What you send now takes its place.'**
+  String get counterpartWishReplaces;
+
+  /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
+  ///
+  /// In en, this message translates to:
+  /// **'Send to {business}'**
+  String counterpartWishSend(String business);
+
+  /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
+  ///
+  /// In en, this message translates to:
+  /// **'You ask to take this line out.'**
+  String get counterpartWishTakenOut;
 
   /// what changed between two versions of a quote or an order that a linked business sent
   ///

@@ -13043,6 +13043,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get counterpartReasonMissing => 'Escriba qué debe cambiar.';
 
   @override
+  String counterpartReasonShown(String business) {
+    return '$business lee el motivo que escriba aquí.';
+  }
+
+  @override
   String get counterpartReasonWhy => 'Su motivo';
 
   @override
@@ -13097,7 +13102,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Elija la empresa a la que va. Lee las condiciones y responde en su propio DesKilo. Nada se escribe dos veces.';
 
   @override
-  String get counterpartSendMine => 'Enviar la mía';
+  String get counterpartSendMine => 'Enviar el mío';
 
   @override
   String get counterpartSendNew => 'Enviar la nueva versión';
@@ -13134,7 +13139,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Se crea un borrador modificado de su pedido de venta. Cuenta cuando alguien lo confirma.';
 
   @override
-  String get counterpartTakeTheirs => 'Tomar la suya';
+  String get counterpartTakeTheirs => 'Tomar el suyo';
 
   @override
   String get counterpartTakenByItself => 'Incorporado automáticamente.';
@@ -13183,6 +13188,55 @@ class AppLocalizationsEs extends AppLocalizations {
   String counterpartWantedChanged(String now, String before) {
     return 'Deseado para el $now, antes $before';
   }
+
+  @override
+  String get counterpartWish => 'Pedir un cambio';
+
+  @override
+  String counterpartWishArrivedMore(String arrived) {
+    return 'No menos de lo que ha llegado: $arrived.';
+  }
+
+  @override
+  String get counterpartWishDay => 'Deseado para el';
+
+  @override
+  String counterpartWishHint(String business) {
+    return 'Su pedido queda como está hasta que $business confirme el cambio. Los precios vienen de $business.';
+  }
+
+  @override
+  String get counterpartWishKeep => 'Conservar la línea';
+
+  @override
+  String get counterpartWishNoLines =>
+      'Queda al menos una línea. Para renunciar a todo el pedido, cancélelo.';
+
+  @override
+  String get counterpartWishNothing =>
+      'Cambie primero una cantidad, una línea o el día.';
+
+  @override
+  String counterpartWishOrdered(String quantity) {
+    return 'Pedido: $quantity';
+  }
+
+  @override
+  String counterpartWishOrderedArrived(String quantity, String arrived) {
+    return 'Pedido: $quantity · Llegado: $arrived';
+  }
+
+  @override
+  String get counterpartWishReplaces =>
+      'Su cambio anterior aún espera una respuesta. Lo que envíe ahora ocupa su lugar.';
+
+  @override
+  String counterpartWishSend(String business) {
+    return 'Enviar a $business';
+  }
+
+  @override
+  String get counterpartWishTakenOut => 'Pide quitar esta línea.';
 
   @override
   String counterpartWordsChanged(String now, String before) {

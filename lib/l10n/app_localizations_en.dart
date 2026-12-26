@@ -12962,6 +12962,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get counterpartReasonMissing => 'Write what should change.';
 
   @override
+  String counterpartReasonShown(String business) {
+    return '$business reads the reason you type here.';
+  }
+
+  @override
   String get counterpartReasonWhy => 'Your reason';
 
   @override
@@ -13101,6 +13106,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String counterpartWantedChanged(String now, String before) {
     return 'Wanted on $now, was $before';
   }
+
+  @override
+  String get counterpartWish => 'Ask for a change';
+
+  @override
+  String counterpartWishArrivedMore(String arrived) {
+    return 'Not less than what has arrived: $arrived.';
+  }
+
+  @override
+  String get counterpartWishDay => 'Wanted by';
+
+  @override
+  String counterpartWishHint(String business) {
+    return 'Your order stays as it is until $business confirms the change. The prices come from $business.';
+  }
+
+  @override
+  String get counterpartWishKeep => 'Keep the line';
+
+  @override
+  String get counterpartWishNoLines =>
+      'At least one line stays. To give up the whole order, cancel it.';
+
+  @override
+  String get counterpartWishNothing =>
+      'Change a quantity, a line or the day first.';
+
+  @override
+  String counterpartWishOrdered(String quantity) {
+    return 'Ordered: $quantity';
+  }
+
+  @override
+  String counterpartWishOrderedArrived(String quantity, String arrived) {
+    return 'Ordered: $quantity · Arrived: $arrived';
+  }
+
+  @override
+  String get counterpartWishReplaces =>
+      'Your earlier change still waits for an answer. What you send now takes its place.';
+
+  @override
+  String counterpartWishSend(String business) {
+    return 'Send to $business';
+  }
+
+  @override
+  String get counterpartWishTakenOut => 'You ask to take this line out.';
 
   @override
   String counterpartWordsChanged(String now, String before) {

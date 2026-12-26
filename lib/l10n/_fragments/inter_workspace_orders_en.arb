@@ -774,5 +774,90 @@
   "counterpartPriceOpen": "Price not stated yet",
   "@counterpartPriceOpen": {
     "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartWish": "Ask for a change",
+  "@counterpartWish": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation"
+  },
+  "counterpartWishSend": "Send to {business}",
+  "@counterpartWishSend": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartWishHint": "Your order stays as it is until {business} confirms the change. The prices come from {business}.",
+  "@counterpartWishHint": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartWishReplaces": "Your earlier change still waits for an answer. What you send now takes its place.",
+  "@counterpartWishReplaces": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation"
+  },
+  "counterpartWishDay": "Wanted by",
+  "@counterpartWishDay": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation"
+  },
+  "counterpartWishOrdered": "Ordered: {quantity}",
+  "@counterpartWishOrdered": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartWishOrderedArrived": "Ordered: {quantity} · Arrived: {arrived}",
+  "@counterpartWishOrderedArrived": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "arrived": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartWishArrivedMore": "Not less than what has arrived: {arrived}.",
+  "@counterpartWishArrivedMore": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation",
+    "placeholders": {
+      "arrived": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartWishTakenOut": "You ask to take this line out.",
+  "@counterpartWishTakenOut": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation"
+  },
+  "counterpartWishKeep": "Keep the line",
+  "@counterpartWishKeep": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation"
+  },
+  "counterpartWishNothing": "Change a quantity, a line or the day first.",
+  "@counterpartWishNothing": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation"
+  },
+  "counterpartWishNoLines": "At least one line stays. To give up the whole order, cancel it.",
+  "@counterpartWishNoLines": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation"
+  },
+  "counterpartReasonShown": "{business} reads the reason you type here.",
+  "@counterpartReasonShown": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
   }
 }
