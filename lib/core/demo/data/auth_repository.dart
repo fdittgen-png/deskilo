@@ -145,7 +145,8 @@ class FakeAuthRepository implements AuthRepository {
   @override
   Stream<String?> authStateChanges() => Stream.multi((listener) {
     listener.add(_userId);
-    final changes = _controller.stream.listen(listener.add, onDone: listener.close);
+    // at once: a second wait on the way would show a page the answer of one frame before
+    final changes = _controller.stream.listen(listener.addSync, onDone: listener.closeSync);
     listener.onCancel = changes.cancel;
   });
 
