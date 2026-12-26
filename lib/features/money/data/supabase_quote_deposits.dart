@@ -8,8 +8,8 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/codes/dk_code.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../domain/customer_quote.dart';
-import '../domain/quote_deposit.dart';
 import 'quote_refusals.dart';
 
 class SupabaseQuoteDeposits implements QuoteDepositPort {
@@ -69,41 +69,33 @@ class SupabaseQuoteDeposits implements QuoteDepositPort {
   );
 
   /// Types what only a deposit is refused for, then what a quote is.
-  Future<T> _asRefusal<T>(Future<T> Function() body) => asQuoteRefusal(() async {
-    try {
-      return await body();
-    } on PostgrestException catch (e, st) {
-      // trace-exempt: a refusal is rethrown typed with its stack; anything else passes through untouched
-      final refusal = switch (e.code) {
-        DkCode.dkq18 => const QuoteDepositRefusal(QuoteDepositRefusalKind.country),
-        DkCode.dkq06 => _refusedAmount(e.details),
-        _ => null,
-      };
-      if (refusal == null) rethrow;
-      Error.throwWithStackTrace(refusal, st);
-    }
-  });
+  Future<T> _asRefusal<T>(Future<T> Function() body) => asQuoteRefusal(
+    body,
+    own: (code, details) => switch (code) {
+      DkCode.dkq18 => const QuoteDepositRefusal(QuoteDepositRefusalKind.country),
+      DkCode.dkq06 => _refusedAmount(details),
+      _ => null,
+    },
+  );
 
   /// The share or the amount that DKQ06 names in [details]; null when it names something else.
   static QuoteDepositRefusal? _refusedAmount(Object? details) {
-    final Object? said;
-    try {
-      said = details is String ? jsonDecode(details) : details;
-    } on FormatException {
-      // trace-exempt: a detail that is no JSON names no field of the deposit; the refusal is then the quote's own
-      return null;
-    }
-    if (said is! Map) return null;
-    return switch (said['field']) {
+    final said = _factsOf(details);
+    return switch (said?.stringOrNull('field')) {
       'percent' => const QuoteDepositRefusal(QuoteDepositRefusalKind.share),
-      'amount' => QuoteDepositRefusal(
-        QuoteDepositRefusalKind.amount,
-        belowCents: switch (said['below']) {
-          final num below => below.toInt(),
-          _ => null,
-        },
-      ),
+      'amount' => QuoteDepositRefusal(QuoteDepositRefusalKind.amount, belowCents: said?.numOrNull('below')?.toInt()),
       _ => null,
     };
+  }
+
+  /// The facts of a refusal; null when [details] are no JSON object, and the refusal is then the quote's own.
+  static JsonReader? _factsOf(Object? details) {
+    if (details is! String) return details is Map ? JsonReader.of(details, context: 'quote deposit refusal') : null;
+    try {
+      return JsonReader.of(jsonDecode(details), context: 'quote deposit refusal');
+    } on FormatException catch (e, st) {
+      TraceLogger.instance.warn('money', 'the facts of a refused deposit are no JSON', error: e, stackTrace: st);
+      return null;
+    }
   }
 }

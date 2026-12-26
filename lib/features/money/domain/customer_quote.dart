@@ -18,6 +18,7 @@ import 'standalone_invoice.dart';
 export 'customer_quote_header.dart';
 export 'document_handover.dart';
 export 'quote_conversion.dart';
+export 'quote_deposit.dart';
 export 'quote_refusal.dart';
 
 /// Where a quote stands. A quote with anything sent is never deleted.

@@ -69259,7 +69259,7 @@ abstract class AppLocalizations {
   /// **'Amount including VAT'**
   String get quoteDepositAmount;
 
-  /// deposit on a quote: the refusal of an amount that is not below the total
+  /// deposit on a quote: the refusal of an amount that is not below the total; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'A deposit is above zero and below the total of {amount}.'**
@@ -69277,7 +69277,7 @@ abstract class AppLocalizations {
   /// **'Ask for a deposit'**
   String get quoteDepositAsk;
 
-  /// deposit on a quote: the deposit that is asked, VAT included
+  /// deposit on a quote: the deposit that is asked, VAT included; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'You ask for {amount}'**

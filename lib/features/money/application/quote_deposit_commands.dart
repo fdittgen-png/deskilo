@@ -5,7 +5,6 @@
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
 import '../domain/customer_quote.dart';
-import '../domain/quote_deposit.dart';
 import 'customer_quote_commands.dart';
 
 class QuoteDepositCommands {

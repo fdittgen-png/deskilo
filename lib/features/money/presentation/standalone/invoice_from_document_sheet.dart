@@ -269,6 +269,7 @@ class _InvoiceFromDocumentState
       Text(words.intro),
       const FormGap(),
       if (_source.front case final front?) ...[
+        // recorder-key-exempt: the fields of the front name themselves; this only says that one changed
         front.build(context, enabled: !_attempt.busy, onChanged: () => _edit(_state.value.withDates())),
         const FormGap(),
       ],

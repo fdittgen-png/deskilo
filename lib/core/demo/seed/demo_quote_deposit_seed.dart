@@ -3,7 +3,6 @@
 // The reference business's accepted quote with a paid deposit: a visitor sees the deposit, its invoice and the rest
 // that is left to invoice.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
-import '../../../features/money/domain/quote_deposit.dart';
 import '../../time/calendar_days.dart';
 import '../data/demo_money.dart';
 import '../data/fake_customer_quotes.dart';

@@ -6,7 +6,6 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
-import '../../../../features/money/domain/quote_deposit.dart';
 import '../money/demo_standalone_invoice_commands.dart';
 import 'demo_quotes_domain.dart';
 

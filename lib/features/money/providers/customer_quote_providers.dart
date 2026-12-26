@@ -9,7 +9,6 @@ import '../application/quote_deposit_commands.dart';
 import '../data/supabase_customer_quote_repository.dart';
 import '../data/supabase_quote_deposits.dart';
 import '../domain/customer_quote.dart';
-import '../domain/quote_deposit.dart';
 import '../domain/quote_validity.dart';
 import 'credit_providers.dart';
 

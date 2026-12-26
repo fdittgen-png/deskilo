@@ -20,6 +20,8 @@ const Map<String, String> _allowed = {
   // #5210 (held for the owner): the one place that says when a movement surely pays an invoice, named by its reference or
   // its number for exactly what is due, so a later caller reads it here and never states a second one.
   'lib/features/money/domain/bank/bank_match.dart::sureBankMatch': '#5210',
+  // the hint about an advance on an order leads to this sheet next; the entry goes with it
+  'lib/features/money/presentation/quotes/quote_deposit_sheet.dart::showAskDeposit': '#5451',
   // the reasons are read with the refusal; the page of the choice says them next
 };
 

@@ -10,7 +10,7 @@
   },
   "quoteDepositAsked": "You ask for {amount}",
   "@quoteDepositAsked": {
-    "description": "deposit on a quote: the deposit that is asked, VAT included",
+    "description": "deposit on a quote: the deposit that is asked, VAT included; amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -47,7 +47,7 @@
   },
   "quoteDepositAmountBelow": "A deposit is above zero and below the total of {amount}.",
   "@quoteDepositAmountBelow": {
-    "description": "deposit on a quote: the refusal of an amount that is not below the total",
+    "description": "deposit on a quote: the refusal of an amount that is not below the total; amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String"

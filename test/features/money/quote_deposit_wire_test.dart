@@ -13,7 +13,6 @@ import 'package:deskilo/features/money/data/supabase_quote_deposits.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/domain/previewed_document.dart';
-import 'package:deskilo/features/money/domain/quote_deposit.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -144,7 +143,7 @@ void main() {
       'status': 'confirmed',
       'revisions': <Object?>[],
     };
-    expect(CustomerOrder.fromJson({...order, 'deposit': _deposit}).deposit?.number, 'INV-0007');
+    expect(CustomerOrder.fromJson(const {...order, 'deposit': _deposit}).deposit?.number, 'INV-0007');
     expect(CustomerOrder.fromJson(order).deposit, isNull);
   });
 
@@ -200,9 +199,9 @@ void main() {
       'accepted_total_cents': '373680',
       'context_changed': false,
       'review_digest': '',
-      'deposit': {..._deposit, 'state': 'paid', 'due_minor': 0, 'paid_on': '2026-12-22'},
+      'deposit': const {..._deposit, 'state': 'paid', 'due_minor': 0, 'paid_on': '2026-12-22'},
       'preview': {
-        'missing': <String>[],
+        'missing': const <String>[],
         'preview': {
           'total_cents': 261576,
           'currency': 'EUR',
@@ -210,7 +209,7 @@ void main() {
             _line(_agreed, 'Kitchen', 311400, 373680),
             _line(_asked, 'Less deposit invoice no. INV-0007', -93420, -112104, role: 'deducted'),
           ],
-          'vat_totals': [
+          'vat_totals': const [
             {'percent': 20, 'category': 'S', 'net_cents': 217980, 'vat_cents': 43596, 'gross_cents': 261576},
           ],
         },

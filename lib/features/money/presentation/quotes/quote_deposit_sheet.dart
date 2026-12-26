@@ -5,6 +5,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/format/amount_input.dart';
@@ -20,7 +21,6 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/customer_order.dart';
 import '../../domain/customer_quote.dart';
 import '../../domain/previewed_document.dart';
-import '../../domain/quote_deposit.dart';
 import '../../providers/customer_quote_providers.dart';
 import '../screens/money_view_data.dart';
 import '../standalone/invoice_from_document_sheet.dart';
@@ -30,11 +30,11 @@ import 'quote_text.dart';
 const _usualShare = '30';
 
 /// Whether a deposit may be asked on [quote]: accepted, not invoiced, and none stands.
-bool quoteTakesDeposit(CustomerQuote quote) =>
+bool _quoteTakesDeposit(CustomerQuote quote) =>
     quote.status == QuoteStatus.accepted && quote.draft == null && quote.invoiceId == null && quote.deposit == null;
 
 /// Whether a deposit may be asked from [order]: confirmed, made from a quote, not invoiced, and none stands.
-bool orderTakesDeposit(CustomerOrder order) =>
+bool _orderTakesDeposit(CustomerOrder order) =>
     order.originQuoteId != null &&
     order.status == OrderStatus.confirmed &&
     order.draft == null &&
@@ -44,13 +44,13 @@ bool orderTakesDeposit(CustomerOrder order) =>
 
 /// What More offers on [quote] about its deposit: to ask for one, where one can be asked.
 List<PageMoreEntry> quoteDepositEntries(BuildContext context, WidgetRef ref, String workspaceId, CustomerQuote quote) =>
-    quoteTakesDeposit(quote)
+    _quoteTakesDeposit(quote)
     ? _askEntry(context, ref, 'quote', () => showAskDeposit(context, workspaceId: workspaceId, quoteId: quote.id, subjectId: quote.subjectId))
     : const [];
 
 /// What More offers on [order] about the deposit of its quote: to ask for one, where one can be asked.
 List<PageMoreEntry> orderDepositEntries(BuildContext context, WidgetRef ref, String workspaceId, CustomerOrder order) =>
-    orderTakesDeposit(order)
+    _orderTakesDeposit(order)
     ? _askEntry(context, ref, 'order', () => showAskDeposit(context, workspaceId: workspaceId, quoteId: order.originQuoteId!, subjectId: order.subjectId))
     : const [];
 
@@ -106,7 +106,7 @@ Future<bool> showAskDeposit(
       look: (ref, unknown) => ref.read(quoteDepositCommandProvider).lookAsked(workspaceId, quoteId, unknown),
       documentOf: (prep) => prep.documentOfLines(prep.lines),
       refusalText: (l10n, cause) => switch (cause) {
-        final QuoteDepositRefusal refusal => depositRefusalText(l10n, refusal, format),
+        final QuoteDepositRefusal refusal => _depositRefusalText(l10n, refusal, format),
         final QuoteRefusal refusal => quoteRefusalText(l10n, refusal, format: format),
         _ => null,
       },
@@ -116,7 +116,7 @@ Future<bool> showAskDeposit(
 }
 
 /// Why a deposit may not be asked, in words.
-String depositRefusalText(AppLocalizations l10n, QuoteDepositRefusal refusal, AppFormat format) => switch (refusal.kind) {
+String _depositRefusalText(AppLocalizations l10n, QuoteDepositRefusal refusal, AppFormat format) => switch (refusal.kind) {
   QuoteDepositRefusalKind.country => l10n.refusalQuoteDepositCountry,
   QuoteDepositRefusalKind.share => l10n.quoteDepositShareRefused,
   QuoteDepositRefusalKind.amount => switch (refusal.belowCents) {
@@ -143,7 +143,7 @@ class _DepositFront implements InvoiceFront {
       final percent = parseDecimalInput(_share.text, locale: _format.locale, allowNegative: false);
       if (percent == null || percent <= 0 || percent >= 100) return null;
       // the server takes a share of at most two decimals
-      return (percent * 100 - (percent * 100).round()).abs() > 1e-6 ? null : DepositShare(percent);
+      return num.parse(percent.toStringAsFixed(2)) == percent ? DepositShare(percent) : null;
     }
     final cents = readAmountInput(
       _amount.text,
@@ -182,6 +182,7 @@ class _DepositFront implements InvoiceFront {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           AppChoiceChips<bool>(
+            key: const ValueKey('quote-deposit-how'),
             choices: [
               AppChoice(
                 value: true,
@@ -210,6 +211,7 @@ class _DepositFront implements InvoiceFront {
               label: l10n.quoteDepositShare,
               suffixText: '%',
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
               enabled: enabled,
               error: _refused.value ? l10n.quoteDepositShareRefused : null,
               onChanged: (_) => changed(),

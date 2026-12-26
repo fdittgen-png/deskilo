@@ -5,7 +5,6 @@
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:meta/meta.dart';
 
-import '../../../../features/money/domain/quote_deposit.dart';
 import '../../../documents/deposit_wording.dart';
 import '../../demo_workspace_context.dart';
 import '../demo_line_prices.dart';
