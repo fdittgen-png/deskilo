@@ -1,0 +1,12 @@
+{
+  "@@locale": "es",
+  "featureProjectTimeTitle": "Tiempo de los miembros",
+  "featureProjectTimeDesc": "Los miembros del equipo de un proyecto anotan sus propias horas. Las horas cuentan para el proyecto cuando alguien autorizado las acepta. Un miembro nunca ve un precio ni un cliente.",
+  "searchWordsFunctionProjectTime": "hoja de horas, horas, tiempo de trabajo, anotar horas",
+  "permRecordProjectTime": "Anotar el propio tiempo en proyectos",
+  "permAllowsRecordProjectTime": "Anotar las propias horas en los proyectos cuyo equipo nombra a la persona, y ver si se aceptaron. No muestra precios, clientes ni el tiempo de los demás.",
+  "settingLabelProjectMemberTimeReview": "El tiempo de los miembros espera un sí",
+  "settingHintProjectMemberTimeReview": "Activado, el tiempo que un miembro anota en un proyecto cuenta solo cuando alguien autorizado lo acepta. Desactivado, cuenta enseguida.",
+  "searchWordsSettingProjectMemberTimeReview": "hoja de horas, aprobar horas, revisar horas",
+  "eventTypeProjectTime": "Tiempo en un proyecto"
+}

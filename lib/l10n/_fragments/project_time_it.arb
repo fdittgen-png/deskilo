@@ -1,0 +1,12 @@
+{
+  "@@locale": "it",
+  "featureProjectTimeTitle": "Tempo dei membri",
+  "featureProjectTimeDesc": "I membri del team di un progetto registrano le proprie ore. Le ore contano per il progetto quando una persona autorizzata le accetta. Un membro non vede mai un prezzo o un cliente.",
+  "searchWordsFunctionProjectTime": "foglio ore, ore, tempo di lavoro, registrare ore",
+  "permRecordProjectTime": "Registrare il proprio tempo sui progetti",
+  "permAllowsRecordProjectTime": "Registrare le proprie ore sui progetti il cui team indica la persona, e vedere se sono state accettate. Non mostra prezzi, clienti o il tempo degli altri.",
+  "settingLabelProjectMemberTimeReview": "Il tempo dei membri attende un sì",
+  "settingHintProjectMemberTimeReview": "Se attivo, il tempo che un membro registra su un progetto conta solo quando una persona autorizzata lo accetta. Se disattivo, conta subito.",
+  "searchWordsSettingProjectMemberTimeReview": "foglio ore, approvare ore, controllare ore",
+  "eventTypeProjectTime": "Tempo su un progetto"
+}

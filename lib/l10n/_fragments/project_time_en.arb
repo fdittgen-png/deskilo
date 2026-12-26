@@ -1,0 +1,39 @@
+{
+  "@@locale": "en",
+  "featureProjectTimeTitle": "Members' time",
+  "@featureProjectTimeTitle": {
+    "description": "the name of the feature switch projectTime"
+  },
+  "featureProjectTimeDesc": "Members on the team of a project record their own hours. The hours count for the project once somebody entitled accepts them. A member never sees a price or a customer.",
+  "@featureProjectTimeDesc": {
+    "description": "what the feature switch projectTime does, on the features page"
+  },
+  "searchWordsFunctionProjectTime": "timesheet, hours, work time, record hours",
+  "@searchWordsFunctionProjectTime": {
+    "description": "everyday words that lead the search to the function projectTime"
+  },
+  "permRecordProjectTime": "Record own time on projects",
+  "@permRecordProjectTime": {
+    "description": "the right recordProjectTime in the role matrix"
+  },
+  "permAllowsRecordProjectTime": "Record their own hours on the projects whose team names them, and see whether they were accepted. It shows no price, no customer and nobody else's time.",
+  "@permAllowsRecordProjectTime": {
+    "description": "what the right recordProjectTime allows"
+  },
+  "settingLabelProjectMemberTimeReview": "Members' time waits for a yes",
+  "@settingLabelProjectMemberTimeReview": {
+    "description": "the setting project.member_time_review"
+  },
+  "settingHintProjectMemberTimeReview": "On, the time a member records on a project counts only after somebody entitled accepts it. Off, it counts at once.",
+  "@settingHintProjectMemberTimeReview": {
+    "description": "what the setting project.member_time_review does"
+  },
+  "searchWordsSettingProjectMemberTimeReview": "timesheet, approve hours, check hours",
+  "@searchWordsSettingProjectMemberTimeReview": {
+    "description": "everyday words that lead the search to the setting project.member_time_review"
+  },
+  "eventTypeProjectTime": "Time on a project",
+  "@eventTypeProjectTime": {
+    "description": "the kind of request with which a member's time on a project is decided"
+  }
+}

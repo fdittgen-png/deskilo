@@ -25162,6 +25162,10 @@
   "@eventTypePrivacyIncident": {
     "description": "Shown as the text in event labels (events)."
   },
+  "eventTypeProjectTime": "Time on a project",
+  "@eventTypeProjectTime": {
+    "description": "the kind of request with which a member's time on a project is decided"
+  },
   "eventTypePurchaseHoldEnded": "Hold on a bill ended",
   "@eventTypePurchaseHoldEnded": {
     "description": "Name of the event: a credit note ended the hold on a bill"
@@ -28051,6 +28055,14 @@
   "featureProjectScheduleTitle": "Project schedule",
   "@featureProjectScheduleTitle": {
     "description": "calendar: name of the feature that plans a project's tasks and shows its critical path"
+  },
+  "featureProjectTimeDesc": "Members on the team of a project record their own hours. The hours count for the project once somebody entitled accepts them. A member never sees a price or a customer.",
+  "@featureProjectTimeDesc": {
+    "description": "what the feature switch projectTime does, on the features page"
+  },
+  "featureProjectTimeTitle": "Members' time",
+  "@featureProjectTimeTitle": {
+    "description": "the name of the feature switch projectTime"
   },
   "featurePromotionsDesc": "An item may carry a promotional price with a start and an end date. While the business's own date is within them, the till, a quote or an invoice line and the price tag take the promotional price; a receipt or an invoice keeps the price it charged.",
   "@featurePromotionsDesc": {
@@ -52550,6 +52562,10 @@
   "@permAllowsRecordOutgoingPayments": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
   },
+  "permAllowsRecordProjectTime": "Record their own hours on the projects whose team names them, and see whether they were accepted. It shows no price, no customer and nobody else's time.",
+  "@permAllowsRecordProjectTime": {
+    "description": "what the right recordProjectTime allows"
+  },
   "permAllowsReserveRooms": "Reserve a room for oneself as the practitioner, and cancel one’s own reservation, within the rules of the business. Nobody else’s reservation can be made or cancelled.",
   "@permAllowsReserveRooms": {
     "description": "what the permission reserveRooms allows"
@@ -52789,6 +52805,10 @@
   "permRecordOutgoingPayments": "Record payments to members",
   "@permRecordOutgoingPayments": {
     "description": "#2574 purchase payments"
+  },
+  "permRecordProjectTime": "Record own time on projects",
+  "@permRecordProjectTime": {
+    "description": "the right recordProjectTime in the role matrix"
   },
   "permReserveRooms": "Reserve rooms",
   "@permReserveRooms": {
@@ -66793,6 +66813,10 @@
   "@searchWordsFunctionProjectSchedule": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Project schedule\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionProjectTime": "timesheet, hours, work time, record hours",
+  "@searchWordsFunctionProjectTime": {
+    "description": "everyday words that lead the search to the function projectTime"
+  },
   "searchWordsFunctionPromotions": "sale, special offer",
   "@searchWordsFunctionPromotions": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Promotional prices\"; words a person would type, not a translation"
@@ -66920,6 +66944,10 @@
   "searchWordsSettingMenuStaffFirstActivity": "home page, start page",
   "@searchWordsSettingMenuStaffFirstActivity": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Menu: what the staff see first\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingProjectMemberTimeReview": "timesheet, approve hours, check hours",
+  "@searchWordsSettingProjectMemberTimeReview": {
+    "description": "everyday words that lead the search to the setting project.member_time_review"
   },
   "searchWordsSettingPurchaseItemCostMethod": "profit",
   "@searchWordsSettingPurchaseItemCostMethod": {
@@ -72460,6 +72488,10 @@
   "@settingHintPrivacyMemberSelfService": {
     "description": "Shown as the text in settings labels (workspace)."
   },
+  "settingHintProjectMemberTimeReview": "On, the time a member records on a project counts only after somebody entitled accepts it. Off, it counts at once.",
+  "@settingHintProjectMemberTimeReview": {
+    "description": "what the setting project.member_time_review does"
+  },
   "settingHintPurchaseItemCostMethod": "The average: every approved purchase of the item up to the end of the period, weighed by its units. The last purchase: the latest one dated by then. It changes no document, only the margin figures.",
   "@settingHintPurchaseItemCostMethod": {
     "description": "#3294 step 4 items on purchase lines"
@@ -73307,6 +73339,10 @@
   "settingLabelPrivacyMemberSelfService": "Members export and erase their own data directly",
   "@settingLabelPrivacyMemberSelfService": {
     "description": "Shown as the text in settings labels (workspace)."
+  },
+  "settingLabelProjectMemberTimeReview": "Members' time waits for a yes",
+  "@settingLabelProjectMemberTimeReview": {
+    "description": "the setting project.member_time_review"
   },
   "settingLabelPurchaseItemCostMethod": "The cost of an item in the margins is",
   "@settingLabelPurchaseItemCostMethod": {

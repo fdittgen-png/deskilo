@@ -189,6 +189,8 @@ const _switches = <WorkspaceFeature>{
   WorkspaceFeature.instanceWizard,
   // Project schedule: nothing to set up.
   WorkspaceFeature.projectSchedule,
+  // Members' time: the switch and one setting, no step of its own yet.
+  WorkspaceFeature.projectTime,
   // Bring data from a file: nothing to set up.
   WorkspaceFeature.dataTakeOn,
   // Delivery charges: nothing to set up.

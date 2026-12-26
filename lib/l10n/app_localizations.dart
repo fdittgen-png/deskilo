@@ -28522,6 +28522,12 @@ abstract class AppLocalizations {
   /// **'Privacy incident'**
   String get eventTypePrivacyIncident;
 
+  /// the kind of request with which a member's time on a project is decided
+  ///
+  /// In en, this message translates to:
+  /// **'Time on a project'**
+  String get eventTypeProjectTime;
+
   /// Name of the event: a credit note ended the hold on a bill
   ///
   /// In en, this message translates to:
@@ -32577,6 +32583,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Project schedule'**
   String get featureProjectScheduleTitle;
+
+  /// what the feature switch projectTime does, on the features page
+  ///
+  /// In en, this message translates to:
+  /// **'Members on the team of a project record their own hours. The hours count for the project once somebody entitled accepts them. A member never sees a price or a customer.'**
+  String get featureProjectTimeDesc;
+
+  /// the name of the feature switch projectTime
+  ///
+  /// In en, this message translates to:
+  /// **'Members\' time'**
+  String get featureProjectTimeTitle;
 
   /// #4681 promotional prices: featurePromotionsDesc
   ///
@@ -61033,6 +61051,12 @@ abstract class AppLocalizations {
   /// **'Record and reverse the cash paid out to a member for an approved claim.'**
   String get permAllowsRecordOutgoingPayments;
 
+  /// what the right recordProjectTime allows
+  ///
+  /// In en, this message translates to:
+  /// **'Record their own hours on the projects whose team names them, and see whether they were accepted. It shows no price, no customer and nobody else\'s time.'**
+  String get permAllowsRecordProjectTime;
+
   /// what the permission reserveRooms allows
   ///
   /// In en, this message translates to:
@@ -61392,6 +61416,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Record payments to members'**
   String get permRecordOutgoingPayments;
+
+  /// the right recordProjectTime in the role matrix
+  ///
+  /// In en, this message translates to:
+  /// **'Record own time on projects'**
+  String get permRecordProjectTime;
 
   /// name of the permission reserveRooms
   ///
@@ -78011,6 +78041,12 @@ abstract class AppLocalizations {
   /// **'gantt, timeline, deadline, to-do list'**
   String get searchWordsFunctionProjectSchedule;
 
+  /// everyday words that lead the search to the function projectTime
+  ///
+  /// In en, this message translates to:
+  /// **'timesheet, hours, work time, record hours'**
+  String get searchWordsFunctionProjectTime;
+
   /// never shown: everyday words, separated by commas, that lead the search to the function "Promotional prices"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -78202,6 +78238,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'home page, start page'**
   String get searchWordsSettingMenuStaffFirstActivity;
+
+  /// everyday words that lead the search to the setting project.member_time_review
+  ///
+  /// In en, this message translates to:
+  /// **'timesheet, approve hours, check hours'**
+  String get searchWordsSettingProjectMemberTimeReview;
 
   /// never shown: everyday words, separated by commas, that lead the search to the setting "How an item's unit cost is read in the margins"; words a person would type, not a translation
   ///
@@ -84568,6 +84610,12 @@ abstract class AppLocalizations {
   /// **'true: a member can export and erase their own data from the app. false: they file a rights request, which the personal data admin handles. Owners and the personal data admin are never blocked, and filing a request is always open.'**
   String get settingHintPrivacyMemberSelfService;
 
+  /// what the setting project.member_time_review does
+  ///
+  /// In en, this message translates to:
+  /// **'On, the time a member records on a project counts only after somebody entitled accepts it. Off, it counts at once.'**
+  String get settingHintProjectMemberTimeReview;
+
   /// #3294 step 4 items on purchase lines
   ///
   /// In en, this message translates to:
@@ -85839,6 +85887,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Members export and erase their own data directly'**
   String get settingLabelPrivacyMemberSelfService;
+
+  /// the setting project.member_time_review
+  ///
+  /// In en, this message translates to:
+  /// **'Members\' time waits for a yes'**
+  String get settingLabelProjectMemberTimeReview;
 
   /// #3294 step 4 items on purchase lines
   ///

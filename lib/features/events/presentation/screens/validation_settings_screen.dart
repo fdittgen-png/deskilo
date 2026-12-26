@@ -77,6 +77,8 @@ const _cardTypes = [
   EventType.sessionSubstitute,
   // a member's request to be away
   EventType.memberAbsence,
+  // the time a member recorded on a project
+  EventType.projectTime,
   // a practitioner's room reservation, where the business approves them
   EventType.sessionRoomReservation,
 ];

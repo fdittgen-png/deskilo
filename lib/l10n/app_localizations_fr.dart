@@ -18887,6 +18887,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get eventTypePrivacyIncident => 'Incident de confidentialité';
 
   @override
+  String get eventTypeProjectTime => 'Temps sur un projet';
+
+  @override
   String get eventTypePurchaseHoldEnded => 'Blocage d’une facture levé';
 
   @override
@@ -21210,6 +21213,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featureProjectScheduleTitle => 'Planning de projet';
+
+  @override
+  String get featureProjectTimeDesc =>
+      'Les membres de l’équipe d’un projet saisissent leurs propres heures. Les heures comptent pour le projet dès qu’une personne habilitée les accepte. Un membre ne voit jamais un prix ni un client.';
+
+  @override
+  String get featureProjectTimeTitle => 'Temps des membres';
 
   @override
   String get featurePromotionsDesc =>
@@ -39967,6 +39977,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Enregistrer et annuler le paiement versé à un membre pour une demande approuvée.';
 
   @override
+  String get permAllowsRecordProjectTime =>
+      'Saisir ses propres heures sur les projets dont l’équipe nomme la personne, et voir si elles ont été acceptées. Aucun prix, aucun client ni le temps des autres n’apparaît.';
+
+  @override
   String get permAllowsReserveRooms =>
       'Réserver une salle pour soi-même comme praticien, et annuler sa propre réservation, selon les règles de l’entreprise. La réservation d’une autre personne ne peut être ni faite ni annulée.';
 
@@ -40165,6 +40179,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get permRecordOutgoingPayments =>
       'Enregistrer les paiements aux membres';
+
+  @override
+  String get permRecordProjectTime => 'Saisir son temps sur les projets';
 
   @override
   String get permReserveRooms => 'Réserver des salles';
@@ -51247,6 +51264,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'gantt, échéance, calendrier, rétroplanning';
 
   @override
+  String get searchWordsFunctionProjectTime =>
+      'feuille de temps, heures, temps de travail, saisie des heures';
+
+  @override
   String get searchWordsFunctionPromotions =>
       'soldes, offre spéciale, réduction';
 
@@ -51367,6 +51388,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get searchWordsSettingMenuStaffFirstActivity =>
       'accueil, page de départ, première page';
+
+  @override
+  String get searchWordsSettingProjectMemberTimeReview =>
+      'feuille de temps, approuver les heures, vérifier les heures';
 
   @override
   String get searchWordsSettingPurchaseItemCostMethod =>
@@ -55656,6 +55681,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'true : un membre peut exporter et effacer ses données depuis l’application. false : il dépose une demande de droits, traitée par l’administrateur des données personnelles. Les propriétaires et l’administrateur des données personnelles ne sont jamais bloqués, et le dépôt d’une demande reste toujours ouvert.';
 
   @override
+  String get settingHintProjectMemberTimeReview =>
+      'Activé, le temps qu’un membre saisit sur un projet ne compte qu’après l’accord d’une personne habilitée. Désactivé, il compte tout de suite.';
+
+  @override
   String get settingHintPurchaseItemCostMethod =>
       'La moyenne : tous les achats approuvés de l’article jusqu’à la fin de la période, pondérés par leurs unités. Le dernier achat : le plus récent daté d’ici là. Aucune pièce n’est modifiée, seulement les marges.';
 
@@ -56467,6 +56496,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelPrivacyMemberSelfService =>
       'Les membres exportent et effacent eux-mêmes leurs données';
+
+  @override
+  String get settingLabelProjectMemberTimeReview =>
+      'Le temps des membres attend un accord';
 
   @override
   String get settingLabelPurchaseItemCostMethod =>

@@ -82,6 +82,7 @@ String _specialLabel(AppLocalizations l10n, EventType type) => switch (type) {
   EventType.sessionLateCheckIn => l10n.eventTypeSessionLateCheckIn,
   EventType.sessionSubstitute => l10n.eventTypeSessionSubstitute,
   EventType.memberAbsence => l10n.eventTypeMemberAbsence,
+  EventType.projectTime => l10n.eventTypeProjectTime,
   EventType.sessionRoomReservation => l10n.eventTypeSessionRoomReservation,
   _ => l10n.eventTypeUnknown,
 };

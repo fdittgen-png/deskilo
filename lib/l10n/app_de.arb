@@ -10117,6 +10117,7 @@
   },
   "eventTypePriceNegotiation": "Preisverhandlung",
   "eventTypePrivacyIncident": "Datenschutzvorfall",
+  "eventTypeProjectTime": "Zeit auf einem Projekt",
   "eventTypePurchaseHoldEnded": "Zurückhaltung einer Rechnung beendet",
   "eventTypePurchaseTaxQualified": "Umsatzsteuer einer Rechnung angegeben",
   "eventTypeQuota": "Zusätzliche halbe Tage",
@@ -11321,6 +11322,8 @@
   },
   "featureProjectScheduleDesc": "Planen Sie die Aufgaben eines Projekts und was worauf wartet. Das Diagramm zeigt die Meilensteine, das Ende und den Weg, der es bestimmt.",
   "featureProjectScheduleTitle": "Projektzeitplan",
+  "featureProjectTimeDesc": "Mitglieder im Team eines Projekts erfassen ihre eigenen Stunden. Die Stunden zählen für das Projekt, sobald jemand Berechtigtes sie annimmt. Ein Mitglied sieht nie einen Preis oder einen Kunden.",
+  "featureProjectTimeTitle": "Zeit der Mitglieder",
   "featurePromotionsDesc": "Ein Artikel kann einen Aktionspreis mit Beginn und Ende tragen. Solange das Datum des Unternehmens dazwischen liegt, nehmen die Kasse, eine Angebots- oder Rechnungszeile und das Preisschild den Aktionspreis; ein Beleg oder eine Rechnung behält den berechneten Preis.",
   "@featurePromotionsDesc": {
     "description": "#4681 promotional prices: featurePromotionsDesc"
@@ -21050,6 +21053,7 @@
   "permAllowsReadClientRecords": "Die Kundenakte eines Kunden rund um die eigenen Termine mit ihm lesen, oder wenn man ihm zugewiesen ist.",
   "permAllowsRecordClientConsent": "Eine Einwilligung erfassen, die ein Kunde auf Papier oder per E-Mail gegeben hat, oder ihren Widerruf, mit der Angabe, wo sie gegeben wurde.",
   "permAllowsRecordOutgoingPayments": "Die an ein Mitglied für eine genehmigte Forderung gezahlte Summe erfassen und stornieren.",
+  "permAllowsRecordProjectTime": "Die eigenen Stunden auf den Projekten erfassen, in deren Team die Person steht, und sehen, ob sie angenommen wurden. Preise, Kunden und die Zeit anderer erscheinen nicht.",
   "permAllowsReserveRooms": "Einen Raum für sich selbst als Behandler reservieren und die eigene Reservierung stornieren, nach den Regeln des Betriebs. Reservierungen anderer können weder angelegt noch storniert werden.",
   "permAllowsUseMessages": "Unterhaltungen, den Hinweis-Feed und Benachrichtigungen nutzen.",
   "permAllowsViewAnalytics": "Die Betriebszahlen des Space lesen, etwa die Platzauslastung; keine Personen, kein Geld.",
@@ -21176,6 +21180,7 @@
   "@permRecordOutgoingPayments": {
     "description": "#2574 purchase payments"
   },
+  "permRecordProjectTime": "Eigene Zeit auf Projekten erfassen",
   "permReserveRooms": "Räume reservieren",
   "permUseMessages": "Den Messenger nutzen",
   "@permUseMessages": {
@@ -27257,6 +27262,7 @@
   "searchWordsFunctionParking": "auto, stellplatz, garage",
   "searchWordsFunctionPaymentReminders": "überfällig, unbezahlt, mahnung",
   "searchWordsFunctionProjectSchedule": "gantt, balkenplan, termine, abgabe",
+  "searchWordsFunctionProjectTime": "Stundenzettel, Stunden, Arbeitszeit, Zeiterfassung",
   "searchWordsFunctionPromotions": "sonderangebot, rabatt, schlussverkauf",
   "searchWordsFunctionPublicHolidays": "geschlossen, ruhetag, weihnachten",
   "searchWordsFunctionPurchaseOrders": "einkaufen, einkauf, nachbestellen",
@@ -27289,6 +27295,7 @@
   "searchWordsSettingLocaleDefaultCurrency": "euro, franken, pfund, dollar",
   "searchWordsSettingMenuMemberFirstActivity": "startseite, hauptseite, erste seite",
   "searchWordsSettingMenuStaffFirstActivity": "startseite, hauptseite, erste seite",
+  "searchWordsSettingProjectMemberTimeReview": "Stundenzettel, Stunden freigeben, Stunden prüfen",
   "searchWordsSettingPurchaseItemCostMethod": "durchschnittspreis, einkaufspreis, gewinn",
   "searchWordsSettingPurchasePaymentCheckerFromUnits": "vier augen, zahlung freigeben, lieferanten bezahlen, überweisung",
   "searchWordsSettingPurchaseSingleApprovalBelowUnits": "freigabe, unterschreiben, vier augen, abzeichnen",
@@ -29240,6 +29247,7 @@
   },
   "settingHintPresenceResyncAfterAwayMinutes": "Minuten, die die App außer Sicht gewesen sein muss (im Hintergrund, verdeckter Tab, schlafendes Kiosk-Gerät), bevor sie beim Zurückkehren alles neu lädt, was sie zeigt. Ein Fensterwechsel lädt nie neu; eine verlorene Live-Verbindung immer.",
   "settingHintPrivacyMemberSelfService": "true: Ein Mitglied kann seine Daten in der App selbst exportieren und löschen. false: Es stellt eine Betroffenenanfrage, die der oder die Verantwortliche für personenbezogene Daten bearbeitet. Inhaber:innen und diese Rolle werden nie blockiert, und eine Anfrage kann immer gestellt werden.",
+  "settingHintProjectMemberTimeReview": "Eingeschaltet zählt die Zeit, die ein Mitglied auf einem Projekt erfasst, erst, wenn jemand Berechtigtes sie annimmt. Ausgeschaltet zählt sie sofort.",
   "settingHintPurchaseItemCostMethod": "Der Durchschnitt: jeder genehmigte Einkauf des Artikels bis zum Ende des Zeitraums, nach Stückzahl gewichtet. Der letzte Einkauf: der jüngste bis dahin. Es ändert keinen Beleg, nur die Margen.",
   "settingHintPurchasePaymentChecker": "Eine Zahlung ab diesem Betrag darf nicht von der Person erfasst werden, die die zugehörige Rechnung freigegeben hat. Ein Betrag in einer anderen Währung zählt mit dem Wechselkurs, den eine andere Person dafür erfasst hat; sonst erfasst eine andere Person die Zahlung. 0 schaltet die Regel aus.",
   "@settingHintPurchasePaymentChecker": {
@@ -29647,6 +29655,7 @@
   },
   "settingLabelPresenceResyncAfterAwayMinutes": "Nach Abwesenheit neu laden",
   "settingLabelPrivacyMemberSelfService": "Mitglieder exportieren und löschen ihre Daten selbst",
+  "settingLabelProjectMemberTimeReview": "Zeit der Mitglieder wartet auf ein Ja",
   "settingLabelPurchaseItemCostMethod": "Die Kosten eines Artikels in den Margen sind",
   "settingLabelPurchasePaymentChecker": "Eine zweite Person erfasst Zahlungen ab",
   "@settingLabelPurchasePaymentChecker": {

@@ -768,6 +768,7 @@ const _withdrawableTypes = {
   EventType.sessionLateCheckIn,
   EventType.sessionSubstitute,
   EventType.memberAbsence,
+  EventType.projectTime,
   EventType.usageCorrection,
   EventType.usageRecordDelete,
 };

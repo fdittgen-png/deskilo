@@ -202,6 +202,7 @@
         "priceNegotiations": false,
         "privacyRecords": false,
         "projectSchedule": false,
+        "projectTime": false,
         "promotions": false,
         "publicHolidays": false,
         "publicListings": false,

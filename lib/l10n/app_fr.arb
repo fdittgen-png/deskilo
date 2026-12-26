@@ -10117,6 +10117,7 @@
   },
   "eventTypePriceNegotiation": "Négociation tarifaire",
   "eventTypePrivacyIncident": "Incident de confidentialité",
+  "eventTypeProjectTime": "Temps sur un projet",
   "eventTypePurchaseHoldEnded": "Blocage d’une facture levé",
   "eventTypePurchaseTaxQualified": "TVA de la facture indiquée",
   "eventTypeQuota": "Demi-journées supplémentaires",
@@ -11321,6 +11322,8 @@
   },
   "featureProjectScheduleDesc": "Planifiez les tâches d'un projet et ce qui dépend de quoi. Le diagramme montre les jalons, la fin et le chemin qui la détermine.",
   "featureProjectScheduleTitle": "Planning de projet",
+  "featureProjectTimeDesc": "Les membres de l’équipe d’un projet saisissent leurs propres heures. Les heures comptent pour le projet dès qu’une personne habilitée les accepte. Un membre ne voit jamais un prix ni un client.",
+  "featureProjectTimeTitle": "Temps des membres",
   "featurePromotionsDesc": "Un article peut porter un prix promotionnel avec une date de début et de fin. Tant que la date de l’entreprise est entre les deux, la caisse, une ligne de devis ou de facture et l’étiquette de prix prennent le prix promotionnel ; un ticket ou une facture garde le prix facturé.",
   "@featurePromotionsDesc": {
     "description": "#4681 promotional prices: featurePromotionsDesc"
@@ -21050,6 +21053,7 @@
   "permAllowsReadClientRecords": "Lire le dossier client d’un client autour de ses propres rendez-vous avec lui, ou quand il vous est attribué.",
   "permAllowsRecordClientConsent": "Enregistrer un consentement qu’un client a donné sur papier ou par e-mail, ou son retrait, en indiquant où il a été donné.",
   "permAllowsRecordOutgoingPayments": "Enregistrer et annuler le paiement versé à un membre pour une demande approuvée.",
+  "permAllowsRecordProjectTime": "Saisir ses propres heures sur les projets dont l’équipe nomme la personne, et voir si elles ont été acceptées. Aucun prix, aucun client ni le temps des autres n’apparaît.",
   "permAllowsReserveRooms": "Réserver une salle pour soi-même comme praticien, et annuler sa propre réservation, selon les règles de l’entreprise. La réservation d’une autre personne ne peut être ni faite ni annulée.",
   "permAllowsUseMessages": "Utiliser les conversations, le fil des alertes et les notifications.",
   "permAllowsViewAnalytics": "Consulter les chiffres d'activité de l'espace, comme l'occupation ; ni personnes, ni argent.",
@@ -21176,6 +21180,7 @@
   "@permRecordOutgoingPayments": {
     "description": "#2574 purchase payments"
   },
+  "permRecordProjectTime": "Saisir son temps sur les projets",
   "permReserveRooms": "Réserver des salles",
   "permUseMessages": "Utiliser la messagerie",
   "@permUseMessages": {
@@ -27257,6 +27262,7 @@
   "searchWordsFunctionParking": "voiture, garage, stationnement",
   "searchWordsFunctionPaymentReminders": "impayé, en retard, relancer",
   "searchWordsFunctionProjectSchedule": "gantt, échéance, calendrier, rétroplanning",
+  "searchWordsFunctionProjectTime": "feuille de temps, heures, temps de travail, saisie des heures",
   "searchWordsFunctionPromotions": "soldes, offre spéciale, réduction",
   "searchWordsFunctionPublicHolidays": "fermé, congés, pont, noël",
   "searchWordsFunctionPurchaseOrders": "acheter, achat",
@@ -27289,6 +27295,7 @@
   "searchWordsSettingLocaleDefaultCurrency": "euro, franc suisse, livre sterling, dollar, monnaie",
   "searchWordsSettingMenuMemberFirstActivity": "accueil, page de départ, première page",
   "searchWordsSettingMenuStaffFirstActivity": "accueil, page de départ, première page",
+  "searchWordsSettingProjectMemberTimeReview": "feuille de temps, approuver les heures, vérifier les heures",
   "searchWordsSettingPurchaseItemCostMethod": "coût moyen, prix de revient, bénéfice",
   "searchWordsSettingPurchasePaymentCheckerFromUnits": "double signature, valider un paiement, payer un fournisseur, virement",
   "searchWordsSettingPurchaseSingleApprovalBelowUnits": "validation, signature, signer",
@@ -29240,6 +29247,7 @@
   },
   "settingHintPresenceResyncAfterAwayMinutes": "Minutes pendant lesquelles l'application doit être restée hors de vue (en arrière-plan, onglet masqué, borne en veille) avant de relire tout ce qu'elle affiche à son retour. Changer de fenêtre ne relit jamais ; une connexion en direct perdue relit toujours.",
   "settingHintPrivacyMemberSelfService": "true : un membre peut exporter et effacer ses données depuis l’application. false : il dépose une demande de droits, traitée par l’administrateur des données personnelles. Les propriétaires et l’administrateur des données personnelles ne sont jamais bloqués, et le dépôt d’une demande reste toujours ouvert.",
+  "settingHintProjectMemberTimeReview": "Activé, le temps qu’un membre saisit sur un projet ne compte qu’après l’accord d’une personne habilitée. Désactivé, il compte tout de suite.",
   "settingHintPurchaseItemCostMethod": "La moyenne : tous les achats approuvés de l’article jusqu’à la fin de la période, pondérés par leurs unités. Le dernier achat : le plus récent daté d’ici là. Aucune pièce n’est modifiée, seulement les marges.",
   "settingHintPurchasePaymentChecker": "Un paiement d'au moins ce montant ne peut pas être enregistré par la personne qui a approuvé la facture qu'il règle. Un montant dans une autre devise compte au taux de change qu'une autre personne a enregistré pour lui ; sinon, une autre personne enregistre le paiement. 0 désactive la règle.",
   "@settingHintPurchasePaymentChecker": {
@@ -29647,6 +29655,7 @@
   },
   "settingLabelPresenceResyncAfterAwayMinutes": "Relire après une absence",
   "settingLabelPrivacyMemberSelfService": "Les membres exportent et effacent eux-mêmes leurs données",
+  "settingLabelProjectMemberTimeReview": "Le temps des membres attend un accord",
   "settingLabelPurchaseItemCostMethod": "Le coût d’un article dans les marges est",
   "settingLabelPurchasePaymentChecker": "Une seconde personne enregistre les paiements à partir de",
   "@settingLabelPurchasePaymentChecker": {

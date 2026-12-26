@@ -18669,6 +18669,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventTypePrivacyIncident => 'Privacy incident';
 
   @override
+  String get eventTypeProjectTime => 'Time on a project';
+
+  @override
   String get eventTypePurchaseHoldEnded => 'Hold on a bill ended';
 
   @override
@@ -20964,6 +20967,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureProjectScheduleTitle => 'Project schedule';
+
+  @override
+  String get featureProjectTimeDesc =>
+      'Members on the team of a project record their own hours. The hours count for the project once somebody entitled accepts them. A member never sees a price or a customer.';
+
+  @override
+  String get featureProjectTimeTitle => 'Members\' time';
 
   @override
   String get featurePromotionsDesc =>
@@ -39527,6 +39537,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Record and reverse the cash paid out to a member for an approved claim.';
 
   @override
+  String get permAllowsRecordProjectTime =>
+      'Record their own hours on the projects whose team names them, and see whether they were accepted. It shows no price, no customer and nobody else\'s time.';
+
+  @override
   String get permAllowsReserveRooms =>
       'Reserve a room for oneself as the practitioner, and cancel one’s own reservation, within the rules of the business. Nobody else’s reservation can be made or cancelled.';
 
@@ -39719,6 +39733,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permRecordOutgoingPayments => 'Record payments to members';
+
+  @override
+  String get permRecordProjectTime => 'Record own time on projects';
 
   @override
   String get permReserveRooms => 'Reserve rooms';
@@ -50674,6 +50691,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'gantt, timeline, deadline, to-do list';
 
   @override
+  String get searchWordsFunctionProjectTime =>
+      'timesheet, hours, work time, record hours';
+
+  @override
   String get searchWordsFunctionPromotions => 'sale, special offer';
 
   @override
@@ -50785,6 +50806,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get searchWordsSettingMenuStaffFirstActivity =>
       'home page, start page';
+
+  @override
+  String get searchWordsSettingProjectMemberTimeReview =>
+      'timesheet, approve hours, check hours';
 
   @override
   String get searchWordsSettingPurchaseItemCostMethod => 'profit';
@@ -55020,6 +55045,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'true: a member can export and erase their own data from the app. false: they file a rights request, which the personal data admin handles. Owners and the personal data admin are never blocked, and filing a request is always open.';
 
   @override
+  String get settingHintProjectMemberTimeReview =>
+      'On, the time a member records on a project counts only after somebody entitled accepts it. Off, it counts at once.';
+
+  @override
   String get settingHintPurchaseItemCostMethod =>
       'The average: every approved purchase of the item up to the end of the period, weighed by its units. The last purchase: the latest one dated by then. It changes no document, only the margin figures.';
 
@@ -55810,6 +55839,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelPrivacyMemberSelfService =>
       'Members export and erase their own data directly';
+
+  @override
+  String get settingLabelProjectMemberTimeReview =>
+      'Members\' time waits for a yes';
 
   @override
   String get settingLabelPurchaseItemCostMethod =>

@@ -10117,6 +10117,7 @@
   },
   "eventTypePriceNegotiation": "Negoziazione di prezzo",
   "eventTypePrivacyIncident": "Incidente sulla privacy",
+  "eventTypeProjectTime": "Tempo su un progetto",
   "eventTypePurchaseHoldEnded": "Blocco di una fattura terminato",
   "eventTypePurchaseTaxQualified": "IVA della fattura indicata",
   "eventTypeQuota": "Mezze giornate extra",
@@ -11321,6 +11322,8 @@
   },
   "featureProjectScheduleDesc": "Pianifichi le attività di un progetto e che cosa dipende da che cosa. Il diagramma mostra le tappe, la fine e il percorso che la determina.",
   "featureProjectScheduleTitle": "Pianificazione dei progetti",
+  "featureProjectTimeDesc": "I membri del team di un progetto registrano le proprie ore. Le ore contano per il progetto quando una persona autorizzata le accetta. Un membro non vede mai un prezzo o un cliente.",
+  "featureProjectTimeTitle": "Tempo dei membri",
   "featurePromotionsDesc": "Un articolo può avere un prezzo promozionale con una data di inizio e di fine. Finché la data dell’attività è compresa tra le due, la cassa, una riga di preventivo o di fattura e l’etichetta del prezzo applicano il prezzo promozionale; uno scontrino o una fattura mantiene il prezzo addebitato.",
   "@featurePromotionsDesc": {
     "description": "#4681 promotional prices: featurePromotionsDesc"
@@ -21050,6 +21053,7 @@
   "permAllowsReadClientRecords": "Leggere la scheda di un cliente intorno ai propri appuntamenti con lui, o quando si è assegnati.",
   "permAllowsRecordClientConsent": "Registrare un consenso che un cliente ha dato su carta o via e-mail, o la sua revoca, indicando dove è stato dato.",
   "permAllowsRecordOutgoingPayments": "Registrare e annullare il pagamento a un membro per una richiesta approvata.",
+  "permAllowsRecordProjectTime": "Registrare le proprie ore sui progetti il cui team indica la persona, e vedere se sono state accettate. Non mostra prezzi, clienti o il tempo degli altri.",
   "permAllowsReserveRooms": "Prenotare una sala per sé stessi come professionista, e annullare la propria prenotazione, secondo le regole dell’attività. La prenotazione di un’altra persona non può essere fatta né annullata.",
   "permAllowsUseMessages": "Usare conversazioni, il flusso degli avvisi e le notifiche.",
   "permAllowsViewAnalytics": "Consultare i dati operativi dello spazio, come l'occupazione; né persone né denaro.",
@@ -21176,6 +21180,7 @@
   "@permRecordOutgoingPayments": {
     "description": "#2574 purchase payments"
   },
+  "permRecordProjectTime": "Registrare il proprio tempo sui progetti",
   "permReserveRooms": "Prenotare sale",
   "permUseMessages": "Usare la messaggistica",
   "@permUseMessages": {
@@ -27257,6 +27262,7 @@
   "searchWordsFunctionParking": "auto, macchina, garage",
   "searchWordsFunctionPaymentReminders": "scaduto, non pagato, insoluto",
   "searchWordsFunctionProjectSchedule": "gantt, cronoprogramma, scadenza, calendario",
+  "searchWordsFunctionProjectTime": "foglio ore, ore, tempo di lavoro, registrare ore",
   "searchWordsFunctionPromotions": "saldi, offerta speciale, sconto",
   "searchWordsFunctionPublicHolidays": "festa, ponte, natale, chiuso",
   "searchWordsFunctionPurchaseOrders": "comprare, acquisto, riordinare",
@@ -27289,6 +27295,7 @@
   "searchWordsSettingLocaleDefaultCurrency": "euro, franco svizzero, sterlina, dollaro",
   "searchWordsSettingMenuMemberFirstActivity": "pagina iniziale, home, prima pagina",
   "searchWordsSettingMenuStaffFirstActivity": "pagina iniziale, home, prima pagina",
+  "searchWordsSettingProjectMemberTimeReview": "foglio ore, approvare ore, controllare ore",
   "searchWordsSettingPurchaseItemCostMethod": "costo medio, guadagno, utile",
   "searchWordsSettingPurchasePaymentCheckerFromUnits": "doppia firma, approvare un pagamento, pagare un fornitore, bonifico",
   "searchWordsSettingPurchaseSingleApprovalBelowUnits": "firma, firmare",
@@ -29240,6 +29247,7 @@
   },
   "settingHintPresenceResyncAfterAwayMinutes": "Minuti in cui l'app deve essere rimasta fuori vista (in background, una scheda nascosta, un chiosco in standby) prima di rileggere tutto ciò che mostra al ritorno. Cambiare finestra non rilegge mai; una connessione in diretta persa rilegge sempre.",
   "settingHintPrivacyMemberSelfService": "true: un membro può esportare e cancellare i propri dati dall’app. false: presenta una richiesta di diritti, gestita dall’amministratore dei dati personali. I proprietari e l’amministratore dei dati personali non sono mai bloccati, e presentare una richiesta resta sempre possibile.",
+  "settingHintProjectMemberTimeReview": "Se attivo, il tempo che un membro registra su un progetto conta solo quando una persona autorizzata lo accetta. Se disattivo, conta subito.",
   "settingHintPurchaseItemCostMethod": "La media: tutti gli acquisti approvati dell’articolo fino alla fine del periodo, ponderati per unità. L’ultimo acquisto: il più recente datato entro allora. Non cambia alcun documento, solo i margini.",
   "settingHintPurchasePaymentChecker": "Un pagamento di almeno questo importo non può essere registrato da chi ha approvato la fattura che salda. Un importo in un'altra valuta conta al cambio che un'altra persona ha registrato per esso; altrimenti un'altra persona registra il pagamento. 0 disattiva la regola.",
   "@settingHintPurchasePaymentChecker": {
@@ -29647,6 +29655,7 @@
   },
   "settingLabelPresenceResyncAfterAwayMinutes": "Rileggi dopo un'assenza",
   "settingLabelPrivacyMemberSelfService": "I membri esportano e cancellano da soli i propri dati",
+  "settingLabelProjectMemberTimeReview": "Il tempo dei membri attende un sì",
   "settingLabelPurchaseItemCostMethod": "Il costo di un articolo nei margini è",
   "settingLabelPurchasePaymentChecker": "Una seconda persona registra i pagamenti a partire da",
   "@settingLabelPurchasePaymentChecker": {

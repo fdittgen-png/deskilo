@@ -1,0 +1,12 @@
+{
+  "@@locale": "fr",
+  "featureProjectTimeTitle": "Temps des membres",
+  "featureProjectTimeDesc": "Les membres de l’équipe d’un projet saisissent leurs propres heures. Les heures comptent pour le projet dès qu’une personne habilitée les accepte. Un membre ne voit jamais un prix ni un client.",
+  "searchWordsFunctionProjectTime": "feuille de temps, heures, temps de travail, saisie des heures",
+  "permRecordProjectTime": "Saisir son temps sur les projets",
+  "permAllowsRecordProjectTime": "Saisir ses propres heures sur les projets dont l’équipe nomme la personne, et voir si elles ont été acceptées. Aucun prix, aucun client ni le temps des autres n’apparaît.",
+  "settingLabelProjectMemberTimeReview": "Le temps des membres attend un accord",
+  "settingHintProjectMemberTimeReview": "Activé, le temps qu’un membre saisit sur un projet ne compte qu’après l’accord d’une personne habilitée. Désactivé, il compte tout de suite.",
+  "searchWordsSettingProjectMemberTimeReview": "feuille de temps, approuver les heures, vérifier les heures",
+  "eventTypeProjectTime": "Temps sur un projet"
+}

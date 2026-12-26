@@ -179,7 +179,8 @@ begin
     insert into rights values (r.n, r.step, regexp_replace(pg_temp.got(r.op, r.data), '^\{.*', 'done'));
   end loop;
 end $$;
-select is(r.got, p.answer, a.op || ' asked by ' || p.who) from rights r join people p using (n) join asks a using (step) order by n, step;
+-- add and remove are also a member's, with a right of its own: who has neither is told of that one
+select is(r.got, case when a.op in ('add', 'remove') and p.answer like 'P0001 %' then 'DKN01 {"reason": "right"}' else p.answer end, a.op || ' asked by ' || p.who) from rights r join people p using (n) join asks a using (step) order by n, step;
 
 select * from finish();
 rollback;

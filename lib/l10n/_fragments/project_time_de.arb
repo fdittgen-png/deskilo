@@ -1,0 +1,12 @@
+{
+  "@@locale": "de",
+  "featureProjectTimeTitle": "Zeit der Mitglieder",
+  "featureProjectTimeDesc": "Mitglieder im Team eines Projekts erfassen ihre eigenen Stunden. Die Stunden zählen für das Projekt, sobald jemand Berechtigtes sie annimmt. Ein Mitglied sieht nie einen Preis oder einen Kunden.",
+  "searchWordsFunctionProjectTime": "Stundenzettel, Stunden, Arbeitszeit, Zeiterfassung",
+  "permRecordProjectTime": "Eigene Zeit auf Projekten erfassen",
+  "permAllowsRecordProjectTime": "Die eigenen Stunden auf den Projekten erfassen, in deren Team die Person steht, und sehen, ob sie angenommen wurden. Preise, Kunden und die Zeit anderer erscheinen nicht.",
+  "settingLabelProjectMemberTimeReview": "Zeit der Mitglieder wartet auf ein Ja",
+  "settingHintProjectMemberTimeReview": "Eingeschaltet zählt die Zeit, die ein Mitglied auf einem Projekt erfasst, erst, wenn jemand Berechtigtes sie annimmt. Ausgeschaltet zählt sie sofort.",
+  "searchWordsSettingProjectMemberTimeReview": "Stundenzettel, Stunden freigeben, Stunden prüfen",
+  "eventTypeProjectTime": "Zeit auf einem Projekt"
+}

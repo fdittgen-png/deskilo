@@ -71,7 +71,7 @@ select is((select string_agg(t || ': ' || coalesce(public.event_type_waits_for_d
                                                                   'session_below_minimum', 'session_pass_ending', 'session_request_accepted',
                                                                   'session_request_declined', 'session_join_request',
                                                                   'session_room_reservation', 'session_room_reserved',
-                                                                  'session_room_moved', 'session_teacher_account', 'sole_decision', 'purchase_tax_qualified', 'purchase_hold_ended', 'member_absence') union all select 'no_such_type') x(t)
+                                                                  'session_room_moved', 'session_teacher_account', 'sole_decision', 'purchase_tax_qualified', 'purchase_hold_ended', 'member_absence', 'project_time') union all select 'no_such_type') x(t)
             where public.event_type_waits_for_decision(t) is distinct from pg_temp.old_waits_for_decision(t)),
           null, 'whether a type waits for a decision is what it was, for every type and for a type with no row');
 select is((select string_agg(t || ': ' || public.event_type_view_permissions(t)::text || ' was '
@@ -80,7 +80,7 @@ select is((select string_agg(t || ': ' || public.event_type_view_permissions(t):
                                                                   'session_below_minimum', 'session_pass_ending', 'session_request_accepted',
                                                                   'session_request_declined', 'session_join_request',
                                                                   'session_room_reservation', 'session_room_reserved',
-                                                                  'session_room_moved', 'session_teacher_account', 'sole_decision', 'purchase_tax_qualified', 'purchase_hold_ended', 'member_absence') union all select 'no_such_type') x(t)
+                                                                  'session_room_moved', 'session_teacher_account', 'sole_decision', 'purchase_tax_qualified', 'purchase_hold_ended', 'member_absence', 'project_time') union all select 'no_such_type') x(t)
             where public.event_type_view_permissions(t) is distinct from pg_temp.old_view_permissions(t)),
           null, 'who reads a type is what it was, for every type and for a type with no row');
 select is(public.event_type_waits_for_decision('session_late_check_in')::text || ' '

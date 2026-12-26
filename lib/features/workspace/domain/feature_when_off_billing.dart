@@ -12,6 +12,10 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
     ['project_schedule_v1'],
     'the chart of the tasks of a project',
   ),
+  WorkspaceFeature.projectTime: Refuses(
+    ['project_member_time'],
+    'the time members record themselves; whoever may invoice records time as before',
+  ),
   WorkspaceFeature.deliveryCharges: Refuses(
     ['save_charge_code_v1'],
     'freight and packing that come onto a quote or an order by themselves',

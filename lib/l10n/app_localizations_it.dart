@@ -18833,6 +18833,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get eventTypePrivacyIncident => 'Incidente sulla privacy';
 
   @override
+  String get eventTypeProjectTime => 'Tempo su un progetto';
+
+  @override
   String get eventTypePurchaseHoldEnded => 'Blocco di una fattura terminato';
 
   @override
@@ -21144,6 +21147,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featureProjectScheduleTitle => 'Pianificazione dei progetti';
+
+  @override
+  String get featureProjectTimeDesc =>
+      'I membri del team di un progetto registrano le proprie ore. Le ore contano per il progetto quando una persona autorizzata le accetta. Un membro non vede mai un prezzo o un cliente.';
+
+  @override
+  String get featureProjectTimeTitle => 'Tempo dei membri';
 
   @override
   String get featurePromotionsDesc =>
@@ -39863,6 +39873,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Registrare e annullare il pagamento a un membro per una richiesta approvata.';
 
   @override
+  String get permAllowsRecordProjectTime =>
+      'Registrare le proprie ore sui progetti il cui team indica la persona, e vedere se sono state accettate. Non mostra prezzi, clienti o il tempo degli altri.';
+
+  @override
   String get permAllowsReserveRooms =>
       'Prenotare una sala per sé stessi come professionista, e annullare la propria prenotazione, secondo le regole dell’attività. La prenotazione di un’altra persona non può essere fatta né annullata.';
 
@@ -40059,6 +40073,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get permRecordOutgoingPayments => 'Registrare i pagamenti ai soci';
+
+  @override
+  String get permRecordProjectTime =>
+      'Registrare il proprio tempo sui progetti';
 
   @override
   String get permReserveRooms => 'Prenotare sale';
@@ -51108,6 +51126,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'gantt, cronoprogramma, scadenza, calendario';
 
   @override
+  String get searchWordsFunctionProjectTime =>
+      'foglio ore, ore, tempo di lavoro, registrare ore';
+
+  @override
   String get searchWordsFunctionPromotions => 'saldi, offerta speciale, sconto';
 
   @override
@@ -51230,6 +51252,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get searchWordsSettingMenuStaffFirstActivity =>
       'pagina iniziale, home, prima pagina';
+
+  @override
+  String get searchWordsSettingProjectMemberTimeReview =>
+      'foglio ore, approvare ore, controllare ore';
 
   @override
   String get searchWordsSettingPurchaseItemCostMethod =>
@@ -55497,6 +55523,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'true: un membro può esportare e cancellare i propri dati dall’app. false: presenta una richiesta di diritti, gestita dall’amministratore dei dati personali. I proprietari e l’amministratore dei dati personali non sono mai bloccati, e presentare una richiesta resta sempre possibile.';
 
   @override
+  String get settingHintProjectMemberTimeReview =>
+      'Se attivo, il tempo che un membro registra su un progetto conta solo quando una persona autorizzata lo accetta. Se disattivo, conta subito.';
+
+  @override
   String get settingHintPurchaseItemCostMethod =>
       'La media: tutti gli acquisti approvati dell’articolo fino alla fine del periodo, ponderati per unità. L’ultimo acquisto: il più recente datato entro allora. Non cambia alcun documento, solo i margini.';
 
@@ -56308,6 +56338,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelPrivacyMemberSelfService =>
       'I membri esportano e cancellano da soli i propri dati';
+
+  @override
+  String get settingLabelProjectMemberTimeReview =>
+      'Il tempo dei membri attende un sì';
 
   @override
   String get settingLabelPurchaseItemCostMethod =>

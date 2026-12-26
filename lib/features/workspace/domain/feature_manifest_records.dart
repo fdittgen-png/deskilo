@@ -41,6 +41,15 @@ const Map<WorkspaceFeature, FeatureManifestEntry> recordsFeatureManifest = {
     defaultOn: false,
     since: 1360,
   ),
+  // Members on a project's team record their own hours. The hours count once somebody entitled accepts them. Asked for.
+  WorkspaceFeature.projectTime: FeatureManifestEntry(
+    feature: WorkspaceFeature.projectTime,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.standaloneInvoicing,
+    defaultOn: false,
+    since: 1404,
+  ),
   // Customers, suppliers, items and opening stock come from files of another system. Every line is checked first, and a
   // person sees what would be refused before anything is written.
   WorkspaceFeature.dataTakeOn: FeatureManifestEntry(
