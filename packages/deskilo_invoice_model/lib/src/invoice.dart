@@ -51,6 +51,8 @@ sealed class InvoiceLine with _$InvoiceLine {
     Map<String, Object?>? text,
     /// #4162 — a `commercial` line's exact facts; read `quantityText`.
     CommercialLine? commercial,
+    /// What a line of the month's invoice sells as the server said it, `goods` or `service`; '' where it did not.
+    @Default('') String sells,
   }) = _InvoiceLine;
 }
 

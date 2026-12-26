@@ -3,7 +3,7 @@
 -- same lines by hand, and compares the lines and the whole preview of both. Then the VAT of the days, the goods that leave
 -- the stock, and what stays unpaid of an invoice that is paid in parts. Rolled back.
 begin;
-select plan(30);
+select plan(31);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00001395' || lpad(n::text, 4, '0'))::uuid;
@@ -26,9 +26,11 @@ $f$;
 create function pg_temp.due(p_draft uuid) returns void language sql as $f$
   update public.standalone_invoice_drafts set due_on = public.workspace_today(workspace_id) + 30 where id = p_draft
 $f$;
--- a preview without the ids of its lines, which no two drafts share
+-- a preview without the ids of its lines, which no two drafts share, and without the answer that hours are a service, which
+-- moves no amount and which nobody typed
 create function pg_temp.seen(p_draft uuid) returns jsonb language sql volatile as $f$
   select regexp_replace(public.preview_standalone_invoice_v1(workspace_id, id, revision)::text, '"line_id": "[^"]+"', '"line_id": ""', 'g')::jsonb
+         #- '{preview,lines,0,commercial,sells}' #- '{preview,lines,1,commercial,sells}' #- '{preview,lines,2,commercial,sells}'
     from public.standalone_invoice_drafts where id = p_draft
 $f$;
 -- a line as the draft editor sends it
@@ -53,7 +55,7 @@ begin
   b := pg_temp.seen(by_hand);
   return coalesce((select sum((l #>> '{commercial,amounts,net_minor}')::bigint) || ' ' || sum((l #>> '{commercial,amounts,tax_minor}')::bigint) || ' '
       || sum((l ->> 'amount_cents')::bigint) from jsonb_array_elements(a #> '{preview,lines}') l), a ->> 'missing')
-    || case when a = b and (select jsonb_agg((l - 'line_id') || jsonb_build_object('quantity', trim_scale((l ->> 'quantity')::numeric), 'unit_price', trim_scale((l ->> 'unit_price')::numeric)) order by o)
+    || case when a = b and (select jsonb_agg((l - 'line_id' - 'sells') || jsonb_build_object('quantity', trim_scale((l ->> 'quantity')::numeric), 'unit_price', trim_scale((l ->> 'unit_price')::numeric)) order by o)
         from jsonb_array_elements(made.lines) with ordinality t(l, o)) = (select jsonb_agg((l - 'line_id') || jsonb_build_object('quantity', trim_scale((l ->> 'quantity')::numeric),
         'unit_price', trim_scale((l ->> 'unit_price')::numeric)) order by o) from jsonb_array_elements(hand) with ordinality t(l, o)) then ' as typed' else ' DIFFERS' end;
 end
@@ -165,6 +167,10 @@ select ok((select o #>> '{sales,ready}' = '12500' and o ->> 'cost' = '4000' and 
 do $$ begin perform pg_temp.invoice(101, 511, '{631}'); end $$;
 select is((select (l ->> 'quantity') || ' x ' || (l ->> 'unit_price') from public.standalone_invoice_drafts d, jsonb_array_elements(d.lines) l
   where d.id = (select invoice from public.project_entries where id = pg_temp.u(631))), '5 x 25.00', 'the sales line is 125.00');
+select is((select string_agg(distinct x.kind || '=' || coalesce(l ->> 'sells', '-'), ', ') from public.project_entries x
+             join public.standalone_invoice_drafts d on d.id = x.invoice, jsonb_array_elements(d.lines) l
+            where l ->> 'line_id' = x.invoice_line::text and x.workspace_id = pg_temp.u(101)), 'Sale=-, Time=service',
+  'hours are a service, a sale without an item says nothing');
 select ok((select l.net_cents = 4000 and l.quantity = 5 and l.unit = 'piece' and not exists (select from jsonb_each_text(to_jsonb(l)) f where f.value ~ '^(125|12500|25|2500)(\.0+)?$') from public.purchase_lines l
   where l.purchase_id = (select bill from public.project_entries where id = pg_temp.u(631))), 'the supplier''s line is 40.00 and names no price');
 

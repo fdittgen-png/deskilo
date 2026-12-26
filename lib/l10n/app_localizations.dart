@@ -49845,6 +49845,30 @@ abstract class AppLocalizations {
   /// **'Draft saved, but its prices could not be read back. Save it again before you go on.'**
   String get linePricesUnchecked;
 
+  /// Answer to lineSellsQuestion: the line sells goods
+  ///
+  /// In en, this message translates to:
+  /// **'Goods'**
+  String get lineSellsGoods;
+
+  /// Help under lineSellsQuestion
+  ///
+  /// In en, this message translates to:
+  /// **'Without an answer the invoice states neither goods nor services.'**
+  String get lineSellsHelp;
+
+  /// Question on a line typed freely of a quote, an order or an invoice: what the line sells
+  ///
+  /// In en, this message translates to:
+  /// **'Goods or service?'**
+  String get lineSellsQuestion;
+
+  /// Answer to lineSellsQuestion: the line sells a service
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get lineSellsService;
+
   /// Under the unit of a line whose service is sold in a unit the business does not offer
   ///
   /// In en, this message translates to:
@@ -94723,6 +94747,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'this rental is on another line too. Remove one of the two'**
   String get standaloneFieldRentalTwice;
+
+  /// A part of a line that is missing or wrong, in the list of what an invoice still needs
+  ///
+  /// In en, this message translates to:
+  /// **'whether it is goods or a service'**
+  String get standaloneFieldSells;
 
   /// #4510 FIN-05 service catalogue as a line source: standaloneFieldService
   ///

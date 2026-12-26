@@ -3910,6 +3910,7 @@ Hoy ha prestado un servicio a un cliente concreto (una consulta, una clase, un e
 
 - Otro cliente u otra fecha de prestación trae el precio que vale para ellos. Un precio que usted escribió se mantiene, igual que el precio de un borrador guardado. Si un precio no se pudo leer, se dice bajo el precio.
 - El tipo de IVA muestra siempre su cifra y su origen: el artículo, el servicio o el tipo habitual de la empresa. Una empresa que no cobra IVA no ve ningún tipo, solo el motivo vigente.
+- Una empresa francesa que cobra IVA ve **¿Bien o servicio?** en una línea escrita con palabras. Su factura indica entonces si factura bienes, servicios o ambos; mientras una línea quede sin respuesta, no indica nada. Un artículo o un servicio del catálogo y un alquiler lo dicen por sí mismos.
 - La lista **Unidad** contiene las unidades de su empresa y, con ellas, hora, día, semana, mes, año y tarifa fija. Una línea nueva empieza por pieza.
 - El precio acordado con un cliente vale también en una factura, aunque la empresa no use ni presupuestos ni pedidos. Si el precio no se puede leer, un precio que usted escribió se queda, y la línea dice **No se pudo leer el precio configurado. Inténtelo de nuevo.**; ningún otro precio ocupa su lugar.
 - El mismo campo de cliente aparece en un presupuesto y en un pedido. Un **Cliente sin nombre** todavía no tiene nombre: elíjalo y se abrirá su ficha para que pueda escribirlo.

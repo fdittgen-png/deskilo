@@ -3910,6 +3910,7 @@ Oggi ha reso un servizio a un cliente indicato (una consulenza, una lezione, un 
 
 - Un altro cliente o un’altra data della prestazione porta il prezzo che vale per loro. Un prezzo digitato resta, come il prezzo di una bozza salvata. Se un prezzo non è stato letto, è detto sotto il prezzo.
 - L’aliquota IVA mostra sempre la sua cifra e l’origine: l’articolo, il servizio o l’aliquota abituale dell’azienda. Un’azienda che non applica l’IVA non vede alcuna aliquota, solo il motivo in vigore.
+- Un'azienda francese che applica l'IVA vede **Bene o servizio?** su una riga scritta a parole. La sua fattura indica allora se addebita beni, servizi o entrambi; finché una riga resta senza risposta, non indica nulla. Un articolo o un servizio del catalogo e un noleggio lo dicono da soli.
 - L’elenco **Unità** contiene le unità della sua azienda e, insieme, ora, giorno, settimana, mese, anno e forfait. Una nuova riga parte dal pezzo.
 - Il prezzo concordato con un cliente vale anche su una fattura, anche se l’azienda non usa né preventivi né ordini. Se il prezzo non può essere letto, un prezzo digitato resta, e la riga dice **Impossibile leggere il prezzo configurato. Riprovare.**; nessun altro prezzo prende il suo posto.
 - Lo stesso campo cliente si trova su un preventivo e su un ordine. Un **Cliente senza nome** non ha ancora un nome: lo scelga e si apre la sua scheda, dove può inserirlo.

@@ -171,6 +171,19 @@ class DemoInvoiceQueries implements InvoiceQueries {
     required String requestId,
   }) => _outcome(workspaceId, requestId);
 
+  /// The month's line of a ledger [entry]; a [rental] and a package are services by what they are, and the ledger names no
+  /// article for any other charge.
+  InvoiceLine _ledgerLine(LedgerEntry entry, {required bool rental}) {
+    final credit = entry.kind == LedgerKind.credit;
+    return InvoiceLine(
+      kind: entry.category.name,
+      label: entry.description,
+      // credits net against the charges: the total is what is still owed
+      amountCents: credit ? -entry.amountCents : entry.amountCents,
+      sells: !credit && (rental || entry.category == LedgerCategory.package) ? 'service' : '',
+    );
+  }
+
   /// Mirrors invoice_lines_for (0062): positions derive EXCLUSIVELY
   /// from the period's statement + confirmed ledger charges — nothing
   /// is accepted from the caller. #4833 -- from the member's OWN statement
@@ -182,6 +195,7 @@ class DemoInvoiceQueries implements InvoiceQueries {
         (source == null ? null : demoMemberStatement(_m, source, memberId, period)) ??
         _m.statements[period] ??
         _m.statement.copyWith(period: period);
+    final rentals = demoRentalsOfMonth(_m, memberId, period).toList();
     return [
       if (s.feeCents > 0)
         InvoiceLine(
@@ -220,7 +234,7 @@ class DemoInvoiceQueries implements InvoiceQueries {
           label: '',
           amountCents: s.deskSupplementCents,
         ),
-      for (final entry in _m.ledger.followedBy(demoRentalsOfMonth(_m, memberId, period)))
+      for (final entry in _m.ledger.followedBy(rentals))
         if (entry.memberId == memberId &&
             entry.period == period &&
             ((entry.kind == LedgerKind.charge &&
@@ -233,15 +247,7 @@ class DemoInvoiceQueries implements InvoiceQueries {
                     (entry.category == LedgerCategory.payment ||
                         entry.category == LedgerCategory.expense ||
                         entry.category == LedgerCategory.adjustment))))
-          InvoiceLine(
-            kind: entry.category.name,
-            label: entry.description,
-            // 0063 — credits net against the charges: the total IS
-            // the solde.
-            amountCents: entry.kind == LedgerKind.credit
-                ? -entry.amountCents
-                : entry.amountCents,
-          ),
+          _ledgerLine(entry, rental: rentals.contains(entry)),
     ];
   }
 }

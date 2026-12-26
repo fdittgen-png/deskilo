@@ -56,6 +56,8 @@ insert into listed (sig, reason) values
    'writes or checks: returns nothing, or a refusal about a booking the caller may change'),
   ('financial_command_outcome_v1(uuid,uuid)',
    'returns only the caller''s own events, none of a restricted type'),
+  ('invoice_lines_for(uuid,text)',
+   'refuses as member_statement does; of the event only whether the service it names is an article from the stock'),
   ('invoice_payment_received(uuid)',
    'callable by the service role only'),
   ('credit_note_refund_needs_approval(uuid,integer)',

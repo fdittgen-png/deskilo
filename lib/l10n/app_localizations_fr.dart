@@ -32800,6 +32800,19 @@ class AppLocalizationsFr extends AppLocalizations {
       'Brouillon enregistré, mais ses prix n\'ont pas pu être relus. Enregistrez-le de nouveau avant de continuer.';
 
   @override
+  String get lineSellsGoods => 'Bien';
+
+  @override
+  String get lineSellsHelp =>
+      'Sans réponse, la facture n’indique ni biens ni services.';
+
+  @override
+  String get lineSellsQuestion => 'Bien ou service ?';
+
+  @override
+  String get lineSellsService => 'Prestation de services';
+
+  @override
   String lineServiceUnitNotOffered(String unit) {
     return 'Le service se vend en « $unit », une unité que votre entreprise ne propose pas. La ligne compte des pièces.';
   }
@@ -62282,6 +62295,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get standaloneFieldRentalTwice =>
       'cette location figure aussi sur une autre ligne. Retirez l’une des deux';
+
+  @override
+  String get standaloneFieldSells => 's’il s’agit d’un bien ou d’un service';
 
   @override
   String get standaloneFieldService =>

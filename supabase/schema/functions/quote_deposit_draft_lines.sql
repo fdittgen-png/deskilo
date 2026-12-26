@@ -54,7 +54,7 @@ begin
              'line_id', md5('quote_deposit:' || p_draft_id::text || ':' || s.o)::uuid,
              'description', v_label, 'quantity', '1',
              'unit_price', trim_scale((s.p ->> 'gross_minor')::numeric / power(10::numeric, v_digits))::text,
-             'basis', 'gross', 'base_quantity', '1', 'supply', s.p ->> 'supply', 'vat_rate_id', s.p ->> 'vat_rate_id',
+             'basis', 'gross', 'base_quantity', '1', 'supply', s.p ->> 'supply', 'sells', s.p ->> 'sells', 'vat_rate_id', s.p ->> 'vat_rate_id',
              'unit', jsonb_build_object('code', 'piece', 'label', 'pc', 'un_ece_code', 'H87'),
              -- the share is kept here until the deposit is issued; the invoice's line says role and kind only
              'deposit', jsonb_build_object('role', 'asked', 'for', s.p ->> 'for', 'percent', trim_scale(p_percent)))) order by s.o)

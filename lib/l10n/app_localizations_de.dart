@@ -32782,6 +32782,19 @@ class AppLocalizationsDe extends AppLocalizations {
       'Entwurf gespeichert, aber seine Preise konnten nicht zurückgelesen werden. Speichern Sie ihn erneut, bevor Sie fortfahren.';
 
   @override
+  String get lineSellsGoods => 'Ware';
+
+  @override
+  String get lineSellsHelp =>
+      'Ohne Antwort nennt die Rechnung weder Waren noch Dienstleistungen.';
+
+  @override
+  String get lineSellsQuestion => 'Ware oder Dienstleistung?';
+
+  @override
+  String get lineSellsService => 'Dienstleistung';
+
+  @override
   String lineServiceUnitNotOffered(String unit) {
     return 'Die Leistung wird in „$unit“ verkauft, einer Einheit, die Ihr Betrieb nicht anbietet. Die Zeile zählt Stück.';
   }
@@ -62190,6 +62203,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get standaloneFieldRentalTwice =>
       'diese Vermietung steht auch in einer anderen Zeile. Entfernen Sie eine der beiden';
+
+  @override
+  String get standaloneFieldSells => 'ob es Ware oder eine Dienstleistung ist';
 
   @override
   String get standaloneFieldService =>
