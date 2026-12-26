@@ -153,8 +153,8 @@ select is(pg_temp.as_user(5, format('select public.counterparts_v1(%L)::text', p
 select is(pg_temp.as_user(5, format('select public.counterparts_v1(%L)::text', pg_temp.u(102))), '[]', 'and none of the buyer''s');
 select is(pg_temp.as_user(2, format('select public.counterparts_v1(%L)::text', pg_temp.u(102)), true), 'ERR DKN01', 'an assistant reads none');
 select is(pg_temp.as_user(2, 'select count(*)::text from public.interworkspace_orders'), 'ERR 42501', 'the table itself is not read');
-select is(pg_temp.accept(3, 102, (select id from t where k = 'q'), 1), 'ERR 42501', 'a person without the right to purchase accepts nothing');
-select is(pg_temp.accept(3, 102, gen_random_uuid(), 1), 'ERR 42501', 'and is not told whether a proposal is there');
+select is(pg_temp.accept(3, 102, (select id from t where k = 'q'), 1), 'ERR DKN01', 'a person without the right to purchase accepts nothing');
+select is(pg_temp.accept(3, 102, gen_random_uuid(), 1), 'ERR DKN01', 'and is not told whether a proposal is there');
 select is(pg_temp.accept(2, 102, (select id from t where k = 'q'), 1, true), 'ERR DKN01', 'nor does an assistant');
 select is(pg_temp.accept(5, 103, (select id from t where k = 'q'), 1), 'ERR DKQ01', 'a third business does not find the proposal');
 select is(pg_temp.accept(1, 101, (select id from t where k = 'q'), 1), 'ERR DKQ01', 'and the seller does not accept its own');
@@ -327,7 +327,7 @@ do $do$ begin update public.workspaces set role_permissions = '{"admin": ["issue
 select is(pg_temp.reads(3, 102, (select id from t where k = 'i')) ->> 'can_add_items', 'false', 'who purchases and does not write the items is offered nothing');
 select is(pg_temp.adds(3, 102, (select id from t where k = 'i'), 1, 41), 'ERR DKN01', 'and adds nothing: no right is lent');
 do $do$ begin update public.workspaces set role_permissions = '{"admin": ["issueInvoices"], "member": []}' where id = pg_temp.u(102); end $do$;
-select is(pg_temp.adds(3, 102, (select id from t where k = 'i'), 1, 41), 'ERR 42501', 'nor does a person who may not purchase');
+select is(pg_temp.adds(3, 102, (select id from t where k = 'i'), 1, 41), 'ERR DKN01', 'nor does a person who may not purchase');
 select is(pg_temp.adds(2, 102, (select id from t where k = 'i'), 1, 41, true), 'ERR DKN01', 'nor an assistant');
 select is(pg_temp.adds(1, 101, (select id from t where k = 'i'), 1, 41), 'ERR DKQ01', 'nor the seller');
 select is(pg_temp.adds(5, 103, (select id from t where k = 'i'), 1, 41), 'ERR DKQ01', 'nor a third business');

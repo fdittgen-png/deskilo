@@ -202,6 +202,7 @@ class Counterpart {
     required this.terms,
     required this.proposedAt,
     this.partnerId,
+    this.accepted = false,
     this.canAnswer = false,
     this.canAddItems = false,
     this.reason = '',
@@ -226,6 +227,7 @@ class Counterpart {
       revision: r.integer('revision'),
       terms: CounterpartTerms.fromJson(r.raw('payload')),
       proposedAt: r.dateTime('proposed_at'),
+      accepted: r.stringOrNull('answered_at') != null && r.stringOr('reason').isEmpty,
       canAnswer: r.isTrue('can_answer'),
       canAddItems: r.isTrue('can_add_items'),
       reason: r.stringOr('reason'),
@@ -264,6 +266,9 @@ class Counterpart {
   final int revision;
   final CounterpartTerms terms;
   final DateTime proposedAt;
+
+  /// Whether it was accepted, also after its link ended: the document is offered to nobody else then.
+  final bool accepted;
 
   /// Whether the open business can answer now.
   final bool canAnswer;

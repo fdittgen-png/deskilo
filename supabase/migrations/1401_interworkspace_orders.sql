@@ -151,7 +151,7 @@ create or replace function public.interworkspace_writer(p_workspace_id uuid)
 returns void language plpgsql stable security definer set search_path = '' as $fn$
 begin
   if (public.has_permission(p_workspace_id, 'issueInvoices') or public.has_permission(p_workspace_id, 'managePurchases')) is not true then
-    raise exception 'linked orders are written by whoever writes the orders of the business' using errcode = '42501';
+    raise exception 'linked orders are written by whoever writes the orders of the business' using errcode = 'DKN01';
   end if;
 end;
 $fn$;

@@ -136,6 +136,7 @@ class FakeCounterpartRepository implements CounterpartRepository {
       revision: r.revision,
       terms: now.terms,
       proposedAt: now.proposedAt,
+      accepted: r.documents.length > 1,
       canAnswer: received && r.state == CounterpartState.proposed,
       canAddItems: received && side == CounterpartSide.buyer && open && adds,
       reason: now.reason,

@@ -281,6 +281,29 @@ void main() {
     expect(_send, findsNothing);
   });
 
+  testWidgets('its link ended, the document can go to the business the customer is linked with now', (tester) async {
+    final page = await _open(tester, _phone, links: const {'first': 'Atelier Nord'});
+    page.shared.end(page.propose(to: 'second'));
+    await _again(tester, page);
+    expect(_says('The link with Atelier Sud has ended'), findsOneWidget);
+    await tester.ensureVisible(_send);
+    expect(find.descendant(of: _send, matching: find.text('Send to Atelier Nord in DesKilo')), findsOneWidget);
+    await tester.tap(_send);
+    await _settle(tester);
+    expect((await page.shared.of('first'))!.single.state, CounterpartState.proposed);
+    expect(_says('Waits for Atelier Nord since'), findsOneWidget);
+  });
+
+  testWidgets('what one business accepted is offered to no other', (tester) async {
+    final page = await _open(tester, _phone, links: const {'first': 'Atelier Nord'});
+    final id = page.propose(to: 'second');
+    await page.shared.accept('second', id, version: 1, requestId: 'r-1');
+    page.shared.end(id);
+    await _again(tester, page);
+    expect(_says('The link with Atelier Sud has ended'), findsOneWidget);
+    expect(_send, findsNothing);
+  });
+
   for (final kind in const [CounterpartKind.salesOrder, CounterpartKind.purchaseOrder]) {
     testWidgets('the ${kind.wire} is sent from its page and says that it waits', (tester) async {
       final page = await _open(tester, _phone, kind: kind);

@@ -74,14 +74,17 @@ class _CounterpartCardState extends ConsumerState<CounterpartCard> {
     };
   }
 
-  /// The businesses the current revision can go to, with their names: the one it was sent to while its link stands, and
-  /// each linked one before it was sent to any.
+  /// The businesses the current revision can go to, with their names: the one it was sent to while its link stands; before
+  /// it was sent to any, or once that link is gone, each linked one. What was accepted goes to nobody.
   Map<String, String> _reachable(Counterpart? row) {
-    if (widget.revision == null) return const {};
+    if (widget.revision == null || (row?.accepted ?? false)) return const {};
     final linked = _linked();
-    if (row == null) return {for (final MapEntry(:key, :value) in linked.entries) key: filmedName(ref, key, value)};
+    final open = row == null || row.state == CounterpartState.ended || row.state == CounterpartState.refused;
     return {
-      if (row.partnerId case final id? when linked.containsKey(id)) id: filmedName(ref, id, row.partner),
+      if (row?.partnerId case final id? when linked.containsKey(id))
+        id: filmedName(ref, id, row!.partner)
+      else if (open)
+        for (final MapEntry(:key, :value) in linked.entries) key: filmedName(ref, key, value),
     };
   }
 
@@ -111,7 +114,9 @@ class _CounterpartCardState extends ConsumerState<CounterpartCard> {
     // shared orders that cannot be read are none here: the document is written as ever
     final rows = ref.watch(counterpartsProvider(widget.workspaceId)).settled;
     if (rows == null) return const SizedBox.shrink();
-    final row = rows.where((r) => r.documents[widget.kind] == widget.documentId).firstOrNull;
+    // one that stands comes before those that have ended
+    final own = rows.where((r) => r.documents[widget.kind] == widget.documentId);
+    final row = own.where((r) => r.state != CounterpartState.ended).firstOrNull ?? own.firstOrNull;
     final reachable = _reachable(row);
     if (row == null && reachable.isEmpty) return const SizedBox.shrink();
     final l10n = context.l10n;
@@ -143,7 +148,7 @@ class _CounterpartCardState extends ConsumerState<CounterpartCard> {
               ),
             ],
             for (final MapEntry(key: partnerId, value: business) in reachable.entries)
-              if (_sendLabel(l10n, row, business, revision) case final send?) ...[
+              if (_sendLabel(l10n, row?.partnerId == partnerId ? row : null, business, revision) case final send?) ...[
                 const SizedBox(height: AppSpacing.md),
                 FilledButton(
                   key: ValueKey(reachable.length == 1 ? 'counterpart-send' : 'counterpart-send-$partnerId'),
