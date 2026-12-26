@@ -90668,6 +90668,24 @@ abstract class AppLocalizations {
   /// **'Charge the fees'**
   String get setupGoalChargeFees;
 
+  /// Setup guide: choosing the first goal failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your choice was not saved. What counted before still counts.'**
+  String get setupGoalChoiceFailed;
+
+  /// Setup guide: the chosen first goal was refused because its function is off.
+  ///
+  /// In en, this message translates to:
+  /// **'This function is off by now, so nothing has changed. Choose something else.'**
+  String get setupGoalChoiceOff;
+
+  /// Setup guide: the button that opens the list of goals while no goal counts.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get setupGoalChoose;
+
   /// Setup: a goal in the list of goals, beside the other kinds of booking
   ///
   /// In en, this message translates to:
@@ -90698,11 +90716,29 @@ abstract class AppLocalizations {
   /// **'Open the plan'**
   String get setupGoalOpenPlan;
 
+  /// Setup guide: the question above the first goal, and the title of the list of goals.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you want to do first?'**
+  String get setupGoalQuestion;
+
   /// Card of the setup guide once the steps before the first goal are done.
   ///
   /// In en, this message translates to:
   /// **'Everything is ready'**
   String get setupGoalReady;
+
+  /// Setup guide: marks the goal in the list that is usual for the kind of business.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested'**
+  String get setupGoalSuggested;
+
+  /// Setup guide: the button under the list of goals that takes the marked one.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with this'**
+  String get setupGoalTake;
 
   /// Setup: whether the first booking or invoice is possible is not known. Beside it stands Try again.
   ///

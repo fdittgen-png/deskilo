@@ -12,5 +12,11 @@
   "setupGoalNameClass": "Reciba la primera reserva de una clase",
   "setupGoalNameAppointment": "Reciba su primera cita",
   "setupGoalNamePlace": "Reciba la primera reserva de una plaza",
-  "searchWordsSettingBusinessFirstGoal": "primer objetivo, configuración, empezar, por dónde empezar"
+  "searchWordsSettingBusinessFirstGoal": "primer objetivo, configuración, empezar, por dónde empezar",
+  "setupGoalQuestion": "¿Qué quiere hacer primero?",
+  "setupGoalChoose": "Elegir",
+  "setupGoalSuggested": "Sugerido",
+  "setupGoalTake": "Empezar por esto",
+  "setupGoalChoiceFailed": "Su elección no se ha guardado. Sigue valiendo lo anterior.",
+  "setupGoalChoiceOff": "Esta función está desactivada ahora, así que nada ha cambiado. Elija otra cosa."
 }

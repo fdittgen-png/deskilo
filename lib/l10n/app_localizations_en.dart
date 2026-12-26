@@ -59038,6 +59038,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupGoalChargeFees => 'Charge the fees';
 
   @override
+  String get setupGoalChoiceFailed =>
+      'Your choice was not saved. What counted before still counts.';
+
+  @override
+  String get setupGoalChoiceOff =>
+      'This function is off by now, so nothing has changed. Choose something else.';
+
+  @override
+  String get setupGoalChoose => 'Choose';
+
+  @override
   String get setupGoalNameAppointment => 'Take your first appointment';
 
   @override
@@ -59053,7 +59064,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupGoalOpenPlan => 'Open the plan';
 
   @override
+  String get setupGoalQuestion => 'What do you want to do first?';
+
+  @override
   String get setupGoalReady => 'Everything is ready';
+
+  @override
+  String get setupGoalSuggested => 'Suggested';
+
+  @override
+  String get setupGoalTake => 'Start with this';
 
   @override
   String get setupGoalUnchecked => 'Could not be checked';

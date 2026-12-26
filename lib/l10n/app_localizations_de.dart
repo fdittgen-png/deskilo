@@ -59647,6 +59647,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupGoalChargeFees => 'Beiträge berechnen';
 
   @override
+  String get setupGoalChoiceFailed =>
+      'Ihre Auswahl wurde nicht gespeichert. Es gilt weiter, was vorher galt.';
+
+  @override
+  String get setupGoalChoiceOff =>
+      'Diese Funktion ist inzwischen aus, deshalb hat sich nichts geändert. Wählen Sie etwas anderes.';
+
+  @override
+  String get setupGoalChoose => 'Auswählen';
+
+  @override
   String get setupGoalNameAppointment => 'Nehmen Sie den ersten Termin an';
 
   @override
@@ -59662,7 +59673,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupGoalOpenPlan => 'Plan öffnen';
 
   @override
+  String get setupGoalQuestion => 'Was möchten Sie zuerst tun?';
+
+  @override
   String get setupGoalReady => 'Alles ist bereit';
+
+  @override
+  String get setupGoalSuggested => 'Vorgeschlagen';
+
+  @override
+  String get setupGoalTake => 'Damit beginnen';
 
   @override
   String get setupGoalUnchecked => 'Konnte nicht geprüft werden';

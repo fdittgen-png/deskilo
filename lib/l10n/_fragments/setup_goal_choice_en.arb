@@ -54,5 +54,29 @@
   "searchWordsSettingBusinessFirstGoal": "first goal, setup, get started, where to begin",
   "@searchWordsSettingBusinessFirstGoal": {
     "description": "words a person types who looks for the setting business.first_goal, separated by commas"
+  },
+  "setupGoalQuestion": "What do you want to do first?",
+  "@setupGoalQuestion": {
+    "description": "Setup guide: the question above the first goal, and the title of the list of goals."
+  },
+  "setupGoalChoose": "Choose",
+  "@setupGoalChoose": {
+    "description": "Setup guide: the button that opens the list of goals while no goal counts."
+  },
+  "setupGoalSuggested": "Suggested",
+  "@setupGoalSuggested": {
+    "description": "Setup guide: marks the goal in the list that is usual for the kind of business."
+  },
+  "setupGoalTake": "Start with this",
+  "@setupGoalTake": {
+    "description": "Setup guide: the button under the list of goals that takes the marked one."
+  },
+  "setupGoalChoiceFailed": "Your choice was not saved. What counted before still counts.",
+  "@setupGoalChoiceFailed": {
+    "description": "Setup guide: choosing the first goal failed."
+  },
+  "setupGoalChoiceOff": "This function is off by now, so nothing has changed. Choose something else.",
+  "@setupGoalChoiceOff": {
+    "description": "Setup guide: the chosen first goal was refused because its function is off."
   }
 }

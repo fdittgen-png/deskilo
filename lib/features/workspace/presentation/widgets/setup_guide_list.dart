@@ -27,6 +27,7 @@ import '../setup_step_words.dart';
 import 'sample_data_card.dart';
 import 'setup_advanced_settings.dart';
 import 'setup_goal_answer_line.dart';
+import 'setup_goal_question.dart';
 import 'setup_guide_rows.dart';
 import 'setup_no_invoicing_banner.dart';
 import 'setup_return_bar.dart';
@@ -46,19 +47,54 @@ class SetupListBeside {
   final bool readyShown;
 }
 
-/// The setup guide's list, with its own reading, failure and retry.
-class SetupGuideList extends ConsumerWidget {
+/// The setup guide's list, with its own reading, failure and retry. The live updates do not say that a quote was sent or time
+/// was recorded, so the list reads the guide again whenever it is shown.
+class SetupGuideList extends ConsumerStatefulWidget {
   const SetupGuideList({super.key, this.beside});
 
   /// Null on a narrow window, where a step opens as a page of its own.
   final SetupListBeside? beside;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<SetupGuideList> createState() => _SetupGuideListState();
+}
+
+class _SetupGuideListState extends ConsumerState<SetupGuideList> {
+  /// Whether another page or a sheet lies over this one.
+  bool _away = false;
+
+  /// Reads again what a banner elsewhere has kept since it was read.
+  @override
+  void initState() {
+    super.initState();
+    final workspaceId = ref.read(currentWorkspaceProvider).value?.id;
+    if (workspaceId == null) return;
+    final container = ProviderScope.containerOf(context, listen: false);
+    final kept = workspaceSetupStatusProvider(workspaceId);
+    if (container.exists(kept) && !container.read(kept).isLoading) _afterFrame(workspaceId);
+  }
+
+  /// Reads the guide again once its page is on top again: what was done on the page over it answers nothing.
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final current = ModalRoute.isCurrentOf(context) ?? true;
+    final workspaceId = ref.read(currentWorkspaceProvider).value?.id;
+    if (current && _away && workspaceId != null) _afterFrame(workspaceId);
+    _away = !current;
+  }
+
+  /// Reads the guide of [workspaceId] again after this frame, in which nothing may be marked as changed.
+  void _afterFrame(String workspaceId) => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (mounted) ref.invalidate(workspaceSetupStatusProvider(workspaceId));
+  });
+
+  @override
+  Widget build(BuildContext context) {
     final workspace = ref.watch(currentWorkspaceProvider);
     void again() => ref.invalidate(currentWorkspaceProvider);
     return switch (workspace) {
-      AsyncData(:final value?) => _read(context, ref, value.id),
+      AsyncData(:final value?) => _read(value.id),
       AsyncError(:final error) => _Unavailable(
         child: ReadFailureBanner(
           key: const ValueKey('setup-guide-workspace-unavailable'),
@@ -80,14 +116,15 @@ class SetupGuideList extends ConsumerWidget {
   }
 
   /// The list of the business [workspaceId], or why it cannot be read.
-  Widget _read(BuildContext context, WidgetRef ref, String workspaceId) {
+  Widget _read(String workspaceId) {
     Future<void> reload() async => ref.invalidate(workspaceSetupStatusProvider(workspaceId));
     return switch (ref.watch(visibleSetupStatusProvider(workspaceId))) {
       AsyncData(:final value) => _GuideList(
         workspaceId: workspaceId,
+        status: value,
         plan: SetupGuidePlan.of(value),
         reload: reload,
-        beside: beside,
+        beside: widget.beside,
       ),
       AsyncError(:final error) => _Unavailable(
         child: SetupReadFailed(
@@ -112,9 +149,16 @@ class _Unavailable extends StatelessWidget {
 
 /// The list once the status is read.
 class _GuideList extends ConsumerWidget {
-  const _GuideList({required this.workspaceId, required this.plan, required this.reload, required this.beside});
+  const _GuideList({
+    required this.workspaceId,
+    required this.status,
+    required this.plan,
+    required this.reload,
+    required this.beside,
+  });
 
   final String workspaceId;
+  final SetupStatus status;
   final SetupGuidePlan plan;
 
   /// Reads the guide again.
@@ -144,6 +188,7 @@ class _GuideList extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (beside != null) _PaneTitle(text: l10n.setupGuideTitle),
+                SetupGoalQuestion(workspaceId: workspaceId, status: status),
                 if (goal != null) SetupGoalHeading(goal: goal),
                 if (_answerAbove case final answer?)
                   Padding(
@@ -163,7 +208,7 @@ class _GuideList extends ConsumerWidget {
                     onKeep: () => _act(context, ref, next),
                   ),
                 if (goal != null && plan.ready && !(beside?.readyShown ?? false))
-                  SetupReadyCard(workspaceId: workspaceId, goal: goal, onReturn: reload),
+                  SetupReadyCard(workspaceId: workspaceId, goal: goal),
                 for (final s in plan.othersOfGoal) _row(context, ref, s),
                 _fold(context, ref, (
                   id: 'later',

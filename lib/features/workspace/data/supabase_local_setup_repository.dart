@@ -46,6 +46,19 @@ class SupabaseLocalSetupRepository implements LocalSetupRepository {
       );
 
   @override
+  Future<void> chooseFirstGoal(String workspaceId, SetupGoal? goal) async {
+    try {
+      await _client.rpc<Object?>(
+        'setup_goal_choose_v1',
+        params: {'p_workspace': workspaceId, 'p_goal': goal?.code ?? 'none'},
+      );
+    } on PostgrestException catch (e, st) {
+      if (e.code == DkCode.dkx11) Error.throwWithStackTrace(const SetupGoalOff(), st);
+      rethrow;
+    }
+  }
+
+  @override
   Future<List<ReadinessSection>> sections(String workspaceId) async =>
       ReadinessSection.listFromJson(
         await _client.rpc<Object?>(

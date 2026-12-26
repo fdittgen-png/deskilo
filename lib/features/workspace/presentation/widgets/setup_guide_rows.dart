@@ -13,8 +13,8 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../../../l10n/dictionary_labels.dart';
+import '../../application/setup_goal_choosing.dart';
 import '../../application/setup_step_actions.dart';
 import '../../domain/setup_status.dart';
 import '../../domain/workspace_feature.dart';
@@ -25,7 +25,7 @@ import '../setup_step_values.dart';
 import '../setup_step_words.dart';
 import 'setup_goal_answer_line.dart';
 
-/// The first goal as the heading of the list, and under it the only counter. All steps done is not said over a piece that is
+/// The first goal as the heading of the list, and under it the only counter, for a goal that has steps. All steps done is not said over a piece that is
 /// still missing: the card below names it, and the two together would contradict each other.
 class SetupGoalHeading extends StatelessWidget {
   const SetupGoalHeading({required this.goal, super.key});
@@ -48,7 +48,7 @@ class SetupGoalHeading extends StatelessWidget {
               style: theme.textTheme.headlineSmall,
             ),
           ),
-          if (goal.can is! SetupGoalLacks || goal.done < goal.steps.length)
+          if (goal.steps.isNotEmpty && (goal.can is! SetupGoalLacks || goal.done < goal.steps.length))
             Semantics(
               container: true,
               liveRegion: true,
@@ -181,40 +181,15 @@ class SetupNextCard extends ConsumerWidget {
 /// The card once every step before the goal is settled: the one button that
 /// does what the goal is about, or, when the goal cannot be done or nobody could
 /// check it, what is said about that instead.
-class SetupReadyCard extends ConsumerStatefulWidget {
-  const SetupReadyCard({required this.workspaceId, required this.goal, required this.onReturn, super.key});
+class SetupReadyCard extends ConsumerWidget {
+  const SetupReadyCard({required this.workspaceId, required this.goal, super.key});
   final String workspaceId;
   final SetupFirstGoal goal;
 
-  /// Called when the person is back from doing it, to read the guide again.
-  final VoidCallback onReturn;
-
   @override
-  ConsumerState<SetupReadyCard> createState() => _SetupReadyCardState();
-}
-
-class _SetupReadyCardState extends ConsumerState<SetupReadyCard> {
-  bool _away = false;
-
-  /// A new invoice opens over the guide and answers nothing, so the card
-  /// itself notices when its page is on top again.
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final current = ModalRoute.isCurrentOf(context) ?? true;
-    if (current && _away) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) widget.onReturn();
-      });
-    }
-    _away = !current;
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final goal = widget.goal;
     return Card(
       key: const ValueKey('setup-guide-ready'),
       margin: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -227,10 +202,10 @@ class _SetupReadyCardState extends ConsumerState<SetupReadyCard> {
           children: [
             ...switch (goal.can) {
               // an older server does not say it: the steps are all there is to go by
-              null => _can(context, l10n.setupGoalReady),
-              final SetupGoalCan can => _can(context, setupGoalAnswerWords(l10n, goal.goal, can)),
+              null => _can(context, ref, l10n.setupGoalReady),
+              final SetupGoalCan can => _can(context, ref, setupGoalAnswerWords(l10n, goal.goal, can)),
               final answer => [
-                SetupGoalAnswerLine(workspaceId: widget.workspaceId, goal: goal.goal, answer: answer),
+                SetupGoalAnswerLine(workspaceId: workspaceId, goal: goal.goal, answer: answer),
               ],
             },
           ],
@@ -240,8 +215,8 @@ class _SetupReadyCardState extends ConsumerState<SetupReadyCard> {
   }
 
   /// That the goal can be done, in [words], and the button that does it.
-  List<Widget> _can(BuildContext context, String words) {
-    final (label, run) = _act(context, context.l10n);
+  List<Widget> _can(BuildContext context, WidgetRef ref, String words) {
+    final (label, run) = _act(context, ref);
     return [
       Text(words, style: Theme.of(context).textTheme.titleLarge),
       const SizedBox(height: AppSpacing.sm),
@@ -251,8 +226,9 @@ class _SetupReadyCardState extends ConsumerState<SetupReadyCard> {
 
   /// The act of the goal and its name. The new invoice is the line of the New
   /// menu; who may not write one is led to the invoices instead.
-  (String, VoidCallback) _act(BuildContext context, AppLocalizations l10n) {
-    switch (widget.goal.goal) {
+  (String, VoidCallback) _act(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    switch (goal.goal) {
       case SetupGoal.invoice:
         final create = ref
             .watch(overviewNewActionsProvider)(context, ref)
@@ -270,9 +246,12 @@ class _SetupReadyCardState extends ConsumerState<SetupReadyCard> {
       case SetupGoal.membershipFee:
         return (l10n.setupGoalChargeFees, () => context.go(Routes.money));
       case SetupGoal.quote:
-        return (l10n.quotesNew, () => context.go(Routes.moneyQuoteNew));
+        return (l10n.quotesNew, () => context.push(Routes.moneyQuoteNew));
       case SetupGoal.time:
-        return (l10n.projectsMenu, () => context.go(Routes.moneyProjects));
+        final project = ref.watch(setupTimePageProvider).value;
+        return project == null
+            ? (l10n.projectsMenu, () => context.push(Routes.moneyProjects))
+            : (l10n.memberTimeRecord, () => context.push(project));
     }
   }
 }

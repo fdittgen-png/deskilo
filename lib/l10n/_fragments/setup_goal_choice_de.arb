@@ -12,5 +12,11 @@
   "setupGoalNameClass": "Nehmen Sie die erste Kursbuchung an",
   "setupGoalNameAppointment": "Nehmen Sie den ersten Termin an",
   "setupGoalNamePlace": "Nehmen Sie die erste Platzbuchung an",
-  "searchWordsSettingBusinessFirstGoal": "erstes ziel, einrichtung, loslegen, womit anfangen"
+  "searchWordsSettingBusinessFirstGoal": "erstes ziel, einrichtung, loslegen, womit anfangen",
+  "setupGoalQuestion": "Was möchten Sie zuerst tun?",
+  "setupGoalChoose": "Auswählen",
+  "setupGoalSuggested": "Vorgeschlagen",
+  "setupGoalTake": "Damit beginnen",
+  "setupGoalChoiceFailed": "Ihre Auswahl wurde nicht gespeichert. Es gilt weiter, was vorher galt.",
+  "setupGoalChoiceOff": "Diese Funktion ist inzwischen aus, deshalb hat sich nichts geändert. Wählen Sie etwas anderes."
 }

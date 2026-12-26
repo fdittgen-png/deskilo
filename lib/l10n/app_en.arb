@@ -77639,6 +77639,18 @@
   "@setupGoalChargeFees": {
     "description": "Button of the ready card: opens the page where the members' fees are charged."
   },
+  "setupGoalChoiceFailed": "Your choice was not saved. What counted before still counts.",
+  "@setupGoalChoiceFailed": {
+    "description": "Setup guide: choosing the first goal failed."
+  },
+  "setupGoalChoiceOff": "This function is off by now, so nothing has changed. Choose something else.",
+  "@setupGoalChoiceOff": {
+    "description": "Setup guide: the chosen first goal was refused because its function is off."
+  },
+  "setupGoalChoose": "Choose",
+  "@setupGoalChoose": {
+    "description": "Setup guide: the button that opens the list of goals while no goal counts."
+  },
   "setupGoalNameAppointment": "Take your first appointment",
   "@setupGoalNameAppointment": {
     "description": "Setup: a goal in the list of goals, beside the other kinds of booking"
@@ -77659,9 +77671,21 @@
   "@setupGoalOpenPlan": {
     "description": "Button of the ready card: opens the plan, where a place is booked."
   },
+  "setupGoalQuestion": "What do you want to do first?",
+  "@setupGoalQuestion": {
+    "description": "Setup guide: the question above the first goal, and the title of the list of goals."
+  },
   "setupGoalReady": "Everything is ready",
   "@setupGoalReady": {
     "description": "Card of the setup guide once the steps before the first goal are done."
+  },
+  "setupGoalSuggested": "Suggested",
+  "@setupGoalSuggested": {
+    "description": "Setup guide: marks the goal in the list that is usual for the kind of business."
+  },
+  "setupGoalTake": "Start with this",
+  "@setupGoalTake": {
+    "description": "Setup guide: the button under the list of goals that takes the marked one."
   },
   "setupGoalUnchecked": "Could not be checked",
   "@setupGoalUnchecked": {

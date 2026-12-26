@@ -65,17 +65,45 @@ class SetupFirstGoal {
   SetupFirstGoal answered(SetupGoalAnswer answer) =>
       SetupFirstGoal(goal: goal, steps: steps, reached: reached, can: answer);
 
-  /// This goal with its steps as [among] has them; null when none is there.
-  SetupFirstGoal? withStepsOf(List<SetupStepStatus> among) {
+  /// This goal with its steps as [among] has them; null when none is left. One without steps of its own stays, and so does
+  /// one that is [kept] whatever is left: the owner's choice.
+  SetupFirstGoal? withStepsOf(List<SetupStepStatus> among, {bool kept = false}) {
     final ids = {for (final s in steps) s.step};
-    final kept = [
+    final left = [
       for (final id in ids)
         for (final s in among)
           if (s.step == id) s,
     ];
-    return kept.isEmpty ? null : SetupFirstGoal(goal: goal, steps: kept, reached: reached, can: can);
+    if (left.isEmpty && ids.isNotEmpty && !kept) return null;
+    return SetupFirstGoal(goal: goal, steps: left, reached: reached, can: can);
   }
 }
+
+/// The goals a business can choose from, and what its owner chose.
+class SetupGoalChoices {
+  const SetupGoalChoices({this.goals = const [], this.chosen = false, this.none = false});
+
+  /// The goals whose function is on, the usual ones of the kind first; empty from a server that offers no choice, and then
+  /// nobody is asked.
+  final List<SetupGoal> goals;
+
+  /// Whether the goal that counts is the owner's own choice; false for the one the kind suggests.
+  final bool chosen;
+
+  /// Whether the owner wants no goal in the guide any more.
+  final bool none;
+}
+
+/// The server took a chosen goal no longer: its function is off by now, or it knows no such goal.
+class SetupGoalOff implements Exception {
+  const SetupGoalOff();
+}
+
+/// The goal the guide suggests to a business of the main kind [kind] at [status]: the one that counts while the owner has
+/// chosen none, else the first of the kind's own that there is to choose; null when there is none.
+SetupGoal? suggestedSetupGoal(KnownBusinessKind? kind, SetupStatus status) => status.goalChoices.chosen
+    ? _orderOf(kind).where(status.goalChoices.goals.contains).firstOrNull
+    : status.firstGoal?.goal;
 
 /// The goals of a business that has not said its kind, or one this app does
 /// not know.

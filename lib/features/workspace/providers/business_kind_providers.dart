@@ -82,7 +82,8 @@ AsyncValue<SetupStatus> visibleSetupStatus(Ref ref, String workspaceId) {
         ? s.withoutSteps(setupStepsHiddenWithoutPlaces(kind))
         : s;
     return switch (settings) {
-      AsyncData() when shown.firstGoal == null =>
+      // a server that offers a choice says itself that no goal counts; only one whose steps are hidden here is replaced
+      AsyncData() when shown.firstGoal == null && (s.goalChoices.goals.isEmpty || s.firstGoal != null) =>
         shown.withGoalOfKind(kind?.code, features: features),
       _ => shown,
     };
