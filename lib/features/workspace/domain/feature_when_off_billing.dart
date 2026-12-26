@@ -24,6 +24,10 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
     ['customer_item_code_resolve_v1', 'customer_item_codes_v1', 'save_customer_item_code_v1'],
     'the numbers a customer uses for your articles; a confirmed order keeps those it was given',
   ),
+  WorkspaceFeature.interWorkspaceOrders: Refuses(
+    ['propose_counterpart_v1', 'accept_counterpart_v1', 'add_counterpart_item_v1'],
+    'an order proposed to a linked business and accepted there; what waits is still sent back',
+  ),
   WorkspaceFeature.invoicingWizard: ShownNoMore('the guided close of the month and its reminder among the tasks'),
   WorkspaceFeature.expenseRepartition: Refuses(
     ['distribute_expense', 'set_repartition_rule'],
@@ -82,7 +86,7 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
     "a member's own prices; the tariff applies again",
   ),
   WorkspaceFeature.moneyTab: Refuses(
-    ['replace_fee_bands'],
+    ['replace_fee_bands', 'site_rental_book_v1', 'space_rental_book_series_v1', 'space_rental_book_v2'],
     'every page of money, for the business and for its members',
   ),
   WorkspaceFeature.accessorySupplements: ShownNoMore(

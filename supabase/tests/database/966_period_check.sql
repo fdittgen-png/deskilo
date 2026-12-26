@@ -387,8 +387,8 @@ select is(pg_temp.after($q$
   $q$, $q$ select pg_temp.states(c) || ' ' || (c::jsonb #>> '{postings,reason}') from (select pg_temp.checked('2026-10-01', '2026-10-31') as c) x $q$),
   'unavailable | clean unavailable clean clean clean the chart cannot be read', 'a section that fails says why, the others still answer');
 select is(pg_temp.after($q$
-    create or replace function public.customer_statement_items(p_workspace_id uuid, p_member_id uuid, p_cutoff timestamptz)
-    returns table(currency text, kind text, item_id uuid, amount_cents bigint, sort_at timestamptz, sort_key text, line jsonb)
+    create or replace function public.customer_statement_items_of(p_workspace_id uuid, p_member_ids uuid[], p_cutoff timestamptz)
+    returns table(member_id uuid, currency text, kind text, item_id uuid, amount_cents bigint, sort_at timestamptz, sort_key text, line jsonb)
     language plpgsql stable security definer set search_path = public as 'begin raise exception ''no history''; end';
   $q$, $q$ select pg_temp.states(pg_temp.checked('2026-10-01', '2026-10-31')) $q$),
   'unavailable | unavailable clean clean clean clean', 'the receivables too');

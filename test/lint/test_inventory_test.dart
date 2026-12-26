@@ -216,6 +216,8 @@ void main() {
     write('integration_test/i_test.dart', "$header// I.\nvoid main() {}\n");
     write('tool/store_assets/s_test.dart', "$header// S.\nvoid main() {}\n");
     write('elsewhere/stray_test.dart', '// nobody runs me\n');
+    // what a run beside this one leaves for a moment is not a test of the project
+    write('shard/left_test.dart', '// a result, gone in a second\n');
 
     final rows = {for (final e in classify(root: root.path)) e.path: e};
     expect(rows.values.map((e) => e.action).toSet(), {'UNREVIEWED'},

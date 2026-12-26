@@ -220,7 +220,7 @@ Usted quiere ver el conjunto antes de elegir nada. DesKilo agrupa sus funciones 
 **Conviene saber**
 
 - Un espacio nuevo arranca con un conjunto sensato de funciones activadas; no tiene que decidir una por una. Desactivar una función solo detiene lo nuevo y no borra nada.
-- Una función que depende de otra la activa consigo, y la pantalla indica qué se ha activado. Véase [Un interruptor de función](Guia-de-usuario#un-interruptor-de-función).
+- Una función que depende de otra la activa consigo, tras una pregunta que nombra todo lo que se activa. Véase [Un interruptor de función](Guia-de-usuario#un-interruptor-de-función).
 - Las funciones marcadas como alfa piden su consentimiento al activarlas. Las funciones en beta llevan una pequeña marca y no preguntan nada.
 
 **Véase también:** [Activar y desactivar funciones](Guia-de-usuario#activar-o-desactivar-procesos-enteros)
@@ -635,7 +635,7 @@ Todo lo demás es Plataforma y está desactivado: quiosco y credenciales, varias
 
 Usted quiere activar algo con la seguridad de que funciona, o desactivar algo sin romper lo que depende de ello.
 
-Muchas funciones cuelgan de otra. **Pagos en línea** necesita **Pestaña Finanzas**; **Recordatorios de pago** necesita **Facturas**; **Recordatorios de pago automáticos** necesita **Recordatorios de pago**; **Declaraciones de IVA** necesita **Gestión del IVA**, que a su vez necesita **Facturas**. En la lista de **Interruptores**, una función que necesita otra muestra **Requiere** seguido del nombre de su función de origen.
+Muchas funciones cuelgan de otra. **Pagos en línea** necesita **Pestaña Finanzas**; **Recordatorios de pago** necesita **Facturas**; **Recordatorios de pago automáticos** necesita **Recordatorios de pago**; **Declaraciones de IVA** necesita **Gestión del IVA**, que a su vez necesita **Facturas**. En la lista de **Interruptores**, una función que necesita otra muestra **Requiere** seguido de los nombres de lo que necesita.
 
 *Qué hace la aplicación*
 
@@ -871,6 +871,7 @@ Después reciba una entrega, mueva mercancías a una estantería y saque una: la
 - Una empresa que ha activado las existencias pero aún no tiene ubicación ni artículo ve **Añadir su primera ubicación** y **Añadir su primer artículo** en la página Existencias.
 - Desactivar una función no borra nada: lo registrado se conserva y se puede leer de nuevo.
 - Pruébelo primero en la demostración, donde la tienda ya lleva existencias. Vea [Desactivar no borra nada](#desactivar-no-borra-nada).
+- **Pedidos con empresas vinculadas.** Cuando un cliente o proveedor suyo es una empresa vinculada, los presupuestos y pedidos van y vienen sin escribirse dos veces. Las dos empresas activan **Pedidos con empresas vinculadas**. El vendedor necesita además **Pedidos de clientes**, y **Presupuestos de clientes** para los presupuestos; el comprador, **Compras** y **Pedir a los proveedores**. Puede contestar quien puede escribir el pedido. Vea [Pedidos con empresas vinculadas](Guia-de-usuario#pedidos-con-empresas-vinculadas).
 
 **Véase también:** [El orden para activar las funciones](#el-orden-para-activar-las-cosas) · [Funciones que necesitan otras](#funciones-que-necesitan-otras-funciones)
 
@@ -1085,6 +1086,7 @@ Usted quiere un lugar que diga, para las funciones principales, qué obtienen lo
 | **Gestión del IVA** | Tipos de IVA y selectores (Beta). | **Facturas**, régimen de IVA | Administrador/a de facturación |
 | **Declaraciones de IVA** | La declaración periódica. | **Gestión del IVA** | Administrador/a de facturación |
 | **Grupos de IVA**, **Versiones de los tipos de IVA**, **IVA según el cliente** | Un tratamiento del IVA más fino. | **Gestión del IVA** | Administrador/a de facturación |
+| **Pedidos con empresas vinculadas** | Un presupuesto o un pedido va a una empresa vinculada, que lo acepta y tiene su propio pedido (Beta). | **Pedidos de clientes** en el vendedor, **Pedir a los proveedores** en el comprador, un vínculo entre ambos | Propietario |
 
 *Documentos e información, Operaciones, Integraciones*
 
@@ -2370,7 +2372,7 @@ Quiere saber cuáles de sus errores señalará la aplicación y dónde lo hará,
 
 | Protección | Qué detecta | Dónde se ve |
 |---|---|---|
-| Una función que necesita otra | Una función no puede funcionar sin la que necesita. Activar una función activa la función de la que depende y nombra lo que se ha activado. Desactivar la función de la que otras dependen retiene las dependientes y conserva su propia elección. | **Funciones**: el flujo de activación con su vista previa, **Requiere…** y *Esperando la función de arriba* |
+| Una función que necesita otra | Una función no puede funcionar sin la que necesita. Activar una función activa lo que necesita, tras una pregunta que lo nombra todo. Desactivar la función de la que otras dependen retiene las dependientes y conserva su propia elección. | **Funciones**: el flujo de activación con su vista previa, **Requiere…** y *Esperando la función de arriba* |
 | Un proceso retenido | Una función que está activada pero espera algo que está desactivado. | **Funciones**, vista **Procesos**: el estado **Requiere atención** y su filtro |
 | La lista de preparación | Una línea por ámbito del espacio, con su estado, quién actúa y dónde se configura. Ámbitos: **Días de apertura, zona horaria y moneda**, **Puestos reservables en el plano**, **Planes de membresía y tarifas**, **Invitar a los primeros miembros**, **Cómo pagan los miembros**, **Roles y quién valida las solicitudes**, **Exportación y recuperación**, **Lo que pueden hacer los miembros**, **Datos que necesitan sus funciones (identidad, banco, plataformas)**, **Una primera reserva** y, cuando proceda, **La identidad legal y la dirección del espacio** (solo con **Facturas** activada), **Servidor y versión de la base de datos** y **Acceso de asistentes (opcional)** (este último solo con la interfaz MCP activada). | **Configuración de este espacio**, en la parte superior de [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business) |
 | La línea que impide una primera reserva | Los ámbitos que la lista marca como **Necesario para una primera reserva**: una zona horaria, una moneda, un día laborable abierto, un puesto, miembros que tengan **Reservar y usar las reservas** (un espacio nuevo no les concede nada) y, cuando una regla de validación de cualquier tipo pide más validadores de los que existen, esos validadores. Lo demás es opcional y se puede dejar a un lado con **Más adelante**. | *Antes de que nadie pueda reservar aquí*, en la tarjeta Primeros pasos de [Reservar](https://fdittgen-png.github.io/deskilo/#/reserve) |

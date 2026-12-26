@@ -141,6 +141,8 @@ Future<void> _open(
       billingCustomersReadableProvider.overrideWithValue(true),
       myPermissionsProvider.overrideWithValue(rights),
       enabledFeaturesSyncProvider.overrideWithValue({
+        WorkspaceFeature.standaloneInvoicing,
+        WorkspaceFeature.billingCustomers,
         WorkspaceFeature.customerQuotes,
         WorkspaceFeature.salesOrders,
         WorkspaceFeature.stockManagement,

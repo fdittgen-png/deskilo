@@ -344,7 +344,7 @@
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
 <li>Un espacio nuevo arranca con un conjunto sensato de funciones activadas; no tiene que decidir una por una. Desactivar una función solo detiene lo nuevo y no borra nada.</li>
-<li>Una función que depende de otra la activa consigo, y la pantalla indica qué se ha activado. Véase <a href="es.html">Un interruptor de función</a>.</li>
+<li>Una función que depende de otra la activa consigo, tras una pregunta que nombra todo lo que se activa. Véase <a href="es.html">Un interruptor de función</a>.</li>
 <li>Las funciones marcadas como alfa piden su consentimiento al activarlas. Las funciones en beta llevan una pequeña marca y no preguntan nada.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="es.html#user.features.processes">Activar y desactivar funciones</a></p>
@@ -825,7 +825,7 @@
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="es.html">Un interruptor de función</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/setup-features-tiers.es.b8fa17aa9.jpg" alt="Esencial y Plataforma: lo que tiene un espacio nuevo"></div><button class="zoom" type="button" aria-label="Ampliar la captura: Esencial y Plataforma: lo que tiene un espacio nuevo">⤢</button></figure></div></article><article class="section no-media" id="setup.features.dependencies" data-roles="owner coowner"><header><h3>Funciones que necesitan otras funciones <a class="permalink" href="#setup.features.dependencies" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propietario</span><span class="role role-coowner">Copropietario</span></div></header><div class="body"><p>Usted quiere activar algo con la seguridad de que funciona, o desactivar algo sin romper lo que depende de ello.</p>
-<p>Muchas funciones cuelgan de otra. <strong>Pagos en línea</strong> necesita <strong>Pestaña Finanzas</strong>; <strong>Recordatorios de pago</strong> necesita <strong>Facturas</strong>; <strong>Recordatorios de pago automáticos</strong> necesita <strong>Recordatorios de pago</strong>; <strong>Declaraciones de IVA</strong> necesita <strong>Gestión del IVA</strong>, que a su vez necesita <strong>Facturas</strong>. En la lista de <strong>Interruptores</strong>, una función que necesita otra muestra <strong>Requiere</strong> seguido del nombre de su función de origen.</p>
+<p>Muchas funciones cuelgan de otra. <strong>Pagos en línea</strong> necesita <strong>Pestaña Finanzas</strong>; <strong>Recordatorios de pago</strong> necesita <strong>Facturas</strong>; <strong>Recordatorios de pago automáticos</strong> necesita <strong>Recordatorios de pago</strong>; <strong>Declaraciones de IVA</strong> necesita <strong>Gestión del IVA</strong>, que a su vez necesita <strong>Facturas</strong>. En la lista de <strong>Interruptores</strong>, una función que necesita otra muestra <strong>Requiere</strong> seguido de los nombres de lo que necesita.</p>
 <p><em>Qué hace la aplicación</em></p>
 <table>
 <thead>
@@ -1143,6 +1143,7 @@
 <li>Una empresa que ha activado las existencias pero aún no tiene ubicación ni artículo ve <strong>Añadir su primera ubicación</strong> y <strong>Añadir su primer artículo</strong> en la página Existencias.</li>
 <li>Desactivar una función no borra nada: lo registrado se conserva y se puede leer de nuevo.</li>
 <li>Pruébelo primero en la demostración, donde la tienda ya lleva existencias. Vea <a href="#setup.features.off">Desactivar no borra nada</a>.</li>
+<li><strong>Pedidos con empresas vinculadas.</strong> Cuando un cliente o proveedor suyo es una empresa vinculada, los presupuestos y pedidos van y vienen sin escribirse dos veces. Las dos empresas activan <strong>Pedidos con empresas vinculadas</strong>. El vendedor necesita además <strong>Pedidos de clientes</strong>, y <strong>Presupuestos de clientes</strong> para los presupuestos; el comprador, <strong>Compras</strong> y <strong>Pedir a los proveedores</strong>. Puede contestar quien puede escribir el pedido. Vea <a href="es.html#user.money.orders.linked">Pedidos con empresas vinculadas</a>.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#setup.features.order">El orden para activar las funciones</a> · <a href="#setup.features.dependencies">Funciones que necesitan otras</a></p>
 </div></article><article class="section" id="setup.features.order" data-roles="owner coowner"><header><h3>El orden para activar las cosas <a class="permalink" href="#setup.features.order" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propietario</span><span class="role role-coowner">Copropietario</span></div></header><div class="body"><p>Usted quiere evitar el día en que todo está activado y nada funciona. Vaya proceso a proceso y mire cada uno desde el lado de un miembro antes de pasar al siguiente.</p>
@@ -1824,6 +1825,12 @@
 <td>Un tratamiento del IVA más fino.</td>
 <td><strong>Gestión del IVA</strong></td>
 <td>Administrador/a de facturación</td>
+</tr>
+<tr>
+<td><strong>Pedidos con empresas vinculadas</strong></td>
+<td>Un presupuesto o un pedido va a una empresa vinculada, que lo acepta y tiene su propio pedido (Beta).</td>
+<td><strong>Pedidos de clientes</strong> en el vendedor, <strong>Pedir a los proveedores</strong> en el comprador, un vínculo entre ambos</td>
+<td>Propietario</td>
 </tr>
 </tbody>
 </table>
@@ -3365,7 +3372,7 @@
 <tbody>
 <tr>
 <td>Una función que necesita otra</td>
-<td>Una función no puede funcionar sin la que necesita. Activar una función activa la función de la que depende y nombra lo que se ha activado. Desactivar la función de la que otras dependen retiene las dependientes y conserva su propia elección.</td>
+<td>Una función no puede funcionar sin la que necesita. Activar una función activa lo que necesita, tras una pregunta que lo nombra todo. Desactivar la función de la que otras dependen retiene las dependientes y conserva su propia elección.</td>
 <td><strong>Funciones</strong>: el flujo de activación con su vista previa, <strong>Requiere…</strong> y <em>Esperando la función de arriba</em></td>
 </tr>
 <tr>

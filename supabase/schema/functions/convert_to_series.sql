@@ -27,7 +27,7 @@ begin
   -- A running or finished booking is not converted: `create_series`
   -- would book from its start, which is in the past.
   perform public.require_feature(v_res.workspace_id, 'seriesBooking');
-  if v_res.status <> 'reserved' then
+  if v_res.rented then perform public.rental_kept_refuse(); end if; if v_res.status <> 'reserved' then
     raise exception 'only an upcoming reservation can become a repeat';
   end if;
   if v_res.seat_id is null then

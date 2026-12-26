@@ -126,7 +126,7 @@ insert into auth.users (id, instance_id, aud, role, email, encrypted_password, e
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'selling-' || n || '@deskilo.test', '', now(), now(), now() from generate_series(1, 2) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, vat_regime, feature_flags, role_permissions) values
   (pg_temp.u(101), 'Selling place', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'vat_registered',
-   '{"services": true, "invoicing": true, "standaloneInvoicing": true, "stockManagement": true, "stockLots": true, "stockReceiving": true, "stockTakeOut": true, "counterReceipts": true, "counterTillSessions": true}',
+   '{"services": true, "invoicing": true, "standaloneInvoicing": true, "stockManagement": true, "stockLots": true, "stockReceiving": true, "purchaseOrders": true, "purchases": true, "stockTakeOut": true, "counterReceipts": true, "counterTillSessions": true}',
    '{"member": ["issueInvoices"]}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active'),
@@ -271,7 +271,7 @@ select is((select string_agg(l.code || ':' || trim_scale(m.quantity)::text, ' ' 
 -- ── a business that set nothing and keeps nothing below MAIN: a sale posts what it posted ────────────────────────────────────
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, vat_regime, feature_flags, role_permissions) values
   (pg_temp.u(102), 'Flat shop', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'vat_registered',
-   '{"services": true, "invoicing": true, "standaloneInvoicing": true, "stockManagement": true, "stockLots": true, "stockReceiving": true, "counterReceipts": true}', '{}');
+   '{"services": true, "invoicing": true, "standaloneInvoicing": true, "stockManagement": true, "stockLots": true, "stockReceiving": true, "purchaseOrders": true, "purchases": true, "counterReceipts": true}', '{}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values (pg_temp.u(203), pg_temp.u(102), pg_temp.u(1), true, true, 'active');
 insert into public.vat_rates (id, workspace_id, label, percent, category, is_default, group_key) values (pg_temp.u(802), pg_temp.u(102), 'Standard', 20, 'S', true, 'standard');
 insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', pg_temp.u(102), 'counter.fiscal_obligation', '"none"'::jsonb);

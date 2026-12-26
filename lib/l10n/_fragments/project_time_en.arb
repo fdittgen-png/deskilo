@@ -146,7 +146,7 @@
   "@projectTeamRateHelp": {
     "description": "Time of members on projects: projectTeamRateHelp."
   },
-  "searchWordsMemberTime": "timesheet, hours worked, record hours, my hours",
+  "searchWordsMemberTime": "timesheet, hours worked, record hours, my hours, timer, stopwatch, start and stop",
   "@searchWordsMemberTime": {
     "description": "Time of members on projects: searchWordsMemberTime."
   },
@@ -187,5 +187,78 @@
         "type": "int"
       }
     }
+  },
+  "memberTimerTitle": "Timer",
+  "@memberTimerTitle": {
+    "description": "The part of the page Time with the timer that runs and the times not saved yet"
+  },
+  "memberTimerHere": "The timer runs on this device only. It goes on while the app is closed.",
+  "@memberTimerHere": {
+    "description": "Under the running timer: where it runs"
+  },
+  "memberTimerRuns": "The timer runs: {time}",
+  "@memberTimerRuns": {
+    "description": "Said to a screen reader once in place of the running seconds",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "memberTimerUnsaved": "Not saved yet",
+  "@memberTimerUnsaved": {
+    "description": "State of a time that was timed and not saved"
+  },
+  "memberTimerFinish": "Finish",
+  "@memberTimerFinish": {
+    "description": "Opens the form with a timed work, to correct and save it"
+  },
+  "memberTimerContinue": "Continue",
+  "@memberTimerContinue": {
+    "description": "Starts the timer again with the project and the words of a time or an event"
+  },
+  "memberTimerDescribe": "Enter project and work",
+  "@memberTimerDescribe": {
+    "description": "Says what the running timer is for"
+  },
+  "memberTimerDiscardAsk": "Discard this time?",
+  "@memberTimerDiscardAsk": {
+    "description": "Question before a timed work is discarded"
+  },
+  "memberTimerDiscardWhy": "It was not saved and cannot be brought back.",
+  "@memberTimerDiscardWhy": {
+    "description": "Under the question before a timed work is discarded"
+  },
+  "memberTimerElsewhere": "The timer was changed in another window. This is how it stands now.",
+  "@memberTimerElsewhere": {
+    "description": "Another window of the app changed the timer meanwhile"
+  },
+  "memberTimerNotKept": "This device could not keep the timer. Nothing was changed. Free some space, then try again.",
+  "@memberTimerNotKept": {
+    "description": "The storage of the device refused a change of the timer"
+  },
+  "memberTimerSilent": "The storage of this device does not answer. The timer is not lost.",
+  "@memberTimerSilent": {
+    "description": "The timer could not be read from the device; Try again stands beside it"
+  },
+  "memberTimerUnreadable": "The timer on this device cannot be read. A newer version of the app may have kept it.",
+  "@memberTimerUnreadable": {
+    "description": "What the device holds of the timer is damaged or of a later version"
+  },
+  "memberTimerAgain": "Begin with an empty timer",
+  "@memberTimerAgain": {
+    "description": "Drops the unreadable timer, after a question"
+  },
+  "memberTimerAgainWhy": "Times on this device that were not saved are then lost.",
+  "@memberTimerAgainWhy": {
+    "description": "Under the question before an unreadable timer is dropped"
+  },
+  "memberTimerWaits": "Saving needs the connection. Until then your times stay on this device.",
+  "@memberTimerWaits": {
+    "description": "Why Finish is not offered while the projects could not be read"
+  },
+  "memberTimerClockBack": "The clock of this device was set back. Enter how long it took.",
+  "@memberTimerClockBack": {
+    "description": "Help of the length in the form when the device cannot know it"
   }
 }

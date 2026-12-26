@@ -39,6 +39,7 @@ class DocumentCustomerField extends ConsumerWidget {
     required this.onChanged,
     required this.onRecordChanged,
     this.noCustomers,
+    this.fieldKey,
     this.locked = false,
   });
 
@@ -52,6 +53,9 @@ class DocumentCustomerField extends ConsumerWidget {
 
   /// What to say when there is nobody to choose and the person may add nobody; null leaves the empty field.
   final String? noCustomers;
+
+  /// The key the form around it reports this field's problem under; null where the form says it elsewhere.
+  final String? fieldKey;
   final bool locked;
 
   /// Called with whoever was chosen, or just added.
@@ -101,6 +105,8 @@ class DocumentCustomerField extends ConsumerWidget {
     final read = documentParties(ref, workspaceId);
     final parties = read.hasValue ? read.requireValue : const <BillingParty>[];
     final people = documentCustomers(ref, parties, value);
+    final form = fieldKey == null ? null : FormErrorsScope.maybeOf(context);
+    final problem = form?.errors[fieldKey];
     final mayAdd = ref.watch(billingCustomersReadableProvider) && ref.watch(mayManageBillingCustomersProvider);
     final chosen = people.chosen;
     // somebody just added is named once the list has been read again
@@ -114,10 +120,18 @@ class DocumentCustomerField extends ConsumerWidget {
         ListFieldFace(
           key: ValueKey('$keyPrefix-customer'),
           label: l10n.invoicingColCustomer,
-          hint: hint,
+          // the problem says what to do, so the hint is not said twice
+          hint: problem == null ? hint : '',
+          error: problem,
+          focusNode: fieldKey == null ? null : form?.focusNodeFor?.call(fieldKey!),
           // a name still being read is not said to be missing
           text: chosen == null || (chosen.name.isEmpty && waiting) ? null : customerNameText(l10n, chosen.name),
-          onTap: locked || waiting ? null : () => unawaited(_choose(context, ref, people, parties, mayAdd: mayAdd)),
+          onTap: locked || waiting
+              ? null
+              : () {
+                  if (problem != null) form?.onEdit(fieldKey!);
+                  unawaited(_choose(context, ref, people, parties, mayAdd: mayAdd));
+                },
         ),
         if (waiting) const LinearProgressIndicator(),
         if (read.hasError && !read.isLoading) ...[

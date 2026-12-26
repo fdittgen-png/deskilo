@@ -118,6 +118,7 @@ void main() {
         WorkspaceFeature.oneTimeCustomers,
         WorkspaceFeature.deliveryCharges,
         WorkspaceFeature.customerItemCodes,
+        WorkspaceFeature.interWorkspaceOrders,
       },
       'projects': {
         WorkspaceFeature.serviceFulfilment,

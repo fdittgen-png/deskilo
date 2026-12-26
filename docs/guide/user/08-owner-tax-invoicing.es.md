@@ -401,7 +401,34 @@ El IVA de cada factura se devenga el día que fija la ley de su país: con el co
 - Qué opción le corresponde es una cuestión fiscal para su gestor.
 - Una factura conserva la regla que imprimió: emitida según cobros, espera al pago; con la opción por el devengo a la emisión, es exigible al emitirse, elija lo que elija después el espacio.
 
-**Véase también:** [Preparar la declaración del IVA](help:user.money.vat.declaration)
+**Véase también:** [Preparar la declaración del IVA](help:user.money.vat.declaration) · [Bienes y servicios en Francia](help:user.money.vat.due-goods)
+
+<!-- anchor: user.money.vat.due-goods -->
+### Bienes y servicios en Francia
+
+**Público:** Propietario
+
+Usted vende bienes y servicios en Francia y quiere saber en qué mes se devenga el IVA de cada uno. Siguen dos días distintos, también cuando una factura contiene ambos:
+
+- Bienes: con su entrega, aunque la factura no esté pagada.
+- Servicios: con su cobro. El pago de una parte de la factura cuenta para los servicios según su proporción en ella.
+- Un anticipo: con su cobro, también para bienes.
+
+**Pasos**
+
+1. Abra [Identidad legal y facturación electrónica](app:/legal-identity). En **Devengo del IVA**, conserve **Servicios con el cobro, bienes con la entrega**. Si usted optó por los débitos, elija **Con la factura (criterio general)**: bienes y servicios tienen entonces un solo día, el de la factura.
+2. Facture los bienes y los servicios como prefiera, por separado o juntos.
+3. Abra [Declaración de IVA](app:/vat-declarations) y prepare la del mes: contiene los bienes entregados en él y el dinero cobrado por servicios.
+
+Por ejemplo, una factura de diciembre contiene 600,00 € de bienes y 600,00 € de servicios, con el IVA del 20 % incluido, y la mitad se paga en enero. El IVA devengado es de 100,00 € en diciembre, por los bienes, y de 50,00 € en enero, por la mitad de los servicios. Los últimos 50,00 € siguen con el resto del dinero.
+
+**Conviene saber**
+
+- La factura lo dice en francés. Solo con servicios: «TVA acquittée sur les encaissements.» Con bienes y servicios: «TVA sur les prestations de services acquittée sur les encaissements.» Solo con bienes, no dice nada del día.
+- Una factura emitida antes de esta regla conserva la que imprimió. Una nota de crédito sigue a la factura que abona.
+- La regla sigue los textos oficiales franceses (CGI, art. 269, 2). Ningún profesional la ha confirmado todavía: pida a su gestor que la confirme para su empresa.
+
+**Véase también:** [Cuándo se devenga el IVA](help:user.money.vat.due) · [Preparar la declaración del IVA](help:user.money.vat.declaration)
 
 <!-- anchor: user.money.vat.account -->
 ### Cuenta de IVA
@@ -1171,19 +1198,26 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 
 **Público:** Miembro · Administrador/a · Propietario
 
-Ha trabajado en un proyecto y sus horas deben contar para él. Las registra usted mismo y ve si se aceptaron. La página no le muestra ninguna tarifa ni ningún cliente.
+Ha trabajado en un proyecto y sus horas deben contar para él. Las mide con el cronómetro o las introduce usted mismo, y ve si se aceptaron. La página no le muestra ninguna tarifa ni ningún cliente.
 
 <p><img src="images/user-invoicing-project-time.es.jpg" width="280"></p>
 
 **Pasos**
 
-1. Abra [Tiempo](app:/time) en el menú y toque **Registrar tiempo**.
-2. Elija el **Proyecto**. Si solo está en un equipo, ya está elegido.
-3. Indique el **Día** y la **Duración**, por ejemplo «2 h» o «1:30». **Hora de inicio (opcional)** guarda la hora a la que empezó.
-4. Diga en **¿Qué ha hecho?** cuál fue el trabajo y toque **Guardar**.
+1. Abra [Tiempo](app:/time) en el menú y toque **Empezar**.
+2. Toque **Detener** cuando termine. Su tiempo dice ahora **Aún sin guardar**.
+3. Toque **Completar** en ese tiempo. Compruebe el **Proyecto**, el **Día** y la **Duración**, y diga en **¿Qué ha hecho?** cuál fue el trabajo.
+4. Toque **Guardar**.
+
+Sin cronómetro, toque **Registrar tiempo** junto a **Mi tiempo** y rellene el mismo formulario. Indique la **Duración**, por ejemplo «2 h» o «1:30»; **Hora de inicio (opcional)** guarda la hora a la que empezó. Si solo está en el equipo de un proyecto, ya está elegido.
 
 **Conviene saber**
 
+- **Mientras el cronómetro está en marcha.** Toque **Indicar proyecto y trabajo** para decir qué mide, o hágalo después con **Completar**.
+- **El mismo trabajo otra vez.** **Continuar** en un tiempo, o en un evento de **Mis tareas**, empieza un cronómetro nuevo para ese trabajo. El que está en marcha termina en ese momento y espera como **Aún sin guardar**.
+- **Solo en este dispositivo.** El cronómetro se queda en el dispositivo en el que lo empezó y sigue con la aplicación cerrada. **Empezar** y **Detener** no necesitan conexión; **Guardar**, sí.
+- **Descartar** elimina para siempre un tiempo que no ha guardado.
+- **Antes de guardar.** Nadie más ve ese tiempo, y no cuenta.
 - **Quién puede registrar.** **Tiempo** está en el menú mientras **Tiempo de los miembros** esté activado en [Funciones](app:/features), para quien tiene el derecho **Anotar el propio tiempo en proyectos**. El formulario ofrece los proyectos abiertos cuyo equipo le nombra. Si dice que falta su tarifa, pregunte a quien lleva el proyecto.
 - **Lo que el formulario rechaza.** Un día que aún no ha llegado, un día fuera de las fechas del proyecto y más de 24 horas en una entrada. Lo dice en el campo, antes de enviar nada.
 - **Hasta que se acepta.** En **Mi tiempo** dice **A la espera de una decisión**; **Retirar** se lo devuelve. Un tiempo rechazado, o que nadie responde en siete días, también vuelve a usted: dice **Aún no cuenta: corríjalo o quítelo**, con el motivo si se dio alguno. Toque **Corregir y volver a enviar** o **Quitar**: hasta entonces no cuenta.

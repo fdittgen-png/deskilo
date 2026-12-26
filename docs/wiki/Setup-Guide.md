@@ -220,7 +220,7 @@ You want a picture of the whole before you choose anything. DesKilo groups its f
 **Good to know**
 
 - A new space starts with a sensible set of features on; you do not have to decide on them one by one. Switching a feature off stops new business only and deletes nothing.
-- A feature that needs another one switches it on with it, and the screen names what came on. See [A feature switch](User-Guide#a-feature-switch).
+- A feature that needs another one switches it on with it, after one question that names all that comes on. See [A feature switch](User-Guide#a-feature-switch).
 - Features marked alpha ask for your consent when you switch them on. Beta features carry a small mark and ask nothing.
 
 **See also:** [Switch features on and off](User-Guide#switch-whole-processes-on-or-off)
@@ -635,7 +635,7 @@ Everything else is Platform and off: kiosk and badges, several sites, accessory 
 
 You want to switch something on and be sure it works, or switch something off without breaking what hangs from it.
 
-Many features sit under another one. **Online payments** needs **Money tab**; **Payment reminders** needs **Invoices**; **Automatic payment reminders** needs **Payment reminders**; **VAT declarations** needs **VAT management**, which needs **Invoices**. In the **Switches** list a feature that needs another one shows **Requires** followed by the name of its parent.
+Many features sit under another one. **Online payments** needs **Money tab**; **Payment reminders** needs **Invoices**; **Automatic payment reminders** needs **Payment reminders**; **VAT declarations** needs **VAT management**, which needs **Invoices**. In the **Switches** list a feature that needs another one shows **Requires** followed by the names of what it needs.
 
 **What the app does**
 
@@ -871,6 +871,7 @@ Then receive a delivery, move goods to a shelf, and take one out: the Stock page
 - A business that has switched the goods ledger on but has no place or item yet is shown **Add your first place** and **Add your first item** on the Stock page.
 - Switching a function off deletes nothing: what was recorded stays and can be read again.
 - Try it first in the Demo, where the shop keeps stock already. See [Switching off deletes nothing](#switching-off-deletes-nothing).
+- **Orders with linked businesses.** When a customer or a supplier of yours is a linked business, its quotes and orders can come and go without being typed twice. Both businesses switch on **Orders with linked businesses**. The seller also needs **Sales orders**, and **Customer quotes** for quotes; the buyer **Purchases** and **Order from suppliers**. Whoever may write the order may answer. See [Orders with linked businesses](User-Guide#orders-with-linked-businesses).
 
 **See also:** [The order to switch things on](#the-order-to-switch-things-on) · [Features that need other features](#features-that-need-other-features)
 
@@ -1085,6 +1086,7 @@ You want one place that says, for the main features, what members get, what it n
 | **VAT management** | VAT rates and pickers (Beta). | **Invoices**, VAT regime | Billing administrator |
 | **VAT declarations** | The periodic return. | **VAT management** | Billing administrator |
 | **VAT groups**, **VAT rate versions**, **VAT by counterparty** | Finer VAT handling. | **VAT management** | Billing administrator |
+| **Orders with linked businesses** | A quote or an order goes to a linked business, which accepts it and has its own order (Beta). | **Sales orders** at the seller, **Order from suppliers** at the buyer, a link between the two | Owner |
 
 *Documents & information, Operations, Integrations*
 
@@ -2370,7 +2372,7 @@ You want to know which of your mistakes the app will point out, and where it wil
 
 | Guard | What it catches | Where you see it |
 |---|---|---|
-| A feature that needs another | A feature cannot work without the one it needs. Switching a feature on switches its parent on and names what came on. Switching a parent off holds its children back and keeps their own choice. | **Features**: the switch flow with its preview, **Requires…** and **Waiting on the feature above** |
+| A feature that needs another | A feature cannot work without the one it needs. Switching a feature on switches on what it needs, after one question that names all of it. Switching a parent off holds its children back and keeps their own choice. | **Features**: the switch flow with its preview, **Requires…** and **Waiting on the feature above** |
 | A process held back | A feature that is on but waits for something that is off. | **Features**, **Processes** view: the state **Needs attention** and its filter chip |
 | The readiness list | One line per area of the space, with its state, who acts and where to set it. Areas: **Opening days, time zone and currency**, **Bookable places on the floor plan**, **Membership plans and tariffs**, **Invite the first members**, **How members pay**, **Roles and who validates requests**, **Export and recovery**, **What members may do**, **Details your features need (identity, bank, platforms)**, **A first booking** and, when relevant, **The space's legal identity and address** (only with **Invoices** on), **Server and database version** and **Assistant access (optional)** (the latter only with the MCP interface on). | **Setting up this space**, at the top of [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business) |
 | The line that stops a first booking | The areas the list marks **Needed for a first booking**: a time zone, a currency, an open weekday, one seat, members who hold **Book and use reservations** (a new space grants them nothing), and, when a validation rule of any kind asks for more validators than exist, those validators. The rest is optional and can be set aside with **Later**. | **Before anyone can book here**, on the Get started card of [Reserve](https://fdittgen-png.github.io/deskilo/#/reserve) |

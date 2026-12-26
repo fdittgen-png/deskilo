@@ -30,7 +30,7 @@ begin
       cross join lateral (select public.class_purchase_terms(pp) as terms) t
      -- the caller's own records first, so no other purchase is ever looked at
      where bk.member_id in (select m.id from public.members m where m.user_id = actor
-                            union all select g.member_id from public.class_guest_keys g where g.account_id = actor)
+                            union all select r.id from public.class_guest_records(actor) r(id))
        and (p_workspace is null or pp.workspace_id = p_workspace)
        and (n.id is not null or (pp.state = 'paid' and e.state <> 'revoked'
                                  and (e.valid_until is null or e.valid_until >= public.workspace_today(pp.workspace_id))))

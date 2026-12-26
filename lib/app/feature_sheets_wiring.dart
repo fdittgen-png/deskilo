@@ -92,6 +92,7 @@ import 'stock_expiry_print.dart';
 import 'stock_purchase_drafts.dart';
 import 'stock_service_creator.dart';
 import 'stored_plan_picture_wiring.dart';
+import 'time_drafts_wiring.dart';
 
 /// Puts the openers in a scope's overrides (main.dart, the demonstration,
 /// the widget tests' standard scope).
@@ -99,6 +100,7 @@ final List<Override> featureSheetsFromApp = [
   startPageMenuFromApp,
   goodsLeaveFromApp,
   memberTimeDecidersFromApp,
+  timeDraftErasureFromApp,
   goodsInStockApp,
   itemCustomerCodesFromApp,
   documentCodesFromStock,

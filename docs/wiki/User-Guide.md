@@ -3814,6 +3814,8 @@ Choose **Add a customer** and give a company or a name, the postal address, the 
 
 A customer added by mistake is never deleted: open it and choose **Archive**. After a question, it is marked **Archived** and is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it, and **Take back** offers it again. A member who chose a billing identity appears in the same list, marked **Member**; their billing identity is changed with the member, not archived here. Whoever may only read the customers opens each one and reads every field.
 
+**A customer becomes a member.** Open the customer and choose **Make a member** (you need the right to manage customers and the right to manage members): they appear among the members, and their number, invoices, passes and bookings stay. If somebody has access to their invoices, the page asks whether that access stays or ends; the step cannot be taken back there.
+
 **Customer groups.** Sort your customers into groups of your own: open **Settings**, then **Master data**, then **Customer groups**, tap **New group** and give a **Code** (at most 20 characters, no two alike) and a **Name**. Once there is a group, the form of a customer offers **Customer group**, and the list has a chip per group that keeps only its customers. A group that is no longer needed is archived: it stays on the customers that have it and is given to no other, until **Take back** offers it again. Creating and changing groups needs the right to manage billing customers.
 
 **Other addresses.** A customer's record lists, under **Other addresses**, the places you keep beside the address it is billed at, such as a warehouse or a second shop. Choose **New address** and give the **Name of the address**, the **Recipient**, the postal address, the country and, if useful, a phone and a note. Turn on **Default for delivery** on the one goods usually go to: a customer has one default at most, and a new one replaces it. **Archive** keeps an address in the record, marked **Archived**; an archived default leaves the customer without one, and **Take back** brings the address back without making it the default again. These addresses never change an invoice: it names the address the customer is billed at. Adding and changing them needs the right to manage billing customers.
@@ -3860,7 +3862,7 @@ When a customer, a supplier or a teacher of yours is a business that also uses D
 - A code that is mistyped, used, expired or revoked is refused with the same words. Asking again after a lost answer asks once; after a refusal, use a new code.
 - Either side ends the link with **End the link**. Their details, writing from the record and the list of what is rented then stop. Your records and documents stay.
 
-**See also:** [Billing customers](#billing-customers) · [Account access for a billing customer](#account-access-for-a-billing-customer) · [An invoice of a linked business](#an-invoice-of-a-linked-business)
+**See also:** [Billing customers](#billing-customers) · [Account access for a billing customer](#account-access-for-a-billing-customer) · [An invoice of a linked business](#an-invoice-of-a-linked-business) · [Orders with linked businesses](#orders-with-linked-businesses)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Send an invoice straight to a linked business
@@ -4187,6 +4189,58 @@ Your customer orders by the numbers they use themselves. You want to find your a
 - Whoever may see the billing customers sees the codes. Adding and changing them also takes **Move goods in and out of stock**. A code you no longer want is not deleted: switch off **In use**, and it finds nothing any more.
 
 **See also:** [Quotes](#quotes) · [Sales orders](#sales-orders) · [Deliver goods apart from the invoice](#deliver-goods-apart-from-the-invoice)
+
+<!-- anchor: user.money.orders.linked -->
+### Orders with linked businesses
+
+**Audience:** Administrator · Owner
+
+Your customer or your supplier also uses DesKilo, and your quote or order should arrive there without being typed a second time.
+
+The two businesses are linked both ways: one is the customer, the other the supplier (see [Work with a linked business](#work-with-a-linked-business)). Both have switched on **Orders with linked businesses** in [Features](https://fdittgen-png.github.io/deskilo/#/features). For a quote or a sales order you need the right **Issue invoices & match payments**, for a purchase order the right **Capture supplier bills**.
+
+<!-- image: user-money-orders-linked -->
+
+**Steps**
+
+1. Send the quote, confirm the sales order or send the purchase order as ever. Its page then has a card with the name of the linked business.
+2. Choose **Send to … in DesKilo**. If the customer or supplier is linked with several businesses, there is one button for each. The other business reads the terms: the number, the lines with their quantities and net prices, and the days. It reads nothing else of the document.
+3. The card says where the document stands: since when it waits and in which version, that it was accepted, that it was sent back and why, or that the link has ended.
+4. When the document has a new revision, choose **Send the new version**. Until then the other business has the version before.
+
+**Good to know**
+
+- **When it is accepted.** The other business then has its own order. From an accepted quote you make your sales order with **Create the order**, as ever.
+- **When it is sent back.** Change a quote and send its new revision first. An order can also go again as it is, with **Send again**.
+- **Net amounts.** All amounts are net; your own VAT is in your own document. A line whose total does not come from a price in whole cents cannot be sent: the app names the line, and nothing is sent.
+- **When the link ends,** the documents of both businesses stay as they are. What was still waiting can no longer be accepted.
+
+**See also:** [Sent by linked businesses](#sent-by-linked-businesses) · [Work with a linked business](#work-with-a-linked-business) · [Quotes](#quotes)
+
+<!-- anchor: user.money.orders.received -->
+### Sent by linked businesses
+
+**Audience:** Administrator · Owner
+
+A linked supplier sent you a quote or an order, or a linked customer ordered from you. You read it, answer it, and your own order is made from it.
+
+<!-- image: user-money-orders-received -->
+
+**Steps**
+
+1. Open [Purchase orders](https://fdittgen-png.github.io/deskilo/#/money/purchase-orders) for what a supplier sent, or [Sales orders](https://fdittgen-png.github.io/deskilo/#/money/orders) for what a customer sent. It stands above the list, under **Sent by linked businesses**, with its net total. If you belong to several businesses, **Needs you** in Me counts it among what is to decide in this one.
+2. Tap it to read the lines, the net total and the days. If it was sent more than once, **Versions** says what each version changed.
+3. Choose **Accept**. Your own document is made: from a quote your purchase order, which already reads **Sent**; from a sales order the draft of a purchase order; from a purchase order the draft of a sales order.
+4. Or choose **Ask for a change** on a quote, **Send back** on an order, and write the reason under **What should change**. The other business reads it and can send a new version.
+
+**Good to know**
+
+- **Who may answer.** Whoever may write the order: with the right **Capture supplier bills** what suppliers sent, with **Issue invoices & match payments** what customers sent. Others do not see it.
+- **Add to my items.** A line of a supplier that is not one of your items yet becomes one with **Add to my items**. The item is not for sale: give it a sales price and switch on **Can be sold** when you want to sell it. If the supplier gives an article code, the next order finds the item by itself. The button is there while **Stock: items, places, deliveries, moves** is on, for whoever may also manage the services and the stock, and not on a line for a service.
+- **A new version while you read.** The page shows it and says so. Nothing is answered until you answer that version.
+- **In the demo,** looking through **The owner**, a quote of Kessler Conseil that was sent twice waits in the purchase orders of Atelier du Marché.
+
+**See also:** [Orders with linked businesses](#orders-with-linked-businesses) · [Record a delivery](#record-a-delivery) · [An invoice of a linked business](#an-invoice-of-a-linked-business)
 
 <!-- anchor: user.money.lines.service -->
 ### Picking a line from your services
@@ -5166,6 +5220,7 @@ You rent a level, an office, a table or a seat of your business to a company tha
 - The bands of one unit must not overlap; the rate card says so before it is saved.
 - The rental is a booking of the place for the customer: nobody else books it then (a rented level holds everything in it), and a class held in it refuses the time.
 - The customer is charged on their account; cancelling the booking takes the charge back. When the rental is already on an invoice, that invoice stays as it is: the question before cancelling names it, and **Credit the invoice** opens a credit note for this rental alone. A place without a price for that length cannot be rented out: the task says so, and **Set the price** opens its rental prices.
+- A member can rent too: choose them in **Customer**, where the members stand under the customers, and nobody is entered a second time. Whoever rents sees the booking, and only you change or cancel it.
 - A place on a floor you rent from someone else is rented to a customer only when its lease says so, with **Rent out to customers**. If it does not, the task says so, and whoever may manage the rented rooms goes on with **Open the rented rooms**. When no active lease is recorded, the task says so; whoever may manage the rented rooms goes on with **Record the lease**, or with **It is our own floor** to mark the floor as yours, which makes the place rentable.
 - A repeated rental holds at most 60 dates. Each keeps its time of day and is a booking with its own charge: cancelling one leaves the others. A month without that day takes its last day.
 - Only dates that are taken are left out. When a date is refused for another reason, such as a missing price, no date is booked and the form names it. A whole site does not repeat.
@@ -5529,7 +5584,8 @@ You want to turn one single feature on or off.
 
 - Switch a feature on and every part of it appears: the tab, the button, the link. Switch it off and none remains, even a saved link.
 - A feature that needs another sits under it with **Requires…** and says **Waiting on the feature above** while the parent is off. Its own choice is kept.
-- Switching a feature on can also switch on what it needs. The app tells you.
+- Switching a feature on can also switch on what it needs, even where that stands elsewhere in the list. One question names all of it first, and one yes switches it on.
+- If a feature you work with needs one that was switched off, a line on this page offers to switch it on or to switch the feature off as well. Until you choose, everything works as before.
 - A feature in **Alpha** asks you to confirm first: it may change and has known limits. A **Beta** feature carries a small mark and comes on at once.
 - To switch several on in one go, tap **Switch on together**, tick them and tap **Switch on**. All of them come on in one step with what they need, or none does.
 - Something already done stays done. An invoice issued while a feature was on keeps what it says.
@@ -6328,6 +6384,7 @@ Somebody you have only invoiced so far is found too when you book or sell and ma
 3. Tap a column's header to sort by it: **Until** puts what ends first at the top.
 4. To sell before any booking, tap **Sell a pass**. Type the client's name and pick them, choose the product (each shows its price with VAT and what it gives), and tap **Sell a pass**. The invoice is written, and the pass counts once it is paid.
 5. For someone new, tap **New client** (on a phone, under the ⋮) and book their first class or appointment. They are then in the list, and you can sell them a pass.
+6. For their invoice, open the client and tap **Address and tax details**: it opens the form of the record they already have. Somebody with an account keeps both in their own profile, and the page says so.
 
 **Good to know**
 
@@ -8283,11 +8340,38 @@ Each invoice's VAT falls due on the day the law of your country sets — when yo
 
 - The legal rule for services: on receipts in France; the month the service is performed in Germany and Spain, advance payments when received; the invoice or the payment, whichever comes first, in Italy, the United Kingdom and Canada; the invoice in Switzerland.
 - On receipts, an invoice paid in instalments falls into as many periods as it had payments. A credit note counts when it is issued (on receipts, when refunded), never in the period of the invoice it corrects.
-- The choice is printed on every invoice and drives the [VAT declaration](#preparing-the-vat-return), the VAT report and the FEC and DATEV exports alike. A French space that never chose follows receipts, and its owner is told once.
+- The choice is printed on every invoice and drives the [VAT declaration](#preparing-the-vat-return), the VAT report and the FEC and DATEV exports alike. A French space that never chose follows payments for services and deliveries for goods, and its owner is told once.
 - Which option applies to you is a tax question for your accountant.
 - An invoice keeps the rule it printed: one issued on receipts waits for the money, one that printed the option for the debits is due when issued, whatever the space chooses later.
 
-**See also:** [Preparing the VAT return](#preparing-the-vat-return)
+**See also:** [Preparing the VAT return](#preparing-the-vat-return) · [Goods and services in France](#goods-and-services-in-france)
+
+<!-- anchor: user.money.vat.due-goods -->
+### Goods and services in France
+
+**Audience:** Owner
+
+You sell goods and services in France and want to know in which month the VAT of each falls due. They follow two different days, also when one invoice holds both:
+
+- Goods: with their delivery, even while the invoice is unpaid.
+- Services: when they are paid. A payment of part of the invoice counts for the services by their share of it.
+- A deposit: when it is paid, also for goods.
+
+**Steps**
+
+1. Open [Legal identity & e-invoicing](https://fdittgen-png.github.io/deskilo/#/legal-identity). In **VAT falls due**, keep **Services when paid, goods on delivery**. If you opted for the debits, choose **On invoices (accrual)**: goods and services then have one day, that of the invoice.
+2. Invoice goods and services as you like, apart or together.
+3. Open [VAT declaration](https://fdittgen-png.github.io/deskilo/#/vat-declarations) and prepare the month: it holds the goods delivered in it and the money received for services.
+
+For example, an invoice of December holds €600.00 of goods and €600.00 of services, VAT of 20 % included, and half of it is paid in January. The VAT due is €100.00 in December, for the goods, and €50.00 in January, for half of the services. The last €50.00 follow with the rest of the money.
+
+**Good to know**
+
+- The invoice says it in French. With services only: "TVA acquittée sur les encaissements." With goods and services: "TVA sur les prestations de services acquittée sur les encaissements." With goods only, it says nothing about the day.
+- An invoice issued before this rule keeps the one it printed. A credit note follows the invoice it credits.
+- The rule follows the official French texts (CGI, art. 269, 2). No professional has confirmed it yet: have your accountant confirm it for your business.
+
+**See also:** [When VAT falls due](#when-vat-falls-due) · [Preparing the VAT return](#preparing-the-vat-return)
 
 <!-- anchor: user.money.vat.account -->
 ### VAT account
@@ -9057,19 +9141,26 @@ You make a project for a customer, record the work done on it, and see what it s
 
 **Audience:** Member · Administrator · Owner
 
-You worked on a project and want your hours to count for it. You record them yourself and see whether they were accepted. The page shows you no rate and no customer.
+You worked on a project and want your hours to count for it. You time them or enter them yourself, and you see whether they were accepted. The page shows you no rate and no customer.
 
-<p><img src="images/user-invoicing-project-time.en.b2f8d7b70.jpg" width="280"></p>
+<p><img src="images/user-invoicing-project-time.en.b13c41ead.jpg" width="280"></p>
 
 **Steps**
 
-1. Open [Time](https://fdittgen-png.github.io/deskilo/#/time) in the menu and tap **Record time**.
-2. Choose the **Project**. If you are on the team of one only, it is chosen already.
-3. Enter the **Day** and the **Duration**, for example "2 h" or "1:30". **Start time (optional)** keeps the hour you began.
-4. Say under **What did you do?** what the work was, then tap **Save**.
+1. Open [Time](https://fdittgen-png.github.io/deskilo/#/time) in the menu and tap **Start**.
+2. Tap **Stop** when you are done. Your time now says **Not saved yet**.
+3. Tap **Finish** on that time. Check the **Project**, the **Day** and the **Duration**, and say under **What did you do?** what the work was.
+4. Tap **Save**.
+
+Without a timer, tap **Record time** beside **My time** and fill in the same form. Enter the **Duration**, for example "2 h" or "1:30"; **Start time (optional)** keeps the hour you began. If you are on the team of one project only, it is chosen already.
 
 **Good to know**
 
+- **While the timer runs.** Tap **Enter project and work** to say what it is for, or do it later at **Finish**.
+- **The same work again.** **Continue** on a time, or on an event under **My assignments**, starts a new timer for that work. A timer that runs ends at that moment and waits as **Not saved yet**.
+- **On this device only.** The timer is kept on the device you started it on, and goes on while the app is closed. **Start** and **Stop** need no connection; **Save** does.
+- **Discard** removes a time you have not saved, for good.
+- **Before you save.** Nobody else sees the time, and it counts for nothing.
 - **Who can record.** **Time** stands in the menu while **Members' time** is on under [Features](https://fdittgen-png.github.io/deskilo/#/features), for whoever has the right **Record own time on projects**. The form offers the open projects whose team names you. If it says that your rate is missing, ask the person who looks after the project.
 - **What the form refuses.** A day still to come, a day outside the dates of the project, and more than 24 hours in one entry. It says so at the field, before anything is sent.
 - **Until it is accepted.** Under **My time** it says **Waiting for a decision**; **Take back** returns it to you. A time that is declined, or that nobody answers for seven days, comes back too: it says **Not counted yet: correct it or remove it**, with the reason if one was given. Tap **Correct and send again** or **Remove**: until then it counts for nothing.

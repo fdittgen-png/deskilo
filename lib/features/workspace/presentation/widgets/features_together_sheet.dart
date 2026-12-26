@@ -23,6 +23,7 @@ import '../../providers/workspace_providers.dart';
 import '../feature_copy.dart';
 import '../feature_names.dart';
 import 'feature_maturity_badge.dart';
+import 'feature_needs_dialog.dart';
 import 'feature_opt_in_dialog.dart';
 
 /// What the open sheet works on: the business as last read, what it may switch on, and what the owner ticked.
@@ -149,6 +150,7 @@ Future<String?> _switchOn(WidgetRef ref, AppLocalizations l10n, _Together togeth
     raw: together.raw,
     features: features,
     needsOptIn: (f) => featureNeedsOptIn(f, assessments: assessments),
+    withoutNeeds: needsLeftOut(together.workspace.featureFlags, together.schema),
   );
   if (plan.needsConsent.isNotEmpty) {
     final yes = await confirmExperimentalOptIn(
@@ -161,6 +163,8 @@ Future<String?> _switchOn(WidgetRef ref, AppLocalizations l10n, _Together togeth
       alsoOn: [for (final f in plan.alsoOn) featureName(l10n, f)],
     );
     if (!yes) return l10n.featuresTogetherIntro;
+  } else if (!await confirmFeaturesNeeded(ref.context, features: features, needs: plan.alsoOn)) {
+    return l10n.featuresTogetherIntro;
   }
   try {
     await applyFeatureSwitch(ref, workspace: together.workspace, plan: plan);

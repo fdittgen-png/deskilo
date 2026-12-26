@@ -11923,17 +11923,143 @@ abstract class AppLocalizations {
   /// **'This code opens no request: it may be mistyped, used, expired or revoked, or your own business\'s. Ask the business for a new code. Nothing was saved.'**
   String get billingCustomerLinkTarget;
 
+  /// on the record of a billing customer: the button that makes the customer a member, and the button that confirms it
+  ///
+  /// In en, this message translates to:
+  /// **'Make a member'**
+  String get billingCustomerMakeMember;
+
+  /// said before a billing customer becomes a member: there is no way back on this page
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be taken back here.'**
+  String get billingCustomerMakeMemberFinal;
+
+  /// what happens when a billing customer becomes a member
+  ///
+  /// In en, this message translates to:
+  /// **'They appear among the members as every member does. You can give them a plan and invite them.'**
+  String get billingCustomerMakeMemberGets;
+
+  /// what stays when a billing customer becomes a member
+  ///
+  /// In en, this message translates to:
+  /// **'Their number, invoices, passes and bookings stay. The invoices keep the address of this customer record.'**
+  String get billingCustomerMakeMemberStays;
+
+  /// the title of the question before a billing customer becomes a member
+  ///
+  /// In en, this message translates to:
+  /// **'Make {name} a member'**
+  String billingCustomerMakeMemberTitle(String name);
+
   /// the billing customer record (#4625): the button of the Business link and Account access groups; it opens the task where the link or the access is asked for, read and ended
   ///
   /// In en, this message translates to:
   /// **'Manage'**
   String get billingCustomerManage;
 
+  /// the question about every access to the invoices of a billing customer who becomes a member
+  ///
+  /// In en, this message translates to:
+  /// **'Does this access stay once they are a member?'**
+  String get billingCustomerMemberAccessAsk;
+
+  /// the answer that ends every access to the invoices of the customer who becomes a member
+  ///
+  /// In en, this message translates to:
+  /// **'End the access'**
+  String get billingCustomerMemberAccessEnd;
+
+  /// what ending the access to the invoices means
+  ///
+  /// In en, this message translates to:
+  /// **'They see no invoice of this record any more. What they buy online from then on stands on a record of their own.'**
+  String get billingCustomerMemberAccessEndNote;
+
+  /// the answer that leaves the access to the invoices in place
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the access'**
+  String get billingCustomerMemberAccessKeep;
+
+  /// what keeping the access to the invoices means
+  ///
+  /// In en, this message translates to:
+  /// **'They go on seeing the invoices and payments of this record, never what the member uses.'**
+  String get billingCustomerMemberAccessKeepNote;
+
+  /// under the button that makes a member, while the question about the access is not answered
+  ///
+  /// In en, this message translates to:
+  /// **'First say whether the access stays or ends.'**
+  String get billingCustomerMemberAccessMissing;
+
+  /// Why a customer was not made a member yet: other accounts can read their invoices, and nobody said whether that stays. Shown on the record, beside the button.
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody has access to this customer\'s invoices. Say first whether that access stays or ends.'**
+  String get billingCustomerMemberAccessOpen;
+
+  /// stands in place of a name for an access to the invoices that nobody has accepted yet
+  ///
+  /// In en, this message translates to:
+  /// **'An invitation that is still open'**
+  String get billingCustomerMemberAccessWaiting;
+
+  /// the heading over the accounts that read the invoices of a billing customer today
+  ///
+  /// In en, this message translates to:
+  /// **'Access to the invoices today'**
+  String get billingCustomerMemberAccessWho;
+
+  /// the customer could not become a member because they are one, or are gone
+  ///
+  /// In en, this message translates to:
+  /// **'This customer is a member already, or is no longer one of yours. The record was read again.'**
+  String get billingCustomerMemberAlready;
+
+  /// Why a customer was not made a member: the record is archived. Shown on the record, beside the button.
+  ///
+  /// In en, this message translates to:
+  /// **'This customer is archived. Bring them back first, then make them a member.'**
+  String get billingCustomerMemberArchived;
+
+  /// on the billing record of somebody who is a member
+  ///
+  /// In en, this message translates to:
+  /// **'This customer is a member. Their invoices keep the address of this record.'**
+  String get billingCustomerMemberIs;
+
   /// #4642 marks a member who chose a billing identity, in the list of billing customers.
   ///
   /// In en, this message translates to:
   /// **'Member'**
   String get billingCustomerMemberMark;
+
+  /// Why a customer was not made a member: the record was added for one order only and not kept yet. Shown on the record, beside the button.
+  ///
+  /// In en, this message translates to:
+  /// **'This customer was added for one order only. Keep them as a customer first, then make them a member.'**
+  String get billingCustomerMemberMetOnce;
+
+  /// on the billing record of a member: opens their page
+  ///
+  /// In en, this message translates to:
+  /// **'Open the member page'**
+  String get billingCustomerMemberPage;
+
+  /// the customer became a member, and the page of the member did not open
+  ///
+  /// In en, this message translates to:
+  /// **'The customer is a member now, but their page could not be opened. Open it from this record.'**
+  String get billingCustomerMemberPageFailed;
+
+  /// somebody else changed the customer while the question before the membership was open
+  ///
+  /// In en, this message translates to:
+  /// **'This customer changed since you opened the record. It was read again: check it, then confirm once more.'**
+  String get billingCustomerMemberReadAgain;
 
   /// the billing customers screen and editor (#4164)
   ///
@@ -14352,6 +14478,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{space} · {from} – {to}'**
   String bookingRecoveryWindow(String space, String from, String to);
+
+  /// On a rented space seen by whoever rents it, in place of the buttons, and the refusal DKK46 when they try to cancel it
+  ///
+  /// In en, this message translates to:
+  /// **'This booking is a rented space. The business that rents it out changes or ends it.'**
+  String get bookingRentedByBusiness;
 
   /// Booking refusal DKK48: the place is on a floor the business rents itself, and its lease does not allow this booking
   ///
@@ -18910,6 +19042,366 @@ abstract class AppLocalizations {
   /// **'Waiting for a card answer'**
   String get counterSaleWaitingTitle;
 
+  /// a quote or an order that a linked business sent to this one, waiting for an answer
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get counterpartAccept;
+
+  /// a quote or an order that a linked business sent to this one, waiting for an answer; what the button Accept does; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Makes your purchase order over {amount} net and tells {business}.'**
+  String counterpartAcceptBuys(String amount, String business);
+
+  /// a quote or an order that a linked business sent to this one, waiting for an answer; what the button Accept does
+  ///
+  /// In en, this message translates to:
+  /// **'Makes a draft of a sales order and tells {business}.'**
+  String counterpartAcceptSells(String business);
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'{business} accepted this.'**
+  String counterpartAccepted(String business);
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'{business} accepted this quote. Make your sales order from it when you are ready.'**
+  String counterpartAcceptedQuote(String business);
+
+  /// a line of a quote or an order that a linked supplier sent, and the item of this business it stands for; the button that makes the item
+  ///
+  /// In en, this message translates to:
+  /// **'Add to my items'**
+  String get counterpartAddItem;
+
+  /// a quote or an order that a linked business sent to this one, waiting for an answer
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a change'**
+  String get counterpartAskChange;
+
+  /// a quote or an order that a linked business sent to this one, waiting for an answer
+  ///
+  /// In en, this message translates to:
+  /// **'{business} is changing this. It comes again as a new version.'**
+  String counterpartBeingChanged(String business);
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'Settle this with {business}, then send it again.'**
+  String counterpartChangeOrder(String business);
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'Change the quote and send the new revision. Then send it to {business} again.'**
+  String counterpartChangeQuote(String business);
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'The link with {business} has ended. This document stays as it is.'**
+  String counterpartEnded(String business);
+
+  /// a line of a quote or an order that a linked supplier sent, and the item of this business it stands for; said while the name of the item is not read
+  ///
+  /// In en, this message translates to:
+  /// **'In your items'**
+  String get counterpartInItems;
+
+  /// a line of a quote or an order that a linked supplier sent, and the item of this business it stands for
+  ///
+  /// In en, this message translates to:
+  /// **'Your item: {item}'**
+  String counterpartIsItem(String item);
+
+  /// a line of a quote or an order that a linked supplier sent, and the item of this business it stands for; said after the item was made
+  ///
+  /// In en, this message translates to:
+  /// **'The order that was sent keeps its line as it is. The item is there from now on.'**
+  String get counterpartItemAsSent;
+
+  /// a line of a quote or an order that a linked supplier sent, and the item of this business it stands for; said after the item was made
+  ///
+  /// In en, this message translates to:
+  /// **'Your draft order was changed since. Add the item to its line there yourself.'**
+  String get counterpartItemLineChanged;
+
+  /// what changed between two versions of a quote or an order that a linked business sent
+  ///
+  /// In en, this message translates to:
+  /// **'Line added: {line}'**
+  String counterpartLineAdded(String line);
+
+  /// what changed between two versions of a quote or an order that a linked business sent; for a line whose quantity, price and words are the same
+  ///
+  /// In en, this message translates to:
+  /// **'{line}: details changed'**
+  String counterpartLineChanged(String line);
+
+  /// what changed between two versions of a quote or an order that a linked business sent
+  ///
+  /// In en, this message translates to:
+  /// **'Line removed: {line}'**
+  String counterpartLineRemoved(String line);
+
+  /// a quote or an order that a linked business sent to this one, waiting for an answer; one line: its quantity with the unit, times its price; quantity and price arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} × {price}'**
+  String counterpartLineTimes(String quantity, String price);
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'Made from {reference} of {business}.'**
+  String counterpartMadeFrom(String reference, String business);
+
+  /// a quote or an order that a linked business sent to this one, waiting for an answer; an amount without VAT; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} net'**
+  String counterpartNet(String amount);
+
+  /// a quote or an order that a linked business sent to this one, waiting for an answer; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Net total: {amount}'**
+  String counterpartNetTotal(String amount);
+
+  /// a quote or an order that a linked business sent to this one, waiting for an answer
+  ///
+  /// In en, this message translates to:
+  /// **'{business} sent a new version while this was open. It stands here now. Nothing was answered yet.'**
+  String counterpartNewVersion(String business);
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'{business} still has the version before this one.'**
+  String counterpartNewer(String business);
+
+  /// a line of a quote or an order that a linked supplier sent, and the item of this business it stands for
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier gives no article code: the next order will not find this item by itself.'**
+  String get counterpartNoCode;
+
+  /// what changed between two versions of a quote or an order that a linked business sent; stands in place of a date
+  ///
+  /// In en, this message translates to:
+  /// **'(no day)'**
+  String get counterpartNoDay;
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'Open my order'**
+  String get counterpartOpenOrder;
+
+  /// a quote or an order that a linked business sent to this one, waiting for an answer; opens the sales order it became
+  ///
+  /// In en, this message translates to:
+  /// **'Open my sales order'**
+  String get counterpartOpenSalesOrder;
+
+  /// a quote or an order that a linked business sent to this one, waiting for an answer
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted. Your order is made.'**
+  String get counterpartOrderMade;
+
+  /// a quote or an order that a linked business sent to this one, waiting for an answer
+  ///
+  /// In en, this message translates to:
+  /// **'All amounts are net. Your own VAT comes in your own document.'**
+  String get counterpartOwnVat;
+
+  /// what changed between two versions of a quote or an order that a linked business sent
+  ///
+  /// In en, this message translates to:
+  /// **'{line}: price {now}, was {before}'**
+  String counterpartPriceChanged(String line, String now, String before);
+
+  /// the heading above what linked businesses have sent and nobody has answered, on top of the list of orders
+  ///
+  /// In en, this message translates to:
+  /// **'Sent by linked businesses'**
+  String get counterpartProposalsTitle;
+
+  /// what changed between two versions of a quote or an order that a linked business sent
+  ///
+  /// In en, this message translates to:
+  /// **'{line}: quantity {now}, was {before}'**
+  String counterpartQuantityChanged(String line, String now, String before);
+
+  /// a quote or an order that a linked business sent to this one, waiting for an answer; the field for the reason
+  ///
+  /// In en, this message translates to:
+  /// **'What should change'**
+  String get counterpartReason;
+
+  /// a quote or an order that a linked business sent to this one, waiting for an answer
+  ///
+  /// In en, this message translates to:
+  /// **'{business} reads your reason and can send a new version.'**
+  String counterpartReasonHint(String business);
+
+  /// a quote or an order that a linked business sent to this one, waiting for an answer
+  ///
+  /// In en, this message translates to:
+  /// **'Write what should change.'**
+  String get counterpartReasonMissing;
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'This was not done. Nothing changed.'**
+  String get counterpartRefused;
+
+  /// a quote or an order that a linked business sent to this one, waiting for an answer
+  ///
+  /// In en, this message translates to:
+  /// **'Sent back to {business}.'**
+  String counterpartReturned(String business);
+
+  /// a quote or an order that a linked business sent to this one, waiting for an answer
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted. The draft of your sales order is made.'**
+  String get counterpartSalesOrderMade;
+
+  /// what changed between two versions of a quote or an order that a linked business sent
+  ///
+  /// In en, this message translates to:
+  /// **'The same terms as before'**
+  String get counterpartSameTerms;
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order, for a customer or supplier linked with several businesses; opens what the other business sent
+  ///
+  /// In en, this message translates to:
+  /// **'See what was agreed'**
+  String get counterpartSeeTerms;
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'Send to {business} in DesKilo'**
+  String counterpartSend(String business);
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get counterpartSendAgain;
+
+  /// a quote or an order that a linked business sent to this one, waiting for an answer
+  ///
+  /// In en, this message translates to:
+  /// **'Send back'**
+  String get counterpartSendBack;
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'{business} reads the terms and answers in its own DesKilo. Nothing is typed twice.'**
+  String counterpartSendHint(String business);
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order, for a customer or supplier linked with several businesses
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the business this goes to. It reads the terms and answers in its own DesKilo. Nothing is typed twice.'**
+  String get counterpartSendHintSeveral;
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'Send the new version'**
+  String get counterpartSendNew;
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'{business} sent this back: {reason}'**
+  String counterpartSentBack(String business, String reason);
+
+  /// what changed between two versions of a quote or an order that a linked business sent; the reason this business gave
+  ///
+  /// In en, this message translates to:
+  /// **'Sent back: {reason}'**
+  String counterpartSentBackByUs(String reason);
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'With {business}'**
+  String counterpartTitle(String business);
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order, for a customer or supplier linked with several businesses
+  ///
+  /// In en, this message translates to:
+  /// **'With a linked business'**
+  String get counterpartTitleSeveral;
+
+  /// what changed between two versions of a quote or an order that a linked business sent
+  ///
+  /// In en, this message translates to:
+  /// **'Net total {now}, was {before}'**
+  String counterpartTotalChanged(String now, String before);
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came. Press again: nothing is done twice.'**
+  String get counterpartUnreached;
+
+  /// what changed between two versions of a quote or an order that a linked business sent
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until {now}, was {before}'**
+  String counterpartValidChanged(String now, String before);
+
+  /// a quote or an order that a linked business sent to this one, waiting for an answer
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until {date}'**
+  String counterpartValidUntil(String date);
+
+  /// what changed between two versions of a quote or an order that a linked business sent; amount and date arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}, {date}: {amount} net'**
+  String counterpartVersionOf(String version, String date, String amount);
+
+  /// what changed between two versions of a quote or an order that a linked business sent
+  ///
+  /// In en, this message translates to:
+  /// **'Versions'**
+  String get counterpartVersions;
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'Waits for {business} since {date}, version {version}.'**
+  String counterpartWaits(String business, String date, String version);
+
+  /// what changed between two versions of a quote or an order that a linked business sent
+  ///
+  /// In en, this message translates to:
+  /// **'Wanted on {now}, was {before}'**
+  String counterpartWantedChanged(String now, String before);
+
+  /// what changed between two versions of a quote or an order that a linked business sent
+  ///
+  /// In en, this message translates to:
+  /// **'Line now called {now}, was {before}'**
+  String counterpartWordsChanged(String now, String before);
+
   /// #2454 country change
   ///
   /// In en, this message translates to:
@@ -22651,6 +23143,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No session bookings yet.'**
   String get deskCustomerBookingsNone;
+
+  /// On a customer of the desk: opens the form with their address and tax number
+  ///
+  /// In en, this message translates to:
+  /// **'Address and tax details'**
+  String get deskCustomerDetails;
+
+  /// In place of that form, for a customer with an account
+  ///
+  /// In en, this message translates to:
+  /// **'This person has an account and keeps their address and tax number in their own profile.'**
+  String get deskCustomerDetailsOwn;
 
   /// the customer's pane: the tab of what the customer holds (passes, memberships)
   ///
@@ -31528,12 +32032,6 @@ abstract class AppLocalizations {
   /// **'Admins mark seats not reservable for maintenance. The owner always can.'**
   String get featureAdminSeatBlockingDesc;
 
-  /// Snack naming the dependencies switched on with a feature (#800)
-  ///
-  /// In en, this message translates to:
-  /// **'Also switched on: {features}'**
-  String featureAlsoEnabled(String features);
-
   /// Subtitle note: what this switch would also enable (#800)
   ///
   /// In en, this message translates to:
@@ -31809,6 +32307,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Appoint co-owners: owner permissions now (active) or succession-in-waiting (passive).'**
   String get featureCoOwnerDesc;
+
+  /// Setup: a function the choice brings that stays off until what it waits for is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'{feature}: comes on with {needs}'**
+  String featureComesOnWith(String feature, String needs);
 
   /// #2484 settings: Feature description.
   ///
@@ -32452,6 +32956,18 @@ abstract class AppLocalizations {
   /// **'Off: nothing new starts. This server could not confirm that what is already open stays answerable, so do not count on it.'**
   String get featureIntakeUnconfirmedNote;
 
+  /// what the feature switch interWorkspaceOrders does, on the features page
+  ///
+  /// In en, this message translates to:
+  /// **'Send a quote or an order to a business you are linked with. It accepts, and its own order is made from yours: nothing is typed twice. Both businesses switch this on.'**
+  String get featureInterWorkspaceOrdersDesc;
+
+  /// the name of the feature switch interWorkspaceOrders
+  ///
+  /// In en, this message translates to:
+  /// **'Orders with linked businesses'**
+  String get featureInterWorkspaceOrdersTitle;
+
   /// Features screen name for the #869 window-envelope address placement flag
   ///
   /// In en, this message translates to:
@@ -32979,6 +33495,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Each member picks in their settings how the app navigates: the classic bottom bar with the round Reserve button, or the menu the web uses. Off: every device keeps its platform\'s default.'**
   String get featureNavigationStyleDesc;
+
+  /// Line of a business that works with a function while something it needs is switched off; two buttons follow
+  ///
+  /// In en, this message translates to:
+  /// **'Switched off, but needed for {feature}: {needs}. Until you choose, “{feature}” works as before.'**
+  String featureNeedSwitchedOff(String feature, String needs);
 
   /// #3729 Note under a feature's switch, for an administrator: the installation hosting the workspace is older than the feature needs
   ///
@@ -33805,7 +34327,7 @@ abstract class AppLocalizations {
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:
-  /// **'Rent a level, an office, a table or a seat of your business to a billing customer, for a length in hours, half days, days, weeks, months or years, or for any time. The booking holds the place, and its price, from the place’s rate card, is charged to the customer.'**
+  /// **'Rent a level, an office, a table or a seat of your business to a customer or a member, for a length in hours, half days, days, weeks, months or years, or for any time. The booking holds the place, and its price, from the place’s rate card, is charged to them.'**
   String get featureSpaceRentalDesc;
 
   /// #4690 renting out a space
@@ -34149,6 +34671,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'These stay switched on but wait until it is back on: {features}.'**
   String featureSwitchOffWaits(String features);
+
+  /// What comes on with the functions asked for; count counts all that come on
+  ///
+  /// In en, this message translates to:
+  /// **'Needed for {features}: {needs}. {count, plural, one{This switches on {count} function.} other{This switches on {count} functions.}}'**
+  String featureSwitchOnNeeds(String features, String needs, int count);
+
+  /// Title of the question before a function is switched on that brings others along
+  ///
+  /// In en, this message translates to:
+  /// **'Switch on {feature}?'**
+  String featureSwitchOnTitle(String feature);
 
   /// #1865 task recorder: the feature's description
   ///
@@ -49612,6 +50146,60 @@ abstract class AppLocalizations {
   /// **'Invoices from linked businesses'**
   String get linkedInvoicesTitle;
 
+  /// why a proposal to a linked business, or the answer to one, was refused
+  ///
+  /// In en, this message translates to:
+  /// **'This proposal was already answered.'**
+  String get linkedOrderRefusedAnswered;
+
+  /// why a proposal to a linked business, or the answer to one, was refused
+  ///
+  /// In en, this message translates to:
+  /// **'A copy of a business exchanges no orders with a live one.'**
+  String get linkedOrderRefusedCopy;
+
+  /// why a proposal to a linked business, or the answer to one, was refused
+  ///
+  /// In en, this message translates to:
+  /// **'The two businesses do not use the same currency.'**
+  String get linkedOrderRefusedCurrency;
+
+  /// why a proposal to a linked business, or the answer to one, was refused
+  ///
+  /// In en, this message translates to:
+  /// **'The lines of this document cannot be handed over as they are.'**
+  String get linkedOrderRefusedDocument;
+
+  /// why a proposal to a linked business, or the answer to one, was refused
+  ///
+  /// In en, this message translates to:
+  /// **'Orders with linked businesses are not switched on at both businesses, with the orders they need.'**
+  String get linkedOrderRefusedFeature;
+
+  /// why a proposal to a linked business, or the answer to one, was refused
+  ///
+  /// In en, this message translates to:
+  /// **'Line {line} has no price in whole cents that gives its total. Change its price or quantity, then propose it again.'**
+  String linkedOrderRefusedLinePrice(String line);
+
+  /// why a proposal to a linked business, or the answer to one, was refused
+  ///
+  /// In en, this message translates to:
+  /// **'The two businesses are no longer linked both ways. Link them again, then send the proposal once more.'**
+  String get linkedOrderRefusedNoLink;
+
+  /// why a line of a linked order is not added to the items
+  ///
+  /// In en, this message translates to:
+  /// **'This line is a service. It needs no item in your stock.'**
+  String get linkedOrderRefusedService;
+
+  /// why a proposal to a linked business, or the answer to one, was refused
+  ///
+  /// In en, this message translates to:
+  /// **'This was changed since you opened it. Open it again and look at the current version.'**
+  String get linkedOrderRefusedStale;
+
   /// Stands where the charge of a rental would be while there is none.
   ///
   /// In en, this message translates to:
@@ -55209,6 +55797,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What did you do?'**
   String get memberTimeWork;
+
+  /// Drops the unreadable timer, after a question
+  ///
+  /// In en, this message translates to:
+  /// **'Begin with an empty timer'**
+  String get memberTimerAgain;
+
+  /// Under the question before an unreadable timer is dropped
+  ///
+  /// In en, this message translates to:
+  /// **'Times on this device that were not saved are then lost.'**
+  String get memberTimerAgainWhy;
+
+  /// Help of the length in the form when the device cannot know it
+  ///
+  /// In en, this message translates to:
+  /// **'The clock of this device was set back. Enter how long it took.'**
+  String get memberTimerClockBack;
+
+  /// Starts the timer again with the project and the words of a time or an event
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get memberTimerContinue;
+
+  /// Says what the running timer is for
+  ///
+  /// In en, this message translates to:
+  /// **'Enter project and work'**
+  String get memberTimerDescribe;
+
+  /// Question before a timed work is discarded
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this time?'**
+  String get memberTimerDiscardAsk;
+
+  /// Under the question before a timed work is discarded
+  ///
+  /// In en, this message translates to:
+  /// **'It was not saved and cannot be brought back.'**
+  String get memberTimerDiscardWhy;
+
+  /// Another window of the app changed the timer meanwhile
+  ///
+  /// In en, this message translates to:
+  /// **'The timer was changed in another window. This is how it stands now.'**
+  String get memberTimerElsewhere;
+
+  /// Opens the form with a timed work, to correct and save it
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get memberTimerFinish;
+
+  /// Under the running timer: where it runs
+  ///
+  /// In en, this message translates to:
+  /// **'The timer runs on this device only. It goes on while the app is closed.'**
+  String get memberTimerHere;
+
+  /// The storage of the device refused a change of the timer
+  ///
+  /// In en, this message translates to:
+  /// **'This device could not keep the timer. Nothing was changed. Free some space, then try again.'**
+  String get memberTimerNotKept;
+
+  /// Said to a screen reader once in place of the running seconds
+  ///
+  /// In en, this message translates to:
+  /// **'The timer runs: {time}'**
+  String memberTimerRuns(String time);
+
+  /// The timer could not be read from the device; Try again stands beside it
+  ///
+  /// In en, this message translates to:
+  /// **'The storage of this device does not answer. The timer is not lost.'**
+  String get memberTimerSilent;
+
+  /// The part of the page Time with the timer that runs and the times not saved yet
+  ///
+  /// In en, this message translates to:
+  /// **'Timer'**
+  String get memberTimerTitle;
+
+  /// What the device holds of the timer is damaged or of a later version
+  ///
+  /// In en, this message translates to:
+  /// **'The timer on this device cannot be read. A newer version of the app may have kept it.'**
+  String get memberTimerUnreadable;
+
+  /// State of a time that was timed and not saved
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved yet'**
+  String get memberTimerUnsaved;
+
+  /// Why Finish is not offered while the projects could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'Saving needs the connection. Until then your times stay on this device.'**
+  String get memberTimerWaits;
 
   /// Owner action reverting a kiosk account to a regular member
   ///
@@ -67927,6 +68617,12 @@ abstract class AppLocalizations {
   /// **'No confirmed answer came back. Check with the supplier before sending again.'**
   String get purchaseOrderSendUnconfirmed;
 
+  /// how a purchase order reached its supplier: by accepting what the linked business proposed
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered through the link with this supplier'**
+  String get purchaseOrderSentLinked;
+
   /// #3307 purchase order e-mail
   ///
   /// In en, this message translates to:
@@ -69570,6 +70266,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recorded by you, as the issuer: {source}, on {date}. It is your record of the answer, not the customer\'s signature.'**
   String quoteDecisionByIssuer(String date, String source);
+
+  /// the answer to a quote that the linked customer gave in its own business; date is the day of the answer
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted by the linked business in its own DesKilo, on {date}.'**
+  String quoteDecisionByLinkedBusiness(String date);
 
   /// under the customer's answer to a quote: the reference or note typed with it
   ///
@@ -79334,7 +80036,7 @@ abstract class AppLocalizations {
   /// never shown: everyday words, separated by commas, that lead the search to the function "Billing customers"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
-  /// **'client, address book'**
+  /// **'client, address book, make a member'**
   String get searchWordsFunctionBillingCustomers;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Calendar file of a booking"; words a person would type, not a translation
@@ -79414,6 +80116,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'serial number, batch, hand over goods, dispatch'**
   String get searchWordsFunctionGoodsDelivery;
+
+  /// the words the search finds the function interWorkspaceOrders by
+  ///
+  /// In en, this message translates to:
+  /// **'linked business, partner order, supplier, customer, quote accepted, shared order'**
+  String get searchWordsFunctionInterWorkspaceOrders;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Credit notes for invoices"; words a person would type, not a translation
   ///
@@ -79574,7 +80282,7 @@ abstract class AppLocalizations {
   /// Time of members on projects: searchWordsMemberTime.
   ///
   /// In en, this message translates to:
-  /// **'timesheet, hours worked, record hours, my hours'**
+  /// **'timesheet, hours worked, record hours, my hours, timer, stopwatch, start and stop'**
   String get searchWordsMemberTime;
 
   /// never shown: everyday words, separated by commas, that lead the search to the page of the items, where an item is said to be sold, bought or free of charge; words a person would type, not a translation
@@ -93012,7 +93720,7 @@ abstract class AppLocalizations {
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:
-  /// **'This customer is archived or no longer a billing customer.'**
+  /// **'This person is archived or no longer on record here.'**
   String get spaceRentalCustomerGone;
 
   /// How many dates of a repeated rental are booked, before their price
@@ -93234,7 +93942,7 @@ abstract class AppLocalizations {
   /// Page of renting out: what its Rent out button does
   ///
   /// In en, this message translates to:
-  /// **'Rent a place, a floor or a whole site to a customer, and see the price before you confirm.'**
+  /// **'Rent a place, a floor or a whole site to a customer or a member, and see the price before you confirm.'**
   String get spaceRentalPageHint;
 
   /// Title of the page of what the business rents out and what it rents, and its menu entry
@@ -111503,6 +112211,12 @@ abstract class AppLocalizations {
   /// **'Basis: receipts (VAT on payments received during the period).'**
   String get vatDeclarationBasisPayment;
 
+  /// One sentence under a VAT declaration and in the VAT report of a French seller: which payments and deliveries the period holds.
+  ///
+  /// In en, this message translates to:
+  /// **'Basis: services when paid (VAT on payments received during the period), goods on delivery.'**
+  String get vatDeclarationBasisPaymentGoodsApart;
+
   /// #2355 vat tax point: vatDeclarationBasisServicePeriod
   ///
   /// In en, this message translates to:
@@ -111545,11 +112259,23 @@ abstract class AppLocalizations {
   /// **'On receipts (cash)'**
   String get vatExigibilityPayment;
 
+  /// The choice on the legal identity page of a French seller: the VAT on services falls due when they are paid, the VAT on goods sold when they are delivered. Stands in the place of vatExigibilityPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Services when paid, goods on delivery'**
+  String get vatExigibilityPaymentGoodsApart;
+
   /// #896 vat exigibility: vatExigibilitySubtitle
   ///
   /// In en, this message translates to:
   /// **'The legal default depends on your country: receipts in France, the month of the service in Germany and Spain, invoice or payment whichever comes first in Italy, the United Kingdom and Canada, the invoice in Switzerland. It decides what a period declares and is printed on every invoice.'**
   String get vatExigibilitySubtitle;
+
+  /// Help under that choice for a French seller. "Debits" is the French option for paying the tax with the invoice; it covers services only.
+  ///
+  /// In en, this message translates to:
+  /// **'In France the VAT on services falls due when they are paid, or on the invoice if you opted for the debits. The VAT on goods you sell falls due on delivery, even while the invoice is unpaid. Your choice is about services; it applies to new invoices and is printed on them.'**
+  String get vatExigibilitySubtitleGoodsApart;
 
   /// #896 vat exigibility: vatExigibilityTitle
   ///
@@ -112024,10 +112750,10 @@ abstract class AppLocalizations {
   /// **'{rule} — legal default'**
   String vatTaxPointLegalDefault(String rule);
 
-  /// #2355 vat tax point: vatTaxPointNoticeFr
+  /// Notice on the VAT page of a French seller who never chose when the VAT falls due. "Debits" is the French option for paying the tax on services with the invoice.
   ///
   /// In en, this message translates to:
-  /// **'Services in France are taxed on receipts unless the business opted for the debits. This space never chose, so its declarations now follow receipts. If you opted for the debits, choose it under Legal identity & e-invoicing.'**
+  /// **'In France the VAT on services falls due when they are paid, unless the business opted for the debits; the VAT on goods falls due when they are delivered. This space never chose, so its declarations follow payments for services and deliveries for goods. If you opted for the debits, choose it under Legal identity & e-invoicing.'**
   String get vatTaxPointNoticeFr;
 
   /// #2355 vat tax point: vatTaxPointServicePeriod

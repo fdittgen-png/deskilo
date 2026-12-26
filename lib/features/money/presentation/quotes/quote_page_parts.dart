@@ -114,14 +114,16 @@ class QuoteSummaryCard extends StatelessWidget {
               style: quiet,
             ),
           ],
-          // What the issuer recorded, never a customer's signature.
+          // What the issuer recorded, never a customer's signature; a linked customer's own answer is nobody's record.
           if (quote.decision case final decision?)
             Text(
               // #5002 -- the generated order is (date, source): named here so it cannot swap again
-              l10n.quoteDecisionByIssuer(
-                quoteDate(context, decision.decidedOn),
-                quoteSourceLabel(l10n, decision.source),
-              ),
+              decision.recordedByIssuer
+                  ? l10n.quoteDecisionByIssuer(
+                      quoteDate(context, decision.decidedOn),
+                      quoteSourceLabel(l10n, decision.source),
+                    )
+                  : l10n.quoteDecisionByLinkedBusiness(quoteDate(context, decision.decidedOn)),
               key: const ValueKey('quote-decision'),
               style: quiet,
             ),

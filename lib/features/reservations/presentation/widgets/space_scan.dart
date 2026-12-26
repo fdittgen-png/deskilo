@@ -410,7 +410,7 @@ class _SpaceSheetState extends ConsumerState<_SpaceSheet> {
               initial: widget.initialWindow ?? _window,
             ),
           ).children(context),
-        // #4690, #4720 -- renting the place out to a billing customer: a level, an office, a table or a seat
+        // #4690, #4720 -- renting the place out to a customer or a member: a level, an office, a table or a seat
         SpaceRentOutButton(
           place: _rentalPlace(),
           title: title,
@@ -424,8 +424,8 @@ class _SpaceSheetState extends ConsumerState<_SpaceSheet> {
             hours: ref.watch(workHoursProvider).value ?? WorkHours.defaults, // empty-ok: default hours, not a list
           ),
           offered: workspace != null &&
-              ref.watch(enabledFeaturesSyncProvider)
-                  .containsAll(const [WorkspaceFeature.spaceRental, WorkspaceFeature.billingCustomers]) &&
+              // a rent is money: without the pages of money nobody would see it or invoice it
+              ref.watch(enabledFeaturesSyncProvider).containsAll(const [WorkspaceFeature.spaceRental, WorkspaceFeature.moneyTab]) &&
               // the billing right, by its name: the sheet reads the rights without their enum
               ref.watch(myPermissionsProvider).any((p) => p.name == 'manageBilling'),
         ),

@@ -32,7 +32,7 @@ begin
     raise exception 'not your reservation' using errcode = 'DKK29';
   end if;
 
-  if v_res.status not in ('reserved','checked_in') then
+  if public.rental_kept_from_caller(v_res) then perform public.rental_kept_refuse(); end if; if v_res.status not in ('reserved','checked_in') then
     raise exception 'not cancellable' using errcode = 'DKK30';
   end if;
   update public.reservations set status = 'cancelled' where id = p_reservation_id;
