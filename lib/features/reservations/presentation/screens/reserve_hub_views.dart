@@ -107,8 +107,7 @@ class ReservePlanView extends ConsumerWidget {
       // transition.
       content: (context, covered) => AnimatedSwitcher(
         duration: AppMotion.viewSwitchOf(context),
-        child: _body(context, ref, planAsync, level, reservations, seatList,
-            covered),
+        child: _body(context, ref, planAsync, level, reservations, covered),
       ),
     );
   }
@@ -191,9 +190,9 @@ class ReservePlanView extends ConsumerWidget {
     AsyncValue<FloorPlan> planAsync,
     Level level,
     List<Reservation> reservations,
-    bool seatList,
     Size covered,
   ) {
+    final seatList = host.view == ReserveView.list;
     final names = ref.watch(memberNamesProvider).value ?? const {};
     return switch (planAsync) {
       // #687 — the list answers "which seat can I take"; the map answers
