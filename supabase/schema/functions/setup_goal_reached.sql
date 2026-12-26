@@ -21,5 +21,14 @@ AS $function$
       select 1 from jsonb_array_elements(p_steps) s where s ->> 'step' = 'first_booking' and s ->> 'state' = 'ready')
     when 'class_booking' then public.setup_session_booked(p_workspace_id, false)
     when 'appointment' then public.setup_session_booked(p_workspace_id, true)
+    when 'quote' then exists (
+      select 1 from public.customer_quote_revisions r join public.customer_quotes q on q.id = r.quote_id
+       where q.workspace_id = p_workspace_id and r.status = 'sent'
+         and not public.is_sample_record('customer_quotes', q.id) and not public.is_sample_record('members', q.subject_member_id))
+    when 'time' then exists (
+      select 1 from public.project_entries e join public.freelance_projects p on p.id = e.project
+       where e.workspace_id = p_workspace_id and e.kind = 'Time'
+         and not public.is_sample_record('project_entries', e.id) and not public.is_sample_record('freelance_projects', p.id)
+         and not public.is_sample_record('members', p.customer))
     else false end
 $function$

@@ -17,10 +17,15 @@ import '../providers/book_period_providers.dart';
 import '../providers/book_profile_providers.dart' show accountingExportSourceProvider;
 import '../providers/money_workspace_seam.dart';
 import '../providers/period_check_providers.dart';
+import '../providers/till_sales_left_out_providers.dart';
 import 'accounting_export_run.dart';
+import 'accounting_export_till_sales.dart';
 import 'invoice_actions.dart';
+import 'invoice_documents.dart' show businessDocumentLocale;
+import 'letter_words.dart' show l10nForLanguage;
 import 'widgets/accountant_handoff_preflight.dart';
 import 'widgets/handoff_period_check.dart';
+import 'widgets/till_sales_left_out_section.dart';
 
 extension AccountantAccountingExports on AccountingExportRun {
   /// Hands the year's documents over: the file is built and shown, a business
@@ -51,17 +56,28 @@ extension AccountantAccountingExports on AccountingExportRun {
           context,
           report,
           check: check,
+          tillSales: TillSalesLeftOutSection(
+            period: (workspaceId: workspace.id, from: DateTime(year), to: DateTime(year, 12, 31), issuerSiteId: null),
+          ),
         )) {
           return;
         }
         if (!await _stillTheReviewedBooks()) return;
-        // The CSV and its report travel together.
+        final business = businessDocumentLocale(ref);
+        final note = await tillSalesNote(
+          ref.read(tillSalesLeftOutReaderProvider),
+          await l10nForLanguage(business.language),
+          workspaceId: workspace.id,
+          year: year,
+          formatLocale: business.language,
+        );
+        // The CSV and its report travel together, with what the till sold beside them.
         final stem = safeFileSlug('accounting ${workspace.name} $label');
         final bytes = accountantHandoffArchive(
           csv: csv,
           csvName: '$stem.csv',
           report: report,
-          beside: {if (check != null) periodCheckFileName: check.file},
+          beside: {if (check != null) periodCheckFileName: check.file, tillSalesFileName: ?note},
         );
         if (!context.mounted) return;
         final handedOut = await savePdfToDownloads(
