@@ -3741,6 +3741,7 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 
 - Another customer or another service date brings the price that holds for them. A price you typed stays, and so does the price of a saved draft. A price that could not be read is said under the price.
 - The VAT rate always shows its figure and where it comes from: the item, the service or the business's usual rate. A business that charges no VAT sees no rate, only the reason in force.
+- A French business that charges VAT sees **Goods or service?** on a line written in words. Its invoice then states whether it bills goods, services or both; as long as one line has no answer, it states nothing. An item of the catalogue, a service of it and a rental say it themselves.
 - The **Unit** list holds the units of your business and, with them, hour, day, week, month, year and flat rate. A new line starts as a piece.
 - The price agreed with a customer holds on an invoice too, also when the business uses neither quotes nor orders. When the price cannot be read, a price you typed stays, and the line says **The configured price could not be read. Try again.**; no other price takes its place.
 - The same customer field stands on a quote and on an order. Somebody listed as **Customer without a name** has no name yet: choose them, and their record opens so that you can enter it.
