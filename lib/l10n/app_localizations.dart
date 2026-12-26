@@ -96219,6 +96219,12 @@ abstract class AppLocalizations {
   /// **'A name has 1 to 60 characters.'**
   String get stockReasonNameMalformed;
 
+  /// Refusal: a customer's code can only be asked for on each unit delivered while it is the preferred code for that article.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the preferred code can be asked for on each unit. Make this code the preferred one, or stop asking for it on each unit.'**
+  String get stockReasonNeedsPreferred;
+
   /// #4521 supplier item purchasing terms: stockReasonNotAMultiple
   ///
   /// In en, this message translates to:
