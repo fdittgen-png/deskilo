@@ -285,6 +285,27 @@ The order of our own codes and tags is written twice: in `customer_item_code_res
 
 pgTAP 898 runs these rules.
 
+## An order kept with a linked business
+
+Two businesses that are linked both ways, the seller to its customer and the buyer to its supplier, may keep one order, each with
+its own document. Both switch on `interWorkspaceOrders`.
+
+| Rule | Where |
+|---|---|
+| The payload is the only thing shared. Its keys: `reference`, `issued_on`, `valid_until`, `wanted_on`, `currency`, `net_cents` and `lines`, each with `id`, `description`, `quantity`, `unit`, `unit_price_cents` (net, after every discount), `article_code` (the seller's) and `service` where the seller sells the line as one. The server builds it from this list; nothing is taken over from a document by leaving something out | `interworkspace_sales_terms`, `interworkspace_purchase_terms` |
+| The seller proposes a sent quote or a confirmed sales order, the buyer a sent purchase order, each with the right to write such a document. A quote sent again is the next version; both read what each version changed | `propose_counterpart_v1` |
+| Accepting makes the receiver's own document with its own save, rights, VAT and number. Of a quote: a purchase order that stands as ordered, and the quote is accepted, answered by the linked business. Of a purchase order: a draft sales order, never confirmed by itself. Of a sales order: a draft purchase order | `accept_counterpart_v1` |
+| Only the version that was read and is still current is accepted. The same acceptance sent twice makes one document | `accept_counterpart_v1` (DKQ20) |
+| A proposal is sent back with a reason. The proposer's document stays as it is | `refuse_counterpart_v1` |
+| The receiver finds each line's item by the article code: the buyer by its supplier's articles, the seller by its own codes and then by the reference or barcode of that customer. A code the customer uses for two articles finds none | `interworkspace_line_item`, `interworkspace_seller_item` |
+| The buyer makes an item of a line that found none, once, with its rights over items and stock. With an article code the supplier's article is made too, at the net price, and the next order finds the item. The item is not for sale until it has a sales price. A draft order takes the item; a sent one stays as sent. A service needs none | `add_counterpart_item_v1` (DKQ21) |
+| Each side reads its own documents, the payload and the answer: no id of the other's document, no customer, person, margin, cost, note or approval | `counterparts_v1` |
+| When a link ends, an open proposal can no longer be accepted, a joined order reads as ended, and both documents stay | `interworkspace_stands` (DKQ18) |
+| Switched off, a business proposes, accepts and adds nothing (DKG01); it still sends back what waits | `require_feature` |
+| No bill, invoice, posting or payment is made for the other side | |
+
+pgTAP 1004 runs these rules; `scripts/linked_order_race.sh` runs a revision and an acceptance at the same moment.
+
 ## What is still needed
 
 An order says per goods line what it still needs, before and after it is confirmed. Asking reserves nothing and writes
