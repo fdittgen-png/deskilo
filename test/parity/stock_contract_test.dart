@@ -56,7 +56,6 @@ const _notYetProven = <String, String>{
   'tag_owner_unknown': 'stock_tag_bind_v1 (0886), a tag bound to an owner of another business',
   'tracking_unsupported': 'save_stock_item_v1 (0836, 0931), a tracking the business has not turned on',
   'unit_fixed': 'workspace_units_guard (0951), a built-in unit given another factor',
-  'unknown_reference': 'item_group_save_core (0883), a parameter naming a row of another business',
 };
 
 /// The domain files the Demo's stock fakes delegate their rules to (#4403): a reason they give is the Demo's.

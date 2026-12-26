@@ -20376,7 +20376,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featureCustomerItemCodesDesc =>
-      'I codici propri di un cliente trovano i vostri articoli in un preventivo o in un ordine e compaiono su ciò che il cliente riceve. I vostri codici e le vostre etichette vengono prima. Gli articoli devono essere tenuti a magazzino.';
+      'I codici propri di un cliente trovano gli articoli in un preventivo o in un ordine e compaiono su ciò che il cliente riceve. I codici e le etichette dell’attività vengono prima. Gli articoli devono essere tenuti a magazzino.';
 
   @override
   String get featureCustomerItemCodesTitle => 'Codici dei clienti';
