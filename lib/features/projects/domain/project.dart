@@ -6,6 +6,8 @@
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactDecimal;
 
+import 'project_booking.dart';
+
 /// What one editor files: a project, or one kind of entry on a project.
 enum ProjectKind {
   project('Project'),
@@ -175,6 +177,7 @@ class ProjectEntry {
     this.unit,
     this.item,
     this.variant,
+    this.booking,
   });
 
   final String id, project, label, day;
@@ -204,6 +207,9 @@ class ProjectEntry {
 
   /// The ids of the business's item a sale is of, and of its variant.
   final String? item, variant;
+
+  /// The booking of a place it was made of; null for an entry without one.
+  final ProjectBooking? booking;
 
   /// When it shows on the calendar; null for an entry with no time.
   final DateTime? atTime;

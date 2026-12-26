@@ -43542,6 +43542,71 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectsBillable => 'Facturable';
 
   @override
+  String get projectsBookingCancelled =>
+      'La réservation de l’espace a été annulée';
+
+  @override
+  String get projectsBookingCheckedIn =>
+      'Arrivée enregistrée à l’espace réservé';
+
+  @override
+  String get projectsBookingCompleted => 'L’espace réservé a été utilisé';
+
+  @override
+  String get projectsBookingGone =>
+      'La réservation a été annulée ou n’existe plus.';
+
+  @override
+  String get projectsBookingLink => 'Lier cette réservation à un projet';
+
+  @override
+  String get projectsBookingLinkHere => 'Lier cette réservation au projet';
+
+  @override
+  String get projectsBookingMoved =>
+      'La réservation a maintenant d’autres horaires.';
+
+  @override
+  String get projectsBookingNotAllowed =>
+      'Vous ne pouvez pas réserver d’espace dans cette entreprise.';
+
+  @override
+  String get projectsBookingNotOnTeam =>
+      'Vous ne faites pas partie de l’équipe de ce projet.';
+
+  @override
+  String get projectsBookingNotYours =>
+      'La réservation appartient à quelqu’un d’autre.';
+
+  @override
+  String get projectsBookingOffers => 'Réservations sans projet';
+
+  @override
+  String get projectsBookingOpen => 'Ouvrir la réservation';
+
+  @override
+  String get projectsBookingOutside =>
+      'La réservation est en dehors des dates du projet.';
+
+  @override
+  String get projectsBookingPlace => 'Espace réservé';
+
+  @override
+  String get projectsBookingReserved => 'Un espace est réservé';
+
+  @override
+  String get projectsBookingStays =>
+      'La réservation de l’espace reste. Elle ne s’annule que sur la réservation elle-même.';
+
+  @override
+  String get projectsBookingTimes =>
+      'Le jour et les horaires viennent de la réservation. Modifiez-les là.';
+
+  @override
+  String get projectsBookingUndecided =>
+      'La réservation attend encore une décision.';
+
+  @override
   String get projectsBudget => 'Budget';
 
   @override
@@ -44075,6 +44140,30 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projectsRequired => 'Obligatoire';
+
+  @override
+  String get projectsReserve => 'Réserver un espace';
+
+  @override
+  String projectsReserveFor(String project) {
+    return 'Pour $project : votre réservation y devient un événement.';
+  }
+
+  @override
+  String projectsReserveKept(String reason) {
+    return 'Votre réservation est valable, mais elle ne figure pas encore dans le projet. $reason';
+  }
+
+  @override
+  String get projectsReserveLeave => 'Réserver sans le projet';
+
+  @override
+  String get projectsReserveSeries =>
+      'Plusieurs réservations ont été faites. Liez celles qu’il vous faut depuis le projet ou la page Temps.';
+
+  @override
+  String get projectsReserveWaits =>
+      'La réservation attend une décision. Dès qu’elle est confirmée, vous pouvez la lier depuis le projet ou la page Temps.';
 
   @override
   String get projectsReviewBill => 'Vérifier la facture fournisseur';

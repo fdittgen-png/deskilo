@@ -19,6 +19,7 @@ import '../routing/demo_viewer.dart';
 import '../seed/demo_freelancer_seed.dart' show demoKesslerPrinter, demoKesslerProjectId;
 import '../seed/demo_member_time_seed.dart';
 import 'demo_member_time.dart';
+import 'demo_project_bookings.dart';
 import 'demo_project_documents.dart';
 import 'demo_project_invoice.dart';
 import 'demo_project_overview.dart';
@@ -53,7 +54,7 @@ _Book _bookOf(Map<String, _Book> books, String w) => books.putIfAbsent(
 );
 
 /// What the book keeps of an entry and no list says.
-const _unsaid = {'invoice_line', 'review', 'event'};
+const _unsaid = {'invoice_line', 'review', 'event', 'reservation', 'made_by'};
 
 /// The main business of the Demo, which has a team; its requests are the visit's.
 const _studio = 'ws-1';
@@ -70,6 +71,15 @@ DemoMemberTime _memberTimeOf(_Book book, DemoFixture? visit, String w, DemoViewe
   asked: book.asked,
   events: w == _studio ? visit?.events : null,
   team: _teamOf(visit, w, viewer),
+  dayOf: (at) => _dayOf(visit, w, at),
+  bookings: _bookingsOf(visit, w, viewer),
+);
+
+/// The bookings of the business [w] of [visit], for who looks through [viewer].
+DemoProjectBookings _bookingsOf(DemoFixture? visit, String w, DemoViewer? viewer) => DemoProjectBookings(
+  visit: visit,
+  workspaceId: w,
+  viewer: viewer,
   dayOf: (at) => _dayOf(visit, w, at),
 );
 
@@ -99,7 +109,8 @@ demoProjects(
     final book = _bookOf(books, w);
     if (demoAsksAsMember(op, data, viewer)) return _memberTimeOf(book, visit, w, viewer).run(op, data, viewer);
     if (op == 'list' || demoProjectParts.contains(op)) {
-      return _read(book, sales, op, data, buys: buys, zone: visit?.workspaces.target(w)?.timezone);
+      final bookings = _bookingsOf(visit, w, viewer);
+      return _read(book, sales, op, data, bookings, buys: buys, zone: visit?.workspaces.target(w)?.timezone);
     }
     if (op == 'overview' || op == 'documents') {
       final kept = _booksOn(book, visit, w, data['project'], sales, await records?.call(w) ?? demoNoProjectRecords);
@@ -108,6 +119,13 @@ demoProjects(
     if (!buys) _checkNoCosts(op, data);
     if (const {'create', 'add', 'convert', 'remove'}.contains(op) && data['id'] == null) {
       throw demoProjectRefused('id', 'missing');
+    }
+    // a booking stands on a project once: asked again under any id, no second event is made of it
+    if (op == 'add' && data['reservation'] != null) {
+      if (_asked(book, op, data)) return _replayed;
+      final booked = _bookingsOf(visit, w, viewer).timesOf(data);
+      if (demoBookedOn(book.entries, data)) return _replayed;
+      data = {...data, ...booked, 'worker': booked['member']}..remove('member');
     }
     if (op == 'create' && _asked(book, op, data)) return _replayed;
     if (const {'create', 'update', 'add', 'convert', 'rate'}.contains(op)) _checkDecimals(data, _decimalsOf(visit, w));
@@ -164,19 +182,26 @@ _Row _read(
   _Book book,
   StandaloneInvoiceCommands Function() sales,
   String op,
-  _Row data, {
+  _Row data,
+  DemoProjectBookings bookings, {
   required bool buys,
   String? zone,
 }) {
   final whole = op == 'list';
-  final listed = _listed(book, sales, buys: buys, states: !whole || data['states'] == true);
+  final listed = _listed(book, sales, bookings, buys: buys, states: !whole || data['states'] == true);
   return whole ? listed : demoProjectPart(listed, op, data, buys: buys, zone: zone);
 }
 
 /// What the [book] answers a person: how far each entry is by the drafts of [sales], and the cost budgets and what
 /// suppliers do for it only when they manage purchases ([buys]). Members' time that waits or came back is in it only when the
 /// app asks for the [states].
-_Row _listed(_Book book, StandaloneInvoiceCommands Function() sales, {required bool buys, bool states = false}) => {
+_Row _listed(
+  _Book book,
+  StandaloneInvoiceCommands Function() sales,
+  DemoProjectBookings bookings, {
+  required bool buys,
+  bool states = false,
+}) => {
   'projects': [
     for (final p in book.projects)
       if (buys) p else {...p}..remove('cost_budget'),
@@ -188,6 +213,7 @@ _Row _listed(_Book book, StandaloneInvoiceCommands Function() sales, {required b
           ..._noTeam,
           ..._noGoods,
           ...e,
+          ...bookings.shownOn(e),
           if (e['review'] case final review?) 'state': review else ...demoProjectStateShown(e, sales),
         }..removeWhere((key, _) => _unsaid.contains(key) || !buys && _bought.contains(key)),
   ],
@@ -476,6 +502,10 @@ void _file(_Book book, _Row project, _Row data, DemoProjectTeam team, {required 
       ? book.entries.where((r) => r['id'] == data['id'] && r['kind'] == 'Event').firstOrNull
       : null;
   if (converting && event == null) throw demoEventChanged();
+  // time made of an event with a booking keeps the times of the booking
+  if (event?['reservation'] != null) {
+    data = {...data, for (final k in const ['day', 'at_time', 'minutes', 'reservation']) k: event![k]};
+  }
   final worker = team.workerOf(data, event: event);
   final day = data['day'] as String;
   if (day.compareTo(project['starts'] as String) < 0 ||

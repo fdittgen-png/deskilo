@@ -191,7 +191,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
   });
 
   Future<void> _remove(String w, ProjectEntry entry) async {
-    if (!await confirmEntryRemoval(context) || !mounted) return;
+    if (!await confirmEntryRemoval(context, ref, booking: entry.booking) || !mounted) return;
     await _busyWith(w, () async {
       final repo = ref.read(projectActionsProvider);
       if (!await _guarded('remove', () => repo.remove(w, entry))) return;

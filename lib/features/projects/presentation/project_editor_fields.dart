@@ -20,6 +20,7 @@ import '../domain/project.dart';
 import '../domain/project_amount.dart';
 import '../domain/project_rules.dart';
 import 'project_also_planned.dart';
+import 'project_booking_line.dart';
 import 'project_editor_state.dart';
 import 'project_form_fields.dart';
 import 'project_goods_fields.dart';
@@ -50,8 +51,12 @@ List<Widget> projectEditorFields(
     if (kind == ProjectKind.time) _rates(l10n, appFormatOf(context), editor),
     if (kind == ProjectKind.event)
       ProjectDoerFields(editor: editor, onChosen: refresh, above: _projectPicker(l10n, editor, refresh)),
-    if (kind != ProjectKind.partner) _day(context, editor, refresh),
-    if (editor.timed) ..._timeFields(context, editor, refresh),
+    if (editor.request.event case final event? when event.booking != null)
+      ProjectBookedTimes(key: const ValueKey('project-booked-times'), event: event, booking: event.booking!)
+    else ...[
+      if (kind != ProjectKind.partner) _day(context, editor, refresh),
+      if (editor.timed) ..._timeFields(context, editor, refresh),
+    ],
     if (editor.counted) ProjectGoodsFields(key: const ValueKey('project-goods'), editor: editor, onChanged: refresh),
     if (editor.sold)
       FieldPair(

@@ -43065,6 +43065,68 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsBillable => 'Billable';
 
   @override
+  String get projectsBookingCancelled =>
+      'The booking of the place was cancelled';
+
+  @override
+  String get projectsBookingCheckedIn => 'Checked in at the reserved place';
+
+  @override
+  String get projectsBookingCompleted => 'The reserved place was used';
+
+  @override
+  String get projectsBookingGone =>
+      'The booking was cancelled or is no longer there.';
+
+  @override
+  String get projectsBookingLink => 'Link this booking to a project';
+
+  @override
+  String get projectsBookingLinkHere => 'Link this booking to the project';
+
+  @override
+  String get projectsBookingMoved => 'The booking has other times now.';
+
+  @override
+  String get projectsBookingNotAllowed =>
+      'You may not book places in this business.';
+
+  @override
+  String get projectsBookingNotOnTeam =>
+      'You are not on the team of this project.';
+
+  @override
+  String get projectsBookingNotYours => 'The booking belongs to somebody else.';
+
+  @override
+  String get projectsBookingOffers => 'Bookings without a project';
+
+  @override
+  String get projectsBookingOpen => 'Open the booking';
+
+  @override
+  String get projectsBookingOutside =>
+      'The booking lies outside the dates of the project.';
+
+  @override
+  String get projectsBookingPlace => 'Reserved place';
+
+  @override
+  String get projectsBookingReserved => 'A place is reserved';
+
+  @override
+  String get projectsBookingStays =>
+      'The booking of the place stays. It is cancelled only on the booking itself.';
+
+  @override
+  String get projectsBookingTimes =>
+      'The day and the times come from the booking. Change them there.';
+
+  @override
+  String get projectsBookingUndecided =>
+      'The booking still waits for a decision.';
+
+  @override
   String get projectsBudget => 'Budget';
 
   @override
@@ -43592,6 +43654,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectsRequired => 'Required';
+
+  @override
+  String get projectsReserve => 'Reserve space';
+
+  @override
+  String projectsReserveFor(String project) {
+    return 'For $project: your booking becomes an event there.';
+  }
+
+  @override
+  String projectsReserveKept(String reason) {
+    return 'Your booking stands, but it is not on the project yet. $reason';
+  }
+
+  @override
+  String get projectsReserveLeave => 'Book without the project';
+
+  @override
+  String get projectsReserveSeries =>
+      'Several bookings were made. Link the ones you need from the project or the page Time.';
+
+  @override
+  String get projectsReserveWaits =>
+      'The booking waits for a decision. Once it stands, the project and the page Time offer to link it.';
 
   @override
   String get projectsReviewBill => 'Review supplier bill';

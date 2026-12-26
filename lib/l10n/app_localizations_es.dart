@@ -43344,6 +43344,68 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectsBillable => 'Facturable';
 
   @override
+  String get projectsBookingCancelled =>
+      'La reserva del espacio se ha cancelado';
+
+  @override
+  String get projectsBookingCheckedIn =>
+      'Llegada registrada en el espacio reservado';
+
+  @override
+  String get projectsBookingCompleted => 'El espacio reservado se ha usado';
+
+  @override
+  String get projectsBookingGone =>
+      'La reserva se ha cancelado o ya no existe.';
+
+  @override
+  String get projectsBookingLink => 'Vincular esta reserva a un proyecto';
+
+  @override
+  String get projectsBookingLinkHere => 'Vincular esta reserva al proyecto';
+
+  @override
+  String get projectsBookingMoved => 'La reserva tiene ahora otro horario.';
+
+  @override
+  String get projectsBookingNotAllowed =>
+      'No puede reservar espacios en esta empresa.';
+
+  @override
+  String get projectsBookingNotOnTeam =>
+      'No forma parte del equipo de este proyecto.';
+
+  @override
+  String get projectsBookingNotYours => 'La reserva es de otra persona.';
+
+  @override
+  String get projectsBookingOffers => 'Reservas sin proyecto';
+
+  @override
+  String get projectsBookingOpen => 'Abrir la reserva';
+
+  @override
+  String get projectsBookingOutside =>
+      'La reserva está fuera de las fechas del proyecto.';
+
+  @override
+  String get projectsBookingPlace => 'Espacio reservado';
+
+  @override
+  String get projectsBookingReserved => 'Hay un espacio reservado';
+
+  @override
+  String get projectsBookingStays =>
+      'La reserva del espacio se mantiene. Solo se cancela en la propia reserva.';
+
+  @override
+  String get projectsBookingTimes =>
+      'El día y el horario vienen de la reserva. Cámbielos allí.';
+
+  @override
+  String get projectsBookingUndecided => 'La reserva aún espera una decisión.';
+
+  @override
   String get projectsBudget => 'Presupuesto';
 
   @override
@@ -43874,6 +43936,30 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get projectsRequired => 'Obligatorio';
+
+  @override
+  String get projectsReserve => 'Reservar un espacio';
+
+  @override
+  String projectsReserveFor(String project) {
+    return 'Para $project: su reserva será allí un evento.';
+  }
+
+  @override
+  String projectsReserveKept(String reason) {
+    return 'Su reserva es válida, pero aún no está en el proyecto. $reason';
+  }
+
+  @override
+  String get projectsReserveLeave => 'Reservar sin el proyecto';
+
+  @override
+  String get projectsReserveSeries =>
+      'Se han hecho varias reservas. Vincule las que necesite desde el proyecto o la página Tiempo.';
+
+  @override
+  String get projectsReserveWaits =>
+      'La reserva espera una decisión. Cuando sea firme, podrá vincularla desde el proyecto o la página Tiempo.';
 
   @override
   String get projectsReviewBill => 'Revisar factura del proveedor';

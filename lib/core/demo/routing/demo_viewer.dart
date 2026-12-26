@@ -31,6 +31,9 @@ class DemoViewer {
           .read(enabledFeaturesSyncProvider)
           .containsAll({WorkspaceFeature.standaloneInvoicing, WorkspaceFeature.projectTime});
 
+  /// Whether the open business books places.
+  bool get booksPlaces => _ref.mounted && _ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.placeBooking);
+
   /// Whether they may record their own time on projects.
   bool get recordsTime => permissions.contains(WorkspacePermission.recordProjectTime);
 

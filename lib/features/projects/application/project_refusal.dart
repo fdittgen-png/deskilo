@@ -64,6 +64,9 @@ enum RefusedField {
   /// The action itself, which the entry does not take.
   action('op'),
 
+  /// The booking an event is made of.
+  reservation('reservation'),
+
   /// Anything else: the general words say it.
   unknown('');
 
@@ -244,6 +247,56 @@ bool projectWorkerGone(Object error) => switch (projectRefusalOf(error)) {
   (field: RefusedField.worker, reason: 'unknown', digits: _, entries: _) => true,
   _ => false,
 };
+
+/// Why a booking became no event of its project.
+enum ProjectBookingRefusal {
+  /// Somebody decides about it still.
+  undecided,
+
+  /// It was cancelled.
+  cancelled,
+
+  /// It is no booking of this business any more.
+  unknown,
+
+  /// It belongs to somebody else.
+  notTheirs,
+
+  /// The business books no places, or the person may not.
+  mayNotBook,
+
+  /// The person is not on the team of the project.
+  notOnTeam,
+
+  /// It lies before the project begins or after it ends.
+  outsideProject,
+
+  /// The project takes no new work.
+  closed;
+
+  /// What [error] refused; null for any other failure.
+  static ProjectBookingRefusal? of(Object error) {
+    if (serverErrorCode(error) == DkCode.dkn01) {
+      return switch (_detailOf(error)?.stringOrNull('reason')) {
+        'booking' => notTheirs,
+        'feature' || 'right' => mayNotBook,
+        'team' => notOnTeam,
+        _ => null,
+      };
+    }
+    return switch (projectRefusalOf(error)) {
+      (field: RefusedField.reservation, :final reason, digits: _, entries: _) => switch (reason) {
+        'undecided' => undecided,
+        'cancelled' => cancelled,
+        'unknown' => unknown,
+        _ => null,
+      },
+      (field: RefusedField.day, reason: 'outside_project', digits: _, entries: _) => outsideProject,
+      (field: RefusedField.project, reason: 'closed', digits: _, entries: _) => closed,
+      _ => null,
+    };
+  }
+}
 
 /// Whether [error] says that the project is no longer there.
 bool projectGone(Object error) => switch (projectRefusalOf(error)) {

@@ -43494,6 +43494,70 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsBillable => 'Berechenbar';
 
   @override
+  String get projectsBookingCancelled =>
+      'Die Buchung des Platzes wurde storniert';
+
+  @override
+  String get projectsBookingCheckedIn => 'Am reservierten Platz eingecheckt';
+
+  @override
+  String get projectsBookingCompleted => 'Der reservierte Platz wurde genutzt';
+
+  @override
+  String get projectsBookingGone =>
+      'Die Buchung wurde storniert oder ist nicht mehr da.';
+
+  @override
+  String get projectsBookingLink =>
+      'Diese Buchung mit einem Projekt verknüpfen';
+
+  @override
+  String get projectsBookingLinkHere =>
+      'Diese Buchung mit dem Projekt verknüpfen';
+
+  @override
+  String get projectsBookingMoved => 'Die Buchung hat jetzt andere Zeiten.';
+
+  @override
+  String get projectsBookingNotAllowed =>
+      'Sie dürfen in diesem Betrieb keine Plätze buchen.';
+
+  @override
+  String get projectsBookingNotOnTeam =>
+      'Sie gehören nicht zum Team dieses Projekts.';
+
+  @override
+  String get projectsBookingNotYours => 'Die Buchung gehört jemand anderem.';
+
+  @override
+  String get projectsBookingOffers => 'Buchungen ohne Projekt';
+
+  @override
+  String get projectsBookingOpen => 'Buchung öffnen';
+
+  @override
+  String get projectsBookingOutside =>
+      'Die Buchung liegt außerhalb der Projektdaten.';
+
+  @override
+  String get projectsBookingPlace => 'Reservierter Platz';
+
+  @override
+  String get projectsBookingReserved => 'Ein Platz ist reserviert';
+
+  @override
+  String get projectsBookingStays =>
+      'Die Buchung des Platzes bleibt. Storniert wird sie nur an der Buchung selbst.';
+
+  @override
+  String get projectsBookingTimes =>
+      'Tag und Zeiten kommen aus der Buchung. Ändern Sie sie dort.';
+
+  @override
+  String get projectsBookingUndecided =>
+      'Die Buchung wartet noch auf eine Entscheidung.';
+
+  @override
   String get projectsBudget => 'Budget';
 
   @override
@@ -44026,6 +44090,30 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsRequired => 'Erforderlich';
+
+  @override
+  String get projectsReserve => 'Platz reservieren';
+
+  @override
+  String projectsReserveFor(String project) {
+    return 'Für $project: Ihre Buchung wird dort ein Termin.';
+  }
+
+  @override
+  String projectsReserveKept(String reason) {
+    return 'Ihre Buchung gilt, steht aber noch nicht im Projekt. $reason';
+  }
+
+  @override
+  String get projectsReserveLeave => 'Ohne das Projekt buchen';
+
+  @override
+  String get projectsReserveSeries =>
+      'Es wurden mehrere Buchungen gemacht. Verknüpfen Sie die passenden im Projekt oder auf der Seite Zeit.';
+
+  @override
+  String get projectsReserveWaits =>
+      'Die Buchung wartet auf eine Entscheidung. Sobald sie gilt, können Sie sie im Projekt oder auf der Seite Zeit verknüpfen.';
 
   @override
   String get projectsReviewBill => 'Lieferantenrechnung prüfen';

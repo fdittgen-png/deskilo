@@ -66432,6 +66432,114 @@ abstract class AppLocalizations {
   /// **'Billable'**
   String get projectsBillable;
 
+  /// State of an event whose booking was cancelled; the event stays.
+  ///
+  /// In en, this message translates to:
+  /// **'The booking of the place was cancelled'**
+  String get projectsBookingCancelled;
+
+  /// State of an event whose person is at the reserved place.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked in at the reserved place'**
+  String get projectsBookingCheckedIn;
+
+  /// State of an event whose reserved place was used and left.
+  ///
+  /// In en, this message translates to:
+  /// **'The reserved place was used'**
+  String get projectsBookingCompleted;
+
+  /// Why a booking was not linked to a project.
+  ///
+  /// In en, this message translates to:
+  /// **'The booking was cancelled or is no longer there.'**
+  String get projectsBookingGone;
+
+  /// Button on such a booking on the page Time; a choice of projects may follow.
+  ///
+  /// In en, this message translates to:
+  /// **'Link this booking to a project'**
+  String get projectsBookingLink;
+
+  /// Button on such a booking on the page of one project.
+  ///
+  /// In en, this message translates to:
+  /// **'Link this booking to the project'**
+  String get projectsBookingLinkHere;
+
+  /// Added to the state of an event when its booking has other times than the event.
+  ///
+  /// In en, this message translates to:
+  /// **'The booking has other times now.'**
+  String get projectsBookingMoved;
+
+  /// Why a booking was not linked to a project.
+  ///
+  /// In en, this message translates to:
+  /// **'You may not book places in this business.'**
+  String get projectsBookingNotAllowed;
+
+  /// Why a booking was not linked to a project.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not on the team of this project.'**
+  String get projectsBookingNotOnTeam;
+
+  /// Why a booking was not linked to a project.
+  ///
+  /// In en, this message translates to:
+  /// **'The booking belongs to somebody else.'**
+  String get projectsBookingNotYours;
+
+  /// Heading over standing bookings that belong to no project yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings without a project'**
+  String get projectsBookingOffers;
+
+  /// Button that opens the booking an event was made of.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the booking'**
+  String get projectsBookingOpen;
+
+  /// Why a booking was not linked to a project.
+  ///
+  /// In en, this message translates to:
+  /// **'The booking lies outside the dates of the project.'**
+  String get projectsBookingOutside;
+
+  /// Name of an event made of a booking whose place has no name.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved place'**
+  String get projectsBookingPlace;
+
+  /// State of an event that was made of a booking of a place.
+  ///
+  /// In en, this message translates to:
+  /// **'A place is reserved'**
+  String get projectsBookingReserved;
+
+  /// In the question before an event made of a booking is removed.
+  ///
+  /// In en, this message translates to:
+  /// **'The booking of the place stays. It is cancelled only on the booking itself.'**
+  String get projectsBookingStays;
+
+  /// In the form that makes time of an event with a booking: why its day, hour and length cannot be changed.
+  ///
+  /// In en, this message translates to:
+  /// **'The day and the times come from the booking. Change them there.'**
+  String get projectsBookingTimes;
+
+  /// Why a booking was not linked to a project.
+  ///
+  /// In en, this message translates to:
+  /// **'The booking still waits for a decision.'**
+  String get projectsBookingUndecided;
+
   /// A figure of a project: what was done, against its budget.
   ///
   /// In en, this message translates to:
@@ -67156,6 +67264,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Required'**
   String get projectsRequired;
+
+  /// Button on a project and on the page Time that opens the booking of a place for the project.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve space'**
+  String get projectsReserve;
+
+  /// Line above the booking page while a place is booked for a project.
+  ///
+  /// In en, this message translates to:
+  /// **'For {project}: your booking becomes an event there.'**
+  String projectsReserveFor(String project);
+
+  /// Said when the place was booked but the event could not be filed on the project; reason is a whole sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Your booking stands, but it is not on the project yet. {reason}'**
+  String projectsReserveKept(String reason);
+
+  /// Button that books without the project.
+  ///
+  /// In en, this message translates to:
+  /// **'Book without the project'**
+  String get projectsReserveLeave;
+
+  /// Said after booking a repeat for a project.
+  ///
+  /// In en, this message translates to:
+  /// **'Several bookings were made. Link the ones you need from the project or the page Time.'**
+  String get projectsReserveSeries;
+
+  /// Said after booking for a project when the booking awaits a decision.
+  ///
+  /// In en, this message translates to:
+  /// **'The booking waits for a decision. Once it stands, the project and the page Time offer to link it.'**
+  String get projectsReserveWaits;
 
   /// Button that opens the supplier bill made from a project entry.
   ///

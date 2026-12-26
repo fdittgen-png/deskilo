@@ -7,6 +7,7 @@ import 'dart:convert';
 import '../../codes/dk_code.dart';
 import '../../failure/app_failure.dart';
 import '../routing/demo_viewer.dart';
+import 'demo_project_bookings.dart';
 import 'demo_project_invoice.dart' show DemoProjectRequests, DemoProjectRow;
 import 'demo_project_team.dart';
 import 'event_repository.dart';
@@ -47,6 +48,7 @@ class DemoMemberTime {
     required this.events,
     required this.team,
     required this.dayOf,
+    required this.bookings,
   });
 
   final String workspaceId;
@@ -57,6 +59,9 @@ class DemoMemberTime {
   final FakeEventRepository? events;
   final DemoProjectTeam team;
   final String Function(DateTime at) dayOf;
+
+  /// The bookings of the business an event may be made of.
+  final DemoProjectBookings bookings;
 
   /// Carries out [op] with [data] for who looks through [viewer].
   Future<DemoProjectRow> run(String op, DemoProjectRow data, DemoViewer? viewer) async {
@@ -77,8 +82,20 @@ class DemoMemberTime {
     // what is theirs stays theirs to take back or out after they left the team
     if (project == null && (e == null || op == 'add' || op == 'submit')) throw _notAllowed('team');
     final reviewed = events != null && (viewer.settings?.read<bool>(_reviewKey) ?? true);
+    if (op == 'add' && data['kind'] == 'Event' && data['reservation'] != null) return _addBooked(project!, me, data);
     if (op == 'add') return _add(project!, me, data, reviewed: reviewed);
     if (e == null) {
+      // an event they made of their own booking is theirs to take out again; the booking stays
+      if (op == 'remove') {
+        final own = entries
+            .where((e) => e['id'] == id && e['project'] == data['project'] && e['kind'] == 'Event')
+            .where((e) => e['worker'] == me && e['reservation'] != null && e['made_by'] == me)
+            .firstOrNull;
+        if (own != null) {
+          entries.remove(own);
+          return {};
+        }
+      }
       if (op == 'remove' && !entries.any((e) => e['id'] == id)) return _replayed;
       throw demoProjectRefused('id', 'unknown');
     }
@@ -117,9 +134,38 @@ class DemoMemberTime {
       'events': [
         for (final e in entries)
           if (e['kind'] == 'Event' && e['worker'] == me && teams.any((p) => p['id'] == e['project']))
-            only(e, const [...span, 'done_on']),
+            {
+              ...only(e, const [...span, 'done_on']),
+              if (e['reservation'] != null) ...{'removable': e['made_by'] == me, ...bookings.shownOn(e)},
+            },
       ],
     };
+  }
+
+  /// Files the booking [data] names, which [me] made for themselves, as an event of [project].
+  DemoProjectRow _addBooked(DemoProjectRow project, String me, DemoProjectRow data) {
+    final key = 'add:${data['id']}', content = jsonEncode(data);
+    if (asked[key]?.content == content) return _replayed;
+    final booked = bookings.timesOf(data);
+    if (booked['member'] != me) throw demoBookingNotAllowed('booking');
+    if (demoBookedOn(entries, data)) return _replayed;
+    if (project['closed_on'] != null) throw demoProjectRefused('project', 'closed');
+    final day = booked['day']! as String;
+    if (day.compareTo(project['starts']! as String) < 0 ||
+        project['ends'] != null && day.compareTo(project['ends']! as String) > 0) {
+      throw demoProjectRefused('day', 'outside_project');
+    }
+    entries.insert(0, {
+      'id': data['id'],
+      'project': project['id'],
+      'kind': 'Event',
+      'label': data['label'],
+      'worker': me,
+      'made_by': me,
+      ...booked..remove('member'),
+    });
+    asked[key] = (content: content, draft: null, bills: const []);
+    return {};
   }
 
   /// Files new time of [me] on [project] at the rate of their place on the team.

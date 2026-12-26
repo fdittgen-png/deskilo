@@ -28,10 +28,10 @@ import '../features/workspace/providers/workspace_providers.dart';
 /// The projects' dated work, as the calendar hub takes it.
 const CalendarProjects projectsOnCalendar = CalendarProjects(offered: _offered, items: _items, retry: _retry);
 
-bool _offered(WidgetRef ref) => _seesBook(ref) || _seesOwn(ref);
+bool _offered(WidgetRef ref) => seesProjectBook(ref) || seesOwnProjectTime(ref);
 
 /// Whether the person records their own time: the rule of the page Time.
-bool _seesOwn(WidgetRef ref) =>
+bool seesOwnProjectTime(WidgetRef ref) =>
     ref.watch(enabledFeaturesSyncProvider).containsAll({
       WorkspaceFeature.standaloneInvoicing,
       WorkspaceFeature.projectTime,
@@ -39,7 +39,7 @@ bool _seesOwn(WidgetRef ref) =>
     ref.watch(myPermissionsProvider).contains(WorkspacePermission.recordProjectTime);
 
 /// Whether the person sees the work of the whole business: the rule of the Projects menu entry.
-bool _seesBook(WidgetRef ref) {
+bool seesProjectBook(WidgetRef ref) {
   final features = ref.watch(enabledFeaturesSyncProvider);
   return features.contains(WorkspaceFeature.invoicing) &&
       features.contains(WorkspaceFeature.standaloneInvoicing) &&
@@ -53,7 +53,7 @@ AsyncValue<List<CalendarItem>> _items(WidgetRef ref, DateTime from, DateTime to,
   final workspace = ref.watch(currentWorkspaceProvider.select((w) => w.value?.id));
   if (workspace == null) return const AsyncData([]);
   final days = CalendarDays(from, to, ref.watch(businessCalendarProvider));
-  if (!_seesBook(ref) && _seesOwn(ref)) {
+  if (!seesProjectBook(ref) && seesOwnProjectTime(ref)) {
     // what somebody else does is not told to a member who records their own time
     if (memberId != null && memberId != ref.watch(myMemberProvider).value?.id) return const AsyncData([]);
     return ref.watch(memberTimeProvider(workspace)).whenData((book) => memberCalendarItems(book, days));

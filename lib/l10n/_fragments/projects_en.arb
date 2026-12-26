@@ -994,5 +994,111 @@
         "type": "int"
       }
     }
+  },
+  "projectsReserve": "Reserve space",
+  "@projectsReserve": {
+    "description": "Button on a project and on the page Time that opens the booking of a place for the project."
+  },
+  "projectsReserveFor": "For {project}: your booking becomes an event there.",
+  "@projectsReserveFor": {
+    "description": "Line above the booking page while a place is booked for a project.",
+    "placeholders": {
+      "project": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsReserveLeave": "Book without the project",
+  "@projectsReserveLeave": {
+    "description": "Button that books without the project."
+  },
+  "projectsReserveWaits": "The booking waits for a decision. Once it stands, the project and the page Time offer to link it.",
+  "@projectsReserveWaits": {
+    "description": "Said after booking for a project when the booking awaits a decision."
+  },
+  "projectsReserveSeries": "Several bookings were made. Link the ones you need from the project or the page Time.",
+  "@projectsReserveSeries": {
+    "description": "Said after booking a repeat for a project."
+  },
+  "projectsReserveKept": "Your booking stands, but it is not on the project yet. {reason}",
+  "@projectsReserveKept": {
+    "description": "Said when the place was booked but the event could not be filed on the project; reason is a whole sentence.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsBookingOffers": "Bookings without a project",
+  "@projectsBookingOffers": {
+    "description": "Heading over standing bookings that belong to no project yet."
+  },
+  "projectsBookingLink": "Link this booking to a project",
+  "@projectsBookingLink": {
+    "description": "Button on such a booking on the page Time; a choice of projects may follow."
+  },
+  "projectsBookingLinkHere": "Link this booking to the project",
+  "@projectsBookingLinkHere": {
+    "description": "Button on such a booking on the page of one project."
+  },
+  "projectsBookingReserved": "A place is reserved",
+  "@projectsBookingReserved": {
+    "description": "State of an event that was made of a booking of a place."
+  },
+  "projectsBookingCheckedIn": "Checked in at the reserved place",
+  "@projectsBookingCheckedIn": {
+    "description": "State of an event whose person is at the reserved place."
+  },
+  "projectsBookingCompleted": "The reserved place was used",
+  "@projectsBookingCompleted": {
+    "description": "State of an event whose reserved place was used and left."
+  },
+  "projectsBookingCancelled": "The booking of the place was cancelled",
+  "@projectsBookingCancelled": {
+    "description": "State of an event whose booking was cancelled; the event stays."
+  },
+  "projectsBookingMoved": "The booking has other times now.",
+  "@projectsBookingMoved": {
+    "description": "Added to the state of an event when its booking has other times than the event."
+  },
+  "projectsBookingOpen": "Open the booking",
+  "@projectsBookingOpen": {
+    "description": "Button that opens the booking an event was made of."
+  },
+  "projectsBookingStays": "The booking of the place stays. It is cancelled only on the booking itself.",
+  "@projectsBookingStays": {
+    "description": "In the question before an event made of a booking is removed."
+  },
+  "projectsBookingTimes": "The day and the times come from the booking. Change them there.",
+  "@projectsBookingTimes": {
+    "description": "In the form that makes time of an event with a booking: why its day, hour and length cannot be changed."
+  },
+  "projectsBookingPlace": "Reserved place",
+  "@projectsBookingPlace": {
+    "description": "Name of an event made of a booking whose place has no name."
+  },
+  "projectsBookingUndecided": "The booking still waits for a decision.",
+  "@projectsBookingUndecided": {
+    "description": "Why a booking was not linked to a project."
+  },
+  "projectsBookingGone": "The booking was cancelled or is no longer there.",
+  "@projectsBookingGone": {
+    "description": "Why a booking was not linked to a project."
+  },
+  "projectsBookingNotYours": "The booking belongs to somebody else.",
+  "@projectsBookingNotYours": {
+    "description": "Why a booking was not linked to a project."
+  },
+  "projectsBookingNotAllowed": "You may not book places in this business.",
+  "@projectsBookingNotAllowed": {
+    "description": "Why a booking was not linked to a project."
+  },
+  "projectsBookingNotOnTeam": "You are not on the team of this project.",
+  "@projectsBookingNotOnTeam": {
+    "description": "Why a booking was not linked to a project."
+  },
+  "projectsBookingOutside": "The booking lies outside the dates of the project.",
+  "@projectsBookingOutside": {
+    "description": "Why a booking was not linked to a project."
   }
 }
