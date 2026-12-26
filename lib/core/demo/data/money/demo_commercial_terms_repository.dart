@@ -12,6 +12,7 @@ import '../../dataset/demo_dataset_domain.dart' show EventAction, EventStatus, E
 import '../demo_money.dart';
 import '../demo_stock_ledger.dart';
 import '../demo_stock_registry.dart';
+import '../demo_workspace_domain.dart';
 
 /// #2591 — the demo's fee bands, levels, services, packages and negotiations,
 /// answered from one space's in-memory money store ([DemoMoney]);
@@ -74,6 +75,36 @@ class DemoCommercialTerms implements CommercialTermsRepository {
     ServiceDetails details = const ServiceDetails(),
     String? requestId,
   }) async {
+    // an order to a supplier makes its items where it is written, and does not rest on the services
+    if (_m.functions case final functions? when !functions.isOn(WorkspaceFeature.purchaseOrders, workspaceId)) {
+      functions.require(WorkspaceFeature.services, workspaceId, oneOf: const [WorkspacePermission.manageServices]);
+    }
+    return _made(
+      workspaceId,
+      name: name,
+      priceCents: priceCents,
+      vatRateId: vatRateId,
+      supplyClass: supplyClass,
+      details: details,
+    );
+  }
+
+  /// Gives a new house the service [name] of its head, switched off and without a price; the server writes these itself,
+  /// whether the house uses services or not.
+  void takeFromHead(String workspaceId, String name) {
+    final taken = _made(workspaceId, name: name, priceCents: 0);
+    _m.services.last = taken.copyWith(active: false);
+  }
+
+  /// Adds a service to the store and answers it.
+  ServiceItem _made(
+    String workspaceId, {
+    required String name,
+    required int priceCents,
+    String? vatRateId,
+    SupplyClass supplyClass = SupplyClass.property,
+    ServiceDetails details = const ServiceDetails(),
+  }) {
     final service = ServiceItem(
       description: details.description,
       durationMinutes: details.durationMinutes,

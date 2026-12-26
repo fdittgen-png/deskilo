@@ -241,6 +241,7 @@ class DemoLazySpaces {
     ..floorPlan.requireFunction ??= demoFunctionsGate(space.workspaces)
     ..reservations.refusalOf ??= ((feature) => demoFeatureRefusal(space.workspaces, feature))
     ..events.requireFunction ??= demoFunctionsGate(space.workspaces)
+    ..money.functions ??= DemoMoneyFunctions(space.workspaces)
     ..money.standaloneInvoiceCommands.business ??= space.workspaces
     // #4718 -- the space's catalogue reads its carnets and its people
     ..money.useCatalogue.credits ??= space.credits

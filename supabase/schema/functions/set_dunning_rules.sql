@@ -10,6 +10,9 @@ begin
   if not (public.has_permission(p_workspace_id, 'workspaceSettings') or public.has_permission(p_workspace_id, 'manageBilling')) then
     raise exception 'not allowed to change the workspace settings';
   end if;
+  if coalesce(p_rules, '{}'::jsonb) <> '{}'::jsonb then
+    perform public.require_feature(p_workspace_id, 'dunning');
+  end if;
   update public.workspaces set dunning_rules = coalesce(p_rules, '{}'::jsonb)
     where id = p_workspace_id;
 end;

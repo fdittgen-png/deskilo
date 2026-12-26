@@ -6,7 +6,6 @@
 // their amounts are 0, because the house's currency is not the head's; no rate
 // travels. The head's rate category for each row stays in the birth record as
 // a hint. The birth record says its prices are still to be named.
-import '../../features/money/domain/service_item.dart';
 import '../../features/workspace/domain/organisation.dart';
 import 'demo_fixture.dart';
 import 'demo_space_ids.dart';
@@ -33,12 +32,7 @@ Future<HouseBirth> revealDemoHouse(DemoFixture f, {String? name}) async {
       rows[at] = rows[at].copyWith(name: name.trim());
     }
     for (final s in headServices) {
-      final made = await house.createService(
-        demoHouseSpaceId,
-        name: s.name,
-        priceCents: 0,
-      );
-      await house.updateService(made.id, const ServiceChange(active: false));
+      house.takeFromHead(demoHouseSpaceId, s.name);
     }
     for (final p in headPackages) {
       final made = await house.createPackage(

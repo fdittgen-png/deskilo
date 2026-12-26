@@ -20,6 +20,7 @@ begin
     from jsonb_each(coalesce(p_config, '{}'::jsonb))
     where value is not null and trim(both '"' from value::text) <> '';
   if v_clean = '{}'::jsonb then return; end if;
+  perform public.require_feature(p_workspace_id, 'onlinePayments');
 
   v_stored_before := exists (select 1 from public.payment_credentials
                               where workspace_id = p_workspace_id and provider = p_provider);

@@ -45,8 +45,8 @@ insert into auth.users (id, instance_id, aud, role, email, encrypted_password, e
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'terms4522-' || n || '@example.test', '', now(), now(), now()
   from generate_series(1, 3) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags) values
-  (pg_temp.u(101), 'Terms 4522', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"invoicing": true, "paymentTermProfiles": true, "memberPaymentTerms": true}'),
-  (pg_temp.u(102), 'Off 4522', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"invoicing": true, "paymentTermProfiles": false}');
+  (pg_temp.u(101), 'Terms 4522', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"invoicing": true, "paymentTermProfiles": true, "memberPaymentTerms": true, "dunning": true}'),
+  (pg_temp.u(102), 'Off 4522', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"invoicing": true, "paymentTermProfiles": false, "dunning": true}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '2026-01-01'),
   (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), false, false, 'active', '2026-01-01'),
