@@ -1354,3 +1354,5 @@ deliveryCharges:
   page closes: /money/delivery-charges -> /money
   settings goes: master-data-deliveryCharges
   search goes: page:deliveryCharges
+customerItemCodes:
+  (nothing seen)
