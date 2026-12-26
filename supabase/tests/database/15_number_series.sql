@@ -22,8 +22,8 @@ begin
                           created_at, updated_at)
   values (u_owner, '00000000-0000-0000-0000-000000000000', 'authenticated',
           'authenticated', 'series-owner@deskilo.test', '', now(), now(), now());
-  insert into public.workspaces (name, country_code, currency_code, timezone, created_by)
-  values ('Series', 'FR', 'EUR', 'Europe/Paris', u_owner) returning id into ws;
+  insert into public.workspaces (name, country_code, currency_code, timezone, created_by, feature_flags)
+  values ('Series', 'FR', 'EUR', 'Europe/Paris', u_owner, '{"invoicing": true, "numberSequences": true}') returning id into ws;
   insert into public.members (workspace_id, user_id, is_owner, is_admin)
   values (ws, u_owner, true, true);
   perform set_config('deskilo.series.ws', ws::text, true);

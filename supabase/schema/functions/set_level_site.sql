@@ -11,6 +11,9 @@ begin
   select workspace_id into v_ws from public.levels where id = p_level_id;
   if v_ws is null then raise exception 'unknown level'; end if;
   if not public.has_permission(v_ws, 'manageSites') then raise exception 'admins only' using errcode = 'DKN01'; end if;
+  if p_site_id is not null then
+    perform public.require_feature(v_ws, 'multiSite');
+  end if;
   if p_site_id is not null and not exists (select 1 from public.sites where id = p_site_id and workspace_id = v_ws) then
     raise exception 'site is not in this workspace';
   end if;

@@ -86,6 +86,7 @@ class SpaceSheetBooking {
           l10n.workspaceGenericError,
         ),
         replace: true,
+        wayOut: bookingWayOut(l10n, e),
       );
       return;
     }
@@ -137,6 +138,7 @@ class SpaceSheetBooking {
           l10n.workspaceGenericError,
         ),
         replace: true,
+        wayOut: bookingWayOut(l10n, e),
       );
       return;
     }
@@ -286,6 +288,7 @@ class SpaceSheetBooking {
           l10n.workspaceGenericError,
         ),
         replace: true,
+        wayOut: bookingWayOut(l10n, e),
       );
       return;
     }

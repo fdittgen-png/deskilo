@@ -8,25 +8,30 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/features/enabled_feature_keys.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/long_task_page.dart' show LongTaskStart;
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/field_pair.dart';
+import '../../domain/customer_item_code.dart';
 import '../../domain/invoice_goods.dart';
 import '../../domain/invoice_services.dart';
 import '../../domain/line_unit.dart';
 import '../../providers/credit_providers.dart' show businessNoVatProvider;
+import '../../providers/customer_item_code_providers.dart';
 import '../../providers/line_unit_offer.dart';
 import '../../providers/standalone_invoice_providers.dart' show invoiceGoodsItemsProvider, invoiceServicesProvider;
 import '../screens/money_view_data.dart';
 import 'commercial_document_draft.dart';
 import 'document_charges_block.dart';
+import 'document_code_field.dart';
 import 'document_composer_words.dart';
 import 'document_customer_field.dart';
 import 'document_lines_room.dart';
 import 'document_section_head.dart';
 import 'document_terms_field.dart';
 import 'line_facts.dart';
+import 'line_goods_field.dart' show CodesByArticle;
 import 'line_pricing.dart';
 import 'line_service_field.dart' show LineServiceField;
 import 'line_table.dart';
@@ -64,6 +69,7 @@ class DocumentComposer extends ConsumerWidget {
     this.dateField,
     this.linesLead,
     this.charges,
+    this.findsCustomerCodes = false,
   });
 
   final String workspaceId;
@@ -116,6 +122,9 @@ class DocumentComposer extends ConsumerWidget {
   /// The delivery charges of the document, with what it says itself of them (null: its customer's word holds); null
   /// where the document has none (an invoice).
   final ({bool? own})? charges;
+
+  /// Whether the customer's own codes find articles here: on a quote and an order, never on an invoice.
+  final bool findsCustomerCodes;
 
   /// Shown above the lines, for what a screen offers to put on them (an invoice's open rentals); null: nothing.
   final Widget? linesLead;
@@ -172,6 +181,7 @@ class DocumentComposer extends ConsumerWidget {
     // while the function is off only a charge somebody typed is shown and sent, until it is removed
     draft.charges.on = featureOn(keys, 'deliveryCharges', byDefault: false);
     final dated = lineDay != null && draft.showsDays(lineDay?.ofDocument);
+    final codes = _customerCodes(ref);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -181,6 +191,7 @@ class DocumentComposer extends ConsumerWidget {
         const FormGap.small(),
         if (draft.rentalsTakenOff > 0) RentalsTakenOffNote(count: draft.rentalsTakenOff),
         ?linesLead,
+        ?_codeField(codes, goods),
         _tableHead(dated: dated, taxed: noVat == null && rates.isNotEmpty, noVat: noVat),
         for (final (i, line) in draft.lines.indexed)
           if (line.rental case final rental?)
@@ -200,6 +211,7 @@ class DocumentComposer extends ConsumerWidget {
             form: line,
             rates: rates,
             goods: goods,
+            customerCodes: codes,
             services: services,
             onNewService: makesServices ? () => LineServiceField.makeNew(context, ref, workspaceId) : null,
             pieces: namesPieces,
@@ -258,6 +270,36 @@ class DocumentComposer extends ConsumerWidget {
       ],
     );
   }
+
+  /// What the document's customer calls each article, the codes in use: none while nobody is chosen or its codes are not
+  /// read, null where codes find nothing.
+  CodesByArticle? _customerCodes(WidgetRef ref) {
+    if (!findsCustomerCodes || !ref.watch(customerItemCodesOnProvider)) return null;
+    final byArticle = <String, List<String>>{};
+    // a customer entered on the document itself has no codes yet
+    final customer = customerOverride == null ? draft.subject : null;
+    if (customer == null) return byArticle;
+    final read = ref.watch(customerItemCodesProvider((workspaceId: workspaceId, customerId: customer, itemId: null)));
+    for (final c in read.settled ?? const <CustomerItemCode>[]) { // empty-ok: each article is still found by its name
+      if (c.active) byArticle.putIfAbsent(c.article.id, () => []).add(c.code);
+    }
+    return byArticle;
+  }
+
+  /// The field for codes above the lines; none where [codes] find nothing, or the customer is entered on the document.
+  Widget? _codeField(CodesByArticle? codes, List<InvoiceGoodsItem> goods) => codes == null || customerOverride != null
+      ? null
+      : DocumentCodeField(
+          key: ValueKey('${words.keyPrefix}-code-field'),
+          keyPrefix: words.keyPrefix,
+          workspaceId: workspaceId,
+          customerId: draft.subject,
+          draft: draft,
+          goods: goods,
+          pricing: pricing,
+          locked: locked,
+          onChanged: onChanged,
+        );
 
   /// The first card: who the document is for, its terms, its dates, the buyer's reference and the notes.
   Widget _about(BuildContext context, WidgetRef ref) {

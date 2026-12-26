@@ -300,7 +300,7 @@ class DemoFixture implements DemoSpaceParts {
       accessories: accessories,
       chargingStations: chargingStations,
       profiles: _profilesForSpaces(listings, today),
-      deployments: deployments,
+      deployments: deployments..requireDeployments = demoDeploymentsGate(workspaces),
       directory: directory,
       guests: demoGuestVisits(today),
       messenger: withDemoGroup(

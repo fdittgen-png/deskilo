@@ -25,13 +25,17 @@ typedef BrandSeedCheck = List<String> Function(int argb);
 ///
 /// Returns an empty string when the colour was applied, and when the
 /// document carried none or carried something that is not a colour —
-/// there is nothing to refuse and nothing to say.
+/// there is nothing to refuse and nothing to say. While the business does not
+/// use a colour of its own, [brandingOn] false, the document's is left out the
+/// same way and everything else it carries is taken in.
 Future<String> applyImportedBrandSeed(
   WorkspaceRepository repository,
   String workspaceId,
   String? brandColor, {
+  required bool brandingOn,
   required BrandSeedCheck check,
 }) async {
+  if (!brandingOn) return '';
   final argb = parseHexColor(brandColor);
   if (argb == null) return '';
   final refusals = check(argb);

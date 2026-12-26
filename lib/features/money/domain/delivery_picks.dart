@@ -72,13 +72,16 @@ class DeliveryPick {
 
 /// What a delivery says beyond its quantities; nothing said is the delivery of today from the usual place.
 class DeliveryExtras {
-  const DeliveryExtras({this.picks = const {}, this.day, this.placeId});
+  const DeliveryExtras({this.picks = const {}, this.day, this.placeId, this.unitCodes = const {}});
 
   final Map<String, List<DeliveryPick>> picks;
+
+  /// The customer's code of each unit, by line and in their order.
+  final Map<String, List<String>> unitCodes;
   final DateTime? day;
   final String? placeId;
 
-  bool get isEmpty => picks.isEmpty && day == null && placeId == null;
+  bool get isEmpty => picks.isEmpty && unitCodes.isEmpty && day == null && placeId == null;
 }
 
 /// What a scan did: it was taken for a line, refused, or fits several lines and the person says which.

@@ -190,6 +190,12 @@ insert into listed (sig, reason) values
    'by one subject id, under an explicit finance or customer right: a customer-only subject is a legitimate target, the seller bills it'),
   ('schedule_member_share_change(uuid,integer,date,uuid)',
    'a community attribute of one subject id: refused for a customer-only row by members_customer_frozen (role, plan, door, limits) or by the grant-table triggers'),
+  ('session_desk_customers_v1(uuid)',
+   'the customers of the classes, for whoever books for anyone, and a teacher''s own: a billing customer whom the business may book (session_bookable) from their first pass or booking on, by name'),
+  ('session_book_for_client_v1(uuid,uuid,uuid,uuid,jsonb)',
+   'books a client into a class, for whoever books for anyone: a billing customer whom the business may book (session_bookable) is its purpose, and the answer names them'),
+  ('passes_ending_v1(uuid)',
+   'the passes about to end, for whoever manages the services: a billing customer whom the business may book (session_bookable) holds one as a member does, and is named'),
   ('session_join_requests_v1(uuid,uuid,boolean)',
    'the requests to join a class: the caller''s own member row, and the name of each person whose request the caller decides (whoever books for anyone, or the practitioner of their own sessions where the business lets them) or sent; a customer booked by the staff is a legitimate person to ask for'),
   ('session_room_place_clashes_v1(uuid,uuid)',
@@ -307,7 +313,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 103, 'the list holds 103 reasoned exceptions');
+select ok((select count(*) from listed) = 106, 'the list holds 106 reasoned exceptions');
 
 select * from finish();
 rollback;

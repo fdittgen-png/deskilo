@@ -19,6 +19,8 @@ import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/guest_pass.dart';
 import 'package:deskilo/features/money/domain/guest_pass_invoice.dart';
 import 'package:deskilo/features/money/providers/guest_pass_providers.dart';
+import 'package:deskilo/features/reservations/domain/reservation_refusal.dart';
+import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -75,6 +77,32 @@ void main() {
         {GuestPassUnit.day, GuestPassUnit.hour});
     expect((await (await enter(demoNewYorkSpaceId)).offers(demoNewYorkSpaceId)).single.unit, GuestPassUnit.hour);
     expect(await (await enter(demoSecondSpaceId)).offers(demoSecondSpaceId), isEmpty);
+  });
+
+  test('a pass is sold although booking for others is off, and that alone goes on', () async {
+    final passes = await enter(demoLondonSpaceId);
+    final offer = (await passes.offers(demoLondonSpaceId)).firstWhere((o) => o.unit == GuestPassUnit.day);
+    final slot = freeSeatForPass(fixture.london.floorPlan.seats, fixture.london.reservations.reservations, aDay(20),
+        days: 2, startMinutes: 540, endMinutes: 1080);
+    final rows = fixture.london.workspaces.workspaces;
+    final at = rows.indexWhere((w) => w.id == demoLondonSpaceId);
+    rows[at] = rows[at].copyWith(featureFlags: {...rows[at].featureFlags, 'bookForOthers': false});
+    final desk = container.read(reservationRepositoryProvider);
+    Future<String> bookFor(String member, int day) => desk.createFor(
+        workspaceId: demoLondonSpaceId, subjectMemberId: member, seatId: slot.seatId,
+        startsAt: demoAt(slot.day.year, slot.day.month, slot.day.day + day, 0, 540),
+        endsAt: demoAt(slot.day.year, slot.day.month, slot.day.day + day, 0, 600));
+    final other = fixture.london.workspaces.otherMembers.firstWhere((m) => m.status == MemberStatus.active).id;
+    await expectLater(bookFor(other, 0), throwsA(isA<ReservationRefused>()));
+    final sale = await passes.sell(
+      demoLondonSpaceId,
+      draft: GuestPassDraft(offer: offer, seatId: slot.seatId, day: slot.day, startMinutes: 540, endMinutes: 1080, days: 2),
+      guest: const {'first_name': 'Gwen', 'last_name': 'Guest'},
+      requestId: 'r-off',
+    );
+    expect(sale.reservationIds, hasLength(2));
+    // the sale is over: a booking of the guest at the desk is one for somebody else again
+    await expectLater(bookFor(sale.memberId, 3), throwsA(isA<ReservationRefused>()));
   });
 
   test('a two-day London pass books the seat each day and invoices the guest in pounds', () async {

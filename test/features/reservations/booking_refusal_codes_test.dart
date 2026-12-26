@@ -8,11 +8,16 @@
 // DETAIL, however malformed, turns a refusal into a second failure.
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
+import 'package:deskilo/core/trace/refusal_text.dart';
 import 'package:deskilo/features/reservations/domain/reservation_refusal.dart';
 import 'package:deskilo/features/reservations/presentation/booking_error_text.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/presentation/feature_names.dart';
+import 'package:deskilo/features/workspace/presentation/feature_off_refusal_words.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 /// The codes 0739 issues (DKK14 and DKK24 are not issued), DKK37 that 1105 issues (#4690: the place holds a class), and
 /// DKK38 to DKK41 that 1110 issues (#4690: renting a space out), and DKK43 to DKK46 that a move of a booking issues
@@ -353,6 +358,27 @@ void main() {
       final refused = _refused('x', code: DkCode.dkk26, details: details);
       expect(refused.refusal.parentTaken, isFalse);
       expect(bookingErrorText(en, refused, 'fb'), en.levelConflict);
+    }
+  });
+
+  test('a function that was switched off meanwhile is named, with the way out that function has', () {
+    FeatureOffRefusal.register();
+    ReservationRefused off(String feature) => ReservationRefused(
+      ReservationRefusal.fromServer(code: DkCode.dkg01, message: 'off', details: '{"feature": "$feature"}'),
+      cause: PostgrestException(message: 'off', code: DkCode.dkg01, details: '{"feature": "$feature"}'),
+    );
+    for (final language in _languages) {
+      final l10n = lookupAppLocalizations(Locale(language));
+      for (final feature in [WorkspaceFeature.seriesBooking, WorkspaceFeature.bookForOthers]) {
+        final refused = off(feature.dbKey);
+        final words = bookingErrorText(l10n, refused, 'fb');
+        expect(words, knownRefusalText(l10n, refused.cause!));
+        expect(words, contains(featureName(l10n, feature)));
+        expect(bookingWayOut(l10n, refused)?.label, refusalLinkOf(l10n, refused.cause!)?.label);
+      }
+      // any other refusal offers no way out, and one without its cause keeps the page's own words
+      expect(bookingWayOut(l10n, _refused('x', code: DkCode.dkk01)), isNull);
+      expect(bookingErrorText(l10n, _refused('off', code: DkCode.dkg01), 'fb'), 'fb');
     }
   });
 

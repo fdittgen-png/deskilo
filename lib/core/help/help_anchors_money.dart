@@ -58,6 +58,9 @@ abstract final class MoneyHelpAnchor {
   /// The freight, packing and handling of quotes and orders: their list, and how they come onto a document.
   static const moneyDeliveryCharges = 'user.money.delivery-charges';
 
+  /// The codes customers give the articles: where they are kept, what finds them and which papers name them.
+  static const moneyCustomerCodes = 'user.money.customer-codes';
+
   /// #4510 — a line of a quote or an invoice picked from the service catalogue.
   static const moneyLineService = 'user.money.lines.service';
   static const moneyEngagements = 'user.money.engagements';

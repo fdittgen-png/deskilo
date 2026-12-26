@@ -9,4 +9,6 @@ import '../domain/workspace_feature.dart';
 const Map<WorkspaceFeature, String> featureHelpAnchors = {
   // the goods ledger: the Stock menu, with its items, places, deliveries and moves
   WorkspaceFeature.stockManagement: MoneyHelpAnchor.moneyStock,
+  // the customers' codes: where they are kept, what finds them and which papers name them
+  WorkspaceFeature.customerItemCodes: MoneyHelpAnchor.moneyCustomerCodes,
 };

@@ -24,6 +24,7 @@ begin
     md5(jsonb_build_array(auth.uid(), p_subject_member_id, p_service_id, p_quantity, p_period,
                           p_expected_unit_cents)::text));
   if v_done is not null then return v_done; end if;
+  perform public.require_feature(p_workspace_id, 'services');
   if p_period is null or p_period !~ '^\d{4}-(0[1-9]|1[0-2])$' then
     perform public.refuse('DKG11', '{"field": "period", "reason": "not_a_month"}'::jsonb, 'period must be a month YYYY-MM');
   end if;

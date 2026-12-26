@@ -6,6 +6,7 @@ import '../../../core/realtime/invalidation_map.dart' show kResyncSignal;
 import '../../../core/realtime/invalidation_registry.dart';
 import 'bank_statement_providers.dart';
 import 'billing_customer_providers.dart';
+import 'customer_item_code_providers.dart';
 import 'customer_order_providers.dart';
 import 'customer_quote_providers.dart';
 import 'einvoice_inbox_providers.dart';
@@ -146,5 +147,7 @@ final moneyInvalidations = [
     const ['billing_customers'],
     [billingCustomersProvider, billingCustomersWithOneTimeProvider, billingCustomersAsSentProvider],
   ),
+  // a customer's code stands on its two cards and on the drafts of its orders
+  InvalidationContribution(const ['customer_item_codes'], [customerItemCodesProvider, customerOrderProvider]),
   InvalidationContribution(const ['invoice_matches'], [invoiceMatchesProvider]),
 ];

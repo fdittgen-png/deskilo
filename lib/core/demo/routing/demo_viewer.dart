@@ -37,6 +37,16 @@ class DemoViewer {
   /// Whether they may invoice, and so look after the projects.
   bool get invoices => permissions.contains(WorkspacePermission.issueInvoices);
 
+  /// Whether the open business uses its customers' own codes, which takes the stock too.
+  bool get usesCustomerCodes => _ref.mounted && _ref.read(customerItemCodesOnProvider);
+
+  /// Whether they may read the business's customers.
+  bool get readsCustomers => permissions.any(const {
+    WorkspacePermission.viewFinances,
+    WorkspacePermission.issueInvoices,
+    WorkspacePermission.manageBillingCustomers,
+  }.contains);
+
   /// Whether they see and change what the business buys, and what it may cost.
   bool get managesPurchases => permissions.contains(WorkspacePermission.managePurchases);
 

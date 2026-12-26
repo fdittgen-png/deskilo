@@ -20194,6 +20194,336 @@ abstract class AppLocalizations {
   /// **'The customer capacity was not saved.'**
   String get customerCapacitySaveError;
 
+  /// button that opens the form of a new customer's code
+  ///
+  /// In en, this message translates to:
+  /// **'Add a code'**
+  String get customerCodeAdd;
+
+  /// title of the form of a customer's code that exists
+  ///
+  /// In en, this message translates to:
+  /// **'Change customer code'**
+  String get customerCodeChange;
+
+  /// field of a customer's code: the code itself
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get customerCodeFieldCode;
+
+  /// switch of a customer's code: off when it is no longer used
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get customerCodeFieldInUse;
+
+  /// field of a customer's code: our article it stands for
+  ///
+  /// In en, this message translates to:
+  /// **'Article'**
+  String get customerCodeFieldItem;
+
+  /// field of a customer's code: barcode, RFID tag or article number
+  ///
+  /// In en, this message translates to:
+  /// **'Kind of code'**
+  String get customerCodeFieldKind;
+
+  /// switch in the form of a customer's code: every unit delivered bears a code of the customer
+  ///
+  /// In en, this message translates to:
+  /// **'A code on each unit'**
+  String get customerCodeFieldPerUnit;
+
+  /// switch of a customer's code: documents name this one
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred code'**
+  String get customerCodeFieldPreferred;
+
+  /// field of a customer's code: the unit of the article (piece, box) it stands for
+  ///
+  /// In en, this message translates to:
+  /// **'Unit the code is on'**
+  String get customerCodeFieldUnit;
+
+  /// refusal of a save: the code is gone
+  ///
+  /// In en, this message translates to:
+  /// **'This code no longer exists.'**
+  String get customerCodeGone;
+
+  /// what the switch In use decides
+  ///
+  /// In en, this message translates to:
+  /// **'A code no longer used finds nothing and stays readable.'**
+  String get customerCodeInUseHelp;
+
+  /// a kind of customer's code: a number that is typed or read out
+  ///
+  /// In en, this message translates to:
+  /// **'Article number'**
+  String get customerCodeKindReference;
+
+  /// a kind of customer's code
+  ///
+  /// In en, this message translates to:
+  /// **'RFID tag'**
+  String get customerCodeKindRfid;
+
+  /// a kind of customer's code this version of the app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Another kind'**
+  String get customerCodeKindUnknown;
+
+  /// what matched a scanned code: a code of the customer
+  ///
+  /// In en, this message translates to:
+  /// **'Code of {customer}'**
+  String customerCodeMatchCustomer(String customer);
+
+  /// what matched a scanned code when the customer's name is not known
+  ///
+  /// In en, this message translates to:
+  /// **'Code of this customer'**
+  String get customerCodeMatchCustomerUnnamed;
+
+  /// what matched a scanned code
+  ///
+  /// In en, this message translates to:
+  /// **'Our own code'**
+  String get customerCodeMatchOwn;
+
+  /// what matched a scanned code: a radio tag
+  ///
+  /// In en, this message translates to:
+  /// **'Tag'**
+  String get customerCodeMatchTag;
+
+  /// title of the form of a new customer's code
+  ///
+  /// In en, this message translates to:
+  /// **'New customer code'**
+  String get customerCodeNew;
+
+  /// a save of a customer's code failed for no known reason
+  ///
+  /// In en, this message translates to:
+  /// **'The code was not saved.'**
+  String get customerCodeNotSaved;
+
+  /// what the switch A code on each unit decides
+  ///
+  /// In en, this message translates to:
+  /// **'The delivery then asks for one code for each unit. Only the preferred code can ask for it.'**
+  String get customerCodePerUnitHelp;
+
+  /// after a customer's code on its card: a delivery asks for a code on each unit
+  ///
+  /// In en, this message translates to:
+  /// **'a code on each unit'**
+  String get customerCodePerUnitMark;
+
+  /// what the switch Preferred code decides
+  ///
+  /// In en, this message translates to:
+  /// **'Orders for this customer name it beside the article.'**
+  String get customerCodePreferredHelp;
+
+  /// mark in the line of a customer's code that documents name
+  ///
+  /// In en, this message translates to:
+  /// **'preferred'**
+  String get customerCodePreferredMark;
+
+  /// refusal at the customer field of a customer's code
+  ///
+  /// In en, this message translates to:
+  /// **'This customer was archived or removed and gets no new code.'**
+  String get customerCodeReasonCustomer;
+
+  /// refusal at the code field: the customer has the same code
+  ///
+  /// In en, this message translates to:
+  /// **'This customer has this code already, perhaps as one no longer used.'**
+  String get customerCodeReasonDuplicate;
+
+  /// refusal at the article field of a customer's code
+  ///
+  /// In en, this message translates to:
+  /// **'This article is no longer one of your articles.'**
+  String get customerCodeReasonItem;
+
+  /// refusal at the code field: empty or too long
+  ///
+  /// In en, this message translates to:
+  /// **'A code has 1 to 96 characters.'**
+  String get customerCodeReasonLength;
+
+  /// refusal at the switch A code on each unit while the code is not the preferred one; names the switch Preferred code
+  ///
+  /// In en, this message translates to:
+  /// **'Only the preferred code can ask for a code on each unit. Switch “Preferred code” on, or switch this off.'**
+  String get customerCodeReasonNeedsPreferred;
+
+  /// refusal at the switch Preferred code when the other code could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'Another code is already the preferred one for this article and unit. Change that one first.'**
+  String get customerCodeReasonPreferredOther;
+
+  /// refusal at the switch Preferred code, naming the code that is preferred
+  ///
+  /// In en, this message translates to:
+  /// **'{code} is already the preferred code for this article and unit. Change that one first.'**
+  String customerCodeReasonPreferredTwice(String code);
+
+  /// refusal at the code field: no RFID code
+  ///
+  /// In en, this message translates to:
+  /// **'An RFID code has only the digits 0 to 9 and the letters A to F, 96 at most.'**
+  String get customerCodeReasonRfid;
+
+  /// refusal at the unit field of a customer's code
+  ///
+  /// In en, this message translates to:
+  /// **'The article has no such unit any more.'**
+  String get customerCodeReasonUnit;
+
+  /// refusal at the variant field of a customer's code
+  ///
+  /// In en, this message translates to:
+  /// **'The article no longer has this variant.'**
+  String get customerCodeReasonVariant;
+
+  /// refusal at the empty code field of a customer's code
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code.'**
+  String get customerCodeRequiredCode;
+
+  /// refusal at the customer field of a customer's code
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the customer.'**
+  String get customerCodeRequiredCustomer;
+
+  /// refusal at the article field of a customer's code
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the article.'**
+  String get customerCodeRequiredItem;
+
+  /// said after a code of an article the document has already
+  ///
+  /// In en, this message translates to:
+  /// **'{article} is already on line {line}. Nothing was changed.'**
+  String customerCodeScanAlready(String article, String line);
+
+  /// said at the field for codes while the document has no customer
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the customer first.'**
+  String get customerCodeScanCustomerFirst;
+
+  /// said when the question about a code failed
+  ///
+  /// In en, this message translates to:
+  /// **'The code could not be looked up. Try again.'**
+  String get customerCodeScanFailed;
+
+  /// field above the lines of a quote or an order
+  ///
+  /// In en, this message translates to:
+  /// **'Scan or type a code'**
+  String get customerCodeScanField;
+
+  /// said when a code means an article that no line can sell
+  ///
+  /// In en, this message translates to:
+  /// **'{article} is not on sale.'**
+  String customerCodeScanNotSold(String article);
+
+  /// said after a code put an article on the document: the article and what matched
+  ///
+  /// In en, this message translates to:
+  /// **'{article} · {match}'**
+  String customerCodeScanTaken(String article, String match);
+
+  /// said over the articles a code fits, each a button
+  ///
+  /// In en, this message translates to:
+  /// **'{code} stands for more than one article. Choose which:'**
+  String customerCodeScanTwo(String code);
+
+  /// said at the field when a code means nothing
+  ///
+  /// In en, this message translates to:
+  /// **'{code} is neither one of your codes nor one of this customer\'s.'**
+  String customerCodeScanUnknown(String code);
+
+  /// search field over the articles a line can sell
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or by the customer\'s code'**
+  String get customerCodeSearch;
+
+  /// said when the search finds no article
+  ///
+  /// In en, this message translates to:
+  /// **'No article found.'**
+  String get customerCodeSearchNone;
+
+  /// refusal of a save: the code changed since it was read
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody changed this code in the meantime. Close this form and open the code again.'**
+  String get customerCodeStale;
+
+  /// refusal: the person lacks the right
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have the right to do this with customers\' codes.'**
+  String get customerCodesDenied;
+
+  /// said over the codes no longer used when there are only those
+  ///
+  /// In en, this message translates to:
+  /// **'No code is in use.'**
+  String get customerCodesNoneInUse;
+
+  /// said on an article's card while no customer's code is kept
+  ///
+  /// In en, this message translates to:
+  /// **'No customer has a code of its own for this article yet.'**
+  String get customerCodesOfItemNone;
+
+  /// heading of the card on an article that lists what customers call it
+  ///
+  /// In en, this message translates to:
+  /// **'Customers\' codes'**
+  String get customerCodesOfItemTitle;
+
+  /// refusal: the function was switched off
+  ///
+  /// In en, this message translates to:
+  /// **'Customers\' own codes are switched off in this business.'**
+  String get customerCodesOff;
+
+  /// said in a customer's record while none of its codes is kept
+  ///
+  /// In en, this message translates to:
+  /// **'This customer has no codes of its own for your articles yet.'**
+  String get customerCodesOwnNone;
+
+  /// heading in a customer's record over the codes the customer has for our articles
+  ///
+  /// In en, this message translates to:
+  /// **'Own codes'**
+  String get customerCodesOwnTitle;
+
   /// the title of the sheet that changes a contact of a customer
   ///
   /// In en, this message translates to:
@@ -35935,6 +36265,12 @@ abstract class AppLocalizations {
   /// **'Change day or place'**
   String get goodsDeliverChange;
 
+  /// Button in the delivery sheet that opens the day of the delivery, where the goods lie in one place
+  ///
+  /// In en, this message translates to:
+  /// **'Change day'**
+  String get goodsDeliverChangeDay;
+
   /// Date field of the delivery sheet: the day the goods left
   ///
   /// In en, this message translates to:
@@ -36024,6 +36360,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{day} · from {place}'**
   String goodsDeliverOnFrom(String day, String place);
+
+  /// heading above the scan field for our own lots and pieces, when a line also asks for the customer's codes
+  ///
+  /// In en, this message translates to:
+  /// **'Our own lots and pieces'**
+  String get goodsDeliverOwnGoodsHeading;
 
   /// Refusal of a delivery that names the line and what is wrong with it
   ///
@@ -36181,6 +36523,84 @@ abstract class AppLocalizations {
   /// **'Today · from {place}'**
   String goodsDeliverTodayFrom(String place);
 
+  /// a code is blank; place is its number in the list
+  ///
+  /// In en, this message translates to:
+  /// **'Code {place} is empty.'**
+  String goodsDeliverUnitCodeEmpty(String place);
+
+  /// a code is longer than may be; place is its number in the list
+  ///
+  /// In en, this message translates to:
+  /// **'Code {place} is longer than {max} characters.'**
+  String goodsDeliverUnitCodeLong(String place, String max);
+
+  /// takes an entered code out again
+  ///
+  /// In en, this message translates to:
+  /// **'Take out {code}'**
+  String goodsDeliverUnitCodeTakeOut(String code);
+
+  /// a code is entered a second time in one delivery
+  ///
+  /// In en, this message translates to:
+  /// **'{code} is already on this delivery: each unit bears a code of its own.'**
+  String goodsDeliverUnitCodeTwice(String code);
+
+  /// the field of the delivery sheet that reads the customer's own code of each unit
+  ///
+  /// In en, this message translates to:
+  /// **'Code of each unit'**
+  String get goodsDeliverUnitCodes;
+
+  /// heading above the field for the customer's codes, on a line that also names our own pieces
+  ///
+  /// In en, this message translates to:
+  /// **'The customer’s code of each unit'**
+  String get goodsDeliverUnitCodesHeading;
+
+  /// under the field for the customer's codes
+  ///
+  /// In en, this message translates to:
+  /// **'Enter takes a code. A pasted list is taken as several.'**
+  String get goodsDeliverUnitCodesHint;
+
+  /// fewer codes are entered than units leave
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 code is missing: each unit bears its own.} other{{count} codes are missing: each unit bears its own.}}'**
+  String goodsDeliverUnitCodesMissing(int count);
+
+  /// the server refuses codes on a line whose customer no longer wants any
+  ///
+  /// In en, this message translates to:
+  /// **'The customer no longer wants codes on these units. Deliver again without them.'**
+  String get goodsDeliverUnitCodesNotAsked;
+
+  /// how many of the codes a line needs are entered
+  ///
+  /// In en, this message translates to:
+  /// **'{named} of {needed}'**
+  String goodsDeliverUnitCodesOf(String named, String needed);
+
+  /// the quantity ends within a unit, on a line whose units bear a code each
+  ///
+  /// In en, this message translates to:
+  /// **'A part of a unit bears no code. Enter a quantity of whole units.'**
+  String get goodsDeliverUnitCodesPart;
+
+  /// more codes are entered than units leave
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 code too many. Take one out or raise the quantity.} other{{count} codes too many. Take them out or raise the quantity.}}'**
+  String goodsDeliverUnitCodesTooMany(int count);
+
+  /// the server could not read the list of codes
+  ///
+  /// In en, this message translates to:
+  /// **'The codes could not be read. Enter them again.'**
+  String get goodsDeliverUnitCodesUnread;
+
   /// Asked when a scanned code fits several lines of the delivery
   ///
   /// In en, this message translates to:
@@ -36336,6 +36756,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To deliver'**
   String get goodsToDeliverTitle;
+
+  /// copies all codes of the window together
+  ///
+  /// In en, this message translates to:
+  /// **'Copy all'**
+  String get goodsUnitCodesCopy;
+
+  /// how many of the customer's codes a delivered line bears
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 code} other{{count} codes}}'**
+  String goodsUnitCodesCount(int count);
+
+  /// title of the window with the customer's codes of one delivered line
+  ///
+  /// In en, this message translates to:
+  /// **'Codes of the units'**
+  String get goodsUnitCodesTitle;
 
   /// workspace groups: rename, description, admins, info
   ///
@@ -58018,6 +58456,12 @@ abstract class AppLocalizations {
   /// **'Set by the order\'s day: clear that day to give each line its own'**
   String get orderLineDateSetByOrder;
 
+  /// under a line of an order, on its printed confirmation and on the delivery note, said to the customer: the customer's own code for the article
+  ///
+  /// In en, this message translates to:
+  /// **'Your article: {code}'**
+  String orderLineYourArticle(String code);
+
   /// the heading over what an order says beside its first card: currency, payment method, discount, delivery, contact
   ///
   /// In en, this message translates to:
@@ -71635,6 +72079,12 @@ abstract class AppLocalizations {
   /// **'Line {line}: a quantity has at most six decimals.'**
   String refusalQuantityDecimals(String line);
 
+  /// Refusal DKQ18: a deposit was asked on an accepted quote, and no deposit invoice on a quote is known for the country of the business
+  ///
+  /// In en, this message translates to:
+  /// **'A deposit invoice on a quote is not available in the country of your business. Invoice the quote as a whole.'**
+  String get refusalQuoteDepositCountry;
+
   /// #4973 refusal: one delivery names the same order line twice
   ///
   /// In en, this message translates to:
@@ -77831,6 +78281,12 @@ abstract class AppLocalizations {
   /// **'Part of the goods is still to be delivered.'**
   String get salesAtOnceRest;
 
+  /// the one press stops before a delivery whose units bear a code of the customer each
+  ///
+  /// In en, this message translates to:
+  /// **'The customer wants a code on each unit: enter the codes on the delivery.'**
+  String get salesAtOnceUnitCodes;
+
   /// an invoice total that holds VAT; the amount arrives formatted with its currency
   ///
   /// In en, this message translates to:
@@ -78662,7 +79118,7 @@ abstract class AppLocalizations {
   /// never shown: everyday words, separated by commas, that lead the search to the function "Customers' own codes"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
-  /// **'customer part number, customer sku, article number, their barcode, cross reference'**
+  /// **'customer part number, customer sku, article number, their barcode, cross reference, their own serial numbers on every unit, unit labels for a customer'**
   String get searchWordsFunctionCustomerItemCodes;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Customer quotes"; words a person would type, not a translation
@@ -96756,7 +97212,7 @@ abstract class AppLocalizations {
   /// #4169 the stock editors: a text under a field the server refused
   ///
   /// In en, this message translates to:
-  /// **'A supplier article names this unit: change that article first.'**
+  /// **'A supplier article or a customer\'s code names this unit: change that one first.'**
   String get stockReasonUnitInUse;
 
   /// #4169 the stock editors: a text under a field the server refused
@@ -108790,6 +109246,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Conversions'**
   String get unitConversionsTitle;
+
+  /// before printing: codes that fit no barcode on the chosen label size
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 code fits no barcode on this label and is printed as text: {codes}} other{{count} codes fit no barcode on this label and are printed as text: {codes}}}'**
+  String unitLabelsAsText(int count, String codes);
+
+  /// the labels of a delivery's units went to the till printer
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 label sent to the printer.} other{{count} labels sent to the printer.}}'**
+  String unitLabelsSent(int count);
 
   /// #3730 the kind of an invoice whose kind a newer server sent and this app does not know.
   ///

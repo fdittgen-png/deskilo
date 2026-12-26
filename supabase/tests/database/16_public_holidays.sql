@@ -27,8 +27,8 @@ begin
          (u_member, '00000000-0000-0000-0000-000000000000', 'authenticated',
           'authenticated', 'holiday-member@deskilo.test', '', now(), now(), now());
 
-  insert into public.workspaces (name, country_code, currency_code, timezone, created_by)
-  values ('Holidays', 'FR', 'EUR', 'Europe/Paris', u_owner) returning id into ws;
+  insert into public.workspaces (name, country_code, currency_code, timezone, created_by, feature_flags)
+  values ('Holidays', 'FR', 'EUR', 'Europe/Paris', u_owner, '{"publicHolidays": true}') returning id into ws;
   insert into public.members (workspace_id, user_id, is_owner, is_admin)
   values (ws, u_owner, true, true) returning id into m_owner;
   insert into public.members (workspace_id, user_id, is_owner, is_admin)

@@ -100,6 +100,8 @@ List<Override> demoStockPortOverrides(DemoStocks stocks) => [
   stockRegistryProvider.overrideWith((ref) => stocks.of(ref).registry),
   // #4359 — and resolves a scanned code (a place, an item, a carton) from its own registry and units.
   stockCodeResolverProvider.overrideWith((ref) => stocks.of(ref).codeResolver),
+  // what a customer calls an article, asked on its two cards and on a document
+  customerItemCodesPortProvider.overrideWith((ref) => stocks.of(ref).customerCodes),
   // #4363 — and keeps tags (an NFC chip on a shelf and on the mugs) in memory.
   stockTagsStoreProvider.overrideWith((ref) => stocks.of(ref).tags),
   // #4442

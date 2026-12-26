@@ -22,6 +22,9 @@ values (pg_temp.u(101), 'Billing 4164', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1
         '{"admin": ["viewFinances"], "member": ["makeReservations"]}'),
        (pg_temp.u(102), 'Billing 4164 two', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(7),
         '{"admin": ["manageBillingCustomers"], "member": ["makeReservations"]}');
+update public.workspaces set feature_flags = coalesce(feature_flags, '{}'::jsonb)
+  || '{"moneyTab": true, "invoicing": true, "billingCustomers": true}'::jsonb
+ where id in (pg_temp.u(101), pg_temp.u(102));
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
 values (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '2026-01-01'),
        (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), false, true, 'active', '2026-01-01'),

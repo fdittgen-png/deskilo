@@ -42,6 +42,7 @@ import '../routing/demo_routing_features.dart'
         MemberStatus,
         WorkspaceFeature,
         WorkspacePermission,
+        billingCustomerRepositoryProvider,
         closureDaysProvider,
         currentWorkspaceProvider,
         enabledFeaturesSyncProvider,
@@ -69,6 +70,7 @@ import 'demo_session_fees.dart';
 import 'demo_session_kpi.dart';
 import 'demo_session_notes.dart';
 import 'demo_session_sales.dart' show noteDemoPassSale;
+import 'fake_billing_customers.dart' show FakeBillingCustomerRepository;
 import 'money/demo_payment_apply.dart' show demoSettledByPayment;
 import 'money/demo_use_catalogue.dart' show demoUseCatalogueOverride;
 
@@ -156,7 +158,8 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
   }),
   // #3635 #4356 -- the studio's clients, and an appointment booked for one in the same book
   sessionClientsPortProvider.overrideWith((ref) => InMemorySessionClients(ref.watch(appointmentPortProvider),
-      returning: demoReturningClients(money(ref).clock(), SessionClient.new))),
+      returning: demoReturningClients(money(ref).clock(), SessionClient.new),
+      customers: (ws) => _demoCustomersFound(ref, ws))),
   // #3635 -- today's rosters: a class under way with each state once; the door's badges resolve over them
   sessionRosterPortProvider.overrideWith((ref) {
     final clock = money(ref).clock;
@@ -355,10 +358,12 @@ List<Override> _demoDeskOverrides(DemoMoney Function(Ref ref) money) => [
     final sold = _demoDeskTasksOf(ref).holdingsOf;
     if (demoStudioHistoryOf(money(ref)) case final years?) {
       return _StudioDeskCustomers(demoClassesOf(money(ref)).book, years.customers, made: () => clients.made,
-          rosters: () => roster.sessions, sold: sold, own: (ws) => _demoOwnClients(ref, roster, ws));
+          rosters: () => roster.sessions, sold: sold, own: (ws) => _demoOwnClients(ref, roster, ws),
+          invoiced: (ws) => _demoInvoicedCustomers(ref, clients, sold, ws));
     }
     return demoDeskCustomersPort(money(ref).clock(), made: () => clients.made, rosters: () => roster.sessions,
-        sold: sold, own: (ws) => _demoOwnClients(ref, roster, ws));
+        sold: sold, own: (ws) => _demoOwnClients(ref, roster, ws),
+        invoiced: (ws) => _demoInvoicedCustomers(ref, clients, sold, ws));
   }),
   deskTasksPortProvider.overrideWith((ref) {
     final books = money(ref);
@@ -762,7 +767,7 @@ class DemoDeskStore extends InMemorySessionDeskTasks {
 /// The desk's customers of Studio Brighton: the [people] of the years behind it, with what their bookings in [book] say of
 /// them now.
 class _StudioDeskCustomers extends InMemoryDeskCustomers {
-  _StudioDeskCustomers(this.book, this.people, {super.made, super.rosters, super.sold, super.own})
+  _StudioDeskCustomers(this.book, this.people, {super.made, super.rosters, super.sold, super.own, super.invoiced})
     : super(const DeskCustomers(scope: DeskCustomerScope.all, customers: []));
 
   final DemoSessionBooking book;
@@ -829,7 +834,10 @@ InMemorySessionDeskTasks _demoDeskStore(Ref ref, DemoMoney books, Future<String>
     ..invoice = invoice
     ..seed = ((memberId, day) => history != null && history.customers.any((c) => c.id == memberId)
         ? demoStudioHeldBy(history, memberId)
-        : demoHeldBy(memberId, day, made: _demoClientsRead(ref).any((c) => c.memberId == memberId)))
+        : demoHeldBy(memberId, day, made: [
+            ..._demoClientsRead(ref),
+            ..._demoInvoicedPeople(ref, demoClassesOf(books).workspaceId),
+          ].any((c) => c.memberId == memberId)))
     ..rights = (() async => (
       held: await _demoRights(ref),
       passesOn: ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionPasses),
@@ -873,6 +881,39 @@ List<SessionClient> _demoClientsRead(Ref ref) => switch (ref.read(sessionClients
   final InMemorySessionClients c => c.made,
   _ => const [],
 };
+
+/// The customers the business [workspaceId] has on record for its invoices and may book, by the person's name.
+List<SessionClient> _demoInvoicedPeople(Ref ref, String workspaceId) {
+  final customers = ref.read(billingCustomerRepositoryProvider);
+  return [
+    if (customers is FakeBillingCustomerRepository)
+      for (final p in customers.of(workspaceId))
+        if (p.bookablePerson case final name?) SessionClient(memberId: p.subjectId, name: name),
+  ];
+}
+
+/// Those of [_demoInvoicedPeople] the customers page lists: who holds something ([sold]) or was booked an appointment
+/// through [clients]. A place in a class lists them by the roster.
+List<SessionClient> _demoInvoicedCustomers(
+  Ref ref,
+  InMemorySessionClients clients,
+  List<DeskHolding> Function(String memberId) sold,
+  String workspaceId,
+) => [
+  for (final c in _demoInvoicedPeople(ref, workspaceId))
+    if (sold(c.memberId).isNotEmpty || clients.appointed(c.memberId)) c,
+];
+
+/// Those of [_demoInvoicedPeople] the person who looks finds: every one for whoever books for anyone, and for a teacher
+/// the ones who are their own clients already. The right to see the directory finds none, as on the server.
+Future<List<SessionClient>> _demoCustomersFound(Ref ref, String workspaceId) async {
+  final rights = await _demoRights(ref);
+  final people = _demoInvoicedPeople(ref, workspaceId);
+  if (_booksForAnyone(ref)) return people;
+  if (!rights.contains(WorkspacePermission.bookOwnAppointments)) return const [];
+  final own = await _demoOwnClients(ref, _demoRosterOf(ref), workspaceId);
+  return [for (final c in people) if (own?.people.containsKey(c.memberId) ?? false) c];
+}
 
 /// Whether the invoice [id] is paid in [books], as the server asks before a pass counts: by a confirmed payment of its
 /// whole amount, with its credit notes, or with the rest given up. A part paid leaves it open.

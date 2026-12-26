@@ -9,6 +9,8 @@ AS $function$
   select jsonb_build_object(
     'order_id', o.id, 'subject_id', o.subject_member_id, 'reference', o.reference, 'status', o.status,
     'origin_quote_id', o.origin_quote_id,
+    -- the deposit that stands on the quote it was made from, null without one
+    'deposit', public.quote_deposit_json(o.origin_quote_id),
     -- what kind the order is, and the order or the project it names
     'order_type', o.order_type,
     'returns_order_id', o.returns_order_id,

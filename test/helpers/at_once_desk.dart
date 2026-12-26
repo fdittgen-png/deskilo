@@ -118,6 +118,9 @@ class LosingDeliveries implements GoodsDeliveryPort {
   /// How the lines are tracked, by line id; a line kept piece by piece is refused without its pieces, as the server does.
   Map<String, LineTracking> tracked = const {};
 
+  /// The lines whose units bear a code of the customer each.
+  Map<String, UnitCodesAsked> unitCodes = const {};
+
   /// Whether the facts of a delivery cannot be read.
   bool factsLost = false;
 
@@ -169,7 +172,7 @@ class LosingDeliveries implements GoodsDeliveryPort {
 
   @override
   Future<DeliveryFacts> facts(String workspaceId, GoodsDeliverySource source, String sourceId) async =>
-      factsLost ? throw _lost : DeliveryFacts(today: AtOnceDesk.day, lines: tracked);
+      factsLost ? throw _lost : DeliveryFacts(today: AtOnceDesk.day, lines: tracked, unitCodes: unitCodes);
 
   @override
   Future<void> track(String workspaceId, String deliveryId, DeliveryCarriage carriage) async {}

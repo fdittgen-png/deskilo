@@ -15,6 +15,7 @@ select set_config('t.chf', public.create_workspace('Priced chf', 'CH', 'CHF', 'E
 select public.apply_workspace_template(current_setting('t.src')::uuid,
   (select id from public.workspace_templates where key = 'tiny' and owner_workspace_id is null), null);
 reset role;
+update public.workspaces set feature_flags = coalesce(feature_flags, '{}') || '{"workspaceLibrary": true}' where id = current_setting('t.src')::uuid;
 update public.levels set price_cents = 5000 where workspace_id = current_setting('t.src')::uuid;
 update public.offices set price_cents = 2500 where workspace_id = current_setting('t.src')::uuid;
 update public.desks set price_cents = 900 where workspace_id = current_setting('t.src')::uuid;

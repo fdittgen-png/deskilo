@@ -140,6 +140,9 @@ class DemoOrderRevision {
   DateTime? confirmedAt;
   bool superseded = false;
   int totalCents = 0;
+
+  /// The customer's codes of the lines as the confirmation froze them; null when it was confirmed without any.
+  Map<String, Object?>? customerCodes;
   String? termsProfileId;
 
   /// The header fields, as the server's header store keeps them.
@@ -246,6 +249,7 @@ CustomerOrder demoOrderView(
   required String? Function(String id) referenceOf,
   required ({bool allLeft, bool late, OrderDelivery? delivery}) goods,
   List<String> Function(DemoOrderRevision draft)? acceptedLines,
+  Map<String, Object?>? Function(String customerId, List<StandaloneLine> lines)? customerCodes,
 }) => CustomerOrder.fromJson({
   'order_id': o.id,
   'subject_id': o.subjectId,
@@ -306,10 +310,21 @@ CustomerOrder demoOrderView(
         'line_dates': demoLineDates(o, r),
         'line_prices': demoLinePricesJson(r.lines),
         'line_addresses': demoLineAddressesJson(r.lines),
+        ..._customerCodeKeys(r, customerCodes?.call(o.subjectId, r.lines)),
         'accepted_lines': r.confirmed ? const <String>[] : acceptedLines?.call(r) ?? const <String>[],
       },
   ],
 });
+
+/// The keys of the customer's codes on the revision [r], where [today] is what the codes say now: a draft follows them, a
+/// confirmed revision keeps what it froze. Switched off, or confirmed without any, there are no such keys.
+Map<String, Object?> _customerCodeKeys(DemoOrderRevision r, Map<String, Object?>? today) =>
+    today == null || (r.confirmed && r.customerCodes == null)
+    ? const {}
+    : {
+        'line_customer_code': r.confirmed ? r.customerCodes : today,
+        'line_customer_code_frozen': r.confirmed,
+      };
 
 /// A day as the server writes it in the order's JSON.
 String _demoDay(DateTime d) => d.toIso8601String().substring(0, 10);

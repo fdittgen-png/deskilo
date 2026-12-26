@@ -28,7 +28,10 @@ begin
   case v_kind
     when 'customers' then
       if v_former is not null then return public.take_on_bring_customer(p_row, v_former); end if;
-      return (public.billing_customer_create_once(p_row.workspace_id, d, public.take_on_request(p_row), nullif(btrim(d ->> 'capacity'), '')) ->> 'id')::uuid;
+      perform set_config('deskilo.customer_from_file', public.take_on_request(p_row)::text, true);
+      v_id := (public.billing_customer_create_once(p_row.workspace_id, d, public.take_on_request(p_row), nullif(btrim(d ->> 'capacity'), '')) ->> 'id')::uuid;
+      perform set_config('deskilo.customer_from_file', '', true);
+      return v_id;
     when 'suppliers' then
       v_id := public.save_supplier(p_row.workspace_id, v_former, d ->> 'name', d ->> 'vat_id', null, d ->> 'street',
         d ->> 'postal_code', d ->> 'city', d ->> 'country_code', d ->> 'contact',

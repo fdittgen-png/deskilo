@@ -24,6 +24,9 @@ begin
   if v_done is not null then
     return v_done || jsonb_build_object('replayed', true);
   end if;
+  if nullif(p_address ->> 'id', '') is null then
+    perform public.require_feature(p_workspace_id, 'billingCustomers');
+  end if;
   -- the customer is held until the end, so two saves of its addresses follow each other and the later default wins
   select m.id into v_subject from public.members m
    where m.id = p_subject and m.workspace_id = p_workspace_id and m.status = 'customer'

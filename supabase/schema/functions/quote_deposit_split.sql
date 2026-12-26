@@ -1,0 +1,33 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.quote_deposit_split(p_frozen_lines jsonb, p_draft_lines jsonb, p_amount bigint)
+ RETURNS jsonb
+ LANGUAGE sql
+ IMMUTABLE
+ SET search_path TO 'public'
+AS $function$
+  with line as (
+    select x.o, (x.l ->> 'vat_percent')::numeric as percent, coalesce(x.l ->> 'vat_category', '') as category,
+           -- the kind postings and the VAT return read a line by: goods, and everything else is a service
+           case when x.l #>> '{commercial,supply}' = 'goods' then 'goods' else 'service' end as kind,
+           x.l #>> '{commercial,supply}' = 'property' as property,
+           (x.l #>> '{commercial,amounts,gross_minor}')::numeric as gross,
+           (select d ->> 'vat_rate_id' from jsonb_array_elements(p_draft_lines) d
+             where d ->> 'line_id' = x.l #>> '{commercial,line_id}' limit 1) as rate_id
+      from jsonb_array_elements(p_frozen_lines) with ordinality x (l, o)),
+  part as (
+    select min(o) as first, percent, category, kind, bool_and(property) as property, sum(gross) as gross,
+           (array_agg(rate_id order by o))[1] as rate_id, sum(sum(gross)) over () as whole
+      from line group by percent, category, kind),
+  share as (
+    select p.*, div(p_amount * p.gross, p.whole) as units,
+           row_number() over (order by mod(p_amount * p.gross, p.whole) desc, p.first) as rank
+      from part p where p.whole > 0),
+  final as (
+    select s.*, s.units + case when s.rank <= p_amount - sum(s.units) over () then 1 else 0 end as cents from share s)
+  select coalesce(jsonb_agg(jsonb_strip_nulls(jsonb_build_object(
+           'percent', percent, 'category', category, 'for', kind,
+           'supply', case when property then 'property' else 'general' end,
+           'vat_rate_id', rate_id, 'gross_minor', cents::bigint)) order by first), '[]'::jsonb)
+    from final where cents > 0
+$function$

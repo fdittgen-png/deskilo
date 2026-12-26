@@ -14,6 +14,9 @@ begin
   if not public.has_permission(v_target.workspace_id, 'issueInvoices') then
     raise exception 'not allowed to set the VAT treatment';
   end if;
+  if p_treatment is distinct from 'auto' then
+    perform public.require_feature(v_target.workspace_id, 'vatCounterparty');
+  end if;
   if p_treatment not in ('auto', 'domestic', 'reverse_charge', 'export', 'exempt') then
     raise exception 'unknown VAT treatment';
   end if;
