@@ -5683,7 +5683,7 @@ routine public.customer_order_header_clean(p_workspace_id uuid, p_header jsonb) 
 routine public.customer_order_header_defaults(p_workspace_id uuid, p_subject uuid) -> jsonb | function | invoker | stable | exec:service_role | body:bc8be848bb84
 routine public.customer_order_history_v1(p_workspace_id uuid, p_order_id uuid, p_limit integer, p_before jsonb) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:ba763da15803
 routine public.customer_order_in_force(p_order_id uuid) -> customer_order_revisions | function | definer | stable | exec:service_role | body:798b0605aab5
-routine public.customer_order_json(o customer_orders) -> jsonb | function | definer | stable | exec:service_role | body:14092750837a
+routine public.customer_order_json(o customer_orders) -> jsonb | function | definer | stable | exec:service_role | body:0084fc7c0088
 routine public.customer_order_late(o customer_orders) -> boolean | function | invoker | stable | exec:service_role | body:00d6ffe3c1a9
 routine public.customer_order_line_customer_code(o customer_orders, r customer_order_revisions) -> jsonb | function | definer | stable | exec:service_role | body:0623c76b24f5
 routine public.customer_order_line_dates(o customer_orders, r customer_order_revisions) -> jsonb | function | invoker | stable | exec:service_role | body:ced67464fc33
@@ -5971,13 +5971,14 @@ routine public.goods_delivery_by_piece(p_workspace_id uuid, p_item services) -> 
 routine public.goods_delivery_chain(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> TABLE(kind text, id uuid) | function | definer | stable | exec:service_role | body:edc541307196
 routine public.goods_delivery_day(p_workspace_id uuid, p_source_kind text, p_source_id uuid, p_day date) -> date | function | definer | stable | exec:service_role | body:2f460c6c81a0
 routine public.goods_delivery_destination(p_workspace_id uuid, p_source_kind text, p_source_id uuid, p_lines jsonb) -> jsonb | function | invoker | stable | exec:service_role | body:99bf30d8b7e6
-routine public.goods_delivery_facts_v1(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:9dc0276025de
+routine public.goods_delivery_facts_v1(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:397971d4ebf9
 routine public.goods_delivery_pick_parts(p_workspace_id uuid, p_item services, p_variant uuid, p_from uuid, p_unit text, p_quantity numeric, p_picks jsonb, p_line_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:0dd865f21e8b
 routine public.goods_delivery_since(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> date | function | definer | stable | exec:service_role | body:0c3e7fe4dfd5
 routine public.goods_delivery_source_lines(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:1de34c21507e
 routine public.goods_delivery_tracking(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:cdc40a253a7b
 routine public.goods_delivery_unit_codes(p_workspace_id uuid, p_source_kind text, p_source_id uuid, p_lines jsonb) -> jsonb | function | definer | stable | exec:service_role | body:b9836ab45f59
 routine public.goods_delivery_unit_codes_asked(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> TABLE(line_id text, item_id uuid, line_unit text, code_unit text) | function | definer | stable | exec:service_role | body:91432ee2789e
+routine public.goods_delivery_unit_codes_json(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:01cdf015d8ff
 routine public.grant_database_admin_internal(p_target uuid, p_can_provision boolean, p_granted_by text) -> jsonb | function | definer | volatile | exec:service_role | body:f424674c09a4
 routine public.grant_workspace_template(p_template_id uuid, p_email text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:234a872cde5d
 routine public.guard_oauth_client_purpose() -> trigger | function | invoker | volatile | exec: | body:a18b6684527b

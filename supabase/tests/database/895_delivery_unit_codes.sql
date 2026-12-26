@@ -4,7 +4,7 @@
 -- are never codes or tags of the business, and are read with the order. Before the first call of each function the session
 -- forgets its plans, so that the call runs as on a new connection. Rolled back.
 begin;
-select plan(60);
+select plan(79);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00008953' || lpad(n::text, 4, '0'))::uuid;
@@ -339,5 +339,72 @@ $$;
 select is(pg_temp.reads(1) || ' ' || pg_temp.reads(3) || ' ' || pg_temp.reads(2) || ' ' || pg_temp.reads(4), 'true true false false',
   'whoever reads the deliveries reads the codes; a coworker without the right and another business read nothing');
 select is(left(pg_temp.run_as(1, 'update public.goods_delivery_line_codes set code = ''X'''), 9), 'ERR 42501', 'nobody writes the table');
+
+-- ── what is read back ──
+create function pg_temp.json(p_order text) returns jsonb language sql stable as $$
+  select public.customer_order_json(o) from public.customer_orders o where o.id = current_setting(p_order)::uuid
+$$;
+-- what a line of [p_answer] asks for: how many codes for one of its unit, and of which unit
+create function pg_temp.wanted(p_answer jsonb, p_order text, p_name text) returns text language sql stable as $$
+  select nullif(concat_ws(' ', x ->> 'codes_per_unit', x ->> 'unit'), '')
+    from (select p_answer -> 'unit_codes' -> pg_temp.line(current_setting(p_order), p_name) as x) y
+$$;
+-- the codes of a line of [p_answer], a delivery beside the other in the order they were made
+create function pg_temp.given(p_answer jsonb, p_line text) returns text language sql stable as $$
+  select string_agg((select string_agg(c.value, ' ' order by c.o) from jsonb_array_elements_text(e.value -> 'codes') with ordinality c (value, o)), ' | ' order by e.o)
+    from jsonb_array_elements(p_answer -> 'delivered_unit_codes' -> p_line) with ordinality e (value, o)
+$$;
+create function pg_temp.facts(n int, p_kind text, p_id text) returns text language sql as $$
+  select pg_temp.run_as(n, format('select public.goods_delivery_facts_v1(%L, %L, %L)::text', pg_temp.u(101), p_kind, p_id))
+$$;
+discard plans;
+select is(concat_ws(', ', pg_temp.wanted(j, 'o.a', 'Mugs'), pg_temp.wanted(j, 'o.a', 'Baskets'), pg_temp.wanted(j, 'o.a', 'Boxed mugs')),
+  '1 piece, 1 piece, 12 piece', 'the order says how many codes one unit of a line needs') from pg_temp.json('o.a') j;
+select is(j -> 'unit_codes' ? pg_temp.line(current_setting('o.a'), 'Cups'), false, 'a line that asks for none has no entry') from pg_temp.json('o.a') j;
+select is(concat_ws(', ', pg_temp.wanted(j, 'o.b', 'Boxes'), pg_temp.wanted(j, 'o.b', 'Mugs')), '1 box', 'a code of the box counts the boxes') from pg_temp.json('o.b') j;
+select is(pg_temp.given(pg_temp.json('o.a'), pg_temp.line(current_setting('o.a'), 'More mugs')), 'V1', 'it says which codes left with a line');
+select is((select string_agg((e ->> 'codes') || (e ->> 'delivered_on'), ' ') from jsonb_array_elements(
+             pg_temp.json('o.b') -> 'delivered_unit_codes' -> pg_temp.line(current_setting('o.b'), 'Boxes')) e
+            where e ->> 'delivery_id' = (select id::text from public.goods_deliveries where request_id = pg_temp.u(1021))),
+  '["B1", "B2"]' || (now() at time zone 'Europe/Paris')::date, 'with the delivery and its day, in their order');
+select is(pg_temp.given(pg_temp.json('o.i'), pg_temp.line(current_setting('o.i'), 'Mugs')), 'I1', 'an order tells what left with its invoice');
+discard plans;
+select is(pg_temp.facts(1, 'order', current_setting('o.a'))::jsonb -> 'unit_codes', pg_temp.json('o.a') -> 'unit_codes', 'the delivery sheet reads the same');
+select is(pg_temp.facts(1, 'order', current_setting('o.a'))::jsonb -> 'delivered_unit_codes', pg_temp.json('o.a') -> 'delivered_unit_codes', 'and the same codes');
+select is(f #>> array['unit_codes', current_setting('q.l'), 'codes_per_unit'] || ' ' || pg_temp.given(f, current_setting('q.l')), '1 Q1', 'also of a quote')
+  from (select pg_temp.facts(1, 'quote', current_setting('q.a'))::jsonb f) x;
+select is(f #>> array['unit_codes', pg_temp.line(current_setting('o.i'), 'Mugs'), 'codes_per_unit'] || ' ' || pg_temp.given(f, pg_temp.line(current_setting('o.i'), 'Mugs')),
+  '1 I1', 'and of an invoice') from (select pg_temp.facts(1, 'invoice', current_setting('i.a'))::jsonb f) x;
+select is(pg_temp.facts(4, 'order', current_setting('o.a')), 'ERR DKN01', 'another business reads no facts');
+do $f$ begin
+  perform set_config('o.d', pg_temp.draft_of('c.a', jsonb_build_array(pg_temp.goods('Mugs', 401, '1'))), false);
+  perform set_config('o.c', pg_temp.order_of('c.a', jsonb_build_array(pg_temp.goods('Cups', 403, '1'))), false);
+  update public.customer_item_codes set per_unit = false where id = pg_temp.id_of('A-BASKET')::uuid;
+end $f$;
+select is((pg_temp.json('o.d') ? 'unit_codes') or (pg_temp.json('o.c') ? 'unit_codes') or (pg_temp.json('o.c') ? 'delivered_unit_codes'), false,
+  'a draft, and an order whose lines ask for nothing, say nothing');
+select is(pg_temp.wanted(pg_temp.json('o.a'), 'o.a', 'Baskets'), null, 'read today: no longer asked for, no longer said');
+-- a unit the item no longer converts: the order is still read
+update public.customer_item_codes set unit = null, active = false where id = pg_temp.id_of('B-BOX')::uuid;
+delete from public.item_units where item_id = pg_temp.u(401) and unit = 'box';
+delete from public.unit_conversions where workspace_id = pg_temp.u(101) and 'box' in (from_unit, to_unit);
+select is(concat_ws(', ', pg_temp.wanted(pg_temp.json('o.a'), 'o.a', 'Boxed mugs'), pg_temp.wanted(pg_temp.json('o.a'), 'o.a', 'Mugs')), '1 piece',
+  'a unit that is no longer known stops no reading');
+
+-- ── switched off ──
+do $f$ begin perform pg_temp.switch('customerItemCodes', false); end $f$;
+select is(pg_temp.told(pg_temp.deliver('o.a', pg_temp.part('Mugs', '1', '["S1"]'), 1070)),
+  'DKJ10 {"pick": 1, "reason": "unit_codes_not_asked"}', 'switched off, codes are refused');
+select is(pg_temp.told(pg_temp.deliver('o.a', pg_temp.part('Mugs', '1'), 1071)), 'ok', 'and none is asked for');
+select is((pg_temp.json('o.a') ? 'unit_codes') or (pg_temp.facts(1, 'order', current_setting('o.a'))::jsonb ? 'unit_codes'), false, 'there is no such key');
+select is(pg_temp.given(pg_temp.json('o.a'), pg_temp.line(current_setting('o.a'), 'More mugs')), 'V1', 'what was recorded stays readable');
+
+-- ── a delivery that goes takes its codes with it ──
+do $f$ declare v uuid := (select id from public.goods_deliveries where request_id = pg_temp.u(1006)); begin
+  delete from public.goods_delivery_movements where delivery_line_id in (select id from public.goods_delivery_lines where delivery_id = v);
+  delete from public.goods_delivery_lines where delivery_id = v;
+  delete from public.goods_deliveries where id = v;
+end $f$;
+select is(pg_temp.codes(1006), null, 'none of its codes is left');
 select * from finish();
 rollback;

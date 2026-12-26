@@ -241,6 +241,62 @@ begin
 end
 $patch$;
 
+-- ── what is read back ───────────────────────────────────────────────────────────────────────────────────────────────
+-- Two keys beside the lines of a document. unit_codes, by line: how many codes one unit of the line needs and which unit
+-- they count, as the customer asks today; there only when a line asks. delivered_unit_codes, by line: the codes of each
+-- delivery in their order; there only when some were recorded, also after the function was switched off, because they are a
+-- record. A line whose unit no longer converts has no entry instead of stopping the reading.
+create function public.goods_delivery_unit_codes_json(p_workspace_id uuid, p_source_kind text, p_source_id uuid)
+returns jsonb language sql stable security definer set search_path = public as $fn$
+  select jsonb_strip_nulls(jsonb_build_object(
+    'unit_codes', (select jsonb_object_agg(a.line_id, jsonb_build_object(
+                            'codes_per_unit', case when a.code_unit is not null then '1' else trim_scale(round(f.num::numeric / f.den, 6))::text end,
+                            'unit', coalesce(a.code_unit, s.inventory_unit)))
+                     from public.goods_delivery_unit_codes_asked(p_workspace_id, p_source_kind, p_source_id) a
+                     join public.services s on s.id = a.item_id
+                     left join lateral public.unit_factor(p_workspace_id, a.item_id, a.line_unit, s.inventory_unit) f on true
+                    where a.code_unit is not null or f.num is not null),
+    'delivered_unit_codes', (select jsonb_object_agg(z.line_id, z.entries)
+      from (select y.line_id, jsonb_agg(jsonb_build_object('delivery_id', y.id, 'delivered_on', y.day, 'codes', y.codes)
+                                        order by y.day, y.delivered_at, y.id) as entries
+              from (select gl.line_id, d.id, d.delivered_at,
+                           coalesce(d.delivered_on, (d.delivered_at at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date) as day,
+                           jsonb_agg(k.code order by k.position) as codes
+                      from public.goods_delivery_chain(p_workspace_id, p_source_kind, p_source_id) c
+                      join public.goods_deliveries d on d.workspace_id = p_workspace_id and d.source_kind = c.kind and d.source_id = c.id
+                      join public.workspaces w on w.id = d.workspace_id
+                      join public.goods_delivery_lines gl on gl.workspace_id = d.workspace_id and gl.delivery_id = d.id
+                      join public.goods_delivery_line_codes k on k.delivery_line_id = gl.id
+                     group by gl.line_id, d.id, w.timezone) y
+             group by y.line_id) z)))
+$fn$;
+revoke execute on function public.goods_delivery_unit_codes_json(uuid, text, uuid) from public, anon, authenticated;
+
+-- customer_order_json and goods_delivery_facts_v1, the two readers of what left: both keys beside it
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.customer_order_json(public.customer_orders)'::regprocedure),
+    $o$public.goods_delivery_tracking(o.workspace_id, 'order', o.id))$o$,
+    $n$public.goods_delivery_tracking(o.workspace_id, 'order', o.id))
+              -- the customer's codes of the units: how many a line needs today, and which ones left
+              || public.goods_delivery_unit_codes_json(o.workspace_id, 'order', o.id)$n$);
+  if v_def is null then
+    raise exception '1401: the customer_order_json anchor is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.goods_delivery_facts_v1(uuid, text, uuid)'::regprocedure),
+    $o$public.goods_delivery_tracking(p_workspace_id, p_source_kind, p_source_id));$o$,
+    $n$public.goods_delivery_tracking(p_workspace_id, p_source_kind, p_source_id))
+    || public.goods_delivery_unit_codes_json(p_workspace_id, p_source_kind, p_source_id);$n$);
+  if v_def is null then
+    raise exception '1401: the goods_delivery_facts_v1 anchor is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
 notify pgrst, 'reload schema';
 
 select public.set_deskilo_schema_version(1401);
