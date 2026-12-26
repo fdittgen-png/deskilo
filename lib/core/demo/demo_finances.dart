@@ -154,15 +154,7 @@ FinanceOverview _overviewOf(
       totalCents: i.totalCents,
       paidCents: paid,
       currency: i.currency,
-      state: i.settledByInvoiceId != null
-          ? FinanceState.closed
-          : i.isCreditNote
-          ? _creditState(money.invoiceMatchesStore[i.id])
-          : paid <= 0
-          ? FinanceState.open
-          : paid >= i.totalCents
-          ? FinanceState.paid
-          : FinanceState.partiallyPaid,
+      state: _stateOf(i, money.invoiceMatchesStore[i.id]),
       reminderCount: reminders.length,
       lastReminderAt: reminders.isEmpty ? null : reminders.last,
       timezone: zones[i.workspaceId],
@@ -190,13 +182,15 @@ FinanceOverview _overviewOf(
   );
 }
 
-/// Where a credit note stands by what was paid back on it, [match], as the server says it: open until then, waiting while a
-/// second person has yet to approve it.
-FinanceState _creditState(InvoiceMatch? match) => match == null
-    ? FinanceState.open
-    : match.pending
-    ? FinanceState.awaitingValidation
-    : FinanceState.refunded;
+/// Where [invoice] stands by what was paid on it, [match]. On a credit note that is what was paid back, as the server says
+/// it: open until then, waiting while a second person has yet to approve it.
+FinanceState _stateOf(Invoice invoice, InvoiceMatch? match) {
+  if (invoice.settledByInvoiceId != null) return FinanceState.closed;
+  if (match == null) return FinanceState.open;
+  if (invoice.isCreditNote) return match.pending ? FinanceState.awaitingValidation : FinanceState.refunded;
+  if (match.paidCents <= 0) return FinanceState.open;
+  return match.paidCents >= invoice.totalCents ? FinanceState.paid : FinanceState.partiallyPaid;
+}
 
 /// #5212 — the reference a Demo invoice asks its payer to quote: the one the
 /// server freezes at issue (`legal_snapshot.rf`, #5209), which for a Demo
