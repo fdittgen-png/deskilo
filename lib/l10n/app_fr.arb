@@ -4954,6 +4954,7 @@
       }
     }
   },
+  "bookingRentedByBusiness": "Cette réservation est un espace loué. L'entreprise qui le loue la modifie ou y met fin.",
   "bookingRentedFloorClosed": "Ce lieu se trouve à un étage que l'entreprise loue et n'est pas ouvert à cette réservation. Choisissez un autre lieu ou un autre moment.",
   "bookingRentedKeepsPlace": "Cette réservation est un espace loué : son loyer est fixé pour cet endroit, c'est donc l'entreprise qui le loue qui la modifie.",
   "bookingReservedSpaceWhen": "{space} réservé : {when}.",
@@ -6858,6 +6859,8 @@
   "creditRefusedClosed": "Ce jour se trouve dans une période clôturée des comptes. Choisissez un jour de la période ouverte.",
   "creditRefusedDayBefore": "Le jour du remboursement ne peut pas précéder l’avoir.",
   "creditRefusedDayFuture": "Le jour du remboursement ne peut pas être dans le futur.",
+  "creditRefusedDepositDeducted": "La facture {number} déduit cet acompte. Créditez d’abord la facture {number}, puis celle-ci.",
+  "creditRefusedDepositLine": "Cette facture déduit un acompte. Créditez tout ce qui est revenu dans un seul avoir, avec la ligne qui déduit l’acompte. Si un avoir précédent a déjà épuisé la facture, annulez-le d’abord et refaites-le avec cette ligne.",
   "creditRefusedGoods": "Choisissez où vont les marchandises.",
   "creditRefusedPlace": "Cet emplacement ne reçoit pas de marchandises. Choisissez un autre emplacement actif de votre stock.",
   "creditRefusedReasonLong": "Le motif est trop long. Utilisez au plus {max} caractères.",
@@ -7896,10 +7899,18 @@
   "@deploymentToProd": {
     "description": "#988/#990 deployments: deploymentToProd"
   },
+  "depositHoldAwaiting": "Un paiement de la facture d’acompte {number} attend une validation. Le solde peut être facturé dès qu’il est validé.",
+  "depositHoldCancel": "Annuler la facture d’acompte",
+  "depositHoldCheckAgain": "La facture d’acompte {number} doit être payée avant que le solde soit facturé. Vérifiez à nouveau la facture pour voir si elle l’est.",
+  "depositHoldExceeds": "La facture d’acompte {number} déduit plus que ce qu’il y a à facturer : le solde serait inférieur à zéro. Annulez la facture d’acompte par un avoir, puis facturez le tout.",
+  "depositHoldPartly": "La facture d’acompte {number} n’est payée qu’en partie : {amount} restent dus. Le solde peut être facturé dès qu’elle est entièrement payée, ou annulée par un avoir.",
+  "depositHoldUnpaid": "La facture d’acompte {number} n’est pas encore payée : {amount} restent dus. Le solde peut être facturé dès qu’elle est payée, ou annulée par un avoir.",
   "deskCustomerBookingCancelled": "Annulée",
   "deskCustomerBookingCancelledLate": "Annulée tardivement",
   "deskCustomerBookingUnnamed": "Séance",
   "deskCustomerBookingsNone": "Aucune réservation de séance pour l'instant.",
+  "deskCustomerDetails": "Adresse et informations fiscales",
+  "deskCustomerDetailsOwn": "Cette personne a un compte et tient son adresse et son numéro fiscal dans son propre profil.",
   "deskCustomerTabHolds": "Détient",
   "deskCustomersChipHolding": "Détient quelque chose",
   "deskCustomersColHolds": "Détient",
@@ -11610,7 +11621,7 @@
   },
   "featureSpaceQrCodes": "Codes QR des espaces",
   "featureSpaceQrCodesDesc": "Cartes QR imprimables par poste, table, bureau et niveau — scanner pour réserver ou pointer.",
-  "featureSpaceRentalDesc": "Louez un niveau, un bureau, une table ou une place de votre entreprise à un client facturé, pour une durée en heures, demi-journées, jours, semaines, mois ou années, ou pour un temps libre. La réservation bloque l’espace, et son prix, tiré de la grille tarifaire de l’espace, est facturé au client.",
+  "featureSpaceRentalDesc": "Louez un niveau, un bureau, une table ou une place de votre entreprise à un client ou à un membre, pour une durée en heures, demi-journées, jours, semaines, mois ou années, ou pour un temps libre. La réservation bloque l’espace, et son prix, tiré de la grille tarifaire de l’espace, lui est facturé.",
   "featureSpaceRentalTitle": "Location d’espaces",
   "featureStandaloneInvoicingDesc": "Facturer dès aujourd’hui un client nommé pour une prestation réalisée ou un livrable convenu, avec des lignes détaillées et des dates explicites, sans réservation, abonnement ni mois derrière. Ouvre aussi les projets : le temps, les ventes et les achats du travail pour un client. Le serveur calcule chaque montant ; vous confirmez un aperçu puis émettez la facture. Désactivé : les factures restent émises par membre et par mois.",
   "@featureStandaloneInvoicingDesc": {
@@ -15564,10 +15575,12 @@
       }
     }
   },
+  "invoiceVoidCreditKept": "{number} tient compte de cet avoir, il ne peut donc pas être marqué comme erroné.",
   "invoiceVoidCredited": "Cette facture a un avoir : ses avoirs la corrigent, elle ne peut donc pas aussi être marquée comme erronée.",
   "@invoiceVoidCredited": {
     "description": "#4558 the credit note of an issued invoice"
   },
+  "invoiceVoidDepositDeducted": "La facture {number} déduit cet acompte, celle-ci ne peut donc pas être marquée comme erronée. Créditez d’abord la facture {number}.",
   "invoiceVoided": "Facture marquée comme erronée.",
   "invoiceVoidedChip": "Erronée",
   "invoiceWizardAction": "Assistant de clôture",
@@ -23901,6 +23914,27 @@
   "quoteConvertWouldBe": "La facture serait de {amount}",
   "quoteDecisionByIssuer": "Enregistré par vous, comme émetteur : {source}, le {date}. C'est votre trace de la réponse, pas la signature du client.",
   "quoteDecisionNote": "Note : {note}",
+  "quoteDepositAmount": "Montant TTC",
+  "quoteDepositAmountBelow": "Un acompte est supérieur à zéro et inférieur au total de {amount}.",
+  "quoteDepositAmountRefused": "Saisissez un montant supérieur à zéro et inférieur au total.",
+  "quoteDepositAsk": "Demander un acompte",
+  "quoteDepositAsked": "Vous demandez {amount}",
+  "quoteDepositAwaiting": "Un paiement attend une validation.",
+  "quoteDepositByAmount": "Un montant",
+  "quoteDepositByShare": "Un pourcentage",
+  "quoteDepositCredited": "{amount} ont fait l'objet d'un avoir.",
+  "quoteDepositDiffers": "Les taux de TVA ont changé depuis l'acceptation du devis : cet acompte se répartit autrement. Vérifiez-le avant de l'émettre.",
+  "quoteDepositIntro": "L'acompte fait l'objet de sa propre facture, avec sa TVA. Une fois payé, il est déduit de la facture finale. Rien n'est émis avant votre confirmation.",
+  "quoteDepositInvoiceRest": "Facturer le reste",
+  "quoteDepositPaid": "Payé.",
+  "quoteDepositPaidOn": "Payé le {date}.",
+  "quoteDepositPartly": "Payé en partie : {amount} restent dus.",
+  "quoteDepositShare": "Part du total",
+  "quoteDepositShareOf": "{amount} ({percent})",
+  "quoteDepositShareRefused": "Saisissez un pourcentage supérieur à 0 et inférieur à 100, avec deux décimales au plus.",
+  "quoteDepositTitle": "Acompte",
+  "quoteDepositUnpaid": "Pas encore payé.",
+  "quoteDepositUnpaidDue": "Pas encore payé. À régler avant le {date}.",
   "quoteDiscardDraft": "Supprimer le brouillon",
   "quoteDraftSaved": "Brouillon enregistré.",
   "quoteEditDraft": "Modifier le brouillon",
@@ -27679,7 +27713,7 @@
   "searchWordsFunctionCounterTillSessions": "fermer la caisse, compter la caisse, fin de journée",
   "searchWordsFunctionCustomRoles": "droits, autorisations",
   "searchWordsFunctionCustomerItemCodes": "référence client, numéro d’article du client, code-barres du client, correspondance, code du client sur chaque unité, étiquettes pour le client",
-  "searchWordsFunctionCustomerQuotes": "estimation, proposition",
+  "searchWordsFunctionCustomerQuotes": "estimation, proposition, acompte, arrhes, avance",
   "searchWordsFunctionDataTakeOn": "import, importer, csv, excel, tableur, reprise, migration, changer de logiciel",
   "@searchWordsFunctionDataTakeOn": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bring data from a file\"; words a person would type, not a translation"
@@ -31555,7 +31589,7 @@
   "spaceRentalBandRange": "{from}–{to}",
   "spaceRentalBandsOverlap": "Deux tranches de prix de cet espace se chevauchent pour la même unité. Faites commencer chaque tranche après la fin de la précédente.",
   "spaceRentalChoosePlace": "Choisissez ce que vous louez.",
-  "spaceRentalCustomerGone": "Ce client est archivé ou n’est plus un client facturé.",
+  "spaceRentalCustomerGone": "Cette personne est archivée ou n’est plus enregistrée ici.",
   "spaceRentalDates": "{count, plural, one{{count} date} other{{count} dates}}",
   "spaceRentalDatesNoPrice": "Aucun tarif de location pour cette durée le : {dates}",
   "spaceRentalDatesTaken": "{taken, plural, one{{taken} date sur {all} est prise} other{{taken} dates sur {all} sont prises}} : {dates}",
@@ -31592,7 +31626,7 @@
   "spaceRentalOff": "La location d’espaces est désactivée dans cette entreprise.",
   "spaceRentalOpenRentedRooms": "Ouvrir les salles louées",
   "spaceRentalOwnFloor": "Cet étage est à nous",
-  "spaceRentalPageHint": "Louez un espace, un étage ou un site entier à un client et voyez le prix avant de confirmer.",
+  "spaceRentalPageHint": "Louez un espace, un étage ou un site entier à un client ou à un membre et voyez le prix avant de confirmer.",
   "spaceRentalPageTitle": "Espaces et locations",
   "spaceRentalPastDay": "Choisissez aujourd’hui ou un jour suivant.",
   "spaceRentalPerHalfDay": "Par demi-journée",
@@ -31670,6 +31704,8 @@
   "@standaloneFactCurrency": {
     "description": "#4165 standalone invoice composer: standaloneFactCurrency"
   },
+  "standaloneFactDepositExceeds": "l’acompte dépasse ce qu’il y a à facturer",
+  "standaloneFactDepositUnpaid": "la facture d’acompte n’est pas entièrement payée",
   "standaloneFactDueDate": "la date d’échéance",
   "@standaloneFactDueDate": {
     "description": "#4165 standalone invoice composer: standaloneFactDueDate"

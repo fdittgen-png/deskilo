@@ -38,6 +38,9 @@ class DemoOrderRow {
   /// What kind of order it is; a sales order until a save names another.
   DemoOrderKind kind = const DemoOrderKind();
 
+  /// What the deposit that stands on its quote says, read anew at each view; null without one.
+  Map<String, Object?>? deposit;
+
   /// #4880 -- the invoice draft prepared in the space's money, and the digest a changed total is reviewed against.
   String? draft;
 
@@ -256,6 +259,7 @@ CustomerOrder demoOrderView(
   'reference': o.reference,
   'status': o.status.name,
   'origin_quote_id': o.quoteId,
+  'deposit': o.deposit,
   'origin_quote_reference': o.quoteReference,
   'cancel_reason': o.cancelReason,
   'closed': switch (o.closed) {

@@ -138,7 +138,7 @@ int _notPaidBack(DemoMoney m, Invoice note) {
 
 /// What is settled of [invoice] in the demo, as `invoice_settled_cents`: its live credit notes less what was paid back
 /// on them, and what its match paid less what of it was kept as a credit on the account.
-int _demoSettled(DemoMoney m, Invoice invoice) {
+int demoSettledCents(DemoMoney m, Invoice invoice) {
   final match = m.invoiceMatchesStore[invoice.id];
   final credited = _creditNotesOf(m, invoice).fold(0, (sum, c) => sum + _notPaidBack(m, c));
   final paid = match == null || match.pending ? 0 : match.paidCents;
@@ -151,7 +151,7 @@ bool demoSettledByPayment(DemoMoney m, Invoice invoice) {
   final match = m.invoiceMatchesStore[invoice.id];
   if (match == null || match.pending || match.paidCents <= 0) return false;
   final credited = _creditNotesOf(m, invoice).fold(0, (sum, c) => sum - c.totalCents);
-  return _demoSettled(m, invoice) >= invoice.totalCents && credited < invoice.totalCents;
+  return demoSettledCents(m, invoice) >= invoice.totalCents && credited < invoice.totalCents;
 }
 
 /// What the payments of invoice [invoiceId] left as a credit on the account, of the credits made [before] an instant.
@@ -201,7 +201,7 @@ int demoStillDue(DemoMoney m, Invoice invoice) {
       : (m.invoiceMatchPaymentsStore[invoice.id] ?? const <InvoiceMatch>[])
             .where((p) => p.pending)
             .fold(0, (sum, p) => sum + p.paidCents);
-  return max(0, invoice.totalCents - _demoSettled(m, invoice) - waiting);
+  return max(0, invoice.totalCents - demoSettledCents(m, invoice) - waiting);
 }
 
 /// What is to be paid back on credit note [note] in the demo, as `credit_note_refund_due_cents`: what its invoice has
@@ -218,7 +218,7 @@ int demoRefundDue(DemoMoney m, Invoice note) {
         final later => later > 0,
       })
       .fold(0, (sum, c) => sum + _notPaidBack(m, c));
-  return max(0, min(own, _demoSettled(m, credited) - credited.totalCents - newer));
+  return max(0, min(own, demoSettledCents(m, credited) - credited.totalCents - newer));
 }
 
 /// The open invoices of [paymentLedgerId]'s payer and what each can take of

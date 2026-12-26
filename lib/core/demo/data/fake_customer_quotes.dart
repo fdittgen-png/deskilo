@@ -13,6 +13,7 @@ import 'fake_customer_orders.dart' show DemoQuoteForOrder;
 import 'quotes/demo_quote_book.dart';
 import 'quotes/demo_quote_conversion.dart';
 import 'quotes/demo_quote_decisions.dart';
+import 'quotes/demo_quote_deposits.dart';
 import 'quotes/demo_quote_drafting.dart';
 import 'quotes/demo_quote_seeds.dart';
 import 'quotes/demo_quotes_domain.dart';
@@ -31,6 +32,9 @@ class FakeCustomerQuoteRepository extends DemoQuoteBook
   late final _drafting = DemoQuoteDrafting(this);
   late final _decisions = DemoQuoteDecisions(this);
   late final _conversion = DemoQuoteConversion(this);
+
+  /// The deposits of these quotes, asked and issued through the space's money.
+  late final deposits = DemoQuoteDeposits(this);
 
   /// #4623 SO2 -- what an order takes from the accepted quote [quoteId]: null unless it is accepted and not invoiced.
   DemoQuoteForOrder? forOrder(String workspaceId, String quoteId) =>
@@ -111,12 +115,14 @@ class FakeCustomerQuoteRepository extends DemoQuoteBook
   @override
   Future<List<CustomerQuote>> quotes(String workspaceId) async {
     check('quotes');
+    await started();
     return [for (final q in of(workspaceId).reversed) view(workspaceId, q)];
   }
 
   @override
   Future<CustomerQuote> quote(String workspaceId, String quoteId) async {
     check('quote');
+    await started();
     return view(workspaceId, find(workspaceId, quoteId));
   }
 

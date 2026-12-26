@@ -168,6 +168,7 @@
   "user.money.invoices.pay-back": "Devolver el importe de una rectificativa",
   "user.money.invoices.keep-credit": "Guardar el importe como crédito",
   "user.money.quotes": "Presupuestos",
+  "user.money.quotes.deposit": "Un anticipo sobre un presupuesto",
   "user.money.orders": "Pedidos de clientes",
   "user.money.delivery-charges": "Gastos de entrega",
   "user.money.customer-codes": "Códigos de los clientes",

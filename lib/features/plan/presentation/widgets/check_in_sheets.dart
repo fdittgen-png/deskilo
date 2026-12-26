@@ -28,7 +28,8 @@ import '../../domain/seat.dart';
 /// be the REAL clock, never the browsed instant. [cancellable] and
 /// [deletionRequestable] come from the #2328 rule (`ownBookingRemoval`)
 /// the booking's detail sheet reads too, so both offer the same action
-/// for the same state.
+/// for the same state. A rental that is not the person's
+/// to cancel says instead that the business changes or ends it.
 Future<MySeatAction?> showMySeatSheet(
   BuildContext context, {
   required Seat seat,
@@ -101,24 +102,13 @@ Future<MySeatAction?> showMySeatSheet(
                     : (l10n.planCheckInOverError),
               ),
             ),
-          if (cancellable)
-            ListTile(
-              key: ValueKey('check-in-sheets-plan-cancel-reservation-button-${granularity?.name}'),
-              leading: const Icon(Icons.cancel_outlined),
-              title: Text(
-                l10n.planCancelReservationButton,
-              ),
-              onTap: () => Navigator.of(context).pop(MySeatAction.cancel),
-            )
-          else if (deletionRequestable)
-            ListTile(
-              key: ValueKey('check-in-sheets-request-deletion-button-${granularity?.name}'),
-              leading: const Icon(Icons.delete_outline),
-              title: Text(
-                _requestLabel(l10n, mine),
-              ),
-              onTap: () => Navigator.of(context).pop(MySeatAction.requestDeletion),
-            ),
+          ..._removalTiles(
+            context,
+            mine,
+            cancellable: cancellable,
+            deletionRequestable: deletionRequestable,
+            granularity: granularity,
+          ),
           const SizedBox(height: AppSpacing.sm),
         ],
       ),
@@ -130,3 +120,37 @@ Future<MySeatAction?> showMySeatSheet(
 String _requestLabel(AppLocalizations l10n, Reservation mine) => mine.status == ReservationStatus.completed
     ? l10n.reservationNotUsedRequestButton
     : l10n.reservationDeleteRequestButton;
+
+/// How [mine] can be given up: the cancellation, or the request for its deletion; on a rental that is not the person's to
+/// cancel also the sentence that the business changes or ends it.
+List<Widget> _removalTiles(
+  BuildContext context,
+  Reservation mine, {
+  required bool cancellable,
+  required bool deletionRequestable,
+  required BookingGranularity? granularity,
+}) {
+  final l10n = context.l10n;
+  return [
+    if (mine.rented && !cancellable)
+      ListTile(
+        key: const ValueKey('check-in-sheets-note'),
+        leading: const Icon(Icons.info_outline),
+        title: Text(l10n.bookingRentedByBusiness),
+      ),
+    if (cancellable)
+      ListTile(
+        key: ValueKey('check-in-sheets-plan-cancel-reservation-button-${granularity?.name}'),
+        leading: const Icon(Icons.cancel_outlined),
+        title: Text(l10n.planCancelReservationButton),
+        onTap: () => Navigator.of(context).pop(MySeatAction.cancel),
+      )
+    else if (deletionRequestable)
+      ListTile(
+        key: ValueKey('check-in-sheets-request-deletion-button-${granularity?.name}'),
+        leading: const Icon(Icons.delete_outline),
+        title: Text(_requestLabel(l10n, mine)),
+        onTap: () => Navigator.of(context).pop(MySeatAction.requestDeletion),
+      ),
+  ];
+}

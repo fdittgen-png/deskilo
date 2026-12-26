@@ -13,6 +13,7 @@ import 'demo_space_ids.dart';
 import 'demo_spaces.dart';
 import 'seed/demo_customer_quote_seed.dart';
 import 'seed/demo_freelancer_seed.dart';
+import 'seed/demo_quote_deposit_seed.dart';
 
 /// The quotes of the space [key] of [fixture], whose buyers [billing] holds.
 FakeCustomerQuoteRepository demoSpaceQuotes(
@@ -34,11 +35,17 @@ FakeCustomerQuoteRepository demoSpaceQuotes(
   final money = fixture.space(key).money;
   String draw(String journal) => demoDrawNumber(money, journal);
   return switch (key) {
-    DemoSpaceKey.home => seedDemoCustomerQuotes(
+    // with one more, whose deposit is paid
+    DemoSpaceKey.home => seedDepositQuote(
+      seedDemoCustomerQuotes(
+        demoFirstSpaceId,
+        now: fixture.seededAt,
+        vatCategoryOf: categoryOf,
+        drawNumber: draw,
+      ),
+      money,
       demoFirstSpaceId,
-      now: fixture.seededAt,
-      vatCategoryOf: categoryOf,
-      drawNumber: draw,
+      fixture.seededAt,
     ),
     // #4168 — the freelancer's accepted quote; its conversion issues the real
     // invoice into the business's own money.

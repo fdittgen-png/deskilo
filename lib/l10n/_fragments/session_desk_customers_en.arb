@@ -223,5 +223,13 @@
   "refusalSessionGiveBackRefused": "The session could not be given back.",
   "@refusalSessionGiveBackRefused": {
     "description": "a give-back refused for another reason"
+  },
+  "deskCustomerDetails": "Address and tax details",
+  "@deskCustomerDetails": {
+    "description": "On a customer of the desk: opens the form with their address and tax number"
+  },
+  "deskCustomerDetailsOwn": "This person has an account and keeps their address and tax number in their own profile.",
+  "@deskCustomerDetailsOwn": {
+    "description": "In place of that form, for a customer with an account"
   }
 }

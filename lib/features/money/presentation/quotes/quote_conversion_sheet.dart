@@ -6,10 +6,12 @@
 // once, and a lost answer is looked up in the quote.
 import 'package:flutter/widgets.dart';
 
+import '../../../../core/state/settled_value.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/customer_order_status.dart' show countGoods;
 import '../../domain/customer_quote.dart';
 import '../../domain/goods_delivery.dart';
+import '../../domain/order_next_step.dart';
 import '../../domain/previewed_document.dart';
 import '../../providers/customer_quote_providers.dart';
 import '../orders/order_text.dart' show stillToDeliverText;
@@ -37,7 +39,7 @@ abstract final class QuoteConversion {
         documentId: quote.id,
         terms: (workspaceId: workspaceId, profileId: accepted.paymentTermProfileId, memberId: quote.subjectId),
         words: (l10n) => InvoiceFromDocumentWords(
-          title: l10n.quoteConvert,
+          title: quoteStepLabel(l10n, quote, SalesStep.invoice),
           intro: l10n.quoteConvertIntro,
           agreed: (amount) => [
             l10n.quoteConvertAccepted(amount),
@@ -67,6 +69,8 @@ abstract final class QuoteConversion {
             .read(customerQuoteCommandProvider)
             .lookConverted(workspaceId, quote.id, unknown),
         documentOf: (prep) => prep.documentOf(accepted),
+        deposit: (ref) =>
+            ref.watch(customerQuoteProvider((workspaceId: workspaceId, quoteId: quote.id))).settled?.deposit,
         refusalText: (l10n, cause) =>
             cause is QuoteRefusal ? quoteRefusalText(l10n, cause) : null,
         settled: (ref) => ref

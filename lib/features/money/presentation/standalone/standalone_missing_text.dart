@@ -77,6 +77,8 @@ String _draftText(AppLocalizations l, String key) => switch (StandaloneDraftFact
     StandaloneDraftFact.draftClosed => l.standaloneFactClosed,
     StandaloneDraftFact.approvalRequired => l.standaloneFactApproval,
     StandaloneDraftFact.salesTaxUnsupported => l.standaloneFactSalesTax,
+    StandaloneDraftFact.depositUnpaid => l.standaloneFactDepositUnpaid,
+    StandaloneDraftFact.depositExceeds => l.standaloneFactDepositExceeds,
     StandaloneDraftFact.unknown => invoiceMissingLabel(l, key),
   };
 

@@ -97,8 +97,10 @@ void main() {
       'quote answers the same invoice whatever the request', () async {
     final id = (await container.read(currentWorkspaceProvider.future))!.id;
     final quotes = await container.read(customerQuotesProvider(id).future);
-    // the accepted quote that waits for its invoice; the other became an order (#4623 SO2)
-    final accepted = quotes.singleWhere((q) => q.status == QuoteStatus.accepted && q.order == null);
+    // the accepted quote that waits for its invoice; the others became an order or have a deposit
+    final accepted = quotes.singleWhere(
+      (q) => q.status == QuoteStatus.accepted && q.order == null && q.deposit == null,
+    );
     expect(accepted.decision!.accepted, isTrue);
     final commands = container.read(customerQuoteCommandProvider);
     final today = DateTime(2026, 11, 21);

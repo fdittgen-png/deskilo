@@ -16,7 +16,7 @@ begin
   -- locked, so two changes of the same booking follow one another and each tells its own old times
   select r.* into v_res from public.reservations r where r.id = p_reservation_id for update;
   -- a rental keeps the times its rent was agreed for: the desk cancels it and rents again
-  if v_desk is not null and v_res.rented then
+  if v_res.rented then
     raise exception 'a rented booking keeps its place' using errcode = 'DKK46';
   end if;
   -- a validator decides about the booking as it stands: other times would change what they decide on

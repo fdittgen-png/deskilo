@@ -199,6 +199,7 @@ void main() {
       amounts: (
         currency: invoice.currency,
         totalCents: invoice.totalCents,
+        credit: false,
         owedCents: balance.remainingCents,
         dueOn: null,
       ),
@@ -223,6 +224,7 @@ void main() {
       amounts: (
         currency: credit.currency,
         totalCents: credit.totalCents,
+        credit: true,
         owedCents: 0,
         dueOn: null,
       ),

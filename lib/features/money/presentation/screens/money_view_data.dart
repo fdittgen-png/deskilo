@@ -301,7 +301,7 @@ class MoneyViewData {
   /// #5002 — purchase orders: their number series is listed beside the others.
   bool get purchaseOrdersOn => _on(WorkspaceFeature.purchaseOrders);
   bool get canRentOut => permissionNames.contains('manageBilling') && features.containsAll(const [
-    WorkspaceFeature.placeBooking, WorkspaceFeature.spaceRental, WorkspaceFeature.billingCustomers,
+    WorkspaceFeature.placeBooking, WorkspaceFeature.spaceRental,
   ]);
 
   bool get premisesLeaseOn => _on(WorkspaceFeature.premisesLease);

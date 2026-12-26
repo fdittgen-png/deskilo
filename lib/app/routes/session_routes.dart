@@ -30,6 +30,7 @@ import '../catalogue_editors.dart';
 import '../desk_appointments/book_for_client_page.dart';
 import '../route_access.dart';
 import '../route_env.dart';
+import '../session_customer_details.dart';
 
 /// The path parameter of [Routes.sessionRosterOne].
 const _sessionIdParam = 'sessionId';
@@ -165,6 +166,8 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
     // the customer's invoices are the members' money card: the app puts it in the pane, the studio does not import it
     builder: (context, state) => SessionCustomersScreen(
       invoicesOf: (memberId) => MemberMoneyCard(memberId: memberId, isSelf: false),
+      detailsOf: (workspaceId, customer, saved) =>
+          SessionCustomerDetails(workspaceId: workspaceId, customer: customer, onSaved: saved),
     ),
   ),
   GoRoute(
