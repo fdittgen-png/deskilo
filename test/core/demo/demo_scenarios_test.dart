@@ -2789,7 +2789,7 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       const needs = {WorkspaceFeature.billingCustomers, WorkspaceFeature.stockManagement};
       final before = inForce();
       final flags = w.f.workspaces.workspaces.firstWhere((s) => s.id == demoFirstSpaceId).featureFlags;
-      await w.f.workspaces.setFeatureFlags(demoFirstSpaceId, {...flags, 'customerItemCodes': false});
+      await w.f.workspaces.setFeatureFlags(demoFirstSpaceId, {...Map<String, bool>.from(flags), 'customerItemCodes': false});
       final after = inForce();
       return before.containsAll({WorkspaceFeature.customerItemCodes, ...needs}) &&
           !after.contains(WorkspaceFeature.customerItemCodes) &&

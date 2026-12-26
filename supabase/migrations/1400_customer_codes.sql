@@ -451,6 +451,8 @@ AS $function$
             else '{}'::jsonb end;
 $function$;
 
+revoke execute on function public.customer_order_json(public.customer_orders) from public, anon, authenticated;
+
 -- confirm_customer_order_v1: the codes become part of what is frozen
 do $patch$
 declare
