@@ -213,6 +213,8 @@ class DemoStock {
       itemsOfGroup: (item, group) async =>
           (await itemGroups.effective(id, item)).groupId == group,
     );
+    ledger.expiryOf = (item, code) =>
+        expiry.lots().where((l) => l.itemId == item && l.lotCode == code).firstOrNull?.expiresOn;
     demoGoodsDeliveryOf(money, () => ledger, now).store = DemoDeliveryStore(ledger, tags, expiry, itemGroups.trackingOf);
     // #4558, #4561; #4623 SO5: the orders deliver too
     seeded =

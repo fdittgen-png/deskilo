@@ -42,7 +42,7 @@ class DemoDeliveryStore {
   }) async {
     Set<String> heldAt(String place) => {
       for (final l in lines)
-        if (_ledger.core.held(l.itemId, place) > ExactQuantity.zero) l.lineId,
+        if (_heldAt(l.itemId, place)) l.lineId,
     };
     final places = [
       for (final p in _ledger.sellingPlaces)
@@ -86,10 +86,13 @@ class DemoDeliveryStore {
     for (final (i, line) in lines.indexed) {
       await run.line(i + 1, line, asked[line.lineId]!, extras.picks[line.lineId] ?? const []);
     }
-    _ledger.leave(from, [for (final p in run.parts) p.goods], causes);
+    _ledger.leave(from, [for (final p in run.parts) p.goods], causes, [
+      for (final (i, l) in lines.indexed) (n: i + 1, itemId: l.itemId, quantity: run._inventory(l, asked[l.lineId]!)),
+    ]);
     _tags.leave(run.pieces);
     final left = <String, List<DeliveredGoods>>{};
     for (final p in run.parts) {
+      if (p.goods.revision != null) continue;
       (left[p.lineId] ??= []).add(DeliveredGoods(
         deliveryId: deliveryId,
         quantity: p.goods.quantity,
@@ -99,8 +102,24 @@ class DemoDeliveryStore {
         unit: _ledger.itemOf(p.goods.itemId)?.unit ?? '',
       ));
     }
+    // an item made of others is handed over as itself, whatever left the stock for it
+    for (final l in lines) {
+      if (!run.parts.any((p) => p.lineId == l.lineId && p.goods.revision != null)) continue;
+      left[l.lineId] = [
+        DeliveredGoods(
+          deliveryId: deliveryId,
+          quantity: run._inventory(l, asked[l.lineId]!),
+          unit: _ledger.itemOf(l.itemId)?.unit ?? '',
+        ),
+      ];
+    }
     return left;
   }
+
+  /// Whether something of [itemId] is at [place]: of an item made of others, something of each component.
+  bool _heldAt(String itemId, String place) => (_ledger.madeOf?.partsOf(itemId, ExactQuantity.parse('1'), _ledger.today) ??
+          [(itemId: itemId, variantId: null, quantity: ExactQuantity.zero, revision: null)])
+      .every((p) => _ledger.core.held(p.itemId, place) > ExactQuantity.zero);
 
   /// Whether every piece is named when it leaves.
   static bool _byPiece(({String tracking, String tagMode}) how) =>
@@ -155,7 +174,7 @@ class _Taking {
     parts.add((
       lineId: line.lineId,
       tag: tag,
-      goods: (n: n, itemId: line.itemId, quantity: quantity, lotId: lot?.id, lotCode: lot?.code),
+      goods: (n: n, itemId: line.itemId, quantity: quantity, lotId: lot?.id, lotCode: lot?.code, revision: null),
     ));
   }
 
@@ -216,22 +235,13 @@ class _Taking {
     _complete(line, named, asked);
   }
 
-  /// Nobody named a lot: those that expire first leave first, one past its day never, and loose goods after them.
+  /// Nobody named a lot: the ledger says what leaves, the goods the lines before took counted. A plain item the place holds
+  /// too little of keeps its rest, which the ledger refuses.
   void _byExpiry(int n, DemoDeliveryLine line, ExactQuantity needed) {
-    final last = DateTime(9999);
-    DateTime day(({String id, String code, ExactQuantity quantity}) lot) =>
-        _store._expiryOf(line.itemId, lot.code) ?? last;
-    final lots = [
-      for (final lot in _store._ledger.core.lotsAt(line.itemId, _from))
-        if (!_expired(line, lot.code)) lot,
-    ]..sort((a, b) => day(a).compareTo(day(b)));
-    var left = needed;
-    for (final lot in lots) {
-      if (left.isZero) return;
-      final part = lot.quantity < left ? lot.quantity : left;
-      _add(n, line, part, lot: (id: lot.id, code: lot.code));
-      left = left - part;
+    final chosen = _store._ledger.choose(_from, (n: n, itemId: line.itemId, quantity: needed), [for (final p in parts) p.goods]);
+    for (final g in chosen.goods) {
+      parts.add((lineId: line.lineId, tag: null, goods: g));
     }
-    if (!left.isZero) _add(n, line, left);
+    if (!chosen.left.isZero) _add(n, line, chosen.left);
   }
 }

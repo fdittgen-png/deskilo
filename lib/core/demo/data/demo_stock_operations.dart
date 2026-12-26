@@ -145,6 +145,7 @@ class DemoStockOperations implements StockOperations {
     if (item == null) throw StockConfigRefused('lines[$i].item_id', StockRefusal.itemForeign);
     if (!_core.isReal(l.toLocationId)) throw StockConfigRefused('lines[$i]', StockRefusal.locationForeign);
     if (_core.places[from]?.kind != 'opening') throw StockConfigRefused('lines[$i]', StockRefusal.reasonPlaces);
+    _core.refuseComposed(item.id);
     final entered = StockLedger.quantityOf(l.quantity, 'lines[$i].quantity');
     final quantity = _core.toInventory(item, entered, l.unit, i);
     if (!kinds.any((k) => k.id == l.variantId)) {

@@ -16,9 +16,12 @@ import 'package:deskilo/features/stock/domain/stock_ledger.dart';
 import 'package:deskilo/features/stock/domain/unit_conversions.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show LineTrack, LineTrackKind;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../codes/dk_code.dart';
 import '../../trace/trace_logger.dart';
 import '../demo_names.dart';
+import 'demo_sold_parts.dart';
 import 'demo_stock_candidates.dart';
 import 'demo_stock_config_commands.dart';
 import 'demo_stock_domain.dart';
@@ -64,6 +67,7 @@ StockItem get _coffeeSet => StockItem(
   id: DemoStockLedger.coffeeSetId,
   name: DemoNames.of(DemoName.coffeeSet),
   unit: 'piece',
+  tillShowsStock: true,
 );
 StockItem get _apples => StockItem(id: 'demo-item-apples', name: DemoNames.of(DemoName.applesCrate), unit: 'piece');
 // #4442 -- installation cable: bought by the km, counted and sold by the metre through the business's km-to-m conversion.
@@ -132,7 +136,8 @@ List<_Story> get _stories => <_Story>[
 const _lotOfStory = {12: 'BASKET-1', 13: 'APPLES-OLD', 14: 'APPLES-1'};
 
 /// What leaves on a delivery: [quantity] of an item in its inventory unit, of a lot where one is said, for the line [n].
-typedef DemoLeaving = ({int n, String itemId, ExactQuantity quantity, String? lotId, String? lotCode});
+/// [revision] is the composition it comes from, null for an item sold as itself.
+typedef DemoLeaving = ({int n, String itemId, ExactQuantity quantity, String? lotId, String? lotCode, int? revision});
 
 /// A lot of the ledger and the item it is of.
 typedef DemoLedgerLot = ({String itemId, String lotId, String lotCode});
@@ -160,6 +165,7 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
       clock: now ?? (() => _anchor),
       prefix: 'demo',
     );
+    core.isComposed = isComposed;
     // #4873 -- the seeded story is dated back from the Demo's day (its clock), never from a fixed month after it
     final anchor = now?.call() ?? _anchor;
     for (final s in _stories.reversed) {
@@ -226,6 +232,18 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
 
   /// The item the Demo makes of others.
   static const coffeeSetId = 'demo-item-coffee-set';
+
+  /// What the items are made of; null where nothing is composed.
+  DemoMadeOf? madeOf;
+
+  /// The day the lot of an item expires; null where none is known.
+  DateTime? Function(String itemId, String lotCode)? expiryOf;
+
+  /// What each sold line took out of stock.
+  final DemoSoldBook sold = DemoSoldBook();
+
+  /// Whether [itemId] is made of others today, and so has no stock of its own.
+  bool isComposed(String itemId) => madeOf?.composed(itemId) ?? false;
 
   /// #4350 -- the services turned into items in this session.
   final DemoStockCandidates? candidates;
@@ -300,22 +318,91 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
         for (final (i, l) in lines.indexed) (n: i + 1, itemId: l.itemId, quantity: l.quantity),
       ], {'goods_delivery': deliveryId});
 
-  /// Takes [goods] out of the place [from] for the customer, one movement each, linked to [causes]. A place that holds less
-  /// of one of them refuses them all and moves nothing.
-  void leave(String from, List<DemoLeaving> goods, Map<String, String> causes) {
+  /// Takes [goods] out of the place [from] for the customer, one movement each, linked to [causes], and keeps for the sold
+  /// [lines] what each took. A place that holds less of one of them refuses them all and moves nothing.
+  void leave(String from, List<DemoLeaving> goods, Map<String, String> causes, List<DemoCounterGoodsLine> lines) {
     final wanted = <(String, String?), ExactQuantity>{};
     for (final g in goods) {
       final total = (wanted[(g.itemId, g.lotId)] ?? ExactQuantity.zero) + g.quantity;
       wanted[(g.itemId, g.lotId)] = total;
-      if (itemOf(g.itemId) == null || balance(g.itemId, from, lotId: g.lotId) < total) {
-        throw StockNotEnough('line ${g.n}');
-      }
+      final held = itemOf(g.itemId) == null ? null : balance(g.itemId, from, lotId: g.lotId);
+      if (held != null && held >= total) continue;
+      if (g.revision != null) throw _short(g.itemId, null, from, held ?? ExactQuantity.zero, total);
+      throw StockNotEnough('line ${g.n}');
     }
-    for (final g in goods) {
-      core.book(DemoStockPost(item: itemOf(g.itemId)!, quantity: g.quantity, from: from, to: DemoStockPlace.customer,
-          reason: 'sale', lotId: g.lotId, lotCode: g.lotCode, causes: causes));
+    for (final l in lines) {
+      final kept = DemoSoldGoods(documentId: causes.values.first, line: l.n, itemId: l.itemId, quantity: l.quantity);
+      for (final g in goods.where((g) => g.n == l.n)) {
+        final moved = core.book(DemoStockPost(item: itemOf(g.itemId)!, quantity: g.quantity, from: from,
+            to: DemoStockPlace.customer, reason: 'sale', lotId: g.lotId, lotCode: g.lotCode, causes: causes));
+        kept.movements.add(DemoSoldMovement(movementId: moved.id, itemId: g.itemId, quantity: g.quantity, from: from,
+            lotId: g.lotId, lotCode: g.lotCode, revision: g.revision));
+      }
+      sold.keep(kept);
     }
   }
+
+  /// What the sold [line] takes at [from] beside the goods already [taken]: a plain item itself, a composed one its
+  /// components of today. Lots leave first expiring first, one past its day never, and loose goods after them. Throws the
+  /// refusal of a component that is short; a plain item that is short answers what is missing in `left`.
+  ({List<DemoLeaving> goods, ExactQuantity left}) choose(
+    String from,
+    DemoCounterGoodsLine line,
+    Iterable<DemoLeaving> taken, {
+    bool atTill = false,
+  }) {
+    final day = DateTime(today.year, today.month, today.day);
+    final parts = madeOf?.partsOf(line.itemId, line.quantity, day) ??
+        [(itemId: line.itemId, variantId: null, quantity: line.quantity, revision: null)];
+    final goods = <DemoLeaving>[];
+    var short = ExactQuantity.zero;
+    for (final p in parts) {
+      ExactQuantity gone(String? lotId) => [...taken, ...goods]
+          .where((g) => g.itemId == p.itemId && g.lotId == lotId)
+          .fold(ExactQuantity.zero, (sum, g) => sum + g.quantity);
+      final all = core.lotsAt(p.itemId, from);
+      DateTime? expires(String code) => expiryOf?.call(p.itemId, code);
+      final fresh = [for (final lot in all) if (!(expires(lot.code)?.isBefore(day) ?? false)) lot]
+        ..sort((a, b) => (expires(a.code) ?? _never).compareTo(expires(b.code) ?? _never));
+      var left = p.quantity;
+      void take(ExactQuantity free, String? lotId, String? lotCode) {
+        final part = free < left ? free : left;
+        if (part <= ExactQuantity.zero) return;
+        goods.add((n: line.n, itemId: p.itemId, quantity: part, lotId: lotId, lotCode: lotCode, revision: p.revision));
+        left = left - part;
+      }
+
+      for (final lot in fresh) {
+        take(lot.quantity - gone(lot.id), lot.id, lot.code);
+      }
+      take(balance(p.itemId, from) - gone(null), null, null);
+      if (left <= ExactQuantity.zero) continue;
+      if (p.revision != null) {
+        final expired = [for (final lot in all) if (!fresh.contains(lot)) lot.quantity]
+            .fold(ExactQuantity.zero, (sum, q) => sum + q);
+        throw _short(p.itemId, p.variantId, from, p.quantity - left, p.quantity,
+            expired: atTill && all.isNotEmpty ? expired : null);
+      }
+      short = left;
+    }
+    return (goods: goods, left: short);
+  }
+
+  /// The day of a lot without one: it leaves after every dated lot.
+  static final _never = DateTime(9999);
+
+  /// The refusal that names the component [itemId]: [held] of the [asked] is at [from]. At the till a component kept in
+  /// lots says how much of it is [expired], everywhere else the place is said.
+  PostgrestException _short(String itemId, String? variantId, String from, ExactQuantity held, ExactQuantity asked,
+          {ExactQuantity? expired}) =>
+      demoComponentShort(
+        itemId: itemId,
+        name: nameOf(itemId) ?? itemId,
+        held: held,
+        asked: asked,
+        expired: expired,
+        place: expired != null ? null : (id: from, name: _config.placeMap[from]?.name ?? from),
+      );
 
   /// Every lot a movement of the ledger names, each once.
   Iterable<DemoLedgerLot> get lots => {
@@ -331,7 +418,40 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
   /// tills sell from) for the customer, linked to the receipt, as counter_receipt_finalize posts them.
   @override
   Future<Map<int, List<LineTrack>>> sellAtCounter(String receiptId, List<DemoCounterGoodsLine> lines) =>
-      _sell(lines, {'counter_receipt': receiptId});
+      _sell(lines, {'counter_receipt': receiptId}, atTill: true);
+
+  /// The goods of the line [line] of the receipt [receiptId] come back to the main store on the correction
+  /// [correctionId]: `quantity` of it, in the `unit` it was sold in. What moved nothing when it was sold brings nothing.
+  @override
+  void takeBackAtCounter(
+    String receiptId,
+    String correctionId, {
+    required int line,
+    required ExactQuantity quantity,
+    required String unit,
+  }) {
+    for (final goods in sold.of(receiptId, line: line)) {
+      final back = inInventoryUnit(goods.itemId, unit, quantity) ?? quantity;
+      _giveBack([goods], back, {'counter_receipt': correctionId}, to: DemoStockPlace.main);
+    }
+  }
+
+  /// Brings [quantity] of the sold [lines] back, the oldest first, to [to] or to the place each part left; answers what no
+  /// line had left to give.
+  ExactQuantity _giveBack(List<DemoSoldGoods> lines, ExactQuantity quantity, Map<String, String> causes, {String? to}) {
+    var left = quantity;
+    for (final goods in lines) {
+      final open = goods.quantity - goods.returned;
+      final part = open < left ? open : left;
+      if (part <= ExactQuantity.zero) continue;
+      left = left - part;
+      for (final (m, back) in goods.takeBack(part)) {
+        core.book(DemoStockPost(item: itemOf(m.itemId)!, quantity: back, from: DemoStockPlace.customer, to: to ?? m.from,
+            reason: 'return_in', lotId: m.lotId, lotCode: m.lotCode, causes: causes));
+      }
+    }
+    return left;
+  }
 
   /// #4904 -- a product a member consumed on their bill leaves the main store, linked to the confirmed event. An item
   /// the ledger does not keep moves nothing; a shelf that holds less moves nothing either, and says so in the trace.
@@ -339,35 +459,35 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
     if (!sells(itemId) || quantity < 1) return;
     try {
       await _sell([(n: 1, itemId: itemId, quantity: ExactQuantity.parse('$quantity'))], {'event': eventId});
+    } on PostgrestException catch (e, st) {
+      if (e.code != DkCode.dkg03 && e.code != DkCode.dkg02) rethrow;
+      TraceLogger.instance.warn('stock', 'a consumption whose component is short moves nothing', error: e, stackTrace: st);
     } on StockNotEnough catch (e, st) {
       TraceLogger.instance.warn('stock', 'a consumption the shelf cannot serve moves nothing',
           error: e, stackTrace: st);
     }
   }
 
+  /// Every sale out of the main store: all [lines] leave, linked to [causes], or none does. Answers the lots each line of a
+  /// plain item took.
   Future<Map<int, List<LineTrack>>> _sell(
-    List<({int n, String itemId, ExactQuantity quantity})> lines,
-    Map<String, String> causes,
-  ) async {
-    final short = shortLine([for (final l in lines) (itemId: l.itemId, quantity: l.quantity)]);
-    if (short != null) throw StockNotEnough('line ${short + 1}');
-    final took = <int, List<LineTrack>>{};
+    List<DemoCounterGoodsLine> lines,
+    Map<String, String> causes, {
+    bool atTill = false,
+  }) async {
+    final goods = <DemoLeaving>[];
     for (final l in lines) {
-      final item = itemOf(l.itemId)!;
-      var left = l.quantity;
-      // the lots the main store holds, in the order they were received; what they do not hold leaves the loose stock
-      for (final lot in core.lotsAt(item.id, DemoStockPlace.main)) {
-        if (!(ExactQuantity.zero < left)) break;
-        final part = lot.quantity < left ? lot.quantity : left;
-        core.book(DemoStockPost(item: item, quantity: part, from: DemoStockPlace.main, to: DemoStockPlace.customer,
-            reason: 'sale', lotId: lot.id, lotCode: lot.code, causes: causes));
-        (took[l.n] ??= []).add(LineTrack(kind: LineTrackKind.lot, code: lot.code, quantity: part.text));
-        left = left - part;
-      }
-      if (ExactQuantity.zero < left) {
-        core.book(DemoStockPost(item: item, quantity: left, from: DemoStockPlace.main, to: DemoStockPlace.customer,
-            reason: 'sale', causes: causes));
-      }
+      if (itemOf(l.itemId) == null) throw StockNotEnough('line ${l.n}');
+      final chosen = choose(DemoStockPlace.main, l, goods, atTill: atTill);
+      if (chosen.left > ExactQuantity.zero) throw StockNotEnough('line ${l.n}');
+      goods.addAll(chosen.goods);
+    }
+    leave(DemoStockPlace.main, goods, causes, lines);
+    final took = <int, List<LineTrack>>{};
+    for (final g in goods) {
+      final code = g.lotCode;
+      if (code == null || g.revision != null) continue;
+      (took[g.n] ??= []).add(LineTrack(kind: LineTrackKind.lot, code: code, quantity: g.quantity.text));
     }
     return took;
   }
@@ -383,26 +503,41 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
     null => false,
   };
 
-  /// What a credit note gives back goes from the customer to [to], or to the main store, linked to the credit note.
+  /// What a credit note gives back of the invoice [soldOn] goes to [to], or to the place it left, linked to the credit note.
+  /// Goods no sale of the invoice is known for (its order delivered them) come back as themselves, to the main store.
   @override
   Future<void> returnOnCredit(
     String creditId,
     List<({String itemId, ExactQuantity quantity})> lines, {
     String? to,
+    String? soldOn,
   }) async {
+    final causes = {'invoice': creditId};
     for (final l in lines) {
-      core.book(DemoStockPost(item: itemOf(l.itemId)!, quantity: l.quantity, from: DemoStockPlace.customer, to: to ?? DemoStockPlace.main, reason: 'return_in', causes: {'invoice': creditId}));
+      final known = soldOn == null ? const <DemoSoldGoods>[] : sold.of(soldOn, itemId: l.itemId);
+      if (known.isNotEmpty) {
+        _giveBack(known, l.quantity, causes, to: to);
+      } else if (!isComposed(l.itemId)) {
+        core.book(DemoStockPost(item: itemOf(l.itemId)!, quantity: l.quantity, from: DemoStockPlace.customer,
+            to: to ?? DemoStockPlace.main, reason: 'return_in', causes: causes));
+      }
     }
   }
 
-  /// The index of the first of [lines] the main store does not hold (an unknown item included), or null.
+  /// The first of [lines] the main store cannot serve (an unknown item included), with the refusal that names a component;
+  /// null when it serves them all.
   @override
-  int? shortLine(List<({String itemId, ExactQuantity quantity})> lines) {
-    final wanted = <String, ExactQuantity>{};
+  DemoShortLine? shortLine(List<({String itemId, ExactQuantity quantity})> lines, {bool atTill = false}) {
+    final goods = <DemoLeaving>[];
     for (final (i, l) in lines.indexed) {
-      final total = (wanted[l.itemId] ?? ExactQuantity.zero) + l.quantity;
-      wanted[l.itemId] = total;
-      if (itemOf(l.itemId) == null || core.held(l.itemId, DemoStockPlace.main) < total) return i;
+      if (itemOf(l.itemId) == null) return (line: i, component: null);
+      try {
+        final chosen = choose(DemoStockPlace.main, (n: i + 1, itemId: l.itemId, quantity: l.quantity), goods, atTill: atTill);
+        if (chosen.left > ExactQuantity.zero) return (line: i, component: null);
+        goods.addAll(chosen.goods);
+      } on PostgrestException catch (e) {
+        return (line: i, component: e);
+      }
     }
     return null;
   }
