@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// One time a member recorded and one event that is theirs, as the page Time lists them.
+// One time a member recorded and one event that is theirs, as the page Time lists them, each with the way to go on with it.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -20,7 +20,7 @@ import 'member_time_words.dart';
 import 'project_entry_card.dart' show confirmEntryRemoval;
 
 /// A [time] of the member with how far it is: one that waits can be taken back, one that came back says why, and can be
-/// corrected and sent again or taken out. Accepted time offers nothing.
+/// corrected and sent again or taken out. On any of them the timer goes on with the same work.
 class MemberTimeCard extends ConsumerStatefulWidget {
   const MemberTimeCard({
     super.key,
@@ -28,6 +28,7 @@ class MemberTimeCard extends ConsumerStatefulWidget {
     required this.time,
     required this.project,
     required this.onCorrect,
+    required this.onContinue,
   });
 
   final String workspaceId;
@@ -38,6 +39,9 @@ class MemberTimeCard extends ConsumerStatefulWidget {
 
   /// Opens the form on the time.
   final VoidCallback onCorrect;
+
+  /// Starts the timer for the same work; null where the project takes no time any more.
+  final VoidCallback? onContinue;
 
   @override
   ConsumerState<MemberTimeCard> createState() => _MemberTimeCardState();
@@ -93,6 +97,12 @@ class _MemberTimeCardState extends ConsumerState<MemberTimeCard> {
             if (time.reason case final reason?) Text(l10n.tillDaySessionReason(reason)),
             Wrap(
               children: [
+                if (widget.onContinue case final onContinue?)
+                  TextButton(
+                    key: ValueKey('member-time-continue-${time.id}'),
+                    onPressed: onContinue,
+                    child: Text(l10n.memberTimerContinue),
+                  ),
                 if (time.state == MemberTimeState.awaiting)
                   TextButton(
                     key: ValueKey('member-time-withdraw-${time.id}'),
@@ -126,10 +136,13 @@ class _MemberTimeCardState extends ConsumerState<MemberTimeCard> {
 
 /// An event the member is to do, and the day it was done.
 class MemberTaskCard extends ConsumerWidget {
-  const MemberTaskCard({super.key, required this.task, required this.project});
+  const MemberTaskCard({super.key, required this.task, required this.project, required this.onContinue});
 
   final MemberTask task;
   final MemberProject? project;
+
+  /// Starts the timer for this event; null where the project takes no time any more.
+  final VoidCallback? onContinue;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -137,13 +150,25 @@ class MemberTaskCard extends ConsumerWidget {
     return Card(
       key: ValueKey('member-task-${task.id}'),
       child: ListTile(
+        isThreeLine: onContinue != null,
         leading: Icon(done == null ? Icons.event_outlined : Icons.event_available_outlined),
         title: Text(task.label),
-        subtitle: Text(
-          [
-            memberTimeLine(l10n, format, ref.watch(businessCalendarProvider), project, task.span),
-            if (done != null) l10n.projectsDoneOn(format.date(DateTime.parse(done))),
-          ].join('\n'),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              [
+                memberTimeLine(l10n, format, ref.watch(businessCalendarProvider), project, task.span),
+                if (done != null) l10n.projectsDoneOn(format.date(DateTime.parse(done))),
+              ].join('\n'),
+            ),
+            if (onContinue != null)
+              TextButton(
+                key: ValueKey('member-task-continue-${task.id}'),
+                onPressed: onContinue,
+                child: Text(l10n.memberTimerContinue),
+              ),
+          ],
         ),
       ),
     );

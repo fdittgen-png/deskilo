@@ -9036,19 +9036,26 @@ You make a project for a customer, record the work done on it, and see what it s
 
 **Audience:** Member · Administrator · Owner
 
-You worked on a project and want your hours to count for it. You record them yourself and see whether they were accepted. The page shows you no rate and no customer.
+You worked on a project and want your hours to count for it. You time them or enter them yourself, and you see whether they were accepted. The page shows you no rate and no customer.
 
-<p><img src="images/user-invoicing-project-time.en.b2f8d7b70.jpg" width="280"></p>
+<p><img src="images/user-invoicing-project-time.en.b13c41ead.jpg" width="280"></p>
 
 **Steps**
 
-1. Open [Time](https://fdittgen-png.github.io/deskilo/#/time) in the menu and tap **Record time**.
-2. Choose the **Project**. If you are on the team of one only, it is chosen already.
-3. Enter the **Day** and the **Duration**, for example "2 h" or "1:30". **Start time (optional)** keeps the hour you began.
-4. Say under **What did you do?** what the work was, then tap **Save**.
+1. Open [Time](https://fdittgen-png.github.io/deskilo/#/time) in the menu and tap **Start**.
+2. Tap **Stop** when you are done. Your time now says **Not saved yet**.
+3. Tap **Finish** on that time. Check the **Project**, the **Day** and the **Duration**, and say under **What did you do?** what the work was.
+4. Tap **Save**.
+
+Without a timer, tap **Record time** beside **My time** and fill in the same form. Enter the **Duration**, for example "2 h" or "1:30"; **Start time (optional)** keeps the hour you began. If you are on the team of one project only, it is chosen already.
 
 **Good to know**
 
+- **While the timer runs.** Tap **Enter project and work** to say what it is for, or do it later at **Finish**.
+- **The same work again.** **Continue** on a time, or on an event under **My assignments**, starts a new timer for that work. A timer that runs ends at that moment and waits as **Not saved yet**.
+- **On this device only.** The timer is kept on the device you started it on, and goes on while the app is closed. **Start** and **Stop** need no connection; **Save** does.
+- **Discard** removes a time you have not saved, for good.
+- **Before you save.** Nobody else sees the time, and it counts for nothing.
 - **Who can record.** **Time** stands in the menu while **Members' time** is on under [Features](https://fdittgen-png.github.io/deskilo/#/features), for whoever has the right **Record own time on projects**. The form offers the open projects whose team names you. If it says that your rate is missing, ask the person who looks after the project.
 - **What the form refuses.** A day still to come, a day outside the dates of the project, and more than 24 hours in one entry. It says so at the field, before anything is sent.
 - **Until it is accepted.** Under **My time** it says **Waiting for a decision**; **Take back** returns it to you. A time that is declined, or that nobody answers for seven days, comes back too: it says **Not counted yet: correct it or remove it**, with the reason if one was given. Tap **Correct and send again** or **Remove**: until then it counts for nothing.

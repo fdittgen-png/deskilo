@@ -8595,19 +8595,26 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
-Ha lavorato a un progetto e le Sue ore devono contare per esso. Le registra Lei e vede se sono state accettate. La pagina non Le mostra né tariffe né clienti.
+Ha lavorato a un progetto e le Sue ore devono contare per esso. Le misura con il cronometro o le inserisce Lei, e vede se sono state accettate. La pagina non Le mostra né tariffe né clienti.
 
-![](assets/help/images/user-invoicing-project-time.it.b2f8d7b70.jpg)
+![](assets/help/images/user-invoicing-project-time.it.b13c41ead.jpg)
 
 **Passaggi**
 
-1. Apra [Tempo](app:/time) nel menu e tocchi **Registra tempo**.
-2. Scelga il **Progetto**. Se è in un solo team, è già scelto.
-3. Inserisca il **Giorno** e la **Durata**, per esempio «2 h» o «1:30». **Ora di inizio (facoltativa)** conserva l'ora in cui ha cominciato.
-4. Dica in **Che cosa ha fatto?** qual era il lavoro, poi tocchi **Salva**.
+1. Apra [Tempo](app:/time) nel menu e tocchi **Avvia**.
+2. Tocchi **Interrompi** quando ha finito. Il Suo tempo dice ora **Non ancora salvato**.
+3. Tocchi **Completi** su quel tempo. Controlli il **Progetto**, il **Giorno** e la **Durata**, e dica in **Che cosa ha fatto?** qual era il lavoro.
+4. Tocchi **Salva**.
+
+Senza cronometro, tocchi **Registra tempo** accanto a **Il mio tempo** e compili lo stesso modulo. Inserisca la **Durata**, per esempio «2 h» o «1:30»; **Ora di inizio (facoltativa)** conserva l'ora in cui ha cominciato. Se è nel team di un solo progetto, è già scelto.
 
 **Da sapere**
 
+- **Mentre il cronometro va.** Tocchi **Indichi progetto e lavoro** per dire che cosa misura, o lo faccia più tardi con **Completi**.
+- **Di nuovo lo stesso lavoro.** **Continui** su un tempo, o su un evento in **I miei incarichi**, avvia un nuovo cronometro per quel lavoro. Quello in corso termina in quel momento e attende come **Non ancora salvato**.
+- **Solo su questo dispositivo.** Il cronometro resta sul dispositivo su cui l'ha avviato e continua anche con l'app chiusa. **Avvia** e **Interrompi** non richiedono la connessione; **Salva** sì.
+- **Scarti** rimuove per sempre un tempo che non ha salvato.
+- **Prima di salvare.** Nessun altro vede quel tempo, e non conta.
 - **Chi può registrare.** **Tempo** è nel menu finché **Tempo dei membri** è attivo in [Funzionalità](app:/features), per chi ha il diritto **Registrare il proprio tempo sui progetti**. Il modulo offre i progetti aperti il cui team La nomina. Se dice che manca la Sua tariffa, chieda a chi segue il progetto.
 - **Che cosa rifiuta il modulo.** Un giorno che deve ancora venire, un giorno fuori dalle date del progetto e più di 24 ore in una voce. Lo dice al campo, prima di inviare qualcosa.
 - **Finché non è accettato.** In **Il mio tempo** dice **In attesa di una decisione**; **Ritira** lo restituisce a Lei. Anche un tempo rifiutato, o a cui nessuno risponde per sette giorni, torna a Lei: dice **Non conta ancora: lo corregga o lo rimuova**, con il motivo se è stato dato. Tocchi **Correggi e invia di nuovo** o **Rimuovere**: fino ad allora non conta.
