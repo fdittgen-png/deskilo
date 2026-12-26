@@ -29895,6 +29895,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemKindService => 'Eine Leistung: kein Bestand wird geführt';
 
   @override
+  String get itemPriceFree => 'Kostenlos';
+
+  @override
+  String get itemPriceNotSold => 'Nicht verkauft';
+
+  @override
   String journalBlocked(String roles) {
     return 'Diese Buchungsarten haben noch kein Konto: $roles.';
   }

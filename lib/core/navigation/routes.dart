@@ -229,6 +229,9 @@ abstract final class Routes {
   static const stock = '/stock';
   static const stockItems = '/stock/items';
   static const stockItemsAdd = '/stock/items?add=1';
+
+  /// The items that are sold for nothing: the list with its filter "Free of charge".
+  static const stockItemsFree = '/stock/items?free=1';
   static const stockGroups = '/stock/groups';
   static const stockPlaces = '/stock/places';
   static const stockPlacesAdd = '/stock/places?add=1';

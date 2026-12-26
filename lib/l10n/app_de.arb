@@ -16228,6 +16228,8 @@
   "itemGroupsTitle": "Artikelgruppen",
   "itemKindProduct": "Ein Produkt: sein Bestand wird geführt",
   "itemKindService": "Eine Leistung: kein Bestand wird geführt",
+  "itemPriceFree": "Kostenlos",
+  "itemPriceNotSold": "Nicht verkauft",
   "journalBlocked": "Diese Buchungsarten haben noch kein Konto: {roles}.",
   "journalBlockedDocuments": "Diese Belege konnten nicht gebucht werden: {documents}",
   "journalFecMissingRate": "Diese Belege lauten auf eine andere Währung als die Buchführung, und für sie ist kein Wechselkurs erfasst; der FEC wurde nicht erstellt: {documents}",

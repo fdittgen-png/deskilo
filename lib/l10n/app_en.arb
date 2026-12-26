@@ -39206,6 +39206,14 @@
   "@itemKindService": {
     "description": "#4547 under the stock switch of an item: its stock is not managed, so it is a service"
   },
+  "itemPriceFree": "Free of charge",
+  "@itemPriceFree": {
+    "description": "The price of an item that costs nothing, in a list, a choice, on its page and as a filter of the items; a document shows the amount"
+  },
+  "itemPriceNotSold": "Not sold",
+  "@itemPriceNotSold": {
+    "description": "In the place of the price of an item the business does not sell"
+  },
   "journalBlocked": "These kinds of entry have no account yet: {roles}.",
   "@journalBlocked": {
     "description": "Journal export (#2370): roles the posting engine could not resolve",

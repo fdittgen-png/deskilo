@@ -62,10 +62,13 @@ import 'stock_read_failed.dart';
 import 'stock_screen_scan.dart';
 
 class StockItemsScreen extends ConsumerWidget {
-  const StockItemsScreen({super.key, this.addFirst = false});
+  const StockItemsScreen({super.key, this.addFirst = false, this.free = false});
 
   /// #4350 -- the first-run link: the page opens with "Add an item" already asked.
   final bool addFirst;
+
+  /// Whether the page opens with the filter "Free of charge".
+  final bool free;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -78,7 +81,7 @@ class StockItemsScreen extends ConsumerWidget {
         builder: (context, id) {
           final desk = stockItemBesideList(context);
           final open = desk ? id : null;
-          final items = _Items(workspaceId: workspaceId, addFirst: addFirst, open: open, desk: desk);
+          final items = _Items(workspaceId: workspaceId, addFirst: addFirst, free: free, open: open, desk: desk);
           return ListDetailScaffold(
             id: 'stock-items',
             paneStore: ref.watch(paneWidthStoreProvider),
@@ -99,10 +102,11 @@ class StockItemsScreen extends ConsumerWidget {
 }
 
 class _Items extends ConsumerStatefulWidget {
-  const _Items({required this.workspaceId, required this.desk, this.addFirst = false, this.open});
+  const _Items({required this.workspaceId, required this.desk, this.addFirst = false, this.free = false, this.open});
 
   final String workspaceId;
   final bool addFirst;
+  final bool free;
 
   /// The grid with its toolbar (the desk), else the cards (a phone).
   final bool desk;
@@ -118,8 +122,8 @@ class _ItemsState extends ConsumerState<_Items> {
   final _search = TextEditingController();
   String? _place;
 
-  /// Whether "Without a home place" was chosen; it counts only while the filter stands ([_homeless]).
-  bool _noHome = false;
+  /// Which items were asked for; "Without a home place" counts only while it is offered ([_homeless]).
+  late StockItemsKeep _keep = widget.free ? StockItemsKeep.free : StockItemsKeep.all;
   String _query = '';
 
   /// The ticked row of the grid (its `StockRegistryRow.key`).
@@ -133,7 +137,7 @@ class _ItemsState extends ConsumerState<_Items> {
 
   /// Whether the list keeps only what has no home place: chosen, and still offered. A choice whose filter is gone, as
   /// the second place closed, would narrow the list with nothing on the page to say so.
-  bool get _homeless => _noHome && ref.read(stockSeveralPlacesProvider(widget.workspaceId));
+  bool get _homeless => _keep == StockItemsKeep.noHome && ref.read(stockSeveralPlacesProvider(widget.workspaceId));
 
   /// #4401 -- the registry under the filters chosen, read by the one stock walk: a filter changed is another walk.
   ({String workspaceId, String? placeId, bool noHome}) get _filter => (workspaceId: widget.workspaceId, placeId: _place, noHome: _homeless);
@@ -147,6 +151,13 @@ class _ItemsState extends ConsumerState<_Items> {
   void initState() {
     super.initState();
     if (widget.addFirst) WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_add()));
+  }
+
+  @override
+  void didUpdateWidget(_Items old) {
+    super.didUpdateWidget(old);
+    // the address of the filter was opened while the list was shown
+    if (widget.free && !old.free) _keep = StockItemsKeep.free;
   }
 
   /// Chooses a service to keep in stock; the list is read again when an item was made.
@@ -234,15 +245,15 @@ class _ItemsState extends ConsumerState<_Items> {
     places: places,
     separator: separator,
     place: _place,
-    noHome: _homeless,
+    keep: _homeless || _keep == StockItemsKeep.free ? _keep : StockItemsKeep.all,
     offersNoHome: severalPlaces,
     wide: widget.desk,
     onQuery: (v) => setState(() => _query = v),
     onSubmitted: _submitted,
     onPlace: (v) => _setFilter(() => _place = v),
-    onNoHome: (v) => _setFilter(() {
-      _noHome = v;
-      if (v) _place = null;
+    onKeep: (v) => _setFilter(() {
+      _keep = v;
+      if (v == StockItemsKeep.noHome) _place = null;
     }),
   );
 
@@ -251,6 +262,23 @@ class _ItemsState extends ConsumerState<_Items> {
     final rows = walk.rows.isEmpty && walk.loading ? _kept : walk.rows;
     if (!walk.loading || walk.rows.isNotEmpty) _kept = walk.rows;
     return rows;
+  }
+
+  /// Those of [rows] the search and the filter "Free of charge" keep.
+  List<StockRegistryRow> _shown(List<StockRegistryRow> rows, String separator) {
+    final prices = StockItemPrices.watch(ref);
+    return [
+      for (final r in rows)
+        if (_matches(r, separator) && (_keep != StockItemsKeep.free || prices.free(r))) r,
+    ];
+  }
+
+  /// Whether the filter "Free of charge" has more of the registry to look through, and reads the next page of it: "nothing
+  /// is free" is true only once all of it was read.
+  bool _seeks(StockWalkState<StockRegistryRow> walk) {
+    if (_keep != StockItemsKeep.free || walk.complete || walk.next == null) return false;
+    if (!walk.loading) WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _loadMore() : null);
+    return true;
   }
 
   Widget _content(BuildContext context) {
@@ -274,7 +302,8 @@ class _ItemsState extends ConsumerState<_Items> {
       );
     }
     final rows = _rows(walk);
-    final shown = [for (final r in rows) if (_matches(r, separator)) r];
+    final shown = _shown(rows, separator);
+    final seeks = shown.isEmpty && _seeks(walk);
     final selected = shown.where((r) => r.key == _selected).firstOrNull;
     final more = !walk.complete && walk.next != null
         ? TextButton(
@@ -285,7 +314,7 @@ class _ItemsState extends ConsumerState<_Items> {
         : null;
     final actionsOf = acts.offer();
     final add = mayAdd ? () => unawaited(_add()) : null;
-    final list = rows.isEmpty && walk.loading
+    final list = seeks || (rows.isEmpty && walk.loading)
         ? const LoadingView()
         : shown.isEmpty
         ? _empty(l10n, filtered: rows.isNotEmpty || _homeless || _place != null, add: add)
@@ -307,42 +336,8 @@ class _ItemsState extends ConsumerState<_Items> {
       child: Text(l10n.stockItemsIntro, style: Theme.of(context).textTheme.bodyMedium),
     );
     final print = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockLabels) ? () => _printLabels(shown, selected) : null;
-    if (!widget.desk) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          intro,
-          Padding(
-            padding: AppSpacing.mdH,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (add != null) ...[
-                  FilledButton.icon(
-                    key: const ValueKey('stock-item-add'),
-                    icon: const Icon(Icons.add),
-                    label: Text(l10n.stockItemAddButton),
-                    onPressed: add,
-                  ),
-                  const FormGap.small(),
-                ],
-                if (print != null) ...[
-                  OutlinedButton.icon(
-                    key: const ValueKey('stock-items-print-labels'),
-                    icon: const Icon(Icons.local_offer_outlined),
-                    label: Text(l10n.printLabelsAction),
-                    onPressed: print,
-                  ),
-                  const FormGap.small(),
-                ],
-                _filters(places, separator, severalPlaces: severalPlaces),
-              ],
-            ),
-          ),
-          Expanded(child: list),
-        ],
-      );
-    }
+    final filters = _filters(places, separator, severalPlaces: severalPlaces);
+    if (!widget.desk) return _phone(l10n, intro: intro, filters: filters, list: list, add: add, print: print);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -350,7 +345,7 @@ class _ItemsState extends ConsumerState<_Items> {
         Padding(
           padding: AppSpacing.mdH,
           child: StockItemsToolbar(
-            filters: _filters(places, separator, severalPlaces: severalPlaces),
+            filters: filters,
             selected: selected == null ? null : acts.nameOf(selected),
             actions: selected == null ? const [] : actionsOf(selected),
             onOpen: () => _open(selected!),
@@ -362,6 +357,51 @@ class _ItemsState extends ConsumerState<_Items> {
         const FormGap.small(),
         Expanded(child: list),
         ?more,
+      ],
+    );
+  }
+
+  /// The page on a phone: the buttons and the [filters] one under the other, then the [list].
+  Widget _phone(
+    AppLocalizations l10n, {
+    required Widget intro,
+    required Widget filters,
+    required Widget list,
+    required VoidCallback? add,
+    required VoidCallback? print,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        intro,
+        Padding(
+          padding: AppSpacing.mdH,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (add != null) ...[
+                FilledButton.icon(
+                  key: const ValueKey('stock-item-add'),
+                  icon: const Icon(Icons.add),
+                  label: Text(l10n.stockItemAddButton),
+                  onPressed: add,
+                ),
+                const FormGap.small(),
+              ],
+              if (print != null) ...[
+                OutlinedButton.icon(
+                  key: const ValueKey('stock-items-print-labels'),
+                  icon: const Icon(Icons.local_offer_outlined),
+                  label: Text(l10n.printLabelsAction),
+                  onPressed: print,
+                ),
+                const FormGap.small(),
+              ],
+              filters,
+            ],
+          ),
+        ),
+        Expanded(child: list),
       ],
     );
   }

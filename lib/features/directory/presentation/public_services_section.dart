@@ -75,7 +75,7 @@ class PublicServicesSection extends StatelessWidget {
               terms: publicServiceTerms(
                 l10n,
                 s,
-                format.moneyNamed(s.currency).formatMinor(s.priceMinor),
+                publicServicePrice(l10n, s, format.moneyNamed(s.currency).formatMinor),
               ),
               onAsk: onAsk == null ? null : () => onAsk(s),
             ),

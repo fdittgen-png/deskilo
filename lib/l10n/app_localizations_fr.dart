@@ -29916,6 +29916,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get itemKindService => 'Un service : aucun stock n\'est géré';
 
   @override
+  String get itemPriceFree => 'Gratuit';
+
+  @override
+  String get itemPriceNotSold => 'Non vendu';
+
+  @override
   String journalBlocked(String roles) {
     return 'Ces types d’écriture n’ont pas encore de compte : $roles.';
   }

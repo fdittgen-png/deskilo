@@ -21,7 +21,10 @@ GoRouter stockItemsRouter({
       path: '/stock/items',
       builder: (context, state) =>
           list ??
-          StockItemsScreen(addFirst: state.uri.queryParameters['add'] == '1'),
+          StockItemsScreen(
+            addFirst: state.uri.queryParameters['add'] == '1',
+            free: state.uri.queryParameters['free'] == '1',
+          ),
       routes: [GoRoute(path: ':itemId', pageBuilder: stockItemRoutePage)],
     ),
     GoRoute(

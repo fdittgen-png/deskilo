@@ -16228,6 +16228,8 @@
   "itemGroupsTitle": "Grupos de artículos",
   "itemKindProduct": "Un producto: se gestiona su stock",
   "itemKindService": "Un servicio: no se gestiona stock",
+  "itemPriceFree": "Gratuito",
+  "itemPriceNotSold": "No se vende",
   "journalBlocked": "Estos tipos de asiento aún no tienen cuenta: {roles}.",
   "journalBlockedDocuments": "Estos documentos no se pudieron contabilizar: {documents}",
   "journalFecMissingRate": "Estos documentos están en otra moneda que la contabilidad y no tienen un tipo de cambio registrado; el FEC no se ha generado: {documents}",

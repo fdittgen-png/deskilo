@@ -29583,6 +29583,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemKindService => 'A service: no stock is managed';
 
   @override
+  String get itemPriceFree => 'Free of charge';
+
+  @override
+  String get itemPriceNotSold => 'Not sold';
+
+  @override
   String journalBlocked(String roles) {
     return 'These kinds of entry have no account yet: $roles.';
   }

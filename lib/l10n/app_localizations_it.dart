@@ -29833,6 +29833,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get itemKindService => 'Un servizio: nessuna giacenza è gestita';
 
   @override
+  String get itemPriceFree => 'Gratuito';
+
+  @override
+  String get itemPriceNotSold => 'Non in vendita';
+
+  @override
   String journalBlocked(String roles) {
     return 'Questi tipi di scrittura non hanno ancora un conto: $roles.';
   }

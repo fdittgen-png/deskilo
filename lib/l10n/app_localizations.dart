@@ -45473,6 +45473,18 @@ abstract class AppLocalizations {
   /// **'A service: no stock is managed'**
   String get itemKindService;
 
+  /// The price of an item that costs nothing, in a list, a choice, on its page and as a filter of the items; a document shows the amount
+  ///
+  /// In en, this message translates to:
+  /// **'Free of charge'**
+  String get itemPriceFree;
+
+  /// In the place of the price of an item the business does not sell
+  ///
+  /// In en, this message translates to:
+  /// **'Not sold'**
+  String get itemPriceNotSold;
+
   /// Journal export (#2370): roles the posting engine could not resolve
   ///
   /// In en, this message translates to:

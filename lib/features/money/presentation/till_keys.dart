@@ -140,7 +140,11 @@ Widget tillKeyLabel(BuildContext context, TillKey item) {
       name,
       if (priced)
         Text(
-          item.weighed ? l10n.tillKeyPrice(amount, lineUnitName(l10n, code: item.unit)) : amount,
+          price == 0
+              ? l10n.itemPriceFree
+              : item.weighed
+              ? l10n.tillKeyPrice(amount, lineUnitName(l10n, code: item.unit))
+              : amount,
           key: ValueKey('till-key-price-${item.id}'),
           style: small,
           maxLines: 1,
