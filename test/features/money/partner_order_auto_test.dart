@@ -19,11 +19,11 @@ const _terms = CounterpartTerms(
 LinkAutoAccept? _read(Map<String, Object?> json) => LinkAutoAccept.of(JsonReader.of(json, context: 'test'));
 
 /// Two linked businesses; [refuses] makes the document of whoever accepts fail.
-FakeCounterpartRepository _shared({bool refuses = false, bool confirmed = true}) => FakeCounterpartRepository(
+FakeCounterpartRepository _shared({bool refuses = false, bool confirmed = true, bool Function()? ended}) => FakeCounterpartRepository(
   names: (id) => id,
   clock: () => DateTime.utc(2026, 12, 26),
-  me: () => 'Nora Vidal',
-  linkOf: (workspaceId, linkId) => switch ((workspaceId, linkId)) {
+  me: (_) => 'Nora Vidal',
+  linkOf: (workspaceId, linkId) => ended?.call() ?? false ? null : switch ((workspaceId, linkId)) {
     ('seller', 'customer') => (partnerId: 'buyer', side: CounterpartSide.seller, confirmed: confirmed),
     ('buyer', 'supplier') => (partnerId: 'seller', side: CounterpartSide.buyer, confirmed: confirmed),
     _ => null,
@@ -70,6 +70,14 @@ void main() {
     await refusing.setAutoAccept('seller', 'customer', on: true, requestId: 'a');
     final waits = await _send(refusing, 'buyer', 'seller', CounterpartKind.purchaseOrder);
     expect((waits.state, waits.automatic, waits.canAnswer), (CounterpartState.proposed, false, true));
+  });
+
+  test('the setting ends with its link: what comes by another link waits for a person', () async {
+    var ended = false;
+    final shared = _shared(ended: () => ended);
+    await shared.setAutoAccept('seller', 'customer', on: true, requestId: 'a');
+    ended = true;
+    expect((await _send(shared, 'buyer', 'seller', CounterpartKind.purchaseOrder)).state, CounterpartState.proposed);
   });
 
   test('it is switched on at a confirmed link of one\'s own only, and off again', () async {

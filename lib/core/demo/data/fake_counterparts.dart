@@ -57,7 +57,7 @@ class FakeCounterpartRepository implements CounterpartRepository {
   final FutureOr<OwnLink?> Function(String workspaceId, String linkId)? linkOf;
 
   /// The name of the open person, who switches a setting on in their own name.
-  final String Function()? me;
+  final FutureOr<String> Function(String workspaceId)? me;
 
   final List<_Shared> _rows = [];
 
@@ -209,7 +209,12 @@ class FakeCounterpartRepository implements CounterpartRepository {
   Future<void> _takeOver(_Shared row) async {
     final side = row.origin == CounterpartKind.purchaseOrder ? CounterpartSide.seller : CounterpartSide.buyer;
     final mine = row.businessOf(side);
-    final on = _auto.values.any((a) => a.workspaceId == mine && a.link.side == side && a.link.partnerId == row.sender);
+    var on = false;
+    for (final MapEntry(key: linkId, value: set) in _auto.entries.toList()) {
+      if (set.workspaceId != mine || set.link.side != side || set.link.partnerId != row.sender) continue;
+      // the setting ends with its link: a later link of the same two starts with it off
+      if ((await linkOf?.call(mine, linkId))?.confirmed ?? false) on = true;
+    }
     if (!on) return;
     try {
       await accept(mine, row.id, version: row.versions.last.version, requestId: '${row.id}:auto');
@@ -233,7 +238,7 @@ class FakeCounterpartRepository implements CounterpartRepository {
       return null;
     }
     if (!link.confirmed) throw _refused(DkCode.dkq22, 'no_link');
-    final setting = _auto[linkId]?.setting ?? LinkAutoAccept(since: clock(), by: me?.call() ?? '');
+    final setting = _auto[linkId]?.setting ?? LinkAutoAccept(since: clock(), by: await me?.call(workspaceId) ?? '');
     _auto[linkId] = (workspaceId: workspaceId, link: link, setting: setting);
     return setting;
   }

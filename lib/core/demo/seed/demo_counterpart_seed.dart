@@ -51,8 +51,13 @@ class _DemoCounterparts {
       nameInOrder: _nameInOrder,
       mayRead: _mayRead,
       mayAdd: _mayAdd,
+      linkOf: _linkOf,
+      me: _me,
       stands: (pair) async => await _customerOf(pair) != null && _supplierOf(pair) != null,
     );
+    // the two lists of links say what was set here
+    demoBillingPartyLinks(_fixture).autoAcceptOf = _shared.autoAcceptOf;
+    _parties.autoAcceptOf = _shared.autoAcceptOf;
     final quotes = _fixture.stores.at(DemoSpaceKey.freelancer).customerQuotes;
     final quote = quotes.view(demoFreelancerSpaceId, quotes.of(demoFreelancerSpaceId).last);
     for (final (revision, daysAgo) in [
@@ -87,6 +92,22 @@ class _DemoCounterparts {
           .where((l) => l.targetWorkspaceId == pair.buyer)
           .firstOrNull
           ?.subjectId;
+
+  /// The own link [linkId] of [workspaceId], to a customer or to a supplier; null when it has none.
+  Future<OwnLink?> _linkOf(String workspaceId, String linkId) async {
+    for (final l in await demoBillingPartyLinks(_fixture).linksOf(workspaceId)) {
+      if (l.id != linkId) continue;
+      final confirmed = l.state == BillingPartyLinkState.confirmed;
+      return (partnerId: l.targetWorkspaceId, side: CounterpartSide.seller, confirmed: confirmed);
+    }
+    final l = _parties.supplierLink(workspaceId, linkId);
+    if (l == null) return null;
+    final confirmed = l.state == BillingPartyLinkState.confirmed;
+    return (partnerId: l.targetWorkspaceId, side: CounterpartSide.buyer, confirmed: confirmed);
+  }
+
+  /// The name of the open person, who is the same in every business.
+  Future<String> _me(String workspaceId) async => (await _fixture.profiles.fetchMyProfile())?.fullName ?? '';
 
   /// The supplier by which the buyer of [pair] holds the seller; null without a confirmed link.
   String? _supplierOf(({String seller, String buyer}) pair) => _parties.supplierLinkedTo(pair.buyer, pair.seller);

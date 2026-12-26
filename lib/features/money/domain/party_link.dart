@@ -4,7 +4,6 @@
 // the host asks with the link code the business gave it, an admin of the business confirms or refuses, either side
 // ends the link. The states, the code and the refusals are those of the billing customers' links (1048, 1059).
 import 'billing_party_link.dart';
-import 'link_auto_accept.dart';
 
 export 'billing_party_link.dart'
     show
@@ -13,6 +12,7 @@ export 'billing_party_link.dart'
         BillingPartyLinkState,
         billingPartyLinkCodeOf,
         billingPartyLinkRefusalKindOf;
+export 'link_auto_accept.dart';
 
 /// What a link names on the host's side.
 enum PartyLinkKind {
@@ -76,6 +76,21 @@ class PartyLink {
     revokedAt: next == BillingPartyLinkState.revoked ? at : revokedAt,
     business: next == BillingPartyLinkState.confirmed ? business : this.business,
     hoursShared: next == BillingPartyLinkState.confirmed && hoursShared,
+  );
+
+  /// The same link with [setting] as what is taken over by itself; null is off.
+  PartyLink withAutoAccept(LinkAutoAccept? setting) => PartyLink(
+    id: id,
+    kind: kind,
+    subjectId: subjectId,
+    targetWorkspaceId: targetWorkspaceId,
+    state: state,
+    requestedAt: requestedAt,
+    decidedAt: decidedAt,
+    revokedAt: revokedAt,
+    business: business,
+    hoursShared: hoursShared,
+    autoAccept: setting,
   );
 
   PartyLink withHoursShared({required bool shared}) => PartyLink(
