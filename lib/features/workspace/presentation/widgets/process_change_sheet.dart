@@ -18,6 +18,7 @@ import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_process.dart';
 import '../../providers/workspace_providers.dart';
 import '../feature_names.dart';
+import '../feature_when_off_copy.dart';
 import '../process_names.dart';
 
 /// #1329 — the ONE preview-and-apply surface for a process intent.
@@ -271,30 +272,37 @@ class _ProcessChangeSheetState extends ConsumerState<_ProcessChangeSheet> {
           title: l10n.processSectionSwitchedOff,
           rows: [
             for (final f in plan.written)
-              if (!plan.alsoOff.contains(f)) _row(l10n, f),
+              if (!plan.alsoOff.contains(f)) _rowOff(l10n, f),
           ],
         ),
         _Section(
           keyName: 'kept',
           title: l10n.processSectionKeptWaiting,
-          rows: [for (final f in plan.heldBack) _row(l10n, f)],
+          rows: [for (final f in plan.heldBack) _rowOff(l10n, f)],
         ),
         _Section(
           keyName: 'also-off',
           title: l10n.processSectionAlsoOff,
-          rows: [for (final f in plan.alsoOff) _row(l10n, f)],
+          rows: [for (final f in plan.alsoOff) _rowOff(l10n, f)],
         ),
       ],
     ];
   }
 
+  /// The row of a [feature] that stops working with this change: it says what keeps applying all the same.
+  Widget _rowOff(AppLocalizations l10n, WorkspaceFeature feature) =>
+      _row(l10n, feature, kept: featureKeptWhileOff(l10n, feature, const {}));
+
+  /// One [feature] of the preview: why it is there ([detail]), the process it lives in when that is another one, and on a
+  /// line of its own what keeps applying once it is off ([kept]).
   Widget _row(AppLocalizations l10n, WorkspaceFeature feature,
-      {String? detail}) {
+      {String? detail, String? kept}) {
     final home = homeProcessOf(feature);
     final elsewhere = home != null && home != widget.processKey
         ? (l10n.processInProcess(processLabel(l10n, home)))
         : null;
-    final subtitle = [?detail, ?elsewhere].join(' · ');
+    final why = [?detail, ?elsewhere].join(' · ');
+    final subtitle = [if (why.isNotEmpty) why, ?kept].join('\n');
     return ListTile(
       key: ValueKey('process-change-${feature.name}'),
       dense: true,

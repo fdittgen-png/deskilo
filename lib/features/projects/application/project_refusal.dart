@@ -33,6 +33,18 @@ enum RefusedField {
   vatRate('vat_rate_id'),
   costBudget('cost_budget'),
 
+  /// How much a sale is of, in which unit, and of which item and variant of the business.
+  quantity('quantity'),
+  unit('unit'),
+  item('item'),
+  variant('variant'),
+
+  /// Whether anybody is billed for the entry.
+  billable('billable'),
+
+  /// The work chosen for an invoice.
+  entries('entries'),
+
   /// Who does the entry.
   worker('worker'),
 
@@ -73,7 +85,11 @@ ProjectRefusal? projectRefusalOf(Object error) {
     field: RefusedField.of(r.stringOrNull('field')),
     reason: r.stringOr('reason'),
     digits: r.intOrNull('digits'),
-    entries: r.intOrNull('entries'),
+    // of an invoice it is the list of the work that was refused
+    entries: switch (r.raw('entries')) {
+      final num n => n.toInt(),
+      _ => null,
+    },
   );
 }
 
@@ -100,6 +116,68 @@ JsonReader? _detailOf(Object error) {
 int? entriesOutsideProject(Object error) => switch (projectRefusalOf(error)?.entries) {
   final n? when n > 0 => n,
   _ => null,
+};
+
+/// Why work that was chosen is on no new invoice.
+enum ProjectNotReady {
+  /// Somebody put it on a draft meanwhile.
+  inReview('in_review'),
+
+  /// It is on an issued invoice.
+  invoiced('invoiced'),
+
+  /// Nobody is billed for it.
+  notBillable('not_billable'),
+
+  /// It is a supplier's work, and the person does not manage purchases.
+  supplier('supplier'),
+
+  /// The project has no such entry any more, or the server names a reason this app does not know.
+  unknown('unknown');
+
+  const ProjectNotReady(this.wire);
+
+  /// The server's name of it.
+  final String wire;
+
+  /// The reason the server calls [wire].
+  static ProjectNotReady of(String wire) => values.firstWhere((v) => v.wire == wire, orElse: () => unknown);
+}
+
+/// An entry that was refused on an invoice: its [id], [why], and the [draft] it stands on.
+typedef ProjectRefusedEntry = ({String id, ProjectNotReady why, String? draft});
+
+/// The chosen entries that are not ready, when [error] refused an invoice because of them; else none.
+List<ProjectRefusedEntry> projectEntriesNotReady(Object error) => switch (projectRefusalOf(error)) {
+  (field: RefusedField.entries, reason: 'not_ready', digits: _, entries: _) => _detailOf(error)!.objects(
+    'entries',
+    (r) => (id: r.string('id'), why: ProjectNotReady.of(r.string('state')), draft: r.stringOrNull('draft')),
+  ),
+  _ => const [],
+};
+
+/// The first days of the VAT rates the chosen work falls under, `yyyy-mm-dd`, when [error] refused an invoice because they
+/// are more than one; else none.
+List<String> projectRateDays(Object error) => switch (projectRefusalOf(error)) {
+  (field: RefusedField.entries, reason: 'mixed_rates', digits: _, entries: _) => _detailOf(error)!.strings('days'),
+  _ => const [],
+};
+
+/// The work that keeps a project open: how many entries are ready, and how many on a draft or in review.
+typedef ProjectOpenWork = ({int ready, int inReview});
+
+/// How many entries are ready and how many on a draft, when [error] refused to close a project because of them; else null.
+ProjectOpenWork? projectOpenWork(Object error) => switch (projectRefusalOf(error)) {
+  (field: RefusedField.project, reason: 'open_work', digits: _, entries: _) => switch (_detailOf(error)!) {
+    final r => (ready: r.intOrNull('ready') ?? 0, inReview: r.intOrNull('in_review') ?? 0),
+  },
+  _ => null,
+};
+
+/// Whether [error] says that the project is closed and takes no work and no invoice.
+bool projectClosed(Object error) => switch (projectRefusalOf(error)) {
+  (field: RefusedField.project, reason: 'closed', digits: _, entries: _) => true,
+  _ => false,
 };
 
 /// Whether [error] refused to take out an entry because a document was made from it: the only action it then refuses.
@@ -147,9 +225,14 @@ bool projectEventLogged(Object error) => switch (projectRefusalOf(error)) {
 /// Whether [error] says that the entry an action is about was taken out.
 bool projectEntryGone(Object error) => serverErrorCode(error) == PgCode.noDataFound;
 
-/// Whether [error] refused an act on an event because somebody was faster: what the app shows of it is not so any more.
+/// Whether [error] refused an act on an entry because somebody was faster, with the entry or by closing its project: what
+/// the app shows of it is not so any more.
 bool projectEventOvertaken(Object error) =>
-    projectEventChanged(error) || projectEventDone(error) || projectEventLogged(error) || projectEntryGone(error);
+    projectEventChanged(error) ||
+    projectEventDone(error) ||
+    projectEventLogged(error) ||
+    projectEntryGone(error) ||
+    projectClosed(error);
 
 /// Whether [error] refused who was to do an entry, because they are no active member any more.
 bool projectWorkerGone(Object error) => switch (projectRefusalOf(error)) {

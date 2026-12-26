@@ -17,9 +17,10 @@ begin
  if p.id is null then perform public.refuse('DKG11', '{"field": "project", "reason": "unknown"}'::jsonb, 'unknown project'); end if;
  with entry as (
   -- an amount is the one its line on a draft comes to: hours to six places times the price, rounded once
-  select x.*,round(q.qty*x.sell*minor)::bigint sale,round(q.qty*x.cost_net*minor)::bigint net_cost,d.issued_invoice_id
+  select x.*,s.state,round(q.qty*x.sell*minor)::bigint sale,round(q.qty*x.cost_net*minor)::bigint net_cost,case when s.state='invoiced' then d.issued_invoice_id end issued_invoice_id
    from public.project_entries x
-   cross join lateral (select case when x.kind='Time' then round(x.minutes/60.0,6) else 1 end qty) q
+   cross join lateral (select case when x.kind='Time' then round(x.minutes/60.0,6) else coalesce(x.quantity,1) end qty) q
+   left join public.project_entry_state(w,p.id) s on s.entry=x.id
    left join public.standalone_invoice_drafts d on d.workspace_id=w and d.id=x.invoice
    where x.workspace_id=w and x.project=p.id
  ), issued as materialized (
@@ -28,9 +29,9 @@ begin
      from public.invoices c where c.workspace_id=w and c.credit_of_invoice_id=i.id and c.voided_at is null having -sum(c.total_cents)>=i.total_cents) stands
    from public.invoices i where i.workspace_id=w and i.id in (select issued_invoice_id from entry)
  ), sold as (
-  select e.sale,case when e.invoice is null then case when e.day>today then 'planned' else 'ready' end
-    when i.id is null then 'in_review' when not i.stands then 'void' when i.due>0 then 'invoiced' else 'paid' end state
-   from entry e left join issued i on i.id=e.issued_invoice_id where e.kind in ('Time','Sale')
+  select e.sale,case when e.state='ready' then case when e.day>today then 'planned' else 'ready' end
+    when e.state='in_review' then 'in_review' when not i.stands then 'void' when i.due>0 then 'invoiced' else 'paid' end state
+   from entry e left join issued i on i.id=e.issued_invoice_id where e.state<>'not_billable'
  ), sales as (
   select coalesce(sum(sale) filter (where state='planned'),0) planned,coalesce(sum(sale) filter (where state='ready'),0) ready,
     coalesce(sum(sale) filter (where state='in_review'),0) in_review,coalesce(sum(sale) filter (where state='invoiced'),0) invoiced,
@@ -39,7 +40,7 @@ begin
  ), costs as (
   select coalesce(sum(net_cost),0) net,count(cost) with_vat from entry where kind in ('Time','Sale','Purchase') and day<=today
  )
- select jsonb_build_object('hours_planned',p.hours,'minutes_posted',(select coalesce(sum(minutes),0) from entry where kind='Time' and day<=today),
+ select jsonb_build_object('closed_on',p.closed_on,'hours_planned',p.hours,'minutes_posted',(select coalesce(sum(minutes),0) from entry where kind='Time' and day<=today),
    'sales_budget',round(p.budget*minor),'budget_state',case when s.done>p.budget*minor then 'over' when p.budget is not null then 'within' end,
    'sales',jsonb_build_object('planned',s.planned,'ready',s.ready,'in_review',s.in_review,'invoiced',s.invoiced,'paid',s.paid),
    'on_void_invoice',s.on_void_invoice,'unpaid',(select coalesce(sum(due),0) from issued where stands),

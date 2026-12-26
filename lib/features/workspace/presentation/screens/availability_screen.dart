@@ -115,7 +115,7 @@ class _AvailabilityPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     // #446: the working-day editor and the hours granularity are one
-    // feature-flagged unit; off = the 8:00–17:00 defaults, silently.
+    // feature-flagged unit; off, the stored hours keep applying.
     final features = ref.watch(enabledFeaturesSyncProvider);
     final workingHoursOn = features.contains(WorkspaceFeature.workingHours);
     final workHours = ref.watch(workHoursProvider).value ?? WorkHours.defaults;

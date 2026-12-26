@@ -15,8 +15,8 @@
 //  * **entry → first usable authorized screen.** Frames until the
 //    recipe's ready predicate holds, the routes actually rendered on the
 //    way (sampled per frame: a redirect that settles before a frame is
-//    drawn is not a flash anybody saw), and every separate loading
-//    episode before arrival.
+//    drawn is not a flash anybody saw), and how often one page showed
+//    that it loads before arrival: the most on any one page.
 //  * **friction**, counted by what the scripted person does: active
 //    decisions, fields typed, fields they had to type AGAIN because the
 //    app lost them, Back corrections, required confirmations beside
@@ -35,6 +35,7 @@
 //
 // Frames are pumps of 16 ms of FAKE time on a headless Dart VM. They are
 // a count of work between two boundaries, not a frame rate.
+import 'dart:math' as math;
 import 'dart:ui' show Tristate;
 
 import 'package:flutter/material.dart';
@@ -87,7 +88,17 @@ class RecipeRun {
 
   /// Frames from each entry/arrival to its ready screen.
   final arrivals = <String, int>{};
-  int loadingEpisodes = 0;
+
+  /// How often each page showed that it loads.
+  final _loadings = <String, int>{};
+
+  /// The page at [location] shows that it loads.
+  void loadingSeen(String? location) => _loadings.update(Uri.parse(location ?? '').path, (n) => n + 1, ifAbsent: () => 1);
+
+  /// The most often one page showed it. A recipe passes through several pages and each may load what it shows once; a page
+  /// that loads twice is a duplicate loading screen.
+  int get loadingEpisodes => _loadings.values.fold(0, math.max);
+
   int routeFlashes = 0;
 
   final boundaries = <String, Boundary>{};
@@ -268,7 +279,7 @@ class RecipeProbe {
       await pumpFrame();
       n++;
       final loading = _loading.evaluate().isNotEmpty && !ready();
-      if (loading && !wasLoading) run.loadingEpisodes++;
+      if (loading && !wasLoading) run.loadingSeen(location);
       wasLoading = loading;
     }
     await settle();

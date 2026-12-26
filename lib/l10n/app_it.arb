@@ -10904,6 +10904,7 @@
   "featureDetailRequires": "Richiede",
   "featureDetailTechnical": "Dettagli tecnici",
   "featureDetailUsedBy": "Usata da",
+  "featureDetailWhenOff": "Quando è disattivata",
   "featureDocuments": "Biblioteca documenti",
   "@featureDocuments": {
     "description": "Workspace document library (#500)"
@@ -11065,7 +11066,7 @@
   "@featureManagedProfileAccess": {
     "description": "#914 managed profile access: name"
   },
-  "featureManagedProfileAccessDesc": "Ogni profilo gestito indica chi può amministrarlo — per ruolo, per persone indicate, o entrambi. Disattivato: ogni proprietario e ogni admin può, come prima. L'identità è protetta in entrambi i casi, e ogni consultazione è registrata per la persona che riprenderà il profilo.",
+  "featureManagedProfileAccessDesc": "Ogni profilo gestito indica chi può amministrarlo — per ruolo, per persone indicate, o entrambi. L'identità è protetta in entrambi i casi, e ogni consultazione è registrata per la persona che riprenderà il profilo.",
   "@featureManagedProfileAccessDesc": {
     "description": "#914 managed profile access: description"
   },
@@ -11189,7 +11190,7 @@
   "@featureMultiSite": {
     "description": "#945 sites: featureMultiSite"
   },
-  "featureMultiSiteDesc": "Più indirizzi: i piani sono raggruppati per sede, ogni sede ha il proprio indirizzo e la propria registrazione, ogni socio una sede di riferimento, e i documenti indicano la sede interessata. Disattivato: un solo indirizzo per tutto lo spazio.",
+  "featureMultiSiteDesc": "Più indirizzi: i piani sono raggruppati per sede, ogni sede ha il proprio indirizzo e la propria registrazione, ogni socio una sede di riferimento, e i documenti indicano la sede interessata.",
   "@featureMultiSiteDesc": {
     "description": "#945 sites: featureMultiSiteDesc"
   },
@@ -11415,7 +11416,7 @@
   "@featureRoleManagement": {
     "description": "Feature name (#513)"
   },
-  "featureRoleManagementDesc": "La matrice centrale ruolo→permesso: il proprietario decide quale permesso spetta a quale ruolo; gli altri leggono i propri. Disattivata, valgono semplicemente i valori predefiniti.",
+  "featureRoleManagementDesc": "La matrice centrale ruolo→permesso: il proprietario decide quale permesso spetta a quale ruolo; gli altri leggono i propri.",
   "@featureRoleManagementDesc": {
     "description": "Feature description (#513)"
   },
@@ -11658,15 +11659,15 @@
   },
   "featureUseCatalogueDesc": "Veda in una sola pagina tutti gli abbonamenti, i carnet e gli usi singoli che l'azienda vende, quelli del coworking come quelli dello studio: che cos'è un uso, quanti usi, quanto restano validi e il prezzo. Ogni voce apre la pagina che la modifica, e la scheda di un membro mostra ciò che possiede. Attivato, una prenotazione oltre la quota del mese usa i carnet del membro, prima quelli che scadono prima, e un annullamento restituisce gli usi.",
   "featureUseCatalogueTitle": "Catalogo di abbonamenti e carnet",
-  "featureValidationChainDesc": "Una regola di convalida può chiedere le sue convalide una dopo l'altra, ogni passo richiesto quando il precedente è passato, e può consentire alla proprietà — mai a un admin — di convalidare il proprio atto. Disattivato: tutto è chiesto in una volta e nessuno convalida il proprio evento.",
+  "featureValidationChainDesc": "Una regola di convalida può chiedere le sue convalide una dopo l'altra, ogni passo richiesto quando il precedente è passato, e può consentire alla proprietà — mai a un admin — di convalidare il proprio atto.",
   "featureValidationChainTitle": "Convalide concatenate",
-  "featureValidationScopesDesc": "Ogni regola di convalida indica chi convalida: gli admin, persone designate di qualsiasi ruolo, o tutti i membri — e quanti. Disattivato: proprietario e admin come prima.",
+  "featureValidationScopesDesc": "Ogni regola di convalida indica chi convalida: gli admin, persone designate di qualsiasi ruolo, o tutti i membri — e quanti.",
   "featureValidationScopesTitle": "Convalidatori per ruolo o persona",
   "featureVatCounterparty": "IVA secondo il cliente",
   "@featureVatCounterparty": {
     "description": "#985 VAT versions and counterparty: featureVatCounterparty"
   },
-  "featureVatCounterpartyDesc": "Chi è l'acquirente ai fini IVA, impostato su ogni membro: IVA nazionale, inversione contabile, fuori UE o esente con il motivo stampato. Disattivato: solo la regola automatica.",
+  "featureVatCounterpartyDesc": "Chi è l'acquirente ai fini IVA, impostato su ogni membro: IVA nazionale, inversione contabile, fuori UE o esente con il motivo stampato.",
   "@featureVatCounterpartyDesc": {
     "description": "#985 VAT versions and counterparty: featureVatCounterpartyDesc"
   },
@@ -11690,7 +11691,7 @@
   "@featureVatGroups": {
     "description": "#947 VAT groups: featureVatGroups"
   },
-  "featureVatGroupsDesc": "Ogni aliquota IVA porta il gruppo fiscale di ciò che tassa — ordinaria, intermedia, ridotta, super-ridotta, zero, esente, non soggetta, cauzione rimborsabile, con accise — con la categoria e la dicitura di esenzione che il gruppo implica. Disattivato: semplici percentuali.",
+  "featureVatGroupsDesc": "Ogni aliquota IVA porta il gruppo fiscale di ciò che tassa — ordinaria, intermedia, ridotta, super-ridotta, zero, esente, non soggetta, cauzione rimborsabile, con accise — con la categoria e la dicitura di esenzione che il gruppo implica.",
   "@featureVatGroupsDesc": {
     "description": "#947 VAT groups: featureVatGroupsDesc"
   },
@@ -11706,7 +11707,7 @@
   "@featureVatRateHistory": {
     "description": "#985 VAT versions and counterparty: featureVatRateHistory"
   },
-  "featureVatRateHistoryDesc": "Un'aliquota è una famiglia di versioni datate: una modifica per legge aggiunge il nuovo valore dalla sua data, il vecchio resta su ogni prestazione precedente e nulla viene riassegnato. Disattivato: un valore per aliquota.",
+  "featureVatRateHistoryDesc": "Un'aliquota è una famiglia di versioni datate: una modifica per legge aggiunge il nuovo valore dalla sua data, il vecchio resta su ogni prestazione precedente e nulla viene riassegnato.",
   "@featureVatRateHistoryDesc": {
     "description": "#985 VAT versions and counterparty: featureVatRateHistoryDesc"
   },
@@ -11730,8 +11731,34 @@
   },
   "featureWhatsappIntegration": "Integrazione WhatsApp",
   "featureWhatsappIntegrationDesc": "I membri condividono il loro numero WhatsApp nel profilo; un tocco su un membro apre la chat; il link del gruppo nella rubrica. Nessuna integrazione WhatsApp lato server.",
+  "featureWhenOffAdminInvoicing": "Gli admin non possono più emettere fatture; il proprietario può ancora. Ciò che è salvato resta.",
+  "featureWhenOffAutoCheckInOut": "Nessun check-in o check-out avviene più da solo. Ciò che è registrato resta.",
+  "featureWhenOffBookingPolicies": "Le regole salvate per le prenotazioni passate, quelle al minuto e i check-out continuano a valere; sparisce solo la loro pagina.",
+  "featureWhenOffCaptureProtection": "Gli screenshot di una conversazione tornano possibili e nessuno ne viene avvisato.",
+  "featureWhenOffCoOwner": "Un comproprietario nominato conserva i diritti del proprietario; sparisce solo la scelta dei comproprietari.",
+  "featureWhenOffDeletionRequests": "Una richiesta già fatta attende ancora la sua decisione; sparisce solo il pulsante per le nuove richieste.",
+  "featureWhenOffManagedProfileAccess": "Chi è stato indicato per amministrare un profilo gestito resta il solo a poterlo fare; sparisce solo la sua scelta.",
+  "featureWhenOffMemberPaymentTerms": "Le condizioni di pagamento salvate per un membro continuano a stabilire quando scadono le sue fatture; spariscono solo le loro pagine.",
+  "featureWhenOffMultiSite": "Le sedi salvate restano su piani, membri e documenti; spariscono solo le loro pagine.",
+  "featureWhenOffNfcBadges": "Una tessera data a un membro lo identifica ancora a un chiosco con un lettore di tessere collegato. Spariscono solo la pagina delle tessere, la registrazione di nuove tessere e la lettura con il tablet stesso. Revochi una tessera che non deve più funzionare.",
+  "featureWhenOffNumberSequences": "I formati di numerazione salvati continuano a valere, salvo che le note di credito sono numerate con le fatture; la loro pagina sparisce.",
+  "featureWhenOffPaymentReminders": "Nessun sollecito parte più da solo; può sempre inviarne uno a mano. Ciò che è stato inviato resta.",
+  "featureWhenOffPersonalInfo": "I nomi, gli indirizzi e gli identificativi salvati dai membri continuano a essere stampati su fatture e lettere; sparisce solo la loro pagina.",
+  "featureWhenOffPlanDecor": "Le pareti e i mobili disegnati restano sulla pianta; sparisce solo lo strumento che li disegna.",
+  "featureWhenOffPublicHolidays": "Le festività acquisite restano giorni di chiusura; sparisce solo la proposta delle festività di un anno.",
+  "featureWhenOffRefuses": "Le sue pagine e i suoi pulsanti spariscono e non si può registrare nulla di nuovo. Ciò che è salvato resta.",
+  "featureWhenOffRoleManagement": "I permessi salvati per ogni ruolo continuano a decidere chi può fare cosa; sparisce solo la loro pagina.",
+  "featureWhenOffShown": "Le sue pagine e i suoi pulsanti spariscono. Ciò che è salvato resta.",
+  "featureWhenOffSupplyClassification": "Il luogo della prestazione salvato per un servizio continua a decidere dove è tassato; sparisce solo la sua scelta.",
+  "featureWhenOffValidationChain": "L'ordine delle convalide salvato e il diritto del proprietario di convalidare il proprio atto continuano a valere finché non salva di nuovo quella regola; sparisce solo la loro scelta.",
+  "featureWhenOffValidationScopes": "Le persone indicate in una regola restano quelle che convalidano finché non salva di nuovo quella regola; sparisce solo la loro scelta.",
+  "featureWhenOffVatCounterparty": "Il trattamento IVA salvato per un membro continua a valere per le sue fatture; sparisce solo la sua scelta.",
+  "featureWhenOffVatGroups": "Il gruppo IVA salvato su un'aliquota continua a decidere come si registra una vendita; sparisce solo la sua scelta.",
+  "featureWhenOffVatManagement": "Le aliquote IVA salvate continuano a valere per ogni fattura; spariscono solo le pagine delle aliquote e delle dichiarazioni.",
+  "featureWhenOffVatRateHistory": "Un nuovo valore salvato per un'aliquota vale ancora dalla sua data; sparisce solo la modifica di questi valori.",
+  "featureWhenOffWorkingHours": "L'orario salvato continua a valere per le prenotazioni; sparisce solo la sua pagina.",
   "featureWorkingHours": "Orario di lavoro",
-  "featureWorkingHoursDesc": "Configuri la giornata lavorativa e offra prenotazioni a orari esatti; disattivato valgono i valori 8:00–17:00.",
+  "featureWorkingHoursDesc": "Configuri la giornata lavorativa e offra prenotazioni a orari esatti.",
   "featureWorkspaceBrandingDesc": "Lo spazio sceglie un colore del marchio da cui l’app deriva i temi chiaro e scuro, e i colori di riempimento delle sue sale. Un colore che renderebbe l’app illeggibile viene rifiutato con la motivazione; la palette del prodotto resta quella predefinita.",
   "@featureWorkspaceBrandingDesc": {
     "description": "#1289 workspace branding: the feature switch description"
@@ -20059,6 +20086,7 @@
   "orderPaymentMethodNone": "Nessuno",
   "orderPaymentUnpaid": "Non pagata · {amount} da pagare",
   "orderPaymentVoid": "Fattura annullata",
+  "orderProjectClosed": "Questo progetto è chiuso. L'ordine lo mantiene.",
   "orderProjectLine": "Progetto: {title}",
   "orderProjectNone": "Il registro dei progetti non contiene ancora alcun progetto.",
   "orderProjectNotFor": "Per nessun progetto",
@@ -22132,17 +22160,36 @@
   "projectsAmounts": "Importi IVA esclusa",
   "projectsAssign": "Assegna",
   "projectsAssignTitle": "Chi si occupa di «{label}»?",
+  "projectsBillable": "Fatturabile",
   "projectsBudget": "Budget",
   "projectsBudgetOf": "su {budget}",
   "projectsBudgetOver": "su {budget}, oltre il budget",
   "projectsBudgetWithin": "su {budget}, entro il budget",
   "projectsChangeRefused": "La Sua modifica non è stata salvata. Controlli le date e i prezzi, poi riprovi.",
+  "projectsChoiceAll": "Tutto ciò che è pronto",
+  "projectsChoiceBill": "Sarà preparata 1 fattura di {supplier}, {amount} senza IVA",
+  "projectsChoiceBillWithVat": "Sarà preparata 1 fattura di {supplier}, {amount}. {count, plural, one{1 costo comprende l’IVA} other{{count} costi comprendono l’IVA}}.",
+  "projectsChoiceFull": "Una fattura contiene al massimo {count, plural, one{{count} riga} other{{count} righe}}. Tolga prima una spunta.",
+  "projectsChoiceInvoiced": "{count, plural, one{1 voce è già fatturata} other{{count} voci sono già fatturate}}",
+  "projectsChoiceNotReady": "{count, plural, one{1 voce non può più essere fatturata e ha perso la spunta.} other{{count} voci non possono più essere fatturate e hanno perso la spunta.}} Controlli le righe.",
+  "projectsChoiceNothing": "Spunti almeno una riga.",
+  "projectsChoiceOnDraft": "{count, plural, one{Nel frattempo qualcuno ha messo 1 voce in una bozza.} other{Nel frattempo qualcuno ha messo {count} voci in una bozza.}} Non è stato creato nulla. Controlli le righe, poi crei la bozza.",
+  "projectsChoiceOrder": "L’ordine {number} di questo progetto è già fatturato. Non fatturi due volte lo stesso lavoro.",
+  "projectsChoiceOrdersUnread": "Non è stato possibile caricare gli ordini di questo progetto. Uno di essi potrebbe essere già fatturato.",
+  "projectsChoiceRates": "Dal {day} vale un’altra aliquota IVA. Faccia due fatture: una per il lavoro prima di quel giorno, una per il lavoro da quel giorno in poi.",
+  "projectsChoiceRest": "Non su questa fattura",
+  "projectsChoiceServedLater": "Questo giorno è successivo a oggi.",
   "projectsChooseCategory": "Scelga una categoria",
   "projectsChooseCustomer": "Selezioni un cliente",
   "projectsChooseMember": "Selezioni un membro",
   "projectsChooseProject": "Selezioni un progetto",
   "projectsChooseStart": "Scegliere l’ora di inizio",
   "projectsChooseSupplier": "Selezioni un fornitore",
+  "projectsClose": "Chiudi progetto",
+  "projectsCloseBody": "Non si potrà più aggiungere alcuna voce né fatturare altro. Tutto resta leggibile, e può riaprire il progetto in qualsiasi momento.",
+  "projectsCloseTitle": "Chiudere questo progetto?",
+  "projectsClosedNow": "Questo progetto è chiuso. Non accetta nuovo lavoro né fatture finché non viene riaperto.",
+  "projectsClosedOn": "Chiuso il {day}",
   "projectsColPeriod": "Periodo",
   "projectsContactsPartial": "Alcuni nomi non sono stati caricati.",
   "projectsCostHelper": "La fattura del fornitore aggiunge l’IVA.",
@@ -22216,10 +22263,13 @@
   "projectsNoCustomer": "Nessun cliente",
   "projectsNoPlannedHours": "nessuna ora prevista",
   "projectsNobodyYet": "ancora nessuno",
+  "projectsNotBillable": "Non fatturabile",
   "projectsOfPlanned": "su {planned} previste",
   "projectsOnVoidInvoice": "{count, plural, one{1 voce è su una fattura annullata o interamente stornata} other{{count} voci sono su una fattura annullata o interamente stornata}}",
   "projectsOpenEnd": "{starts}, senza data di fine",
+  "projectsOpenWork": "{ready, plural, =0{} one{1 voce è ancora da fatturare. } other{{ready} voci sono ancora da fatturare. }}{inReview, plural, =0{} one{1 voce è su una bozza o in verifica. } other{{inReview} voci sono su una bozza o in verifica. }}Fatturi questo lavoro o lo segni come non fatturabile, poi chiuda il progetto.",
   "projectsOwnWork": "Lavoro proprio",
+  "projectsPerUnit": "Il prezzo e il costo valgono per una unità.",
   "projectsPeriod": "{starts} – {ends}",
   "projectsRate": "{label} · {rate}/h",
   "projectsRateGone": "Questa aliquota non è più in uso. Ne scelga un’altra o quella abituale.",
@@ -22240,6 +22290,7 @@
   "projectsStartOptional": "Ora di inizio (facoltativa)",
   "projectsStartRemove": "Rimuovere l’ora di inizio",
   "projectsStartsOn": "Inizia il {day}",
+  "projectsStaysOpen": "Il progetto resta aperto",
   "projectsSuppliersLoading": "Caricamento dei fornitori…",
   "projectsSupplyGeneral": "Prestazioni generali",
   "projectsSupplyProperty": "Lavori su un edificio o terreno",

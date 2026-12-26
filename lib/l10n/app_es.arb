@@ -10904,6 +10904,7 @@
   "featureDetailRequires": "Requiere",
   "featureDetailTechnical": "Detalles técnicos",
   "featureDetailUsedBy": "Usada por",
+  "featureDetailWhenOff": "Cuando está desactivada",
   "featureDocuments": "Biblioteca de documentos",
   "@featureDocuments": {
     "description": "Workspace document library (#500)"
@@ -11065,7 +11066,7 @@
   "@featureManagedProfileAccess": {
     "description": "#914 managed profile access: name"
   },
-  "featureManagedProfileAccessDesc": "Cada perfil gestionado indica quién puede administrarlo: por rol, por personas nombradas o ambos. Desactivado: todo propietario y todo admin puede, como antes. La identidad está protegida en ambos casos, y cada consulta queda registrada para la persona que reciba el perfil.",
+  "featureManagedProfileAccessDesc": "Cada perfil gestionado indica quién puede administrarlo: por rol, por personas nombradas o ambos. La identidad está protegida en ambos casos, y cada consulta queda registrada para la persona que reciba el perfil.",
   "@featureManagedProfileAccessDesc": {
     "description": "#914 managed profile access: description"
   },
@@ -11189,7 +11190,7 @@
   "@featureMultiSite": {
     "description": "#945 sites: featureMultiSite"
   },
-  "featureMultiSiteDesc": "Varias direcciones: las plantas se agrupan por sede, cada sede tiene su dirección y su registro, cada socio una sede de referencia, y los documentos nombran la sede a la que se refieren. Desactivado: una sola dirección para todo el espacio.",
+  "featureMultiSiteDesc": "Varias direcciones: las plantas se agrupan por sede, cada sede tiene su dirección y su registro, cada socio una sede de referencia, y los documentos nombran la sede a la que se refieren.",
   "@featureMultiSiteDesc": {
     "description": "#945 sites: featureMultiSiteDesc"
   },
@@ -11415,7 +11416,7 @@
   "@featureRoleManagement": {
     "description": "Feature name (#513)"
   },
-  "featureRoleManagementDesc": "La matriz central rol→permiso: el propietario decide qué permiso tiene cada rol; los demás consultan los suyos. Desactivada, simplemente aplican los valores por defecto.",
+  "featureRoleManagementDesc": "La matriz central rol→permiso: el propietario decide qué permiso tiene cada rol; los demás consultan los suyos.",
   "@featureRoleManagementDesc": {
     "description": "Feature description (#513)"
   },
@@ -11658,15 +11659,15 @@
   },
   "featureUseCatalogueDesc": "Vea en una sola página todos los abonos, bonos y usos únicos que vende la empresa, los del coworking y los del estudio: qué es un uso, cuántos usos, cuánto tiempo son válidos y el precio. Cada entrada abre la página que la edita, y la ficha de un miembro muestra lo que tiene. Activado, una reserva más allá de la parte del mes usa los bonos del miembro, primero los que caducan antes, y una anulación devuelve los usos.",
   "featureUseCatalogueTitle": "Catálogo de abonos y bonos",
-  "featureValidationChainDesc": "Una regla de validación puede pedir sus validaciones una tras otra, cada paso solicitado cuando el anterior ha pasado, y puede permitir que la propiedad —nunca un admin— valide su propio acto. Desactivado: todo se pide a la vez y nadie valida su propio evento.",
+  "featureValidationChainDesc": "Una regla de validación puede pedir sus validaciones una tras otra, cada paso solicitado cuando el anterior ha pasado, y puede permitir que la propiedad —nunca un admin— valide su propio acto.",
   "featureValidationChainTitle": "Validaciones encadenadas",
-  "featureValidationScopesDesc": "Cada regla de validación nombra quién valida: los admins, personas designadas de cualquier rol, o todos los miembros — y cuántos. Desactivado: propietario y admins como antes.",
+  "featureValidationScopesDesc": "Cada regla de validación nombra quién valida: los admins, personas designadas de cualquier rol, o todos los miembros — y cuántos.",
   "featureValidationScopesTitle": "Validadores por rol o persona",
   "featureVatCounterparty": "IVA según el cliente",
   "@featureVatCounterparty": {
     "description": "#985 VAT versions and counterparty: featureVatCounterparty"
   },
-  "featureVatCounterpartyDesc": "Quién es el comprador a efectos de IVA, fijado en cada miembro: IVA nacional, inversión del sujeto pasivo, fuera de la UE o exento con el motivo impreso. Desactivado: solo la regla automática.",
+  "featureVatCounterpartyDesc": "Quién es el comprador a efectos de IVA, fijado en cada miembro: IVA nacional, inversión del sujeto pasivo, fuera de la UE o exento con el motivo impreso.",
   "@featureVatCounterpartyDesc": {
     "description": "#985 VAT versions and counterparty: featureVatCounterpartyDesc"
   },
@@ -11690,7 +11691,7 @@
   "@featureVatGroups": {
     "description": "#947 VAT groups: featureVatGroups"
   },
-  "featureVatGroupsDesc": "Cada tipo de IVA lleva el grupo fiscal de lo que grava — general, intermedio, reducido, superreducido, cero, exento, no sujeto, envase retornable, con impuestos especiales — con la categoría y la mención de exención que el grupo implica. Desactivado: simples porcentajes.",
+  "featureVatGroupsDesc": "Cada tipo de IVA lleva el grupo fiscal de lo que grava — general, intermedio, reducido, superreducido, cero, exento, no sujeto, envase retornable, con impuestos especiales — con la categoría y la mención de exención que el grupo implica.",
   "@featureVatGroupsDesc": {
     "description": "#947 VAT groups: featureVatGroupsDesc"
   },
@@ -11706,7 +11707,7 @@
   "@featureVatRateHistory": {
     "description": "#985 VAT versions and counterparty: featureVatRateHistory"
   },
-  "featureVatRateHistoryDesc": "Un tipo es una familia de versiones fechadas: un cambio por ley añade el nuevo valor desde su fecha, el antiguo permanece en toda prestación anterior y nada se reasigna. Desactivado: un valor por tipo.",
+  "featureVatRateHistoryDesc": "Un tipo es una familia de versiones fechadas: un cambio por ley añade el nuevo valor desde su fecha, el antiguo permanece en toda prestación anterior y nada se reasigna.",
   "@featureVatRateHistoryDesc": {
     "description": "#985 VAT versions and counterparty: featureVatRateHistoryDesc"
   },
@@ -11730,8 +11731,34 @@
   },
   "featureWhatsappIntegration": "Integración con WhatsApp",
   "featureWhatsappIntegrationDesc": "Los miembros comparten su número de WhatsApp en su perfil; un toque en un miembro abre el chat; el enlace del grupo en el directorio. Sin integración de WhatsApp en el servidor.",
+  "featureWhenOffAdminInvoicing": "Los admins ya no pueden emitir facturas; el propietario sigue pudiendo. Lo guardado se conserva.",
+  "featureWhenOffAutoCheckInOut": "Ya no se registra ninguna entrada ni salida por sí sola. Lo registrado se conserva.",
+  "featureWhenOffBookingPolicies": "Las reglas guardadas para reservas pasadas, reservas por minutos y salidas se siguen aplicando; solo desaparece su página.",
+  "featureWhenOffCaptureProtection": "Vuelven a ser posibles las capturas de pantalla de una conversación, y nadie recibe aviso.",
+  "featureWhenOffCoOwner": "Un copropietario nombrado conserva los derechos del propietario; solo desaparece la elección de copropietarios.",
+  "featureWhenOffDeletionRequests": "Una solicitud ya hecha sigue esperando su decisión; solo desaparece el botón para solicitudes nuevas.",
+  "featureWhenOffManagedProfileAccess": "Las personas que nombró para administrar un perfil gestionado siguen siendo las únicas que pueden; solo desaparece su elección.",
+  "featureWhenOffMemberPaymentTerms": "Las condiciones de pago guardadas para un miembro siguen fijando cuándo vencen sus facturas; solo desaparecen sus páginas.",
+  "featureWhenOffMultiSite": "Las sedes guardadas permanecen en plantas, miembros y documentos; solo desaparecen sus páginas.",
+  "featureWhenOffNfcBadges": "Una tarjeta que entregó a un miembro lo sigue identificando en un quiosco con un lector de tarjetas conectado. Solo desaparecen la página de las tarjetas, el registro de tarjetas nuevas y la lectura con la propia tableta. Revoque una tarjeta que ya no deba funcionar.",
+  "featureWhenOffNumberSequences": "Los formatos de número guardados se siguen aplicando, salvo que las facturas rectificativas se numeran con las facturas; su página desaparece.",
+  "featureWhenOffPaymentReminders": "Ya no sale ningún recordatorio por sí solo; puede seguir enviando uno a mano. Lo enviado se conserva.",
+  "featureWhenOffPersonalInfo": "Los nombres, direcciones e identificadores que guardaron los miembros se siguen imprimiendo en facturas y cartas; solo desaparece su página.",
+  "featureWhenOffPlanDecor": "Las paredes y los muebles dibujados permanecen en el plano; solo desaparece la herramienta de dibujo.",
+  "featureWhenOffPublicHolidays": "Los festivos adoptados siguen siendo días de cierre; solo desaparece la propuesta de festivos de un año.",
+  "featureWhenOffRefuses": "Sus páginas y botones desaparecen, y no se puede registrar nada nuevo. Lo guardado se conserva.",
+  "featureWhenOffRoleManagement": "Los permisos guardados para cada rol siguen decidiendo quién puede hacer qué; solo desaparece su página.",
+  "featureWhenOffShown": "Sus páginas y botones desaparecen. Lo guardado se conserva.",
+  "featureWhenOffSupplyClassification": "El lugar de prestación guardado en un servicio sigue decidiendo dónde tributa; solo desaparece su elección.",
+  "featureWhenOffValidationChain": "El orden de validaciones guardado y el derecho del propietario a validar su propio acto se siguen aplicando hasta que vuelva a guardar esa regla; solo desaparece su elección.",
+  "featureWhenOffValidationScopes": "Las personas nombradas en una regla siguen siendo quienes validan hasta que vuelva a guardar esa regla; solo desaparece su elección.",
+  "featureWhenOffVatCounterparty": "El tratamiento de IVA guardado para un miembro se sigue aplicando a sus facturas; solo desaparece su elección.",
+  "featureWhenOffVatGroups": "El grupo de IVA guardado en un tipo sigue decidiendo cómo se contabiliza una venta; solo desaparece su elección.",
+  "featureWhenOffVatManagement": "Los tipos de IVA guardados se siguen aplicando a cada factura; solo desaparecen las páginas de tipos y declaraciones.",
+  "featureWhenOffVatRateHistory": "Un valor nuevo guardado para un tipo se sigue aplicando desde su fecha; solo desaparece la edición de estos valores.",
+  "featureWhenOffWorkingHours": "El horario guardado se sigue aplicando a las reservas; solo desaparece su página.",
   "featureWorkingHours": "Horario laboral",
-  "featureWorkingHoursDesc": "Configura la jornada laboral y ofrece reservas por horas exactas; desactivado se aplican los valores 8:00–17:00.",
+  "featureWorkingHoursDesc": "Configura la jornada laboral y ofrece reservas por horas exactas.",
   "featureWorkspaceBrandingDesc": "El espacio elige un color de marca del que la aplicación deriva sus temas claro y oscuro, y los colores de relleno de sus salas. Un color que haría ilegible la aplicación se rechaza con el motivo; la paleta del producto sigue siendo la predeterminada.",
   "@featureWorkspaceBrandingDesc": {
     "description": "#1289 workspace branding: the feature switch description"
@@ -20059,6 +20086,7 @@
   "orderPaymentMethodNone": "Ninguna",
   "orderPaymentUnpaid": "Sin pagar · {amount} pendiente",
   "orderPaymentVoid": "Factura anulada",
+  "orderProjectClosed": "Este proyecto está cerrado. El pedido lo conserva.",
   "orderProjectLine": "Proyecto: {title}",
   "orderProjectNone": "El libro de proyectos aún no tiene ningún proyecto.",
   "orderProjectNotFor": "Para ningún proyecto",
@@ -22132,17 +22160,36 @@
   "projectsAmounts": "Importes sin IVA",
   "projectsAssign": "Asignar",
   "projectsAssignTitle": "¿Quién hace «{label}»?",
+  "projectsBillable": "Facturable",
   "projectsBudget": "Presupuesto",
   "projectsBudgetOf": "de {budget}",
   "projectsBudgetOver": "de {budget}, por encima del presupuesto",
   "projectsBudgetWithin": "de {budget}, dentro del presupuesto",
   "projectsChangeRefused": "Su cambio no se ha guardado. Compruebe las fechas y los precios e inténtelo de nuevo.",
+  "projectsChoiceAll": "Todo lo que está listo",
+  "projectsChoiceBill": "Se preparará 1 factura de {supplier}, {amount} sin IVA",
+  "projectsChoiceBillWithVat": "Se preparará 1 factura de {supplier}, {amount}. {count, plural, one{1 coste incluye IVA} other{{count} costes incluyen IVA}}.",
+  "projectsChoiceFull": "Una factura tiene como máximo {count, plural, one{{count} línea} other{{count} líneas}}. Quite primero una marca.",
+  "projectsChoiceInvoiced": "{count, plural, one{1 entrada ya está facturada} other{{count} entradas ya están facturadas}}",
+  "projectsChoiceNotReady": "{count, plural, one{1 entrada ya no se puede facturar y ha perdido su marca.} other{{count} entradas ya no se pueden facturar y han perdido su marca.}} Compruebe las líneas.",
+  "projectsChoiceNothing": "Marque al menos una línea.",
+  "projectsChoiceOnDraft": "{count, plural, one{Mientras tanto, alguien ha puesto 1 entrada en un borrador.} other{Mientras tanto, alguien ha puesto {count} entradas en un borrador.}} No se ha creado nada. Compruebe las líneas y cree después el borrador.",
+  "projectsChoiceOrder": "El pedido {number} de este proyecto ya está facturado. No facture dos veces el mismo trabajo.",
+  "projectsChoiceOrdersUnread": "No se han podido cargar los pedidos de este proyecto. Alguno puede estar ya facturado.",
+  "projectsChoiceRates": "A partir del {day} se aplica otro tipo de IVA. Haga dos facturas: una para el trabajo anterior a ese día y otra para el trabajo desde ese día.",
+  "projectsChoiceRest": "No en esta factura",
+  "projectsChoiceServedLater": "Este día es posterior a hoy.",
   "projectsChooseCategory": "Elija una categoría",
   "projectsChooseCustomer": "Seleccione un cliente",
   "projectsChooseMember": "Seleccione un miembro",
   "projectsChooseProject": "Seleccione un proyecto",
   "projectsChooseStart": "Elegir hora de inicio",
   "projectsChooseSupplier": "Seleccione un proveedor",
+  "projectsClose": "Cerrar proyecto",
+  "projectsCloseBody": "Ya no se podrá añadir ninguna entrada ni facturar nada más. Todo sigue siendo legible, y puede volver a abrir el proyecto en cualquier momento.",
+  "projectsCloseTitle": "¿Cerrar este proyecto?",
+  "projectsClosedNow": "Este proyecto está cerrado. No admite trabajo nuevo ni facturas hasta que se vuelva a abrir.",
+  "projectsClosedOn": "Cerrado el {day}",
   "projectsColPeriod": "Periodo",
   "projectsContactsPartial": "Algunos nombres no se pudieron cargar.",
   "projectsCostHelper": "La factura del proveedor añade el IVA.",
@@ -22216,10 +22263,13 @@
   "projectsNoCustomer": "Sin cliente",
   "projectsNoPlannedHours": "sin horas previstas",
   "projectsNobodyYet": "nadie todavía",
+  "projectsNotBillable": "No facturable",
   "projectsOfPlanned": "de {planned} previstas",
   "projectsOnVoidInvoice": "{count, plural, one{1 entrada está en una factura anulada o abonada por completo} other{{count} entradas están en una factura anulada o abonada por completo}}",
   "projectsOpenEnd": "{starts}, sin fecha de fin",
+  "projectsOpenWork": "{ready, plural, =0{} one{1 entrada está aún por facturar. } other{{ready} entradas están aún por facturar. }}{inReview, plural, =0{} one{1 entrada está en un borrador o en revisión. } other{{inReview} entradas están en un borrador o en revisión. }}Facture este trabajo o márquelo como no facturable y después cierre el proyecto.",
   "projectsOwnWork": "Trabajo propio",
+  "projectsPerUnit": "El precio y el coste son por una unidad.",
   "projectsPeriod": "{starts} – {ends}",
   "projectsRate": "{label} · {rate}/h",
   "projectsRateGone": "Este tipo ya no se usa. Elija otro o el tipo habitual.",
@@ -22240,6 +22290,7 @@
   "projectsStartOptional": "Hora de inicio (opcional)",
   "projectsStartRemove": "Quitar la hora de inicio",
   "projectsStartsOn": "Empieza el {day}",
+  "projectsStaysOpen": "El proyecto sigue abierto",
   "projectsSuppliersLoading": "Cargando proveedores…",
   "projectsSupplyGeneral": "Servicios generales",
   "projectsSupplyProperty": "Trabajos en un edificio o terreno",
