@@ -167,11 +167,15 @@ class ProjectEditorState {
   /// [amount] as its field holds it; empty for none.
   static String _amountInput(ExactDecimal? amount) => amount == null ? '' : projectAmountText(amount);
 
+  /// The projects and the work the form suggests from: those of the page it was opened on, and once a project is picked on a
+  /// page without one, that project's work.
+  late ProjectBook book = request.scope.book;
+
   /// Whether the server keeps who leads a project, its kind of service, its VAT rate and its cost budget.
-  bool get keepsFacts => request.scope.book.keepsFacts;
+  bool get keepsFacts => book.keepsFacts;
 
   /// Whether the server says who does what: the form then asks it, and an event may have no hour.
-  bool get knowsTeam => request.scope.book.knowsTeam;
+  bool get knowsTeam => book.knowsTeam;
 
   /// Whether the project holds another kind of service or VAT rate than the usual one.
   bool get taxedApart => supply != ProjectSupply.general || vatRateId != null;
@@ -247,12 +251,12 @@ class ProjectEditorState {
     supplier = id;
     final cost = fields[ProjectField.cost];
     if (kind != ProjectKind.time || cost.text != _suggestedCost) return;
-    final last = id == null ? null : request.scope.book.lastHourlyCost(id, project: project);
+    final last = id == null ? null : book.lastHourlyCost(id, project: project);
     cost.text = _suggestedCost = last == null ? '' : projectAmountText(last);
   }
 
   /// Whether a sale is asked how much it is of: a server that says how far the work is also keeps that.
-  bool get counted => kind == ProjectKind.sale && request.scope.book.knowsStates;
+  bool get counted => kind == ProjectKind.sale && book.knowsStates;
 
   /// Whether the price in the field is the person's own.
   bool get priceIsTyped => switch (fields.text(ProjectField.sell)) {

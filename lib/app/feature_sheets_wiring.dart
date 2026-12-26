@@ -54,7 +54,7 @@ import '../features/money/providers/standalone_invoice_providers.dart' show invo
 import '../features/money/providers/supplier_item_terms_provider.dart';
 import '../features/plan/providers/floor_plan_providers.dart' show levelsProvider;
 import '../features/profile/providers/profile_providers.dart' show retentionPoliciesProvider;
-import '../features/projects/providers/project_providers.dart' show projectBookProvider;
+import '../features/projects/providers/project_providers.dart' show projectListProvider;
 import '../features/stock/application/save_agreed_article.dart';
 import '../features/stock/domain/group_unit_defaults.dart';
 import '../features/stock/domain/stock_config.dart' show ItemUnitsChange, OwnUnit, StockItemConfig, StockUnitDraft, UnitChange, stockAddressJoint;
@@ -270,12 +270,12 @@ final List<Override> featureSheetsFromApp = [
       return true;
     };
   }),
-  // The projects a project order may name: the project book's (money never imports the projects).
+  // The projects a project order may name: the project list's (money never imports the projects).
   orderProjectChoicesProvider.overrideWith((ref, workspaceId) async {
     // a failure is handed on at once: the book's own next tries would hold its future back
-    final read = ref.watch(projectBookProvider(workspaceId));
+    final read = ref.watch(projectListProvider(workspaceId));
     if (read.error case final error?) Error.throwWithStackTrace(error, read.stackTrace ?? StackTrace.empty);
-    final book = await ref.watch(projectBookProvider(workspaceId).future);
+    final book = await ref.watch(projectListProvider(workspaceId).future);
     return [
       for (final p in book.projects)
         OrderProjectChoice(
@@ -289,7 +289,7 @@ final List<Override> featureSheetsFromApp = [
     ];
   }),
   orderServerSchemaProvider.overrideWith((ref) => ref.watch(currentWorkspaceSchemaProvider)),
-  orderProjectsReadAgainProvider.overrideWith((ref) => (workspaceId) => ref.invalidate(projectBookProvider(workspaceId))),
+  orderProjectsReadAgainProvider.overrideWith((ref) => (workspaceId) => ref.invalidate(projectListProvider(workspaceId))),
   // #4479 — the VAT rates an item is under, its own or its group's (money never imports the stock).
   itemRatesInForceProvider.overrideWith((ref, workspaceId) async {
     if (!ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockItemGroups)) return const {};

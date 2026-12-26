@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The projects of a workspace through `project_work_v1`: the book read, the
-// editor's records filed, an entry billed, removed or its sales draft opened.
+// The projects of a workspace through `project_work_v1`: the book read in
+// parts, the editor's records filed, an entry billed, removed or its sales draft opened.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactDecimal, JsonReader;
 
 import '../../../core/data/enum_wire.dart';
@@ -15,6 +15,9 @@ import '../domain/project_overview.dart';
 import 'project_command.dart';
 
 const _context = 'project_work_v1';
+
+/// How often a project's entries are read when they change while they are read.
+const _reads = 3;
 
 /// Reads and changes the projects of one workspace through [_run].
 class ProjectRepository {
@@ -31,18 +34,48 @@ class ProjectRepository {
     delays: const [Duration(milliseconds: 1)],
   );
 
-  /// Every project and every entry the person may see.
-  Future<ProjectBook> book(String workspace) async {
-    final r = JsonReader.of(
-      await _run(workspace, 'list', {'states': true}),
-      context: _context,
-    );
-    final entries = r.objects('entries', (e) => (review: _reviewOf(e), entry: _entry(e)));
-    return ProjectBook(
-      projects: r.objects('projects', _project),
-      entries: [for (final e in entries) if (e.review == null) e.entry],
-      waiting: [for (final e in entries) if (e.review case final returned?) (entry: e.entry, returned: returned)],
-    );
+  /// The projects of the workspace, without their entries.
+  Future<ProjectBook> projects(String workspace) async {
+    final r = JsonReader.of(await _run(workspace, 'projects', const {}), context: _context);
+    return ProjectBook(projects: r.objects('projects', _project));
+  }
+
+  /// The entries of [project], those that wait for a decision apart, and what suppliers asked last.
+  Future<ProjectBook> work(String workspace, String project) => _whole(workspace, 'entries', {'project': project});
+
+  /// The entries of all projects with an hour from [from] on and before [to].
+  Future<ProjectBook> dated(String workspace, DateTime from, DateTime to) =>
+      _whole(workspace, 'dated', {'from': from.toUtc().toIso8601String(), 'to': to.toUtc().toIso8601String()});
+
+  /// All entries the question [op] with [data] has: the server answers them in parts, and says with each how many there are.
+  /// An entry that moved while the parts were read stands once, as it was told last. When the number says that one is
+  /// missing, everything is read again; the last of [_reads] stands as it is.
+  Future<ProjectBook> _whole(String workspace, String op, ProjectRow data) async {
+    for (var read = 1; ; read++) {
+      final told = <String, ({bool? review, ProjectEntry entry})>{};
+      var costs = const <String, ExactDecimal>{};
+      ProjectRow? after;
+      int? total;
+      do {
+        final r = JsonReader.of(await _run(workspace, op, {...data, 'after': ?after}), context: _context);
+        for (final e in r.objects('entries', (e) => (review: _reviewOf(e), entry: _entry(e)))) {
+          told
+            ..remove(e.entry.id)
+            ..[e.entry.id] = e;
+        }
+        if (r.objectOrNull('last_costs') case final asked?) {
+          costs = {for (final supplier in asked.json.keys) supplier: ?_amount(asked, supplier)};
+        }
+        after = r.objectOrNull('next')?.json;
+        total = r.intOrNull('total');
+      } while (after != null);
+      if (total != null && total != told.length && read < _reads) continue;
+      return ProjectBook(
+        entries: [for (final e in told.values) if (e.review == null) e.entry],
+        waiting: [for (final e in told.values) if (e.review case final returned?) (entry: e.entry, returned: returned)],
+        lastCosts: costs,
+      );
+    }
   }
 
   /// Where [project] stands: its hours, its sales by how far they are, what is unpaid, and its costs for who may see them.
