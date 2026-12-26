@@ -114,8 +114,8 @@ class DemoInvoiceCommands implements InvoiceCommands {
       number: demoDrawNumber(_m, demoInvoiceJournal(_m, credit: total < 0)),
       issuedAt: _m.clock(),
       dueOn: demoDueOn(_m.clock()), // #4051 frozen at issue, as invoice_maturity_freeze does
-      period: period,
-      title: period,
+      legalSnapshot: _m.standaloneInvoiceCommands.frozenFacts(workspaceId, memberId),
+      period: period, title: period,
       lines: lines,
       totalCents: total,
       currency: currency,

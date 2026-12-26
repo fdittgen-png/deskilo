@@ -232,6 +232,7 @@ class FakeGuestPassRepository implements GuestPassRepository {
           workspaceAddress: '',
           issuerName: '',
           signature: 'g' * 64,
+          legalSnapshot: money.standaloneInvoiceCommands.frozenFacts(workspaceId, memberId),
         ),
       );
       if (draft.paid) {

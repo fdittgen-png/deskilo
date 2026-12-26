@@ -1946,6 +1946,7 @@ const Set<String> uiKeys = {
   'demo-seat-s1',
   'demo-seat-s2',
   'demo-second-person-refund',
+  'demo-seed-',
   'demo-seed-delivery-1',
   'demo-seed-delivery-invoice',
   'demo-seed-goods-credit',

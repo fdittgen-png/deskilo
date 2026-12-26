@@ -42,9 +42,11 @@ class DemoStandaloneIssue {
     if (d.invoiceId != null) throw _b.refused('draft_closed');
     // #4715: wait only for a named profile (`goods` is shared)
     final named = d.draft.terms?.profileId;
-    final frozen = named == null
+    final terms = named == null ? null : await demoNamedTermsOf(_b.business, workspaceId, named, _b.namedTerms);
+    // an invoice of the seed was issued before the visit, and keeps the paper it had
+    final frozen = terms == null && requestId.startsWith(demoSeedRequest)
         ? null
-        : await demoFrozenTerms(_b.business, workspaceId, named, _b.namedTerms, today: _b.today);
+        : _b.frozenFacts(workspaceId, d.draft.subjectMemberId, terms: terms);
     final built = _b.build(workspaceId, draftId);
     if (built.missing.isNotEmpty) throw _b.refused(built.missing.join(','));
     final p = built.preview!;
