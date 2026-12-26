@@ -13,6 +13,7 @@ declare
   v_order public.purchase_orders;
 begin
   perform public.purchase_order_actor(p_workspace_id);
+  perform public.interworkspace_hold(p_workspace_id, null, p_order_id);
   if p_request_id is null then raise exception 'a request id is required' using errcode = '22023'; end if;
   if v_reason = '' or char_length(v_reason) > 300 then
     raise exception 'a cancelled order says why' using errcode = '22023';

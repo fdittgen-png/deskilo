@@ -66,7 +66,8 @@ begin
   end if;
   update public.interworkspace_orders set state = 'linked', answered_by = v_got.me, answered_at = now(), answered_request_id = p_request_id,
     sales_order_id = case v_kind when 'sales_order' then v_made else sales_order_id end,
-    purchase_order_id = case v_kind when 'purchase_order' then v_made else purchase_order_id end
+    purchase_order_id = case v_kind when 'purchase_order' then v_made else purchase_order_id end,
+    line_matches = public.interworkspace_match_places(v_row.payload, case v_kind when 'purchase_order' then v_made else v_row.purchase_order_id end)
    where id = v_row.id;
   return jsonb_build_object('id', v_row.id, 'state', 'linked', 'version', v_row.version, 'kind', v_kind, 'document_id', v_made);
 end;

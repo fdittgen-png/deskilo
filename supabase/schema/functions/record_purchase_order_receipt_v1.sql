@@ -15,7 +15,6 @@ declare
   e jsonb;
   v_line public.purchase_order_lines;
   v_qty numeric;
-  v_complete boolean;
   v_rejected numeric;
   v_reason text;
 begin
@@ -90,10 +89,8 @@ begin
        set received_quantity = received_quantity + v_qty, rejected_quantity = rejected_quantity + v_rejected
      where id = v_line.id;
   end loop;
-  select bool_and(l.received_quantity + l.rejected_quantity >= l.quantity) into v_complete
-    from public.purchase_order_lines l where l.order_id = v_order.id;
   update public.purchase_orders
-     set state = case when v_complete then 'received' else 'partly_received' end,
+     set state = public.purchase_order_arrival_state(v_order.id),
          revision = revision + 1
    where id = v_order.id;
   return public.purchase_request_end(p_workspace_id, p_request_id, 'order_receipt', v_digest,
