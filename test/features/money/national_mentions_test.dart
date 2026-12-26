@@ -8,6 +8,7 @@ import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/report_data.dart';
 import 'package:deskilo/features/money/domain/vat_catalogue.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart' show OperationCategory;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/national_mentions.dart';
@@ -19,13 +20,14 @@ List<String> _mentions(
   int untaxed = 0,
   bool correction = false,
   String rectifies = '',
+  OperationCategory category = OperationCategory.unknown,
 }) => nationalInvoiceMentions(
   sellerCountry: country,
   regime: regime,
   currency: currency,
   untaxedCents: untaxed,
   correction: correction,
-  rectifies: rectifies, reference: ActiveTaxReference.current,
+  rectifies: rectifies, category: category, reference: ActiveTaxReference.current,
 );
 
 void main() {
@@ -46,9 +48,15 @@ void main() {
 
   test('France: a VAT-registered seller states the category of the '
       'operation; an association outside the scope does not', () {
-    expect(_mentions('FR').single, contains('prestation de services'));
-    expect(_mentions('FR', regime: VatRegime.notSubject), isEmpty);
-    expect(_mentions('DE'), isEmpty);
+    expect(_mentions('FR', category: OperationCategory.services).single, "Catégorie de l'opération : prestation de services.");
+    expect(_mentions('FR', category: OperationCategory.goods).single, "Catégorie de l'opération : livraison de biens.");
+    expect(_mentions('FR', category: OperationCategory.both).single,
+        "Catégorie de l'opération : livraison de biens et prestation de services.");
+    expect(_mentions('FR'), isEmpty);
+    for (final category in OperationCategory.values) {
+      expect(_mentions('FR', regime: VatRegime.notSubject, category: category), isEmpty);
+      expect(_mentions('DE', category: category), isEmpty);
+    }
   });
 
   test('the EX number of the EU small-enterprise scheme', () {
