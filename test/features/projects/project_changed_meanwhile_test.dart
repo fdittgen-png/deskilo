@@ -73,8 +73,8 @@ Future<void> _press(WidgetTester tester) => _tap(tester, 'project-editor-save');
 /// The names of the calls so far, in their order.
 List<String> _ops(FakeProjectDoor door) => [
   for (final (op, _) in door.calls)
-    // the figures of the page behind the form are a read of their own
-    if (op != 'overview') op,
+    // the figures and the documents of the page behind the form are reads of their own
+    if (op != 'overview' && op != 'documents') op,
 ];
 
 /// The revisions the saves so far named.

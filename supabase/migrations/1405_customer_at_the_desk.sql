@@ -130,7 +130,7 @@ begin
       v_def := pg_temp.replace_all(v_def, $o$m.status = 'active'$o$, 'public.session_bookable(p_workspace_id, m.id)', v.gates);
     end if;
     if v_def is null then
-      raise exception '1406: the name or the status is not found as often as expected in %', v.fn using errcode = 'P0001';
+      raise exception '1405: the name or the status is not found as often as expected in %', v.fn using errcode = 'P0001';
     end if;
     execute v_def;
   end loop;
@@ -148,7 +148,7 @@ begin
     $n$and ((v_all and (m.status <> 'customer' or public.session_books_for_anyone(p_workspace_id)))
                     or public.session_client_is_mine(p_workspace_id, m.id))$n$, 1);
   if v_def is null then
-    raise exception '1406: the reach of session_clients_core is not found exactly once' using errcode = 'P0001';
+    raise exception '1405: the reach of session_clients_core is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -165,7 +165,7 @@ begin
   v_def := pg_temp.replace_all(pg_get_functiondef('public.session_rule_setting(uuid, text)'::regprocedure),
     $o$'sessions.guest_purchases'])$o$, $n$'sessions.guest_purchases', 'sessions.join_mode'])$n$, 1);
   if v_def is null then
-    raise exception '1406: the list of session_rule_setting is not found exactly once' using errcode = 'P0001';
+    raise exception '1405: the list of session_rule_setting is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -184,4 +184,4 @@ revoke execute on function public.session_join_mode(public.sessions) from public
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1406);
+select public.set_deskilo_schema_version(1405);

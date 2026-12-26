@@ -19,7 +19,6 @@ import '../../features/money/providers/room_rental_providers.dart';
 import '../../features/money/providers/sales_contribution_providers.dart';
 import '../../features/money/providers/service_fulfilment_providers.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
-import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/providers/customer_kpi_providers.dart';
 import '../../features/workspace/providers/item_kpi_providers.dart';
 import '../../features/workspace/providers/kpi_providers.dart';
@@ -60,6 +59,7 @@ import 'demo_space_routing.dart' show kDemoInstallationId;
 import 'routing/demo_routing_features.dart'
     show
         InMemoryCustomerContacts,
+        WorkspacePermission,
         billingAccessRepositoryProvider,
         billingCustomerRepositoryProvider,
         billingPartyLinkRepositoryProvider,

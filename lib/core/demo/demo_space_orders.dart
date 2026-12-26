@@ -4,7 +4,8 @@
 // read and kept for the session. Atelier du Marché (the reference space) took a
 // telephone order from Atelier Lumi on Monday, confirmed as ORD-2026-0001, and
 // holds two drafts, one with the freight its goods bear and one for Hanna
-// Weiss; every other space starts with none. The orders are synthetic and belong to the Demo alone.
+// Weiss; Kessler Conseil took the order of its project; every other space starts with none. The orders are synthetic and
+// belong to the Demo alone.
 // #4623 SO2 -- each space's orders and quotes know each other: an order is made
 // from an accepted quote, and the quote names its order. Atelier Lumi's quote
 // for twenty aprons, accepted last week, became the order confirmed that day.
@@ -28,6 +29,7 @@ import 'demo_fixture.dart';
 import 'demo_names.dart';
 import 'demo_spaces.dart';
 import 'seed/demo_customer_quote_seed.dart' show demoQuoteWithOrder;
+import 'seed/demo_freelancer_seed.dart' show seedFreelancerOrder;
 
 final _made = Expando<Map<DemoSpaceKey, FakeCustomerOrderRepository>>('demo sales orders');
 
@@ -73,6 +75,7 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
       );
       quotes.handover = handover;
       orders.handoverOfQuote = quotes.handoverOf;
+      if (key == DemoSpaceKey.freelancer) seedFreelancerOrder(orders, now);
       if (key != DemoSpaceKey.home) return orders..handover = handover;
       final today = DateTime(now.year, now.month, now.day);
       // Monday of this week: the day the telephone order came in.
