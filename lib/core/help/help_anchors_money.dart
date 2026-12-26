@@ -60,6 +60,7 @@ abstract final class MoneyHelpAnchor {
 
   /// The codes customers give the articles: where they are kept, what finds them and which papers name them.
   static const moneyCustomerCodes = 'user.money.customer-codes';
+
   /// The card of a quote or an order that goes to a linked business, and what linked businesses sent.
   static const moneyOrdersLinked = 'user.money.orders.linked';
   static const moneyOrdersReceived = 'user.money.orders.received';
