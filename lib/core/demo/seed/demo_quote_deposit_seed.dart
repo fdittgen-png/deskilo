@@ -40,7 +40,7 @@ FakeCustomerQuoteRepository seedDepositQuote(
       validUntil: addCalendarDays(today, 20),
     )
     ..seedAccepted(workspaceId, index, decidedOn: addCalendarDays(today, -2))
-    ..onFirstRead = () async {
+    ..onFirstRead = () => quotes.deposits.beforeTheVisit(() async {
       final quoteId = quotes.of(workspaceId).elementAt(index).id;
       final prepared = await quotes.deposits.prepare(
         workspaceId,
@@ -59,6 +59,6 @@ FakeCustomerQuoteRepository seedDepositQuote(
         paymentLedgerId: money.seedPayment(_customer, prepared.acceptedTotalCents),
         resolution: MatchResolution.exact,
       );
-    };
+    });
   return quotes;
 }

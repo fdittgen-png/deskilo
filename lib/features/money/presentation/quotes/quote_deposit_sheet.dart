@@ -14,6 +14,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/realtime/saved_to.dart';
+import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_more_menu.dart';
@@ -113,7 +114,9 @@ Future<bool> showAskDeposit(
       refusalText: (l10n, cause) => switch (cause) {
         final QuoteDepositRefusal refusal => _depositRefusalText(l10n, refusal, format),
         final QuoteRefusal refusal => quoteRefusalText(l10n, refusal, format: format),
-        _ => null,
+        // standalone invoices were switched off meanwhile, here or on another device
+        final cause? => functionOffText(l10n, cause),
+        null => null,
       },
       settled: (ref) => unawaited(savedTo(ref, const ['customer_quote_deposits', 'customer_quotes', 'customer_orders', 'invoices'])),
     ),

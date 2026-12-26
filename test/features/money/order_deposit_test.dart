@@ -15,6 +15,7 @@ import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo/features/workspace/presentation/feature_names.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -235,6 +236,22 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('standalone invoices switched off while the sheet is open: the sentence says so, nothing is issued', (tester) async {
+    final business = await _Business.open(tester);
+    await business.show(tester, 390);
+    await _tap(tester, 'order-record-payment');
+    await _tap(tester, 'register-payment-instead');
+    final spaces = business.fixture.space(DemoSpaceKey.home).workspaces.workspaces;
+    final at = spaces.indexWhere((w) => w.id == _home);
+    spaces[at] = spaces[at].copyWith(
+      featureFlags: {...spaces[at].featureFlags, WorkspaceFeature.standaloneInvoicing.dbKey: false},
+    );
+    await _tap(tester, 'quote-deposit-check');
+    final said = tester.widget<Text>(find.byKey(const ValueKey('quote-deposit-said'))).data;
+    expect(said, _en.refusalFunctionOff(featureName(_en, WorkspaceFeature.standaloneInvoicing)));
+    expect(find.byKey(const ValueKey('quote-deposit-issue')), findsNothing);
+  });
 
   testWidgets('while standalone invoices are off the hint offers no deposit', (tester) async {
     final business = await _Business.open(tester, without: WorkspaceFeature.standaloneInvoicing);
