@@ -62,6 +62,8 @@ abstract final class SettingDefaults {
   static const int bookingWalkUpFloorMinutes = 15;
   /// `booking.walk_up_window_minutes`
   static const int bookingWalkUpWindowMinutes = 240;
+  /// `business.first_goal`
+  static const String businessFirstGoal = '';
   /// `business.kind`
   static const String businessKind = 'coworking';
   /// `business.more_kinds`

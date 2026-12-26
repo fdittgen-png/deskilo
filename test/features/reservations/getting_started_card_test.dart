@@ -332,10 +332,12 @@ void main() {
     expect(find.byType(EditorScreen), findsOneWidget);
   });
 
-  /// The setup of a space that has no place yet, its first booking taken or not.
-  FakeLocalSetupRepository setup({required bool reached}) => FakeLocalSetupRepository(
+  /// The setup of a space that has no place yet, its first booking taken or not; with [none] its owner wants no goal.
+  FakeLocalSetupRepository setup({required bool reached, bool none = false}) => FakeLocalSetupRepository(
     status: SetupStatus.fromJson({
-      'first_goal': {'goal': 'place_booking', 'steps': ['places'], 'reached': reached},
+      'first_goal': none
+          ? {'goal': null, 'steps': <String>[], 'reached': false, 'choices': ['place_booking'], 'chosen': true}
+          : {'goal': 'place_booking', 'steps': ['places'], 'reached': reached},
       'steps': [
         {
           'step': 'places',
@@ -384,6 +386,18 @@ void main() {
       expect(find.text('Finish setting up'), findsNothing);
     });
   }
+
+  testWidgets('an owner who wants no goal any more is not told to finish setting up', (tester) async {
+    await pumpCard(
+      tester,
+      member: owner,
+      featureFlags: {WorkspaceFeature.setupGuide.dbKey: true},
+      localSetup: setup(reached: false, none: true),
+    );
+    expect(find.byKey(const ValueKey('setup-resume-banner')), findsNothing);
+    expect(find.text('Finish setting up'), findsNothing);
+    expect(_primaryLabel(tester), 'Choose a time to book');
+  });
 
   testWidgets('#1636 a member of the same unfinished space keeps their own '
       'task', (tester) async {

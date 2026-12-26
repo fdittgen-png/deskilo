@@ -14,6 +14,9 @@ import '../../../features/workspace/domain/setup_status.dart';
 import '../../../features/workspace/domain/setup_steps.dart';
 import '../../../features/workspace/domain/workspace_feature.dart';
 
+/// The first goals that have happened in a space of the Demo, and the one its owner chose as the setting holds it.
+typedef DemoGoals = ({Set<SetupGoal> reached, String wish});
+
 /// The status of a demo space whose features are [flags], whose [ready]
 /// steps hold their evidence, and whose [acknowledged] steps the owner set
 /// aside or marked done. [country] is the space's: a feature its country
@@ -26,7 +29,7 @@ SetupStatus demoSetupStatus(
   Set<String> acknowledged = const {},
   String? country,
   String? kind,
-  Set<SetupGoal> reached = const {},
+  DemoGoals goals = const (reached: {}, wish: ''),
 }) {
   final effective = effectiveFeatures(
     resolveEnabledFeatures(flags),
@@ -60,7 +63,7 @@ SetupStatus demoSetupStatus(
         ]),
     ],
   );
-  return status.withGoalOfKind(kind, features: effective, reached: reached);
+  return status.withGoalOfKind(kind, features: effective, reached: goals.reached, wish: goals.wish);
 }
 
 SetupStepStatus _stepStatus(

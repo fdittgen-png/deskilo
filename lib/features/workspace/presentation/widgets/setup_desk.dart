@@ -29,7 +29,6 @@ import '../../domain/launch_review.dart';
 import '../../domain/setup_guide_plan.dart';
 import '../../domain/setup_status.dart';
 import '../../providers/business_kind_providers.dart';
-import '../../providers/local_setup_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../screens/setup_guide_screen.dart';
 import 'setup_guide_list.dart';
@@ -257,11 +256,7 @@ class _SetupDeskState extends ConsumerState<_SetupDesk> {
         padding: AppSpacing.lgAll,
         child: Align(
           alignment: AlignmentDirectional.topStart,
-          child: SetupReadyCard(
-            workspaceId: workspaceId,
-            goal: goal,
-            onReturn: () => ref.invalidate(workspaceSetupStatusProvider(workspaceId)),
-          ),
+          child: SetupReadyCard(workspaceId: workspaceId, goal: goal),
         ),
       ),
     ),
