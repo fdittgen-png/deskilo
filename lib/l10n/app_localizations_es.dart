@@ -52641,7 +52641,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchWordsMemberTime =>
-      'hoja de horas, horas trabajadas, registrar horas, mis horas, cronómetro, temporizador, iniciar y detener';
+      'hoja de horas, horas trabajadas, registrar horas, mis horas, cronómetro, temporizador, iniciar y detener, reservar una sala para un proyecto, vincular una reserva';
 
   @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>

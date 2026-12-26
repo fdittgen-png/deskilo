@@ -52880,7 +52880,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsMemberTime =>
-      'feuille de temps, heures travaillées, saisir des heures, mes heures, chronomètre, minuteur, démarrer et arrêter';
+      'feuille de temps, heures travaillées, saisir des heures, mes heures, chronomètre, minuteur, démarrer et arrêter, réserver une salle pour un projet, lier une réservation';
 
   @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>

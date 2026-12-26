@@ -34,7 +34,7 @@
   "projectTeamRateSet": "Imposta tariffa",
   "projectTeamRateOf": "Tariffa di {name}",
   "projectTeamRateHelp": "Vale per il tempo registrato da ora in poi. Il tempo già registrato mantiene la sua tariffa.",
-  "searchWordsMemberTime": "foglio ore, ore lavorate, registrare ore, le mie ore, cronometro, timer, avviare e fermare",
+  "searchWordsMemberTime": "foglio ore, ore lavorate, registrare ore, le mie ore, cronometro, timer, avviare e fermare, prenotare una sala per un progetto, collegare una prenotazione",
   "projectWaitingHelp": "Questo tempo non conta in nessun totale finché non è accettato.",
   "projectTimeReturned": "Restituito al membro",
   "eventProjectTimeLine": "{person} ha lavorato {time} a {project} ({day}): {words}",

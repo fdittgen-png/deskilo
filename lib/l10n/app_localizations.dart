@@ -80401,7 +80401,7 @@ abstract class AppLocalizations {
   /// Time of members on projects: searchWordsMemberTime.
   ///
   /// In en, this message translates to:
-  /// **'timesheet, hours worked, record hours, my hours, timer, stopwatch, start and stop'**
+  /// **'timesheet, hours worked, record hours, my hours, timer, stopwatch, start and stop, reserve a room for a project, link a booking'**
   String get searchWordsMemberTime;
 
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Check-in opens before the start"; words a person would type, not a translation

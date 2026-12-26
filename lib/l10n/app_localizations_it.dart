@@ -52738,7 +52738,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsMemberTime =>
-      'foglio ore, ore lavorate, registrare ore, le mie ore, cronometro, timer, avviare e fermare';
+      'foglio ore, ore lavorate, registrare ore, le mie ore, cronometro, timer, avviare e fermare, prenotare una sala per un progetto, collegare una prenotazione';
 
   @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>

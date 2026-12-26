@@ -535,7 +535,7 @@ Usted quiere todo lo que tiene fecha en un solo lugar: sus reservas, clases, avi
 
 - Todos en el espacio ven las reservas en **Plazas**, porque el plano muestra la ocupación a todos. Los mensajes y el dinero permanecen privados para usted y para las personas que las reglas del espacio permitan.
 - Con el permiso de finanzas o de miembros, usted abre el calendario de otro miembro en **Filtros**. Lo que el servidor no permite se nombra encima de los días y nunca parece un día vacío.
-- Si usted emite facturas desde Ventas, el trabajo de proyecto con fecha y hora, como el tiempo registrado, figura en el Calendario y abre su proyecto. El trabajo sin hora, y el propio proyecto, quedan fuera.
+- El trabajo de proyecto figura en el Calendario en su día y abre su proyecto: el trabajo con hora, a esa hora; un evento sin hora, al principio de su día. Si usted emite facturas desde Ventas, ve el trabajo de toda la empresa. Los demás miembros de un equipo ven sus propios eventos y tiempos, que llevan a la página **Tiempo**.
 - Su espacio puede limitar el Calendario a las reservas o a una lista.
 
 **Véase también:** [Día, semana, mes y lista en el Calendario](help:user.reserve.calendar-views) · [Mover o alargar una reserva en el Calendario](help:user.reserve.calendar-move) · [Guardar una reserva en su propio calendario](help:user.reserve.calendar-file)

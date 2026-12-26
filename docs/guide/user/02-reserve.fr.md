@@ -535,7 +535,7 @@ Vous voulez tout ce qui est daté au même endroit : vos réservations, vos cour
 
 - Tout le monde dans l'espace voit les réservations dans **Emplacements**, car le plan montre l'occupation à tous. Les messages et l'argent restent privés pour vous et pour les personnes que les règles de l'espace autorisent.
 - Avec la permission sur les finances ou sur les membres, vous ouvrez le calendrier d'un autre membre dans **Filtres**. Ce que le serveur n'autorise pas est nommé au-dessus des jours et ne ressemble jamais à un jour vide.
-- Si vous émettez des factures depuis les Ventes, le travail de projet qui porte une date et une heure, comme le temps saisi, figure dans le Calendrier et ouvre son projet. Le travail sans heure, et le projet lui-même, n'y figurent pas.
+- Le travail de projet figure dans le Calendrier à son jour et ouvre son projet : le travail avec une heure à cette heure, un événement sans heure en tête de sa journée. Si vous émettez des factures depuis les Ventes, vous voyez le travail de toute l'entreprise. Les autres membres d'une équipe voient leurs propres événements et temps, qui mènent à la page **Temps**.
 - Votre espace peut limiter le Calendrier aux réservations, ou à une liste.
 
 **Voir aussi:** [Jour, semaine, mois et liste dans le Calendrier](help:user.reserve.calendar-views) · [Déplacer ou prolonger une réservation dans le Calendrier](help:user.reserve.calendar-move) · [Enregistrer une réservation dans votre propre calendrier](help:user.reserve.calendar-file)

@@ -52291,7 +52291,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsMemberTime =>
-      'timesheet, hours worked, record hours, my hours, timer, stopwatch, start and stop';
+      'timesheet, hours worked, record hours, my hours, timer, stopwatch, start and stop, reserve a room for a project, link a booking';
 
   @override
   String get searchWordsSettingBookingCheckInLeewayMinutes => 'arrive early';
