@@ -4,7 +4,7 @@
 -- invoice each. Somebody without both rights, an archived customer, one met once and a member are refused, each beside a
 -- customer who is taken. An access to the invoices given before gives each invoice once, also with the login of a member.
 begin;
-select plan(49);
+select plan(57);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00001410' || lpad(n::text, 4, '0'))::uuid;
@@ -45,14 +45,14 @@ do $$ declare r uuid; begin
   insert into public.workspace_role_members (workspace_id, role_id, member_id) values (pg_temp.u(101), r, pg_temp.u(203));
 end $$;
 -- 211 the customer who becomes a member; 212 an archived one; 213 one met once; 215 a company without a person; 216 a person
--- whose record somebody else changed; 217 a customer of the other business
+-- whose record somebody else changed; 217 a customer of the other business; 218 one whose access to the invoices ends
 insert into public.members (id, workspace_id, user_id, status, origin, subscription_pct, overage_policy, customer_capacity, member_number, one_time, joined_at)
 select pg_temp.u(c.id), pg_temp.u(c.ws), null, 'customer', 'delegated', 0, 'blocked', case when c.id = 215 then 'business' else 'consumer' end, 'C-' || c.id, c.once, now() - interval '3 months'
-  from (values (211, 101, false), (212, 101, false), (213, 101, true), (215, 101, false), (216, 101, false), (217, 102, false)) c(id, ws, once);
+  from (values (211, 101, false), (212, 101, false), (213, 101, true), (215, 101, false), (216, 101, false), (217, 102, false), (218, 101, false)) c(id, ws, once);
 insert into public.billing_parties (member_id, workspace_id, company, first_name, last_name, street, city, postal_code, country_code, email, archived_at)
 select pg_temp.u(c.id), pg_temp.u(c.ws), c.company, c.first, c.last, '2 rue Y', 'Pézenas', '34120', 'FR', c.id || '@example.test', c.gone
   from (values (211, 101, '', 'Nadia', 'Rocher', null::timestamptz), (212, 101, '', 'Paul', 'Parti', now()), (213, 101, '', 'Eva', 'Once', null),
-               (215, 101, 'Atelier Plume', '', '', null), (216, 101, '', 'Omar', 'Moved', null), (217, 102, '', 'Lin', 'Other', null)) c(id, ws, company, first, last, gone);
+               (215, 101, 'Atelier Plume', '', '', null), (216, 101, '', 'Omar', 'Moved', null), (217, 102, '', 'Lin', 'Other', null), (218, 101, '', 'Ida', 'Ends', null)) c(id, ws, company, first, last, gone);
 insert into public.sites (workspace_id, name, is_default) values (pg_temp.u(101), 'Main', true);
 insert into public.levels (id, workspace_id, name, bookable_as_whole) values (pg_temp.u(301), pg_temp.u(101), 'Rez', true);
 insert into public.offices (id, workspace_id, level_id, name, x, y, w, h) values
@@ -74,9 +74,10 @@ exception when others then
   return 'ERR ' || sqlstate || ' ' || coalesce(nullif(v_detail, ''), sqlerrm);
 end $f$;
 -- the customer n made a member by person [p_by], with the revision the person read
-create function pg_temp.become(p_by int, n int, p_revision int, p_req int, p_ws int default 101) returns text language sql as $$
-  select pg_temp.q(p_by, format('select public.billing_customer_becomes_member_v1(%L, %L, %L, %L)::text',
-    pg_temp.u(p_ws), pg_temp.u(n), p_revision, pg_temp.u(p_req)));
+-- and with [p_keep] as the answer about the access to the invoices given before, or without one
+create function pg_temp.become(p_by int, n int, p_revision int, p_req int, p_keep boolean default null) returns text language sql as $$
+  select pg_temp.q(p_by, format('select public.billing_customer_becomes_member_v1(%L, %L, %L, %L%s)::text',
+    pg_temp.u(101), pg_temp.u(n), p_revision, pg_temp.u(p_req), ', p_keep_access => ' || p_keep));
 $$;
 -- the hall for two hours from [p_from] rented to a record, as it was booked at the time
 create function pg_temp.hall(n int, p_from timestamptz) returns uuid language sql as $$
@@ -124,7 +125,13 @@ select pg_temp.own_invoice(211, pg_temp.rent('a'), 901) as invoice,
 select is(pg_temp.q(1, format('select public.set_customer_group_v1(%L, %L, %L)::text', pg_temp.u(101), pg_temp.u(211), grp::jsonb ->> 'id'))::jsonb #>> '{group,code}',
   'REG', 'the customer is in a group') from before;
 insert into public.billing_access_grants (workspace_id, financial_subject_id, request_id, inviter_user_id, principal_user_id, accepted_at)
-values (pg_temp.u(101), pg_temp.u(211), gen_random_uuid(), pg_temp.u(1), pg_temp.u(5), now());
+values (pg_temp.u(101), pg_temp.u(211), gen_random_uuid(), pg_temp.u(1), pg_temp.u(5), now()),
+       (pg_temp.u(101), pg_temp.u(218), gen_random_uuid(), pg_temp.u(1), pg_temp.u(6), now()),
+       (pg_temp.u(101), pg_temp.u(218), pg_temp.u(970), pg_temp.u(1), null, null);
+-- an access that ended earlier, and an invitation nobody answered in time, are no access
+insert into public.billing_access_grants (workspace_id, financial_subject_id, request_id, inviter_user_id, principal_user_id, accepted_at, revoked_at, revoked_by_user_id, invited_at, expires_at)
+values (pg_temp.u(101), pg_temp.u(215), gen_random_uuid(), pg_temp.u(1), pg_temp.u(6), now(), now(), pg_temp.u(1), now() - interval '9 days', now() + interval '1 day'),
+       (pg_temp.u(101), pg_temp.u(215), gen_random_uuid(), pg_temp.u(1), null, null, null, null, now() - interval '9 days', now() - interval '1 day');
 select is((select invoice from before) || ' ' || pg_temp.open(211), 'issued 3 14400', 'one rental is on an invoice, three wait for one');
 
 -- ── who may, and which record ───────────────────────────────────────────────────────────────────────────────────────
@@ -142,9 +149,17 @@ update public.workspaces set feature_flags = feature_flags || '{"managedProfiles
 select is((select string_agg(distinct status, ' ') from public.members where id in (pg_temp.u(211), pg_temp.u(212), pg_temp.u(213), pg_temp.u(216))),
   'customer', 'a refusal changes nobody');
 
+-- ── the access to the invoices given before is answered ─────────────────────────────────────────────────────────────
+select is(pg_temp.become(1, 211, 1, 930), 'ERR DKU19 1', 'with an access to the invoices the command asks whether it stays');
+select is(pg_temp.become(1, 218, 1, 932), 'ERR DKU19 2', 'an invitation that can still be taken is one too');
+select is((select string_agg(distinct m.status, ' ') || ' ' || count(mi.member_id) || ' ' || count(g.id) from public.members m
+             left join public.managed_identities mi on mi.member_id = m.id
+             left join public.billing_access_grants g on g.financial_subject_id = m.id and g.revoked_at is null
+            where m.id in (pg_temp.u(211), pg_temp.u(218))), 'customer 0 3', 'and without an answer nothing is written');
+
 -- ── the customer becomes a member ───────────────────────────────────────────────────────────────────────────────────
-select is(pg_temp.become(1, 211, 1, 930)::jsonb, jsonb_build_object('subject_id', pg_temp.u(211), 'revision', 1), 'the answer names the record and its revision');
-select is(pg_temp.become(1, 211, 1, 930)::jsonb ->> 'replayed', 'true', 'the same request again is answered as it was');
+select is(pg_temp.become(1, 211, 1, 930, true)::jsonb, jsonb_build_object('subject_id', pg_temp.u(211), 'revision', 1), 'the answer names the record and its revision');
+select is(pg_temp.become(1, 211, 1, 930, true)::jsonb ->> 'replayed', 'true', 'the same request again is answered as it was');
 select is((select concat_ws(' | ', m.status, m.managed_name, m.managed_by = pg_temp.u(1), m.managed_access, m.user_id is null, m.plan_id is null, m.subscription_pct,
                             m.overage_policy = public.new_member_overage(m.workspace_id, 0), m.member_number, m.customer_capacity)
              from public.members m where m.id = pg_temp.u(211)),
@@ -208,13 +223,26 @@ create function pg_temp.mine() returns text language sql as $$
   select count(*) || ' ' || count(distinct i ->> 'id') || ' ' || string_agg(distinct i ->> 'access', ',')
     from jsonb_array_elements(pg_temp.q(5, 'select public.my_finance_overview_v2()::text')::jsonb -> 'invoices') i;
 $$;
-select is(pg_temp.mine(), '3 3 billing_grant', 'whoever had access reads the invoices as before');
+-- what a person used, as account [n] reads it in their own activity
+create function pg_temp.usage(n int) returns text language sql as $$
+  select jsonb_array_length(pg_temp.q(n, $q$select public.my_financial_activity_v2('usage')::text$q$)::jsonb)::text;
+$$;
+insert into public.usage_records (workspace_id, member_id, period, reserved_from, reserved_to, counted_minutes, reserved_minutes, space_label)
+values (pg_temp.u(101), pg_temp.u(211), pg_temp.month(0), now() - interval '3 hours', now() - interval '1 hour', 120, 120, 'A1');
+select is(pg_temp.mine(), '3 3 billing_grant', 'whoever kept the access reads the invoices, those of the member among them');
+select is(jsonb_array_length(pg_temp.q(5, $q$select public.my_financial_activity_v2('invoices')::text$q$)::jsonb), 3, 'their activity lists the three invoices');
+select is(pg_temp.usage(5), '0', 'and nothing of what the member used');
 update public.members set user_id = pg_temp.u(5), claimed_at = now() where id = pg_temp.u(211);
 select is(pg_temp.mine(), '3 3 member', 'signed in as the member, they read each invoice once');
+select is(pg_temp.usage(5), '1', 'and what they used themselves');
+-- ── the access ends with the change ─────────────────────────────────────────────────────────────────────────────────
+select is(pg_temp.become(1, 218, 1, 932, false)::jsonb ->> 'subject_id', pg_temp.u(218)::text, 'a customer becomes a member and the access given before ends');
+select is((select count(*) || ' ' || count(*) filter (where g.revoked_at is not null and g.revoked_by_user_id = pg_temp.u(1))
+             from public.billing_access_grants g where g.financial_subject_id = pg_temp.u(218)), '2 2', 'the access and the open invitation are ended by whoever did it');
 -- ── who left has no record that is kept up ──────────────────────────────────────────────────────────────────────────
 update public.members set status = 'exited' where id = pg_temp.u(215);
 select is(left(pg_temp.q(1, format('select public.billing_party_save_v1(%L, %L, %L::jsonb, 1)::text', pg_temp.u(101), pg_temp.u(215), '{"company": "X"}')), 9), 'ERR DKU04', 'who left is no customer');
 select ok(not has_function_privilege('authenticated', 'public.customer_record_kept(public.members)', 'execute')
-      and not has_function_privilege('anon', 'public.billing_customer_becomes_member_v1(uuid, uuid, integer, uuid)', 'execute'), 'nobody asks the inner question, and nobody signed out the command');
+      and not has_function_privilege('anon', 'public.billing_customer_becomes_member_v1(uuid, uuid, integer, uuid, boolean)', 'execute'), 'nobody asks the inner question, and nobody signed out the command');
 select * from finish();
 rollback;

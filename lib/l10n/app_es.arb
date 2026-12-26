@@ -4277,6 +4277,7 @@
   "billingCustomerLinkSend": "Solicitar a la empresa",
   "billingCustomerLinkTarget": "Este código no abre ninguna solicitud: puede estar mal escrito, usado, caducado o revocado, o ser el de su propia empresa. Pida un código nuevo a la empresa. No se ha guardado nada.",
   "billingCustomerManage": "Gestionar",
+  "billingCustomerMemberAccessOpen": "Alguien tiene acceso a las facturas de este cliente. Indique primero si ese acceso sigue o termina.",
   "billingCustomerMemberArchived": "Este cliente está archivado. Recupérelo primero y luego hágalo miembro.",
   "billingCustomerMemberMark": "Miembro",
   "billingCustomerMemberMetOnce": "Este cliente se añadió para un solo pedido. Consérvelo primero como cliente y luego hágalo miembro.",

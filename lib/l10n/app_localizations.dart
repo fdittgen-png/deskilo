@@ -11929,6 +11929,12 @@ abstract class AppLocalizations {
   /// **'Manage'**
   String get billingCustomerManage;
 
+  /// Why a customer was not made a member yet: other accounts can read their invoices, and nobody said whether that stays. Shown on the record, beside the button.
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody has access to this customer\'s invoices. Say first whether that access stays or ends.'**
+  String get billingCustomerMemberAccessOpen;
+
   /// Why a customer was not made a member: the record is archived. Shown on the record, beside the button.
   ///
   /// In en, this message translates to:

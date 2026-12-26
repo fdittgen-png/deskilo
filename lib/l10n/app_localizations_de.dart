@@ -8118,6 +8118,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billingCustomerManage => 'Verwalten';
 
   @override
+  String get billingCustomerMemberAccessOpen =>
+      'Jemand hat Zugang zu den Rechnungen dieses Kunden. Geben Sie zuerst an, ob dieser Zugang bleibt oder endet.';
+
+  @override
   String get billingCustomerMemberArchived =>
       'Dieser Kunde ist archiviert. Holen Sie ihn zuerst zurück und machen Sie ihn dann zum Mitglied.';
 

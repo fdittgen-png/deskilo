@@ -12563,6 +12563,7 @@ const Set<String> uiLabelKeys = {
   'billingCustomerLinkSend',
   'billingCustomerLinkTarget',
   'billingCustomerManage',
+  'billingCustomerMemberAccessOpen',
   'billingCustomerMemberArchived',
   'billingCustomerMemberMark',
   'billingCustomerMemberMetOnce',

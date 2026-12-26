@@ -4277,6 +4277,7 @@
   "billingCustomerLinkSend": "Unternehmen anfragen",
   "billingCustomerLinkTarget": "Dieser Code öffnet keine Anfrage: Er ist vielleicht falsch eingegeben, verwendet, abgelaufen oder widerrufen oder gehört Ihrem eigenen Unternehmen. Bitten Sie das Unternehmen um einen neuen Code. Es wurde nichts gespeichert.",
   "billingCustomerManage": "Verwalten",
+  "billingCustomerMemberAccessOpen": "Jemand hat Zugang zu den Rechnungen dieses Kunden. Geben Sie zuerst an, ob dieser Zugang bleibt oder endet.",
   "billingCustomerMemberArchived": "Dieser Kunde ist archiviert. Holen Sie ihn zuerst zurück und machen Sie ihn dann zum Mitglied.",
   "billingCustomerMemberMark": "Mitglied",
   "billingCustomerMemberMetOnce": "Dieser Kunde wurde nur für einen Auftrag angelegt. Behalten Sie ihn zuerst als Kunden und machen Sie ihn dann zum Mitglied.",

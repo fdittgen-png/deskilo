@@ -118,7 +118,7 @@ insert into listed (sig, reason) values
    'archives or takes back one billing customer under manageBillingCustomers (status customer only; a member subject is answered as unknown)'),
   ('billing_access_invite_v1(uuid,uuid,uuid)',
    'invites one billing customer to billing access under manageBillingCustomers (status customer only; a member subject is refused)'),
-  ('billing_customer_becomes_member_v1(uuid,uuid,integer,uuid)',
+  ('billing_customer_becomes_member_v1(uuid,uuid,integer,uuid,boolean)',
    'makes a member of a billing customer, for whoever manages the customers and the members: the customer is its purpose, and a member gets the answer of an unknown record'),
   ('billing_party_save_v1(uuid,uuid,jsonb,integer,text)',
    'edits the billing identity of one billing customer under manageBillingCustomers (a customer, or a member who was one and whose record is kept: customer_record_kept; any other id answers as unknown)'),

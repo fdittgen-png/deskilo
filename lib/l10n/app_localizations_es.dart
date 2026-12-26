@@ -8090,6 +8090,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get billingCustomerManage => 'Gestionar';
 
   @override
+  String get billingCustomerMemberAccessOpen =>
+      'Alguien tiene acceso a las facturas de este cliente. Indique primero si ese acceso sigue o termina.';
+
+  @override
   String get billingCustomerMemberArchived =>
       'Este cliente está archivado. Recupérelo primero y luego hágalo miembro.';
 

@@ -230,6 +230,9 @@ enum BillingCustomerRefusalKind {
   /// A customer met once is kept before they become a member.
   metOnce,
 
+  /// Somebody has access to the customer's invoices, and nobody said whether it stays once they are a member.
+  accessUnanswered,
+
   /// Anything else: shown with the screen's own sentence.
   other,
 }

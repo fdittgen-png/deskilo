@@ -387,6 +387,7 @@ String _refusalText(AppLocalizations l10n, BillingCustomerRefusalKind kind) =>
       BillingCustomerRefusalKind.stale => l10n.billingCustomerStale,
       BillingCustomerRefusalKind.archived => l10n.billingCustomerMemberArchived,
       BillingCustomerRefusalKind.metOnce => l10n.billingCustomerMemberMetOnce,
+      BillingCustomerRefusalKind.accessUnanswered => l10n.billingCustomerMemberAccessOpen,
       BillingCustomerRefusalKind.notAllowed => l10n.billingCustomerNotAllowed,
       BillingCustomerRefusalKind.unknownCustomer => l10n.billingCustomerGone,
       BillingCustomerRefusalKind.nameNeeded => l10n.billingCustomerNameNeeded,

@@ -10,6 +10,5 @@ AS $function$
     select 1 from public.session_bookings b join public.members m on m.id = b.member_id
      where b.id = p_pp.booking_id
        and (m.user_id = p_account
-            or exists (select 1 from public.class_guest_keys g
-                        where g.workspace_id = p_pp.workspace_id and g.member_id = m.id and g.account_id = p_account)))
+            or m.id in (select r.id from public.class_guest_records(p_account) r(id))))
 $function$

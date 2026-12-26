@@ -258,6 +258,7 @@ abstract final class DkCode {
   static const dku16 = 'DKU16';
   static const dku17 = 'DKU17';
   static const dku18 = 'DKU18';
+  static const dku19 = 'DKU19';
   static const dkv01 = 'DKV01';
   static const dkv02 = 'DKV02';
   static const dkv03 = 'DKV03';

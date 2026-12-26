@@ -3,7 +3,7 @@
 -- became a member (1410): the next purchase makes no second record and no customer of them again, and it opens nothing a
 -- member has. Once somebody signs in with the record, the account of before is a guest with a record of its own.
 begin;
-select plan(12);
+select plan(19);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00014060' || lpad(n::text, 4, '0'))::uuid;
@@ -130,7 +130,7 @@ do $$ begin
   select pg_temp.u(101), i.id, 6000, 'exact', 'confirmed' from public.invoices i where i.member_id = pg_temp.m('gaston');
 end $$;
 select is((select m.status from public.members m where m.id = pg_temp.m('gaston')), 'customer', 'the purchase made a customer of the guest');
-select is(pg_temp.run_as(1, format('select public.billing_customer_becomes_member_v1(%L, %L, (select revision from public.billing_parties where member_id = %L), %L)::text',
+select is(pg_temp.run_as(1, format('select public.billing_customer_becomes_member_v1(%L, %L, (select revision from public.billing_parties where member_id = %L), %L, p_keep_access => true)::text',
   pg_temp.u(101), pg_temp.m('gaston'), pg_temp.m('gaston'), pg_temp.u(1062))) like 'ERR%', false, 'who becomes a member');
 select is(pg_temp.reserve(707), 'booked', 'their place is found with the same account');
 -- the pass of before is used up, so the next class is bought
@@ -148,11 +148,31 @@ update public.session_bookings set state = 'cancelled', held_until = null, cance
 select is(left(pg_temp.reserve(708), 9), 'ERR DKN01', 'a class for the members is not open to it');
 update public.class_listings set audience = 'registered' where session_id = pg_temp.u(708);
 update public.sessions set offered_price_minor = null, currency = null where id = pg_temp.u(708);
+-- the passes account [n] lists, and its notice of withdrawal for the first purchase
+create function pg_temp.passes(n int) returns text language sql as $f$
+  select jsonb_array_length(pg_temp.run_as(n, format('select public.class_passes_v1(%L)::text', pg_temp.u(101)))::jsonb)::text
+$f$;
+create function pg_temp.withdraw(n int, p_req int) returns text language sql as $f$
+  select pg_temp.run_as(n, format('select public.class_withdraw_v1(%L, %L, %L)::text', pg_temp.u(101), pg_temp.u(p_req),
+    (select pp.id from public.session_place_purchases pp where pp.request_id = pg_temp.u(1061))))
+$f$;
+select is(pg_temp.passes(7), '1', 'the account lists the pass it bought');
+-- the account itself takes the invitation: the same pass, once
+savepoint own;
+select set_config('request.jwt.claims', json_build_object('sub', pg_temp.u(7), 'role', 'authenticated')::text, true);
+update public.members set user_id = pg_temp.u(7), claimed_at = now() where id = pg_temp.m('gaston');
+select is(pg_temp.passes(7), '1', 'signed in as the member it lists the pass once');
+select is(pg_temp.reserve(708), 'booked', 'and books on the same record');
+select is((select b.member_id from public.session_bookings b where b.session_id = pg_temp.u(708) and b.state = 'booked'), pg_temp.m('gaston'), 'which is the member''s');
+rollback to savepoint own;
 -- somebody signs in with the record: the account of before is a guest again
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 values (pg_temp.u(9), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'desk1410-9@example.test', '', now(), now(), now());
 select set_config('request.jwt.claims', json_build_object('sub', pg_temp.u(9), 'role', 'authenticated')::text, true);
 update public.members set user_id = pg_temp.u(9), claimed_at = now() where id = pg_temp.m('gaston');
+select is(pg_temp.passes(7), '0', 'the account of before lists none of the member''s passes');
+select is(left(pg_temp.withdraw(7, 1071), 9), 'ERR DKN01', 'and withdraws from none of their purchases');
+select is(pg_temp.passes(9), '1', 'the member lists theirs');
 select is(pg_temp.reserve(708), 'booked', 'when somebody signs in with the record, the account books as a guest');
 select is((select concat_ws(' ', m.status, m.origin, m.id <> pg_temp.m('gaston')) from public.class_guest_keys g join public.members m on m.id = g.member_id where g.account_id = pg_temp.u(7)),
   'exited guest t', 'on a guest record of its own');

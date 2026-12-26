@@ -148,6 +148,10 @@
   "@billingCustomerMemberMetOnce": {
     "description": "Why a customer was not made a member: the record was added for one order only and not kept yet. Shown on the record, beside the button."
   },
+  "billingCustomerMemberAccessOpen": "Somebody has access to this customer's invoices. Say first whether that access stays or ends.",
+  "@billingCustomerMemberAccessOpen": {
+    "description": "Why a customer was not made a member yet: other accounts can read their invoices, and nobody said whether that stays. Shown on the record, beside the button."
+  },
   "billingCustomerGone": "This customer is no longer one of yours. Nothing was saved.",
   "@billingCustomerGone": {
     "description": "the billing customers screen and editor (#4164)"

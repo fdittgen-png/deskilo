@@ -10731,6 +10731,10 @@
   "@billingCustomerManage": {
     "description": "the billing customer record (#4625): the button of the Business link and Account access groups; it opens the task where the link or the access is asked for, read and ended"
   },
+  "billingCustomerMemberAccessOpen": "Somebody has access to this customer's invoices. Say first whether that access stays or ends.",
+  "@billingCustomerMemberAccessOpen": {
+    "description": "Why a customer was not made a member yet: other accounts can read their invoices, and nobody said whether that stays. Shown on the record, beside the button."
+  },
   "billingCustomerMemberArchived": "This customer is archived. Bring them back first, then make them a member.",
   "@billingCustomerMemberArchived": {
     "description": "Why a customer was not made a member: the record is archived. Shown on the record, beside the button."

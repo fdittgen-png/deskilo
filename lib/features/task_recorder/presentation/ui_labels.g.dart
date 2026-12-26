@@ -10572,6 +10572,7 @@ Map<String, _Getter> _part16() => {
   'biVendorCohortUndated': (l) => l.biVendorCohortUndated,
   'billPdfExport': (l) => l.billPdfExport,
   'billingCustomerLegalId': (l) => l.billingCustomerLegalId,
+  'billingCustomerMemberAccessOpen': (l) => l.billingCustomerMemberAccessOpen,
   'bookAccountOriginSuggested': (l) => l.bookAccountOriginSuggested,
   'bookPeriodsTitle': (l) => l.bookPeriodsTitle,
   'bookingPricePass': (l) => l.bookingPricePass,
