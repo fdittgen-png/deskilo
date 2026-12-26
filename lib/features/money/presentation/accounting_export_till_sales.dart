@@ -61,7 +61,7 @@ class ExportTillSales extends ConsumerWidget {
             heading: [
               for (final s in sites)
                 if (s.id == local.issuerSiteId && sites.length > 1) s.name,
-              tillSalesPeriodName(context, own.from, own.to),
+              _periodName(context, own.from, own.to),
             ].join(' · '),
           ),
       ],
@@ -81,7 +81,7 @@ class SalesReportTillSales extends StatelessWidget {
     final month = salesReportMonth(invoices);
     return TillSalesLeftOutSection(
       period: (workspaceId: workspaceId, from: month.from, to: month.to, issuerSiteId: null),
-      heading: tillSalesPeriodName(context, month.from, month.to),
+      heading: _periodName(context, month.from, month.to),
     );
   }
 }
@@ -93,7 +93,7 @@ class SalesReportTillSales extends StatelessWidget {
 }
 
 /// [from] to [to] as the person reads dates.
-String tillSalesPeriodName(BuildContext context, DateTime from, DateTime to) {
+String _periodName(BuildContext context, DateTime from, DateTime to) {
   final format = appFormatOf(context);
   return context.l10n.bankPreviewPeriodValue(format.calendarDay(from), format.calendarDay(to));
 }

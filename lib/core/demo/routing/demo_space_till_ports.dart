@@ -8,7 +8,6 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../../settings/settings.dart' show SettingScope, SettingVersion;
-import '../../../features/money/providers/till_sales_left_out_providers.dart';
 import '../data/demo_till.dart';
 import '../data/demo_till_drawer.dart';
 import '../data/demo_till_saturday.dart' show seedDemoSaturday;

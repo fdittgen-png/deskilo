@@ -52,6 +52,7 @@ export 'package:deskilo/features/money/providers/standalone_invoice_providers.da
 export 'package:deskilo/features/money/providers/supplier_providers.dart'
     show InMemorySupplierContacts, supplierContactRepositoryProvider, supplierRepositoryProvider;
 export 'package:deskilo/features/money/providers/till_drawer_providers.dart';
+export 'package:deskilo/features/money/providers/till_sales_left_out_providers.dart';
 export 'package:deskilo/features/money/providers/till_providers.dart';
 export 'package:deskilo/features/money/providers/till_second_person_providers.dart';
 export 'package:deskilo/features/plan/providers/accessory_providers.dart';

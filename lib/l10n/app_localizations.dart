@@ -107048,7 +107048,7 @@ abstract class AppLocalizations {
   /// **'Confirm the sale'**
   String get tillConfirmSale;
 
-  /// After the sentence about the sales at the till that are missing: the corrections of sales that are missing too, with the amount they took back
+  /// After the sentence about the sales at the till that are missing: the corrections of sales that are missing too, with the amount they took back; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} correction at the till, which took back {amount}, is not in here.} other{{count} corrections at the till, which took back {amount} in total, are not in here.}}'**
@@ -109929,7 +109929,7 @@ abstract class AppLocalizations {
   /// **'Ring up an item first.'**
   String get tillRingUpFirst;
 
-  /// Beside a VAT return, an accounting export, a sales report or the check of a period: the sales at the till these figures do not hold, with their total in one currency
+  /// Beside a VAT return, an accounting export, a sales report or the check of a period: the sales at the till these figures do not hold, with their total in one currency; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} sale at the till, {amount} in total, is not in here.} other{{count} sales at the till, {amount} in total, are not in here.}}'**
