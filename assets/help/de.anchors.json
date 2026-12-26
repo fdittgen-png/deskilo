@@ -171,6 +171,8 @@
   "user.money.orders": "Kundenaufträge",
   "user.money.delivery-charges": "Lieferkosten",
   "user.money.customer-codes": "Codes der Kunden",
+  "user.money.orders.linked": "Bestellungen mit verbundenen Betrieben",
+  "user.money.orders.received": "Von verbundenen Betrieben gesendet",
   "user.money.lines.service": "Eine Zeile aus Ihren Leistungen wählen",
   "user.money.goods-delivery": "Waren getrennt von der Rechnung liefern",
   "user.money.engagements": "Leistungsaufträge",

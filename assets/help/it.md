@@ -3692,7 +3692,7 @@ Quando un Suo cliente, fornitore o insegnante è un’azienda che usa anch’ess
 - Un codice errato, usato, scaduto o revocato è rifiutato con le stesse parole. Chiedere di nuovo dopo una risposta persa chiede una volta sola; dopo un rifiuto usi un codice nuovo.
 - Ciascuna parte termina il collegamento con **Termina il collegamento**. Cessano allora i suoi dati, i messaggi dalla scheda e l’elenco di ciò che si noleggia. Le Sue schede e i Suoi documenti restano.
 
-**Vedere anche:** [Clienti fatturati](help:user.money.customers.billing) · [Accesso con account per un cliente fatturato](help:user.money.customers.access) · [Una fattura di un’azienda collegata](help:user.money.purchases.linked)
+**Vedere anche:** [Clienti fatturati](help:user.money.customers.billing) · [Accesso con account per un cliente fatturato](help:user.money.customers.access) · [Una fattura di un’azienda collegata](help:user.money.purchases.linked) · [Ordini con aziende collegate](help:user.money.orders.linked)
 
 ### Inviare una fattura direttamente a un’azienda collegata
 
@@ -3978,6 +3978,56 @@ Il Suo cliente ordina con i numeri che usa lui stesso. Lei vuole trovare il Suo 
 - Chi può vedere i clienti fatturati vede i codici. Per aggiungerli e modificarli serve anche **Movimentare la merce in entrata e in uscita**. Un codice che non vuole più non viene eliminato: disattivi **In uso**, e non trova più nulla.
 
 **Vedi anche:** [Preventivi](help:user.money.quotes) · [Ordini clienti](help:user.money.orders) · [Consegnare le merci a parte dalla fattura](help:user.money.goods-delivery)
+
+### Ordini con aziende collegate
+
+**Destinatari:** Amministratore · Proprietario
+
+Anche il Suo cliente o il Suo fornitore usa DesKilo, e il Suo preventivo o il Suo ordine deve arrivare lì senza essere scritto una seconda volta.
+
+Le due aziende sono collegate in entrambe le direzioni: una è il cliente, l’altra il fornitore (veda [Lavorare con un’azienda collegata](help:user.money.customers.link)). Entrambe hanno attivato **Ordini con aziende collegate** in [Funzionalità](app:/features). Per un preventivo o un ordine di vendita Le serve il diritto **Emettere fatture e riconciliare pagamenti**, per un ordine di acquisto il diritto **Registrare le fatture dei fornitori**.
+
+<!-- image: user-money-orders-linked -->
+
+**Passaggi**
+
+1. Invii il preventivo, confermi l’ordine di vendita o invii l’ordine di acquisto come sempre. La sua pagina ha allora una scheda con il nome dell’azienda collegata.
+2. Scelga **Invia a … in DesKilo**. Se il cliente o il fornitore è collegato a più aziende, c’è un pulsante per ciascuna. L’altra azienda legge le condizioni: il numero, le righe con quantità e prezzi netti, e le date. Non legge altro del documento.
+3. La scheda dice a che punto è il documento: da quando attende e in quale versione, che è stato accettato, che è stato rimandato indietro e perché, oppure che il collegamento è terminato.
+4. Quando il documento ha una nuova versione, scelga **Invia la nuova versione**. Fino ad allora l’altra azienda ha la versione precedente.
+
+**Da sapere**
+
+- **Quando è accettato.** L’altra azienda ha allora il proprio ordine. Da un preventivo accettato Lei crea il Suo ordine di vendita con **Creare l'ordine**, come sempre.
+- **Quando torna indietro.** Modifichi prima il preventivo e invii la nuova versione. Un ordine può anche ripartire così com’è, con **Invia di nuovo**.
+- **Importi netti.** Tutti gli importi sono netti; la Sua IVA compare nel Suo documento. Una riga il cui totale non deriva da un prezzo in centesimi interi non si può inviare: l’app indica la riga e non viene inviato nulla.
+- **Quando il collegamento termina,** i documenti delle due aziende restano come sono. Ciò che era ancora in attesa non si può più accettare.
+
+**Vedi anche:** [Inviato da aziende collegate](help:user.money.orders.received) · [Lavorare con un’azienda collegata](help:user.money.customers.link) · [Preventivi](help:user.money.quotes)
+
+### Inviato da aziende collegate
+
+**Destinatari:** Amministratore · Proprietario
+
+Un fornitore collegato Le ha inviato un preventivo o un ordine, oppure un cliente collegato ha ordinato da Lei. Lei legge, risponde, e da lì nasce il Suo ordine.
+
+<!-- image: user-money-orders-received -->
+
+**Passaggi**
+
+1. Apra [Ordini di acquisto](app:/money/purchase-orders) per ciò che ha inviato un fornitore, oppure [Ordini clienti](app:/money/orders) per ciò che ha inviato un cliente. Si trova sopra l’elenco, sotto **Inviato da aziende collegate**, con il totale netto. Se fa parte di più aziende, **La aspetta** in Io lo conta tra ciò che c’è da decidere in questa.
+2. Lo tocchi per leggere le righe, il totale netto e le date. Se è stato inviato più di una volta, **Versioni** dice che cosa ha cambiato ogni versione.
+3. Scelga **Accetta**. Nasce il Suo documento: da un preventivo il Suo ordine di acquisto, che risulta già **Inviato**; da un ordine di vendita la bozza di un ordine di acquisto; da un ordine di acquisto la bozza di un ordine di vendita.
+4. Oppure scelga **Chiedi una modifica** per un preventivo, **Rimanda indietro** per un ordine, e scriva il motivo sotto **Che cosa deve cambiare**. L’altra azienda lo legge e può inviare una nuova versione.
+
+**Da sapere**
+
+- **Chi può rispondere.** Chi può scrivere l’ordine: con il diritto **Registrare le fatture dei fornitori** a ciò che inviano i fornitori, con **Emettere fatture e riconciliare pagamenti** a ciò che inviano i clienti. Gli altri non lo vedono.
+- **Aggiungi ai miei articoli.** Una riga di un fornitore che non è ancora un Suo articolo lo diventa con **Aggiungi ai miei articoli**. L’articolo non è in vendita: gli dia un prezzo di vendita e attivi **Può essere venduto** quando vuole venderlo. Se il fornitore indica un codice articolo, il prossimo ordine trova l’articolo da solo. Il pulsante c’è finché **Magazzino: articoli, posizioni, consegne, movimenti** è attivo, per chi può anche gestire i servizi e il magazzino, e non sulla riga di un servizio.
+- **Una nuova versione mentre legge.** La pagina la mostra e lo dice. Nulla è risposto finché non risponde a quella versione.
+- **Nella demo,** con lo sguardo di **Proprietario**, un preventivo di Kessler Conseil inviato due volte attende tra gli ordini di acquisto dell’Atelier du Marché.
+
+**Vedi anche:** [Ordini con aziende collegate](help:user.money.orders.linked) · [Registrare una consegna](help:user.money.purchases.delivery) · [Una fattura di un’azienda collegata](help:user.money.purchases.linked)
 
 ### Scegliere una riga tra i propri servizi
 
@@ -10685,6 +10735,7 @@ Poi riceva una consegna, sposti merce su uno scaffale e ne faccia uscire una: la
 - Un’azienda che ha attivato il magazzino ma non ha ancora né posizione né articolo vede **Aggiungi la sua prima posizione** e **Aggiungi il suo primo articolo** nella pagina Magazzino.
 - Disattivare una funzione non cancella nulla: ciò che è stato registrato resta e si può rileggere.
 - Provi prima nella demo, dove il negozio tiene già un magazzino. Veda [Disattivare non cancella nulla](help:setup.features.off).
+- **Ordini con aziende collegate.** Quando un Suo cliente o fornitore è un’azienda collegata, preventivi e ordini vanno e vengono senza essere scritti due volte. Entrambe le aziende attivano **Ordini con aziende collegate**. Al venditore serve anche **Ordini clienti**, e **Preventivi ai clienti** per i preventivi; all’acquirente **Acquisti** e **Ordinare ai fornitori**. Può rispondere chi può scrivere l’ordine. Veda [Ordini con aziende collegate](help:user.money.orders.linked).
 
 **Vedi anche:** [L’ordine in cui attivare le funzioni](help:setup.features.order) · [Funzioni che ne richiedono altre](help:setup.features.dependencies)
 
@@ -10895,6 +10946,7 @@ Vuole un unico punto che dica, per le funzionalità principali, che cosa ricevon
 | **Gestione IVA** | Aliquote IVA e selettori (Beta). | **Fatture**, regime IVA | Amministratore fatturazione |
 | **Dichiarazioni IVA** | La dichiarazione periodica. | **Gestione IVA** | Amministratore fatturazione |
 | **Gruppi IVA**, **Versioni delle aliquote IVA**, **IVA secondo il cliente** | Una gestione dell’IVA più fine. | **Gestione IVA** | Amministratore fatturazione |
+| **Ordini con aziende collegate** | Un preventivo o un ordine va a un’azienda collegata, che lo accetta e ha il proprio ordine (Beta). | **Ordini clienti** presso il venditore, **Ordinare ai fornitori** presso l’acquirente, un collegamento tra i due | Proprietario |
 
 *Documenti e informazioni, Operazioni, Integrazioni*
 

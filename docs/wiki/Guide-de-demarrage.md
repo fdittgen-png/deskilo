@@ -871,6 +871,7 @@ Recevez ensuite une livraison, déplacez des marchandises vers une étagère et 
 - Une entreprise qui a activé le stock mais n’a encore ni emplacement ni article voit **Ajouter votre premier emplacement** et **Ajouter votre premier article** sur la page Stock.
 - Désactiver une fonction ne supprime rien : ce qui a été enregistré reste et peut être relu.
 - Essayez d’abord dans la démo, où la boutique tient déjà un stock. Voir [Désactiver ne supprime rien](#désactiver-ne-supprime-rien).
+- **Commandes avec des entreprises liées.** Quand un de vos clients ou fournisseurs est une entreprise liée, devis et commandes vont et viennent sans être saisis deux fois. Les deux entreprises activent **Commandes avec des entreprises liées**. Il faut en plus au vendeur **Commandes clients**, et **Devis clients** pour les devis ; à l’acheteur **Achats** et **Commander auprès des fournisseurs**. Peut répondre qui peut écrire la commande. Voir [Commandes avec des entreprises liées](Guide-utilisateur#commandes-avec-des-entreprises-liées).
 
 **Voir aussi :** [L’ordre pour activer les fonctions](#lordre-dactivation) · [Des fonctions qui en demandent d’autres](#les-fonctionnalités-qui-en-nécessitent-dautres)
 
@@ -1085,6 +1086,7 @@ Vous voulez un seul endroit qui dise, pour les principales fonctionnalités, ce 
 | **Gestion de la TVA** | Les taux de TVA et leurs sélecteurs (Bêta). | **Factures**, régime de TVA | Administrateur·rice facturation |
 | **Déclarations de TVA** | La déclaration périodique. | **Gestion de la TVA** | Administrateur·rice facturation |
 | **Groupes de TVA**, **Versions des taux de TVA**, **TVA selon le client** | Un traitement plus fin de la TVA. | **Gestion de la TVA** | Administrateur·rice facturation |
+| **Commandes avec des entreprises liées** | Un devis ou une commande va à une entreprise liée, qui l’accepte et a sa propre commande (Bêta). | **Commandes clients** chez le vendeur, **Commander auprès des fournisseurs** chez l’acheteur, un lien entre les deux | Propriétaire |
 
 *Documents et informations, Exploitation, Intégrations*
 

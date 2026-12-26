@@ -171,6 +171,8 @@
   "user.money.orders": "Sales orders",
   "user.money.delivery-charges": "Delivery charges",
   "user.money.customer-codes": "Customers' own codes",
+  "user.money.orders.linked": "Orders with linked businesses",
+  "user.money.orders.received": "Sent by linked businesses",
   "user.money.lines.service": "Picking a line from your services",
   "user.money.goods-delivery": "Deliver goods apart from the invoice",
   "user.money.engagements": "Service engagements",

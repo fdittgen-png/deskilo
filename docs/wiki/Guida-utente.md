@@ -3859,7 +3859,7 @@ Quando un Suo cliente, fornitore o insegnante è un’azienda che usa anch’ess
 - Un codice errato, usato, scaduto o revocato è rifiutato con le stesse parole. Chiedere di nuovo dopo una risposta persa chiede una volta sola; dopo un rifiuto usi un codice nuovo.
 - Ciascuna parte termina il collegamento con **Termina il collegamento**. Cessano allora i suoi dati, i messaggi dalla scheda e l’elenco di ciò che si noleggia. Le Sue schede e i Suoi documenti restano.
 
-**Vedere anche:** [Clienti fatturati](#clienti-fatturati) · [Accesso con account per un cliente fatturato](#accesso-con-account-per-un-cliente-fatturato) · [Una fattura di un’azienda collegata](#una-fattura-di-unazienda-collegata)
+**Vedere anche:** [Clienti fatturati](#clienti-fatturati) · [Accesso con account per un cliente fatturato](#accesso-con-account-per-un-cliente-fatturato) · [Una fattura di un’azienda collegata](#una-fattura-di-unazienda-collegata) · [Ordini con aziende collegate](#ordini-con-aziende-collegate)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Inviare una fattura direttamente a un’azienda collegata
@@ -4155,6 +4155,58 @@ Il Suo cliente ordina con i numeri che usa lui stesso. Lei vuole trovare il Suo 
 - Chi può vedere i clienti fatturati vede i codici. Per aggiungerli e modificarli serve anche **Movimentare la merce in entrata e in uscita**. Un codice che non vuole più non viene eliminato: disattivi **In uso**, e non trova più nulla.
 
 **Vedi anche:** [Preventivi](#preventivi) · [Ordini clienti](#ordini-clienti) · [Consegnare le merci a parte dalla fattura](#consegnare-le-merci-a-parte-dalla-fattura)
+
+<!-- anchor: user.money.orders.linked -->
+### Ordini con aziende collegate
+
+**Destinatari:** Amministratore · Proprietario
+
+Anche il Suo cliente o il Suo fornitore usa DesKilo, e il Suo preventivo o il Suo ordine deve arrivare lì senza essere scritto una seconda volta.
+
+Le due aziende sono collegate in entrambe le direzioni: una è il cliente, l’altra il fornitore (veda [Lavorare con un’azienda collegata](#lavorare-con-unazienda-collegata)). Entrambe hanno attivato **Ordini con aziende collegate** in [Funzionalità](https://fdittgen-png.github.io/deskilo/#/features). Per un preventivo o un ordine di vendita Le serve il diritto **Emettere fatture e riconciliare pagamenti**, per un ordine di acquisto il diritto **Registrare le fatture dei fornitori**.
+
+<!-- image: user-money-orders-linked -->
+
+**Passaggi**
+
+1. Invii il preventivo, confermi l’ordine di vendita o invii l’ordine di acquisto come sempre. La sua pagina ha allora una scheda con il nome dell’azienda collegata.
+2. Scelga **Invia a … in DesKilo**. Se il cliente o il fornitore è collegato a più aziende, c’è un pulsante per ciascuna. L’altra azienda legge le condizioni: il numero, le righe con quantità e prezzi netti, e le date. Non legge altro del documento.
+3. La scheda dice a che punto è il documento: da quando attende e in quale versione, che è stato accettato, che è stato rimandato indietro e perché, oppure che il collegamento è terminato.
+4. Quando il documento ha una nuova versione, scelga **Invia la nuova versione**. Fino ad allora l’altra azienda ha la versione precedente.
+
+**Da sapere**
+
+- **Quando è accettato.** L’altra azienda ha allora il proprio ordine. Da un preventivo accettato Lei crea il Suo ordine di vendita con **Creare l'ordine**, come sempre.
+- **Quando torna indietro.** Modifichi prima il preventivo e invii la nuova versione. Un ordine può anche ripartire così com’è, con **Invia di nuovo**.
+- **Importi netti.** Tutti gli importi sono netti; la Sua IVA compare nel Suo documento. Una riga il cui totale non deriva da un prezzo in centesimi interi non si può inviare: l’app indica la riga e non viene inviato nulla.
+- **Quando il collegamento termina,** i documenti delle due aziende restano come sono. Ciò che era ancora in attesa non si può più accettare.
+
+**Vedi anche:** [Inviato da aziende collegate](#inviato-da-aziende-collegate) · [Lavorare con un’azienda collegata](#lavorare-con-unazienda-collegata) · [Preventivi](#preventivi)
+
+<!-- anchor: user.money.orders.received -->
+### Inviato da aziende collegate
+
+**Destinatari:** Amministratore · Proprietario
+
+Un fornitore collegato Le ha inviato un preventivo o un ordine, oppure un cliente collegato ha ordinato da Lei. Lei legge, risponde, e da lì nasce il Suo ordine.
+
+<!-- image: user-money-orders-received -->
+
+**Passaggi**
+
+1. Apra [Ordini di acquisto](https://fdittgen-png.github.io/deskilo/#/money/purchase-orders) per ciò che ha inviato un fornitore, oppure [Ordini clienti](https://fdittgen-png.github.io/deskilo/#/money/orders) per ciò che ha inviato un cliente. Si trova sopra l’elenco, sotto **Inviato da aziende collegate**, con il totale netto. Se fa parte di più aziende, **La aspetta** in Io lo conta tra ciò che c’è da decidere in questa.
+2. Lo tocchi per leggere le righe, il totale netto e le date. Se è stato inviato più di una volta, **Versioni** dice che cosa ha cambiato ogni versione.
+3. Scelga **Accetta**. Nasce il Suo documento: da un preventivo il Suo ordine di acquisto, che risulta già **Inviato**; da un ordine di vendita la bozza di un ordine di acquisto; da un ordine di acquisto la bozza di un ordine di vendita.
+4. Oppure scelga **Chiedi una modifica** per un preventivo, **Rimanda indietro** per un ordine, e scriva il motivo sotto **Che cosa deve cambiare**. L’altra azienda lo legge e può inviare una nuova versione.
+
+**Da sapere**
+
+- **Chi può rispondere.** Chi può scrivere l’ordine: con il diritto **Registrare le fatture dei fornitori** a ciò che inviano i fornitori, con **Emettere fatture e riconciliare pagamenti** a ciò che inviano i clienti. Gli altri non lo vedono.
+- **Aggiungi ai miei articoli.** Una riga di un fornitore che non è ancora un Suo articolo lo diventa con **Aggiungi ai miei articoli**. L’articolo non è in vendita: gli dia un prezzo di vendita e attivi **Può essere venduto** quando vuole venderlo. Se il fornitore indica un codice articolo, il prossimo ordine trova l’articolo da solo. Il pulsante c’è finché **Magazzino: articoli, posizioni, consegne, movimenti** è attivo, per chi può anche gestire i servizi e il magazzino, e non sulla riga di un servizio.
+- **Una nuova versione mentre legge.** La pagina la mostra e lo dice. Nulla è risposto finché non risponde a quella versione.
+- **Nella demo,** con lo sguardo di **Proprietario**, un preventivo di Kessler Conseil inviato due volte attende tra gli ordini di acquisto dell’Atelier du Marché.
+
+**Vedi anche:** [Ordini con aziende collegate](#ordini-con-aziende-collegate) · [Registrare una consegna](#registrare-una-consegna) · [Una fattura di un’azienda collegata](#una-fattura-di-unazienda-collegata)
 
 <!-- anchor: user.money.lines.service -->
 ### Scegliere una riga tra i propri servizi

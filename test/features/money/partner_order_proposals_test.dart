@@ -8,6 +8,7 @@ import 'dart:async';
 import 'package:deskilo/core/demo/data/fake_counterparts.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
+import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/features/me/providers/my_waiting_provider.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/presentation/orders/counterpart_proposal_sheet.dart';
@@ -446,6 +447,14 @@ void main() {
     await page.shared.refuse(page.workspaceId, id, version: sent.version, reason: 'Fewer', requestId: 'r');
     await _again(tester, page);
     expect(_waits, findsNothing);
+  });
+
+  testWidgets('the heading of what waits opens its section of the guide', (tester) async {
+    final page = await _open(tester, _phone);
+    page.receive(_first);
+    await _again(tester, page);
+    final help = find.descendant(of: _waits, matching: find.byType(HelpDot));
+    expect(tester.widget<HelpDot>(help).anchor, 'user.money.orders.received');
   });
 
   testWidgets('without the feature nothing waits', (tester) async {

@@ -7,6 +7,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/help/help_anchors_money.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -134,7 +136,17 @@ class _CounterpartCardState extends ConsumerState<CounterpartCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(name == null ? l10n.counterpartTitleSeveral : l10n.counterpartTitle(name), style: theme.textTheme.titleSmall),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    name == null ? l10n.counterpartTitleSeveral : l10n.counterpartTitle(name),
+                    style: theme.textTheme.titleSmall,
+                  ),
+                ),
+                HelpDot(l10n.featureInterWorkspaceOrdersTitle, anchor: MoneyHelpAnchor.moneyOrdersLinked),
+              ],
+            ),
             for (final words in (name == null ? [l10n.counterpartSendHintSeveral] : _standing(l10n, appFormatOf(context), row, name, revision))) ...[
               const SizedBox(height: AppSpacing.sm),
               Text(words),

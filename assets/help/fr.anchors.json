@@ -171,6 +171,8 @@
   "user.money.orders": "Commandes clients",
   "user.money.delivery-charges": "Frais de livraison",
   "user.money.customer-codes": "Codes des clients",
+  "user.money.orders.linked": "Commandes avec des entreprises liées",
+  "user.money.orders.received": "Envoyé par des entreprises liées",
   "user.money.lines.service": "Choisir une ligne parmi vos services",
   "user.money.goods-delivery": "Livrer les marchandises à part de la facture",
   "user.money.engagements": "Prestations suivies",

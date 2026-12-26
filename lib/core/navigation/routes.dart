@@ -315,8 +315,6 @@ abstract final class Routes {
       '/members/managed?member=$memberId';
   static String moneyEngagement(String id) => '/money/engagements/$id';
   static String moneyOrder(String id) => '/money/orders/$id';
-
-
   static String moneyOrderEdit(String id) => '/money/orders/$id/edit';
 
   /// The editor of the order [id], opened at the first part the draft still lacks.

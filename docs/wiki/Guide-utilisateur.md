@@ -3859,7 +3859,7 @@ Lorsqu’un client, un fournisseur ou un enseignant est une entreprise qui utili
 - Un code mal saisi, utilisé, expiré ou révoqué est refusé avec les mêmes mots. Redemander après une réponse perdue ne demande qu’une fois ; après un refus, utilisez un nouveau code.
 - Chaque partie met fin au lien avec **Mettre fin au lien**. Ses données, les messages depuis la fiche et la liste de ce qui est loué s’arrêtent alors. Vos fiches et vos documents restent.
 
-**Voir aussi:** [Clients facturés](#clients-facturés) · [Accès par compte d'un client facturé](#accès-par-compte-dun-client-facturé) · [Une facture d’une entreprise liée](#une-facture-dune-entreprise-liée)
+**Voir aussi:** [Clients facturés](#clients-facturés) · [Accès par compte d'un client facturé](#accès-par-compte-dun-client-facturé) · [Une facture d’une entreprise liée](#une-facture-dune-entreprise-liée) · [Commandes avec des entreprises liées](#commandes-avec-des-entreprises-liées)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Envoyer une facture directement à une entreprise liée
@@ -4155,6 +4155,58 @@ Votre client commande avec les numéros qu’il utilise lui-même. Vous voulez r
 - Qui peut voir les clients facturés voit les codes. Pour en ajouter ou en modifier, il faut aussi **Entrer et sortir des marchandises du stock**. Un code dont vous ne voulez plus n’est pas supprimé : désactivez **Utilisé**, et il ne trouve plus rien.
 
 **Voir aussi:** [Devis](#devis) · [Commandes clients](#commandes-clients) · [Livrer les marchandises à part de la facture](#livrer-les-marchandises-à-part-de-la-facture)
+
+<!-- anchor: user.money.orders.linked -->
+### Commandes avec des entreprises liées
+
+**Public:** Administrateur·rice · Propriétaire
+
+Votre client ou votre fournisseur utilise aussi DesKilo, et votre devis ou votre commande doit y arriver sans être saisi une deuxième fois.
+
+Les deux entreprises sont liées dans les deux sens : l’une est le client, l’autre le fournisseur (voir [Travailler avec une entreprise liée](#travailler-avec-une-entreprise-liée)). Toutes deux ont activé **Commandes avec des entreprises liées** dans [Fonctionnalités](https://fdittgen-png.github.io/deskilo/#/features). Pour un devis ou une commande client, il vous faut le droit **Émettre les factures et rapprocher les paiements** ; pour un bon de commande, le droit **Saisir les factures fournisseur**.
+
+<!-- image: user-money-orders-linked -->
+
+**Étapes**
+
+1. Envoyez le devis, confirmez la commande client ou envoyez le bon de commande comme toujours. Sa page porte alors une carte au nom de l’entreprise liée.
+2. Choisissez **Envoyer à … dans DesKilo**. Si le client ou le fournisseur est lié à plusieurs entreprises, il y a un bouton pour chacune. L’autre entreprise lit les conditions : le numéro, les lignes avec leurs quantités et leurs prix hors taxes, et les dates. Elle ne lit rien d’autre du document.
+3. La carte dit où en est le document : depuis quand il attend et dans quelle version, qu’il a été accepté, qu’il a été renvoyé et pourquoi, ou que le lien a pris fin.
+4. Quand le document a une nouvelle version, choisissez **Envoyer la nouvelle version**. Jusque-là, l’autre entreprise a la version précédente.
+
+**Bon à savoir**
+
+- **Une fois accepté.** L’autre entreprise a alors sa propre commande. À partir d’un devis accepté, vous créez votre commande client avec **Créer la commande**, comme toujours.
+- **S’il est renvoyé.** Modifiez d’abord le devis et envoyez sa nouvelle version. Une commande peut aussi repartir telle quelle, avec **Envoyer à nouveau**.
+- **Montants hors taxes.** Tous les montants sont hors taxes ; votre propre TVA figure dans votre propre document. Une ligne dont le total ne vient pas d’un prix en centimes entiers ne peut pas être envoyée : l’app nomme la ligne, et rien n’est envoyé.
+- **Quand le lien prend fin,** les documents des deux entreprises restent tels quels. Ce qui attendait encore ne peut plus être accepté.
+
+**Voir aussi:** [Envoyé par des entreprises liées](#envoyé-par-des-entreprises-liées) · [Travailler avec une entreprise liée](#travailler-avec-une-entreprise-liée) · [Devis](#devis)
+
+<!-- anchor: user.money.orders.received -->
+### Envoyé par des entreprises liées
+
+**Public:** Administrateur·rice · Propriétaire
+
+Un fournisseur lié vous a envoyé un devis ou une commande, ou un client lié a commandé chez vous. Vous lisez, vous répondez, et votre propre commande est créée à partir de là.
+
+<!-- image: user-money-orders-received -->
+
+**Étapes**
+
+1. Ouvrez [Bons de commande](https://fdittgen-png.github.io/deskilo/#/money/purchase-orders) pour ce qu’un fournisseur a envoyé, ou [Commandes clients](https://fdittgen-png.github.io/deskilo/#/money/orders) pour ce qu’un client a envoyé. Cela figure au-dessus de la liste, sous **Envoyé par des entreprises liées**, avec le total hors taxes. Si vous faites partie de plusieurs entreprises, **Vous attend** dans Moi le compte parmi ce qui est à décider dans celle-ci.
+2. Touchez-le pour lire les lignes, le total hors taxes et les dates. S’il a été envoyé plus d’une fois, **Versions envoyées** dit ce que chaque version a changé.
+3. Choisissez **Accepter**. Votre propre document est créé : à partir d’un devis, votre bon de commande, déjà marqué **Envoyée** ; à partir d’une commande client, le brouillon d’un bon de commande ; à partir d’un bon de commande, le brouillon d’une commande client.
+4. Ou choisissez **Demander une modification** pour un devis, **Renvoyer** pour une commande, et écrivez le motif sous **Ce qui doit changer**. L’autre entreprise le lit et peut envoyer une nouvelle version.
+
+**Bon à savoir**
+
+- **Qui peut répondre.** Qui peut écrire la commande : avec le droit **Saisir les factures fournisseur**, à ce que les fournisseurs envoient ; avec **Émettre les factures et rapprocher les paiements**, à ce que les clients envoient. Les autres ne le voient pas.
+- **Ajouter à mes articles.** Une ligne d’un fournisseur qui n’est pas encore un de vos articles le devient avec **Ajouter à mes articles**. L’article n’est pas en vente : donnez-lui un prix de vente et activez **Peut être vendu** quand vous voulez le vendre. Si le fournisseur donne un code article, la prochaine commande trouve l’article d’elle-même. Le bouton est là tant que **Stock : articles, emplacements, livraisons, mouvements** est activé, pour qui peut aussi gérer les services et le stock, et pas sur la ligne d’une prestation.
+- **Une nouvelle version pendant votre lecture.** La page l’affiche et le dit. Rien n’est répondu tant que vous n’avez pas répondu à cette version.
+- **Dans la démo,** avec le regard **Le propriétaire**, un devis de Kessler Conseil envoyé deux fois attend dans les bons de commande de l’Atelier du Marché.
+
+**Voir aussi:** [Commandes avec des entreprises liées](#commandes-avec-des-entreprises-liées) · [Enregistrer une livraison](#enregistrer-une-livraison) · [Une facture d’une entreprise liée](#une-facture-dune-entreprise-liée)
 
 <!-- anchor: user.money.lines.service -->
 ### Choisir une ligne parmi vos services

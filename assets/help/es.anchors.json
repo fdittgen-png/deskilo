@@ -171,6 +171,8 @@
   "user.money.orders": "Pedidos de clientes",
   "user.money.delivery-charges": "Gastos de entrega",
   "user.money.customer-codes": "Códigos de los clientes",
+  "user.money.orders.linked": "Pedidos con empresas vinculadas",
+  "user.money.orders.received": "Enviado por empresas vinculadas",
   "user.money.lines.service": "Elegir una línea entre sus servicios",
   "user.money.goods-delivery": "Entregar mercancías aparte de la factura",
   "user.money.engagements": "Servicios en curso",
