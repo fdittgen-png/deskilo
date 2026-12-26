@@ -4397,6 +4397,7 @@ public,project_entries,table,27,item,uuid,false,,,,false,public.item_variants.it
 public,project_entries,table,28,variant,uuid,false,,,,false,public.item_variants.id,The variant of the item that was sold.
 public,project_entries,table,29,review,text,false,,,,false,,"How far a member's own time is: empty is posted, awaiting a decision, or returned to the member."
 public,project_entries,table,30,event,uuid,false,,,,false,,The request of the last time the entry was sent for a decision.
+public,project_entries,table,31,reservation,uuid,false,,,,false,public.reservations.id,"The booking of a place this event was made of, or the time made of that event; the booking lives on without it."
 public,project_task_links,table,1,workspace_id,uuid,true,,,,false,public.project_tasks.workspace_id; public.project_tasks.workspace_id,
 public,project_task_links,table,2,project,uuid,true,,,,false,public.project_tasks.project; public.project_tasks.project,
 public,project_task_links,table,3,from_task,uuid,true,,,,true,public.project_tasks.id,
