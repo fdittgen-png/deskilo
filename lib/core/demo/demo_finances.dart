@@ -109,6 +109,7 @@ List<FinanceInvoice> _billedOf(
       billingOnly: true,
       paymentReference: i.paymentReference,
       billedAs: billedAs,
+      creditsInvoice: i.creditsInvoice,
     ),
 ];
 
@@ -122,8 +123,7 @@ FinanceOverview _overviewOf(
     for (final i in money.invoices)
       if (i.memberId == me &&
           i.voidedAt == null &&
-          i.kind != InvoiceKind.settlement &&
-          i.totalCents > 0)
+          i.kind != InvoiceKind.settlement)
         i,
   ];
   FinanceInvoice row(Invoice i) {
@@ -156,6 +156,8 @@ FinanceOverview _overviewOf(
       currency: i.currency,
       state: i.settledByInvoiceId != null
           ? FinanceState.closed
+          : i.isCreditNote
+          ? _creditState(money.invoiceMatchesStore[i.id])
           : paid <= 0
           ? FinanceState.open
           : paid >= i.totalCents
@@ -165,6 +167,7 @@ FinanceOverview _overviewOf(
       lastReminderAt: reminders.isEmpty ? null : reminders.last,
       timezone: zones[i.workspaceId],
       paymentReference: _referenceOf(i, open: open),
+      creditsInvoice: i.creditOfInvoiceId != null,
     );
   }
 
@@ -186,6 +189,14 @@ FinanceOverview _overviewOf(
     ],
   );
 }
+
+/// Where a credit note stands by what was paid back on it, [match], as the server says it: open until then, waiting while a
+/// second person has yet to approve it.
+FinanceState _creditState(InvoiceMatch? match) => match == null
+    ? FinanceState.open
+    : match.pending
+    ? FinanceState.awaitingValidation
+    : FinanceState.refunded;
 
 /// #5212 — the reference a Demo invoice asks its payer to quote: the one the
 /// server freezes at issue (`legal_snapshot.rf`, #5209), which for a Demo
@@ -259,6 +270,7 @@ List<AccountActivity> _invoiceRows(_Space s, String me) => [
             ? 'regrouped'
             : 'issued',
         amountCents: i.totalCents,
+        creditsInvoice: i.creditOfInvoiceId != null,
       ),
 ];
 
