@@ -4,6 +4,8 @@
 // known of it, where the server keeps no record yet, or where the record could not be read.
 import 'dart:convert';
 
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/features/workspace/data/supabase_feature_choices.dart';
@@ -184,14 +186,14 @@ void main() {
 
   test('a server of before, which has no such function, says nothing of any switch', () async {
     final before = await _answered({
-      'code': 'PGRST202',
+      'code': PgCode.pgrstFunctionNotFound,
       'message': 'Could not find the function public.feature_choices_v1(p_workspace) in the schema cache',
     }, status: 404);
     expect(before, isEmpty);
   });
 
   test('any other refusal of the server is passed on', () async {
-    final refused = _answered({'code': 'DKN01', 'message': 'only an owner sees who chose the features'}, status: 400);
+    final refused = _answered({'code': DkCode.dkn01, 'message': 'only an owner sees who chose the features'}, status: 400);
     await expectLater(refused, throwsA(isA<PostgrestException>()));
   });
 

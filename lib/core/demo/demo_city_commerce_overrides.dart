@@ -19,7 +19,6 @@ import '../../features/money/providers/rental_charge_providers.dart';
 import '../../features/money/providers/room_rental_providers.dart';
 import '../../features/money/providers/sales_contribution_providers.dart';
 import '../../features/money/providers/service_fulfilment_providers.dart';
-import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/providers/customer_kpi_providers.dart';
 import '../../features/workspace/providers/item_kpi_providers.dart';
 import '../../features/workspace/providers/kpi_providers.dart';
@@ -37,6 +36,7 @@ import 'data/demo_orders_domain.dart'
         deliveryChargesOfBusiness,
         orderDiscountMost,
         partialDeliveryOfBusiness;
+import 'data/demo_workspace_domain.dart';
 import 'data/fake_billing_customers.dart' show FakeBillingCustomerRepository;
 import 'data/fake_business_payables.dart';
 import 'data/fake_business_receivables.dart';

@@ -2,6 +2,7 @@
 //
 // A booking made before the business switched its places off: what takes more of a place (another one, a later end, a
 // longer time) names the function it needs, and what gives some back still works.
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/features/plan/domain/half_day_windows.dart';
@@ -47,7 +48,7 @@ Reservation _running() => _morning().copyWith(
 class _Refusing extends FakeReservationRepository {
   @override
   Future<void> updateTimes(String reservationId, {required DateTime startsAt, required DateTime endsAt}) async =>
-      throw const PostgrestException(message: 'place booking is off in this workspace', code: '55000');
+      throw const PostgrestException(message: 'place booking is off in this workspace', code: PgCode.objectNotInPrerequisiteState);
 }
 
 /// A business of half days that books places or not.

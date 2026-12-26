@@ -2,7 +2,8 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../core/backend/schema_version.dart';
+import '../../../core/backend/schema_version.dart' show isMissingFunction;
+import '../../../core/trace/trace_logger.dart';
 import '../domain/feature_choice.dart';
 import '../domain/workspace_feature.dart';
 import '../domain/workspace_feature_keys.dart';
@@ -19,10 +20,11 @@ class SupabaseFeatureChoices implements FeatureChoicesReader {
     try {
       final json = await _client.rpc<Object?>('feature_choices_v1', params: {'p_workspace': workspaceId});
       return _featureChoicesOf(json);
-    } on PostgrestException catch (e) {
+    } on Object catch (e, st) {
+      if (e is! PostgrestException || !isMissingFunction(e)) rethrow;
       // a server of before keeps no such record: nothing is known of any switch
-      if (isMissingFunction(e)) return const {};
-      rethrow;
+      TraceLogger.instance.log(TraceLevel.debug, 'workspace', 'feature_choices_v1: not on this server', error: e, stackTrace: st);
+      return const {};
     }
   }
 }

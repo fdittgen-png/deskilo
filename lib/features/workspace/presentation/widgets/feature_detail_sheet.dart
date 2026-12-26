@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../domain/workspace_feature.dart';
@@ -232,7 +233,7 @@ class _ChoiceLine extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final choice = ref.watch(featureChoicesProvider).value?[feature];
+    final choice = ref.watch(featureChoicesProvider).settled?[feature];
     // another person may have switched it since this page was read: the line would contradict the one above it
     if (choice == null || choice.on != on) return const SizedBox.shrink();
     final line = featureChoiceLine(context.l10n, ref.watch(appFormatProvider), choice);
