@@ -6,7 +6,7 @@
 -- A function that is switched off is refused by the server, not only hidden by the app: tax, money, services and
 -- customers. Each function below asks after the right, so somebody without the right hears that first. Refused is what
 -- is new; reading, correcting, closing and ending what is there goes on.
--- supabase/tests/database/1402_money_refuses_when_off.sql names every function and its reason, also those that are not
+-- supabase/tests/database/1403_money_refuses_when_off.sql names every function and its reason, also those that are not
 -- patched here because the app offers them while the switch is off: record_invoice_reminder and place_dunning_hold (a
 -- reminder sent by hand and its hold), buy_package (a package is no carnet) and match_invoice (it closes what is open).
 
@@ -33,7 +33,7 @@ begin
   end if;
   if jsonb_array_length(p_rates) > 0 and v_defaults <> 1 then$n$);
   if v_def is null then
-    raise exception '1402: the set_vat_rates anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the set_vat_rates anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -50,7 +50,7 @@ begin
         perform public.set_vat_rates(v_ws, p_tax -> 'rates');
         perform set_config('deskilo.first_vat_rates', '', true);$n$);
   if v_def is null then
-    raise exception '1402: the create_business_v1 anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the create_business_v1 anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -68,7 +68,7 @@ begin
   end if;
   if p_treatment not in ('auto', 'domestic', 'reverse_charge', 'export', 'exempt') then$n$);
   if v_def is null then
-    raise exception '1402: the set_member_vat_treatment anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the set_member_vat_treatment anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -84,7 +84,7 @@ begin
     $n$  perform public.require_feature(p_workspace_id, 'salesTax');
   if not exists (select 1 from public.members m$n$);
   if v_def is null then
-    raise exception '1402: the set_tax_exemption_certificate anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the set_tax_exemption_certificate anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -101,7 +101,7 @@ begin
     $n$  perform public.require_feature(p_workspace_id, 'numberSequences');
   insert into public.number_sequences (workspace_id, journal)$n$);
   if v_def is null then
-    raise exception '1402: the set_number_sequence anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the set_number_sequence anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -117,7 +117,7 @@ begin
     $n$  perform public.require_feature(p_workspace_id, 'vatDeclarations');
   if not public.workspace_charges_vat(p_workspace_id) then$n$);
   if v_def is null then
-    raise exception '1402: the save_vat_declaration anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the save_vat_declaration anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -136,7 +136,7 @@ begin
     perform public.require_feature(p_workspace, 'billingCustomers');
   end if;$n$);
   if v_def is null then
-    raise exception '1402: the billing_customer_create_once anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the billing_customer_create_once anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -154,7 +154,7 @@ begin
       perform set_config('deskilo.customer_from_file', '', true);
       return v_id;$n$);
   if v_def is null then
-    raise exception '1402: the take_on_write anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the take_on_write anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -172,7 +172,7 @@ begin
   end if;
   v_code := btrim(coalesce(p_group ->> 'code', ''));$n$);
   if v_def is null then
-    raise exception '1402: the save_customer_group_v1 anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the save_customer_group_v1 anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -190,7 +190,7 @@ begin
   end if;
   select * into v_member from public.members m$n$);
   if v_def is null then
-    raise exception '1402: the set_customer_group_v1 anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the set_customer_group_v1 anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -208,7 +208,7 @@ begin
   end if;
   -- the customer is held until the end, so two saves of its addresses follow each other and the later default wins$n$);
   if v_def is null then
-    raise exception '1402: the save_customer_address_v1 anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the save_customer_address_v1 anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -224,7 +224,7 @@ begin
     $n$  if v_clean = '{}'::jsonb then return; end if;
   perform public.require_feature(p_workspace_id, 'onlinePayments');$n$);
   if v_def is null then
-    raise exception '1402: the set_payment_credentials anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the set_payment_credentials anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -242,7 +242,7 @@ begin
   end if;
   update public.workspaces set dunning_rules = coalesce(p_rules, '{}'::jsonb)$n$);
   if v_def is null then
-    raise exception '1402: the set_dunning_rules anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the set_dunning_rules anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -263,7 +263,7 @@ begin
   end if;
   update public.workspaces set invoice_pdf_template = p_template where id = p_workspace_id;$n$);
   if v_def is null then
-    raise exception '1402: the set_invoice_pdf_template anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the set_invoice_pdf_template anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -281,7 +281,7 @@ begin
   end if;
   v_before := public.effective_payment_terms(p_member_id) - 'source';$n$);
   if v_def is null then
-    raise exception '1402: the request_payment_terms_change anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the request_payment_terms_change anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -300,7 +300,7 @@ begin
   end if;
   insert into public.services (workspace_id, name, price_cents, vat_rate_id, supply_class, description,$n$);
   if v_def is null then
-    raise exception '1402: the create_service_v1 anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the create_service_v1 anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -316,7 +316,7 @@ begin
     $n$  if v_done is not null then return v_done; end if;
   perform public.require_feature(p_workspace_id, 'services');$n$);
   if v_def is null then
-    raise exception '1402: the record_service_charge_v1 anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the record_service_charge_v1 anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -419,10 +419,10 @@ begin
   end if;
   if coalesce(p_provider, v_provider) is distinct from 'fr_pa' then return; end if;$n$);
   if v_def is null then
-    raise exception '1402: the einvoice_require_own_account anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the einvoice_require_own_account anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
 $patch$;
 
-select public.set_deskilo_schema_version(1402);
+select public.set_deskilo_schema_version(1403);
