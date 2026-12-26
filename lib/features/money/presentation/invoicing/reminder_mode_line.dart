@@ -9,8 +9,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../providers/money_providers.dart';
+import '../screens/money_view_data.dart';
 import '../widgets/dunning_rules_dialog.dart';
 
+/// How reminders go out, with the way to their rules while reminders are switched on: rules cannot be changed while
+/// they are off.
 class ReminderModeLine extends ConsumerWidget {
   const ReminderModeLine({super.key});
 
@@ -33,12 +36,13 @@ class ReminderModeLine extends ConsumerWidget {
             ),
           ),
         ),
-        TextButton(
-          key: const ValueKey('reminder-mode-rules'),
-          style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
-          onPressed: () => showDunningRulesDialog(context, ref),
-          child: Text(l10n.reminderModeRules),
-        ),
+        if (MoneyViewData.remindersOn(ref))
+          TextButton(
+            key: const ValueKey('reminder-mode-rules'),
+            style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+            onPressed: () => showDunningRulesDialog(context, ref),
+            child: Text(l10n.reminderModeRules),
+          ),
       ],
     );
   }

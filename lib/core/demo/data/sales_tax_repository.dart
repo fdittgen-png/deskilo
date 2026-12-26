@@ -25,6 +25,9 @@ class FakeSalesTaxRepository implements SalesTaxRepository {
   )?
   statedFor;
 
+  /// Refuses while sales tax is off in the business named; the Demo wires it, a test that wires none has it on.
+  void Function(String workspaceId)? requireSalesTax;
+
   /// memberId -> its certificates.
   final Map<String, List<TaxExemptionCertificate>> certificates = {};
   int _next = 0;
@@ -43,6 +46,7 @@ class FakeSalesTaxRepository implements SalesTaxRepository {
 
   @override
   Future<void> saveCertificate(TaxExemptionCertificateDraft draft) async {
+    requireSalesTax?.call(draft.workspaceId);
     (certificates[draft.memberId] ??= []).insert(
       0,
       TaxExemptionCertificate(

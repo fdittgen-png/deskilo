@@ -46,7 +46,7 @@ update public.mcp_limits set calls_per_minute = 1000, mutations_per_minute = 100
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, booking_rules, feature_flags)
 values ('00000000-0000-4000-8000-0000049960c1', 'MCP quote series', 'FR', 'EUR', 'Europe/Paris',
         '00000000-0000-4000-8000-0000049960d1', 'dev', '{"open_weekdays":[1,2,3,4,5]}',
-        '{"mcpAccess": true, "setupGuide": true, "invoicing": true, "standaloneInvoicing": true, "customerQuotes": true}');
+        '{"mcpAccess": true, "setupGuide": true, "invoicing": true, "standaloneInvoicing": true, "customerQuotes": true, "numberSequences": true}');
 insert into public.members (workspace_id, user_id, is_owner, is_admin, status) values
  ('00000000-0000-4000-8000-0000049960c1', '00000000-0000-4000-8000-0000049960d1', true, true, 'active'),
  ('00000000-0000-4000-8000-0000049960c1', '00000000-0000-4000-8000-0000049960d2', false, false, 'active');

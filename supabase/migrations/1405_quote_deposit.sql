@@ -98,8 +98,8 @@ returns text language sql immutable set search_path = '' as $fn$
   select coalesce('{"fr": "devis ", "de": "Angebot ", "es": "presupuesto ", "it": "preventivo "}'::jsonb ->> l.lang, 'quote ')
          || p_reference
          || case when p_percent is null then ''
-                 else ' (' || case when l.lang in ('fr', 'de', 'es', 'it') then replace(trim_scale(p_percent)::text, '.', ',')
-                                   else trim_scale(p_percent)::text end || ' %)' end
+                 else ' (' || replace(trim_scale(p_percent)::text, '.',
+                                      coalesce('{"fr": ",", "de": ",", "es": ",", "it": ","}'::jsonb ->> l.lang, '.')) || ' %)' end
     from (select lower(left(coalesce(btrim(p_lang), 'en'), 2)) as lang) l
 $fn$;
 
@@ -745,11 +745,11 @@ begin
      $n$      case when i.total_cents < 0 or i.credit_of_invoice_id is not null then 'credit_note' else 'invoice' end, v_day,$n$)) x (n, fn, old, new) order by n loop
     v_def := pg_temp.anchor_replace(pg_get_functiondef(p.fn::regprocedure), p.old, p.new);
     if v_def is null then
-      raise exception '1403: anchor % of % is not found exactly once', p.n, p.fn using errcode = 'P0001';
+      raise exception '1405: anchor % of % is not found exactly once', p.n, p.fn using errcode = 'P0001';
     end if;
     execute v_def;
   end loop;
 end
 $patch$;
 
-select public.set_deskilo_schema_version(1403);
+select public.set_deskilo_schema_version(1405);

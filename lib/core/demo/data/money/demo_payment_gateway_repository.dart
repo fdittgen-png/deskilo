@@ -11,6 +11,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;
 
 import '../demo_money.dart';
+import '../demo_workspace_domain.dart';
 
 /// #3961 — what the Demo's stand-in for the provider's page answers.
 enum DemoPaymentOutcome { paid, cancelled, noAnswer }
@@ -123,6 +124,10 @@ class DemoPaymentGateway implements PaymentGatewayRepository {
     PaymentProvider provider,
     Map<String, String> config,
   ) async {
+    if (config.values.any((v) => v.trim().isNotEmpty)) {
+      _m.functions?.require(WorkspaceFeature.onlinePayments, workspaceId,
+          oneOf: const [WorkspacePermission.manageIntegrations]);
+    }
     _m.savedPaymentConfigs.add((provider, config));
   }
 

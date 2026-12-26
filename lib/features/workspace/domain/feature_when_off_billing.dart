@@ -39,6 +39,7 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
   WorkspaceFeature.numberSequences: KeepsApplying(
     'the stored prefixes, digits and restarts go on numbering each document, but a credit note takes the series of the '
     'invoices; the page that edits them goes',
+    functions: ['set_number_sequence'],
   ),
   WorkspaceFeature.workspaceStatus: Refuses(
     ['kpi_customer_quality', 'kpi_sales_quality'],
@@ -56,10 +57,12 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
   ),
   WorkspaceFeature.vatCounterparty: KeepsApplying(
     'the VAT treatment stored for a member goes on applying to their invoices; only the tile that sets it goes',
+    functions: ['set_member_vat_treatment'],
   ),
   WorkspaceFeature.memberPaymentTerms: KeepsApplying(
     'the payment terms stored for a member go on deciding when their invoice is due; only the pages that show and '
     'change them go',
+    functions: ['request_payment_terms_change'],
   ),
   WorkspaceFeature.paymentTermProfiles: Refuses(
     [
@@ -82,7 +85,7 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
     'the price of an accessory on a seat, in the plan and on the monthly bill',
   ),
   WorkspaceFeature.onlinePayments: Refuses(
-    ['open_payment_intent', 'open_standalone_payment_intent_v1'],
+    ['open_payment_intent', 'open_standalone_payment_intent_v1', 'set_payment_credentials'],
     'the button that pays a bill online and the page of the payment provider',
   ),
   WorkspaceFeature.invoicing: Refuses(
@@ -93,21 +96,23 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
     'the right of an administrator to issue invoices; the owner keeps it',
     ownSentence: true,
   ),
-  WorkspaceFeature.dunning: ShownNoMore(
+  WorkspaceFeature.dunning: Refuses(
+    ['set_dunning_rules'],
     'the levels of a late invoice, their letters and the mark that a reminder is due',
   ),
   WorkspaceFeature.memberReports: ShownNoMore('the financial agreement and the monthly report of payments'),
   WorkspaceFeature.vatManagement: KeepsApplying(
     'the stored VAT rates go on applying to every invoice; only the pages of the rates and returns go',
+    functions: ['set_vat_rates'],
   ),
   WorkspaceFeature.vatDeclarations: Refuses(
-    ['open_hmrc_connection_v1'],
+    ['open_hmrc_connection_v1', 'save_vat_declaration'],
     'the pages of the VAT returns and their attention lines',
   ),
   WorkspaceFeature.einvoiceCustomerDelivery: Refuses(
     [
       'einvoice_delivery_file_into_inbox_v1', 'einvoice_delivery_unreadable_v1', 'einvoice_upload_store_v1',
-      'ingest_einvoice',
+      'ingest_einvoice', 'set_einvoice_credentials',
     ],
     "the sending of an invoice straight to the customer's own service, and the inbox of received ones",
   ),
@@ -125,7 +130,11 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
   ),
   WorkspaceFeature.invoiceJourney: ShownNoMore('the steps on an invoice that say whose move it is'),
   WorkspaceFeature.billingCustomers: Refuses(
-    ['site_rental_book_v1', 'space_rental_book_series_v1', 'space_rental_book_v2'],
+    [
+      'billing_customer_create_once', 'billing_customer_create_v1', 'save_customer_address_v1',
+      'save_customer_group_v1', 'set_customer_group_v1',
+      'site_rental_book_v1', 'space_rental_book_series_v1', 'space_rental_book_v2',
+    ],
     'the pages of the customers with their groups, orders and engagements',
   ),
   WorkspaceFeature.customerQuotes: Refuses(
@@ -178,7 +187,7 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
     'the VAT rate and the deductible share on an expense',
   ),
   WorkspaceFeature.salesTax: Refuses(
-    ['create_invoice'],
+    ['create_invoice', 'set_tax_exemption_certificate'],
     "the invoices of a business in a country with a sales tax, and a member's exemption certificates",
   ),
   WorkspaceFeature.accountingPeriods: Refuses(

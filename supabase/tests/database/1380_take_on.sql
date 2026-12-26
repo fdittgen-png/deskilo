@@ -60,7 +60,7 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
   from generate_series(1, 6) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, feature_flags)
 select pg_temp.u(n), 'Shop ' || n, 'FR', 'EUR', 'Europe/Paris', pg_temp.u(case n when 101 then 1 else 5 end), 'dev',
-       '{"purchases": true, "supplyExpenses": true, "stockManagement": true, "services": true, "customRoles": true}'
+       '{"purchases": true, "supplyExpenses": true, "stockManagement": true, "services": true, "customRoles": true, "invoicing": true, "billingCustomers": true}'
   from unnest(array[101, 102]) n;
 -- 1 owns the business; 2 looks after its customers; 3 its purchases; 4 belongs to it without a right; 5 owns the other
 -- business; 6 belongs to none
@@ -145,7 +145,7 @@ select is(pg_temp.verdict(pg_temp.batch('customers', 'a'), 1), 'accepted', 'a cu
 select is(pg_temp.verdict(pg_temp.batch('customers', 'a'), 3), 'refused DKU03', 'the refusal of the writer is kept with its code');
 select is((select refusal ->> 'message' from public.take_on_rows where batch_id = pg_temp.batch('customers', 'a') and line = 3),
   'a billing customer needs a name or a company', 'and with its words');
-select is(pg_temp.verdict(pg_temp.batch('customers', 'a'), 7), 'refused 22023', 'a capacity the writer does not know is refused');
+select is(pg_temp.verdict(pg_temp.batch('customers', 'a'), 7), 'refused DKG11 capacity unknown', 'a capacity the writer does not know is refused');
 select is((select remarks from public.take_on_rows where batch_id = pg_temp.batch('customers', 'a') and line = 1),
   (select jsonb_build_array(jsonb_build_object('alike', 'name', 'record_id', id)) from had where what = 'customer'), 'a name like an existing one is a remark with its record');
 select is((select remarks from public.take_on_rows where batch_id = pg_temp.batch('customers', 'a') and line = 2),

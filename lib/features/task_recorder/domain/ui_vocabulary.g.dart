@@ -6335,6 +6335,7 @@ const Set<String> uiKeys = {
   'setup-step-elsewhere',
   'setup-step-one-column',
   'setup-step-preview',
+  'setup-step-switched-off',
   'setup-step-two-panes',
   'setup-step-waits',
   'setup-vat-empty',
