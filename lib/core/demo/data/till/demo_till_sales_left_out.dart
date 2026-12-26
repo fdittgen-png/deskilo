@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The Demo counts the sales its own till made, by the server's rule: the business's days, the corrections beside the sales,
+// The Demo counts the sales its own till made, by the server's rule: the business's days,
+// the corrections beside the sales,
 // an invoice paid at the till left aside.
 import '../../../../features/money/domain/counter_book.dart';
 import '../../../../features/money/domain/till_sales_left_out.dart';
@@ -35,10 +36,15 @@ class DemoTillSalesLeftOut implements TillSalesLeftOutReader {
         final site = till == null ? null : await siteOfTill(period.workspaceId, till);
         if ((site ?? fallback ?? issuer) != issuer) continue;
       }
-      final sum = sums[r.currency] ?? (currency: r.currency, sales: 0, salesMinor: 0, corrections: 0, correctionsMinor: 0);
-      sums[r.currency] = r.kind == 'sale'
-          ? (currency: r.currency, sales: sum.sales + 1, salesMinor: sum.salesMinor + r.totalMinor, corrections: sum.corrections, correctionsMinor: sum.correctionsMinor)
-          : (currency: r.currency, sales: sum.sales, salesMinor: sum.salesMinor, corrections: sum.corrections + 1, correctionsMinor: sum.correctionsMinor + r.totalMinor);
+      final sale = r.kind == 'sale';
+      final sum = sums[r.currency];
+      sums[r.currency] = (
+        currency: r.currency,
+        sales: (sum?.sales ?? 0) + (sale ? 1 : 0),
+        salesMinor: (sum?.salesMinor ?? 0) + (sale ? r.totalMinor : 0),
+        corrections: (sum?.corrections ?? 0) + (sale ? 0 : 1),
+        correctionsMinor: (sum?.correctionsMinor ?? 0) + (sale ? 0 : r.totalMinor),
+      );
     }
     return [for (final c in sums.keys.toList()..sort()) sums[c]!];
   }

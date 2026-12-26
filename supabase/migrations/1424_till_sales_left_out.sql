@@ -31,11 +31,10 @@ declare
   v_tz text;
   v_unassigned boolean;
 begin
-  if auth.uid() is null or public.mcp_is_delegated()
-     or not exists (select 1 from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active')
-     or not (public.has_permission(p_workspace_id, 'viewFinances') or public.has_permission(p_workspace_id, 'exportData')) then
-    raise exception 'you may not read the books' using errcode = 'DKN01';
-  end if;
+  -- one of the two rights is enough; without the one, the refusal is about the other
+  perform public.command_actor(p_workspace_id,
+    case when public.has_permission(p_workspace_id, 'exportData') then 'exportData' else 'viewFinances' end,
+    null, 'you may not read the books');
   if p_from is null or p_to is null or p_to < p_from then
     raise exception 'a period runs from a day to a later one' using errcode = 'DKN02', detail = 'period';
   end if;
