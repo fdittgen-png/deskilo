@@ -53,7 +53,7 @@ begin
   v_def := pg_temp.anchor_replace(v_def, $o$preferred = v_preferred, active = v_active,$o$,
     $n$preferred = v_preferred, active = v_active, per_unit = v_per_unit,$n$);
   if v_def is null then
-    raise exception '1401: a save_customer_item_code_v1 anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1402: a save_customer_item_code_v1 anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -67,7 +67,7 @@ begin
   v_def := pg_temp.anchor_replace(pg_get_functiondef('public.customer_item_codes_v1(uuid, uuid, uuid)'::regprocedure),
     $o$'preferred', c.preferred, 'active', c.active,$o$, $n$'preferred', c.preferred, 'per_unit', c.per_unit, 'active', c.active,$n$);
   if v_def is null then
-    raise exception '1401: the customer_item_codes_v1 anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1402: the customer_item_codes_v1 anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -235,7 +235,7 @@ begin
     select p_workspace_id, v_delivery, v_dl, c.o, c.value
       from jsonb_array_elements_text(v_unit_codes -> v_line_id::text) with ordinality c (value, o);$n$);
   if v_def is null then
-    raise exception '1401: a deliver_goods_v1 anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1402: a deliver_goods_v1 anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -283,7 +283,7 @@ begin
               -- the customer's codes of the units: how many a line needs today, and which ones left
               || public.goods_delivery_unit_codes_json(o.workspace_id, 'order', o.id)$n$);
   if v_def is null then
-    raise exception '1401: the customer_order_json anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1402: the customer_order_json anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
   v_def := pg_temp.anchor_replace(pg_get_functiondef('public.goods_delivery_facts_v1(uuid, text, uuid)'::regprocedure),
@@ -291,7 +291,7 @@ begin
     $n$public.goods_delivery_tracking(p_workspace_id, p_source_kind, p_source_id))
     || public.goods_delivery_unit_codes_json(p_workspace_id, p_source_kind, p_source_id);$n$);
   if v_def is null then
-    raise exception '1401: the goods_delivery_facts_v1 anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1402: the goods_delivery_facts_v1 anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -299,4 +299,4 @@ $patch$;
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1401);
+select public.set_deskilo_schema_version(1402);
