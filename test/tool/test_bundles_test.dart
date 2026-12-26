@@ -179,6 +179,7 @@ void main() {
       expect(why('${main}matchesGoldenFile("a.png")'), contains('goldens'));
       expect(why('${main}tz.initializeTimeZones();'), contains('time-zone'));
       expect(why('${main}setUpAll(loadRealFonts);'), contains('real fonts'));
+      expect(why("${main}await FontLoader('Roboto').load();"), contains('real fonts'));
       expect(
         why('${main}setUpAll(() => loadSheetFonts(always: true));'),
         contains('real fonts'),
