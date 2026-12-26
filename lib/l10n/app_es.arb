@@ -32461,10 +32461,6 @@
   "@stockEditInventoryUnitChoice": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditInventoryUnitFixed": "Fija: el stock ya se ha movido en esta unidad.",
-  "@stockEditInventoryUnitFixed": {
-    "description": "The note under the inventory unit in an item's stock editor once the stock has moved: the unit can no longer change"
-  },
   "stockEditItemTitle": "Ajustes de existencias de {item}",
   "@stockEditItemTitle": {
     "placeholders": {
@@ -32478,7 +32474,7 @@
   "@stockEditNoRight": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditPurchasable": "Se puede comprar",
+  "stockEditPurchasable": "Compro este artículo",
   "@stockEditPurchasable": {
     "description": "#4169 the stock editors: a label or message"
   },
@@ -32498,7 +32494,7 @@
   "@stockEditSave": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditSellable": "Se puede vender",
+  "stockEditSellable": "Vendo este artículo",
   "@stockEditSellable": {
     "description": "#4169 the stock editors: a label or message"
   },
@@ -32676,6 +32672,8 @@
   "stockItemAddTitle": "Añadir un artículo",
   "stockItemAttentionLow": "Existencias bajas",
   "stockItemAttentionNoPrice": "Sin precio",
+  "stockItemCodeCheckHint": "La última cifra no encaja con las demás. Revise el código o guárdelo tal cual.",
+  "stockItemCodeTakenBy": "«{name}» ya tiene este código.",
   "stockItemEditDetails": "Editar el artículo",
   "stockItemEditGroup": "Cambiar de grupo",
   "stockItemEditHome": "Cambiar la ubicación habitual",
@@ -32688,20 +32686,21 @@
   "stockItemFactVat": "IVA",
   "stockItemFilterAll": "Todos los artículos",
   "stockItemFilterNoHome": "Sin ubicación habitual",
+  "stockItemFixedOnceMoved": "No se puede cambiar una vez que el stock se ha movido.",
   "stockItemFormBeforeVat": "{net} sin IVA · IVA {rate}",
   "stockItemFormMoved": "Otra persona cambió este artículo mientras tanto. Guardado ahora: {stored}. Compruebe los campos y guarde de nuevo.",
   "stockItemFormPartly": "Guardado: {saved}. Sin guardar: {open}. {reason}",
   "stockItemFormPriceVat": "Precio con IVA",
   "stockItemFormServiceSettings": "Categoría, promoción y página pública",
   "stockItemFormServicesBy": "El nombre, el precio, el tipo de IVA y la descripción los cambia quien tiene el permiso «{permission}».",
-  "stockItemFormStockBy": "La unidad, el código de barras, la ubicación y la unidad de venta los cambia quien tiene el permiso «{permission}».",
+  "stockItemFormStockBy": "La unidad, el código de barras, la ubicación, la unidad de venta y si se vende o se compra los cambia quien tiene el permiso «{permission}».",
   "stockItemNewBarcode": "Código de barras (opcional)",
   "stockItemNewHome": "Ubicación habitual (opcional)",
   "stockItemNewName": "Nombre",
   "stockItemNewNameRequired": "Dé un nombre al artículo.",
   "stockItemNewNoHome": "Ninguna todavía",
   "stockItemNewOption": "Crear un artículo nuevo",
-  "stockItemNewPriceInvalid": "Introduzca un precio o déjelo vacío.",
+  "stockItemNewPriceInvalid": "Esto no es un precio. Introduzca uno como 4,50, o 0 si es gratuito.",
   "stockItemNewTitle": "Nuevo artículo",
   "stockItemNewUnit": "Contado en",
   "stockItemNoGroup": "En ningún grupo",
@@ -32712,7 +32711,7 @@
   "stockItemPartItem": "el artículo nuevo",
   "stockItemPartSaleUnit": "unidad de venta",
   "stockItemPartService": "nombre, precio, tipo de IVA y descripción",
-  "stockItemPartSettings": "unidad y código de barras",
+  "stockItemPartSettings": "unidad, código de barras y si se vende o se compra",
   "stockItemPlacesTitle": "Dónde está",
   "stockItemPriceAsk": "¿Cuánto cuesta? Introduzca 0 si es gratuito.",
   "stockItemSectionGroupTags": "Grupo y etiquetas",
@@ -32721,6 +32720,9 @@
   "stockItemSectionSuppliers": "Artículos del proveedor",
   "stockItemSectionVariants": "Variantes",
   "stockItemSeeWhere": "Ver todas las ubicaciones",
+  "stockItemSellInDetails": "Actívelo en los detalles del artículo, donde se pide el precio.",
+  "stockItemTrackingStays": "El stock se ha movido desde el {date}, por eso el seguimiento se mantiene.",
+  "stockItemUnitStays": "El stock se ha movido desde el {date}, por eso la unidad se mantiene.",
   "stockItemsEmpty": "Todavía no hay artículos. Añada lo que vende o mantiene en existencias.",
   "@stockItemsEmpty": {
     "description": "the stock pages and group (#4299)"

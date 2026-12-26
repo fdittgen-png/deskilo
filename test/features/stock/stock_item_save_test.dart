@@ -62,8 +62,8 @@ const _config = StockItemConfig(
   codes: [StockCodeDraft(code: 'V-1', kind: 'own', variantId: 'v-1'), StockCodeDraft(code: 'A-1', kind: 'own'), StockCodeDraft(code: 'B-1', kind: 'own', unit: 'box')],
 );
 
-StockItemValues _values({String name = 'Beer', int price = 500, String? rate = '', String barcode = 'A-1', String? home}) =>
-    StockItemValues(name: name, priceCents: price, vatRateId: rate, unit: 'piece', barcode: barcode, home: home);
+StockItemValues _values({String name = 'Beer', int price = 500, String? rate = '', String barcode = 'A-1', String? home, bool sold = true}) =>
+    StockItemValues(name: name, priceCents: price, vatRateId: rate, unit: 'piece', barcode: barcode, home: home, sellable: sold, purchasable: false);
 
 StockItemSave _save(_Server s, {bool isNew = false}) => StockItemSave(
   services: s, commands: s, registry: s, workspaceId: 'ws-1',
@@ -102,6 +102,48 @@ void main() {
     s.log.clear();
     await save.save(values);
     expect([for (final l in s.log) l.split(' ').first], ['settings', 'home']);
+  });
+
+  test('off sale: the settings go first, then the price, so a save that stops between leaves nothing on sale at 0', () async {
+    final s = _Server()..fails['service'] = Exception('no answer');
+    final save = _save(s);
+    await expectLater(save.save(_values(price: 0, sold: false)), throwsA(isA<Exception>()));
+    expect([for (final l in s.log) l.split(' ').first], ['settings', 'service']);
+    expect(s.saved!.sellable, isFalse, reason: 'it is off sale before its price goes');
+    expect(save.open(_values(price: 0, sold: false)), [StockItemPart.service]);
+  });
+
+  test('on sale: the price goes first, and a refused price leaves the item off sale', () async {
+    final s = _Server()..fails['service'] = Exception('no answer');
+    final stored = _values(price: 0, sold: false);
+    final save = StockItemSave(services: s, commands: s, registry: s, workspaceId: 'ws-1', itemId: 'i-1', stored: stored);
+    await expectLater(save.save(_values(price: 450)), throwsA(isA<Exception>()));
+    expect(s.saved, isNull, reason: 'nothing puts it on sale without its price');
+    s.log.clear();
+    await save.save(_values(price: 450));
+    expect([for (final l in s.log) l.split(' ').first], ['service', 'settings']);
+    expect(s.saved!.sellable, isTrue);
+  });
+
+  test('a new item that is not sold is sent without a price', () {
+    final draft = _values(price: 0, sold: false).draft.toJson();
+    expect(draft.containsKey('price_cents'), isFalse);
+    expect((draft['sellable'], draft['purchasable']), (false, false));
+    expect(_values(price: 0).draft.toJson()['price_cents'], 0, reason: 'free of charge is a price');
+  });
+
+  test('the Demo answers as the server: no price is refused, and a code in use names its item', () async {
+    final commands = DemoStockConfigCommands('ws-1')
+      ..newItems = (service: (name, price, vat, request) async => fail('nothing may be made'), home: (_, _, _) async {})
+      ..goods = (nameOf: (id) => id == 'demo-item-mugs' ? 'Mug' : null, movedSince: (_) => null);
+    await expectLater(
+      commands.createItem('ws-1', const NewStockItemDraft(name: 'Bar', priceCents: null, inventoryUnit: 'piece'), 'r-1'),
+      throwsA(isA<StockConfigRefused>().having((e) => e.reason, 'reason', StockRefusal.priceMissing)),
+    );
+    await expectLater(
+      commands.createItem('ws-1', const NewStockItemDraft(name: 'Bar', priceCents: 0, inventoryUnit: 'piece', barcode: 'MUG-001'), 'r-2'),
+      throwsA(isA<StockConfigRefused>().having((e) => e.holder, 'holder', (id: 'demo-item-mugs', name: 'Mug'))),
+    );
   });
 
   test('changed by somebody else meanwhile: nothing is written over unseen, and the next press goes through', () async {

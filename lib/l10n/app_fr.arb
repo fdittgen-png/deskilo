@@ -32461,10 +32461,6 @@
   "@stockEditInventoryUnitChoice": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditInventoryUnitFixed": "Figée : le stock a déjà bougé dans cette unité.",
-  "@stockEditInventoryUnitFixed": {
-    "description": "The note under the inventory unit in an item's stock editor once the stock has moved: the unit can no longer change"
-  },
   "stockEditItemTitle": "Réglages du stock de {item}",
   "@stockEditItemTitle": {
     "placeholders": {
@@ -32478,7 +32474,7 @@
   "@stockEditNoRight": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditPurchasable": "Peut être acheté",
+  "stockEditPurchasable": "J’achète cet article",
   "@stockEditPurchasable": {
     "description": "#4169 the stock editors: a label or message"
   },
@@ -32498,7 +32494,7 @@
   "@stockEditSave": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditSellable": "Peut être vendu",
+  "stockEditSellable": "Je vends cet article",
   "@stockEditSellable": {
     "description": "#4169 the stock editors: a label or message"
   },
@@ -32676,6 +32672,8 @@
   "stockItemAddTitle": "Ajouter un article",
   "stockItemAttentionLow": "Stock bas",
   "stockItemAttentionNoPrice": "Sans prix",
+  "stockItemCodeCheckHint": "Le dernier chiffre ne correspond pas aux autres. Vérifiez le code, ou enregistrez-le tel quel.",
+  "stockItemCodeTakenBy": "« {name} » a déjà ce code.",
   "stockItemEditDetails": "Modifier l’article",
   "stockItemEditGroup": "Changer de groupe",
   "stockItemEditHome": "Changer l’emplacement de rangement",
@@ -32688,20 +32686,21 @@
   "stockItemFactVat": "TVA",
   "stockItemFilterAll": "Tous les articles",
   "stockItemFilterNoHome": "Sans emplacement de rangement",
+  "stockItemFixedOnceMoved": "Ne peut plus être changé dès que le stock a bougé.",
   "stockItemFormBeforeVat": "{net} HT · TVA {rate}",
   "stockItemFormMoved": "Quelqu’un d’autre a modifié cet article entre-temps. Enregistré maintenant : {stored}. Vérifiez les champs et enregistrez à nouveau.",
   "stockItemFormPartly": "Enregistré : {saved}. Non enregistré : {open}. {reason}",
   "stockItemFormPriceVat": "Prix TTC",
   "stockItemFormServiceSettings": "Catégorie, promotion et page publique",
   "stockItemFormServicesBy": "Le nom, le prix, le taux de TVA et la description sont modifiés par une personne qui a le droit « {permission} ».",
-  "stockItemFormStockBy": "L’unité, le code-barres, l’emplacement et l’unité de vente sont modifiés par une personne qui a le droit « {permission} ».",
+  "stockItemFormStockBy": "L’unité, le code-barres, l’emplacement, l’unité de vente et le fait de vendre ou d’acheter l’article sont modifiés par une personne qui a le droit « {permission} ».",
   "stockItemNewBarcode": "Code-barres (facultatif)",
   "stockItemNewHome": "Emplacement d’origine (facultatif)",
   "stockItemNewName": "Nom",
   "stockItemNewNameRequired": "Donnez un nom à l’article.",
   "stockItemNewNoHome": "Aucun pour l’instant",
   "stockItemNewOption": "Créer un nouvel article",
-  "stockItemNewPriceInvalid": "Saisissez un prix, ou laissez vide.",
+  "stockItemNewPriceInvalid": "Ce n’est pas un prix. Saisissez-en un comme 4,50, ou 0 si l’article est gratuit.",
   "stockItemNewTitle": "Nouvel article",
   "stockItemNewUnit": "Compté en",
   "stockItemNoGroup": "Dans aucun groupe",
@@ -32712,7 +32711,7 @@
   "stockItemPartItem": "le nouvel article",
   "stockItemPartSaleUnit": "unité de vente",
   "stockItemPartService": "nom, prix, taux de TVA et description",
-  "stockItemPartSettings": "unité et code-barres",
+  "stockItemPartSettings": "unité, code-barres et le fait de le vendre ou de l’acheter",
   "stockItemPlacesTitle": "Où il se trouve",
   "stockItemPriceAsk": "Combien coûte-t-il ? Saisissez 0 s’il est gratuit.",
   "stockItemSectionGroupTags": "Groupe et puces",
@@ -32721,6 +32720,9 @@
   "stockItemSectionSuppliers": "Articles fournisseur",
   "stockItemSectionVariants": "Variantes",
   "stockItemSeeWhere": "Voir tous les emplacements",
+  "stockItemSellInDetails": "Activez-le dans les détails de l’article, où le prix est demandé.",
+  "stockItemTrackingStays": "Le stock a bougé depuis le {date}, le suivi reste donc le même.",
+  "stockItemUnitStays": "Le stock a bougé depuis le {date}, l’unité reste donc la même.",
   "stockItemsEmpty": "Aucun article pour l’instant. Ajoutez ce que vous vendez ou tenez en stock.",
   "@stockItemsEmpty": {
     "description": "the stock pages and group (#4299)"

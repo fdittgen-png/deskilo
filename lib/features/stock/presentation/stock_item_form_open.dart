@@ -48,6 +48,11 @@ StockItemSave _saves(WidgetRef ref, StockServiceCreator services, String workspa
   config: start?.config,
 );
 
+/// The way from a form to the item that has a barcode already: its own form over this one, which keeps what was typed.
+Future<void> Function(String itemId) _holderOf(BuildContext context, WidgetRef ref, String workspaceId) => (itemId) async {
+  if (context.mounted) await StockItemForms.openItem(context, ref, workspaceId: workspaceId, itemId: itemId);
+};
+
 /// Says that the form could not be opened, and answers that nothing was saved.
 bool _notRead(BuildContext context) {
   if (context.mounted) AppSnack.error(context, context.l10n.stockReadFailed);
@@ -87,6 +92,7 @@ abstract final class StockItemForms {
             chargesVat: chargesVat,
             lastRate: lastRate,
           ),
+          onOpenItem: _holderOf(context, ref, workspaceId),
         );
         if (made && context.mounted) await savedTo(ref, const ['services']);
         return made;
@@ -145,6 +151,8 @@ abstract final class StockItemForms {
             barcode: config == null ? '' : itemBarcode(config)?.code ?? '',
             home: stock?.home,
             saleUnit: config?.ownSale?.unit ?? '',
+            sellable: config?.sellable ?? true,
+            purchasable: config?.purchasable ?? true,
           ),
           config: config,
         );
@@ -165,6 +173,7 @@ abstract final class StockItemForms {
           ),
           start: start,
           onServiceSettings: onServiceSettings,
+          onOpenItem: _holderOf(context, ref, workspaceId),
         );
         if (saved && context.mounted) await savedTo(ref, const ['services']);
         return saved;

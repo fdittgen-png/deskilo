@@ -116,6 +116,7 @@ class DemoStock {
       ..prices = () async => {
         for (final s in await money.commercialTerms.fetchServices(id, includeInactive: true)) s.id: s.priceCents,
       };
+    config.goods = (nameOf: ledger.nameOf, movedSince: ledger.movedSince);
     config.newItems = (
       service: (name, price, vat, request) async =>
           (await money.commercialTerms.createService(

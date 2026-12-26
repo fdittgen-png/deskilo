@@ -62374,10 +62374,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockEditInventoryUnitChoice => 'Unidad de inventario';
 
   @override
-  String get stockEditInventoryUnitFixed =>
-      'Fija: el stock ya se ha movido en esta unidad.';
-
-  @override
   String stockEditItemTitle(String item) {
     return 'Ajustes de existencias de $item';
   }
@@ -62387,7 +62383,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Su rol puede ver las existencias pero no cambiarlas.';
 
   @override
-  String get stockEditPurchasable => 'Se puede comprar';
+  String get stockEditPurchasable => 'Compro este artículo';
 
   @override
   String get stockEditPurchaseUnit => 'Unidad de compra';
@@ -62402,7 +62398,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockEditSave => 'Guardar';
 
   @override
-  String get stockEditSellable => 'Se puede vender';
+  String get stockEditSellable => 'Vendo este artículo';
 
   @override
   String get stockEditShelfLife => 'Vida útil (días)';
@@ -62593,6 +62589,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockItemAttentionNoPrice => 'Sin precio';
 
   @override
+  String get stockItemCodeCheckHint =>
+      'La última cifra no encaja con las demás. Revise el código o guárdelo tal cual.';
+
+  @override
+  String stockItemCodeTakenBy(String name) {
+    return '«$name» ya tiene este código.';
+  }
+
+  @override
   String get stockItemEditDetails => 'Editar el artículo';
 
   @override
@@ -62629,6 +62634,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockItemFilterNoHome => 'Sin ubicación habitual';
 
   @override
+  String get stockItemFixedOnceMoved =>
+      'No se puede cambiar una vez que el stock se ha movido.';
+
+  @override
   String stockItemFormBeforeVat(String net, String rate) {
     return '$net sin IVA · IVA $rate';
   }
@@ -62657,7 +62666,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String stockItemFormStockBy(String permission) {
-    return 'La unidad, el código de barras, la ubicación y la unidad de venta los cambia quien tiene el permiso «$permission».';
+    return 'La unidad, el código de barras, la ubicación, la unidad de venta y si se vende o se compra los cambia quien tiene el permiso «$permission».';
   }
 
   @override
@@ -62679,7 +62688,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockItemNewOption => 'Crear un artículo nuevo';
 
   @override
-  String get stockItemNewPriceInvalid => 'Introduzca un precio o déjelo vacío.';
+  String get stockItemNewPriceInvalid =>
+      'Esto no es un precio. Introduzca uno como 4,50, o 0 si es gratuito.';
 
   @override
   String get stockItemNewTitle => 'Nuevo artículo';
@@ -62714,7 +62724,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'nombre, precio, tipo de IVA y descripción';
 
   @override
-  String get stockItemPartSettings => 'unidad y código de barras';
+  String get stockItemPartSettings =>
+      'unidad, código de barras y si se vende o se compra';
 
   @override
   String get stockItemPlacesTitle => 'Dónde está';
@@ -62740,6 +62751,20 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockItemSeeWhere => 'Ver todas las ubicaciones';
+
+  @override
+  String get stockItemSellInDetails =>
+      'Actívelo en los detalles del artículo, donde se pide el precio.';
+
+  @override
+  String stockItemTrackingStays(String date) {
+    return 'El stock se ha movido desde el $date, por eso el seguimiento se mantiene.';
+  }
+
+  @override
+  String stockItemUnitStays(String date) {
+    return 'El stock se ha movido desde el $date, por eso la unidad se mantiene.';
+  }
 
   @override
   String get stockItemsEmpty =>

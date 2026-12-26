@@ -21,4 +21,22 @@ void main() {
       return;
     }
   });
+
+  test('a code in use is refused with the name of the item that has it, and without one by its reason alone', () {
+    StockConfigRefused refusal(String detail) {
+      try {
+        throwStockFailure(PostgrestException(message: 'refused', code: DkCode.dkg11, details: detail), StackTrace.current);
+      } on StockConfigRefused catch (refused) {
+        return refused;
+      }
+    }
+
+    final l10n = AppLocalizationsEn();
+    final named = refusal('{"field": "codes[0].code", "reason": "code_duplicate", "item_id": "i-2", "item_name": "Oat milk"}');
+    expect(named.holder, (id: 'i-2', name: 'Oat milk'));
+    expect(stockProblemText(l10n, named), l10n.stockItemCodeTakenBy('Oat milk'));
+    final bare = refusal('{"field": "codes[0].code", "reason": "code_duplicate"}');
+    expect(bare.holder, isNull);
+    expect(stockProblemText(l10n, bare), l10n.stockReasonCodeDuplicate);
+  });
 }

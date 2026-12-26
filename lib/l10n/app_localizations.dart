@@ -95283,12 +95283,6 @@ abstract class AppLocalizations {
   /// **'Inventory unit'**
   String get stockEditInventoryUnitChoice;
 
-  /// The note under the inventory unit in an item's stock editor once the stock has moved: the unit can no longer change
-  ///
-  /// In en, this message translates to:
-  /// **'Fixed: the stock has already moved in this unit.'**
-  String get stockEditInventoryUnitFixed;
-
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
@@ -95304,7 +95298,7 @@ abstract class AppLocalizations {
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
-  /// **'Can be bought'**
+  /// **'I buy this'**
   String get stockEditPurchasable;
 
   /// The label of the purchase unit picker in an item's stock editor: the unit a purchase of the item starts in
@@ -95334,7 +95328,7 @@ abstract class AppLocalizations {
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
-  /// **'Can be sold'**
+  /// **'I sell this'**
   String get stockEditSellable;
 
   /// #4169 the stock editors: a label of the lots and expiry tracking
@@ -95667,6 +95661,18 @@ abstract class AppLocalizations {
   /// **'No price'**
   String get stockItemAttentionNoPrice;
 
+  /// A hint under a barcode of 8, 12, 13 or 14 digits whose check digit is wrong; it can be saved
+  ///
+  /// In en, this message translates to:
+  /// **'The last digit does not fit the others. Check the code, or save it as it is.'**
+  String get stockItemCodeCheckHint;
+
+  /// A barcode was refused because another item, {name}, has it
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” already has this code.'**
+  String stockItemCodeTakenBy(String name);
+
   /// #4470 Stock items: tooltip of the button that opens the service editor for the item
   ///
   /// In en, this message translates to:
@@ -95739,6 +95745,12 @@ abstract class AppLocalizations {
   /// **'Without a home place'**
   String get stockItemFilterNoHome;
 
+  /// Under the unit and the tracking of an item whose stock has never moved: the first movement fixes them
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot be changed once stock has moved.'**
+  String get stockItemFixedOnceMoved;
+
   /// Under the price of an item: what it is before VAT, and the rate
   ///
   /// In en, this message translates to:
@@ -95778,7 +95790,7 @@ abstract class AppLocalizations {
   /// Who changes the fields of an item the reader may not change
   ///
   /// In en, this message translates to:
-  /// **'Unit, barcode, home place and sale unit are changed by someone with the permission “{permission}”.'**
+  /// **'Unit, barcode, home place, sale unit, and whether you sell or buy it, are changed by someone with the permission “{permission}”.'**
   String stockItemFormStockBy(String permission);
 
   /// #4350 a new item from the Stock page
@@ -95820,7 +95832,7 @@ abstract class AppLocalizations {
   /// #4350 a new item from the Stock page
   ///
   /// In en, this message translates to:
-  /// **'Enter a price, or leave it empty.'**
+  /// **'This is not a price. Enter one like 4.50, or 0 if it is free.'**
   String get stockItemNewPriceInvalid;
 
   /// #4350 a new item from the Stock page
@@ -95886,7 +95898,7 @@ abstract class AppLocalizations {
   /// A part of an item, in the list of what was saved
   ///
   /// In en, this message translates to:
-  /// **'unit and barcode'**
+  /// **'unit, barcode, and whether you sell or buy it'**
   String get stockItemPartSettings;
 
   /// #4480 the page of one stock item: a line or a message
@@ -95936,6 +95948,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See every place'**
   String get stockItemSeeWhere;
+
+  /// Under the switch "I sell this" in the stock settings of an item that is not sold: it is switched on in the form that asks for the price
+  ///
+  /// In en, this message translates to:
+  /// **'Switch it on in the details of the item, where its price is asked for.'**
+  String get stockItemSellInDetails;
+
+  /// Under how the goods of an item are told apart (lots, expiry), which can no longer be changed; {date} is the day of the first movement of its stock
+  ///
+  /// In en, this message translates to:
+  /// **'Stock has moved since {date}, so the tracking stays.'**
+  String stockItemTrackingStays(String date);
+
+  /// Under the unit of an item that can no longer be changed; {date} is the day of the first movement of its stock
+  ///
+  /// In en, this message translates to:
+  /// **'Stock has moved since {date}, so the unit stays.'**
+  String stockItemUnitStays(String date);
 
   /// the stock pages and group (#4299)
   ///

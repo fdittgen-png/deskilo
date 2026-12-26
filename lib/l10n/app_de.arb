@@ -32461,10 +32461,6 @@
   "@stockEditInventoryUnitChoice": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditInventoryUnitFixed": "Festgelegt: der Bestand hat sich in dieser Einheit bereits bewegt.",
-  "@stockEditInventoryUnitFixed": {
-    "description": "The note under the inventory unit in an item's stock editor once the stock has moved: the unit can no longer change"
-  },
   "stockEditItemTitle": "Lagereinstellungen von {item}",
   "@stockEditItemTitle": {
     "placeholders": {
@@ -32478,7 +32474,7 @@
   "@stockEditNoRight": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditPurchasable": "Kann eingekauft werden",
+  "stockEditPurchasable": "Ich kaufe das ein",
   "@stockEditPurchasable": {
     "description": "#4169 the stock editors: a label or message"
   },
@@ -32498,7 +32494,7 @@
   "@stockEditSave": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditSellable": "Kann verkauft werden",
+  "stockEditSellable": "Ich verkaufe das",
   "@stockEditSellable": {
     "description": "#4169 the stock editors: a label or message"
   },
@@ -32676,6 +32672,8 @@
   "stockItemAddTitle": "Artikel hinzufügen",
   "stockItemAttentionLow": "Niedriger Bestand",
   "stockItemAttentionNoPrice": "Kein Preis",
+  "stockItemCodeCheckHint": "Die letzte Ziffer passt nicht zu den anderen. Prüfen Sie den Code oder speichern Sie ihn so.",
+  "stockItemCodeTakenBy": "„{name}“ hat diesen Code bereits.",
   "stockItemEditDetails": "Artikel bearbeiten",
   "stockItemEditGroup": "Gruppe ändern",
   "stockItemEditHome": "Festen Lagerort ändern",
@@ -32688,20 +32686,21 @@
   "stockItemFactVat": "MwSt.",
   "stockItemFilterAll": "Alle Artikel",
   "stockItemFilterNoHome": "Ohne festen Lagerort",
+  "stockItemFixedOnceMoved": "Kann nicht mehr geändert werden, sobald sich der Bestand bewegt hat.",
   "stockItemFormBeforeVat": "{net} ohne MwSt. · MwSt. {rate}",
   "stockItemFormMoved": "Jemand anderes hat diesen Artikel inzwischen geändert. Gespeichert ist jetzt: {stored}. Prüfen Sie die Felder und speichern Sie noch einmal.",
   "stockItemFormPartly": "Gespeichert: {saved}. Nicht gespeichert: {open}. {reason}",
   "stockItemFormPriceVat": "Preis inkl. MwSt.",
   "stockItemFormServiceSettings": "Kategorie, Aktion und öffentliche Seite",
   "stockItemFormServicesBy": "Name, Preis, Steuersatz und Beschreibung ändert, wer die Berechtigung „{permission}“ hat.",
-  "stockItemFormStockBy": "Einheit, Barcode, Heimatort und Verkaufseinheit ändert, wer die Berechtigung „{permission}“ hat.",
+  "stockItemFormStockBy": "Einheit, Barcode, Heimatort, Verkaufseinheit und ob Sie ihn verkaufen oder einkaufen, ändert, wer die Berechtigung „{permission}“ hat.",
   "stockItemNewBarcode": "Barcode (optional)",
   "stockItemNewHome": "Heimatort (optional)",
   "stockItemNewName": "Name",
   "stockItemNewNameRequired": "Geben Sie dem Artikel einen Namen.",
   "stockItemNewNoHome": "Noch keiner",
   "stockItemNewOption": "Neuen Artikel anlegen",
-  "stockItemNewPriceInvalid": "Geben Sie einen Preis ein oder lassen Sie das Feld leer.",
+  "stockItemNewPriceInvalid": "Das ist kein Preis. Geben Sie einen wie 4,50 ein, oder 0, wenn der Artikel kostenlos ist.",
   "stockItemNewTitle": "Neuer Artikel",
   "stockItemNewUnit": "Gezählt in",
   "stockItemNoGroup": "In keiner Gruppe",
@@ -32712,7 +32711,7 @@
   "stockItemPartItem": "der neue Artikel",
   "stockItemPartSaleUnit": "Verkaufseinheit",
   "stockItemPartService": "Name, Preis, Steuersatz und Beschreibung",
-  "stockItemPartSettings": "Einheit und Barcode",
+  "stockItemPartSettings": "Einheit, Barcode und ob Sie ihn verkaufen oder einkaufen",
   "stockItemPlacesTitle": "Wo er liegt",
   "stockItemPriceAsk": "Was kostet er? Geben Sie 0 ein, wenn er kostenlos ist.",
   "stockItemSectionGroupTags": "Gruppe und Tags",
@@ -32721,6 +32720,9 @@
   "stockItemSectionSuppliers": "Lieferantenartikel",
   "stockItemSectionVariants": "Varianten",
   "stockItemSeeWhere": "Alle Orte ansehen",
+  "stockItemSellInDetails": "Schalten Sie es in den Details des Artikels ein; dort wird nach dem Preis gefragt.",
+  "stockItemTrackingStays": "Der Bestand bewegt sich seit dem {date}, deshalb bleibt die Verfolgung.",
+  "stockItemUnitStays": "Der Bestand bewegt sich seit dem {date}, deshalb bleibt die Einheit.",
   "stockItemsEmpty": "Noch keine Artikel. Fügen Sie hinzu, was Sie verkaufen oder auf Lager halten.",
   "@stockItemsEmpty": {
     "description": "the stock pages and group (#4299)"

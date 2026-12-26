@@ -185,7 +185,7 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
   @override
   Future<StockItemConfig?> item(String workspaceId, String itemId) async {
     if (!_mine(workspaceId)) return null;
-    if (_items[itemId] case final known?) return known;
+    if (_items[itemId] case final known?) return known.withMovedSince(goods?.movedSince(itemId) ?? known.movedSince);
     // a service that is not an item yet: its settings as they stand, the stock one off
     final candidate = (await candidates?.unstocked() ?? const []).where((c) => c.id == itemId).firstOrNull;
     return candidate == null
@@ -210,11 +210,14 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
     if (old == null) throw const StockConfigRefused('item_id', StockRefusal.itemForeign);
     if (old.revision != config.revision) throw const StockConfigStale();
     // The first movement fixed the tracking of the shop's goods.
-    if (config.tracking != old.tracking && _withHistory.contains(config.itemId)) throw const StockConfigInUse();
+    if (config.tracking != old.tracking && (old.hasMovements || _withHistory.contains(config.itemId))) throw const StockConfigInUse();
     final problems = checkStockItem(units: config.units, codes: config.codes);
     if (problems.isNotEmpty) {
       final first = problems.entries.first;
       throw StockConfigRefused(first.key, first.value);
+    }
+    for (final (i, c) in config.codes.indexed) {
+      _refuseTaken(c.code, stockCodeField(i, 'code'), except: config.itemId);
     }
     final revision = old.revision + 1;
     // the unit is fixed by the first movement; a service that has none yet takes the one chosen
@@ -225,7 +228,7 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
       purchasable: config.purchasable, sellable: config.sellable,
       inventoryUnit: unit, tracking: config.tracking, shelfLifeDays: config.shelfLifeDays,
       units: config.units, codes: config.codes,
-      ownSale: old.ownSale, ownPurchase: old.ownPurchase, ownReceive: old.ownReceive, hasMovements: old.hasMovements,
+      ownSale: old.ownSale, ownPurchase: old.ownPurchase, ownReceive: old.ownReceive, movedSince: old.movedSince,
     );
     // a service turned into an item joins the goods ledger the other pages read
     final turnedOn = candidates;
@@ -254,9 +257,20 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
       ownSale: change.sale.changed ? change.sale.unit : old.ownSale,
       ownPurchase: change.purchase.changed ? change.purchase.unit : old.ownPurchase,
       ownReceive: change.receive.changed ? change.receive.unit : old.ownReceive,
-      hasMovements: old.hasMovements || _withHistory.contains(itemId),
+      movedSince: old.movedSince,
     );
     return (id: itemId, revision: revision, replayed: false);
+  }
+
+  /// What the Demo's ledger knows of an item, wired by the Demo's kit: its name, and when its stock first moved.
+  ({String? Function(String itemId) nameOf, DateTime? Function(String itemId) movedSince})? goods;
+
+  /// Refuses [code] for [field] when another item than [except] has it, and names that item as the server does.
+  void _refuseTaken(String code, String field, {String? except}) {
+    final holder = _items.values.where((i) => i.itemId != except && i.codes.any((c) => c.code == code)).firstOrNull;
+    if (holder == null) return;
+    final name = goods?.nameOf(holder.itemId);
+    throw StockConfigRefused(field, StockRefusal.codeDuplicate, holder: name == null ? null : (id: holder.itemId, name: name));
   }
 
   /// #4402 -- what a new item needs beside its stock settings: a service of the Demo's catalogue and a home in its
@@ -275,15 +289,18 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
     if (!_mine(workspaceId) || steps == null) throw const StockConfigRefused('request', StockRefusal.malformed);
     if (_made[requestId] case final done?) return (id: done.id, revision: done.revision, replayed: true);
     // the server makes the three in one transaction: what it would refuse is refused before anything is made
+    if (draft.sellable && draft.priceCents == null) throw const StockConfigRefused('price_cents', StockRefusal.priceMissing);
+    if (draft.barcode case final code?) _refuseTaken(code, stockCodeField(0, 'code'));
     if (draft.homeLocationId case final home?) {
       final place = _places[home];
       if (place == null || place.virtual || !place.active) throw const StockConfigRefused('home_location_id', StockRefusal.homeInvalid);
     }
-    final id = await steps.service(draft.name, draft.priceCents, draft.vatRateId, '$requestId:service');
+    final id = await steps.service(draft.name, draft.sellable ? draft.priceCents! : 0, draft.vatRateId, '$requestId:service');
     final saved = await saveItem(
       workspaceId,
       StockItemConfig(
-        itemId: id, revision: (await item(workspaceId, id))?.revision ?? 1, stockable: true, purchasable: true, sellable: true,
+        itemId: id, revision: (await item(workspaceId, id))?.revision ?? 1, stockable: true,
+        purchasable: draft.purchasable, sellable: draft.sellable,
         inventoryUnit: draft.inventoryUnit, tracking: 'none', shelfLifeDays: null, units: const [],
         codes: [if (draft.barcode case final code?) StockCodeDraft(code: code, kind: 'own')],
       ),
@@ -293,22 +310,24 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
     return _made[requestId] = (id: id, revision: saved.revision, replayed: false);
   }
 
-  /// Gives an item that was switched off the barcode and the home of [draft], as a file that brings it again does. What
-  /// the file leaves empty stays as it is.
+  /// Gives an item that was switched off the barcode and the home of [draft], as a file that brings it again does, and
+  /// has it sold only with a price. A barcode or a home the file leaves empty stays as it is.
   Future<void> renewItem(String workspaceId, String itemId, NewStockItemDraft draft, String requestId) async {
     final old = await item(workspaceId, itemId);
     if (old == null) throw const StockConfigRefused('item_id', StockRefusal.itemForeign);
-    if (draft.barcode case final code? when !old.codes.any((c) => c.unit == null && c.code == code)) {
+    final added = draft.barcode;
+    final newCode = added != null && !old.codes.any((c) => c.unit == null && c.code == added);
+    if (newCode || old.sellable != draft.sellable || !old.purchasable) {
       await saveItem(
         workspaceId,
         StockItemConfig(
           itemId: itemId, revision: old.revision, stockable: old.stockable,
-          purchasable: old.purchasable, sellable: old.sellable,
+          purchasable: true, sellable: draft.sellable,
           inventoryUnit: old.inventoryUnit, tracking: old.tracking,
           shelfLifeDays: old.shelfLifeDays, units: old.units,
-          codes: [for (final c in old.codes) if (c.unit != null) c, StockCodeDraft(code: code, kind: 'own')],
+          codes: newCode ? [for (final c in old.codes) if (c.unit != null) c, StockCodeDraft(code: added, kind: 'own')] : old.codes,
           ownSale: old.ownSale, ownPurchase: old.ownPurchase,
-          ownReceive: old.ownReceive, hasMovements: old.hasMovements,
+          ownReceive: old.ownReceive, movedSince: old.movedSince,
         ),
         '$requestId:settings',
       );

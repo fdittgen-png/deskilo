@@ -214,6 +214,15 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
   List<StockMovementRow> get movements => core.movements;
   List<StockTransfer> get openTransfers => core.openTransfers;
   StockItem? itemOf(String id) => core.itemOf(id);
+
+  /// The name of the item [id]; null when it is none of the business's.
+  String? nameOf(String id) => itemOf(id)?.name;
+
+  /// When the stock of the item [id] first moved; null while it never has.
+  DateTime? movedSince(String id) => [
+    for (final m in movements)
+      if (m.itemId == id) m.occurredAt,
+  ].fold(null, (first, at) => first == null || at.isBefore(first) ? at : first);
   ExactQuantity balance(String itemId, String place, {String? lotId}) => core.balance(itemId, place, lotId: lotId);
 
   /// The places with their kind and whether they are virtual, by id.

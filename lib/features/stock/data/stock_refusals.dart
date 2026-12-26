@@ -42,11 +42,17 @@ Never throwStockFailure(PostgrestException e, StackTrace stack, {bool pieces = f
   }
 }
 
-/// The field and the reason the server wrote as JSON in its detail.
+/// The field and the reason the server wrote as JSON in its detail, and the item that has a code already where it
+/// names one.
 StockConfigRefused _refused(Object? details) {
   try {
     final r = JsonReader.of(jsonDecode('$details'), context: DkCode.dkg11);
-    return StockConfigRefused(r.string('field'), StockRefusal.fromWire(r.string('reason')));
+    final id = r.stringOrNull('item_id'), name = r.stringOrNull('item_name');
+    return StockConfigRefused(
+      r.string('field'),
+      StockRefusal.fromWire(r.string('reason')),
+      holder: id == null || name == null ? null : (id: id, name: name),
+    );
   } on Object catch (error, stack) {
     TraceLogger.instance.warn('stock', 'a stock refusal detail was not JSON', error: error, stackTrace: stack);
     return const StockConfigRefused('request', StockRefusal.malformed);

@@ -3,12 +3,18 @@
   "stockItemFormBeforeVat": "{net} HT · TVA {rate}",
   "stockItemFormServiceSettings": "Catégorie, promotion et page publique",
   "stockItemFormServicesBy": "Le nom, le prix, le taux de TVA et la description sont modifiés par une personne qui a le droit « {permission} ».",
-  "stockItemFormStockBy": "L’unité, le code-barres, l’emplacement et l’unité de vente sont modifiés par une personne qui a le droit « {permission} ».",
+  "stockItemFormStockBy": "L’unité, le code-barres, l’emplacement, l’unité de vente et le fait de vendre ou d’acheter l’article sont modifiés par une personne qui a le droit « {permission} ».",
   "stockItemFormMoved": "Quelqu’un d’autre a modifié cet article entre-temps. Enregistré maintenant : {stored}. Vérifiez les champs et enregistrez à nouveau.",
   "stockItemFormPartly": "Enregistré : {saved}. Non enregistré : {open}. {reason}",
   "stockItemPartItem": "le nouvel article",
   "stockItemPartService": "nom, prix, taux de TVA et description",
-  "stockItemPartSettings": "unité et code-barres",
+  "stockItemPartSettings": "unité, code-barres et le fait de le vendre ou de l’acheter",
   "stockItemPartSaleUnit": "unité de vente",
-  "stockItemPartHome": "emplacement"
+  "stockItemPartHome": "emplacement",
+  "stockItemFixedOnceMoved": "Ne peut plus être changé dès que le stock a bougé.",
+  "stockItemUnitStays": "Le stock a bougé depuis le {date}, l’unité reste donc la même.",
+  "stockItemTrackingStays": "Le stock a bougé depuis le {date}, le suivi reste donc le même.",
+  "stockItemCodeTakenBy": "« {name} » a déjà ce code.",
+  "stockItemCodeCheckHint": "Le dernier chiffre ne correspond pas aux autres. Vérifiez le code, ou enregistrez-le tel quel.",
+  "stockItemSellInDetails": "Activez-le dans les détails de l’article, où le prix est demandé."
 }

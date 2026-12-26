@@ -106,18 +106,31 @@ class NewStockItemDraft {
     this.vatRateId,
     this.barcode,
     this.homeLocationId,
+    this.sellable = true,
+    this.purchasable = true,
   });
 
   final String name;
-  final int priceCents;
+
+  /// With its VAT, in minor units; null when nobody named one, which only an item that is not sold may leave open.
+  final int? priceCents;
   final String? vatRateId;
   final String inventoryUnit;
   final String? barcode;
   final String? homeLocationId;
 
+  /// Whether it is offered where something is sold.
+  final bool sellable;
+
+  /// Whether it is offered where something is bought.
+  final bool purchasable;
+
+  /// The body of the command.
   Map<String, Object?> toJson() => {
     'name': name,
-    'price_cents': priceCents,
+    'price_cents': ?priceCents,
+    'sellable': sellable,
+    'purchasable': purchasable,
     'vat_rate_id': ?vatRateId,
     'inventory_unit': inventoryUnit,
     'barcode': ?barcode,
