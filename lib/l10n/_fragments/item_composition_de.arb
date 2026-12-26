@@ -27,5 +27,8 @@
   "stockReasonCompositionWaste": "Der Verlust ist ein Prozentsatz von 0 bis unter 100.",
   "stockReasonCompositionTwice": "Dieser Bestandteil steht zweimal in der Liste. Fassen Sie beide Mengen in einer Zeile zusammen.",
   "stockReasonCompositionDepth": "Mit diesem Bestandteil wären die Artikel zu tief verschachtelt. Nennen Sie hier stattdessen dessen eigene Bestandteile.",
-  "stockReasonCompositionLevels": "Artikel dürfen bis zu {levels} Ebenen tief verschachtelt sein, und dieser Bestandteil ginge tiefer. Nennen Sie hier stattdessen dessen eigene Bestandteile."
+  "stockReasonCompositionLevels": "Artikel dürfen bis zu {levels} Ebenen tief verschachtelt sein, und dieser Bestandteil ginge tiefer. Nennen Sie hier stattdessen dessen eigene Bestandteile.",
+  "itemCompositionStale": "Die Bestandteile wurden inzwischen gespeichert. Ihre Eingaben stehen noch hier; wenn Sie neu lesen, tritt das Gespeicherte an ihre Stelle.",
+  "stockReasonCompositionVariant": "Dieser Bestandteil hat Varianten: Wählen Sie eine aus.",
+  "stockReasonCompositionChoose": "Wählen Sie einen Bestandteil aus."
 }

@@ -27,5 +27,8 @@
   "stockReasonCompositionWaste": "La merma es un porcentaje de 0 a menos de 100.",
   "stockReasonCompositionTwice": "Este componente está dos veces en la lista. Ponga las dos cantidades en una sola línea.",
   "stockReasonCompositionDepth": "Con este componente los artículos quedarían anidados a demasiada profundidad. Indique aquí sus propios componentes en su lugar.",
-  "stockReasonCompositionLevels": "Los artículos se pueden anidar hasta {levels} niveles, y este componente iría más allá. Indique aquí sus propios componentes en su lugar."
+  "stockReasonCompositionLevels": "Los artículos se pueden anidar hasta {levels} niveles, y este componente iría más allá. Indique aquí sus propios componentes en su lugar.",
+  "itemCompositionStale": "Los componentes se han guardado mientras tanto. Lo que ha escrito sigue aquí; si vuelve a leerlos, se sustituye por lo guardado.",
+  "stockReasonCompositionVariant": "Este componente tiene variantes: elija una.",
+  "stockReasonCompositionChoose": "Elija un componente."
 }

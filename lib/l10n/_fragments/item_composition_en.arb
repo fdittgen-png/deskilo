@@ -139,5 +139,17 @@
         "type": "String"
       }
     }
+  },
+  "itemCompositionStale": "The components were saved meanwhile. What you typed is still here; reading them anew replaces it with what was saved.",
+  "@itemCompositionStale": {
+    "description": "In the form of an item's components: another save came first; the button beside it reads the components anew"
+  },
+  "stockReasonCompositionVariant": "This component has variants: choose one.",
+  "@stockReasonCompositionVariant": {
+    "description": "At a component that comes in variants, of which none was chosen"
+  },
+  "stockReasonCompositionChoose": "Choose a component.",
+  "@stockReasonCompositionChoose": {
+    "description": "At a line of the components whose item was not chosen"
   }
 }

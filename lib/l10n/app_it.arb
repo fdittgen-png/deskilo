@@ -16066,6 +16066,7 @@
   "itemCompositionPer": "Quantità per 1 {unit}",
   "itemCompositionReadAgain": "Rileggi i componenti",
   "itemCompositionRemove": "Rimuovi questo componente",
+  "itemCompositionStale": "I componenti sono stati salvati nel frattempo. Quanto ha scritto è ancora qui; se li rilegge, viene sostituito da ciò che è stato salvato.",
   "itemCompositionTitle": "Fatto di",
   "itemCompositionWaste": "Scarto (%)",
   "itemCompositionWasteOnTop": "{quantity}, più {percent} % di scarto",
@@ -33239,6 +33240,7 @@
   "@stockReasonCombinationDuplicate": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
+  "stockReasonCompositionChoose": "Scelga un componente.",
   "stockReasonCompositionDepth": "Con questo componente gli articoli sarebbero annidati troppo in profondità. Indichi qui invece i suoi componenti.",
   "stockReasonCompositionHasStock": "Questo articolo ha una giacenza propria, e un articolo composto non è mai in giacenza. Esaurisca o scarichi prima la sua giacenza, poi indichi i componenti.",
   "stockReasonCompositionHeld": "{quantity} di questo articolo sono in giacenza, e un articolo composto non è mai in giacenza. Esaurisca o scarichi prima questa giacenza, poi indichi i componenti.",
@@ -33248,6 +33250,7 @@
   "stockReasonCompositionService": "Un servizio non ha giacenza e non può essere un componente. Scelga una merce.",
   "stockReasonCompositionTwice": "Questo componente è nella lista due volte. Metta le due quantità in una sola riga.",
   "stockReasonCompositionUnitFactor": "Questa unità non si converte nell'unità in cui è tenuto il componente. Scelga un'altra unità o aggiunga la conversione al componente.",
+  "stockReasonCompositionVariant": "Questo componente ha varianti: ne scelga una.",
   "stockReasonCompositionWaste": "Lo scarto è una percentuale da 0 a meno di 100.",
   "stockReasonConversionSameUnit": "Una conversione richiede due unità diverse.",
   "@stockReasonConversionSameUnit": {

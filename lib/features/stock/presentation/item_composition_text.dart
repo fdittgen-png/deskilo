@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../l10n/app_localizations.dart';
 import '../domain/item_composition.dart';
 import '../domain/stock_config.dart';
 import 'stock_config_text.dart';
@@ -26,5 +27,12 @@ String compositionRefusalText(BuildContext context, StockConfigRefused refused) 
     context.l10n.stockReasonCompositionHeld(stockQuantityShown(context, quantity, unit)),
   StockConfigRefused(reason: StockRefusal.compositionDepth, :final levels?) =>
     context.l10n.stockReasonCompositionLevels(appFormatOf(context).shownQuantity(ExactQuantity.parse('$levels'))),
-  _ => stockRefusalText(context.l10n, refused.reason),
+  _ => compositionReasonText(context.l10n, refused.reason),
+};
+
+/// The sentence of [reason] at a component.
+String compositionReasonText(AppLocalizations l10n, StockRefusal reason) => switch (reason) {
+  StockRefusal.required => l10n.stockReasonCompositionChoose,
+  StockRefusal.variantRequired => l10n.stockReasonCompositionVariant,
+  _ => stockRefusalText(l10n, reason),
 };

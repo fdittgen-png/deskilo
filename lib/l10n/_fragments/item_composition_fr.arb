@@ -27,5 +27,8 @@
   "stockReasonCompositionWaste": "La perte est un pourcentage de 0 à moins de 100.",
   "stockReasonCompositionTwice": "Ce composant figure deux fois dans la liste. Mettez les deux quantités sur une seule ligne.",
   "stockReasonCompositionDepth": "Avec ce composant, les articles seraient imbriqués trop profondément. Nommez plutôt ici ses propres composants.",
-  "stockReasonCompositionLevels": "Les articles peuvent être imbriqués sur {levels} niveaux au plus, et ce composant irait plus loin. Nommez plutôt ici ses propres composants."
+  "stockReasonCompositionLevels": "Les articles peuvent être imbriqués sur {levels} niveaux au plus, et ce composant irait plus loin. Nommez plutôt ici ses propres composants.",
+  "itemCompositionStale": "Les composants ont été enregistrés entre-temps. Votre saisie est toujours là ; si vous relisez, elle est remplacée par ce qui a été enregistré.",
+  "stockReasonCompositionVariant": "Ce composant a des variantes : choisissez-en une.",
+  "stockReasonCompositionChoose": "Choisissez un composant."
 }

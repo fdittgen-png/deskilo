@@ -29482,6 +29482,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get itemCompositionRemove => 'Quitar este componente';
 
   @override
+  String get itemCompositionStale =>
+      'Los componentes se han guardado mientras tanto. Lo que ha escrito sigue aquí; si vuelve a leerlos, se sustituye por lo guardado.';
+
+  @override
   String get itemCompositionTitle => 'Se compone de';
 
   @override
@@ -63352,6 +63356,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Dos variantes tienen la misma combinación.';
 
   @override
+  String get stockReasonCompositionChoose => 'Elija un componente.';
+
+  @override
   String get stockReasonCompositionDepth =>
       'Con este componente los artículos quedarían anidados a demasiada profundidad. Indique aquí sus propios componentes en su lugar.';
 
@@ -63388,6 +63395,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get stockReasonCompositionUnitFactor =>
       'Esta unidad no se puede convertir a la unidad en que se guarda el componente. Elija otra unidad o añada la conversión al componente.';
+
+  @override
+  String get stockReasonCompositionVariant =>
+      'Este componente tiene variantes: elija una.';
 
   @override
   String get stockReasonCompositionWaste =>

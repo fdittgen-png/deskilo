@@ -45013,6 +45013,12 @@ abstract class AppLocalizations {
   /// **'Remove this component'**
   String get itemCompositionRemove;
 
+  /// In the form of an item's components: another save came first; the button beside it reads the components anew
+  ///
+  /// In en, this message translates to:
+  /// **'The components were saved meanwhile. What you typed is still here; reading them anew replaces it with what was saved.'**
+  String get itemCompositionStale;
+
   /// heading of the card on an item's page that says what the item is made of; also the title of its form
   ///
   /// In en, this message translates to:
@@ -96831,6 +96837,12 @@ abstract class AppLocalizations {
   /// **'Two variants have the same combination.'**
   String get stockReasonCombinationDuplicate;
 
+  /// At a line of the components whose item was not chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a component.'**
+  String get stockReasonCompositionChoose;
+
   /// why a component was refused, when the largest number of levels was not told
   ///
   /// In en, this message translates to:
@@ -96884,6 +96896,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This unit cannot be converted into the unit the component is kept in. Choose another unit, or add the conversion to the component.'**
   String get stockReasonCompositionUnitFactor;
+
+  /// At a component that comes in variants, of which none was chosen
+  ///
+  /// In en, this message translates to:
+  /// **'This component has variants: choose one.'**
+  String get stockReasonCompositionVariant;
 
   /// why the waste of a component was refused
   ///

@@ -16066,6 +16066,7 @@
   "itemCompositionPer": "Mengen für 1 {unit}",
   "itemCompositionReadAgain": "Bestandteile neu lesen",
   "itemCompositionRemove": "Diesen Bestandteil entfernen",
+  "itemCompositionStale": "Die Bestandteile wurden inzwischen gespeichert. Ihre Eingaben stehen noch hier; wenn Sie neu lesen, tritt das Gespeicherte an ihre Stelle.",
   "itemCompositionTitle": "Besteht aus",
   "itemCompositionWaste": "Verlust (%)",
   "itemCompositionWasteOnTop": "{quantity}, dazu {percent} % Verlust",
@@ -33239,6 +33240,7 @@
   "@stockReasonCombinationDuplicate": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
+  "stockReasonCompositionChoose": "Wählen Sie einen Bestandteil aus.",
   "stockReasonCompositionDepth": "Mit diesem Bestandteil wären die Artikel zu tief verschachtelt. Nennen Sie hier stattdessen dessen eigene Bestandteile.",
   "stockReasonCompositionHasStock": "Dieser Artikel hat eigenen Bestand, und ein Artikel aus Bestandteilen wird nie selbst geführt. Brauchen Sie seinen Bestand zuerst auf oder buchen Sie ihn aus, dann nennen Sie die Bestandteile.",
   "stockReasonCompositionHeld": "{quantity} dieses Artikels sind im Bestand, und ein Artikel aus Bestandteilen wird nie selbst geführt. Brauchen Sie diesen Bestand zuerst auf oder buchen Sie ihn aus, dann nennen Sie die Bestandteile.",
@@ -33248,6 +33250,7 @@
   "stockReasonCompositionService": "Eine Leistung hat keinen Bestand und kann kein Bestandteil sein. Wählen Sie eine Ware.",
   "stockReasonCompositionTwice": "Dieser Bestandteil steht zweimal in der Liste. Fassen Sie beide Mengen in einer Zeile zusammen.",
   "stockReasonCompositionUnitFactor": "Diese Einheit lässt sich nicht in die Einheit umrechnen, in der der Bestandteil geführt wird. Wählen Sie eine andere Einheit oder ergänzen Sie die Umrechnung beim Bestandteil.",
+  "stockReasonCompositionVariant": "Dieser Bestandteil hat Varianten: Wählen Sie eine aus.",
   "stockReasonCompositionWaste": "Der Verlust ist ein Prozentsatz von 0 bis unter 100.",
   "stockReasonConversionSameUnit": "Eine Umrechnung braucht zwei verschiedene Einheiten.",
   "@stockReasonConversionSameUnit": {
