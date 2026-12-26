@@ -76,7 +76,7 @@ class DemoQuoteDeposits implements QuoteDepositPort {
   bool _past = false;
 
   /// Runs [body] as something that happened before the visitor came: it asks no function of the business, so that the
-  /// deposit is there also for somebody who switched standalone invoices off first.
+  /// deposit is there also for somebody who switched quotes or standalone invoices off first.
   Future<void> beforeTheVisit(Future<void> Function() body) async {
     _past = true;
     try {
@@ -86,20 +86,17 @@ class DemoQuoteDeposits implements QuoteDepositPort {
     }
   }
 
-  /// Notes [call] and refuses, in the server's order, whoever may not issue invoices, then everybody while standalone
-  /// invoices are off in [workspaceId].
+  /// Refuses, in the server's order, everybody while quotes are off in [workspaceId], which they also are while
+  /// standalone invoices are, then whoever may not issue invoices; notes [call].
   void _check(String call, String workspaceId) {
-    _b.check(call, write: true);
-    if (_past) return;
     final functions = switch (_b.invoicing) {
       final DemoStandaloneInvoiceCommands c => c.money.functions,
       _ => null,
     };
-    functions?.require(
-      WorkspaceFeature.standaloneInvoicing,
-      workspaceId,
-      oneOf: const [WorkspacePermission.issueInvoices],
-    );
+    if (!_past && functions != null && !functions.isOn(WorkspaceFeature.customerQuotes, workspaceId)) {
+      throw const QuoteRefusal(QuoteRefusalKind.featureOff);
+    }
+    _b.check(call, write: true);
   }
 
   /// The space's money; a quote book without one asks no deposit.

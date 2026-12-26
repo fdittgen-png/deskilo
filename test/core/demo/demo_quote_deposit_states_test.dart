@@ -2,7 +2,6 @@
 //
 // What the deposit of a quote says in the Demo between asked and paid, what stops the rest when the order shrank below
 // it, and that nothing is asked while standalone invoices are off: each as the server answers.
-import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/demo/data/fake_customer_quotes.dart';
@@ -19,7 +18,6 @@ import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 const _home = demoFirstSpaceId;
 const _customer = 'demo-customer-lumi';
@@ -150,23 +148,26 @@ void main() {
     expect(rest.missing, ['deposit_exceeds']);
   });
 
-  test('while standalone invoices are off a deposit is neither checked nor issued', () async {
-    final demo = await _Demo.open();
-    final refused = throwsA(
-      isA<PostgrestException>()
-          .having((e) => e.code, 'code', DkCode.dkg01)
-          .having((e) => e.details, 'details', '{"feature":"standaloneInvoicing"}'),
-    );
-    await demo.askAgain();
-    demo.turn(WorkspaceFeature.standaloneInvoicing, on: false);
-    // the function is asked before a deposit that stands, and before a request that was answered
-    await expectLater(demo.prepare(), refused);
-    await expectLater(
-      demo.quotes.deposits.issue(_home, demo.quoteId, draftRevision: 1, requestId: 'again'),
-      refused,
-    );
-    expect((await demo.deposit())!.state, QuoteDepositState.unpaid, reason: 'what stands is still said');
-  });
+  for (final off in [WorkspaceFeature.standaloneInvoicing, WorkspaceFeature.customerQuotes]) {
+    test('while ${off.name} is off a deposit is neither checked nor issued', () async {
+      final demo = await _Demo.open();
+      await demo.askAgain();
+      demo
+        ..turn(off, on: false)
+        ..quotes.mayIssue = () => false;
+      // quotes need the standalone invoices: that they are off is said before the right, a deposit that stands and a
+      // request that was answered
+      final refused = throwsA(isA<QuoteRefusal>().having((r) => r.kind, 'kind', QuoteRefusalKind.featureOff));
+      await expectLater(demo.prepare(), refused);
+      await expectLater(demo.quotes.deposits.issue(_home, demo.quoteId, draftRevision: 1, requestId: 'again'), refused);
+      demo.turn(off, on: true);
+      await expectLater(
+        demo.prepare(),
+        throwsA(isA<QuoteRefusal>().having((r) => r.kind, 'kind', QuoteRefusalKind.notAllowed)),
+      );
+      expect((await demo.deposit())!.state, QuoteDepositState.unpaid, reason: 'what stands is still said');
+    });
+  }
 
   test('the quotes open with their paid deposit also when standalone invoices were switched off before', () async {
     final fixture = DemoFixture.build();
