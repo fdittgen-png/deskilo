@@ -13,7 +13,7 @@ import '../../features/money/domain/billing_rules.dart';
 import '../../features/money/domain/finance_overview.dart';
 import 'data/account_activity_repository.dart';
 import 'data/demo_money.dart';
-import 'data/money/demo_payment_apply.dart' show demoStillDue;
+import 'data/money/demo_payment_apply.dart' show demoRefundDue, demoStillDue;
 import 'demo_fixture.dart';
 import 'demo_space_ids.dart';
 import 'demo_space_routing.dart' show kDemoInstallationId;
@@ -110,6 +110,7 @@ List<FinanceInvoice> _billedOf(
       paymentReference: i.paymentReference,
       billedAs: billedAs,
       creditsInvoice: i.creditsInvoice,
+      refundDueCents: i.refundDueCents,
     ),
 ];
 
@@ -160,6 +161,7 @@ FinanceOverview _overviewOf(
       timezone: zones[i.workspaceId],
       paymentReference: _referenceOf(i, open: open),
       creditsInvoice: i.creditOfInvoiceId != null,
+      refundDueCents: i.isCreditNote ? demoRefundDue(money, i) : null,
     );
   }
 
