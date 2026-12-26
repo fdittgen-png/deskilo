@@ -44112,8 +44112,8 @@
   "@localSlotSite": {
     "description": "#1656 local_setup"
   },
-  "mailAddressEnter": "Enter the e-mail address",
-  "@mailAddressEnter": {
+  "mailAddressEnterAction": "Enter the e-mail address",
+  "@mailAddressEnterAction": {
     "description": "Invoice page: opens the customer's record, where the missing e-mail address is entered"
   },
   "mailAddressIncomplete": "The address {address} is not complete",

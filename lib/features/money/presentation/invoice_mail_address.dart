@@ -51,7 +51,7 @@ class InvoiceMailAddress extends ConsumerWidget {
         ).openRecord(context, subjectId: invoice.memberId, party: party);
         if (context.mounted) onReturn();
       },
-      child: Text(context.l10n.mailAddressEnter),
+      child: Text(context.l10n.mailAddressEnterAction),
     );
   }
 }

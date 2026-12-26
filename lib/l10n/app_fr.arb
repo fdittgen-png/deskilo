@@ -18116,8 +18116,8 @@
   "localSlotPaymentProvider": "Un prestataire de paiement en ligne",
   "localSlotRecommended": "Recommandé",
   "localSlotSite": "Au moins un site",
-  "mailAddressEnter": "Saisir l'adresse e-mail",
-  "@mailAddressEnter": {
+  "mailAddressEnterAction": "Saisir l'adresse e-mail",
+  "@mailAddressEnterAction": {
     "description": "Invoice page: opens the customer's record, where the missing e-mail address is entered"
   },
   "mailAddressIncomplete": "L'adresse {address} n'est pas complète",

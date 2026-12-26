@@ -26,8 +26,8 @@
       }
     }
   },
-  "mailAddressEnter": "Enter the e-mail address",
-  "@mailAddressEnter": {
+  "mailAddressEnterAction": "Enter the e-mail address",
+  "@mailAddressEnterAction": {
     "description": "Invoice page: opens the customer's record, where the missing e-mail address is entered"
   },
   "mailAddressOwnAccount": "The customer keeps their e-mail address themselves, in their own account",

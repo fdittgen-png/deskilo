@@ -26,8 +26,8 @@
       }
     }
   },
-  "mailAddressEnter": "Inserisci l'indirizzo e-mail",
-  "@mailAddressEnter": {
+  "mailAddressEnterAction": "Inserisci l'indirizzo e-mail",
+  "@mailAddressEnterAction": {
     "description": "Invoice page: opens the customer's record, where the missing e-mail address is entered"
   },
   "mailAddressOwnAccount": "Il cliente tiene aggiornato da sé il proprio indirizzo e-mail, nel proprio account",

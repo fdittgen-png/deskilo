@@ -26,8 +26,8 @@
       }
     }
   },
-  "mailAddressEnter": "Saisir l'adresse e-mail",
-  "@mailAddressEnter": {
+  "mailAddressEnterAction": "Saisir l'adresse e-mail",
+  "@mailAddressEnterAction": {
     "description": "Invoice page: opens the customer's record, where the missing e-mail address is entered"
   },
   "mailAddressOwnAccount": "Le client tient lui-même son adresse e-mail à jour, dans son propre compte",

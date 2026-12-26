@@ -18116,8 +18116,8 @@
   "localSlotPaymentProvider": "Un fornitore di pagamenti online",
   "localSlotRecommended": "Consigliato",
   "localSlotSite": "Almeno una sede",
-  "mailAddressEnter": "Inserisci l'indirizzo e-mail",
-  "@mailAddressEnter": {
+  "mailAddressEnterAction": "Inserisci l'indirizzo e-mail",
+  "@mailAddressEnterAction": {
     "description": "Invoice page: opens the customer's record, where the missing e-mail address is entered"
   },
   "mailAddressIncomplete": "L'indirizzo {address} non è completo",
