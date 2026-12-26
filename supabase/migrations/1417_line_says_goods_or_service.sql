@@ -134,7 +134,7 @@ begin
     pg_get_functiondef('public.counter_lines_of(uuid, jsonb, text, text, date)'::regprocedure),
     $p$if\s+coalesce\(v_in\s*->>\s*'description',\s*''\)\s*=\s*''\s+then$p$,
     $n$v_in := (v_in - 'sells') || case when v_item.stockable then '{}'::jsonb else '{"sells": "service"}'::jsonb end;
-      \&$n$);
+      if coalesce(v_in ->> 'description', '') = '' then$n$);
   if v_def is null then
     raise exception '1417: the counter_lines_of place is not found exactly once' using errcode = 'P0001';
   end if;
