@@ -2323,6 +2323,8 @@ public,goods_deliveries,table,16,carrier_name,text,false,,,,false,,
 public,goods_deliveries,table,17,tracking_code,text,false,,,,false,,
 public,goods_deliveries,table,18,tracked_at,timestamp with time zone,false,,,,false,,
 public,goods_deliveries,table,19,tracked_by_member_id,uuid,false,,,,false,,
+public,goods_deliveries,table,20,delivered_on,date,false,,,,false,,"The day the goods left, as the delivery says it; empty on a delivery from before, whose day is that of delivered_at."
+public,goods_deliveries,table,21,request_digest,text,false,,,,false,,What the request asked for: the same request id with other contents is refused. Empty on a delivery from before.
 public,goods_delivery_lines,table,1,id,uuid,true,gen_random_uuid(),,,true,,
 public,goods_delivery_lines,table,2,workspace_id,uuid,true,,,,false,public.goods_deliveries.workspace_id,
 public,goods_delivery_lines,table,3,delivery_id,uuid,true,,,,false,public.goods_deliveries.id,
