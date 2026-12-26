@@ -7962,6 +7962,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingCustomerCourtesy => 'Title';
 
   @override
+  String get billingCustomerDeliveryChargesNotSaved =>
+      'The customer was saved, but not its delivery charges. Save again.';
+
+  @override
   String get billingCustomerEditTitle => 'Edit billing customer';
 
   @override
@@ -10989,6 +10993,85 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chOptionToTaxDate => 'Option effective from (YYYY-MM-DD)';
 
   @override
+  String get chargeCodeActive => 'In use';
+
+  @override
+  String get chargeCodeActiveHint =>
+      'Switched off, no document gets it any more; those that carry it keep it.';
+
+  @override
+  String get chargeCodeAdd => 'Add a delivery charge';
+
+  @override
+  String get chargeCodeAmountInvalid =>
+      'This amount cannot be used. Give one above zero.';
+
+  @override
+  String get chargeCodeAuto => 'Comes by itself';
+
+  @override
+  String get chargeCodeAutoHint =>
+      'Every quote and order that is delivered gets it when it is saved.';
+
+  @override
+  String get chargeCodeCode => 'Code';
+
+  @override
+  String get chargeCodeCodeHint =>
+      'Up to 20 characters. It cannot be changed later.';
+
+  @override
+  String get chargeCodeCodeInvalid => 'Give a code of up to 20 characters.';
+
+  @override
+  String get chargeCodeCodeTaken => 'Another delivery charge has this code.';
+
+  @override
+  String get chargeCodeFreeFrom => 'Free from this value of goods before VAT';
+
+  @override
+  String get chargeCodeFreeFromHint => 'Leave it empty to charge it always.';
+
+  @override
+  String get chargeCodeName => 'Name on the document';
+
+  @override
+  String get chargeCodeNameInvalid => 'Give a name of up to 80 characters.';
+
+  @override
+  String get chargeCodeNewTitle => 'New delivery charge';
+
+  @override
+  String get chargeCodeNotSaved =>
+      'The delivery charge was not saved. Try again.';
+
+  @override
+  String get chargeCodeOff => 'Switched off';
+
+  @override
+  String get chargeCodeRate => 'VAT rate';
+
+  @override
+  String get chargeCodeRateMissing => 'Choose a VAT rate that is in use.';
+
+  @override
+  String get chargeCodeStale =>
+      'This delivery charge changed since you opened it. Close it and open it again; nothing was saved.';
+
+  @override
+  String get chargeCodeVat => 'VAT';
+
+  @override
+  String get chargeCodeVatOwn => 'A rate of its own';
+
+  @override
+  String get chargeCodesEmpty => 'No delivery charges yet.';
+
+  @override
+  String get chargeCodesSubtitle =>
+      'The freight, packing and handling your quotes and orders can carry';
+
+  @override
   String chromeChipWithHint(String label, String hint) {
     return '$label, $hint';
   }
@@ -13336,6 +13419,187 @@ class AppLocalizationsEn extends AppLocalizations {
       'The customer capacity was not saved.';
 
   @override
+  String get customerCodeAdd => 'Add a code';
+
+  @override
+  String get customerCodeChange => 'Change customer code';
+
+  @override
+  String get customerCodeFieldCode => 'Code';
+
+  @override
+  String get customerCodeFieldInUse => 'In use';
+
+  @override
+  String get customerCodeFieldItem => 'Article';
+
+  @override
+  String get customerCodeFieldKind => 'Kind of code';
+
+  @override
+  String get customerCodeFieldPreferred => 'Preferred code';
+
+  @override
+  String get customerCodeFieldUnit => 'Unit the code is on';
+
+  @override
+  String get customerCodeGone => 'This code no longer exists.';
+
+  @override
+  String get customerCodeInUseHelp =>
+      'A code no longer used finds nothing and stays readable.';
+
+  @override
+  String get customerCodeKindReference => 'Article number';
+
+  @override
+  String get customerCodeKindRfid => 'RFID tag';
+
+  @override
+  String get customerCodeKindUnknown => 'Another kind';
+
+  @override
+  String customerCodeMatchCustomer(String customer) {
+    return 'Code of $customer';
+  }
+
+  @override
+  String get customerCodeMatchCustomerUnnamed => 'Code of this customer';
+
+  @override
+  String get customerCodeMatchOwn => 'Our own code';
+
+  @override
+  String get customerCodeMatchTag => 'Tag';
+
+  @override
+  String get customerCodeNew => 'New customer code';
+
+  @override
+  String get customerCodeNotSaved => 'The code was not saved.';
+
+  @override
+  String get customerCodePreferredHelp =>
+      'Orders for this customer name it beside the article.';
+
+  @override
+  String get customerCodePreferredMark => 'preferred';
+
+  @override
+  String get customerCodeReasonCustomer =>
+      'This customer was archived or removed and gets no new code.';
+
+  @override
+  String get customerCodeReasonDuplicate =>
+      'This customer has this code already, perhaps as one no longer used.';
+
+  @override
+  String get customerCodeReasonItem =>
+      'This article is no longer one of your articles.';
+
+  @override
+  String get customerCodeReasonLength => 'A code has 1 to 96 characters.';
+
+  @override
+  String get customerCodeReasonPreferredOther =>
+      'Another code is already the preferred one for this article and unit. Change that one first.';
+
+  @override
+  String customerCodeReasonPreferredTwice(String code) {
+    return '$code is already the preferred code for this article and unit. Change that one first.';
+  }
+
+  @override
+  String get customerCodeReasonRfid =>
+      'An RFID code has only the digits 0 to 9 and the letters A to F, 96 at most.';
+
+  @override
+  String get customerCodeReasonUnit => 'The article has no such unit any more.';
+
+  @override
+  String get customerCodeReasonVariant =>
+      'The article no longer has this variant.';
+
+  @override
+  String get customerCodeRequiredCode => 'Enter the code.';
+
+  @override
+  String get customerCodeRequiredCustomer => 'Choose the customer.';
+
+  @override
+  String get customerCodeRequiredItem => 'Choose the article.';
+
+  @override
+  String customerCodeScanAlready(String article, String line) {
+    return '$article is already on line $line. Nothing was changed.';
+  }
+
+  @override
+  String get customerCodeScanCustomerFirst => 'Choose the customer first.';
+
+  @override
+  String get customerCodeScanFailed =>
+      'The code could not be looked up. Try again.';
+
+  @override
+  String get customerCodeScanField => 'Scan or type a code';
+
+  @override
+  String customerCodeScanNotSold(String article) {
+    return '$article is not on sale.';
+  }
+
+  @override
+  String customerCodeScanTaken(String article, String match) {
+    return '$article · $match';
+  }
+
+  @override
+  String customerCodeScanTwo(String code) {
+    return '$code stands for more than one article. Choose which:';
+  }
+
+  @override
+  String customerCodeScanUnknown(String code) {
+    return '$code is neither one of your codes nor one of this customer\'s.';
+  }
+
+  @override
+  String get customerCodeSearch => 'Search by name or by the customer\'s code';
+
+  @override
+  String get customerCodeSearchNone => 'No article found.';
+
+  @override
+  String get customerCodeStale =>
+      'Somebody changed this code in the meantime. Close this form and open the code again.';
+
+  @override
+  String get customerCodesDenied =>
+      'You do not have the right to do this with customers\' codes.';
+
+  @override
+  String get customerCodesNoneInUse => 'No code is in use.';
+
+  @override
+  String get customerCodesOfItemNone =>
+      'No customer has a code of its own for this article yet.';
+
+  @override
+  String get customerCodesOfItemTitle => 'Customers\' codes';
+
+  @override
+  String get customerCodesOff =>
+      'Customers\' own codes are switched off in this business.';
+
+  @override
+  String get customerCodesOwnNone =>
+      'This customer has no codes of its own for your articles yet.';
+
+  @override
+  String get customerCodesOwnTitle => 'Own codes';
+
+  @override
   String get customerContactEditTitle => 'Edit the contact';
 
   @override
@@ -13414,6 +13678,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get customerGroupCodeTaken =>
       'Another customer group already has this code.';
+
+  @override
+  String get customerGroupDeliveryChargesNotSaved =>
+      'The group was saved, but not its delivery charges. Save again.';
 
   @override
   String get customerGroupEditTitle => 'Edit customer group';
@@ -14007,6 +14275,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String deliveryCarrierLine(String carrier) {
     return 'Carrier: $carrier';
   }
+
+  @override
+  String get deliveryChargesPolicyAllow => 'Charged';
+
+  @override
+  String deliveryChargesPolicyInheritedAllowed(String source) {
+    return 'Inherited: charged ($source)';
+  }
+
+  @override
+  String deliveryChargesPolicyInheritedStopped(String source) {
+    return 'Inherited: not charged ($source)';
+  }
+
+  @override
+  String get deliveryChargesPolicyStop => 'Not charged';
 
   @override
   String deliveryNoteDeliveredOn(String date) {
@@ -15799,14 +16083,69 @@ class AppLocalizationsEn extends AppLocalizations {
   String get documentBuyerNoAddress => 'No address yet';
 
   @override
+  String get documentChargeAdd => 'Add a charge';
+
+  @override
+  String get documentChargeAmount => 'Amount before VAT';
+
+  @override
+  String get documentChargeAutomatic =>
+      'Comes by itself; worked out when the document is saved.';
+
+  @override
+  String documentChargeIncomplete(String label) {
+    return 'the delivery charge “$label” is not complete';
+  }
+
+  @override
+  String documentChargeNextSave(String label) {
+    return '“$label” comes with the next save.';
+  }
+
+  @override
+  String documentChargePart(String amount, String rate) {
+    return '$amount at $rate';
+  }
+
+  @override
+  String documentChargeRefused(String label, String source) {
+    return '“$label” was not saved: delivery charges are stopped ($source).';
+  }
+
+  @override
+  String documentChargeRemove(String label) {
+    return 'Remove “$label”';
+  }
+
+  @override
   String documentChargeStopped(String number, String source) {
     return 'line $number: delivery charges are stopped ($source)';
+  }
+
+  @override
+  String get documentChargeVatFollows => 'VAT as on the goods';
+
+  @override
+  String documentChargeVatOwn(String rate) {
+    return 'VAT $rate';
   }
 
   @override
   String documentChargesOff(String number) {
     return 'line $number: delivery charges are switched off';
   }
+
+  @override
+  String documentChargesStoppedBy(String source) {
+    return 'No delivery charges here: stopped by the $source.';
+  }
+
+  @override
+  String get documentChargesSwitchedOff =>
+      'Delivery charges are switched off here. Remove the charge to save the document.';
+
+  @override
+  String get documentChargesTitle => 'Delivery charges';
 
   @override
   String get documentCustomerNew => 'New customer';
@@ -62522,7 +62861,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockReasonUnitInUse =>
-      'A supplier article names this unit: change that article first.';
+      'A supplier article or a customer\'s code names this unit: change that one first.';
 
   @override
   String get stockReasonUnitNotOfItem => 'The item does not list this unit.';

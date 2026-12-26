@@ -23,6 +23,7 @@ import '../quotes/quote_text.dart' show quoteLineNetMinor;
 import 'goods_unit_field.dart' show startGoodsLine;
 import 'line_asks.dart';
 import 'line_facts.dart';
+import 'line_goods_field.dart';
 import 'line_pricing.dart';
 import 'line_rate_field.dart';
 import 'line_service_field.dart';
@@ -58,6 +59,7 @@ class StandaloneLineEditor extends ConsumerWidget {
     this.more,
     this.factsKey,
     this.onNextLine,
+    this.customerCodes,
   });
 
   final int index;
@@ -113,6 +115,10 @@ class StandaloneLineEditor extends ConsumerWidget {
   /// Goes on to a new line, after Enter in the last field of the last one; null on every other line.
   final VoidCallback? onNextLine;
 
+  /// What the document's customer calls each article, where the business keeps such codes: the article is then found in a
+  /// list with a search. Null: it is chosen from the short list.
+  final CodesByArticle? customerCodes;
+
   /// Whether the line still needs something of the opened part: the variant of its item, the pieces it sells, or what the
   /// server asked for.
   bool _needsMore(AppLocalizations l, WidgetRef ref, {required bool byPiece}) {
@@ -139,6 +145,7 @@ class StandaloneLineEditor extends ConsumerWidget {
     if (day != null && !dated && form.requestedOn != null) l.orderFieldRequestedOn,
     if (form.deliveryAddress != null) l.lineAddressField,
     if (form.policies.partialDelivery != null) l.lineMoreParts,
+    if (form.policies.deliveryCharges != null) l.documentChargesTitle,
     if (form.gross) l.standaloneInvoiceLineGross,
     ?_priceBase(context, l),
     if (form.priced?.percent != null) for (final fact in priceFacts) fact.text,
@@ -379,8 +386,19 @@ class StandaloneLineEditor extends ConsumerWidget {
 
   /// What the line sells: an item kept in stock or a service of the catalogue, where the business has them.
   List<Widget> _choices(BuildContext context, AppLocalizations l, InvoiceGoodsItem? sold) {
+    final sell = enabled ? (String? v) => _sell(context, l, v) : null;
     final item = goods.isEmpty && form.itemId == null
         ? null
+        : customerCodes != null
+        ? LineGoodsField(
+            key: ValueKey('standalone-line-$index-goods'),
+            goods: goods,
+            codes: customerCodes!,
+            chosenId: form.itemId,
+            chosenName: form.description.text,
+            error: form.ask(l, StandaloneLineFact.item),
+            onChosen: sell,
+          )
         : AppDropdownField<String?>(
                 key: ValueKey('standalone-line-$index-goods'),
                 value: form.itemId,
@@ -391,13 +409,7 @@ class StandaloneLineEditor extends ConsumerWidget {
                   if (form.itemId != null && sold == null) (form.itemId, form.description.text),
                   for (final g in goods) (g.id, g.name),
                 ],
-                onChanged: enabled
-                    ? (v) {
-                        form.sell(goods.where((g) => g.id == v).firstOrNull);
-                        onChanged();
-                        if (v != null) unawaited(startGoodsLine(ProviderScope.containerOf(context), form, v, (workspaceId: workspaceId, locale: appFormatOf(context).locale, labelOf: (u) => lineUnitName(l, code: u.code, label: u.label), pricing: pricing), done: onChanged));
-                      }
-                    : null,
+                onChanged: sell,
               );
     final service = (services.isNotEmpty || form.serviceId != null || onNewService != null) && form.itemId == null
         ? LineServiceField(key: ValueKey('standalone-line-$index-service-field'), index: index, form: form, services: services, enabled: enabled, onChanged: onChanged, pricing: pricing, onNew: onNewService)
@@ -405,6 +417,15 @@ class StandaloneLineEditor extends ConsumerWidget {
     return [
       if (item != null && service != null) FieldPair(first: service, second: item) else ?(item ?? service),
     ];
+  }
+
+  /// Makes the line sell the article [id], or nothing of the stock, in its sale unit and at its price.
+  void _sell(BuildContext context, AppLocalizations l, String? id) {
+    form.sell(goods.where((g) => g.id == id).firstOrNull);
+    onChanged();
+    if (id == null) return;
+    final words = (workspaceId: workspaceId, locale: appFormatOf(context).locale, labelOf: (LineUnit u) => lineUnitName(l, code: u.code, label: u.label), pricing: pricing);
+    unawaited(startGoodsLine(ProviderScope.containerOf(context), form, id, words, done: onChanged));
   }
 
   /// The opened part of the line. A change in it keeps it open, though nothing is missing any more.

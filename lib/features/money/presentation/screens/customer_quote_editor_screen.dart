@@ -157,7 +157,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
         ref.invalidate(customerQuotesProvider(workspaceId));
         return true;
       case CommandRefused(refusal: Refusal(cause: final QuoteRefusal refusal)):
-        _form.refused(quoteRefusalText(l10n, refusal), quoteMissingFacts(refusal));
+        _form.refused(_form.doc.refusalText(l10n, refusal.missing, () => quoteRefusalText(l10n, refusal)), quoteMissingFacts(refusal));
       case _:
         _form.refused(l10n.quoteUnreached, const []);
     }
@@ -365,6 +365,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         DocumentComposer(
           key: const ValueKey('quote-composer'),
+          findsCustomerCodes: true,
           workspaceId: workspaceId,
           draft: doc,
           words: DocumentComposerWords(
@@ -387,6 +388,8 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
             _pricesOf(workspaceId).documentChanged(doc.lines);
             _form.changed();
           },
+          // a quote says nothing of its own here: its customer's word holds
+          charges: (own: null),
           pricing: _pricesOf(workspaceId),
           lineFacts: (line) =>
               _pricesOf(workspaceId).facts(l10n, line, key: 'quote-line-${doc.lines.indexOf(line)}-price-source'),

@@ -3899,6 +3899,8 @@ Un ordine confermato non cambia mai. In **Correzioni**, **Modifica** apre un'alt
 
 **Di che tipo è.** Un ordine è un **Ordine di vendita**, un **Ordine di reso**, un **Ordine di progetto** o un **Ordine al banco**; sceglietelo in **Tipo di ordine** nell'editor. Un ordine creato da un preventivo, e ogni ordine preso prima che esistessero i tipi, è un ordine di vendita. Il tipo può cambiare finché l'ordine non è confermato la prima volta; poi è fissato, anche quando modificate l'ordine. Un **ordine di reso** indica, in **Ordine reso**, un ordine confermato o fatturato dello stesso cliente, e riprende solo righe di quell'ordine, non più di quanto consegnato e non ancora ripreso da un altro ordine di reso; un ordine di reso annullato libera ciò che teneva. Per ora un ordine di reso è un documento: lo confermate, lo stampate e lo annullate, ma non si consegna merce su di esso e non viene fatturato. Un **ordine di progetto** indica uno dei vostri progetti ed è proposto solo finché il registro dei progetti è disponibile (fatture singole attive). Un **ordine al banco** è preso al banco per dopo. Tutti i tipi condividono i numeri d'ordine. L'elenco si filtra per tipo con il selettore sopra, e l'ordine e il suo titolo stampato nominano il tipo («Ordine di reso» e il suo numero).
 
+**Spese di consegna.** Il trasporto e l’imballaggio arrivano sull’ordine come righe proprie, da soli o a mano: vedi [Spese di consegna](help:user.money.delivery-charges).
+
 **La sua valuta.** Un ordine è nella valuta della vostra azienda: tutti i suoi prezzi sono in quella valuta, mostrata in **Valuta** nell'editor e sull'ordine. Una volta confermato l'ordine, la sua valuta è fissata, anche quando lo modificate. Una riga non ha una valuta propria. L'elenco mostra l'importo di ogni ordine nella sua valuta e somma solo importi di una stessa valuta: ordini confermati in due valute danno due totali, mai uno.
 
 **Come viene pagato.** Un cliente può avere un metodo di pagamento abituale: sceglietelo in **Metodo di pagamento abituale** nell'editor del cliente (mostrato finché gli ordini dei clienti sono attivi). Un nuovo ordine di quel cliente lo mostra in **Metodo di pagamento** e lo prende, salvo che scegliate un altro metodo o **Nessuno**. L'ordine tiene il suo metodo quando quello del cliente cambia dopo, e una volta confermato l'ordine il suo metodo è fissato con esso; una modifica lo tiene. L'ordine e la sua conferma stampata indicano **Metodo di pagamento:** accanto alle condizioni di pagamento. Una volta fatturato l'ordine, l'ordine e l'elenco dicono se la sua fattura è **Non pagata**, **Pagata in parte** con ciò che resta da pagare, o **Pagata**: si legge dalla fattura e dai suoi pagamenti, così un pagamento annullato la riapre. Una fattura che avete annullato mostra **Fattura annullata** e non deve più nulla; l'ordine resta fatturato. Una nota di credito riduce ciò che resta da pagare, e una fattura accreditata per intero mostra **Accreditata**. Prima della fattura non si mostra nulla. La fattura dell'ordine riprende il metodo: stampa la stessa indicazione **Metodo di pagamento:** accanto alle sue condizioni di pagamento, e anche la sua forma elettronica lo indica, con il vostro conto solo per un bonifico. Una fattura senza ordine, o emessa prima, non indica alcun metodo. Il metodo è un'informazione: non aggiunge spese e non avvia alcun pagamento.
@@ -3930,6 +3932,28 @@ Un ordine non è una fattura: nulla è dovuto, registrato o pagato per esso, e n
 **Quando il resto non arriva più.** Un ordine confermato e consegnato in parte si può chiudere: lo apra e scelga **Chiudi il resto** sotto **Altro**, con il motivo. L'ordine dice allora **Chiuso · 6 di 8 consegnati**, lascia **Ancora da consegnare**, e la sua fattura prende ciò che è stato consegnato. Un ordine che ha già una fattura conserva il suo resto. Se il cliente ha pagato in anticipo più di quanto costano i beni consegnati, l'app nomina la differenza: la rimborsi prima.
 
 **La conferma d'ordine.** Un ordine confermato ha il suo documento: sotto **Conferma d'ordine** scelga **Vedi** per mostrarlo, salvarlo o condividerlo, come per un preventivo. Riporta il numero dell'ordine, il giorno in cui è stato preso e il giorno desiderato, il riferimento del Suo cliente, il preventivo da cui proviene, le righe con il loro importo come sono state confermate, l'IVA per aliquota e le condizioni di pagamento che l'ordine indica. Non è una fattura e non riporta alcun numero di fattura. Quando lo standard di lettera è attivo, l'indirizzo del Suo cliente si trova nella finestra della busta. Quando un prezzo è inferiore a quello di listino, il prezzo di listino sta accanto, con la percentuale tolta se c'è. Se c'è uno sconto sull'ordine, è stampato sotto le date dell'ordine.
+
+### Spese di consegna
+
+**Destinatari:** Amministratore · Proprietario
+
+Lei vuole il trasporto, l’imballaggio o la movimentazione sui Suoi preventivi e ordini, con l’IVA giusta e senza pensarci ogni volta. La funzione è disattivata finché non attiva **Spese di consegna** in **Funzionalità**; richiede gli ordini clienti.
+
+**Passaggi**
+
+1. Apra **Impostazioni**, poi **Dati anagrafici**, poi [Spese di consegna](app:/money/delivery-charges), e tocchi **Aggiungi una spesa di consegna**. Indichi il **Codice**, il **Nome sul documento** e l’**IVA**.
+2. Attivi **Si aggiunge da sola** se ogni preventivo e ogni ordine con consegna deve riceverla, e inserisca l’**Importo senza IVA**. In **Gratis da questo valore di merce senza IVA** indica quando non si addebita più.
+3. In un preventivo o in un ordine le spese stanno sotto le righe, in **Spese di consegna**. Quella che si aggiunge da sola viene calcolata al salvataggio. **Aggiungi una spesa** ne aggiunge una a mano, con l’importo che Lei scrive.
+4. Per farne a meno, la tolga lì: non torna su quel documento finché non la aggiunge di nuovo. Per farne sempre a meno, scelga **Non addebitate** in **Spese di consegna** di un cliente o di un gruppo di clienti. Un singolo ordine o una singola riga si esclude allo stesso modo.
+
+**Da sapere**
+
+- **IVA come la merce** significa che la spesa ha l’aliquota della merce che accompagna. Se questa ha più aliquote, la spesa si ripartisce secondo il valore e occupa una riga per aliquota. Una spesa con **Un’aliquota propria** non si ripartisce mai.
+- Una spesa è una riga come le altre: si stampa, si conferma e si fattura con il resto. Non si consegna mai, e né un listino né uno sconto la cambia.
+- Dove le spese sono bloccate, il documento dice da che cosa, e quella aggiunta a mano viene rifiutata al salvataggio. Per tutta l’attività decide l’impostazione **Addebitare la consegna**.
+- Quando cambia o disattiva una spesa che si aggiunge da sola, una bozza ne tiene conto al prossimo salvataggio. Quella aggiunta a mano conserva il suo importo. Un ordine confermato conserva le spese con cui è stato confermato finché non lo modifica.
+
+**Vedi anche:** [Preventivi](help:user.money.quotes) · [Ordini clienti](help:user.money.orders)
 
 ### Scegliere una riga tra i propri servizi
 

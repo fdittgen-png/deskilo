@@ -8018,6 +8018,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get billingCustomerCourtesy => 'Tratamiento';
 
   @override
+  String get billingCustomerDeliveryChargesNotSaved =>
+      'El cliente se guardó, pero no sus gastos de entrega. Guarde de nuevo.';
+
+  @override
   String get billingCustomerEditTitle => 'Editar cliente facturado';
 
   @override
@@ -11060,6 +11064,88 @@ class AppLocalizationsEs extends AppLocalizations {
   String get chOptionToTaxDate => 'Opción efectiva desde (AAAA-MM-DD)';
 
   @override
+  String get chargeCodeActive => 'En uso';
+
+  @override
+  String get chargeCodeActiveHint =>
+      'Desactivado, ningún documento lo recibe ya; los que lo llevan lo conservan.';
+
+  @override
+  String get chargeCodeAdd => 'Añadir un gasto de entrega';
+
+  @override
+  String get chargeCodeAmountInvalid =>
+      'Este importe no se puede usar. Indique uno mayor que cero.';
+
+  @override
+  String get chargeCodeAuto => 'Se añade solo';
+
+  @override
+  String get chargeCodeAutoHint =>
+      'Cada presupuesto y pedido con entrega lo recibe al guardarse.';
+
+  @override
+  String get chargeCodeCode => 'Código';
+
+  @override
+  String get chargeCodeCodeHint =>
+      'Hasta 20 caracteres. Después no se puede cambiar.';
+
+  @override
+  String get chargeCodeCodeInvalid =>
+      'Indique un código de hasta 20 caracteres.';
+
+  @override
+  String get chargeCodeCodeTaken => 'Otro gasto de entrega tiene este código.';
+
+  @override
+  String get chargeCodeFreeFrom =>
+      'Gratis desde este valor de mercancía sin IVA';
+
+  @override
+  String get chargeCodeFreeFromHint => 'Déjelo vacío para cobrarlo siempre.';
+
+  @override
+  String get chargeCodeName => 'Nombre en el documento';
+
+  @override
+  String get chargeCodeNameInvalid =>
+      'Indique un nombre de hasta 80 caracteres.';
+
+  @override
+  String get chargeCodeNewTitle => 'Nuevo gasto de entrega';
+
+  @override
+  String get chargeCodeNotSaved =>
+      'El gasto de entrega no se guardó. Inténtelo de nuevo.';
+
+  @override
+  String get chargeCodeOff => 'Desactivado';
+
+  @override
+  String get chargeCodeRate => 'Tipo de IVA';
+
+  @override
+  String get chargeCodeRateMissing => 'Elija un tipo de IVA en uso.';
+
+  @override
+  String get chargeCodeStale =>
+      'Este gasto de entrega cambió desde que lo abrió. Ciérrelo y ábralo de nuevo; no se guardó nada.';
+
+  @override
+  String get chargeCodeVat => 'IVA';
+
+  @override
+  String get chargeCodeVatOwn => 'Un tipo propio';
+
+  @override
+  String get chargeCodesEmpty => 'Aún no hay gastos de entrega.';
+
+  @override
+  String get chargeCodesSubtitle =>
+      'El transporte, el embalaje y la manipulación que pueden llevar sus presupuestos y pedidos';
+
+  @override
   String chromeChipWithHint(String label, String hint) {
     return '$label, $hint';
   }
@@ -13415,6 +13501,188 @@ class AppLocalizationsEs extends AppLocalizations {
       'La condición del cliente no se ha guardado.';
 
   @override
+  String get customerCodeAdd => 'Añadir un código';
+
+  @override
+  String get customerCodeChange => 'Cambiar el código de cliente';
+
+  @override
+  String get customerCodeFieldCode => 'Código';
+
+  @override
+  String get customerCodeFieldInUse => 'En uso';
+
+  @override
+  String get customerCodeFieldItem => 'Artículo';
+
+  @override
+  String get customerCodeFieldKind => 'Tipo de código';
+
+  @override
+  String get customerCodeFieldPreferred => 'Código preferido';
+
+  @override
+  String get customerCodeFieldUnit => 'Unidad que lleva el código';
+
+  @override
+  String get customerCodeGone => 'Este código ya no existe.';
+
+  @override
+  String get customerCodeInUseHelp =>
+      'Un código que ya no se usa no encuentra nada y sigue legible.';
+
+  @override
+  String get customerCodeKindReference => 'Número de artículo';
+
+  @override
+  String get customerCodeKindRfid => 'Etiqueta RFID';
+
+  @override
+  String get customerCodeKindUnknown => 'Otro tipo';
+
+  @override
+  String customerCodeMatchCustomer(String customer) {
+    return 'Código de $customer';
+  }
+
+  @override
+  String get customerCodeMatchCustomerUnnamed => 'Código de este cliente';
+
+  @override
+  String get customerCodeMatchOwn => 'Nuestro propio código';
+
+  @override
+  String get customerCodeMatchTag => 'Etiqueta';
+
+  @override
+  String get customerCodeNew => 'Nuevo código de cliente';
+
+  @override
+  String get customerCodeNotSaved => 'El código no se guardó.';
+
+  @override
+  String get customerCodePreferredHelp =>
+      'Los pedidos de este cliente lo nombran junto al artículo.';
+
+  @override
+  String get customerCodePreferredMark => 'preferido';
+
+  @override
+  String get customerCodeReasonCustomer =>
+      'Este cliente se archivó o se eliminó y no recibe códigos nuevos.';
+
+  @override
+  String get customerCodeReasonDuplicate =>
+      'Este cliente ya tiene este código, quizá como uno que ya no se usa.';
+
+  @override
+  String get customerCodeReasonItem =>
+      'Este artículo ya no es uno de sus artículos.';
+
+  @override
+  String get customerCodeReasonLength =>
+      'Un código tiene de 1 a 96 caracteres.';
+
+  @override
+  String get customerCodeReasonPreferredOther =>
+      'Otro código ya es el preferido para este artículo y esta unidad. Cambie primero ese.';
+
+  @override
+  String customerCodeReasonPreferredTwice(String code) {
+    return '$code ya es el código preferido para este artículo y esta unidad. Cambie primero ese.';
+  }
+
+  @override
+  String get customerCodeReasonRfid =>
+      'Un código RFID solo tiene las cifras 0 a 9 y las letras A a F, 96 como máximo.';
+
+  @override
+  String get customerCodeReasonUnit => 'El artículo ya no tiene esta unidad.';
+
+  @override
+  String get customerCodeReasonVariant =>
+      'El artículo ya no tiene esta variante.';
+
+  @override
+  String get customerCodeRequiredCode => 'Introduzca el código.';
+
+  @override
+  String get customerCodeRequiredCustomer => 'Elija el cliente.';
+
+  @override
+  String get customerCodeRequiredItem => 'Elija el artículo.';
+
+  @override
+  String customerCodeScanAlready(String article, String line) {
+    return '$article ya está en la línea $line. No se cambió nada.';
+  }
+
+  @override
+  String get customerCodeScanCustomerFirst => 'Elija primero el cliente.';
+
+  @override
+  String get customerCodeScanFailed =>
+      'No se pudo buscar el código. Inténtelo de nuevo.';
+
+  @override
+  String get customerCodeScanField => 'Escanee o escriba un código';
+
+  @override
+  String customerCodeScanNotSold(String article) {
+    return '$article no está a la venta.';
+  }
+
+  @override
+  String customerCodeScanTaken(String article, String match) {
+    return '$article · $match';
+  }
+
+  @override
+  String customerCodeScanTwo(String code) {
+    return '$code corresponde a más de un artículo. Elija cuál:';
+  }
+
+  @override
+  String customerCodeScanUnknown(String code) {
+    return '$code no es un código suyo ni de este cliente.';
+  }
+
+  @override
+  String get customerCodeSearch => 'Buscar por nombre o por código del cliente';
+
+  @override
+  String get customerCodeSearchNone => 'No se encontró ningún artículo.';
+
+  @override
+  String get customerCodeStale =>
+      'Alguien cambió este código entretanto. Cierre este formulario y vuelva a abrir el código.';
+
+  @override
+  String get customerCodesDenied =>
+      'Usted no tiene ese derecho sobre los códigos de los clientes.';
+
+  @override
+  String get customerCodesNoneInUse => 'No hay ningún código en uso.';
+
+  @override
+  String get customerCodesOfItemNone =>
+      'Ningún cliente tiene todavía un código propio para este artículo.';
+
+  @override
+  String get customerCodesOfItemTitle => 'Códigos de los clientes';
+
+  @override
+  String get customerCodesOff =>
+      'Los códigos de los clientes están desactivados en esta empresa.';
+
+  @override
+  String get customerCodesOwnNone =>
+      'Este cliente no tiene todavía códigos propios para sus artículos.';
+
+  @override
+  String get customerCodesOwnTitle => 'Códigos propios';
+
+  @override
   String get customerContactEditTitle => 'Editar el contacto';
 
   @override
@@ -13493,6 +13761,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get customerGroupCodeTaken =>
       'Otro grupo de clientes ya tiene este código.';
+
+  @override
+  String get customerGroupDeliveryChargesNotSaved =>
+      'El grupo se guardó, pero no sus gastos de entrega. Guarde de nuevo.';
 
   @override
   String get customerGroupEditTitle => 'Editar el grupo de clientes';
@@ -14087,6 +14359,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String deliveryCarrierLine(String carrier) {
     return 'Transportista: $carrier';
   }
+
+  @override
+  String get deliveryChargesPolicyAllow => 'Se cobran';
+
+  @override
+  String deliveryChargesPolicyInheritedAllowed(String source) {
+    return 'Heredado: se cobran ($source)';
+  }
+
+  @override
+  String deliveryChargesPolicyInheritedStopped(String source) {
+    return 'Heredado: no se cobran ($source)';
+  }
+
+  @override
+  String get deliveryChargesPolicyStop => 'No se cobran';
 
   @override
   String deliveryNoteDeliveredOn(String date) {
@@ -15897,14 +16185,68 @@ class AppLocalizationsEs extends AppLocalizations {
   String get documentBuyerNoAddress => 'Aún sin dirección';
 
   @override
+  String get documentChargeAdd => 'Añadir un gasto';
+
+  @override
+  String get documentChargeAmount => 'Importe sin IVA';
+
+  @override
+  String get documentChargeAutomatic => 'Se añade solo; se calcula al guardar.';
+
+  @override
+  String documentChargeIncomplete(String label) {
+    return 'el gasto de entrega «$label» está incompleto';
+  }
+
+  @override
+  String documentChargeNextSave(String label) {
+    return '«$label» llega al guardar de nuevo.';
+  }
+
+  @override
+  String documentChargePart(String amount, String rate) {
+    return '$amount al $rate';
+  }
+
+  @override
+  String documentChargeRefused(String label, String source) {
+    return '«$label» no se guardó: los gastos de entrega están detenidos ($source).';
+  }
+
+  @override
+  String documentChargeRemove(String label) {
+    return 'Quitar «$label»';
+  }
+
+  @override
   String documentChargeStopped(String number, String source) {
     return 'línea $number: los gastos de envío están bloqueados ($source)';
+  }
+
+  @override
+  String get documentChargeVatFollows => 'IVA como la mercancía';
+
+  @override
+  String documentChargeVatOwn(String rate) {
+    return 'IVA $rate';
   }
 
   @override
   String documentChargesOff(String number) {
     return 'línea $number: los gastos de envío están desactivados';
   }
+
+  @override
+  String documentChargesStoppedBy(String source) {
+    return 'Aquí no hay gastos de entrega, detenidos por: $source.';
+  }
+
+  @override
+  String get documentChargesSwitchedOff =>
+      'Los gastos de entrega están desactivados aquí. Quite el gasto para guardar el documento.';
+
+  @override
+  String get documentChargesTitle => 'Gastos de entrega';
 
   @override
   String get documentCustomerNew => 'Nuevo cliente';
@@ -62995,7 +63337,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockReasonUnitInUse =>
-      'Un artículo del proveedor nombra esta unidad: cambie primero ese artículo.';
+      'Un artículo del proveedor o un código de cliente nombra esta unidad: cámbielo primero.';
 
   @override
   String get stockReasonUnitNotOfItem => 'El artículo no lista esta unidad.';

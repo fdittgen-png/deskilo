@@ -23,9 +23,8 @@ import '../screens/money_view_data.dart';
 void customerGroupsChanged(WidgetRef ref, String workspaceId) {
   ref
     ..invalidate(customerGroupsProvider(workspaceId))
-    ..invalidate(billingCustomersProvider(workspaceId))
-    // a customer of the group may inherit something else now
-    ..invalidate(partialDeliveryProvider);
+    ..invalidate(billingCustomersProvider(workspaceId));
+  salesPoliciesChanged(ref.invalidate);
 }
 
 /// Opens the sheet of [group] of the business [workspaceId], or of a new one (null). It saves through its own scope.
@@ -37,7 +36,7 @@ Future<void> showCustomerGroupSheet(BuildContext context, {required String works
   });
   // one request per content, so a save sent again after a lost answer makes no second group
   final requests = <String, String>{};
-  final partialDelivery = PartialDeliveryChoice();
+  final choices = SalesPolicyChoice.each();
   // a group saved whose policy was not: the sheet saves the policy again, and makes no second group
   var kept = group;
   await showScopedFormSheet(
@@ -62,19 +61,20 @@ Future<void> showCustomerGroupSheet(BuildContext context, {required String works
         );
         if (ref.context.mounted) customerGroupsChanged(ref, workspaceId);
         if (problem != null) return customerGroupProblemText(l10n, problem);
-        final unsaved = await _savePartialDelivery(policies, l10n, workspaceId, kept, partialDelivery);
-        if (ref.context.mounted) ref.invalidate(partialDeliveryProvider);
+        final unsaved = await _savePolicies(policies, l10n, workspaceId, kept, choices);
+        if (ref.context.mounted) salesPoliciesChanged(ref.invalidate);
         return unsaved;
       },
       builder: (context, refresh) => [
         ..._fields(l10n, fields),
-        if (MoneyViewData.gates(ref) case final gates when gates.salesOrdersOn && gates.goodsDeliveryOn)
-          PartyPartialDeliveryField(
-            key: const ValueKey('group-partial-delivery-field'),
+        for (final policy in MoneyViewData.gates(ref).salesPolicies)
+          PartyPolicyField(
+            key: ValueKey('group-${policy.slug}-field'),
+            policy: policy,
             workspaceId: workspaceId,
             party: (scope: SalesPolicyScope.group, id: group?.id),
             above: (scope: SalesPolicyScope.workspace, id: null),
-            choice: partialDelivery,
+            choice: choices[policy]!,
             onChanged: refresh,
           ),
       ],
@@ -82,19 +82,23 @@ Future<void> showCustomerGroupSheet(BuildContext context, {required String works
   );
 }
 
-/// Saves what was chosen for the partial delivery of the group just [saved]; null when nothing was, or it was kept, else
-/// the sentence to show.
-Future<String?> _savePartialDelivery(
+/// Saves what was chosen for each policy of the group just [saved]; null when nothing was, or all was kept, else the
+/// sentence to show.
+Future<String?> _savePolicies(
   SalesPolicyCommands policies,
   AppLocalizations l10n,
   String workspaceId,
   CustomerGroup? saved,
-  PartialDeliveryChoice choice,
+  Map<SalesPolicy, SalesPolicyChoice> choices,
 ) async {
-  if (saved == null || !choice.touched) return null;
-  final kept = await policies.setPartialDelivery(workspaceId, SalesPolicyScope.group, saved.id, allowed: choice.own);
-  if (!kept) return l10n.customerGroupPartialDeliveryNotSaved;
-  choice.saved();
+  if (saved == null) return null;
+  for (final MapEntry(key: policy, value: choice) in choices.entries) {
+    if (!choice.touched) continue;
+    if (!await policies.setPolicy(workspaceId, policy, SalesPolicyScope.group, saved.id, allowed: choice.own)) {
+      return policy.groupNotSaved(l10n);
+    }
+    choice.saved();
+  }
   return null;
 }
 

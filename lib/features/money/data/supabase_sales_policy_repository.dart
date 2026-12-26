@@ -12,17 +12,24 @@ class SupabaseSalesPolicyRepository implements SalesPolicyRepository {
 
   @override
   Future<PartialDelivery> partialDelivery(String workspaceId, SalesPolicyScope scope, String? id) async =>
-      PartialDelivery.fromPolicies(
-        await _client.rpc<Object?>('sales_policies_v1', params: {
-          'p_workspace_id': workspaceId,
-          'p_scope': scope.name,
-          'p_id': id,
-        }),
-      );
+      PartialDelivery.fromPolicies(await _read(workspaceId, scope, id));
 
   @override
-  Future<void> setPartialDelivery(
+  Future<PartialDelivery> deliveryCharges(String workspaceId, SalesPolicyScope scope, String? id) async =>
+      PartialDelivery.chargesFromPolicies(await _read(workspaceId, scope, id));
+
+  /// Every policy of one level, as the server answers them together.
+  Future<Object?> _read(String workspaceId, SalesPolicyScope scope, String? id) =>
+      _client.rpc<Object?>('sales_policies_v1', params: {
+        'p_workspace_id': workspaceId,
+        'p_scope': scope.name,
+        'p_id': id,
+      });
+
+  @override
+  Future<void> setPolicy(
     String workspaceId,
+    SalesPolicy policy,
     SalesPolicyScope scope,
     String id, {
     required bool? allowed,
@@ -31,7 +38,7 @@ class SupabaseSalesPolicyRepository implements SalesPolicyRepository {
       'p_workspace_id': workspaceId,
       'p_scope': scope.name,
       'p_id': id,
-      'p_policy': SalesPolicies.partialDeliveryKey,
+      'p_policy': policy.wire,
       'p_allowed': allowed,
     });
   }

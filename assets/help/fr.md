@@ -3899,6 +3899,8 @@ Une commande confirmée ne change jamais. Sous **Corrections**, **Modifier** ouv
 
 **De quel type elle est.** Une commande est une **Commande de vente**, une **Commande de retour**, une **Commande de projet** ou une **Commande comptoir** ; choisissez-le sous **Type de commande** dans l'éditeur. Une commande issue d'un devis, et toute commande prise avant l'existence des types, est une commande de vente. Le type peut changer jusqu'à la première confirmation de la commande, puis il est fixé, même quand vous la modifiez. Une **commande de retour** désigne, sous **Commande retournée**, une commande confirmée ou facturée du même client, et ne reprend que des lignes de cette commande, pas plus que ce qui a été livré et pas encore repris par une autre commande de retour ; une commande de retour annulée libère ce qu'elle tenait. Pour l'instant une commande de retour est un document : vous la confirmez, l'imprimez et l'annulez, mais aucune marchandise n'est livrée sur elle et elle n'est pas facturée. Une **commande de projet** désigne l'un de vos projets et n'est proposée que si le carnet de projets est disponible (factures hors mois activées). Une **commande comptoir** est prise au comptoir pour plus tard. Tous les types partagent les numéros de commande. La liste se filtre par type avec le sélecteur au-dessus, et la commande comme son titre imprimé nomment le type (« Commande de retour » et son numéro).
 
+**Frais de livraison.** Le port et l’emballage arrivent sur la commande comme des lignes à part, automatiquement ou à la main : voir [Frais de livraison](help:user.money.delivery-charges).
+
 **Sa devise.** Une commande est dans la devise de votre entreprise : tous ses prix sont dans cette devise, affichée sous **Devise** dans l'éditeur et sur la commande. Une fois la commande confirmée, sa devise est fixée, même quand vous la modifiez. Une ligne n'a pas de devise propre. La liste montre le montant de chaque commande dans sa propre devise et n'additionne que des montants d'une même devise : des commandes confirmées dans deux devises donnent deux totaux, jamais un seul.
 
 **Comment elle est payée.** Un client peut avoir un moyen de paiement habituel : choisissez-le sous **Moyen de paiement habituel** dans l'éditeur du client (affiché tant que les commandes clients sont activées). Une nouvelle commande de ce client l'affiche sous **Moyen de paiement** et le prend, sauf si vous choisissez un autre moyen ou **Aucun**. La commande garde son moyen quand celui du client change ensuite, et une fois la commande confirmée son moyen est fixé avec elle ; une modification le garde. La commande et sa confirmation imprimée indiquent **Moyen de paiement :** à côté des conditions de paiement. Une fois la commande facturée, la commande et la liste disent si sa facture est **Non payée**, **Payée en partie** avec ce qui reste, ou **Payée** : c'est lu sur la facture et ses paiements, si bien qu'un paiement repris la rouvre. Une facture que vous avez annulée affiche **Facture annulée** et ne doit plus rien ; la commande reste facturée. Un avoir réduit ce qui reste à payer, et une facture entièrement créditée affiche **Créditée**. Avant la facture rien n'est affiché. La facture de la commande reprend le moyen : elle imprime la même mention **Moyen de paiement :** à côté de ses conditions de paiement, et sa forme électronique l'indique aussi, avec votre compte pour un virement seulement. Une facture sans commande, ou émise auparavant, n'indique aucun moyen. Le moyen est une information : il n'ajoute aucuns frais et ne déclenche aucun paiement.
@@ -3930,6 +3932,28 @@ Une commande n'est pas une facture : rien n'est dû, comptabilisé ni payé par 
 **Quand le reste ne viendra pas.** Une commande confirmée et livrée en partie peut être soldée : ouvrez-la et choisissez **Solder le reste** sous **Plus**, avec le motif. La commande indique alors **Soldée · 6 sur 8 livrés**, quitte **Reste à livrer**, et sa facture reprend ce qui a été livré. Une commande qui a déjà une facture garde son reste. Si le client a versé d'avance plus que le prix des biens livrés, l'application nomme la différence : remboursez-la d'abord.
 
 **La confirmation de commande.** Une commande confirmée a son document : sous **Confirmation de commande**, choisissez **Voir** pour l'afficher, l'enregistrer ou la partager, comme pour un devis. Elle porte le numéro de la commande, le jour où elle a été prise et le jour souhaité, la référence propre de votre client, le devis dont elle est issue, les lignes avec leur montant tel qu'il a été confirmé, la TVA par taux et les conditions de paiement que nomme la commande. Ce n'est pas une facture et elle ne porte aucun numéro de facture. Quand la norme de lettre est activée, l'adresse de votre client se place dans la fenêtre de l'enveloppe. Quand un prix est inférieur au prix catalogue, celui-ci figure à côté, avec le pourcentage déduit s'il y en a un. S'il y a une remise sur la commande, elle est imprimée sous les dates de la commande.
+
+### Frais de livraison
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous voulez le port, l’emballage ou la manutention sur vos devis et vos commandes, avec la bonne TVA et sans y penser à chaque fois. La fonction est désactivée tant que vous n’activez pas **Frais de livraison** dans **Fonctionnalités** ; elle a besoin des commandes clients.
+
+**Étapes**
+
+1. Ouvrez **Réglages**, puis **Données de base**, puis [Frais de livraison](app:/money/delivery-charges), et touchez **Ajouter des frais de livraison**. Indiquez le **Code des frais**, le **Nom sur le document** et la **TVA**.
+2. Activez **S’ajoute tout seul** si chaque devis et chaque commande avec livraison doit recevoir ces frais, et saisissez le **Montant hors TVA**. Sous **Offert à partir de cette valeur de marchandises hors TVA**, vous dites quand ils disparaissent.
+3. Dans un devis ou une commande, les frais se trouvent sous les lignes, dans **Frais de livraison**. Ceux qui s’ajoutent tout seuls sont calculés à l’enregistrement. **Ajouter des frais** en ajoute à la main, avec le montant que vous saisissez.
+4. Pour vous en passer, retirez-les à cet endroit : ils ne reviennent pas sur ce document tant que vous ne les ajoutez pas à nouveau. Pour vous en passer toujours, choisissez **Non facturés** sous **Frais de livraison** d’un client ou d’un groupe de clients. Une seule commande ou une seule ligne s’exclut de la même façon.
+
+**Bon à savoir**
+
+- **TVA comme les marchandises** signifie que les frais ont le taux des marchandises qu’ils accompagnent. Si celles-ci ont plusieurs taux, les frais sont répartis selon leur valeur et occupent une ligne par taux. Des frais avec **Un taux propre** ne sont jamais répartis.
+- Les frais sont une ligne comme les autres : ils sont imprimés, confirmés et facturés avec le reste. Ils ne sont jamais livrés, et ni une liste de prix ni une remise ne les change.
+- Là où les frais sont bloqués, le document dit par quoi, et ceux ajoutés à la main sont refusés à l’enregistrement. Pour toute l’entreprise, c’est le réglage **Facturer la livraison** qui décide.
+- Quand vous modifiez ou désactivez des frais qui s’ajoutent tout seuls, un brouillon en tient compte au prochain enregistrement. Ceux ajoutés à la main gardent leur montant. Une commande confirmée garde ceux avec lesquels elle a été confirmée jusqu’à ce que vous la modifiiez.
+
+**Voir aussi:** [Devis](help:user.money.quotes) · [Commandes clients](help:user.money.orders)
 
 ### Choisir une ligne parmi vos services
 

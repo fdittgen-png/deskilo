@@ -3899,6 +3899,8 @@ Ein bestätigter Auftrag ändert sich nie. Unter **Korrekturen** öffnet **Ände
 
 **Welche Art er ist.** Ein Auftrag ist ein **Kundenauftrag**, ein **Rücksendeauftrag**, ein **Projektauftrag** oder ein **Thekenauftrag**; wählen Sie die Art unter **Auftragsart** im Editor. Ein Auftrag aus einem Angebot und jeder Auftrag aus der Zeit vor den Arten ist ein Kundenauftrag. Die Art kann sich ändern, bis der Auftrag zum ersten Mal bestätigt ist; danach steht sie fest, auch wenn Sie den Auftrag ändern. Ein **Rücksendeauftrag** nennt unter **Zurückgegebener Auftrag** einen bestätigten oder berechneten Auftrag desselben Kunden und nimmt nur Positionen dieses Auftrags zurück, nicht mehr als geliefert und noch nicht von einem anderen Rücksendeauftrag zurückgenommen wurde; ein stornierter Rücksendeauftrag gibt frei, was er hielt. Vorerst ist ein Rücksendeauftrag ein Beleg: Sie bestätigen, drucken und stornieren ihn, aber auf ihn wird keine Ware geliefert und er wird nicht berechnet. Ein **Projektauftrag** nennt eines Ihrer Projekte und wird nur angeboten, solange das Projektbuch verfügbar ist (Einzelrechnungen eingeschaltet). Ein **Thekenauftrag** wird an der Theke für später aufgenommen. Alle Arten teilen die Auftragsnummern. Die Liste filtert mit der Auswahl darüber nach Art, und der Auftrag wie sein gedruckter Titel nennen die Art („Rücksendeauftrag“ und seine Nummer).
 
+**Lieferkosten.** Fracht und Verpackung kommen als eigene Positionen auf den Auftrag, von selbst oder von Hand: siehe [Lieferkosten](help:user.money.delivery-charges).
+
 **Seine Währung.** Ein Auftrag ist in der Währung Ihres Unternehmens: Alle seine Preise sind in dieser Währung, die unter **Währung** im Editor und am Auftrag steht. Ist der Auftrag bestätigt, steht seine Währung fest, auch wenn Sie ihn ändern. Eine Position hat keine eigene Währung. Die Liste zeigt den Betrag jedes Auftrags in seiner eigenen Währung und addiert nur Beträge einer Währung: In zwei Währungen bestätigte Aufträge ergeben zwei Summen, nie eine.
 
 **Wie er bezahlt wird.** Ein Kunde kann eine übliche Zahlungsart haben: Wählen Sie sie unter **Übliche Zahlungsart** im Editor des Kunden (angezeigt, solange Kundenaufträge eingeschaltet sind). Ein neuer Auftrag dieses Kunden zeigt sie unter **Zahlungsart** und übernimmt sie, außer Sie wählen eine andere Zahlungsart oder **Keine**. Der Auftrag behält seine Zahlungsart, wenn sich die des Kunden später ändert, und ist der Auftrag bestätigt, steht seine Zahlungsart mit ihm fest; eine Änderung behält sie. Der Auftrag und seine gedruckte Bestätigung nennen **Zahlungsart:** neben den Zahlungsbedingungen. Ist der Auftrag berechnet, sagen der Auftrag und die Liste, ob seine Rechnung **Unbezahlt**, **Teilweise bezahlt** mit dem noch offenen Betrag oder **Bezahlt** ist: Das wird an der Rechnung und ihren Zahlungen abgelesen, sodass eine zurückgenommene Zahlung sie wieder öffnet. Eine stornierte Rechnung zeigt **Rechnung storniert**, und auf sie ist nichts offen; der Auftrag bleibt berechnet. Eine Gutschrift senkt den offenen Betrag, und eine ganz gutgeschriebene Rechnung zeigt **Gutgeschrieben**. Vor der Rechnung wird nichts angezeigt. Die Rechnung des Auftrags übernimmt die Zahlungsart: Sie druckt dieselbe Angabe **Zahlungsart:** neben ihren Zahlungsbedingungen, und auch ihre elektronische Form nennt sie, Ihr Konto dabei nur bei einer Überweisung. Eine Rechnung ohne Auftrag oder eine früher ausgestellte nennt keine Zahlungsart. Die Zahlungsart ist eine Angabe: Sie löst keine Gebühr und keine Zahlung aus.
@@ -3930,6 +3932,28 @@ Ein Auftrag ist keine Rechnung: Durch ihn ist nichts geschuldet, gebucht oder be
 **Wenn der Rest nicht mehr kommt.** Einen bestätigten Auftrag, der zum Teil geliefert ist, können Sie abschließen: Öffnen Sie ihn und wählen Sie unter **Mehr** die Aktion **Rest abschließen**, mit dem Grund. Der Auftrag heißt dann **Abgeschlossen · 6 von 8 geliefert**, steht nicht mehr unter **Noch zu liefern**, und seine Rechnung nimmt, was geliefert wurde. Ein Auftrag, der schon eine Rechnung hat, behält seinen Rest. Hat der Kunde mehr angezahlt, als die gelieferte Ware kostet, nennt die App den Unterschied: Zahlen Sie ihn zuerst zurück.
 
 **Die Auftragsbestätigung.** Ein bestätigter Auftrag hat sein Dokument: Wählen Sie unter **Auftragsbestätigung** **Ansehen**, um es anzuzeigen, zu speichern oder zu teilen, wie bei einem Angebot. Sie trägt die Nummer des Auftrags, den Tag der Aufnahme und den Wunschtermin, die eigene Referenz Ihres Kunden, das Angebot, aus dem der Auftrag stammt, die Positionen mit ihren Beträgen, wie sie bestätigt wurden, die Umsatzsteuer je Satz und die Zahlungsbedingungen, die der Auftrag nennt. Sie ist keine Rechnung und trägt keine Rechnungsnummer. Ist der Briefstandard eingeschaltet, steht die Adresse Ihres Kunden im Fenster des Umschlags. Liegt ein Preis unter dem Listenpreis, steht der Listenpreis daneben, gegebenenfalls mit dem abgezogenen Prozentsatz. Gibt es einen Rabatt auf den Auftrag, steht er unter den Daten des Auftrags.
+
+### Lieferkosten
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie möchten Fracht, Verpackung oder Handling auf Ihren Angeboten und Aufträgen haben, mit der richtigen MwSt. und ohne jedes Mal daran zu denken. Die Funktion ist aus, bis Sie **Lieferkosten** unter **Funktionen** einschalten; sie braucht die Kundenaufträge.
+
+**Schritte**
+
+1. Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann [Lieferkosten](app:/money/delivery-charges), und tippen Sie auf **Lieferkosten anlegen**. Geben Sie ein **Kürzel**, den **Name auf dem Beleg** und die **MwSt.** an.
+2. Schalten Sie **Kommt von selbst** ein, wenn jedes Angebot und jeder Auftrag mit Lieferung sie erhalten soll, und geben Sie den **Betrag ohne MwSt.** ein. Unter **Frei ab diesem Warenwert ohne MwSt.** legen Sie fest, wann sie entfallen.
+3. In einem Angebot oder Auftrag stehen die Kosten unter den Positionen, als **Lieferkosten**. Was von selbst kommt, wird beim Speichern berechnet. **Kosten hinzufügen** fügt welche von Hand hinzu, mit dem Betrag, den Sie eingeben.
+4. Soll ein Beleg ohne sie auskommen, entfernen Sie sie dort: Sie bleiben diesem Beleg fern, bis Sie sie wieder hinzufügen. Sollen sie immer entfallen, wählen Sie **Wird nicht berechnet** unter **Lieferkosten** bei einem Kunden oder einer Kundengruppe. Einen einzelnen Auftrag oder eine einzelne Position nehmen Sie auf dieselbe Weise aus.
+
+**Gut zu wissen**
+
+- **MwSt. wie bei der Ware** heißt: Die Kosten haben den Satz der Ware, zu der sie gehören. Hat diese mehrere Sätze, werden die Kosten nach dem Warenwert aufgeteilt und stehen je Satz auf einer Position. Kosten mit **Ein eigener Satz** werden nie aufgeteilt.
+- Lieferkosten sind eine Position wie jede andere: Sie werden mit dem Rest gedruckt, bestätigt und in Rechnung gestellt. Geliefert werden sie nie, und weder eine Preisliste noch ein Rabatt ändert sie.
+- Wo Lieferkosten gestoppt sind, sagt der Beleg, wodurch, und von Hand hinzugefügte werden beim Speichern abgelehnt. Für das ganze Unternehmen entscheidet die Einstellung **Lieferung berechnen**.
+- Ändern Sie Lieferkosten, die von selbst kommen, oder schalten Sie sie aus, übernimmt ein Entwurf das beim nächsten Speichern. Von Hand hinzugefügte behalten ihren Betrag. Ein bestätigter Auftrag behält, womit er bestätigt wurde, bis Sie ihn ändern.
+
+**Siehe auch:** [Angebote](help:user.money.quotes) · [Kundenaufträge](help:user.money.orders)
 
 ### Eine Zeile aus Ihren Leistungen wählen
 
