@@ -3,7 +3,7 @@
 -- became a member (1410): the next purchase makes no second record and no customer of them again, and it opens nothing a
 -- member has. Once somebody signs in with the record, the account of before is a guest with a record of its own.
 begin;
-select plan(19);
+select plan(22);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00014060' || lpad(n::text, 4, '0'))::uuid;
@@ -165,6 +165,17 @@ select is(pg_temp.passes(7), '1', 'signed in as the member it lists the pass onc
 select is(pg_temp.reserve(708), 'booked', 'and books on the same record');
 select is((select b.member_id from public.session_bookings b where b.session_id = pg_temp.u(708) and b.state = 'booked'), pg_temp.m('gaston'), 'which is the member''s');
 rollback to savepoint own;
+-- the business ended the access to the invoices: the next purchase does not open it again
+savepoint ended;
+update public.sessions set offered_price_minor = 1800, currency = 'EUR' where id = pg_temp.u(708);
+select pg_temp.run_as(1, format('select public.billing_access_revoke_v1(%L, %L)::text', g.id, ''))
+  from public.billing_access_grants g where g.financial_subject_id = pg_temp.m('gaston') and g.revoked_at is null;
+select is(pg_temp.buy(1075, 708)::jsonb ->> 'state', 'held', 'an account whose access was ended still buys a class');
+select is((select count(*)::int from public.billing_access_grants g where g.financial_subject_id = pg_temp.m('gaston') and g.revoked_at is null), 0,
+  'which gives it no access to the invoices of the member');
+select is((select concat_ws(' ', m.status, m.id <> pg_temp.m('gaston')) from public.class_guest_keys g join public.members m on m.id = g.member_id where g.account_id = pg_temp.u(7)),
+  'customer t', 'and stands on a record of its own');
+rollback to savepoint ended;
 -- somebody signs in with the record: the account of before is a guest again
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 values (pg_temp.u(9), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'desk1410-9@example.test', '', now(), now(), now());

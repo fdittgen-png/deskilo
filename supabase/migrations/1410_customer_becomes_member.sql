@@ -252,15 +252,20 @@ $$;
 revoke execute on function public.class_guest_records(uuid) from public, anon, authenticated;
 
 -- The record of an account that signed in as a guest of the classes: the guest's, the customer's a purchase made of it, or
--- the member's this customer became, as long as nobody signs in with it. A member who left is not found: they come back
--- with a new record, as everybody does.
+-- the member's this customer became, as long as nobody signs in with it and the account still has the access to its invoices
+-- that the purchase gave it: where that was ended, the next purchase opens a record of its own. A member who left is not
+-- found: they come back with a new record, as everybody does.
 -- restates 1265
 create or replace function public.class_guest_of(p_workspace uuid, p_account uuid)
 returns uuid language sql stable security definer set search_path = public as $$
   select m.id
     from public.class_guest_records(p_account) r(id) join public.members m on m.id = r.id
    where m.workspace_id = p_workspace and m.user_id is null
-     and ((m.status = 'exited' and m.managed_by is null) or public.customer_record_kept(m))
+     and ((m.status = 'exited' and m.managed_by is null) or m.status = 'customer'
+          or (public.customer_record_kept(m)
+              and exists (select 1 from public.billing_access_grants g
+                           where g.workspace_id = m.workspace_id and g.financial_subject_id = m.id
+                             and g.principal_user_id = p_account and g.revoked_at is null)))
 $$;
 revoke execute on function public.class_guest_of(uuid, uuid) from public, anon;
 
