@@ -2,5 +2,5 @@
   "@@locale": "de",
   "featureCustomerItemCodesTitle": "Codes der Kunden",
   "featureCustomerItemCodesDesc": "Die eigenen Codes eines Kunden finden Ihre Artikel in einem Angebot oder einem Auftrag und stehen auf dem, was der Kunde erhält. Ihre eigenen Codes und Etiketten gehen vor. Die Artikel müssen im Lager geführt werden.",
-  "searchWordsFunctionCustomerItemCodes": "kundenartikelnummer, artikelnummer des kunden, fremdnummer, barcode des kunden"
+  "searchWordsFunctionCustomerItemCodes": "kundenartikelnummer, artikelnummer des kunden, fremdnummer, barcode des kunden, kundencode je einheit, etiketten für den kunden"
 }

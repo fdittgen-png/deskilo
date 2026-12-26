@@ -2,5 +2,5 @@
   "@@locale": "fr",
   "featureCustomerItemCodesTitle": "Codes des clients",
   "featureCustomerItemCodesDesc": "Les codes propres à un client trouvent vos articles dans un devis ou une commande, et figurent sur ce que le client reçoit. Vos propres codes et étiquettes passent d’abord. Les articles doivent être tenus en stock.",
-  "searchWordsFunctionCustomerItemCodes": "référence client, numéro d’article du client, code-barres du client, correspondance"
+  "searchWordsFunctionCustomerItemCodes": "référence client, numéro d’article du client, code-barres du client, correspondance, code du client sur chaque unité, étiquettes pour le client"
 }

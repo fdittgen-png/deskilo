@@ -27513,7 +27513,7 @@
   "searchWordsFunctionCounterReceipts": "registrierkasse, laden, verkaufen, kassenbon",
   "searchWordsFunctionCounterTillSessions": "kassensturz, feierabend",
   "searchWordsFunctionCustomRoles": "rechte, wer darf",
-  "searchWordsFunctionCustomerItemCodes": "kundenartikelnummer, artikelnummer des kunden, fremdnummer, barcode des kunden",
+  "searchWordsFunctionCustomerItemCodes": "kundenartikelnummer, artikelnummer des kunden, fremdnummer, barcode des kunden, kundencode je einheit, etiketten für den kunden",
   "searchWordsFunctionCustomerQuotes": "kostenvoranschlag, offerte, preisangebot",
   "searchWordsFunctionDataTakeOn": "Import, importieren, CSV, Excel, Tabelle, Umzug, Umstieg, Übernahme, Migration, Softwarewechsel",
   "@searchWordsFunctionDataTakeOn": {

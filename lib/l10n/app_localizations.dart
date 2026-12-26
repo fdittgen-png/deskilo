@@ -78194,7 +78194,7 @@ abstract class AppLocalizations {
   /// never shown: everyday words, separated by commas, that lead the search to the function "Customers' own codes"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
-  /// **'customer part number, customer sku, article number, their barcode, cross reference'**
+  /// **'customer part number, customer sku, article number, their barcode, cross reference, their own serial numbers on every unit, unit labels for a customer'**
   String get searchWordsFunctionCustomerItemCodes;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Customer quotes"; words a person would type, not a translation

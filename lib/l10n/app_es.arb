@@ -27513,7 +27513,7 @@
   "searchWordsFunctionCounterReceipts": "tienda, vender, caja registradora",
   "searchWordsFunctionCounterTillSessions": "cuadrar la caja, arqueo, cerrar la caja",
   "searchWordsFunctionCustomRoles": "derechos, quién puede",
-  "searchWordsFunctionCustomerItemCodes": "referencia del cliente, número de artículo del cliente, código de barras del cliente",
+  "searchWordsFunctionCustomerItemCodes": "referencia del cliente, número de artículo del cliente, código de barras del cliente, código del cliente en cada unidad, etiquetas para el cliente",
   "searchWordsFunctionCustomerQuotes": "cotización, estimación",
   "searchWordsFunctionDataTakeOn": "importar, importación, csv, excel, hoja de cálculo, traspaso, migración, cambiar de programa",
   "@searchWordsFunctionDataTakeOn": {

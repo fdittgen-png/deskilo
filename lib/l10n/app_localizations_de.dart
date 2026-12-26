@@ -51341,7 +51341,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomerItemCodes =>
-      'kundenartikelnummer, artikelnummer des kunden, fremdnummer, barcode des kunden';
+      'kundenartikelnummer, artikelnummer des kunden, fremdnummer, barcode des kunden, kundencode je einheit, etiketten für den kunden';
 
   @override
   String get searchWordsFunctionCustomerQuotes =>

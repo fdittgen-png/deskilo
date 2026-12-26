@@ -8,7 +8,7 @@
   "@featureCustomerItemCodesDesc": {
     "description": "what the feature switch customerItemCodes does, on the features page"
   },
-  "searchWordsFunctionCustomerItemCodes": "customer part number, customer sku, article number, their barcode, cross reference",
+  "searchWordsFunctionCustomerItemCodes": "customer part number, customer sku, article number, their barcode, cross reference, their own serial numbers on every unit, unit labels for a customer",
   "@searchWordsFunctionCustomerItemCodes": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Customers' own codes\"; words a person would type, not a translation"
   }

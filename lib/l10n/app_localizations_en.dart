@@ -50827,7 +50827,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomerItemCodes =>
-      'customer part number, customer sku, article number, their barcode, cross reference';
+      'customer part number, customer sku, article number, their barcode, cross reference, their own serial numbers on every unit, unit labels for a customer';
 
   @override
   String get searchWordsFunctionCustomerQuotes => 'estimate';

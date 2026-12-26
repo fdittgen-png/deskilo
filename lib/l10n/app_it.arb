@@ -27513,7 +27513,7 @@
   "searchWordsFunctionCounterReceipts": "negozio, vendere, registratore di cassa",
   "searchWordsFunctionCounterTillSessions": "chiudere la cassa, contare la cassa, fine giornata",
   "searchWordsFunctionCustomRoles": "diritti, chi può",
-  "searchWordsFunctionCustomerItemCodes": "codice articolo del cliente, riferimento cliente, codice a barre del cliente",
+  "searchWordsFunctionCustomerItemCodes": "codice articolo del cliente, riferimento cliente, codice a barre del cliente, codice del cliente su ogni unità, etichette per il cliente",
   "searchWordsFunctionCustomerQuotes": "stima, proposta",
   "searchWordsFunctionDataTakeOn": "importare, importazione, csv, excel, foglio di calcolo, passaggio, migrazione, cambiare programma",
   "@searchWordsFunctionDataTakeOn": {

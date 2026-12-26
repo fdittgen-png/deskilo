@@ -51168,7 +51168,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomerItemCodes =>
-      'referencia del cliente, número de artículo del cliente, código de barras del cliente';
+      'referencia del cliente, número de artículo del cliente, código de barras del cliente, código del cliente en cada unidad, etiquetas para el cliente';
 
   @override
   String get searchWordsFunctionCustomerQuotes => 'cotización, estimación';
