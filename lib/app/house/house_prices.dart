@@ -198,7 +198,7 @@ class _HousePricesPageState extends ConsumerState<HousePricesPage> {
       );
 
   /// Saves the price and the rate named for [row] and offers it for sale, or
-  /// says what is missing. With no [rates] to choose from, no rate is sent:
+  /// says under the row what is missing or why it could not be saved. With no [rates] to choose from, no rate is sent:
   /// the one stored on the row stays.
   Future<void> _activate(HouseRow row, List<VatRate> rates) async {
     final l10n = context.l10n;
@@ -229,22 +229,24 @@ class _HousePricesPageState extends ConsumerState<HousePricesPage> {
     switch (row.kind) {
       case HouseRowKind.services:
         final seen = ref.read(allServicesProvider).value?.where((s) => s.id == row.id).firstOrNull;
-        if (seen == null) return;
-        final refused = await guardSave(
-          domain: 'money',
-          message: 'the price of a service of the house failed',
-          action: () => terms.updateService(
-            seen,
-            ServiceChange(
-              priceCents: read.minor,
-              vatRateId: rate,
-              active: true,
-            ),
-          ),
-          problem: (error) => error is ServiceChangedMeanwhile
-              ? l10n.refusalChangedMeanwhile
-              : guardedFailureText(l10n, error, otherwise: l10n.servicesSaveFailed),
-        );
+        // a service that is not in the list as last read has nothing the save could be compared with
+        final refused = seen == null
+            ? l10n.servicesSaveFailed
+            : await guardSave(
+                domain: 'money',
+                message: 'the price of a service of the house failed',
+                action: () => terms.updateService(
+                  seen,
+                  ServiceChange(
+                    priceCents: read.minor,
+                    vatRateId: rate,
+                    active: true,
+                  ),
+                ),
+                problem: (error) => error is ServiceChangedMeanwhile
+                    ? l10n.refusalChangedMeanwhile
+                    : guardedFailureText(l10n, error, otherwise: l10n.servicesSaveFailed),
+              );
         if (refused != null && mounted) setState(() => _problems[row.id] = refused);
         // read again after a refusal too: the row then shows what is stored now
         ref
