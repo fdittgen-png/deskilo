@@ -8,25 +8,30 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/features/enabled_feature_keys.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/long_task_page.dart' show LongTaskStart;
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/field_pair.dart';
+import '../../domain/customer_item_code.dart';
 import '../../domain/invoice_goods.dart';
 import '../../domain/invoice_services.dart';
 import '../../domain/line_unit.dart';
 import '../../providers/credit_providers.dart' show businessNoVatProvider;
+import '../../providers/customer_item_code_providers.dart';
 import '../../providers/line_unit_offer.dart';
 import '../../providers/standalone_invoice_providers.dart' show invoiceGoodsItemsProvider, invoiceServicesProvider;
 import '../screens/money_view_data.dart';
 import 'commercial_document_draft.dart';
 import 'document_charges_block.dart';
+import 'document_code_field.dart';
 import 'document_composer_words.dart';
 import 'document_customer_field.dart';
 import 'document_lines_room.dart';
 import 'document_section_head.dart';
 import 'document_terms_field.dart';
 import 'line_facts.dart';
+import 'line_goods_field.dart' show CodesByArticle;
 import 'line_pricing.dart';
 import 'line_service_field.dart' show LineServiceField;
 import 'line_table.dart';
@@ -64,6 +69,7 @@ class DocumentComposer extends ConsumerWidget {
     this.dateField,
     this.linesLead,
     this.charges,
+    this.findsCustomerCodes = false,
   });
 
   final String workspaceId;
@@ -116,6 +122,9 @@ class DocumentComposer extends ConsumerWidget {
   /// The delivery charges of the document, with what it says itself of them (null: its customer's word holds); null
   /// where the document has none (an invoice).
   final ({bool? own})? charges;
+
+  /// Whether the customer's own codes find articles here: on a quote and an order, never on an invoice.
+  final bool findsCustomerCodes;
 
   /// Shown above the lines, for what a screen offers to put on them (an invoice's open rentals); null: nothing.
   final Widget? linesLead;
@@ -172,6 +181,10 @@ class DocumentComposer extends ConsumerWidget {
     // while the function is off only a charge somebody typed is shown and sent, until it is removed
     draft.charges.on = featureOn(keys, 'deliveryCharges', byDefault: false);
     final dated = lineDay != null && draft.showsDays(lineDay?.ofDocument);
+    final byCode = findsCustomerCodes && ref.watch(customerItemCodesOnProvider);
+    // a customer entered on the document itself has no codes yet
+    final customer = customerOverride == null ? draft.subject : null;
+    final codes = byCode ? _customerCodes(ref, customer) : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -181,6 +194,18 @@ class DocumentComposer extends ConsumerWidget {
         const FormGap.small(),
         if (draft.rentalsTakenOff > 0) RentalsTakenOffNote(count: draft.rentalsTakenOff),
         ?linesLead,
+        if (byCode && customerOverride == null)
+          DocumentCodeField(
+            key: ValueKey('$p-code-field'),
+            keyPrefix: p,
+            workspaceId: workspaceId,
+            customerId: customer,
+            draft: draft,
+            goods: goods,
+            pricing: pricing,
+            locked: locked,
+            onChanged: onChanged,
+          ),
         _tableHead(dated: dated, taxed: noVat == null && rates.isNotEmpty, noVat: noVat),
         for (final (i, line) in draft.lines.indexed)
           if (line.rental case final rental?)
@@ -200,6 +225,7 @@ class DocumentComposer extends ConsumerWidget {
             form: line,
             rates: rates,
             goods: goods,
+            customerCodes: codes,
             services: services,
             onNewService: makesServices ? () => LineServiceField.makeNew(context, ref, workspaceId) : null,
             pieces: namesPieces,
@@ -257,6 +283,18 @@ class DocumentComposer extends ConsumerWidget {
           ),
       ],
     );
+  }
+
+  /// What [customer] calls each article, the codes in use; none while nobody is chosen or its codes are not read.
+  CodesByArticle _customerCodes(WidgetRef ref, String? customer) {
+    final byArticle = <String, List<String>>{};
+    if (customer == null) return byArticle;
+    final read = ref.watch(customerItemCodesProvider((workspaceId: workspaceId, customerId: customer, itemId: null)));
+    // empty-ok: the codes only help to find an article; each is still found by its name
+    for (final c in read.settled ?? const <CustomerItemCode>[]) {
+      if (c.active) byArticle.putIfAbsent(c.article.id, () => []).add(c.code);
+    }
+    return byArticle;
   }
 
   /// The first card: who the document is for, its terms, its dates, the buyer's reference and the notes.

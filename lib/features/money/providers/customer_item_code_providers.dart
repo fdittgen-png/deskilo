@@ -2,6 +2,8 @@
 //
 // The customers' codes as the pages read them. Every use asks [customerItemCodesOnProvider], the one place that knows the
 // function needs the stock beside the customers.
+import 'package:flutter/foundation.dart' show ValueChanged;
+import 'package:flutter/widgets.dart' show Widget;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/privacy/recording_providers.dart';
@@ -36,6 +38,11 @@ final customerCodesEditableProvider = Provider<bool>(
       ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageStock) &&
       !ref.watch(recordingPrivacyProvider),
 );
+
+/// Draws the camera and the tag reader for the codes of a document and hands on each code as read; the composition root
+/// wires the stock's own behind it. Null where the business does not scan.
+typedef DocumentCodeScanner = Widget Function(ValueChanged<String> onCode);
+final documentCodeScannerProvider = Provider<DocumentCodeScanner?>((ref) => null);
 
 /// Whose codes are read: those of one customer or of one item.
 typedef CustomerCodesKey = ({String workspaceId, String? customerId, String? itemId});

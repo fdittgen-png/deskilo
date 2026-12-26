@@ -54,7 +54,7 @@ class FakeCustomerCodes implements CustomerItemCodesPort {
   @override
   Future<List<CustomerItemCode>> codes(String workspaceId, {String? customerId, String? itemId}) async {
     reads++;
-    if (unread case final failure?) throw failure;
+    if (unread case final failure?) Error.throwWithStackTrace(failure, StackTrace.current);
     return [for (final c in all) if (c.customerId == customerId || c.article.id == itemId) c];
   }
 
@@ -67,7 +67,7 @@ class FakeCustomerCodes implements CustomerItemCodesPort {
     required String requestId,
   }) async {
     saves.add((sent: draft.toJson(), codeId: codeId, revision: expectedRevision));
-    if (refusal case final refused?) throw refused;
+    if (refusal case final refused?) Error.throwWithStackTrace(refused, StackTrace.current);
     return (id: codeId ?? 'id-new', revision: (expectedRevision ?? 0) + 1);
   }
 
@@ -76,7 +76,7 @@ class FakeCustomerCodes implements CustomerItemCodesPort {
     asked.add((customerId: customerId, code: code));
     return switch (meanings[code]) {
       final CodeMeaning meaning => meaning,
-      final Object failure => throw failure,
+      final Object failure => Error.throwWithStackTrace(failure, StackTrace.current),
       null => CodeMeaning(code: code),
     };
   }
