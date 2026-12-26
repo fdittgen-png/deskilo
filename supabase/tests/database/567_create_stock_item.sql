@@ -84,8 +84,8 @@ select is((select c.code from public.item_codes c join public.services s on s.id
   'TEA-1', 'its barcode is its own code');
 select is((select s.home_location_id from public.services s where s.name = 'Tea' and s.workspace_id = pg_temp.u(101)),
   pg_temp.loc('MAIN'), 'its home is the place chosen');
-select is(pg_temp.j(pg_temp.make(1, 802, jsonb_build_object('name', 'Rice', 'inventory_unit', 'piece'))) ->> 'item_id' is not null, true,
-  'a price, a rate, a barcode and a home may be left out');
+select is(pg_temp.j(pg_temp.make(1, 802, jsonb_build_object('name', 'Rice', 'price_cents', 300, 'inventory_unit', 'piece'))) ->> 'item_id' is not null, true,
+  'a rate, a barcode and a home may be left out');
 select is((select s.home_location_id from public.services s where s.name = 'Rice' and s.workspace_id = pg_temp.u(101)), null,
   'without a home chosen it has none');
 
@@ -95,25 +95,25 @@ select is(pg_temp.j(pg_temp.make(1, 801, jsonb_build_object('name', 'Tea', 'pric
   (select s.id::text from public.services s where s.name = 'Tea' and s.workspace_id = pg_temp.u(101)),
   'the same request answers the item it made');
 select is(pg_temp.named('Tea'), 1::bigint, 'and makes no second one');
-select is(pg_temp.make(1, 801, jsonb_build_object('name', 'Coffee', 'inventory_unit', 'kg')) like 'ERR DKG07%', true,
+select is(pg_temp.make(1, 801, jsonb_build_object('name', 'Coffee', 'price_cents', 300, 'inventory_unit', 'kg')) like 'ERR DKG07%', true,
   'a request id used for other content is refused');
 
 -- a refusal of any step leaves nothing
-select is(pg_temp.make(1, 803, jsonb_build_object('name', 'Mugs', 'inventory_unit', 'piece', 'home_location_id', pg_temp.loc('SUPPLIER'))),
+select is(pg_temp.make(1, 803, jsonb_build_object('name', 'Mugs', 'price_cents', 300, 'inventory_unit', 'piece', 'home_location_id', pg_temp.loc('SUPPLIER'))),
   'ERR DKG11 {"field": "home_location_id", "reason": "home_invalid"}', 'a home that is no place to keep goods is refused');
 select is(pg_temp.named('Mugs'), 0::bigint, 'and no service is left behind');
-select is(pg_temp.make(1, 804, jsonb_build_object('name', 'Cups', 'inventory_unit', 'piece', 'vat_rate_id', pg_temp.u(502))),
+select is(pg_temp.make(1, 804, jsonb_build_object('name', 'Cups', 'price_cents', 300, 'inventory_unit', 'piece', 'vat_rate_id', pg_temp.u(502))),
   'ERR DKG11 {"field": "vat_rate_id", "reason": "vat_rate_unknown"}', 'a VAT rate of another business is refused');
-select is(pg_temp.make(1, 805, jsonb_build_object('name', 'Jars', 'inventory_unit', 'no-such-unit')) like 'ERR DKG11%unit_unknown%', true,
+select is(pg_temp.make(1, 805, jsonb_build_object('name', 'Jars', 'price_cents', 300, 'inventory_unit', 'no-such-unit')) like 'ERR DKG11%unit_unknown%', true,
   'a unit the business does not know is refused');
 select is(pg_temp.named('Jars'), 0::bigint, 'and no service is left behind');
-select is(pg_temp.make(1, 806, jsonb_build_object('name', 'Lids', 'inventory_unit', 'piece', 'colour', 'red')),
+select is(pg_temp.make(1, 806, jsonb_build_object('name', 'Lids', 'price_cents', 300, 'inventory_unit', 'piece', 'colour', 'red')),
   'ERR DKG11 {"field": "colour", "reason": "malformed"}', 'a field the command does not take is refused');
 
 -- who may
-select is(pg_temp.make(2, 807, jsonb_build_object('name', 'Pans', 'inventory_unit', 'piece')) like 'ERR DKN01%', true,
+select is(pg_temp.make(2, 807, jsonb_build_object('name', 'Pans', 'price_cents', 300, 'inventory_unit', 'piece')) like 'ERR DKN01%', true,
   'a stock manager who may not manage the services makes no item');
-select is(pg_temp.make(1, 808, jsonb_build_object('name', 'Pots', 'inventory_unit', 'piece'), true) like 'ERR DKN01%', true,
+select is(pg_temp.make(1, 808, jsonb_build_object('name', 'Pots', 'price_cents', 300, 'inventory_unit', 'piece'), true) like 'ERR DKN01%', true,
   'nor does an assistant');
 
 select * from finish();
