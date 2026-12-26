@@ -72,7 +72,7 @@ class _LaunchBody extends ConsumerWidget {
       ),
       AsyncError(:final error) => Padding(
         padding: AppSpacing.mdAll,
-        child: SetupStatusUnread(
+        child: SetupReadFailed(
           error: error,
           onRetry: () =>
               ref.invalidate(workspaceSetupStatusProvider(workspace.id)),

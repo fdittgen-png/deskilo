@@ -7892,7 +7892,7 @@ routine public.setup_goal_next_step(p_status jsonb) -> text | function | invoker
 routine public.setup_goal_place_free(p_workspace_id uuid, p_slot integer, p_from timestamp with time zone, p_to timestamp with time zone) -> boolean | function | definer | stable | exec:service_role | body:29c2f03a6d77
 routine public.setup_goal_place_missing(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:14c1cf403c7d
 routine public.setup_goal_reached(p_workspace_id uuid, p_goal text, p_steps jsonb) -> boolean | function | definer | stable | exec:service_role | body:5a41e1ca830b
-routine public.setup_goal_ready(p_workspace_id uuid, p_goal text) -> jsonb | function | definer | stable | exec:service_role | body:ee3a632529bc
+routine public.setup_goal_ready(p_workspace_id uuid, p_goal text) -> jsonb | function | definer | stable | exec:service_role | body:d662a742bcd7
 routine public.setup_goal_ready_v1(p_workspace_id uuid, p_goal text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:8f42b9528c9c
 routine public.setup_goal_table() -> jsonb | function | invoker | immutable | exec:service_role | body:1574d6b982ac
 routine public.setup_hours_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:4f359045c81a

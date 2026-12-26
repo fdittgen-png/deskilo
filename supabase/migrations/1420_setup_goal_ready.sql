@@ -367,8 +367,10 @@ begin
       when 'invoice' then v_missing := public.setup_goal_customer_missing(p_workspace_id);
     end case;
   exception
-    -- a refusal from inside the check too: the reader has been judged before, and the rest of the guide goes on
-    when others then
+    -- Whole classes by their first name: a fault or a refusal (any DK code) from inside the check. The reader has been
+    -- judged before, so the rest of the guide goes on. What stops the whole server, or the time limit, is not caught.
+    when plpgsql_error or case_not_found or cardinality_violation or data_exception
+      or syntax_error_or_access_rule_violation or sqlstate 'DK000' then
       raise warning 'whether % can be done in % was not checked: % (%)', p_goal, p_workspace_id, sqlerrm, sqlstate;
       return jsonb_build_object('goal', p_goal, 'state', 'unknown', 'missing', null, 'step', null);
   end;

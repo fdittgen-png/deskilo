@@ -87,7 +87,7 @@ class SetupGoalAnswerLine extends ConsumerWidget {
         final asking = ref.watch(workspaceSetupStatusProvider(workspaceId)).isLoading;
         return TextButton(
           key: const ValueKey('setup-goal-retry'),
-          onPressed: asking ? null : () => ref.invalidate(workspaceSetupStatusProvider(workspaceId)),
+          onPressed: asking ? null : () => readSetupAgain(ProviderScope.containerOf(context, listen: false), workspaceId),
           child: Text(l10n.commonRetry),
         );
       case SetupGoalLacks(piece: SetupGoalPiece.noCustomer):
@@ -125,14 +125,14 @@ class SetupGoalAnswerLine extends ConsumerWidget {
   Future<void> _addCustomer(BuildContext context) async {
     final container = ProviderScope.containerOf(context, listen: false);
     await context.push(Routes.moneyCustomers);
-    if (context.mounted) container.invalidate(workspaceSetupStatusProvider(workspaceId));
+    if (context.mounted) readSetupAgain(container, workspaceId);
   }
 }
 
 /// The setup status that could not be read at all: that nothing was checked,
 /// why, and Try again.
-class SetupStatusUnread extends StatelessWidget {
-  const SetupStatusUnread({required this.error, required this.onRetry, this.bannerKey, super.key});
+class SetupReadFailed extends StatelessWidget {
+  const SetupReadFailed({required this.error, required this.onRetry, this.bannerKey, super.key});
 
   final Object error;
   final VoidCallback onRetry;

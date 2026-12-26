@@ -90,7 +90,7 @@ class SetupGuideList extends ConsumerWidget {
         beside: beside,
       ),
       AsyncError(:final error) => _Unavailable(
-        child: SetupStatusUnread(
+        child: SetupReadFailed(
           bannerKey: const ValueKey('setup-guide-unavailable'),
           error: error,
           onRetry: reload,
