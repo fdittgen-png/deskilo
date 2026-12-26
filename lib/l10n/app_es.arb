@@ -11758,8 +11758,8 @@
   "featureWhenOffRoleManagement": "Los permisos guardados para cada rol siguen decidiendo quién puede hacer qué; solo desaparece su página.",
   "featureWhenOffShown": "Sus páginas y botones desaparecen. Lo guardado se conserva.",
   "featureWhenOffSupplyClassification": "El lugar de prestación guardado en un servicio sigue decidiendo dónde tributa; solo desaparece su elección.",
-  "featureWhenOffValidationChain": "El orden de validaciones guardado y el derecho del propietario a validar su propio acto se siguen aplicando hasta que vuelva a guardar esa regla; solo desaparece su elección.",
-  "featureWhenOffValidationScopes": "Las personas nombradas en una regla siguen siendo quienes validan hasta que vuelva a guardar esa regla; solo desaparece su elección.",
+  "featureWhenOffValidationChain": "El orden de validaciones guardado y el derecho del propietario a validar su propio acto se siguen aplicando; solo desaparece su elección.",
+  "featureWhenOffValidationScopes": "Las personas nombradas en una regla siguen siendo quienes validan; solo desaparece su elección.",
   "featureWhenOffVatCounterparty": "El tratamiento de IVA guardado para un miembro se sigue aplicando a sus facturas; solo desaparece su elección.",
   "featureWhenOffVatGroups": "El grupo de IVA guardado en un tipo sigue decidiendo cómo se contabiliza una venta; solo desaparece su elección.",
   "featureWhenOffVatManagement": "Los tipos de IVA guardados se siguen aplicando a cada factura; solo desaparecen las páginas de tipos y declaraciones.",
@@ -24283,6 +24283,8 @@
   "@refusalExpenseVat": {
     "description": "#4479 (0994) DKV02: the VAT treatment of an expense is refused"
   },
+  "refusalFunctionOff": "La función «{function}» está desactivada en este negocio.",
+  "refusalFunctionOffAskOwner": "La función «{function}» está desactivada en este negocio. Pregunte al propietario.",
   "refusalInboxAlreadyHere": "Esta factura ya está en la bandeja.",
   "refusalMainStoreExpired": "El almacén principal solo tiene {held} de los {asked} que pide esta venta aptos para vender: el resto ha caducado. No se retiró nada y la venta no se confirmó.",
   "@refusalMainStoreExpired": {

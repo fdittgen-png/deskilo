@@ -151,7 +151,8 @@ Map<String, List<String>> _levels(
       final level = raw! as Map<String, Object?>;
       final id = '$process.${level['level']}';
       final path = 'level $id';
-      _refuseKeys(path, level, const {'level', 'features', 'needs'}, problems);
+      // `ends` is no dependency: the features no level switches on yet, which a lower level only switches off
+      _refuseKeys(path, level, const {'level', 'features', 'ends', 'needs'}, problems);
       final needs = <String>[];
       switch (level['needs']) {
         case null:

@@ -33,8 +33,9 @@ insert into auth.users (id, instance_id, aud, role, email, encrypted_password, e
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
        'managed-country-' || n || '@example.test', '', now(), now(), now()
   from generate_series(1, 4) n;
-insert into public.workspaces (id, name, country_code, currency_code, timezone, default_locale, created_by, environment) values
-  (pg_temp.u(101), 'Managed country 5363', 'FR', 'EUR', 'Europe/Paris', 'fr', pg_temp.u(1), 'prod');
+insert into public.workspaces (id, name, country_code, currency_code, timezone, default_locale, created_by, environment, feature_flags) values
+  (pg_temp.u(101), 'Managed country 5363', 'FR', 'EUR', 'Europe/Paris', 'fr', pg_temp.u(1), 'prod',
+   '{"membersDirectory": true, "managedProfiles": true}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '2026-01-01');
 -- managed profiles: 202 fr, 203 ZZ, 204 none (each claimed), 205 saved through the commands, 206 an old ZZ resaved

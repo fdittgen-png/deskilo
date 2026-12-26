@@ -21870,11 +21870,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get featureWhenOffValidationChain =>
-      'El orden de validaciones guardado y el derecho del propietario a validar su propio acto se siguen aplicando hasta que vuelva a guardar esa regla; solo desaparece su elección.';
+      'El orden de validaciones guardado y el derecho del propietario a validar su propio acto se siguen aplicando; solo desaparece su elección.';
 
   @override
   String get featureWhenOffValidationScopes =>
-      'Las personas nombradas en una regla siguen siendo quienes validan hasta que vuelva a guardar esa regla; solo desaparece su elección.';
+      'Las personas nombradas en una regla siguen siendo quienes validan; solo desaparece su elección.';
 
   @override
   String get featureWhenOffVatCounterparty =>
@@ -46326,6 +46326,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalExpenseVat =>
       'No se acepta el IVA de este gasto: elija un tipo de IVA de este negocio e indique el IVA repercutido por un proveedor en el extranjero solo como el tipo y el importe de su documento.';
+
+  @override
+  String refusalFunctionOff(String function) {
+    return 'La función «$function» está desactivada en este negocio.';
+  }
+
+  @override
+  String refusalFunctionOffAskOwner(String function) {
+    return 'La función «$function» está desactivada en este negocio. Pregunte al propietario.';
+  }
 
   @override
   String get refusalInboxAlreadyHere => 'Esta factura ya está en la bandeja.';

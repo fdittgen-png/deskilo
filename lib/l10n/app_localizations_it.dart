@@ -21909,11 +21909,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featureWhenOffValidationChain =>
-      'L\'ordine delle convalide salvato e il diritto del proprietario di convalidare il proprio atto continuano a valere finché non salva di nuovo quella regola; sparisce solo la loro scelta.';
+      'L\'ordine delle convalide salvato e il diritto del proprietario di convalidare il proprio atto continuano a valere; sparisce solo la loro scelta.';
 
   @override
   String get featureWhenOffValidationScopes =>
-      'Le persone indicate in una regola restano quelle che convalidano finché non salva di nuovo quella regola; sparisce solo la loro scelta.';
+      'Le persone indicate in una regola restano quelle che convalidano; sparisce solo la loro scelta.';
 
   @override
   String get featureWhenOffVatCounterparty =>
@@ -46402,6 +46402,16 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalExpenseVat =>
       'L’IVA di questa spesa non è accettata: scegliere un’aliquota IVA di questa attività e indicare l’IVA addebitata da un fornitore all’estero solo come aliquota e importo del suo documento.';
+
+  @override
+  String refusalFunctionOff(String function) {
+    return 'La funzione «$function» è disattivata in questa attività.';
+  }
+
+  @override
+  String refusalFunctionOffAskOwner(String function) {
+    return 'La funzione «$function» è disattivata in questa attività. Chieda al proprietario.';
+  }
 
   @override
   String get refusalInboxAlreadyHere => 'Questa fattura è già nella casella.';

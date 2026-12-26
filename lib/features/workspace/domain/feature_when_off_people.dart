@@ -29,9 +29,13 @@ const Map<WorkspaceFeature, WhenOff> whenOffPeople = {
   WorkspaceFeature.personalInfo: KeepsApplying(
     'the name, address and legal ids a member stored go on being printed; only the page that edits them goes',
   ),
-  WorkspaceFeature.managedProfiles: ShownNoMore('the page that creates members without an account and hands them over'),
+  WorkspaceFeature.managedProfiles: Refuses(
+    ['create_managed_member'],
+    'the page that creates members without an account and hands them over',
+  ),
   WorkspaceFeature.managedProfileAccess: KeepsApplying(
     'who was named to administer a managed profile stays the only one who may; only the editor of the names goes',
+    functions: ['create_managed_member', 'set_managed_access'],
   ),
   WorkspaceFeature.memberOrigin: ShownNoMore('the line that says how a membership began'),
   WorkspaceFeature.eventsTab: ShownNoMore('the page of the notices with the confirmations that wait'),
@@ -44,12 +48,18 @@ const Map<WorkspaceFeature, WhenOff> whenOffPeople = {
   ),
   WorkspaceFeature.coOwner: KeepsApplying(
     "an appointed co-owner keeps the owner's rights; only the tile that appoints one goes",
+    functions: ['set_co_owner'],
   ),
-  WorkspaceFeature.memberNotifications: ShownNoMore(
+  WorkspaceFeature.memberNotifications: Refuses(
+    [
+      'add_conversation_participant', 'create_group_conversation', 'direct_conversation', 'forward_message',
+      'send_conversation_message', 'send_conversation_message_v2', 'send_member_note',
+    ],
     'the conversations between members and the button that writes to who reserved',
   ),
   WorkspaceFeature.roleManagement: KeepsApplying(
     'the permissions stored for each role go on deciding who may do what; only the matrix that edits them goes',
+    functions: ['request_matrix_change', 'request_matrix_permission'],
   ),
   WorkspaceFeature.notificationGrouping: ShownNoMore('the notices folded by type, day or member'),
   WorkspaceFeature.messageGestures: ShownNoMore('the swipe that quotes a message or takes it back'),

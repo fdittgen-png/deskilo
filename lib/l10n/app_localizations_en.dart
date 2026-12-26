@@ -21719,11 +21719,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureWhenOffValidationChain =>
-      'The order of validations you stored, and the owner\'s right to validate their own act, keep applying until you save that rule again; only the choice of them goes.';
+      'The order of validations you stored, and the owner\'s right to validate their own act, keep applying; only the choice of them goes.';
 
   @override
   String get featureWhenOffValidationScopes =>
-      'The persons a rule names stay the ones who validate until you save that rule again; only the choice of them goes.';
+      'The persons a rule names stay the ones who validate; only the choice of them goes.';
 
   @override
   String get featureWhenOffVatCounterparty =>
@@ -46017,6 +46017,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalExpenseVat =>
       'The VAT of this expense is not accepted: pick a VAT rate of this business, and enter the VAT a supplier abroad charged only as the rate and amount on its document.';
+
+  @override
+  String refusalFunctionOff(String function) {
+    return '$function is switched off in this business.';
+  }
+
+  @override
+  String refusalFunctionOffAskOwner(String function) {
+    return '$function is switched off in this business. Ask the owner.';
+  }
 
   @override
   String get refusalInboxAlreadyHere => 'This invoice is already in the inbox.';

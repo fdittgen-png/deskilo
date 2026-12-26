@@ -23,6 +23,7 @@ class DemoMessengerForwards {
     _b.guard();
     final refusal = _b.refuseForward;
     if (refusal != null) throw PostgrestException(message: refusal);
+    if (targetKind == MessageContextKind.space) _b.requireSpaceMessages?.call();
     final target = demoInboxTitle(_b.inboxRows, targetId) ?? targetId;
     _b.forwards.add((messageId: messageId, target: targetId));
     (_b.events[messageId] ??= []).add(

@@ -11758,8 +11758,8 @@
   "featureWhenOffRoleManagement": "Die je Rolle gespeicherten Berechtigungen entscheiden weiter, wer was darf; nur die Seite dafür entfällt.",
   "featureWhenOffShown": "Ihre Seiten und Schaltflächen entfallen. Was gespeichert ist, bleibt erhalten.",
   "featureWhenOffSupplyClassification": "Der an einer Leistung gespeicherte Leistungsort bestimmt weiter, wo sie besteuert wird; nur seine Auswahl entfällt.",
-  "featureWhenOffValidationChain": "Die gespeicherte Reihenfolge der Freigaben und das Recht des Inhabers, die eigene Handlung freizugeben, gelten weiter, bis Sie diese Regel neu speichern; nur ihre Auswahl entfällt.",
-  "featureWhenOffValidationScopes": "Die in einer Regel benannten Personen prüfen weiter, bis Sie diese Regel neu speichern; nur ihre Auswahl entfällt.",
+  "featureWhenOffValidationChain": "Die gespeicherte Reihenfolge der Freigaben und das Recht des Inhabers, die eigene Handlung freizugeben, gelten weiter; nur ihre Auswahl entfällt.",
+  "featureWhenOffValidationScopes": "Die in einer Regel benannten Personen prüfen weiter; nur ihre Auswahl entfällt.",
   "featureWhenOffVatCounterparty": "Die für ein Mitglied gespeicherte USt-Behandlung gilt weiter für seine Rechnungen; nur ihre Auswahl entfällt.",
   "featureWhenOffVatGroups": "Die an einem Satz gespeicherte USt-Gruppe entscheidet weiter, wie ein Verkauf verbucht wird; nur ihre Auswahl entfällt.",
   "featureWhenOffVatManagement": "Die gespeicherten USt-Sätze gelten weiter für jede Rechnung; nur die Seiten für Sätze und Voranmeldungen entfallen.",
@@ -24283,6 +24283,8 @@
   "@refusalExpenseVat": {
     "description": "#4479 (0994) DKV02: the VAT treatment of an expense is refused"
   },
+  "refusalFunctionOff": "Die Funktion „{function}“ ist in diesem Unternehmen ausgeschaltet.",
+  "refusalFunctionOffAskOwner": "Die Funktion „{function}“ ist in diesem Unternehmen ausgeschaltet. Fragen Sie den Inhaber.",
   "refusalInboxAlreadyHere": "Diese Rechnung ist schon im Eingang.",
   "refusalMainStoreExpired": "Das Hauptlager enthält nur {held} von den {asked}, die dieser Verkauf verlangt, die verkäuflich sind: der Rest ist abgelaufen. Nichts wurde entnommen und der Verkauf wurde nicht bestätigt.",
   "@refusalMainStoreExpired": {

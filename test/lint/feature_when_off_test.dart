@@ -44,7 +44,7 @@ const _helpers = <({String reason, Set<String> names})>[
 /// The ways a function of the server asks for a switch by its key.
 const _asksBy =
     'feature_effective|feature_effective_in|feature_operation_allowed|capability_admits|command_actor|'
-    'require_overview_functions';
+    'require_overview_functions|require_feature';
 
 /// The files that list, name or propose the switches: a mention there is no gate.
 final _registry = RegExp(
@@ -117,6 +117,12 @@ Set<String> _nothingSeen() {
   return {for (final m in block.allMatches(golden)) m.group(1)!};
 }
 
+/// The functions [off] says refuse: every one of [Refuses], and those of a stored value that refuse another choice.
+List<String>? _refusing(WhenOff off) => switch (off) {
+      Refuses(:final functions) || KeepsApplying(:final functions) => functions,
+      ShownNoMore() => null,
+    };
+
 void main() {
   final functions = _serverFunctions();
   final helpers = {for (final group in _helpers) ...group.names};
@@ -129,9 +135,9 @@ void main() {
   test('a function that is said to refuse is there and asks for this very switch', () {
     final wrong = [
       for (final MapEntry(key: feature, value: off) in whenOffTable.entries)
-        if (off is Refuses) ...[
-          if (off.functions.isEmpty) '${feature.name}: names no function',
-          for (final f in off.functions)
+        if (_refusing(off) case final refusing?) ...[
+          if (refusing.isEmpty && off is Refuses) '${feature.name}: names no function',
+          for (final f in refusing)
             if (!functions.containsKey(f))
               '${feature.name}: the server has no function $f'
             else if (!_asksFor(f, feature.dbKey, functions, helpers))
@@ -196,12 +202,15 @@ void main() {
       'asks_itself': "if not public.feature_effective(w, 'alpha') then raise",
       'asks_by_helper': 'perform public.alpha_actor(w);',
       'alpha_actor': "if not feature_effective(p_workspace_id, 'alpha') then raise",
+      'refuses_itself': "perform public.require_feature(v_member.workspace_id, 'alpha');",
       'asks_nothing': "select 'alpha'",
     };
 
     test('a function that asks for another switch, or through no named helper, is found', () {
       expect(_asksFor('asks_itself', 'alpha', sql, const {}), isTrue);
       expect(_asksFor('asks_itself', 'beta', sql, const {}), isFalse);
+      expect(_asksFor('refuses_itself', 'alpha', sql, const {}), isTrue);
+      expect(_asksFor('refuses_itself', 'beta', sql, const {}), isFalse);
       expect(_asksFor('asks_by_helper', 'alpha', sql, const {'alpha_actor'}), isTrue);
       expect(_asksFor('asks_by_helper', 'alpha', sql, const {}), isFalse);
       expect(_asksFor('asks_nothing', 'alpha', sql, const {'alpha_actor'}), isFalse);

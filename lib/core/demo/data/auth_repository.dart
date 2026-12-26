@@ -117,12 +117,18 @@ class FakeAuthRepository implements AuthRepository {
     badgePin = null;
   }
 
+  /// Refuses to arm a badge while badge sign-in is off in its business, which this repository does not know; null where
+  /// nobody asks.
+  void Function()? requireBadgeSignIn;
+
   @override
   Future<void> setBadgeAuthEnabled({
     required String badgeId,
     required bool enabled,
-  }) async =>
-      badgeAuthToggles.add((badgeId: badgeId, enabled: enabled));
+  }) async {
+    if (enabled) requireBadgeSignIn?.call();
+    badgeAuthToggles.add((badgeId: badgeId, enabled: enabled));
+  }
 
   /// Emails for which [signInWithPassword]/[signUp] should throw.
   final Set<String> failingEmails = {};

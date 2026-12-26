@@ -21975,11 +21975,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featureWhenOffValidationChain =>
-      'L\'ordre des validations enregistré et le droit du propriétaire de valider son propre acte continuent de s\'appliquer jusqu\'à ce que vous enregistriez de nouveau cette règle ; seul leur choix disparaît.';
+      'L\'ordre des validations enregistré et le droit du propriétaire de valider son propre acte continuent de s\'appliquer ; seul leur choix disparaît.';
 
   @override
   String get featureWhenOffValidationScopes =>
-      'Les personnes nommées dans une règle restent celles qui valident jusqu\'à ce que vous enregistriez de nouveau cette règle ; seul leur choix disparaît.';
+      'Les personnes nommées dans une règle restent celles qui valident ; seul leur choix disparaît.';
 
   @override
   String get featureWhenOffVatCounterparty =>
@@ -46530,6 +46530,16 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalExpenseVat =>
       'La TVA de cette dépense n’est pas acceptée : choisissez un taux de TVA de cette entreprise et saisissez la TVA facturée par un fournisseur à l’étranger uniquement comme taux et montant de son document.';
+
+  @override
+  String refusalFunctionOff(String function) {
+    return 'La fonction « $function » est désactivée dans cette entreprise.';
+  }
+
+  @override
+  String refusalFunctionOffAskOwner(String function) {
+    return 'La fonction « $function » est désactivée dans cette entreprise. Demandez au propriétaire.';
+  }
 
   @override
   String get refusalInboxAlreadyHere => 'Cette facture est déjà dans la boîte.';

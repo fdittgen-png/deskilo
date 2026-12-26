@@ -21945,11 +21945,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureWhenOffValidationChain =>
-      'Die gespeicherte Reihenfolge der Freigaben und das Recht des Inhabers, die eigene Handlung freizugeben, gelten weiter, bis Sie diese Regel neu speichern; nur ihre Auswahl entfällt.';
+      'Die gespeicherte Reihenfolge der Freigaben und das Recht des Inhabers, die eigene Handlung freizugeben, gelten weiter; nur ihre Auswahl entfällt.';
 
   @override
   String get featureWhenOffValidationScopes =>
-      'Die in einer Regel benannten Personen prüfen weiter, bis Sie diese Regel neu speichern; nur ihre Auswahl entfällt.';
+      'Die in einer Regel benannten Personen prüfen weiter; nur ihre Auswahl entfällt.';
 
   @override
   String get featureWhenOffVatCounterparty =>
@@ -46477,6 +46477,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalExpenseVat =>
       'Die Umsatzsteuer dieser Ausgabe wird nicht angenommen: Wählen Sie einen Steuersatz dieses Unternehmens und geben Sie von einem Lieferanten im Ausland berechnete Umsatzsteuer nur als Satz und Betrag des Belegs an.';
+
+  @override
+  String refusalFunctionOff(String function) {
+    return 'Die Funktion „$function“ ist in diesem Unternehmen ausgeschaltet.';
+  }
+
+  @override
+  String refusalFunctionOffAskOwner(String function) {
+    return 'Die Funktion „$function“ ist in diesem Unternehmen ausgeschaltet. Fragen Sie den Inhaber.';
+  }
 
   @override
   String get refusalInboxAlreadyHere => 'Diese Rechnung ist schon im Eingang.';

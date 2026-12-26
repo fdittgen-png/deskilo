@@ -33835,13 +33835,13 @@ abstract class AppLocalizations {
   /// what the feature validationChain does when it is off, under "When it is off" and in the list of features
   ///
   /// In en, this message translates to:
-  /// **'The order of validations you stored, and the owner\'s right to validate their own act, keep applying until you save that rule again; only the choice of them goes.'**
+  /// **'The order of validations you stored, and the owner\'s right to validate their own act, keep applying; only the choice of them goes.'**
   String get featureWhenOffValidationChain;
 
   /// what the feature validationScopes does when it is off, under "When it is off" and in the list of features
   ///
   /// In en, this message translates to:
-  /// **'The persons a rule names stay the ones who validate until you save that rule again; only the choice of them goes.'**
+  /// **'The persons a rule names stay the ones who validate; only the choice of them goes.'**
   String get featureWhenOffValidationScopes;
 
   /// what the feature vatCounterparty does when it is off, under "When it is off" and in the list of features
@@ -71010,6 +71010,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The VAT of this expense is not accepted: pick a VAT rate of this business, and enter the VAT a supplier abroad charged only as the rate and amount on its document.'**
   String get refusalExpenseVat;
+
+  /// the server refused because this function is switched off
+  ///
+  /// In en, this message translates to:
+  /// **'{function} is switched off in this business.'**
+  String refusalFunctionOff(String function);
+
+  /// the same, for who may not change functions
+  ///
+  /// In en, this message translates to:
+  /// **'{function} is switched off in this business. Ask the owner.'**
+  String refusalFunctionOffAskOwner(String function);
 
   /// an upload by hand of a document that is there
   ///

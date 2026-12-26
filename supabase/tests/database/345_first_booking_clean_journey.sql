@@ -146,7 +146,7 @@ grant execute on all functions in schema pg_temp to authenticated, anon;
 -- 4. The owner grants the right.
 reset role;
 select pg_temp.act_as('00000000-0000-4000-8000-0000003062a1');
-select lives_ok($$ select public.set_role_permission(pg_temp.ws(), 'member', 'makeReservations', true) $$,
+select lives_ok($$ select public.request_matrix_permission(pg_temp.ws(), 'member', 'makeReservations', true) $$,
                 'the owner grants the members the right to book');
 select is(pg_temp.step('member_rights'), 'ready|/setup/step/member_rights|[]', 'the right step is ready');
 select is(pg_temp.bookable(), 'true|4/4', 'the bookable outcome is reached');

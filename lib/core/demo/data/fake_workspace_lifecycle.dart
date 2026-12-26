@@ -7,11 +7,9 @@ import 'dart:async';
 import 'package:deskilo/features/workspace/domain/feature_flags_write.dart';
 import 'package:deskilo/features/workspace/domain/membership_repository.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
-import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_identity_repository.dart';
 import 'package:deskilo/features/workspace/domain/workspace_lifecycle_repository.dart';
 import 'package:deskilo/features/workspace/domain/workspace_overview.dart';
-import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/domain/workspace_settings_save.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show vatRegimeWire;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -19,6 +17,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../codes/dk_code.dart';
 import '../../country/till_countries.g.dart';
 import '../../trace/trace_logger.dart';
+import 'demo_workspace_domain.dart';
 import 'fake_workspace_state.dart';
 
 /// The functions a country without a till leaves off.
