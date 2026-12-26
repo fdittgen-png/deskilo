@@ -40,6 +40,7 @@ import '../../providers/browsed_level.dart';
 import '../../providers/reservation_providers.dart';
 import '../space_subjects.dart';
 import '../widgets/booking_controls.dart';
+import '../widgets/floor_choice_frame.dart';
 import '../widgets/list_space_tap.dart';
 import '../widgets/month_grid.dart';
 import '../widgets/plan_skeleton.dart';
@@ -98,33 +99,17 @@ class ReservePlanView extends ConsumerWidget {
     // hub-local browsing state (#187), never the plan tab's persisted
     // default (#159).
     final selector = _levelSelector(context, ref, levels, level);
-    return Stack(
-      children: [
-        Positioned.fill(
-          child: Column(
-            children: [
-              if (seatList)
-                Align(alignment: Alignment.topRight, child: selector),
-              Expanded(
-                // #209/#611 — map and list CROSS-FADE rather than swapping
-                // hard. Outside any InteractiveViewer, so pan/zoom is
-                // untouched by the transition.
-                child: AnimatedSwitcher(
-                  duration: AppMotion.viewSwitchOf(context),
-                  child: _body(context, ref, planAsync, level, reservations,
-                      seatList),
-                ),
-              ),
-            ],
-          ),
-        ),
-        if (!seatList)
-          Positioned(
-            top: AppSpacing.sm,
-            right: AppSpacing.sm,
-            child: selector,
-          ),
-      ],
+    return FloorChoiceFrame(
+      floats: !seatList,
+      choice: selector,
+      // #209/#611 — map and list CROSS-FADE rather than swapping hard.
+      // Outside any InteractiveViewer, so pan/zoom is untouched by the
+      // transition.
+      content: (context, covered) => AnimatedSwitcher(
+        duration: AppMotion.viewSwitchOf(context),
+        child: _body(context, ref, planAsync, level, reservations, seatList,
+            covered),
+      ),
     );
   }
 
@@ -207,6 +192,7 @@ class ReservePlanView extends ConsumerWidget {
     Level level,
     List<Reservation> reservations,
     bool seatList,
+    Size covered,
   ) {
     final names = ref.watch(memberNamesProvider).value ?? const {};
     return switch (planAsync) {
@@ -243,6 +229,7 @@ class ReservePlanView extends ConsumerWidget {
           level,
           const ValueKey('reserve-canvas-view'),
           ReserveCanvas(
+            coveredCorner: covered,
             plan: plan,
             level: level,
             reservations: reservations,

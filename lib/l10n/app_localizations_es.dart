@@ -39636,10 +39636,15 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Todo ($count)',
-      one: 'Todo ($count)',
+      other: 'Ver las $count',
+      one: 'Ver la lista',
     );
     return '$_temp0';
+  }
+
+  @override
+  String overviewAttentionShown(int shown, int count) {
+    return 'Se muestran $shown de $count tareas';
   }
 
   @override
@@ -39837,8 +39842,9 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count solicitudes esperan una decisión en el espacio.',
-      one: '1 solicitud espera una decisión en el espacio.',
+      other:
+          'Todo el espacio: $count solicitudes esperan una decisión, suya o de otras personas.',
+      one: 'Todo el espacio: 1 solicitud espera una decisión, suya o de otras personas.',
     );
     return '$_temp0';
   }
@@ -39925,6 +39931,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get overviewTodayNoBookings => 'No hay más reservas hoy.';
+
+  @override
+  String get overviewTodayOngoing => 'En curso';
 
   @override
   String get overviewTodaySomeone => 'Un miembro';

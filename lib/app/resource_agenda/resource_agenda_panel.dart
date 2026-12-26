@@ -20,6 +20,7 @@ import '../../features/plan/domain/level.dart';
 import '../../features/plan/providers/floor_plan_providers.dart';
 import '../../features/plan/providers/plan_focus_controller.dart';
 import '../../features/reservations/domain/reservation.dart';
+import '../../features/reservations/presentation/widgets/booking_range_text.dart';
 import '../../features/reservations/providers/reservation_providers.dart';
 import '../../features/sessions/providers/session_providers.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
@@ -167,7 +168,7 @@ class _PanelState extends ConsumerState<ResourceAgendaPanel> {
         key: ValueKey('resource-agenda-booking-${b.id}'),
         leading: const Icon(Icons.event_seat_outlined),
         title: Text(places.names[place] ?? 'Booking'),
-        subtitle: Text('${time(b.startsAt)} – ${time(b.endsAt)}'),
+        subtitle: Text(bookingRangeText(context, businessClockFormatOf(context), context.l10n, b.startsAt, b.endsAt)),
         onTap: () => _jump(Routes.reservation(b.id)),
       );
     }

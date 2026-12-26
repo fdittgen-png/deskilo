@@ -64,7 +64,11 @@ class PlanCanvas extends StatefulWidget {
     this.images = const {},
     this.seatPhotos = const {},
     this.singleRoomByLevel = false,
+    this.coveredCorner = Size.zero,
   });
+
+  /// See [CanvasControls.coveredCorner]: what floats over the top right corner.
+  final Size coveredCorner;
 
   /// #1273 — see [FloorPlanPainter.singleRoomByLevel].
   final bool singleRoomByLevel;
@@ -295,6 +299,7 @@ class _PlanCanvasState extends State<PlanCanvas>
             ),
             fitKey: widget.plan.levelId,
             scrollbarsOnlyWhenNeeded: true,
+            coveredCorner: widget.coveredCorner,
           ),
         ),
       ],

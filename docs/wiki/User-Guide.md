@@ -576,7 +576,7 @@ You open the space and want to see first what needs you, then the figures you ma
 **Steps**
 
 1. Open [Overview](https://fdittgen-png.github.io/deskilo/#/workspace-overview).
-2. Read **Needs attention**: what waits for you, and a line counting the requests nobody in the space has decided yet. "Nothing needs you" means there is nothing.
+2. Read **Needs attention**: your own tasks, and a line for the whole space counting the requests nobody has decided yet, yours or not. "Nothing needs you" means there is nothing.
 3. Read **Key indicators**: the four figures that tell most about your kind of business stand first. Tap a tile to open where its figure comes from.
 4. Tap **More figures** for the others, grouped as **Capacity**, **Sales**, **Purchases**, **Cash** and **People**.
 5. Tap **Customize** to pin the tiles you want, in your order.
@@ -1482,13 +1482,13 @@ You want one place that answers: does anything need me today?
 
 **Steps**
 
-1. Open [What needs you](https://fdittgen-png.github.io/deskilo/#/attention) from the menu. On the Overview, **Needs attention** shows the first five lines, and “All (n)” opens the whole list.
+1. Open [What needs you](https://fdittgen-png.github.io/deskilo/#/attention) from the menu. On the Overview, **Needs attention** shows the first five lines, says how many tasks that is (“Showing 5 of 6 tasks”), and “View all 6” opens the whole list.
 2. Read the summary at the top ("3 things wait for you"), then the lines under their headings: **Money that leaves**, **A person waiting**, **Work that waits**, **A month that closes**, **Setup not doing what it says** and, last, **Yours**. Each heading shows how many lines it has. The most costly delays come first, and under a heading what is overdue or has waited longest comes first.
 3. Tap a line to deal with it: it opens the screen where the work is done.
 
 **Good to know**
 
-- This screen exists only when your workspace has switched on the **What needs you** feature; without it the address leads back to the start page, and the Overview shows its first lines without “All (n)”.
+- This screen exists only when your workspace has switched on the **What needs you** feature; without it the address leads back to the start page, and the Overview shows its first lines without “View all”.
 - One line stands for one kind of work: "Admit 2 people asking to join" is one line for two people, while each request to confirm is a line of its own. When nothing is waiting, the screen says **Nothing needs you**.
 - You see only the work you may do: a line needs its feature switched on and the permission of the screen it opens. Besides the requests to confirm and the people asking to join, the list gathers money (purchase documents to decide on, class places nobody paid for yet, bank movements to match, VAT returns to file, settlement reports and supplier e-invoices to look at, the invoicing "To do"), stock (items at their reorder point, counts to approve or make, transfers to receive) and people (personal data requests, links other businesses asked for).
 - **Yours** is your own work in this business, after everything the business waits on: a class place offered to you, to take before the offer ends (it opens the classes); a booking of yours still without an answer (it opens the booking page, which asks the server again); your documents of this business still to pay, the one due first deciding where the line stands (it opens your finances for this business); message requests to accept or ignore (they open your messages); and your assistant access ending soon. A member without any other permission sees only this section.
