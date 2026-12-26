@@ -145,7 +145,7 @@ select is(pg_temp.verdict(pg_temp.batch('customers', 'a'), 1), 'accepted', 'a cu
 select is(pg_temp.verdict(pg_temp.batch('customers', 'a'), 3), 'refused DKU03', 'the refusal of the writer is kept with its code');
 select is((select refusal ->> 'message' from public.take_on_rows where batch_id = pg_temp.batch('customers', 'a') and line = 3),
   'a billing customer needs a name or a company', 'and with its words');
-select is(pg_temp.verdict(pg_temp.batch('customers', 'a'), 7), 'refused 22023', 'a capacity the writer does not know is refused');
+select is(pg_temp.verdict(pg_temp.batch('customers', 'a'), 7), 'refused DKG11 capacity unknown', 'a capacity the writer does not know is refused');
 select is((select remarks from public.take_on_rows where batch_id = pg_temp.batch('customers', 'a') and line = 1),
   (select jsonb_build_array(jsonb_build_object('alike', 'name', 'record_id', id)) from had where what = 'customer'), 'a name like an existing one is a remark with its record');
 select is((select remarks from public.take_on_rows where batch_id = pg_temp.batch('customers', 'a') and line = 2),
