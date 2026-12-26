@@ -28,6 +28,7 @@ import '../domain/stock_registry.dart';
 import '../providers/item_customer_codes_provider.dart';
 import '../providers/stock_item_providers.dart';
 import '../providers/stock_providers.dart';
+import 'item_composition_section.dart';
 import 'stock_item_actions.dart';
 import 'stock_item_card.dart' show stockItemHome;
 import 'stock_item_parts.dart';
@@ -123,6 +124,12 @@ class StockItemView extends ConsumerWidget {
             services: services,
             mayManage: mayManage,
           ),
+          if (features.contains(WorkspaceFeature.stockRecipes))
+            ItemCompositionSection(
+              workspaceId: workspaceId,
+              row: _main,
+              mayWrite: held.contains(WorkspacePermission.manageServices) || mayManage,
+            ),
           if (mayManage)
             StockItemSuppliersSection(
               workspaceId: workspaceId,

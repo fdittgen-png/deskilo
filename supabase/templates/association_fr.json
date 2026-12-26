@@ -257,6 +257,7 @@
         "stockLots": false,
         "stockManagement": false,
         "stockReceiving": false,
+        "stockRecipes": false,
         "stockReorder": false,
         "stockReturns": false,
         "stockScanning": false,

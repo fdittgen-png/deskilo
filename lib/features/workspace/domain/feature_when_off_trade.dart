@@ -75,6 +75,10 @@ const Map<WorkspaceFeature, WhenOff> whenOffTrade = {
     ['stock_consume_v1', 'stock_loss_v2'],
     'the taking out of goods for use or as a loss',
   ),
+  WorkspaceFeature.stockRecipes: Refuses(
+    ['save_item_composition_v1'],
+    'what an item is made of, and how many can still be made',
+  ),
   WorkspaceFeature.stockReorder: Refuses(
     ['save_stock_reorder_point_v1'],
     'the minimum of an item, its alert and the list of what to order',

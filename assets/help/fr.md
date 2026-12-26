@@ -4255,6 +4255,7 @@ Sur un téléphone, touchez la carte d’un article dans **Stock → Articles** 
 - **Stock** : ce qui est en stock et l’emplacement de rangement, de l’article ou de chaque variante, et **Où il se trouve** : les premiers emplacements qui le contiennent (**Voir tous les emplacements** les montre tous). **Changer l’emplacement de rangement** dit où l’article est rangé : son allée, son étagère ou son bac. C’est un conseil pour le rangement, l’inventaire et le prélèvement : le stock peut être ailleurs, et le changer ne déplace rien. **Modifier les unités, les codes et le suivi** ouvre les réglages du stock de l’article.
 - **Groupe et puces**, là où l’entreprise les utilise : le groupe de l’article. **Changer de groupe** le déplace et montre d’où vient chaque réglage ; **Modifier les puces** lie ou retire ses puces.
 - **Variantes** : les variantes en vente, avec leurs propres prix. **Modifier les variantes** en ajoute ou les change.
+- **Composé de**, là où l’entreprise s’en sert : les composants d’un plat ou d’un lot, et combien on peut encore en faire. **Modifier les composants** les change. Lisez [De quoi un article est fait](help:user.money.stock.composition).
 - **Articles fournisseur** : les articles de fournisseurs qui désignent cet article. **Modifier les articles fournisseur** en associe un autre. Un article qui ne nomme pas d'unité propre suit l'unité dans laquelle le groupe de son article l'achète ; le premier choix de la liste, **Du groupe de l'article**, ramène au groupe. **Que commander** et la commande brouillon qui en est tirée achètent dans cette unité, en unités entières. Le prix est dans la devise des commandes à ce fournisseur, sinon dans celle de votre entreprise ; **Autre devise** la change. La liste dit ce que demande chaque fournisseur, par exemple **Atelier Plume · AP-204 · 215,00 € par pièce · 5 jours**. **Ne plus utiliser cet article** prend effet aussitôt, et **Annuler** revient en arrière : un article arrêté figure sous **Plus utilisés**, ne propose ni prix ni commande, et **Utiliser de nouveau cet article** le remet en usage.
 
 **Bon à savoir**
@@ -4265,6 +4266,34 @@ Sur un téléphone, touchez la carte d’un article dans **Stock → Articles** 
 - Après un enregistrement, la page montre aussitôt la nouvelle valeur, la liste aussi.
 
 **Voir aussi:** [Le registre des articles](help:user.money.stock.registry) · [Groupes d’articles](help:user.money.stock.groups)
+
+### De quoi un article est fait
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous vendez quelque chose que vous assemblez vous-même, un plat ou un coffret cadeau, et vous voulez savoir combien vous pouvez encore en faire avec le stock.
+
+Ouvrez l’article dans **Stock → Articles** (il faut la fonction *De quoi un article est fait*). La carte **Composé de** énumère ses composants.
+
+1. Choisissez **Modifier les composants**, puis le premier **Composant**. Saisissez la **Quantité** qui entre dans une unité de l’article, son **Unité** et la **Perte (%)**.
+2. **Ajouter un composant** ajoute le suivant, **Retirer ce composant** en enlève un.
+3. Enregistrez. La carte montre les composants et, par exemple, **Suffit pour 14**.
+
+- **Quantité et unité.** Vous pouvez employer toute unité à partir de laquelle le composant se convertit, par exemple des grammes d’une farine tenue en kilos.
+- **La perte** est ce qui se perd en route. Elle s’ajoute à la quantité : 0,25 kg avec 2 % de perte demandent 0,255 kg.
+- **Suffit pour** est calculé sur ce qui se trouve dans vos propres emplacements, perte comprise. Le composant qui s’épuise le premier décide. Seules les personnes qui peuvent voir le stock lisent ce nombre. Quand une unité n’est plus convertible, la carte le dit au lieu d’afficher un nombre.
+- **Variantes.** Une variante sans composants propres est faite **Comme pour tout l’article**. **Modifier les composants** sous la variante lui en donne.
+- **Des articles faits d’articles.** Un composant peut lui-même être composé : les articles peuvent être imbriqués sur cinq niveaux au plus, et chaque composant figure une seule fois dans une liste.
+- **Pas de stock propre.** Un article composé n’est pas tenu en stock. Tant qu’il en reste, le formulaire refuse les composants et dit combien il y en a : écoulez-le ou sortez-le d’abord. Une fois le dernier composant retiré, c’est de nouveau un article ordinaire.
+
+**Bon à savoir**
+
+- La vente d’un tel article ne sort pas encore ses composants du stock.
+- Des composants enregistrés ne sont jamais écrasés : chaque enregistrement est une nouvelle liste, qui vaut à partir de son jour.
+- Changer les composants demande le droit de gérer les prestations ou celui de gérer le stock. Qui peut seulement voir le stock lit la carte, sans le bouton.
+- Quand quelqu’un d’autre a enregistré les composants entre-temps, votre saisie reste dans le formulaire. **Relire les composants** montre les siens.
+
+**Voir aussi:** [La page d’un article](help:user.money.stock.item) · [Le registre des articles](help:user.money.stock.registry)
 
 ### Nouvel article et Modifier l’article
 

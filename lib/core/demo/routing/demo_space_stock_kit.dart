@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../time/clock.dart';
 import '../data/demo_customer_item_codes.dart';
+import '../data/demo_item_compositions.dart';
 import '../data/demo_item_groups.dart';
 import '../data/demo_order_supply.dart';
 import '../data/demo_orders_domain.dart' show CodeArticle, CodeMatch, CodeMeaning;
@@ -112,6 +113,13 @@ class DemoStock {
     );
     // #4871 -- the ledger follows the business's own setting: stock may go below zero when it says so
     ledger.core.allowNegative = () => viewer.settings?.read<bool>('stock.allow_negative') ?? false;
+    compositions = DemoItemCompositions(
+      ledger,
+      config,
+      () => conversions.rows(id),
+      permissions: () => viewer.permissions,
+      isOn: () => viewer.namesComponents,
+    );
     registry = DemoStockRegistry(id, ledger, config)
       ..prices = () async => {
         for (final s in await money.commercialTerms.fetchServices(id, includeInactive: true)) s.id: s.priceCents,
@@ -236,6 +244,7 @@ class DemoStock {
 
   /// What the business's seed still writes into the ledger; the reads wait for it.
   late final Future<void> seeded;
+  late final DemoItemCompositions compositions;
   late final DemoStockRegistry registry;
   late final DemoStockReorder reorder;
 

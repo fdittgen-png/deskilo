@@ -51,6 +51,9 @@ StockConfigRefused _refused(Object? details) {
     return StockConfigRefused(
       r.string('field'),
       StockRefusal.fromWire(r.string('reason')),
+      quantity: ExactQuantity.tryParse(r.stringOrNull('quantity') ?? '').value,
+      unit: r.stringOrNull('unit'),
+      levels: r.intOrNull('levels'),
       holder: id == null || name == null ? null : (id: id, name: name),
     );
   } on Object catch (error, stack) {
