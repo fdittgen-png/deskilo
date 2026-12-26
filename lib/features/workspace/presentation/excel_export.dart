@@ -114,8 +114,7 @@ Future<void> exportWorkspaceExcel(
                     memberId: x.memberId,
                     accept: x.accept,
                     bySystem: x.decidedBySystem,
-                    at: x.decidedAt,
-                    reason: x.reason,
+                    at: x.decidedAt, reason: x.reason, // the words of a decline
                   ),
               ],
           },
