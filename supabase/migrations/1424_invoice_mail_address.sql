@@ -47,134 +47,55 @@ returns text language sql stable security definer set search_path = public as $f
 $fn$;
 revoke execute on function public.invoice_customer_email(uuid) from public, anon, authenticated;
 
--- restates 0730: 4 of 41 lines change
-CREATE OR REPLACE FUNCTION public.invoice_email_state_v1(p_workspace_id uuid, p_invoice_id uuid)
- RETURNS jsonb
- LANGUAGE plpgsql
- STABLE SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-declare
-  v_invoice public.invoices;
-  v_customer jsonb;
-  v_recipient text;
-  v_on boolean;
-  v_sender boolean;
+-- The three answers below are changed where they read the address and nowhere else: who may ask, and the codes they refuse
+-- with, stay as the apps in use know them. A place that is not found exactly once stops the migration.
+create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
+returns text language plpgsql as $f$
 begin
-  if auth.uid() is null or public.mcp_is_delegated()
-     or not public.has_permission(p_workspace_id, 'issueInvoices') then
-    raise exception 'not allowed' using errcode = '42501';
-  end if;
-  select * into v_invoice from public.invoices
-   where id = p_invoice_id and workspace_id = p_workspace_id;
-  if v_invoice.id is null then raise exception 'unknown invoice' using errcode = '22023'; end if;
-  v_on := public.feature_effective(p_workspace_id, 'invoiceEmail');
-  v_sender := exists (select 1 from public.purchase_order_mail_settings m
-                       where m.workspace_id = p_workspace_id and m.has_api_key);
-  v_customer := public.invoice_customer_address(p_invoice_id);
-  v_recipient := v_customer ->> 'address';
-  return jsonb_build_object(
-    'available', v_on and v_sender and v_recipient is not null and v_invoice.voided_at is null,
-    'recipient', coalesce(v_recipient, ''),
-    'reason', case
-      when not v_on then 'feature_off'
-      when v_invoice.voided_at is not null then 'voided'
-      when v_recipient is null then 'no_address'
-      when not v_sender then 'sender_not_configured'
-      else '' end,
-    'address_problem', coalesce(v_customer ->> 'problem', ''),
-    'sends', coalesce((select jsonb_agg(public.invoice_email_send_json(s.id)
-                                        order by s.created_datetime desc, s.id)
-                         from public.invoice_email_sends s
-                        where s.invoice_id = p_invoice_id), '[]'::jsonb));
+  if p_def is null or (length(p_def) - length(replace(p_def, p_old, ''))) / length(p_old) <> 1 then return null; end if;
+  return replace(p_def, p_old, p_new);
 end;
-$function$;
-revoke execute on function public.invoice_email_state_v1(uuid, uuid) from public, anon;
+$f$;
 
--- restates 0726: 5 of 37 lines change
-CREATE OR REPLACE FUNCTION public.reminder_email_target_v1(p_workspace_id uuid, p_invoice_id uuid)
- RETURNS jsonb
- LANGUAGE plpgsql
- STABLE SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
+do $do$
 declare
-  v_invoice public.invoices;
-  v_customer jsonb;
-  v_recipient text;
+  v_def text;
 begin
-  if auth.uid() is null or public.mcp_is_delegated() then
-    raise exception 'not allowed' using errcode = '42501';
-  end if;
-  if not public.has_permission(p_workspace_id, 'issueInvoices') then
-    raise exception 'not allowed' using errcode = '42501';
-  end if;
-  select * into v_invoice from public.invoices
-   where id = p_invoice_id and workspace_id = p_workspace_id;
-  if v_invoice.id is null then raise exception 'unknown invoice' using errcode = '22023'; end if;
-  v_customer := public.invoice_customer_address(p_invoice_id);
-  v_recipient := v_customer ->> 'address';
-  return jsonb_build_object(
-    'available', public.feature_effective(p_workspace_id, 'reminderEmail')
-                 and v_recipient is not null
-                 and exists (select 1 from public.purchase_order_mail_settings m
-                              where m.workspace_id = p_workspace_id and m.has_api_key),
-    'recipient', coalesce(v_recipient, ''),
-    'reason', case
-      when not public.feature_effective(p_workspace_id, 'reminderEmail') then 'feature_off'
-      when v_recipient is null then 'no_address'
-      when not exists (select 1 from public.purchase_order_mail_settings m
-                        where m.workspace_id = p_workspace_id and m.has_api_key) then 'sender_not_configured'
-      else '' end,
-    'address_problem', coalesce(v_customer ->> 'problem', ''));
-end;
-$function$;
-revoke execute on function public.reminder_email_target_v1(uuid, uuid) from public, anon;
+  -- the page of one invoice
+  v_def := pg_get_functiondef('public.invoice_email_state_v1(uuid, uuid)'::regprocedure);
+  v_def := pg_temp.anchor_replace(v_def, $o$  v_recipient text;$o$, $n$  v_customer jsonb;
+  v_recipient text;$n$);
+  v_def := pg_temp.anchor_replace(v_def, $o$  v_recipient := public.invoice_customer_email(p_invoice_id);$o$,
+    $n$  v_customer := public.invoice_customer_address(p_invoice_id);
+  v_recipient := v_customer ->> 'address';$n$);
+  v_def := pg_temp.anchor_replace(v_def, $o$    'sends', coalesce((select jsonb_agg($o$,
+    $n$    'address_problem', coalesce(v_customer ->> 'problem', ''),
+    'sends', coalesce((select jsonb_agg($n$);
+  if v_def is null then raise exception '1424: an anchor of invoice_email_state_v1 is not found exactly once' using errcode = 'P0001'; end if;
+  execute v_def;
 
--- restates 0728: 3 of 43 lines change
-CREATE OR REPLACE FUNCTION public.reminder_email_targets_v1(p_workspace_id uuid, p_invoice_ids uuid[])
- RETURNS jsonb
- LANGUAGE plpgsql
- STABLE SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-declare
-  v_on boolean;
-  v_sender boolean;
-begin
-  if auth.uid() is null or public.mcp_is_delegated() then
-    raise exception 'not allowed' using errcode = '42501';
-  end if;
-  if not public.has_permission(p_workspace_id, 'issueInvoices') then
-    raise exception 'not allowed' using errcode = '42501';
-  end if;
-  v_on := public.feature_effective(p_workspace_id, 'reminderEmail');
-  v_sender := exists (select 1 from public.purchase_order_mail_settings m
-                       where m.workspace_id = p_workspace_id and m.has_api_key);
-  return coalesce((
-    select jsonb_agg(jsonb_build_object(
-             'invoice_id', i.id,
-             'available', v_on and v_sender and x.email is not null,
-             'recipient', coalesce(x.email, ''),
-             'reason', case
-               when not v_on then 'feature_off'
-               when x.email is null then 'no_address'
-               when not v_sender then 'sender_not_configured'
-               else '' end,
-             'address_problem', coalesce(x.problem, ''),
-             'last_send', (select public.reminder_email_send_json(s.id)
-                             from public.reminder_email_sends s
-                            where s.invoice_id = i.id
-                            order by s.created_datetime desc, s.id
-                            limit 1))
-           order by i.id)
-      from public.invoices i
-      cross join lateral (select a.found ->> 'address' as email, a.found ->> 'problem' as problem
-                            from (select public.invoice_customer_address(i.id) as found) a) x
-     where i.workspace_id = p_workspace_id
-       and i.id = any(coalesce(p_invoice_ids, '{}'::uuid[]))), '[]'::jsonb);
-end;
-$function$;
-revoke execute on function public.reminder_email_targets_v1(uuid, uuid[]) from public, anon;
+  -- the reminder of one invoice
+  v_def := pg_get_functiondef('public.reminder_email_target_v1(uuid, uuid)'::regprocedure);
+  v_def := pg_temp.anchor_replace(v_def, $o$  v_recipient text;$o$, $n$  v_customer jsonb;
+  v_recipient text;$n$);
+  v_def := pg_temp.anchor_replace(v_def, $o$  v_recipient := public.invoice_customer_email(p_invoice_id);$o$,
+    $n$  v_customer := public.invoice_customer_address(p_invoice_id);
+  v_recipient := v_customer ->> 'address';$n$);
+  v_def := pg_temp.anchor_replace(v_def, $o$      else '' end);$o$, $n$      else '' end,
+    'address_problem', coalesce(v_customer ->> 'problem', ''));$n$);
+  if v_def is null then raise exception '1424: an anchor of reminder_email_target_v1 is not found exactly once' using errcode = 'P0001'; end if;
+  execute v_def;
+
+  -- the list of reminders
+  v_def := pg_get_functiondef('public.reminder_email_targets_v1(uuid, uuid[])'::regprocedure);
+  v_def := pg_temp.anchor_replace(v_def, $o$             'last_send', (select $o$,
+    $n$             'address_problem', coalesce(x.problem, ''),
+             'last_send', (select $n$);
+  v_def := pg_temp.anchor_replace(v_def, $o$      cross join lateral (select public.invoice_customer_email(i.id) as email) x$o$,
+    $n$      cross join lateral (select a.found ->> 'address' as email, a.found ->> 'problem' as problem
+                            from (select public.invoice_customer_address(i.id) as found) a) x$n$);
+  if v_def is null then raise exception '1424: an anchor of reminder_email_targets_v1 is not found exactly once' using errcode = 'P0001'; end if;
+  execute v_def;
+end $do$;
 
 select public.set_deskilo_schema_version(1424);

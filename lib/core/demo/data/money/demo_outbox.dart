@@ -16,7 +16,6 @@ import 'package:deskilo/features/money/domain/invoice_balance.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../../../features/money/domain/invoice_mail.dart';
-import '../../../../features/money/domain/purchase_order_mail_settings.dart' show isOrderEmail;
 import '../../../../features/money/domain/reminder_mail.dart';
 import '../../demo_fixture.dart';
 import '../../demo_space_ids.dart';
@@ -104,8 +103,8 @@ class DemoOutbox {
         .trim();
     final typed = billed != null && billed.isNotEmpty
         ? billed
-        : (spaces.memberEmails[id] ?? spaces.managedIdentities[id]?.email ?? '').trim();
-    return isOrderEmail(typed) ? (address: typed, problem: '') : (address: '', problem: typed);
+        : spaces.memberEmails[id] ?? spaces.managedIdentities[id]?.email ?? '';
+    return customerMailAddress(typed);
   }
 
   /// Where a mail to [address] goes now: from the test side to the signed-in person.

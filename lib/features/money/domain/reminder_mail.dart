@@ -7,6 +7,8 @@
 // customer's document language and asks.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'purchase_order_mail_settings.dart' show isOrderEmail;
+
 /// The feature key of reminders by e-mail (`WorkspaceFeature.reminderEmail`).
 const reminderEmailKey = 'reminderEmail';
 
@@ -22,6 +24,13 @@ enum ReminderMailUnavailable {
 
   static ReminderMailUnavailable of(String wire) =>
       values.firstWhere((r) => r.wire == wire, orElse: () => featureOff);
+}
+
+/// What is [typed] as the address of a customer, as the server answers it: the address, or the text that cannot be one as
+/// the problem; both empty when nothing is typed.
+({String address, String problem}) customerMailAddress(String typed) {
+  final text = typed.trim();
+  return isOrderEmail(text) ? (address: text, problem: '') : (address: '', problem: text);
 }
 
 /// Whether a reminder of one invoice can leave by e-mail, and to whom
