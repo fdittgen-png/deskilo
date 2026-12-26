@@ -91,11 +91,14 @@ void main() {
       _subtitle(tester, 'payment'),
       '3 approvals, but only 2 people can approve',
     );
-    expect(_subtitle(tester, 'expense'), '2 approvals, 2 people can approve');
+    expect(
+      _subtitle(tester, 'expense'),
+      '2 approvals, but only 1 person can approve when one of them asks',
+    );
     expect(
       find.descendant(
         of: find.byKey(const ValueKey('setup-approvals-own-rules-short')),
-        matching: find.textContaining('One rule asks for more approvals'),
+        matching: find.textContaining('2 rules ask for more approvals'),
       ),
       findsOneWidget,
     );

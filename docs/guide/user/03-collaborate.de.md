@@ -121,17 +121,18 @@ Jemand hat Sie gebeten, etwas zu bestätigen, und Sie möchten antworten.
 
 1. Öffnen Sie [Ereignisse](app:/events).
 2. Suchen Sie die Anfrage unter **Zu entscheiden**.
-3. Tippen Sie auf **Annehmen** oder auf das rote Kreuz, um **Ablehnen** zu wählen.
+3. Tippen Sie auf **Annehmen**. Oder tippen Sie auf das rote Kreuz, schreiben Sie einen **Grund (optional)** und tippen Sie auf **Ablehnen**.
 
 **Gut zu wissen**
 
+- **Der Grund einer Ablehnung** lässt sich bei jeder Art von Anfrage angeben und darf leer bleiben. Wer gefragt hat, liest ihn bei der Anfrage, ebenso alle anderen, die diese Anfrage sehen dürfen.
 - Wenn ein Administrator etwas für Sie tut (einen Platz bucht, Ihre Zahlung erfasst), bleibt es ausstehend, bis Sie bestätigen. Was Sie für sich selbst tun, braucht nie Ihre eigene Bestätigung.
 - Niemand bestätigt die eigene Anfrage: Sie wartet auf eine andere Person oder auf die Ausnahme der Regel. Die einzige weitere Ausnahme: Ein Inhaber, der als Einziger entscheiden kann, entscheidet sie ([Validierungsregeln](help:user.validation.overview)).
 - Ihre eigene wartende Anfrage nennt, was vorgeschlagen wurde, und **Wartet auf:** mit den Namen. Steht dort **Zurückziehen**, können Sie sie zurücknehmen, solange sie nicht entschieden ist: Nichts ändert sich, und niemand wird mehr gefragt. Eine Buchung oder eine Ausgabe nehmen Sie dort zurück, wo Sie sie erfasst haben; mit einer stornierten Buchung endet auch ihre Anfrage.
 - Sind Sie Inhaber und kann sonst niemand entscheiden, bietet die Anfrage **Selbst entscheiden** an, und die Liste dessen, was Sie braucht, führt sie auf. Die Entscheidung wird als allein getroffen festgehalten. Wer eingeladen, aber noch nicht beigetreten ist, ein pausiertes Mitglied und ein Mitglied ohne Anmeldung zählen nicht. Sobald eine zweite Person entscheiden kann, wartet Ihre nächste Anfrage auf sie.
 - Auf einer Testseite, die nie echt war, entscheidet der Inhaber die eigene Anfrage auch dann, wenn jemand anderes es könnte: siehe [Wofür ein Testspace da ist](help:user.advanced.test-space).
 - Eine Buchung, eine Zahlung, eine Leistung oder ein gelöschter Nutzungseintrag, den Sie für eine Person mit Konto erfassen, wartet auf diese Person, auch wenn sie pausiert oder ausgetreten ist. Die Anfrage sagt es, und Sie können sie zurücknehmen.
-- Nach sieben Tagen ohne Antwort wird ein Vorgang, der etwas anlegt oder ändert (etwa eine Buchung, die ein Administrator für Sie vornimmt), automatisch bestätigt; eine Löschung oder eine Belastung läuft stattdessen ab.
+- Nach sieben Tagen ohne Antwort wird ein Vorgang, der etwas anlegt oder ändert (etwa eine Buchung, die ein Administrator für Sie vornimmt), automatisch bestätigt; eine Löschung, eine Belastung oder die Zeit eines Mitglieds auf einem Projekt läuft stattdessen ab.
 - Eine Zeile kann einen Fortschritt wie „1/2 Validierungen“ zeigen, wenn die Regel mehrere verlangt.
 
 **Siehe auch:** [Ereignisse und Bestätigungen](help:user.collaborate.events) · [Erforderliche Validierungen](help:user.validation.required-count)

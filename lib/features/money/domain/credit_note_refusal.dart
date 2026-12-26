@@ -4,6 +4,7 @@
 // code and the detail it answers.
 import '../../../core/codes/dk_code.dart';
 import '../../../core/failure/app_failure.dart';
+import 'deposit_refusal.dart';
 
 /// Why the server refused a credit note, its figures or its payout, as the
 /// app words it.
@@ -56,6 +57,12 @@ enum CreditNoteRefusal {
   /// The day lies in a closed period of the books.
   closedPeriod,
 
+  /// The invoice takes a deposit off, and that line is not credited with the rest.
+  depositLine,
+
+  /// The invoice asks a deposit that a final invoice takes off.
+  depositDeducted,
+
   /// Anything else: the invoice is no longer one a credit note corrects.
   other,
 }
@@ -72,6 +79,7 @@ CreditNoteRefusal creditNoteRefusalOf(Refusal refusal) {
     DkCode.dk409 => CreditNoteRefusal.refundBeyond,
     DkCode.dkn01 => CreditNoteRefusal.noRight,
     DkCode.dkb08 => CreditNoteRefusal.closedPeriod,
+    DkCode.dki01 when depositDeductedBy(refusal) != null => CreditNoteRefusal.depositDeducted,
     DkCode.dki01 => _essentialOf(details),
     DkCode.dkb02 => switch (details) {
       'refund_amount' => CreditNoteRefusal.refundAmount,
@@ -92,6 +100,7 @@ CreditNoteRefusal _essentialOf(String details) => switch (details) {
   'goods' => CreditNoteRefusal.goods,
   'goods_place' => CreditNoteRefusal.goodsPlace,
   'reason_too_long' => CreditNoteRefusal.reasonTooLong,
+  'deposit_line' => CreditNoteRefusal.depositLine,
   _ when details.contains('invoice_feature_disabled') =>
     CreditNoteRefusal.featureOff,
   _ when details.contains('_quantity_over') => CreditNoteRefusal.overLeft,

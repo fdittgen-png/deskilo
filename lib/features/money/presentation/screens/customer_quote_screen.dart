@@ -25,9 +25,6 @@ import '../../../../core/failure/app_failure.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
-import '../../../../core/state/keeps_shown_people.dart';
-import '../../../../core/state/settled_value.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/page_more_menu.dart';
@@ -35,32 +32,23 @@ import '../../../../core/ui/kit/record_actions.dart';
 import '../../../../core/ui/kit/record_pane_bar.dart';
 import '../../application/customer_quote_commands.dart';
 import '../../domain/business_link.dart';
-import '../../domain/counterpart.dart';
 import '../../domain/customer_order.dart' show OrderRefusal;
 import '../../domain/customer_quote.dart';
-import '../../domain/delivery_destination.dart';
 import '../../domain/order_next_step.dart';
-import '../../domain/sales_contribution.dart' show SalesContributionSource;
 import '../../providers/all_at_once_providers.dart';
-import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_order_providers.dart';
 import '../../providers/customer_quote_providers.dart';
 import '../../providers/goods_delivery_providers.dart';
-import '../goods_delivery_section.dart';
 import '../orders/all_at_once_sheet.dart';
-import '../orders/counterpart_card.dart';
 import '../orders/order_text.dart';
-import '../orders/sales_contribution_section.dart';
-import '../quote_print.dart';
 import '../quotes/quote_conversion_sheet.dart';
 import '../quotes/quote_decision_sheet.dart';
-import '../quotes/quote_page_parts.dart';
+import '../quotes/quote_deposit_sheet.dart';
+import '../quotes/quote_page_content.dart';
 import '../quotes/quote_send_question.dart';
 import '../quotes/quote_text.dart';
-import '../sent_invoice.dart';
 import '../standalone/line_asks.dart';
 import '../widgets/linked_business_write.dart';
-import '../widgets/seller_facts_way.dart';
 import 'money_view_data.dart';
 
 class CustomerQuoteScreen extends ConsumerStatefulWidget {
@@ -314,7 +302,12 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
       null => l10n.reportDocQuote,
     };
     // #4795 -- the action of the moment in the bar at the desk, under the quote on a phone
-    final more = [if (acts) ...recordMoreEntries(context, actions), if (acts) ..._corrections(id, quote),
+    final more = [
+      if (acts) ...[
+        ...recordMoreEntries(context, actions),
+        ...quoteDepositEntries(context, ref, id, quote),
+        ..._corrections(id, quote),
+      ],
       if (id != null && quote != null)
         ...linkedWriteEntries(context, ref, (
           workspaceId: id,
@@ -354,7 +347,7 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
             onRetry: () => ref.invalidate(
               customerQuoteProvider((workspaceId: id, quoteId: widget.quoteId)),
             ),
-            data: (quote) => _Content(
+            data: (quote) => QuotePageContent(
               quote: quote,
               workspaceId: id,
               canIssue: canIssue,
@@ -372,121 +365,6 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
               },
             ),
           ),
-    );
-  }
-}
-
-/// The quote's sections, each a card: the summary, the lines, the revisions
-/// and the document.
-class _Content extends ConsumerWidget {
-  const _Content({
-    required this.quote,
-    required this.workspaceId,
-    required this.canIssue,
-    required this.said,
-    required this.missing,
-    required this.asksForPart,
-    required this.onFilled,
-  });
-
-  final CustomerQuote quote;
-  final String workspaceId;
-  final bool canIssue;
-
-  /// What the last action answered when it was not done.
-  final String? said;
-
-  /// The facts [said] names, and what happens once the business's own are entered.
-  final List<String> missing;
-  final VoidCallback onFilled;
-
-  /// Whether [said] names a part of a line, which the editor is then opened at.
-  final bool asksForPart;
-
-  /// Whether an accepted line offers its engagement: the feature is on, the
-  /// person may issue, and the accepted revision is the one shown.
-  bool _canFollow(WidgetRef ref) =>
-      canIssue &&
-      (quote.status == QuoteStatus.accepted || quote.status == QuoteStatus.converted) &&
-      quote.decision?.revision == quote.shown?.revision &&
-      MoneyViewData.gates(ref).serviceFulfilmentOn;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final names = quoteCustomerNames(
-      ref.watch(billingCustomersProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value ?? const [], // empty-ok: the name only labels the quote
-    );
-    final shown = quote.shown;
-    return ListView(
-      padding: AppSpacing.mdAll,
-      children: [
-        if (said case final words?)
-          Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacing.md),
-            child: RefusalWithSellerFacts(
-              said: words,
-              saidKey: const ValueKey('quote-said'),
-              missing: missing,
-              onFilled: onFilled,
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
-            ),
-          ),
-        if (asksForPart) MissingWay(address: Routes.moneyQuoteEditMissing(quote.id), keyPrefix: 'quote'),
-        QuoteSummaryCard(
-          quote: quote,
-          customer: names[quote.subjectId],
-          // without the right to issue nothing can be pressed: the page says what comes next and who can
-          next: canIssue
-              ? null
-              : quoteSteps(quote, ordersOn: MoneyViewData.gates(ref).salesOrdersOn).where((s) => s.writes).firstOrNull,
-        ),
-        CounterpartCard(
-          workspaceId: workspaceId,
-          kind: CounterpartKind.quote,
-          documentId: quote.id,
-          partyId: quote.subjectId,
-          revision: quote.status == QuoteStatus.sent && quote.draft == null ? quote.current?.revision : null,
-        ),
-        if (shown != null) ...[
-          const SizedBox(height: AppSpacing.md),
-          QuoteLinesCard(
-            quote: quote,
-            shown: shown,
-            workspaceId: workspaceId,
-            canFollow: _canFollow(ref),
-          ),
-          if (quote.status != QuoteStatus.cancelled && shown.lines.any((l) => l.suppliesGoods))
-            SalesContributionSection(workspaceId: workspaceId, source: SalesContributionSource.quote, id: quote.id),
-        ],
-        // #4561 — an accepted quote's goods may leave before the invoice
-        if (shown != null &&
-            (quote.status == QuoteStatus.accepted || quote.status == QuoteStatus.converted) &&
-            quote.decision?.revision == shown.revision &&
-            MoneyViewData.gates(ref).goodsDeliveryOn) ...[
-          const SizedBox(height: AppSpacing.md),
-          GoodsDeliverySection(
-            workspaceId: workspaceId,
-            source: GoodsDeliverySource.quote,
-            sourceId: quote.id,
-            lines: goodsLinesOfQuote(shown.lines),
-            // #4623 SO4 -- a quote with an order that stands delivers through its order
-            canDeliver: canIssue && quote.status == QuoteStatus.accepted && !quote.invoicedFromOrder,
-            sourceNumber: quote.reference ?? '',
-            customer: () => SentInvoice(context, ref)
-                .customerNamed(workspaceId, quote.subjectId, names[quote.subjectId] ?? ''),
-            destinations: lineDestinations(shown.header.handover, shown.lines),
-            canTrack: canIssue && MoneyViewData.gates(ref).salesOrdersOn,
-          ),
-        ],
-        if (quote.revisions.length > 1) ...[
-          const SizedBox(height: AppSpacing.md),
-          QuoteRevisionsCard(quote: quote),
-        ],
-        if (quoteDocumentRevision(quote) != null) ...[
-          const SizedBox(height: AppSpacing.md),
-          QuoteDocumentCard(quote: quote, workspaceId: workspaceId),
-        ],
-      ],
     );
   }
 }

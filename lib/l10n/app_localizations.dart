@@ -20338,6 +20338,18 @@ abstract class AppLocalizations {
   /// **'The day of the payout cannot be in the future.'**
   String get creditRefusedDayFuture;
 
+  /// a credit note of a deposit invoice was refused; number is the final invoice that takes the deposit off, a reference
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice {number} takes this deposit off. Credit invoice {number} first, then this one.'**
+  String creditRefusedDepositDeducted(String number);
+
+  /// a credit note was refused: it lacks the line that takes the deposit off, or an earlier one left no room for it
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice takes a deposit off. Credit everything that came back in one credit note, together with the line that takes the deposit off. If an earlier credit note already used up the invoice, cancel that one first and make it again with this line.'**
+  String get creditRefusedDepositLine;
+
   /// Credit note: refusal: where the goods go is not one of the choices
   ///
   /// In en, this message translates to:
@@ -21886,6 +21898,18 @@ abstract class AppLocalizations {
   /// **'Everything is answered.'**
   String get decisionSurfaceEmptyDetail;
 
+  /// Help under the words of a decline
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever asked reads it with their request.'**
+  String get declineReasonHelp;
+
+  /// A decline with words on a server that cannot keep them
+  ///
+  /// In en, this message translates to:
+  /// **'This server cannot keep a reason yet. Decline without a reason.'**
+  String get declineReasonUnknown;
+
   /// #3074 the plan's drawn shapes: decorCouch
   ///
   /// In en, this message translates to:
@@ -22915,6 +22939,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Deploy to PROD…'**
   String get deploymentToProd;
+
+  /// as depositHoldUnpaid, while a recorded payment waits for a second person; number is the reference of the deposit invoice
+  ///
+  /// In en, this message translates to:
+  /// **'A payment of the deposit invoice {number} waits for approval. The rest can be invoiced once it is approved.'**
+  String depositHoldAwaiting(String number);
+
+  /// button beside a depositHold sentence: opens the credit note of the deposit invoice, filled with everything
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the deposit invoice'**
+  String get depositHoldCancel;
+
+  /// as depositHoldUnpaid, when it is not known how the payment stands now; number is the reference of the deposit invoice
+  ///
+  /// In en, this message translates to:
+  /// **'The deposit invoice {number} has to be paid before the rest is invoiced. Check the invoice again to see whether it is.'**
+  String depositHoldCheckAgain(String number);
+
+  /// the deposit is higher than what is left to invoice; number is the deposit invoice, a reference
+  ///
+  /// In en, this message translates to:
+  /// **'The deposit invoice {number} takes off more than there is to invoice: the rest would be below zero. Cancel the deposit invoice with a credit note, then invoice the whole.'**
+  String depositHoldExceeds(String number);
+
+  /// as depositHoldUnpaid, when a part was paid; amount is what is left and arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The deposit invoice {number} is only partly paid: {amount} is still due. The rest can be invoiced once it is paid in full, or once it is cancelled with a credit note.'**
+  String depositHoldPartly(String number, String amount);
+
+  /// the rest of a quote is not invoiced yet; number is the deposit invoice, amount is what is due and arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The deposit invoice {number} is not paid yet: {amount} is due. The rest can be invoiced once it is paid, or once it is cancelled with a credit note.'**
+  String depositHoldUnpaid(String number, String amount);
 
   /// the customer's pane: a booking that was cancelled in time
   ///
@@ -28978,6 +29038,18 @@ abstract class AppLocalizations {
   /// **'A privacy incident was recorded: {kind, select, data_breach{a data breach} wrong_invoice{a wrong invoice} other{another incident}}. {note}'**
   String eventPrivacyIncident(String kind, String note);
 
+  /// The request about a member's time on a project: who, how long, on what, when and what they did
+  ///
+  /// In en, this message translates to:
+  /// **'{person} worked {time} on {project} ({day}): {words}'**
+  String eventProjectTimeLine(
+    String person,
+    String time,
+    String project,
+    String day,
+    String words,
+  );
+
   /// History line: the number of the credit note and of the bill
   ///
   /// In en, this message translates to:
@@ -29505,6 +29577,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy incident'**
   String get eventTypePrivacyIncident;
+
+  /// the kind of request with which a member's time on a project is decided
+  ///
+  /// In en, this message translates to:
+  /// **'Time on a project'**
+  String get eventTypeProjectTime;
 
   /// Name of the event: a credit note ended the hold on a bill
   ///
@@ -33573,6 +33651,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Project schedule'**
   String get featureProjectScheduleTitle;
+
+  /// what the feature switch projectTime does, on the features page
+  ///
+  /// In en, this message translates to:
+  /// **'Members on the team of a project record their own hours. The hours count for the project once somebody entitled accepts them. A member never sees a price or a customer.'**
+  String get featureProjectTimeDesc;
+
+  /// the name of the feature switch projectTime
+  ///
+  /// In en, this message translates to:
+  /// **'Members\' time'**
+  String get featureProjectTimeTitle;
 
   /// #4681 promotional prices: featurePromotionsDesc
   ///
@@ -43897,6 +43987,18 @@ abstract class AppLocalizations {
   /// **'Credit note'**
   String get invoicePdfCreditNote;
 
+  /// Title of the invoice that asks for a deposit on an accepted quote
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit invoice'**
+  String get invoicePdfDeposit;
+
+  /// Title line of the plain deposit invoice; the number is the invoice reference, as text
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit invoice {number}'**
+  String invoicePdfDepositNumber(String number);
+
   /// PDF positions table column header
   ///
   /// In en, this message translates to:
@@ -44575,11 +44677,23 @@ abstract class AppLocalizations {
   /// **'Mark invoice {number} as erroneous? This cannot be undone.'**
   String invoiceVoidConfirm(String number);
 
+  /// marking a credit note erroneous was refused; number is the document that reckons with it, a reference
+  ///
+  /// In en, this message translates to:
+  /// **'{number} reckons with this credit note, so it cannot be marked erroneous.'**
+  String invoiceVoidCreditKept(String number);
+
   /// #4558 the credit note of an issued invoice
   ///
   /// In en, this message translates to:
   /// **'This invoice has a credit note: its credit notes correct it, so it cannot also be marked erroneous.'**
   String get invoiceVoidCredited;
+
+  /// marking a deposit invoice erroneous was refused; number is the final invoice that takes the deposit off, a reference
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice {number} takes this deposit off, so this one cannot be marked erroneous. Credit invoice {number} first.'**
+  String invoiceVoidDepositDeducted(String number);
 
   /// Snackbar after an invoice was tagged erroneous
   ///
@@ -55372,6 +55486,120 @@ abstract class AppLocalizations {
   /// **'Scheduled changes'**
   String get memberTermsTitle;
 
+  /// Time of members on projects: memberTimeAllClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'All your projects are closed. They take no more time.'**
+  String get memberTimeAllClosed;
+
+  /// Time of members on projects: memberTimeClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'This project is closed and takes no more time'**
+  String get memberTimeClosed;
+
+  /// Time of members on projects: memberTimeCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct and send again'**
+  String get memberTimeCorrect;
+
+  /// Time of members on projects: memberTimeDecided.
+  ///
+  /// In en, this message translates to:
+  /// **'This time was decided meanwhile. The page shows how it stands now.'**
+  String get memberTimeDecided;
+
+  /// Time of members on projects: memberTimeInFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'This day is still to come'**
+  String get memberTimeInFuture;
+
+  /// Time of members on projects: memberTimeMine.
+  ///
+  /// In en, this message translates to:
+  /// **'My time'**
+  String get memberTimeMine;
+
+  /// Time of members on projects: memberTimeNoProject.
+  ///
+  /// In en, this message translates to:
+  /// **'No project names you yet'**
+  String get memberTimeNoProject;
+
+  /// Time of members on projects: memberTimeNoProjectHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the person who looks after the project to add you to its team. Then you can record your time here.'**
+  String get memberTimeNoProjectHow;
+
+  /// Time of members on projects: memberTimeNoRate.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot record time on this project yet. Whoever looks after the project must enter your rate first.'**
+  String get memberTimeNoRate;
+
+  /// Time of members on projects: memberTimeNoneHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Record the time you worked on a project. Here you then see whether it was accepted.'**
+  String get memberTimeNoneHow;
+
+  /// Time of members on projects: memberTimeNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was changed. Please try again.'**
+  String get memberTimeNotSaved;
+
+  /// Time of members on projects: memberTimeNotTheirs.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot record time on this project any more. Ask the person who looks after it.'**
+  String get memberTimeNotTheirs;
+
+  /// Time of members on projects: memberTimeRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record time'**
+  String get memberTimeRecord;
+
+  /// Time of members on projects: memberTimeReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'Not counted yet: correct it or remove it'**
+  String get memberTimeReturned;
+
+  /// Time of members on projects: memberTimeStateUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'See the project for its state'**
+  String get memberTimeStateUnknown;
+
+  /// Time of members on projects: memberTimeTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'My assignments'**
+  String get memberTimeTasks;
+
+  /// Time of members on projects: memberTimeTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'At most 24 hours in one entry'**
+  String get memberTimeTooLarge;
+
+  /// Time of members on projects: memberTimeWaits.
+  ///
+  /// In en, this message translates to:
+  /// **'This time waits for a decision. Take it back before you change it.'**
+  String get memberTimeWaits;
+
+  /// Time of members on projects: memberTimeWork.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you do?'**
+  String get memberTimeWork;
+
   /// Owner action reverting a kiosk account to a regular member
   ///
   /// In en, this message translates to:
@@ -62407,6 +62635,12 @@ abstract class AppLocalizations {
   /// **'Record and reverse the cash paid out to a member for an approved claim.'**
   String get permAllowsRecordOutgoingPayments;
 
+  /// what the right recordProjectTime allows
+  ///
+  /// In en, this message translates to:
+  /// **'Record their own hours on the projects whose team names them, and see whether they were accepted. It shows no price, no customer and nobody else\'s time.'**
+  String get permAllowsRecordProjectTime;
+
   /// what the permission reserveRooms allows
   ///
   /// In en, this message translates to:
@@ -62766,6 +63000,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Record payments to members'**
   String get permRecordOutgoingPayments;
+
+  /// the right recordProjectTime in the role matrix
+  ///
+  /// In en, this message translates to:
+  /// **'Record own time on projects'**
+  String get permRecordProjectTime;
 
   /// name of the permission reserveRooms
   ///
@@ -65695,6 +65935,12 @@ abstract class AppLocalizations {
   /// **'Profiles'**
   String get profilesTitle;
 
+  /// Why a project is not closed: time of members waits for a decision
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 time of a member still waits for a decision.} other{{count} times of members still wait for a decision.}} Decide it first, then close the project.'**
+  String projectOpenTime(int count);
+
   /// calendar: title of the form of a task of a project schedule
   ///
   /// In en, this message translates to:
@@ -65796,6 +66042,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Schedule'**
   String get projectScheduleTitle;
+
+  /// Time of members on projects: projectTeamNoRate.
+  ///
+  /// In en, this message translates to:
+  /// **'No rate'**
+  String get projectTeamNoRate;
+
+  /// Time of members on projects: projectTeamNoRateYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No rate: this member cannot record time yet'**
+  String get projectTeamNoRateYet;
+
+  /// Time of members on projects: projectTeamRate.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} per hour'**
+  String projectTeamRate(String rate);
+
+  /// Time of members on projects: projectTeamRateHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'It counts for time recorded from now on. Time already recorded keeps its rate.'**
+  String get projectTeamRateHelp;
+
+  /// Time of members on projects: projectTeamRateOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate of {name}'**
+  String projectTeamRateOf(String name);
+
+  /// Time of members on projects: projectTeamRateSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set rate'**
+  String get projectTeamRateSet;
+
+  /// The state of a time that was declined, on the page of a project
+  ///
+  /// In en, this message translates to:
+  /// **'Returned to the member'**
+  String get projectTimeReturned;
+
+  /// Under the heading of the time that waits, on the page of a project
+  ///
+  /// In en, this message translates to:
+  /// **'This time counts in no total until it is accepted.'**
+  String get projectWaitingHelp;
 
   /// Chip that adds an entry of a kind (time, sale, purchase, partner) to the open project.
   ///
@@ -69678,6 +69972,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Note: {note}'**
   String quoteDecisionNote(String note);
+
+  /// deposit on a quote: the field for the amount that is asked as a deposit
+  ///
+  /// In en, this message translates to:
+  /// **'Amount including VAT'**
+  String get quoteDepositAmount;
+
+  /// deposit on a quote: the refusal of an amount that is not below the total; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'A deposit is above zero and below the total of {amount}.'**
+  String quoteDepositAmountBelow(String amount);
+
+  /// deposit on a quote: under the field for the amount of a deposit
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount above zero and below the total.'**
+  String get quoteDepositAmountRefused;
+
+  /// deposit on a quote: the action under More on an accepted quote or a confirmed order, and the title of its form: a deposit invoice is issued
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a deposit'**
+  String get quoteDepositAsk;
+
+  /// deposit on a quote: the deposit that is asked, VAT included; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'You ask for {amount}'**
+  String quoteDepositAsked(String amount);
+
+  /// deposit on a quote: a payment that covers it is recorded and not approved yet
+  ///
+  /// In en, this message translates to:
+  /// **'A payment waits for approval.'**
+  String get quoteDepositAwaiting;
+
+  /// deposit on a quote: choice: the deposit is an amount of money
+  ///
+  /// In en, this message translates to:
+  /// **'An amount'**
+  String get quoteDepositByAmount;
+
+  /// deposit on a quote: choice: the deposit is a percentage of the total
+  ///
+  /// In en, this message translates to:
+  /// **'A share'**
+  String get quoteDepositByShare;
+
+  /// deposit on a quote: what credit notes gave back of it; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} of it was credited.'**
+  String quoteDepositCredited(String amount);
+
+  /// deposit on a quote: shown when the deposit invoice has other VAT than the accepted quote
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT rates changed since the quote was accepted, so this deposit is split differently. Review it before you issue it.'**
+  String get quoteDepositDiffers;
+
+  /// deposit on a quote: what the form of a deposit says first
+  ///
+  /// In en, this message translates to:
+  /// **'The deposit gets an invoice of its own, with its VAT. Once it is paid, the final invoice takes it off. Nothing is issued until you confirm.'**
+  String get quoteDepositIntro;
+
+  /// the action that makes the final invoice of a quote or an order whose deposit stands
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice the rest'**
+  String get quoteDepositInvoiceRest;
+
+  /// deposit on a quote: paid in full, the day is not known
+  ///
+  /// In en, this message translates to:
+  /// **'Paid.'**
+  String get quoteDepositPaid;
+
+  /// deposit on a quote: paid in full; date is the day of the last payment and arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on {date}.'**
+  String quoteDepositPaidOn(String date);
+
+  /// deposit on a quote: a part was paid; amount is what is left and arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Partly paid: {amount} is still due.'**
+  String quoteDepositPartly(String amount);
+
+  /// deposit on a quote: the field for the percentage of the total that is asked as a deposit
+  ///
+  /// In en, this message translates to:
+  /// **'Share of the total'**
+  String get quoteDepositShare;
+
+  /// deposit on a quote: how much and which share of the total; both arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} ({percent})'**
+  String quoteDepositShareOf(String amount, String percent);
+
+  /// deposit on a quote: under the field for the share of a deposit
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a share above 0 and below 100, with at most two decimals.'**
+  String get quoteDepositShareRefused;
+
+  /// deposit on a quote: the heading of the card on the page of the quote and of its order
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit'**
+  String get quoteDepositTitle;
+
+  /// deposit on a quote: nobody has paid it, no due date
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid yet.'**
+  String get quoteDepositUnpaid;
+
+  /// deposit on a quote: nobody has paid it; date arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid yet. Due on {date}.'**
+  String quoteDepositUnpaidDue(String date);
 
   /// customer quotes: the quotes list, editor and detail (#4166)
   ///
@@ -75335,6 +75755,12 @@ abstract class AppLocalizations {
   /// **'The declaration\'s caution to verify before filing'**
   String get reportFieldMeaningDeclarationNote;
 
+  /// report guide: meaning of deposit_invoice
+  ///
+  /// In en, this message translates to:
+  /// **'True on an invoice that asks for a deposit'**
+  String get reportFieldMeaningDepositInvoice;
+
   /// #966 report guide: meaning of due_date
   ///
   /// In en, this message translates to:
@@ -78263,6 +78689,12 @@ abstract class AppLocalizations {
   /// **'Only you: you decide your own'**
   String get ruleOnlyYou;
 
+  /// An approval rule that has enough people until one of them asks: nobody decides their own request
+  ///
+  /// In en, this message translates to:
+  /// **'{required, plural, one{1 approval} other{{required} approvals}}, but {people, plural, =0{nobody else can approve} one{only 1 person can approve} other{only {people} people can approve}} when one of them asks'**
+  String ruleShortForDecider(int required, int people);
+
   /// SAF-T Financial export (#2379): why the contact is asked
   ///
   /// In en, this message translates to:
@@ -79334,7 +79766,7 @@ abstract class AppLocalizations {
   /// never shown: everyday words, separated by commas, that lead the search to the function "Customer quotes"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
-  /// **'estimate'**
+  /// **'estimate, deposit, down payment, prepayment'**
   String get searchWordsFunctionCustomerQuotes;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Bring data from a file"; words a person would type, not a translation
@@ -79432,6 +79864,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'gantt, timeline, deadline, to-do list'**
   String get searchWordsFunctionProjectSchedule;
+
+  /// everyday words that lead the search to the function projectTime
+  ///
+  /// In en, this message translates to:
+  /// **'timesheet, hours, work time, record hours'**
+  String get searchWordsFunctionProjectTime;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Promotional prices"; words a person would type, not a translation
   ///
@@ -79535,6 +79973,12 @@ abstract class AppLocalizations {
   /// **'logo, look'**
   String get searchWordsFunctionWorkspaceBranding;
 
+  /// Time of members on projects: searchWordsMemberTime.
+  ///
+  /// In en, this message translates to:
+  /// **'timesheet, hours worked, record hours, my hours'**
+  String get searchWordsMemberTime;
+
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Check-in opens before the start"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -79624,6 +80068,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'home page, start page'**
   String get searchWordsSettingMenuStaffFirstActivity;
+
+  /// everyday words that lead the search to the setting project.member_time_review
+  ///
+  /// In en, this message translates to:
+  /// **'timesheet, approve hours, check hours'**
+  String get searchWordsSettingProjectMemberTimeReview;
 
   /// never shown: everyday words, separated by commas, that lead the search to the setting "How an item's unit cost is read in the margins"; words a person would type, not a translation
   ///
@@ -86314,6 +86764,12 @@ abstract class AppLocalizations {
   /// **'true: a member can export and erase their own data from the app. false: they file a rights request, which the personal data admin handles. Owners and the personal data admin are never blocked, and filing a request is always open.'**
   String get settingHintPrivacyMemberSelfService;
 
+  /// what the setting project.member_time_review does
+  ///
+  /// In en, this message translates to:
+  /// **'On, the time a member records on a project counts only after somebody entitled accepts it. Off, it counts at once.'**
+  String get settingHintProjectMemberTimeReview;
+
   /// #3294 step 4 items on purchase lines
   ///
   /// In en, this message translates to:
@@ -87585,6 +88041,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Members export and erase their own data directly'**
   String get settingLabelPrivacyMemberSelfService;
+
+  /// the setting project.member_time_review
+  ///
+  /// In en, this message translates to:
+  /// **'Members\' time waits for a yes'**
+  String get settingLabelProjectMemberTimeReview;
 
   /// #3294 step 4 items on purchase lines
   ///
@@ -93542,6 +94004,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'the business’s currency'**
   String get standaloneFactCurrency;
+
+  /// one item in the list of what an invoice still lacks: its deposit is higher than what is left to invoice
+  ///
+  /// In en, this message translates to:
+  /// **'the deposit is higher than what there is to invoice'**
+  String get standaloneFactDepositExceeds;
+
+  /// one item in the list of what an invoice still lacks: its deposit is not paid
+  ///
+  /// In en, this message translates to:
+  /// **'the deposit invoice is not paid in full'**
+  String get standaloneFactDepositUnpaid;
 
   /// #4165 standalone invoice composer: standaloneFactDueDate
   ///

@@ -19,5 +19,8 @@
   "requestDecideYourselfHint": "Niemand sonst kann über diese Anfrage entscheiden. Ihre Entscheidung wird als allein getroffen festgehalten.",
   "ruleCanDecideNow": "Können jetzt entscheiden: {who}",
   "ruleOnlyYou": "Nur Sie: Sie entscheiden über Ihr Eigenes",
-  "decideTogetherNow": "Ab jetzt entscheiden {who} oder Sie gegenseitig über Ihre Rechnungen."
+  "decideTogetherNow": "Ab jetzt entscheiden {who} oder Sie gegenseitig über Ihre Rechnungen.",
+  "declineReasonHelp": "Wer gefragt hat, liest es bei der Anfrage.",
+  "declineReasonUnknown": "Dieser Server kann noch keinen Grund festhalten. Lehnen Sie ohne Grund ab.",
+  "ruleShortForDecider": "{required, plural, one{1 Freigabe} other{{required} Freigaben}}, aber wenn eine dieser Personen selbst fragt, {people, plural, =0{kann niemand sonst freigeben} one{kann nur 1 Person freigeben} other{können nur {people} Personen freigeben}}"
 }

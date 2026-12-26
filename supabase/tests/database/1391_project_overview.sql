@@ -221,11 +221,11 @@ insert into asked values
   (10, 'overview', jsonb_build_object('project', pg_temp.u(405)));
 do $$ begin perform pg_temp.act_as(3); end $$;
 select ok(public.has_permission(pg_temp.u(101), 'viewFinances') and not public.has_permission(pg_temp.u(101), 'issueInvoices'), 'a colleague sees the finances and issues no invoice');
-select is(pg_temp.got(101, op, data), 'P0001 admins may not issue invoices here', op || ' is refused to who only sees the finances') from asked order by o;
+select is(pg_temp.got(101, op, data), case when op in ('add', 'remove') then 'DKN01 {"reason": "right"}' else 'P0001 admins may not issue invoices here' end, op || ' is refused to who only sees the finances') from asked order by o;
 do $$ begin perform pg_temp.act_as(4); end $$;
-select is(pg_temp.got(101, op, data), 'P0001 admins may not issue invoices here', op || ' is refused to a member, also to the lead of a project') from asked order by o;
+select is(pg_temp.got(101, op, data), case when op in ('add', 'remove') then 'DKN01 {"reason": "right"}' else 'P0001 admins may not issue invoices here' end, op || ' is refused to a member, also to the lead of a project') from asked order by o;
 do $$ begin perform pg_temp.act_as(5); end $$;
-select is(pg_temp.got(101, op, data), 'P0001 not a member', op || ' is refused to another business') from asked order by o;
+select is(pg_temp.got(101, op, data), case when op in ('add', 'remove') then 'DKN01 {"reason": "right"}' else 'P0001 not a member' end, op || ' is refused to another business') from asked order by o;
 select is(pg_temp.over(405, 102), pg_temp.over(499, 102), 'under its own name another business finds no such project either');
 do $$ begin
   perform pg_temp.act_as(1);

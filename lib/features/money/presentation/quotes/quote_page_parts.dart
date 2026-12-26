@@ -177,6 +177,7 @@ class QuoteLinesCard extends StatelessWidget {
               spacing: AppSpacing.md,
               children: [
                 Expanded(
+                  flex: 2,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -200,10 +201,13 @@ class QuoteLinesCard extends StatelessWidget {
                 ),
                 // An accepted line is followed as an engagement of its own.
                 if (canFollow && line.lineId != null && CommercialSupply.fromWire(line.supply) != CommercialSupply.goods)
-                  FollowLineButton(
-                    workspaceId: workspaceId,
-                    quoteId: quote.id,
-                    lineId: line.lineId!,
+                  // its words wrap where the text is large, they never push the line out of the card
+                  Flexible(
+                    child: FollowLineButton(
+                      workspaceId: workspaceId,
+                      quoteId: quote.id,
+                      lineId: line.lineId!,
+                    ),
                   ),
               ],
             ),

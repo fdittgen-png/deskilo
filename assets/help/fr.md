@@ -1393,17 +1393,18 @@ Quelqu'un vous a demandé de confirmer quelque chose, et vous voulez répondre.
 
 1. Ouvrez [Événements](app:/events).
 2. Trouvez la demande sous **À décider**.
-3. Touchez **Accepter**, ou la croix rouge pour **Refuser**.
+3. Touchez **Accepter**. Ou touchez la croix rouge, écrivez un **Motif (facultatif)** et touchez **Refuser**.
 
 **Bon à savoir**
 
+- **Le motif d'un refus** peut être donné pour chaque type de demande, et rester vide. La personne qui a demandé le lit avec sa demande, comme toutes les autres personnes qui peuvent voir cette demande.
 - Quand un administrateur fait quelque chose pour vous (réserve une place, enregistre votre paiement), cela reste en attente jusqu'à ce que vous confirmiez. Ce que vous faites pour vous-même n'a jamais besoin de votre propre confirmation.
 - Personne ne confirme sa propre demande : elle attend une autre personne, ou l'exception prévue par la règle. La seule autre exception : un propriétaire qui est la seule personne à pouvoir décider en décide ([règles de validation](help:user.validation.overview)).
 - Votre propre demande en attente indique ce qui a été proposé et **En attente de :** avec les noms. Si **Retirer** s'affiche, vous pouvez la reprendre tant qu'elle n'est pas décidée : rien ne change, et plus personne n'est sollicité. Une réservation ou une dépense se reprend là où vous l'avez faite ; annuler une réservation retire aussi sa demande.
 - Si vous êtes le propriétaire et que personne d'autre ne peut décider, la demande propose **Décider vous-même**, et la liste de ce qui vous attend la montre. La décision est enregistrée comme prise seul. Une personne invitée qui n'a pas encore rejoint l'espace, un membre en pause et un membre sans compte de connexion ne comptent pas. Dès qu'une deuxième personne peut décider, votre prochaine demande l'attend.
 - Sur un côté test qui n'a jamais été réel, le propriétaire décide sa propre demande même si une autre personne le pouvait : voir [À quoi sert un espace de test](help:user.advanced.test-space).
 - Une réservation, un paiement, un service ou la suppression d'un relevé d'utilisation que vous saisissez pour une personne qui a un compte attend cette personne, même si elle est en pause ou partie. La demande le dit, et vous pouvez la reprendre.
-- Après sept jours sans réponse, un acte qui crée ou modifie quelque chose (un administrateur qui réserve pour vous, par exemple) est confirmé automatiquement ; une suppression ou un débit expire à la place.
+- Après sept jours sans réponse, un acte qui crée ou modifie quelque chose (un administrateur qui réserve pour vous, par exemple) est confirmé automatiquement ; une suppression, un débit ou le temps d'un membre sur un projet expire à la place.
 - Une ligne peut afficher un avancement comme « 1/2 validations » lorsque la règle en demande plusieurs.
 
 **Voir aussi:** [Événements et confirmations](help:user.collaborate.events) · [Validations requises](help:user.validation.required-count)
@@ -3859,7 +3860,7 @@ Si le client veut les articles pour un jour précis, indiquez **Souhaitée pour 
 
 **D'où vient le prix d'une ligne.** Une ligne qui vend un article ou une prestation de votre catalogue prend son prix configuré, pour le client et la date du document, et indique sous la ligne d'où il vient. Un prix convenu avec ce client pour l'article passe en premier (**Prix négocié**). Sinon, c'est le plus bas entre la promotion du jour (**Prix promotionnel**), ou le **Prix catalogue** sans promotion, et le prix catalogue moins le pourcentage convenu avec le client (**Remise négociée**). Le prix catalogue, et le pourcentage s'il y en a un, figurent à côté. Touchez l'origine du prix pour voir le prix appliqué, le prix catalogue qu'il remplace et le premier jour de l'accord avec le client. Saisissez un autre prix et la ligne affiche **Prix saisi à la main** : il reste, même quand vous changez la quantité, jusqu'à ce que vous choisissiez **Reprendre le prix configuré**. Quand **Négociations tarifaires** ou **Promotions** est désactivé, cette partie ne compte pas. Si un prix configuré a changé depuis l'enregistrement du brouillon, l'envoi du devis est refusé avec les deux prix : ouvrez le brouillon et enregistrez-le pour reprendre les nouveaux, vérifiez-les, puis envoyez-le.
 
-Quand le client a répondu, choisissez **Enregistrer la réponse** sur un devis envoyé : vous enregistrez sa réponse comme émetteur (accepté ou refusé, la date, comment elle vous est parvenue) ; c'est votre trace, pas sa signature, et une offre dont la date est passée ne peut plus être acceptée. Pour un devis accepté, choisissez **Facturer ce devis**, fixez les dates et **Vérifier la facture** : la facture est prévisualisée d'après la révision acceptée et comparée à ce qui a été accepté. Si elle diffère (la date, les données du client ou les faits fiscaux ont changé), vous confirmez que vous l'avez revue ; ce qui ne peut pas encore être émis est nommé. Puis **Émettre la facture** : un devis donne une seule facture, quoi qu'il arrive ensuite à cette facture.
+Quand le client a répondu, choisissez **Enregistrer la réponse** sur un devis envoyé : vous enregistrez sa réponse comme émetteur (accepté ou refusé, la date, comment elle vous est parvenue) ; c'est votre trace, pas sa signature, et une offre dont la date est passée ne peut plus être acceptée. Pour un devis accepté, choisissez **Facturer ce devis**, fixez les dates et **Vérifier la facture** : la facture est prévisualisée d'après la révision acceptée et comparée à ce qui a été accepté. Si elle diffère (la date, les données du client ou les faits fiscaux ont changé), vous confirmez que vous l'avez revue ; ce qui ne peut pas encore être émis est nommé. Puis **Émettre la facture** : un devis donne une seule facture, en plus de celle de son acompte, quoi qu'il arrive ensuite à cette facture. Pour être payé d'une partie avant de facturer, voyez [Un acompte sur un devis](help:user.money.quotes.deposit).
 
 La durée pendant laquelle un nouveau devis reste valable quand vous n’indiquez pas de date de fin, et la validité la plus longue que vous acceptez, sont vos propres réglages : **Un nouveau devis est valable pendant** (30 jours au départ) et **Un devis peut être valable au maximum** (365 jours au départ), dans les paramètres de l’espace. Une validité plus longue est refusée à l’enregistrement du devis.
 
@@ -3868,6 +3869,36 @@ La durée pendant laquelle un nouveau devis reste valable quand vous n’indique
 Quand votre client commande avec ses propres numéros, ils vous mènent à l’article : voir [Codes des clients](help:user.money.customer-codes).
 
 Sur un devis envoyé, **Partager le PDF** ouvre l’offre comme un document : un devis, avec sa propre référence et sa durée de validité, le client, les lignes et ce qu’elles représentent telles qu’elles ont été figées à l’envoi (le net, la TVA par taux et le total). Ce n’est jamais une facture et il ne porte aucun numéro de facture. Vous pouvez le consulter, l’enregistrer ou le partager.
+
+### Un acompte sur un devis
+
+**Public:** Administrateur·rice · Propriétaire
+
+Votre client a accepté un devis et règle une partie avant que vous commenciez. Cette partie a sa propre facture, avec sa TVA, et la facture finale la déduit.
+
+**Étapes**
+
+1. Ouvrez le devis accepté, ou la commande confirmée qui en est issue, et choisissez **Demander un acompte** sous **Plus**. Sur la commande, le formulaire **Enregistrer un paiement** le propose aussi, sous son indication.
+2. Choisissez **Un pourcentage** (30 % est proposé) ou **Un montant**, TVA comprise. Fixez la **Date d’échéance** et touchez **Vérifier la facture** : vous lisez le HT, la TVA et le total, répartis entre les taux du devis. Rien n'est encore émis.
+3. Touchez **Émettre la facture**, puis **Ouvrir la facture** pour l'envoyer comme toute autre.
+4. Une fois l'acompte payé, touchez **Facturer le reste**, à la place de **Facturer ce devis**. La vérification montre les lignes convenues, en dessous l'acompte déduit, puis ce qui reste.
+
+**Ce que reçoit le client.** Une facture avec son propre numéro, qui cite le devis et, si vous avez demandé un pourcentage, ce pourcentage. En France, l'acompte d'un client particulier s'appelle *arrhes*. La facture finale cite le numéro de la facture d'acompte.
+
+**Ce que dit le devis.** Le devis et sa commande montrent **Acompte** avec son montant et sa facture, qui s'ouvre de là. En dessous figure l'état du paiement : pas encore payé et le jour de l'échéance, payé en partie et ce qui reste dû, **Un paiement attend une validation.** ou le jour du paiement.
+
+**S'il n'est pas payé.** Le reste ne peut être facturé qu'une fois l'acompte entièrement payé. D'ici là, **Vérifier la facture** dit ce qui reste dû et propose deux issues : **Enregistrer un paiement**, ou **Annuler la facture d’acompte** par un avoir. Ensuite vous facturez le tout, ou vous demandez un nouvel acompte. Si un paiement attend une validation, il doit d'abord être validé.
+
+**Le rendre.** Tant que le reste n'est pas facturé, émettez un avoir sur la facture d'acompte et remboursez l'argent. Ensuite, la facture finale est créditée d'abord : tout ce qui est revenu dans un seul avoir, avec la ligne qui déduit l'acompte. La facture d'acompte peut alors être créditée.
+
+**Bon à savoir**
+
+- Un devis a un seul acompte à la fois, supérieur à zéro et inférieur à son total. Une fois qu'il a été entièrement crédité, vous pouvez en demander un autre.
+- Si la commande est devenue plus petite que son acompte, le reste ne peut pas être facturé : annulez la facture d'acompte et facturez le tout.
+- L'acompte sur un devis est possible là où le pays de votre entreprise le facture : aujourd'hui la France et le Royaume-Uni. Ailleurs, la vérification le dit et vous facturez le devis en entier.
+- Il vous faut le droit d'émettre des factures, et les **Devis clients** activés. Quand ils sont désactivés, la commande montre encore un acompte déjà demandé, et le reste se facture de là.
+
+**Voir aussi:** [Suivre une facture](help:user.invoicing.open) · [Avoirs](help:user.money.invoices.credit-note) · [Rembourser un avoir au client](help:user.money.invoices.pay-back)
 
 ### Commandes clients
 
@@ -3907,7 +3938,7 @@ Une commande confirmée ne change jamais. Sous **Corrections**, **Modifier** ouv
 
 **Comment elle est payée.** Un client peut avoir un moyen de paiement habituel : choisissez-le sous **Moyen de paiement habituel** dans l'éditeur du client (affiché tant que les commandes clients sont activées). Une nouvelle commande de ce client l'affiche sous **Moyen de paiement** et le prend, sauf si vous choisissez un autre moyen ou **Aucun**. La commande garde son moyen quand celui du client change ensuite, et une fois la commande confirmée son moyen est fixé avec elle ; une modification le garde. La commande et sa confirmation imprimée indiquent **Moyen de paiement :** à côté des conditions de paiement. Une fois la commande facturée, la commande et la liste disent si sa facture est **Non payée**, **Payée en partie** avec ce qui reste, ou **Payée** : c'est lu sur la facture et ses paiements, si bien qu'un paiement repris la rouvre. Une facture que vous avez annulée affiche **Facture annulée** et ne doit plus rien ; la commande reste facturée. Un avoir réduit ce qui reste à payer, et une facture entièrement créditée affiche **Créditée**. Avant la facture rien n'est affiché. La facture de la commande reprend le moyen : elle imprime la même mention **Moyen de paiement :** à côté de ses conditions de paiement, et sa forme électronique l'indique aussi, avec votre compte pour un virement seulement. Une facture sans commande, ou émise auparavant, n'indique aucun moyen. Le moyen est une information : il n'ajoute aucuns frais et ne déclenche aucun paiement.
 
-**Payée d'avance.** Quand de l'argent arrive avant la facture, ouvrez la commande confirmée et choisissez **Enregistrer un paiement** : le client est celui de la commande, le moyen de paiement celui qui y est convenu, et le montant ce qui reste de son total ; changez ce qui diffère. Les paiements d'une commande ne dépassent jamais son total. Comme tout paiement que vous enregistrez pour quelqu'un d'autre, il attend sa confirmation, et d'ici là la commande dit que le montant l'attend. Un client sans compte ne peut pas le confirmer, vos valideurs le font : quelqu'un d'autre que vous, ou vous en tant que propriétaire si la règle de validation des paiements dit **Le propriétaire peut valider le sien**. Ensuite la commande dit combien a été reçu d'avance, et l'argent est un crédit sur le compte du client. Ce n'est pas une facture et aucune TVA n'y est calculée : selon le droit applicable à votre entreprise, un acompte peut nécessiter sa propre facture. Une fois la commande facturée, elle propose **Affecter … à cette facture**, qui ouvre le paiement avec les factures ouvertes du client ; rien n'est affecté tout seul. Si vous annulez la commande, le crédit reste sur le compte du client. Une fois la commande facturée, un paiement s'enregistre sur sa facture, comme sur toute autre : ouvrez-la et touchez **Paiement reçu** ; le même moyen de paiement et ce qui reste dû sont déjà remplis, voir [Suivre une facture](help:user.invoicing.open).
+**Payée d'avance.** Quand de l'argent arrive avant la facture, ouvrez la commande confirmée et choisissez **Enregistrer un paiement** : le client est celui de la commande, le moyen de paiement celui qui y est convenu, et le montant ce qui reste de son total ; changez ce qui diffère. Les paiements d'une commande ne dépassent jamais son total. Comme tout paiement que vous enregistrez pour quelqu'un d'autre, il attend sa confirmation, et d'ici là la commande dit que le montant l'attend. Un client sans compte ne peut pas le confirmer, vos valideurs le font : quelqu'un d'autre que vous, ou vous en tant que propriétaire si la règle de validation des paiements dit **Le propriétaire peut valider le sien**. Ensuite la commande dit combien a été reçu d'avance, et l'argent est un crédit sur le compte du client. Ce n'est pas une facture et aucune TVA n'y est calculée : selon le droit applicable à votre entreprise, un acompte peut nécessiter sa propre facture. Si la commande est issue d'un devis et qu'un acompte peut être demandé, le formulaire propose **Demander un acompte** sous cette phrase : voyez [Un acompte sur un devis](help:user.money.quotes.deposit). Une fois la commande facturée, elle propose **Affecter … à cette facture**, qui ouvre le paiement avec les factures ouvertes du client ; rien n'est affecté tout seul. Si vous annulez la commande, le crédit reste sur le compte du client. Une fois la commande facturée, un paiement s'enregistre sur sa facture, comme sur toute autre : ouvrez-la et touchez **Paiement reçu** ; le même moyen de paiement et ce qui reste dû sont déjà remplis, voir [Suivre une facture](help:user.invoicing.open).
 
 **Une remise sur la commande.** Sous **Remise sur la commande** dans l'éditeur, donnez un pourcentage de 0 à 100 sur toute la commande. Chaque ligne qui vend un élément de votre catalogue coûte alors son prix catalogue moins ce pourcentage, et affiche **Remise sur la commande** avec le prix catalogue et le pourcentage à côté. Elle remplace ce qui est convenu avec le client et une promotion, même quand ceux-ci sont plus bas : à côté de la ligne, vous lisez toujours ce que **le prix négocié serait**. Les prix saisis à la main restent, tout comme les lignes qui ne vendent rien du catalogue, des frais de livraison par exemple, et les articles sans prix catalogue. La remise est toujours déduite du prix catalogue : elle compte une seule fois, quel que soit le nombre d'enregistrements. Videz le champ et enregistrez : les lignes reprennent leurs prix configurés. Une modification garde la remise et les prix confirmés ; changez-y la remise et ses lignes sont recalculées. La remise maximale autorisée est le réglage **Remise maximale sur une commande**. Un devis n'a pas de telle remise.
 
@@ -8580,6 +8611,11 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 - **Qui fait quoi.** Dès que l'entreprise a plusieurs membres actifs, un événement et un temps disent qui s'en charge. Un événement ouvert dont personne ne s'occupe indique **encore personne**. Dans le formulaire, le champ s'appelle **Qui s’en charge** ; avec **Attribuer**, vous confiez un événement à quelqu'un d'autre.
 - **Terminé** garde, sur un événement, le jour où il a été fait ; **Rouvrir** l'annule.
 - Dans l'onglet **Équipe**, **Ajouter à l’équipe** fait entrer un membre ou un fournisseur, avec ce qu'il fait. Un fournisseur ne reçoit pas de compte pour autant. Qui peut commander ouvre un **Nouveau bon de commande** depuis la fiche d'un fournisseur de l'équipe ; le fournisseur et le projet sont déjà choisis.
+- **Le tarif d'un membre.** Tant que **Temps des membres** est activé, les membres de l'équipe [saisissent leur temps eux-mêmes](help:user.invoicing.project-time). Dans l'onglet **Équipe**, **Définir le tarif** fixe le prix auquel une de leurs heures est facturée. Sans tarif, un membre ne peut pas saisir de temps ; un nouveau tarif ne vaut que pour le temps saisi ensuite.
+- **Le temps en attente.** Dans l'onglet **Travail**, **En attente d'une décision** liste le temps des membres que personne n'a encore accepté ou qui leur a été renvoyé. Il ne compte dans aucun total et n'arrive sur aucune facture. Tant que du temps attend, le projet ne peut pas être clôturé : qui peut décider l'accepte ou le refuse dans [Événements](app:/events).
+
+![](assets/help/images/user-invoicing-project-waiting.fr.b2f8d7b70.jpg)
+
 - Écrivez une durée comme vous la dites : « 2 j », « 7,5 h », « 1:30 » ou « 90 min ». Une journée compte huit heures, et le champ montre comment il a lu la saisie, par exemple « 2 jours = 16 h ». Un nombre seul compte des heures.
 - Quand un indépendant fait le travail, choisissez le fournisseur et saisissez le **Coût HT / h** à côté de votre prix. Le champ reprend ce que ce fournisseur a demandé en dernier sur ce projet, sinon sur un autre.
 - **Choisir le travail d'une facture.** Touchez **Facturer le temps et les ventes** en haut de l'aperçu. Tout ce qui est prêt jusqu'à aujourd'hui est coché, 100 lignes au plus ; le travail d'un jour à venir se trouve sous **Prévu pour plus tard**, sans coche, et un événement planifié n'est pas proposé. En dessous figurent le **Total hors TVA** de ce qui est coché et la **Date de la prestation**, le dernier jour coché. **Créer le brouillon** ouvre le brouillon ; vérifiez-le et émettez-le comme toute facture.
@@ -8599,6 +8635,30 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 - **Quand quelqu'un d'autre a modifié le projet entre-temps.** Des modifications de champs différents restent toutes les deux. Si vous avez modifié le même champ, le formulaire le nomme et n'enregistre rien. Touchez de nouveau **Enregistrer** pour garder votre saisie, ou **Recharger le projet** pour voir l'état actuel ; votre saisie est alors perdue.
 
 **Voir aussi:** [Émettre une facture](help:user.invoicing.new-invoice)
+
+### Saisir votre temps sur un projet
+
+**Public:** Membre · Administrateur·rice · Propriétaire
+
+Vous avez travaillé sur un projet et vos heures doivent compter pour lui. Vous les saisissez vous-même et voyez si elles ont été acceptées. La page ne vous montre ni tarif ni client.
+
+![](assets/help/images/user-invoicing-project-time.fr.b2f8d7b70.jpg)
+
+**Étapes**
+
+1. Ouvrez [Temps](app:/time) dans le menu et touchez **Saisir du temps**.
+2. Choisissez le **Projet**. Si vous n'êtes que dans une équipe, il est déjà choisi.
+3. Indiquez le **Jour** et la **Durée**, par exemple « 2 h » ou « 1:30 ». **Heure de début (facultatif)** garde l'heure à laquelle vous avez commencé.
+4. Dites sous **Qu’avez-vous fait ?** quel était le travail, puis touchez **Enregistrer**.
+
+**Bon à savoir**
+
+- **Qui peut saisir.** **Temps** figure dans le menu tant que **Temps des membres** est activé sous [Fonctionnalités](app:/features), pour qui a le droit **Saisir son temps sur les projets**. Le formulaire propose les projets ouverts dont l'équipe vous nomme. S'il dit que votre tarif manque, demandez à la personne qui suit le projet.
+- **Ce que le formulaire refuse.** Un jour à venir, un jour en dehors des dates du projet et plus de 24 heures dans une saisie. Il le dit au champ, avant tout envoi.
+- **Tant qu'il n'est pas accepté.** Sous **Mon temps**, il indique **En attente d'une décision** ; **Retirer** vous le rend. Un temps refusé, ou resté sept jours sans réponse, vous revient aussi : il indique **Pas encore compté : corrigez-le ou retirez-le**, avec le motif s'il y en a un. Touchez **Corriger et renvoyer** ou **Retirer** : d'ici là, il ne compte pas.
+- **Accepté**, le temps compte pour le projet et vous ne pouvez plus le modifier. Si votre activité ne demande aucune décision, votre temps est accepté dès que vous l'enregistrez.
+
+**Voir aussi:** [Accepter ou refuser une demande](help:user.collaborate.accept) · [Mener un projet client](help:user.invoicing.projects)
 
 ### Planifier un projet
 
@@ -10625,7 +10685,7 @@ Un niveau est une étape dans un processus ; un ajout est une capacité que vous
 
 - **Devis** : une offre devient une facture une fois acceptée par le client.
 - **Commandes clients** : ce qu'un client a commandé est livré et facturé en une ou plusieurs fois.
-- **Projets** : une prestation commandée est suivie du début à la fin, avec des tâches et des jalons.
+- **Projets** : une prestation commandée est suivie du début à la fin, avec des tâches et des jalons. L'interrupteur **Temps des membres**, sous [Fonctionnalités](app:/features), s'active en même temps : les membres de l'équipe d'un projet [saisissent eux-mêmes leurs heures](help:user.invoicing.project-time).
 - **Vente en caisse** : vous vendez au comptoir, avec tickets, espèces et clôture de la journée.
 - **Abonnements sur facture** : l'abonnement est facturé d'avance, et l'usage au-delà en fin de mois.
 - **Relances de paiement** : les factures impayées sont relancées par e-mail, selon un calendrier.
@@ -11212,7 +11272,7 @@ Vous voulez choisir, acte par acte, si une seconde personne doit donner son acco
 
 | Groupe | Domaines, en mots simples | Pendant l’attente |
 |---|---|---|
-| **Argent** | Un paiement, une dépense, un service, une facture rapprochée de son paiement, une facture émise ou annulée, un remboursement, une passation en perte, un accord de prix, une dépense partagée, une dépense programmée, un changement de conditions de paiement, un départ anticipé, un relevé d’usage supprimé | Le montant ne compte sur le relevé de personne. |
+| **Argent** | Un paiement, une dépense, un service, une facture rapprochée de son paiement, une facture émise ou annulée, un remboursement, une passation en perte, un accord de prix, une dépense partagée, une dépense programmée, un changement de conditions de paiement, un départ anticipé, un relevé d’usage supprimé, le **Temps sur un projet** saisi par un membre | Le montant ne compte sur le relevé de personne. |
 | **Réservations** | Les **Demi-journées supplémentaires** qu’un membre demande, les **Réservations d'espaces entiers**, une réservation faite pour un membre par un administrateur, une **Suppression de réservation**, un **Pointage tardif à un cours** après la clôture des présences, un **Remplaçant pour une séance** demandé par un intervenant | La place reste telle qu’elle était. |
 | **Personnes et rôles** | **Nouveau membre**, un changement de rôle, un changement de statut, un changement d’abonnement, un changement de la matrice des permissions | La personne garde l’accès qu’elle a actuellement. |
 
@@ -11244,6 +11304,7 @@ Chaque domaine démarre sur **Hérite de la règle par défaut** : une validatio
 - Personne ne valide son propre acte. Il attend quelqu’un d’autre, sauf si l’exception du propriétaire est activée ou si le propriétaire est la seule personne à pouvoir décider. Il décide alors, et c’est enregistré.
 - Chaque décision est enregistrée : qui, quand, sur quoi.
 - Une demande à laquelle personne ne répond expire au bout de sept jours, constatés la prochaine fois que quelqu’un ouvre Événements. Un acte qu’un administrateur a fait pour un membre est en revanche confirmé automatiquement.
+- Le **Temps sur un projet** attend l’accord d’un propriétaire ou d’un administrateur tant que vous ne changez pas sa règle ; pendant ce temps, il ne compte dans aucun total du projet. Pour qu’il compte aussitôt, ouvrez [Espace](app:/workspace-settings), touchez **Activité** → **Valeurs des réglages** et désactivez **Le temps des membres attend un accord**.
 
 **Voir aussi :** [Règles de validation, domaine par domaine](help:user.validation.overview) · [Qui peut valider](help:user.validation.who-may) · [Validation automatique](help:user.validation.auto-validate-admin)
 
@@ -11301,6 +11362,7 @@ Vous voulez être sûr que chaque demande pour laquelle vous créez une règle p
 
 **Bon à savoir**
 
+- La personne qui demande n’est pas comptée. Avec un propriétaire et un administrateur, une règle qui en demande deux est à court : quand l’administrateur demande, il ne reste que le propriétaire.
 - L’éditeur lui-même dit **Pas assez de validateurs éligibles.** quand un nombre dépasse nettement les personnes disponibles. Il ne détecte pas tous les cas.
 - Un propriétaire seul décide de sa propre demande lorsque la règle demande une seule personne : elle propose **Décider vous-même**. Une règle qui en demande deux reste telle quelle et attend : ajoutez un administrateur, ou réduisez son nombre.
 - Mettre en pause ou retirer un administrateur peut laisser une règle à court de validateurs. Recomptez après chaque changement d’équipe.

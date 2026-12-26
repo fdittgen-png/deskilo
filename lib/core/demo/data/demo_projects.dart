@@ -17,6 +17,8 @@ import '../demo_persona.dart';
 import '../demo_space_ids.dart';
 import '../routing/demo_viewer.dart';
 import '../seed/demo_freelancer_seed.dart' show demoKesslerPrinter, demoKesslerProjectId;
+import '../seed/demo_member_time_seed.dart';
+import 'demo_member_time.dart';
 import 'demo_project_documents.dart';
 import 'demo_project_invoice.dart';
 import 'demo_project_overview.dart';
@@ -42,7 +44,32 @@ final _booksOf = Expando<Map<String, _Book>>('demo projects');
 /// The book of the business [w] among [books], opened at its first use.
 _Book _bookOf(Map<String, _Book> books, String w) => books.putIfAbsent(
   w,
-  () => w == demoFreelancerSpaceId ? _kesslerBook() : (projects: <_Row>[], entries: <_Row>[], asked: {}),
+  () => switch (w) {
+    demoFreelancerSpaceId => _kesslerBook(),
+    _studio => (projects: [demoOpenHouse(demoSeedNow)], entries: demoOpenHouseEntries(demoSeedNow), asked: {}),
+    _ => (projects: <_Row>[], entries: <_Row>[], asked: {}),
+  },
+);
+
+/// What the book keeps of an entry and no list says.
+const _unsaid = {'invoice_line', 'review', 'event'};
+
+/// The main business of the Demo, which has a team; its requests are the visit's.
+const _studio = 'ws-1';
+
+/// Lets the members' time of the [visit] follow the decisions on it.
+void followDemoMemberTime(DemoFixture visit) =>
+    followDemoTimeDecisions(visit.events, () => _bookOf(_booksOf[visit] ??= {}, _studio).entries);
+
+/// The members' time of the business [w] of [visit], asked for by who looks through [viewer].
+DemoMemberTime _memberTimeOf(_Book book, DemoFixture? visit, String w, DemoViewer? viewer) => DemoMemberTime(
+  workspaceId: w,
+  projects: book.projects,
+  entries: book.entries,
+  asked: book.asked,
+  events: w == _studio ? visit?.events : null,
+  team: _teamOf(visit, w, viewer),
+  dayOf: (at) => _dayOf(visit, w, at),
 );
 
 /// Whether the project [id] of the business [w] of [visit] is closed; null for a project the business does not have.
@@ -69,8 +96,9 @@ demoProjects(
   return (w, op, data) async {
     final buys = viewer?.managesPurchases ?? true;
     final book = _bookOf(books, w);
+    if (demoAsksAsMember(op, data, viewer)) return _memberTimeOf(book, visit, w, viewer).run(op, data, viewer);
     if (op == 'list') {
-      return _listed(book, sales, buys: buys);
+      return _listed(book, sales, buys: buys, states: data['states'] == true);
     }
     if (op == 'overview' || op == 'documents') {
       final kept = _booksOn(book, visit, w, data['project'], sales, await records?.call(w) ?? demoNoProjectRecords);
@@ -81,7 +109,7 @@ demoProjects(
       throw demoProjectRefused('id', 'missing');
     }
     if (op == 'create' && _asked(book, op, data)) return _replayed;
-    if (const {'create', 'update', 'add', 'convert'}.contains(op)) _checkDecimals(data, _decimalsOf(visit, w));
+    if (const {'create', 'update', 'add', 'convert', 'rate'}.contains(op)) _checkDecimals(data, _decimalsOf(visit, w));
     if (op == 'create' || op == 'update') _checkFacts(visit, w, _projectOf(book, data), data);
     if (op == 'create') {
       book.projects.add({..._noFacts, ..._kept(data), 'revision': 1});
@@ -130,17 +158,22 @@ const _Row _noTeam = {'worker': null, 'done_on': null};
 const _Row _noGoods = {'billable': true, 'quantity': null, 'unit': null, 'item': null, 'variant': null};
 
 /// What the [book] answers a person: how far each entry is by the drafts of [sales], and the cost budgets and what
-/// suppliers do for it only when they manage purchases ([buys]).
-_Row _listed(_Book book, StandaloneInvoiceCommands Function() sales, {required bool buys}) => {
+/// suppliers do for it only when they manage purchases ([buys]). Members' time that waits or came back is in it only when the
+/// app asks for the [states].
+_Row _listed(_Book book, StandaloneInvoiceCommands Function() sales, {required bool buys, bool states = false}) => {
   'projects': [
     for (final p in book.projects)
       if (buys) p else {...p}..remove('cost_budget'),
   ],
   'entries': [
     for (final e in book.entries)
-      if (buys || e['supplier'] == null)
-        {..._noTeam, ..._noGoods, ...e, ...demoProjectStateShown(e, sales)}
-          ..removeWhere((key, _) => key == 'invoice_line' || !buys && _bought.contains(key)),
+      if ((buys || e['supplier'] == null) && (states || e['review'] == null))
+        {
+          ..._noTeam,
+          ..._noGoods,
+          ...e,
+          if (e['review'] case final review?) 'state': review else ...demoProjectStateShown(e, sales),
+        }..removeWhere((key, _) => _unsaid.contains(key) || !buys && _bought.contains(key)),
   ],
 };
 
@@ -170,7 +203,7 @@ DemoProjectBooks _booksOn(
   row: book.projects.firstWhere((p) => p['id'] == id, orElse: () => throw demoProjectRefused('project', 'unknown')),
   work: [
     for (final e in book.entries)
-      if (e['project'] == id) e,
+      if (e['project'] == id && e['review'] == null) e,
   ],
   records: records,
   sales: () => switch (sales()) {
@@ -249,12 +282,20 @@ Future<_Row> _onProject(
   if (project == null) throw const Refusal(code: PgCode.noDataFound, message: 'unknown project');
   final id = data[op == 'invoice' ? 'request_id' : 'id'];
   demoCheckProjectOpen(project, op, data, answered: book.asked.containsKey('$op:$id'));
-  final work = [
+  final all = [
     for (final e in book.entries)
       if (e['project'] == project['id']) e,
   ];
+  // members' time is no work of the project before somebody accepts it
+  final work = [
+    for (final e in all)
+      if (e['review'] == null) e,
+  ];
   final invoicing = DemoProjectInvoicing(w, project, work, documents);
-  if (op == 'close_project') return invoicing.close(data, team.today) ? _replayed : {};
+  if (op == 'close_project') {
+    final awaiting = all.where((e) => e['review'] == demoTimeAwaiting).length;
+    return invoicing.close(data, team.today, awaiting: awaiting) ? _replayed : {};
+  }
   if (op == 'reopen_project') return invoicing.reopen() ? _replayed : {};
   if (op == 'add' || op == 'convert') {
     if (_asked(book, op, data)) return _replayed;
@@ -268,7 +309,7 @@ Future<_Row> _onProject(
     return {};
   }
   if (op == 'invoice') return invoicing.invoice(data, book.asked);
-  final e = work.where((r) => r['id'] == id).firstOrNull;
+  final e = all.where((r) => r['id'] == id).firstOrNull;
   if (e == null && op == 'remove') return _replayed;
   if (e == null) throw const Refusal(code: PgCode.noDataFound, message: 'unknown entry');
   return _onEntry(book, e, op, data, invoicing, team);
@@ -285,6 +326,10 @@ Future<_Row> _onEntry(
   DemoProjectTeam team,
 ) async {
   if (demoTeamOperations.contains(op)) return team.change(op, e, data) ? _replayed : {};
+  if (op == 'rate') return team.rate(e, data) ? _replayed : {};
+  if (e['review'] case final review? when review == demoTimeAwaiting || op != 'remove') {
+    throw demoProjectRefused('id', 'not_ready', more: {'state': review});
+  }
   if (op == 'set_billable') return invoicing.setBillable(e, data) ? _replayed : {};
   final open = const [null, demoEntryReady, demoEntryNotBillable].contains(invoicing.stateOf(e));
   if (op == 'remove' && open && e['bill'] == null) {

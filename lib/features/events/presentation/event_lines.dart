@@ -15,8 +15,10 @@ import '../domain/session_notice_from_json.dart';
 import '../domain/validation_policy.dart';
 import '../domain/workspace_event.dart';
 import 'event_booking_changed_line.dart';
+import 'event_credential_change_line.dart';
 import 'event_pass_ending_line.dart';
 import 'event_person_name.dart';
+import 'event_project_time_line.dart';
 import 'event_session_request_line.dart';
 import 'event_session_room_line.dart';
 import 'event_sole_decision_line.dart';
@@ -175,6 +177,7 @@ String eventLine(
             EventType.commitmentVariance,
         _) =>
       _recordOrLeaseLine(l10n, event, actor, currency),
+    (EventType.projectTime, _) => projectTimeLine(l10n, event, names, format),
     (EventType.sessionPassEnding, _) => passEndingLine(l10n, event, format),
     (EventType.sessionRoomReserved || EventType.sessionRoomMoved, _) => sessionRoomNoticeLine(l10n, event, format),
     (EventType.sessionTeacherAccount, _) => teacherAccountLine(l10n, event),
@@ -402,7 +405,7 @@ String _noticeOrFallbackLine(
     '${event.payload['settlement_id'] ?? ''}',
     '${event.payload['reason'] ?? ''}',
   ),
-  EventType.credentialChange => _credentialChangeLine(l10n, event, actor),
+  EventType.credentialChange => credentialChangeLine(l10n, event, actor),
   EventType.paymentInstructionsChange => l10n.eventPaymentInstructionsChange(
     actor,
     [
@@ -425,28 +428,6 @@ String _noticeOrFallbackLine(
           ),
   _ => billTaxOrFallbackLine(l10n, event, actor),
 };
-
-/// #3914 — who set, replaced or cleared which provider's credentials, and the
-/// names of the keys (the entry holds no value).
-String _credentialChangeLine(
-  AppLocalizations l10n,
-  WorkspaceEvent event,
-  String actor,
-) {
-  final area = event.einvoiceCredentials
-      ? l10n.eventCredentialAreaEinvoice
-      : l10n.eventCredentialAreaPayment;
-  final provider = '${event.payload['provider'] ?? ''}';
-  final keys = [
-    if (event.payload['keys'] case final List<Object?> keys)
-      for (final k in keys) '$k',
-  ].join(', ');
-  return switch (event.credentialChange) {
-    CredentialChange.clear => l10n.eventCredentialCleared(actor, provider, area, keys),
-    CredentialChange.replace => l10n.eventCredentialReplaced(actor, provider, area, keys),
-    CredentialChange.set => l10n.eventCredentialSet(actor, provider, area, keys),
-  };
-}
 
 /// The names the payment providers give themselves, in every language.
 const _providerNames = {'stripe': 'Stripe', 'mollie': 'Mollie', 'paypal': 'PayPal'};

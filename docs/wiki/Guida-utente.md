@@ -1455,17 +1455,18 @@ Qualcuno Le ha chiesto di confermare qualcosa e Lei vuole rispondere.
 
 1. Apra [Eventi](https://fdittgen-png.github.io/deskilo/#/events).
 2. Trovi la richiesta sotto **Da decidere**.
-3. Tocchi **Accetta**, oppure la croce rossa per **Rifiuta**.
+3. Tocchi **Accetta**. Oppure tocchi la croce rossa, scriva un **Motivo (facoltativo)** e tocchi **Rifiuta**.
 
 **Da sapere**
 
+- **Il motivo di un rifiuto** si può dare per ogni tipo di richiesta, e può restare vuoto. Chi ha chiesto lo legge accanto alla richiesta, come tutte le altre persone che possono vedere quella richiesta.
 - Quando un amministratore fa qualcosa per Lei (prenota un posto, registra un suo pagamento), resta in sospeso finché non conferma. Ciò che fa per sé non ha mai bisogno della sua conferma.
 - Nessuno conferma la propria richiesta: attende un'altra persona, oppure l'eccezione prevista dalla regola. L'unica altra eccezione: un proprietario che è l'unica persona a poter decidere la decide ([regole di convalida](#regole-di-convalida-ambito-per-ambito)).
 - La Sua richiesta in attesa dice che cosa è stato proposto e **In attesa di:** con i nomi. Se mostra **Ritira**, può riprenderla finché non è decisa: non cambia nulla e nessuno viene più interpellato. Una prenotazione o una spesa si riprende dove è stata fatta; annullando una prenotazione si ritira anche la sua richiesta.
 - Se Lei è il proprietario e nessun altro può decidere, la richiesta offre **Decidere da sé**, e l'elenco di ciò che La attende la mostra. La decisione viene registrata come presa da soli. Una persona invitata che non è ancora entrata, un membro in pausa e un membro senza accesso non contano. Appena una seconda persona può decidere, la Sua prossima richiesta la aspetta.
 - Su un lato di prova che non è mai stato reale, il proprietario decide la propria richiesta anche se un'altra persona potrebbe farlo: veda [A che cosa serve uno spazio di prova](#a-che-cosa-serve-uno-spazio-di-prova).
 - Una prenotazione, un pagamento, un servizio o la rimozione di una registrazione d'uso che Lei inserisce per una persona con un account attende quella persona, anche se è in pausa o se n'è andata. La richiesta lo dice, e Lei può riprenderla.
-- Dopo sette giorni senza risposta, un atto che crea o modifica qualcosa (un amministratore che prenota per Lei, ad esempio) viene confermato automaticamente; un'eliminazione o un addebito scade invece.
+- Dopo sette giorni senza risposta, un atto che crea o modifica qualcosa (un amministratore che prenota per Lei, ad esempio) viene confermato automaticamente; un'eliminazione, un addebito o il tempo di un membro su un progetto scade invece.
 - Una riga può mostrare un avanzamento come « 1/2 convalide » quando la regola ne richiede diverse.
 
 **Vedi anche:** [Eventi e conferme](#eventi-e-conferme) · [Validazioni richieste](#validazioni-richieste)
@@ -4033,7 +4034,7 @@ Se il cliente vuole gli articoli entro un certo giorno, indicare **Desiderato en
 
 **Da dove viene il prezzo di una riga.** Una riga che vende un articolo o un servizio del catalogo prende il suo prezzo configurato, per il cliente e la data del documento, e indica sotto la riga da dove viene. Un prezzo concordato con quel cliente per l'articolo viene per primo (**Prezzo negoziato**). Altrimenti è il più basso tra la promozione del giorno (**Prezzo promozionale**), o il **Prezzo di listino** senza promozione, e il prezzo di listino meno la percentuale concordata con il cliente (**Sconto negoziato**). Il prezzo di listino, e la percentuale se c'è, stanno accanto. Toccare l'origine del prezzo per vedere il prezzo applicato, il prezzo di listino che sostituisce e il primo giorno dell'accordo con il cliente. Inserendo un altro prezzo la riga mostra **Prezzo inserito a mano**: resta, anche cambiando la quantità, finché non si sceglie **Usa il prezzo configurato**. Con **Negoziazioni di prezzo** o **Promozioni** disattivate, quella parte non conta. Se un prezzo configurato è cambiato da quando la bozza è stata salvata, l'invio del preventivo è rifiutato con entrambi i prezzi: aprire la bozza e salvarla per riprendere i nuovi, controllarli e poi inviarla.
 
-Quando il cliente ha risposto, scegliere **Registrare la risposta** su un preventivo inviato: si registra la sua risposta come emittente (accettato o rifiutato, la data, come è arrivata); è l'annotazione dell'emittente, non la firma del cliente, e un'offerta oltre la sua data non può più essere accettata. Per un preventivo accettato scegliere **Fatturare questo preventivo**, fissare le date e **Controllare la fattura**: la fattura viene mostrata in anteprima dalla revisione accettata e confrontata con quanto accettato. Se differisce (sono cambiati la data, i dati del cliente o i fatti fiscali), si conferma di averla rivista; ciò che non può ancora essere emesso viene indicato. Poi **Emettere la fattura**: un preventivo dà una sola fattura, qualunque cosa succeda poi a quella fattura.
+Quando il cliente ha risposto, scegliere **Registrare la risposta** su un preventivo inviato: si registra la sua risposta come emittente (accettato o rifiutato, la data, come è arrivata); è l'annotazione dell'emittente, non la firma del cliente, e un'offerta oltre la sua data non può più essere accettata. Per un preventivo accettato scegliere **Fatturare questo preventivo**, fissare le date e **Controllare la fattura**: la fattura viene mostrata in anteprima dalla revisione accettata e confrontata con quanto accettato. Se differisce (sono cambiati la data, i dati del cliente o i fatti fiscali), si conferma di averla rivista; ciò che non può ancora essere emesso viene indicato. Poi **Emettere la fattura**: un preventivo dà una sola fattura, oltre a quella del suo acconto, qualunque cosa succeda poi a quella fattura. Per farsi pagare una parte prima di fatturare, veda [Un acconto su un preventivo](#un-acconto-su-un-preventivo).
 
 Per quanto tempo un nuovo preventivo resta valido quando non indica una data di fine, e la validità massima che accetta, sono impostazioni proprie: **Un nuovo preventivo è valido per** (all’inizio 30 giorni) e **Un preventivo può essere valido al massimo** (all’inizio 365 giorni), nelle impostazioni dello spazio. Una validità maggiore viene rifiutata al salvataggio del preventivo.
 
@@ -4042,6 +4043,37 @@ Per quanto tempo un nuovo preventivo resta valido quando non indica una data di 
 Quando il Suo cliente ordina con i propri numeri, questi La portano all’articolo: veda [Codici dei clienti](#codici-dei-clienti).
 
 Su un preventivo inviato, **Condividi il PDF** apre l’offerta come documento: un preventivo, con un riferimento proprio e la durata di validità, il cliente, le righe e quanto risultano, così come sono state fissate all’invio (il netto, l’IVA per aliquota e il totale). Non è mai una fattura e non reca alcun numero di fattura. Può visualizzarlo, salvarlo o condividerlo.
+
+<!-- anchor: user.money.quotes.deposit -->
+### Un acconto su un preventivo
+
+**Destinatari:** Amministratore · Proprietario
+
+Il suo cliente ha accettato un preventivo e paga una parte prima che Lei cominci. Quella parte ha una fattura propria, con la sua IVA, e la fattura finale la detrae.
+
+**Passaggi**
+
+1. Apra il preventivo accettato, o l'ordine confermato che ne deriva, e scelga **Chiedere un acconto** sotto **Altro**. Nell'ordine lo propone anche il modulo **Registra un pagamento**, sotto la sua indicazione.
+2. Scelga **Una percentuale** (è proposto il 30 %) o **Un importo**, IVA inclusa. Fissi la **Data di scadenza** e tocchi **Controllare la fattura**: legge l'imponibile, l'IVA e il totale, ripartiti tra le aliquote del preventivo. Nulla è ancora emesso.
+3. Tocchi **Emettere la fattura**, poi **Aprire la fattura** per inviarla come ogni altra.
+4. Quando l'acconto è pagato, tocchi **Fatturare il resto**, che sta al posto di **Fatturare questo preventivo**. Il controllo mostra le righe concordate, sotto l'acconto detratto e ciò che resta.
+
+**Che cosa riceve il cliente.** Una fattura con un numero proprio, che cita il preventivo e, se ha chiesto una percentuale, quella percentuale. In Francia l'acconto di un cliente privato si chiama *arrhes*. La fattura finale cita il numero della fattura di acconto.
+
+**Che cosa dice il preventivo.** Il preventivo e il suo ordine mostrano **Acconto** con il suo importo e la sua fattura, che si apre da lì. Sotto si legge come è pagato: non ancora pagato e il giorno di scadenza, pagato in parte e ciò che resta da pagare, **Un pagamento è in attesa di approvazione.** oppure il giorno del pagamento.
+
+**Se non è pagato.** Il resto si può fatturare solo quando l'acconto è pagato per intero. Fino ad allora **Controllare la fattura** dice che cosa manca e offre due vie: **Registra un pagamento**, oppure **Annulla la fattura di acconto** con una nota di credito. Poi fattura il tutto o chiede un altro acconto. Se un pagamento è in attesa di approvazione, prima va approvato.
+
+**Restituirlo.** Finché il resto non è fatturato, emetta una nota di credito sulla fattura di acconto e rimborsi il denaro. Dopo si accredita prima la fattura finale: tutto ciò che è tornato in una sola nota di credito, insieme alla riga che detrae l'acconto. Poi si può accreditare la fattura di acconto.
+
+**Da sapere**
+
+- Un preventivo ha un solo acconto alla volta, superiore a zero e inferiore al suo totale. Quando è stato accreditato per intero, può chiederne un altro.
+- Se l'ordine è diventato più piccolo del suo acconto, il resto non si può fatturare: annulli la fattura di acconto e fatturi il tutto.
+- L'acconto su un preventivo è possibile dove il paese della sua azienda lo fattura: oggi la Francia e il Regno Unito. Altrove il controllo lo dice, e Lei fattura il preventivo per intero.
+- Le serve il diritto di emettere fatture, con i **Preventivi ai clienti** attivati. Se sono disattivati, l'ordine mostra ancora un acconto già chiesto, e il resto si fattura da lì.
+
+**Vedi anche:** [Seguire una fattura](#seguire-una-fattura) · [Note di credito](#note-di-credito) · [Rimborsare una nota di credito](#rimborsare-una-nota-di-credito)
 
 <!-- anchor: user.money.orders -->
 ### Ordini clienti
@@ -4082,7 +4114,7 @@ Un ordine confermato non cambia mai. In **Correzioni**, **Modifica** apre un'alt
 
 **Come viene pagato.** Un cliente può avere un metodo di pagamento abituale: sceglietelo in **Metodo di pagamento abituale** nell'editor del cliente (mostrato finché gli ordini dei clienti sono attivi). Un nuovo ordine di quel cliente lo mostra in **Metodo di pagamento** e lo prende, salvo che scegliate un altro metodo o **Nessuno**. L'ordine tiene il suo metodo quando quello del cliente cambia dopo, e una volta confermato l'ordine il suo metodo è fissato con esso; una modifica lo tiene. L'ordine e la sua conferma stampata indicano **Metodo di pagamento:** accanto alle condizioni di pagamento. Una volta fatturato l'ordine, l'ordine e l'elenco dicono se la sua fattura è **Non pagata**, **Pagata in parte** con ciò che resta da pagare, o **Pagata**: si legge dalla fattura e dai suoi pagamenti, così un pagamento annullato la riapre. Una fattura che avete annullato mostra **Fattura annullata** e non deve più nulla; l'ordine resta fatturato. Una nota di credito riduce ciò che resta da pagare, e una fattura accreditata per intero mostra **Accreditata**. Prima della fattura non si mostra nulla. La fattura dell'ordine riprende il metodo: stampa la stessa indicazione **Metodo di pagamento:** accanto alle sue condizioni di pagamento, e anche la sua forma elettronica lo indica, con il vostro conto solo per un bonifico. Una fattura senza ordine, o emessa prima, non indica alcun metodo. Il metodo è un'informazione: non aggiunge spese e non avvia alcun pagamento.
 
-**Pagato in anticipo.** Quando il denaro arriva prima della fattura, apra l'ordine confermato e scelga **Registra un pagamento**: il cliente è quello dell'ordine, il metodo quello concordato e l'importo ciò che resta del suo totale; cambi ciò che è diverso. I pagamenti di un ordine non superano mai il suo totale. Come ogni pagamento che registra per qualcun altro, attende la sua conferma, e fino ad allora l'ordine dice che l'importo la attende. Un cliente senza account non può confermarlo, lo fanno i suoi validatori: qualcuno diverso da Lei, oppure Lei come proprietario se la regola di convalida dei pagamenti dice **La proprietà può convalidare il proprio**. Poi l'ordine dice quanto è stato ricevuto in anticipo, e il denaro è un credito sul conto del cliente. Non è una fattura e non vi si calcola IVA: a seconda della legge a cui è soggetta la sua azienda, un anticipo può richiedere una fattura propria. Una volta fatturato, l'ordine propone **Assegna … a questa fattura**, che apre il pagamento con le fatture aperte del cliente; nulla viene assegnato da solo. Se annulla l'ordine, il credito resta sul conto del cliente. Quando l'ordine è fatturato, un pagamento si registra sulla sua fattura, come su ogni altra: la apra e tocchi **Pagamento ricevuto**; lo stesso metodo e ciò che resta da pagare sono già compilati, vedere [Seguire una fattura](#seguire-una-fattura).
+**Pagato in anticipo.** Quando il denaro arriva prima della fattura, apra l'ordine confermato e scelga **Registra un pagamento**: il cliente è quello dell'ordine, il metodo quello concordato e l'importo ciò che resta del suo totale; cambi ciò che è diverso. I pagamenti di un ordine non superano mai il suo totale. Come ogni pagamento che registra per qualcun altro, attende la sua conferma, e fino ad allora l'ordine dice che l'importo la attende. Un cliente senza account non può confermarlo, lo fanno i suoi validatori: qualcuno diverso da Lei, oppure Lei come proprietario se la regola di convalida dei pagamenti dice **La proprietà può convalidare il proprio**. Poi l'ordine dice quanto è stato ricevuto in anticipo, e il denaro è un credito sul conto del cliente. Non è una fattura e non vi si calcola IVA: a seconda della legge a cui è soggetta la sua azienda, un anticipo può richiedere una fattura propria. Se l'ordine deriva da un preventivo e si può chiedere un acconto, il modulo propone **Chiedere un acconto** sotto quella frase: veda [Un acconto su un preventivo](#un-acconto-su-un-preventivo). Una volta fatturato, l'ordine propone **Assegna … a questa fattura**, che apre il pagamento con le fatture aperte del cliente; nulla viene assegnato da solo. Se annulla l'ordine, il credito resta sul conto del cliente. Quando l'ordine è fatturato, un pagamento si registra sulla sua fattura, come su ogni altra: la apra e tocchi **Pagamento ricevuto**; lo stesso metodo e ciò che resta da pagare sono già compilati, vedere [Seguire una fattura](#seguire-una-fattura).
 
 **Uno sconto sull'ordine.** In **Sconto sull'ordine**, nell'editor, indicare una percentuale da 0 a 100 sull'intero ordine. Ogni riga che vende qualcosa del catalogo costa allora il suo prezzo di listino meno quella percentuale, e mostra **Sconto sull'ordine** con il prezzo di listino e la percentuale accanto. Prende il posto di quanto concordato con il cliente e di una promozione, anche quando sono più bassi: accanto alla riga si legge comunque quale **sarebbe il prezzo negoziato**. I prezzi inseriti a mano restano, come le righe che non vendono nulla del catalogo, per esempio le spese di consegna, e gli articoli senza prezzo di listino. Lo sconto è sempre tolto dal prezzo di listino, quindi conta una volta sola, per quante volte si salvi. Svuotando il campo e salvando, le righe riprendono i prezzi configurati. Una modifica mantiene lo sconto e i prezzi confermati; cambiando lì lo sconto, le sue righe sono ricalcolate. Lo sconto massimo consentito è l'impostazione **Sconto massimo su un ordine**. Un preventivo non ha questo sconto.
 
@@ -9021,6 +9053,11 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 - **Chi fa che cosa.** Quando l'azienda ha più membri attivi, un evento e un tempo dicono chi se ne occupa. Un evento aperto di cui non si occupa nessuno riporta **ancora nessuno**. Nel modulo il campo si chiama **Chi se ne occupa**; con **Assegna** si affida un evento a un'altra persona.
 - **Fatto** conserva, su un evento, il giorno in cui è stato svolto; **Riapri** lo annulla.
 - Nella scheda **Team**, **Aggiungi al team** inserisce un membro o un fornitore, con ciò che fa. Un fornitore non riceve per questo un account. Chi può ordinare apre un **Nuovo ordine di acquisto** dalla voce di un fornitore del team; il fornitore e il progetto sono già scelti.
+- **La tariffa di un membro.** Finché **Tempo dei membri** è attivo, i membri del team [registrano da sé il proprio tempo](#registrare-il-suo-tempo-su-un-progetto). Nella scheda **Team**, **Imposta tariffa** dice a quale prezzo si fattura una loro ora. Senza tariffa un membro non può registrare tempo; una nuova tariffa vale solo per il tempo registrato da allora in poi.
+- **Il tempo in attesa.** Nella scheda **Lavoro**, **In attesa di una decisione** elenca il tempo dei membri che nessuno ha ancora accettato o che è stato loro restituito. Non conta in nessun totale e non arriva su nessuna fattura. Finché c'è tempo in attesa, il progetto non si può chiudere: chi può decidere lo accetta o lo rifiuta in [Eventi](https://fdittgen-png.github.io/deskilo/#/events).
+
+<p><img src="images/user-invoicing-project-waiting.it.b2f8d7b70.jpg" width="280"></p>
+
 - Scrivere un tempo come lo si dice: «2 g», «7,5 h», «1:30» o «90 min». Un giorno vale otto ore, e il campo mostra come lo ha letto, per esempio «2 giorni = 16 h». Un numero da solo indica le ore.
 - Quando il lavoro è svolto da un libero professionista, scegliere il fornitore e inserire il **Costo IVA esclusa / h** accanto al prezzo. Il campo parte da quanto quel fornitore ha chiesto l'ultima volta in questo progetto, altrimenti in un altro.
 - **Scegliere il lavoro per una fattura.** Toccare **Fatturare tempo e vendite** in alto nella panoramica. Tutto ciò che è pronto fino a oggi è spuntato, al massimo 100 righe; il lavoro di un giorno successivo sta sotto **Previsto per dopo**, senza spunta, e un evento pianificato non viene proposto. Sotto si trovano il **Totale senza IVA** di quanto è spuntato e la **Data della prestazione**, l'ultimo giorno spuntato. **Creare la bozza** apre la bozza; verificarla ed emetterla come ogni fattura.
@@ -9040,6 +9077,31 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 - **Quando nel frattempo qualcun altro ha modificato il progetto.** Le modifiche a campi diversi valgono entrambe. Se avete modificato lo stesso campo, il modulo lo nomina e non salva nulla. Toccare di nuovo **Salva** perché valga quanto inserito, oppure **Ricarica il progetto** per vedere com'è ora; quanto inserito va allora perso.
 
 **Vedi anche:** [Emettere una fattura](#emettere-una-fattura)
+
+<!-- anchor: user.invoicing.project-time -->
+### Registrare il Suo tempo su un progetto
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+Ha lavorato a un progetto e le Sue ore devono contare per esso. Le registra Lei e vede se sono state accettate. La pagina non Le mostra né tariffe né clienti.
+
+<p><img src="images/user-invoicing-project-time.it.b2f8d7b70.jpg" width="280"></p>
+
+**Passaggi**
+
+1. Apra [Tempo](https://fdittgen-png.github.io/deskilo/#/time) nel menu e tocchi **Registra tempo**.
+2. Scelga il **Progetto**. Se è in un solo team, è già scelto.
+3. Inserisca il **Giorno** e la **Durata**, per esempio «2 h» o «1:30». **Ora di inizio (facoltativa)** conserva l'ora in cui ha cominciato.
+4. Dica in **Che cosa ha fatto?** qual era il lavoro, poi tocchi **Salva**.
+
+**Da sapere**
+
+- **Chi può registrare.** **Tempo** è nel menu finché **Tempo dei membri** è attivo in [Funzionalità](https://fdittgen-png.github.io/deskilo/#/features), per chi ha il diritto **Registrare il proprio tempo sui progetti**. Il modulo offre i progetti aperti il cui team La nomina. Se dice che manca la Sua tariffa, chieda a chi segue il progetto.
+- **Che cosa rifiuta il modulo.** Un giorno che deve ancora venire, un giorno fuori dalle date del progetto e più di 24 ore in una voce. Lo dice al campo, prima di inviare qualcosa.
+- **Finché non è accettato.** In **Il mio tempo** dice **In attesa di una decisione**; **Ritira** lo restituisce a Lei. Anche un tempo rifiutato, o a cui nessuno risponde per sette giorni, torna a Lei: dice **Non conta ancora: lo corregga o lo rimuova**, con il motivo se è stato dato. Tocchi **Correggi e invia di nuovo** o **Rimuovere**: fino ad allora non conta.
+- **Accettato**, il tempo conta per il progetto e Lei non può più modificarlo. Se la Sua attività non chiede alcuna decisione, il Suo tempo è accettato appena lo salva.
+
+**Vedi anche:** [Accettare o rifiutare una richiesta](#accettare-o-rifiutare-una-richiesta) · [Seguire un progetto cliente](#seguire-un-progetto-cliente)
 
 <!-- anchor: user.invoicing.project-schedule -->
 ### Pianificare un progetto

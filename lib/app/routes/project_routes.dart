@@ -10,10 +10,12 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/list_detail_route.dart';
 import '../../core/navigation/routes.dart';
+import '../../features/projects/presentation/member_time_screen.dart';
 import '../../features/projects/presentation/project_record_screen.dart';
 import '../../features/projects/presentation/project_schedule_screen.dart';
 import '../../features/projects/presentation/projects_screen.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
+import '../../features/workspace/domain/workspace_permission.dart';
 import '../route_access.dart';
 import '../route_env.dart';
 
@@ -46,6 +48,17 @@ List<RouteBase> projectRoutes(RouteEnv env) {
           ],
         ),
       ],
+    ),
+    // a member's own time is no page of Sales: who records it need not see one
+    GoRoute(
+      path: Routes.memberTime,
+      redirect: env.guard(
+        const RouteAccess(
+          features: [WorkspaceFeature.standaloneInvoicing, WorkspaceFeature.projectTime],
+          permission: WorkspacePermission.recordProjectTime,
+        ),
+      ),
+      builder: (context, state) => const MemberTimeScreen(),
     ),
     GoRoute(path: '/projects', redirect: (context, state) => Routes.moneyProjects),
   ];

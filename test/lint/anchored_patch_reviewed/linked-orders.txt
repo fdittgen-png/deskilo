@@ -1,4 +1,4 @@
 # restates customer_quote_json from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed schema), which
 # carries the earlier patches, the deposit of 1405 with them: one word changes, recorded_by_issuer is read from the answer in
 # place of a constant true. Every other line stands. pgTAP 1004 reads an answer the linked customer gave, 480 one the issuer recorded.
-customer_quote_json@1407
+customer_quote_json@1409

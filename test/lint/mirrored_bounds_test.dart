@@ -158,6 +158,9 @@ const _mirrors = <Mirror>[
   Mirror('TextLimits.workspaceSymbol (0397)', _text, 'workspaceSymbol', r'\[\[:alnum:\]\]\{1,(\d+)\}\$', migration: '0397'),
   Mirror('TextLimits.organisationName (0775)', _text, 'organisationName', r"length\(btrim\(coalesce\(p_name, ''\)\)\) not between 1 and (\d+)", migration: '0775'),
   Mirror('TextLimits.allocationRuleBasis (0531)', _text, 'allocationRuleBasis', r'basis text not null check \(char_length\(btrim\(basis\)\) between 1 and (\d+)\)', migration: '0531'),
+  Mirror('TextLimits.projectTimeWords (project_entries.label)', _text, 'projectTimeWords',
+      r'label text not null check\(length\(trim\(label\)\) between 1 and (\d+)\)', migration: '1155'),
+  Mirror('TextLimits.declineReason (decline_event_v1)', _text, 'declineReason', r'char_length\(v_words\) > (\d+)', migration: '1407'),
   // the widths of a project's task, as its form counts them and its table refuses them
   Mirror('TextLimits.projectTaskTitle (project_tasks.title)', _text, 'projectTaskTitle',
       r'title text not null check\(length\(trim\(title\)\) between 1 and (\d+)\)'),

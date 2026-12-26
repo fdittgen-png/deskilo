@@ -1455,17 +1455,18 @@ Somebody asked you to confirm something, and you want to answer.
 
 1. Open [Events](https://fdittgen-png.github.io/deskilo/#/events).
 2. Find the request under **To decide**.
-3. Tap **Accept**, or the red cross to **Decline**.
+3. Tap **Accept**. Or tap the red cross, write a **Reason (optional)** and tap **Decline**.
 
 **Good to know**
 
+- **The reason of a decline** can be given for every kind of request, and left empty. Whoever asked reads it with their request, and so does everybody else who may see that request.
 - When an administrator does something for you (books a place, records your payment), it stays pending until you confirm. What you do for yourself never needs your own confirmation.
 - Nobody confirms their own request: it waits for another person, or for the rule's exception. The one other exception: an owner who is the only person able to decide decides it ([validation rules](#validation-rules-domain-by-domain)).
 - Your own waiting request says what was proposed and **Waiting for:** with the names. Where it shows **Withdraw**, you can take it back as long as it is undecided: nothing changes, and nobody is asked any more. A booking or an expense is taken back where you made it; a booking you cancel takes its request with it.
 - If you are the owner and nobody else can decide, the request offers **Decide it yourself**, and **What needs you** lists it. The decision is recorded as taken alone. Somebody who was invited but has not joined, a paused member and a member without a login do not count. As soon as a second person can decide, your next request waits for them.
 - On a test side that was never live, the owner decides their own request even when somebody else could: see [What a test space is for](#what-a-test-space-is-for).
 - A booking, a payment, a service or a removed usage record that you enter for a person with an account waits for that person, also while they are paused or after they left. The request says so, and you can take it back.
-- After seven days without an answer, an act that creates or changes something (an administrator booking for you, say) is confirmed automatically; a deletion or a charge expires instead.
+- After seven days without an answer, an act that creates or changes something (an administrator booking for you, say) is confirmed automatically; a deletion, a charge or a member's time on a project expires instead.
 - A row can show progress such as "1/2 validations" when the rule asks for several.
 
 **See also:** [Events & confirmations](#events--confirmations) · [Required validations](#required-validations)
@@ -4033,7 +4034,7 @@ When the customer wants the goods by a certain day, set **Wanted by**. That day 
 
 **Where a line's price comes from.** A line that sells an item or a service of your catalogue takes its configured price, for the document's customer and date, and says under the line where it comes from. A price agreed with this customer for the item comes first (**Negotiated price**). Otherwise it is the lower of today's promotion (**Promotion price**), or the **List price** without one, and the list price less the percentage agreed with the customer (**Negotiated discount**). The list price, and the percentage when there is one, stand beside it. Tap where the price comes from to see the price used, the list price it replaced and the day the agreement with the customer started. Type another price and the line reads **Price entered by hand**: it stays, also when you change the quantity, until you choose **Use the configured price**. With **Price negotiations** or **Promotions** switched off, that part does not count. If a configured price changed since you saved the draft, sending the quote is refused with both prices: open the draft and save it to take the new ones, look at them, then send it.
 
-Once the customer has answered, choose **Record the answer** on a sent quote: you record their answer as the issuer (accepted or declined, the date, how it reached you); it is your record, not their signature, and an offer past its date can no longer be accepted. For an accepted quote choose **Invoice this quote**, set the dates and **Check the invoice**: the invoice is previewed from the accepted revision and set against what was accepted. If it differs (the date, the customer's details or the tax facts changed) you confirm that you reviewed it; what cannot be issued yet is named. Then **Issue the invoice**: one quote makes one invoice, whatever happens next to that invoice.
+Once the customer has answered, choose **Record the answer** on a sent quote: you record their answer as the issuer (accepted or declined, the date, how it reached you); it is your record, not their signature, and an offer past its date can no longer be accepted. For an accepted quote choose **Invoice this quote**, set the dates and **Check the invoice**: the invoice is previewed from the accepted revision and set against what was accepted. If it differs (the date, the customer's details or the tax facts changed) you confirm that you reviewed it; what cannot be issued yet is named. Then **Issue the invoice**: one quote makes one invoice, beside the one of its deposit, whatever happens next to that invoice. To be paid a part before you invoice, see [A deposit on a quote](#a-deposit-on-a-quote).
 
 How long a new quote stays valid when you state no end date, and the longest validity you accept, are your own settings: **A new quote is valid for** (30 days to begin with) and **A quote may be valid for at most** (365 days to begin with), in the workspace settings. A longer validity is refused when the quote is saved.
 
@@ -4042,6 +4043,37 @@ How long a new quote stays valid when you state no end date, and the longest val
 When your customer orders by their own numbers, you find the article by them: see [Customers' own codes](#customers-own-codes).
 
 On a sent quote, **Share the PDF** opens the offer as a document: a quote, with its own reference and how long it is valid, the customer, the lines and what they come to as they were frozen when it was sent (the net, the VAT per rate and the total). It is never an invoice and carries no invoice number. You can view it, save it or share it.
+
+<!-- anchor: user.money.quotes.deposit -->
+### A deposit on a quote
+
+**Audience:** Administrator · Owner
+
+Your customer accepted a quote and pays a part before you begin. That part gets an invoice of its own, with its VAT, and the final invoice takes it off.
+
+**Steps**
+
+1. Open the accepted quote, or the confirmed order made from it, and choose **Ask for a deposit** under **More**. On the order, the form **Record a payment** offers it too, below its hint.
+2. Choose **A share** (30 % is proposed) or **An amount**, which includes the VAT. Set the **Due date** and tap **Check the invoice**: you read the net, the VAT and the total, shared over the rates of the quote. Nothing is issued yet.
+3. Tap **Issue the invoice**, then **Open the invoice** to send it like any other.
+4. Once the deposit is paid, tap **Invoice the rest**, which stands where **Invoice this quote** stood. The check shows the agreed lines, below them the deposit that is taken off, and what remains.
+
+**What the customer gets.** An invoice with its own number that names the quote and, where you asked a share, that share. In France the deposit of a private customer is called *arrhes*. The final invoice names the number of the deposit invoice.
+
+**What the quote says.** The quote and its order show **Deposit** with its amount and its invoice, which opens from there. Below it stands how it is paid: not paid yet and the day it is due, partly paid and what is still due, **A payment waits for approval.**, or the day it was paid.
+
+**When it is not paid.** The rest can be invoiced only once the deposit is paid in full. Until then **Check the invoice** says what is due and offers two ways: **Record a payment**, or **Cancel the deposit invoice** with a credit note. After that you invoice the whole, or ask for another deposit. While a payment waits for approval, it has to be approved first.
+
+**Give it back.** Before the rest is invoiced, issue a credit note on the deposit invoice and pay the money back. Afterwards the final invoice is credited first: everything that came back in one credit note, together with the line that takes the deposit off. Then the deposit invoice can be credited.
+
+**Good to know**
+
+- A quote has one deposit at a time, above zero and below its total. Once it was credited in full, you can ask for another.
+- If the order became smaller than its deposit, the rest cannot be invoiced: cancel the deposit invoice and invoice the whole.
+- A deposit on a quote is possible where the country of your business invoices one: France and the United Kingdom today. Elsewhere the check says so, and you invoice the quote as a whole.
+- You need the right to issue invoices, and **Customer quotes** switched on. While it is off, the order still shows a deposit that was asked, and the rest is invoiced from there.
+
+**See also:** [Follow one invoice](#follow-one-invoice) · [Credit notes](#credit-notes) · [Pay back a credit note](#pay-back-a-credit-note)
 
 <!-- anchor: user.money.orders -->
 ### Sales orders
@@ -4082,7 +4114,7 @@ A confirmed order never changes. Under **Corrections**, **Amend** opens another 
 
 **How it is paid.** A customer can have a usual payment method: choose it under **Usual payment method** in the customer's editor (shown while sales orders are on). A new order of that customer shows it under **Payment method** and takes it, unless you choose another method or **None**. The order keeps its method when the customer's changes later, and once the order is confirmed its method is fixed with it; an amendment keeps it. The order and its printed confirmation say **Payment method:** beside the payment terms. Once the order is invoiced, the order and the list say whether its invoice is **Unpaid**, **Partly paid** with what is still open, or **Paid**: this is read from the invoice and its payments, so a payment taken back makes it open again. An invoice you cancelled reads **Invoice cancelled** and owes nothing; the order stays invoiced. A credit note lowers what is open, and an invoice credited in full reads **Credited**. Before the invoice nothing is shown. The invoice of the order takes the method with it: it prints the same **Payment method:** beside its payment terms, and its electronic form states it too, with your account for a bank transfer only. An invoice without an order, or one issued before this existed, states no method. The method is information: it charges no fee and starts no payment.
 
-**Paid in advance.** When money comes in before the invoice, open the confirmed order and choose **Record a payment**: the customer is the order's, the method the one agreed on it, and the amount what is left of its total; change what differs. The payments of one order never pass its total. Like every payment you record for somebody else, it waits for its confirmation, and until then the order says that the amount awaits it. A customer without an account cannot confirm it, so your validators do: somebody other than you, or you as the owner where the validation rule for payments says **The owner may validate their own**. Then the order says how much was received in advance, and the money is a credit on the customer's account. It is no invoice and no VAT is worked out on it: depending on the law your business is under, an advance may need an invoice of its own. Once the order is invoiced, it proposes **Assign … to this invoice**, which opens the payment with the customer's open invoices; nothing is assigned by itself. If you cancel the order, the credit stays on the customer's account. Once the order is invoiced, a payment is recorded on its invoice, like on any other: open it and tap **Payment received**, with the same method and what is still due already filled in; see [Follow one invoice](#follow-one-invoice).
+**Paid in advance.** When money comes in before the invoice, open the confirmed order and choose **Record a payment**: the customer is the order's, the method the one agreed on it, and the amount what is left of its total; change what differs. The payments of one order never pass its total. Like every payment you record for somebody else, it waits for its confirmation, and until then the order says that the amount awaits it. A customer without an account cannot confirm it, so your validators do: somebody other than you, or you as the owner where the validation rule for payments says **The owner may validate their own**. Then the order says how much was received in advance, and the money is a credit on the customer's account. It is no invoice and no VAT is worked out on it: depending on the law your business is under, an advance may need an invoice of its own. Where the order was made from a quote and a deposit can be asked, the form offers **Ask for a deposit** below that sentence: see [A deposit on a quote](#a-deposit-on-a-quote). Once the order is invoiced, it proposes **Assign … to this invoice**, which opens the payment with the customer's open invoices; nothing is assigned by itself. If you cancel the order, the credit stays on the customer's account. Once the order is invoiced, a payment is recorded on its invoice, like on any other: open it and tap **Payment received**, with the same method and what is still due already filled in; see [Follow one invoice](#follow-one-invoice).
 
 **A discount on the order.** Under **Order discount** in the editor, give a percentage from 0 to 100 on the whole order. Each line that sells something of your catalogue then costs its list price less that percentage, and reads **Order discount** with the list price and the percentage beside it. It stands in place of what was agreed with the customer and of a promotion, also when those are lower: beside the line you still read what the **negotiated price would be**. Prices entered by hand stay, and so do lines that sell nothing of the catalogue, a delivery charge for example, and items without a list price. The discount is always taken from the list price, so it counts once however often you save. Empty the field and save, and the lines take their configured prices again. An amendment keeps the discount and the confirmed prices; change the discount there and its lines are priced again. The largest discount allowed is the setting **Largest discount on an order**. A quotation has no such discount.
 
@@ -9021,6 +9053,11 @@ You make a project for a customer, record the work done on it, and see what it s
 - **Who does what.** Once the business has several active members, an event and a time say who does it. An open event without anyone says **nobody yet**. In the form the field is called **Who does it**; with **Assign** you give an event to somebody else.
 - **Done** on an event keeps the day it was done; **Reopen** takes that back.
 - On the tab **Team**, **Add to team** takes in a member or a supplier, with what they do. A supplier gets no account by it. Whoever may order starts a **New purchase order** from a supplier's card; the supplier and the project are already chosen.
+- **The rate of a member.** While **Members' time** is on, the members of the team [record their own time](#record-your-time-on-a-project). On the tab **Team**, **Set rate** says what an hour of theirs is invoiced at. Without a rate a member cannot record time; a new rate counts only for time recorded from then on.
+- **Time that waits.** On the tab **Work**, **Waiting for a decision** lists the time of members that nobody has accepted yet or that was returned to them. It counts in no total and comes on no invoice. While time waits, the project cannot be closed: whoever may decide accepts or declines it in [Events](https://fdittgen-png.github.io/deskilo/#/events).
+
+<p><img src="images/user-invoicing-project-waiting.en.b2f8d7b70.jpg" width="280"></p>
+
 - Type a time as you say it: "2 d", "7.5 h", "1:30" or "90 min". A day is eight hours, and the field shows how it was read, for example "2 days = 16 h". A number alone is hours.
 - When a freelancer does the work, pick the supplier and enter the **Cost before VAT / h** beside your price. It starts at what this supplier asked last on this project, else on any.
 - **Choose the work for an invoice.** Tap **Invoice time and sales** at the top of the overview. Everything ready up to today is ticked, at most 100 lines; work with a later day stands under **Planned for later** without a tick, and a scheduled event is not offered. Below stand the **Total before VAT** of what is ticked and the **Service date**, the last ticked day. **Create draft** opens the draft; check and issue it like any invoice.
@@ -9040,6 +9077,31 @@ You make a project for a customer, record the work done on it, and see what it s
 - **When somebody else changed the project meanwhile.** Changes to different fields both stand. If you both changed the same field, the form names it and saves nothing. Tap **Save** again to file what you typed, or **Load the project again** to see what stands now; what you typed is then gone.
 
 **See also:** [Issue an invoice](#issue-an-invoice)
+
+<!-- anchor: user.invoicing.project-time -->
+### Record your time on a project
+
+**Audience:** Member · Administrator · Owner
+
+You worked on a project and want your hours to count for it. You record them yourself and see whether they were accepted. The page shows you no rate and no customer.
+
+<p><img src="images/user-invoicing-project-time.en.b2f8d7b70.jpg" width="280"></p>
+
+**Steps**
+
+1. Open [Time](https://fdittgen-png.github.io/deskilo/#/time) in the menu and tap **Record time**.
+2. Choose the **Project**. If you are on the team of one only, it is chosen already.
+3. Enter the **Day** and the **Duration**, for example "2 h" or "1:30". **Start time (optional)** keeps the hour you began.
+4. Say under **What did you do?** what the work was, then tap **Save**.
+
+**Good to know**
+
+- **Who can record.** **Time** stands in the menu while **Members' time** is on under [Features](https://fdittgen-png.github.io/deskilo/#/features), for whoever has the right **Record own time on projects**. The form offers the open projects whose team names you. If it says that your rate is missing, ask the person who looks after the project.
+- **What the form refuses.** A day still to come, a day outside the dates of the project, and more than 24 hours in one entry. It says so at the field, before anything is sent.
+- **Until it is accepted.** Under **My time** it says **Waiting for a decision**; **Take back** returns it to you. A time that is declined, or that nobody answers for seven days, comes back too: it says **Not counted yet: correct it or remove it**, with the reason if one was given. Tap **Correct and send again** or **Remove**: until then it counts for nothing.
+- **Accepted** time counts for the project, and you can no longer change it. Where your business asks for no decision, your time is accepted as soon as you save it.
+
+**See also:** [Accept or decline a request](#accept-or-decline-a-request) · [Run a customer project](#run-a-customer-project)
 
 <!-- anchor: user.invoicing.project-schedule -->
 ### Plan a project

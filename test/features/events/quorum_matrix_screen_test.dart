@@ -141,6 +141,9 @@ void main() {
 
     await tester.tap(find.byTooltip('Decline'));
     await tester.pumpAndSettle();
+    // the words are optional: declined without any
+    await tester.tap(find.byKey(const ValueKey('decline-send')));
+    await tester.pumpAndSettle();
 
     expect(repo.events.single.status, EventStatus.rejected);
     expect(find.text('To decide'), findsNothing);

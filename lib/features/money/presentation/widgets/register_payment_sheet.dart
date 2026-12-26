@@ -38,6 +38,7 @@ class RegisterPaymentFor {
     this.method,
     this.amountMinor,
     this.advice,
+    this.instead,
     this.record,
     this.refusalText,
   });
@@ -53,6 +54,10 @@ class RegisterPaymentFor {
 
   /// What to know before recording, in place of the sheet's own sentence.
   final String? advice;
+
+  /// The other way [advice] speaks of, offered below it: the sheet is closed, nothing is recorded, and it opens. Null
+  /// offers none.
+  final ({String label, VoidCallback open})? instead;
 
   /// Records the entry under a request id that stays the same while the entry does; null records it as a payment of the
   /// customer.
@@ -246,6 +251,20 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
                     key: const ValueKey('register-payment-hint'),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
+                  if (target?.instead case final instead?)
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: TextButton(
+                        key: const ValueKey('register-payment-instead'),
+                        onPressed: _busy
+                            ? null
+                            : () {
+                                Navigator.of(context).pop(false);
+                                instead.open();
+                              },
+                        child: Text(instead.label),
+                      ),
+                    ),
                   const SizedBox(height: AppSpacing.md),
                   if (target != null)
                     Text(

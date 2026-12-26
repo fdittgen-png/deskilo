@@ -176,6 +176,10 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
       demoBusinessLinks(fixture);
       return demoPartyLinks(fixture, buying.home.suppliers);
     }),
+    // the deposits of those quotes, through the same space's money
+    quoteDepositPortProvider.overrideWith(
+      (ref) => (ref.watch(customerQuoteRepositoryProvider) as FakeCustomerQuoteRepository).deposits,
+    ),
     // #4166 — each space reads its own customer quotes.
     customerQuoteRepositoryProvider.overrideWith((ref) {
       // #4623 SO2 — the space's orders are made with it: the quote names its order.

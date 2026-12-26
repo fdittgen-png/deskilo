@@ -123,6 +123,7 @@ void main() {
       'projects': {
         WorkspaceFeature.serviceFulfilment,
         WorkspaceFeature.projectSchedule,
+        WorkspaceFeature.projectTime,
       },
       'till': {
         WorkspaceFeature.counterReceipts,

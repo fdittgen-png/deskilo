@@ -140,6 +140,11 @@ kosit en16931-ubl-credit-note.xml "KoSIT 1.6.3, EN 16931 1.3.16 (its credit note
 kosit en16931-cii-credit-note.xml "KoSIT 1.6.3, EN 16931 1.3.16 (its credit note, #4162)" -s "$work/xr/scenarios.xml" -r "$work/xr"
 kosit en16931-ubl-gross.xml "KoSIT 1.6.3, EN 16931 1.3.16 (a price entered gross, #4162)" -s "$work/xr/scenarios.xml" -r "$work/xr"
 kosit en16931-cii-gross.xml "KoSIT 1.6.3, EN 16931 1.3.16 (a price entered gross, #4162)" -s "$work/xr/scenarios.xml" -r "$work/xr"
+# A deposit invoice (type 386), the final invoice that takes it off, its credit note, and one of a total of zero.
+for of in deposit deposit-final deposit-credit-note deposit-credit-note-zero; do
+  kosit "en16931-ubl-$of.xml" "KoSIT 1.6.3, EN 16931 1.3.16 ($of)" -s "$work/xr/scenarios.xml" -r "$work/xr"
+  kosit "en16931-cii-$of.xml" "KoSIT 1.6.3, EN 16931 1.3.16 ($of)" -s "$work/xr/scenarios.xml" -r "$work/xr"
+done
 kosit xrechnung.xml "KoSIT 1.6.3, XRechnung 3.0.2" -s "$work/xr/scenarios.xml" -r "$work/xr"
 kosit peppol-bis.xml "KoSIT 1.6.3, Peppol BIS 3.0.21" -s "$work/bis/scenarios.xml" -r "$work/bis"
 kosit cius-ro.xml "KoSIT 1.6.3, UBL 2.1 + EN 16931 1.3.16" -s "$work/xr/cius-ro-scenarios.xml" -r "$work/xr"

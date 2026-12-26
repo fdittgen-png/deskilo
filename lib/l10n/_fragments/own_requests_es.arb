@@ -19,5 +19,8 @@
   "requestDecideYourselfHint": "Nadie más puede decidir esta solicitud. Su decisión queda registrada como tomada a solas.",
   "ruleCanDecideNow": "Pueden decidir ahora: {who}",
   "ruleOnlyYou": "Solo usted: decide lo suyo",
-  "decideTogetherNow": "A partir de ahora, {who} o usted deciden las facturas del otro."
+  "decideTogetherNow": "A partir de ahora, {who} o usted deciden las facturas del otro.",
+  "declineReasonHelp": "Quien lo pidió lo lee junto a su solicitud.",
+  "declineReasonUnknown": "Este servidor aún no puede guardar un motivo. Rechaza sin motivo.",
+  "ruleShortForDecider": "{required, plural, one{1 aprobación} other{{required} aprobaciones}}, pero cuando una de esas personas pide algo, {people, plural, =0{nadie más puede aprobar} one{solo 1 persona puede aprobar} other{solo {people} personas pueden aprobar}}"
 }

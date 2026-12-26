@@ -965,7 +965,7 @@
 <ul>
 <li><strong>Quotes</strong>: an offer becomes an invoice once the customer accepts it.</li>
 <li><strong>Orders from customers</strong>: what a customer ordered is delivered and invoiced at once or in several steps.</li>
-<li><strong>Projects</strong>: an ordered service is followed from its start to its end, with tasks and milestones.</li>
+<li><strong>Projects</strong>: an ordered service is followed from its start to its end, with tasks and milestones. The switch <strong>Members' time</strong>, under <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/features">Features</a>, comes on with it: members on the team of a project <a href="en.html#user.invoicing.project-time">record their own hours</a>.</li>
 <li><strong>Sales at a till</strong>: you sell at the counter, with receipts, cash and the closing of the day.</li>
 <li><strong>Memberships on invoices</strong>: the membership is invoiced ahead and the use beyond it at the end of the month.</li>
 <li><strong>Payment reminders</strong>: unpaid invoices are followed up by e-mail, on a schedule.</li>
@@ -2259,7 +2259,7 @@
 <tbody>
 <tr>
 <td><strong>Money</strong></td>
-<td>A payment, an expense, a service, an invoice matched to its payment, an invoice issued or cancelled, a refund, a write-off, a price agreement, a shared expense, a scheduled expense, a payment-condition change, an early departure, a usage record removed</td>
+<td>A payment, an expense, a service, an invoice matched to its payment, an invoice issued or cancelled, a refund, a write-off, a price agreement, a shared expense, a scheduled expense, a payment-condition change, an early departure, a usage record removed, the <strong>Time on a project</strong> a member recorded</td>
 <td>The amount does not count on anybody's statement.</td>
 </tr>
 <tr>
@@ -2339,6 +2339,7 @@
 <li>Nobody validates their own act. It waits for someone else, unless the owner exception is switched on or the owner is the only person able to decide. Then the owner decides, and it is recorded.</li>
 <li>Every decision is recorded: who, when, on what.</li>
 <li>A request nobody answers expires after seven days, swept the next time anyone opens Events. An act an administrator did for a member is confirmed automatically instead.</li>
+<li><strong>Time on a project</strong> waits for one yes by an owner or an administrator until you change its rule; while it waits, it counts in no total of the project. To let it count at once, open <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/workspace-settings">Workspace</a>, tap <strong>Business</strong> → <strong>Settings values</strong> and switch <strong>Members' time waits for a yes</strong> off.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="en.html#user.validation.overview">Validation rules, domain by domain</a> · <a href="en.html#user.validation.who-may">Who may validate</a> · <a href="en.html#user.validation.auto-validate-admin">Auto-validate</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/setup-people-validation-overview.en.b8fa17aa9.jpg" alt="Validation: what a rule is made of"></div><button class="zoom" type="button" aria-label="Enlarge the screenshot: Validation: what a rule is made of">⤢</button></figure><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/setup-people-validation-sheet.en.b8fa17aa9.jpg" alt="Validation: what a rule is made of"></div><button class="zoom" type="button" aria-label="Enlarge the screenshot: Validation: what a rule is made of">⤢</button></figure></div></article><article class="section no-media" id="setup.people.presets" data-roles="owner"><header><h3>Three presets to copy <a class="permalink" href="#setup.people.presets" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span></div></header><div class="body"><p>You want a rule set you can copy today and refine later. Choose one; each relies on the default scope, owner and administrators, so no extra feature is needed.</p>
@@ -2425,6 +2426,7 @@
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
+<li>Whoever asks is not counted. With an owner and one administrator, a rule that asks for two is short: when the administrator asks, only the owner is left.</li>
 <li>The editor itself says <strong>Not enough eligible validators.</strong> when a count clearly exceeds the people available. It does not catch every case.</li>
 <li>A solo owner decides their own request where the rule asks for one person: it offers <strong>Decide it yourself</strong>. A rule that asks for two stays as written and waits: add an administrator, or lower its number.</li>
 <li>Pausing or removing an administrator can leave a rule short. Recount after every change of team.</li>

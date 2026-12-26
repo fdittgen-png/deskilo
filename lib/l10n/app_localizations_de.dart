@@ -13667,6 +13667,15 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Tag der Rückzahlung darf nicht in der Zukunft liegen.';
 
   @override
+  String creditRefusedDepositDeducted(String number) {
+    return 'Die Rechnung $number zieht diese Anzahlung ab. Schreiben Sie zuerst die Rechnung $number gut, dann diese.';
+  }
+
+  @override
+  String get creditRefusedDepositLine =>
+      'Diese Rechnung zieht eine Anzahlung ab. Schreiben Sie alles, was zurückkam, in einer Gutschrift gut, zusammen mit der Zeile, die die Anzahlung abzieht. Hat eine frühere Gutschrift die Rechnung schon aufgebraucht, stornieren Sie diese zuerst und stellen Sie sie mit dieser Zeile neu aus.';
+
+  @override
   String get creditRefusedGoods => 'Wählen Sie, wohin die Ware geht.';
 
   @override
@@ -14652,6 +14661,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get decisionSurfaceEmptyDetail => 'Alles ist erledigt.';
 
   @override
+  String get declineReasonHelp => 'Wer gefragt hat, liest es bei der Anfrage.';
+
+  @override
+  String get declineReasonUnknown =>
+      'Dieser Server kann noch keinen Grund festhalten. Lehnen Sie ohne Grund ab.';
+
+  @override
   String get decorCouch => 'Sofa';
 
   @override
@@ -15241,6 +15257,34 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deploymentToProd => 'In die PROD ausrollen…';
+
+  @override
+  String depositHoldAwaiting(String number) {
+    return 'Eine Zahlung der Anzahlungsrechnung $number wartet auf Freigabe. Der Rest kann abgerechnet werden, sobald sie freigegeben ist.';
+  }
+
+  @override
+  String get depositHoldCancel => 'Anzahlungsrechnung stornieren';
+
+  @override
+  String depositHoldCheckAgain(String number) {
+    return 'Die Anzahlungsrechnung $number muss bezahlt sein, bevor der Rest abgerechnet wird. Prüfen Sie die Rechnung noch einmal, um zu sehen, ob sie es ist.';
+  }
+
+  @override
+  String depositHoldExceeds(String number) {
+    return 'Die Anzahlungsrechnung $number zieht mehr ab, als abzurechnen ist: Der Rest läge unter null. Stornieren Sie die Anzahlungsrechnung mit einer Gutschrift und rechnen Sie dann das Ganze ab.';
+  }
+
+  @override
+  String depositHoldPartly(String number, String amount) {
+    return 'Die Anzahlungsrechnung $number ist erst zum Teil bezahlt: $amount sind noch fällig. Der Rest kann abgerechnet werden, sobald sie ganz bezahlt oder mit einer Gutschrift storniert ist.';
+  }
+
+  @override
+  String depositHoldUnpaid(String number, String amount) {
+    return 'Die Anzahlungsrechnung $number ist noch nicht bezahlt: $amount sind fällig. Der Rest kann abgerechnet werden, sobald sie bezahlt oder mit einer Gutschrift storniert ist.';
+  }
 
   @override
   String get deskCustomerBookingCancelled => 'Storniert';
@@ -19128,6 +19172,17 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String eventProjectTimeLine(
+    String person,
+    String time,
+    String project,
+    String day,
+    String words,
+  ) {
+    return '$person hat $time an $project gearbeitet ($day): $words';
+  }
+
+  @override
   String eventPurchaseHoldEnded(String credit, String bill) {
     return 'Die Gutschrift $credit hat die Zurückhaltung der Rechnung $bill beendet.';
   }
@@ -19506,6 +19561,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eventTypePrivacyIncident => 'Datenschutzvorfall';
+
+  @override
+  String get eventTypeProjectTime => 'Zeit auf einem Projekt';
 
   @override
   String get eventTypePurchaseHoldEnded =>
@@ -21832,6 +21890,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureProjectScheduleTitle => 'Projektzeitplan';
+
+  @override
+  String get featureProjectTimeDesc =>
+      'Mitglieder im Team eines Projekts erfassen ihre eigenen Stunden. Die Stunden zählen für das Projekt, sobald jemand Berechtigtes sie annimmt. Ein Mitglied sieht nie einen Preis oder einen Kunden.';
+
+  @override
+  String get featureProjectTimeTitle => 'Zeit der Mitglieder';
 
   @override
   String get featurePromotionsDesc =>
@@ -28858,6 +28923,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get invoicePdfCreditNote => 'Gutschrift';
 
   @override
+  String get invoicePdfDeposit => 'Anzahlungsrechnung';
+
+  @override
+  String invoicePdfDepositNumber(String number) {
+    return 'Anzahlungsrechnung $number';
+  }
+
+  @override
   String get invoicePdfDescription => 'Beschreibung';
 
   @override
@@ -29282,8 +29355,18 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String invoiceVoidCreditKept(String number) {
+    return '$number rechnet mit dieser Gutschrift, daher kann sie nicht als fehlerhaft markiert werden.';
+  }
+
+  @override
   String get invoiceVoidCredited =>
       'Diese Rechnung hat eine Gutschrift: Ihre Gutschriften korrigieren sie, daher kann sie nicht zusätzlich als fehlerhaft markiert werden.';
+
+  @override
+  String invoiceVoidDepositDeducted(String number) {
+    return 'Die Rechnung $number zieht diese Anzahlung ab, daher kann diese nicht als fehlerhaft markiert werden. Schreiben Sie zuerst die Rechnung $number gut.';
+  }
 
   @override
   String get invoiceVoided => 'Rechnung als fehlerhaft markiert.';
@@ -36165,6 +36248,73 @@ class AppLocalizationsDe extends AppLocalizations {
   String get memberTermsTitle => 'Geplante Änderungen';
 
   @override
+  String get memberTimeAllClosed =>
+      'Alle Ihre Projekte sind abgeschlossen. Sie nehmen keine Zeit mehr auf.';
+
+  @override
+  String get memberTimeClosed =>
+      'Dieses Projekt ist abgeschlossen und nimmt keine Zeit mehr auf';
+
+  @override
+  String get memberTimeCorrect => 'Berichtigen und erneut senden';
+
+  @override
+  String get memberTimeDecided =>
+      'Über diese Zeit wurde inzwischen entschieden. Die Seite zeigt den neuen Stand.';
+
+  @override
+  String get memberTimeInFuture => 'Dieser Tag kommt erst noch';
+
+  @override
+  String get memberTimeMine => 'Meine Zeit';
+
+  @override
+  String get memberTimeNoProject => 'Noch kein Projekt nennt Sie';
+
+  @override
+  String get memberTimeNoProjectHow =>
+      'Bitten Sie die Person, die das Projekt betreut, Sie ins Team aufzunehmen. Dann können Sie hier Ihre Zeit erfassen.';
+
+  @override
+  String get memberTimeNoRate =>
+      'Sie können auf diesem Projekt noch keine Zeit erfassen. Wer das Projekt betreut, muss zuerst Ihren Satz eintragen.';
+
+  @override
+  String get memberTimeNoneHow =>
+      'Erfassen Sie die Zeit, die Sie an einem Projekt gearbeitet haben. Hier sehen Sie dann, ob sie angenommen wurde.';
+
+  @override
+  String get memberTimeNotSaved =>
+      'Es wurde nichts geändert. Bitte versuchen Sie es erneut.';
+
+  @override
+  String get memberTimeNotTheirs =>
+      'Sie können auf diesem Projekt keine Zeit mehr erfassen. Fragen Sie die Person, die es betreut.';
+
+  @override
+  String get memberTimeRecord => 'Zeit erfassen';
+
+  @override
+  String get memberTimeReturned =>
+      'Zählt noch nicht: berichtigen oder entfernen';
+
+  @override
+  String get memberTimeStateUnknown => 'Den Stand zeigt das Projekt';
+
+  @override
+  String get memberTimeTasks => 'Meine Aufgaben';
+
+  @override
+  String get memberTimeTooLarge => 'Höchstens 24 Stunden in einem Eintrag';
+
+  @override
+  String get memberTimeWaits =>
+      'Diese Zeit wartet auf eine Entscheidung. Nehmen Sie sie zurück, bevor Sie sie ändern.';
+
+  @override
+  String get memberTimeWork => 'Was haben Sie getan?';
+
+  @override
   String get memberUnmakeKiosk => 'Kiosk zu Mitglied zurücksetzen';
 
   @override
@@ -40868,6 +41018,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die an ein Mitglied für eine genehmigte Forderung gezahlte Summe erfassen und stornieren.';
 
   @override
+  String get permAllowsRecordProjectTime =>
+      'Die eigenen Stunden auf den Projekten erfassen, in deren Team die Person steht, und sehen, ob sie angenommen wurden. Preise, Kunden und die Zeit anderer erscheinen nicht.';
+
+  @override
   String get permAllowsReserveRooms =>
       'Einen Raum für sich selbst als Behandler reservieren und die eigene Reservierung stornieren, nach den Regeln des Betriebs. Reservierungen anderer können weder angelegt noch storniert werden.';
 
@@ -41063,6 +41217,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get permRecordOutgoingPayments => 'Zahlungen an Mitglieder erfassen';
+
+  @override
+  String get permRecordProjectTime => 'Eigene Zeit auf Projekten erfassen';
 
   @override
   String get permReserveRooms => 'Räume reservieren';
@@ -42990,6 +43147,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get profilesTitle => 'Profile';
 
   @override
+  String projectOpenTime(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Zeiten von Mitgliedern warten noch auf eine Entscheidung.',
+      one: '1 Zeit eines Mitglieds wartet noch auf eine Entscheidung.',
+    );
+    return '$_temp0 Entscheiden Sie zuerst darüber, dann schließen Sie das Projekt ab.';
+  }
+
+  @override
   String get projectScheduleChangeTask => 'Aufgabe ändern';
 
   @override
@@ -43044,6 +43212,37 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectScheduleTitle => 'Zeitplan';
+
+  @override
+  String get projectTeamNoRate => 'Kein Satz';
+
+  @override
+  String get projectTeamNoRateYet =>
+      'Kein Satz: Dieses Mitglied kann noch keine Zeit erfassen';
+
+  @override
+  String projectTeamRate(String rate) {
+    return '$rate pro Stunde';
+  }
+
+  @override
+  String get projectTeamRateHelp =>
+      'Er gilt für Zeit, die ab jetzt erfasst wird. Bereits erfasste Zeit behält ihren Satz.';
+
+  @override
+  String projectTeamRateOf(String name) {
+    return 'Satz von $name';
+  }
+
+  @override
+  String get projectTeamRateSet => 'Satz festlegen';
+
+  @override
+  String get projectTimeReturned => 'Zurück beim Mitglied';
+
+  @override
+  String get projectWaitingHelp =>
+      'Diese Zeit zählt in keiner Summe, bis sie angenommen ist.';
 
   @override
   String projectsAddKind(String kind) {
@@ -45529,6 +45728,87 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String quoteDecisionNote(String note) {
     return 'Notiz: $note';
+  }
+
+  @override
+  String get quoteDepositAmount => 'Betrag inkl. MwSt.';
+
+  @override
+  String quoteDepositAmountBelow(String amount) {
+    return 'Eine Anzahlung liegt über null und unter dem Gesamtbetrag von $amount.';
+  }
+
+  @override
+  String get quoteDepositAmountRefused =>
+      'Geben Sie einen Betrag über null und unter dem Gesamtbetrag ein.';
+
+  @override
+  String get quoteDepositAsk => 'Anzahlung verlangen';
+
+  @override
+  String quoteDepositAsked(String amount) {
+    return 'Sie verlangen $amount';
+  }
+
+  @override
+  String get quoteDepositAwaiting => 'Eine Zahlung wartet auf Freigabe.';
+
+  @override
+  String get quoteDepositByAmount => 'Ein Betrag';
+
+  @override
+  String get quoteDepositByShare => 'Ein Anteil';
+
+  @override
+  String quoteDepositCredited(String amount) {
+    return 'Davon wurden $amount gutgeschrieben.';
+  }
+
+  @override
+  String get quoteDepositDiffers =>
+      'Die MwSt.-Sätze haben sich seit der Annahme des Angebots geändert, daher wird diese Anzahlung anders aufgeteilt. Prüfen Sie sie, bevor Sie sie ausstellen.';
+
+  @override
+  String get quoteDepositIntro =>
+      'Die Anzahlung erhält eine eigene Rechnung mit ihrer MwSt. Sobald sie bezahlt ist, zieht die Schlussrechnung sie ab. Nichts wird ausgestellt, bevor Sie bestätigen.';
+
+  @override
+  String get quoteDepositInvoiceRest => 'Den Rest berechnen';
+
+  @override
+  String get quoteDepositPaid => 'Bezahlt.';
+
+  @override
+  String quoteDepositPaidOn(String date) {
+    return 'Bezahlt am $date.';
+  }
+
+  @override
+  String quoteDepositPartly(String amount) {
+    return 'Teilweise bezahlt: $amount sind noch offen.';
+  }
+
+  @override
+  String get quoteDepositShare => 'Anteil am Gesamtbetrag';
+
+  @override
+  String quoteDepositShareOf(String amount, String percent) {
+    return '$amount ($percent)';
+  }
+
+  @override
+  String get quoteDepositShareRefused =>
+      'Geben Sie einen Anteil über 0 und unter 100 mit höchstens zwei Nachkommastellen ein.';
+
+  @override
+  String get quoteDepositTitle => 'Anzahlung';
+
+  @override
+  String get quoteDepositUnpaid => 'Noch nicht bezahlt.';
+
+  @override
+  String quoteDepositUnpaidDue(String date) {
+    return 'Noch nicht bezahlt. Fällig am $date.';
   }
 
   @override
@@ -49480,6 +49760,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Hinweis der Erklärung: vor der Abgabe prüfen';
 
   @override
+  String get reportFieldMeaningDepositInvoice =>
+      'Wahr auf einer Anzahlungsrechnung';
+
+  @override
   String get reportFieldMeaningDueDate => 'Das Fälligkeitsdatum';
 
   @override
@@ -51331,6 +51615,24 @@ class AppLocalizationsDe extends AppLocalizations {
   String get ruleOnlyYou => 'Nur Sie: Sie entscheiden über Ihr Eigenes';
 
   @override
+  String ruleShortForDecider(int required, int people) {
+    String _temp0 = intl.Intl.pluralLogic(
+      required,
+      locale: localeName,
+      other: '$required Freigaben',
+      one: '1 Freigabe',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      people,
+      locale: localeName,
+      other: 'können nur $people Personen freigeben',
+      one: 'kann nur 1 Person freigeben',
+      zero: 'kann niemand sonst freigeben',
+    );
+    return '$_temp0, aber wenn eine dieser Personen selbst fragt, $_temp1';
+  }
+
+  @override
   String get saftContactIntro =>
       'Die Datei der Behörde nennt eine Ansprechperson, die luxemburgische auch eine Telefonnummer. Sie wird nur in diese Datei geschrieben.';
 
@@ -52109,7 +52411,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomerQuotes =>
-      'kostenvoranschlag, offerte, preisangebot';
+      'kostenvoranschlag, offerte, preisangebot, anzahlung, vorauszahlung';
 
   @override
   String get searchWordsFunctionDataTakeOn =>
@@ -52170,6 +52472,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get searchWordsFunctionProjectSchedule =>
       'gantt, balkenplan, termine, abgabe';
+
+  @override
+  String get searchWordsFunctionProjectTime =>
+      'Stundenzettel, Stunden, Arbeitszeit, Zeiterfassung';
 
   @override
   String get searchWordsFunctionPromotions =>
@@ -52237,6 +52543,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get searchWordsFunctionWorkspaceBranding => 'logo, aussehen, design';
 
   @override
+  String get searchWordsMemberTime =>
+      'Stundenzettel, Arbeitsstunden, Stunden erfassen, meine Stunden';
+
+  @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>
       'früher kommen, zu früh, ankommen';
 
@@ -52295,6 +52605,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get searchWordsSettingMenuStaffFirstActivity =>
       'startseite, hauptseite, erste seite';
+
+  @override
+  String get searchWordsSettingProjectMemberTimeReview =>
+      'Stundenzettel, Stunden freigeben, Stunden prüfen';
 
   @override
   String get searchWordsSettingPurchaseItemCostMethod =>
@@ -56734,6 +57048,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'true: Ein Mitglied kann seine Daten in der App selbst exportieren und löschen. false: Es stellt eine Betroffenenanfrage, die der oder die Verantwortliche für personenbezogene Daten bearbeitet. Inhaber:innen und diese Rolle werden nie blockiert, und eine Anfrage kann immer gestellt werden.';
 
   @override
+  String get settingHintProjectMemberTimeReview =>
+      'Eingeschaltet zählt die Zeit, die ein Mitglied auf einem Projekt erfasst, erst, wenn jemand Berechtigtes sie annimmt. Ausgeschaltet zählt sie sofort.';
+
+  @override
   String get settingHintPurchaseItemCostMethod =>
       'Der Durchschnitt: jeder genehmigte Einkauf des Artikels bis zum Ende des Zeitraums, nach Stückzahl gewichtet. Der letzte Einkauf: der jüngste bis dahin. Es ändert keinen Beleg, nur die Margen.';
 
@@ -57535,6 +57853,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelPrivacyMemberSelfService =>
       'Mitglieder exportieren und löschen ihre Daten selbst';
+
+  @override
+  String get settingLabelProjectMemberTimeReview =>
+      'Zeit der Mitglieder wartet auf ein Ja';
 
   @override
   String get settingLabelPurchaseItemCostMethod =>
@@ -61340,6 +61662,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get standaloneFactCurrency => 'die Währung des Betriebs';
+
+  @override
+  String get standaloneFactDepositExceeds =>
+      'die Anzahlung ist höher als das, was abzurechnen ist';
+
+  @override
+  String get standaloneFactDepositUnpaid =>
+      'die Anzahlungsrechnung ist nicht ganz bezahlt';
 
   @override
   String get standaloneFactDueDate => 'das Fälligkeitsdatum';

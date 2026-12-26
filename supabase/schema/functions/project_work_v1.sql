@@ -26,6 +26,13 @@ declare
  content text := md5(data::text);
  asked uuid := case op when 'convert' then md5(op||':'||key_id||':'||content)::uuid else md5(op||':'||key_id)::uuid end;
 begin
+ -- a member's own time has rules of its own; whoever may invoice goes on below, also when they are on the team, unless they record time
+ -- without a word of its price, as the page of a member does: that is their own time like everybody's
+ if op in ('mine','submit','withdraw') or (op in ('add','remove') and not public.has_permission(w,'issueInvoices'))
+  or (op='add' and data->>'kind'='Time' and not data ?| array['sell','worker','supplier']
+   and public.has_permission(w,'recordProjectTime') and public.feature_effective(w,'projectTime')) then
+  return public.project_member_time(w,op,data);
+ end if;
  me:=public.issuing_member(w);
  if not public.feature_effective(w,'standaloneInvoicing') then perform public.refuse('DKN01', '{"reason": "feature"}'::jsonb, 'invoicing is off'); end if;
  if op not in ('list','draft','overview') then perform public.command_actor(w,'issueInvoices','standaloneInvoicing'); end if;
@@ -38,9 +45,11 @@ begin
       else to_jsonb(a)-'cost_budget' end order by starts desc),'[]') from public.freelance_projects a where workspace_id=w),
    -- an entry whose line was taken out of its draft names no draft: an app that knows no state offers it again too
    'entries',(select coalesce(jsonb_agg((case when buys then to_jsonb(b)
-      else to_jsonb(b)-'bill'-'cost'-'cost_net'-'supplier' end)-'invoice_line'||case when s.state is null then '{}'
+      else to_jsonb(b)-'bill'-'cost'-'cost_net'-'supplier' end)-'invoice_line'-'review'-'event'||case when s.state is null then '{}'
        when s.state in ('ready','not_billable') then jsonb_build_object('state',s.state,'invoice',null) else jsonb_build_object('state',s.state) end order by day desc,at_time),'[]')
-     from public.project_entries b left join public.project_entry_state(w) s on s.entry=b.id where workspace_id=w and (b.supplier is null or buys)));
+     from public.project_entries b left join public.project_entry_state(w) s on s.entry=b.id where workspace_id=w and (b.supplier is null or buys)
+      -- an app that does not ask for them would add these hours up as posted ones
+      and (b.review is null or (data->>'states')::boolean)));
  elsif op='overview' then
   return public.project_overview(w,(data->>'project')::uuid);
  elsif op='documents' then -- not for an assistant, who reads none of these documents elsewhere: command_actor refused them above
@@ -88,7 +97,7 @@ begin
  end if;
  select * into strict p from public.freelance_projects where workspace_id=w and id=(data->>'project')::uuid for update;
  -- a request that was answered before the project was closed gets its answer again
- if p.closed_on is not null and (op in ('add','convert','invoice','bill') or op='set_billable' and (data->>'billable')::boolean)
+ if p.closed_on is not null and (op in ('add','convert','rate','invoice','bill') or op='set_billable' and (data->>'billable')::boolean)
    and not exists(select from public.command_request r where r.workspace_id=w and r.request_id=coalesce(asked,(data->>'request_id')::uuid)) then
   perform public.refuse('DKG11', '{"field": "project", "reason": "closed"}'::jsonb, 'the project is closed');
  end if;
@@ -97,9 +106,10 @@ begin
   if op='close_project' then
    last_day:=coalesce((data->>'day')::date,public.workspace_today(w));
    if last_day>public.workspace_today(w) then perform public.refuse('DKG11', '{"field": "day", "reason": "in_future"}'::jsonb, 'the day is still to come'); end if;
-   perform public.refuse('DKG11', jsonb_build_object('field','project','reason','open_work','ready',o.ready,'in_review',o.in_review), 'work is still to be invoiced')
-    from (select count(*) filter (where s.state='ready') ready,count(*) filter (where s.state='in_review') in_review from public.project_entry_state(w,p.id) s) o
-    where o.ready+o.in_review>0;
+   perform public.refuse('DKG11', jsonb_build_object('field','project','reason','open_work','ready',o.ready,'in_review',o.in_review,'awaiting',o.awaiting), 'work is still to be invoiced')
+    from (select count(*) filter (where s.state='ready') ready,count(*) filter (where s.state='in_review') in_review,
+      count(*) filter (where s.state='awaiting') awaiting from public.project_entry_state(w,p.id) s) o
+    where o.ready+o.in_review+o.awaiting>0;
   end if;
   update public.freelance_projects set closed_on=last_day where id=p.id; -- not a new revision: it is no change of what the form shows
   return '{}';
@@ -159,7 +169,20 @@ begin
   update public.project_entries set done_on=last_day where id=e.id;
   return '{}';
  end if;
- if op in ('remove','set_billable') then state:=(select s.state from public.project_entry_state(w,p.id) s where s.entry=e.id); end if;
+ if op='rate' then
+  -- what an hour of this member is invoiced at from now on: what they recorded before keeps the price it was recorded with
+  if e.kind<>'Partner' or e.worker is null then perform public.refuse('DKG11', '{"field": "id", "reason": "not_a_member"}'::jsonb, 'not a member of the team'); end if;
+  if not data ? 'sell' then perform public.refuse('DKG11', '{"field": "sell", "reason": "missing"}'::jsonb, 'a rate, or none, is required'); end if;
+  perform public.project_fields_check(w,'add',jsonb_build_object('kind','Partner','label','rate','day',e.day,'minutes',1,'worker',e.worker,'sell',data->'sell'));
+  if e.sell is not distinct from (data->>'sell')::numeric then return '{"replayed": true}'; end if;
+  update public.project_entries set sell=(data->>'sell')::numeric where id=e.id;
+  return '{}';
+ end if;
+ if op in ('remove','set_billable','bill') then state:=(select s.state from public.project_entry_state(w,p.id) s where s.entry=e.id); end if;
+ -- time that nobody accepted is not work of the project yet; the member's returned time may only be taken out
+ if state='awaiting' or (state='returned' and op<>'remove') then
+  perform public.refuse('DKG11', jsonb_build_object('field','id','reason','not_ready','state',state), 'the time was not accepted');
+ end if;
  if op='set_billable' then
   if state is null then perform public.refuse('DKG11', '{"field": "id", "reason": "not_billable_kind"}'::jsonb, 'only time and sales are invoiced'); end if;
   if data->>'billable' is null then perform public.refuse('DKG11', '{"field": "billable", "reason": "missing"}'::jsonb, 'billable or not is required'); end if;
@@ -168,7 +191,7 @@ begin
   update public.project_entries set billable=not e.billable where id=e.id;
   return '{}';
  end if;
- if op='remove' and e.bill is null and coalesce(state,'ready') in ('ready','not_billable') then
+ if op='remove' and e.bill is null and coalesce(state,'ready') in ('ready','not_billable','returned') then
   delete from public.project_entries where id=e.id;
   return '{}';
  end if;

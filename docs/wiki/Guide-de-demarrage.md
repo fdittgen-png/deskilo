@@ -755,7 +755,7 @@ Un niveau est une étape dans un processus ; un ajout est une capacité que vous
 
 - **Devis** : une offre devient une facture une fois acceptée par le client.
 - **Commandes clients** : ce qu'un client a commandé est livré et facturé en une ou plusieurs fois.
-- **Projets** : une prestation commandée est suivie du début à la fin, avec des tâches et des jalons.
+- **Projets** : une prestation commandée est suivie du début à la fin, avec des tâches et des jalons. L'interrupteur **Temps des membres**, sous [Fonctionnalités](https://fdittgen-png.github.io/deskilo/#/features), s'active en même temps : les membres de l'équipe d'un projet [saisissent eux-mêmes leurs heures](Guide-utilisateur#saisir-votre-temps-sur-un-projet).
 - **Vente en caisse** : vous vendez au comptoir, avec tickets, espèces et clôture de la journée.
 - **Abonnements sur facture** : l'abonnement est facturé d'avance, et l'usage au-delà en fin de mois.
 - **Relances de paiement** : les factures impayées sont relancées par e-mail, selon un calendrier.
@@ -1358,7 +1358,7 @@ Vous voulez choisir, acte par acte, si une seconde personne doit donner son acco
 
 | Groupe | Domaines, en mots simples | Pendant l’attente |
 |---|---|---|
-| **Argent** | Un paiement, une dépense, un service, une facture rapprochée de son paiement, une facture émise ou annulée, un remboursement, une passation en perte, un accord de prix, une dépense partagée, une dépense programmée, un changement de conditions de paiement, un départ anticipé, un relevé d’usage supprimé | Le montant ne compte sur le relevé de personne. |
+| **Argent** | Un paiement, une dépense, un service, une facture rapprochée de son paiement, une facture émise ou annulée, un remboursement, une passation en perte, un accord de prix, une dépense partagée, une dépense programmée, un changement de conditions de paiement, un départ anticipé, un relevé d’usage supprimé, le **Temps sur un projet** saisi par un membre | Le montant ne compte sur le relevé de personne. |
 | **Réservations** | Les **Demi-journées supplémentaires** qu’un membre demande, les **Réservations d'espaces entiers**, une réservation faite pour un membre par un administrateur, une **Suppression de réservation**, un **Pointage tardif à un cours** après la clôture des présences, un **Remplaçant pour une séance** demandé par un intervenant | La place reste telle qu’elle était. |
 | **Personnes et rôles** | **Nouveau membre**, un changement de rôle, un changement de statut, un changement d’abonnement, un changement de la matrice des permissions | La personne garde l’accès qu’elle a actuellement. |
 
@@ -1390,6 +1390,7 @@ Chaque domaine démarre sur **Hérite de la règle par défaut** : une validatio
 - Personne ne valide son propre acte. Il attend quelqu’un d’autre, sauf si l’exception du propriétaire est activée ou si le propriétaire est la seule personne à pouvoir décider. Il décide alors, et c’est enregistré.
 - Chaque décision est enregistrée : qui, quand, sur quoi.
 - Une demande à laquelle personne ne répond expire au bout de sept jours, constatés la prochaine fois que quelqu’un ouvre Événements. Un acte qu’un administrateur a fait pour un membre est en revanche confirmé automatiquement.
+- Le **Temps sur un projet** attend l’accord d’un propriétaire ou d’un administrateur tant que vous ne changez pas sa règle ; pendant ce temps, il ne compte dans aucun total du projet. Pour qu’il compte aussitôt, ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), touchez **Activité** → **Valeurs des réglages** et désactivez **Le temps des membres attend un accord**.
 
 **Voir aussi :** [Règles de validation, domaine par domaine](Guide-utilisateur#règles-de-validation-domaine-par-domaine) · [Qui peut valider](Guide-utilisateur#qui-peut-valider) · [Validation automatique](Guide-utilisateur#valider-automatiquement-la-demande-dun-administrateur)
 
@@ -1449,6 +1450,7 @@ Vous voulez être sûr que chaque demande pour laquelle vous créez une règle p
 
 **Bon à savoir**
 
+- La personne qui demande n’est pas comptée. Avec un propriétaire et un administrateur, une règle qui en demande deux est à court : quand l’administrateur demande, il ne reste que le propriétaire.
 - L’éditeur lui-même dit **Pas assez de validateurs éligibles.** quand un nombre dépasse nettement les personnes disponibles. Il ne détecte pas tous les cas.
 - Un propriétaire seul décide de sa propre demande lorsque la règle demande une seule personne : elle propose **Décider vous-même**. Une règle qui en demande deux reste telle quelle et attend : ajoutez un administrateur, ou réduisez son nombre.
 - Mettre en pause ou retirer un administrateur peut laisser une règle à court de validateurs. Recomptez après chaque changement d’équipe.

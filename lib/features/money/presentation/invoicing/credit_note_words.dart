@@ -4,11 +4,13 @@
 // reader's language, and each refusal of issuing it or paying it back.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
+import '../../../../core/codes/dk_code.dart';
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/failure/problem_report.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/credit_note_check.dart';
 import '../../domain/credit_note_refusal.dart';
+import '../../domain/deposit_refusal.dart';
 
 /// [reason] as chosen from the list.
 String creditNoteReasonName(AppLocalizations l10n, CreditNoteReason reason) =>
@@ -58,8 +60,19 @@ String creditNoteRefusalText(AppLocalizations l10n, Refusal refusal) =>
       CreditNoteRefusal.closedPeriod => l10n.creditRefusedClosed,
       CreditNoteRefusal.nothingToRefund => l10n.refusalNothingToRefund,
       CreditNoteRefusal.noRight => l10n.refusalPermission,
+      CreditNoteRefusal.depositLine => l10n.creditRefusedDepositLine,
+      CreditNoteRefusal.depositDeducted => l10n.creditRefusedDepositDeducted(depositDeductedBy(refusal) ?? ''),
       CreditNoteRefusal.other => causeUnknown(
         l10n,
         l10n.invoiceCreditNoteRefusedOther,
       ),
     };
+
+/// Why [invoice] may not be marked erroneous: its credit notes correct it, or another document reckons with it. Null for
+/// any other [refusal], which keeps its general sentence.
+String? invoiceVoidRefusalText(AppLocalizations l10n, Refusal refusal, Invoice invoice) {
+  if (depositDeductedBy(refusal) case final number? when refusal.code == DkCode.dki04) {
+    return invoice.isCreditNote ? l10n.invoiceVoidCreditKept(number) : l10n.invoiceVoidDepositDeducted(number);
+  }
+  return refusal.code == DkCode.dki04 && (refusal.details ?? '').contains('credited') ? l10n.invoiceVoidCredited : null;
+}

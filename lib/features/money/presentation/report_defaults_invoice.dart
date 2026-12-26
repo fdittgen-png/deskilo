@@ -9,7 +9,7 @@ import 'report_preset_style.dart';
 /// The invoice (and proforma, and credit note) bands in [style].
 ReportBands invoicePresetBands(AppLocalizations l10n, ReportPresetStyle style) {
   final title =
-      '{% if credit_note %}${l10n.invoicePdfCreditNote}{% elsif proforma %}${l10n.invoicePdfProforma}{% else %}${l10n.invoicePdfTitle}{% endif %}';
+      '{% if credit_note %}${l10n.invoicePdfCreditNote}{% elsif proforma %}${l10n.invoicePdfProforma}{% elsif deposit_invoice %}${l10n.invoicePdfDeposit}{% else %}${l10n.invoicePdfTitle}{% endif %}';
   // Row 1 of the facture layout (#482): brand left, document title +
   // reference/date block right.
   final brandRow =

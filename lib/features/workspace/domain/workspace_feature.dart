@@ -477,6 +477,9 @@ enum WorkspaceFeature {
   dataTakeOn,
   deliveryCharges,
   customerItemCodes,
+
+  /// A member on a project's team records their own time, and somebody entitled accepts it.
+  projectTime,
   interWorkspaceOrders;
 
   /// The key of this feature inside `workspaces.feature_flags`.

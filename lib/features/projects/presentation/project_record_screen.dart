@@ -416,7 +416,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
     final people = watchProjectPeople(ref, l10n, book, project);
     final shown = ProjectShown(
       project: project,
-      entries: book.entriesOf(project.id),
+      entries: book.entriesOf(project.id), waiting: book.waitingOf(project.id),
       contacts: contacts,
       today: projectDay(projectToday(ref.watch(businessCalendarProvider), ref.watch(clockProvider).now())),
       people: people,

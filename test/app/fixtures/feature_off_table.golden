@@ -130,6 +130,7 @@ moneyTab:
   page closes: /till/layout/:tillId -> /workspace-overview
   page closes: /till/reasons -> /workspace-overview
   page closes: /till/receipts -> /workspace-overview
+  page closes: /time -> /workspace-overview
   page closes: /vat -> /workspace-overview
   page closes: /vat-declarations -> /workspace-overview
   page closes: /vat-declarations/:id -> /workspace-overview
@@ -137,6 +138,7 @@ moneyTab:
   menu goes: drawer-till
   menu goes: drawer-nav-classes
   menu goes: drawer-tab-3
+  menu goes: drawer-time
   menu goes: drawer-reports-finance
   menu goes: drawer-reports-templates
   menu goes: drawer-session-roster
@@ -227,6 +229,7 @@ moneyTab:
   search goes: page:drawer-till
   search goes: page:drawer-nav-classes
   search goes: page:drawer-tab-3
+  search goes: page:drawer-time
   search goes: page:drawer-reports-finance
   search goes: page:drawer-reports-templates
   search goes: page:drawer-session-roster
@@ -288,6 +291,7 @@ moneyTab:
   search goes: action:new-supplier
   search goes: action:new-item
   search goes: action:new-project
+  search goes: action:member-time
   search goes: the records of invoices
   search goes: the records of customers
   search goes: the records of suppliers
@@ -496,10 +500,12 @@ invoicing:
   page closes: /till/layout/:tillId -> /money
   page closes: /till/reasons -> /money
   page closes: /till/receipts -> /money
+  page closes: /time -> /workspace-overview
   page closes: /vat -> /money
   page closes: /vat-declarations -> /money
   page closes: /vat-declarations/:id -> /money
   menu goes: drawer-till
+  menu goes: drawer-time
   menu goes: drawer-reports-finance
   menu goes: drawer-reports-templates
   menu goes: drawer-quotes
@@ -536,6 +542,7 @@ invoicing:
   settings goes: master-data-bankAccounts
   settings goes: master-data-chartOfAccounts
   search goes: page:drawer-till
+  search goes: page:drawer-time
   search goes: page:drawer-reports-finance
   search goes: page:drawer-reports-templates
   search goes: page:drawer-quotes
@@ -559,6 +566,7 @@ invoicing:
   search goes: action:new-order
   search goes: action:new-customer
   search goes: action:new-project
+  search goes: action:member-time
   search goes: the records of invoices
   search goes: the records of customers
   search goes: the records of quote
@@ -1058,7 +1066,9 @@ standaloneInvoicing:
   page closes: /till/layout/:tillId -> /money
   page closes: /till/reasons -> /money
   page closes: /till/receipts -> /money
+  page closes: /time -> /workspace-overview
   menu goes: drawer-till
+  menu goes: drawer-time
   menu goes: drawer-quotes
   menu goes: drawer-projects
   menu goes: drawer-till-drawer
@@ -1067,11 +1077,13 @@ standaloneInvoicing:
   settings goes: master-data-tillCategories
   settings goes: master-data-devices
   search goes: page:drawer-till
+  search goes: page:drawer-time
   search goes: page:drawer-quotes
   search goes: page:drawer-projects
   search goes: page:drawer-till-drawer
   search goes: action:new-quote
   search goes: action:new-project
+  search goes: action:member-time
   search goes: the records of quote
   search goes: the records of project
 billingCustomers:
@@ -1356,5 +1368,10 @@ deliveryCharges:
   search goes: page:deliveryCharges
 customerItemCodes:
   (nothing seen)
+projectTime:
+  page closes: /time -> /workspace-overview
+  menu goes: drawer-time
+  search goes: page:drawer-time
+  search goes: action:member-time
 interWorkspaceOrders:
   (nothing seen)

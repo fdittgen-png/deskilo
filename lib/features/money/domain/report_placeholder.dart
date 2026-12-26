@@ -181,7 +181,9 @@ enum ReportPlaceholder {
   invoicedSeparately('invoiced_separately', ReportFieldGroup.loops, fill: ReportPlaceholderFill.list),
   balanceState('balance_state', ReportFieldGroup.money),
   balanceAmount('balance_amount', ReportFieldGroup.money),
-  balanceNote('balance_note', ReportFieldGroup.money);
+  balanceNote('balance_note', ReportFieldGroup.money),
+  // yes on an invoice that asks for a deposit, for a design of the business's own
+  depositInvoice('deposit_invoice', ReportFieldGroup.document, fill: ReportPlaceholderFill.flag);
 
   const ReportPlaceholder(this.key, this.group, {this.fill = ReportPlaceholderFill.text, this.till = false});
 

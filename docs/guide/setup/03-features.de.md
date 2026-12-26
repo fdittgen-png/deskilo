@@ -217,7 +217,7 @@ Eine Stufe ist ein Schritt innerhalb eines Prozesses; eine Ergänzung ist eine F
 
 - **Angebote**: Ein Angebot wird zur Rechnung, sobald der Kunde es annimmt.
 - **Kundenaufträge**: Was ein Kunde bestellt hat, wird auf einmal oder in mehreren Schritten geliefert und berechnet.
-- **Projekte**: Eine beauftragte Leistung wird vom Anfang bis zum Ende verfolgt, mit Aufgaben und Meilensteinen.
+- **Projekte**: Eine beauftragte Leistung wird vom Anfang bis zum Ende verfolgt, mit Aufgaben und Meilensteinen. Der Schalter **Zeit der Mitglieder** unter [Funktionen](app:/features) geht mit an: Damit [erfassen Mitglieder im Team eines Projekts ihre Stunden selbst](help:user.invoicing.project-time).
 - **Verkauf an der Kasse**: Sie verkaufen an der Theke, mit Belegen, Bargeld und Tagesabschluss.
 - **Mitgliedschaften auf Rechnung**: Die Mitgliedschaft wird im Voraus berechnet, die Nutzung darüber hinaus am Monatsende.
 - **Zahlungserinnerungen**: Unbezahlte Rechnungen werden nach einem Zeitplan per E-Mail angemahnt.

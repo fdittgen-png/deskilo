@@ -237,7 +237,7 @@ You want to choose, act by act, whether a second person must agree. A validation
 
 | Group | Domains, in plain words | While it waits |
 |---|---|---|
-| **Money** | A payment, an expense, a service, an invoice matched to its payment, an invoice issued or cancelled, a refund, a write-off, a price agreement, a shared expense, a scheduled expense, a payment-condition change, an early departure, a usage record removed | The amount does not count on anybody's statement. |
+| **Money** | A payment, an expense, a service, an invoice matched to its payment, an invoice issued or cancelled, a refund, a write-off, a price agreement, a shared expense, a scheduled expense, a payment-condition change, an early departure, a usage record removed, the **Time on a project** a member recorded | The amount does not count on anybody's statement. |
 | **Bookings** | **Extra half-days** a member asks for, **Whole-space reservations**, a booking made for a member by an administrator, a **Booking deletion**, a **Late check-in to a class** after its attendance closed, a **Substitute for a session** a practitioner asks for | The seat stays as it was. |
 | **People and roles** | **New member**, a role change, a change of status, a subscription change, a change of the permission matrix | The person keeps the access they have now. |
 
@@ -269,6 +269,7 @@ Every domain starts with **Inherits default**: one validation by any administrat
 - Nobody validates their own act. It waits for someone else, unless the owner exception is switched on or the owner is the only person able to decide. Then the owner decides, and it is recorded.
 - Every decision is recorded: who, when, on what.
 - A request nobody answers expires after seven days, swept the next time anyone opens Events. An act an administrator did for a member is confirmed automatically instead.
+- **Time on a project** waits for one yes by an owner or an administrator until you change its rule; while it waits, it counts in no total of the project. To let it count at once, open [Workspace](app:/workspace-settings), tap **Business** → **Settings values** and switch **Members' time waits for a yes** off.
 
 **See also:** [Validation rules, domain by domain](help:user.validation.overview) · [Who may validate](help:user.validation.who-may) · [Auto-validate](help:user.validation.auto-validate-admin)
 
@@ -328,6 +329,7 @@ You want to be sure that every request you create a rule for can be answered. A 
 
 **Good to know**
 
+- Whoever asks is not counted. With an owner and one administrator, a rule that asks for two is short: when the administrator asks, only the owner is left.
 - The editor itself says **Not enough eligible validators.** when a count clearly exceeds the people available. It does not catch every case.
 - A solo owner decides their own request where the rule asks for one person: it offers **Decide it yourself**. A rule that asks for two stays as written and waits: add an administrator, or lower its number.
 - Pausing or removing an administrator can leave a rule short. Recount after every change of team.

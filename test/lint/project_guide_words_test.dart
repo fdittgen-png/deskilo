@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The user guide tells how the work of a project is chosen, invoiced and closed, which documents the project has and how an
-// order names it. It names the buttons and fields a person presses for it; this holds these names to the app's own texts
-// in every language, so that a renamed button fails here.
+// order names it, and how members record their own time and how it is decided. It names the buttons and fields a person
+// presses for it; this holds these names to the app's own texts in every language, so that a renamed button fails here.
 import 'dart:io';
 import 'dart:ui';
 
@@ -11,12 +11,12 @@ import 'package:flutter_test/flutter_test.dart';
 
 const _anchor = '<!-- anchor: user.invoicing.projects -->';
 
-/// The guide's section on running a customer project in [language].
-String _section(String language) {
-  final chapter = File('docs/guide/user/08-owner-tax-invoicing.$language.md').readAsStringSync();
-  final from = chapter.indexOf(_anchor);
-  expect(from, isNonNegative, reason: 'the section on projects moved');
-  return chapter.substring(from + _anchor.length).split('<!-- anchor: ').first;
+/// The guide's section on running a customer project in [language], or the one below [anchor] of the chapter [file].
+String _section(String language, {String anchor = _anchor, String file = 'user/08-owner-tax-invoicing'}) {
+  final chapter = File('docs/guide/$file.$language.md').readAsStringSync();
+  final from = chapter.indexOf(anchor);
+  expect(from, isNonNegative, reason: 'the section $anchor moved');
+  return chapter.substring(from + anchor.length).split('<!-- anchor: ').first;
 }
 
 /// Which of [names] the text [section] does not name in bold, as the guide writes what is pressed.
@@ -67,6 +67,34 @@ void main() {
         isNotEmpty,
         reason: 'the guide on purchase orders names the field and leads to the project',
       );
+    });
+
+    test('the guides name what a member and a decider press for time on a project ($language)', () {
+      final l10n = lookupAppLocalizations(locale);
+      final own = [
+        l10n.memberTimeRecord,
+        l10n.projectsKindProject,
+        l10n.calendarDay,
+        l10n.projectsFieldDuration,
+        l10n.projectsStartOptional,
+        l10n.memberTimeWork,
+        l10n.featureProjectTimeTitle,
+        l10n.permRecordProjectTime,
+        l10n.memberTimeMine,
+        l10n.eventOutcomePending,
+        l10n.financesTakeBack,
+        l10n.memberTimeReturned,
+        l10n.memberTimeCorrect,
+        l10n.projectsRemove,
+        l10n.quoteStatusAccepted,
+      ];
+      expect(_missing(own, _section(language, anchor: '<!-- anchor: user.invoicing.project-time -->')), isEmpty);
+      final project = [l10n.featureProjectTimeTitle, l10n.projectTeamRateSet, l10n.eventOutcomePending];
+      expect(_missing(project, _section(language)), isEmpty);
+      final request = _section(language, anchor: '<!-- anchor: user.collaborate.accept -->', file: 'user/03-collaborate');
+      expect(_missing([l10n.reservationDeleteReasonLabel, l10n.eventReject], request), isEmpty);
+      final rule = _section(language, anchor: '<!-- anchor: setup.people.validation -->', file: 'setup/04-people');
+      expect(_missing([l10n.eventTypeProjectTime, l10n.settingLabelProjectMemberTimeReview], rule), isEmpty);
     });
   }
 

@@ -52,7 +52,7 @@ typedef SetupOnlinePaymentsBuilder = Widget Function({
 /// calls a rule short.
 typedef SetupApprovalsBuilder = Widget Function({
   required String workspaceId,
-  required List<({String id, bool isOwner, bool isAdmin})> members,
+  required List<({String id, bool isOwner, bool isAdmin, bool asks})> members,
 });
 
 typedef SetupServicesBuilder = Widget Function({
@@ -221,7 +221,7 @@ class _ApprovalsHost extends ConsumerWidget {
           members: [
             for (final m in value ?? const <Member>[])
               if (m.status == MemberStatus.active)
-                (id: m.id, isOwner: m.isOwner, isAdmin: m.isAdmin),
+                (id: m.id, isOwner: m.isOwner, isAdmin: m.isAdmin, asks: !m.isManaged && !m.isKiosk),
           ],
         ),
         AsyncError(:final error) => Padding(

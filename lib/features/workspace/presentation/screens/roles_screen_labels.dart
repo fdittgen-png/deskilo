@@ -120,6 +120,7 @@ String _clientRecordLabel(AppLocalizations l10n, WorkspacePermission permission)
       WorkspacePermission.auditClientRecords => l10n.permAuditClientRecords,
       WorkspacePermission.viewPay => l10n.permViewPay,
       WorkspacePermission.managePay => l10n.permManagePay,
+      WorkspacePermission.recordProjectTime => l10n.permRecordProjectTime,
       _ => permission.name,
     };
 
@@ -181,6 +182,7 @@ final Map<WorkspacePermission, String Function(AppLocalizations)> _allows = {
   WorkspacePermission.auditClientRecords: (l10n) => l10n.permAllowsAuditClientRecords,
   WorkspacePermission.viewPay: (l10n) => l10n.permAllowsViewPay,
   WorkspacePermission.managePay: (l10n) => l10n.permAllowsManagePay,
+  WorkspacePermission.recordProjectTime: (l10n) => l10n.permAllowsRecordProjectTime,
 };
 
 /// The line of what [permission] allows.

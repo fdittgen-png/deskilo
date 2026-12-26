@@ -6918,6 +6918,8 @@
   "creditRefusedClosed": "Este día está en un periodo cerrado de los libros. Elija un día del periodo abierto.",
   "creditRefusedDayBefore": "El día de la devolución no puede ser anterior a la rectificativa.",
   "creditRefusedDayFuture": "El día de la devolución no puede estar en el futuro.",
+  "creditRefusedDepositDeducted": "La factura {number} descuenta este anticipo. Abone primero la factura {number} y después esta.",
+  "creditRefusedDepositLine": "Esta factura descuenta un anticipo. Abone todo lo que se devolvió en una sola rectificativa, junto con la línea que descuenta el anticipo. Si una rectificativa anterior ya agotó la factura, anule primero esa y hágala de nuevo con esta línea.",
   "creditRefusedGoods": "Elija adónde van los productos.",
   "creditRefusedPlace": "Esta ubicación no admite productos. Elija otra ubicación activa de su almacén.",
   "creditRefusedReasonLong": "El motivo es demasiado largo. Use como máximo {max} caracteres.",
@@ -7358,6 +7360,8 @@
   "@decisionSurfaceEmptyDetail": {
     "description": "#1247: decisionSurfaceEmptyDetail"
   },
+  "declineReasonHelp": "Quien lo pidió lo lee junto a su solicitud.",
+  "declineReasonUnknown": "Este servidor aún no puede guardar un motivo. Rechaza sin motivo.",
   "decorCouch": "Sofá",
   "decorDoor": "Puerta",
   "decorKitchen": "Cocina",
@@ -7954,6 +7958,12 @@
   "@deploymentToProd": {
     "description": "#988/#990 deployments: deploymentToProd"
   },
+  "depositHoldAwaiting": "Un pago de la factura de anticipo {number} espera aprobación. El resto se puede facturar en cuanto esté aprobado.",
+  "depositHoldCancel": "Anular la factura de anticipo",
+  "depositHoldCheckAgain": "La factura de anticipo {number} tiene que estar pagada antes de facturar el resto. Compruebe la factura otra vez para ver si lo está.",
+  "depositHoldExceeds": "La factura de anticipo {number} descuenta más de lo que hay que facturar: el resto quedaría por debajo de cero. Anule la factura de anticipo con una rectificativa y facture después el total.",
+  "depositHoldPartly": "La factura de anticipo {number} solo está pagada en parte: aún quedan por pagar {amount}. El resto se puede facturar en cuanto esté pagada por completo, o anulada con una rectificativa.",
+  "depositHoldUnpaid": "La factura de anticipo {number} aún no está pagada: quedan por pagar {amount}. El resto se puede facturar en cuanto esté pagada, o anulada con una rectificativa.",
   "deskCustomerBookingCancelled": "Cancelada",
   "deskCustomerBookingCancelledLate": "Cancelada tarde",
   "deskCustomerBookingUnnamed": "Sesión",
@@ -10102,6 +10112,7 @@
       }
     }
   },
+  "eventProjectTimeLine": "{person} trabajó {time} en {project} ({day}): {words}",
   "eventPurchaseHoldEnded": "La nota de crédito {credit} terminó la retención de la factura {bill}.",
   "eventPurchaseTaxQualified": "{actor} ha indicado el IVA de la factura {reference}",
   "eventQuotaRequested": "{actor} solicita {halfDays, plural, one{1 media jornada extra} other{{halfDays} medias jornadas extra}} para {period}",
@@ -10281,6 +10292,7 @@
   },
   "eventTypePriceNegotiation": "Negociación de precios",
   "eventTypePrivacyIncident": "Incidente de privacidad",
+  "eventTypeProjectTime": "Tiempo en un proyecto",
   "eventTypePurchaseHoldEnded": "Retención de una factura terminada",
   "eventTypePurchaseTaxQualified": "IVA de una factura indicado",
   "eventTypeQuota": "Medias jornadas extra",
@@ -11487,6 +11499,8 @@
   },
   "featureProjectScheduleDesc": "Planifique las tareas de un proyecto y qué depende de qué. El diagrama muestra los hitos, el final y el camino que lo determina.",
   "featureProjectScheduleTitle": "Planificación de proyectos",
+  "featureProjectTimeDesc": "Los miembros del equipo de un proyecto anotan sus propias horas. Las horas cuentan para el proyecto cuando alguien autorizado las acepta. Un miembro nunca ve un precio ni un cliente.",
+  "featureProjectTimeTitle": "Tiempo de los miembros",
   "featurePromotionsDesc": "Un artículo puede llevar un precio promocional con una fecha de inicio y de fin. Mientras la fecha del negocio esté entre ambas, la caja, una línea de presupuesto o de factura y la etiqueta de precio toman el precio promocional; un tique o una factura conserva el precio cobrado.",
   "@featurePromotionsDesc": {
     "description": "#4681 promotional prices: featurePromotionsDesc"
@@ -15376,6 +15390,8 @@
   "@invoicePdfCreditNote": {
     "description": "Negative invoices are credit notes the workspace refunds (#508)"
   },
+  "invoicePdfDeposit": "Factura de anticipo",
+  "invoicePdfDepositNumber": "Factura de anticipo {number}",
   "invoicePdfDescription": "Descripción",
   "invoicePdfDueOn": "Vencimiento",
   "@invoicePdfDueOn": {
@@ -15618,10 +15634,12 @@
       }
     }
   },
+  "invoiceVoidCreditKept": "{number} cuenta con esta rectificativa, así que no puede marcarse como errónea.",
   "invoiceVoidCredited": "Esta factura tiene una rectificativa: sus rectificativas la corrigen, así que no puede marcarse también como errónea.",
   "@invoiceVoidCredited": {
     "description": "#4558 the credit note of an issued invoice"
   },
+  "invoiceVoidDepositDeducted": "La factura {number} descuenta este anticipo, así que esta no puede marcarse como errónea. Abone primero la factura {number}.",
   "invoiceVoided": "Factura marcada como errónea.",
   "invoiceVoidedChip": "Errónea",
   "invoiceWizardAction": "Asistente de cierre mensual",
@@ -19584,6 +19602,25 @@
   "memberTermScheduled": "Programado",
   "memberTermShare": "{share} a partir del {date}: aparece primero en el extracto de {month}",
   "memberTermsTitle": "Cambios programados",
+  "memberTimeAllClosed": "Todos sus proyectos están cerrados. Ya no admiten tiempo.",
+  "memberTimeClosed": "Este proyecto está cerrado y ya no admite tiempo",
+  "memberTimeCorrect": "Corregir y volver a enviar",
+  "memberTimeDecided": "Entretanto se ha decidido sobre este tiempo. La página muestra cómo está ahora.",
+  "memberTimeInFuture": "Este día aún no ha llegado",
+  "memberTimeMine": "Mi tiempo",
+  "memberTimeNoProject": "Ningún proyecto le nombra todavía",
+  "memberTimeNoProjectHow": "Pida a la persona que lleva el proyecto que le añada a su equipo. Después podrá registrar aquí su tiempo.",
+  "memberTimeNoRate": "Todavía no puede registrar tiempo en este proyecto. Quien lleva el proyecto debe indicar primero su tarifa.",
+  "memberTimeNoneHow": "Registre el tiempo que ha trabajado en un proyecto. Aquí verá después si se ha aceptado.",
+  "memberTimeNotSaved": "No se ha cambiado nada. Vuelva a intentarlo.",
+  "memberTimeNotTheirs": "Ya no puede registrar tiempo en este proyecto. Consulte a la persona que lo lleva.",
+  "memberTimeRecord": "Registrar tiempo",
+  "memberTimeReturned": "Aún no cuenta: corríjalo o quítelo",
+  "memberTimeStateUnknown": "El proyecto muestra su estado",
+  "memberTimeTasks": "Mis tareas",
+  "memberTimeTooLarge": "Como máximo 24 horas por registro",
+  "memberTimeWaits": "Este tiempo espera una decisión. Retírelo antes de cambiarlo.",
+  "memberTimeWork": "¿Qué ha hecho?",
   "memberUnmakeKiosk": "Revertir quiosco a miembro",
   "memberVatTreatmentExplainer": "Quién es este miembro a efectos de IVA. Automático: un puesto, una oficina o una sala tributa donde se encuentra el inmueble, con su IVA para cualquier cliente; solo un servicio general (no vinculado a los locales) aplica la inversión del sujeto pasivo para una empresa de otro país de la UE, o queda fuera del ámbito para una empresa fuera de la UE. Las demás opciones se aplican a todas las líneas.",
   "@memberVatTreatmentExplainer": {
@@ -21511,6 +21548,7 @@
   "permAllowsReadClientRecords": "Leer el expediente de un cliente en torno a las propias citas con él, o cuando se le asigna.",
   "permAllowsRecordClientConsent": "Registrar un consentimiento que un cliente dio en papel o por correo electrónico, o su retirada, indicando dónde lo dio.",
   "permAllowsRecordOutgoingPayments": "Registrar y anular el pago hecho a un miembro por una solicitud aprobada.",
+  "permAllowsRecordProjectTime": "Anotar las propias horas en los proyectos cuyo equipo nombra a la persona, y ver si se aceptaron. No muestra precios, clientes ni el tiempo de los demás.",
   "permAllowsReserveRooms": "Reservar una sala para uno mismo como profesional, y cancelar la reserva propia, según las reglas de la empresa. No se puede hacer ni cancelar la reserva de otra persona.",
   "permAllowsUseMessages": "Usar las conversaciones, el canal de avisos y las notificaciones.",
   "permAllowsViewAnalytics": "Consultar las cifras de actividad del espacio, como la ocupación; ni personas ni dinero.",
@@ -21637,6 +21675,7 @@
   "@permRecordOutgoingPayments": {
     "description": "#2574 purchase payments"
   },
+  "permRecordProjectTime": "Anotar el propio tiempo en proyectos",
   "permReserveRooms": "Reservar salas",
   "permUseMessages": "Usar la mensajería",
   "@permUseMessages": {
@@ -22598,6 +22637,7 @@
     "description": "#974 profiles site: profilesSitePick"
   },
   "profilesTitle": "Perfiles",
+  "projectOpenTime": "{count, plural, one{1 tiempo de un miembro aún espera una decisión.} other{{count} tiempos de miembros aún esperan una decisión.}} Decide primero y después cierra el proyecto.",
   "projectScheduleChangeTask": "Modificar tarea",
   "projectScheduleDaysProblem": "Introduzca un número entero de 0 a 2000.",
   "projectScheduleDoneProblem": "Indique ambos días, el final no antes del comienzo.",
@@ -22615,6 +22655,14 @@
   "projectScheduleNone": "Todavía no hay tareas. Con las primeras verá cuándo puede terminar el proyecto.",
   "projectScheduleRemove": "Quitar tarea",
   "projectScheduleTitle": "Planificación",
+  "projectTeamNoRate": "Sin tarifa",
+  "projectTeamNoRateYet": "Sin tarifa: este miembro aún no puede registrar tiempo",
+  "projectTeamRate": "{rate} por hora",
+  "projectTeamRateHelp": "Vale para el tiempo que se registre a partir de ahora. El tiempo ya registrado conserva su tarifa.",
+  "projectTeamRateOf": "Tarifa de {name}",
+  "projectTeamRateSet": "Fijar tarifa",
+  "projectTimeReturned": "Devuelto al miembro",
+  "projectWaitingHelp": "Este tiempo no cuenta en ningún total hasta que se acepte.",
   "projectsAddKind": "+ {kind}",
   "projectsAddToTeam": "Añadir al equipo",
   "projectsAllDocuments": "{count, plural, one{Todos los documentos ({count})} other{Todos los documentos ({count})}}",
@@ -23936,6 +23984,27 @@
   "quoteDecisionByIssuer": "Registrado por usted, como emisor: {source}, el {date}. Es su registro de la respuesta, no la firma del cliente.",
   "quoteDecisionByLinkedBusiness": "Aceptado por la empresa vinculada en su propio DesKilo, el {date}.",
   "quoteDecisionNote": "Nota: {note}",
+  "quoteDepositAmount": "Importe con IVA",
+  "quoteDepositAmountBelow": "Un anticipo es superior a cero e inferior al total de {amount}.",
+  "quoteDepositAmountRefused": "Introduzca un importe superior a cero e inferior al total.",
+  "quoteDepositAsk": "Pedir un anticipo",
+  "quoteDepositAsked": "Usted pide {amount}",
+  "quoteDepositAwaiting": "Hay un pago a la espera de aprobación.",
+  "quoteDepositByAmount": "Un importe",
+  "quoteDepositByShare": "Un porcentaje",
+  "quoteDepositCredited": "Se han abonado {amount} de este importe.",
+  "quoteDepositDiffers": "Los tipos de IVA han cambiado desde que se aceptó el presupuesto, por lo que este anticipo se reparte de otro modo. Revíselo antes de emitirlo.",
+  "quoteDepositIntro": "El anticipo tiene su propia factura, con su IVA. Una vez pagado, la factura final lo descuenta. No se emite nada hasta que usted confirme.",
+  "quoteDepositInvoiceRest": "Facturar el resto",
+  "quoteDepositPaid": "Pagado.",
+  "quoteDepositPaidOn": "Pagado el {date}.",
+  "quoteDepositPartly": "Pagado en parte: quedan {amount} por pagar.",
+  "quoteDepositShare": "Parte del total",
+  "quoteDepositShareOf": "{amount} ({percent})",
+  "quoteDepositShareRefused": "Introduzca un porcentaje superior a 0 e inferior a 100, con dos decimales como máximo.",
+  "quoteDepositTitle": "Anticipo",
+  "quoteDepositUnpaid": "Aún sin pagar.",
+  "quoteDepositUnpaidDue": "Aún sin pagar. Vence el {date}.",
   "quoteDiscardDraft": "Descartar el borrador",
   "quoteDraftSaved": "Borrador guardado.",
   "quoteEditDraft": "Editar el borrador",
@@ -25718,6 +25787,10 @@
     "description": "#3851 report guide: meaning of currency"
   },
   "reportFieldMeaningDeclarationNote": "La advertencia de la declaración: verificar antes de presentar",
+  "reportFieldMeaningDepositInvoice": "Verdadero en una factura de anticipo",
+  "@reportFieldMeaningDepositInvoice": {
+    "description": "report guide: meaning of deposit_invoice"
+  },
   "reportFieldMeaningDueDate": "La fecha de vencimiento",
   "@reportFieldMeaningDueDate": {
     "description": "#966 report guide: meaning of due_date"
@@ -27405,6 +27478,7 @@
   "rosterUsePass": "Usar un bono",
   "ruleCanDecideNow": "Pueden decidir ahora: {who}",
   "ruleOnlyYou": "Solo usted: decide lo suyo",
+  "ruleShortForDecider": "{required, plural, one{1 aprobación} other{{required} aprobaciones}}, pero cuando una de esas personas pide algo, {people, plural, =0{nadie más puede aprobar} one{solo 1 persona puede aprobar} other{solo {people} personas pueden aprobar}}",
   "saftContactIntro": "El archivo de la administración indica una persona de contacto, y el de Luxemburgo también un teléfono. Solo se escribe en este archivo.",
   "saftContactTitle": "Contacto para este archivo",
   "saftDocumentsOnly": "Solo documentos",
@@ -27709,7 +27783,7 @@
   "searchWordsFunctionCounterTillSessions": "cuadrar la caja, arqueo, cerrar la caja",
   "searchWordsFunctionCustomRoles": "derechos, quién puede",
   "searchWordsFunctionCustomerItemCodes": "referencia del cliente, número de artículo del cliente, código de barras del cliente, código del cliente en cada unidad, etiquetas para el cliente",
-  "searchWordsFunctionCustomerQuotes": "cotización, estimación",
+  "searchWordsFunctionCustomerQuotes": "cotización, estimación, anticipo, señal, arras, pago a cuenta",
   "searchWordsFunctionDataTakeOn": "importar, importación, csv, excel, hoja de cálculo, traspaso, migración, cambiar de programa",
   "@searchWordsFunctionDataTakeOn": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bring data from a file\"; words a person would type, not a translation"
@@ -27729,6 +27803,7 @@
   "searchWordsFunctionParking": "coche, garaje, estacionar",
   "searchWordsFunctionPaymentReminders": "vencido, impagado, moroso",
   "searchWordsFunctionProjectSchedule": "gantt, cronograma, plazo, calendario",
+  "searchWordsFunctionProjectTime": "hoja de horas, horas, tiempo de trabajo, anotar horas",
   "searchWordsFunctionPromotions": "rebajas, oferta, descuento",
   "searchWordsFunctionPublicHolidays": "feriado, puente, navidad, cerrado",
   "searchWordsFunctionPurchaseOrders": "comprar, compra, reponer",
@@ -27746,6 +27821,7 @@
   "searchWordsFunctionSupplyExpenses": "recibo, tique, reembolso",
   "searchWordsFunctionWorkingHours": "horario de apertura, abierto, cerrado",
   "searchWordsFunctionWorkspaceBranding": "logotipo, aspecto, diseño",
+  "searchWordsMemberTime": "hoja de horas, horas trabajadas, registrar horas, mis horas",
   "searchWordsSettingBookingCheckInLeewayMinutes": "llegar antes, llegar temprano",
   "searchWordsSettingCalendarHours": "horario, apertura, inicio del día",
   "searchWordsSettingCalendarWeekdays": "fin de semana, sábado, domingo",
@@ -27761,6 +27837,7 @@
   "searchWordsSettingLocaleDefaultCurrency": "euro, dólar, libra, divisa",
   "searchWordsSettingMenuMemberFirstActivity": "página de inicio, pantalla inicial, portada",
   "searchWordsSettingMenuStaffFirstActivity": "página de inicio, pantalla inicial, portada",
+  "searchWordsSettingProjectMemberTimeReview": "hoja de horas, aprobar horas, revisar horas",
   "searchWordsSettingPurchaseItemCostMethod": "coste medio, beneficio, ganancia",
   "searchWordsSettingPurchasePaymentCheckerFromUnits": "doble firma, aprobar un pago, pagar a un proveedor, transferencia",
   "searchWordsSettingPurchaseSingleApprovalBelowUnits": "firma, firmar, visto bueno",
@@ -29766,6 +29843,7 @@
   },
   "settingHintPresenceResyncAfterAwayMinutes": "Minutos que la aplicación debe haber estado fuera de la vista (en segundo plano, una pestaña oculta, un quiosco en reposo) antes de volver a leer todo lo que muestra al regresar. Cambiar de ventana nunca vuelve a leer; una conexión en directo perdida siempre lo hace.",
   "settingHintPrivacyMemberSelfService": "true: un miembro puede exportar y borrar sus datos desde la aplicación. false: presenta una solicitud de derechos, que gestiona el administrador de datos personales. Los propietarios y el administrador de datos personales nunca quedan bloqueados, y presentar una solicitud siempre está abierto.",
+  "settingHintProjectMemberTimeReview": "Activado, el tiempo que un miembro anota en un proyecto cuenta solo cuando alguien autorizado lo acepta. Desactivado, cuenta enseguida.",
   "settingHintPurchaseItemCostMethod": "La media: todas las compras aprobadas del artículo hasta el final del periodo, ponderadas por sus unidades. La última compra: la más reciente fechada hasta entonces. No cambia ningún documento, solo los márgenes.",
   "settingHintPurchasePaymentChecker": "Un pago de al menos este importe no puede registrarlo la persona que aprobó la factura que paga. Un importe en otra moneda cuenta al tipo de cambio que otra persona registró para él; si no lo hay, otra persona registra el pago. 0 desactiva la regla.",
   "@settingHintPurchasePaymentChecker": {
@@ -30173,6 +30251,7 @@
   },
   "settingLabelPresenceResyncAfterAwayMinutes": "Releer tras una ausencia",
   "settingLabelPrivacyMemberSelfService": "Los miembros exportan y borran ellos mismos sus datos",
+  "settingLabelProjectMemberTimeReview": "El tiempo de los miembros espera un sí",
   "settingLabelPurchaseItemCostMethod": "El coste de un artículo en los márgenes es",
   "settingLabelPurchasePaymentChecker": "Una segunda persona registra los pagos desde",
   "@settingLabelPurchasePaymentChecker": {
@@ -31696,6 +31775,8 @@
   "@standaloneFactCurrency": {
     "description": "#4165 standalone invoice composer: standaloneFactCurrency"
   },
+  "standaloneFactDepositExceeds": "el anticipo es mayor que lo que hay que facturar",
+  "standaloneFactDepositUnpaid": "la factura de anticipo no está pagada por completo",
   "standaloneFactDueDate": "la fecha de vencimiento",
   "@standaloneFactDueDate": {
     "description": "#4165 standalone invoice composer: standaloneFactDueDate"

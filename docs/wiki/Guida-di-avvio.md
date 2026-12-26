@@ -755,7 +755,7 @@ Un livello è un passo dentro un processo; un'aggiunta è una capacità che si a
 
 - **Preventivi**: un'offerta diventa una fattura quando il cliente la accetta.
 - **Ordini clienti**: quanto un cliente ha ordinato viene consegnato e fatturato in una o più volte.
-- **Progetti**: un servizio ordinato è seguito dall'inizio alla fine, con attività e tappe.
+- **Progetti**: un servizio ordinato è seguito dall'inizio alla fine, con attività e tappe. L'interruttore **Tempo dei membri**, in [Funzionalità](https://fdittgen-png.github.io/deskilo/#/features), si attiva insieme: i membri del team di un progetto [registrano da sé le proprie ore](Guida-utente#registrare-il-suo-tempo-su-un-progetto).
 - **Vendita alla cassa**: Lei vende al banco, con scontrini, contanti e chiusura della giornata.
 - **Abbonamenti in fattura**: l'abbonamento è fatturato in anticipo, l'uso oltre l'abbonamento a fine mese.
 - **Solleciti di pagamento**: le fatture non pagate sono sollecitate per e-mail, secondo un calendario.
@@ -1358,7 +1358,7 @@ Vuole scegliere, atto per atto, se una seconda persona debba essere d’accordo.
 
 | Gruppo | Ambiti, in parole semplici | Durante l’attesa |
 |---|---|---|
-| **Denaro** | Un pagamento, una spesa, un servizio, una fattura abbinata al suo pagamento, una fattura emessa o annullata, un rimborso, uno stralcio, un accordo sul prezzo, una spesa condivisa, una spesa programmata, una modifica delle condizioni di pagamento, una partenza anticipata, un rilevamento di utilizzo rimosso | L’importo non conta sull’estratto conto di nessuno. |
+| **Denaro** | Un pagamento, una spesa, un servizio, una fattura abbinata al suo pagamento, una fattura emessa o annullata, un rimborso, uno stralcio, un accordo sul prezzo, una spesa condivisa, una spesa programmata, una modifica delle condizioni di pagamento, una partenza anticipata, un rilevamento di utilizzo rimosso, il **Tempo su un progetto** registrato da un membro | L’importo non conta sull’estratto conto di nessuno. |
 | **Prenotazioni** | Le **Mezze giornate extra** richieste da un membro, le **Prenotazioni di spazi interi**, una prenotazione fatta per un membro da un amministratore, una **Eliminazione prenotazione**, un **Check-in in ritardo a un corso** dopo la chiusura delle presenze, un **Sostituto per una sessione** chiesto da un insegnante | Il posto resta com’era. |
 | **Persone e ruoli** | **Nuovo membro**, un cambio di ruolo, un cambio di stato, una modifica dell’abbonamento, una modifica della matrice dei permessi | La persona conserva l’accesso che ha adesso. |
 
@@ -1390,6 +1390,7 @@ Ogni ambito parte con **Eredita la predefinita**: una convalida da parte di un q
 - Nessuno convalida un proprio atto. Attende qualcun altro, a meno che non sia attiva l’eccezione del proprietario o che il proprietario sia l’unica persona a poter decidere. Allora decide lui, e viene registrato.
 - Ogni decisione è registrata: chi, quando, su che cosa.
 - Una richiesta a cui nessuno risponde scade dopo sette giorni, con una verifica alla prossima apertura di Eventi da parte di chiunque. Un atto che un amministratore ha compiuto per un membro viene invece confermato automaticamente.
+- Il **Tempo su un progetto** attende il sì di un proprietario o di un amministratore finché Lei non cambia la sua regola; mentre attende, non conta in nessun totale del progetto. Perché conti subito, apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings), tocchi **Attività** → **Valori delle impostazioni** e disattivi **Il tempo dei membri attende un sì**.
 
 **Vedi anche:** [Regole di convalida, ambito per ambito](Guida-utente#regole-di-convalida-ambito-per-ambito) · [Chi può convalidare](Guida-utente#chi-può-convalidare) · [Convalida automatica](Guida-utente#convalida-automatica-della-richiesta-di-un-amministratore)
 
@@ -1449,6 +1450,7 @@ Vuole essere certo che ogni richiesta per cui crea una regola possa ricevere una
 
 **Da sapere**
 
+- Chi chiede non viene contato. Con un proprietario e un amministratore, una regola che ne chiede due resta scoperta: quando chiede l’amministratore, resta solo il proprietario.
 - L’editor stesso dice **Validatori idonei insufficienti.** quando un conteggio supera chiaramente le persone disponibili. Non intercetta tutti i casi.
 - Un proprietario solo decide la propria richiesta quando la regola chiede una persona: offre **Decidere da sé**. Una regola che ne chiede due resta com’è e attende: aggiunga un amministratore, oppure riduca il numero.
 - Mettere in pausa o rimuovere un amministratore può lasciare una regola scoperta. Ricontei dopo ogni cambio di squadra.

@@ -1,0 +1,15 @@
+{
+  "@@locale": "es",
+  "depositHoldUnpaid": "La factura de anticipo {number} aún no está pagada: quedan por pagar {amount}. El resto se puede facturar en cuanto esté pagada, o anulada con una rectificativa.",
+  "depositHoldPartly": "La factura de anticipo {number} solo está pagada en parte: aún quedan por pagar {amount}. El resto se puede facturar en cuanto esté pagada por completo, o anulada con una rectificativa.",
+  "depositHoldAwaiting": "Un pago de la factura de anticipo {number} espera aprobación. El resto se puede facturar en cuanto esté aprobado.",
+  "depositHoldCheckAgain": "La factura de anticipo {number} tiene que estar pagada antes de facturar el resto. Compruebe la factura otra vez para ver si lo está.",
+  "depositHoldExceeds": "La factura de anticipo {number} descuenta más de lo que hay que facturar: el resto quedaría por debajo de cero. Anule la factura de anticipo con una rectificativa y facture después el total.",
+  "depositHoldCancel": "Anular la factura de anticipo",
+  "standaloneFactDepositUnpaid": "la factura de anticipo no está pagada por completo",
+  "standaloneFactDepositExceeds": "el anticipo es mayor que lo que hay que facturar",
+  "creditRefusedDepositLine": "Esta factura descuenta un anticipo. Abone todo lo que se devolvió en una sola rectificativa, junto con la línea que descuenta el anticipo. Si una rectificativa anterior ya agotó la factura, anule primero esa y hágala de nuevo con esta línea.",
+  "creditRefusedDepositDeducted": "La factura {number} descuenta este anticipo. Abone primero la factura {number} y después esta.",
+  "invoiceVoidDepositDeducted": "La factura {number} descuenta este anticipo, así que esta no puede marcarse como errónea. Abone primero la factura {number}.",
+  "invoiceVoidCreditKept": "{number} cuenta con esta rectificativa, así que no puede marcarse como errónea."
+}

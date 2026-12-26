@@ -755,7 +755,7 @@ Eine Stufe ist ein Schritt innerhalb eines Prozesses; eine Ergänzung ist eine F
 
 - **Angebote**: Ein Angebot wird zur Rechnung, sobald der Kunde es annimmt.
 - **Kundenaufträge**: Was ein Kunde bestellt hat, wird auf einmal oder in mehreren Schritten geliefert und berechnet.
-- **Projekte**: Eine beauftragte Leistung wird vom Anfang bis zum Ende verfolgt, mit Aufgaben und Meilensteinen.
+- **Projekte**: Eine beauftragte Leistung wird vom Anfang bis zum Ende verfolgt, mit Aufgaben und Meilensteinen. Der Schalter **Zeit der Mitglieder** unter [Funktionen](https://fdittgen-png.github.io/deskilo/#/features) geht mit an: Damit [erfassen Mitglieder im Team eines Projekts ihre Stunden selbst](Benutzerhandbuch#ihre-zeit-auf-einem-projekt-erfassen).
 - **Verkauf an der Kasse**: Sie verkaufen an der Theke, mit Belegen, Bargeld und Tagesabschluss.
 - **Mitgliedschaften auf Rechnung**: Die Mitgliedschaft wird im Voraus berechnet, die Nutzung darüber hinaus am Monatsende.
 - **Zahlungserinnerungen**: Unbezahlte Rechnungen werden nach einem Zeitplan per E-Mail angemahnt.
@@ -1358,7 +1358,7 @@ Sie möchten Handlung für Handlung wählen, ob eine zweite Person zustimmen mus
 
 | Gruppe | Bereiche, in einfachen Worten | Während sie wartet |
 |---|---|---|
-| **Finanzen** | Eine Zahlung, eine Ausgabe, eine Leistung, eine Rechnung, die ihrer Zahlung zugeordnet wird, eine ausgestellte oder stornierte Rechnung, eine Erstattung, eine Abschreibung, eine Preisvereinbarung, eine gemeinsame Ausgabe, eine geplante Ausgabe, eine Änderung der Zahlungsbedingungen, ein vorzeitiger Austritt, ein entfernter Nutzungssatz | Der Betrag zählt auf keinem Kontoauszug. |
+| **Finanzen** | Eine Zahlung, eine Ausgabe, eine Leistung, eine Rechnung, die ihrer Zahlung zugeordnet wird, eine ausgestellte oder stornierte Rechnung, eine Erstattung, eine Abschreibung, eine Preisvereinbarung, eine gemeinsame Ausgabe, eine geplante Ausgabe, eine Änderung der Zahlungsbedingungen, ein vorzeitiger Austritt, ein entfernter Nutzungssatz, die **Zeit auf einem Projekt**, die ein Mitglied erfasst hat | Der Betrag zählt auf keinem Kontoauszug. |
 | **Buchungen** | **Zusätzliche Halbtage**, um die ein Mitglied bittet, **Ganzraum-Reservierungen**, eine Buchung, die ein Administrator für ein Mitglied macht, eine **Buchungslöschung**, ein **Verspätetes Einchecken in einen Kurs** nach Schließen der Anwesenheit, eine **Vertretung für eine Einheit**, um die eine leitende Person bittet | Der Platz bleibt, wie er war. |
 | **Personen und Rollen** | **Neues Mitglied**, ein Rollenwechsel, eine Statusänderung, eine Abo-Änderung, eine Änderung der Berechtigungsmatrix | Die Person behält den Zugang, den sie jetzt hat. |
 
@@ -1390,6 +1390,7 @@ Jeder Bereich beginnt mit **Erbt den Standard**: eine Freigabe durch einen belie
 - Niemand validiert die eigene Handlung. Sie wartet auf jemand anderen, es sei denn, die Ausnahme für den Inhaber ist eingeschaltet oder der Inhaber kann als Einziger entscheiden. Dann entscheidet er, und das wird festgehalten.
 - Jede Entscheidung wird festgehalten: wer, wann, wozu.
 - Eine Anfrage, die niemand beantwortet, verfällt nach sieben Tagen, beim nächsten Öffnen von Ereignisse durch irgendjemanden aufgeräumt. Eine Handlung, die ein Administrator für ein Mitglied vornahm, wird stattdessen automatisch bestätigt.
+- **Zeit auf einem Projekt** wartet auf ein Ja eines Inhabers oder Administrators, bis Sie die Regel ändern; solange sie wartet, zählt sie in keiner Summe des Projekts. Soll sie sofort zählen, öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings), tippen Sie auf **Betrieb** → **Einstellungswerte** und schalten Sie **Zeit der Mitglieder wartet auf ein Ja** aus.
 
 **Siehe auch:** [Freigaberegeln, Bereich für Bereich](Benutzerhandbuch#validierungsregeln-bereich-für-bereich) · [Wer validieren darf](Benutzerhandbuch#wer-validieren-darf) · [Automatisch validieren](Benutzerhandbuch#die-eigene-anfrage-eines-administrators-automatisch-validieren)
 
@@ -1449,6 +1450,7 @@ Sie möchten sicher sein, dass jede Anfrage, für die Sie eine Regel anlegen, be
 
 **Gut zu wissen**
 
+- Wer fragt, wird nicht mitgezählt. Mit einem Inhaber und einem Administrator ist eine Regel, die zwei verlangt, unterbesetzt: Fragt der Administrator, bleibt nur der Inhaber.
 - Der Editor selbst sagt **Nicht genügend berechtigte Validierer.**, wenn eine Zahl die verfügbaren Personen deutlich übersteigt. Er fängt nicht jeden Fall ab.
 - Ein einzelner Inhaber entscheidet die eigene Anfrage, wo die Regel eine Person verlangt: Sie bietet **Selbst entscheiden** an. Eine Regel, die zwei verlangt, bleibt, wie sie ist, und wartet: Fügen Sie einen Administrator hinzu oder verringern Sie die Zahl.
 - Einen Administrator zu pausieren oder zu entfernen kann eine Regel unterbesetzt zurücklassen. Zählen Sie nach jeder Änderung des Teams neu.

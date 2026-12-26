@@ -75,6 +75,9 @@ void main() {
     addTearDown(container.dispose);
     final w = (await container.read(currentWorkspaceProvider.future))!.id;
     final members = await container.read(workspaceMembersProvider.future);
+    // who may invoice records time for the business: the rights are read before the first time is
+    container.listen(myPermissionsProvider, (_, _) {});
+    await container.read(myMemberProvider.future);
     final door = container.read(projectCommandProvider);
     await door(w, 'create', {
       'id': 'p-1', 'title': 'Website', 'category': '', 'category_id': null,

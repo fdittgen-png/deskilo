@@ -1393,17 +1393,18 @@ Alguien le ha pedido que confirme algo, y usted quiere responder.
 
 1. Abra [Eventos](app:/events).
 2. Busque la solicitud bajo **Por decidir**.
-3. Toque **Aceptar**, o la cruz roja para **Rechazar**.
+3. Toque **Aceptar**. O toque la cruz roja, escriba un **Motivo (opcional)** y toque **Rechazar**.
 
 **Conviene saber**
 
+- **El motivo de un rechazo** se puede dar en cualquier tipo de solicitud, y puede quedar vacío. Quien lo pidió lo lee junto a su solicitud, igual que todas las demás personas que pueden ver esa solicitud.
 - Cuando un administrador hace algo por usted (reserva una plaza, registra su pago), queda pendiente hasta que usted lo confirme. Lo que hace usted por sí mismo nunca necesita su propia confirmación.
 - Nadie confirma su propia solicitud: espera a otra persona, o a la excepción de la regla. La única otra excepción: un propietario que es la única persona que puede decidir la decide ([reglas de validación](help:user.validation.overview)).
 - Su propia solicitud en espera dice qué se propuso y **A la espera de:** con los nombres. Si muestra **Retirar**, puede recuperarla mientras no esté decidida: nada cambia y ya no se pregunta a nadie. Una reserva o un gasto se recupera donde usted lo hizo; al cancelar una reserva se retira también su solicitud.
 - Si usted es el propietario y nadie más puede decidir, la solicitud ofrece **Decidirlo usted mismo**, y la lista de lo que le espera la muestra. La decisión queda registrada como tomada a solas. Una persona invitada que aún no se ha unido, un miembro en pausa y un miembro sin acceso no cuentan. En cuanto una segunda persona puede decidir, su próxima solicitud la espera.
 - En un lado de prueba que nunca fue real, el propietario decide su propia solicitud aunque otra persona pudiera hacerlo: véase [Para qué sirve un espacio de prueba](help:user.advanced.test-space).
 - Una reserva, un pago, un servicio o la eliminación de un registro de uso que usted introduce para una persona con cuenta espera a esa persona, también si está en pausa o se ha ido. La solicitud lo dice, y usted puede recuperarla.
-- Tras siete días sin respuesta, un acto que crea o modifica algo (un administrador que reserva por usted, por ejemplo) se confirma automáticamente; una eliminación o un cargo caduca en su lugar.
+- Tras siete días sin respuesta, un acto que crea o modifica algo (un administrador que reserva por usted, por ejemplo) se confirma automáticamente; una eliminación, un cargo o el tiempo de un miembro en un proyecto caduca en su lugar.
 - Una fila puede mostrar un avance como «1/2 validaciones» cuando la regla pide varias.
 
 **Véase también:** [Eventos y confirmaciones](help:user.collaborate.events) · [Validaciones requeridas](help:user.validation.required-count)
@@ -3859,7 +3860,7 @@ Si el cliente quiere los artículos para un día concreto, indique **Deseado par
 
 **De dónde viene el precio de una línea.** Una línea que vende un artículo o un servicio de su catálogo toma su precio configurado, para el cliente y la fecha del documento, e indica debajo de la línea de dónde viene. Un precio acordado con ese cliente para el artículo va primero (**Precio negociado**). Si no lo hay, es el más bajo entre la promoción del día (**Precio de promoción**), o el **Precio de lista** sin promoción, y el precio de lista menos el porcentaje acordado con el cliente (**Descuento negociado**). El precio de lista, y el porcentaje si lo hay, figuran al lado. Toque el origen del precio para ver el precio aplicado, el precio de lista que sustituye y el primer día del acuerdo con el cliente. Escriba otro precio y la línea muestra **Precio introducido a mano**: se mantiene, también al cambiar la cantidad, hasta que elija **Usar el precio configurado**. Con **Negociaciones de precios** o **Promociones** desactivadas, esa parte no cuenta. Si un precio configurado cambió desde que guardó el borrador, el envío del presupuesto se rechaza con ambos precios: abra el borrador y guárdelo para tomar los nuevos, compruébelos y envíelo.
 
-Cuando el cliente haya respondido, elija **Registrar la respuesta** en un presupuesto enviado: usted registra su respuesta como emisor (aceptado o rechazado, la fecha, cómo le llegó); es su registro, no la firma del cliente, y una oferta pasada de fecha ya no puede aceptarse. En un presupuesto aceptado elija **Facturar este presupuesto**, fije las fechas y **Comprobar la factura**: la factura se previsualiza a partir de la revisión aceptada y se compara con lo aceptado. Si difiere (cambió la fecha, los datos del cliente o los hechos fiscales), confirma que la ha revisado; lo que aún no puede emitirse se nombra. Después **Emitir la factura**: un presupuesto da una sola factura, pase lo que pase después con ella.
+Cuando el cliente haya respondido, elija **Registrar la respuesta** en un presupuesto enviado: usted registra su respuesta como emisor (aceptado o rechazado, la fecha, cómo le llegó); es su registro, no la firma del cliente, y una oferta pasada de fecha ya no puede aceptarse. En un presupuesto aceptado elija **Facturar este presupuesto**, fije las fechas y **Comprobar la factura**: la factura se previsualiza a partir de la revisión aceptada y se compara con lo aceptado. Si difiere (cambió la fecha, los datos del cliente o los hechos fiscales), confirma que la ha revisado; lo que aún no puede emitirse se nombra. Después **Emitir la factura**: un presupuesto da una sola factura, aparte de la de su anticipo, pase lo que pase después con ella. Para cobrar una parte antes de facturar, vea [Un anticipo sobre un presupuesto](help:user.money.quotes.deposit).
 
 El tiempo que un presupuesto nuevo permanece válido cuando no indica fecha de fin, y la validez máxima que acepta, son sus propios ajustes: **Un presupuesto nuevo es válido durante** (30 días al principio) y **Un presupuesto puede ser válido como máximo** (365 días al principio), en los ajustes del espacio. Una validez mayor se rechaza al guardar el presupuesto.
 
@@ -3868,6 +3869,36 @@ El tiempo que un presupuesto nuevo permanece válido cuando no indica fecha de f
 Cuando su cliente pide con sus propios números, estos le llevan al artículo: véase [Códigos de los clientes](help:user.money.customer-codes).
 
 En un presupuesto enviado, **Compartir el PDF** abre la oferta como documento: un presupuesto, con su propia referencia y su plazo de validez, el cliente, las líneas y lo que suman tal como se fijaron al enviarlo (el neto, el IVA por tipo y el total). Nunca es una factura y no lleva número de factura. Puede verlo, guardarlo o compartirlo.
+
+### Un anticipo sobre un presupuesto
+
+**Público:** Administrador/a · Propietario
+
+Su cliente aceptó un presupuesto y paga una parte antes de que usted empiece. Esa parte tiene su propia factura, con su IVA, y la factura final la descuenta.
+
+**Pasos**
+
+1. Abra el presupuesto aceptado, o el pedido confirmado hecho a partir de él, y elija **Pedir un anticipo** en **Más**. En el pedido también lo ofrece el formulario **Registrar un pago**, debajo de su indicación.
+2. Elija **Un porcentaje** (se propone el 30 %) o **Un importe**, que incluye el IVA. Fije la **Fecha de vencimiento** y toque **Comprobar la factura**: lee la base, el IVA y el total, repartidos entre los tipos del presupuesto. Todavía no se emite nada.
+3. Toque **Emitir la factura** y después **Abrir la factura** para enviarla como cualquier otra.
+4. Cuando el anticipo esté pagado, toque **Facturar el resto**, que aparece donde estaba **Facturar este presupuesto**. La comprobación muestra las líneas acordadas, debajo el anticipo que se descuenta y lo que queda.
+
+**Qué recibe el cliente.** Una factura con su propio número que nombra el presupuesto y, si pidió un porcentaje, ese porcentaje. En Francia el anticipo de un cliente particular se llama *arrhes*. La factura final nombra el número de la factura de anticipo.
+
+**Qué dice el presupuesto.** El presupuesto y su pedido muestran **Anticipo** con su importe y su factura, que se abre desde ahí. Debajo se lee cómo está pagado: aún sin pagar y el día en que vence, pagado en parte y lo que queda por pagar, **Hay un pago a la espera de aprobación.** o el día en que se pagó.
+
+**Si no está pagado.** El resto solo se puede facturar cuando el anticipo está pagado por completo. Hasta entonces **Comprobar la factura** dice lo que falta y ofrece dos caminos: **Registrar un pago**, o **Anular la factura de anticipo** con una factura rectificativa. Después factura el conjunto o pide otro anticipo. Si un pago espera aprobación, primero hay que aprobarlo.
+
+**Devolverlo.** Mientras el resto no esté facturado, emita una factura rectificativa de la factura de anticipo y devuelva el dinero. Después se abona primero la factura final: todo lo que se devolvió en una sola rectificativa, junto con la línea que descuenta el anticipo. Entonces se puede abonar la factura de anticipo.
+
+**Conviene saber**
+
+- Un presupuesto tiene un solo anticipo a la vez, superior a cero e inferior a su total. Cuando se ha abonado por completo, puede pedir otro.
+- Si el pedido quedó por debajo de su anticipo, el resto no se puede facturar: anule la factura de anticipo y facture el conjunto.
+- El anticipo sobre un presupuesto es posible donde el país de su empresa lo factura: hoy Francia y el Reino Unido. En los demás, la comprobación lo dice y usted factura el presupuesto completo.
+- Necesita el derecho a emitir facturas y tener activados los **Presupuestos de clientes**. Si están desactivados, el pedido sigue mostrando un anticipo ya pedido, y el resto se factura desde ahí.
+
+**Véase también:** [Seguir una factura](help:user.invoicing.open) · [Facturas rectificativas](help:user.money.invoices.credit-note) · [Devolver el importe de una rectificativa](help:user.money.invoices.pay-back)
 
 ### Pedidos de clientes
 
@@ -3907,7 +3938,7 @@ Un pedido confirmado nunca cambia. En **Correcciones**, **Modificar** abre otra 
 
 **Cómo se paga.** Un cliente puede tener una forma de pago habitual: elíjala en **Forma de pago habitual** en el editor del cliente (se muestra mientras los pedidos de clientes están activados). Un pedido nuevo de ese cliente la muestra en **Forma de pago** y la toma, salvo que elija otra forma o **Ninguna**. El pedido conserva su forma cuando la del cliente cambia después, y una vez confirmado el pedido su forma queda fijada con él; una modificación la conserva. El pedido y su confirmación impresa indican **Forma de pago:** junto a las condiciones de pago. Una vez facturado el pedido, el pedido y la lista dicen si su factura está **Sin pagar**, **Pagada en parte** con lo que queda pendiente, o **Pagada**: se lee en la factura y sus pagos, así que un pago anulado la vuelve a abrir. Una factura que anuló muestra **Factura anulada** y no debe nada; el pedido sigue facturado. Un abono reduce lo pendiente, y una factura abonada por completo muestra **Abonada**. Antes de la factura no se muestra nada. La factura del pedido toma la forma de pago: imprime la misma indicación **Forma de pago:** junto a sus condiciones de pago, y su formato electrónico también la indica, con su cuenta solo para una transferencia. Una factura sin pedido, o emitida antes, no indica ninguna forma. La forma de pago es una información: no añade gastos ni inicia ningún pago.
 
-**Pagado por adelantado.** Cuando llega dinero antes de la factura, abra el pedido confirmado y elija **Registrar un pago**: el cliente es el del pedido, la forma de pago la acordada en él y el importe lo que queda de su total; cambie lo que sea distinto. Los pagos de un pedido nunca superan su total. Como todo pago que registra para otra persona, espera su confirmación, y hasta entonces el pedido dice que el importe la espera. Un cliente sin cuenta no puede confirmarlo, lo hacen sus validadores: alguien que no sea usted, o usted como propietario si la regla de validación de los pagos dice **La propiedad puede validar lo propio**. Después el pedido dice cuánto se recibió por adelantado, y el dinero es un saldo a favor en la cuenta del cliente. No es una factura y no se calcula IVA sobre él: según la legislación aplicable a su empresa, un anticipo puede necesitar su propia factura. Una vez facturado, el pedido propone **Asignar … a esta factura**, que abre el pago con las facturas abiertas del cliente; nada se asigna solo. Si cancela el pedido, el saldo sigue en la cuenta del cliente. Una vez facturado el pedido, un pago se registra en su factura, como en cualquier otra: ábrala y pulse **Pago recibido**; la misma forma de pago y lo que queda pendiente ya están rellenados, véase [Seguir una factura](help:user.invoicing.open).
+**Pagado por adelantado.** Cuando llega dinero antes de la factura, abra el pedido confirmado y elija **Registrar un pago**: el cliente es el del pedido, la forma de pago la acordada en él y el importe lo que queda de su total; cambie lo que sea distinto. Los pagos de un pedido nunca superan su total. Como todo pago que registra para otra persona, espera su confirmación, y hasta entonces el pedido dice que el importe la espera. Un cliente sin cuenta no puede confirmarlo, lo hacen sus validadores: alguien que no sea usted, o usted como propietario si la regla de validación de los pagos dice **La propiedad puede validar lo propio**. Después el pedido dice cuánto se recibió por adelantado, y el dinero es un saldo a favor en la cuenta del cliente. No es una factura y no se calcula IVA sobre él: según la legislación aplicable a su empresa, un anticipo puede necesitar su propia factura. Si el pedido viene de un presupuesto y se puede pedir un anticipo, el formulario ofrece **Pedir un anticipo** debajo de esa frase: vea [Un anticipo sobre un presupuesto](help:user.money.quotes.deposit). Una vez facturado, el pedido propone **Asignar … a esta factura**, que abre el pago con las facturas abiertas del cliente; nada se asigna solo. Si cancela el pedido, el saldo sigue en la cuenta del cliente. Una vez facturado el pedido, un pago se registra en su factura, como en cualquier otra: ábrala y pulse **Pago recibido**; la misma forma de pago y lo que queda pendiente ya están rellenados, véase [Seguir una factura](help:user.invoicing.open).
 
 **Un descuento en el pedido.** En **Descuento del pedido**, en el editor, indique un porcentaje de 0 a 100 para todo el pedido. Cada línea que vende algo de su catálogo cuesta entonces su precio de lista menos ese porcentaje, y muestra **Descuento del pedido** con el precio de lista y el porcentaje al lado. Sustituye lo acordado con el cliente y una promoción, también cuando son más bajos: junto a la línea sigue leyendo cuál **sería el precio negociado**. Los precios introducidos a mano se mantienen, igual que las líneas que no venden nada del catálogo, por ejemplo unos gastos de envío, y los artículos sin precio de lista. El descuento se resta siempre del precio de lista, así que cuenta una sola vez por muchas veces que guarde. Vacíe el campo y guarde, y las líneas vuelven a sus precios configurados. Una modificación conserva el descuento y los precios confirmados; si cambia ahí el descuento, sus líneas se calculan de nuevo. El mayor descuento permitido es el ajuste **Descuento máximo de un pedido**. Un presupuesto no tiene este descuento.
 
@@ -8580,6 +8611,11 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 - **Quién hace qué.** En cuanto la empresa tiene varios miembros activos, un evento y un tiempo dicen quién lo hace. Un evento abierto que no hace nadie dice **nadie todavía**. En el formulario, el campo se llama **Quién lo hace**; con **Asignar** usted da un evento a otra persona.
 - **Hecho** guarda en un evento el día en que se hizo; **Reabrir** lo deshace.
 - En la pestaña **Equipo**, **Añadir al equipo** incorpora a un miembro o a un proveedor, con lo que hace. Un proveedor no recibe una cuenta por ello. Quien puede hacer pedidos abre un **Nuevo pedido de compra** desde la ficha de un proveedor del equipo; el proveedor y el proyecto ya están elegidos.
+- **La tarifa de un miembro.** Mientras **Tiempo de los miembros** esté activado, los miembros del equipo [registran su propio tiempo](help:user.invoicing.project-time). En la pestaña **Equipo**, **Fijar tarifa** dice a qué precio se factura una hora suya. Sin tarifa, un miembro no puede registrar tiempo; una tarifa nueva vale solo para el tiempo que se registre después.
+- **El tiempo que espera.** En la pestaña **Trabajo**, **A la espera de una decisión** muestra el tiempo de los miembros que nadie ha aceptado todavía o que se les devolvió. No cuenta en ningún total ni llega a ninguna factura. Mientras haya tiempo en espera, el proyecto no se puede cerrar: quien puede decidir lo acepta o lo rechaza en [Eventos](app:/events).
+
+![](assets/help/images/user-invoicing-project-waiting.es.b2f8d7b70.jpg)
+
 - Escriba un tiempo como lo dice: «2 d», «7,5 h», «1:30» o «90 min». Un día son ocho horas, y el campo muestra cómo lo leyó, por ejemplo «2 días = 16 h». Un número solo son horas.
 - Cuando el trabajo lo hace un autónomo, elija el proveedor y escriba el **Coste sin IVA / h** junto a su precio. Empieza con lo último que pidió ese proveedor en este proyecto o, si no, en otro.
 - **Elegir el trabajo de una factura.** Toque **Facturar tiempo y ventas** en la parte superior del resumen. Todo lo que está listo hasta hoy aparece marcado, 100 líneas como máximo; el trabajo de un día posterior está en **Previsto para más tarde**, sin marca, y un evento programado no se ofrece. Debajo figuran el **Total sin IVA** de lo marcado y la **Fecha de la prestación**, el último día marcado. **Crear borrador** abre el borrador; revíselo y emítalo como cualquier factura.
@@ -8599,6 +8635,30 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 - **Cuando otra persona ha cambiado el proyecto entretanto.** Los cambios en campos distintos se conservan ambos. Si los dos cambiaron el mismo campo, el formulario lo nombra y no guarda nada. Toque otra vez **Guardar** para que valga lo que escribió, o **Volver a cargar el proyecto** para ver cómo está ahora; lo que escribió se pierde entonces.
 
 **Véase también:** [Emitir una factura](help:user.invoicing.new-invoice)
+
+### Registrar su tiempo en un proyecto
+
+**Público:** Miembro · Administrador/a · Propietario
+
+Ha trabajado en un proyecto y sus horas deben contar para él. Las registra usted mismo y ve si se aceptaron. La página no le muestra ninguna tarifa ni ningún cliente.
+
+![](assets/help/images/user-invoicing-project-time.es.b2f8d7b70.jpg)
+
+**Pasos**
+
+1. Abra [Tiempo](app:/time) en el menú y toque **Registrar tiempo**.
+2. Elija el **Proyecto**. Si solo está en un equipo, ya está elegido.
+3. Indique el **Día** y la **Duración**, por ejemplo «2 h» o «1:30». **Hora de inicio (opcional)** guarda la hora a la que empezó.
+4. Diga en **¿Qué ha hecho?** cuál fue el trabajo y toque **Guardar**.
+
+**Conviene saber**
+
+- **Quién puede registrar.** **Tiempo** está en el menú mientras **Tiempo de los miembros** esté activado en [Funciones](app:/features), para quien tiene el derecho **Anotar el propio tiempo en proyectos**. El formulario ofrece los proyectos abiertos cuyo equipo le nombra. Si dice que falta su tarifa, pregunte a quien lleva el proyecto.
+- **Lo que el formulario rechaza.** Un día que aún no ha llegado, un día fuera de las fechas del proyecto y más de 24 horas en una entrada. Lo dice en el campo, antes de enviar nada.
+- **Hasta que se acepta.** En **Mi tiempo** dice **A la espera de una decisión**; **Retirar** se lo devuelve. Un tiempo rechazado, o que nadie responde en siete días, también vuelve a usted: dice **Aún no cuenta: corríjalo o quítelo**, con el motivo si se dio alguno. Toque **Corregir y volver a enviar** o **Quitar**: hasta entonces no cuenta.
+- **Aceptado**, el tiempo cuenta para el proyecto y usted ya no puede cambiarlo. Si su negocio no pide ninguna decisión, su tiempo queda aceptado en cuanto lo guarda.
+
+**Véase también:** [Aceptar o rechazar una solicitud](help:user.collaborate.accept) · [Llevar un proyecto de cliente](help:user.invoicing.projects)
 
 ### Planificar un proyecto
 
@@ -10625,7 +10685,7 @@ Un nivel es un paso dentro de un proceso; un complemento es una capacidad que ac
 
 - **Presupuestos**: una oferta se convierte en factura cuando el cliente la acepta.
 - **Pedidos de clientes**: lo que un cliente ha pedido se entrega y se factura de una vez o en varios pasos.
-- **Proyectos**: un servicio encargado se sigue de principio a fin, con tareas e hitos.
+- **Proyectos**: un servicio encargado se sigue de principio a fin, con tareas e hitos. El interruptor **Tiempo de los miembros**, en [Funciones](app:/features), se activa a la vez: los miembros del equipo de un proyecto [registran sus propias horas](help:user.invoicing.project-time).
 - **Venta en caja**: usted vende en el mostrador, con tickets, efectivo y cierre del día.
 - **Membresías en factura**: la membresía se factura por adelantado, y el uso adicional a fin de mes.
 - **Recordatorios de pago**: las facturas impagadas se reclaman por correo electrónico, según un calendario.
@@ -11212,7 +11272,7 @@ Usted quiere decidir, acto por acto, si una segunda persona debe estar de acuerd
 
 | Grupo | Dominios, en palabras sencillas | Mientras espera |
 |---|---|---|
-| **Finanzas** | Un pago, un gasto, un servicio, una factura conciliada con su pago, una factura emitida o anulada, un reembolso, una condonación, un acuerdo de precios, un gasto compartido, un gasto programado, un cambio de condiciones de pago, una salida anticipada, un registro de uso eliminado | El importe no cuenta en el estado de cuenta de nadie. |
+| **Finanzas** | Un pago, un gasto, un servicio, una factura conciliada con su pago, una factura emitida o anulada, un reembolso, una condonación, un acuerdo de precios, un gasto compartido, un gasto programado, un cambio de condiciones de pago, una salida anticipada, un registro de uso eliminado, el **Tiempo en un proyecto** que registró un miembro | El importe no cuenta en el estado de cuenta de nadie. |
 | **Reservas** | **Medias jornadas extra** que pide un miembro, **Reservas de espacios enteros**, una reserva hecha para un miembro por un administrador, una **Eliminación de reserva**, un **Registro tardío en una clase** tras el cierre de la asistencia, un **Sustituto para una sesión** que pide quien imparte | El puesto se queda como estaba. |
 | **Personas y roles** | **Nuevo miembro**, un cambio de rol, un cambio de estado, un cambio de suscripción, un cambio de la matriz de permisos | La persona conserva el acceso que tiene ahora. |
 
@@ -11244,6 +11304,7 @@ Todo dominio empieza con **Hereda la predeterminada**: una validación de cualqu
 - Nadie valida su propio acto. Espera a otra persona, salvo que esté activada la excepción del propietario o que el propietario sea la única persona que puede decidir. Entonces decide él, y queda registrado.
 - Cada decisión queda registrada: quién, cuándo, sobre qué.
 - Una solicitud a la que nadie responde caduca a los siete días, al barrerla la próxima vez que alguien abre Eventos. Un acto que un administrador hizo por un miembro se confirma automáticamente.
+- El **Tiempo en un proyecto** espera el sí de un propietario o de un administrador mientras usted no cambie su regla; mientras espera, no cuenta en ningún total del proyecto. Para que cuente de inmediato, abra [Espacio](app:/workspace-settings), toque **Negocio** → **Valores de los ajustes** y desactive **El tiempo de los miembros espera un sí**.
 
 **Véase también:** [Reglas de validación, dominio por dominio](help:user.validation.overview) · [Quién puede validar](help:user.validation.who-may) · [Validación automática](help:user.validation.auto-validate-admin)
 
@@ -11301,6 +11362,7 @@ Usted quiere estar seguro de que toda solicitud para la que crea una regla puede
 
 **Conviene saber**
 
+- Quien pide no se cuenta. Con un propietario y un administrador, una regla que pide dos se queda corta: cuando pide el administrador, solo queda el propietario.
 - El propio editor dice **No hay suficientes validadores elegibles.** cuando un recuento supera claramente a las personas disponibles. No detecta todos los casos.
 - Un propietario solo decide su propia solicitud cuando la regla pide una persona: ofrece **Decidirlo usted mismo**. Una regla que pide dos se queda como está y espera: añada un administrador, o reduzca el número.
 - Poner en pausa o retirar a un administrador puede dejar corta una regla. Vuelva a contar tras cada cambio de equipo.

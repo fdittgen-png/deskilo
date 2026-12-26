@@ -965,7 +965,7 @@
 <ul>
 <li><strong>Presupuestos</strong>: una oferta se convierte en factura cuando el cliente la acepta.</li>
 <li><strong>Pedidos de clientes</strong>: lo que un cliente ha pedido se entrega y se factura de una vez o en varios pasos.</li>
-<li><strong>Proyectos</strong>: un servicio encargado se sigue de principio a fin, con tareas e hitos.</li>
+<li><strong>Proyectos</strong>: un servicio encargado se sigue de principio a fin, con tareas e hitos. El interruptor <strong>Tiempo de los miembros</strong>, en <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/features">Funciones</a>, se activa a la vez: los miembros del equipo de un proyecto <a href="es.html#user.invoicing.project-time">registran sus propias horas</a>.</li>
 <li><strong>Venta en caja</strong>: usted vende en el mostrador, con tickets, efectivo y cierre del día.</li>
 <li><strong>Membresías en factura</strong>: la membresía se factura por adelantado, y el uso adicional a fin de mes.</li>
 <li><strong>Recordatorios de pago</strong>: las facturas impagadas se reclaman por correo electrónico, según un calendario.</li>
@@ -2259,7 +2259,7 @@
 <tbody>
 <tr>
 <td><strong>Finanzas</strong></td>
-<td>Un pago, un gasto, un servicio, una factura conciliada con su pago, una factura emitida o anulada, un reembolso, una condonación, un acuerdo de precios, un gasto compartido, un gasto programado, un cambio de condiciones de pago, una salida anticipada, un registro de uso eliminado</td>
+<td>Un pago, un gasto, un servicio, una factura conciliada con su pago, una factura emitida o anulada, un reembolso, una condonación, un acuerdo de precios, un gasto compartido, un gasto programado, un cambio de condiciones de pago, una salida anticipada, un registro de uso eliminado, el <strong>Tiempo en un proyecto</strong> que registró un miembro</td>
 <td>El importe no cuenta en el estado de cuenta de nadie.</td>
 </tr>
 <tr>
@@ -2339,6 +2339,7 @@
 <li>Nadie valida su propio acto. Espera a otra persona, salvo que esté activada la excepción del propietario o que el propietario sea la única persona que puede decidir. Entonces decide él, y queda registrado.</li>
 <li>Cada decisión queda registrada: quién, cuándo, sobre qué.</li>
 <li>Una solicitud a la que nadie responde caduca a los siete días, al barrerla la próxima vez que alguien abre Eventos. Un acto que un administrador hizo por un miembro se confirma automáticamente.</li>
+<li>El <strong>Tiempo en un proyecto</strong> espera el sí de un propietario o de un administrador mientras usted no cambie su regla; mientras espera, no cuenta en ningún total del proyecto. Para que cuente de inmediato, abra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/workspace-settings">Espacio</a>, toque <strong>Negocio</strong> → <strong>Valores de los ajustes</strong> y desactive <strong>El tiempo de los miembros espera un sí</strong>.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="es.html">Reglas de validación, dominio por dominio</a> · <a href="es.html">Quién puede validar</a> · <a href="es.html">Validación automática</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/setup-people-validation-overview.es.b8fa17aa9.jpg" alt="Validación: de qué se compone una regla"></div><button class="zoom" type="button" aria-label="Ampliar la captura: Validación: de qué se compone una regla">⤢</button></figure><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/setup-people-validation-sheet.es.b8fa17aa9.jpg" alt="Validación: de qué se compone una regla"></div><button class="zoom" type="button" aria-label="Ampliar la captura: Validación: de qué se compone una regla">⤢</button></figure></div></article><article class="section no-media" id="setup.people.presets" data-roles="owner"><header><h3>Tres ajustes preestablecidos para copiar <a class="permalink" href="#setup.people.presets" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propietario</span></div></header><div class="body"><p>Usted quiere un conjunto de reglas que pueda copiar hoy y afinar después. Elija uno; todos se apoyan en el alcance por defecto, el propietario y los administradores, así que no hace falta ninguna función adicional.</p>
@@ -2425,6 +2426,7 @@
 </ol>
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
+<li>Quien pide no se cuenta. Con un propietario y un administrador, una regla que pide dos se queda corta: cuando pide el administrador, solo queda el propietario.</li>
 <li>El propio editor dice <strong>No hay suficientes validadores elegibles.</strong> cuando un recuento supera claramente a las personas disponibles. No detecta todos los casos.</li>
 <li>Un propietario solo decide su propia solicitud cuando la regla pide una persona: ofrece <strong>Decidirlo usted mismo</strong>. Una regla que pide dos se queda como está y espera: añada un administrador, o reduzca el número.</li>
 <li>Poner en pausa o retirar a un administrador puede dejar corta una regla. Vuelva a contar tras cada cambio de equipo.</li>

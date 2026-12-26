@@ -138,7 +138,7 @@ void main() {
     final due = day.add(const Duration(days: 14));
 
     final expectedQuote = await nextInvoiceNumber();
-    final accepted = quotes.singleWhere((q) => q.status == QuoteStatus.accepted && q.order == null);
+    final accepted = quotes.singleWhere((q) => q.status == QuoteStatus.accepted && q.order == null && q.deposit == null);
     final commands = container.read(customerQuoteCommandProvider);
     final prep = await commands.prepareConversion(id, accepted.id, serviceDate: day, dueOn: due);
     final converted = await commands.convert(id, accepted.id,

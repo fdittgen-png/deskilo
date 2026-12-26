@@ -213,7 +213,11 @@ enum WorkspacePermission {
 
   /// States, corrects and ends the terms of everybody employed, and reads and states their bank accounts. Not an admin
   /// default: the owner's side holds it.
-  managePay;
+  managePay,
+
+  /// Records the member's own time on the projects whose team names them, and nothing else of a project. An everyday
+  /// right of the members, given like the others of that group.
+  recordProjectTime;
 
   /// The wire name — identical to the Dart name, pinned by test.
   String get wireName => name;
@@ -394,6 +398,7 @@ const _everydayPermissionNames = [
   'viewDirectory',
   'viewMyMoney',
   'viewDocuments',
+  'recordProjectTime',
 ];
 
 /// A matrix that gives members and administrators the everyday features

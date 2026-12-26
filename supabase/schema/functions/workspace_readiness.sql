@@ -67,17 +67,7 @@ begin
   select coalesce(jsonb_agg(p.event_type), '[]'::jsonb) into v_short
     from public.validation_policies p
    where p.workspace_id = p_workspace_id
-     and p.required_count > (
-       select count(*) from public.members m
-        where m.workspace_id = p_workspace_id and m.status = 'active'
-          and (m.is_owner
-               or coalesce(p.validator_scope, 'admins') = 'members'
-               or (coalesce(p.validator_scope, 'admins') = 'listed'
-                   and m.id = any(p.eligible_admin_ids))
-               or (coalesce(p.validator_scope, 'admins') = 'admins'
-                   and m.is_admin and p.admins_may_validate
-                   and (cardinality(p.eligible_admin_ids) = 0
-                        or m.id = any(p.eligible_admin_ids)))));
+     and public.validation_rule_short(p);
   -- #1636 (0294) — assistant access is optional, and listed only while
   -- mcpAccess is on. Two of its gates are readable here: the owner's
   -- exposure of this workspace (0271) and the caller's own current

@@ -96,6 +96,12 @@ enum StandaloneDraftFact {
   approvalRequired('approval_required'),
   salesTaxUnsupported('sales_tax_unsupported'),
 
+  /// The deposit invoice of the quote is not covered by confirmed money.
+  depositUnpaid('deposit_unpaid'),
+
+  /// The deposit is higher than what is left to invoice at one of the rates.
+  depositExceeds('deposit_exceeds'),
+
   /// A key this list does not have: an invoice essential (0365) or one from a
   /// newer server, worded by the invoice's own missing labels.
   unknown('');

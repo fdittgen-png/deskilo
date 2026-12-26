@@ -965,7 +965,7 @@
 <ul>
 <li><strong>Preventivi</strong>: un'offerta diventa una fattura quando il cliente la accetta.</li>
 <li><strong>Ordini clienti</strong>: quanto un cliente ha ordinato viene consegnato e fatturato in una o più volte.</li>
-<li><strong>Progetti</strong>: un servizio ordinato è seguito dall'inizio alla fine, con attività e tappe.</li>
+<li><strong>Progetti</strong>: un servizio ordinato è seguito dall'inizio alla fine, con attività e tappe. L'interruttore <strong>Tempo dei membri</strong>, in <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/features">Funzionalità</a>, si attiva insieme: i membri del team di un progetto <a href="it.html#user.invoicing.project-time">registrano da sé le proprie ore</a>.</li>
 <li><strong>Vendita alla cassa</strong>: Lei vende al banco, con scontrini, contanti e chiusura della giornata.</li>
 <li><strong>Abbonamenti in fattura</strong>: l'abbonamento è fatturato in anticipo, l'uso oltre l'abbonamento a fine mese.</li>
 <li><strong>Solleciti di pagamento</strong>: le fatture non pagate sono sollecitate per e-mail, secondo un calendario.</li>
@@ -2259,7 +2259,7 @@
 <tbody>
 <tr>
 <td><strong>Denaro</strong></td>
-<td>Un pagamento, una spesa, un servizio, una fattura abbinata al suo pagamento, una fattura emessa o annullata, un rimborso, uno stralcio, un accordo sul prezzo, una spesa condivisa, una spesa programmata, una modifica delle condizioni di pagamento, una partenza anticipata, un rilevamento di utilizzo rimosso</td>
+<td>Un pagamento, una spesa, un servizio, una fattura abbinata al suo pagamento, una fattura emessa o annullata, un rimborso, uno stralcio, un accordo sul prezzo, una spesa condivisa, una spesa programmata, una modifica delle condizioni di pagamento, una partenza anticipata, un rilevamento di utilizzo rimosso, il <strong>Tempo su un progetto</strong> registrato da un membro</td>
 <td>L’importo non conta sull’estratto conto di nessuno.</td>
 </tr>
 <tr>
@@ -2339,6 +2339,7 @@
 <li>Nessuno convalida un proprio atto. Attende qualcun altro, a meno che non sia attiva l’eccezione del proprietario o che il proprietario sia l’unica persona a poter decidere. Allora decide lui, e viene registrato.</li>
 <li>Ogni decisione è registrata: chi, quando, su che cosa.</li>
 <li>Una richiesta a cui nessuno risponde scade dopo sette giorni, con una verifica alla prossima apertura di Eventi da parte di chiunque. Un atto che un amministratore ha compiuto per un membro viene invece confermato automaticamente.</li>
+<li>Il <strong>Tempo su un progetto</strong> attende il sì di un proprietario o di un amministratore finché Lei non cambia la sua regola; mentre attende, non conta in nessun totale del progetto. Perché conti subito, apra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/workspace-settings">Spazio di lavoro</a>, tocchi <strong>Attività</strong> → <strong>Valori delle impostazioni</strong> e disattivi <strong>Il tempo dei membri attende un sì</strong>.</li>
 </ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="it.html#user.validation.overview">Regole di convalida, ambito per ambito</a> · <a href="it.html">Chi può convalidare</a> · <a href="it.html#user.validation.auto-validate-admin">Convalida automatica</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/setup-people-validation-overview.it.b8fa17aa9.jpg" alt="Convalida: di che cosa è fatta una regola"></div><button class="zoom" type="button" aria-label="Ingrandisci lo screenshot: Convalida: di che cosa è fatta una regola">⤢</button></figure><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/setup-people-validation-sheet.it.b8fa17aa9.jpg" alt="Convalida: di che cosa è fatta una regola"></div><button class="zoom" type="button" aria-label="Ingrandisci lo screenshot: Convalida: di che cosa è fatta una regola">⤢</button></figure></div></article><article class="section no-media" id="setup.people.presets" data-roles="owner"><header><h3>Tre modelli da copiare <a class="permalink" href="#setup.people.presets" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Proprietario</span></div></header><div class="body"><p>Vuole un insieme di regole da copiare oggi e affinare in seguito. Ne scelga uno; ciascuno si basa sull’ambito predefinito, proprietario e amministratori, quindi non serve alcuna funzionalità aggiuntiva.</p>
@@ -2425,6 +2426,7 @@
 </ol>
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
+<li>Chi chiede non viene contato. Con un proprietario e un amministratore, una regola che ne chiede due resta scoperta: quando chiede l’amministratore, resta solo il proprietario.</li>
 <li>L’editor stesso dice <strong>Validatori idonei insufficienti.</strong> quando un conteggio supera chiaramente le persone disponibili. Non intercetta tutti i casi.</li>
 <li>Un proprietario solo decide la propria richiesta quando la regola chiede una persona: offre <strong>Decidere da sé</strong>. Una regola che ne chiede due resta com’è e attende: aggiunga un amministratore, oppure riduca il numero.</li>
 <li>Mettere in pausa o rimuovere un amministratore può lasciare una regola scoperta. Ricontei dopo ogni cambio di squadra.</li>

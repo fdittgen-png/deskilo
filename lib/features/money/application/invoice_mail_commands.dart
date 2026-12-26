@@ -49,6 +49,9 @@ class InvoiceMailUnreached extends InvoiceMailAnswer {
 typedef InvoiceMailAmounts = ({
   String currency,
   int totalCents,
+
+  /// Whether the document is a credit note, which may also come to zero.
+  bool credit,
   int owedCents,
   DateTime? dueOn,
 });
@@ -75,7 +78,7 @@ class InvoiceMailCommands {
     final language = document.language;
     final spelled = moneyFormat(amounts.currency, locale: language);
     final due = amounts.dueOn;
-    final credit = amounts.totalCents < 0;
+    final credit = amounts.credit;
     return InvoiceMailLetter(
       language: language,
       subject: credit
