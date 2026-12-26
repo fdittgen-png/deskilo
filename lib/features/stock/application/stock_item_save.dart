@@ -271,6 +271,7 @@ class StockItemSave {
             vatRateId: values.vatRateId == stored.vatRateId ? null : values.vatRateId,
             description: values.description == stored.description ? null : values.description,
           ),
+          seen: (name: stored.name, priceCents: stored.priceCents, vatRateId: stored.vatRateId ?? '', description: stored.description),
         );
       case StockItemPart.settings:
         final config = await _settings(item);

@@ -99,7 +99,7 @@ abstract final class ServiceEditor {
         final saver = ref.read(saveServiceProvider);
         saved = besideGoods
             ? await saver.changeBesideGoods(service!, draft)
-            : await saver.save(workspaceId, draft, serviceId: service?.id, requestId: requestId);
+            : await saver.save(workspaceId, draft, seen: service, requestId: requestId);
       },
     )) {
       return null;

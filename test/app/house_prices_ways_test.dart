@@ -28,7 +28,7 @@ class _Catalogue implements CommercialTermsRepository {
   Package package = const Package(id: 'ten', workspaceId: 'house', name: 'Ten days', days: 10, priceCents: 0, active: false, vatRateId: 'r-std');
 
   @override
-  Future<ServiceItem> updateService(String serviceId, ServiceChange change) async => service = service.copyWith(
+  Future<ServiceItem> updateService(ServiceItem seen, ServiceChange change) async => service = service.copyWith(
     priceCents: change.priceCents ?? service.priceCents, active: change.active ?? service.active, vatRateId: change.vatRateId ?? service.vatRateId);
 
   @override

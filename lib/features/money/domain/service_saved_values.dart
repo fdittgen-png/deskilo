@@ -1,0 +1,111 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// An item of the catalogue is saved value by value: what the form showed and what it holds now, for the values that
+// differ alone. The server refuses the save when one of them is no longer what was shown, so two people who change the
+// same item do not undo each other.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show SupplyClass;
+
+import '../../../core/data/moved_value.dart';
+import '../../../core/failure/app_failure.dart';
+import 'item_promotion_row.dart';
+import 'service_item.dart';
+
+/// The values of an item that are saved, under the names of their columns and in the order the server names them.
+const serviceSavedColumns = [
+  'name', 'price_cents', 'active', 'vat_rate_id', 'supply_class', //
+  'description', 'duration_minutes', 'category_id', 'is_public',
+  'offer_unit', 'offer_resource', 'offer_party_size', 'offer_eligibility', 'offer_fees_cents',
+  'offered_as', 'usual_capacity', 'level', 'room_kind', 'delivery', 'session_join',
+  'session_buffer_before_minutes', 'session_buffer_after_minutes', 'session_step_minutes', 'session_deposit_percent',
+  'promo_price_cents', 'promo_from', 'promo_until',
+];
+
+/// Empty text is stored as no value.
+String? _stored(String text) => text.trim().isEmpty ? null : text.trim();
+
+/// The values [service] holds, as their columns store them. A value only a newer server knows is left out: this app
+/// cannot say what it is.
+Map<String, Object?> serviceSavedValues(ServiceItem service) {
+  final session = service.session;
+  return {
+    'name': service.name,
+    'price_cents': service.priceCents,
+    'active': service.active,
+    'vat_rate_id': _stored(service.vatRateId),
+    if (service.supplyClass != SupplyClass.unknown) 'supply_class': service.supplyClass.wire,
+    ...ServiceDetails.of(service).toRow(),
+    if (session.offeredAs != ServiceOffer.unknown) 'offered_as': session.offeredAs?.wire,
+    // as they are stored, also beside an item that is not offered as a session
+    'usual_capacity': session.usualCapacity,
+    'level': _stored(session.level),
+    'room_kind': _stored(session.roomKind),
+    if (session.delivery != ServiceDelivery.unknown) 'delivery': session.delivery?.wire,
+    if (session.join != ServiceJoin.unknown) 'session_join': session.join?.wire,
+    ...session.appointment.toRow(),
+    ...itemPromotionRow(service.promotion),
+  };
+}
+
+/// What a save sends: for each value that differs, what the form showed and what it is to be.
+typedef ServiceValues = ({Map<String, Object?> seen, Map<String, Object?> changed});
+
+/// The values in which [change] differs from [seen]. One that is the same is in neither map, so nothing of it is sent.
+ServiceValues changedServiceValues(ServiceItem seen, ServiceChange change) {
+  final shown = {...serviceSavedValues(seen), ...change.told};
+  final wanted = <String, Object?>{
+    'name': ?change.name?.trim(),
+    'price_cents': ?change.priceCents,
+    'active': ?change.active,
+    if (change.vatRateId case final rate?) 'vat_rate_id': _stored(rate),
+    if (change.supplyClass case final supply? when supply != SupplyClass.unknown) 'supply_class': supply.wire,
+    ...?change.details?.toRow(),
+    ...?change.session?.toRow(),
+    if (change.promotion case final promotion?) ...itemPromotionRow(promotion),
+  };
+  final moved = [
+    for (final column in serviceSavedColumns)
+      if (wanted.containsKey(column) && !change.left.contains(column) && wanted[column] != shown[column]) column,
+  ];
+  return (
+    seen: {for (final column in moved) column: shown[column]},
+    changed: {for (final column in moved) column: wanted[column]},
+  );
+}
+
+/// [service] with [values] stored in their columns, for a store kept in memory.
+ServiceItem serviceWithValues(ServiceItem service, Map<String, Object?> values) {
+  final row = {...serviceSavedValues(service), ...values};
+  return service.copyWith(
+    name: row['name']! as String,
+    priceCents: row['price_cents']! as int,
+    active: row['active']! as bool,
+    vatRateId: row['vat_rate_id'] as String? ?? '',
+    supplyClass: SupplyClass.fromWire(row['supply_class'] as String?),
+    description: row['description'] as String? ?? '',
+    durationMinutes: row['duration_minutes'] as int?,
+    categoryId: row['category_id'] as String? ?? '',
+    isPublic: row['is_public']! as bool,
+    offerTerms: ServiceOfferTerms.fromRow(row),
+    session: ServiceSessionFacts.fromRow({...service.session.ruleOverrides, ...row}),
+    promotion: itemPromotionFromRow(row),
+  );
+}
+
+/// Somebody else changed a value of the item since the form showed it; nothing was saved.
+class ServiceChangedMeanwhile implements TypedRefusal {
+  const ServiceChangedMeanwhile(this.values);
+
+  /// The refusal in the [detail] of the server's answer to a save that named [seen]; null when it says something else.
+  static ServiceChangedMeanwhile? fromDetail(Object? detail, {required Map<String, Object?> seen}) {
+    if (detail is! Map || detail['reason'] != 'changed_meanwhile' || detail['fields'] is! List) return null;
+    return ServiceChangedMeanwhile([
+      for (final field in detail['fields'] as List) ?MovedValue.fromJson(field, seen: seen),
+    ]);
+  }
+
+  /// The values that moved, in the order of the form.
+  final List<MovedValue> values;
+
+  @override
+  String toString() => 'ServiceChangedMeanwhile(${values.map((v) => v.column).join(', ')})';
+}

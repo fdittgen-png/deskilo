@@ -4,6 +4,7 @@ import 'package:deskilo/features/money/domain/fee_band.dart';
 import 'package:deskilo/features/money/domain/package.dart';
 import 'package:deskilo/features/money/domain/price_negotiation.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
+import 'package:deskilo/features/money/domain/service_saved_values.dart';
 import 'package:deskilo/features/money/domain/subscription_levels.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
@@ -131,30 +132,25 @@ class DemoCommercialTerms implements CommercialTermsRepository {
     String? name,
     int? priceCents,
     String? vatRateId,
-  }) => updateService(serviceId, ServiceChange(name: name, priceCents: priceCents, vatRateId: vatRateId, active: on));
+  }) => updateService(
+    _m.services[_at(serviceId)],
+    ServiceChange(name: name, priceCents: priceCents, vatRateId: vatRateId, active: on),
+  );
+
+  /// Where the service [serviceId] stands in the store.
+  int _at(String serviceId) {
+    final i = _m.services.indexWhere((s) => s.id == serviceId);
+    return i < 0 ? throw StateError('unknown service') : i;
+  }
 
   @override
-  Future<ServiceItem> updateService(String serviceId, ServiceChange change) async {
-    final i = _m.services.indexWhere((s) => s.id == serviceId);
-    if (i < 0) throw StateError('unknown service');
-    final d = change.details ?? ServiceDetails.of(_m.services[i]);
-    final updated = _m.services[i].copyWith(
-      description: d.description,
-      durationMinutes: d.durationMinutes,
-      category: d.category,
-      categoryId: d.categoryId,
-      isPublic: d.isPublic,
-      offerTerms: d.offerTerms, // #2833
-      supplyClass: change.supplyClass ?? _m.services[i].supplyClass,
-      session: change.session ?? _m.services[i].session, // #3630
-      promotion: change.promotion ?? _m.services[i].promotion, // #4681
-      name: change.name ?? _m.services[i].name,
-      priceCents: change.priceCents ?? _m.services[i].priceCents,
-      active: change.active ?? _m.services[i].active,
-      vatRateId: change.vatRateId ?? _m.services[i].vatRateId,
-    );
-    _m.services[i] = updated;
-    return updated;
+  Future<ServiceItem> updateService(ServiceItem seen, ServiceChange change) async {
+    final i = _at(seen.id);
+    final values = changedServiceValues(seen, change);
+    final label = change.details?.category;
+    // the label is the category's own on the server; this store keeps it beside the id
+    final stored = label == null || label == seen.category ? _m.services[i] : _m.services[i].copyWith(category: label);
+    return _m.services[i] = values.changed.isEmpty ? stored : serviceWithValues(stored, values.changed);
   }
 
   @override

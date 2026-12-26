@@ -4,7 +4,7 @@
 // dates are business dates, written as days; a promotion without a price writes none.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 
-import '../domain/item_promotion.dart';
+import 'item_promotion.dart';
 
 /// The promotion [row] holds; [ItemPromotion.none] when it has no price.
 ItemPromotion itemPromotionFromRow(Map<String, Object?> row) {

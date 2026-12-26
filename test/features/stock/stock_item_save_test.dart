@@ -27,7 +27,7 @@ class _Server implements StockServiceCreator, StockConfigCommands, StockRegistry
   }
 
   @override
-  Future<void> change(String itemId, StockServiceChange c) async =>
+  Future<void> change(String itemId, StockServiceChange c, {required StockServiceFacts seen}) async =>
       _call('service ${c.name} ${c.priceCents} ${c.vatRateId} ${c.description}');
 
   @override

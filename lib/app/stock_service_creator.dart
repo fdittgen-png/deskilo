@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/money/application/save_service.dart';
 import '../features/money/domain/service_item.dart';
+import '../features/money/domain/service_saved_values.dart';
 import '../features/money/providers/money_providers.dart';
 import '../features/stock/domain/stock_service_creator.dart';
 import '../features/workspace/providers/workspace_providers.dart';
@@ -54,24 +55,27 @@ class MoneyStockServiceCreator implements StockServiceCreator {
   }
 
   @override
-  Future<void> change(String itemId, StockServiceChange change) async {
-    // a new description is sent with the other words of the service beside it: those must be the ones of now
-    final service = await _service(itemId, again: change.description != null);
+  Future<void> change(String itemId, StockServiceChange change, {required StockServiceFacts seen}) async {
+    final service = await _service(itemId);
     if (service == null) throw StateError('the service of the item is not there');
-    await _ref.read(saveServiceProvider).changeGoods(
-      service,
-      name: change.name,
-      priceCents: change.priceCents,
-      vatRateId: change.vatRateId,
-      description: change.description,
-    );
+    try {
+      await _ref.read(saveServiceProvider).changeGoods(
+        // what the form showed, not what the list holds by now: the server compares the change with it
+        service.copyWith(name: seen.name, priceCents: seen.priceCents, vatRateId: seen.vatRateId, description: seen.description),
+        name: change.name,
+        priceCents: change.priceCents,
+        vatRateId: change.vatRateId,
+        description: change.description,
+      );
+    } on ServiceChangedMeanwhile catch (e, st) {
+      Error.throwWithStackTrace(StockServiceMoved(e.values), st);
+    }
   }
 
-  /// The service [itemId] is, as last read. The list is read anew when [again] is asked, and when the item is not in
-  /// it: one made a moment ago cannot be.
-  Future<ServiceItem?> _service(String itemId, {bool again = false}) async {
+  /// The service [itemId] is, as last read. The list is read anew when the item is not in it: one made a moment ago
+  /// cannot be.
+  Future<ServiceItem?> _service(String itemId) async {
     ServiceItem? of(List<ServiceItem> services) => services.where((s) => s.id == itemId).firstOrNull;
-    final known = again ? null : of(await _ref.read(allServicesProvider.future));
-    return known ?? of(await _ref.refresh(allServicesProvider.future));
+    return of(await _ref.read(allServicesProvider.future)) ?? of(await _ref.refresh(allServicesProvider.future));
   }
 }
