@@ -5,7 +5,7 @@
 -- another business is neither found nor booked, without a reason. A teacher finds their own clients only. Nothing opens for
 -- the customer: no login, no right, no place in the directory, no desk. Rolled back.
 begin;
-select plan(46);
+select plan(47);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00014060' || lpad(n::text, 4, '0'))::uuid;
@@ -293,7 +293,8 @@ select pg_temp.u(1055), pg_temp.u(101), pg_temp.u(203), 'leave', d::timestamp at
 select is(pg_temp.f(pg_temp.run_as(1, format('select public.absence_sessions_v1(%L, %L)::text', pg_temp.u(101), pg_temp.u(1055))),
                     'sessions.0.people.0.person'), 'Nadia Rocher', 'what her absence touches names Nadia, who is to be told');
 
--- ── a guest who bought a pass online ──
+-- ── a guest who bought a pass online, where the business also takes requests for a class ──
+update public.workspaces set feature_flags = feature_flags || '{"sessionRequests": true}' where id = pg_temp.u(101);
 do $$ begin
   perform set_config('t.bought', pg_temp.run_as(7, format('select public.class_buy_v1(%L, %L, %L, %L, %L::jsonb)::text', pg_temp.u(101),
     pg_temp.u(1061), pg_temp.u(707), pg_temp.u(901),
@@ -305,6 +306,11 @@ end $$;
 select is(pg_temp.f(current_setting('t.bought'), 'state') || ' | ' || pg_temp.finds(4, 'gaston') || ' | ' || pg_temp.roster(4, 707),
           'held | Gaston Roux | Gaston Roux', 'Gaston is found by the name he gave for the invoice, and the roster says it too, not the number of his guest record');
 select is(pg_temp.finds(4, 'guest'), 'nobody', 'nobody is found by such a number');
+update public.sessions set join_mode = 'request' where id = pg_temp.u(708);
+select is(pg_temp.run_as(7, format('select public.class_reserve_v1(%L, %L)::text', pg_temp.u(101), pg_temp.u(708))),
+          'ERR DKO08 request_needed', 'a class that asks first is not taken by a guest who holds a pass');
+update public.sessions set join_mode = null where id = pg_temp.u(708);
+update public.workspaces set feature_flags = feature_flags - 'sessionRequests' where id = pg_temp.u(101);
 select is(pg_temp.f(pg_temp.act(4, 'session_check_in_v1', 1062, (pg_temp.b('gaston', 707)).id), 'state'), 'attended', 'the desk checks him in');
 do $$ begin
   perform set_config('t.again', pg_temp.book(4, 1063, 708, 'gaston'), true);

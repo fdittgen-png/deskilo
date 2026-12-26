@@ -12,6 +12,7 @@
 --   * A customer is no part of the directory: the search finds one for whoever books for anyone, and for a teacher whose own
 --     client they are. The right to see the directory finds the active members, as before, and no customer.
 --   * session_person_name says what that person is called, wherever a booked person is named.
+--   * An online guest buys and reserves a class where the business takes requests: the way to join is read for them too.
 --
 -- Being booked by the business is no membership: a customer gets no login, no role, no place in the directory, no desk, no
 -- office and no door by it. members_customer_frozen, members_select and the triggers customer_subject_refused stay as they are.
@@ -152,6 +153,34 @@ begin
   execute v_def;
 end
 $patch$;
+
+-- ── how a person joins, asked for a guest ──────────────────────────────────────────────────────────────────────────
+
+-- Where the business takes requests, a booking asks how its class is joined. The setting was read for members only, so an
+-- online guest could neither buy nor reserve any class there. It is now read as the other rules of a booking are.
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.replace_all(pg_get_functiondef('public.session_rule_setting(uuid, text)'::regprocedure),
+    $o$'sessions.guest_purchases'])$o$, $n$'sessions.guest_purchases', 'sessions.join_mode'])$n$, 1);
+  if v_def is null then
+    raise exception '1406: the list of session_rule_setting is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
+-- How a person joins this session: directly, or by a request. The session decides, then its service, then the business.
+-- restates 1257
+create or replace function public.session_join_mode(p_s public.sessions)
+returns text language sql stable security definer set search_path = public as $$
+  select case when not public.feature_effective(p_s.workspace_id, 'sessionRequests') then 'direct'
+              else coalesce(p_s.join_mode, sv.session_join,
+                            public.session_rule_setting(p_s.workspace_id, 'sessions.join_mode') #>> '{}', 'direct') end
+    from public.services sv where sv.workspace_id = p_s.workspace_id and sv.id = p_s.service_id
+$$;
+revoke execute on function public.session_join_mode(public.sessions) from public, anon, authenticated;
 
 notify pgrst, 'reload schema';
 

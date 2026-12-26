@@ -7457,7 +7457,7 @@ routine public.session_id_list(p_list jsonb) -> uuid[] | function | invoker | im
 routine public.session_invoice_credit(p_workspace_id uuid, p_invoice_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:afd4fd299216
 routine public.session_join_audit(p_r session_join_requests, p_decider uuid) -> uuid | function | definer | volatile | exec:service_role | body:8cd1793fd92e
 routine public.session_join_decider(p_r session_join_requests) -> boolean | function | definer | stable | exec:service_role | body:30345d3a41fb
-routine public.session_join_mode(p_s sessions) -> text | function | definer | stable | exec:service_role | body:c90c044c8239
+routine public.session_join_mode(p_s sessions) -> text | function | definer | stable | exec:service_role | body:bbf418b00d75
 routine public.session_join_mode_set_v1(p_workspace_id uuid, p_session_id uuid, p_mode text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:21a3ebf016b6
 routine public.session_join_notice(p_r session_join_requests) -> void | function | definer | volatile | exec:service_role | body:9d090b7c9694
 routine public.session_join_request_decide_v1(p_workspace_id uuid, p_request_id uuid, p_join_request_id uuid, p_accept boolean, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:bc16790addee
@@ -7617,7 +7617,7 @@ routine public.session_rooms_place_rule() -> trigger | function | definer | vola
 routine public.session_rooms_seat_rule() -> trigger | function | invoker | volatile | exec:service_role | body:fc1ae63e2ef2
 routine public.session_roster_core(p_workspace_id uuid, p_session_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:c2937ad5f289
 routine public.session_roster_v1(p_workspace_id uuid, p_session_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:ebb2f2aa5b7e
-routine public.session_rule_setting(p_workspace_id uuid, p_key text) -> jsonb | function | definer | stable | exec:service_role | body:8945e7a6a169
+routine public.session_rule_setting(p_workspace_id uuid, p_key text) -> jsonb | function | definer | stable | exec:service_role | body:7a7e48a19641
 routine public.session_rule_version(p_workspace_id uuid, p_service_id uuid) -> session_rule_versions | function | definer | volatile | exec:service_role | body:f97a7a75f173
 routine public.session_sale_allocations_append_only() -> trigger | function | invoker | volatile | exec:service_role | body:9f681842a16d
 routine public.session_sale_called_off(p_session_id uuid, p_at timestamp with time zone) -> void | function | definer | volatile | exec:service_role | body:b69ee60aac39
