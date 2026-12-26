@@ -1,0 +1,5 @@
+# restates customer_statement_items (1202, patched by 1315 and 1325) from its snapshot (supabase/schema/functions,
+# pg_get_functiondef of the replayed schema), which carries those patches (the credit of a cancelled rental, what a written-off
+# invoice used up of its credit note); its body stands in customer_statement_items_of, for many customers, and it asks that
+# for one. pgTAP 38 puts the former body back and compares both, row for row; 398, 413, 771, 960, 965 and 975 keep their answers.
+customer_statement_items@1409
