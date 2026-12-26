@@ -41,7 +41,7 @@ begin
     $n$  if p_id is null then
     perform public.require_feature(p_workspace_id, 'multiSite');$n$);
   if v_def is null then
-    raise exception '1402: the upsert_site anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the upsert_site anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -59,7 +59,7 @@ begin
   end if;
   if p_site_id is not null and not exists (select 1 from public.sites where id = p_site_id and workspace_id = v_ws) then$n$);
   if v_def is null then
-    raise exception '1402: the set_level_site place is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the set_level_site place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -77,7 +77,7 @@ begin
   end if;
   if p_site_id is not null and not exists (select 1 from public.sites where id = p_site_id and workspace_id = v_ws) then$n$);
   if v_def is null then
-    raise exception '1402: the set_member_home_site place is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the set_member_home_site place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -95,7 +95,7 @@ begin
   end if;
   if p_locale not in ('en','fr','de','es','it') then$n$);
   if v_def is null then
-    raise exception '1402: the set_workspace_lexicon_term place is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the set_workspace_lexicon_term place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -156,7 +156,7 @@ begin
     $n$  perform public.require_feature(p_workspace_id, 'environmentPairs');
   select * into v_ws from public.workspaces where id = p_workspace_id;$n$);
   if v_def is null then
-    raise exception '1402: the create_workspace_twin anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the create_workspace_twin anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -173,7 +173,7 @@ begin
     $n$perform public.require_feature(p_workspace_id, 'workspaceLibrary');
   if p_visibility not in ('private', 'shared', 'public') then$n$);
   if v_def is null then
-    raise exception '1402: the save_workspace_as_template place is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the save_workspace_as_template place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -190,7 +190,7 @@ begin
                                  'workspaceLibrary');
   v_email := lower(trim(coalesce(p_email, '')));$n$);
   if v_def is null then
-    raise exception '1402: the grant_workspace_template place is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the grant_workspace_template place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -212,7 +212,7 @@ begin
   end if;
   update public.workspace_templates$n$);
   if v_def is null then
-    raise exception '1402: the set_workspace_template_visibility place is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the set_workspace_template_visibility place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -228,7 +228,7 @@ begin
     $n$  perform public.require_feature(p_workspace_id, 'seriesBooking');
   if p_pattern not in ('daily','weekdays','weekly') then$n$);
   if v_def is null then
-    raise exception '1402: the create_series anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the create_series anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -244,7 +244,7 @@ begin
     $n$perform public.require_feature(v_res.workspace_id, 'seriesBooking');
   if v_res.status <> 'reserved' then$n$);
   if v_def is null then
-    raise exception '1402: the convert_to_series place is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the convert_to_series place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -265,7 +265,7 @@ begin
   end if;
   if (p_seat_id is null) = (p_level_id is null) then$n$);
   if v_def is null then
-    raise exception '1402: the admin_create_reservation_for anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the admin_create_reservation_for anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -281,7 +281,7 @@ begin
     $n$  perform set_config('deskilo.guest_pass_booking', v_member::text, true);
   for v_day in 0 .. p_days - 1 loop$n$);
   if v_def is null then
-    raise exception '1402: the sell_guest_pass anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the sell_guest_pass anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -298,7 +298,7 @@ begin
 
   -- the charge and its invoice$n$);
   if v_def is null then
-    raise exception '1402: the sell_guest_pass anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the sell_guest_pass anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -314,7 +314,7 @@ begin
     $n$perform public.require_feature(v_res.workspace_id, 'deletionRequests');
   if v_res.status not in ('reserved','checked_in','completed') then$n$);
   if v_def is null then
-    raise exception '1402: the request_reservation_deletion place is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the request_reservation_deletion place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -332,7 +332,7 @@ begin
   end if;
   if v_actor.id = v_subject.id then$n$);
   if v_def is null then
-    raise exception '1402: the set_member_level_permission place is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the set_member_level_permission place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -355,7 +355,7 @@ begin
   end if;
   if p_key !~ '^[a-z][a-z0-9_]{0,63}$' then$n$);
   if v_def is null then
-    raise exception '1402: the set_booking_rule place is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the set_booking_rule place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -373,10 +373,10 @@ begin
   end if;
   select coalesce(array_agg(distinct i.period), '{}')$n$);
   if v_def is null then
-    raise exception '1402: the generate_closure_days place is not found exactly once' using errcode = 'P0001';
+    raise exception '1403: the generate_closure_days place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
 $patch$;
 
-select public.set_deskilo_schema_version(1402);
+select public.set_deskilo_schema_version(1403);
