@@ -7,9 +7,9 @@
 // Read are the functions as they stand after every migration (supabase/schema/functions), comments left out. A function
 // reads `workspace_today(business)`, or `business_day(business, moment)` for another moment, once, and takes month and
 // rate from that day.
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
+
+import 'lint_sources.dart';
 
 /// Where the functions stand, one file per name.
 const _folder = 'supabase/schema/functions';
@@ -90,10 +90,7 @@ void main() {
   });
 
   test('no function asks the server for its day where the calendar of a business is meant', () {
-    final files = [
-      for (final f in Directory(_folder).listSync().whereType<File>())
-        if (f.path.endsWith('.sql')) f,
-    ];
+    final files = sqlFiles(_folder);
     expect(files.length, greaterThan(1000), reason: 'the functions are read from $_folder');
     final found = <String, List<String>>{};
     for (final f in files) {

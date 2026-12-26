@@ -27,6 +27,7 @@ create or replace function public.workspace_today(p_workspace_id uuid)
 returns date language sql stable security definer set search_path = public as $fn$
   select public.business_day(p_workspace_id, now())
 $fn$;
+revoke execute on function public.workspace_today(uuid) from public, anon, authenticated;
 
 -- a service is entered with the month and the rate of one day
 -- restates 1404
@@ -109,6 +110,7 @@ begin
   return v_event_id;
 end;
 $function$;
+revoke execute on function public.record_service_charge(uuid, uuid, uuid, integer, text) from public, anon;
 
 -- what was decided goes on the bill of the business's month when the request names none
 -- restates 1310
@@ -150,6 +152,7 @@ begin
   end if;
 end;
 $function$;
+revoke execute on function public.event_ledger_entry(public.events) from public, anon, authenticated;
 
 -- a payment is left over once its month is over in the business's calendar
 -- restates 1299: 4 of 94 lines change
@@ -247,6 +250,7 @@ begin
   );
 end;
 $function$;
+revoke execute on function public.member_account(uuid) from public, anon;
 
 -- a lease is ended from its last day on, in the business's calendar
 -- restates 0474
@@ -295,6 +299,7 @@ AS $function$
         join public.lease_terms t on t.schedule_id = o.schedule_id
        where t.lease_id = l.id and o.due_on > l.effective_end) end);
 $function$;
+revoke execute on function public.premises_lease_json(public.premises_leases) from public, anon, authenticated;
 
 -- the month that only has to be a valid one is the business's
 -- restates 1367
@@ -330,6 +335,7 @@ begin
   end if;
 end
 $function$;
+revoke execute on function public.require_session_figures(uuid, timestamp with time zone, timestamp with time zone, text, text, text) from public, anon, authenticated;
 
 -- the same, for the amounts of the classes
 -- restates 1370
@@ -360,6 +366,7 @@ begin
   end if;
 end
 $function$;
+revoke execute on function public.require_session_sales(uuid, timestamp with time zone, timestamp with time zone, text, text, text) from public, anon, authenticated;
 
 -- the same, for the places booked ahead
 -- restates 1358
@@ -381,6 +388,7 @@ begin
       from public.class_places_on_days(p_workspace_id, public.workspace_today(p_workspace_id), v_days) c));
 end
 $function$;
+revoke execute on function public.class_places_ahead_v1(uuid) from public, anon;
 
 -- the same, for the passes about to end
 -- restates 1358
@@ -405,6 +413,7 @@ begin
       join public.members m on m.id = p.member_id and public.session_bookable(p_workspace_id, m.id)));
 end
 $function$;
+revoke execute on function public.passes_ending_v1(uuid) from public, anon;
 
 -- The functions below are changed where they ask for the day and nowhere else: who may ask, and the words they refuse
 -- with, stay as the apps in use know them. A place that is not found exactly once stops the migration.
