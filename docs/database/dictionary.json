@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 473,
-            "columns": 7646,
+            "tables": 474,
+            "columns": 7663,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1310
+            "foreignKeys": 1315
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "88be710f1d5179834f41c06616202a7ccae098d984e85d6c39ea758efc0fe166",
+        "checksum": "e60ce2c20e7ba28f9d7945101384cf8d6f3853d2a29999235e9c3819143a7ffa",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1398,
+        "schemaMarker": 1400,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -30240,6 +30240,371 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "UNIQUE (workspace_id, id)"
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "customer_item_codes",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "customer_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "item_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "variant_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 5
+                },
+                {
+                    "name": "unit",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 6
+                },
+                {
+                    "name": "code",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "kind",
+                    "type": "text",
+                    "comment": "barcode and reference are compared exactly; rfid is kept without separators and in capitals, as the tags are.",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "preferred",
+                    "type": "boolean",
+                    "comment": "The code an order names for this item, variant and unit: at most one in use per customer.",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "default": "true",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "revision",
+                    "type": "integer",
+                    "default": "1",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 12
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 13
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 16
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 17
+                }
+            ],
+            "comment": "What a customer calls an item, a variant or a unit of the business. Never one of the business's own codes or tags.",
+            "indexes": [
+                {
+                    "name": "customer_item_codes_item",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX customer_item_codes_item ON public.customer_item_codes USING btree (workspace_id, item_id)"
+                },
+                {
+                    "name": "customer_item_codes_once",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX customer_item_codes_once ON public.customer_item_codes USING btree (customer_id, kind, code)"
+                },
+                {
+                    "name": "customer_item_codes_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX customer_item_codes_pkey ON public.customer_item_codes USING btree (id)"
+                },
+                {
+                    "name": "customer_item_codes_preferred",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX customer_item_codes_preferred ON public.customer_item_codes USING btree (customer_id, item_id, variant_id, unit) NULLS NOT DISTINCT WHERE (preferred AND active)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "customer_item_codes_code_check",
+                    "type": "check",
+                    "columns": [
+                        "code"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((code = btrim(code)) AND ((char_length(code) >= 1) AND (char_length(code) <= 96))))"
+                },
+                {
+                    "name": "customer_item_codes_item_id_unit_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "item_id",
+                        "unit"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (item_id, unit) REFERENCES item_units(item_id, unit)",
+                    "references": {
+                        "table": "item_units",
+                        "schema": "public",
+                        "columns": [
+                            "item_id",
+                            "unit"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "customer_item_codes_item_id_variant_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "item_id",
+                        "variant_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (item_id, variant_id) REFERENCES item_variants(item_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "item_variants",
+                        "schema": "public",
+                        "columns": [
+                            "item_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "customer_item_codes_kind_check",
+                    "type": "check",
+                    "columns": [
+                        "kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((kind = ANY (ARRAY['barcode'::text, 'rfid'::text, 'reference'::text])))"
+                },
+                {
+                    "name": "customer_item_codes_once",
+                    "type": "unique",
+                    "columns": [
+                        "customer_id",
+                        "kind",
+                        "code"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (customer_id, kind, code)"
+                },
+                {
+                    "name": "customer_item_codes_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "customer_item_codes_revision_check",
+                    "type": "check",
+                    "columns": [
+                        "revision"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((revision >= 1))"
+                },
+                {
+                    "name": "customer_item_codes_rfid",
+                    "type": "check",
+                    "columns": [
+                        "kind",
+                        "code"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((kind <> 'rfid'::text) OR (code ~ '^[0-9A-F]+$'::text)))"
+                },
+                {
+                    "name": "customer_item_codes_workspace_id_customer_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "customer_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, customer_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "customer_item_codes_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "customer_item_codes_workspace_id_item_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "item_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, item_id) REFERENCES services(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "services",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
                 },
                 {
                     "name": "system_columns_order",
