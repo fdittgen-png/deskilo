@@ -123,7 +123,8 @@ void main() {
     final save = _save(s);
     await expectLater(save.save(_values(price: 600)), throwsA(isA<StockServiceMoved>()));
     s.log.clear();
-    await save.save(_values(price: 550), told: const {'price_cents': 550});
+    save.tell(const {'price_cents': 550});
+    await save.save(_values(price: 550));
     expect(s.log, isEmpty);
     expect(save.storedPrice, 550);
     await save.save(_values(price: 600));

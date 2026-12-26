@@ -184,12 +184,15 @@ class StockItemSave {
   /// The price stored, as far as the form knows; 0 for an item that has none.
   int get storedPrice => _stored?.priceCents ?? 0;
 
+  /// The person was told what somebody else had stored of the item's service, [told] by column: from now on the item is
+  /// changed from that, so that it counts as what they saw. Before the values of the form are read: some of them are what
+  /// is stored, as the price of an item that is not sold.
+  void tell(Map<String, Object?> told) => _stored = _stored?._told(told);
+
   /// Saves [values]. Ends when everything is stored; a refusal is thrown as it came, and [saved] and [open] then say
-  /// what went through before it and what did not. [told] is what the person was told somebody else had stored of the
-  /// item's service, by column: from now on the item is changed from that, so that it counts as what they saw.
-  Future<void> save(StockItemValues values, {Map<String, Object?> told = const {}}) async {
+  /// what went through before it and what did not.
+  Future<void> save(StockItemValues values) async {
     moved = null;
-    _stored = _stored?._told(told);
     if (itemId == null) await _make(values);
     for (final part in values.changedFrom(_stored!)) {
       try {

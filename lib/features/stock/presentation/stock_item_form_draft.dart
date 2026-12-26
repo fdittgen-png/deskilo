@@ -161,8 +161,9 @@ class StockItemFormDraft {
       domain: 'stock',
       message: 'an item was not saved',
       action: () {
-        final told = movedValues.handOver();
-        return save.save(values, told: told);
+        // first, because the values read next take from what is stored what the person does not see or may not change
+        save.tell(movedValues.handOver());
+        return save.save(values);
       },
       problem: (e) {
         final partly = save.saved.isNotEmpty;

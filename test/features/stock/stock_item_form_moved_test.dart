@@ -60,10 +60,20 @@ final _kept = StockItemConfig(
   inventoryUnit: 'l', tracking: 'none', shelfLifeDays: null, units: const [], codes: const [],
 );
 
-/// The Demo's services with a server that does not answer a change.
-class _Silent implements CommercialTermsRepository {
+/// The Demo's services, with what each save of a change sends; while [answers] is off none of them is stored or answered.
+class _Terms implements CommercialTermsRepository {
+  _Terms(this._terms);
+  final CommercialTermsRepository _terms;
+  final sent = <ServiceValues>[];
+  bool answers = true;
+
   @override
-  Future<ServiceItem> updateService(ServiceItem seen, ServiceChange change) async => throw TimeoutException('no answer');
+  Future<ServiceItem> updateService(ServiceItem seen, ServiceChange change) async {
+    final values = changedServiceValues(seen, change);
+    if (values.changed.isNotEmpty) sent.add(values);
+    if (!answers) throw TimeoutException('no answer');
+    return _terms.updateService(seen, change);
+  }
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
@@ -72,14 +82,14 @@ class _Silent implements CommercialTermsRepository {
 Finder _key(String key) => find.byKey(ValueKey(key));
 
 /// Opens the form for [wine] with the stock settings [config] in a business that charges VAT, `width` wide.
-Future<({DemoMoney money, _Config config})> _open(
+Future<({DemoMoney money, _Config config, _Terms terms})> _open(
   WidgetTester tester, {
   double width = 390,
   ServiceItem wine = _wine,
   StockItemConfig? config,
-  bool silent = false,
 }) async {
   final money = DemoMoney()..services.add(wine);
+  final terms = _Terms(money.commercialTerms);
   final settings = _Config(config ?? FakeItemConfig.wine);
   final workspace = FakeWorkspaceRepository.withWorkspace();
   final spaces = workspace.workspaces;
@@ -104,7 +114,7 @@ Future<({DemoMoney money, _Config config})> _open(
     size: Size(width, 900),
     overrides: [
       ...standardTestOverrides(money: money, workspace: workspace),
-      if (silent) saveServiceProvider.overrideWithValue(SaveService(_Silent())),
+      saveServiceProvider.overrideWithValue(SaveService(terms)),
       vatRatesProvider.overrideWith((ref) async => const [
         VatRate(id: 'r-std', label: 'Standard', percent: 20, isDefault: true),
         VatRate(id: 'r-red', label: 'Reduced', percent: 5.5),
@@ -121,7 +131,7 @@ Future<({DemoMoney money, _Config config})> _open(
   await settleStock(tester);
   await tester.tap(_key('open'));
   await settleStock(tester);
-  return (money: money, config: settings);
+  return (money: money, config: settings, terms: terms);
 }
 
 /// Brings [key] into view and taps it.
@@ -148,7 +158,7 @@ Future<void> _elsewhere(DemoMoney money, ServiceChange change) => money.commerci
 void main() {
   for (final width in [390.0, 768.0, 1440.0]) {
     testWidgets('a price changed meanwhile is said under it, the name is not named, ${width.round()} px', (tester) async {
-      final (:money, config: _) = await _open(tester, width: width);
+      final (:money, config: _, terms: _) = await _open(tester, width: width);
       await _elsewhere(money, const ServiceChange(priceCents: 1280));
       await tester.enterText(_key('stock-new-item-name'), 'Red wine');
       await tester.enterText(_key('stock-new-item-price'), '13');
@@ -164,7 +174,7 @@ void main() {
   }
 
   testWidgets('taking the price keeps the name that was typed, and the next save goes through', (tester) async {
-    final (:money, config: _) = await _open(tester);
+    final (:money, config: _, terms: _) = await _open(tester);
     await _elsewhere(money, const ServiceChange(priceCents: 1280));
     await tester.enterText(_key('stock-new-item-name'), 'Red wine');
     await tester.enterText(_key('stock-new-item-price'), '13');
@@ -178,7 +188,7 @@ void main() {
   });
 
   testWidgets('the price the form was opened with, typed over the one taken, is a change like any other', (tester) async {
-    final (:money, config: _) = await _open(tester);
+    final (:money, config: _, terms: _) = await _open(tester);
     await _elsewhere(money, const ServiceChange(priceCents: 1280));
     await tester.enterText(_key('stock-new-item-price'), '13');
     await _save(tester);
@@ -189,8 +199,43 @@ void main() {
     expect(_stored(money).priceCents, 1250);
   });
 
+  testWidgets('a price taken and the item then taken off sale: the price somebody else stored stays, and none is sent', (tester) async {
+    final (:money, :config, :terms) = await _open(tester);
+    await _elsewhere(money, const ServiceChange(priceCents: 1280));
+    await tester.enterText(_key('stock-new-item-price'), '13');
+    await _save(tester);
+    await _tap(tester, 'moved-take-price_cents');
+    terms.sent.clear();
+    await _tap(tester, 'stock-item-form-sold');
+    await _save(tester);
+    expect(_key('stock-new-item-save'), findsNothing);
+    expect(terms.sent, isEmpty);
+    expect(_stored(money).priceCents, 1280);
+    expect(config.savedItems.single.$1.sellable, isFalse);
+  });
+
+  testWidgets('the same with a new name and an answer that never came: the second press sends the same again', (tester) async {
+    final (:money, config: _, :terms) = await _open(tester);
+    await _elsewhere(money, const ServiceChange(priceCents: 1280));
+    await tester.enterText(_key('stock-new-item-price'), '13');
+    await _save(tester);
+    await _tap(tester, 'moved-take-price_cents');
+    await tester.enterText(_key('stock-new-item-name'), 'Red wine');
+    await _tap(tester, 'stock-item-form-sold');
+    terms
+      ..sent.clear()
+      ..answers = false;
+    await _save(tester);
+    expect(_key('stock-new-item-save'), findsOneWidget);
+    terms.answers = true;
+    await _save(tester);
+    expect(_key('stock-new-item-save'), findsNothing);
+    expect([for (final s in terms.sent) (s.seen.toString(), s.changed.toString())], List.filled(2, ('{name: Wine}', '{name: Red wine}')));
+    expect((_stored(money).name, _stored(money).priceCents), ('Red wine', 1280));
+  });
+
   testWidgets('keeping the own price saves it and closes the form', (tester) async {
-    final (:money, config: _) = await _open(tester);
+    final (:money, config: _, terms: _) = await _open(tester);
     await _elsewhere(money, const ServiceChange(priceCents: 1280));
     await tester.enterText(_key('stock-new-item-price'), '13');
     await _save(tester);
@@ -200,7 +245,7 @@ void main() {
   });
 
   testWidgets('of two values changed meanwhile, keeping one saves nothing while the other is open', (tester) async {
-    final (:money, config: _) = await _open(tester);
+    final (:money, config: _, terms: _) = await _open(tester);
     await _elsewhere(money, const ServiceChange(name: 'White wine', priceCents: 1280));
     await tester.enterText(_key('stock-new-item-name'), 'Red wine');
     await tester.enterText(_key('stock-new-item-price'), '13');
@@ -214,7 +259,7 @@ void main() {
   });
 
   testWidgets('without a decision the next press is refused again and what was typed stays', (tester) async {
-    final (:money, config: _) = await _open(tester);
+    final (:money, config: _, terms: _) = await _open(tester);
     await _elsewhere(money, const ServiceChange(priceCents: 1280));
     await tester.enterText(_key('stock-new-item-price'), '13');
     await _save(tester);
@@ -225,7 +270,7 @@ void main() {
   });
 
   testWidgets('a server that does not answer leaves the form open with what was typed', (tester) async {
-    await _open(tester, silent: true);
+    (await _open(tester)).terms.answers = false;
     await tester.enterText(_key('stock-new-item-price'), '13');
     await _save(tester);
     expect(_key('form-sheet-error'), findsOneWidget);
@@ -233,7 +278,7 @@ void main() {
   });
 
   testWidgets('a refused price stores nothing of the stock settings, and keeping it stores both', (tester) async {
-    final (:money, :config) = await _open(tester);
+    final (:money, :config, terms: _) = await _open(tester);
     await _elsewhere(money, const ServiceChange(priceCents: 1280));
     await tester.enterText(_key('stock-new-item-price'), '13');
     await tester.enterText(_key('stock-new-item-barcode'), 'MINE');
@@ -245,7 +290,7 @@ void main() {
   });
 
   testWidgets('a price kept and stored is what the next one is compared with, also when the settings were refused', (tester) async {
-    final (:money, :config) = await _open(tester);
+    final (:money, :config, terms: _) = await _open(tester);
     await _elsewhere(money, const ServiceChange(priceCents: 1280));
     config.refuse = const StockConfigRefused('codes[0].code', StockRefusal.codeDuplicate);
     await tester.enterText(_key('stock-new-item-price'), '13');
@@ -260,7 +305,7 @@ void main() {
   });
 
   testWidgets('a rate changed meanwhile is named and taken into its list', (tester) async {
-    final (:money, config: _) = await _open(tester);
+    final (:money, config: _, terms: _) = await _open(tester);
     await _elsewhere(money, const ServiceChange(vatRateId: 'r-red'));
     tester.widget<AppDropdownField<String?>>(_key('stock-new-item-vat')).onChanged!('r-zero');
     await settleStock(tester);
@@ -274,7 +319,7 @@ void main() {
   });
 
   testWidgets('a description changed meanwhile is said under it although "More" was closed again', (tester) async {
-    final (:money, config: _) = await _open(tester);
+    final (:money, config: _, terms: _) = await _open(tester);
     await _elsewhere(money, const ServiceChange(details: ServiceDetails(description: 'White')));
     await _tap(tester, 'stock-item-form-more');
     await tester.enterText(_key('stock-item-form-description'), 'Dry');
@@ -286,7 +331,7 @@ void main() {
   });
 
   testWidgets('taken off sale and renamed: the switch is stored, and the form says that the name is not', (tester) async {
-    final (:money, :config) = await _open(tester);
+    final (:money, :config, terms: _) = await _open(tester);
     await _elsewhere(money, const ServiceChange(name: 'White wine'));
     await tester.enterText(_key('stock-new-item-name'), 'Red wine');
     await _tap(tester, 'stock-item-form-sold');
@@ -298,7 +343,7 @@ void main() {
   });
 
   testWidgets('put on sale without a price of its own: the note does not say that 0.00 was seen', (tester) async {
-    final (:money, config: _) = await _open(tester, wine: _wine.copyWith(priceCents: 0), config: _kept);
+    final (:money, config: _, terms: _) = await _open(tester, wine: _wine.copyWith(priceCents: 0), config: _kept);
     await _elsewhere(money, const ServiceChange(priceCents: 1280));
     await _tap(tester, 'stock-item-form-sold');
     await tester.enterText(_key('stock-new-item-price'), '13');
