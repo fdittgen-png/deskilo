@@ -43,7 +43,7 @@
   "searchWordsFunctionOnlinePayments": "kreditkarte, stripe, mollie",
   "searchWordsFunctionInvoiceCreditNotes": "rückerstattung, geld zurück, rechnung stornieren",
   "searchWordsFunctionPurchaseOrders": "einkaufen, einkauf, nachbestellen",
-  "searchWordsFunctionCustomerQuotes": "kostenvoranschlag, offerte, preisangebot",
+  "searchWordsFunctionCustomerQuotes": "kostenvoranschlag, offerte, preisangebot, anzahlung, vorauszahlung",
   "searchWordsFunctionSalesOrders": "auftragsbestätigung, bestellung, vorbestellung",
   "searchWordsFunctionSupplyExpenses": "beleg, quittung, auslagen, erstatten",
   "searchWordsFunctionStockManagement": "inventar, inventur, produkte",

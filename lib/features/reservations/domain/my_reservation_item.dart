@@ -47,6 +47,7 @@ class MyReservationItem implements HostRow {
     required this.status,
     required this.checkedInAt,
     required this.checkedOutAt,
+    this.rented = false,
   });
 
   /// The item, or null when its status is one this build does not know
@@ -78,6 +79,7 @@ class MyReservationItem implements HostRow {
       status: status,
       checkedInAt: r.dateTimeOrNull('checked_in_at')?.toUtc(),
       checkedOutAt: r.dateTimeOrNull('checked_out_at')?.toUtc(),
+      rented: r.boolOr('rented', fallback: false),
     );
   }
 
@@ -98,4 +100,8 @@ class MyReservationItem implements HostRow {
   final ReservationStatus status;
   final DateTime? checkedInAt;
   final DateTime? checkedOutAt;
+
+  /// Whether the place is rented out to the person: the business changes and ends such a booking. A host of an older release
+  /// does not say it, and the booking reads as an ordinary one.
+  final bool rented;
 }

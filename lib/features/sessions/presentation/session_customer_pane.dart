@@ -41,13 +41,22 @@ Set<DeskTask> deskTasksOf(WidgetRef ref) => deskTasksFor(
 
 /// The customer [customer] of [workspaceId] with their tabs. [onClose] is set when the pane stands beside the table.
 class DeskCustomerPane extends ConsumerWidget {
-  /// [invoicesOf] draws the customer's invoices; the app gives it, and without it the invoices tab is not there.
-  const DeskCustomerPane({required this.workspaceId, required this.customer, this.onClose, this.invoicesOf, super.key});
+  /// [invoicesOf] draws the customer's invoices; the app gives it, and without it the invoices tab is not there. [details]
+  /// is the way to their address and tax number, above the tabs; the app gives it too.
+  const DeskCustomerPane({
+    required this.workspaceId,
+    required this.customer,
+    this.onClose,
+    this.invoicesOf,
+    this.details,
+    super.key,
+  });
 
   final String workspaceId;
   final DeskCustomer customer;
   final VoidCallback? onClose;
   final Widget Function(String memberId)? invoicesOf;
+  final Widget? details;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -101,19 +110,27 @@ class DeskCustomerPane extends ConsumerWidget {
           ),
           _ => null,
         },
-        body: TabBarView(
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            for (final t in tabs)
-              switch (t) {
-                DeskCustomerTab.bookings => _Bookings(read: key),
-                DeskCustomerTab.holds => _Holds(read: key, customer: customer, tasks: tasks),
-                DeskCustomerTab.invoices => SingleChildScrollView(
-                  padding: AppSpacing.lgAll,
-                  child: invoices?.call(customer.memberId),
-                ),
-                // the client records' module fills its slot; deskCustomerTabsFor never offers it before then
-                DeskCustomerTab.clientRecords => const SizedBox.shrink(),
-              },
+            ?details,
+            Expanded(
+              child: TabBarView(
+                children: [
+                  for (final t in tabs)
+                    switch (t) {
+                      DeskCustomerTab.bookings => _Bookings(read: key),
+                      DeskCustomerTab.holds => _Holds(read: key, customer: customer, tasks: tasks),
+                      DeskCustomerTab.invoices => SingleChildScrollView(
+                        padding: AppSpacing.lgAll,
+                        child: invoices?.call(customer.memberId),
+                      ),
+                      // the client records' module fills its slot; deskCustomerTabsFor never offers it before then
+                      DeskCustomerTab.clientRecords => const SizedBox.shrink(),
+                    },
+                ],
+              ),
+            ),
           ],
         ),
       ),

@@ -76,7 +76,10 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
             .billingCustomers
             .policies
             .holds(workspaceId, SalesPolicyScope.customer, subjectId));
-      quotes.orderOf = orders.orderOfQuote;
+      quotes
+        ..orderOf = orders.orderOfQuote
+        ..inForceOfQuote = orders.inForceOfQuote;
+      orders.depositOf = quotes.depositOf;
       // how the goods of the space's quotes and orders change hands, and the addresses its customers have
       final customers = fixture.stores.at(key).billingCustomers;
       final handover = DemoDocumentHandover(

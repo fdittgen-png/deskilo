@@ -38,7 +38,9 @@ const _lumi = BillingParty(subjectId: 'c-1', revision: 1, draft: BillingPartyDra
 final _en = AppLocalizationsEn();
 Finder _key(String key) => find.byKey(ValueKey(key));
 
-const _rentingOut = {WorkspaceFeature.placeBooking, WorkspaceFeature.spaceRental, WorkspaceFeature.billingCustomers};
+const _rentingOut = {
+  WorkspaceFeature.moneyTab, WorkspaceFeature.placeBooking, WorkspaceFeature.spaceRental, WorkspaceFeature.billingCustomers,
+};
 const _rentingIn = {WorkspaceFeature.premisesLease, WorkspaceFeature.externalRooms};
 const _bothSides = {WorkspacePermission.manageBilling, WorkspacePermission.manageLease, WorkspacePermission.manageSites};
 

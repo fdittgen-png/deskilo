@@ -52,9 +52,11 @@ const _newClientKey = ValueKey('customers-new-client');
 /// own clients are a list to read.
 class SessionCustomersScreen extends ConsumerStatefulWidget {
   /// [invoicesOf] draws a customer's invoices in their pane; null leaves the invoices tab out.
-  const SessionCustomersScreen({this.invoicesOf, super.key});
+  /// [detailsOf] draws the way to a customer's address and tax number and calls `saved` once they were changed.
+  const SessionCustomersScreen({this.invoicesOf, this.detailsOf, super.key});
 
   final Widget Function(String memberId)? invoicesOf;
+  final Widget Function(String workspaceId, DeskCustomer customer, VoidCallback saved)? detailsOf;
 
   @override
   ConsumerState<SessionCustomersScreen> createState() => _SessionCustomersScreenState();
@@ -101,6 +103,8 @@ class _SessionCustomersScreenState extends ConsumerState<SessionCustomersScreen>
       customer: c,
       onClose: _close,
       invoicesOf: widget.invoicesOf,
+      // read again, so the table and the pane say the name that was just entered
+      details: widget.detailsOf?.call(workspaceId, c, () => ref.invalidate(deskCustomersProvider)),
     );
     final sells = deskTasksOf(ref).contains(DeskTask.sell);
     final books = offersBookingForClient(ref);

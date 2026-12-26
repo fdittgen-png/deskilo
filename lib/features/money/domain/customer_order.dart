@@ -20,6 +20,7 @@ import 'order_dates.dart';
 import 'order_delivery.dart';
 import 'order_results.dart';
 import 'quote_conversion.dart';
+import 'quote_deposit.dart';
 import 'standalone_invoice.dart';
 
 // an order's one-time customer is written with the customer form's party and checked by its rules
@@ -82,6 +83,7 @@ class CustomerOrder {
     this.ship = OrderShipDates.none,
     this.delivery,
     this.closed,
+    this.deposit,
   });
 
   factory CustomerOrder.fromJson(Object? raw) {
@@ -110,6 +112,7 @@ class CustomerOrder {
       ship: OrderShipDates.fromJson(r),
       delivery: OrderDelivery.fromJson(r.objectOrNull('delivery')),
       closed: OrderClosedRest.fromJson(r.objectOrNull('closed')),
+      deposit: QuoteDeposit.maybeFromJson(r.objectOrNull('deposit')),
       invoice: switch (r.objectOrNull('invoicing')) {
         final i? => (id: i.string('invoice_id'), number: i.stringOrNull('number')),
         null => null,
@@ -132,6 +135,9 @@ class CustomerOrder {
 
   /// #4623 SO2 -- the number of that quote.
   final String? originQuoteReference;
+
+  /// The deposit that stands on the quote the order was made from; null without one.
+  final QuoteDeposit? deposit;
 
   /// The closed rest; null while the order may still deliver all of it.
   final OrderClosedRest? closed;

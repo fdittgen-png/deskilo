@@ -1,0 +1,15 @@
+{
+  "@@locale": "it",
+  "depositHoldUnpaid": "La fattura di acconto {number} non è ancora pagata: restano da pagare {amount}. Il resto si può fatturare appena è pagata, o annullata con una nota di credito.",
+  "depositHoldPartly": "La fattura di acconto {number} è pagata solo in parte: restano da pagare {amount}. Il resto si può fatturare appena è pagata per intero, o annullata con una nota di credito.",
+  "depositHoldAwaiting": "Un pagamento della fattura di acconto {number} attende l’approvazione. Il resto si può fatturare appena è approvato.",
+  "depositHoldCheckAgain": "La fattura di acconto {number} deve essere pagata prima di fatturare il resto. Controlli di nuovo la fattura per vedere se lo è.",
+  "depositHoldExceeds": "La fattura di acconto {number} detrae più di quanto c’è da fatturare: il resto sarebbe sotto zero. Annulli la fattura di acconto con una nota di credito, poi fatturi il totale.",
+  "depositHoldCancel": "Annulla la fattura di acconto",
+  "standaloneFactDepositUnpaid": "la fattura di acconto non è pagata per intero",
+  "standaloneFactDepositExceeds": "l’acconto supera quanto c’è da fatturare",
+  "creditRefusedDepositLine": "Questa fattura detrae un acconto. Accrediti tutto ciò che è tornato in una sola nota di credito, insieme alla riga che detrae l’acconto. Se una nota di credito precedente ha già esaurito la fattura, annulli prima quella e la rifaccia con questa riga.",
+  "creditRefusedDepositDeducted": "La fattura {number} detrae questo acconto. Accrediti prima la fattura {number}, poi questa.",
+  "invoiceVoidDepositDeducted": "La fattura {number} detrae questo acconto, quindi questa non può essere segnata come errata. Accrediti prima la fattura {number}.",
+  "invoiceVoidCreditKept": "{number} tiene conto di questa nota di credito, quindi non può essere segnata come errata."
+}

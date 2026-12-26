@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:convert';
+
 import 'package:deskilo/features/money/domain/billing_rules.dart';
 import 'package:deskilo/features/money/domain/command_receipt.dart';
 import 'package:deskilo/features/money/domain/invoice_balance.dart';
@@ -170,6 +172,15 @@ class DemoInvoiceCommands implements InvoiceCommands {
   Future<void> voidInvoice(String invoiceId) async {
     final i = _m.invoices.indexWhere((inv) => inv.id == invoiceId);
     if (i < 0) throw StateError('unknown invoice');
+    // a deposit an invoice takes off stays, and so does the credit note a deposit rests on
+    final deposits = _m.standaloneInvoiceCommands.deposits;
+    if (deposits.deductedBy(invoiceId) ?? deposits.keptBy(_m.invoices[i]) case final number?) {
+      throw PostgrestException(
+        message: 'an invoice takes this deposit off',
+        code: DkCode.dki04,
+        details: jsonEncode({'reason': 'deposit_deducted', 'number': number}),
+      );
+    }
     // 0068 — a paid invoice is definitive.
     if (_m.invoiceMatchesStore.containsKey(invoiceId)) {
       throw const PostgrestException(message: 'invoice is matched', code: DkCode.dki04);

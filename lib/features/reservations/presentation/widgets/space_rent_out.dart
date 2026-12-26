@@ -3,7 +3,8 @@
 // Renting a place out to a customer is one form, opened from a place's own sheet or from the page of renting out: the
 // customer, the place or the whole site, the day, until when or for how long, and the price with its VAT above the button
 // that rents it out. The server books the place for the customer and charges the price; a refusal is said in words and keeps
-// what was chosen. Offered to who manages billing, with the rental and the billing customers on.
+// what was chosen. Offered to who manages billing, with the rental on: a customer or a member rents,
+// with the one record the business has of them.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -28,13 +29,13 @@ import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../money/domain/billing_customer.dart';
 import '../../../money/domain/price_units.dart';
 import '../../../money/domain/rental_price.dart';
 import '../../../money/domain/rented_floor_refusal_from_json.dart';
 import '../../../money/domain/space_rental.dart';
-import '../../../money/presentation/rental/rental_customer_field.dart';
 import '../../../money/presentation/rental/rental_words.dart';
+import '../../../money/presentation/standalone/document_buyer.dart' show documentCustomerShownName;
+import '../../../money/presentation/standalone/document_customer_field.dart';
 import '../../../money/providers/customer_rentals_providers.dart';
 import '../../../money/providers/rental_charge_providers.dart' show rentalsToInvoiceProvider;
 import '../../../money/providers/space_rental_providers.dart';
@@ -69,7 +70,7 @@ class SpaceRentOutButton extends StatelessWidget {
   final ({DateTime start, DateTime end}) initial;
   final RentalBusiness business;
 
-  /// Whether renting out is offered here: the rental and the billing customers on, to who manages billing.
+  /// Whether renting out is offered here: the rental on, to who manages billing.
   final bool offered;
 
   @override
@@ -168,7 +169,12 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
     null => null,
   };
   final _repeat = RentOutRepeat();
-  BillingParty? _customer;
+
+  /// The subject id of whoever rents; null while nobody is chosen.
+  String? _customerId;
+
+  /// The name whoever rents is shown under, for the notice once it is rented.
+  String _customerName = '';
 
   /// The rule of the rented floor that refused the last answer, or null when none did.
   RentedFloorRule? _floorRefused;
@@ -238,7 +244,7 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
   FieldErrors _problems() {
     final l10n = context.l10n;
     return {
-      if (_customer == null) _customerKey: l10n.quoteChooseCustomer,
+      if (_customerId == null) _customerKey: l10n.quoteChooseCustomer,
       if (_target == null) _placeKey: l10n.spaceRentalChoosePlace,
       ...RentOutTimeKeys.errorsOf(l10n, _time.problem(_location, _rules, today: _today)),
       rentOutUntilDayKey: ?_repeatProblem(l10n),
@@ -256,7 +262,7 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
   Future<String?> _rentAndInvoice() async {
     final refused = await _rent();
     if (refused == null && _toInvoice.isNotEmpty) {
-      widget.onInvoice?.call(Routes.invoicingRentalsOf(_customer!.subjectId, reservationIds: _toInvoice));
+      widget.onInvoice?.call(Routes.invoicingRentalsOf(_customerId!, reservationIds: _toInvoice));
     }
     return refused;
   }
@@ -265,14 +271,16 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
   Future<String?> _rent() async {
     final l10n = context.l10n;
     final format = businessClockFormatOf(context);
-    final (target, customer) = (_target!, _customer!);
-    if (_series case final series?) return _rentSeries(series, customer, target.name);
+    final (target, customerId, customerName) = (_target!, _customerId!, _customerName);
+    if (_series case final series?) {
+      return _rentSeries(series, (id: customerId, name: customerName), target.name);
+    }
     final CommandOutcome<Object?> outcome;
     if (target.site case final site?) {
       final ask = _ask!;
       final price = await ref.read(rentalPriceProvider(ask).future);
       if (price.unpriced.firstOrNull case final floor?) return l10n.spaceRentalFloorNoPrice(site.floors[floor.id] ?? '');
-      outcome = _sent.read(_requestId, await _rentSite(ask, site, customer, price));
+      outcome = _sent.read(_requestId, await _rentSite(ask, site, customerId, price));
       // the server compares the amounts shown with its own: one that differs changed since they were read
       if (mounted && outcome is CommandRefused<Object?> && outcome.refusal.code == DkCode.dkk38) {
         readRentalPriceAgain(ref, ask);
@@ -281,7 +289,7 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
     } else {
       final answer = await ref.read(spaceRentalsProvider).rent(widget.business.id, (
         requestId: _requestId,
-        customerId: customer.subjectId,
+        customerId: customerId,
         place: target.place!,
         startsAt: _time.start(_location)!,
         endsAt: _time.unit == null ? _time.end(_location, _rules) : null,
@@ -293,7 +301,7 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
     if (!mounted) return null;
     switch (outcome) {
       case CommandDone(:final value):
-        _rented(l10n.spaceRentalDone(customer.displayName), switch (value) {
+        _rented(l10n.spaceRentalDone(customerName), switch (value) {
           final SpaceRented place => [place.reservationId],
           final List<String> floors => floors,
           _ => const [],
@@ -311,17 +319,17 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
 
   /// Rents the place on every free date of [series]; null once done, else why not. The notice names the dates left out, also
   /// one that was taken after the form listed them.
-  Future<String?> _rentSeries(RentalSeriesAsk series, BillingParty customer, String place) async {
+  Future<String?> _rentSeries(RentalSeriesAsk series, ({String id, String name}) customer, String place) async {
     final l10n = context.l10n;
     final format = businessClockFormatOf(context);
     final answer = await ref
         .read(spaceRentalsProvider)
-        .rentSeries(series, requestId: _requestId, customerId: customer.subjectId);
+        .rentSeries(series, requestId: _requestId, customerId: customer.id);
     final outcome = _sent.read(_requestId, answer);
     if (!mounted) return null;
     switch (outcome) {
       case CommandDone(:final value):
-        final done = l10n.spaceRentalSeriesDone(value.booked, customer.displayName);
+        final done = l10n.spaceRentalSeriesDone(value.booked, customer.name);
         final notice = [
           done,
           if (value.taken.isNotEmpty) l10n.spaceRentalSeriesLeftOut(rentalDaysText(format, value.taken)),
@@ -350,12 +358,12 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
   Future<CommandOutcome<List<String>>> _rentSite(
     RentalPriceAsk ask,
     RentalSite site,
-    BillingParty customer,
+    String customerId,
     RentalPrice price,
   ) => ref.read(spaceRentalsProvider).rentSite((
     workspaceId: ask.workspaceId,
     requestId: _requestId,
-    customerId: customer.subjectId,
+    customerId: customerId,
     siteId: site.id,
     from: ask.from,
     to: ask.to,
@@ -385,6 +393,7 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    if (_customerId case final id?) _customerName = documentCustomerShownName(ref, widget.business.id, id);
     return AppFormSheet(
       title: switch (_target?.name) {
         final name? when name.isNotEmpty => l10n.spaceRentalTaskTitle(name),
@@ -415,11 +424,14 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
         }
 
         return [
-          RentalCustomerField(
+          DocumentCustomerField(
+            keyPrefix: 'space-rent-out',
             workspaceId: widget.business.id,
-            value: _customer?.subjectId,
+            value: _customerId,
+            hint: l10n.quoteChooseCustomer,
             fieldKey: _customerKey,
-            onChanged: (party) => changed(() => _customer = party),
+            onChanged: (id) => changed(() => _customerId = id),
+            onRecordChanged: () => changed(() {}),
           ),
           RentOutPlaceField(
             workspaceId: widget.business.id,

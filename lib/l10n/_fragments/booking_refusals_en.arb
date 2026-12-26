@@ -53,6 +53,10 @@
   "@bookingSpaceNeedsApprovalNotMoved": {
     "description": "Booking refusal DKK45: a whole space whose bookings need an approval is booked, never moved onto"
   },
+  "bookingRentedByBusiness": "This booking is a rented space. The business that rents it out changes or ends it.",
+  "@bookingRentedByBusiness": {
+    "description": "On a rented space seen by whoever rents it, in place of the buttons, and the refusal DKK46 when they try to cancel it"
+  },
   "bookingRentedKeepsPlace": "This booking is a rented space: its rent is priced for this place, so the business that rents it out changes it.",
   "@bookingRentedKeepsPlace": {
     "description": "Booking refusal DKK46: a rented space keeps its place; its rent is priced for it, so only the business that rents it out changes it"
