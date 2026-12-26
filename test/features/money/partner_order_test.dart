@@ -12,7 +12,6 @@ import 'package:deskilo/core/demo/data/supplier_repository.dart';
 import 'package:deskilo/features/money/domain/billing_party_link.dart';
 import 'package:deskilo/features/money/domain/party_link.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
-import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quote_screen.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_order_record.dart';

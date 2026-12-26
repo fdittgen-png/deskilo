@@ -316,8 +316,7 @@ abstract final class Routes {
   static String moneyEngagement(String id) => '/money/engagements/$id';
   static String moneyOrder(String id) => '/money/orders/$id';
 
-  /// The purchase order [id], beside its list on a large window.
-  static String purchaseOrder(String id) => '/money/purchase-orders/order/${Uri.encodeComponent(id)}';
+
   static String moneyOrderEdit(String id) => '/money/orders/$id/edit';
 
   /// The editor of the order [id], opened at the first part the draft still lacks.

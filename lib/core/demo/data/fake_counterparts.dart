@@ -6,10 +6,10 @@ import 'dart:async' show FutureOr;
 
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../../features/money/domain/counterpart.dart';
 import '../../codes/dk_code.dart';
+import 'demo_orders_domain.dart';
 
-export 'package:deskilo/features/money/domain/counterpart.dart';
+export 'demo_orders_domain.dart';
 
 /// The businesses the customer or supplier of a document is linked with, the terms its sent revision shares, and which of
 /// its lines are services.

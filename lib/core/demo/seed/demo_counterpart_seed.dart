@@ -3,7 +3,6 @@
 // What the Demo's linked businesses order from each other: Kessler Conseil's quote for the Atelier's mats was sent twice,
 // 3,500.00 net and then 3,114.00, and waits on top of the Atelier's purchase orders. What the visitor sends, accepts or
 // sends back in one business is there in the other in the same visit, by the server's rules.
-import '../data/demo_orders_domain.dart';
 import '../data/demo_workspace_domain.dart';
 import '../data/fake_business_links.dart' show BillingPartyLink, BillingPartyLinkState;
 import '../data/fake_counterparts.dart';
