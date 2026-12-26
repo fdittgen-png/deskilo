@@ -424,5 +424,9 @@
   "standaloneFieldSells": "whether it is goods or a service",
   "@standaloneFieldSells": {
     "description": "A part of a line that is missing or wrong, in the list of what an invoice still needs"
+  },
+  "lineItemNotSold": "No longer sold",
+  "@lineItemNotSold": {
+    "description": "Under the item or service of a line of a draft invoice, quote or order, or of a project sale: the line keeps it, new lines are not offered it"
   }
 }

@@ -25,13 +25,16 @@ enum TakeOnNext {
 /// Where a file stands, in words: the [headline], a [note] below it, how far the running step is, and what is [next].
 class TakeOnFileStanding {
   /// The words of one state.
-  const TakeOnFileStanding(this.headline, {this.note, this.part, this.next});
+  const TakeOnFileStanding(this.headline, {this.note, this.unpriced, this.part, this.next});
 
   /// Where it stands.
   final String headline;
 
   /// What else a person should know, or null.
   final String? note;
+
+  /// How many lines have no price, before they are added; null when all have one.
+  final String? unpriced;
 
   /// How much of the running step is done, from 0 to 1, or null when none runs.
   final double? part;
@@ -103,6 +106,14 @@ class _Words {
       ? TakeOnFileStanding(l10n.takeOnCheckingLines(_all, _done, number(_all)), part: _part)
       : _stopped(l10n.takeOnCheckingStopped(_all, _done, number(_all)));
 
+  /// The lines without a price, which come in as not for sale, with the names the server gave.
+  String? _unpriced() {
+    final (:count, :names) = now.notForSale;
+    if (count == 0 || names.isEmpty) return null;
+    final said = [...names, if (count > names.length) '…'].reduce(l10n.commaPair);
+    return l10n.takeOnNotForSale(count, number(count), said);
+  }
+
   /// Every line has its verdict and nothing is written.
   TakeOnFileStanding checked() {
     final headline = now.toWrite == 0
@@ -116,6 +127,7 @@ class _Words {
     return TakeOnFileStanding(
       headline,
       note: rest.isEmpty ? l10n.takeOnNotYet : l10n.takeOnNotYetAfter(rest.reduce(l10n.commaPair)),
+      unpriced: now.toWrite > 0 ? _unpriced() : null,
       next: now.toWrite > 0 ? TakeOnNext.add : null,
     );
   }

@@ -79,7 +79,7 @@ void main() {
     final form = _form();
     await _pump(tester, form);
     expect(find.text('Goods or service?'), findsOneWidget);
-    expect(find.text('Without an answer the invoice does not say what it bills.'), findsOneWidget);
+    expect(find.text('Without an answer the invoice states neither goods nor services.'), findsOneWidget);
     expect([_chosen(tester, _goods), _chosen(tester, _service)], [false, false]);
     expect(_line(tester, form).toWire().containsKey('sells'), isFalse);
 

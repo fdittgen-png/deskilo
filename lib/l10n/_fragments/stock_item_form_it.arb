@@ -3,12 +3,18 @@
   "stockItemFormBeforeVat": "{net} IVA esclusa · IVA {rate}",
   "stockItemFormServiceSettings": "Categoria, promozione e pagina pubblica",
   "stockItemFormServicesBy": "Nome, prezzo, aliquota IVA e descrizione sono modificati da chi ha il permesso «{permission}».",
-  "stockItemFormStockBy": "Unità, codice a barre, ubicazione e unità di vendita sono modificati da chi ha il permesso «{permission}».",
+  "stockItemFormStockBy": "Unità, codice a barre, ubicazione, unità di vendita e se l’articolo si vende o si acquista sono modificati da chi ha il permesso «{permission}».",
   "stockItemFormMoved": "Nel frattempo qualcun altro ha modificato questo articolo. Ora è salvato: {stored}. Controlli i campi e salvi di nuovo.",
   "stockItemFormPartly": "Salvato: {saved}. Non salvato: {open}. {reason}",
   "stockItemPartItem": "il nuovo articolo",
   "stockItemPartService": "nome, prezzo, aliquota IVA e descrizione",
-  "stockItemPartSettings": "unità e codice a barre",
+  "stockItemPartSettings": "unità, codice a barre e se si vende o si acquista",
   "stockItemPartSaleUnit": "unità di vendita",
-  "stockItemPartHome": "ubicazione"
+  "stockItemPartHome": "ubicazione",
+  "stockItemFixedOnceMoved": "Non si può più cambiare dopo il primo movimento di magazzino.",
+  "stockItemUnitStays": "La giacenza si è mossa dal {date}, perciò l’unità resta la stessa.",
+  "stockItemTrackingStays": "La giacenza si è mossa dal {date}, perciò il tracciamento resta lo stesso.",
+  "stockItemCodeTakenBy": "«{name}» ha già questo codice.",
+  "stockItemCodeCheckHint": "L’ultima cifra non corrisponde alle altre. Controlli il codice o lo salvi così com’è.",
+  "stockItemSellInDetails": "Lo attivi nei dettagli dell’articolo, dove viene chiesto il prezzo."
 }

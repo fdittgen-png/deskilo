@@ -23,7 +23,7 @@ import 'projects_fixture.dart';
 
 /// The book the server answers for [entries].
 Future<ProjectBook> _read(List<ProjectRow> entries) =>
-    ProjectRepository(FakeProjectDoor(entries: entries).call).book(ws);
+    openBook(ProjectRepository(FakeProjectDoor(entries: entries).call), ws);
 
 /// The server's refusal with the keys [details].
 Refusal _refusal(String details) => Refusal(code: DkCode.dkg11, message: 'refused', details: details);
@@ -160,7 +160,7 @@ void main() {
   test('a closed project says its day', () async {
     final door = FakeProjectDoor();
     door.projects.single['closed_on'] = '2026-12-20';
-    final project = (await ProjectRepository(door.call).book(ws)).projects.single;
+    final project = (await openBook(ProjectRepository(door.call), ws)).projects.single;
     expect((project.closed, project.closedOn), (true, '2026-12-20'));
   });
 

@@ -17,6 +17,7 @@ import '../../../../core/ui/kit/headed_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/invoice_goods.dart';
 import '../../domain/invoice_services.dart';
+import '../../domain/item_offer.dart';
 import '../../domain/line_unit.dart';
 import '../../providers/credit_providers.dart' show asksGoodsOrServiceProvider;
 import '../../providers/item_variants_provider.dart';
@@ -387,18 +388,23 @@ class StandaloneLineEditor extends ConsumerWidget {
 
   Widget _priceNote() => LinePriceNote(index: index, line: form, pricing: pricing, enabled: enabled);
 
-  /// What the line sells: an item kept in stock or a service of the catalogue, where the business has them.
+  /// What the line sells: an item kept in stock or a service of the catalogue, where the business has them. An item that
+  /// is not sold any more stays on the line that has it, which says so while the document can be changed.
   List<Widget> _choices(BuildContext context, AppLocalizations l, InvoiceGoodsItem? sold) {
     final sell = enabled ? (String? v) => _sell(context, l, v) : null;
-    final item = goods.isEmpty && form.itemId == null
+    final offered = ItemOffer.toSell(goods);
+    final gone = ItemOffer.leftSale(goods, form.itemId);
+    final note = enabled && gone ? l.lineItemNotSold : null;
+    final item = offered.isEmpty && form.itemId == null
         ? null
         : customerCodes != null
         ? LineGoodsField(
             key: ValueKey('standalone-line-$index-goods'),
-            goods: goods,
+            goods: offered,
             codes: customerCodes!,
             chosenId: form.itemId,
-            chosenName: form.description.text,
+            chosenName: sold?.name ?? form.description.text,
+            note: note,
             error: form.ask(l, StandaloneLineFact.item),
             onChosen: sell,
           )
@@ -407,10 +413,11 @@ class StandaloneLineEditor extends ConsumerWidget {
                 value: form.itemId,
                 label: l.standaloneInvoiceLineGoods,
                 error: form.ask(l, StandaloneLineFact.item),
+                helper: note,
                 items: [
                   (null, l.standaloneInvoiceLineNoGoods),
-                  if (form.itemId != null && sold == null) (form.itemId, form.description.text),
-                  for (final g in goods) (g.id, g.name),
+                  if (form.itemId != null && (gone || sold == null)) (form.itemId, sold?.name ?? form.description.text),
+                  for (final g in offered) (g.id, g.name),
                 ],
                 onChanged: sell,
               );

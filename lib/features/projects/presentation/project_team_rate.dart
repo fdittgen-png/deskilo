@@ -44,7 +44,7 @@ class ProjectTeamRate extends ConsumerWidget {
     }
     final l10n = context.l10n, rate = entry.sell;
     final recorded = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.projectTime);
-    final closed = ref.watch(projectBookProvider(w)).settled?.project(entry.project)?.closed ?? true;
+    final closed = ref.watch(projectListProvider(w)).settled?.project(entry.project)?.closed ?? true;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
       child: Wrap(

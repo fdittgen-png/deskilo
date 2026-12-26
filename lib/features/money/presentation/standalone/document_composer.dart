@@ -16,6 +16,7 @@ import '../../../../core/ui/kit/field_pair.dart';
 import '../../domain/customer_item_code.dart';
 import '../../domain/invoice_goods.dart';
 import '../../domain/invoice_services.dart';
+import '../../domain/item_offer.dart';
 import '../../domain/line_unit.dart';
 import '../../providers/credit_providers.dart' show businessNoVatProvider;
 import '../../providers/customer_item_code_providers.dart';
@@ -191,7 +192,8 @@ class DocumentComposer extends ConsumerWidget {
         const FormGap.small(),
         if (draft.rentalsTakenOff > 0) RentalsTakenOffNote(count: draft.rentalsTakenOff),
         ?linesLead,
-        ?_codeField(codes, goods),
+        // a code typed or scanned puts an article on a new line: only one that is sold
+        ?_codeField(codes, ItemOffer.toSell(goods)),
         _tableHead(dated: dated, taxed: noVat == null && rates.isNotEmpty, noVat: noVat),
         for (final (i, line) in draft.lines.indexed)
           if (line.rental case final rental?)

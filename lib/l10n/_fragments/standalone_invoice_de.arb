@@ -367,5 +367,6 @@
   "standaloneFieldSells": "ob es Ware oder eine Dienstleistung ist",
   "@standaloneFieldSells": {
     "description": "A part of a line that is missing or wrong, in the list of what an invoice still needs"
-  }
+  },
+  "lineItemNotSold": "Wird nicht mehr verkauft"
 }

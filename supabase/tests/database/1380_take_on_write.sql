@@ -176,7 +176,7 @@ select is(pg_temp.verdicts(pg_temp.batch('items', 'a'), 8, 9), 'refused DKG11 ho
 select is(pg_temp.verdicts(pg_temp.batch('items', 'a'), 10, 11), 'refused DKG11 inventory_unit unit_unknown, refused 22023', 'what the writer refuses keeps its words');
 select is(pg_temp.told(pg_temp.applies(1, pg_temp.batch('items', 'a'))), '12 3 9 0 0 0 applied', 'the good items are written, the refused ones stay refused');
 select is(pg_temp.item(pg_temp.batch('items', 'a'), 1), 'Tea piece 450 20 MAIN 40170725', 'an item has the price, rate, place and barcode of the file');
-select is(pg_temp.item(pg_temp.batch('items', 'a'), 2), 'Chair piece 0 MAIN>A1', 'an item without a price costs nothing, and its place is found by its path with "/"');
+select is(pg_temp.item(pg_temp.batch('items', 'a'), 2), 'Chair piece 0 MAIN>A1', 'an item without a price is kept with the price 0, and its place is found by its path with "/"');
 select is(pg_temp.item(pg_temp.batch('items', 'a'), 3), 'Oil kg 1200 BACK>B/1', 'or as the app shows it, also when a code has a "/" of its own');
 insert into traces select 'items written', pg_temp.all_tables();
 select is(pg_temp.told(pg_temp.applies(1, pg_temp.batch('items', 'a'))), '12 3 9 0 0 0 applied', 'the same call again answers the same');

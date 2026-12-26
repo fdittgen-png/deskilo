@@ -48,6 +48,11 @@ StockItemSave _saves(WidgetRef ref, StockServiceCreator services, String workspa
   config: start?.config,
 );
 
+/// The way from a form to the item that has a barcode already: its own form over this one, which keeps what was typed.
+Future<void> Function(String itemId) _holderOf(BuildContext context, WidgetRef ref, String workspaceId) => (itemId) async {
+  if (context.mounted) await StockItemForms.openItem(context, ref, workspaceId: workspaceId, itemId: itemId);
+};
+
 /// Says that the form could not be opened, and answers that nothing was saved.
 bool _notRead(BuildContext context) {
   if (context.mounted) AppSnack.error(context, context.l10n.stockReadFailed);
@@ -56,10 +61,10 @@ bool _notRead(BuildContext context) {
 
 /// Opens the form for goods.
 abstract final class StockItemForms {
-  /// Opens it for a new item; true when it was made.
-  static Future<bool> openNew(BuildContext context, WidgetRef ref, String workspaceId) async {
+  /// Opens it for a new item; the id of the one that was made, null when the form was left.
+  static Future<String?> openNew(BuildContext context, WidgetRef ref, String workspaceId) async {
     final services = ref.read(stockServiceCreatorProvider);
-    if (services == null) return false;
+    if (services == null) return null;
     return guardRead(
       domain: 'stock',
       message: 'the form of a new item could not read what it needs',
@@ -73,10 +78,11 @@ abstract final class StockItemForms {
           read: () => services.lastItemRate(workspaceId),
           fallback: (_) => null,
         );
-        if (!context.mounted) return false;
+        if (!context.mounted) return null;
+        final saves = _saves(ref, services, workspaceId);
         final made = await StockItemForm.show(
           context,
-          _saves(ref, services, workspaceId),
+          saves,
           StockItemFormSetup(
             vat: lists.vat,
             places: lists.places,
@@ -87,11 +93,15 @@ abstract final class StockItemForms {
             chargesVat: chargesVat,
             lastRate: lastRate,
           ),
+          onOpenItem: _holderOf(context, ref, workspaceId),
         );
         if (made && context.mounted) await savedTo(ref, const ['services']);
-        return made;
+        return made ? saves.itemId : null;
       },
-      fallback: (_) => _notRead(context),
+      fallback: (_) {
+        _notRead(context);
+        return null;
+      },
     );
   }
 
@@ -145,6 +155,8 @@ abstract final class StockItemForms {
             barcode: config == null ? '' : itemBarcode(config)?.code ?? '',
             home: stock?.home,
             saleUnit: config?.ownSale?.unit ?? '',
+            sellable: config?.sellable ?? true,
+            purchasable: config?.purchasable ?? true,
           ),
           config: config,
         );
@@ -165,6 +177,7 @@ abstract final class StockItemForms {
           ),
           start: start,
           onServiceSettings: onServiceSettings,
+          onOpenItem: _holderOf(context, ref, workspaceId),
         );
         if (saved && context.mounted) await savedTo(ref, const ['services']);
         return saved;

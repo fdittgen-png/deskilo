@@ -121,7 +121,7 @@ class _AssignFormState extends ConsumerState<_AssignForm> {
     final l10n = context.l10n;
     await savedTo(ref, const ['project_entries']);
     if (!mounted) return null;
-    final read = ref.read(projectBookProvider(widget.workspaceId));
+    final read = ref.read(openProjectBookProvider((workspaceId: widget.workspaceId, project: widget.event.project)));
     final book = read.value;
     // on a book of before the next Save would be refused for the same reason
     if (book == null || !read.isCurrent) {

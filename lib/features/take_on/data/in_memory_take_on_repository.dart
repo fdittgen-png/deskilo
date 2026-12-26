@@ -380,6 +380,17 @@ class InMemoryTakeOnRepository implements TakeOnRepository {
     appliedAt: appliedAt,
   );
 
+  /// The accepted items of [kept] that have no price: they come in as not for sale, as on the server.
+  static TakeOnNotForSale _notForSale(_Kept kept) {
+    final lines = [
+      if (kept.file.kind == TakeOnKind.items)
+        for (final row in kept.rows)
+          if (row.verdict == TakeOnVerdict.accepted && row.values != null && (row.values?['price'] ?? '').trim().isEmpty)
+            row.nameIn(TakeOnKind.items),
+    ];
+    return (count: lines.length, names: lines.take(3).toList());
+  }
+
   static TakeOnStanding _standing(_Kept kept, {bool replayed = false}) => TakeOnStanding(
     batchId: kept.id,
     kind: kept.file.kind,
@@ -390,5 +401,6 @@ class InMemoryTakeOnRepository implements TakeOnRepository {
     toWrite: kept.rows.where(_unwritten).length,
     written: kept.rows.where(_written).length,
     replayed: replayed,
+    notForSale: _notForSale(kept),
   );
 }

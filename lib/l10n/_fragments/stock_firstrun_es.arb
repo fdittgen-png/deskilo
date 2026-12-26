@@ -17,5 +17,6 @@
   "stockItemNewHome": "Ubicación habitual (opcional)",
   "stockItemNewNoHome": "Ninguna todavía",
   "stockItemNewNameRequired": "Dé un nombre al artículo.",
-  "stockItemNewPriceInvalid": "Introduzca un precio o déjelo vacío."
+  "stockItemPriceAsk": "¿Cuánto cuesta? Introduzca 0 si es gratuito.",
+  "stockItemNewPriceInvalid": "Esto no es un precio. Introduzca uno como 4,50, o 0 si es gratuito."
 }

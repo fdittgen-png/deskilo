@@ -133,6 +133,9 @@ class StockCodeDraft {
   }
 }
 
+/// The item a code belongs to.
+typedef StockCodeHolder = ({String id, String name});
+
 /// The stock side of one item, as read and as saved.
 class StockItemConfig {
   const StockItemConfig({
@@ -149,7 +152,7 @@ class StockItemConfig {
     this.ownSale,
     this.ownPurchase,
     this.ownReceive,
-    this.hasMovements = false,
+    this.movedSince,
   });
 
   final String itemId;
@@ -170,8 +173,29 @@ class StockItemConfig {
   final OwnUnit? ownPurchase;
   final OwnUnit? ownReceive;
 
-  /// #4546 -- whether the stock has moved: the inventory unit is then fixed on the item.
-  final bool hasMovements;
+  /// When the stock of the item first moved; null while it never has.
+  final DateTime? movedSince;
+
+  /// Whether the stock has moved: the inventory unit and the tracking are then fixed on the item.
+  bool get hasMovements => movedSince != null;
+
+  /// These settings with [since] as the first movement of the stock, as a store that keeps the two apart reads them.
+  StockItemConfig withMovedSince(DateTime? since) => StockItemConfig(
+    itemId: itemId,
+    revision: revision,
+    stockable: stockable,
+    purchasable: purchasable,
+    sellable: sellable,
+    inventoryUnit: inventoryUnit,
+    tracking: tracking,
+    shelfLifeDays: shelfLifeDays,
+    units: units,
+    codes: codes,
+    ownSale: ownSale,
+    ownPurchase: ownPurchase,
+    ownReceive: ownReceive,
+    movedSince: since,
+  );
 
   /// #4546 -- the units the item states itself, as conversions: those that carry a factor (the others convert by its conversions or the general ones).
   List<StockUnitDraft> get ownUnitDrafts => [
@@ -296,10 +320,13 @@ final class StockConfigStale extends StockConfigFailure {
 /// [reason] (`factorInvalid`, `codeDuplicate`, `locationCycle`, ...), read from
 /// the server's wire name at the data boundary (#4402).
 final class StockConfigRefused extends StockConfigFailure {
-  const StockConfigRefused(this.field, this.reason);
+  const StockConfigRefused(this.field, this.reason, {this.holder});
 
   final String field;
   final StockRefusal reason;
+
+  /// The item that has the code already, where the refusal is about one and names it.
+  final StockCodeHolder? holder;
 
   @override
   String toString() => 'StockConfigRefused($field: ${reason.wire})';

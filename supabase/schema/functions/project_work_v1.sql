@@ -35,7 +35,7 @@ begin
  end if;
  me:=public.issuing_member(w);
  if not public.feature_effective(w,'standaloneInvoicing') then perform public.refuse('DKN01', '{"reason": "feature"}'::jsonb, 'invoicing is off'); end if;
- if op not in ('list','draft','overview') then perform public.command_actor(w,'issueInvoices','standaloneInvoicing'); end if;
+ if op not in ('list','projects','entries','dated','draft','overview') then perform public.command_actor(w,'issueInvoices','standaloneInvoicing'); end if;
  if op in ('create','update') and data ? 'cost_budget' and not buys then perform public.refuse('DKN01', '{"reason": "purchases"}'::jsonb, 'purchase access required'); end if;
  if op in ('create','add','convert','remove') and key_id is null then
   perform public.refuse('DKG11', '{"field": "id", "reason": "missing"}'::jsonb, 'an id is required');
@@ -50,6 +50,8 @@ begin
      from public.project_entries b left join public.project_entry_state(w) s on s.entry=b.id where workspace_id=w and (b.supplier is null or buys)
       -- an app that does not ask for them would add these hours up as posted ones
       and (b.review is null or (data->>'states')::boolean)));
+ elsif op in ('projects','entries','dated') then
+  return public.project_book_part(w,op,data);
  elsif op='overview' then
   return public.project_overview(w,(data->>'project')::uuid);
  elsif op='documents' then -- not for an assistant, who reads none of these documents elsewhere: command_actor refused them above

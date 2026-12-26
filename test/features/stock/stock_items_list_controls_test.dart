@@ -132,8 +132,8 @@ void main() {
       testWidgets('is gone with one place, and when the places could not be read', (tester) async {
         await _open(tester, size, places: 1);
         expect(find.byKey(const ValueKey('stock-item-i-Wine')), findsOneWidget, reason: 'the items are listed');
-        expect(_noHome, findsNothing);
-        expect(find.byKey(const ValueKey('stock-registry-all')), findsNothing, reason: 'one choice is no choice');
+        expect(find.byKey(const ValueKey('stock-registry-no-home')), findsNothing);
+        expect(find.byKey(const ValueKey('stock-registry-free')), findsOneWidget, reason: 'the other filter stays');
         expect(find.byKey(const ValueKey('stock-registry-search')), findsOneWidget);
 
         await tester.pumpWidget(const SizedBox.shrink());

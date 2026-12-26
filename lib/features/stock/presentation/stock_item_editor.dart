@@ -29,6 +29,7 @@ import '../domain/stock_config.dart';
 import '../domain/stock_config_check.dart';
 import '../domain/stock_config_commands.dart';
 import 'stock_config_text.dart';
+import 'stock_item_form_fields.dart';
 import 'stock_item_units_section.dart';
 import 'stock_unit_picker.dart';
 
@@ -278,11 +279,15 @@ class _ItemDraft {
         key: const ValueKey('stock-item-sellable'),
         contentPadding: EdgeInsets.zero,
         title: Text(l10n.stockEditSellable),
+        // putting an item on sale asks for its price, which stands in the form of the item, not here
+        subtitle: config.sellable ? null : Text(l10n.stockItemSellInDetails),
         value: sellable,
-        onChanged: (v) {
-          sellable = v;
-          refresh();
-        },
+        onChanged: !config.sellable
+            ? null
+            : (v) {
+                sellable = v;
+                refresh();
+              },
       ),
       ...unitsDraft.fields(context, refresh, workspaceId),
       if (lotsOn) ..._trackingFields(context, l10n, refresh),
@@ -334,10 +339,18 @@ class _ItemDraft {
         ButtonSegment(value: 'expiry', label: Text(l10n.stockEditTrackingExpiry)),
       ],
       selected: {tracking},
-      onSelectionChanged: (s) {
-        tracking = s.first;
-        refresh();
-      },
+      onSelectionChanged: config.hasMovements
+          ? null
+          : (s) {
+              tracking = s.first;
+              refresh();
+            },
+    ),
+    const FormGap.small(),
+    Text(
+      stockTrackingFixedText(l10n, appFormatOf(context), config.movedSince),
+      key: const ValueKey('stock-item-tracking-fixed'),
+      style: Theme.of(context).textTheme.bodySmall,
     ),
     ...?_ownLine(l10n, context, 'tracking'),
     if (ItemTracking.of(tracking).asksExpiry) ...[

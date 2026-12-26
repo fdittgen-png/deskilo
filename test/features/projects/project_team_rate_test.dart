@@ -58,10 +58,10 @@ void main() {
     await settle(tester);
     await _set(tester, '0');
     expect(door.callsOf('rate'), isEmpty, reason: 'refused before it is asked');
-    final reads = door.callsOf('list').length;
+    final reads = door.callsOf('entries').length;
     await _set(tester, '45.5');
     expect(door.callsOf('rate').single.$2, {'project': 'p-1', 'id': 't-1', 'sell': '45.5'});
-    expect(door.callsOf('list').length, greaterThan(reads), reason: 'the team is read again');
+    expect(door.callsOf('entries').length, greaterThan(reads), reason: 'the team is read again');
     expect(_k('project-team-rate-field'), findsNothing);
   });
 

@@ -6,7 +6,8 @@
 // a value no migration raises any more goes. A reason is raised by
 // `stock_config_refuse(field, 'reason')` (also inside an anchored patch,
 // where the quotes are doubled) or written by hand as the DKG11 detail
-// `jsonb_build_object('field', ..., 'reason', '...')`.
+// `jsonb_build_object('field', ..., 'reason', '...')`. A reason with a code of its own (DKG33, the price of an item that is
+// sold) is raised by `refuse('DKG33', '{"field": ..., "reason": "..."}')`; other codes raised that way are not the stock's.
 import 'dart:io';
 
 import 'package:deskilo/core/codes/dk_code.dart';
@@ -24,6 +25,10 @@ final _detail = RegExp(
   r"errcode\s*=\s*'" + DkCode.dkg11 + r"'\s*,\s*detail\s*=\s*jsonb_build_object\('field',\s*[^,]+,\s*'reason',\s*'([a-z0-9_]+)'",
 );
 
+/// The codes that only a stock command refuses with, raised by the general `refuse`.
+const _ownCodes = [DkCode.dkg33];
+final _coded = RegExp("refuse\\('(?:${_ownCodes.join('|')})',\\s*'\\{\"field\": \"[^\"]+\", \"reason\": \"([a-z0-9_]+)\"\\}'");
+
 /// The reasons [sql] can refuse with (comments left out).
 Set<String> refusalReasonsIn(String sql) {
   final code = sql.replaceAll(RegExp(r'--[^\n]*'), '');
@@ -31,6 +36,7 @@ Set<String> refusalReasonsIn(String sql) {
     for (final m in _call.allMatches(code)) m.group(2)!,
     for (final m in _patched.allMatches(code)) m.group(1)!,
     for (final m in _detail.allMatches(code)) m.group(1)!,
+    for (final m in _coded.allMatches(code)) m.group(1)!,
   };
 }
 
@@ -104,6 +110,12 @@ void main() {
       refusalReasonsIn("raise exception 'x' using errcode = '${DkCode.dkg11}',\n detail = jsonb_build_object('field', 'parent_id', 'reason', 'depth')::text;"),
       {'depth'},
     );
+    expect(
+      refusalReasonsIn("perform public.refuse('${DkCode.dkg33}', '{\"field\": \"price_cents\", \"reason\": \"price_missing\"}'::jsonb,\n 'x');"),
+      {'price_missing'},
+    );
+    // the same words of another part of the app are not a reason of the stock
+    expect(refusalReasonsIn("perform public.refuse('${DkCode.dkg11}', '{\"field\": \"after\", \"reason\": \"unread\"}'::jsonb, 'x');"), isEmpty);
     expect(refusalReasonsIn('select 1'), isEmpty);
   });
 

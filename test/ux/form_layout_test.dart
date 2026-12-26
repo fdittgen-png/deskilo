@@ -121,9 +121,7 @@ final Map<String, void Function(BuildContext context)> _openers = {
         workspaceId: 'ws',
         kind: ProjectKind.project,
         day: _today,
-        scope: const ProjectEditorScope(
-          book: ProjectBook(projects: [], entries: []),
-        ),
+        scope: const ProjectEditorScope(book: ProjectBook()),
       ),
     ),
   ),

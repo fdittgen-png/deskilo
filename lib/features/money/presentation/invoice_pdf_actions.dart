@@ -141,7 +141,8 @@ InvoicePdfFileOptions invoiceShareOptions(
   dueAt: invoiceDueAt(ref, invoice),
   copy: copy || rendersCopy(ref),
   settledIn: settledStampOf(ref, invoice)(words),
-  annexInvoices: annexes,
+  // each states the day it was due itself, as its own document does
+  annexInvoices: [for (final a in annexes) a.copyWith(dueOn: invoiceDueAt(ref, a))],
   template: invoicePdfTemplateFor(ref),
   workspace: ref.read(currentWorkspaceProvider).value,
   // #4892 — a copy says what is still owed.

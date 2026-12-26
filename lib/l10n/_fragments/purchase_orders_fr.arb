@@ -43,5 +43,7 @@
   "purchaseOrderSummaryTitle": "Résumé de la commande",
   "purchaseOrderSummaryLines": "{count, plural, =0{Aucune ligne} one{{count} ligne} other{{count} lignes}}",
   "purchaseOrderSummaryNet": "Net",
-  "purchaseOrderSummaryVat": "TVA"
+  "purchaseOrderSummaryVat": "TVA",
+  "lineItemNotBought": "N’est plus acheté",
+  "purchaseOrderItemsNotBought": "{count, plural, one{{count} article n’est pas acheté} other{{count} articles ne sont pas achetés}}"
 }
