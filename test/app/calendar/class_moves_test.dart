@@ -414,7 +414,7 @@ void main() {
         body: 'New hall',
         link: const ProjectLink('p1'),
       );
-      expect(ClassEntries.work([item]).single.placement.resourceId, 'p1');
+      expect(ClassEntries.work([item], _zone).single.placement.resourceId, 'p1');
       expect(
         ClassEntries.projects([item]).single,
         isA<BoardResource>().having((row) => row.title, 'title', 'New hall'),
