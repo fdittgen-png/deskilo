@@ -29,7 +29,7 @@ psql "$url" -X -q -v ON_ERROR_STOP=1 <<SQL
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 values ('$owner', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', '$owner@price-race.test', '', now(), now(), now());
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags)
-values ('$ws', 'Price race', 'FR', 'EUR', 'Europe/Paris', '$owner', '{"services": true, "sessions": true, "sessionPasses": true}');
+values ('$ws', 'Price race', 'FR', 'EUR', 'Europe/Paris', '$owner', '{"invoicing": true, "standaloneInvoicing": true, "invoiceCreditNotes": true, "services": true, "sessions": true, "sessionPasses": true}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
 values ('$person', '$ws', '$owner', true, true, 'active', '2026-01-01');
 insert into public.services (id, workspace_id, name, price_cents, duration_minutes, offered_as, usual_capacity, delivery)

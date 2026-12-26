@@ -26,8 +26,8 @@ const _nightly = 'scripts/take_on_volume_check.sh';
 
 /// Runs the runner with [names] in a folder where every script only says which
 /// database it was given; the one called [red] fails. [event] is what started
-/// the run on GitHub.
-Future<({StandInRun run, String outputs})> _races({
+/// the run on GitHub. `order` names the scripts as they started and ended.
+Future<({StandInRun run, String outputs, List<String> order})> _races({
   List<String> names = const [],
   String red = '',
   String event = 'push',
@@ -40,6 +40,7 @@ Future<({StandInRun run, String outputs})> _races({
   }
   for (final f in [..._listed(), _nightly]) {
     File('${tree.path}/$f').writeAsStringSync(
+      'echo "start $f" >> order; trap \'echo "end $f" >> order\' EXIT; '
       'echo "on \$1"; echo "${f.endsWith('/$red') ? 'both sessions won' : 'one won'}"; '
       'exit ${f.endsWith('/$red') ? 1 : 0}\n',
     );
@@ -50,7 +51,12 @@ Future<({StandInRun run, String outputs})> _races({
     environment: {'GITHUB_OUTPUT': outputs.path, 'GITHUB_EVENT_NAME': event},
     workingDirectory: tree.path,
   );
-  return (run: run, outputs: outputs.readAsStringSync());
+  final order = File('${tree.path}/order');
+  return (
+    run: run,
+    outputs: outputs.readAsStringSync(),
+    order: order.existsSync() ? order.readAsLinesSync() : const <String>[],
+  );
 }
 
 void main() {
@@ -74,7 +80,7 @@ void main() {
   test(
     'all run, each on a copy, and every row of the report is green',
     () async {
-      final (:run, :outputs) = await _races();
+      final (:run, :outputs, order: _) = await _races();
       expect(run.exitCode, 0, reason: run.output);
       for (final f in _listed()) {
         expect(run.output, contains('::group::${f.split('/').last}: success'));
@@ -116,7 +122,7 @@ void main() {
         'concurrency=success\nflags=success\nmcp=success\nposted=failure\n',
       ),
     ]) {
-      final (:run, :outputs) = await _races(red: script);
+      final (:run, :outputs, order: _) = await _races(red: script);
       expect(run.exitCode, 1, reason: script);
       final end = run.output.substring(run.output.lastIndexOf('::error::'));
       expect(end, startsWith('::error::$script failed:'));
@@ -128,9 +134,9 @@ void main() {
   test('the check of sizes runs in the night, or when it is named', () async {
     expect(File(_nightly).existsSync(), isTrue);
     final said = '::group::${_nightly.split('/').last}: success';
-    final (run: byDay, outputs: _) = await _races();
+    final (run: byDay, outputs: _, order: _) = await _races();
     expect(byDay.output, isNot(contains(said)));
-    final (run: byNight, :outputs) = await _races(event: 'schedule');
+    final (run: byNight, :outputs, :order) = await _races(event: 'schedule');
     expect(byNight.exitCode, 0, reason: byNight.output);
     expect(byNight.output, contains(said));
     expect(
@@ -138,14 +144,21 @@ void main() {
       hasLength(_listed().length + 1),
     );
     expect(outputs, startsWith('concurrency=success\n'));
-    final (run: named, outputs: _) = await _races(
+    // it measures how long a call takes, and another script at work would be in the measure
+    expect(order.sublist(order.length - 2), [
+      'start $_nightly',
+      'end $_nightly',
+    ]);
+    final (run: named, outputs: _, order: _) = await _races(
       names: [_nightly.split('/').last],
     );
     expect(named.output, contains(said));
   });
 
   test('named scripts run alone and say nothing for the report', () async {
-    final (:run, :outputs) = await _races(names: ['stock_transfer_race.sh']);
+    final (:run, :outputs, order: _) = await _races(
+      names: ['stock_transfer_race.sh'],
+    );
     expect(run.exitCode, 0, reason: run.output);
     expect('::group::'.allMatches(run.output), hasLength(1));
     expect(outputs, isEmpty);
@@ -153,7 +166,7 @@ void main() {
 
   test('a name that is no script is refused before anything runs', () async {
     for (final name in ['no_such_race.sh', '../x.sh']) {
-      final (:run, outputs: _) = await _races(names: [name]);
+      final (:run, outputs: _, order: _) = await _races(names: [name]);
       expect(run.exitCode, 1, reason: name);
       expect(run.calls, isEmpty);
     }

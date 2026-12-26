@@ -33,7 +33,7 @@ values (pg_temp.u(101), 'Fulfilment 4178', 'FR', 'EUR', 'Europe/Paris', pg_temp.
         'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120',
         '4 avenue de Castelnau, 34120 Pézenas', '{}'),
        (pg_temp.u(103), 'Erased 4178', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(7),
-        '{"invoicing": true, "billingCustomers": true, "serviceFulfilment": true}',
+        '{"invoicing": true, "billingCustomers": true, "serviceFulfilment": true, "standaloneInvoicing": true}',
         'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120',
         '4 avenue de Castelnau, 34120 Pézenas', '{"admin": ["issueInvoices", "viewFinances", "manageBillingCustomers"]}');
 -- its first invoice waits for no answer about VAT

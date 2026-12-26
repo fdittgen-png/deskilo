@@ -27,6 +27,7 @@ class FeaturesTable extends StatelessWidget {
   const FeaturesTable({
     super.key,
     required this.raw,
+    this.withoutNeeds = const {},
     required this.country,
     required this.onChanged,
     this.start,
@@ -53,6 +54,9 @@ class FeaturesTable extends StatelessWidget {
   /// The stored set (a child's saved choice survives its parent's off).
   final Set<WorkspaceFeature> raw;
 
+  /// The functions whose needs are not asked in this business (`needsLeftOut`).
+  final Set<WorkspaceFeature> withoutNeeds;
+
   /// What the business started with: "Changed" is what differs from it. Null while its kind is not known: what every new
   /// business starts with.
   final Set<WorkspaceFeature>? start;
@@ -67,7 +71,7 @@ class FeaturesTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final effective = effectiveFeatures(raw);
+    final effective = effectiveFeatures(raw, withoutNeeds: withoutNeeds);
     return RecordsTable<FeatureManifestEntry>(
       tableId: 'features',
       // #4875 -- the features the processes count, no more.
@@ -137,10 +141,7 @@ class FeaturesTable extends StatelessWidget {
           id: 'depends',
           label: l.featuresColDepends,
           flex: 3,
-          cell: (_, e) => Text(switch (e.requires) {
-            final parent? => featureName(l, parent),
-            null => '',
-          }),
+          cell: (_, e) => Text(featureStandsOnNames(l, e)),
         ),
       ],
       nameOf: (e) => featureName(l, e.feature),

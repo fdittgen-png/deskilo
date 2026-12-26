@@ -41,6 +41,17 @@ Future<void> _tap(WidgetTester tester, String key) async {
   await tester.pumpAndSettle();
 }
 
+/// Saves what is ticked and says yes to what it brings along. The button turns while the question is open, so nothing
+/// settles before the answer.
+Future<void> _saveWithNeeds(WidgetTester tester) async {
+  await tester.ensureVisible(find.byKey(const ValueKey('features-together-save')));
+  await tester.tap(find.byKey(const ValueKey('features-together-save')));
+  await tester.pump();
+  await tester.pump(const Duration(seconds: 1));
+  await tester.tap(find.byKey(const ValueKey('feature-switch-on-confirm')));
+  await tester.pumpAndSettle();
+}
+
 void main() {
   test('one plan for several: what each needs, and one read-set', () {
     final plan = planFeaturesTogether(
@@ -62,7 +73,7 @@ void main() {
       final before = workspace.flagWrites.length;
       await _tap(tester, 'features-together-stockLots');
       await _tap(tester, 'features-together-supplyExpenses');
-      await _tap(tester, 'features-together-save');
+      await _saveWithNeeds(tester);
       expect(find.byKey(const ValueKey('feature-opt-in')), findsNothing, reason: 'beta asks nothing');
       expect(workspace.flagWrites, hasLength(before + 1));
       expect(workspace.flagWrites.last, containsPair('stockLots', true));
@@ -79,7 +90,7 @@ void main() {
     // somebody else switches the stock on while the task is open
     await workspace.setFeatureFlags('ws-1', const {'stockManagement': true});
     final before = workspace.flagWrites.length;
-    await _tap(tester, 'features-together-save');
+    await _saveWithNeeds(tester);
     expect(workspace.flagWrites, hasLength(before));
     expect(find.textContaining('changed meanwhile'), findsOneWidget);
     expect(find.byKey(const ValueKey('features-together-save')), findsOneWidget, reason: 'the task stays open');

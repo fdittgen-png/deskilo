@@ -92,7 +92,10 @@ void main() {
         expect(
           [
             for (final key in change.flags.keys)
-              if (find.byKey(ValueKey('setup-levels-switch-${byKey[key]?.name}')).evaluate().isEmpty) key,
+              // a function that waits for another is named above the list, with what it waits for
+              if (find.byKey(ValueKey('setup-levels-switch-${byKey[key]?.name}')).evaluate().isEmpty &&
+                  find.byKey(ValueKey('setup-levels-waits-${byKey[key]?.name}')).evaluate().isEmpty)
+                key,
           ],
           isEmpty,
           reason: reason,

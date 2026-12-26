@@ -117,12 +117,15 @@ class ProcessStatus {
 }
 
 /// The state of every process in [processes], given the RAW stored set.
+///
+/// The needs of the functions in [withoutNeeds] are not asked ([needsLeftOut]).
 List<ProcessStatus> processStatuses(
   Set<WorkspaceFeature> raw, {
+  Set<WorkspaceFeature> withoutNeeds = const {},
   List<WorkspaceProcess> processes = workspaceProcesses,
   Map<WorkspaceFeature, String> internal = internalCapabilities,
 }) {
-  final effective = effectiveFeatures(raw);
+  final effective = effectiveFeatures(raw, withoutNeeds: withoutNeeds);
   final fullyActive = activeSubprocesses(
     active: effective,
     processes: processes,
@@ -136,36 +139,34 @@ List<ProcessStatus> processStatuses(
 
   return [
     for (final process in processes)
-      _process(process, raw, effective, fullyActive, home, processes, internal),
+      _process(
+        process,
+        [for (final s in process.subprocesses) _subprocess(s, raw, effective, internal, withoutNeeds)],
+        // What switching the whole process on would pull in from elsewhere —
+        // the #1326 preview, read, never applied here.
+        resolveActivation(
+          active: raw,
+          subprocessKeys: [for (final s in process.subprocesses) s.key],
+          processes: processes,
+          internal: internal,
+        ),
+        fullyActive,
+        home,
+      ),
   ];
 }
 
 ProcessStatus _process(
   WorkspaceProcess process,
-  Set<WorkspaceFeature> raw,
-  Set<WorkspaceFeature> effective,
+  List<SubprocessStatus> subprocesses,
+  ProcessChangeSet preview,
   Set<String> fullyActive,
   Map<WorkspaceFeature, String> home,
-  List<WorkspaceProcess> processes,
-  Map<WorkspaceFeature, String> internal,
 ) {
-  final subprocesses = [
-    for (final subprocess in process.subprocesses)
-      _subprocess(subprocess, raw, effective, internal),
-  ];
   final state = _stateOf(
     enabled: subprocesses.fold(0, (sum, s) => sum + s.enabled.length),
     total: subprocesses.fold(0, (sum, s) => sum + s.capabilityCount),
     heldBack: subprocesses.any((s) => s.heldBack.isNotEmpty),
-  );
-
-  // What switching the whole process on would pull in from elsewhere —
-  // the #1326 preview, read, never applied here.
-  final preview = resolveActivation(
-    active: raw,
-    subprocessKeys: [for (final s in process.subprocesses) s.key],
-    processes: processes,
-    internal: internal,
   );
   final outside = state == ProcessState.active
       ? const <OutsidePrerequisite>[]
@@ -196,6 +197,7 @@ SubprocessStatus _subprocess(
   Set<WorkspaceFeature> raw,
   Set<WorkspaceFeature> effective,
   Map<WorkspaceFeature, String> internal,
+  Set<WorkspaceFeature> withoutNeeds,
 ) {
   final enabled = <WorkspaceFeature>[];
   final off = <WorkspaceFeature>[];
@@ -208,9 +210,7 @@ SubprocessStatus _subprocess(
       heldBack.add((
         feature: feature,
         // Nearest first: the switch the owner has to find.
-        waitingFor: requirementChain(
-          feature,
-        ).firstWhere((parent) => !raw.contains(parent)),
+        waitingFor: switchKeepingOff(raw, feature, withoutNeeds: withoutNeeds),
       ));
     } else {
       off.add(feature);

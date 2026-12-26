@@ -227,8 +227,22 @@ mixin FakeWorkspaceLifecycle on FakeWorkspaceState
     flagWrites.add(Map.of(flags));
     // A MERGE, like set_feature_flags (0176, #963).
     workspaces[i] = workspaces[i].copyWith(
-      featureFlags: {...workspaces[i].featureFlags, ...flags},
+      featureFlags: _withMarks(workspaces[i].featureFlags, flags),
     );
+  }
+
+  /// [stored] with [written] over it, and the marks as the server keeps them: a mark stays while its function is on and a
+  /// need of it is off, nobody writes one, and the answer takes it away.
+  static Map<String, Object?> _withMarks(Map<String, Object?> stored, Map<String, bool> written) {
+    final next = {...stored, ...written}..removeWhere((key, _) => key.endsWith(featureWithoutNeedsSuffix));
+    final on = resolveEnabledFeatures(next);
+    final works = effectiveFeatures(on);
+    return {
+      ...next,
+      for (final f in featuresWithoutNeeds(stored))
+        if (on.contains(f) && !featureManifest[f]!.alsoNeeds.every(works.contains))
+          '${f.dbKey}$featureWithoutNeedsSuffix': true,
+    };
   }
 
   @override

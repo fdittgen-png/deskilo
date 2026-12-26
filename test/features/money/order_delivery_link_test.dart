@@ -87,6 +87,7 @@ Future<void> _open(WidgetTester tester, {bool fails = false, bool deliveriesOn =
       goodsDeliveryPortProvider.overrideWithValue(_Port(fails: fails)),
       myPermissionsProvider.overrideWithValue(const {WorkspacePermission.issueInvoices, WorkspacePermission.viewFinances}),
       enabledFeaturesSyncProvider.overrideWithValue({
+        WorkspaceFeature.standaloneInvoicing,
         WorkspaceFeature.salesOrders,
         if (deliveriesOn) WorkspaceFeature.goodsDelivery,
       }),
