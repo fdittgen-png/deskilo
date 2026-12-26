@@ -52,8 +52,10 @@ const Map<String, String> _asksForBoth = {
   'bi_export_snapshot_v1': 'the kind of file decides which one is asked',
   'counter_till_drawer_transport_set_v1': 'the drawer hangs on the printer or on the terminal',
   'counter_till_save_v3': 'the drawer hangs on the printer or on the terminal',
-  'interworkspace_pair': 'the seller is asked for its sales orders and quotes, the buyer for its purchase orders: no business needs both',
-  'interworkspace_rights': 'selling, buying and adding an item are three rights in one answer, each with its own functions',
+  'interworkspace_pair':
+      'the seller is asked for its sales orders and quotes, the buyer for its purchase orders: no business needs both',
+  'interworkspace_rights':
+      'selling, buying and adding an item are three rights in one answer, each with its own functions',
   'match_purchase_commitments_v1':
       'a purchase meets a lease, a rented room or a recurring cost: one of the three is enough',
   'order_line_price_v1': 'a price is asked for by an order, a quote or an invoice: one of the three is enough',
