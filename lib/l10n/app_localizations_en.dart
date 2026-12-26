@@ -4125,6 +4125,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String bankLinesDone(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString',
+      one: '$countString',
+    );
+    return 'Done ($_temp0)';
+  }
+
+  @override
   String get bankMarkAmount => 'amount equal';
 
   @override
@@ -5054,6 +5069,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankUnmatchTitle => 'Undo this match?';
+
+  @override
+  String get bankWorkCompleted => 'Completed statements';
+
+  @override
+  String bankWorkNext(String statement, int open) {
+    final intl.NumberFormat openNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String openString = openNumberFormat.format(open);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      open,
+      locale: localeName,
+      other: '$openString to do',
+      one: '$openString to do',
+    );
+    return 'Next: $statement, $_temp0';
+  }
+
+  @override
+  String get bankWorkNone => 'Nothing is left to match.';
+
+  @override
+  String get bankWorkStatementDone =>
+      'Nothing is left to match in this statement.';
 
   @override
   String get baseRoleNote =>

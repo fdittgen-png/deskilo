@@ -12,8 +12,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/i18n/app_format.dart';
-import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -28,11 +26,9 @@ import '../../../../core/ui/open_modal.dart';
 import '../../../../core/ui/scoped_messenger.dart';
 import '../../domain/bank/bank_records.dart';
 import '../../providers/bank_statement_providers.dart';
-import '../bank_labels.dart';
-import '../invoice_actions.dart' show savePdfToDownloads;
 import 'bank_import_flow.dart';
 import 'bank_lines_sheet.dart';
-import 'bank_notice.dart';
+import 'bank_statement_row.dart';
 
 /// The door to the bank statements, for those who read them: their page.
 class BankStatementsButton extends StatelessWidget {
@@ -47,6 +43,7 @@ class BankStatementsButton extends StatelessWidget {
   );
 }
 
+/// The statements of the business under the import that makes them: the first part of the page, or a sheet.
 @visibleForTesting
 class BankStatementsView extends ConsumerWidget {
   const BankStatementsView({
@@ -76,7 +73,6 @@ class BankStatementsView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final statements = ref.watch(bankStatementsProvider(workspaceId));
-    final day = appFormatOf(context).dates(DateShape.date);
     final onPage = onOpen != null;
     final titles = Theme.of(context).textTheme.titleMedium;
     final content = [
@@ -89,18 +85,7 @@ class BankStatementsView extends ConsumerWidget {
           style: Theme.of(context).textTheme.bodySmall,
         ),
         const FormGap(),
-        if (canMatch) FilledButton.icon(
-          key: const ValueKey('bank-import'),
-          onPressed: () => BankImportFlow(
-            ref,
-            workspaceId: workspaceId,
-            currency: currency,
-          ).run(context),
-          icon: const Icon(Icons.upload_file_outlined),
-          label: Text(l10n.bankImportAction),
-        ),
-        // #5136 -- what the import did, or why it did not: here, where it is seen
-        BankNoticeRegion(workspaceId: workspaceId, onMap: onOpen),
+        BankImportPart(workspaceId: workspaceId, currency: currency, canMatch: canMatch, onMap: onOpen),
         const FormGap(),
         if (onPage) ...[
           const FormGap(),
@@ -119,36 +104,10 @@ class BankStatementsView extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     for (final s in all)
-                      ListTile(
-                        key: ValueKey('bank-statement-${s.id}'),
-                        contentPadding: EdgeInsets.zero,
+                      BankStatementRow(
+                        workspaceId: workspaceId,
+                        statement: s,
                         selected: s.id == selectedId,
-                        leading: const Icon(Icons.receipt_long_outlined),
-                        title: Text(
-                          l10n.bankStatementPeriod(
-                            s.account,
-                            day.format(s.from),
-                            day.format(s.to),
-                          ),
-                        ),
-                        subtitle: Text(
-                          '${bankFormatLabel(l10n, s.format)} · '
-                          '${l10n.bankStatementCounts(s.lineCount, s.openCount)}',
-                        ),
-                        trailing: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            // #2380 — the file as it was imported.
-                            if (s.sourceSha256.isNotEmpty)
-                              IconButton(
-                                key: ValueKey('bank-statement-original-${s.id}'),
-                                tooltip: l10n.bankStatementOriginal,
-                                icon: const Icon(Icons.download_outlined),
-                                onPressed: () => _original(context, ref, s),
-                              ),
-                            const Icon(Icons.chevron_right),
-                          ],
-                        ),
                         onTap: () => onPage ? onOpen!(s.id) : _open(context, s),
                       ),
                   ],
@@ -168,22 +127,6 @@ class BankStatementsView extends ConsumerWidget {
       workspaceId: workspaceId,
       currency: currency,
       child: shell,
-    );
-  }
-
-  Future<void> _original(
-    BuildContext context,
-    WidgetRef ref,
-    StoredBankStatement s,
-  ) async {
-    final bytes =
-        await ref.read(bankImportCommandsProvider).original(workspaceId, s);
-    if (!context.mounted) return;
-    await savePdfToDownloads(
-      context,
-      ref,
-      bytes: bytes,
-      fileName: s.fileName.isEmpty ? s.sourceSha256 : s.fileName,
     );
   }
 

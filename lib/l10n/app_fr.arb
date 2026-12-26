@@ -1647,6 +1647,7 @@
   "bankLineSetAside": "Mis de côté : {kind}",
   "bankLineSuggested": "Proposé : {number} ({why})",
   "bankLineToClarify": "À éclaircir : {note}",
+  "bankLinesDone": "Traités ({count, plural, one{{count}} other{{count}}})",
   "bankMarkAmount": "montant égal",
   "@bankMarkAmount": {
     "description": "Why an invoice fits, inside a list of reasons."
@@ -2199,6 +2200,10 @@
   "@bankUnmatchTitle": {
     "description": "#2380 money-in unmatch: the dialog title"
   },
+  "bankWorkCompleted": "Relevés terminés",
+  "bankWorkNext": "Suivant : {statement}, {open, plural, one{{open} à traiter} other{{open} à traiter}}",
+  "bankWorkNone": "Il ne reste rien à rapprocher.",
+  "bankWorkStatementDone": "Il ne reste rien à rapprocher dans ce relevé.",
   "baseRoleNote": "Chacun a exactement un rôle de base : Utilisateur, Administrateur, Copropriétaire ou Propriétaire. Les autres rôles s'y ajoutent ; aucun ne retire quoi que ce soit.",
   "@baseRoleNote": {
     "description": "the mandatory base role"

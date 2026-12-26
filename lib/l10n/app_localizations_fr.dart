@@ -4181,6 +4181,21 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String bankLinesDone(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString',
+      one: '$countString',
+    );
+    return 'Traités ($_temp0)';
+  }
+
+  @override
   String get bankMarkAmount => 'montant égal';
 
   @override
@@ -5117,6 +5132,32 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankUnmatchTitle => 'Annuler ce rapprochement avec la facture ?';
+
+  @override
+  String get bankWorkCompleted => 'Relevés terminés';
+
+  @override
+  String bankWorkNext(String statement, int open) {
+    final intl.NumberFormat openNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String openString = openNumberFormat.format(open);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      open,
+      locale: localeName,
+      other: '$openString à traiter',
+      one: '$openString à traiter',
+    );
+    return 'Suivant : $statement, $_temp0';
+  }
+
+  @override
+  String get bankWorkNone => 'Il ne reste rien à rapprocher.';
+
+  @override
+  String get bankWorkStatementDone =>
+      'Il ne reste rien à rapprocher dans ce relevé.';
 
   @override
   String get baseRoleNote =>
