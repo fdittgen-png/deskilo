@@ -87,7 +87,7 @@ $patch$;
 
 -- A single invoice as it is saved: a stock item is goods by its supply, so an answer sent with it is dropped. Written whole
 -- from its snapshot, which carries the two earlier patches.
--- restates 1347: 2 of 77 lines change
+-- restates 0996: 2 of 77 lines change
 CREATE OR REPLACE FUNCTION public.save_standalone_invoice_draft_v1(p_workspace_id uuid, p_draft_id uuid, p_expected_revision integer, p_subject uuid, p_service_date date, p_due_on date, p_buyer_reference text, p_purchase_order text, p_lines jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -165,6 +165,8 @@ begin
   end if;
   return jsonb_build_object('draft_id', v_draft.id, 'revision', v_draft.revision, 'lines', v_draft.lines);
 end $function$;
+revoke execute on function public.save_standalone_invoice_draft_v1(uuid, uuid, integer, uuid, date, date, text, text, jsonb) from public, anon;
+grant execute on function public.save_standalone_invoice_draft_v1(uuid, uuid, integer, uuid, date, date, text, text, jsonb) to authenticated;
 
 -- A line of a quote or an order, as it is stored.
 do $patch$
