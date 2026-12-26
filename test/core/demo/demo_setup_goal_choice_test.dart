@@ -3,24 +3,35 @@
 // The Demo answers the choice of the first goal as the server does: what there is to choose from, what the owner chose,
 // what comes after it, and whether time can be recorded, from its own projects.
 import 'package:deskilo/core/demo/demo_fixture.dart';
+import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
+import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_space_quotes.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/features/workspace/domain/local_setup.dart';
+import 'package:deskilo/features/workspace/domain/setup_first_goal.dart' show setupGoalSettingKey;
 import 'package:deskilo/features/workspace/domain/setup_status.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/local_setup_providers.dart';
+import 'package:deskilo/features/workspace/providers/settings_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// The Demo's setup guide of a fresh visit.
-LocalSetupRepository _guide() {
+import '../../helpers/demo_visit.dart';
+
+/// A fresh visit to the Demo.
+ProviderContainer _visit() {
   final container = ProviderContainer(overrides: demoOverrides(DemoFixture.build()));
   addTearDown(container.dispose);
-  return container.read(localSetupRepositoryProvider);
+  return container;
 }
 
+/// The Demo's setup guide of a fresh visit.
+LocalSetupRepository _guide() => _visit().read(localSetupRepositoryProvider);
+
 void main() {
+  // the settings are read from the app's own assets
+  TestWidgetsFlutterBinding.ensureInitialized();
   final home = DemoSpaceKey.home.id;
 
   test('the owner chooses the quote, which is sent already, and is offered what has not happened', () async {
@@ -51,6 +62,26 @@ void main() {
     final before = visit.money.invoices.length;
     await container.read(localSetupRepositoryProvider).setupStatus(home);
     expect(visit.money.invoices, hasLength(before));
+  });
+
+  test('a choice made in the guide shows in the settings, and one made in the settings in the guide', () async {
+    final container = _visit();
+    final guide = container.read(localSetupRepositoryProvider);
+    final settings = container.read(settingsRepositoryProvider);
+    await guide.chooseFirstGoal(home, SetupGoal.quote);
+    expect((await settings.load(home)).effective[setupGoalSettingKey], SetupGoal.quote.code);
+    await settings.setValue(workspaceId: home, key: setupGoalSettingKey, value: SetupGoal.invoice.code);
+    expect((await guide.setupStatus(home)).firstGoal?.goal, SetupGoal.invoice);
+    await settings.setValue(workspaceId: home, key: setupGoalSettingKey, value: '');
+    expect((await guide.setupStatus(home)).goalChoices.chosen, isFalse);
+  });
+
+  test('the freelancer of the Demo has a guide with the goals of its kind, for the person who owns the business', () async {
+    final look = await DemoVisit().lookAs(DemoPersona.member);
+    final status = await look.read(localSetupRepositoryProvider).setupStatus(demoFreelancerSpaceId);
+    expect(status.steps, isNotEmpty);
+    expect(status.firstGoal?.goal, SetupGoal.invoice);
+    expect(status.goalChoices.goals, [SetupGoal.invoice, SetupGoal.quote]);
   });
 
   test('no goal any more is an answer too, and is kept', () async {

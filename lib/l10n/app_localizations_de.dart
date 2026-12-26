@@ -59681,9 +59681,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupEmployeesRoles => 'Rollen öffnen';
 
   @override
-  String get setupFirstGoalBooking => 'Nehmen Sie die erste Buchung an';
-
-  @override
   String setupFirstGoalCount(int done, int total) {
     return '$done von $total erledigt';
   }

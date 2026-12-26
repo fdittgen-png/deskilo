@@ -44,7 +44,7 @@ class SetupGoalHeading extends StatelessWidget {
           Semantics(
             header: true,
             child: Text(
-              setupGoalTitle(l10n, goal.goal),
+              setupGoalName(l10n, goal.goal),
               key: const ValueKey('setup-goal-title'),
               style: theme.textTheme.headlineSmall,
             ),

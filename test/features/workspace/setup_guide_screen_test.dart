@@ -273,7 +273,7 @@ void main() {
     );
     expect(tile.dense, isTrue);
     expect(tile.title, isNull);
-    expect(find.text('Take the first booking: 1 of 2 done · Next: Places on the plan'), findsOneWidget);
+    expect(find.text('Take your first booking of a place: 1 of 2 done · Next: Places on the plan'), findsOneWidget);
   });
 
   testWidgets('with the guide off, the settings keep their cards', (

@@ -9,6 +9,7 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/settings/settings.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/setup_first_goal.dart' show setupGoalSettingKey;
 import 'business_kind_names.dart';
 import 'calendar_setting_words.dart';
 import 'session_request_setting_words.dart';

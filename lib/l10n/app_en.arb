@@ -77663,10 +77663,6 @@
   "@setupEmployeesRoles": {
     "description": "the button of the setup step to the page where a role gets a right"
   },
-  "setupFirstGoalBooking": "Take the first booking",
-  "@setupFirstGoalBooking": {
-    "description": "Heading of the setup guide while nobody has booked a place, a class or an appointment yet."
-  },
   "setupFirstGoalCount": "{done} of {total} done",
   "@setupFirstGoalCount": {
     "description": "The one counter of the setup guide, under its heading: how many of the one or two steps before the first goal are done. Both numbers are figures read as values. [not a count: done, total]",

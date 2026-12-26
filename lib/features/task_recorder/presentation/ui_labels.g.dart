@@ -15088,7 +15088,6 @@ Map<String, _Getter> _part22() => {
   'setupAdditionGuestPassesDesc': (l) => l.setupAdditionGuestPassesDesc,
   'setupAdditionPaymentRemindersDesc': (l) => l.setupAdditionPaymentRemindersDesc,
   'setupAdditionQuotesDesc': (l) => l.setupAdditionQuotesDesc,
-  'setupFirstGoalBooking': (l) => l.setupFirstGoalBooking,
   'setupGoalCanAppointment': (l) => l.setupGoalCanAppointment,
   'setupGrowRemindersManual': (l) => l.setupGrowRemindersManual,
   'setupGuideDone': (l) => l.setupGuideDone,
