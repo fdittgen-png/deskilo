@@ -4,6 +4,8 @@
 // keeps the name of what failed.
 import 'dart:convert';
 
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/data/supabase_trace_report_sink.dart';
 import 'package:deskilo/core/trace/trace_report.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -28,7 +30,7 @@ class _Host {
       final body = (jsonDecode(r.body) as Map).cast<String, Object?>();
       calls.add(body);
       final code = !knowsName && body.containsKey('p_source')
-          ? 'PGRST202'
+          ? PgCode.pgrstFunctionNotFound
           : refusal;
       return http.Response(
         jsonEncode(code == null ? 'stored' : {'code': code, 'message': 'no'}),
@@ -95,7 +97,7 @@ void main() {
   });
 
   test('a refusal of the sender is passed on, not sent again without the name', () async {
-    final host = _Host(knowsName: true, refusal: 'DKN01');
+    final host = _Host(knowsName: true, refusal: DkCode.dkn01);
     final sink = SupabaseTraceReportSink(host.client);
     await expectLater(
       sink.submit(_report('myLedgerProvider')),
