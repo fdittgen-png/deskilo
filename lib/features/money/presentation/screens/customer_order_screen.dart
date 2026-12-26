@@ -56,6 +56,7 @@ import '../orders/order_page_parts.dart';
 import '../orders/order_supply_card.dart';
 import '../orders/order_text.dart';
 import '../orders/sales_contribution_section.dart';
+import '../quotes/quote_deposit_card.dart';
 import '../quotes/quote_deposit_sheet.dart';
 import '../quotes/quote_text.dart';
 import '../sent_invoice.dart';
@@ -428,6 +429,7 @@ class _Content extends ConsumerWidget {
             mayKeep: MoneyViewData.mayManageBillingCustomers(ref),
           ),
           if (shown != null) ...[const SizedBox(height: AppSpacing.md), OrderLinesCard(shown: shown), OrderSupplyCard(order: order, shown: shown, workspaceId: workspaceId)],
+          if (order.deposit case final deposit?) ...[const SizedBox(height: AppSpacing.md), QuoteDepositCard(deposit: deposit, keys: 'order')],
           if (order.movesGoods && order.status != OrderStatus.cancelled && (shown?.lines.any((l) => l.suppliesGoods) ?? false))
             SalesContributionSection(workspaceId: workspaceId, source: SalesContributionSource.order, id: order.id),
           // the days the seller promised to ship, set without a revision while the order is not cancelled

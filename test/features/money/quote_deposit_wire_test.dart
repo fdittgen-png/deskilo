@@ -199,7 +199,7 @@ void main() {
       'accepted_total_cents': '373680',
       'context_changed': false,
       'review_digest': '',
-      'deposit': const {..._deposit, 'state': 'paid', 'due_minor': 0, 'paid_on': '2026-12-22'},
+      'deposit': Map.of(_deposit)..addAll(const {'state': 'paid', 'due_minor': 0, 'paid_on': '2026-12-22'}),
       'preview': {
         'missing': const <String>[],
         'preview': {

@@ -10,6 +10,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../../../core/realtime/saved_to.dart';
 import '../../domain/customer_order.dart';
+import '../../domain/order_next_step.dart';
 import '../../domain/previewed_document.dart';
 import '../../providers/customer_order_providers.dart';
 import '../../providers/goods_delivery_providers.dart';
@@ -39,7 +40,7 @@ abstract final class OrderInvoicing {
         documentId: order.id,
         terms: (workspaceId: workspaceId, profileId: order.current?.paymentTermProfileId, memberId: order.subjectId),
         words: (l10n) => InvoiceFromDocumentWords(
-          title: l10n.orderInvoice,
+          title: orderStepLabel(l10n, order, SalesStep.invoice, deliveriesOn: deliveriesOn),
           intro: said ?? l10n.orderInvoiceIntro,
           agreed: (amount) => [
             l10n.orderInvoiceConfirmed(amount),

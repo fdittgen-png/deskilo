@@ -10,5 +10,16 @@
   "quoteDepositAmount": "Montant TTC",
   "quoteDepositShareRefused": "Saisissez un pourcentage supérieur à 0 et inférieur à 100, avec deux décimales au plus.",
   "quoteDepositAmountRefused": "Saisissez un montant supérieur à zéro et inférieur au total.",
-  "quoteDepositAmountBelow": "Un acompte est supérieur à zéro et inférieur au total de {amount}."
+  "quoteDepositAmountBelow": "Un acompte est supérieur à zéro et inférieur au total de {amount}.",
+  "quoteDepositTitle": "Acompte",
+  "quoteDepositShareOf": "{amount} ({percent})",
+  "quoteDepositInvoice": "Facture {number}",
+  "quoteDepositUnpaid": "Pas encore payé.",
+  "quoteDepositUnpaidDue": "Pas encore payé. À régler avant le {date}.",
+  "quoteDepositPartly": "Payé en partie : {amount} restent dus.",
+  "quoteDepositAwaiting": "Un paiement attend une validation.",
+  "quoteDepositPaidOn": "Payé le {date}.",
+  "quoteDepositPaid": "Payé.",
+  "quoteDepositCredited": "{amount} ont fait l'objet d'un avoir.",
+  "quoteDepositInvoiceRest": "Facturer le reste"
 }

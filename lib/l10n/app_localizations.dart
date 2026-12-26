@@ -69283,6 +69283,12 @@ abstract class AppLocalizations {
   /// **'You ask for {amount}'**
   String quoteDepositAsked(String amount);
 
+  /// deposit on a quote: a payment that covers it is recorded and not approved yet
+  ///
+  /// In en, this message translates to:
+  /// **'A payment waits for approval.'**
+  String get quoteDepositAwaiting;
+
   /// deposit on a quote: choice: the deposit is an amount of money
   ///
   /// In en, this message translates to:
@@ -69294,6 +69300,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A share'**
   String get quoteDepositByShare;
+
+  /// deposit on a quote: what credit notes gave back of it; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} of it was credited.'**
+  String quoteDepositCredited(String amount);
 
   /// deposit on a quote: shown when the deposit invoice has other VAT than the accepted quote
   ///
@@ -69307,17 +69319,71 @@ abstract class AppLocalizations {
   /// **'The deposit gets an invoice of its own, with its VAT. Once it is paid, the final invoice takes it off. Nothing is issued until you confirm.'**
   String get quoteDepositIntro;
 
+  /// deposit on a quote: the button that opens its invoice; number is a reference
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice {number}'**
+  String quoteDepositInvoice(String number);
+
+  /// the action that makes the final invoice of a quote or an order whose deposit stands
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice the rest'**
+  String get quoteDepositInvoiceRest;
+
+  /// deposit on a quote: paid in full, the day is not known
+  ///
+  /// In en, this message translates to:
+  /// **'Paid.'**
+  String get quoteDepositPaid;
+
+  /// deposit on a quote: paid in full; date is the day of the last payment and arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on {date}.'**
+  String quoteDepositPaidOn(String date);
+
+  /// deposit on a quote: a part was paid; amount is what is left and arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Partly paid: {amount} is still due.'**
+  String quoteDepositPartly(String amount);
+
   /// deposit on a quote: the field for the percentage of the total that is asked as a deposit
   ///
   /// In en, this message translates to:
   /// **'Share of the total'**
   String get quoteDepositShare;
 
+  /// deposit on a quote: how much and which share of the total; both arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} ({percent})'**
+  String quoteDepositShareOf(String amount, String percent);
+
   /// deposit on a quote: under the field for the share of a deposit
   ///
   /// In en, this message translates to:
   /// **'Enter a share above 0 and below 100, with at most two decimals.'**
   String get quoteDepositShareRefused;
+
+  /// deposit on a quote: the heading of the card on the page of the quote and of its order
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit'**
+  String get quoteDepositTitle;
+
+  /// deposit on a quote: nobody has paid it, no due date
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid yet.'**
+  String get quoteDepositUnpaid;
+
+  /// deposit on a quote: nobody has paid it; date arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid yet. Due on {date}.'**
+  String quoteDepositUnpaidDue(String date);
 
   /// customer quotes: the quotes list, editor and detail (#4166)
   ///

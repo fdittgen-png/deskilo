@@ -10,5 +10,16 @@
   "quoteDepositAmount": "Importo IVA inclusa",
   "quoteDepositShareRefused": "Inserisca una percentuale maggiore di 0 e minore di 100, con al massimo due decimali.",
   "quoteDepositAmountRefused": "Inserisca un importo maggiore di zero e minore del totale.",
-  "quoteDepositAmountBelow": "Un acconto è maggiore di zero e minore del totale di {amount}."
+  "quoteDepositAmountBelow": "Un acconto è maggiore di zero e minore del totale di {amount}.",
+  "quoteDepositTitle": "Acconto",
+  "quoteDepositShareOf": "{amount} ({percent})",
+  "quoteDepositInvoice": "Fattura {number}",
+  "quoteDepositUnpaid": "Non ancora pagato.",
+  "quoteDepositUnpaidDue": "Non ancora pagato. Scade il {date}.",
+  "quoteDepositPartly": "Pagato in parte: restano da pagare {amount}.",
+  "quoteDepositAwaiting": "Un pagamento è in attesa di approvazione.",
+  "quoteDepositPaidOn": "Pagato il {date}.",
+  "quoteDepositPaid": "Pagato.",
+  "quoteDepositCredited": "{amount} sono stati accreditati.",
+  "quoteDepositInvoiceRest": "Fatturare il resto"
 }

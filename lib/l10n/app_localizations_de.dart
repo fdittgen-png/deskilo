@@ -45249,10 +45249,18 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get quoteDepositAwaiting => 'Eine Zahlung wartet auf Freigabe.';
+
+  @override
   String get quoteDepositByAmount => 'Ein Betrag';
 
   @override
   String get quoteDepositByShare => 'Ein Anteil';
+
+  @override
+  String quoteDepositCredited(String amount) {
+    return 'Davon wurden $amount gutgeschrieben.';
+  }
 
   @override
   String get quoteDepositDiffers =>
@@ -45263,11 +45271,48 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Anzahlung erhält eine eigene Rechnung mit ihrer MwSt. Sobald sie bezahlt ist, zieht die Schlussrechnung sie ab. Nichts wird ausgestellt, bevor Sie bestätigen.';
 
   @override
+  String quoteDepositInvoice(String number) {
+    return 'Rechnung $number';
+  }
+
+  @override
+  String get quoteDepositInvoiceRest => 'Den Rest berechnen';
+
+  @override
+  String get quoteDepositPaid => 'Bezahlt.';
+
+  @override
+  String quoteDepositPaidOn(String date) {
+    return 'Bezahlt am $date.';
+  }
+
+  @override
+  String quoteDepositPartly(String amount) {
+    return 'Teilweise bezahlt: $amount sind noch offen.';
+  }
+
+  @override
   String get quoteDepositShare => 'Anteil am Gesamtbetrag';
+
+  @override
+  String quoteDepositShareOf(String amount, String percent) {
+    return '$amount ($percent)';
+  }
 
   @override
   String get quoteDepositShareRefused =>
       'Geben Sie einen Anteil über 0 und unter 100 mit höchstens zwei Nachkommastellen ein.';
+
+  @override
+  String get quoteDepositTitle => 'Anzahlung';
+
+  @override
+  String get quoteDepositUnpaid => 'Noch nicht bezahlt.';
+
+  @override
+  String quoteDepositUnpaidDue(String date) {
+    return 'Noch nicht bezahlt. Fällig am $date.';
+  }
 
   @override
   String get quoteDiscardDraft => 'Entwurf verwerfen';

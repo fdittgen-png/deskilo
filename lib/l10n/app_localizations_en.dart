@@ -44798,10 +44798,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get quoteDepositAwaiting => 'A payment waits for approval.';
+
+  @override
   String get quoteDepositByAmount => 'An amount';
 
   @override
   String get quoteDepositByShare => 'A share';
+
+  @override
+  String quoteDepositCredited(String amount) {
+    return '$amount of it was credited.';
+  }
 
   @override
   String get quoteDepositDiffers =>
@@ -44812,11 +44820,48 @@ class AppLocalizationsEn extends AppLocalizations {
       'The deposit gets an invoice of its own, with its VAT. Once it is paid, the final invoice takes it off. Nothing is issued until you confirm.';
 
   @override
+  String quoteDepositInvoice(String number) {
+    return 'Invoice $number';
+  }
+
+  @override
+  String get quoteDepositInvoiceRest => 'Invoice the rest';
+
+  @override
+  String get quoteDepositPaid => 'Paid.';
+
+  @override
+  String quoteDepositPaidOn(String date) {
+    return 'Paid on $date.';
+  }
+
+  @override
+  String quoteDepositPartly(String amount) {
+    return 'Partly paid: $amount is still due.';
+  }
+
+  @override
   String get quoteDepositShare => 'Share of the total';
+
+  @override
+  String quoteDepositShareOf(String amount, String percent) {
+    return '$amount ($percent)';
+  }
 
   @override
   String get quoteDepositShareRefused =>
       'Enter a share above 0 and below 100, with at most two decimals.';
+
+  @override
+  String get quoteDepositTitle => 'Deposit';
+
+  @override
+  String get quoteDepositUnpaid => 'Not paid yet.';
+
+  @override
+  String quoteDepositUnpaidDue(String date) {
+    return 'Not paid yet. Due on $date.';
+  }
 
   @override
   String get quoteDiscardDraft => 'Discard the draft';

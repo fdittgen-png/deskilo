@@ -124,6 +124,12 @@ final moneyInvalidations = [
     [purchaseOrdersProvider, purchaseOrderReceiptsProvider, purchaseOrderSendsProvider],
   ),
   InvalidationContribution(const ['customer_quotes'], [customerQuotesProvider, customerQuoteProvider]),
+  // The deposit of a quote is read with the quote and with its order: asked, paid, waiting for approval or credited, both
+  // are read again.
+  InvalidationContribution(
+    const ['customer_quote_deposits', 'invoices', 'invoice_matches', 'events'],
+    [customerQuotesProvider, customerQuoteProvider, customerOrdersProvider, customerOrderProvider],
+  ),
   // A delivery moves its order: the order, the list and what is left to deliver change together.
   InvalidationContribution(
     const ['customer_orders', 'goods_deliveries'],

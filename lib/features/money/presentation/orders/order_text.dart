@@ -121,7 +121,7 @@ String orderStepLabel(AppLocalizations l10n, CustomerOrder order, SalesStep step
         _ => l10n.goodsDeliverAction,
       },
       (SalesStep.openInvoice, _) => l10n.quoteConvertOpenInvoice,
-      _ => l10n.orderInvoice,
+      _ => order.deposit == null ? l10n.orderInvoice : l10n.quoteDepositInvoiceRest,
     };
 
 /// What is open on the invoice of [o], in the order's currency, which is its invoice's.

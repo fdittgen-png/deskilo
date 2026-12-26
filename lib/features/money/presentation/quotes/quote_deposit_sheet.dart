@@ -110,7 +110,7 @@ Future<bool> showAskDeposit(
         final QuoteRefusal refusal => quoteRefusalText(l10n, refusal, format: format),
         _ => null,
       },
-      settled: (ref) => unawaited(savedTo(ref, const ['customer_quotes', 'customer_orders', 'invoices'])),
+      settled: (ref) => unawaited(savedTo(ref, const ['customer_quote_deposits', 'customer_quotes', 'customer_orders', 'invoices'])),
     ),
   );
 }

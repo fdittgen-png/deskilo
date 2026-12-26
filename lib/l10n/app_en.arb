@@ -59619,6 +59619,10 @@
       }
     }
   },
+  "quoteDepositAwaiting": "A payment waits for approval.",
+  "@quoteDepositAwaiting": {
+    "description": "deposit on a quote: a payment that covers it is recorded and not approved yet"
+  },
   "quoteDepositByAmount": "An amount",
   "@quoteDepositByAmount": {
     "description": "deposit on a quote: choice: the deposit is an amount of money"
@@ -59626,6 +59630,15 @@
   "quoteDepositByShare": "A share",
   "@quoteDepositByShare": {
     "description": "deposit on a quote: choice: the deposit is a percentage of the total"
+  },
+  "quoteDepositCredited": "{amount} of it was credited.",
+  "@quoteDepositCredited": {
+    "description": "deposit on a quote: what credit notes gave back of it; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "quoteDepositDiffers": "The VAT rates changed since the quote was accepted, so this deposit is split differently. Review it before you issue it.",
   "@quoteDepositDiffers": {
@@ -59635,13 +59648,77 @@
   "@quoteDepositIntro": {
     "description": "deposit on a quote: what the form of a deposit says first"
   },
+  "quoteDepositInvoice": "Invoice {number}",
+  "@quoteDepositInvoice": {
+    "description": "deposit on a quote: the button that opens its invoice; number is a reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteDepositInvoiceRest": "Invoice the rest",
+  "@quoteDepositInvoiceRest": {
+    "description": "the action that makes the final invoice of a quote or an order whose deposit stands"
+  },
+  "quoteDepositPaid": "Paid.",
+  "@quoteDepositPaid": {
+    "description": "deposit on a quote: paid in full, the day is not known"
+  },
+  "quoteDepositPaidOn": "Paid on {date}.",
+  "@quoteDepositPaidOn": {
+    "description": "deposit on a quote: paid in full; date is the day of the last payment and arrives formatted",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteDepositPartly": "Partly paid: {amount} is still due.",
+  "@quoteDepositPartly": {
+    "description": "deposit on a quote: a part was paid; amount is what is left and arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "quoteDepositShare": "Share of the total",
   "@quoteDepositShare": {
     "description": "deposit on a quote: the field for the percentage of the total that is asked as a deposit"
   },
+  "quoteDepositShareOf": "{amount} ({percent})",
+  "@quoteDepositShareOf": {
+    "description": "deposit on a quote: how much and which share of the total; both arrive formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
   "quoteDepositShareRefused": "Enter a share above 0 and below 100, with at most two decimals.",
   "@quoteDepositShareRefused": {
     "description": "deposit on a quote: under the field for the share of a deposit"
+  },
+  "quoteDepositTitle": "Deposit",
+  "@quoteDepositTitle": {
+    "description": "deposit on a quote: the heading of the card on the page of the quote and of its order"
+  },
+  "quoteDepositUnpaid": "Not paid yet.",
+  "@quoteDepositUnpaid": {
+    "description": "deposit on a quote: nobody has paid it, no due date"
+  },
+  "quoteDepositUnpaidDue": "Not paid yet. Due on {date}.",
+  "@quoteDepositUnpaidDue": {
+    "description": "deposit on a quote: nobody has paid it; date arrives formatted",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "quoteDiscardDraft": "Discard the draft",
   "@quoteDiscardDraft": {

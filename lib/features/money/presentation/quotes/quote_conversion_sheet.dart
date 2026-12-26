@@ -9,6 +9,7 @@ import 'package:flutter/widgets.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/customer_order_status.dart' show countGoods;
 import '../../domain/customer_quote.dart';
+import '../../domain/order_next_step.dart';
 import '../../domain/goods_delivery.dart';
 import '../../domain/previewed_document.dart';
 import '../../providers/customer_quote_providers.dart';
@@ -37,7 +38,7 @@ abstract final class QuoteConversion {
         documentId: quote.id,
         terms: (workspaceId: workspaceId, profileId: accepted.paymentTermProfileId, memberId: quote.subjectId),
         words: (l10n) => InvoiceFromDocumentWords(
-          title: l10n.quoteConvert,
+          title: quoteStepLabel(l10n, quote, SalesStep.invoice),
           intro: l10n.quoteConvertIntro,
           agreed: (amount) => [
             l10n.quoteConvertAccepted(amount),

@@ -45299,10 +45299,18 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get quoteDepositAwaiting => 'Un paiement attend une validation.';
+
+  @override
   String get quoteDepositByAmount => 'Un montant';
 
   @override
   String get quoteDepositByShare => 'Un pourcentage';
+
+  @override
+  String quoteDepositCredited(String amount) {
+    return '$amount ont fait l\'objet d\'un avoir.';
+  }
 
   @override
   String get quoteDepositDiffers =>
@@ -45313,11 +45321,48 @@ class AppLocalizationsFr extends AppLocalizations {
       'L\'acompte fait l\'objet de sa propre facture, avec sa TVA. Une fois payé, il est déduit de la facture finale. Rien n\'est émis avant votre confirmation.';
 
   @override
+  String quoteDepositInvoice(String number) {
+    return 'Facture $number';
+  }
+
+  @override
+  String get quoteDepositInvoiceRest => 'Facturer le reste';
+
+  @override
+  String get quoteDepositPaid => 'Payé.';
+
+  @override
+  String quoteDepositPaidOn(String date) {
+    return 'Payé le $date.';
+  }
+
+  @override
+  String quoteDepositPartly(String amount) {
+    return 'Payé en partie : $amount restent dus.';
+  }
+
+  @override
   String get quoteDepositShare => 'Part du total';
+
+  @override
+  String quoteDepositShareOf(String amount, String percent) {
+    return '$amount ($percent)';
+  }
 
   @override
   String get quoteDepositShareRefused =>
       'Saisissez un pourcentage supérieur à 0 et inférieur à 100, avec deux décimales au plus.';
+
+  @override
+  String get quoteDepositTitle => 'Acompte';
+
+  @override
+  String get quoteDepositUnpaid => 'Pas encore payé.';
+
+  @override
+  String quoteDepositUnpaidDue(String date) {
+    return 'Pas encore payé. À régler avant le $date.';
+  }
 
   @override
   String get quoteDiscardDraft => 'Supprimer le brouillon';

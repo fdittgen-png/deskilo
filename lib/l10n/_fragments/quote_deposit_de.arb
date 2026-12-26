@@ -10,5 +10,16 @@
   "quoteDepositAmount": "Betrag inkl. MwSt.",
   "quoteDepositShareRefused": "Geben Sie einen Anteil über 0 und unter 100 mit höchstens zwei Nachkommastellen ein.",
   "quoteDepositAmountRefused": "Geben Sie einen Betrag über null und unter dem Gesamtbetrag ein.",
-  "quoteDepositAmountBelow": "Eine Anzahlung liegt über null und unter dem Gesamtbetrag von {amount}."
+  "quoteDepositAmountBelow": "Eine Anzahlung liegt über null und unter dem Gesamtbetrag von {amount}.",
+  "quoteDepositTitle": "Anzahlung",
+  "quoteDepositShareOf": "{amount} ({percent})",
+  "quoteDepositInvoice": "Rechnung {number}",
+  "quoteDepositUnpaid": "Noch nicht bezahlt.",
+  "quoteDepositUnpaidDue": "Noch nicht bezahlt. Fällig am {date}.",
+  "quoteDepositPartly": "Teilweise bezahlt: {amount} sind noch offen.",
+  "quoteDepositAwaiting": "Eine Zahlung wartet auf Freigabe.",
+  "quoteDepositPaidOn": "Bezahlt am {date}.",
+  "quoteDepositPaid": "Bezahlt.",
+  "quoteDepositCredited": "Davon wurden {amount} gutgeschrieben.",
+  "quoteDepositInvoiceRest": "Den Rest berechnen"
 }

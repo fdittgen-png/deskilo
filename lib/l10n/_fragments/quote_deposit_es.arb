@@ -10,5 +10,16 @@
   "quoteDepositAmount": "Importe con IVA",
   "quoteDepositShareRefused": "Introduzca un porcentaje superior a 0 e inferior a 100, con dos decimales como máximo.",
   "quoteDepositAmountRefused": "Introduzca un importe superior a cero e inferior al total.",
-  "quoteDepositAmountBelow": "Un anticipo es superior a cero e inferior al total de {amount}."
+  "quoteDepositAmountBelow": "Un anticipo es superior a cero e inferior al total de {amount}.",
+  "quoteDepositTitle": "Anticipo",
+  "quoteDepositShareOf": "{amount} ({percent})",
+  "quoteDepositInvoice": "Factura {number}",
+  "quoteDepositUnpaid": "Aún sin pagar.",
+  "quoteDepositUnpaidDue": "Aún sin pagar. Vence el {date}.",
+  "quoteDepositPartly": "Pagado en parte: quedan {amount} por pagar.",
+  "quoteDepositAwaiting": "Hay un pago a la espera de aprobación.",
+  "quoteDepositPaidOn": "Pagado el {date}.",
+  "quoteDepositPaid": "Pagado.",
+  "quoteDepositCredited": "Se han abonado {amount} de este importe.",
+  "quoteDepositInvoiceRest": "Facturar el resto"
 }
