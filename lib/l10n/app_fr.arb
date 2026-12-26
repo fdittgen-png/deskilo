@@ -33234,11 +33234,14 @@
   "@stockReasonCombinationDuplicate": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
+  "stockReasonCompositionDepth": "Avec ce composant, les articles seraient imbriqués trop profondément. Nommez plutôt ici ses propres composants.",
   "stockReasonCompositionHasStock": "Cet article a son propre stock, et un article composé n'est jamais stocké. Écoulez ou sortez d'abord son stock, puis nommez les composants.",
   "stockReasonCompositionHeld": "{quantity} de cet article sont en stock, et un article composé n'est jamais stocké. Écoulez ou sortez d'abord ce stock, puis nommez les composants.",
   "stockReasonCompositionInsideItself": "Un article ne peut pas être composé de lui-même, et ce composant est ou contient l'article. Choisissez-en un autre.",
+  "stockReasonCompositionLevels": "Les articles peuvent être imbriqués sur {levels} niveaux au plus, et ce composant irait plus loin. Nommez plutôt ici ses propres composants.",
   "stockReasonCompositionQuantity": "La quantité doit être supérieure à zéro.",
   "stockReasonCompositionService": "Une prestation n'a pas de stock et ne peut pas être un composant. Choisissez une marchandise.",
+  "stockReasonCompositionTwice": "Ce composant figure deux fois dans la liste. Mettez les deux quantités sur une seule ligne.",
   "stockReasonCompositionUnitFactor": "Cette unité ne se convertit pas dans l'unité de stock du composant. Choisissez une autre unité ou ajoutez la conversion au composant.",
   "stockReasonCompositionWaste": "La perte est un pourcentage de 0 à moins de 100.",
   "stockReasonConversionSameUnit": "Une conversion demande deux unités différentes.",

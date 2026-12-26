@@ -143,7 +143,8 @@ void main() {
     // deliveryCharges: asked for.
     // customerItemCodes: asked for.
     // projectTime: asked for.
-    expect(onCount, featureManifest.length - 116);
+    // stockRecipes: asked for.
+    expect(onCount, featureManifest.length - 117);
   });
 
   testWidgets(

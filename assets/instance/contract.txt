@@ -1847,6 +1847,7 @@ constraint item_codes.system_columns_order CHECK ((modified_datetime >= created_
 constraint item_codes.system_company_present CHECK ((company_id IS NOT NULL))
 constraint item_composition_parts.item_composition_parts_component_item_id_component_variant_fkey FOREIGN KEY (component_item_id, component_variant_id) REFERENCES item_variants(item_id, id)
 constraint item_composition_parts.item_composition_parts_composition_id_fkey FOREIGN KEY (composition_id) REFERENCES item_compositions(id) ON DELETE CASCADE
+constraint item_composition_parts.item_composition_parts_item UNIQUE NULLS NOT DISTINCT (composition_id, component_item_id, component_variant_id)
 constraint item_composition_parts.item_composition_parts_pkey PRIMARY KEY (id)
 constraint item_composition_parts.item_composition_parts_place UNIQUE (composition_id, "position")
 constraint item_composition_parts.item_composition_parts_position_check CHECK (("position" >= 0))
@@ -6213,7 +6214,9 @@ routine public.item_apply_stored(p_item_id uuid, p_param text, p_value jsonb) ->
 routine public.item_chain_pick(p_levels jsonb[], p_param text) -> jsonb | function | invoker | immutable | exec:service_role | body:9637696a9507
 routine public.item_composition_actor(p_workspace_id uuid, p_write boolean) -> void | function | definer | stable | exec:service_role | body:10734ec83548
 routine public.item_composition_in_use(p_item_id uuid, p_variant_id uuid) -> SETOF item_compositions | function | definer | stable | exec:service_role | body:25c37151c3dc
-routine public.item_composition_part_check(p_workspace_id uuid, p_item_id uuid, p_no integer, p_part jsonb) -> void | function | definer | stable | exec:service_role | body:46ca89f2be67
+routine public.item_composition_levels(p_item_id uuid, p_up boolean) -> integer | function | definer | stable | exec:service_role | body:e700e004601a
+routine public.item_composition_levels_max() -> integer | function | invoker | immutable | exec:service_role | body:1611caf7f459
+routine public.item_composition_part_check(p_workspace_id uuid, p_item_id uuid, p_above integer, p_no integer, p_part jsonb) -> void | function | definer | stable | exec:service_role | body:8506d8a16e36
 routine public.item_composition_reaches(p_component uuid, p_item_id uuid) -> boolean | function | definer | stable | exec:service_role | body:3708d3c5cf61
 routine public.item_composition_sees_stock(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:b8c01932ec14
 routine public.item_compositions_append_only() -> trigger | function | invoker | volatile | exec:service_role | body:e60390b5dcf8
@@ -6243,7 +6246,7 @@ routine public.item_groups_depth() -> trigger | function | invoker | volatile | 
 routine public.item_groups_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0e98a226efa1
 routine public.item_override_save_v1(p_workspace_id uuid, p_request_id uuid, p_item_id uuid, p_expected_revision integer, p_parameter text, p_mode text, p_value jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:87a3cb7e4190
 routine public.item_parts_of(p_item_id uuid, p_variant_id uuid, p_quantity numeric) -> TABLE(item_id uuid, variant_id uuid, quantity numeric, composition_id uuid, composition_revision integer) | function | definer | stable | exec:service_role | body:6f1bc53d01c6
-routine public.item_parts_of_one(p_item_id uuid, p_variant_id uuid) -> TABLE(item_id uuid, variant_id uuid, quantity numeric) | function | definer | stable | exec:service_role | body:4d76267e535a
+routine public.item_parts_of_one(p_item_id uuid, p_variant_id uuid) -> TABLE(item_id uuid, variant_id uuid, quantity numeric) | function | definer | stable | exec:service_role | body:0ad158ddc235
 routine public.item_promo_price(p_item services) -> integer | function | definer | stable | exec:service_role | body:23c84af9c854
 routine public.item_rate_in_force(p_workspace_id uuid, p_item_id uuid, p_param text) -> uuid | function | definer | stable | exec:service_role | body:db0920c591be
 routine public.item_rates_in_force_v1(p_workspace_id uuid) -> TABLE(item_id uuid, vat_rate_id uuid, purchase_vat_rate_id uuid) | function | definer | stable | exec:authenticated,service_role | body:4049f9c8efe0
@@ -7305,7 +7308,7 @@ routine public.save_customer_item_code_v1(p_workspace_id uuid, p_code_id uuid, p
 routine public.save_customer_order_draft_v1(p_workspace_id uuid, p_order_id uuid, p_expected_version integer, p_subject uuid, p_ordered_on date, p_requested_on date, p_buyer_reference text, p_notes text, p_lines jsonb, p_header jsonb, p_one_time_party jsonb, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:aaa12294a02b
 routine public.save_customer_quote_draft_v1(p_workspace_id uuid, p_quote_id uuid, p_expected_version integer, p_subject uuid, p_issued_on date, p_valid_until date, p_buyer_reference text, p_purchase_order text, p_notes text, p_lines jsonb, p_header jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ac08471da76a
 routine public.save_guest_pass_offer(p_workspace_id uuid, p_id uuid, p_name text, p_unit text, p_price_cents integer, p_vat_rate_id uuid, p_active boolean) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:0e0314dc12ca
-routine public.save_item_composition_v1(p_workspace_id uuid, p_item_id uuid, p_variant_id uuid, p_expected_revision integer, p_request_id uuid, p_parts jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:144fb7158343
+routine public.save_item_composition_v1(p_workspace_id uuid, p_item_id uuid, p_variant_id uuid, p_expected_revision integer, p_request_id uuid, p_parts jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:cf7578c8f1af
 routine public.save_item_dimension_v1(p_workspace_id uuid, p_dimension_id uuid, p_expected_revision integer, p_request_id uuid, p_dimension jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:02dc284c78b5
 routine public.save_item_variants_v1(p_workspace_id uuid, p_item_id uuid, p_expected_revision integer, p_request_id uuid, p_variants jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ced9be728b31
 routine public.save_mcp_policy(p_workspace_id uuid, p_expected_revision integer, p_mutation_id uuid, p_enabled boolean, p_operations text[], p_target_ceiling text, p_allowed_clients text[], p_optional_fields text[]) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:119eebad959d

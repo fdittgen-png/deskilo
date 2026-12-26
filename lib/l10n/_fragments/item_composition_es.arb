@@ -23,5 +23,8 @@
   "stockReasonCompositionHasStock": "Este artículo tiene existencias propias, y un artículo compuesto nunca se guarda en existencias. Agote o retire primero sus existencias y después indique los componentes.",
   "stockReasonCompositionHeld": "Hay {quantity} de este artículo en existencias, y un artículo compuesto nunca se guarda en existencias. Agote o retire primero estas existencias y después indique los componentes.",
   "stockReasonCompositionQuantity": "La cantidad debe ser superior a cero.",
-  "stockReasonCompositionWaste": "La merma es un porcentaje de 0 a menos de 100."
+  "stockReasonCompositionWaste": "La merma es un porcentaje de 0 a menos de 100.",
+  "stockReasonCompositionTwice": "Este componente está dos veces en la lista. Ponga las dos cantidades en una sola línea.",
+  "stockReasonCompositionDepth": "Con este componente los artículos quedarían anidados a demasiada profundidad. Indique aquí sus propios componentes en su lugar.",
+  "stockReasonCompositionLevels": "Los artículos se pueden anidar hasta {levels} niveles, y este componente iría más allá. Indique aquí sus propios componentes en su lugar."
 }

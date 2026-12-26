@@ -33234,11 +33234,14 @@
   "@stockReasonCombinationDuplicate": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
+  "stockReasonCompositionDepth": "Con questo componente gli articoli sarebbero annidati troppo in profondità. Indichi qui invece i suoi componenti.",
   "stockReasonCompositionHasStock": "Questo articolo ha una giacenza propria, e un articolo composto non è mai in giacenza. Esaurisca o scarichi prima la sua giacenza, poi indichi i componenti.",
   "stockReasonCompositionHeld": "{quantity} di questo articolo sono in giacenza, e un articolo composto non è mai in giacenza. Esaurisca o scarichi prima questa giacenza, poi indichi i componenti.",
   "stockReasonCompositionInsideItself": "Un articolo non può essere fatto di sé stesso, e questo componente è o contiene l'articolo. Ne scelga un altro.",
+  "stockReasonCompositionLevels": "Gli articoli possono essere annidati fino a {levels} livelli, e questo componente andrebbe oltre. Indichi qui invece i suoi componenti.",
   "stockReasonCompositionQuantity": "La quantità deve essere superiore a zero.",
   "stockReasonCompositionService": "Un servizio non ha giacenza e non può essere un componente. Scelga una merce.",
+  "stockReasonCompositionTwice": "Questo componente è nella lista due volte. Metta le due quantità in una sola riga.",
   "stockReasonCompositionUnitFactor": "Questa unità non si converte nell'unità in cui è tenuto il componente. Scelga un'altra unità o aggiunga la conversione al componente.",
   "stockReasonCompositionWaste": "Lo scarto è una percentuale da 0 a meno di 100.",
   "stockReasonConversionSameUnit": "Una conversione richiede due unità diverse.",

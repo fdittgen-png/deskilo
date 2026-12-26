@@ -2,17 +2,33 @@
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.item_parts_of_one(p_item_id uuid, p_variant_id uuid)
  RETURNS TABLE(item_id uuid, variant_id uuid, quantity numeric)
- LANGUAGE sql
+ LANGUAGE plpgsql
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  with recursive walk (item_id, variant_id, quantity, composition_id) as (
-    select p_item_id, p_variant_id, 1::numeric, (select c.id from public.item_composition_in_use(p_item_id, p_variant_id) c)
-    union all
-    select p.component_item_id, p.component_variant_id,
-           w.quantity * public.stock_to_inventory(p.component_item_id, p.unit, p.quantity) * (100 + p.waste_percent) / 100,
-           (select c.id from public.item_composition_in_use(p.component_item_id, p.component_variant_id) c)
-      from walk w join public.item_composition_parts p on p.composition_id = w.composition_id
-  )
-  select w.item_id, w.variant_id, sum(w.quantity) from walk w where w.composition_id is null group by w.item_id, w.variant_id
+declare
+  -- the items of the level, each once, with the revision it is made by
+  v_level jsonb;
+  v_goods jsonb := '[]'::jsonb;
+  v_depth integer := 0;
+begin
+  v_level := jsonb_build_array(jsonb_build_object('i', p_item_id, 'v', p_variant_id, 'q', 1,
+    'c', (select c.id from public.item_composition_in_use(p_item_id, p_variant_id) c)));
+  loop
+    v_goods := v_goods || coalesce((select jsonb_agg(e) from jsonb_array_elements(v_level) e where e ->> 'c' is null), '[]'::jsonb);
+    exit when not exists (select 1 from jsonb_array_elements(v_level) e where e ->> 'c' is not null);
+    v_depth := v_depth + 1;
+    if v_depth > public.item_composition_levels_max() then
+      raise exception 'item %: its composition has more than % levels', p_item_id, public.item_composition_levels_max() using errcode = 'XX000';
+    end if;
+    select jsonb_agg(jsonb_build_object('i', n.i, 'v', n.v, 'q', n.q, 'c', (select c.id from public.item_composition_in_use(n.i, n.v) c)))
+      into v_level
+      from (select p.component_item_id as i, p.component_variant_id as v,
+                   sum(l.q * public.stock_to_inventory(p.component_item_id, p.unit, p.quantity) * (100 + p.waste_percent) / 100) as q
+              from jsonb_to_recordset(v_level) as l(q numeric, c uuid)
+              join public.item_composition_parts p on p.composition_id = l.c
+             group by p.component_item_id, p.component_variant_id) n;
+  end loop;
+  return query select g.i, g.v, sum(g.q) from jsonb_to_recordset(v_goods) as g(i uuid, v uuid, q numeric) group by g.i, g.v;
+end;
 $function$

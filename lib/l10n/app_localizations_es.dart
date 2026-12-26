@@ -63346,6 +63346,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Dos variantes tienen la misma combinación.';
 
   @override
+  String get stockReasonCompositionDepth =>
+      'Con este componente los artículos quedarían anidados a demasiada profundidad. Indique aquí sus propios componentes en su lugar.';
+
+  @override
   String get stockReasonCompositionHasStock =>
       'Este artículo tiene existencias propias, y un artículo compuesto nunca se guarda en existencias. Agote o retire primero sus existencias y después indique los componentes.';
 
@@ -63359,12 +63363,21 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un artículo no puede componerse de sí mismo, y este componente es o contiene el artículo. Elija otro.';
 
   @override
+  String stockReasonCompositionLevels(String levels) {
+    return 'Los artículos se pueden anidar hasta $levels niveles, y este componente iría más allá. Indique aquí sus propios componentes en su lugar.';
+  }
+
+  @override
   String get stockReasonCompositionQuantity =>
       'La cantidad debe ser superior a cero.';
 
   @override
   String get stockReasonCompositionService =>
       'Un servicio no tiene existencias y no puede ser un componente. Elija una mercancía.';
+
+  @override
+  String get stockReasonCompositionTwice =>
+      'Este componente está dos veces en la lista. Ponga las dos cantidades en una sola línea.';
 
   @override
   String get stockReasonCompositionUnitFactor =>

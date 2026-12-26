@@ -82439,6 +82439,10 @@
   "@stockReasonCombinationDuplicate": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
+  "stockReasonCompositionDepth": "With this component the items would be nested too deep. Name its own components here instead.",
+  "@stockReasonCompositionDepth": {
+    "description": "why a component was refused, when the largest number of levels was not told"
+  },
   "stockReasonCompositionHasStock": "This item has stock of its own, and an item made of others is never stocked. Use up or count out its stock first, then name the components.",
   "@stockReasonCompositionHasStock": {
     "description": "why components were refused, when the quantity in stock may not be told"
@@ -82456,6 +82460,15 @@
   "@stockReasonCompositionInsideItself": {
     "description": "why a component was refused: it is the item itself or is made of it"
   },
+  "stockReasonCompositionLevels": "Items may be nested up to {levels} levels, and this component would go deeper. Name its own components here instead.",
+  "@stockReasonCompositionLevels": {
+    "description": "why a component was refused: levels is the largest number of levels, told by the server",
+    "placeholders": {
+      "levels": {
+        "type": "String"
+      }
+    }
+  },
   "stockReasonCompositionQuantity": "The quantity must be above zero.",
   "@stockReasonCompositionQuantity": {
     "description": "why the quantity of a component was refused"
@@ -82463,6 +82476,10 @@
   "stockReasonCompositionService": "A service has no stock and cannot be a component. Choose goods.",
   "@stockReasonCompositionService": {
     "description": "why a component was refused: it is a service, which has no stock"
+  },
+  "stockReasonCompositionTwice": "This component stands in the list twice. Put both quantities in one line.",
+  "@stockReasonCompositionTwice": {
+    "description": "why a component was refused: it stands in the list already"
   },
   "stockReasonCompositionUnitFactor": "This unit cannot be converted into the unit the component is kept in. Choose another unit, or add the conversion to the component.",
   "@stockReasonCompositionUnitFactor": {

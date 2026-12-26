@@ -63434,6 +63434,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Due varianti hanno la stessa combinazione.';
 
   @override
+  String get stockReasonCompositionDepth =>
+      'Con questo componente gli articoli sarebbero annidati troppo in profondità. Indichi qui invece i suoi componenti.';
+
+  @override
   String get stockReasonCompositionHasStock =>
       'Questo articolo ha una giacenza propria, e un articolo composto non è mai in giacenza. Esaurisca o scarichi prima la sua giacenza, poi indichi i componenti.';
 
@@ -63447,12 +63451,21 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un articolo non può essere fatto di sé stesso, e questo componente è o contiene l\'articolo. Ne scelga un altro.';
 
   @override
+  String stockReasonCompositionLevels(String levels) {
+    return 'Gli articoli possono essere annidati fino a $levels livelli, e questo componente andrebbe oltre. Indichi qui invece i suoi componenti.';
+  }
+
+  @override
   String get stockReasonCompositionQuantity =>
       'La quantità deve essere superiore a zero.';
 
   @override
   String get stockReasonCompositionService =>
       'Un servizio non ha giacenza e non può essere un componente. Scelga una merce.';
+
+  @override
+  String get stockReasonCompositionTwice =>
+      'Questo componente è nella lista due volte. Metta le due quantità in una sola riga.';
 
   @override
   String get stockReasonCompositionUnitFactor =>

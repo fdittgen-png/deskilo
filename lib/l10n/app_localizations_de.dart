@@ -63535,6 +63535,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zwei Varianten haben dieselbe Kombination.';
 
   @override
+  String get stockReasonCompositionDepth =>
+      'Mit diesem Bestandteil wären die Artikel zu tief verschachtelt. Nennen Sie hier stattdessen dessen eigene Bestandteile.';
+
+  @override
   String get stockReasonCompositionHasStock =>
       'Dieser Artikel hat eigenen Bestand, und ein Artikel aus Bestandteilen wird nie selbst geführt. Brauchen Sie seinen Bestand zuerst auf oder buchen Sie ihn aus, dann nennen Sie die Bestandteile.';
 
@@ -63548,12 +63552,21 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein Artikel kann nicht aus sich selbst bestehen, und dieser Bestandteil ist oder enthält den Artikel. Wählen Sie einen anderen.';
 
   @override
+  String stockReasonCompositionLevels(String levels) {
+    return 'Artikel dürfen bis zu $levels Ebenen tief verschachtelt sein, und dieser Bestandteil ginge tiefer. Nennen Sie hier stattdessen dessen eigene Bestandteile.';
+  }
+
+  @override
   String get stockReasonCompositionQuantity =>
       'Die Menge muss über null liegen.';
 
   @override
   String get stockReasonCompositionService =>
       'Eine Leistung hat keinen Bestand und kann kein Bestandteil sein. Wählen Sie eine Ware.';
+
+  @override
+  String get stockReasonCompositionTwice =>
+      'Dieser Bestandteil steht zweimal in der Liste. Fassen Sie beide Mengen in einer Zeile zusammen.';
 
   @override
   String get stockReasonCompositionUnitFactor =>

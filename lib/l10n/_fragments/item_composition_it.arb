@@ -23,5 +23,8 @@
   "stockReasonCompositionHasStock": "Questo articolo ha una giacenza propria, e un articolo composto non è mai in giacenza. Esaurisca o scarichi prima la sua giacenza, poi indichi i componenti.",
   "stockReasonCompositionHeld": "{quantity} di questo articolo sono in giacenza, e un articolo composto non è mai in giacenza. Esaurisca o scarichi prima questa giacenza, poi indichi i componenti.",
   "stockReasonCompositionQuantity": "La quantità deve essere superiore a zero.",
-  "stockReasonCompositionWaste": "Lo scarto è una percentuale da 0 a meno di 100."
+  "stockReasonCompositionWaste": "Lo scarto è una percentuale da 0 a meno di 100.",
+  "stockReasonCompositionTwice": "Questo componente è nella lista due volte. Metta le due quantità in una sola riga.",
+  "stockReasonCompositionDepth": "Con questo componente gli articoli sarebbero annidati troppo in profondità. Indichi qui invece i suoi componenti.",
+  "stockReasonCompositionLevels": "Gli articoli possono essere annidati fino a {levels} livelli, e questo componente andrebbe oltre. Indichi qui invece i suoi componenti."
 }

@@ -96819,6 +96819,12 @@ abstract class AppLocalizations {
   /// **'Two variants have the same combination.'**
   String get stockReasonCombinationDuplicate;
 
+  /// why a component was refused, when the largest number of levels was not told
+  ///
+  /// In en, this message translates to:
+  /// **'With this component the items would be nested too deep. Name its own components here instead.'**
+  String get stockReasonCompositionDepth;
+
   /// why components were refused, when the quantity in stock may not be told
   ///
   /// In en, this message translates to:
@@ -96837,6 +96843,12 @@ abstract class AppLocalizations {
   /// **'An item cannot be made of itself, and this component is or contains the item. Choose another one.'**
   String get stockReasonCompositionInsideItself;
 
+  /// why a component was refused: levels is the largest number of levels, told by the server
+  ///
+  /// In en, this message translates to:
+  /// **'Items may be nested up to {levels} levels, and this component would go deeper. Name its own components here instead.'**
+  String stockReasonCompositionLevels(String levels);
+
   /// why the quantity of a component was refused
   ///
   /// In en, this message translates to:
@@ -96848,6 +96860,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A service has no stock and cannot be a component. Choose goods.'**
   String get stockReasonCompositionService;
+
+  /// why a component was refused: it stands in the list already
+  ///
+  /// In en, this message translates to:
+  /// **'This component stands in the list twice. Put both quantities in one line.'**
+  String get stockReasonCompositionTwice;
 
   /// why a component was refused: its unit has no conversion to the unit it is stocked in
   ///

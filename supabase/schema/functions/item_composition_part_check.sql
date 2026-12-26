@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.item_composition_part_check(p_workspace_id uuid, p_item_id uuid, p_no integer, p_part jsonb)
+CREATE OR REPLACE FUNCTION public.item_composition_part_check(p_workspace_id uuid, p_item_id uuid, p_above integer, p_no integer, p_part jsonb)
  RETURNS void
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
@@ -22,6 +22,10 @@ begin
   if not v_item.stockable then perform public.stock_config_refuse(v_at || 'item_id', 'composition_service'); end if;
   if public.item_composition_reaches(v_item.id, p_item_id) then
     perform public.stock_config_refuse(v_at || 'item_id', 'composition_inside_itself');
+  end if;
+  if p_above + 1 + public.item_composition_levels(v_item.id, false) > public.item_composition_levels_max() then
+    raise exception 'this component would nest the items too deep' using errcode = 'DKG11',
+      detail = jsonb_build_object('field', v_at || 'item_id', 'reason', 'composition_depth', 'levels', public.item_composition_levels_max())::text;
   end if;
   v_variant := public.stock_config_uuid(p_part, 'variant_id', v_at || 'variant_id');
   if v_variant is null then

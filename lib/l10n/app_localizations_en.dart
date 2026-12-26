@@ -62874,6 +62874,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Two variants have the same combination.';
 
   @override
+  String get stockReasonCompositionDepth =>
+      'With this component the items would be nested too deep. Name its own components here instead.';
+
+  @override
   String get stockReasonCompositionHasStock =>
       'This item has stock of its own, and an item made of others is never stocked. Use up or count out its stock first, then name the components.';
 
@@ -62887,12 +62891,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'An item cannot be made of itself, and this component is or contains the item. Choose another one.';
 
   @override
+  String stockReasonCompositionLevels(String levels) {
+    return 'Items may be nested up to $levels levels, and this component would go deeper. Name its own components here instead.';
+  }
+
+  @override
   String get stockReasonCompositionQuantity =>
       'The quantity must be above zero.';
 
   @override
   String get stockReasonCompositionService =>
       'A service has no stock and cannot be a component. Choose goods.';
+
+  @override
+  String get stockReasonCompositionTwice =>
+      'This component stands in the list twice. Put both quantities in one line.';
 
   @override
   String get stockReasonCompositionUnitFactor =>

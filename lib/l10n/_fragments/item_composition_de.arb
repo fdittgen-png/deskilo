@@ -23,5 +23,8 @@
   "stockReasonCompositionHasStock": "Dieser Artikel hat eigenen Bestand, und ein Artikel aus Bestandteilen wird nie selbst geführt. Brauchen Sie seinen Bestand zuerst auf oder buchen Sie ihn aus, dann nennen Sie die Bestandteile.",
   "stockReasonCompositionHeld": "{quantity} dieses Artikels sind im Bestand, und ein Artikel aus Bestandteilen wird nie selbst geführt. Brauchen Sie diesen Bestand zuerst auf oder buchen Sie ihn aus, dann nennen Sie die Bestandteile.",
   "stockReasonCompositionQuantity": "Die Menge muss über null liegen.",
-  "stockReasonCompositionWaste": "Der Verlust ist ein Prozentsatz von 0 bis unter 100."
+  "stockReasonCompositionWaste": "Der Verlust ist ein Prozentsatz von 0 bis unter 100.",
+  "stockReasonCompositionTwice": "Dieser Bestandteil steht zweimal in der Liste. Fassen Sie beide Mengen in einer Zeile zusammen.",
+  "stockReasonCompositionDepth": "Mit diesem Bestandteil wären die Artikel zu tief verschachtelt. Nennen Sie hier stattdessen dessen eigene Bestandteile.",
+  "stockReasonCompositionLevels": "Artikel dürfen bis zu {levels} Ebenen tief verschachtelt sein, und dieser Bestandteil ginge tiefer. Nennen Sie hier stattdessen dessen eigene Bestandteile."
 }

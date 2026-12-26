@@ -23,5 +23,8 @@
   "stockReasonCompositionHasStock": "Cet article a son propre stock, et un article composé n'est jamais stocké. Écoulez ou sortez d'abord son stock, puis nommez les composants.",
   "stockReasonCompositionHeld": "{quantity} de cet article sont en stock, et un article composé n'est jamais stocké. Écoulez ou sortez d'abord ce stock, puis nommez les composants.",
   "stockReasonCompositionQuantity": "La quantité doit être supérieure à zéro.",
-  "stockReasonCompositionWaste": "La perte est un pourcentage de 0 à moins de 100."
+  "stockReasonCompositionWaste": "La perte est un pourcentage de 0 à moins de 100.",
+  "stockReasonCompositionTwice": "Ce composant figure deux fois dans la liste. Mettez les deux quantités sur une seule ligne.",
+  "stockReasonCompositionDepth": "Avec ce composant, les articles seraient imbriqués trop profondément. Nommez plutôt ici ses propres composants.",
+  "stockReasonCompositionLevels": "Les articles peuvent être imbriqués sur {levels} niveaux au plus, et ce composant irait plus loin. Nommez plutôt ici ses propres composants."
 }

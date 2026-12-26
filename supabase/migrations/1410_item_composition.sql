@@ -15,7 +15,7 @@
 -- (viewStock); "enough for", whoever sees the stock.
 -- Refusals: DKN01 not allowed; DKG01 the function is switched off; DKG04 no such item; DKG10 there is a newer revision than the
 -- one read; DKG07 the request id was used for something else; DKG11 with the field and the reason (composition_*); for an item
--- with stock of its own also the quantity and its unit.
+-- with stock of its own also the quantity and its unit, for one nested too deep how many levels there may be.
 
 -- ── the compositions ────────────────────────────────────────────────────────────────────────────────────────────────
 create table public.item_compositions (
@@ -48,6 +48,7 @@ create table public.item_composition_parts (
   unit text not null,
   waste_percent numeric not null default 0 check (waste_percent >= 0 and waste_percent < 100),
   constraint item_composition_parts_place unique (composition_id, position),
+  constraint item_composition_parts_item unique nulls not distinct (composition_id, component_item_id, component_variant_id),
   -- without a cascade: an item another one is or was made of is deactivated, not deleted
   foreign key (workspace_id, component_item_id) references public.services (workspace_id, id),
   foreign key (component_item_id, component_variant_id) references public.item_variants (item_id, id)
@@ -142,20 +143,42 @@ returns setof public.item_compositions language sql stable security definer set 
 $fn$;
 revoke execute on function public.item_composition_in_use(uuid, uuid) from public, anon, authenticated;
 
--- The goods with stock in one inventory unit of an item, waste on top, not rounded. It ends because no save lets an item into
--- itself. DKG02 when a unit lost its factor since.
+-- How many levels of components an item may have, all told: a dish of flour has one. The only place that says it.
+create function public.item_composition_levels_max()
+returns integer language sql immutable set search_path = public as $fn$ select 5 $fn$;
+revoke execute on function public.item_composition_levels_max() from public, anon, authenticated;
+
+-- The goods with stock in one inventory unit of an item, waste on top, not rounded. Level by level: an item reached over several
+-- ways is added up first and taken apart once, so the work grows with the items and not with the ways to them. An error, never a
+-- part of the answer, when there are more levels than a save allows. DKG02 when a unit lost its factor since.
 create function public.item_parts_of_one(p_item_id uuid, p_variant_id uuid)
 returns table (item_id uuid, variant_id uuid, quantity numeric)
-language sql stable security definer set search_path = public as $fn$
-  with recursive walk (item_id, variant_id, quantity, composition_id) as (
-    select p_item_id, p_variant_id, 1::numeric, (select c.id from public.item_composition_in_use(p_item_id, p_variant_id) c)
-    union all
-    select p.component_item_id, p.component_variant_id,
-           w.quantity * public.stock_to_inventory(p.component_item_id, p.unit, p.quantity) * (100 + p.waste_percent) / 100,
-           (select c.id from public.item_composition_in_use(p.component_item_id, p.component_variant_id) c)
-      from walk w join public.item_composition_parts p on p.composition_id = w.composition_id
-  )
-  select w.item_id, w.variant_id, sum(w.quantity) from walk w where w.composition_id is null group by w.item_id, w.variant_id
+language plpgsql stable security definer set search_path = public as $fn$
+declare
+  -- the items of the level, each once, with the revision it is made by
+  v_level jsonb;
+  v_goods jsonb := '[]'::jsonb;
+  v_depth integer := 0;
+begin
+  v_level := jsonb_build_array(jsonb_build_object('i', p_item_id, 'v', p_variant_id, 'q', 1,
+    'c', (select c.id from public.item_composition_in_use(p_item_id, p_variant_id) c)));
+  loop
+    v_goods := v_goods || coalesce((select jsonb_agg(e) from jsonb_array_elements(v_level) e where e ->> 'c' is null), '[]'::jsonb);
+    exit when not exists (select 1 from jsonb_array_elements(v_level) e where e ->> 'c' is not null);
+    v_depth := v_depth + 1;
+    if v_depth > public.item_composition_levels_max() then
+      raise exception 'item %: its composition has more than % levels', p_item_id, public.item_composition_levels_max() using errcode = 'XX000';
+    end if;
+    select jsonb_agg(jsonb_build_object('i', n.i, 'v', n.v, 'q', n.q, 'c', (select c.id from public.item_composition_in_use(n.i, n.v) c)))
+      into v_level
+      from (select p.component_item_id as i, p.component_variant_id as v,
+                   sum(l.q * public.stock_to_inventory(p.component_item_id, p.unit, p.quantity) * (100 + p.waste_percent) / 100) as q
+              from jsonb_to_recordset(v_level) as l(q numeric, c uuid)
+              join public.item_composition_parts p on p.composition_id = l.c
+             group by p.component_item_id, p.component_variant_id) n;
+  end loop;
+  return query select g.i, g.v, sum(g.q) from jsonb_to_recordset(v_goods) as g(i uuid, v uuid, q numeric) group by g.i, g.v;
+end;
 $fn$;
 revoke execute on function public.item_parts_of_one(uuid, uuid) from public, anon, authenticated;
 
@@ -267,8 +290,31 @@ returns boolean language sql stable security definer set search_path = public as
 $fn$;
 revoke execute on function public.item_composition_reaches(uuid, uuid) from public, anon, authenticated;
 
--- Refuses the component [p_part], number [p_no] of what is saved for [p_item_id], unless it can be one.
-create function public.item_composition_part_check(p_workspace_id uuid, p_item_id uuid, p_no integer, p_part jsonb)
+-- How many levels there are above an item ([p_up]: what is made of it, and of that) or below it, over the last revision of every
+-- variant. Each level holds an item once; it stops one past the largest number.
+create function public.item_composition_levels(p_item_id uuid, p_up boolean)
+returns integer language plpgsql stable security definer set search_path = public as $fn$
+declare
+  v_level uuid[] := array[p_item_id];
+  v_count integer := 0;
+begin
+  loop
+    select array_agg(distinct case when p_up then c.item_id else p.component_item_id end) into v_level
+      from public.item_composition_parts p join public.item_compositions c on c.id = p.composition_id
+     where ((p_up and p.component_item_id = any (v_level)) or (not p_up and c.item_id = any (v_level)))
+       and not exists (select 1 from public.item_compositions n
+                        where n.item_id = c.item_id and n.variant_id is not distinct from c.variant_id and n.revision > c.revision);
+    exit when v_level is null or v_count > public.item_composition_levels_max();
+    v_count := v_count + 1;
+  end loop;
+  return v_count;
+end;
+$fn$;
+revoke execute on function public.item_composition_levels(uuid, boolean) from public, anon, authenticated;
+
+-- Refuses the component [p_part], number [p_no] of what is saved for [p_item_id], unless it can be one. [p_above]: how many levels
+-- there are above that item.
+create function public.item_composition_part_check(p_workspace_id uuid, p_item_id uuid, p_above integer, p_no integer, p_part jsonb)
 returns void language plpgsql stable security definer set search_path = public as $fn$
 declare
   v_at text := format('parts[%s].', p_no);
@@ -286,6 +332,10 @@ begin
   if not v_item.stockable then perform public.stock_config_refuse(v_at || 'item_id', 'composition_service'); end if;
   if public.item_composition_reaches(v_item.id, p_item_id) then
     perform public.stock_config_refuse(v_at || 'item_id', 'composition_inside_itself');
+  end if;
+  if p_above + 1 + public.item_composition_levels(v_item.id, false) > public.item_composition_levels_max() then
+    raise exception 'this component would nest the items too deep' using errcode = 'DKG11',
+      detail = jsonb_build_object('field', v_at || 'item_id', 'reason', 'composition_depth', 'levels', public.item_composition_levels_max())::text;
   end if;
   v_variant := public.stock_config_uuid(p_part, 'variant_id', v_at || 'variant_id');
   if v_variant is null then
@@ -311,7 +361,7 @@ begin
   end if;
 end;
 $fn$;
-revoke execute on function public.item_composition_part_check(uuid, uuid, integer, jsonb) from public, anon, authenticated;
+revoke execute on function public.item_composition_part_check(uuid, uuid, integer, integer, jsonb) from public, anon, authenticated;
 
 -- Writes the next revision of what an item ([p_variant_id] null) or one of its variants is made of. [p_expected_revision] is the
 -- one the caller read, 0 when there was none. An empty list takes the composition away.
@@ -326,6 +376,9 @@ declare
   v_held numeric;
   v_part jsonb;
   v_no integer := 0;
+  v_above integer;
+  v_key text;
+  v_seen text[] := array[]::text[];
   v_id uuid;
   v_today date := public.workspace_today(p_workspace_id);
   v_result jsonb;
@@ -359,8 +412,14 @@ begin
       perform public.stock_config_refuse('parts', 'malformed');
     end if;
   else
+    v_above := public.item_composition_levels(p_item_id, true);
     for v_part in select value from jsonb_array_elements(p_parts) loop
-      perform public.item_composition_part_check(p_workspace_id, p_item_id, v_no, v_part);
+      perform public.item_composition_part_check(p_workspace_id, p_item_id, v_above, v_no, v_part);
+      v_key := (v_part ->> 'item_id')::uuid || '|' || coalesce(nullif(v_part ->> 'variant_id', '')::uuid::text, '');
+      if v_key = any (v_seen) then
+        perform public.stock_config_refuse(format('parts[%s].item_id', v_no), 'composition_twice');
+      end if;
+      v_seen := v_seen || v_key;
       v_no := v_no + 1;
     end loop;
     -- a composed item is never stocked: what is there would be sold by nobody

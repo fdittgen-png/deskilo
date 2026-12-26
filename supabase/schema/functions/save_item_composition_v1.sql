@@ -14,6 +14,9 @@ declare
   v_held numeric;
   v_part jsonb;
   v_no integer := 0;
+  v_above integer;
+  v_key text;
+  v_seen text[] := array[]::text[];
   v_id uuid;
   v_today date := public.workspace_today(p_workspace_id);
   v_result jsonb;
@@ -47,8 +50,14 @@ begin
       perform public.stock_config_refuse('parts', 'malformed');
     end if;
   else
+    v_above := public.item_composition_levels(p_item_id, true);
     for v_part in select value from jsonb_array_elements(p_parts) loop
-      perform public.item_composition_part_check(p_workspace_id, p_item_id, v_no, v_part);
+      perform public.item_composition_part_check(p_workspace_id, p_item_id, v_above, v_no, v_part);
+      v_key := (v_part ->> 'item_id')::uuid || '|' || coalesce(nullif(v_part ->> 'variant_id', '')::uuid::text, '');
+      if v_key = any (v_seen) then
+        perform public.stock_config_refuse(format('parts[%s].item_id', v_no), 'composition_twice');
+      end if;
+      v_seen := v_seen || v_key;
       v_no := v_no + 1;
     end loop;
     -- a composed item is never stocked: what is there would be sold by nobody

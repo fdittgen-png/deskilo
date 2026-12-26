@@ -118,5 +118,22 @@
   "stockReasonCompositionWaste": "Waste is a percentage from 0 to below 100.",
   "@stockReasonCompositionWaste": {
     "description": "why the waste of a component was refused"
+  },
+  "stockReasonCompositionTwice": "This component stands in the list twice. Put both quantities in one line.",
+  "@stockReasonCompositionTwice": {
+    "description": "why a component was refused: it stands in the list already"
+  },
+  "stockReasonCompositionDepth": "With this component the items would be nested too deep. Name its own components here instead.",
+  "@stockReasonCompositionDepth": {
+    "description": "why a component was refused, when the largest number of levels was not told"
+  },
+  "stockReasonCompositionLevels": "Items may be nested up to {levels} levels, and this component would go deeper. Name its own components here instead.",
+  "@stockReasonCompositionLevels": {
+    "description": "why a component was refused: levels is the largest number of levels, told by the server",
+    "placeholders": {
+      "levels": {
+        "type": "String"
+      }
+    }
   }
 }

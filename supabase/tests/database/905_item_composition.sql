@@ -2,7 +2,7 @@
 -- What an item is made of (1410): a revision is written, never changed; what cannot be a composition is refused by name; and
 -- item_parts_of takes a quantity apart into goods with stock. Rolled back.
 begin;
-select plan(48);
+select plan(58);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009052' || lpad(n::text, 4, '0'))::uuid;
@@ -184,12 +184,50 @@ select is(pg_temp.enough(3, 401), '-', 'who may not see the stock reads the comp
 do $f$ begin delete from public.item_units where item_id = pg_temp.u(411); end $f$;
 select is(pg_temp.enough(1, 410), '-', 'a unit that lost its factor says nothing instead of failing the page');
 
+-- ── once in a list, and five levels ──
+select is(pg_temp.told(pg_temp.save(1, 401, 2, 80, jsonb_build_array(pg_temp.part(402, '1', 'kg'), pg_temp.part(403, '1', 'piece'),
+  pg_temp.part(402, '2', 'sack')))), 'DKG11 parts[2].item_id composition_twice', 'a component stands once in a list');
+select is(pg_temp.told(pg_temp.save(1, 401, 2, 81, jsonb_build_array(pg_temp.part(407, '1', 'piece', '0', 501),
+  pg_temp.part(407, '1', 'piece', '0', 502)))), 'ok', 'two variants of an item are two components');
+-- 420 to 426: each to be made of the next
+insert into public.services (id, workspace_id, name, price_cents, active, inventory_unit, tracking, stockable)
+select pg_temp.u(n), pg_temp.u(101), 'Level ' || n, 0, true, 'piece', 'none', true from generate_series(420, 426) n;
+select is((select string_agg(pg_temp.told(pg_temp.save(1, n, 0, n, jsonb_build_array(pg_temp.part(n + 1, '2', 'piece')))), ' ' order by n)
+             from generate_series(421, 425) n), 'ok ok ok ok ok', 'five levels are written from the top down');
+select is(pg_temp.parts(421, 1), 'Level 426 32.000000 @1', 'and taken apart to the last one');
+select is(pg_temp.save(1, 426, 0, 82, jsonb_build_array(pg_temp.part(402, '1', 'kg'))) like
+  'ERR DKG11 %"field": "parts[0].item_id"%"levels": 5%"reason": "composition_depth"%', true, 'a sixth level at the bottom is refused, with how many there may be');
+select is(pg_temp.told(pg_temp.save(1, 420, 0, 83, jsonb_build_array(pg_temp.part(402, '1', 'kg'), pg_temp.part(421, '1', 'piece')))),
+  'DKG11 parts[1].item_id composition_depth', 'and one at the top');
+select is(pg_temp.told(pg_temp.save(1, 420, 0, 84, jsonb_build_array(pg_temp.part(422, '3', 'piece'), pg_temp.part(424, '1', 'piece')))), 'ok',
+  'an item may use another one at two of its levels');
+select is(pg_temp.parts(420, 1), 'Level 426 52.000000 @1', 'what is reached over two ways is one row with the sum: 3 times 16 and 4');
+-- 5 levels of 30 items, each made of all 30 of the next, under one item: 30 to the power of 5 ways, and 151 different items
+insert into public.services (id, workspace_id, name, price_cents, active, inventory_unit, tracking, stockable)
+select pg_temp.u(1000 + n), pg_temp.u(101), 'Wide ' || n, 0, true, 'piece', 'none', true from generate_series(29, 179) n;
+insert into public.item_compositions (id, workspace_id, item_id, revision, valid_from)
+select pg_temp.u(2000 + n), pg_temp.u(101), pg_temp.u(1000 + n), 1, '2026-01-01' from generate_series(29, 149) n;
+insert into public.item_composition_parts (workspace_id, composition_id, position, component_item_id, quantity, unit)
+select pg_temp.u(101), pg_temp.u(2000 + n), p, pg_temp.u(1000 + (n / 30 + 1) * 30 + p), 1, 'piece'
+  from generate_series(29, 149) n, generate_series(0, 29) p;
+set local statement_timeout = '5s';
+do $f$
+declare v_from timestamptz := clock_timestamp(); v text;
+begin
+  select count(*) || ' ' || min(quantity) || ' ' || max(quantity) into v from public.item_parts_of(pg_temp.u(1029), null, 1);
+  perform set_config('wide.sum', v, true), set_config('wide.fast', (clock_timestamp() - v_from < interval '1 second')::text, true);
+end $f$;
+set local statement_timeout = 0;
+select is(current_setting('wide.sum'), '30 810000.000000 810000.000000', 'a wide composition is added up level by level');
+select is(current_setting('wide.fast'), 'true', 'in under a second');
+do $f$ begin perform pg_temp.save(1, 401, 3, 85, jsonb_build_array(pg_temp.part(402, '1', 'kg'))); end $f$;
+
 -- ── taken away, and switched off ──
-select is(pg_temp.told(pg_temp.save(1, 401, 2, 70, '[]')), 'ok', 'a composition is taken away by a revision without components');
-select is(pg_temp.parts(401, 5) || ' ' || (select count(*) from public.item_compositions where item_id = pg_temp.u(401)), 'Dish 5.000000 @- 3',
+select is(pg_temp.told(pg_temp.save(1, 401, 4, 70, '[]')), 'ok', 'a composition is taken away by a revision without components');
+select is(pg_temp.parts(401, 5) || ' ' || (select count(*) from public.item_compositions where item_id = pg_temp.u(401)), 'Dish 5.000000 @- 5',
   'the item is an ordinary one again, and its revisions stay');
 do $f$ begin perform pg_temp.switch('stockRecipes', false); end $f$;
-select is(pg_temp.told(pg_temp.save(1, 401, 3, 71, jsonb_build_array(pg_temp.part(402, '1', 'kg')))), 'DKG01 stockRecipes', 'switched off, saving is refused');
+select is(pg_temp.told(pg_temp.save(1, 401, 5, 71, jsonb_build_array(pg_temp.part(402, '1', 'kg')))), 'DKG01 stockRecipes', 'switched off, saving is refused');
 select is(pg_temp.enough(1, 405), 'DKG01 stockRecipes', 'and so is reading');
 select is((select count(*)::int from public.item_compositions where item_id = pg_temp.u(405)), 1, 'what was written stays');
 
