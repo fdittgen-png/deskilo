@@ -333,6 +333,7 @@ Nehmen Sie dann eine Lieferung an, bewegen Sie Ware auf ein Regal und entnehmen 
 - Ein Unternehmen, das das Lager eingeschaltet hat, aber noch keinen Ort und keinen Artikel besitzt, sieht auf der Lagerseite **Ersten Ort hinzufügen** und **Ersten Artikel hinzufügen**.
 - Das Ausschalten einer Funktion löscht nichts: Was erfasst wurde, bleibt und ist wieder lesbar.
 - Probieren Sie es zuerst in der Demo aus, wo der Laden schon ein Lager führt. Siehe [Ausschalten löscht nichts](help:setup.features.off).
+- **Bestellungen mit verbundenen Betrieben.** Ist ein Kunde oder Lieferant ein verbundener Betrieb, gehen Angebote und Bestellungen hin und her, ohne zweimal eingegeben zu werden. Beide Betriebe schalten **Bestellungen mit verbundenen Betrieben** ein. Der Verkäufer braucht außerdem **Kundenaufträge**, für Angebote auch **Kundenangebote**; der Käufer **Einkäufe** und **Bei Lieferanten bestellen**. Antworten darf, wer den Beleg schreiben darf. Siehe [Bestellungen mit verbundenen Betrieben](help:user.money.orders.linked).
 
 **Siehe auch:** [Die Reihenfolge beim Einschalten](help:setup.features.order) · [Funktionen, die andere brauchen](help:setup.features.dependencies)
 
@@ -547,6 +548,7 @@ Sie möchten einen Ort, der für die wichtigsten Funktionen sagt, was Mitglieder
 | **USt-Verwaltung** | Umsatzsteuersätze und Auswahllisten (Beta). | **Rechnungen**, Umsatzsteuerregelung | Abrechnungsadministrator:in |
 | **USt-Voranmeldungen** | Die periodische Erklärung. | **USt-Verwaltung** | Abrechnungsadministrator:in |
 | **USt-Gruppen**, **USt-Satzversionen**, **USt nach Kunde** | Feinere Umsatzsteuerbehandlung. | **USt-Verwaltung** | Abrechnungsadministrator:in |
+| **Bestellungen mit verbundenen Betrieben** | Ein Angebot oder eine Bestellung geht an einen verbundenen Betrieb, der annimmt und seinen eigenen Beleg hat (Beta). | **Kundenaufträge** beim Verkäufer, **Bei Lieferanten bestellen** beim Käufer, eine Verknüpfung der beiden | Inhaber |
 
 *Dokumente und Informationen, Betrieb, Integrationen*
 

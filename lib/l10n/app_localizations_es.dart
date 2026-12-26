@@ -12789,6 +12789,261 @@ class AppLocalizationsEs extends AppLocalizations {
       'A la espera de una respuesta de tarjeta';
 
   @override
+  String get counterpartAccept => 'Aceptar';
+
+  @override
+  String counterpartAcceptBuys(String amount, String business) {
+    return 'Crea su pedido de compra por $amount netos y avisa a $business.';
+  }
+
+  @override
+  String counterpartAcceptSells(String business) {
+    return 'Crea el borrador de un pedido de venta y avisa a $business.';
+  }
+
+  @override
+  String counterpartAccepted(String business) {
+    return '$business lo ha aceptado.';
+  }
+
+  @override
+  String counterpartAcceptedQuote(String business) {
+    return '$business ha aceptado este presupuesto. Cree con él su pedido de venta cuando quiera.';
+  }
+
+  @override
+  String get counterpartAddItem => 'Añadir a mis artículos';
+
+  @override
+  String get counterpartAskChange => 'Pedir un cambio';
+
+  @override
+  String counterpartBeingChanged(String business) {
+    return '$business lo está cambiando. Volverá como una nueva versión.';
+  }
+
+  @override
+  String counterpartChangeOrder(String business) {
+    return 'Acuérdelo con $business y envíelo de nuevo.';
+  }
+
+  @override
+  String counterpartChangeQuote(String business) {
+    return 'Cambie el presupuesto y envíe la nueva versión. Después, envíelo de nuevo a $business.';
+  }
+
+  @override
+  String counterpartEnded(String business) {
+    return 'El vínculo con $business ha terminado. Este documento queda como está.';
+  }
+
+  @override
+  String get counterpartInItems => 'En sus artículos';
+
+  @override
+  String counterpartIsItem(String item) {
+    return 'Su artículo: $item';
+  }
+
+  @override
+  String get counterpartItemAsSent =>
+      'El pedido enviado conserva su línea tal como está. El artículo existe a partir de ahora.';
+
+  @override
+  String get counterpartItemLineChanged =>
+      'Su borrador de pedido se ha cambiado desde entonces. Añada usted el artículo a su línea.';
+
+  @override
+  String counterpartLineAdded(String line) {
+    return 'Línea añadida: $line';
+  }
+
+  @override
+  String counterpartLineChanged(String line) {
+    return '$line: datos cambiados';
+  }
+
+  @override
+  String counterpartLineRemoved(String line) {
+    return 'Línea eliminada: $line';
+  }
+
+  @override
+  String counterpartLineTimes(String quantity, String price) {
+    return '$quantity × $price';
+  }
+
+  @override
+  String counterpartMadeFrom(String reference, String business) {
+    return 'Creado a partir de $reference de $business.';
+  }
+
+  @override
+  String counterpartNet(String amount) {
+    return '$amount netos';
+  }
+
+  @override
+  String counterpartNetTotal(String amount) {
+    return 'Total neto: $amount';
+  }
+
+  @override
+  String counterpartNewVersion(String business) {
+    return '$business ha enviado una nueva versión mientras esto estaba abierto. Ahora está aquí. Aún no se ha respondido nada.';
+  }
+
+  @override
+  String counterpartNewer(String business) {
+    return '$business tiene todavía la versión anterior.';
+  }
+
+  @override
+  String get counterpartNoCode =>
+      'El proveedor no indica ningún código de artículo: el próximo pedido no encontrará este artículo por sí solo.';
+
+  @override
+  String get counterpartNoDay => '(sin día)';
+
+  @override
+  String get counterpartOpenOrder => 'Abrir mi pedido';
+
+  @override
+  String get counterpartOpenSalesOrder => 'Abrir mi pedido de venta';
+
+  @override
+  String get counterpartOrderMade => 'Aceptado. Su pedido está creado.';
+
+  @override
+  String get counterpartOwnVat =>
+      'Todos los importes son netos. Su propio IVA figura en su propio documento.';
+
+  @override
+  String counterpartPriceChanged(String line, String now, String before) {
+    return '$line: precio $now, antes $before';
+  }
+
+  @override
+  String get counterpartProposalsTitle => 'Enviado por empresas vinculadas';
+
+  @override
+  String counterpartQuantityChanged(String line, String now, String before) {
+    return '$line: cantidad $now, antes $before';
+  }
+
+  @override
+  String get counterpartReason => 'Qué debe cambiar';
+
+  @override
+  String counterpartReasonHint(String business) {
+    return '$business lee su motivo y puede enviar una nueva versión.';
+  }
+
+  @override
+  String get counterpartReasonMissing => 'Escriba qué debe cambiar.';
+
+  @override
+  String get counterpartRefused => 'No se ha hecho. Nada ha cambiado.';
+
+  @override
+  String counterpartReturned(String business) {
+    return 'Devuelto a $business.';
+  }
+
+  @override
+  String get counterpartSalesOrderMade =>
+      'Aceptado. El borrador de su pedido de venta está creado.';
+
+  @override
+  String get counterpartSameTerms => 'Las mismas condiciones que antes';
+
+  @override
+  String get counterpartSeeTerms => 'Ver lo acordado';
+
+  @override
+  String counterpartSend(String business) {
+    return 'Enviar a $business en DesKilo';
+  }
+
+  @override
+  String get counterpartSendAgain => 'Enviar de nuevo';
+
+  @override
+  String get counterpartSendBack => 'Devolver';
+
+  @override
+  String counterpartSendHint(String business) {
+    return '$business lee las condiciones y responde en su propio DesKilo. Nada se escribe dos veces.';
+  }
+
+  @override
+  String get counterpartSendHintSeveral =>
+      'Elija la empresa a la que va. Lee las condiciones y responde en su propio DesKilo. Nada se escribe dos veces.';
+
+  @override
+  String get counterpartSendNew => 'Enviar la nueva versión';
+
+  @override
+  String counterpartSentBack(String business, String reason) {
+    return '$business lo ha devuelto: $reason';
+  }
+
+  @override
+  String counterpartSentBackByUs(String reason) {
+    return 'Devuelto: $reason';
+  }
+
+  @override
+  String counterpartTitle(String business) {
+    return 'Con $business';
+  }
+
+  @override
+  String get counterpartTitleSeveral => 'Con una empresa vinculada';
+
+  @override
+  String counterpartTotalChanged(String now, String before) {
+    return 'Total neto $now, antes $before';
+  }
+
+  @override
+  String get counterpartUnreached =>
+      'No llegó ninguna respuesta. Pulse de nuevo: nada se hace dos veces.';
+
+  @override
+  String counterpartValidChanged(String now, String before) {
+    return 'Válido hasta el $now, antes $before';
+  }
+
+  @override
+  String counterpartValidUntil(String date) {
+    return 'Válido hasta el $date';
+  }
+
+  @override
+  String counterpartVersionOf(String version, String date, String amount) {
+    return 'Versión $version, $date: $amount netos';
+  }
+
+  @override
+  String get counterpartVersions => 'Versiones';
+
+  @override
+  String counterpartWaits(String business, String date, String version) {
+    return 'Espera a $business desde el $date, versión $version.';
+  }
+
+  @override
+  String counterpartWantedChanged(String now, String before) {
+    return 'Deseado para el $now, antes $before';
+  }
+
+  @override
+  String counterpartWordsChanged(String now, String before) {
+    return 'La línea se llama ahora $now, antes $before';
+  }
+
+  @override
   String countryChangeBody(String country, String features) {
     return 'En $country estas funciones no están disponibles y dejan de funcionar: $features. Sus interruptores se conservan: vuelven si restablece el país.';
   }
@@ -21135,6 +21390,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get featureIntakeUnconfirmedNote =>
       'Desactivado: no empieza nada nuevo. Este servidor no pudo confirmar que lo que ya está abierto siga pudiendo atenderse; no cuente con ello.';
+
+  @override
+  String get featureInterWorkspaceOrdersDesc =>
+      'Envíe un presupuesto o un pedido a una empresa vinculada. Lo acepta y su propio pedido se crea a partir del suyo: nada se escribe dos veces. Ambas empresas activan esta función.';
+
+  @override
+  String get featureInterWorkspaceOrdersTitle =>
+      'Pedidos con empresas vinculadas';
 
   @override
   String get featureInvoiceAddressWindow => 'Ventanilla de dirección';
@@ -32526,6 +32789,42 @@ class AppLocalizationsEs extends AppLocalizations {
   String get linkedInvoicesTitle => 'Facturas de empresas vinculadas';
 
   @override
+  String get linkedOrderRefusedAnswered => 'Esta propuesta ya tiene respuesta.';
+
+  @override
+  String get linkedOrderRefusedCopy =>
+      'La copia de una empresa no intercambia pedidos con una empresa real.';
+
+  @override
+  String get linkedOrderRefusedCurrency =>
+      'Las dos empresas no usan la misma moneda.';
+
+  @override
+  String get linkedOrderRefusedDocument =>
+      'Las líneas de este documento no se pueden transmitir tal como están.';
+
+  @override
+  String get linkedOrderRefusedFeature =>
+      'Los pedidos con empresas vinculadas no están activados en ambas empresas con los pedidos necesarios.';
+
+  @override
+  String linkedOrderRefusedLinePrice(String line) {
+    return 'La línea $line no tiene un precio en céntimos enteros que dé su total. Cambie el precio o la cantidad y propóngalo de nuevo.';
+  }
+
+  @override
+  String get linkedOrderRefusedNoLink =>
+      'Las dos empresas ya no están vinculadas en ambos sentidos. Vincúlelas de nuevo y vuelva a enviar la propuesta.';
+
+  @override
+  String get linkedOrderRefusedService =>
+      'Esta línea es un servicio. No necesita un artículo en sus existencias.';
+
+  @override
+  String get linkedOrderRefusedStale =>
+      'Esto ha cambiado desde que lo abrió. Ábralo de nuevo y mire la versión actual.';
+
+  @override
   String get linkedRentalsNoCharge => 'aún sin cargo';
 
   @override
@@ -35996,6 +36295,68 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get memberTimeWork => '¿Qué ha hecho?';
+
+  @override
+  String get memberTimerAgain => 'Empezar con un cronómetro vacío';
+
+  @override
+  String get memberTimerAgainWhy =>
+      'Los tiempos de este dispositivo que no se guardaron se perderán.';
+
+  @override
+  String get memberTimerClockBack =>
+      'El reloj de este dispositivo se ha atrasado. Indique cuánto duró.';
+
+  @override
+  String get memberTimerContinue => 'Continuar';
+
+  @override
+  String get memberTimerDescribe => 'Indicar proyecto y trabajo';
+
+  @override
+  String get memberTimerDiscardAsk => '¿Descartar este tiempo?';
+
+  @override
+  String get memberTimerDiscardWhy =>
+      'No se ha guardado y no se puede recuperar.';
+
+  @override
+  String get memberTimerElsewhere =>
+      'El cronómetro se ha cambiado en otra ventana. Así está ahora.';
+
+  @override
+  String get memberTimerFinish => 'Completar';
+
+  @override
+  String get memberTimerHere =>
+      'El cronómetro funciona solo en este dispositivo. Sigue en marcha con la aplicación cerrada.';
+
+  @override
+  String get memberTimerNotKept =>
+      'Este dispositivo no ha podido guardar el cronómetro. No se ha cambiado nada. Libere espacio e inténtelo de nuevo.';
+
+  @override
+  String memberTimerRuns(String time) {
+    return 'El cronómetro está en marcha: $time';
+  }
+
+  @override
+  String get memberTimerSilent =>
+      'El almacenamiento de este dispositivo no responde. El cronómetro no se ha perdido.';
+
+  @override
+  String get memberTimerTitle => 'Cronómetro';
+
+  @override
+  String get memberTimerUnreadable =>
+      'El cronómetro de este dispositivo no se puede leer. Quizá lo guardó una versión más reciente de la aplicación.';
+
+  @override
+  String get memberTimerUnsaved => 'Aún sin guardar';
+
+  @override
+  String get memberTimerWaits =>
+      'Para guardar hace falta conexión. Hasta entonces sus tiempos se quedan en este dispositivo.';
 
   @override
   String get memberUnmakeKiosk => 'Revertir quiosco a miembro';
@@ -44425,6 +44786,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'No llegó ninguna respuesta confirmada. Compruebe con el proveedor antes de volver a enviar.';
 
   @override
+  String get purchaseOrderSentLinked =>
+      'Pedido a través del vínculo con este proveedor';
+
+  @override
   String purchaseOrderSentTo(String recipient) {
     return 'Enviado a $recipient';
   }
@@ -45366,6 +45731,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String quoteDecisionByIssuer(String date, String source) {
     return 'Registrado por usted, como emisor: $source, el $date. Es su registro de la respuesta, no la firma del cliente.';
+  }
+
+  @override
+  String quoteDecisionByLinkedBusiness(String date) {
+    return 'Aceptado por la empresa vinculada en su propio DesKilo, el $date.';
   }
 
   @override
@@ -52063,6 +52433,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'número de serie, partida, despachar, entregar mercancía';
 
   @override
+  String get searchWordsFunctionInterWorkspaceOrders =>
+      'empresa vinculada, pedido de socio, proveedor, cliente, presupuesto aceptado, pedido compartido';
+
+  @override
   String get searchWordsFunctionInvoiceCreditNotes =>
       'devolución, reembolso, anular una factura, abono';
 
@@ -52160,7 +52534,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchWordsMemberTime =>
-      'hoja de horas, horas trabajadas, registrar horas, mis horas';
+      'hoja de horas, horas trabajadas, registrar horas, mis horas, cronómetro, temporizador, iniciar y detener';
 
   @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>
@@ -73306,6 +73680,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Base: cobros (IVA sobre los pagos recibidos durante el periodo).';
 
   @override
+  String get vatDeclarationBasisPaymentGoodsApart =>
+      'Base: servicios con el cobro (IVA sobre los pagos recibidos durante el periodo), bienes con la entrega.';
+
+  @override
   String get vatDeclarationBasisServicePeriod =>
       'Base: periodo del servicio (IVA del mes en que se presta el servicio; anticipos en el mes de su cobro).';
 
@@ -73331,8 +73709,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get vatExigibilityPayment => 'Con el cobro (criterio de caja)';
 
   @override
+  String get vatExigibilityPaymentGoodsApart =>
+      'Servicios con el cobro, bienes con la entrega';
+
+  @override
   String get vatExigibilitySubtitle =>
       'La regla legal depende del país: el cobro en Francia, el mes del servicio en Alemania y España, la factura o el pago (lo que ocurra primero) en Italia, el Reino Unido y Canadá, la factura en Suiza. Decide lo que declara un periodo y se imprime en cada factura.';
+
+  @override
+  String get vatExigibilitySubtitleGoodsApart =>
+      'En Francia, el IVA de los servicios se devenga con su cobro, o con la factura si usted optó por los débitos. El IVA de los bienes que usted vende se devenga con la entrega, aunque la factura no esté pagada. Su elección se refiere a los servicios; vale para las facturas nuevas y se imprime en ellas.';
 
   @override
   String get vatExigibilityTitle => 'Devengo del IVA';
@@ -73652,7 +74038,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get vatTaxPointNoticeFr =>
-      'En Francia, las prestaciones de servicios tributan con el cobro salvo opción por los débitos. Este espacio nunca eligió: sus declaraciones siguen ahora los cobros. Si usted optó por los débitos, elíjalo en Identidad legal y facturación electrónica.';
+      'En Francia, el IVA de los servicios se devenga con su cobro, salvo opción por los débitos; el de los bienes vendidos, con su entrega. Este espacio nunca eligió: sus declaraciones siguen los cobros en los servicios y las entregas en los bienes. Si usted optó por los débitos, elíjalo en Identidad legal y facturación electrónica.';
 
   @override
   String get vatTaxPointServicePeriod =>

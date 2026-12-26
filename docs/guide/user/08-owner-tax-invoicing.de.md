@@ -401,7 +401,34 @@ Die Umsatzsteuer jeder Rechnung entsteht an dem Tag, den das Gesetz Ihres Landes
 - Welche Option für Sie gilt, ist eine steuerliche Frage für Ihre Buchhaltung.
 - Eine Rechnung behält die Regel, die sie aufgedruckt hat: auf Zahlungseingänge ausgestellt, wartet sie auf das Geld; mit der Option für die Sollbesteuerung entsteht die Steuer bei Ausstellung, gleich was der Bereich später wählt.
 
-**Siehe auch:** [Die Umsatzsteuer-Voranmeldung vorbereiten](help:user.money.vat.declaration)
+**Siehe auch:** [Die Umsatzsteuer-Voranmeldung vorbereiten](help:user.money.vat.declaration) · [Waren und Dienstleistungen in Frankreich](help:user.money.vat.due-goods)
+
+<!-- anchor: user.money.vat.due-goods -->
+### Waren und Dienstleistungen in Frankreich
+
+**Zielgruppe:** Inhaber
+
+Sie verkaufen in Frankreich Waren und Dienstleistungen und möchten wissen, in welchem Monat die Umsatzsteuer jeweils entsteht. Es sind zwei verschiedene Tage, auch wenn eine Rechnung beides enthält:
+
+- Waren: mit der Lieferung, auch wenn die Rechnung noch nicht bezahlt ist.
+- Dienstleistungen: mit der Zahlung. Ist ein Teil der Rechnung bezahlt, zählt er für die Dienstleistungen nach ihrem Anteil daran.
+- Eine Anzahlung: mit ihrer Zahlung, auch bei Waren.
+
+**Schritte**
+
+1. Öffnen Sie [Rechtliche Identität & E-Rechnung](app:/legal-identity). Behalten Sie bei **Entstehung der Umsatzsteuer** die Wahl **Dienstleistungen bei Zahlung, Waren bei Lieferung**. Wenn Sie zu den débits optiert haben, wählen Sie **Nach vereinbarten Entgelten (Soll)**: Waren und Dienstleistungen haben dann einen Tag, den der Rechnung.
+2. Berechnen Sie Waren und Dienstleistungen, wie Sie möchten, getrennt oder zusammen.
+3. Öffnen Sie die [Umsatzsteuer-Voranmeldung](app:/vat-declarations) und erstellen Sie die des Monats: Sie enthält die im Monat gelieferten Waren und das für Dienstleistungen erhaltene Geld.
+
+Ein Beispiel: Eine Rechnung vom Dezember enthält Waren für 600,00 € und Dienstleistungen für 600,00 €, jeweils mit 20 % Umsatzsteuer, und die Hälfte wird im Januar bezahlt. Im Dezember entstehen 100,00 € Umsatzsteuer für die Waren, im Januar 50,00 € für die Hälfte der Dienstleistungen. Die letzten 50,00 € folgen mit dem übrigen Geld.
+
+**Gut zu wissen**
+
+- Die Rechnung sagt es auf Französisch. Nur mit Dienstleistungen: „TVA acquittée sur les encaissements.“ Mit Waren und Dienstleistungen: „TVA sur les prestations de services acquittée sur les encaissements.“ Nur mit Waren sagt sie nichts über den Tag.
+- Eine Rechnung, die vor dieser Regel ausgestellt wurde, behält die Regel, die sie aufgedruckt hat. Eine Gutschrift folgt der Rechnung, die sie gutschreibt.
+- Die Regel folgt den amtlichen französischen Texten (CGI, Art. 269, 2). Eine Fachperson hat sie noch nicht bestätigt: Lassen Sie sie für Ihr Unternehmen von Ihrer Buchhaltung bestätigen.
+
+**Siehe auch:** [Wann die Umsatzsteuer entsteht](help:user.money.vat.due) · [Die Umsatzsteuer-Voranmeldung vorbereiten](help:user.money.vat.declaration)
 
 <!-- anchor: user.money.vat.account -->
 ### Steuerkonto
@@ -1171,19 +1198,26 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
-Sie haben an einem Projekt gearbeitet, und Ihre Stunden sollen dafür zählen. Sie erfassen sie selbst und sehen, ob sie angenommen wurden. Die Seite zeigt Ihnen keinen Satz und keinen Kunden.
+Sie haben an einem Projekt gearbeitet, und Ihre Stunden sollen dafür zählen. Sie messen sie mit dem Timer oder geben sie selbst ein und sehen, ob sie angenommen wurden. Die Seite zeigt Ihnen keinen Satz und keinen Kunden.
 
 <p><img src="images/user-invoicing-project-time.de.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie im Menü [Zeit](app:/time) und tippen Sie auf **Zeit erfassen**.
-2. Wählen Sie das **Projekt**. Sind Sie nur in einem Team, ist es schon gewählt.
-3. Geben Sie den **Tag** und die **Dauer** ein, zum Beispiel „2 h“ oder „1:30“. **Startzeit (optional)** hält fest, wann Sie begonnen haben.
-4. Schreiben Sie unter **Was haben Sie getan?**, was die Arbeit war, und tippen Sie auf **Speichern**.
+1. Öffnen Sie im Menü [Zeit](app:/time) und tippen Sie auf **Starten**.
+2. Tippen Sie auf **Beenden**, wenn Sie fertig sind. Bei Ihrer Zeit steht nun **Noch nicht gespeichert**.
+3. Tippen Sie bei dieser Zeit auf **Fertigstellen**. Prüfen Sie **Projekt**, **Tag** und **Dauer** und schreiben Sie unter **Was haben Sie getan?**, was die Arbeit war.
+4. Tippen Sie auf **Speichern**.
+
+Ohne Timer tippen Sie neben **Meine Zeit** auf **Zeit erfassen** und füllen dasselbe Formular aus. Geben Sie die **Dauer** ein, zum Beispiel „2 h“ oder „1:30“; **Startzeit (optional)** hält fest, wann Sie begonnen haben. Sind Sie nur im Team eines Projekts, ist es schon gewählt.
 
 **Gut zu wissen**
 
+- **Während der Timer läuft.** Tippen Sie auf **Projekt und Arbeit angeben**, um zu sagen, wofür er läuft, oder tun Sie es später bei **Fertigstellen**.
+- **Dieselbe Arbeit noch einmal.** **Fortsetzen** bei einer Zeit oder bei einem Termin unter **Meine Aufgaben** startet einen neuen Timer für diese Arbeit. Ein laufender Timer endet in diesem Moment und wartet als **Noch nicht gespeichert**.
+- **Nur auf diesem Gerät.** Der Timer bleibt auf dem Gerät, auf dem Sie ihn gestartet haben, und läuft weiter, während die App geschlossen ist. **Starten** und **Beenden** brauchen keine Verbindung, **Speichern** schon.
+- **Verwerfen** entfernt eine Zeit, die Sie nicht gespeichert haben, endgültig.
+- **Bevor Sie speichern.** Niemand sonst sieht die Zeit, und sie zählt nicht.
 - **Wer erfassen kann.** **Zeit** steht im Menü, solange **Zeit der Mitglieder** unter [Funktionen](app:/features) eingeschaltet ist, für alle mit dem Recht **Eigene Zeit auf Projekten erfassen**. Das Formular bietet die offenen Projekte an, deren Team Sie nennt. Sagt es, dass Ihr Satz fehlt, fragen Sie die Person, die das Projekt betreut.
 - **Was das Formular ablehnt.** Einen Tag, der erst kommt, einen Tag außerhalb der Projektdaten und mehr als 24 Stunden in einem Eintrag. Es sagt das am Feld, bevor etwas gesendet wird.
 - **Bis sie angenommen ist.** Unter **Meine Zeit** steht **Wartet auf eine Entscheidung**; mit **Zurücknehmen** holen Sie sie zurück. Auch eine abgelehnte Zeit und eine, auf die sieben Tage lang niemand antwortet, kommt zu Ihnen zurück: Dort steht **Zählt noch nicht: berichtigen oder entfernen**, mit dem Grund, wenn einer angegeben wurde. Tippen Sie auf **Berichtigen und erneut senden** oder auf **Entfernen**: Bis dahin zählt sie nicht.

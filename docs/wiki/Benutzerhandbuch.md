@@ -3862,7 +3862,7 @@ Wenn ein Kunde, ein Lieferant oder eine Lehrkraft von Ihnen ein Unternehmen ist,
 - Ein vertippter, benutzter, abgelaufener oder widerrufener Code wird mit denselben Worten abgelehnt. Eine erneute Anfrage nach einer verlorenen Antwort fragt nur einmal; nach einer Ablehnung nehmen Sie einen neuen Code.
 - Jede Seite beendet die Verknüpfung mit **Verknüpfung beenden**. Deren Angaben, das Schreiben aus dem Datensatz und die Liste des Gemieteten enden dann. Ihre Datensätze und Dokumente bleiben.
 
-**Siehe auch:** [Rechnungskunden](#rechnungskunden) · [Kontozugang für einen Rechnungskunden](#kontozugang-für-einen-rechnungskunden) · [Eine Rechnung eines verknüpften Unternehmens](#eine-rechnung-eines-verknüpften-unternehmens)
+**Siehe auch:** [Rechnungskunden](#rechnungskunden) · [Kontozugang für einen Rechnungskunden](#kontozugang-für-einen-rechnungskunden) · [Eine Rechnung eines verknüpften Unternehmens](#eine-rechnung-eines-verknüpften-unternehmens) · [Bestellungen mit verbundenen Betrieben](#bestellungen-mit-verbundenen-betrieben)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Eine Rechnung direkt an ein verknüpftes Unternehmen senden
@@ -4189,6 +4189,58 @@ Ihr Kunde bestellt mit den Nummern, die er selbst verwendet. Sie möchten Ihren 
 - Wer die Rechnungskunden sehen darf, sieht die Codes. Zum Hinzufügen und Ändern braucht es auch **Waren ein- und auslagern**. Ein Code, den Sie nicht mehr wollen, wird nicht gelöscht: Schalten Sie **Wird verwendet** aus, und er findet nichts mehr.
 
 **Siehe auch:** [Angebote](#angebote) · [Kundenaufträge](#kundenaufträge) · [Waren getrennt von der Rechnung liefern](#waren-getrennt-von-der-rechnung-liefern)
+
+<!-- anchor: user.money.orders.linked -->
+### Bestellungen mit verbundenen Betrieben
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ihr Kunde oder Ihr Lieferant nutzt ebenfalls DesKilo, und Ihr Angebot, Ihr Auftrag oder Ihre Bestellung soll dort ankommen, ohne noch einmal eingegeben zu werden.
+
+Die beiden Betriebe sind gegenseitig verknüpft: Einer ist der Kunde, der andere der Lieferant (siehe [Mit einem verknüpften Unternehmen arbeiten](#mit-einem-verknüpften-unternehmen-arbeiten)). Beide haben **Bestellungen mit verbundenen Betrieben** unter [Funktionen](https://fdittgen-png.github.io/deskilo/#/features) eingeschaltet. Für ein Angebot oder einen Auftrag brauchen Sie das Recht **Rechnungen ausstellen & Zahlungen zuordnen**, für eine Bestellung das Recht **Lieferantenrechnungen erfassen**.
+
+<!-- image: user-money-orders-linked -->
+
+**Schritte**
+
+1. Senden Sie das Angebot, bestätigen Sie den Auftrag oder senden Sie die Bestellung wie immer. Die Seite hat dann eine Karte mit dem Namen des verbundenen Betriebs.
+2. Wählen Sie **An … in DesKilo senden**. Ist der Kunde oder Lieferant mit mehreren Betrieben verknüpft, gibt es für jeden eine Schaltfläche. Der andere Betrieb liest die Bedingungen: die Nummer, die Positionen mit Mengen und Nettopreisen und die Tage. Sonst liest er nichts von dem Dokument.
+3. Die Karte sagt, wo das Dokument steht: seit wann es wartet und in welcher Fassung, dass es angenommen wurde, dass es zurückgesendet wurde und warum, oder dass die Verknüpfung beendet ist.
+4. Hat das Dokument eine neue Fassung, wählen Sie **Neue Fassung senden**. Bis dahin hat der andere Betrieb die vorige.
+
+**Gut zu wissen**
+
+- **Wenn es angenommen ist.** Der andere Betrieb hat dann seinen eigenen Beleg. Aus einem angenommenen Angebot machen Sie Ihren Auftrag wie immer mit **Auftrag anlegen**.
+- **Wenn es zurückkommt.** Ein Angebot ändern Sie und senden zuerst seine neue Fassung. Ein Auftrag oder eine Bestellung kann mit **Erneut senden** auch unverändert noch einmal gehen.
+- **Nettobeträge.** Alle Beträge sind netto; Ihre eigene Umsatzsteuer steht in Ihrem eigenen Dokument. Eine Position, deren Summe sich nicht aus einem Preis in ganzen Cent ergibt, lässt sich nicht senden: Die App nennt die Position, und nichts wird gesendet.
+- **Endet die Verknüpfung,** bleiben die Dokumente beider Betriebe, wie sie sind. Was noch wartete, kann nicht mehr angenommen werden.
+
+**Siehe auch:** [Von verbundenen Betrieben gesendet](#von-verbundenen-betrieben-gesendet) · [Mit einem verknüpften Unternehmen arbeiten](#mit-einem-verknüpften-unternehmen-arbeiten) · [Angebote](#angebote)
+
+<!-- anchor: user.money.orders.received -->
+### Von verbundenen Betrieben gesendet
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ein verbundener Lieferant hat Ihnen ein Angebot oder einen Auftrag gesendet, oder ein verbundener Kunde hat bei Ihnen bestellt. Sie lesen es, antworten, und Ihr eigener Beleg entsteht daraus.
+
+<!-- image: user-money-orders-received -->
+
+**Schritte**
+
+1. Öffnen Sie [Bestellungen](https://fdittgen-png.github.io/deskilo/#/money/purchase-orders) für das, was ein Lieferant gesendet hat, oder [Kundenaufträge](https://fdittgen-png.github.io/deskilo/#/money/orders) für das, was ein Kunde gesendet hat. Es steht über der Liste unter **Von verbundenen Betrieben gesendet**, mit der Nettosumme. Gehören Sie zu mehreren Betrieben, zählt **Wartet auf Sie** in Ich es zu dem, was in diesem Betrieb zu entscheiden ist.
+2. Tippen Sie darauf, um die Positionen, die Nettosumme und die Tage zu lesen. Wurde es mehr als einmal gesendet, sagt **Fassungen**, was jede Fassung geändert hat.
+3. Wählen Sie **Annehmen**. Ihr eigenes Dokument entsteht: aus einem Angebot Ihre Bestellung, die schon als **Gesendet** geführt wird; aus einem Auftrag der Entwurf einer Bestellung; aus einer Bestellung der Entwurf eines Auftrags.
+4. Oder wählen Sie bei einem Angebot **Um Änderung bitten**, sonst **Zurücksenden**, und schreiben Sie den Grund unter **Was sich ändern soll**. Der andere Betrieb liest ihn und kann eine neue Fassung senden.
+
+**Gut zu wissen**
+
+- **Wer antworten darf.** Wer den Beleg schreiben darf: mit dem Recht **Lieferantenrechnungen erfassen** auf das, was Lieferanten senden, mit **Rechnungen ausstellen & Zahlungen zuordnen** auf das, was Kunden senden. Andere sehen es nicht.
+- **Zu meinen Artikeln hinzufügen.** Eine Position eines Lieferanten, die noch keiner Ihrer Artikel ist, wird es mit **Zu meinen Artikeln hinzufügen**. Der Artikel steht nicht zum Verkauf: Geben Sie ihm einen Verkaufspreis und schalten Sie **Kann verkauft werden** ein, wenn Sie ihn verkaufen möchten. Nennt der Lieferant eine Artikelnummer, findet die nächste Bestellung den Artikel von selbst. Die Schaltfläche gibt es, solange **Lager: Artikel, Orte, Lieferungen, Bewegungen** eingeschaltet ist, für alle, die auch die Leistungen und das Lager verwalten dürfen, und nicht bei einer Leistung.
+- **Eine neue Fassung, während Sie lesen.** Die Seite zeigt sie und sagt es. Nichts ist beantwortet, bis Sie diese Fassung beantworten.
+- **In der Demo** wartet, mit dem Blick von **Inhaber**, ein zweimal gesendetes Angebot von Kessler Conseil bei den Bestellungen des Atelier du Marché.
+
+**Siehe auch:** [Bestellungen mit verbundenen Betrieben](#bestellungen-mit-verbundenen-betrieben) · [Eine Lieferung erfassen](#eine-lieferung-erfassen) · [Eine Rechnung eines verknüpften Unternehmens](#eine-rechnung-eines-verknüpften-unternehmens)
 
 <!-- anchor: user.money.lines.service -->
 ### Eine Zeile aus Ihren Leistungen wählen
@@ -8266,7 +8318,34 @@ Die Umsatzsteuer jeder Rechnung entsteht an dem Tag, den das Gesetz Ihres Landes
 - Welche Option für Sie gilt, ist eine steuerliche Frage für Ihre Buchhaltung.
 - Eine Rechnung behält die Regel, die sie aufgedruckt hat: auf Zahlungseingänge ausgestellt, wartet sie auf das Geld; mit der Option für die Sollbesteuerung entsteht die Steuer bei Ausstellung, gleich was der Bereich später wählt.
 
-**Siehe auch:** [Die Umsatzsteuer-Voranmeldung vorbereiten](#die-umsatzsteuer-voranmeldung-vorbereiten)
+**Siehe auch:** [Die Umsatzsteuer-Voranmeldung vorbereiten](#die-umsatzsteuer-voranmeldung-vorbereiten) · [Waren und Dienstleistungen in Frankreich](#waren-und-dienstleistungen-in-frankreich)
+
+<!-- anchor: user.money.vat.due-goods -->
+### Waren und Dienstleistungen in Frankreich
+
+**Zielgruppe:** Inhaber
+
+Sie verkaufen in Frankreich Waren und Dienstleistungen und möchten wissen, in welchem Monat die Umsatzsteuer jeweils entsteht. Es sind zwei verschiedene Tage, auch wenn eine Rechnung beides enthält:
+
+- Waren: mit der Lieferung, auch wenn die Rechnung noch nicht bezahlt ist.
+- Dienstleistungen: mit der Zahlung. Ist ein Teil der Rechnung bezahlt, zählt er für die Dienstleistungen nach ihrem Anteil daran.
+- Eine Anzahlung: mit ihrer Zahlung, auch bei Waren.
+
+**Schritte**
+
+1. Öffnen Sie [Rechtliche Identität & E-Rechnung](https://fdittgen-png.github.io/deskilo/#/legal-identity). Behalten Sie bei **Entstehung der Umsatzsteuer** die Wahl **Dienstleistungen bei Zahlung, Waren bei Lieferung**. Wenn Sie zu den débits optiert haben, wählen Sie **Nach vereinbarten Entgelten (Soll)**: Waren und Dienstleistungen haben dann einen Tag, den der Rechnung.
+2. Berechnen Sie Waren und Dienstleistungen, wie Sie möchten, getrennt oder zusammen.
+3. Öffnen Sie die [Umsatzsteuer-Voranmeldung](https://fdittgen-png.github.io/deskilo/#/vat-declarations) und erstellen Sie die des Monats: Sie enthält die im Monat gelieferten Waren und das für Dienstleistungen erhaltene Geld.
+
+Ein Beispiel: Eine Rechnung vom Dezember enthält Waren für 600,00 € und Dienstleistungen für 600,00 €, jeweils mit 20 % Umsatzsteuer, und die Hälfte wird im Januar bezahlt. Im Dezember entstehen 100,00 € Umsatzsteuer für die Waren, im Januar 50,00 € für die Hälfte der Dienstleistungen. Die letzten 50,00 € folgen mit dem übrigen Geld.
+
+**Gut zu wissen**
+
+- Die Rechnung sagt es auf Französisch. Nur mit Dienstleistungen: „TVA acquittée sur les encaissements.“ Mit Waren und Dienstleistungen: „TVA sur les prestations de services acquittée sur les encaissements.“ Nur mit Waren sagt sie nichts über den Tag.
+- Eine Rechnung, die vor dieser Regel ausgestellt wurde, behält die Regel, die sie aufgedruckt hat. Eine Gutschrift folgt der Rechnung, die sie gutschreibt.
+- Die Regel folgt den amtlichen französischen Texten (CGI, Art. 269, 2). Eine Fachperson hat sie noch nicht bestätigt: Lassen Sie sie für Ihr Unternehmen von Ihrer Buchhaltung bestätigen.
+
+**Siehe auch:** [Wann die Umsatzsteuer entsteht](#wann-die-umsatzsteuer-entsteht) · [Die Umsatzsteuer-Voranmeldung vorbereiten](#die-umsatzsteuer-voranmeldung-vorbereiten)
 
 <!-- anchor: user.money.vat.account -->
 ### Steuerkonto
@@ -9036,19 +9115,26 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
-Sie haben an einem Projekt gearbeitet, und Ihre Stunden sollen dafür zählen. Sie erfassen sie selbst und sehen, ob sie angenommen wurden. Die Seite zeigt Ihnen keinen Satz und keinen Kunden.
+Sie haben an einem Projekt gearbeitet, und Ihre Stunden sollen dafür zählen. Sie messen sie mit dem Timer oder geben sie selbst ein und sehen, ob sie angenommen wurden. Die Seite zeigt Ihnen keinen Satz und keinen Kunden.
 
-<p><img src="images/user-invoicing-project-time.de.b2f8d7b70.jpg" width="280"></p>
+<p><img src="images/user-invoicing-project-time.de.b13c41ead.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie im Menü [Zeit](https://fdittgen-png.github.io/deskilo/#/time) und tippen Sie auf **Zeit erfassen**.
-2. Wählen Sie das **Projekt**. Sind Sie nur in einem Team, ist es schon gewählt.
-3. Geben Sie den **Tag** und die **Dauer** ein, zum Beispiel „2 h“ oder „1:30“. **Startzeit (optional)** hält fest, wann Sie begonnen haben.
-4. Schreiben Sie unter **Was haben Sie getan?**, was die Arbeit war, und tippen Sie auf **Speichern**.
+1. Öffnen Sie im Menü [Zeit](https://fdittgen-png.github.io/deskilo/#/time) und tippen Sie auf **Starten**.
+2. Tippen Sie auf **Beenden**, wenn Sie fertig sind. Bei Ihrer Zeit steht nun **Noch nicht gespeichert**.
+3. Tippen Sie bei dieser Zeit auf **Fertigstellen**. Prüfen Sie **Projekt**, **Tag** und **Dauer** und schreiben Sie unter **Was haben Sie getan?**, was die Arbeit war.
+4. Tippen Sie auf **Speichern**.
+
+Ohne Timer tippen Sie neben **Meine Zeit** auf **Zeit erfassen** und füllen dasselbe Formular aus. Geben Sie die **Dauer** ein, zum Beispiel „2 h“ oder „1:30“; **Startzeit (optional)** hält fest, wann Sie begonnen haben. Sind Sie nur im Team eines Projekts, ist es schon gewählt.
 
 **Gut zu wissen**
 
+- **Während der Timer läuft.** Tippen Sie auf **Projekt und Arbeit angeben**, um zu sagen, wofür er läuft, oder tun Sie es später bei **Fertigstellen**.
+- **Dieselbe Arbeit noch einmal.** **Fortsetzen** bei einer Zeit oder bei einem Termin unter **Meine Aufgaben** startet einen neuen Timer für diese Arbeit. Ein laufender Timer endet in diesem Moment und wartet als **Noch nicht gespeichert**.
+- **Nur auf diesem Gerät.** Der Timer bleibt auf dem Gerät, auf dem Sie ihn gestartet haben, und läuft weiter, während die App geschlossen ist. **Starten** und **Beenden** brauchen keine Verbindung, **Speichern** schon.
+- **Verwerfen** entfernt eine Zeit, die Sie nicht gespeichert haben, endgültig.
+- **Bevor Sie speichern.** Niemand sonst sieht die Zeit, und sie zählt nicht.
 - **Wer erfassen kann.** **Zeit** steht im Menü, solange **Zeit der Mitglieder** unter [Funktionen](https://fdittgen-png.github.io/deskilo/#/features) eingeschaltet ist, für alle mit dem Recht **Eigene Zeit auf Projekten erfassen**. Das Formular bietet die offenen Projekte an, deren Team Sie nennt. Sagt es, dass Ihr Satz fehlt, fragen Sie die Person, die das Projekt betreut.
 - **Was das Formular ablehnt.** Einen Tag, der erst kommt, einen Tag außerhalb der Projektdaten und mehr als 24 Stunden in einem Eintrag. Es sagt das am Feld, bevor etwas gesendet wird.
 - **Bis sie angenommen ist.** Unter **Meine Zeit** steht **Wartet auf eine Entscheidung**; mit **Zurücknehmen** holen Sie sie zurück. Auch eine abgelehnte Zeit und eine, auf die sieben Tage lang niemand antwortet, kommt zu Ihnen zurück: Dort steht **Zählt noch nicht: berichtigen oder entfernen**, mit dem Grund, wenn einer angegeben wurde. Tippen Sie auf **Berichtigen und erneut senden** oder auf **Entfernen**: Bis dahin zählt sie nicht.

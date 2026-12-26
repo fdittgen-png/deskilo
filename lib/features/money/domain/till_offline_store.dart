@@ -4,22 +4,11 @@
 // compare-and-write for one writer at a time, a copy kept aside before anything is dropped) and the refusals the offline queue
 // gives when the state cannot be written or read.
 import '../../../core/failure/app_failure.dart' show TypedRefusal;
+import '../../../core/storage/device_store.dart' show DeviceStore;
 import 'till_offline.dart' show OfflineRefusal;
 
-/// Where the device keeps the offline state: the app's encrypted store; a test keeps it in memory.
-abstract interface class OfflineStore {
-  Future<String?> read();
-  Future<void> write(String json);
-
-  /// #4960 -- writes [json] only when the store still holds [expected] (null: nothing), in one step; false when another writer
-  /// of the same store (a second app instance) changed it since.
-  Future<bool> writeIf(String? expected, String json);
-
-  /// #4962 -- keeps [raw] aside, beside the state and never over an earlier copy, with [note] (the decision taken on it; never a
-  /// sale). It throws when it cannot (no room): nothing is then dropped.
-  Future<void> keepAside(String raw, String note);
-  Future<void> wipe();
-}
+/// Where the device keeps the offline state of a till: the same store the app keeps any state of a device in.
+typedef OfflineStore = DeviceStore;
 
 /// The sale could not be recorded: [refusal] says why (a typed basket is never lost: it stays in the till).
 class OfflineRecordRefused implements TypedRefusal {

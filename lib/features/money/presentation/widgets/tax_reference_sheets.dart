@@ -184,6 +184,7 @@ class _VersionForm {
             invoiceOption: flag['invoice_option']!,
             cashOption: flag['cash_option']!,
             cashBackstop: choice['cash_backstop']!,
+            goods: from?.value is TaxPointValue ? (from!.value as TaxPointValue).goods : '', // no field: kept from the row
           ),
         TaxDomain.mandate || TaxDomain.retention || TaxDomain.country || TaxDomain.documentLanguage || TaxDomain.documentPaper ||
             TaxDomain.postalCountry || TaxDomain.subdivision || TaxDomain.withdrawalPeriod => _pairedValue(),

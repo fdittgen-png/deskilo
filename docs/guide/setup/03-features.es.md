@@ -333,6 +333,7 @@ Después reciba una entrega, mueva mercancías a una estantería y saque una: la
 - Una empresa que ha activado las existencias pero aún no tiene ubicación ni artículo ve **Añadir su primera ubicación** y **Añadir su primer artículo** en la página Existencias.
 - Desactivar una función no borra nada: lo registrado se conserva y se puede leer de nuevo.
 - Pruébelo primero en la demostración, donde la tienda ya lleva existencias. Vea [Desactivar no borra nada](help:setup.features.off).
+- **Pedidos con empresas vinculadas.** Cuando un cliente o proveedor suyo es una empresa vinculada, los presupuestos y pedidos van y vienen sin escribirse dos veces. Las dos empresas activan **Pedidos con empresas vinculadas**. El vendedor necesita además **Pedidos de clientes**, y **Presupuestos de clientes** para los presupuestos; el comprador, **Compras** y **Pedir a los proveedores**. Puede contestar quien puede escribir el pedido. Vea [Pedidos con empresas vinculadas](help:user.money.orders.linked).
 
 **Véase también:** [El orden para activar las funciones](help:setup.features.order) · [Funciones que necesitan otras](help:setup.features.dependencies)
 
@@ -547,6 +548,7 @@ Usted quiere un lugar que diga, para las funciones principales, qué obtienen lo
 | **Gestión del IVA** | Tipos de IVA y selectores (Beta). | **Facturas**, régimen de IVA | Administrador/a de facturación |
 | **Declaraciones de IVA** | La declaración periódica. | **Gestión del IVA** | Administrador/a de facturación |
 | **Grupos de IVA**, **Versiones de los tipos de IVA**, **IVA según el cliente** | Un tratamiento del IVA más fino. | **Gestión del IVA** | Administrador/a de facturación |
+| **Pedidos con empresas vinculadas** | Un presupuesto o un pedido va a una empresa vinculada, que lo acepta y tiene su propio pedido (Beta). | **Pedidos de clientes** en el vendedor, **Pedir a los proveedores** en el comprador, un vínculo entre ambos | Propietario |
 
 *Documentos e información, Operaciones, Integraciones*
 

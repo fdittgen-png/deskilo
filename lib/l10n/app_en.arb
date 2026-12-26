@@ -16904,6 +16904,464 @@
   "@counterSaleWaitingTitle": {
     "description": "#4185 the counter sale: card at the till, receipts, corrections, refunds, returns"
   },
+  "counterpartAccept": "Accept",
+  "@counterpartAccept": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer"
+  },
+  "counterpartAcceptBuys": "Makes your purchase order over {amount} net and tells {business}.",
+  "@counterpartAcceptBuys": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer; what the button Accept does; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartAcceptSells": "Makes a draft of a sales order and tells {business}.",
+  "@counterpartAcceptSells": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer; what the button Accept does",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartAccepted": "{business} accepted this.",
+  "@counterpartAccepted": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartAcceptedQuote": "{business} accepted this quote. Make your sales order from it when you are ready.",
+  "@counterpartAcceptedQuote": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartAddItem": "Add to my items",
+  "@counterpartAddItem": {
+    "description": "a line of a quote or an order that a linked supplier sent, and the item of this business it stands for; the button that makes the item"
+  },
+  "counterpartAskChange": "Ask for a change",
+  "@counterpartAskChange": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer"
+  },
+  "counterpartBeingChanged": "{business} is changing this. It comes again as a new version.",
+  "@counterpartBeingChanged": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartChangeOrder": "Settle this with {business}, then send it again.",
+  "@counterpartChangeOrder": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartChangeQuote": "Change the quote and send the new revision. Then send it to {business} again.",
+  "@counterpartChangeQuote": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartEnded": "The link with {business} has ended. This document stays as it is.",
+  "@counterpartEnded": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartInItems": "In your items",
+  "@counterpartInItems": {
+    "description": "a line of a quote or an order that a linked supplier sent, and the item of this business it stands for; said while the name of the item is not read"
+  },
+  "counterpartIsItem": "Your item: {item}",
+  "@counterpartIsItem": {
+    "description": "a line of a quote or an order that a linked supplier sent, and the item of this business it stands for",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartItemAsSent": "The order that was sent keeps its line as it is. The item is there from now on.",
+  "@counterpartItemAsSent": {
+    "description": "a line of a quote or an order that a linked supplier sent, and the item of this business it stands for; said after the item was made"
+  },
+  "counterpartItemLineChanged": "Your draft order was changed since. Add the item to its line there yourself.",
+  "@counterpartItemLineChanged": {
+    "description": "a line of a quote or an order that a linked supplier sent, and the item of this business it stands for; said after the item was made"
+  },
+  "counterpartLineAdded": "Line added: {line}",
+  "@counterpartLineAdded": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartLineChanged": "{line}: details changed",
+  "@counterpartLineChanged": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent; for a line whose quantity, price and words are the same",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartLineRemoved": "Line removed: {line}",
+  "@counterpartLineRemoved": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartLineTimes": "{quantity} × {price}",
+  "@counterpartLineTimes": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer; one line: its quantity with the unit, times its price; quantity and price arrive formatted",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartMadeFrom": "Made from {reference} of {business}.",
+  "@counterpartMadeFrom": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      },
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartNet": "{amount} net",
+  "@counterpartNet": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer; an amount without VAT; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartNetTotal": "Net total: {amount}",
+  "@counterpartNetTotal": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartNewVersion": "{business} sent a new version while this was open. It stands here now. Nothing was answered yet.",
+  "@counterpartNewVersion": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartNewer": "{business} still has the version before this one.",
+  "@counterpartNewer": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartNoCode": "The supplier gives no article code: the next order will not find this item by itself.",
+  "@counterpartNoCode": {
+    "description": "a line of a quote or an order that a linked supplier sent, and the item of this business it stands for"
+  },
+  "counterpartNoDay": "(no day)",
+  "@counterpartNoDay": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent; stands in place of a date"
+  },
+  "counterpartOpenOrder": "Open my order",
+  "@counterpartOpenOrder": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order"
+  },
+  "counterpartOpenSalesOrder": "Open my sales order",
+  "@counterpartOpenSalesOrder": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer; opens the sales order it became"
+  },
+  "counterpartOrderMade": "Accepted. Your order is made.",
+  "@counterpartOrderMade": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer"
+  },
+  "counterpartOwnVat": "All amounts are net. Your own VAT comes in your own document.",
+  "@counterpartOwnVat": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer"
+  },
+  "counterpartPriceChanged": "{line}: price {now}, was {before}",
+  "@counterpartPriceChanged": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartProposalsTitle": "Sent by linked businesses",
+  "@counterpartProposalsTitle": {
+    "description": "the heading above what linked businesses have sent and nobody has answered, on top of the list of orders"
+  },
+  "counterpartQuantityChanged": "{line}: quantity {now}, was {before}",
+  "@counterpartQuantityChanged": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartReason": "What should change",
+  "@counterpartReason": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer; the field for the reason"
+  },
+  "counterpartReasonHint": "{business} reads your reason and can send a new version.",
+  "@counterpartReasonHint": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartReasonMissing": "Write what should change.",
+  "@counterpartReasonMissing": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer"
+  },
+  "counterpartRefused": "This was not done. Nothing changed.",
+  "@counterpartRefused": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order"
+  },
+  "counterpartReturned": "Sent back to {business}.",
+  "@counterpartReturned": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartSalesOrderMade": "Accepted. The draft of your sales order is made.",
+  "@counterpartSalesOrderMade": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer"
+  },
+  "counterpartSameTerms": "The same terms as before",
+  "@counterpartSameTerms": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent"
+  },
+  "counterpartSeeTerms": "See what was agreed",
+  "@counterpartSeeTerms": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order, for a customer or supplier linked with several businesses; opens what the other business sent"
+  },
+  "counterpartSend": "Send to {business} in DesKilo",
+  "@counterpartSend": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartSendAgain": "Send again",
+  "@counterpartSendAgain": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order"
+  },
+  "counterpartSendBack": "Send back",
+  "@counterpartSendBack": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer"
+  },
+  "counterpartSendHint": "{business} reads the terms and answers in its own DesKilo. Nothing is typed twice.",
+  "@counterpartSendHint": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartSendHintSeveral": "Choose the business this goes to. It reads the terms and answers in its own DesKilo. Nothing is typed twice.",
+  "@counterpartSendHintSeveral": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order, for a customer or supplier linked with several businesses"
+  },
+  "counterpartSendNew": "Send the new version",
+  "@counterpartSendNew": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order"
+  },
+  "counterpartSentBack": "{business} sent this back: {reason}",
+  "@counterpartSentBack": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartSentBackByUs": "Sent back: {reason}",
+  "@counterpartSentBackByUs": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent; the reason this business gave",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartTitle": "With {business}",
+  "@counterpartTitle": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartTitleSeveral": "With a linked business",
+  "@counterpartTitleSeveral": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order, for a customer or supplier linked with several businesses"
+  },
+  "counterpartTotalChanged": "Net total {now}, was {before}",
+  "@counterpartTotalChanged": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent",
+    "placeholders": {
+      "now": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartUnreached": "No answer came. Press again: nothing is done twice.",
+  "@counterpartUnreached": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order"
+  },
+  "counterpartValidChanged": "Valid until {now}, was {before}",
+  "@counterpartValidChanged": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent",
+    "placeholders": {
+      "now": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartValidUntil": "Valid until {date}",
+  "@counterpartValidUntil": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartVersionOf": "Version {version}, {date}: {amount} net",
+  "@counterpartVersionOf": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent; amount and date arrive formatted",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartVersions": "Versions",
+  "@counterpartVersions": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent"
+  },
+  "counterpartWaits": "Waits for {business} since {date}, version {version}.",
+  "@counterpartWaits": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartWantedChanged": "Wanted on {now}, was {before}",
+  "@counterpartWantedChanged": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent",
+    "placeholders": {
+      "now": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartWordsChanged": "Line now called {now}, was {before}",
+  "@counterpartWordsChanged": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent",
+    "placeholders": {
+      "now": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      }
+    }
+  },
   "countryChangeBody": "In {country} these features are not available and stop working: {features}. Their switches are kept: they return if you change the country back.",
   "@countryChangeBody": {
     "description": "#2454 country change",
@@ -28190,6 +28648,14 @@
   "featureIntakeUnconfirmedNote": "Off: nothing new starts. This server could not confirm that what is already open stays answerable, so do not count on it.",
   "@featureIntakeUnconfirmedNote": {
     "description": "#1851 C off-note when the server cannot confirm it keeps existing work serviceable"
+  },
+  "featureInterWorkspaceOrdersDesc": "Send a quote or an order to a business you are linked with. It accepts, and its own order is made from yours: nothing is typed twice. Both businesses switch this on.",
+  "@featureInterWorkspaceOrdersDesc": {
+    "description": "what the feature switch interWorkspaceOrders does, on the features page"
+  },
+  "featureInterWorkspaceOrdersTitle": "Orders with linked businesses",
+  "@featureInterWorkspaceOrdersTitle": {
+    "description": "the name of the feature switch interWorkspaceOrders"
   },
   "featureInvoiceAddressWindow": "Envelope address window",
   "@featureInvoiceAddressWindow": {
@@ -43114,6 +43580,47 @@
   "@linkedInvoicesTitle": {
     "description": "Heading of the delivered invoices on the page of purchases"
   },
+  "linkedOrderRefusedAnswered": "This proposal was already answered.",
+  "@linkedOrderRefusedAnswered": {
+    "description": "why a proposal to a linked business, or the answer to one, was refused"
+  },
+  "linkedOrderRefusedCopy": "A copy of a business exchanges no orders with a live one.",
+  "@linkedOrderRefusedCopy": {
+    "description": "why a proposal to a linked business, or the answer to one, was refused"
+  },
+  "linkedOrderRefusedCurrency": "The two businesses do not use the same currency.",
+  "@linkedOrderRefusedCurrency": {
+    "description": "why a proposal to a linked business, or the answer to one, was refused"
+  },
+  "linkedOrderRefusedDocument": "The lines of this document cannot be handed over as they are.",
+  "@linkedOrderRefusedDocument": {
+    "description": "why a proposal to a linked business, or the answer to one, was refused"
+  },
+  "linkedOrderRefusedFeature": "Orders with linked businesses are not switched on at both businesses, with the orders they need.",
+  "@linkedOrderRefusedFeature": {
+    "description": "why a proposal to a linked business, or the answer to one, was refused"
+  },
+  "linkedOrderRefusedLinePrice": "Line {line} has no price in whole cents that gives its total. Change its price or quantity, then propose it again.",
+  "@linkedOrderRefusedLinePrice": {
+    "description": "why a proposal to a linked business, or the answer to one, was refused",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedOrderRefusedNoLink": "The two businesses are no longer linked both ways. Link them again, then send the proposal once more.",
+  "@linkedOrderRefusedNoLink": {
+    "description": "why a proposal to a linked business, or the answer to one, was refused"
+  },
+  "linkedOrderRefusedService": "This line is a service. It needs no item in your stock.",
+  "@linkedOrderRefusedService": {
+    "description": "why a line of a linked order is not added to the items"
+  },
+  "linkedOrderRefusedStale": "This was changed since you opened it. Open it again and look at the current version.",
+  "@linkedOrderRefusedStale": {
+    "description": "why a proposal to a linked business, or the answer to one, was refused"
+  },
   "linkedRentalsNoCharge": "no charge yet",
   "@linkedRentalsNoCharge": {
     "description": "Stands where the charge of a rental would be while there is none."
@@ -47687,6 +48194,79 @@
   "memberTimeWork": "What did you do?",
   "@memberTimeWork": {
     "description": "Time of members on projects: memberTimeWork."
+  },
+  "memberTimerAgain": "Begin with an empty timer",
+  "@memberTimerAgain": {
+    "description": "Drops the unreadable timer, after a question"
+  },
+  "memberTimerAgainWhy": "Times on this device that were not saved are then lost.",
+  "@memberTimerAgainWhy": {
+    "description": "Under the question before an unreadable timer is dropped"
+  },
+  "memberTimerClockBack": "The clock of this device was set back. Enter how long it took.",
+  "@memberTimerClockBack": {
+    "description": "Help of the length in the form when the device cannot know it"
+  },
+  "memberTimerContinue": "Continue",
+  "@memberTimerContinue": {
+    "description": "Starts the timer again with the project and the words of a time or an event"
+  },
+  "memberTimerDescribe": "Enter project and work",
+  "@memberTimerDescribe": {
+    "description": "Says what the running timer is for"
+  },
+  "memberTimerDiscardAsk": "Discard this time?",
+  "@memberTimerDiscardAsk": {
+    "description": "Question before a timed work is discarded"
+  },
+  "memberTimerDiscardWhy": "It was not saved and cannot be brought back.",
+  "@memberTimerDiscardWhy": {
+    "description": "Under the question before a timed work is discarded"
+  },
+  "memberTimerElsewhere": "The timer was changed in another window. This is how it stands now.",
+  "@memberTimerElsewhere": {
+    "description": "Another window of the app changed the timer meanwhile"
+  },
+  "memberTimerFinish": "Finish",
+  "@memberTimerFinish": {
+    "description": "Opens the form with a timed work, to correct and save it"
+  },
+  "memberTimerHere": "The timer runs on this device only. It goes on while the app is closed.",
+  "@memberTimerHere": {
+    "description": "Under the running timer: where it runs"
+  },
+  "memberTimerNotKept": "This device could not keep the timer. Nothing was changed. Free some space, then try again.",
+  "@memberTimerNotKept": {
+    "description": "The storage of the device refused a change of the timer"
+  },
+  "memberTimerRuns": "The timer runs: {time}",
+  "@memberTimerRuns": {
+    "description": "Said to a screen reader once in place of the running seconds",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "memberTimerSilent": "The storage of this device does not answer. The timer is not lost.",
+  "@memberTimerSilent": {
+    "description": "The timer could not be read from the device; Try again stands beside it"
+  },
+  "memberTimerTitle": "Timer",
+  "@memberTimerTitle": {
+    "description": "The part of the page Time with the timer that runs and the times not saved yet"
+  },
+  "memberTimerUnreadable": "The timer on this device cannot be read. A newer version of the app may have kept it.",
+  "@memberTimerUnreadable": {
+    "description": "What the device holds of the timer is damaged or of a later version"
+  },
+  "memberTimerUnsaved": "Not saved yet",
+  "@memberTimerUnsaved": {
+    "description": "State of a time that was timed and not saved"
+  },
+  "memberTimerWaits": "Saving needs the connection. Until then your times stay on this device.",
+  "@memberTimerWaits": {
+    "description": "Why Finish is not offered while the projects could not be read"
   },
   "memberUnmakeKiosk": "Revert kiosk to member",
   "@memberUnmakeKiosk": {
@@ -58715,6 +59295,10 @@
   "@purchaseOrderSendUnconfirmed": {
     "description": "#3307 purchase order e-mail"
   },
+  "purchaseOrderSentLinked": "Ordered through the link with this supplier",
+  "@purchaseOrderSentLinked": {
+    "description": "how a purchase order reached its supplier: by accepting what the linked business proposed"
+  },
   "purchaseOrderSentTo": "Sent to {recipient}",
   "@purchaseOrderSentTo": {
     "description": "#3307 purchase order e-mail",
@@ -59979,6 +60563,15 @@
         "type": "String"
       },
       "source": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteDecisionByLinkedBusiness": "Accepted by the linked business in its own DesKilo, on {date}.",
+  "@quoteDecisionByLinkedBusiness": {
+    "description": "the answer to a quote that the linked customer gave in its own business; date is the day of the answer",
+    "placeholders": {
+      "date": {
         "type": "String"
       }
     }
@@ -68285,6 +68878,10 @@
   "@searchWordsFunctionGoodsDelivery": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Goods deliveries\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionInterWorkspaceOrders": "linked business, partner order, supplier, customer, quote accepted, shared order",
+  "@searchWordsFunctionInterWorkspaceOrders": {
+    "description": "the words the search finds the function interWorkspaceOrders by"
+  },
   "searchWordsFunctionInvoiceCreditNotes": "refund, cancel an invoice",
   "@searchWordsFunctionInvoiceCreditNotes": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Credit notes for invoices\"; words a person would type, not a translation"
@@ -68389,7 +68986,7 @@
   "@searchWordsFunctionWorkspaceBranding": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Workspace colours\"; words a person would type, not a translation"
   },
-  "searchWordsMemberTime": "timesheet, hours worked, record hours, my hours",
+  "searchWordsMemberTime": "timesheet, hours worked, record hours, my hours, timer, stopwatch, start and stop",
   "@searchWordsMemberTime": {
     "description": "Time of members on projects: searchWordsMemberTime."
   },
@@ -94953,6 +95550,10 @@
   "@vatDeclarationBasisPayment": {
     "description": "#896 vat exigibility: vatDeclarationBasisPayment"
   },
+  "vatDeclarationBasisPaymentGoodsApart": "Basis: services when paid (VAT on payments received during the period), goods on delivery.",
+  "@vatDeclarationBasisPaymentGoodsApart": {
+    "description": "One sentence under a VAT declaration and in the VAT report of a French seller: which payments and deliveries the period holds."
+  },
   "vatDeclarationBasisServicePeriod": "Basis: service period (VAT in the month the service was performed; advance payments in the month received).",
   "@vatDeclarationBasisServicePeriod": {
     "description": "#2355 vat tax point: vatDeclarationBasisServicePeriod"
@@ -94986,9 +95587,17 @@
   "@vatExigibilityPayment": {
     "description": "#896 vat exigibility: vatExigibilityPayment"
   },
+  "vatExigibilityPaymentGoodsApart": "Services when paid, goods on delivery",
+  "@vatExigibilityPaymentGoodsApart": {
+    "description": "The choice on the legal identity page of a French seller: the VAT on services falls due when they are paid, the VAT on goods sold when they are delivered. Stands in the place of vatExigibilityPayment."
+  },
   "vatExigibilitySubtitle": "The legal default depends on your country: receipts in France, the month of the service in Germany and Spain, invoice or payment whichever comes first in Italy, the United Kingdom and Canada, the invoice in Switzerland. It decides what a period declares and is printed on every invoice.",
   "@vatExigibilitySubtitle": {
     "description": "#896 vat exigibility: vatExigibilitySubtitle"
+  },
+  "vatExigibilitySubtitleGoodsApart": "In France the VAT on services falls due when they are paid, or on the invoice if you opted for the debits. The VAT on goods you sell falls due on delivery, even while the invoice is unpaid. Your choice is about services; it applies to new invoices and is printed on them.",
+  "@vatExigibilitySubtitleGoodsApart": {
+    "description": "Help under that choice for a French seller. \"Debits\" is the French option for paying the tax with the invoice; it covers services only."
   },
   "vatExigibilityTitle": "VAT falls due",
   "@vatExigibilityTitle": {
@@ -95387,9 +95996,9 @@
       }
     }
   },
-  "vatTaxPointNoticeFr": "Services in France are taxed on receipts unless the business opted for the debits. This space never chose, so its declarations now follow receipts. If you opted for the debits, choose it under Legal identity & e-invoicing.",
+  "vatTaxPointNoticeFr": "In France the VAT on services falls due when they are paid, unless the business opted for the debits; the VAT on goods falls due when they are delivered. This space never chose, so its declarations follow payments for services and deliveries for goods. If you opted for the debits, choose it under Legal identity & e-invoicing.",
   "@vatTaxPointNoticeFr": {
-    "description": "#2355 vat tax point: vatTaxPointNoticeFr"
+    "description": "Notice on the VAT page of a French seller who never chose when the VAT falls due. \"Debits\" is the French option for paying the tax on services with the invoice."
   },
   "vatTaxPointServicePeriod": "When the service is performed (advance payments when received)",
   "@vatTaxPointServicePeriod": {

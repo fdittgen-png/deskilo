@@ -15,6 +15,8 @@ const _demoKeepsTheDefault = {
   'classFilterNamesFromApp':
       'the Demo wires classFilterNamesFromDemo in its place: its figures know a room by its name, not by an id',
   'tillOfflineStoreFromApp': "the offline store writes the device's secure storage; a Demo session leaves no secret behind",
+  'timeDraftStoreFromApp':
+      "the Demo wires timeDraftsOfVisitFromApp in its place: a visit's timer writes nothing on the device",
   'tillOfflineDeciderFromApp': 'the Demo keeps no offline store, so there is no unreadable offline data to decide on',
   'rosterOutboxOwnerFromApp':
       "the Demo's roster never loses an answer, so it keeps nothing on the device: no owner, no queue",

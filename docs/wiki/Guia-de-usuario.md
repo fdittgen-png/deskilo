@@ -3862,7 +3862,7 @@ Cuando un cliente, un proveedor o un profesor suyo es una empresa que también u
 - Un código mal escrito, usado, caducado o revocado se rechaza con las mismas palabras. Repetir la solicitud tras una respuesta perdida pregunta una sola vez; después de un rechazo, use un código nuevo.
 - Cualquiera de las partes termina el vínculo con **Terminar el vínculo**. Entonces dejan de estar disponibles sus datos, los mensajes desde la ficha y la lista de lo alquilado. Sus fichas y documentos se conservan.
 
-**Véase también:** [Clientes facturados](#clientes-facturados) · [Acceso por cuenta de un cliente facturado](#acceso-por-cuenta-de-un-cliente-facturado) · [Una factura de una empresa vinculada](#una-factura-de-una-empresa-vinculada)
+**Véase también:** [Clientes facturados](#clientes-facturados) · [Acceso por cuenta de un cliente facturado](#acceso-por-cuenta-de-un-cliente-facturado) · [Una factura de una empresa vinculada](#una-factura-de-una-empresa-vinculada) · [Pedidos con empresas vinculadas](#pedidos-con-empresas-vinculadas)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Enviar una factura directamente a una empresa vinculada
@@ -4189,6 +4189,58 @@ Su cliente pide con los números que usa él mismo. Usted quiere encontrar su ar
 - Quien puede ver los clientes facturados ve los códigos. Para añadirlos y cambiarlos hace falta también **Entrar y sacar mercancías del almacén**. Un código que ya no quiere no se borra: desactive **En uso**, y ya no encuentra nada.
 
 **Véase también:** [Presupuestos](#presupuestos) · [Pedidos de clientes](#pedidos-de-clientes) · [Entregar mercancías aparte de la factura](#entregar-mercancías-aparte-de-la-factura)
+
+<!-- anchor: user.money.orders.linked -->
+### Pedidos con empresas vinculadas
+
+**Público:** Administrador/a · Propietario
+
+Su cliente o su proveedor también usa DesKilo, y su presupuesto o su pedido debe llegar allí sin escribirse por segunda vez.
+
+Las dos empresas están vinculadas en ambos sentidos: una es el cliente, la otra el proveedor (vea [Trabajar con una empresa vinculada](#trabajar-con-una-empresa-vinculada)). Las dos han activado **Pedidos con empresas vinculadas** en [Funciones](https://fdittgen-png.github.io/deskilo/#/features). Para un presupuesto o un pedido de venta necesita el derecho **Emitir facturas y conciliar pagos**; para un pedido de compra, el derecho **Registrar facturas de proveedor**.
+
+<!-- image: user-money-orders-linked -->
+
+**Pasos**
+
+1. Envíe el presupuesto, confirme el pedido de venta o envíe el pedido de compra como siempre. Su página tiene entonces una tarjeta con el nombre de la empresa vinculada.
+2. Elija **Enviar a … en DesKilo**. Si el cliente o el proveedor está vinculado con varias empresas, hay un botón para cada una. La otra empresa lee las condiciones: el número, las líneas con sus cantidades y precios netos, y las fechas. No lee nada más del documento.
+3. La tarjeta dice cómo está el documento: desde cuándo espera y en qué versión, que se ha aceptado, que se ha devuelto y por qué, o que el vínculo ha terminado.
+4. Cuando el documento tenga una nueva versión, elija **Enviar la nueva versión**. Hasta entonces la otra empresa tiene la anterior.
+
+**Conviene saber**
+
+- **Cuando se acepta.** La otra empresa tiene entonces su propio pedido. De un presupuesto aceptado usted hace su pedido de venta con **Crear el pedido**, como siempre.
+- **Cuando se devuelve.** Cambie primero el presupuesto y envíe su nueva versión. Un pedido también puede volver a salir tal como está, con **Enviar de nuevo**.
+- **Importes netos.** Todos los importes son netos; su propio IVA figura en su propio documento. Una línea cuyo total no sale de un precio en céntimos enteros no se puede enviar: la aplicación nombra la línea y no se envía nada.
+- **Cuando termina el vínculo,** los documentos de las dos empresas quedan como están. Lo que aún esperaba ya no se puede aceptar.
+
+**Véase también:** [Enviado por empresas vinculadas](#enviado-por-empresas-vinculadas) · [Trabajar con una empresa vinculada](#trabajar-con-una-empresa-vinculada) · [Presupuestos](#presupuestos)
+
+<!-- anchor: user.money.orders.received -->
+### Enviado por empresas vinculadas
+
+**Público:** Administrador/a · Propietario
+
+Un proveedor vinculado le ha enviado un presupuesto o un pedido, o un cliente vinculado le ha hecho un pedido. Usted lo lee, contesta, y su propio pedido se crea a partir de él.
+
+<!-- image: user-money-orders-received -->
+
+**Pasos**
+
+1. Abra [Pedidos de compra](https://fdittgen-png.github.io/deskilo/#/money/purchase-orders) para lo que ha enviado un proveedor, o [Pedidos de clientes](https://fdittgen-png.github.io/deskilo/#/money/orders) para lo que ha enviado un cliente. Está encima de la lista, en **Enviado por empresas vinculadas**, con su total neto. Si pertenece a varias empresas, **Le espera** en Yo lo cuenta entre lo que hay por decidir en esta.
+2. Púlselo para leer las líneas, el total neto y las fechas. Si se ha enviado más de una vez, **Versiones** dice qué cambió cada versión.
+3. Elija **Aceptar**. Se crea su propio documento: de un presupuesto, su pedido de compra, que ya figura como **Enviado**; de un pedido de venta, el borrador de un pedido de compra; de un pedido de compra, el borrador de un pedido de venta.
+4. O elija **Pedir un cambio** en un presupuesto, **Devolver** en un pedido, y escriba el motivo en **Qué debe cambiar**. La otra empresa lo lee y puede enviar una nueva versión.
+
+**Conviene saber**
+
+- **Quién puede contestar.** Quien puede escribir el pedido: con el derecho **Registrar facturas de proveedor**, a lo que envían los proveedores; con **Emitir facturas y conciliar pagos**, a lo que envían los clientes. Los demás no lo ven.
+- **Añadir a mis artículos.** Una línea de un proveedor que todavía no es uno de sus artículos lo es con **Añadir a mis artículos**. El artículo no está a la venta: dele un precio de venta y active **Se puede vender** cuando quiera venderlo. Si el proveedor indica un código de artículo, el próximo pedido encuentra el artículo por sí solo. El botón está mientras **Existencias: artículos, ubicaciones, entregas, movimientos** esté activado, para quien también puede gestionar los servicios y las existencias, y no en la línea de un servicio.
+- **Una nueva versión mientras lee.** La página la muestra y lo dice. Nada queda contestado hasta que conteste a esa versión.
+- **En la demo,** con la mirada de **Propietario**, un presupuesto de Kessler Conseil enviado dos veces espera en los pedidos de compra del Atelier du Marché.
+
+**Véase también:** [Pedidos con empresas vinculadas](#pedidos-con-empresas-vinculadas) · [Registrar una entrega](#registrar-una-entrega) · [Una factura de una empresa vinculada](#una-factura-de-una-empresa-vinculada)
 
 <!-- anchor: user.money.lines.service -->
 ### Elegir una línea entre sus servicios
@@ -8266,7 +8318,34 @@ El IVA de cada factura se devenga el día que fija la ley de su país: con el co
 - Qué opción le corresponde es una cuestión fiscal para su gestor.
 - Una factura conserva la regla que imprimió: emitida según cobros, espera al pago; con la opción por el devengo a la emisión, es exigible al emitirse, elija lo que elija después el espacio.
 
-**Véase también:** [Preparar la declaración del IVA](#preparar-la-declaración-del-iva)
+**Véase también:** [Preparar la declaración del IVA](#preparar-la-declaración-del-iva) · [Bienes y servicios en Francia](#bienes-y-servicios-en-francia)
+
+<!-- anchor: user.money.vat.due-goods -->
+### Bienes y servicios en Francia
+
+**Público:** Propietario
+
+Usted vende bienes y servicios en Francia y quiere saber en qué mes se devenga el IVA de cada uno. Siguen dos días distintos, también cuando una factura contiene ambos:
+
+- Bienes: con su entrega, aunque la factura no esté pagada.
+- Servicios: con su cobro. El pago de una parte de la factura cuenta para los servicios según su proporción en ella.
+- Un anticipo: con su cobro, también para bienes.
+
+**Pasos**
+
+1. Abra [Identidad legal y facturación electrónica](https://fdittgen-png.github.io/deskilo/#/legal-identity). En **Devengo del IVA**, conserve **Servicios con el cobro, bienes con la entrega**. Si usted optó por los débitos, elija **Con la factura (criterio general)**: bienes y servicios tienen entonces un solo día, el de la factura.
+2. Facture los bienes y los servicios como prefiera, por separado o juntos.
+3. Abra [Declaración de IVA](https://fdittgen-png.github.io/deskilo/#/vat-declarations) y prepare la del mes: contiene los bienes entregados en él y el dinero cobrado por servicios.
+
+Por ejemplo, una factura de diciembre contiene 600,00 € de bienes y 600,00 € de servicios, con el IVA del 20 % incluido, y la mitad se paga en enero. El IVA devengado es de 100,00 € en diciembre, por los bienes, y de 50,00 € en enero, por la mitad de los servicios. Los últimos 50,00 € siguen con el resto del dinero.
+
+**Conviene saber**
+
+- La factura lo dice en francés. Solo con servicios: «TVA acquittée sur les encaissements.» Con bienes y servicios: «TVA sur les prestations de services acquittée sur les encaissements.» Solo con bienes, no dice nada del día.
+- Una factura emitida antes de esta regla conserva la que imprimió. Una nota de crédito sigue a la factura que abona.
+- La regla sigue los textos oficiales franceses (CGI, art. 269, 2). Ningún profesional la ha confirmado todavía: pida a su gestor que la confirme para su empresa.
+
+**Véase también:** [Cuándo se devenga el IVA](#cuándo-se-devenga-el-iva) · [Preparar la declaración del IVA](#preparar-la-declaración-del-iva)
 
 <!-- anchor: user.money.vat.account -->
 ### Cuenta de IVA
@@ -9036,19 +9115,26 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 
 **Público:** Miembro · Administrador/a · Propietario
 
-Ha trabajado en un proyecto y sus horas deben contar para él. Las registra usted mismo y ve si se aceptaron. La página no le muestra ninguna tarifa ni ningún cliente.
+Ha trabajado en un proyecto y sus horas deben contar para él. Las mide con el cronómetro o las introduce usted mismo, y ve si se aceptaron. La página no le muestra ninguna tarifa ni ningún cliente.
 
-<p><img src="images/user-invoicing-project-time.es.b2f8d7b70.jpg" width="280"></p>
+<p><img src="images/user-invoicing-project-time.es.b13c41ead.jpg" width="280"></p>
 
 **Pasos**
 
-1. Abra [Tiempo](https://fdittgen-png.github.io/deskilo/#/time) en el menú y toque **Registrar tiempo**.
-2. Elija el **Proyecto**. Si solo está en un equipo, ya está elegido.
-3. Indique el **Día** y la **Duración**, por ejemplo «2 h» o «1:30». **Hora de inicio (opcional)** guarda la hora a la que empezó.
-4. Diga en **¿Qué ha hecho?** cuál fue el trabajo y toque **Guardar**.
+1. Abra [Tiempo](https://fdittgen-png.github.io/deskilo/#/time) en el menú y toque **Empezar**.
+2. Toque **Detener** cuando termine. Su tiempo dice ahora **Aún sin guardar**.
+3. Toque **Completar** en ese tiempo. Compruebe el **Proyecto**, el **Día** y la **Duración**, y diga en **¿Qué ha hecho?** cuál fue el trabajo.
+4. Toque **Guardar**.
+
+Sin cronómetro, toque **Registrar tiempo** junto a **Mi tiempo** y rellene el mismo formulario. Indique la **Duración**, por ejemplo «2 h» o «1:30»; **Hora de inicio (opcional)** guarda la hora a la que empezó. Si solo está en el equipo de un proyecto, ya está elegido.
 
 **Conviene saber**
 
+- **Mientras el cronómetro está en marcha.** Toque **Indicar proyecto y trabajo** para decir qué mide, o hágalo después con **Completar**.
+- **El mismo trabajo otra vez.** **Continuar** en un tiempo, o en un evento de **Mis tareas**, empieza un cronómetro nuevo para ese trabajo. El que está en marcha termina en ese momento y espera como **Aún sin guardar**.
+- **Solo en este dispositivo.** El cronómetro se queda en el dispositivo en el que lo empezó y sigue con la aplicación cerrada. **Empezar** y **Detener** no necesitan conexión; **Guardar**, sí.
+- **Descartar** elimina para siempre un tiempo que no ha guardado.
+- **Antes de guardar.** Nadie más ve ese tiempo, y no cuenta.
 - **Quién puede registrar.** **Tiempo** está en el menú mientras **Tiempo de los miembros** esté activado en [Funciones](https://fdittgen-png.github.io/deskilo/#/features), para quien tiene el derecho **Anotar el propio tiempo en proyectos**. El formulario ofrece los proyectos abiertos cuyo equipo le nombra. Si dice que falta su tarifa, pregunte a quien lleva el proyecto.
 - **Lo que el formulario rechaza.** Un día que aún no ha llegado, un día fuera de las fechas del proyecto y más de 24 horas en una entrada. Lo dice en el campo, antes de enviar nada.
 - **Hasta que se acepta.** En **Mi tiempo** dice **A la espera de una decisión**; **Retirar** se lo devuelve. Un tiempo rechazado, o que nadie responde en siete días, también vuelve a usted: dice **Aún no cuenta: corríjalo o quítelo**, con el motivo si se dio alguno. Toque **Corregir y volver a enviar** o **Quitar**: hasta entonces no cuenta.
