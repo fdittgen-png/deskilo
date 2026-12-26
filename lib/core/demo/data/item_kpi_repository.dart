@@ -202,7 +202,7 @@ class DemoItemKpiRepository implements ItemKpiRepository {
   }
 
   /// The millionths a quantity counts in.
-  static const _micro = 1000000;
+  static final double _micro = ExactQuantity.parse('1').micro.toDouble();
 
   static ExactQuantity _quantity(num units) => ExactQuantity.fromMicro(BigInt.from((units * _micro).round()));
 
