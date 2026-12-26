@@ -102,6 +102,7 @@ signed-out on  /money/cash -> /auth
 signed-out on  /money/catalogue -> /auth
 signed-out on  /money/customer-groups -> /auth
 signed-out on  /money/customers -> /auth
+signed-out on  /money/delivery-charges -> /auth
 signed-out on  /money/engagements -> /auth
 signed-out on  /money/engagements/:id -> /auth
 signed-out on  /money/expense-categories -> /auth
@@ -350,6 +351,7 @@ signed-out off /money/cash -> /auth
 signed-out off /money/catalogue -> /auth
 signed-out off /money/customer-groups -> /auth
 signed-out off /money/customers -> /auth
+signed-out off /money/delivery-charges -> /auth
 signed-out off /money/engagements -> /auth
 signed-out off /money/engagements/:id -> /auth
 signed-out off /money/expense-categories -> /auth
@@ -598,6 +600,7 @@ no-space on  /money/cash -> /me
 no-space on  /money/catalogue -> /me
 no-space on  /money/customer-groups -> /me
 no-space on  /money/customers -> /me
+no-space on  /money/delivery-charges -> /me
 no-space on  /money/engagements -> /me
 no-space on  /money/engagements/:id -> /me
 no-space on  /money/expense-categories -> /me
@@ -846,6 +849,7 @@ no-space off /money/cash -> /me
 no-space off /money/catalogue -> /me
 no-space off /money/customer-groups -> /me
 no-space off /money/customers -> /me
+no-space off /money/delivery-charges -> /me
 no-space off /money/engagements -> /me
 no-space off /money/engagements/:id -> /me
 no-space off /money/expense-categories -> /me
@@ -1094,6 +1098,7 @@ member on  /money/cash -> /reserve
 member on  /money/catalogue -> /reserve
 member on  /money/customer-groups -> /reserve
 member on  /money/customers -> /reserve
+member on  /money/delivery-charges -> /reserve
 member on  /money/engagements -> /reserve
 member on  /money/engagements/:id -> /reserve
 member on  /money/expense-categories -> /reserve
@@ -1342,6 +1347,7 @@ member off /money/cash -> /messages
 member off /money/catalogue -> /messages
 member off /money/customer-groups -> /messages
 member off /money/customers -> /messages
+member off /money/delivery-charges -> /messages
 member off /money/engagements -> /messages
 member off /money/engagements/:id -> /messages
 member off /money/expense-categories -> /messages
@@ -1590,6 +1596,7 @@ admin on  /money/cash -> (open)
 admin on  /money/catalogue -> /calendar
 admin on  /money/customer-groups -> /money
 admin on  /money/customers -> /money
+admin on  /money/delivery-charges -> /money
 admin on  /money/engagements -> /money
 admin on  /money/engagements/:id -> /money
 admin on  /money/expense-categories -> /calendar
@@ -1839,6 +1846,7 @@ admin off /money/cash -> /messages
 admin off /money/catalogue -> /messages
 admin off /money/customer-groups -> /messages
 admin off /money/customers -> /messages
+admin off /money/delivery-charges -> /messages
 admin off /money/engagements -> /messages
 admin off /money/engagements/:id -> /messages
 admin off /money/expense-categories -> /messages
@@ -2087,6 +2095,7 @@ owner on  /money/cash -> (open)
 owner on  /money/catalogue -> /money
 owner on  /money/customer-groups -> /money
 owner on  /money/customers -> /money
+owner on  /money/delivery-charges -> /money
 owner on  /money/engagements -> /money
 owner on  /money/engagements/:id -> /money
 owner on  /money/expense-categories -> (open)
@@ -2336,6 +2345,7 @@ owner off /money/cash -> /messages
 owner off /money/catalogue -> /messages
 owner off /money/customer-groups -> /messages
 owner off /money/customers -> /messages
+owner off /money/delivery-charges -> /messages
 owner off /money/engagements -> /messages
 owner off /money/engagements/:id -> /messages
 owner off /money/expense-categories -> /messages

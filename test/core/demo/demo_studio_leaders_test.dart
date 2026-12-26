@@ -8,6 +8,7 @@ import 'package:deskilo/core/demo/demo_clock.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
+import 'package:deskilo/core/demo/seed/demo_studio_activities.dart' show demoStudioTutorId;
 import 'package:deskilo/core/demo/seed/demo_studio_history_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_studio_leaders.dart';
 import 'package:deskilo/core/navigation/routes.dart';
@@ -72,7 +73,7 @@ void main() {
 
   test('it brings no amount with it: no engagement of Ada, none more of Emil, and no class of theirs to pay', () {
     final engaged = demoPractitionerEngagements[_ws]!;
-    expect({for (final e in engaged) e.practitionerId}, {'demo-studio-dalia', 'demo-studio-emil'});
+    expect({for (final e in engaged) e.practitionerId}, {'demo-studio-dalia', 'demo-studio-emil', demoStudioTutorId});
     expect(engaged.where((e) => e.practitionerId == 'demo-studio-emil'), hasLength(1));
     final held = demoEngagementSessions(demoDateOf(demoSeedNow))[_ws]!;
     expect(held.map((s) => s.id), isNot(contains(demoStudioLedClassId(demoDateOf(demoSeedNow)))));
@@ -97,7 +98,7 @@ void main() {
     final day = tz.TZDateTime.from(starts, workspaceLocationOf(demoStudioZone)).toIso8601String().substring(0, 10);
     final demo = await pumpDemoStudio(tester, outer, location: '${Routes.sessionRoster}?day=$day');
 
-    const named = 'Dalia Okafor, teacher\nEmil Brandt, teacher\nAda Lindqvist, organiser';
+    const named = 'Teacher: Dalia Okafor\nTeacher: Emil Brandt\nAda Lindqvist, organiser';
     final tile = find.byKey(ValueKey('roster-session-${demoStudioLedClassId(demoDateOf(demoSeedNow))}'));
     expect(tile, findsOneWidget);
     expect(find.descendant(of: tile, matching: find.textContaining(named)), findsOneWidget);

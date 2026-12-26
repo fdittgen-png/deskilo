@@ -112,7 +112,7 @@ class InMemoryClientBooking implements ClientBookingPort {
     final s = _of(sessionId);
     final payments = _roster.payments;
     final price = _any ? payments?.priceOf(sessionId) ?? 0 : 0;
-    final left = payments?.leftOf(memberId) ?? 0;
+    final left = payments?.leftOf(memberId, sessionId: sessionId) ?? 0;
     return ClientPlace(
       startsAt: s.startsAt,
       checkInOpensAt: _roster.opensAt(s),

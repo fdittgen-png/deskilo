@@ -94,6 +94,11 @@ final _neverShown = RegExp(
 /// new literal in one of these files fails the lint until somebody
 /// writes down why it belongs to the same class.
 const Map<String, ({int allowed, String reason})> classifiedLiterals = {
+  // the names of the Demo's two kinds of delivery charge: data a business types itself, like the names of its services
+  'lib/features/money/data/in_memory_charge_code_repository.dart': (
+    allowed: 2,
+    reason: 'names a business gives its charges, seeded for the Demo and the tests',
+  ),
   // #3462 -- the archive add-ons' README lines: a verbatim English document
   // that cites the statute it rests on (ETA s.286, ITA s.230, § 146 AO); the
   // file is written for the tax authority's reader, not the interface's.

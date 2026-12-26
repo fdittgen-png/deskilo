@@ -21,6 +21,7 @@ import '../../app/session_wiring.dart'
         serviceActivityRoomsFromApp,
         serviceDepositsFromApp,
         serviceRoomKindsFromApp,
+        sessionActivityStartFromApp,
         sessionRoomPlacesFromApp;
 import '../../app/space_rental/place_rate_card.dart' show openPlaceRateCardFromApp;
 import '../../app/space_rental/rentable_places.dart' show rentOutPlacesFromApp;
@@ -53,6 +54,7 @@ final List<Override> demoAppSeams = [
   classFilterNamesFromDemo, // the names a filter on the figures of the classes chooses from
   serviceRoomKindsFromApp, // the kinds of rooms a service chooses from
   serviceActivityBusinessFromApp, // the kinds, the words and the booking rules an activity chooses from
+  sessionActivityStartFromApp, // the kinds of activity ticked with the kind of business
   serviceActivityRoomsFromApp, // the rooms an activity names
   serviceActivityPeopleFromApp, // the people an activity names
   sessionRoomPlacesFromApp, // #4690 the places a class room may be

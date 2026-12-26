@@ -28,6 +28,7 @@ const Map<String, String> _masterDataEditors = {
   '/money/suppliers': '#3070 the suppliers',
   '/money/customers': '#4164 the billing customers',
   '/money/customer-groups': 'the groups the billing customers are sorted into',
+  '/money/delivery-charges': 'the freight, packing and handling a quote or an order can carry',
   '/money/bank-accounts': '#4496 the bank accounts statements are imported into',
   '/money/expense-categories': '#4512 the categories an expense or a receipt is filed under',
   '/money/payment-term-profiles': '#4522 when invoices and bills fall due',

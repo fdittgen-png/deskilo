@@ -5,6 +5,8 @@
 // is written to build/sheets/line_one_row/ for a person to look at.
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/line_price.dart';
+import 'package:deskilo/features/money/presentation/standalone/line_pricing.dart' show LinePriceProblem;
+import 'package:deskilo/features/money/presentation/standalone/standalone_line_editor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter_test/flutter_test.dart';
@@ -235,6 +237,35 @@ void main() {
       expect(tester.getSize(lineAt(1, 'total')).height, tester.getSize(lineAt(0, 'total')).height);
       expect(tester.takeException(), isNull);
     }
+  });
+
+  testWidgets('a line with a note keeps its row, the note under it, and one with a word of its own is marked', (tester) async {
+    await openFourLineQuote(
+      tester,
+      _laptop,
+      shell: true,
+      lines: [
+        _line(1).withService('s-1'),
+        _line(2).withPolicies(const SalesPolicies({'delivery_charges': false})),
+        _line(3),
+        _line(4),
+      ],
+    );
+    final noted = tester.widget<StandaloneLineEditor>(find.byType(StandaloneLineEditor).first);
+    noted.form.priceProblem = LinePriceProblem.unread;
+    noted.onChanged();
+    await settleLines(tester);
+    await _picture(tester, 'quote-1280-en-note');
+    for (var i = 0; i < 4; i++) {
+      _expectOneRow(tester, 'quote', i);
+    }
+    final note = tester.getRect(lineAt(0, 'price-problem'));
+    expect(note.top, greaterThanOrEqualTo(tester.getRect(lineAt(0, 'description')).bottom));
+    expect(note.right, lessThanOrEqualTo(tester.getRect(lineAt(0, 'more')).right));
+    expect(note.bottom, lessThanOrEqualTo(tester.getRect(lineAt(1, 'description')).top));
+    expect(tester.widget<Badge>(lineAt(1, 'more-mark')).isLabelVisible, isTrue);
+    expect(tester.widget<IconButton>(lineAt(1, 'more')).tooltip, contains('Delivery charges'));
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('a day of its own stands under the text on a laptop and in the row on a desk, the controls in the row on both', (tester) async {

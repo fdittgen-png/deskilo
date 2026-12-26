@@ -23,6 +23,7 @@ import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import '../../time/calendar_days.dart';
 import '../demo_names.dart';
 import '../demo_space_ids.dart';
+import '../seed/demo_studio_activities.dart' show demoStudioYogaCategory, demoStudioYogaCategoryId;
 import '../seed/demo_studio_course.dart' show demoStudioCoursePriceMinor, demoStudioCourseServiceId;
 import 'demo_bank_domain.dart' show BankEntryToPost;
 import 'demo_feature_gate.dart';
@@ -118,6 +119,8 @@ const demoBrightonClasses = [
     name: 'Advanced inversions',
     priceCents: 2500,
     active: true,
+    category: demoStudioYogaCategory,
+    categoryId: demoStudioYogaCategoryId,
     durationMinutes: 60,
     session: ServiceSessionFacts(
       offeredAs: ServiceOffer.klass,
@@ -132,6 +135,8 @@ const demoBrightonClasses = [
     name: 'Yoga Flow',
     priceCents: 1200,
     active: true,
+    category: demoStudioYogaCategory,
+    categoryId: demoStudioYogaCategoryId,
     durationMinutes: 60,
     session: ServiceSessionFacts(
       offeredAs: ServiceOffer.klass,
@@ -146,6 +151,8 @@ const demoBrightonClasses = [
     name: 'Pilates Mat',
     priceCents: 1400,
     active: true,
+    category: demoStudioYogaCategory,
+    categoryId: demoStudioYogaCategoryId,
     durationMinutes: 45,
     session: ServiceSessionFacts(
       offeredAs: ServiceOffer.klass,

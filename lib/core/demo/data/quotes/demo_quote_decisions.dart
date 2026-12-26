@@ -62,7 +62,8 @@ class DemoQuoteDecisions {
   Map<String, Object?> handoverOf(String workspaceId, String quoteId) {
     final q = _b.of(workspaceId).byId(quoteId);
     final revision = q?.revisions.where((r) => r.revision == q.decision?.revision).firstOrNull;
-    return revision?.header.handover.toWire() ?? const {};
+    if (revision == null) return const {};
+    return {...revision.header.handover.toWire(), DocumentCharge.declinedKey: ?revision.header.chargesDeclined};
   }
 
   /// #4623 SO3 -- the order of [quoteId] was invoiced: the quote is converted, its one initial invoice that one.

@@ -48,18 +48,19 @@ class OrderLineFields extends ConsumerWidget {
         onChanged: onChanged,
       ),
       // only goods are delivered
-      if (MoneyViewData.gates(ref).goodsDeliveryOn)
-        LinePartialDeliveryField(
-          key: ValueKey('order-line-$index-partial-delivery-field'),
+      for (final policy in MoneyViewData.gates(ref).salesPolicies)
+        LinePolicyField(
+          key: ValueKey('order-line-$index-${policy.slug}-field'),
+          policy: policy,
           index: index,
           workspaceId: workspaceId,
           subjectId: order.subjectId,
-          order: order.header.policies.partialDelivery,
-          own: line.policies.partialDelivery,
+          order: order.header.policies.said(policy),
+          own: line.policies.said(policy),
           onChanged: locked
               ? null
               : (allowed) {
-                  line.policies = line.policies.withPartialDelivery(allowed: allowed);
+                  line.policies = line.policies.withPolicy(policy, allowed: allowed);
                   onChanged();
                 },
         ),

@@ -45,7 +45,7 @@ class WithNewBillingCustomer extends ConsumerWidget {
         capacity: MoneyViewData.mayIssueInvoices(ref),
         vatLookup: gates.customerLookupOn,
         paymentMethod: gates.salesOrdersOn,
-        partialDelivery: gates.salesOrdersOn && gates.goodsDeliveryOn,
+        policies: gates.salesPolicies,
         groups: groups,
       ),
       heard: (onStale: (_) {}, onSaved: (_) {}, onLinked: (record) => linked = record),

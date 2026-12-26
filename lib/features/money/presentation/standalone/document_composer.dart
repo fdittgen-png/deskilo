@@ -15,11 +15,12 @@ import '../../../../core/ui/kit/field_pair.dart';
 import '../../domain/invoice_goods.dart';
 import '../../domain/invoice_services.dart';
 import '../../domain/line_unit.dart';
-import '../../domain/standalone_invoice.dart';
 import '../../providers/credit_providers.dart' show businessNoVatProvider;
 import '../../providers/line_unit_offer.dart';
 import '../../providers/standalone_invoice_providers.dart' show invoiceGoodsItemsProvider, invoiceServicesProvider;
 import '../screens/money_view_data.dart';
+import 'commercial_document_draft.dart';
+import 'document_charges_block.dart';
 import 'document_composer_words.dart';
 import 'document_customer_field.dart';
 import 'document_lines_room.dart';
@@ -34,99 +35,9 @@ import 'rental_line_card.dart';
 import 'standalone_line_editor.dart';
 import 'standalone_line_form.dart';
 
+export 'commercial_document_draft.dart';
+export 'document_charges_block.dart' show RefusalOfCharges;
 export 'document_composer_words.dart';
-
-/// What a commercial document holds while it is composed. The dates are what the person set: null until they do, so a screen
-/// proposes its own default (the business's day, the payment term, the validity) and shows it.
-class CommercialDocumentDraft {
-  final reference = TextEditingController();
-  final order = TextEditingController();
-  final notes = TextEditingController();
-  final List<StandaloneLineForm> lines = [StandaloneLineForm()];
-
-  /// The customer the document is made out to.
-  String? subject;
-
-  /// The first date (the service date of an invoice, the issue date of a quote) and the last (the due date, the validity), as set.
-  DateTime? startDate;
-  DateTime? endDate;
-
-  /// #4712 -- the payment-term profile the document names; null: the customer's.
-  String? termsProfileId;
-
-  /// #4996 -- the step of the line numbers of a quotation or an order (`numbered_lines.dart`); null: the lines carry none.
-  int? numberStep;
-
-  /// #4996 -- the lines the last insert or move renumbered to make room: each one's number before and after.
-  List<({String from, String to})> renumbered = const [];
-
-  /// Whether the lines showed days of their own: once they did they go on, so that no field leaves a day half typed.
-  bool _daysShown = false;
-
-  /// Whether each line shows its own day beside [ofDocument], the day of the whole document: none is set there, and a
-  /// line has one.
-  bool showsDays(DateTime? ofDocument) =>
-      _daysShown = ofDocument == null && (_daysShown || lines.any((line) => line.requestedOn != null));
-
-  /// How many rentals the last change of the customer took off the document (`rental_line_card.dart`).
-  int rentalsTakenOff = 0;
-
-  /// The first date as shown: the one set, else [today].
-  DateTime startOn(DateTime today) => startDate ?? today;
-
-  /// The last date as shown: the one set, else the one [proposed] for the first date shown (the payment term, the validity).
-  DateTime endOn(DateTime today, DateTime Function(DateTime start) proposed) => endDate ?? proposed(startOn(today));
-
-  /// What was typed in the reference, the order and the notes, trimmed.
-  String get referenceText => reference.text.trim();
-  String get orderText => order.text.trim();
-  String get notesText => notes.text.trim();
-
-  /// Gives the lines the identities the server kept for them, so the next save keeps them.
-  void takeLineIds(List<StandaloneLine> saved) {
-    // #4996 -- numbered lines come back in the order of their numbers: matched by number, not by position
-    if (numberStep != null && takeLineIdsByNumber(lines, saved)) return;
-    attachLineIds(lines, saved);
-  }
-
-  /// Replaces the lines with [from] (one empty line when there are none).
-  void replaceLines(List<StandaloneLine> from) {
-    for (final l in lines) {
-      l.dispose();
-    }
-    _daysShown = false;
-    lines
-      ..clear()
-      ..addAll([for (final line in from) StandaloneLineForm(from: line), if (from.isEmpty) StandaloneLineForm()]);
-  }
-
-  /// Takes line [index] out; a document always keeps one line to write in.
-  void removeLine(int index) {
-    lines.removeAt(index).dispose();
-    if (lines.isEmpty) lines.add(StandaloneLineForm());
-  }
-
-  /// Gives every line [day], the document's own day wanted, as the server stores them while it is set; null changes
-  /// none, so a day cleared later leaves each line the one it had.
-  void giveLinesDay(DateTime? day) {
-    if (day == null) return;
-    for (final line in lines) {
-      line.requestedOn = day;
-    }
-  }
-
-  /// The lines as the composer sends them.
-  List<StandaloneLine> toLines(BuildContext context) => [for (final l in lines) l.toLine(context)];
-
-  void dispose() {
-    reference.dispose();
-    order.dispose();
-    notes.dispose();
-    for (final l in lines) {
-      l.dispose();
-    }
-  }
-}
 
 /// The fields and the lines of a commercial document: the customer, two dates, the buyer's reference and order, the notes where the
 /// document has them, and the line editors.
@@ -152,6 +63,7 @@ class DocumentComposer extends ConsumerWidget {
     this.priceFacts,
     this.dateField,
     this.linesLead,
+    this.charges,
   });
 
   final String workspaceId;
@@ -201,6 +113,10 @@ class DocumentComposer extends ConsumerWidget {
   /// none.
   final Widget? dateField;
 
+  /// The delivery charges of the document, with what it says itself of them (null: its customer's word holds); null
+  /// where the document has none (an invoice).
+  final ({bool? own})? charges;
+
   /// Shown above the lines, for what a screen offers to put on them (an invoice's open rentals); null: nothing.
   final Widget? linesLead;
 
@@ -226,6 +142,8 @@ class DocumentComposer extends ConsumerWidget {
       onChanged: (id) {
         draft
           ..takeRentalsOff(id)
+          // another customer, another word on the charges
+          ..charges.refusedBy = null
           ..subject = id;
         onChanged();
       },
@@ -251,6 +169,8 @@ class DocumentComposer extends ConsumerWidget {
     final makesServices = featureOn(keys, 'services', byDefault: true) && MoneyViewData.mayManageServices(ref);
     final namesPieces = pieces && featureOn(keys, 'stockTags', byDefault: false);
     final units = ref.watch(lineUnitOfferProvider((workspaceId: workspaceId, itemId: null, supplierId: null, use: LineUnitUse.sell, builtIn: const <LineUnit>[]))).units;
+    // while the function is off only a charge somebody typed is shown and sent, until it is removed
+    draft.charges.on = featureOn(keys, 'deliveryCharges', byDefault: false);
     final dated = lineDay != null && draft.showsDays(lineDay?.ofDocument);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -325,6 +245,16 @@ class DocumentComposer extends ConsumerWidget {
           label: Text(l.standaloneInvoiceAddLine),
         ),
         if (draft.numberStep != null) NumberedLinesFooter(key: ValueKey('$p-line-numbers'), keyPrefix: p, draft: draft, enabled: !locked, onChanged: onChanged),
+        if (charges case final said? when draft.charges.hasBlock)
+          DocumentChargesBlock(
+            key: ValueKey('$p-charges-block'),
+            workspaceId: workspaceId,
+            keyPrefix: p,
+            draft: draft,
+            own: said.own,
+            locked: locked,
+            onChanged: onChanged,
+          ),
       ],
     );
   }

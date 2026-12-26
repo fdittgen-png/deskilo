@@ -51,7 +51,7 @@ export 'quote_conversion.dart';
 // whether an order may be delivered in parts: what each level says, and the business's own setting
 export 'sales_policy.dart';
 export 'sales_policy_setting.dart';
-export 'standalone_invoice.dart' show DocumentTerms, StandaloneLine;
+export 'standalone_invoice.dart' show DocumentCharge, DocumentTerms, StandaloneLine;
 
 /// How many calendar days after its order day an order may be wanted: the server refuses a later day (1115,
 /// `requested_on`).

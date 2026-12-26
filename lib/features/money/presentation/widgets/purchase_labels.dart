@@ -85,8 +85,12 @@ String purchaseOrderHeading(AppLocalizations l10n, AppFormat format, PurchaseOrd
 
 /// [quantity] with the word of its [unit] in its number ("2 pieces", "6 kg"); a line stored without a unit shows the
 /// number alone.
-String purchaseQuantityInUnit(AppLocalizations l10n, AppFormat format, ExactQuantity quantity, String unit) {
-  final shown = format.quantity(quantity);
+String purchaseQuantityInUnit(AppLocalizations l10n, AppFormat format, ExactQuantity quantity, String unit) =>
+    quantityWithUnit(l10n, quantity, unit, shown: format.quantity(quantity));
+
+/// [quantity], already written as [shown] in the reader's or the document's format, with the word of its [unit] in its
+/// number; [shown] alone where the unit is not said.
+String quantityWithUnit(AppLocalizations l10n, ExactQuantity quantity, String unit, {required String shown}) {
   if (unit.isEmpty) return shown;
   return composerUnitQuantity(l10n, unit, quantity.micro / _oneInMicro) ??
       l10n.purchaseOrderQuantityInUnit(shown, lineUnitName(l10n, code: unit));

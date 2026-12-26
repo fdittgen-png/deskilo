@@ -20,7 +20,7 @@ import '../../providers/customer_order_providers.dart';
 
 /// The schema from which a server keeps the project of a purchase order: the number of the migration that brought it.
 @visibleForTesting
-const int purchaseOrderProjectSince = 1401;
+const int purchaseOrderProjectSince = 1402;
 
 /// Whether the person may read the project book, as the server asks: the book is on, and they may issue invoices.
 bool mayReadOrderProjects(WidgetRef ref) => ref.watch(mayReadOrderProjectsProvider);

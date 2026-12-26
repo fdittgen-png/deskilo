@@ -3,8 +3,9 @@
 // #4623 (SO1b) -- the sales orders, one store per Demo space, built when first
 // read and kept for the session. Atelier du Marché (the reference space) took a
 // telephone order from Atelier Lumi on Monday, confirmed as ORD-2026-0001, and
-// holds the draft of another for Hanna Weiss; Kessler Conseil took the order of
-// its project; every other space starts with none. The orders are synthetic and belong to the Demo alone.
+// holds two drafts, one with the freight its goods bear and one for Hanna
+// Weiss; Kessler Conseil took the order of its project; every other space starts with none. The orders are synthetic and
+// belong to the Demo alone.
 // #4623 SO2 -- each space's orders and quotes know each other: an order is made
 // from an accepted quote, and the quote names its order. Atelier Lumi's quote
 // for twenty aprons, accepted last week, became the order confirmed that day.
@@ -12,7 +13,9 @@
 // order's six mugs leave the store on the Thursday of its week, two are left
 // to deliver (seedDemoOrderDelivery).
 // Atelier Lumi ordered more coffee today than the store has and expects: that order says what it still needs.
+import '../../features/money/providers/charge_code_providers.dart' show InMemoryChargeCodes;
 import '../time/calendar_days.dart';
+import 'data/demo_document_charges.dart' show demoChargeLine;
 import 'data/demo_document_handover.dart' show DemoDocumentHandover;
 import 'data/demo_money.dart';
 import 'data/demo_orders_domain.dart' show HandoverAddress, SalesPolicyScope;
@@ -132,6 +135,7 @@ Future<void> seedDemoOrderDelivery(
   final orders = demoCustomerOrders(fixture, key);
   final port = demoGoodsDeliveryOf(money, () => goods, money.clock)
     ..orderLines = orders.linesInForce
+    ..orderSince = orders.confirmedSince
     ..orderDelivery = orders.deliveryOf
     ..destinations = orders.destinationsOf
     ..onDelivered = orders.noteDelivered
@@ -158,14 +162,18 @@ Future<void> seedDemoOrderDelivery(
 StandaloneLine get _beansOrdered => StandaloneLine(description: DemoNames.of(DemoName.coffeeBeans), quantity: '40',
     unitCode: 'kg', unitLabel: 'kg', unEceCode: 'KGM', unitPrice: '28', supply: 'goods', itemId: 'demo-item-beans');
 
+/// Mugs worth less than the amount from which the freight is free.
+StandaloneLine get _mugsToDeliver => StandaloneLine(description: DemoNames.of(DemoName.mugs), quantity: '12',
+    unitCode: 'piece', unitLabel: 'pc', unEceCode: 'C62', unitPrice: '9.50', supply: 'goods', itemId: 'demo-item-mugs');
+
 /// How many of the telephone order's mugs left the store.
 const _mugsDelivered = '4';
 
 /// Atelier du Marché's orders: a telephone order from Atelier Lumi taken on
 /// [monday], confirmed, wanted three days later and promised to ship the day
 /// before -- aprons, and six mugs from the store: five to Atelier Lumi's
-/// warehouse (four of them delivered on the Thursday) and one to its own address; and the draft of another
-/// for Hanna Weiss, taken [today].
+/// warehouse (four of them delivered on the Thursday) and one to its own address; and the draft of more
+/// mugs to deliver, with the freight they bear, and the one of Hanna Weiss, both taken [today].
 void _seedTelephoneOrders(
 FakeCustomerOrderRepository orders,
 String workspaceId,
@@ -206,6 +214,17 @@ required DateTime today,
     ..seedDeliveredLast(workspaceId, rules)
     // the seller promised to ship it the day before it is wanted
     ..seedShipDayLast(workspaceId, addCalendarDays(monday, 2))
+    // the order that shows a delivery charge: a draft of goods to deliver, with the freight a save adds by itself
+    ..seedDraft(workspaceId, subjectId: 'demo-customer-lumi', lines: [_mugsToDeliver], orderedOn: today)
+    ..seedChargedLast(
+      workspaceId,
+      rules,
+      demoChargeLine(
+        InMemoryChargeCodes.starter().codes.firstWhere((code) => code.auto),
+        currency: orders.currency,
+        group: 'demo-freight',
+      ),
+    )
     ..seedDraft(workspaceId, subjectId: 'demo-customer-weiss', lines: const [workshop], orderedOn: today)
     ..seedConfirmed(workspaceId, subjectId: 'demo-customer-lumi', lines: const [workshop], orderedOn: monday)
     ..seedCancelLast(workspaceId, 'Customer cancelled before delivery');

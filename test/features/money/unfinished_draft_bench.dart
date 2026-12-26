@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // A quote or an order half written, on its own page and in its editor: two lines, of which the second has no price.
+import 'package:deskilo/core/demo/data/demo_document_charges.dart';
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/demo/data/fake_customer_quotes.dart';
+import 'package:deskilo/core/features/enabled_feature_keys.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
@@ -16,6 +18,7 @@ import 'package:deskilo/features/money/presentation/screens/customer_quote_scree
 import 'package:deskilo/features/money/presentation/screens/customer_quotes_screen.dart';
 import 'package:deskilo/features/money/providers/billing_customer_names.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
+import 'package:deskilo/features/money/providers/charge_code_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -31,7 +34,12 @@ import '../../helpers/pump_app.dart';
 import '../../helpers/replacing_overrides.dart';
 
 /// The stores behind the pages, and the business the drafts are in.
-typedef UnfinishedDraftBench = ({FakeCustomerQuoteRepository quotes, FakeCustomerOrderRepository orders, String workspaceId});
+typedef UnfinishedDraftBench = ({
+  FakeCustomerQuoteRepository quotes,
+  FakeCustomerOrderRepository orders,
+  FakeBillingCustomerRepository customers,
+  String workspaceId,
+});
 
 /// A line numbered [no] whose price is [price]; empty is left out.
 StandaloneLine _line(String description, String no, String price) => StandaloneLine(
@@ -64,17 +72,21 @@ Future<void> tapDraft(WidgetTester tester, String key) async {
 EditableText draftField(WidgetTester tester, String key) =>
     tester.widget(find.descendant(of: find.byKey(ValueKey(key)), matching: find.byType(EditableText)));
 
-/// Opens [address] in a window [width] wide, over a half written `quote-1` and a half written `order-1`.
-/// [lines] stand in place of the half written ones, and [extra] adds to what the pages read.
+/// Opens [address] in a window [width] wide and [height] high, read in [locale] at the text [scale], over a half written `quote-1` and a half written `order-1`.
+/// [orderHeader] is the header of the order, [lines] stand in place of the half written ones, and [extra] adds to what the pages read.
 Future<UnfinishedDraftBench> openUnfinishedDraft(
   WidgetTester tester,
   String address, {
   required double width,
   List<StandaloneLine>? lines,
   List<Override> extra = const [],
+  CustomerOrderHeader? orderHeader,
+  double height = 900,
+  double scale = 1,
+  Locale? locale,
 }) async {
   tester.view
-    ..physicalSize = Size(width, 900)
+    ..physicalSize = Size(width, height)
     ..devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   var now = DateTime(2026, 11, 21);
@@ -100,6 +112,8 @@ Future<UnfinishedDraftBench> openUnfinishedDraft(
     tester,
     null,
     router: router,
+    textScale: scale,
+    locale: locale,
     overrides: replacingOverrides(standardTestOverrides(), [
       ...extra,
       customerQuoteRepositoryProvider.overrideWithValue(quotes),
@@ -135,8 +149,16 @@ Future<UnfinishedDraftBench> openUnfinishedDraft(
       lines: lines ?? _lines,
     ),
   );
-  await orders.saveDraft(workspaceId, input: OrderDraftInput(subjectId: 'c-1', orderedOn: today, lines: lines ?? _lines));
+  await orders.saveDraft(workspaceId, input: OrderDraftInput(subjectId: 'c-1', orderedOn: today, lines: lines ?? _lines, header: orderHeader));
+  // from now on a save treats the delivery charges as the server does; the drafts above stand as they were given
+  final charges = DemoDocumentCharges(
+    on: () => featureOn(container.read(enabledFeatureKeysProvider), 'deliveryCharges', byDefault: false),
+    codes: (id) => container.read(chargeCodeRepositoryProvider).list(id),
+    heldFor: (id, subjectId) => customers.policies.holdsCharges(id, SalesPolicyScope.customer, subjectId),
+  );
+  quotes.charges = charges;
+  orders.charges = charges;
   router.go(address);
   await settleDraft(tester);
-  return (quotes: quotes, orders: orders, workspaceId: workspaceId);
+  return (quotes: quotes, orders: orders, customers: customers, workspaceId: workspaceId);
 }

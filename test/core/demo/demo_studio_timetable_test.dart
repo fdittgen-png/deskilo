@@ -16,6 +16,7 @@ import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
+import 'package:deskilo/core/demo/seed/demo_studio_activities.dart';
 import 'package:deskilo/features/money/domain/service_session_facts.dart';
 import 'package:deskilo/features/sessions/data/in_memory_session_timetable.dart';
 import 'package:deskilo/features/sessions/domain/session_change_set.dart';
@@ -109,18 +110,20 @@ void main() {
       expect(row.featureFlags[WorkspaceFeature.placeBooking.dbKey], isFalse);
     });
 
-    test('its classes are Yoga Flow, Pilates Mat and Advanced inversions, offered as classes in its own money, beside its two appointments',
+    test('its classes are Yoga Flow, Pilates Mat, Advanced inversions and French, offered in its own money, beside its three appointments',
         () async {
       final services = await fixture.space(DemoSpaceKey.studio).money.commercialTerms.fetchServices(demoStudioSpaceId);
       final classes = {for (final s in services) if (s.session.offeredAs == ServiceOffer.klass) s.id};
-      expect(classes, {demoStudioYogaFlowId, demoStudioPilatesMatId, 'demo-service-advanced-inversions'});
+      expect(classes, {demoStudioYogaFlowId, demoStudioPilatesMatId, 'demo-service-advanced-inversions', demoStudioFrenchClassId});
       // #5348 -- the massage and the private lesson the desk hands from one practitioner to another
       // and what the rooms practitioners hire are invoiced as, which nobody books, and the course, booked whole
       expect({for (final s in services) s.id}.difference(classes),
-          {demoBrightonDeepTissueId, demoBrightonPrivateLessonId, demoBrightonRoomHire.id, demoBrightonCourse.id});
+          {demoBrightonDeepTissueId, demoBrightonPrivateLessonId, demoStudioFrenchLessonId, demoBrightonRoomHire.id,
+            demoBrightonCourse.id});
     });
 
     test('its week is six classes and an evening of its course with Dalia in Studio A, within her hours: 66 places', () {
+      final studio = [for (final e in timetable(demoStudioSpaceId)) if (e.serviceId != demoStudioFrenchClassId) e];
       final dalia = demoSessionPractitioners[demoStudioSpaceId]!.singleWhere((p) => p.id == 'demo-studio-dalia');
       final room = demoSessionRooms[demoStudioSpaceId]!.singleWhere((r) => r.kind == 'Studio');
       expect(studio, hasLength(7));
@@ -137,6 +140,23 @@ void main() {
           isTrue,
           reason: '${e.id} lies within one of her hours',
         );
+      }
+    });
+
+    test('its French starts more than a week ahead, on whatever day the Demo is opened, in a room of its own', () {
+      final room = demoSessionRooms[demoStudioSpaceId]!.singleWhere((r) => r.id == demoLanguageRoomId);
+      final tutor = demoSessionPractitioners[demoStudioSpaceId]!.singleWhere((p) => p.id == demoStudioTutorId);
+      for (var n = 0; n < DateTime.daysPerWeek; n++) {
+        final opened = DateTime(2026, 12, 14 + n);
+        final all = demoSessionTimetable(opened)[demoStudioSpaceId]!;
+        final french = all.singleWhere((e) => e.serviceId == demoStudioFrenchClassId);
+        expect(all.where((e) => e.roomId == room.id || e.practitionerId == tutor.id), [french]);
+        expect((french.roomId, french.practitionerId), (room.id, tutor.id));
+        expect(french.validFrom.weekday, french.weekday);
+        expect(french.validFrom.difference(opened).inDays, inInclusiveRange(8, 14));
+        expect(french.capacity, lessThanOrEqualTo(room.capacity));
+        expect(tutor.hours.any((h) => h.weekday == french.weekday && h.startMinute <= french.startMinute &&
+            french.startMinute + french.durationMinutes <= h.endMinute), isTrue);
       }
     });
 

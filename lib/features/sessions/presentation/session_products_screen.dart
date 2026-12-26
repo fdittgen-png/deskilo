@@ -14,14 +14,14 @@ import '../../../core/state/settled_value.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/kit/master_list_page.dart';
+import '../../money/domain/passes_by_activity.dart';
+import '../../money/presentation/widgets/pass_group_heading.dart';
 import '../../money/providers/service_category_providers.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
-import '../domain/passes_by_activity.dart';
 import '../providers/session_product_providers.dart';
 import 'session_product_sheet.dart';
 import 'session_product_words.dart';
 import 'session_refused_text.dart';
-import 'widgets/pass_group_heading.dart';
 import 'widgets/session_setup_grid.dart';
 
 class SessionProductsScreen extends ConsumerWidget {

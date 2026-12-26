@@ -46,6 +46,7 @@ class _FakePort implements GoodsDeliveryPort {
     String sourceId, {
     required Map<String, ExactQuantity> lines,
     required String requestId,
+    DeliveryExtras extras = const DeliveryExtras(),
   }) async {
     if (refuse != null) {
       throw PostgrestException(message: 'refused', code: refuse);
@@ -63,6 +64,9 @@ class _FakePort implements GoodsDeliveryPort {
     );
     return DeliveryMade(deliveryId: 'd${made.length}', replayed: false);
   }
+
+  @override
+  Future<DeliveryFacts> facts(String workspaceId, GoodsDeliverySource source, String sourceId) async => const DeliveryFacts();
 
   @override
   Future<void> track(String workspaceId, String deliveryId, DeliveryCarriage carriage) async {}
