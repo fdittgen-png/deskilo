@@ -3,6 +3,7 @@
 // #4166 / #4718 -- a quote's life before its decision, by the server's rules: a draft has no amounts (its number it
 // takes when it is created, #4996), a send freezes the revision, an amendment is another revision, a stale version is
 // refused; a sent quote may be cancelled, a never-sent draft discarded.
+import '../demo_document_charges.dart';
 import '../demo_document_handover.dart' show DemoLineAddresses;
 import '../demo_line_prices.dart';
 import 'demo_quote_book.dart';
@@ -31,7 +32,14 @@ class DemoQuoteDrafting {
       );
     }
     // a new quote is checked before it takes its number, so a refused one leaves no gap in the series
-    if (quoteId == null) demoQuoteLinesDated(input.lines, input.header ?? const QuoteHeader(), on);
+    if (quoteId == null) {
+      final sent = input.header ?? const QuoteHeader();
+      demoQuoteLinesDated(input.lines, sent, on);
+      _checkCharges(
+        (workspaceId: workspaceId, subjectId: input.subjectId, header: sent.toWire(), stored: const []),
+        input.lines,
+      );
+    }
     final q = quoteId == null
         ? (_b.newQuote(input.subjectId)
             ..revisions.add(DemoQuoteRevision(1, on, until, const [])))
@@ -55,13 +63,16 @@ class DemoQuoteDrafting {
         ) ??
         _b.withIds(dated);
     // as the server: each line takes its configured price for the quote's customer and date
-    final lines = await demoLinesPriced(
+    final priced = await demoLinesPriced(
       _b.linePrices,
       sent: addressed,
       stored: rev.lines,
       document: _priced(workspaceId, q, on),
     );
-    final variantsOpen = await demoVariantsOpen(_b.linePrices, workspaceId, lines);
+    final variantsOpen = await demoVariantsOpen(_b.linePrices, workspaceId, priced);
+    final charged = (workspaceId: workspaceId, subjectId: q.subjectId, header: header.toWire(), stored: rev.lines);
+    _checkCharges(charged, priced);
+    final lines = _b.withIds(await _b.charges?.kept(charged, priced, currency: _b.currency) ?? priced);
     rev
       ..issuedOn = on
       ..header = header
@@ -83,6 +94,12 @@ class DemoQuoteDrafting {
       version: rev.version,
       missing: demoLinesMissing(rev.lines, variantsOpen: rev.variantsOpen),
     );
+  }
+
+  /// Refuses a save of [document] whose [lines] hold a charge a person typed where none may stand.
+  void _checkCharges(DemoChargedDocument document, List<StandaloneLine> lines) {
+    final refused = _b.charges?.refused(document, lines) ?? const <String>[];
+    if (refused.isNotEmpty) throw QuoteRefusal(QuoteRefusalKind.incomplete, missing: refused);
   }
 
   /// What the lines of [q] are priced for on [on]: a quote is in the business's currency, and nobody accepted it yet.

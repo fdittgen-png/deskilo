@@ -10634,6 +10634,10 @@
   "@billingCustomerCourtesy": {
     "description": "the billing customers screen and editor (#4164)"
   },
+  "billingCustomerDeliveryChargesNotSaved": "The customer was saved, but not its delivery charges. Save again.",
+  "@billingCustomerDeliveryChargesNotSaved": {
+    "description": "The customer was saved, its word on the delivery charges was not"
+  },
   "billingCustomerEditTitle": "Edit billing customer",
   "@billingCustomerEditTitle": {
     "description": "the billing customers screen and editor (#4164)"
@@ -14555,6 +14559,102 @@
   "@chOptionToTaxDate": {
     "description": "#2360: chOptionToTaxDate"
   },
+  "chargeCodeActive": "In use",
+  "@chargeCodeActive": {
+    "description": "Switch: the kind of delivery charge can be used"
+  },
+  "chargeCodeActiveHint": "Switched off, no document gets it any more; those that carry it keep it.",
+  "@chargeCodeActiveHint": {
+    "description": "Under the switch that a delivery charge is in use"
+  },
+  "chargeCodeAdd": "Add a delivery charge",
+  "@chargeCodeAdd": {
+    "description": "Button that makes a new kind of delivery charge"
+  },
+  "chargeCodeAmountInvalid": "This amount cannot be used. Give one above zero.",
+  "@chargeCodeAmountInvalid": {
+    "description": "An amount of a delivery charge is missing, zero or too large"
+  },
+  "chargeCodeAuto": "Comes by itself",
+  "@chargeCodeAuto": {
+    "description": "Switch and column: the delivery charge is put on documents without anybody adding it"
+  },
+  "chargeCodeAutoHint": "Every quote and order that is delivered gets it when it is saved.",
+  "@chargeCodeAutoHint": {
+    "description": "Under the switch that a delivery charge comes by itself"
+  },
+  "chargeCodeCode": "Code",
+  "@chargeCodeCode": {
+    "description": "Field and column: the short word of a kind of delivery charge"
+  },
+  "chargeCodeCodeHint": "Up to 20 characters. It cannot be changed later.",
+  "@chargeCodeCodeHint": {
+    "description": "Under the field of the code of a delivery charge"
+  },
+  "chargeCodeCodeInvalid": "Give a code of up to 20 characters.",
+  "@chargeCodeCodeInvalid": {
+    "description": "The code of a delivery charge is missing or too long"
+  },
+  "chargeCodeCodeTaken": "Another delivery charge has this code.",
+  "@chargeCodeCodeTaken": {
+    "description": "Another delivery charge has the code"
+  },
+  "chargeCodeFreeFrom": "Free from this value of goods before VAT",
+  "@chargeCodeFreeFrom": {
+    "description": "Field: the net value of the goods from which the delivery charge is not made"
+  },
+  "chargeCodeFreeFromHint": "Leave it empty to charge it always.",
+  "@chargeCodeFreeFromHint": {
+    "description": "Under the field of the value from which a delivery charge is free"
+  },
+  "chargeCodeName": "Name on the document",
+  "@chargeCodeName": {
+    "description": "Field and column: the name of a delivery charge as a document prints it"
+  },
+  "chargeCodeNameInvalid": "Give a name of up to 80 characters.",
+  "@chargeCodeNameInvalid": {
+    "description": "The name of a delivery charge is missing or too long"
+  },
+  "chargeCodeNewTitle": "New delivery charge",
+  "@chargeCodeNewTitle": {
+    "description": "Title of the form of a new kind of delivery charge"
+  },
+  "chargeCodeNotSaved": "The delivery charge was not saved. Try again.",
+  "@chargeCodeNotSaved": {
+    "description": "A delivery charge could not be saved"
+  },
+  "chargeCodeOff": "Switched off",
+  "@chargeCodeOff": {
+    "description": "State of a kind of delivery charge that is no longer used"
+  },
+  "chargeCodeRate": "VAT rate",
+  "@chargeCodeRate": {
+    "description": "Field: the VAT rate a delivery charge has of its own"
+  },
+  "chargeCodeRateMissing": "Choose a VAT rate that is in use.",
+  "@chargeCodeRateMissing": {
+    "description": "A delivery charge with a rate of its own names none that is in use"
+  },
+  "chargeCodeStale": "This delivery charge changed since you opened it. Close it and open it again; nothing was saved.",
+  "@chargeCodeStale": {
+    "description": "A delivery charge was changed by somebody else since it was opened"
+  },
+  "chargeCodeVat": "VAT",
+  "@chargeCodeVat": {
+    "description": "Field and column: how a delivery charge is taxed"
+  },
+  "chargeCodeVatOwn": "A rate of its own",
+  "@chargeCodeVatOwn": {
+    "description": "Choice: the delivery charge has a VAT rate of its own instead of that of the goods"
+  },
+  "chargeCodesEmpty": "No delivery charges yet.",
+  "@chargeCodesEmpty": {
+    "description": "The list of the kinds of delivery charge is empty"
+  },
+  "chargeCodesSubtitle": "The freight, packing and handling your quotes and orders can carry",
+  "@chargeCodesSubtitle": {
+    "description": "Under the title of the page of the kinds of delivery charge"
+  },
   "chromeChipWithHint": "{label}, {hint}",
   "@chromeChipWithHint": {
     "description": "#4019 — the chip's announcement where it switches houses: the label, then the tooltip's words.",
@@ -17955,6 +18055,10 @@
   "@customerGroupCodeTaken": {
     "description": "the page of the customer groups: a label, a hint or a refusal"
   },
+  "customerGroupDeliveryChargesNotSaved": "The group was saved, but not its delivery charges. Save again.",
+  "@customerGroupDeliveryChargesNotSaved": {
+    "description": "The customer group was saved, its word on the delivery charges was not"
+  },
   "customerGroupEditTitle": "Edit customer group",
   "@customerGroupEditTitle": {
     "description": "the page of the customer groups: a label, a hint or a refusal"
@@ -18810,6 +18914,32 @@
         "description": "the name of the carrier"
       }
     }
+  },
+  "deliveryChargesPolicyAllow": "Charged",
+  "@deliveryChargesPolicyAllow": {
+    "description": "Choice of an order, a customer or a customer group: its orders get delivery charges"
+  },
+  "deliveryChargesPolicyInheritedAllowed": "Inherited: charged ({source})",
+  "@deliveryChargesPolicyInheritedAllowed": {
+    "description": "First choice of the delivery charges of a line, an order, a customer or a customer group: the level above charges them; source is that level",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryChargesPolicyInheritedStopped": "Inherited: not charged ({source})",
+  "@deliveryChargesPolicyInheritedStopped": {
+    "description": "First choice of the delivery charges of a line, an order, a customer or a customer group: the level above stops them; source is that level",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryChargesPolicyStop": "Not charged",
+  "@deliveryChargesPolicyStop": {
+    "description": "Choice of a line, an order, a customer or a customer group: no delivery charges"
   },
   "deliveryNoteDeliveredOn": "Delivered on {date}",
   "@deliveryNoteDeliveredOn": {
@@ -21114,6 +21244,69 @@
   "@documentBuyerNoAddress": {
     "description": "Said under the chosen customer when its record has no address."
   },
+  "documentChargeAdd": "Add a charge",
+  "@documentChargeAdd": {
+    "description": "button that opens the list of the delivery charges of the business"
+  },
+  "documentChargeAmount": "Amount before VAT",
+  "@documentChargeAmount": {
+    "description": "field: the amount of a delivery charge a person typed, without VAT"
+  },
+  "documentChargeAutomatic": "Comes by itself; worked out when the document is saved.",
+  "@documentChargeAutomatic": {
+    "description": "under a delivery charge the server added: why it has no field for its amount"
+  },
+  "documentChargeIncomplete": "the delivery charge “{label}” is not complete",
+  "@documentChargeIncomplete": {
+    "description": "a save is refused because a delivery charge lacks something; label is its name",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "documentChargeNextSave": "“{label}” comes with the next save.",
+  "@documentChargeNextSave": {
+    "description": "a delivery charge that comes by itself was asked for again; label is its name",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "documentChargePart": "{amount} at {rate}",
+  "@documentChargePart": {
+    "description": "one part of a delivery charge shared over several VAT rates; both arrive formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "documentChargeRefused": "“{label}” was not saved: delivery charges are stopped ({source}).",
+  "@documentChargeRefused": {
+    "description": "a save is refused because of a delivery charge; label is its name, source the level that stops it",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "documentChargeRemove": "Remove “{label}”",
+  "@documentChargeRemove": {
+    "description": "tooltip of the button that takes a delivery charge off the document; label is its name",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "documentChargeStopped": "line {number}: delivery charges are stopped ({source})",
   "@documentChargeStopped": {
     "description": "a quote or order is not saved: a delivery charge a person typed stands where a level stops delivery charges; number is the position of the line and arrives formatted, source names the level",
@@ -21126,6 +21319,19 @@
       }
     }
   },
+  "documentChargeVatFollows": "VAT as on the goods",
+  "@documentChargeVatFollows": {
+    "description": "how a delivery charge is taxed: at the rates of the goods it goes with"
+  },
+  "documentChargeVatOwn": "VAT {rate}",
+  "@documentChargeVatOwn": {
+    "description": "how a delivery charge is taxed: at one rate; rate arrives formatted with its percent sign",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
   "documentChargesOff": "line {number}: delivery charges are switched off",
   "@documentChargesOff": {
     "description": "a quote or order is not saved: it has a delivery charge a person typed and the feature is off; number is the position of the line and arrives formatted",
@@ -21134,6 +21340,23 @@
         "type": "String"
       }
     }
+  },
+  "documentChargesStoppedBy": "No delivery charges here: stopped by the {source}.",
+  "@documentChargesStoppedBy": {
+    "description": "the block of the delivery charges when they are stopped; source names the level, for example customer or customer group",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "documentChargesSwitchedOff": "Delivery charges are switched off here. Remove the charge to save the document.",
+  "@documentChargesSwitchedOff": {
+    "description": "On a quote or an order with a typed delivery charge while the business has the function switched off, and as the refusal of its save"
+  },
+  "documentChargesTitle": "Delivery charges",
+  "@documentChargesTitle": {
+    "description": "title of the block under the lines of a quote or an order with its freight, packing and handling"
   },
   "documentCustomerNew": "New customer",
   "@documentCustomerNew": {

@@ -332,6 +332,33 @@ void main() {
     expect(_k('search-result-page:take-on'), findsNothing);
   });
 
+  testWidgets('the page of the delivery charges is found by an everyday word and opens', (tester) async {
+    final app = await _pump(tester);
+    await _ctrlK(tester);
+    await _type(tester, 'postage');
+    await tester.tap(_k('search-result-page:deliveryCharges'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(_at(app.router), Routes.moneyChargeCodes);
+  });
+
+  testWidgets('the page of the delivery charges is not found while its function is off', (tester) async {
+    await _pump(tester, off: {WorkspaceFeature.deliveryCharges});
+    await _ctrlK(tester);
+    await _type(tester, 'postage');
+    expect(_k('search-result-page:deliveryCharges'), findsNothing);
+  });
+
+  testWidgets('the page of the delivery charges is not found by whoever may not open it', (tester) async {
+    final app = await _pump(tester);
+    await _ctrlK(tester);
+    app.c.read(_perms.notifier).set({WorkspacePermission.viewMyMoney});
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await _type(tester, 'postage');
+    expect(_k('search-result-page:deliveryCharges'), findsNothing);
+  });
+
   testWidgets('#3617 — the search finds every report the person may open, '
       'from the same declaration as the reports page', (tester) async {
     final app = await _pump(tester);

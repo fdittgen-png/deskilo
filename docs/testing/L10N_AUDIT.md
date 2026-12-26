@@ -6,7 +6,7 @@ Every string in `lib/` that reaches a member's eyes and does NOT come from `AppL
 
 Positions read: label, field label, field hint, field helper, field error, field counter, field prefix, field suffix, tooltip, accessibility label, title, subtitle, dismiss label, document lines, bullet list, paragraphs, the text of Text/SelectableText/TextSpan, a tooltip's message, the four snack helpers and a semantics label. Keys, paths, wire values, formats, trace text and literals made only of interpolations are not user-facing and are not listed.
 
-103 literal(s) in 25 file(s) — each a written decision below. Anything outside them fails `test/lint/l10n_audit_test.dart`.
+105 literal(s) in 26 file(s) — each a written decision below. Anything outside them fails `test/lint/l10n_audit_test.dart`.
 
 | file | symbol/widget | literal | surface | action |
 |---|---|---|---|---|
@@ -94,6 +94,8 @@ Positions read: label, field label, field hint, field helper, field error, field
 | `lib/core/instance/instance_builder.dart:25` | label | Tokyo (ap-northeast-1) | core/instance | KEEP_NON_UI_LITERAL |
 | `lib/core/instance/instance_builder.dart:26` | label | Sydney (ap-southeast-2) | core/instance | KEEP_NON_UI_LITERAL |
 | `lib/core/instance/instance_builder.dart:27` | label | São Paulo (sa-east-1) | core/instance | KEEP_NON_UI_LITERAL |
+| `lib/features/money/data/in_memory_charge_code_repository.dart:16` | label | Freight | features/money | KEEP_NON_UI_LITERAL |
+| `lib/features/money/data/in_memory_charge_code_repository.dart:17` | label | Packing | features/money | KEEP_NON_UI_LITERAL |
 | `lib/features/money/data/in_memory_payment_term_profile_repository.dart:33` | label | Net 10 | features/money | KEEP_NON_UI_LITERAL |
 | `lib/features/money/data/in_memory_payment_term_profile_repository.dart:41` | label | Net 30 | features/money | KEEP_NON_UI_LITERAL |
 | `lib/features/money/data/in_memory_payment_term_profile_repository.dart:48` | label | 45 days end of month | features/money | KEEP_NON_UI_LITERAL |
@@ -116,6 +118,7 @@ Positions read: label, field label, field hint, field helper, field error, field
 
 ## Why each file keeps its literals
 
+- **`lib/features/money/data/in_memory_charge_code_repository.dart`** (2) — names a business gives its charges, seeded for the Demo and the tests
 - **`packages/deskilo_jurisdiction_ca/lib/src/ca_archive.dart`** (5) — a verbatim English README with its statutory citations
 - **`packages/deskilo_jurisdiction_de/lib/src/de_archive.dart`** (4) — a verbatim English README with its statutory citations
 - **`packages/deskilo_jurisdiction_fr/lib/src/fr_fec_format.dart`** (4) — the FEC journal labels (Ventes, Banque, Achats, Opérations diverses): statutory French names written into the file

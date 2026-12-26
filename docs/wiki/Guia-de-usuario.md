@@ -4025,7 +4025,7 @@ Elija **Nuevo presupuesto**, el cliente, las fechas y añada las líneas. **Guar
 
 **Las líneas forman una tabla.** En un ordenador o una tableta cada línea es una fila: **Descripción**, **Cantidad**, **Unidad**, **Precio unitario**, **Tipo de IVA** y **Total**; **Deseado para el** es una columna solo mientras las líneas tienen días propios. En un teléfono cada línea es una tarjeta. Una línea que aún no ha empezado ofrece enseguida su artículo y su servicio. Lo demás que puede tener una línea (su artículo, su servicio y su variante, adónde va la mercancía, **El precio incluye el impuesto**, para cuántas unidades es el precio, de dónde viene el precio) se abre debajo con el botón **Más sobre esta línea**; una marca en el botón dice que ahí hay algo indicado, y una línea a la que le falta algo de esto se abre sola. Debajo de un precio unitario que incluye el impuesto pone **IVA incluido**. El tabulador recorre la fila en el orden de lectura, y la tecla Intro en el precio unitario de la última línea, o en su número, empieza la siguiente. Un pedido y una factura sin mes se escriben igual.
 
-<p><img src="images/user-money-quotes.es.bee5c9eb1.jpg" width="560"></p>
+<p><img src="images/user-money-quotes.es.ba30ca6c4.jpg" width="560"></p>
 
 **Un borrador puede esperar sin terminar.** **Guardar borrador** conserva también un presupuesto a cuyas líneas aún les falta un texto, un artículo, una variante, una cantidad, un precio o una unidad. Nada se rellena por usted: un precio que deja sin indicar queda vacío, no es 0, y un artículo cuyas variantes tienen precios propios no tiene precio hasta que elija la variante. En lugar del total, el presupuesto dice entonces **Total cuando cada línea tenga un precio**. La página nombra la primera línea en la que falta algo y dice qué hacer allí; **Ir al campo** le lleva hasta él. **Enviar** no envía nada mientras falte una parte, ni en el editor ni en la página del presupuesto, donde **Ir al campo** abre el editor en ese campo.
 
@@ -4074,6 +4074,8 @@ Un pedido confirmado nunca cambia. En **Correcciones**, **Modificar** abre otra 
 
 **De qué tipo es.** Un pedido es un **Pedido de venta**, un **Pedido de devolución**, un **Pedido de proyecto** o un **Pedido de mostrador**; elíjalo en **Tipo de pedido** en el editor. Un pedido hecho a partir de un presupuesto, y todo pedido tomado antes de que existieran los tipos, es un pedido de venta. El tipo puede cambiar hasta que el pedido se confirma por primera vez; después queda fijado, también al modificar el pedido. Un **pedido de devolución** indica, en **Pedido devuelto**, un pedido confirmado o facturado del mismo cliente, y solo recoge líneas de ese pedido, no más de lo entregado y aún no recogido por otro pedido de devolución; un pedido de devolución anulado libera lo que tenía. Por ahora un pedido de devolución es un documento: lo confirma, lo imprime y lo anula, pero no se entrega mercancía con él y no se factura. Un **pedido de proyecto** indica uno de sus proyectos y solo se ofrece mientras el libro de proyectos está disponible (facturas sueltas activadas). Un **pedido de mostrador** se toma en el mostrador para más tarde. Todos los tipos comparten los números de pedido. La lista se filtra por tipo con el selector de encima, y el pedido y su título impreso nombran el tipo («Pedido de devolución» y su número).
 
+**Gastos de entrega.** El transporte y el embalaje llegan al pedido como líneas propias, solos o a mano: véase [Gastos de entrega](#gastos-de-entrega).
+
 **Su moneda.** Un pedido está en la moneda de su empresa: todos sus precios están en esa moneda, que se muestra en **Moneda** en el editor y en el pedido. Una vez confirmado el pedido, su moneda queda fijada, también al modificarlo. Una línea no tiene moneda propia. La lista muestra el importe de cada pedido en su propia moneda y solo suma importes de una misma moneda: pedidos confirmados en dos monedas dan dos totales, nunca uno.
 
 **Cómo se paga.** Un cliente puede tener una forma de pago habitual: elíjala en **Forma de pago habitual** en el editor del cliente (se muestra mientras los pedidos de clientes están activados). Un pedido nuevo de ese cliente la muestra en **Forma de pago** y la toma, salvo que elija otra forma o **Ninguna**. El pedido conserva su forma cuando la del cliente cambia después, y una vez confirmado el pedido su forma queda fijada con él; una modificación la conserva. El pedido y su confirmación impresa indican **Forma de pago:** junto a las condiciones de pago. Una vez facturado el pedido, el pedido y la lista dicen si su factura está **Sin pagar**, **Pagada en parte** con lo que queda pendiente, o **Pagada**: se lee en la factura y sus pagos, así que un pago anulado la vuelve a abrir. Una factura que anuló muestra **Factura anulada** y no debe nada; el pedido sigue facturado. Un abono reduce lo pendiente, y una factura abonada por completo muestra **Abonada**. Antes de la factura no se muestra nada. La factura del pedido toma la forma de pago: imprime la misma indicación **Forma de pago:** junto a sus condiciones de pago, y su formato electrónico también la indica, con su cuenta solo para una transferencia. Una factura sin pedido, o emitida antes, no indica ninguna forma. La forma de pago es una información: no añade gastos ni inicia ningún pago.
@@ -4105,6 +4107,29 @@ Un pedido no es una factura: no se debe, contabiliza ni paga nada por él, y no 
 **Cuando el resto ya no llega.** Un pedido confirmado y entregado en parte se puede cerrar: ábralo y elija **Cerrar el resto** en **Más**, con el motivo. El pedido dice entonces **Cerrado · 6 de 8 entregados**, sale de **Pendiente de entrega**, y su factura toma lo que se entregó. Un pedido que ya tiene factura conserva su resto. Si el cliente pagó por adelantado más de lo que cuestan los bienes entregados, la aplicación nombra la diferencia: devuélvala primero.
 
 **La confirmación de pedido.** Un pedido confirmado tiene su documento: en **Confirmación de pedido**, elija **Ver** para mostrarlo, guardarlo o compartirlo, como con un presupuesto. Lleva el número del pedido, el día en que se tomó y el día deseado, la referencia propia de su cliente, el presupuesto del que viene, las líneas con su importe tal como se confirmaron, el IVA por tipo y las condiciones de pago que nombra el pedido. No es una factura y no lleva número de factura. Cuando la norma de carta está activada, la dirección de su cliente queda en la ventana del sobre. Cuando un precio es inferior al de lista, el precio de lista figura al lado, con el porcentaje descontado si lo hay. Si hay un descuento en el pedido, se imprime debajo de las fechas del pedido.
+
+<!-- anchor: user.money.delivery-charges -->
+### Gastos de entrega
+
+**Público:** Administrador/a · Propietario
+
+Usted quiere el transporte, el embalaje o la manipulación en sus presupuestos y pedidos, con el IVA correcto y sin pensar en ello cada vez. La función está desactivada hasta que active **Gastos de entrega** en **Funciones**; necesita los pedidos de clientes.
+
+**Pasos**
+
+1. Abra **Ajustes**, luego **Datos maestros**, luego [Gastos de entrega](https://fdittgen-png.github.io/deskilo/#/money/delivery-charges), y toque **Añadir un gasto de entrega**. Indique el **Código**, el **Nombre en el documento** y el **IVA**.
+2. Active **Se añade solo** si cada presupuesto y cada pedido con entrega debe recibirlo, e introduzca el **Importe sin IVA**. En **Gratis desde este valor de mercancía sin IVA** indica cuándo deja de cobrarse.
+3. En un presupuesto o un pedido, los gastos están bajo las líneas, en **Gastos de entrega**. El que se añade solo se calcula al guardar. **Añadir un gasto** añade uno a mano, con el importe que usted escriba.
+4. Para prescindir de uno, quítelo allí: no vuelve a ese documento hasta que lo añada de nuevo. Para prescindir siempre de ellos, elija **No se cobran** en **Gastos de entrega** de un cliente o de un grupo de clientes. Un solo pedido o una sola línea se excluyen de la misma manera.
+
+**Conviene saber**
+
+- **IVA como la mercancía** significa que el gasto lleva el tipo de la mercancía a la que acompaña. Si esta tiene varios tipos, el gasto se reparte según su valor y ocupa una línea por tipo. Un gasto con **Un tipo propio** nunca se reparte.
+- Un gasto es una línea como las demás: se imprime, se confirma y se factura con el resto. Nunca se entrega, y ni una lista de precios ni un descuento lo cambia.
+- Donde los gastos están detenidos, el documento dice por qué, y el que se añade a mano se rechaza al guardar. Para todo el negocio decide el ajuste **Cobrar la entrega**.
+- Cuando cambia o desactiva un gasto que se añade solo, un borrador lo recoge la próxima vez que se guarda. El añadido a mano conserva su importe. Un pedido confirmado conserva los gastos con los que se confirmó hasta que lo modifique.
+
+**Véase también:** [Presupuestos](#presupuestos) · [Pedidos de clientes](#pedidos-de-clientes)
 
 <!-- anchor: user.money.lines.service -->
 ### Elegir una línea entre sus servicios

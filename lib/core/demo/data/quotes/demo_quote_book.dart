@@ -4,6 +4,7 @@
 // switches the widget tests turn (who may issue, a failure the next call raises, the calls made, the order a quote
 // became). The units read and write it; the repository extends it, so the tests' fields stay where they were.
 import '../../demo_table.dart';
+import '../demo_document_charges.dart';
 import '../demo_document_handover.dart' show DemoDocumentHandover, demoHandoverSent;
 import '../fake_customer_orders.dart' show DemoOrderOfQuote;
 import 'demo_frozen_line.dart';
@@ -50,6 +51,9 @@ class DemoQuoteBook {
   /// How the goods of the space's documents change hands; unset (the widget tests), a header is kept as it is sent.
   DemoDocumentHandover? handover;
 
+  /// The delivery charges of the space's documents; unset (the widget tests), a charge is kept as it is sent.
+  DemoDocumentCharges? charges;
+
   /// The header a save of a quote of [subjectId] leaves: the day sent, else the one [stored], and the way of handing over
   /// merged key by key over a new quote's default ([isNew]), with the addresses it keeps.
   QuoteHeader headerStored(
@@ -72,6 +76,7 @@ class DemoQuoteBook {
     );
     return QuoteHeader(
       requestedOn: (sent ?? stored).requestedOn,
+      chargesDeclined: sent?.chargesDeclined ?? stored.chargesDeclined,
       handover: DocumentHandover({...kept ?? merged}..removeWhere((_, v) => v == null)),
     );
   }
