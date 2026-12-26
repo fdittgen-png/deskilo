@@ -33,6 +33,7 @@ import 'app/space_rental/rented_rooms_way.dart' show openRentedRoomsFromApp;
 import 'app/space_rental/room_rate_card.dart' show openRoomRateCardFromApp;
 import 'app/take_on_wiring.dart';
 import 'app/till_wiring.dart';
+import 'app/time_drafts_wiring.dart';
 import 'core/cache/read_retry.dart';
 import 'core/files/file_saver.dart';
 import 'core/instance/tax_reference_bundle_asset.dart';
@@ -167,6 +168,7 @@ Future<void> main() async {
         drawerSettingsFromApp, // #4367
         tillOfflinePortFromApp, // #4373
         tillOfflineStoreFromApp, // #4373
+        timeDraftStoreFromApp,
         tillOfflineEnabledFromApp, tillOfflineDeciderFromApp, // #4373, #4962
         counterDocumentChannelFromApp, // #4184
         tillCustomersFromApp, counterCustomerRequiredFromApp, // #4583

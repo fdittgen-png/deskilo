@@ -67,3 +67,13 @@ Future<ErasurePreview?> previewErasureOrNull(
     return null;
   }
 }
+
+/// Takes the person's work in the erased business [workspaceId] out of this device. The data is gone from the server by now,
+/// so a device that cannot do it leaves a line and holds nobody up.
+Future<void> eraseFromDevice(WidgetRef ref, String workspaceId) async {
+  try {
+    await ref.read(erasureOnDeviceProvider)?.call(ref, workspaceId);
+  } on Object catch (e, st) {
+    TraceLogger.instance.warn('privacy', 'the device kept work of an erased membership', error: e, stackTrace: st);
+  }
+}

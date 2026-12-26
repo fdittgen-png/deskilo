@@ -278,6 +278,7 @@ class _PrivacyEraseTileState extends ConsumerState<PrivacyEraseTile> {
     );
     if (!ok || !mounted) return;
     AppSnack.success(context, l10n.privacyErasedIn(workspace.name));
+    await eraseFromDevice(ref, workspace.id);
     await signOutAndForget(ref);
     if (mounted) context.go(Routes.auth);
   }

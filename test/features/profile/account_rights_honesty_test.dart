@@ -12,6 +12,7 @@ import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/privacy/privacy_policy.dart';
 import 'package:deskilo/features/profile/domain/profile.dart';
 import 'package:deskilo/features/profile/domain/rights_request.dart';
+import 'package:deskilo/features/projects/providers/time_draft_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -219,6 +220,11 @@ void main() {
     testWidgets('erasing names the one space it erases, and its confirmation '
         'keeps retention and other installations honest', (tester) async {
       final fakes = await _pump(tester, owner: false);
+      // what the person timed on this device and did not save yet
+      final app = ProviderScope.containerOf(tester.element(find.byType(DeskiloApp)));
+      final timer = app.read(timeDraftStoreProvider('ws-1')), elsewhere = app.read(timeDraftStoreProvider('ws-2'));
+      await timer.write('timed here');
+      await elsewhere.write('timed there');
       await openMyPrivacy(tester);
       final erase = find.byKey(const ValueKey('privacy-erase'));
       await tester.ensureVisible(erase);
@@ -254,6 +260,8 @@ void main() {
         reason: 'never a claim that every copy everywhere is gone',
       );
       await tester.pumpAndSettle();
+      expect(await timer.read(), isNull, reason: 'the work on this device goes with the data of that business');
+      expect(await elsewhere.read(), 'timed there');
     });
 
     // #4661 -- erasure does not hang on the export feature; one tap asks once; a wrong phrase sends nothing.
