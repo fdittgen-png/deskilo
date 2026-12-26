@@ -2264,6 +2264,7 @@ public,feature_registry_entries,table,8,company_id,uuid,false,,,,false,,
 public,feature_registry_entries,table,9,site_id,uuid,false,,,,false,,
 public,feature_registry_entries,table,10,created_by_user,uuid,false,,,,false,,
 public,feature_registry_entries,table,11,modified_by_user,uuid,false,,,,false,,
+public,feature_registry_entries,table,12,also_needs,text[],false,,,,false,,The functions this one needs beside its parent: it is off while one of them is off.
 public,federation_inbox_receipts,table,1,source_installation_id,uuid,true,,,,true,,
 public,federation_inbox_receipts,table,2,event_id,uuid,true,,,,true,,
 public,federation_inbox_receipts,table,3,purpose,text,true,,,,false,,
