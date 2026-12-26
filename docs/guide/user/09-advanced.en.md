@@ -357,7 +357,7 @@ You run the installation and want to see what went wrong in the apps signed in t
 
 **Good to know**
 
-- A report says where in the app and what kind of error, its code, the app version, the platform and the time. It never carries what a person typed, an e-mail address, a name or a key.
+- A report is headed by the name the program gives the part that failed; an older app sends none, and then the kind of error stands there. Below are the kind of error and where in the app it happened, the app version, the platform, the time and its code. It never carries what a person typed, an e-mail address, a person's name or a key.
 - Only the installation's operator reads them; the businesses on the installation never see them.
 - In the settings, **Error reports per person and hour**, **Largest error report** and **Error reports kept for** set how many arrive, how large and for how long. Each person can switch reports off on their device.
 

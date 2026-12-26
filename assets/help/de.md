@@ -2470,7 +2470,8 @@ Sie möchten wissen, was die App sendet, wenn etwas schiefgeht, oder es abstelle
 **Gut zu wissen**
 
 - Ein Bericht geht nur an die Installation, bei der Sie angemeldet sind, nie an ein anderes Unternehmen. Ihr Betreiber liest ihn; die Unternehmen, bei denen Sie Mitglied sind, sehen ihn nicht.
-- Er nennt die App-Version, die Plattform, die Art des Fehlers und die Stelle der App, an der er auftrat. Er enthält nie, was Sie eingegeben haben, den Text des Fehlers, eine E-Mail-Adresse, einen Namen oder einen Schlüssel.
+- Er nennt die App-Version, die Plattform, die Art des Fehlers, die Stelle der App, an der er auftrat, und den Namen, den das Programm selbst dem fehlgeschlagenen Teil gibt. Er enthält nie, was Sie eingegeben haben, den Text des Fehlers, eine E-Mail-Adresse, den Namen einer Person oder einen Schlüssel.
+- Eine Ablehnung, mit der die App rechnet, etwa ein schon vergebener Platz, ist kein Fehler und wird nicht gesendet.
 - Jede Person sendet höchstens eine festgelegte Zahl von Berichten pro Stunde, ein Bericht hat eine Größengrenze, und die Installation löscht Berichte nach einer festgelegten Zahl von Tagen. Alle drei legt der Betreiber fest.
 - Ist es aus, verlässt nichts das Gerät: Der Fehler bleibt im Protokoll dieses Geräts. Ein mit Ihrem Konto verbundener Assistent sendet nie einen Bericht.
 - Wo ein Unternehmen **Formularzeiten** einschaltet, erlaubt derselbe Schalter der App auch zu senden, wie lange jedes Formular zum Anzeigen brauchte und worauf es wartete: das Adressmuster des Formulars, die Namen dessen, was es geladen hat, und wie lange jeder Teil dauerte. Nie eine Kennung, eine Eingabe, eine E-Mail-Adresse oder einen Namen; die Installation bereinigt sie vor dem Speichern noch einmal. Aus, verlässt keine Zeit das Gerät.
@@ -9669,7 +9670,7 @@ Sie betreiben die Installation und möchten sehen, was in den angemeldeten Apps 
 
 **Gut zu wissen**
 
-- Ein Bericht nennt die Stelle in der App und die Art des Fehlers, seinen Code, die App-Version, die Plattform und die Zeit. Er enthält nie, was eine Person eingegeben hat, eine E-Mail-Adresse, einen Namen oder einen Schlüssel.
+- Über einem Bericht steht der Name, den das Programm dem fehlgeschlagenen Teil gibt; eine ältere App sendet keinen, dann steht dort die Art des Fehlers. Darunter stehen die Art des Fehlers und die Stelle in der App, die App-Version, die Plattform, die Zeit und sein Code. Er enthält nie, was eine Person eingegeben hat, eine E-Mail-Adresse, den Namen einer Person oder einen Schlüssel.
 - Nur der Betreiber der Installation liest sie; die Unternehmen der Installation sehen sie nie.
 - In den Einstellungen legen **Fehlerberichte pro Person und Stunde**, **Größter Fehlerbericht** und **Fehlerberichte aufbewahren für** fest, wie viele ankommen, wie groß und wie lange. Jede Person kann Berichte auf ihrem Gerät ausschalten.
 

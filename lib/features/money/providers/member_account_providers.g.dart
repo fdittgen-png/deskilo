@@ -279,7 +279,7 @@ final class MemberAccountProvider
   }
 }
 
-String _$memberAccountHash() => r'3a312d2c404b590f8d5b221c8d1459f03d94eb96';
+String _$memberAccountHash() => r'79499db70cdd8b0f8963f6a5e53322816895bb89';
 
 /// ONE MEMBER's money, for the dossier on their profile (#704).
 ///
@@ -376,7 +376,7 @@ final class MemberStatementProvider
   }
 }
 
-String _$memberStatementHash() => r'b0815f9d0699fe43babb2970566a153a506f1be0';
+String _$memberStatementHash() => r'b8abd42a3d0f59e7d0021b3c4beeaa5cc315fbee';
 
 /// One member's statement for a period ('yyyy-MM').
 
@@ -462,7 +462,7 @@ final class MemberLedgerProvider
   }
 }
 
-String _$memberLedgerHash() => r'0a212debdc4c6370a8c5cf1746c699e231a633b0';
+String _$memberLedgerHash() => r'fdfc1be87ed4c3387b1038c855f1b877d47fb848';
 
 /// One member's ledger, newest first — where their PAYMENTS are.
 

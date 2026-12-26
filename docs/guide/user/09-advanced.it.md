@@ -357,7 +357,7 @@ Gestisce l'installazione e vuole vedere che cosa è andato storto nelle app coll
 
 **Da sapere**
 
-- Una segnalazione indica il punto dell'app e il tipo di errore, il suo codice, la versione dell'app, la piattaforma e l'ora. Non contiene mai ciò che una persona ha digitato, un indirizzo e-mail, un nome o una chiave.
+- Una segnalazione ha come titolo il nome che il programma dà alla parte che non ha funzionato; un'app precedente non ne invia, e allora al suo posto c'è il tipo di errore. Sotto ci sono il tipo di errore e il punto dell'app, la versione dell'app, la piattaforma, l'ora e il suo codice. Non contiene mai ciò che una persona ha digitato, un indirizzo e-mail, il nome di una persona o una chiave.
 - Solo l'operatore dell'installazione le legge; le aziende dell'installazione non le vedono mai.
 - Nelle impostazioni, **Segnalazioni di errore per persona e ora**, **Dimensione massima di una segnalazione di errore** e **Conservare le segnalazioni di errore per** stabiliscono quante ne arrivano, quanto grandi e per quanto tempo. Ogni persona può disattivare le segnalazioni sul proprio dispositivo.
 

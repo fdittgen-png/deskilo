@@ -2579,7 +2579,8 @@ You want to know what the app sends when something goes wrong, or to stop it.
 **Good to know**
 
 - A report goes only to the installation you are signed in to, never to another company. Its operator reads it; the businesses you belong to do not.
-- It says which app version, platform and kind of error, and where in the app it happened. It never carries what you typed, the error's own text, an e-mail address, a name or a key.
+- It says which app version, platform and kind of error, where in the app it happened, and the name the program itself gives the part that failed. It never carries what you typed, the error's own text, an e-mail address, a person's name or a key.
+- A refusal the app expects, such as a place that is already taken, is no error and is not sent.
 - Each person sends at most a set number of reports an hour, a report has a size limit, and the installation deletes reports after a set number of days. The operator sets all three.
 - Off, nothing leaves the device: the error stays in this device's own log. An assistant connected to your account never sends a report.
 - Where a business turns on **Form timings**, the same switch also lets the app send how long each form took to show and what it waited for: the form's address pattern, the names of what it loaded and how long each part took. Never an id, a typed value, an e-mail address or a name; the installation cleans them again before keeping them. Off, no timing leaves the device.
@@ -10189,7 +10190,7 @@ You run the installation and want to see what went wrong in the apps signed in t
 
 **Good to know**
 
-- A report says where in the app and what kind of error, its code, the app version, the platform and the time. It never carries what a person typed, an e-mail address, a name or a key.
+- A report is headed by the name the program gives the part that failed; an older app sends none, and then the kind of error stands there. Below are the kind of error and where in the app it happened, the app version, the platform, the time and its code. It never carries what a person typed, an e-mail address, a person's name or a key.
 - Only the installation's operator reads them; the businesses on the installation never see them.
 - In the settings, **Error reports per person and hour**, **Largest error report** and **Error reports kept for** set how many arrive, how large and for how long. Each person can switch reports off on their device.
 
