@@ -9264,7 +9264,8 @@ You open an invoice and see where it stands, what happened and the one thing to 
 
 **Good to know**
 
-- **By e-mail** sends the invoice to the customer's contact e-mail, and **Send again** sends it once more. An e-mail the provider accepted is not proof it was read.
+- **By e-mail** sends the invoice to the address on the customer's billing record. Where that names none, it goes to the address of the customer's account or, for a member without an account, to the one in the profile you keep for them. **Send again** sends it once more, to the address that stands there then. Reminders go to the same address. An e-mail the provider accepted is not proof it was read.
+- Where the page says that the customer has no address, or that an address is not complete, **Enter the e-mail address** opens the record it is entered on. A customer with an account keeps the address themselves.
 - From the test side the invoice goes to you, not to the customer, and the page says so before you send it: see [What a test space is for](#what-a-test-space-is-for).
 - On hold, no reminder goes out until you release it.
 - A replacement or a cancellation is offered while nothing is matched to the invoice, **Write off the rest** once part of it was paid. An invoice is never edited.

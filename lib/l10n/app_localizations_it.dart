@@ -33253,7 +33253,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get localSlotSite => 'Almeno una sede';
 
   @override
-  String get mailAddressEnter => 'Inserire l\'indirizzo e-mail';
+  String get mailAddressEnter => 'Inserisci l\'indirizzo e-mail';
 
   @override
   String mailAddressIncomplete(String address) {
