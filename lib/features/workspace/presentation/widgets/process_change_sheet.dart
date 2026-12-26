@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -21,6 +22,7 @@ import '../../providers/workspace_schema_providers.dart';
 import '../feature_names.dart';
 import '../feature_when_off_copy.dart';
 import '../process_names.dart';
+import 'feature_switch_off_question.dart';
 
 /// #1329 — the ONE preview-and-apply surface for a process intent.
 ///
@@ -69,6 +71,12 @@ class _ProcessChangeSheetState extends ConsumerState<_ProcessChangeSheet> {
   bool _busy = false;
   bool _conflict = false;
   bool _unconfirmed = false;
+
+  /// The functions [_records] was asked for.
+  Set<WorkspaceFeature> _countedFor = const {};
+
+  /// What stays stored of [_countedFor]; null once it is there when it could not be read.
+  Future<Map<WorkspaceFeature, int>?> _records = Future.value(const {});
 
   Future<void> _apply(ProcessChangePlan plan) async {
     final workspace = ref.read(currentWorkspaceProvider).value;
@@ -175,7 +183,7 @@ class _ProcessChangeSheetState extends ConsumerState<_ProcessChangeSheet> {
             else if (widget.activate)
               ..._activation(l10n, plan)
             else
-              ..._deactivation(l10n, plan),
+              ..._deactivation(l10n, workspace.id, plan),
             const SizedBox(height: AppSpacing.md),
             FilledButton(
               key: const ValueKey('process-change-confirm'),
@@ -236,7 +244,7 @@ class _ProcessChangeSheetState extends ConsumerState<_ProcessChangeSheet> {
     ];
   }
 
-  List<Widget> _deactivation(AppLocalizations l10n, ProcessChangePlan plan) {
+  List<Widget> _deactivation(AppLocalizations l10n, String workspaceId, ProcessChangePlan plan) {
     final refused = plan.isBlocked && _mode == DeactivationMode.refuse;
     final dependants = {
       for (final b in plan.changeSet.blockedBy) ...b.orphans,
@@ -287,8 +295,24 @@ class _ProcessChangeSheetState extends ConsumerState<_ProcessChangeSheet> {
           title: l10n.processSectionAlsoOff,
           rows: [for (final f in plan.alsoOff) _rowOff(l10n, f)],
         ),
+        _keptRecords(workspaceId, {...plan.written, ...plan.heldBack}),
       ],
     ];
+  }
+
+  /// How many records of [features] the business [workspaceId] has stored: read once for the same functions, and never
+  /// waited for.
+  Widget _keptRecords(String workspaceId, Set<WorkspaceFeature> features) {
+    if (!setEquals(features, _countedFor)) {
+      _countedFor = features;
+      _records = readFeatureRecords(ref.read(featureRecordsReaderProvider), workspaceId, features);
+    }
+    return FutureBuilder(
+      future: _records,
+      builder: (context, read) => read.connectionState == ConnectionState.done
+          ? FeatureRecordsKept(features: features, records: read.data)
+          : const SizedBox.shrink(),
+    );
   }
 
   /// The row of a [feature] that stops working with this change: it says what keeps applying all the same.

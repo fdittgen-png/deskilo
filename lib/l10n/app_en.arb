@@ -29835,6 +29835,35 @@
   "@featureSurfaceSettingsHint": {
     "description": "#1221 the Features screen, grouped by where a feature shows up"
   },
+  "featureSwitchOffBack": "All of it is there again when you switch it on.",
+  "@featureSwitchOffBack": {
+    "description": "Last sentence of the question before a function goes off"
+  },
+  "featureSwitchOffGoesWith": "Goes with it: {features}",
+  "@featureSwitchOffGoesWith": {
+    "description": "The functions that go off with the one being switched off, comma-separated",
+    "placeholders": {
+      "features": {
+        "type": "String"
+      }
+    }
+  },
+  "featureSwitchOffRecords": "{feature}: {count, plural, one{{count} record} other{{count} records}}",
+  "@featureSwitchOffRecords": {
+    "description": "One line under Stays stored: a function and how many records it has",
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featureSwitchOffStays": "Stays stored",
+  "@featureSwitchOffStays": {
+    "description": "Heading above the numbers of records that are kept while a function is off"
+  },
   "featureSwitchOffTitle": "Switch off {feature}?",
   "@featureSwitchOffTitle": {
     "description": "#4876: title of the question before switching off a feature others need",
@@ -29844,14 +29873,18 @@
       }
     }
   },
-  "featureSwitchOffWaits": "These stay switched on but wait until it is back on: {features}.",
-  "@featureSwitchOffWaits": {
-    "description": "#4876: the switched-on features that need the one being switched off, comma-separated",
+  "featureSwitchOffUncounted": "{feature}: what was recorded stays stored",
+  "@featureSwitchOffUncounted": {
+    "description": "One line under Stays stored: a function whose records are kept and not counted",
     "placeholders": {
-      "features": {
+      "feature": {
         "type": "String"
       }
     }
+  },
+  "featureSwitchOffUnread": "What was recorded stays stored. How much could not be read.",
+  "@featureSwitchOffUnread": {
+    "description": "Shown instead of the numbers when they could not be read"
   },
   "featureSwitchOnNeeds": "Needed for {features}: {needs}. {count, plural, one{This switches on {count} function.} other{This switches on {count} functions.}}",
   "@featureSwitchOnNeeds": {

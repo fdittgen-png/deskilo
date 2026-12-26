@@ -82,6 +82,8 @@ insert into listed (sig, reason) values
    'the price of one item for one customer, under the right to issue (customer_order_actor, or customer_quote_actor without sales orders): members are read only to refuse a customer of another business; a customer-only subject is a legitimate target, the seller quotes and bills it'),
   ('take_bank_line_payment_v1(uuid,uuid,uuid)',
    'names the subject whose payment money in on a bank line is, under the right to match payments (bank_import_actor): a customer-only subject is a legitimate payer; one of another business or departed is refused (#5136)'),
+  ('feature_records_v1(uuid,text[])',
+   'counts the records of a function under manageConfiguration: members are read only to tell the customers met once from those on file; no row, no name'),
   ('workspace_readiness(uuid)',
    'counts under the configuration right; no row, no name'),
   ('save_purchase_draft_v1(uuid,uuid,integer,jsonb)',
@@ -317,7 +319,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 108, 'the list holds 108 reasoned exceptions');
+select ok((select count(*) from listed) = 109, 'the list holds 109 reasoned exceptions');
 
 select * from finish();
 rollback;
