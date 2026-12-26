@@ -166,11 +166,6 @@ class BillingCustomerRecord extends ConsumerWidget {
         // a member's own identity has none: the server keeps other addresses for a customer alone
         if (customer.isCustomerOnly)
           CustomerAddressesSection(customer: (workspaceId: workspaceId, subjectId: id), canManage: mayChange),
-        if (customer.isCustomerOnly && ref.watch(customerCodesReadableProvider))
-          CustomerCodesSection(
-            owner: (workspaceId: workspaceId, customerId: id, itemId: null),
-            takesNew: !customer.archived,
-          ),
         _Section(
           title: l10n.suppliersSectionTax,
           fields: [
@@ -220,6 +215,12 @@ class BillingCustomerRecord extends ConsumerWidget {
         ),
         // the supplier the customer also is: drawn only for who may open suppliers, so no heading stands over nothing
         SupplierRoleTile(workspaceId: workspaceId, memberId: id, customer: customer),
+        // a list that grows: below what is known of the customer itself, so that it pushes none of it away
+        if (customer.isCustomerOnly && ref.watch(customerCodesReadableProvider))
+          CustomerCodesSection(
+            owner: (workspaceId: workspaceId, customerId: id, itemId: null),
+            takesNew: !customer.archived,
+          ),
         // #4182 -- the customer's client records, for whoever may read them; the server decides the customer
         if (ref.watch(clientRecordsOfferedProvider))
           _Section(
