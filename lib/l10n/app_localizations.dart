@@ -18766,7 +18766,7 @@ abstract class AppLocalizations {
   /// **'Accept'**
   String get counterpartAccept;
 
-  /// a quote or an order that a linked business sent to this one, waiting for an answer; what the button Accept does
+  /// a quote or an order that a linked business sent to this one, waiting for an answer; what the button Accept does; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'Makes your purchase order over {amount} net and tells {business}.'**
@@ -18868,7 +18868,7 @@ abstract class AppLocalizations {
   /// **'Line removed: {line}'**
   String counterpartLineRemoved(String line);
 
-  /// a quote or an order that a linked business sent to this one, waiting for an answer; one line: its quantity with the unit, times its price
+  /// a quote or an order that a linked business sent to this one, waiting for an answer; one line: its quantity with the unit, times its price; quantity and price arrive formatted
   ///
   /// In en, this message translates to:
   /// **'{quantity} × {price}'**
@@ -18880,13 +18880,13 @@ abstract class AppLocalizations {
   /// **'Made from {reference} of {business}.'**
   String counterpartMadeFrom(String reference, String business);
 
-  /// a quote or an order that a linked business sent to this one, waiting for an answer; an amount without VAT
+  /// a quote or an order that a linked business sent to this one, waiting for an answer; an amount without VAT; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'{amount} net'**
   String counterpartNet(String amount);
 
-  /// a quote or an order that a linked business sent to this one, waiting for an answer
+  /// a quote or an order that a linked business sent to this one, waiting for an answer; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'Net total: {amount}'**
@@ -19090,7 +19090,7 @@ abstract class AppLocalizations {
   /// **'Valid until {date}'**
   String counterpartValidUntil(String date);
 
-  /// what changed between two versions of a quote or an order that a linked business sent
+  /// what changed between two versions of a quote or an order that a linked business sent; amount and date arrive formatted
   ///
   /// In en, this message translates to:
   /// **'Version {version}, {date}: {amount} net'**

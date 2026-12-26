@@ -272,14 +272,15 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
   }
 
   @override
-  Future<PurchaseOrder> markSent(
-    String workspaceId,
-    String orderId,
-    int revision,
-    String requestId, {
-    // 'linked' for the order an accepted quote of a linked business becomes
-    String via = 'print',
-  }) async {
+  Future<PurchaseOrder> markSent(String workspaceId, String orderId, int revision, String requestId) =>
+      _markSent(orderId, revision, requestId, 'print');
+
+  /// Marks the draft [orderId] as sent through the link: the order an accepted quote of a linked business becomes.
+  Future<PurchaseOrder> markSentByLink(String orderId, int revision, String requestId) =>
+      _markSent(orderId, revision, requestId, 'linked');
+
+  /// The draft [orderId] at its [revision] is sent, [via] the way it went.
+  Future<PurchaseOrder> _markSent(String orderId, int revision, String requestId, String via) async {
     if (_requests[requestId] case final done?) return done;
     final i = _index(orderId);
     if (i < 0) throw _refused('unknown purchase order');

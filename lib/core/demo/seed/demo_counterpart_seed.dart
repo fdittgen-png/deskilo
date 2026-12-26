@@ -262,7 +262,7 @@ class _DemoCounterparts {
               source: 'linked_business',
             ),
           );
-      await orders.markSent(workspaceId, order.id, order.revision, '$requestId-sent', via: 'linked');
+      await orders.markSentByLink(order.id, order.revision, '$requestId-sent');
     }
     return (kind: CounterpartKind.purchaseOrder, documentId: order.id);
   }

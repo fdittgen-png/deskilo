@@ -16716,7 +16716,7 @@
   },
   "counterpartAcceptBuys": "Makes your purchase order over {amount} net and tells {business}.",
   "@counterpartAcceptBuys": {
-    "description": "a quote or an order that a linked business sent to this one, waiting for an answer; what the button Accept does",
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer; what the button Accept does; amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -16847,7 +16847,7 @@
   },
   "counterpartLineTimes": "{quantity} × {price}",
   "@counterpartLineTimes": {
-    "description": "a quote or an order that a linked business sent to this one, waiting for an answer; one line: its quantity with the unit, times its price",
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer; one line: its quantity with the unit, times its price; quantity and price arrive formatted",
     "placeholders": {
       "quantity": {
         "type": "String"
@@ -16871,7 +16871,7 @@
   },
   "counterpartNet": "{amount} net",
   "@counterpartNet": {
-    "description": "a quote or an order that a linked business sent to this one, waiting for an answer; an amount without VAT",
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer; an amount without VAT; amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -16880,7 +16880,7 @@
   },
   "counterpartNetTotal": "Net total: {amount}",
   "@counterpartNetTotal": {
-    "description": "a quote or an order that a linked business sent to this one, waiting for an answer",
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer; amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -17112,7 +17112,7 @@
   },
   "counterpartVersionOf": "Version {version}, {date}: {amount} net",
   "@counterpartVersionOf": {
-    "description": "what changed between two versions of a quote or an order that a linked business sent",
+    "description": "what changed between two versions of a quote or an order that a linked business sent; amount and date arrive formatted",
     "placeholders": {
       "version": {
         "type": "String"
