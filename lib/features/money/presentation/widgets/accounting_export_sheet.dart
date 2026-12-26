@@ -25,6 +25,9 @@ import '../accounting_export_refusals.dart';
 /// there is one. Someone under audit is looking for one specific thing
 /// and should not have to read past three alternatives to find it.
 ///
+/// [tillSales] says which sales at the till are in no file of the list, and beside the French sales report, which covers a
+/// month of its own, which ones of that month.
+///
 /// #2379 — [notices] are what the country's duty needs said before any
 /// file is chosen (Denmark: a registered system, not a file).
 Future<AccountingFormat?> showAccountingExportSheet(
@@ -33,6 +36,7 @@ Future<AccountingFormat?> showAccountingExportSheet(
   List<String> notices = const [],
   Map<String, FormatRefusal> refusals = const {},
   ValueChanged<ExportFix>? onFix,
+  ({Widget files, Widget salesReport})? tillSales,
 }) async {
   if (formats.isEmpty) return null;
   final l10n = context.l10n;
@@ -78,9 +82,11 @@ Future<AccountingFormat?> showAccountingExportSheet(
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ),
+              ?tillSales?.files,
               for (final format in formats)
                 AccountingFormatTile(
                   format: format,
+                  note: format.kind == ExportKind.frEReporting ? tillSales?.salesReport : null,
                   refusal: refusals[format.id],
                   onFix: onFix,
                   onChosen: () => Navigator.of(context).pop(format),
@@ -102,6 +108,7 @@ class AccountingFormatTile extends StatelessWidget {
     required this.onChosen,
     this.refusal,
     this.onFix,
+    this.note,
   });
 
   final AccountingFormat format;
@@ -109,6 +116,9 @@ class AccountingFormatTile extends StatelessWidget {
   /// Called when a format that can be made is tapped.
   final VoidCallback onChosen;
   final FormatRefusal? refusal;
+
+  /// What this file alone leaves out, under its name.
+  final Widget? note;
 
   /// Opens the page that fixes [refusal].
   final ValueChanged<ExportFix>? onFix;
@@ -142,6 +152,7 @@ class AccountingFormatTile extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             ..._refused(l10n, scheme.error),
+            ?note,
             Text(_claimText(l10n), style: Theme.of(context).textTheme.bodySmall),
             // The certification note is NOT folded into the claim line.
             // "This is Portugal's own format" and "this software is not

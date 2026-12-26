@@ -8624,6 +8624,8 @@ Un taux change à partir d'une date donnée. Les anciennes prestations gardent l
 
 Vous voulez la TVA d'une période calculée à partir de vos factures et de vos encaissements, prête à déposer auprès de l'administration fiscale ou à remettre à votre comptable. Qui lit les finances ouvre la page, lit les déclarations et en exporte les fichiers ; seul le propriétaire prépare et dépose une déclaration.
 
+Ce que vous vendez à la caisse n’est pas encore dans les chiffres de la déclaration. La page dit combien de ventes et de corrections de la période manquent et leur total ; **Ouvrir les rapports de journée** montre les chiffres pour vos comptes.
+
 <p><img src="images/user-money-vat-declaration.fr.b8fa17aa9.jpg" width="280"></p>
 
 **Étapes**
@@ -9591,6 +9593,8 @@ Le logiciel de votre comptable connaît vos journaux sous ses propres codes, et 
 
 Vous remettez à votre comptable les factures et les paiements de l'année.
 
+Ce que vous vendez à la caisse n’est pas encore dans ces fichiers. Avant que vous choisissiez un fichier, l’application dit combien de ventes manquent et leur total, et le dossier pour votre comptable le dit aussi ; le rapport de journée a les chiffres pour les comptes.
+
 <p><img src="images/user-invoicing-accounting-export.fr.b8fa17aa9.jpg" width="280"></p>
 
 **Étapes**
@@ -9616,6 +9620,8 @@ Vous remettez à votre comptable les factures et les paiements de l'année.
 **Public:** Propriétaire · Administrateur·rice facturation
 
 Avant que les chiffres partent chez votre comptable, vous voyez si une période est juste : ce que les clients devaient au début, ce qui a changé et ce qu'ils doivent à la fin.
+
+Ce que vous vendez à la caisse n’est pas encore vérifié ici. À côté du résultat, même quand tout concorde, vous lisez combien de ventes manquent et leur total ; le rapport de journée a les chiffres pour les comptes.
 
 **Étapes**
 
