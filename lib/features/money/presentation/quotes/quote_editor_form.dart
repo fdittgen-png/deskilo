@@ -124,8 +124,8 @@ class QuoteEditorForm extends ChangeNotifier {
         for (final (at, l) in i.lines.indexed)
           {...l.toDatedWire()}
             ..remove('line_id')
-            // the empty line a quote starts with is numbered by the app, not by the person
-            ..remove(doc.lines[at].isUntouched ? 'line_no' : null),
+            // the empty line a quote starts with is numbered by the app, not by the person; the charges come after the lines
+            ..remove(at < doc.lines.length && doc.lines[at].isUntouched ? 'line_no' : null),
       ],
     });
   }

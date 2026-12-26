@@ -4,6 +4,7 @@
 // block "Charges" under the lines.
 import 'package:deskilo/core/features/enabled_feature_keys.dart';
 import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/features/money/domain/charge_code.dart';
 import 'package:deskilo/features/money/domain/customer_order_header.dart';
 import 'package:deskilo/features/money/domain/customer_quote_header.dart';
 import 'package:deskilo/features/money/domain/document_charge.dart';
@@ -11,11 +12,13 @@ import 'package:deskilo/features/money/domain/sales_policy.dart';
 import 'package:deskilo/features/money/domain/standalone_line.dart';
 import 'package:deskilo/features/money/presentation/standalone/document_charges.dart';
 import 'package:deskilo/features/money/providers/charge_code_providers.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart' show vatRatesProvider;
 import 'package:deskilo/features/money/providers/sales_policy_providers.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/document_page.dart' show documentRates;
 import 'unfinished_draft_bench.dart';
 
 const _group = '11111111-1111-4111-8111-111111111111';
@@ -105,6 +108,31 @@ void main() {
     });
   });
 
+  testWidgets('a quote has the block too, keeps a typed charge and says who stops it', (tester) async {
+    final bench = await openUnfinishedDraft(
+      tester,
+      Routes.moneyQuoteEdit('quote-1'),
+      width: 1280,
+      extra: [
+        enabledFeatureKeysProvider.overrideWithValue({'customerQuotes', 'salesOrders', 'deliveryCharges'}),
+        chargeCodeRepositoryProvider.overrideWithValue(InMemoryChargeCodes.starter()),
+      ],
+    );
+    await tester.ensureVisible(find.byKey(const ValueKey('quote-add-charge')));
+    await tapDraft(tester, 'quote-add-charge');
+    await tapDraft(tester, 'quote-add-charge-PACKING');
+    await tapDraft(tester, 'quote-save-draft');
+    Future<List<String?>> charges() async => [
+      for (final l in (await bench.quotes.quote(bench.workspaceId, 'quote-1')).draft!.lines) l.charge?.code,
+    ];
+    expect(await charges(), [null, null, 'PACKING']);
+    bench.customers.policies.charges[(SalesPolicyScope.customer, 'c-1')] = false;
+    await tester.enterText(find.byKey(const ValueKey('quote-charge-0-amount')), '9');
+    await tapDraft(tester, 'quote-save-draft');
+    expect(find.text('No delivery charges here: stopped by the customer.'), findsOneWidget);
+    expect(find.text('“Packing” was not saved: delivery charges are stopped (customer).'), findsOneWidget);
+  });
+
   group('the block under the lines of an order', () {
     const mug = StandaloneLine(
       description: 'Mug',
@@ -165,6 +193,29 @@ void main() {
       await tapDraft(tester, 'order-save-draft');
       final stored = (await bench.orders.orderById(bench.workspaceId, 'order-1')).draft!.lines.last;
       expect((stored.unitPrice, stored.charge?.code, stored.charge?.auto), ('7', 'PACKING', false));
+    });
+
+    testWidgets('a new charge says before it is saved which VAT it bears', (tester) async {
+      await openUnfinishedDraft(
+        tester,
+        Routes.moneyOrderEdit('order-1'),
+        width: 1280,
+        lines: [mug],
+        extra: [
+          enabledFeatureKeysProvider.overrideWithValue({'salesOrders', 'deliveryCharges'}),
+          chargeCodeRepositoryProvider.overrideWithValue(InMemoryChargeCodes(const [
+            ChargeCode(code: 'HANDLING', label: 'Handling', vatRateId: 'r-55', amountMinor: 300),
+            ChargeCode(code: 'PACKING', label: 'Packing', amountMinor: 500),
+          ])),
+          vatRatesProvider.overrideWith((ref) async => documentRates),
+        ],
+      );
+      await tapAt(tester, 'order-add-charge');
+      await tapDraft(tester, 'order-add-charge-HANDLING');
+      expect(find.text('VAT 5.5%'), findsOneWidget);
+      await tapAt(tester, 'order-add-charge');
+      await tapDraft(tester, 'order-add-charge-PACKING');
+      expect(find.text('VAT as on the goods'), findsOneWidget);
     });
 
     testWidgets('removed it is declined; asked for again it comes with the next save', (tester) async {

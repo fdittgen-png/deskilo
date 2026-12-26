@@ -114,6 +114,8 @@ class DocumentCharges {
         unitLabel: unitName,
         unEceCode: unit.unEceCode ?? '',
         unitPrice: amountText,
+        // shown until the save works the rate out itself; null: it follows the goods
+        vatRateId: code.vatRateId,
         charge: DocumentCharge(code: code.code, auto: false, group: newRequestId()),
       ),
     ]));

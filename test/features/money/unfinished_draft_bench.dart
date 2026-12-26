@@ -72,7 +72,7 @@ Future<void> tapDraft(WidgetTester tester, String key) async {
 EditableText draftField(WidgetTester tester, String key) =>
     tester.widget(find.descendant(of: find.byKey(ValueKey(key)), matching: find.byType(EditableText)));
 
-/// Opens [address] in a window [width] wide, over a half written `quote-1` and a half written `order-1`.
+/// Opens [address] in a window [width] wide and [height] high, read in [locale] at the text [scale], over a half written `quote-1` and a half written `order-1`.
 /// [orderHeader] is the header of the order, [lines] stand in place of the half written ones, and [extra] adds to what the pages read.
 Future<UnfinishedDraftBench> openUnfinishedDraft(
   WidgetTester tester,
@@ -81,9 +81,12 @@ Future<UnfinishedDraftBench> openUnfinishedDraft(
   List<StandaloneLine>? lines,
   List<Override> extra = const [],
   CustomerOrderHeader? orderHeader,
+  double height = 900,
+  double scale = 1,
+  Locale? locale,
 }) async {
   tester.view
-    ..physicalSize = Size(width, 900)
+    ..physicalSize = Size(width, height)
     ..devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   var now = DateTime(2026, 11, 21);
@@ -109,6 +112,8 @@ Future<UnfinishedDraftBench> openUnfinishedDraft(
     tester,
     null,
     router: router,
+    textScale: scale,
+    locale: locale,
     overrides: replacingOverrides(standardTestOverrides(), [
       ...extra,
       customerQuoteRepositoryProvider.overrideWithValue(quotes),

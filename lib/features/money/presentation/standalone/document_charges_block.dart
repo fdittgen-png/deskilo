@@ -255,18 +255,17 @@ class _ChargeRow extends ConsumerWidget {
       return rate == null ? null : format.ratePercent(rate.percent);
     }
 
-    final own = row.parts.length == 1 ? rateOf(row.parts.single.vatRateId) : null;
+    final part = row.parts.first;
+    // a charge not saved yet has the rate of its code alone: one that follows the goods gets its rate with the save
+    final known = part.lineId != null || part.vatRateId != null;
+    final own = row.parts.length == 1 && known ? rateOf(part.vatRateId) : null;
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, spacing: AppSpacing.md, children: [
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(row.label),
-            // a charge not saved yet has no rate: the save finds it
-            Text(
-              own != null && row.parts.single.lineId != null ? l.documentChargeVatOwn(own) : l.documentChargeVatFollows,
-              style: small,
-            ),
+            Text(own != null ? l.documentChargeVatOwn(own) : l.documentChargeVatFollows, style: small),
             if (row.parts.length > 1)
               Text(
                 [
