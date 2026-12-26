@@ -71,7 +71,8 @@ class ReceivablesReader {
     final numbers = {for (final i in invoices) i.id: i.number};
     return [
       for (final invoice in invoices)
-        if (invoice.totalCents != 0) _receivableOf(invoice, numbers, invoices),
+        // an invoice of nothing asks nothing of anybody; a credit note of zero still tells what was given back
+        if (invoice.totalCents != 0 || invoice.isCreditNote) _receivableOf(invoice, numbers, invoices),
     ];
   }
 
@@ -95,7 +96,7 @@ class ReceivablesReader {
     final folded = fold && invoice.isFolded;
     final stage = folded
         ? ReceivableStage.regrouped
-        : _stageOf(journey.lifecycle, credit: invoice.totalCents < 0);
+        : _stageOf(journey.lifecycle, credit: invoice.isCreditNote);
     final owed = stage == ReceivableStage.paid ? 0 : journey.remainingCents;
     // The payment's own step, in the journey's words (invoice_journey.dart).
     final move = journey.move;
@@ -113,6 +114,7 @@ class ReceivablesReader {
       number: invoice.number,
       currency: invoice.currency,
       totalMinor: invoice.totalCents,
+      creditsInvoice: invoice.creditOfInvoiceId != null,
       openMinor: owed.abs(),
       issuedOn: dayOf(invoice.issuedAt),
       dueOn: dayOf(journey.dueOn),

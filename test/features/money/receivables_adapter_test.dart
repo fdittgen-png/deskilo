@@ -12,6 +12,7 @@ import 'package:deskilo/features/money/application/receivables.dart';
 import 'package:deskilo/features/money/domain/dunning.dart';
 import 'package:deskilo/features/money/domain/einvoice_gateway.dart';
 import 'package:deskilo/features/money/presentation/invoice_journey.dart';
+import 'package:deskilo/features/money/presentation/invoicing/invoicing_list.dart' show InvoicingFilter;
 import 'package:deskilo/features/money/presentation/invoicing/receivables_adapter.dart';
 import 'package:deskilo/features/money/presentation/widgets/invoice_journey_view.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
@@ -28,6 +29,7 @@ Invoice _invoice({
   int totalCents = 25000,
   String? settledBy,
   DateTime? dueOn,
+  String? creditOf,
 }) => Invoice(
   id: id,
   workspaceId: 'ws-1',
@@ -47,6 +49,7 @@ Invoice _invoice({
   issuerName: 'Owner',
   signature: 'sig',
   settledByInvoiceId: settledBy,
+  creditOfInvoiceId: creditOf,
 );
 
 WorkspaceEvent _payment({
@@ -97,6 +100,16 @@ Receivable _read({
     _reader(match: match, events: events).read([invoice ?? _invoice()]).single;
 
 void main() {
+  test('a credit note that comes to zero is listed with the credit notes, an invoice of zero nowhere', () {
+    final note = _read(invoice: _invoice(totalCents: 0, creditOf: 'inv-9'));
+    expect(note.isCreditNote, isTrue);
+    expect(note.withOpenMinor(0).isCreditNote, isTrue);
+    expect(note.isOutstanding, isFalse);
+    expect(InvoicingFilter.creditNotes.holds(note, _now), isTrue);
+    expect(InvoicingFilter.paid.holds(note, _now), isFalse);
+    expect(_reader().read([_invoice(totalCents: 0)]), isEmpty);
+  });
+
   test('a payment the customer declared: its event and the day they say '
       'they paid; the latest declaration is the one decided', () {
     final r = _read(
