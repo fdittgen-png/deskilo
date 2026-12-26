@@ -34,5 +34,9 @@
   "projectTeamRateSet": "Définir le tarif",
   "projectTeamRateOf": "Tarif de {name}",
   "projectTeamRateHelp": "Il vaut pour le temps saisi à partir de maintenant. Le temps déjà saisi garde son tarif.",
-  "searchWordsMemberTime": "feuille de temps, heures travaillées, saisir des heures, mes heures"
+  "searchWordsMemberTime": "feuille de temps, heures travaillées, saisir des heures, mes heures",
+  "projectWaitingHelp": "Ce temps ne compte dans aucun total tant qu’il n’est pas accepté.",
+  "projectTimeReturned": "Renvoyé au membre",
+  "eventProjectTimeLine": "{person} a travaillé {time} sur {project} ({day}) : {words}",
+  "projectOpenTime": "{count, plural, one{{count} temps d’un membre attend encore une décision.} other{{count} temps de membres attendent encore une décision.}} Décidez d’abord, puis clôturez le projet."
 }

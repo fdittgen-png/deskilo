@@ -7243,6 +7243,8 @@
   "@decisionSurfaceEmptyDetail": {
     "description": "#1247: decisionSurfaceEmptyDetail"
   },
+  "declineReasonHelp": "La personne qui a demandé le lit avec sa demande.",
+  "declineReasonUnknown": "Ce serveur ne peut pas encore garder de motif. Refusez sans motif.",
   "decorCouch": "Canapé",
   "decorDoor": "Porte",
   "decorKitchen": "Cuisine",
@@ -9987,6 +9989,7 @@
       }
     }
   },
+  "eventProjectTimeLine": "{person} a travaillé {time} sur {project} ({day}) : {words}",
   "eventPurchaseHoldEnded": "L’avoir {credit} a levé le blocage de la facture {bill}.",
   "eventPurchaseTaxQualified": "{actor} a indiqué la TVA de la facture {reference}",
   "eventQuotaRequested": "{actor} demande {halfDays, plural, one{{halfDays} demi-journée supplémentaire} other{{halfDays} demi-journées supplémentaires}} pour {period}",
@@ -22474,6 +22477,7 @@
     "description": "#974 profiles site: profilesSitePick"
   },
   "profilesTitle": "Profils",
+  "projectOpenTime": "{count, plural, one{{count} temps d’un membre attend encore une décision.} other{{count} temps de membres attendent encore une décision.}} Décidez d’abord, puis clôturez le projet.",
   "projectScheduleChangeTask": "Modifier la tâche",
   "projectScheduleDaysProblem": "Saisissez un nombre entier de 0 à 2000.",
   "projectScheduleDoneProblem": "Indiquez les deux jours, la fin n'étant pas avant le début.",
@@ -22497,6 +22501,8 @@
   "projectTeamRateHelp": "Il vaut pour le temps saisi à partir de maintenant. Le temps déjà saisi garde son tarif.",
   "projectTeamRateOf": "Tarif de {name}",
   "projectTeamRateSet": "Définir le tarif",
+  "projectTimeReturned": "Renvoyé au membre",
+  "projectWaitingHelp": "Ce temps ne compte dans aucun total tant qu’il n’est pas accepté.",
   "projectsAddKind": "+ {kind}",
   "projectsAddToTeam": "Ajouter à l’équipe",
   "projectsAllDocuments": "{count, plural, one{Tous les documents ({count})} other{Tous les documents ({count})}}",
@@ -27281,6 +27287,7 @@
   "rosterUsePass": "Utiliser une carte",
   "ruleCanDecideNow": "Peuvent décider maintenant : {who}",
   "ruleOnlyYou": "Vous seul : vous décidez des vôtres",
+  "ruleShortForDecider": "{required, plural, one{{required} approbation} other{{required} approbations}}, mais quand l’une de ces personnes demande, {people, plural, =0{personne d’autre ne peut approuver} one{{people} seule personne peut approuver} other{seules {people} personnes peuvent approuver}}",
   "saftContactIntro": "Le fichier de l’administration nomme une personne de contact, et celui du Luxembourg aussi un téléphone. Elle n’est écrite que dans ce fichier.",
   "saftContactTitle": "Contact pour ce fichier",
   "saftDocumentsOnly": "Documents seuls",

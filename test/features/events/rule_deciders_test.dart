@@ -52,7 +52,7 @@ void main() {
 
   test('five names at most, then how many more; invented names while filming', () {
     final l10n = AppLocalizationsEn();
-    final people = <Decider>[for (var i = 0; i < 7; i++) (id: 'm$i', isOwner: i == 0, isAdmin: true)];
+    final people = <Decider>[for (var i = 0; i < 7; i++) (id: 'm$i', isOwner: i == 0, isAdmin: true, asks: true)];
     final names = {for (var i = 0; i < 7; i++) 'm$i': 'Person$i'};
     expect(
       ruleDecidersText(l10n, _rule(), people, names: names, me: 'm0'),

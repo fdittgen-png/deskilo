@@ -149,5 +149,43 @@
   "searchWordsMemberTime": "timesheet, hours worked, record hours, my hours",
   "@searchWordsMemberTime": {
     "description": "Time of members on projects: searchWordsMemberTime."
+  },
+  "projectWaitingHelp": "This time counts in no total until it is accepted.",
+  "@projectWaitingHelp": {
+    "description": "Under the heading of the time that waits, on the page of a project"
+  },
+  "projectTimeReturned": "Returned to the member",
+  "@projectTimeReturned": {
+    "description": "The state of a time that was declined, on the page of a project"
+  },
+  "eventProjectTimeLine": "{person} worked {time} on {project} ({day}): {words}",
+  "@eventProjectTimeLine": {
+    "description": "The request about a member's time on a project: who, how long, on what, when and what they did",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "project": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "projectOpenTime": "{count, plural, one{1 time of a member still waits for a decision.} other{{count} times of members still wait for a decision.}} Decide it first, then close the project.",
+  "@projectOpenTime": {
+    "description": "Why a project is not closed: time of members waits for a decision",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -18861,6 +18861,14 @@
   "@decisionSurfaceEmptyDetail": {
     "description": "#1247: decisionSurfaceEmptyDetail"
   },
+  "declineReasonHelp": "Whoever asked reads it with their request.",
+  "@declineReasonHelp": {
+    "description": "Help under the words of a decline"
+  },
+  "declineReasonUnknown": "This server cannot keep a reason yet. Decline without a reason.",
+  "@declineReasonUnknown": {
+    "description": "A decline with words on a server that cannot keep them"
+  },
   "decorCouch": "Couch",
   "@decorCouch": {
     "description": "#3074 the plan's drawn shapes: decorCouch"
@@ -24779,6 +24787,27 @@
         "type": "String"
       },
       "note": {
+        "type": "String"
+      }
+    }
+  },
+  "eventProjectTimeLine": "{person} worked {time} on {project} ({day}): {words}",
+  "@eventProjectTimeLine": {
+    "description": "The request about a member's time on a project: who, how long, on what, when and what they did",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "project": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "words": {
         "type": "String"
       }
     }
@@ -55863,6 +55892,15 @@
   "@profilesTitle": {
     "description": "Profile switcher screen (#89): one profile per workspace membership"
   },
+  "projectOpenTime": "{count, plural, one{1 time of a member still waits for a decision.} other{{count} times of members still wait for a decision.}} Decide it first, then close the project.",
+  "@projectOpenTime": {
+    "description": "Why a project is not closed: time of members waits for a decision",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "projectScheduleChangeTask": "Change task",
   "@projectScheduleChangeTask": {
     "description": "calendar: title of the form of a task of a project schedule"
@@ -55964,6 +56002,14 @@
   "projectTeamRateSet": "Set rate",
   "@projectTeamRateSet": {
     "description": "Time of members on projects: projectTeamRateSet."
+  },
+  "projectTimeReturned": "Returned to the member",
+  "@projectTimeReturned": {
+    "description": "The state of a time that was declined, on the page of a project"
+  },
+  "projectWaitingHelp": "This time counts in no total until it is accepted.",
+  "@projectWaitingHelp": {
+    "description": "Under the heading of the time that waits, on the page of a project"
   },
   "projectsAddKind": "+ {kind}",
   "@projectsAddKind": {
@@ -66369,6 +66415,18 @@
   "ruleOnlyYou": "Only you: you decide your own",
   "@ruleOnlyYou": {
     "description": "On a validation rule: the reader is the only person who can decide"
+  },
+  "ruleShortForDecider": "{required, plural, one{1 approval} other{{required} approvals}}, but {people, plural, =0{nobody else can approve} one{only 1 person can approve} other{only {people} people can approve}} when one of them asks",
+  "@ruleShortForDecider": {
+    "description": "An approval rule that has enough people until one of them asks: nobody decides their own request",
+    "placeholders": {
+      "required": {
+        "type": "int"
+      },
+      "people": {
+        "type": "int"
+      }
+    }
   },
   "saftContactIntro": "The authority's file names a contact person, and Luxembourg's a telephone too. It is written into this file only.",
   "@saftContactIntro": {

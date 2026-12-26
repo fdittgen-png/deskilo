@@ -14058,6 +14058,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get decisionSurfaceEmptyDetail => 'Everything is answered.';
 
   @override
+  String get declineReasonHelp => 'Whoever asked reads it with their request.';
+
+  @override
+  String get declineReasonUnknown =>
+      'This server cannot keep a reason yet. Decline without a reason.';
+
+  @override
   String get decorCouch => 'Couch';
 
   @override
@@ -18478,6 +18485,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'other': 'another incident',
     });
     return 'A privacy incident was recorded: $_temp0. $note';
+  }
+
+  @override
+  String eventProjectTimeLine(
+    String person,
+    String time,
+    String project,
+    String day,
+    String words,
+  ) {
+    return '$person worked $time on $project ($day): $words';
   }
 
   @override
@@ -42055,6 +42073,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profilesTitle => 'Profiles';
 
   @override
+  String projectOpenTime(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times of members still wait for a decision.',
+      one: '1 time of a member still waits for a decision.',
+    );
+    return '$_temp0 Decide it first, then close the project.';
+  }
+
+  @override
   String get projectScheduleChangeTask => 'Change task';
 
   @override
@@ -42132,6 +42161,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectTeamRateSet => 'Set rate';
+
+  @override
+  String get projectTimeReturned => 'Returned to the member';
+
+  @override
+  String get projectWaitingHelp =>
+      'This time counts in no total until it is accepted.';
 
   @override
   String projectsAddKind(String kind) {
@@ -50319,6 +50355,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ruleOnlyYou => 'Only you: you decide your own';
+
+  @override
+  String ruleShortForDecider(int required, int people) {
+    String _temp0 = intl.Intl.pluralLogic(
+      required,
+      locale: localeName,
+      other: '$required approvals',
+      one: '1 approval',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      people,
+      locale: localeName,
+      other: 'only $people people can approve',
+      one: 'only 1 person can approve',
+      zero: 'nobody else can approve',
+    );
+    return '$_temp0, but $_temp1 when one of them asks';
+  }
 
   @override
   String get saftContactIntro =>

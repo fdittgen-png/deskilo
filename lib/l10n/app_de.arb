@@ -7243,6 +7243,8 @@
   "@decisionSurfaceEmptyDetail": {
     "description": "#1247: decisionSurfaceEmptyDetail"
   },
+  "declineReasonHelp": "Wer gefragt hat, liest es bei der Anfrage.",
+  "declineReasonUnknown": "Dieser Server kann noch keinen Grund festhalten. Lehnen Sie ohne Grund ab.",
   "decorCouch": "Sofa",
   "decorDoor": "Tür",
   "decorKitchen": "Küche",
@@ -9987,6 +9989,7 @@
       }
     }
   },
+  "eventProjectTimeLine": "{person} hat {time} an {project} gearbeitet ({day}): {words}",
   "eventPurchaseHoldEnded": "Die Gutschrift {credit} hat die Zurückhaltung der Rechnung {bill} beendet.",
   "eventPurchaseTaxQualified": "{actor} hat die Umsatzsteuer der Rechnung {reference} angegeben",
   "eventQuotaRequested": "{actor} beantragt {halfDays, plural, one{1 zusätzlichen halben Tag} other{{halfDays} zusätzliche halbe Tage}} für {period}",
@@ -22474,6 +22477,7 @@
     "description": "#974 profiles site: profilesSitePick"
   },
   "profilesTitle": "Profile",
+  "projectOpenTime": "{count, plural, one{1 Zeit eines Mitglieds wartet noch auf eine Entscheidung.} other{{count} Zeiten von Mitgliedern warten noch auf eine Entscheidung.}} Entscheiden Sie zuerst darüber, dann schließen Sie das Projekt ab.",
   "projectScheduleChangeTask": "Aufgabe ändern",
   "projectScheduleDaysProblem": "Geben Sie eine ganze Zahl von 0 bis 2000 ein.",
   "projectScheduleDoneProblem": "Geben Sie beide Tage an, das Ende nicht vor dem Beginn.",
@@ -22497,6 +22501,8 @@
   "projectTeamRateHelp": "Er gilt für Zeit, die ab jetzt erfasst wird. Bereits erfasste Zeit behält ihren Satz.",
   "projectTeamRateOf": "Satz von {name}",
   "projectTeamRateSet": "Satz festlegen",
+  "projectTimeReturned": "Zurück beim Mitglied",
+  "projectWaitingHelp": "Diese Zeit zählt in keiner Summe, bis sie angenommen ist.",
   "projectsAddKind": "+ {kind}",
   "projectsAddToTeam": "Ins Team aufnehmen",
   "projectsAllDocuments": "{count, plural, one{Alle Dokumente ({count})} other{Alle Dokumente ({count})}}",
@@ -27281,6 +27287,7 @@
   "rosterUsePass": "Karte verwenden",
   "ruleCanDecideNow": "Können jetzt entscheiden: {who}",
   "ruleOnlyYou": "Nur Sie: Sie entscheiden über Ihr Eigenes",
+  "ruleShortForDecider": "{required, plural, one{1 Freigabe} other{{required} Freigaben}}, aber wenn eine dieser Personen selbst fragt, {people, plural, =0{kann niemand sonst freigeben} one{kann nur 1 Person freigeben} other{können nur {people} Personen freigeben}}",
   "saftContactIntro": "Die Datei der Behörde nennt eine Ansprechperson, die luxemburgische auch eine Telefonnummer. Sie wird nur in diese Datei geschrieben.",
   "saftContactTitle": "Ansprechperson für diese Datei",
   "saftDocumentsOnly": "Nur Belege",

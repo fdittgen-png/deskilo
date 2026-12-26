@@ -34,5 +34,9 @@
   "projectTeamRateSet": "Satz festlegen",
   "projectTeamRateOf": "Satz von {name}",
   "projectTeamRateHelp": "Er gilt für Zeit, die ab jetzt erfasst wird. Bereits erfasste Zeit behält ihren Satz.",
-  "searchWordsMemberTime": "Stundenzettel, Arbeitsstunden, Stunden erfassen, meine Stunden"
+  "searchWordsMemberTime": "Stundenzettel, Arbeitsstunden, Stunden erfassen, meine Stunden",
+  "projectWaitingHelp": "Diese Zeit zählt in keiner Summe, bis sie angenommen ist.",
+  "projectTimeReturned": "Zurück beim Mitglied",
+  "eventProjectTimeLine": "{person} hat {time} an {project} gearbeitet ({day}): {words}",
+  "projectOpenTime": "{count, plural, one{1 Zeit eines Mitglieds wartet noch auf eine Entscheidung.} other{{count} Zeiten von Mitgliedern warten noch auf eine Entscheidung.}} Entscheiden Sie zuerst darüber, dann schließen Sie das Projekt ab."
 }

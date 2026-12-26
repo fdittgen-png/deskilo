@@ -21,6 +21,9 @@ abstract final class TextLimits {
   /// The reason given when asking to delete a reservation (request_reservation_deletion, 0121).
   static const int reservationDeletionReason = 300;
 
+  /// Why a request was declined (event_decisions.reason, decline_event_v1).
+  static const int declineReason = 500;
+
   /// The reason an operator gives for an assistant eligibility grant (0360).
   static const int instanceGrantReason = 500;
 

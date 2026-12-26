@@ -242,7 +242,7 @@ class ValidationSettingsScreen extends ConsumerWidget {
     final people = switch (ref.watch(workspaceMembersProvider).settled) {
       final members? => [
         for (final m in members)
-          if (m.status == MemberStatus.active && !m.isManaged) (id: m.id, isOwner: m.isOwner, isAdmin: m.isAdmin),
+          if (m.status == MemberStatus.active && !m.isManaged) (id: m.id, isOwner: m.isOwner, isAdmin: m.isAdmin, asks: !m.isKiosk),
       ],
       null => null,
     };

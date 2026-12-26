@@ -34,5 +34,9 @@
   "projectTeamRateSet": "Fijar tarifa",
   "projectTeamRateOf": "Tarifa de {name}",
   "projectTeamRateHelp": "Vale para el tiempo que se registre a partir de ahora. El tiempo ya registrado conserva su tarifa.",
-  "searchWordsMemberTime": "hoja de horas, horas trabajadas, registrar horas, mis horas"
+  "searchWordsMemberTime": "hoja de horas, horas trabajadas, registrar horas, mis horas",
+  "projectWaitingHelp": "Este tiempo no cuenta en ningún total hasta que se acepte.",
+  "projectTimeReturned": "Devuelto al miembro",
+  "eventProjectTimeLine": "{person} trabajó {time} en {project} ({day}): {words}",
+  "projectOpenTime": "{count, plural, one{1 tiempo de un miembro aún espera una decisión.} other{{count} tiempos de miembros aún esperan una decisión.}} Decide primero y después cierra el proyecto."
 }

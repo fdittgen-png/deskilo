@@ -212,6 +212,20 @@ void main() {
     expect(find.text('Waiting for a decision'), findsOneWidget);
   });
 
+  testWidgets('the form names who can decide it, never the one who records it', (tester) async {
+    final journey = _journey(tester);
+    await _visit(tester, journey, DemoPersona.member);
+    await _tap(tester, 'member-time-add');
+    Finder says(String text) => find.descendant(of: _k('member-time-deciders'), matching: find.textContaining(text));
+    expect(says('Can decide now: '), findsOneWidget);
+    expect(says('Ada'), findsOneWidget);
+    expect(says('Bruno'), findsNothing);
+    await _visit(tester, journey, DemoPersona.owner);
+    await _tap(tester, 'member-time-add');
+    expect(says('Ada'), findsNothing, reason: 'nobody decides their own while somebody else can');
+    expect(says('Can decide now: '), findsOneWidget);
+  });
+
   testWidgets('the form says what is wrong before it asks, and the day of tomorrow is refused', (tester) async {
     final journey = _journey(tester);
     await _visit(tester, journey, DemoPersona.member);

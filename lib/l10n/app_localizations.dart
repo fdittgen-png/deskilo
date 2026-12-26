@@ -21196,6 +21196,18 @@ abstract class AppLocalizations {
   /// **'Everything is answered.'**
   String get decisionSurfaceEmptyDetail;
 
+  /// Help under the words of a decline
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever asked reads it with their request.'**
+  String get declineReasonHelp;
+
+  /// A decline with words on a server that cannot keep them
+  ///
+  /// In en, this message translates to:
+  /// **'This server cannot keep a reason yet. Decline without a reason.'**
+  String get declineReasonUnknown;
+
   /// #3074 the plan's drawn shapes: decorCouch
   ///
   /// In en, this message translates to:
@@ -28287,6 +28299,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A privacy incident was recorded: {kind, select, data_breach{a data breach} wrong_invoice{a wrong invoice} other{another incident}}. {note}'**
   String eventPrivacyIncident(String kind, String note);
+
+  /// The request about a member's time on a project: who, how long, on what, when and what they did
+  ///
+  /// In en, this message translates to:
+  /// **'{person} worked {time} on {project} ({day}): {words}'**
+  String eventProjectTimeLine(
+    String person,
+    String time,
+    String project,
+    String day,
+    String words,
+  );
 
   /// History line: the number of the credit note and of the bill
   ///
@@ -64969,6 +64993,12 @@ abstract class AppLocalizations {
   /// **'Profiles'**
   String get profilesTitle;
 
+  /// Why a project is not closed: time of members waits for a decision
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 time of a member still waits for a decision.} other{{count} times of members still wait for a decision.}} Decide it first, then close the project.'**
+  String projectOpenTime(int count);
+
   /// calendar: title of the form of a task of a project schedule
   ///
   /// In en, this message translates to:
@@ -65106,6 +65136,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set rate'**
   String get projectTeamRateSet;
+
+  /// The state of a time that was declined, on the page of a project
+  ///
+  /// In en, this message translates to:
+  /// **'Returned to the member'**
+  String get projectTimeReturned;
+
+  /// Under the heading of the time that waits, on the page of a project
+  ///
+  /// In en, this message translates to:
+  /// **'This time counts in no total until it is accepted.'**
+  String get projectWaitingHelp;
 
   /// Chip that adds an entry of a kind (time, sale, purchase, partner) to the open project.
   ///
@@ -77554,6 +77596,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Only you: you decide your own'**
   String get ruleOnlyYou;
+
+  /// An approval rule that has enough people until one of them asks: nobody decides their own request
+  ///
+  /// In en, this message translates to:
+  /// **'{required, plural, one{1 approval} other{{required} approvals}}, but {people, plural, =0{nobody else can approve} one{only 1 person can approve} other{only {people} people can approve}} when one of them asks'**
+  String ruleShortForDecider(int required, int people);
 
   /// SAF-T Financial export (#2379): why the contact is asked
   ///

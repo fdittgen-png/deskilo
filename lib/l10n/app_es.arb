@@ -7243,6 +7243,8 @@
   "@decisionSurfaceEmptyDetail": {
     "description": "#1247: decisionSurfaceEmptyDetail"
   },
+  "declineReasonHelp": "Quien lo pidió lo lee junto a su solicitud.",
+  "declineReasonUnknown": "Este servidor aún no puede guardar un motivo. Rechaza sin motivo.",
   "decorCouch": "Sofá",
   "decorDoor": "Puerta",
   "decorKitchen": "Cocina",
@@ -9987,6 +9989,7 @@
       }
     }
   },
+  "eventProjectTimeLine": "{person} trabajó {time} en {project} ({day}): {words}",
   "eventPurchaseHoldEnded": "La nota de crédito {credit} terminó la retención de la factura {bill}.",
   "eventPurchaseTaxQualified": "{actor} ha indicado el IVA de la factura {reference}",
   "eventQuotaRequested": "{actor} solicita {halfDays, plural, one{1 media jornada extra} other{{halfDays} medias jornadas extra}} para {period}",
@@ -22474,6 +22477,7 @@
     "description": "#974 profiles site: profilesSitePick"
   },
   "profilesTitle": "Perfiles",
+  "projectOpenTime": "{count, plural, one{1 tiempo de un miembro aún espera una decisión.} other{{count} tiempos de miembros aún esperan una decisión.}} Decide primero y después cierra el proyecto.",
   "projectScheduleChangeTask": "Modificar tarea",
   "projectScheduleDaysProblem": "Introduzca un número entero de 0 a 2000.",
   "projectScheduleDoneProblem": "Indique ambos días, el final no antes del comienzo.",
@@ -22497,6 +22501,8 @@
   "projectTeamRateHelp": "Vale para el tiempo que se registre a partir de ahora. El tiempo ya registrado conserva su tarifa.",
   "projectTeamRateOf": "Tarifa de {name}",
   "projectTeamRateSet": "Fijar tarifa",
+  "projectTimeReturned": "Devuelto al miembro",
+  "projectWaitingHelp": "Este tiempo no cuenta en ningún total hasta que se acepte.",
   "projectsAddKind": "+ {kind}",
   "projectsAddToTeam": "Añadir al equipo",
   "projectsAllDocuments": "{count, plural, one{Todos los documentos ({count})} other{Todos los documentos ({count})}}",
@@ -27281,6 +27287,7 @@
   "rosterUsePass": "Usar un bono",
   "ruleCanDecideNow": "Pueden decidir ahora: {who}",
   "ruleOnlyYou": "Solo usted: decide lo suyo",
+  "ruleShortForDecider": "{required, plural, one{1 aprobación} other{{required} aprobaciones}}, pero cuando una de esas personas pide algo, {people, plural, =0{nadie más puede aprobar} one{solo 1 persona puede aprobar} other{solo {people} personas pueden aprobar}}",
   "saftContactIntro": "El archivo de la administración indica una persona de contacto, y el de Luxemburgo también un teléfono. Solo se escribe en este archivo.",
   "saftContactTitle": "Contacto para este archivo",
   "saftDocumentsOnly": "Solo documentos",

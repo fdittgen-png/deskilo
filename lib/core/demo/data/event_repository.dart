@@ -13,6 +13,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
 import '../../codes/sole_decision_kind.dart';
+import '../../text/text_limits.dart';
 import 'event_visibility.dart';
 import 'fixture_clock.dart';
 
@@ -259,26 +260,26 @@ class FakeEventRepository implements EventRepository {
     }
   }
 
-  /// Why a request was declined, in the words of who declined it, by the request.
-  final declineReasons = <String, String>{};
+  /// Why [eventId] was declined, in the words of who declined it; null without any.
+  String? declineReasonOf(String eventId) =>
+      [for (final d in decisions) if (d.eventId == eventId) ?d.reason].lastOrNull;
 
   /// Declines [eventId] with [reason], as the server's decline_event_v1 does for a request of any kind.
+  @override
   Future<void> decline(String eventId, String reason) async {
     final words = reason.trim();
     if (words.isEmpty) throw _refused(DkCode.dkg11, 'a decline says why', {'field': 'reason', 'reason': 'missing'});
-    if (words.length > _mostReason) {
-      throw _refused(DkCode.dkg11, 'at most $_mostReason characters', {
+    if (words.length > TextLimits.declineReason) {
+      throw _refused(DkCode.dkg11, 'at most ${TextLimits.declineReason} characters', {
         'field': 'reason',
         'reason': 'too_long',
-        'most': _mostReason,
+        'most': TextLimits.declineReason,
       });
     }
     await respond(eventId, accept: false);
-    declineReasons[eventId] = words;
+    final own = decisions.lastIndexWhere((d) => d.eventId == eventId && !d.accept);
+    decisions[own] = decisions[own].copyWith(reason: words);
   }
-
-  /// The longest reason of a decline.
-  static const _mostReason = 500;
 
   /// Files the request for a decision on the time [entry] of a member on [project], now or at [filed], under [id] or the next
   /// one; its id. It says who, the project, the day, the length and the words, and neither a rate nor a customer.
@@ -328,9 +329,9 @@ class FakeEventRepository implements EventRepository {
         accept: accept,
         decidedBySystem: false,
         decidedAt: decided,
+        reason: reason,
       ),
     );
-    if (reason != null) declineReasons[eventId] = reason;
   }
 
   /// Tells [follow] how each request about a member's time ended, after the stores that follow the decisions already.

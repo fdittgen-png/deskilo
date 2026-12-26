@@ -22,3 +22,9 @@ final memberTimeProvider = FutureProvider.autoDispose.family<MemberTimeBook, Str
 final memberTimeActionsProvider = Provider<MemberTimeActions>(
   (ref) => MemberTimeActions(ref.watch(_repositoryProvider)),
 );
+
+/// Who can decide the time the reader records: the reader [alone], or the names of others and how many more there are.
+typedef MemberTimeDeciders = ({bool alone, List<String> who, int more});
+
+/// The [MemberTimeDeciders] the form names, filled in where the app knows the rule; null where nothing is to be said.
+final memberTimeDecidersProvider = Provider<MemberTimeDeciders?>((_) => null);

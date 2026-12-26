@@ -167,13 +167,14 @@ List<String> projectRateDays(Object error) => switch (projectRefusalOf(error)) {
   _ => const [],
 };
 
-/// The work that keeps a project open: how many entries are ready, and how many on a draft or in review.
-typedef ProjectOpenWork = ({int ready, int inReview});
+/// The work that keeps a project open: how many entries are ready, how many on a draft or in review, and how many times of
+/// members wait for a decision.
+typedef ProjectOpenWork = ({int ready, int inReview, int awaiting});
 
-/// How many entries are ready and how many on a draft, when [error] refused to close a project because of them; else null.
+/// How many entries are ready, on a draft and waiting for a decision (none on an older server), when [error] refused to close a project because of them; else null.
 ProjectOpenWork? projectOpenWork(Object error) => switch (projectRefusalOf(error)) {
   (field: RefusedField.project, reason: 'open_work', digits: _, entries: _) => switch (_detailOf(error)!) {
-    final r => (ready: r.intOrNull('ready') ?? 0, inReview: r.intOrNull('in_review') ?? 0),
+    final r => (ready: r.intOrNull('ready') ?? 0, inReview: r.intOrNull('in_review') ?? 0, awaiting: r.intOrNull('awaiting') ?? 0),
   },
   _ => null,
 };

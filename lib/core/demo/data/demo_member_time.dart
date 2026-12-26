@@ -111,7 +111,7 @@ class DemoMemberTime {
             {
               ...only(e, span),
               'state': e['review'] ?? 'posted',
-              'reason': e['review'] == demoTimeReturned ? events?.declineReasons[e['event']] : null,
+              'reason': e['review'] == demoTimeReturned ? events?.declineReasonOf('${e['event']}') : null,
             },
       ],
       'events': [

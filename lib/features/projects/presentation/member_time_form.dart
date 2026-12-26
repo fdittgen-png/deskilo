@@ -3,12 +3,15 @@
 // The form of a member's own time: on which project, the day, the hour it began, how long it took and what was done. What the
 // server would refuse is said before it is asked; what it refuses all the same stands at its field.
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart' show WidgetRef;
+import 'package:flutter_riverpod/flutter_riverpod.dart' show ConsumerWidget, WidgetRef;
 
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/l10n/decision_waits_labels.dart';
+import '../../../core/privacy/recording_providers.dart';
 import '../../../core/realtime/saved_to.dart';
 import '../../../core/text/text_limits.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/workspace_calendar.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/adaptive/task_session.dart' show TaskSession;
@@ -209,7 +212,33 @@ List<Widget> _fields(BuildContext context, _MemberTimeEditor editor, VoidCallbac
       maxLines: null,
       textCapitalization: TextCapitalization.sentences,
     ),
+    const _Deciders(),
   ];
+}
+
+/// Under the fields: who can decide the time once it is sent. Nothing where it counts at once or the rule is not read.
+class _Deciders extends ConsumerWidget {
+  const _Deciders();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final deciders = ref.watch(memberTimeDecidersProvider), l10n = context.l10n;
+    if (deciders == null) return const SizedBox.shrink();
+    final (:alone, :who, :more) = deciders;
+    final people = decisionPeople(l10n, (who: who, more: more), filming: ref.watch(recordingPrivacyProvider));
+    return Padding(
+      key: const ValueKey('member-time-deciders'),
+      padding: const EdgeInsets.only(top: AppSpacing.md),
+      child: Text(
+        alone
+            ? l10n.ruleOnlyYou
+            : people.isEmpty
+            ? l10n.decideNobody
+            : l10n.ruleCanDecideNow(people),
+        style: Theme.of(context).textTheme.bodySmall,
+      ),
+    );
+  }
 }
 
 /// Asks for the hour the work began, from [at] or nine o'clock.
