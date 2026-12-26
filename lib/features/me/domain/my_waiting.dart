@@ -20,7 +20,7 @@ class BusinessWaiting {
     final r = JsonReader.of(json, context: 'my_waiting_v1');
     var count = 0;
     DateTime? since;
-    for (final kind in const ['requests', 'joins', 'links', 'invoices']) {
+    for (final kind in const ['requests', 'joins', 'links', 'invoices', 'orders']) {
       final list = r.objectOrNull(kind);
       if (list == null) continue;
       count += list.integer('count');

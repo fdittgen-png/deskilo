@@ -1,0 +1,326 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// One quote or order that two linked businesses share: what one proposed, what the other answered, and its terms. The
+// terms are all either side reads of the other's document.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+import 'package:meta/meta.dart';
+
+/// The side of the open business in a shared order.
+enum CounterpartSide { seller, buyer }
+
+/// The document a proposal was made from.
+enum CounterpartKind {
+  quote('quote'),
+  salesOrder('sales_order'),
+  purchaseOrder('purchase_order');
+
+  const CounterpartKind(this.wire);
+
+  /// The kind in the server's word.
+  final String wire;
+
+  /// The kind the server names [wire]; a quote, a sales order or a purchase order.
+  static CounterpartKind of(String wire) => values.firstWhere((k) => k.wire == wire);
+}
+
+/// Where a proposal stands.
+enum CounterpartState {
+  /// Sent, and not answered.
+  proposed,
+
+  /// Accepted: both businesses have their document.
+  linked,
+
+  /// Sent back with a reason.
+  refused,
+
+  /// The link between the businesses has ended; the documents stay.
+  ended;
+
+  /// The state the server names [wire]; one this app does not know offers nothing, as an ended one.
+  static CounterpartState of(String wire) => values.asNameMap()[wire] ?? ended;
+}
+
+/// Whether a line of a proposal has an item at the business that received it.
+enum CounterpartLineItem {
+  mapped,
+  service,
+  unmapped;
+
+  /// The answer the server names [wire]; an unknown one offers nothing, as a service.
+  static CounterpartLineItem of(String wire) => values.asNameMap()[wire] ?? service;
+}
+
+/// One line of the shared terms.
+@immutable
+class CounterpartLine {
+  const CounterpartLine({
+    required this.id,
+    required this.description,
+    required this.quantity,
+    required this.unitPriceCents,
+    this.unit = '',
+    this.articleCode = '',
+  });
+
+  /// Reads one line of a payload.
+  factory CounterpartLine.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'counterparts_v1 line');
+    return CounterpartLine(
+      id: r.string('id'),
+      description: r.stringOr('description'),
+      quantity: num.parse('${r.raw('quantity')}'),
+      unitPriceCents: r.integer('unit_price_cents'),
+      unit: r.objectOrNull('unit')?.stringOrNull('label') ?? '',
+      articleCode: r.stringOrNull('article_code')?.trim() ?? '',
+    );
+  }
+
+  final String id;
+  final String description;
+  final num quantity;
+  final int unitPriceCents;
+
+  /// The unit as the sender names it; empty for none.
+  final String unit;
+
+  /// The supplier's article code; empty when the line names none.
+  final String articleCode;
+
+  /// The line's net amount.
+  int get netCents => (quantity * unitPriceCents).round();
+}
+
+/// The terms the two businesses share: nothing else of a document passes between them.
+@immutable
+class CounterpartTerms {
+  const CounterpartTerms({
+    required this.reference,
+    required this.currency,
+    required this.netCents,
+    required this.lines,
+    this.validUntil,
+    this.wantedOn,
+  });
+
+  /// Reads a payload.
+  factory CounterpartTerms.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'counterparts_v1 payload');
+    return CounterpartTerms(
+      reference: r.stringOr('reference'),
+      currency: r.string('currency'),
+      netCents: r.integer('net_cents'),
+      validUntil: r.dateTimeOrNull('valid_until'),
+      wantedOn: r.dateTimeOrNull('wanted_on'),
+      lines: [for (final l in r.requiredList('lines')) CounterpartLine.fromJson(l)],
+    );
+  }
+
+  final String reference;
+  final String currency;
+  final int netCents;
+  final DateTime? validUntil;
+  final DateTime? wantedOn;
+  final List<CounterpartLine> lines;
+}
+
+/// One version of a proposal, and why it was sent back when it was.
+@immutable
+class CounterpartVersion {
+  const CounterpartVersion({required this.version, required this.terms, required this.proposedAt, this.reason = ''});
+
+  final int version;
+  final CounterpartTerms terms;
+  final DateTime proposedAt;
+  final String reason;
+}
+
+/// One thing that is different in a version from the one before it.
+sealed class CounterpartChange {
+  const CounterpartChange();
+}
+
+/// A line that was not there before.
+class LineAdded extends CounterpartChange {
+  const LineAdded(this.line);
+  final CounterpartLine line;
+}
+
+/// A line that is no longer there.
+class LineRemoved extends CounterpartChange {
+  const LineRemoved(this.line);
+  final CounterpartLine line;
+}
+
+/// A line whose quantity, price or words are different.
+class LineChanged extends CounterpartChange {
+  const LineChanged(this.before, this.after);
+  final CounterpartLine before;
+  final CounterpartLine after;
+}
+
+/// The day wanted or the end of the offer is different.
+class DatesChanged extends CounterpartChange {
+  const DatesChanged();
+}
+
+/// What [now] changed against [before], in the order of the lines of [now] and then the removed ones.
+List<CounterpartChange> changesOf(CounterpartTerms before, CounterpartTerms now) {
+  final old = {for (final l in before.lines) l.id: l};
+  final ids = {for (final l in now.lines) l.id};
+  return [
+    for (final l in now.lines)
+      if (old[l.id] case final was?) ...[
+        if (was.quantity != l.quantity ||
+            was.unitPriceCents != l.unitPriceCents ||
+            was.description != l.description ||
+            was.unit != l.unit ||
+            was.articleCode != l.articleCode)
+          LineChanged(was, l),
+      ] else
+        LineAdded(l),
+    for (final l in before.lines)
+      if (!ids.contains(l.id)) LineRemoved(l),
+    if (before.validUntil != now.validUntil || before.wantedOn != now.wantedOn) const DatesChanged(),
+  ];
+}
+
+/// One order two linked businesses share, as the open business sees it.
+@immutable
+class Counterpart {
+  const Counterpart({
+    required this.id,
+    required this.side,
+    required this.partner,
+    required this.origin,
+    required this.received,
+    required this.state,
+    required this.version,
+    required this.revision,
+    required this.terms,
+    required this.proposedAt,
+    this.canAnswer = false,
+    this.canAddItems = false,
+    this.reason = '',
+    this.documents = const {},
+    this.versions = const [],
+    this.items = const {},
+  });
+
+  /// Reads one row of `counterparts_v1`.
+  factory Counterpart.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'counterparts_v1');
+    final documents = r.objectOrEmpty('documents');
+    return Counterpart(
+      id: r.string('id'),
+      side: r.string('side') == 'seller' ? CounterpartSide.seller : CounterpartSide.buyer,
+      partner: r.stringOr('partner_name'),
+      origin: CounterpartKind.of(r.string('origin')),
+      received: r.isTrue('received'),
+      state: CounterpartState.of(r.string('state')),
+      version: r.integer('version'),
+      revision: r.integer('revision'),
+      terms: CounterpartTerms.fromJson(r.raw('payload')),
+      proposedAt: r.dateTime('proposed_at'),
+      canAnswer: r.isTrue('can_answer'),
+      canAddItems: r.isTrue('can_add_items'),
+      reason: r.stringOr('reason'),
+      documents: {
+        for (final kind in CounterpartKind.values)
+          if (documents[kind.wire] case final String id) kind: id,
+      },
+      versions: [
+        for (final v in r.listOrAbsent('versions'))
+          if (JsonReader.of(v, context: 'counterparts_v1 version') case final e)
+            CounterpartVersion(
+              version: e.integer('version'),
+              terms: CounterpartTerms.fromJson(e.raw('payload')),
+              proposedAt: e.dateTime('proposed_at'),
+              reason: e.stringOr('reason'),
+            ),
+      ],
+      items: {
+        for (final l in r.listOrAbsent('lines'))
+          if (JsonReader.of(l, context: 'counterparts_v1 lines') case final e)
+            e.string('id'): (state: CounterpartLineItem.of(e.string('item')), itemId: e.stringOrNull('item_id')),
+      },
+    );
+  }
+
+  final String id;
+  final CounterpartSide side;
+
+  /// The name of the other business.
+  final String partner;
+  final CounterpartKind origin;
+
+  /// Whether the open business received the proposal; else it sent it.
+  final bool received;
+  final CounterpartState state;
+  final int version;
+
+  /// The revision of the sender's document the current version was made from.
+  final int revision;
+  final CounterpartTerms terms;
+  final DateTime proposedAt;
+
+  /// Whether the open business can answer now.
+  final bool canAnswer;
+
+  /// Whether a line can become an item of the open business.
+  final bool canAddItems;
+
+  /// Why it was sent back; empty when it was not.
+  final String reason;
+
+  /// The documents of the open business, by kind.
+  final Map<CounterpartKind, String> documents;
+
+  /// Every version, the oldest first and the current one last.
+  final List<CounterpartVersion> versions;
+
+  /// The item of each line at the business that received the proposal, by the line's id.
+  final Map<String, ({CounterpartLineItem state, String? itemId})> items;
+}
+
+/// What an accepted proposal made at the business that accepted it.
+typedef MadeCounterpart = ({CounterpartKind kind, String documentId});
+
+/// What became of a line that was added to the items.
+typedef AddedItem = ({String itemId, bool nextOrderFindsIt});
+
+/// The shared orders of linked businesses.
+abstract interface class CounterpartRepository {
+  /// Every shared order the person may read in [workspaceId]; null on a server that knows none.
+  Future<List<Counterpart>?> of(String workspaceId);
+
+  /// Sends revision [revision] of the document to the business its customer or supplier is, once per [requestId].
+  Future<void> propose(
+    String workspaceId,
+    CounterpartKind kind,
+    String documentId, {
+    required int revision,
+    required String requestId,
+  });
+
+  /// Accepts [version] of the proposal; asked again after a lost answer it names the same document.
+  Future<MadeCounterpart> accept(String workspaceId, String id, {required int version, required String requestId});
+
+  /// Sends [version] of the proposal back with a [reason].
+  Future<void> refuse(
+    String workspaceId,
+    String id, {
+    required int version,
+    required String reason,
+    required String requestId,
+  });
+
+  /// Makes the line [lineId] an item of the open business, once.
+  Future<AddedItem> addItem(
+    String workspaceId,
+    String id,
+    String lineId, {
+    required int version,
+    required String requestId,
+  });
+}
