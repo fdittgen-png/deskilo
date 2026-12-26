@@ -646,7 +646,9 @@ La guida alla configurazione porta la Sua attività al suo primo obiettivo: la p
 3. Il passo successivo si trova su una scheda. Tocchi **Continua**, compili la pagina e salvi.
 4. Dove la scheda mostra **Valori abituali**, l'app ha scelto ciò che prende la maggior parte delle attività del Suo tipo. Tocchi **Mantieni** per accettare o **Modifica** per indicare i Suoi.
 5. Faccia l'altro passo dell'obiettivo. Ora la riga dice «1 di 2 fatti».
-6. Quando la scheda dice **È tutto pronto**, tocchi il suo pulsante: apre una nuova fattura, il calendario, la pianta o le quote.
+6. Quando la scheda dice **Può ricevere la Sua prima prenotazione.** o la stessa cosa per la fattura o la quota, tocchi il suo pulsante: apre una nuova fattura, il calendario, la pianta o le quote.
+
+La guida dice anche se quella prima prenotazione o fattura è davvero possibile. Una frase come **Può ricevere la Sua prima prenotazione.** significa che DesKilo lo ha appena verificato. Altrimenti la guida nomina l’unica cosa che manca, per esempio **Tutte le lezioni sono al completo.**, con il pulsante per la pagina in cui rimediare. **Impossibile verificare** significa che per ora nessuno lo sa, quindi non è un sì: tocchi **Riprova**. La stessa frase si trova nella panoramica e in **Controlla e apri**.
 
 *Il primo obiettivo di ogni tipo di attività*
 

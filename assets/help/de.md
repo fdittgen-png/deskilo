@@ -616,7 +616,9 @@ Der Einrichtungsassistent führt Ihr Unternehmen zu seinem ersten Ziel: der erst
 3. Der nächste Schritt steht auf einer Karte. Tippen Sie auf **Weiter**, füllen Sie die Seite aus und speichern Sie.
 4. Wo die Karte **Übliche Werte** zeigt, hat die App gewählt, was die meisten Unternehmen Ihrer Art nehmen. Tippen Sie auf **Beibehalten**, um zuzustimmen, oder auf **Ändern**, um eigene Werte zu setzen.
 5. Erledigen Sie den anderen Schritt des Ziels. Jetzt steht dort „1 von 2 erledigt“.
-6. Wenn auf der Karte **Alles ist bereit** steht, tippen Sie auf ihren Knopf: Er öffnet eine neue Rechnung, den Kalender, den Plan oder die Beiträge.
+6. Wenn auf der Karte **Sie können die erste Buchung annehmen.** oder dasselbe über Ihre Rechnung oder Ihren Beitrag steht, tippen Sie auf ihren Knopf: Er öffnet eine neue Rechnung, den Kalender, den Plan oder die Beiträge.
+
+Der Assistent sagt auch, ob diese erste Buchung oder Rechnung wirklich möglich ist. Ein Satz wie **Sie können die erste Buchung annehmen.** heißt: DesKilo hat es gerade geprüft. Sonst nennt der Assistent das eine, das fehlt, zum Beispiel **Alle Kurstermine sind ausgebucht.**, mit der Schaltfläche zu der Seite, auf der Sie es ergänzen. **Konnte nicht geprüft werden** heißt, dass es im Moment niemand weiß; es ist also kein Ja. Tippen Sie auf **Erneut versuchen**. Derselbe Satz steht in der Übersicht und unter **Prüfen und live gehen**.
 
 *Das erste Ziel jeder Art von Unternehmen*
 
@@ -10218,6 +10220,8 @@ Sie möchten das Ganze überblicken, bevor Sie etwas auswählen. DesKilo glieder
 **Zielgruppe:** Inhaber · Mitinhaber · Administrator:in
 
 Der Einrichtungsassistent bleibt im Menü unter **Workspace einrichten** > **Bereich konfigurieren**. Er nennt das erste Ziel Ihres Unternehmens und die Schritte davor, höchstens zwei, mit einer Zeile wie „1 von 2 erledigt“. Nur diese sind für den Anfang nötig. Was warten kann, steht unter **Später**, was fertig ist, unter **Erledigt**. Ist das Ziel erreicht, verschwindet seine Überschrift. **Prüfen und live gehen** zeigt, was bereit ist und was noch offen ist. Siehe [das erste Ziel jeder Art von Unternehmen](help:user.start.questionnaire).
+
+Der Assistent sagt auch, ob diese erste Buchung oder Rechnung wirklich möglich ist. Ein Satz wie **Sie können die erste Buchung annehmen.** heißt: DesKilo hat es gerade geprüft. Sonst nennt der Assistent das eine, das fehlt, zum Beispiel **Alle Kurstermine sind ausgebucht.**, mit der Schaltfläche zu der Seite, auf der Sie es ergänzen. **Konnte nicht geprüft werden** heißt, dass es im Moment niemand weiß; es ist also kein Ja. Tippen Sie auf **Erneut versuchen**. Derselbe Satz steht in der Übersicht und unter **Prüfen und live gehen**.
 
 Sie möchten den kürzesten Weg zu einem Space, den man buchen kann. Die App führt eine Bereitschaftsliste namens **Einrichtung dieses Workspace** und sagt Inhabern auf dem Bildschirm Reservieren unter *Bevor hier jemand buchen kann*, was noch fehlt.
 

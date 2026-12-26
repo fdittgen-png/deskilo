@@ -646,7 +646,9 @@ La guía de configuración lleva su empresa a su primer objetivo: la primera fac
 3. El siguiente paso está en una tarjeta. Toque **Continuar**, rellene la página y guarde.
 4. Donde la tarjeta muestra **Valores habituales**, la aplicación ha elegido lo que toma la mayoría de las empresas de su tipo. Toque **Conservar** para aceptar o **Cambiar** para poner los suyos.
 5. Haga el otro paso del objetivo. La línea dice ahora «1 de 2 hechos».
-6. Cuando la tarjeta diga **Todo está listo**, toque su botón: abre una factura nueva, el calendario, el plano o las cuotas.
+6. Cuando la tarjeta diga **Ya puede recibir su primera reserva.** o lo mismo sobre su factura o su cuota, toque su botón: abre una factura nueva, el calendario, el plano o las cuotas.
+
+La guía dice también si esa primera reserva o factura es realmente posible. Una frase como **Ya puede recibir su primera reserva.** significa que DesKilo acaba de comprobarlo. Si no, la guía nombra lo único que falta, por ejemplo **Todas las clases están completas.**, con el botón a la página donde lo resuelve. **No se pudo comprobar** significa que nadie lo sabe por ahora, así que no es un sí: toque **Reintentar**. La misma frase está en el resumen y en **Revisar y abrir**.
 
 *El primer objetivo de cada tipo de negocio*
 

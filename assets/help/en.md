@@ -616,7 +616,9 @@ The setup guide leads your business to its first goal: the first invoice, the fi
 3. The next step stands on a card. Tap **Continue**, fill in the page and save.
 4. Where the card shows **Usual values**, the app has chosen what most businesses of your kind take. Tap **Keep** to say yes, or **Change** to set your own.
 5. Do the other step of the goal. The line now says "1 of 2 done".
-6. When the card says **Everything is ready**, tap its button: it opens a new invoice, the calendar, the plan or the fees.
+6. When the card says **You can take your first booking.** or the same about your invoice or your fee, tap its button: it opens a new invoice, the calendar, the plan or the fees.
+
+The guide also says whether that first booking or invoice is really possible. A sentence such as **You can take your first booking.** means that DesKilo has just checked it. Otherwise the guide names the one thing that is missing, for example **Every class is full.**, with the button to the page where you put it right. **Could not be checked** means that nobody knows at the moment, so it is not a yes: tap **Try again**. The same line stands on the overview and under **Check and go live**.
 
 *The first goal of each kind of business*
 
@@ -10218,6 +10220,8 @@ You want a picture of the whole before you choose anything. DesKilo groups its f
 **Audience:** Owner · Co-owner · Administrator
 
 The setup guide stays in the menu under **Workspace setup** > **Configure workspace**. It names the first goal of your business and the steps before it, at most two, with a line such as "1 of 2 done". Only these are needed to begin. What can wait stands under **Later**, what is finished under **Done**. Once the goal is reached, its heading goes. **Check and go live** shows what is ready and what is still open. See [the first goal of each kind of business](help:user.start.questionnaire).
+
+The guide also says whether that first booking or invoice is really possible. A sentence such as **You can take your first booking.** means that DesKilo has just checked it. Otherwise the guide names the one thing that is missing, for example **Every class is full.**, with the button to the page where you put it right. **Could not be checked** means that nobody knows at the moment, so it is not a yes: tap **Try again**. The same line stands on the overview and under **Check and go live**.
 
 You want to know the shortest road to a space people can book. The app keeps a readiness list called **Setting up this space** and, on the Reserve screen, tells owners **Before anyone can book here** what is missing.
 
