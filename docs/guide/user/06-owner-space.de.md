@@ -868,7 +868,7 @@ Sie führen, was Ihr Unternehmen verkauft, um seine Termine zu bezahlen: eine Me
 
 - Die Karte erscheint, wenn die Funktion **Sitzungskarten** eingeschaltet ist und Sie die Leistungen verwalten dürfen.
 - Mit eingeschaltetem **Katalog der Mitgliedschaften und Karten** ist diese Seite der Katalog, beschränkt auf das, was in Sitzungen gezählt wird, und die Karten und Mitgliedschaften des Studios werden dort geändert.
-- Ist eine Ihrer Leistungskategorien eine [Aktivität](help:user.money.service.categories.activity), stehen die Karten zusammen unter der Aktivität, für die sie gelten: beim Verkauf, beim Kauf eines Platzes in einem Kurs und auf dieser Seite, solange der Katalog aus ist. Eine Karte für mehr als eine steht unter **Mehrere Aktivitäten**, eine Karte für alles unter **Alle Aktivitäten**.
+- Ist eine Ihrer Leistungskategorien eine [Aktivität](help:user.money.service.categories.activity), stehen die Karten zusammen unter der Aktivität, für die sie gelten: beim Verkauf, beim Kauf eines Platzes in einem Kurs und auf dieser Seite, ob der Katalog ein- oder ausgeschaltet ist. Eine Karte für mehr als eine steht unter **Mehrere Aktivitäten**, eine Karte für alles unter **Alle Aktivitäten**.
 - Eine Änderung gilt ab dem nächsten Verkauf. Was jemand bereits besitzt, behält die Bedingungen, zu denen es verkauft wurde.
 - Zwei aktive Produkte werden nie als derselbe Kassenartikel verkauft.
 - Hat jemand das Produkt geändert, seit Sie es geöffnet haben, wird Ihre Änderung abgelehnt und die Liste neu geladen.

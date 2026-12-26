@@ -868,7 +868,7 @@ Vous tenez ce que votre entreprise vend pour payer ses séances : une carte de p
 
 - La carte apparaît quand la fonction **Cartes de séances** est active et que vous pouvez gérer les prestations.
 - Avec le **Catalogue des abonnements et carnets** activé, cette page est le catalogue limité à ce qui se compte en séances, et les carnets et abonnements du studio s'y modifient.
-- Quand l'une de vos catégories de services est une [activité](help:user.money.service.categories.activity), les cartes sont réunies sous l'activité à laquelle elles servent : à la vente, à l'achat d'une place dans un cours, et sur cette page tant que le catalogue est désactivé. Une carte pour plus d'une activité figure sous **Plusieurs activités**, une carte pour tout sous **Toutes les activités**.
+- Quand l'une de vos catégories de services est une [activité](help:user.money.service.categories.activity), les cartes sont réunies sous l'activité à laquelle elles servent : à la vente, à l'achat d'une place dans un cours, et sur cette page, que le catalogue soit activé ou non. Une carte pour plus d'une activité figure sous **Plusieurs activités**, une carte pour tout sous **Toutes les activités**.
 - Une modification vaut pour la prochaine vente. Ce qu'une personne détient déjà garde les conditions de sa vente.
 - Deux produits actifs ne sont jamais vendus comme le même article de caisse.
 - Si quelqu'un a modifié le produit depuis que vous l'avez ouvert, votre modification est refusée et la liste est relue.

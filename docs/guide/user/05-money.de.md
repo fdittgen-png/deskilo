@@ -980,7 +980,7 @@ Alles, was ein Kunde kauft, um das Unternehmen zu nutzen, steht auf einer Seite:
 - Ein Tagespaket gilt bis zum Ende des Monats, in dem es gekauft wurde; eine Karte für ihre Monate oder ohne Ablauf.
 - Mit eingeschaltetem Katalog nutzt eine Platzbuchung über den Monatsanteil hinaus die in Halbtagen gezählten Karten des Mitglieds, die zuerst ablaufenden zuerst; eine stornierte oder verschobene Buchung gibt die Halbtage zurück.
 - Die Seite dient zum Lesen und Finden: Ein Eintrag wird weiterhin auf der Seite geändert, die ihn führt.
-- Wird eine Karte verkauft oder ein Platz in einem Kurs mit einer Karte gekauft, stehen die Karten zusammen unter der [Aktivität](help:user.money.service.categories.activity), für die sie gelten.
+- In jeder Liste stehen die Karten und Mitgliedschaften des Studios zusammen unter der [Aktivität](help:user.money.service.categories.activity), für die sie gelten, nach den Einträgen des Coworkings. Ebenso stehen sie, wenn eine Karte verkauft oder ein Platz in einem Kurs mit einer Karte gekauft wird.
 
 <!-- anchor: user.money.expense.categories -->
 ### Ausgabenkategorien

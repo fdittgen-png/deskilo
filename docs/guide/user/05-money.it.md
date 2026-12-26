@@ -980,7 +980,7 @@ Tutto ciò che un cliente acquista per usare l'azienda è su una sola pagina: gl
 - Un pacchetto di giorni è valido fino alla fine del mese in cui è stato acquistato; un carnet per i suoi mesi, o senza scadenza.
 - Con il catalogo attivo, una prenotazione di posto oltre la quota del mese usa i carnet del membro contati in mezze giornate, prima quelli che scadono prima; annullare o spostare la prenotazione restituisce le mezze giornate.
 - La pagina serve a leggere e a trovare: una voce si modifica sempre nella pagina che la gestisce.
-- Quando si vende un carnet, o con un carnet si acquista un posto in una lezione, i carnet stanno insieme sotto l'[attività](help:user.money.service.categories.activity) per cui valgono.
+- In ogni elenco, i carnet e gli abbonamenti dello studio stanno insieme sotto l'[attività](help:user.money.service.categories.activity) per cui valgono, dopo le voci del coworking. Lo stesso accade quando si vende un carnet, o con un carnet si acquista un posto in una lezione.
 
 <!-- anchor: user.money.expense.categories -->
 ### Categorie di spesa

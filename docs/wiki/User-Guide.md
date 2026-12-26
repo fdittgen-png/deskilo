@@ -3634,7 +3634,7 @@ Everything a customer buys to use the business is listed on one page: the member
 - A day package is valid to the end of the month it was bought; a carnet for its months, or without end.
 - With the catalogue on, a place booking beyond the month's share spends the member's passes counted in half days, those that expire soonest first; cancelling or moving the booking gives the half days back.
 - The page is for reading and finding: an entry is still changed on the page that keeps it.
-- When a pass is sold, or a place in a class is bought with one, the passes stand together under the [activity](#a-category-that-is-an-activity) they are for.
+- In each list, the studio's passes and memberships stand together under the [activity](#a-category-that-is-an-activity) they are for, after the coworking's entries. They stand the same way when a pass is sold, or a place in a class is bought with one.
 
 <!-- anchor: user.money.expense.categories -->
 ### Expense categories
@@ -5782,7 +5782,7 @@ You keep what your business sells to pay for its sessions: a pass of a number of
 
 - The card shows when the **Session passes** feature is on and you may manage the services.
 - With the **Passes and memberships catalogue** on, this page is the catalogue showing only what is counted in sessions, and the studio's passes and memberships are changed there.
-- With an [activity](#a-category-that-is-an-activity) among your service categories, the passes stand together under the activity they are for: when one is sold, when a place in a class is bought, and on this page while the catalogue is off. A pass for more than one stands under **Several activities**, a pass for everything under **All activities**.
+- With an [activity](#a-category-that-is-an-activity) among your service categories, the passes stand together under the activity they are for: when one is sold, when a place in a class is bought, and on this page, with the catalogue on or off. A pass for more than one stands under **Several activities**, a pass for everything under **All activities**.
 - A change applies to the next sale. What a person already holds keeps the terms it was sold with.
 - Two active products are never sold as the same till item.
 - If someone changed the product since you opened it, your change is refused and the list is read again.

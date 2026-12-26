@@ -980,7 +980,7 @@ Everything a customer buys to use the business is listed on one page: the member
 - A day package is valid to the end of the month it was bought; a carnet for its months, or without end.
 - With the catalogue on, a place booking beyond the month's share spends the member's passes counted in half days, those that expire soonest first; cancelling or moving the booking gives the half days back.
 - The page is for reading and finding: an entry is still changed on the page that keeps it.
-- When a pass is sold, or a place in a class is bought with one, the passes stand together under the [activity](help:user.money.service.categories.activity) they are for.
+- In each list, the studio's passes and memberships stand together under the [activity](help:user.money.service.categories.activity) they are for, after the coworking's entries. They stand the same way when a pass is sold, or a place in a class is bought with one.
 
 <!-- anchor: user.money.expense.categories -->
 ### Expense categories

@@ -980,7 +980,7 @@ Todo lo que un cliente compra para usar la empresa aparece en una sola página: 
 - Un paquete de días es válido hasta el final del mes en que se compró; un bono durante sus meses, o sin caducidad.
 - Con el catálogo activado, una reserva de puesto más allá de la parte del mes usa los bonos del miembro contados en medias jornadas, primero los que caducan antes; anular o mover la reserva devuelve las medias jornadas.
 - La página sirve para leer y encontrar: una entrada se sigue cambiando en la página que la gestiona.
-- Cuando se vende un bono, o se compra con uno una plaza en una clase, los bonos están juntos bajo la [actividad](help:user.money.service.categories.activity) para la que sirven.
+- En cada lista, los bonos y abonos del estudio están juntos bajo la [actividad](help:user.money.service.categories.activity) para la que sirven, después de las entradas del coworking. Lo mismo ocurre cuando se vende un bono, o se compra con uno una plaza en una clase.
 
 <!-- anchor: user.money.expense.categories -->
 ### Categorías de gastos

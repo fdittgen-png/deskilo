@@ -980,7 +980,7 @@ Tout ce qu'un client achète pour utiliser l'entreprise figure sur une seule pag
 - Un forfait de jours est valable jusqu'à la fin du mois de son achat ; un carnet pendant ses mois, ou sans limite.
 - Catalogue activé, une réservation de place au-delà de la part du mois utilise les carnets du membre comptés en demi-journées, ceux qui expirent le plus tôt d'abord ; annuler ou déplacer la réservation rend les demi-journées.
 - La page sert à lire et à retrouver : une entrée se modifie toujours sur la page qui la tient.
-- Quand un carnet est vendu, ou qu'une place dans un cours est achetée avec un carnet, les carnets sont réunis sous l'[activité](help:user.money.service.categories.activity) à laquelle ils servent.
+- Dans chaque liste, les carnets et les abonnements du studio sont réunis sous l'[activité](help:user.money.service.categories.activity) à laquelle ils servent, après les entrées du coworking. Il en va de même quand un carnet est vendu, ou qu'une place dans un cours est achetée avec un carnet.
 
 <!-- anchor: user.money.expense.categories -->
 ### Catégories de dépenses

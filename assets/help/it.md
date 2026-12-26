@@ -3478,7 +3478,7 @@ Tutto ciò che un cliente acquista per usare l'azienda è su una sola pagina: gl
 - Un pacchetto di giorni è valido fino alla fine del mese in cui è stato acquistato; un carnet per i suoi mesi, o senza scadenza.
 - Con il catalogo attivo, una prenotazione di posto oltre la quota del mese usa i carnet del membro contati in mezze giornate, prima quelli che scadono prima; annullare o spostare la prenotazione restituisce le mezze giornate.
 - La pagina serve a leggere e a trovare: una voce si modifica sempre nella pagina che la gestisce.
-- Quando si vende un carnet, o con un carnet si acquista un posto in una lezione, i carnet stanno insieme sotto l'[attività](help:user.money.service.categories.activity) per cui valgono.
+- In ogni elenco, i carnet e gli abbonamenti dello studio stanno insieme sotto l'[attività](help:user.money.service.categories.activity) per cui valgono, dopo le voci del coworking. Lo stesso accade quando si vende un carnet, o con un carnet si acquista un posto in una lezione.
 
 ### Categorie di spesa
 
@@ -5508,7 +5508,7 @@ Tiene ciò che l'attività vende per pagare le sue sessioni: un carnet di più s
 
 - La scheda compare quando la funzione **Carnet di sessioni** è attiva e può gestire i servizi.
 - Con il **Catalogo di abbonamenti e carnet** attivo, questa pagina è il catalogo limitato a ciò che si conta in sessioni, e i carnet e gli abbonamenti dello studio si modificano lì.
-- Se una delle Sue categorie di servizi è un'[attività](help:user.money.service.categories.activity), i carnet stanno insieme sotto l'attività per cui valgono: alla vendita, all'acquisto di un posto in una lezione e in questa pagina finché il catalogo è disattivato. Un carnet per più di un'attività sta sotto **Più attività**, uno per tutto sotto **Tutte le attività**.
+- Se una delle Sue categorie di servizi è un'[attività](help:user.money.service.categories.activity), i carnet stanno insieme sotto l'attività per cui valgono: alla vendita, all'acquisto di un posto in una lezione e in questa pagina, con il catalogo attivo o disattivato. Un carnet per più di un'attività sta sotto **Più attività**, uno per tutto sotto **Tutte le attività**.
 - Una modifica vale per la prossima vendita. Ciò che una persona possiede già conserva le condizioni con cui è stato venduto.
 - Due prodotti attivi non sono mai venduti come lo stesso articolo di cassa.
 - Se qualcuno ha modificato il prodotto da quando lo ha aperto, la modifica viene rifiutata e l'elenco viene riletto.
