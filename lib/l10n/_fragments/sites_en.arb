@@ -4,7 +4,7 @@
   "@featureMultiSite": {
     "description": "#945 sites: featureMultiSite"
   },
-  "featureMultiSiteDesc": "Several addresses: levels are grouped by site, each site has its own address and registration, each member a home site, and documents name the site they concern. Off: one address for the whole workspace.",
+  "featureMultiSiteDesc": "Several addresses: levels are grouped by site, each site has its own address and registration, each member a home site, and documents name the site they concern.",
   "@featureMultiSiteDesc": {
     "description": "#945 sites: featureMultiSiteDesc"
   },

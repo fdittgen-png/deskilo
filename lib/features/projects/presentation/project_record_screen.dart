@@ -37,7 +37,6 @@ import '../../../core/ui/kit/bar_title.dart';
 import '../../../core/ui/kit/form_scroll.dart' show PageTraversalPolicy;
 import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/kit/record_pane_bar.dart';
-import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/presentation/screens/purchases_desk.dart' show purchaseDocPath;
 import '../../money/presentation/widgets/purchase_order_sheet.dart';
@@ -49,6 +48,7 @@ import '../application/project_refusal.dart';
 import '../domain/project.dart';
 import '../domain/project_dates.dart' show projectDay;
 import '../domain/project_draft.dart';
+import '../domain/project_invoice_choice.dart';
 import '../domain/project_overview.dart';
 import '../domain/project_rules.dart';
 import '../providers/project_name_reads.dart';
@@ -56,7 +56,9 @@ import '../providers/project_providers.dart';
 import 'project_assign.dart';
 import 'project_contacts.dart';
 import 'project_editor.dart';
+import 'project_entry_card.dart' show confirmEntryRemoval;
 import 'project_figures.dart';
+import 'project_invoice_task.dart';
 import 'project_overview_head.dart';
 import 'project_parts.dart';
 import 'project_people_shown.dart';
@@ -123,9 +125,8 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
     });
   }
 
-  /// The request for an invoice whose answer did not come yet, and the project it was for: the next press asks for the
-  /// same draft.
-  ({String project, String id})? _invoiceAsked;
+  /// The request for an invoice whose answer did not come yet: the next press for the same work asks for the same draft.
+  final _invoiceAsked = ProjectInvoiceRequest();
 
   /// The workspace shown now.
   String? get _space => ref.read(currentWorkspaceProvider).value?.id;
@@ -167,14 +168,16 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
     return problem == null;
   }
 
-  /// Files the bill of the purchase [entry] and reads the project and the purchases again.
+  /// Files the bill of the purchase [entry] and reads the project and the purchases again, also when somebody closed it.
   Future<void> _bill(String w, ProjectEntry entry) => _busyWith(w, () async {
     final repo = ref.read(projectActionsProvider);
-    if (!await _guarded('bill', () => repo.bill(w, entry)) || !mounted) return;
+    var closed = false;
+    final done = await _guarded('bill', () => repo.bill(w, entry), onFailure: (e) => closed = projectClosed(e));
+    if (!(done || closed) || !mounted) return;
     await savedTo(ref, const ['project_entries', 'purchase_documents']);
   });
 
-  /// Runs [act] on an event and reads the project and its figures again, also when somebody else was faster.
+  /// Runs [act] on an entry and reads the project and its figures again, also when somebody else was faster.
   Future<void> _onEvent(String w, String what, Future<void> Function(ProjectActions acts) act) => _busyWith(w, () async {
     var overtaken = false;
     final done = await _guarded(
@@ -187,21 +190,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
   });
 
   Future<void> _remove(String w, ProjectEntry entry) async {
-    final l10n = context.l10n;
-    final sure = await showAppDialog<bool>(
-      context: context,
-      builder: (c) => AlertDialog(
-        title: Text(l10n.projectsRemoveEntryTitle),
-        actions: [
-          TextButton(
-            key: const ValueKey('project-remove-confirm'),
-            onPressed: () => Navigator.pop(c, true),
-            child: Text(l10n.projectsRemove),
-          ),
-        ],
-      ),
-    );
-    if (sure != true || !mounted) return;
+    if (!await confirmEntryRemoval(context) || !mounted) return;
     await _busyWith(w, () async {
       final repo = ref.read(projectActionsProvider);
       if (!await _guarded('remove', () => repo.remove(w, entry))) return;
@@ -239,23 +228,48 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
     if (mounted && _space == w) await savedTo(ref, const ['project_entries']);
   }
 
-  /// #5012 (S3) -- puts the open time and sales of [project] into one sales draft and opens it in the invoice editor;
-  /// a refusal is said and nothing opens.
+  /// Opens the choice of the work of [project] of [book] that goes on an invoice, and then what the person went on to:
+  /// the new draft in the invoice editor, a draft that stood before, or an order that is invoiced already.
+  Future<void> _choose(String w, ProjectBook book, Project project, ProjectContacts contacts) async {
+    if (_busy || _space != w) return;
+    final next = await openProjectInvoice(
+      context,
+      workspaceId: w,
+      book: book,
+      project: project,
+      contacts: contacts,
+      request: _invoiceAsked,
+    );
+    if (!mounted || _space != w) return;
+    switch (next) {
+      case ProjectInvoiceMade(:final draft):
+        await projectDraftPage.open<void>(context, draft);
+        await _backFromInvoice(w);
+      case ProjectInvoiceStanding(:final entry):
+        await _openDraft(w, entry);
+      case ProjectInvoiceOrder(:final id):
+        openRecordFrom(context, Routes.moneyOrder(id));
+      case null:
+        // the draft may be there although no answer came
+        if (_invoiceAsked.open) await _backFromInvoice(w);
+    }
+  }
+
+  /// #5012 (S3) -- on a server that does not say how far the work is: puts all open time and sales of [project] into one
+  /// sales draft and opens it in the invoice editor; a refusal is said and nothing opens.
   Future<void> _invoice(String w, Project project) => _busyWith(w, () async {
     final repo = ref.read(projectActionsProvider);
     ProjectDraftOpening? draft;
-    final kept = _invoiceAsked;
-    final asked = kept != null && kept.project == project.id ? kept : (project: project.id, id: newRequestId());
-    _invoiceAsked = asked;
+    final id = _invoiceAsked.idFor(project.id, const {}, bills: true, newId: newRequestId);
     final done = await _guarded(
       'invoice',
-      () async => draft = await repo.invoice(w, project.id, requestId: asked.id),
+      () async => draft = await repo.invoice(w, project.id, requestId: id),
       onFailure: (e) {
-        if (!writeMayBeSaved(e)) _invoiceAsked = null;
+        if (!writeMayBeSaved(e)) _invoiceAsked.answered();
       },
     );
     if (!done) return;
-    _invoiceAsked = null;
+    _invoiceAsked.answered();
     final opening = draft;
     if (opening == null || !mounted) return;
     unawaited(savedTo(ref, const ['project_entries', 'purchase_documents']));
@@ -395,7 +409,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
       today: projectDay(projectToday(ref.watch(businessCalendarProvider), ref.watch(clockProvider).now())),
       people: people,
     );
-    final actions = _actions(w, book, project, current: current);
+    final actions = _actions(w, book, project, contacts, current: current);
     // only what changes the project waits; what is read stays in reach
     Widget waits(Widget child) => AbsorbPointer(absorbing: _busy || !current, child: child);
     return Column(
@@ -432,7 +446,13 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
   }
 
   /// What can be done with [project] of [book]; the project itself is changed only on [current] values.
-  ProjectPageActions _actions(String w, ProjectBook book, Project project, {required bool current}) {
+  ProjectPageActions _actions(
+    String w,
+    ProjectBook book,
+    Project project,
+    ProjectContacts contacts, {
+    required bool current,
+  }) {
     final scope = ProjectEditorScope(book: book, active: project.id);
     void add(ProjectKind kind, {ProjectEntry? event}) => _edit(w, kind, scope, project, event: event);
     final features = ref.watch(enabledFeaturesSyncProvider);
@@ -443,15 +463,15 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
         ref.watch(myPermissionsProvider).contains(WorkspacePermission.managePurchases);
     return ProjectPageActions(
       add: add,
-      invoice: () => _invoice(w, project),
+      invoice: () => book.knowsStates ? _choose(w, book, project, contacts) : _invoice(w, project),
       schedule: features.contains(WorkspaceFeature.projectSchedule)
           ? () => unawaited(context.push(Routes.projectSchedule(project.id)))
           : null,
       edit: current && !_busy ? () => _edit(w, ProjectKind.project, scope, project, change: true) : null,
       openWork: () => _tabs.animateTo(ProjectTab.work.index),
       entry: ProjectEntryActions(
-        logTime: (e) => add(ProjectKind.time, event: e),
-        bill: (e) => _bill(w, e),
+        logTime: project.closed ? null : (e) => add(ProjectKind.time, event: e),
+        bill: project.closed ? null : (e) => _bill(w, e),
         remove: (e) => _remove(w, e),
         openDraft: (e) => _openDraft(w, e),
         openBill: (e) => openRecordFrom(context, '$purchaseDocPath/${e.bill}'),
@@ -460,6 +480,9 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
         assign: (e) {
           if (!_busy && current) unawaited(openProjectAssign(context, workspaceId: w, book: book, event: e));
         },
+        setBillable: project.closed
+            ? null
+            : (e, {required billable}) => _onEvent(w, 'billable', (acts) => acts.setBillable(w, e, billable: billable)),
         order: orders ? (e) => PurchaseOrderSheet(context, ref).open(workspaceId: w, supplierId: e.supplier) : null,
       ),
     );

@@ -19,6 +19,7 @@ import '../../domain/workspace_process.dart';
 import '../feature_copy.dart';
 import '../feature_names.dart';
 import '../feature_row_text.dart';
+import '../feature_when_off_copy.dart';
 import 'feature_maturity_badge.dart';
 
 /// The features as a table; [onChanged] writes a switch.
@@ -118,7 +119,7 @@ class FeaturesTable extends StatelessWidget {
           id: 'does',
           label: l.featuresColDoes,
           flex: 6,
-          cell: (_, e) => Text(featureDescription(l, e.feature)),
+          cell: (_, e) => _WhatItDoes(feature: e.feature, effective: effective),
         ),
         RecordColumn(
           id: 'state',
@@ -148,7 +149,7 @@ class FeaturesTable extends StatelessWidget {
       cardBuilder: (context, e) => ListTile(
         key: ValueKey('features-card-${e.feature.name}'),
         title: Text(featureName(l, e.feature)),
-        subtitle: Text(featureDescription(l, e.feature)),
+        subtitle: _WhatItDoes(feature: e.feature, effective: effective),
         trailing: Text(
           raw.contains(e.feature) ? l.processFeatureOn : l.processFeatureOff,
         ),
@@ -175,6 +176,37 @@ class FeaturesTable extends StatelessWidget {
           ? null
           : schemaNote ?? featureAvailableNote(l, e.availableIn!),
       onRun: (e) => onChanged(e.feature, value: !on),
+    );
+  }
+}
+
+/// What [feature] does, and under it what keeps applying while it is off.
+class _WhatItDoes extends StatelessWidget {
+  const _WhatItDoes({required this.feature, required this.effective});
+
+  final WorkspaceFeature feature;
+
+  /// What is on, a switch whose parent is off left out.
+  final Set<WorkspaceFeature> effective;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final does = Text(featureDescription(l10n, feature));
+    final kept = featureKeptWhileOff(l10n, feature, effective);
+    if (kept == null) return does;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        does,
+        Text(
+          kept,
+          key: ValueKey('features-table-kept-${feature.name}'),
+          style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+        ),
+      ],
     );
   }
 }

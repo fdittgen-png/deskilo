@@ -205,7 +205,7 @@
   "@featureRoleManagement": {
     "description": "Feature name (#513)"
   },
-  "featureRoleManagementDesc": "La matrice centrale rôle→permission : le propriétaire décide quelle permission revient à quel rôle ; les autres consultent les leurs. Désactivée, les valeurs par défaut s'appliquent simplement.",
+  "featureRoleManagementDesc": "La matrice centrale rôle→permission : le propriétaire décide quelle permission revient à quel rôle ; les autres consultent les leurs.",
   "@featureRoleManagementDesc": {
     "description": "Feature description (#513)"
   },

@@ -101,6 +101,7 @@ Future<String?> _file(WidgetRef ref, ProjectEditorState editor) async {
       final refusal = entriesOutsideProject(e) == null ? projectRefusalOf(e) : null;
       editor.refused = editor.refusalAt(l10n, refusal, worker: worker);
       if (projectEventChanged(e)) unawaited(savedTo(ref, const ['project_entries']));
+      if (projectClosed(e)) unawaited(savedTo(ref, const ['freelance_projects']));
       if (projectWorkerGone(e)) {
         editor.gone = worker?.doer?.member;
         unawaited(savedTo(ref, const ['members']));

@@ -10,11 +10,11 @@ import '../../failure/app_failure.dart';
 /// The operations that say who does an event and whether it is done.
 const demoTeamOperations = {'assign', 'done', 'reopen'};
 
-/// The refusal of the value under [field] for [reason], as the server words it.
-Refusal demoProjectRefused(String field, String reason, {int? digits}) => Refusal(
+/// The refusal of the value under [field] for [reason], as the server words it, with what it says [more].
+Refusal demoProjectRefused(String field, String reason, {int? digits, Map<String, Object?> more = const {}}) => Refusal(
   code: DkCode.dkg11,
   message: '$field $reason',
-  details: jsonEncode({'field': field, 'reason': reason, 'digits': ?digits}),
+  details: jsonEncode({'field': field, 'reason': reason, 'digits': ?digits, ...more}),
 );
 
 /// The refusal of a change to an event that is not as the app knew it.
