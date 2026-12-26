@@ -37,7 +37,7 @@ const _helpers = <({String reason, Set<String> names})>[
     'stock_take_out',
   }),
   (reason: 'answers yes or no for the switch, and the function that asks it refuses on no', names: {
-    'invoice_issuing_enabled', 'level_booking_enabled', 'resource_kind_enabled',
+    'customer_item_codes_on', 'invoice_issuing_enabled', 'level_booking_enabled', 'resource_kind_enabled',
   }),
 ];
 
