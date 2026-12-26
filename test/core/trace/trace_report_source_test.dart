@@ -47,7 +47,7 @@ TraceReport? _report(TraceEntry entry, {int maxBytes = 16384}) => traceReportOf(
   entry,
   deviceId: 'device-0123456789',
   appVersion: '3.0.0',
-  schemaVersion: 1435,
+  schemaVersion: 1432,
   platform: 'web',
   maxBytes: maxBytes,
 );

@@ -47,7 +47,7 @@ class _Host {
 TraceReport _report(String? source) => TraceReport(
   deviceId: 'device-0123456789',
   appVersion: '3.0.0',
-  schemaVersion: 1435,
+  schemaVersion: 1432,
   platform: 'web',
   failureType: 'provider/minified:ci',
   failureCode: null,
