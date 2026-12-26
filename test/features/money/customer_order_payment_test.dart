@@ -105,7 +105,7 @@ Future<(FakeCustomerOrderRepository, FakeBillingCustomerRepository, String)> _op
         WorkspacePermission.viewFinances,
         WorkspacePermission.manageBillingCustomers,
       }),
-      enabledFeaturesSyncProvider.overrideWithValue({if (on) WorkspaceFeature.salesOrders}),
+      enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.standaloneInvoicing, if (on) WorkspaceFeature.salesOrders}),
     ],
   );
   await _settle(tester);

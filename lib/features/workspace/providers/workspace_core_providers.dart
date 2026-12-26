@@ -271,7 +271,12 @@ Future<Set<WorkspaceFeature>> enabledFeatures(Ref ref) async {
   final schema = ref.watch(currentWorkspaceSchemaProvider); // #3729 watched before the await
   final workspace = await ref.watch(currentWorkspaceProvider.future);
   final flags = workspace?.featureFlags ?? platformFeaturesOnByDefault; // #2566
-  return effectiveFeatures(resolveEnabledFeatures(flags), country: workspace?.countryCode, schema: schema); // #2454, #3729
+  return effectiveFeatures(
+    resolveEnabledFeatures(flags),
+    country: workspace?.countryCode, // #2454
+    schema: schema, // #3729
+    withoutNeeds: needsLeftOut(flags, schema),
+  );
 }
 
 /// Sync convenience over [enabledFeatures] for build methods and router

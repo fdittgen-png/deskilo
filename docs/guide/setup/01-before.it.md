@@ -38,7 +38,7 @@ Vuole avere un quadro d’insieme prima di scegliere qualsiasi cosa. DesKilo rag
 **Da sapere**
 
 - Un nuovo spazio parte con un insieme ragionevole di funzionalità attive: non deve deciderle una per una. Disattivare una funzionalità blocca solo le nuove operazioni e non cancella nulla.
-- Una funzionalità che ne richiede un’altra attiva anche quella, e la schermata indica che cosa si è attivato. Veda [Un interruttore di funzionalità](help:user.features.switch).
+- Una funzionalità che ne richiede un’altra attiva anche quella, dopo una domanda che nomina tutto ciò che si attiva. Veda [Un interruttore di funzionalità](help:user.features.switch).
 - Le funzionalità contrassegnate come alpha chiedono il suo consenso quando le attiva. Quelle in beta portano un piccolo segno e non chiedono nulla.
 
 **Vedi anche:** [Attivare e disattivare le funzionalità](help:user.features.processes)

@@ -116,7 +116,7 @@ void main() {
       Routes.moneyQuoteEdit('quote-1'),
       width: 1280,
       extra: [
-        enabledFeatureKeysProvider.overrideWithValue({'customerQuotes', 'salesOrders', 'deliveryCharges'}),
+        enabledFeatureKeysProvider.overrideWithValue({'standaloneInvoicing', 'billingCustomers', 'customerQuotes', 'salesOrders', 'deliveryCharges'}),
         chargeCodeRepositoryProvider.overrideWithValue(InMemoryChargeCodes.starter()),
       ],
     );
@@ -160,7 +160,7 @@ void main() {
       lines: [mug, ...charges],
       orderHeader: header,
       extra: [
-        enabledFeatureKeysProvider.overrideWithValue({'salesOrders', if (on) 'deliveryCharges'}),
+        enabledFeatureKeysProvider.overrideWithValue({'standaloneInvoicing', 'salesOrders', if (on) 'deliveryCharges'}),
         chargeCodeRepositoryProvider.overrideWithValue(InMemoryChargeCodes.starter()),
         deliveryChargesPolicyProvider.overrideWith((ref, key) async => held),
       ],
@@ -204,7 +204,7 @@ void main() {
         width: 1280,
         lines: [mug],
         extra: [
-          enabledFeatureKeysProvider.overrideWithValue({'salesOrders', 'deliveryCharges'}),
+          enabledFeatureKeysProvider.overrideWithValue({'standaloneInvoicing', 'salesOrders', 'deliveryCharges'}),
           chargeCodeRepositoryProvider.overrideWithValue(InMemoryChargeCodes(const [
             ChargeCode(code: 'HANDLING', label: 'Handling', vatRateId: 'r-55', amountMinor: 300),
             ChargeCode(code: 'PACKING', label: 'Packing', amountMinor: 500),

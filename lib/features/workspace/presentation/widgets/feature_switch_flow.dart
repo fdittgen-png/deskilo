@@ -25,24 +25,30 @@ import '../../domain/workspace.dart';
 import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_tasks.dart';
 import '../../providers/workspace_providers.dart';
+import '../../providers/workspace_schema_providers.dart';
 import '../feature_names.dart';
 import '../feature_when_off_copy.dart';
 import 'feature_maturity_badge.dart';
+import 'feature_needs_dialog.dart';
 import 'feature_opt_in_dialog.dart';
 
-/// Switches [feature] to [value] for [workspace], whose stored set is
-/// [enabled]; [assessments] decide which features ask for consent, the
-/// app's own unless a caller holds others.
+/// Switches [feature] to [value] for [workspace]: asks what has to be asked, writes it, and says what became of it.
+/// [assessments] decide which features ask for consent, the app's own unless a caller holds others.
+///
+/// A feature that is on already is switched on again only by the line of a business that works without one of its needs
+/// ([featuresWithoutNeeds]): that switches the needs on. Their names stand on its button, so they are not asked a second
+/// time; an experimental one is.
 Future<void> switchWorkspaceFeature(
   BuildContext context,
   WidgetRef ref, {
   required Workspace workspace,
-  required Set<WorkspaceFeature> enabled,
   required WorkspaceFeature feature,
   required bool value,
   Map<WorkspaceFeature, FeatureAssessment> assessments = featureAssessments,
 }) async {
-  final l10n = context.l10n;
+  final raw = resolveEnabledFeatures(workspace.featureFlags);
+  final settlesNeeds = value && raw.contains(feature);
+  final leftOut = needsLeftOut(workspace.featureFlags, ref.read(currentWorkspaceSchemaProvider));
   // #800 — switching one ON switches on everything it NEEDS.
   //
   // A switch that can be flipped green while the feature stays absent
@@ -52,16 +58,17 @@ Future<void> switchWorkspaceFeature(
   // on with it, which experimental features need a yes, and the
   // read-set the write is conditioned on.
   final plan = planFeatureSwitch(
-    raw: enabled,
+    raw: raw,
     feature: feature,
     value: value,
     needsOptIn: (f) => featureNeedsOptIn(f, assessments: assessments),
+    withoutNeeds: settlesNeeds ? leftOut.difference({feature}) : leftOut,
   );
-  final the = (feature: feature, value: value, enabled: enabled, assessments: assessments);
+  final l10n = context.l10n;
   // Without a question nothing is awaited: the attempt has to be noted before the recorder looks whether the tap
   // was already told by its own screen, or the same press stands twice in the recording.
-  if (_asks(plan, enabled) &&
-      !await _asked(context, plan, the, onDeclined: () => taskObserver.step(WorkspaceActions.declineOptIn))) {
+  final asks = plan.needsConsent.isNotEmpty || plan.waiting.isNotEmpty || (!settlesNeeds && plan.alsoOn.isNotEmpty);
+  if (asks && !await _asked(context, plan, assessments)) {
     return;
   }
   if (!context.mounted) return;
@@ -133,35 +140,12 @@ Future<void> switchWorkspaceFeature(
     return;
   }
   recorded?.resolve(SettingOutcomes.saved);
-  if (context.mounted) _tellAlsoOn(context, plan);
 }
 
-/// Names what else came on with [plan]: a cascade nobody sees is a surprise the next time they read the list.
-void _tellAlsoOn(BuildContext context, FeatureSwitchPlan plan) {
-  if (!plan.value || plan.alsoOn.isEmpty) return;
-  final l10n = context.l10n;
-  AppSnack.info(
-    context,
-    l10n.featureAlsoEnabled(plan.alsoOn.map((f) => featureName(l10n, f)).join(', ')),
-    replace: true,
-  );
-}
-
-/// The switched-on features of [enabled] that need [feature] and wait once it is off.
-List<WorkspaceFeature> _waitingOn(WorkspaceFeature feature, Set<WorkspaceFeature> enabled) => [
-      for (final f in dependentFeatures(feature))
-        if (enabled.contains(f)) f,
-    ];
-
-/// #4876 -- before [feature] goes off, the switched-on features that need it
-/// are named, with what keeps applying of all of them, and the owner decides; true when nothing waits or they confirm.
-Future<bool> _confirmWaiting(
-  BuildContext context,
-  WorkspaceFeature feature,
-  Set<WorkspaceFeature> enabled,
-) async {
-  final waiting = _waitingOn(feature, enabled);
-  if (waiting.isEmpty) return true;
+/// #4876 -- before the feature of [plan] goes off, the switched-on features that need it
+/// are named, with what keeps applying of all of them, and the owner decides; true when they confirm.
+Future<bool> _confirmWaiting(BuildContext context, FeatureSwitchPlan plan) async {
+  final FeatureSwitchPlan(:feature, :waiting) = plan;
   final l10n = context.l10n;
   final names = waiting.map((f) => featureName(l10n, f)).join(', ');
   final keeps = [
@@ -203,29 +187,17 @@ Future<bool> _confirmWaiting(
   return yes ?? false;
 }
 
-/// Whether the switch of [plan] over [enabled] has a question to ask at all.
-bool _asks(FeatureSwitchPlan plan, Set<WorkspaceFeature> enabled) =>
-    plan.needsConsent.isNotEmpty || (!plan.value && _waitingOn(plan.feature, enabled).isNotEmpty);
-
-/// The questions a switch asks before it writes: #4876 the switched-on features that wait when it goes off, and
-/// #1851 B the experimental features that need a yes when it goes on. True when the person said yes to each;
-/// [onDeclined] runs when the experimental opt-in is refused.
+/// The one question a switch asks before it writes: #4876 the switched-on features that wait when it goes off, #1851 B
+/// the experimental features that need a yes, with all that comes along named in it, or else what comes along alone.
+/// True when the person said yes.
 Future<bool> _asked(
   BuildContext context,
   FeatureSwitchPlan plan,
-  ({
-    WorkspaceFeature feature,
-    bool value,
-    Set<WorkspaceFeature> enabled,
-    Map<WorkspaceFeature, FeatureAssessment> assessments,
-  }) the, {
-  required VoidCallback onDeclined,
-}) async {
-  final (:feature, :value, :enabled, :assessments) = the;
+  Map<WorkspaceFeature, FeatureAssessment> assessments,
+) async {
+  if (!plan.value) return _confirmWaiting(context, plan);
+  if (plan.needsConsent.isEmpty) return confirmFeaturesNeeded(context, features: [plan.feature], needs: plan.alsoOn);
   final l10n = context.l10n;
-  if (!value && !await _confirmWaiting(context, feature, enabled)) return false;
-  if (!context.mounted) return false;
-  if (plan.needsConsent.isEmpty) return true;
   final yes = await confirmExperimentalOptIn(
     context,
     [for (final f in plan.needsConsent) featureName(l10n, f)],
@@ -235,9 +207,9 @@ Future<bool> _asked(
     ],
     alsoOn: [
       for (final f in plan.alsoOn)
-        if (f != feature) featureName(l10n, f),
+        if (f != plan.feature) featureName(l10n, f),
     ],
   );
-  if (!yes && context.mounted) onDeclined();
+  if (!yes && context.mounted) taskObserver.step(WorkspaceActions.declineOptIn);
   return yes;
 }

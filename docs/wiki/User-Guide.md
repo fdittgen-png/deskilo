@@ -5475,7 +5475,8 @@ You want to turn one single feature on or off.
 
 - Switch a feature on and every part of it appears: the tab, the button, the link. Switch it off and none remains, even a saved link.
 - A feature that needs another sits under it with **Requires…** and says **Waiting on the feature above** while the parent is off. Its own choice is kept.
-- Switching a feature on can also switch on what it needs. The app tells you.
+- Switching a feature on can also switch on what it needs, even where that stands elsewhere in the list. One question names all of it first, and one yes switches it on.
+- If a feature you work with needs one that was switched off, a line on this page offers to switch it on or to switch the feature off as well. Until you choose, everything works as before.
 - A feature in **Alpha** asks you to confirm first: it may change and has known limits. A **Beta** feature carries a small mark and comes on at once.
 - To switch several on in one go, tap **Switch on together**, tick them and tap **Switch on**. All of them come on in one step with what they need, or none does.
 - Something already done stays done. An invoice issued while a feature was on keeps what it says.

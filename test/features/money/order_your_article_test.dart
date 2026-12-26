@@ -211,7 +211,7 @@ Future<void> _open(WidgetTester tester, _Codes codes, {
       billingCustomersReadableProvider.overrideWithValue(true),
       goodsDeliveryPortProvider.overrideWithValue(_Port()),
       myPermissionsProvider.overrideWithValue(const {WorkspacePermission.issueInvoices, WorkspacePermission.viewFinances}),
-      enabledFeaturesSyncProvider.overrideWithValue(const {WorkspaceFeature.salesOrders, WorkspaceFeature.goodsDelivery}),
+      enabledFeaturesSyncProvider.overrideWithValue(const {WorkspaceFeature.standaloneInvoicing, WorkspaceFeature.salesOrders, WorkspaceFeature.goodsDelivery}),
     ],
   );
   await _settle(tester);

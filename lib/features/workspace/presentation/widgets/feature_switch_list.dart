@@ -26,6 +26,7 @@ class FeatureSwitchList extends ConsumerWidget {
     // The RAW stored set, as the Features screen reads it: a child's saved
     // choice must survive its parent being off.
     final raw = resolveEnabledFeatures(workspace.featureFlags);
+    final schema = ref.watch(currentWorkspaceSchemaProvider);
     return FeatureCapabilityList(
       key: const ValueKey('feature-switch-list'),
       shrinkWrap: true,
@@ -35,13 +36,13 @@ class FeatureSwitchList extends ConsumerWidget {
       surfaceHeadings: false,
       rows: [for (final f in features) featureManifest[f]!],
       raw: raw,
+      withoutNeeds: needsLeftOut(workspace.featureFlags, schema),
       country: workspace.countryCode,
-      schema: ref.watch(currentWorkspaceSchemaProvider),
+      schema: schema,
       onChanged: (feature, {required value}) => switchWorkspaceFeature(
         context,
         ref,
         workspace: workspace,
-        enabled: raw,
         feature: feature,
         value: value,
       ),

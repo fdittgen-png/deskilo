@@ -86,7 +86,7 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
 -- 1 the owner; 2 an admin who keeps the purchases and does not read the finances; 3 Emil teaches here
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, role_permissions, feature_flags) values
   (pg_temp.u(101), 'Studio 997', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"admin": ["managePurchases", "manageServices"], "member": []}',
-   '{"services": true, "sessions": true, "sessionPasses": true, "moneyTab": true, "purchases": true, "sessionFreelanceFees": true}');
+   '{"services": true, "sessions": true, "sessionPasses": true, "invoiceCreditNotes": true, "standaloneInvoicing": true, "moneyTab": true, "purchases": true, "sessionFreelanceFees": true}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active'), (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), false, true, 'active'),
   (pg_temp.u(203), pg_temp.u(101), pg_temp.u(3), false, false, 'active');

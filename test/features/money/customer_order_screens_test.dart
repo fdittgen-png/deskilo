@@ -424,6 +424,7 @@ void main() {
       supply: 'goods',
     );
     final features = enabledFeaturesSyncProvider.overrideWithValue({
+      WorkspaceFeature.standaloneInvoicing,
       WorkspaceFeature.salesOrders,
       WorkspaceFeature.goodsDelivery,
     });

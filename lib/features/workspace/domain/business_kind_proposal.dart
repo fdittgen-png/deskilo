@@ -79,12 +79,14 @@ bool countryHasTill(String? country) {
 /// [BusinessKindProposal.unknownKeys] and the proposal is not applicable.
 /// #4619 — a feature in [kept] is never switched off: the owner keeps it
 /// (a module in use is kept unless the owner says otherwise).
+/// The needs of the functions in [withoutNeeds] are not asked: the business works with those today.
 /// A till that [country] has no rules for is named in [BusinessKindProposal.notInCountry] and not written.
 BusinessKindProposal proposalFor({
   required Map<String, bool> profile,
   required Set<WorkspaceFeature> raw,
   String? country,
   Set<WorkspaceFeature> kept = const {},
+  Set<WorkspaceFeature> withoutNeeds = const {},
 }) {
   final byKey = WorkspaceFeature.values.asNameMap();
   final flags = <String, bool>{};
@@ -114,8 +116,8 @@ BusinessKindProposal proposalFor({
     final feature = byKey[entry.key]!;
     entry.value ? next.add(feature) : next.remove(feature);
   }
-  final before = effectiveFeatures(raw, country: country);
-  final after = effectiveFeatures(next, country: country);
+  final before = effectiveFeatures(raw, country: country, withoutNeeds: withoutNeeds);
+  final after = effectiveFeatures(next, country: country, withoutNeeds: withoutNeeds);
   return BusinessKindProposal(
     switchesOn: [
       for (final f in featureManifest.keys)

@@ -40,6 +40,7 @@ import '../features/workspace/providers/setting_places_provider.dart';
 import '../features/workspace/providers/setting_services_provider.dart';
 import '../features/workspace/providers/settings_providers.dart';
 import '../features/workspace/providers/workspace_providers.dart';
+import '../features/workspace/providers/workspace_schema_providers.dart';
 import 'search_reads.dart';
 
 /// Where a task opens once the search has closed: the context of the app's navigator and the app's own ref, both of
@@ -211,11 +212,12 @@ class _FunctionSource implements SearchTaskSource {
   static String _idOf(WorkspaceFeature f) => 'function:${f.name}';
 
   /// The functions [workspace] may switch, each with whether it works now: one that waits for another is off.
-  static Map<WorkspaceFeature, bool> _states(Workspace? workspace) {
+  /// [schema] is the number of its installation, null while it is not known.
+  static Map<WorkspaceFeature, bool> _states(Workspace? workspace, int? schema) {
     if (workspace == null) return const {};
     final raw = resolveEnabledFeatures(workspace.featureFlags);
     final hidden = notSelectableIn(workspace.countryCode, raw);
-    final on = effectiveFeatures(raw);
+    final on = effectiveFeatures(raw, withoutNeeds: needsLeftOut(workspace.featureFlags, schema));
     return {
       for (final f in featureManifest.keys)
         if (!hidden.containsKey(f)) f: on.contains(f),
@@ -225,7 +227,7 @@ class _FunctionSource implements SearchTaskSource {
   @override
   Future<List<SearchResult>> search(String query) async {
     final l10n = _context.l10n;
-    final states = _states(_ref.read(currentWorkspaceProvider).value);
+    final states = _states(_ref.read(currentWorkspaceProvider).value, _ref.read(currentWorkspaceSchemaProvider));
     return [
       for (final f in _nameFirst(
         query,
@@ -248,7 +250,7 @@ class _FunctionSource implements SearchTaskSource {
 
   @override
   SearchResult? now(SearchResult found) {
-    final states = _states(_ref.watch(currentWorkspaceProvider).value);
+    final states = _states(_ref.watch(currentWorkspaceProvider).value, _ref.watch(currentWorkspaceSchemaProvider));
     final f = _of(found);
     final on = states[f];
     return f == null || on == null ? null : _result(f, on: on);
@@ -313,7 +315,6 @@ Future<bool> _singleValuesOn(BuildContext context, WidgetRef ref, SettingDefinit
     context,
     ref,
     workspace: workspace,
-    enabled: raw,
     feature: feature,
     value: true,
   );

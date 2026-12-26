@@ -22,7 +22,7 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
   from generate_series(1, 5) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, feature_flags)
 select pg_temp.u(n), 'Studio ' || n, 'FR', 'EUR', 'Europe/Paris', pg_temp.u(case n when 101 then 1 else 5 end), 'dev',
-       '{"workspaceOverview": true, "workspaceStatus": true, "services": true, "sessions": true, "sessionPasses": true, "customRoles": true}'
+       '{"workspaceOverview": true, "workspaceStatus": true, "services": true, "sessions": true, "sessionPasses": true, "invoiceCreditNotes": true, "standaloneInvoicing": true, "customRoles": true}'
   from unnest(array[101, 102]) n;
 -- 1 owns the business; 2 reads the analytics and the lists; 3 reads the lists and the people, not the analytics;
 -- 4 reads the analytics, the lists and the people; 5 owns the other business

@@ -10801,7 +10801,6 @@
   "featureAdminLevelAssignDesc": "Admins weisen Mitgliedern Etagen-Reservierungen zu. Der Inhaber kann es immer.",
   "featureAdminSeatBlocking": "Admins können Plätze sperren",
   "featureAdminSeatBlockingDesc": "Admins markieren Plätze als nicht reservierbar für Wartung. Der Inhaber kann es immer.",
-  "featureAlsoEnabled": "Ebenfalls eingeschaltet: {features}",
   "featureAlsoEnables": "Das schaltet außerdem {features} ein",
   "featureAssetRegisterDesc": "Die langlebige Ausstattung, die der Space kauft, getrennt von den laufenden Einkäufen: Jede Anschaffung ist ein Kandidat, bis jemand mit der Buchhaltungsverantwortung entscheidet, ob sie aktiviert oder als Aufwand gebucht wird, und wann sie in Gebrauch kam. Aus: Einkäufe bleiben wie sie sind, Ausstattung wird nicht erfasst.",
   "@featureAssetRegisterDesc": {
@@ -10904,6 +10903,7 @@
   "featureClientRecordsTitle": "Kundenakten",
   "featureCoOwner": "Mitinhaber",
   "featureCoOwnerDesc": "Mit-Inhaber ernennen: Inhaber-Rechte sofort (aktiv) oder wartende Nachfolge (passiv).",
+  "featureComesOnWith": "{feature}: geht mit {needs} an",
   "featureConfigurableSettingsDesc": "Grenzen, Fristen und Standardwerte, die Sie in der App ändern, statt auf eine Version zu warten: Der Plattformbetreiber legt die Standardwerte fest, die Administratoren eines Arbeitsbereichs ihre eigenen.",
   "@featureConfigurableSettingsDesc": {
     "description": "#2484 settings: Feature description."
@@ -11336,6 +11336,7 @@
   "@featureNavigationStyleDesc": {
     "description": "#969 navigation style: featureNavigationStyleDesc"
   },
+  "featureNeedSwitchedOff": "Ausgeschaltet, aber gebraucht für {feature}: {needs}. Bis Sie wählen, arbeitet „{feature}“ wie bisher.",
   "featureNeedsNewerInstallation": "Diese Installation ist für diese Funktion zu alt. Sie braucht {feature} ab Schema {since}; bitten Sie die Person, die den Server betreibt, ihn zu aktualisieren.",
   "@featureNeedsNewerInstallation": {
     "description": "#3729 Note under a feature's switch, for an administrator: the installation hosting the workspace is older than the feature needs",
@@ -11758,6 +11759,8 @@
   "featureSurfaceSettingsHint": "Wie der Raum selbst eingerichtet ist.",
   "featureSwitchOffTitle": "{feature} ausschalten?",
   "featureSwitchOffWaits": "Diese bleiben eingeschaltet, warten aber, bis sie wieder an ist: {features}.",
+  "featureSwitchOnNeeds": "Gebraucht für {features}: {needs}. {count, plural, one{{count} Funktion wird eingeschaltet.} other{{count} Funktionen werden eingeschaltet.}}",
+  "featureSwitchOnTitle": "{feature} einschalten?",
   "featureTaskRecorderDesc": "Erlaubt, die Schritte einer Aufgabe auf den Bildschirmen dieses Arbeitsbereichs auf dem eigenen Gerät aufzuzeichnen, sie zu prüfen und eine Datei ohne eingegebene Werte zu exportieren. Nichts wird hochgeladen. Aus: Hier zeichnet niemand auf.",
   "@featureTaskRecorderDesc": {
     "description": "#1865 task recorder: the feature's description"

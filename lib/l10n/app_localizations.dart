@@ -31612,12 +31612,6 @@ abstract class AppLocalizations {
   /// **'Admins mark seats not reservable for maintenance. The owner always can.'**
   String get featureAdminSeatBlockingDesc;
 
-  /// Snack naming the dependencies switched on with a feature (#800)
-  ///
-  /// In en, this message translates to:
-  /// **'Also switched on: {features}'**
-  String featureAlsoEnabled(String features);
-
   /// Subtitle note: what this switch would also enable (#800)
   ///
   /// In en, this message translates to:
@@ -31893,6 +31887,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Appoint co-owners: owner permissions now (active) or succession-in-waiting (passive).'**
   String get featureCoOwnerDesc;
+
+  /// Setup: a function the choice brings that stays off until what it waits for is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'{feature}: comes on with {needs}'**
+  String featureComesOnWith(String feature, String needs);
 
   /// #2484 settings: Feature description.
   ///
@@ -33064,6 +33064,12 @@ abstract class AppLocalizations {
   /// **'Each member picks in their settings how the app navigates: the classic bottom bar with the round Reserve button, or the menu the web uses. Off: every device keeps its platform\'s default.'**
   String get featureNavigationStyleDesc;
 
+  /// Line of a business that works with a function while something it needs is switched off; two buttons follow
+  ///
+  /// In en, this message translates to:
+  /// **'Switched off, but needed for {feature}: {needs}. Until you choose, “{feature}” works as before.'**
+  String featureNeedSwitchedOff(String feature, String needs);
+
   /// #3729 Note under a feature's switch, for an administrator: the installation hosting the workspace is older than the feature needs
   ///
   /// In en, this message translates to:
@@ -34233,6 +34239,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'These stay switched on but wait until it is back on: {features}.'**
   String featureSwitchOffWaits(String features);
+
+  /// What comes on with the functions asked for; count counts all that come on
+  ///
+  /// In en, this message translates to:
+  /// **'Needed for {features}: {needs}. {count, plural, one{This switches on {count} function.} other{This switches on {count} functions.}}'**
+  String featureSwitchOnNeeds(String features, String needs, int count);
+
+  /// Title of the question before a function is switched on that brings others along
+  ///
+  /// In en, this message translates to:
+  /// **'Switch on {feature}?'**
+  String featureSwitchOnTitle(String feature);
 
   /// #1865 task recorder: the feature's description
   ///

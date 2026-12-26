@@ -175,7 +175,7 @@ $$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 -- Every feature the figures need; the plain member of A may now read the analytics, not the finances.
 update public.workspaces
-   set feature_flags = feature_flags || '{"moneyTab": true, "purchases": true, "purchaseAnalytics": true, "supplyExpenses": true, "inputVat": true, "workspaceOverview": true, "bankImport": true, "sessions": true, "sessionPasses": true}',
+   set feature_flags = feature_flags || '{"moneyTab": true, "purchases": true, "purchaseAnalytics": true, "supplyExpenses": true, "inputVat": true, "workspaceOverview": true, "bankImport": true, "sessions": true, "sessionPasses": true, "invoiceCreditNotes": true, "standaloneInvoicing": true}',
        role_permissions = coalesce(role_permissions, '{}'::jsonb) || '{"member": ["viewAnalytics"]}'
  where id = current_setting('t.a')::uuid;
 

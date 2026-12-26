@@ -20546,11 +20546,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los administradores marcan sitios como no reservables por mantenimiento. El propietario siempre puede.';
 
   @override
-  String featureAlsoEnabled(String features) {
-    return 'También activado: $features';
-  }
-
-  @override
   String featureAlsoEnables(String features) {
     return 'Activar esto también habilita $features';
   }
@@ -20717,6 +20712,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get featureCoOwnerDesc =>
       'Nombrar copropietarios: permisos de propietario ya (activo) o sucesión en espera (pasivo).';
+
+  @override
+  String featureComesOnWith(String feature, String needs) {
+    return '$feature: se activa con $needs';
+  }
 
   @override
   String get featureConfigurableSettingsDesc =>
@@ -21403,6 +21403,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get featureNavigationStyleDesc =>
       'Cada miembro elige en sus ajustes cómo navega la app: la barra inferior clásica con el botón redondo Reservar, o el menú como en la web. Desactivado: cada dispositivo conserva el valor por defecto de su plataforma.';
+
+  @override
+  String featureNeedSwitchedOff(String feature, String needs) {
+    return 'Desactivado, pero necesario para $feature: $needs. Hasta que elija, «$feature» funciona como antes.';
+  }
 
   @override
   String featureNeedsNewerInstallation(String feature, String since) {
@@ -22113,6 +22118,22 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String featureSwitchOffWaits(String features) {
     return 'Estas siguen activadas pero esperan a que vuelva a activarse: $features.';
+  }
+
+  @override
+  String featureSwitchOnNeeds(String features, String needs, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se activarán $count funciones.',
+      one: 'Se activará $count función.',
+    );
+    return 'Necesario para $features: $needs. $_temp0';
+  }
+
+  @override
+  String featureSwitchOnTitle(String feature) {
+    return '¿Activar $feature?';
   }
 
   @override

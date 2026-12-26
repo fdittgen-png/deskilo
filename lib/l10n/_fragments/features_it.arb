@@ -180,7 +180,6 @@
   "featureUsageInvoicesDesc": "Finito il mese, quanto è realmente costato oltre l'abbonamento — eccedenze, supplementi, servizi — è fatturato a parte. Disattivato: resta sulla fattura del mese.",
   "featureInvoiceSettlementTitle": "Raggruppa le fatture",
   "featureInvoiceSettlementDesc": "Più fatture aperte di un membro possono essere raggruppate in una sola da pagare. Le originali restano nell'archivio, tracciabili voce per voce, e non vengono più sollecitate separatamente.",
-  "featureAlsoEnabled": "Attivato anche: {features}",
   "featureAlsoEnables": "Attivando questa si abilita anche {features}",
   "featureHeldBack": "In attesa della funzione qui sopra: la attivi e anche questa torna a funzionare.",
   "featureMessageGesturesDesc": "Scorra un messaggio verso destra per citarlo nella risposta; verso sinistra per ritirare il suo messaggio finché nessuno l'ha letto, previa conferma. Disattivato: i messaggi si eliminano tenendoli premuti.",

@@ -57,7 +57,7 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
   from generate_series(1, 6) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags)
 select pg_temp.u(n), 'Studio ' || n, 'FR', 'EUR', 'Europe/Paris', pg_temp.u(case n when 101 then 1 else 6 end),
-       '{"workspaceOverview": true, "workspaceStatus": true, "services": true, "sessions": true, "sessionPasses": true, "customRoles": true,
+       '{"workspaceOverview": true, "workspaceStatus": true, "services": true, "sessions": true, "sessionPasses": true, "invoiceCreditNotes": true, "standaloneInvoicing": true, "customRoles": true,
          "moneyTab": true, "purchases": true, "sessionFreelanceFees": true}'
   from unnest(array[101, 102]) n;
 -- 1 owns the business, 6 the other one. 2 reads everything but manages no purchases; 3 manages them and reads no finances;

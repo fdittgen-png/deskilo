@@ -20410,11 +20410,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Admins mark seats not reservable for maintenance. The owner always can.';
 
   @override
-  String featureAlsoEnabled(String features) {
-    return 'Also switched on: $features';
-  }
-
-  @override
   String featureAlsoEnables(String features) {
     return 'Switching this on also enables $features';
   }
@@ -20578,6 +20573,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get featureCoOwnerDesc =>
       'Appoint co-owners: owner permissions now (active) or succession-in-waiting (passive).';
+
+  @override
+  String featureComesOnWith(String feature, String needs) {
+    return '$feature: comes on with $needs';
+  }
 
   @override
   String get featureConfigurableSettingsDesc =>
@@ -21259,6 +21259,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get featureNavigationStyleDesc =>
       'Each member picks in their settings how the app navigates: the classic bottom bar with the round Reserve button, or the menu the web uses. Off: every device keeps its platform\'s default.';
+
+  @override
+  String featureNeedSwitchedOff(String feature, String needs) {
+    return 'Switched off, but needed for $feature: $needs. Until you choose, “$feature” works as before.';
+  }
 
   @override
   String featureNeedsNewerInstallation(String feature, String since) {
@@ -21961,6 +21966,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String featureSwitchOffWaits(String features) {
     return 'These stay switched on but wait until it is back on: $features.';
+  }
+
+  @override
+  String featureSwitchOnNeeds(String features, String needs, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'This switches on $count functions.',
+      one: 'This switches on $count function.',
+    );
+    return 'Needed for $features: $needs. $_temp0';
+  }
+
+  @override
+  String featureSwitchOnTitle(String feature) {
+    return 'Switch on $feature?';
   }
 
   @override

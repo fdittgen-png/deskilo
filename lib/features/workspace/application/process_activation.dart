@@ -97,55 +97,25 @@ class ProcessChangePlan {
 }
 
 /// The preview of switching [subprocessKeys] on or off, given the RAW
-/// stored set [raw].
+/// stored set [raw]; the needs of the functions in [withoutNeeds] are not
+/// asked ([needsLeftOut]).
 ProcessChangePlan planProcessChange({
   required Set<WorkspaceFeature> raw,
   required Iterable<String> subprocessKeys,
   required bool activate,
+  Set<WorkspaceFeature> withoutNeeds = const {},
   DeactivationMode mode = DeactivationMode.refuse,
-  List<WorkspaceProcess> processes = workspaceProcesses,
   Map<WorkspaceFeature, String> internal = internalCapabilities,
 }) {
   final keys = subprocessKeys.toList();
-  bool stored(WorkspaceFeature f) => raw.contains(f);
-
   if (activate) {
-    final set = resolveActivation(
-      active: raw,
-      subprocessKeys: keys,
-      processes: processes,
-      internal: internal,
-    );
-    final turnedOn = {
-      for (final c in set.capabilities)
-        if (!raw.contains(c.feature)) c.feature,
-    };
-    final before = effectiveFeatures(raw);
-    final after = effectiveFeatures({...raw, ...turnedOn});
-    final revived = [
-      for (final feature in WorkspaceFeature.values)
-        if (after.contains(feature) &&
-            !before.contains(feature) &&
-            !turnedOn.contains(feature))
-          feature,
-    ];
-    return ProcessChangePlan(
-      activate: true,
-      subprocessKeys: keys,
-      changeSet: set,
-      flags: set.flags,
-      expected: {
-        for (final c in set.capabilities) c.feature.dbKey: stored(c.feature),
-        for (final f in revived) f.dbKey: true,
-      },
-      revived: revived,
-    );
+    return _planActivation(raw, keys, withoutNeeds: withoutNeeds, internal: internal);
   }
 
   final set = resolveDeactivation(
     active: raw,
+    withoutNeeds: withoutNeeds,
     subprocessKeys: keys,
-    processes: processes,
     internal: internal,
   );
   final requested = <WorkspaceFeature>[
@@ -153,7 +123,7 @@ ProcessChangePlan planProcessChange({
       if (raw.contains(feature) &&
           !internal.containsKey(feature) &&
           keys.any(
-              (k) => capabilitiesOf(k, processes: processes).contains(feature)))
+              (k) => capabilitiesOf(k).contains(feature)))
         feature,
   ];
   // Every stored-on dependant of what is asked off, whether the resolver
@@ -162,7 +132,7 @@ ProcessChangePlan planProcessChange({
     for (final feature in WorkspaceFeature.values)
       if (raw.contains(feature) &&
           !requested.contains(feature) &&
-          requested.any((r) => requirementChain(feature).contains(r)))
+          requested.any((r) => requirementChain(feature, withoutNeeds: withoutNeeds).contains(r)))
         feature,
   ];
   final expected = {
@@ -191,6 +161,44 @@ ProcessChangePlan planProcessChange({
     expected: expected,
     heldBack: alsoOff ? const [] : dependants,
     alsoOff: alsoOff ? dependants : const [],
+  );
+}
+
+/// The preview of switching the subprocesses [keys] on: what comes on with them, and what works again because of it.
+ProcessChangePlan _planActivation(
+  Set<WorkspaceFeature> raw,
+  List<String> keys, {
+  required Set<WorkspaceFeature> withoutNeeds,
+  required Map<WorkspaceFeature, String> internal,
+}) {
+  final set = resolveActivation(
+    active: raw,
+    subprocessKeys: keys,
+    internal: internal,
+  );
+  final turnedOn = {
+    for (final c in set.capabilities)
+      if (!raw.contains(c.feature)) c.feature,
+  };
+  final before = effectiveFeatures(raw, withoutNeeds: withoutNeeds);
+  final after = effectiveFeatures({...raw, ...turnedOn}, withoutNeeds: withoutNeeds);
+  final revived = [
+    for (final feature in WorkspaceFeature.values)
+      if (after.contains(feature) &&
+          !before.contains(feature) &&
+          !turnedOn.contains(feature))
+        feature,
+  ];
+  return ProcessChangePlan(
+    activate: true,
+    subprocessKeys: keys,
+    changeSet: set,
+    flags: set.flags,
+    expected: {
+      for (final c in set.capabilities) c.feature.dbKey: raw.contains(c.feature),
+      for (final f in revived) f.dbKey: true,
+    },
+    revived: revived,
   );
 }
 

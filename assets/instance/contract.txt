@@ -1488,6 +1488,7 @@ constraint export_tables.export_tables_pkey PRIMARY KEY (table_name)
 constraint export_tables.export_tables_required_permission_check CHECK (((required_permission IS NULL) OR (required_permission ~ '^[a-z][A-Za-z]*$'::text)))
 constraint export_tables.export_tables_table_name_check CHECK ((table_name ~ '^[a-z_][a-z0-9_]*$'::text))
 constraint export_tables.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint feature_registry_entries.feature_registry_entries_also_needs CHECK (((also_needs IS NULL) OR ((cardinality(also_needs) > 0) AND (array_position(also_needs, NULL::text) IS NULL) AND (feature_key <> ALL (also_needs)))))
 constraint feature_registry_entries.feature_registry_entries_check CHECK (((parent IS NULL) OR (parent <> feature_key)))
 constraint feature_registry_entries.feature_registry_entries_countries_check CHECK (((countries IS NULL) OR ((cardinality(countries) > 0) AND country_codes_ok(array_remove(countries, '@eu'::text)))))
 constraint feature_registry_entries.feature_registry_entries_feature_key_check CHECK ((feature_key ~ '^[A-Za-z][A-Za-z0-9]*$'::text))
@@ -5951,10 +5952,11 @@ routine public.export_workspace_records(p_workspace_id uuid) -> jsonb | function
 routine public.extend_rights_request(p_request_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:04408416313f
 routine public.feature_available_in(p_country text, p_key text) -> boolean | function | invoker | stable | exec:authenticated,service_role | body:687a2e91e115
 routine public.feature_effective(p_workspace_id uuid, p_key text) -> boolean | function | invoker | stable | exec:authenticated,service_role | body:1d4c5b503042
-routine public.feature_effective_in(p_flags jsonb, p_key text) -> boolean | function | invoker | stable | exec:authenticated,service_role | body:120b49147fdb
+routine public.feature_effective_in(p_flags jsonb, p_key text) -> boolean | function | invoker | stable | exec:authenticated,service_role | body:caf5aa7b891b
+routine public.feature_flags_without_marks(p_flags jsonb) -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:774b0ef18a31
 routine public.feature_operation_allowed(p_workspace uuid, p_feature text, p_operation text) -> boolean | function | definer | stable | exec:service_role | body:084f4cf0e3a0
 routine public.feature_raw(p_flags jsonb, p_key text) -> boolean | function | invoker | stable | exec:authenticated,service_role | body:28ff5ae0b4f0
-routine public.feature_registry() -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:6949425d71dd
+routine public.feature_registry() -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:a2ebf4ded95e
 routine public.feature_registry_countries_repair() -> integer | function | invoker | volatile | exec:service_role | body:f7111a2ee3bd
 routine public.federation_answer_wait() -> interval | function | definer | stable | exec: | body:ecc7c683d6e9
 routine public.federation_envelope_headers(p_purpose text, p_target uuid, p_event uuid, p_path text, p_body jsonb) -> jsonb | function | definer | volatile | exec: | body:dc4baaa18342
@@ -6049,7 +6051,7 @@ routine public.import_vat_rate_id(p_workspace_id uuid, p_label text, p_held uuid
 routine public.import_workspace_configuration(p_workspace_id uuid, p_configuration jsonb, p_mode text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b57a96675dfc
 routine public.import_workspace_settings_v1(p_workspace_id uuid, p_request_id uuid, p_country text, p_currency text, p_timezone text, p_payment_instructions jsonb, p_flags jsonb, p_answers jsonb, p_levels jsonb, p_expected_version integer, p_answer_sources jsonb, p_level_sources jsonb, p_undecided text[], p_catalogue_version integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4f402b88c012
 routine public.imported_branding(p_current jsonb, p_incoming jsonb, p_mode text) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:fa95d80a7677
-routine public.imported_feature_flags(p_flags jsonb) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:9ef87f1d29e7
+routine public.imported_feature_flags(p_flags jsonb) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:20dca9eeaf8b
 routine public.imported_lexicon(p_current jsonb, p_incoming jsonb, p_mode text) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:8b21e6a016db
 routine public.in_conversation(p_conversation_id uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:c271785e5044
 routine public.indemnity_line_label(p_service text, p_lang text) -> text | function | invoker | immutable | exec:service_role | body:a0a8cd2fe7f4
@@ -7185,7 +7187,7 @@ routine public.resolve_invoice_email_v1(p_workspace_id uuid, p_attempt_id uuid, 
 routine public.resolve_purchase_order_send_v1(p_workspace_id uuid, p_attempt_id uuid, p_delivered boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:07d7b126e546
 routine public.resolve_reminder_email_v1(p_workspace_id uuid, p_attempt_id uuid, p_delivered boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:303fb8b6fa70
 routine public.resolve_supplier_review(p_candidate_id uuid, p_supplier_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:1e281dbc16ab
-routine public.resolved_feature_flags(p_flags jsonb) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:adf322686191
+routine public.resolved_feature_flags(p_flags jsonb) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:6b5c81afc657
 routine public.resource_kind_enabled(p_workspace_id uuid, p_kind text) -> boolean | function | definer | stable | exec:service_role | body:68f0a969d9ee
 routine public.resource_kind_feature(p_kind text) -> text | function | invoker | immutable | exec:service_role | body:7629d243b2ff
 routine public.respond_to_event(p_event_id uuid, p_accept boolean) -> void | function | definer | volatile | exec:authenticated,service_role | body:3411f4529547
@@ -8378,6 +8380,7 @@ routine public.workspaces_administrator_role() -> trigger | function | definer |
 routine public.workspaces_cash_reasons_seed() -> trigger | function | definer | volatile | exec:service_role | body:5717d0edd480
 routine public.workspaces_delegated_columns() -> trigger | function | invoker | volatile | exec:service_role | body:62d32635919b
 routine public.workspaces_einvoice_address() -> trigger | function | definer | volatile | exec:service_role | body:1809b78de6b6
+routine public.workspaces_feature_marks() -> trigger | function | invoker | volatile | exec:service_role | body:4e16ea68ce8d
 routine public.workspaces_hosted_here() -> trigger | function | definer | volatile | exec:service_role | body:80161ebd0ca7
 routine public.workspaces_keep_live_since() -> trigger | function | invoker | volatile | exec:service_role | body:30fe0208b887
 routine public.workspaces_money_feature_guard() -> trigger | function | invoker | volatile | exec:service_role | body:07407883ec6d
@@ -9396,6 +9399,7 @@ trigger workspaces.workspaces_administrator_role CREATE TRIGGER workspaces_admin
 trigger workspaces.workspaces_cash_reasons_seed CREATE TRIGGER workspaces_cash_reasons_seed AFTER INSERT ON public.workspaces FOR EACH ROW EXECUTE FUNCTION workspaces_cash_reasons_seed()
 trigger workspaces.workspaces_delegated_columns CREATE TRIGGER workspaces_delegated_columns BEFORE UPDATE ON public.workspaces FOR EACH ROW EXECUTE FUNCTION workspaces_delegated_columns()
 trigger workspaces.workspaces_einvoice_address CREATE TRIGGER workspaces_einvoice_address BEFORE INSERT OR UPDATE OF invoice_legal ON public.workspaces FOR EACH ROW EXECUTE FUNCTION workspaces_einvoice_address()
+trigger workspaces.workspaces_feature_marks CREATE TRIGGER workspaces_feature_marks BEFORE INSERT OR UPDATE OF feature_flags ON public.workspaces FOR EACH ROW EXECUTE FUNCTION workspaces_feature_marks()
 trigger workspaces.workspaces_hosted_here CREATE TRIGGER workspaces_hosted_here BEFORE INSERT ON public.workspaces FOR EACH ROW EXECUTE FUNCTION workspaces_hosted_here()
 trigger workspaces.workspaces_keep_live_since CREATE TRIGGER workspaces_keep_live_since BEFORE INSERT OR UPDATE ON public.workspaces FOR EACH ROW EXECUTE FUNCTION workspaces_keep_live_since()
 trigger workspaces.workspaces_money_feature_guard CREATE TRIGGER workspaces_money_feature_guard BEFORE UPDATE OF payment_instructions, subscription_levels, subscription_vat_rate_id ON public.workspaces FOR EACH ROW EXECUTE FUNCTION workspaces_money_feature_guard()

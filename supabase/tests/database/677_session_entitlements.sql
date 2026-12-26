@@ -55,7 +55,7 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
 -- a studio on the US west coast: its week starts on its own Monday, not on UTC's
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags) values
   (pg_temp.u(101), 'Studio West', 'US', 'USD', 'America/Los_Angeles', pg_temp.u(1),
-   '{"services": true, "sessions": true, "sessionPasses": true}');
+   '{"services": true, "sessions": true, "sessionPasses": true, "invoiceCreditNotes": true, "standaloneInvoicing": true}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '2026-01-01'),
   (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), false, false, 'active', '2026-01-01'),

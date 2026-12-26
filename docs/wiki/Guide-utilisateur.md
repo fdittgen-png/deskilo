@@ -5475,7 +5475,8 @@ Vous voulez activer ou désactiver une seule fonctionnalité.
 
 - Activez une fonctionnalité et toutes ses parties apparaissent : l'onglet, le bouton, le lien. Désactivez-la et il n'en reste rien, pas même un lien enregistré.
 - Une fonctionnalité qui en nécessite une autre se place sous elle avec **Nécessite** et indique **En attente de la fonction au-dessus** tant que la fonctionnalité parente est désactivée. Son propre choix est conservé.
-- Activer une fonctionnalité peut aussi activer ce dont elle a besoin. L'application vous le dit.
+- Activer une fonctionnalité peut aussi activer ce dont elle a besoin, même ailleurs dans la liste. Une seule question nomme d'abord le tout, et un oui l'active.
+- Si une fonctionnalité que vous utilisez en nécessite une autre qui a été désactivée, une ligne de cette page propose de l'activer ou de désactiver aussi la fonctionnalité. Tant que vous n'avez pas choisi, tout fonctionne comme avant.
 - Une fonctionnalité en **Alpha** vous demande d’abord de confirmer : elle peut changer et a des limites connues. Une fonctionnalité **Bêta** porte une petite marque et s’active aussitôt.
 - Pour en activer plusieurs d’un coup, touchez **Activer ensemble**, cochez-les et touchez **Activer**. Toutes s’activent en une étape, avec ce dont elles ont besoin, ou aucune.
 - Ce qui est déjà fait reste fait. Une facture émise pendant qu'une fonctionnalité était activée garde son contenu.

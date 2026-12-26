@@ -95,6 +95,10 @@ final class _Owed extends _Proof {
 
 /// Every migration from [_floor] on that changes a master's shape and writes its rows, and what proves it.
 const Map<String, _Proof> _shapeChanges = {
+  // a business that works with a function whose need is off is marked and goes on as before
+  '1409_feature_also_needs.sql': _Fixture(
+    'supabase/tests/database/1409_feature_also_needs.sql',
+  ),
   '1395_delivery_charges.sql': _NoOwnerRows(
     'the table of the delivery charges is new, so no business has a row in it; its writes are the save of a charge',
   ),

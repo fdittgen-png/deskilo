@@ -34,6 +34,8 @@ Future<List<(String, String, int?)>> _keys({required bool on}) async {
     overrides: [
       tillPassKeysFromApp,
       enabledFeaturesSyncProvider.overrideWithValue({
+        WorkspaceFeature.standaloneInvoicing,
+        WorkspaceFeature.invoiceCreditNotes,
         WorkspaceFeature.sessions,
         if (on) WorkspaceFeature.sessionPasses,
       }),

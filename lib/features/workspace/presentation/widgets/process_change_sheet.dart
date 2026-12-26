@@ -17,6 +17,7 @@ import '../../domain/feature_flags_write.dart';
 import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_process.dart';
 import '../../providers/workspace_providers.dart';
+import '../../providers/workspace_schema_providers.dart';
 import '../feature_names.dart';
 import '../feature_when_off_copy.dart';
 import '../process_names.dart';
@@ -130,6 +131,7 @@ class _ProcessChangeSheetState extends ConsumerState<_ProcessChangeSheet> {
       subprocessKeys: widget.subprocessKeys,
       activate: widget.activate,
       mode: _mode,
+      withoutNeeds: needsLeftOut(workspace.featureFlags, ref.watch(currentWorkspaceSchemaProvider)),
       internal: notSelectableIn(workspace.countryCode, raw), // #4875
     );
     final name = widget.subprocessKeys.length == 1

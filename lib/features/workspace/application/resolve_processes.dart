@@ -189,9 +189,11 @@ ProcessChangeSet resolveActivation({
 ///
 /// Refuses rather than cascades: if removing a capability would orphan
 /// one that stays active, nothing is written and the orphans are named.
+/// A function in [withoutNeeds] is no orphan of a need ([needsLeftOut]).
 ProcessChangeSet resolveDeactivation({
   required Set<WorkspaceFeature> active,
   required Iterable<String> subprocessKeys,
+  Set<WorkspaceFeature> withoutNeeds = const {},
   List<WorkspaceProcess> processes = workspaceProcesses,
   Map<WorkspaceFeature, String> internal = internalCapabilities,
 }) {
@@ -210,7 +212,7 @@ ProcessChangeSet resolveDeactivation({
   for (final feature in _inRegistryOrder(requested, processes)) {
     final orphans = [
       for (final candidate in remaining)
-        if (requirementChain(candidate).contains(feature)) candidate,
+        if (requirementChain(candidate, withoutNeeds: withoutNeeds).contains(feature)) candidate,
     ]..sort((a, b) => compareNames(a.name, b.name));
     if (orphans.isNotEmpty) {
       blocked.add(BlockedRemoval(feature: feature, orphans: orphans));

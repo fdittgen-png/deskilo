@@ -368,6 +368,7 @@ void main() {
     await _tap(tester, 'search-result-$id');
     expect(_k('feature-invoiceCreditNotes'), findsOneWidget);
     await _tap(tester, 'feature-invoiceCreditNotes');
+    await _tap(tester, 'feature-switch-on-confirm');
     if (_k('feature-opt-in-confirm').evaluate().isNotEmpty) {
       await _tap(tester, 'feature-opt-in-confirm');
     }

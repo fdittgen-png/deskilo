@@ -609,7 +609,7 @@ final class EnabledFeaturesProvider
   }
 }
 
-String _$enabledFeaturesHash() => r'6f9215c2bc7a242c09a6a121a798cf27ec5c2de7';
+String _$enabledFeaturesHash() => r'e6bd60b4bdd880635871555eeee167b9ab5012fd';
 
 /// Sync convenience over [enabledFeatures] for build methods and router
 /// redirects. While the workspace is still loading it falls back to ALL

@@ -27474,15 +27474,6 @@
   "@featureAdminSeatBlockingDesc": {
     "description": "One-line description under the admin-seat-blocking switch (#161)"
   },
-  "featureAlsoEnabled": "Also switched on: {features}",
-  "@featureAlsoEnabled": {
-    "description": "Snack naming the dependencies switched on with a feature (#800)",
-    "placeholders": {
-      "features": {
-        "type": "String"
-      }
-    }
-  },
   "featureAlsoEnables": "Switching this on also enables {features}",
   "@featureAlsoEnables": {
     "description": "Subtitle note: what this switch would also enable (#800)",
@@ -27676,6 +27667,18 @@
   "featureCoOwnerDesc": "Appoint co-owners: owner permissions now (active) or succession-in-waiting (passive).",
   "@featureCoOwnerDesc": {
     "description": "Subtitle of the co-owner feature toggle"
+  },
+  "featureComesOnWith": "{feature}: comes on with {needs}",
+  "@featureComesOnWith": {
+    "description": "Setup: a function the choice brings that stays off until what it waits for is chosen",
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      },
+      "needs": {
+        "type": "String"
+      }
+    }
   },
   "featureConfigurableSettingsDesc": "Limits, windows and defaults you change in the app instead of waiting for a release: the platform owner sets the defaults, a workspace's administrators their own values.",
   "@featureConfigurableSettingsDesc": {
@@ -28479,6 +28482,18 @@
   "featureNavigationStyleDesc": "Each member picks in their settings how the app navigates: the classic bottom bar with the round Reserve button, or the menu the web uses. Off: every device keeps its platform's default.",
   "@featureNavigationStyleDesc": {
     "description": "#969 navigation style: featureNavigationStyleDesc"
+  },
+  "featureNeedSwitchedOff": "Switched off, but needed for {feature}: {needs}. Until you choose, “{feature}” works as before.",
+  "@featureNeedSwitchedOff": {
+    "description": "Line of a business that works with a function while something it needs is switched off; two buttons follow",
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      },
+      "needs": {
+        "type": "String"
+      }
+    }
   },
   "featureNeedsNewerInstallation": "This installation is too old for this feature. It needs {feature} from schema {since}; ask whoever runs the server to update it.",
   "@featureNeedsNewerInstallation": {
@@ -29300,6 +29315,30 @@
     "description": "#4876: the switched-on features that need the one being switched off, comma-separated",
     "placeholders": {
       "features": {
+        "type": "String"
+      }
+    }
+  },
+  "featureSwitchOnNeeds": "Needed for {features}: {needs}. {count, plural, one{This switches on {count} function.} other{This switches on {count} functions.}}",
+  "@featureSwitchOnNeeds": {
+    "description": "What comes on with the functions asked for; count counts all that come on",
+    "placeholders": {
+      "features": {
+        "type": "String"
+      },
+      "needs": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featureSwitchOnTitle": "Switch on {feature}?",
+  "@featureSwitchOnTitle": {
+    "description": "Title of the question before a function is switched on that brings others along",
+    "placeholders": {
+      "feature": {
         "type": "String"
       }
     }
