@@ -683,6 +683,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     await port.editOneTime(workspaceId, o.subjectId, party);
   }
 
+  /// Told when an order was confirmed, closed or cancelled, with the reason: the business it is shared with hears of it.
+  Future<void> Function(String workspaceId, String orderId, String reason)? onChanged;
+
   @override
   Future<OrderConfirmed> confirm(
     String workspaceId,
@@ -729,6 +732,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..reference ??= _newReference(rev.orderedOn)
       ..status = OrderStatus.confirmed;
     _story.note(o.id, OrderEventKind.confirmed, revision: revision);
+    await onChanged?.call(workspaceId, orderId, '');
     return OrderConfirmed(orderId: o.id, reference: o.reference!, revision: revision, replayed: false);
   }
 
@@ -774,6 +778,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       reason: why,
       by: actor?.call(),
     );
+    await onChanged?.call(workspaceId, orderId, why);
   }
 
   @override
@@ -781,6 +786,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     _check('cancel', write: true);
     final o = _find(workspaceId, orderId);
     _cancel(o, reason);
+    await onChanged?.call(workspaceId, orderId, reason);
   }
 
   void _cancel(DemoOrderRow o, String reason) {

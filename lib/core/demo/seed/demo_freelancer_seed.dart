@@ -618,6 +618,9 @@ Future<Member?> _mine(DemoFixture fixture, String workspaceId) async => (await f
     .where((m) => m.workspaceId == workspaceId && m.status == MemberStatus.active)
     .firstOrNull;
 
+/// The persona as an active member of [workspaceId]; null when they are none there.
+Future<Member?> demoMemberOf(DemoFixture fixture, String workspaceId) => _mine(fixture, workspaceId);
+
 /// Whether the persona holds the right named [right] in [workspaceId] (#4690: shared by the businesses' links).
 Future<bool> demoHoldsRight(DemoFixture fixture, String workspaceId, String right) async => effectivePermissions(
   await _mine(fixture, workspaceId),

@@ -164,6 +164,27 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     }
   }
 
+  /// Told when an order was cancelled or its rest closed, with the reason: the business it is shared with is asked to follow.
+  Future<void> Function(String workspaceId, String orderId, String reason)? onEnded;
+
+  /// Writes the [lines] and the day both linked businesses agreed on into the order [orderId]; its state follows from what
+  /// arrived of them.
+  void agreed(String orderId, List<PurchaseOrderLine> lines, {required DateTime? expectedOn}) {
+    final i = _index(orderId);
+    final o = orders[i];
+    final arrived = lines.any((l) => !l.receivedQuantity.isZero);
+    orders[i] = _with(
+      o,
+      lines: lines,
+      expectedOn: () => expectedOn,
+      state: switch (o.state) {
+        PurchaseOrderState.draft => PurchaseOrderState.draft,
+        _ when lines.every((l) => l.receivedQuantity >= l.ordered) => PurchaseOrderState.received,
+        _ => arrived ? PurchaseOrderState.partlyReceived : PurchaseOrderState.sent,
+      },
+    );
+  }
+
   PurchaseOrder _with(
     PurchaseOrder o, {
     PurchaseOrderState? state,
@@ -171,6 +192,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     DateTime? cancelledAt,
     String? reason,
     List<PurchaseOrderLine>? lines,
+    DateTime? Function()? expectedOn,
   }) => PurchaseOrder(
     id: o.id,
     reference: o.reference,
@@ -180,7 +202,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     currency: o.currency,
     revision: o.revision + 1,
     lines: lines ?? o.lines,
-    expectedOn: o.expectedOn,
+    expectedOn: expectedOn == null ? o.expectedOn : expectedOn(),
     note: o.note,
     recipientEmail: o.recipientEmail,
     sentAt: sent?.at ?? o.sentAt,
@@ -384,12 +406,14 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     }
     if (o.revision != revision) throw _refused('stale revision', PgCode.serializationFailure);
     _noSendInFlight(o.id);
-    return _requests[requestId] = orders[i] = _with(
+    final done = _requests[requestId] = orders[i] = _with(
       o,
       state: PurchaseOrderState.cancelled,
       cancelledAt: now(),
       reason: reason.trim(),
     );
+    await onEnded?.call(workspaceId, orderId, reason.trim());
+    return done;
   }
 
   /// Closes the rest as the server does: once per request, only of an order of which a part was kept.
@@ -416,7 +440,9 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     }
     if (o.revision != revision) throw _refused('stale revision', PgCode.serializationFailure);
     _noSendInFlight(o.id);
-    return _requests[requestId] = orders[i] = _with(o, state: PurchaseOrderState.closed, reason: reason.trim());
+    final done = _requests[requestId] = orders[i] = _with(o, state: PurchaseOrderState.closed, reason: reason.trim());
+    await onEnded?.call(workspaceId, orderId, reason.trim());
+    return done;
   }
 
   @override

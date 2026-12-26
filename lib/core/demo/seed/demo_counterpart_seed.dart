@@ -3,6 +3,7 @@
 // What the Demo's linked businesses order from each other: Kessler Conseil's quote for the Atelier's mats was sent twice,
 // 3,500.00 net and then 3,114.00, and waits on top of the Atelier's purchase orders. What the visitor sends, accepts or
 // sends back in one business is there in the other in the same visit, by the server's rules.
+import '../../../features/workspace/domain/member.dart' show MemberStatus;
 import '../data/demo_workspace_domain.dart';
 import '../data/fake_business_links.dart' show BillingPartyLink, BillingPartyLinkState;
 import '../data/fake_counterparts.dart';
@@ -12,6 +13,7 @@ import '../demo_fixture.dart';
 import '../demo_space_ids.dart';
 import '../demo_space_orders.dart';
 import '../demo_spaces.dart';
+import 'demo_counterpart_documents.dart';
 import 'demo_freelancer_seed.dart';
 import 'demo_offer_domain.dart' show ServiceItem;
 import 'demo_party_link_seed.dart';
@@ -53,6 +55,10 @@ class _DemoCounterparts {
       mayAdd: _mayAdd,
       linkOf: _linkOf,
       me: _me,
+      memberId: _memberId,
+      mayTakeOver: _mayTakeOver,
+      documents: DemoSharedDocuments(_fixture),
+      onLinked: _follow,
       stands: (pair) async => await _customerOf(pair) != null && _supplierOf(pair) != null,
     );
     // the two lists of links say what was set here
@@ -109,6 +115,32 @@ class _DemoCounterparts {
   /// The name of the open person, who is the same in every business.
   Future<String> _me(String workspaceId) async => (await _fixture.profiles.fetchMyProfile())?.fullName ?? '';
 
+  /// The member the open person is in [workspaceId].
+  Future<String?> _memberId(String workspaceId) async => (await demoMemberOf(_fixture, workspaceId))?.id;
+
+  /// Whether [memberId] still writes the orders of [side] at [workspaceId], and the shared orders are on there; who has the
+  /// Demo open is not asked.
+  Future<bool> _mayTakeOver(String workspaceId, CounterpartSide side, String? memberId) async {
+    if (memberId == null) return false;
+    // the business's own people, also while the open person is none of them
+    final own = _fixture.listings.where((l) => l.id == workspaceId).firstOrNull;
+    final member = own == null
+        ? (await _fixture.workspaces.fetchMembers(workspaceId)).where((m) => m.id == memberId).firstOrNull
+        : own.memberOf(memberId);
+    final (features, right) = _needs(side);
+    return _runs(workspaceId, features) &&
+        member?.status == MemberStatus.active &&
+        effectivePermissions(member, demoBusiness(_fixture, workspaceId)).contains(right);
+  }
+
+  /// The two documents of [row] say from now on when they change.
+  void _follow(SharedOrderRow row) {
+    demoCustomerOrders(_fixture, _key(row.seller)).onChanged = (workspaceId, id, reason) =>
+        _shared.changed(workspaceId, CounterpartKind.salesOrder, id, reason);
+    _fixture.stores.at(_key(row.buyer)).orders.onEnded = (workspaceId, id, reason) =>
+        _shared.changed(workspaceId, CounterpartKind.purchaseOrder, id, reason);
+  }
+
   /// The supplier by which the buyer of [pair] holds the seller; null without a confirmed link.
   String? _supplierOf(({String seller, String buyer}) pair) => _parties.supplierLinkedTo(pair.buyer, pair.seller);
 
@@ -148,7 +180,7 @@ class _DemoCounterparts {
         return (
           partners: await _buyers(workspaceId, order.subjectId),
           revision: now.revision,
-          terms: _terms(order.reference ?? '', _currency(workspaceId), _sold(now.lines), wantedOn: now.requestedOn),
+          terms: demoSharedTerms(order.reference ?? '', _currency(workspaceId), demoSoldLines(now.lines), wantedOn: now.requestedOn),
           services: _services(now.lines),
         );
       case CounterpartKind.purchaseOrder:
@@ -158,16 +190,7 @@ class _DemoCounterparts {
         return (
           partners: await _sellers(workspaceId, supplier),
           revision: order.revision,
-          terms: _terms(order.documentNumber ?? order.reference, order.currency, [
-            for (final l in order.lines)
-              CounterpartLine(
-                id: '${l.lineNo}',
-                description: l.description,
-                quantity: _whole(l.quantity),
-                unit: l.unit,
-                unitPriceCents: l.unitPriceCents,
-              ),
-          ], wantedOn: order.expectedOn),
+          terms: demoPurchaseTerms(order),
           services: const <String>{},
         );
     }
@@ -177,41 +200,13 @@ class _DemoCounterparts {
   String _currency(String id) => demoBusiness(_fixture, id).currencyCode;
 
   /// What [revision] of [quote] shares.
-  CounterpartTerms _ofQuote(CustomerQuote quote, QuoteRevision revision) => _terms(
+  CounterpartTerms _ofQuote(CustomerQuote quote, QuoteRevision revision) => demoSharedTerms(
     quote.reference ?? '',
     _currency(demoFreelancerSpaceId),
-    _sold(revision.lines),
+    demoSoldLines(revision.lines),
     validUntil: revision.validUntil,
     wantedOn: revision.header.requestedOn,
   );
-
-  /// The terms of [lines], their total the sum of the lines.
-  CounterpartTerms _terms(
-    String reference,
-    String currency,
-    List<CounterpartLine> lines, {
-    DateTime? validUntil,
-    DateTime? wantedOn,
-  }) => CounterpartTerms(
-    reference: reference,
-    currency: currency,
-    netCents: lines.fold(0, (sum, l) => sum + l.netCents),
-    lines: lines,
-    validUntil: validUntil,
-    wantedOn: wantedOn,
-  );
-
-  /// The sold [lines] as the other business reads them.
-  List<CounterpartLine> _sold(List<StandaloneLine> lines) => [
-    for (final l in lines)
-      CounterpartLine(
-        id: l.lineId ?? '',
-        description: l.description,
-        quantity: num.parse(l.quantity),
-        unit: l.unitLabel,
-        unitPriceCents: (num.parse(l.unitPrice) * 100).round(),
-      ),
-  ];
 
   /// The lines that are services: a service of the catalogue, a room, or time.
   Set<String> _services(List<StandaloneLine> lines) => {
@@ -219,12 +214,6 @@ class _DemoCounterparts {
       if (l.serviceId != null || l.supply == 'property' || const {'HUR', 'DAY', 'MIN'}.contains(l.unEceCode))
         l.lineId ?? '',
   };
-
-  /// [cents] as a price is entered: units and two decimals.
-  String _decimal(int cents) => '${cents ~/ 100}.${(cents % 100).toString().padLeft(2, '0')}';
-
-  /// [quantity] without its decimals where it has none.
-  num _whole(double quantity) => quantity == quantity.roundToDouble() ? quantity.round() : quantity;
 
   /// Makes the document of the business [workspaceId] that accepts [proposal]: a draft, and for a quote an order that is
   /// sent at once, the quote accepted with it.
@@ -239,16 +228,7 @@ class _DemoCounterparts {
           subjectId: customer,
           requestId: requestId,
           buyerReference: terms.reference,
-          lines: [
-            for (final l in terms.lines)
-              StandaloneLine(
-                description: l.description,
-                quantity: '${l.quantity}',
-                unitCode: 'piece',
-                unitLabel: l.unit,
-                unitPrice: _decimal(l.unitPriceCents),
-              ),
-          ],
+          lines: [for (final l in terms.lines) demoLineToSell(l)],
         ),
       );
       return (kind: CounterpartKind.salesOrder, documentId: saved.orderId);
@@ -341,19 +321,26 @@ class _DemoCounterparts {
     return AddedOrderLine.named;
   }
 
+  /// Whether [workspaceId] has the shared orders and all of [features] on.
+  bool _runs(String workspaceId, Set<WorkspaceFeature> features) => effectiveFeatures(
+    resolveEnabledFeatures(demoBusiness(_fixture, workspaceId).featureFlags),
+  ).containsAll({WorkspaceFeature.interWorkspaceOrders, ...features});
+
   /// Whether [workspaceId] has all of [features] on, and the open person holds [right] there.
   Future<bool> _may(String workspaceId, Set<WorkspaceFeature> features, WorkspacePermission right) async =>
-      effectiveFeatures(resolveEnabledFeatures(demoBusiness(_fixture, workspaceId).featureFlags)).containsAll({
-        WorkspaceFeature.interWorkspaceOrders,
-        ...features,
-      }) &&
-      await demoHoldsRight(_fixture, workspaceId, right.name);
+      _runs(workspaceId, features) && await demoHoldsRight(_fixture, workspaceId, right.name);
+
+  /// What a business has on, and the right a person holds, to write the orders of [side].
+  (Set<WorkspaceFeature>, WorkspacePermission) _needs(CounterpartSide side) => switch (side) {
+    CounterpartSide.seller => (const {WorkspaceFeature.salesOrders}, WorkspacePermission.issueInvoices),
+    CounterpartSide.buyer => (_buys, WorkspacePermission.managePurchases),
+  };
 
   /// Whether the open person reads what [workspaceId] shares on [side].
-  Future<bool> _mayRead(String workspaceId, CounterpartSide side) => switch (side) {
-    CounterpartSide.seller => _may(workspaceId, {WorkspaceFeature.salesOrders}, WorkspacePermission.issueInvoices),
-    CounterpartSide.buyer => _may(workspaceId, _buys, WorkspacePermission.managePurchases),
-  };
+  Future<bool> _mayRead(String workspaceId, CounterpartSide side) {
+    final (features, right) = _needs(side);
+    return _may(workspaceId, features, right);
+  }
 
   /// Whether the open person makes items in [workspaceId].
   Future<bool> _mayAdd(String workspaceId) async =>
