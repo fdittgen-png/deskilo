@@ -33,6 +33,7 @@ import '../../providers/workspace_providers.dart';
 import '../launch_report.dart';
 import '../setup_step_values.dart';
 import '../setup_step_words.dart';
+import '../widgets/feature_missing_needs.dart';
 
 class SetupLaunchScreen extends ConsumerWidget {
   const SetupLaunchScreen({super.key});
@@ -98,6 +99,7 @@ class _LaunchBody extends ConsumerWidget {
       child: SectionedPage(
         id: 'setup-launch',
         header: [
+          FeatureMissingNeeds(workspace: workspace),
           if (!review.canGoLive && status.goal != null)
             _GoalBecause(goal: status.goal!, open: open),
           _GoLive(workspace: workspace, review: review, open: open),

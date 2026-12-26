@@ -57,7 +57,7 @@ List<Override> _overrides(InMemoryCustomerContacts contacts, FakeBillingCustomer
     WorkspacePermission.viewFinances,
     WorkspacePermission.manageBillingCustomers,
   }),
-  enabledFeaturesSyncProvider.overrideWithValue({if (on) WorkspaceFeature.salesOrders}),
+  enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.standaloneInvoicing, if (on) WorkspaceFeature.salesOrders}),
 ];
 
 /// The id of the business the test app opens on.

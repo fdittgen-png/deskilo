@@ -4276,8 +4276,29 @@
   "billingCustomerLinkNone": "No vinculado a una empresa.",
   "billingCustomerLinkSend": "Solicitar a la empresa",
   "billingCustomerLinkTarget": "Este código no abre ninguna solicitud: puede estar mal escrito, usado, caducado o revocado, o ser el de su propia empresa. Pida un código nuevo a la empresa. No se ha guardado nada.",
+  "billingCustomerMakeMember": "Convertir en miembro",
+  "billingCustomerMakeMemberFinal": "Aquí no se puede deshacer.",
+  "billingCustomerMakeMemberGets": "Aparece entre los miembros como cualquier miembro. Puede darle un plan e invitarlo.",
+  "billingCustomerMakeMemberStays": "Su número, sus facturas, sus bonos y sus reservas se quedan. Las facturas conservan la dirección de esta ficha de cliente.",
+  "billingCustomerMakeMemberTitle": "Convertir a {name} en miembro",
   "billingCustomerManage": "Gestionar",
+  "billingCustomerMemberAccessAsk": "¿Se mantiene este acceso cuando sea miembro?",
+  "billingCustomerMemberAccessEnd": "Terminar el acceso",
+  "billingCustomerMemberAccessEndNote": "Quien tenía acceso ya no ve ninguna factura de esta ficha. Lo que esa persona compre después en línea queda en una ficha propia.",
+  "billingCustomerMemberAccessKeep": "Mantener el acceso",
+  "billingCustomerMemberAccessKeepNote": "Quien tiene acceso sigue viendo las facturas y los pagos de esta ficha, nunca lo que usa el miembro.",
+  "billingCustomerMemberAccessMissing": "Diga primero si el acceso se mantiene o termina.",
+  "billingCustomerMemberAccessOpen": "Alguien tiene acceso a las facturas de este cliente. Indique primero si ese acceso sigue o termina.",
+  "billingCustomerMemberAccessWaiting": "Una invitación que sigue abierta",
+  "billingCustomerMemberAccessWho": "Acceso a las facturas hoy",
+  "billingCustomerMemberAlready": "Este cliente ya es miembro o ya no es uno de los suyos. La ficha se ha leído de nuevo.",
+  "billingCustomerMemberArchived": "Este cliente está archivado. Recupérelo primero y luego hágalo miembro.",
+  "billingCustomerMemberIs": "Este cliente es miembro. Sus facturas conservan la dirección de esta ficha.",
   "billingCustomerMemberMark": "Miembro",
+  "billingCustomerMemberMetOnce": "Este cliente se añadió para un solo pedido. Consérvelo primero como cliente y luego hágalo miembro.",
+  "billingCustomerMemberPage": "Abrir la página del miembro",
+  "billingCustomerMemberPageFailed": "El cliente ya es miembro, pero no se pudo abrir su página. Ábrala desde esta ficha.",
+  "billingCustomerMemberReadAgain": "Este cliente cambió desde que abrió la ficha. Se ha leído de nuevo: compruébela y confirme otra vez.",
   "billingCustomerNameNeeded": "Introduzca una empresa o un nombre.",
   "billingCustomerNewTitle": "Nuevo cliente facturado",
   "billingCustomerNotAllowed": "No puede gestionar clientes facturados aquí. No se guardó nada.",
@@ -10788,7 +10809,6 @@
   "featureAdminLevelAssignDesc": "Los admins asignan reservas de planta a los miembros. El propietario siempre puede.",
   "featureAdminSeatBlocking": "Los administradores pueden bloquear sitios",
   "featureAdminSeatBlockingDesc": "Los administradores marcan sitios como no reservables por mantenimiento. El propietario siempre puede.",
-  "featureAlsoEnabled": "También activado: {features}",
   "featureAlsoEnables": "Activar esto también habilita {features}",
   "featureAssetRegisterDesc": "Los equipos duraderos que compra el espacio, separados de las compras corrientes: cada adquisición es un candidato hasta que quien gestiona la contabilidad decide si se capitaliza o se lleva a gasto, y cuándo entró en uso. Desactivado: las compras quedan como están y no se registra ningún equipo.",
   "@featureAssetRegisterDesc": {
@@ -10891,6 +10911,7 @@
   "featureClientRecordsTitle": "Expedientes de clientes",
   "featureCoOwner": "Copropietarios",
   "featureCoOwnerDesc": "Nombrar copropietarios: permisos de propietario ya (activo) o sucesión en espera (pasivo).",
+  "featureComesOnWith": "{feature}: se activa con {needs}",
   "featureConfigurableSettingsDesc": "Límites, plazos y valores por defecto que se cambian en la aplicación sin esperar a una versión: el operador fija los valores por defecto, los administradores de un espacio los suyos.",
   "@featureConfigurableSettingsDesc": {
     "description": "#2484 settings: Feature description."
@@ -11323,6 +11344,7 @@
   "@featureNavigationStyleDesc": {
     "description": "#969 navigation style: featureNavigationStyleDesc"
   },
+  "featureNeedSwitchedOff": "Desactivado, pero necesario para {feature}: {needs}. Hasta que elija, «{feature}» funciona como antes.",
   "featureNeedsNewerInstallation": "Esta instalación es demasiado antigua para esta función. Necesita {feature} desde el esquema {since}; pida a quien gestiona el servidor que la actualice.",
   "@featureNeedsNewerInstallation": {
     "description": "#3729 Note under a feature's switch, for an administrator: the installation hosting the workspace is older than the feature needs",
@@ -11745,6 +11767,8 @@
   "featureSurfaceSettingsHint": "Cómo está configurado el espacio.",
   "featureSwitchOffTitle": "¿Desactivar {feature}?",
   "featureSwitchOffWaits": "Estas siguen activadas pero esperan a que vuelva a activarse: {features}.",
+  "featureSwitchOnNeeds": "Necesario para {features}: {needs}. {count, plural, one{Se activará {count} función.} other{Se activarán {count} funciones.}}",
+  "featureSwitchOnTitle": "¿Activar {feature}?",
   "featureTaskRecorderDesc": "Permite grabar los pasos de una tarea en las pantallas de este espacio, en el propio dispositivo, revisarlos y exportar un archivo sin ningún valor escrito. No se envía nada. Desactivado: nadie graba aquí.",
   "@featureTaskRecorderDesc": {
     "description": "#1865 task recorder: the feature's description"
@@ -27707,7 +27731,7 @@
   "searchWordsFunctionAccountingExportProfiles": "gestoría, asesor fiscal, contabilidad",
   "searchWordsFunctionBadgeSignIn": "tarjeta, llave, acceso",
   "searchWordsFunctionBankImport": "cuenta bancaria, transferencia, comisión bancaria, gastos bancarios, comisión de la tarjeta, datáfono, intereses, por aclarar, pago sin identificar",
-  "searchWordsFunctionBillingCustomers": "agenda, libreta, fichero de clientes",
+  "searchWordsFunctionBillingCustomers": "agenda, libreta, fichero de clientes, convertir en miembro",
   "searchWordsFunctionCalendarFileExport": "ical, outlook, google calendar",
   "searchWordsFunctionCounterReceipts": "tienda, vender, caja registradora",
   "searchWordsFunctionCounterTillSessions": "cuadrar la caja, arqueo, cerrar la caja",

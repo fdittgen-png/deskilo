@@ -8122,10 +8122,90 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce code n’ouvre aucune demande : il est peut-être mal saisi, utilisé, expiré ou révoqué, ou celui de votre propre entreprise. Demandez un nouveau code à l’entreprise. Rien n’a été enregistré.';
 
   @override
+  String get billingCustomerMakeMember => 'En faire un membre';
+
+  @override
+  String get billingCustomerMakeMemberFinal =>
+      'Il n’est pas possible de revenir en arrière ici.';
+
+  @override
+  String get billingCustomerMakeMemberGets =>
+      'Ce client apparaît parmi les membres comme tout membre. Vous pouvez lui donner une formule et l’inviter.';
+
+  @override
+  String get billingCustomerMakeMemberStays =>
+      'Son numéro, ses factures, ses cartes et ses réservations restent. Les factures gardent l’adresse de cette fiche client.';
+
+  @override
+  String billingCustomerMakeMemberTitle(String name) {
+    return 'Faire de $name un membre';
+  }
+
+  @override
   String get billingCustomerManage => 'Gérer';
 
   @override
+  String get billingCustomerMemberAccessAsk =>
+      'Cet accès reste-t-il une fois le client devenu membre ?';
+
+  @override
+  String get billingCustomerMemberAccessEnd => 'Mettre fin à l’accès';
+
+  @override
+  String get billingCustomerMemberAccessEndNote =>
+      'Qui avait l’accès ne voit plus aucune facture de cette fiche. Ce que cette personne achète ensuite en ligne figure sur une fiche à elle.';
+
+  @override
+  String get billingCustomerMemberAccessKeep => 'Garder l’accès';
+
+  @override
+  String get billingCustomerMemberAccessKeepNote =>
+      'Qui a l’accès continue de voir les factures et les paiements de cette fiche, jamais ce que le membre utilise.';
+
+  @override
+  String get billingCustomerMemberAccessMissing =>
+      'Dites d’abord si l’accès reste ou prend fin.';
+
+  @override
+  String get billingCustomerMemberAccessOpen =>
+      'Quelqu\'un a accès aux factures de ce client. Indiquez d\'abord si cet accès reste ou prend fin.';
+
+  @override
+  String get billingCustomerMemberAccessWaiting =>
+      'Une invitation encore ouverte';
+
+  @override
+  String get billingCustomerMemberAccessWho => 'Accès aux factures aujourd’hui';
+
+  @override
+  String get billingCustomerMemberAlready =>
+      'Ce client est déjà membre, ou ne fait plus partie des vôtres. La fiche a été relue.';
+
+  @override
+  String get billingCustomerMemberArchived =>
+      'Ce client est archivé. Rétablissez-le d\'abord, puis faites-en un membre.';
+
+  @override
+  String get billingCustomerMemberIs =>
+      'Ce client est membre. Ses factures gardent l’adresse de cette fiche.';
+
+  @override
   String get billingCustomerMemberMark => 'Membre';
+
+  @override
+  String get billingCustomerMemberMetOnce =>
+      'Ce client n\'a été ajouté que pour une commande. Gardez-le d\'abord comme client, puis faites-en un membre.';
+
+  @override
+  String get billingCustomerMemberPage => 'Ouvrir la page du membre';
+
+  @override
+  String get billingCustomerMemberPageFailed =>
+      'Le client est maintenant membre, mais sa page n’a pas pu s’ouvrir. Ouvrez-la depuis cette fiche.';
+
+  @override
+  String get billingCustomerMemberReadAgain =>
+      'Ce client a changé depuis que vous avez ouvert la fiche. Elle a été relue : vérifiez-la, puis confirmez encore une fois.';
 
   @override
   String get billingCustomerNameNeeded => 'Saisissez une société ou un nom.';
@@ -20600,11 +20680,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les admins marquent des places comme non réservables pour maintenance. Le propriétaire le peut toujours.';
 
   @override
-  String featureAlsoEnabled(String features) {
-    return 'Également activé : $features';
-  }
-
-  @override
   String featureAlsoEnables(String features) {
     return 'Activer ceci active aussi $features';
   }
@@ -20772,6 +20847,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get featureCoOwnerDesc =>
       'Nommer des copropriétaires : permissions de propriétaire immédiates (actif) ou succession en attente (passif).';
+
+  @override
+  String featureComesOnWith(String feature, String needs) {
+    return '$feature : s’active avec $needs';
+  }
 
   @override
   String get featureConfigurableSettingsDesc =>
@@ -21461,6 +21541,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get featureNavigationStyleDesc =>
       'Chaque membre choisit dans ses réglages comment l\'application navigue : la barre classique avec le bouton rond Réserver, ou le menu comme sur le web. Désactivé : chaque appareil garde le défaut de sa plateforme.';
+
+  @override
+  String featureNeedSwitchedOff(String feature, String needs) {
+    return 'Désactivé, mais nécessaire pour $feature : $needs. Tant que vous n’avez pas choisi, « $feature » fonctionne comme avant.';
+  }
 
   @override
   String featureNeedsNewerInstallation(String feature, String since) {
@@ -22176,6 +22261,22 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String featureSwitchOffWaits(String features) {
     return 'Ces fonctionnalités restent activées mais attendent son retour : $features.';
+  }
+
+  @override
+  String featureSwitchOnNeeds(String features, String needs, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fonctions seront activées.',
+      one: '$count fonction sera activée.',
+    );
+    return 'Nécessaire pour $features : $needs. $_temp0';
+  }
+
+  @override
+  String featureSwitchOnTitle(String feature) {
+    return 'Activer $feature ?';
   }
 
   @override
@@ -52144,7 +52245,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionBillingCustomers =>
-      'carnet, répertoire, fichier client';
+      'carnet, répertoire, fichier client, faire un membre';
 
   @override
   String get searchWordsFunctionCalendarFileExport =>

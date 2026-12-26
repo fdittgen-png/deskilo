@@ -394,8 +394,20 @@ const runnerFamilies = <RunnerFamily>[
 ];
 
 /// Directories a runner never reads.
+// `shard/` at the root holds the results of a test run: it comes and goes with the run.
 final _ignored = RegExp(
-    r'(^|/)(\.dart_tool|\.git|build|node_modules|Pods|\.gradle|\.agent-work|\.symlinks)(/|$)');
+    r'(^shard|(^|/)(\.dart_tool|\.git|build|node_modules|Pods|\.gradle|\.agent-work|\.symlinks))(/|$)');
+
+/// Every file below [dir], without entering a folder [_ignored] names. A run
+/// beside this one may remove such a folder while it is being listed, and
+/// nothing in it counts.
+Iterable<File> _filesBelow(Directory dir, String root) sync* {
+  for (final e in dir.listSync(followLinks: false)) {
+    if (_ignored.hasMatch(_relative(e.path, root))) continue;
+    if (e is File) yield e;
+    if (e is Directory) yield* _filesBelow(e, root);
+  }
+}
 
 List<File> _filesOf(RunnerFamily f, String root) {
   final dir = Directory('$root/${f.root}');
@@ -431,10 +443,8 @@ List<File> testFiles({String root = '.'}) {
 /// listed, or a file put where no runner looks.
 List<String> unregisteredTestFiles({String root = '.'}) {
   final out = <String>[];
-  for (final e in Directory(root).listSync(recursive: true, followLinks: false)) {
-    if (e is! File) continue;
+  for (final e in _filesBelow(Directory(root), root)) {
     final path = _relative(e.path, root);
-    if (_ignored.hasMatch(path)) continue;
     final shaped = path.endsWith('_test.dart') ||
         path.endsWith('_test.ts') ||
         (path.startsWith('supabase/tests/') && path.endsWith('.sql'));

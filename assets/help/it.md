@@ -3649,6 +3649,8 @@ Scegliere **Aggiungere un cliente** e indicare un'azienda o un nome, l'indirizzo
 
 Un cliente aggiunto per errore non viene mai cancellato: aprirlo e scegliere **Archivia**. Dopo una domanda è segnato come **Archiviato** e non viene più proposto per un nuovo preventivo, servizio o fattura; i documenti già fatti continuano a nominarlo, e **Ripristina** lo propone di nuovo. Un membro che ha scelto un'identità di fatturazione compare nello stesso elenco, segnato come **Membro**; la sua identità di fatturazione si modifica con il membro, non si archivia qui. Chi può solo leggere i clienti apre ognuno e ne legge tutti i campi.
 
+**Un cliente diventa membro.** Apra il cliente e scelga **Rendi membro** (servono il diritto di gestire i clienti e quello di gestire i membri): compare tra i membri, e numero, fatture, carnet e prenotazioni restano. Se qualcuno ha accesso alle sue fatture, la pagina chiede se questo accesso resta o termina; il passo non si può annullare lì.
+
 **Gruppi di clienti.** Si possono ordinare i clienti in gruppi propri: aprire **Impostazioni**, poi **Dati anagrafici**, poi **Gruppi di clienti**, toccare **Nuovo gruppo** e indicare un **Codice** (al massimo 20 caratteri, mai due uguali) e un **Nome**. Appena esiste un gruppo, la scheda di un cliente propone **Gruppo di clienti**, e l’elenco ha un filtro per gruppo che mostra solo i suoi clienti. Un gruppo che non serve più si archivia: resta sui clienti che lo hanno e non viene dato a nessun altro, finché **Ripristina** non lo propone di nuovo. Creare e modificare i gruppi richiede il diritto di gestire i clienti fatturati.
 
 **Altri indirizzi.** La scheda di un cliente elenca, sotto **Altri indirizzi**, i luoghi tenuti oltre all’indirizzo di fatturazione, come un magazzino o un secondo negozio. Scegliere **Nuovo indirizzo** e indicare il **Nome dell’indirizzo**, il **Destinatario**, l’indirizzo postale, il paese e, se serve, un telefono e una nota. Attivare **Predefinito per la consegna** su quello dove vanno di solito le merci: un cliente ha al massimo un indirizzo predefinito, e uno nuovo lo sostituisce. **Archivia** tiene l’indirizzo nella scheda, segnato come **Archiviato**; un predefinito archiviato lascia il cliente senza alcuno, e **Ripristina** lo riporta senza renderlo di nuovo predefinito. Questi indirizzi non cambiano mai una fattura: essa nomina l’indirizzo di fatturazione del cliente. Aggiungerli e modificarli richiede il diritto di gestire i clienti fatturati.
@@ -5249,7 +5251,8 @@ Vuole attivare o disattivare una singola funzionalità.
 
 - Attivi una funzionalità e ne compare ogni parte: la scheda, il pulsante, il link. La disattivi e non ne resta nulla, nemmeno un link salvato.
 - Una funzionalità che ne richiede un'altra sta sotto di essa con **Richiede** e indica *In attesa della funzione qui sopra* finché quella principale è disattivata. La sua scelta viene conservata.
-- Attivare una funzionalità può attivare anche ciò che le serve. L'app la avvisa.
+- Attivare una funzionalità può attivare anche ciò che le serve, anche se sta altrove nell'elenco. Una sola domanda nomina prima tutto, e un sì lo attiva.
+- Se una funzionalità con cui lavora ne richiede un'altra che è stata disattivata, una riga di questa pagina propone di attivarla o di disattivare anche la funzionalità. Finché non sceglie, tutto funziona come prima.
 - Una funzionalità in **Alfa** chiede prima una conferma: può cambiare e ha limiti noti. Una funzionalità **Beta** porta un piccolo segno e si attiva subito.
 - Per attivarne più di una in una volta, tocchi **Attiva insieme**, le spunti e tocchi **Attiva**. Si attivano tutte in un passo, con ciò di cui hanno bisogno, oppure nessuna.
 - Ciò che è già stato fatto resta com'è. Una fattura emessa mentre una funzionalità era attiva conserva ciò che riporta.
@@ -10122,7 +10125,7 @@ Vuole avere un quadro d’insieme prima di scegliere qualsiasi cosa. DesKilo rag
 **Da sapere**
 
 - Un nuovo spazio parte con un insieme ragionevole di funzionalità attive: non deve deciderle una per una. Disattivare una funzionalità blocca solo le nuove operazioni e non cancella nulla.
-- Una funzionalità che ne richiede un’altra attiva anche quella, e la schermata indica che cosa si è attivato. Veda [Un interruttore di funzionalità](help:user.features.switch).
+- Una funzionalità che ne richiede un’altra attiva anche quella, dopo una domanda che nomina tutto ciò che si attiva. Veda [Un interruttore di funzionalità](help:user.features.switch).
 - Le funzionalità contrassegnate come alpha chiedono il suo consenso quando le attiva. Quelle in beta portano un piccolo segno e non chiedono nulla.
 
 **Vedi anche:** [Attivare e disattivare le funzionalità](help:user.features.processes)
@@ -10521,7 +10524,7 @@ Tutto il resto è Piattaforma e disattivato: chiosco e badge, più sedi, supplem
 
 Vuole attivare qualcosa ed essere sicuro che funzioni, oppure disattivare qualcosa senza rompere ciò che ne dipende.
 
-Molte funzionalità dipendono da un’altra. **Pagamenti online** richiede **Scheda Finanze**; **Solleciti di pagamento** richiede **Fatture**; **Solleciti di pagamento automatici** richiede **Solleciti di pagamento**; **Dichiarazioni IVA** richiede **Gestione IVA**, che richiede **Fatture**. Nell’elenco **Interruttori**, una funzionalità che ne richiede un’altra mostra **Richiede** seguito dal nome della funzionalità da cui dipende.
+Molte funzionalità dipendono da un’altra. **Pagamenti online** richiede **Scheda Finanze**; **Solleciti di pagamento** richiede **Fatture**; **Solleciti di pagamento automatici** richiede **Solleciti di pagamento**; **Dichiarazioni IVA** richiede **Gestione IVA**, che richiede **Fatture**. Nell’elenco **Interruttori**, una funzionalità che ne richiede un’altra mostra **Richiede** seguito dai nomi di ciò di cui ha bisogno.
 
 *Che cosa fa l’app*
 
@@ -12200,7 +12203,7 @@ Vuole sapere quali Suoi errori l'app Le segnalerà e dove lo farà, così da gua
 
 | Protezione | Che cosa intercetta | Dove la vede |
 |---|---|---|
-| Una funzione che ne richiede un'altra | Una funzione non può funzionare senza quella di cui ha bisogno. Attivare una funzione attiva la sua funzione madre e indica che cosa si è attivato. Spegnere una funzione madre trattiene le sue figlie e conserva la loro scelta. | **Funzionalità**: il flusso di attivazione con la sua anteprima, **Richiede** e **In attesa della funzione qui sopra** |
+| Una funzione che ne richiede un'altra | Una funzione non può funzionare senza quella di cui ha bisogno. Attivare una funzione attiva ciò di cui ha bisogno, dopo una domanda che nomina tutto. Spegnere una funzione madre trattiene le sue figlie e conserva la loro scelta. | **Funzionalità**: il flusso di attivazione con la sua anteprima, **Richiede** e **In attesa della funzione qui sopra** |
 | Un processo trattenuto | Una funzione attiva che attende qualcosa che è spento. | **Funzionalità**, vista **Processi**: lo stato **Richiede attenzione** e il suo filtro |
 | L'elenco di prontezza | Una riga per ogni area dello spazio, con il suo stato, chi agisce e dove impostarla. Aree: **Giorni di apertura, fuso orario e valuta**, **Posti prenotabili sulla planimetria**, **Piani di iscrizione e tariffe**, **Invitare i primi membri**, **Come pagano i membri**, **Ruoli e chi convalida le richieste**, **Esportazione e ripristino**, **Cosa possono fare i membri**, **Dati richiesti dalle funzioni (identità, banca, piattaforme)**, **Una prima prenotazione** e, quando serve, **L'identità legale e l'indirizzo dello spazio** (solo con **Fatture** attiva), **Server e versione del database** e **Accesso degli assistenti (facoltativo)** (quest'ultima solo con l'interfaccia MCP attiva). | **Configurazione di questo spazio**, in cima a [Spazio](app:/workspace-settings?section=business) |
 | La riga che blocca una prima prenotazione | Le aree che l'elenco segna **Necessario per una prima prenotazione**: un fuso orario, una valuta, un giorno della settimana aperto, un posto, membri che possiedono **Prenotare e usare le prenotazioni** (un nuovo spazio non concede loro nulla) e, quando una regola di convalida di qualsiasi tipo chiede più convalidatori di quanti ce ne siano, quei convalidatori. Il resto è facoltativo e si può mettere da parte con **Più avanti**. | **Prima che qualcuno possa prenotare qui**, nella scheda Primi passi di [Prenota](app:/reserve) |

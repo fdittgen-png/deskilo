@@ -10,7 +10,7 @@
 -- table is fenced. A head with a twin gives a house without one; the
 -- head's document design and documents stay with it. Rolled back.
 begin;
-select plan(26);
+select plan(27);
 
 create or replace function pg_temp.seed() returns void language plpgsql as $seed$
 declare
@@ -79,6 +79,12 @@ $$;
 grant execute on all functions in schema pg_temp to authenticated;
 
 -- ── a house in Italy, the same currency ──
+-- the head has quotes that work on without a function they need: a question to the head, and none to its house
+select set_config('deskilo.feature_marks', 'write', true);
+update public.workspaces set feature_flags = coalesce(feature_flags, '{}'::jsonb)
+  || '{"customerQuotes": true, "standaloneInvoicing": true, "billingCustomers": false, "customerQuotesWithoutNeeds": true}'
+ where id = pg_temp.id('head');
+select set_config('deskilo.feature_marks', '', true);
 select pg_temp.as_user('owner_a');
 set local role authenticated;
 select set_config('deskilo.test.milan', (public.create_organisation_house_once(pg_temp.id('org'), 'HOUSE-MILAN',
@@ -86,6 +92,8 @@ select set_config('deskilo.test.milan', (public.create_organisation_house_once(p
 reset role;
 select is((select organisation_id from public.workspaces where id = pg_temp.id('milan')), pg_temp.id('org'),
   'the house is placed in the organisation');
+select is((select feature_flags -> 'customerQuotes' = 'true'::jsonb and not feature_flags ? 'customerQuotesWithoutNeeds'
+             from public.workspaces where id = pg_temp.id('milan')), true, 'the switches of the head, without its open question');
 select is((select (country_code, currency_code, default_locale)::text from public.workspaces where id = pg_temp.id('milan')),
   '(IT,EUR,it)', 'with its country, currency and language');
 select is((select (price_cents, active)::text from public.packages

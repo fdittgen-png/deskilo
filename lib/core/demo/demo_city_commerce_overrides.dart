@@ -140,6 +140,8 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     // #4164 — each space reads its own billing customers.
     billingCustomerRepositoryProvider.overrideWith(
       (ref) => demoPickSpace<FakeBillingCustomerRepository>(ref, demoMapSpaces(stores, (s) => s.billingCustomers))
+        // the grants are one set for all businesses: asked and ended when a customer becomes a member
+        ..access = stores.home.billingAccess
         // whether orders may be delivered in parts, as the space's settings say
         ..policies.business = (() => partialDeliveryOfBusiness(ref.read(activeSettingsProvider)))
         // whether they bear delivery charges

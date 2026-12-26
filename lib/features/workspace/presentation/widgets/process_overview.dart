@@ -28,11 +28,15 @@ class ProcessOverview extends StatefulWidget {
   const ProcessOverview({
     super.key,
     required this.raw,
+    this.withoutNeeds = const {},
     this.country,
     required this.onOpenFeature,
   });
 
   final Set<WorkspaceFeature> raw;
+
+  /// The functions whose needs are not asked in this business (`needsLeftOut`).
+  final Set<WorkspaceFeature> withoutNeeds;
 
   /// The business's country: another country's features are not counted (#4875).
   final String? country;
@@ -66,6 +70,7 @@ class _ProcessOverviewState extends State<ProcessOverview> {
         context,
         feature: feature,
         raw: widget.raw,
+        withoutNeeds: widget.withoutNeeds,
         onChange: widget.onOpenFeature,
       );
 
@@ -114,10 +119,17 @@ class _ProcessOverviewState extends State<ProcessOverview> {
     );
   }
 
+  /// How every process of this business stands, by what it has switched on and what its country offers.
+  List<ProcessStatus> _statuses() => processStatuses(
+        widget.raw,
+        withoutNeeds: widget.withoutNeeds,
+        internal: notSelectableIn(widget.country, widget.raw),
+      );
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final statuses = processStatuses(widget.raw, internal: notSelectableIn(widget.country, widget.raw));
+    final statuses = _statuses();
     final visible = {
       for (final status in statuses)
         if (status.matches(_filter)) status.process.key,

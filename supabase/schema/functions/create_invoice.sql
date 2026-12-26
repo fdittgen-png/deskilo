@@ -151,7 +151,8 @@ begin
          v_member_legal, v_member_email, v_member_phone,
          v_member_person, v_member_courtesy
     from jsonb_populate_record(null::public.profiles,
-           coalesce((select to_jsonb(p) from public.profiles p where p.id = v_subject.user_id),
+           coalesce(public.billing_party_buyer(p_workspace_id, v_subject.id),
+                    (select to_jsonb(p) from public.profiles p where p.id = v_subject.user_id),
                     coalesce((select mi.identity from public.managed_identities mi
                                where mi.member_id = v_subject.id), '{}'::jsonb))) pr;
   select coalesce(display_name, '') into v_issuer_name

@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_sheet.dart';
-import '../../domain/feature_also_needs.dart';
 import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_process.dart';
 import '../feature_copy.dart';
@@ -29,6 +28,7 @@ Future<void> showFeatureDetailSheet(
   BuildContext context, {
   required WorkspaceFeature feature,
   required Set<WorkspaceFeature> raw,
+  Set<WorkspaceFeature> withoutNeeds = const {},
   required ValueChanged<WorkspaceFeature> onChange,
 }) =>
     showAppSheet<void>(
@@ -37,6 +37,7 @@ Future<void> showFeatureDetailSheet(
       builder: (sheetContext) => _FeatureDetailSheet(
         feature: feature,
         raw: raw,
+        withoutNeeds: withoutNeeds,
         onChange: (f) {
           Navigator.of(sheetContext).pop();
           onChange(f);
@@ -48,6 +49,7 @@ class _FeatureDetailSheet extends StatelessWidget {
   const _FeatureDetailSheet({
     required this.feature,
     required this.raw,
+    required this.withoutNeeds,
     required this.onChange,
   });
 
@@ -56,14 +58,18 @@ class _FeatureDetailSheet extends StatelessWidget {
   /// The RAW stored set: a child stored on under an off parent is
   /// explained as held back, not hidden.
   final Set<WorkspaceFeature> raw;
+
+  /// The functions whose needs are not asked in this business (`needsLeftOut`).
+  final Set<WorkspaceFeature> withoutNeeds;
   final ValueChanged<WorkspaceFeature> onChange;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final effective = effectiveFeatures(raw);
-    final requires = [...requirementChain(feature), ?featureAlsoNeeds[feature]];
+    final effective = effectiveFeatures(raw, withoutNeeds: withoutNeeds);
+    // what it needs is said whether or not this business is asked for it
+    final requires = requirementChain(feature);
     final usedBy = [
       for (final f in dependentFeatures(feature))
         if (!hiddenCapabilities(raw).containsKey(f)) f,
@@ -90,7 +96,7 @@ class _FeatureDetailSheet extends StatelessWidget {
                   key: const ValueKey('feature-detail-path'),
                   style: theme.textTheme.bodySmall),
             const SizedBox(height: AppSpacing.sm),
-            _WhyLine(feature: feature, raw: raw, effective: effective),
+            _WhyLine(feature: feature, raw: raw, effective: effective, withoutNeeds: withoutNeeds),
             const SizedBox(height: AppSpacing.sm),
             _Heading(l10n.featureDetailProvides),
             Text(featureDescription(l10n, feature)),
@@ -160,11 +166,13 @@ class _WhyLine extends StatelessWidget {
     required this.feature,
     required this.raw,
     required this.effective,
+    required this.withoutNeeds,
   });
 
   final WorkspaceFeature feature;
   final Set<WorkspaceFeature> raw;
   final Set<WorkspaceFeature> effective;
+  final Set<WorkspaceFeature> withoutNeeds;
 
   @override
   Widget build(BuildContext context) {
@@ -172,16 +180,7 @@ class _WhyLine extends StatelessWidget {
     final String text;
     final IconData icon;
     final String keyName;
-    // on by its own switch and its parents, yet without the second function it needs
-    final also = switch (featureAlsoNeeds[feature]) {
-      final f? when effective.contains(feature) && !effective.contains(f) => f,
-      _ => null,
-    };
-    if (also != null) {
-      text = l10n.featureDetailHeldBack(featureName(l10n, also));
-      icon = Icons.pause_circle_outline;
-      keyName = 'held-back';
-    } else if (effective.contains(feature)) {
+    if (effective.contains(feature)) {
       final neededBy = [
         for (final f in dependentFeatures(feature))
           if (effective.contains(f) && !internalCapabilities.containsKey(f)) f,
@@ -196,7 +195,7 @@ class _WhyLine extends StatelessWidget {
       }
       icon = Icons.check_circle_outline;
     } else if (raw.contains(feature)) {
-      final waiting = requirementChain(feature).firstWhere((p) => !raw.contains(p));
+      final waiting = switchKeepingOff(raw, feature, withoutNeeds: withoutNeeds);
       text = l10n.featureDetailHeldBack(featureName(l10n, waiting));
       icon = Icons.pause_circle_outline;
       keyName = 'held-back';

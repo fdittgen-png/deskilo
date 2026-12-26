@@ -32,6 +32,7 @@ import 'billing_customers_table.dart';
 import 'billing_party_link_dialog.dart';
 import 'billing_party_link_texts.dart';
 import 'customer_addresses_section.dart';
+import 'customer_becomes_member.dart';
 import 'customer_contacts_section.dart';
 import 'customer_figures_section.dart';
 import 'held_classes_card.dart';
@@ -140,7 +141,8 @@ class BillingCustomerRecord extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
             child: Text(l10n.billingCustomerArchivedNote, key: const ValueKey('billing-customer-archived-note')),
           ),
-        if (canManage) _actions(context, ref),
+        if (!customer.isCustomerOnly) CustomerIsMemberNote(memberId: id),
+        if (canManage) _actions(context, ref, mayChange: mayChange),
         CustomerFiguresSection(workspaceId: workspaceId, customer: customer),
         _Section(
           title: l10n.billingCustomerIdentity,
@@ -163,8 +165,8 @@ class BillingCustomerRecord extends ConsumerWidget {
             (l10n.workspaceCountryLabel, billingCountryName(l10n, customer)),
           ],
         ),
-        // a member's own identity has none: the server keeps other addresses for a customer alone
-        if (customer.isCustomerOnly)
+        // the server keeps other addresses with the billing record, also once the customer is a member
+        if (customer.keepsRecord)
           CustomerAddressesSection(customer: (workspaceId: workspaceId, subjectId: id), canManage: mayChange),
         _Section(
           title: l10n.suppliersSectionTax,
@@ -216,7 +218,7 @@ class BillingCustomerRecord extends ConsumerWidget {
         // the supplier the customer also is: drawn only for who may open suppliers, so no heading stands over nothing
         SupplierRoleTile(workspaceId: workspaceId, memberId: id, customer: customer),
         // a list that grows: below what is known of the customer itself, so that it pushes none of it away
-        if (customer.isCustomerOnly && ref.watch(customerCodesReadableProvider))
+        if (customer.keepsRecord && ref.watch(customerCodesReadableProvider))
           CustomerCodesSection(
             owner: (workspaceId: workspaceId, customerId: id, itemId: null),
             takesNew: !customer.archived,
@@ -267,8 +269,9 @@ class BillingCustomerRecord extends ConsumerWidget {
     );
   }
 
-  /// What who manages the customers does to this one: edit it, and archive it or take it back.
-  Widget _actions(BuildContext context, WidgetRef ref) {
+  /// What who manages the customers does to this one: edit it, make it a member while [mayChange], and archive it or take
+  /// it back.
+  Widget _actions(BuildContext context, WidgetRef ref, {required bool mayChange}) {
     final l10n = context.l10n;
     return Wrap(
       spacing: AppSpacing.sm,
@@ -280,6 +283,8 @@ class BillingCustomerRecord extends ConsumerWidget {
           icon: const Icon(Icons.edit_outlined),
           label: Text(l10n.taskWizardEdit),
         ),
+        if (mayChange && customer.isCustomerOnly && !customer.archived && MoneyViewData.mayMakeMembers(ref))
+          MakeMemberButton(workspaceId: workspaceId, customer: customer, onEdit: onEdit),
         // #4642 -- a customer added by mistake is archived, never deleted; a member's identity is not
         if (customer.isCustomerOnly)
           OutlinedButton.icon(

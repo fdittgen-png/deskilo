@@ -27,6 +27,7 @@ import 'business_kind_providers.dart';
 import 'local_setup_providers.dart';
 import 'settings_providers.dart';
 import 'workspace_providers.dart';
+import 'workspace_schema_providers.dart';
 
 /// The workspace's own sources, in the order lib/app registers them.
 final workspaceAttentionSources = [
@@ -84,12 +85,14 @@ final _heldBackAttention = AttentionSource(
     // not wait on the settings, and is made again when they arrive.
     final kinds = ref.watch(businessKindsProvider);
     final profile = ref.watch(businessProfileProvider);
+    final schema = ref.watch(currentWorkspaceSchemaProvider);
     final workspace = await ref.watch(currentWorkspaceProvider.future);
     if (workspace == null) return const [];
     final waiting = <WorkspaceFeature, Set<WorkspaceFeature>>{};
     final raw = resolveEnabledFeatures(workspace.featureFlags);
     for (final process in processStatuses(
       raw,
+      withoutNeeds: needsLeftOut(workspace.featureFlags, schema),
       internal: notSelectableIn(workspace.countryCode, raw), // #4875
     )) {
       for (final sub in process.subprocesses) {
