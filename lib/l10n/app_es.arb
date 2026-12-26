@@ -12443,6 +12443,7 @@
   "@goodsDeliveriesTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalDay": "El día de una entrega no está en el futuro ni es anterior a la confirmación del pedido, la aceptación del presupuesto o la emisión de la factura.",
   "goodsDeliveryRefusalLineWhole": "Una línea de este pedido no se puede entregar por partes: entregue todo lo que queda.",
   "goodsDeliveryRefusalMoreThanLeft": "Más de lo que queda por entregar en una línea, quizá entregado entretanto: vuelva a leer las líneas.",
   "@goodsDeliveryRefusalMoreThanLeft": {
@@ -12457,10 +12458,14 @@
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
   "goodsDeliveryRefusalOrderWhole": "Este pedido se entrega de una sola vez: falta una línea por entregar.",
+  "goodsDeliveryRefusalPickCount": "Indique exactamente tantas piezas o lotes como entrega esta línea.",
+  "goodsDeliveryRefusalPickNoPieces": "Este artículo no se lleva pieza por pieza, así que no se puede indicar una pieza concreta. Indique su lote.",
+  "goodsDeliveryRefusalPickRefused": "Un lote o una pieza indicados aquí no pueden salir en esta línea. Compruebe que son de este artículo, que están en existencias y en el lugar del que sale la mercancía.",
   "goodsDeliveryRefusalPiecesWhole": "Una línea cuyas piezas están nombradas se entrega entera.",
   "@goodsDeliveryRefusalPiecesWhole": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalPlace": "No se puede vender mercancía desde este lugar. Elija uno de sus propios lugares de almacén en uso.",
   "goodsDeliveryRefusalSeveralAddresses": "Estas líneas van a direcciones distintas, y una entrega va a una sola dirección. Entregue por separado las líneas de cada dirección.",
   "goodsDeliveryRefusalTracking": "El nombre del transportista o el número de seguimiento es demasiado largo o contiene un salto de línea.",
   "goodsDeliveryRefusalUnknownDelivery": "Esta entrega ya no existe. Abra la página de nuevo.",
@@ -18787,6 +18792,10 @@
   "measureUnitsIntro": "Las unidades en que se miden sus artículos, presupuestos y facturas, y cómo se convierten: 1 km = 1000 m. Las unidades básicas siempre están; añada las suyas, por ejemplo una bobina de cable de 50 m.",
   "@measureUnitsIntro": {
     "description": "#4442 what the screen is for"
+  },
+  "measureUnitsIntroBuiltIn": "Las unidades en que se miden sus artículos, presupuestos y facturas, y cómo se convierten: 1 km = 1000 m. Las unidades básicas siempre están.",
+  "@measureUnitsIntroBuiltIn": {
+    "description": "What the screen is for while units of one's own are switched off"
   },
   "measureUnitsSubtitle": "Sus propias unidades y sus conversiones",
   "@measureUnitsSubtitle": {
@@ -30435,7 +30444,7 @@
   "setupLevelOutcomeAssistantOn": "Podrá dejar que un asistente de su elección actúe por usted, y grabar tareas que guíen a otros.",
   "setupLevelOutcomeBookingsMeasured": "Podrá registrar llegadas con tarjeta, código QR o una tableta de recepción y ver la ocupación del espacio.",
   "setupLevelOutcomeBookingsNone": "Podrá gestionar su negocio sin plazas reservables.",
-  "setupLevelOutcomeBookingsResources": "Podrá ofrecer salas de reuniones, aparcamiento y plantas enteras, gestionar varias sedes, recibir invitados y cerrar los días festivos.",
+  "setupLevelOutcomeBookingsResources": "Podrá ofrecer salas de reuniones, aparcamiento y plantas enteras, gestionar varias sedes y cerrar los días festivos.",
   "setupLevelOutcomeBookingsSimple": "Podrá dejar que los miembros reserven puestos y salas en su plano, dentro de su horario y sus reglas de reserva, también en serie o para otra persona.",
   "setupLevelOutcomeCommunityBasic": "Podrá llevar un directorio de miembros con sus funciones, compartir un calendario y enviar mensajes y notificaciones.",
   "setupLevelOutcomeCommunityOrganised": "Podrá compartir la titularidad, definir sus propias funciones y campos, gestionar perfiles de otras personas y aprobar solicitudes por etapas.",

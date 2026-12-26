@@ -12443,6 +12443,7 @@
   "@goodsDeliveriesTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalDay": "Le jour d’une livraison n’est ni dans le futur, ni avant la confirmation de la commande, l’acceptation du devis ou l’émission de la facture.",
   "goodsDeliveryRefusalLineWhole": "Une ligne de cette commande ne se livre pas en partie : livrez tout ce qu’il en reste.",
   "goodsDeliveryRefusalMoreThanLeft": "Plus que ce qui reste à livrer sur une ligne, peut-être livré entre-temps : relisez les lignes.",
   "@goodsDeliveryRefusalMoreThanLeft": {
@@ -12457,10 +12458,14 @@
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
   "goodsDeliveryRefusalOrderWhole": "Cette commande se livre en une fois : il manque une ligne encore à livrer.",
+  "goodsDeliveryRefusalPickCount": "Indiquez exactement autant de pièces ou de lots que cette ligne en livre.",
+  "goodsDeliveryRefusalPickNoPieces": "Cet article n’est pas suivi pièce par pièce : aucune pièce ne peut être indiquée. Indiquez plutôt son lot.",
+  "goodsDeliveryRefusalPickRefused": "Un lot ou une pièce indiqué ici ne peut pas partir sur cette ligne. Vérifiez qu’il s’agit bien de cet article, qu’il est en stock et à l’endroit d’où part la marchandise.",
   "goodsDeliveryRefusalPiecesWhole": "Une ligne dont les pièces sont nommées se livre en entier.",
   "@goodsDeliveryRefusalPiecesWhole": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalPlace": "La marchandise ne peut pas être vendue depuis cet endroit. Choisissez l’un de vos propres emplacements de stock en service.",
   "goodsDeliveryRefusalSeveralAddresses": "Ces lignes vont à des adresses différentes, et une livraison va à une seule adresse. Livrez séparément les lignes de chaque adresse.",
   "goodsDeliveryRefusalTracking": "Le nom du transporteur ou le numéro de suivi est trop long, ou contient un retour à la ligne.",
   "goodsDeliveryRefusalUnknownDelivery": "Cette livraison n’existe plus. Ouvrez de nouveau la page.",
@@ -18787,6 +18792,10 @@
   "measureUnitsIntro": "Les unités dans lesquelles vos articles, devis et factures sont mesurés, et leurs conversions : 1 km = 1000 m. Les unités de base sont toujours là ; ajoutez les vôtres, par exemple un touret de câble de 50 m.",
   "@measureUnitsIntro": {
     "description": "#4442 what the screen is for"
+  },
+  "measureUnitsIntroBuiltIn": "Les unités dans lesquelles vos articles, devis et factures sont mesurés, et leurs conversions : 1 km = 1000 m. Les unités de base sont toujours là.",
+  "@measureUnitsIntroBuiltIn": {
+    "description": "What the screen is for while units of one's own are switched off"
   },
   "measureUnitsSubtitle": "Vos propres unités et leurs conversions",
   "@measureUnitsSubtitle": {
@@ -30435,7 +30444,7 @@
   "setupLevelOutcomeAssistantOn": "Vous pourrez laisser un assistant de votre choix agir pour vous, et enregistrer des tâches qui guident les autres.",
   "setupLevelOutcomeBookingsMeasured": "Vous pourrez enregistrer les arrivées par badge, QR code ou tablette d'accueil et voir le taux d'occupation.",
   "setupLevelOutcomeBookingsNone": "Vous pourrez gérer votre activité sans places à réserver.",
-  "setupLevelOutcomeBookingsResources": "Vous pourrez proposer salles de réunion, parkings et niveaux entiers, gérer plusieurs sites, accueillir des invités et fermer les jours fériés.",
+  "setupLevelOutcomeBookingsResources": "Vous pourrez proposer salles de réunion, parkings et niveaux entiers, gérer plusieurs sites et fermer les jours fériés.",
   "setupLevelOutcomeBookingsSimple": "Vous pourrez laisser les membres réserver bureaux et salles sur votre plan, dans vos horaires et vos règles de réservation, aussi en série ou pour quelqu'un d'autre.",
   "setupLevelOutcomeCommunityBasic": "Vous pourrez tenir un annuaire des membres avec leurs rôles, partager un calendrier et envoyer messages et notifications.",
   "setupLevelOutcomeCommunityOrganised": "Vous pourrez partager la propriété, définir vos propres rôles et champs, gérer des profils pour d'autres et faire valider les demandes par étapes.",

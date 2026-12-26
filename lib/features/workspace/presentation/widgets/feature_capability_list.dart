@@ -41,7 +41,7 @@ class FeatureCapabilityList extends StatelessWidget {
     this.surfaceHeadings = true,
   });
 
-  /// The rows that survived the screen's filter, in registry order.
+  /// The rows that survived the screen's filter, in the order they were found.
   final List<FeatureManifestEntry> rows;
 
   /// The RAW stored set, not the effective one: a child's saved choice
@@ -74,6 +74,7 @@ class FeatureCapabilityList extends StatelessWidget {
 
   /// #5061 -- the heading of each surface over its rows. Off on a page whose own section names the features (the Stock
   /// settings): the stock's features sit on the Money surface, and its heading there read as the page's own.
+  /// Without headings the rows stand as given: a search puts those found by their name first.
   final bool surfaceHeadings;
 
   @override
@@ -103,14 +104,16 @@ class FeatureCapabilityList extends StatelessWidget {
         // "should a space like mine have this"; the surface answers
         // "where would I see it", which is the question an owner
         // actually arrives with. The tier survives as a chip on the row.
-        for (final surface in FeatureSurface.values) ...[
-          // A heading over nothing is worse than no heading: while
-          // filtering, a surface that matched nothing is simply absent.
-          if (surfaceHeadings && rows.any((e) => e.surface == surface))
-            FeatureSurfaceHeading(surface: surface),
-          for (final entry in rows)
-            if (entry.surface == surface) _tile(l10n, entry),
-        ],
+        if (surfaceHeadings)
+          for (final surface in FeatureSurface.values) ...[
+            // A heading over nothing is worse than no heading: while
+            // filtering, a surface that matched nothing is simply absent.
+            if (rows.any((e) => e.surface == surface)) FeatureSurfaceHeading(surface: surface),
+            for (final entry in rows)
+              if (entry.surface == surface) _tile(l10n, entry),
+          ]
+        else
+          for (final entry in rows) _tile(l10n, entry),
       ],
     );
   }

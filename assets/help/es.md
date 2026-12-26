@@ -10649,7 +10649,7 @@ Otras cosas que una función puede esperar no están en esta pantalla. Una funci
 **Conviene saber**
 
 - Si otra persona cambió las funciones mientras usted miraba, la aplicación no escribe nada y lo dice: «Las funciones cambiaron mientras tanto, así que no se guardó nada.» Vuelva a mirar la lista y accione de nuevo.
-- **Modificadas** cuenta los interruptores que difieren del valor por defecto del registro. En un espacio nuevo ya muestra un número (las funciones de Plataforma que arrancan desactivadas), así que no es un recuento de sus propios cambios.
+- **Modificadas** cuenta los interruptores que difieren de aquello con lo que empieza un negocio nuevo de su tipo. En un espacio nuevo es 0.
 - Solo un propietario o un copropietario puede escribir las funciones. El servidor lo vuelve a comprobar en el momento de escribir.
 
 **Véase también:** [Activar y desactivar procesos enteros](help:user.features.processes) · [Un interruptor de función](help:user.features.switch)
@@ -10705,7 +10705,6 @@ Usted quiere un lugar que diga, para las funciones principales, qué obtienen lo
 | **Datos personales** | Nombre, dirección, teléfono e identificadores que imprimen las cartas. | | Los miembros |
 | **Perfiles gestionados** | Miembros sin cuenta, a quienes se reserva y se factura. | **Directorio de miembros** | Administrador/a |
 | **Ficha de socio** | Una página por miembro. | **Directorio de miembros** | Nadie |
-| **Visitas de invitados** | Una persona que no es miembro puede pedir visitar. | | Quien admite las visitas |
 | **Modo quiosco** | Una tableta de pared fijada al plano en vivo. | Una tableta y un miembro de quiosco | Propietario |
 | **Credenciales RFID / NFC** | Entrar acercando una tarjeta. | **Modo quiosco**, Android con NFC, credenciales emitidas | Propietario |
 | **Credenciales QR** | Tarjetas de credencial QR imprimibles. | **Modo quiosco** | Propietario |

@@ -23039,6 +23039,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get goodsDeliveriesTitle => 'Consegne';
 
   @override
+  String get goodsDeliveryRefusalDay =>
+      'Il giorno di una consegna non è nel futuro né prima della conferma dell’ordine, dell’accettazione del preventivo o dell’emissione della fattura.';
+
+  @override
   String get goodsDeliveryRefusalLineWhole =>
       'Una riga di questo ordine non si può consegnare in parte: consegnate tutto ciò che resta.';
 
@@ -23059,8 +23063,24 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo ordine si consegna in una sola volta: manca una riga ancora da consegnare.';
 
   @override
+  String get goodsDeliveryRefusalPickCount =>
+      'Indichi esattamente tanti pezzi o lotti quanti ne consegna questa riga.';
+
+  @override
+  String get goodsDeliveryRefusalPickNoPieces =>
+      'Questo articolo non è gestito pezzo per pezzo, quindi non si può indicare un singolo pezzo. Indichi invece il suo lotto.';
+
+  @override
+  String get goodsDeliveryRefusalPickRefused =>
+      'Un lotto o un pezzo indicato qui non può uscire su questa riga. Verifichi che sia di questo articolo, in magazzino e nel luogo da cui parte la merce.';
+
+  @override
   String get goodsDeliveryRefusalPiecesWhole =>
       'Una riga i cui pezzi sono nominati si consegna per intero.';
+
+  @override
+  String get goodsDeliveryRefusalPlace =>
+      'Non si può vendere merce da questo luogo. Scelga uno dei suoi luoghi di magazzino in uso.';
 
   @override
   String get goodsDeliveryRefusalSeveralAddresses =>
@@ -34504,6 +34524,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get measureUnitsIntro =>
       'Le unità in cui sono misurati i suoi articoli, preventivi e fatture, e come si convertono: 1 km = 1000 m. Le unità di base ci sono sempre; aggiunga le sue, per esempio una matassa di cavo da 50 m.';
+
+  @override
+  String get measureUnitsIntroBuiltIn =>
+      'Le unità in cui sono misurati i suoi articoli, preventivi e fatture, e come si convertono: 1 km = 1000 m. Le unità di base ci sono sempre.';
 
   @override
   String get measureUnitsSubtitle => 'Le sue unità e le loro conversioni';
@@ -57707,7 +57731,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get setupLevelOutcomeBookingsResources =>
-      'Potrà offrire sale riunioni, parcheggi e interi piani, gestire più sedi, accogliere ospiti e chiudere nei giorni festivi.';
+      'Potrà offrire sale riunioni, parcheggi e interi piani, gestire più sedi e chiudere nei giorni festivi.';
 
   @override
   String get setupLevelOutcomeBookingsSimple =>

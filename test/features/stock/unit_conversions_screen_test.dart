@@ -52,7 +52,7 @@ Future<DemoUnitConversions> _open(WidgetTester tester, Size size, {UnitConversio
     const UnitsOfMeasureScreen(),
     size: size,
     overrides: [
-      ...standardTestOverrides(),
+      ...standardTestOverrides(workspace: FakeWorkspaceRepository.withWorkspace(featureFlags: const {'unitsOfMeasure': true})),
       workspaceUnitsProvider.overrideWithValue(units),
       unitConversionsProvider.overrideWithValue(wrap == null ? conversions : wrap(conversions)),
     ],

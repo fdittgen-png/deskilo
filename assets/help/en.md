@@ -10649,7 +10649,7 @@ Other things a feature can wait for are not on this screen. A feature can be on 
 **Good to know**
 
 - If somebody else changed the features while you were looking, the app writes nothing and says so: "The features changed meanwhile, so nothing was written." Look at the list again and switch again.
-- **Changed** counts the switches that differ from the registry default. On a new space it already shows a number (the Platform features that start off), so it is not a count of your own changes.
+- **Changed** counts the switches that differ from what a new business of your kind starts with. In a new space it is 0.
 - Nobody but an owner or co-owner can write features. The server checks again at the moment of writing.
 
 **See also:** [Switch whole processes on or off](help:user.features.processes) · [A feature switch](help:user.features.switch)
@@ -10705,7 +10705,6 @@ You want one place that says, for the main features, what members get, what it n
 | **Personal information** | Name, address, phone and ids that letters print. | | Members |
 | **Managed profiles** | Members without an account, booked and invoiced for. | **Members directory** | Administrator |
 | **Member page** | One page per member. | **Members directory** | Nobody |
-| **Guest visits** | A person who is not a member can ask to visit. | | Whoever admits visits |
 | **Kiosk mode** | A wall tablet locked to the live plan. | A tablet and a kiosk member | Owner |
 | **RFID / NFC badges** | Check in by tapping a card. | **Kiosk mode**, Android with NFC, issued badges | Owner |
 | **QR badges** | Printable QR badge cards. | **Kiosk mode** | Owner |

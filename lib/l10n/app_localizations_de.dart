@@ -23083,6 +23083,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get goodsDeliveriesTitle => 'Lieferungen';
 
   @override
+  String get goodsDeliveryRefusalDay =>
+      'Der Tag einer Lieferung liegt nicht in der Zukunft und nicht vor der Bestätigung des Auftrags, der Annahme des Angebots oder der Ausstellung der Rechnung.';
+
+  @override
   String get goodsDeliveryRefusalLineWhole =>
       'Eine Zeile dieses Auftrags darf nicht in Teilen geliefert werden: Liefern Sie den ganzen Rest.';
 
@@ -23103,8 +23107,24 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Auftrag wird in einer Lieferung geliefert: Eine offene Zeile fehlt.';
 
   @override
+  String get goodsDeliveryRefusalPickCount =>
+      'Nennen Sie genau so viele Stücke oder Chargen, wie diese Position ausliefert.';
+
+  @override
+  String get goodsDeliveryRefusalPickNoPieces =>
+      'Dieser Artikel wird nicht stückweise geführt, deshalb kann kein einzelnes Stück genannt werden. Nennen Sie stattdessen die Charge.';
+
+  @override
+  String get goodsDeliveryRefusalPickRefused =>
+      'Eine hier genannte Charge oder ein Stück kann auf dieser Position nicht ausgeliefert werden. Prüfen Sie, ob es zu diesem Artikel gehört, vorrätig ist und an dem Ort liegt, von dem die Ware abgeht.';
+
+  @override
   String get goodsDeliveryRefusalPiecesWhole =>
       'Eine Zeile mit benannten Stücken wird vollständig geliefert.';
+
+  @override
+  String get goodsDeliveryRefusalPlace =>
+      'Von diesem Ort kann keine Ware verkauft werden. Wählen Sie einen Ihrer eigenen Lagerorte, der in Gebrauch ist.';
 
   @override
   String get goodsDeliveryRefusalSeveralAddresses =>
@@ -34559,6 +34579,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get measureUnitsIntro =>
       'Die Einheiten, in denen Ihre Artikel, Angebote und Rechnungen gemessen werden, und ihre Umrechnung: 1 km = 1000 m. Die Standardeinheiten sind immer da; ergänzen Sie eigene, etwa eine Kabeltrommel zu 50 m.';
+
+  @override
+  String get measureUnitsIntroBuiltIn =>
+      'Die Einheiten, in denen Ihre Artikel, Angebote und Rechnungen gemessen werden, und ihre Umrechnung: 1 km = 1000 m. Die Standardeinheiten sind immer da.';
 
   @override
   String get measureUnitsSubtitle => 'Eigene Einheiten und ihre Umrechnung';
@@ -57782,7 +57806,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupLevelOutcomeBookingsResources =>
-      'Sie können Besprechungsräume, Parkplätze und ganze Etagen anbieten, mehrere Standorte führen, Gäste empfangen und an Feiertagen schließen.';
+      'Sie können Besprechungsräume, Parkplätze und ganze Etagen anbieten, mehrere Standorte führen und an Feiertagen schließen.';
 
   @override
   String get setupLevelOutcomeBookingsSimple =>

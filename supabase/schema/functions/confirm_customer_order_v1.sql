@@ -76,7 +76,10 @@ begin
     'lines', v_dry #> '{result,lines}',
     'totals', jsonb_build_object('total_cents', v_dry #> '{result,total_cents}',
                                  'currency', v_dry #> '{result,currency}',
-                                 'vat_totals', v_dry #> '{result,vat_totals}'));
+                                 'vat_totals', v_dry #> '{result,vat_totals}'))
+    || case when public.feature_effective(p_workspace_id, 'goodsDelivery') is true and v_o.order_type <> 'return'
+            then jsonb_build_object('line_tracking', public.document_lines_tracking(p_workspace_id, v_rev.lines))
+            else '{}'::jsonb end;
   update public.customer_order_revisions r
      set superseded_at = now()
    where r.order_id = v_o.id and r.status = 'confirmed' and r.superseded_at is null;
