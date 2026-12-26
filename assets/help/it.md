@@ -1419,13 +1419,13 @@ Vuole un unico posto che risponda: oggi c'è qualcosa che ha bisogno di me?
 
 **Passaggi**
 
-1. Apra [Cosa ti aspetta](app:/attention) dal menu. Nella panoramica, **Da fare** mostra le prime cinque righe, e «Tutto (n)» apre l'elenco intero.
+1. Apra [Cosa ti aspetta](app:/attention) dal menu. Nella panoramica, **Da fare** mostra le prime cinque righe e dice quante attività sono («5 di 6 attività mostrate»); «Vedi tutte (6)» apre l'elenco intero.
 2. Legga il riepilogo in alto («3 cose la aspettano»), poi le righe sotto i loro titoli: **Denaro che esce**, **Una persona che aspetta**, **Lavoro che aspetta**, **Un mese che si chiude**, **Configurazione che non fa ciò che dice** e, per ultimo, **Per lei**. Ogni titolo indica quante righe ha. I ritardi più costosi vengono per primi, e sotto un titolo viene prima ciò che è scaduto o aspetta da più tempo.
 3. Tocchi una riga per occuparsene: apre la schermata in cui si fa il lavoro.
 
 **Da sapere**
 
-- Questa schermata esiste solo se il suo spazio di lavoro ha attivato la funzione **Cosa la aspetta**; senza di essa l'indirizzo riporta alla pagina iniziale, e la panoramica mostra le sue prime righe senza «Tutto (n)».
+- Questa schermata esiste solo se il suo spazio di lavoro ha attivato la funzione **Cosa la aspetta**; senza di essa l'indirizzo riporta alla pagina iniziale, e la panoramica mostra le sue prime righe senza «Vedi tutte».
 - Una riga rappresenta un tipo di lavoro: «Ammettere 2 persone che chiedono di entrare» è una riga per due persone, mentre ogni richiesta da confermare è una riga a sé. Quando non c'è nulla in attesa, la schermata indica **Niente la aspetta**.
 - Vede solo il lavoro che può fare: una riga richiede che la sua funzione sia attiva e il permesso della schermata che apre. Oltre alle richieste da confermare e alle persone che chiedono di entrare, l'elenco raccoglie il denaro (documenti d'acquisto da decidere, posti a lezione da pagare, movimenti bancari da abbinare, dichiarazioni IVA da presentare, rapporti di regolamento e fatture elettroniche del fornitore da esaminare, il «Da fare» della fatturazione), il magazzino (articoli al punto di riordino, conteggi da approvare o da fare, trasferimenti da ricevere) e le persone (richieste sui dati personali, collegamenti chiesti da altre aziende).
 - **Per lei** raccoglie il suo lavoro in questa azienda, dopo tutto ciò che l'azienda aspetta: un posto a lezione offerto a lei, da prendere prima che l'offerta scada (apre le lezioni); una sua prenotazione ancora senza risposta (apre la pagina delle prenotazioni, che interroga di nuovo il server); i suoi documenti di questa azienda ancora da pagare, e quello in scadenza per primo decide dove sta la riga (apre le sue finanze per questa azienda); le richieste di messaggio da accettare o ignorare (aprono i suoi messaggi); e il suo accesso agli assistenti che termina presto. Un membro senza nessun altro permesso vede solo questa sezione.
