@@ -582,13 +582,55 @@ create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new 
   select case when (length(p_def) - length(replace(p_def, p_old, ''))) = length(p_old) then replace(p_def, p_old, p_new) end
 $fn$;
 -- A quote with its revisions, its answer and what was made of it: who recorded the answer is said as it is.
-do $do$
-declare v_def text := pg_temp.anchor_replace(pg_get_functiondef('public.customer_quote_json(public.customer_quotes)'::regprocedure),
-  '''recorded_by_issuer'', true', '''recorded_by_issuer'', d.recorded_by_issuer');
-begin
-  if v_def is null then raise exception 'customer_quote_json is not as expected' using errcode = 'DKQ05'; end if;
-  execute v_def;
-end $do$;
+-- restates 1405: 1 of 47 lines change
+create or replace function public.customer_quote_json(q customer_quotes)
+ RETURNS jsonb
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $fn$
+  select jsonb_build_object(
+    'quote_id', q.id, 'subject_id', q.subject_member_id, 'reference', q.reference, 'status', q.status,
+    -- the deposit that stands on it, null without one
+    'deposit', public.quote_deposit_json(q.id),
+    -- derived, never stored: an unaccepted offer past its validity on the business clock
+    'expired', q.status = 'sent' and not exists (
+      select 1 from public.customer_quote_revisions r
+       where r.quote_id = q.id and r.status = 'sent' and r.superseded_at is null
+         and r.valid_until >= public.workspace_today(q.workspace_id)),
+    'revisions', coalesce((select jsonb_agg(jsonb_build_object(
+        'revision', r.revision, 'status', r.status, 'draft_version', r.draft_version,
+        'issued_on', r.issued_on, 'valid_until', r.valid_until,
+        'buyer_reference', r.buyer_reference, 'purchase_order', r.purchase_order, 'notes', r.notes,
+        'payment_term_profile_id', r.payment_term_profile_id,
+        'header', r.header,
+        -- the goods go to another country than the customer's, while the VAT stays the customer's
+        'tax_place_warning', public.document_tax_place_warning(r.header, r.lines),
+        'lines', case when r.status = 'sent' then r.frozen -> 'lines' else r.lines end,
+        -- #4996: each line's number by its identity (a sent revision's lines are the frozen ones, which carry none)
+        'line_numbers', public.document_line_numbers(r.lines),
+        -- where each line's price comes from, its list price and the percentage taken off it
+        'line_prices', public.document_line_prices(r.lines),
+        -- the address of each line that says its own
+        'line_addresses', public.document_line_addresses(r.lines),
+        -- what a draft still misses, by the names a refusal uses
+        'missing', case when r.status = 'draft' then to_jsonb(public.document_lines_missing(r.workspace_id, r.lines)) else '[]'::jsonb end,
+        'totals', case when r.status = 'sent' then r.frozen -> 'totals' else null end,
+        'content_digest', r.content_digest, 'sent_at', r.sent_at, 'superseded', r.superseded_at is not null)
+        order by r.revision)
+      from public.customer_quote_revisions r where r.quote_id = q.id), '[]'::jsonb),
+    'decision', (select jsonb_build_object(
+        'decision', d.decision, 'revision', r.revision, 'decided_on', d.decided_on,
+        'source', d.source, 'evidence', d.evidence, 'recorded_at', d.recorded_at,
+        'recorded_by_issuer', d.recorded_by_issuer)
+      from public.customer_quote_decisions d
+      join public.customer_quote_revisions r on r.id = d.revision_id where d.quote_id = q.id),
+    'order', (select jsonb_build_object('order_id', o.id, 'reference', o.reference, 'status', o.status)
+      from public.customer_orders o where o.origin_quote_id = q.id),
+    'conversion', (select jsonb_build_object('invoice_id', c.invoice_id, 'converted_at', c.converted_at)
+      from public.customer_quote_conversions c where c.quote_id = q.id));
+$fn$;
+revoke execute on function public.customer_quote_json(public.customer_quotes) from public, anon, authenticated;
 
 -- an order placed at a linked business was sent by neither print nor e-mail
 alter table public.purchase_orders
