@@ -41,7 +41,8 @@ begin
   if auth.uid() is null or not public.has_permission(p_workspace_id, 'manageBilling') then
     raise exception 'only someone who manages billing rents a place out' using errcode = 'DKN01';
   end if;
-  if not public.feature_effective(p_workspace_id, 'spaceRental') then
+  -- a rent is money: with the pages of money switched off nobody would see it or invoice it
+  if not public.feature_effective(p_workspace_id, 'spaceRental') or not public.feature_effective(p_workspace_id, 'moneyTab') then
     raise exception 'renting out spaces is not switched on' using errcode = 'DKK40';
   end if;
   if p_unit is not null and not public.price_unit_known(p_unit) then

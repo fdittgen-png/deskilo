@@ -57,6 +57,7 @@ Future<void> _open(
   bool fromSheet = false,
   Set<WorkspacePermission> rights = const {WorkspacePermission.manageBilling, WorkspacePermission.issueInvoices},
   Set<WorkspaceFeature> features = const {
+    WorkspaceFeature.moneyTab,
     WorkspaceFeature.placeBooking,
     WorkspaceFeature.spaceRental,
     WorkspaceFeature.billingCustomers,
@@ -215,7 +216,7 @@ void main() {
     (
       'single invoices',
       {WorkspacePermission.manageBilling, WorkspacePermission.issueInvoices},
-      {WorkspaceFeature.placeBooking, WorkspaceFeature.spaceRental, WorkspaceFeature.billingCustomers},
+      {WorkspaceFeature.moneyTab, WorkspaceFeature.placeBooking, WorkspaceFeature.spaceRental, WorkspaceFeature.billingCustomers},
     ),
   ]) {
     testWidgets('without $what there is only Rent out', (tester) async {

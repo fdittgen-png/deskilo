@@ -97,6 +97,16 @@ void main() {
     expect(await _rent(f, member.id, days: 1), isNotEmpty);
   });
 
+  test('while the pages of money are off nobody rents', () async {
+    final f = DemoFixture.build();
+    final spaces = f.workspaces.workspaces;
+    final at = spaces.indexWhere((w) => w.id == _space);
+    spaces[at] = spaces[at].copyWith(
+      featureFlags: {...spaces[at].featureFlags, WorkspaceFeature.moneyTab.dbKey: false},
+    );
+    await expectLater(_rent(f, f.workspaces.myMember.id), _refused(DkCode.dkk40));
+  });
+
   test('the own bookings under Me say which one is rented', () async {
     final f = DemoFixture.build();
     final rented = await _rent(f, f.workspaces.myMember.id);

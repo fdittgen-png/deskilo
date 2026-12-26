@@ -85,6 +85,7 @@ Future<void> _open(
           (ref) async => const [(place: _parking, name: 'Parking', path: 'Yard › Parking', parent: null)],
         ),
         enabledFeaturesSyncProvider.overrideWithValue(const {
+          WorkspaceFeature.moneyTab,
           WorkspaceFeature.placeBooking,
           WorkspaceFeature.spaceRental,
           WorkspaceFeature.billingCustomers,

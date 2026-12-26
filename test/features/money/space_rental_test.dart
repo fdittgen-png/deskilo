@@ -362,6 +362,8 @@ void main() {
     expect(pricesHiredRooms((_) => false, both), isFalse, reason: 'rooms are not hired out');
     expect(pricesPlaces(on, WorkspacePermission.values.toSet()), isFalse, reason: 'no place is rented out');
     expect(pricesPlaces(placeRentalFeatures.contains, {WorkspacePermission.manageBilling}), isTrue);
+    bool withoutMoney(WorkspaceFeature f) => f != WorkspaceFeature.moneyTab;
+    expect(pricesPlaces(withoutMoney, {WorkspacePermission.manageBilling}), isFalse, reason: 'a rent is money');
   });
 
   testWidgets('Rent out is shown only where the sheet offers it, for a place it knows', (tester) async {
