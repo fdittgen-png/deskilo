@@ -8,6 +8,7 @@ CREATE OR REPLACE FUNCTION public.reminder_email_target_v1(p_workspace_id uuid, 
 AS $function$
 declare
   v_invoice public.invoices;
+  v_customer jsonb;
   v_recipient text;
 begin
   if auth.uid() is null or public.mcp_is_delegated() then
@@ -19,7 +20,8 @@ begin
   select * into v_invoice from public.invoices
    where id = p_invoice_id and workspace_id = p_workspace_id;
   if v_invoice.id is null then raise exception 'unknown invoice' using errcode = '22023'; end if;
-  v_recipient := public.invoice_customer_email(p_invoice_id);
+  v_customer := public.invoice_customer_address(p_invoice_id);
+  v_recipient := v_customer ->> 'address';
   return jsonb_build_object(
     'available', public.feature_effective(p_workspace_id, 'reminderEmail')
                  and v_recipient is not null
@@ -31,6 +33,7 @@ begin
       when v_recipient is null then 'no_address'
       when not exists (select 1 from public.purchase_order_mail_settings m
                         where m.workspace_id = p_workspace_id and m.has_api_key) then 'sender_not_configured'
-      else '' end);
+      else '' end,
+    'address_problem', coalesce(v_customer ->> 'problem', ''));
 end;
 $function$
