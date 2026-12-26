@@ -224,14 +224,17 @@ class FrEReport {
 }
 
 /// The e-reporting of [start]..[end] (both inclusive days) for a French
-/// seller, from the accounting view's [invoices], [matches] and
+/// seller, from the accounting view's [issued] invoices, [matches] and
 /// [instalments] — the arguments of [vatTaxPointLedger].
 ///
 /// [basis].onReceipts is whether the seller's VAT on services falls due on
 /// receipt (the French default; false after the option for the débits),
 /// which is what makes the payment data owed.
+///
+/// Every invoice is read by its one rule, without the day it froze for its
+/// goods ([_byOneRule]).
 FrEReport frEReport(
-  Iterable<Invoice> invoices, {
+  Iterable<Invoice> issued, {
   required DateTime start,
   required DateTime end,
   required TaxReferenceSet reference,
@@ -241,6 +244,7 @@ FrEReport frEReport(
   required EReportingBasis basis,
   String currency = 'EUR',
 }) {
+  final invoices = [for (final i in issued) _byOneRule(i)];
   final byId = {for (final i in invoices) i.id: i};
   final sorted = sortFrInvoices(
     invoices,
@@ -331,6 +335,13 @@ FrEReport frEReport(
       ..sort((a, b) => _byDayThenNumber(a.on, b.on, a.invoiceNumber, b.invoiceNumber)),
   );
 }
+
+/// [invoice] without the day it froze for its goods. The report dates goods by
+/// the day on their line and asks the ledger about services and money only; with
+/// that day the ledger would answer with a delivery where money is asked for.
+Invoice _byOneRule(Invoice invoice) => !invoice.datesGoodsApart
+    ? invoice
+    : invoice.copyWith(legalSnapshot: {...?invoice.legalSnapshot}..remove(goodsExigibilityKey));
 
 /// Day first, then the higher rate first.
 int _byDayThenRate(DateTime a, DateTime b, double ratea, double rateb) {
