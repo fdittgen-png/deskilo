@@ -14,6 +14,7 @@ import 'calendar_setting_words.dart';
 import 'session_request_setting_words.dart';
 import 'session_room_setting_words.dart';
 import 'settings_labels.dart';
+import 'setup_goal_setting_words.dart';
 import 'till_second_person_setting_words.dart';
 
 /// Formats an amount in minor units as money in the business's currency.
@@ -55,6 +56,7 @@ String settingChoiceLabel(AppLocalizations l10n, String key, String value) => sw
 /// costs; null when [key] is not one of them or the value is one this app does not name.
 String? _everydayChoiceLabel(AppLocalizations l10n, String key, String value) => switch ((key, value)) {
   ('business.shop_type', final type) => shopTypeLabel(l10n, type),
+  (setupGoalSettingKey, _) => setupGoalChoiceLabel(l10n, key, value),
   // an activity is called as the menu calls it
   ('menu.staff_first_activity' || 'menu.member_first_activity', 'reserve') => l10n.shellReserveButton,
   ('menu.staff_first_activity' || 'menu.member_first_activity', 'calendar') => l10n.tabCalendar,

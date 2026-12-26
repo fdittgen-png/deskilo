@@ -4,6 +4,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/backend/schema_version.dart' show isMissingFunction;
 import '../../../core/codes/dk_code.dart';
+import '../../../core/data/app_failure_from.dart';
+import '../../../core/failure/app_failure.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/local_setup.dart';
 import '../domain/setup_journey.dart';
@@ -44,6 +46,20 @@ class SupabaseLocalSetupRepository implements LocalSetupRepository {
           params: {'p_workspace_id': workspaceId},
         ),
       );
+
+  @override
+  Future<void> chooseFirstGoal(String workspaceId, SetupGoal? goal) async {
+    try {
+      await _client.rpc<Object?>(
+        'setup_goal_choose_v1',
+        params: {'p_workspace': workspaceId, 'p_goal': goal?.code ?? 'none'},
+      );
+    } on Object catch (e, st) {
+      final failure = appFailureFrom(e);
+      final off = failure is Refusal && failure.code == DkCode.dkx11;
+      Error.throwWithStackTrace(off ? const SetupGoalOff() : failure, st);
+    }
+  }
 
   @override
   Future<List<ReadinessSection>> sections(String workspaceId) async =>

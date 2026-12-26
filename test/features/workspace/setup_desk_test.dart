@@ -250,6 +250,9 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('setup-guide-done')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
+    // the card with the choice of the first goal stands above the steps
+    await tester.ensureVisible(find.byKey(const ValueKey('setup-step-hours')));
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('setup-step-hours')));
     await tester.pumpAndSettle();
     expect(_keep, findsOneWidget);
