@@ -108,14 +108,14 @@ $$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 
 -- ── two rentals, one invoice ────────────────────────────────────────────────────────────────────────────────────────
-select pg_temp.rent(401, 101, 211, 311, '2027-06-01 10:00+02', '2027-06-01 12:00+02');
-select pg_temp.rent(402, 101, 211, 312, '2027-06-02 08:00+02', '2027-06-02 18:00+02');
-select pg_temp.rent(403, 102, 213, 313, '2027-06-01 10:00+02', '2027-06-01 12:00+02');
-select pg_temp.rent(404, 101, 212, 311, '2027-06-03 10:00+02', '2027-06-03 12:00+02');
+select pg_temp.rent(401, 101, 211, 311, '2032-06-01 10:00+02', '2032-06-01 12:00+02');
+select pg_temp.rent(402, 101, 211, 312, '2032-06-02 08:00+02', '2032-06-02 18:00+02');
+select pg_temp.rent(403, 102, 213, 313, '2032-06-01 10:00+02', '2032-06-01 12:00+02');
+select pg_temp.rent(404, 101, 212, 311, '2032-06-03 10:00+02', '2032-06-03 12:00+02');
 select is((select jsonb_agg(c - array['charge_id', 'reservation_id', 'member_id']) from jsonb_array_elements(pg_temp.open(211)::jsonb -> 'charges') c),
-  '[{"customer": "Atelier Plume", "place": "Bureau 1", "starts_at": "2027-06-01T08:00:00+00:00", "ends_at": "2027-06-01T10:00:00+00:00",
+  '[{"customer": "Atelier Plume", "place": "Bureau 1", "starts_at": "2032-06-01T08:00:00+00:00", "ends_at": "2032-06-01T10:00:00+00:00",
      "unit": "hour", "units": 2, "unit_fee_cents": 2400, "amount_cents": 4800, "vat_percent": 20, "currency": "EUR"},
-    {"customer": "Atelier Plume", "place": "Parking 1", "starts_at": "2027-06-02T06:00:00+00:00", "ends_at": "2027-06-02T16:00:00+00:00",
+    {"customer": "Atelier Plume", "place": "Parking 1", "starts_at": "2032-06-02T06:00:00+00:00", "ends_at": "2032-06-02T16:00:00+00:00",
      "unit": "day", "units": 1, "unit_fee_cents": 7200, "amount_cents": 7200, "vat_percent": 20, "currency": "EUR"}]'::jsonb,
   'the two rentals of the customer are open, with place, time, amount and rate');
 select is(jsonb_array_length(pg_temp.q(1, format('select public.rental_charges_open_v1(%L)::text', pg_temp.u(101)))::jsonb -> 'charges'), 3,
@@ -131,9 +131,9 @@ create temp table t as select pg_temp.save(211, jsonb_build_array(
      "vat_percent": 0, "unit": {"code": "piece", "label": "pc"}, "service_id": "nonsense"}'::jsonb,
   pg_temp.line(pg_temp.charge(402)))) as saved, null::text as issued, null::text as second;
 select is((select (saved::jsonb #> '{lines,0}') - array['line_id', 'reservation_charge_id'] from t),
-  '{"description": "Bureau 1, 2027-06-01, 10:00–12:00", "quantity": "2", "unit": {"code": "hour", "label": "h", "un_ece_code": "HUR"},
+  '{"description": "Bureau 1, 2032-06-01, 10:00–12:00", "quantity": "2", "unit": {"code": "hour", "label": "h", "un_ece_code": "HUR"},
     "unit_price": "24.00", "base_quantity": "1", "basis": "gross", "supply": "property", "vat_percent": 20,
-    "text": {"kind": "rental", "version": 1, "values": {"place": "Bureau 1", "from": "2027-06-01T10:00", "until": "2027-06-01T12:00"}}}'::jsonb,
+    "text": {"kind": "rental", "version": 1, "values": {"place": "Bureau 1", "from": "2032-06-01T10:00", "until": "2032-06-01T12:00"}}}'::jsonb,
   'the saved line says what the charge says, whatever the caller sent');
 -- a line falsified after the save is read from the charge again
 update public.standalone_invoice_drafts set lines = jsonb_set(jsonb_set(lines, '{0,unit_price}', '"1.00"'), '{0,vat_percent}', '5.5')
@@ -150,15 +150,15 @@ select is((select total_cents from pg_temp.inv()), 12000, 'two rentals become on
 select is((select (vat_totals -> 0) - array['components'] from pg_temp.inv()) @> '{"percent": 20, "net_cents": 10000, "vat_cents": 2000}', true,
   '100.00 net and 20.00 VAT at 20 %');
 select is((select lines #> '{0,text,values}' from pg_temp.inv()),
-  '{"place": "Bureau 1", "from": "2027-06-01T10:00", "until": "2027-06-01T12:00"}'::jsonb, 'the issued line keeps the place and the time as facts');
-select is((select lines #>> '{0,label}' from pg_temp.inv()), 'Bureau 1, 2027-06-01, 10:00–12:00 · 2 h × 24,00 EUR',
+  '{"place": "Bureau 1", "from": "2032-06-01T10:00", "until": "2032-06-01T12:00"}'::jsonb, 'the issued line keeps the place and the time as facts');
+select is((select lines #>> '{0,label}' from pg_temp.inv()), 'Bureau 1, 2032-06-01, 10:00–12:00 · 2 h × 24,00 EUR',
   'and its label states them with the measure');
 select is(pg_temp.open_count(211), 0, 'both rentals are invoiced');
 select is(pg_temp.due(211), 12000::bigint, 'the customer owes 120.00');
 
 -- ── one charge, one invoice ─────────────────────────────────────────────────────────────────────────────────────────
 create function pg_temp.refusal() returns jsonb language sql stable as $$
-  select jsonb_build_object('reason', 'rental_invoiced', 'place', 'Bureau 1', 'day', '2027-06-01', 'number', i.number, 'invoice_id', i.id)
+  select jsonb_build_object('reason', 'rental_invoiced', 'place', 'Bureau 1', 'day', '2032-06-01', 'number', i.number, 'invoice_id', i.id)
     from pg_temp.inv() i;
 $$;
 create function pg_temp.detail(p_answer text, p_code text) returns jsonb language sql immutable as $$
@@ -188,7 +188,7 @@ exception when sqlstate 'DKI04' then
   get stacked diagnostics v_detail = pg_exception_detail;
   return 'ERR DKI04 ' || v_detail;
 end $f$;
-select is(pg_temp.detail(pg_temp.change($$starts_at = '2027-06-01 14:00+02', ends_at = '2027-06-01 16:00+02'$$), 'DKI04'), pg_temp.refusal(),
+select is(pg_temp.detail(pg_temp.change($$starts_at = '2032-06-01 14:00+02', ends_at = '2032-06-01 16:00+02'$$), 'DKI04'), pg_temp.refusal(),
   'an invoiced rental is not moved to another time, also at the same price');
 select is(pg_temp.detail(pg_temp.change(format('office_id = %L', pg_temp.u(312))), 'DKI04'), pg_temp.refusal(), 'nor to another place');
 select is(pg_temp.detail(pg_temp.change(format('member_id = %L', pg_temp.u(212))), 'DKI04'), pg_temp.refusal(), 'nor to another customer');
@@ -225,7 +225,7 @@ select is((select array_agg(c.reversed_at is not null and c.invoice_id is null) 
 select is(pg_temp.due(212), 0::bigint, 'and the customer owes nothing and has nothing in credit');
 
 -- ── the statement ───────────────────────────────────────────────────────────────────────────────────────────────────
-select pg_temp.rent(405, 101, 212, 311, '2027-06-10 10:00+02', '2027-06-10 12:00+02');
+select pg_temp.rent(405, 101, 212, 311, '2032-06-10 10:00+02', '2032-06-10 12:00+02');
 create temp table late as select pg_temp.save(212, jsonb_build_array(pg_temp.line(pg_temp.charge(405)))) as saved;
 update public.reservations set status = 'cancelled' where id = pg_temp.u(405);
 select is(array[pg_temp.credits(405), pg_temp.due(212)::int], array[1, 0], 'a rental cancelled before any invoice leaves the statement at 0.00');
@@ -235,10 +235,10 @@ select is(pg_temp.issue(506, (select saved from late)), 'ERR DKI01 line_1_rental
 insert into public.fee_bands (workspace_id, from_pct, to_pct, fee_cents, overage_fee_cents) values (pg_temp.u(101), 0, 100, 3500, 1000)
 on conflict do nothing;
 insert into public.billing_parties (member_id, workspace_id, company) values (pg_temp.u(203), pg_temp.u(101), 'Martin SAS');
-select pg_temp.rent(406, 101, 203, 311, '2027-06-15 10:00+02', '2027-06-15 12:00+02');
+select pg_temp.rent(406, 101, 203, 311, '2032-06-15 10:00+02', '2032-06-15 12:00+02');
 select isnt(left(pg_temp.save(203, jsonb_build_array(pg_temp.line(pg_temp.charge(406)))), 3), 'ERR',
   'the rental of a member may be on an invoice of its own; this one stays a draft, and the month takes it');
-create temp table m as select pg_temp.q(1, format('select public.create_invoice(%L, %L, %L)::text', pg_temp.u(101), pg_temp.u(203), '2027-06')) as id,
+create temp table m as select pg_temp.q(1, format('select public.create_invoice(%L, %L, %L)::text', pg_temp.u(101), pg_temp.u(203), '2032-06')) as id,
   null::bigint as due;
 update m set due = pg_temp.due(203);
 update public.reservations set status = 'cancelled' where id = pg_temp.u(406);
@@ -247,20 +247,20 @@ select is((select count(*)::int from public.customer_statement_items_keyed(pg_te
             jsonb_each(k) e where e.value ->> 'kind' = 'credit'), 1, 'and the keyed reading names it as well');
 
 -- ── a customer becomes a member ─────────────────────────────────────────────────────────────────────────────────────
-select pg_temp.rent(407, 101, 212, 312, '2027-07-05 08:00+02', '2027-07-05 18:00+02');
+select pg_temp.rent(407, 101, 212, 312, '2032-07-05 08:00+02', '2032-07-05 18:00+02');
 -- the rent in the lines of the month, and what the month's balance says of the ledger
 create function pg_temp.month_rent() returns bigint language sql as $$
   select coalesce(sum((l ->> 'amount_cents')::bigint), 0)::bigint
-    from jsonb_array_elements(public.invoice_lines_for(pg_temp.u(212), '2027-07', 'full')) l where l ->> 'kind' = 'service';
+    from jsonb_array_elements(public.invoice_lines_for(pg_temp.u(212), '2032-07', 'full')) l where l ->> 'kind' = 'service';
 $$;
 create function pg_temp.month_ledger() returns int language sql as $$
-  select (public.member_statement(pg_temp.u(212), '2027-07') ->> 'credits_cents')::int;
+  select (public.member_statement(pg_temp.u(212), '2032-07') ->> 'credits_cents')::int;
 $$;
 create temp table w as select pg_temp.issue(507, pg_temp.save(212, jsonb_build_array(pg_temp.line(pg_temp.charge(407)))))::jsonb ->> 'invoice_id' as rental,
   null::text as month;
 -- the explicit handover names itself by this marker
 select set_config('deskilo.customer_handover', 'on', true);
-update public.members set status = 'active', joined_at = '2027-07-01', subscription_pct = 100 where id = pg_temp.u(212);
+update public.members set status = 'active', joined_at = '2032-07-01', subscription_pct = 100 where id = pg_temp.u(212);
 select set_config('deskilo.customer_handover', '', true);
 -- the account's own claim is not what is tested here: the login is bound without the guards of the directory
 set local session_replication_role = replica;
@@ -271,7 +271,7 @@ select is(pg_temp.month_ledger(), 0, 'and the month''s balance does not count it
 -- My finances reads the two tables as the person themselves, under their row rules
 select is(pg_temp.q(5, format('select string_agg(i.number, '','') from public.reservation_charges c join public.invoices i on i.id = c.invoice_id where c.id = %L',
     pg_temp.charge(407))), (select i.number from public.invoices i, w where i.id = w.rental::uuid), 'the new member reads which invoice their rent is on');
-update w set month = pg_temp.q(1, format('select public.create_invoice(%L, %L, %L)::text', pg_temp.u(101), pg_temp.u(212), '2027-07'));
+update w set month = pg_temp.q(1, format('select public.create_invoice(%L, %L, %L)::text', pg_temp.u(101), pg_temp.u(212), '2032-07'));
 select is((select count(*)::int from public.invoices i, w where i.id = w.month::uuid and i.voided_at is null), 1, 'the month is invoiced');
 select pg_temp.q(1, format('select public.void_invoice(%L)::text', (select rental from w)));
 select is(pg_temp.open_count(212), 1, 'the rental invoice voided after the month was invoiced: the rent is offered again, to a member too');
@@ -284,7 +284,7 @@ select is(pg_temp.month_rent(), 0::bigint, 'a new month would still leave it out
 select pg_temp.q(1, format('select public.void_invoice(%L)::text', (select id from x)));
 select is(pg_temp.month_rent(), 7200::bigint, 'with both voided the month bills the rent');
 select is(array[pg_temp.month_ledger(), pg_temp.open_count(212)], array[-7200, 1], 'counts it in the balance, and until then it is offered on its own');
-update w set month = pg_temp.q(1, format('select public.create_invoice(%L, %L, %L)::text', pg_temp.u(101), pg_temp.u(212), '2027-07'));
+update w set month = pg_temp.q(1, format('select public.create_invoice(%L, %L, %L)::text', pg_temp.u(101), pg_temp.u(212), '2032-07'));
 select is((select count(*)::int from public.invoices i, w, jsonb_array_elements(i.lines) l
             where i.id = w.month::uuid and l ->> 'reservation_charge_id' = pg_temp.charge(407)::text), 1, 'the new month''s line names the rental it bills');
 select is(array[pg_temp.open_count(212)::text, left(pg_temp.save(212, jsonb_build_array(pg_temp.line(pg_temp.charge(407)))), 9)],
