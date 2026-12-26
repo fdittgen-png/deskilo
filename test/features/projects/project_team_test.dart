@@ -320,7 +320,7 @@ void main() {
       openProjectAssign(
         tester.element(_key('project-tabs')),
         workspaceId: 'ws-2',
-        book: const ProjectBook(projects: [], entries: [event]),
+        book: const ProjectBook(entries: [event]),
         event: event,
       ),
     );
