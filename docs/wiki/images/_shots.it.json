@@ -1743,13 +1743,13 @@
   {
    "id": "user-money-quotes",
    "lang": "it",
-   "file": "user-money-quotes.it.bee5c9eb1.jpg",
+   "file": "user-money-quotes.it.ba30ca6c4.jpg",
    "parts": [],
    "persona": "owner",
    "view": "desktop",
-   "build": "ee5c9eb1",
+   "build": "a30ca6c4",
    "version": "1.0.3+4",
-   "taken": "2026-12-25",
+   "taken": "2026-12-26",
    "shows": "the quote editor on a laptop: four lines, each on one row"
   },
   {
